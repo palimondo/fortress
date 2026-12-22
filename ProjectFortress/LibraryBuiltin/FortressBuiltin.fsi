@@ -157,6 +157,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr MINMAX(self, other:NN32): (NN32, NN32)
     opr MINNUM(self, other:NN32): NN32
     opr MAXNUM(self, other:NN32): NN32
+    floorAverage(self, other:NN32): NN32
+    ceilingAverage(self, other:NN32): NN32
     opr -(self):NN32
     opr DOTMINUS(self):NN32
     opr BOXMINUS(self):NN32
@@ -231,6 +233,8 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr MINMAX(self, other:ZZ8): (ZZ8, ZZ8)
     opr MINNUM(self, other:ZZ8): ZZ8
     opr MAXNUM(self, other:ZZ8): ZZ8
+    floorAverage(self, other:ZZ8): ZZ8
+    ceilingAverage(self, other:ZZ8): ZZ8
     opr -(self):ZZ8
     opr DOTMINUS(self):ZZ8
     opr BOXMINUS(self):ZZ8
@@ -302,6 +306,8 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr MINMAX(self, other:ZZ16): (ZZ16, ZZ16)
     opr MINNUM(self, other:ZZ16): ZZ16
     opr MAXNUM(self, other:ZZ16): ZZ16
+    floorAverage(self, other:ZZ16): ZZ16
+    ceilingAverage(self, other:ZZ16): ZZ16
     opr -(self):ZZ16
     opr DOTMINUS(self):ZZ16
     opr BOXMINUS(self):ZZ16
@@ -373,6 +379,8 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr MINMAX(self, other:NN8): (NN8, NN8)
     opr MINNUM(self, other:NN8): NN8
     opr MAXNUM(self, other:NN8): NN8
+    floorAverage(self, other:NN8): NN8
+    ceilingAverage(self, other:NN8): NN8
     opr -(self):NN8
     opr DOTMINUS(self):NN8
     opr BOXMINUS(self):NN8
@@ -444,6 +452,8 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr MINMAX(self, other:NN16): (NN16, NN16)
     opr MINNUM(self, other:NN16): NN16
     opr MAXNUM(self, other:NN16): NN16
+    floorAverage(self, other:NN16): NN16
+    ceilingAverage(self, other:NN16): NN16
     opr -(self):NN16
     opr DOTMINUS(self):NN16
     opr BOXMINUS(self):NN16

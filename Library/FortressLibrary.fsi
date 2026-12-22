@@ -579,6 +579,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     opr MINMAX(self, other:NN64): (NN64, NN64)
     opr MINNUM(self, other:NN64): NN64
     opr MAXNUM(self, other:NN64): NN64
+    floorAverage(self, other:NN64): NN64
+    ceilingAverage(self, other:NN64): NN64
     opr -(self):NN64
     opr DOTMINUS(self):NN64
     opr BOXMINUS(self):NN64
@@ -666,6 +668,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     opr MINMAX(self, other:ZZ32): (ZZ32, ZZ32)
     opr MINNUM(self, other:ZZ32): ZZ32
     opr MAXNUM(self, other:ZZ32): ZZ32
+    floorAverage(self, other:ZZ32): ZZ32
+    ceilingAverage(self, other:ZZ32): ZZ32
 
     opr -(self):ZZ32
     opr DOTMINUS(self):ZZ32
@@ -757,6 +761,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     opr MINMAX(self, other:ZZ64): (ZZ64, ZZ64)
     opr MINNUM(self, other:ZZ64): ZZ64
     opr MAXNUM(self, other:ZZ64): ZZ64
+    floorAverage(self, other:ZZ64): ZZ64
+    ceilingAverage(self, other:ZZ64): ZZ64
 
     opr -(self):ZZ64
     opr DOTMINUS(self):ZZ64
@@ -843,6 +849,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     opr MINMAX(self, other:ZZ): (ZZ, ZZ)
     opr MINNUM(self, other:ZZ): ZZ
     opr MAXNUM(self, other:ZZ): ZZ
+    floorAverage(self, other:ZZ): ZZ
+    ceilingAverage(self, other:ZZ): ZZ
     opr -(self): ZZ
     opr DOTMINUS(self): ZZ
     opr BOXMINUS(self): ZZ

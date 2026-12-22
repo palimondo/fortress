@@ -955,6 +955,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ32): ZZ32 = self MIN other
     opr MAXNUM(self, other:ZZ32): ZZ32 = self MAX other
+    floorAverage(self, other:ZZ32): ZZ32 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ32): ZZ32 = (self BITOR other) - ((self BITXOR other) <<< (-1))
 
     opr -(self):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingNeg")
@@ -1096,6 +1098,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ64): ZZ64 = self MIN other
     opr MAXNUM(self, other:ZZ64): ZZ64 = self MAX other
+    floorAverage(self, other:ZZ64): ZZ64 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ64): ZZ64 = (self BITOR other) - ((self BITXOR other) <<< (-1))
 
     opr -(self):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingNeg")
@@ -1230,6 +1234,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN64): NN64 = self MIN other
     opr MAXNUM(self, other:NN64): NN64 = self MAX other
+    floorAverage(self, other:NN64): NN64 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN64): NN64 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingNeg")
     opr DOTMINUS(self):NN64 =
@@ -1366,6 +1372,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ): ZZ = self MIN other
     opr MAXNUM(self, other:ZZ): ZZ = self MAX other
+    floorAverage(self, other:ZZ): ZZ = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ): ZZ = (self BITOR other) - ((self BITXOR other) <<< (-1))
     cmp(b:ZZ): ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.cmp")
 

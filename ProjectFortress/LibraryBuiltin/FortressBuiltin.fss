@@ -324,6 +324,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN32): NN32 = self MIN other
     opr MAXNUM(self, other:NN32): NN32 = self MAX other
+    floorAverage(self, other:NN32): NN32 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN32): NN32 = (self BITOR other) - ((self BITXOR other) <<< (-1))
 
     opr -(self):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntOverflowingNeg")
@@ -454,6 +456,8 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ8): ZZ8 = self MIN other
     opr MAXNUM(self, other:ZZ8): ZZ8 = self MAX other
+    floorAverage(self, other:ZZ8): ZZ8 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ8): ZZ8 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingNeg")
     opr DOTMINUS(self):ZZ8 =
@@ -577,6 +581,8 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:ZZ16): ZZ16 = self MIN other
     opr MAXNUM(self, other:ZZ16): ZZ16 = self MAX other
+    floorAverage(self, other:ZZ16): ZZ16 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:ZZ16): ZZ16 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingNeg")
     opr DOTMINUS(self):ZZ16 =
@@ -699,6 +705,8 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN8): NN8 = self MIN other
     opr MAXNUM(self, other:NN8): NN8 = self MAX other
+    floorAverage(self, other:NN8): NN8 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN8): NN8 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingNeg")
     opr DOTMINUS(self):NN8 =
@@ -821,6 +829,8 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
         if other < self then (other, self) else (self, other) end
     opr MINNUM(self, other:NN16): NN16 = self MIN other
     opr MAXNUM(self, other:NN16): NN16 = self MAX other
+    floorAverage(self, other:NN16): NN16 = (self BITAND other) + ((self BITXOR other) <<< (-1))
+    ceilingAverage(self, other:NN16): NN16 = (self BITOR other) - ((self BITXOR other) <<< (-1))
     opr -(self):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingNeg")
     opr DOTMINUS(self):NN16 =

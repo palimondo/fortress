@@ -1,7 +1,7 @@
 component IntegerMaxNumMinNum
 export Executable
 
-(*) MAXNUM and MINNUM over the integer types answer at the type the arguments promote to, floorAverage and ceilingAverage answer at each of the nine integer types without overflow, and the pairs MINNUMMAX and MINMAXNUM of RR64 and RR32 are MINNUM with MAX and MIN with MAXNUM, a NaN last and first.
+(*) MAXNUM, MINNUM, floorAverage and ceilingAverage over the integer types answer at the type the arguments promote to, the averages without overflow, and the pairs MINNUMMAX and MINMAXNUM of RR64 and RR32 are MINNUM with MAX and MIN with MAXNUM, a NaN last and first.
 
 shown(v: Any): String =
   typecase v of
@@ -64,6 +64,24 @@ averages(): () = do
     k1: ZZ = big(4)
     assert(shown(floorAverage(k0, k1)), "-2 : ZZ", "ZZ floorAverage of -7 and 4")
     assert(shown(ceilingAverage(k0, k1)), "-1 : ZZ", "ZZ ceilingAverage of -7 and 4")
+    assert(shown(floorAverage(3, a2)), "64 : ZZ8", "floorAverage of a numeral and a ZZ8 answers a ZZ8")
+    assert(shown(ceilingAverage(3, a2)), "65 : ZZ8", "ceilingAverage of a numeral and a ZZ8 answers a ZZ8")
+    assert(shown(floorAverage(a0, b1)), "16319 : ZZ16", "floorAverage of a ZZ8 and a ZZ16 answers a ZZ16")
+    assert(shown(ceilingAverage(a0, b1)), "16320 : ZZ16", "ceilingAverage of a ZZ8 and a ZZ16 answers a ZZ16")
+    assert(shown(floorAverage(b0, d1)), "16383 : ZZ32", "floorAverage of a ZZ16 and an NN16 answers a ZZ32")
+    assert(shown(ceilingAverage(b0, d1)), "16384 : ZZ32", "ceilingAverage of a ZZ16 and an NN16 answers a ZZ32")
+    assert(shown(floorAverage(e0, g1)), "1073741823 : ZZ64", "floorAverage of a ZZ32 and an NN32 answers a ZZ64")
+    assert(shown(ceilingAverage(e0, g1)), "1073741824 : ZZ64", "ceilingAverage of a ZZ32 and an NN32 answers a ZZ64")
+    assert(shown(floorAverage(1, c2)), "127 : NN8", "floorAverage of a numeral and an NN8 answers an NN8")
+    assert(shown(ceilingAverage(1, c2)), "128 : NN8", "ceilingAverage of a numeral and an NN8 answers an NN8")
+    assert(shown(floorAverage(c2, d1)), "32894 : NN16", "floorAverage of an NN8 and an NN16 answers an NN16")
+    assert(shown(ceilingAverage(c2, d1)), "32895 : NN16", "ceilingAverage of an NN8 and an NN16 answers an NN16")
+    assert(shown(floorAverage(c2, g1)), "2147483774 : NN32", "floorAverage of an NN8 and an NN32 answers an NN32")
+    assert(shown(ceilingAverage(c2, g1)), "2147483775 : NN32", "ceilingAverage of an NN8 and an NN32 answers an NN32")
+    assert(shown(floorAverage(c2, h1)), "9223372036854775934 : NN64", "floorAverage of an NN8 and an NN64 answers an NN64")
+    assert(shown(ceilingAverage(c2, h1)), "9223372036854775935 : NN64", "ceilingAverage of an NN8 and an NN64 answers an NN64")
+    assert(shown(floorAverage(f0, h1)), "4611686018427387903 : ZZ", "floorAverage of a ZZ64 and an NN64 answers a ZZ")
+    assert(shown(ceilingAverage(f0, h1)), "4611686018427387904 : ZZ", "ceilingAverage of a ZZ64 and an NN64 answers a ZZ")
   end
 
 floatPairs(): () = do
