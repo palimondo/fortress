@@ -623,8 +623,8 @@ A generic call over two different integer types writes its static
 argument until the rule that infers the narrowest type both coerce into is
 written into \chapref{type-inference} together with its implementation.
 The conversion from \EXP{\mathbb{N}32} into \EXP{\mathbb{R}64}, though exact,
-stays explicit, since the decision names only \EXP{\mathbb{Z}32} and the
-numerals.
+stays explicit: a coercion there, beside the one into \EXP{\mathbb{Z}64}, would
+leave some calls over two integer types two narrowest types (\secref{revival-int-float}).
 The library's \EXP{\mathbb{R}32}, which this change left below
 \EXP{\mathbb{R}64}, is made a sibling of the other number types by
 \secref{revival-rr32}, and \EXP{\mathbb{R}64} coerces from it.

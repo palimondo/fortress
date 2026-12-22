@@ -23843,3 +23843,33 @@ closed by 7263291eb
 rewritten
 
 | 1592 | neither path refuses a type declaration whose name a type declaration of overlapping reach declares: `f[\A\]` beside a trait `A` runs, and a where clause's alias `A` in `f(x: B): String where { type A = ZZ32 }`, beside a trait `A` and `type B = A`, also replaces the `A` that `B` names | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | none | climb batch 42c rung A2's skeptic | siblings: 852. The text makes two declarations of one name in one namespace with overlapping reaches a static error unless one shadows the other, and no type declaration shadows. The disambiguator lets a static parameter (`LocalStaticParamEnv`) and a where alias (`LocalTypeAliasEnv`, d42561c1ff) hide a type of their name; the expander looks a where alias up where `B` is used, so `f` takes a `ZZ32`: compiled 'No such method ZZ32.name.', walk 'Unification error: ... f param 1 (x:ZZ32) got arg AObj'. `f[\U\](x: U): U where { type U = ZZ32 }` makes `f[\String\]("s")` fail likewise. On the base the static parameter runs and the where alias is unbound. |
+
+### Row 914
+
+rewritten
+
+| 914 | on the one library, on both paths, `String`'s `upto`, `beyond`, `backto`, `before` and `lastIndexOf` stop with `EmptyReduction` at a character past U+FFFF that the string holds, as `"a😀b".upto('1F600')`; compiled, the prelude's `beyond` answers a string that starts with a lone surrogate | NEGATIVE-VERIFIED | library bug (library) | silent | none | review strings-in-fortress-2026-11-07 | siblings: 912. `upto`, `beyond` and `lastIndexOf`, which `backto` and `before` read, test `c IN self`, which a `FlatString` answers by Java's `indexOf(int)`, finding the code point; then `BIG MIN` or `BIG MAX` takes each `i` with `self[i]=c`, but `self[i]` is a unit, so none matches (`Library/FortressLibrary.fss:4918-4939`, `Library/FlatString.fss:113`). The prelude's `beyond` takes `substring(k+1, \|self\|)` (`CompilerBuiltin.fss:446`): size 2, first code point 56832. Each of the five over `"a" \|\| char(128512) \|\| "b"` through a `try`, walk and compiled: 'EmptyReduction: no identity, no elements'. Its repair is the unit that a `String` counts by, with R-912. |
+
+### Row 1647
+
+rewritten
+
+| 1647 | under walk, a dotted method of no parameters beside one whose lone parameter has the type `Any` is not read by the Subtype Rule: `k(x: Any): String` beside `k(): ZZ32` in an object loads, though the call's argument `()` lies below `Any`; the compiled checker refuses the pair | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | `ProjectFortress/tests/XXXReturnRuleDottedAnyBesideNullaryRefusedWalk.fss` | climb batch 42d rung W4 | siblings: 1577, 1648. `OverloadedFunction.acrossLengths` reads one parameter beside more only. Read beside none too, it refused `FortressLibrary`'s `Box[\T\]` (`Library/FortressLibrary.fss:5321`): after the desugarer walk cannot tell a field's getter `val()` and setter `val(param_val: T)`, which the checker reads as kinds apart (`OverloadingChecker.scala:644-650`), from two methods. The checker's half is in `tests/NullaryBesideLoneParameterRefused.fss`, where walk refuses another pair first. The `XXX` test: walk prints `7` and `any`. Beside an inherited `m()`, which the Meet Rule refuses, `O.m()` runs either method, from run to run. |
+
+### Row 1653
+
+rewritten
+
+| 1653 | `tests/ArrayFactoryNumberTypes.fss:40` is ill-typed under the static rules: `b DOT b` for `b = array1[\ZZ32,2\]().fill(2)`, typed `Array1[\ZZ32,0,2\]`, names the library's `DOT`, declared over vectors and matrices, so the compiled checker refuses it where walk dispatches on the run-time `Vector` | NEGATIVE-VERIFIED | library bug (tests) | `basic/overloading.tex`, "Applicability to Named Functional Calls" | `ProjectFortress/tests/ArrayFactoryNumberTypes.fss` | climb batch 42d rung I2 | siblings: R-1276. `array1[\T, nat s0\]():Array1[\T,0,s0\]` (`Library/FortressLibrary.fsi:1948`) builds a `Vector` by a `typecase` at run time (F-229). Step 10 at 97e7d92a28, one library: 'Could not check call to operator DOT', each declaration 'not applicable to an argument of type (Array1[\ZZ32,0,2\], Array1[\ZZ32,0,2\])'. The line dates from a0f839ad7e2; the program stopped so on 2026-11-24 (`explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv:99`). Fix: take `v DOT v` in a `typecase` arm `v: Vector[\ZZ32,2\] =>`. |
+
+### Row 1655
+
+rewritten
+
+| 1655 | against the one library the compiled checker refuses a numeral at the `fill` of an array whose element type is not the numeral's default: `array1[\ZZ64,2\]().fill(1)` is an ambiguous coercion between two declarations of one type, 'E->T; E->T'; at `ZZ32` it compiles, and walk runs both | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/one_library_tests/XXXOneLibraryFillNumeral.test` | climb batch 42d rung I2 | siblings: R-694. `StandardMutableArrayType` declares `fill(v:E):T` with a body over the abstract `fill(v:E):T` of its parent `StandardImmutableArrayType` (`Library/FortressLibrary.fsi:1831`, `:1841`), and the choice by coercion keeps both, as R-694's keeps an overridden declaration; by reading, not traced. Seen on the base e95e207f4e and on the rung, at `array1` and `array2`. Workaround: the factory that takes a value, `array1[\ZZ64,2\](1)`. |
+
+### Row 1649
+
+rewritten
+
+| 1649 | the library's `Map` compares its keys by `CMP` and `<` though `Key` is unbounded: the compiled checker refuses `Library/Map.fss`, and under walk a `Map[\Any, ZZ32\]` holding the key `"a"` stops at `member(("b", 7))`, 'Failed to find any matching overload' at `Map.fss:53` | NEGATIVE-VERIFIED | library bug (library) | `basic/overloading.tex`, "Applicability to Named Functional Calls" | none | climb batch 42d rung W4 | siblings: 1578, 1448. The api's refused `member` pair masked the component's errors: on a copy, `FORTRESS_LIBRARY=one fortress typecheck Map.fss` gives 'Missing parameter type for kv1' (`Map.fss:151`, R-405's form), and with `lt` typed 14 errors, 'Could not check call to operator CMP ... not applicable to an argument of type (Key, Key)' (`:53`, `:336`, `:343`, `:350`, `:357`, `:386`), `<` (`:152`), `fromCovariantCollection` (`:185`), 'No such method ... ivgen' (`:281-282`). The repair, a bound on `Key` or another order, is a design. |
