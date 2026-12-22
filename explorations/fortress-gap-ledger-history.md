@@ -23555,3 +23555,27 @@ rewritten
 rewritten
 
 | 1540 | the one library's `FortressBuiltin`, compiled alone with the other thirteen components' jars and analyzed entries present, writes 8 of its 49 classes otherwise than its compile in `OneLibraryComponents.test`'s cold order (the numeral places numbered otherwise among them) | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | rung F's finish-up | siblings: 1484. At 059a990bb5, the base build's `caches-one` jar against `old-fortress.sh <base> <copy of caches-one without the component's jar and .tfs> compile LibraryBuiltin/FortressBuiltin.fss` with `FORTRESS_LIBRARY=one`: `jarcmp_norm.py` 8 differ, `$Boolean`, `$Char`, `$NN32`, `$RR32`, `$Object$DefaultTraitMethods`, the component class, a closure, a `coerce_RR32` instance; the same 8 with rung F's patch. Detail: `explorations/perf-probes/frames-probe/REPORT.md`, "The patch, finished". |
+
+### Row 757
+
+rewritten
+
+| 757 | `fortress compile` of a file after `fortress typecheck` of the same unchanged file writes no jar and exits 0, so `fortress run` of it stops with 'Could not load P' and 'Resource not found : P.class' | NEGATIVE-VERIFIED | implementation gap (tools) | silent | none | climb batch 17 rung A | On the base 3aea3da53, with a private caches folder: `explorations/coordinator/tools/old-fortress.sh <base> <caches> typecheck` of a probe SkTcThenCompile.fss, then `compile` of it (exit 0, no SkTcThenCompile.jar in the caches' bytecode_cache), then `run`. By reading, at c124c6b65: `repository/GraphRepository.java:283` takes a component whose analyzed_cache entry is no older than its source as done, and `isStale` (`:614`) compares source dates, its dependencies' included, with the cache's and checks a foreign change, never the jar. Also with the jars deleted and the analysis cached: five prelude compiles exit 0, no jar (probe Y). Workaround: compile before any typecheck of the file. |
+
+### Row 1576
+
+rewritten
+
+| 1576 | on the compiled path one source compiled by one build gives two sets of class files: a numeral at a built-in number type is a constant only where `analyzed_cache` holds, no older than its source, the entry of the library component that declares the coercion, `CompilerBuiltin` or `FortressLibrary` | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/reviews/architecture-debt-2026-12-22/programs/NumeralPlaces.fss` | climb batch 42c rung K4 | siblings: 1540. At e95e207f4e, compiled into copies of the base build's caches: whole, less each api's entry (`*.tfi`), or less the other components' `.tfs`, `NumeralPlaces$total.<clinit>` reads `iconst_0; invokestatic FZZ32.make`. Less `CompilerBuiltin-*.tfs` alone, or with that file dated before its source, it reads the field `numeral%coercion%0`, a null test and a call. With `FORTRESS_LIBRARY=one`, `FortressLibrary-*.tfs` alone decides. Cause: `NumeralCoercionFold.cached` (`:108-124`) answers null for a missing or stale entry, with no error and no dependency recorded. Both forms run alike. A comparison of jars needs both sides compiled from caches in one state. |
+
+### Row 1540
+
+rewritten
+
+| 1540 | the one library's `FortressBuiltin`, compiled alone beside `FortressLibrary`'s entry in `analyzed_cache`, writes 8 of its classes otherwise than in the cold library order, before `FortressLibrary`: its numerals at `ZZ32`, `ZZ64` and `RR64` are constants alone, and coercion places cold | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | rung F's finish-up | siblings: 1576, whose cause it shares, and 1484. At e95e207f4e, `old-fortress.sh <base> <copy of caches-one without FortressBuiltin's jar and .tfs> compile LibraryBuiltin/FortressBuiltin.fss` with `FORTRESS_LIBRARY=one`; `byte-oracle/jarcmp.py` against the jar of `OneLibraryComponents.test`: 8 classes differ, `$Boolean`, `$Char`, `$NN32`, `$RR32`, `$Object$DefaultTraitMethods`, the component class, a closure, a `coerce_RR32` instance; with `FortressLibrary-*.tfs` removed from the copy too, none. The cold jar holds 34 such places, the other none. |
+
+### Row 342
+
+rewritten
+
+| 342 | walk writes a component to its cache before it runs the overload check, and skips the check on a component it reads back, so a declaration-time overload rejection appears once, on a cold cache, and never again | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | none | run-c4 cold-cache probe | siblings: R-611. `populateOne` caches the component (`ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java:112` at c124c6b65) before building the environment that checks it (`:121`); a hit (`getCached`, `:53-57`) skips `:108-114`, and `getFunctionals()` (`:199-203`) reads the cached tree. The check runs only when walk analyses the library again (`explorations/run-c4/cold-cache/CAPTURES.md`), for a program's `\|\|` that can meet `String`'s too. R-98: `explorations/apl/rung-5/v04_lib.fss`, refused cold against `AdditiveGroup.+`, ran warm. Old reproducer `explorations/run-c4/src/MicroGptFlatCheck.fss` shows none. Workaround: judge a load cold. full text: history, R-342 |
