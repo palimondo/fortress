@@ -1,0 +1,13 @@
+(* A numeral beside a value of a type parameter bounded by Integral. *)
+component NumeralInGenericBody
+export Executable
+
+plusOne[\T extends Integral[\T\]\](x: T): T = x + 1
+
+run(): () = do
+    n: ZZ32 = 5
+    assert(plusOne[\ZZ32\](n) = 6, "x + 1 at ZZ32")
+    println("PASS")
+end
+
+end

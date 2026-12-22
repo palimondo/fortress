@@ -1,0 +1,29 @@
+(* A number of type T in a generic body, by a typecase over a function of type () -> T. *)
+component WitnessNumberInGenericBody
+export Executable
+
+thrower[\T\](): T = throw ForbiddenException(CastError)
+
+oneOf[\T extends Number\](): T = do
+    witness: () -> T = thrower[\T\]
+    typecase witness of
+        () -> ZZ32 => cast[\T\](1)
+        () -> ZZ64 => cast[\T\](widen(1))
+        () -> RR64 => cast[\T\](1.0)
+        else => throw NotFound
+    end
+end
+
+plusOne[\T extends { Number, AdditiveGroup[\T\] }\](x: T): T = x + oneOf[\T\]()
+
+run(): () = do
+    i: ZZ32 = 5
+    l: ZZ64 = 5
+    f: RR64 = 5.0
+    assert(plusOne[\ZZ32\](i) = 6, "at ZZ32")
+    assert(plusOne[\ZZ64\](l) = widen(6), "at ZZ64")
+    assert(plusOne[\RR64\](f) = 6.0, "at RR64")
+    println("PASS")
+end
+
+end
