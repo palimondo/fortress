@@ -1409,19 +1409,19 @@ object STypesUtil {
    * visible declaration of its name that its argument types can reach, whichever
    * component declares it (P-181), as walk does.  To the applicable overloadings
    * of the candidates are added the other overloadings of fn, its every visible
-   * declaration, whose domain lies below the chosen arrow's, or, where the chosen
-   * declaration is generic, below its declared domain at some instance and does
-   * not exclude the arrow's: a generic declaration's specificity is read on its
-   * declared domain (P-46), and the arguments' static type, a type parameter of
-   * an enclosing generic among them, bounds its instance alone.  They are added
-   * where the set then
+   * declaration, whose domain lies below the chosen arrow's, where the set then
    * holds the declarations of more than one owner, the unit or an api: a
    * declaration of one owner alone is reached by that owner's dispatch method at
-   * the chosen declaration's header.  A written static argument has already left
-   * out of fn each declaration that it does not instantiate.  Not added: a
-   * functional or dotted method, a declaration whose static parameters the call
-   * does not fix, a declaration with a varargs parameter, and any declaration at
-   * a call of a method or where an applicable one has a varargs parameter.
+   * the chosen declaration's header.  Where the chosen declaration is generic,
+   * one whose domain lies below some instance of its declared domain is added
+   * too, unless it excludes the chosen arrow's: which of two declarations is more
+   * specific is read on their declared domains (P-46), and the arguments' static
+   * type, as a type parameter of the enclosing function, fixes only the instance.
+   * A written static argument has already left out of fn each declaration that it
+   * does not instantiate.  Not added: a functional or dotted method, a
+   * declaration whose static parameters the call does not fix, a declaration with
+   * a varargs parameter, and any declaration at a call of a method or where an
+   * applicable one has a varargs parameter.
    */
   def reachedOverloadings(fn: FunctionalRef,
                           applicable: List[Overloading],

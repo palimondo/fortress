@@ -198,7 +198,6 @@ import com.sun.fortress.useful.TopSortItemImpl;
 import com.sun.fortress.useful.Useful;
 
 import edu.rice.cs.plt.collect.IndexedRelation;
-import edu.rice.cs.plt.collect.PredicateSet;
 import edu.rice.cs.plt.collect.Relation;
 import edu.rice.cs.plt.tuple.Null;
 import edu.rice.cs.plt.tuple.Option;
