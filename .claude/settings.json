@@ -46,11 +46,11 @@
         ]
       },
       {
-        "matcher": "compact",
+        "matcher": "compact|clear",
         "hooks": [
           {
             "type": "command",
-            "command": "printf \"%s\\n\" \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"This session was just compacted. Before anything else, check the serving model by running explorations/coordinator/tools/model-now.sh, and with the get_session tool and no session_id only if it prints nothing; if it is neither Opus nor Fable, tell the curator first. Then boot: load the fortress-repo skill, then the coordinator skill, with the Skill tool, so that each is its current version and the worker skill's core comes first, and follow the coordinator skill's section The boot, step by step, as the section gives them now, or in the form that the curator names if he names one. Do not boot from a copy of a skill or of a part shown from before the compaction: it can be cut or an older version, so load each skill with the Skill tool and read each part from disk before its work. Only then continue what the summary describes, and say that the boot was done.\\\"}}\""
+            "command": "/home/user/fortress/.claude/hooks/after-compaction.sh"
           }
         ]
       }
