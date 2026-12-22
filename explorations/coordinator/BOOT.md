@@ -67,6 +67,8 @@
 - The rules above; `HELD.md`'s lines since 12-19; the two false lines on "two agents at once" (`coordinator` `references/delegating.md:102`, `cloud-container` `references/machine.md:9`).
 - For `fortress-repo`, not while the record-landing workflow runs: the rules and commands of section 9 of `reviews/disk-caches-2026-12-22/REPORT.md`, first `fortress link P.fss` in place of the library's five compiles, with its limits; and section 9 of `perf-probes/checker-library-growth/REPORT.md` (`-DtestPattern=CompilerJUTest` also matches the nightly suite, and takes `FORTRESS_THREADS` from the shell).
 
+- **The coordinator's fault that he named at about 10:4x UTC on 12-22 ("Were **you** doing this and not delegating it to them?!?"):** it told both probes not to commit to `main`, brought their files there itself, and wrote the checker probe's two facts and the PLAN and INDEX lines: most of about 57K tokens of its context. `references/delegating.md`, "What a brief holds", already says that a worker commits and pushes its own report. Binding now, the coordinator's reading: a worker outside a batch files its whole result itself, on `main`: the report, the ledger rows, the facts, the lines of PLAN and INDEX, the commit and the push; it holds back only while a batch's gather runs, and then sends its result at its end. Its message back is short. To change with it: `references/record.md`, "The pass", which gives the pass after a lone worker to the coordinator; a copy of the coordinator can run it.
+
 ## Other open work
 
 - After run 4 lands, not before: the brief line "two agents running at a time" in the script (about line 1134), and the lines that call F-570 "the oracle's rule of work" (`CLIMB-BATCH-42.md:2449`, `:2479`, `:2861`; the script's `:239`, `:269`).
