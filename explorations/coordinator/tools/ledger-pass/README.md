@@ -16,7 +16,7 @@ Before the runs, the coordinator plans them with `chunks.py`. Then each run, for
 6. **Probe** (Opus, `probe.md`): once for the run, after its chunks, when a writer asked to measure: the questions run from the main tree's build in private caches, one JVM at a time; the prober's folder, `NAME-probe/`, then takes the read, the check and the judge like a chunk.
 7. **Land** (a Sonnet driver runs `land.sh`): only with `land: true` (below, "After a chunk").
 
-The workflow runs at most two agents at once in each run; several runs go side by side, each with its own two (`coordinator` skill, `references/delegating.md`, "The Workflow tool").
+The script sets no lanes, so a run can start one agent for each of its chunks at once. Several runs can go side by side, within the number of agents that the `coordinator` skill gives (`references/delegating.md`, "A long writing pass").
 
 ## Planning the runs
 
