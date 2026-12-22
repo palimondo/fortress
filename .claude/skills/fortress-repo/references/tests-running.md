@@ -56,7 +56,7 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 - `ant testNotPassing` runs the interpreter programs of `ProjectFortress/not_passing_yet/`, which are expected to fail. It fails if one of them passes.
 - No suite and no stage of the gate runs the team demos, the programs of `ProjectFortress/demos/`. Keep each of the 52 demos that `DemoTests` lists reaching its end (P-79). Check them with the demo driver below, not with `ant testDemos`, whose test of the output is weaker:
-  - If your change edits walk, the parser, a phase that both paths run, a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`interpreter.md`, "Natives") or the interpreter's library, run the driver once, after your last edit of code.
+  - If your change edits walk, the parser, a phase that both paths run, a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`interpreter.md`, "Natives") or the interpreter's library, run the driver once, after your last edit of code. In a climb batch ("When to run a whole suite", below), this holds only if you merge the rungs or edit the merged tree. In the tree of one rung, run only a demo that you edit or pick to check your change. Copy its command from the driver.
   - Print the driver with `$T 'doc:explorations/compile-ladder/rung-team-demos/REPORT.md#Commands worked out'`. Save the first script that it prints, under "The demo driver", without the text around it, as `tmp/run-demos.sh` in your tree.
   - From the tree's root, after you set up the call, run `bash tmp/run-demos.sh tmp/demos`. It runs long, so run it in the background with a log (`session.md`, "Long commands"). It runs the demos under walk one at a time and writes `tmp/demos/summary.tsv`.
   - The driver's last line of output, before the log's `EXIT=` line, must read 'demos: 52 run, 52 reached their end'. A demo reaches its end if it exits 0 and its output holds no "fail" in upper or lower case.
@@ -75,10 +75,8 @@ Run no whole suite, whatever your role: not after your last edit, and not after 
 
 - After your last edit of code, run your own tests. Run also the tests that name or use the mechanism that you changed. Run both through `harness-one.sh` and `junit.sh` (below). To find them, search the test folders for the construct, the declarations and the messages that your change touches. Run an example of the specification directly under walk.
 - If you edited one of the fourteen components that `OneLibraryComponents.test` compiles, that test is one of them. Run it through `junit.sh` ("Compiled tests", below).
-- Do the four-thread atomic runs (`gate.md`) if `compiler.md` asks for them, and run the demos if "Outside the gate" does. They are not suites.
+- Do the four-thread atomic runs (`gate.md`) if `compiler.md` asks for them, and run the demos that "Outside the gate" asks for. They are not suites.
 - Quote each command and its verdict lines in your report, with the commit if your code is committed.
-- Your brief may still ask for the whole suite that an edit or a fix reaches, name one, such as `ant testQuick`, or ask for a suite's verdict lines. This rule holds over such a sentence, also if the brief says that it holds over the skill. Run the tests above in its place, and say in your report that the suites are left to the gate.
-- If you check another agent's work, a whole suite that it did not run is no finding.
 
 ### Outside a climb batch
 
