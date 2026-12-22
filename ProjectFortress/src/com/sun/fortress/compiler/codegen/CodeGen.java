@@ -463,14 +463,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.orphanedFunctionalMethods = c.orphanedFunctionalMethods;
         this.receivedFnRef = c.receivedFnRef;
         this.receivedArrow = c.receivedArrow;
-        this.rewrittenSetsByName = c.rewrittenSetsByName;
+        this.rewrittenSets = c.rewrittenSets;
     }
 
     public CodeGen(Component c,
                    TypeAnalyzer ta, ParallelismAnalyzer pa, FreeVariables fv,
                    FreeVarTypes fvt, ComponentIndex ci, GlobalEnvironment env) {
         component = c;
-        rewrittenSetsByName = new HashMap<String, Map<Integer, OverloadSet>>();
+        rewrittenSets = new HashMap<String, RewrittenSet>();
         localFunctionNames = new HashSet<String>();
         closureClassNames = new HashSet<String>();
         numeralCoercionSites = new ArrayList<NumeralCoercionSite>();
@@ -2333,27 +2333,36 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
            arguments would name it. */
         GenericCover g = arrow instanceof ArrowType ? coveredApiGenericCallTarget(x) : null;
         if (g != null) {
-            String sig = method_and_signature.second();
-            StaticTypeReplacer inst = new StaticTypeReplacer(g.w.staticParameters(), g.args);
-            Span span = NodeUtil.getSpan(x);
-            ArrowType at = NodeFactory.makeArrowType(span,
-                    inst.replaceIn(NodeUtil.getParamType(g.w.parameters(), span)),
-                    inst.replaceIn(g.w.getReturnType().unwrap()));
-            String atSig = NamingCzar.jvmTypeDesc(at, component.getName(), Flatten.Role.METHOD);
-            String template = Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(g.api),
-                    NamingCzar.idOrOpToString(g.w.name()),
-                    NamingCzar.instantiatedGenericDecoration(g.args, thisApi()),
-                    NamingCzar.makeArrowDescriptor(g.w.parameters(), g.w.getReturnType().unwrap(), g.api));
-            mv.visitMethodInsn(INVOKESTATIC, template, Naming.APPLIED_METHOD, atSig);
-            if (!sig.substring(sig.indexOf(')')).equals(atSig.substring(atSig.indexOf(')'))))
-                InstantiatingClassloader.generalizedCastTo(mv,
-                        NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), Flatten.Role.CAST_TARGET));
+            callGenericCover(mv, g, method_and_signature.second(), ((ArrowType) arrow).getRange(), thisApi());
             return;
         }
 
         mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName,
                 method_and_signature.first(), method_and_signature.second());
 
+    }
+
+    /* Calls g's generic declaration at g's static arguments, with the arguments on m's
+       stack, in place of a method of signature sig, and casts the result to range, a type
+       of the api typesIn, where the two results differ. */
+    private void callGenericCover(MethodVisitor m, GenericCover g, String sig, Type range, APIName typesIn) {
+        String atSig = NamingCzar.jvmTypeDesc(arrowAt(g.w, g.args), component.getName(), Flatten.Role.METHOD);
+        String template = Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(g.api),
+                NamingCzar.idOrOpToString(g.w.name()),
+                NamingCzar.instantiatedGenericDecoration(g.args, thisApi()),
+                NamingCzar.makeArrowDescriptor(g.w.parameters(), g.w.getReturnType().unwrap(), g.api));
+        m.visitMethodInsn(INVOKESTATIC, template, Naming.APPLIED_METHOD, atSig);
+        if (!sig.substring(sig.indexOf(')')).equals(atSig.substring(atSig.indexOf(')'))))
+            InstantiatingClassloader.generalizedCastTo(m,
+                    NamingCzar.jvmTypeDesc(range, typesIn, Flatten.Role.CAST_TARGET));
+    }
+
+    /* The arrow type of the generic declaration f at the static arguments args. */
+    private static ArrowType arrowAt(Functional f, List<StaticArg> args) {
+        StaticTypeReplacer inst = new StaticTypeReplacer(f.staticParameters(), args);
+        Span span = f.getSpan();
+        return NodeFactory.makeArrowType(span, inst.replaceIn(NodeUtil.getParamType(f.parameters(), span)),
+                inst.replaceIn(f.getReturnType().unwrap()));
     }
 
     /* An api's generic declaration w that covers a plain declaration of the api, with the
@@ -2367,11 +2376,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
-    /* For a call that names one plain declaration d of an api, without static arguments,
-       which the api's cover drops below a generic declaration w that has no varargs
-       parameter: w with the static arguments at which it takes d's parameter types, found
-       as the export check finds them for w's return type (ExportChecker,
-       returnBelowAtInstance); else null. */
+    /* For a call that names one declaration of an api, without static arguments, the
+       generic declaration that genericCoverAbove gives for it; else null. */
     private GenericCover coveredApiGenericCallTarget(FunctionalRef x) {
         if (!x.getStaticArgs().isEmpty() || x.getNames().size() != 1) return null;
         IdOrOp n = x.getNames().get(0);
@@ -2380,12 +2386,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         ApiIndex ai = env.apis().get(a);
         if (ai == null) return null;
         Set<Function> ds = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(n));
-        if (ds.size() != 1) return null;
-        Function d = ds.iterator().next();
-        if (!plainForCover(d)) return null;
+        return ds.size() == 1 ? genericCoverAbove(a, ds.iterator().next()) : null;
+    }
+
+    /* For a plain declaration d of the api a, which the api's cover drops below a generic
+       declaration w that has no varargs parameter: w with the static arguments at which it
+       takes d's parameter types, found as the export check finds them for w's return type
+       (ExportChecker, returnBelowAtInstance); else null. */
+    private GenericCover genericCoverAbove(APIName a, Functional d) {
+        ApiIndex ai = env.apis().get(a);
+        if (ai == null || !plainForCover(d)) return null;
         Set<Function> all = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(((DeclaredFunction) d).name()));
         if (all.size() < 2 || !all.contains(d)) return null;
-        Function w = ExportChecker.uncoveredAbove(typeAnalyzer, all, d);
+        Function w = ExportChecker.uncoveredAbove(typeAnalyzer, all, (Function) d);
         if (!(w instanceof DeclaredFunction) || w.staticParameters().isEmpty()) return null;
         for (Param p : w.parameters())
             if (NodeUtil.isVarargsParam(p)) return null;
@@ -3124,7 +3137,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // that names it (genericTemplate).
         for (Decl d : x.getDecls())
             if (d instanceof _RewriteFnOverloadDecl)
-                rewrittenSets((_RewriteFnOverloadDecl) d);
+                rewrittenSet((_RewriteFnOverloadDecl) d);
 
         /* Need wrappers for the API, too. */
 
@@ -5540,19 +5553,34 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * its class at the decoration given, the function fn of pkgClass, with the descriptor of
      * the closure field of its instance at the static arguments sargs (a receiver's first,
      * templateStaticArgs), or null for that descriptor where sargs is null.  Where x names an
-     * overload set of this component whose principal member is generic (rewrittenTemplateSet),
-     * the set gives both from its principal member (OverloadSet.templateSchema and
-     * templateFieldDesc), as it writes its template.  Otherwise x names its declaration's own
+     * overload set of this component whose principal member at x's number of parameters is
+     * generic, the set gives both from its principal member (OverloadSet.templateSchema and
+     * templateFieldDesc), as it writes its template; where one generic member alone has that
+     * number, x names that member's own template.  Otherwise x names its declaration's own
      * template, at x's overloading schema, or at arrow where x has none or has Any, and the
      * field has x's overloading type, or no descriptor where x has none.
      */
     private Pair<String, String> genericTemplate(FunctionalRef x, String pkgClass, String fn,
                                                  String decoration, List<StaticArg> sargs, Type arrow) {
-        OverloadSet set = rewrittenTemplateSet(x);
-        if (set != null)
-            return new Pair<String, String>(
-                Naming.genericFunctionPkgClass(pkgClass, fn, decoration, set.templateSchema()),
-                sargs == null ? null : set.templateFieldDesc(sargs));
+        IdOrOp n = x.getNames().get(0);
+        RewrittenSet named = n.getApiName().isSome() ? null : rewrittenSets.get(n.getText());
+        if (named != null) {
+            for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) {
+                OverloadSet set = named.sets.get(count);
+                if (set != null && set.templateSchema() != null)
+                    return new Pair<String, String>(
+                        Naming.genericFunctionPkgClass(pkgClass, fn, decoration, set.templateSchema()),
+                        sargs == null ? null : set.templateFieldDesc(sargs));
+                OverloadSet.TaggedFunctionName g = named.alone(count);
+                if (g != null && !g.getF().staticParameters().isEmpty())
+                    return new Pair<String, String>(
+                        Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(g.getA()),
+                            NamingCzar.apiAndMethodToMethod(g.getA(), g.getF()), decoration,
+                            NamingCzar.makeArrowDescriptor(g.getParameters(), g.getReturnType(), thisApi())),
+                        sargs == null ? null
+                            : NamingCzar.jvmTypeDesc(arrowAt(g.getF(), sargs), thisApi(), Flatten.Role.FIELD));
+            }
+        }
         Option<Type> oschema = x.getOverloadingSchema();
         Type schema = arrow;
         if (oschema.isSome()) {
@@ -5570,27 +5598,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 : NamingCzar.jvmTypeDesc(otype.unwrap(), thisApi(), Flatten.Role.FIELD));
     }
 
-    /*
-     * The overload set that x names, where it is one of this component's overload sets
-     * (OverloadRewriter's _RewriteFnOverloadDecl, by its name) at x's number of parameters,
-     * and its principal member is generic, so that it is written as a template.  Null
-     * otherwise.
-     */
-    private OverloadSet rewrittenTemplateSet(FunctionalRef x) {
-        IdOrOp n = x.getNames().get(0);
-        Type t = x.getInfo().getExprType().unwrap(null);
-        if (n.getApiName().isSome() || !(t instanceof ArrowType)) return null;
+    /* The numbers of parameters that a declaration of the arrow type t can have: the
+       elements of its domain, and one, a parameter of the domain's own type. */
+    private static int[] parameterCounts(Type t) {
+        if (!(t instanceof ArrowType)) return new int[0];
         Type d = ((ArrowType) t).getDomain();
-        int count = !(d instanceof TupleType) ? 1
-            : ((TupleType) d).getVarargs().isNone() ? ((TupleType) d).getElements().size() : -1;
-        for (Decl decl : component.getDecls()) {
-            if (decl instanceof _RewriteFnOverloadDecl &&
-                ((_RewriteFnOverloadDecl) decl).getName().getText().equals(n.getText())) {
-                OverloadSet set = rewrittenSets((_RewriteFnOverloadDecl) decl).get(count);
-                return set != null && set.templateSchema() != null ? set : null;
-            }
-        }
-        return null;
+        return d instanceof TupleType && ((TupleType) d).getVarargs().isNone() ?
+            new int[] { ((TupleType) d).getElements().size(), 1 } : new int[] { 1 };
     }
 
     public void forFunctionalRef(FunctionalRef x) {
@@ -10384,8 +10398,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     public void for_RewriteFnOverloadDecl(_RewriteFnOverloadDecl x) {
         IdOrOp name = x.getName();
         com.sun.fortress.nodes.Type ty = x.getType().unwrap();
-        MultiMap<Integer, OverloadSet.TaggedFunctionName> byCount = rewrittenMembers(x);
-        Map<Integer, OverloadSet> sets = rewrittenSets(x);
+        RewrittenSet named = rewrittenSet(x);
 
         /* The name lists the declarations, so two such nodes of one name, made for calls at
            two arrows, write the same set: the first writes it. */
@@ -10393,18 +10406,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         boolean setWritten = !rewrittenOverloadsWritten.add(nm);
 
         for (Map.Entry<Integer, Set<OverloadSet.TaggedFunctionName>> entry :
-                 byCount.entrySet()) {
-            int i = entry.getKey();
+                 named.members.entrySet()) {
             Set<OverloadSet.TaggedFunctionName> fs = entry.getValue();
             if (fs.size() > 1) {
-                OverloadSet os = sets.get(i);
+                OverloadSet os = named.sets.get(entry.getKey());
                 if (!setWritten) {
                     os.generateAnOverloadDefinition(nm, cw);
                     rewrittenOverloadsWritten.addAll(os.getOverloadSubsets().keySet());
                 }
                 if (ty instanceof ArrowType)
                     forwardToPrincipal(nm, (ArrowType) ty, os);
-            } else if (byCount.size() > 1 && !setWritten) {
+            } else if (named.members.size() > 1 && !setWritten) {
                 forwardToMember(nm, fs.iterator().next());
             }
         }
@@ -10412,46 +10424,47 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The members of the overload set that x declares, each with the api that declares it,
-     * by their number of parameters: the overload rewriter wrote each member's api.
+     * An overload set that the overload rewrite declares (_RewriteFnOverloadDecl): its
+     * members, by their number of parameters; for each number that two or more members take,
+     * the OverloadSet, split, so that its principal member is found, the declaration than
+     * which each other is more specific, at whose signature the set's method is written.
      */
-    private MultiMap<Integer, OverloadSet.TaggedFunctionName> rewrittenMembers(_RewriteFnOverloadDecl x) {
-        Relation<IdOrOpOrAnonymousName, Function> fnrl = ci.functions();
-        MultiMap<Integer, OverloadSet.TaggedFunctionName> byCount =
-            new MultiMap<Integer,OverloadSet.TaggedFunctionName>();
-        for (IdOrOp fn : x.getFns()) {
-            Option<APIName> fnapi = fn.getApiName();
-            PredicateSet<Function> set_of_f;
-            APIName apiname;
-            if (fnapi.isNone()) {
-                apiname = thisApi();
-                set_of_f = fnrl.matchFirst(fn);
-            } else {
-                IdOrOp fnnoapi = NodeFactory.makeLocalIdOrOp(fn);
-                apiname = fnapi.unwrap();
-                ApiIndex ai = env.api(apiname);
-                set_of_f = ai.functions().matchFirst(fnnoapi);
-            }
-            for (Function f : set_of_f)
-                byCount.putItem(f.parameters().size(), new OverloadSet.TaggedFunctionName(apiname, f));
+    private static final class RewrittenSet {
+        final MultiMap<Integer, OverloadSet.TaggedFunctionName> members =
+            new MultiMap<Integer, OverloadSet.TaggedFunctionName>();
+        final Map<Integer, OverloadSet> sets = new HashMap<Integer, OverloadSet>();
+
+        /* The one member of n parameters; null where there are more or none. */
+        OverloadSet.TaggedFunctionName alone(int n) {
+            Set<OverloadSet.TaggedFunctionName> ms = members.get(n);
+            return ms == null || ms.size() != 1 ? null : ms.iterator().next();
         }
-        return byCount;
     }
 
+    /* This component's RewrittenSets, by name, which forComponent builds before the code that
+       names them, at the component's type analyzer; one map for the component and each nested
+       scope's CodeGen. */
+    private final Map<String, RewrittenSet> rewrittenSets;
+
     /*
-     * The overload sets that x declares, one for each number of parameters that two or more
-     * members take, each split, so that its principal member is found, the declaration than
-     * which each other is more specific, at whose signature the set's method is written;
-     * built once for each name, for its declaration (for_RewriteFnOverloadDecl) and for the
-     * references that name it (genericTemplate).  The name lists the members, so every
-     * declaration of one name has the same sets.
+     * The set that x declares, built once for each name, for its declaration
+     * (for_RewriteFnOverloadDecl) and for the references that name it (genericTemplate): the
+     * name lists the members, so every declaration of one name has the same set.  The
+     * overload rewriter wrote each member's api.
      */
-    private Map<Integer, OverloadSet> rewrittenSets(_RewriteFnOverloadDecl x) {
-        String nm = x.getName().stringName();
-        Map<Integer, OverloadSet> sets = rewrittenSetsByName.get(nm);
-        if (sets != null) return sets;
-        sets = new HashMap<Integer, OverloadSet>();
-        for (Map.Entry<Integer, Set<OverloadSet.TaggedFunctionName>> entry : rewrittenMembers(x).entrySet()) {
+    private RewrittenSet rewrittenSet(_RewriteFnOverloadDecl x) {
+        RewrittenSet named = rewrittenSets.get(x.getName().getText());
+        if (named != null) return named;
+        named = new RewrittenSet();
+        for (IdOrOp fn : x.getFns()) {
+            Option<APIName> fnapi = fn.getApiName();
+            APIName apiname = fnapi.unwrap(thisApi());
+            Set<Function> set_of_f = fnapi.isNone() ? ci.functions().matchFirst(fn)
+                : env.api(apiname).functions().matchFirst(NodeFactory.makeLocalIdOrOp(fn));
+            for (Function f : set_of_f)
+                named.members.putItem(f.parameters().size(), new OverloadSet.TaggedFunctionName(apiname, f));
+        }
+        for (Map.Entry<Integer, Set<OverloadSet.TaggedFunctionName>> entry : named.members.entrySet()) {
             if (entry.getValue().size() < 2) continue;
             OverloadSet.AmongApis os = new OverloadSet.AmongApis(thisApi(), x.getName(),
                                                        typeAnalyzer, entry.getValue(), entry.getKey());
@@ -10459,27 +10472,29 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 public Functional above(APIName api, Functional f) {
                     return api.equals(thisApi()) ? null : apiDeclarationAbove(api, f);
                 }
+                public boolean callsGenericAbove(MethodVisitor m, OverloadSet.TaggedFunctionName f, String sig) {
+                    GenericCover g = f.getA().equals(thisApi()) ? null : genericCoverAbove(f.getA(), f.getF());
+                    if (g != null) callGenericCover(m, g, sig, f.getReturnType(), f.getA());
+                    return g != null;
+                }
             });
             os.split(true);
-            sets.put(entry.getKey(), os);
+            named.sets.put(entry.getKey(), os);
         }
-        rewrittenSetsByName.put(nm, sets);
-        return sets;
+        rewrittenSets.put(x.getName().getText(), named);
+        return named;
     }
-
-    /* The overload sets of this component's _RewriteFnOverloadDecl, by name (rewrittenSets),
-       which forComponent builds before the code that names them, at the component's type
-       analyzer; one map for the component and each nested scope's CodeGen. */
-    private final Map<String, Map<Integer, OverloadSet>> rewrittenSetsByName;
 
     /*
      * Where the members of a caller's overload set differ in their number of parameters, a
      * number that one member alone has gets no overload method from the split, and a call
      * that chose that member names the method at its signature: the method nm there calls the
      * member's plain method, or the api's uncovered declaration above a covered one
-     * (apiDeclarationAbove), as a direct call does.
+     * (apiDeclarationAbove), as a direct call does.  A generic member needs none: the call
+     * names its own template (genericTemplate).
      */
     private void forwardToMember(String nm, OverloadSet.TaggedFunctionName f) {
+        if (!f.getF().staticParameters().isEmpty()) return;
         String sig = NamingCzar.jvmSignatureFor(f.getF(), f.getA());
         List<String> args = NamingCzar.parseArgs(Naming.mangleMethodSignature(sig));
         for (String a : args)

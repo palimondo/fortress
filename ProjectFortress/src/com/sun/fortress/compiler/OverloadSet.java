@@ -1532,10 +1532,20 @@ nameTemp + "\n" +
             return null;
         List<StaticArg> args = new ArrayList<StaticArg>();
         for (StaticParam sp : tsp) {
-            if (!(sp.getKind() instanceof KindType)) return null;
-            args.add(NodeFactory.makeTypeArg(NodeFactory.makeVarType(NodeUtil.getSpan(sp), sp.getName().getText())));
+            if (!(sp.getKind() instanceof KindType) && !callersPrincipal(f)) return null;
+            args.add(STypesUtil.staticParamToArg(sp));
         }
         return new StaticTypeReplacer(fsp, args);
+    }
+
+    /*
+     * Whether f is the principal member of a caller's overload set, the declaration that the
+     * checker chose.  It runs at the call's static arguments, those of the template, whatever
+     * their kinds; and where another component declares it, this one can name no table of its
+     * instances.
+     */
+    protected boolean callersPrincipal(TaggedFunctionName f) {
+        return false;
     }
 
     private void invokeArmAtTemplateParams(MethodVisitor mv, TaggedFunctionName f, StaticTypeReplacer atT) {
@@ -3019,11 +3029,14 @@ nameTemp + "\n" +
 
     /**
      * For a caller's overload method: where the arm f names an api declaration that the
-     * api's cover drops, the api's uncovered declaration above it, whose method the arm
-     * calls; else null.
+     * api's cover drops, the api's uncovered plain declaration above it, whose method the arm
+     * calls, else null; and where the one above it is generic, writes the arm's call of that
+     * declaration, at the instance that f's parameter types give it, in place of a method of
+     * signature sig, and answers whether it did.
      */
     public interface CallTargets {
         Functional above(APIName api, Functional f);
+        boolean callsGenericAbove(MethodVisitor mv, TaggedFunctionName f, String sig);
     }
 
     static public class AmongApis extends OverloadSet {
@@ -3033,6 +3046,11 @@ nameTemp + "\n" +
 
         public void setCallTargets(CallTargets targets) {
             callTargets = targets;
+        }
+
+        @Override
+        protected boolean callersPrincipal(TaggedFunctionName f) {
+            return callTargets != null && f.equals(principalMember);
         }
 
         /**
@@ -3059,6 +3077,8 @@ nameTemp + "\n" +
                 if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
                     InstantiatingClassloader.generalizedCastTo(mv,
                             NamingCzar.jvmTypeDesc(f.getReturnType(), f.tagA, Flatten.Role.CAST_TARGET));
+            } else if (callTargets != null && callTargets.callsGenericAbove(mv, f, sig)) {
+                // the call is written
             } else if (sargs != null) {
                 String armName = NamingCzar.ownName(mname, overloadNames.takes(
                         closureClassNameForGenericOverloadArm(f, sargs, ownerName, mname)));
