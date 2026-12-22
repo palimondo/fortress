@@ -7596,17 +7596,23 @@ in the revival's repository.
 that its component makes, and over the type's static parameters where no
 instance fixes the operator; a component that instantiates an imported API's
 trait or object with an operator parameter is checked by the two restrictions.
-The interpreter refuses at load such a method of a trait or object that its
-component instantiates nowhere, beside the component's declarations of each
-operator that it declares
+The interpreter refuses at load such a method, abstract or with a body, of a
+trait or object that its component instantiates nowhere, beside the component's
+declarations of each operator that it declares
 (\nolinkurl{ProjectFortress/tests/OprParamNoInstanceOverloadRefused.fss} in
 the revival's repository), and loads and runs a component that imports an API
 declaring such a trait.
 Departures: the interpreter checks a method of a type that its component
 instantiates only where the program runs a call of the operator that the
-instance passes (row~NEW-D4-1 of the revival's gap ledger), and, where it
-analyses the library, also checks such a method of its own component against
-the library's operators (row~1520); neither implementation judges an instance
+instance passes, so at no operator where each instance passes an operator
+parameter of a declaration around it (row~NEW-D4-1 of the revival's gap
+ledger); it refuses a pair of operators only in the run that analyses their
+component, not in a run that reads the component back from its cache
+(row~342); where it analyses the library, it also checks such a method of its
+own component against the library's operators (row~1520); and it checks an
+operator of a component that has the name of an operator parameter of the
+component against each operator that the component calls, and so refuses valid
+programs (row~NEW-D4-3); neither implementation judges an instance
 that a component makes of an imported API's trait, at an operator that the
 component declares, with that component's declarations of the operator
 (row~NEW-D4-2); the compiled type checker reads a method that a type inherits
