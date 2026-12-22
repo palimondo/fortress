@@ -10,6 +10,7 @@ echo(x: ZZ32): ZZ32 = x + 1
 pick(x: ZZ32): String = "ZZ32"
 two[\X extends Object\](x: X, y: X): String = "generic two"
 opr CIRCLEDAST[\X extends Object\](a: X, b: X): String = "generic opr"
+rim[\X extends Object\](x: X): String = "generic"
 covered[\X extends Object\](x: X): String = "generic"
 lone[\X extends Object\](p: (X, X)): String = "generic"
 duo[\X extends Object\](p: (X, X)): String = "generic"

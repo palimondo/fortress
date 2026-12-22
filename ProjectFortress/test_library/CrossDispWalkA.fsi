@@ -9,6 +9,7 @@ echo(x: ZZ32): ZZ32
 pick(x: ZZ32): String
 two[\X extends Object\](x: X, y: X): String
 opr CIRCLEDAST[\X extends Object\](a: X, b: X): String
+rim[\X extends Object\](x: X): String
 covered[\X extends Object\](x: X): String
 covered(x: ZZ32): String
 lone[\X extends Object\](p: (X, X)): String

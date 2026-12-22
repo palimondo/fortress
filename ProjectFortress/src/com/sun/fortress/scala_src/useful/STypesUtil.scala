@@ -1409,7 +1409,12 @@ object STypesUtil {
    * visible declaration of its name that its argument types can reach, whichever
    * component declares it (P-181), as walk does.  To the applicable overloadings
    * of the candidates are added the other overloadings of fn, its every visible
-   * declaration, whose domain lies below the chosen arrow's, where the set then
+   * declaration, whose domain lies below the chosen arrow's, or, where the chosen
+   * declaration is generic, below its declared domain at some instance and does
+   * not exclude the arrow's: a generic declaration's specificity is read on its
+   * declared domain (P-46), and the arguments' static type, a type parameter of
+   * an enclosing generic among them, bounds its instance alone.  They are added
+   * where the set then
    * holds the declarations of more than one owner, the unit or an api: a
    * declaration of one owner alone is reached by that owner's dispatch method at
    * the chosen declaration's header.  A written static argument has already left
@@ -1434,9 +1439,14 @@ object STypesUtil {
     }
     def owner(o: Overloading) = toOption(o.getUnambiguousName.getApiName).map(_.getText)
     val held = applicable.map(key).toSet
+    val chosen = toOption(applicable.head.getSchema).filter(hasStaticParams(_))
+    def belowDeclared(ty: ArrowType) = !hasStaticParams(ty) && chosen.exists { g =>
+      new OverloadingOracle()(analyzer).lteq(ty, g) &&
+        !analyzer.definitelyExcludes(ty.getDomain, bestArrow.getDomain)
+    }
     val added = toListFromImmutable(fn.getNewOverloadings).filterNot(o => held(key(o))).flatMap {
       case o@SOverloading(_, _, _, Some(ty), _) if ty.getMethodInfo.isNone && !varargs(ty) =>
-        isDynamicallyApplicable(o, bestArrow, Nil, Nil)
+        isDynamicallyApplicable(o, bestArrow, Nil, Nil).orElse(if (belowDeclared(ty)) Some(o) else None)
       case _ => None
     }
     val all = applicable ++ added
@@ -1481,7 +1491,7 @@ object STypesUtil {
         // A call with a type assumption among its arguments keeps its applicable
         // overloadings: it dispatches at the assumed type.  A call whose chosen
         // declaration takes static arguments reaches the plain declarations below
-        // its instance, as any other call does.
+        // it, as any other call does.
         val overloadings =
           if (skipOverloads || sma.args.exists(assumesType)) applicable
           else reachedOverloadings(fn, applicable, bestArrow)
