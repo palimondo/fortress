@@ -87,7 +87,7 @@ The method \VAR{unsigned} converts a value of \EXP{\mathbb{Z}32} to
 \VAR{bitsAsNN32}, \VAR{bitsAsNN64}, \VAR{bitsAsZZ32} and \VAR{bitsAsZZ64} do.
 Each of the five methods is declared on every integer type of 32 or 64 bits and
 on \EXP{\mathbb{Z}} to which it applies, and on no integer type of 8 or 16 bits,
-which converts only by a getter; each
+which has the getters alone for its explicit conversions; each
 returns a value of its result type unchanged: \VAR{narrow} of
 \EXP{\mathbb{Z}32} and of \EXP{\mathbb{N}32}, \VAR{widen} of \EXP{\mathbb{Z}64}
 and of \EXP{\mathbb{N}64}, \VAR{signed} of \EXP{\mathbb{Z}32} and of
@@ -824,7 +824,8 @@ checked shift beside a comparison is written in parentheses, as
 
 The result of \EXP{\VAR{floorAverage}(x,y)} is \EXP{\lfloor (x+y)/2 \rfloor}, and
 the result of \EXP{\VAR{ceilingAverage}(x,y)} is \EXP{\lceil (x+y)/2 \rceil}.
-Every integer type declares both, at its own type, and neither throws
+Every integer type declares both, at its own type, so that a call over two integer
+types answers at the type into which both arguments coerce, and neither throws
 \TYP{IntegerOverflow}: the result lies between the two arguments, also where their
 sum does not fit the type.
 

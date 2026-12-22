@@ -1886,7 +1886,7 @@ in the revival's repository.
 result, and so has \VAR{narrow} of a value that does not fit.
 Both implementations of the revival compute these results on \EXP{\mathbb{Z}32} and
 \EXP{\mathbb{Z}64} for a count of the shifted value's own type, and the interpreter
-on all five types for a count of any integer type; the compiled path, which until it
+on all nine types for a count of any integer type; the compiled path, which until it
 is built on \library\ compiles against a smaller library of its own, declares
 \OPR{LSHIFT} and \OPR{RSHIFT} on \EXP{\mathbb{Z}32} and \EXP{\mathbb{Z}64} only, with
 a count of the shifted value's own type, and no \VAR{shift} (rows~381, 383 and~442
@@ -1911,9 +1911,9 @@ and negative values of \VAR{k} shifts the bits to the right.
 \seclabel{revival-small-integers}
 
 \begin{description}
-\item[Affected sections] \secref{basic-integers}; \secref{basic-rationals}; the
-box on overloading with different static parameters in the appendix of proposed
-features.
+\item[Affected sections] \secref{basic-integers}; \secref{basic-rationals};
+\secref{literals}; the box on overloading with different static parameters in the
+appendix of proposed features.
 \item[Change] The list of the integer types in \secref{basic-integers} names nine
 integer types, eight of fixed size: \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}8},
 \EXP{\mathbb{N}16} and \EXP{\mathbb{N}8} join it, each with the coercions from the
@@ -1929,7 +1929,9 @@ that the types of 8 and 16 bits declare none of \VAR{narrow}, \VAR{widen},
 nine types.
 In \secref{basic-rationals} the number types of the chapter, the coercions into
 \EXP{\mathbb{Q}} and \EXP{\mathbb{R}64}, and the sentence on the coercions from
-\TYP{NaturalNumeral} name the four, and the box on the factory
+\TYP{NaturalNumeral} name the four, \secref{literals} counts them among the twelve
+number types that declare a coercion from \TYP{NaturalNumeral} and the nine
+integer types into which it is exact, and the box on the factory
 \EXP{{array}_{1}} names them among the twelve number types at which it gives a
 \TYP{Vector}.
 \item[Rationale] This change does not follow from route~A.
@@ -1996,8 +1998,11 @@ The checked shift is \VAR{shift} at a fixed width under the rule that an integer
 operation whose result leaves its type throws \TYP{IntegerOverflow}; the revival
 kept the team's glyph, which the team's tests write, and states in the operators
 appendix that it is a shift on the integer types.
-The averages are one body over the bitwise operators in the trait of the integer
-types, which cannot overflow.
+The averages are written over the bitwise operators and a shift by one, which
+cannot overflow; each integer type declares its own pair, as it declares its own
+\OPR{MIN} and \OPR{MAX}, so that a call over two integer types answers at the
+type into which both arguments coerce, as an addition does and as the compiled
+path's library answers it.
 \Library\ declare no \texttt{<<} and \texttt{>>}, the team's compiled shifts that
 read the count modulo the width: \OPR{LSHIFT} and \OPR{RSHIFT} are its bit shifts,
 with the rule of \secref{revival-shifts}.
@@ -3098,11 +3103,12 @@ With \TYP{Number} open to a program's own number types, an abstract
 \EXP{=} on \TYP{Number} built on it would call two different complex numbers
 equal.
 \Library\ now declare the getter \VAR{asRR64} on \EXP{\mathbb{R}64}, \EXP{\mathbb{R}32},
-\EXP{\mathbb{Q}}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{N}32},
+\EXP{\mathbb{Q}}, \EXP{\mathbb{Z}8}, \EXP{\mathbb{Z}16}, \EXP{\mathbb{Z}32},
+\EXP{\mathbb{Z}64}, \EXP{\mathbb{N}8}, \EXP{\mathbb{N}16}, \EXP{\mathbb{N}32},
 \EXP{\mathbb{N}64} and \EXP{\mathbb{Z}}, and no \VAR{asFloat}
 (\nolinkurl{Library/FortressLibrary.fsi};
 \nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi}), and the vector
-norm at each of the eight number types as its element type.
+norm at each of the twelve number types as its element type.
 The revival decided on 9~November 2026 that the numeral types declare none,
 since no value of a numeral type exists when a program runs
 (\secref{revival-numerals}).
@@ -3117,16 +3123,16 @@ library into \EXP{\mathbb{R}64}: a value of an integer type exactly where
 rational as the quotient of the floats of its numerator and denominator;
 \EXP{\VAR{asFloat}(x)} is no longer declared, with no other name in its place.
 On the interpreter and on the compiled code checked against \library, the getter
-is declared at all eight types.
+is declared at all twelve types.
 Until the compiled code moves onto \library, the compiler's own library declares
 \VAR{asRR64} as a method called with parentheses, \EXP{x.\VAR{asRR64}()}, on
 \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32} only.
 Two numbers of different types compare by \EXP{=} where a coercion carries one
-into the other: for each of the library's fourteen coercions between number
+into the other: for each of the library's forty-one coercions between number
 types, the type converted to declares \EXP{=} at the type converted from, and
 that type declares \EXP{=} at the first, each converting the narrower operand as
 the coercion does.
-The library's eleven coercions from the two numeral types have no such pairs,
+The library's fifteen coercions from the two numeral types have no such pairs,
 since no value of a numeral type exists when a program runs
 (\secref{revival-numerals}).
 Two numbers of different types that no coercion joins, as a \EXP{\mathbb{Q}}
@@ -3199,7 +3205,7 @@ A later revision states the section's No Duplicates Rule on the relation without
 every call to which the other is applicable, with a box, and the box on Jan's
 example in the internal document gives that rule as its reason.
 A further revision has that box say that the factory of \library\ gives a
-\TYP{Vector} where its type argument is one of the eight number types and a
+\TYP{Vector} where its type argument is one of the twelve number types and a
 plain array where it is any other type, \TYP{Number} among them: the factory
 called the vector factory at its own type argument, which has no bound, an
 instance that the bound of a \TYP{Vector}'s element type refuses
@@ -5571,7 +5577,7 @@ The full reasoning is in
 \nolinkurl{explorations/reviews/integer-conversions-2026-11-06.md} in the
 revival's repository.
 \item[Effect] The interpreter computes each getter and each method as the text
-states, on all five types, and refuses \VAR{narrow} or \VAR{widen} of a value of
+states, on all nine types, and refuses \VAR{narrow} or \VAR{widen} of a value of
 \EXP{\mathbb{Z}} at the call, which finds no declaration.
 The compiled path, which until it is built on \library\ compiles against a
 smaller library of its own, declares of the getters only \VAR{asZZ32} of
