@@ -1,0 +1,19 @@
+(* An override whose one parameter has the type Any overrides an inherited method of two parameters, since a dotted call's argument type (ZZ32, ZZ32) is a strict subtype of Any, so a call of two arguments runs it (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+component XXXOverrideAnyBesideTwoParamsCompiled
+export Executable
+
+trait T
+  m(a: ZZ32, b: ZZ32): String = "T"
+end
+
+object O extends T
+  override m(x: Any): String = "O"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(O.m(n, n), "O", "the overriding method runs at two arguments")
+    println("PASS")
+  end
+
+end
