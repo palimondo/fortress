@@ -1,0 +1,9 @@
+(*) < on one of the ten pairs of TenPairs.fss. At 386ad87512, against the one library, walk stops, 'Failed to find any matching overload', and the compile is refused, 'Could not check call to operator <'.
+component LtFloat
+export Executable
+run(): () = do
+  n: ZZ64 = 3
+  x: RR64 = 3.0
+  println("n < x " (n < x))
+end
+end

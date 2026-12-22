@@ -1,0 +1,17 @@
+(*) = on the ten pairs of number types that have no type into which both convert, each pair at the value 3, in both orders. At 386ad87512, against the one library, both paths print false twenty times.
+component TenPairs
+export Executable
+run(): () = do
+  a: NN32 = 3
+  b: ZZ64 = 3
+  c: NN64 = 3
+  d: ZZ = 3
+  e: QQ = 3
+  x: RR64 = 3.0
+  y: RR32 = 3.0
+  println("RR64 on the right: NN32 " (a = x) ", ZZ64 " (b = x) ", NN64 " (c = x) ", ZZ " (d = x) ", QQ " (e = x))
+  println("RR64 on the left: NN32 " (x = a) ", ZZ64 " (x = b) ", NN64 " (x = c) ", ZZ " (x = d) ", QQ " (x = e))
+  println("RR32 on the right: NN32 " (a = y) ", ZZ64 " (b = y) ", NN64 " (c = y) ", ZZ " (d = y) ", QQ " (e = y))
+  println("RR32 on the left: NN32 " (y = a) ", ZZ64 " (y = b) ", NN64 " (y = c) ", ZZ " (y = d) ", QQ " (y = e))
+end
+end

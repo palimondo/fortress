@@ -4,11 +4,11 @@
 
 The consequential items that stay after the triages of 2026-11-23 and 2026-12-08, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`). PLAN's order since his decision of 2026-12-22 (P-207; PLAN, "Where we stand", "Next."), climb batch 42, the house-cleaning, having closed: the benchmark system's design with him, then the next batch planned with him by priority, as a fixed list of rungs, from the list for the next planning (PLAN, "Climb batch 42's content"); the optimization work, which starts with the representation program, after the clean-up and the consolidation (P-33). Work that an item below places on that list belongs to no batch.
 
-**Counts**, 56 open items, all consequential:
+**Counts**, 57 open items, all consequential:
 - Before the benchmark suite's design: 1.
 - Before the algebraic layer's design, on the list for the next planning: 1.
 - Before the rungs that open the core and the library to a program's own types: 2.
-- Before the rung of the numeral rule and the generic `=`: 1.
+- Before the rung of the numeral rule and the generic `=`: 2.
 - Before the word rung: 8.
 - Before the rung that changes `mul`'s leaf or measures the knob's value on the landed tree: 1.
 - Before the checker rung that takes R-1348 and R-834: 1.
@@ -36,6 +36,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
 
 **Before the rung of the numeral rule and the generic `=`** (PLAN, "Climb batch 42's content", its line of that name: on the list for the next planning).
 - **713.** One case that the rule leaves to the curator (P-173): `n SEQV 7`. Default: `true` for `n: ZZ64 = 7`.
+- **714.** What `=` does with two numbers whose types no type takes both, as a `ZZ64` and an `RR64`: `false` with no error, as today, or refused, as `<` is. No default on record; the rung leaves it as it is.
 
 **Before the word rung** (PLAN, "Climb batch 42's content": the binary words and the integers restated on them, on the list for the next planning, as his words of 04:59 UTC on 2026-12-18 put them in the batch after 42 or a later run of it, and 42 has closed; and the low-bits forms on the 8- and 16-bit types, which his words of 01:38 UTC deferred until batch 42 landed, so that they now wait for his answer alone; the size conditions' defaults, which rung Z of batch 42's run 1 landed and the words build on).
 - **682.** An open size condition at a call or a coercion: accepted only where the declaration's own clauses state it alike, or left to the instance on both paths. Default: the first, the design's, landed by rung Z of climb batch 42's run 1.
@@ -185,7 +186,7 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - Home: POSITIONS P-12; `coordinator/positions-audit/clarity/evidence/pilot/proposals.md`, "P-12", its question; `coordinator/positions-audit/clarity/evidence/pilot/check.md`, "P-12"; PLAN, phase 4, Q-walk, walk's half of the numeral switch
    - Needed by: Q-walk, the batch that gives walk the checker's static types (PLAN, phase 4, the Q-walk line).
 
-### Numbers and numerals (11)
+### Numbers and numerals (12)
 
 219. **Why did he choose the flat number tower, route A (P-43)?** Route A keeps the exclusion rule, that no type extends two instantiations of one generic trait, and makes the number types siblings under `Number`. Route C, the other way, is a nested number tower under the patents' forest rule, which lets a self-typed generic trait stand at several instantiations along a chain (F-45); F-46 prices a return to it, and P-95 keeps it open. P-43 gives route A's reason: "the flattened prelude is the team's last record of the Fortress way, and its route leads to the POPL 2019 paper, which keeps the rule." His words "the team's last record" were about the other side. On 2026-09-24 at 01:02 UTC, in a message that began "I'm not deciding yet", he weighed the patents' forest rule above the team's implemented flattening, "because that was the teams last record", which pointed to route C. The coordinator then corrected the fact under it: the POPL 2019 paper did not continue the forest route. He chose route A at 14:41 UTC ("Agreed. Route A it is.") and gave no reason. On 2026-09-29 at 12:17 UTC he recalled that the flattening was taken from the compiler's library for performance. Is that why he chose route A? He held P-43 for his answer, so the entry is unchanged.
    - Landed: The entry's reason as it reads. Default: as it reads, until he answers.
@@ -265,6 +266,13 @@ The consequential items that stay after the triages of 2026-11-23 and 2026-12-08
    - The item's second case, `b = 300` for `b: ZZ8`, is answered (part (a)).
    - Home: `reviews/numerals-beside-typed-values-2026-12-22.md`, sections 4.3 and 7; POSITIONS P-168, P-173
    - Needed by: the rung that builds the rule in the checker and in walk (PLAN, "The numeral rule and the generic `=`"), which takes the default unless the curator says otherwise.
+
+714. **Is `=` between two numbers whose types no type takes both silently `false`, or refused, as `<` is?** Ten pairs of the library's number types have no type into which both convert: an `RR64` or an `RR32` beside an `NN32`, a `ZZ64`, an `NN64`, a `ZZ` or a `QQ`, since no such value converts into a float but by a written conversion (P-74). For `n: ZZ64 = 3` and `x: RR64 = 3.0`, `n = x` is `false` on both paths, with no warning; `n < x` is refused, by the compiled checker 'Could not check call to operator <' and by walk when it runs, 'Failed to find any matching overload'. The ten pairs, run in both orders, gave `false` twenty times on each path. The curator's yes to the generic general `=` (P-165) does not change it, by reading: with no type to convert into, both sides stand at a common supertype, where the general `=` is `SEQV`, `false` for two types (P-168).
+   - Landed: `false`, on both paths. No default on record. No decision settles it: P-165 has the program write the conversion, `n.asRR64 = x`, and does not say what happens where it does not. Climb batch 27 left it to a review list, with the general `=`'s own standing (`coordinator/CLIMB-BATCH-27.md`, section 3, fork N7; section 5, "Left out, each with its home"), and no item of this queue took it up.
+   - For refused: the compiler's prelude, the team's later word, has no general `=`, and its checker refuses `z = x` for a `ZZ64` and an `RR64`, 'Could not check call to operator =' (the same record, probe R2); `<` and the other comparisons do so in the one library; and the program that forgets the conversion hears of it. For `false`: the general `=` compares any two values, a string with a number too, and a refusal for numbers alone is a rule of its own. The team's interpreter library compared such a pair by value, through `Number`'s `=`, which left (P-165). The peers split: Julia and Scala convert and compare, Haskell and Rust refuse.
+   - Its cost: `false`, none. Refused: not sized, and no design is on record. The general `=` over any two values takes such a pair, so it has to be kept from two numbers; a generic `=` over `T extends Number` beside it was refused by the checker, 'Invalid overloading of =' (`reviews/numerals-beside-typed-values-2026-12-22.md`, section 5.1), and to drop the general `=` touches at least 19 places of the library's main component (the same, section 5, way 4).
+   - Home: `perf-probes/mixed-equality/`, `TenPairs.fss` and `LtFloat.fss`; POSITIONS P-74, P-165, P-168; F-324
+   - Needed by: the rung of the numeral rule and the generic `=` (PLAN, its line of that name), which writes the general `=` anew; it goes ahead with `false` if no answer has come.
 
 ### Sizes and arrays (10)
 
