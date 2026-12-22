@@ -1,0 +1,57 @@
+(* A numeral beside a typed value at a program's own functions, operator and methods: which declaration runs. *)
+component NumeralOwn
+export Executable
+
+(* one declaration, both parameters ZZ64 *)
+f1(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+(* beside it one that takes the numeral's default *)
+f2(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+f2(a: ZZ64, b: ZZ32): String = "ZZ64 ZZ32"
+(* the same beside a third at the type below in width *)
+f3(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+f3(a: ZZ32, b: ZZ32): String = "ZZ32 ZZ32"
+(* the numeral on the left *)
+f4(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+f4(a: ZZ32, b: ZZ64): String = "ZZ32 ZZ64"
+(* a catch-all beside the type's own *)
+f5(a: Any, b: Any): String = "Any Any"
+f5(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+(* a type whose numerals' default is not among its declarations: the smaller of two unsigned types *)
+f6(a: NN32, b: NN32): String = "NN32 NN32"
+f6(a: NN32, b: NN8): String = "NN32 NN8"
+(* a generic function, whose type parameter the value fixes *)
+g1[\T extends Number\](a: T, b: T): String = "generic"
+g2(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+g2[\T extends AnyIntegral\](a: T, b: ZZ32): String = "T ZZ32"
+(* three parameters: a number, a number of its type, a count *)
+h1(a: RR64, b: RR64, count: ZZ32): String = "RR64 RR64 ZZ32"
+h2(a: RR64, b: RR64, c: RR64): String = "RR64 RR64 RR64"
+h2(a: RR64, b: RR64, c: ZZ32): String = "RR64 RR64 ZZ32"
+
+opr ODOT(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+opr ODOT(a: ZZ64, b: ZZ32): String = "ZZ64 ZZ32"
+
+object Box(v: ZZ64)
+    same(b: ZZ64): String = "own ZZ64"
+    same(b: ZZ32): String = "own ZZ32"
+    pair(a: ZZ64, b: ZZ64): String = "ZZ64 ZZ64"
+    pair(a: ZZ64, b: ZZ32): String = "ZZ64 ZZ32"
+end
+
+run(): () = do
+    n: ZZ64 = 5; u: NN32 = 5; x: RR64 = 5
+    println("f1(n, 7)      " f1(n, 7))
+    println("f2(n, 7)      " f2(n, 7))
+    println("f3(n, 7)      " f3(n, 7))
+    println("f4(7, n)      " f4(7, n))
+    println("f5(n, 7)      " f5(n, 7))
+    println("f6(u, 7)      " f6(u, 7))
+    println("g1(n, 7)      " g1(n, 7))
+    println("g2(n, 7)      " g2(n, 7))
+    println("h1(x, 7, 7)   " h1(x, 7, 7))
+    println("h2(x, 7, 7)   " h2(x, 7, 7))
+    println("n ODOT 7      " (n ODOT 7))
+    println("Box(n).same(7) " Box(n).same(7))
+    println("Box(n).pair(n, 7) " Box(n).pair(n, 7))
+end
+end

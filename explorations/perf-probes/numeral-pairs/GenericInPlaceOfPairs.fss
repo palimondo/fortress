@@ -1,0 +1,31 @@
+(* One generic catch-all in place of a catch-all over (Any, Any) and the declarations for pairs of number types: which one runs. *)
+component GenericInPlaceOfPairs
+export Executable
+eq[\T\](a: T, b: T): String = "generic"
+eq(a: ZZ32, b: ZZ32): String = "ZZ32"
+eq(a: ZZ64, b: ZZ64): String = "ZZ64"
+eq(a: NN8, b: NN8): String = "NN8"
+eq(a: NN32, b: NN32): String = "NN32"
+eq(a: ZZ, b: ZZ): String = "ZZ"
+eq(a: QQ, b: QQ): String = "QQ"
+eq(a: RR32, b: RR32): String = "RR32"
+eq(a: RR64, b: RR64): String = "RR64"
+run(): () = do
+    n: ZZ64 = 7; i: ZZ32 = 7; u: NN32 = 7; b: ZZ8 = 7; x: RR64 = 7; f: RR32 = 0.1; a: Any = n; m: Number = n
+    println("eq(n, i)  ZZ64 ZZ32   " eq(n, i))
+    println("eq(i, n)  ZZ32 ZZ64   " eq(i, n))
+    println("eq(x, i)  RR64 ZZ32   " eq(x, i))
+    println("eq(u, i)  NN32 ZZ32   " eq(u, i))
+    println("eq(x, n)  RR64 ZZ64   " eq(x, n))
+    println("eq(n, 7)              " eq(n, 7))
+    println("eq(7, n)              " eq(7, n))
+    println("eq(u, 7)              " eq(u, 7))
+    println("eq(x, 7)              " eq(x, 7))
+    println("eq(f, 0.1)            " eq(f, 0.1))
+    println("eq(x, 3000000001)     " eq(x, 3000000001))
+    println("eq(i, 0.5)            " eq(i, 0.5))
+    println("eq(a, 7)  Any         " eq(a, 7))
+    println("eq(m, i)  Number ZZ32 " eq(m, i))
+    println("eq(\"s\", 7)            " eq("s", 7))
+end
+end

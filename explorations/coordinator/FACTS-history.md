@@ -21131,3 +21131,7 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-598
 
 2026-12-22 12:50Z · added · from `explorations/reviews/library-special-cases-2026-12-22.md`, "2. The inventory" · by Opus worker on library special cases: the inventory and the count against the team's last tree
+
+### F-599
+
+2026-12-22 13:51Z · added · from `explorations/reviews/numerals-beside-typed-values-2026-12-22.md`, "3. What happens today" · by the review of numerals beside typed values

@@ -1,0 +1,172 @@
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -1122,6 +1122,53 @@
+                                (implicit errorFactory: ApplicationErrorFactory)
+                                 : Option[(List[AppCandidate], Type)] = {
+ 
++    // A numeral paired with a value stands at the value's type. Two arguments
++    // are a pair in a declaration that gives both parameters one type: opr
++    // =(self, other: ZZ64), same[\T\](a: T, b: T), eq(a: Any, b: Any). Such a
++    // declaration takes the numeral at the value's static type, with no
++    // coercion of a value; the most specific of them is the call's. The value
++    // is the nearest to the numeral's left that takes it, else to its right.
++    // A declaration that lies strictly below it stays the call's (atPair).
++    var pairResult: Option[(List[AppCandidate], Type)] = None
++    if (java.lang.Boolean.getBoolean("numeral.pairs") && retry) {
++      def named(t: Type) = t match { case s: TraitSelfType => s.getNamed; case _ => t }
++      def same(a: Type, b: Type) = Formula.isTrue(analyzer.equivalent(named(a), named(b)))
++      val paired: List[Option[(Int, Expr)]] = args.zipWithIndex.map {
++        case (Left(e), i) if NumeralConversion.isNumeral(e) =>
++          val order = (i - 1 to 0 by -1).toList ++ (i + 1 until args.size)
++          order.to(LazyList).flatMap { j => args(j) match {
++            case Left(v) if !NumeralConversion.isNumeral(v) =>
++              getType(v).map(named).flatMap(coercions.buildCoercion(e, _)).map((j, _))
++            case _ => None
++          }}.headOption
++        case _ => None
++      }
++      if (paired.exists(_.isDefined)) {
++        val pairing = preCandidates.filter { pc =>
++          val ps = zipWithDomain(args, pc.arrow.getDomain).map(_._2)
++          val within = analyzer.extend(getStaticParams(pc.arrow), None)
++          ps.size == args.size && paired.zipWithIndex.forall {
++            case (Some((j, _)), i) => Formula.isTrue(within.equivalent(named(ps(i)), named(ps(j))))
++            case _ => true
++          }
++        }
++        if (pairing.nonEmpty) {
++          val at = args.zip(paired).map { case (a, p) => p.map(q => Left(q._2)).getOrElse(a) }
++          val tried = try {
++            STypeCheckerFactory.makeTryChecker(this).typedApplicationOfChecked(pairing, iargs, at, context, mOpName,
++                                                                              fallBackWithoutContext, false)
++          } catch { case _: StaticError => None }
++          tried match {
++            case Some((c :: _, _)) if c.args.zip(at).forall {
++                // no value is converted, nor a numeral a second time
++                case (a, Left(b)) => !a.isInstanceOf[CoercionInvocation] || (a eq b) || b.isInstanceOf[CoercionInvocation] && same(getType(a).get, getType(b).get)
++                case _ => true } => pairResult = tried
++            case _ =>
++          }
++        }
++      }
++    }
++
+     // A candidate, with its declaration's arrow when it is compared on its
+     // declared domain, and whether the promotion instantiated it.
+     type Ranked = (AppCandidate, Option[ArrowType], Boolean)
+@@ -1519,7 +1566,14 @@
+           (if (decided.isDefined) None else tieType(top)).getOrElse(head.getOrElse(sorted.head)._1.arrow.getRange)))
+     }
+ 
+-    numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, false))
++    def schema(c: AppCandidate) = c.overloading.flatMap(o => toOption(o.getSchema)).getOrElse(c.arrow)
++    pairResult match {
++      case Some((p :: _, _)) => numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, true)) match {
++        case r@Some((h :: _, _)) if coercions.moreSpecificDeclared(schema(h), schema(p)) => r
++        case _ => pairResult
++      }
++      case _ => numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, false))
++    }
+   }
+ 
+   /**
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+@@ -3127,7 +3127,22 @@
+     private SingleFcn bestMatch(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) throws Error {
+         if (!finishedSecond && InstantiationLock.L.isHeldByCurrentThread()) bug("Cannot call before 'setFinished()'");
+ 
+-        if (Numerals.anyNumeral(args)) return bestMatchForNumerals(args, someOverloads, ownCoercion);
++        if (Numerals.anyNumeral(args)) {
++            SingleFcn chosen = null;
++            if (Boolean.getBoolean("numeral.pairs")) {
++                try { chosen = bestMatchPaired(args, someOverloads, ownCoercion); }
++                catch (RuntimeException ex) { if (Boolean.getBoolean("numeral.trace")) ex.printStackTrace(); throw ex; }
++            }
++            if (chosen == null) chosen = bestMatchForNumerals(args, someOverloads, ownCoercion);
++            else {
++                SingleFcn other = null;     // a declaration strictly below the pair's stays the call's
++                try { other = bestMatchForNumerals(args, someOverloads, ownCoercion); } catch (FortressException none) { }
++                if (other != null && FTypeTuple.make(other.getDomain()).subtypeOf(FTypeTuple.make(chosen.getDomain())) &&
++                    !FTypeTuple.make(chosen.getDomain()).subtypeOf(FTypeTuple.make(other.getDomain()))) chosen = other;
++            }
++            if (Boolean.getBoolean("numeral.trace")) System.err.println("@@ " + getFnName() + " " + chosen.getDomain() + " " + args);
++            return chosen;
++        }
+ 
+         SingleFcn best = bestMatchInternal(args, someOverloads, true);
+         if (best == null) {
+@@ -3194,6 +3209,62 @@
+         return best;
+     }
+ 
++    /**
++     * A numeral paired with a value stands at the value's type: two arguments
++     * are a pair in an overload that gives both parameters one type, and such
++     * an overload takes the numeral at the value's type, with no coercion of a
++     * value.  The most specific of them, as a call that makes the numerals'
++     * values and dispatches again; null where there is none.  The value is the
++     * nearest to the numeral's left that takes it, else to its right.
++     */
++    private SingleFcn bestMatchPaired(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
++        int n = args.size();
++        int[] partner = new int[n];
++        SingleFcn[] at = new SingleFcn[n];
++        List<FValue> there = new ArrayList<FValue>(args);
++        boolean any = false;
++        for (int i = 0; i < n; i++) {
++            partner[i] = -1;
++            FValue a = args.get(i);
++            if (!Numerals.isNumeral(a)) continue;
++            for (int k = 1; k < 2 * n && partner[i] < 0; k++) {
++                int j = k <= i ? i - k : i + (k - i);
++                if (j < 0 || j >= n || j == i || Numerals.isNumeral(args.get(j))) continue;
++                FType t = args.get(j).type();
++                if (atDefaultType(t, a)) {      // the default is the value's type: nothing to convert
++                    at[i] = Coercions.coercionFor(t, a);
++                    if (at[i] == null) continue;
++                    partner[i] = j;
++                    there.set(i, Numerals.plain(a));    // what the choice below gives already
++                    continue;
++                }
++                if (Numerals.ownCoercionFrom(t, a)) ownCoercion[0] = true;
++                SingleFcn c = Coercions.coercionFor(t, a);
++                if (c == null) continue;
++                partner[i] = j;
++                at[i] = c;
++                there.set(i, Coercions.apply(c, t, a));
++                any = true;
++            }
++        }
++        if (!any) return null;
++        List<Overload> pairing = new ArrayList<Overload>();
++        for (Overload o : someOverloads) {
++            if (genericOf(o.getFn()) != null || pairs(o.getFn().getDomain(), partner)) pairing.add(o);
++        }
++        SingleFcn f = pairing.isEmpty() ? null : bestMatchInternal(there, pairing, true);
++        if (f == null || f instanceof Coercions.CoercedCall || !pairs(f.getDomain(), partner)) return null;
++        return new Coercions.CoercedCall(f, at, this);
++    }
++
++    private static boolean pairs(List<FType> domain, int[] partner) {
++        if (domain.size() != partner.length) return false;
++        for (int i = 0; i < partner.length; i++) {
++            if (partner[i] >= 0 && domain.get(i) != domain.get(partner[i])) return false;
++        }
++        return true;
++    }
++
+     /** Whether t is the type of the numeral a's default. */
+     private static boolean atDefaultType(FType t, FValue a) {
+         return t == Numerals.plain(a).type();
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java
+@@ -543,6 +543,8 @@
+                 if (coercions[j] != null) {
+                     res.set(j, apply(coercions[j], Useful.clampedGet(domain, j).deRest(), oargs.get(j)));
+                 }
++                else if (Boolean.getBoolean("numeral.pairs") && Numerals.isNumeral(oargs.get(j)))
++                    res.set(j, Numerals.plain(oargs.get(j)));   // it stands at its default: no numeral at the dispatch that follows
+             }
+             return res;
+         }

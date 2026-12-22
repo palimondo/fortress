@@ -1,0 +1,23 @@
+(* The time of n = 7 beside n = seven, with n and seven: ZZ64, in one run, in turns: the numeral's comparison at ZZ32 widens it each time. *)
+component EqCost
+export Executable
+atNumeral(n: ZZ64, reps: ZZ32): ZZ32 = do
+    i: ZZ32 := 0; hits: ZZ32 := 0
+    while i < reps do if n = 7 then hits := hits + 1 end; i := i + 1 end
+    hits
+end
+atType(n: ZZ64, seven: ZZ64, reps: ZZ32): ZZ32 = do
+    i: ZZ32 := 0; hits: ZZ32 := 0
+    while i < reps do if n = seven then hits := hits + 1 end; i := i + 1 end
+    hits
+end
+run(): () = do
+    n: ZZ64 = 7; seven: ZZ64 = 7; reps: ZZ32 = 3000000
+    for r <- seq(1:6) do
+        t0 = nanoTime(); a = atNumeral(n, reps)
+        t1 = nanoTime(); b = atType(n, seven, reps)
+        t2 = nanoTime()
+        println("round " r ": n = 7 " ((t1 - t0) DIV 1000) " us, n = seven " ((t2 - t1) DIV 1000) " us, " (a = b))
+    end
+end
+end

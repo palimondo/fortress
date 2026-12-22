@@ -1,0 +1,36 @@
+(* What a comparison with a numeral answers, for a number that holds that numeral. *)
+component NumeralValues
+export Executable
+run(): () = do
+    f: RR32 = 0.1; g: RR32 = 0.5; h: QQ = 0.1; x: RR64 = 0.1
+    println("f: RR32 = 0.1;  f = 0.1     " (f = 0.1))
+    println("                0.1 = f     " (0.1 = f))
+    println("                f =/= 0.1   " (f =/= 0.1))
+    println("                f <= 0.1    " (f <= 0.1))
+    println("                f >= 0.1    " (f >= 0.1))
+    println("                f < 0.1     " (f < 0.1))
+    println("                f > 0.1     " (f > 0.1))
+    c: RR32 = 0.1
+    println("                f = c, c: RR32 = 0.1  " (f = c))
+    println("                case f of 0.1  " (case f of 0.1 => "taken"; else => "not taken" end))
+    println("g: RR32 = 0.5;  g = 0.5     " (g = 0.5))
+    println("h: QQ = 0.1;    h = 0.1     " (h = 0.1))
+    println("x: RR64 = 0.1;  x = 0.1     " (x = 0.1))
+    n: ZZ64 = 7; u: NN32 = 7; w: NN64 = 7; b: ZZ8 = 7
+    println("n: ZZ64 = 7;    n = 7       " (n = 7))
+    println("u: NN32 = 7;    u = 7       " (u = 7))
+    println("w: NN64 = 7;    w = 7       " (w = 7))
+    println("b: ZZ8 = 7;     b = 7       " (b = 7))
+    bigx: RR64 = 3000000001; near: RR64 = 3000000000
+    println("bigx: RR64 = 3000000001;  bigx = 3000000001   " (bigx = 3000000001))
+    println("                         big <= 3000000001 AND big >= 3000000001  " ((bigx <= 3000000001) AND (bigx >= 3000000001)))
+    println("near: RR64 = 3000000000; near = 3000000001  " (near = 3000000001))
+    println("n: ZZ64 = 7;    n SEQV 7    " (n SEQV 7))
+    y: RR64 = 1.1; e: RR32 = 1.1
+    println("y: RR64 = 1.1;  y^3 " (y^3) "  y^3.0 " (y^3.0) "  y^m, m: ZZ32 = 3 " (do m: ZZ32 = 3; y^m end))
+    println("e: RR32 = 1.1;  e^3 " (e^3))
+    a: Any = n; m: Number = n
+    println("a: Any holds the ZZ64 7;    a = 7  " (a = 7))
+    println("m: Number holds the ZZ64 7; m = 7  " (m = 7))
+end
+end
