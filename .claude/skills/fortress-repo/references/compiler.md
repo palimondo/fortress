@@ -196,7 +196,7 @@ Each bullet gives the checker's rule where the gaps need it, then its gaps, wher
 
 `Shell.java` dispatches `bin/fortress <command>`.
 
-- To see what an early phase makes of a program, stop after that phase: `parse` (a syntax check), `disambiguate`, `grammar`, `desugar` or `typecheck`. Run the last four with a private caches folder: set `FORTRESS_CACHES` to a folder in your `tmp/`. A later `compile` takes the entries that they leave as its own. It then writes no jar, and the old program runs (ledger R-757, R-1614).
+- To see what an early phase makes of a program, stop after that phase: `parse` (a syntax check), `disambiguate`, `grammar`, `desugar` or `typecheck`. Give the last four a private caches folder, for that command only: `FORTRESS_CACHES=<tree>/tmp/phases ../bin/fortress typecheck <path>/P.fss`. In a shared folder, a later `compile` takes the entries that they leave as its own. It then writes no jar, and the old program runs (ledger R-757, R-1614).
 - `unparse` prints the syntax tree back as Fortress source. Use it to see what a desugaring made.
 - `link` compiles what a program needs, the library too, and then the program (`build-and-caches.md`, "The library order"). It is also the `link` step of a compiled `.test` file. `api` writes a component's api. `test` runs a program's `test` declarations under walk.
 - The command chooses the library. Walk and `test` call `Shell.useInterpreterLibraries()`. Every other command calls `useCompilerLibraries()`. Each call points `WellKnownNames` and `Types` to its prelude, and sets the desugaring switches. With `FORTRESS_LIBRARY=one`, `useCompilerLibraries()` points them to the one library (`Shell.java:377-388`).
@@ -204,7 +204,7 @@ Each bullet gives the checker's rule where the gaps need it, then its gaps, wher
 ## Running
 
     cd ProjectFortress
-    ../bin/fortress compile <path>/P.fss    # link in place of compile, if a build started the caches again
+    ../bin/fortress compile <path>/P.fss    # `link` if the caches are empty, or you edited a component that P imports
     ../bin/fortress run P [args]
 
 A small program compiles in about 5 s and runs in about 1 s.
