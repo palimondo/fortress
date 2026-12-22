@@ -11,9 +11,9 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd) ; export OUT=$(realpath -m "${1:?usage: run.sh OUT [CACHES]}") ; mkdir -p "$OUT" ; cd "$OUT"
 . "$HERE/env.sh"
 [ -n "${2:-}" ] && [ ! -d caches-one ] && cp -a "$2" caches-one
-cp "$HERE"/*.fss . ; PROGS="NumeralOwn NumeralValues GenericInPlaceOfPairs OwnNumber EqCost"
+cp "$HERE"/*.fss . ; PROGS=${PROGS:-NumeralOwn NumeralValues GenericInPlaceOfPairs OwnNumber EqCost}
 for part in ${PARTS:-programs matrix} ; do case $part in
-programs) for p in $PROGS ; do echo "== $p, walk" ; pre $p.fss 2>&1 | grep -v ^Naive
+programs) for p in $PROGS ; do [ $p = EqCost ] || { echo "== $p, walk" ; pre $p.fss 2>&1 | grep -v ^Naive ; }   # EqCost times JIT code
             echo "== $p, compiled against the one library" ; one compile $p.fss
             [ -e caches-one/bytecode_cache/fortress.FortressLibrary.jar ] && one run $p ; done ;;
 matrix)   for m in "MxA ZZ64,NN32,RR64,ZZ8" "MxB ZZ32,NN64,RR32,ZZ16" "MxC ZZ,QQ,NN8,NN16" "Edges $HERE/edges.txt" ; do set -- $m
