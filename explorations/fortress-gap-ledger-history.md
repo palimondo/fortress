@@ -23693,3 +23693,153 @@ note added
 rewritten
 
 | 1069 | `ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic` can time out at its barrier: four tasks forked from the primordial task of a pool of exactly four threads must wait at a `CyclicBarrier(4)` at once, a schedule that the pool need not give; alone it passes in 0.08 s | NEGATIVE-BOUNDED | implementation gap (tests) | silent | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java` | climb batch 33 rung Q | Seen twice: in testFast at `3f3984e82f`, load 9 to 12 on 4 CPUs, 'took 60.01 sec … java.lang.AssertionError'; at climb batch 42c's gate at `7030dbaf41`, load 1.66 to 4.91, 'TimeoutException' at `:207`. At `369be63bc` the barrier is `ArrayStoreJUTest.java:205`, the forks and in-order joins `:219-220`; the primordial task holds one of the four threads while it joins. The cause is inferred from the code, and no run shows it: the joiner may run a queued task itself, or block while a stolen task waits at the barrier and the fourth stays queued. Alone, `ant testOnly -DtestPattern=ArrayStoreJUTest`: 8 run, 0 failures. The class reaches no code generator or class loader. |
+
+### Row 1600
+
+closed by 802b5fccb
+
+| 1600 | the one library's `Object.asDebugString` gives the article `a` before a type name that starts with a capital `A`, `E`, `I` or `O`, as `a EqualTo: EqualTo`, since it compares the name's first character with the lowercase `a`, `e`, `i` and `o` only, on both paths | NEGATIVE-VERIFIED | library bug (library) | silent | none | items 707 and 708 research | siblings: 363. `ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:43-44` at 8d7128af67: `firstChar = ilk[0]` and `if firstChar = 'a' OR: firstChar = 'e' OR: firstChar = 'i' OR: firstChar = 'o' then "an " else "a " end`; `ilkName` spells the declared type name, capitalised. Walk, and compiled under the one library, at 8d7128af67: `a EqualTo: EqualTo`, `a Owl: Owl`, `a Apple: Apple` for the library's `EqualTo` and a program's `object Owl` and `object Apple`. It bears on the team's `one_library_tests/ComparisonTest1.fss:35`. Repair: test the first character lowercased. |
+
+### Row 1559
+
+closed by 802b5fccb
+
+| 1559 | the one library's `Comparison` declares no `asExprString`, so `LessThan.asExprString` is `no expression for LessThan` on both paths, where the compiler's prelude answers `LessThan`, an expression equal to the value; the team's `one_library_tests/ComparisonTest1` stops there, at `:28` | NEGATIVE-VERIFIED | implementation gap (library) | silent | none | climb batch 42b rung S | siblings: R-1206, R-363. The prelude's `Comparison` declares `getter asExprString(): String = self.asString` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1451`); the one library's (`Library/FortressLibrary.fss:133-148`) inherits `Object`'s `"no expression for " self.asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:47-48`), whose api says the text "when considered as Fortress expression, will equal self" (`FortressBuiltin.fsi:36`). At bd55efb79b, in `ProjectFortress/`, `../bin/fortress one_library_tests/ComparisonTest1.fss`: `FAIL: Assertion failed!` at `:28:3-37`; compiled, the same. Repair: the prelude's getter in the one library's `Comparison`. |
+
+### Row 1561
+
+closed by 802b5fccb
+
+| 1561 | the one library's api declares no lazy meet of comparisons, `opr SQCAP(self, other:()->Comparison)`, which its component declares and the compiler's prelude exports, so the compiled checker refuses `a SQCAP (fn (): Comparison => b)` and `a SQCAP: b` under the one library, where walk runs them | NEGATIVE-VERIFIED | implementation gap (library) | silent | none | climb batch 42b rung S | siblings: R-1000, R-841. `Library/FortressLibrary.fss:146`, `:156` declare it on `Comparison` and `Unordered`; the api's `Comparison` (`Library/FortressLibrary.fsi:101-110`) declares the lazy `LEXICO` and not the lazy meet, which the prelude's api does (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:672`). At 42a20dcb3e, `FORTRESS_LIBRARY=one bin/fortress compile` of `m(a: Comparison, b: Comparison): Comparison = a SQCAP (fn (): Comparison => b)`: 'Could not check call to operator SQCAP', 1 error; walk answers the meet's table; at 2350a5d511 `SYMMETRIC_PARTIAL` the same. Repair: the line in the api's `Comparison`. |
+
+### Row 1565
+
+closed by c870dfca0
+
+| 1565 | the 8- and 16-bit integer types `ZZ8`, `ZZ16`, `NN8` and `NN16` declare no implicit coercion into `RR64`, though every value of each is exact there and the curator's rule makes such an exact conversion implicit: `z16 + r` for `z16: ZZ16` and `r: RR64` is refused | NEGATIVE-VERIFIED | implementation gap (library) | `basic/conversions-coercions.tex`, "Principles of Coercion" | ProjectFortress/tests/SmallIntegerTypes.fss | climb batch 42 rung I | siblings: 575. `RR64` coerces from `ZZ32` alone of the integer types (`Library/FortressLibrary.fsi:296`); walk at 8d7128af67: 'Failed to find any matching overload, args = (3: ZZ16,0.5:RR64)'; `x.asRR64` writes it (`dMax.asRR64` in the test). By the decision, an exact conversion into a float is a coercion into `RR64` where it leaves the narrowest common type one: the four edges do, `ZZ16` with `NN16` meeting at `ZZ32` (`explorations/reviews/items-21-281-2026-12-20.md`, section 4); none into `RR32`. Repair: `RR64`'s `coerce` from each, `= x.asRR64`, with `=` both ways, as for `ZZ32` (section 6). |
+
+### Row 1584
+
+closed by 4376d876e
+
+| 1584 | the compiled checker does not hold an object's size condition as stated inside its own coercions, as it does inside its methods: in a coercion of `object Box[\nat k\](w: ZZ32) where { k < 4 }`, `g(x)` for `g[\nat n\](v: Vec[\n\]): ZZ32 where { n < 4 }` is refused, 'k < 4, which nothing here states' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42c rung Z3 | siblings: 1585. The default met here: a condition open at a call is met where a clause around it states it alike, and the object's where clause is around its coercion. The same call in a method of Box compiles; walk runs the program, prints 3 and PASS. Probe, compiled on the prelude: `coerce(x: Vec[\k\]) = Box[\k\](g(x))` and `m(x: Vec[\k\]): ZZ32 = g(x)` in Box, `b: Box[\3\] = Vec[\3\](7)` in run(): `bin/fortress compile P.fss` refuses the coercion's call alone, at 47ec9dd496 and at eae2497ba5. An inferred constructor call `Box(x)` there is refused the same way. |
+
+### Row 1585
+
+closed by 4376d876e
+
+| 1585 | the compiled checker decides an object's size condition at a constructor call whose static arguments it infers, and leaves it to the instance at one that writes them: in `mk[\nat j\](v: Vec[\j\]): Any`, `Box(v)` is refused, 'j < 4, which nothing here states', `Box[\j\](v)` compiles; walk runs both | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42c rung Z3 | siblings: 1584. `object Box[\nat k\](v: Vec[\k\]) where { k < 4 }`. The type environment's constructor arrow carries the object's where clause (`typechecker/staticenv/STypeEnv.scala:249-258`), which unmetCondition decides at an inferred call; `STypesUtil.makeArrowFromFunctional` gives a constructor's arrow none, as the object's conditions are decided where its type is used, which a written call is (TypeWellFormedChecker: closed, 'Ill-formed type'; open, left to the class loader). Open: the default for an open condition at a call, the curator's. |
+
+### Row 1586
+
+closed by 4376d876e
+
+| 1586 | the compiled checker does not decide a generic function's size condition at a reference whose static arguments are written and that is passed as a value: `app(g[\1\])` for `g[\nat n\](): ZZ32 where { n > 1 } = n` and `app(f: () -> ZZ32): ZZ32 = f()` compiles and runs, printing 1 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42c rung Z3 | siblings: R-1539. Walk refuses the reference, 'Function g is not applicable: its where clause requires 1 > 1.'. The written arguments instantiate the reference's arrow with its size comparisons kept (`scala_src/useful/STypesUtil.scala:494-514`, clearStaticParams, at eae2497ba5), and only `Functionals.checkApplicable` decides them, where an arrow is applied: a local bound to the reference, `h = g[\1\]`, is refused at its call `h()`, 'requires 1 > 1.', not at the reference. Probe at eae2497ba5: `bin/fortress compile P.fss` exits 0 and `bin/fortress run P` prints 'REACHED' and 1; `bin/fortress P.fss` exits 1. At 47ec9dd496 the checker accepted both programs. |
+
+### Row 1595
+
+closed by 4376d876e
+
+| 1595 | on the compiled path the class loader stops with `NumberFormatException`, 'Illegal embedded sign character', where it makes an instance that reads as a value a size that is a power at a negative exponent, `isz[\2^e\]` at `e = -1` for `isz[\int k\](b: IBox[\k\]): ZZ32 = k`, not refusing that size | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | `ProjectFortress/tests/NatPowerNegativeExponentWalk.fss` | climb batch 42c's merged-diff review | siblings: 1563, 1564. The loader's stamp of a size read as a value parses the instance's size as a number before `Naming.sizeOutOfKind` fits it (`runtimeSystem/MethodInstantiater.java:225` at 7030dbaf41); a power that `Naming.sizeOp` leaves uncomputed is no numeral there. Walk refuses the program at load, 'The static argument 2^-1 is out of range for a nat parameter'. The gate's step 7 at 7030dbaf41, both libraries: the compile exits 0, 'compiled, not refused as its .test names', and the run dies, 'Caused by: java.lang.NumberFormatException: Illegal embedded sign character' at `MethodInstantiater.visitMethodInsn`. |
+
+### Row 1492
+
+closed by 5de6ed842
+
+| 1492 | a compiled call whose chosen declaration is an imported generic one never runs the caller's own more specific plain declaration: `ident(s)` at `s: Object = Sq(1)`, with api `GenTab`'s `ident[\T extends Object\](x: T): T` and the component's own `ident(x: Sq): Sq`, runs the generic body | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | explorations/reviews/jvm-name-collisions-2026-12-17/probes/generated-names/xcomp/GenTabMix2.fss | the review of colliding JVM names | siblings: R-1306. Compile `GenTab.fss` first, from `xcomp/`. At 2a995cfa23 compiled prints `sq1`, walk `sq101`. R-1306 is the case where the plain declaration is another component's. With the three declarations in one component (`GenTabOne.fss` beside it), the compiled run prints `sq101`. It runs through R-1306's mechanism: at inferred static arguments the checker keeps the applicable set, the generic alone (`STypesUtil.scala:1484-1487` at 8d7128af67), so the call names the generic's owner's template (`compile-ladder/plan-42/probes/c6-mechanism/REPORT.md`, section 3). |
+
+### Row 1306
+
+closed by 5de6ed842
+
+| 1306 | a compiled call whose chosen declaration is generic, its static arguments inferred, never runs another component's more specific plain declaration: `q(o)` at `o: Object = 3`, with one api's `q[\T\](x: T)` and another's `q(x: ZZ32)`, runs the generic body | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/CrossComponentDispatchGenericReach.test | climb batch 38c rung D, its skeptic | siblings: 1141, 537. The checker keeps such a call's applicable set (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1295-1297` at b3d243863a): a caller's overload method with a generic member dies at run time, 'Unable to read serialized data' for its class, as rung D's dispatch did before 984b73ce80. Walk prints 'ZZ32'; the base's compiled run 'generic'. The guard's cause (c6-mechanism probe, section 3.3): a caller's set with a generic member is named by the call at its members' intersection schema and written at its generic member's; its name's comma and dot break the class loader; a loose juxtaposition's second check reads inferred static arguments as written. |
+
+### Row 1596
+
+closed by 54a7b190c
+
+| 1596 | under walk, an `opr`-parameter method of a type that its component instantiates nowhere is not held to the overloading rules with its component's operators: `opr OP(self, y: ZZ32): ZZ32` in `trait Baz[\opr OP\]` beside `opr OTIMES(a: Any, b: ZZ32): String` loads and runs | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Operator Parameters" | none | the run-3 questions research | siblings: 1502, 1520, 342. The checker refuses it at `OTIMES`, 'For OTIMES, the return type of (Baz[\OTIMES\], ZZ32)->ZZ32 ... should be a subtype of the return type of (Any, ZZ32)->String', by its reading of the rule, settled from the team's sources: at each instance at the operator it passes, and over the type's parameters at every operator of the unit where no instance fixes it. At 8d7128af67 walk with a filled cache prints `t`; with an empty cache it refuses the program against the library's juxtaposition (R-1520), not `OTIMES`. Program `P2NoInstCall`: `explorations/reviews/run3-questions-2026-12-20.md`, section 5. |
+
+### Row 1597
+
+closed by 54a7b190c
+
+| 1597 | under walk, a component that imports an api declaring a trait with an `opr`-parameter method stops at its first call, also with no instance of the trait: `println("imported")` stops, '** bug! Failed to find overload member OP for _RewriteFnOverloadDecl' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Operator Parameters" | none | the run-3 questions research | siblings: 1519, 1157. `bin/fortress OprB6.fss` at 8d7128af67, the api `OprA2.fsi` declaring `trait Baz[\opr OP\]` with `opr OP(self, y: ZZ32): ZZ32`: the message above at `OprB6.fss:4:13-30`; the base 47ec9dd496 stops the same way on `OprB3.fss` (the research's run). The same trait declared in the program's own component runs. Programs `OprA2.fsi`, `OprA2.fss`, `OprB6.fss`: `explorations/reviews/run3-questions-2026-12-20.md`, section 5. |
+
+### Row 1598
+
+closed by 54a7b190c
+
+| 1598 | the compiled checker crashes, `OptionUnwrapException` in `STypesUtil.gatherMethods`, on a component that instantiates a trait with an `opr` parameter that an imported api declares: `object Qux extends Baz[\OCIRC\]` for the api's `trait Baz[\opr OP\]` with `opr OP(self, y: ZZ32): ZZ32` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | none | the run-3 questions research | siblings: 1569, 1571. `fortress typecheck OprB3.fss` at 8d7128af67: 'edu.rice.cs.plt.tuple.OptionUnwrapException', at `STypesUtil.gatherMethods` (`scala_src/useful/STypesUtil.scala:1877`) from `allMethods` (`:1868`) and `OverloadingChecker.providedBy` (`scala_src/typechecker/OverloadingChecker.scala:781`), which climb batch 42c's rung D3 added; the base before it, 47ec9dd496, exits 0 (the research's run). Programs `OprA2.fsi`, `OprA2.fss`, `OprB3.fss`: `explorations/reviews/run3-questions-2026-12-20.md`, section 5. |
+
+### Row 1599
+
+closed by 54a7b190c
+
+| 1599 | the compiled checker refuses a component that imports an api declaring a trait with an `opr`-parameter method and declares a top-level operator of its own, 'Operator not found', at the api's method: `opr OTIMES(a: ZZ32, b: ZZ32): String` beside `object Qux extends Baz[\OTIMES\]` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | none | the run-3 questions research | siblings: 1569, 1598. `fortress typecheck OprB5.fss` at 8d7128af67, and at 47ec9dd496 by the research's run: 'OprA2.fsi:3:7-8: Operator not found: ...OprA2.fsi:3:3-4:1', 'File OprB5.fss has 1 error.' The program is valid: `ZZ32` excludes `Baz[\OTIMES\]`. Without its own operator the importer gets the checker's crash on an imported `opr` trait instead (R-1598). Programs `OprA2.fsi`, `OprA2.fss`, `OprB5.fss`: `explorations/reviews/run3-questions-2026-12-20.md`, section 5. |
+
+### Row 1578
+
+closed by 124078e48
+
+| 1578 | the library's trait `Map` declares `member(x: Key): Maybe[\Val\]` beside `member(x: Key, v: Val): Val`, which the rules refuse over every instance: where `Key` holds a pair the second is more specific and `Val` is not below `Maybe[\Val\]`; the checker refuses `Library/Map.fss`; walk loads it | NEGATIVE-VERIFIED | implementation gap (library) | `advanced/overloading.tex`, "Subtype Rule" | none | climb batch 42c rung W3 | siblings: 1577, 1545. `FORTRESS_LIBRARY=one fortress typecheck Map.fss` on a copy: 'Invalid overloading of member in trait Map', 1 error. At 8d7128af67 walk runs the second for a one-argument call: `m.member(p)` is `7`, a `ZZ32`, for `m: Map[\Any, ZZ32\]` and `p: Any = ("b", 7)`; the library makes that instance (`Library/QuickCheck.fss:1069`). Repair, settled from the team's sources (`explorations/reviews/run3-questions-2026-12-20.md`, sections 3.4 and 5, program `MapPairKey`): the two-argument `member` removed, its callers `m.member(k).getDefault(v)`, `IntMap` and `PrefixMap` following `Map`. |
+
+### Row 1577
+
+closed by 124078e48
+
+| 1577 | under walk, an object's two dotted methods of different numbers of parameters are not read by the Subtype Rule: `m(x: Any): String` beside `m(a: ZZ32, b: ZZ32): ZZ32` in `object O` loads, and `O.m(n, n)` runs the second; the compiled checker accepts the object too | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | none | climb batch 42c rung W3 | siblings: 1551, 1545. A dotted call's tuple `(ZZ32, ZZ32)` lies below `Any` (`basic/overloading.tex`, "Applicability to Dotted Method Calls"), so the second is more specific and `ZZ32` must lie below `String`. Walk reads two lengths only over a generic object's instances (`OverloadedFunction.refuseOverInstances`); read at every object and instance, as `b21c822cc6` did, it refuses the library's `Map` (R-1578), whose repair comes first (`explorations/reviews/run3-questions-2026-12-20.md`, section 3.4). Probe `object O`: walk prints `6`, `any`; `FORTRESS_LIBRARY=one fortress typecheck` exits 0, though it refuses the top-level form (R-1551). |
+
+### Row 1567
+
+closed by 124078e48
+
+| 1567 | the compiled checker accepts dotted methods that the Return Type Rule refuses where one's lone parameter has the type `Any`: `m(x: Any): String` beside `m(): ZZ32`, or beside `m(a: ZZ32, b: ZZ32): ZZ32`, in `object O`, though `O.m()` and `O.m(1, 2)` each run the more specific `m`, of `ZZ32` | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 42c rung D2's skeptic | siblings: 1543, 1544, 1551. A dotted call's argument is one type, `()` for none (`basic/overloading.tex`, "Applicability to Dotted Method Calls"), and `Any` holds `()` and every tuple, so the other `m` is the more specific and `ZZ32` is not below `String`. `OverloadingChecker.atOneParameter` groups only a lone parameter of a type parameter's type, and the Return Type Rule reads the written arrows (R-1544), so each pair is read at two lengths. At daa993bff9 `fortress typecheck` exits 0 on each; walk loads each and prints `7` (R-1551's cause). |
+
+### Row 1646
+
+closed by 124078e48
+
+| 1646 | under walk, the load check of a generic object's own dotted methods over every instance read a method that leaves out a parameter type at `Any`, not at the type of the declaration that it implements: `tag(x): ZZ32` implementing `tag(x: Readable): ZZ32` beside `tag(y: T): String` was refused | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/tests/MethodTypesFromImplementedWalk.fss` | climb batch 42d rung W4 | siblings: 1552. `Constructor.checkGenericObjectDottedMethods` (`Constructor.java:825-849` at e95e207f4e) made each method from its declaration, so walk refused `object Holder[\T extends Writable\]` extending `Tagged`, `Writable excludes { Readable }`: 'Overloading of tag(y:T) ... and tag(x) ... Any->ZZ32 ... fails the Return Type Rule'; the compiled checker accepts it. Repaired by typing the methods by `typedFromImplemented` (3c070f402f). |
+
+### Row 1516
+
+closed by b335c9cf2
+
+| 1516 | both paths load a type that declares a dotted and a functional method of one name in its own body, `m(x: String)` beside `m(self, x: ZZ32)`, or a field beside a functional method of its name, and a type below it that inherits the pair from it alone; `O.m("s")` and `m(O, a)` each run | NEGATIVE-VERIFIED | implementation gap (checker) | `advanced/overloading.tex`, "Principles of Overloading" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/RvDottedAndFunctionalOneBody.fss | the dispatch edge-suite design's review | siblings: 1517. Name binding refuses the pair on both paths where one is inherited and its members come from two bodies or more (`tests/DottedAndFunctionalOneNameRefused`), not a pair of one body. The letter, "either directly or by inheritance", refuses it, the reading that the team's sources settle (`explorations/reviews/run3-questions-2026-12-20.md`, section 4.4): the repair restores `3f7d8ea903`'s condition, and the team's `compiler_tests/XXX9c` pins two more errors at `Compiled9.c.fss:77:8`, 38 in all. Field: `explorations/compile-ladder/rung-walk-load-check-overloads/probes/FieldBesideFunctionalMethod.fss`. |
+
+### Row 1589
+
+closed by b335c9cf2
+
+| 1589 | both paths refuse an object whose hidden field `x` stands beside an inherited method `x(s: String)`, 'Getter/setter declarations should not be overloaded with method declarations.', though a hidden field declares no getter | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/traits.tex`, "Abstract Field Declarations" | none | climb batch 42c rung G2 | "A field declared with modifier hidden has no implicit getter method", and the field shadows the inherited method inside the object (`basic/declarations.tex`, "Reach and Scope of Declarations"). `ExprDisambiguator.checkAccessorsBesideInherited` counts every field as a getter (`ExprDisambiguator.scala:1037-1048` at 55114c94f4), where the desugarer makes none for a hidden one (`DesugaringVisitor.java:301-303`). `bin/fortress P.fss` for `object O(hidden x: ZZ32) extends Q`, `Q` declaring `x(s: String)`, prints 'P.fss:6:17: Getter/setter declarations should not be overloaded with method declarations.' on the base and the rung's code. |
+
+### Row 1590
+
+closed by d71d78137
+
+| 1590 | both paths refuse an exported type alias of an array type that the component declares the same, 'due to a different declaration of the type alias': `type V3 = RR64[3]` in an api and in its component, with nothing else in either | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | none | climb batch 42 rung A2 | siblings: 1536. `ExportChecker.equalTypeAliases` compares the two declarations as written through `equalTypes`, which has no case for an `ArrayType` or a `MatrixType` and answers false (`scala_src/typechecker/ExportChecker.scala:543-578` at b800a0070b); its comment calls them removed after type checking, and the alias check runs before it. Program: api `ArrayAliasApi` with `type V3 = RR64[3]`, component `ArrayAlias` exporting it and `Executable` with the same line: walk 'Unmatched declarations: {(type V3 = ArrayType at ...', rc 255, on the base build too; compiled, one library, the same, the api's printed `Array1[\RR64,0,3\]`. |
+
+### Row 1591
+
+closed by d71d78137
+
+| 1591 | both paths compare an exported type alias with the component's as parsed, its names as resolved, not as scanned text: a component's `type P = ZZ32` satisfies an api's `type P = (ZZ32)`, and one text `type X = T` that names `NameA.T` in the api and `NameB.T` in the component is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | none | climb batch 42c rung A2's skeptic | siblings: 1536. `ExportChecker.equalTypeAliases` compares the two syntax trees by `equalTypes` (`scala_src/typechecker/ExportChecker.scala:512-578` at d42561c1ff): the parser keeps no redundant parenthesis, and `equalIds` compares each name's api. The footnote compares them after ASCII conversion and scanning, which is not built. Probes: api `ExpParen`, `type P = (ZZ32)`, its component `type P = ZZ32`: walk and compiled 'ExpParen accepted', base and head; apis `NameA` and `NameB` each with `trait T`, api `ExpNames` importing `NameA.{T}` with `type X = T`, its component importing `NameB.{T}` with the same line: both paths 'Unmatched declarations: {(type X = NameA.T at ...', base and head. |
+
+### Row 1593
+
+closed by d71d78137
+
+| 1593 | the compiled export check ignores the `where` clause of an exported trait's or object's header: a component's `trait Lab[\T\]` with `abstract lab(): T` satisfies an api's `trait Lab[\T\] where { type L = T }` with `abstract lab(): L` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | none | climb batch 42c rung A2's skeptic | siblings: 841. The text satisfies a trait or object declaration only by one with the same header, and its footnote lets only the order of the modifiers, of the clauses and of the types in the extends, excludes and comprises clauses differ. `scala_src/typechecker/ExportChecker.scala:78` ignores where clauses 'for now', and the expander drops a where alias from both declarations before the check (`compiler/TypeAliasExpander.java:217-227` at d42561c1ff). Probe: api `ExpTraitWhere` and its component as above, with an object of the trait: compiled on the one library rc 0, walk 'ExpTraitWhere accepted x'; on the base 'L is undefined.' |
+
+### Row 1069
+
+closed by 7263291eb
+
+| 1069 | `ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic` timed out at its `CyclicBarrier(4)` when another worker took the first of its four forked tasks before the forking task joined it: the join blocked with no thread added, which left three threads for the four tasks, one of them queued | NEGATIVE-BOUNDED | implementation gap (tests) | silent | `ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrayStoreJUTest.java` | climb batch 33 rung Q | On `e95e207f4e` the case forked four tasks from the primordial task of a four-thread `FortressTaskRunnerGroup`, a plain `ForkJoinPool`, and joined them in order (`ArrayStoreJUTest.java:219-220`). Probes at a short limit: held until three tasks wait at the barrier, 7 of 7 runs timed out, 'size = 4, active = 3', the forking thread WAITING in `ForkJoinTask.join`; held until the first task alone was taken, 10 of 10; with no hold, 5 of 5 passed, since the join runs a first task still in its own queue. Seen at two gates. Detail: `compile-ladder/rung-tests-array-store-barrier/REPORT.md`, "The probe", and `SKEPTIC.md` beside it. |
+
+### Row 1592
+
+rewritten
+
+| 1592 | neither path refuses a type declaration whose name a type declaration of overlapping reach declares: `f[\A\]` beside a trait `A` runs, and a where clause's alias `A` in `f(x: B): String where { type A = ZZ32 }`, beside a trait `A` and `type B = A`, also replaces the `A` that `B` names | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | none | climb batch 42c rung A2's skeptic | siblings: 852. The text makes two declarations of one name in one namespace with overlapping reaches a static error unless one shadows the other, and no type declaration shadows. The disambiguator lets a static parameter (`LocalStaticParamEnv`) and a where alias (`LocalTypeAliasEnv`, d42561c1ff) hide a type of their name; the expander looks a where alias up where `B` is used, so `f` takes a `ZZ32`: compiled 'No such method ZZ32.name.', walk 'Unification error: ... f param 1 (x:ZZ32) got arg AObj'. `f[\U\](x: U): U where { type U = ZZ32 }` makes `f[\String\]("s")` fail likewise. On the base the static parameter runs and the where alias is unbound. |
