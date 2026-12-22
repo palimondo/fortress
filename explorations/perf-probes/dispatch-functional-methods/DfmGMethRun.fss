@@ -1,0 +1,11 @@
+(* The chosen declaration is a generic trait's functional method; another component's, self second, is more specific. *)
+component DfmGMethRun
+import DfmG.{...}
+import DfmGMeth.{...}
+export Executable
+run(): () = do
+  a: Tr[\Mid\] = TrMid
+  q: Mid = Qo
+  println("wt " wt(a, q) "|" wt(a, Mo))
+end
+end

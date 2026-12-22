@@ -1,0 +1,14 @@
+(* The chosen declaration is the caller's own; the more specific one is an imported functional method. *)
+component DfmOwn
+import DfmShapes.{...}
+export Executable
+lab(x: Any): String = "lab own"
+opr CIRCLEDAST(x: Any, y: Any): String = "opr own"
+run(): () = do
+  a: Sh = Cir(1)
+  e: Any = Ell
+  s: Sh = Sq
+  println("lab " lab(a) "|" lab(e) "|" lab(s))
+  println("opr " (a CIRCLEDAST e) "|" (a CIRCLEDAST s))
+end
+end

@@ -1,0 +1,9 @@
+component DfmGMeth
+import DfmG.{...}
+export DfmGMeth
+trait Q extends Mid
+  wt(x: Tr[\Mid\], self): String = "wt Q"
+end
+object Qo extends Q end
+object TrMid extends Tr[\Mid\] end
+end

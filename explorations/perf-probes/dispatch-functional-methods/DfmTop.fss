@@ -1,0 +1,11 @@
+component DfmTop
+import DfmShapes.{...}
+export DfmTop
+lab(x: Any): String = "lab top"
+duo(x: Sh, y: Sh): String = "duo top"
+rev(x: Sh, y: Sh): String = "rev top"
+opr CIRCLEDAST(x: Any, y: Any): String = "opr top"
+gen[\X extends Object\](x: X): String = "gen top"
+tag(x: Any): String = "tag top"
+put(x: Any, y: Any): String = "put top"
+end

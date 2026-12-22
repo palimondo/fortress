@@ -1,0 +1,18 @@
+(* A declaration of the chosen one's component below another component's, and one below a method that the receiver's dispatch runs. *)
+component DfmInter
+import DfmIb.{...}
+import DfmIa.{...}
+export Executable
+run(): () = do
+  a: P = P1o
+  b: P = Pp
+  r: Object = Ro
+  s: Object = Pp
+  println("f " f(a, r) "|" f(b, r) "|" f(a, s))
+  p: P0 = P2o
+  q: P0 = Po
+  t: Object = R2o
+  u: Object = Rro
+  println("pair " pair(p, t) "|" pair(p, u) "|" pair(q, t) "|" pair(p, s))
+end
+end

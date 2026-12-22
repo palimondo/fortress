@@ -1,0 +1,14 @@
+(* The chosen declaration is itself a functional method; the more specific one is another component's, at self's place or at another. *)
+component DfmMeth
+import DfmMa.{...}
+import DfmMb.{...}
+export Executable
+run(): () = do
+  p: P = Po
+  q: P = P2o
+  o: Object = Ro
+  s: Object = Tk
+  println("pair " pair(p, o) "|" pair(p, s) "|" pair(q, s) "|" pair(q, Ro))
+  println("self1 " self1(p) "|" self1(q))
+end
+end

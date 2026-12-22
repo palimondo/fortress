@@ -1,0 +1,28 @@
+(* DfmMeth's declarations in one component: two functional methods with self at different places, one more specific. *)
+component DfmMethOne
+export Executable
+trait P
+  pair(self, x: Object): String = "pair P"
+end
+object Po extends P end
+trait R
+  pair(x: P, self): String = "pair R"
+end
+object Ro extends R end
+trait A
+  rap(x: Object, self): String = "rap A"
+end
+object Ao extends A end
+trait Z
+  rap(self, x: A): String = "rap Z"
+end
+object Zo extends Z end
+run(): () = do
+  p: P = Po
+  o: Object = Ro
+  z: Object = Zo
+  a: A = Ao
+  println("pair " pair(p, o) "|" pair(p, Ro) "|" pair(p, z))
+  println("rap " rap(z, a) "|" rap(o, a))
+end
+end

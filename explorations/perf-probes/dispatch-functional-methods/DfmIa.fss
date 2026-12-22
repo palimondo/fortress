@@ -1,0 +1,19 @@
+component DfmIa
+import DfmIb.{...}
+export DfmIa
+f(x: P, y: Object): String = "f top"
+trait P1 extends P
+  f(self, y: R): String = "f P1"
+end
+object P1o extends P1 end
+trait P2 extends P0
+  pair(self, x: Rr): String = "pair P2"
+end
+object P2o extends P2 end
+trait Rr end
+object Rro extends Rr end
+trait R2 extends Rr
+  pair(x: P2, self): String = "pair R2"
+end
+object R2o extends R2 end
+end

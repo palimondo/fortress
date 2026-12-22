@@ -1,0 +1,5 @@
+component DfmFw
+import CrossDispFnTraits.{...}
+export DfmFw
+cv[\X extends Object\](x: X, y: X): String = "cv generic"
+end

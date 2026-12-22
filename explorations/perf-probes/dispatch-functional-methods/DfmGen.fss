@@ -1,0 +1,11 @@
+(* The chosen declaration is an imported generic one; the more specific one is a functional method. *)
+component DfmGen
+import DfmShapes.{...}
+import DfmTop.{...}
+export Executable
+run(): () = do
+  a: Sh = Cir(1)
+  s: Sh = Sq
+  println("gen " gen(a) "|" gen(s))
+end
+end

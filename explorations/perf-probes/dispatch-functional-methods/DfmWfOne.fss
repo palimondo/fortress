@@ -1,0 +1,16 @@
+(* wf of DfmG and of its caller in one component: walk's answer to a functional method with its own static parameter below a plain function. *)
+component DfmWfOne
+export Executable
+trait Top end
+object To extends Top end
+trait Gm extends Top
+  wf[\U extends Object\](self, u: U): String = "wf Gm"
+end
+object Gmo extends Gm end
+wf(x: Top, y: Object): String = "wf own"
+run(): () = do
+  t: Top = To
+  g: Top = Gmo
+  println("wf " wf(g, t) "|" wf(t, g) "|" wf(Gmo, t))
+end
+end

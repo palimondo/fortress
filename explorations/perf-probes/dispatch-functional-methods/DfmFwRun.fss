@@ -1,0 +1,11 @@
+(* The one member of two parameters in the call's set is an api's plain declaration that a generic one covers. *)
+component DfmFwRun
+import CrossDispFnTraits.{...}
+import DfmFw.{ cv }
+import DfmFwT.{ cv }
+export Executable
+run(): () = do
+  a: S = Vo
+  println("forward " cv(a, a))
+end
+end

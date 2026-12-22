@@ -1,0 +1,11 @@
+(* The more specific functional method's trait is not imported by the call's component. *)
+component DfmHidRun
+import CrossDispFnTraits.{ S }
+import CrossDispFnA.{ choose }
+import DfmHid.{ held }
+export Executable
+run(): () = do
+  s: S = held()
+  println("hidden " choose(s))
+end
+end

@@ -1,0 +1,8 @@
+component DfmMa
+export DfmMa
+trait P
+  pair(self, x: Object): String = "pair P"
+  self1(self): String = "self1 P"
+end
+object Po extends P end
+end

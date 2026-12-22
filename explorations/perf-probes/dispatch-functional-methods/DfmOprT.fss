@@ -1,0 +1,4 @@
+component DfmOprT
+export DfmOprT
+opr CIRCLEDAST(x: Any, y: Any): String = "opr top"
+end

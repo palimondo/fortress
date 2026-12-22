@@ -1,0 +1,12 @@
+(* The caller's own generic declarations above DfmG's generic ones: two generic members. *)
+component DfmGGen
+import DfmG.{...}
+export Executable
+wa[\Y extends Object\](x: Y): String = "wa own"
+run(): () = do
+  m: Top = Mo
+  t: Top = To
+  z: Top = Sz[\7\]()
+  println("wa " wa(m) "|" wa(t))
+end
+end

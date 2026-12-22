@@ -1,0 +1,14 @@
+component DfmMb
+import DfmMa.{...}
+export DfmMb
+trait R
+  pair(x: P, self): String = "pair R"
+end
+object Ro extends R end
+trait P2 extends P
+  self1(self): String = "self1 P2"
+  pair(self, x: Tk): String = "pair P2"
+end
+object P2o extends P2 end
+object Tk end
+end

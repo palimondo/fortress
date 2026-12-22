@@ -1,0 +1,30 @@
+(* The caller's own plain declarations above DfmG's generic ones. *)
+component DfmGPlain
+import DfmG.{...}
+export Executable
+wa(x: Any): String = "wa own"
+wb(x: Top, y: Top): String = "wb own"
+wc(x: Top): String = "wc own"
+wd(x: Any): String = "wd own"
+we(x: Top): Top = To
+wf(x: Top, y: Object): String = "wf own"
+wt(x: Any, y: Any): String = "wt own"
+run(): () = do
+  m: Top = Mo
+  t: Top = To
+  z: Top = Sz[\7\]()
+  c: Any = Cell[\String\]("s")
+  println("wa " wa(m) "|" wa(t))
+  println("wb " wb(m, t) "|" wb(t, m))
+  println("wc " wc(z) "|" wc(t))
+  println("wd " wd(c) "|" wd(t))
+  typecase we(m) of
+    Mo => println("we G")
+    else => println("we own")
+  end
+  g: Top = Gmo
+  println("wf " wf(g, t) "|" wf(t, g))
+  r: Any = Tro
+  println("wt " wt(r, m) "|" wt(r, t))
+end
+end

@@ -1,0 +1,13 @@
+component DfmIb
+export DfmIb
+trait P end
+object Pp extends P end
+trait R
+  f(x: P, self): String = "f R"
+end
+object Ro extends R end
+trait P0
+  pair(self, x: Object): String = "pair P0"
+end
+object Po extends P0 end
+end

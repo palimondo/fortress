@@ -1,0 +1,22 @@
+component DfmShapes
+export DfmShapes
+trait Sh end
+trait Rd extends Sh
+  lab(self): String = "lab Rd"
+  duo(self, other: Rd): String = "duo Rd"
+  rev(x: Sh, self): String = "rev Rd"
+  opr CIRCLEDAST(self, other: Rd): String = "opr Rd"
+  gen(self): String = "gen Rd"
+end
+object Cir(n: ZZ32) extends Rd end
+object Ell extends Rd
+  lab(self): String = "lab Ell"
+end
+object Sq extends Sh end
+trait Bx[\T extends Object\]
+  tag(self): String = "tag Bx"
+  put(self, x: T): String = "put Bx"
+end
+object IntBx extends Bx[\ZZ32\] end
+object StrBx extends Bx[\String\] end
+end

@@ -1,0 +1,14 @@
+(* The more specific declaration is a functional method of a generic trait, whose static argument the call does not fix. *)
+component DfmTrait
+import DfmShapes.{...}
+import DfmTop.{...}
+export Executable
+run(): () = do
+  a: Any = IntBx
+  b: Any = StrBx
+  n: Any = 3
+  s: Any = "s"
+  println("tag " tag(a) "|" tag(b) "|" tag(n))
+  println("put " put(a, n) "|" put(a, s) "|" put(b, s) "|" put(n, s))
+end
+end

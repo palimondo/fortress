@@ -1,0 +1,15 @@
+(* Two generic declarations of one component, the call's static type the wider bound. *)
+component DfmTwoOwn
+export Executable
+trait Shape end
+trait Round extends Shape end
+object Circle extends Round end
+object Square extends Shape end
+name[\T extends Shape\](x: T): String = "shape"
+name[\U extends Round\](x: U): String = "round"
+run(): () = do
+  s: Shape = Circle
+  q: Shape = Square
+  println("name " name(s) "|" name(q))
+end
+end

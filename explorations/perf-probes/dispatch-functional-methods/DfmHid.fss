@@ -1,0 +1,5 @@
+component DfmHid
+import CrossDispFnTraits.{...}
+export DfmHid
+held(): S = Vo
+end

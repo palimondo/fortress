@@ -1,0 +1,20 @@
+(* a = r and a =/= r for a: ZZ16 and an equal RR64, and the other pairs of the row: never both true. *)
+component DfmEqOne
+export Executable
+run(): () = do
+  a: ZZ16 = 3
+  r: RR64 = 3.0
+  n: NN32 = 7
+  z: ZZ64 = 7
+  f: RR32 = 2.5
+  d: RR64 = 2.5
+  t: RR64 = 4.0
+  println("ZZ16 RR64 " (a = r) "|" (a =/= r) "|" (a = t) "|" (a =/= t))
+  println("NN32 ZZ64 " (n = z) "|" (n =/= z))
+  println("RR32 RR64 " (f = d) "|" (f =/= d))
+  x: Any = a
+  y: Any = r
+  println("as Any " (x = y) "|" (x =/= y) "|" (y = x) "|" (y =/= x))
+  println("strings " ("a" =/= "a") "|" ("a" =/= "b"))
+end
+end

@@ -1,0 +1,6 @@
+component DfmOprB
+import DfmOprT.{ opr CIRCLEDAST }
+import DfmShapes.{...}
+export Executable
+run(): () = println("opr " (1 CIRCLEDAST 2) "|" (Cir(1) CIRCLEDAST Cir(2)))
+end

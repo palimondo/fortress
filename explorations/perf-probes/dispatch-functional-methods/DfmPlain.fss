@@ -1,0 +1,16 @@
+(* Each call's chosen declaration is an imported top-level one; a functional method of a third component's trait is more specific. *)
+component DfmPlain
+import DfmShapes.{...}
+import DfmTop.{...}
+export Executable
+run(): () = do
+  a: Sh = Cir(1)
+  e: Sh = Ell
+  s: Sh = Sq
+  o: Any = Cir(2)
+  println("lab " lab(a) "|" lab(e) "|" lab(s) "|" lab(o) "|" lab("x"))
+  println("duo " duo(a, e) "|" duo(a, s) "|" duo(s, a))
+  println("rev " rev(a, e) "|" rev(a, s) "|" rev(s, a))
+  println("opr " (a CIRCLEDAST e) "|" (a CIRCLEDAST s) "|" (o CIRCLEDAST a))
+end
+end
