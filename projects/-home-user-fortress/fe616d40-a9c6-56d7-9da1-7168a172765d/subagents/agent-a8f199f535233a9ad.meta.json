@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Fetch his words on copies of the coordinator","toolUseId":"toolu_01Bw45kauJjDzM52AhYLZfsY","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-6","finished":true}
