@@ -554,31 +554,42 @@ object ExportChecker {
 
     /* The text from the span's first character to the end of its file, its line
      * terminators each one line feed; none where the file cannot be read.  The
-     * span's last column is not exact (Fortress.rats, createSpan), so the scan
-     * finds where the declaration ends (declaration).
+     * parser counts a tab, which only a comment may hold, on to the next multiple of
+     * eight (xtc's ParserBase, column).  The span's last column is not exact
+     * (Fortress.rats, createSpan), so the scan finds where the declaration ends
+     * (declaration).
      */
     private def source(span: Span): Option[String] = {
       Some(new _root_.java.io.File(span.getFileName)).filter(_.isFile).flatMap(f => {
         val lines = new String(_root_.java.nio.file.Files.readAllBytes(f.toPath), "UTF-8").split("\r\n|\r|\n", -1)
-        val (line, column) = (span.getBegin.getLine, span.getBegin.column)
-        if (line < 1 || line > lines.length || column < 1 || column - 1 > lines(line - 1).length) None
-        else Some((lines(line - 1).substring(column - 1) :: lines.drop(line).toList).mkString("\n"))
+        val line = span.getBegin.getLine
+        lines.lift(line - 1).map(first => {
+          var (i, column) = (0, 1)
+          while (column < span.getBegin.column && i < first.length) {
+            column = if (first.charAt(i) == '\t') (column / 8 + 1) * 8 else column + 1
+            i += 1
+          }
+          (first.substring(i) :: lines.drop(line).toList).mkString("\n")
+        })
       })
     }
 
     private def isWordChar(c: Char) =
-      Character.isLetterOrDigit(c) || c == '_' || c == '\''
+      Character.isLetterOrDigit(c) || c == '_' || c == '\'' || c == '\u202f'
     private def isLineTerminator(c: Char) =
       c == '\n' || c == '\u2028' || c == '\u2029'
 
     private val openers = Set("(", "[", "{", "\u27e6")
     private val closers = Set(")", "]", "}", "\u27e7")
+    private val enders = closers ++ Set(",", ";", "end")
+    private def goesOnAfter(t: String) = ops.isOperator(t) || Set("type", "io", "throws", "in")(t)
+    private def goesOnBefore(t: String) = ops.isOperator(t) || t == "\u27e6" || t == "in"
 
     /* The input elements of a type alias's declaration, from the start of the text:
-     * a type alias ends at the first line break, comma or closing bracket outside
-     * the brackets that it opens, as its type is written on one line but within
-     * brackets (OtherDecl.rats, TypeAlias, its NoNewlineType), and in a where clause
-     * before the comma or brace that follows it.
+     * outside the brackets that it opens, a type alias ends before a semicolon, the
+     * `end` of its unit, the comma or brace that follows it in a where clause, or a
+     * line break, but for a line break that stands beside a token over which the
+     * declaration goes on (OtherDecl.rats, TypeAlias; Type.rats; NoNewlineType.rats).
      */
     private def declaration(text: String): List[String] = {
       val out = new scala.collection.mutable.ListBuffer[String]()
@@ -594,7 +605,7 @@ object ExportChecker {
         if (lineEnds) { if (!ampersand) breaking = true; ampersand = false }
       }
       def token(t: String) = {
-        if ((inSpace && breaking && depth == 0) || (depth == 0 && (t == "," || closers(t)))) done = true
+        if (depth == 0 && (enders(t) || breaking && !goesOnAfter(out.last) && !goesOnBefore(t))) done = true
         else {
           if (inSpace) out += (if (breaking) BREAKING else SPACING)
           inSpace = false; breaking = false; ampersand = false
@@ -613,7 +624,8 @@ object ExportChecker {
           var j = i
           var ends = false
           do {
-            if (text.startsWith("(*", j)) { depth += 1; j += 2 }
+            if (text.startsWith("(*)", j)) j += 3    // within another comment, no comment of its own
+            else if (text.startsWith("(*", j)) { depth += 1; j += 2 }
             else if (text.startsWith("*)", j)) { depth -= 1; j += 2 }
             else { if (isLineTerminator(text.charAt(j))) ends = true; j += 1 }
           } while (depth > 0 && j < n)
@@ -627,7 +639,7 @@ object ExportChecker {
         } else if (isWordChar(c)) {
           var j = i
           while (j < n && isWordChar(text.charAt(j))) j += 1
-          token(canonical(text.substring(i, j)))
+          token(canonical(text.substring(i, j).replace('\u202f', '\'')))    // a numeral's digit-group separator
           i = j
         } else {
           // The longest operator or static bracket that the parser knows, else one character.

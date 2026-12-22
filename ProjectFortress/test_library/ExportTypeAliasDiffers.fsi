@@ -1,4 +1,4 @@
-(* The api of ExportTypeAliasDiffers: type aliases, of which its component declares one at another type, one with another static parameter's name, one by another text that stands for the same type and one without a parenthesis, and the rest by the same text: one the same, an array and a matrix type, one whose name T names FirstAPI's trait here and the component's own trait there, one in ASCII shorthand and one whose whitespace differs. *)
+(* The api of ExportTypeAliasDiffers: type aliases, of which its component declares some otherwise and the rest by the same text, as the comment there says. *)
 api ExportTypeAliasDiffers
 import FirstAPI.{ T }
 
@@ -12,5 +12,15 @@ type Mat23 = RR64[2, 3]
 type OneText = T
 type Arrow = ZZ32 -> ZZ32
 type Spaced = (ZZ32,  ZZ32)
-
-end
+type Bracketed[\E\] = Same[\E\]
+type NextLine =
+    ZZ32
+type NextLineDiffers =
+    ZZ32
+type ArgumentsNextLine = Same
+    [\ZZ32\]
+type AfterComment = (* one (*) two *) ZZ32
+type BeforeSemicolon = ZZ32; type AfterSemicolon = ZZ64
+(* a tab	*) type AfterTab = ZZ32
+type Grouped = RR64[1'000]
+type BeforeEnd = ZZ32 end
