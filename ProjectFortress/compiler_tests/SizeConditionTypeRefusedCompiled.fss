@@ -12,7 +12,7 @@ value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
 end
 
 run(): () = do
-  nine = Word[\9\](0)
+  nine: Word[\9\] = Word[\9\](0)
   println(nine.bits)
 end
 

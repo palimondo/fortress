@@ -1,0 +1,8 @@
+(* The component of the api SizeConditionsApi. *)
+component SizeConditionsApi
+export SizeConditionsApi
+
+object Tile[\nat k\](n: ZZ32) end
+object Frame[\nat k\](t: Tile[\k\]) where { k < 4 } end
+
+end

@@ -1,4 +1,4 @@
-(* A call or a reference whose static arguments are written is not applicable where its size condition fails at them: a function, a dotted method, a functional method, a reference passed as a value. *)
+(* A call or a reference whose static arguments are written is not applicable where its size condition fails at them: a function, a dotted method, a functional method, a function that shares an object's name, and a function and a constructor passed as values. *)
 component SizeConditionWrittenCallRefusedCompiled
 export Executable
 
@@ -15,11 +15,19 @@ object P extends T end
 
 app(f: () -> ZZ32): ZZ32 = f()
 
+object Tag[\nat k\](c: ZZ32) where { k < 8 } end
+Tag[\nat n\](): ZZ32 where { n < 5 } = n
+
+object Cap[\nat k\](c: ZZ32) where { k < 4 } end
+make(f: ZZ32 -> Any): Any = f(0)
+
 run(): () = do
   println(g[\1\]())
   println(O.m[\2\]())
   println(fm[\3\](P))
   println(app(g[\0\]))
+  println(Tag[\6\]())
+  c = make(Cap[\5\])
 end
 
 end

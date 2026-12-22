@@ -1,5 +1,6 @@
 (* Size conditions are decided where their sizes are numerals, a type's, a method's, a function's and a coercion's, an open one met where a clause around states it, in a coercion's body its object's, and left to the instance at a constructor call (trait-parameters.tex, section "Where Clauses"; constant.tex, section "Static Expressions"). *)
 component SizeConditionsCompiled
+import SizeConditionsApi.{...}
 export Executable
 
 object Bytes[\nat k\](n: ZZ32) end
@@ -29,6 +30,8 @@ end
 object Pack[\nat k\](b: Bytes[\k\]) where { k < 4 } end
 packInferred[\nat j\](b: Bytes[\j\]): Pack[\j\] = Pack(b)
 packWritten[\nat j\](b: Bytes[\j\]): Pack[\j\] = Pack[\j\](b)
+frameInferred[\nat j\](t: Tile[\j\]): Frame[\j\] = Frame(t)
+frameWritten[\nat j\](t: Tile[\j\]): Frame[\j\] = Frame[\j\](t)
 
 run(): () = do
   w: Word[\3\] = 200
@@ -51,6 +54,8 @@ run(): () = do
   assert(c.w, 6, "a call in a coercion, its condition stated by the object's where clause")
   assert(packInferred(Bytes[\2\](4)).b.n, 4, "an inferred constructor call, its object's open condition left to the instance")
   assert(packWritten(Bytes[\2\](5)).b.n, 5, "a written constructor call, its object's open condition left to the instance")
+  assert(frameInferred(Tile[\2\](6)).t.n, 6, "an inferred constructor call of an imported object")
+  assert(frameWritten(Tile[\2\](7)).t.n, 7, "a written constructor call of an imported object")
   println("PASS")
 end
 
