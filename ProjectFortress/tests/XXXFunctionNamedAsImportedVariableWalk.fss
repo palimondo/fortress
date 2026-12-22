@@ -1,0 +1,11 @@
+(* A component's function of an imported variable's name is refused: both reach the component, and a variable is never overloaded (source-code.tex, section "Import Statements"). *)
+component XXXFunctionNamedAsImportedVariableWalk
+export Executable
+
+characterMaxRadix(x: ZZ32): ZZ32 = x + 1
+
+run(): () = do
+  assert(characterMaxRadix(3), 4, "the component's function runs")
+end
+
+end
