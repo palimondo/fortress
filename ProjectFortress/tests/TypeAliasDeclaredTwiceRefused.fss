@@ -1,5 +1,8 @@
-(* Two type declarations of one name whose reaches overlap are refused, as no type declaration shadows another (declarations.tex, sections "Kinds of Declarations" and "Reach and Scope of Declarations"): a type alias beside another alias, a trait or an object of its component, a static parameter beside a trait, and a where clause's alias beside a trait. *)
+(* Two type declarations of one name whose reaches overlap are refused, as no type declaration shadows another (declarations.tex, sections "Kinds of Declarations" and "Reach and Scope of Declarations"; components/source-code.tex, section "Import Statements"): a type alias beside another alias, a trait or an object of its component or an imported trait, a static parameter beside a trait, a where clause's alias beside a trait, and two imported traits. *)
 component TypeAliasDeclaredTwiceRefused
+import TypeAliasApi.{ Shape }
+import TypeAliasApi.{ Square => Both }
+import List.{ List => Both }
 export Executable
 
 type Twice = ZZ32
@@ -13,6 +16,7 @@ shaded[\Shade\](x: Shade): Shade = x
 trait Hue end
 type Tint = Hue
 painted(x: Tint): String where { type Hue = ZZ32 } = "painted"
+type Shape = ZZ32
 
 run(): () = println("TypeAliasDeclaredTwiceRefused accepted")
 

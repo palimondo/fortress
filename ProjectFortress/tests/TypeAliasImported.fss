@@ -1,10 +1,14 @@
-(* Type aliases that an api declares, used by a component that imports the api: an alias of a number type, of a trait of the api and of a tuple of aliases (types-vals-vars.tex, section "Type Aliases"). *)
+(* Type aliases that an api declares, used by a component that imports the api: an alias of a number type, of a trait of the api and of a tuple of aliases (types-vals-vars.tex, section "Type Aliases"); and a static parameter and a where clause's alias that take a name which only an on-demand import offers, or which an import gives another name (components/source-code.tex, section "Import Statements"). *)
 component TypeAliasImported
 import TypeAliasApi.{...}
+import List.{ List => Renamed }
 export Executable
 
 twice(i: Idx): Idx = inc(inc(i))
 larger(f: Figure, g: Figure): Figure = if f.area() >= g.area() then f else g end
+kept[\Maybe\](x: Maybe): Maybe = x
+added(x: Just): Just where { type Just = ZZ32 } = x + 1
+passed[\List\](x: List): List = x
 
 run(): () = do
     x: Idx = 40
@@ -14,6 +18,9 @@ run(): () = do
     assert(larger(a, b).area(), 9, "the api's alias of its own trait")
     fs: Figures = (a, b)
     assert(sumAreas(fs), 13, "the api's alias of a tuple of aliases")
+    assert(kept(5), 5, "a static parameter named as a type of the library")
+    assert(added(5), 6, "a where clause's alias named as a type of the library")
+    assert(passed(5), 5, "a static parameter named as a type imported by another name")
     println("TypeAliasImported ran")
 end
 

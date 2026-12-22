@@ -56,11 +56,19 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     private final TypeNameEnv _env;
     private final Set<IdOrOpOrAnonymousName> _onDemandImports;
     private final List<StaticError> _errors;
+    /** The type and dimension declarations that reach the whole unit, by the name of each there (declareTypes). */
+    private final Map<String, ASTNode> _declared;
 
     public TypeDisambiguator(TypeNameEnv env, Set<IdOrOpOrAnonymousName> onDemandImports, List<StaticError> errors) {
+        this(env, onDemandImports, errors, new HashMap<String, ASTNode>());
+    }
+
+    private TypeDisambiguator(TypeNameEnv env, Set<IdOrOpOrAnonymousName> onDemandImports, List<StaticError> errors,
+                              Map<String, ASTNode> declared) {
         _env = env;
         _onDemandImports = onDemandImports;
         _errors = errors;
+        _declared = declared;
     }
 
     private void error(String msg, HasAt loc) {
@@ -76,56 +84,77 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
         for (StaticParam p : typeVars) names.add(p.getName());
         refuseDeclaredInReach(names);
         TypeNameEnv newEnv = new LocalStaticParamEnv(_env, typeVars);
-        return new TypeDisambiguator(newEnv, _onDemandImports, _errors);
+        return new TypeDisambiguator(newEnv, _onDemandImports, _errors, _declared);
     }
 
     /**
      * Refuses each of the given names of one declaration's static parameters, its
      * where clause's type variables or its where clause's type aliases, that a type
-     * declaration of overlapping reach declares: one of the unit's or of an api that
-     * it imports, or one around the declaration.  Two declarations of one name in one
-     * namespace whose reaches overlap are a static error unless one shadows the
-     * other, and no type declaration shadows another (declarations.tex, "Reach and
-     * Scope of Declarations"); every static-variable declaration declares its name in
-     * the type namespace (ibid., "Namespaces").
+     * declaration of overlapping reach declares: one that reaches the unit
+     * (declareTypes), or a static parameter or a where clause's alias around the
+     * declaration.  Two declarations of one name in one namespace whose reaches
+     * overlap are a static error unless one shadows the other, and no type
+     * declaration shadows another (declarations.tex, "Reach and Scope of
+     * Declarations"); every static-variable declaration declares its name in the
+     * type namespace (ibid., "Namespaces").
      */
     private void refuseDeclaredInReach(List<? extends IdOrOp> names) {
         for (IdOrOp name : names)
-            if (_env.hasTypeParam(name).isSome()
-                || (name instanceof Id && !_env.explicitTypeConsNames((Id) name).isEmpty()))
-                error("Type " + name.getText() + " is already declared.", name);
+            if (_declared.containsKey(name.getText()) || _env.hasTypeParam(name).isSome()
+                || (name instanceof Id && _env.typeConsIndex((Id) name) != null))
+                refuseDeclared(name);
+    }
+
+    private void refuseDeclared(IdOrOp name) {
+        error("Type " + name.getText() + " is already declared.", name);
     }
 
     /**
-     * Refuses a type alias that shares its name with another type declaration of the
-     * unit, an alias, a trait or an object (declarations.tex, "Reach and Scope of
-     * Declarations"); two traits or objects of one name the expression pass refuses
-     * (ExprDisambiguator).  A compound api holds a constituent's declaration once for
-     * each way that it comprises it, at one place.
+     * Gathers the type and dimension declarations that reach the whole unit, those
+     * that an explicit import statement names and its own, and refuses a second one of
+     * a name (declarations.tex, "Reach and Scope of Declarations";
+     * components/source-code.tex, "Import Statements").  A name that only an on-demand
+     * import offers is none of them: it is imported only where the unit declares it
+     * nowhere (ibid.), and TypeNameEnv.explicitTypeConsNames holds it all the same.
+     * A trait or an object beside another, or beside an import, is refused elsewhere,
+     * by the expression pass (ExprDisambiguator) and by its self type, which names
+     * both.  A compound api holds a constituent's declaration once for each way that
+     * it comprises it, at one place.
      */
-    private void refuseAliasNamedTwice(List<Decl> decls) {
-        Map<String, Decl> declared = new HashMap<String, Decl>();
-        for (Decl d : decls) {
-            Id name = (d instanceof TypeAlias) ? ((TypeAlias) d).getName()
-                : (d instanceof TraitObjectDecl) ? NodeUtil.getName((TraitObjectDecl) d) : null;
-            if (name == null) continue;
-            Decl earlier = declared.get(name.getText());
-            if (earlier == null) declared.put(name.getText(), d);
-            else if ((earlier instanceof TypeAlias || d instanceof TypeAlias)
-                     && !NodeUtil.getSpan(earlier).equals(NodeUtil.getSpan(d)))
-                error("Type " + name.getText() + " is already declared.", name);
+    private void declareTypes(List<Import> imports, List<Decl> decls) {
+        for (Import i : imports) {
+            if (!(i instanceof ImportNames)) continue;
+            for (AliasedSimpleName n : ((ImportNames) i).getAliasedNames()) {
+                if (!(n.getName() instanceof Id)) continue;
+                Id imported = NodeFactory.makeId(((ImportNames) i).getApiName(), (Id) n.getName());
+                TypeConsIndex t = _env.hasQualifiedTypeCons(imported) ? _env.typeConsIndex(imported) : null;
+                if (t != null) declareType((Id) n.getAlias().unwrap(n.getName()), (ASTNode) t.ast(), true);
+            }
         }
+        for (Decl d : decls) {
+            if (d instanceof TypeAlias) declareType(((TypeAlias) d).getName(), d, true);
+            else if (d instanceof TraitObjectDecl) declareType(NodeUtil.getName((TraitObjectDecl) d), d, false);
+            else if (d instanceof DimDecl) declareType(((DimDecl) d).getDimId(), d, false);
+        }
+    }
+
+    /** Declares a type of the unit; refuses one beside an alias, and any where the last argument says so. */
+    private void declareType(Id name, ASTNode d, boolean refuse) {
+        ASTNode earlier = _declared.get(name.getText());
+        if (earlier == null) _declared.put(name.getText(), d);
+        else if ((refuse || earlier instanceof TypeAlias) && !NodeUtil.getSpan(earlier).equals(NodeUtil.getSpan(d)))
+            refuseDeclared(name);
     }
 
     @Override
     public Node forComponent(Component that) {
-        refuseAliasNamedTwice(that.getDecls());
+        declareTypes(that.getImports(), that.getDecls());
         return super.forComponent(that);
     }
 
     @Override
     public Node forApi(Api that) {
-        refuseAliasNamedTwice(that.getDecls());
+        declareTypes(that.getImports(), that.getDecls());
         return super.forApi(that);
     }
 
@@ -144,7 +173,7 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
         List<IdOrOp> names = new ArrayList<IdOrOp>();
         for (TypeAlias a : aliases) names.add(a.getName());
         refuseDeclaredInReach(names);
-        return new TypeDisambiguator(new LocalTypeAliasEnv(_env, aliases), _onDemandImports, _errors);
+        return new TypeDisambiguator(new LocalTypeAliasEnv(_env, aliases), _onDemandImports, _errors, _declared);
     }
 
     /**

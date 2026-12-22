@@ -1,1 +1,1 @@
-load_exception_matches=(?s)(?=.*Type Twice is already declared)(?=.*Type Shared is already declared)(?=.*Type Single is already declared)(?=.*Type Shade is already declared)(?=.*Type Hue is already declared).*
+load_exception_matches=(?s)(?=.*Type Twice is already declared)(?=.*Type Shared is already declared)(?=.*Type Single is already declared)(?=.*Type Shade is already declared)(?=.*Type Hue is already declared)(?=.*Type Shape is already declared)(?=.*Type Both is already declared).*
