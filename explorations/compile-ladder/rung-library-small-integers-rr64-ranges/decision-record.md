@@ -45,9 +45,9 @@ Way back: none needed while P-196 stands; were item 677 answered with the low-bi
 
 Original: none; no chapter of the Working Draft names them.
 
-New: an entry of `opr <<<(self, k: AnyIntegral): ZZ`: ⌊x·2^k⌋ at the type of x, a count of any integer type read by its value, `shift` on ℤ, `IntegerOverflow` where the value leaves a fixed-size type, a negative count to the right, parentheses beside a comparison since the glyph parses as a less-than operator; an entry of `floorAverage` and `ceilingAverage`: ⌊(x+y)/2⌋ and ⌈(x+y)/2⌉ at every integer type with no `IntegerOverflow`; a sentence on the sixteen constants `ZZ8_MIN` … `NN64_MAX`; a box `revival-checked-shift`.
+New: an entry of `opr <<<(self, k: AnyIntegral): ZZ`: ⌊x·2^k⌋ at the type of x, a count of any integer type read by its value, `shift` on ℤ, `IntegerOverflow` where the value leaves a fixed-size type, a negative count to the right, parentheses beside a comparison since the glyph parses as a less-than operator; an entry of `floorAverage` and `ceilingAverage`: ⌊(x+y)/2⌋ and ⌈(x+y)/2⌉ at every integer type with no `IntegerOverflow`; a sentence on the sixteen constants `ZZ8_MIN` … `NN64_MAX`; a box `revival-checked-shift`. The averages' entry says that a call over two integer types answers at the type into which both arguments coerce.
 
-Reason: the harvest's sections 3.5 to 3.8, 4.4 to 4.7 and 6.4 to 6.7: each design is the team's later word (the compiler's prelude, 2012), nothing in the one library competes, and P-202 asks each at every width. The library: `Integral`'s abstract `<<<` and its two averages (`Library/FortressLibrary.fsi`, trait `Integral`), each type's two `<<<` declarations, and the constants after the double-struck aliases.
+Reason: the harvest's sections 3.5 to 3.8, 4.4 to 4.7 and 6.4 to 6.7: each design is the team's later word (the compiler's prelude, 2012), nothing in the one library competes, and P-202 asks each at every width. The library: `Integral`'s abstract `<<<` and its two averages (`Library/FortressLibrary.fsi`, trait `Integral`), each type's two `<<<` declarations and its own two averages (P-47's device, with which a mixed call answers at the promoted type, P-74), and the constants after the double-struck aliases.
 
 Way back: delete the declarations of `<<<` (19 api lines and their bodies), the four helpers `byteShift`, `shortShift`, `unsignedByteShift`, `unsignedShortShift` and `SmallIntegers.shift`, the two averages and the sixteen constants, and the three entries; `AverageTest` then no longer runs on the one library.
 
@@ -71,6 +71,16 @@ Reason: `array1`'s typecase gains a row for each of the four (`Library/FortressL
 
 Way back: delete the twelve rows; the box returns to its earlier words.
 
-### 2.7 Appendix I
+### 2.7 The numerals' coercions (`Specification/basic/expressions/literals.tex`, section "Literals")
 
-`revival-int-float` (`changes.tex`, "Integers in floating-point expressions") gains the four types in its Change, the reading of 20 December 2026 and the ℕ32 and ℝ32 reasons in its Rationale, and the tests in its Effect. Two new entries follow "Shifts and narrowing on the integer types", at a place of their own (D4's entry of the same batch goes before "Passages not yet revised"): `revival-small-integers`, "The 8- and 16-bit integer types in the library chapters", and `revival-checked-shift`, "The checked shift, the averages and the bounds of the integer types".
+Original (the revival's, `:181`, `:206`): "each of the eight number types … declares a coercion from NaturalNumeral"; "The conversion is exact into the five integer types".
+
+New: twelve number types, nine integer types, and a box `revival-small-integers` after the second sentence.
+
+Reason: each of the four 8- and 16-bit types declares a coercion from `NaturalNumeral` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi`); rung I's report, section 11, listed both sentences.
+
+Way back: none needed while P-196 stands.
+
+### 2.8 Appendix I
+
+`revival-int-float` (`changes.tex`, "Integers in floating-point expressions") gains the four types in its Change, the reading of 20 December 2026 and the ℕ32 and ℝ32 reasons in its Rationale, and the tests in its Effect. Two new entries follow "Shifts and narrowing on the integer types", at a place of their own (D4's entry of the same batch goes before "Passages not yet revised"): `revival-small-integers`, "The 8- and 16-bit integer types in the library chapters", and `revival-checked-shift`, "The checked shift, the averages and the bounds of the integer types". The Effects of `revival-shifts`, `revival-int-conversions` and `revival-asfloat`, the norm's sentence of the last and the factory's of the entry on overloading with static parameters count the types and coercions as the library has them: nine integer types, twelve number types, forty-one coercions between number types, fifteen from the numeral types.
