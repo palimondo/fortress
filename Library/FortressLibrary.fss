@@ -584,10 +584,8 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
             r
         end
       end
-    opr MINNUMMAX(self, b:RR64):(RR64,RR64) =
-        if self <= b then (self, b) elif b <= self then (b, self) elif b.isNaN then (self, b) else (b, self) end
-    opr MINMAXNUM(self, b:RR64):(RR64,RR64) =
-        if self <= b then (self, b) elif b <= self then (b, self) elif self.isNaN then (self, b) else (b, self) end
+    opr MINNUMMAX(self, b:RR64):(RR64,RR64) = (self MINNUM b, self MAX b)
+    opr MINMAXNUM(self, b:RR64):(RR64,RR64) = (self MIN b, self MAXNUM b)
     (** returns a value of type RR32 **)
     narrow(self): RR32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleToFloat")

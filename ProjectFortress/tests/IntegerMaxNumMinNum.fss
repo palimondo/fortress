@@ -1,7 +1,7 @@
 component IntegerMaxNumMinNum
 export Executable
 
-(*) MAXNUM and MINNUM over the integer types answer at the type the arguments promote to (row 517), floorAverage and ceilingAverage answer at each of the nine integer types without overflow, and the pairs MINNUMMAX and MINMAXNUM of RR64 and RR32 put a NaN last and first.
+(*) MAXNUM and MINNUM over the integer types answer at the type the arguments promote to, floorAverage and ceilingAverage answer at each of the nine integer types without overflow, and the pairs MINNUMMAX and MINMAXNUM of RR64 and RR32 are MINNUM with MAX and MIN with MAXNUM, a NaN last and first.
 
 shown(v: Any): String =
   typecase v of
@@ -20,7 +20,6 @@ shown(v: Any): String =
     else => v.asString || " : another type"
   end
 
-(*) Each type's averages at its two bounds, where the sum overflows, and at its maximum and the one below it.
 averages(): () = do
     a0: ZZ8 = -128
     a1: ZZ8 = 127
@@ -67,7 +66,6 @@ averages(): () = do
     assert(shown(ceilingAverage(k0, k1)), "-1 : ZZ", "ZZ ceilingAverage of -7 and 4")
   end
 
-(*) MINNUMMAX pairs MINNUM with MAX and MINMAXNUM pairs MIN with MAXNUM, as the floats' lattices do.
 floatPairs(): () = do
     zero: RR64 = 0.0
     nan = zero / zero
@@ -88,6 +86,10 @@ floatPairs(): () = do
     (p7, q7) = nan MINNUMMAX nan
     assert(p7.isNaN AND q7.isNaN, "RR64 NaN MINNUMMAX NaN is two NaNs")
     assert(shown(p5) || " " || shown(q5), "1.5 : RR64 2.5 : RR64", "RR64 MINNUMMAX answers a pair of RR64")
+    (p8, q8) = zero MINNUMMAX (-zero)
+    assert(shown(1.0 / p8) || " " || shown(1.0 / q8), "-Infinity : RR64 Infinity : RR64", "RR64 0.0 MINNUMMAX -0.0 is MINNUM's -0.0 with MAX's 0.0")
+    (p9, q9) = zero MINMAXNUM (-zero)
+    assert(shown(1.0 / p9) || " " || shown(1.0 / q9), "-Infinity : RR64 Infinity : RR64", "RR64 0.0 MINMAXNUM -0.0 is MIN's -0.0 with MAXNUM's 0.0")
     zero32: RR32 = narrow(0.0)
     nan32 = zero32 / zero32
     x32: RR32 = narrow(2.5)
@@ -103,6 +105,10 @@ floatPairs(): () = do
     (r5, s5) = x32 MINMAXNUM y32
     assert((r5 = y32) AND (s5 = x32), "RR32 2.5 MINMAXNUM 1.5 orders the two")
     assert(shown(r5) || " " || shown(s5), "1.5 : RR32 2.5 : RR32", "RR32 MINMAXNUM answers a pair of RR32")
+    (r6, s6) = zero32 MINNUMMAX (-zero32)
+    assert(shown(y32 / r6) || " " || shown(y32 / s6), "-Infinity : RR32 Infinity : RR32", "RR32 0.0 MINNUMMAX -0.0 is MINNUM's -0.0 with MAX's 0.0")
+    (r7, s7) = zero32 MINMAXNUM (-zero32)
+    assert(shown(y32 / r7) || " " || shown(y32 / s7), "-Infinity : RR32 Infinity : RR32", "RR32 0.0 MINMAXNUM -0.0 is MIN's -0.0 with MAXNUM's 0.0")
   end
 
 run(): () = do
