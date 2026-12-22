@@ -2354,3 +2354,17 @@ From the record landing's list of the sentences that the landing at `386ad87512`
 - `tests-writing.md`: a local variable or a parameter named as a constant of the library. F-600; R-1235; `Library/FortressLibrary.fsi:911-926`.
 - `SKILL.md`, "The phases": the checker finds no error in fourteen components, and refuses `Map`, `QuickSort` and `Set`. R-1649, R-1660, R-1466; `one_library_tests/OneLibraryComponents.test`.
 - `SKILL.md`, "Fortress as a language": the line break before "Traits and objects".
+
+## The cold read of climb batch 42d's skill changes, 2026-12-22
+
+After the cold read of `911bb66c50` and `888bf85109` (`explorations/compile-ladder/climb-batch-42d/skills/cold-read.md`), settled by the skill writer:
+
+- `SKILL.md`, "The phases": `Map`, `QuickSort` and `Set` named as components of the one library, and what their refusal does to a program. R-1649, R-1660, R-1466.
+- `compiler.md`, "The runtime": the JUnit test of tasks in a bullet of its own, its first task started in the pool. F-613; `ArrayStoreJUTest.java:56-63`, `:219-221`.
+- `compiler.md`, "Sizes:": a function used as a value among the places of the check, with `g[\1\]` as its example; the `where` clause of a trait or object counts inside its methods and coercions. F-547; `scala_src/typechecker/impls/Decls.scala:59-68`.
+- `interpreter.md`, "What walk checks": the example `Baz` and the word "form" for a fixity; the instantiated type moved to the list of departures. F-607; R-1642; `BuildEnvironments.java:1182-1260`; `nodes_util/TypeInstances.java`; `tests/OprParamNoInstanceOverloadRefused`. The Meet Rule's refusal of two lengths moved to the sentence on the receiver. F-435.
+- `interpreter.md`, the paragraph on the check against the library: a single functional operator told by its name; what a cached run is. F-269; R-342.
+- `library.md`: every number type placed for `RR64`, and why `NN32` has no coercion. F-131; `Library/FortressLibrary.fsi:296-303`. A `SUM` at a type that the program declares: F-59, R-436. The alias written exactly as the api's: F-550; `ExportChecker.scala:513-530`.
+- `tests-writing.md`: the two sentences on names joined.
+- `revival-changes.md`, "Silent defects" of dispatch: the run that analyses a component, and the library's entries in the cache. F-269; R-342; R-918.
+- `revival-changes.md`, "Numbers": "another argument or operand" for "a value beside it"; `f(n, 7)` told as what the rule asks; `h` for the second function; `n SEQV 7` stated as what both paths do, under the calls that the first rule does not reach. P-46; R-1628; the probe in `orientation/preserve.md`.
