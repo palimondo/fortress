@@ -70,7 +70,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
 - The brief tells the worker to write the report file with Bash, in a heredoc with a quoted delimiter (`cat > <file> <<'EOF'`), not with the Write tool. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case. A subagent is an Agent-tool worker or a Workflow agent. A subagent can write the same file with Bash.
 - If a worker's final message says that its report file is not written, save the report from that message to the file. Then commit it.
 - A worker that only returns text, such as a Sonnet scout that fetches exact words, writes no file. It gives its answer in its final message.
-- For an Agent-tool worker: every wait under 240 s. A long run is polled in steps, or handed to a script while the agent ends its turn.
+- For an Agent-tool worker: every wait under 240 s, and the only tool call of its message. A long run is polled in steps, or handed to a script while the agent ends its turn.
 
 `fortress-repo` tells a worker on the repository which choices are its own. A worker loads no part of this skill by itself. If it does part of your work, such as an analysis, name the parts of this skill that the work needs.
 
