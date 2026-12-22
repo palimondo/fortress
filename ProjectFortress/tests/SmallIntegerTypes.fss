@@ -253,7 +253,6 @@ run(): () = do
   assert(dMax.asRR64 = 65535.0, "NN16 MAX asRR64")
   assert(aMin.asRR64 = -128.0, "ZZ8 MIN asRR64")
 
-  (*) Each of the four coerces into RR64, and = holds both ways at an RR64 of its value.
   z16: ZZ16 = 9
   r: RR64 = 0.5
   rA: RR64 = -128.0
@@ -276,7 +275,6 @@ run(): () = do
   assert(dMax = rD, "the NN16 MAX = the RR64 65535.0")
   assert(rD = dMax, "the RR64 65535.0 = the NN16 MAX")
   assert(NOT (rD = cMax), "the RR64 65535.0 is not the NN8 255")
-  (*) The RR64 edges leave the promotion of a mixed pair at ZZ32.
   assert(shown(pick(bMin, dMax)), "-32768 : ZZ32", "pick of a ZZ16 and an NN16 runs at ZZ32")
   assert(shown(dMax + zTwo), "65537 : ZZ32", "NN16 + ZZ32 runs at ZZ32")
   println "PASS"
