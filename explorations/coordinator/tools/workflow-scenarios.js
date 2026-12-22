@@ -217,7 +217,7 @@ const SCEN = [
         'the section "settled by <the entry>"', 'where it gives the item as settled or done', 'its owner by name', 'each FACTS citation of a line that the batch\'s hunks moved',
         '8. Each respelled test line', 'Return each in respelled', 'do two defensible answers remain?', 'that is no fork or ask by that test'],
       commit: ['step 7 ran beside the stage'],
-      gather: ['gives way first', 'never a whole track, ant testOneLibrary among them', 'points to the section of SKEPTIC.md', 'each run test after the compile or link test',
+      gather: ['gives way first', 'run none of the rungs\' tests again, and no stage', 'points to the section of SKEPTIC.md', 'run nothing but a program that a skeptic left for the merged tree',
         'the section "settled by <the entry>"', 'give it the section "done in <the commit>"', 'First the FACTS citations that the batch\'s own edits moved',
         'PLAN.md and review-queue.md lines that name a closed row', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md',
         'under the heading "Left for the coordinator", each item that explorations/coordinator/CLIMB-BATCH-', 'do two defensible answers remain?',
