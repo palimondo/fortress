@@ -1,0 +1,301 @@
+== out-pre-1.txt
+  steps {'library': 3435765, 'programs': 51599}  checker CPU ms {'library': 4463, 'programs': 349} 
+  programs 1: median 51599, mean 51599, most 51599
+  C1 type of a reference (removeDuplicates)                      15562
+  (rest)                                                         14461
+  C3 coercions of a type (getCoercionsTo)                         7068
+  C3b coercion of an argument (buildCoercion)                     5506
+  C2 ranking (moreSpecificCandidate)                              4657
+  C4 applicability (checkApplicable)                              4345
+    addOverloadings calls                                                 5
+    addOverloadings calls, result thrown away                             9
+    addOverloadings declarations                                         42
+    addOverloadings of = with 12 declarations                             2
+    buildCoercion                                                        18
+    calls                                                                 2
+    calls declarations                                                   16
+    coercion arrows made                                                 51
+    coercion of an argument, built                                        6
+    coercion of an argument, none                                         9
+    coercions tried                                                      51
+    exclusion questions computed                                         13
+    getCoercionsTo                                                       24
+    subtype questions computed                                          273
+    syntacticEq pairs                                                   312
+    syntacticEq pairs, generic                                           44
+== out-pre-3.txt
+  steps {'programs': 51599}  checker CPU ms {'programs': 956} 
+  programs 1: median 51599, mean 51599, most 51599
+  C1 type of a reference (removeDuplicates)                      15562
+  (rest)                                                         14461
+  C3 coercions of a type (getCoercionsTo)                         7068
+  C3b coercion of an argument (buildCoercion)                     5506
+  C2 ranking (moreSpecificCandidate)                              4657
+  C4 applicability (checkApplicable)                              4345
+    addOverloadings calls                                                 5
+    addOverloadings calls, result thrown away                             9
+    addOverloadings declarations                                         42
+    addOverloadings of = with 12 declarations                             2
+    buildCoercion                                                        18
+    calls                                                                 2
+    calls declarations                                                   16
+    coercion arrows made                                                 51
+    coercion of an argument, built                                        6
+    coercion of an argument, none                                         9
+    coercions tried                                                      51
+    exclusion questions computed                                         13
+    getCoercionsTo                                                       24
+    subtype questions computed                                          273
+    syntacticEq pairs                                                   312
+    syntacticEq pairs, generic                                           44
+== out-one-1.txt
+  steps {'library': 53007777, 'programs': 2861387}  checker CPU ms {'library': 31798, 'programs': 1197} 
+  programs 1: median 2861387, mean 2861387, most 2861387
+  C1 type of a reference (removeDuplicates)                    1343400
+  C2 ranking (moreSpecificCandidate)                            710433
+  C3 coercions of a type (getCoercionsTo)                       682559
+  C3b coercion of an argument (buildCoercion)                    78836
+  (rest)                                                         27730
+  C4 applicability (checkApplicable)                             10392
+    addOverloadings calls                                                 5
+    addOverloadings calls, result thrown away                            57
+    addOverloadings declarations                                        232
+    addOverloadings of = with 109 declarations                            2
+    buildCoercion                                                       123
+    calls                                                                 2
+    calls declarations                                                  112
+    coercion arrows made                                               5516
+    coercion of an argument, built                                       54
+    coercion of an argument, none                                        68
+    coercions tried                                                    5516
+    exclusion questions computed                                        696
+    getCoercionTargetsFrom                                                1
+    getCoercionsTo                                                     1088
+    subtype questions computed                                        20038
+    syntacticEq pairs                                                 23568
+    syntacticEq pairs, generic                                         4532
+== out-one-2.txt
+  steps {'programs': 5637411}  checker CPU ms {'programs': 2628} 
+  programs 1: median 5637411, mean 5637411, most 5637411
+  C1 type of a reference (removeDuplicates)                    2686800
+  C3 coercions of a type (getCoercionsTo)                      1364298
+  C2 ranking (moreSpecificCandidate)                           1345160
+  C3b coercion of an argument (buildCoercion)                   156443
+  (rest)                                                         50326
+  C4 applicability (checkApplicable)                             18321
+    addOverloadings calls                                                10
+    addOverloadings calls, result thrown away                           113
+    addOverloadings declarations                                        464
+    addOverloadings of = with 109 declarations                            4
+    buildCoercion                                                       245
+    calls                                                                 4
+    calls declarations                                                  224
+    coercion arrows made                                              11025
+    coercion of an argument, built                                      107
+    coercion of an argument, none                                       136
+    coercions tried                                                   11025
+    exclusion questions computed                                        696
+    getCoercionTargetsFrom                                                2
+    getCoercionsTo                                                     2175
+    subtype questions computed                                        36668
+    syntacticEq pairs                                                 47136
+    syntacticEq pairs, generic                                         9064
+== out-one-p-Seven.txt
+  steps {'programs': 411005}  checker CPU ms {'programs': 1339} 
+  programs 1: median 411005, mean 411005, most 411005
+  C2 ranking (moreSpecificCandidate)                            319466
+  C3b coercion of an argument (buildCoercion)                    38440
+  (rest)                                                         27730
+  C4 applicability (checkApplicable)                             10392
+  C3c targets of a type (getCoercionTargetsFrom)                  8037
+  C3 coercions of a type (getCoercionsTo)                         6940
+    addOverloadings calls                                                 5
+    addOverloadings calls, result thrown away                            57
+    addOverloadings declarations                                        232
+    addOverloadings of = with 109 declarations                            2
+    answered, asked: coercesTo                                          689
+    answered, asked: moreSpecific                                       584
+    answered, computed: coercesTo                                       598
+    answered, computed: moreSpecific                                    580
+    buildCoercion                                                       123
+    calls                                                                 2
+    calls declarations                                                  112
+    coercion arrows made                                                 52
+    coercion of an argument, built                                       54
+    coercions tried                                                    5449
+    exclusion questions computed                                        696
+    getCoercionTargetsFrom                                                1
+    getCoercionsTo                                                     1051
+    subtype questions computed                                        19288
+    syntacticEq pairs                                                   628
+    syntacticEq pairs, generic                                           22
+== out-one-p-Seven2.txt
+  steps {'programs': 484606}  checker CPU ms {'programs': 1632} 
+  programs 1: median 484606, mean 484606, most 484606
+  C2 ranking (moreSpecificCandidate)                            319466
+  C3b coercion of an argument (buildCoercion)                    73490
+  (rest)                                                         50326
+  C4 applicability (checkApplicable)                             18321
+  C3c targets of a type (getCoercionTargetsFrom)                 16063
+  C3 coercions of a type (getCoercionsTo)                         6940
+    addOverloadings calls                                                10
+    addOverloadings calls, result thrown away                           113
+    addOverloadings declarations                                        464
+    addOverloadings of = with 109 declarations                            4
+    answered, asked: coercesTo                                          810
+    answered, asked: moreSpecific                                      1168
+    answered, computed: coercesTo                                       608
+    answered, computed: moreSpecific                                    580
+    buildCoercion                                                       245
+    calls                                                                 4
+    calls declarations                                                  224
+    coercion arrows made                                                 52
+    coercion of an argument, built                                      107
+    coercions tried                                                    5855
+    exclusion questions computed                                        696
+    getCoercionTargetsFrom                                                2
+    getCoercionsTo                                                     1114
+    subtype questions computed                                        20062
+    syntacticEq pairs                                                  1256
+    syntacticEq pairs, generic                                           44
+== b-pre.txt
+  steps {'library': 2619252, 'programs': 19107227}  checker CPU ms {'library': 435, 'programs': 9103} TIME real 86.710 user 54.543 sys 1.155
+  programs 52: median 105699, mean 367446, most 9798620
+  (rest)                                                       9423484
+  C1 type of a reference (removeDuplicates)                    5267384
+  C3 coercions of a type (getCoercionsTo)                      1514527
+  C3b coercion of an argument (buildCoercion)                  1447990
+  C4 applicability (checkApplicable)                            713944
+  C2 ranking (moreSpecificCandidate)                            355838
+    addOverloadings calls                                              4680
+    addOverloadings calls, result thrown away                          4036
+    addOverloadings declarations                                      25698
+    addOverloadings of < with 10 declarations                             2
+    addOverloadings of = with 12 declarations                           670
+    addOverloadings of > with 10 declarations                             6
+    buildCoercion                                                      6641
+    calls                                                              1848
+    calls declarations                                                 8404
+    coercion arrows made                                               9933
+    coercion of an argument, built                                     1068
+    coercion of an argument, none                                      5406
+    coercions tried                                                    9933
+    exclusion questions computed                                        196
+    getCoercionTargetsFrom                                               24
+    getCoercionsTo                                                     7278
+    oracle.equiv                                                          4
+    oracle.lteq                                                          97
+    subtype questions computed                                        40344
+    syntacticEq pairs                                                160568
+    syntacticEq pairs, generic                                        15040
+== b-one.txt
+  steps {'programs': 107556208}  checker CPU ms {'programs': 24201} TIME real 117.366 user 74.622 sys 1.781
+  programs 38: median 333598, mean 2830426, most 54826242
+  C1 type of a reference (removeDuplicates)                   50928034
+  C3 coercions of a type (getCoercionsTo)                     19298380
+  C2 ranking (moreSpecificCandidate)                          16236871
+  (rest)                                                      12781574
+  C3b coercion of an argument (buildCoercion)                  4714043
+  C3c targets of a type (getCoercionTargetsFrom)               1722846
+    addOverloadings calls                                              2724
+    addOverloadings calls, result thrown away                          4670
+    addOverloadings declarations                                      22851
+    addOverloadings of + with 21 declarations                            78
+    addOverloadings of - with 16 declarations                            20
+    addOverloadings of - with 21 declarations                            24
+    addOverloadings of / with 13 declarations                            10
+    addOverloadings of < with 22 declarations                             8
+    addOverloadings of = with 109 declarations                           54
+    addOverloadings of > with 15 declarations                             2
+    addOverloadings of >= with 18 declarations                            4
+    addOverloadings of ? with 10 declarations                            18
+    addOverloadings of BITNOT with 10 declarations                        2
+    addOverloadings of CHOOSE with 10 declarations                      108
+    addOverloadings of CMP with 24 declarations                           4
+    addOverloadings of DIV with 10 declarations                           4
+    addOverloadings of DOT with 21 declarations                           2
+    addOverloadings of LCM with 10 declarations                          16
+    addOverloadings of LEXICO with 10 declarations                       10
+    addOverloadings of MOD with 10 declarations                           2
+    addOverloadings of ^ with 27 declarations                            50
+    addOverloadings of juxtaposition with 25 declarations                48
+    addOverloadings of juxtaposition with 26 declarations                 4
+    addOverloadings of |_| with 27 declarations                          14
+    addOverloadings of || with 11 declarations                            2
+    addOverloadings of || with 20 declarations                           64
+    buildCoercion                                                      8512
+    calls                                                              1277
+    calls declarations                                                 9785
+    coercion arrows made                                             150812
+    coercion of an argument, built                                     2973
+    coercion of an argument, none                                      5211
+    coercions tried                                                  150476
+    exclusion questions computed                                       7357
+    getCoercionTargetsFrom                                              263
+    getCoercionsTo                                                    31710
+    oracle.lteq                                                         141
+    subtype questions computed                                       626179
+    syntacticEq pairs                                                822776
+    syntacticEq pairs, generic                                       195130
+== b-onep.txt
+  steps {'programs': 19643340}  checker CPU ms {'programs': 11271} TIME real 55.867 user 56.887 sys 1.442
+  programs 36: median 213533, mean 545648, most 3640471
+  (rest)                                                      10455647
+  C2 ranking (moreSpecificCandidate)                           3425244
+  C3b coercion of an argument (buildCoercion)                  2099227
+  C3c targets of a type (getCoercionTargetsFrom)               1722823
+  C4 applicability (checkApplicable)                           1552518
+  C3 coercions of a type (getCoercionsTo)                       126211
+    addOverloadings calls                                              2724
+    addOverloadings calls, result thrown away                          4670
+    addOverloadings declarations                                      22851
+    addOverloadings of + with 21 declarations                            78
+    addOverloadings of - with 16 declarations                            20
+    addOverloadings of - with 21 declarations                            24
+    addOverloadings of / with 13 declarations                            10
+    addOverloadings of < with 22 declarations                             8
+    addOverloadings of = with 109 declarations                           54
+    addOverloadings of > with 15 declarations                             2
+    addOverloadings of >= with 18 declarations                            4
+    addOverloadings of ? with 10 declarations                            18
+    addOverloadings of BITNOT with 10 declarations                        2
+    addOverloadings of CHOOSE with 10 declarations                      108
+    addOverloadings of CMP with 24 declarations                           4
+    addOverloadings of DIV with 10 declarations                           4
+    addOverloadings of DOT with 21 declarations                           2
+    addOverloadings of LCM with 10 declarations                          16
+    addOverloadings of LEXICO with 10 declarations                       10
+    addOverloadings of MOD with 10 declarations                           2
+    addOverloadings of ^ with 27 declarations                            50
+    addOverloadings of juxtaposition with 25 declarations                48
+    addOverloadings of juxtaposition with 26 declarations                 4
+    addOverloadings of |_| with 27 declarations                          14
+    addOverloadings of || with 11 declarations                            2
+    addOverloadings of || with 20 declarations                           64
+    answered, asked: coercesTo                                        13640
+    answered, asked: moreSpecific                                     15781
+    answered, asked: subtypeED                                          141
+    answered, computed: coercesTo                                      6602
+    answered, computed: moreSpecific                                   5923
+    answered, computed: subtypeED                                        18
+    buildCoercion                                                      8512
+    calls                                                              1277
+    calls declarations                                                 9785
+    coercion arrows made                                                951
+    coercion of an argument, built                                     2973
+    coercions tried                                                   70730
+    exclusion questions computed                                       7349
+    getCoercionTargetsFrom                                              263
+    getCoercionsTo                                                    13642
+    oracle.lteq                                                         141
+    subtype questions computed                                       315765
+    syntacticEq pairs                                                 21500
+    syntacticEq pairs, generic                                         3346
+== plain-prelude.txt
+  steps {}  checker CPU ms {'programs': 867} TIME real 8.077 user 6.219 sys 0.258
+== plain-one.txt
+  steps {}  checker CPU ms {'programs': 1510} TIME real 9.502 user 8.699 sys 0.305
+== plain-cb.txt
+  steps {}  checker CPU ms {'library': 7243} TIME real 54.719 user 41.342 sys 0.890
+== plain-fb.txt
+  steps {}  checker CPU ms {'library': 28283} TIME real 107.769 user 74.158 sys 1.376

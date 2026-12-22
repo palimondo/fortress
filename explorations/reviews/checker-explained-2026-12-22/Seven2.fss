@@ -1,0 +1,10 @@
+component Seven2
+export Executable
+
+run(): () = do
+  n: ZZ64 = 7
+  if n = 7 then println("seven") end
+  if n = 8 then println("eight") end
+end
+
+end

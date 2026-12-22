@@ -1,0 +1,396 @@
+<title>What the checker does</title>
+<meta name="claude:search" content="An explainer of the Fortress compiler’s type checker: what it does with a small program step by step, why one use of the equals sign makes it compare the library’s declarations 23.5K times, where it repeats work, what it keeps in memory and what the disk cache keeps, which runs pay for it, and what the repair changes. A long reading page with four small diagrams and a Select button for each section.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="What the type checker does with a program, where it does the same work again and why, what it keeps in memory and on disk, which runs pay, and what the repair changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+li > ul { margin: .3rem 0 .2rem; padding-left: 1.1rem; }
+li > ul > li { margin-bottom: .25rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { margin: 0; }
+nav.parts li { margin-bottom: .2rem; }
+
+.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 14px 18px; }
+.intro > p { margin: 0 0 .4rem; font-weight: 700; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; min-width: 0; }
+section.part h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+section.part h2 .num::before { content: "Section "; }
+section.part > ol > li::marker { font-family: var(--mono); font-size: .9em; color: var(--muted); }
+p.group { font-weight: 700; margin-top: 1rem; }
+
+.refs { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ol { margin: 0; }
+.refs li { margin-bottom: .3rem; max-width: none; }
+.refs code { background: none; padding: 0; }
+
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .88rem; color: var(--muted); }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2em .6em; margin-left: .6rem; vertical-align: .15em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+pre { font-family: var(--mono); font-size: .8rem; line-height: 1.45; background: var(--code-bg); padding: .55rem .7rem; border-radius: 4px; margin: .3rem 0 .9rem; overflow-x: auto; max-width: 100%; }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+h3 { font-size: 1.08rem; margin: 1.3rem 0 .3rem; text-wrap: balance; }
+figure.fig { margin: .4rem 0 1.1rem; max-width: 26rem; }
+figure.fig svg { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
+figure.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; max-width: 65ch; }
+.fig .bx { fill: var(--surface); stroke: var(--rule); stroke-width: 1; }
+.fig .disk { fill: var(--code-bg); stroke: var(--muted); stroke-width: 1; }
+.fig .mem { fill: var(--note-bg); stroke: var(--note-rule); stroke-width: 1.5; }
+.fig .t1 { fill: var(--fg); font-family: var(--body); font-size: 12.5px; font-weight: 700; }
+.fig .t3 { fill: var(--muted); font-family: var(--body); font-size: 11.5px; }
+.fig .t4 { fill: var(--fg); font-family: var(--body); font-size: 11.5px; }
+.fig .ar { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+.fig .ah { fill: var(--accent); }
+.fig .now { fill: var(--accent); }
+.fig .was { fill: var(--note-rule); }
+.fig .plan { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fig .gl { stroke: var(--rule); stroke-width: 1; fill: none; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; 22 December 2026</p>
+<h1>What the checker does</h1>
+<p class="standfirst">You asked what the compiled type checker does, and why it does the same work again and again. This page follows one small program through it. A worker counted the work today, with counters in a copy of the checker. The code is that of 20 December.</p>
+</header>
+
+<nav class="parts" aria-label="Sections">
+<h2>Nine sections</h2>
+<ol>
+<li><a href="#s1">In short</a></li>
+<li><a href="#s2">What the checker does with a program</a></li>
+<li><a href="#s3">What one use of <code>=</code> asks</a></li>
+<li><a href="#s4">Where it asks the same thing again</a></li>
+<li><a href="#s5">Why the code was written so</a></li>
+<li><a href="#s6">Two memories: in the run, and on disk</a></li>
+<li><a href="#s7">Run by run</a></li>
+<li><a href="#s8">What the repair changes, and what it doesn’t</a></li>
+<li><a href="#s9">Your picture, point by point</a></li>
+</ol>
+</nav>
+
+<div class="intro">
+<p>Words used here:</p>
+<dl class="gloss">
+<div><dt>checker</dt><dd>Part of the compiler that gives each expression a type, and refuses a program that breaks the language’s rules.</dd></div>
+<div><dt>declaration</dt><dd>One definition of a name, with its parameter types. A name can have many.</dd></div>
+<div><dt>signature</dt><dd>A declaration’s parameter types and its result type.</dd></div>
+<div><dt>interface</dt><dd>File that says what a library file offers, without the bodies. Its name ends in .fsi.</dd></div>
+<div><dt>one library</dt><dd>Library that walk uses, and that the compiled path moves to at the switch-over.</dd></div>
+<div><dt>prelude</dt><dd>Small library that the compiled path uses until then.</dd></div>
+<div><dt>step</dt><dd>One visit to one node of a syntax tree. The unit for the checker’s work on this page.</dd></div>
+<div><dt>gate</dt><dd>Full check of a tree before it lands on main.</dd></div>
+</dl>
+</div>
+
+<section id="s1" class="part">
+<h2><span class="num">1</span>In short</h2>
+<ul>
+<li><strong>You’re right that the checker does the same work many times.</strong> One <code>n = 7</code> in a program makes it compare declarations of <code>=</code> with each other 23.5K times. A second <code>=</code> on the same types makes it do all of that again.</li>
+<li><strong>The forgetting is in memory, not on disk.</strong> The checker does write its result to the disk cache, one checked file at a time, and later runs use it. What it doesn’t keep are the small answers inside the check of one file.</li>
+<li><strong>Its answers are right.</strong> No run shows a wrong verdict from this cause. The amount of work is what’s wrong.</li>
+<li><strong>Most of the waste is old and was harmless.</strong> The team wrote a plain loop for a library with 14 declarations of <code>=</code>. The revival pointed the same loop at a library with 109, and on 16 December one change of the revival’s own doubled the largest part.</li>
+<li><strong>Not every run pays.</strong> Each compile pays, and each check of the library pays a lot. Running a compiled program costs nothing here, and neither does walk today. microGPT’s training speed isn’t touched.</li>
+<li><strong>The repair is small and measured, and it isn’t in the tree yet.</strong> Four patches cut the check of the library from 603M steps to 130M, with the same answers. They also help programs: 39 test programs went from 106M steps to 20M.</li>
+</ul><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, sections 1 and 8.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/checker-library-growth/REPORT.md">the probe of the checker’s growth</a>, sections 1 and 5.</li>
+</ol>
+</div>
+</section>
+<section id="s2" class="part">
+<h2><span class="num">2</span>What the checker does with a program</h2>
+<p>Take this program. The first line of its body declares <code>n</code>, a 64-bit integer that can’t change. The second line compares it with 7.</p>
+<pre><code>component Seven
+export Executable
+
+run(): () = do
+  n: ZZ64 = 7
+  if n = 7 then println("seven") end
+end
+
+end</code></pre>
+<p>When you compile it, the checker gets the program as a syntax tree, and each <code>=</code> already has a list of the declarations that it could mean. The checker then does this:</p>
+<ol>
+<li><strong>It reads the library’s interfaces from disk.</strong> They were checked in an earlier run, so it doesn’t check them again.</li>
+<li><strong>It builds a table of all the types</strong> that the program can name, and checks that each type written in the program makes sense.</li>
+<li><strong>It goes through each function body and gives each expression a type.</strong> The 7 in the first line becomes a <code>ZZ64</code>. At <code>n = 7</code> it must find out which declaration of <code>=</code> to call. This step takes nine tenths of the time.</li>
+<li><strong>It checks the overloading rules</strong> for the names that this file declares: each two declarations of one name, and each of them beside the library’s.</li>
+<li><strong>It checks that the file declares what it promises to export.</strong></li>
+<li><strong>The compiler writes the checked tree to disk</strong>, and the code generator writes the class files.</li>
+</ol>
+<figure class="fig">
+<svg viewBox="0 0 340 356" role="img" aria-label="One compile: the library's checked interfaces come from disk, the checker works in memory, and the program's checked tree and its jar go to disk. What the checker held in memory is gone at the end." xmlns="http://www.w3.org/2000/svg">
+<rect class="disk" x="10" y="8" width="150" height="58" rx="6"/><text class="t1" x="85" y="32" text-anchor="middle">On disk</text><text class="t3" x="85" y="50" text-anchor="middle">library, already checked</text>
+<rect class="bx" x="180" y="8" width="150" height="58" rx="6"/><text class="t1" x="255" y="32" text-anchor="middle">Seven.fss</text><text class="t3" x="255" y="50" text-anchor="middle">your program</text>
+<path class="ar" d="M85 66V96"/><polygon class="ah" points="85,104 80,94 90,94"/><text class="t3" x="93" y="88">read</text>
+<path class="ar" d="M255 66V96"/><polygon class="ah" points="255,104 250,94 260,94"/><text class="t3" x="263" y="88">parsed</text>
+<rect class="mem" x="10" y="106" width="320" height="150" rx="6"/><text class="t1" x="170" y="128" text-anchor="middle">In memory: the checker</text>
+<rect class="bx" x="24" y="140" width="292" height="30" rx="4"/><text class="t4" x="170" y="160" text-anchor="middle">a table of all the types</text>
+<rect class="bx" x="24" y="176" width="292" height="30" rx="4"/><text class="t4" x="170" y="196" text-anchor="middle">some answers, kept until the file is done</text>
+<rect class="bx" x="24" y="212" width="292" height="30" rx="4"/><text class="t4" x="170" y="232" text-anchor="middle">the program, one expression after another</text>
+<path class="ar" d="M170 256V288"/><polygon class="ah" points="170,296 165,286 175,286"/><text class="t3" x="178" y="279">written</text>
+<rect class="disk" x="60" y="298" width="220" height="50" rx="6"/><text class="t1" x="170" y="319" text-anchor="middle">On disk</text><text class="t3" x="170" y="337" text-anchor="middle">Seven’s checked tree and its jar</text>
+</svg>
+<figcaption>One compile, from top to bottom. The library comes from disk, already checked. The checker works in memory, with a table of types and some kept answers. At the end, the program’s checked tree and its jar go to disk, and what was in memory is gone.</figcaption>
+</figure>
+<p>The unit of all this is a whole file. If you change one line, the whole file is checked again.</p><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 2: the seven steps in the code, with the time of each.</li>
+<li>The step of the bodies took 1,369 of 1,510 ms of processor time, against the one library.</li>
+</ol>
+</div>
+</section>
+<section id="s3" class="part">
+<h2><span class="num">3</span>What one use of <code>=</code> asks</h2>
+<p>Against the library that the compiled path is moving to, <code>=</code> has 109 declarations that this program can reach. Here are five of them, as the library writes them. The last four stand inside the type <code>ZZ64</code>, so <code>self</code> is a <code>ZZ64</code>:</p>
+<pre><code>opr =(a: Any, b: Any): Boolean
+opr =(self, b: ZZ64): Boolean
+opr =(self, b: ZZ32): Boolean
+opr =(self, b: NN32): Boolean
+opr =(self, b: QQ): Boolean</code></pre>
+<p>There are so many because the number types are siblings. No number type is a kind of another, so each one declares <code>=</code> with each type that it can be compared with.</p>
+<p>At <code>n = 7</code> the checker must pick one. It picks the third: <code>n</code> is a <code>ZZ64</code>, and a 7 with nothing else to fix its type is a <code>ZZ32</code>.</p>
+<h3>Why it has to compare declarations</h3>
+<p>The language asks for it, in three rules:</p>
+<ol>
+<li><strong>The most specific declaration that fits is called.</strong> Both the first and the third fit <code>n = 7</code>. Each <code>ZZ64</code> is an <code>Any</code>, so the third is more specific. You can’t see that from one declaration. You have to put two side by side.</li>
+<li><strong>Conversions make more declarations fit.</strong> The 7 also converts to <code>ZZ64</code>, to <code>NN32</code> and to <code>QQ</code>. To rank two such declarations, the rule asks three things about their types: can a value have both types, does one convert to the other, and which types convert into each.</li>
+<li><strong>A set of declarations must never leave a call undecided.</strong> The specification says that this is decided “by comparing declarations pairwise”. That check is owed once, where the declarations stand. It isn’t owed at each use.</li>
+</ol>
+<p>So one use of <code>=</code> needs some comparisons: those among the declarations that fit. It doesn’t need all 109 compared with each other.</p><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li>The list, and the declaration that was picked: <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 3.1; Library/FortressLibrary.fsi, lines 69 and 720 to 728.</li>
+<li>Rule 1: Specification/basic/overloading.tex, “Overloading Resolution”. Rule 2: basic/conversions-coercions.tex, “Coercion Resolution”. Rule 3: Specification/advanced/overloading.tex, “Principles of Overloading”.</li>
+</ol>
+</div>
+</section>
+<section id="s4" class="part">
+<h2><span class="num">4</span>Where it asks the same thing again</h2>
+<p>This page counts the work in steps. A <strong>step</strong> is one visit to one node of a syntax tree. A busy machine doesn’t change the count, as it does change seconds.</p>
+<p>One <code>n = 7</code> costs 2.86M steps. Nearly all of them go into three questions.</p>
+<h3>1. Which declarations of = are written alike?</h3>
+<p>The checker gives the name <code>=</code> itself a type, made from the signatures of all its declarations. A signature is a declaration’s parameter types and its result type. It first drops signatures that are written alike. To find them, it compares each of the 109 with each of the others: 5.9K pairs.</p>
+<ul>
+<li>It does this four times: for the signatures, for their general forms with the type parameters still open, and then both again. That makes 23.5K comparisons.</li>
+<li>The second round is computed and thrown away.</li>
+<li>At a call, the first round isn’t read either. Once the checker has picked a declaration, it writes that declaration’s type in the place of the long one. The long type matters only where a function is passed as a value, as in <code>map(f, xs)</code>.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 340 262" role="img" aria-label="Three triangles at one scale. The side is the number of declarations of the equals sign, the area is the number of comparisons: 12 declarations give 264 comparisons, 26 give 1.3K, 109 give 23.5K." xmlns="http://www.w3.org/2000/svg">
+<polygon class="was" points="10,226 34,226 34,202"/><polygon class="was" points="52,226 104,226 104,174"/><polygon class="was" points="118,226 336,226 336,8"/>
+<text class="t4" x="10" y="194">prelude</text><text class="t4" x="52" y="166">2012</text><text class="t1" x="326" y="214" text-anchor="end">today’s library</text>
+<text class="t1" x="22" y="242" text-anchor="middle">12</text><text class="t1" x="78" y="242" text-anchor="middle">26</text><text class="t1" x="227" y="242" text-anchor="middle">109 declarations</text>
+<text class="t3" x="22" y="258" text-anchor="middle">264</text><text class="t3" x="78" y="258" text-anchor="middle">1.3K</text><text class="t3" x="227" y="258" text-anchor="middle">23.5K comparisons</text>
+</svg>
+<figcaption>The side of each triangle is the number of declarations of =. Its area is the number of comparisons at one use, by today’s code. The compiler’s prelude has 12 declarations: 264 comparisons. The team’s library of 2012 had 26: 1.3K. Today’s library has 109: 23.5K. Nine times the declarations cost about ninety times the comparisons.</figcaption>
+</figure>
+<h3>2. Which types convert into this type?</h3>
+<p>The library says it with <code>coerce</code>. In <code>ZZ64</code> stands <code>coerce(x: ZZ32)</code>: a <code>ZZ32</code> converts into a <code>ZZ64</code>. At one <code>n = 7</code> the checker asks this 1.1K times, about only 50 different types. Each time it builds the answer from the declarations again, 5.5K signatures in all.</p>
+<h3>3. Which of two declarations is more specific?</h3>
+<p>The 7 converts to most number types, so many declarations fit. The checker ranks 677 pairs of them. Each ranking asks the second question again.</p>
+<h3>And then the next =</h3>
+<p>Now put a second line into the program: <code>if n = 8 then println("eight") end</code>. It asks nothing new: the same declarations, the same 50 types, the same number of pairs. The checker does all of it again, for 2.78M more steps.</p>
+<figure class="fig">
+<svg viewBox="0 0 340 196" role="img" aria-label="Steps for two uses of the equals sign. Today the first use takes 2.86M steps and the second 2.78M more. With the repair the first takes 0.41M and the second 0.07M." xmlns="http://www.w3.org/2000/svg">
+<text class="t1" x="10" y="18">Today</text>
+<rect class="was" x="10" y="42" width="240" height="18" rx="3"/><text class="t3" x="10" y="36">first use</text><text class="t4" x="258" y="56">2.86M steps</text>
+<rect class="was" x="10" y="80" width="233" height="18" rx="3"/><text class="t3" x="10" y="74">second use</text><text class="t4" x="258" y="94">2.78M more</text>
+<text class="t1" x="10" y="122">With the repair</text>
+<rect class="now" x="10" y="138" width="34" height="18" rx="3"/><text class="t4" x="52" y="152">first use, 0.41M steps</text>
+<rect class="now" x="10" y="168" width="6" height="18" rx="2"/><text class="t4" x="52" y="182">second use, 0.07M more</text>
+</svg>
+<figcaption>Today the first use takes 2.86M steps, and the second 2.78M more. With the repair, the first takes 0.41M and the second 0.07M more.</figcaption>
+</figure>
+<p><strong>In the library itself</strong> this happens at each of 3.4K calls and operators. The first question alone makes 4.7M comparisons there, and takes about half of all the steps.</p>
+<p><strong>There’s a second kind of repeat.</strong> To try out a reading of an expression, the checker checks its parts again. On average it checks an expression of the library 1.3 times. In a chain of nine <code>+</code> without parentheses, it checks the innermost sum nine times. This has also stopped the compile of a valid file, so it’s more than a cost. The repair on this page doesn’t change it.</p><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, sections 3.2 and 3.3: the counts for one and two uses, before and after.</li>
+<li>That a call never reads the first round is read in the code and seen in one checked tree; no run shows it for every form of call.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/checker-library-growth/REPORT.md">the probe of the checker’s growth</a>, section 3, for the library: 294M of 603M steps for the first question, 58M for the second, 44M for the third; section 4 for expressions checked again.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/architecture-debt-2026-12-22/checker.md">the review of the checker’s debt</a>, finding 2; the file is Library/Tuple.fss, gap ledger row R-1480.</li>
+</ol>
+</div>
+</section>
+<section id="s5" class="part">
+<h2><span class="num">5</span>Why the code was written so</h2>
+<ul>
+<li><strong>The team wrote the plain loop, by December 2011.</strong> That’s as far back as this repository’s history shows it. The loop compares each signature with each other one. It also rebuilds a type’s conversions at each question. Both are the simplest code that gives the right answer.</li>
+<li><strong>It was cheap where it ran.</strong> The team’s checker read the compiler’s prelude, with 14 declarations of <code>=</code>. One use took about 180 comparisons. The interpreter’s library had 26, but walk doesn’t run the checker.</li>
+<li><strong>The revival made the library larger, and pointed the checker at it.</strong> The number types became siblings that convert. The declarations of <code>=</code> went from 26 to 107, and the conversions from none to 53. The work grows with the square of the first number.</li>
+<li><strong>The four small integer types</strong> of 20 December added 57% to the check of the library.</li>
+<li><strong>One change of the revival doubled the first question.</strong> On 16 December a fix made two compiles of one source give the same bytes. It calls the loop twice at each use, and drops the second result.</li>
+<li><strong>The checker was slow before, and each time it got more memory.</strong> In September, keeping each type’s parents took one check from 1,149 seconds to 112. On 10 October a check that ran past its limit of 900 seconds came down to 387. On 16 October one came down from 437 to 97. Each repair remembered the answers that were slow that week.</li>
+<li><strong>No test counts the work.</strong> So each growth was noticed only when a stage had become slow. The probe asks the repair to bring such a test.</li>
+</ul><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 4: each piece of code with its commit, the team’s or the revival’s. The history before December 2011 is cut, so it names no single author.</li>
+<li>The seconds are pairs, each taken on one machine. One pair doesn’t compare with another. FACTS F-65 and F-235.</li>
+</ol>
+</div>
+</section>
+<section id="s6" class="part">
+<h2><span class="num">6</span>Two memories: in the run, and on disk</h2>
+<p>Your sentence joined two things that the code keeps apart. Here is each one alone.</p>
+<h3>In memory, while one file is checked</h3>
+<ul>
+<li><strong>It remembers</strong> whether one type is a kind of another, whether two types can share a value, a type’s parents, and where a type’s name leads. When the file is done, it forgets all of it. The next file starts empty, and so do the interface and the body of the same library file.</li>
+<li><strong>It never remembers</strong> the three answers of the section before: the signatures without duplicates, the conversions into a type, and which of two declarations is more specific.</li>
+</ul>
+<h3>On disk, from one run to the next</h3>
+<ul>
+<li><strong>The cache keeps the checked tree of each whole file.</strong> It stays valid until a source that it depends on is newer.</li>
+<li><strong>It works for this.</strong> From an empty cache, the small program above costs 55.9M steps, and 53.0M of them check the library’s interfaces. From a filled cache it costs 2.86M.</li>
+<li><strong>It holds none of the small answers.</strong> After the repair they’re so cheap that they needn’t go to disk.</li>
+</ul>
+<figure class="fig">
+<svg viewBox="0 0 340 262" role="img" aria-label="How long each answer is kept. Type relations last for one file's check, a file's checked tree lasts into later runs, and rankings and conversions are forgotten at once today and would last for one file's check with the repair." xmlns="http://www.w3.org/2000/svg">
+<text class="t3" x="10" y="14">one question</text><text class="t3" x="112" y="14">one file’s check</text><text class="t3" x="232" y="14">later runs</text>
+<path class="gl" d="M106 20V252M226 20V252"/>
+<text class="t4" x="10" y="42">Is one type a kind of another?</text><rect class="now" x="10" y="48" width="216" height="14" rx="3"/>
+<text class="t4" x="10" y="86">A file’s checked tree</text><rect class="now" x="10" y="92" width="322" height="14" rx="3"/>
+<text class="t4" x="10" y="130">What converts into this type?</text><rect class="was" x="10" y="136" width="20" height="14" rx="3"/><rect class="plan" x="33" y="137" width="192" height="12" rx="3"/>
+<text class="t4" x="10" y="174">Which of two declarations is more specific?</text><rect class="was" x="10" y="180" width="20" height="14" rx="3"/><rect class="plan" x="33" y="181" width="192" height="12" rx="3"/>
+<text class="t4" x="10" y="218">Which signatures are written alike?</text><rect class="was" x="10" y="224" width="20" height="14" rx="3"/><text class="t3" x="40" y="236">still forgotten, but cheap</text>
+</svg>
+<figcaption>How long each answer is kept. Whether one type is a kind of another is kept while one file is checked. A file’s checked tree is kept on disk for later runs. Conversions and rankings are forgotten at once today. The dashed bars show the repair: it keeps them while one file is checked. Which signatures are written alike stays forgotten, but becomes cheap to find.</figcaption>
+</figure>
+<p><strong>The disk cache has faults of its own</strong>, from another review of today. An entry doesn’t say what it was made from, so an old program can run after an edit. That’s a different repair. Neither one does the other’s work.</p><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 5: each table with its place in the code.</li>
+<li>53.0M and 2.86M are counts against the one library. Against the compiler’s prelude they are 3.4M and 0.05M.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/disk-caches-2026-12-22/REPORT.md">the review of the disk caches</a>, sections 2 and 3, for the faults of the disk cache; FACTS F-589 for when an entry counts as valid.</li>
+</ol>
+</div>
+</section>
+<section id="s7" class="part">
+<h2><span class="num">7</span>Run by run</h2>
+<p>For each kind of run: what the checker does, what of it an earlier run did already on the same sources, and how much of the run’s processor time it is.</p>
+<ol>
+<li><strong>Running a compiled program, or running one under walk.</strong><ul><li>Checks: nothing.</li><li>Share: none. After the switch-over walk is to run the checker too, by your decision.</li></ul></li>
+<li><strong>Compiling one program.</strong><ul><li>Checks: the program’s own file. The library comes from disk.</li><li>Repeats: the comparisons among the library’s own declarations are the same in every program that uses <code>=</code>.</li><li>Share: about a sixth for the small program above. For 39 programs of the gate’s test list, compiled in one go against the one library, about a third.</li></ul></li>
+<li><strong>Compiling the library after an edit.</strong><ul><li>Checks: the whole edited file. If the edit is in an interface, also each file that imports it.</li><li>Repeats: all but what the edit reaches. The largest file has 14.7K expressions, and one changed line checks them all.</li><li>Share: 17% for the largest file of the compiler’s prelude, 37% for the one library’s file of built-in types. The library’s largest file wasn’t measured.</li></ul></li>
+<li><strong>The gate’s count stage.</strong> It checks the one library’s largest file and the interfaces that it needs, and counts the errors.<ul><li>Checks: all of that, 603M steps, from an empty cache.</li><li>Repeats: everything, unless the checker or the library changed since.</li><li>Share: 96%. It took about 236 seconds at the last gate.</li></ul></li>
+<li><strong>The gate’s distance stage.</strong> It checks fourteen files of the one library, and goes on after an error.<ul><li>Checks: the fourteen, from an empty cache.</li><li>Repeats: the whole of the count stage, in the same gate. That’s 218 of its 400 seconds.</li><li>Share: nearly all, by reading the code: it runs the same phases as the count stage.</li></ul></li>
+<li><strong>The test suites.</strong><ul><li>The interpreter’s tests run under walk, so the checker does nothing there.</li><li>The compiler’s tests check each test program once. In a sample of 58, the checker was about a sixth of the time. Before that, the suites build both libraries again from empty caches.</li><li>One step of the gate compiles 464 of the interpreter’s tests against the one library. There the checker is about a third of the compiling. That step too builds the one library again first.</li></ul></li>
+</ol>
+<p><strong>Added up for one gate:</strong> the one library’s largest file is checked four times, on the same sources, by the same checker. Three of the four are repeats: in the distance stage, in the one library’s own tests, and in the step that compiles the interpreter’s tests. Only a shared library folder on disk would end those. That’s a later piece of the disk caches’ repair.</p><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 6: each figure, and whether it was counted there, cited or read in the code. The shares are one run each on a busy machine, so take them as rough.</li>
+<li>The 96%: samples of an earlier profile of the count stage. The seconds: FACTS F-240.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/disk-caches-2026-12-22/REPORT.md">the review of the disk caches</a>, section 2.4, for the thirteen times that one gate builds or analyses a library.</li>
+<li>Walk after the switch-over: POSITIONS P-12.</li>
+</ol>
+</div>
+</section>
+<section id="s8" class="part">
+<h2><span class="num">8</span>What the repair changes, and what it doesn’t</h2>
+<p>The repair is four patches from today’s probe. They add 113 lines and remove 38.</p>
+<p class="group">It changes:</p>
+<ol>
+<li><strong>Signatures are sorted into groups first.</strong> Two signatures that name different types can’t be written alike, so the checker compares only within a group. The 23.6K comparisons of the small program become 628. A result that nobody reads isn’t computed.</li>
+<li><strong>Rankings are asked once</strong> while a file is checked.</li>
+<li><strong>A type’s conversions are built once</strong> while a file is checked. 5.5K signatures become 52.</li>
+<li><strong>The overloading check takes a short way</strong> for declarations without type parameters.</li>
+</ol>
+<p class="group">What that gives:</p>
+<ul>
+<li>The library’s check falls from 603M steps to 130M. The count stage went from 202 seconds to 84, one run each.</li>
+<li>For the 39 test programs, the checker’s steps fell from 106M to 20M. The processor time of the whole compile fell from 76 seconds to 58. That’s new today. The probe had measured only the library.</li>
+<li>Four more number types would add 10M steps, not 316M. The probe tried it with copies of the last four.</li>
+<li>The answers stay the same. The probe computed 6.4M shortened answers again the long way, and found no difference. The 39 programs gave the same results: 33 compile and 6 are refused, before and after.</li>
+</ul>
+<p class="group">It doesn’t change:</p>
+<ul>
+<li>the rules of the language, or which programs are accepted;</li>
+<li>the disk caches and their faults;</li>
+<li>the four checks of the library in one gate. Each one gets cheaper, but there are still four;</li>
+<li>the whole file as the unit: one changed line still checks its whole file;</li>
+<li>expressions that are checked twice;</li>
+<li>the speed of a compiled program.</li>
+</ul>
+<p><strong>Where it stands:</strong> the patches are tested in a probe and aren’t in the tree. The plan holds them as one piece of work for the next batch’s planning. That work still has to run the one library’s tests and the comparison of all class files, and to write the test that counts the work.</p><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/checker-library-growth/REPORT.md">the probe of the checker’s growth</a>, sections 5 to 8, with the patches beside it.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 7, for the 39 programs.</li>
+</ol>
+</div>
+</section>
+<section id="s9" class="part">
+<h2><span class="num">9</span>Your picture, point by point</h2>
+<ul>
+<li><strong>“It was doing the same work multiple times.”</strong> Yes. A second <code>=</code> on the same types repeats all of the first one’s work.</li>
+<li><strong>“Not writing the results down to the cache, so they had to be recomputed.”</strong> Half of it holds. The result for a whole file is written to disk, and later runs read it. The small answers aren’t kept even in memory, and that’s where the cost comes from.</li>
+<li><strong>“A fundamental part of the system that is broken.”</strong> It’s fundamental: every call in every compiled program goes through it. It isn’t broken in what it answers. It’s wrong in how much it computes, and no test watched that.</li>
+<li><strong>“Which we are paying for with each and every run.”</strong> With each compile, and most of all with each check of the library. Not when a program runs, and not under walk. The part that pays will grow: after the switch-over every compile reads the one library, and walk runs the checker too.</li>
+<li><strong>“Consolidation work on such parts pays off.”</strong> The evidence agrees. The first patch, 24 lines, removes almost half of the library’s check. It pays from the first gate on, and with each new number type.</li>
+<li><strong>“I don’t understand why the checker is recomputing so many positions.”</strong> Because it treats each place where a name is used as if it were the first. It compares the library’s declarations with each other at each place, though they’re the same at all of them.</li>
+</ul><div class="refs"><p class="refs-title">References</p>
+<ol>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 8.</li>
+</ol>
+</div>
+</section>
+
+<footer class="colophon">Written on 22 December 2026 by a worker for the coordinator. Everything here is in <a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, with the commands.</footer>
+</div>
+
+<script>
+document.querySelectorAll('section.part').forEach(function (sec) {
+  var h = sec.querySelector('h2');
+  if (!h) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'sel';
+  b.setAttribute('aria-label', 'Select this section to have it read aloud');
+  h.appendChild(b);
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var r = document.createRange();
+    r.setStart(h, 0);
+    var refs = sec.querySelector('.refs');
+    if (refs) r.setEndBefore(refs); else r.setEnd(sec, sec.childNodes.length);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  });
+});
+</script>
