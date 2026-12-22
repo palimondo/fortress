@@ -5,7 +5,7 @@
 ## Held in chat (2026-12-22)
 
 - 07:2x **For the skill writer (`coordinator` `references/batch.md`): a batch's rungs are fixed at its planning, and what a run finds does not extend it.** His words are in `BOOT.md`, "His rules, binding now". The fault, which he named: the coordinator read "pack it to the brim" as the whole backlog in one batch, launched it on 2026-12-18 without saying that only two of its runs were planned, and fed each run's findings into the next run.
-- 06:40 **For the skill writer and analysis, a fault that he named: the coordinator investigated itself what it should delegate, and answered in five minutes a question that needed seconds.** His words: "You were supposed to delegate the work, as coordinator, not do the investigations yourself." Beside it, at 07:0x, his point on advice given without its sense: it told him to apply a weekly reset "at the latest" two hours before the normal one, where the reset is worth only the time that is left after it.
+- 07:0x **For analysis, his point on advice given without its sense:** the coordinator told him to apply a weekly reset "at the latest" two hours before the normal one, where the reset is worth only the time that is left after it.
 
 ## Held in chat (2026-12-21)
 
