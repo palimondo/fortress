@@ -29,7 +29,7 @@ His words: "This is a free operation. KV cache is hot for an hour. You run basic
   - From the gather's start until the push, change nothing in the main tree. The test for it: `grep -c '"label":"gather' <the run's journal.jsonl>` prints 0 before.
 - **Two workers**, Agent-tool, each reports by message; a follow-up goes by SendMessage to its ID.
   - `a74be2e53a9fdb528`, **the numerals beside typed values**: its report is in, `reviews/numerals-beside-typed-values-2026-12-22.md` (`7d770c1743`), and its message was due at this note. His ask: "I need a full history and where we went wrong." His position: `HELD.md`, the line of 11:5x on 12-22. Give him the history and the recommended way, which touches P-46 and perhaps P-173; POSITIONS changes only at his word.
-  - `a3fbaa020eab40ad1`, launched at 13:54: **his rule on whole suites restored** in `fortress-repo`, `references/tests-running.md`, "When to run a whole suite": in a batch, rung workers and skeptics run no whole suite, the gate does. Check that it landed, tell him, and note the time: it must come before the next skeptic starts.
+  - **His rule on whole suites is back** in `fortress-repo` `references/tests-running.md`, "In a climb batch" (`b00817dca2` to `281a4e34d1`, 13:56 to 13:59 UTC): no rung worker, skeptic or repair runs a whole suite; the gate does, once. The running script's prompt still asks for suites in its skeptic steps, and the section overrides it in words. At each check-in, see whether a skeptic that started after 14:00 obeys. PLAN holds the script's correction and the role files (each role's text in a file of its own, so that a correction reaches the agents that start later) for after the landing: the coordinator's proposal, which he has not answered.
 
 ## Waiting on him
 
