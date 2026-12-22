@@ -1,10 +1,10 @@
 # Sourced by the probe's scripts. Runs the base build with private caches folders; writes nothing into it.
-#   BASE  the base build            W  the probe's worktree         X  the scratch folder, under tmp/
+#   BASE  the base build            W  the tree that this script is in         X  the scratch folder, under tmp/
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH
 export FORTRESS_THREADS=1
 unset JAVA_TOOL_OPTIONS FORTRESS_LIBRARY FORTRESS_SOURCE_PATH
 BASE=${BASE:-/home/user/fortress-base42d}
-W=${W:-/home/user/fortress-cacheprobe}
+W=${W:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)}
 X=$W/tmp/x ; P=$W/explorations/reviews/disk-caches-2026-12-22/programs
 mkdir -p "$X/c" "$X/jtmp"
 export TMPDIR=$X/jtmp

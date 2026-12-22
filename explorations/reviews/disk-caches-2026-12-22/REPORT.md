@@ -333,63 +333,63 @@ After **R-342's** repair: `revival-changes.md`, "walk refuses a program's operat
 
 ### Draft rows
 
-Each was run at `e95e207f4e` through the scripts beside this report. `ledger.py check --rows` finds only that the number is missing. Proposed sections: rows 1 and 2 in "12. The compiled path: constructs, crashes and the switch-over", the others in "14. Contracts, tests and tools".
+The ledger holds them as R-1610 to R-1619, in this order. There, rows 1, 3, 5 and 10 name the script that shows the gap as their reproducer. Each was run at `e95e207f4e` through the scripts beside this report. The ledger's sections: rows 1 and 2 in "12. The compiled path: constructs, crashes and the switch-over", the others in "14. Contracts, tests and tools".
 
-Row 1:
+Row 1, in the ledger as **R-1610**:
 
 ```
 | ? | on the compiled path a component's class file depends on whether the jar of a component whose api it imports lies in `bytecode_cache` when it compiles: the stack-map frame at a join of two types of the other component names their common class with the jar there, and `java/lang/Object` without it | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/reviews/disk-caches-2026-12-22/programs/order/UseShapes.fss` | probe disk-caches-2026-12-22 | siblings: 1576, 1540. At e95e207f4e: `UseShapes` compiled before `Shapes` and after it gives two `UseShapes.class`, 1,932 and 1,948 bytes; both print 9, 4, 42. Without the library's five jars, 15 of 404 compiled tests differ, and run alike. Cause: `ManglingClassWriter.componentJar` (`compiler/codegen/ManglingClassWriter.java:102-124`) reads the jar around the repository, and a missing one answers `Object`. No dependency is recorded. Workaround: compare jars compiled from folders in one state. |
 ```
 
-Row 2:
+Row 2, in the ledger as **R-1611**:
 
 ```
 | ? | a compiled program keeps the constant that its numeral was folded to when the library component whose coercion body gave it changes and is compiled again: `fortress compile` of the program writes nothing, and it runs with the old value beside a new program with the new one | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e10-coercion-body.sh` | probe disk-caches-2026-12-22 | siblings: 1576. At e95e207f4e, over a copy of the prelude: `x: RR64 = 7` in `Seven`, then `RR64`'s coercion edited to divide by the radix and `CompilerBuiltin` compiled: `Seven`, compiled again, prints 7.0, and `Later`, the same text, 0.7. `NumeralCoercionFold.cached` (`compiler/codegen/NumeralCoercionFold.java:108-124`) tells the repository nothing, and a component's staleness follows apis alone (`repository/GraphRepository.java:576-640`). Any fact read from another component's tree has the same fault. |
 ```
 
-Row 3:
+Row 3, in the ledger as **R-1612**:
 
 ```
 | ? | a compile of one of two programs of one name, in two folders, leaves the other's jar in place and exits 0, so `fortress run` runs the wrong program: `a/Twin`, `b/Twin`, then `a/Twin` compiled again, prints b's text | NEGATIVE-VERIFIED | implementation gap (tools) | `preliminaries/overview.tex`, "The Fortress Programming Environment" | `explorations/reviews/disk-caches-2026-12-22/programs/twin/a/Twin.fss` | probe disk-caches-2026-12-22 | siblings: 757. The chapter: the newly installed component "shadows the old one". An entry of `analyzed_cache` is named by the component and a hash of its source's path (`compiler/NamingCzar.java:263-265`), its jar by the component alone (`compiler/codegen/CodeGen.java:482`), and the repository never looks at the jar. Run at e95e207f4e (`scripts/e1-names-and-states.sh`, 1). Workaround: a caches folder for each program, as `mg-compiled.sh` does. |
 ```
 
-Row 4:
+Row 4, in the ledger as **R-1613**:
 
 ```
 | ? | a source replaced by a file with an older date is taken as unchanged: `fortress compile` writes nothing and exits 0, and `fortress run` runs the program that was there before | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e: `Step.fss` compiled and run, then replaced by `cp -p` of an older file, then compiled, exit 0, and run: it prints the replaced text. An entry holds nothing of its source but the path; the test is `youngest source > entry` by file dates (`repository/GraphRepository.java:614`), so `mv`, `cp -p` or an unpacked archive goes unseen, on both paths by reading. Workaround: `touch` the source. |
 ```
 
-Row 5:
+Row 5, in the ledger as **R-1614**:
 
 ```
 | ? | `fortress compile` reads back an api's entry that an earlier phase left, as if it were finished: after `fortress disambiguate` of a component or an api whose api declares a type alias, a valid component is refused, "does not define all declarations", or the checker dies with a `MatchError` | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/programs/alias/UseLengths.fss` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e (`scripts/e1-names-and-states.sh`, 4): without the `disambiguate`, `Lengths` and `UseLengths` compile and print 42. The commands `disambiguate`, `grammar`, `desugar` and `typecheck` write the same files of `analyzed_cache` as `compile` (`Shell.java:74-75`, `repository/CacheBasedRepository.java:104-141`), and no entry says which phase it reached; the alias is expanded in a later phase. Workaround: a caches folder of its own for each of these commands. |
 ```
 
-Row 6:
+Row 6, in the ledger as **R-1615**:
 
 ```
 | ? | the entry of a root api of the library is never made again when an api that it imports changes: with `StandardTotalOrder` renamed in `CompilerAlgebra.fsi`, which `CompilerBuiltin.fsi` imports by its old name, a compile from a filled folder passes, and one from an empty folder reports 3 errors | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e5-roots.sh` | probe disk-caches-2026-12-22 | At e95e207f4e. The roots, which every unit depends on (`compiler/WellKnownNames.java:114-137`), are `CompilerLibrary`, `CompilerBuiltin`, `CompilerAlgebra` and `AnyType`, or `FortressLibrary`, `FortressBuiltin` and `AnyType`. Their nodes get no edge: the line is commented out (`repository/GraphRepository.java:155`) since the team's f86b10acf5 of 2009-07-14, with no reason. Under walk, an edit of `Stream.fsi` leaves `FortressLibrary`'s api entry. Workaround: `touch` the root apis after an edit of an api that they import. |
 ```
 
-Row 7:
+Row 7, in the ledger as **R-1616**:
 
 ```
 | ? | a cache entry that its writer did not finish stops every later run that reads it, with a message that names no file, until it is deleted by hand: walk killed while it writes `FortressLibrary`'s api entry, then walk twice, "bug! Error reading node type FnHeader", exit 1 | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e8-torn.sh` | probe disk-caches-2026-12-22 | siblings: 1576. At e95e207f4e, one SIGKILL under walk, and entries cut in half: an api's or the program's own entry stops `compile` ("Error reading node type Param"), `FortressLibrary`'s two trees stop walk, and `CompilerBuiltin`'s tree makes the numeral fold print `EOFException` and compile other bytecode, exit 0. `ASTIO.writeJavaAst` writes in place (`nodes_util/ASTIO.java:115-120`), and the new date makes the entry valid. A second process that reads meanwhile can meet the same (no run). Workaround: delete the entry. |
 ```
 
-Row 8:
+Row 8, in the ledger as **R-1617**:
 
 ```
 | ? | a helper's method renamed at the same signature is not seen as a change of the helper class: `fortress compile` of a program that binds it writes nothing and exits 0, and the run dies with `NoSuchMethodError`, where a compile without the program's entry refuses, "names no static helper" | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e11-helper.sh` | probe disk-caches-2026-12-22 | At e95e207f4e, with a helper class of the probe's own. `ForeignJava.subsetHash` (`repository/ForeignJava.java:419-436`) hashes the types of each public method, not its name. A changed result type is seen. `ant compileAll` hides it in the tree's own caches, which it empties when a helper changes; a private folder keeps it. Repair: hash the name too. |
 ```
 
-Row 9:
+Row 9, in the ledger as **R-1618**:
 
 ```
 | ? | the caches folder is worked out twice, by Java and by two shell scripts, and they differ: with `JAVA_FLAGS="-Dfortress.caches=F"`, the form that `default_repository/configuration` prints as its example, a compile writes to F, and `fortress run` looks in the default folder, "Could not load Step" | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e (the script's 5). `ProjectProperties.CACHES` (`repository/ProjectProperties.java:299-302`) reads the property, the variable, then the configuration files, `.fortress/` and `~/.fortress/` among them; `bin/fortress_classpath` and `bin/run_classpath` read only the variable. The same split holds for `-Dfortress.library=one`. Workaround: set `FORTRESS_CACHES` and `FORTRESS_LIBRARY`. |
 ```
 
-Row 10:
+Row 10, in the ledger as **R-1619**:
 
 ```
 | ? | one private caches folder used with both libraries can keep a jar of the other library: a component compiled with the prelude, with `FORTRESS_LIBRARY=one`, then with the prelude again leaves the one library's jar, and the last compile writes nothing and exits 0 | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e7-both-libraries.sh` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e: `Greeting.jar` has 552 bytes after the first compile, 536 after the second and the third. The two libraries' api entries lie side by side in the folder, so after one compile with each both look current, and no entry of a program says which library it was compiled with. The default folders are apart (`repository/ProjectProperties.java:299-302`), so only a folder named by `FORTRESS_CACHES` meets this. The switch-over ends it. Workaround: one folder for each library. |
@@ -397,7 +397,9 @@ Row 10:
 
 ### Rows that this work changes
 
-**R-757**, its whole new line, for `ledger.py rewrite`. The silent half is new:
+The ledger holds these changes. R-1540's claim now covers both libraries.
+
+**R-757**, its new line, to which the ledger adds the siblings R-1612, R-1613 and R-1614. The silent half is new:
 
 ```
 | 757 | `fortress compile` never looks at the jar: after `fortress typecheck` of the same file it writes none and exits 0, so with an older jar there, a program edited, type-checked, compiled and run prints what it printed before the edit, and with none, `fortress run` stops, 'Could not load P' | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | climb batch 17 rung A | siblings: 1242. The silent half at e95e207f4e (the script's 2): `Step` compiled, edited, `typecheck`, `compile`, exit 0, `run`: the old text. The other half at 3aea3da53, also with the jars deleted and the analysis cached: five prelude compiles exit 0, no jar. `repository/GraphRepository.java:283` takes a component whose `analyzed_cache` entry is no older than its source as done, and `isStale` (`:614`) compares source dates and foreign classes, never the jar. Workaround: compile before any typecheck of the file; else `touch` it. |
@@ -423,7 +425,7 @@ Row 10:
 - *The size of the count.* I took each program of `compiler_tests/` that exports `Executable`, has no `import` and is no `XXX` test, 697 of them, in one JVM for each state. The alternative was a JVM for each compile, at about four times 700 starts. F-354 says that what else a JVM compiled does not change a jar.
 - *Not run:* two compilers at once in one folder, since the brief allows one JVM at a time; and the one library's folder in the five states, since the base build holds none of its jars. R-1576 shows the numerals there.
 
-**For FACTS.**
+**For FACTS.** The record holds them so: item 1 is F-588; item 2 is in F-449, with a word in F-100; item 3 is F-590; item 4 is in F-354 and F-588; item 5 is in F-589, the rule by which an entry counts as valid; item 6 is F-591. F-347, F-521, F-113 and F-269 took the findings that touch them.
 
 1. **The check of a component reads the apis' entries alone.** `fortress typecheck` of a program opens no component's tree and no jar. Path: the compiled path. Limit: one program, on the prelude; that verdicts do not change without the trees and jars is shown for 697 programs. The choice that a worker would get wrong: thinking that two components that use each other must be compiled in an order before facts can pass between them. Evidence: `scripts/e0-trace.sh`, and `e2-states.sh`. Detail: section 2.1 and 3.1.
 2. **`fortress link P.fss` builds from an empty folder all that `P` needs, the library too, and builds an edited component again.** Limits: the prelude; `CompilerSystem` only where it is imported; its jars differ from the library order's by the numerals (R-1540). The choice: running the five commands of the library order. Evidence: `scripts/e12-link-builds-the-library.sh`. It adds to F-449. Detail: section 2.1.
@@ -456,7 +458,7 @@ Row 10:
 
 ## 10. The scripts
 
-Run each as `bash scripts/<name>.sh`, one at a time. `lib.sh` names the base build and the worktree, and every folder that they write lies under the worktree's `tmp/`. `e2`, `e3` and `e9` take a list of file names and the folder that holds them; `list-programs.sh` makes both.
+Run each as `bash scripts/<name>.sh`, one at a time. `lib.sh` names the base build, which `BASE` in the environment replaces. They run from the tree that they are in, and every folder that they write lies under its `tmp/x/`. `e2`, `e3` and `e9` take a list of file names and the folder that holds them; `list-programs.sh` makes both.
 
 | script | shows |
 |---|---|
