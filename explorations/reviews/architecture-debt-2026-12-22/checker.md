@@ -43,8 +43,8 @@ Two smaller jobs come before all of them, together about half a rung: delete the
 
 **The cost.**
 - R-1067, open: a clause's name at the guard's type fails the JVM's verification.
-- R-1492 and R-1306: a generic call never reaches another owner's more specific declaration. The probe found that the set a call dispatches over "is decided in four places in two layers" (`compile-ladder/plan-42/probes/c6-mechanism/REPORT.md`, section 1; measured there).
-- R-996, fixed: two compiles of one source named different finders, since the search took the first match of a hashed set.
+- R-1492 and R-1306: a generic call never reaches another owner's more specific declaration. The probe found that the set a call dispatches over "is decided in four places in two layers" (`compile-ladder/plan-42/probes/c6-mechanism/REPORT.md`, section 1; read in the code there, its effect shown by runs).
+- R-996, fixed: two compiles of one source could write different classes, a generic call's finder among the causes, since that search took the first match of a hashed set.
 - The unboxing rules fire "wherever a static type fixes the representation" (P-191). By reading: a `typecase` of `RR64` with a throwing arm would be boxed, and each new rule would need its own repair loop.
 
 **The design.** After the checker, three things hold, and one pass asserts them:
@@ -198,7 +198,7 @@ Substitution does not protect names. `StaticTypeReplacer` and `replaceStaticPara
 
 ### 8. The library's number types are known by bare name
 
-**What is wrong.** `NumeralConversion` (`typechecker/CoercionOracle.scala:550`) holds the number types' names as strings, 28 of them, and what each can do: which are bounded, which hold a fraction, which are exact to 53 or 24 bits. One entry is knowledge of representation: `signedConstant` says "whether the code generator writes the constant with its sign, as a JVM value". `KindEnv`, `STypeChecker` and `Functionals` hold ten more strings. The set of library apis is written twice (`CoercionOracle.scala:670`, `TypeWellFormedChecker.scala:83`).
+**What is wrong.** `NumeralConversion` (`typechecker/CoercionOracle.scala:550`) holds the number types' names as strings, 28 of them, and what each can do: which are bounded, which hold a fraction, which are exact to 53 or 24 bits. One entry is knowledge of representation: `signedConstant` answers whether a type is one "whose constant the code generator writes with its sign, as a JVM value". `KindEnv`, `STypeChecker` and `Functionals` hold ten more strings. The set of library apis is written twice (`CoercionOracle.scala:670`, `TypeWellFormedChecker.scala:83`).
 
 Two lookups go by text alone. `TraitTable.lookUpTypeCons` searches four apis by name, three of them the prelude's, for a type whose name has no api ("A terrible search hack", `:83`). `declaredTypeCons` is section 4's first defect.
 
@@ -268,8 +268,8 @@ The search: every `def` of `scala_src` against every word of the Java, Scala and
 
 None has an open row in the gap ledger, by the searches that I made. Each needs its test first.
 
-1. **A type compared through another type of the same name.** `TypeAnalyzer.scala:268` finds the variance of `C[\A\] <: C[\B\]` through `declaredTypeCons(traitId_1.getText())`: the first trait of that text among the unit and every loaded api, in a hashed order. The line above has just looked the type up properly. If the one found has fewer static parameters, `zip` drops the rest, and two different instances compare as equal. The fix is to use the index already in hand.
-2. **Two exported apis that declare the same function are accepted.** In `ExportChecker.scala:127-207`, the names of an api are recorded only inside `if (already recorded)`, so never, for variables, functions, `opr` parameters, dimensions and units. Only types have the right braces, and only types are tested (`compiler_tests/XXX1i`).
+1. **A type compared through another type of the same name.** `TypeAnalyzer.scala:268` finds the variance of `C[\A\] <: C[\B\]` through `declaredTypeCons(traitId_1.getText())`: the first trait of that text among the unit and every loaded api, in a hashed order. The case's own guard has just looked the type up properly. If the one found has fewer static parameters, `zip` drops the rest, and two different instances compare as equal. The fix is to use the index already in hand.
+2. **Two exported apis that declare the same function pass the check that should refuse them.** In `ExportChecker.scala:127-207`, the names of an api are recorded only inside `if (already recorded)`, so never, for variables, functions, `opr` parameters, dimensions and units. Only types have the right braces, and only types are tested (`compiler_tests/XXX1i`).
 3. **A second exported api's error lists the first one's declarations.** `missingDecls`, `wrongDecls` and `multipleDecls` are set before the loop over the exported apis (`:98-100`) and never emptied in it.
 4. **A variance error is reported again for every later component.** `VarianceChecker.scala:48` keeps its errors in a list of the singleton object, which nothing empties, so it lives as long as the JVM. No test refuses a program by this check.
 5. **An implication between operator constraints is tested backwards.** `Formula.scala:259` reads `forall(ps, os, ...)` where the lines for types and sizes read left before right. Dropping the weaker of two alternatives (`maximalCFormulas`) can then drop the wrong one.
