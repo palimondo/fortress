@@ -1,0 +1,16 @@
+component XXXNakedTraitFieldRefusedWalk
+export Executable
+
+(* A trait's body reads a field of the trait through self only, so a naked reference to it is refused (basic/traits.tex, section "Method Declarations"). *)
+
+trait T
+  v: ZZ32
+  g(): ZZ32 = v
+end
+object K(v: ZZ32) extends T end
+
+run(): () = do
+    println(K(4).v)
+  end
+
+end

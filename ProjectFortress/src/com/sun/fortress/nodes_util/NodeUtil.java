@@ -699,6 +699,26 @@ public class NodeUtil {
         return p.getDefaultExpr().isSome();
     }
 
+    /* Which fields declare an implicit getter or setter, the one rule that the desugarer, the
+     * index and name binding read: a field declares a getter unless it is hidden, and a setter
+     * where it is settable (traits.tex, "Abstract Field Declarations") or mutable, declared var
+     * or initialized by :=, for which that section gives none; a varargs parameter declares
+     * neither. Whether an explicit getter or setter of its name stands in its place is the
+     * reader's question. */
+    public static boolean declaresGetter(Binding field) {
+        return ! field.getMods().isHidden() && ! isVarargsField(field);
+    }
+
+    public static boolean declaresSetter(Binding field) {
+        boolean mutable = field.getMods().isMutable() ||
+                          ((field instanceof LValue) && ((LValue) field).isMutable());
+        return mutable && ! isVarargsField(field);
+    }
+
+    private static boolean isVarargsField(Binding field) {
+        return (field instanceof Param) && isVarargsParam((Param) field);
+    }
+
     public static boolean isSingletonObject(VarRef v) {
         return (! v.getStaticArgs().isEmpty());
     }

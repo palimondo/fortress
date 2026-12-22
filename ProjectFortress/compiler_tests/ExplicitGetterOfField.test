@@ -1,0 +1,5 @@
+# A read of a field through a dot runs the field's explicit getter, at its own return type.
+tests=ExplicitGetterOfField
+link
+run
+run_out_contains=PASS

@@ -1,7 +1,7 @@
 component DottedAndFunctionalOneNameRefused
 export Executable
 
-(* A type that has a dotted method and a functional method of one name, not both declared in one body, is refused: inherited from two traits, beside a trait's pair from another trait, or its own beside a trait's pair; a trait or object must not have a functional method and a dotted method of one name, directly or by inheritance (advanced/overloading.tex, section "Principles of Overloading"). *)
+(* A type that has a dotted method and a functional method of one name is refused: declared in one body, a field beside a functional method of its name, inherited from two traits, beside a trait's pair from another trait, or its own beside a trait's pair; a type that inherits a refused trait's pair from it alone is not refused again (advanced/overloading.tex, section "Principles of Overloading"). *)
 
 trait T
   m(x: String): String = "dotted"
@@ -21,6 +21,11 @@ end
 object P extends { V, W } end
 object R extends V
   k(x: ZZ32, y: ZZ32): String = "dotted"
+end
+object S extends V end
+
+object F(j: ZZ32)
+  j(self, x: ZZ32): ZZ32 = x
 end
 
 run(): () = do

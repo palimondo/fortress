@@ -354,13 +354,12 @@ object IndexBuilder {
     val constructor = toOption(NU.getParams(ast)) match {
       case Some(params) =>
         for (p <- params) {
-          val mods = p.getMods
           val paramName = p.getName
           fields.put(paramName, new JavaParamVariable(p))
-          if ( !mods.isHidden && ! NU.isVarargsParam(p) )
-              getters.put(paramName, new JavaFieldGetterMethod(p, ast))
-          if ( (mods.isSettable || mods.isVar) && ! NU.isVarargsParam(p) )
-              setters.put(paramName, new JavaFieldSetterMethod(p, ast))
+          if (NU.declaresGetter(p))
+              getters.putIfAbsent(paramName, new JavaFieldGetterMethod(p, ast))
+          if (NU.declaresSetter(p))
+              setters.putIfAbsent(paramName, new JavaFieldSetterMethod(p, ast))
         }
         val c = new JavaConstructor(name, NU.getStaticParams(ast),
                                     NU.getParams(ast), NU.getThrowsClause(ast),
@@ -387,36 +386,35 @@ object IndexBuilder {
 
   /**
    * Create and add to the given maps implicit getters and setters for a trait's
-   * abstract fields.
+   * abstract fields, each where no explicit one of its name, added before, stands in
+   * its place (traits.tex, "Abstract Field Declarations").
    */
   private def buildTraitFields(ast: VarDecl, traitDecl: TraitObjectDecl,
                                getters: JavaMap[Id, JavaFieldGetterMethod],
                                setters: JavaMap[Id, JavaFieldSetterMethod]) =
     for (b <- ast.getLhs) {
-      val mods = b.getMods
       val name = b.getName
-      if (!mods.isHidden)
-        getters.put(name, new JavaFieldGetterMethod(b, traitDecl))
-      if (mods.isMutable)
-        setters.put(name, new JavaFieldSetterMethod(b, traitDecl))
+      if (NU.declaresGetter(b))
+        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl))
+      if (NU.declaresSetter(b))
+        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl))
     }
 
   /**
    * Create field variables and add them to the given map; also create implicit
-   * getters and setters.
+   * getters and setters, as buildTraitFields does.
    */
   private def buildFields(ast: VarDecl, traitDecl: TraitObjectDecl,
                           fields: JavaMap[Id, Variable],
                           getters: JavaMap[Id, JavaFieldGetterMethod],
                           setters: JavaMap[Id, JavaFieldSetterMethod]) =
     for (b <- ast.getLhs) {
-      val mods = b.getMods
       val name = b.getName
       fields.put(name, new JavaDeclaredVariable(b, ast))
-      if (!mods.isHidden)
-        getters.put(name, new JavaFieldGetterMethod(b, traitDecl))
-      if (mods.isSettable || mods.isVar)
-        setters.put(name, new JavaFieldSetterMethod(b, traitDecl))
+      if (NU.declaresGetter(b))
+        getters.putIfAbsent(name, new JavaFieldGetterMethod(b, traitDecl))
+      if (NU.declaresSetter(b))
+        setters.putIfAbsent(name, new JavaFieldSetterMethod(b, traitDecl))
     }
 
   /**

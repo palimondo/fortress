@@ -43,6 +43,10 @@ ${STATIC_TESTS_DIR}/Compiled9.c.fss:57:17:\n\
 \ Field x is already declared.\n\
 ${STATIC_TESTS_DIR}/Compiled9.c.fss:66:18:\n\
 \ Getter/setter declarations should not be overloaded with method declarations.\n\
+${STATIC_TESTS_DIR}/Compiled9.c.fss:77:8-19:\n\
+\ ObjFunctional has a functional method and a dotted method named m, and a trait or object declaration or object expression must not have a functional method declaration and a dotted method declaration with the same name, either directly or by inheritance.\n\
+${STATIC_TESTS_DIR}/Compiled9.c.fss:77:8-19:\n\
+\ ObjFunctional has a functional method and a dotted method named x, and a trait or object declaration or object expression must not have a functional method declaration and a dotted method declaration with the same name, either directly or by inheritance.\n\
 ${STATIC_TESTS_DIR}/Compiled9.c.fss:79:3:\n\
 \ Top-level variable o is already declared.\n\
 ${STATIC_TESTS_DIR}/Compiled9.c.fss:81:3:\n\
@@ -83,5 +87,5 @@ ${STATIC_TESTS_DIR}/Compiled9.c.fss:158:5:\n\
 \ Local function lv is already declared.\n\
 ${STATIC_TESTS_DIR}/Compiled9.c.fss:161:8:\n\
 \ Local function lf is already declared.\n\
-File Compiled9.c.fss has 36 errors.\n
+File Compiled9.c.fss has 38 errors.\n
 compile_out_equals=

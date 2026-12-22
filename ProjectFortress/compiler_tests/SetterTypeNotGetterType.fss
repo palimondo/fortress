@@ -1,0 +1,32 @@
+(* A setter whose parameter type is not the return type of the getter of its name is refused, in an object expression as in a named type, also where a field declares the getter: an explicit setter stands in place of the field's own (basic/traits.tex, section "Method Declarations"). *)
+component SetterTypeNotGetterType
+export Executable
+
+trait A
+  getter g(): ZZ32
+end
+
+mk(): A = object extends A
+  getter g(): ZZ32 = 1
+  setter g(v: String): () = ()
+end
+
+object O
+  x: ZZ32 := 0
+  setter x(v: String): () = ()
+end
+
+object P(settable y: ZZ32)
+  setter y(v: String): () = ()
+end
+
+trait T
+  settable z: ZZ32
+  setter z(v: String): ()
+end
+
+run(): () = do
+    println(mk().g)
+  end
+
+end

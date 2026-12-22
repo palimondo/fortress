@@ -1,7 +1,7 @@
 component HiddenFieldBesideFunctionalMethod
 export Executable
 
-(* A hidden field declares no getter, so an object's hidden field j beside an inherited functional method j(self, x) is no dotted method beside a functional method of one name, and the object loads (basic/traits.tex, section "Abstract Field Declarations"; advanced/overloading.tex, section "Principles of Overloading"). *)
+(* A hidden field declares no getter, so an object's hidden field beside an inherited method of its name, functional or dotted, is no accessor beside a method, and the object loads (basic/traits.tex, section "Abstract Field Declarations"; advanced/overloading.tex, section "Principles of Overloading"). *)
 
 trait T
   j(self, x: ZZ32): ZZ32 = x + 1
@@ -9,9 +9,17 @@ end
 
 object F(hidden j: ZZ32) extends T end
 
+trait Q
+  x(s: String): String = s || "!"
+end
+
+object G(hidden x: ZZ32) extends Q end
+
 run(): () = do
     a: ZZ32 = 3
     assert(j(F(5), a), 4, "j(F(5), 3) runs the inherited functional method")
+    s: String = "s"
+    assert(G(5).x(s), "s!", "G(5).x(s) runs the inherited dotted method")
   end
 
 end

@@ -23633,3 +23633,9 @@ rewritten
 rewritten
 
 | 1533 | on the compiled path, writes inside a failed `atomic` block to an object that the block allocated are discarded: a `var` field written to 7 there reads 0 after the block, and an array that the block makes and writes reads as never written, 'Access to uninitialized element 1 of an array' | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/expressions/atomic.tex`, "Atomic Expressions" | explorations/coordinator/process-engineering/week-review-2026-12-18/probes/AtomicNewObjectRetained.fss | representation design, document 3 | siblings: 1478. The specification keeps writes to newly allocated objects when the block throws. The reproducer prints 'var field written in the failed block: 0' on the prelude and on the one library; the array, `AtomicNewArrayRetained.fss` beside it, on the one library (the prelude has no `Array1`). The store sends every access inside a transaction to the write set (`FortressArrayStore.java:52-57`), which an exception drops (`Transaction.TXLeave`): read in the code, `representation-design/03-store-and-semantics.md`, section 5.4. Shown at 059a990bb5, whose source is HEAD's at this row's filing. |
+
+### Row 1001
+
+note added
+
+| 1001 | a local variable declared without an initial value stops the code generator, `OptionUnwrapException`, also in a valid program that assigns before it reads, as `var x: ZZ32` then `x := 3` then `println x` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/variables.tex`, "Local Variable Declarations" | none | spec reader notes of 2026-11-15 | siblings: R-1154. `fortress compile` dies, `OptionUnwrapException` at `CodeGen.forLocalVarDecl` (`CodeGen.java:4464` at d9918f9098, `d.getRhs().unwrap()`); the checker accepts the program. Walk runs it and prints 3. The missing definite-assignment check is R-1154. Workaround: give each local variable its initial value where it is declared. full text: history, R-1001 |

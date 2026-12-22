@@ -1,0 +1,4 @@
+# A read of an inherited abstract field that the object leaves undefined dies at run time.
+tests=XXXAbstractFieldUndefined
+run
+run_out_contains=REACHED

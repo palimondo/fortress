@@ -1,0 +1,35 @@
+(* An explicit getter stands in place of a field's own, so a read of a field through a dot has the explicit getter's return type, which may lie above the field's: a field of an object's body, a constructor's parameter and a trait's abstract field (basic/traits.tex, section "Abstract Field Declarations"; basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+component ExplicitGetterOfField
+export Executable
+
+object O
+  x: ZZ32 = 5
+  getter x(): Any = x + 1
+end
+
+object P(y: ZZ32)
+  getter y(): Any = y + 1
+end
+
+trait T
+  z: ZZ32
+  getter z(): Any
+end
+object Q extends T
+  getter z(): Any = 7
+end
+
+number(a: Any): ZZ32 = typecase a of
+    n: ZZ32 => n
+    else => 0
+  end
+
+run(): () = do
+  assert(number(O.x), 6, "a field of an object's body")
+  assert(number(P(3).y), 4, "a constructor's parameter")
+  t: T = Q
+  assert(number(t.z), 7, "a trait's abstract field")
+  println("PASS")
+end
+
+end
