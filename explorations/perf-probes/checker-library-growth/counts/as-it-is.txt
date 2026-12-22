@@ -1,0 +1,109 @@
+e95e207f4e's checker. Columns: the library without the four types | with them | with four clones more | with rung I2's edits (2e96b6f9b0). The difference and share: the second column against the first.
+cause; million nodes walked | CPU seconds
+the type of a reference                       172.8   294.4   440.6   315.0    +121.5  55.3%  |   29.1   46.1   59.8   48.2    +17.0  34.7%
+the coercions of a type                        19.3    57.7   128.7    70.9     +38.3  17.4%  |    3.7   10.1   19.6   12.8     +6.4  13.0%
+the ranking of candidates                      14.2    44.3   103.9    55.8     +30.2  13.7%  |    5.9   15.2   29.1   20.1     +9.3  19.0%
+the return types of a pair                     88.2    92.1    97.5    93.1      +3.9   1.8%  |   38.9   42.5   37.7   42.9     +3.6   7.4%
+the coercion of an argument                     6.7    15.3    27.4    17.0      +8.6   3.9%  |    3.7    6.5    8.3    7.0     +2.7   5.6%
+the duplicates of a set                        17.5    20.8    26.0    21.9      +3.3   1.5%  |   10.0   11.4   11.8   12.3     +1.4   2.9%
+the duplicates beside the implicit library      4.0    13.2    25.4    14.6      +9.2   4.2%  |    3.5    7.9   13.6   10.3     +4.4   9.0%
+the overloading rules of a pair                18.6    19.9    21.5    20.4      +1.3   0.6%  |    8.6    9.5    8.7    9.7     +0.9   1.8%
+the rest, other phases, components             13.3    15.3    17.1    15.7      +1.9   0.9%  |    7.2    8.5    7.3    8.2     +1.3   2.6%
+the rest, overloading, components               8.1     8.3     8.4     8.4      +0.2   0.1%  |    3.8    3.8    3.0    4.1     -0.0  -0.1%
+the methods that a type provides                7.9     8.0     8.1     8.0      +0.1   0.0%  |    7.0    7.5    6.1    7.3     +0.5   1.1%
+the applicability of a candidate                6.2     6.4     6.6     6.4      +0.2   0.1%  |    4.4    5.0    4.7    4.9     +0.6   1.2%
+the rest, typecheck, components                 2.6     2.7     2.9     2.7      +0.1   0.1%  |    3.7    4.0    4.0    4.1     +0.2   0.5%
+the targets of a coercion                       1.4     1.9     2.4     1.9      +0.5   0.2%  |    0.8    1.1    1.2    1.0     +0.3   0.7%
+the rest, other phases, apis                    1.5     1.8     1.9     1.8      +0.2   0.1%  |    6.9    7.0    7.8    7.5     +0.2   0.3%
+the rest, overloading, apis                     0.6     0.7     0.7     0.7      +0.0   0.0%  |    1.0    1.1    1.0    1.0     +0.1   0.1%
+return types beside an overridden one           0.0     0.0     0.0     0.0      +0.0   0.0%  |    0.5    0.6    0.5    0.7     +0.0   0.1%
+functions beside functional methods             0.0     0.0     0.0     0.0      +0.0   0.0%  |    0.0    0.0    0.0    0.0     +0.0   0.0%
+all                                           383.0   602.7   919.1   654.4    +219.7 100.0%  |  138.9  187.9  224.2  202.0    +49.0 100.0%
+
+api       overloading exclusion questions computed                             28137 |     29520 |     31187 |     29640
+api       overloading oracle.equiv                                             12011 |     23042 |     38669 |     24840
+api       overloading oracle.lteq                                              52398 |     74084 |    108781 |     78823
+api       overloading overriding pairs                                          5071 |      5291 |      5511 |      5300
+api       overloading returnTypeCheck                                          23302 (13982 different) |     29308 (18780 different) |     39898 (26882 different) |     30618 (19892 different)
+api       overloading returnTypeCheck, by the pair alone, generic                  0 |         0 |         0 |      5560 (4206 different)
+api       overloading returnTypeCheck, by the pair alone, plain                    0 |         0 |         0 |     25058 (14022 different)
+api       overloading sets of a type                                            1007 |      1023 |      1039 |      1032
+api       overloading sets of a type, declarations                              2486 |      2560 |      2634 |      2586
+api       overloading sets of a type, pairs                                     2398 |      2642 |      2958 |      2699
+api       overloading sets of a unit                                             171 |       195 |       197 |       197
+api       overloading sets of a unit, declarations                               853 |      1126 |      1377 |      1161
+api       overloading sets of a unit, pairs                                     4180 |      6719 |     11478 |      7308
+api       overloading subtype questions computed                              428122 |    499650 |    576309 |    516365
+api       overloading syntacticEq pairs                                         1081 |      1328 |      1578 |      1328
+api       overloading validOverloading                                          6580 |      9363 |     14438 |     10009
+component overloading exclusion questions computed                             31093 |     31935 |     32978 |     31794
+component overloading oracle.equiv                                              9427 |     14950 |     22101 |     15946
+component overloading oracle.lteq                                              42852 |     54870 |     73744 |     57961
+component overloading overriding pairs                                          3889 |      3889 |      3889 |      3893
+component overloading returnTypeCheck                                          21680 (15430 different) |     24634 (18324 different) |     28540 (22138 different) |     25514 (19116 different)
+component overloading returnTypeCheck, by the pair alone, generic                  0 |         0 |         0 |      7702 (5802 different)
+component overloading returnTypeCheck, by the pair alone, plain                    0 |         0 |         0 |     17812 (11144 different)
+component overloading sets of a type                                             658 |       658 |       658 |       662
+component overloading sets of a type, declarations                              1600 |      1622 |      1644 |      1634
+component overloading sets of a type, pairs                                     1388 |      1539 |      1774 |      1561
+component overloading sets of a unit                                             129 |       130 |       130 |       131
+component overloading sets of a unit, declarations                               795 |       832 |       868 |       853
+component overloading sets of a unit, pairs                                     5561 |      6887 |      8605 |      7301
+component overloading subtype questions computed                              515213 |    557391 |    602085 |    572029
+component overloading syntacticEq pairs                                         1055 |      1178 |      1304 |      1176
+component overloading validOverloading                                          6951 |      8428 |     10381 |      8864
+component typecheck   addOverloadings calls                                     5979 |      6175 |      6279 |      6311
+component typecheck   addOverloadings calls, result thrown away                 8391 |     10139 |     12093 |     10526
+component typecheck   addOverloadings declarations                             59149 |     82415 |    109685 |     86318
+component typecheck   addOverloadings of + with 21 declarations                    0 |         0 |         0 |       142
+component typecheck   addOverloadings of - with 16 declarations                    0 |         0 |         0 |        56
+component typecheck   addOverloadings of - with 21 declarations                    0 |         0 |         0 |       144
+component typecheck   addOverloadings of / with 13 declarations                    0 |         0 |         0 |        68
+component typecheck   addOverloadings of < with 23 declarations                    0 |         0 |         0 |       174
+component typecheck   addOverloadings of <<< with 19 declarations                  0 |         0 |         0 |         6
+component typecheck   addOverloadings of <= with 17 declarations                   0 |         0 |         0 |        58
+component typecheck   addOverloadings of = with 126 declarations                   0 |         0 |         0 |       280
+component typecheck   addOverloadings of > with 15 declarations                    0 |         0 |         0 |        36
+component typecheck   addOverloadings of >= with 19 declarations                   0 |         0 |         0 |        30
+component typecheck   addOverloadings of BITAND with 10 declarations               0 |         0 |         0 |         2
+component typecheck   addOverloadings of BITOR with 10 declarations                0 |         0 |         0 |         2
+component typecheck   addOverloadings of BITXOR with 10 declarations               0 |         0 |         0 |         6
+component typecheck   addOverloadings of BY with 14 declarations                   0 |         0 |         0 |         2
+component typecheck   addOverloadings of CAP with 28 declarations                  0 |         0 |         0 |        12
+component typecheck   addOverloadings of CMP with 28 declarations                  0 |         0 |         0 |        50
+component typecheck   addOverloadings of DIV with 10 declarations                  0 |         0 |         0 |        20
+component typecheck   addOverloadings of DOT with 21 declarations                  0 |         0 |         0 |         4
+component typecheck   addOverloadings of FORWARD_CMP with 20 declarations          0 |         0 |         0 |         4
+component typecheck   addOverloadings of GCD with 10 declarations                  0 |         0 |         0 |         2
+component typecheck   addOverloadings of IN with 23 declarations                   0 |         0 |         0 |        14
+component typecheck   addOverloadings of LEXICO with 10 declarations               0 |         0 |         0 |        22
+component typecheck   addOverloadings of LSHIFT with 19 declarations               0 |         0 |         0 |        10
+component typecheck   addOverloadings of MAX with 20 declarations                  0 |         0 |         0 |        38
+component typecheck   addOverloadings of MAXNUM with 13 declarations               0 |         0 |         0 |         2
+component typecheck   addOverloadings of MIN with 20 declarations                  0 |         0 |         0 |        48
+component typecheck   addOverloadings of MINMAX with 15 declarations               0 |         0 |         0 |         4
+component typecheck   addOverloadings of MINNUM with 13 declarations               0 |         0 |         0 |         2
+component typecheck   addOverloadings of MOD with 10 declarations                  0 |         0 |         0 |        10
+component typecheck   addOverloadings of REM with 10 declarations                  0 |         0 |         0 |         4
+component typecheck   addOverloadings of RSHIFT with 19 declarations               0 |         0 |         0 |        12
+component typecheck   addOverloadings of SQCAP with 16 declarations                0 |         0 |         0 |         4
+component typecheck   addOverloadings of ^ with 29 declarations                    0 |         0 |         0 |        74
+component typecheck   addOverloadings of juxtaposition with 25 declarations         0 |         0 |         0 |       374
+component typecheck   addOverloadings of numerator with 12 declarations            0 |         0 |         0 |       104
+component typecheck   addOverloadings of seq with 15 declarations                  0 |         0 |         0 |        84
+component typecheck   addOverloadings of |_| with 39 declarations                  0 |         0 |         0 |       108
+component typecheck   addOverloadings of || with 20 declarations                   0 |         0 |         0 |       146
+component typecheck   buildCoercion                                            19285 |     31321 |     45625 |     33230
+component typecheck   calls                                                     3314 |      3422 |      3502 |      3485
+component typecheck   calls declarations                                       27932 |     39422 |     52964 |     41317
+component typecheck   coercion arrows made                                    132981 |    449613 |   1059336 |    556136
+component typecheck   coercion of an argument, built                               0 |         0 |         0 |      6735
+component typecheck   coercion of an argument, none                                0 |         0 |         0 |     25843
+component typecheck   coercions tried                                              0 |         0 |         0 |    555940
+component typecheck   exclusion questions computed                              4903 |      5775 |      7048 |      6093
+component typecheck   getCoercionTargetsFrom                                     148 (4 different) |       160 (4 different) |       168 (4 different) |       160 (4 different)
+component typecheck   getCoercionsTo                                           46048 (148 different) |     95827 (167 different) |    167879 (189 different) |    109994 (173 different)
+component typecheck   oracle.lteq                                                264 |       296 |       328 |       296
+component typecheck   subtype questions computed                              948563 |   1803653 |   3061961 |   2119426
+component typecheck   syntacticEq pairs                                      1714516 |   4662620 |   9896212 |   5325480
+component typecheck   syntacticEq pairs, generic                              695392 |   1132944 |   1652960 |   1204552

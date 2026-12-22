@@ -1,0 +1,111 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala
+index b0923c36d4..eae170e6d4 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingOracle.scala
+@@ -71,7 +71,9 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
+     sa.subtypeED(fd, gd)
+   }
+ 
+-  def equiv(fa: ArrowType, ga: ArrowType): Boolean = lteq(fa, ga) && lteq(ga, fa)
++  // An answer below a domain without static parameters needs no inference, so it is asked first.
++  def equiv(fa: ArrowType, ga: ArrowType): Boolean =
++    if (getStaticParams(ga).isEmpty) lteq(fa, ga) && lteq(ga, fa) else lteq(ga, fa) && lteq(fa, ga)
+ 
+   // Checks the return type rule
+   def satisfiesReturnTypeRule(f: Functional, g: Functional): Boolean = {
+@@ -81,6 +83,12 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
+   }
+ 
+   def satisfiesReturnTypeRule(x: ArrowType, y: ArrowType): Boolean =
++    // The rule asks something of y's return type only where x's domain is below an instance of
++    // y's: without static parameters, where x is the more specific, which lteq answers from its memo.
++    if (getStaticParams(x).isEmpty && getStaticParams(y).isEmpty && !lteq(x, y)) true
++    else ta.answered("returnTypeRule", x, y)(returnTypeRuleHolds(x, y))
++
++  private def returnTypeRuleHolds(x: ArrowType, y: ArrowType): Boolean =
+     (alphaRenameTypeSchema(x, ta.extend(toList(x.getInfo.getStaticParams), None).env),
+      alphaRenameTypeSchema(y, ta.extend(toList(y.getInfo.getStaticParams), None).env)) match {
+       case (fa@SArrowType(STypeInfo(s1, p1, sp1, w1), d1, r1, e1, i1, m1), 
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala
+index 9bc7a94383..17d698b2a7 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala
+@@ -87,19 +87,10 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
+           t
+   }
+ 
+-  private val subtypeUAMemo = new scala.collection.mutable.HashMap[(ArrowType, ArrowType), Boolean]()
+-    
+   def subtypeUA(x: ArrowType, y: ArrowType): Boolean = {
+      val rval = if (x == y)
+            true
+-         else if (cacheSchemaSubtypes)
+-           subtypeUAMemo.get((x, y)) match {
+-            case Some(v) => v
+-            case _ => 
+-              val result = subtypeUAInner(x,y)
+-              subtypeUAMemo += ((x, y) -> result)
+-              result
+-           }
++         else if (cacheSchemaSubtypes) ta.answered("subtypeUA", x, y)(subtypeUAInner(x, y))
+          else subtypeUAInner(x,y)
+      rval
+   }
+@@ -145,25 +136,21 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
+     case (s, t) => ta.lteq(s, t)
+   }}
+   
+-  private val subtypeEDMemo = new scala.collection.mutable.HashMap[(Type, Type), Boolean]()
+-    
+   def subtypeED(x: Type, y: Type): Boolean = {
+      val rval = if (x == y)
+            true
+-         else if (cacheSchemaSubtypes)
+-           subtypeEDMemo.get((x, y)) match {
+-            case Some(v) => v
+-            case _ => 
+-              val result = subtypeEDInner(x,y)
+-              subtypeEDMemo += ((x, y) -> result)
+-              result
+-           }
++         else if (cacheSchemaSubtypes) ta.answered("subtypeED", x, y)(subtypeEDInner(x, y))
+          else subtypeEDInner(x,y)
+      rval
+   }
+ 
+   // Subtyping for existential domains
+-  private def subtypeEDInner(s: Type, t: Type) = {
++  private def subtypeEDInner(s: Type, t: Type): Boolean =
++    // Without static parameters the two are types, and this is subtyping.
++    if (getStaticParams(s).isEmpty && getStaticParams(t).isEmpty && getWhere(s).isEmpty && getWhere(t).isEmpty) ta.lteq(s, t)
++    else subtypeEDGeneric(s, t)
++
++  private def subtypeEDGeneric(s: Type, t: Type): Boolean = {
+     val arn1 = alphaRenameTypeSchema(s, ta.env)
+     val arn2 = alphaRenameTypeSchema(t, ta.env)
+     val tsa1 = this.extend(getStaticParams(arn1), getWhere(arn1))
+@@ -597,11 +584,9 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
+   /* The meet of two existential domains, renamed apart and not reduced, is empty by
+    * emptyWithBounds. Neither domain having static parameters, it is not. An answer is
+    * reused for the same two domains in this analyzer, as subtypeED's is. */
+-  private val meetEmptyWithBoundsMemo = new scala.collection.mutable.HashMap[(Type, Type), Boolean]()
+-
+   def meetEmptyWithBounds(x: Type, y: Type): Boolean =
+     if (getStaticParams(x).isEmpty && getStaticParams(y).isEmpty) false
+-    else if (cacheSchemaSubtypes) meetEmptyWithBoundsMemo.getOrElseUpdate((x, y), meetEmptyWithBoundsInner(x, y))
++    else if (cacheSchemaSubtypes) ta.answered("meetEmptyWithBounds", x, y)(meetEmptyWithBoundsInner(x, y))
+     else meetEmptyWithBoundsInner(x, y)
+ 
+   private def meetEmptyWithBoundsInner(x: Type, y: Type): Boolean = {
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index fbbf196d70..fe01b9bd2b 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -523,6 +523,7 @@ object STypesUtil {
+    * ToDo: Handle where clauses
+    */
+   def insertStaticParams(typ: Type, sparams: List[StaticParam]): Type = {
++    if (sparams.isEmpty && getStaticParams(typ).isEmpty) return typ
+     var inserted = false
+     // A walker that adds static params to the outermost type info
+     object paramWalker extends Walker {

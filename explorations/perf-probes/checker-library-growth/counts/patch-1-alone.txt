@@ -1,0 +1,20 @@
+Patch 1 alone. Columns: e95e207f4e's checker | with patch 1; the library with the four types.
+the type of a reference                       294.4     4.5    -289.9 100.0%  |   44.0    1.4    -42.7 139.8%
+the return types of a pair                     92.0    92.1      +0.0  -0.0%  |   37.3   40.3     +3.0  -9.9%
+the coercions of a type                        57.7    57.7      +0.0  -0.0%  |    9.4   11.0     +1.5  -5.0%
+the ranking of candidates                      44.3    44.3      +0.0  -0.0%  |   14.2   16.7     +2.5  -8.0%
+the duplicates of a set                        21.0    20.8      -0.2   0.1%  |   10.9   11.1     +0.2  -0.7%
+the overloading rules of a pair                19.8    19.9      +0.1  -0.0%  |    8.5    9.5     +1.1  -3.5%
+the coercion of an argument                    15.3    15.3      -0.0   0.0%  |    5.8    6.6     +0.8  -2.5%
+the rest, other phases, components             15.3    15.2      -0.1   0.0%  |    7.7    7.9     +0.2  -0.5%
+the duplicates beside the implicit library     13.2    13.2      +0.0  -0.0%  |    8.7    9.6     +0.9  -3.0%
+the rest, overloading, components               8.3     8.3      +0.0  -0.0%  |    3.4    3.8     +0.3  -1.1%
+the methods that a type provides                8.0     8.0      +0.0  -0.0%  |    6.7    7.0     +0.4  -1.2%
+the applicability of a candidate                6.4     6.4      -0.0   0.0%  |    4.6    5.1     +0.5  -1.5%
+the rest, typecheck, components                 2.7     2.7      +0.0  -0.0%  |    3.8    4.1     +0.3  -1.0%
+the targets of a coercion                       1.9     1.9      +0.0  -0.0%  |    1.0    1.1     +0.1  -0.4%
+the rest, other phases, apis                    1.8     1.8      +0.0  -0.0%  |    7.7    8.0     +0.3  -0.9%
+the rest, overloading, apis                     0.7     0.7      -0.0   0.0%  |    1.0    1.1     +0.1  -0.3%
+return types beside an overridden one           0.0     0.0      +0.0  -0.0%  |    0.6    0.6     +0.1  -0.2%
+functions beside functional methods             0.0     0.0      +0.0  -0.0%  |    0.0    0.0     +0.0  -0.0%
+all                                           602.7   312.6    -290.0 100.0%  |  175.4  144.9    -30.5 100.0%

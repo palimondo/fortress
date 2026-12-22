@@ -1,0 +1,19 @@
+(* How often the checker checks an expression that stands d levels deep in others of one kind.
+   One declaration a line, so that the counter's places tell the depths apart. *)
+component NestedChecks
+export Executable
+
+g(x: ZZ32): ZZ32 = x
+
+loose2(a: ZZ32): ZZ32 = a (a a)
+loose4(a: ZZ32): ZZ32 = a (a (a (a a)))
+loose6(a: ZZ32): ZZ32 = a (a (a (a (a (a a)))))
+plus2(a: ZZ32): ZZ32 = a + (a + a)
+plus4(a: ZZ32): ZZ32 = a + (a + (a + (a + a)))
+plus6(a: ZZ32): ZZ32 = a + (a + (a + (a + (a + (a + a)))))
+call2(a: ZZ32): ZZ32 = g(g(a))
+call4(a: ZZ32): ZZ32 = g(g(g(g(a))))
+call6(a: ZZ32): ZZ32 = g(g(g(g(g(g(a))))))
+
+run(): () = println(loose2(1) + loose4(1) + loose6(1) + plus2(1) + plus4(1) + plus6(1) + call2(1) + call4(1) + call6(1))
+end

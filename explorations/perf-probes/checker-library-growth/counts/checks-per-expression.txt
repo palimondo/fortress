@@ -1,0 +1,160 @@
+How often each source expression of FortressLibrary's component is checked: without the four types, then with them.
+== base
+expressions 14278       checks 18794            of one typed already 584
+checked 1 times         10675 expressions
+checked 2 times         3246 expressions
+checked 3 times         151 expressions
+checked 4 times         108 expressions
+checked at most 8 times 88 expressions
+checked at most 16 times                        8 expressions
+checked at most 32 times                        2 expressions
+AmbiguousMultifixOpExpr expressions 23          checks 23               most 1
+AsExpr                  expressions 2           checks 2                most 1
+AsIfExpr                expressions 4           checks 8                most 2
+Assignment              expressions 32          checks 41               most 4
+Block                   expressions 1037        checks 1085             most 4
+BooleanLiteralExpr      expressions 115         checks 115              most 1
+CharLiteralExpr         expressions 13          checks 14               most 2
+Do                      expressions 219         checks 222              most 2
+DummyExpr               expressions 3           checks 4                most 2
+Exit                    expressions 7           checks 7                most 1
+FieldRef                expressions 317         checks 389              most 3
+FloatLiteralExpr        expressions 10          checks 10               most 1
+FnExpr                  expressions 236         checks 244              most 5
+FnRef                   expressions 1086        checks 2376             most 24
+If                      expressions 153         checks 154              most 2
+IntLiteralExpr          expressions 306         checks 313              most 2
+Juxt                    expressions 1279        checks 1392             most 5
+Label                   expressions 4           checks 4                most 1
+LetFn                   expressions 10          checks 10               most 1
+LocalVarDecl            expressions 290         checks 299              most 2
+MathPrimary             expressions 1150        checks 2504             most 8
+MethodInvocation        expressions 393         checks 412              most 4
+OpExpr                  expressions 1008        checks 1354             most 10
+OpRef                   expressions 1050        checks 1360             most 13
+StringLiteralExpr       expressions 219         checks 329              most 4
+Throw                   expressions 22          checks 22               most 1
+TraitCoercionInvocation expressions 2           checks 2                most 1
+Try                     expressions 1           checks 1                most 1
+TupleExpr               expressions 90          checks 90               most 1
+Typecase                expressions 55          checks 55               most 1
+VarRef                  expressions 3912        checks 4611             most 28
+VoidLiteralExpr         expressions 29          checks 29               most 1
+While                   expressions 9           checks 9                most 1
+_RewriteFnApp           expressions 1192        checks 1304             most 4
+most: 28                VarRef Compiler internal generated.:0:0
+most: 24                FnRef Compiler internal generated.:0:0
+most: 13                OpRef Library/FortressLibrary.fss:3461:21-63
+most: 10                VarRef Library/FortressLibrary.fss:2868:79
+most: 10                VarRef Library/FortressLibrary.fss:2868:77
+most: 10                OpExpr Library/FortressLibrary.fss:2868:77-79
+most: 10                OpRef Library/FortressLibrary.fss:2868:77-79
+most: 9                 OpRef Library/FortressLibrary.fss:4826:36
+most: 9                 OpExpr Library/FortressLibrary.fss:4826:87-33
+most: 9                 OpRef Library/FortressLibrary.fss:2984:19-47
+most: 8                 FnRef Library/FortressLibrary.fss:1158:9-107
+most: 8                 MathPrimary Library/FortressLibrary.fss:1188:9-100
+== types
+expressions 14728       checks 19420            of one typed already 584
+checked 1 times         11037 expressions
+checked 2 times         3294 expressions
+checked 3 times         159 expressions
+checked 4 times         132 expressions
+checked at most 8 times 96 expressions
+checked at most 16 times                        8 expressions
+checked at most 32 times                        2 expressions
+AmbiguousMultifixOpExpr expressions 23          checks 23               most 1
+AsExpr                  expressions 2           checks 2                most 1
+AsIfExpr                expressions 4           checks 8                most 2
+Assignment              expressions 32          checks 41               most 4
+Block                   expressions 1109        checks 1157             most 4
+BooleanLiteralExpr      expressions 115         checks 115              most 1
+CharLiteralExpr         expressions 13          checks 14               most 2
+Do                      expressions 237         checks 240              most 2
+DummyExpr               expressions 3           checks 4                most 2
+Exit                    expressions 7           checks 7                most 1
+FieldRef                expressions 351         checks 423              most 3
+FloatLiteralExpr        expressions 10          checks 10               most 1
+FnExpr                  expressions 236         checks 244              most 5
+FnRef                   expressions 1114        checks 2472             most 24
+If                      expressions 153         checks 154              most 2
+IntLiteralExpr          expressions 318         checks 325              most 2
+Juxt                    expressions 1307        checks 1440             most 5
+Label                   expressions 4           checks 4                most 1
+LetFn                   expressions 10          checks 10               most 1
+LocalVarDecl            expressions 316         checks 325              most 2
+MathPrimary             expressions 1178        checks 2600             most 8
+MethodInvocation        expressions 393         checks 412              most 4
+OpExpr                  expressions 1034        checks 1380             most 10
+OpRef                   expressions 1076        checks 1386             most 13
+StringLiteralExpr       expressions 219         checks 329              most 4
+Throw                   expressions 22          checks 22               most 1
+TraitCoercionInvocation expressions 2           checks 2                most 1
+Try                     expressions 1           checks 1                most 1
+TupleExpr               expressions 90          checks 90               most 1
+Typecase                expressions 55          checks 55               most 1
+VarRef                  expressions 4036        checks 4735             most 28
+VoidLiteralExpr         expressions 29          checks 29               most 1
+While                   expressions 9           checks 9                most 1
+_RewriteFnApp           expressions 1220        checks 1352             most 4
+most: 28                VarRef Compiler internal generated.:0:0
+most: 24                FnRef Compiler internal generated.:0:0
+most: 13                OpRef Library/FortressLibrary.fss:3553:21-63
+most: 10                OpRef Library/FortressLibrary.fss:2960:77-79
+most: 10                VarRef Library/FortressLibrary.fss:2960:77
+most: 10                VarRef Library/FortressLibrary.fss:2960:79
+most: 10                OpExpr Library/FortressLibrary.fss:2960:77-79
+most: 9                 OpExpr Library/FortressLibrary.fss:4942:87-33
+most: 9                 OpRef Library/FortressLibrary.fss:3076:19-47
+most: 9                 OpRef Library/FortressLibrary.fss:4942:36
+most: 8                 OpRef Library/FortressLibrary.fss:2298:9-2299:35
+most: 8                 FnRef Library/FortressLibrary.fss:1252:9-97
+== programs/NestedChecks.fss
+expressions 194         checks 368              of one typed already 90
+checked 1 times         109 expressions
+checked 2 times         53 expressions
+checked 3 times         10 expressions
+checked 4 times         6 expressions
+checked at most 8 times 14 expressions
+checked at most 16 times                        2 expressions
+AmbiguousMultifixOpExpr expressions 1           checks 1                most 1
+FnRef                   expressions 22          checks 44               most 2
+IntLiteralExpr          expressions 9           checks 9                most 1
+Juxt                    expressions 34          checks 34               most 1
+MathPrimary             expressions 22          checks 44               most 2
+OpExpr                  expressions 25          checks 67               most 9
+OpRef                   expressions 25          checks 67               most 9
+VarRef                  expressions 34          checks 80               most 7
+_RewriteFnApp           expressions 22          checks 22               most 1
+most: 9                 OpRef NestedChecks.fss:18:31
+most: 9                 OpExpr NestedChecks.fss:18:101-28
+most: 7                 VarRef NestedChecks.fss:10:40
+most: 7                 VarRef NestedChecks.fss:10:42
+most: 7                 OpRef NestedChecks.fss:10:40-42
+most: 7                 OpExpr NestedChecks.fss:10:40-42
+most: 6                 VarRef NestedChecks.fss:10:37
+most: 6                 OpExpr NestedChecks.fss:10:37-42
+most: 6                 OpRef NestedChecks.fss:10:37-42
+most: 5                 VarRef NestedChecks.fss:10:34
+most: 5                 VarRef NestedChecks.fss:9:36
+most: 5                 VarRef NestedChecks.fss:9:34
+most: 5                 OpRef NestedChecks.fss:10:34-42
+most: 5                 OpRef NestedChecks.fss:9:34-36
+most: 5                 OpExpr NestedChecks.fss:9:34-36
+most: 5                 OpExpr NestedChecks.fss:10:34-42
+most: 4                 VarRef NestedChecks.fss:10:31
+most: 4                 OpRef NestedChecks.fss:9:31-36
+most: 4                 VarRef NestedChecks.fss:9:31
+most: 4                 OpExpr NestedChecks.fss:9:31-36
+most: 4                 OpExpr NestedChecks.fss:10:31-42
+most: 4                 OpRef NestedChecks.fss:10:31-42
+most: 3                 OpExpr NestedChecks.fss:8:28-30
+most: 3                 OpRef NestedChecks.fss:10:28-42
+most: 3                 VarRef NestedChecks.fss:9:28
+most: 3                 VarRef NestedChecks.fss:8:28
+most: 3                 OpRef NestedChecks.fss:9:28-36
+most: 3                 VarRef NestedChecks.fss:8:30
+most: 3                 OpRef NestedChecks.fss:8:28-30
+most: 3                 OpExpr NestedChecks.fss:9:28-36
+most: 3                 VarRef NestedChecks.fss:10:28
+most: 3                 OpExpr NestedChecks.fss:10:28-42

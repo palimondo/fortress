@@ -21025,3 +21025,11 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-585
 
 2026-12-22 07:59Z · added · from `explorations/reviews/architecture-debt-2026-12-22/codegen.md`, "7. The standing items" · by the record worker of the architecture debt review: the second hand-over; the program run again on the base build's jar, with the same figures
+
+### F-586
+
+2026-12-22 08:20Z · added · from `explorations/perf-probes/checker-library-growth/REPORT.md`, "3. The causes" · commit `e95e207f4` · by coordinator: the probe of the checker's growth with the library
+
+### F-587
+
+2026-12-22 08:20Z · added · from `explorations/perf-probes/checker-library-growth/REPORT.md`, "4. The checks of each expression" · commit `e95e207f4` · by coordinator: the same probe; the count that finding 2 of the checker review asked for

@@ -1,0 +1,69 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala
+index 38aac384f7..9bc7a94383 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeSchemaAnalyzer.scala
+@@ -286,6 +286,10 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
+    */
+   protected def syntacticEqGeneric(s: Type, t: Type): Boolean = {
+     
++    // A lifted static param of t stays in t's instance below, and the type of s that the
++    // instance is compared with has none, so the two differ.
++    if (getStaticParams(t).exists(_.isLifted)) return false
++
+     // Extract out the explicit static params of each.
+     // TODO: What to do about lifted static params?
+     val s_sp = getStaticParams(s).filterNot(_.isLifted)
+@@ -328,10 +332,34 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
+    * every other type.
+    */
+   def removeDuplicates(ts: List[Type]): List[Type] = ts match {
+-    case Nil => Nil
+-    case t :: rest =>
+-      val restMinusTs = rest.filterNot(s => syntacticEq(t, s))
+-      t :: removeDuplicates(restMinusTs)
++    case Nil | List(_) => ts
++    case _ =>
++      // Two syntactically equivalent types have one outline, so a type is compared only with
++      // the kept types of its outline, not with every type before it.
++      val kept = new scala.collection.mutable.HashMap[Int, List[Type]]()
++      ts.filter { s =>
++        val o = outline(s)
++        val alike = kept.getOrElse(o, Nil)
++        if (alike.exists(t => syntacticEq(t, s))) false
++        else { kept(o) = alike :+ s ; true }
++      }
++  }
++
++  /* A number that depends only on what syntacticEq compares and no renaming of static
++   * parameters changes: the names of t's traits and the shape in which t holds them, with
++   * every variable, every static argument other than a type and every other kind of type
++   * read alike. */
++  private def outline(t: Type): Int = {
++    def all(ts: List[Type]) = ts.foldLeft(ts.size)((h, x) => 31 * h + outline(x))
++    t match {
++      case STraitType(_, n, args, _) =>
++        args.foldLeft(n.getText.hashCode)((h, a) => 31 * h + (a match {
++          case STypeArg(_, _, x) => outline(x)
++          case _ => 1 }))
++      case STupleType(_, es, vt, _) => 31 * all(es) + all(vt.toList)
++      case SArrowType(_, d, r, _, _, _) => 37 * outline(d) + outline(r)
++      case _ => 7
++    }
+   }
+   
+   /** Remove syntactically equivalent duplicates and take the intersection. */
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala
+index 5d3067ea0d..4f27741969 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala
+@@ -133,8 +133,8 @@ object SExprUtil {
+       case SOverloading(_, _, _, typ, schma) => (schma.get)
+     }
+     val tsa = new TypeSchemaAnalyzer()
+-    val ityps = tsa.duplicateFreeIntersection(typs)
+-    val ischms = tsa.duplicateFreeIntersection(schms)
++    lazy val ityps = tsa.duplicateFreeIntersection(typs)
++    lazy val ischms = tsa.duplicateFreeIntersection(schms)
+     if (skipOverloads) 
+     fnRef match {
+       case SFnRef(a, b, c, d, e, f, _, g, h) => SFnRef(a, b, c, d, e, f, overs, g, h)

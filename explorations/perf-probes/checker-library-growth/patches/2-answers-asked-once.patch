@@ -1,0 +1,100 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index 8efc71162d..153eb18b3f 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -77,7 +77,7 @@ class CoercionOracle(traits: TraitTable,
+ 
+   /** The `moreSpecific` relation; no less specific and unequal. */
+   def moreSpecific(t: Type, u: Type): Boolean =
+-    noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u))
++    analyzer.answered("moreSpecific", t, u)(noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u)))
+ 
+   /**
+    * The `moreSpecific` relation on two declarations' arrows, compared on their
+@@ -175,7 +175,8 @@ class CoercionOracle(traits: TraitTable,
+   }
+ 
+   /** Determines if T ~~> U. */
+-  def coercesTo(t: Type, u: Type): Boolean = checkCoercion(t, u, None).isSome
++  def coercesTo(t: Type, u: Type): Boolean =
++    analyzer.answered("coercesTo", t, u)(checkCoercion(t, u, None).isSome)
+ 
+   /**
+    * The prefix minus of the type U applied to an expression of type U, checked;
+@@ -280,7 +281,8 @@ class CoercionOracle(traits: TraitTable,
+     }
+     toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall { k =>
+       !SizeConditions.isCondition(k) || SizeConditions.decide(k, vals) != null ||
+-      analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs)))
++      { analyzer.traits.readContext() // the conditions are the kind environment's
++        analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs))) }
+     }
+   }
+ 
+@@ -335,8 +337,8 @@ class CoercionOracle(traits: TraitTable,
+                                  u: TraitType,
+                                  maybeArg: Option[Expr])
+                                  : Option[Option[TraitCoercionInvocation]] = {
+-    // Make the dummy argument.
+-    val dummyArg = makeDummyFor(t)
++    // Most arguments that a call offers a parameter do not coerce: that answer is asked once.
++    if (maybeArg.isDefined && !coercesTo(t, u)) return None
+ 
+     // Get a list of all the (coercion, arrow, inferred args, original arrow)
+     // tuples that worked. The inferred args returned are only the unlifted
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
+index 9f3f03e52b..ac715066e8 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
+@@ -159,6 +159,12 @@ class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) ex
+   def shareExclusion(question: (Type, Type), answer: Boolean): Unit =
+     sharedExclusions.putIfAbsent(question, answer)
+ 
++  // The same for the answers of TypeAnalyzer.answered whose computation read no context.
++  private val sharedAnswers = new ConcurrentHashMap[(String, Type, Type), java.lang.Boolean]()
++  def sharedAnswer(question: (String, Type, Type)): java.lang.Boolean = sharedAnswers.get(question)
++  def shareAnswer(question: (String, Type, Type), answer: Boolean): Unit =
++    sharedAnswers.putIfAbsent(question, answer)
++
+   /** The traits that declare a coercion, for the lookup from a coercion's source to its targets. */
+   lazy val coercingTraits: List[TraitIndex] =
+     iterator.toList.collect { case ti: TraitIndex if !ti.coercions.isEmpty => ti }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
+index 21023e6090..5ee8efea43 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
+@@ -453,6 +453,34 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
+       }
+     }
+ 
++  // The answers of a judgement on two types that is built on this analyzer's questions alone, as
++  // the no-less-specific order of coercions is, by the judgement's name and the two types: an
++  // answer is kept as dExc's is, marked if its computation read the context, shared through the
++  // trait table if it read none, and not kept if the computation opened a size.
++  private final val cacheAnswers = ProjectProperties.getBoolean("fortress.analyzer.answers.cache", true)
++  private val answersMemo = new scala.collection.mutable.HashMap[(String, Type, Type), (Boolean, Boolean)]()
++
++  def answered(judgement: String, x: Type, y: Type)(compute: => Boolean): Boolean =
++    if (!cacheAnswers) compute
++    else {
++      val question = (judgement, x, y)
++      answersMemo.get(question) match {
++        case Some((v, contextual)) => if (contextual) traits.readContext(); v
++        case None => traits.sharedAnswer(question) match {
++          case null =>
++            val before = traits.contextReads
++            val opened = openedSizeCount
++            val result = compute
++            if (openedSizeCount == opened) {
++              if (traits.contextReads != before) answersMemo += (question -> (result, true))
++              else traits.shareAnswer(question, result)
++            }
++            result
++          case shared => shared.booleanValue
++        }
++      }
++    }
++
+   /*
+    * Given two types x and y this method computes the constraints
+    * under which x and y do not exclude one another. For example if
