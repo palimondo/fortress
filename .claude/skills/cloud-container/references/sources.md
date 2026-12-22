@@ -153,3 +153,7 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 - `machine.md`, "The CPU caches and the JVM's profiling tools": the section renamed from "The caches and the JVM's instruments"; the `cpu MHz` value kept for telling hosts apart; the unnamed software-event sentence cut; JITWatch stated as unavailable; the `Picked up _JAVA_OPTIONS` line to be ignored, the variable left set, the CVE reason kept at the curator's request. The cold read of 2026-12-14; settled by the coordinator.
 - `machine.md`, "The network": the GitHub sentence restated. The cold read of 2026-12-14; settled by the coordinator.
 - `container-loss.md`: the two branches' dates restated; the test that separates the curator's records from wrapped ones. The cold read of 2026-12-14; settled by the coordinator.
+
+## Agents at once, 2026-12-22
+
+- `machine.md`, "The machine": the kills for memory, in place of a cap of two agents in each run. Eight agents ran at once in climb batch 42d's first launch, 2026-12-20, 22:33 UTC, and the kernel killed at least 18 processes: `explorations/coordinator/process-engineering/parallel-lanes-2026-12-22.md`, "What eight at once did". Settled by the coordinator.

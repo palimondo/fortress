@@ -6,7 +6,7 @@
 - Compare no absolute seconds across sessions: the same work has run 40 % slower in another session.
 - The host is the machine that the session runs on. A VM restart can move the session to another host. Tell hosts apart by the boot time (`uptime -s`) and the `cpu MHz` line of `/proc/cpuinfo`.
 - On a host of the same CPU model, the same work can take up to half again as long. Give each timing its host's MHz and boot time, and compare two timings only if they ran on one host.
-- A Workflow run starts at most two agents at a time on this machine. The others wait for a free slot. Two agents that build share the four cores.
+- Agents that run at once share the four cores and the memory. When their commands fill the memory, the kernel kills the largest process, usually a JVM, which then exits with code 137. Eight agents of one Workflow run at once lost at least 18 processes this way. The `coordinator` skill's `references/delegating.md`, "The Workflow tool", says how many to run.
 
 ## The CPU caches and the JVM's profiling tools
 
