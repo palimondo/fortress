@@ -35,7 +35,7 @@ The skills are written for a reader new to the repository, which every agent is.
 - After a rule enters a skill from the curator's words, check that the skill caught the meaning, by a cold read or a test.
 - If a practice that a skill states is in question, have a Sonnet scout check what the workers actually did. If they found a better way, write that way into the skill.
 - Keep batch structure out of `fortress-repo`. The workflow or the brief sets which roles exist, and who builds, checks, commits and pushes.
-- `fortress-repo`'s `SKILL.md` keeps only what does not change from batch to batch.
+- Keep in `fortress-repo`'s `SKILL.md` only what does not change from batch to batch.
 
 ## The coordinator skill
 
