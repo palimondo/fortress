@@ -1,0 +1,13 @@
+Climb batch 42d's record-landing: FACTS, POSITIONS and two rows brought in line with the landing at 386ad87512
+
+FACTS: walk's check of a program's operators runs at every load and refuses a pair only on a run that analyses both (F-269, F-119, F-486; R-342).
+FACTS: entries that the landing made false rewritten: F-97 (step 7's list, 474 of 477), F-600 (an own variable of a library name is valid), F-608 (how Map orders its keys is not the curator's to decide), F-573 (the checker follows the specification's revised text), F-257 (pairs of one and of more parameters are read), F-370, F-59, F-151, F-449, F-521 and F-47.
+FACTS: F-366, F-341, F-342 and F-173 say that a numeral beside a value of a known type departs from P-46, P-49 and P-173 as rewritten (R-1628).
+FACTS: F-595 merged into F-586, and F-609 into F-571.
+FACTS: F-549, F-605, F-607 and F-610 split, with five new entries: F-614 (an imported trait with an opr parameter), F-615 (the reach of a where clause's alias), F-616 (the floats' ordered pairs), F-617 (the integer types' bounds) and F-618 (the one answer to whether a transaction runs).
+FACTS: claims moved to the entries that own them: DIVIDES, DIVREM and DIVMOD to F-421, the debug form of an object to F-123, the averages to F-138.
+FACTS: rules of work, pointers to a skill, state words, history and rows' symptoms cut from the other entries that the batch changed.
+FACTS: held, F-429's new text, which lost a claim on imports by name; the entry keeps its earlier line.
+POSITIONS: P-62, P-74, P-78, P-165, P-188, P-189 and P-204 corrected by the fewest words where the tree made a sentence false; the decisions are unchanged.
+Gap ledger: R-1629 says when a component's own variable of an imported name is valid; R-1649 gains the team's later bound on Map's keys.
+The checks of the run (mech-final.md) pass: record.py check, ledger.py check and landing-check, check-index.sh, plan-moves.py, queue-check.py.

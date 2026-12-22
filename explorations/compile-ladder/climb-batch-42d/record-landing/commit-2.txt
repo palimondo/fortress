@@ -1,0 +1,11 @@
+Climb batch 42d's record-landing: PLAN, the review queue, INDEX and three notes routed after the landing at 386ad87512, and the run's folder
+
+PLAN: "Where we stand" rewritten for run 4's landing: climb batch 42 has closed, no batch runs, and the benchmark system's design with the curator comes next.
+PLAN: climb batch 42d's line moved to PLAN-history in its landed form, with the built lines of rungs I2, V, W4, G3, K3 and C6 and of step 7's driver.
+PLAN: the checker's, walk's, the code generator's, the library's and the specification's lines in phase 4 cut to their open parts; R-1629's and R-1444's clauses reworded by the post-batch review's findings.
+PLAN: how the library's Map orders its keys moved from the curator's review list to a research line on the list for the next planning, by P-26; the curator has not answered it.
+PLAN: a line for climb batch 42d's three questions of form; the disk caches' clause on R-342 corrected.
+Review queue: item 711 names the one table of the integer types' ranges; item 702 has two ways left; items 698, 708 and 281 are built; items 663, 677, 690, 692 and 705 and the heads say that climb batch 42 has closed; item 709's five leftover lines taken out of part (b).
+INDEX: climb batch 42's record as closed.
+rungs.csv: the eleven rungs of climb batch 42d. CLIMB-BATCH-42.md: the rows that run 4 closed as landed. The disk-cache report: R-342's cause corrected.
+The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks, the judge's final files and diff.md.

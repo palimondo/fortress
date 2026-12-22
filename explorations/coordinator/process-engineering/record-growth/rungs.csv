@@ -293,3 +293,14 @@ batch 42c,8d7128af6,2026-12-20 15:38:50Z,Z3,4,sizes decided once more
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,G2,4,dotted and functional names refused by name binding
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,A2,6,alias text and where-clause aliases
 batch 42c,8d7128af6,2026-12-20 15:38:50Z,P,6,pinning programs' correctness tests
+batch 42d,386ad8751,2026-12-22 19:03:00Z,V,4,ComparisonTest1 on both paths and prelude names carried
+batch 42d,386ad8751,2026-12-22 19:03:00Z,I2,6,8- and 16-bit types into RR64 and prelude integer designs carried
+batch 42d,386ad8751,2026-12-22 19:03:00Z,N,6,integer ranges in one table
+batch 42d,386ad8751,2026-12-22 19:03:00Z,Z4,4,sizes decided at coercions constructors and references
+batch 42d,386ad8751,2026-12-22 19:03:00Z,K3,6,one template-parameter rule
+batch 42d,386ad8751,2026-12-22 19:03:00Z,C6,4,compiled generic call reaches a plain declaration
+batch 42d,386ad8751,2026-12-22 19:03:00Z,D4,4,operator-parameter methods under walk
+batch 42d,386ad8751,2026-12-22 19:03:00Z,W4,4,Map's one member and dotted methods of two lengths
+batch 42d,386ad8751,2026-12-22 19:03:00Z,G3,4,dotted and functional names in one body refused
+batch 42d,386ad8751,2026-12-22 19:03:00Z,A3,6,aliases and exported where clauses compared
+batch 42d,386ad8751,2026-12-22 19:03:00Z,J,4,array store unit test repaired

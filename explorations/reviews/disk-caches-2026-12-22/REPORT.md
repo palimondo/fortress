@@ -190,7 +190,7 @@ So the note of R-1576, "both forms run alike", holds only while the library does
 
 ### 3.2 The verdicts
 
-1. **Walk's overloading check (R-342).** A trait `Money` with its own `+` (`programs/walk/Coins.fss`): over a filled folder it prints 3. Over an empty one it is refused at load. The second run there prints 3.
+1. **Walk's overloading check (R-342).** A trait `Money` with its own `+` (`programs/walk/Coins.fss`): over a filled folder it prints 3. Over an empty one it is refused at load. The second run there prints 3. The cause, found since, is in the row (R-342).
 2. **Entries of an earlier phase.** `disambiguate`, `grammar`, `desugar` and `typecheck` write the same files as `compile`. After `fortress disambiguate UseLengths.fss`, the valid component `Lengths` is refused, "does not define all declarations". After `disambiguate Lengths.fsi`, the checker dies with a `MatchError` (`scripts/e1-names-and-states.sh`, 4).
 3. **The library's root apis never go stale.** `CompilerBuiltin.fsi` imports `StandardTotalOrder` from `CompilerAlgebra.fsi`. I renamed it there. From the filled folder the compile passes. From an empty one: "Attempt to import StandardTotalOrder from the API CompilerAlgebra which does not declare StandardTotalOrder", 3 errors (`scripts/e5-roots.sh`). The line that recorded this dependency is commented out (`GraphRepository.java:155`), since `f86b10acf5` of 2009-07-14, a commit of "various refactorings", with no reason given. Under walk, `FortressLibrary`'s api entry stays in the same way after an edit of `Stream.fsi`.
 4. **Known:** R-1604 (a type taken for another; which one depends on the apis' entries) and R-1468 (a grammar's second program is refused). R-1131 stays open for this reason: the checker may not look at another component, since what it finds hangs on the order of the compiles.
@@ -295,7 +295,7 @@ The comparisons with other compilers are from my general knowledge, not from thi
 **A design to be made first**
 
 - **S2.** Its data is mostly decided above. A short probe should settle three things: the form of a coercion's body in the facts file (the two libraries hold 20 coercions of a natural numeral: 14 bodies are just `v`, 4 call one Java method, and `QQ`'s and `AnyIntegral`'s compute); whether the headers for the frames come from the facts or from the api; and what `OneLibraryComponents.test` costs when checking and generating are apart.
-- **R-342.** The check runs only when walk analyses the library in the same JVM. To run it always would refuse programs that load today. First count them: each program of `tests/`, the demos and microGPT, each from an empty folder.
+- **R-342.** Corrected on 2026-12-22, after climb batch 42d: the check runs at every load, but it compares two operators' fixities by identity, so it misses a pair read back from the cache. The repair compares them by `equals`, after R-1520's (R-342). It would refuse programs that load today. First count them: each program of `tests/`, the demos and microGPT, each from an empty folder.
 - **S5.** Which root a path is relative to, and how a message prints it.
 
 **A finding that would change a decision of the curator:** none. I looked at P-12, P-37, P-38, P-58, P-150, P-174, P-176, P-179, P-190 to P-193, P-198, P-204 and P-206. What remains his is the plan: whether S1 and S2 enter the next batch, question 1 of `RANKED.md`.
