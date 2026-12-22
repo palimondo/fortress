@@ -1,0 +1,9 @@
+(* Calls a function of the api by a ZZ32. *)
+component UseLengths
+import Lengths.{...}
+export Executable
+run(): () = do
+    k: ZZ32 = twice(21)
+    println(k)
+end
+end

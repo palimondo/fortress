@@ -1,0 +1,5 @@
+component Lengths
+export Lengths
+type Len = ZZ32
+twice(n: Len): Len = n + n
+end

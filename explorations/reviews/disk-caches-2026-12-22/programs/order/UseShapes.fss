@@ -1,0 +1,14 @@
+(* Joins two object types of another component in one expression. *)
+component UseShapes
+import Shapes.{...}
+export Executable
+
+pick(b: Boolean): Shape = if b then Square(3) else Strip(4) end
+
+run(): () = do
+    println(pick(true).area())
+    println(pick(false).area())
+    println(double(21))
+end
+
+end

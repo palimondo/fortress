@@ -1,0 +1,5 @@
+(* One of two programs of one name, in two folders. *)
+component Twin
+export Executable
+run(): () = println("the program of folder a")
+end

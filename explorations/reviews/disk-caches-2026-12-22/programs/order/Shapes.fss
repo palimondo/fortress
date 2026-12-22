@@ -1,0 +1,19 @@
+(* The component of the api Shapes. *)
+component Shapes
+export Shapes
+
+trait Shape
+    area(): ZZ32
+end
+
+object Square(side: ZZ32) extends Shape
+    area(): ZZ32 = side side
+end
+
+object Strip(length: ZZ32) extends Shape
+    area(): ZZ32 = length
+end
+
+double(n: ZZ32): ZZ32 = n + n
+
+end

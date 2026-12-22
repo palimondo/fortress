@@ -1,0 +1,5 @@
+(* Step.fss after the edit. *)
+component Step
+export Executable
+run(): () = println("after the edit")
+end

@@ -1,0 +1,6 @@
+(* Binds a helper class that the probe compiles beside the implementation. *)
+component Bound
+export Executable
+pick(n: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.ProbeOps.pick")
+run(): () = println(pick(41))
+end

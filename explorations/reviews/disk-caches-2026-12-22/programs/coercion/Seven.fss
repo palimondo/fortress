@@ -1,0 +1,8 @@
+(* A numeral at RR64, folded from the body of RR64's own numeral coercion. *)
+component Seven
+export Executable
+run(): () = do
+    x: RR64 = 7
+    println(x)
+end
+end

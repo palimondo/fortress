@@ -1,0 +1,4 @@
+component Greeting
+export Greeting
+greet(name: String): String = "hello " || name
+end

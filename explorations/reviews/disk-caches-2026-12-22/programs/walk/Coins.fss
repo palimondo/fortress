@@ -1,0 +1,17 @@
+(* A trait with its own +, which the overloading rules refuse beside the library's + between an array and a number. *)
+component Coins
+export Executable
+
+trait Money
+    amount(): ZZ32
+    opr +(self, other: Money): Money
+end
+
+object Coin(n: ZZ32) extends Money
+    amount(): ZZ32 = n
+    opr +(self, other: Money): Money = Coin(n + other.amount())
+end
+
+run(): () = println((Coin(1) + Coin(2)).amount())
+
+end
