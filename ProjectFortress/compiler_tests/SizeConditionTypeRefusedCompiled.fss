@@ -1,4 +1,4 @@
-(* A type at a size that breaks its own condition is ill-formed: the word at 9 under b <= 4. *)
+(* A type at a size that breaks its own condition is ill-formed: the word at 9 under b <= 4 in a constructor call, at 10 in a constructor passed as a value. *)
 component SizeConditionTypeRefusedCompiled
 export Executable
 
@@ -11,9 +11,12 @@ value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
   width(): ZZ32 = 2^b
 end
 
+make(f: ZZ32 -> Any): Any = f(0)
+
 run(): () = do
   nine = Word[\9\](0)
   println(nine.bits)
+  ten = make(Word[\10\])
 end
 
 end

@@ -7423,16 +7423,14 @@ checker refuses as the paragraph says, also at a call whose static
 arguments are written, as
 \EXP{g\llbracket{}1\rrbracket()} for
 \EXP{g\llbracket\KWD{nat}\;n\rrbracket()\COLON\mathbb{Z}32\;\KWD{where}\;\{n > 1\}};
-at a constructor call whose static arguments are written, it decides the
-object's condition as at a use of its type.
-It does not decide the condition at a reference with written static
-arguments that is passed as a value, as \EXP{\VAR{app}(g\llbracket{}1\rrbracket)},
-which compiles and runs where the interpreter refuses the reference
-(row~1586 of the revival's gap ledger).
-It does not hold an object's size condition as stated inside the object's
-own coercions, as it does inside its methods (row~1584), and it decides an
-object's condition at a constructor call whose static arguments it infers,
-where the paragraph leaves that condition to the instance (row~1585).
+at a constructor call, its static arguments inferred or written, it decides
+the object's condition as at a use of its type.
+It decides the condition at a reference where the reference is made, its
+static arguments written or fixed by the arrow type that receives it, also
+where it is passed as a value; but it accepts a reference with written static
+arguments to an overloaded name where only a declaration whose condition
+fails at them fits the place, which the interpreter refuses (row~1632 of the
+revival's gap ledger).
 On the compiled path a call among overloads runs a declaration whose size
 condition is false at the call's static arguments, where the type checker
 types the call by another declaration (row~1587).
@@ -7451,7 +7449,9 @@ static argument is outside its parameter's kind, or at which a size
 condition of its type's own \KWD{where} clause is false or not computed,
 with an error that no handler of the program catches
 (\nolinkurl{ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.test}
-and \nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test}).
+and \nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test}); but it
+makes an instance at a size that it cannot compute, a power at a negative
+exponent, where nothing in the instance reads that size as a value (row~1631).
 \item[Original text] No such paragraph: the list of the forms of a static
 parameter constraint and the sentences after it,
 \nolinkurl{Specification-1.0-frozen/basic/trait-parameters.tex}, lines

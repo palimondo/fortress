@@ -1,0 +1,8 @@
+tests=IntPowerNegativeExponentRun
+compile
+link
+run
+run_exits_nonzero=true
+run_out_contains=REACHED
+run_out_does_not_contain=PASS
+run_err_contains=is out of range for a nat parameter, whose values are those of NN32, and for an int parameter, whose values are those of ZZ32.

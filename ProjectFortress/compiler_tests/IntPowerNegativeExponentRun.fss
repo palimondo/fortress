@@ -1,0 +1,17 @@
+(* A size that is a power at a negative exponent, read as a value, is refused where the class loader makes its instance, as walk refuses it where it binds it. *)
+component IntPowerNegativeExponentRun
+export Executable
+
+object IBox[\int k\](v: ZZ32) end
+
+isz[\int k\](b: IBox[\k\]): ZZ32 = k
+
+pow2[\int e\](): ZZ32 = isz[\2^e\](IBox[\2^e\](0))
+
+run(): () = do
+    println("REACHED")
+    println(pow2[\0 - 1\]())
+    println("PASS")
+  end
+
+end

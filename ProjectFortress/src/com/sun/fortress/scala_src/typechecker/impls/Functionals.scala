@@ -218,7 +218,8 @@ trait Functionals { self: STypeChecker with Common =>
     candidateOrError.left.map { c =>
       AppCandidate(c.arrow, liftedSargs ++ c.sargs, c.args, c.overloading, c.fnl)
     } match {
-      case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size)) match {
+      case Left(c) => unmetCondition(arrow, liftedArrow, liftedSargs, c.sargs.drop(liftedSargs.size),
+                                     preCandidate.overloading.exists(isConstructor(_))) match {
         case Some(msg) => Right(UnmetConditionError(arrow, c.sargs.drop(liftedSargs.size), msg))
         case None => Left(c)
       }
@@ -230,10 +231,14 @@ trait Functionals { self: STypeChecker with Common =>
    * The first size condition of the arrow's declaration that the call does
    * not meet, as its message: one false at the static arguments, or one that
    * names a size still open and that no where clause around the call states
-   * alike (the design's decision 2). None where every condition is met.
+   * alike (the design's decision 2). None where every condition is met. At
+   * an object's constructor, whose arrow carries the object's where clause,
+   * the condition is decided as at a use of the object's type: an open one
+   * where the instance is made.
    */
   def unmetCondition(arrow: ArrowType, liftedArrow: ArrowType,
-                     liftedSargs: List[StaticArg], sargs: List[StaticArg]): Option[String] =
+                     liftedSargs: List[StaticArg], sargs: List[StaticArg],
+                     atConstructor: Boolean = false): Option[String] =
     getWhere(arrow) match {
       case Some(SWhereClause(_, _, cs)) if cs.exists(SizeConditions.isCondition) =>
         val vals = new java.util.HashMap[String, java.math.BigInteger]()
@@ -249,6 +254,7 @@ trait Functionals { self: STypeChecker with Common =>
             case java.lang.Boolean.TRUE => None
             case java.lang.Boolean.FALSE => Some(SizeConditions.show(c, vals))
             case _ if SizeConditions.isClosed(c, vals) => Some(SizeConditions.explain(c, vals))
+            case _ if atConstructor => None
             case _ =>
               val here = SizeConditions.substitute(c, exprs)
               if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
@@ -257,6 +263,21 @@ trait Functionals { self: STypeChecker with Common =>
         }.headOption
       case _ => None
     }
+
+  /**
+   * Why a reference to the overloading at these static arguments is refused,
+   * where a size condition of its declaration is not met at them, as at a
+   * call (unmetCondition). None also for a constructor, whose reference uses
+   * its object's type (TypeWellFormedChecker), and for a functional method of
+   * a generic type, whose lifted static parameters its call fixes.
+   */
+  def unmetAtReference(o: Overloading, sargs: List[StaticArg]): Option[OverloadingError] =
+    if (isConstructor(o)) None
+    else toOption(o.getSchema).filter(!getStaticParams(_).exists(_.isLifted)).flatMap(arrow =>
+      unmetCondition(arrow, arrow, Nil, sargs).map(UnmetConditionError(arrow, sargs, _)))
+
+  private def signalUnmetReference(fn: FunctionalRef, unmet: OverloadingError) =
+    signal(fn, "Could not check reference to function %s\n    - %s".format(fn.getOriginalName, unmet))
 
   /**
    * Check that the arrow type is applicable to these args with static argument
@@ -947,7 +968,8 @@ trait Functionals { self: STypeChecker with Common =>
    * subtype of the arrow type. None where the reference writes its static
    * arguments, has several declarations or one without static parameters,
    * where the expected type is no arrow type, and where no instance is a
-   * subtype of it. A static parameter that the arrow type does not fix is an
+   * subtype of it. A static parameter that the arrow type does not fix, or a
+   * size condition not met at the static arguments (unmetAtReference), is an
    * error, signalled on the reference as instantiated.
    */
   private def instantiatedReference(fn: FunctionalRef,
@@ -955,7 +977,7 @@ trait Functionals { self: STypeChecker with Common =>
                                     expected: Option[Type]): Option[Expr] = {
     if (!fn.getStaticArgs.isEmpty) return None
     overloadings match {
-      case List(SOverloading(info, name, origName, Some(ty: ArrowType), schema))
+      case List(o@SOverloading(info, name, origName, Some(ty: ArrowType), schema))
            if getStaticParams(ty).nonEmpty && getStaticParams(ty).forall(!_.isLifted) =>
         val arrow = expected.map(normalize) match {
           case Some(a: ArrowType) if !hasStaticParams(a) && !hasInferenceVars(a) => a
@@ -971,6 +993,7 @@ trait Functionals { self: STypeChecker with Common =>
           signal(fn, ("A reference to the generic function %s takes its static arguments from the arrow type " +
                       "that receives it, and %s does not fix %s.").format(fn.getOriginalName, normalize(arrow),
                                                                          open.mkString(", ")))
+        else unmetAtReference(o, sargs).foreach(signalUnmetReference(fn, _))
         Some(addType(addStaticArgs(addOverloadings(fn, List(SOverloading(info, name, origName, Some(inst), schema)), false),
                                    sargs),
                      inst))
@@ -2453,14 +2476,6 @@ trait Functionals { self: STypeChecker with Common =>
       // Check all the overloadings and filter out any that have the wrong
       // number or kind of static parameters.
       var hadNoType = false
-      // The size conditions of a function's or a method's own where clause are
-      // decided at the written args, at the call (unmetCondition); an object's,
-      // which its constructor's arrow carries, where the type that the
-      // constructor makes is used (TypeWellFormedChecker).
-      lazy val constructs = name match {
-        case id: Id => toOption(traits.typeCons(id)).exists(_.isInstanceOf[ObjectTraitIndex])
-        case _ => false
-      }
       def rewriteOverloading(o: Overloading): Option[Overloading] = {
         o match {
         case ov@SOverloading(_, _, _, Some(ty), _) if sargs.isEmpty => Some(ov)
@@ -2468,9 +2483,11 @@ trait Functionals { self: STypeChecker with Common =>
         case SOverloading(info, name, origName, Some(ty), schema) =>
           // A generic functional method's lifted static params renamed apart
           // from the written args first, so that an arg named as one of them
-          // stays the caller's.
+          // stays the caller's. A function's or a method's arrow keeps its
+          // size conditions, which each call decides; a constructor's are
+          // decided where its object's type is used (TypeWellFormedChecker).
           staticInstantiation(sargs, renameStaticParamsApart(ty, sargs, _.isLifted),
-                              checkBounds = true, keepConditions = !constructs).map { t =>
+                              checkBounds = true, keepConditions = !isConstructor(o)).map { t =>
             SOverloading(info, name, origName, Some(t.asInstanceOf[ArrowType]), schema)
           }
 
@@ -2501,6 +2518,18 @@ trait Functionals { self: STypeChecker with Common =>
           }
         }
         return expr
+      }
+
+      // A reference whose static arguments are written decides its
+      // declarations' size conditions at them where it is made, also where it
+      // is passed as a value: one at which no declaration meets its conditions
+      // is refused.
+      if (!sargs.isEmpty) {
+        val unmet = checkedOverloadings.map(unmetAtReference(_, sargs))
+        if (unmet.forall(_.isDefined)) {
+          signalUnmetReference(fn, unmet.head.get)
+          return expr
+        }
       }
 
       // Make the intersection type of all the overloadings, its arrows in the

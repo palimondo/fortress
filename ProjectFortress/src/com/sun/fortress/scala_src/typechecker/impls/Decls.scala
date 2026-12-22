@@ -50,6 +50,23 @@ trait Decls { self: STypeChecker with Common =>
   // ---------------------------------------------------------------------------
   // HELPER METHODS ------------------------------------------------------------
 
+  /**
+   * The where clause of the trait or object out of which the desugarer lifted
+   * the coercion f (CoercionLifter), which keeps the coercion's own clause
+   * alone; None for any other declaration. The lifted coercion returns the
+   * type's self type.
+   */
+  protected def liftedCoercionOwnerWhere(f: FnDecl, rType: Option[Type]): Option[WhereClause] =
+    if (!NU.isLiftedCoercion(f)) None
+    else rType.flatMap {
+      case STraitSelfType(_, STraitType(_, name, _, _), _) => Some(name)
+      case STraitType(_, name, _, _) => Some(name)
+      case _ => None
+    }.flatMap(name => toOption(traits.typeCons(name))).flatMap {
+      case ti: TraitIndex => toOption(NU.getWhereClause(ti.ast))
+      case _ => None
+    }
+
   /** Check the body exprs of a LetExpr, whose last expr has the LetExpr's expected type. */
   protected def checkLetBody(bodyChecker: STypeChecker,
                              body: Block,
@@ -219,7 +236,13 @@ trait Decls { self: STypeChecker with Common =>
           }
         case _ =>
       })
-      val newChecker = this.extend(statics, Some(params), wheres)
+      // A coercion lifted out of its trait or object is checked under the
+      // type's where clause too, as the type's methods are: the type is well
+      // formed wherever the coercion applies to it.
+      val newChecker = liftedCoercionOwnerWhere(f, rType) match {
+        case None => this.extend(statics, Some(params), wheres)
+        case ownerWhere => this.extend(statics, Some(params), wheres).extend(Nil, ownerWhere)
+      }
 
       // If setter decl and no return type given, make it void.
       val returnType =

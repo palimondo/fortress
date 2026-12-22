@@ -31,6 +31,7 @@ import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
+import com.sun.fortress.scala_src.useful.STypesUtil
 
 class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
     globalEnv: GlobalEnvironment,
@@ -437,6 +438,13 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         if (numeral) args.foreach { case _: IntArg => ; case a => walk(a) }
         else walkStaticArgs(args, kindsAt(schemas, args.size))
         if (schemas.isEmpty) sizesReadAsValues(name, args)
+        // A constructor's reference is a use of its object's type, also where
+        // it is passed as a value.
+        newOverloadings.foreach {
+          case o@SOverloading(_, _, _, Some(a: ArrowType), _)
+            if a.getInfo.getStaticParams.isEmpty && STypesUtil.isConstructor(o)(analyzer) => walk(a.getRange)
+          case _ =>
+        }
       case SFunctionalRef(_, args, _, _, _, _, _, _, _) =>
         // Only the static arguments are written at the reference site.  The two
         // overloading lists and the overloading type are assembled by overload

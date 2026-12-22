@@ -1,4 +1,4 @@
-(* A condition still open at a call, which no where clause around it states, is refused: lowHalf at k. *)
+(* A condition still open at a call, which no where clause around it states, is refused: a method's, that of a function that shares an object's name, and that of a function that an arrow type receives. *)
 component SizeConditionOpenCallRefusedCompiled
 export Executable
 
@@ -12,6 +12,16 @@ value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
 end
 
 lowOfAny[\nat k\](w: Word[\k\]): Word[\k-1\] = w.lowHalf()
+
+object Tag[\nat t\](c: ZZ32) where { t < 8 } end
+Tag[\nat n\](w: Word[\n\], c: ZZ32): ZZ32 where { n > 2 } = c
+tagOfAny[\nat m\](w: Word[\m\]): ZZ32 = Tag(w, 1)
+
+small[\nat p\](w: Word[\p\]): ZZ32 where { p < 2 } = w.bits
+smallOfAny[\nat q\](w: Word[\q\]): ZZ32 = do
+  f: Word[\q\] -> ZZ32 = small
+  f(w)
+end
 
 run(): () = do
   w: Word[\2\] = 3

@@ -484,6 +484,17 @@ object STypesUtil {
     toOption(typ.getInfo.getWhereClause)
 
   /**
+   * Whether the overloading is an object's constructor, whose arrow carries
+   * the object's where clause (STypeEnv): its unambiguous name is the
+   * object's, with its api where it is imported; that of a function or a
+   * functional method which shares the object's name is its own.
+   */
+  def isConstructor(o: Overloading)(implicit analyzer: TypeAnalyzer): Boolean = o.getUnambiguousName match {
+    case id: Id => toOption(analyzer.traits.typeCons(id)).exists(_.isInstanceOf[ObjectTraitIndex])
+    case _ => false
+  }
+
+  /**
    * Return an identical type but with the given static params removed from it,
    * and its where clause dropped. With keepConditions, its where clause keeps
    * its comparisons of sizes, which the static instantiation of a call that
