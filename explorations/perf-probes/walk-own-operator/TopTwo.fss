@@ -1,0 +1,13 @@
+(*) Two + of the program's own at the top level. Under walk at 386ad87512, the first run over an empty caches folder refuses the second beside AdditiveGroup's +, and the second run loads it and prints 'sum 3' (R-342).
+component TopTwo
+export Executable
+trait Wide excludes { String }
+  getter big(): ZZ32
+end
+object WideOf(b: ZZ32) extends Wide
+  getter big(): ZZ32 = b
+end
+opr +(a: Wide, b: Wide): Wide = WideOf(a.big + b.big)
+opr +(a: Wide, b: String): Wide = a
+run(): () = println("sum " (WideOf(1) + WideOf(2)).big)
+end

@@ -1,0 +1,12 @@
+(*) A program whose only + is TopTwo's second one. Under walk, over an empty caches folder at 386ad87512, it loads and prints 'sum 1'.
+component TopCall
+export Executable
+trait Wide excludes { String }
+  getter big(): ZZ32
+end
+object WideOf(b: ZZ32) extends Wide
+  getter big(): ZZ32 = b
+end
+opr +(a: Wide, b: String): Wide = a
+run(): () = println("sum " (WideOf(1) + "x").big)
+end

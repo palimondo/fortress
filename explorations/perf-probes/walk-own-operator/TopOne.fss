@@ -1,0 +1,12 @@
+(*) AloneCall's + written at the top level, the program's only one. Under walk, over an empty caches folder at 386ad87512, it loads and prints 'sum 3'.
+component TopOne
+export Executable
+trait Wide excludes { String }
+  getter big(): ZZ32
+end
+object WideOf(b: ZZ32) extends Wide
+  getter big(): ZZ32 = b
+end
+opr +(a: Wide, b: Wide): Wide = WideOf(a.big + b.big)
+run(): () = println("sum " (WideOf(1) + WideOf(2)).big)
+end

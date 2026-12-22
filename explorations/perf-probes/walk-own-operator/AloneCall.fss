@@ -1,0 +1,10 @@
+(*) A program whose only + is a trait's functional method, called in the component. Under walk, over an empty caches folder at 386ad87512, refused at load beside the library's + between a matrix and a number: 'fails the Meet Rule'.
+component AloneCall
+export Executable
+trait Wide excludes { String }
+  getter big(): ZZ32
+  opr +(self, other: Wide): Wide = self
+end
+f(a: Wide, b: Wide): Wide = a + b
+run(): () = println("sum " (1 + 2))
+end
