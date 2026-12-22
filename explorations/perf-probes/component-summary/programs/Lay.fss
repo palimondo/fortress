@@ -1,0 +1,13 @@
+(* A value type with a body field whose type only the checker knows: its layout can be read off the checked tree, and not off the tree before the check. *)
+component Lay
+export Executable
+value object U(x: RR64)
+  twice = x + x
+  n: ZZ32 = 3
+end
+run(): () = do
+  u = U(1.5)
+  println(u.twice)
+  println(u.n)
+end
+end
