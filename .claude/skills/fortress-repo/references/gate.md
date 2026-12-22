@@ -14,7 +14,7 @@ If your brief asks you to land a gate's results, make the folder `explorations/c
 
 ## When to run it
 
-Your brief says whether you run the gate. If it does not ask, run only your own tests (`tests-running.md`).
+Your brief says whether you run the gate. If it does not ask, run only the tests that `tests-running.md`, "When to run a whole suite", asks of you.
 
 If it asks, first check whether the newest gate still holds for your tree. A gate's tables stay valid until the tree changes under `ProjectFortress/` or `Library/`, or in `build.xml`, outside the test files. A test file is a `.fss`, `.fsi` or `.test` file directly in `ProjectFortress/tests/` or a `ProjectFortress/*_tests/` directory. The commit that landed the newest summary changed nothing that the gate reads. Commit your tree, then run this command. It prints each path, test files excepted, changed since that commit:
 

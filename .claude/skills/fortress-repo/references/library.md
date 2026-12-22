@@ -56,7 +56,7 @@ These calls name library functions, but the checker, the code generator and the 
   - For a component of a compiled program or test: `fortress compile`.
   - For the one library's `FortressLibrary` component: the count stage (`compiler.md`, "The checker's time").
   - For the other thirteen components that the gate's distance stage checks: that stage. When a rung needs it, the brief gives its command.
-  - For any of the fourteen, which `one_library_tests/OneLibraryComponents.test` names in its `tests` key, also `ant testOneLibrary`. Its `OneLibraryComponents.test` compiles them, so it also fails on a declaration that the code generator refuses.
+  - For any of the fourteen, which `one_library_tests/OneLibraryComponents.test` names in its `tests` key, also that test: in a climb batch through `junit.sh`, outside one by `ant testOneLibrary` (`tests-running.md`, "When to run a whole suite"). It compiles them, so it also fails on a declaration that the code generator refuses.
   - For another component of the one library: no step, until the switch-over.
 - Before the checker, walk and `fortress compile` both compare each type alias of an api with the component's alias. They compare the two parsed declarations as written, without expanding a type alias in them. A component's `type A = B`, with `type B = ZZ32`, does not match an api's `type A = ZZ32`. A missing alias stops the run or the compile with 'Missing declarations'. A different one stops it with 'due to a different declaration of the type alias'.
 - A new overload can make walk refuse every program at load (`interpreter.md`, "What walk checks").
