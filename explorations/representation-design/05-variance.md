@@ -247,24 +247,24 @@ R-538, R-1622 and R-1623 are owed without variance too. R-538 is V3's larger hal
 
 **The batch of `RANKED.md`,** if it comes first: its rung 17, one plan for each class of what stands at each name and signature, is where the general entry would be written, once.
 
-## 8. Sentences for documents 00 to 04
+## 8. The sentences in documents 00 to 03
 
-This note changes none of them. These are the sentences that it would add.
+These sentences are now in documents 00 to 03, fitted to their text. Document 04 needs none.
 
 - **00, row C1:** "holds `fixesInstance`, which answers true today (`05-variance.md`, section 7)"; its "awaits" cell loses the design note on `covariant`.
 - **00, row C2a, "depends on":** "R-1620 fixed, a variance modifier on an object's static parameter, for a program's value objects".
 - **00, row C3:** "each arm's test is written as a type, with the arm's declared result type beside it (`05-variance.md`, section 7)".
 - **00, row L3a:** "the boxed entry stays on every stamped class and interface; an unboxed entry is taken only where the receiver's type fixes its instance".
-- **00, "Later, and optional":** the pieces V1 to V4 of section 6.
-- **01, section 0, "leaf type",** in place of "The design note on `covariant`, owed before rung C1's brief, checks this against P-62: under it, `C[\Dog\]` lies below `C[\Animal\]`.": "Declaration-site variance leaves this true: only a trait's static parameter can vary, and a trait was never a leaf (`05-variance.md`, section 5.1)."
+- **00, "Not counted":** the four pieces of section 6, about 4.5 rungs.
+- **01, section 0, "leaf type":** "Declaration-site variance leaves this true: only a trait's static parameter can vary, and a trait was never a leaf (`05-variance.md`, section 5.1)."
 - **01, section 4.4,** to the first input: "each test is the parameter's type, not a JVM class alone". To the answer "none": "or where a test's type does not fix its instance".
 - **01, section 4.5,** to "The arms data": "Each arm's declared result type is in the data too: under P-48 it bounds the instance of a generic arm by the dispatcher's own result type (R-538)."
 - **01, section 4.9, Q11,** a second reason: "Two default bodies for one entry, inherited from two instances of one trait, conflict, and the JVM refuses the call (`perf-probes/variance/JvmShapes.java`)."
 - **02, section 3.1, item 3:** "The set of JVM types decides a test only at a type that fixes its instance."
+- **01, section 2.5:** `fixesInstance`, and the store's row as the one answer that reads a trait type's argument.
 - **02, section 3.4:** "The boxed entry stays on every stamped class and interface, also where no call needs it."
 - **02, section 4.4:** "`E` stands in `put` and `init`, so the store's parameter can never carry a variance modifier."
-- **03, section 1 or 2.1:** "A store's element type is the argument of the object that holds the store. A read through a covariant trait at a wider type boxes the element and never converts the store."
-- **04:** none.
+- **03, section 2.3:** "A store's element type is the argument of the object that holds the store. A read through a covariant trait at a wider type boxes the element and never converts the store."
 
 ## 9. What was not done
 
