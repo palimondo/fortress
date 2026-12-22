@@ -1,0 +1,14 @@
+(* Numerals at built-in number types, for a comparison of its class files between states of the caches. *)
+component NumeralPlaces
+export Executable
+
+var total: ZZ32 := 0
+
+run(): () = do
+    k: ZZ64 = 7
+    total := total + 5
+    println(total)
+    println(k)
+end
+
+end

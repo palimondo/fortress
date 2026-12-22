@@ -23543,3 +23543,15 @@ note added
 rewritten
 
 | 852 | a declaration with two parameters, or two static parameters, of one name loads on both paths: `f(x: ZZ32, x: ZZ32): ZZ32 = x` runs and `f(1, 2)` prints 2; `g[\T, T\](x: T): T = x` runs and `g[\ZZ32, ZZ32\](3)` prints 3, under walk and compiled | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/declarations.tex`, "Reach and Scope of Declarations" | none | the POPL 2019 rules map | `bin/fortress` of `DupParam` prints 2 and `bin/fortress` of `DupStaticParam` prints 3, rc 0; `bin/fortress compile` of each succeeds and `bin/fortress run` prints the same. `ExprDisambiguator.scala:837-841` gathers the names into a `Set[Id]`, whose `equals` compares the node's span with it (`nodes/Id.java:54-72`); `checkForShadowingVars` (`ExprDisambiguator.scala:766-783`) loops `i` below `size - 2`, `j` below `size - 1` (`:776-777`). The paper's premises: `distinct` in [D-Method], [T-Closure], [D-Trait], [D-Object] (`Papers/Variance/lang.tex:168`, `:187`, `:211`, `:215`; `resolve.tex:10`). The text makes it a static error (`declarations.tex:426-431`). |
+
+### Row 1576
+
+rewritten
+
+| 1576 | on the compiled path one source compiled by one build gives two sets of class files: a numeral at a built-in number type compiles to a constant where the compile reads the prelude's apis from `analyzed_cache`, and through a numeral coercion place where it analyzes them in its own JVM | NEGATIVE-BOUNDED | implementation gap (codegen) | silent | none | climb batch 42c rung K4 | siblings: 1540. At 47ec9dd496, the old code compiled one component, with a top-level `var total: ZZ32 := 0` and other numerals at `ZZ32`, four ways: into a copy of the base build's caches, `C$total.<clinit>` reads `iconst_0; invokestatic FZZ32.make`; into an empty folder, or the copy less `analyzed_cache/*`, `getstatic C."\=numeral\%coercion\%0"` and a call of `\=numeral\%init\%0`; into the copy less its jars, the constant. 5 of the program's 8 classes differ; both run `PASS`. Two cold compiles agree, so a byte oracle compiles both sides alike. The cause was not looked for. |
+
+### Row 1540
+
+rewritten
+
+| 1540 | the one library's `FortressBuiltin`, compiled alone with the other thirteen components' jars and analyzed entries present, writes 8 of its 49 classes otherwise than its compile in `OneLibraryComponents.test`'s cold order (the numeral places numbered otherwise among them) | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | rung F's finish-up | siblings: 1484. At 059a990bb5, the base build's `caches-one` jar against `old-fortress.sh <base> <copy of caches-one without the component's jar and .tfs> compile LibraryBuiltin/FortressBuiltin.fss` with `FORTRESS_LIBRARY=one`: `jarcmp_norm.py` 8 differ, `$Boolean`, `$Char`, `$NN32`, `$RR32`, `$Object$DefaultTraitMethods`, the component class, a closure, a `coerce_RR32` instance; the same 8 with rung F's patch. Detail: `explorations/perf-probes/frames-probe/REPORT.md`, "The patch, finished". |
