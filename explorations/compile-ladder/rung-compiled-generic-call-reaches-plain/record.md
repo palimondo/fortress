@@ -38,7 +38,7 @@ The three facts that the C6 probe found (its section 10, "For FACTS"), as this c
 
 | ? | compiled, a generic operator whose name holds a slash, as `opr ///[\X extends Object\](a: X, b: X)`, kills its caller's class load, 'ClassFormatError: Illegal class name "SlashGeneric⚙$///..."' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/operators/operator-app.tex`, "Operator Names" | ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test | climb batch 42d rung C6 | Walk prints 'generic'. The template's class takes the operator's name unescaped (`runtimeSystem/Naming.java`, `genericFunctionPkgClass`), and the name's mangling reads `/` as a package's separator. On the base e95e207f4e and after C6. A plain operator of such a name runs, as the library's string `//` does. Workaround: another operator name. |
 
-The probe of a set whose one generic member is not its principal showed no defect (REPORT.md, section 15).
+A caller's set's one generic member is always its principal: a call at a plain declaration takes no generic one into its set, which is NEW-C6-1's defect.
 
 ## The handover line
 
