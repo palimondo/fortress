@@ -10,7 +10,8 @@ import java.util.List;
  * Each place where a compilation unit names a type with static arguments as it makes an
  * instance of it: an entry of the extends clause of a trait, an object or an object
  * expression, and a reference to a function or a variable with its static arguments, as a
- * generic object's constructor is referred to.  Each comes with the name as written, the
+ * generic object's constructor is referred to, also where walk has rewritten the reference
+ * (_RewriteFnRef).  Each comes with the name as written, the
  * static arguments, the place, and the static parameters of the declarations around it, in
  * the order of a walk over the unit.  Which of them name a type, and what an instance passes
  * for an opr parameter, are each reader's: the compiled checker's (OverloadingChecker's
@@ -111,6 +112,14 @@ public final class TypeInstances {
         public void forFnRef(FnRef that) {
             add(that.getOriginalName(), that.getStaticArgs(), NodeUtil.getSpan(that));
             super.forFnRef(that);
+        }
+
+        @Override
+        public void for_RewriteFnRef(_RewriteFnRef that) {
+            if (that.getFnExpr() instanceof VarRef) {
+                add(((VarRef) that.getFnExpr()).getVarId(), that.getStaticArgs(), NodeUtil.getSpan(that));
+            }
+            super.for_RewriteFnRef(that);
         }
 
         @Override

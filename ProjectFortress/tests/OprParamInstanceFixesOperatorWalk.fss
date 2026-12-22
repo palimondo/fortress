@@ -1,0 +1,32 @@
+(* An operator parameter's method of a type that its component instantiates is held to the overloading rules at the operator that the instance passes, not at each operator of the component, so beside OTIMES(a: Any, b: Tok): String the instances at ODOT, made by an extends entry and by a constructor, load and run (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
+component OprParamInstanceFixesOperatorWalk
+export Executable
+
+trait Mark excludes { String, HasRank, Number } end
+object Tok extends Mark end
+
+trait Baz[\opr OP\] excludes { String, HasRank }
+    opr OP(self, y: Tok): ZZ32 = 1
+end
+
+object Bar extends Baz[\ODOT\]
+    getter n(): ZZ32 = 2
+end
+
+object Qux[\opr OP\](v: ZZ32)
+    opr OP(self, y: Mark): String = "Qux"
+end
+
+opr OTIMES(a: Any, b: Tok): String = "top-level OTIMES"
+
+opr ODOT(a: ZZ32, b: ZZ32): ZZ32 = a + b
+
+run(): () = do
+    q = Qux[\ODOT\](3)
+    assert(q.v, 3, "q.v, of the constructor's instance at ODOT")
+    assert(Bar.n, 2, "Bar.n, of the extends entry's instance at ODOT")
+    assert(4 OTIMES Tok, "top-level OTIMES", "4 OTIMES Tok")
+    println("PASS")
+end
+
+end
