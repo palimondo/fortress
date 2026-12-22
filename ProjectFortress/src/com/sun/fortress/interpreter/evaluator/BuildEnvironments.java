@@ -1183,9 +1183,9 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
      * such a method "must satisfy the overloading rules with every operator declaration in
      * the same component" (Specification/basic/trait-parameters.tex, "Operator Parameters"),
      * and with no instance in c to fix the operator it is read at each one, over its type's
-     * static parameters.  The method and each of c's declarations of the operator with a body
-     * and of the method's fixity, less those that the method's own type declares or inherits
-     * from c's types and the other opr-parameter methods, are read as a pair by the load
+     * static parameters.  The method and each of c's declarations of the operator of the
+     * method's fixity, abstract ones among them, less those that the method's own type declares
+     * or inherits from c's types and the other opr-parameter methods, are read as a pair by the load
      * check's pair rules (OverloadedFunction.OverloadComparisonResult), as a set of the
      * operator's overloads reads its pairs.  top is c's top-level environment.  A type that
      * c instantiates is read where walk makes each instance.
@@ -1214,7 +1214,7 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         }
         for (TraitObjectDecl t : types) {
             for (FnDecl m : functionalOperatorMethods(t)) {
-                if (NodeUtil.getBody(m).isSome() && !oprParameterMethod(t, m)) {
+                if (!oprParameterMethod(t, m)) {
                     operators.put(operatorKey((Op) NodeUtil.getName(m)), (Op) NodeUtil.getName(m));
                 }
             }
@@ -1226,7 +1226,7 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
             if (!(gt instanceof FTypeGeneric)) continue;
             Set<FnDecl> own = providedFrom(g, types);
             for (FnDecl m : functionalOperatorMethods(g)) {
-                if (NodeUtil.getBody(m).isNone() || !oprParameterMethod(g, m)) continue;
+                if (!oprParameterMethod(g, m)) continue;
                 Overload method = new Overload(new GenericFunctionalMethod(((FTypeGeneric) gt).getWithin(), m,
                                                                            NodeUtil.selfParameterIndex(m),
                                                                            (FTypeGeneric) gt));
@@ -1292,11 +1292,10 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
         return n.getText() + " " + n.getFixity().getClass().getSimpleName();
     }
 
-    /** f, with a body, declares the operator n at n's fixity. */
+    /** f declares the operator n at n's fixity. */
     private static boolean declares(FnDecl f, Op n) {
         IdOrOpOrAnonymousName name = NodeUtil.getName(f);
-        return name instanceof Op && NodeUtil.getBody(f).isSome() &&
-               operatorKey((Op) name).equals(operatorKey(n));
+        return name instanceof Op && operatorKey((Op) name).equals(operatorKey(n));
     }
 
     /**

@@ -1,0 +1,17 @@
+component OprParamNoInstanceAbstractRefused
+export Executable
+
+(* An abstract operator parameter's method of a trait that its component instantiates nowhere is held to the overloading rules with each operator of the component as one with a body is, so beside OTIMES(a: Any, b: ZZ32): String it is refused by the Return Type Rule (Specification/basic/trait-parameters.tex, section "Operator Parameters"; basic/overloading.tex, section "Principles of Overloading"). *)
+
+trait Baz[\opr OP\]
+  opr OP(self, y: ZZ32): ZZ32
+end
+
+opr OTIMES(a: Any, b: ZZ32): String = "top-level OTIMES"
+
+run(): () = do
+    n: ZZ32 = 3
+    println(n OTIMES n)
+  end
+
+end
