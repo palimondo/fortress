@@ -2,9 +2,9 @@
 
 # Boot note
 
-**State at 07:58 UTC on 2026-12-22** (08:58 his time, CET). Rewritten for his `/clear` ("Update your records. I want to start /clean instead of compaction."). Every commit is pushed.
+**State at 07:58 UTC on 2026-12-22** (08:58 his time, CET). Every commit is pushed. **His order since then (about 08:0x UTC): he compacts now, which uses up the last percent of the quota; he applies the weekly reset and writes "reset done"; run 4 is resumed and lands in this session; he clears after that, before the next batch is planned ("We close the batch run in this session").** A compaction keeps the session, so run 4's resume works after it. Rewrite this note again before his clear.
 
-**Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool; take every step of "The boot". Register: plain short sentences, no coined labels; read the clock before writing a time. **He is watching how the coordinator spends its context:** the new rule at the head of "The standing goal" (`1ada823110`, `9f5e11c06b`) binds from the first turn: answer him at once from what you know, and before any longer research send a copy of yourself (the Agent tool, `subagent_type: "fork"`) and take its answer. He wants to try exactly this after the clear.
+**Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool; take every step of "The boot". Register: plain short sentences, no coined labels; read the clock before writing a time. **He is watching how the coordinator spends its context:** the new rule at the head of "The standing goal" (`1ada823110`, `9f5e11c06b`) binds from the first turn: answer him at once from what you know, and before any longer research send a copy of yourself (the Agent tool, `subagent_type: "fork"`) and take its answer. He wants to try exactly this after the compaction.
 
 ## The quota
 
