@@ -139,7 +139,7 @@ Run all the new files of one test folder together, in one JVM, as the suite does
 
 ## One unit-test class, or one track
 
-To run one unit-test class: `ant testOnly -DtestPattern=BitsJUTest`. It uses the tree's own caches and the shell's `FORTRESS_THREADS`.
+To run one unit-test class: `ant testOnly -DtestPattern=BitsJUTest`. It uses the tree's own caches and the shell's `FORTRESS_THREADS`. The suites set 4 threads, and a test that needs a second thread fails at one. It runs every class whose name contains the pattern: `CompilerJUTest` also matches `OtherCompilerJUTest`, and `NightlyCompilerJUTest`, which repeats the compiler track. For that track, run `ant testCompiler`.
 
 To run tracks of testFast whole, run their target. Each target runs its tracks as testFast does, with the same JVMs and private caches:
 

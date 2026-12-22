@@ -2289,3 +2289,16 @@ After the cold read of `08524dec0f` and `e07a973351` (`explorations/compile-ladd
 - `library.md`: each integer type's checked getters into all nine (F-331); the four's one `bitsAs` getter each, at their own width into the other sign (`LibraryBuiltin/FortressBuiltin.fsi:208`, `:275`, `:341`, `:410`); `array2` gives no `Matrix` (F-571); aliases compared as parsed, unexpanded (F-550).
 - `revival-changes.md`: the opening's sentence on a P-N; R-342's instruction to test with an empty cache cut, as a defect taught; "at the type that it has without an expected type"; "after numeral arithmetic" (P-55); the fourth `where` form checked by the checker at a type's use, a coercion and a call, and by walk where it instantiates (F-547; R-1588's walk stop at a written call); a numeral coercion's static argument converts as a numeral does (P-173); a quotient is an `RR64` where any numeral has a radix point (`IntegerLiteralFoldingVisitor.java:192`).
 - `gate.md` and `tests-running.md`: "depending on the machine".
+
+## The disk caches and the checker's growth, 2026-12-22
+
+From section 9 of `explorations/reviews/disk-caches-2026-12-22/REPORT.md` and of `explorations/perf-probes/checker-library-growth/REPORT.md`, at the coordinator's task:
+
+- `build-and-caches.md`, "The library order" and "Building": `fortress link` for a program of one's own, with its limits. F-449, R-1540; `scripts/e12-link-builds-the-library.sh` of the review; `GraphRepository.java:883-905`.
+- `build-and-caches.md`, "Two layers of code": `touch` after `mv`, `cp -p` or an archive. R-1613.
+- `build-and-caches.md`, "Name resolution": one jar for two programs of one name. R-1612.
+- `build-and-caches.md`, "After an edit of the library": the `touch` of the root apis, and of `FortressLibrary.fsi` after an edit of an api that it imports, where the part said that walk reads it again. R-1615; `GraphRepository.java:155`; the imports read in the `.fsi` files.
+- `build-and-caches.md`, "Symptoms of a skipped step": the half-written entry, and "or was killed" cut from the bullet on a failed library compile. R-1616. `link` beside `compile` on a deleted jar. F-449.
+- `compiler.md`, "The `fortress` commands": a private caches folder for the commands of an early phase (R-757, R-1614), and what `link` does (F-449).
+- `compiler.md`, "Running": `link` in place of the library order and the compile.
+- `tests-running.md`, "One unit-test class, or one track": the classes that `-DtestPattern=CompilerJUTest` matches, and the threads. `build.xml`, target `testOnly`; `NightlyCompilerJUTest.java:33`; the checker report, section 5.
