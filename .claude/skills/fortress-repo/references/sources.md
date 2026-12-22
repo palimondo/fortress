@@ -2309,3 +2309,7 @@ After the cold read of `f39d15d50a`, `bb4d581dea` and `368856911d`, 2026-12-22, 
 - `build-and-caches.md`, "The library order" and "After an edit of the library": `link` compiles again a library component whose source is newer than its entry. Read in `GraphRepository.java`, `addRootComponents` (`:892-900`), `addComponentGraph` and `isStale` (`:609-616`), and in F-449. No run shows it for a library component: `e12-link-builds-the-library.sh` edits an imported component of the program's own.
 - `build-and-caches.md`, "After an edit of the library": a numeral's old value kept after a coercion's body changed. R-1611.
 - `compiler.md`: `FORTRESS_CACHES` for the one command; when to use `link`. `tests-running.md`: `FORTRESS_THREADS=4` in the command, and the tracks run by their targets.
+
+One wait in a message, 2026-12-22, the coordinator's task:
+
+- `session.md`, "The Bash tool and waits", "Long commands" and the comment in `wait_for`: a wait is the only tool call of its message. "Each time in a new Bash call" let a worker send several waits in one message. In climb batch 42d, a skeptic that had read the part did so from 12:34 to 13:42 UTC. Its requests came 8 to 12 minutes apart, and each wrote about 470K tokens to the cache again and read 56K from it (the usage records of its transcript, `agent-a34076b2b9ade4ca8.jsonl`). The transcript shows the calls of one message run one after another.

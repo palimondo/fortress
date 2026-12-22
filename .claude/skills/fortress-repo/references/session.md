@@ -16,7 +16,7 @@
 
 The Bash tool stops a call at 120 s, unless the call passes a longer `timeout`, at most 600 s. It kills the command, or moves it to the background. It also refuses a command that starts with `sleep N` and goes on to another command, such as `sleep 60; tail build.log`. Wait with `wait_for` instead (below).
 
-- In an agent, keep every wait under 240 s.
+- In an agent, keep every wait under 240 s, and make it the only tool call of its message. This holds even where you are told to send independent calls together. The calls of one message run one after another, and only the request after the last one renews the cache.
 - In the main session, keep every wait under an hour. The main session can also watch a run with the `Monitor` tool.
 
 ## Long commands
@@ -31,9 +31,9 @@ The log gets the output, then a last line `EXIT=<status>`. The automatic permiss
 
 The shell function `wait_for` waits for the `EXIT=` line, for 240 s at most. If the line is there, it prints the log's verdict lines and returns 0: ant's `BUILD` and `Total time:`, JUnit's `OK (`, `FAILURES!!!` and `Tests run:`, and `EXIT=`. If not, it returns 1.
 
-Run `wait_for` until it returns 0, each time in a new Bash call. Give that call a `timeout` above 240 s, such as 300000 ms: the timeout only guards the call, and `wait_for` itself returns by 240 s. Define the function in each call that uses it. Grep the log for the lines that you need.
+Run `wait_for` until it returns 0, each time as the only call of a new message. Give that call a `timeout` above 240 s, such as 300000 ms: the timeout only guards the call, and `wait_for` itself returns by 240 s. Define the function in each call that uses it. Grep the log for the lines that you need.
 
-    wait_for () {    # wait_for <logfile> [max seconds, at most 240]; call again until it returns 0
+    wait_for () {    # wait_for <logfile> [max seconds, at most 240]; one call per message, until it returns 0
         local n=0 max=${2:-240}
         case "$max" in ''|*[!0-9]*) max=240 ;; esac ; [ "$max" -gt 240 ] && max=240
         while ! grep -q '^EXIT=' "$1" 2>/dev/null ; do
