@@ -1,0 +1,11 @@
+(*) The same method written in the covariant trait itself, which the variance check refuses.
+component CovDirect
+export Executable
+
+trait Q[\covariant X extends Any\]
+  takes(x: X): String
+end
+
+run():() = ()
+
+end

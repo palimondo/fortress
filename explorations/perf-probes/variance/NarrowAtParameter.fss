@@ -1,0 +1,29 @@
+(*) The bridge that a general entry needs, from a wider result to the static parameter: AnyC's item at Any,
+(*) defined by a plain object at ZZ32, and by a generic object at its own S.
+component NarrowAtParameter
+export Executable
+
+trait AnyC
+  getter item(): Any
+end
+
+object Plain(item: ZZ32) extends AnyC
+end
+
+object Generic[\S extends Any\](item: S) extends AnyC
+end
+
+readIt(c: AnyC): String = do
+  v: Any = c.item
+  typecase v of
+    n: ZZ32 => "reads " || n
+    else => "other"
+  end
+end
+
+run():() = do
+  println("a plain object: " || readIt(Plain(1)))
+  println("a generic object: " || readIt(Generic[\ZZ32\](2)))
+end
+
+end

@@ -1,0 +1,31 @@
+(*) The same upcast, with no call through the wider type: bound, passed on, kept in a field.
+component CovBind
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+trait C[\covariant S extends Any\]
+  getter item(): S
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+object Holder(c: C[\Animal\])
+end
+
+pass(c: C[\Animal\]): C[\Animal\] = c
+
+run():() = do
+  a: C[\Animal\] = CImpl[\Dog\](Dog)
+  b = pass(a)
+  h = Holder(b)
+  println("bound, passed and held")
+end
+
+end

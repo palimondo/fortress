@@ -1,0 +1,28 @@
+(*) A type test at a static parameter, stamped at a covariant type of today: a pair of Dogs at a pair of Animals.
+component TupleAtT
+export Executable
+
+trait Animal
+end
+object Dog extends Animal
+end
+
+fits[\T extends Any\](x: Any): String =
+  typecase x of
+    y: T => "fits"
+    else => "does not fit"
+  end
+
+pairOfAnimals(x: Any): String =
+  typecase x of
+    y: (Animal, Animal) => "fits"
+    else => "does not fit"
+  end
+
+run():() = do
+  w: Any = (Dog, Dog)
+  println("written at the type: " || pairOfAnimals(w))
+  println("stamped at T := the type: " || fits[\(Animal, Animal)\](w))
+end
+
+end

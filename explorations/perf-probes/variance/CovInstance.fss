@@ -1,0 +1,41 @@
+(*) The POPL 2019 paper's case (its section 2.3): the instance of a generic arm, read from the value.
+component CovInstance
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+trait C[\covariant S extends Any\]
+  getter item(): S
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+trait Sub[\covariant S extends Any\] extends C[\S\]
+end
+
+object SubImpl[\S extends Any\](item: S) extends Sub[\S\]
+end
+
+object Cell[\S extends Any\](held: S)
+  get(): S = held
+end
+
+wrap(x: C[\Animal\]): Cell[\Animal\] = Cell[\Animal\](x.item)
+wrap[\P extends Animal\](x: Sub[\P\]): Cell[\P\] = Cell[\P\](x.item)
+
+run():() = do
+  a: C[\Animal\] = SubImpl[\Animal\](Dog)
+  r: Cell[\Animal\] = wrap(a)
+  println("SubImpl of Animal: " || r.get().name)
+  b: C[\Animal\] = SubImpl[\Dog\](Dog)
+  s: Cell[\Animal\] = wrap(b)
+  println("SubImpl of Dog: " || s.get().name)
+end
+
+end

@@ -1,0 +1,23 @@
+(*) The modifier on an object's static parameter, which the restart and the POPL 2019 paper do not give: the
+(*) checker takes it, here on a parameter that no field names, so that a bare number would lose the value's type.
+component CovObject
+export Executable
+
+trait Animal
+end
+object Dog extends Animal
+end
+
+value object Tag[\covariant S extends Any\](x: RR64)
+end
+
+read(t: Tag[\Animal\]): RR64 = t.x
+
+run():() = do
+  d: Tag[\Dog\] = Tag[\Dog\](1.5)
+  a: Tag[\Animal\] = d
+  println("bound a Tag of Dog as a Tag of Animal")
+  println(read(a))
+end
+
+end

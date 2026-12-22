@@ -1,0 +1,46 @@
+(*) Way E of the design note, written by hand: AnyC stands for the interface of the stem C, and itemV for the
+(*) general entry, which answers a box. One call site reads instances of four representations.
+component StemByHand
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+value object CC(re: RR64, im: RR64)
+end
+
+trait AnyC
+  getter itemV(): Any
+end
+
+trait C[\S extends Any\] extends AnyC
+  getter item(): S
+  getter itemV(): Any = self.item
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+read(c: AnyC): String = do
+  v: Any = c.itemV
+  typecase v of
+    n: ZZ32 => "a ZZ32: " || (n + 1)
+    z: CC => "a CC: " || (z.re + z.im)
+    d: Animal => "an Animal: " || d.name
+    (p: Animal, q: Animal) => "a pair of Animals: " || p.name || q.name
+    else => "other"
+  end
+end
+
+run():() = do
+  println(read(CImpl[\ZZ32\](41)))
+  println(read(CImpl[\CC\](CC(1.5, 2.0))))
+  println(read(CImpl[\Dog\](Dog)))
+  println(read(CImpl[\(Dog, Dog)\]((Dog, Dog))))
+end
+
+end

@@ -1,0 +1,30 @@
+(*) The upcast value in a typecase: the checker holds C of Dog below C of Animal.
+component CovTypecase
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+trait C[\covariant S extends Any\]
+  getter item(): S
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+which(x: Object): String =
+  typecase x of
+    c: C[\Animal\] => "a C of Animal"
+    else => "no C of Animal"
+  end
+
+run():() = do
+  println("CImpl of Animal: " || which(CImpl[\Animal\](Dog)))
+  println("CImpl of Dog: " || which(CImpl[\Dog\](Dog)))
+end
+
+end

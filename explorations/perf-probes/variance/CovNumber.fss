@@ -1,0 +1,27 @@
+(*) Two representations: a C of ZZ32 read as a C of Number and as a C of Any.
+component CovNumber
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+trait C[\covariant S extends Any\]
+  getter item(): S
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+run():() = do
+  z: C[\ZZ32\] = CImpl[\ZZ32\](41)
+  println("as C of ZZ32: " || (z.item + 1))
+  n: C[\Number\] = z
+  x: Number = n.item
+  println("as C of Number: " || x)
+end
+
+end

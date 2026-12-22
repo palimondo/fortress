@@ -1,0 +1,31 @@
+(*) The covariant result beside the built-in covariant types: a C of a pair, and of a C.
+component CovNested
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+trait C[\covariant S extends Any\]
+  getter item(): S
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+run():() = do
+  p: C[\(Dog, Dog)\] = CImpl[\(Dog, Dog)\]((Dog, Dog))
+  (x, y) = p.item
+  println("a C of a pair of Dogs: " || x.name)
+  n: C[\C[\Dog\]\] = CImpl[\C[\Dog\]\](CImpl[\Dog\](Dog))
+  m: C[\Animal\] = n.item
+  println("a C of a C of Dog, its item kept as a C of Animal")
+  q: C[\C[\Animal\]\] = n
+  k: C[\Animal\] = q.item
+  println("its item read as a C of Animal: " || k.item.name)
+end
+
+end

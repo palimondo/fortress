@@ -1,0 +1,26 @@
+(*) R-404's program: a CImpl of Dog read as a C of Animal, by a dotted call.
+component CovRead
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+trait C[\covariant S extends Any\]
+  getter item(): S
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+run():() = do
+  d: C[\Dog\] = CImpl[\Dog\](Dog)
+  println("as C of Dog: " || d.item.name)
+  a: C[\Animal\] = d
+  println("as C of Animal: " || a.item.name)
+end
+
+end

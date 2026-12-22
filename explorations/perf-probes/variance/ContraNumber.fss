@@ -1,0 +1,21 @@
+(*) The contravariant twin at two representations: a D of Number called as a D of ZZ32.
+component ContraNumber
+export Executable
+
+
+trait D[\contravariant T extends Any\]
+  describe(x: T): String
+end
+
+object DImpl[\T extends Any\]() extends D[\T\]
+  describe(x: T): String = "described"
+end
+
+run():() = do
+  n: D[\Number\] = DImpl[\Number\]()
+  println("a D of Number: " || n.describe(3))
+  z: D[\ZZ32\] = n
+  println("as a D of ZZ32: " || z.describe(3))
+end
+
+end

@@ -1,0 +1,29 @@
+(*) The upcast value at an overloaded function, from a call that the checker types at Object.
+component CovDispatch
+export Executable
+
+trait Animal
+  getter name(): String
+end
+object Dog extends Animal
+  getter name(): String = "dog"
+end
+
+trait C[\covariant S extends Any\]
+  getter item(): S
+end
+
+object CImpl[\S extends Any\](item: S) extends C[\S\]
+end
+
+f(x: C[\Animal\]): String = "the arm at C of Animal"
+f(x: Object): String = "the arm at Object"
+
+fromObject(x: Object): String = f(x)
+
+run():() = do
+  println("CImpl of Animal: " || fromObject(CImpl[\Animal\](Dog)))
+  println("CImpl of Dog: " || fromObject(CImpl[\Dog\](Dog)))
+end
+
+end
