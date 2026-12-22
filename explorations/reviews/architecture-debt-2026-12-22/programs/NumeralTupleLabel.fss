@@ -1,0 +1,16 @@
+(* Tuples of numerals as a label's value and at an exit from it. *)
+component NumeralTupleLabel
+export Executable
+
+run(): () = do
+    x: ZZ32 = 5
+    p = label out
+        if x = 5 then exit out with (1, 2) end
+        (3, 4)
+    end out
+    (a, b) = p
+    assert(a + b = 3, "a label of two tuples")
+    println("PASS")
+end
+
+end

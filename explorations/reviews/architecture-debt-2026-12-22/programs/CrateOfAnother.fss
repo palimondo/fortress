@@ -1,0 +1,12 @@
+(* A value of type Crate[\String\] at a parameter of type Crate[\ZZ32\], where another loaded api declares a Crate
+   without static parameters.  Its verdict differs with and without the two apis in the analyzed cache. *)
+component CrateOfAnother
+import CrateGeneric.{Crate, FullCrate}
+import CratePlain.{plainCrate}
+export Executable
+
+takes(c: Crate[\ZZ32\]): ZZ32 = 1
+
+run(): () = println(takes(FullCrate[\String\]()))
+
+end

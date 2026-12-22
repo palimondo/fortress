@@ -1,0 +1,7 @@
+(* One function satisfies the same declaration of two exported apis, neither of which contains the other. *)
+component TwoExportsOneFunction
+export { ExportsFirst, ExportsSecond }
+
+twice(x: ZZ32): ZZ32 = x + x
+
+end

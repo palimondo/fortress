@@ -1,0 +1,8 @@
+(* A covariant static parameter at a parameter's type, which the variance check refuses. *)
+component VarianceRefused
+export Executable
+trait Sink[\covariant T\]
+    put(x: T): ()
+end
+run(): () = println("PASS")
+end

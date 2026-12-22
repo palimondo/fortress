@@ -1,0 +1,19 @@
+(* Tuples of numerals in the clauses of a typecase, beside the same tuples in an if. *)
+component NumeralTupleTypecase
+export Executable
+
+run(): () = do
+    x: Any = "s"
+    p = if 2 > 1 then (1, 2) else (3, 4) end
+    (a, b) = p
+    assert(a + b = 3, "an if of two tuples")
+    q = typecase x of
+        String => (1, 2)
+        else => (3, 4)
+    end
+    (c, d) = q
+    assert(c + d = 3, "a typecase of two tuples")
+    println("PASS")
+end
+
+end

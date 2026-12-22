@@ -1,0 +1,3 @@
+tests=VarianceAfter
+compile
+compile_err_equals=

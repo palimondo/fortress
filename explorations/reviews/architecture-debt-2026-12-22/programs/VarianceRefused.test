@@ -1,0 +1,3 @@
+tests=VarianceRefused
+compile
+compile_err_contains=position

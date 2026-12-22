@@ -1,0 +1,10 @@
+(* A numeral outside ZZ32 in a try with a finally clause, at a place of type ZZ32. *)
+component OutOfRangeFinally
+export Executable
+
+run(): () = do
+    n: ZZ32 = try 3000000000 finally println("finally") end
+    println(n)
+end
+
+end

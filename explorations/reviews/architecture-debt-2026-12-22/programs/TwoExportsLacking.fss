@@ -1,0 +1,7 @@
+(* A component that lacks the one declaration of each of its two exported apis. *)
+component TwoExportsLacking
+export { LacksFirst, LacksSecond }
+
+other(x: ZZ32): ZZ32 = x
+
+end

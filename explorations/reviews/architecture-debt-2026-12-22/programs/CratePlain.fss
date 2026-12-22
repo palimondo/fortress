@@ -1,0 +1,5 @@
+component CratePlain
+export CratePlain
+trait Crate end
+plainCrate(): ZZ32 = 1
+end
