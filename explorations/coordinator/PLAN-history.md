@@ -5777,3 +5777,15 @@ None of these blocks a batch or the switch-over. Each line under this heading wa
 ### Phase 3's candidates at its end
 
 - R-404, the `covariant` keyword's hole: the compiled checker accepts declaration-site variance, and neither path carries it to run time. Its two expected-failure tests, one compiled and one under walk, are owed in a batch rung, climb batch 42's; the keyword itself is future work (P-62), its design batch 42's before rung C1 is briefed and its build placed by that design, by the research of 2026-12-20 with review-queue item 690 ("Climb batch 42's content", "The designs and the probe that the research of 2026-12-20 places").
+
+## Moved on 2026-12-22, after climb batch 42d's landing (the batch script asks for no whole suite, and the demos run once)
+
+Built by the eight commits before `ebbbac5b2f`. A3's demo run held the batch 27 minutes, not about 50, by the run's transcripts.
+
+Under "Work that can start now, with no decision":
+
+- The batch script asks for no whole suite outside the gate, after climb batch 42d's landing, by the curator's words of 2026-12-22, about 13:50 UTC (the skill's `tests-running.md`, "When to run a whole suite", since `b00817dca2`; its section in `references/sources.md`). The edits, in `coordinator/climb-batch-workflow.js`: the worker's step 6 (`:1232`) asks for its own tests and the tests that name or use the mechanism that it changed, and drops the suites that it names; the skeptic's check 9 (`:1372`) reads those tests' commands and verdicts in place of the whole-suite run; its fix and trim steps (`:1384`, `:1385`) run those tests in place of the whole suite; its verdict's last sentence (`:1392`) says "Run no suite"; and its result's field `suiteRun` (`:1547`), which nothing in the script reads, goes, or names those tests. The planner's sections ask no rung for a suite's verdict lines, as run 4's do (`:598`, `:795`, `:848`, `:898`, and their notes on the tests, `:344`, `:380`). Then the sentence on the script's prompts goes from the manual, "Preparing a batch record"'s paragraph on what a record does not ask, and the bullet on a brief that still asks for a suite goes from the skill's section. With it, the same correction for the team's demos (`fortress-repo` `references/tests-running.md`, "Outside the gate"): in a climb batch no rung worker or skeptic runs the 52 demos whole, since the gather runs them on the merged tree; at climb batch 42d the last skeptic, A3's, held the whole batch on them, one at a time, about 50 minutes.
+
+Under "Climb batch 42's content, and the list for the next planning", in the line on the compiled path's technical debt, the sentence that changed:
+
+The coordinator starts the three once climb batch 42's run 4 has landed, when the machine and the disk have room, so that the planning has their results; they place no rung.
