@@ -26,18 +26,17 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
   - Its folder: `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/subagents/workflows/wf_89ba8236-a2d/`. The check-in file, with the check-ins' IDs: `/tmp/claude-0/s/942566632896/scratchpad/batch42d/checkins.txt`. Check-ins are armed every 45 minutes until 18:34 UTC; the last arms the next, one at a time.
   - If it stopped: read first that no agent file there changed for some minutes, then `Workflow({scriptPath: "explorations/coordinator/climb-batch-workflow.js", resumeFromRunId: "wf_89ba8236-a2d", args: {"base": "e95e207f4ea1e6923dbc7c0d65a7affca9d1c1dd", "baseBuild": "/home/user/fortress-base42d"}})`. The script stays byte for byte as it is until the landing. The new `started` lines must be `skeptic:` or later stages; a `rung:` label means that the replay missed: stop it and tell him.
   - From the gather's start until the push, change nothing in the main tree. The test for it: `grep -c '"label":"gather' <the run's journal.jsonl>` prints 0 before.
-- **Two workers**, Agent-tool, each reports by message; a follow-up goes by SendMessage to its ID. The page worker of draft 200 is done (version 75). The coordinator first softened both analyses, by a misreading of his caution, and took that back at 12:24 UTC.
+- **Two workers**, Agent-tool, each reports by message; a follow-up goes by SendMessage to its ID. The coordinator first softened both analyses, by a misreading of his caution, and took that back at 12:24 UTC.
   - `a74be2e53a9fdb528`, **the numerals beside typed values**: `reviews/numerals-beside-typed-values-2026-12-22.md`, probes in `perf-probes/numeral-pairs/`. His ask: "I need a full history and where we went wrong." His position is in `HELD.md`, the line of 11:5x on 12-22. When it lands: give him the history and the recommended way, which touches P-46 and perhaps P-173; POSITIONS changes only at his word.
   - `a17503bcce724c3df`, **the special cases for library types, with a program's own `ZZ128`**: `reviews/library-special-cases-2026-12-22.md`, programs in `perf-probes/user-zz128/`. It replaces P-208, of which he said "P208 isn't what I meant"; the new text, drawn from his words by a copy, was shown to him in chat at 12:24 UTC, and he has not confirmed it.
-  - `a555228facf6cae1b`, launched at 12:18, **the page worker of draft 200**, the rule of the copy: it has the draft cold-read, fixes it and puts it on the page of skill drafts. The draft: `/tmp/claude-0/s/942566632896/scratchpad/draft-copy-rule.md`. If its words changed, show him the final ones.
 
 ## Waiting on him
 
-- **His yes on the skill drafts:** 183 and 186 (revised), 195 to 198 (one principle: evidence settles what it can, and what stays open goes to him before its default lands), 199 (ask before stopping a running batch on a condition) and 200 (the copy). After his yes, the skill writer lands the exact words.
+- **His yes on two short skill drafts, 201 and 202** (page version 76; their words were put to him in chat at 12:36 UTC): 201, one go covers every run of a batch; 202, evidence settles what it can, and what stays open goes to him before its default lands. They replace 183 to 187 and 195 to 198, after his words of 12:31 UTC on drafts 180 and 181 ("achieve nothing and just blow the skill"). Neither has had a cold read. After his yes, land the exact words. Draft 200, the copy, has landed (`5cec424377`).
 - **Question 1, review-queue item 675, when he says "next":** what a read of a never-written array element gives. A copy reads and drafts the ask; the coordinator reads the passages that it rests on: `review-queue.md:276-284`, `representation-design/00-rungs.md`, "A1's default". New evidence: every fixed-size type has an ordinary zero, and the default as worded raises for `ZZ` and `QQ` only because they are boxed, which P-193 rules out.
 - **The ranked seven** (a copy's weighing of the whole queue, told to him at 11:15): 1, item 675, ready; 2, what the next batch is for, needs run 4's landing and one merged list; 3, whether an array's run-time length is part of its class (P-85, item 30), needs a probe; 4, `narrow` and `widen` at every width or none (item 677), waits for batch 42 by his word; 5, what "fast" means (items 524 and 676), belongs to the benchmark design; 6, C4's one parameter vector or nine matrices (item 626), needs its review updated; 7, whether `Ring` and `Field` are designed now (item 690), ready.
 - Not in the queue, a ready item: racing writes, A4 of the representation documents (`/tmp/claude-0/s/942566632896/scratchpad/repr-types/A4-item-draft.md`).
-- Whether to build the script that counts the coordinator's own reading: his "LGTM" was to the rule only. Held until his reading back ends: 702 to 705. Deferred by him: 706. The boot's size is his to change (00:56 on 12-18).
+- Whether to build the script that counts the coordinator's own reading: his "LGTM" was to the rule only. Held until his reading back ends: 702 to 705. The boot's size is his to change (00:56 on 12-18).
 
 ## What comes next, in order
 
@@ -58,7 +57,7 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
 
 ## His rules, binding now
 
-- A default does not excuse the coordinator from bringing him a consequential fork; it presses for his attention and does not block the work (11:1x on 12-22, `HELD.md`; drafts 195 to 198). A question that research can settle is not put to him.
+- A default does not excuse the coordinator from bringing him a consequential fork; it presses for his attention and does not block the work (11:1x on 12-22, `HELD.md`; draft 202). A question that research can settle is not put to him.
 - **His caution, "You start to sound dogmatic where I meant to be pragmatic", is about how the coordinator speaks and argues, by a copy's reading of his messages; he did not say what it was aimed at.** It softens none of his rules: his line on library types is what the JVM needs against the flexible core, and "we should not be including special cases and hacks for these kind of things".
 - A launch go covers the whole batch; a run stops only for a serious issue. A batch's rungs are fixed when it is planned (P-207). Code quality is reviewed before a batch. A conditional word of his on a running batch is put back to him as an ask.
 - What he says on a voice call reaches the session as unconfirmed background, not as an order or a yes.
@@ -76,7 +75,7 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
 
 ## The record, the machine, the pages
 
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 74; draft 200 makes the next); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 40); the checker page above, which the session cannot watch (ten watches at most); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q.
+- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 76); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 40); the checker page above, which the session cannot watch (ten watches at most); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q.
 - Worktrees that stay: `fortress-transcripts-blinded` (backup, never remove), `fortress-base42d` (never written into), run 4's eleven rung worktrees.
 - After any stop: the backup's last line, `git status`, `git log origin/main..main`, then resume what stopped.
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, its own Bash call; commit by named paths; the footer `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
