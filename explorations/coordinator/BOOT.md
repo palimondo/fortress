@@ -32,7 +32,6 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
 
 ## Waiting on him
 
-- **His yes on two short skill drafts, 201 and 202** (page version 76; their words were put to him in chat at 12:36 UTC): 201, one go covers every run of a batch; 202, evidence settles what it can, and what stays open goes to him before its default lands. They replace 183 to 187 and 195 to 198, after his words of 12:31 UTC on drafts 180 and 181 ("achieve nothing and just blow the skill"). Neither has had a cold read. After his yes, land the exact words. Draft 200, the copy, has landed (`5cec424377`).
 - **Question 1, review-queue item 675, when he says "next":** what a read of a never-written array element gives. A copy reads and drafts the ask; the coordinator reads the passages that it rests on: `review-queue.md:276-284`, `representation-design/00-rungs.md`, "A1's default". New evidence: every fixed-size type has an ordinary zero, and the default as worded raises for `ZZ` and `QQ` only because they are boxed, which P-193 rules out.
 - **The ranked seven** (a copy's weighing of the whole queue, told to him at 11:15): 1, item 675, ready; 2, what the next batch is for, needs run 4's landing and one merged list; 3, whether an array's run-time length is part of its class (P-85, item 30), needs a probe; 4, `narrow` and `widen` at every width or none (item 677), waits for batch 42 by his word; 5, what "fast" means (items 524 and 676), belongs to the benchmark design; 6, C4's one parameter vector or nine matrices (item 626), needs its review updated; 7, whether `Ring` and `Field` are designed now (item 690), ready.
 - Not in the queue, a ready item: racing writes, A4 of the representation documents (`/tmp/claude-0/s/942566632896/scratchpad/repr-types/A4-item-draft.md`).
@@ -57,14 +56,14 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
 
 ## His rules, binding now
 
-- A default does not excuse the coordinator from bringing him a consequential fork; it presses for his attention and does not block the work (11:1x on 12-22, `HELD.md`; draft 202). A question that research can settle is not put to him.
+- A default does not excuse the coordinator from bringing him a consequential fork; it presses for his attention and does not block the work (`coordinator` `SKILL.md`, "The curator's role and decisions"). A question that research can settle is not put to him.
 - **His caution, "You start to sound dogmatic where I meant to be pragmatic", is about how the coordinator speaks and argues, by a copy's reading of his messages; he did not say what it was aimed at.** It softens none of his rules: his line on library types is what the JVM needs against the flexible core, and "we should not be including special cases and hacks for these kind of things".
 - A launch go covers the whole batch; a run stops only for a serious issue. A batch's rungs are fixed when it is planned (P-207). Code quality is reviewed before a batch. A conditional word of his on a running batch is put back to him as an ask.
 - What he says on a voice call reaches the session as unconfirmed background, not as an order or a yes.
 
 ## For the skill writer, one task
 
-- The drafts that he approves. Then the lines of `HELD.md` of 12-19 to 12-22 that no skill holds yet; first check whether one does.
+- The lines of `HELD.md` of 12-19 to 12-22 that no skill holds yet; first check whether one does.
 - From its last report, undecided: whether `args.lanes` may differ on a resume (`references/delegating.md` says byte for byte).
 
 ## Other open work
@@ -75,7 +74,7 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
 
 ## The record, the machine, the pages
 
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 76); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 40); the checker page above, which the session cannot watch (ten watches at most); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q.
+- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 77); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 41); the checker page above, which the session cannot watch (ten watches at most); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q.
 - Worktrees that stay: `fortress-transcripts-blinded` (backup, never remove), `fortress-base42d` (never written into), run 4's eleven rung worktrees.
 - After any stop: the backup's last line, `git status`, `git log origin/main..main`, then resume what stopped.
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, its own Bash call; commit by named paths; the footer `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
