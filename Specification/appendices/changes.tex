@@ -7619,7 +7619,8 @@ component declares, with that component's declarations of the operator
 through an operator parameter under the parameter's name (row~1569), checks
 neither restriction at an instantiation written as a type (row~1571), and
 crashes on a method whose own operator parameter has the name of its type's
-(row~1570).
+(row~1570); and the code generator crashes on a call of the operator that an
+instance of an imported API's trait passes (row~NEW-D4-4).
 \item[Original text] \nolinkurl{Specification-1.0-frozen/basic/trait-parameters.tex},
 lines 231--237:
 \begin{quote}
