@@ -2,38 +2,42 @@
 
 # Boot note
 
-**State at 12:19 UTC on 2026-12-22** (13:19 his time, CET). Every commit is pushed. **Run 4 runs, and three workers run beside it.** **His order, by his words of about 12:17 UTC:** he restarts his iOS app, reads the page of skill drafts, approves, and then compacts ("so that I can check it and approve it before I compact you"). A compaction leaves the run and the workers alive. Run 4 lands in this session, and his `/clear` comes after it, before the next batch is planned: rewrite this note again before that clear.
+**State at 13:55 UTC on 2026-12-22** (14:55 his time, CET). Every commit is pushed. **Run 4 runs, and two workers run beside it.** **He compacts now**, by his word of about 13:3x UTC ("then I'll compact you"). A compaction leaves the run and the workers alive. Run 4 lands in this session, and his `/clear` comes after it, before the next batch is planned: rewrite this note again before that clear.
 
-**Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool; take every step of "The boot", and load `references/batch.md`, since a batch runs. His sign for it is "🥾🆙". Register: plain short sentences, no coined labels; read the clock before writing a time. In the calibration check, name the weightiest open question and what its default would settle, never only that a run does not need his answer.
+**Boot:** load `fortress-repo`, then `coordinator`, with the Skill tool; take every step of "The boot", and load `references/batch.md`, since a batch runs. His sign for it is "🥾🆙". Register: plain short sentences, no coined labels; read the clock before writing a time. In the calibration check, name the weightiest open question and what its default would settle.
 
 ## The copy: work by it from the first turn
 
-He named the fault four times on 12-22. The rule, in his words: "This is a free operation. KV cache is hot for an hour. You run basically what you ran and get back just the answer. And we conserve the context window of the coordinator session only for the high level decisions" (10:45 on 12-19), and "all those tool calls, all those rereading of stuff to answer that simple question is sitting in the coordinator's context and wastes valuable space. Working yourself, doing the work and getting you back the answer, just this sedimentation pattern is the benefit, and you need to learn to use it" (11:3x on 12-22).
+His words: "This is a free operation. KV cache is hot for an hour. You run basically what you ran and get back just the answer. And we conserve the context window of the coordinator session only for the high level decisions" (10:45 on 12-19), and "just this sedimentation pattern is the benefit, and you need to learn to use it" (11:3x on 12-22). The rule is in `SKILL.md`, "The standing goal".
 
-- Send the copy (the Agent tool, `subagent_type: "fork"`, `run_in_background: false` when his answer waits on it) **before the first search**, for whatever you would do yourself because you know the conversation best: a lookup, a check of a claim, hard thinking about a reply, this note. One quick look stays yours.
-- The measure is the size of the answer against the size of the work. Never count the record read at the boot as waste: knowing it is the coordinator's job.
-- Work that stands on its own goes to a fresh worker, and a loop of several steps (writer, cold read, fixes, page) goes to one worker whole.
+- Send the copy (`subagent_type: "fork"`, `run_in_background: false` when his answer waits on it) **before the first search**. One quick look stays yours.
+- Never count the record read at the boot as waste: knowing it is the coordinator's job.
 
 ## Quota, model, machine
 
 - He applied the weekly reset at about 11:02 UTC on 12-22 (0 % used then). The normal reset is Friday 12-25, 10:00 UTC (11:00 his time). Usage counts half until 00:00 UTC on 2027-01-04. He wants the quota used well until Friday. Keep the separate Fable reset (until 9 March). If the quota ran out, only a message of his wakes the session.
 - Model Opus 5.6 (`claude-opus-5-6`). The VM started at 10:35:46 UTC on 12-22, so the next process stop comes about 23:35 UTC (00:35 his time).
-- Disk: 8.6 GB free at 12:18 UTC, from 11 GB at the resume; run 3 used about 6 GB from its first skeptic to its gate. Watch it at each check-in. He was promised that nothing more is deleted while run 4 is unfinished without asking him.
+- Disk: 8.1 GB free at 13:55 UTC; run 3 used about 6 GB from its first skeptic to its gate. Watch it at each check-in. He was promised that nothing more is deleted while run 4 is unfinished without asking him.
 
 ## In flight
 
-- **Run 4 of climb batch 42 (climb batch 42d), the Workflow run `wf_89ba8236-a2d`, task `wnwumzxki`:** resumed at 11:03 UTC after his "Reset done", without `holdSkeptics`; the replay hit, no rung worker ran again. At 12:18 the first four of eleven skeptics were at work (I2, D4, W4, C6), and no gather had started. Left after them: the gather, the gate beside the review, the commit. The coordinator's estimate from the resume: 5M to 8M tokens, 6 to 10 hours.
+- **Run 4 of climb batch 42 (climb batch 42d), the Workflow run `wf_89ba8236-a2d`, task `wnwumzxki`:** resumed at 11:03 UTC without `holdSkeptics`; no rung worker ran again. At 13:55 I2's skeptic and its judge had ended, D4, W4, C6 and Z4 worked, V, N, K3, G3, A3 and J had not started, and no gather had started. Left after them: the gather, the gate beside the review, the commit. **Estimate, corrected and told to him: the skeptics end about 17:30 UTC, the landing 21:00 to 22:30 UTC**, before the process stop.
+  - **What it cost, and what was corrected.** The first five skeptics wrote 14M tokens, about 12.5M of it cold rewrites of their context, since they put two or three 4-minute waits into one message; the 248 before them lost 0.5M. Corrected in `fortress-repo` at 13:46 UTC (`e126371c8c`): one wait, alone in its message. They also ran whole suites, four at once on four cores. His rule, and the first script's of 19 September, is that the suites run once, in the gate: "we work in parallel and then amortize the cost of the whole should run only at the end". The coordinator's side loosened it on 30 September and 8 October. The worker below restores it.
+  - **At each check-in,** look at every skeptic started after both corrections (D4, W4, C6 and Z4 have the old text): does it run a whole suite, or put two waits into one message? If so, tell him.
   - Its folder: `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/subagents/workflows/wf_89ba8236-a2d/`. The check-in file, with the check-ins' IDs: `/tmp/claude-0/s/942566632896/scratchpad/batch42d/checkins.txt`. Check-ins are armed every 45 minutes until 18:34 UTC; the last arms the next, one at a time.
   - If it stopped: read first that no agent file there changed for some minutes, then `Workflow({scriptPath: "explorations/coordinator/climb-batch-workflow.js", resumeFromRunId: "wf_89ba8236-a2d", args: {"base": "e95e207f4ea1e6923dbc7c0d65a7affca9d1c1dd", "baseBuild": "/home/user/fortress-base42d"}})`. The script stays byte for byte as it is until the landing. The new `started` lines must be `skeptic:` or later stages; a `rung:` label means that the replay missed: stop it and tell him.
   - From the gather's start until the push, change nothing in the main tree. The test for it: `grep -c '"label":"gather' <the run's journal.jsonl>` prints 0 before.
-- **One worker**, Agent-tool, reports by message; a follow-up goes by SendMessage to its ID. The coordinator first softened both analyses, by a misreading of his caution, and took that back at 12:24 UTC.
-  - `a74be2e53a9fdb528`, **the numerals beside typed values**: `reviews/numerals-beside-typed-values-2026-12-22.md`, probes in `perf-probes/numeral-pairs/`. His ask: "I need a full history and where we went wrong." His position is in `HELD.md`, the line of 11:5x on 12-22. When it lands: give him the history and the recommended way, which touches P-46 and perhaps P-173; POSITIONS changes only at his word.
-  - The other has finished: **the special cases for library types**, `reviews/library-special-cases-2026-12-22.md`, whose two questions are review-queue items 710 and 711. P-208's text, drawn from his words by a copy, was shown to him in chat at 12:24 UTC, and he has not confirmed it.
+- **Two workers**, Agent-tool, each reports by message; a follow-up goes by SendMessage to its ID.
+  - `a74be2e53a9fdb528`, **the numerals beside typed values**: its report is in, `reviews/numerals-beside-typed-values-2026-12-22.md` (`7d770c1743`), and its message was due at this note. His ask: "I need a full history and where we went wrong." His position: `HELD.md`, the line of 11:5x on 12-22. Give him the history and the recommended way, which touches P-46 and perhaps P-173; POSITIONS changes only at his word.
+  - `a3fbaa020eab40ad1`, launched at 13:54: **his rule on whole suites restored** in `fortress-repo`, `references/tests-running.md`, "When to run a whole suite": in a batch, rung workers and skeptics run no whole suite, the gate does. Check that it landed, tell him, and note the time: it must come before the next skeptic starts.
 
 ## Waiting on him
 
-- **Question 1, review-queue item 675, when he says "next":** what a read of a never-written array element gives. A copy reads and drafts the ask; the coordinator reads the passages that it rests on: `review-queue.md:276-284`, `representation-design/00-rungs.md`, "A1's default". New evidence: every fixed-size type has an ordinary zero, and the default as worded raises for `ZZ` and `QQ` only because they are boxed, which P-193 rules out.
-- **The ranked seven** (a copy's weighing of the whole queue, told to him at 11:15): 1, item 675, ready; 2, what the next batch is for, needs run 4's landing and one merged list; 3, whether an array's run-time length is part of its class (P-85, item 30), needs a probe; 4, `narrow` and `widen` at every width or none (item 677), waits for batch 42 by his word; 5, what "fast" means (items 524 and 676), belongs to the benchmark design; 6, C4's one parameter vector or nine matrices (item 626), needs its review updated; 7, whether `Ring` and `Field` are designed now (item 690), ready.
+- **P-208's text**, the small core open to a program's own types: "Is the new text what you meant?", asked at 12:24 UTC, unanswered.
+- **Review-queue items 710 and 711**, from `reviews/library-special-cases-2026-12-22.md`; neither lands before his yes. 710: `AnyIntegral` opens to a program's own integers, which changes P-44. 711: a computed constant is a numeral at every type, which changes P-174; needed before rung C1.
+- **Three small changes of words in the coordinator skill,** not yet put to him: `SKILL.md:125` and `:134`, "is consequential" becomes "is the curator's to decide"; `references/batch.md` gains "Each run of a batch goes through these stages and its own landing."; "Put first the question" becomes "Put to the curator first the question". Drafts 201 and 202 have landed with his exact words (`62489b0792`).
+- **Question 1, review-queue item 675, when he says "next":** what a read of a never-written array element gives. A copy drafts the ask; the coordinator reads the item's own text and `representation-design/00-rungs.md`, "A1's default". New: every fixed-size type has an ordinary zero, and the default raises for `ZZ` and `QQ` only because they are boxed, which P-193 rules out.
+- **The ranked seven** (told to him at 11:15): 1, item 675, ready; 2, what the next batch is for, after run 4; 3, whether an array's run-time length is part of its class (P-85, item 30), needs a probe; 4, `narrow` and `widen` (item 677), after batch 42 by his word; 5, what "fast" means (524, 676), with the benchmark design; 6, C4's one vector or nine matrices (626), needs its review updated; 7, `Ring` and `Field` designed now (690), ready.
 - Not in the queue, a ready item: racing writes, A4 of the representation documents (`/tmp/claude-0/s/942566632896/scratchpad/repr-types/A4-item-draft.md`).
 - Whether to build the script that counts the coordinator's own reading: his "LGTM" was to the rule only. Held until his reading back ends: 702 to 705. The boot's size is his to change (00:56 on 12-18).
 
@@ -46,18 +50,17 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
 
 ## Found on 12-22 for the next planning
 
-- **The checker repeats its comparisons.** Page "What the checker does", https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm; `reviews/checker-explained-2026-12-22.md`. The fix is probed, 603M to 130M steps, same results (`perf-probes/checker-library-growth/`). The coordinator proposed it as the first rung; he agrees that work here pays off, and has not placed it.
-- **`n = 7` picks the mixed `=`.** The code reads a numeral at its default first, so there is no tie. The revival wrote 74 of the 107 declarations of `=` as mixed pairs, to get in front of the catch-all `=(Any, Any)`; without them both the numeral and most of the checker's comparisons would be repaired (the coordinator's reading; the worker tests it).
+- **The checker repeats its comparisons.** Page "What the checker does", https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm; `reviews/checker-explained-2026-12-22.md`. The fix is probed, 603M to 130M steps, same results (`perf-probes/checker-library-growth/`). The coordinator proposed it as the first rung; he has not placed it.
+- **`n = 7` picks the mixed `=`.** The code reads a numeral at its default first. The revival wrote 74 of the 107 declarations of `=` as mixed pairs, to get in front of the catch-all `=(Any, Any)`. The ways to repair it: the numerals report.
 - **The disk caches** hand back old results in silence: S1, then S2 (`reviews/disk-caches-2026-12-22/REPORT.md`); he has not answered.
 - **The compiled path's technical debt:** `reviews/architecture-debt-2026-12-22/RANKED.md`, 18 rungs or a core of 13.
-- **The representation design** holds for every specified type; nine faults corrected; S1 now comes after C1 (`reviews/representation-design-types-2026-12-22.md`).
+- **The representation design** holds for every specified type; S1 now comes after C1 (`reviews/representation-design-types-2026-12-22.md`).
 - **`covariant`:** the design holds; what C1, C3, L2a and L3a must do is in `representation-design/05-variance.md`; R-1620 is repaired before C2a.
 - **Item 709 is answered** from his words: two of the four tests stay, one loses three checks, one goes; the two edits are in PLAN's list.
 
 ## His rules, binding now
 
-- A default does not excuse the coordinator from bringing him a consequential fork; it presses for his attention and does not block the work (`coordinator` `SKILL.md`, "The curator's role and decisions"). A question that research can settle is not put to him.
-- **His caution, "You start to sound dogmatic where I meant to be pragmatic", is about how the coordinator speaks and argues, by a copy's reading of his messages; he did not say what it was aimed at.** It softens none of his rules: his line on library types is what the JVM needs against the flexible core, and "we should not be including special cases and hacks for these kind of things".
+- **His caution, "You start to sound dogmatic where I meant to be pragmatic",** is by a copy's reading about how the coordinator speaks and argues; he did not say. It softens none of his rules.
 - A launch go covers the whole batch; a run stops only for a serious issue. A batch's rungs are fixed when it is planned (P-207). Code quality is reviewed before a batch. A conditional word of his on a running batch is put back to him as an ask.
 - What he says on a voice call reaches the session as unconfirmed background, not as an order or a yes.
 
@@ -68,13 +71,13 @@ He named the fault four times on 12-22. The rule, in his words: "This is a free 
 
 ## Other open work
 
-- After run 4 lands, not before: the brief line "two agents running at a time" in the script (about line 1134), and the lines that call F-570 "the oracle's rule of work" (`CLIMB-BATCH-42.md:2449`, `:2479`, `:2861`; the script's `:239`, `:269`).
+- After run 4 lands, not before: the script's own lines on whole suites (steps 6 and 9, the skeptic's fix and trim steps, its `suiteRun` field) and the manual's matching lines; the brief line "two agents running at a time" (about line 1134); the lines that call F-570 "the oracle's rule of work" (`CLIMB-BATCH-42.md:2449`, `:2479`, `:2861`; the script's `:239`, `:269`).
 - To remove, only with his word while run 4 is unfinished: `/home/user/fortress-cacheprobe` and `/home/user/fortress-checkerprobe`, whose work is whole on `main`; and, after a check, `/home/user/fortress-sizeprobe` and `/home/user/fortress-wordprobe`, which hold uncommitted files.
 - The coordinator's transcript of 2026-11-07 to 2026-12-06 is in the backup's git history only: commit `077ca259a5` of `transcripts-blinded`.
 
 ## The record, the machine, the pages
 
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 77); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 41); the checker page above, which the session cannot watch (ten watches at most); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q.
+- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 77, no draft waits); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 41, rising with the suites' rule); the checker page above, which the session cannot watch (ten watches at most); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q.
 - Worktrees that stay: `fortress-transcripts-blinded` (backup, never remove), `fortress-base42d` (never written into), run 4's eleven rung worktrees.
 - After any stop: the backup's last line, `git status`, `git log origin/main..main`, then resume what stopped.
 - Push every commit with `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, its own Bash call; commit by named paths; the footer `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
