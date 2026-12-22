@@ -977,7 +977,8 @@ trait Functionals { self: STypeChecker with Common =>
    * subtype of the arrow type. None where the reference writes its static
    * arguments, has several declarations or one without static parameters,
    * where the expected type is no arrow type, and where no instance is a
-   * subtype of it. A static parameter that the arrow type does not fix is an
+   * subtype of it. A static parameter that the arrow type does not fix, or a
+   * size condition not met at the static arguments (unmetAtReference), is an
    * error, signalled on the reference as instantiated.
    */
   private def instantiatedReference(fn: FunctionalRef,
@@ -985,7 +986,7 @@ trait Functionals { self: STypeChecker with Common =>
                                     expected: Option[Type]): Option[Expr] = {
     if (!fn.getStaticArgs.isEmpty) return None
     overloadings match {
-      case List(SOverloading(info, name, origName, Some(ty: ArrowType), schema))
+      case List(o@SOverloading(info, name, origName, Some(ty: ArrowType), schema))
            if getStaticParams(ty).nonEmpty && getStaticParams(ty).forall(!_.isLifted) =>
         val arrow = expected.map(normalize) match {
           case Some(a: ArrowType) if !hasStaticParams(a) && !hasInferenceVars(a) => a
@@ -1001,6 +1002,7 @@ trait Functionals { self: STypeChecker with Common =>
           signal(fn, ("A reference to the generic function %s takes its static arguments from the arrow type " +
                       "that receives it, and %s does not fix %s.").format(fn.getOriginalName, normalize(arrow),
                                                                          open.mkString(", ")))
+        else unmetAtReference(o, sargs).foreach(signalUnmetReference(fn, _))
         Some(addType(addStaticArgs(addOverloadings(fn, List(SOverloading(info, name, origName, Some(inst), schema)), false),
                                    sargs),
                      inst))
