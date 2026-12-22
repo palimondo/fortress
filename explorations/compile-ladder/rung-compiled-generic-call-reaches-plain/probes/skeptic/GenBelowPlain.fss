@@ -1,0 +1,11 @@
+(* The caller's own plain gb at Any above GenBelowA's generic gb below Object, called at Any. *)
+component GenBelowPlain
+import GenBelowA.{ gb }
+export Executable
+gb(x: Any): String = "plain"
+run(): () = do
+  s: Any = "s"
+  t: Any = (1, 2)
+  println(gb(s) " " gb(t))
+end
+end

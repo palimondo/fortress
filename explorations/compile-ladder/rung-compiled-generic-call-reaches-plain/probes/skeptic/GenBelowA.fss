@@ -1,0 +1,4 @@
+component GenBelowA
+export GenBelowA
+gb[\X extends Object\](x: X): String = "generic"
+end
