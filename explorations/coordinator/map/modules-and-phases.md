@@ -410,7 +410,7 @@ The default library is seeded as graph roots from `WellKnownNames.defaultLibrary
 
 Analysis results are serialized as text: `ASTIO.writeJavaAst` writes a parenthesized dump of the node tree (`nodes_util/ASTIO.java:92-120`) and `FortressNodeReader`/`Unprinter`/`interpreter/reader/Lex` read it back (`ASTIO.java:142-160`).
 
-The file name is the api name plus a hex hash — and the hash is of the **source directory path**, not of the content (`compiler/NamingCzar.java:244-254`): `AnyType-6d4f5273.tfi`. Two files of the same api name on different path entries therefore get different cache files, and moving the tree invalidates everything.
+The file name is the api name plus a hex hash — and the hash is of the **source file's own absolute path**, not of the content: `AnyType-6d4f5273.tfi`; a jar's name holds no hash (`reviews/disk-caches-2026-12-22/REPORT.md`, section 2.2). Two files of the same api name on different path entries therefore get different cache files, and moving the tree invalidates everything.
 
 `.tfi` is an api tree, `.tfs` a component tree (`repository/ProjectProperties.java:319,323`).
 
