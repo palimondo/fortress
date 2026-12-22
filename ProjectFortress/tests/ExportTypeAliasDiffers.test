@@ -1,3 +1,2 @@
 load_exception_WIcontains=The following declarations in API ExportTypeAliasDiffers are not matched by the declarations in component ExportTypeAliasDiffers.
-load_exception_matches=(?s).*type Idx = ZZ32.*type Holder.*type Spelled = ZZ32.*
-load_exception_does_not_contain=type Same
+load_exception_matches=(?s)(?=.*type Idx = ZZ32)(?=.*type Holder)(?=.*type Spelled = ZZ32)(?=.*type Paren = ZZ32)(?=.*type NextLineDiffers = )(?=.*type ArgumentsNextLine = )(?=.*type AfterComment = )(?!.*type (Same|Vec3|Mat23|OneText|Arrow|Spaced|Bracketed|NextLine|BeforeSemicolon|AfterSemicolon|AfterTab|Grouped|BeforeEnd)\\b).*

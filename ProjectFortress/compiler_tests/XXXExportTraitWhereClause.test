@@ -1,0 +1,3 @@
+tests=ExportTraitWhereClause
+compile
+compile_err_matches=(?s)(?=.*TraitDecl Lab at [^,]*,\\s+due to different where clauses)(?=.*ObjectDecl Tag at [^,]*,\\s+due to different where clauses)(?!.*TraitDecl Keyed).*

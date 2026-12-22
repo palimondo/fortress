@@ -75,7 +75,10 @@ import com.sun.fortress.useful.HasAt
  *     DimArg
  *     UnitArg
  *
- * Where clauses, contracts, and default expressions are ignored for now.
+ * A trait's or object's own where clause is compared, its type aliases by
+ * their text as every alias is; the where clauses of a function's or a
+ * method's header and of an extends clause's entry, contracts, and default
+ * expressions are ignored for now.
  */
 
 /* From the spec:
@@ -438,8 +441,9 @@ object ExportChecker {
    * "Type aliases and dimension, unit, test and property declarations
    *  are satisfied only by declarations that are the same."
    * Its footnote compares them "after ASCII conversion and scanning", so each
-   * declaration is compared as written, by its text: an alias that it names is
-   * not replaced by the type that the alias stands for.
+   * declaration is compared by its scanned text (ScannedText): an alias that it
+   * names is not replaced by the type that the alias stands for, a parenthesis
+   * counts, and a name counts as written, whatever type it denotes.
    */
   def checkTypeAliases(componentName: APIName,
                        inComp: JavaList[TypeAlias],
@@ -506,14 +510,147 @@ object ExportChecker {
     " = " + a.getTypeDef + " at " + NodeUtil.getSpan(a)
   }
 
-  /* Returns true if two type aliases are the same: the same name, the same
-   * static parameters and the same type, each as written.
+  /* Returns true if two type aliases are the same: the same scanned text, so
+   * the same name, static parameters and type as written, whatever types the
+   * names denote where each is declared.
    */
   private def equalTypeAliases(inAPI: TypeAlias, inComp: TypeAlias): Boolean =
-    inAPI.getName.getText == inComp.getName.getText &&
-    equalListStaticParams(toListFromImmutable(inAPI.getStaticParams),
-                          toListFromImmutable(inComp.getStaticParams)) &&
-    equalTypes(inAPI.getTypeDef, inComp.getTypeDef)
+    ScannedText.of(inAPI) == ScannedText.of(inComp)
+
+  /* A declaration as the export rule compares it: its source text, read by its
+   * span, scanned into input elements after ASCII conversion (lexical-structure.tex,
+   * "ASCII Conversion", "Input Elements and Scanning", "Comments" and "Whitespace
+   * Elements"; ascii-to-unicode.tex).  Each token is converted as the parser reads
+   * it: an operator, -> among them, to PrecedenceMap's one spelling of it, and [\
+   * and \] to their characters, as the parser takes either.  An identifier stays as
+   * written: the parser converts no restricted word that names a character.  Each
+   * whitespace element, comments included, is one element that keeps only whether it
+   * breaks the line, so that the characters within it may differ.  Whitespace being
+   * an element, where a token that no operator's name joins is cut changes no answer.
+   */
+  private object ScannedText {
+    private val BREAKING = "\u0000whitespace, line-breaking"
+    private val SPACING = "\u0000whitespace"
+
+    private val ops = com.sun.fortress.parser_util.precedence_resolver.PrecedenceMap.ONLY
+
+    /* An operator's one spelling, as the parser takes it, and a static bracket's; any
+     * other token as it is.
+     */
+    private def canonical(t: String) = t match {
+      case "[\\" => "\u27e6"
+      case "\\]" => "\u27e7"
+      case _ => if (ops.isOperator(t)) ops.canon(t) else t
+    }
+
+    def of(d: TypeAlias): List[String] = {
+      val span = NodeUtil.getSpan(d)
+      source(span) match {
+        case Some(text) => declaration(text)
+        case None => throw StaticError.make("The text of the type alias " + d.getName.getText +
+                                            " cannot be read for the export check.", d)
+      }
+    }
+
+    /* The text from the span's first character to the end of its file, its line
+     * terminators each one line feed; none where the file cannot be read.  The
+     * parser counts a tab, which only a comment may hold, on to the next multiple of
+     * eight (xtc's ParserBase, column).  The span's last column is not exact
+     * (Fortress.rats, createSpan), so the scan finds where the declaration ends
+     * (declaration).
+     */
+    private def source(span: Span): Option[String] = {
+      Some(new _root_.java.io.File(span.getFileName)).filter(_.isFile).flatMap(f => {
+        val lines = new String(_root_.java.nio.file.Files.readAllBytes(f.toPath), "UTF-8").split("\r\n|\r|\n", -1)
+        val line = span.getBegin.getLine
+        lines.lift(line - 1).map(first => {
+          var (i, column) = (0, 1)
+          while (column < span.getBegin.column && i < first.length) {
+            column = if (first.charAt(i) == '\t') (column / 8 + 1) * 8 else column + 1
+            i += 1
+          }
+          (first.substring(i) :: lines.drop(line).toList).mkString("\n")
+        })
+      })
+    }
+
+    private def isWordChar(c: Char) =
+      Character.isLetterOrDigit(c) || c == '_' || c == '\'' || c == '\u202f'
+    private def isLineTerminator(c: Char) =
+      c == '\n' || c == '\u2028' || c == '\u2029'
+
+    private val openers = Set("(", "[", "{", "\u27e6")
+    private val closers = Set(")", "]", "}", "\u27e7")
+    private val enders = closers ++ Set(",", ";", "end")
+    private def goesOnAfter(t: String) = ops.isOperator(t) || Set("type", "io", "throws", "in")(t)
+    private def goesOnBefore(t: String) = ops.isOperator(t) || t == "\u27e6" || t == "in"
+
+    /* The input elements of a type alias's declaration, from the start of the text:
+     * outside the brackets that it opens, a type alias ends before a semicolon, the
+     * `end` of its unit, the comma or brace that follows it in a where clause, or a
+     * line break, but for a line break that stands beside a token over which the
+     * declaration goes on (OtherDecl.rats, TypeAlias; Type.rats; NoNewlineType.rats).
+     */
+    private def declaration(text: String): List[String] = {
+      val out = new scala.collection.mutable.ListBuffer[String]()
+      val n = text.length
+      var i = 0
+      var inSpace = false
+      var breaking = false
+      var ampersand = false
+      var depth = 0
+      var done = false
+      def space(lineEnds: Boolean) = {
+        inSpace = true
+        if (lineEnds) { if (!ampersand) breaking = true; ampersand = false }
+      }
+      def token(t: String) = {
+        if (depth == 0 && (enders(t) || breaking && !goesOnAfter(out.last) && !goesOnBefore(t))) done = true
+        else {
+          if (inSpace) out += (if (breaking) BREAKING else SPACING)
+          inSpace = false; breaking = false; ampersand = false
+          if (openers(t)) depth += 1 else if (closers(t)) depth -= 1
+          out += t
+        }
+      }
+      while (i < n && !done) {
+        val c = text.charAt(i)
+        if (text.startsWith("(*)", i)) {
+          var j = i + 3
+          while (j < n && !isLineTerminator(text.charAt(j))) j += 1
+          space(false); i = j
+        } else if (text.startsWith("(*", i)) {
+          var depth = 0
+          var j = i
+          var ends = false
+          do {
+            if (text.startsWith("(*)", j)) j += 3    // within another comment, no comment of its own
+            else if (text.startsWith("(*", j)) { depth += 1; j += 2 }
+            else if (text.startsWith("*)", j)) { depth -= 1; j += 2 }
+            else { if (isLineTerminator(text.charAt(j))) ends = true; j += 1 }
+          } while (depth > 0 && j < n)
+          space(ends); i = j
+        } else if (c == '&') {
+          inSpace = true; ampersand = true; i += 1
+        } else if (isLineTerminator(c)) {
+          space(true); i += 1
+        } else if (Character.isWhitespace(c) || Character.isSpaceChar(c)) {
+          space(false); i += 1
+        } else if (isWordChar(c)) {
+          var j = i
+          while (j < n && isWordChar(text.charAt(j))) j += 1
+          token(canonical(text.substring(i, j).replace('\u202f', '\'')))    // a numeral's digit-group separator
+          i = j
+        } else {
+          // The longest operator or static bracket that the parser knows, else one character.
+          val t = (4 to 2 by -1).map(k => text.substring(i, math.min(i + k, n))).find(p =>
+            p.length > 1 && (canonical(p) != p || ops.isOperator(p))).getOrElse(text.substring(i, i + 1))
+          token(canonical(t)); i += t.length
+        }
+      }
+      out.toList
+    }
+  }
 
   private def addMessage(original: String, added: String) =
     if ( added.equals("") ) original
@@ -527,10 +664,10 @@ object ExportChecker {
     errors.add(TypeError.make(msg, loc))
 
   /* Returns true if two types are same.
+   * An array type and a matrix type, which an api and its component can each
+   * write, are the same where their element types and their extents are.
    * If any of the following types are compared, returns false:
    *
-   *     ArrayType        : removed after type checking
-   *     MatrixType       : removed after type checking
    *     _InferenceVarType: removed after type checking
    *     TaggedDimType    : not supported yet
    *     TaggedUnitType   : not supported yet
@@ -574,8 +711,41 @@ object ExportChecker {
         equalEffects(effL, effR) &&
         ioL == ioR &&
         equalOptMethodInfos(miL, miR)
+      case (SArrayType(_, elemL, SIndices(_, extentsL)),
+            SArrayType(_, elemR, SIndices(_, extentsR))) =>
+        equalTypes(elemL, elemR) && equalListExtentRanges(extentsL, extentsR)
+      case (SMatrixType(_, elemL, dimsL), SMatrixType(_, elemR, dimsR)) =>
+        equalTypes(elemL, elemR) && equalListExtentRanges(dimsL, dimsR)
       case _ => false
   }
+
+  /* Returns true if two lists of an array's or a matrix's extents are same. */
+  private def equalListExtentRanges(left: List[ExtentRange],
+                                    right: List[ExtentRange]): Boolean =
+    left.length == right.length &&
+    (left, right).zipped.forall((l, r) => equalExtentRanges(l, r))
+
+  /* Returns true if two extents are same: their bases, their sizes and their
+   * operators, as in 2#3 or 3:5.
+   */
+  private def equalExtentRanges(left: ExtentRange, right: ExtentRange): Boolean =
+    (left, right) match {
+      case (SExtentRange(_, baseL, sizeL, opL), SExtentRange(_, baseR, sizeR, opR)) =>
+        equalOptStaticArgs(baseL, baseR) && equalOptStaticArgs(sizeL, sizeR) &&
+        ((opL, opR) match {
+           case (None, None) => true
+           case (Some(l), Some(r)) => equalIdOrOps(l, r)
+           case _ => false
+         })
+    }
+
+  /* Returns true if two optional static arguments are same. */
+  private def equalOptStaticArgs(left: Option[StaticArg], right: Option[StaticArg]): Boolean =
+    (left, right) match {
+      case (None, None) => true
+      case (Some(l), Some(r)) => equalStaticArgs(l, r)
+      case _ => false
+    }
 
   /* Returns true if two optional types are same. */
   private def equalOptTypes(left: Option[Type], right: Option[Type]): Boolean =
@@ -819,11 +989,17 @@ object ExportChecker {
       case _ => false
     }
 
-  /* Returns true if two BoolExprs are same: two values, or two names. */
+  /* Returns true if two BoolExprs are same: two values, two names, or two
+   * operations on the same.
+   */
   private def equalBoolExprs(left: BoolExpr, right: BoolExpr): Boolean =
     (left, right) match {
       case (SBoolBase(_, _, valL), SBoolBase(_, _, valR)) => valL == valR
       case (SBoolRef(_, _, nameL, _), SBoolRef(_, _, nameR, _)) => equalIds(nameL, nameR)
+      case (SBoolUnaryOp(_, _, valL, opL), SBoolUnaryOp(_, _, valR, opR)) =>
+        equalBoolExprs(valL, valR) && equalIdOrOps(opL, opR)
+      case (SBoolBinaryOp(_, _, leftL, rightL, opL), SBoolBinaryOp(_, _, leftR, rightR, opR)) =>
+        equalBoolExprs(leftL, leftR) && equalBoolExprs(rightL, rightR) && equalIdOrOps(opL, opR)
       case _ => false
     }
 
@@ -885,6 +1061,8 @@ object ExportChecker {
           cause = addMessage(cause, "different modifiers")
         if ( ! equalOptListTypes(throwsL, throwsR) )
           cause = addMessage(cause, "different throws clauses")
+        if ( ! equalOptWhereClauses(whereL, whereR) )
+          cause = addMessage(cause, "different where clauses")
         if ( ! equalListTraitTypeWheres(extendsL, extendsR) )
           cause = addMessage(cause, "different extends clauses")
         if ( ! equalOptListParams(paramsL, paramsR) )
@@ -896,6 +1074,53 @@ object ExportChecker {
         if ( ! abstractOK._1 )
           cause = addMessage(cause, abstractOK._2)  
         (cause.equals(""), cause)
+    }
+
+  /* Returns true if two optional where clauses are same: their bindings and their
+   * constraints, in order, each compared as the rest of a header is, and a type
+   * alias of the clause as every type alias is, by its scanned text.
+   */
+  private def equalOptWhereClauses(left: Option[WhereClause],
+                                   right: Option[WhereClause]): Boolean =
+    (left, right) match {
+      case (None, None) => true
+      case (Some(SWhereClause(_, bindingsL, constraintsL)),
+            Some(SWhereClause(_, bindingsR, constraintsR))) =>
+        bindingsL.length == bindingsR.length &&
+        (bindingsL, bindingsR).zipped.forall((l, r) => equalWhereBindings(l, r)) &&
+        constraintsL.length == constraintsR.length &&
+        (constraintsL, constraintsR).zipped.forall((l, r) => equalWhereConstraints(l, r))
+      case _ => false
+    }
+
+  /* Returns true if two where-clause variables are same: their names, their
+   * bounds and their kinds.
+   */
+  private def equalWhereBindings(left: WhereBinding, right: WhereBinding): Boolean =
+    (left, right) match {
+      case (SWhereBinding(_, nameL, supersL, kindL), SWhereBinding(_, nameR, supersR, kindR)) =>
+        equalIds(nameL, nameR) && equalListTypes(supersL, supersR) &&
+        kindL.getClass == kindR.getClass
+    }
+
+  /* Returns true if two constraints of a where clause are same. */
+  private def equalWhereConstraints(left: WhereConstraint, right: WhereConstraint): Boolean =
+    (left, right) match {
+      case (SWhereExtends(_, nameL, supersL), SWhereExtends(_, nameR, supersR)) =>
+        equalIds(nameL, nameR) && equalListTypes(supersL, supersR)
+      case (SWhereTypeAlias(_, aliasL), SWhereTypeAlias(_, aliasR)) =>
+        equalTypeAliases(aliasL, aliasR)
+      case (SWhereCoerces(_, fromL, toL, coercesL, widensL), SWhereCoerces(_, fromR, toR, coercesR, widensR)) =>
+        equalTypes(fromL, fromR) && equalTypes(toL, toR) && coercesL == coercesR && widensL == widensR
+      case (SWhereEquals(_, leftL, rightL), SWhereEquals(_, leftR, rightR)) =>
+        equalIds(leftL, leftR) && equalIds(rightL, rightR)
+      case (SUnitConstraint(_, nameL), SUnitConstraint(_, nameR)) =>
+        equalIds(nameL, nameR)
+      case (SIntConstraint(_, leftL, rightL, opL), SIntConstraint(_, leftR, rightR, opR)) =>
+        equalIntExprs(leftL, leftR) && equalIntExprs(rightL, rightR) && equalIdOrOps(opL, opR)
+      case (SBoolConstraintExpr(_, boolL), SBoolConstraintExpr(_, boolR)) =>
+        equalBoolExprs(boolL, boolR)
+      case _ => false
     }
 
    /* Returns true if two lists of TraitTypeWheres are same. */
