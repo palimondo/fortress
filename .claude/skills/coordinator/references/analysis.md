@@ -5,7 +5,6 @@ Process engineering measures what the work costs and how long it takes, and test
 ## Measuring
 
 - Each batch's spend by stage is in `explorations/coordinator/postmortem-2026-09-29/characterization.md`, and by role in `process-engineering/README.md` beside it. Each batch record holds its own.
-- Read a run's spend with `spend.py` (the core, "tokens written").
 - Estimate a boot from the files' sizes: a read costs one token per 2.5 to 3 bytes. `/context` shows what the last call held.
 - To compare a Fable token's share of the session limit with an Opus token's, ask the curator to read the usage panel over a window with Fable workers and over one with Opus alone.
 - If an iteration of the work waits long on something, find the cause and fix it.

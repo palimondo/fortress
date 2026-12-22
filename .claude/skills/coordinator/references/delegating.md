@@ -25,7 +25,7 @@
   - Sonnet: make a small judgement on a small context, such as whether one hunk of a diff is right, or what one reference or one ledger row means; do archaeology; fetch exact words.
   - Opus: turn evidence into a report; condense a long report into a summary, or into the exact quotes that you need.
 - To recheck a point at its source, have a fresh Sonnet scout fetch the exact words from the transcript or the commits. Have an Opus worker set those words against the curator's memory and against the report, entry or summary that it differs from. Leave that report, entry or summary out of the scout's brief. Until the recheck ends, state neither side as right, and take no step that rests on the point.
-- Whenever a scout fetches the curator's words, have it take them from the transcripts only, also where the record quotes them. Name in the brief the record's reports on those words, found with `facts-extract.sh 'index:WORDS'`, so that the scout finds the messages that they cite. Have it take from the commits only what a commit changed. The backup holds the transcripts on two branches: `transcripts-blinded`, from 2026-09-08, and `transcripts`, before that (`cloud-container`, its loss part). Name in the brief both places: the backup's folders `*.jsonl.parts/`, which hold transcripts split into parts, and the live transcript, `~/.claude/projects/-home-user-fortress/<session>.jsonl`.
+- Whenever a scout fetches the curator's words, have it take them from the transcripts only, also where the record quotes them. Name in the brief the record's reports on those words, so that the scout finds the messages that they cite. Have it take from the commits only what a commit changed. The backup holds the transcripts on two branches: `transcripts-blinded`, from 2026-09-08, and `transcripts`, before that (`cloud-container`, its loss part). Name in the brief both places: the backup's folders `*.jsonl.parts/`, which hold transcripts split into parts, and the live transcript, `~/.claude/projects/-home-user-fortress/<session>.jsonl`.
 - Run every Opus worker at `xhigh` effort. The curator sets this session's effort, and keeps it at `xhigh`. A worker that sets no effort inherits this session's. The batch, landing and orientation scripts set none for their Opus agents, except the batch script's disk check, at `low`. Set a worker's effort with the Agent tool's `effort` option, `agent()`'s `opts.effort`, or `--effort xhigh` for a headless session.
 - Before a batch's launch, check this session's effort in the batch record's step "The agents' effort". Check it again when this session's model changes. If it reads lower than `xhigh`, tell the curator.
 - Run every writer on Opus: of skill text, of record entries, and of each longer report or page for the curator, also when this session runs on Fable. Fable writes no text that goes as written into the record, since its compressed register degrades the reasoning. A Fable worker may give corrections to a text that Opus writes, and Opus words them into the text. A Fable review may edit a batch record in place.
@@ -38,7 +38,7 @@
 
 ## What a brief holds
 
-A brief holds what only you know: the problem, the question, what the answer is for, and where the sources are. Give the readings that the task needs and no more, and an order or steps only where they matter. A worker on the repository has `fortress-repo` loaded, and that skill loads the parts that the work needs. So leave the choice of those parts to the worker. Each extra reading costs your context, and the worker chooses well without it.
+A brief holds what only you know: the problem, the question, what the answer is for, and where the sources are. Give the readings that the task needs and no more, and an order or steps only where they matter. A worker on the repository has `fortress-repo` loaded, and that skill loads the parts that the work needs. So leave the choice of those parts to the worker.
 
 - The problem, never the expected answer. On a design choice, ask the worker to list every way that the language and the library offer, and give it none of our notes or options.
 - If a rule blocks an option, ask how the library gets around it.
@@ -57,7 +57,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
   Give a comparison brief nothing of what a model lacked or was criticised for. This holds over the bullet above: P-190 stays out. Check the reports against the withheld rules yourself. A review whose question is about the work is no comparison. Its brief keeps the known defects and the record's rules.
 - When the curator asks for a piece of work, keep its kind and its size in the brief. Keep in it the context that the curator asked you to give, over the bullets above on notes and comparisons. If that context would bias a comparison, tell the curator before the launch. Before the launch, remove each demand of the brief that changes the kind or the size of the work. A sample size and a rule against reading the repository are such demands. If the work grew anyway, give the brief as the cause, not the worker.
 - For a review, an ask to sort its findings by what each needs. The reviewer names each finding that would change a decision of the curator's, or that raises a consequential question that stays open. It gives options for those findings only.
-- A pointer to the research on file, not a restatement of it.
+- A pointer to the research on file, found through INDEX. Do not restate it.
 - The record's measurements, as findings to cite, not claims to check again, even for a worker kept clean of our options. Name the one new thing to measure. Ask for a new measurement only if the tree has changed under a finding, and say what changed.
 - The entries that it needs, by number. If the task needs an entry's linked entries or its history, name `facts-extract.sh`, which prints them. Quote whole, with its limit and its example, only a rule of the curator's that no entry holds yet.
 - The people of the project by name and role, as the record and the authorship map `research/authorship.md` name them, never in your own words, since a worker copies your description into its text; where the task needs who wrote what, a pointer to the map.
@@ -69,7 +69,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
 - A probe, an analysis or a review writes its report to a file and commits it with its work. Its brief names the file and asks for a short version in the final message. A probe's file goes in its `probes/` folder.
 - The brief tells the worker to write the report file with Bash, in a heredoc with a quoted delimiter (`cat > <file> <<'EOF'`), not with the Write tool. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case. A subagent is an Agent-tool worker or a Workflow agent. A subagent can write the same file with Bash.
 - If a worker's final message says that its report file is not written, save the report from that message to the file. Then commit it.
-- A worker that only returns text, such as a Sonnet scout that fetches exact words, writes no file. It gives its answer in its final message.
+- A worker that only returns text, such as a Sonnet scout that fetches exact words, writes no file.
 - For an Agent-tool worker: every wait under 240 s, and the only tool call of its message. A long run is polled in steps, or handed to a script while the agent ends its turn.
 
 `fortress-repo` tells a worker on the repository which choices are its own. A worker loads no part of this skill by itself. If it does part of your work, such as an analysis, name the parts of this skill that the work needs.
@@ -78,7 +78,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
 
 - If you launch a long or large run outside a batch, such as a probe that builds and runs suites for an hour, write its estimate of tokens written in the boot note. A probe can write ten times its estimate.
 - Watch its spend: `spend.py <since-epoch> <path>`, where the path is the session's `subagents/` folder for agents, or the project's folder for headless sessions. If it passes the estimate, give the worker an instruction or end it. Watch no other run this way.
-- When an overnight or long run starts, arm its check-ins: `send_later` reminders 45 minutes apart, in one turn (`cloud-container`, its stops part). An hourly check-in would let the cache expire.
+- When an overnight or long run starts, arm its check-ins: `send_later` reminders 45 minutes apart, in one turn (`cloud-container`, its stops part).
 - Keep each wait of yours under an hour. The `Monitor` tool can watch a run.
 - Send a follow-up question to the worker that already read the material, also when it has finished. That worker goes on from its transcript and does not search again. Use `SendMessage` for an Agent-tool worker. Resume a headless session within the hour, before its prompt cache expires. Run `claude -p --resume <id>` from the directory where it started, with the UUID of its `--session-id` as `<id>`. If a worker waits on the curator between tasks, run it as a headless session.
 
@@ -116,7 +116,7 @@ A long writing pass, such as a run of the record or ledger clarity workflow, rew
 - If the workflow writes with writer streams, give each run its own `stream` name. Runs that share a stream take turns.
 - Before the launch, write each run's exact arguments into a `runs.json` file in the pass's folder, and name that file in the boot note. After the launch, add each run's ID to it.
 - The script resumes a stream while its context is small and its prompt cache is warm. Its header gives the limits. Otherwise it starts a fresh session.
-- So the round that fixes a chunk after its checks resumes the session that wrote it, with its evidence still in the cache. A fresh writer would read everything again.
+- The round that fixes a chunk after its checks resumes the session that wrote it, with its evidence still in the cache.
 - End each round with one judge. For each item that a chunk's checks raise, it rules apply or hold, and lists the held items for you. Decide each as any decision: only a consequential one goes in the review queue. No chunk goes through a second fix round.
 - Only you write the record files, so the runs do not conflict.
 - As each run ends, apply its judged chunks to the record, check the record, commit and push, by "After a chunk" in the workflow's README. Then take the next run that has ended.
