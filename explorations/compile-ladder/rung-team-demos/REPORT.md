@@ -260,25 +260,7 @@ No gated test reads the demos: `DemoTests` is in no suite. So R-791, R-670, R-44
 
 ## 13. Commands worked out
 
-**The demo driver.** It runs from the tree's root, after the setup lines, as `run-demos.sh <out-dir>`:
-
-    set -u
-    FH=$PWD ; OUT=$1 ; case "$OUT" in /*) ;; *) OUT="$FH/$OUT" ;; esac ; mkdir -p "$OUT"
-    cd "$FH/ProjectFortress/demos"
-    LIST=$(ls *.fss | grep -v -E 'Syntax\.fss$|DynamicSemantics\.fss$|Satisfiability\.fss$|GenomeUtil')
-    : > "$OUT/summary.tsv"
-    for f in $LIST ; do
-      n=${f%.fss}
-      case "$n" in
-        wordcount2) ( cd "$FH" && timeout -k 15 600 bin/fortress ProjectFortress/demos/$f < /dev/null ) > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
-        tennisRanking) timeout -k 15 600 ../../bin/fortress $f "$FH/ProjectFortress/demos/tennis050307" "$FH/ProjectFortress/demos/tennis051707" "$FH/ProjectFortress/demos/tennisGames" < /dev/null > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
-        *) timeout -k 15 600 ../../bin/fortress $f < /dev/null > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
-      esac
-      if grep -qi fail "$OUT/$n.txt" ; then fl=fail-in-output ; else fl=clean ; fi
-      if [ $rc -eq 0 ] && [ $fl = clean ] ; then v=END ; elif [ $rc -eq 124 ] || [ $rc -eq 137 ] ; then v=LIMIT ; else v=STOP ; fi
-      printf '%s\t%s\trc=%s\t%s\t%s\n' "$n" "$v" "$rc" "$fl" "$(grep -v '^ *$' "$OUT/$n.txt" | tail -1 | cut -c1-160)" >> "$OUT/summary.tsv"
-    done
-    echo "demos: $(grep -c . "$OUT/summary.tsv") run, $(awk -F'\t' '$2=="END"' "$OUT/summary.tsv" | wc -l) reached their end"
+**The demo driver.** It runs from the tree's root, after the setup lines, as `explorations/compile-ladder/rung-team-demos/run-demos.sh <out-dir>`. Since 2026-12-22 it is that script, which runs two demos at a time, `Generator2Demo` first. This rung's own text, which ran them one at a time, is in this section at `5e60e356a4`.
 
 **The checker's driver over one demo.** It runs from the tree's root, as steps 1 and 2 of `explorations/coordinator/tools/distance/run.sh` with the one target:
 
