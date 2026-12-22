@@ -65,20 +65,20 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 ## When to run a whole suite
 
-A whole suite here is a run of `ant testFast`, `ant testSystem`, `ant testSpecData` or a target of whole tracks, such as `ant testQuick` or `ant testOneLibrary`, or of a whole test folder through the scripts below. The count and distance stages are not suites: run them where `compiler.md` or your brief asks.
+A whole suite is what `ant testFast`, `ant testSystem` or `ant testSpecData` runs. So is each target of whole tracks, such as `ant testQuick` or `ant testOneLibrary`, and a whole test folder run through the scripts below. The count and distance stages are not suites: run them where `compiler.md` or your brief asks.
 
 The gate runs every suite once, on the tree that lands (`gate.md`). Your brief says whether you run the gate. If it does not ask, the rule depends on whether your brief names a climb batch as its run. In a climb batch, several rungs are built at the same time and merged, and one gate checks them all.
 
 ### In a climb batch
 
-Run no whole suite, whether you are a rung's worker, its skeptic or a repair: not after your last edit, and not after a fix or a trim. The gate runs the suites once for all the rungs, on the merged tree, so a run of yours repeats that work and slows every agent on the same four CPUs.
+Run no whole suite, whatever your role: not after your last edit, and not after a fix or a trim. The gate runs the suites once for all the rungs, on the merged tree. If you run one too, you repeat that work and slow every agent on the same four CPUs.
 
-- After your last edit of code, run your own tests and the tests that name or use the mechanism that you changed, through `harness-one.sh` and `junit.sh` (below). To find them, search the test folders for the construct, the declarations and the messages that your change touches. Run an example of the specification directly under walk.
-- After an edit of one of the fourteen components that `OneLibraryComponents.test` compiles, that test is one of them. Run it through `junit.sh` ("Compiled tests", below).
-- Do the four-thread atomic runs where `compiler.md` asks for them, and run the demos where "Outside the gate" asks for them. They are not suites.
+- After your last edit of code, run your own tests. Run also the tests that name or use the mechanism that you changed. Run both through `harness-one.sh` and `junit.sh` (below). To find them, search the test folders for the construct, the declarations and the messages that your change touches. Run an example of the specification directly under walk.
+- If you edited one of the fourteen components that `OneLibraryComponents.test` compiles, that test is one of them. Run it through `junit.sh` ("Compiled tests", below).
+- Do the four-thread atomic runs (`gate.md`) if `compiler.md` asks for them, and run the demos if "Outside the gate" does. They are not suites.
 - Quote each command and its verdict lines in your report, with the commit if your code is committed.
 - Where your brief asks for the whole suite that an edit or a fix reaches, names one for it, such as `ant testQuick`, or asks for a suite's verdict lines, run the tests above in its place. Say in your report that the suites are left to the gate.
-- When you check a rung, a whole suite that its worker did not run is no finding.
+- If you check another agent's work, a whole suite that it did not run is no finding.
 
 ### Outside a climb batch
 
