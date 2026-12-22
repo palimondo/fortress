@@ -1,4 +1,4 @@
-<!-- Design document 1 of the representation work (P-192, P-191): the compiler's one table of representations and the code generator's rules that apply it, inside a method and across descriptors, with the native-binding template, the boxed boundary, `value object CC64(re: RR64, im: RR64)` worked beside `RR64`, the test that pins each rule, a rung decomposition in fork 5's order and the open risks and questions. Written on 2026-12-13 by an Opus worker for the coordinator, from `main` at `5f0e12f1b2` (the code) and documents 3 and 4 as they landed at `817e7d62e5`; revised the same day after the consistency review (`reviews/representation-design-review-2026-12-13.md`), with documents 3 and 4 as revised at `e29e8afd38`, from the unboxing probes' patches and reports (`perf-probes/unboxing-plan/`, `unboxing-slice2/`, `unboxing-slice3/`, `unboxing-sliceH/`), the array review (`reviews/array-design-decisions-2026-12-12.md`) and the code; read only: nothing was built or run. Document 2, `02-loader-pass.md`, designs the class loader's half and the store's api; document 3 (`03-store-and-semantics.md`) designs the store's classes and semantics, and document 4 (`04-parallelism-and-memory-rules.md`) states the memory rules; `00-rungs.md` holds the one rung table. Paths are under `explorations/` unless they start with `Library/`, `ProjectFortress/` or `Specification/`; Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. A number is marked "measured" with its source, or "estimate". -->
+<!-- Design document 1 of the representation work (P-192, P-191): the compiler's one table of representations and the code generator's rules that apply it, inside a method and across descriptors, with the native-binding template, the boxed boundary, `value object CC64(re: RR64, im: RR64)` worked beside `RR64`, the test that pins each rule, a rung decomposition in fork 5's order and the open risks and questions. Written on 2026-12-13 by an Opus worker for the coordinator, from `main` at `5f0e12f1b2` (the code) and documents 3 and 4 as they landed at `817e7d62e5`; revised the same day after the consistency review (`reviews/representation-design-review-2026-12-13.md`), and on 2026-12-22, at the tree of `8d7128af67`, for every type with a specified machine representation (`reviews/representation-design-types-2026-12-22.md`); from the unboxing probes' patches and reports (`perf-probes/unboxing-plan/`, `unboxing-slice2/`, `unboxing-slice3/`, `unboxing-sliceH/`), the array review (`reviews/array-design-decisions-2026-12-12.md`) and the code; read only: nothing was built or run. Document 2, `02-loader-pass.md`, designs the class loader's half and the store's api; document 3 (`03-store-and-semantics.md`) designs the store's classes and semantics, and document 4 (`04-parallelism-and-memory-rules.md`) states the memory rules; `00-rungs.md` holds the one rung table. Paths are under `explorations/` unless they start with `Library/`, `ProjectFortress/` or `Specification/`; Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. Line numbers are of `5f0e12f1b2` unless a sentence names another commit. A number is marked "measured" with its source, or "estimate". -->
 
 # The representation table and the code generator's rules
 
@@ -9,9 +9,10 @@ The document starts from the probes. Slice 2 built the code generator's rules in
 ## 0. Words
 
 - **representation**: the form in which compiled code holds a value of a type. It is a box, or a list of JVM primitive values.
-- **slot**: one JVM primitive value of a representation: `int` (I), `long` (J), `float` (F), `double` (D) or `boolean` (Z).
+- **slot**: one JVM primitive value of a representation. Its **kind** is one of the nine of section 2.1, which says how the slot travels and how it is stored.
+- **travel, store**: a slot travels in locals, on the stack, in descriptors, carriers, cells and task fields. It is stored in arrays and in an object's immutable fields. Only a kind below 32 bits has two forms.
 - **word**: one unit of the JVM's local variables and operand stack. A `long` or a `double` takes two words; the other slots take one.
-- **layout**: the ordered list of slots of a type, written by their letters: `D` for `RR64`, `DD` for `CC64`, `IDD` for the tuple type `(ZZ32, CC64)`.
+- **layout**: the ordered list of slots of a type, written by their kinds' letters: `D` for `RR64`, `DD` for `CC64`, `IDD` for the tuple type `(ZZ32, CC64)`.
 - **flat type**: a type that has a layout in the table. Every other type is boxed.
 - **box**: a heap object that holds a value of a flat type. For a number, it is an object of the number object's class, which extends the payload class, such as `FRR64` (F-388). For a value object, it is an object of its class.
 - **open** (a box): read the slots out of a box.
@@ -19,7 +20,7 @@ The document starts from the probes. Slice 2 built the code generator's rules in
 - **flatten**: the table's function from a boxed descriptor to the unboxed entry's descriptor (section 4.1).
 - **carrier**: a small JVM object that holds a multi-slot result for one call (section 4.3).
 - **stamping**: the class loader's making of a generic instance's class from its template (F-18 calls it expansion).
-- **leaf type**: a type that no other type extends. Every object type is a leaf: "an object trait type cannot be extended" (`Specification/basic/types-vals-vars.tex:287`). A value object's type is an object type, so it is a leaf. A tuple of leaf types is a leaf.
+- **leaf type**: a type that no other type extends. Every object type is a leaf: "an object trait type cannot be extended" (`Specification/basic/types-vals-vars.tex:287`). A value object's type is an object type, so it is a leaf. A tuple of leaf types is a leaf. The design note on `covariant`, owed before rung C1's brief, checks this against P-62: under it, `C[\Dog\]` lies below `C[\Animal\]`.
 - **static choice**: the code generator's choice, at compile time, of the declaration that a call's run-time dispatch would choose (section 4.4).
 - **quick checks**: the three model programs' compiled quick checks: `explorations/run-c4/src/MicroGptFlatQuick.fss`, `explorations/apl/mg/MicroGptAplQuick.fss` and `explorations/run-c5/fable/check/MicroGptQuick.fss`.
 
@@ -27,16 +28,16 @@ The document starts from the probes. Slice 2 built the code generator's rules in
 
 ### Decided
 
-- **One table, two layers, one mechanism.** The code generator owns each value's representation, chosen by type, by a general rule (P-191). The compiler has one table of representations. The code generator applies it to code written at a representable type, a program's own `CC64` code included. The class loader applies it to code stamped at a representable type (P-192).
+- **One table, two layers, one mechanism.** The code generator owns each value's representation, chosen by type, by a general rule (P-191). The compiler has one table of representations, designed for every type to which the specification gives a machine representation (P-196) and from the bits up: a fixed-size number is a word of its size with the meaning that its type adds (P-201). The code generator applies it to code written at a representable type, a program's own `CC64` code included. The class loader applies it to code stamped at a representable type (P-192).
 - **The rule is recursive and by type (P-192).** A built-in number type's representation is its payload: `RR64` is one `double`. A `value object` whose fields all have unboxed representations is unboxed, with the flat layout of its fields' representations: `CC64` is two `double`s. A value type with a field that has no flat representation stays boxed.
 - **A native binding is a template on the compiled path (P-191).** Walk calls the named helper. The code generator emits the operation directly on unboxed values, in place of the boxed wrapper that C2 must inline away.
 - **Boxing remains only where no static type fixes a representation (P-191).**
 - **No fast path for a named library function or class (P-190).** The table names types, as the payload table names the number types today, which every program's numbers have; the array review found such a table outside P-190's reach (review, section 3, option 2c). No rule of this document names a library function, class or operator.
 - **The criterion (P-192).** The work succeeds when `CC64` runs as the native types run. Two programs measure it beside microGPT: an arithmetic form whose `CC64` values are generated and never stored, and a stored form. Both exist and pass boxed on both paths (F-511: `cc64-stress/CC64Mandelbrot.fss`, `CC64MandelbrotStored.fss`).
 - **The coordinator's determinations on the array forks** (review-queue item 661, closed; `coordinator/BOOT.md`): fork 5, the arithmetic first; fork 7, option 7a, a views protocol; fork 3, options 3b, 3c and 3e; fork 4, option 4b. Forks 3 and 4 are designed in document 3; this document follows fork 5's order (section 9).
-- **When.** The work runs now, on the one library, before the names work (P-85; review-queue item 634, closed).
+- **When.** The work follows the clean-up and the consolidation (P-33). It runs on the one library, before the names work.
 - **The rungs.** `00-rungs.md` of this folder holds the one rung table, with each rung's dependencies under the batch rules; it holds where section 9 here and it differ.
-- **What waits on the curator** (`reviews/representation-design-review-2026-12-13.md`, section 1): A1, whether an element never written reads zero (3e), which the zero of section 2.5 serves; A3, the executable reading of the acceptance criterion (section 7.4); A4, racing writes of a multi-slot value outside `atomic` (section 4.7). This document marks the content that waits on each.
+- **What waits on the curator** (`reviews/representation-design-review-2026-12-13.md`, section 1): A1, whether an element never written reads zero (3e), which the zero of section 2.5 serves; A3, the executable reading of the acceptance criterion (section 7.4); A4, racing writes of a multi-slot value outside `atomic` (section 4.7). A4 has a new option for elements of at most 64 bits (document 3, section 5.3). This document marks the content that waits on each.
 
 ### Left open here, each with a recommendation
 
@@ -50,30 +51,48 @@ The document starts from the probes. Slice 2 built the code generator's rules in
 | Q6 | `comprises` unions of flat types | boxed in this work | 2.3 |
 | Q7 | `SEQV` at a flat static type | compiled slot by slot, in a later rung | 6 |
 | Q8 | The `native.` wrapper class | folded into the declaration's boxed entry | 5 |
-| Q9 | How to measure "runs as the native types run" | against twins that hold the same values at the same layout; awaiting the curator's confirmation | 7.4 |
+| Q9 | How to measure "runs as the native types run" | against twins that hold the same values at the same layout, with a planar twin as information; awaiting the curator's confirmation | 7.4 |
 | Q10 | Where the one choice function lives | in the table's run-time core, fed by each layer's instance-of sets | 4.4 |
+| Q11 | Whether an interface gives an unboxed entry a default body | no: a missing entry stays an error | 4.9 |
+| Q12 | What `self` is in a trait's body that a flat type inherits | a box, measured once the words are built | 4.11 |
 
 ## 2. The table of representations
 
 ### 2.1 The base rows
 
-The base rows are the payload objects of today's table, `NamingCzar.payloadObjects` (`compiler/NamingCzar.java:638-656`), whose payload is a JVM primitive.
+The base rows are the payload objects of today's table, `NamingCzar.payloadObjects` (`compiler/NamingCzar.java:654-676` at `8d7128af67`), whose payload is a JVM primitive.
 
-| type | declared in (one library) | payload class | layout | words |
+| type | declared in (one library) | payload class | kind | words |
 |---|---|---|---|---|
+| `ZZ8`, `ZZ16` | `FortressBuiltin` | `FZZ8`, `FZZ16` | B, S | 1 |
+| `NN8`, `NN16` | `FortressBuiltin` | `FNN8`, `FNN16` | N, C | 1 |
 | `ZZ32` | `FortressLibrary` | `FZZ32` | I | 1 |
 | `NN32` | `FortressBuiltin` | `FNN32` | I | 1 |
-| `ZZ64` | `FortressLibrary` | `FZZ64` | J | 2 |
-| `NN64` | `FortressLibrary` | `FNN64` | J | 2 |
+| `ZZ64`, `NN64` | `FortressLibrary` | `FZZ64`, `FNN64` | J | 2 |
 | `RR32` | `FortressBuiltin` | `FRR32` | F | 1 |
 | `RR64` | `FortressLibrary` | `FRR64` | D | 2 |
 | `Boolean` | `FortressBuiltin` | `FBoolean` | Z | 1 |
 | `Char` | `FortressBuiltin` | `FCharacter` | I | 1 |
 
-- Two types with one layout stay two types. The layout says how a value travels. The type chooses its operations: `NN32`'s helpers give the unsigned meaning of an `int` (`nativeHelpers/simpleUnsignedIntArith.java`).
-- `Boolean` is in the team's first case, "1) primitive. ZZ{8,16,32,64}, RR{32,64}, Boolean" (`compiler/optimization/Unbox.java:20-28`).
-- `Char` is not named by P-192. It is a `value object` over an `int` payload (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:188`; `payloadObjects`), so the same rule makes it flat. It has the lowest priority.
-- **A named limit: sub-word storage.** A value object over a sub-word bit pattern, such as the bfloat16 case of 2026-11-08 (the coordinator's example, which the curator took up) or his Byte and Float16 question of 2026-11-22 (the speed roadmap's item 17), holds its bits in an `I` row's field, so the table as decided gives it an `int` slot and its arrays an `int[]` store, correct and unboxed but not compact; short and byte store kinds and the FP16 and BF16 arithmetic are not this work's, and go with the speed roadmap's `float` stage, parked beside R-1092 (`coordinator/PLAN.md`, "Off the path, parked").
+The kinds:
+
+| kind | travels as | stored as | a load from storage |
+|---|---|---|---|
+| D, F, J, I, Z | the same letter | `double`, `float`, `long`, `int`, `boolean` | the value |
+| B | I | `byte` | sign-extends |
+| N | I | `byte` | sign-extends, then `& 0xFF` |
+| S | I | `short` | sign-extends |
+| C | I | `char` | zero-extends |
+
+- **An 8- or 16-bit value travels as the `int` of its value.** The tree holds it so: the payload classes, the helpers and the numeral constants all take that `int` (F-571), and the JVM computes it so (F-543). So the native-binding template finds its helpers, and no local needs a mask. Only a store narrows, by `i2b`, `i2s` or `i2c`.
+- **The reading belongs to the kind.** `ZZ8` and `NN8` share a `byte` and differ in the load. A layout is a list of kinds, so `value object Byte(b: NN8)` carries the mask into its record, its fields and its arrays. A mask kept in `NN8`'s row alone would be lost there. `NN16` takes `char`, whose load needs no mask, and whose arrays give the transactions every access mode that they need (F-544). These two choices are this document's, for the coordinator to confirm. No program sees them (P-193).
+- Two types with one layout stay two types. The type chooses its operations: `NN32`'s helpers give the unsigned meaning of an `int` (`nativeHelpers/simpleUnsignedIntArith.java`).
+- **The type chooses its box too,** never the layout or the number under it. A quantity such as `3 m` travels as its number, and its box keeps its unit (`Specification/basic/dimensions.tex:237-242`), so `SEQV` tells it from `3 s`.
+- **The shape of a row.** A row names a type and the static parameters, sizes or booleans, that its layout reads. Its layout is a list of kinds, of any length. Today's rows have one kind and read no parameter. The shape serves what the specification adds, and C1 builds none of it:
+  - the plain word `Word[\b\]`, 2^b bits (`reviews/binary-word-link-design-2026-12-18.md`, section 5): N for `b` from 0 to 3, C for 4, I for 5, J for 6, JJ for 7. A one-bit word keeps a byte in an array, since tasks may write neighbouring elements (`Specification/basic/memory-model.tex:69-75`). The endian words are the same by `b`, whatever their two booleans. One function from a width and a sign to a kind serves the words and the integers (P-201);
+  - `ZZ128` and `NN128`: JJ, their results by the carrier (section 4.3).
+- `Boolean` is in the team's first case (`compiler/optimization/Unbox.java:20-28`). `Char`, a `value object` over an `int` payload, is flat by the same rule, with the lowest priority.
+- A program's `value object BF16(bits: NN16)` is flat by section 2.2's rule, as C. Half-precision arithmetic goes with the speed roadmap's `float` stage (`coordinator/PLAN.md`, "Off the path, parked").
 
 ### 2.2 The recursive rule
 
@@ -84,7 +103,7 @@ A value type is a `value object` type, a tuple type or `()` (`Specification/basi
 3. A tuple type has a layout if each of its elements has one. Its layout is its elements' layouts, concatenated in order. The empty tuple, `()`, has the empty layout.
 4. Every other type is boxed (section 2.3).
 
-The rule applies to a type whose static arguments are all known. A generic value object at an open type parameter has no layout until a static argument fixes it. The code generator applies the rule where the source fixes the argument, as `Just[\RR64\]`. The loader applies it at stamping (document 2, section 2).
+The rule applies to a type whose static arguments are all known, sizes among them. In a template, a type that names an open static parameter has no layout: its entries' names (section 4.1) are known only once the parameter is fixed. The code generator applies the rule where the source fixes the argument, as `Just[\RR64\]`. The loader applies it at stamping (document 2, section 2).
 
 | type | layout | words | why |
 |---|---|---|---|
@@ -96,6 +115,8 @@ The rule applies to a type whose static arguments are all known. A generic value
 | `Just[\String\]` | boxed | | its field is boxed |
 | `value object Named(s: String, x: RR64)` | boxed | | `String` is boxed |
 | `value object U(x: RR64) twice: RR64 = x + x end` | DD | 4 | rule 2, with a field declared in its body |
+| `value object Byte(b: NN8)`; `(NN8, RR64)` | N; ND | 1; 3 | rules 2 and 3: the kinds of `NN8` |
+| `At[\16\]`, of `value object At[\nat n\](i: ZZ32)` | I | 1 | rule 2, once the size is known |
 | `value object Origin end`, and `()` | empty | 0 | rules 2 and 3: no field, no element |
 
 **A type of zero slots** travels as nothing: a parameter adds no word, a result flattens to `V`, a local takes no JVM local. Its box is its one value: `()`'s, or the value object's one instance, which its factory can make once. An array of such a type takes document 3's store of width 0 (its section 2.3).
@@ -107,14 +128,15 @@ Each of these stays boxed:
 - **`ZZ`.** Its size is not fixed. The team's note asks "A fixed-size representation" of an unboxed type (`Specification/appendices/future.tex:36`).
 - **`QQ`.** It is a trait, and its values, `Ratio` objects, hold `ZZ` fields (P-166).
 - **`String` and every reference object.** A reference object has identity, and `SEQV` compares it by identity (P-168; `objects.tex:24-33`).
-- **Every trait type**, as `Number`, `Any`, `Object`, `MultiplicativeRing[\RR64\]` or a `comprises` trait. The team's note: "What happens when we have a field or an array element whose type is a trait type, one of whose instances is an unboxed type? Box the object" (`future.tex:40`).
+- **Every trait type**, as `Number`, `Any`, `Object`, `MultiplicativeRing[\RR64\]` or a `comprises` trait. So is a slot typed by the trait `BinaryWord[\6\]`: `ZZ64`, `NN64` and `Word[\6\]` below it share J, and only the box tells them apart (review-queue item 680, settled). The team's note: "What happens when we have a field or an array element whose type is a trait type, one of whose instances is an unboxed type? Box the object" (`future.tex:40`).
 - **Arrow types** (function objects), unions and intersections.
 - **An open type parameter** in a template, until the loader stamps it.
-- **A value object with a mutable field.** The specification refuses one ("A value object cannot have mutable fields", `objects.tex:35`), but nothing refuses it today (R-112). A `var` field compiles to a cell, which has identity.
+- **A value object with a mutable field.** The specification refuses one ("A value object cannot have mutable fields", `objects.tex:35`), but nothing refuses it today (R-112), so this box is a stopgap. A `var` field compiles to a cell, which has identity.
 - **A recursive value object.** The team's note: "Forbid recursive definitions in value objects" (`future.tex:41`). The rule must end: a type met again while its own layout is computed is boxed.
 - **`comprises` unions** of flat types, the team's case 4 (`Unbox.java:159-221`). Such a union is a trait type, which P-192's rule does not cover. It stays boxed in this work (Q6), the coordinator's to revisit.
+- **`LinearSequence[\T, n\]`**, the binary chapter's value type of `n` elements, once it is built. Its box holds one flat store, and its `SEQV` compares the elements. `n` slots in locals would not serve `x[j]`, since no JVM instruction chooses a local at run time.
 
-A type whose slots would take a descriptor past the JVM's limit is flat in locals, fields and arrays, and boxed in that descriptor alone (section 4.2).
+A type whose slots would take a descriptor past the JVM's limit is flat in locals, fields and arrays, and boxed in that descriptor alone (section 4.2). A type whose own slots pass that limit, 255 words, has no layout: no descriptor could carry it, and a method holds at most 65,535 words of locals (this document's cap, for the coordinator to confirm).
 
 ### 2.4 Typed slots, not the team's bit concatenation
 
@@ -125,26 +147,28 @@ The team's sketch packs a struct into integer words: `Contains` sums bit widths,
 **Today the knowledge is in five places**, each a partial copy:
 
 - `compiler/optimization/Unbox.java`: the team's sketch, which no code calls (F-129, F-502);
-- `NamingCzar.payloadObjects` (`compiler/NamingCzar.java:638-656`): each payload object's payload class and JVM type;
+- `NamingCzar.payloadObjects`: each payload object's payload class and JVM type;
 - `NamingCzar.specialFortressTypes` (`compiler/NamingCzar.java:566-600`): each type's box class, for descriptors;
 - `FortressMethodAdapter`'s entries (`compiler/nativeInterface/FortressMethodAdapter.java:173-190`): each box class's `getValue` and `make` descriptors, for the native wrappers;
 - `NumeralCoercionFold.REPRESENTATION` (`compiler/codegen/NumeralCoercionFold.java:61-71`): each built-in type's Java type, for the numeral fold.
 
-**Six more places hold the same knowledge** (F-519; the compiler architecture review, `reviews/compiler-architecture-review-2026-12-14.md`, section 1.1): the run time's own maps (`runtimeSystem/Naming.java:276-323`), the numeral emitters with `numeralTarget`, `CodeGen.NUMBER_CONVERSIONS`, the literal and condition boxes, the loader's size box (`runtimeSystem/MethodInstantiater.java:236-247`), and the foreign tables that read a native helper's Java types back as Fortress types (`compiler/NamingCzar.java:416-497`).
+**Seven more places hold the same knowledge** (F-519; the compiler architecture review, `reviews/compiler-architecture-review-2026-12-14.md`, section 1.1): the run time's own maps (`runtimeSystem/Naming.java:276-323`), the numeral emitters with `numeralTarget`, `CodeGen.NUMBER_CONVERSIONS`, the literal and condition boxes, the loader's size box (`runtimeSystem/MethodInstantiater.java:236-247`), the foreign tables that read a native helper's Java types back as Fortress types (`compiler/NamingCzar.java:416-497`), and the checker's list of number types (`scala_src/typechecker/CoercionOracle.scala`, `NumeralConversion`).
 
 **The design.** One Java class, in the role of the team's `compiler/optimization/Unbox.java`, holds the table. P-192 cites that file as the rule's ground. The class holds:
 
-- the base rows: type, payload class, layout, and the methods that make and open a box;
+- the base rows: type, payload class, layout, and the methods that make and open a box. The library's rows are fixed. A program's rows belong to one compile, so that one program's `CC64` never answers for the next one's in the same JVM (`reviews/architecture-debt-2026-12-22/RANKED.md`, item 12);
 - one row for the store's type, `JavaArrayStore[\E\]` (document 2, sections 4.1 and 4.4): at each flat layout of `E`, document 3's store class and its constructor. It binds the store's type to the substrate as the base rows bind the number types; the review judged it to meet P-192 on its conditions (its section 3);
-- for each flat type, the code that makes its box from its slots and opens a box into its slots (section 6), and its zero, every slot's bits zero, which document 3's stores need (its sections 4.4 and 9), awaiting the curator's answer on 3e (the review, A1). The table writes each kind's facts once, in one list by kind: its word count, its load, store and return instructions, its array type, and its conversion of slots to the transaction's `long[]` bits, a fixed rule by kind that document 3's code of rung S1 (document 3, section 9), `SEQV`'s field reader (section 4.6) and rung C9 call. No reader of the table assumes how many kinds the list holds, so a later `byte` (`B`) or `short` (`S`) kind is two more entries of the same sort as `boolean` (`Z`), with their two store classes (`reviews/value-types-overview-2026-12-17.md`, section 9, decisions 1 and 5);
+- for each flat type, the code that makes its box from its slots and opens a box into its slots (section 6), and its zero, every slot's bits zero, which document 3's stores need (its sections 4.4 and 9), awaiting the curator's answer on 3e (the review, A1). The table writes each kind's facts once, in one list by kind: how it travels and is stored, its word count, its load (the mask among it), store and return instructions, its array type, and its conversion of slots to the transaction's `long[]` bits, a fixed rule by kind that document 3's code of rung S1 (document 3, section 9), `SEQV`'s field reader (section 4.6) and rung C9 call. No reader of the table assumes how many kinds the list holds;
 - the recursive rule of section 2.2;
 - the record format of a value object's layout (below);
-- the flatten function of section 4.1;
+- the flatten function of section 4.1, which extends K1's `runtimeSystem/Flatten` (F-561);
 - the descriptor cap of section 4.2.
 
-It has two fronts. The compile-time front reads Fortress types (it needs the `nodes` classes). The run-time core reads JVM descriptors and records, and depends on no class of the checker, since the loader runs it in every program's JVM. The eleven places read the table in place of their copies: rung C1 makes the first ten read it, and rung K5 the foreign tables (`00-rungs.md`).
+It has two fronts. The compile-time front reads Fortress types (it needs the `nodes` classes), after both paths have expanded every type alias (F-549), so it sees `BinaryWord[\3\]`, never `Byte`. The run-time core reads JVM descriptors and records, and depends on no class of the checker, since the loader runs it in every program's JVM. The twelve places read the table in place of their copies: rung K5 makes the foreign tables read it, and rung C1 the eleven others (`00-rungs.md`).
 
 **The record.** The loader sees a program's value type only as a class name in a static argument. It cannot run the checker. So the code generator writes each value object's layout into the object's class, and the loader reads it. Recommendation (Q2): a `static final String` constant field with a `ConstantValue`, such as `$layout = "re:D;im:D"`. A generic value object's template holds its field types with the static parameters named, such as `"x:T"`, and the loader substitutes them at stamping. The loader reads the constant from the class's bytes with ASM's `ClassReader`, and defines no class to read it (document 2, section 2.2). The alternatives: a custom class-file attribute, which works the same way and is harder to read; or computing the layout from the class's instance fields, which depends on field order and on how cells compile.
+
+**A value type of another component.** The compile-time front computes a layout only in the component that declares the type. An api may leave a field out (`Specification/basic/components/source-code.tex:459-460`), so a layout computed from the api could differ from the declaring component's, and the two would name different entries. The importer takes the layout from the facts that the declaring component publishes (`reviews/disk-caches-2026-12-22/REPORT.md`, section 4.3, S2). Without them, the type is boxed there, and the importer calls the boxed entries, which every declaration keeps.
 
 **Who reads the table:**
 
@@ -157,7 +181,7 @@ It has two fronts. The compile-time front reads Fortress types (it needs the `no
 
 **Test first.**
 
-- `compiler/optimization/UnboxJUTest` (new). It asserts the base rows; `CC64` gives DD; `Cell` gives ID; `(ZZ32, CC64)` gives IDD; `Named` is boxed; a value object with a `var` field is boxed; a recursive value object is boxed and the computation ends; a generic value object has no layout at an open parameter and D at `RR64`; `U`, with a body field, gives DD; a value object with no field and `()` give the empty layout; a descriptor whose slots would pass 255 words boxes its widest parameters. It fails first, since `Unbox.java` has no such methods.
+- `compiler/optimization/UnboxJUTest` (new). It asserts the twelve base rows, and that an `NN8` parameter flattens to `I`; `Byte(b: NN8)` gives N; `At[\16\]` gives I and `At[\n\]` none; a row that reads a size gives `Word`'s kinds at 0 to 7; a type of 256 words is boxed; `CC64` gives DD; `Cell` gives ID; `(ZZ32, CC64)` gives IDD; `Named` is boxed; a value object with a `var` field is boxed; a recursive value object is boxed and the computation ends; a generic value object has no layout at an open parameter and D at `RR64`; `U`, with a body field, gives DD; a value object with no field and `()` give the empty layout; a descriptor whose slots would pass 255 words boxes its widest parameters. It fails first, since `Unbox.java` has no such methods.
 - A JUnit test that compiles `value object CC64(re: RR64, im: RR64)`, reads its class from the jar (as `compiler/codegen/ArmInLineJUTest.java` reads a compiled class), and asserts the record `re:D;im:D`. It also asserts that the run-time core computes from the record the same layout that the compile-time front computes from the types. It fails first, since no record is written.
 - **The quick checks unchanged.** The table changes no generated code but the layout record: the places read it and give the same answers. The compiler architecture review's byte oracle shows it (its section 3.1), with each value object's layout record the one difference named (`00-rungs.md`, "How each rung is verified"). The three quick checks pass 7 of 7 at one and four threads, with every check line equal to the base's, the times cut.
 
@@ -233,14 +257,14 @@ No probe carried a value across a descriptor: every descriptor kept `FRR64` (rev
 
 - each parameter of a flat type becomes its layout's slots, in order; a parameter of zero slots adds nothing;
 - a result of one slot becomes that slot; a result of zero slots, `()` among them, becomes `V`; a result of several slots becomes `V`, with a carrier as the last parameter (section 4.3);
-- **the instance form** keeps the receiver as the JVM receiver, a box (`this`), and flattens the other parameters. Every method that a JVM interface declares or implements has it, since an interface of class-file version 50 has no static methods;
+- **the instance form** keeps the receiver as the JVM receiver, a box (`this`), and flattens the other parameters. Every method that a JVM interface declares or implements has it, since an interface call chooses by the JVM receiver;
 - **the static form** is for a method of a flat value object: a static method whose first parameters are the receiver's slots. A call whose static choice is the method (section 4.4) uses it, and makes no box of the receiver.
 
 A value object's method that implements a trait's method has both forms: the instance form, which the trait's interface declares where its stamped descriptor holds a flat type (document 2, section 3.4), and the static form. Its instance entry opens the receiver and calls its static entry.
 
 The code generator computes the boxed descriptor as today (`NamingCzar.jvmSignatureFor`) and applies flatten. The loader applies the same function to a stamped descriptor, a stamped generic value object's methods included (document 2, section 3.4). So both layers compute the same entries for the same declaration, by construction. This is what makes them one mechanism.
 
-**Names.** The instance form: the boxed name, then `$u`, then a short digest of the boxed descriptor. The static form: the boxed name, then `$us`, then the same digest. The digest keeps apart two overloads whose descriptors flatten alike: `f(x: RR64)` and `f(x: Meters)`, for `value object Meters(v: RR64)`, both flatten to `(D)`. The examples in this folder (`TIMES$u`, `get$u`, `make$u`) omit the digest.
+**Names.** The instance form: the boxed name, then `$u`, then a short digest of the types that flatten took out of the boxed descriptor, each with its position. The static form: the boxed name, then `$us`, then the same digest. The digest keeps apart two overloads whose descriptors flatten alike: `f(x: RR64)` and `f(x: Meters)`, for `value object Meters(v: RR64)`, both flatten to `(D)`. It reads no type that stays boxed, so a template's `get(i: ZZ32): T` has one name in the template and at `T := String`, where the loader's pass does not run (document 2, section 2.1). The examples in this folder (`TIMES$u`, `get$u`, `make$u`) omit the digest.
 
 **The entries.** An unboxed entry holds the body. The boxed entry opens its arguments, calls the unboxed entry and boxes the result. Slice 2's Z did the same: "the arrow's `apply` opens the boxes and calls it" (slice 2, section 3).
 
@@ -255,7 +279,7 @@ Each flat parameter travels as its layout's slots, in order: `orbit(c: CC64)` ta
 
 ### 4.3 Results
 
-- **One slot:** natively, as `D`, `I`, `J`, `F` or `Z`. An `RR64` result needs no object, whether C2 inlines the callee or not.
+- **One slot:** natively, as its kind travels: `D`, `I`, `J`, `F` or `Z`. An `RR64` result needs no object, whether C2 inlines the callee or not.
 - **Several slots (Q1).** Three ways:
   - **R1, the box.** The unboxed entry answers the value's box. C2's escape analysis removes it where the callee inlines (F-501). Where it does not inline, each call makes a box. It is staging, not the design: a static type fixes the representation there, which P-191 leaves unboxed, and rung C4 replaces it with R2.
   - **R2, a carrier that the caller passes.** The unboxed entry takes one more parameter, a carrier of the result's layout, writes the slots into it and answers `V`. The carrier's class is one for each layout, such as `Slots⟦D;D⟧`, which the loader synthesises as it synthesises tuple classes (`runtimeSystem/InstantiatingClassloader.java:343`, `:2142`; document 2, section 3.4). The caller makes one carrier in each JVM activation that needs one, at its first use, keeps it in a local, passes it to each call, and reads the slots right after the call. Where both inline, escape analysis removes the carrier. Where the callee does not inline, there is one carrier for each activation of the caller, not one for each call. A carrier belongs to one activation: the code never stores it in a field, captures it, or hands it to another task. A callee that answers the result of another call of the same layout passes its own carrier on.
@@ -292,7 +316,7 @@ Today a dispatch method tests its arguments' run-time types, from the most speci
 
 ### 4.6 Fields
 
-- **An immutable field of a flat type** is stored as one JVM field for each slot, `final`, named from the field and the slot (`re`, or `pos$re` for a field `pos` of type `CC64`). This holds for a reference object's fields and for a value object's own fields, the fields of its body included. `CC64`'s class then holds two `double` fields, and its box is one object, not three. Today each field is an `FRR64` box: the factory loads each parameter with `ALOAD`, where the team's comment reads "when we unbox, this will be type-dependent" (`compiler/codegen/CodeGen.java:6247-6250`).
+- **An immutable field of a flat type** is stored as one JVM field for each slot, in the storage form of its kind, `final`, named from the field and the slot (`re`, or `pos$re` for a field `pos` of type `CC64`). This holds for a reference object's fields and for a value object's own fields, the fields of its body included. `CC64`'s class then holds two `double` fields, and its box is one object, not three. Today each field is an `FRR64` box: the factory loads each parameter with `ALOAD`, where the team's comment reads "when we unbox, this will be type-dependent" (`compiler/codegen/CodeGen.java:6247-6250`).
 - **The factory.** The boxed factory `make(boxes)` stays. The unboxed factory `make$u(slots)` takes the parameters' slots, computes the body's fields from their initial-value expressions, and answers the box. A construction at a flat place makes no object (rule G), and computes the body's fields the same way.
 - **A field read** on a flat value takes the slots (rule G). On a box, it reads the JVM fields directly, or calls the getter's unboxed entry.
 - **A `var` field** of a reference object compiles today to a cell that the object holds (`VarCodeGen.MutableFieldVar`, `VarCodeGen.java:208`). It takes the cells of section 4.7, of any number of slots.
@@ -304,7 +328,7 @@ Today a dispatch method tests its arguments' run-time types, from the most speci
 ### 4.7 Cells
 
 - **A mutable local that nothing captures:** rule M (section 3.2).
-- **A captured mutable variable of a flat type, and a `var` field,** get a cell of the type's layout: for one slot, a cell class of that slot's kind with one `volatile` field, as `MutableFValue`'s field is `volatile` (`MutableFValue.java:19`); for several slots, a cell with one `volatile` field for each slot. The generated code keeps its transaction check before each access (`BaseTask.inATransaction()`, the calls in `VarCodeGen.java`).
+- **A captured mutable variable of a flat type, and a `var` field,** get a cell of the type's layout: for one slot, a cell class with one `volatile` field of the form in which the slot travels, so that an `NN8` takes the `int` cell, as `MutableFValue`'s field is `volatile` (`MutableFValue.java:19`); for several slots, a cell with one `volatile` field for each slot. The generated code keeps its transaction check before each access (`BaseTask.inATransaction()`, the calls in `VarCodeGen.java`).
 - **Inside a transaction,** a flat cell is logged by its bits. Document 3 designs the log (its section 3.5): the cells implement its interface `FlatCell`, the cell itself is the key, the recorded value is a `long[]` of bits, validated by bits, and generated code calls typed entries, `TXReadD(FlatCell)`, `TXWriteD(FlatCell, double)` and the like. It lands in the cells' rung C7a, after document 3's rung S1 (`00-rungs.md`).
 - **A whole multi-slot read outside a transaction (Q5).** A commit writes a multi-slot cell's slots one by one, so a reader outside `atomic` could see half of a commit (as document 3 finds for an array element, its section 4.3). The cell takes document 3's check for an element, M1': a field of the cell that a transaction sets when it first puts a write to the cell into its write set, read after the slots and an acquire fence; where it is set, the read is done again by the sequence-lock read against the global lock. One rule then serves elements, cells and fields (the review's recommendation, its A2). This document first kept a box in such a cell; it keeps none now. Document 3's section 3.5 still names the box as document 1's choice, and gives the flat form as the branch that serves once the box goes: that branch applies.
 - **Racing writes of a multi-slot cell outside `atomic`**, from two tasks, can interleave their slots. It is the question that the review puts for array elements, held for the curator (its A4); this rule waits on his answer.
@@ -322,7 +346,7 @@ A tuple of flat elements has its elements' layout (section 2.2).
 
 - **The interface.** A function value's arrow interface, which the loader makes (`instantiateArrow`, `InstantiatingClassloader.java:1039`), gets an unboxed `apply` entry by flatten, where its domain or range holds a flat type, beside the boxed `apply`.
 - **The implementations.** Closures extend the abstract arrow class that the loader makes (`instantiateAbstractArrow`, `:1257`). It bridges each entry to the other. A closure compiled at an arrow type with flat parts puts its body in the unboxed entry, and inherits the boxed bridge. A wrapped arrow (`instantiateWrappedArrow`, `:1116`) implements the unboxed entry by boxing and calling the wrapped function's boxed `apply`.
-- **Version 50.** The loader's class files stay at version 50 (`InstantiatingClassloader.java:78`, `V1_6`), so an interface has no default bodies. Each class that implements an arrow interface carries both entries, itself or from the abstract arrow class.
+- **No default bodies (Q11).** Class files are at version 69 (P-199; F-521), so an interface could give an unboxed entry a default body that boxes and calls the boxed one. This design gives none: each class that implements an arrow interface carries both entries, itself or from the abstract arrow class. A forgotten entry then stays an error, which a check of the class files can report (`RANKED.md`, item 1), where a default would hide it as a slow call.
 - **A caller** that holds a function value of an arrow type with flat parts calls the unboxed entry.
 
 **Test first.** Values: a closure at `RR64 -> RR64`, at `CC64 -> CC64`, at `ZZ32 -> ZZ32` and at `String -> String`, called as a value, passed to a generic function, and wrapped by a cast to a wider arrow type; at one and four threads. Shape: the closure's class has the unboxed `apply` and the call site uses it.
@@ -344,6 +368,8 @@ A method that implements or overrides a trait's method whose parameter or result
 
 A class that the code generator compiles at a flat instance of a trait, such as C4's `PView` below `Matrix[\RR64, …\]`, implements the unboxed entries that the trait's stamped interface declares at that instance (document 2, section 3.4). Both layers compute these entries by flatten, so they agree.
 
+**A trait's body that a flat type inherits (Q12).** Its `self` is typed by the trait, so no static type fixes the representation, and `self` is a box. Today a built-in number inherits only `asDebugString`, `ilkName` and `toString` so (read by `javap` in the one library's classes). Once the integers extend their words (P-201), `lowHalf`, `bit`, `signedLT` and the words' other members are such bodies, and `y.lowHalf` on a `ZZ64` makes a box at each call that C2 does not inline. Recommendation: keep the box, and count the bytes that such a loop allocates once C2b and the words are built. If the boxes stay, a general rule serves every trait: the inherited body is compiled again for the flat type, with `self` as its slots.
+
 ## 5. The native-binding template (P-191)
 
 **Today.** A binding `builtinPrimitive("pkg.Class.method")` compiles to an `invokestatic` of `method` in a generated wrapper class `native.pkg.Class`. The wrapper opens each argument with `getValue`, calls the helper and boxes the result with `make` (F-301; `compiler/nativeInterface/FortressMethodAdapter.java`). A call of `RR64`'s `+` from code written at `RR64` goes through four frames: `FortressLibrary.+(FRR64,FRR64)`, then `RR64."+?0"`, then `"+?0?"`, then `native/…/simpleDoubleArith.doubleAdd(FRR64,FRR64)` (slice 2, section 3, by `javap`).
@@ -351,13 +377,15 @@ A class that the code generator compiles at a flat instance of a trait, such as 
 **The template.**
 
 1. **In the declaring component.** For a declaration whose body is a native binding (after `compiler/BuiltinPrimitiveRewriter.java`'s rewrite into a synthetic `import java`), the code generator emits the unboxed entry as the helper's call on the unboxed parameters, and nothing else: for `RR64`'s `+`, `invokestatic simpleDoubleArith.doubleAdd(DD)D`. The helper's Java signature gives the slots. The checker already checks the declaration against that signature (P-58).
-2. **At the call (Q4).** Where the caller can read the callee's body, the caller emits the helper's call itself, and no frame of the declaration stays. It can read the body in its own component, and in a component whose analysed tree the compile reads, as the numeral fold does (`NumeralCoercionFold.Components`, `compiler/codegen/NumeralCoercionFold.java:45-49`). Elsewhere the caller calls the unboxed entry, a method of a few bytes that C2 inlines.
+2. **At the call (Q4).** Where the caller can read the callee's body, the caller emits the helper's call itself, and no frame of the declaration stays. It can read the body in its own component, and another component's in the facts that it publishes (section 2.5). The numeral fold's road, another component's analysed tree in the caches folder, does not serve: its answer depends on what lies in the folder (R-1576). Elsewhere the caller calls the unboxed entry, a method of a few bytes that C2 inlines.
 
 So the path of `x + y` at `RR64` becomes one `invokestatic` of a helper of a few bytes, from two to four frames shorter. C2's depth limit counts frames (it inlines to depth 15, `MaxInlineLevel`: F-302). That is P-191's point: C2's budget goes to the program's calls, not to the bridges.
 
 **Which helper.** The template calls the helper that the binding's string names, by its class and method name, at the Java overload whose parameter types are the flattened ones, the receiver's representation included: `doubleAdd(DD)D` for `RR64`'s `+`; for the store's `get` at a flat element type, the overload over the store class that the table answers for the receiver (document 2, section 4.1). Java's own overloading on parameter types picks it, so no table of names is needed. Where the helper has no overload at the flattened types, the call keeps the boxed path. The store's factory takes the same arguments at every element type, so the table's row for the store's type names its constructor instead, as the base rows name each payload's `make` (document 2, section 4.1).
 
-**The caches (Q4).** A caller that emits the helper's call from another component's analysed tree depends on that component's binding, and must be compiled again when the binding changes. The caches' rules must record that dependency (the review, section 4, its note on Q4).
+**The transfer helpers.** At `NN32`, `NN64`, `Char` and the four 8- and 16-bit types, the rewriter wraps a binding's helper in two of fourteen transfer helpers (`compiler/BuiltinPrimitiveRewriter.java:184-207` at `8d7128af67`). Thirteen return their argument. The fourteenth refuses a code point out of range (`nativeHelpers/simpleChar.java`), so that check moves into the helpers that make a `Char` before the template drops the transfer.
+
+**The caches (Q4).** A caller that emits another component's helper call depends on that component's binding, and must be compiled again when the binding changes. The record of the facts that a compile read holds that dependency (section 2.5).
 
 **No table of operators, and no table of opcodes.** The helper is the operation. A `dadd` in place of `invokestatic doubleAdd` would need a table from helper names to opcodes. That table would buy nothing that C2 does not give: it inlines a static method of a few bytes (the JDK's `MaxInlineSize` of 35 bytes, a default not printed in the record).
 
@@ -507,8 +535,8 @@ The criterion holds where the `CC64` form's time is within the rounds' spread of
 
 The rung table, with each rung's dependencies under the batch rules, its earliest batch, what it awaits and its size, and the totals counted once, is `00-rungs.md`; it holds where this section and it differ. This document's rungs, in fork 5's order, the arithmetic first (the coordinator's determination, item 661; the array review, section 6, option 5b):
 
-- **C1, the table** (section 2): the class in `Unbox.java`'s role, ten of the eleven places reading it (the eleventh, the foreign tables, through K5), the layout record, zero-slot layouts. No speed of its own.
-- **C2a, one-slot arithmetic** (sections 3, 4.1, 4.2 and 5): unboxed entries in both forms, the native-binding template, G, M and Z's general form, at every one-slot type; the template at `NN32`, `NN64` and `Char` is C8's, after K5. Slice 2's 511 lines for G, M and Z at two types, without entries, are its prototype (measured).
+- **C1, the table** (section 2): the class in `Unbox.java`'s role, eleven of the twelve places reading it (the twelfth, the foreign tables, through K5), the twelve base rows and their nine kinds, the shape of a row, the layout record, zero-slot layouts. No speed of its own.
+- **C2a, one-slot arithmetic** (sections 3, 4.1, 4.2 and 5): unboxed entries in both forms, the native-binding template, G, M and Z's general form, at every one-slot type; the template at the seven types with transfer helpers (section 5) is C8's, after K5. Slice 2's 511 lines for G, M and Z at two types, without entries, are its prototype (measured).
 - **C2b, the other value types** (sections 3, 4.1 and 4.2): the same rules at every value type of several slots or of none: static entries over a receiver's slots, constructions as slots with their body fields, field selection, multi-slot locals and parameters, `()` results as `V`; multi-slot results as boxes, staging until C4. The split keeps each type's locals with its operators' entries (section 3.4).
 - **C3, static choice and dispatch** (sections 4.4 and 4.5): the one choice function, static choice, the dispatch methods' flat positions and arms, and the arms data. Document 2's rule a lands after it.
 - **C4, the carrier** (sections 4.3 and 4.8): R2, tuples as results, the loader's carrier classes.
@@ -516,7 +544,7 @@ The rung table, with each rung's dependencies under the batch rules, its earlies
 - **C6, fields** (section 4.6), body fields included.
 - **C7a, cells** (section 4.7), with document 3's cell log (its section 3.5), after document 3's S1.
 - **C7b, tasks and tuple classes** (sections 4.8 and 4.10).
-- **C8, the remaining types:** the template at `NN32`, `NN64` and `Char`, after K5; `ZZ64`, `NN32`, `NN64`, `RR32` and `Char` through every rule, mostly tests.
+- **C8, the remaining types:** the template at `NN32`, `NN64`, `Char` and the 8- and 16-bit types, after K5; these seven, `ZZ64` and `RR32` through every rule, mostly tests.
 - **The consolidation rungs before them** (the compiler architecture review, section 4.1): K1, flatten v0, in a batch of its own before C1; K2, K3, K4 and K5; and R-1477's frames fix. Their places and dependencies are in `00-rungs.md`.
 - **Later, optional:** C9, `SEQV` slot by slot (Q7); C10, the `native.` wrapper folded (Q8).
 
@@ -526,7 +554,7 @@ The rung table, with each rung's dependencies under the batch rules, its earlies
 - Document 2's L2a, with C2a's Z, reaches the library's generic code: on the prototypes, 30 % (C4) and 23 % (C5) off the step against the layout alone, and with p 33 % and 30 % off the floor F1, at one thread, every round (measured: slice H, sections 1 and 11). The prototypes named library classes and operators; the general forms are not measured.
 - Document 2's L4a, after L3a, reaches the store's reads. The sized-bounds probe timed the leaf under the loader's rules with plain access and `int` counters: 50 % and 44 % off its floor (measured, on rule r's named classes: the array review, section 3, "How they weigh").
 
-**Size.** Document 1's rungs come to 10 (estimate; `00-rungs.md`), C1 widened to eleven places included, against the plan's 7 to 10 for the code generator alone (`PLAN.md`, section 3). The difference is the multi-slot work that P-192 adds: the carrier and the value objects' own fields. The whole work, counted once, is in `00-rungs.md`.
+**Size.** Document 1's rungs come to 10.5 (estimate; `00-rungs.md`), C1 widened to twelve places and twelve rows included, against the plan's 7 to 10 for the code generator alone (`PLAN.md`, section 3). The difference is the multi-slot work that P-192 adds: the carrier and the value objects' own fields. The whole work, counted once, is in `00-rungs.md`.
 
 
 ## 10. Open risks
@@ -541,28 +569,19 @@ The rung table, with each rung's dependencies under the batch rules, its earlies
 8. **Transactions.** A flat cell inside `atomic` is logged by bits (document 3, section 3.5); a whole read of a multi-slot cell outside it takes document 3's check (section 4.7).
 9. **`SEQV` by bits** for flat fields (section 4.6).
 10. **Walk's values** (P-180): the compiled path must call the same helpers on the same operands in the same order. The quick checks' byte-for-byte lines guard it.
-11. **Version 50.** No interface default methods: every implementer carries both entries (section 4.9). A rung that forgets one gets an `AbstractMethodError` at the first call.
+11. **A forgotten entry.** Every implementer carries both entries (section 4.9). A rung that forgets one gets an `AbstractMethodError` at the first call.
 12. **Code size.** Each declaration with a flat type has two entries, a value object's method three. Not measured.
-13. **The caches.** A caller that emits a native helper's call from another component's analysed tree depends on that component's binding; the caches' rules must see the dependency (section 5).
+13. **Facts of another component.** A caller that emits another component's helper call, or lays out its value type, depends on facts that no api states. They come by one recorded road, or the caller stays with the boxed entries (sections 2.5 and 5).
 
-## 11. Open questions, each with a recommendation
+## 11. Open questions
 
-- **Q1. How a multi-slot result travels.** Recommendation: a carrier that the caller passes (R2), in rung C4, after the box (R1) as staging. Section 4.3.
-- **Q2. How a program's value type's layout reaches the loader.** Recommendation: a `static final String` record constant in the value object's class, read from its bytes. Section 2.5.
-- **Q3. When a flat type travels boxed in a descriptor.** Recommendation: only where its slots would take the descriptor past the JVM's limit of 255 words, the review's recommendation (its A2). Section 4.2.
-- **Q4. Whether a caller emits a native helper's call itself.** Recommendation: yes, where it can read the callee's body, with the dependency in the caches' rules; else the unboxed entry. Section 5.
-- **Q5. A captured mutable variable or `var` field of a multi-slot type.** Recommendation: flat slots, with document 3's check after a fence for a whole read outside a transaction, the review's recommendation (its A2); racing writes wait on the curator (A4). Section 4.7.
-- **Q6. `comprises` unions of flat types.** Recommendation: boxed in this work. A value object with no field and `()` take zero slots, by P-192's rule (section 2.2). Section 2.3.
-- **Q7. `SEQV` at a flat static type.** Recommendation: slot by slot, by bits, in rung C9. Section 6.
-- **Q8. The `native.` wrapper class.** Recommendation: folded into the declaration's boxed entry, as optional rung C10. Section 5.
-- **Q9. How to measure the criterion.** Recommendation: against like-for-like twins, the stored twin at the `CC64` array's layout, with a planar twin as information; this reading awaits the curator's confirmation (the review, A3). Section 7.4.
-- **Q10. Where the one choice function lives.** Recommendation: in the table's run-time core, fed by each layer with the instance-of sets of the classes that it writes or reads. Section 4.4.
+The table of section 1, "Left open here", gives each question, its recommendation and the section that argues it. Q9, the reading of the criterion, awaits the curator's confirmation (the review, A3).
 
 
 ## Sources
 
-- POSITIONS: P-17, P-58, P-84, P-85, P-151, P-166, P-168, P-178, P-180, P-190, P-191, P-192.
-- FACTS: F-18, F-129, F-301, F-302, F-347, F-388, F-497, F-501, F-502, F-511.
+- POSITIONS: P-17, P-33, P-58, P-62, P-84, P-85, P-151, P-166, P-168, P-178, P-180, P-190 to P-193, P-196, P-199, P-201.
+- FACTS: F-18, F-129, F-301, F-302, F-347, F-388, F-497, F-501, F-502, F-511, F-519, F-521, F-543, F-544, F-549, F-561, F-571.
 - `reviews/representation-design-review-2026-12-13.md`, sections 1 to 5; `00-rungs.md`; `03-store-and-semantics.md` as revised at `e29e8afd38`.
 - `perf-probes/unboxing-plan/PLAN.md`, sections 2, 3, 5 and 6; `perf-probes/unboxing-slice2/REPORT.md`, sections 1 to 5, decisions 5 and 6, facts 2, 4, 5 and 6; `perf-probes/unboxing-sliceH/REPORT.md`, sections 1, 3, 7 and 11; `perf-probes/unboxing-slice3/REPORT.md`, sections 1 and 4; `reviews/array-design-decisions-2026-12-12.md`, sections 1.6, 3, 6 and 10; `reviews/array-store-memory-model-2026-12-13.md`, section 2.5; `cc64-stress/REPORT.md`, sections 1 and 5; review-queue item 661; `coordinator/BOOT.md`.
 - The code, at `5f0e12f1b2`: `compiler/optimization/Unbox.java`; `compiler/NamingCzar.java`; `compiler/nativeInterface/FortressMethodAdapter.java`; `compiler/codegen/NumeralCoercionFold.java`; `compiler/codegen/CodeGen.java`; `compiler/codegen/VarCodeGen.java`; `compiler/OverloadSet.java`; `compiler/runtimeValues/MutableFValue.java`; `nativeHelpers/equalityRule.java`; `runtimeSystem/InstantiatingClassloader.java`; `runtimeSystem/Transaction.java`.

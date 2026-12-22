@@ -1,4 +1,4 @@
-<!-- Design document 2 of the representation work (P-192, P-191): the class loader's pass over the classes that it stamps, triggered by the representation of a stamped class's static arguments and never by a class's or a function's name, its rules in their general forms (slice H's a, c with i, and p, and the general read that replaces rule r), and the stamped layout of an array's store at its element type, with the multi-slot layout recommended here for the coordinator to confirm, the mechanics, the testing discipline and a rung decomposition placed after document 1's rungs. Written on 2026-12-13 by an Opus worker for the coordinator, from `main` at `5f0e12f1b2` (the code) and documents 3 and 4 as they landed at `817e7d62e5`; revised the same day after the consistency review (`reviews/representation-design-review-2026-12-13.md`), with documents 3 and 4 as revised at `e29e8afd38`, from slice H's pass (`perf-probes/unboxing-sliceH/`), slice 3's layout (`perf-probes/unboxing-slice3/`), the array review (`reviews/array-design-decisions-2026-12-12.md`) and the code; read only: nothing was built or run. Document 1, `01-table-and-codegen.md`, holds the table, the flatten function and the code generator's half; document 3 holds the store's classes and semantics, and document 4 the memory rules; this document writes the store's api. `00-rungs.md` holds the one rung table. Paths are under `explorations/` unless they start with `Library/`, `ProjectFortress/` or `Specification/`; Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. A number is marked "measured" with its source, or "estimate". -->
+<!-- Design document 2 of the representation work (P-192, P-191): the class loader's pass over the classes that it stamps, triggered by the representation of a stamped class's static arguments and never by a class's or a function's name, its rules in their general forms (slice H's a, c with i, and p, and the general read that replaces rule r), and the stamped layout of an array's store at its element type, with the multi-slot layout recommended here for the coordinator to confirm, the mechanics, the testing discipline and a rung decomposition placed after document 1's rungs. Written on 2026-12-13 by an Opus worker for the coordinator, from `main` at `5f0e12f1b2` (the code) and documents 3 and 4 as they landed at `817e7d62e5`; revised the same day after the consistency review (`reviews/representation-design-review-2026-12-13.md`), and on 2026-12-22 for every type with a specified machine representation (`reviews/representation-design-types-2026-12-22.md`); from slice H's pass (`perf-probes/unboxing-sliceH/`), slice 3's layout (`perf-probes/unboxing-slice3/`), the array review (`reviews/array-design-decisions-2026-12-12.md`) and the code; read only: nothing was built or run. Document 1, `01-table-and-codegen.md`, holds the table, the flatten function and the code generator's half; document 3 holds the store's classes and semantics, and document 4 the memory rules; this document writes the store's api. `00-rungs.md` holds the one rung table. Paths are under `explorations/` unless they start with `Library/`, `ProjectFortress/` or `Specification/`; Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. Line numbers are of `5f0e12f1b2` unless a sentence names another commit. A number is marked "measured" with its source, or "estimate". -->
 
 # The loader's pass over stamped code, and the stamped layout
 
@@ -33,9 +33,9 @@ Document 1's words hold here (section 0 there: slot, word, layout, flat type, bo
 
 ### 2.1 The rule
 
-**The pass runs on every class that the loader stamps, where at least one of its static type arguments has a layout in the table.** It runs on stamped classes of any component, the library's and a program's alike: a generic object's class, a generic function's closure class, a trait's stamped interface and springboard, and the classes that the loader synthesises from their static arguments (arrows, tuples, carriers). It runs on no other class. It reads no class name and no function name: only the static arguments' representations.
+**The pass runs on every class that the loader stamps, where a static argument completes a layout.** A type argument does so where it has a layout in the table. A size does so where the class names a type whose layout or whose name waits for it, as `value object At[\nat n\](i: ZZ32)` or the plain word `Word[\b\]` (document 1, section 2.1). The pass runs on stamped classes of any component, the library's and a program's alike: a generic object's class, a generic function's closure class, a trait's stamped interface and springboard, and the classes that the loader synthesises from their static arguments (arrows, tuples, carriers). It runs on no other class. It chooses by no class's and no function's name: only by the representations that the static arguments complete.
 
-A size static argument does not trigger it. A size is no type, and its descriptor carries no representation (F-129).
+A size on which no layout waits triggers nothing: the length of `Vector[\String, 16\]` completes no type. To decide, the loader asks the table for each type name of the template that holds a static parameter, once the arguments are put in. The library has one value object with sizes alone today, `N[\nat n\]` of `NatReflect`, without a field; the typed index (section 9.2) and the words add more.
 
 ### 2.2 How the loader reads a static argument's representation
 
@@ -44,6 +44,7 @@ The loader holds each stamped class's static arguments as strings, in the map `x
 - **a payload class** (`FRR64`, `FZZ32`, …): its base row's layout;
 - **a value object's class**: the layout record that the code generator wrote into the class (document 1, section 2.5), read from the class's bytes;
 - **a generic value object's stamped class**: its template's record, with the static arguments put in, by the recursive rule;
+- **a type whose row reads a size**, as `Word⟦6⟧`: the row, at the size that the name holds;
 - **a tuple class** (`ConcreteTuple⟦…⟧`): its elements' layouts, by the recursive rule;
 - **anything else**: boxed.
 
@@ -63,7 +64,7 @@ Not in the team's stub, `if (false) { // Here will go all the magic expando-stuf
 
 ### 2.5 Test first
 
-A JUnit test stamps a program's generic object `Box[\T\](x: T)` and a stamped class of `FortressLibrary` at `RR64`, `CC64`, `ZZ32` and `String`. It asserts that the trigger fires for the first three at both classes, and not for `String`, and that no class is defined while the pass runs. It fails first: no trigger exists.
+A JUnit test stamps a program's generic object `Box[\T\](x: T)` and a stamped class of `FortressLibrary` at `RR64`, `CC64`, `ZZ32` and `String`. It asserts that the trigger fires for the first three at both classes, and not for `String`; that it fires for a function `f[\nat n\](x: At[\n\])` stamped at 16; and that no class is defined while the pass runs. It fails first: no trigger exists.
 
 ## 3. The rules on stamped code
 
@@ -87,7 +88,7 @@ The rules apply together, at every flat static argument, never one at a time by 
 
 **The rule.** In a stamped method, a cell that the method makes and that never leaves it becomes JVM locals of its value's layout, where its reads open its value to a flat type. A cell leaves the method when the method hands it to a closure, a task or a transaction.
 
-**How the prototype found such a cell** (slice H, section 3): its store follows `new MutableFValue; dup; invokespecial <init>`, or `MutableFValue.make`; ASM's `SourceInterpreter` gives each `aload` of the local the stores that reach it; a cell is converted only if each `aload` that it reaches is reached by it alone and is followed at once by `getValue`, or by `swap; setValue` (the code generator's form of a write). The new locals are added after the method's last local, and set to zero at the method's entry: the verifier of class files of version 50 infers types and needs a value on every path. This keeps every other local's number.
+**How the prototype found such a cell** (slice H, section 3): its store follows `new MutableFValue; dup; invokespecial <init>`, or `MutableFValue.make`; ASM's `SourceInterpreter` gives each `aload` of the local the stores that reach it; a cell is converted only if each `aload` that it reaches is reached by it alone and is followed at once by `getValue`, or by `swap; setValue` (the code generator's form of a write). The new locals are added after the method's last local, and set to zero at the method's entry, since the verifier needs a value on every path. This keeps every other local's number.
 
 Slice H measured c (an `RR64` cell in a `double` local) and i (a `ZZ32` cell in an `int` local) apart: c took 0.7 and 0.6 ms (5 %) off the step, every round; i alone made it 30 % and 24 % slower; i with slice 2's Z was within the spread for C4 and 0.5 ms faster for C5 (measured: slice H, section 1). In the general form they are one rule by representation, applied with rule a and the entries, so a cell's readers take slots when the cell becomes slots.
 
@@ -105,7 +106,7 @@ Slice H measured c (an `RR64` cell in a `double` local) and i (a `ZZ32` cell in 
 
 ### 3.4 Descriptors at stamping: unboxed entries in stamped classes
 
-**The rule.** For each method of a stamped class whose stamped descriptor holds a flat type, the pass adds the unboxed entries that document 1's flatten function gives, in its two forms and with its names (document 1, section 4.1): the instance form, the receiver kept as the JVM receiver and the other parameters flattened, for every such method; and, in a stamped value object of a flat layout, as `Just⟦RR64⟧`, the static form over the receiver's slots as well. It moves the body into an unboxed entry, and makes the boxed entry a bridge: open the arguments, call the unboxed entry, box the result. A result of `()`, or of any type of zero slots, flattens to `V`.
+**The rule.** For each method of a stamped class whose stamped descriptor holds a flat type, the pass adds the unboxed entries that document 1's flatten function gives, in its two forms and with its names (document 1, section 4.1): the instance form, the receiver kept as the JVM receiver and the other parameters flattened, for every such method; and, in a stamped value object of a flat layout, as `Just⟦RR64⟧`, the static form over the receiver's slots as well. It moves the body into an unboxed entry, and makes the boxed entry a bridge: open the arguments, call the unboxed entry, box the result. A result of `()`, or of any type of zero slots, flattens to `V`. Where the code generator already wrote an entry in the template, for a flat type that the source fixes, the pass gives it the slots and the name of the stamped descriptor.
 
 **What it does to the body.** A `double` or `long` parameter takes two words, so every local after a flat parameter moves. The pass renumbers every local of the moved body. It converts each load and store of a flat parameter, and each return of a flat result, to its slots; a multi-slot result is written into the carrier parameter.
 
@@ -114,7 +115,7 @@ Slice H measured c (an `RR64` cell in a `double` local) and i (a `ZZ32` cell in 
 - a stamped class, by this pass;
 - a class that the code generator compiled at that instance, such as C4's `PView` below `Matrix[\RR64,…\]`, by document 1's rules (its section 4.11).
 
-Both layers compute the entries by the one flatten function, so they agree. Class files stay at version 50 (`InstantiatingClassloader.java:78`, `V1_6`), so an interface has no default bodies, and no implementer may lack an entry.
+Both layers compute the entries by the one flatten function, so they agree. The interfaces give no default bodies (document 1, section 4.9, Q11), so no implementer may lack an entry.
 
 **Synthesised classes.** The loader writes arrows (`instantiateArrow`, `:1039`), abstract and wrapped arrows (`:1257`, `:1116`) and tuple classes (`instantiateConcreteTuple`, `:2142`) itself. At flat arguments it writes the unboxed `apply` and the bridges of document 1's section 4.9 (rung C5), and a tuple class's flat fields (document 1, section 4.8; rung C7b). It also writes one new kind: the carrier class of each layout, such as `Slots⟦D;D⟧` (document 1, section 4.3; rung C4). The store classes are hand-written (section 4.1).
 
@@ -159,7 +160,7 @@ Recommendation (Q6): this rule, for every flat type.
 - The loader stamps the task class at its first use by the path that every template takes (`InstantiatingClassloader.java:350-356`), and the pass runs on it as on any stamped class (section 2.1).
 - A task class made outside every generic declaration is unchanged.
 
-**Test first.** Values (harness, at four threads, several runs): a generic function whose forked arm calls a local function with a parameter of type `T`, and a stamped method whose descriptor names `T`, at `RR64`, `CC64`, `ZZ32` and `String`. Shape: the arm's class in the run's expanded classes is stamped. It fails first: the arm's class is today's `…$taskN`, unstamped.
+**Test first.** Values (harness, at four threads, several runs): a generic function whose forked arm calls a local function with a parameter of type `T`, and a stamped method whose descriptor names `T`, at `RR64`, `CC64`, `ZZ32` and `String`. Shape: the arm's class in the run's expanded classes is stamped. It fails first: the arm's class is today's `…$task@N`, unstamped.
 
 **Size:** 1 rung, soft: no probe built it.
 
@@ -169,14 +170,14 @@ Recommendation (Q6): this rule, for every flat type.
 
 **Today.** `PrimitiveArray[\T, nat s0\]` holds `mem: JavaArrayStore = makeJavaArrayStore(s0)` and reads `cast[\T\](mem.get(i))` (`ProjectFortress/LibraryBuiltin/NativeArray.fss:15-25`). The store's trait answers `Any` (`Library/FortressLibrary.fss:2536-2549`), over `FortressArrayStore`, an `Object[]`. The store's type does not name the element type. So stamping `PrimitiveArray` at `RR64` cannot change its store by the element type's representation, and slice 3 found the class by its name instead (F-497).
 
-**The store classes are document 3's.** Document 3 designs them as hand-written Java classes of the substrate, one for each kind with the width as data: `FlatStore`, `DoubleStore`, `FloatStore`, `IntStore`, `LongStore`, `BooleanStore` and `MixedStore`, with the boxed `FortressArrayStore` kept for every type without a layout (document 3, section 2.3). This document designs how the loader puts them under a stamped array.
+**The store classes are document 3's.** Document 3 designs them as hand-written Java classes of the substrate, one for each kind with the width as data: `FlatStore`, `DoubleStore`, `FloatStore`, `IntStore`, `LongStore`, `BooleanStore`, `ByteStore`, `NaturalByteStore`, `ShortStore`, `CharStore` and `MixedStore`, with the boxed `FortressArrayStore` kept for every type without a layout (document 3, section 2.3). This document designs how the loader puts them under a stamped array.
 
 **The design.**
 
 1. **The store's type names its element type.** The library makes the store at `E`: `JavaArrayStore[\E\]`, made by `makeJavaArrayStore[\E\](n)`, its reads and writes at `E`. This is the mark in the library's text that document 3 asks for, which walk can read too (document 3, Q7 and section 9). Section 4.4 writes the api, as rung SA.
 2. **At stamping, the store's type at a flat E is represented by the flat store class for E's layout.** The table answers the store's type as it answers `RR64` with `FRR64`: by a substrate class, here chosen by E's layout (P-192: "The Java store classes under the arrays are substrate, as the payload class `FRR64` is; the dimension that stays open is the element type"). The pass gives the stamped class's store field that class's descriptor. The factory `makeJavaArrayStore[\E\](n)` takes the same arguments at every `E`, so Java's overloading cannot choose its helper; the table's row gives, beside the store class, its constructor over the length and the layout's widths, as the base rows give each payload's `make` (document 1, section 2.5), and at a stamping at a flat `E` the template makes the store by that constructor.
-3. **The store's operations, through the native-binding template.** The store's `get`, `put` and `init` are native bindings (`Library/FortressLibrary.fss:2536-2549`), and stay so at `E` (section 4.4). So no rule of the pass names them: P-191's template (document 1, section 5) emits each call. At a stamping where the receiver's and the element's representations are fixed, the template calls the helper overload whose Java parameter types are the flattened ones: the store class that the table answers for the receiver, the `int` index, and `E`'s slots, with a carrier where `E` has several. The helper class offers an overload for each store class; like `FRR64`'s `getValue`, these overloads are substrate. C2 inlines them. Where no overload matches, the call keeps the boxed path.
-4. **The semantics' code is in those helpers, as document 3 asks** (its section 9): the access at `i·w + o` with the width and the offsets of the store class's layout; the question, with document 3's count of live transactions (its section 4.1); the access mode in this one place, so that a rung can switch plain access to opaque (document 3, section 4.2, condition 2); inside a transaction, the element's slots (`TXReadElement`, `TXWriteElement`; document 3, section 3); and, for a multi-slot element read whole, the check of document 3's section 4.3 (its M1'). A helper written for one layout, as the overload for `CC64`'s store class is, holds the width and the offsets as constants (inferred: a helper for any width reads them from the store, and C2 may not fold them).
+3. **The store's operations, through the native-binding template.** The store's `get`, `put` and `init` are native bindings (`Library/FortressLibrary.fss:2536-2549`), and stay so at `E` (section 4.4). So no rule of the pass names them: P-191's template (document 1, section 5) emits each call. At a stamping where the receiver's and the element's representations are fixed, the template calls the helper overload whose Java parameter types are the flattened ones: the store class that the table answers for the receiver, the `int` index, and `E`'s one slot as it travels, an `int` for an `NN8`. The helper class offers an overload for each store class of one kind; like `FRR64`'s `getValue`, these overloads are substrate. C2 inlines them. **Where `E` has several slots, no hand-written overload can exist:** the layout can be a program's, and its carrier's class is made at run time. There the loader writes the layout's accessor class beside its carrier: the same reads and writes, with the widths and offsets as constants. That class is part of the store's helpers, and no other generated code indexes the Java arrays. Rung L4b builds it.
+4. **The semantics' code is in those helpers, as document 3 asks** (its section 9): the access at `i·w + o` with the width and the offsets of the store class's layout; the question, with document 3's count of live transactions (its section 4.1); the access mode in this one place, so that a rung can switch plain access to opaque (document 3, section 4.2, condition 2); inside a transaction, the element's slots (`TXReadElement`, `TXWriteElement`; document 3, section 3); and, for a multi-slot element read whole, the check of document 3's section 4.3 (its M1'). The accessor class of a layout of several slots, as `CC64`'s, holds the width and the offsets as constants (inferred: a helper for any width reads them from the store, and C2 may not fold them).
 
 **Why this is P-192's form.** The trigger is E's representation. The pass names no library function, no method and no class of the library's arrays (`PrimitiveArray`, `__DefaultMatrix`): any class whose field has the store's type at a flat E gets the flat store, and every array at every element type, a program's own type included, gets its layout by E's representation. The table holds one row for a type of the library's text, the store's type, bound to the substrate as the number types are bound to their payload classes. The review judged that row to meet P-192 on its conditions (its section 3): the store's type stays exported and generic in `E` (section 4.4), the row and its rewrite name no array class, element type or method (item 3), and the substrate classes hold memory and its access only (document 3, section 2.3).
 
@@ -230,6 +231,7 @@ What it gives up: a reduction over one field reads a strided array, and an eleme
 The store's helpers (section 4.1, item 3) give `PrimitiveArray⟦E,n⟧` and `PrimImmutableArray⟦E,n⟧` unboxed entries by flatten (document 1, section 4.1; the examples here omit the digest that each name carries):
 
 - at `RR64`: `get$u(I)D`, `put$u(ID)V` and `init00$u(ID)Z`;
+- at `NN8`: `get$u(I)I`, `put$u(II)V` and `init00$u(II)Z`, over a `byte[]`;
 - at `CC64`: `get$u(I, carrier)V`, `put$u(IDD)V` and `init00$u(IDD)Z`.
 
 A read through any array trait at `E`, as `Matrix⟦E,r,c⟧.get`, reaches these through the unboxed entries of the stamped interfaces and of the stamped `__DefaultMatrix` and `TransposedMatrix` (section 3.6). The layout asks of the helpers one thing: a multi-slot element is one transactional element (document 3, invariant I5).
@@ -253,7 +255,7 @@ end
 makeJavaArrayStore[\E\](n: ZZ32): JavaArrayStore[\E\]
 ```
 
-- **Exported**, as today's trait and factory are, so that a program's own generic container can hold a store of its element type and get the same layout (the review, section 3, condition 1).
+- **Exported**, as today's trait and factory are, so that a program's own generic container can hold a store of its element type and get the same layout (the review, section 3, condition 1). The binary chapter's `HeapSequence[\T\]`, once it is built, is such a container in the library: a reference object over one store, whose constructors write every element (`Specification/advanced-lib/binary.tex:400-530`).
 - **Generic in `E`**, so that the loader reads the element type from the store's type, never from the class that holds it (condition 4).
 - **The bodies** in `Library/FortressLibrary.fss` stay native bindings, `builtinPrimitive("com.sun.fortress.nativeHelpers.arrayOps.get")` and the others (P-58), now at `E`. The compiled checker checks a binding against its helper's Java signature (P-58), through the one library's foreign table, which reads each Java type of the helper as a Fortress type (`compiler/NamingCzar.java:468-497`). Two of its readings meet the generic api (read in the code, not run):
   - Java `Object` reads as `Any` (`:489`), where a binding declares `E`;
@@ -278,10 +280,11 @@ makeJavaArrayStore[\E\](n: ZZ32): JavaArrayStore[\E\]
 
 - **ASM.** The pass uses ASM's tree and analysis jars, already on the class path (`ProjectFortress/third_party/asm/asm-tree-9.10.1.jar`, `asm-analysis-9.10.1.jar`; `PLAN.md`, section 6). ASM's `Analyzer` with its `SourceInterpreter` analysed every method of every class that slice H touched, with no frames and no wall (slice H, section 10).
 - **The team's optimizer is no base.** `compiler/asmbytecodeoptimizer/` does not run on today's class files: its inlining stops with a `NullPointerException`, its abstract interpretation overflows its stack model, and its removal of boxes is commented out (F-502; slice H, section 3).
-- **Stack-map frames and class-file version 50** (slice 3's finding). The loader writes its class files at version 50 (`InstantiatingClassloader.java:78`, `V1_6`). The expansion before the pass already asks ASM for frames (`InstantiatingClassloader.java:479`, `COMPUTE_MAXS|COMPUTE_FRAMES`), through `FortressClassWriter`, whose `getCommonSuperClass` falls back to `Object` when it cannot answer (`compiler/codegen/ManglingClassWriter.java:38-56`). The pass's new locals and changed descriptors make those frames wrong. A class of version 50 whose frames fail is verified by type inference, and every rewritten class of slices 3 and H verified so (slice H, section 10). So:
-  - the pass writes with `COMPUTE_MAXS` alone, as slices 3 and H did (slice 3, section 2; slice H's `ClassWriter(COMPUTE_MAXS)`), and keeps the class at version 50;
-  - it uses no construct of version 51 or later: no `invokedynamic`, no interface default or static methods;
-  - it sets each new local on every path, at the method's entry (section 3.2).
+- **Stack-map frames at class-file version 69.** The loader writes every class at version 69 (P-199; `JVM_BYTECODE_VERSION`), and no class whose frames are wrong falls back to the old verifier: it fails to load. The pass's new locals and changed descriptors make the template's frames wrong. So:
+  - the pass writes with `COMPUTE_MAXS|COMPUTE_FRAMES`, through the loader's `ManglingClassWriter`, whose `getCommonSuperClass` answers from the registry of class headers and loads no class (P-200; F-521). Slices 3 and H wrote with `COMPUTE_MAXS` alone and leaned on the fall-back, which is gone;
+  - the registry holds each class that the loader makes, the carriers and the accessor classes among them, before a class that names it is written;
+  - it sets each new local on every path, at the method's entry (section 3.2);
+  - it writes a `static final` field, if any, in the class's initializer alone (F-521).
 - **Verification in tests.** `-Dfortress.bytecode.verify=true` runs ASM's `CheckClassAdapter` on each expanded class (`InstantiatingClassloader.java:487-494`). Today it runs before the hook. Move it after the pass, and turn it on in every test of a rung.
 - **The expanded classes, for reading.** `-Dfortress.bytecodes.expanded.directory=<dir>` writes every expanded class into `<dir>/expanded.jar` (`InstantiatingClassloader.java:83-100`; slice 3, "Commands"). Shape tests read the stamped classes there.
 - **Two copies of the pass's classes.** The loader loads every `com.sun.fortress` class that its `ClassLoadChecker` does not send to the system loader (`InstantiatingClassloader.java:2961`). So generated code's calls of a run-time helper resolve to the loader's own copy, while the pass runs in the system loader's copy, with separate statics (slice 3, section 3, item 6). The pass and the helpers it calls must keep no state that both copies need.
@@ -300,7 +303,7 @@ makeJavaArrayStore[\E\](n: ZZ32): JavaArrayStore[\E\]
   - `ZZ32`, the index type, one word;
   - an object type, `String` or a program's reference object: boxed, where the pass must not fire.
 
-  The store's rung adds a mixed layout, `value object Cell(n: ZZ32, x: RR64)`.
+  The store's rungs add `NN8` with a value above 127, where a forgotten mask shows; `NN16` above 32,767; and a mixed layout, `value object Cell(n: ZZ32, x: RR64)`.
 - **Both kinds of test:**
   - shape: JUnit, over the stamped classes that `fortress.bytecodes.expanded.directory` writes: the trigger fired; the entries' descriptors; no `make` in a loop;
   - values: harness tests in `ProjectFortress/one_library_tests/`, with walk's twins in `ProjectFortress/tests/` where walk runs them.
@@ -320,7 +323,7 @@ The rung table, with each rung's dependencies, earliest batch and size, and the 
 - **L3a, entries in stamped classes** (sections 3.4 and 3.6), with the code generator's entries of document 1, section 4.11, and the general read.
 - **L4a, the one-slot store** (section 4), with document 3's S2: the store's type at a flat `E`, the helpers through the template, the immutable arrays, the removal of the hand-written `RR64` path, the question measured on C5.
 - **L2b, multi-slot values in stamped code** (section 3.5).
-- **L4b, the multi-slot store** (section 4.2), with document 3's S3: `CC64` arrays, the whole-element check, the layouts measured at `CC64`.
+- **L4b, the multi-slot store** (sections 4.1 and 4.2), with document 3's S3: the accessor class of a layout, `CC64` arrays, the whole-element check, the layouts measured at `CC64`.
 - **L3b, stamped fields** (section 3.4).
 - **V7, the views protocol** (section 3.6).
 - **F8l, F8i-a and F8i-b**, fork 8's residue (section 9).
@@ -371,8 +374,8 @@ Review-queue item 661 places fork 8's residue, with 8c declined by P-190, inside
 
 ## Sources
 
-- POSITIONS: P-27, P-84, P-180, P-190, P-191, P-192.
-- FACTS: F-18, F-129, F-302, F-333, F-497, F-500, F-502, F-510, F-511.
+- POSITIONS: P-27, P-84, P-180, P-190, P-191, P-192, P-196, P-199, P-200.
+- FACTS: F-18, F-129, F-302, F-333, F-497, F-500, F-502, F-510, F-511, F-521, F-544.
 - `reviews/representation-design-review-2026-12-13.md`, sections 1 to 5; `00-rungs.md`.
 - `perf-probes/unboxing-sliceH/REPORT.md`, sections 1, 2, 3, 6, 7, 10 and 11, decisions 1 and 2, "Rules for the skills"; `perf-probes/unboxing-slice3/REPORT.md`, sections 1 to 4 and decision 1; `perf-probes/unboxing-slice2/REPORT.md`, section 2, item 4, and its fact 5; `perf-probes/unboxing-plan/PLAN.md`, sections 2, 4 and 6; `reviews/array-design-decisions-2026-12-12.md`, sections 0, 1.6, 2, 3, 6, 8, 9 and 10; `reviews/array-store-memory-model-2026-12-13.md`, sections 1 and 2.2; review-queue item 661; `coordinator/BOOT.md`.
 - The code, at `5f0e12f1b2`: `runtimeSystem/InstantiatingClassloader.java`; `runtimeSystem/Instantiater.java`; `runtimeSystem/Transaction.java`; `compiler/runtimeValues/FortressArrayStore.java`; `compiler/codegen/ManglingClassWriter.java`; `compiler/codegen/CodeGen.java`; `compiler/OverloadSet.java`; `compiler/optimization/Unbox.java`; `ProjectFortress/LibraryBuiltin/NativeArray.fss`; `Library/FortressLibrary.fss`.
