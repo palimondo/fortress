@@ -630,7 +630,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
 
         String extendedJavaClass =
-            exportsExecutable ? "com/sun/fortress/runtimeSystem/BaseTask" :
+            exportsExecutable ? NamingCzar.fortressBaseTask :
                                 NamingCzar.fortressComponent ;
 
         cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER,
@@ -728,10 +728,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitCode();
 
         // new packageAndClassName()
-        mv.visitTypeInsn(NEW, "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup");
+        mv.visitTypeInsn(NEW, NamingCzar.fortressTaskRunnerGroup);
         mv.visitInsn(DUP);
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", "getNumThreads", "()I");
-        mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup",
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "getNumThreads", "()I");
+        mv.visitMethodInsn(INVOKESPECIAL, NamingCzar.fortressTaskRunnerGroup,
                            "<init>",
                            "(I)V");
 
@@ -741,7 +741,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                            "<init>",
                            "()V");
         mv.visitMethodInsn(INVOKEVIRTUAL, 
-                           "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup",                           
+                           NamingCzar.fortressTaskRunnerGroup,                           
                            "invoke",
                            "(Ljava/util/concurrent/ForkJoinTask;)Ljava/lang/Object;");
         mv.visitInsn(POP);
@@ -753,7 +753,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          mv.visitCode();
 
          mv.visitVarInsn(ALOAD, mv.getThis());
-         mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", "setTask", "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
+         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "setTask", "(" + NamingCzar.descFortressBaseTask + ")V");
 
          mv.visitVarInsn(ALOAD, mv.getThis());
          // Call through to static run method in this component.
@@ -762,7 +762,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          // Discard the FVoid that results
          mv.visitInsn(POP);
          mv.visitVarInsn(ALOAD, mv.getThis());
-         mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/runtimeSystem/BaseTask", "printStatistics", "()V");
+         mv.visitMethodInsn(INVOKEVIRTUAL, NamingCzar.fortressBaseTask, "printStatistics", "()V");
          voidEpilogue();
     }
 
@@ -2659,7 +2659,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * inside the arm comes first.
      */
     private void runArmInLine(Expr arm, Type domain, int gammaHigh, int gammaLow, String task) {
-        final String baseTaskDesc = Naming.internalToDesc(NamingCzar.fortressBaseTask);
+        final String baseTaskDesc = NamingCzar.descFortressBaseTask;
         int saved = mv.createCompilerLocal("armInLine$saved", baseTaskDesc);
         mv.visitVarInsn(ILOAD, gammaHigh);
         mv.visitVarInsn(ILOAD, gammaLow);
@@ -2980,15 +2980,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /** The body of an atomic block and its commit, inside the transaction that forAtomicBlock began. */
     public void forAtomicBlockHelper(Block x) {
         forBlockHelper(x);
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", 
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, 
                            "endTransaction", "()V");
-    }
-
-    // For debugging        
-    public void printString(CodeGenMethodVisitor mv, String s) {
-        mv.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
-        mv.visitLdcInsn(s);
-        mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V");
     }
 
     public void forAtomicBlock(Block x) {
@@ -3000,7 +2993,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         mv.visitLabel(startOver);
         mv.visitMethodInsn(INVOKESTATIC, 
-                           "com/sun/fortress/runtimeSystem/BaseTask", 
+                           NamingCzar.fortressBaseTask, 
                            "startTransaction", "()V");     
         mv.visitLabel(start);
         mv.atomicDepth++;
@@ -3017,10 +3010,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Exception Handler: the transaction ends.  leaveTransaction returns for an abort of
         // this block's own transaction, and throws on what leaves the block.
         mv.visitLabel(handler);
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", 
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, 
                            "leaveTransaction", "(Ljava/lang/Throwable;)V");
         // Wait a randomized exponential amount of time after an error
-        mv.visitMethodInsn(INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask",
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask,
                            "delayTransaction", "()V");
         mv.visitJumpInsn(GOTO, startOver);
 
@@ -4963,7 +4956,28 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 "make",
                 sig);
     }
-    
+
+    /**
+     * The class that the code generator writes for a function expression, a local function or a
+     * task, named stem: where its code names the free type variables fvts, a template over them,
+     * the class stem⟦T1,...,Tn⟧ written to the file stem⟦⟧ with translation data that gives each
+     * Ti as a type parameter, which the class loader reads to instantiate it; else the class stem
+     * itself, with no data.
+     */
+    private static PCNforClosure templateOverFreeTypes(String stem, BASet<VarType> fvts) {
+        PCNforClosure names = new PCNforClosure();
+        names.PCN = stem;
+        names.PCNOuter = stem;
+        if (fvts != null && fvts.size() > 0) {
+            names.PCN += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
+            names.PCNOuter += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
+            names.xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
+            for (VarType v : fvts)
+                names.xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
+        }
+        return names;
+    }
+
     public void forFnExpr(FnExpr x) {
         debug("forFnExpr ", x);
         FnHeader header = x.getHeader();
@@ -4989,18 +5003,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         cg.cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
 
-        String className = NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), x.getInfo().getSpan(),
-                                                            closureClassNames);
-        String classFileName = className;
-        Naming.XlationData xldata = null;
-        if (fvts.size() > 0) {
-            // TODO Need to use proper conventions for this.
-            className += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
-            classFileName += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
-            xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
-            for (VarType v : fvts)
-                xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
-        }
+        PCNforClosure names = templateOverFreeTypes(
+            NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), x.getInfo().getSpan(),
+                                            closureClassNames), fvts);
+        String className = names.PCN;
         debug("forFnExpr className = ", className, " desc = ", desc);
         cg.lexEnv = cg.createTaskLexEnvVariables(className, freeVars);
         cg.cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER,
@@ -5028,7 +5034,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.castToTypeBelow(body, rt);
 
         cg.methodReturnAndFinish();
-        cg.cw.dumpClass(classFileName, xldata);
+        cg.cw.dumpClass(names.PCNOuter, names.xldata);
         constructWithFreeVars(className, freeVars, init);
     }
 
@@ -5145,17 +5151,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         cg.cw.visitSource(NodeUtil.getSpan(f).begin.getFileName(), null);
 
-        String className = NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), f.getInfo().getSpan(),
-                                                            closureClassNames);
-        String classFileName = className;
-        Naming.XlationData xldata = null;
-        if (fvts.size() > 0) {
-            className += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
-            classFileName += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
-            xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
-            for (VarType v : fvts)
-                xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
-        }
+        PCNforClosure names = templateOverFreeTypes(
+            NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), f.getInfo().getSpan(),
+                                            closureClassNames), fvts);
+        String className = names.PCN;
         debug("forLetFn className = ", className, " desc = ", desc);
 
         cg.lexEnv = cg.createTaskLexEnvVariables(className, freeVars);
@@ -5181,7 +5180,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.castToTypeBelow(body, rt);
 
         cg.methodReturnAndFinish();
-        cg.cw.dumpClass(classFileName, xldata);
+        cg.cw.dumpClass(names.PCNOuter, names.xldata);
         constructWithFreeVars(className, freeVars, init);
         return className;
     }
@@ -6823,9 +6822,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Call task superclass constructor
         mv.visitVarInsn(ALOAD, mv.getThis());
 
-        mv.visitMethodInsn(INVOKESTATIC, baseClass, "getCurrentTask", "()Lcom/sun/fortress/runtimeSystem/BaseTask;");
+        mv.visitMethodInsn(INVOKESTATIC, baseClass, "getCurrentTask", "()" + NamingCzar.descFortressBaseTask);
         mv.visitMethodInsn(INVOKESPECIAL, baseClass,
-                           "<init>", "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
+                           "<init>", "(" + NamingCzar.descFortressBaseTask + ")V");
 
         // mv.visitVarInsn(ALOAD, mv.getThis());
 
@@ -6852,10 +6851,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // Call task superclass constructor
         mv.visitVarInsn(ALOAD, mv.getThis());
-
-        //        mv.visitMethodInsn(INVOKESTATIC, baseClass, "getCurrentTask", "()Lcom/sun/fortress/runtimeSystem/BaseTask;");
-        //        mv.visitMethodInsn(INVOKESPECIAL, baseClass,
-        //                           "<init>", "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
 
         mv.visitMethodInsn(INVOKESPECIAL, baseClass, "<init>", "()V");
         // mv.visitVarInsn(ALOAD, mv.getThis());
@@ -6895,9 +6890,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         mv.visitVarInsn(ALOAD, mv.getThis());
         mv.visitMethodInsn(INVOKESTATIC, 
-                           "com/sun/fortress/runtimeSystem/BaseTask",
+                           NamingCzar.fortressBaseTask,
                            "setTask", 
-                           "(Lcom/sun/fortress/runtimeSystem/BaseTask;)V");
+                           "(" + NamingCzar.descFortressBaseTask + ")V");
 
         // Nothing stays on the operand stack across the arm's body: a try or
         // an atomic block in it branches from a handler, which clears the stack.
@@ -6944,16 +6939,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     // Caveat: We create separate taskClasses for every task
     public String delegate(Expr x, String result, String init, List<VarCodeGen> freeVars, BASet<VarType> fvts) {
 
-        String className = NamingCzar.gensymTaskName(packageAndClassName, taskClasses);
-        String classFileName = className;
-        Naming.XlationData xldata = null;
-        if (fvts != null && fvts.size() > 0) {
-            className += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
-            classFileName += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
-            xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
-            for (VarType v : fvts)
-                xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
-        }
+        PCNforClosure names = templateOverFreeTypes(NamingCzar.gensymTaskName(packageAndClassName, taskClasses), fvts);
+        String className = names.PCN;
 
         debug("delegate creating class ", className, " node = ", x,
               " constructor type = ", init, " result type = ", result);
@@ -6975,7 +6962,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.generateTaskCompute(className, x, result);
         cg.generateTaskTraceName(className);
 
-        cg.cw.dumpClass(classFileName, xldata);
+        cg.cw.dumpClass(names.PCNOuter, names.xldata);
 
         this.lexEnv = restoreFromTaskLexEnv(cg.lexEnv, this.lexEnv);
         return className;
@@ -8189,23 +8176,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /** Supposed to be called with nested codegen context. */
-    private void generateVarDeclInnerClass(VarDecl x, String classFile, String tyName, final Expr exp,
+    private void generateVarDeclInnerClass(VarDecl x, String classFile, Type ty, final Expr exp,
                                            boolean isMutable) {
         final CodeGen cg = this;
-        generateVarDeclInnerClass(x, classFile, tyName, isMutable,
+        generateVarDeclInnerClass(x, classFile, ty, isMutable,
                                   new Runnable() { public void run() { exp.accept(cg); } });
     }
 
     /** Supposed to be called with nested codegen context.  pushValue emits
      *  the code that leaves the variable's value on the stack. */
-    private void generateVarDeclInnerClass(VarDecl x, String classFile, String tyName,
+    private void generateVarDeclInnerClass(VarDecl x, String classFile, Type ty,
                                            boolean isMutable, Runnable pushValue) {
+        String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
         // A mutable variable's singleton field holds a MutableFValue cell and
         // the value lives in the cell, so the field is written only here in
         // <clinit> and stays final (VarCodeGen.MutableStaticBinding).
         String fieldDesc = isMutable
             ? NamingCzar.descFortressMutableFValueInternal
-            : Naming.internalToDesc(tyName);
+            : NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD);
         int fieldAccess = ACC_PUBLIC + ACC_STATIC + ACC_FINAL;
         cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
@@ -8223,7 +8211,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         if (isMutable) {
             mv.visitMethodInsn(INVOKESTATIC,
-                               "com/sun/fortress/compiler/runtimeValues/MutableFValue",
+                               NamingCzar.internalFortressMutableFValue,
                                "make",
                                "(" + NamingCzar.descFortressAny + ")" +
                                NamingCzar.descFortressMutableFValueInternal);
@@ -8251,9 +8239,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Expr exp = oinit.unwrap();
         boolean isMutable = lv.isMutable();
         String classFile = NamingCzar.jvmClassForToplevelDecl(var, packageAndClassName);
-        String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
         debug("VarDeclPrePass ", var, " : ", ty, " = ", exp);
-        new CodeGen(this).generateVarDeclInnerClass(v, classFile, tyName, exp, isMutable);
+        new CodeGen(this).generateVarDeclInnerClass(v, classFile, ty, exp, isMutable);
     }
 
     /** A name of a tuple binding written as the wildcard _, which binds
@@ -8296,23 +8283,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             debug("VarDecl ", v, " binds no name.");
             return;
         }
-        String tupleTyName = NamingCzar.jvmTypeDesc(tupleTy, thisApi(), Flatten.Role.CLASS);
-        final String holderDesc = Naming.internalToDesc(tupleTyName);
+        final String holderDesc = NamingCzar.jvmTypeDesc(tupleTy, thisApi(), Flatten.Role.FIELD);
         final String tupleDesc = NamingCzar.makeTupleDescriptor(tupleTy, thisApi(), false);
         String[] elementTypeDescs = NamingCzar.makeTupleElementDescriptors(tupleTy, thisApi());
         debug("VarDeclPrePass tuple ", lhs, " : ", tupleTy, " = ", exp);
-        new CodeGen(this).generateVarDeclInnerClass(v, holderClass, tupleTyName, exp, false);
+        new CodeGen(this).generateVarDeclInnerClass(v, holderClass, tupleTy, exp, false);
         for (int i = 0; i < lhs.size(); i++) {
             LValue lv = lhs.get(i);
             if (isWildcard(lv)) continue;
             Id var = lv.getName();
             Type ty = (Type)lv.getIdType().unwrap();
             String classFile = NamingCzar.jvmClassForToplevelDecl(var, packageAndClassName);
-            String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
             final String getter = InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i);
             final String getterDesc = "()" + Naming.internalToDesc(elementTypeDescs[i]);
             final CodeGen cg = new CodeGen(this);
-            cg.generateVarDeclInnerClass(v, classFile, tyName, lv.isMutable(), new Runnable() {
+            cg.generateVarDeclInnerClass(v, classFile, ty, lv.isMutable(), new Runnable() {
                 public void run() {
                     cg.mv.visitFieldInsn(GETSTATIC, holderClass,
                                          NamingCzar.SINGLETON_FIELD_NAME, holderDesc);
@@ -8340,14 +8325,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id var = lv.getName();
         Type ty = (Type)lv.getIdType().unwrap();
         String classFile = NamingCzar.jvmClassForToplevelDecl(var, packageAndClassName);
-        String tyName = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS);
         addStaticVar(
             lv.isMutable()
                 ? new VarCodeGen.MutableStaticBinding(var, ty, classFile,
-                                                      NamingCzar.SINGLETON_FIELD_NAME, tyName)
+                                                      NamingCzar.SINGLETON_FIELD_NAME,
+                                                      NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS))
                 : new VarCodeGen.StaticBinding(var, ty, classFile,
                                                NamingCzar.SINGLETON_FIELD_NAME,
-                                               Naming.internalToDesc(tyName)));
+                                               NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD)));
     }
 
     /** Whether an imported top-level variable is declared mutable by the api

@@ -354,12 +354,15 @@ public abstract class BaseTask extends FortressExecutable {
         ftr.incRetries();
     }
 
+    /** The transaction that the current thread runs in: its compiled task's, or null outside an
+     *  atomic block and off the compiled pool.  The one answer to whether a transaction runs:
+     *  inATransaction reads it, for compiled code and for abort (nativeHelpers.runtime), and
+     *  compiled code and an array's store (FortressArrayStore) read it here. */
     public static Transaction getCurrentTransaction() {
-        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
-        if (debug) debug("getCurrentTransaction: ftr = " + ftr );
-        if (ftr.getTask() != null)
-            return ftr.getTask().transaction();
-        else return null;
+        Thread thread = Thread.currentThread();
+        BaseTask task = thread instanceof FortressTaskRunner ? ((FortressTaskRunner) thread).task : null;
+        if (debug) debug("getCurrentTransaction: thread = " + thread + " task = " + task);
+        return task == null ? null : task.transaction();
     }
 
     public static BaseTask getCurrentTask() {
@@ -369,13 +372,7 @@ public abstract class BaseTask extends FortressExecutable {
     }
 
     public static boolean inATransaction() {
-        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
-        if (debug) debug("inATransaction: ftr = " + ftr + " task = " + ftr.getTask());
-
-        if (ftr.getTask() != null) 
-            if (ftr.getTask().transaction() != null)
-                return true;
-        return false;
+        return getCurrentTransaction() != null;
     }
 
     public static void setTask(BaseTask t) {

@@ -165,6 +165,14 @@ public class NamingCzar {
 
     // Base class for tasks
     public static final String fortressBaseTask = "com/sun/fortress/runtimeSystem/BaseTask";
+    public static final String descFortressBaseTask = Naming.internalToDesc(fortressBaseTask);
+
+    // A task's transaction
+    public static final String fortressTransaction = "com/sun/fortress/runtimeSystem/Transaction";
+    public static final String descFortressTransaction = Naming.internalToDesc(fortressTransaction);
+
+    // The pool that runs a program's tasks
+    public static final String fortressTaskRunnerGroup = "com/sun/fortress/runtimeSystem/FortressTaskRunnerGroup";
 
     // Base class for misc RTS routines
     public static final String miscCodegen = "com/sun/fortress/runtimeSystem/MiscCodegenFunctions";
@@ -246,8 +254,9 @@ public class NamingCzar {
 
     public static final String voidToFortressVoid = Naming.makeMethodDesc("", descFortressVoid);
 
-    public static final String descFortressMutableFValueInternal =
-        "Lcom/sun/fortress/compiler/runtimeValues/MutableFValue;" ;
+    // A mutable variable's cell
+    public static final String internalFortressMutableFValue = "com/sun/fortress/compiler/runtimeValues/MutableFValue";
+    public static final String descFortressMutableFValueInternal = Naming.internalToDesc(internalFortressMutableFValue);
 
     private static final List<String> extendsObject =
         Collections.singletonList(internalObject);

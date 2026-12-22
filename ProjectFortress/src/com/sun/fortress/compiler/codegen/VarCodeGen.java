@@ -226,7 +226,7 @@ public abstract class VarCodeGen {
             return new FieldVar(id, fortressType, packageAndClassName, objectFieldName, classDesc) {
                 public void assignValue(CodeGenMethodVisitor mv) {
                     mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-                                       "com/sun/fortress/compiler/runtimeValues/MutableFValue",
+                                       NamingCzar.internalFortressMutableFValue,
                                        "make",
                                        "(" + NamingCzar.descFortressAny + ")" + classDesc);
                     super.assignValue(mv);
@@ -459,12 +459,12 @@ public abstract class VarCodeGen {
             mv.visitMethodInsn(Opcodes.INVOKESTATIC,
                                NamingCzar.fortressBaseTask,
                                "getCurrentTransaction",
-                               "()Lcom/sun/fortress/runtimeSystem/Transaction;");
+                               "()" + NamingCzar.descFortressTransaction);
             if (access.takesValue) mv.visitInsn(Opcodes.SWAP);
             cell.pushCell(mv);
             if (access.takesValue) mv.visitInsn(Opcodes.SWAP);
             mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                               "com/sun/fortress/runtimeSystem/Transaction",
+                               NamingCzar.fortressTransaction,
                                access.txMethod,
                                access.txDesc);
         }
@@ -476,7 +476,7 @@ public abstract class VarCodeGen {
             cell.pushCell(mv);
             if (access.takesValue) mv.visitInsn(Opcodes.SWAP);
             mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
-                               "com/sun/fortress/compiler/runtimeValues/MutableFValue",
+                               NamingCzar.internalFortressMutableFValue,
                                access.cellMethod,
                                access.cellDesc);
         }
@@ -510,10 +510,10 @@ public abstract class VarCodeGen {
             this.captured = captured;
             this.namedInABlock = namedInABlock;
             this.declarationDepth = cg.mv.atomicDepth;
-            cg.mv.visitTypeInsn(Opcodes.NEW, "com/sun/fortress/compiler/runtimeValues/MutableFValue");
+            cg.mv.visitTypeInsn(Opcodes.NEW, NamingCzar.internalFortressMutableFValue);
             cg.mv.visitInsn(Opcodes.DUP);
             cg.mv.visitMethodInsn(Opcodes.INVOKESPECIAL,
-                                  "com/sun/fortress/compiler/runtimeValues/MutableFValue",
+                                  NamingCzar.internalFortressMutableFValue,
                                   "<init>",
                                   "()V");
             cg.mv.visitVarInsn(Opcodes.ASTORE, offset);
@@ -531,13 +531,6 @@ public abstract class VarCodeGen {
             return CellRoute.CELL;
         }
 
-        // For Debugging
-        public void printString(CodeGenMethodVisitor mv, String s) {
-            mv.visitFieldInsn(Opcodes.GETSTATIC, "java/lang/System", "out", "Ljava/io/PrintStream;");
-            mv.visitLdcInsn(s);
-            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, "java/io/PrintStream", "println", "(Ljava/lang/String;)V");
-        }
-    
         public void assignValue(CodeGenMethodVisitor mv) {
             emitCellAccess(mv, CellAccess.WRITE, this::pushHandle, route(mv));
         }
@@ -685,14 +678,14 @@ public abstract class VarCodeGen {
     public static class BaseTaskVar extends ParamVar {
         public BaseTaskVar(CodeGen cg) {
             super(NodeFactory.makeId(NodeFactory.internalSpan, "ParentTask"),
-                  NodeFactory.makeVarType(NodeFactory.internalSpan, NodeFactory.makeId(NodeFactory.internalSpan, "com/sun/fortress/runtimeSystem/BaseTask")),
+                  NodeFactory.makeVarType(NodeFactory.internalSpan, NodeFactory.makeId(NodeFactory.internalSpan, NamingCzar.fortressBaseTask)),
                   cg);
         }
 
          public void pushValue(CodeGenMethodVisitor mv) {
-             mv.visitMethodInsn(Opcodes.INVOKESTATIC, "com/sun/fortress/runtimeSystem/BaseTask", 
+             mv.visitMethodInsn(Opcodes.INVOKESTATIC, NamingCzar.fortressBaseTask, 
                           "getCurrentTask",
-                          "()Lcom/sun/fortress/runtimeSystem/BaseTask;");
+                          "()" + NamingCzar.descFortressBaseTask);
          }
     }
 

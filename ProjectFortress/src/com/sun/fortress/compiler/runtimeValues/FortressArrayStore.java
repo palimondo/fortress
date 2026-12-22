@@ -4,7 +4,6 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 
 import com.sun.fortress.runtimeSystem.BaseTask;
-import com.sun.fortress.runtimeSystem.FortressTaskRunner;
 import com.sun.fortress.runtimeSystem.Transaction;
 
 import fortress.AnyType.Any;
@@ -31,11 +30,6 @@ public final class FortressArrayStore {
         return elements.length;
     }
 
-    /** The transaction of the current compiled task, or null outside one and off the compiled pool. */
-    private static Transaction transaction() {
-        return Thread.currentThread() instanceof FortressTaskRunner ? BaseTask.getCurrentTransaction() : null;
-    }
-
     /** A transaction stores its writes when it commits, so an index is checked before it is written. */
     private void checkIndex(int i) {
         if (i < 0 || i >= elements.length)
@@ -43,7 +37,7 @@ public final class FortressArrayStore {
     }
 
     public Object get(int i) {
-        Transaction t = transaction();
+        Transaction t = BaseTask.getCurrentTransaction();
         Object r = t == null ? ELEMENT.getVolatile(elements, i) : t.TXReadSlot(elements, i);
         if (r == null) throw new IllegalStateException("Access to uninitialized element " + i + " of an array");
         return r;
@@ -51,7 +45,7 @@ public final class FortressArrayStore {
 
     public void put(int i, Object v) {
         checkIndex(i);
-        Transaction t = transaction();
+        Transaction t = BaseTask.getCurrentTransaction();
         if (t == null) ELEMENT.setVolatile(elements, i, v);
         else t.TXWriteSlot(elements, i, (Any) v);
     }
@@ -59,7 +53,7 @@ public final class FortressArrayStore {
     /** Initialises element i to v where it holds nothing yet, and answers whether it did. */
     public boolean init(int i, Object v) {
         checkIndex(i);
-        Transaction t = transaction();
+        Transaction t = BaseTask.getCurrentTransaction();
         if (t == null) return ELEMENT.compareAndSet(elements, i, null, v);
         if (t.TXReadSlot(elements, i) != null) return false;
         t.TXWriteSlot(elements, i, (Any) v);

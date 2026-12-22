@@ -95,14 +95,6 @@ public class FortressTaskRunner extends ForkJoinWorkerThread {
         return runner.task;
     }
 
-    public static Transaction transaction() {
-        return getTask().transaction();
-    }
-
-    public static boolean inATransaction() {
-        return transaction() != null;
-    }
-
     public void setTask(BaseTask t) {
         task = t;
     }
