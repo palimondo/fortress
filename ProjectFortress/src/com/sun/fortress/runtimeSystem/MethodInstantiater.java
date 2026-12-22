@@ -220,14 +220,15 @@ public class MethodInstantiater extends MethodVisitor {
                 mv.visitLdcInsn(s);
             } else if (op.equals(Naming.natMethod)) {
                 // s is the instantiated size between oxfords, its operations
-                // computed by Naming.sizeOp (Naming.foldSize); one that sizeOp
-                // leaves uncomputed, a power at a negative exponent, is a size of
-                // no kind (Naming.sizeOutOfKind), and the instance is refused here,
-                // with an Error, as the loader refuses one whose size is outside its
-                // kind (Naming.refusedInstance). A size read as a value is a ZZ32
+                // computed where the name was translated (InstantiationMap,
+                // Naming.foldSize); one that Naming.sizeOp leaves uncomputed, as a
+                // power at a negative exponent, is a size of no kind
+                // (Naming.sizeOutOfKind), and the instance is refused here, with an
+                // Error, as the loader refuses one whose size is outside its kind
+                // (Naming.refusedInstance). A size read as a value is a ZZ32
                 // (P-173), whose values are an int parameter's, and one beyond it
                 // raises IntegerOverflow there.
-                String size = Naming.foldSize(s.substring(1, s.length() - 1), null);
+                String size = s.substring(1, s.length() - 1);
                 BigInteger bi;
                 try {
                     bi = new BigInteger(size);
