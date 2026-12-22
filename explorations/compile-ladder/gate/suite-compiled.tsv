@@ -83,6 +83,7 @@ tests/DottedMethodMeetGenericObjectBoxWalk.fss	one
 tests/DottedMethodMeetGenericObjectInstancesWalk.fss	one
 tests/DottedMethodMeetGenericObjectPairWalk.fss	one
 tests/DottedMethodMeetGenericObjectTraitWalk.fss	one
+tests/DottedMethodMeetOwnAnyBesideTwoParamsWalk.fss	one
 tests/DottedMethodMeetOwnWiderWalk.fss	one
 tests/DottedMethodMeetTraitOwnWiderWalk.fss	one
 tests/DottedMethodScopeInheritance.fss	one
