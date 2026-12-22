@@ -1,0 +1,10 @@
+(* An instance of an imported api's trait that gives its two operator parameters, each with a method of one fixity, the same operator is refused (Specification/basic/trait-parameters.tex, section "Operator Parameters", restriction 1). *)
+component OprParamImportedOneOperatorTwice
+import OprParamImportedTrait.{...}
+export Executable
+
+object O extends Q2[\OTIMES, OTIMES\] end
+
+run(): () = println("loaded")
+
+end

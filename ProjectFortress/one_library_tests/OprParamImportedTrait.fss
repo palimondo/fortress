@@ -1,0 +1,14 @@
+(* The component of OprParamImportedTrait. *)
+component OprParamImportedTrait
+export OprParamImportedTrait
+
+trait Baz[\opr OP\]
+    opr OP(self, y: ZZ32): ZZ32 = y
+end
+
+trait Q2[\opr OPA, opr OPB\]
+    opr OPA(self, o: ZZ32): String = "OPA"
+    opr OPB(self, o: ZZ32): String = "OPB"
+end
+
+end

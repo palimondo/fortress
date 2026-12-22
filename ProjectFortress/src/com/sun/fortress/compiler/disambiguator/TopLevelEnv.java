@@ -424,15 +424,8 @@ public class TopLevelEnv extends NameEnv {
             }
         }
     };
-    
-    Lambda<Pair<ApiIndex,ParametricOperator>, ParametricOperator> second = new Lambda<Pair<ApiIndex,ParametricOperator>, ParametricOperator>(){
-        @Override
-        public ParametricOperator value(Pair<ApiIndex, ParametricOperator> p) {
-            return p.second();
-        }
-    };
 
-    
+
     public Set<IdOrOp> explicitFunctionNames(IdOrOp name) {
         // Add fns/ops from this component
         Set<IdOrOp> current = (_current.functions().containsFirst(name)) ?
@@ -486,16 +479,23 @@ public class TopLevelEnv extends NameEnv {
         return CollectUtil.asSet(results);
     }
 
+    /**
+     * The operator methods named by an opr parameter of their trait or object, each with its
+     * unambiguous name: the unit's own, and each imported api's, both names qualified with that
+     * api as an imported function's are (unambiguousFunctionNames).
+     */
     @Override
     public Set<Pair<Op, Op>> getParametricOperators() {
-        Iterable<ParametricOperator> pOps = IterUtil.compose(_current.parametricOperators(), IterUtil.map(onDemandParametricOps(), second));
-        Iterable<Pair<Op,Op>> pairs = IterUtil.map(pOps, new Lambda<ParametricOperator, Pair<Op, Op>>(){
-            @Override
-            public Pair<Op, Op> value(ParametricOperator p) {
-                return Pair.make(p.name(), (Op) p.unambiguousName());
-            }
-        });
-        return CollectUtil.asSet(pairs);
+        Set<Pair<Op, Op>> pairs = new HashSet<Pair<Op, Op>>();
+        for (ParametricOperator p : _current.parametricOperators()) {
+            pairs.add(Pair.make(p.name(), (Op) p.unambiguousName()));
+        }
+        for (Pair<ApiIndex, ParametricOperator> ap : onDemandParametricOps()) {
+            APIName api = ap.first().ast().getName();
+            ParametricOperator p = ap.second();
+            pairs.add(Pair.make((Op) addApi.value(api, p.name()), (Op) addApi.value(api, p.unambiguousName())));
+        }
+        return pairs;
     }
     
     @Override

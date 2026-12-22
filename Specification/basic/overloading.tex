@@ -96,6 +96,14 @@ must satisfy the overloading rules
 with every operator declaration in the same component.
 
 \note{This restriction will be relaxed.}
+\revision{revival-opr-parameter-reach}{The paragraph and its note are kept as the
+Working Draft of February 2011 wrote them, and the revival relaxes the
+restriction as the note announces (\secref{opr-ident}): such a method is
+checked at each instance that the component makes, at the operator that the
+instance passes, and with every operator declaration of the component only
+where no instance fixes the operator.
+An API makes no instance, so it is held to the restriction as written at every
+operator that it declares.}
 
 Declarations with the same functional name may have different static
 parameters, or some of them may have static parameters and others none.

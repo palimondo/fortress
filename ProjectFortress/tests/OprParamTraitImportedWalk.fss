@@ -1,0 +1,12 @@
+(* A component that imports an api declaring a trait with an operator parameter's method loads and runs its calls (Specification/basic/trait-parameters.tex, section "Operator Parameters"; components/source-code.tex, section "Import Statements"). *)
+component OprParamTraitImportedWalk
+import OprParamTraitImportedWalkApi.{...}
+export Executable
+
+run(): () = do
+    assert(seven(), 7, "seven(), of the api that declares Baz")
+    assert("a" OTIMES "b", "the api's OTIMES", "the api's OTIMES, beside Caz's operator parameter of that name")
+    println("PASS")
+end
+
+end

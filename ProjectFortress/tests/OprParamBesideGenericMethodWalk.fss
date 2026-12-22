@@ -1,0 +1,22 @@
+(* An operator parameter's method of a trait that its component instantiates nowhere is held to the overloading rules beside an operator method that has a static parameter of its own in a trait that it excludes, so the program loads and runs (Specification/basic/trait-parameters.tex, section "Operator Parameters"; basic/overloading.tex, section "Principles of Overloading"). *)
+component OprParamBesideGenericMethodWalk
+export Executable
+
+object Tok end
+
+trait Baz[\opr OP\] excludes { Daz, String, HasRank }
+    opr OP(self, y: Tok): ZZ32 = 1
+end
+
+trait Daz
+    opr OTIMES[\T extends Tok\](self, y: T): ZZ32 = 3
+end
+
+object Dee extends Daz end
+
+run(): () = do
+    assert(Dee OTIMES Tok, 3, "Dee OTIMES Tok")
+    println("PASS")
+end
+
+end

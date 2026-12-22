@@ -46,6 +46,7 @@ import com.sun.fortress.nodes_util.NodeFactory
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.nodes_util.Span
+import com.sun.fortress.nodes_util.TypeInstances
 import com.sun.fortress.parser_util.IdentifierUtil
 import com.sun.fortress.repository.ProjectProperties
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
@@ -709,48 +710,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       else oprInstancesWalked
     }
 
+    /* The instances that the unit makes (TypeInstances, which walk's load check reads too) of a
+     * trait or object with an opr static parameter, each place once. */
     private def oprInstancesWalked: List[(TraitIndex, List[StaticArg], Span, List[StaticParam])] = {
-      var found = List[(TraitIndex, List[StaticArg], Span, List[StaticParam])]()
       val seen = scala.collection.mutable.Set[String]()
-      def add(name: IdOrOp, args: JavaList[StaticArg], at: Span, scope: List[StaticParam]): Unit = name match {
-        case id: Id if !args.isEmpty => toOption(typeAnalyzer.traits.typeCons(id)) match {
+      toListFromImmutable(TypeInstances.of(compilation_unit.ast)).flatMap(i =>
+        toOption(typeAnalyzer.traits.typeCons(i.name)) match {
           case Some(ti: TraitIndex) if !oprParameterTexts(ti.staticParameters).isEmpty &&
-                                       ti.staticParameters.size == args.size &&
-                                       seen.add(NU.nameString(id) + " " + at) =>
-            found = (ti, toListFromImmutable(args), at, scope) :: found
-          case _ =>
-        }
-        case _ =>
-      }
-      def entries(clause: JavaList[TraitTypeWhere], scope: List[StaticParam]): Unit =
-        for (tw <- toListFromImmutable(clause)) tw.getBaseType match {
-          case tt: TraitType => add(tt.getName, tt.getArgs, NU.getSpan(tt), scope)
-          case _ =>
-        }
-      object finder extends Walker {
-        var scope = List[StaticParam]()
-        private def within(sparams: JavaList[StaticParam], node: Any): Any = {
-          val outer = scope
-          scope = scope ++ toListFromImmutable(sparams)
-          node match {
-            case d: TraitObjectDecl => entries(NU.getExtendsClause(d), scope)
-            case _ =>
-          }
-          super.walk(node)
-          scope = outer
-          node
-        }
-        override def walk(node: Any): Any = node match {
-          case d: TraitObjectDecl => within(NU.getStaticParams(d), node)
-          case f: FnDecl => within(NU.getStaticParams(f), node)
-          case o: ObjectExpr => entries(NU.getExtendsClause(o), scope) ; super.walk(node)
-          case r: FnRef => add(r.getOriginalName, r.getStaticArgs, NU.getSpan(r), scope) ; super.walk(node)
-          case v: VarRef => add(v.getVarId, v.getStaticArgs, NU.getSpan(v), scope) ; super.walk(node)
-          case _ => super.walk(node)
-        }
-      }
-      finder(compilation_unit.ast)
-      found.reverse
+                                       ti.staticParameters.size == i.args.size &&
+                                       seen.add(NU.nameString(i.name) + " " + i.at) =>
+            List((ti, toListFromImmutable(i.args), i.at, toListFromImmutable(i.scope)))
+          case _ => Nil })
     }
 
     private def oprParameterTexts(sparams: JavaList[StaticParam]): Set[String] =
@@ -775,10 +745,17 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     }
 
     /* The methods that the trait or object ti declares or inherits, as gatherMethods reads them
-     * with ti's static parameters bound. */
+     * with ti's static parameters bound. ti is named as the unit's trait table finds it: by its
+     * own name where the unit declares it, else by its name qualified with the api that declares
+     * it, as an instance names an imported api's trait. */
     private def providedBy(ti: TraitIndex): List[(JavaFunctional, StaticTypeReplacer, TraitType)] = {
       val ta = typeAnalyzer.extend(toListFromImmutable(ti.staticParameters), None)
-      toSet(allMethods(STypesUtil.declToTraitType(ti.ast), ta).secondSet).toList
+      val own = STypesUtil.declToTraitType(ti.ast)
+      val tt = if (toOption(typeAnalyzer.traits.typeCons(own.getName)).exists(_ eq ti)) own
+               else toSet(globalEnv.apis.keySet).find(a => globalEnv.lookup(a).typeConses.get(own.getName) eq ti) match {
+                 case Some(api) => NF.makeTraitType(NF.makeId(api, own.getName), own.getArgs)
+                 case None => own }
+      toSet(allMethods(tt, ta).secondSet).toList
     }
 
     /* An operator method whose name is an opr parameter of its trait or object must satisfy the

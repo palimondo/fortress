@@ -1,0 +1,10 @@
+(* A component that instantiates an imported api's trait with an operator parameter's method is checked and compiles (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
+component OprParamImportedInstance
+import OprParamImportedTrait.{...}
+export Executable
+
+object Qux extends Baz[\OCIRC\] end
+
+run(): () = println("PASS")
+
+end

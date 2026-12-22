@@ -23639,3 +23639,21 @@ rewritten
 note added
 
 | 1001 | a local variable declared without an initial value stops the code generator, `OptionUnwrapException`, also in a valid program that assigns before it reads, as `var x: ZZ32` then `x := 3` then `println x` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/variables.tex`, "Local Variable Declarations" | none | spec reader notes of 2026-11-15 | siblings: R-1154. `fortress compile` dies, `OptionUnwrapException` at `CodeGen.forLocalVarDecl` (`CodeGen.java:4464` at d9918f9098, `d.getRhs().unwrap()`); the checker accepts the program. Walk runs it and prints 3. The missing definite-assignment check is R-1154. Workaround: give each local variable its initial value where it is declared. full text: history, R-1001 |
+
+### Row 1520
+
+rewritten
+
+| 1520 | under walk with an empty cache, an `opr`-parameter method is judged against the library's operators, not only its own component's: `opr OP(self, y: ZZ32): ZZ32` in `trait Baz[\opr OP\] excludes { String, HasRank }` is refused by the library's `=(a: Any, b: Any): Boolean` once the program calls `=` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Operator Parameters" | explorations/reviews/operator-diamond-local-function-2026-12-18/probes/OdExclEq.fss | the operator diamond review | siblings: 342, 1486, 1502. Walk: 'fails the Return Type Rule: the first is more specific'. It pairs the uninstantiated method with each library operator that the program calls: juxtaposition in R-1486's probe, `+` in its OrphanSingle.fss. Judged so, no infix `opr`-parameter method that answers other than a Boolean is valid in a program that compares with `=`. The rule (also in the 2012 restart, with "This restriction will be relaxed") names "every operator declaration in the same component". |
+
+### Row 1571
+
+rewritten
+
+| 1571 | the compiled checker checks neither restriction on operator parameters at an instantiation written as a type: `f(x: Q[\OTIMES, OTIMES\])` for `trait Q[\opr OPA, opr OPB\]` with an infix method each compiles, and the run stops loading the instance's class, 'ClassFormatError: Duplicate method name' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Operator Parameters" | none | climb batch 42c rung D3 | siblings: 1512, 1548. The restrictions hold for any instantiation of the type; `OverloadingChecker.checkOprInstances` reads only an extends entry and a generic object's constructor with static arguments (`oprInstancesWalked`, `OverloadingChecker.scala:708-750`, at feb5bc1e70). Restriction 2 so too: `g(x: R[\OTIMES\])` for `object R[\opr ODOT\](v: ZZ32)` with infix `ODOT` and `OTIMES` methods. The same at 47ec9dd496, under both libraries. Walk loads the second and runs it. Programs SkTypeAnn and SkTypeAnnR2: `compile-ladder/rung-checker-operator-parameter-refusals/SKEPTIC.md`. |
+
+### Row 342
+
+rewritten
+
+| 342 | walk writes a component to its cache before it runs the overload check, and skips the check on a component it reads back, so a declaration-time overload rejection appears once, on a cold cache, and never again | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | `explorations/reviews/disk-caches-2026-12-22/scripts/e4-walk.sh` | run-c4 cold-cache probe | siblings: R-611. At e95e207f4e `Coins.fss`, a trait with its own `+`, prints 3 over the base build's filled caches; over an empty folder its first run is refused at load beside `FortressLibrary`'s `+`, and its second prints 3. `populateOne` caches the component (`interpreter/env/ComponentWrapper.java:112`) before building the environment that checks it (`:121`); a hit (`getCached`, `:53-57`) skips `:108-114`. The check against the library's declarations runs only when walk analyses the library again (`explorations/run-c4/cold-cache/CAPTURES.md`). Workaround: judge a load cold. full text: history, R-342 |

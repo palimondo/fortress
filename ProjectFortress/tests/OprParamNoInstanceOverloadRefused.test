@@ -1,0 +1,2 @@
+# An operator parameter's method of a trait instantiated nowhere is refused beside the component's OTIMES: walk and the compiled checker each name OTIMES and the Return Type Rule.
+load_exception_matches=(?s).*(OTIMES.*fails the Return Type Rule|For OTIMES,\\s+the return type of).*

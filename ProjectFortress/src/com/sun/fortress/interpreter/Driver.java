@@ -226,6 +226,9 @@ public class Driver {
         }
         BuildEnvironments.checkNumeralTypesWritten(components);
         BuildEnvironments.checkComprisesClauses(components, comp);
+        for (ComponentWrapper cw : components) {
+            BuildEnvironments.checkOprParameterMethodsUninstantiated((Component) cw.getCompilationUnit(), cw.getEnvironment());
+        }
         for (CUWrapper cw : components) {
             scanAllFunctionalMethods(cw.getEnvironment());
         }
