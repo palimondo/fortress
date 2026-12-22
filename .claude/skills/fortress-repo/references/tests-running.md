@@ -77,7 +77,7 @@ Run no whole suite, whatever your role: not after your last edit, and not after 
 - If you edited one of the fourteen components that `OneLibraryComponents.test` compiles, that test is one of them. Run it through `junit.sh` ("Compiled tests", below).
 - Do the four-thread atomic runs (`gate.md`) if `compiler.md` asks for them, and run the demos if "Outside the gate" does. They are not suites.
 - Quote each command and its verdict lines in your report, with the commit if your code is committed.
-- Where your brief asks for the whole suite that an edit or a fix reaches, names one for it, such as `ant testQuick`, or asks for a suite's verdict lines, run the tests above in its place. Say in your report that the suites are left to the gate.
+- Your brief may still ask for the whole suite that an edit or a fix reaches, name one, such as `ant testQuick`, or ask for a suite's verdict lines. This rule holds over such a sentence, also if the brief says that it holds over the skill. Run the tests above in its place, and say in your report that the suites are left to the gate.
 - If you check another agent's work, a whole suite that it did not run is no finding.
 
 ### Outside a climb batch
