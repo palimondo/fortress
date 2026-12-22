@@ -15,6 +15,7 @@ import com.sun.fortress.compiler.index._
 import com.sun.fortress.compiler.Types
 import com.sun.fortress.nodes_util.NumeralNumbers
 import com.sun.fortress.nodes_util.SizeConditions
+import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.exceptions.CompilerError
 import com.sun.fortress.exceptions.InterpreterBug.bug
 import com.sun.fortress.nodes._
@@ -673,17 +674,6 @@ object NumeralConversion {
   private def libraryType(t: TraitType): Boolean =
     toOption(t.getName.getApiName).forall(a => libraryApis(a.getText))
 
-  private def big(n: Long) = java.math.BigInteger.valueOf(n)
-  private val integerRanges: Map[String, (java.math.BigInteger, java.math.BigInteger)] = Map(
-    "ZZ32" -> (big(Int.MinValue), big(Int.MaxValue)),
-    "ZZ64" -> (big(Long.MinValue), big(Long.MaxValue)),
-    "NN32" -> (java.math.BigInteger.ZERO, big(4294967295L)),
-    "NN64" -> (java.math.BigInteger.ZERO, java.math.BigInteger.ONE.shiftLeft(64).subtract(java.math.BigInteger.ONE)),
-    "ZZ8" -> (big(-128), big(127)),
-    "ZZ16" -> (big(-32768), big(32767)),
-    "NN8" -> (java.math.BigInteger.ZERO, big(255)),
-    "NN16" -> (java.math.BigInteger.ZERO, big(65535)))
-
   /**
    * The refusal of a numeral at a place of a bounded number type that cannot
    * hold it: an integer numeral outside ZZ32, ZZ64, NN32, NN64, ZZ8, ZZ16, NN8 or NN16, and a
@@ -729,9 +719,9 @@ object NumeralConversion {
     case (i: IntLiteralExpr, t: TraitType) if libraryType(t) =>
       val name = t.getName.getText
       val v = i.getIntVal
-      integerRanges.get(name) match {
-        case Some((lo, hi)) if v.compareTo(lo) < 0 || v.compareTo(hi) > 0 =>
-          Some("The numeral %s is out of range for %s, whose values are %s to %s.".format(v, name, lo, hi))
+      Option(Naming.integerRange(name)) match {
+        case Some(r) if !r.holds(v) =>
+          Some("The numeral %s is out of range for %s, whose values are %s to %s.".format(v, name, r.least, r.greatest))
         case Some(_) => None
         case None => roundsToInfinity(new java.math.BigDecimal(v), name).map(_ =>
           "The numeral %s rounds to infinity in %s.".format(v, name))
@@ -813,9 +803,9 @@ object NumeralConversion {
           val v = values(names.indexOf(name)).get
           val gives = "The numeral %s gives the coercion to %s the number %s = %s, which ".format(
             numeral, x.getToType.getName.getText, name, v)
-          integerRanges.get(target) match {
-            case Some((lo, hi)) if v.compareTo(lo) < 0 || v.compareTo(hi) > 0 =>
-              refusals += ((x, gives + "is out of range for %s, whose values are %s to %s.".format(target, lo, hi)))
+          Option(Naming.integerRange(target)) match {
+            case Some(r) if !r.holds(v) =>
+              refusals += ((x, gives + "is out of range for %s, whose values are %s to %s.".format(target, r.least, r.greatest)))
             case Some(_) =>
             case None => roundsToInfinity(new java.math.BigDecimal(v), target).foreach(_ =>
               refusals += ((x, gives + "rounds to infinity in %s.".format(target))))

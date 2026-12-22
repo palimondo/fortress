@@ -34,6 +34,7 @@ import com.sun.fortress.nodes.WhereClause;
 import com.sun.fortress.nodes.WhereConstraint;
 import com.sun.fortress.nodes_util.NumeralNumbers;
 import com.sun.fortress.nodes_util.SizeConditions;
+import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.nodes.FloatLiteralExpr;
 import com.sun.fortress.nodes.IntLiteralExpr;
 import com.sun.fortress.nodes.Param;
@@ -241,19 +242,6 @@ public final class Numerals {
         sites.clear();
     }
 
-    private static final BigInteger INT_MIN = BigInteger.valueOf(Integer.MIN_VALUE);
-    private static final BigInteger INT_MAX = BigInteger.valueOf(Integer.MAX_VALUE);
-    private static final BigInteger LONG_MIN = BigInteger.valueOf(Long.MIN_VALUE);
-    private static final BigInteger LONG_MAX = BigInteger.valueOf(Long.MAX_VALUE);
-    private static final BigInteger NN32_MAX = BigInteger.ONE.shiftLeft(32).subtract(BigInteger.ONE);
-    private static final BigInteger NN64_MAX = BigInteger.ONE.shiftLeft(64).subtract(BigInteger.ONE);
-    private static final BigInteger ZZ8_MIN = BigInteger.valueOf(-128);
-    private static final BigInteger ZZ8_MAX = BigInteger.valueOf(127);
-    private static final BigInteger ZZ16_MIN = BigInteger.valueOf(-32768);
-    private static final BigInteger ZZ16_MAX = BigInteger.valueOf(32767);
-    private static final BigInteger NN8_MAX = BigInteger.valueOf(255);
-    private static final BigInteger NN16_MAX = BigInteger.valueOf(65535);
-
     /** The digit part of a numeral's text, before its radix: digit-group separators and the radix point removed. */
     private static String digitPart(String text) {
         String s = text.replace("'", "").replace(" ", "");
@@ -280,10 +268,10 @@ public final class Numerals {
             if (s != null) return s.value;
             BigInteger v = x.getIntVal();
             s = new Site(NumeralNumbers.of(x), v);
-            if (v.compareTo(INT_MIN) >= 0 && v.compareTo(INT_MAX) <= 0) {
+            if (Naming.integerRange("ZZ32").holds(v)) {
                 s.value = new IntNumeral(v.intValue(), s);
                 s.plain = FInt.make(v.intValue());
-            } else if (v.compareTo(LONG_MIN) >= 0 && v.compareTo(LONG_MAX) <= 0) {
+            } else if (Naming.integerRange("ZZ64").holds(v)) {
                 s.value = new LongNumeral(v.longValue(), s);
                 s.plain = FLong.make(v.longValue());
             } else {
@@ -342,7 +330,7 @@ public final class Numerals {
         }
         FType qq = libraryType("QQ");
         if (!(ratio instanceof FOrdinaryObject) || qq == null || !ratio.type().subtypeOf(qq) ||
-            den.signum() == 0 || den.compareTo(INT_MAX) > 0) return ratio;
+            den.signum() == 0 || den.bitLength() > 31) return ratio;
         synchronized (Numerals.class) {
             Site s = sites.get(x);
             if (s != null) return s.value;
@@ -625,20 +613,11 @@ public final class Numerals {
             if (target != (n.equals("RR32") ? rr32Type() : libraryType(n))) return true;
             return infiniteAt(s) < (n.equals("RR64") ? 2 : 1);
         }
-        BigInteger lo, hi;
-        if (n.equals("ZZ32")) { lo = INT_MIN; hi = INT_MAX; }
-        else if (n.equals("ZZ64")) { lo = LONG_MIN; hi = LONG_MAX; }
-        else if (n.equals("NN32")) { lo = BigInteger.ZERO; hi = NN32_MAX; }
-        else if (n.equals("NN64")) { lo = BigInteger.ZERO; hi = NN64_MAX; }
-        else if (n.equals("ZZ8")) { lo = ZZ8_MIN; hi = ZZ8_MAX; }
-        else if (n.equals("ZZ16")) { lo = ZZ16_MIN; hi = ZZ16_MAX; }
-        else if (n.equals("NN8")) { lo = BigInteger.ZERO; hi = NN8_MAX; }
-        else if (n.equals("NN16")) { lo = BigInteger.ZERO; hi = NN16_MAX; }
-        else return true;
+        Naming.IntegerRange range = Naming.integerRange(n);
+        if (range == null) return true;
         FType builtin = builtinIntegerType(n);
         if (target != (builtin != null ? builtin : libraryType(n))) return true;
-        BigInteger value = s.radixPoint ? s.digitValue : s.signed;
-        return value.compareTo(lo) >= 0 && value.compareTo(hi) <= 0;
+        return range.holds(s.radixPoint ? s.digitValue : s.signed);
     }
 
     /** The numeral v converted to target by its coercion c, one value for its site at each type. */
@@ -852,7 +831,7 @@ public final class Numerals {
         boolean r64 = n.equals("RR64") && t == libraryType("RR64");
         boolean r32 = n.equals("RR32") && t == rr32Type();
         if (!r64 && !r32) return null;
-        if (den.signum() == 0 || den.abs().compareTo(INT_MAX) > 0) return null;
+        if (den.signum() == 0 || den.abs().bitLength() > 31) return null;
         boolean neg = num.signum() * den.signum() < 0;
         BigInteger mag = num.abs();
         int d = den.abs().intValue();
@@ -1199,8 +1178,8 @@ public final class Numerals {
         if (inf > 0) key = inf == 1 ? FTypeVoid.ONLY : FTypeRange.ONLY;
         else {
             BigInteger d = s.digitValue;
-            boolean fits = v instanceof LongNumeral ? d.compareTo(NN32_MAX) <= 0
-                           : v instanceof BigNumeral ? d.compareTo(NN64_MAX) <= 0 : true;
+            boolean fits = v instanceof LongNumeral ? Naming.integerRange("NN32").holds(d)
+                           : v instanceof BigNumeral ? Naming.integerRange("NN64").holds(d) : true;
             key = fits ? BottomType.ONLY : FTypeTop.ONLY;
         }
         if (s.radixPoint || s.signed == null || s.signed.signum() >= 0) return key;
@@ -1222,15 +1201,15 @@ public final class Numerals {
         if (s.radixPoint || s.signed == null) return BottomType.ONLY;
         BigInteger x = s.signed;
         List<FType> fits = new ArrayList<FType>(4);
-        fits.add(within(x, ZZ8_MIN, ZZ8_MAX));
-        fits.add(within(x, BigInteger.ZERO, NN8_MAX));
-        fits.add(within(x, ZZ16_MIN, ZZ16_MAX));
-        fits.add(within(x, BigInteger.ZERO, NN16_MAX));
+        fits.add(within(x, "ZZ8"));
+        fits.add(within(x, "NN8"));
+        fits.add(within(x, "ZZ16"));
+        fits.add(within(x, "NN16"));
         return FTypeTuple.make(fits);
     }
 
-    private static FType within(BigInteger x, BigInteger lo, BigInteger hi) {
-        return x.compareTo(lo) >= 0 && x.compareTo(hi) <= 0 ? BottomType.ONLY : FTypeTop.ONLY;
+    private static FType within(BigInteger x, String type) {
+        return Naming.integerRange(type).holds(x) ? BottomType.ONLY : FTypeTop.ONLY;
     }
 
     /** A tuple that holds a numeral is keyed by its plain type, and is told apart from one that does not. */
