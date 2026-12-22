@@ -86,23 +86,23 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 **A numeral has no type of its own. It gets one from where it stands (P-173):**
 
-1. Beside a value, it takes the value's type. This holds in every call, for operators and functions alike, not only for `=`.
+1. Beside a value, another argument or operand of its call, it takes the value's type. This holds in every call, for operators and functions alike.
 2. At a declared type, it takes that type: `u: NN32 = 5`.
-3. With neither, it takes the machine default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. `n = 3000000000` is a `ZZ64`.
+3. With neither, it takes the machine default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. The untyped binding `k = 3000000000` is a `ZZ64`.
 
 The value on the numeral's left decides, and only where none stands there the one on its right. Of two typed values of different types, the left one decides. A value typed `Any` or `Number` has no known type, so the numeral beside it keeps its default.
 
-`f(n, 7)` for `n: ZZ64` runs `f(a: ZZ64, b: ZZ64)`, not `f(a: ZZ64, b: ZZ32)`. **Silent defect (R-1628):** both paths run the second, and `x = 0.1` is `false` for `x: RR32 = 0.1`.
+`f(n, 7)` for `n: ZZ64` must run `f(a: ZZ64, b: ZZ64)`, not `f(a: ZZ64, b: ZZ32)`. **Silent defect (R-1628):** both paths run the second, and `x = 0.1` is `false` for `x: RR32 = 0.1`.
 
-Rule 1 has exceptions:
+Rule 1 has exceptions. In the first two, the call runs as with no value beside the numeral (below):
 
 - The value's type cannot hold the numeral: `b = 300` is `false` for `b: ZZ8`, and `x + 0.5` is an `RR64` for `x: ZZ32`.
-- Only a declaration over a wider type, such as `Any`, takes the numeral at the value's type. The numeral then picks as with no value beside it: `h(n, 5)` runs `h(a: ZZ64, b: ZZ32)`, not `h(a: Any, b: Any)`.
-- The only declaration is over `Any`, as at `n SEQV 7`. No rule gives the numeral's type. Both paths take the default, so it is `false` for `n: ZZ64 = 7`. Report a choice of the type as a decision not taken (`exploring.md`).
+- No declaration takes the numeral at the value's type, or only one over a wider type, such as `Any`: `h(n, 5)` runs `h(a: ZZ64, b: ZZ32)`, not `h(a: Any, b: Any)`.
+- That wider declaration is the only one, as at `n SEQV 7`. No rule gives the numeral's type. Both paths take the default, so it is `false` for `n: ZZ64 = 7`. The curator decides any change.
 
-With no value beside it, a numeral in a call picks the most specific declaration that can take it: `k(5)` runs `k(x: NN32)`, not `k(x: Any)`. If none is the most specific, the one that fits the default runs: `f(1.5)` runs `f(x: RR64)`, not `f(x: RR32)`. **Silent defect (R-1017):** on both paths, `g(5)` runs `g[\T\](x: T)`, not `g(x: NN32)`.
+But in a call with no value beside it, a numeral picks the most specific declaration that can take it (P-173). `k(5)` runs `k(x: NN32)`, not `k(x: Any)`. If none is the most specific, the one that fits the default runs: `f(1.5)` runs `f(x: RR64)`, not `f(x: RR32)`. **Silent defect (R-1017):** on both paths, `g(5)` runs `g[\T\](x: T)`, not `g(x: NN32)`.
 
-**A numeral type gives a coercion the numeral's exact value (P-174).** It is `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point. `n` counts the digits, `m` those after the point, `r` is the radix, and `v` is the digits read as one integer in that radix. Both lie below `Numeral`, a sibling of the number types. No numeral value exists at run time, so a numeral type has no getters and no `=`. A numeral has no exponent, by the specification's design, so `1.0e-9` does not parse (R-14). Write the digits out, as `0.000000001`, or a constant expression, as the specification's `6.02 TIMES 10^23`. For a negative exponent, divide, as `1.0 / 10^9`.
+**A coercion takes a numeral at a numeral type (P-174):** `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point. `n` counts the digits, `m` those after the point, `r` is the radix, and `v` is the digits read as one integer in that radix. Both lie below `Numeral`, a sibling of the number types. No numeral value exists at run time, so a numeral type has no getters and no `=`. A numeral has no exponent, by the specification's design, so `1.0e-9` does not parse (R-14). Write the digits out, as `0.000000001`, or a constant expression, as the specification's `6.02 TIMES 10^23`. For a negative exponent, divide, as `1.0 / 10^9`.
 
 A place fixes a type where its declared type has a coercion from the numeral type: a typed binding, an assignment, a field, a parameter, a declared return type. There the numeral converts from its exact value: exactly into the integer types and `QQ`, with one rounding into `RR64` and `RR32` (P-76, P-172). The checker refuses statically, and walk when the place runs, a numeral out of the type's range or that rounds to an infinity.
 
@@ -114,7 +114,7 @@ These places fix no type: an untyped binding, a receiver, `Any`, `Object`, `Numb
 
 A program's own number type takes a folded constant only through a coercion from the constant's default type (P-174). `b: Byte = 2 + 3` needs a coercion from `ZZ32`, and `h: Half = 10/20` one from `QQ`. A negated numeral, as `-3`, is the type's prefix `-` on the coercion's result for `3`.
 
-**Arguments convert by declared coercions, and a generic call promotes (P-59, P-74).** A type converts implicitly only where the conversion is exact. Write a lossy one out, as `x.asRR64` for a `ZZ64`, where Java widens silently. Walk converts a value other than a numeral by its run-time type; the checker chooses statically. Promotion instantiates a generic declaration at the narrowest type into which all its arguments coerce. So `f[\T\](a: T, b: T)` on a `ZZ32` and a `ZZ64` runs at `ZZ64`, not at a join such as `Number`. Where several declarations apply only by coercion and none is more specific, both paths stop, "Ambiguous coercion". But if one of them takes the call's numerals at the types given above, that one runs. `1.0 s` for `s: ZZ32` is `RR64`'s product, because `1.0` cannot be a `ZZ32`.
+**Arguments convert by declared coercions, and a generic call promotes (P-59, P-74).** A type converts implicitly only where the conversion is exact. Write a lossy one out, as `x.asRR64` for a `ZZ64`, where Java widens silently. Walk converts a value other than a numeral by its run-time type; the checker chooses statically. Promotion instantiates a generic declaration at the narrowest type into which all its arguments coerce. So `f[\T\](a: T, b: T)` on a `ZZ32` and a `ZZ64` runs at `ZZ64`, not at a join such as `Number`. Where several declarations apply only by coercion and none is more specific, both paths stop, "Ambiguous coercion". But if one of them takes the call's numerals at the types that the rules above give, that one runs. `1.0 s` for `s: ZZ32` is `RR64`'s product, because `1.0` cannot be a `ZZ32`.
 
 **An integer converts to another integer type by a checked getter or a low-bits function (P-161).** The getters `asZZ32`, `asZZ64`, `asNN32`, `asNN64` and `asZZ`, written `x.asZZ32`, keep the value or raise `IntegerOverflow`. The low-bits functions, written `narrow(x)`, keep the low bits and never raise, as Java's `(int)`:
 
@@ -124,7 +124,7 @@ A program's own number type takes a folded constant only through a coercion from
 
 **`Number` declares nothing (P-165).** Generic code over `T extends Number` can call on a `T` no method or operator that the number types declare, unlike code over Haskell's `Num`. Declare such a function once for each number type.
 
-**Each number type declares its own `=`, for two values of that type (P-165).** Add no `=` between two number types, even for a new coercion. The general `=` must take two values of one type. Two numbers of different types then compare at the narrowest type that both convert into. Where no type takes both, write the conversion, as `x = n.asRR64` for a `ZZ64` `n`. **Silent defect (R-1661):** the library still declares 82 `=` between two number types, and its general `=` takes two `Any`. Any other pair, as `ZZ8` and `NN8`, is `false` at equal values.
+**Each number type declares its own `=`, for two values of that type (P-165).** Add none between two number types, even for a new coercion. By the rule, two numbers of different declared types compare at the narrowest type that both convert into. Where no type takes both, write the conversion, as `x = n.asRR64` for `n: ZZ64`. **Silent defect (R-1661):** the library still declares `=` for some pairs, as `ZZ32` with `ZZ64`. Any other pair, as `ZZ8` with `NN8`, is `false` at equal values. Until the repair, convert there too.
 
 **An integer power answers its base's type (P-153).** The exponent is of any integer type. At a negative exponent, 1 and -1 give their power, 0 raises `DivisionByZero`, and other bases raise `IntegerOverflow`, so `10^(-k)` raises. For a fraction, write `2.0^(-1)` or `(2/3)^(-1)`. In a number type that a program declares, an `opr ^(self, other: AnyIntegral)` cannot compare its exponent or subtract from it. `AnyIntegral`, the library's trait above every integer type, declares no `<=` and no `-`. Walk runs such a body, and the compiled checker refuses it. Dispatch on the exponent with a `typecase`, as `ZZ32`'s `^` does through `powerCount32` (`Library/FortressLibrary.fss`).
 
