@@ -1,0 +1,18 @@
+(*) = beside <, > and <= on two numbers of equal value whose types do not coerce into each other, while a third type takes both. At 386ad87512, against the one library, both paths print = false and <= true for the first four pairs, and = true for ZZ64 with ZZ32.
+component EqMixed
+export Executable
+run(): () = do
+  i: ZZ32 = 1
+  u: NN32 = 1
+  n: ZZ64 = 1
+  v: NN64 = 1
+  a: ZZ8 = 1
+  b: NN8 = 1
+  f: RR32 = 1.0
+  println("ZZ32 NN32: = " (i = u) "  =/= " (i =/= u) "  < " (i < u) "  > " (i > u) "  <= " (i <= u) "  CMP " (i CMP u))
+  println("ZZ64 NN64: = " (n = v) "  < " (n < v) "  > " (n > v) "  <= " (n <= v))
+  println("ZZ8 NN8: = " (a = b) "  < " (a < b) "  > " (a > b) "  <= " (a <= b))
+  println("ZZ32 RR32: = " (i = f) "  < " (i < f) "  > " (i > f) "  <= " (i <= f))
+  println("ZZ64 ZZ32: = " (n = i) "  =/= " (n =/= i))
+end
+end
