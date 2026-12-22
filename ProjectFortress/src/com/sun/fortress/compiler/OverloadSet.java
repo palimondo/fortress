@@ -600,8 +600,7 @@ nameTemp + "\n" +
         if (static_parameters != null) {
             xldata = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
             String sparamsType = NamingCzar.genericDecoration(static_parameters, xldata, ifNone);
-            genericSchema =
-                NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
+            genericSchema = templateSchema();
             String packageAndClassName = NamingCzar.javaPackageClassForApi(ifNone);
             // Believe that this will matter for the closures (generic functions)
             // that are generated for generic methods, hence okay to treat
@@ -1495,6 +1494,36 @@ nameTemp + "\n" +
         return principalMember == null ? null : staticParametersOf(principalMember.tagF);
     }
 
+    /*
+     * The schema at which this set's template class is named, where its principal member is
+     * generic: the principal member's parameter types and return type over its static
+     * parameters.  The template is written at it (generateAnOverloadDefinitionInner), and a
+     * call or a reference that names the set names it at it (CodeGen.genericTemplate).  Null
+     * where the set is written as no template.
+     */
+    public String templateSchema() {
+        if (templateStaticParams() == null) return null;
+        return NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
+    }
+
+    /*
+     * The descriptor of the closure field of this set's template at the static arguments
+     * sargs: the principal member's arrow with each of its static parameters replaced by its
+     * argument, as the class loader instantiates the template's schema.  Null where the set
+     * is written as no template.
+     */
+    public String templateFieldDesc(List<StaticArg> sargs) {
+        List<StaticParam> sps = templateStaticParams();
+        if (sps == null || sps.size() != sargs.size()) return null;
+        StaticTypeReplacer atArgs = new StaticTypeReplacer(sps, sargs);
+        List<Param> params = principalMember.getParameters();
+        List<Type> domain = new ArrayList<Type>(paramCount);
+        for (int i = 0; i < paramCount; i++)
+            domain.add(atArgs.replaceIn(normalizeSelfType((Type) params.get(i).getIdType().unwrap())));
+        Type range = atArgs.replaceIn(normalizeSelfType(principalMember.getReturnType()));
+        return Naming.internalToDesc(NamingCzar.makeArrowDescriptor(ifNone, domain, range));
+    }
+
     private StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
         List<StaticParam> tsp = templateStaticParams();
         List<StaticParam> fsp = staticParametersOf(f.getF());
@@ -1503,10 +1532,20 @@ nameTemp + "\n" +
             return null;
         List<StaticArg> args = new ArrayList<StaticArg>();
         for (StaticParam sp : tsp) {
-            if (!(sp.getKind() instanceof KindType)) return null;
-            args.add(NodeFactory.makeTypeArg(NodeFactory.makeVarType(NodeUtil.getSpan(sp), sp.getName().getText())));
+            if (!(sp.getKind() instanceof KindType) && !callersPrincipal(f)) return null;
+            args.add(STypesUtil.staticParamToArg(sp));
         }
         return new StaticTypeReplacer(fsp, args);
+    }
+
+    /*
+     * Whether f is the principal member of a caller's overload set, the declaration that the
+     * checker chose.  It runs at the call's static arguments, those of the template, whatever
+     * their kinds; and where another component declares it, this one can name no table of its
+     * instances.
+     */
+    protected boolean callersPrincipal(TaggedFunctionName f) {
+        return false;
     }
 
     private void invokeArmAtTemplateParams(MethodVisitor mv, TaggedFunctionName f, StaticTypeReplacer atT) {
@@ -2380,8 +2419,7 @@ nameTemp + "\n" +
                         
             String sparamsType = NamingCzar.genericDecoration(sargs, xldata, ifNone);
             // TODO: which signature is which?  One needs to not have generics info in it.
-            genericSchema =
-                NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
+            genericSchema = templateSchema();
             
             /* Save this for later, to forestall collisions with
              * single functions that hit the generic type.
@@ -2991,11 +3029,14 @@ nameTemp + "\n" +
 
     /**
      * For a caller's overload method: where the arm f names an api declaration that the
-     * api's cover drops, the api's uncovered declaration above it, whose method the arm
-     * calls; else null.
+     * api's cover drops, the api's uncovered plain declaration above it, whose method the arm
+     * calls, else null; and where the one above it is generic, writes the arm's call of that
+     * declaration, at the instance that f's parameter types give it, in place of a method of
+     * signature sig, and answers whether it did.
      */
     public interface CallTargets {
         Functional above(APIName api, Functional f);
+        boolean callsGenericAbove(MethodVisitor mv, TaggedFunctionName f, String sig);
     }
 
     static public class AmongApis extends OverloadSet {
@@ -3005,6 +3046,11 @@ nameTemp + "\n" +
 
         public void setCallTargets(CallTargets targets) {
             callTargets = targets;
+        }
+
+        @Override
+        protected boolean callersPrincipal(TaggedFunctionName f) {
+            return callTargets != null && f.equals(principalMember);
         }
 
         /**
@@ -3031,6 +3077,8 @@ nameTemp + "\n" +
                 if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
                     InstantiatingClassloader.generalizedCastTo(mv,
                             NamingCzar.jvmTypeDesc(f.getReturnType(), f.tagA, Flatten.Role.CAST_TARGET));
+            } else if (callTargets != null && callTargets.callsGenericAbove(mv, f, sig)) {
+                // the call is written
             } else if (sargs != null) {
                 String armName = NamingCzar.ownName(mname, overloadNames.takes(
                         closureClassNameForGenericOverloadArm(f, sargs, ownerName, mname)));

@@ -1,0 +1,20 @@
+(* Two calls over the declarations of apis whose names differ by a dot and a low line alone run each its own (overloading.tex, section "Overloading Resolution"). *)
+component CrossComponentDispatchDottedApi
+import CrossDispDotTraits.{...}
+import CrossDisp.Dot.{ nm }
+import CrossDisp_Dot.{ nm }
+import CrossDisp.DotPlain.{ nm }
+import CrossDisp_DotPlain.{ nm }
+export Executable
+run(): () = do
+  a: Aa = Oa
+  b: Bb = Ob
+  c: Aa = Pa
+  d: Bb = Pb
+  assert(nm(a), "plain at Oa", "nm(a: Aa = Oa)")
+  assert(nm(b), "plain at Ob", "nm(b: Bb = Ob)")
+  assert(nm(c), "generic below Aa", "nm(c: Aa = Pa)")
+  assert(nm(d), "generic below Bb", "nm(d: Bb = Pb)")
+  println("PASS")
+end
+end

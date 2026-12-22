@@ -1,0 +1,4 @@
+# Two compiled calls over the declarations of apis whose names differ by a dot and a low line alone run each its own, as walk does.
+link
+run
+run_out_contains=PASS

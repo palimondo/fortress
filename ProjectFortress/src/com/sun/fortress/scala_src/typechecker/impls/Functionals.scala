@@ -2454,6 +2454,12 @@ trait Functionals { self: STypeChecker with Common =>
     case SMethodInvocation(_, _, _, _, _, _, _) =>
       subscriptAssignmentAtOneIndex(expr, expected).getOrElse(checkMethodInvocation(expr, expected))
 
+    // A reference that this checker has typed, with the static arguments that it
+    // inferred or that the call wrote, stands as it is when it is checked again, as
+    // the operands of a loose juxtaposition are: its overloadings are those that its
+    // first check gave it, and inferred static arguments are not read as written.
+    case fn@SFunctionalRef(_, sargs, _, _, _, _, _, _, _) if !sargs.isEmpty && getType(fn).isDefined => fn
+
     case fn@SFunctionalRef(_, sargs, _, name, _, _, overloadings, _, _) => {
       // Error if this is a getter
       val thisEnv = getRealName(name, toListFromImmutable(current.ast.getImports)) match {

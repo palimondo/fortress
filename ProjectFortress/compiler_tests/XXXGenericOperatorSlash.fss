@@ -1,0 +1,10 @@
+(* A call of a generic operator whose name holds slashes runs it (operator-app.tex, section "Operator Names"). *)
+component XXXGenericOperatorSlash
+export Executable
+opr ///[\X extends Object\](a: X, b: X): String = "generic"
+run(): () = do
+  println("REACHED")
+  assert(3 /// 4, "generic", "3 /// 4")
+  println("PASS")
+end
+end

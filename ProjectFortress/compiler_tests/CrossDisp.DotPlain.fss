@@ -1,0 +1,6 @@
+(* The plain nm at Oa, of an api whose name has a dot. *)
+component CrossDisp.DotPlain
+import CrossDispDotTraits.{...}
+export CrossDisp.DotPlain
+nm(x: Oa): String = "plain at Oa"
+end

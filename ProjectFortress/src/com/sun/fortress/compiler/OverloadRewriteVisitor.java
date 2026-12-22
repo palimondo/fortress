@@ -108,43 +108,11 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
         List<Overloading> the_overloads = forInterpreter ? interp_overloadings : newOverloadings;
 
         Collections.<Overloading>sort(the_overloads, overloadComparator);
-        fns = Useful.applyToAll(the_overloads, overloadingToIdOrOp);
-
-        if (the_overloads.size() > 1) {
-            // Collections.<IdOrOp>sort(fns, NodeComparator.idOrOpComparer);
-            StringBuilder buffer = new StringBuilder();
-            buffer.append(NodeUtil.nameString(originalName));
-            buffer.append('{');
-            for(int i = 0; i < fns.size(); i++) {
-                buffer.append(NodeUtil.nameString(fns.get(i)));
-                if (i < (fns.size() - 1)) {
-                    buffer.append(',');
-                }
-            }
-            buffer.append('}');
-            String overloadingName = Naming.withoutFolders(buffer.toString());
-            // Type mismatch!!
-            //if (!overloadedFunctions.containsKey(overloadingName)) {
-                overloadedFunctions.put(the_overloads,
-                                        new TypedIdOrOpList(NodeUtil.getSpan(that),
-                                                            overloadingName, fns,
-                                                            that.getInfo().getExprType()));
-            //}
-            IdOrOp overloadingId = NodeFactory.makeId(NodeUtil.getSpan(that), overloadingName);
-            fns = Collections.singletonList(overloadingId);
-        } else if (the_overloads.size() == 1 ){
-            Overloading the_overload = the_overloads.get(0);
-            IdOrOp thename = the_overload.getUnambiguousName();
-            Option<ArrowType> oat = the_overload.getSchema();
-            if (oat.isSome())
-                schema_result = Option.<Type>wrap(oat.unwrap());
-            fns = Collections.singletonList(thename);
-        } else {
-            fns = Collections.singletonList(originalName);
-        }
-
-        return super.forFnRefOnly(that, info, staticArgs , originalName, fns,
-                Collections.<Overloading>emptyList(), Collections.<Overloading>emptyList(), type_result, schema_result);
+        NamedSet named = nameSet(that, originalName, the_overloads, overloadedFunctions,
+                                 type_result, schema_result);
+        return super.forFnRefOnly(that, info, staticArgs , originalName, named.names,
+                Collections.<Overloading>emptyList(), Collections.<Overloading>emptyList(),
+                named.type, named.schema);
     }
 
 
@@ -160,57 +128,107 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
         List<Overloading> the_overloads = forInterpreter ? interp_overloadings : newOverloadings;
 
         Collections.<Overloading>sort(the_overloads, overloadComparator);
-        ops = Useful.applyToAll(the_overloads, overloadingToIdOrOp);
-        List<IdOrOp> newOps = new ArrayList<IdOrOp>();
         List<Overloading> newNewOverloadings = new ArrayList<Overloading>();
-
-        for (int i = 0; i < ops.size(); i++) {
-            Op op_i = (Op)ops.get(i);
-            if (OprUtil.equal(op_i.getFixity(), originalOp.getFixity())) {
-                newOps.add(op_i);
-                newNewOverloadings.add(the_overloads.get(i));
-            }
+        for (Overloading o : the_overloads) {
+            Op op_i = (Op) o.getUnambiguousName();
+            if (OprUtil.equal(op_i.getFixity(), originalOp.getFixity()))
+                newNewOverloadings.add(o);
         }
 
-        ops = newOps;
-        the_overloads = newNewOverloadings;
+        NamedSet named = nameSet(that, originalName, newNewOverloadings, overloadedOperators,
+                                 type_result, schema_result);
+        return super.forOpRefOnly(that, info, staticArgs, originalName, named.names,
+                                  // interp_overloadings, newOverloadings,
+                                  Collections.<Overloading>emptyList(), Collections.<Overloading>emptyList(),
+                                  named.type, named.schema);
+    }
 
+    /* The names that a reference to an overloaded name gets, with its type and schema. */
+    private static final class NamedSet {
+        final List<IdOrOp> names;
+        final Option<Type> type;
+        final Option<Type> schema;
+        NamedSet(List<IdOrOp> names, Option<Type> type, Option<Type> schema) {
+            this.names = names;
+            this.type = type;
+            this.schema = schema;
+        }
+    }
+
+    /*
+     * The one place that names a reference's overload set, for a function and an operator
+     * alike: a set of several members is recorded in sets, under its members, for the
+     * declaration that OverloadRewriter writes, and the reference names it (setName); a set
+     * of one member is named by that member, with its schema.  The template class at which a
+     * set with a generic principal member is written, and named, is the code generator's
+     * reading of the set (CodeGen.genericTemplate, OverloadSet.templateSchema), so the
+     * reference keeps the type and schema that the checker gave it.
+     */
+    private NamedSet nameSet(FunctionalRef that, IdOrOp originalName,
+                             List<Overloading> the_overloads,
+                             Map<List<? extends Overloading>, TypedIdOrOpList> sets,
+                             Option<Type> type_result, Option<Type> schema_result) {
+        List<IdOrOp> members = Useful.applyToAll(the_overloads, overloadingToIdOrOp);
         if (the_overloads.size() > 1) {
-            // Collections.<IdOrOp>sort(ops, NodeComparator.idOrOpComparer);
-
-            StringBuilder buffer = new StringBuilder();
-            buffer.append(NodeUtil.nameString(originalName));
-            buffer.append('{');
-            for(int i = 0; i < ops.size(); i++) {
-                buffer.append(NodeUtil.nameString(ops.get(i)));
-                if (i < (ops.size() - 1)) {
-                    buffer.append(',');
-                }
-            }
-            buffer.append('}');
-            String overloadingName = Naming.withoutFolders(buffer.toString());
-            // Type mismatch!!
-            //if (!overloadedOperators.containsKey(overloadingName)) {
-                overloadedOperators.put(the_overloads, new TypedIdOrOpList(NodeUtil.getSpan(that),
-                                                                           overloadingName, ops,
-                                                                           that.getInfo().getExprType()));
-            //}
-            IdOrOp overloadingOp = NodeFactory.makeOp(NodeUtil.getSpan(that), overloadingName);
-            ops = Collections.singletonList(overloadingOp);
-        } else if (the_overloads.size() == 1 ){
+            String overloadingName = setName(originalName, members, hasOneGenericMember(the_overloads));
+            sets.put(the_overloads, new TypedIdOrOpList(NodeUtil.getSpan(that), overloadingName, members,
+                                                        that.getInfo().getExprType()));
+            IdOrOp overloadingName_ = that instanceof OpRef
+                ? NodeFactory.makeOp(NodeUtil.getSpan(that), overloadingName)
+                : NodeFactory.makeId(NodeUtil.getSpan(that), overloadingName);
+            return new NamedSet(Collections.singletonList(overloadingName_), type_result, schema_result);
+        } else if (the_overloads.size() == 1) {
             Overloading the_overload = the_overloads.get(0);
-            IdOrOp thename = the_overload.getUnambiguousName();
             Option<ArrowType> oat = the_overload.getSchema();
             if (oat.isSome())
                 schema_result = Option.<Type>wrap(oat.unwrap());
-            ops = Collections.singletonList(thename);
+            return new NamedSet(Collections.singletonList(the_overload.getUnambiguousName()), type_result, schema_result);
         } else {
-            ops = Collections.singletonList(originalName);
+            return new NamedSet(Collections.singletonList(originalName), type_result, schema_result);
         }
-        return super.forOpRefOnly(that, info, staticArgs, originalName, ops,
-                                  // interp_overloadings, newOverloadings,
-                                  Collections.<Overloading>emptyList(), Collections.<Overloading>emptyList(),
-                                  type_result, schema_result);
+    }
+
+    /*
+     * The name of a call's overload set: the call's name, then its members' names.  The name
+     * is a function of the members alone, since one declaration is made for each list of
+     * members (OverloadRewriter.rewriteComponent), and walk binds the set by its name.  Where
+     * one member is generic (hasOneGenericMember), the set is written as a template class
+     * (OverloadSet, generateAnOverloadDefinition), whose name the class loader reads: there
+     * the members are parted by a middle dot, and a dot of a member's name is a character
+     * that no api's name holds, since the loader reads a comma as the static arguments'
+     * separator and a dot as a package's, and a low line would give the members of A.B and
+     * A_B one name.  Each member's name leaves out the folders of its source file
+     * (Naming.withoutFolders) first.
+     */
+    private static String setName(IdOrOp originalName, List<IdOrOp> members, boolean template) {
+        StringBuilder buffer = new StringBuilder();
+        buffer.append(NodeUtil.nameString(originalName));
+        buffer.append('{');
+        for (int i = 0; i < members.size(); i++) {
+            String m = Naming.withoutFolders(NodeUtil.nameString(members.get(i)));
+            buffer.append(template ? m.replace('.', '\u2726') : m);
+            if (i < (members.size() - 1)) {
+                buffer.append(template ? '\u00b7' : ',');
+            }
+        }
+        buffer.append('}');
+        return Naming.withoutFolders(buffer.toString());
+    }
+
+    /*
+     * Whether exactly one member of a call's overload set has static parameters in its
+     * schema: the set's principal member then, less specific than each other member, at whose
+     * schema the set's template is written (OverloadSet.templateSchema).  A set of two or
+     * more generic members keeps a name that the class loader cannot read.
+     */
+    private static boolean hasOneGenericMember(List<Overloading> set) {
+        int found = 0;
+        for (Overloading o : set) {
+            Option<ArrowType> s = o.getSchema();
+            if (s.isSome() && !s.unwrap().getInfo().getStaticParams().isEmpty() && o.getType().isSome())
+                found++;
+        }
+        return found == 1;
     }
 
 

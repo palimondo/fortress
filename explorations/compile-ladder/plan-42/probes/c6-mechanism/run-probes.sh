@@ -12,13 +12,13 @@ HERE=$(dirname "$(realpath "$0")"); SRC=$WD/src; Q=$WD/caches-$LIB
 mkdir -p "$SRC"
 cp "$HERE"/C6*.fs? "$SRC"/
 cp "$TREE"/explorations/reviews/jvm-name-collisions-2026-12-17/probes/generated-names/xcomp/GenTab*.fs? "$SRC"/
-cp "$TREE"/ProjectFortress/compiler_tests/CrossDispGen*.fs? "$TREE"/ProjectFortress/compiler_tests/XXXCrossComponentDispatchGenericReach.fss \
+cp "$TREE"/ProjectFortress/compiler_tests/CrossDispGen*.fs? "$TREE"/ProjectFortress/compiler_tests/CrossComponentDispatchGenericReach.fss \
    "$TREE"/ProjectFortress/compiler_tests/CrossComponentDispatchGeneric.fss "$SRC"/
 export FORTRESS_HOME=$TREE
 if [ "$LIB" = one ]; then export FORTRESS_LIBRARY=one; C=caches-one; else unset FORTRESS_LIBRARY; C=caches; fi
 rm -rf "$Q"; cp -a "$TREE/default_repository/$C" "$Q"; export FORTRESS_CACHES=$Q
 F="$TREE/bin/fortress"; cd "$SRC"
-PROGS="GenTabMix2 GenTabOne XXXCrossComponentDispatchGenericReach CrossComponentDispatchGeneric C6Own C6Three C6Ctx"
+PROGS="GenTabMix2 GenTabOne CrossComponentDispatchGenericReach CrossComponentDispatchGeneric C6Own C6Three C6Ctx"
 for p in $PROGS; do echo "$p walk: $("$F" $p.fss 2>&1 | grep -v _JAVA_OPTIONS | head -4 | tr '\n' '|')"; done
 for c in GenTab CrossDispGenA CrossDispGenB C6Plain C6Str; do
   out=$("$F" compile $c.fss 2>&1 | grep -v _JAVA_OPTIONS); [ -n "$out" ] && echo "compile $c: $out" | head -5

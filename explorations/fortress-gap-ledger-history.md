@@ -23603,3 +23603,21 @@ rewritten
 rewritten
 
 | 914 | under walk `String`'s `upto` and `beyond` stop with `EmptyReduction` at a character past U+FFFF that the string holds, as `"a😀b".upto('1F600')`; compiled, the prelude's `beyond` cuts one unit early and answers a string that starts with the lone surrogate U+DE00 | NEGATIVE-VERIFIED | library bug (library) | silent | none | review strings-in-fortress-2026-11-07 | `upto` and `beyond` test `c IN self`, which a `FlatString` answers by `javaIndexOf`, Java's `indexOf(int)`, which finds the code point; then `BIG MIN` takes each `i` with `self[i]=c`, but `self[i]` is a unit, so none matches (`Library/FortressLibrary.fss:4408-4418`, `Library/FlatString.fss:115`, at 1176c7979). Expected: 'a' and 'b'. The prelude's `beyond` takes `substring(k+1, \|self\|)` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:446`): size 2, first code point 56832. `bin/fortress` on `println("a😀b".upto('1F600').size)`: 'EmptyReduction' at `Library/FortressLibrary.fss:3308`. |
+
+### Row 1492
+
+rewritten
+
+| 1492 | a compiled call whose chosen declaration is an imported generic one never runs the caller's own more specific plain declaration: `ident(s)` at `s: Object = Sq(1)`, with api `GenTab`'s `ident[\T extends Object\](x: T): T` and the component's own `ident(x: Sq): Sq`, runs the generic body | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | explorations/reviews/jvm-name-collisions-2026-12-17/probes/generated-names/xcomp/GenTabMix2.fss | the review of colliding JVM names | siblings: R-1306. Compile `GenTab.fss` first, from `xcomp/`. At 2a995cfa23 compiled prints `sq1`, walk `sq101`. R-1306 is the case where the plain declaration is another component's. With the three declarations in one component (`GenTabOne.fss` beside it), the compiled run prints `sq101`. Whether it runs through R-1306's mechanism, the checker keeping the call's applicable set (`scala_src/useful/STypesUtil.scala:1295-1297`), is not read. |
+
+### Row 1306
+
+rewritten
+
+| 1306 | a compiled call whose chosen declaration is generic, its static arguments inferred, never runs another component's more specific plain declaration: `q(o)` at `o: Object = 3`, with one api's `q[\T\](x: T)` and another's `q(x: ZZ32)`, runs the generic body | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/XXXCrossComponentDispatchGenericReach.test | climb batch 38c rung D, its skeptic | siblings: 1141, 537. The checker keeps such a call's applicable set (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1295-1297` at b3d243863a): a caller's overload method with a generic member dies at run time, 'Unable to read serialized data' for its class, as rung D's dispatch did before 984b73ce80. Walk prints 'ZZ32'; the base's compiled run 'generic'. |
+
+### Row 537
+
+rewritten
+
+| 537 | two generic declarations of one name whose parameters have different bounds compile and link, and the compiled run dies, "Unable to read serialized data" for the overload's class: `name[\T extends Shape\](x: T)` beside `name[\U extends Round\](x: U)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters"; `appendices/changes.tex`, "Overloading with static parameters" | `ProjectFortress/compiler_tests/XXXOverloadTwoGenericBare.test` | the overload-static-params-ways note, defect 3 | siblings: 413. The same message ends `XXXOverloadExistentialMeet`, `XXXGenericBoundsMeet` and `tests/XXXGenericOverload2.fss`; with both parameters named `T` code generation stops first, a row of its own. The checker accepts these sets. First failure, by plan 42's C6 mechanism probe (section 10): the call names the set's template at its members' intersection schema, the writer at its principal's,, its name's `,` and `.` breaking the loader; named as that probe's way A names a set, at the principal's schema, `name(Circle)` passes and `name(Square)` runs `round`, not read. PLAN phase 5. full text: history, row 537 |

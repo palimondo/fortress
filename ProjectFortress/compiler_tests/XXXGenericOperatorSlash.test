@@ -1,0 +1,4 @@
+# A compiled call of the generic operator ///, whose template's class takes the operator's name unescaped: the caller's class does not load.
+tests=XXXGenericOperatorSlash
+run
+run_out_does_not_contain=REACHED

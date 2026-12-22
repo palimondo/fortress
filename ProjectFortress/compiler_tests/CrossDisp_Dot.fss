@@ -1,0 +1,6 @@
+(* The generic nm below Bb, of an api whose name has a low line. *)
+component CrossDisp_Dot
+import CrossDispDotTraits.{...}
+export CrossDisp_Dot
+nm[\X extends Bb\](x: X): String = "generic below Bb"
+end

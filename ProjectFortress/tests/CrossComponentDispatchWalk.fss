@@ -1,14 +1,89 @@
-(* A call runs another component's more specific declaration: choose(s) at s: S = Vo runs choose(v: V) (source-code.tex, section "Cross-Component Overloading"). *)
+(* A call runs the most specific declaration that applies, whichever component declares it: choose(s) at s: S = Vo runs choose(v: V); a call whose chosen declaration is generic runs a more specific plain declaration of the caller, of another component or of a third, and the generic where none applies: at one or two parameters, an operator, two instances, a juxtaposition's operand, a parameter type below the generic's and not the argument's static type, a call inside a generic function, and a generic declaration that covers its api's plain one, takes a pair or has a size parameter (source-code.tex, section "Cross-Component Overloading"; overloading.tex, section "Overloading Resolution"). *)
 component CrossComponentDispatchWalk
 import CrossDispWalkTraits.{...}
-import CrossDispWalkA.{ choose }
-import CrossDispWalkB.{ choose }
+import CrossDispWalkA.{ choose, ident, echo, pick, two, opr CIRCLEDAST, rim, covered, lone, duo, Sized, Three, sized }
+import CrossDispWalkB.{ choose, echo, Tk }
 export Executable
+
+trait Shape end
+object Sq(k: ZZ32) extends Shape end
+object Ci extends Shape end
+trait Round end
+object Ro extends { Shape, Round } end
+object Tri extends Sized[\3\] end
+
+ident(x: Sq): Sq = Sq(x.k + 100)
+echo(x: Sq): Sq = Sq(x.k + 100)
+pick[\X extends Object\](x: X): String = "generic"
+two(x: ZZ32, y: ZZ32): String = "own two"
+opr CIRCLEDAST(a: ZZ32, b: ZZ32): String = "own opr"
+rim(x: Round): String = "own"
+covered(x: Sq): String = "own"
+lone(p: (ZZ32, ZZ32)): String = "own"
+duo(x: ZZ32, y: ZZ32): String = "own"
+sized(x: Tri): String = "own"
+
+shown(v: Any): String = typecase v of
+    q: Sq => "sq" || q.k
+    t: Tk => t.s
+    n: ZZ32 => "n" || n
+    Ci => "ci"
+    else => "other"
+  end
+
+within[\S extends Object\](x: S): String = rim(x)
+
+shapes(): String = do
+  vs: Object = Sq(1)
+  vn: Object = 3
+  vr: Object = "s"
+  hr: Shape = Ro
+  hc: Shape = Ci
+  z1: Sized[\3\] = Tri
+  z2: Sized[\3\] = Three
+  r = "rim " || rim(hr) || " " || rim(hc) || "; within " || within(hr) || " " || within(vn)
+  c = r || "; covered " || covered(vs) || " " || covered(vn) || " " || covered(vr)
+  p = c || "; lone " || lone(vn, vn) || " " || lone(vn, vr) || "; duo " || duo(vn, vr)
+  p || "; sized " || sized(z1) || " " || sized(z2)
+end
+
 run(): () = do
   s: S = Vo
   typecase choose(s) of
     BothResult => println("PASS BothResult")
     else => println("FAIL: the body at S ran")
   end
+  vs: Object = Sq(1)
+  vn: Object = 3
+  vt: Object = Tk("t")
+  vc: Object = Ci
+  vr: Object = "s"
+  hs: Shape = Sq(2)
+  hc: Shape = Ci
+  i1: Object = ident(vs)
+  i2: Object = ident(vc)
+  e1: Object = echo(vs)
+  e2: Object = echo(vn)
+  e3: Object = echo(vt)
+  e4: Object = echo(vc)
+  e5: Shape = echo(hs)
+  e6: Shape = echo(hc)
+  p1: String = pick(vn)
+  p2: String = pick(vr)
+  j1: String = "" pick(vn)
+  j2: String = "" pick(vr)
+  t1: String = two(vn, vn)
+  t2: String = two(vn, vr)
+  o1: String = (vn CIRCLEDAST vn)
+  o2: String = (vn CIRCLEDAST vr)
+  g1 = "ident " || shown(i1) || " " || shown(i2)
+  g2 = g1 || "; echo " || shown(e1) || " " || shown(e2) || " " || shown(e3) || " " || shown(e4)
+  g3 = g2 || " " || shown(e5) || " " || shown(e6)
+  g4 = g3 || "; pick " || p1 || " " || p2 || "; juxt " || j1 || " " || j2
+  got = g4 || "; two " || t1 || " " || t2 || "; opr " || o1 || " " || o2
+  assert(got, "ident sq101 ci; echo sq101 n4 t! ci sq102 ci; pick ZZ32 generic; juxt ZZ32 generic; two own two generic two; opr own opr generic opr",
+         "the declaration that each call ran")
+  assert(shapes(), "rim own generic; within own generic; covered own generic generic; lone own generic; duo generic; sized own generic 3",
+         "the declaration that each call ran, by the generic declaration's shape")
 end
 end
