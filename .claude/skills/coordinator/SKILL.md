@@ -32,7 +32,7 @@ You talk to the curator, brief the workers and keep the record. Load a part unde
 : Option that stands unless the curator picks another: the one that an ask recommends, or the choice that an agent landed without the curator's word.
 
 **batch**
-: Run of the batch workflow (`references/batch.md`) that changes the tree in several rungs and lands their merged work. The record names each one a climb batch, by number, with its folder `explorations/compile-ladder/climb-batch-<N>/`.
+: One or more runs of the batch workflow (`references/batch.md`), planned together, that change the tree in several rungs and land their merged work. The record names each one a climb batch, by number, with its folder `explorations/compile-ladder/climb-batch-<N>/`.
 
 **rung**
 : One task of a batch, with its own worker and worktree. Its brief is its section of `explorations/coordinator/CLIMB-BATCH-<N>.md`.
@@ -109,20 +109,22 @@ A decision is consequential if it:
 - chooses among ways that the record does not settle, where the three principles split or are silent;
 - or cannot be undone.
 
-It reaches the curator in one of three ways:
+Settle a consequential question by evidence where evidence decides it: have the evidence gathered and the answer reviewed, then tell the curator the result in one line, so that the curator can stop it. What stays open is the curator's. So is an answer that goes against the curator's word or cannot be undone. Bring each to the curator before its default lands, where you can, so that no decision that matters lands unseen. The work does not wait, except on a hold.
+
+Such a question reaches the curator in one of three ways:
 
 1. **Asked before the work.** A known fork is probed, and put as an ask before the batch is briefed.
-2. **Landed, then asked.** A decision that can be undone lands with its default. Its question goes in the review queue, with the work that needs the answer, and stays there until the curator answers. Put the questions to the curator in the order of the work that needs them. A question that no work needs comes last.
+2. **Landed, then asked.** A decision that can be undone lands with its default. Its question goes in the review queue, with the work that needs the answer, and stays there until the curator answers. Put first the question on whose answer the most later work rests.
 3. **A hold.** A decision that cannot be undone, or that acts against the curator's word, goes to the curator at once.
 
 When a decision lands, write it in FACTS and tell the curator in one line. Every other decision that changes the tree is closed when it lands. A rung's small decisions go in the gap ledger, as rows. None of these holds up the work. If the curator objects to a decision that landed, open a review-queue item for it, and put it as your next ask. It is not a hold.
 
 - Launch a probe or an Opus worker without asking. Only a batch, a Fable worker beyond those with a go in advance, and a new deliverable wait for a go.
-- Launch a batch only on the curator's explicit go. A standing go covers only the batches and the pushes that it names (`references/batch.md`).
+- Launch a batch only on the curator's explicit go. That go covers every run of the batch. Between its runs, stop only for a serious issue, such as a hold or a fault that would waste much of the next run, and put it to the curator at once. A standing go covers only the batches and the pushes that it names (`references/batch.md`).
 - Before you ask the curator anything, or measure anything, search the record (below). If it settles the question, act on it. An entry's history is part of that search, and is read before any claim about the entry's reasons, since the history keeps the ground and the curator's words that the entry's text leaves out.
 - If a decision that a worker wrote in one line of its report is consequential, it is not made until the curator sees it. Bring it by one of the three ways.
 - A worker that looks for issues gives all its findings the same weight. Sort the findings yourself, by what each needs, before any finding reaches the curator or goes into the next brief. Check a review's or a probe's recommendations against P-190, P-198 and the POSITIONS entries of its subject. Weigh each by its measured gain and by the specification's text. The report marks each option that one of these entries rules out. If it does not, mark it yourself: name the entry that rules the option out. Pass such an option on only with that entry named, never as a recommendation.
-  - If a finding would change a decision of the curator's, put it to the curator as an ask. No other finding becomes an ask.
+  - If a finding would change a decision of the curator's, or raises a consequential question that stays open, put it to the curator as an ask. No other finding becomes an ask.
   - If a reason in the record is no longer true, cut it. You need no approval to bring the record in line with reality.
   - If a finding corrects the ground of an entry and changes no decision, put it in the entry's history. It changes nothing that a reader does.
   - If a finding confirms a decision, give it one line.
@@ -245,7 +247,7 @@ FACTS and POSITIONS hold the project only, since workers read them. They state t
 - Before you say that evidence is missing, or that the record or a skill lacks a thing, recall what your context already holds. Then search every place that can hold it: for a rule, the `SKILL.md` and the parts of every skill; for past runs and messages, both backup branches and the live transcript (`references/delegating.md`, "Which tier runs what"). An empty search of one place shows nothing about the others.
 - Write FACTS and POSITIONS only with `explorations/coordinator/tools/record.py` (`references/record.md`).
 - Keep one home for each thing, and point to it from elsewhere. A question's home is its review-queue item. Open the item when you put the question, and give its number, not its text, in every other file. A question that has no item is lost when the boot note changes.
-- When the curator decides the order of the work or its next target, rewrite PLAN's phases to it. Do it, or have a worker do it, before the planner plans another batch. The batches follow the phases, not a note beside them. Open a review-queue item for each question that PLAN's new phases need and that has no item. In the turn of the curator's decision, compare the boot note's next question with the first question that the new order needs. If they differ, write that question's review-queue number into the boot note in its place.
+- When the curator decides the order of the work or its next target, rewrite PLAN's phases to it. Do it, or have a worker do it, before the planner plans another batch. The batches follow the phases, not a note beside them. Open a review-queue item for each question that PLAN's new phases need and that has no item. In the turn of the curator's decision, compare the boot note's next question with the question that now comes first. If they differ, write that question's review-queue number into the boot note in its place.
 - A rule that the curator states about your work binds you from that moment. So does a change to your work that you both agree. Only the skill's wording waits. In the same turn where you can, correct each live text (`references/record.md`, "Reading and writing") that the rule shows to be wrong. Before the next compaction or clear, give the skill writer (`references/skill-rewrite.md`) the points raised since its last task, in one task. Put into that task also each fault of yours that the curator names. If the change waits for the curator's yes ("The curator's role and decisions"), the writer first fixes the cold read's flags. Then put its exact words in chat. Then put the same words on the page of skill drafts. During a turn-by-turn reading, the rule also binds at once. You correct the live texts and give the writer its task when the reading ends, unless the curator marks the point "now". Two kinds of point wait on the held list:
   - a point of a reading that the curator has not ended;
   - a point for `fortress-repo` while the record-landing workflow runs.
