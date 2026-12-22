@@ -1,0 +1,12 @@
+(* CMP of an integer and a rational compares the two as rationals, whichever stands first. *)
+component XXXRationalCmpIntegerFirst
+export Executable
+
+run(): () = do
+    z: ZZ32 = 5
+    q: QQ = 7/2
+    assert(q CMP z, LessThan, "basic-lib/numbers.tex, section \"Rational Numbers\", opr CMP: 7/2 CMP the ZZ32 5")
+    assert(z CMP q, GreaterThan, "basic-lib/numbers.tex, section \"Rational Numbers\", opr CMP: the ZZ32 5 CMP 7/2")
+  end
+
+end
