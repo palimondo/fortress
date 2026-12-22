@@ -1,4 +1,4 @@
-<!-- The technical debt of what stands before, between and around the compiled path's checker and code generator (the phases, name binding, the index of declarations, the desugarers, the syntax tree and its helpers, the caches and the repository, the compile's static state, the driver): eight design faults that make changes hard, slow or unsafe, apart from the duplicated decisions that the architecture review of 2026-12-14 named, ranked by worth, each with its cost, the design proposed, its steps, its size and whether the unboxing work needs it first; then what is sound, what is dead, and small defects found on the way. Written on 2026-12-22 by an Opus worker at the curator's word, from `main` at `70ca26b27f`. The code was read; four small compiles and one existing profile were measured (section 1); nothing was built and no source was changed. Java and Scala paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
+<!-- The technical debt of what stands before, between and around the compiled path's checker and code generator (the phases, name binding, the index of declarations, the desugarers, the syntax tree and its helpers, the caches and the repository, the compile's static state, the driver): eight design faults that make changes hard, slow or unsafe, apart from the duplicated decisions that the architecture review of 2026-12-14 named, ranked by worth, each with its cost, the design proposed, its steps, its size and whether the unboxing work needs it first; then what is sound, what is dead, and small defects found on the way. Written on 2026-12-22 by an Opus worker at the curator's word, from `main` at `70ca26b27f`. The code was read; three small compiles and one existing profile were measured (section 1); nothing was built and no source was changed. Java and Scala paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
 
 # Technical debt between the phases
 
@@ -25,7 +25,7 @@ Everything else in this report is read in the code, or is my judgement where it 
 
 **Machine.** 4 CPUs; Intel(R) Xeon(R) Processor @ 2.10GHz, family 6, model 207, 2100.000 MHz; booted 2026-12-22 06:20:50; JDK 25; `FORTRESS_THREADS=1`; load 3.6 to 4.1 from other workers; my runs at `nice 19`. So the seconds are rough, and M2's clock time says little: its processor time is 4.9 s against M1's 6.6 s. The bytes are exact.
 
-**The program**, nine lines: a top-level `var total: ZZ32 := 0`, a local `k: ZZ64 = 7`, `total := total + 5` and two `println`s. It was compiled by the base build at `e95e207f4e`, through `old-fortress.sh`, into private copies of the caches, with `-Dfortress.astio.logfile=F`. That property logs each read and write of a cache entry with its nanoseconds (`nodes_util/ASTIO.java:46-88`).
+**The program**, ten lines: a top-level `var total: ZZ32 := 0`, a local `k: ZZ64 = 7`, `total := total + 5` and two `println`s. It was compiled by the base build at `e95e207f4e`, through `old-fortress.sh`, into private copies of the caches, with `-Dfortress.astio.logfile=F`. That property logs each read and write of a cache entry with its nanoseconds (`nodes_util/ASTIO.java:46-88`).
 
 | run | whole compile | reading apis | reading the library component's tree |
 |---|---|---|---|
@@ -58,7 +58,7 @@ It goes around the repository. A missing or stale file is a silent `null`, and t
 
 - One source has two sets of class files, by what happens to lie in a cache folder. M1 and M2 show this, and it is the cause of R-1576, which the row says was not looked for. The row names the wrong files: not "the prelude's apis", which M2 keeps, but the library *component's* entry.
 - The one library is compiled worse for the order of its build: 34 numerals of `FortressBuiltin` are not constants (M4). R-1540, a component whose class files depend on when it is compiled, has the same cause, by inference.
-- Every compile of a program with a numeral parses the whole library component: 2.2 s of 7.2 s for nine lines (M3). In a suite it is once for each JVM.
+- Every compile of a program with a numeral parses the whole library component: 2.2 s of 7.2 s for ten lines (M3). In a suite it is once for each JVM.
 
 **What it will cost.** The unboxing design builds on this side road twice.
 
