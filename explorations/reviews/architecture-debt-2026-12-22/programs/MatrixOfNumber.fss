@@ -1,0 +1,13 @@
+(* The library's matrix factory at a number, whose body reads v.zero. *)
+component MatrixOfNumber
+export Executable
+
+run(): () = do
+    println("REACHED")
+    m = matrix[\RR64,2,2\](1.5)
+    assert(m[0,0] = 1.5, "the diagonal")
+    assert(m[0,1] = 0.0, "off the diagonal")
+    println("PASS")
+end
+
+end

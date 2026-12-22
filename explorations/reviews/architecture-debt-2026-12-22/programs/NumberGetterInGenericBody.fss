@@ -1,0 +1,26 @@
+(* A getter of a built-in number, read in a generic body on a value of the type parameter. *)
+component NumberGetterInGenericBody
+export Executable
+
+zeroOf[\T extends { Number, MultiplicativeRing[\T\] }\](v: T): T = v.zero
+
+trait Zeroed[\T\]
+    abstract getter nil(): T
+end
+
+value object Cx(re: RR64) extends { Zeroed[\Cx\] }
+    getter nil(): Cx = Cx(0.0)
+end
+
+nilOf[\T extends Zeroed[\T\]\](v: T): T = v.nil
+
+run(): () = do
+    x: RR64 = 2.5
+    assert(x.zero = 0.0, "x.zero at RR64 itself")
+    assert(nilOf[\Cx\](Cx(2.0)).re = 0.0, "a program's own value object in a generic body")
+    println("REACHED")
+    assert(zeroOf[\RR64\](x) = 0.0, "v.zero in a generic body at RR64")
+    println("PASS")
+end
+
+end

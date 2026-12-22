@@ -1,0 +1,14 @@
+(* The getter one of a built-in integer, read in a generic body on a value of the type parameter. *)
+component IntegerOneInGenericBody
+export Executable
+
+oneOf[\T extends Integral[\T\]\](v: T): T = v.one
+
+run(): () = do
+    n: ZZ32 = 5
+    println("REACHED")
+    assert(oneOf[\ZZ32\](n) = 1, "v.one in a generic body at ZZ32")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,15 @@
+(* The library's generic method subarray, called on a vector at the type ReadableArray1. *)
+component SubarrayThroughReadable
+export Executable
+
+part(r: ReadableArray1[\RR64,0,4\]): ReadableArray1[\RR64,0,2\] = r.subarray[\0,2,1\](1)
+
+run(): () = do
+    v = vector[\RR64,4\](1.5)
+    println("REACHED")
+    s = part(v)
+    assert(s[0] = 1.5, "an element of the subarray")
+    println("PASS")
+end
+
+end

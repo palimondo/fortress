@@ -1,0 +1,36 @@
+(* A dotted method with a size parameter that a subtrait declares again with a narrower result, called at the
+   supertrait's type on an object that reaches the subtrait through a later entry of an extends clause. *)
+component SizedMethodLaterSupertrait
+export Executable
+
+trait Wide
+    abstract atType[\T\](x: ZZ32): Wide
+    abstract atSize[\nat b\](x: ZZ32): Wide
+end
+
+trait Narrow extends Wide
+    atType[\T\](x: ZZ32): Narrow = self
+    atSize[\nat b\](x: ZZ32): Narrow = self
+end
+
+trait Other end
+
+object First extends { Narrow, Other } end
+object Later extends { Other, Narrow } end
+
+typedOf(w: Wide): Wide = w.atType[\String\](1)
+sizedOf(w: Wide): Wide = w.atSize[\2\](1)
+
+run(): () = do
+    a = sizedOf(First)
+    println("a size parameter, the subtrait first")
+    b = typedOf(Later)
+    println("a type parameter, the subtrait later")
+    c = Later.atSize[\2\](1)
+    println("a size parameter, at the object's own type")
+    println("REACHED")
+    d = sizedOf(Later)
+    println("PASS")
+end
+
+end
