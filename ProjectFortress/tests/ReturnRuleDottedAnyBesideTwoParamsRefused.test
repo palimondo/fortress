@@ -1,0 +1,2 @@
+# A dotted method of one parameter of type Any beside one of two parameters is refused at load, walk at the pair, the checker by the Return Type Rule.
+load_exception_matches=(?s).*(Overloading of m.*fails the Return Type Rule|For m,\\s+the return type of .*should be a subtype of the\\s+return type of).*

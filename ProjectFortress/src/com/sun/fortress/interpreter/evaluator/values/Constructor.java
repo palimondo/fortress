@@ -821,6 +821,11 @@ public class Constructor extends NonPrimitive {
      * the symbolic static arguments; a name one of whose methods walk cannot
      * make there, as a builtinPrimitive binding whose self no Java type
      * carries, or whose parameter types it cannot read there, is not read.
+     * A method that leaves out a parameter's type is read at the type of the
+     * abstract declaration that it implements (typedFromImplemented;
+     * traits.tex, "Method Declarations"), as a trait's own methods are
+     * (checkTraitDottedMethods), not at the Any that walk binds it to; where
+     * walk cannot read the declarations of t's supertraits there, at Any.
      */
     public static void checkGenericObjectDottedMethods(FTypeObject t) {
         Map<String, List<MethodClosure>> byName = new LinkedHashMap<String, List<MethodClosure>>();
@@ -841,10 +846,28 @@ public class Constructor extends NonPrimitive {
             if (l == null) byName.put(m.asMethodName(), l = new ArrayList<MethodClosure>());
             l.add(m);
         }
+        List<MethodClosure> inheritable = null; // read where some name has two methods
         for (Map.Entry<String, List<MethodClosure>> ent : byName.entrySet()) {
-            if (ent.getValue().size() > 1 && !unread.contains(ent.getKey())) {
-                OverloadedFunction.refuseOverInstances(ent.getValue(), t.getWithin());
+            List<MethodClosure> own = ent.getValue();
+            if (own.size() < 2 || unread.contains(ent.getKey())) continue;
+            if (inheritable == null) {
+                inheritable = new ArrayList<MethodClosure>();
+                try {
+                    Map<FType, List<MethodClosure>> provided = new IdentityHashMap<FType, List<MethodClosure>>();
+                    for (FType s : t.getExtends()) {
+                        inheritable.addAll(providedByTrait(s, provided, new HashSet<FType>(), false));
+                    }
+                }
+                catch (FortressException ex) {
+                    inheritable.clear();
+                }
             }
+            Map<MethodClosure, MethodClosure> typed = typedFromImplemented(own, inheritable);
+            for (int i = 0; i < own.size(); i++) {
+                MethodClosure k = typed.get(own.get(i));
+                if (k != null) own.set(i, k);
+            }
+            OverloadedFunction.refuseOverInstances(own, t.getWithin());
         }
     }
 

@@ -23657,3 +23657,15 @@ rewritten
 rewritten
 
 | 342 | walk writes a component to its cache before it runs the overload check, and skips the check on a component it reads back, so a declaration-time overload rejection appears once, on a cold cache, and never again | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/advanced/overloading.tex`, "Meet Rule" | `explorations/reviews/disk-caches-2026-12-22/scripts/e4-walk.sh` | run-c4 cold-cache probe | siblings: R-611. At e95e207f4e `Coins.fss`, a trait with its own `+`, prints 3 over the base build's filled caches; over an empty folder its first run is refused at load beside `FortressLibrary`'s `+`, and its second prints 3. `populateOne` caches the component (`interpreter/env/ComponentWrapper.java:112`) before building the environment that checks it (`:121`); a hit (`getCached`, `:53-57`) skips `:108-114`. The check against the library's declarations runs only when walk analyses the library again (`explorations/run-c4/cold-cache/CAPTURES.md`). Workaround: judge a load cold. full text: history, R-342 |
+
+### Row 1514
+
+note added
+
+| 1514 | walk refuses a valid overload set whose meet only a varargs declaration's expansion declares: `f(a: ZZ32, b: Any)`, `f(a: Any, b: ZZ32)` and `f(x: ZZ32...)`, '(first) a is less specific than (second) a' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/compile-ladder/fix-deterministic-compile/probes/VarargsMeetOnly.fss | the dispatch edge-suite design | siblings: 1504. Valid overloadings with varargs are judged on the expansion (`advanced/overloading.tex`, "Principles of Overloading"); at two arguments it is `f(ZZ32, ZZ32)`, the meet of the other two. At d90e35fd11 and 8773d1c5c7. The compiled checker accepts the set (`compiler_tests/VarargsExpansionMeetThird.test`, its `g`). Its repair moves that case into `tests/VarargsExpansionDispatch.fss` as calls whose declaration it asserts. |
+
+### Row 1331
+
+note added
+
+| 1331 | against the one library the checker refuses a list display of one value of a type parameter: `wrap[\T\](x: T): List[\T\] = <\|x\|>` gives 'Could not check call to operator <\|_\|> - [\E\](E...)->List.List[\E\] is not applicable to an argument of type T.'; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "List Expressions" | `explorations/reviews/numeral-places-audit/chk/NpSideListTC.fss` | numeral places audit | The generic varargs operator `opr <\|[\E\] xs: E... \|>` (`Library/List.fsi:114`) is not applicable to one argument of an unbounded type parameter `T`. Not traced. Workaround: a generic of another shape, as `wrapB[\T\](x: T): Box[\T\]`. |

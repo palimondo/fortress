@@ -1,0 +1,4 @@
+# An override of one parameter of type Any over an inherited method of two parameters compiles; the code generator dies today where it forwards the inherited method's two parameters to the override's one.
+tests=XXXOverrideAnyBesideTwoParamsCompiled
+compile
+compile_exception_contains=IndexOutOfBoundsException

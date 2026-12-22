@@ -1,0 +1,2 @@
+# A dotted varargs method of two plain parameters beside one of one parameter of type Any is refused at load by the Return Type Rule; both paths load it today.
+load_exception_contains=fails the Return Type Rule

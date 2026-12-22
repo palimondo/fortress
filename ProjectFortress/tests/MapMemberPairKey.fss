@@ -1,0 +1,24 @@
+component MapMemberPairKey
+import Map.{...}
+export Executable
+
+(* A map at Key = Any reads a pair key by its one member of one key: Nothing where the key is absent, and member(k).getDefault(v) gives the value or v. *)
+
+absent(r: Any): Boolean =
+    typecase r of
+        Nothing[\ZZ32\] => true
+        else => false
+    end
+
+run(): () = do
+    m0: Map[\Any, ZZ32\] = {[\Any, ZZ32\]}
+    p: Any = ("b", 7)
+    assert(absent(m0.member(p)), true, "member of a pair key absent from an empty map is Nothing")
+    m1: Map[\Any, ZZ32\] = m0.update(("a", 1), 5)
+    assert(absent(m1.member(p)), true, "member of an absent pair key is Nothing")
+    q: Any = ("a", 1)
+    assert(m1.member(q).getDefault(0), 5, "member of a present pair key with a default gives its value")
+    assert(m1.member(p).getDefault(0), 0, "member of an absent pair key with a default gives the default")
+  end
+
+end

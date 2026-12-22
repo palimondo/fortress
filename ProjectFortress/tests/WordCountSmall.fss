@@ -22,7 +22,7 @@ isDelimiter(c:Char):Boolean =   c IN " ,.?"
 
 (*
 maybeAddWord(word:String,database:Map[\String,ZZ32\]):Map[\String,ZZ32\]= do
-    occurs = database.member(word,0)
+    occurs = database.member(word).getDefault(0)
     if occurs > 0 then
         database.update(word,occurs+1)
     else

@@ -32,7 +32,6 @@ trait IntMap[\Val\]
     abstract opr | self |: ZZ32
     abstract opr [ k: ZZ64 ]: Val throws NotFound
     abstract member(x: ZZ64): Maybe[\Val\]
-    abstract member(x: ZZ64, v: Val): Val
     abstract minimum(): Maybe[\(ZZ64, Val)\]
     abstract deleteMinimum(): IntMap[\Val\]
     abstract extractMinimum(): Maybe[\(ZZ64, Val, IntMap[\Val\])\]

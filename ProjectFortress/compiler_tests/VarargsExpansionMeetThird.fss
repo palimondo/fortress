@@ -1,4 +1,4 @@
-(* A varargs function's expansion that declares the meet of two declarations makes the set valid: at three arguments the meet of another expansion and a function of three parameters, at two the meet of two functions of two parameters (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+(* A varargs function's expansion that declares the meet of two declarations makes the set valid: at three arguments the meet of another expansion and a function of three parameters, at two the meet of two functions of two parameters, and of a dotted method of one parameter of type Any and one of two (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
 component VarargsExpansionMeetThird
 export Executable
 
@@ -9,6 +9,16 @@ f(a: ZZ32, b: ZZ32, c: ZZ32, x: ZZ32...): ZZ32 = 3
 g(a: ZZ32, b: Any): ZZ32 = 1
 g(a: Any, b: ZZ32): ZZ32 = 2
 g(x: ZZ32...): ZZ32 = 3
+
+trait AtAny
+  m(x: Any): ZZ32 = 1
+end
+trait AtTwo
+  m(a: ZZ32, b: ZZ32): ZZ32 = 2
+end
+trait AtEachCount extends { AtAny, AtTwo }
+  m(x: ZZ32...): ZZ32 = 3
+end
 
 run(): () = do
     y: ZZ32 = 4

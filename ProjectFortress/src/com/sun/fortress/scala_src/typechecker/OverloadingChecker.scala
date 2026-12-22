@@ -918,8 +918,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            var index = 1
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
-                                       val (f1, s1) = atOneParameter(first, second, isMethod)
-                                       val a1 = validOverloading(f1, s1, signatures, isMethod, oracle)
+                                       val (f1, s1, thirds, returnAtOne) = atOneParameter(first, second, signatures, isMethod)
+                                       val a1 = validOverloading(f1, s1, thirds, isMethod, oracle)
                                       /* if (false) {
                                            val a2 = validOverloading(first, second, signatures, isMethod, oracle)
                                            val a3 = validOverloading(first, second, signatures, isMethod, oracle)
@@ -951,8 +951,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                 	      returnTypeCheck(name, declaredArrows.get(first._1), declaredArrows.get(second._1), oracle)
                                 	      returnTypeCheck(name, declaredArrows.get(second._1), declaredArrows.get(first._1), oracle)
                                        } else {
-                                	      returnTypeCheck(name, first, second, oracle)
-                                	      returnTypeCheck(name, second, first, oracle)
+                                	      val (fr, sr) = if (returnAtOne) (f1, s1) else (first, second)
+                                	      returnTypeCheck(name, fr, sr, oracle)
+                                	      returnTypeCheck(name, sr, fr, oracle)
                                        } 
                                }
                                  )
@@ -1090,15 +1091,31 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * read with the other's parameters as the one tuple that the type parameter holds, the empty
      * tuple () where it has none: no rule then tells the two apart by their count of parameters,
      * and they are judged as the type parameter beside any other one parameter type. A bound
-     * that admits no such tuple excludes it, as the count did. A varargs declaration is read at
-     * its expansions instead (the loop over them in checkOverloading). */
+     * that admits no such tuple excludes it, as the count did. A dotted method whose one
+     * parameter has the type Any, which holds every tuple and (), takes every call of the other
+     * too, so that pair is read so as well (overloading.tex, "Applicability to Dotted Method
+     * Calls"; advanced/overloading.tex, "Subtype Rule"); since Any names no type parameter, the
+     * Return Type Rule reads it as answered here too, which the fourth element says, where
+     * beside a type parameter's type it reads the written pair. The third element is what the
+     * Meet Rule offers for the pair: where the pair is grouped, the declarations at the other's
+     * number of parameters (declarationsAt), grouped as it is, so that one that declares the
+     * meet is found; else the signatures. A varargs declaration is read at its expansions
+     * instead (the loop over them in checkOverloading). */
     private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),
                                second: (ArrowType,Option[Int],Option[JavaFunctional]),
+                               signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
                                isMethod: Boolean)
                               : ((ArrowType,Option[Int],Option[JavaFunctional]),
-                                 (ArrowType,Option[Int],Option[JavaFunctional])) = {
+                                 (ArrowType,Option[Int],Option[JavaFunctional]),
+                                 List[(ArrowType,Option[Int],Option[JavaFunctional])],
+                                 Boolean) = {
       def lone(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
         case STupleType(_, List(_, _: VarType), None, Nil) => true
+        case STupleType(_, List(_, _: AnyType), None, Nil) => true
+        case _ => false
+      }
+      def loneAny(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
+        case STupleType(_, List(_, _: AnyType), None, Nil) => true
         case _ => false
       }
       def grouped(a: ArrowType): Option[ArrowType] = a.getDomain match {
@@ -1120,11 +1137,14 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
           (g, s._2, s._3)
         case None => s
       }
+      def thirdsFor(other: (ArrowType,Option[Int],Option[JavaFunctional])) =
+        if (grouped(other._1).isEmpty) signatures
+        else declarationsAt(signatures, arityOf(other._1), isMethod).map(atOne)
       if (!isMethod || first._2.isDefined || second._2.isDefined ||
-          varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second)
-      else if (lone(first)) (first, atOne(second))
-      else if (lone(second)) (atOne(first), second)
-      else (first, second)
+          varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second, signatures, false)
+      else if (lone(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
+      else if (lone(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
+      else (first, second, signatures, false)
     }
 
     /* A pair's validity depends on its two signatures as instantiated where it is checked,

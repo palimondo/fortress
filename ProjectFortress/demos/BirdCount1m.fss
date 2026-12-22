@@ -321,7 +321,7 @@ end
 readSize:ZZ32 = 35
 
 calculateCoverage(fileName:String, refEnd:ZZ32):ZZ32 =
-    SUM[i <- seq(refEnd - readSize + 1 : refEnd)] coverage[fileName].member(i,0)
+    SUM[i <- seq(refEnd - readSize + 1 : refEnd)] coverage[fileName].member(i).getDefault(0)
 
 calculateBonferroniLibrary(fileName:String, events:List[\Event\]):RR64 = do
    gmp = geometricMean <|[\RR64\] e.errorProb | e <- events |>

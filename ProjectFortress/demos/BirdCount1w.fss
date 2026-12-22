@@ -114,7 +114,7 @@ end MergedEvent
 readSize:ZZ32 = 35   (*) This may change with newer technology, but for now it is OK.
 
 calculateCoverage(fileName: String, refEnd: ZZ32, coverage: Map[\String, Map[\ZZ32,ZZ32\]\]):ZZ32 =
-  SUM[i <- seq(refEnd - readSize + 1 : refEnd)] coverage[fileName].member(i,0)
+  SUM[i <- seq(refEnd - readSize + 1 : refEnd)] coverage[fileName].member(i).getDefault(0)
 
 calculateBonferroniLibrary(fileName: String, events: List[\Event\], coverage: Map[\String, Map[\ZZ32,ZZ32\]\]): RR64 = do
   gmp = geometricMean <|[\RR64\] e.errorProb | e <- events |>

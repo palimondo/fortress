@@ -1,0 +1,17 @@
+component ReturnRuleDottedAnyBesideTwoParamsRefused
+export Executable
+
+(* In object O, m(a: ZZ32, b: ZZ32): ZZ32 is more specific than m(x: Any): String, since a dotted call's argument (ZZ32, ZZ32) lies below Any, and ZZ32 is not below String, so the Subtype Rule refuses the pair at load (advanced/overloading.tex, section "Subtype Rule"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+
+object O
+  m(x: Any): String = "any"
+  m(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    println(O.m(n, n))
+    println(O.m(n))
+  end
+
+end

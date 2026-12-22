@@ -1,0 +1,17 @@
+component XXXReturnRuleDottedAnyBesideNullaryRefusedWalk
+export Executable
+
+(* In object O, k(): ZZ32 is more specific than k(x: Any): String, since a dotted call's argument () lies below Any, and ZZ32 is not below String, so the Subtype Rule refuses the pair at load (advanced/overloading.tex, section "Subtype Rule"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+
+object O
+  k(x: Any): String = "any"
+  k(): ZZ32 = 7
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    println(O.k())
+    println(O.k(n))
+  end
+
+end

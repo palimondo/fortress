@@ -1079,7 +1079,7 @@ checkResult[\P\](t:Testable[\P\], g:Gen[\P\], c:TestContext): TestResult = do
                         atomic passed += 1
                         collected = quicksort(result.collected)
                         if NOT collected.isEmpty then
-                            atomic freqmap := freqmap.update(collected, freqmap.member(collected, 0) + 1)
+                            atomic freqmap := freqmap.update(collected, freqmap.member(collected).getDefault(0) + 1)
                         end
                     end
                     TestSkip => do

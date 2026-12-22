@@ -65,13 +65,6 @@ trait Map[\Key,Val\]
             t:NodeMap[\Key,Val\] => Just[\Val\](t.getVal())
             else => Nothing[\Val\]
         end
-    (** The two-argument version of member returns the default value v
-        if the key is absent from the map. **)
-    member(x:Key, v:Val): Val =
-        typecase mem(x) of
-            t:NodeMap[\Key,Val\] => t.getVal()
-            else => v
-        end
     (** minimum and maximum refer to the key **)
     minimum():Maybe[\(Key,Val)\]
     deleteMinimum():Map[\Key,Val\] =

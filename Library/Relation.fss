@@ -31,7 +31,7 @@ object Relation[\T\](rel: Map[\T,Set[\T\]\]) extends ContainmentBySubset[\Relati
     rel.nest[\T\](fn (k,v) => v.map[\(T,T)\](fn ve => (k,ve)))
 
   image(x:T): Set[\T\] =
-    rel.member(x, set[\T\]())
+    rel.member(x).getDefault(set[\T\]())
 
   preimage(y:T): Set[\T\] =
     {[\T\] x | (x,ys) <- rel, y IN ys }
@@ -168,19 +168,19 @@ relationCompose[\T\](a:Map[\T,Set[\T\]\], b:Map[\T,Set[\T\]\]): Map[\T,Set[\T\]\
      NOT vals.isEmpty}
 
 relationImage[\T\](a:Map[\T,Set[\T\]\], x:T): Map[\T,Set[\T\]\] =
-  a.member(x, set[\T\]())
+  a.member(x).getDefault(set[\T\]())
 
 relationDifference[\T\](a:Map[\T,Set[\T\]\], b:Map[\T,Set[\T\]\]):Map[\T,Set[\T\]\] =
   {[\T,Set[\T\]\] key |-> vals
    | (key, valsA) <- a,
-     valsB <- Just(b.member(key, set[\T\]())),
+     valsB <- Just(b.member(key).getDefault(set[\T\]())),
      vals <- Just(valsA DIFFERENCE valsB),
      NOT vals.isEmpty}
 
 relationIntersection[\T\](a:Map[\T,Set[\T\]\], b:Map[\T,Set[\T\]\]): Map[\T,Set[\T\]\] =
   {[\T,Set[\T\]\] key |-> vals
    | (key, valsA) <- a,
-     valsB <- Just(b.member(key, set[\T\]())),
+     valsB <- Just(b.member(key).getDefault(set[\T\]())),
      vals <- Just(valsA INTERSECTION valsB),
      NOT vals.isEmpty}
 

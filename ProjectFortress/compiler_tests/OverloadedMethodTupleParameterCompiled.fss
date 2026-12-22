@@ -1,4 +1,4 @@
-(* A dotted method overloaded at a pair parameter and at another type, or with a pair result at two types, runs the overload that each argument fits (overloading.tex, section "Applicability to Dotted Method Calls"). *)
+(* A dotted method overloaded at a pair parameter and at another type, with a pair result at two types, or at Any beside two parameters and beside none, whose meet with an upper trait's a lower trait declares, runs the overload that each argument fits (overloading.tex, section "Applicability to Dotted Method Calls"; advanced/overloading.tex, section "Meet Rule"). *)
 component OverloadedMethodTupleParameterCompiled
 export Executable
 
@@ -25,6 +25,19 @@ end
 
 object PairPicker extends PairResults end
 
+trait TwoOrNone
+    count(a: ZZ32, b: ZZ32): ZZ32 = 1
+    count(): ZZ32 = 2
+end
+
+trait AnyBesideTwoOrNone extends TwoOrNone
+    count(x: Any): ZZ32 = 3
+    count(a: ZZ32, b: ZZ32): ZZ32 = 4
+    count(): ZZ32 = 5
+end
+
+object BothProvided extends { AnyBesideTwoOrNone, TwoOrNone } end
+
 run(): () = do
     assert(Pairs.get((1, 2)), 12, "the overload at a pair")
     assert(Pairs.get("s"), 99, "the overload at a string")
@@ -43,6 +56,9 @@ run(): () = do
     assert(10 a + b, 34, "the overload at ZZ32 with a pair result")
     (c, d) = PairPicker.pick("s")
     assert(10 c + d, 1, "the overload at a string with a pair result")
+    assert(BothProvided.count(k, k), 4, "two numbers run the lower trait's overload at two parameters")
+    assert(BothProvided.count(), 5, "no argument runs the lower trait's overload at none")
+    assert(BothProvided.count("s"), 3, "a string runs the overload at Any")
     println("PASS")
 end
 

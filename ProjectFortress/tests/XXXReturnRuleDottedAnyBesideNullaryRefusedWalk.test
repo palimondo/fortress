@@ -1,0 +1,2 @@
+# A dotted method of no parameters beside one of one parameter of type Any is refused at load by the Return Type Rule; walk loads it today.
+load_exception_contains=fails the Return Type Rule
