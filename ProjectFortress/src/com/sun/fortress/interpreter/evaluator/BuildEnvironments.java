@@ -1227,9 +1227,7 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
             Set<FnDecl> own = providedFrom(g, types);
             for (FnDecl m : functionalOperatorMethods(g)) {
                 if (!oprParameterMethod(g, m)) continue;
-                Overload method = new Overload(new GenericFunctionalMethod(((FTypeGeneric) gt).getWithin(), m,
-                                                                           NodeUtil.selfParameterIndex(m),
-                                                                           (FTypeGeneric) gt));
+                Overload method = new Overload(((FTypeGeneric) gt).functionalMethod(m));
                 Class<?> fixity = ((Op) NodeUtil.getName(m)).getFixity().getClass();
                 for (Op n : operators.values()) {
                     if (n.getFixity().getClass() != fixity) continue;
@@ -1335,15 +1333,9 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
 
     /** The functional method f of the trait or object t of the environment top, as the load check reads it. */
     private static SingleFcn functionalMethod(TraitObjectDecl t, FnDecl f, Environment top) {
-        FType tt = top.getRootType(NodeUtil.nameString(NodeUtil.getName(t)));
-        int spi = NodeUtil.selfParameterIndex(f);
-        if (tt instanceof FTypeGeneric) {
-            return new GenericFunctionalMethod(((FTypeGeneric) tt).getWithin(), f, spi, (FTypeGeneric) tt);
-        }
-        FunctionalMethod fm = new FunctionalMethod(((FTraitOrObjectOrGeneric) tt).getWithin(), f, spi,
-                                                   (FTraitOrObjectOrGeneric) tt);
-        fm.finishInitializing();
-        return fm;
+        SingleFcn m = ((FTraitOrObjectOrGeneric) top.getRootType(NodeUtil.nameString(NodeUtil.getName(t)))).functionalMethod(f);
+        m.finishInitializing();
+        return m;
     }
 
     /**

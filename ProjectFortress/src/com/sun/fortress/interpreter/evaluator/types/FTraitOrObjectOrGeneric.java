@@ -14,6 +14,7 @@ import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.values.Fcn;
 import com.sun.fortress.interpreter.evaluator.values.FunctionalMethod;
 import com.sun.fortress.interpreter.evaluator.values.GenericFunctionalMethod;
+import com.sun.fortress.interpreter.evaluator.values.SingleFcn;
 import com.sun.fortress.nodes.AbstractNode;
 import com.sun.fortress.nodes.Decl;
 import com.sun.fortress.nodes.FnDecl;
@@ -99,7 +100,7 @@ public abstract class FTraitOrObjectOrGeneric extends FType {
                     // If the container is generic, then we create an
                     // empty top-level overloading, to be filled in as
                     // the container is instantiated.
-                    Fcn cl = new GenericFunctionalMethod(getWithin(), fndod, spi, (FTypeGeneric) tooog);
+                    Fcn cl = functionalMethod(fndod);
 
                     topLevel.putValueNoShadowFn(fndodname, cl);
                     // TODO test and other modifiers
@@ -117,9 +118,7 @@ public abstract class FTraitOrObjectOrGeneric extends FType {
                     FnDecl fndod = (FnDecl) dod;
                     String fndodname = NodeUtil.nameString(NodeUtil.getName(fndod));
 
-                    Fcn cl = NodeUtil.getStaticParams(fndod).isEmpty() ?
-                             new FunctionalMethod(getWithin(), fndod, spi, tooog) :
-                             new GenericFunctionalMethod.Own(getWithin(), fndod, spi, tooog);
+                    Fcn cl = functionalMethod(fndod);
                     if (tooog instanceof GenericTypeInstance) {
                         topLevel.putFunctionalMethodInstance(fndodname, cl);
                     } else {
@@ -130,6 +129,19 @@ public abstract class FTraitOrObjectOrGeneric extends FType {
         }
     }
 
+
+    /**
+     * The functional method f that this trait or object declares, as the
+     * overloading of its name takes it: generic where this has static
+     * parameters or f has its own.
+     */
+    public SingleFcn functionalMethod(FnDecl f) {
+        int spi = NodeUtil.selfParameterIndex(f);
+        if (this instanceof FTypeGeneric) return new GenericFunctionalMethod(getWithin(), f, spi, (FTypeGeneric) this);
+        return NodeUtil.getStaticParams(f).isEmpty() ?
+               new FunctionalMethod(getWithin(), f, spi, this) :
+               new GenericFunctionalMethod.Own(getWithin(), f, spi, this);
+    }
 
     public void finishFunctionalMethods() {
         if (functionalMethodsFinished) return;
