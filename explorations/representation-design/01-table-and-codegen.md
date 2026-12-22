@@ -85,7 +85,7 @@ The kinds:
 | C | I | `char` | zero-extends |
 
 - **An 8- or 16-bit value travels as the `int` of its value.** The tree holds it so: the payload classes, the helpers and the numeral constants all take that `int` (F-571), and the JVM computes it so (F-543). So the native-binding template finds its helpers, and no local needs a mask. Only a store narrows, by `i2b`, `i2s` or `i2c`.
-- **The reading belongs to the kind.** `ZZ8` and `NN8` share a `byte` and differ in the load. A layout is a list of kinds, so `value object Byte(b: NN8)` carries the mask into its record, its fields and its arrays. A mask kept in `NN8`'s row alone would be lost there. `NN16` takes `char`, whose load needs no mask, and whose arrays give the transactions every access mode that they need (F-544). These two choices are this document's, for the coordinator to confirm. No program sees them (P-193).
+- **The reading belongs to the kind.** `ZZ8` and `NN8` share a `byte` and differ in the load. A layout is a list of kinds, so `value object Byte(b: NN8)` carries the mask into its record, its fields and its arrays. A mask kept in `NN8`'s row alone would be lost there. `NN16` takes `char`, whose load needs no mask, and whose arrays give the transactions every access mode that they need (F-544). These two choices are the coordinator's. No program sees them (P-193).
 - Two types with one layout stay two types. The type chooses its operations: `NN32`'s helpers give the unsigned meaning of an `int` (`nativeHelpers/simpleUnsignedIntArith.java`).
 - **The type chooses its box too,** never the layout or the number under it. A quantity such as `3 m` travels as its number, and its box keeps its unit (`Specification/basic/dimensions.tex:237-242`), so `SEQV` tells it from `3 s`.
 - **The shape of a row.** A row names a type and the static parameters, sizes or booleans, that its layout reads. Its layout is a list of kinds, of any length. Today's rows have one kind and read no parameter. The shape serves what the specification adds, and C1 builds none of it:
@@ -136,7 +136,7 @@ Each of these stays boxed:
 - **`comprises` unions** of flat types, the team's case 4 (`Unbox.java:159-221`). Such a union is a trait type, which P-192's rule does not cover. It stays boxed in this work (Q6), the coordinator's to revisit.
 - **`LinearSequence[\T, n\]`**, the binary chapter's value type of `n` elements, once it is built. Its box holds one flat store, and its `SEQV` compares the elements. `n` slots in locals would not serve `x[j]`, since no JVM instruction chooses a local at run time.
 
-A type whose slots would take a descriptor past the JVM's limit is flat in locals, fields and arrays, and boxed in that descriptor alone (section 4.2). A type whose own slots pass that limit, 255 words, has no layout: no descriptor could carry it, and a method holds at most 65,535 words of locals (this document's cap, for the coordinator to confirm).
+A type whose slots would take a descriptor past the JVM's limit is flat in locals, fields and arrays, and boxed in that descriptor alone (section 4.2). A type whose own slots pass that limit, 255 words, has no layout: no descriptor could carry it, and a method holds at most 65,535 words of locals (the coordinator's cap).
 
 ### 2.4 Typed slots, not the team's bit concatenation
 

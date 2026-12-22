@@ -70,7 +70,7 @@ Smaller ones, also made: the places that hold a type's representation are twelve
 
 ### 4.2 Decisions that the record settles
 
-- **`HeapSequence` is a library type over the array store's api, not a second name for it** (the inventory's Q-D, whose check PLAN owed). The chapter gives a reference object with a length fixed when it is made, reads and writes of one element or a range, `reverse`, and two constructors that write every element (`binary.tex:404-530`). All of that is one object over one store. The other way, giving the store's api the chapter's name and shape, is ruled out by P-193 as it stands, which names `JavaArrayStore[\E\]` with `makeJavaArrayStore` as the seam. It would also lose `init`, which the library's arrays use. Such a sequence never holds an element that was not written.
+- **`HeapSequence` is a library type over the array store's api, not a second name for it** (the inventory's Q-D). The chapter gives a reference object with a length fixed when it is made, reads and writes of one element or a range, `reverse`, and two constructors that write every element (`binary.tex:404-530`). All of that is one object over one store. The other way, giving the store's api the chapter's name and shape, is ruled out by P-193 as it stands, which names `JavaArrayStore[\E\]` with `makeJavaArrayStore` as the seam. It would also lose `init`, which the library's arrays use. Such a sequence never holds an element that was not written.
 - **A variable typed `BinaryWord[\b\]` is boxed:** review-queue item 680, settled by research on 2026-12-20 with a Fable read.
 - **`LinearSequence` is boxed over one flat store** when it is built, by P-192's own sentence for a type with a field that has no flat form, and unseen by a program (P-193). Its `SEQV` must compare the elements, since the specification compares value objects by content.
 - **An importer never computes a layout from an api, and an api need not state every field:** RANKED, section 7, from the specification and P-193.
@@ -118,13 +118,13 @@ None is new. Two of his open ones gain evidence, and one waits as before.
 - **S1 moves from B1 to B2,** after C1, and walk's S4a from B2 to B3. No rung on the chain waits for them.
 - **NC goes before C1,** as PLAN already says; the rung table had it after.
 - **W1 is new,** among the later rows: the plain word moves onto its own row once the words and the template are there. No row held it.
-- **The total is 31.75 rungs, 3.5 of them landed.** The table said 30.25 since it had not counted NC. C1 grows from 1.5 to 2, by RANKED's item 12. PLAN's sentence with 33 rows and 30.25 rungs needs the new numbers.
+- **The total is 31.75 rungs, 3.5 of them landed.** The table said 30.25 since it had not counted NC. C1 grows from 1.5 to 2, by RANKED's item 12. PLAN has the new numbers.
 
 **What can be briefed now (P-205).**
 
 | rung | its data | what is still missing |
 |---|---|---|
-| C1, the table | decided, but for three choices that the coordinator confirms (section 7) | the design note on `covariant`, which PLAN puts before C1's brief; NC and R-1495's fix before it |
+| C1, the table | decided, with three choices that the coordinator has confirmed (section 7) | the design note on `covariant`, which PLAN puts before C1's brief; NC and R-1495's fix before it |
 | SA, the store's api | decided; how the checker reads a binding at a type parameter (D2, Q8) is the coordinator's to confirm | nothing. If the next batch takes RANKED's rung 11, SA's two readings become lines of that rule |
 | K3 | decided | in run 4 now |
 | S1, the array stores | decided, but for one read | the answer to item 675. Its classes and the transaction's part do not depend on it, so a planner could cut the rung there |
@@ -136,7 +136,7 @@ None is new. Two of his open ones gain evidence, and one waits as before.
 
 ## 7. For the record
 
-**Decisions**, each the design's own, unseen by a program (P-193), for the coordinator to confirm:
+**Decisions**, unseen by a program (P-193). All seven are the coordinator's, confirmed on 2026-12-22 after this review proposed them. None is the curator's:
 - `NN16` is stored as `char`, not as `short` with a mask. Ground: F-544.
 - The sign rule sits in the kind, against the inventory's change 2. Ground: finding 2.
 - The cap on a layout is the JVM's own limit for one method's parameters, 255 words, not a number of the design's. The consistency review (its A2) asked for the JVM's limit in the neighbouring case.
@@ -153,7 +153,7 @@ None is new. Two of his open ones gain evidence, and one waits as before.
 
 **For the link design,** not changed here: its section 5 says that `word` is the identity on the slot. For `ZZ8` and `ZZ16` it takes a mask, since a signed value travels sign-extended and a word zero-extended.
 
-**PLAN** needs three edits by the coordinator: the 33 rows and 30.25 rungs; S1 and S4a one batch later; the sources check of Q-D, which section 4.2 does.
+**PLAN** carries three edits from this review: the table's 34 rows and 31.75 rungs; S1 and S4a one batch later; the sources check of Q-D as done, by section 4.2.
 
 **Not checked.** The line numbers that the documents give for the code are of `5f0e12f1b2`, as their headers now say; only the sentences changed here were read again in today's code. The JVM's limits (255 words of parameters, 65,535 of locals, no instruction that picks a local at run time) and JLS §17.6 are from my own knowledge of the two specifications. Run 4 of climb batch 42 had not landed; it changes `CodeGen.java`, the checker's ranges and the library's `RR64` coercions, and nothing that this review rests on by its rungs' titles.
 
