@@ -2337,3 +2337,20 @@ The orientation workflow's text after the landing at `386ad87512`, installed as 
 - "Numbers", "Arguments convert by declared coercions": a numeral at the type of a value beside it, and why `1.0 s` is `RR64`'s product. P-46; F-366.
 - "Numbers", "Beside a value of a known type", a new paragraph: the rule, its condition, `Any` and `Number`, and `f(n, 7)`: P-46. The silent defect: R-1628, F-599, F-366; that the rule gives `true`: P-173. The case that the rule does not settle, `n SEQV 7`: P-46; its answer on both paths: the probe in `preserve.md`. The judge's words for this case replace the workflow's two bullets. The second bullet, on values of two different types, is not installed.
 - "Numbers", "Elsewhere at a call", the old paragraph with P-46's scope and `g(n, 5)`: P-46; `only(n, 7)` in `preserve.md`. What the rule gives for `g(5)`: P-46; R-1017.
+
+## Climb batch 42d's landing, the other parts, 2026-12-22
+
+From the record landing's list of the sentences that the landing at `386ad87512` made false (`explorations/compile-ladder/climb-batch-42d/record-landing/owed.md`, C207 to C227), by the skill writer:
+
+- `library.md`, "The curator's decisions on the library": the types that convert into `RR64` implicitly; the four 8- and 16-bit types into `RR64` and not `RR32`; `array1` and `array2` give a `Vector` and a `Matrix` at them. F-571, F-229, F-151; R-1565 closed; `Library/FortressLibrary.fsi:298-303`.
+- `library.md`, the same section: a `SUM` or `PROD` at a type that is no number type of the library fails with terms too. F-59; R-436.
+- `library.md`, "Designing a change": type aliases compared by their text. F-550; R-1591 closed.
+- `interpreter.md`, "What walk checks", the disambiguator: the refusal holds for one body too, and the sentence on the one-body load is cut. F-580; `ExprDisambiguator.scala:1102-1133`; R-1516 closed.
+- `interpreter.md`, the same section: an operator method named by an `opr` parameter. F-607; R-1642.
+- `interpreter.md`, the same section: two dotted methods of one parameter and of more, in any object, by the Return Type Rule and the Meet Rule. F-435; R-1577 closed; `tests/ReturnRuleDottedAnyBesideTwoParamsRefused`, `tests/DottedMethodMeetOwnAnyBesideTwoParamsWalk`.
+- `interpreter.md`, the same section, a top-level function beside a library's functional method, and the paragraph on the cache: functions named by identifiers checked on every run; two operators refused by the Meet Rule or the Return Type Rule only on the run that analyses their component. F-269; R-342; `OverloadedFunction.java:516-520`. The two rules named: the runs in `orientation/admission.md`, "Inputs". A trait's single functional operator is checked too: `tests/NumberOpenTraitPlusBesideArrayWalk`, against F-269's sentence on one declaration; `orientation/judgement.md`, "Conditions of the install", 4.
+- `compiler.md`, "The runtime": the loader refuses an uncomputed size read as a value. F-140; `MethodInstantiater.java:222-246`. The JUnit test of N tasks on a pool of N threads: F-613; R-1069 closed.
+- `compiler.md`, "The checker's gaps", "Sizes:": the condition checked at a function used as a value; a constructor call, inferred or written, as its type's use; an object's condition inside its coercions. F-547; R-1584, R-1585 and R-1586 closed.
+- `tests-writing.md`: a local variable or a parameter named as a constant of the library. F-600; R-1235; `Library/FortressLibrary.fsi:911-926`.
+- `SKILL.md`, "The phases": the checker finds no error in fourteen components, and refuses `Map`, `QuickSort` and `Set`. R-1649, R-1660, R-1466; `one_library_tests/OneLibraryComponents.test`.
+- `SKILL.md`, "Fortress as a language": the line break before "Traits and objects".
