@@ -2,6 +2,11 @@
 
 # Held list
 
+## Held in chat (2026-12-22)
+
+- 07:2x **For the skill writer (`coordinator` `references/batch.md`): a batch's rungs are fixed at its planning, and what a run finds does not extend it.** His words are in `BOOT.md`, "His rules, binding now". The fault, which he named: the coordinator read "pack it to the brim" as the whole backlog in one batch, launched it on 2026-12-18 without saying that only two of its runs were planned, and fed each run's findings into the next run.
+- 06:40 **For the skill writer and analysis, a fault that he named: the coordinator investigated itself what it should delegate, and answered in five minutes a question that needed seconds.** His words: "You were supposed to delegate the work, as coordinator, not do the investigations yourself." Beside it, at 07:0x, his point on advice given without its sense: it told him to apply a weekly reset "at the latest" two hours before the normal one, where the reset is worth only the time that is left after it.
+
 ## Held in chat (2026-12-21)
 
 - 01:5x **For the skill writer and analysis, a fault of the coordinator's that he named: it told him that the batch runs before 7 December "aren't on this disk", without looking in the transcript backup, which is on the disk and holds 75 batch runs from 18 September.** His word: "Gaslighting me?!" The coordinator's reading, not his words: before it says that evidence is missing, it searches every place on the machine that the skills name for it, the backup worktree `/home/user/fortress-transcripts-blinded` among them. Beside it, the finding that answered his question: the Workflow tool ran at most two agents at once in all 74 batch runs before climb batch 42d, and eight at once in that run's first launch (22:33 UTC 12-20); `coordinator` `references/delegating.md`, "The Workflow tool", and `cloud-container`'s machine part state two; the batch script holds two lanes itself since `4287802c34`.
