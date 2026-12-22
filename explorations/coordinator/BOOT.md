@@ -26,7 +26,7 @@
 ## In flight
 
 - **The record-landing workflow of climb batch 42d,** `{batch: '42d', base: 'e95e207f4e', landing: '386ad87512'}`; its run ID is in `/tmp/claude-0/s/942566632896/scratchpad/batch42d/checkins.txt`. It writes FACTS, POSITIONS, INDEX, PLAN, the review queue and `fortress-repo`, and pushes; until it ends, write none of these, and start no skill task on `fortress-repo`. Estimate: 1.8M to 2.5M tokens, 1 to 1.5 hours.
-- **A probe,** agent `a68eac1c69dae333d`: from which tree a component's published facts are made, for the disk caches' step S2 (`perf-probes/component-summary/`), about 0.5M tokens. The other two design probes of the technical debt's list wait for the representation program.
+- **A probe,** agent `a7ed8d7e59c2e52fb`: how a compiled call reaches another component's functional method (`perf-probes/dispatch-functional-methods/`), about 0.5M tokens.
 
 ## When the record-landing workflow ends
 
@@ -35,7 +35,7 @@
 3. Check that two of the batch's questions have a home: R-1649 (`Map` compares keys and `Key` has no bound; the review found the team's answer of 2012, `ProjectFortress/BirdyLib/Map.fsi:29`, `Key` bounded by `StandardTotalOrder`, so it goes to research, not to him) and R-1638 (which fields can be assigned from outside; the review calls it a specification edit).
 4. One chat message to him, with the line for the page of `fortress-repo` changes, and a push notification. Tell him then that version 44 of that page holds change 341, who runs the demos.
 5. One task for the skill writer on the coordinator skill: the rules above that no skill holds, and the lines of `HELD.md` of 12-19 to 12-22.
-6. A copy or a planner prepares the fixed list for the next batch, for his go.
+6. The fixed list for the next batch, for his go: the proposal of fifteen rungs is `/tmp/claude-0/s/942566632896/scratchpad/next-batch-proposal.md`, with what two probes add and what they owe the record: the component facts (done, `c0ff4f3ef3`) and compiled dispatch to other components' functional methods (R-1307, agent `a7ed8d7e59c2e52fb`).
 
 ## Waiting on him, not to be pressed
 
