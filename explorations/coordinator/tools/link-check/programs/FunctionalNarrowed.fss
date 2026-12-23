@@ -1,0 +1,28 @@
+(* A trait narrows the result of a functional method of another component, whose own code calls it on an object that lists the trait second. *)
+component FunctionalNarrowed
+import FunctionalNarrowedLib.{...}
+export Executable
+
+trait Named
+end
+
+trait Pastel extends Colour
+    mix(self, other: Colour): Pastel = self
+end
+
+object First extends { Pastel, Named }
+    getter name(): String = "First"
+end
+
+object Second extends { Named, Pastel }
+    getter name(): String = "Second"
+end
+
+run(): () = do
+    assert(twice(First).name = "First", "the narrowing trait listed first")
+    println("REACHED")
+    assert(twice(Second).name = "Second", "the narrowing trait listed second")
+    println("PASS")
+end
+
+end

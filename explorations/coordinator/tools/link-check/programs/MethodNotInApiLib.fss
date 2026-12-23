@@ -1,0 +1,10 @@
+component MethodNotInApiLib
+export MethodNotInApiLib
+
+trait Shape
+    secret(): String = "a shape"
+end
+
+describe(s: Shape): String = s.secret()
+
+end

@@ -1,0 +1,11 @@
+component FunctionalNarrowedLib
+export FunctionalNarrowedLib
+
+trait Colour
+    abstract getter name(): String
+    mix(self, other: Colour): Colour = self
+end
+
+twice(c: Colour): Colour = mix(c, c)
+
+end

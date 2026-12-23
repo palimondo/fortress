@@ -1,0 +1,23 @@
+(* A trait's component calls a method that its api does not declare, on an object of another component that lists the trait second. *)
+component MethodNotInApi
+import MethodNotInApiLib.{...}
+export Executable
+
+trait Coloured
+    colour(): String = "red"
+end
+
+object First extends { Shape, Coloured }
+end
+
+object Second extends { Coloured, Shape }
+end
+
+run(): () = do
+    assert(describe(First) = "a shape", "the trait listed first")
+    println("REACHED")
+    assert(describe(Second) = "a shape", "the trait listed second")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,18 @@
+(* A pair of two branches, whose second element is a number in one and a numeral in the other: the numeral converts into the number's type. *)
+component NumeralInBranchPair
+export Executable
+
+second(c: Boolean): RR64 = do
+    first: RR64 = 3.5
+    (s, z) = if c then ("one", first) else ("two", 0) end
+    z
+end
+
+run(): () = do
+    assert(second(true) = 3.5, "the number of the first branch")
+    println("REACHED")
+    assert(second(false) = 0.0, "the numeral of the second branch")
+    println("PASS")
+end
+
+end
