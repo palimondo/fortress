@@ -1,0 +1,5 @@
+# A folded quotient and a folded negative constant, alike in type, each run the declaration that takes them.
+tests=FoldedConstantsOfTwoForms
+link
+run
+run_out_contains=PASS

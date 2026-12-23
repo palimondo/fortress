@@ -1216,8 +1216,9 @@ trait Functionals { self: STypeChecker with Common =>
           case c: CoercionInvocation => c.getArg
           case _ => a
         }).getOrElse(return None))
-        Some(ConstantShape(Some(ConstantNumerals(numerals, toListFromImmutable(op.getNewOverloadings).map(_.getUnambiguousName),
-                                                 toListFromImmutable(op.getStaticArgs), paren)), value(t)))
+        val read = ConstantNumerals(numerals, toListFromImmutable(op.getNewOverloadings).map(_.getUnambiguousName),
+                                    toListFromImmutable(op.getStaticArgs), paren)
+        Some(ConstantShape(op.getOriginalName.getText, Some(read), value(t)))
       case _ if mayDefault(e) || e.isInstanceOf[ArrayElements] || coercions.isNumber(e) => None
       case _ => Some(value(t))
     })
@@ -1254,7 +1255,10 @@ trait Functionals { self: STypeChecker with Common =>
                             (implicit errorFactory: ApplicationErrorFactory) extends CallRules {
     private lazy val tryChecker = STypeCheckerFactory.makeTryChecker(Functionals.this)
 
-    /** Whether the choice asked for an argument as it is written, checked again. */
+    /**
+     * Whether the choice came to an argument to check again: it then reads that argument as it is
+     * written, first whether it writes its static arguments.
+     */
     var readAsWritten = false
 
     def applicable(pc: PreAppCandidate, expected: Option[Type], args: List[Either[Expr, FnExpr]],
@@ -1267,13 +1271,13 @@ trait Functionals { self: STypeChecker with Common =>
     def results(e: Expr) = resultLeaves(e)
     def isNumeral(e: Expr) = Functionals.this.isNumeral(e)
     def reading(es: List[Expr]) = numeralReading(es)
-    def isRetypable(i: Int) =
-      iargs.size == question.args.size && question.args(i).left.toOption.exists(retypable)
-    def writesStaticArgs(i: Int) = Functionals.this.writesStaticArgs(iargs(i))
-    def retyped(i: Int, expected: Type) = {
-      readAsWritten = true
-      tryChecker.tryCheckExpr(iargs(i), Some(expected))
+    def isRetypable(i: Int) = {
+      val again = iargs.size == question.args.size && question.args(i).left.toOption.exists(retypable)
+      if (again) readAsWritten = true
+      again
     }
+    def writesStaticArgs(i: Int) = Functionals.this.writesStaticArgs(iargs(i))
+    def retyped(i: Int, expected: Type) = tryChecker.tryCheckExpr(iargs(i), Some(expected))
   }
 
   /**

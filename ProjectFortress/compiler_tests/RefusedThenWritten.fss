@@ -1,0 +1,24 @@
+(* Two calls with arguments of the same types: the first is refused, and the second, which writes a static argument
+   of its argument same(s), is accepted, since that argument then fixes n where the argument pair(s) is checked again
+   at its parameter's type (inference.tex, "The Static Arguments of a Call"). *)
+component RefusedThenWritten
+export Executable
+
+trait A end
+object X extends A end
+object Size[\nat n\]() end
+object Box[\T extends A\]() end
+object Pair[\nat n, T extends A\]() end
+
+same[\nat n\](s: Size[\n\]): Size[\n\] = s
+pair[\nat n, T extends A\](s: Size[\n\]): Pair[\n, T\] = Pair[\n, T\]()
+meet[\nat n, T extends A\](s: Size[\n\], p: Pair[\n, T\], b: Box[\T\]): String = "meet"
+
+run(): () = do
+  s: Size[\3\] = Size[\3\]()
+  b: Box[\X\] = Box[\X\]()
+  println(meet(same(s), pair(s), b))
+  println(meet(same[\3\](s), pair(s), b))
+end
+
+end

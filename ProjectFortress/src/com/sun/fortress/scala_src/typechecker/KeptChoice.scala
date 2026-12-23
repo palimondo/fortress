@@ -30,9 +30,10 @@ case class NumeralShape(text: String, value: List[BigInteger], parenthesized: Bo
 /**
  * A constant that the numeral fold wrote, n / d or -(0.5), which a float type converts by its numerals'
  * values: with them, the declarations that its operator reaches, and its static arguments. Of a value,
- * what ValueShape holds. `numerals` is None in a question that does not hold them (QuestionShape).
+ * what ValueShape holds. `numerals` is None in a question that does not hold them (QuestionShape), and
+ * `operator`, / or -, stays: QQ converts a -(0.5), and not a quotient of the same type.
  */
-case class ConstantShape(numerals: Option[ConstantNumerals], value: ValueShape) extends ArgumentShape
+case class ConstantShape(operator: String, numerals: Option[ConstantNumerals], value: ValueShape) extends ArgumentShape
 case class ConstantNumerals(numerals: List[ArgumentShape], operator: List[IdOrOp], sargs: List[StaticArg],
                             parenthesized: Boolean)
 
@@ -59,7 +60,7 @@ case class QuestionShape(declarations: List[OfferedDeclaration],
    */
   def withoutNumerals: Option[QuestionShape] =
     if (args.exists(_.isInstanceOf[ConstantShape]))
-      Some(copy(args = args.map { case ConstantShape(_, v) => ConstantShape(None, v) ; case a => a }))
+      Some(copy(args = args.map { case c: ConstantShape => c.copy(numerals = None) ; case a => a }))
     else None
 }
 
