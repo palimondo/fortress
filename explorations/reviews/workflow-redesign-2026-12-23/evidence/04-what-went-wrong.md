@@ -186,7 +186,7 @@ Each has: today, why, whether the reason holds, what breaks, and its kind. Hard:
 ### 20. An agent waits less than 240 seconds at a time, in a message of its own
 
 - **Today.** `session.md`; script `:543`.
-- **Why.** After about five minutes the prompt cache is gone, and the next request writes the whole context again. Nine batches paid; in 42d it was 20.09M of the 35.26M tokens written. Evidence: `waits-past-the-prompt-cache.md`.
+- **Why.** After about five minutes the prompt cache is gone, and the next request writes the whole context again. 27 batches paid, 90.6M tokens in all, two thirds of it before 29 September; in 42d it was 20.0M of the 35.26M tokens written. Evidence, counted later the same day over every run: `../08-tokens-and-waits.md`, which corrects the nine batches that `waits-past-the-prompt-cache.md` lists.
 - **Holds?** Yes. It costs tokens, not correctness.
 - **If broken.** Only the bill shows it. The more stages one waiting agent holds, the more waits it makes.
 - **Kind.** Soft, and the dearest of all.
@@ -268,7 +268,7 @@ The sources of each rule are in `evidence/00-start/rules-of-the-workflow.md` and
 
 ## What came back after its guard, and why
 
-- **Waits past the prompt cache:** batch 8, then 13, 25, 26, 28, 31, 35b, 36b, 42d. Each time in a form that the sentence did not name: a longer sleep, a comparison in the foreground, a program that hung, a short wait behind other calls in one message.
+- **Waits past the prompt cache:** batch 8, then 13, 25, 26, 28, 31, 35b, 36b, 40, 42b, 42d, 43. To 40 each time in a form that the sentence did not name: a longer sleep, a comparison in the foreground, a program that hung, the model's own time beside the wait. In 42d and 43 the sentence named the form, several waits in one message, and was broken all the same.
 - **Programs beside a timed stage:** 16, then 28, 29, 29b, 40, 40b, 41, 42d. The review's brief never got the rule. The reason itself has gone since.
 - **Commits in the main tree under a landing:** 20, then 27, 30, 40. The coordinator broke its own rule while keeping its notes. The look that would catch it happens once.
 - **Tests that depend on their company:** 6.5, 31, 35, 39b. Not a guard that failed. Each was another defect, and the suite in one JVM is what finds them.

@@ -1,0 +1,6 @@
+122 sessions; written for one hour 31.1 M, for five minutes 0.0 M
+0 to 5 minutes: kept 5469 lost 2
+5 to 15 minutes: kept 43 lost 0
+15 to 58 minutes: kept 39 lost 0
+58 to 62 minutes: kept 0 lost 0
+over 62 minutes: kept 0 lost 5
