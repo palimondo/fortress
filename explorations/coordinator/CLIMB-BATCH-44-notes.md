@@ -1,18 +1,131 @@
-<!-- Notes for the planner of the batch after climb batch 43, unpolished: a whole draft of a batch of fifteen repairs whose cause and form are known, planned on 2026-12-23 from the list for the next planning, before the curator asked for a small overnight batch. Climb batch 43 took five pieces of it, trimmed: Q, D, K's first step, the whole files of X, and the test edits of B. The rest is here as it was drafted, with each rung's one line, points to report and briefing keys in explorations/compile-ladder/plan-44/manifest/lists44-draft.py. -->
+<!-- Notes for the planning after climb batch 43, 2026-12-23: first, the points that need the curator's judgement, one by one, each with a case; then, for each rung drafted on 2026-12-23 that no run has taken, whether its repair is known by the rows and the code as they stand, and which files meet; last, the draft itself, unpolished. The rungs' one line, points to report and briefing keys are in explorations/compile-ladder/plan-44/manifest/lists44-draft.py. -->
 
-# Notes for climb batch 44
+# Notes for the planning after climb batch 43
 
-**How to use this.** The text below is the draft, still in the words of a record named climb batch 43. Read each rung again on the landed tree before it goes into a record. What climb batch 43 has taken: rung Q whole; rung D but the rest of its programs as cases of the family's file; rung K, step 1; of rung X the 19 files and the two cache folders that need no other edit; of rung B, step 5. Take these out of the sections below.
+## 1. Points for the curator, one by one
 
-**What was run while this was drafted, 2026-12-23:**
+The first three decide the most. The others are in the order of what waits on them. "Mine" marks the way that I would take. A number in brackets is an item of the review queue, whose text holds the rest.
 
-- The patch series of N (1 to 4), Q, D and S (both patches) were applied in each of their six pairs with `git apply --3way` on `75a28c0a3c`: no conflict.
-- Rung F, step 3 (R-1640), a trait's fields out of the scope of its body: tried as the one deleted line, `extendWithFields(joinFields(params, vars))` of `STraitDecl` in `ExprDisambiguator.scala`, on `e95e207f4e`. The one library loads under walk, and 625 of the 1,121 programs of `ant testSystem` ran, none failing, before the run was stopped for climb batch 43. So no declaration of the library and no team test met so far reads a trait's field without `self`; the rest of the suite and the compiled tracks are not run.
-- `lists44-draft.py` holds one key that names two places: `rung-compiled-template-rule-cell-names/REPORT.md#4`, in rung G.
+**1. What comes after the disk caches?**
+- *The case.* Three things are ready to be planned. (a) About ten more known repairs, drafted below. (b) The clean-up that the fast numbers stand on: 13 to 18 rungs of `reviews/architecture-debt-2026-12-22/RANKED.md`, where for example the checker writes down which declaration a call runs, in place of a dozen searches for it. (c) The benchmark system, which you said is designed with you before any speed work.
+- *What decides it.* Whether the next weeks aim at correct programs or at a fast microGPT. (a) and (b) edit the same files, so they follow each other.
+- *Mine.* (a) next, since it is drafted, with (c) talked through while it runs, then (b).
+- *What waits.* The next batch.
 
-**To decide before they are briefed:** the questions of rung N (items 713, 714, 715); whether every rung but Q is freed of the checker's second pass for speed, as the draft says (P-148 asks one of each rung that changes the checker); whether the four dead helpers left out of climb batch 43 go (`systemHelper`, `FString` of the run time, `ConstraintFormula` with its test, `InitializedInstanceField`), each of which needs an edit of a second file.
+**2. A program that runs today and that the text calls wrong: is it refused at once?**
+- *The case.* `object I extends R end`, where `R` declares `y: ZZ32` and `I` never defines it, compiles today and dies only if something reads `y`. A program that never reads it runs. After the repair it is refused. About ten repairs below are of this kind.
+- *What decides it.* Whether you want to see such a refusal before it lands, or only where it stops a program that somebody wrote: the library, a team test, a demo, microGPT.
+- *Mine.* It lands without a question where none of those programs is hit, and comes to you with the program where one is.
+- *What waits.* The rungs on fields, names, sizes, exports and walk's load check; and R-342, walk's check that a filled cache skips, which refuses programs that load today and needs their count first.
 
-**For the coordinator:** the script's head tells every agent "two agents running at a time", which `args.lanes` makes false.
+**3. May a program use a name that the library also declares?**
+- *The case.* Three kinds, and each new library name can break a program of each kind.
+  - A local variable `even`: refused today, 'Variable even is already declared.'
+  - Your own function `limit(x)` beside an imported constant `limit`: accepted today, and it dies compiled.
+  - Your own `trait Maybe`: refused today, though your own top-level variable of a library name is accepted.
+- *What the text says.* Two passages pull apart. "No other shadowing is permitted in a Fortress program" (`declarations.tex:533`) forbids the local variable. But a library name is imported only where the program "does not provide an explicit declaration of" it (`source-code.tex:252-254`), so an own trait is free to take the name; whether a local variable counts as such a declaration is not said. For the function the text is clear: refused, since a constant cannot be overloaded (`:257-259`).
+- *What decides it.* Whether the library may grow without breaking programs. If yes, one rule serves all three: a program's own declaration hides a library name that it did not import by name.
+- *Mine.* That rule. It goes past the text for the local variable and the function, so it is your word.
+- *What waits.* R-1629, R-1659, R-1235, R-92. The team's code and tests are not yet searched for a local that hides a library name; that search comes first.
+
+**4. Does a sum over your own number type need a zero?** (R-436)
+- *The case.* `SUM[i <- 0#4] M7(i)` for a program's own type `M7` dies on both paths, though it has four terms: each part of the sum starts from the type's zero, and the library knows the zeros of its own twelve types only.
+- *What decides it.* Whether an empty sum of such a type may stop with an error that names the type. If so, a sum with terms could start from its first term, and nothing new is needed in the language. The specification's own way, a type that says it can be made from "the identity of +", needs a kind of clause that neither path has.
+- *Mine.* Yes: the first term now, the error for an empty sum, the specification's way with the library's algebra later.
+- *What waits.* R-436, and the dot product of vectors of a program's type. A short probe of parallel and nested sums comes first; none has tried the first term.
+
+**5. `n = x` for a whole number and a float: `false`, or refused?** (714)
+- *The case.* For `n: ZZ64 = 3` and `x: RR64 = 3.0`, `n = x` is `false` with no warning, and `n < x` is refused.
+- *What decides it.* Whether a silent `false` is worse than a rule that also refuses `same("a", 3)` in a program's own generic function, since the compiler may not know `=` by its name.
+- *Mine.* It stays `false` for now. No comparison of this kind stands in the library, the tests, the demos or microGPT.
+- *What waits.* Nothing.
+
+**6. `n SEQV 7` for `n: ZZ64 = 7`: `true` or `false`?** (713)
+- *The case.* `SEQV` asks whether two values are the very same. `n = 7` is `true`. `n SEQV 7` is `false`, since the 7 there is a `ZZ32`.
+- *What decides it.* The second way of the numeral rule that you took says that a value counts only where the declaration takes both at one type. `SEQV` takes both at `Any`, which is one type but tells the number nothing.
+- *Mine.* `false`: it follows the way that you chose, and `SEQV` is not the comparison that a program uses.
+- *What waits.* Nothing. A patch for `true` exists on the first way, +45 -18, and would have to be made again.
+
+**7. Is a computed constant a number for your own type too?** (711, its first half)
+- *The case.* `x: ZZ128 = 3 + 4` for a program's own `ZZ128` is refused compiled, where the type takes a written 7. And `2^100` cannot reach `ZZ128` at all.
+- *What decides it.* By your decision P-174, a sum of numerals is first computed, then becomes a `ZZ32`, `ZZ64` or `ZZ`, and only so reaches a program's type. The other way: 3 + 4 is a 7 as if you had written 7.
+- *Mine.* As if written. It changes P-174.
+- *What waits.* R-1624's repair, either way, and the first rung of the fast numbers.
+
+**8. May a component serve two interfaces that both declare an `area`?**
+- *The case.* `Shapes` declares `area(s: Square)`, `Solids` declares `area(c: Cube)`, and one component exports both with two functions.
+- *What the sources say.* The team's note: "A definition in a component must not match more than one declaration in exported APIs" (`components/intro.tex:41`): here each function matches one, so it is fine. A comment in the team's checker says that such interfaces "cannot include declarations with the same name and kind" (`ExportChecker.scala:126-128`), which refuses it. Today nothing refuses it.
+- *Mine.* The note's way: only one function that serves both is refused.
+- *What waits.* The first step of the rung on exports (R-1605). The repair that its row names would refuse the case above.
+
+**9. `=` on tuples longer than three.** (R-923)
+- *The case.* `(s1, 1, 2, 3) = (s2, 1, 2, 3)` is `false` for two equal strings that were built apart; the same with three elements is `true`, since the library declares `=` for two and three elements alone.
+- *What decides it.* How far the library goes: up to four, or up to some number, with a longer tuple refused in place of a silent `false`.
+- *Mine.* Four now; a longer one stays as it is until something needs it.
+- *What waits.* One step of the library's rung.
+
+**10. Is the length of an array part of its class when only the running program knows it?** (RANKED, question 3; P-85)
+- *The case.* `array[\RR64\](k)` for a `k` read from a file makes 83 new classes for each new length, kept until the program ends. Climb batch 43 cuts the time, not the number.
+- *What decides it.* Whether the types keep promising the length for such arrays, or the array carries it as a value.
+- *Mine.* Keep it for now; a probe of the other way before the unboxed arrays.
+- *What waits.* The rungs of the unboxed arrays.
+
+**11. May a native operation keep its own form inside the compiler?** (RANKED, question 2; P-58)
+- *The case.* `builtinPrimitive("...intLT")` is rewritten by the parser into an import of Java and a call, and later parts take that text apart again. The rung would keep it as it is until just before the type check. The library's text does not change.
+- *Mine.* Yes.
+- *What waits.* One rung of the clean-up in point 1 (b), and the native template after it.
+
+**12. Two names of the old compiler library: drop them?** (663, 667)
+- *The case.* `x << 33`, which shifts a `ZZ32` by 1, as Java does, beside `LSHIFT`, which gives 0 by your rule P-69; and an error, `IntegerDomainError`, that nothing raises.
+- *Mine.* Both dropped. The first changes a team test: 16 lines that assert Java's rule go.
+- *What waits.* The deletion of the old library at the switch to one library.
+
+**13. Does `AnyIntegral` open to a program's own whole numbers?** (710)
+- *The case.* A program's `ZZ128` cannot say that it is an `AnyIntegral`, and `x^k` for a `ZZ128` `k` dies.
+- *Mine.* It stays closed (P-44), and the library's lists get a last case for any other whole number, a quarter of a rung (R-1625).
+- *What waits.* Only a rung that would open it. The repair of R-1625 does not wait.
+
+**14. A size that cannot be: may a program catch the error?** (701)
+- *The case.* A class asked for at a size outside its kind stops the run with a Java error that `catch` does not see. The rung on sizes adds one more case, `2^-1`.
+- *Mine.* It stays so.
+- *What waits.* Nothing.
+
+**Not points for the curator, though they look like some.** The specification or the team settles each: an object's type parameter cannot be `covariant`; a trait's body reads its field as `self.v`; a getter's type; the result types of two overloads where one takes every argument of the other; `override` at `Any`; a mutable field's setter (R-1638).
+
+## 2. The drafted rungs, each by its repair
+
+By the rows and the code at `99c3ef8502`; line numbers move with climb batch 43. "Known": the cause is shown by a run and the repair is named at its place. "Read": the repair is read in the code and has not been tried.
+
+| rung of the draft | the repair | what to change in the draft |
+|---|---|---|
+| **A**, the checker's five verdicts | known, all five | read again after climb batch 43, whose N and Q edit three of its files at other places |
+| **E**, exports | steps 2 to 4 known | step 1 waits for point 8: as drafted, recording each name refuses two functions of one name |
+| **F**, fields | known | point 2 first. Step 3 tried as one deleted line, `extendWithFields(joinFields(params, vars))` of `STraitDecl`: the one library loads and 625 of the 1,121 walk tests ran, none failing; the rest and the compiled tracks not run |
+| **M**, own names | R-1495 and R-1592 known | step 4 (R-1629) waits for point 3. R-1495: the table of special types keyed by api and name, an Id with no api read as the component's own, the byte oracle its proof |
+| **Z**, sizes | known, all three | point 2 for the two refusals |
+| **G**, five programs that die compiled | steps 3, 4 and 5 known; steps 1 and 2 read | step 1 must fall back where no bound has the method; an hour's trial of steps 1 and 2 before the brief |
+| **W**, walk's load check and `override` | steps 1 to 4 known; step 5 read | point 2 for steps 2 and 3 |
+| **K**, what is left | the first error kept, and the map of exceptions deleted: known. The witness without a length: read | the witness must match one element type only: `() -> ZZ32` also matches `() -> Bottom` |
+| **X**, what is left | known | dead methods and branches; R-1468; R-1668. `compiler/environments/` with its phase after S, which edits the same lines of `PhaseOrder.java` |
+| **B**, what is left | R-1654 known; `DIVIDES`, `DIVREM` and `DIVMOD` first the ten-minute check | point 9 for the tuples; add R-1625's last case in the library's lists (point 13); the team's `XXXtypeParamShadowing` pinned and renamed |
+| **L**, the link check | known, a tool of its own | none; it shares no file, so it can go at any time |
+| **Operator parameters under walk**, left out of the draft | R-1520 with R-1644 known, one cause in `opRefHelper`; R-1642 read | no library code uses them; R-342 comes after them |
+
+**Not ready, a probe first:** R-436 (point 4); R-1659 (point 3); R-1669 to R-1672, the four rows of the numeral probe, none traced; R-1665 and R-1666, walk's two of the dispatch probe, the first placed at `Evaluator.getOp`, the second not traced; the facts' second step (class headers, `run`'s refusal).
+
+**Which files meet,** among the rungs of the table, each at declarations of its own unless it says so:
+
+- `CodeGen.java`: G (five places), W (`generateForwardingFor`), M (the callers of the special types), X (dead methods). M's caller of `fortressTypeIsSpecial` stands in `methodCall`, which G's first step reaches: brief them together.
+- `Functionals.scala`: A (`tupleJoin`), Z (the reference with written arguments), X (one dead function). `CoercionOracle.scala`: A, X.
+- `OverloadingChecker.scala`: F (`checkSetters`' neighbour), W (`checkOverloading`). `ExprDisambiguator.scala`: F, M. `AbstractMethodChecker.scala`: F, X.
+- `VarianceChecker.scala`: A alone. `ExportChecker.scala`: E, and X's five debugging lines, which E can take.
+- `Naming.java`: Z (`refusedInstance`), X (dead names). `NamingCzar.java`: M, X. `InstantiatingClassloader.java`: K, X.
+- `FortressLibrary.fss` and `.fsi`: B, K. `Specification/appendices/changes.tex`: F alone.
+- With S, the disk caches, in run 2 of climb batch 43: X (`repository/`, `PhaseOrder.java`), G and M (`CodeGen.java`, other places).
+
+A batch from this table once points 1 and 2 are answered: A, F, Z, G, W, L, the rest of K, X and B, R-1495 with R-1592, and E without its first step: eleven rungs, about 10.5 by size.
+
+**Two facts for the coordinator.** The script's head tells every agent "two agents running at a time", which `args.lanes` makes false. And the draft frees every rung but Q of the checker's second pass for speed; P-148 asks one of each rung that changes the checker, so that is to be decided for the next record.
 
 # The draft
 
