@@ -12,7 +12,7 @@
 
 `git grep -nwI <name> a45ec22ded -- ProjectFortress Library bin build.xml explorations/coordinator/tools`, for the 19 files' names, the two classes nested in `FValueHandle.java`, the two folders and their two constants. The hits outside the 19 files are those of REPORT.md, section 2: `FortressTransformer.java:70`, `MethodSizeJUTest.java:47-48`, `huge-methods.known:10` and `ProjectProperties.java:307`, `:311`, `:324`, `:329`, all deleted by the patch. Beyond the section's folders:
 
-- No tracked file outside `explorations/` and `ProjectFortress/src` names one (`Common` and `OverloadingChecker` aside). No file imports `codegen.Common` or `overloading.OverloadingChecker`: each import of the second is `scala_src.typechecker.OverloadingChecker`.
+- No tracked file outside `explorations/` and `ProjectFortress/src` names one of the 19 files (`Common` and `OverloadingChecker` aside), and only `.gitignore`, whose lines the patch deletes, names the two folders. No file imports `codegen.Common` or `overloading.OverloadingChecker`: each import of the second is `scala_src.typechecker.OverloadingChecker`.
 - No sentence of `Specification/`, `Documentation/`, `Papers/` or the skills names one, but for the live `OverloadingChecker`.
 - None of the other five rungs' branches adds a line that uses one, nor edits a file that X edits (`git diff a45ec22ded...wip/<rung>`, each branch at its head of 2026-12-23 05:58 UTC).
 - No tool pins an edited or deleted file: the count stage's checksum is `StaticChecker.java`'s (`explorations/coordinator/tools/checker-count/run.sh:70`).
