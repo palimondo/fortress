@@ -354,7 +354,7 @@ opr =(self, b: QQ): Boolean</code></pre>
 <li>The program <code>RationalTest</code> asks 3,030 times which declaration a call runs, and only 71 of these questions differ. The checker now answers each one once, and gives the answer again at the next place.</li>
 <li>The code that chooses the declaration becomes a part of its own, with its own tests.</li>
 <li>A worker compiled 2,796 programs with the old and the new checker. Each was accepted or refused as before. Two messages differ, for a reason outside the checker.</li>
-<li>The check of the whole library gets no slower: 187 seconds of processor time, where it took 201.</li>
+<li>The check of the whole library doesn’t get slower for it: it takes 7% less processor time.</li>
 </ul><div class="refs"><p class="refs-title">References</p>
 <ol>
 <li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/checker-library-growth/REPORT.md">the probe of the checker’s growth</a>, sections 5 to 8, with the four patches beside it.</li>

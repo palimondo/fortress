@@ -54,9 +54,7 @@ The rebuilt batch workflow is on `main` since `4d3242c945`. A resume keeps every
 
 Started at his order of 19:07 UTC on 12-23, "to close out reports that need consolidation from all the evidence and research". Done: the debt list's first page, the numerals, the checker, the dispatch, the team's pieces, the week's review, the workflow's older studies, the inventory. Each of these waits for a worker:
 
-- **The caches,** when the comparison lands: `reviews/cache-designs-compared-2026-12-23/REPORT.md` becomes the one result. Then `perf-probes/disk-cache-record/`, `perf-probes/component-summary/` and `reviews/component-store-design-2026-12-23/NOTES.md` get a first line on the choice, `disk-caches-2026-12-22/REPORT.md` its last state, and "record" becomes "fingerprint" in the design that is kept.
-- **The debt list,** when the planner of climb batch 44 ends: `checker.md`, `codegen.md`, `phases.md` and `runtime.md` of `reviews/architecture-debt-2026-12-22/` go to its `evidence/`; to correct with them: F-57, F-347, F-583, F-584, F-585 and F-624 by `record.py`, PLAN, review-queue item 711, INDEX and the notes for batch 44.
-- **`perf-probes/rational-compile/REPORT.md`,** when the checker's worker ends: today it holds the analysis alone; its first page then says what was built, the numbers, and the 1 s that was or was not reached. `reviews/checker-explained-2026-12-22.md` and its page follow.
+- **Closed on 12-23 by a copy** (`138f75568d`): the caches, the debt list with its four reviews in `evidence/`, the checker's report and its page (version 2).
 - **`reviews/workflow-redesign-2026-12-23/REPORT.md`,** when the workflow is on `main` and step 7's worker has ended: sections 4 to 7 describe the old workflow and its defects, section 8 the decisions, section 10 the day; it needs a first page that says what the workflow is now, what was measured and what is left. `coordinator/process-engineering/parallel-lanes-2026-12-22.md` and the manual point there.
 
 ## The aim (his words)
