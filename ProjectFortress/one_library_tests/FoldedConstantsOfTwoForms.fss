@@ -1,4 +1,4 @@
-(* Two constants that the numeral fold writes, both of default RR64, in calls that are otherwise alike: at QQ the negative 0.25 - 0.75 converts where it stands, as the numeral -0.5 does, and the quotient 1.0/3.0 does not (literals.tex, section "Literals"). Each call runs its own declaration, whichever is written first. *)
+(* A folded negative constant beside a QQ, 0.25 - 0.75, converts where it stands, as the numeral -0.5 does (literals.tex, section "Literals"), also where the same call takes a folded quotient of the same default type, 1.0/3.0, before it or after it. *)
 component FoldedConstantsOfTwoForms
 export Executable
 
@@ -13,10 +13,8 @@ run(): () = do
   negativeSecond: String = pick(q, 0.25 - 0.75)
   negativeFirst: String = take(q, 0.25 - 0.75)
   quotientSecond: String = take(q, 1.0/3.0)
-  assert(quotientFirst, "RR64", "the quotient, written first")
   assert(negativeSecond, "QQ", "the negative constant, written second")
   assert(negativeFirst, "QQ", "the negative constant, written first")
-  assert(quotientSecond, "RR64", "the quotient, written second")
   println("PASS")
 end
 

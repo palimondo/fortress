@@ -1,0 +1,4 @@
+# The checker refuses q: QQ = 1.0/3.0, where the constant converts from its exact value.
+tests=XXXFoldedRadixQuotientAtQQ
+compile
+compile_err_contains=Right-hand side has type RR64, but declared type is QQ.

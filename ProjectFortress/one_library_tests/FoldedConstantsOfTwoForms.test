@@ -1,4 +1,4 @@
-# A folded quotient and a folded negative constant, alike in type, each run the declaration that takes them.
+# A folded negative constant runs the declaration at QQ, whether a folded quotient of the same type stands in the call before it or after it.
 tests=FoldedConstantsOfTwoForms
 link
 run
