@@ -17,7 +17,7 @@
 - The title's "but for two kinds of generated name" goes, and so do its two exceptions. R-1668 is repaired here: `NodeFactory.terseSpan` asks for the separator after the tree's path. R-1667 is repaired by the store of components, not here. With both gone, so is "So compare two jars of such a component only where both were compiled in one order, and of such a folder only where the sources lie in one folder."
 - "the reference's own overloadings, which calls read, and `STypeEnv`'s binding of the name keep identity order, read in the code, and no run shows bytes that depend on them" is false now. Both go in the order of the declarations. In its place: "the reference's own overloadings, which calls read, and `STypeEnv`'s binding of the name follow the same order (`NeighbourCompilesJUTest.testTheOrderOfAnOverloadedNamesTypes`)".
 
-**F-298:** "`fortress parse` and `fortress api` rewrite only after a compile in the same JVM (R-882)" becomes "`fortress parse` and `fortress api` never rewrite, whatever ran before them in the JVM (`NeighbourCompilesJUTest.testTheParseAfterACompile`)".
+**F-298:** "`fortress parse` and `fortress api` rewrite only after a compile in the same JVM (R-882)" becomes "`fortress parse` and `fortress api` never rewrite, whatever ran before them in the JVM (`Shell.subMain` switches the rewrite off at each command; `NeighbourCompilesJUTest.testTheParseAfterACompile` runs `parse`, and `api` is read in the code)".
 
 **F-106:** "a refused import also fails the later links in its JVM, R-1299" goes. A refused import is its own program's alone (`NeighbourCompilesJUTest.testARefusedJavaImport`).
 
