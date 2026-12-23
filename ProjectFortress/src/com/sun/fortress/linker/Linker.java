@@ -28,7 +28,7 @@ import java.util.zip.ZipEntry;
 
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes_util.NodeFactory;
-import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.repository.ComponentCode;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
 import com.sun.fortress.useful.Pair;
 
@@ -85,7 +85,7 @@ public final class Linker {
         	l = new ArrayList<Pair<APIName,APIName>>();  
         	rewrites.put(component, l);
         }
-        l.add(rewrite_rule);
+        if (!l.contains(rewrite_rule)) l.add(rewrite_rule);
     
         //st.recordLink(component.getText(), api.getText(), implementer.getText());
         //st.writeState();
@@ -94,13 +94,15 @@ public final class Linker {
         
 	}
 	
-	private static void substituteJarFile(String src, String dst, List<Pair<String,String>> substitutions, boolean isAlias) throws IOException {
+	/* The code of src with its names substituted becomes the code that the name dst means. The code of src stays as it is. */
+	private static void substituteJarFile(APIName src, APIName dst, List<Pair<String,String>> substitutions, boolean isAlias) throws IOException {
 		
-		String srcPath = ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, src, "jar");
-		JarFile jarIn = new JarFile(srcPath);
+		File from = ComponentCode.of(src);
+		if (from == null || from.equals(linked.get(dst)))
+			return;
+		JarFile jarIn = new JarFile(from);
 		
-		String dstPath = ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, dst, "jar");		
-		FileOutputStream out = new FileOutputStream(dstPath);
+		FileOutputStream out = new FileOutputStream(ComponentCode.inTheMaking(dst));
 		JarOutputStream jos = new JarOutputStream(out);
 		
 		Enumeration contentList = jarIn.entries();
@@ -122,8 +124,8 @@ public final class Linker {
 
 			// In the case of an alias, we want to change the name of the .class itself
 			if (isAlias) 
-				if (name.equals(src))
-					name = dst;
+				if (name.equals(src.getText()))
+					name = dst.getText();
 					
 			ByteCodeWriter.writeJarredClass(jos, name, toWrite);
 			
@@ -132,7 +134,16 @@ public final class Linker {
 		jos.close();
 		jarIn.close();
 		
+		List<String> links = new ArrayList<String>();
+		for (Pair<String,String> subs: substitutions)
+			links.add(subs.first() + " " + subs.second());
+		ComponentCode.keepLinked(dst, from, links);
+		linked.put(dst, ComponentCode.of(dst));
+		
 	}
+	
+	/* The code that this JVM's links made last for each name. */
+	private static final Map<APIName,File> linked = new HashMap<APIName,File>();
 	
 	/**
 	 * Use this function to generate the jar files for all of the aliases of a given component.
@@ -158,12 +169,10 @@ public final class Linker {
         
     		for (String alias: aliases) {
     			
-    			File aliasOut = new File(ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, alias, "jar"));
     			try {
-    				aliasOut.createNewFile();
     				List<Pair<String,String>> l = new ArrayList<Pair<String,String>>();
     				l.add(new Pair<String,String>(cmp,alias)); 
-    				substituteJarFile(cmp,alias,l,true);
+    				substituteJarFile(component,NodeFactory.makeAPIName(NodeFactory.repoSpan,alias),l,true);
     			} catch (IOException msg) {
     				throw new Error("Failed to copy file " + cmp + " from " + alias );
     			}
@@ -232,36 +241,18 @@ public final class Linker {
         List<Pair<String,String>> substs = new ArrayList<Pair<String,String>>(); 
         
         for (Pair<APIName,APIName> x: l) {
-			// Use bookkeeping to find out the current name for x.first()
+			// The component's own code in the store has the names of the apis, whatever was linked before
 			String toReplace = x.first().getText();
-			
-			List<Pair<String,String>> history = st.getRewrites().get(component.getText());
-			if (history != null) {
-				for (Pair<String,String> p: history) 
-					if (p.first().equals(toReplace)) {
-						toReplace = p.second();
-						break;
-					}
-			}
-					
 			substs.add(new Pair<String,String>(toReplace,x.second().getText()));
 	        st.recordLink(component.getText(), toReplace, x.second().getText());
 		}
         st.writeState();
 
         try {
-        substituteJarFile(component.getText(),component.getText() + "HACKHACK",substs,false);
+        substituteJarFile(component,component,substs,false);
         } catch (IOException msg) {
         	throw new Error("Jar file substitution failed while linking");
         }
-        
-        String dir = ProjectProperties.BYTECODE_CACHE_DIR;
-        
-        File oldfile = new File(ProjectProperties.fileName(dir, component.getText(), "jar"));
-        File newfile = new File(ProjectProperties.fileName(dir, component.getText() + "HACKHACK", "jar"));
-        
-        oldfile.delete();
- 		newfile.renameTo(oldfile);
         
 	}
 		

@@ -5,6 +5,7 @@ import com.sun.fortress.nodes.APIName;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -14,7 +15,7 @@ import java.util.regex.Pattern;
 
 /**
  * Removes a unit's old entries from the store when it gets a new one: all but the last few, and but for the code that a name
- * means.  To remove an entry costs time at most: it is made again when it is asked for.
+ * means or that a linked program has for a part.  To remove an entry costs time at most: it is made again when it is asked for.
  */
 final class StoreSweep {
 
@@ -42,13 +43,10 @@ final class StoreSweep {
         }
     }
 
-    /** The code that components' names mean now. */
+    /** The code that a component's name means now, or that is a part of a linked program. */
     private static Set<String> used() throws IOException {
         Set<String> used = new HashSet<String>();
-        File[] names = new File(ProjectProperties.BYTECODE_CACHE_DIR).listFiles();
-        if (names != null)
-            for (File f : names)
-                if (Files.isSymbolicLink(f.toPath())) used.add(Files.readSymbolicLink(f.toPath()).getFileName().toString());
+        for (Path link : ComponentCode.links()) used.add(Files.readSymbolicLink(link).getFileName().toString());
         return used;
     }
 }
