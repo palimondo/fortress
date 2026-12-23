@@ -105,5 +105,13 @@ with tempfile.TemporaryDirectory() as w:
     rc, out, lst = judge(w, [('tests/XXXgenericMethod2.fss', 'one')], [abstract2], [], [('tests/XXXgenericMethod2.fss', abstract2)])
     say(rc == 1 and any(l.startswith('MISSING\tone\t%s\tno result' % abstract2) for l in out.splitlines()), 'a renamed program with no result, its driver stopped, is MISSING and red: exit %d' % rc)
 
+with tempfile.TemporaryDirectory() as w:
+    # The batch's own programs run last. A driver that stopped before one leaves no result of it: red, since nobody has seen
+    # what it does (the study of the workflow of 2026-12-23, defect 4).
+    results(w, 'one', [('tests/fib.fss', '0', '0', '', '')])
+    results(w, 'prelude', [('tests/fmTest1.fss', '0', '1', '', 'boom\n')])
+    rc, out, lst = judge(w, [('tests/fib.fss', 'one')], ['tests/fmTest1.fss'])
+    say(rc == 1 and any(l.startswith('MISSING\tone\ttests/fmTest1.fss') for l in out.splitlines()), 'a program of the batch with no result under one library is MISSING and red: exit %d' % rc)
+
 print('%d problem(s)' % bad)
 sys.exit(1 if bad else 0)

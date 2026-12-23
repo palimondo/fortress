@@ -29,6 +29,6 @@ atomic_runs () {                  # atomic_runs <out-file>; appends "# atomic ..
             esac
         done
     done
-    ! grep '^# atomic ' "$O" | grep -q 'FAIL\|TIMEOUT-TWICE\|NO-PASS\|COMPILE-FAILED'   # only its own lines: the summary may hold a suite's BUILD FAILED
+    ! grep '^# atomic ' "$O" | grep -q 'FAIL\|TIMEOUT-TWICE\|NO-PASS\|COMPILE-FAILED\|ABSENT'   # only its own lines: the summary may hold a suite's BUILD FAILED
 }
 atomic_runs "${1:?usage: atomic-runs.sh <out-file>}"

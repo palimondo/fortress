@@ -26,7 +26,8 @@ The lines it prints, tab-separated, each with its library and program:
   name. Its new name is no candidate.
 - GONE: a listed program whose file is no longer in the tree and that no rename maps leaves the list, not red.
 - JOINS: a candidate that passes joins the list, under the one library where it passes there, else under the
-  prelude. A candidate that fails is only counted.
+  prelude. A candidate that fails is only counted. One with no result under a library, since its driver stopped
+  before it, prints MISSING and is red: nobody has seen what the batch's own program does.
 Writes <out-dir>/verdicts.tsv (program, library, listed or candidate, PASS or FAIL, reason) and
 <out-dir>/list.tsv (the list's "#" lines, then its programs, sorted). Exit 1 when red."""
 import os
@@ -186,6 +187,10 @@ def main(argv):
         got = {lib: res.get((prog, lib), ('MISSING', 'no result')) for lib in LIBS}
         for lib in LIBS:
             rows.append((prog, lib, 'candidate') + got[lib])
+        gone = [l for l in LIBS if got[l][0] == 'MISSING']
+        if gone:
+            red = True
+            lines.append('MISSING\t%s\t%s\tno result for a program of this batch: its driver stopped' % (' and '.join(gone), prog))
         lib = next((l for l in LIBS if got[l][0] == 'PASS'), None)
         if lib:
             joins.append((prog, lib))

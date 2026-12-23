@@ -29,8 +29,8 @@
 # tests/OverloadSingleParamUnbounded.fss passed where an earlier compile had left the api Executable's analyzed
 # entry in the caches and failed where none had (2026-11-24; ledger R-1130). The prelude's
 # caches are <work-dir>/prelude/root/ladder-caches and pristine where the gate's step 3 copied the tree's caches
-# there; without them the driver compiles the prelude itself (about 145 s). The one library's are filled here,
-# once, by one_library_tests/OneLibraryComponents.test in one JVM (about 170 s). It needs ProjectFortress/build
+# there; without them the driver compiles the prelude itself (about 145 s). The one library's are made below
+# (one_library), by one_library_tests/OneLibraryComponents.test in one JVM. It needs ProjectFortress/build
 # and build-one, which ant compileAll makes. It runs the tree it sits in, from any directory; relative paths are
 # taken from that tree's root. Its log lines are the judge's, and a line for a one library that did not build.
 # Check the judge with: python3 -B explorations/coordinator/tools/suite-compiled/test_judge.py
@@ -88,15 +88,30 @@ for lib in prelude one ; do
 done
 
 # The one library's fourteen components, once, into the one root's caches and its pristine copy.
+# The compiler is asked for them at every run: it says which of the files there still hold, and makes the rest again. That a file is there answers for nothing, and no
+# folder is emptied to be sure (POSITIONS.md, P-211). In a gate the files come from testFast, whose onelibrary track has
+# just compiled the same library with the same build, so that a gate compiles it once: the gate's step 4 keeps that track's
+# caches as <work-dir>/../onelib-jars, and what does not belong to the fourteen stays out of the copy, since a program's
+# files can decide the next one's verdict. Elsewhere they are what an earlier run left in <work-dir>.
 one_library () {
-    local R="$W/one/root"
-    [ -f "$R/pristine/bytecode_cache/fortress.FortressLibrary.jar" ] && return 0
-    rm -rf "$R/ladder-caches" "$R/pristine" ; mkdir -p "$R/ladder-caches" "$R/ladder-tmp"
-    ( cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES="$R/ladder-caches" FORTRESS_THREADS=1 \
-          JAVA_FLAGS="-Xmx4g -Xss64m -Dfortress.caches=$R/ladder-caches -Djava.io.tmpdir=$R/ladder-tmp" \
+    local R="$W/one/root" C="$W/one/root/library" old= new lib
+    new=$(cat ProjectFortress/build/implementation.stamp 2>/dev/null)
+    lib=$(sed -n 's/^tests=//p' ProjectFortress/one_library_tests/OneLibraryComponents.test | tr ' ' '\n' | sed 's|.*/||' | paste -sd'|')
+    rm -rf "$C" ; mkdir -p "$C" "$R/ladder-tmp"
+    if [ -d "$W/../onelib-jars" ] ; then
+        cp -a "$W/../onelib-jars/." "$C/"
+        find "$C/analyzed_cache" "$C/bytecode_cache" -type f 2>/dev/null | grep -v -E "/(fortress\.)?($lib)(\.jar|-[^/]*)\$" | tr '\n' '\0' | xargs -0 -r rm -f
+    elif [ -d "$R/pristine" ] ; then cp -a "$R/pristine/." "$C/" ; old=$(cat "$R/library.stamp" 2>/dev/null) ; fi
+    touch "$R/asked"
+    ( cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES="$C" FORTRESS_THREADS=1 \
+          JAVA_FLAGS="-Xmx4g -Xss64m -Dfortress.caches=$C -Djava.io.tmpdir=$R/ladder-tmp" \
           timeout -k 5 900 ../bin/fortress junit one_library_tests/OneLibraryComponents.test ) > "$W/one/library.txt" 2>&1
     grep -q '^OK (' "$W/one/library.txt" || { echo "ONE-LIBRARY-NOT-BUILT	$W/one/library.txt" ; return 1 ; }
-    cp -a "$R/ladder-caches" "$R/pristine"
+    # What another build of the compiler left has to be made again. If it was not, the caches gave a stale answer.
+    if [ -n "$old" ] && [ "$old" != "$new" ] && [ -z "$(find "$C/bytecode_cache" -name '*FortressLibrary.jar' -newer "$R/asked")" ] ; then
+        echo "ONE-LIBRARY-STALE	the compiler has changed since the library in $R was made, and did not make it again" ; return 1
+    fi
+    rm -rf "$R/pristine" "$R/ladder-caches" ; mv "$C" "$R/pristine" ; cp -a "$R/pristine" "$R/ladder-caches" ; echo "$new" > "$R/library.stamp"
 }
 
 ( one_library && FORTRESS_LIBRARY=one bash "$W/one/run-subset.sh" > "$W/one/driver.txt" 2>&1 ) &

@@ -21,12 +21,12 @@ Each long step runs detached, with its log, in this form, and a step counts only
 
        nohup bash -c '( explorations/coordinator/tools/distance/run.sh $O/distance.txt $L/distance ) > $L/distance.txt 2>&1; echo EXIT=$? >> $L/distance.txt' >/dev/null 2>&1 &
 
-3. If the build printed that it started the caches again, run the library order (`build-and-caches.md`) to `$L/library.txt`. Then, before anything else compiles into the tree's caches, step 7's copies of them:
+3. The library order (`build-and-caches.md`), to `$L/library.txt`, whether or not the build started the caches again: the compiler says which parts of the library still hold and makes the rest, and where nothing changed that costs a moment. Then, before anything else compiles into the tree's caches, step 7's copies of them:
 
        P=$L/suite-compiled/prelude/root ; mkdir -p $P
        for d in ladder-caches pristine ; do rm -rf $P/$d ; cp -a default_repository/caches $P/$d ; done
 
-4. The suites, never two at once, since each deletes the folders of the other: `ant testFast` to `$L/testFast.txt`. Then keep the library that it compiled, which the next suite deletes and the landing needs:
+4. The suites, never two at once, since each deletes the folders of the other: `ant testFast` to `$L/testFast.txt`. Then keep the library that it compiled, which the next suite deletes. Step 7 and the landing use it, so that the gate compiles it once:
 
        rm -rf $L/onelib-jars && cp -a ProjectFortress/test-caches/fast-onelibrary $L/onelib-jars
 
@@ -43,7 +43,9 @@ Each long step runs detached, with its log, in this form, and a step counts only
 
        explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING
 
-   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A FAIL or MISSING line is red. The programs in `$LEAVING` are those that a rung said will leave the list.
+   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. The programs in `$LEAVING` are those that a rung said will leave the list. Then a sum for each class file of the library, which the next batch's base build is compared with:
+
+       explorations/coordinator/tools/library-sums.py write $O/library-sums.tsv one=$L/suite-compiled/one/root/pristine prelude=$L/suite-compiled/prelude/root/pristine
 8. When step 7 has ended, the checker count, detached, with its log in `$L/count-run.txt`: `explorations/coordinator/tools/checker-count/run.sh $O/checker-count.txt $L/checker-count`. Then
 
        checker_compare "$(last_landed_checker_count)" $O/checker-count.txt CHECKER_DECLARED

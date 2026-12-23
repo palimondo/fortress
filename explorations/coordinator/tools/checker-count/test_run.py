@@ -132,7 +132,7 @@ class Readings(unittest.TestCase):
     def table_path(self, name):
         return os.path.join(self.d, name + ".table.txt")
 
-    def stage(self, name, text, rc=255, check=None, needs_table=True):
+    def stage(self, name, text, rc=255, check=None, needs_table=True, stamp="build 1", scratch=None):
         """run.sh on a canned run output, text and rc, the run through the code generator; check,
         (text, rc), is the run stopped after the checker where it differs. Its exit status and its
         table, or "" where it wrote none"""
@@ -140,9 +140,10 @@ class Readings(unittest.TestCase):
         env = dict(os.environ, PATH=os.path.join(self.d, "bin") + os.pathsep + os.environ.get("PATH", ""),
                    FORTRESS_HOME=TREE, TMPDIR=self.d,
                    CANNED_RUN=write(self.d, name + ".run.txt", text), CANNED_RC=str(rc),
-                   CANNED_CHECK_RUN=write(self.d, name + ".check-run.txt", check_text), CANNED_CHECK_RC=str(check_rc))
+                   CANNED_CHECK_RUN=write(self.d, name + ".check-run.txt", check_text), CANNED_CHECK_RC=str(check_rc),
+                   COUNT_STAMP=write(self.d, "stamp", stamp + "\n"))
         out = self.table_path(name)
-        r = subprocess.run(["bash", RUN, out, os.path.join(self.d, name + ".scratch")], cwd=TREE, env=env,
+        r = subprocess.run(["bash", RUN, out, os.path.join(self.d, (scratch or name) + ".scratch")], cwd=TREE, env=env,
                            capture_output=True, text=True)
         if needs_table: self.assertTrue(os.path.exists(out), r.stdout + r.stderr)
         return r.returncode, read(out) if os.path.exists(out) else ""
@@ -204,6 +205,27 @@ class Readings(unittest.TestCase):
         self.assertIn("\n#total\t0\n#locations\t0\n#crash\tnone\n", table)
         self.assertEqual(self.rows(table, "#stopped"), [], table)
         self.assertEqual(table.count("\t0\n"), len(APIS) + 2, table)
+
+    # A second gate runs in the first one's folder (P-211: nobody empties it, and the compiler says what still holds).
+    NOTHING = run_text(HEAD_CHECK, "### rc=0")
+
+    def test_a_second_run_that_finds_nothing_to_check_keeps_the_table(self):
+        _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
+        rc, again = self.stage("two", self.NOTHING, 0, scratch="one")
+        self.assertEqual((rc, again), (0, first))
+
+    def test_a_new_compiler_that_checks_nothing_again_leaves_no_table(self):
+        self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
+        rc, table = self.stage("one", self.NOTHING, 0, needs_table=False, stamp="build 2")
+        self.assertEqual((rc, table), (1, ""), "the first run's table must not stand for the second's")
+        rc, verdict = self.compare(write(self.d, "landed.txt", "#total\t0\n#crash\tnone\n"), self.table_path("one"))
+        self.assertEqual((rc, verdict[:8]), (1, "NO TOTAL"))
+
+    def test_a_second_run_that_checks_some_apis_keeps_the_rows_of_the_others(self):
+        _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
+        some = run_text(HEAD_CHECK, "@@PROBE checkApi List", "@@PROBE checkApi List -> errors=0", "@@PROBE checkComponent FortressLibrary", "### rc=0")
+        rc, again = self.stage("two", some, 0, scratch="one", stamp="build 2")
+        self.assertEqual((rc, again), (0, first))
 
 
 if __name__ == "__main__":
