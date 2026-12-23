@@ -1,0 +1,9 @@
+{"type":"launched","inputSha256":"91b57a8582ae63bace319079e15a880a979b765cb5c6ba66d73cb8062fd33e8c"}
+{"type":"started","key":"v2:9adbc7d6801c6de270ea62178598ff454df6c5c4fedf0243706a79d770462fec","agentId":"aeae7a554288dd405","label":"disk","phase":"Trial"}
+{"type":"result","key":"v2:9adbc7d6801c6de270ea62178598ff454df6c5c4fedf0243706a79d770462fec","agentId":"aeae7a554288dd405","result":"disk","remoteControlDeviceReport":false,"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
+{"type":"started","key":"v2:bc51b9a3d32e8bfd9dbce3fe4ca487cb9bcaf8ca75f07ab34ee89dd033164f9d","agentId":"a9e4f0a17213668be","label":"gate","phase":"Trial"}
+{"type":"started","key":"v2:46c1caed618ce8f7027446ab429f7ac46de9bea377e70f09d203b9a3d56dae60","agentId":"a52f5b019555cfad9","label":"record","phase":"Trial"}
+{"type":"result","key":"v2:46c1caed618ce8f7027446ab429f7ac46de9bea377e70f09d203b9a3d56dae60","agentId":"a52f5b019555cfad9","result":"Ran the append command. The file /tmp/claude-0/s/942566632896/scratchpad/trial-resume-b/record.txt now holds one line:\n\nWed Dec 23 18:15:02 UTC 2026","remoteControlDeviceReport":false,"toolsUsed":["Bash","SubagentHandback"],"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
+{"type":"started","key":"v2:c3b1b50d66432911c7909f5fa67b9da931e9796fed16e31ff0df50957e9a0db7","agentId":"a020ea346345ff050","label":"review","phase":"Trial"}
+{"type":"started","key":"v2:bc51b9a3d32e8bfd9dbce3fe4ca487cb9bcaf8ca75f07ab34ee89dd033164f9d","agentId":"a9e4f0a17213668be","label":"gate","phase":"Trial"}
+{"type":"started","key":"v2:c3b1b50d66432911c7909f5fa67b9da931e9796fed16e31ff0df50957e9a0db7","agentId":"a020ea346345ff050","label":"review","phase":"Trial"}
