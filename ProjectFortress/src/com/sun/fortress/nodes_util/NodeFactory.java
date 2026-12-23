@@ -451,8 +451,10 @@ public class NodeFactory {
      */
     public static String terseSpan(Span span) {
         String s = span.toString();
-        if (s.startsWith(ProjectProperties.FORTRESS_AUTOHOME)) {
-            s = "_" + s.substring(ProjectProperties.FORTRESS_AUTOHOME.length());
+        String tree = ProjectProperties.FORTRESS_AUTOHOME;
+        // The tree's folder, and not one beside it whose name begins with the tree's.
+        if (s.startsWith(tree) && s.startsWith("/", tree.length())) {
+            s = "_" + s.substring(tree.length());
         }
         return s;
     }
