@@ -356,7 +356,30 @@ class CoercionOracle(traits: TraitTable,
                                  : Option[Option[TraitCoercionInvocation]] = {
     // Most arguments that a call offers a parameter do not coerce: that answer is asked once.
     if (maybeArg.isDefined && !coercesTo(t, u)) return None
+    maybeArg match {
+      case None => coercionFunction(t, u, None, _ => ()).map(_ => None)
+      case Some(arg) =>
+        // The function that the coercion calls depends on the two types alone, but for the place of
+        // its reference, and is found once; where the coercions tie, each argument signals the tie.
+        var tied = false
+        val fn = analyzer.kept[FnRef](("coercion", t, u), _ => !tied) {
+          coercionFunction(t, u, maybeArg, tie => { tied = true; errors.signal(tie, arg) }).get.get
+        }
+        val span = NU.getSpan(arg)
+        Some(Some(STraitCoercionInvocation(SExprInfo(span, false, Some(u)), arg, u, setSpan(fn, span).asInstanceOf[FnRef])))
+    }
+  }
 
+  /**
+   * The function of the trait type U that converts a value of type T, where one does: the reference
+   * to it where the coercion is built for an argument, at the argument's place; `onTie` gets the
+   * message where the coercions into U tie.
+   */
+  private def coercionFunction(t: Type,
+                               u: TraitType,
+                               maybeArg: Option[Expr],
+                               onTie: String => scala.Unit)
+                               : Option[Option[FnRef]] = {
     // Get a list of all the (coercion, arrow, inferred args, original arrow)
     // tuples that worked. The inferred args returned are only the unlifted
     // ones, as the lifted args are given in U.
@@ -417,9 +440,9 @@ class CoercionOracle(traits: TraitTable,
         oracle.coversOverlap(fa, ga, allLiftedCoercions.collect {
           case (h, ha, _) if !(h eq f) && !(h eq g) && oracle.lteq(ha, fa) && oracle.lteq(ha, ga) => ha })
       if (!tied.forall(f => tied.forall(g => (f._1 eq g._1) || covered(f._1, f._2, g._1, g._2))))
-        errors.signal(("Ambiguous coercion in coercion to %s: of the declarations applicable to an argument of type %s " +
-                       "only by coercion, none is more specific than every other: %s.").
-                      format(u, t, tied.map(_._2.toString).mkString("; ")), arg)
+        onTie(("Ambiguous coercion in coercion to %s: of the declarations applicable to an argument of type %s " +
+               "only by coercion, none is more specific than every other: %s.").
+              format(u, t, tied.map(_._2.toString).mkString("; ")))
     }
     val AppCandidate(bestArrow, bestSargs, _, bestOverload, bestFnl) = candidates.head
     val coercionId = makeCoercionId(u)
@@ -451,10 +474,7 @@ class CoercionOracle(traits: TraitTable,
                              bestOverload.get.getSchema)
 
     // Rewrite the FnRef so that it filters out dynamically unapplicable arrows.
-    val newFnRef = rewriteApplicand(fnRef, candidates, true).asInstanceOf[FnRef]
-
-    // Make the coercion invocation!
-    Some(Some(STraitCoercionInvocation(SExprInfo(argSpan, false, Some(u)), arg, u, newFnRef)))
+    Some(Some(rewriteApplicand(fnRef, candidates, true).asInstanceOf[FnRef]))
   }
 
   private def checkCoercionTuple(t: TupleType,
