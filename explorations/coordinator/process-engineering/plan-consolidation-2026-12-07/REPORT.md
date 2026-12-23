@@ -1,4 +1,4 @@
-<!-- The report of PLAN's fourth consolidation, on 2026-12-07, at the curator's word of that day, and of the change to the record-landing workflow that keeps PLAN consolidated at every landing, written by an Opus worker for the coordinating session on the branch plan-consolidation-2026-12-07 from main at 974731e12: PLAN's size before and after, by section; what moved and what stayed, by kind; phases 4 and 5 restated in the order the curator decided; why the workflow let finished lines pile up, the change and its proof; and the decisions not taken. Its line-by-line inventory is moves.md beside it. -->
+<!-- The report of PLAN's fourth consolidation, on 2026-12-07, at the curator's word of that day, and of the change to the record-landing workflow that keeps PLAN consolidated at every landing, written by an Opus worker for the coordinating session on the branch plan-consolidation-2026-12-07 from main at 974731e12: PLAN's size before and after, by section; what moved and what stayed, by kind; phases 4 and 5 restated in the order the curator decided; why the workflow let finished lines pile up, the change and its proof; and the decisions not taken. Its line-by-line inventory is evidence/moves.md beside it. -->
 
 # PLAN's consolidation of 2026-12-07, and the landing that keeps it
 
@@ -34,7 +34,7 @@ The lists "listed for his review" fell from 40 headings to 29: those of climb ba
 
 ## 2. What moved and what stayed
 
-332 lines left PLAN, 172,019 characters, each word for word in PLAN-history under its old heading (`plan-moves.py --root WT --base 974731e12`: "332 lines taken out of PLAN.md; PLAN-history.md gained 366 lines, under 44 headings", "pass"). `moves.md` beside this report gives each line, its heading, its first words and its ground. By kind:
+332 lines left PLAN, 172,019 characters, each word for word in PLAN-history under its old heading (`plan-moves.py --root WT --base 974731e12`: "332 lines taken out of PLAN.md; PLAN-history.md gained 366 lines, under 44 headings", "pass"). `evidence/moves.md` beside this report gives each line, its heading, its first words and its ground. By kind:
 
 | Kind | Lines | Characters | Ground |
 |---|---:|---:|---|

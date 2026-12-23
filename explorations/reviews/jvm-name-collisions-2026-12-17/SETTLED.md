@@ -1,7 +1,7 @@
 <!-- Whether the team's own rules settle the two findings of the review of colliding JVM names that were filed as the curator's to decide, R-1491 and R-1113: the deciding texts at file:line, the splits by P-26, the peers where the texts are silent, and six control runs. -->
 # What the team's rules say on R-1491 and R-1113 (2026-12-17)
 
-Brief: the curator asked whether the team's own rules, the Meet Rule and the overloading model of the papers, already give the answers to the two findings of `checker-handoff-verified.md` beside this file that were filed as his to decide. Sources read in the brief's order. Probes ran in `/home/user/fortress-settled`, seeded from the base build `/home/user/fortress-base42` (`eb1d89df0c`), whose `ProjectFortress/src`, `ProjectFortress/LibraryBuiltin` and `Library` equal `main`'s at `702d48f4b2`. JDK 25, `FORTRESS_THREADS=1`, the compiler's prelude. Nothing in the original tree was changed.
+Brief: the curator asked whether the team's own rules, the Meet Rule and the overloading model of the papers, already give the answers to the two findings of `evidence/checker-handoff-verified.md` beside this file that were filed as his to decide. Sources read in the brief's order. Probes ran in `/home/user/fortress-settled`, seeded from the base build `/home/user/fortress-base42` (`eb1d89df0c`), whose `ProjectFortress/src`, `ProjectFortress/LibraryBuiltin` and `Library` equal `main`'s at `702d48f4b2`. JDK 25, `FORTRESS_THREADS=1`, the compiler's prelude. Nothing in the original tree was changed.
 
 ## Short answer
 

@@ -9,6 +9,7 @@
 - **The record** is the project's memory in `explorations/`: `POSITIONS.md` (his decisions, each entry with a permanent number such as P-103), `FACTS.md`, `PLAN.md`, the review queue (`review-queue.md`, the items that wait for his word) and the held list (`HELD.md`, the points he raised while reading). An entry removed from POSITIONS keeps its text in `POSITIONS-history.md`.
 - **The transcript** is the coordinator's session transcript, `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`; its part up to 2026-10-08 is on the branch `transcripts-blinded`. A time below with no file is a time in it, in UTC.
 - A sentence marked **"the writer's judgement"** is this report's own. Everything else is cited.
+- **This folder's other files**, such as `cleanup.md`, stand in its `evidence/`, its `README.md` among them.
 
 ## 1. What the post-mortem was
 

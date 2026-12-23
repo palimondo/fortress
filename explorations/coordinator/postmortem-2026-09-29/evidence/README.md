@@ -8,7 +8,7 @@ Opened at Pavol's word (19:21:03 UTC on 2026-09-29): "The archaeology must be co
 
 Batch 6.5b landed at `e3214cbf1`. Measured from its base `382b9fe7f` to its landing, the change to Fortress itself was about 280 lines of library, interpreter and checker code, 90 lines of specification text and 710 lines of tests. Beside it the batch committed 866 record files, 46K lines: 14 reports (1.9K lines), 228 captured run outputs (37K lines, the largest a 17K-line LaTeX build log), 247 probe programs and test drafts, 377 scripts and small files; 583 of the 866 are named by no report or record. The run took 17 agents, 6.15M tokens by the reviews' measure, and 7 h 43 min (`explorations/reviews/batch-6.5b-review.md`). Pavol's reading (18:25 UTC): "Those are scratch that got committed anyway. … We must adjust our practice. This is unsustainable." "I do not recall that I have voluntarily accepted to be committing all these log files together with the batches." And on the output comparison each rung runs three times over the whole interpreter corpus (18:52 UTC): "why would you have to run it multiple times at the beginning to establish some kind of baseline? … if it's necessary … then we need to redesign how the test suite for Fortress is working."
 
-His points, held while he reads, are the four groups of 18:25 to 18:52 UTC in `../postmortem-2026-09-19/held-list.md`, under "Held while he reads".
+His points, held while he reads, are the four groups of 18:25 to 18:52 UTC in `../../postmortem-2026-09-19/evidence/held-list.md`, under "Held while he reads".
 
 ## What is here
 

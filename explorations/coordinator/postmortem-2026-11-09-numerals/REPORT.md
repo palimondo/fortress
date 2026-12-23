@@ -4,7 +4,7 @@
 
 Times are UTC. **The static numerals** are the curator's design: numeral types that exist only at compile time, with a numeral's four numbers as static parameters. **The field numerals** are the coordinator's alternative: a run-time value with the four numbers as fields.
 
-Sources, cited as "key:line":
+Sources, cited as "key:line"; the files of the first line but `design-snapshot.md` stand in `evidence/` beside this report:
 - S `design-snapshot.md`; ST `recovery/story.md`; RA `recovery-attempts.md`; EI `earlier-incident-scout.md`; FD `intent-fidelity-design-fresh.md`; IR `intent-replay.md`.
 - B `explorations/coordinator/BOOT.md`; O `postmortem-2026-10-20-record/REPORT.md`.
 - R29, R29b: `explorations/reviews/batch-29-review.md`, `batch-29b-review.md`.

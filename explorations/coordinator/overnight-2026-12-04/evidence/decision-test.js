@@ -22,7 +22,7 @@ export const meta = {
 // writes which is which where the grader does not look (/home/user/fortress/tmp/overnight-12-04/arms/NAME.txt).
 // A run gives data, never rules.
 const FABLE_MODEL = 'claude-fable-5-1'   // Claude Fable 5.1, by the curator's rule of 2026-11-30, until a newer Fable is released; then 'fable' again
-const B = '/home/user/fortress/explorations/coordinator/overnight-2026-12-04/briefs/'
+const B = '/home/user/fortress/explorations/coordinator/overnight-2026-12-04/evidence/briefs/'
 const KIT = '/home/user/fortress/explorations/coordinator/tools/record-test/'
 if (!args || !args.name || !args.dir || !args.p || (!args.apply && !args.q) || (args.apply && args.q)) {
   throw new Error('args: { name, dir, p, apply | q, questions, key, readers, openings, grader }')

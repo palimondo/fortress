@@ -1,4 +1,4 @@
-<!-- The final report of the post-mortem of 2026-09-27 on the Opus coordinator's record keeping (the one-page `postmortem-2026-09-27-record-keeping.md` beside this file), written on 2026-10-29 by an Opus worker from that page, the commits of 2026-09-27, the record files that cite it and the session transcript: what it found, the commits that carried his direction (the owed FACTS catch-up among them, `f0958b4db`), where each lesson lives now in the `coordinator` and `fortress-repo` skills, how the trial was judged, and the one small item still open. -->
+<!-- The final report of the post-mortem of 2026-09-27 on the Opus coordinator's record keeping (the one-page `evidence/postmortem-2026-09-27-record-keeping.md`), written on 2026-10-29 by an Opus worker from that page, the commits of 2026-09-27, the record files that cite it and the session transcript: what it found, the commits that carried his direction (the owed FACTS catch-up among them, `f0958b4db`), where each lesson lives now in the `coordinator` and `fortress-repo` skills, how the trial was judged, and the one small item still open. -->
 
 # The post-mortem of 2026-09-27, record keeping: final report
 
@@ -7,7 +7,7 @@
 - **The curator** is Pavol, who directs the revival. **The coordinator** is the long-running Claude Code session that talks to him, briefs workers and keeps the record. **Fable** and **Opus** are model tiers. The coordinator ran on Fable until the compaction of 2026-09-25 and on Opus from then, on trial.
 - **The record** is the project's memory in `explorations/`. Here it means mainly `FACTS.md` (what is true of the project), `POSITIONS.md` (the curator's decisions), their history files `FACTS-history.md` and `POSITIONS-history.md`, and the boot note, the coordinator's note of what runs now. **The protocol**, `explorations/protocol.md`, was then the coordinator's rulebook.
 - **A compaction** replaces the coordinator's context with a summary; **the boot** is the reading it does after one. **A climb batch** is a Workflow run that makes several code changes and lands them together.
-- **The page** is `postmortem-2026-09-27-record-keeping.md`, this post-mortem's one file.
+- **The page** is `evidence/postmortem-2026-09-27-record-keeping.md`, this post-mortem's one file.
 - **The transcript** is the coordinator's session transcript, `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`; its part up to 2026-10-08 is on the branch `transcripts-blinded`. A time below with no file is a time in it, in UTC.
 - A sentence marked **"the writer's judgement"** is this report's own. Everything else is cited.
 

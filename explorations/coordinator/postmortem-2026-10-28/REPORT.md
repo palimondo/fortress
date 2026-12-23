@@ -5,7 +5,7 @@
 ## How to read this
 
 - Times are UTC; yours is UTC+1. A time with seconds, such as 13:00:30, is a message in the session transcript. `explorations/coordinator/curator-profile/show.py` prints any message of yours by its time.
-- "The account" is `account.md` beside this report, the analysis of 28 October. Evidence files are in `evidence/` beside it, named by file name. Other paths start at `explorations/`.
+- "The account" is `account.md`, the analysis of 28 October. It and the other files named by file name are in `evidence/` beside this report. Other paths start at `explorations/`.
 - POSITIONS holds your decisions, one entry each, such as P-37. FACTS holds what is established about the tree, such as F-293. Each has a history file that keeps every earlier text of an entry and why it changed.
 - "The coordinator" is the coordinating session. A worker is an agent that it launches. Sonnet, Opus and Fable are model tiers. A compaction replaces the session's context with a summary; a boot is the session's start-up reading after one. A page is a web page that the coordinator publishes for you to read and comment on.
 - A sentence that starts "My reading:" is my own judgement. Every other sentence states what a cited source says.
