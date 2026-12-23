@@ -1,0 +1,60 @@
+# Climb batch 42d's step 7, from the driver's results.tsv and library.txt under tmp/gate-batch-42d/suite-compiled/, read on 2026-12-23.
+# The files are scratch and will go; what was read from them stands here.
+
+== step 7's own build of the one library (one/library.txt)
+. compile one_library_tests/../LibraryBuiltin/AnyType  OK (time = 47388ms)
+. compile one_library_tests/../LibraryBuiltin/FortressBuiltin  OK (time = 44339ms)
+. compile one_library_tests/../../Library/FortressLibrary  OK (time = 218413ms)
+. compile one_library_tests/../../Library/RangeInternals  OK (time = 118889ms)
+. compile one_library_tests/../LibraryBuiltin/NativeArray  OK (time = 4046ms)
+. compile one_library_tests/../../Library/FlatString  OK (time = 4623ms)
+. compile one_library_tests/../../Library/String  OK (time = 23137ms)
+. compile one_library_tests/../../Library/List  OK (time = 11999ms)
+. compile one_library_tests/../../Library/Stream  OK (time = 175ms)
+. compile one_library_tests/../LibraryBuiltin/NatReflect  OK (time = 2200ms)
+. compile one_library_tests/../../Library/TypeProxy  OK (time = 40ms)
+. compile one_library_tests/../../Library/Writer  OK (time = 587ms)
+. compile one_library_tests/../../Library/CovariantCollection  OK (time = 1828ms)
+. compile one_library_tests/../../Library/OneShotFlag  OK (time = 60ms)
+Time: 477.742
+OK (14 tests)
+
+== the same fourteen compiles in testFast's onelibrary track (TEST-RESULTS/fast-onelibrary)
+compile ../LibraryBuiltin/AnyType  OK (time = 92104ms)
+compile ../LibraryBuiltin/FortressBuiltin  OK (time = 60022ms)
+compile ../../Library/FortressLibrary  OK (time = 229408ms)
+compile ../../Library/RangeInternals  OK (time = 106109ms)
+compile ../LibraryBuiltin/NativeArray  OK (time = 3788ms)
+compile ../../Library/FlatString  OK (time = 4068ms)
+compile ../../Library/String  OK (time = 24446ms)
+compile ../../Library/List  OK (time = 17401ms)
+compile ../../Library/Stream  OK (time = 237ms)
+compile ../LibraryBuiltin/NatReflect  OK (time = 3148ms)
+compile ../../Library/TypeProxy  OK (time = 41ms)
+compile ../../Library/Writer  OK (time = 879ms)
+compile ../../Library/CovariantCollection  OK (time = 2816ms)
+compile ../../Library/OneShotFlag  OK (time = 73ms)
+
+== the programs: library, count, seconds of compile, seconds of run
+one 489 2430 526 | compiles over 30 s: 3 | of 60 s or more: 1
+prelude 19 55 1 | compiles over 30 s: 0 | of 60 s or more: 0
+
+== the slowest compiles (limit 120 s) and runs (limit 60 s): program, compile exit, run exit, compile s, run s
+RationalTest.fss	0	0	78	1
+NumberMixedEqualityWalk.fss	0	0	40	2
+SmallIntegerTypes.fss	0	0	37	1
+NativeHelperFamilyRR32Walk.fss	0	0	23	1
+FlatWeightsImmutableArray.fss	0	0	21	3
+
+ParRangeGrainWalk.fss	0	0	11	4
+VectorNormElementTypesWalk.fss	0	0	13	4
+FlatWeightsImmutableArray.fss	0	0	21	3
+
+== RationalTest at the gate before, climb batch 42c's second
+RationalTest.fss	0	0	108	1
+
+== the step's file times
+2026-12-22 17:58:13.399713078 +0000 tmp/gate-batch-42d/suite-compiled/one/library.txt
+2026-12-22 17:51:24.915688797 +0000 tmp/gate-batch-42d/suite-compiled/prelude/results.tsv
+2026-12-22 18:49:37.907896431 +0000 tmp/gate-batch-42d/suite-compiled/one/results.tsv
+2026-12-22 18:49:38.007896437 +0000 tmp/gate-batch-42d/suite-compiled.txt

@@ -1,0 +1,5 @@
+main alone: node --check exit 0; workflow-scenarios.js: problems: 0; lines that start with BAD: 0
+B: node --check exit 0; workflow-scenarios.js: problems: 0; lines that start with BAD: 0
+C: node --check exit 0; workflow-scenarios.js: problems: 0; lines that start with BAD: 0
+C and E: node --check exit 0; workflow-scenarios.js: problems: 0; lines that start with BAD: 0
+A: node --check exit 0; workflow-scenarios.js: problems: 0; lines that start with BAD: 0

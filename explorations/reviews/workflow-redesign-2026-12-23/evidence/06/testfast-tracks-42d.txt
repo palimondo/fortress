@@ -1,0 +1,7 @@
+# testFast's five tracks at climb batch 42d's gate, from ProjectFortress/TEST-RESULTS/ on 2026-12-23: suites' seconds, and the time each result was written.
+othercompiler: 224.323 sec, written 17:12:48
+library: 236.262 sec, written 17:13:00
+compiler: 819.063 sec, written 17:22:43
+onelibrary: 1,450.753 sec, written 17:36:59
+misc: 261.275 sec in 69 suites, last written 17:14:05
+fast-onelibrary's folder made: 17:12:49; testFast's end: 17:37:00

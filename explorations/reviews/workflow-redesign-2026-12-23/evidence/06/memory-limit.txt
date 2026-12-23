@@ -1,0 +1,5 @@
+The memory limit on all the shell's commands together, read on 2026-12-23 (cgroup v1, the folder claude-code-bash of this session):
+  memory.limit_in_bytes      14338224128     13.35 GiB
+  memory.max_usage_in_bytes  14338228224     the limit had been reached, page cache counted, 24 minutes after the machine's start
+free shows 15 GB, which is not what the commands may use. The kernel killed at least 18 processes at this limit when eight agents ran at
+once, the largest first, JVMs of -Xmx4g that held 2.6 to 4.2 GB (process-engineering/parallel-lanes-2026-12-22.md, "What eight at once did").

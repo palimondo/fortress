@@ -1,0 +1,168 @@
+UNFINISHED: step 7 never ran whole with it, and the manual, step 7's README and the fortress-repo skill's gate.md do not have it. B: step 7 takes the one library from testFast's onelibrary track, and the gate's step 3 empties step 7's folder once per gate. Applies to main by git apply.
+
+diff --git a/explorations/coordinator/climb-batch-workflow.js b/explorations/coordinator/climb-batch-workflow.js
+index a2736a341a..d97d9e1e79 100644
+--- a/explorations/coordinator/climb-batch-workflow.js
++++ b/explorations/coordinator/climb-batch-workflow.js
+@@ -433,7 +433,8 @@ const SUITE_LIST = 'explorations/compile-ladder/gate/suite-compiled.tsv'   // th
+ const LOG_DIR = 'tmp/gate-batch-' + BATCH          // untracked: .gitignore ignores /tmp/
+ const GATE_OUT = LOG_DIR + '/out'   // the gate writes here; the commit stage copies it to GATE_DIR
+ // The one library's fourteen jars as the landed build compiled them: the gate copies testFast's onelibrary track's caches
+-// here before testSystem deletes ProjectFortress/test-caches/, and the commit stage's compiled microGPT check (step 0b,
++// here, with the build's stamp, before testSystem deletes ProjectFortress/test-caches/. Its step 7 takes the library from here
++// (tools/suite-compiled/run.sh's header, "The one library's caches"), and the commit stage's compiled microGPT check (step 0b,
+ // tools/mg-compiled.sh) reads them from its work folder's parent (compile-ladder/plan-41/gate-step.md).
+ const ONELIB_JARS = LOG_DIR + '/onelib-jars'
+ const SPEC_PDF = MAIN + '/tmp/gather/fortress-batch-' + BATCH + '.pdf'   // the gather's build of the specification, which the commit stage takes when no later commit changes Specification/
+@@ -1333,8 +1334,8 @@ function gateRole(expectedMoves, expectedChecker, specData, taken, label) {
+ '',
+ '        nohup bash -c \'( ' + DIST_RUN + ' ' + GATE_OUT + '/distance.txt ' + LOG_DIR + '/distance ) > ' + LOG_DIR + '/distance.txt 2>&1; echo EXIT=$? >> ' + LOG_DIR + '/distance.txt\' >/dev/null 2>&1 &',
+ '',
+-'3. If step 2\'s build printed "Caches <tree>/default_repository/caches started again, empty", run the library order (the skill\'s build-and-caches.md) to ' + LOG_DIR + '/library.txt. Then, before anything else compiles into the caches, step 7\'s two copies for the prelude: mkdir -p ' + LOG_DIR + '/suite-compiled/prelude/root, then cp -a default_repository/caches to ' + LOG_DIR + '/suite-compiled/prelude/root/ladder-caches and to ' + LOG_DIR + '/suite-compiled/prelude/root/pristine.',
+-'4. ant testFast to ' + LOG_DIR + '/testFast.txt, then rm -rf ' + ONELIB_JARS + ' && cp -a ProjectFortress/test-caches/fast-onelibrary ' + ONELIB_JARS + ', then ant testSystem to ' + LOG_DIR + '/testSystem.txt, never both at once. Both run at four threads, pinned in build.xml whatever the shell exports (POSITIONS.md, "The suites run Fortress in parallel."). The copy, about 70 MB and a second, keeps the one library\'s fourteen jars that testFast\'s onelibrary track compiled with this build, since testSystem deletes ProjectFortress/test-caches/ when it starts; the commit stage\'s compiled microGPT check reads them. Name the folder in onelibJars, or why it is missing.' + (specData
++'3. If step 2\'s build printed "Caches <tree>/default_repository/caches started again, empty", run the library order (the skill\'s build-and-caches.md) to ' + LOG_DIR + '/library.txt. Then, once per gate run, rm -rf ' + LOG_DIR + '/suite-compiled, whose caches hold the jars of the code that a gate before this one ran on. Then, before anything else compiles into the caches, step 7\'s two copies for the prelude: mkdir -p ' + LOG_DIR + '/suite-compiled/prelude/root, then cp -a default_repository/caches to ' + LOG_DIR + '/suite-compiled/prelude/root/ladder-caches and to ' + LOG_DIR + '/suite-compiled/prelude/root/pristine.',
++'4. ant testFast to ' + LOG_DIR + '/testFast.txt, then rm -rf ' + ONELIB_JARS + ' && cp -a ProjectFortress/test-caches/fast-onelibrary ' + ONELIB_JARS + ' && cp -p ProjectFortress/build/implementation.stamp ' + ONELIB_JARS + '/, then ant testSystem to ' + LOG_DIR + '/testSystem.txt, never both at once. Both run at four threads, pinned in build.xml whatever the shell exports (POSITIONS.md, "The suites run Fortress in parallel."). The copy, about 70 MB and a second, keeps the one library as testFast\'s onelibrary track compiled it with this build, marked with the build\'s stamp, since testSystem deletes ProjectFortress/test-caches/ when it starts; step 7 takes its library from it, and the commit stage\'s compiled microGPT check its fourteen jars. Name the folder in onelibJars, or why it is missing.' + (specData
+   ? ' Then ant testSpecData to ' + LOG_DIR + '/testSpecData.txt: ' + specData + '; every example must pass.'
+   : ''),
+ '5. The summary, with the machine it ran on, and its comparison with the last landed one. Its functions are in ' + GATE_FUNCTIONS + ': source it from ' + MAIN + ', in each call that uses them, since each call starts a new shell, after the call\'s whole setup of the skill\'s build-and-caches.md, its exports and its unset JAVA_TOOL_OPTIONS, not FORTRESS_HOME alone: gate_summary\'s machine lines read that shell\'s java -version and FORTRESS_THREADS, and climb batch 26\'s gate, which set FORTRESS_HOME alone, committed the proxy\'s "Picked up JAVA_TOOL_OPTIONS" line and FORTRESS_THREADS=unset:',
+@@ -1351,7 +1352,7 @@ function gateRole(expectedMoves, expectedChecker, specData, taken, label) {
+ '',
+ '        ' + suiteCommand(expectedMoves, LOG_DIR + '/suite-compiled.txt'),
+ '',
+-'   Append each line of its log but EXIT= to the summary, each prefixed "# suite-compiled ". A FAIL or MISSING line is red. A LEAVES line, a program that a rung declared leaving the list and that fails, is not; nor are RENAMED (a listed program that the batch renamed, as a promotion does, judged under its new name: one that fails prints LEAVES after it, declared or not, and leaves the list, since a promoted XXX walk test may fail on the compiled path, which has no such fix yet), GONE (a listed file no longer in the tree that no rename maps) and JOINS (a tried program that passes, which joins the list: the commit stage lands ' + GATE_OUT + '/suite-compiled/list.tsv). A tried program that fails is not red and prints no line of its own: list in your result\'s suiteCompiled each row of ' + GATE_OUT + '/suite-compiled/verdicts.tsv whose kind is candidate and whose verdict is FAIL, with its library and reason, which the merged-diff review routes. Declared leaving:',
++'   Append each line of its log but EXIT= to the summary, each prefixed "# suite-compiled ". A FAIL, MISSING or ONE-LIBRARY-NOT-BUILT line is red. Its ONE-LIBRARY line says whether it took the one library from step 4\'s copy or built it again, in 3 to 8 minutes more, and why: that is not red. A LEAVES line, a program that a rung declared leaving the list and that fails, is not; nor are RENAMED (a listed program that the batch renamed, as a promotion does, judged under its new name: one that fails prints LEAVES after it, declared or not, and leaves the list, since a promoted XXX walk test may fail on the compiled path, which has no such fix yet), GONE (a listed file no longer in the tree that no rename maps) and JOINS (a tried program that passes, which joins the list: the commit stage lands ' + GATE_OUT + '/suite-compiled/list.tsv). A tried program that fails is not red and prints no line of its own: list in your result\'s suiteCompiled each row of ' + GATE_OUT + '/suite-compiled/verdicts.tsv whose kind is candidate and whose verdict is FAIL, with its library and reason, which the merged-diff review routes. Declared leaving:',
+ '',
+ declaredText(expectedMoves),
+ '',
+@@ -2170,7 +2171,7 @@ function recoverGate() {
+   return [
+     'You are in the main tree, ' + MAIN + '. The earlier attempt\'s logs are under ' + LOG_DIR + '/ and its outputs under ' + GATE_OUT + '/: ls -lt both. A log counts only if it is newer than the newest commit that touches a path outside explorations/ and .claude/ (git log -1 --format=%ci -- . ":(exclude)explorations" ":(exclude).claude").',
+     bgCheck(MAIN),
+-    'A step whose log ends in EXIT=0 with BUILD SUCCESSFUL is done: do not run it again, and above all do not repeat step 2 once step 4 has finished, since its rm -rf ProjectFortress/TEST-RESULTS deletes the suites\' results. Step 3\'s copies stand only if both exist. The distance stage: when its log ends in EXIT= it finished; when not and a java DistanceMulti runs in ' + MAIN + ', it still runs; either way do not start it again. Only when its log has no EXIT= line and no such process runs, remove the log and start it again.',
++    'A step whose log ends in EXIT=0 with BUILD SUCCESSFUL is done: do not run it again, and above all do not repeat step 2 once step 4 has finished, since its rm -rf ProjectFortress/TEST-RESULTS deletes the suites\' results. Step 3\'s copies stand only if both exist and are newer than this gate\'s start: then do not remove ' + LOG_DIR + '/suite-compiled. Step 4\'s copy, ' + ONELIB_JARS + ', stands only if it holds implementation.stamp and is newer than that start. The distance stage: when its log ends in EXIT= it finished; when not and a java DistanceMulti runs in ' + MAIN + ', it still runs; either way do not start it again. Only when its log has no EXIT= line and no such process runs, remove the log and start it again.',
+     'Steps 5 to 9 write into summary.txt, step 5 anew and the later ones appending: continue at the first whose lines are not there; if one stopped partway, run again from step 5, so that no line lands twice (the distance stage itself is not run again for that, only its comparison, nor step 7 once its log ends in EXIT=: its lines are appended again from that log; a step 7 cut off partway runs again whole, by the same command, and builds the one library again only if its pristine copy lacks it).',
+   ]
+ }
+diff --git a/explorations/coordinator/tools/suite-compiled/run.sh b/explorations/coordinator/tools/suite-compiled/run.sh
+index e1c5ad91c8..8143d677c9 100755
+--- a/explorations/coordinator/tools/suite-compiled/run.sh
++++ b/explorations/coordinator/tools/suite-compiled/run.sh
+@@ -29,16 +29,32 @@
+ # tests/OverloadSingleParamUnbounded.fss passed where an earlier compile had left the api Executable's analyzed
+ # entry in the caches and failed where none had (2026-11-24; ledger R-1130). The prelude's
+ # caches are <work-dir>/prelude/root/ladder-caches and pristine where the gate's step 3 copied the tree's caches
+-# there; without them the driver compiles the prelude itself (about 145 s). The one library's are filled here,
+-# once, by one_library_tests/OneLibraryComponents.test in one JVM (about 170 s). It needs ProjectFortress/build
+-# and build-one, which ant compileAll makes. It runs the tree it sits in, from any directory; relative paths are
+-# taken from that tree's root. Its log lines are the judge's, and a line for a one library that did not build.
++# there; without them the driver compiles the prelude itself (about 145 s). It needs ProjectFortress/build
++# and build-one, which ant compileAll makes. It runs the tree it sits in, from any directory (SUITE_TREE=<a built tree>
++# runs that tree's code and programs by this folder's tools, a test of them); relative paths are taken from that tree's
++# root. Its log lines are the judge's, and one that says where the one library came from:
++#
++# The one library's caches. testFast's onelibrary track compiles the same fourteen components from the same build, by the same
++# test, one_library_tests/OneLibraryComponents.test, and the gate's step 4 copies that track's caches folder, with the build's
++# implementation.stamp, to <work-dir>/../onelib-jars before testSystem deletes it. take_library, below, takes the library
++# from there: only the files that the library's own build makes, for each component its jar, its two analyzed entries and its
++# record of helper classes, then the helper wrappers that those records name, and the linker's map, their times kept, since an
++# entry is valid where no source is dated later than its file (FACTS.md, F-589). It leaves the track's own programs, and the
++# helpers' own entry, com.sun.fortress.nativeHelpers-*.tfi, which is written and never read (F-591). At climb batch 42d's gate
++# the two builds of the library were the same, but for the dates inside the jars and 31 source positions in one entry
++# (reviews/workflow-redesign-2026-12-23/06-first-changes-held.md). The line reads ONE-LIBRARY, then "taken from testFast's onelibrary track".
++# Where that folder is missing, is another build's, is older than a source of the library, lacks one of the files, or its
++# track did not pass a component, the line gives the reason, and the library is built here, by the same test in one JVM of 4 GB
++# (170 s on a quiet host, 478 s at climb batch 42d's gate); a build that fails prints ONE-LIBRARY-NOT-BUILT, and every
++# program listed under the one library is MISSING, red. <work-dir> is one build's: a later run in it takes its caches as they
++# stand, so a run on other code takes a new one.
+ # Check the judge with: python3 -B explorations/coordinator/tools/suite-compiled/test_judge.py
+ set -u
+ U='usage: run.sh <list> <base|-> <work-dir> <out-dir> [declared ...]'
+ [ $# -ge 4 ] || { echo "$U" >&2 ; exit 2 ; }
+ HERE=$(cd "$(dirname "$0")" && pwd)
+-ROOT=$(cd "$HERE/../../../.." && pwd)
++SELF=$(cd "$HERE/../../../.." && pwd)
++ROOT=$(cd "${SUITE_TREE:-$SELF}" && pwd) || exit 2
+ abs () { case "$1" in /*) echo "$1" ;; *) echo "$ROOT/$1" ;; esac ; }
+ LIST=$(abs "$1") BASE=$2 W=$(abs "$3") O=$(abs "$4")
+ shift 4
+@@ -80,23 +96,59 @@ for lib in prelude one ; do
+     { grep -v '^#' "$LIST" | awk -F'\t' -v l=$lib 'NF >= 2 && $2 == l { print $1 }' ; cat "$W/candidates.txt" ; } \
+         | while read -r p ; do [ -f "ProjectFortress/$p" ] && printf '%s\t%s\n' "${p%%/*}" "${p#*/}" ; done > "$W/$lib/subset.txt"
+     : > "$W/$lib/results.tsv"           # an earlier run's results never stand for this one's
+-    cp explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh "$W/$lib/"
++    cp "$SELF/explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh" "$W/$lib/"
+     sed -i -e "s|^OUT=.*|OUT=$W/$lib|" -e "s|^LADDER_ROOT=.*|LADDER_ROOT=$W/$lib/root|" \
+            -e "s|^source .*/explorations/experiment/env.sh\"\$|source \"$ROOT/explorations/experiment/env.sh\"|" \
+            -e 's/\$((n % 10))/$((n % 1))/' "$W/$lib/run-subset.sh"
+     grep -q 'n % 1))' "$W/$lib/run-subset.sh" || { echo "run.sh: the driver's prune line has moved" >&2 ; exit 2 ; }
+ done
+ 
+-# The one library's fourteen components, once, into the one root's caches and its pristine copy.
++# take_library <new caches folder>: the one library's files from testFast's onelibrary track (the header, "The one library's
++# caches"); where it does not take them, the reason in WHY and exit 1.
++take_library () {
++    local T="$W/../onelib-jars" R c p f tfi tfs jar ; local -a F=(global.map)
++    WHY="no $T/bytecode_cache" ; [ -d "$T/bytecode_cache" ] || return 1
++    WHY="the track's folder is not marked as this build's (implementation.stamp)"
++    cmp -s "$T/implementation.stamp" ProjectFortress/build/implementation.stamp || return 1
++    R=$(ls ProjectFortress/TEST-RESULTS/fast-onelibrary/TEST-*OneLibraryJUTest.txt 2>/dev/null)
++    WHY="no result of testFast's onelibrary track" ; [ -f "$R" ] || return 1
++    for p in $(sed -n 's/^tests=//p' ProjectFortress/one_library_tests/OneLibraryComponents.test) ; do
++        c=${p##*/}
++        WHY="the track did not pass $c" ; grep -q "^ compile .*/$c  OK (" "$R" || return 1
++        jar=( $(cd "$T" && ls bytecode_cache/fortress.$c.jar bytecode_cache/$c.jar 2>/dev/null) )
++        tfi=( $(cd "$T" && ls analyzed_cache/$c-*.tfi 2>/dev/null) ) tfs=( $(cd "$T" && ls analyzed_cache/$c-*.tfs 2>/dev/null) )
++        WHY="the track's folder does not hold one jar and one pair of analyzed entries of $c"
++        [ "${#jar[@]} ${#tfi[@]} ${#tfs[@]}" = "1 1 1" ] || return 1
++        WHY="a source of the library is dated later than the track's $c"
++        [ -z "$(find Library ProjectFortress/LibraryBuiltin -name '*.fs[si]' -newer "$T/$tfi" -print -quit)" ] || return 1
++        F+=("$jar" "$tfi" "$tfs") ; f="analyzed_cache/depends/${tfs##*/}"
++        [ -f "$T/$f" ] || continue
++        F+=("$f") ; F+=( $(grep -a -o -E 'L[A-Za-z0-9_$/]+;' "$T/$f" | sed 's|^L\(.*\);$|nativewrapper_cache/native/\1.class|') )
++    done
++    WHY="OneLibraryComponents.test names no component" ; [ ${#F[@]} -gt 1 ] || return 1
++    mapfile -t F < <(printf '%s\n' "${F[@]}" | sort -u)
++    for f in "${F[@]}" ; do WHY="the track's folder lacks $f" ; [ -s "$T/$f" ] || [ "$f" = global.map -a -f "$T/$f" ] || return 1 ; done
++    WHY="the copy failed" ; mkdir -p "$1" && ( cd "$T" && cp -a --parents "${F[@]}" "$1/" ) || return 1
++    WHY= TAKEN=${#F[@]}
++}
++
++# The one library's fourteen components, once, into the one root's caches and its pristine copy, which gets its name only
++# once it is whole.
+ one_library () {
+-    local R="$W/one/root"
+-    [ -f "$R/pristine/bytecode_cache/fortress.FortressLibrary.jar" ] && return 0
+-    rm -rf "$R/ladder-caches" "$R/pristine" ; mkdir -p "$R/ladder-caches" "$R/ladder-tmp"
++    local R="$W/one/root" t0
++    [ -f "$R/pristine/bytecode_cache/fortress.FortressLibrary.jar" ] && { echo "ONE-LIBRARY	as an earlier run left it in $R" ; return 0 ; }
++    rm -rf "$R/ladder-caches" "$R/pristine" "$R/pristine.part" ; mkdir -p "$R/ladder-tmp"
++    if take_library "$R/pristine.part" ; then
++        cp -a "$R/pristine.part" "$R/ladder-caches" && mv "$R/pristine.part" "$R/pristine" || return 1
++        echo "ONE-LIBRARY	taken from testFast's onelibrary track, $TAKEN files" ; return 0
++    fi
++    rm -rf "$R/pristine.part" ; mkdir -p "$R/ladder-caches" ; t0=$(date +%s)
+     ( cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES="$R/ladder-caches" FORTRESS_THREADS=1 \
+           JAVA_FLAGS="-Xmx4g -Xss64m -Dfortress.caches=$R/ladder-caches -Djava.io.tmpdir=$R/ladder-tmp" \
+-          timeout -k 5 900 ../bin/fortress junit one_library_tests/OneLibraryComponents.test ) > "$W/one/library.txt" 2>&1
++          timeout -k 5 1800 ../bin/fortress junit one_library_tests/OneLibraryComponents.test ) > "$W/one/library.txt" 2>&1
++    echo "ONE-LIBRARY	built here in $(( $(date +%s) - t0 )) s: $WHY"
+     grep -q '^OK (' "$W/one/library.txt" || { echo "ONE-LIBRARY-NOT-BUILT	$W/one/library.txt" ; return 1 ; }
+-    cp -a "$R/ladder-caches" "$R/pristine"
++    cp -a "$R/ladder-caches" "$R/pristine.part" && mv "$R/pristine.part" "$R/pristine"
+ }
+ 
+ ( one_library && FORTRESS_LIBRARY=one bash "$W/one/run-subset.sh" > "$W/one/driver.txt" 2>&1 ) &
+diff --git a/explorations/coordinator/tools/workflow-scenarios.js b/explorations/coordinator/tools/workflow-scenarios.js
+index 716fd1e716..fe73bba19d 100644
+--- a/explorations/coordinator/tools/workflow-scenarios.js
++++ b/explorations/coordinator/tools/workflow-scenarios.js
+@@ -633,7 +633,8 @@ function check(sc, out) {
+       if (p.indexOf('"reservedPoints":') < 0 || p.indexOf('<rung>.reserved.<n>') < 0 || p.indexOf('the landing names it in one line: list it in RECORD.md') < 0 || p.indexOf('reservedFiled') < 0) probs.push('the gather does not list the rungs\' reserved points in RECORD.md for the landing\'s one line, with each rung\'s reserved points and the ids')
+     }
+     if (/^gate/.test(c.label) && (p.indexOf('source explorations/coordinator/tools/gate-functions.sh') < 0 || !/gate_summary \S+ \S+ "gate batch [^"]+"/.test(p) || (p.indexOf('four threads') < 0 && p.indexOf('2. No suite runs again') < 0))) probs.push(c.label + ' lacks the source of the gate\'s functions, gate_summary\'s machine label or the four threads')
+-    if (c.label === 'gate' && !/ant testFast to \S+, then rm -rf (\S+\/onelib-jars) && cp -a ProjectFortress\/test-caches\/fast-onelibrary \1, then ant testSystem/.test(p)) probs.push('the gate does not copy the onelibrary track\'s jars between testFast and testSystem, for the compiled microGPT check')
++    if (c.label === 'gate' && !/ant testFast to \S+, then rm -rf (\S+\/onelib-jars) && cp -a ProjectFortress\/test-caches\/fast-onelibrary \1 && cp -p ProjectFortress\/build\/implementation\.stamp \1\/, then ant testSystem/.test(p)) probs.push('the gate does not copy the onelibrary track\'s jars, with the build\'s stamp, between testFast and testSystem, for step 7 and the compiled microGPT check')
++    if (/^gate/.test(c.label) && p.indexOf('# Your role: the gate, again') < 0 && !/once per gate run, rm -rf \S+\/suite-compiled,/.test(p)) probs.push(c.label + ' does not start step 7\'s caches again, so a gate after a repair would take the library of the code before it')
+     if (/^gate/.test(c.label) && /\b(gate_summary|gate_compare|last_landed_summary|last_landed_checker_count|last_landed_distance|checker_compare) \(\) \{/.test(p)) probs.push(c.label + ' defines a gate function inline, which tools/gate-functions.sh holds')
+     if (/^gate/.test(c.label) && /log --name-only --pretty=format: -- /.test(p)) probs.push(c.label + ' picks a landed table by every commit that touched it, where last_landed_checker_count and last_landed_distance read the commits that added it (reviews/batch-38-review.md, finding 3)')
+     if (c.label === 'gate' && (p.indexOf('tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv ') < 0 || /ladder_compare|mg_phases|baseline-2026-09-19/.test(p))) probs.push('the gate does not run step 7 by tools/suite-compiled/run.sh on the list, or still compares the ladder with its baseline')

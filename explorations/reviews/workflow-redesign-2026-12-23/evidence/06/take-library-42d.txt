@@ -1,0 +1,14 @@
+take_library, the function of patches/B.patch that takes the one library from testFast's onelibrary track, tried alone on climb batch 42d's
+folders on 2026-12-23. No Fortress program ran, and step 7 has never run whole with it.
+
+Before 03:50 UTC, on main at 80d2a9b806, whose library is the one that the gate compiled:
+  42d's onelib-jars, the build's implementation.stamp copied beside it: exit 0, 68 files taken, in 0.6 s
+  the one file of step 7's own build that it does not take: ./analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi
+  no stamp: exit 1, the track's folder is not marked as this build's (implementation.stamp)
+  one jar gone: exit 1, the track's folder does not hold one jar and one pair of analyzed entries of List
+  one helper wrapper gone: exit 1, the track's folder lacks nativewrapper_cache/native/com/sun/fortress/nativeHelpers/fileOps.class
+  one entry dated before the library's sources: exit 1, a source of the library is dated later than the track's NatReflect
+  no folder: exit 1, no .../onelib-jars/bytecode_cache
+
+After another worker's commit had changed the library in the main tree (08a71b7fdb 2026-12-23 03:43:47 +0000):
+  the same folder and stamp: exit 1, a source of the library is dated later than the track's AnyType

@@ -1,0 +1,24 @@
+UNFINISHED, a stub: only the gate's command names the number of lanes. The lanes themselves, in tools/suite-compiled/run.sh and the driver, are designed in 06-first-changes-held.md and not written. A: step 7 runs its programs in several lanes. Applies to main by git apply; run.sh ignores the variable.
+
+diff --git a/explorations/coordinator/climb-batch-workflow.js b/explorations/coordinator/climb-batch-workflow.js
+index a2736a341a..63a01da2c3 100644
+--- a/explorations/coordinator/climb-batch-workflow.js
++++ b/explorations/coordinator/climb-batch-workflow.js
+@@ -586,6 +586,8 @@ const COUNT_RUN = TOOLS + '/checker-count/run.sh'
+ const DIST_RUN = TOOLS + '/distance/run.sh'
+ const DIST_COMPARE = TOOLS + '/distance/compare.sh'
+ const SUITE_RUN = TOOLS + '/suite-compiled/run.sh'   // the gate's step 7, and a rung's step 10
++// The programs that the gate's step 7 runs at once, each JVM of it at most 2 GB. A rung's own run has run.sh's default.
++const SUITE_LANES = 3
+ const LANDED_TABLES = 'the last landed gate\'s tables: checker-count.txt and distance.txt in the newest explorations/compile-ladder/climb-batch-*/gate/, and the per-site list ' + SITES
+ 
+ // The checker count and the distance, for a rung. Its before is the landed tables (POSITIONS.md,
+@@ -1273,7 +1275,7 @@ const GATE_FUNCTIONS = TOOLS + '/gate-functions.sh'   // gate_summary, gate_comp
+ // Step 7's command: the list, the batch's base (the programs of tests/ it added or changed are tried), its work
+ // folder, its outputs, and the programs that a rung declared leaving the list (expectedMoves, "path (library):
+ // reason"), each by its path.
+-const suiteCommand = (expectedMoves, log) => 'nohup bash -c \'( ' + SUITE_RUN + ' ' + SUITE_LIST + ' ' + BASE + ' ' + LOG_DIR + '/suite-compiled ' + GATE_OUT + '/suite-compiled'
++const suiteCommand = (expectedMoves, log) => 'nohup bash -c \'( SUITE_LANES=' + SUITE_LANES + ' ' + SUITE_RUN + ' ' + SUITE_LIST + ' ' + BASE + ' ' + LOG_DIR + '/suite-compiled ' + GATE_OUT + '/suite-compiled'
+   + [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).map(p => ' ' + p).join('')
+   + ' ) > ' + log + ' 2>&1; echo EXIT=$? >> ' + log + '\' >/dev/null 2>&1 &'
+ const declaredText = (expectedMoves) => expectedMoves.length ? expectedMoves.map(m => '     - ' + m).join('\n') : '     (none: no rung of this batch declared a program leaving the list)'

@@ -1,0 +1,18 @@
+tools/suite-compiled/judge.py on made-up results, run on 2026-12-23. No Fortress program ran.
+
+1. A driver that stopped among the candidates, which it runs last. The list holds tests/RationalTest.fss under one, whose row says
+   that it passed; the candidate tests/BooleanOps.fss has no row under either library. The judge prints, and exits with:
+     LISTED	1	PASS 1	FAIL 0	LEAVES 0	GONE 0
+     CANDIDATES	1	JOINS 0
+     exit=0
+   verdicts.tsv:
+     #program	library	kind	verdict	reason
+     tests/RationalTest.fss	one	listed	PASS	
+     tests/BooleanOps.fss	one	candidate	MISSING	no result
+     tests/BooleanOps.fss	prelude	candidate	MISSING	no result
+
+2. A compile that the kernel killed after 9 s, exit 137. The judge prints, and exits with:
+     LISTED	1	PASS 0	FAIL 1	LEAVES 0	GONE 0
+     CANDIDATES	1	JOINS 0
+     FAIL	one	tests/RationalTest.fss	compile timed out
+     exit=1

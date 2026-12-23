@@ -1,0 +1,11 @@
+What step 7's programs left changed in the caches they share (climb batch 42d, one library; tmp/gate-batch-42d/suite-compiled/one/root/),
+read on 2026-12-23. The driver deletes after each program every file that the pristine copy lacks; it never puts a changed file back.
+
+== diff -rq pristine ladder-caches, after the 489 programs
+  Files pristine/analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi and ladder-caches/analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi differ
+  Only in ladder-caches/logs/home/user/fortress/ProjectFortress: library_tests
+  Only in ladder-caches/logs/home/user/fortress/ProjectFortress: test_library
+  Only in ladder-caches/logs/home/user/fortress/ProjectFortress: tests
+== files of the pristine copy with a later date in ladder-caches: count, and their folders
+        1 ./analyzed_cache
+       21 ./nativewrapper_cache/native/com/sun/fortress/nativeHelpers

@@ -1,0 +1,19 @@
+compare-library-builds.py (evidence/00-start/) on climb batch 42c's second gate, run on 2026-12-23:
+python3 -I compare-library-builds.py tmp/gate-batch-42c/onelib-jars tmp/gate-batch-42c/suite-compiled/one/root/pristine
+FILE analyzed_cache/FortressLibrary-34d14513.tfs bytes 30295693 30302482 lines that differ 287 same without source positions True
+FILE analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi bytes 1013378 1010062 lines that differ 11778 same without source positions False
+JAR  bytecode_cache/CovariantCollection.jar entries 117 117 same order True entries whose content differs 0 whose date differs 117
+JAR  bytecode_cache/FlatString.jar entries 10 10 same order True entries whose content differs 0 whose date differs 10
+JAR  bytecode_cache/List.jar entries 161 161 same order True entries whose content differs 0 whose date differs 161
+JAR  bytecode_cache/NatReflect.jar entries 11 11 same order True entries whose content differs 0 whose date differs 11
+JAR  bytecode_cache/NativeArray.jar entries 19 19 same order True entries whose content differs 0 whose date differs 19
+JAR  bytecode_cache/OneShotFlag.jar entries 5 5 same order True entries whose content differs 0 whose date differs 5
+JAR  bytecode_cache/RangeInternals.jar entries 291 291 same order True entries whose content differs 0 whose date differs 291
+JAR  bytecode_cache/Stream.jar entries 19 19 same order True entries whose content differs 0 whose date differs 19
+JAR  bytecode_cache/String.jar entries 73 73 same order True entries whose content differs 0 whose date differs 73
+JAR  bytecode_cache/TypeProxy.jar entries 5 5 same order True entries whose content differs 0 whose date differs 5
+JAR  bytecode_cache/Writer.jar entries 9 9 same order True entries whose content differs 0 whose date differs 9
+JAR  bytecode_cache/fortress.AnyType.jar entries 1 1 same order True entries whose content differs 0 whose date differs 1
+JAR  bytecode_cache/fortress.FortressBuiltin.jar entries 81 81 same order True entries whose content differs 0 whose date differs 81
+JAR  bytecode_cache/fortress.FortressLibrary.jar entries 2559 2559 same order True entries whose content differs 0 whose date differs 2559
+SAME BYTE FOR BYTE 53

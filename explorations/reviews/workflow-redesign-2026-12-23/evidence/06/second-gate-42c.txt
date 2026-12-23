@@ -1,0 +1,23 @@
+A second whole gate and what the first one left (climb batch 42c, 2026-12-20). Read on 2026-12-23.
+
+1. The brief. gateRole in explorations/coordinator/climb-batch-workflow.js, steps 1 to 3 and 8, gives both gates one folder,
+   tmp/gate-batch-<N>/, removes ProjectFortress/TEST-RESULTS alone, copies the caches for step 7 by "cp -a default_repository/caches to
+   .../suite-compiled/prelude/root/ladder-caches and to .../pristine", and runs the count into .../checker-count. It never says to
+   empty suite-compiled/ or checker-count/ first. tools/suite-compiled/run.sh, one_library, returns at once where
+   one/root/pristine/bytecode_cache/fortress.FortressLibrary.jar exists.
+
+2. What the second gate's agent did, by itself, at 13:34:56 UTC (the run's agent-a2a4dbd12324f98af, its Bash call "Move the earlier
+   gate's files aside and mark this gate's start"):
+     G1=tmp/gate-batch-42c/gate1-before-repair && mkdir -p $G1 && for f in atomic.sh atomic.txt checker-compare.txt checker-count
+     checker-count.txt compare.txt compileAll.txt distance distance-compare.txt distance.txt onelib-jars out suite-compiled
+     suite-compiled.txt testFast.txt testSpecData.txt testSystem.txt; do [ -e tmp/gate-batch-42c/$f ] && mv tmp/gate-batch-42c/$f $G1/; done
+
+3. Its result, 15:26:47 UTC:
+     "I moved its logs and outputs to /home/user/fortress/tmp/gate-batch-42c/gate1-before-repair/ rather than taking them over. That also
+     stopped step 3's cp -a from landing inside old copies, and stopped step 7 from reusing an old pristine copy of the one library."
+     "One departure from the brief's step 3. The build took 4 s and printed "Caches .../default_repository/caches kept", not "started
+     again, empty". But default_repository/caches/bytecode_cache was empty: the repair's own build at 13:29 had started the caches
+     again. I ran the library order anyway (tmp/gate-batch-42c/library.txt)".
+
+4. The dates that bear it out: the gates' marks 11:35:39 (started-gate) and 13:34:56 (started-gate2); the library that the second gate's
+   step 7 used, one/root/pristine/bytecode_cache/fortress.FortressLibrary.jar, 14:22:59.

@@ -1,0 +1,94 @@
+UNFINISHED: no gate ran with it, and the manual still says that the count waits for step 7. C: the checker count runs beside step 7, and a line of the summary says so. Applies to main by git apply.
+
+diff --git a/explorations/coordinator/climb-batch-workflow.js b/explorations/coordinator/climb-batch-workflow.js
+index a2736a341a..d9c9920a48 100644
+--- a/explorations/coordinator/climb-batch-workflow.js
++++ b/explorations/coordinator/climb-batch-workflow.js
+@@ -1276,6 +1276,10 @@ const GATE_FUNCTIONS = TOOLS + '/gate-functions.sh'   // gate_summary, gate_comp
+ const suiteCommand = (expectedMoves, log) => 'nohup bash -c \'( ' + SUITE_RUN + ' ' + SUITE_LIST + ' ' + BASE + ' ' + LOG_DIR + '/suite-compiled ' + GATE_OUT + '/suite-compiled'
+   + [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).map(p => ' ' + p).join('')
+   + ' ) > ' + log + ' 2>&1; echo EXIT=$? >> ' + log + '\' >/dev/null 2>&1 &'
++// Step 8's command, which the gate starts beside its step 7, its result read only once its log holds its EXIT= line.
++const COUNT_LOG = LOG_DIR + '/count-run.txt'
++const countPart = () => '( rm -rf ' + LOG_DIR + '/checker-count ' + GATE_OUT + '/checker-count.txt && ' + COUNT_RUN + ' ' + GATE_OUT + '/checker-count.txt ' + LOG_DIR + '/checker-count ) > ' + COUNT_LOG + ' 2>&1; echo EXIT=$? >> ' + COUNT_LOG
++const besideCommand = (count) => 'nohup bash -c \'' + (count ? countPart() : '') + '\' >/dev/null 2>&1 &'
+ const declaredText = (expectedMoves) => expectedMoves.length ? expectedMoves.map(m => '     - ' + m).join('\n') : '     (none: no rung of this batch declared a program leaving the list)'
+ 
+ // The gate's atomic_runs, which the gate's step 6 defines and a run of its stages again after a repair
+@@ -1319,7 +1323,7 @@ function gateRole(expectedMoves, expectedChecker, specData, taken, label) {
+   const takeText = (t) => {
+     const D = stageRunDir(t.kind)
+     return t.stage === 'checker-count'
+-      ? 'The checker count stands from the ' + t.kind + '\'s repair\'s run on this code, ' + t.head + ', with nothing beside it, since no stage measures a code state that another stage ran (the coordinator\'s batch.md, "The workflow"): do not run it. Once step 7\'s log has printed EXIT=, check that git rev-parse --short HEAD and ' + t.head + ' name one commit and that ' + D + '/checker-count.txt and ' + D + '/checker-count/ exist; then cp -p ' + D + '/checker-count.txt ' + GATE_OUT + '/checker-count.txt, and rm -rf ' + LOG_DIR + '/checker-count && cp -a ' + D + '/checker-count ' + LOG_DIR + '/checker-count, which keeps its file times, from which the commit stage reads its seconds. Where HEAD differs or a file is missing, run the stage yourself instead, from ' + MAIN + ', once step 7\'s log has printed EXIT=:'
++      ? 'The checker count stands from the ' + t.kind + '\'s repair\'s run on this code, ' + t.head + ', with nothing beside it, since no stage measures a code state that another stage ran (the coordinator\'s batch.md, "The workflow"): do not run it. Check that git rev-parse --short HEAD and ' + t.head + ' name one commit and that ' + D + '/checker-count.txt and ' + D + '/checker-count/ exist; then cp -p ' + D + '/checker-count.txt ' + GATE_OUT + '/checker-count.txt, and rm -rf ' + LOG_DIR + '/checker-count && cp -a ' + D + '/checker-count ' + LOG_DIR + '/checker-count, which keeps its file times, from which the commit stage reads its seconds. Where HEAD differs or a file is missing, run the stage yourself instead, from ' + MAIN + ':'
+       : 'The distance stage stands from the ' + t.kind + '\'s repair\'s run on this code, ' + t.head + ': check HEAD as step 8 does, and that ' + D + '/distance.txt, ' + D + '/distance/ and ' + D + '/distance-run.txt exist; then cp -p ' + D + '/distance.txt ' + GATE_OUT + '/distance.txt, rm -rf ' + LOG_DIR + '/distance && cp -a ' + D + '/distance ' + LOG_DIR + '/distance, and cp -p ' + D + '/distance-run.txt ' + LOG_DIR + '/distance.txt. Where HEAD differs or a file is missing, start step 2\'s command for the stage now, and wait for it with wait_for ' + LOG_DIR + '/distance.txt.'
+   }
+   return MAIN_TREE_ROLE + [
+@@ -1327,6 +1331,8 @@ function gateRole(expectedMoves, expectedChecker, specData, taken, label) {
+ '',
+ 'Run the full gate once on the tree as it stands, as the skill\'s gate.md gives it, and report what it says. You change no source and commit nothing: the review is committing in this tree beside you, and the commit stage lands your outputs. Logs go to ' + LOG_DIR + '/, which is untracked; your three outputs are ' + GATE_OUT + '/summary.txt, checker-count.txt and distance.txt, written by the functions and scripts below and never by hand. Start every long step detached with nohup and wait for it with wait_for, both as the skill\'s session.md, "Long commands", gives them.',
+ '',
++'Two of your steps start a command beside another step: the distance stage (step 2) beside the suites, and step 8\'s command beside step 7. Start each once per gate run, where its step says, and nothing else beside them: together they fill the CPUs and the memory of this machine. Each has a log of its own, and counts only by that log\'s EXIT= line: read no result of it before that line. A command whose log holds no EXIT= line and whose process is gone (ps -eo pid,etime,args) died: start it again, and say so in your summary; a step of which no log holds an EXIT= line is red, never passed over.',
++'',
+ ...resumedStep('Where ' + started + ' exists before your step 1 makes it, a launch of this gate ran before you: its logs and outputs are those newer than that file, and one older is a gate\'s before this one, never yours to take over. Where it does not exist, this is the first launch.', recoverGate()),
+ '1. mkdir -p ' + LOG_DIR + ' ' + GATE_OUT + ', then mark this gate\'s start, once: [ -e ' + started + ' ] || touch ' + started + '. The disk check of gate.md\'s step 1.',
+ '2. rm -rf ProjectFortress/TEST-RESULTS, then ant compileAll to ' + LOG_DIR + '/compileAll.txt; BUILD SUCCESSFUL must end it. ' + (take('distance') ? 'The distance stage stands from the ' + take('distance').kind + '\'s repair\'s run on this code (step 9): do not start it here. Where step 9 finds that run missing, it starts the stage by this command:' : 'At once, before step 3, start the distance stage in the background, once per gate run and never a second beside it; it reads only ProjectFortress/build and the library sources, with its own caches and temporary folder, and step 9 reads it:'),
+@@ -1347,7 +1353,7 @@ function gateRole(expectedMoves, expectedChecker, specData, taken, label) {
+ ...ATOMIC_FN,
+ '',
+ '   Run atomic_runs ' + GATE_OUT + '/summary.txt: ' + (3 * (ATOMIC_COMPILER + ' ' + ATOMIC_OTHER).split(' ').length) + ' lines. Any FAIL, NO-PASS, COMPILE-FAILED or TIMEOUT-TWICE is red; a single timeout whose re-run passes is not.',
+-'7. The interpreter\'s suite on the compiled path (POSITIONS.md, P-103): each program of ' + SUITE_LIST + ' compiled and run under its library, and each program of ProjectFortress/tests/ that this batch added or changed and the list does not hold tried under both libraries, each judged by its own verdict, as the suite\'s harness judges it under walk, and never against an earlier run (' + SUITE_RUN + ', its header). It replaces the ladder regression, its baseline, its comparisons and its microGPT compile, which the skill\'s gate.md may still give: run none of them. Start it detached, after step 6, and wait for it with wait_for, called again until it prints EXIT= (about 8 minutes):',
++'7. The interpreter\'s suite on the compiled path (POSITIONS.md, P-103): each program of ' + SUITE_LIST + ' compiled and run under its library, and each program of ProjectFortress/tests/ that this batch added or changed and the list does not hold tried under both libraries, each judged by its own verdict, as the suite\'s harness judges it under walk, and never against an earlier run (' + SUITE_RUN + ', its header). It replaces the ladder regression, its baseline, its comparisons and its microGPT compile, which the skill\'s gate.md may still give: run none of them. Start it detached, after step 6, and right after it step 8\'s command, which runs beside it; then wait for ' + LOG_DIR + '/suite-compiled.txt with wait_for, called again until it prints EXIT= (50 to 70 minutes):',
+ '',
+ '        ' + suiteCommand(expectedMoves, LOG_DIR + '/suite-compiled.txt'),
+ '',
+@@ -1355,11 +1361,14 @@ function gateRole(expectedMoves, expectedChecker, specData, taken, label) {
+ '',
+ declaredText(expectedMoves),
+ '',
+-'8. The checker count: the compiled checker over the interpreter\'s library, compared with the last landed table. Start it only once step 7\'s log has printed EXIT=, never beside step 7 or another step of yours: FACTS keeps its seconds (F-240), and a timing that the record keeps runs with nothing beside it (the skill\'s records.md, "Timings and citations"); climb batch 36b\'s gate ran it beside step 7, about 140 s against 66 s at the gate before. Read the header of ' + COUNT_RUN + '. ' + (take('checker-count') ? takeText(take('checker-count')) : 'Then run it from ' + MAIN + ':'),
++'8. The checker count: the compiled checker over the interpreter\'s library, compared with the last landed table (the header of ' + COUNT_RUN + '). ' + (take('checker-count') ? takeText(take('checker-count')) : 'It runs beside step 7, from ' + MAIN + ', started right after step 7\'s command:'),
+ '',
+-'        ' + COUNT_RUN + ' ' + GATE_OUT + '/checker-count.txt ' + LOG_DIR + '/checker-count',
++'        ' + besideCommand(true),
+ '',
+-'   Then, in a call set up as step 5\'s, source ' + GATE_FUNCTIONS + ', which defines checker_compare and last_landed_checker_count, and run checker_compare "$(last_landed_checker_count)" ' + GATE_OUT + '/checker-count.txt "' + ((expectedChecker && expectedChecker.counts && expectedChecker.counts.length) ? expectedChecker.counts.join(', ') : 'none') + '"' + ((expectedChecker && expectedChecker.crashes && expectedChecker.crashes.length) ? ' "' + expectedChecker.crashes[0].replace(/^[^:]*: /, '') + '"' : '') + ' and append its output to the summary, each line prefixed "# checker ". The total is reported and never red (POSITIONS.md, P-39); a crash line no rung declared, SHADOW STALE and NO TOTAL (a library that stops before the checker) are red.',
++'   ' + (take('checker-count') ? 'Then' : 'Wait for ' + COUNT_LOG + ' with wait_for, once step 7\'s log has printed its EXIT= line. Then') + ', in a call set up as step 5\'s, source ' + GATE_FUNCTIONS + ', which defines checker_compare and last_landed_checker_count, and run checker_compare "$(last_landed_checker_count)" ' + GATE_OUT + '/checker-count.txt "' + ((expectedChecker && expectedChecker.counts && expectedChecker.counts.length) ? expectedChecker.counts.join(', ') : 'none') + '"' + ((expectedChecker && expectedChecker.crashes && expectedChecker.crashes.length) ? ' "' + expectedChecker.crashes[0].replace(/^[^:]*: /, '') + '"' : '') + ' and append its output to the summary, each line prefixed "# checker ". The total is reported and never red (POSITIONS.md, P-39); a crash line no rung declared, SHADOW STALE and NO TOTAL (a library that stops before the checker) are red.' + (take('checker-count') ? '' : ' Then append one more line to the summary, so that nobody compares its seconds with those of a run that had nothing beside it (F-240 keeps them, and the commit stage reads them from the same two files):'),
++...(take('checker-count') ? [] : ['',
++'        echo "# checker SECONDS   $(( $(stat -c %Y ' + LOG_DIR + '/checker-count/run.txt) - $(stat -c %Y ' + LOG_DIR + '/checker-count/javac.txt) )), taken beside step 7: not to be compared with a run that had nothing beside it" >> ' + GATE_OUT + '/summary.txt',
++'']),
+ '9. ' + (take('distance') ? takeText(take('distance')) + ' Then ' : 'The distance stage started at step 2: wait for it with wait_for ' + LOG_DIR + '/distance.txt, called again until it prints its EXIT= line, and never start it again. Then ') + DIST_COMPARE + ' "$(last_landed_distance)" ' + GATE_OUT + '/distance.txt, in a call that sources ' + GATE_FUNCTIONS + ' as step 8\'s does, its output appended to the summary, each line prefixed "# distance ". It is reported and never red, whatever it prints.' + ((taken || []).length ? ' Last, one line, tab-separated: "# stages-taken", ' + taken.map(t => t.stage + ' from the ' + t.kind + '\'s repair at ' + t.head).join(', ') + ', and git rev-parse --short HEAD.' : ''),
+ '',
+ '## What green means',
+@@ -2171,6 +2180,7 @@ function recoverGate() {
+     'You are in the main tree, ' + MAIN + '. The earlier attempt\'s logs are under ' + LOG_DIR + '/ and its outputs under ' + GATE_OUT + '/: ls -lt both. A log counts only if it is newer than the newest commit that touches a path outside explorations/ and .claude/ (git log -1 --format=%ci -- . ":(exclude)explorations" ":(exclude).claude").',
+     bgCheck(MAIN),
+     'A step whose log ends in EXIT=0 with BUILD SUCCESSFUL is done: do not run it again, and above all do not repeat step 2 once step 4 has finished, since its rm -rf ProjectFortress/TEST-RESULTS deletes the suites\' results. Step 3\'s copies stand only if both exist. The distance stage: when its log ends in EXIT= it finished; when not and a java DistanceMulti runs in ' + MAIN + ', it still runs; either way do not start it again. Only when its log has no EXIT= line and no such process runs, remove the log and start it again.',
++    'The same holds for step 8\'s command and its log, ' + COUNT_LOG + ': one that ends in EXIT= stands.',
+     'Steps 5 to 9 write into summary.txt, step 5 anew and the later ones appending: continue at the first whose lines are not there; if one stopped partway, run again from step 5, so that no line lands twice (the distance stage itself is not run again for that, only its comparison, nor step 7 once its log ends in EXIT=: its lines are appended again from that log; a step 7 cut off partway runs again whole, by the same command, and builds the one library again only if its pristine copy lacks it).',
+   ]
+ }
+diff --git a/explorations/coordinator/tools/workflow-scenarios.js b/explorations/coordinator/tools/workflow-scenarios.js
+index 716fd1e716..bd562f68b4 100644
+--- a/explorations/coordinator/tools/workflow-scenarios.js
++++ b/explorations/coordinator/tools/workflow-scenarios.js
+@@ -204,15 +204,16 @@ const SCEN = [
+     // climb batch 36's review, process findings 1 to 5: step 7's failing candidates listed by the gate and routed by the
+     // review; a plain test's cases read against the text, with fortress typecheck; the gather's cycle rule and its one-library
+     // tests in one junit.sh call; the review's own clause of the specification
+-    // climb batch 36b's review, process findings 1 to 7: the count stage after step 7, and F-240's figure with what ran
+-    // beside it; probes under timeout; the rules before CONTESTED and before a widening rewrite; routed work on the list
++    // climb batch 36b's review, process findings 1 to 7: the count stage beside step 7 with its seconds said so in the
++    // summary, and F-240's figure with what ran beside it; probes under timeout; the rules before CONTESTED and before a widening rewrite; routed work on the list
+     // for the batch after; a FACTS entry's detail at SKEPTIC.md; a one-library run test with its compile test
+     // climb batch 38's review, process finding 7: the gather greps PLAN.md and the review queue for every row the batch closed
+     // climb batch 37's review, process findings 2, 3 and 5: an item that the record settles or that asks for work done is
+     // filed for him under no heading; the FACTS citations the batch's hunks moved re-mapped at the gather; a routed step's owner named
+     // climb batch 38c's review, process findings 1, 4 and 5: the test before an item goes to him, and its kind named; a home for
+     // each new row; a defect known only by reading left for the coordinator with its probe
+-    promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL', 'Start it only once step 7\'s log has printed EXIT=', 'under timeout at 120 s or less'],
++    promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL', 'and right after it step 8\'s command, which runs beside it', 'taken beside step 7: not to be compared with a run that had nothing beside it" >> ',
++      'counts only by that log\'s EXIT= line', 'a step of which no log holds an EXIT= line is red, never passed over', 'under timeout at 120 s or less'],
+       review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/', 'never under a heading "listed for his review"', 'find --open on the new words',
+         'the section "settled by <the entry>"', 'where it gives the item as settled or done', 'its owner by name', 'each FACTS citation of a line that the batch\'s hunks moved',
+         '8. Each respelled test line', 'Return each in respelled', 'do two defensible answers remain?', 'that is no fork or ask by that test'],
