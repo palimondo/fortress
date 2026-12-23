@@ -90,7 +90,7 @@ To save time, a file with the same size and the same date is taken as the same, 
 
 ### 1.3 The defects, each on its small case
 
-What the team's way does, then rung S. The first four I ran on both; the others are the rung's own tests, `CacheRecordsJUTest`, which I ran on today's `main` with the patches: 12 of 12 pass. That each fails on the team's way is shown in that report's section 2.
+What the team's way does, then rung S. The first four I ran on both; the others are the rung's own tests, `CacheRecordsJUTest`, which I ran on today's `main` with the patches: 12 of 12 pass. That each fails on the team's way is shown in section 2 of `explorations/perf-probes/disk-cache-record/REPORT.md`.
 
 - **R-757**, the example above. *S:* the tree that `typecheck` left has no line for a jar, so `compile` works.
 - **R-1612**, two programs named `Twin` in two folders, compiled a, b, a: `run` prints "the program of folder b". *S:* folder a's. The jar there is not the one that a's record names.
@@ -143,6 +143,7 @@ All four are David Chase's. Three were written on one day, 2008-10-06, so that w
 
 - *Cured by the idea itself:* R-757, since a component is installed whole; R-1612, since the first `Twin` still exists behind the second; R-1613, since `compile` always makes a new component and compares no dates [text: `basic/components/basic.tex`, "Compile"]; R-1614, since nothing unfinished is installed.
 - *Not touched by it:* R-1617 and R-1618, since the text does not speak of Java classes or of folders; R-1611 and R-1576, since the text lets no compile look into another component.
+- *Left open by the text:* R-1615, what becomes of a component when an api under it is replaced; and R-1619, unless the library is linked in as one of the parts.
 - *The price:* the user says when to compile. The team gave that up in version 1.0, for "a hidden persistent cache". A cache that refreshes itself must judge, and to judge it needs a record.
 
 **So they answer two questions.** The store says what a name means. The record says whether an entry is still what its source gives. A finished repository needs both.
@@ -172,7 +173,7 @@ Marks as in part 1.
 
 By the text, unchanged in idea from 2006 to 2011 [text; the editions are in `explorations/reviews/fortresses-intent-2026-11-16.md`]:
 
-- "Every component is installed in a persistent database on the system", which is called a fortress. "Components and APIs are immutable objects. A fortress maps names to components" (`Specification/basic/components/overview.tex:55-70`).
+- "[E]very component is installed in a persistent database on the system", which is called a fortress. "Components and APIs are immutable objects. A fortress maps names to components" (`Specification/basic/components/overview.tex:55-70`).
 - The commands change the mapping, never a component: compile, link, run, upgrade, extract, install, remove, hide, constrain.
 - Two ways to build it are named: a running process, or "a persistent object database stored in a file system, with fortress operations being implemented as scripts that manipulate this database" (`:73-78`). The team tried parts of the second: Allen a database, Tristan the scripts.
 - Its aim: "the stability benefits of static linking with the sharing and upgrading benefits of dynamic linking" (`intro.tex`).

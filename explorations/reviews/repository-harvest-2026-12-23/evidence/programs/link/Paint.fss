@@ -1,0 +1,10 @@
+component Paint
+export Colors
+trait Color
+  name(): String = "plain"
+end
+object Red extends Color
+  name(): String = "red"
+end
+mix(a: Color, b: Color): String = a.name() || " and " || b.name()
+end

@@ -1,0 +1,9 @@
+component Second
+import Greeter.{...}
+export Executable
+helper(x: String): String = "Second asks: " || x
+run(): () = do
+  println(helper("who is there?"))
+  println(greet("hello"))
+end
+end

@@ -1,0 +1,5 @@
+component Rita
+export Greeter
+helper(x: String): String = "Rita says " || x
+greet(x: String): String = helper(x)
+end

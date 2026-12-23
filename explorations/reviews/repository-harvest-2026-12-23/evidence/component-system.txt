@@ -1,0 +1,116 @@
+== compile two components, each into the store
+$ fcompile Ralph.fss
+$ fcompile Blargh.fss
+$ finfo Blargh
+Imports: Greeter
+Exports: Executable
+Constts:
+Linkkks:
+$ frun Blargh
+This component still has imports
+== link them into Gary
+$ flink Gary Ralph Blargh
+$ finfo Gary
+Imports:
+Exports: Greeter Executable
+Constts: Ralph Blargh
+Linkkks: Blargh linked to Ralph for API Greeter
+Ralph
+ Imports:
+ Exports: Greeter
+ Constts:
+ Linkkks:
+Blargh
+ Imports: Greeter
+ Exports: Executable
+ Constts:
+ Linkkks:
+$ frun Gary
+Blargh asks: who is there?
+Ralph says hello
+== a name is never given twice
+$ flink Gary Ralph Blargh
+The fortress already contains a component with name Gary
+$ fcompile Ralph.fss
+The fortress already contains a component with name Ralph
+== the store on the disk
+Gary
+Gary/Blargh
+Gary/Blargh/code_pool
+Gary/Blargh/code_pool/Blargh.class
+Gary/Blargh/constituents
+Gary/Blargh/exports
+Gary/Blargh/imports
+Gary/Blargh/rewrites
+Gary/Blargh/symbolics
+Gary/Ralph
+Gary/Ralph/code_pool
+Gary/Ralph/code_pool/Ralph.class
+Gary/Ralph/constituents
+Gary/Ralph/exports
+Gary/Ralph/imports
+Gary/Ralph/rewrites
+Gary/Ralph/symbolics
+Gary/code_pool
+Gary/code_pool/Blargh.class
+Gary/code_pool/Ralph.class
+Gary/constituents
+Gary/exports
+Gary/imports
+Gary/rewrites
+Gary/symbolics
+== a new Ralph: Gary keeps its own copy
+$ fcompile Ralph.fss
+$ frun Gary
+Blargh asks: who is there?
+Ralph says hello
+== upgrade: a new component from Gary, with the new Ralph
+$ fupgrade Gary2 Gary Ralph Ralph
+$ frun Gary2
+Blargh asks: who is there?
+The new Ralph says hello
+$ frun Gary
+Blargh asks: who is there?
+Ralph says hello
+== or with another implementation of the api
+$ fcompile Rita.fss
+$ fupgrade Gary3 Gary Ralph Rita
+$ frun Gary3
+Blargh asks: who is there?
+Rita says hello
+== extract a constituent
+$ fextract Old Gary Ralph
+$ finfo Old
+Imports:
+Exports: Greeter
+Constts:
+Linkkks:
+Ralph says 
+== constrain: Gary4 no longer exports Greeter
+$ fconstrain Gary4 Gary Greeter
+$ finfo Gary4
+Imports:
+Exports: Executable
+Constts: Ralph Blargh
+Linkkks: Blargh linked to Ralph for API Greeter
+$ frun Gary4
+Blargh asks: who is there?
+Ralph says hello
+== two Ralphs in one program: Mona is linked with the old one, Lisa with the new one
+$ fcompile Ralph.fss
+$ fcompile Mona.fss
+$ flink MonaR Ralph Mona
+$ fconstrain MonaC MonaR Greeter
+$ fcompile Ralph.fss
+$ fcompile Lisa.fss
+$ flink LisaR Ralph Lisa
+$ fconstrain LisaC LisaR Greeter
+$ fcompile Main.fss
+$ flink Both MonaC LisaC
+$ flink Big Both Main
+$ frun Big
+The new Ralph says in the east
+The new Ralph says in the west
+Big/Both/MonaC/Ralph holds: Ralph says 
+Big/Both/LisaC/Ralph holds: The new Ralph says 
+Big holds: The new Ralph says 

@@ -1,0 +1,5 @@
+component Ralph
+export Greeter
+helper(x: String): String = "Ralph says " || x
+greet(x: String): String = helper(x)
+end

@@ -1,0 +1,5 @@
+component Lisa
+import Greeter.{...}
+export West
+west(): String = greet("in the west")
+end

@@ -1,0 +1,5 @@
+component Mona
+import Greeter.{...}
+export East
+east(): String = greet("in the east")
+end

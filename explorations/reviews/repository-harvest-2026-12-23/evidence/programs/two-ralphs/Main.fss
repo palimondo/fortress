@@ -1,0 +1,9 @@
+component Main
+import East.{...}
+import West.{...}
+export Executable
+run(): () = do
+  println(east())
+  println(west())
+end
+end

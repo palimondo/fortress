@@ -1,0 +1,49 @@
+The three small changes that make the component system of January 2012 run on main at 54323c51ee: the block of the
+code generation phase that fills the store is no longer a comment; the script `rewrite` names the class that holds its
+`main` today; `flink` leaves its subshell with `exit`, which `continue 2` did in the shells of its day (inferred).
+
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java b/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java
+index 80f64ce070..d4778d9ca8 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java
+@@ -120,7 +120,6 @@ public class CodeGenerationPhase extends Phase {
+         for (Component component : previous.componentIterator()) {
+             Debug.debug(Debug.Type.CODEGEN, 1, "CodeGenerationPhase: Compile(" + component.getName() + ")");
+             ComponentIndex ci = previous.components().get(component.getName());
+-            /*
+             // John Experiment
+             
+             String repository = ProjectProperties.BYTECODE_CACHE_DIR + "/";
+@@ -174,7 +173,6 @@ public class CodeGenerationPhase extends Phase {
+             }
+             
+             // end John Experiment
+-            */
+             //TypeAnalyzer ta = new TypeAnalyzer(new TraitTable(ci, apiEnv));
+             TypeAnalyzer sta = newTypeAnalyzer(new TraitTable(ci, apiEnv));
+                  
+diff --git a/bin/comp/flink b/bin/comp/flink
+index c6ffddf459..e01fc727c3 100755
+--- a/bin/comp/flink
++++ b/bin/comp/flink
+@@ -81,7 +81,7 @@ cat $RIGHT/imports |
+                 if [ ${arr[2]} == ${inarr[2]} ]
+                 then
+                     echo ${arr[0]} ${arr[2]} ${inarr[0]} >> $CMP/rewrites
+-                    continue 2  
++                    exit
+                 fi    
+             done
+             echo ${arr[0]} i ${arr[2]} >> $CMP/imports
+diff --git a/bin/comp/rewrite b/bin/comp/rewrite
+index b173b39ee3..afc5521a0e 100755
+--- a/bin/comp/rewrite
++++ b/bin/comp/rewrite
+@@ -38,4 +38,4 @@ JAVA_FLAGS+=" -Dfile.encoding=UTF-8"
+ 
+ #echo "$JAVACMD" $JAVA_FLAGS -cp "$CP" com.sun.fortress.linker.Link "$@"
+ 
+-"$JAVACMD" $JAVA_FLAGS -cp "$CP" com.sun.fortress.linker.Linker "$@"
+\ No newline at end of file
++"$JAVACMD" $JAVA_FLAGS -cp "$CP" com.sun.fortress.linker.ClassRewriter "$@"
+\ No newline at end of file
