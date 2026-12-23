@@ -178,6 +178,7 @@ RUNGS.forEach(r => {
   }
   const stray = r.checks.filter(q => !r.briefing.includes(q))
   if (stray.length) throw new Error('rung ' + r.id + ': checks is a sub-list of briefing, and these keys are not in the briefing: ' + stray.join(' | '))
+  if (r.finishedPatch !== undefined && (r.finishedPatch !== true || !/\.patch\b/.test(r.section))) throw new Error('rung ' + r.id + ': finishedPatch is true or not there, and its section then names the patch files, since its worker applies them (batch-roles/rung-patch.md)')
   if (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
 })
 const keysOf = (r, field) => Array.isArray(r[field]) ? r[field] : []
@@ -244,10 +245,11 @@ const briefingPart = (rung, field) => ['Your briefing', 'Run this in ' + rung.pa
 // round: null for the first pass; { kind, decision } after a judge: 'stop', where a stop was ruled to be none and the worker
 // goes on, 'contested' or 'refusal' for a repair round.
 function rungBrief(rung, round) {
+  const patch = rung.finishedPatch && !(round && round.kind !== 'stop')   // a repair is new work, also of a finished patch
   const call = round && (round.kind === 'stop' ? 'You go on after a stop: the judge ruled that the step you stopped at is yours to take.' : 'You repair: the skeptic ' + (round.kind === 'refusal' ? 'refused this rung' : 'marked repairs of its own as contested') + ', and the judge ordered one round.')
-  return brief('rung worker for ' + rung.id, ['rung.md', 'rung-new.md'], rungValues(rung), [
+  return brief('rung worker for ' + rung.id, ['rung.md', patch ? 'rung-patch.md' : 'rung-new.md'], rungValues(rung), [
     round && ['What you are called for', call + ' The ruling:\n\n' + json(round.decision)],
-    rung.testIsStage && ['Its test is a stage', 'This rung\'s test is the checker count or the distance: rung-new.md, at its end.'],
+    rung.testIsStage && ['Its test is a stage', 'This rung\'s test is the checker count or the distance, and no program can show its goal yet: the stage\'s table is the test, the landed one before and yours after.'],
     briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), sectionPart(rung), pointsPart(rung)])
 }
 const skepticBrief = (rung, worker) => brief('skeptic for ' + rung.id, ['skeptic.md'], rungValues(rung), [

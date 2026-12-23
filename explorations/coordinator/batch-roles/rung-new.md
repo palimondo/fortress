@@ -10,5 +10,3 @@
    - A test of `ProjectFortress/tests/` that asserts what the checker also judges, such as an overloading: run `fortress typecheck` on it once. If the checker refuses it, read the specification before the test calls the case valid.
    - A name that you add: look for other declarations of it in the test folders and in `ProjectFortress/src/com/sun/fortress/`.
 6. **Each defect that you meet on the way** gets a home by the skill's `tests-writing.md`, "How a defect is recorded".
-
-If your message says that the rung's test is a stage of the gate, no program can show its goal yet: the stage's table is the test, the landed one before and yours after.

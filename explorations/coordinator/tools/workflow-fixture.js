@@ -18,8 +18,8 @@ const FC_ENTRY = { id: 'FC', slug: 'rung-fixture-state', path: '/home/user/fortr
     title: 'A rung that writes shared state', blurb: 'it brings the examples of the specification into the gate.', section: '**Wrong today.** FC writes a field.',
     pointsToReport: ['A race that is gone.'], briefing: ['ledger:4'], reasons: ['Why the fourth.'], checks: ['ledger:4'] }
 const FD_ENTRY = { id: 'FD', slug: 'rung-fixture-tied', path: '/home/user/fortress-fixture-tied', branch: 'wip/rung-fixture-tied', expectedMinutes: 30, phase: '1',
-    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], landsOnlyWith: ["FA"],
-    title: 'A rung that lands only with the first', blurb: 'tied to FA.', section: '**Wrong today.** FD needs FA.',
+    writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], landsOnlyWith: ["FA"], finishedPatch: true,
+    title: 'A rung that lands only with the first', blurb: 'tied to FA.', section: '**Wrong today.** FD needs FA. Its patches: explorations/fixture/1-tests.patch, explorations/fixture/2-code.patch.',
     pointsToReport: ['A sentence of the specification.'], briefing: ['ledger:5'], reasons: ['Why the fifth.'], checks: ['ledger:5'] }
 
 const RUNGS = [FA_ENTRY, FB_ENTRY, FC_ENTRY, FD_ENTRY]
