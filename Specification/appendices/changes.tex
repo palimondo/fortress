@@ -7815,7 +7815,8 @@ the same rule followed by the note ``This restriction will be relaxed.''
 \item[Change] \secref{coercion} says that a numeral beside a value in a call has
 the value's type, where that type takes the numeral and where the declaration
 that the call so invokes takes the two at one type: at two parameters of one
-type, or at \KWD{self} and at a parameter of the method's own type.
+type, or at \KWD{self} and at a parameter of the type that declares the method
+or of a type below it.
 The nearest such value on the numeral's left decides, and only where none stands
 there the nearest on its right.
 The numeral is converted once, from its exact value, into the type of its
