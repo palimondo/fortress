@@ -58,12 +58,9 @@ The rebuilt batch workflow is on `main` since `4d3242c945`. A resume keeps every
 - The page of skill drafts, 210 to 214 and 219, and what the skill worker adds; not told yet: 215 to 218 and `fortress-repo` 346 to 351. `model-check.sh`'s small change.
 - The worktrees `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe` and `fortress-wordprobe` go only at his word.
 
-## Reports to close out once their workers end
+## Reports to close out
 
-Started at his order of 19:07 UTC on 12-23, "to close out reports that need consolidation from all the evidence and research". Done: the debt list's first page, the numerals, the checker, the dispatch, the team's pieces, the week's review, the workflow's older studies, the inventory. Each of these waits for a worker:
-
-- **Closed on 12-23 by a copy** (`138f75568d`): the caches, the debt list with its four reviews in `evidence/`, the checker's report and its page (version 2).
-- **`reviews/workflow-redesign-2026-12-23/REPORT.md`,** when the workflow is on `main` and step 7's worker has ended: sections 4 to 7 describe the old workflow and its defects, section 8 the decisions, section 10 the day; it needs a first page that says what the workflow is now, what was measured and what is left. `coordinator/process-engineering/parallel-lanes-2026-12-22.md` and the manual point there.
+None. All that his order of 19:07 UTC on 12-23 named are closed (`8ccfea807f` to `d5361145f8`, `138f75568d`, and the workflow's study after the rehearsal). When climb batch 44 has landed, its two studies of the caches and of the workflow lose the words "lands with run 1".
 
 ## The aim (his words)
 

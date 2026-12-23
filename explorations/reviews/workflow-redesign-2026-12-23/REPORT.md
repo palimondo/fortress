@@ -1,8 +1,40 @@
-<!-- What a redesign of the climb batch workflow must keep, what it may move and what is broken today, each with its reason and its source: how the workflow came to its shape, the constraints once each, the parts that only their order keeps apart, the open defects, where the time goes, what was tried before, the questions left to a measurement, and room for the decisions; drawn on 2026-12-23 from seven reports, which lie in evidence/ beside it, and checked at their sources. -->
+<!-- The climb batch workflow as rebuilt on 2026-12-23: its first page says what the workflow is now, what was measured and what is left. Behind it the study that the rebuilding rests on: how the workflow came to its shape, the constraints that hold it, once each with reason and source (section 2, which still binds), what was only order, the defects of the old workflow, where its time went, what was tried before, the decisions (section 8), and what climb batch 43 and the day added (section 10). The seven reports under it, the notes of the build and the study of step 7 in one JVM lie in evidence/ beside it. -->
 
-# The climb batch workflow: what holds it in its shape
+# The climb batch workflow: rebuilt on 23 December, and what holds it in its shape
 
-## 1. The answer
+## Where it stands
+
+**The rebuilt workflow is on `main`** (`4d3242c945`, 2026-12-23). Climb batch 44 is its first batch. Its manual is `coordinator/climb-batch-workflow.md`; how it was built, step by step, is `evidence/10-build/NOTES.md`.
+
+**What it is now.** The order of the work is the old one: changes side by side, each with a worker and a skeptic, then the merge, the gate, the landing. What changed:
+
+- **The record is written beside the gate,** no longer before it, and the review of the whole change follows it there. Neither waits for a test.
+- **Each role's instructions are a file,** in `coordinator/batch-roles/`. A corrected file reaches every agent that starts later, also in a run under way.
+- **The gate trusts the incremental build and checks it once:** both libraries are compiled again from nothing, beside the suites, and the class files compared byte for byte. A difference is red (P-211).
+- **The count, the distance and the compiled microGPT check run beside step 7,** no longer after one another at the end.
+- **A repair repeats only what it can change.** If only test files changed, those tests run again.
+- **The gate's judge may clear a red line** that it can show to be no fault. Then nothing changes and nothing runs again.
+- **A program of the batch that never ran is red.** Code that changed after the gate, and that no run answers for, holds the push.
+- **A wait is one script,** `coordinator/tools/wait.sh`, which refuses a second wait in one message.
+
+**What was measured.**
+
+- What an agent reads as its instructions: a worker's from 26,400 characters to 15,700, a skeptic's from 27,900 to 13,800. The script went from 288,700 to 88,700, the manual from 107,700 to 30,100.
+- **Step 7 in one JVM:** 16 minutes for all 496 programs, at a load of 15 to 20, where the gates before took 52 (`../../coordinator/evidence/climb-batch-44-rehearsal.md`). That is with the store of components and the checker's kept answers under it. The driver lands with climb batch 44's run 1.
+- **Four agents at once fit** the memory (section 7; climb batch 43's run 1).
+- **A stopped run goes on** without repeating a finished agent, as long as no message changes; the number of lanes may differ. Five trials (`evidence/10-build/NOTES.md`, section 9).
+- **The new tools on a real tree:** all ran in the rehearsal. The library from nothing equals the incremental one after an edit, 0 of 4,061 class files different. One defect was mended: three tools took the container's old JDK (`e2f37189e0`).
+
+**What is left.**
+
+- The first whole gate by the new `gate.md` is climb batch 44's. How long `testFast` takes with the other jobs beside it is not measured.
+- With run 1 of climb batch 44 land the driver of step 7, the store that tells a stale entry (so the gather's `touch` can go), and `testFast`'s longest track first. After it, the places that still empty a caches folder go one by one (`evidence/10-build/NOTES.md`, section 6).
+- The work between two runs is measured after climb batch 44 (8.15).
+- What the study did not look at is section 9.
+
+**How to read the rest.** Section 2, the constraints, still binds whoever changes the workflow. Sections 1 and 3 to 7 describe the workflow as it stood on the morning of 23 December; what became of its defects (section 4) is in `evidence/10-build/NOTES.md`, sections 1 and 6. Section 8 holds the decisions, section 10 what the day added.
+
+## 1. The answer, as the study gave it on the morning of 23 December
 
 A climb batch is a set of changes that agents make side by side and that land together. One such change is called a rung. The gate is the one full run of the tests on the merged code, before it lands. The record is the project's written memory: the facts, the list of known defects, the plans.
 
@@ -379,7 +411,9 @@ Some words. A wrong green is a gate that passes code that it should refuse. The 
 
 **59. Sentences in the script that are no longer true.** "two agents running at a time" (script:547); "about 8 minutes" for step 7 (script:1350); "about 70 MB" for a copy of 131 (script:1337); the name of batch 42d on a script for batch 43 (script:36).
 
-## 3. What only the order keeps apart
+## 3. What only the order kept apart
+
+*The old workflow.*
 
 Each pair with its evidence, and the constraints that a change would have to meet, by number.
 
@@ -407,7 +441,9 @@ What looks independent and is not:
 - A second agent that commits beside the review (8).
 - The gather and the last rungs, wherever a rung may land only with another (33).
 
-## 4. The defects of the workflow as it stands
+## 4. The defects of the workflow as it stood
+
+*The old workflow, before the rebuilding of 23 December. What became of each: 8.13 and 8.15, and `evidence/10-build/NOTES.md`, section 1.*
 
 Marked **tonight**: a run launched now can meet it. That run would be climb batch 43's first: six rungs, among them changes of the checker and the code generator, and 18 changed test programs.
 
@@ -445,7 +481,9 @@ Marked **tonight**: a run launched now can meet it. That run would be climb batc
 
 **17. The script's own checker does not see what a new order would change.** `tools/workflow-scenarios.js` replaces every agent by a fixed answer. It compares the order of the calls, not what runs beside what. It runs one rung at a time. It has no case for a stop that cuts the gate and the review together, which is the stop that hit the main copy most since December. Its memory of finished agents counts an agent's place in the row, as the tool's no longer does. 66 of its lines name the order "gather, gate, review".
 
-## 5. Where the time goes
+## 5. Where the time went
+
+*The old workflow.*
 
 The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and end are exact. The suites' times are `ant`'s own. The other steps end when the agent first looked, seconds to a few minutes late.
 
@@ -518,6 +556,8 @@ The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and
 - **The gather in two,** a design in `06`, section 4: one agent for the code, one for the record beside the gate. It meets constraints 3 and 9 to 13 by name, but for the edit of step 7's list. About 20 to 25 minutes, an estimate.
 
 ## 7. What only a measurement settles
+
+*As asked on the morning of 23 December. What was measured since: "Where it stands", and section 10, points 7 and 10.*
 
 **Before several programs run at once in step 7**
 
@@ -637,7 +677,7 @@ By the coordinator's order, only what no gate has to prove landed that evening: 
 
 ## 10. What climb batch 43's run and the day of 23 December added
 
-For the talk with the curator. Nothing of it is built.
+Written for the talk with the curator, before anything of it was built. What was decided on each point is in section 8; what is built, in "Where it stands".
 
 1. **What waiting costs,** counted over all 75 runs, `evidence/08-tokens-and-waits.md`. A wait kept in steps of four minutes writes 8K to 12K tokens an hour; one lost context writes 136K for the gate's agent, about 420K for a skeptic and up to 690K for the review. A second agent writes 100K to 200K before its own first step. So a design cares about who waits: the gate's agent and the commit stage wait with small contexts, and the review waits up to 86 minutes for step 7 with the largest. An answer of about 35K tokens also outlasts the cache.
 2. **A repair should repeat only what it can change.** Climb batch 43's repair added one expected failure for walk, and the second gate ran `testSystem` and all 500 programs of step 7 again, 55 minutes, from 08:42 to 09:37. The script ties step 7 to `testSystem` (script:1407-1410, :1739). The library, the compiler and the listed programs were the same: only the new file's own trial was new (`explorations/compile-ladder/climb-batch-43/JUDGE-gate.md`, judge-gate.2).

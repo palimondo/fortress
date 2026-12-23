@@ -6,7 +6,7 @@ Written 2026-12-22 for the coordinating session, then the curator. It sets `args
 
 ## Where it stands, 2026-12-23
 
-- **Four at once, the rung workers too,** by the curator's word of 12-23. Climb batch 43's run 1 was the first to do so: four fit, with no agent's program killed for memory (`../../reviews/workflow-redesign-2026-12-23/REPORT.md`, section 7). So "three" for workers, below, is overtaken.
+- **Four at once, the rung workers too,** by the curator's word of 12-23. Climb batch 43's run 1 was the first to do so: four fit, with no agent's program killed for memory (`../../reviews/workflow-redesign-2026-12-23/REPORT.md`, "Where it stands" and section 7). So "three" for workers, below, is overtaken.
 - The lock for two 4 GB programs at once (the last section) was not needed and is not built. The rebuilt workflow keeps no log of the load; it asks once, at a run's end, whether the system killed a program.
 - What stays: eight is wrong; a timing beside other lanes compares only with one taken in the same window; the disk is a limit of its own.
 
