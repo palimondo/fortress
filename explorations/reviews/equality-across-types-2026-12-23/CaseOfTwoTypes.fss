@@ -1,0 +1,10 @@
+(* case, whose clauses compare by =, at two numbers of types that no type takes both: the note beside this folder, section 3. *)
+component CaseOfTwoTypes
+export Executable
+which(x: RR64, n: ZZ64): ZZ32 =
+    case x of
+        n => 1
+        else => 2
+    end
+run(): () = println(which(3.0, 3))
+end

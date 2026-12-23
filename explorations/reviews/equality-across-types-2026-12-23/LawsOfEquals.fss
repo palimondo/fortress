@@ -1,0 +1,48 @@
+(* What = answers where no type takes both sides, and the laws that it keeps or breaks: the note beside this folder, sections 3 and 5, says what each library printed. *)
+component LawsOfEquals
+import List.{...}
+export Executable
+
+value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
+    coerce(x: ZZ64) = Wide(big(x))
+    opr =(self, other: Wide): Boolean = v = other.v
+end
+
+value object Pt(x: ZZ32, y: ZZ32) end
+
+count[\T\](xs: List[\T\], k: T): ZZ32 = |<|[\T\] x | x <- xs, x = k |>|
+
+same(a: Any, b: Any): Boolean = a = b
+
+run(): () = do
+    i: ZZ32 = 3
+    n: ZZ64 = 3
+    x: RR64 = 3.0
+    q: QQ = 3
+    println("1 transitive: i = n " (i = n) ", i = x " (i = x) ", n = x " (n = x) ", i = q " (i = q) ", q = x " (q = x))
+    println("2 own type: Wide(3) = n " (Wide(big(3)) = n) ", n = x " (n = x) ", Wide(3) = x " (Wide(big(3)) = x))
+    nan: RR64 = 0.0/0.0
+    z: RR64 = 0.0
+    m: RR64 = -0.0
+    println("3 at Any: nan = nan " (nan = nan) ", held at Any " same(nan, nan) "; 0.0 = -0.0 " (z = m) ", held at Any " same(z, m))
+    println("4 held at Any: i = n " same(i, n) ", n = x " same(n, x))
+    big53: ZZ64 = 9007199254740993
+    near: RR64 = 9007199254740992.0
+    tenth: QQ = 1/10
+    quarter: QQ = 1/4
+    d: RR64 = 0.1
+    e: RR64 = 0.25
+    println("5 2^53 + 1 = 2.0^53 " (big53 = near) ", written " (big53.asRR64 = near) "; 1/10 = the numeral 0.1 " (tenth = 0.1) ", = the RR64 0.1 " (tenth = d) ", written " (tenth.asRR64 = d) "; 1/4 = the RR64 0.25 " (quarter = e))
+    s: String = "3"
+    c: Char = 'a'
+    j: Maybe[\ZZ32\] = Just[\ZZ32\](3)
+    jn: Maybe[\ZZ64\] = Just[\ZZ64\](n)
+    println("6 slips: string = number " (s = i) ", character = number " (c = 97) ", Just(3) = 3 " (j = i) ", Just of a ZZ32 = Just of a ZZ64 " (j = jn) ", a list = its element " (<|i|> = i))
+    lz: List[\ZZ32\] = <|[\ZZ32\] i |>
+    ln: List[\ZZ64\] = <|[\ZZ64\] n |>
+    println("7 lists: <|3|> = <|3|> of ZZ32 and ZZ64 " (lz = ln))
+    mixed: List[\Any\] = <|[\Any\] n, x, "3", i |>
+    println("8 count in a List[Any] of 3 as ZZ64, RR64, string, ZZ32: k ZZ32 " count[\Any\](mixed, i) ", ZZ64 " count[\Any\](mixed, n) ", RR64 " count[\Any\](mixed, x))
+    println("9 an object with no = of its own: " (Pt(1, 2) = Pt(1, 2)))
+end
+end

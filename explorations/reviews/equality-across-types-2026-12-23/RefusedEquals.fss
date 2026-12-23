@@ -1,0 +1,32 @@
+(* Comparisons by = that the checker accepts with the library as it is, and which of them it refuses once the api of FortressLibrary declares no general = and no general =/=: the note beside this folder, section 5. *)
+component RefusedEquals
+import List.{...}
+export Executable
+object Ob(v: ZZ32) end
+euclid[\I extends Integral[\I\]\](a: I, b: I): I = if b = 0 then a else euclid(b, a REM b) end
+euclidZero[\I extends Integral[\I\]\](a: I, b: I): I = if b = b.zero then a else euclidZero(b, a REM b) end
+same(a: Any, b: Any): Boolean = a = b
+sameNumber(a: Number, b: Number): Boolean = a = b
+strict(a: Any, b: Any): Boolean = a SEQV b
+f1(n: ZZ64, x: RR64): Boolean = n = x
+f2(n: ZZ64, x: RR64): Boolean = n.asRR64 = x
+f3(n: ZZ64, i: ZZ32): Boolean = n = i
+f4(i: ZZ32, u: NN32): Boolean = i = u
+f5(n: ZZ64): Boolean = n = 7
+f6(s: String, i: ZZ32): Boolean = s = i
+f7(c: Char, i: ZZ32): Boolean = c = i
+f8(m: Maybe[\ZZ32\], i: ZZ32): Boolean = m = i
+f9(m: Maybe[\ZZ32\], k: Maybe[\ZZ64\]): Boolean = m = k
+f10(l: List[\ZZ32\], k: List[\ZZ64\]): Boolean = l = k
+f11(a: Ob, b: Ob): Boolean = a = b
+f12(x: RR64, n: ZZ64): ZZ32 =
+  case x of
+    n => 1
+    else => 2
+  end
+f13(x: RR64, y: RR32): Boolean = x = y
+f14(q: QQ, x: RR64): Boolean = q = x
+f15(a: (ZZ32, ZZ64), b: (ZZ64, ZZ32)): Boolean = a = b
+f16(l: List[\ZZ32\], k: List[\ZZ32\]): Boolean = l = k
+run(): () = println("ok")
+end
