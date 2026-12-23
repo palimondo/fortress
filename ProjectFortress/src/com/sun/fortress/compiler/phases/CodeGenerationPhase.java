@@ -13,11 +13,13 @@ package com.sun.fortress.compiler.phases;
 
 import com.sun.fortress.compiler.AnalyzeResult;
 import com.sun.fortress.compiler.GlobalEnvironment;
+import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.FreeVarTypes;
 import com.sun.fortress.compiler.codegen.ParallelismAnalyzer;
 import com.sun.fortress.compiler.codegen.FreeVariables;
+import com.sun.fortress.compiler.codegen.ManglingClassWriter;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.compiler.index.Function;
@@ -28,7 +30,9 @@ import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.Component;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
+import com.sun.fortress.repository.ComponentCode;
 import com.sun.fortress.repository.ForeignJava;
+import com.sun.fortress.repository.FortressRepository;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.scala_src.typechecker.TraitTable;
 import com.sun.fortress.useful.BASet;
@@ -58,8 +62,11 @@ public class CodeGenerationPhase extends Phase {
      */
     public static final int debugOverloading = 0;
 
-    public CodeGenerationPhase(Phase parentPhase) {
+    private final FortressRepository repository;
+
+    public CodeGenerationPhase(Phase parentPhase, FortressRepository repository) {
         super(parentPhase);
+        this.repository = repository;
     }
 
 
@@ -192,8 +199,16 @@ public class CodeGenerationPhase extends Phase {
             component.accept(pa);
             pa.printTable();
 
-            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
-            component.accept(c);
+            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
+            boolean done = false;
+            ManglingClassWriter.startComponent(NamingCzar.javaPackageClassForApi(component.getName(), "."));
+            try {
+                component.accept(c);
+                done = true;
+            } finally {
+                ManglingClassWriter.startComponent(null);
+                if (!done) ComponentCode.inTheMaking(component.getName()).delete();
+            }
         }
 
         return new AnalyzeResult(previous.apis(),

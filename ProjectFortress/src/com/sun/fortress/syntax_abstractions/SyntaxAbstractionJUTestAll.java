@@ -31,6 +31,7 @@ public class SyntaxAbstractionJUTestAll extends TestCase {
 
     public static TestSuite suite() throws IOException {
         Shell.setPhaseOrder(PhaseOrder.interpreterPhaseOrder);
+        Shell.setCompiledExprDesugaring(false);
         FilenameFilter fssFilter = new FilenameFilter() {
             public boolean accept(File dir, String name) {
                 return name.endsWith("Use.fss");

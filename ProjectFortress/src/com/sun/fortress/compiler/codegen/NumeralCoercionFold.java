@@ -1,6 +1,5 @@
 package com.sun.fortress.compiler.codegen;
 
-import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -10,13 +9,9 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.nodes.*;
-import com.sun.fortress.nodes_util.ASTIO;
 import com.sun.fortress.nodes_util.NodeUtil;
-import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.Naming;
 
 import edu.rice.cs.plt.tuple.Option;
@@ -88,48 +83,14 @@ public final class NumeralCoercionFold {
         return value instanceof Integer || value instanceof Long || value instanceof Float || value instanceof Double;
     }
 
-    private static final Map<String, Object[]> analyzed = new ConcurrentHashMap<String, Object[]>();
-
-    /**
-     * Each component's analyzed tree: the component in compilation, given, and
-     * any other read from the analyzed cache, as the repository loads one,
-     * where the cache holds an entry no older than its source. A stale or
-     * missing entry gives null: the fold never compiles a component.
-     */
-    public static Components components(final Component current) {
-        return new Components() {
-            public Component get(APIName api) {
-                if (current != null && current.getName().getText().equals(api.getText())) return current;
-                return cached(api);
-            }
-        };
-    }
-
-    private static Component cached(APIName api) {
-        try {
-            File source = ProjectProperties.SOURCE_PATH.findFile(api.getText() + "." + ProjectProperties.COMP_SOURCE_SUFFIX);
-            String sourcePath = source.getCanonicalPath();
-            String entry = NamingCzar.cachedPathNameForCompAst(ProjectProperties.ANALYZED_CACHE_DIR, sourcePath, api);
-            File f = new File(entry);
-            if (!f.exists() || f.lastModified() < source.lastModified()) return null;
-            Object[] memo = analyzed.get(entry);
-            if (memo != null && ((Long) memo[0]).longValue() == f.lastModified()) return (Component) memo[1];
-            Option<CompilationUnit> cu = ASTIO.readJavaAst(entry);
-            if (cu.isNone() || !(cu.unwrap() instanceof Component)) return null;
-            analyzed.put(entry, new Object[] { Long.valueOf(f.lastModified()), cu.unwrap() });
-            return (Component) cu.unwrap();
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
     /**
      * The constant of a numeral's place: the value of the coercion that ref
      * names, at the four numbers of its static arguments, where it is a JVM
      * int, long, float or double of the representation of the coercion's
-     * declared result; null otherwise.
+     * declared result; null otherwise. The coercion lies in the component in
+     * compilation or in another.
      */
-    public static Object fold(FnRef ref, Expr numeral, Component current) {
+    public static Object fold(FnRef ref, Expr numeral, final Component current, final Components others) {
         boolean point = numeral instanceof FloatLiteralExpr;
         int k = point ? 4 : 3;
         List<StaticArg> sargs = ref.getStaticArgs();
@@ -140,7 +101,7 @@ public final class NumeralCoercionFold {
             if (b == null) return null;
             numbers.add(b);
         }
-        Components cs = components(current);
+        Components cs = api -> current.getName().getText().equals(api.getText()) ? current : others.get(api);
         Component c = componentOf(ref, cs, current);
         if (c == null) return null;
         FnDecl d = numeralCoercion(c, ref.getOriginalName().getText(), point, sargs.size());

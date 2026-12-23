@@ -86,6 +86,14 @@ public class ManglingClassWriter extends ClassVisitor {
     private static final Map<String, Header> READ = new ConcurrentHashMap<String, Header>();
     private static final Map<String, OpenJar> JARS = new ConcurrentHashMap<String, OpenJar>();
 
+    /** The component whose code is being made, or null: its name still means its earlier code, which is not read. */
+    private static volatile String inTheMaking = null;
+
+    public static void startComponent(String name) {
+        inTheMaking = name;
+        READ.clear();
+    }
+
     /** A jar of the bytecode cache, open while its file is unchanged. */
     private static final class OpenJar {
         final JarFile jar;
@@ -101,7 +109,7 @@ public class ManglingClassWriter extends ClassVisitor {
     /** The bytecode cache's jar of the named class's component, or null. */
     private static JarFile componentJar(String name) {
         String top = InstantiatingClassloader.topLevelName(name);
-        if (top == null) return null;
+        if (top == null || top.equals(inTheMaking)) return null;
         File f = new File(ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, top, "jar"));
         OpenJar o = JARS.get(f.getPath());
         if (o != null && o.modified == f.lastModified() && o.length == f.length()) return o.jar;
