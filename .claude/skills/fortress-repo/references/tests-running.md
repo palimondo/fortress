@@ -59,7 +59,7 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 - `ant testNotPassing` runs the interpreter programs of `ProjectFortress/not_passing_yet/`, which are expected to fail. It fails if one of them passes.
 - No suite runs the team demos, the programs of `ProjectFortress/demos/`. Keep each of the 52 demos that `DemoTests` lists reaching its end (P-79). Check them with the demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, not with `ant testDemos`, whose test of the output is weaker:
-  - If your change edits walk, the parser, a phase that both paths run, a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`interpreter.md`, "Natives") or the interpreter's library, run the driver once, after your last edit of code. In a climb batch, run only a demo that you edit or pick to check your change. The batch's gate runs the 52 beside its suites.
+  - If your change can alter what walk does, run the driver once, after your last edit of code. If you run the gate, give it `demos` instead (`gate.md`, step 3). In a climb batch, run only a demo that you edit or pick to check your change.
   - From the tree's root, after you set up the call, run `<driver> tmp/demos` in the background with a log (`session.md`, "Long commands"). It runs the 52 demos under walk, two at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
   - The driver's last line of output, before the log's `EXIT=` line, must read 'demos: 52 run, 52 reached their end'. For single demos, both numbers are theirs. A demo reaches its end if it exits 0 and its output holds no "fail" in upper or lower case.
   - If your change breaks a demo and you know how to repair the demo, repair it in the commit of your change. Otherwise, report the demo, its output and the ledger row that holds the missing feature, as a defect that your change makes or uncovers.
@@ -121,7 +121,7 @@ The direct run and the harness use different heaps (`interpreter.md`, "Running a
 
 ### Compiled tests
 
-Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and `other_compiler_tests/`. They link with the library's jars in the tree's `default_repository/caches`. If a build started the caches again, or the tree's caches are empty, run the library order first (`build-and-caches.md`). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. To run them with `junit.sh`, set `FORTRESS_LIBRARY=one ONE_JVM=1`, and name `OneLibraryComponents.test` first. The compiles write to `default_repository/caches-one`, and the jars stay there after the call. Its `FortressLibrary` alone takes about 135 to 160 s, so run the call in the background (`session.md`).
+Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and `other_compiler_tests/`. They link with the library's jars in the tree's `default_repository/caches`. If a build started the caches again, or the tree's caches are empty, run the library order first (`build-and-caches.md`). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. To run them with `junit.sh`, first fill `default_repository/caches-one` with `library-build.sh` (`build-and-caches.md`, "The library order"). Then set `FORTRESS_LIBRARY=one ONE_JVM=1`.
 
 `junit.sh` is `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh`. `climb-batch-N` is the folder's real name, not a placeholder. Run your own tree's copy: it runs the tree that it is in.
 
@@ -130,7 +130,7 @@ Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and 
 
 - `<label>` is any word. It marks the run's lines in the output. The script writes to standard output only, so redirect it to your `tmp/`.
 - With `ONE_JVM=1`, the whole list runs in one `fortress junit` run, in one JVM. The compile and link tests run before the run tests, as in the suite. Without `ONE_JVM=1`, each file gets its own JVM.
-- It removes the named components' entries from the caches of the library that it runs with. It does so before the whole list and after it, not between files. So a link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
+- It removes from the caches the entries of the test programs that it runs, never the library's, before the whole list and after it. So a link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
 - It runs the classes in `ProjectFortress/build/` and builds nothing, as `harness-one.sh` does.
 - It removes the Java stack frames, and cuts each line at 240 characters.
 - Its JVMs keep their temporary files in the tree's `tmp/`, and run at `FORTRESS_THREADS=4`.

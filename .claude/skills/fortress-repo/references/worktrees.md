@@ -18,12 +18,11 @@ Once the base build is built, run its code only as "Running the old code" says, 
   - `git -C <it> rev-parse HEAD` prints your base;
   - `git -C <it> status --porcelain` prints nothing;
   - in `default_repository/`, it holds `caches/bytecode_cache/fortress.CompilerBuiltin.jar` and `caches-one/bytecode_cache/fortress.FortressLibrary.jar`.
-- If no worktree passes them, build one at a path of your own, outside the main tree. It takes about 6 minutes: start both builds detached (`session.md`, "Long commands"). `<base-commit>` is your base: the commit that your brief names, else your tree's `HEAD` when you start. Say so in your report.
+- If no worktree passes them, build one at a path of your own, outside the main tree. The builds take about 6 minutes: start their line detached (`session.md`, "Long commands"). If the base has no `library-build.sh`, run the library order (`build-and-caches.md`) in its place. `<base-commit>` is your base: the commit that your brief names, else your tree's `HEAD` when you start. Say so in your report.
 
       git worktree add --detach <base-build> <base-commit>
       cd <base-build>          # then set up the call as build-and-caches.md says
-      ant compileAll
-      explorations/coordinator/tools/library-build.sh      # both libraries
+      ant compileAll && explorations/coordinator/tools/library-build.sh    # the code, then both libraries
       bin/fortress ProjectFortress/tests/BooleanOps.fss    # warms walk's caches
       git status --porcelain   # must print nothing: the seeding script refuses a base build that is not clean
 
@@ -33,7 +32,7 @@ If you check a fix against its old code, use a base build at the commit that the
 
 A build, and a run of `bin/fortress` without a private caches folder, walk's too, write into the caches of the tree that they run in. So build and run only in a tree whose caches no other agent uses. Your brief says where you work. If your work builds or runs code and your brief gives you no tree of your own, seed a worktree of your own instead of building one. Then work only there.
 
-Seeding takes about 3 s and 206 MB of disk. The new worktree runs walk, and the compiled path on the compiler's prelude, right away, with their libraries already compiled. The script also copies the one library's build, `ProjectFortress/build-one`, and its caches, `default_repository/caches-one`. If your worktree's `caches-one/bytecode_cache/` holds no `fortress.FortressLibrary.jar`, fill it in your worktree before a compiled run with `FORTRESS_LIBRARY=one` (`build-and-caches.md`, "The caches").
+Seeding takes about 3 s and 206 MB of disk. The new worktree runs walk and both compiled libraries right away. If its `default_repository/caches-one/bytecode_cache/` holds no `fortress.FortressLibrary.jar`, run `library-build.sh` in it (`build-and-caches.md`, "The library order").
 
     explorations/coordinator/tools/seed-worktree.sh <base-build> <new-worktree> <branch> [<start-point>]
 
@@ -42,7 +41,7 @@ Seeding takes about 3 s and 206 MB of disk. The new worktree runs walk, and the 
 - If the worktree already exists, the script keeps its branch. If it already has a build, the script keeps that too. `SEED_FORCE=1` replaces it.
 - If you start in a worktree that has no build, seed it in place: name it as `<new-worktree>`, and its branch as `<branch>`.
 - The script lists the library sources that differ from the base build's commit. Before a compiled run, take for each the step that `build-and-caches.md`, "After an edit of the library", gives.
-- If the script warns that the copied build is the base's, run `ant compileAll`, then the library order. Without the warning, your first `ant compileAll` keeps the seeded caches.
+- If the script warns that the copied build is the base's, run `ant compileAll`, then `library-build.sh`. Without the warning, your first `ant compileAll` keeps the seeded caches.
 - If another agent seeded your worktree, make the script's two lists yourself: `git diff --name-only <base> -- Library ProjectFortress/LibraryBuiltin` for the library sources, and `git diff --name-only <base> -- ProjectFortress/src ProjectFortress/astgen build.xml` for the warning.
 - Reuse another tree's build or caches only through this script.
 
@@ -59,7 +58,7 @@ If your worktree holds an edit and you need the base's behaviour, run the old co
     $OLD <base-build> <worktree>/tmp/old-caches junit <worktree>/ProjectFortress/compiler_tests/X.test [Y.test ...]   # compiled .test files, in one JVM
 
 - Any copy of the tool works, because it runs the base build that its first argument names.
-- On first use, it fills the private folder with a copy of the base build's caches (36 MB, 0.04 s). With `FORTRESS_LIBRARY=one`, it copies `caches-one`. Later runs use the same folder. A folder serves one library: the tool refuses the other.
+- On first use, it fills the private folder with a copy of the base build's caches. With `FORTRESS_LIBRARY=one`, it copies `caches-one`. Later runs use the same folder. Name a second folder for the other library.
 - Every cache file that a run writes goes to the private folder, and nothing else that it writes under the base build stays. So several agents can run the old code at once.
 - Keep your programs outside the base build too, because a program writes its own logs beside it. The tool refuses a private folder inside the base build (exit 2).
 

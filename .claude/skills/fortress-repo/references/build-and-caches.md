@@ -71,7 +71,7 @@ All the caches are gitignored. A caches folder also holds:
 
 Only these runs read `default_repository/caches`: `fortress compile`, `fortress run`, `fortress junit` (and `junit.sh`), `ant testOnly`, and a direct walk run. These runs use private caches (`-Dfortress.caches` and `FORTRESS_CACHES`), and need neither the library order nor warm caches: `harness-one.sh`, the gate's step 7 (`gate.md`) and both ant suites. `harness-one.sh` keeps its private cache beside its scratch folder between calls (`tests-running.md`).
 
-With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds the jars of a single library. Set the environment variable, not only the property `-Dfortress.library=one`. The class path scripts, `bin/fortress_classpath` and `bin/run_classpath`, read only the variable. With the property alone, the compile writes to `caches-one`, but the run looks in `caches` and prints 'Could not load P'. Run the library order without the variable: it fills `caches` with the prelude's jars. A program compiled with the variable runs only if its caches folder holds the jars of the one library's fourteen components, which `one_library_tests/OneLibraryComponents.test` compiles. To fill `caches-one` with them, run `library-build.sh` (below).
+With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds the jars of a single library. Set the environment variable, not only the property `-Dfortress.library=one`. The class path scripts, `bin/fortress_classpath` and `bin/run_classpath`, read only the variable. With the property alone, the compile writes to `caches-one`, but the run looks in `caches` and prints 'Could not load P'. Run the library order without the variable: it fills `caches` with the prelude's jars. A program compiled with the variable runs only if its caches folder holds the one library's jars: `library-build.sh` makes them (below).
 
 ## The library order
 
@@ -87,7 +87,7 @@ They need the library order only when the caches lack the library's jars, or hol
 - after a build that printed `Caches <tree>/default_repository/caches started again, empty`, and in a tree whose caches are empty;
 - after you edit the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra.
 
-To make both libraries in the tree's own caches, run `explorations/coordinator/tools/library-build.sh`. It takes about 4 minutes from empty caches, and names a missing jar. For the prelude alone, the five commands take about 100 to 110 s after `ant compileAll`:
+To make both libraries in the tree's own caches, run `explorations/coordinator/tools/library-build.sh`. It takes about 4 minutes from empty caches, and names a missing jar. For the prelude alone, run the library order, about 100 to 110 s after `ant compileAll`. Run either detached (`session.md`, "Long commands"):
 
     cd ProjectFortress
     ../bin/fortress compile LibraryBuiltin/AnyType.fss            # 17 s
@@ -98,7 +98,7 @@ To make both libraries in the tree's own caches, run `explorations/coordinator/t
 
 After the library order, check that `default_repository/caches/bytecode_cache/` holds five jars: `fortress.AnyType.jar`, `fortress.CompilerBuiltin.jar`, `fortress.CompilerLibrary.jar`, `fortress.CompilerAlgebra.jar` and `CompilerSystem.jar`, which has no prefix. Sometimes all five compiles exit 0 and a jar is missing. The cause is not known.
 
-A missing jar is a defect, also where a second run makes it. Report it with the commands, their exit codes and the folder's listing. Leave the caches as they are: they are the evidence.
+A missing jar is a defect. Report it with the commands, their exit codes and the folder's listing. Then run the library order again, so that your work can go on. Do not empty the caches.
 
 ## Name resolution
 
@@ -138,7 +138,7 @@ If you skip the step for your edit, the run shows it:
 - After an edit of a body, the run uses the old code and gives no warning.
 - After an edit of an api, the run stops with `NoSuchMethodError` or `NoClassDefFoundError` on a library member. Examples: `fortress.CompilerBuiltin.println`, `coerce✎ZZ` (the `✎` is part of the name), `fortress/CompilerLibrary$GeneratorZZ32`. The run found no library jar and used the bootstrap stubs: old class files of the compiler's library that the build compiles from `ProjectFortress/src/fortress/` into `ProjectFortress/build/fortress/`.
 
-If you see either, do the step now: recompile the component, or run the library order. Do not delete the caches to fix it. A deletion works only because it repeats the library order and every analysis from cold. If something else looks like a stale cache, find its cause before you delete anything.
+If you see either, do the step now: recompile the component, or run the library order. Do not delete the caches to fix it.
 
 Two messages look like a skipped step, but usually show a defect:
 

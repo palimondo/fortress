@@ -27,13 +27,11 @@ If a command can take more than a minute or two, start it detached with `nohup`,
 
 Keep the setup lines and the `nohup` line as separate lines. `A && nohup B &` runs `A` in the background too, so its `cd` and its exports do not reach the lines after it in the same call.
 
-The log gets the output, then a last line `EXIT=<status>`. The automatic permission check refuses a shell function that passes the command to `bash -c` in a variable, because it cannot read the command.
+The log gets the output, then a last line `EXIT=<status>`. Wait for that line with the main tree's script, whatever tree you work in:
 
-Wait for the `EXIT=` line with the main tree's script, whatever tree you work in:
+    /home/user/fortress/explorations/coordinator/tools/wait.sh <tree>/tmp/build.txt [<other log>] [-g PATTERN]
 
-    /home/user/fortress/explorations/coordinator/tools/wait.sh <log> [<other log>] [-g PATTERN]
-
-Run it each time as the only call of a new message, with a `timeout` of 300000 ms, until it shows that line. It returns within 240 s, with the log's verdict lines or `Still running`, and with its last three lines. It gives the last line of a second log, and the lines of the first that match PATTERN.
+Run it as the only call of a new message, with a `timeout` of 300000 ms, until it prints `EXIT=`. It returns within 240 s, with the log's last three lines, the lines that match PATTERN, and the last line of a second log.
 
 To change a script that is running, write the new text to another file, and `mv` it over the old one. Bash reads a running script as it goes, so an edit in place breaks the run. The run goes on with the text that it started with. The new text takes effect at the next start.
 
@@ -45,7 +43,7 @@ What the call starts inherits both settings. The first gives it the smallest sha
 
 Beside a batch, run one command of your own at a time that starts a JVM. The JVMs that it starts count with it.
 
-- Start such a command only when the `available` column of `free -g` shows 6 GB or more. If it shows less, check again once in each message, less than 240 s apart, for at most 30 minutes. If it still shows less, start nothing and report back.
+- Start such a command only when the `available` column of `free -g` shows 6 GB or more. If it shows less, wait in a loop that reads it again, for 240 s at most, as the only call of a message. If it still shows less after 30 minutes in all, start nothing and report back.
 - A timed run of the checker is a plain run, under the rules for every other run here; it takes no lock and waits for no other work.
 
 ## Stopping processes

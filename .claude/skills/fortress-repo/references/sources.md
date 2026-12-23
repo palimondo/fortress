@@ -2421,3 +2421,4 @@ The ground of these changes is the script, its manual, `explorations/coordinator
 - `build-and-caches.md`: `library-build.sh`. A changed rule: a missing jar is reported, and not made again (P-211).
 - `tests-running.md`: a climb batch's gate runs the demos; the caches that `junit.sh` clears.
 - `specification.md`, "Building it": `spec-pdf.sh`, by its header.
+- After the cold read of the same day, settled by the coordinator, in the passages above. Beyond words: a gate outside a batch starts by removing `tmp/gate`, whose old logs and results would pass for new ones; after the report of a missing jar, the library order runs again so that the work can go on; and `interpreter.md`, "The model program", says that the gate runs the three quick checks on the compiled path.

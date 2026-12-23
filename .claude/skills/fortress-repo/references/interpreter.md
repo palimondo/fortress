@@ -185,7 +185,7 @@ A helper runs on both paths, so it raises an exception as compiled code does: `t
 
 ## The model program
 
-microGPT runs under walk, and on the compiled path against the one library (F-491). The gate does not run microGPT. Check the model under walk when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks one after another. Together they can take longer than the Bash tool's 120 s (`session.md`, "The Bash tool and waits"). For the quick checks, give the script's Bash call a `timeout` of 300000 ms.
+microGPT runs under walk, and on the compiled path against the one library (F-491). The gate runs the three quick checks on the compiled path only. Check the model under walk when your brief asks for it: run your tree's `explorations/coordinator/tools/mg-run.sh <work-dir> <label> [threads]`. `<work-dir>` is a folder under your tree's `tmp/`, and `threads` sets `FORTRESS_THREADS`, 1 by default. The script runs the three quick checks one after another. Together they can take longer than the Bash tool's 120 s (`session.md`, "The Bash tool and waits"). For the quick checks, give the script's Bash call a `timeout` of 300000 ms.
 
 - `MicroGptFlatQuick.fss` compares C4 with the reference values.
 - `MicroGptAplQuick.fss` compares the APL program with the reference values.
