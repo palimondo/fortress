@@ -1,0 +1,12 @@
+(* The one library's = and =/= at two number types, a ZZ16 and an equal RR64, are not both true. *)
+component EqualityNegationTwoNumberTypes
+export Executable
+
+run(): () = do
+    a: ZZ16 = 3
+    r: RR64 = 3.0
+    assert(NOT ((a = r) AND (a =/= r)), "a = r and a =/= r are not both true")
+    println("PASS")
+end
+
+end

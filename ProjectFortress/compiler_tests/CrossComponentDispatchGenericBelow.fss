@@ -1,0 +1,13 @@
+(* A compiled call that names the caller's own plain gb(x: Any) runs another component's more specific generic gb where the value meets its bound (overloading.tex, section "Overloading Resolution"). *)
+component CrossComponentDispatchGenericBelow
+import CrossDispGenBelow.{ gb }
+export Executable
+gb(x: Any): String = "plain"
+run(): () = do
+  s: Any = "s"
+  t: Any = (1, 2)
+  assert(gb(s), "generic", "gb(s: Any = \"s\")")
+  assert(gb(t), "plain", "gb(t: Any = (1, 2))")
+  println("PASS")
+end
+end

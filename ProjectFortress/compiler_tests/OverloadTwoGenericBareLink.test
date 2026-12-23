@@ -1,2 +1,2 @@
-tests=XXXOverloadTwoGenericBare
+tests=OverloadTwoGenericBare
 link

@@ -1,5 +1,5 @@
-(* Two generic declarations, each on its own bare type parameter with its own bound: each call runs the most specific declaration applicable to the value. *)
-component XXXOverloadTwoGenericBare
+(* A component's dispatch runs a generic declaration only where the value meets its bound (overloading.tex, section "Declarations with Static Parameters"). *)
+component OverloadGenericArmBoundUnmet
 export Executable
 
 trait Shape end
@@ -11,11 +11,10 @@ name[\T extends Shape\](x: T): String = "shape"
 name[\U extends Round\](x: U): String = "round"
 
 run(): () = do
-  println("REACHED")
-  assert(name(Circle), "round", "a Circle gets the declaration bounded by Round")
-  assert(name(Square), "shape", "a Square gets the declaration bounded by Shape")
   s: Shape = Circle
+  q: Shape = Square
   assert(name(s), "round", "a Circle held as a Shape gets the declaration bounded by Round")
+  assert(name(q), "shape", "a Square held as a Shape gets the declaration bounded by Shape")
   println("PASS")
 end
 

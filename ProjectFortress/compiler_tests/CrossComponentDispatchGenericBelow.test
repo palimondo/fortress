@@ -1,0 +1,5 @@
+# A compiled gb(s) at s: Any = "s" runs CrossDispGenBelow's generic gb below Object, not the unit's own gb(x: Any).
+tests=CrossComponentDispatchGenericBelow
+link
+run
+run_out_contains=PASS

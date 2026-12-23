@@ -1,0 +1,12 @@
+(* A compiled call of an api's plain cv of two parameters, which its component meets by a generic cv, runs the generic body where another component declares a cv of one tuple parameter. *)
+component CrossComponentDispatchGenericCover
+import CrossDispFnTraits.{...}
+import CrossDispCoverA.{ cv }
+import CrossDispCoverT.{ cv }
+export Executable
+run(): () = do
+  a: S = Vo
+  assert(cv(a, a), "generic", "cv(a, a) at a: S = Vo")
+  println("PASS")
+end
+end

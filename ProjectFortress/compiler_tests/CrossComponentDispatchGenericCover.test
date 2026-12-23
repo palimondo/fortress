@@ -1,0 +1,5 @@
+# A compiled cv(a, a) at CrossDispCoverA's cv(x: S, y: S), beside CrossDispCoverT's cv of one tuple parameter, runs CrossDispCoverA's generic body.
+tests=CrossComponentDispatchGenericCover
+link
+run
+run_out_contains=PASS
