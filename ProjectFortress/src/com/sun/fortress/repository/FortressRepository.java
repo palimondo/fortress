@@ -94,9 +94,9 @@ public interface FortressRepository {
     /**
      * What the component that implements this api for the reader publishes
      * under this key; empty for nothing. The one road to another component's
-     * facts: it makes them, by a check of that component, where the sources
-     * are later than the ones it has, and it writes down the question and the
-     * answer, on which the reader's class files then rest.
+     * facts: it makes them, by a check of that component, where the store has
+     * none of the sources as they stand, and it keeps the question, whose
+     * answer is in the name of the reader's class files.
      */
     public List<String> facts(APIName reader, APIName api, String key);
 

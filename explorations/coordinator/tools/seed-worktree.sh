@@ -24,8 +24,8 @@
 # from B, committed or not, is stamped later than everything copied. Dates decide two things. Ant regenerates the AST
 # nodes, the parsers and Operators.java when an input is newer than the generated file (build.xml:371-384,
 # :450-467, :1335-1400); the checkout's own dates make it regenerate them, and javac then recompiles 1,077
-# files. And javac recompiles a source newer than its class (build-cache-exploration.md, section 6). So the
-# next `fortress compile` of a differing library source rebuilds it, and a worktree whose ProjectFortress/src
+# files. And javac recompiles a source newer than its class (build-cache-exploration.md, section 6). So a
+# worktree whose ProjectFortress/src
 # differs from B is seeded with a warning: the copied build is B's, so the worker runs ant compileAll, which
 # recompiles the differing sources (and deletes the caches, build.xml:715 and :356), and the library-order
 # recompile before its first compiled run. The base's own dates must be a build's: a base built in place by
@@ -104,8 +104,7 @@ done
 step "copy default_repository/caches"
 
 # Dates: the base's for every tracked file whose content is the base's, as the copies above kept the base's
-# for the build, so every date comparison
-# comes out as it does in the base. Every tracked file that differs from B, committed or not, and every file
+# for the build, so every date comparison comes out as it does in the base. Every tracked file that differs from B, committed or not, and every file
 # the base itself has changed, is stamped two seconds after all of it.
 python3 - "$BASE" "$NEW" "$B" <<'PY'
 import os, sys, subprocess, time
@@ -131,7 +130,7 @@ PY
 git -C "$NEW" update-index -q --refresh || true     # record the new dates, so the first git status is quick
 CHANGED_LIB=$(git -C "$NEW" diff --name-only --diff-filter=d "$B" -- Library ProjectFortress/LibraryBuiltin | grep '\.fs[si]$' || true)
 if [ -n "$CHANGED_LIB" ]; then
-    echo "library sources newer than the base's cache (recompile them, and the library order after them):"
+    echo "library sources that differ from the base's, so the caches hold no code of theirs (compile them, or link your program):"
     echo "$CHANGED_LIB" | sed 's/^/    /'
 fi
 CHANGED_SRC=$(git -C "$NEW" diff --name-only "$B" -- ProjectFortress/src ProjectFortress/astgen build.xml | head -5)
