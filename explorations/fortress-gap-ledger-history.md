@@ -24149,3 +24149,33 @@ closed by 61ab61cfa
 closed by 75f4ac8e2
 
 | 1307 | a compiled call never runs another component's more specific functional method: `choose(s)` at `s: S = Vo`, with an api's `choose(s: S)` and another api's trait `V extends S` that declares `choose(self)`, runs `choose(s: S)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/XXXCrossComponentDispatchMethod.test | climb batch 38c rung D, its skeptic | siblings: 1141, 894. The call's set adds no functional method (`scala_src/useful/STypesUtil.scala:1248` at b3d243863a), and a caller's overload method has no arm for one. With the trait and both declarations in one component, the compiled call runs the method. Walk prints 'method at V'. It reaches the one library: compiled, `=/=` and a call of `=` at `Any` run `SEQV` where the left operand is a `FortressBuiltin` number and the right another type: for `a: ZZ16 = 3` and `r: RR64 = 3.0`, `a = r` and `a =/= r` are both `true`; so for `NN32` with `ZZ64` and `RR32` with `RR64`. Patches 1 to 4 of `explorations/perf-probes/generic-equals/`, not landed, cure that case where both types are known. |
+
+### Row 1679
+
+rewritten
+
+| 1679 | on the compiled path the void value written as the argument of a function whose one parameter has type `Any` stops the code generator: `f(())` for `f(x: Any)` ends 'Error trying to close method scope' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/types-vals-vars.tex`, "Special Types" | `ProjectFortress/compiler_tests/XXXVoidArgumentAtAnyCompiled.test` | climb batch 43 rung T | siblings: R-1080, R-339. Under both libraries at 3d09c14fc3, 'ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 0' in ASM's frames. Read in the code: `evalArg` emits nothing for a `VoidLiteralExpr`, whatever the parameter's type (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:9394-9395`). Walk runs the call. Workaround: bind the value first, `v: Any = ()`, then `f(v)`, which compiles and runs. |
+
+### Row 923
+
+rewritten
+
+| 923 | the library declares `=` on pairs and triples only, so a tuple of four or more elements compares by the fallback `a SEQV b`: under walk two such tuples whose strings are equal but built apart are not equal, `(s1, 1, 2, 3) = (s2, 1, 2, 3)` is `false` for `s1 = s2` | NEGATIVE-VERIFIED | design limit (library) | silent | `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss` | climb batch 27 rung E | `opr =[\A,B\]` and `opr =[\A,B,C\]` over tuples (`Library/FortressLibrary.fss:4775`, `:4831`); a longer tuple reaches `opr =(a:Any, b:Any) = a SEQV b` (`:96`), element by element (`interpreter/evaluator/values/FTupleLike.java:78`), and strings are reference objects (P-168). The test asserts the pair and the triple `true` and the 4-tuple `false`. Before strings were reference objects walk answered `true`. Workaround: compare the elements, or nest a pair or triple. Compiled: the prelude declares no tuple `=`. Two string literals of one text are one object (P-171), so `("ab", 1, 2, 3) = ("ab", 1, 2, 3)` is `true` (climb batch 29 rung S, a probe); the test builds its strings at run time. |
+
+### Row 327
+
+closed by 82a6177fb
+
+| 327 | `ProjectFortress/library_tests/ChooseTest3.fss:125` does not reach the `ZZ64` algorithm's fast/slow boundary that its comment at `:122-123` names: compiled, in `verifyChoose(3037000500+j, 2)` the numeral is taken at `ZZ32`, `j`'s type, which does not hold it; walk reaches it | NEGATIVE-VERIFIED | library bug (tests) | silent | `ProjectFortress/library_tests/ChooseTest3.fss:125` | repair batch R2 | Compiled, the numeral keeps its value (F-118), so the call stops with `Not in range for ZZ32: 3037000500`, as the identical line of `IntegerChoose2.fss` did before it was repaired (`explorations/compile-ladder/repair-r2-literal-wrap/REPORT.md`, "What part one uncovered"); not run on this file. Walk: `j: ZZ32 = 1; 3037000500 + j` prints `3037000501` (at f9d6b40514, plan-37 triage slice 4). Fix: bind the constant at `ZZ64` first, the folder's idiom, as `library_tests/IntegerChoose2.fss:56` does (`fastSlowBoundary: ZZ64`, used at `:115`). No `.test` file names `ChooseTest3.fss`, and `LibraryJUTest.java:36` sweeps only `.test` files, so no gate runs it. full text: history, R-327 |
+
+### Row 1547
+
+closed by 82a6177fb
+
+| 1547 | on the compiled path a pair of numerals runs a generic declaration of one type parameter beside a declaration of two `ZZ32` parameters, the numerals' default types: `m(1, 2)` for `m[\U\](x: U)` beside `m(a: ZZ32, b: ZZ32)` prints the generic's result; walk runs `m(a, b)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | none | climb batch 42 rung D's skeptic | siblings: R-1017, R-1508. A numeral takes its default type where nothing fixes another, an unbounded type parameter among such places, so both declarations apply at `(ZZ32, ZZ32)` and `m(a, b)` is the more specific. The prelude, at 6659c41856 and cc98657cc4: `fortress run` prints `m(1, 2) = generic`, and `m(a, b) = pair` for `ZZ32` variables; walk prints `pair` for both. Not traced; the dotted form dies instead (the row beside it). Workaround: `ZZ32` variables. |
+
+### Row 807
+
+rewritten
+
+| 807 | under walk, the library's `=/=` and three-argument `assert` compare by identity two values whose own `=` no `FortressLibrary` trait declares: for `object P(x: ZZ32)` with `opr =(self, other: P)`, `P(1) = P(1)` and `P(1) =/= P(1)` are both `true`, and `assert(P(1), P(1), msg)` fails | NEGATIVE-VERIFIED | implementation gap (library) | `basic/operators/opr-overview.tex`, "GCD, LCM, and CHOOSE Operators" | `ProjectFortress/tests/XXXNotEqualOwnEquality.fss` | climb batch 21 rung N | `opr =/=(a:Any, b:Any) = NOT (a=b)` and `assert(x:Any, y:Any, ...)`, which tests `x =/= y`, call `=` in `FortressLibrary`'s scope (`Library/FortressLibrary.fss:98`, `:307` at 00f2e1bdc), where a functional `=` reaches a value's own body only through a `FortressLibrary` trait such as `Equality`; else `opr =(a:Any, b:Any) = a SEQV b` (`:96`). With `extends Equality[\P\]` the test passes. `List` extends `Equality[\List[\E\]\]` for this reason (R-774). Walk only: compiled, `P(1) =/= P(1)` is refused, 'Could not check call to operator NE'. Workaround: extend `Equality[\T\]`, as `EqualityOverloadBug` does, or write `assert(x = y, msg)`. |

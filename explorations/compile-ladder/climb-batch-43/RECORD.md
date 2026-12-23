@@ -177,6 +177,31 @@ Each item was tested as the brief's "Points to report" asks, against POSITIONS, 
 
 None was left without a home.
 
+## The review's corrections
+
+The merged-diff review ran twelve small programs on `084ebfb544`, whose code is `5e3fcaed6d`'s, each into a private caches folder, and two of them on the base `a45ec22ded` too, through `old-fortress.sh`. What it changed in the record:
+
+- **Rung N cures two rows that nobody had listed.** Both are closed by `82a6177fb4`.
+  - R-1547. `m(1, 2)` for `m[\U\](x: U): String = "generic"` beside `m(a: ZZ32, b: ZZ32): String = "pair"`, compiled, prints `generic` on the base and `pair` here, on both libraries, as walk does. A tuple of numerals that a type parameter takes whole now stands at its numerals' defaults (`scala_src/typechecker/impls/Functionals.scala:2376-2379`, from patch 3). The dotted form still dies (R-1546). No gated test holds the answer, so one is owed (review-routed.1).
+  - R-327. `verify(3037000500+j, 2)` for `verify(n: ZZ64, k: ZZ64)` and `j` in -1 to 1, compiled on the prelude, prints -1257966797, -1257966796 and -1257966795 on the base, a wrong value with no error, and 3037000499, 3037000500 and 3037000501 here. The team's `library_tests/ChooseTest3.fss`, whose line 125 has that call, runs compiled to `PASS`. The cause, by reading, is R-1566's, a range check that did not look through the type of `self`, so R-1566's test holds it.
+  - Both are answers that change beyond the sections of the probe's report that N's first reserved point names, and both are the right ones.
+- **R-1681 opened**, and F-421 and F-138 corrected: a run in place of a reading. For `i: ZZ32` and `n: ZZ64`, `i DIVREM n`, `i DIVMOD n` and `i DIVIDES n` are refused on both paths; compiled against the one library, 'Could not check call to operator DIVREM - (Integral[\I\], I)->(I, I) is not applicable to an argument of type (ZZ32, ZZ64).' `n DIVREM i` and `100 DIVREM n` run at `ZZ64` on both paths, 9 and 0, 2 and 10 for `n` 45 and `i` 5. The two entries said that a numeral first is refused too. The repair was on the library's line of phase 4 already.
+- **FACTS that rung N made false and its `record.md` does not name:** F-131 and F-597 (the `=` between two number types), F-139 (an `RR32` with a float numeral), F-280 (the general `=/=` and `assert`, generic now). F-569's citation of `FortressBuiltin.fss`, which the batch moved and which was wrong before it too.
+- **Rows that quote what the batch changed:** R-807 and R-923 (the general `=`, now generic, and its lines), and R-1679 (the lines of `evalArg` on `main`).
+- **Seen again on the merged tree, D's dispatch and N's `=` together:** a generic Euclid whose base case is `if b = 0` gives 6 at `ZZ` and raises `DivisionByZero` at a `ZZ64` and a `ZZ32`, compiled, and gives 6 at each under walk (N.reserved.1); with `if b = b - b` it gives 6 at both on both paths.
+- **For the coordinator, with gather.2:** P-46's last sentence, "R-537: the compiled dispatch between two generic declarations of one name with different bounds", names what rung D cured. R-537 is now a set of which no declaration is less specific than every other; two whose static parameters share a name are R-1212.
+- **For the coordinator, `coordinator/CLIMB-BATCH-44-notes.md`, rung B's section** (review.1): its step 1, the check of `z DIVREM w`, is done and its row is R-1681, not `NEW-B-1`; `2 DIVIDES w` answers. Its step 5 is climb batch 43's rung T. In place of it the step takes review-routed.1 and review-routed.2 of `PLAN.md`'s test edits' line (phase 4): a compiled test of `m(1, 2)` and of `3037000500 + j`, and four messages of `tests/RR32SiblingRungV.fss`. Its step 4's `Library/FortressLibrary.fss:5338` is `:5288` now.
+
+The gate's step 7 ('LISTED 495 PASS 495 FAIL 0 LEAVES 0 GONE 0', 'CANDIDATES 7 JOINS 1', `tests/IntSemanticsRungI.fss` joining under the one library): the six candidates that failed, each on record before it, so no row is new.
+
+- Under the one library:
+  - `tests/InferCoercionRungK.fss:21` ('Could not check call to operator +' at `(T, T)`), R-1676. The test is ill-typed: its `T extends Number` declares no `+`.
+  - `tests/IntegerOrderNumerals.fss`, which compiles and whose run dies at `:60` (R-339), then is refused when it is linked, at `Library/Shuffle.fss:23` ('Could not check call to function seq' at a `Range[\ZZ32\]`), R-661. Both constructs are valid, and walk runs them.
+  - `tests/NatValueZZ32Walk.fss:19` ('Right-hand side has type ZZ32, but declared type is NN32.'), a right refusal in the checker's words, where the test's key names walk's. The settled fix of the key is on the test edits' line of `PLAN.md`, phase 4 (T.worker.2).
+  - `tests/NativeHelperShiftPowerWalk.fss:171`, `:172` and `tests/WrapOperatorsRungD.fss:68` ('Ambiguous coercion in call to operator RSHIFT', 'LSHIFT', at an `NN64` and a numeral), R-1277. The calls are valid (`Specification/basic/conversions-coercions.tex`, "Coercion Resolution").
+  - `tests/StringAvFlat.fss:17` ('String.StringStats has no getter called avFlat'), R-1677. The refusal is right by the api as it stands.
+- Under the prelude, those six and `IntSemanticsRungI`, at names that it does not declare ('Array is undefined', 'ZZ8 is undefined', 'Variable big is not defined', 'No such method String.stats'), and `NatValueZZ32Walk` and `StringAvFlat` also at `"" || v` for a `v: Any`, since the prelude's `||` takes an `Object`. The prelude's own text is not repaired (P-38; F-97).
+
 ## Left for the coordinator
 
 From `CLIMB-BATCH-43.md`, "After the landing", none of which this run does:
