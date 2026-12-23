@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-23)
+
+- 03:4x to 04:0x **For analysis, beside the line of 10:49 on 12-22: the coordinator launched the archaeology of the batch workflow without three things that its skill teaches,** and then offered him a new rule for them. The boot had loaded, at 03:19, "Look in INDEX for a report that already holds the answer" and the line that sends an analysis to `references/analysis.md`; the briefs of 03:39 named no report of `process-engineering/`, `analysis.md` was loaded only after his question "You have all the necessary skill parts loaded already, right???", and the skills' source maps were used only after his word on `sources.md`. His reading: "This is just your lack of attention to what the coordinator still [skill] already teaches you… right?" No rule is missing, so none goes to the skill writer.
+
 ## Held in chat (2026-12-22)
 
 - 15:27 **For the skill writer (`coordinator` `SKILL.md`, "Talking to the curator") and for analysis: the usage and context screens that he pastes are his notes for the transcript, and ask for nothing; the coordinator answers "noted", with no measurement.** His words: "which was not needed at all anyway, it is my standard practice to note the spend in the transcript". The fault that he named: at 15:23 the coordinator took such a note for a question, and made the count itself in five calls, with a sixth and seventh for a plan that he had not asked for, about 14K tokens of context, an hour after the boot had loaded the rule that a copy goes before the first search. Changes 210 to 214 on the page of skill drafts (version 78) wait for his yes; 210 holds this point.
