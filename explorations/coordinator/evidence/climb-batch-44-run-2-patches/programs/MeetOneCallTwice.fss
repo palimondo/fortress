@@ -1,0 +1,37 @@
+(* Run 1's kept answers and rung B: calls that ask the same question of a declaration over Any, one after another, each with its own numeral. *)
+component MeetOneCallTwice
+export Executable
+
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; RR64 => "rr64"; RR32 => "rr32"; QQ => "qq"; else => "other" end
+two(a: Any, b: Any): String = kind(b) || b
+many(a: Any...): String = kind(a[1]) || a[1]
+two'(a: Any, b: Any): String = kind(b) || b
+two'(a: ZZ64, b: ZZ32): String = "zz64 zz32"
+
+
+run(): () = do
+    n: ZZ64 = 7
+    i: ZZ32 = 7
+    assert(two(n, 7), "zz647", "a ZZ64 and 7")
+    assert(two(n, 7), "zz647", "the same again")
+    assert(two(n, 8), "zz648", "another numeral")
+    assert(two(i, 7), "zz327", "another value")
+    assert(two(n, 1 + 1), "zz642", "a constant that the fold wrote")
+    assert(two(n, 1 + 2), "zz643", "another")
+    assert(many(n, 7), "zz327", "a varargs parameter")
+    assert(many(n, 7), "zz327", "the same again")
+    assert(two'(n, 7), "zz64 zz32", "a more specific declaration that the numeral reaches")
+    assert(two'(n, 7), "zz64 zz32", "the same again")
+    assert(two'(7, n), "zz647", "the numeral first")
+    x: RR64 = 2.5
+    f: RR32 = 2.5
+    assert(two(x, 1/2), "rr640.5", "a quotient that the fold wrote, beside an RR64")
+    assert(two(x, 1/4), "rr640.25", "another")
+    assert(two(x, -(0.5)), "rr64-0.5", "a negated numeral")
+    assert(two(f, 1/2), "rr320.5", "a quotient beside an RR32")
+    assert(two(f, -(0.5)), "rr32-0.5", "a negated numeral beside it")
+    assert(two(1/4, 1/2), "qq1/2", "a quotient beside no value")
+    println("PASS")
+end
+
+end

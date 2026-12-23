@@ -1,0 +1,21 @@
+For the gather: `CodeGen.methodCall`, with G and M on one tree. git stops here when M's code patch comes after G's, and nowhere else among the
+finished patches of run 2. G takes a trait's type alone, without the guess for a type variable; M asks for the component's name at two calls.
+These lines take the place of both sides.
+
+    private void methodCall(String methodName,
+            TraitType receiverType,
+            String sig) {
+        int opcode;
+        if (typeAnalyzer.typeCons(receiverType.getName()).ast() instanceof TraitDecl &&
+                !NamingCzar.fortressTypeIsSpecial(receiverType, thisApi())) {
+            opcode = INVOKEINTERFACE;
+        } else {
+            opcode = INVOKEVIRTUAL;
+        }
+        /* A payload object's methods are its class's, which descriptors do not name:
+           they name its payload class.  The receiver was cast to it (castReceiver). */
+        String methodClass = NamingCzar.payloadObjectClass(receiverType, thisApi());
+        if (methodClass == null)
+            methodClass = NamingCzar.jvmTypeDesc(receiverType, thisApi(), Flatten.Role.CLASS);
+        mv.visitMethodInsn(opcode, methodClass, methodName, sig);
+    }
