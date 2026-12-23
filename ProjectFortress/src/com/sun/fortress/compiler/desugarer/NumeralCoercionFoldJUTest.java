@@ -3,21 +3,18 @@ package com.sun.fortress.compiler.desugarer;
 import java.math.BigInteger;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.codegen.NumeralCoercionFold;
-import com.sun.fortress.compiler.phases.PhaseOrder;
 import com.sun.fortress.nodes.APIName;
-import com.sun.fortress.nodes.Component;
 import com.sun.fortress.nodes.Expr;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes_util.ExprFactory;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.Span;
+import com.sun.fortress.repository.FortressRepository;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.TestCaseWrapper;
@@ -27,36 +24,34 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
 
     private static final Span S = NodeFactory.testSpan;
 
-    private static Component prelude;
-    private static NumeralCoercionFold.Components components;
+    private static final String PRELUDE = "CompilerBuiltin";
+
+    private static NumeralCoercionFold.Facts facts;
 
     private static APIName api(String name) {
         return NodeFactory.makeAPIName(S, name);
     }
 
-    /** The analyzed prelude, compiled first where the caches lack it. */
-    private static synchronized Component prelude() throws Throwable {
-        if (prelude != null) return prelude;
+    /** What the prelude publishes, which the repository makes where the caches lack it. */
+    private static synchronized NumeralCoercionFold.Facts facts() throws Throwable {
+        if (facts != null) return facts;
         // The compiled path's library names, before any class reads them.
         com.sun.fortress.Shell.useCompilerLibraries();
-        com.sun.fortress.Shell.setTypeChecking(true);
-        com.sun.fortress.Shell.setPhaseOrder(PhaseOrder.compilerPhaseOrder);
-        components = com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH)::getTree;
-        prelude = components.get(api("CompilerBuiltin"));
-        if (prelude == null) {
-            String lib = ProjectProperties.BASEDIR + "LibraryBuiltin/";
-            com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "AnyType.fss" });
-            com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "CompilerBuiltin.fss" });
-            prelude = components.get(api("CompilerBuiltin"));
-        }
-        assertNotNull("the analyzed prelude, CompilerBuiltin", prelude);
-        return prelude;
+        com.sun.fortress.Shell.setPhaseOrder(com.sun.fortress.compiler.phases.PhaseOrder.compilerPhaseOrder);
+        final FortressRepository repository = com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH);
+        facts = new NumeralCoercionFold.Facts() {
+            public List<String> get(String component, String key) {
+                return repository.facts(api("NumeralCoercionFoldJUTest"), api(component), key);
+            }
+        };
+        assertFalse("the facts of " + PRELUDE, facts.get(PRELUDE, "fn " + NamingCzar.LIFTED_COERCION_PREFIX + "ZZ32").isEmpty());
+        return facts;
     }
 
     /** The coercion of the type from a natural numeral of these digits in radix 10. */
     private static Object natural(String type, String digits) throws Throwable {
         List<BigInteger> numbers = Arrays.asList(BigInteger.valueOf(digits.length()), BigInteger.TEN, new BigInteger(digits));
-        return NumeralCoercionFold.coercion(prelude(), NamingCzar.LIFTED_COERCION_PREFIX + type, false, numbers, components);
+        return NumeralCoercionFold.coercion(PRELUDE, NamingCzar.LIFTED_COERCION_PREFIX + type, false, numbers, facts());
     }
 
     /** The coercion of the type from a radix-point numeral of these digits in radix 10. */
@@ -66,7 +61,7 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
         List<BigInteger> numbers = Arrays.asList(BigInteger.valueOf(digits.length()),
                                                  BigInteger.valueOf(numeral.length() - point - 1),
                                                  BigInteger.TEN, new BigInteger(digits));
-        return NumeralCoercionFold.coercion(prelude(), NamingCzar.LIFTED_COERCION_PREFIX + type, true, numbers, components);
+        return NumeralCoercionFold.coercion(PRELUDE, NamingCzar.LIFTED_COERCION_PREFIX + type, true, numbers, facts());
     }
 
     public void testZZ32() throws Throwable {
@@ -131,9 +126,7 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
     }
 
     private static Object evaluate(Expr e) throws Throwable {
-        Map<String, Object> bindings = new HashMap<String, Object>();
-        bindings.put("v", BigInteger.TEN);
-        return NumeralCoercionFold.evaluate(e, bindings, prelude(), components);
+        return NumeralCoercionFold.evaluate(e, Collections.singletonList("v"), Collections.<Object>singletonList(BigInteger.TEN), PRELUDE, facts());
     }
 
     public void testOutsideTheFragmentIsNotFolded() throws Throwable {

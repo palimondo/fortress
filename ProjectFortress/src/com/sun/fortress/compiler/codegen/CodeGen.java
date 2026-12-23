@@ -414,8 +414,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
 
-    /* The other components' trees, as the repository has them. */
-    private final NumeralCoercionFold.Components trees;
+    /* What other components publish, as the repository answers this component. */
+    private final NumeralCoercionFold.Facts facts;
 
     // Create a fresh codegen object for a nested scope.  Technically,
     // we ought to be able to get by with a single lexEnv, because
@@ -468,7 +468,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.receivedFnRef = c.receivedFnRef;
         this.receivedArrow = c.receivedArrow;
         this.rewrittenSets = c.rewrittenSets;
-        this.trees = c.trees;
+        this.facts = c.facts;
     }
 
     public CodeGen(Component c,
@@ -476,7 +476,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                    FreeVarTypes fvt, ComponentIndex ci, GlobalEnvironment env,
                    final FortressRepository repository) {
         component = c;
-        trees = repository::getTree;
+        facts = (api, key) -> repository.facts(component.getName(), NodeFactory.makeAPIName(NodeFactory.repoSpan, api), key);
         rewrittenSets = new HashMap<String, RewrittenSet>();
         localFunctionNames = new HashSet<String>();
         closureClassNames = new HashSet<String>();
@@ -9985,7 +9985,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * value, boxed as the place's type is.
      */
     private boolean emitFoldedNumeral(_RewriteFnApp x, String desc) {
-        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component, trees);
+        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component.getName().getText(), facts);
         if (k == null) return false;
         String prim = k instanceof Integer ? NamingCzar.descInt : k instanceof Long ? NamingCzar.descLong
                     : k instanceof Float ? NamingCzar.descFloat : NamingCzar.descDouble;

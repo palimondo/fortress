@@ -86,11 +86,24 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     /* The nodes that the store does not have, which refreshGraph makes. */
     private final Set<GraphNode> unmade = new HashSet<GraphNode>();
 
-    /* What each node is made from, for those that load has seen. */
+    /* The nodes that loadAll has seen. */
+    private final Set<GraphNode> loaded = new HashSet<GraphNode>();
+
+    /* What a node is made from, once it was asked. */
     private final Map<GraphNode, Fingerprint> fingerprints = new HashMap<GraphNode, Fingerprint>();
 
     /* The hash of each source, by its file's name, as this repository first met it. */
     private final Map<String, String> sources = new HashMap<String, String>();
+
+    /* The phases that this repository runs, where they are not the command's: a check for facts makes no code. */
+    private PhaseOrder[] phases = null;
+
+    /* What each component that is made here publishes, and what its code asks of other components. */
+    private final Map<String, ComponentFacts> published = new HashMap<String, ComponentFacts>();
+    private final Map<String, SortedSet<String>> asked = new HashMap<String, SortedSet<String>>();
+
+    /* What other components publish, as their sources stand. */
+    private final Map<String, ComponentFacts> others = new HashMap<String, ComponentFacts>();
 
     ForeignJava foreignJava = ForeignJava.only;
 
@@ -391,7 +404,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
                  * call setComponent() on this node with the same component
                  * that parseComponent is going to return.
                  */
-                result = parseComponent(syntaxExpand(node), result);
+                Component checked = makesCode() ? cache.getTree(nameInStore(node)) : null;
+                result = checked != null ? parseComponent(checked, PhaseOrder.codePhaseOrder)
+                                         : parseComponent(syntaxExpand(node), order());
                 
                 for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
                     if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
@@ -416,7 +431,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     private void loadAll() throws IOException {
         List<GraphNode> components = new ArrayList<GraphNode>();
         for (GraphNode node : graph.nodes()) {
-            if (fingerprints.containsKey(node) || foreignJava.definesApi(node)) continue;
+            if (foreignJava.definesApi(node) || !loaded.add(node)) continue;
             if (node instanceof ComponentGraphNode) components.add(node);
             else load(node);
         }
@@ -430,12 +445,15 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             if (api != null) ((ApiGraphNode) node).setApi(api);
             else unmade.add(node);
         } else {
-            boolean made = !makesCode() || ComponentCode.has(fingerprint(node).name(node.getName()));
+            List<String> questions = makesCode() ? cache.getQuestions(name) : null;
+            TaggedApiName code = questions == null ? null : codeFingerprint(node, questions).name(node.getName());
+            boolean made = makesCode() ? code != null && ComponentCode.has(code)
+                         : order() != PhaseOrder.factsPhaseOrder || cache.getFacts(name) != null;
             ComponentIndex component = made ? cache.getComponent(name) : null;
             if (component != null) {
                 ((ComponentGraphNode) node).setComponent(component);
                 if (makesCode()) {
-                    ComponentCode.bind(node.getName(), fingerprint(node).name(node.getName()));
+                    ComponentCode.bind(node.getName(), code);
                     Linker.generateAliases(node.getName());
                 }
             }
@@ -475,6 +493,17 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return treeFingerprint(node).name(node.getName());
     }
 
+    /* A component's code was made also from the answers to these questions to other components. */
+    private Fingerprint codeFingerprint(GraphNode node, Collection<String> questions) throws IOException {
+        Fingerprint f = fingerprint(node).copy();
+        for (String question : questions) {
+            String[] q = question.split(" ", 2);
+            f.add("fact", question + " " + ComponentFacts.digest(
+                answer(node.getName(), NodeFactory.makeAPIName(NodeFactory.repoSpan, q[0]), q[1])));
+        }
+        return f;
+    }
+
     /* Put the node, now made, into the store. */
     private void keep(GraphNode node, CompilationUnit tree) {
         unmade.remove(node);
@@ -486,8 +515,14 @@ public class GraphRepository extends StubRepository implements FortressRepositor
                 ComponentCode.inTheMaking(node.getName()).delete();
                 throw StaticError.make("The sources of " + node.getName() + " changed while it was compiled. Compile it again.", tree);
             }
+            ComponentFacts facts = published.get(node.getName().getText());
+            if (facts != null) cache.keepFacts(nameInStore(node), facts);
             cache.keep(tree, treeFingerprint(node));
-            if (code) ComponentCode.keep(node.getName(), fingerprint(node));
+            if (code) {
+                List<String> questions = new ArrayList<String>(asked.getOrDefault(node.getName().getText(), new TreeSet<String>()));
+                cache.keepQuestions(nameInStore(node), questions);
+                ComponentCode.keep(node.getName(), codeFingerprint(node, questions));
+            }
         }
         catch (IOException e) {
             throw new ShellException(e);
@@ -502,16 +537,17 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     }
 
     private PhaseOrder[] order() {
-        return Shell.getPhaseOrder();
+        return phases == null ? Shell.getPhaseOrder() : phases;
     }
 
     private boolean makesCode() {
         return Arrays.asList(order()).contains(PhaseOrder.CODEGEN);
     }
 
-    /* Whether the command takes a unit through all phases, the compiler's or walk's. */
+    /* Whether a unit's tree goes through all phases, the compiler's or walk's. */
     private boolean finishes() {
-        return order() == PhaseOrder.compilerPhaseOrder || order() == PhaseOrder.interpreterPhaseOrder;
+        return order() == PhaseOrder.compilerPhaseOrder || order() == PhaseOrder.interpreterPhaseOrder ||
+               order() == PhaseOrder.factsPhaseOrder;
     }
 
     /* The node and the apis that its analysis reads: those that it names, at any depth, and the library's roots. */
@@ -544,16 +580,78 @@ public class GraphRepository extends StubRepository implements FortressRepositor
                (node instanceof ApiGraphNode ? ProjectProperties.API_SOURCE_SUFFIX : ProjectProperties.COMP_SOURCE_SUFFIX);
     }
 
-    /* The tree of a component as its sources stand, where the store has it, or null; no component is analyzed for it. */
+    /*
+     * The facts of components (ComponentFacts).
+     */
+
     @Override
-    public Component getTree(APIName name) {
+    public void publish(APIName component, ComponentFacts facts) {
+        published.put(component.getText(), facts);
+    }
+
+    @Override
+    public List<String> facts(APIName reader, APIName api, String key) {
+        if (reader.getText().equals(api.getText())) return published.get(reader.getText()).get(key);
+        SortedSet<String> of = asked.get(reader.getText());
+        if (of == null) asked.put(reader.getText(), of = new TreeSet<String>());
+        of.add(api.getText() + " " + key);
+        return answer(reader, api, key);
+    }
+
+    private List<String> answer(APIName reader, APIName api, String key) {
+        APIName component = Linker.whoIsImplementingMyAPI(reader, api);
+        ComponentFacts facts = others.get(component.getText());
+        if (facts == null) others.put(component.getText(), facts = factsOf(component));
+        return facts.get(key);
+    }
+
+    /* What the component publishes as its sources stand: what the store has, or what a check of it gives now, which leaves
+     * a component with no code yet.  A check reads apis alone, so this ends whatever components use each other. */
+    private ComponentFacts factsOf(APIName component) {
+        boolean checking = Shell.getTypeChecking();
+        FortressRepository outer = Shell.getCurrentInterpreterRepository();
+        Shell.setTypeChecking(true);
         try {
-            GraphRepository other = new GraphRepository(path, cache);
-            return cache.getTree(other.nameInStore(other.addComponentGraph(name)));
+            return new GraphRepository(path, cache).ownFacts(component);
+        }
+        catch (FileNotFoundException e) {
+            return ComponentFacts.NONE;
         }
         catch (IOException e) {
-            return null;
+            throw new WrappedException(e);
         }
+        finally {
+            Shell.setCurrentInterpreterRepository(outer);
+            Shell.setTypeChecking(checking);
+        }
+    }
+
+    private ComponentFacts ownFacts(APIName component) throws IOException {
+        phases = PhaseOrder.factsPhaseOrder;
+        GraphNode node = null;
+        try {
+            node = addComponentGraph(component);
+            ComponentFacts facts = cache.getFacts(nameInStore(node));
+            if (facts != null) return facts;
+            Debug.debug(Debug.Type.REPOSITORY, 1, "Checking ", component, " for its facts");
+            refreshGraph();
+            return published.get(component.getText());
+        }
+        catch (StaticError e) {
+            return refused(node, e);
+        }
+        catch (ProgramError e) {
+            return refused(node, e);
+        }
+    }
+
+    /* A component that does not pass its check publishes nothing, which the store keeps, so that it is not checked again. */
+    private ComponentFacts refused(GraphNode node, Object why) throws IOException {
+        Debug.debug(Debug.Type.REPOSITORY, 1, "No facts of ", node, ": ", why);
+        if (node == null) return ComponentFacts.NONE;
+        ComponentFacts none = ComponentFacts.of(node.getName().getText(), new HashMap<String, List<String>>());
+        if (!sourcesChanged(node)) cache.keepFacts(nameInStore(node), none);
+        return none;
     }
 
     private List<ComponentGraphNode> sortComponents(List<ComponentGraphNode> nodes) throws FileNotFoundException {
@@ -629,7 +727,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
 
         List<Component> components = new ArrayList<Component>();
         Shell shell = new Shell(this);
-        AnalyzeResult result = Shell.analyze(shell.getRepository(),
+        AnalyzeResult result = Shell.analyze(order(), shell.getRepository(),
                                              knownApis,
                                              unparsed,
                                              components,
@@ -684,8 +782,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return apis;
     }
 
-    /* parse a single component. */
-    private AnalyzeResult parseComponent(Component component, AnalyzeResult apiResult) throws StaticError {
+    /* take a single component through these phases. */
+    private AnalyzeResult parseComponent(Component component, PhaseOrder[] phases) throws StaticError {
         // GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(parsedApis(Collections.<Api>emptyList()));
         //GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(apiResult.apis());
         GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(parsedApis(new ArrayList<Api>()));
@@ -698,7 +796,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         //         System.err.println("end knownApis");
 
         Shell shell = new Shell(this);
-        AnalyzeResult result = Shell.analyze(shell.getRepository(), knownApis, new ArrayList<Api>(), components, now);
+        asked.remove(component.getName().getText());
+        AnalyzeResult result = Shell.analyze(phases, shell.getRepository(), knownApis, new ArrayList<Api>(), components, now);
         Debug.debug(Debug.Type.REPOSITORY, 1, "Shell.analyze for ", component, " done.");
         if (!result.isSuccessful()) {
             throw new MultipleStaticError(result.errors());
