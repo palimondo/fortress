@@ -592,7 +592,7 @@ The curator, 2026-12-23: the rewrite of the workflow is the opportunity to do it
 
 ### 8.13 Small ones, told him at 16:58 UTC, with no objection but the one of 8.8
 
-The holes toward a false green of section 4 are closed. The waiting function refuses a second wait. Each run logs its own load, memory and killed programs. The library stays compiled twice in a gate: since climb batch 43 the second time costs about three and a half minutes, and it is a second look at a compiler fault that comes and goes.
+The holes toward a false green of section 4 are closed. The waiting function refuses a second wait. Each run says at its end whether the system killed programs, where the system tells; the log of load and memory every 30 seconds is dropped, since the curator doubted at 17:17 UTC that it pays for itself, and its one question, whether four workers fit, is answered. The library stays compiled twice in a gate: since climb batch 43 the second time costs about three and a half minutes, and it is a second look at a compiler fault that comes and goes.
 
 ### 8.11 The work between two runs
 
