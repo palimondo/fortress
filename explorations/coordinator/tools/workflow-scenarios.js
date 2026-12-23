@@ -6,7 +6,7 @@
 //
 // Nothing is launched and nothing is built. The script runs as the Workflow harness runs it, as the body of an async
 // function, with its globals (args, agent, pipeline, parallel, log) replaced: each agent gives a fixed answer after a
-// while of its own. It runs on the manifest of workflow-fixture.js, whose rungs meet each case, and once on its own. R0 is
+// while of its own. It runs on the manifest of workflow-fixture.js, whose rungs meet each case, and once on its own, if a batch stands in it. R0 is
 // the first rung of the manifest, S0 the first in the scatter's order.
 //
 // Before the runs: node --check, and the harness's own parse, which refuses more; no backtick and no non-ASCII character;
@@ -46,7 +46,7 @@ const target = argv.filter((a, i) => !/^--(sizes|dump|skill)$/.test(a) && !value
 const BASE_BUILD = '/home/user/fortress-base'
 const given = fs.readFileSync(target, 'utf8')
 // The scenarios run on a manifest of their own, tools/workflow-fixture.js, spliced in the place of the script's; the
-// script's own block is run once beside them, at the end.
+// script's own block, if it holds a batch, is run once beside them, at the end.
 const spliced = (() => {
   const s = given.indexOf("const BATCH = '"), e = given.indexOf('// =========================== END MANIFEST')
   if (s < 0 || e < s) throw new Error('the MANIFEST block of ' + target + ' is not found')
@@ -658,8 +658,11 @@ function check(sc, out) {
     const what = o.threw ? 'stopped: ' + o.threw.message.slice(0, 120) : 'landed ' + (o.result && o.result.landed) + (o.result && o.result.pushHeld ? '; push held' : '') + (ids.length ? '; items ' + ids.join(', ') : '')
     say(!probs.length, sc.name + ': ' + (o.calls.map(c => c.label).filter(l => !SCATTER_LABEL.test(l)).join(', ') || '(no stage after the scatter)') + '; ' + what + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
-  // The script's own manifest, once, every agent approving.
-  {
+  // The script's own manifest, once, every agent approving; or, where no batch stands in the script, that it does not start.
+  if (/^const RUNGS = \[\]$/m.test(given)) {
+    const o = await run({ name: 'own', over: {} }, null, null, given.replace(/^export const meta/m, 'const meta'))
+    say(!!o.threw && /no batch stands in this script/.test(o.threw.message) && !o.calls.length, 'no batch stands in the script: it does not start')
+  } else {
     const ids = ((given.match(/^const RUNGS = \[([^\]]*)\]/m) || [])[1] || '').split(',').map(x => x.trim()).filter(Boolean)
       .map(e => (given.match(new RegExp('^const ' + e + ' = \\{ id: \'([A-Za-z0-9]+)\'', 'm')) || [])[1])
     const o = await run({ name: 'own', over: {} }, null, null, given.replace(/^export const meta/m, 'const meta'))
