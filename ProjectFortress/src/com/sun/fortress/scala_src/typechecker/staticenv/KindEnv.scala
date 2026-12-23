@@ -16,6 +16,7 @@ import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.typechecker.Formula
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.useful.NI
@@ -217,8 +218,16 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
   /* The types opened from values (TypeAnalyzer.openWhereSizes), each a fresh
    * name (Formula.openedSizeName) bound as its where-clause binding bounds it
    * at the trait's static arguments. A name is registered once and never
-   * rebound, so an answer that reads its bound depends on the name alone. */
+   * rebound in a component's check and the making of its code, so an answer
+   * that reads its bound depends on the name alone. */
   private val opened = new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()
+
+  /** A unit's check starts with nothing opened, since a component's class files hold the names. The repair of the
+   *  disk caches replaces this. */
+  def startOpened(): Unit = {
+    Formula.startOpenedSizes()
+    opened.clear()
+  }
 
   def registerOpened(id: Id, sp: StaticParam): Unit = opened.put(id.getText, KindBinding(id, sp))
 

@@ -49,7 +49,31 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
             new BATree<APIName, ComponentIndex>(NodeComparator.apiNameComparer);
 
     protected final String pwd;
-    
+
+    /* The folder that each api and component in memory came from: two folders can each hold one of one name, and the
+     * memory holds the last one asked for.  The repair of the disk caches, which keys the memory by an entry's file,
+     * replaces this. */
+    private final Map<APIName, String> apiPlaces = new HashMap<APIName, String>();
+    private final Map<APIName, String> componentPlaces = new HashMap<APIName, String>();
+
+    private ApiIndex apiInMemory(APIName name, String sourcePath) {
+        return sourcePath.equals(apiPlaces.get(name)) ? apis.get(name) : null;
+    }
+
+    private ComponentIndex componentInMemory(APIName name, String sourcePath) {
+        return sourcePath.equals(componentPlaces.get(name)) ? components.get(name) : null;
+    }
+
+    private void keep(APIName name, ApiIndex api, String sourcePath) {
+        apis.put(name, api);
+        apiPlaces.put(name, sourcePath);
+    }
+
+    private void keep(APIName name, ComponentIndex component, String sourcePath) {
+        components.put(name, component);
+        componentPlaces.put(name, sourcePath);
+    }
+
     public CacheBasedRepository(String _pwd) {
         pwd = _pwd;
     }
@@ -63,7 +87,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
     }
 
     public ApiIndex getApi(APIName name, String sourcePath) throws FileNotFoundException, IOException {
-        ApiIndex ci = apis.get(name);
+        ApiIndex ci = apiInMemory(name, sourcePath);
         if (ci != null) return ci;
         String s = apiFileName(name, sourcePath);
 
@@ -77,12 +101,12 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         }
         ci = (ApiIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
                                                               f.lastModified(), true);
-        apis.put(name, ci);
+        keep(name, ci, sourcePath);
         return ci;
     }
 
     public ComponentIndex getComponent(APIName name, String sourcePath) throws FileNotFoundException, IOException {
-        ComponentIndex ci = components.get(name);
+        ComponentIndex ci = componentInMemory(name, sourcePath);
         if (ci != null) return ci;
         String s = compFileName(name, sourcePath);
 
@@ -96,7 +120,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         }
         ci = (ComponentIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
                                                                     f.lastModified(), false);
-        components.put(name, ci);
+        keep(name, ci, sourcePath);
         return ci;
 
     }
@@ -106,7 +130,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         checkName(name, ast);
 
         Debug.debug(Debug.Type.REPOSITORY, 2, "Api ", name, " created at ", def.modifiedDate());
-        apis.put(name, def);
+        keep(name, def, sourcePath);
 
         try {
             ASTIO.writeJavaAst(ast, apiFileName(ast.getName(), sourcePath));
@@ -129,7 +153,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         checkName(name, ast);
         Debug.debug(Debug.Type.REPOSITORY, 2, "addComponent: Component ", name, " created at ", def.modifiedDate());
         // Cache component for quick retrieval.
-        components.put(name, def);
+        keep(name, def, sourcePath);
 
         try {
             ASTIO.writeJavaAst(ast, compFileName(ast.getName(), sourcePath));
@@ -165,7 +189,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
     public long getModifiedDateForApi(ApiGraphNode node) throws FileNotFoundException {
         APIName name = node.getName();
         String sourcePath = node.getSourcePath();
-        ApiIndex i = apis.get(name);
+        ApiIndex i = apiInMemory(name, sourcePath);
 
         if (i != null) {
             Debug.debug(Debug.Type.REPOSITORY, 2, "Cached modified date for api ", name, " is ", i.modifiedDate());
@@ -181,7 +205,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         APIName name = node.getName();
         String sourcePath = node.getSourcePath();
 
-        ComponentIndex i = components.get(name);
+        ComponentIndex i = componentInMemory(name, sourcePath);
         if (i != null) {
             Debug.debug(Debug.Type.REPOSITORY,
                         2,
