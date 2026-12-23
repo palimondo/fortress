@@ -71,11 +71,16 @@ sanity () {
 
 # Keep only the library's own cache entries; a program's entries are never reused.
 prune_cache () {
-    ( cd "$LADDER_CACHES" && find . -type f -print ) | sort > "$LADDER_TMP/.now"
-    ( cd "$PRISTINE" && find . -type f -print ) | sort > "$LADDER_TMP/.keep"
+    # Links too, and the folders of links that a linked program has: bytecode_cache maps a component's name to its code by one.
+    ( cd "$LADDER_CACHES" && find . \( -type f -o -type l \) -print ) | sort > "$LADDER_TMP/.now"
+    ( cd "$PRISTINE" && find . \( -type f -o -type l \) -print ) | sort > "$LADDER_TMP/.keep"
     comm -23 "$LADDER_TMP/.now" "$LADDER_TMP/.keep" | while read -r p; do
         rm -f "$LADDER_CACHES/$p"
     done
+    ( cd "$PRISTINE" && find . -type l -print ) | while read -r p; do
+        [ "$(readlink "$LADDER_CACHES/$p")" = "$(readlink "$PRISTINE/$p")" ] || { rm -f "$LADDER_CACHES/$p"; cp -a "$PRISTINE/$p" "$LADDER_CACHES/$p"; }
+    done
+    [ ! -d "$LADDER_CACHES/bytecode_cache" ] || find "$LADDER_CACHES/bytecode_cache" -mindepth 1 -type d -name '*.parts*' -empty -delete
 }
 
 # A program whose compiled run fails, and that imports an api whose component is on the source path and has no jar in
@@ -118,31 +123,50 @@ component_of () {
 
 run_one () {
     local corpus="$1" path="$2"
-    local base name comp crc rrc t0 t1 ct rt cmd=compile
+    local base name comp crc rrc t0 t1 ct rt note= cmd=compile
     base=$(basename "$path")
     name="${base%.*}"
     comp=$(component_of "$path")
     [ -n "$comp" ] || comp="$name"
 
     attempt "$cmd"
+    [ -n "$crc" ] || { echo "$corpus/$base has no compile"; return; }
     if [ "${base##*.}" = "fss" ] && [ "$crc" -eq 0 ] && [ "$rrc" != 0 ] && imports_unbuilt "$path"; then
         mv -f "$RAW/$corpus/$base.run" "$RAW/$corpus/$base.unlinked.run"
         cmd=link
         attempt "$cmd"
     fi
 
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-        "$corpus" "$base" "$comp" "$crc" "$rrc" "$ct" "$rt" >> "$TSV"
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+        "$corpus" "$base" "$comp" "$crc" "$rrc" "$ct" "$rt" "$note" >> "$TSV"
     echo "$corpus/$base $cmd crc=$crc rrc=$rrc ${ct}s"
+}
+
+# Step 7 of the gate compiles its programs together, before they run (coordinator/tools/suite-compiled/run.sh,
+# compile_all). Where SUITE_COMPILED names the folder of those compiles, a program's exit code, seconds and note come from
+# its row there, and its output and the files that it added to the caches from beside it. A program without a row, its
+# JVM never started, gets none here either: the judge calls it MISSING.
+take_compiled () {
+    local row
+    row=$(awk -F'\t' -v c="$corpus" -v f="$base" '$1==c && $2==f' "$SUITE_COMPILED/compiles.tsv")
+    [ -n "$row" ] || { crc= ; ct= ; return 1; }
+    IFS=$'\t' read -r _ _ crc ct note <<< "$row"
+    ct=$(awk "BEGIN{printf \"%.1f\", $ct/1000}")
+    cp "$SUITE_COMPILED/raw/$corpus/$base.compile" "$RAW/$corpus/"
+    [ ! -d "$SUITE_COMPILED/files/$corpus/$base" ] || cp -a "$SUITE_COMPILED/files/$corpus/$base/." "$LADDER_CACHES/"
 }
 
 # attempt <compile|link>: the program compiled, or linked, then run if it is a component; sets crc, rrc, ct, rt.
 attempt () {
-    t0=$(date +%s)
-    timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress "$1" "$path" \
-        > "$RAW/$corpus/$base.compile" 2>&1
-    crc=$?
-    t1=$(date +%s); ct=$((t1-t0))
+    if [ "$1" = compile ] && [ -n "${SUITE_COMPILED:-}" ]; then
+        take_compiled || return
+    else
+        t0=$(date +%s)
+        timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress "$1" "$path" \
+            > "$RAW/$corpus/$base.compile" 2>&1
+        crc=$?
+        t1=$(date +%s); ct=$((t1-t0))
+    fi
 
     rrc=""
     rt=""
@@ -162,17 +186,19 @@ main () {
         build_library
         rm -rf "$PRISTINE"; cp -a "$LADDER_CACHES" "$PRISTINE"
     fi
-    sanity || { echo "SANITY FAILED: library_tests/Integer1 did not print PASS"; exit 1; }
-    echo "sanity ok: library_tests/Integer1 compiles and prints PASS"
+    [ -n "${SUITE_COMPILED:-}" ] || sanity || { echo "SANITY FAILED: library_tests/Integer1 did not print PASS"; exit 1; }
+    [ -n "${SUITE_COMPILED:-}" ] || echo "sanity ok: library_tests/Integer1 compiles and prints PASS"
     prune_cache
     UNBUILT=$(unbuilt_components)
 
     : > "$TSV"
     cd "$FORTRESS_HOME/ProjectFortress" || exit 1
 
-    local n=0 line corpus f
+    # Several drivers share a list where SUITE_CLAIMS names a folder: each takes a program by making its number there.
+    local n=0 i=0 line corpus f
     while IFS=$'\t' read -r corpus f; do
         [ -n "$corpus" ] || continue
+        i=$((i+1)); [ -z "${SUITE_CLAIMS:-}" ] || mkdir "$SUITE_CLAIMS/$i" 2>/dev/null || continue
         run_one "$corpus" "$corpus/$f"
         n=$((n+1))
         rm -rf "${LADDER_TMP:?}"/fortress*rats
