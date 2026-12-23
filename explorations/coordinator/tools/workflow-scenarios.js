@@ -322,9 +322,20 @@ const SCEN = [
   { name: 'A7 a code finding whose repair turns the gate red; the gate repair fixes code; the second gate is green', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]), 'gate:after-review': red(['CompilerJUTest: Foo failed']), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK]) }),
     after: 'gather, gate, review, judge:review, repair:review, gate:after-review, judge:gate, repair:gate, gate2, commit', landed: true, gateJudgeTier: 'claude-fable-5-1' },
   { name: 'A8 as A7 but the second gate is red too', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]), 'gate:after-review': red(['CompilerJUTest: Foo failed']), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK]), gate2: red(['still']) }),
-    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, judge:gate, repair:gate, gate2', landed: false },
+    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, judge:gate, repair:gate, gate2, judge:gate2', landed: false },
   { name: 'A9 a red gate beside a code finding, its tests-only repair answers the line', over: Object.assign({}, codeFinding, { gate: red(), 'repair:review': repairStub(TESTS_ONLY, [RUN_OK], [{ line: 1, test: RUN_OK.test }]) }),
     after: 'gather, gate, review, judge:review, repair:review, commit', landed: true, step1a: true },
+  // The gate's judge may show that a red line is no fault (the study of 2026-12-23, section 8.8). Climb batch 43's gate was red
+  // on one line, a count that a rung had lowered on purpose; its judge proved that no test was lost, had no such ruling, and
+  // ordered a test that put the count back, and the second gate took an hour.
+  { name: 'N1 a red count that the judge clears: the batch lands, nothing changed and nothing run again', over: { gate: red(['COUNT DOWN system/SystemJUTest 1122 -> 1121']), 'judge:gate': judge('land', { cleared: [{ line: 1, proof: 'the assertion stands in tests/Other.fss:12' }] }) },
+    after: 'gather, gate, review, judge:gate, commit', landed: true, held: false, promptHas: { 'judge:gate': ['1. COUNT DOWN system/SystemJUTest 1122 -> 1121', 'Never order a change whose only use is to turn the gate green'], commit: ['the assertion stands in tests/Other.fss:12', '# judge-cleared'] } },
+  { name: 'N2 the judge lands the batch without a word on one of two red lines: that line holds the push', over: { gate: red(['COUNT DOWN x', 'CompilerJUTest: Foo failed']), 'judge:gate': judge('land', { cleared: [{ line: 1, proof: 'p' }] }) },
+    after: 'gather, gate, review, judge:gate, commit', landed: false, held: true, promptHas: { commit: ['the gate was red on "CompilerJUTest: Foo failed"'] } },
+  { name: 'N3 the judge clears one line and has a test repaired for the other: the repair answers that one alone, no second gate', over: { gate: red(['COUNT DOWN x', 'system-2/SystemJUTest: StubWalk']), 'judge:gate': judge('repair', { cleared: [{ line: 1, proof: 'p' }] }), 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 2, test: ONE_TEST }]) },
+    after: 'gather, gate, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptLacks: { 'repair:gate': ['1. COUNT DOWN x'] } },
+  { name: 'N4 as N3, the repair is of the compiler: the second gate is told of the cleared line, and is red on it all the same; the judge clears it again', over: { gate: red(['COUNT DOWN x', 'CompilerJUTest: Foo failed']), 'judge:gate': judge('repair', { cleared: [{ line: 1, proof: 'the proof' }] }), 'repair:gate': repairStub(CODE, [RUN_OK]), gate2: red(['COUNT DOWN x']), 'judge:gate2': judge('land', { cleared: [{ line: 1, proof: 'the proof' }] }) },
+    after: 'gather, gate, review, judge:gate, repair:gate, gate2, judge:gate2, commit', landed: true, held: false, promptHas: { gate2: ['"proof": "the proof"'], 'judge:gate2': ['the one after a repair'] } },
   // What runs again after a repair: only what it can change (the study of 2026-12-23, section 8.8).
   { name: 'T1 a repair of one test: its own runs answer the red line, and nothing else runs', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { countChanges: [{ suite: 'system-2/SystemJUTest', by: 1, why: 'StubWalk is new' }] }) },
     after: 'gather, gate, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'repair:gate': ['1. system-2/SystemJUTest: StubWalk', 'tools/after-repair/tests-reached.py'], commit: ['# after-gate', '# tests-after-gate', 'StubWalk is new'] } },
@@ -333,7 +344,7 @@ const SCEN = [
   { name: 'T3 as T1, a test that imports the changed one was not run: the whole gate', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { reached: ['FILE\t' + ONE_TEST + '\tchanged\t3', 'walk\t' + ONE_TEST + '\tchanged', 'step7\t' + ONE_TEST + '\tchanged', 'walk\tProjectFortress/tests/Importer.fss\tuses StubWalk'] }) },
     after: 'gather, gate, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'no passing run for walk ProjectFortress/tests/Importer.fss' },
   { name: 'T4 as T1, its compiled run fails: the whole gate, and that one red: the batch stops', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], [ONE_TEST_RUNS[0], Object.assign({}, ONE_TEST_RUNS[1], { verdict: 'fail' })], [{ line: 1, test: ONE_TEST }]), gate2: red(['still']) },
-    after: 'gather, gate, review, judge:gate, repair:gate, gate2', landed: false },
+    after: 'gather, gate, review, judge:gate, repair:gate, gate2, judge:gate2', landed: false },
   { name: 'T5 the ruling takes the red test away: nothing else runs', over: { gate: red(['compiler_tests/XXXStub: Saw wrong failure']), 'judge:gate': gateRepair, 'repair:gate': repairStub(WITHDRAWN, [], [{ line: 1, test: STUB_TEST }], GONE) },
     after: 'gather, gate, review, judge:gate, repair:gate, commit', landed: true, step1a: true },
   { name: 'T6 as T5, a second red line that nothing answers: the whole gate', over: { gate: red(['compiler_tests/XXXStub: Saw wrong failure', 'compiler_tests/XXXOther: Saw wrong failure']), 'judge:gate': gateRepair, 'repair:gate': repairStub(WITHDRAWN, [], [{ line: 1, test: STUB_TEST }], GONE) },
@@ -490,7 +501,7 @@ async function run(sc, journal, replay, text) {
 }
 
 const HALT_TEXT = /nothing decided/i
-const MAIN_TREE_LABEL = /^(gather|review|judge:(review|gate)|repair:(review|gate)|gate|commit)/
+const MAIN_TREE_LABEL = /^(gather|review|judge:(review|gate2?)|repair:(review|gate)|gate|commit)/
 const SCATTER_LABEL = /^(disk|rung|skeptic|resume|repair:(?!review|gate)|judge:(?!review|gate))/
 // What the three quick programs print when all pass (MicroGptFlatQuick.fss:57, MicroGptAplQuick.fss:59, run-c5/fable/check/MicroGptQuick.fss:81).
 const MG_PASS = 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=31\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=33\nVERDICT: 14 PASS, 0 FAIL of 14 -- ALL PASS\nrc=0 secs=112'

@@ -53,4 +53,4 @@ Each long step runs detached, with its log, in this form, and a step counts only
 
 ## What you return
 
-`green` only if nothing above is red and every step has its `EXIT=` line. Otherwise in `failing` one entry for each red line, with the first lines of output that show the failure. In `suiteCompiled`, also each program of step 7's `verdicts.tsv` of the kind `candidate` that failed, with its reason. If the gate could not run at all, `stopped` true, and why.
+`green` only if nothing above is red and every step has its `EXIT=` line. A line that your message says a judge has cleared is not red: name it in the summary, and look whether it still says the same. Otherwise in `failing` one entry for each red line, with the first lines of output that show the failure. In `suiteCompiled`, also each program of step 7's `verdicts.tsv` of the kind `candidate` that failed, with its reason. If the gate could not run at all, `stopped` true, and why.

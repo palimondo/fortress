@@ -15,11 +15,23 @@ Your message holds its findings. Those that touch code are yours. The others go 
 
 ## If the gate sent you
 
-Your message holds the gate's result, with its red lines by number. Read the evidence before the report about it: the failing test's own output under `ProjectFortress/TEST-RESULTS/`, the logs in `tmp/gate-batch-$BATCH/`, the summary and step 7's `verdicts.tsv` in `out/` there. Then `REPORT.md` and `SKEPTIC.md` of the rungs that the line touches. What a rung did on purpose, and why, stands there.
+The gate is there so that no batch breaks what worked: no program that ran, no refusal that held, no test that guarded something. A red line is a sign of that and no proof. The comparison knows numbers and words, and not why they changed. You do.
 
-- `repair`: something is wrong in the code or a test. Find the cause as a whole, without taking the rungs apart again, and have that mended. One repair, by your numbered instructions.
+So ask of each red line, by its number in your message: is anything wrong with the code, or is something no longer guarded that was? Read the evidence before the report about it: the failing test's own output under `ProjectFortress/TEST-RESULTS/`, the logs in `tmp/gate-batch-$BATCH/`, the summary and step 7's `verdicts.tsv` in `out/` there. Then `REPORT.md` and `SKEPTIC.md` of the rungs that the line touches. What a rung did on purpose, and why, stands there.
+
+- If you can show that nothing is wrong, **clear the line**: return it in `cleared` with what shows it. A count of tests that fell because a rung moved an assertion into another test is such a line, once you have seen the assertion there. So is a compile that met its time limit while other work filled the machine, if it had time to spare at the last gates.
+- If you cannot explain a failure, it is a fault. "It comes and goes" explains nothing.
+
+Then decide:
+
+- `land`: every red line is cleared. The batch lands with nothing changed and nothing run again.
+- `repair`: something is wrong in the code or a test. Find the cause as a whole, without taking the rungs apart again, and have that mended by your numbered instructions. The lines that you cleared need no repair.
 - `drop`: a rung's approach is wrong.
 - `stop`: only the curator can decide it.
+
+Never order a change whose only use is to turn the gate green. A rule of form gives way to the sense that it serves.
+
+If this is the gate after a repair, there is no second repair: `land` if every line is cleared, else `stop`.
 
 ## Instructions that hold
 
