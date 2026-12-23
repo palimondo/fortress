@@ -1,0 +1,4 @@
+# Under the one library, a shift of an NN64 by a numeral is refused as ambiguous between NN64's own and ZZ's.
+tests=XXXOneLibraryShiftNN64ByNumeral
+compile
+compile_err_contains=Ambiguous coercion in call to operator LSHIFT
