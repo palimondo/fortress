@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 05:08:20 +0000
+Subject: [PATCH 4/4] The folder analyzed_cache/depends goes, which nothing
+ reads any more
+
+And build.xml says why it still empties a caches folder of another build: fortress run judges no jar. Edits the original
+tree.
+---
+ .../com/sun/fortress/repository/ProjectProperties.java    | 3 ---
+ build.xml                                                 | 8 +++++---
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+index 8a2a8f38b8..df5c206e84 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+@@ -321,8 +321,6 @@ public class ProjectProperties {
+                                                                   "${CACHES}/interpreter_parsed_cache");
+     public static final String PRESYNTAX_CACHE_DIR = get("fortress.presyntax.cache", "${CACHES}/presyntax_cache");
+     public static final String ANALYZED_CACHE_DIR = get("fortress.analyzed.cache", "${CACHES}/analyzed_cache");
+-    public static final String ANALYZED_CACHE_DEPENDS_DIR = get("fortress.analyzed.cache.depends",
+-                                                                "${CACHES}/analyzed_cache/depends");
+     public static final String SYNTAX_CACHE_DIR = get("fortress.syntax.cache", "${CACHES}/syntax_cache");
+     public static final String ENVIRONMENT_CACHE_DIR = get("fortress.environment.cache", "${CACHES}/environment_cache");
+     public static final String BYTECODE_CACHE_DIR = get("fortress.bytecode.cache", "${CACHES}/bytecode_cache");
+@@ -340,7 +338,6 @@ public class ProjectProperties {
+         Useful.ensureDirectoryExists(INTERPRETER_CACHE_DIR);
+         Useful.ensureDirectoryExists(INTERPRETER_PARSED_CACHE_DIR);
+         Useful.ensureDirectoryExists(ANALYZED_CACHE_DIR);
+-        Useful.ensureDirectoryExists(ANALYZED_CACHE_DEPENDS_DIR);
+         Useful.ensureDirectoryExists(SYNTAX_CACHE_DIR);
+         Useful.ensureDirectoryExists(ENVIRONMENT_CACHE_DIR);
+         Useful.ensureDirectoryExists(BYTECODE_CACHE_DIR);
+diff --git a/build.xml b/build.xml
+index 3dbab68e8e..cddfc159b6 100644
+--- a/build.xml
++++ b/build.xml
+@@ -403,9 +403,11 @@ testOtherCompiler, testCruiseControl
+        The caches (${cache0}, ${cache1}, ${cacheOne}, and the private ones the tests use)
+        hold what the implementation made from Fortress code: parsed and
+        analysed ASTs, walk's rewritten ASTs and environments, compiled jars,
+-       native wrappers.  Fortress checks an entry against its Fortress sources,
+-       by date, and never against the implementation, so the build decides
+-       whether the caches still belong to the implementation:
++       native wrappers.  Each entry's record names the implementation that made
++       it, and an analysis or a compile takes no entry of another one
++       (repository/CacheRecord.java).  But fortress run links the jars that
++       are there and judges none, so the build decides whether the caches still
++       belong to the implementation:
+ 
+        - ${build}/implementation.stamp is a SHA-1 over the implementation as it
+          runs: every file of ${build}, ${buildOne}, ${PF}/third_party and bin, and

@@ -1,0 +1,2741 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 05:08:11 +0000
+Subject: [PATCH 1/4] Each cache entry has a record, and one function judges it
+
+A tree of the caches gets a record beside it, X.rec: the build that made it, the library, the phases that it has been
+through, the sources and Java classes that it rests on, by content, and the component's jar. GraphRepository.counts
+alone says whether an entry is what a new compile would make now; the tests by dates, the hashes in
+analyzed_cache/depends and the memory of walk's rewritten trees go. A tree, a jar and a wrapper are written whole or
+not at all. The library's root apis get their dependencies back, a helper's hash takes its methods' names, and the
+components of one command are compiled in a fixed order. Edits the original tree.
+
+Tests: repository/CacheRecordsJUTest, a method for each of R-757, R-1612 to R-1617 and R-1619.
+---
+ .../src/com/sun/fortress/Shell.java           |  29 +
+ .../com/sun/fortress/compiler/NamingCzar.java |  12 -
+ .../fortress/compiler/PathTaggedApiName.java  |  43 --
+ .../fortress/compiler/codegen/CodeGen.java    |  37 +-
+ .../compiler/codegen/NumeralCoercionFold.java |  47 +-
+ .../desugarer/NumeralCoercionFoldJUTest.java  |   6 +-
+ .../compiler/phases/CodeGenerationPhase.java  |  14 +-
+ .../fortress/compiler/phases/PhaseOrder.java  |  17 +-
+ .../interpreter/env/ComponentWrapper.java     |  13 +-
+ .../src/com/sun/fortress/linker/Linker.java   |   7 +-
+ .../com/sun/fortress/nodes_util/ASTIO.java    |  15 -
+ .../repository/CacheBasedRepository.java      | 209 ++++---
+ .../sun/fortress/repository/CacheRecord.java  |  85 +++
+ .../repository/CacheRecordsJUTest.java        | 315 +++++++++++
+ .../sun/fortress/repository/DerivedFiles.java |  67 ---
+ .../sun/fortress/repository/FileState.java    |  59 ++
+ .../sun/fortress/repository/ForeignJava.java  | 167 +-----
+ .../repository/FortressRepository.java        |  11 +-
+ .../fortress/repository/GraphRepository.java  | 532 ++++++++----------
+ .../src/com/sun/fortress/repository/IO.java   |  21 -
+ .../com/sun/fortress/repository/IOAst.java    |  57 --
+ .../repository/ProjectProperties.java         |  15 +
+ .../fortress/repository/StubRepository.java   |   9 +-
+ .../repository/graph/ApiGraphNode.java        |   7 +-
+ .../repository/graph/ComponentGraphNode.java  |   7 +-
+ .../sun/fortress/repository/graph/Graph.java  |   3 +-
+ .../fortress/repository/graph/GraphNode.java  |  15 +-
+ .../runtimeSystem/ByteCodeWriter.java         |   6 +-
+ .../com/sun/fortress/useful/WholeFile.java    |  57 ++
+ 29 files changed, 977 insertions(+), 905 deletions(-)
+ delete mode 100644 ProjectFortress/src/com/sun/fortress/compiler/PathTaggedApiName.java
+ create mode 100644 ProjectFortress/src/com/sun/fortress/repository/CacheRecord.java
+ create mode 100644 ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java
+ delete mode 100644 ProjectFortress/src/com/sun/fortress/repository/DerivedFiles.java
+ create mode 100644 ProjectFortress/src/com/sun/fortress/repository/FileState.java
+ delete mode 100644 ProjectFortress/src/com/sun/fortress/repository/IO.java
+ delete mode 100644 ProjectFortress/src/com/sun/fortress/repository/IOAst.java
+ create mode 100644 ProjectFortress/src/com/sun/fortress/useful/WholeFile.java
+
+diff --git a/ProjectFortress/src/com/sun/fortress/Shell.java b/ProjectFortress/src/com/sun/fortress/Shell.java
+index ff8212c262..17f49af772 100644
+--- a/ProjectFortress/src/com/sun/fortress/Shell.java
++++ b/ProjectFortress/src/com/sun/fortress/Shell.java
+@@ -90,6 +90,35 @@ public final class Shell {
+         finalPhaseOrder = order;
+     }
+ 
++    public static PhaseOrder[] getPhaseOrder() {
++        return finalPhaseOrder;
++    }
++
++    /** The switches that this phase reads and that are on, each after a "+".  The first phase stands for the parse too. */
++    public static String switches(PhaseOrder phase) {
++        CompileProperties p = compileProperties;
++        switch (phase) {
++        case PREDISAMBIGUATEDESUGAR:
++            return on(p.macro, "macro") + on(getChainExprDesugaring(), "chainexpr") +
++                   on(p.extendsObject_pre_desugar, "extendsobject") + on(p.assignment_pre_desugar, "preassignment");
++        case PRETYPECHECKDESUGAR:
++            return on(getAssignmentDesugaring(), "assignment") + on(p.assignment_pre_desugar, "preassignment") +
++                   on(p.compiled_expr_desugarer, "compiledexpr");
++        case TYPECHECK:
++            return p.type_check ? "+check" + on(p.use_scala, "scala") + on(p.test_coercion, "testcoercion") +
++                                  on(p.compiled_expr_desugarer, "compiledexpr") : "";
++        case DESUGAR:
++            return on(getCoercionDesugaring(), "coercion") + on(p.getter_setter_desugar, "getset") +
++                   on(p.compiled_expr_desugarer, "compiledexpr");
++        default:
++            return "";
++        }
++    }
++
++    private static String on(boolean on, String name) {
++        return on ? "+" + name : "";
++    }
++
+     /**
+      * This is used to communicate, clumsily, with parsers generated by syntax expansion.
+      * The interface should be improved.
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+index 1c0ab9df82..40093e8753 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+@@ -265,10 +265,6 @@ public class NamingCzar {
+         return "_" + Integer.toString(s.hashCode()&0x7fffffff,16);
+     }
+ 
+-    public static String deCaseName(PathTaggedApiName ptan) {
+-        return deCaseName(ptan.name, ptan.source_path);
+-    }
+-
+     public static String deCaseName(APIName s, String sourcePath) {
+         return s + "-" + Integer.toString(sourcePath.hashCode()&0x7fffffff,16);
+     }
+@@ -281,14 +277,6 @@ public class NamingCzar {
+         return ProjectProperties.compFileName(passedPwd,  deCaseName(name, sourcePath));
+     }
+ 
+-    public static String dependenceFileNameForCompAst(APIName name, String sourcePath) {
+-        return ProjectProperties.compFileName(ProjectProperties.ANALYZED_CACHE_DEPENDS_DIR, deCaseName(name, sourcePath));
+-    }
+-
+-    public static String dependenceFileNameForApiAst(APIName name, String sourcePath) {
+-        return ProjectProperties.apiFileName(ProjectProperties.ANALYZED_CACHE_DEPENDS_DIR, deCaseName(name, sourcePath));
+-    }
+-
+     /* Converting names of Fortress entities into Java entities.
+      *
+      1. FortressLibrary.ZZ32
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/PathTaggedApiName.java b/ProjectFortress/src/com/sun/fortress/compiler/PathTaggedApiName.java
+deleted file mode 100644
+index 3da4bb4987..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/PathTaggedApiName.java
++++ /dev/null
+@@ -1,43 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2009, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-package com.sun.fortress.compiler;
+-
+-import com.sun.fortress.nodes.APIName;
+-import com.sun.fortress.useful.MagicNumbers;
+-
+-public final class PathTaggedApiName implements Comparable<PathTaggedApiName> {
+-    final String source_path;
+-    final APIName name;
+-    public PathTaggedApiName(String source_path, APIName name) {
+-        this.name = name;
+-        this.source_path = source_path.intern();
+-    }
+-    public int hashCode() {
+-        return source_path.hashCode() + MagicNumbers.a * name.hashCode();
+-    }
+-    public boolean equals(Object o) {
+-        if (o instanceof PathTaggedApiName) {
+-            PathTaggedApiName p = (PathTaggedApiName) o;
+-            return name.equals(p.name) && source_path.equals(p.source_path);
+-        }
+-        return false;
+-    }
+-    @Override
+-    public int compareTo(PathTaggedApiName p) {
+-        int x = 0;
+-        if (source_path != p.source_path) 
+-            x = source_path.compareTo(p.source_path);
+-        if (x != 0)
+-            return x;
+-        return name.getText().compareTo(p.name.getText());
+-    }
+-    
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index f32696b5b3..3bdc389ca4 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -10,9 +10,7 @@
+ ******************************************************************************/
+ package com.sun.fortress.compiler.codegen;
+ 
+-import java.io.BufferedOutputStream;
+-import java.io.FileNotFoundException;
+-import java.io.FileOutputStream;
++import java.io.File;
+ import java.io.IOException;
+ import java.math.BigInteger;
+ import java.util.ArrayList;
+@@ -163,6 +161,8 @@ import com.sun.fortress.nodes_util.NodeFactory;
+ import com.sun.fortress.nodes_util.NodeUtil;
+ import com.sun.fortress.nodes_util.SourceLoc;
+ import com.sun.fortress.nodes_util.Span;
++import com.sun.fortress.repository.CacheBasedRepository;
++import com.sun.fortress.repository.FortressRepository;
+ import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.runtimeSystem.BAlongTree;
+ import com.sun.fortress.runtimeSystem.InitializedInstanceField;
+@@ -196,6 +196,7 @@ import com.sun.fortress.useful.SwappedList;
+ import com.sun.fortress.useful.TopSort;
+ import com.sun.fortress.useful.TopSortItemImpl;
+ import com.sun.fortress.useful.Useful;
++import com.sun.fortress.useful.WholeFile;
+ 
+ import edu.rice.cs.plt.collect.IndexedRelation;
+ import edu.rice.cs.plt.collect.Relation;
+@@ -412,6 +413,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+     }
+ 
+ 
++    /* The component's jar, there once its last class is written. */
++    private final WholeFile jar;
++    /* The other components' trees, as the repository has them. */
++    private final NumeralCoercionFold.Components trees;
++
++    /** Leaves no jar where the component's code stopped short; nothing where its jar is written. */
++    public void giveUpJar() {
++        try {
++            jar.giveUp();
++        } catch (IOException e) {
++            throw new RuntimeException(e);
++        }
++    }
++
+     // Create a fresh codegen object for a nested scope.  Technically,
+     // we ought to be able to get by with a single lexEnv, because
+     // variables ought to be unique by location etc.  But in practice
+@@ -463,12 +478,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         this.receivedFnRef = c.receivedFnRef;
+         this.receivedArrow = c.receivedArrow;
+         this.rewrittenSets = c.rewrittenSets;
++        this.jar = c.jar;
++        this.trees = c.trees;
+     }
+ 
+     public CodeGen(Component c,
+                    TypeAnalyzer ta, ParallelismAnalyzer pa, FreeVariables fv,
+-                   FreeVarTypes fvt, ComponentIndex ci, GlobalEnvironment env) {
++                   FreeVarTypes fvt, ComponentIndex ci, GlobalEnvironment env,
++                   final FortressRepository repository) {
+         component = c;
++        trees = repository::getTree;
+         rewrittenSets = new HashMap<String, RewrittenSet>();
+         localFunctionNames = new HashSet<String>();
+         closureClassNames = new HashSet<String>();
+@@ -477,12 +496,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         openedSizeTables = new int[1];
+         taskClasses = new int[1];
+         packageAndClassName = NamingCzar.javaPackageClassForApi(c.getName());
+-        String dotted = NamingCzar.javaPackageClassForApi(c.getName(), ".");
+         JarOutputStream jos;
+         try {
+-            jos = new JarOutputStream(new BufferedOutputStream( new FileOutputStream(NamingCzar.cache + dotted + ".jar")));
+-        } catch (FileNotFoundException e) {
+-            throw new RuntimeException(e);
++            File file = CacheBasedRepository.jar(c.getName());
++            file.delete();   // a compile that stops leaves no jar, not an earlier compile's
++            jar = new WholeFile(file);
++            jos = new JarOutputStream(jar);
+         } catch (IOException e) {
+             throw new RuntimeException(e);
+         }
+@@ -9972,7 +9991,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      * value, boxed as the place's type is.
+      */
+     private boolean emitFoldedNumeral(_RewriteFnApp x, String desc) {
+-        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component);
++        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component, trees);
+         if (k == null) return false;
+         String prim = k instanceof Integer ? NamingCzar.descInt : k instanceof Long ? NamingCzar.descLong
+                     : k instanceof Float ? NamingCzar.descFloat : NamingCzar.descDouble;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
+index c9fa8f0262..bb5d0fcc79 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
+@@ -1,6 +1,5 @@
+ package com.sun.fortress.compiler.codegen;
+ 
+-import java.io.File;
+ import java.lang.reflect.InvocationTargetException;
+ import java.lang.reflect.Method;
+ import java.lang.reflect.Modifier;
+@@ -10,13 +9,9 @@ import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+-import java.util.concurrent.ConcurrentHashMap;
+ 
+-import com.sun.fortress.compiler.NamingCzar;
+ import com.sun.fortress.nodes.*;
+-import com.sun.fortress.nodes_util.ASTIO;
+ import com.sun.fortress.nodes_util.NodeUtil;
+-import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.runtimeSystem.Naming;
+ 
+ import edu.rice.cs.plt.tuple.Option;
+@@ -88,48 +83,14 @@ public final class NumeralCoercionFold {
+         return value instanceof Integer || value instanceof Long || value instanceof Float || value instanceof Double;
+     }
+ 
+-    private static final Map<String, Object[]> analyzed = new ConcurrentHashMap<String, Object[]>();
+-
+-    /**
+-     * Each component's analyzed tree: the component in compilation, given, and
+-     * any other read from the analyzed cache, as the repository loads one,
+-     * where the cache holds an entry no older than its source. A stale or
+-     * missing entry gives null: the fold never compiles a component.
+-     */
+-    public static Components components(final Component current) {
+-        return new Components() {
+-            public Component get(APIName api) {
+-                if (current != null && current.getName().getText().equals(api.getText())) return current;
+-                return cached(api);
+-            }
+-        };
+-    }
+-
+-    private static Component cached(APIName api) {
+-        try {
+-            File source = ProjectProperties.SOURCE_PATH.findFile(api.getText() + "." + ProjectProperties.COMP_SOURCE_SUFFIX);
+-            String sourcePath = source.getCanonicalPath();
+-            String entry = NamingCzar.cachedPathNameForCompAst(ProjectProperties.ANALYZED_CACHE_DIR, sourcePath, api);
+-            File f = new File(entry);
+-            if (!f.exists() || f.lastModified() < source.lastModified()) return null;
+-            Object[] memo = analyzed.get(entry);
+-            if (memo != null && ((Long) memo[0]).longValue() == f.lastModified()) return (Component) memo[1];
+-            Option<CompilationUnit> cu = ASTIO.readJavaAst(entry);
+-            if (cu.isNone() || !(cu.unwrap() instanceof Component)) return null;
+-            analyzed.put(entry, new Object[] { Long.valueOf(f.lastModified()), cu.unwrap() });
+-            return (Component) cu.unwrap();
+-        } catch (Exception e) {
+-            return null;
+-        }
+-    }
+-
+     /**
+      * The constant of a numeral's place: the value of the coercion that ref
+      * names, at the four numbers of its static arguments, where it is a JVM
+      * int, long, float or double of the representation of the coercion's
+-     * declared result; null otherwise.
++     * declared result; null otherwise. The coercion lies in the component in
++     * compilation or in another.
+      */
+-    public static Object fold(FnRef ref, Expr numeral, Component current) {
++    public static Object fold(FnRef ref, Expr numeral, final Component current, final Components others) {
+         boolean point = numeral instanceof FloatLiteralExpr;
+         int k = point ? 4 : 3;
+         List<StaticArg> sargs = ref.getStaticArgs();
+@@ -140,7 +101,7 @@ public final class NumeralCoercionFold {
+             if (b == null) return null;
+             numbers.add(b);
+         }
+-        Components cs = components(current);
++        Components cs = api -> current.getName().getText().equals(api.getText()) ? current : others.get(api);
+         Component c = componentOf(ref, cs, current);
+         if (c == null) return null;
+         FnDecl d = numeralCoercion(c, ref.getOriginalName().getText(), point, sargs.size());
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java
+index e7bfc3091c..2533980cdf 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java
+@@ -9,6 +9,7 @@ import java.util.Map;
+ 
+ import com.sun.fortress.compiler.NamingCzar;
+ import com.sun.fortress.compiler.codegen.NumeralCoercionFold;
++import com.sun.fortress.compiler.phases.PhaseOrder;
+ import com.sun.fortress.nodes.APIName;
+ import com.sun.fortress.nodes.Component;
+ import com.sun.fortress.nodes.Expr;
+@@ -38,13 +39,14 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
+         if (prelude != null) return prelude;
+         // The compiled path's library names, before any class reads them.
+         com.sun.fortress.Shell.useCompilerLibraries();
+-        components = NumeralCoercionFold.components(null);
++        com.sun.fortress.Shell.setTypeChecking(true);
++        com.sun.fortress.Shell.setPhaseOrder(PhaseOrder.compilerPhaseOrder);
++        components = com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH)::getTree;
+         prelude = components.get(api("CompilerBuiltin"));
+         if (prelude == null) {
+             String lib = ProjectProperties.BASEDIR + "LibraryBuiltin/";
+             com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "AnyType.fss" });
+             com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "CompilerBuiltin.fss" });
+-            components = NumeralCoercionFold.components(null);
+             prelude = components.get(api("CompilerBuiltin"));
+         }
+         assertNotNull("the analyzed prelude, CompilerBuiltin", prelude);
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java b/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java
+index 80f64ce070..847c4caf73 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/phases/CodeGenerationPhase.java
+@@ -29,6 +29,7 @@ import com.sun.fortress.nodes.APIName;
+ import com.sun.fortress.nodes.Component;
+ import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
+ import com.sun.fortress.repository.ForeignJava;
++import com.sun.fortress.repository.FortressRepository;
+ import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.scala_src.typechecker.TraitTable;
+ import com.sun.fortress.useful.BASet;
+@@ -58,8 +59,11 @@ public class CodeGenerationPhase extends Phase {
+      */
+     public static final int debugOverloading = 0;
+ 
+-    public CodeGenerationPhase(Phase parentPhase) {
++    private final FortressRepository repository;
++
++    public CodeGenerationPhase(Phase parentPhase, FortressRepository repository) {
+         super(parentPhase);
++        this.repository = repository;
+     }
+ 
+ 
+@@ -192,8 +196,12 @@ public class CodeGenerationPhase extends Phase {
+             component.accept(pa);
+             pa.printTable();
+ 
+-            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
+-            component.accept(c);
++            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
++            try {
++                component.accept(c);
++            } finally {
++                c.giveUpJar();
++            }
+         }
+ 
+         return new AnalyzeResult(previous.apis(),
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java b/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java
+index 2caf29817f..8e6eded0c5 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java
+@@ -11,6 +11,7 @@
+ 
+ package com.sun.fortress.compiler.phases;
+ 
++import com.sun.fortress.Shell;
+ import com.sun.fortress.compiler.GlobalEnvironment;
+ import com.sun.fortress.exceptions.InterpreterBug;
+ import com.sun.fortress.exceptions.StaticError;
+@@ -153,6 +154,17 @@ public enum PhaseOrder {
+   
+  
+ 
++    /**
++     * What a tree has been through after these phases: the name of each, but for the code generator's, which changes
++     * no tree, with the switches that it reads and that are on.
++     */
++    public static String treePhases(PhaseOrder[] order) {
++        StringBuilder s = new StringBuilder();
++        for (PhaseOrder p : order)
++            if (p != CODEGEN) s.append(s.length() == 0 ? "" : " ").append(p.name()).append(Shell.switches(p));
++        return s.toString();
++    }
++
+     public static Phase makePhaseOrder(PhaseOrder[] order,
+             FortressRepository repository,
+             GlobalEnvironment env,
+@@ -162,7 +174,8 @@ public enum PhaseOrder {
+         Phase phase = new EmptyPhase(env, apis, components, lastModified);
+         
+         for (int i = 0; i < order.length; i++) {
+-            phase = order[i].makePhaseOrderHelper(phase);
++            phase = order[i] == CODEGEN ? new CodeGenerationPhase(phase, repository)
++                  : order[i].makePhaseOrderHelper(phase);
+         }
+         
+         return phase;
+@@ -206,8 +219,6 @@ public enum PhaseOrder {
+                 return new OverloadRewritingForInterpreterPhase(phase);
+             case ENVGEN:
+                 return new EnvGenerationPhase(phase);
+-            case CODEGEN:
+-                return new CodeGenerationPhase(phase);
+             default:
+                 return InterpreterBug.bug("Unknown static analysis phase: "
+                         + phaseName);
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java b/ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java
+index 560172406f..f23b91465a 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/env/ComponentWrapper.java
+@@ -25,9 +25,7 @@ import com.sun.fortress.nodes.*;
+ import com.sun.fortress.nodes_util.NodeFactory;
+ import com.sun.fortress.nodes_util.NodeUtil;
+ import com.sun.fortress.nodes_util.Span;
+-import com.sun.fortress.repository.DerivedFiles;
+ import com.sun.fortress.repository.GraphRepository;
+-import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.useful.BASet;
+ import com.sun.fortress.useful.Useful;
+ import edu.rice.cs.plt.tuple.Option;
+@@ -42,8 +40,6 @@ public class ComponentWrapper extends NonApiWrapper {
+      * Next three lines are for the "cache" of rewritten ASTs
+      */
+ 
+-    private final DerivedFiles<CompilationUnit> componentCache;
+-
+     public static boolean noCache;
+     private final GraphRepository graphRepository;
+     Component transformed;
+@@ -52,8 +48,7 @@ public class ComponentWrapper extends NonApiWrapper {
+ 
+     private Component getCached(ComponentIndex comp) {
+         if (cacheDisabled) return null;
+-        else return (Component) componentCache.get(graphRepository.pathTaggedComponent(comp.ast().getName()),
+-                                                   comp.modifiedDate());
++        else return graphRepository.getRewritten(comp.ast().getName());
+     }
+ 
+     // called from evalComponent
+@@ -64,7 +59,6 @@ public class ComponentWrapper extends NonApiWrapper {
+         super((Component) comp.ast(), linker, implicitLibs);
+         cacheDisabled = noCache;
+         graphRepository = gr;
+-        componentCache = gr.getDerivedComponentCache(ProjectProperties.INTERPRETER_CACHE_DIR);
+         transformed = getCached(comp);
+     }
+ 
+@@ -93,7 +87,6 @@ public class ComponentWrapper extends NonApiWrapper {
+                             GraphRepository gr) {
+         super((Component) comp.ast(), api_list, linker, implicitLibs);
+         cacheDisabled = noCache;
+-        componentCache = gr.getDerivedComponentCache(ProjectProperties.INTERPRETER_CACHE_DIR);
+         graphRepository = gr;
+         transformed = getCached(comp);
+     }
+@@ -109,13 +102,13 @@ public class ComponentWrapper extends NonApiWrapper {
+             cu = (Component) RewriteInPresenceOfTypeInfoVisitor.Only.visit(comp_unit);
+             transformed = (Component) desugarer.visit(cu); // Rewrites cu!
+             if (!cacheDisabled) {
+-                componentCache.put(graphRepository.pathTaggedComponent(transformed.getName()), transformed);
++                graphRepository.addRewritten(transformed.getName(), transformed);
+             }
+         }
+ 
+         if (!cacheDisabled && exportsMain(transformed)) {
+             // It's not a library, no point keeping this copy in memory.
+-            componentCache.forget(graphRepository.pathTaggedComponent(transformed.getName()));
++            graphRepository.forgetRewritten(transformed.getName());
+         }
+         cu = transformed;
+         getEnvBuilder().visit(cu);
+diff --git a/ProjectFortress/src/com/sun/fortress/linker/Linker.java b/ProjectFortress/src/com/sun/fortress/linker/Linker.java
+index 583d30b9a8..8d03de86c2 100644
+--- a/ProjectFortress/src/com/sun/fortress/linker/Linker.java
++++ b/ProjectFortress/src/com/sun/fortress/linker/Linker.java
+@@ -209,14 +209,17 @@ public final class Linker {
+ 	/**
+ 	 * Use this function to apply the linking rewrites. This function will update the linking for 
+ 	 * all the components in the repository.
++	 * @return The components whose jars were written anew.
+ 	 */
+-	public static void linkAll() {
++	public static List<APIName> linkAll() {
+ 		
+-		Set<APIName> cmps = rewrites.keySet();
++		List<APIName> cmps = new ArrayList<APIName>(rewrites.keySet());
+ 		
+ 		for (APIName cmp: cmps)
+ 			linkMyComponent(cmp);
+ 		
++		return cmps;
++		
+ 	}
+ 	
+ 	private static void linkMyComponent(APIName component) {
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/ASTIO.java b/ProjectFortress/src/com/sun/fortress/nodes_util/ASTIO.java
+index c2aecb603b..32f52a8f6c 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes_util/ASTIO.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes_util/ASTIO.java
+@@ -119,21 +119,6 @@ public class ASTIO {
+         finally { fout.close(); }
+     }
+ 
+-    public static void deleteJavaAst(String fileName) throws IOException {
+-        try {
+-            File target = new File(fileName);
+-            if (!target.exists()) {
+-                System.err.println("File " + fileName + "not found!");
+-                return;
+-            }
+-            if (!target.delete())
+-                System.err.println("Failed to delete " + fileName);
+-        } catch (SecurityException e) {
+-            System.err.println("Unable to delete " + fileName + "("
+-                               + e.getMessage() + ")");
+-        }
+-    }
+-
+     /**
+      * @param reportedFileName
+      * @param br
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java b/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
+index b6d7c72cd9..98802e867d 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
+@@ -16,7 +16,6 @@ import com.sun.fortress.compiler.environments.SimpleClassLoader;
+ import com.sun.fortress.compiler.index.ApiIndex;
+ import com.sun.fortress.compiler.index.ComponentIndex;
+ import com.sun.fortress.exceptions.shell.RepositoryError;
+-import com.sun.fortress.exceptions.shell.ShellException;
+ import com.sun.fortress.nodes.APIName;
+ import com.sun.fortress.nodes.Api;
+ import com.sun.fortress.nodes.CompilationUnit;
+@@ -25,18 +24,14 @@ import com.sun.fortress.nodes_util.ASTIO;
+ import com.sun.fortress.nodes_util.NodeComparator;
+ import com.sun.fortress.nodes_util.NodeUtil;
+ import com.sun.fortress.repository.graph.ApiGraphNode;
+-import com.sun.fortress.repository.graph.ComponentGraphNode;
++import com.sun.fortress.repository.graph.GraphNode;
+ import com.sun.fortress.scala_src.typechecker.IndexBuilder;
+ import com.sun.fortress.useful.BATree;
+ import com.sun.fortress.useful.Debug;
+-import com.sun.fortress.exceptions.*;
+-import edu.rice.cs.plt.tuple.Option;
++import com.sun.fortress.useful.WholeFile;
+ 
+ import java.io.File;
+-import java.io.FileNotFoundException;
+ import java.io.IOException;
+-import java.io.FileInputStream;
+-import java.nio.charset.Charset;
+ import java.util.HashMap;
+ import java.util.Map;
+ 
+@@ -62,58 +57,101 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         return components;
+     }
+ 
+-    public ApiIndex getApi(APIName name, String sourcePath) throws FileNotFoundException, IOException {
+-        ApiIndex ci = apis.get(name);
+-        if (ci != null) return ci;
+-        String s = apiFileName(name, sourcePath);
++    /* The files of an entry: a unit's tree in this repository's folder, which its record lies beside, and a
++     * component's jar.
++     */
+ 
+-        File f = new File(s);
+-        if (!f.exists()) {
+-            throw new FileNotFoundException(s);
++    String file(GraphNode node) {
++        return node instanceof ApiGraphNode
++               ? NamingCzar.cachedPathNameForApiAst(pwd, node.getSourcePath(), node.getName())
++               : NamingCzar.cachedPathNameForCompAst(pwd, node.getSourcePath(), node.getName());
++    }
++
++    public static File jar(APIName component) {
++        return new File(ProjectProperties.BYTECODE_CACHE_DIR, NamingCzar.javaPackageClassForApi(component, ".") + ".jar");
++    }
++
++    /* What this JVM made or read of the entries, by their files.  It stands for the files: whether an entry counts is
++     * asked of the repository (GraphRepository.counts) each time. */
++    private static final class Entry {
++        final CacheRecord record;
++        final CompilationUnit tree;
++
++        Entry(CacheRecord record, CompilationUnit tree) {
++            this.record = record;
++            this.tree = tree;
+         }
+-        Option<CompilationUnit> candidate = ASTIO.readJavaAst(s);
+-        if (candidate.isNone()) {
+-            throw new RepositoryError("Could not deserialize contents of repository file " + s);
++    }
++
++    private final Map<String, Entry> entries = new HashMap<String, Entry>();
++
++    /* The entry's record, or null where there is none. */
++    CacheRecord record(String file) {
++        Entry e = entries.get(file);
++        return e != null ? e.record : CacheRecord.read(new File(file + CacheRecord.SUFFIX));
++    }
++
++    /* The entry's tree, or null where it cannot be read. */
++    CompilationUnit getTree(String file) {
++        Entry e = entries.get(file);
++        if (e == null) {
++            try {
++                e = new Entry(CacheRecord.read(new File(file + CacheRecord.SUFFIX)), ASTIO.readJavaAst(file).unwrap());
++            }
++            catch (IOException x) {
++                return null;
++            }
++            catch (RuntimeException x) {
++                return null;
++            }
++            entries.put(file, e);
+         }
+-        ci = (ApiIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
+-                                                              f.lastModified(), true);
+-        apis.put(name, ci);
+-        return ci;
++        return e.tree;
+     }
+ 
+-    public ComponentIndex getComponent(APIName name, String sourcePath) throws FileNotFoundException, IOException {
+-        ComponentIndex ci = components.get(name);
+-        if (ci != null) return ci;
+-        String s = compFileName(name, sourcePath);
++    ApiIndex getApi(APIName name, String file) {
++        CompilationUnit tree = getTree(file);
++        ApiIndex api = apis.get(name);
++        if (tree != null && (api == null || api.ast() != tree))
++            apis.put(name, api = (ApiIndex) IndexBuilder.buildCompilationUnitIndex(tree, new File(file).lastModified(), true));
++        return tree == null ? null : api;
++    }
++
++    ComponentIndex getComponent(APIName name, String file) {
++        CompilationUnit tree = getTree(file);
++        ComponentIndex component = components.get(name);
++        if (tree != null && (component == null || component.ast() != tree))
++            components.put(name, component = (ComponentIndex) IndexBuilder.buildCompilationUnitIndex(tree, new File(file).lastModified(), false));
++        return tree == null ? null : component;
++    }
+ 
+-        File f = new File(s);
+-        if (!f.exists()) {
+-            throw new FileNotFoundException(s);
++    /* Write the entry: no record, then the tree, then the record, so that a run that is killed leaves none that counts. */
++    void write(String file, CacheRecord record, CompilationUnit tree) throws IOException {
++        new File(file + CacheRecord.SUFFIX).delete();
++        WholeFile out = new WholeFile(new File(file));
++        try {
++            ASTIO.writeJavaAst(tree, file, out);
++            out.close();
+         }
+-        Option<CompilationUnit> candidate = ASTIO.readJavaAst(s);
+-        if (candidate.isNone()) {
+-            throw new RepositoryError("Could not deserialize contents of repository file " + s);
++        finally {
++            out.giveUp();
+         }
+-        ci = (ComponentIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
+-                                                                    f.lastModified(), false);
+-        components.put(name, ci);
+-        return ci;
++        setRecord(file, record.with("tree", String.valueOf(new File(file).length())), tree);
++    }
+ 
++    void setRecord(String file, CacheRecord record, CompilationUnit tree) throws IOException {
++        record.write(new File(file + CacheRecord.SUFFIX));
++        entries.put(file, new Entry(record, tree));
+     }
+ 
+-    public void addApi(APIName name, ApiIndex def, String sourcePath) {
+-        CompilationUnit ast = def.ast();
+-        checkName(name, ast);
++    void forget(String file) {
++        entries.remove(file);
++    }
+ 
++    public void addApi(APIName name, ApiIndex def) {
++        checkName(name, def.ast());
+         Debug.debug(Debug.Type.REPOSITORY, 2, "Api ", name, " created at ", def.modifiedDate());
+         apis.put(name, def);
+-
+-        try {
+-            ASTIO.writeJavaAst(ast, apiFileName(ast.getName(), sourcePath));
+-        }
+-        catch (IOException e) {
+-            throw new ShellException(e);
+-        }
+     }
+ 
+     private void checkName(APIName name, CompilationUnit ast) throws RepositoryError {
+@@ -124,87 +162,28 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         }
+     }
+ 
+-    public void addComponent(APIName name, ComponentIndex def, String sourcePath) {
+-        CompilationUnit ast = def.ast();
+-        checkName(name, ast);
++    public void addComponent(APIName name, ComponentIndex def) {
++        checkName(name, def.ast());
+         Debug.debug(Debug.Type.REPOSITORY, 2, "addComponent: Component ", name, " created at ", def.modifiedDate());
+         // Cache component for quick retrieval.
+         components.put(name, def);
+-
+-        try {
+-            ASTIO.writeJavaAst(ast, compFileName(ast.getName(), sourcePath));
+-        }
+-        catch (IOException e) {
+-            throw new ShellException(e);
+-        }
+-    }
+-
+-    public void deleteApi(APIName name) {
+-        apis.remove(name);
+     }
+ 
+-    public void deleteComponent(APIName name) {
++    public void deleteComponent(APIName name, String file, boolean andTheFileToo) {
+         components.remove(name);
++        forget(file);
+         SimpleClassLoader.reloadEnvironment(NodeUtil.nameString(name));
+-    }
+-
+-    private String compFileName(APIName name, String sourcePath) {
+-        return NamingCzar.cachedPathNameForCompAst(pwd, sourcePath, name);
+-    }
+-
+-    private String apiFileName(APIName name, String sourcePath) {
+-        return NamingCzar.cachedPathNameForApiAst(pwd, sourcePath, name);
+-    }
+-
+-    private long dateFromFile(APIName name, String s, String tag) throws FileNotFoundException {
+-        File f = new File(s);
+-        if (!f.exists()) throw new FileNotFoundException(tag + name.toString() + " (file " + s + ")");
+-        return f.lastModified();
+-    }
+-
+-    public long getModifiedDateForApi(ApiGraphNode node) throws FileNotFoundException {
+-        APIName name = node.getName();
+-        String sourcePath = node.getSourcePath();
+-        ApiIndex i = apis.get(name);
+-
+-        if (i != null) {
+-            Debug.debug(Debug.Type.REPOSITORY, 2, "Cached modified date for api ", name, " is ", i.modifiedDate());
+-            return i.modifiedDate();
+-        }
+-
+-        String s = apiFileName(name, sourcePath);
+-        String tag = "API ";
+-        return dateFromFile(name, s, tag);
+-    }
+-
+-    public long getModifiedDateForComponent(ComponentGraphNode node) throws FileNotFoundException {
+-        APIName name = node.getName();
+-        String sourcePath = node.getSourcePath();
+-
+-        ComponentIndex i = components.get(name);
+-        if (i != null) {
+-            Debug.debug(Debug.Type.REPOSITORY,
+-                        2,
+-                        "Cached modified date for component ",
+-                        name,
+-                        " is ",
+-                        i.modifiedDate());
+-            return i.modifiedDate();
++        if (andTheFileToo) {
++            new File(file + CacheRecord.SUFFIX).delete();
++            new File(file).delete();
+         }
+-
+-        String s = compFileName(name, sourcePath);
+-        String tag = "Component ";
+-        return dateFromFile(name, s, tag);
+     }
+ 
+     public void clear() {
+-        for (APIName apiName : apis.keySet()) {
+-            deleteApi(apiName);
+-        }
+-        for (APIName componentName : components.keySet()) {
+-            deleteComponent(componentName);
+-        }
++        for (APIName component : components.keySet()) SimpleClassLoader.reloadEnvironment(NodeUtil.nameString(component));
++        apis.clear();
++        components.clear();
++        entries.clear();
+     }
+-        
+ 
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/CacheRecord.java b/ProjectFortress/src/com/sun/fortress/repository/CacheRecord.java
+new file mode 100644
+index 0000000000..6807a3bac2
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/repository/CacheRecord.java
+@@ -0,0 +1,85 @@
++package com.sun.fortress.repository;
++
++import java.io.File;
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.util.ArrayList;
++import java.util.List;
++
++import com.sun.fortress.useful.WholeFile;
++
++/**
++ * What an entry of the caches says of itself: by what it was made, from what, and how far. It is a text file beside the
++ * entry's tree, one line for each thing, a kind and then what the kind says:
++ *
++ *   build STAMP              the implementation, as the build stamps it
++ *   library APIS             the root apis of the library that was selected
++ *   phases PHASES            the phases that the tree has been through, with their switches (PhaseOrder.treePhases)
++ *   tree SIZE                the size of the tree's file
++ *   source HASH SIZE DATE NAME   the unit's own source
++ *   read HASH SIZE DATE NAME     each other source that the tree rests on: every api that it names, at any depth, and
++ *                                the library's root apis
++ *   java HASH CLASS          each Java class that it or one of those apis imports, by its public methods
++ *   jar HASH SIZE DATE       the component's jar, where code was made
++ *
++ * The entry counts while each of its lines still holds, and GraphRepository.counts alone says so. It writes the tree
++ * and the jar first and the record last, each whole or not at all (WholeFile), so an entry with no whole record is none.
++ */
++final class CacheRecord {
++
++    static final String SUFFIX = ".rec";
++
++    /** The first line gives the form's version, and the last says that no line is missing. */
++    private static final String FIRST = "record 1", LAST = "end";
++
++    private final List<String> lines = new ArrayList<String>();
++
++    CacheRecord add(String kind, String text) {
++        lines.add(kind + " " + text);
++        return this;
++    }
++
++    /** The same record with this text in the place of the line of that kind, or with the line added. */
++    CacheRecord with(String kind, String text) {
++        CacheRecord r = new CacheRecord();
++        for (String l : lines) if (!kind(l).equals(kind)) r.lines.add(l);
++        return r.add(kind, text);
++    }
++
++    List<String> lines() {
++        return lines;
++    }
++
++    static String kind(String line) {
++        return line.substring(0, line.indexOf(' '));
++    }
++
++    static String text(String line) {
++        return line.substring(line.indexOf(' ') + 1);
++    }
++
++    /** The text of the record's line of this kind. */
++    String get(String kind) {
++        for (String l : lines) if (kind(l).equals(kind)) return text(l);
++        throw new IllegalArgumentException("No line " + kind + " in " + lines);
++    }
++
++    void write(File f) throws IOException {
++        WholeFile.write(f, FIRST + "\n" + String.join("\n", lines) + "\n" + LAST + "\n");
++    }
++
++    /** The record in the file, or null where there is none that is whole and of this form. */
++    static CacheRecord read(File f) {
++        try {
++            List<String> all = Files.readAllLines(f.toPath(), StandardCharsets.UTF_8);
++            int last = all.size() - 1;
++            if (last < 1 || !all.get(0).equals(FIRST) || !all.get(last).equals(LAST)) return null;
++            CacheRecord r = new CacheRecord();
++            r.lines.addAll(all.subList(1, last));
++            return r;
++        } catch (IOException e) {
++            return null;
++        }
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java b/ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java
+new file mode 100644
+index 0000000000..2ba6b30a55
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java
+@@ -0,0 +1,315 @@
++package com.sun.fortress.repository;
++
++import java.io.ByteArrayOutputStream;
++import java.io.File;
++import java.io.InputStream;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.attribute.FileTime;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.Enumeration;
++import java.util.List;
++import java.util.Map;
++import java.util.TreeSet;
++import java.util.jar.JarEntry;
++import java.util.jar.JarFile;
++
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassVisitor;
++import org.objectweb.asm.ClassWriter;
++import org.objectweb.asm.MethodVisitor;
++import org.objectweb.asm.Opcodes;
++
++import com.sun.fortress.Shell;
++import com.sun.fortress.compiler.NamingCzar;
++import com.sun.fortress.nodes_util.NodeFactory;
++import com.sun.fortress.useful.TestCaseWrapper;
++
++/**
++ * An entry of the caches is used only if a new compile would make the same one now: after each command the jar is the
++ * one of the program that was compiled last, and an entry that cannot be used is made again.
++ */
++public class CacheRecordsJUTest extends TestCaseWrapper {
++
++    private static final String TMP = new File(System.getProperty("java.io.tmpdir")).getAbsolutePath();
++    private static int folders = 0;
++
++    /** A new folder for a test's sources. */
++    private static File folder(String name) {
++        File f = new File(new File(TMP, "CacheRecordsJUTest-" + System.nanoTime() + "-" + folders++), name);
++        assertTrue("a scratch folder", f.mkdirs());
++        return f;
++    }
++
++    private static File write(File dir, String name, String... lines) throws Exception {
++        File f = new File(dir, name);
++        Files.write(f.toPath(), Arrays.asList(lines), StandardCharsets.UTF_8);
++        return f;
++    }
++
++    private static File program(File dir, String name, String prints) throws Exception {
++        return write(dir, name + ".fss", "component " + name, "export Executable", "run(): () = println(\"" + prints + "\")", "end");
++    }
++
++    /** The exit code of the command, run in this JVM. */
++    private static int fortress(String command, File src) throws Throwable {
++        Shell.useCompilerLibraries();
++        return Shell.subMain(new String[] { command, src.getPath() });
++    }
++
++    private static void compiles(String when, File src) throws Throwable {
++        assertEquals("the exit code of the compile " + when, 0, fortress("compile", src));
++    }
++
++    private static File jar(String component) {
++        return new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar");
++    }
++
++    /** The strings that the component's classes load, and the owners of the methods that they call. */
++    private static TreeSet<String> code(String component) throws Exception {
++        final TreeSet<String> found = new TreeSet<String>();
++        if (!jar(component).exists()) return found;
++        JarFile jar = new JarFile(jar(component));
++        try {
++            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
++                JarEntry e = es.nextElement();
++                if (!e.getName().endsWith(".class")) continue;
++                InputStream in = jar.getInputStream(e);
++                new ClassReader(in).accept(new ClassVisitor(Opcodes.ASM9) {
++                    public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
++                        return new MethodVisitor(Opcodes.ASM9) {
++                            public void visitLdcInsn(Object k) {
++                                if (k instanceof String) found.add((String) k);
++                            }
++                            public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
++                                found.add(owner);
++                            }
++                        };
++                    }
++                }, 0);
++                in.close();
++            }
++        } finally {
++            jar.close();
++        }
++        return found;
++    }
++
++    private static void prints(String when, String text, String component) throws Exception {
++        assertTrue("the text \"" + text + "\" in " + component + "'s jar " + when + ": " + code(component), code(component).contains(text));
++    }
++
++    /** The component's tree in one of the folders of trees. */
++    private static File tree(String cache, File src) throws Exception {
++        String name = src.getName().substring(0, src.getName().length() - 4);
++        return new File(NamingCzar.cachedPathNameForCompAst(cache, src.getCanonicalPath(), NodeFactory.makeAPIName(NodeFactory.testSpan, name)));
++    }
++
++    private static void cutInHalf(File f) throws Exception {
++        assertTrue("the entry " + f, f.length() > 0);
++        byte[] b = Files.readAllBytes(f.toPath());
++        Files.write(f.toPath(), Arrays.copyOf(b, b.length / 2));
++    }
++
++    /** What a command prints that is run in a JVM of its own, or a script, over this JVM's caches, and its exit code. */
++    private static String[] run(File dir, List<String> command, String... environment) throws Exception {
++        ProcessBuilder b = new ProcessBuilder(command).directory(dir).redirectErrorStream(true);
++        Map<String, String> env = b.environment();
++        env.remove("JAVA_TOOL_OPTIONS");
++        env.remove("FORTRESS_LIBRARY");
++        env.put("FORTRESS_HOME", ProjectProperties.FORTRESS_AUTOHOME);
++        env.put("FORTRESS_CACHES", ProjectProperties.CACHES);
++        env.put("JAVA_FLAGS", "-Xmx2g -Xss64m -Djava.io.tmpdir=" + TMP);
++        for (String s : environment) {
++            int i = s.indexOf('=');
++            if (i < 0) env.remove(s);
++            else env.put(s.substring(0, i), s.substring(i + 1));
++        }
++        Process p = b.start();
++        p.getOutputStream().close();
++        ByteArrayOutputStream out = new ByteArrayOutputStream();
++        p.getInputStream().transferTo(out);
++        // A JVM says which options it takes from the environment.
++        return new String[] { String.valueOf(p.waitFor()), out.toString("UTF-8").replaceAll("(?m)^Picked up .*\\R", "").trim() };
++    }
++
++    private static String bin(String script) {
++        return ProjectProperties.FORTRESS_AUTOHOME + "/bin/" + script;
++    }
++
++    /* R-757 */
++    public void testAnEditThatWasTypecheckedFirstIsCompiled() throws Throwable {
++        File src = program(folder("step"), "CacheStep", "before the edit");
++        compiles("of the program", src);
++        prints("before the edit", "before the edit", "CacheStep");
++        program(src.getParentFile(), "CacheStep", "after the edit");
++        assertEquals("the exit code of the typecheck", 0, fortress("typecheck", src));
++        compiles("after the typecheck", src);
++        prints("after an edit, a typecheck and a compile", "after the edit", "CacheStep");
++        assertTrue("the jar deleted", jar("CacheStep").delete());
++        compiles("with the jar gone", src);
++        prints("deleted and compiled again", "after the edit", "CacheStep");
++    }
++
++    /* R-1612 */
++    public void testTheLastCompiledOfTwoProgramsOfOneNameIsThere() throws Throwable {
++        File a = program(folder("a"), "CacheTwin", "the program of folder a");
++        File b = program(folder("b"), "CacheTwin", "the program of folder b");
++        compiles("of a", a);
++        compiles("of b", b);
++        prints("after b", "the program of folder b", "CacheTwin");
++        compiles("of a again", a);
++        prints("after a again", "the program of folder a", "CacheTwin");
++    }
++
++    /* R-1613 */
++    public void testASourceReplacedByAnOlderFileIsCompiled() throws Throwable {
++        File src = program(folder("older"), "CacheOlder", "the newer text");
++        compiles("of the newer text", src);
++        program(src.getParentFile(), "CacheOlder", "the older text");
++        Files.setLastModifiedTime(src.toPath(), FileTime.from(java.time.Instant.parse("2026-01-01T00:00:00Z")));
++        compiles("of the older text", src);
++        prints("after the older file took its place", "the older text", "CacheOlder");
++    }
++
++    /* R-1614 */
++    public void testAnEntryOfAnEarlierPhaseIsNotTakenAsFinished() throws Throwable {
++        File dir = folder("alias");
++        write(dir, "CacheLengths.fsi", "api CacheLengths", "type Len = ZZ32", "twice(n: Len): Len", "end");
++        File lengths = write(dir, "CacheLengths.fss", "component CacheLengths", "export CacheLengths", "type Len = ZZ32", "twice(n: Len): Len = n + n", "end");
++        File use = write(dir, "CacheUseLengths.fss", "component CacheUseLengths", "import CacheLengths.{...}", "export Executable",
++                         "run(): () = do", "  k: ZZ32 = twice(21)", "  println(k)", "end", "end");
++        assertEquals("the exit code of the disambiguate", 0, fortress("disambiguate", use));
++        compiles("of a component whose api was disambiguated", lengths);
++        compiles("of its user", use);
++    }
++
++    /* R-1615 */
++    public void testAnApiThatARootApiImportsIsReadByIt() throws Throwable {
++        // The library's CompilerBuiltin.fsi imports StandardTotalOrder from this copy, which lies nearer.
++        File dir = folder("Library");
++        File algebra = new File(dir, "CompilerAlgebra.fsi");
++        String text = new String(Files.readAllBytes(ProjectProperties.SOURCE_PATH.findFile("CompilerAlgebra.fsi").toPath()), StandardCharsets.UTF_8);
++        assertTrue("the trait in the library's api", text.contains("StandardTotalOrder"));
++        write(dir, "CompilerAlgebra.fsi", text);
++        File src = program(dir, "CacheRoots", "over a copy of CompilerAlgebra.fsi");
++        compiles("over the copy", src);
++        write(dir, "CompilerAlgebra.fsi", text.replace("StandardTotalOrder", "TotalOrder"));
++        assertFalse("the compile exits 0 with a name gone that a root api imports", fortress("compile", src) == 0);
++        write(dir, "CompilerAlgebra.fsi", text);
++        compiles("with the name back", src);
++    }
++
++    /* R-1616 */
++    public void testAnEntryCutInHalfIsMadeAgain() throws Throwable {
++        File src = program(folder("torn"), "CacheTorn", "whole");
++        compiles("of the program", src);
++        File tree = tree(ProjectProperties.ANALYZED_CACHE_DIR, src);
++        long whole = tree.length();
++        cutInHalf(tree);
++        compiles("over half of its tree", src);
++        assertEquals("the length of the tree", whole, tree.length());
++        prints("after half a tree", "whole", "CacheTorn");
++        cutInHalf(jar("CacheTorn"));
++        compiles("over half of its jar", src);
++        prints("after half a jar", "whole", "CacheTorn");
++    }
++
++    /* R-1616 */
++    public void testAnEntryOfWalkCutInHalfIsMadeAgain() throws Throwable {
++        File src = program(folder("walk"), "CacheTornWalk", "walked");
++        List<String> walk = Arrays.asList(bin("fortress"), "walk", src.getName());
++        assertEquals("walk", "0 walked", String.join(" ", run(src.getParentFile(), walk)));
++        for (String cache : new String[] { ProjectProperties.INTERPRETER_PARSED_CACHE_DIR, ProjectProperties.INTERPRETER_CACHE_DIR }) {
++            cutInHalf(tree(cache, src));
++            assertEquals("walk over half of its tree in " + cache, "0 walked", String.join(" ", run(src.getParentFile(), walk)));
++        }
++    }
++
++    /** The dates of the program's tree and jar. */
++    private static List<FileTime> written(File src, String component) throws Exception {
++        return Arrays.asList(Files.getLastModifiedTime(tree(ProjectProperties.ANALYZED_CACHE_DIR, src).toPath()),
++                             Files.getLastModifiedTime(jar(component).toPath()));
++    }
++
++    public void testAnUnchangedProgramIsNotCompiledAgain() throws Throwable {
++        File src = program(folder("same"), "CacheSame", "the same");
++        compiles("of the program", src);
++        List<FileTime> written = written(src, "CacheSame");
++        compiles("of the program again", src);
++        assertEquals("the dates of its tree and jar after a second compile", written, written(src, "CacheSame"));
++        assertEquals("the exit code of a typecheck", 0, fortress("typecheck", src));
++        assertEquals("the dates after a typecheck", written, written(src, "CacheSame"));
++        Files.setLastModifiedTime(src.toPath(), FileTime.fromMillis(System.currentTimeMillis() + 2000));
++        compiles("of the program with a later date and the same text", src);
++        assertEquals("the dates after the source's date alone changed", written, written(src, "CacheSame"));
++    }
++
++    public void testAnEntryCountsOnlyWithAWholeRecordOfThisBuild() throws Throwable {
++        File src = program(folder("record"), "CacheRecorded", "recorded");
++        compiles("of the program", src);
++        File record = new File(tree(ProjectProperties.ANALYZED_CACHE_DIR, src).getPath() + ".rec");
++        assertTrue("the record " + record, record.exists());
++        String whole = new String(Files.readAllBytes(record.toPath()), StandardCharsets.UTF_8);
++        for (String other : new String[] { null, whole.substring(0, whole.length() / 2), whole.replaceFirst("\nbuild .*", "\nbuild another") }) {
++            if (other == null) assertTrue(record.delete());
++            else Files.write(record.toPath(), other.getBytes(StandardCharsets.UTF_8));
++            List<FileTime> written = written(src, "CacheRecorded");
++            compiles("over the record " + other, src);
++            assertFalse("the program is not compiled again over the record " + other, written.equals(written(src, "CacheRecorded")));
++        }
++    }
++
++    /* R-1617 */
++    public void testARenamedHelperIsRefusedAtTheCompile() throws Throwable {
++        File dir = folder("helper");
++        File src = write(dir, "CacheBound.fss", "component CacheBound", "export Executable",
++                         "pick(n: ZZ32): ZZ32 = builtinPrimitive(\"com.sun.fortress.nativeHelpers.CacheProbeOps.pick\")",
++                         "run(): () = println(pick(41))", "end");
++        File helpers = new File(dir, "classes");
++        String classPath = helpers + File.pathSeparator + System.getProperty("java.class.path");
++        List<String> compile = Arrays.asList(System.getProperty("java.home") + "/bin/java", "-Xmx1g", "-Xss64m", "-Dfile.encoding=UTF-8",
++            "-Djava.io.tmpdir=" + TMP, "-Dfortress.caches=" + ProjectProperties.CACHES,
++            "-cp", classPath, "com.sun.fortress.Shell", "compile", src.getPath());
++        helper(helpers, "pick");
++        String[] first = run(dir, compile);
++        assertEquals("the compile with the helper: " + first[1], "0", first[0]);
++        helper(helpers, "choose");
++        String[] second = run(dir, compile);
++        assertTrue("the compile with the helper's method renamed, exit " + second[0] + ": " + second[1],
++                   !second[0].equals("0") && second[1].contains("names no static helper"));
++    }
++
++    /** A helper class with one method, from an int to an int. */
++    private static void helper(File dir, String method) throws Exception {
++        String name = "com/sun/fortress/nativeHelpers/CacheProbeOps";
++        ClassWriter w = new ClassWriter(0);
++        w.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC, name, null, "java/lang/Object", null);
++        MethodVisitor m = w.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, method, "(I)I", null, null);
++        m.visitCode();
++        m.visitVarInsn(Opcodes.ILOAD, 0);
++        m.visitInsn(Opcodes.IRETURN);
++        m.visitMaxs(1, 1);
++        m.visitEnd();
++        w.visitEnd();
++        File f = new File(dir, name + ".class");
++        f.getParentFile().mkdirs();
++        Files.write(f.toPath(), w.toByteArray());
++    }
++
++    /* R-1619 */
++    public void testTheLastCompilesLibraryGivesTheJar() throws Throwable {
++        File dir = folder("both");
++        write(dir, "CacheGreeting.fsi", "api CacheGreeting", "greet(name: String): String", "end");
++        File src = write(dir, "CacheGreeting.fss", "component CacheGreeting", "export CacheGreeting", "greet(name: String): String = \"hello \" || name", "end");
++        compiles("with the prelude", src);
++        TreeSet<String> prelude = code("CacheGreeting");
++        String[] one = run(dir, Arrays.asList(bin("fortress"), "compile", src.getName()), "FORTRESS_LIBRARY=one");
++        assertEquals("the compile with the one library: " + one[1], "0", one[0]);
++        assertFalse("the code of the two libraries' compiles is the same: " + prelude, prelude.equals(code("CacheGreeting")));
++        compiles("with the prelude again", src);
++        assertEquals("the code after the prelude's compile", prelude, code("CacheGreeting"));
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/DerivedFiles.java b/ProjectFortress/src/com/sun/fortress/repository/DerivedFiles.java
+deleted file mode 100644
+index 367fd5c410..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/repository/DerivedFiles.java
++++ /dev/null
+@@ -1,67 +0,0 @@
+-/*******************************************************************************
+- Copyright 2008,2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.repository;
+-
+-import com.sun.fortress.compiler.PathTaggedApiName;
+-import com.sun.fortress.exceptions.InterpreterBug;
+-
+-import java.io.IOException;
+-import java.util.HashMap;
+-import java.util.Map;
+-
+-public class DerivedFiles<T> {
+-    protected final Map<PathTaggedApiName, T> cached = new HashMap<PathTaggedApiName, T>();
+-
+-    protected final IO<PathTaggedApiName, T> ioForPathTaggedApiNames;
+-
+-    public DerivedFiles(IO<PathTaggedApiName, T> io) {
+-        this.ioForPathTaggedApiNames = io;
+-    }
+-
+-    public T get(PathTaggedApiName name, long mustBeNewerThan) {
+-        T x = cached.get(name);
+-        if (x == null) {
+-            try {
+-                long lastModified = ioForPathTaggedApiNames.lastModified(name);
+-                if (lastModified < mustBeNewerThan) return null;
+-                x = ioForPathTaggedApiNames.read(name);
+-                cached.put(name, x);
+-            }
+-            catch (IOException e) {
+-                /*
+-                 * This will probably never hit, because of the lastModified
+-                 * check above.
+-                 *
+-                 * It DOES hit, if a compilation is interrupted.
+-                 */
+-
+-                return null;
+-            }
+-        }
+-        return x;
+-    }
+-
+-    public void put(PathTaggedApiName name, T x) {
+-        cached.put(name, x);
+-        try {
+-            ioForPathTaggedApiNames.write(name, x);
+-        }
+-        catch (IOException e) {
+-            InterpreterBug.bug("Failed to write " + name);
+-        }
+-    }
+-
+-    public void forget(PathTaggedApiName name) {
+-        cached.remove(name);
+-    }
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/FileState.java b/ProjectFortress/src/com/sun/fortress/repository/FileState.java
+new file mode 100644
+index 0000000000..a0aa154895
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/repository/FileState.java
+@@ -0,0 +1,59 @@
++package com.sun.fortress.repository;
++
++import java.io.File;
++import java.io.IOException;
++import java.nio.file.Files;
++import java.nio.file.attribute.BasicFileAttributes;
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
++import java.util.HexFormat;
++import java.util.concurrent.TimeUnit;
++
++/**
++ * A file at one moment, as a record names it: "HASH SIZE DATE". The hash is of the content. A file that still has the
++ * size and the date has the content too, as in git's index, so that it is not read again.
++ */
++final class FileState {
++
++    private final File file;
++    private final String sizeAndDate;
++    private String hash;
++
++    private FileState(File file, String sizeAndDate) {
++        this.file = file;
++        this.sizeAndDate = sizeAndDate;
++    }
++
++    static FileState of(File f) throws IOException {
++        return new FileState(f, sizeAndDate(f));
++    }
++
++    private static String sizeAndDate(File f) throws IOException {
++        BasicFileAttributes a = Files.readAttributes(f.toPath(), BasicFileAttributes.class);
++        return a.size() + " " + a.lastModifiedTime().to(TimeUnit.NANOSECONDS);
++    }
++
++    /** Whether the file held then what the record says. */
++    boolean is(String recorded) throws IOException {
++        int i = recorded.indexOf(' ');
++        return recorded.substring(i + 1).equals(sizeAndDate) || recorded.substring(0, i).equals(hash());
++    }
++
++    /** The content's hash; "changed", which is no file's, where the file has changed since this state was taken. */
++    private String hash() throws IOException {
++        if (hash == null) {
++            try {
++                String h = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(Files.readAllBytes(file.toPath())));
++                hash = sizeAndDate(file).equals(sizeAndDate) ? h : "changed";
++            } catch (NoSuchAlgorithmException e) {
++                throw new RuntimeException(e);
++            }
++        }
++        return hash;
++    }
++
++    /** The state as a record holds it. */
++    String recorded() throws IOException {
++        return hash() + " " + sizeAndDate;
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java b/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java
+index 31ec636e8f..eb0d3d0fbd 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java
+@@ -68,14 +68,6 @@ public class ForeignJava {
+     MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByComp =
+             new MapOfMap<APIName, org.objectweb.asm.Type, Long>();
+ 
+-    /**
+-     * This is an in-memory cache of information read from disk (if any).
+-     */
+-    Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByAPIOld =
+-            new MapOfMap<APIName, org.objectweb.asm.Type, Long>();
+-    Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByCompOld =
+-            new MapOfMap<APIName, org.objectweb.asm.Type, Long>();
+-
+     /**
+      * Given a foreign API Name, what other (foreign) APIs does it import?
+      */
+@@ -136,36 +128,6 @@ public class ForeignJava {
+         return cn;
+     }
+ 
+-    static CheapSerializer<Type> typeSerializer = new CheapSerializer<Type>() {
+-
+-
+-        @Override
+-        public Type read(InputStream i) throws IOException {
+-            return Type.getType(CheapSerializer.STRING.read(i));
+-        }
+-
+-        @Override
+-        public void write(OutputStream o, Type data) throws IOException {
+-            CheapSerializer.STRING.write(o, data.getDescriptor());
+-        }
+-
+-        byte[] V = {'A', 'S', 'M', '.', 'T', 'Y', 'P', 'E', '_', '1', '.', '0', ' '};
+-
+-        @Override
+-        public void version(OutputStream o) throws IOException {
+-            o.write(V);
+-        }
+-
+-        @Override
+-        public void version(InputStream o) throws IOException, VersionMismatch {
+-            check(o, V);
+-        }
+-
+-    };
+-
+-    static CheapSerializer<Map<Type, Long>> dependenceSerializer = new CheapSerializer.MAP<Type, Long>(typeSerializer,
+-                                                                                                       CheapSerializer.LONG);
+-
+ //    private static Span span() {
+ //        return NodeFactory.internalSpan;
+ //    }
+@@ -416,7 +378,13 @@ public class ForeignJava {
+ 
+     };
+ 
+-    private long subsetHash(org.objectweb.asm.Type t, ClassNode cn) {
++    /** The hash of the class that is there now under this name: of its public methods, by their names and types. */
++    static long hash(String internalName) throws IOException {
++        ClassNode cn = findClass(internalName);
++        return subsetHash(type(cn), cn);
++    }
++
++    private static long subsetHash(org.objectweb.asm.Type t, ClassNode cn) {
+         long h = t.hashCode();
+         BASet<MethodNode> methods = new BASet<MethodNode>(methodNodeComparator, cn.methods);
+         for (MethodNode m : methods) {
+@@ -425,6 +393,7 @@ public class ForeignJava {
+                 if (isStatic(access)) {
+                     h = h * MagicNumbers.s;
+                 }
++                h = MagicNumbers.hashStepLong(h, MagicNumbers.M, m.name.hashCode());
+                 Type rt = returnType(m);
+                 h = MagicNumbers.hashStepLong(h, MagicNumbers.M, rt.hashCode());
+                 Type[] pts = argumentTypes(m);
+@@ -546,11 +515,11 @@ public class ForeignJava {
+         return m.name + m.desc;
+     }
+ 
+-    private boolean isPublic(int modifiers) {
++    private static boolean isPublic(int modifiers) {
+         return 0 != (modifiers & Opcodes.ACC_PUBLIC);
+     }
+ 
+-    private boolean isStatic(int modifiers) {
++    private static boolean isStatic(int modifiers) {
+         return 0 != (modifiers & Opcodes.ACC_STATIC);
+     }
+ 
+@@ -632,118 +601,10 @@ public class ForeignJava {
+         }
+     }
+ 
+-    /**
+-     * Node depends on next.  Compares the on-disk record of the dependence
+-     * with the current version of the dependence, and return true iff there
+-     * is any change or missing data.
+-     *
+-     * @param node A thing (component or api) importing a Java package.
+-     * @param next The api generated for the Java package.
+-     * @return
+-     */
+-    public boolean dependenceChanged(GraphNode node, GraphNode next) {
+-        APIName node_name = node.getName();
+-        //APIName next_name = next.getName();
+-
+-        Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByOld =
+-                (node instanceof ApiGraphNode) ? classesImportedByAPIOld : classesImportedByCompOld;
+-
+-        MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew = classImportedByCurrent(node);
+-
+-        if (!classesImportedByOld.containsKey(node_name)) {
+-            // read the data from disk.
+-            readDependenceDataForAST(classesImportedByOld, node);
+-        }
+-
+-        Map<Type, Long> oldmap = classesImportedByOld.get(node_name);
+-        Map<Type, Long> newmap = classesImportedByNew.get(node_name);
+-
+-        boolean result; 
+-        if (oldmap == null || newmap == null) {
+-            result = true;
+-        } else {
+-            Debug.debug(Debug.Type.REPOSITORY, 1, "dependence changed?, ", oldmap, newmap);
+-            result = !oldmap.equals(newmap);
+-
+-        }
+-        
+-        // need to implement proper test.
+-        return result;
+-    }
+-
+-    public void writeDependenceDataForAST(GraphNode node) {
+-        try {
+-            if (!hasForeignDependence(node)) return;
+-            String s = dependsFileName(node);
+-            OutputStream o = new FileOutputStream(s);
+-            MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew = classImportedByCurrent(node);
+-
+-            dependenceSerializer.version(o);
+-            dependenceSerializer.write(o, classesImportedByNew.get(node.getName()));
+-
+-            o.close();
+-            
+-            // Update local copy, too, in case we are running tests.
+-            Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByOld =
+-                (node instanceof ApiGraphNode) ? classesImportedByAPIOld : classesImportedByCompOld;
+-
+-            classesImportedByOld.put(node.getName(), classesImportedByNew.get(node.getName()));
+-        }
+-        catch (IOException ex) {
+-
+-        }
+-    }
+-
+-    static private void readDependenceDataForAST(Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByOld,
+-                                                 GraphNode node) throws Error {
+-        InputStream i;
+-        String s = dependsFileName(node);
+-        boolean found = false;
+-        try {
+-            i = new FileInputStream(s);
+-            try {
+-                dependenceSerializer.version(i);
+-                Map<Type, Long> object = dependenceSerializer.read(i);
+-
+-                classesImportedByOld.put(node.getName(), object);
+-            }
+-            finally {
+-                i.close();
+-            }
+-            found = true;
+-        }
+-        catch (FileNotFoundException e) {
+-            // TODO Auto-generated catch block
+-        }
+-        catch (IOException e) {
+-            e.printStackTrace();
+-        }
+-        catch (VersionMismatch e) {
+-            // TODO Auto-generated catch block
+-            e.printStackTrace();
+-        }
+-        if (!found) classesImportedByOld.put(node.getName(), Collections.<Type, Long>emptyMap());
+-
+-    }
+-
+-    boolean hasForeignDependence(GraphNode node) {
+-        MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew = classImportedByCurrent(node);
+-
+-        return classesImportedByNew.containsKey(node.getName());
+-    }
+-
+-    private MapOfMap<APIName, org.objectweb.asm.Type, Long> classImportedByCurrent(GraphNode node) {
+-        MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew =
+-                (node instanceof ApiGraphNode) ? classesImportedByAPI : classesImportedByComp;
+-        return classesImportedByNew;
+-    }
+-
+-    static private String dependsFileName(GraphNode node) {
+-        if (node instanceof ApiGraphNode) {
+-            return NamingCzar.dependenceFileNameForApiAst(node.getName(), node.getSourcePath());
+-        } else {
+-            return NamingCzar.dependenceFileNameForCompAst(node.getName(), node.getSourcePath());
+-        }
++    /** The Java classes that this thing (component or api) imports, each with its hash as it was imported. */
++    Map<Type, Long> classesImportedBy(GraphNode node) {
++        Map<Type, Long> classes = (node instanceof ApiGraphNode ? classesImportedByAPI : classesImportedByComp).get(node.getName());
++        return classes == null ? Collections.<Type, Long>emptyMap() : classes;
+     }
+ 
+     public boolean foreignApiNeedingCompilation(APIName name) {
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java b/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java
+index 1fbbbb2385..d7bc3febb4 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java
+@@ -15,6 +15,7 @@ import com.sun.fortress.compiler.index.ApiIndex;
+ import com.sun.fortress.compiler.index.ComponentIndex;
+ import com.sun.fortress.exceptions.StaticError;
+ import com.sun.fortress.nodes.APIName;
++import com.sun.fortress.nodes.Component;
+ 
+ import java.io.FileNotFoundException;
+ import java.io.IOException;
+@@ -77,14 +78,10 @@ public interface FortressRepository {
+     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException, StaticError;
+ 
+     /**
+-     * Return the last modification date of an api.
++     * The tree of a component as it stands after its analysis, where the
++     * repository has it, else null.
+      */
+-    public long getModifiedDateForApi(APIName name) throws FileNotFoundException;
+-
+-    /**
+-     * Return the last modification date of a component.
+-     */
+-    public long getModifiedDateForComponent(APIName name) throws FileNotFoundException;
++    public Component getTree(APIName name);
+ 
+     /**
+      * True if this API has a foreign implementation.
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+index e5677658b7..bcc0247ffb 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+@@ -14,15 +14,17 @@ package com.sun.fortress.repository;
+ import com.sun.fortress.Shell;
+ import com.sun.fortress.compiler.*;
+ import com.sun.fortress.compiler.Parser.Result;
++import com.sun.fortress.compiler.phases.PhaseOrder;
+ import static com.sun.fortress.compiler.WellKnownNames.defaultLibrary;
+ import com.sun.fortress.compiler.index.ApiIndex;
++import com.sun.fortress.compiler.index.CompilationUnitIndex;
+ import com.sun.fortress.compiler.index.ComponentIndex;
+ import com.sun.fortress.exceptions.MultipleStaticError;
+ import com.sun.fortress.exceptions.ProgramError;
+ import com.sun.fortress.exceptions.StaticError;
+ import com.sun.fortress.exceptions.WrappedException;
++import com.sun.fortress.exceptions.shell.ShellException;
+ import com.sun.fortress.nodes.*;
+-import com.sun.fortress.nodes_util.ASTIO;
+ import com.sun.fortress.nodes_util.NodeComparator;
+ import com.sun.fortress.nodes_util.NodeFactory;
+ import com.sun.fortress.nodes_util.NodeUtil;
+@@ -31,7 +33,6 @@ import com.sun.fortress.runtimeSystem.ByteCodeWriter;
+ import com.sun.fortress.scala_src.typechecker.IndexBuilder;
+ import com.sun.fortress.useful.BATree;
+ import com.sun.fortress.useful.Debug;
+-import com.sun.fortress.useful.DefaultComparator;
+ import com.sun.fortress.useful.Fn;
+ import com.sun.fortress.useful.Path;
+ import com.sun.fortress.useful.Useful;
+@@ -81,8 +82,12 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+     /* If link is true then pull in a component for an API */
+     private boolean link = false;
+     
+-    static private Map<String, DerivedFiles<CompilationUnit>> otherCaches =
+-            new BATree<String, DerivedFiles<CompilationUnit>>(DefaultComparator.<String>normal());
++    /* The nodes with no entry that counts, which refreshGraph makes. */
++    private final Set<GraphNode> unmade = new HashSet<GraphNode>();
++
++    /* Each source, by its file's name, as this repository first met it: an entry is judged by that state, and the record
++     * of a new one names it, so that an edit in the midst of a compile is seen by the next. */
++    private final Map<String, FileState> sources = new HashMap<String, FileState>();
+ 
+     ForeignJava foreignJava = ForeignJava.only;
+ 
+@@ -101,27 +106,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         return foreignJava.definesApi(name);
+     }
+ 
+-    public DerivedFiles<CompilationUnit> getDerivedComponentCache(final String cache_path) {
+-        String key = path + "//" + cache_path;
+-        DerivedFiles<CompilationUnit> derived_cache = otherCaches.get(key);
+-        if (derived_cache == null) {
+-
+-            Fn<PathTaggedApiName, String> toCompFileName = new Fn<PathTaggedApiName, String>() {
+-                @Override
+-                public String apply(PathTaggedApiName x) {
+-                    return ProjectProperties.compFileName(cache_path, NamingCzar.deCaseName(x));
+-                }
+-            };
+-
+-            IOAst componentReaderWriter = new IOAst(toCompFileName);
+-
+-            derived_cache = new DerivedFiles<CompilationUnit>(componentReaderWriter);
+-
+-            otherCaches.put(key, derived_cache);
+-        }
+-        return derived_cache;
+-    }
+-
+     private static String[] roots() {
+         /* files that are dependencies of everything */
+         return defaultLibrary();
+@@ -135,14 +119,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+             APIName name = NodeFactory.makeAPIName(NodeFactory.shellSpan, root);
+             File api_file = getApiFile(name);
+             ApiGraphNode api = new ApiGraphNode(name, api_file);
+-            try {
+-                long cache_date = cache.getModifiedDateForApi(api);
+-                api.setApi(cache.getApi(api.getName(), api.getSourcePath()), cache_date);
+-            }
+-            catch (FileNotFoundException e) {
+-            }
+-            catch (IOException e) {
+-            }
++            load(api);
+             graph.addNode(api);
+         }
+ 
+@@ -152,9 +129,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+             try {
+                 for (APIName api : dependencies(node)) {
+                     Debug.debug(Debug.Type.REPOSITORY, 2, "Add edge ", api);
+-                    //                    graph.addEdge(node, addApiGraph(api));
+-                    addApiGraph(api);
+-
++                    graph.addEdge(node, addApiGraph(api));
+                 }
+             }
+             catch (FileNotFoundException e) {
+@@ -201,7 +176,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         ComponentGraphNode node = addComponentGraph(name);
+         refreshGraph();
+         
+-        Linker.linkAll();
++        for (APIName linked : Linker.linkAll()) recordJar(linked);
+         
+         try {
+             return node.getComponent().unwrap();
+@@ -222,10 +197,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         if (node == null) {
+ 
+             if (foreignJava.definesApi(name)) {
+-                // TODO not smart about age of native API yet
+-                // Make the native API be very old, so nothing is out of date;
++                // A native API has no entry: it is made in each run that meets it.
+                 needUpdate = true;
+-                node = new ApiGraphNode(name, "ForeignJava", Long.MIN_VALUE);
++                node = new ApiGraphNode(name, "ForeignJava");
+                 graph.addNode(node);
+                 return node;
+             }
+@@ -235,22 +209,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+             File api_file = getApiFile(name);
+             node = new ApiGraphNode(name, api_file);
+             graph.addNode(node);
+-            try {
+-                /* try to load the API from the cache.
+-                 * if it fails then it will be reloaded later on
+-                 * in refreshGraph
+-                 */
+-                long cache_date = getCacheDate(node);
+-                if (cache_date >= getApiFileDate(node)) {
+-                    Debug.debug(Debug.Type.REPOSITORY, 2, "Found cached version of ", node);
+-                    node.setApi(cache.getApi(name, node.getSourcePath()), cache_date);
+-                }
+-            }
+-            catch (FileNotFoundException f) {
+-                /* oh well */
+-            }
+-            catch (IOException e) {
+-            }
++            load(node);
+             /* make this API depend on the APIs it imports and comprises */
+             for (APIName api : dependencies(node)) {
+                 Debug.debug(Debug.Type.REPOSITORY, 2, "Add edge ", api);
+@@ -274,24 +233,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+             File component_file = getComponentFile(name);
+             node = new ComponentGraphNode(name, component_file);
+             graph.addNode(node);
+-            try {
+-                /* try to load the component from the cache.
+-                 * if it fails then it will be reloaded later on
+-                 * in refreshGraph
+-                 */
+-                long cache_date = getCacheDate(node);
+-                if (cache_date >= getComponentFileDate(node)) {
+-                    Debug.debug(Debug.Type.REPOSITORY, 2, "Found cached version of ", node);
+-                    node.setComponent(cache.getComponent(name, node.getSourcePath()), cache_date);
+-              
+-                    
+-                }
+-            }
+-            catch (FileNotFoundException f) {
+-                /* oh well */
+-            }
+-            catch (IOException e) {
+-            }
++            load(node);
+ 
+             /* Make this component depend on the APIs it imports.
+              * For now, calling nodeDependsOnApi when linking will
+@@ -356,45 +298,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         }
+     }
+ 
+-    private long getCacheDate(ApiGraphNode node) {
+-        try {
+-            return cache.getModifiedDateForApi(node);
+-        }
+-        catch (FileNotFoundException e) {
+-            return Long.MIN_VALUE;
+-        }
+-    }
+-
+-    private long getCacheDate(ComponentGraphNode node) {
+-        try {
+-            return cache.getModifiedDateForComponent(node);
+-        }
+-        catch (FileNotFoundException e) {
+-            return Long.MIN_VALUE;
+-        }
+-    }
+-
+-    private long getCacheDate(GraphNode node) {
+-        try {
+-            return node.accept(new CacheVisitor());
+-        }
+-        catch (FileNotFoundException e) {
+-            return Long.MIN_VALUE;
+-        }
+-    }
+-
+-    private long getComponentFileDate(ComponentGraphNode node) throws FileNotFoundException {
+-        return node.getSourceDate();
+-    }
+-
+     private File getComponentFile(APIName name) throws FileNotFoundException {
+         return findFile(name, ProjectProperties.COMP_SOURCE_SUFFIX);
+     }
+ 
+-    private long getApiFileDate(ApiGraphNode node) throws FileNotFoundException {
+-        return node.getSourceDate();
+-    }
+-
+     private File getApiFile(APIName name) throws FileNotFoundException {
+         return findFile(name, ProjectProperties.API_SOURCE_SUFFIX);
+     }
+@@ -420,19 +327,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         return fdot;
+     }
+ 
+-    private class CacheVisitor implements GraphVisitor<Long, FileNotFoundException> {
+-        public Long visit(ApiGraphNode node) throws FileNotFoundException {
+-            return getCacheDate(node);
+-        }
+-
+-        public Long visit(ComponentGraphNode node) throws FileNotFoundException {
+-            return getCacheDate(node);
+-        }
+-    }
+-
+     /* What if the file has been edited to include import statements that the cached
+      * version doesn't have? that's ok because the cached version won't be loaded unless it
+-     * is newer than the file on disk.
++     * was made from the file as it is.
+      */
+     private List<APIName> dependencies(ApiGraphNode node) throws FileNotFoundException, StaticError {
+         CompilationUnit cu = node.getApi().isSome() ? node.getApi().unwrap().ast() : readCUFor(node,
+@@ -457,41 +354,31 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+     //     return collectComponentDependencies(nodeToComponent(node));
+     // }
+ 
+-    private boolean inApiList(APIName name, List<ApiGraphNode> nodes) {
+-        for (ApiGraphNode node : nodes) {
+-            if (node.getName().equals(name)) {
+-                return true;
+-            }
+-        }
+-        return false;
+-    }
+-
+-    private boolean inComponentList(APIName name, List<ComponentGraphNode> nodes) {
+-        for (ComponentGraphNode node : nodes) {
+-            if (node.getName().equals(name)) {
+-                return true;
+-            }
+-        }
+-        return false;
+-    }
+-
+     /* reparse anything that is out of date */
+     private AnalyzeResult refreshGraph() throws FileNotFoundException, IOException, StaticError {
+         AnalyzeResult result = new AnalyzeResult(IterUtil.<StaticError>empty());
+         if (needUpdate) {
+             needUpdate = false;
+-            OutOfDateVisitor date = new OutOfDateVisitor();
+-            for (GraphNode node : graph.nodes()) {
+-                node.accept(date);
+-            }
+-            List<ApiGraphNode> reparseApis = date.apis();
+-            List<ComponentGraphNode> reparseComponents = sortComponents(date.components());
++            List<GraphNode> stale = graph.filter(new Fn<GraphNode, Boolean>() {
++                @Override
++                public Boolean apply(GraphNode node) {
++                    // TODO is this strictly necessary for a native API?
++                    return unmade.contains(node) || node instanceof ApiGraphNode && foreignJava.definesApi(node.getName());
++                }
++            });
++            List<ApiGraphNode> reparseApis = new ArrayList<ApiGraphNode>();
++            List<ComponentGraphNode> reparseComponents = new ArrayList<ComponentGraphNode>();
++            for (GraphNode node : stale) {
++                if (node instanceof ApiGraphNode) reparseApis.add((ApiGraphNode) node);
++                else reparseComponents.add((ComponentGraphNode) node);
++            }
++            reparseComponents = sortComponents(reparseComponents);
+             Debug.debug(Debug.Type.REPOSITORY, 1, "Out of date APIs ", reparseApis);
+             Debug.debug(Debug.Type.REPOSITORY, 1, "Out of date components ", reparseComponents);
+             /* these can be parsed all at once */
+-            result = parseApis(date.outOfDateApi());
++            result = parseApis(reparseApis);
+             for (Map.Entry<APIName, ApiIndex> entry : result.apis().entrySet()) {
+-                if (inApiList(entry.getKey(), reparseApis)) {
++                if (reparseApis.contains(graph.find(ApiGraphNode.key(entry.getKey())))) {
+                     addApi(entry.getKey(), entry.getValue());
+                 }
+             }
+@@ -514,7 +401,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+                 Linker.generateAliases(node.getName());
+                 
+                 for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
+-                    if (inComponentList(entry.getKey(), reparseComponents)) {
++                    if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
+                         addComponent(entry.getKey(), entry.getValue());
+                     }
+                 }
+@@ -523,140 +410,166 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         return result;
+     }
+ 
+-    private class OutOfDateVisitor implements GraphVisitor<Boolean, FileNotFoundException> {
+-        // Rebuilds get triggered transitively across chains of API dependence.
+-        // "Youngest" is computed transitively.
+-        private Map<GraphNode, Long> youngestSourceDependedOn;
+-
+-        // Dates are not available for foreign imports.  Therefore, keep track
+-        // of a hashcode of the last-seen build, and if it does not match, then
+-        // assume stale.
+-        private Set<GraphNode> foreignChange;
+-
+-        // In a second pass, if anything is stale, or depends on stale, it is
+-        // marked for rebuild.
+-        private Map<GraphNode, Boolean> staleOrDependsOnStale;
+-
+-
+-        public OutOfDateVisitor() {
+-            youngestSourceDependedOn = new HashMap<GraphNode, Long>();
+-            staleOrDependsOnStale = new HashMap<GraphNode, Boolean>();
+-            foreignChange = new HashSet<GraphNode>();
+-        }
++    /*
++     * The entries of the caches.  An entry is a tree, with the component's jar where code was made, and a record
++     * (CacheRecord).  counts is the one judge of an entry: whether a new analysis would make the same one now.
++     */
+ 
+-        Fn<GraphNode, Boolean> outOfDateApi() {
+-            return new Fn<GraphNode, Boolean>() {
+-                @Override
+-                public Boolean apply(GraphNode g) {
+-                    return g instanceof ApiGraphNode && (staleOrDependsOnStale.get(g) ||
+-                                                         // TODO is this strictly necessary?
+-                                                         foreignJava.definesApi(((ApiGraphNode) g).getName()));
++    /* Give the node its entry, if it has one that counts; if not, refreshGraph makes it. */
++    private void load(GraphNode node) {
++        String file = cache.file(node);
++        if (node instanceof ApiGraphNode) {
++            ApiIndex api = counts(cache, file, phases(), null) ? cache.getApi(node.getName(), file) : null;
++            if (api != null) ((ApiGraphNode) node).setApi(api);
++            else unmade.add(node);
++        } else {
++            File jar = makesCode() ? CacheBasedRepository.jar(node.getName()) : null;
++            ComponentIndex component = counts(cache, file, phases(), jar) ? cache.getComponent(node.getName(), file) : null;
++            if (component != null) ((ComponentGraphNode) node).setComponent(component);
++            else unmade.add(node);
++        }
++        Debug.debug(Debug.Type.REPOSITORY, 2, unmade.contains(node) ? "Found no cached version of " : "Found cached version of ", node);
++    }
++
++    /* Whether each line of the entry's record holds now, for a tree that has been through these phases, maybe through
++     * more, and for the code in this jar, or for the tree alone where it is null. */
++    private boolean counts(CacheBasedRepository cache, String file, String phases, File jar) {
++        CacheRecord record = cache.record(file);
++        if (record == null) return false;
++        boolean coded = false;
++        for (String line : record.lines()) {
++            boolean holds;
++            try {
++                String text = CacheRecord.text(line);
++                int last = text.lastIndexOf(' ');
++                switch (CacheRecord.kind(line)) {
++                case "build":
++                    holds = text.equals(ProjectProperties.BUILD);
++                    break;
++                case "library":
++                    holds = text.equals(library());
++                    break;
++                case "phases":
++                    holds = (text + " ").startsWith(phases + " ");
++                    break;
++                case "tree":
++                    holds = text.equals(String.valueOf(new File(file).length()));
++                    break;
++                case "source":
++                case "read":
++                    holds = source(text.substring(last + 1)).is(text.substring(0, last));
++                    break;
++                case "java":
++                    holds = text.substring(0, last).equals(String.valueOf(ForeignJava.hash(text.substring(last + 1))));
++                    break;
++                case "jar":
++                    holds = jar == null || FileState.of(jar).is(text);
++                    coded = true;
++                    break;
++                default:
++                    holds = false;
+                 }
+-            };
++            }
++            catch (IOException e) {
++                holds = false;   // a source, a class or a jar that is gone
++            }
++            if (!holds) {
++                Debug.debug(Debug.Type.REPOSITORY, 1, "The entry ", file, " does not count: ", line);
++                return false;
++            }
+         }
++        return coded || jar == null;
++    }
+ 
+-        Fn<GraphNode, Boolean> outOfDateComponent() {
+-            return new Fn<GraphNode, Boolean>() {
+-                @Override
+-                public Boolean apply(GraphNode g) {
+-                    return g instanceof ComponentGraphNode && staleOrDependsOnStale.get(g);
+-                }
+-            };
++    /* Write the node's entry, now made. */
++    private void write(GraphNode node, CompilationUnitIndex unit) {
++        try {
++            cache.write(cache.file(node), record(node), unit.ast());
+         }
+-
+-        public List<ApiGraphNode> apis() {
+-            return Useful.convertList(Useful.filter(youngestSourceDependedOn.keySet(), outOfDateApi()));
++        catch (IOException e) {
++            throw new ShellException(e);
+         }
++        unmade.remove(node);
++    }
+ 
+-        /* returns out of date components */
+-        public List<ComponentGraphNode> components() {
+-            return Useful.convertList(Useful.filter(youngestSourceDependedOn.keySet(), outOfDateComponent()));
++    /* The record by which counts will judge the node's entry. */
++    private CacheRecord record(GraphNode node) throws IOException {
++        SortedSet<String> read = new TreeSet<String>();
++        SortedSet<String> java = new TreeSet<String>();
++        for (GraphNode n : restsOn(node)) {
++            if (n != node) read.add(sourceName(n));
++            for (Map.Entry<org.objectweb.asm.Type, Long> c : foreignJava.classesImportedBy(n).entrySet())
++                java.add(c.getValue() + " " + c.getKey().getInternalName());
+         }
++        CacheRecord record = new CacheRecord();
++        record.add("build", ProjectProperties.BUILD).add("library", library()).add("phases", phases());
++        record.add("source", source(sourceName(node)).recorded() + " " + sourceName(node));
++        for (String s : read) record.add("read", source(s).recorded() + " " + s);
++        for (String s : java) record.add("java", s);
++        if (node instanceof ComponentGraphNode && makesCode())
++            record.add("jar", FileState.of(CacheBasedRepository.jar(node.getName())).recorded());
++        return record;
++    }
+ 
+-        private Long handle(GraphNode node) throws FileNotFoundException {
+-            if (youngestSourceDependedOn.containsKey(node)) {
+-                return youngestSourceDependedOn.get(node);
+-            }
+-            long youngest = node.getSourceDate();
+-            youngestSourceDependedOn.put(node, youngest);
+-
+-            List<GraphNode> depends = graph.depends(node);
+-            Debug.debug(Debug.Type.REPOSITORY, 2, node, " depends on ", depends);
+-            for (GraphNode next : depends) {
+-                if (foreignJava.definesApi(next)) {
+-                    // no date information here; need to look for the dependence
+-                    // info for this node.
+-                    if (foreignJava.dependenceChanged(node, next)) {
+-                        Debug.debug(Debug.Type.REPOSITORY, 1, "" + node + " added to foreign change by change in " + next);
+-                        foreignChange.add(node);
+-                    }
+-                }
+-
+-                long dependent_youngest = handle(next);
+-                if (dependent_youngest > youngest) {
+-
+-                    Debug.debug(Debug.Type.REPOSITORY, 3, next + " has younger source than " + node);
+-                    youngest = dependent_youngest;
+-                }
+-
+-            }
++    /* The node and the apis that its analysis reads: those that it names, at any depth, and the library's roots. */
++    private Set<GraphNode> restsOn(GraphNode node) {
++        Set<GraphNode> found = new LinkedHashSet<GraphNode>();
++        Deque<GraphNode> next = new ArrayDeque<GraphNode>();
++        next.add(node);
++        for (String root : roots())
++            next.add(graph.find(ApiGraphNode.key(NodeFactory.makeAPIName(NodeFactory.shellSpan, root))));
++        while (!next.isEmpty()) {
++            GraphNode n = next.remove();
++            if (!foreignJava.definesApi(n) && found.add(n)) next.addAll(graph.depends(n));
++        }
++        return found;
++    }
+ 
+-            youngestSourceDependedOn.put(node, youngest);
++    /* The linker has written this component's jar anew: its record is to name that one. */
++    private void recordJar(APIName name) throws IOException {
++        GraphNode node = graph.find(ComponentGraphNode.key(name));
++        String file = node == null ? null : cache.file(node);
++        if (file != null && makesCode())
++            cache.setRecord(file, cache.record(file).with("jar", FileState.of(CacheBasedRepository.jar(name)).recorded()), cache.getTree(file));
++    }
+ 
+-            return youngest;
++    /* The file of that name as this repository first met it. */
++    private FileState source(String name) throws IOException {
++        FileState state = sources.get(name);
++        if (state == null) {
++            int dot = name.lastIndexOf('.');
++            APIName unit = NodeFactory.makeAPIName(NodeFactory.repoSpan, name.substring(0, dot));
++            sources.put(name, state = FileState.of(findFile(unit, name.substring(dot + 1))));
+         }
++        return state;
++    }
+ 
+-        private Boolean isStale(GraphNode node) throws FileNotFoundException {
+-            if (staleOrDependsOnStale.containsKey(node)) {
+-                return staleOrDependsOnStale.get(node);
+-            }
+-
+-            boolean stale1 = youngestSourceDependedOn.get(node) > getCacheDate(node);
+-            boolean stale2 = foreignChange.contains(node);
+-            boolean stale = stale1 || stale2;
+-            
+-            // If anything depended on has source that is younger than our compiled code,
+-            // then this is stale.
+-            if (stale) {
+-                if (stale1)
+-                    Debug.debug(Debug.Type.REPOSITORY,
+-                            1,
+-                            node,
+-                            " or dependent is newer ",
+-                            youngestSourceDependedOn.get(node),
+-                            " than the cache ",
+-                            getCacheDate(node));
+-                if (stale2)
+-                    Debug.debug(Debug.Type.REPOSITORY,
+-                            1,
+-                            node, " is in foreign change ", foreignChange);
+-                    
+-            }
++    private static String sourceName(GraphNode node) {
++        return node.getName().getText() + "." +
++               (node instanceof ApiGraphNode ? ProjectProperties.API_SOURCE_SUFFIX : ProjectProperties.COMP_SOURCE_SUFFIX);
++    }
+ 
+-            staleOrDependsOnStale.put(node, stale);
++    private static String library() {
++        return String.join(" ", roots());
++    }
+ 
+-            List<GraphNode> depends = graph.depends(node);
+-            Debug.debug(Debug.Type.REPOSITORY, 2, node, " depends on ", depends);
+-            for (GraphNode next : depends) {
+-                boolean dependent_stale = isStale(next);
++    private String phases() {
++        return PhaseOrder.treePhases(Shell.getPhaseOrder());
++    }
+ 
+-                if (dependent_stale) {
+-                    stale = true;
+-                    Debug.debug(Debug.Type.REPOSITORY, 1, node, " is stale ", next, " is stale");
+-                    staleOrDependsOnStale.put(node, stale);
+-                }
+-            }
+-            return stale;
+-        }
++    private boolean makesCode() {
++        return Arrays.asList(Shell.getPhaseOrder()).contains(PhaseOrder.CODEGEN);
++    }
+ 
+-        public Boolean visit(ApiGraphNode node) throws FileNotFoundException {
+-            handle(node);
+-            return isStale(node);
++    /* The tree of a component that has an entry for it, or null; no component is analyzed for it. */
++    @Override
++    public Component getTree(APIName name) {
++        try {
++            String file = cache.file(new ComponentGraphNode(name, getComponentFile(name)));
++            return counts(cache, file, phases(), null) ? (Component) cache.getTree(file) : null;
+         }
+-
+-        public Boolean visit(ComponentGraphNode node) throws FileNotFoundException {
+-            handle(node);
+-            return isStale(node);
++        catch (IOException e) {
++            return null;
+         }
+     }
+ 
+@@ -693,30 +606,31 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         }
+ 
+         List<GraphNode> sorted = componentGraph.sorted();
++        List<String> roots = Arrays.asList(roots());
+         List<ComponentGraphNode> rest = new ArrayList<ComponentGraphNode>();
+ 
+         for (GraphNode node : sorted) {
+-            ComponentGraphNode comp = (ComponentGraphNode) node;
+-            if (nodes.contains(comp)) {
+-                /* force root components to come in front of other things */
+-                if (Arrays.asList(roots()).contains(comp.getName().toString())) {
+-                    rest.add(0, comp);
+-                } else {
+-                    rest.add(comp);
+-                }
++            if (nodes.contains(node) && !roots.contains(node.getName().getText())) rest.add((ComponentGraphNode) node);
++        }
++
++        /* force root components to come in front of other things, each after the ones that it depends on, which the
++         * list of the roots names after it: what the code generator finds of a component hangs on this order */
++        for (String root : roots) {
++            for (ComponentGraphNode node : nodes) {
++                if (node.getName().getText().equals(root)) rest.add(0, node);
+             }
+         }
+ 
+         return rest;
+     }
+ 
+-    private AnalyzeResult parseApis(final Fn<GraphNode, Boolean> these_apis) {
++    private AnalyzeResult parseApis(List<ApiGraphNode> these_apis) {
+ 
+-        List<Api> unparsed = Useful.applyToAll(graph.filter(these_apis), new Fn<GraphNode, Api>() {
++        List<Api> unparsed = Useful.applyToAll(these_apis, new Fn<ApiGraphNode, Api>() {
+             @Override
+-            public Api apply(GraphNode g) {
++            public Api apply(ApiGraphNode g) {
+                 Debug.debug(Debug.Type.REPOSITORY, 1, "Parsing API ", g);
+-                return parseApi((ApiGraphNode) g);
++                return parseApi(g);
+             }
+         });
+ 
+@@ -755,8 +669,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+                 if (api instanceof Api) {
+                     // Is this a good side-effect?
+                     node.setApi((ApiIndex)IndexBuilder.buildCompilationUnitIndex(api,
+-                                                                                 fdot.lastModified(), true),
+-                                fdot.lastModified());
++                                                                                 fdot.lastModified(), true));
+                     return (Api) api;
+                 } else {
+                     throw StaticError.make("Unexpected parse of API " + api_name);
+@@ -839,12 +752,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         if (node == null) {
+             throw new RuntimeException("No such API '" + name + "'");
+         } else {
+-            // TODO if the name is native-implemented, be sure not to write
+-            // it to a file.
+-            node.setApi(definition, definition.modifiedDate());
+-            cache.addApi(name, definition, node.getSourcePath());
+-            foreignJava.writeDependenceDataForAST(node);
+-
++            node.setApi(definition);
++            cache.addApi(name, definition);
++            // A native-implemented API is not written to a file.
++            if (!foreignJava.definesApi(name)) write(node, definition);
+         }
+     }
+ 
+@@ -855,9 +766,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         if (node == null) {
+             throw new RuntimeException("No such component " + name);
+         } else {
+-            node.setComponent(definition, definition.modifiedDate());
+-            cache.addComponent(name, definition, node.getSourcePath());
+-            foreignJava.writeDependenceDataForAST(node);
++            node.setComponent(definition);
++            cache.addComponent(name, definition);
++            write(node, definition);
+         }
+     }
+ 
+@@ -865,17 +776,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+     public void deleteComponent(APIName name, boolean andTheFileToo) {
+         ComponentGraphNode node = (ComponentGraphNode) graph.find(ComponentGraphNode.key(name));
+         if (node != null) {
+-            cache.deleteComponent(name);
+-            if (andTheFileToo) {
+-                try {
+-                    ASTIO.deleteJavaAst(NamingCzar.cachedPathNameForCompAst(ProjectProperties.ANALYZED_CACHE_DIR,
+-                                                                            node.getSourcePath(),
+-                                                                            name));
+-                }
+-                catch (IOException e) {
+-                    // We tried.  Maybe it was never written anyhow.
+-                }
+-            }
++            cache.deleteComponent(name, cache.file(node), andTheFileToo);
+         }
+     }
+ 
+@@ -911,16 +812,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         }
+     }
+ 
+-    @Override
+-    public long getModifiedDateForApi(APIName name) throws FileNotFoundException {
+-        return 0;
+-    }
+-
+-    @Override
+-    public long getModifiedDateForComponent(APIName name) throws FileNotFoundException {
+-        return 0;
+-    }
+-
+     @Override
+     public void clear() {
+         cache.clear();
+@@ -1025,14 +916,31 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         return Parser.importCollector(fdot);
+     }
+ 
+-    public String getComponentSourcePath(APIName name) {
+-        ComponentGraphNode node = (ComponentGraphNode) graph.find(ComponentGraphNode.key(name));
++    /* walk's tree of a component after its last rewriting.  Its entry lies in a folder of its own, and rests on what the
++     * component's own entry rests on. */
++
++    private static final CacheBasedRepository rewritten = new CacheBasedRepository(ProjectProperties.INTERPRETER_CACHE_DIR);
++    private static final String REWRITTEN = " REWRITTEN";
++
++    public Component getRewritten(APIName name) {
++        String file = rewritten.file(graph.find(ComponentGraphNode.key(name)));
++        return counts(rewritten, file, phases() + REWRITTEN, null) ? (Component) rewritten.getTree(file) : null;
++    }
+ 
+-        return node.getSourcePath();
++    public void addRewritten(APIName name, Component tree) {
++        GraphNode node = graph.find(ComponentGraphNode.key(name));
++        CacheRecord record = cache.record(cache.file(node));
++        try {
++            rewritten.write(rewritten.file(node), record.with("phases", record.get("phases") + REWRITTEN), tree);
++        }
++        catch (IOException e) {
++            throw new ShellException(e);
++        }
+     }
+ 
+-    public PathTaggedApiName pathTaggedComponent(APIName name) {
+-        return new PathTaggedApiName(getComponentSourcePath(name), name);
++    /* It's not a library, no point keeping its tree in memory. */
++    public void forgetRewritten(APIName name) {
++        rewritten.forget(rewritten.file(graph.find(ComponentGraphNode.key(name))));
+     }
+ 
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/IO.java b/ProjectFortress/src/com/sun/fortress/repository/IO.java
+deleted file mode 100644
+index ba31f46011..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/repository/IO.java
++++ /dev/null
+@@ -1,21 +0,0 @@
+-/*******************************************************************************
+- Copyright 2008,2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-package com.sun.fortress.repository;
+-
+-import java.io.IOException;
+-
+-public interface IO<Name, Data> {
+-    public Data read(Name name) throws IOException;
+-
+-    public void write(Name name, Data data) throws IOException;
+-
+-    public long lastModified(Name name);
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/IOAst.java b/ProjectFortress/src/com/sun/fortress/repository/IOAst.java
+deleted file mode 100644
+index fbbc8233c6..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/repository/IOAst.java
++++ /dev/null
+@@ -1,57 +0,0 @@
+-/*******************************************************************************
+- Copyright 2008,2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-package com.sun.fortress.repository;
+-
+-import com.sun.fortress.compiler.PathTaggedApiName;
+-import com.sun.fortress.exceptions.shell.RepositoryError;
+-import com.sun.fortress.nodes.CompilationUnit;
+-import com.sun.fortress.nodes_util.ASTIO;
+-import com.sun.fortress.useful.Fn;
+-import edu.rice.cs.plt.tuple.Option;
+-
+-import java.io.File;
+-import java.io.FileNotFoundException;
+-import java.io.IOException;
+-
+-public class IOAst implements IO<PathTaggedApiName, CompilationUnit> {
+-
+-    Fn<PathTaggedApiName, String> toFileName;
+-
+-    public IOAst(Fn<PathTaggedApiName, String> toFileName) {
+-        this.toFileName = toFileName;
+-    }
+-
+-    public CompilationUnit read(PathTaggedApiName name) throws IOException {
+-        String s = toFileName.apply(name);
+-        File f = new File(s);
+-        if (!f.exists()) {
+-            throw new FileNotFoundException(s);
+-        }
+-        Option<CompilationUnit> candidate = ASTIO.readJavaAst(s);
+-        if (candidate.isNone()) {
+-            throw new RepositoryError("Could not deserialize contents of repository file " + s);
+-        }
+-        return candidate.unwrap();
+-    }
+-
+-    public void write(PathTaggedApiName name, CompilationUnit data) throws IOException {
+-        String s = toFileName.apply(name);
+-        ASTIO.writeJavaAst(data, s);
+-    }
+-
+-    public long lastModified(PathTaggedApiName name) {
+-        String s = toFileName.apply(name);
+-        File f = new File(s);
+-        return f.lastModified();
+-    }
+-
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+index 04e0a9c0e7..36ca04b427 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+@@ -301,6 +301,21 @@ public class ProjectProperties {
+         ? get("${REPOSITORY}/caches-one")
+         : get("fortress.caches", "${REPOSITORY}/caches");
+ 
++    /**
++     * The implementation that this JVM runs, by the stamp that the build leaves beside its classes.  Where there is
++     * none, a name that no other JVM has.
++     */
++    public static final String BUILD = build();
++
++    private static String build() {
++        try {
++            return java.nio.file.Files.readString(java.nio.file.Path.of(BASEDIR + "build/implementation.stamp")).trim();
++        }
++        catch (IOException ex) {
++            return "unstamped " + ProcessHandle.current().pid() + " " + System.nanoTime();
++        }
++    }
++
+     public static final String INTERPRETER_CACHE_DIR = get("fortress.interpreter.cache", "${CACHES}/interpreter_cache");
+     public static final String INTERPRETER_PARSED_CACHE_DIR = get("fortress.interpreter.parsed.cache",
+                                                                   "${CACHES}/interpreter_parsed_cache");
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java b/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java
+index 075dce987d..47fb4cea98 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java
+@@ -13,6 +13,7 @@ package com.sun.fortress.repository;
+ import com.sun.fortress.compiler.index.ApiIndex;
+ import com.sun.fortress.compiler.index.ComponentIndex;
+ import com.sun.fortress.nodes.APIName;
++import com.sun.fortress.nodes.Component;
+ 
+ import java.io.FileNotFoundException;
+ import java.io.IOException;
+@@ -79,12 +80,8 @@ abstract public class StubRepository implements FortressRepository {
+         throw new FileNotFoundException("No such component");
+     }
+ 
+-    public long getModifiedDateForApi(APIName name) throws FileNotFoundException {
+-        throw new FileNotFoundException();
+-    }
+-
+-    public long getModifiedDateForComponent(APIName name) throws FileNotFoundException {
+-        throw new FileNotFoundException();
++    public Component getTree(APIName name) {
++        throw new UnsupportedOperationException();
+     }
+ 
+     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException {
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/graph/ApiGraphNode.java b/ProjectFortress/src/com/sun/fortress/repository/graph/ApiGraphNode.java
+index d8f3609999..7672391abb 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/graph/ApiGraphNode.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/graph/ApiGraphNode.java
+@@ -22,8 +22,8 @@ public class ApiGraphNode extends GraphNode {
+     private Option<ApiIndex> api;
+     private final String k;
+ 
+-    public ApiGraphNode(APIName name, String canonicalSourceName, long sourceDate) {
+-        super(name, canonicalSourceName, sourceDate);
++    public ApiGraphNode(APIName name, String canonicalSourceName) {
++        super(name, canonicalSourceName);
+         k = key(name);
+         this.api = Option.none();
+     }
+@@ -50,9 +50,8 @@ public class ApiGraphNode extends GraphNode {
+         return this.api;
+     }
+ 
+-    public void setApi(ApiIndex api, long cacheDate) {
++    public void setApi(ApiIndex api) {
+         this.api = Option.wrap(api);
+-        //this.cacheDate = cacheDate;
+     }
+ 
+     public String toString() {
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/graph/ComponentGraphNode.java b/ProjectFortress/src/com/sun/fortress/repository/graph/ComponentGraphNode.java
+index 491c1e0a55..3c6ef51f34 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/graph/ComponentGraphNode.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/graph/ComponentGraphNode.java
+@@ -23,8 +23,8 @@ public class ComponentGraphNode extends GraphNode {
+     private Option<ComponentIndex> component;
+     private final String k;
+ 
+-    public ComponentGraphNode(APIName name, String canonicalSourceName, long sourceDate) {
+-        super(name, canonicalSourceName, sourceDate);
++    public ComponentGraphNode(APIName name, String canonicalSourceName) {
++        super(name, canonicalSourceName);
+         k = key(name);
+         this.component = Option.none();
+     }
+@@ -51,9 +51,8 @@ public class ComponentGraphNode extends GraphNode {
+         return component;
+     }
+ 
+-    public void setComponent(ComponentIndex c, long cacheDate) {
++    public void setComponent(ComponentIndex c) {
+         this.component = Option.wrap(c);
+-        this.cacheDate = cacheDate;
+     }
+ 
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/graph/Graph.java b/ProjectFortress/src/com/sun/fortress/repository/graph/Graph.java
+index f214a49702..f6c50ebb97 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/graph/Graph.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/graph/Graph.java
+@@ -24,7 +24,8 @@ public class Graph<GNode extends GraphNode> {
+     private Map<String, GNode> index;
+ 
+     public Graph() {
+-        edges = new HashMap<GNode, List<GNode>>();
++        // In the order in which the nodes were met: a node's hash code is another one in each run.
++        edges = new LinkedHashMap<GNode, List<GNode>>();
+         index = new HashMap<String, GNode>();
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/graph/GraphNode.java b/ProjectFortress/src/com/sun/fortress/repository/graph/GraphNode.java
+index b938a1580e..cdfcc1c7e8 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/graph/GraphNode.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/graph/GraphNode.java
+@@ -18,33 +18,22 @@ import java.io.IOException;
+ 
+ public abstract class GraphNode {
+ 
+-    long cacheDate = Long.MIN_VALUE; /* Missing = very old */
+-    long sourceDate;
+     private final APIName name;
+     private String canonicalSourceName;
+ 
+-    public GraphNode(APIName name, String canonicalSourceName, long sourceDate) {
++    public GraphNode(APIName name, String canonicalSourceName) {
+         this.name = name;
+-        this.sourceDate = sourceDate;
+         this.canonicalSourceName = canonicalSourceName;
+     }
+ 
+     public GraphNode(APIName name, File source_file) throws IOException {
+-        this(name, source_file.getCanonicalPath(), source_file.lastModified());
+-    }
+-
+-    public long getCacheDate() {
+-        return cacheDate;
++        this(name, source_file.getCanonicalPath());
+     }
+ 
+     public APIName getName() {
+         return name;
+     }
+ 
+-    public long getSourceDate() {
+-        return sourceDate;
+-    }
+-
+     public String getSourcePath() {
+         return canonicalSourceName;
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/ByteCodeWriter.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/ByteCodeWriter.java
+index eec162a9e4..a69dc8809a 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/ByteCodeWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/ByteCodeWriter.java
+@@ -12,8 +12,9 @@
+ package com.sun.fortress.runtimeSystem;
+ 
+ import com.sun.fortress.useful.Useful;
++import com.sun.fortress.useful.WholeFile;
+ 
+-import java.io.FileOutputStream;
++import java.io.File;
+ import java.io.IOException;
+ import java.util.jar.JarEntry;
+ import java.util.jar.JarOutputStream;
+@@ -51,9 +52,8 @@ public class ByteCodeWriter {
+         String directoryName = fileName.substring(0, fileName.lastIndexOf(slash));
+         try {
+             Useful.ensureDirectoryExists(directoryName);
+-            FileOutputStream out = new FileOutputStream(fileName);
++            WholeFile out = new WholeFile(new File(fileName));
+             out.write(bytes);
+-            out.flush();  // Is this implicit in close?
+             out.close();
+         } catch (Throwable t) {
+             throw new RuntimeException(t);
+diff --git a/ProjectFortress/src/com/sun/fortress/useful/WholeFile.java b/ProjectFortress/src/com/sun/fortress/useful/WholeFile.java
+new file mode 100644
+index 0000000000..ad1740ec91
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/useful/WholeFile.java
+@@ -0,0 +1,57 @@
++package com.sun.fortress.useful;
++
++import java.io.BufferedOutputStream;
++import java.io.File;
++import java.io.FileOutputStream;
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.StandardCopyOption;
++
++/**
++ * An output stream to a file that is there whole or not at all: it writes to a file of its own in the same folder, which
++ * takes the file's name when the stream is closed. A stream that is given up leaves the file as it was.
++ */
++public final class WholeFile extends BufferedOutputStream {
++
++    private final File file;
++    private final File part;
++    private boolean open = true;
++
++    public WholeFile(File file) throws IOException {
++        this(file, new File(file.getPath() + "." + ProcessHandle.current().pid() + ".part"));
++    }
++
++    private WholeFile(File file, File part) throws IOException {
++        super(new FileOutputStream(part));
++        this.file = file;
++        this.part = part;
++    }
++
++    @Override
++    public void close() throws IOException {
++        if (!open) return;
++        open = false;
++        super.close();
++        Files.move(part.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
++    }
++
++    /** Ends the stream without its file; nothing where the stream was closed. */
++    public void giveUp() throws IOException {
++        if (!open) return;
++        open = false;
++        super.close();
++        part.delete();
++    }
++
++    /** Writes the text as the file's content. */
++    public static void write(File file, String text) throws IOException {
++        WholeFile out = new WholeFile(file);
++        try {
++            out.write(text.getBytes(StandardCharsets.UTF_8));
++            out.close();
++        } finally {
++            out.giveUp();
++        }
++    }
++}

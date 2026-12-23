@@ -1,0 +1,162 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 05:08:15 +0000
+Subject: [PATCH 2/4] The scripts name the caches folder by the compiler's rule
+
+bin/fortress_classpath takes the folder and the library from JAVA_FLAGS, the environment and the configuration files, as
+ProjectProperties does, and bin/run_classpath takes them from it (R-1618). Edits the original tree.
+---
+ .../repository/CacheRecordsJUTest.java        | 29 +++++++++++++
+ .../repository/ProjectProperties.java         |  2 +-
+ bin/fortress_classpath                        | 41 +++++++++++++------
+ bin/run_classpath                             | 19 ++-------
+ 4 files changed, 62 insertions(+), 29 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java b/ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java
+index 2ba6b30a55..ec003102e1 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/CacheRecordsJUTest.java
+@@ -299,6 +299,35 @@ public class CacheRecordsJUTest extends TestCaseWrapper {
+         Files.write(f.toPath(), w.toByteArray());
+     }
+ 
++    /* R-1618 */
++    public void testTheScriptsAndTheCompilerNameOneFolder() throws Throwable {
++        File dir = folder("work");
++        String home = ProjectProperties.FORTRESS_AUTOHOME;
++        String f = new File(dir, "F").getPath();
++        folderIs(dir, f, "FORTRESS_CACHES=" + f);
++        folderIs(dir, f, "FORTRESS_CACHES", "JAVA_FLAGS=-Xmx1g -Dfortress.caches=" + f);
++        folderIs(dir, f, "FORTRESS_CACHES=" + f + "2", "JAVA_FLAGS=-Dfortress.caches=" + f);
++        folderIs(dir, home + "/default_repository/caches", "FORTRESS_CACHES", "JAVA_FLAGS=-Xmx1g");
++        folderIs(dir, home + "/default_repository/caches-one", "FORTRESS_CACHES", "JAVA_FLAGS=-Dfortress.library=one -Xmx1g");
++        folderIs(dir, home + "/default_repository/caches-one", "FORTRESS_CACHES", "FORTRESS_LIBRARY=one");
++        File user = new File(dir, ".fortress");
++        assertTrue(user.mkdir());
++        write(user, "configuration", "fortress.caches=" + dir + "/${NAMED}/F");
++        folderIs(dir, dir + "/named/F", "FORTRESS_CACHES", "NAMED=named");
++    }
++
++    /** With these settings both a run's class path and the compiler name this caches folder. */
++    private static void folderIs(File dir, String folder, String... environment) throws Exception {
++        String settings = " with " + Arrays.asList(environment);
++        String[] classPath = run(dir, Arrays.asList(bin("run_classpath")), environment);
++        assertEquals("the first folder of a run's class path" + settings, folder + "/bytecode_cache", classPath[1].split(File.pathSeparator)[0]);
++        List<String> java = new ArrayList<String>(Arrays.asList(System.getProperty("java.home") + "/bin/java"));
++        for (String s : environment)
++            if (s.startsWith("JAVA_FLAGS=")) java.addAll(Arrays.asList(s.substring("JAVA_FLAGS=".length()).split(" ")));
++        java.addAll(Arrays.asList("-cp", System.getProperty("java.class.path"), "com.sun.fortress.Shell", "expand", "CACHES"));
++        assertEquals("the compiler's folder" + settings, folder, run(dir, java, environment)[1]);
++    }
++
+     /* R-1619 */
+     public void testTheLastCompilesLibraryGivesTheJar() throws Throwable {
+         File dir = folder("both");
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+index 36ca04b427..8a2a8f38b8 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+@@ -285,7 +285,7 @@ public class ProjectProperties {
+      * where the property fortress.library or else the environment variable FORTRESS_LIBRARY
+      * is "one"; else the compiler's prelude.  Read once, when this class loads.
+      * WellKnownNames.compiledPathUsesOneLibrary gives it to the compiler, CACHES follows it,
+-     * and bin/fortress_classpath and bin/run_classpath read the same environment variable.
++     * and bin/fortress_classpath takes both by the same rule.
+      */
+     public static final boolean compiledPathUsesOneLibrary =
+         "one".equals(System.getProperty("fortress.library", System.getenv("FORTRESS_LIBRARY")));
+diff --git a/bin/fortress_classpath b/bin/fortress_classpath
+index bd0cc5e180..5264b049b6 100755
+--- a/bin/fortress_classpath
++++ b/bin/fortress_classpath
+@@ -12,9 +12,9 @@
+ ################################################################################
+ 
+ # This script contains the Scala version choice, and builds the basic classpath for running the Fortress tools.
+-# It does NOT put the caches into the right place on the classpath.
++# It does NOT put the caches into the right place on the classpath; run_classpath does, which reads this script for its CACHES and CLASSPATH.
+ 
+-export FORTRESS_HOME="`${0%fortress_classpath}fortress_home`"
++export FORTRESS_HOME="`${BASH_SOURCE%fortress_classpath}fortress_home`"
+ 
+ if (uname | egrep CYGWIN > /dev/null) ; then
+   SEP=";"
+@@ -22,20 +22,37 @@ else
+   SEP=":"
+ fi
+ TP="$FORTRESS_HOME/ProjectFortress/third_party"
+-# The caches folder: the one that FORTRESS_CACHES names; else, with FORTRESS_LIBRARY=one, where the
+-# compiled path reads the one library, default_repository/caches-one, as ProjectProperties.CACHES does.
+-# With FORTRESS_LIBRARY=one, the second set of the run time's classes, ProjectFortress/build-one, comes
+-# before ProjectFortress/build: its classes take the first set's names and serve the one library.
+-if [ "$FORTRESS_LIBRARY" = "one" ] ; then
+-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches-one}"
++# The caches folder, by the rule of ProjectProperties.CACHES, which every other script takes from here: the one that the
++# property fortress.caches in JAVA_FLAGS names, else FORTRESS_CACHES; else, where the one library is selected, the
++# repository's caches-one; else the one that the repository's configuration names. The library is selected by the property
++# fortress.library, else by FORTRESS_LIBRARY. Where another repository than default_repository may hold the configuration,
++# or a name holds a variable, the compiler itself is asked, which starts a JVM.
++# With the one library, the second set of the run time's classes, ProjectFortress/build-one, comes before
++# ProjectFortress/build: its classes take the first set's names and serve the one library.
++property () {
++  local flag value=$2
++  for flag in $JAVA_FLAGS ; do
++    case "$flag" in "-D$1="*) value=${flag#*=} ;; esac
++  done
++  echo "$value"
++}
++CACHES="`property fortress.caches "$FORTRESS_CACHES"`"
++DEFAULT=caches
++FIRST=""
++if [ "`property fortress.library "$FORTRESS_LIBRARY"`" = "one" ] ; then
++  DEFAULT=caches-one
+   FIRST="$FORTRESS_HOME/ProjectFortress/build-one${SEP}"
+-else
+-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches}"
+-  FIRST=""
+ fi
+ SV=2.13.18
+ # SV=2.8.0
+ 
+-CLASSPATH="${FIRST}$FORTRESS_HOME/ProjectFortress/build${SEP}${TP}/junit/junit.jar${SEP}${TP}/asm/asm-9.10.1.jar${SEP}${TP}/asm/asm-util-9.10.1.jar${SEP}${TP}/asm/asm-tree-9.10.1.jar${SEP}${TP}/asm/asm-analysis-9.10.1.jar${SEP}${TP}/xtc/xtc.jar${SEP}${TP}/plt/plt.jar${SEP}$JAVA_HOME/lib/tools.jar${SEP}${TP}/unsigned/unsigned.jar${SEP}${TP}/astgen/astgen.jar${SEP}${TP}/scala/scala-compiler-${SV}.jar${SEP}${TP}/scala/scala-library-${SV}.jar${SEP}${TP}/scala/scala-reflect-${SV}.jar${SEP}${TP}/scala/scala-parser-combinators_2.13-1.1.2.jar${SEP}$CACHES/bytecode_cache${SEP}$CLASSPATH"
++TOOLS="${FIRST}$FORTRESS_HOME/ProjectFortress/build${SEP}${TP}/junit/junit.jar${SEP}${TP}/asm/asm-9.10.1.jar${SEP}${TP}/asm/asm-util-9.10.1.jar${SEP}${TP}/asm/asm-tree-9.10.1.jar${SEP}${TP}/asm/asm-analysis-9.10.1.jar${SEP}${TP}/xtc/xtc.jar${SEP}${TP}/plt/plt.jar${SEP}$JAVA_HOME/lib/tools.jar${SEP}${TP}/unsigned/unsigned.jar${SEP}${TP}/astgen/astgen.jar${SEP}${TP}/scala/scala-compiler-${SV}.jar${SEP}${TP}/scala/scala-library-${SV}.jar${SEP}${TP}/scala/scala-reflect-${SV}.jar${SEP}${TP}/scala/scala-parser-combinators_2.13-1.1.2.jar"
++
++if [ -z "$CACHES" -a -z "$FORTRESS_REPOSITORY`property fortress.repository`" -a ! -d .fortress -a ! -d "$HOME/.fortress" -a ! -d "$FORTRESS_HOME/local_repository" ] ; then
++  CACHES="$FORTRESS_HOME/default_repository/$DEFAULT"
++elif [ -z "$CACHES" -o -z "${CACHES##*\$*}" ] ; then
++  CACHES="`"${JAVA_HOME:+$JAVA_HOME/bin/}java" $JAVA_FLAGS -cp "$TOOLS" com.sun.fortress.Shell expand CACHES`"
++fi
++CLASSPATH="$TOOLS${SEP}$CACHES/bytecode_cache${SEP}$CLASSPATH"
+ 
+ echo "$CLASSPATH"
+diff --git a/bin/run_classpath b/bin/run_classpath
+index 828391af36..d27ce01e71 100755
+--- a/bin/run_classpath
++++ b/bin/run_classpath
+@@ -13,23 +13,10 @@
+ 
+ # This script takes the Fortress tool classpath, and prepends those entries necessary to run compiled Fortress programs
+ 
+-export FORTRESS_HOME="`${0%run_classpath}fortress_home`"
++# FORTRESS_HOME, SEP, CACHES, the caches folder, and the basic CLASSPATH
++. "${0%run_classpath}fortress_classpath" > /dev/null
+ 
+-if (uname | egrep CYGWIN > /dev/null) ; then
+-  SEP=";"
+-else
+-  SEP=":"
+-fi
+-
+-BASIC_CLASS_PATH="`"${FORTRESS_HOME}"/bin/fortress_classpath`"
+-# The caches folder: the one that FORTRESS_CACHES names; else, with FORTRESS_LIBRARY=one, where the
+-# compiled path reads the one library, default_repository/caches-one, as ProjectProperties.CACHES does.
+-if [ "$FORTRESS_LIBRARY" = "one" ] ; then
+-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches-one}"
+-else
+-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches}"
+-fi
+-CLASSPATH="$CACHES/bytecode_cache${SEP}$CACHES/bytecode_cache/*${SEP}$CACHES/nativewrapper_cache${SEP}${BASIC_CLASS_PATH}"
++CLASSPATH="$CACHES/bytecode_cache${SEP}$CACHES/bytecode_cache/*${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
+ 
+ if [ -z "$MORE_PATH" ] ; then
+   true

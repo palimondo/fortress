@@ -1,0 +1,1762 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 05:54:05 +0000
+Subject: [PATCH 1/2] A component publishes its facts, which only the
+ repository hands out
+
+The facts of a component, compiler/FactsPublisher, are made from the tree that its code is made from, in a phase of its own,
+PUBLISH, and lie beside the tree. The code generator asks the repository for another component's (GraphRepository.facts),
+which checks that component where its entry does not count, and keeps the checked tree. Each question is a line of the
+asking component's record, with a digest of the answer: a changed answer makes the component compile again (R-1576,
+R-1611, R-1540). Edits the original tree.
+---
+ .../src/com/sun/fortress/Shell.java           |  16 +-
+ .../sun/fortress/compiler/FactsPublisher.java | 340 +++++++++++++++
+ .../fortress/compiler/codegen/CodeGen.java    |  10 +-
+ .../codegen/ComponentFactsJUTest.java         | 117 +++++
+ .../compiler/codegen/NumeralCoercionFold.java | 402 +++++++-----------
+ .../desugarer/NumeralCoercionFoldJUTest.java  |  45 +-
+ .../fortress/compiler/phases/PhaseOrder.java  |  21 +-
+ .../compiler/phases/PublishPhase.java         |  27 ++
+ .../repository/CacheBasedRepository.java      |  25 ++
+ .../fortress/repository/ComponentFacts.java   | 123 ++++++
+ .../repository/FortressRepository.java        |  23 +-
+ .../fortress/repository/GraphRepository.java  | 122 +++++-
+ .../fortress/repository/StubRepository.java   |  14 +-
+ 13 files changed, 985 insertions(+), 300 deletions(-)
+ create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/FactsPublisher.java
+ create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
+ create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/phases/PublishPhase.java
+ create mode 100644 ProjectFortress/src/com/sun/fortress/repository/ComponentFacts.java
+
+diff --git a/ProjectFortress/src/com/sun/fortress/Shell.java b/ProjectFortress/src/com/sun/fortress/Shell.java
+index 17f49af772..ed84633c9b 100644
+--- a/ProjectFortress/src/com/sun/fortress/Shell.java
++++ b/ProjectFortress/src/com/sun/fortress/Shell.java
+@@ -127,6 +127,10 @@ public final class Shell {
+         CURRENT_INTERPRETER_REPOSITORY = g;
+     }
+ 
++    public static FortressRepository getCurrentInterpreterRepository() {
++        return CURRENT_INTERPRETER_REPOSITORY;
++    }
++
+     private static GraphRepository specificRepository(Path p, CacheBasedRepository cache ) throws IOException {
+         // The compiled path rewrites a builtinPrimitive body naming a helper at the parse; walk loads it itself.
+         com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(cache != interpreterCache);
+@@ -1300,8 +1304,18 @@ public final class Shell {
+                                         Iterable<Api> apis,
+                                         Iterable<Component> components,
+                                         final long lastModified) throws StaticError {
++        return analyze(null, repository, env, apis, components, lastModified);
++    }
++
++    /* the same, through these phases, or the command's where they are null */
++    public static AnalyzeResult analyze(PhaseOrder[] phases,
++                                        final FortressRepository repository,
++                                        final GlobalEnvironment env,
++                                        Iterable<Api> apis,
++                                        Iterable<Component> components,
++                                        final long lastModified) throws StaticError {
+         Phase ph = 
+-            PhaseOrder.makePhaseOrder(finalPhaseOrder, repository, env, apis, components, lastModified);
++            PhaseOrder.makePhaseOrder(phases == null ? finalPhaseOrder : phases, repository, env, apis, components, lastModified);
+         AnalyzeResult result = ph.run();
+         Debug.debug(Debug.Type.FORTRESS, 1, "All phases done");
+         return result;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/FactsPublisher.java b/ProjectFortress/src/com/sun/fortress/compiler/FactsPublisher.java
+new file mode 100644
+index 0000000000..4ac7912d25
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/FactsPublisher.java
+@@ -0,0 +1,340 @@
++package com.sun.fortress.compiler;
++
++import java.math.BigInteger;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.TreeMap;
++
++import com.sun.fortress.nodes.*;
++import com.sun.fortress.nodes_util.NodeUtil;
++import com.sun.fortress.nodes_util.NumeralNumbers;
++import com.sun.fortress.repository.ComponentFacts;
++import com.sun.fortress.runtimeSystem.Naming;
++
++import edu.rice.cs.plt.tuple.Option;
++
++/**
++ * The facts of a component, read off the tree that its own class files are
++ * made from. Today it publishes one kind of fact, a declaration's body, for
++ * each function and method whose body lies in this closed language of terms:
++ *
++ *   $k, $self                            a parameter, by its position; a dotted method's receiver
++ *   (size k T)                           the k-th static parameter as a value, at the type T that the checker gave it
++ *   (int N T) (point P Q T) (bool B)     a constant: an integer; the fraction P/Q; a boolean
++ *   (java CLASS METHOD DESCRIPTOR t...)  a call of a static Java method
++ *   (call COMPONENT NAME (s...) t...)    a call of a top-level function, by its component, with its static arguments
++ *   (send T NAME K t...)                 a call of T's method, self at position K, or a dotted one's receiver first, at -1
++ *
++ * The rule is by form: it names no library, type or function, and says nothing
++ * of who will read a body, since the component cannot know. A name of another
++ * component stays a name.
++ *
++ *   fn NAME              the group of the top-level functions of that name
++ *   method OWNER NAME    the group of the methods of that name that the trait or object OWNER declares
++ *
++ * and a group's fact is
++ *
++ *   (decl (STATIC-PARAMETER...) (PARAMETER...) RESULT (WHERE...) SELF BODY)
++ *
++ * where SELF is the position of self among the parameters, or -1.
++ *
++ * A group is published where one of its bodies is in the language, and then
++ * whole: BODY is ? where a body is not in it, and - where there is none.
++ */
++public final class FactsPublisher {
++
++    private static final String OPAQUE = "?";
++
++    private final String component;
++    private final Map<String, List<String>> groups = new TreeMap<String, List<String>>();
++    private int declarations = 0;
++    private int bodies = 0;
++
++    private FactsPublisher(String component) { this.component = component; }
++
++    /** What the component of this tree publishes. */
++    public static ComponentFacts facts(Component c) {
++        FactsPublisher p = new FactsPublisher(c.getName().getText());
++        p.declarations("fn", c.getDecls(), Collections.<StaticParam>emptyList());
++        for (Decl d : c.getDecls()) {
++            if (!(d instanceof TraitObjectDecl)) continue;
++            TraitObjectDecl t = (TraitObjectDecl) d;
++            p.declarations("method " + atom(NodeUtil.getName(t).getText()), NodeUtil.getDecls(t), t.getHeader().getStaticParams());
++        }
++        return ComponentFacts.of(p.component, p.groups);
++    }
++
++    private void declarations(String kind, List<Decl> decls, List<StaticParam> outer) {
++        Map<String, List<String>> all = new HashMap<String, List<String>>();
++        java.util.Set<String> published = new java.util.HashSet<String>();
++        for (Decl d : decls) {
++            if (!(d instanceof FnDecl)) continue;
++            FnDecl f = (FnDecl) d;
++            declarations++;
++            String key = kind + " " + atom(simpleName(NodeUtil.getName(f)));
++            Scope s = new Scope(f, outer);
++            String body = f.getBody().isNone() ? "-" : s.term(f.getBody().unwrap());
++            if (body == null) body = OPAQUE;
++            else if (!body.equals("-")) {
++                bodies++;
++                published.add(key);
++            }
++            List<String> l = all.get(key);
++            if (l == null) all.put(key, l = new ArrayList<String>());
++            l.add(s.declaration(body));
++        }
++        for (String key : published) groups.put(key, all.get(key));
++    }
++
++    /** A name without its api: an identifier's text, an operator with its fixity. */
++    public static String simpleName(IdOrOpOrAnonymousName n) {
++        if (n instanceof Id) return ((Id) n).getText();
++        return NodeUtil.nameString(n);
++    }
++
++    /** A name as an atom of a term, in quotes where it holds what the terms are written with. */
++    public static String atom(String s) {
++        boolean plain = !s.isEmpty();
++        for (int i = 0; i < s.length(); i++) if (" ()\"\\\n".indexOf(s.charAt(i)) >= 0) plain = false;
++        return plain ? s : '"' + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") + '"';
++    }
++
++    /** The term of an expression over these parameters, for a reader that holds an expression; null outside the language. */
++    public static String term(String component, List<String> params, List<String> staticParams, Expr e) {
++        return new FactsPublisher(component).new Scope(params, staticParams).term(e);
++    }
++
++    /** The names that one declaration binds. */
++    private final class Scope {
++        private final FnDecl f;
++        private final List<String> params = new ArrayList<String>();
++        private final List<String> sizes = new ArrayList<String>();
++        private final List<String> outerSizes = new ArrayList<String>();
++        private final boolean dotted;
++
++        Scope(FnDecl f, List<StaticParam> outer) {
++            this.f = f;
++            for (Param p : f.getHeader().getParams()) params.add(p.getName().getText());
++            for (StaticParam p : f.getHeader().getStaticParams()) sizes.add(p.getName().getText());
++            for (StaticParam p : outer) outerSizes.add(p.getName().getText());
++            dotted = NodeUtil.selfParameterIndex(f.getHeader().getParams()) == Naming.NO_SELF;
++        }
++
++        Scope(List<String> params, List<String> sizes) {
++            this.f = null;
++            this.params.addAll(params);
++            this.sizes.addAll(sizes);
++            dotted = false;
++        }
++
++        String declaration(String body) {
++            FnHeader h = f.getHeader();
++            StringBuilder b = new StringBuilder("(decl (");
++            String sep = "";
++            for (StaticParam p : h.getStaticParams()) {
++                b.append(sep).append(kind(p));
++                sep = " ";
++            }
++            b.append(") (");
++            sep = "";
++            for (Param p : h.getParams()) {
++                b.append(sep);
++                if (p.getVarargsType().isSome()) b.append("(rest ").append(type(p.getVarargsType().unwrap())).append(')');
++                else if (p.getIdType().isSome() && p.getIdType().unwrap() instanceof Type) b.append(type((Type) p.getIdType().unwrap()));
++                else b.append(p.getName().getText().equals("self") ? "self" : OPAQUE);
++                sep = " ";
++            }
++            b.append(") ").append(h.getReturnType().isSome() ? type(h.getReturnType().unwrap()) : OPAQUE).append(" (");
++            sep = "";
++            if (h.getWhereClause().isSome())
++                for (WhereConstraint w : h.getWhereClause().unwrap().getConstraints()) {
++                    b.append(sep).append(constraint(w));
++                    sep = " ";
++                }
++            return b.append(") ").append(NodeUtil.selfParameterIndex(h.getParams())).append(' ').append(body).append(')').toString();
++        }
++
++        private String kind(StaticParam p) {
++            StaticParamKind k = p.getKind();
++            String s = k instanceof KindNat ? "nat" : k instanceof KindInt ? "int" : k instanceof KindBool ? "bool"
++                     : k instanceof KindOp ? "opr" : k instanceof KindType ? "type" : OPAQUE;
++            if (p.getExtendsClause().isEmpty()) return s;
++            StringBuilder b = new StringBuilder("(").append(s);
++            for (BaseType t : p.getExtendsClause()) b.append(' ').append(type(t));
++            return b.append(')').toString();
++        }
++
++        private String constraint(WhereConstraint w) {
++            if (!(w instanceof IntConstraint)) return OPAQUE;
++            IntConstraint c = (IntConstraint) w;
++            return "(" + atom(c.getOp().getText()) + " " + size(c.getLeft()) + " " + size(c.getRight()) + ")";
++        }
++
++        String type(Type t) {
++            if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
++            if (t instanceof TraitType) {
++                TraitType x = (TraitType) t;
++                String n = atom(qualified(x.getName()));
++                if (x.getArgs().isEmpty()) return n;
++                StringBuilder b = new StringBuilder("(").append(n);
++                for (StaticArg a : x.getArgs()) b.append(' ').append(staticArg(a));
++                return b.append(')').toString();
++            }
++            if (t instanceof VarType) return staticParam(((VarType) t).getName());
++            if (t instanceof TupleType && ((TupleType) t).getVarargs().isNone() && ((TupleType) t).getKeywords().isEmpty()) {
++                StringBuilder b = new StringBuilder("(tuple");
++                for (Type e : ((TupleType) t).getElements()) b.append(' ').append(type(e));
++                return b.append(')').toString();
++            }
++            if (t instanceof ArrowType)
++                return "(arrow " + type(((ArrowType) t).getDomain()) + " " + type(((ArrowType) t).getRange()) + ")";
++            if (t instanceof AnyType) return "Any";
++            return OPAQUE;
++        }
++
++        /** A static parameter: #k, the declaration's own, or ##k, its trait's or object's. */
++        private String staticParam(IdOrOp n) {
++            int k = sizes.indexOf(n.getText());
++            if (k >= 0) return "#" + k;
++            k = outerSizes.indexOf(n.getText());
++            return k >= 0 ? "##" + k : OPAQUE;
++        }
++
++        String staticArg(StaticArg a) {
++            if (a instanceof TypeArg) return type(((TypeArg) a).getTypeArg());
++            if (a instanceof IntArg) return size(((IntArg) a).getIntVal());
++            return OPAQUE;
++        }
++
++        private String size(IntExpr e) {
++            if (e instanceof IntBase) return ((IntBase) e).getIntVal().getIntVal().toString();
++            if (e instanceof IntRef) return staticParam(((IntRef) e).getName());
++            if (e instanceof IntBinaryOp) {
++                IntBinaryOp x = (IntBinaryOp) e;
++                return "(" + atom(x.getOp().getText()) + " " + size(x.getLeft()) + " " + size(x.getRight()) + ")";
++            }
++            return OPAQUE;
++        }
++
++        private String typeOf(Expr e) {
++            Option<Type> t = e.getInfo().getExprType();
++            return t.isSome() ? type(t.unwrap()) : OPAQUE;
++        }
++
++        /** The expression's term, or null where it lies outside the language. */
++        String term(Expr e) {
++            if (e instanceof VarRef) {
++                Id id = ((VarRef) e).getVarId();
++                if (id.getApiName().isSome() || !((VarRef) e).getStaticArgs().isEmpty()) return null;
++                int k = params.lastIndexOf(id.getText());
++                if (k >= 0) return "$" + k;
++                k = sizes.indexOf(id.getText());
++                if (k >= 0) return "(size " + k + " " + typeOf(e) + ")";
++                return dotted && id.getText().equals("self") ? "$self" : null;
++            }
++            if (e instanceof IntLiteralExpr) return "(int " + ((IntLiteralExpr) e).getIntVal() + " " + typeOf(e) + ")";
++            if (e instanceof FloatLiteralExpr) {
++                FloatLiteralExpr x = (FloatLiteralExpr) e;
++                BigInteger den = BigInteger.valueOf(x.getDenomBase()).pow(x.getDenomPower());
++                BigInteger num = x.getIntPart().multiply(den).add(x.getNumerator());
++                boolean negated = NumeralNumbers.kindOf(x.getText()) == NumeralNumbers.Kind.NEGATED;
++                return "(point " + (negated ? "-" : "") + num + " " + den + " " + typeOf(e) + ")";
++            }
++            if (e instanceof BooleanLiteralExpr) return "(bool " + (((BooleanLiteralExpr) e).getBooleanVal() != 0) + ")";
++            if (e instanceof _RewriteFnApp) {
++                _RewriteFnApp x = (_RewriteFnApp) e;
++                if (!(x.getFunction() instanceof FunctionalRef)) return null;
++                String args = arguments(x.getArgument());
++                return args == null ? null : call((FunctionalRef) x.getFunction(), args, count(x.getArgument()));
++            }
++            if (e instanceof OpExpr) {
++                OpExpr x = (OpExpr) e;
++                String args = terms(x.getArgs());
++                return args == null ? null : call(x.getOp(), args, x.getArgs().size());
++            }
++            if (e instanceof MethodInvocation) {
++                MethodInvocation x = (MethodInvocation) e;
++                if (!x.getStaticArgs().isEmpty()) return null;
++                Option<Type> t = x.getObj().getInfo().getExprType();
++                String self = term(x.getObj());
++                String args = arguments(x.getArg());
++                if (self == null || args == null || t.isNone()) return null;
++                String owner = owner(t.unwrap());
++                return owner == null ? null : "(send " + owner + " " + atom(simpleName(x.getMethod())) + " -1 " + self + args + ")";
++            }
++            return null;
++        }
++
++        private List<Expr> argumentList(Expr arg) {
++            if (arg instanceof VoidLiteralExpr) return Collections.emptyList();
++            if (!(arg instanceof TupleExpr)) return Collections.singletonList(arg);
++            TupleExpr t = (TupleExpr) arg;
++            return t.getVarargs().isSome() || !t.getKeywords().isEmpty() ? null : t.getExprs();
++        }
++
++        private int count(Expr arg) { return argumentList(arg).size(); }
++
++        private String arguments(Expr arg) {
++            List<Expr> es = argumentList(arg);
++            return es == null ? null : terms(es);
++        }
++
++        private String terms(List<Expr> es) {
++            StringBuilder b = new StringBuilder();
++            for (Expr e : es) {
++                String s = term(e);
++                if (s == null) return null;
++                b.append(' ').append(s);
++            }
++            return b.toString();
++        }
++
++        /** The type whose methods a call names: a trait's or an object's, not a type variable's. */
++        private String owner(Type t) {
++            if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
++            return t instanceof TraitType ? type(t) : null;
++        }
++
++        private String call(FunctionalRef ref, String args, int count) {
++            List<IdOrOp> names = ref.getNames();
++            if (names.size() == 1 && names.get(0).getText().indexOf(Naming.FOREIGN_TAG) >= 0) return foreign(names.get(0), args);
++            Option<Type> t = ref.getInfo().getExprType();
++            if (t.isNone() || !(t.unwrap() instanceof ArrowType)) return null;
++            ArrowType arrow = (ArrowType) t.unwrap();
++            String name = atom(simpleName(ref.getOriginalName()));
++            if (arrow.getMethodInfo().isSome()) {
++                MethodInfo mi = arrow.getMethodInfo().unwrap();
++                String owner = owner(mi.getSelfType());
++                if (!ref.getStaticArgs().isEmpty() || owner == null) return null;
++                return "(send " + owner + " " + name + " " + mi.getSelfPosition() + args + ")";
++            }
++            Option<APIName> api = names.size() == 1 ? names.get(0).getApiName() : ref.getOriginalName().getApiName();
++            StringBuilder b = new StringBuilder("(call ").append(atom(api.isSome() ? api.unwrap().getText() : component));
++            b.append(' ').append(name).append(" (");
++            String sep = "";
++            for (StaticArg a : ref.getStaticArgs()) {
++                b.append(sep).append(staticArg(a));
++                sep = " ";
++            }
++            return b.append(")").append(args).append(")").toString();
++        }
++
++        /** A generated import java: its name is the tag, the class, the tag, the method and its descriptor. */
++        private String foreign(IdOrOp n, String args) {
++            String text = n.getText();
++            if (text.startsWith(Naming.FOREIGN_TAG)) text = text.substring(Naming.FOREIGN_TAG.length());
++            int tag = text.indexOf(Naming.FOREIGN_TAG);
++            int paren = text.indexOf('(', tag + 1);
++            if (tag <= 0 || paren < 0 || n.getApiName().isNone()) return null;
++            return "(java " + n.getApiName().unwrap().getText() + "." + text.substring(0, tag) + " "
++                 + text.substring(tag + Naming.FOREIGN_TAG.length(), paren) + " " + atom(text.substring(paren)) + args + ")";
++        }
++    }
++
++    private String qualified(Id n) {
++        return (n.getApiName().isSome() ? n.getApiName().unwrap().getText() : component) + "." + n.getText();
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 3bdc389ca4..0afe3bd6fd 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -415,8 +415,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+ 
+     /* The component's jar, there once its last class is written. */
+     private final WholeFile jar;
+-    /* The other components' trees, as the repository has them. */
+-    private final NumeralCoercionFold.Components trees;
++    /* What other components publish, as the repository answers this component. */
++    private final NumeralCoercionFold.Facts facts;
+ 
+     /** Leaves no jar where the component's code stopped short; nothing where its jar is written. */
+     public void giveUpJar() {
+@@ -479,7 +479,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         this.receivedArrow = c.receivedArrow;
+         this.rewrittenSets = c.rewrittenSets;
+         this.jar = c.jar;
+-        this.trees = c.trees;
++        this.facts = c.facts;
+     }
+ 
+     public CodeGen(Component c,
+@@ -487,7 +487,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                    FreeVarTypes fvt, ComponentIndex ci, GlobalEnvironment env,
+                    final FortressRepository repository) {
+         component = c;
+-        trees = repository::getTree;
++        facts = (api, key) -> repository.facts(component.getName(), NodeFactory.makeAPIName(NodeFactory.repoSpan, api), key);
+         rewrittenSets = new HashMap<String, RewrittenSet>();
+         localFunctionNames = new HashSet<String>();
+         closureClassNames = new HashSet<String>();
+@@ -9991,7 +9991,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+      * value, boxed as the place's type is.
+      */
+     private boolean emitFoldedNumeral(_RewriteFnApp x, String desc) {
+-        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component, trees);
++        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component.getName().getText(), facts);
+         if (k == null) return false;
+         String prim = k instanceof Integer ? NamingCzar.descInt : k instanceof Long ? NamingCzar.descLong
+                     : k instanceof Float ? NamingCzar.descFloat : NamingCzar.descDouble;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
+new file mode 100644
+index 0000000000..308693007d
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
+@@ -0,0 +1,117 @@
++package com.sun.fortress.compiler.codegen;
++
++import java.io.File;
++import java.io.InputStream;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.Enumeration;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.jar.JarEntry;
++import java.util.jar.JarFile;
++
++import org.objectweb.asm.ClassReader;
++import org.objectweb.asm.ClassVisitor;
++import org.objectweb.asm.MethodVisitor;
++import org.objectweb.asm.Opcodes;
++
++import com.sun.fortress.repository.ComponentFacts;
++import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.useful.TestCaseWrapper;
++
++/** A numeral at a built-in number type is a constant whatever the caches hold of the component that declares the type's coercion, and a program is compiled again once a fact that its code was made from has another answer, and only then. */
++public class ComponentFactsJUTest extends TestCaseWrapper {
++
++    private static final String PROGRAM = "FactsSeven";
++
++    private static final String SOURCE =
++        "component " + PROGRAM + "\n" +
++        "export Executable\n" +
++        "run(): () = do\n" +
++        "  x: RR64 = 7\n" +
++        "  println(x)\n" +
++        "end\n" +
++        "end\n";
++
++    /** The declaring component of the prelude's number types, and the body of RR64's coercion of a natural numeral in it. */
++    private static final String LIBRARY = "CompilerBuiltin.fss";
++    private static final String BODY = "(x: NaturalNumeral[\\n, r, v\\]) = jNumeralToDouble(v, r, 0)";
++
++    private static void write(File f, String text) throws Exception {
++        Files.write(f.toPath(), text.getBytes(StandardCharsets.UTF_8));
++    }
++
++    /** The double constants of the program's classes, with the date of its jar. */
++    private static List<Double> compiled(File src) throws Throwable {
++        assertEquals("the exit code of the compile", 0, com.sun.fortress.Shell.subMain(new String[] { "compile", src.getPath() }));
++        final List<Double> found = new ArrayList<Double>();
++        JarFile jar = new JarFile(jar());
++        try {
++            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
++                JarEntry e = es.nextElement();
++                if (!e.getName().endsWith(".class")) continue;
++                InputStream in = jar.getInputStream(e);
++                new ClassReader(in).accept(new ClassVisitor(Opcodes.ASM9) {
++                    public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
++                        return new MethodVisitor(Opcodes.ASM9) {
++                            public void visitLdcInsn(Object k) {
++                                if (k instanceof Double) found.add((Double) k);
++                            }
++                        };
++                    }
++                }, 0);
++                in.close();
++            }
++        } finally {
++            jar.close();
++        }
++        return found;
++    }
++
++    private static File jar() {
++        return new File(ProjectProperties.BYTECODE_CACHE_DIR, PROGRAM + ".jar");
++    }
++
++    public void testANumeralIsTheConstantOfTheSourcesAsTheyStand() throws Throwable {
++        com.sun.fortress.Shell.useCompilerLibraries();
++        // Only a file under a folder of this name may write the numeral types.
++        File dir = new File(new File(System.getProperty("java.io.tmpdir"), "ComponentFactsJUTest-" + System.nanoTime()), "LibraryBuiltin");
++        assertTrue("a scratch folder for the program", dir.mkdirs());
++        File src = new File(dir, PROGRAM + ".fss");
++        write(src, SOURCE);
++        // The library's component beside the program hides the library's own, so the caches hold nothing of it.
++        File lib = new File(dir, LIBRARY);
++        String text = new String(Files.readAllBytes(new File(ProjectProperties.BASEDIR + "LibraryBuiltin", LIBRARY).toPath()), StandardCharsets.UTF_8);
++        assertTrue("RR64's coercion of a natural numeral in " + LIBRARY, text.contains(BODY));
++        write(lib, text);
++        assertEquals("7 at RR64, a constant with nothing of its coercion's component in the caches (R-1576)",
++                     Collections.singletonList(7.0), compiled(src));
++
++        long made = jar().lastModified();
++        write(lib, text.replace("end\n\nvalue object RR32", "end\n\n(* A fact that no program reads. *)\nvalue object RR32") + "\n");
++        assertEquals("the same after an edit that changes no fact", Collections.singletonList(7.0), compiled(src));
++        assertEquals("the program's jar after an edit that changes no fact", made, jar().lastModified());
++
++        write(lib, text.replace(BODY, BODY.replace("r, 0)", "r, 1)")));
++        assertEquals("7 at RR64, once its coercion divides by the radix, the program's source as it was (R-1611)",
++                     Collections.singletonList(0.7), compiled(src));
++    }
++
++    public void testAFactsFileIsReadAsItWasWritten() throws Throwable {
++        Map<String, List<String>> facts = new HashMap<String, List<String>>();
++        facts.put("method T +", Arrays.asList("(b)", "(a)"));
++        facts.put("fn f", Arrays.asList("(c \"a b\")"));
++        File f = File.createTempFile("ComponentFactsJUTest", "." + ComponentFacts.SUFFIX);
++        ComponentFacts.of("C", facts).write(f);
++        assertEquals("the file", "facts 1 C\nfn f\n (c \"a b\")\nmethod T +\n (a)\n (b)\n",
++                     new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
++        ComponentFacts back = ComponentFacts.read(f);
++        assertEquals("the group of a key", Arrays.asList("(a)", "(b)"), back.get("method T +"));
++        assertEquals("the digest of nothing", ComponentFacts.NOTHING, ComponentFacts.digest(back.get("fn g")));
++        assertFalse("the digest of one fact and of two", ComponentFacts.digest(back.get("fn f")).equals(ComponentFacts.digest(back.get("method T +"))));
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
+index bb5d0fcc79..a1d85dcefb 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
+@@ -10,16 +10,15 @@ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ 
++import com.sun.fortress.compiler.FactsPublisher;
+ import com.sun.fortress.nodes.*;
+-import com.sun.fortress.nodes_util.NodeUtil;
+-import com.sun.fortress.runtimeSystem.Naming;
+ 
+ import edu.rice.cs.plt.tuple.Option;
+ 
+ /**
+  * The fold of a numeral coercion (P-176): the body of a coercion generic over
+- * a numeral's four numbers, read in the component that declares it and
+- * evaluated at compile time with the four numbers bound to their exact
++ * a numeral's four numbers, read in the facts that the declaring component
++ * publishes and evaluated at compile time with the four numbers bound to their exact
+  * values. The fold evaluates a closed fragment: an integer, float or boolean
+  * constant; one of the four numbers or another bound name; and a call of a
+  * native over the built-in number types (a generated import java of a helper
+@@ -36,10 +35,9 @@ public final class NumeralCoercionFold {
+ 
+     private NumeralCoercionFold() {}
+ 
+-    /** Where the fold finds a component's analyzed tree. */
+-    public interface Components {
+-        /** The component of that name, or null. */
+-        Component get(APIName api);
++    /** The facts that a component publishes under a key (compiler/FactsPublisher), as the repository gives them. */
++    public interface Facts {
++        List<String> get(String component, String key);
+     }
+ 
+     /** The depth of calls the fold follows. */
+@@ -69,13 +67,12 @@ public final class NumeralCoercionFold {
+         REPRESENTATION.put("Boolean", Boolean.class);
+     }
+ 
+-    /** The Java type that represents a value of type t, or null for a type of no built-in representation. */
+-    static Class<?> representation(Type t) {
+-        if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
+-        if (!(t instanceof TraitType) || !((TraitType) t).getArgs().isEmpty()) return null;
+-        Id name = ((TraitType) t).getName();
+-        if (name.getApiName().isSome() && !LIBRARY_APIS.contains(name.getApiName().unwrap().getText())) return null;
+-        return REPRESENTATION.get(name.getText());
++    /** The Java type that represents a value of the type that this term writes, or null for a type of no built-in representation. */
++    static Class<?> representation(Object type) {
++        if (!(type instanceof String)) return null;
++        String t = (String) type;
++        int dot = t.lastIndexOf('.');
++        return dot < 0 || !LIBRARY_APIS.contains(t.substring(0, dot)) ? null : REPRESENTATION.get(t.substring(dot + 1));
+     }
+ 
+     /** The JVM constant a place of a coercion with this result holds: an int, long, float or double; or null. */
+@@ -87,10 +84,9 @@ public final class NumeralCoercionFold {
+      * The constant of a numeral's place: the value of the coercion that ref
+      * names, at the four numbers of its static arguments, where it is a JVM
+      * int, long, float or double of the representation of the coercion's
+-     * declared result; null otherwise. The coercion lies in the component in
+-     * compilation or in another.
++     * declared result; null otherwise.
+      */
+-    public static Object fold(FnRef ref, Expr numeral, final Component current, final Components others) {
++    public static Object fold(FnRef ref, Expr numeral, String component, Facts facts) {
+         boolean point = numeral instanceof FloatLiteralExpr;
+         int k = point ? 4 : 3;
+         List<StaticArg> sargs = ref.getStaticArgs();
+@@ -101,74 +97,113 @@ public final class NumeralCoercionFold {
+             if (b == null) return null;
+             numbers.add(b);
+         }
+-        Components cs = api -> current.getName().getText().equals(api.getText()) ? current : others.get(api);
+-        Component c = componentOf(ref, cs, current);
+-        if (c == null) return null;
+-        FnDecl d = numeralCoercion(c, ref.getOriginalName().getText(), point, sargs.size());
+-        if (d == null || d.getHeader().getReturnType().isNone()) return null;
+-        Object value = evaluateCoercion(d, numbers, c, cs);
+-        Class<?> rep = representation(d.getHeader().getReturnType().unwrap());
++        List<IdOrOp> names = ref.getNames();
++        Option<APIName> api = names.size() == 1 ? names.get(0).getApiName() : ref.getOriginalName().getApiName();
++        String declaring = api.isSome() ? api.unwrap().getText() : component;
++        List<Object> d = numeralCoercion(declaring, ref.getOriginalName().getText(), point, sargs.size(), facts);
++        if (d == null) return null;
++        Object value = evaluateCoercion(d, numbers, facts);
++        Class<?> rep = representation(d.get(RESULT));
+         if (value == null || rep == null || !rep.isInstance(value) || !isJvmConstant(value)) return null;
+         return value;
+     }
+ 
+     /**
+-     * The value of the lifted numeral coercion of this name in component c, of
++     * The value of the lifted numeral coercion of this name in this component, of
+      * a natural numeral or one with a radix point, at its four numbers (n, r, v,
+      * or n, m, r, v); null where the fragment does not cover it.
+      */
+-    public static Object coercion(Component c, String name, boolean radixPoint, List<BigInteger> numbers, Components cs) {
+-        FnDecl d = numeralCoercion(c, name, radixPoint, -1);
+-        if (d == null) return null;
+-        return evaluateCoercion(d, numbers, c, cs);
++    public static Object coercion(String component, String name, boolean radixPoint, List<BigInteger> numbers, Facts facts) {
++        List<Object> d = numeralCoercion(component, name, radixPoint, -1, facts);
++        return d == null ? null : evaluateCoercion(d, numbers, facts);
+     }
+ 
+-    /** The value of the expression with these names bound, read in component c; null where it is outside the fragment. */
+-    public static Object evaluate(Expr e, Map<String, Object> bindings, Component c, Components cs) {
+-        return new Fold(cs).eval(e, bindings, c, DEPTH);
++    /** The value of the expression with these names bound, read in this component; null where it is outside the fragment. */
++    public static Object evaluate(Expr e, List<String> names, List<Object> values, String component, Facts facts) {
++        String t = FactsPublisher.term(component, names, Collections.<String>emptyList(), e);
++        return t == null ? null : new Fold(facts).eval(parse(t), values, null, Collections.<BigInteger>emptyList(), DEPTH);
+     }
+ 
+-    private static Object evaluateCoercion(FnDecl d, List<BigInteger> numbers, Component c, Components cs) {
+-        List<StaticParam> sps = d.getHeader().getStaticParams();
+-        if (sps.size() < numbers.size()) return null;
+-        Map<String, Object> env = new HashMap<String, Object>();
+-        List<StaticParam> own = sps.subList(sps.size() - numbers.size(), sps.size());
+-        for (int i = 0; i < own.size(); i++) env.put(own.get(i).getName().getText(), numbers.get(i));
+-        return new Fold(cs).eval(d.getBody().unwrap(), env, c, DEPTH);
++    private static Object evaluateCoercion(List<Object> d, List<BigInteger> numbers, Facts facts) {
++        int sps = list(d.get(STATIC_PARAMETERS)).size();
++        if (sps < numbers.size()) return null;
++        // The numbers are the last static parameters, after those of the coercion's type.
++        List<BigInteger> sizes = new ArrayList<BigInteger>(Collections.<BigInteger>nCopies(sps - numbers.size(), null));
++        sizes.addAll(numbers);
++        return new Fold(facts).eval(d.get(BODY), Collections.<Object>emptyList(), null, sizes, DEPTH);
+     }
+ 
+     /**
+-     * The lifted coercion of this name declared at the top level of c, whose
+-     * one parameter has the numeral type of the numeral's kind, generic over
+-     * its four numbers, with this many static parameters where it is not -1.
++     * The coercion of this name that the component publishes, whose one
++     * parameter has the numeral type of the numeral's kind, generic over its
++     * four numbers, with this many static parameters where it is not -1.
+      */
+-    static FnDecl numeralCoercion(Component c, String name, boolean point, int staticParams) {
+-        for (Decl decl : c.getDecls()) {
+-            if (!(decl instanceof FnDecl)) continue;
+-            FnDecl f = (FnDecl) decl;
+-            if (!simpleName(NodeUtil.getName(f)).equals(name) || f.getBody().isNone()) continue;
+-            List<Param> ps = f.getHeader().getParams();
+-            if (ps.size() != 1 || ps.get(0).getIdType().isNone()) continue;
+-            Type pt = (Type) ps.get(0).getIdType().unwrap();
+-            if (!numeralType(pt, point)) continue;
+-            if (staticParams >= 0 && f.getHeader().getStaticParams().size() != staticParams) continue;
+-            return f;
++    private static List<Object> numeralCoercion(String component, String name, boolean point, int staticParams, Facts facts) {
++        for (List<Object> d : declarations(facts, component, "fn " + FactsPublisher.atom(name))) {
++            List<Object> ps = list(d.get(PARAMETERS));
++            if (ps.size() != 1 || !(ps.get(0) instanceof List) || !numeralType((String) list(ps.get(0)).get(0), point)) continue;
++            if (staticParams >= 0 && list(d.get(STATIC_PARAMETERS)).size() != staticParams) continue;
++            return d;
+         }
+         return null;
+     }
+ 
+-    /** Whether t is a library's numeral type of this kind, NaturalNumeral or RadixPointNumeral, at any static arguments. */
+-    private static boolean numeralType(Type t, boolean point) {
+-        if (!(t instanceof TraitType)) return false;
+-        Id n = ((TraitType) t).getName();
+-        if (n.getApiName().isSome() && !LIBRARY_APIS.contains(n.getApiName().unwrap().getText())) return false;
+-        return n.getText().equals(point ? "RadixPointNumeral" : "NaturalNumeral");
++    /** Whether the name is a library's numeral type of this kind, NaturalNumeral or RadixPointNumeral. */
++    private static boolean numeralType(String t, boolean point) {
++        int dot = t.lastIndexOf('.');
++        return dot >= 0 && LIBRARY_APIS.contains(t.substring(0, dot))
++            && t.substring(dot + 1).equals(point ? "RadixPointNumeral" : "NaturalNumeral");
++    }
++
++    /* The places of a declaration's fact, (decl STATIC-PARAMETERS PARAMETERS RESULT WHERE SELF BODY). */
++    private static final int STATIC_PARAMETERS = 1, PARAMETERS = 2, RESULT = 3, SELF = 5, BODY = 6;
++
++    /** The declarations that the component publishes under the key and that have a body, also one outside the language. */
++    private static List<List<Object>> declarations(Facts facts, String component, String key) {
++        List<List<Object>> out = new ArrayList<List<Object>>();
++        for (String s : facts.get(component, key)) {
++            List<Object> d = list(parse(s));
++            if (!d.get(BODY).equals("-")) out.add(d);
++        }
++        return out;
++    }
++
++    @SuppressWarnings("unchecked")
++    private static List<Object> list(Object term) { return (List<Object>) term; }
++
++    /** A term as a String, an atom, or a List of terms. */
++    static Object parse(String s) {
++        int[] at = { 0 };
++        Object t = parse(s, at);
++        if (at[0] != s.length()) throw new IllegalArgumentException("Not one term: " + s);
++        return t;
+     }
+ 
+-    /** A declaration's or a reference's name without its api: an identifier's text, an operator with its fixity. */
+-    private static String simpleName(IdOrOpOrAnonymousName n) {
+-        if (n instanceof Id) return ((Id) n).getText();
+-        return NodeUtil.nameString(n);
++    private static Object parse(String s, int[] at) {
++        char c = s.charAt(at[0]);
++        if (c == '(') {
++            List<Object> l = new ArrayList<Object>();
++            at[0]++;
++            while (s.charAt(at[0]) != ')') {
++                if (s.charAt(at[0]) == ' ') at[0]++;
++                else l.add(parse(s, at));
++            }
++            at[0]++;
++            return l;
++        }
++        StringBuilder b = new StringBuilder();
++        if (c == '"') {
++            for (at[0]++; s.charAt(at[0]) != '"'; at[0]++) {
++                if (s.charAt(at[0]) == '\\') {
++                    at[0]++;
++                    b.append(s.charAt(at[0]) == 'n' ? '\n' : s.charAt(at[0]));
++                } else b.append(s.charAt(at[0]));
++            }
++            at[0]++;
++        } else {
++            while (at[0] < s.length() && " ()".indexOf(s.charAt(at[0])) < 0) b.append(s.charAt(at[0]++));
++        }
++        return b.toString();
+     }
+ 
+     private static BigInteger sizeValue(StaticArg a) {
+@@ -177,179 +212,83 @@ public final class NumeralCoercionFold {
+         return null;
+     }
+ 
+-    private static Component componentOf(FunctionalRef ref, Components cs, Component current) {
+-        List<IdOrOp> names = ref.getNames();
+-        Option<APIName> api = names.size() == 1 ? names.get(0).getApiName() : ref.getOriginalName().getApiName();
+-        if (api.isNone()) return current;
+-        return cs.get(api.unwrap());
+-    }
+-
+-    /** One evaluation, with the components it reads. */
++    /** One evaluation, with the facts it reads. */
+     private static final class Fold {
+-        private final Components cs;
++        private final Facts facts;
+ 
+-        Fold(Components cs) { this.cs = cs; }
++        Fold(Facts facts) { this.facts = facts; }
+ 
+-        Object eval(Expr e, Map<String, Object> env, Component c, int depth) {
+-            if (e instanceof VarRef) {
+-                Id id = ((VarRef) e).getVarId();
+-                if (id.getApiName().isSome() || !((VarRef) e).getStaticArgs().isEmpty()) return null;
+-                Object b = env.get(id.getText());
++        /** The value of a term, at these parameters, receiver and static parameters. */
++        Object eval(Object term, List<Object> args, Object self, List<BigInteger> sizes, int depth) {
++            if (term instanceof String) {
++                String s = (String) term;
++                if (s.equals("$self")) return self;
++                return s.startsWith("$") ? args.get(Integer.parseInt(s.substring(1))) : null;
++            }
++            List<Object> t = list(term);
++            String head = (String) t.get(0);
++            if (head.equals("size")) {
+                 // One of the four numbers, which the checker typed where it
+                 // stands, converts there: into its place's representation.
+-                if (b instanceof BigInteger && typeOf(e) != null && representation(typeOf(e)) != null &&
+-                    representation(typeOf(e)) != BigInteger.class) return integer((BigInteger) b, typeOf(e));
+-                return b;
++                BigInteger b = sizes.get(Integer.parseInt((String) t.get(1)));
++                return b == null || representation(t.get(2)) == null ? b : integer(b, t.get(2));
+             }
+-            if (e instanceof IntLiteralExpr) return integer(((IntLiteralExpr) e).getIntVal(), typeOf(e));
+-            if (e instanceof FloatLiteralExpr) return radixPoint((FloatLiteralExpr) e, typeOf(e));
+-            if (e instanceof BooleanLiteralExpr) return Boolean.valueOf(((BooleanLiteralExpr) e).getBooleanVal() != 0);
++            if (head.equals("int")) return integer(new BigInteger((String) t.get(1)), t.get(2));
++            if (head.equals("point")) return radixPoint((String) t.get(1), new BigInteger((String) t.get(2)), t.get(3));
++            if (head.equals("bool")) return Boolean.valueOf((String) t.get(1));
+             if (depth <= 0) return null;
+-            if (e instanceof _RewriteFnApp) {
+-                _RewriteFnApp app = (_RewriteFnApp) e;
+-                if (!(app.getFunction() instanceof FunctionalRef)) return null;
+-                List<Object> args = args(app.getArgument(), env, c, depth);
+-                return args == null ? null : call((FunctionalRef) app.getFunction(), args, c, depth);
+-            }
+-            if (e instanceof OpExpr) {
+-                OpExpr x = (OpExpr) e;
+-                List<Object> args = new ArrayList<Object>();
+-                for (Expr a : x.getArgs()) {
+-                    Object v = eval(a, env, c, depth);
+-                    if (v == null) return null;
+-                    args.add(v);
+-                }
+-                return call(x.getOp(), args, c, depth);
+-            }
+-            if (e instanceof MethodInvocation) {
+-                MethodInvocation m = (MethodInvocation) e;
+-                if (!m.getStaticArgs().isEmpty()) return null;
+-                Object self = eval(m.getObj(), env, c, depth);
+-                List<Object> args = args(m.getArg(), env, c, depth);
+-                if (self == null || args == null) return null;
+-                Option<Type> rt = m.getObj().getInfo().getExprType();
+-                if (rt.isNone()) return null;
+-                FnDecl d = method(rt.unwrap(), simpleName(m.getMethod()), -1, args.size());
+-                if (d == null) return null;
+-                Map<String, Object> inner = new HashMap<String, Object>();
+-                inner.put("self", self);
+-                return bindAndEval(d, args, inner, componentOfType(rt.unwrap()), depth - 1);
+-            }
+-            return null;
+-        }
+-
+-        private List<Object> args(Expr arg, Map<String, Object> env, Component c, int depth) {
+-            List<Expr> es;
+-            if (arg instanceof VoidLiteralExpr) es = Collections.emptyList();
+-            else if (arg instanceof TupleExpr) {
+-                TupleExpr t = (TupleExpr) arg;
+-                if (t.getVarargs().isSome() || !t.getKeywords().isEmpty()) return null;
+-                es = t.getExprs();
+-            } else es = Collections.singletonList(arg);
++            int first = head.equals("java") || head.equals("call") || head.equals("send") ? 4 : t.size();
+             List<Object> vs = new ArrayList<Object>();
+-            for (Expr x : es) {
+-                Object v = eval(x, env, c, depth);
++            for (Object x : t.subList(first, t.size())) {
++                Object v = eval(x, args, self, sizes, depth);
+                 if (v == null) return null;
+                 vs.add(v);
+             }
+-            return vs;
++            if (head.equals("java")) return foreign((String) t.get(1), (String) t.get(2), (String) t.get(3), vs);
++            if (head.equals("call")) return call((String) t.get(1), (String) t.get(2), list(t.get(3)), vs, depth - 1);
++            if (head.equals("send")) return send(t.get(1), (String) t.get(2), Integer.parseInt((String) t.get(3)), vs, depth - 1);
++            return null;
+         }
+ 
+-        private Object call(FunctionalRef ref, List<Object> args, Component c, int depth) {
+-            List<IdOrOp> names = ref.getNames();
+-            if (names.size() == 1 && names.get(0).getText().indexOf(Naming.FOREIGN_TAG) >= 0)
+-                return foreign(names.get(0), args);
+-            Option<Type> t = ref.getInfo().getExprType();
+-            if (t.isNone() || !(t.unwrap() instanceof ArrowType)) return null;
+-            ArrowType arrow = (ArrowType) t.unwrap();
+-            String name = simpleName(ref.getOriginalName());
+-            if (arrow.getMethodInfo().isSome()) {
+-                // A functional method of the type of its self parameter.
+-                MethodInfo mi = arrow.getMethodInfo().unwrap();
+-                if (!ref.getStaticArgs().isEmpty()) return null;
+-                FnDecl d = method(mi.getSelfType(), name, mi.getSelfPosition(), args.size());
+-                if (d == null) return null;
+-                return bindAndEval(d, args, new HashMap<String, Object>(), componentOfType(mi.getSelfType()), depth - 1);
++        private Object call(String component, String name, List<Object> sargs, List<Object> args, int depth) {
++            List<Object> found = null;
++            for (List<Object> d : declarations(facts, component, "fn " + FactsPublisher.atom(name))) {
++                if (list(d.get(PARAMETERS)).size() != args.size()) continue;
++                if (found != null) return null; // overloaded: not chosen here
++                found = d;
+             }
+-            Component dc = componentOf(ref, cs, c);
+-            if (dc == null) return null;
+-            FnDecl d = null;
+-            for (Decl decl : dc.getDecls()) {
+-                if (!(decl instanceof FnDecl)) continue;
+-                FnDecl f = (FnDecl) decl;
+-                if (!simpleName(NodeUtil.getName(f)).equals(name) || f.getBody().isNone()) continue;
+-                if (f.getHeader().getParams().size() != args.size()) continue;
+-                if (d != null) return null; // overloaded: not chosen here
+-                d = f;
+-            }
+-            if (d == null) return null;
+-            Map<String, Object> env = new HashMap<String, Object>();
+-            List<StaticParam> sps = d.getHeader().getStaticParams();
+-            List<StaticArg> sas = ref.getStaticArgs();
+-            if (sps.size() != sas.size()) return null;
+-            for (int i = 0; i < sps.size(); i++) {
+-                BigInteger b = sizeValue(sas.get(i));
+-                if (b != null) env.put(sps.get(i).getName().getText(), b);
+-            }
+-            return bindAndEval(d, args, env, dc, depth - 1);
+-        }
+-
+-        private Object bindAndEval(FnDecl d, List<Object> args, Map<String, Object> env, Component c, int depth) {
+-            if (c == null || d.getBody().isNone()) return null;
+-            List<Param> ps = d.getHeader().getParams();
+-            int self = NodeUtil.selfParameterIndex(ps);
+-            if (ps.size() != args.size() && !(self == Naming.NO_SELF && ps.isEmpty() && args.isEmpty())) return null;
+-            for (int i = 0; i < ps.size(); i++) env.put(ps.get(i).getName().getText(), args.get(i));
+-            return eval(d.getBody().unwrap(), env, c, depth);
++            if (found == null || list(found.get(STATIC_PARAMETERS)).size() != sargs.size()) return null;
++            List<BigInteger> sizes = new ArrayList<BigInteger>();
++            for (Object a : sargs)
++                sizes.add(a instanceof String && ((String) a).matches("-?[0-9]+") ? new BigInteger((String) a) : null);
++            return eval(found.get(BODY), args, null, sizes, depth);
+         }
+ 
+         /**
+-         * The method of the trait or object named by t, of this name, with
+-         * self at selfPosition (a functional method) or without self (dotted, at
+-         * -1), and this many arguments, declared in the component of t's api.
++         * The call of the method of the trait or object that owner names, with
++         * self at selfPosition (a functional method) or its receiver first (a
++         * dotted one, at -1), declared in the component of the owner's api.
+          */
+-        private FnDecl method(Type t, String name, int selfPosition, int arity) {
+-            if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
+-            if (!(t instanceof TraitType)) return null;
+-            Id tn = ((TraitType) t).getName();
+-            Component c = componentOfType(t);
+-            if (c == null) return null;
+-            FnDecl found = null;
+-            for (Decl decl : c.getDecls()) {
+-                if (!(decl instanceof TraitObjectDecl)) continue;
+-                TraitObjectDecl td = (TraitObjectDecl) decl;
+-                if (!NodeUtil.getName(td).getText().equals(tn.getText())) continue;
+-                for (Decl m : NodeUtil.getDecls(td)) {
+-                    if (!(m instanceof FnDecl)) continue;
+-                    FnDecl f = (FnDecl) m;
+-                    if (!simpleName(NodeUtil.getName(f)).equals(name) || f.getBody().isNone()) continue;
+-                    List<Param> ps = f.getHeader().getParams();
+-                    int self = NodeUtil.selfParameterIndex(ps);
+-                    int count = selfPosition < 0 ? ps.size() : ps.size();
+-                    if (selfPosition < 0 ? self != Naming.NO_SELF || count != arity
+-                                         : self != selfPosition || count != arity) continue;
+-                    if (found != null) return null; // overloaded: not chosen here
+-                    found = f;
+-                }
++        private Object send(Object owner, String name, int selfPosition, List<Object> args, int depth) {
++            String type = (String) (owner instanceof List ? list(owner).get(0) : owner);
++            int dot = type.lastIndexOf('.');
++            boolean dotted = selfPosition < 0;
++            List<Object> found = null;
++            for (List<Object> d : declarations(facts, type.substring(0, dot),
++                                               "method " + FactsPublisher.atom(type.substring(dot + 1)) + " " + FactsPublisher.atom(name))) {
++                if (list(d.get(PARAMETERS)).size() != (dotted ? args.size() - 1 : args.size())) continue;
++                if (Integer.parseInt((String) d.get(SELF)) != selfPosition) continue;
++                if (found != null) return null; // overloaded: not chosen here
++                found = d;
+             }
+-            return found;
+-        }
+-
+-        private Component componentOfType(Type t) {
+-            if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
+-            if (!(t instanceof TraitType)) return null;
+-            Option<APIName> api = ((TraitType) t).getName().getApiName();
+-            return api.isSome() ? cs.get(api.unwrap()) : null;
+-        }
+-
+-        private Type typeOf(Expr e) {
+-            Option<Type> t = e.getInfo().getExprType();
+-            return t.isSome() ? t.unwrap() : null;
++            if (found == null) return null;
++            return eval(found.get(BODY), dotted ? args.subList(1, args.size()) : args, dotted ? args.get(0) : null,
++                        Collections.<BigInteger>nCopies(list(found.get(STATIC_PARAMETERS)).size(), null), depth);
+         }
+ 
+         /** An integer constant in the representation of its type, its default where its type is its own. */
+-        private Object integer(BigInteger v, Type t) {
+-            Class<?> rep = t == null ? null : representation(t);
++        private Object integer(BigInteger v, Object t) {
++            Class<?> rep = representation(t);
+             if (rep == null) {
+                 int l = v.bitLength();
+                 rep = l <= 31 ? Integer.class : l <= 63 ? Long.class : BigInteger.class;
+@@ -362,14 +301,12 @@ public final class NumeralCoercionFold {
+             return null;
+         }
+ 
+-        /** A radix-point constant, rounded once into the representation of its type, an RR64 by default. */
+-        private Object radixPoint(FloatLiteralExpr x, Type t) {
+-            Class<?> rep = t == null ? null : representation(t);
++        /** A fraction, rounded once into the representation of its type, an RR64 by default; -0 has its sign. */
++        private Object radixPoint(String numerator, BigInteger den, Object t) {
++            Class<?> rep = representation(t);
+             if (rep == null) rep = Double.class;
+-            BigInteger den = BigInteger.valueOf(x.getDenomBase()).pow(x.getDenomPower());
+-            BigInteger num = x.getIntPart().multiply(den).add(x.getNumerator());
+-            boolean negated = com.sun.fortress.nodes_util.NumeralNumbers.kindOf(x.getText()) ==
+-                              com.sun.fortress.nodes_util.NumeralNumbers.Kind.NEGATED;
++            boolean negated = numerator.startsWith("-");
++            BigInteger num = new BigInteger(negated ? numerator.substring(1) : numerator);
+             if (rep == Double.class) {
+                 double d = CodeGen.roundToDouble(num, den);
+                 return Double.valueOf(negated ? -d : d);
+@@ -381,24 +318,13 @@ public final class NumeralCoercionFold {
+             return null;
+         }
+ 
+-        /** A generated import java of a helper: its static method, run on the arguments, where its Java types are the representations. */
+-        private Object foreign(IdOrOp n, List<Object> args) {
+-            if (n.getApiName().isNone()) return null;
+-            // The name is the tag, the helper's class, the tag, its method and its descriptor.
+-            String text = n.getText();
+-            if (text.startsWith(Naming.FOREIGN_TAG)) text = text.substring(Naming.FOREIGN_TAG.length());
+-            int tag = text.indexOf(Naming.FOREIGN_TAG);
+-            if (tag <= 0) return null;
+-            String cls = n.getApiName().unwrap().getText() + "." + text.substring(0, tag);
++        /** A static helper, run on the arguments, where its Java types are the representations. */
++        private Object foreign(String cls, String method, String descriptor, List<Object> args) {
+             if (!cls.startsWith(HELPERS)) return null;
+-            String rest = text.substring(tag + Naming.FOREIGN_TAG.length());
+-            int paren = rest.indexOf('(');
+-            int close = rest.indexOf(')');
+-            if (paren < 0 || close < paren) return null;
+-            String method = rest.substring(0, paren);
++            int close = descriptor.indexOf(')');
+             List<Class<?>> params = new ArrayList<Class<?>>();
+             List<Class<?>> boxes = new ArrayList<Class<?>>();
+-            String ps = rest.substring(paren + 1, close);
++            String ps = descriptor.substring(1, close);
+             int i = 0;
+             while (i < ps.length()) {
+                 int j = descriptorEnd(ps, i);
+@@ -409,7 +335,7 @@ public final class NumeralCoercionFold {
+                 boxes.add(pair[1]);
+                 i = j;
+             }
+-            Class<?>[] result = javaType(rest.substring(close + 1));
++            Class<?>[] result = javaType(descriptor.substring(close + 1));
+             if (result == null || params.size() != args.size()) return null;
+             for (int a = 0; a < args.size(); a++)
+                 if (!boxes.get(a).isInstance(args.get(a))) return null;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java
+index 2533980cdf..4a029a16eb 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/NumeralCoercionFoldJUTest.java
+@@ -3,21 +3,18 @@ package com.sun.fortress.compiler.desugarer;
+ import java.math.BigInteger;
+ import java.util.Arrays;
+ import java.util.Collections;
+-import java.util.HashMap;
+ import java.util.List;
+-import java.util.Map;
+ 
+ import com.sun.fortress.compiler.NamingCzar;
+ import com.sun.fortress.compiler.codegen.NumeralCoercionFold;
+-import com.sun.fortress.compiler.phases.PhaseOrder;
+ import com.sun.fortress.nodes.APIName;
+-import com.sun.fortress.nodes.Component;
+ import com.sun.fortress.nodes.Expr;
+ import com.sun.fortress.nodes.Id;
+ import com.sun.fortress.nodes.IdOrOp;
+ import com.sun.fortress.nodes_util.ExprFactory;
+ import com.sun.fortress.nodes_util.NodeFactory;
+ import com.sun.fortress.nodes_util.Span;
++import com.sun.fortress.repository.FortressRepository;
+ import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.runtimeSystem.Naming;
+ import com.sun.fortress.useful.TestCaseWrapper;
+@@ -27,36 +24,34 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
+ 
+     private static final Span S = NodeFactory.testSpan;
+ 
+-    private static Component prelude;
+-    private static NumeralCoercionFold.Components components;
++    private static final String PRELUDE = "CompilerBuiltin";
++
++    private static NumeralCoercionFold.Facts facts;
+ 
+     private static APIName api(String name) {
+         return NodeFactory.makeAPIName(S, name);
+     }
+ 
+-    /** The analyzed prelude, compiled first where the caches lack it. */
+-    private static synchronized Component prelude() throws Throwable {
+-        if (prelude != null) return prelude;
++    /** What the prelude publishes, which the repository makes where the caches lack it. */
++    private static synchronized NumeralCoercionFold.Facts facts() throws Throwable {
++        if (facts != null) return facts;
+         // The compiled path's library names, before any class reads them.
+         com.sun.fortress.Shell.useCompilerLibraries();
+-        com.sun.fortress.Shell.setTypeChecking(true);
+-        com.sun.fortress.Shell.setPhaseOrder(PhaseOrder.compilerPhaseOrder);
+-        components = com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH)::getTree;
+-        prelude = components.get(api("CompilerBuiltin"));
+-        if (prelude == null) {
+-            String lib = ProjectProperties.BASEDIR + "LibraryBuiltin/";
+-            com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "AnyType.fss" });
+-            com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "CompilerBuiltin.fss" });
+-            prelude = components.get(api("CompilerBuiltin"));
+-        }
+-        assertNotNull("the analyzed prelude, CompilerBuiltin", prelude);
+-        return prelude;
++        com.sun.fortress.Shell.setPhaseOrder(com.sun.fortress.compiler.phases.PhaseOrder.compilerPhaseOrder);
++        final FortressRepository repository = com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH);
++        facts = new NumeralCoercionFold.Facts() {
++            public List<String> get(String component, String key) {
++                return repository.facts(api("NumeralCoercionFoldJUTest"), api(component), key);
++            }
++        };
++        assertFalse("the facts of " + PRELUDE, facts.get(PRELUDE, "fn " + NamingCzar.LIFTED_COERCION_PREFIX + "ZZ32").isEmpty());
++        return facts;
+     }
+ 
+     /** The coercion of the type from a natural numeral of these digits in radix 10. */
+     private static Object natural(String type, String digits) throws Throwable {
+         List<BigInteger> numbers = Arrays.asList(BigInteger.valueOf(digits.length()), BigInteger.TEN, new BigInteger(digits));
+-        return NumeralCoercionFold.coercion(prelude(), NamingCzar.LIFTED_COERCION_PREFIX + type, false, numbers, components);
++        return NumeralCoercionFold.coercion(PRELUDE, NamingCzar.LIFTED_COERCION_PREFIX + type, false, numbers, facts());
+     }
+ 
+     /** The coercion of the type from a radix-point numeral of these digits in radix 10. */
+@@ -66,7 +61,7 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
+         List<BigInteger> numbers = Arrays.asList(BigInteger.valueOf(digits.length()),
+                                                  BigInteger.valueOf(numeral.length() - point - 1),
+                                                  BigInteger.TEN, new BigInteger(digits));
+-        return NumeralCoercionFold.coercion(prelude(), NamingCzar.LIFTED_COERCION_PREFIX + type, true, numbers, components);
++        return NumeralCoercionFold.coercion(PRELUDE, NamingCzar.LIFTED_COERCION_PREFIX + type, true, numbers, facts());
+     }
+ 
+     public void testZZ32() throws Throwable {
+@@ -131,9 +126,7 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
+     }
+ 
+     private static Object evaluate(Expr e) throws Throwable {
+-        Map<String, Object> bindings = new HashMap<String, Object>();
+-        bindings.put("v", BigInteger.TEN);
+-        return NumeralCoercionFold.evaluate(e, bindings, prelude(), components);
++        return NumeralCoercionFold.evaluate(e, Collections.singletonList("v"), Collections.<Object>singletonList(BigInteger.TEN), PRELUDE, facts());
+     }
+ 
+     public void testOutsideTheFragmentIsNotFolded() throws Throwable {
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java b/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java
+index 8e6eded0c5..81eebd5ffb 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/phases/PhaseOrder.java
+@@ -67,6 +67,10 @@ public enum PhaseOrder {
+      * More details in com.sun.fortress.compiler.environments.TopLevelEnvGen
+      */
+     ENVGEN("Environment Generation"),
++    /* Gives the repository the facts that each component publishes, from the tree that its code is made from.
++     * More details in com.sun.fortress.compiler.FactsPublisher
++     */
++    PUBLISH("Publishing of facts"),
+     /* Code generation
+      * Parallelizability analysis happens in here somewhere, too
+      */
+@@ -147,21 +151,29 @@ public enum PhaseOrder {
+         TYPECHECK,
+         DESUGAR,
+         OVERLOADREWRITE,
++        PUBLISH,
+         CODEGEN
+     };
++
++   /* The compiler's phases up to the facts, which need no other component. */
++   static public final PhaseOrder[] factsPhaseOrder =
++        java.util.Arrays.copyOf(compilerPhaseOrder, java.util.Arrays.asList(compilerPhaseOrder).indexOf(CODEGEN));
++
++   /* The phases that are left to a component after those. */
++   static public final PhaseOrder[] codePhaseOrder = { PUBLISH, CODEGEN };
+     
+ 
+   
+  
+ 
+     /**
+-     * What a tree has been through after these phases: the name of each, but for the code generator's, which changes
+-     * no tree, with the switches that it reads and that are on.
++     * What a tree has been through after these phases: the name of each that changes one, with the switches that it
++     * reads and that are on.
+      */
+     public static String treePhases(PhaseOrder[] order) {
+         StringBuilder s = new StringBuilder();
+         for (PhaseOrder p : order)
+-            if (p != CODEGEN) s.append(s.length() == 0 ? "" : " ").append(p.name()).append(Shell.switches(p));
++            if (p != PUBLISH && p != CODEGEN) s.append(s.length() == 0 ? "" : " ").append(p.name()).append(Shell.switches(p));
+         return s.toString();
+     }
+ 
+@@ -174,7 +186,8 @@ public enum PhaseOrder {
+         Phase phase = new EmptyPhase(env, apis, components, lastModified);
+         
+         for (int i = 0; i < order.length; i++) {
+-            phase = order[i] == CODEGEN ? new CodeGenerationPhase(phase, repository)
++            phase = order[i] == PUBLISH ? new PublishPhase(phase, repository)
++                  : order[i] == CODEGEN ? new CodeGenerationPhase(phase, repository)
+                   : order[i].makePhaseOrderHelper(phase);
+         }
+         
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/phases/PublishPhase.java b/ProjectFortress/src/com/sun/fortress/compiler/phases/PublishPhase.java
+new file mode 100644
+index 0000000000..84c441a462
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/phases/PublishPhase.java
+@@ -0,0 +1,27 @@
++package com.sun.fortress.compiler.phases;
++
++import com.sun.fortress.compiler.AnalyzeResult;
++import com.sun.fortress.compiler.FactsPublisher;
++import com.sun.fortress.exceptions.StaticError;
++import com.sun.fortress.nodes.Component;
++import com.sun.fortress.repository.FortressRepository;
++
++import edu.rice.cs.plt.iter.IterUtil;
++
++/** Gives the repository the facts of each component, from the tree that the code generator is about to be given. */
++public class PublishPhase extends Phase {
++
++    private final FortressRepository repository;
++
++    public PublishPhase(Phase parentPhase, FortressRepository repository) {
++        super(parentPhase);
++        this.repository = repository;
++    }
++
++    @Override
++    public AnalyzeResult execute() throws StaticError {
++        AnalyzeResult previous = parentPhase.getResult();
++        for (Component c : previous.componentIterator()) repository.publish(c.getName(), FactsPublisher.facts(c));
++        return new AnalyzeResult(previous.apis(), previous.components(), IterUtil.<StaticError>empty());
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java b/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
+index 98802e867d..604314dc33 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
+@@ -144,8 +144,31 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         entries.put(file, new Entry(record, tree));
+     }
+ 
++    /* The facts that components publish, by their entries' files. An entry's facts lie beside its tree. */
++    private final Map<String, ComponentFacts> facts = new HashMap<String, ComponentFacts>();
++
++    void setFacts(String file, ComponentFacts x) throws IOException {
++        x.write(new File(file + "." + ComponentFacts.SUFFIX));
++        facts.put(file, x);
++    }
++
++    /* The entry's facts, or null where there is no file of them that can be read. */
++    ComponentFacts getFacts(String file) {
++        ComponentFacts x = facts.get(file);
++        if (x == null) {
++            try {
++                facts.put(file, x = ComponentFacts.read(new File(file + "." + ComponentFacts.SUFFIX)));
++            }
++            catch (IOException e) {
++                return null;
++            }
++        }
++        return x;
++    }
++
+     void forget(String file) {
+         entries.remove(file);
++        facts.remove(file);
+     }
+ 
+     public void addApi(APIName name, ApiIndex def) {
+@@ -176,6 +199,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         if (andTheFileToo) {
+             new File(file + CacheRecord.SUFFIX).delete();
+             new File(file).delete();
++            new File(file + "." + ComponentFacts.SUFFIX).delete();
+         }
+     }
+ 
+@@ -184,6 +208,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         apis.clear();
+         components.clear();
+         entries.clear();
++        facts.clear();
+     }
+ 
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentFacts.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentFacts.java
+new file mode 100644
+index 0000000000..514dd4692f
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentFacts.java
+@@ -0,0 +1,123 @@
++package com.sun.fortress.repository;
++
++import java.io.BufferedReader;
++import java.io.File;
++import java.io.FileInputStream;
++import java.io.IOException;
++import java.io.InputStreamReader;
++import java.nio.charset.StandardCharsets;
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
++import java.util.ArrayList;
++import java.util.Collection;
++import java.util.Collections;
++import java.util.List;
++import java.util.Map;
++import java.util.SortedMap;
++import java.util.TreeMap;
++
++import com.sun.fortress.useful.WholeFile;
++
++/**
++ * The facts that a checked component publishes for the code of other
++ * components: what its api does not say, and their class files rest on. A
++ * function of the component's checked tree alone. It holds a fact of another
++ * component by reference, never by content, so that no component's facts
++ * depend on another's.
++ *
++ * The file is text, one group after another in the order of their keys. A
++ * group is a line with its key, a kind and names, and below it one indented
++ * line for each of its facts, a term in parentheses (compiler/FactsPublisher).
++ * A key's group is the whole answer to one question, "what does this component
++ * publish under this key"; a key with no group has the answer "nothing". Both
++ * answers have a digest, which a compile that asked records.
++ */
++public final class ComponentFacts {
++
++    public static final String SUFFIX = "facts";
++    private static final String HEADER = "facts 1 ";
++
++    /** The digest of "nothing". */
++    public static final String NOTHING = "-";
++
++    /** The facts of a component that is not there or does not pass its check. */
++    public static final ComponentFacts NONE = new ComponentFacts("", new TreeMap<String, List<String>>());
++
++    private final String component;
++    private final SortedMap<String, List<String>> groups;
++
++    private ComponentFacts(String component, SortedMap<String, List<String>> groups) {
++        this.component = component;
++        this.groups = groups;
++    }
++
++    /** The facts of a component; each group's facts are put in order. */
++    public static ComponentFacts of(String component, Map<String, List<String>> facts) {
++        SortedMap<String, List<String>> groups = new TreeMap<String, List<String>>();
++        for (Map.Entry<String, List<String>> e : facts.entrySet()) {
++            List<String> l = new ArrayList<String>(e.getValue());
++            Collections.sort(l);
++            groups.put(e.getKey(), l);
++        }
++        return new ComponentFacts(component, groups);
++    }
++
++    public String component() { return component; }
++
++    public Collection<String> keys() { return groups.keySet(); }
++
++    /** The facts under this key, or none. */
++    public List<String> get(String key) {
++        List<String> l = groups.get(key);
++        return l == null ? Collections.<String>emptyList() : l;
++    }
++
++    /** The digest of the facts under this key. */
++    public static String digest(List<String> facts) {
++        if (facts.isEmpty()) return NOTHING;
++        try {
++            MessageDigest d = MessageDigest.getInstance("SHA-1");
++            for (String s : facts) {
++                d.update(s.getBytes(StandardCharsets.UTF_8));
++                d.update((byte) '\n');
++            }
++            StringBuilder b = new StringBuilder();
++            for (byte x : d.digest()) b.append(String.format("%02x", x));
++            return b.toString();
++        } catch (NoSuchAlgorithmException e) {
++            throw new RuntimeException(e);
++        }
++    }
++
++    /** Writes the file whole or not at all. */
++    public void write(File f) throws IOException {
++        StringBuilder b = new StringBuilder(HEADER).append(component).append('\n');
++        for (Map.Entry<String, List<String>> e : groups.entrySet()) {
++            b.append(e.getKey()).append('\n');
++            for (String s : e.getValue()) b.append(' ').append(s).append('\n');
++        }
++        WholeFile.write(f, b.toString());
++    }
++
++    /** The facts that the file holds; an IOException where it is not a facts file of this version. */
++    public static ComponentFacts read(File f) throws IOException {
++        BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8));
++        try {
++            String first = r.readLine();
++            if (first == null || !first.startsWith(HEADER)) throw new IOException("Not a facts file: " + f);
++            SortedMap<String, List<String>> groups = new TreeMap<String, List<String>>();
++            List<String> group = null;
++            for (String s = r.readLine(); s != null; s = r.readLine()) {
++                if (s.startsWith(" ")) {
++                    if (group == null) throw new IOException("A fact under no key: " + f);
++                    group.add(s.substring(1));
++                } else {
++                    groups.put(s, group = new ArrayList<String>());
++                }
++            }
++            return new ComponentFacts(first.substring(HEADER.length()), groups);
++        } finally {
++            r.close();
++        }
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java b/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java
+index d7bc3febb4..8ada55b5fb 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/FortressRepository.java
+@@ -15,10 +15,10 @@ import com.sun.fortress.compiler.index.ApiIndex;
+ import com.sun.fortress.compiler.index.ComponentIndex;
+ import com.sun.fortress.exceptions.StaticError;
+ import com.sun.fortress.nodes.APIName;
+-import com.sun.fortress.nodes.Component;
+ 
+ import java.io.FileNotFoundException;
+ import java.io.IOException;
++import java.util.List;
+ import java.util.Map;
+ 
+ /**
+@@ -77,12 +77,6 @@ public interface FortressRepository {
+      */
+     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException, StaticError;
+ 
+-    /**
+-     * The tree of a component as it stands after its analysis, where the
+-     * repository has it, else null.
+-     */
+-    public Component getTree(APIName name);
+-
+     /**
+      * True if this API has a foreign implementation.
+      *
+@@ -91,6 +85,21 @@ public interface FortressRepository {
+      */
+     public boolean isForeign(APIName name);
+ 
++    /**
++     * Keep the facts that this component publishes, once it has passed its
++     * check and before its code is made.
++     */
++    public void publish(APIName component, ComponentFacts facts);
++
++    /**
++     * What the component that implements this api for the reader publishes
++     * under this key; empty for nothing. The one road to another component's
++     * facts: it makes them, by a check of that component, where the sources
++     * are later than the ones it has, and it writes down the question and the
++     * answer, on which the reader's class files then rest.
++     */
++    public List<String> facts(APIName reader, APIName api, String key);
++
+     /**
+      * Debugging methods.
+      */
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+index bcc0247ffb..7f092909b4 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+@@ -89,6 +89,12 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+      * of a new one names it, so that an edit in the midst of a compile is seen by the next. */
+     private final Map<String, FileState> sources = new HashMap<String, FileState>();
+ 
++    /* The phases that this repository runs, where they are not the command's: a check for facts makes no code. */
++    private PhaseOrder[] order = null;
++
++    /* For each component in compilation, the facts that it asked for, as its record's lines name them. */
++    private final Map<String, SortedSet<String>> asked = new HashMap<String, SortedSet<String>>();
++
+     ForeignJava foreignJava = ForeignJava.only;
+ 
+     public GraphRepository(Path p, CacheBasedRepository cache) throws IOException {
+@@ -395,10 +401,13 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+                  * call setComponent() on this node with the same component
+                  * that parseComponent is going to return.
+                  */
+-                result = parseComponent(syntaxExpand(node), result);
++                String file = cache.file(node);
++                Component checked = makesCode() && counts(cache, file, phases(), null) ? (Component) cache.getTree(file) : null;
++                result = checked != null ? parseComponent(checked, PhaseOrder.codePhaseOrder)
++                                         : parseComponent(syntaxExpand(node), order());
+                 
+                 // At this point, the jar file should have been generated
+-                Linker.generateAliases(node.getName());
++                if (makesCode()) Linker.generateAliases(node.getName());
+                 
+                 for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
+                     if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
+@@ -466,6 +475,13 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+                     holds = jar == null || FileState.of(jar).is(text);
+                     coded = true;
+                     break;
++                case "fact":
++                    String[] fact = text.split(" ", 3);
++                    String own = record.get("source");
++                    APIName reader = NodeFactory.makeAPIName(NodeFactory.repoSpan, own.substring(own.lastIndexOf(' ') + 1, own.lastIndexOf('.')));
++                    holds = jar == null || fact[0].equals(ComponentFacts.digest(
++                        answer(reader, NodeFactory.makeAPIName(NodeFactory.repoSpan, fact[1]), fact[2])));
++                    break;
+                 default:
+                     holds = false;
+                 }
+@@ -506,8 +522,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         record.add("source", source(sourceName(node)).recorded() + " " + sourceName(node));
+         for (String s : read) record.add("read", source(s).recorded() + " " + s);
+         for (String s : java) record.add("java", s);
+-        if (node instanceof ComponentGraphNode && makesCode())
++        if (node instanceof ComponentGraphNode && makesCode()) {
++            for (String s : asked.getOrDefault(node.getName().getText(), new TreeSet<String>())) record.add("fact", s);
+             record.add("jar", FileState.of(CacheBasedRepository.jar(node.getName())).recorded());
++        }
+         return record;
+     }
+ 
+@@ -553,26 +571,101 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         return String.join(" ", roots());
+     }
+ 
++    private PhaseOrder[] order() {
++        return order == null ? Shell.getPhaseOrder() : order;
++    }
++
+     private String phases() {
+-        return PhaseOrder.treePhases(Shell.getPhaseOrder());
++        return PhaseOrder.treePhases(order());
+     }
+ 
+     private boolean makesCode() {
+-        return Arrays.asList(Shell.getPhaseOrder()).contains(PhaseOrder.CODEGEN);
++        return Arrays.asList(order()).contains(PhaseOrder.CODEGEN);
++    }
++
++    /*
++     * The facts of components (ComponentFacts).
++     */
++
++    /* What the record of a component says of its phases that does not pass its check. */
++    private static final String REFUSED = "REFUSED";
++
++    @Override
++    public void publish(APIName component, ComponentFacts facts) {
++        try {
++            cache.setFacts(cache.file(graph.find(ComponentGraphNode.key(component))), facts);
++        }
++        catch (IOException e) {
++            throw new ShellException(e);
++        }
+     }
+ 
+-    /* The tree of a component that has an entry for it, or null; no component is analyzed for it. */
+     @Override
+-    public Component getTree(APIName name) {
++    public List<String> facts(APIName reader, APIName api, String key) {
+         try {
+-            String file = cache.file(new ComponentGraphNode(name, getComponentFile(name)));
+-            return counts(cache, file, phases(), null) ? (Component) cache.getTree(file) : null;
++            if (reader.getText().equals(api.getText()))
++                return cache.getFacts(cache.file(graph.find(ComponentGraphNode.key(reader)))).get(key);
++            List<String> answer = answer(reader, api, key);
++            SortedSet<String> of = asked.get(reader.getText());
++            if (of == null) asked.put(reader.getText(), of = new TreeSet<String>());
++            of.add(ComponentFacts.digest(answer) + " " + api.getText() + " " + key);
++            return answer;
+         }
+         catch (IOException e) {
+-            return null;
++            throw new WrappedException(e);
++        }
++    }
++
++    private List<String> answer(APIName reader, APIName api, String key) throws IOException {
++        return currentFacts(Linker.whoIsImplementingMyAPI(reader, api)).get(key);
++    }
++
++    /* The facts of a component as its sources stand: its entry's, or the ones that a check of it gives now, which leaves
++     * an entry with no code yet.  Its check reads apis alone, so this ends whatever components use each other. */
++    private ComponentFacts currentFacts(APIName component) throws IOException {
++        boolean checking = Shell.getTypeChecking();
++        Shell.setTypeChecking(true);
++        try {
++            String file = cache.file(new ComponentGraphNode(component, getComponentFile(component)));
++            ComponentFacts kept = counts(cache, file, PhaseOrder.treePhases(PhaseOrder.factsPhaseOrder), null) ? cache.getFacts(file) : null;
++            if (kept != null) return kept;
++            if (counts(cache, file, REFUSED, null)) return ComponentFacts.NONE;
++            return new GraphRepository(path, cache).check(component, file);
++        }
++        catch (FileNotFoundException e) {
++            return ComponentFacts.NONE;
++        }
++        finally {
++            Shell.setTypeChecking(checking);
+         }
+     }
+ 
++    private ComponentFacts check(APIName component, String file) throws IOException {
++        Debug.debug(Debug.Type.REPOSITORY, 1, "Checking ", component, " for its facts");
++        order = PhaseOrder.factsPhaseOrder;
++        FortressRepository outer = Shell.getCurrentInterpreterRepository();
++        try {
++            addComponentGraph(component);
++            refreshGraph();
++            return cache.getFacts(file);
++        }
++        catch (StaticError e) {
++            return refused(component, file, e);
++        }
++        catch (ProgramError e) {
++            return refused(component, file, e);
++        }
++        finally {
++            Shell.setCurrentInterpreterRepository(outer);
++        }
++    }
++
++    private ComponentFacts refused(APIName component, String file, RuntimeException e) throws IOException {
++        Debug.debug(Debug.Type.REPOSITORY, 1, "No facts of ", component, ": ", e);
++        cache.setRecord(file, record(graph.find(ComponentGraphNode.key(component))).with("phases", REFUSED), null);
++        return ComponentFacts.NONE;
++    }
++
+     private List<ComponentGraphNode> sortComponents(List<ComponentGraphNode> nodes) throws FileNotFoundException {
+         Graph<GraphNode> componentGraph = new Graph<GraphNode>(graph, new Fn<GraphNode, Boolean>() {
+             @Override
+@@ -646,7 +739,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+ 
+         List<Component> components = new ArrayList<Component>();
+         Shell shell = new Shell(this);
+-        AnalyzeResult result = Shell.analyze(shell.getRepository(),
++        AnalyzeResult result = Shell.analyze(order(), shell.getRepository(),
+                                              knownApis,
+                                              unparsed,
+                                              components,
+@@ -701,8 +794,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         return apis;
+     }
+ 
+-    /* parse a single component. */
+-    private AnalyzeResult parseComponent(Component component, AnalyzeResult apiResult) throws StaticError {
++    /* take a single component through these phases. */
++    private AnalyzeResult parseComponent(Component component, PhaseOrder[] phases) throws StaticError {
+         // GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(parsedApis(Collections.<Api>emptyList()));
+         //GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(apiResult.apis());
+         GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(parsedApis(new ArrayList<Api>()));
+@@ -715,7 +808,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         //         System.err.println("end knownApis");
+ 
+         Shell shell = new Shell(this);
+-        AnalyzeResult result = Shell.analyze(shell.getRepository(), knownApis, new ArrayList<Api>(), components, now);
++        asked.remove(component.getName().getText());
++        AnalyzeResult result = Shell.analyze(phases, shell.getRepository(), knownApis, new ArrayList<Api>(), components, now);
+         Debug.debug(Debug.Type.REPOSITORY, 1, "Shell.analyze for ", component, " done.");
+         if (!result.isSuccessful()) {
+             throw new MultipleStaticError(result.errors());
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java b/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java
+index 47fb4cea98..f443bbdd58 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/StubRepository.java
+@@ -13,10 +13,10 @@ package com.sun.fortress.repository;
+ import com.sun.fortress.compiler.index.ApiIndex;
+ import com.sun.fortress.compiler.index.ComponentIndex;
+ import com.sun.fortress.nodes.APIName;
+-import com.sun.fortress.nodes.Component;
+ 
+ import java.io.FileNotFoundException;
+ import java.io.IOException;
++import java.util.List;
+ import java.util.Map;
+ 
+ abstract public class StubRepository implements FortressRepository {
+@@ -80,10 +80,6 @@ abstract public class StubRepository implements FortressRepository {
+         throw new FileNotFoundException("No such component");
+     }
+ 
+-    public Component getTree(APIName name) {
+-        throw new UnsupportedOperationException();
+-    }
+-
+     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException {
+         throw new FileNotFoundException();
+     }
+@@ -91,4 +87,12 @@ abstract public class StubRepository implements FortressRepository {
+     public void clear() {
+     }
+ 
++    public void publish(APIName component, ComponentFacts facts) {
++        throw new UnsupportedOperationException();
++    }
++
++    public List<String> facts(APIName reader, APIName api, String key) {
++        throw new UnsupportedOperationException();
++    }
++
+ }

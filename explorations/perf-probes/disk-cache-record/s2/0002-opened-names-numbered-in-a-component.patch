@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 05:54:06 +0000
+Subject: [PATCH 2/2] The names of the sizes and types that the checker opens
+ are numbered within a component
+
+Their numbers came from a counter over all that a JVM had checked, and stand in class names (R-1667). Edits the original
+tree.
+---
+ .../src/com/sun/fortress/compiler/StaticChecker.java           | 1 +
+ .../src/com/sun/fortress/repository/GraphRepository.java       | 3 +++
+ .../src/com/sun/fortress/scala_src/typechecker/Formula.scala   | 3 +++
+ 3 files changed, 7 insertions(+)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java b/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java
+index a71fbba988..f60d29caf8 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java
+@@ -145,6 +145,7 @@ public class StaticChecker {
+         Map<APIName,STypeChecker> typeCheckers = new HashMap<APIName,STypeChecker>();
+         
+         for (Map.Entry<APIName, ComponentIndex> component : components.entrySet()) {
++            com.sun.fortress.scala_src.typechecker.Formula.startOpenedSizes(0);
+             TypeCheckerResult checked = checkCompilationUnit(component.getValue(),
+                                                              env, false);
+             checkedComponents.add((Component)checked.ast());
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+index 7f092909b4..e6425fde24 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+@@ -30,6 +30,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
+ import com.sun.fortress.nodes_util.NodeUtil;
+ import com.sun.fortress.repository.graph.*;
+ import com.sun.fortress.runtimeSystem.ByteCodeWriter;
++import com.sun.fortress.scala_src.typechecker.Formula;
+ import com.sun.fortress.scala_src.typechecker.IndexBuilder;
+ import com.sun.fortress.useful.BATree;
+ import com.sun.fortress.useful.Debug;
+@@ -644,6 +645,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         Debug.debug(Debug.Type.REPOSITORY, 1, "Checking ", component, " for its facts");
+         order = PhaseOrder.factsPhaseOrder;
+         FortressRepository outer = Shell.getCurrentInterpreterRepository();
++        int opened = Formula.openedSizeCount();
+         try {
+             addComponentGraph(component);
+             refreshGraph();
+@@ -657,6 +659,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         }
+         finally {
+             Shell.setCurrentInterpreterRepository(outer);
++            Formula.startOpenedSizes(opened);
+         }
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
+index 699a01d719..d9014cbf14 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
+@@ -149,6 +149,9 @@ object Formula{
+   def openedSizeName(where: String): String = where + openedSizeMark + openedSizes.incrementAndGet
+   // How many sizes have been opened so far: a computation that opens one is not repeated by a memo.
+   def openedSizeCount: Int = openedSizes.get
++  // The names are numbered within a component, since its class files hold them: its check starts at 0, and a check of
++  // another component in the midst of its code's making hands back the count that it found.
++  def startOpenedSizes(count: Int): Unit = openedSizes.set(count)
+   def isOpenedSize(e: IntExpr): Boolean = e match {
+     case r: IntRef => r.getName.getText.contains(openedSizeMark)
+     case _ => false
