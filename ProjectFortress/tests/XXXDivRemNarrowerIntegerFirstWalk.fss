@@ -1,0 +1,20 @@
+(* DIVREM, DIVMOD and DIVIDES of a ZZ32 on the left of a ZZ64 run at ZZ64, as they do with the ZZ64 on the left. *)
+component XXXDivRemNarrowerIntegerFirstWalk
+export Executable
+
+run(): () = do
+    i: ZZ32 = -45
+    n: ZZ64 = 7
+    (q, r) = i DIVREM n
+    assert(q, -6, "the truncating quotient of a ZZ32 -45 and a ZZ64 7")
+    assert(r, -3, "the remainder of the truncating division")
+    (fq, fr) = i DIVMOD n
+    assert(fq, -7, "the floor quotient of a ZZ32 -45 and a ZZ64 7")
+    assert(fr, 4, "the remainder of the floor division")
+    five: ZZ32 = 5
+    w: ZZ64 = 45
+    assert(five DIVIDES w, "a ZZ32 5 divides a ZZ64 45")
+    println("PASS")
+  end
+
+end

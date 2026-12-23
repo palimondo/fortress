@@ -173,6 +173,7 @@ Each item was tested as the brief's "Points to report" asks, against POSITIONS, 
 | K.worker.3, K.skeptic.2 | form | left for the coordinator (below) |
 | gather.1 | settled fix | phase 4, the test edits' line: three shifts of an `NN64` that still stop two programs, settled by R-1277 |
 | gather.2 | form | left for the coordinator (below) |
+| judge-gate.1, judge-gate.2, judge-gate.3 | form | left for the coordinator (below) |
 | D.reserved.1 | reserved point | "Points to report", above, for the landing's one line |
 
 None was left without a home.
@@ -190,7 +191,7 @@ The merged-diff review ran twelve small programs on `084ebfb544`, whose code is 
 - **Rows that quote what the batch changed:** R-807 and R-923 (the general `=`, now generic, and its lines), and R-1679 (the lines of `evalArg` on `main`).
 - **Seen again on the merged tree, D's dispatch and N's `=` together:** a generic Euclid whose base case is `if b = 0` gives 6 at `ZZ` and raises `DivisionByZero` at a `ZZ64` and a `ZZ32`, compiled, and gives 6 at each under walk (N.reserved.1); with `if b = b - b` it gives 6 at both on both paths.
 - **For the coordinator, with gather.2:** P-46's last sentence, "R-537: the compiled dispatch between two generic declarations of one name with different bounds", names what rung D cured. R-537 is now a set of which no declaration is less specific than every other; two whose static parameters share a name are R-1212.
-- **For the coordinator, `coordinator/CLIMB-BATCH-44-notes.md`, rung B's section** (review.1): its step 1, the check of `z DIVREM w`, is done and its row is R-1681, not `NEW-B-1`; `2 DIVIDES w` answers. Its step 5 is climb batch 43's rung T. In place of it the step takes review-routed.1 and review-routed.2 of `PLAN.md`'s test edits' line (phase 4): a compiled test of `m(1, 2)` and of `3037000500 + j`, and four messages of `tests/RR32SiblingRungV.fss`. Its step 4's `Library/FortressLibrary.fss:5338` is `:5288` now.
+- **For the coordinator, `coordinator/CLIMB-BATCH-44-notes.md`, rung B's section** (review.1): its step 1, the check of `z DIVREM w`, is done and its row is R-1681, not `NEW-B-1`; `2 DIVIDES w` answers. Step 1's program is `ProjectFortress/tests/XXXDivRemNarrowerIntegerFirstWalk.fss`, the row's expected failure, which rung B's step 2 promotes. Its step 5 is climb batch 43's rung T. In place of it the step takes review-routed.1 and review-routed.2 of `PLAN.md`'s test edits' line (phase 4): a compiled test of `m(1, 2)` and of `3037000500 + j`, and four messages of `tests/RR32SiblingRungV.fss`. Its step 4's `Library/FortressLibrary.fss:5338` is `:5288` now.
 
 The gate's step 7 ('LISTED 495 PASS 495 FAIL 0 LEAVES 0 GONE 0', 'CANDIDATES 7 JOINS 1', `tests/IntSemanticsRungI.fss` joining under the one library): the six candidates that failed, each on record before it, so no row is new.
 
@@ -201,6 +202,16 @@ The gate's step 7 ('LISTED 495 PASS 495 FAIL 0 LEAVES 0 GONE 0', 'CANDIDATES 7 J
   - `tests/NativeHelperShiftPowerWalk.fss:171`, `:172` and `tests/WrapOperatorsRungD.fss:68` ('Ambiguous coercion in call to operator RSHIFT', 'LSHIFT', at an `NN64` and a numeral), R-1277. The calls are valid (`Specification/basic/conversions-coercions.tex`, "Coercion Resolution").
   - `tests/StringAvFlat.fss:17` ('String.StringStats has no getter called avFlat'), R-1677. The refusal is right by the api as it stands.
 - Under the prelude, those six and `IntSemanticsRungI`, at names that it does not declare ('Array is undefined', 'ZZ8 is undefined', 'Variable big is not defined', 'No such method String.stats'), and `NatValueZZ32Walk` and `StringAvFlat` also at `"" || v` for a `v: Any`, since the prelude's `||` takes an `Object`. The prelude's own text is not repaired (P-38; F-97).
+
+## The gate's red line, and its repair
+
+The gate on `084ebfb544` had one red line and no failed test: 'COUNT DOWN	system/SystemJUTest	1122 -> 1121'. Rung N deleted `ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss`, whose one assertion, `g(5)` giving "nn32", stands with its value at `ProjectFortress/tests/NumeralMostSpecificWalk.fss:118` and passes.
+
+The gate's judge (`JUDGE-gate.md`) keeps the deletion, finds no rung at fault, and has the batch write the test that R-1681 owed. The review had opened that row with the reproducer `none`, where a defect that the specification settles gets a gated expected failure in the change that measures it.
+
+The new test is `ProjectFortress/tests/XXXDivRemNarrowerIntegerFirstWalk.fss`: `DIVREM`, `DIVMOD` and `DIVIDES` of a `ZZ32` on the left of a `ZZ64`. Walk refuses it at its first call, `i DIVREM n`, 'Failed to find any matching overload, args = (-45: ZZ32,7: ZZ64)'. With both narrower operands declared `ZZ64` every assertion holds, and the harness reports the file red, as it will once the repair lands. It is one test of `testSystem`, so the count is 1122 again.
+
+R-1681 stays open and names the test, as F-421 and the library's line of `PLAN.md`, phase 4, now do. The repair's report is `REPAIR-gate.md`.
 
 ## Left for the coordinator
 
@@ -221,6 +232,9 @@ The questions of form:
 - X.skeptic.2: the skill gives only `ant compileAll` for an edit of Java or Scala (`references/build-and-caches.md`, "Two layers of code"); after the deletion of a source, each tree with an older build needs `ant clean` once first (F-623). Other worktrees seeded before this batch, `/home/user/fortress-base43` among them, hold the 22 old classes.
 - K.worker.3, K.skeptic.2: `coordinator/CLIMB-BATCH-43.md`, section K, "For the skeptic", says that `loadClass` holds a lock for each name, not one for all; it is the loader's own monitor, one for all names (`runtimeSystem/InstantiatingClassloader.java:252`; F-25).
 - gather.2: P-46 (`coordinator/POSITIONS.md:54`) and P-49 (`:57`) also say that both paths, or the checker, depart beside a typed value (R-1628). False since rung N; the batch's "After the landing" names P-165 and P-173 alone.
+- judge-gate.1: a batch that rightly deletes a test file turns its own gate red, even where its record foresaw the loss (`coordinator/CLIMB-BATCH-43.md:92`). Two ways: `gate_compare` takes declared losses from the manifests, as step 7 takes its `LEAVES` and `checker_compare` its declared crash; or the planner's record names, beside each file that a rung deletes, the test that keeps its suite's count, as climb batches 8 and 29b did (`JUDGE-gate.md`, "For the coordinator").
+- judge-gate.2: after this repair the script runs `testSystem` again, 7 min 25 s at this gate, and with it the whole of step 7, about 52 minutes, because it ties step 7 to `testSystem` (`coordinator/climb-batch-workflow.js:1407-1410`, `:1739`). The library, the compiler and the 495 listed programs are unchanged by one new file that is not on the list, so only that file's own trial is new. A step 7 on the changed files alone would say the same in minutes.
+- judge-gate.3: `coordinator/CLIMB-BATCH-44-notes.md`, rung B, its steps 1 and 2 and "The test first" can name `tests/XXXDivRemNarrowerIntegerFirstWalk.fss`, to be promoted, in place of a program still to write.
 
 New rows with no line on the list for the next planning: none ("Rows opened", above).
 
