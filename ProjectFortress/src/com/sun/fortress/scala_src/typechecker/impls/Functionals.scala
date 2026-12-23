@@ -705,8 +705,7 @@ trait Functionals { self: STypeChecker with Common =>
     // The numeral types now carry each numeral's four numbers, so the targets
     // are found from one numeral's own type.
     val from = es.flatMap(e => getType(e).filter(Types.isNumeralType)).collect { case t: TraitType => t }.headOption.getOrElse(return None)
-    (analyzer.ancestors(from).toList.collect { case t: TraitType => t } ++
-     coercions.getCoercionTargetsFrom(from)).find(_.getName.getText == name)
+    coercions.typeReachedFrom(from, name)
   }
 
   /**
@@ -1934,8 +1933,7 @@ trait Functionals { self: STypeChecker with Common =>
   def numeralDefault(es: List[Expr]): Option[Type] =
     if (es.exists(_.isInstanceOf[FloatLiteralExpr])) {
       val from = es.collect { case f: FloatLiteralExpr => f }.flatMap(getType(_)).collect { case t: TraitType => t }.headOption
-      from.flatMap(f => (analyzer.ancestors(f).toList.collect { case t: TraitType => t } ++
-                         coercions.getCoercionTargetsFrom(f)).find(_.getName.getText == "RR64"))
+      from.flatMap(coercions.typeReachedFrom(_, "RR64"))
     }
     else numeralReading(es)
 
