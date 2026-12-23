@@ -20,3 +20,12 @@ LIMITS. Read only, apart from your report: start no build, suite, program or tim
 
 THE REPORT goes to the file that your brief names under explorations/reviews/workflow-redesign-2026-12-23/, written with a Bash heredoc with a quoted delimiter. First a page that a reader takes in alone, in plain short sentences, no tables, no coined labels; then the constraints, one after another; then what you looked for and did not find; then the questions that only a measurement would settle, each with the smallest measurement that would. Propose no redesign. Where you see that two parts are independent, say so as a finding, with its evidence. Begin the file with an HTML comment that says in one sentence what it holds. Add its line to explorations/coordinator/INDEX.md. Commit both by path and push by the skill's committing part, others' commits brought in first. No model name in a commit or a report.
 Your final message: at most 2,500 characters, the constraints that matter most, hard ones first, then the leftovers.
+
+ADDED at 03:50 UTC, for every research worker. An earlier study of the same subject is on file, and no brief named it: explorations/coordinator/process-engineering/README.md, "Done", lists it. Use its results and its tools before you work anything out again, and say where your evidence differs from it:
+- cache-sharing.md: why sharing the build between worktrees was called impossible for two weeks, and how it was found; build-cache-exploration.md (in explorations/coordinator/): the seeding as built;
+- batch-redesign.md: the workflow's redesign after climb batch 10, what was taken and what was not, and the six designs that it came from (design-batch10-*.md, design-pricing.md);
+- build-efficiency.md, suites-at-four-threads.md, harness-cache-cost.md, testing-practices.md: the builds, the suites and their caches, measured;
+- labor.md, checking-roles-cost.md, skill-effect.md: the roles and their cost;
+- tools/transcript-study/: the scripts that read times, tokens and roles out of the transcripts, for any batch;
+- explorations/coordinator/postmortem-2026-09-29/characterization.md: each batch's spend by stage.
+For quotes from a transcript: give each its session, its UTC time and its message, so that a script can print the whole passage; the script goes into your evidence folder, or cite one that exists.
