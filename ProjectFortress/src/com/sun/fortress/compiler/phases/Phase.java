@@ -14,6 +14,7 @@ package com.sun.fortress.compiler.phases;
 import com.sun.fortress.compiler.AnalyzeResult;
 import com.sun.fortress.compiler.GlobalEnvironment;
 import com.sun.fortress.exceptions.StaticError;
+import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.repository.FortressRepository;
 
 public abstract class Phase {
@@ -49,7 +50,14 @@ public abstract class Phase {
     public final AnalyzeResult run() throws StaticError {
         if (parentPhase != null)
             parentPhase.run();
-        result = execute();
+        // A phase that runs inside another one, as in the check of a component that the other's code needs, gives it back its count.
+        int outer = NodeFactory.inferenceVarsSoFar();
+        NodeFactory.countInferenceVarsFrom(0);
+        try {
+            result = execute();
+        } finally {
+            NodeFactory.countInferenceVarsFrom(outer);
+        }
         return result;
     }
 

@@ -1165,8 +1165,26 @@ public class NodeFactory {
         return result;
     }
 
+    /**
+     * What tells an inference variable from every other one.  Its hash is its number, not one that the JVM draws: the solver
+     * takes the first solution that a set of constraints gives, and the order of a set of more than four goes by hashes.
+     */
+    private static final class InferenceId {
+        private final int number = ++inferenceVars;
+        @Override
+        public int hashCode() { return number * 0x9E3779B9; }   // spread, since a node's hash is its fields' XORed
+        @Override
+        public String toString() { return String.valueOf(number); }
+    }
+
+    private static int inferenceVars = 0;
+
+    /** The numbers of the inference variables: a phase counts its own from 1, whatever ran before it in the JVM (Phase.run). */
+    public static int inferenceVarsSoFar() { return inferenceVars; }
+    public static void countInferenceVarsFrom(int n) { inferenceVars = n; }
+
     public static _InferenceVarType make_InferenceVarType(Span s) {
-        return make_InferenceVarType(s, false, new Object());
+        return make_InferenceVarType(s, false, new InferenceId());
     }
 
 
@@ -1178,11 +1196,11 @@ public class NodeFactory {
     }
 
     public static _InferenceVarOp make_InferenceVarOp(Span span) {
-        return new _InferenceVarOp(makeASTNodeInfo(span), Option.<APIName>none(), "Inference", unknownFix, false, new Object());
+        return new _InferenceVarOp(makeASTNodeInfo(span), Option.<APIName>none(), "Inference", unknownFix, false, new InferenceId());
     }
 
     public static _InferenceVarInt make_InferenceVarInt(Span span) {
-        return new _InferenceVarInt(makeSpanInfo(span), false, new Object());
+        return new _InferenceVarInt(makeSpanInfo(span), false, new InferenceId());
     }
 
     public static TaggedUnitType makeTaggedUnitType(TaggedUnitType t, Type s) {

@@ -185,6 +185,23 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
         for (int k = 0; k < 12; k++) assertEquals("the same compile again", said, compile(src));
     }
 
+    /** The checker takes the first solution of a set of constraints, and at a function of seven declarations a set has seven. */
+    public void testTheVerdictOnACallOfManyInstances() throws Throwable {
+        String many = "many(x: ZZ32): ZZ32 = 1\nmany(x: String): ZZ32 = 2\nmany(x: Boolean): String = \"a\"\nmany(x: ZZ64): Boolean = true\n" +
+            "many(x: RR64): ZZ64 = 1\nmany(x: Character): RR64 = 1.5\nmany(x: ()): Character = 'c'\n";
+        File one = write("NbInstances.fss", program("NbInstances", many +
+            "give[\\T, U\\](f: T -> U, y: U): U = y\ncall(): Any = give(many, true)\n" + RUN));
+        File two = write("NbTwice.fss", program("NbTwice", many +
+            "twice[\\T, U, V\\](f: T -> U, g: U -> V, x: T): V = g(f(x))\ncall(): Any = twice(many, many, 1)\n" + RUN));
+        Map<String, String> first = made(one), second = made(two);
+        assertFalse("the parse: " + first.get(""), first.get("").contains("Syntax Error"));
+        assertTrue("the refusal: " + second.get(""), second.get("").contains("Could not check call to function twice"));
+        for (int k = 0; k < 25; k++) {
+            assertSame(first, made(one));
+            assertSame(second, made(two));
+        }
+    }
+
     /** One of the arrows of an overloaded name has no place of its own, that of no parameters. */
     public void testTheOrderOfAnOverloadedNamesTypes() throws Throwable {
         write("NbArityOne.fsi", "api NbArityOne\nh(x: Any): String\nend\n");
