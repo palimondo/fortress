@@ -158,3 +158,7 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 
 - `machine.md`, "The machine": the kills for memory, in place of a cap of two agents in each run. Eight agents ran at once in climb batch 42d's first launch, 2026-12-20, 22:33 UTC, and the kernel killed at least 18 processes: `explorations/coordinator/process-engineering/parallel-lanes-2026-12-22.md`, "What eight at once did". Settled by the coordinator.
 - The same bullet, 2026-12-22, after the cold read of `6600f089f9`: the action on an exit code of 137, and who sets the number of agents; the count of killed processes cut. Settled by the coordinator.
+
+## The rebuilt batch workflow, 2026-12-23
+
+- `container-loss.md`, "Re-provisioning", the last bullet: the backup keeps the full transcript itself, so the reader copies nothing. `ff6f255a41` on the branch `transcripts-blinded`, `scripts/backup_transcripts.py`.
