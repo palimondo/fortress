@@ -39,8 +39,8 @@
 #
 #     source explorations/coordinator/tools/gate-functions.sh
 #
-# It defines the functions and runs nothing. The batch script's gate role
-# (explorations/coordinator/climb-batch-workflow.js, steps 5, 8 and 9) sources it, and so can any gate run
+# It defines the functions and runs nothing. A batch's gate
+# (explorations/coordinator/batch-roles/gate.md, steps 5 and 8) sources it, and so can any gate run
 # by hand (the fortress-repo skill's gate.md), a judge or a repair that compares a stage's table, and
 # checker-count/test_run.py, which tests checker_compare. Until 2026-10-10 the functions of step 5 were
 # strings of the batch script, and the skill extracted them with node and awk

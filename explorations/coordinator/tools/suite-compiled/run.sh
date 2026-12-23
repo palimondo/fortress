@@ -1,6 +1,6 @@
 #!/bin/bash
 # run.sh <list> <base|-> <work-dir> <out-dir> [declared ...]: the interpreter's suite on the compiled path, the
-# gate's step 7 (POSITIONS.md, P-103, "The suite's verdict is the check."; the batch script's gateRole).
+# gate's step 7 (POSITIONS.md, P-103, "The suite's verdict is the check."; a batch's gate, ../../batch-roles/gate.md).
 #
 # <list> holds, below its "#" lines, one "program<TAB>library" line per program of ProjectFortress/tests/ that
 # passes compiled by its own verdict: the program as a path under ProjectFortress/, the library "one"
