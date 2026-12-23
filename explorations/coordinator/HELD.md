@@ -26,7 +26,6 @@ His reading back of 12-23, from 07:29 UTC on. He has not said that it is done.
 **For the talk on the process**
 
 - 08:32 The size of the repository: `main`'s history is 616 MB, the team's part 92; `FACTS-history.md` 73 MB over 637 versions, `Specification/fortress.pdf` 61 over 68, the gap ledger's history 47 over 487. His question was whether the gate's logs go into git; they don't.
-- **Why the backup of the transcripts dropped a month, found on 2026-12-23; its repair is for the curator to decide.** The backup mirrors the live file. When the container is rebuilt, Claude Code goes on from a copy that starts at the last compaction, and the first pass then deletes the longer copy from the branch's tip: on 10-08, 11-07 and 12-07 (`7659fc632d`, 23:54 UTC). After the first two someone kept the old copy beside the new one by hand, as `cloud-container`'s `container-loss.md` says; after the third nobody did. Nothing is lost: `3888790576`, the commit before, holds 11-07 to 12-07 whole. It will happen again at the next rebuild. Proposed: `backup_transcripts.py` renames the old copy to `<session>.until-<time>` where the live file no longer starts with the old copy's first line, about ten lines; and the lost month gets its place from `3888790576` once.
 
 **For the skill writer, waiting for his yes to the words**
 
