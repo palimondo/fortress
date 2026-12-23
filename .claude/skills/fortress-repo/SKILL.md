@@ -170,7 +170,7 @@ When you switch, load `references/exploring.md`. It says which choices are yours
 - Take the tree that you start from as passing. Do not run the suites to check that. Start with your own failing test, if a Fortress program can observe your goal.
 - Reuse each result of a build, a suite, a stage of the gate, a test or a measurement that your brief cites or that your own work ran. Cite it. Run it again only after the code changes. Running a new program is not a repeat.
 - Before you investigate a defect, or edit a file of the original tree, look for its rows in the gap ledger, with the queries of `references/records.md`, "Reading the record".
-- After your fix, run your own tests and the tests that use the mechanism that you changed. Leave the whole suites to the gate, which runs them once, at the end, for every change in the tree. `references/tests-running.md`, "When to run a whole suite", gives the one exception.
+- After your fix, run your own tests and the tests whose assertions depend on what you changed. Leave the whole suites to the gate, which runs them once, on the merged tree, for every change in it. `references/tests-running.md`, "When to run a whole suite", gives the one exception.
 - Set up each Bash call as `references/build-and-caches.md` says, because every call starts a new shell.
 - After an edit, take the step that `references/build-and-caches.md` gives for the kind of file that you edited.
 - Run long commands (a build, a suite) in the background with a log under your tree's `tmp/`, and poll the log (`references/session.md`). Do not pipe `ant` through `tail`: if the Bash tool's time limit stops the command, it shows nothing.

@@ -7,7 +7,7 @@
 : One of the four JVMs of `ant testSystem`. Shard i of n takes every n-th file of the sorted list, from index i.
 
 **climb batch**
-: Several changes, called rungs, that are built at the same time and merged. One gate checks them all.
+: Several changes, called rungs, that are built at the same time and merged. One gate checks them all. If your work is part of one, your brief names it.
 
 **code state**
 : Code of a tree as one edit leaves it. Only an edit of code makes a new code state; a commit does not.
@@ -69,19 +69,19 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 A whole suite is what `ant testFast`, `ant testSystem` or `ant testSpecData` runs. So is a whole track, run by a target such as `ant testQuick` or `ant testOneLibrary`, or by its class through `ant testOnly`. So is a whole test folder run through the scripts below. The count and distance stages are not suites: run them where `compiler.md` or your brief asks.
 
-The suites run at the end, in the gate (`gate.md`). One run on the merged tree checks every change in it. If you run a suite for your own change, you repeat that work and slow every agent on the same four CPUs. This holds in a climb batch, outside one and in a probe. If a change lands on `main` by itself, the gate of the next climb batch checks it.
+The gate runs the suites, once, on the merged tree (`gate.md`). That one run checks every change in the tree. If you run a suite for your own change, you repeat that work and slow every agent on the same four CPUs. This holds in a climb batch and outside one. If a change lands on `main` by itself, the gate of the next climb batch checks it. The same holds in a probe, a task that builds a change to answer a question and does not land it. If that change lands later, the gate of the batch that lands it runs the suites on it.
 
 Check your own change with the tests nearest to it. After your last edit of code, run these:
 
 - your own tests;
-- the tests that use the mechanism that you changed. To find them, search the test folders for the construct, the declarations and the messages that your change touches;
-- `OneLibraryComponents.test`, if you edited one of the fourteen components that it compiles. It catches a declaration that the code generator refuses;
+- the tests whose assertions depend on what you changed. To find them, search the test folders for the construct, the declarations and the messages that your change touches. Leave to the gate a test that only uses what you changed and asserts something else;
+- `OneLibraryComponents.test`, if you edited one of the fourteen components that it compiles ("Compiled tests", below);
 - the four-thread atomic runs (`gate.md`), if `compiler.md` asks for them;
 - the demos, if "Outside the gate" asks for them.
 
-Run the tests through `harness-one.sh` and `junit.sh` (below). Run an example of the specification directly under walk. Quote each command and its verdict lines in your report, with the commit if your code is committed.
+Run interpreter tests through `harness-one.sh`, compiled tests through `junit.sh`, and a unit-test class through `ant testOnly` (all below). If an example of the specification shows what you changed, run it directly under walk. Quote each command and its verdict lines in your report, with the commit if your code is committed.
 
-Outside the gate, run a whole suite only if your brief asks for it by name. The brief must also give the wrong outcome that nothing smaller would show.
+Outside the gate, run a whole suite only if your brief names the suite and the wrong result that no smaller test would show. If your brief gives no such result, do not run the suite, and say so in your report.
 
 The suites do not check these:
 
@@ -147,7 +147,7 @@ To run one unit-test class: `FORTRESS_THREADS=4 ant testOnly -DtestPattern=BitsJ
 
 `testOnly` runs every class whose name contains the pattern. `CompilerJUTest` also matches `OtherCompilerJUTest`, and `NightlyCompilerJUTest`, which repeats the compiler track.
 
-If your brief asks for a whole track, run its target, not `testOnly`. Each target runs its tracks as testFast does, with the same JVMs and private caches:
+To run a whole track, run its target, not `testOnly`. Each target runs its tracks as testFast does, with the same JVMs and private caches:
 
 - `ant testCompiler`: the compiler and othercompiler tracks.
 - `ant testOtherCompiler`: the othercompiler track.
