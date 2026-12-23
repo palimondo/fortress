@@ -29,3 +29,9 @@ ADDED at 03:50 UTC, for every research worker. An earlier study of the same subj
 - tools/transcript-study/: the scripts that read times, tokens and roles out of the transcripts, for any batch;
 - explorations/coordinator/postmortem-2026-09-29/characterization.md: each batch's spend by stage.
 For quotes from a transcript: give each its session, its UTC time and its message, so that a script can print the whole passage; the script goes into your evidence folder, or cite one that exists.
+
+ADDED at the curator's word: "Sources.md should tell it where things in skills come from, so that you're not in a wild goose chase!" Every rule of the skills has its source written down: the decision, the report, the commit or the message with its time. So for a rule of the workflow, of the gate or of the builds, look there before you search git or the transcripts:
+- .claude/skills/coordinator/references/sources.md: "references/batch.md", "references/delegating.md", and the "Changes of <date>" sections, which grep finds by the rule's words;
+- .claude/skills/fortress-repo/references/sources.md: "gate.md", "worktrees.md", "build-and-caches.md", "session.md" and "tests-running.md" near the top, the same names again under "The rewrite of 2026-10-08", "P-103's gate, 2026-11-24" on step 7, and the section of each climb batch's landing.
+Both are long: grep them, never read them whole. An entry's numbers P- and F- lead on: `facts-extract.sh 'history:P-103'` prints his words behind a decision and their times.
+Three more workers now make from them, from INDEX and from the manual's own notes a catalogue of the existing documents and of each rule's source, in explorations/reviews/workflow-redesign-2026-12-23/evidence/00-start/: rules-of-the-workflow.md, rules-of-the-gate-and-builds.md and documents.md. Use them once they are there.
