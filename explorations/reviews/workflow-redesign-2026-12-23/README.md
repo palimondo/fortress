@@ -8,12 +8,12 @@ Which parts of the climb batch workflow can share slow work or run beside each o
 
 ## The curator's words, 2026-12-23, UTC, slips of dictation repaired
 
-- About 03:22: "Can't we speed up tail end of climb batch workflow by parallelizing independent parts?" And then: "You've said that gather was doing same test runs like gate after it. Can't [they] run beside each other? The record update part alongside the tests suite?"
-- About 03:28, on a code fix that writing the record might turn up: "This should never happen?!?"
-- About 03:30: "What? Archeology on workflow design and evolution. My words and [asks, your choices?] since the start of the project. Then we'll discuss how and why"
-- About 03:38: "For the redesign of the workflow to speed it up, run as many archeology and technical research process as you need to establish solid ground for what we did change things and how. Not just last batch, but each evolution of the workflow at crucial points. So that you have full context for constraints of the design. I['m] worry[ied] you'll accidentally break a working system out of ignorance."
-- About 03:42: "We are trying to amortize cost of slow serial parts. But not compromise integrity. The caches are one of the issues. We had techniques for cloning it for workers … but design that runs baseline and the modified build against one library changed things substantially (that's until the switch over is finished)"
-- About 03:45: "This is turning into workflow engineering. [Gather] inputs into evidence folders and produce a report at the end as well, so that we don't have to go archeology next time."
+- 03:21: "Can't we speed up tail end of climb batch workflow by parallelizing independent parts?" And at 03:23: "You've said that gather was doing same test runs like gate after it. Can't [they] run beside each other? The record update part alongside the tests suite?"
+- 03:28, on a code fix that writing the record might turn up: "This should never happen?!?"
+- 03:30: "What? Archeology on workflow design and evolution. My words and [asks, your choices?] since the start of the project. Then we'll discuss how and why"
+- 03:39: "For the redesign of the workflow to speed it up, run as many archeology and technical research process as you need to establish solid ground for what we did change things and how. Not just last batch, but each evolution of the workflow at crucial points. So that you have full context for constraints of the design. I['m] worry[ied] you'll accidentally break a working system out of ignorance."
+- 03:41: "We are trying to amortize cost of slow serial parts. But not compromise integrity. The caches are one of the issues. We had techniques for cloning it for workers … but design that runs baseline and the modified build against one library changed things substantially (that's until the switch over is finished)"
+- 03:44: "This is turning into workflow engineering. [Gather] inputs into evidence folders and produce a report at the end as well, so that we don't have to go archeology next time."
 
 ## What is here
 
