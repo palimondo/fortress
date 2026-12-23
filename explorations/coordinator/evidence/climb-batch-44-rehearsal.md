@@ -28,7 +28,7 @@ The files to apply are in `climb-batch-44-rehearsal/`, a folder for each rung, i
 | the one library's fourteen against the same gate's | 3,478 compared, 64 differ: 63 classes of `FortressBuiltin`, where 90 numerals are constants now, and one of `List`, which names its two opened types `E#22` and `E#23`. These are the ones of C's report. J and D change none |
 | `after-repair/stages-fit.sh` | the checker count and the distance both fit |
 
-C alone on `main`: `ComponentStoreJUTest` 23. J alone: `NeighbourCompilesJUTest` 10, `SiblingFolderJUTest` 1.
+On `main` with one rung alone: C, `ComponentStoreJUTest` 23, `ComponentFactsJUTest` 3, `NumeralCoercionFoldJUTest` 10; J, `NeighbourCompilesJUTest` 10, `SiblingFolderJUTest` 1; D, `KeptChoiceJUTest` 7, `DeclarationChoiceJUTest` 4.
 
 ## Where the pieces meet
 
@@ -39,5 +39,42 @@ The other places hold. Each has a test, and I saw each fail on a tree that was b
 | the place | the test | on the broken tree |
 |---|---|---|
 | C's kept interfaces and D's kept answers, an interface edited between two compiles | `ComponentStoreJUTest.testAnInterfaceEditedBetweenTwoCompilesOfOneJVM` | red |
-| the same, an interface of one name in another folder | `ComponentStoreJUTest.testAnInterfaceOfOneNameInAnotherFolder` | green: D's key holds the place of each declaration, the folder included. It is red on today's `main`, where C is not |
+| the same, an interface of one name in another folder | `ComponentStoreJUTest.testAnInterfaceOfOneNameInAnotherFolder` | green: D's key holds the place of each declaration, the folder included. What it guards is C's part, whose leak is red on `main` without C (`one-jvm/red.txt`, the first test) |
 | the order of a call's declarations, which J changes and D counts on | `KeptChoiceJUTest.testDeclarationsInAnotherOrderGiveTheSameOne` | red |
+
+## The whole list of step 7
+
+By J's driver, with C and D under it: **496 of 496 pass**, the last landed gate's 495 and `tests/IntSemanticsRungI.fss`, which joined there. There is no line `SLOW`, `JVM-ENDED` or `COMPILER-JVM-FAILED`.
+
+| | time | largest memory |
+|---|---|---|
+| 494 compiles on the one library, one JVM | 256 s | 1,580 MiB |
+| the whole step | 988 s, at a load of 15 to 20 | |
+| `RationalTest`'s compile | 7.2 s | |
+
+The caches now hold links, since C keeps a component's name in `bytecode_cache` as a link to its jar. J's driver moves and deletes them as it does files (`0003-the-driver.patch`).
+
+## The workflow's tools on the real tree
+
+By `../../reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 9, "Still to be shown":
+
+| tool | what it did |
+|---|---|
+| `library-build.sh`, a second time | 89 s at a load of 20, and nothing made again. It is not a matter of seconds: six JVMs start and read the library |
+| `library-build.sh` after an edit of two `.fss` and one `.fsi` | made three components again, `FlatString`, `OneShotFlag` and `List`; a second time, none |
+| `library-build.sh --from-nothing`, after these edits | 903 s at the lowest priority; 583 and 3,478 class files compared, **0 differ**. That is P-211 in small |
+| `seed-worktree.sh` | 8 s; the seeded tree's links and libraries hold |
+| `spec-pdf.sh`, with the real LaTeX | the PDF, 768 pages, no wrong reference; 4 min 37 s at a load of 19; its tree is gone |
+| `after-repair/step7-again.py`, on three programs | 54 s; all three pass, one of them linked; only their rows in the two tables move |
+| `after-repair/stages-fit.sh` | both stages fit |
+| `gate-beside.sh` | all four jobs, exit 0: the distance 0 as at the last gate (1,069 s, beside step 7), both libraries from nothing with 0 of 4,061 class files different (275 s), the checker count 0 as at the last gate (107 s), microGPT compiled, 3 of 3 with every check passed (459 s) |
+
+**One defect, mended on `main`** (`e2f37189e0`): `library-build.sh`, `gate-beside.sh` and `spec-pdf.sh` took the shell's `JAVA_HOME`, which this container sets to JDK 21. That JVM refuses the options of `bin/fortress`. In a call without the skill's set-up lines, `library-build.sh` compiled nothing, and its last line said that the libraries stand. All three now take JDK 25, as the other tools do.
+
+## What was left out
+
+- By the coordinator's word: the compiled tests as a group. The batch's gate runs them.
+- `gate-beside.sh` ran beside step 7 and not beside `ant testFast`. So the length of `testFast` with these jobs beside it is not measured.
+- The rungs' tests ran class by class, not as the suites run them. `ComponentStoreJUTest` alone took 562 s at a load of 20.
+
+microGPT's second step took 906 ms in that job, against 150 at the last gate, and the tool says `SLOWER`. The machine's load was the cause. Five runs in turn beside the last gate's own jars, at a load of 13, took 479 to 647 ms on this tree and 425 to 872 on the old one, with 13 to 16 s of processor time against 16 to 18.

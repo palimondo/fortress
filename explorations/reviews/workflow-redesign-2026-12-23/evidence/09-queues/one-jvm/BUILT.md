@@ -4,6 +4,8 @@ The patches apply to `main` at `4c883db658`, 2026-12-23, 20:10 UTC; branch `wip/
 
 ## The patches
 
+**Climb batch 44 applies the files in `explorations/coordinator/evidence/climb-batch-44-rehearsal/J/`.** `0001`, `0004` and `0005` of this folder are `0001`, `0002` and `0003` there. The two tests of `0002` went to the store of components, S, and `0003` is not needed with it. The rehearsal's report, `explorations/coordinator/evidence/climb-batch-44-rehearsal.md`, has the run of the whole list with S and the checker's patches: 496 of 496 pass.
+
 In `patches/`, each made on the one before it, the first on `4c883db658`:
 
 | patch | what it does | who leaves it out |
