@@ -217,7 +217,7 @@ Each shared file, and who edits what in it. No two rungs edit one declaration.
 - `InstantiatingClassloader.java`: K the load history; X four dead pieces. `NumeralCoercionFold.java`: N two lines; S the reading of facts.
 - `AbstractMethodChecker.scala`: F `isAbstractMethod`; X the dead gathering and prints. `VarianceChecker.scala`: A alone. `ExportChecker.scala`: E alone.
 - `FortressLibrary.fss` and `.fsi`, `FortressBuiltin`: N the 82 `=`, the general `=` and `=/=`, `assert` and `deny`; B `QQ`'s `CMP`, the integer types' three operators, the tuples' `=`; K `array1` and `array2`.
-- `repository/`, `ProjectProperties.java`, the two class path scripts of `bin/`: S alone; X deletes only `JavaDBRepository.java` there.
+- `repository/`, `ProjectProperties.java`, the two class path scripts of `bin/`: S alone; X deleted `JavaDBRepository.java` and two folders' lines of `ProjectProperties.java` there.
 - `Specification/appendices/changes.tex`: N and F, each at entries of its own.
 
 The gather applies the rungs in the script's order, expected N, Q, D, A, E, F, M, Z, G, W, S, K, X, B, L.
@@ -538,6 +538,8 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 ### S. Each cache entry with a record that one function judges, then the facts that a component publishes
 
+**Taken by climb batch 43b.** Its section is in `CLIMB-BATCH-43.md`, written from the finished patches; what follows is the older draft.
+
 **Wrong today.** `fortress compile` judges an entry by file dates and never looks at the jar. Edit, `typecheck`, `compile`, `run`: the old text prints (R-757). Two programs of one name: the other one runs (R-1612). A source replaced by an older file: the replaced program runs (R-1613). An entry of an earlier phase is taken as finished (R-1614). A root api of the library never goes stale (R-1615). A half-written entry stops every later run (R-1616). A helper's method renamed is not seen (R-1617). Java and two scripts work the folder out apart (R-1618). One folder for two libraries keeps the wrong jar (R-1619). And the code generator takes facts out of other components' entries and tells nobody: a program keeps the constant that a changed coercion gave it (R-1611), and one source gives two sets of class files (R-1576).
 
 **Right after.** Deleting an entry may cost time and never changes a result; an entry counts only if a new compile would make the same one now; only the repository reads the folder; what was read is recorded, by content (explorations/reviews/disk-caches-2026-12-22/REPORT.md, section 4.1).
@@ -551,7 +553,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 3. A jar belongs to one record: `compile` writes it again where the record of the source at hand does not name the jar that is there.
 4. The root apis get their edges (`GraphRepository.addApiGraph`, the line commented out since 2009). `ForeignJava.subsetHash` takes the methods' names.
 5. The caches folder is worked out by one rule: the two scripts ask what `ProjectProperties.CACHES` answers for the property, the variable and the configuration files.
-6. The two folders that no code uses go, `presyntax_cache` and `syntax_cache`, with the entry for the Java helpers that is written and never read, and the private methods of `GraphRepository` that only comments call. `environment_cache` and `optimizedbytecode_cache` stay with the code that names them.
+6. The entry for the Java helpers goes, which is written and never read, and the private methods of `GraphRepository` that only comments call. The two folders that no code uses, `presyntax_cache` and `syntax_cache`, went with climb batch 43's rung X. `environment_cache` and `optimizedbytecode_cache` stay with the code that names them.
 
 *Part two, the facts* (explorations/perf-probes/component-summary/REPORT.md, step 1 of its section 7): the two patches there, `0001-a-component-publishes-its-facts` and `0002-opened-sizes-numbered-in-a-component`, in order, with the questions and their digests written in part one's record in place of the `.reads` file, and the patch's `apis` line and its test by dates gone. The checked tree is kept, its record saying "checked, no code yet", so that the library's own compile checks each component once.
 

@@ -1,0 +1,27 @@
+diff --git a/explorations/coordinator/tools/distance/shadow-patch.py b/explorations/coordinator/tools/distance/shadow-patch.py
+index 4d28b9f761..b1f00d4482 100644
+--- a/explorations/coordinator/tools/distance/shadow-patch.py
++++ b/explorations/coordinator/tools/distance/shadow-patch.py
+@@ -155,10 +155,18 @@ patch("compiler/StaticChecker.java", [
+ patch("compiler/phases/CodeGenerationPhase.java", [
+ ("            TypeAnalyzer sta = newTypeAnalyzer(new TraitTable(ci, apiEnv));",
+  "            try {  // PROBE\n            TypeAnalyzer sta = newTypeAnalyzer(new TraitTable(ci, apiEnv));"),
+-("""            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
+-            component.accept(c);""",
+- """            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
+-            component.accept(c);
++("""            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
++            try {
++                component.accept(c);
++            } finally {
++                c.giveUpJar();
++            }""",
++ """            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
++            try {
++                component.accept(c);
++            } finally {
++                c.giveUpJar();
++            }
+             System.out.println("@@CG COMPONENT-OK\\t" + component.getName());
+             } catch (Throwable __t) {   // PROBE: what ended code generation here?
+                 System.out.println("@@CG COMPONENT-FAIL\\t" + component.getName()
