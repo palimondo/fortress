@@ -1,0 +1,778 @@
+=== climb batch 42b, run wf_e708c9eb-11a
+## disk a809083e
+## rung:B a35d8e1d
+   12-19T06:35 seed 
+   12-19T06:43 library order 
+   12-19T06:43 library order 
+   12-19T06:45 step 7 
+   12-19T06:51 library order 
+   12-19T06:51 library order 
+   12-19T06:53 library order 
+   12-19T06:53 count stage 
+   12-19T06:53 distance stage 
+   12-19T06:53 library order 
+   12-19T06:55 demos 
+   12-19T06:56 library order 
+   12-19T07:01 library order 
+   12-19T07:21 ant testOneLibrary 
+   12-19T07:29 step 7 
+## rung:K1 a2da5718
+   12-19T06:35 seed 
+   12-19T06:38 step 7 
+   12-19T06:43 one library, by junit 
+   12-19T06:43 byte oracle 
+   12-19T06:43 compiled microGPT 
+   12-19T06:43 byte oracle 
+   12-19T06:54 compileAll 
+   12-19T06:55 step 7 
+   12-19T07:00 compileAll 
+   12-19T07:05 compileAll 
+   12-19T07:11 compileAll 
+   12-19T07:16 compileAll 
+   12-19T07:33 byte oracle 
+## rung:M1 adedf3d1
+   12-19T07:44 seed 
+   FortressLibrary compiled: 12-19T08:02 133 s
+## rung:M2 aa62a936
+   12-19T08:10 seed 
+   12-19T08:25 one library, by junit 
+   12-19T08:25 one library, by junit 
+   12-19T08:27 one library, by junit 
+   12-19T08:27 one library, by junit 
+   12-19T08:28 one library, by junit 
+   12-19T08:28 step 7 
+   12-19T08:43 one library, by junit 
+   12-19T08:43 one library, by junit 
+   12-19T08:43 one library, by junit 
+## rung:G a1c2bc47
+   12-19T07:40 seed 
+   12-19T07:44 count stage 
+   12-19T07:46 compileAll 
+   12-19T07:49 count stage 
+   12-19T07:51 count stage 
+   12-19T07:53 ant testQuick 
+   12-19T07:53 distance stage 
+   12-19T08:03 ant testQuick 
+   12-19T08:09 ant testSystem 
+   12-19T08:18 compileAll 
+   12-19T08:22 compileAll 
+   12-19T08:24 ant testQuick 
+   12-19T08:39 ant testOneLibrary 
+   12-19T08:46 count stage 
+   12-19T08:47 count stage 
+   12-19T08:49 ant testSystem 
+   12-19T08:49 distance stage 
+   12-19T08:55 demos 
+   12-19T08:56 library order 
+## rung:S aa9162bb
+   12-19T08:50 seed 
+   12-19T08:55 one library, by junit 
+   12-19T09:00 one library, by junit 
+   12-19T09:05 one library, by junit 
+   12-19T09:05 step 7 
+   12-19T09:11 count stage 
+   12-19T09:13 distance stage 
+   12-19T09:16 ant testOneLibrary 
+   12-19T09:24 demos 
+   FortressLibrary compiled: 12-19T08:59 109 s
+## rung:Q a7b98104
+   12-19T09:24 seed 
+   12-19T09:30 count stage 
+   12-19T09:34 compileAll 
+   12-19T09:35 library order 
+   12-19T09:38 count stage 
+   12-19T09:42 ant testQuick 
+   12-19T09:47 ant testQuick 
+   12-19T09:48 compileAll 
+   12-19T09:49 library order 
+   12-19T09:50 count stage 
+   12-19T09:51 ant testQuick 
+   12-19T10:02 ant testOneLibrary 
+   12-19T10:11 distance stage 
+## rung:W2 a6543e2d
+   12-19T09:51 seed 
+   12-19T10:06 compileAll 
+   12-19T10:09 step 7 
+   12-19T10:15 ant testSystem 
+   12-19T10:21 compileAll 
+   12-19T10:22 ant testSystem 
+   12-19T10:29 demos 
+   12-19T10:36 step 7 
+## rung:Z2 a94a306f
+   12-19T10:15 seed 
+   12-19T10:26 compileAll 
+   12-19T10:27 library order 
+   12-19T10:28 compileAll 
+   12-19T10:32 ant testQuick 
+   12-19T10:44 ant testOneLibrary 
+   12-19T10:52 ant testSystem 
+   12-19T10:58 count stage 
+   12-19T11:00 count stage 
+   12-19T11:03 distance stage 
+   12-19T11:05 step 7 
+   12-19T11:10 demos 
+## skeptic:B a42d0139
+   12-19T11:08 compileAll 
+   12-19T11:09 compileAll 
+   12-19T11:10 ant testOneLibrary 
+   12-19T11:10 ant testQuick 
+   12-19T11:10 ant testSystem 
+   12-19T11:10 step 7 
+   12-19T11:10 demos 
+   12-19T11:10 library order 
+## skeptic:K1 abad0694
+   12-19T11:46 byte oracle 
+   12-19T11:46 byte oracle 
+   12-19T11:52 byte oracle 
+   12-19T12:14 byte oracle 
+   12-19T12:14 library order 
+   12-19T12:22 byte oracle 
+## skeptic:M1 a473ae55
+   12-19T12:18 one library, by junit 
+   FortressLibrary compiled: 12-19T12:07 133 s
+## skeptic:M2 a6eb22ea
+   12-19T12:43 one library, by junit 
+   12-19T12:43 one library, by junit 
+## skeptic:S a5d61485
+   12-19T12:58 one library, by junit 
+   FortressLibrary compiled: 12-19T13:05 135 s
+## skeptic:G a964881d
+   12-19T12:36 count stage 
+   12-19T12:36 count stage 
+   12-19T12:50 compileAll 
+   12-19T12:53 ant testOneLibrary 
+   12-19T12:53 ant testQuick 
+   12-19T12:53 ant testSystem 
+## skeptic:Q aedc2d91
+   12-19T13:18 count stage 
+   12-19T13:28 compileAll 
+   12-19T13:28 library order 
+   12-19T13:30 ant testQuick 
+   12-19T13:48 ant testOneLibrary 
+## skeptic:W2 a1a93811
+   12-19T13:38 compileAll 
+   12-19T13:41 ant testSystem 
+   12-19T13:41 demos 
+   12-19T13:51 demos 
+## skeptic:Z2 a41f221d
+   12-19T14:01 count stage 
+   12-19T14:03 count stage 
+## judge:B a8aa517b
+## judge:G a45305c5
+## gather a485f271
+   12-19T14:50 compileAll 
+   12-19T14:50 library order 
+   12-19T14:51 one library, by junit 
+   12-19T14:53 demos 
+   FortressLibrary compiled: 12-19T14:55 111 s
+## gate ab98ddac
+   12-19T15:22 compileAll 
+   12-19T15:22 distance stage 
+   12-19T15:23 ant testFast 
+   12-19T15:41 ant testSystem 
+   12-19T15:50 step 7 
+   12-19T16:27 count stage 
+## review a89032a7
+   12-19T15:30 library order 
+   12-19T16:27 ant testFast 
+## commit a4d9553f
+   12-19T16:31 walk microGPT 
+   12-19T16:34 compiled microGPT 
+## starts by role
+   compileAll {'rung': 14, 'skeptic': 5, 'gather': 1, 'gate': 1}
+   library order {'rung': 12, 'skeptic': 3, 'gather': 1, 'review': 1}
+   one library, by junit {'rung': 12, 'skeptic': 4, 'gather': 1}
+   ant testOneLibrary {'rung': 5, 'skeptic': 3}
+   ant testQuick {'rung': 7, 'skeptic': 3}
+   ant testFast {'gate': 1, 'review': 1}
+   ant testSystem {'rung': 5, 'skeptic': 3, 'gate': 1}
+   step 7 {'rung': 9, 'skeptic': 1, 'gate': 1}
+   count stage {'rung': 12, 'skeptic': 5, 'gate': 1}
+   distance stage {'rung': 6, 'gate': 1}
+   byte oracle {'rung': 3, 'skeptic': 5}
+   compiled microGPT {'rung': 1, 'commit': 1}
+   walk microGPT {'commit': 1}
+   demos {'rung': 5, 'skeptic': 3, 'gather': 1}
+   seed {'rung': 9}
+=== climb batch 42c, run wf_386b48df-2e8
+## disk a96be7cf
+## rung:K2 a99027a7
+   12-19T21:26 seed 
+   12-19T21:32 count stage 
+   12-19T21:36 compileAll 
+   12-19T21:37 compileAll 
+   12-19T21:37 library order 
+   12-19T21:39 compileAll 
+   12-19T21:40 compileAll 
+   12-19T21:44 compileAll 
+   12-19T21:45 compileAll 
+   12-19T21:46 library order 
+   12-19T21:47 byte oracle 
+   12-19T21:55 count stage 
+   12-19T22:03 compileAll 
+   12-19T22:03 library order 
+   12-19T22:05 count stage 
+   12-19T22:07 count stage 
+   12-19T22:07 distance stage 
+   12-19T22:09 ant testQuick 
+   12-19T22:23 ant testOneLibrary 
+   12-19T22:40 ant testSystem 
+   12-19T22:48 demos 
+## rung:I a7fa7a5e
+   12-19T21:26 seed 
+   12-19T21:45 compileAll 
+   12-19T21:46 compileAll 
+   12-19T21:48 one library, by junit 
+   12-19T21:57 compileAll 
+   12-19T21:58 count stage 
+   12-19T22:00 count stage 
+   12-19T22:02 count stage 
+   12-19T22:03 count stage 
+   12-19T22:05 compileAll 
+   12-19T22:06 compileAll 
+   12-19T22:07 distance stage 
+   12-19T22:08 ant testSystem 
+   12-19T22:21 ant testOneLibrary 
+   12-19T22:21 ant testQuick 
+   12-19T22:21 ant testSystem 
+   12-19T22:29 step 7 
+   12-19T22:50 demos 
+   12-19T23:01 step 7 
+## rung:W3 af9f8c6b
+   12-19T23:23 seed 
+   12-19T23:34 compileAll 
+   12-19T23:36 compileAll 
+   12-19T23:37 compileAll 
+   12-19T23:40 compileAll 
+   12-19T23:43 compileAll 
+## rung:D2 a6e79db5
+   12-19T23:19 seed 
+   12-19T23:31 step 7 
+   12-19T23:36 count stage 
+   12-19T23:38 compileAll 
+   12-19T23:39 library order 
+   12-19T23:39 step 7 
+   12-19T23:44 compileAll 
+   12-19T23:44 library order 
+   12-19T23:45 step 7 
+## rung:D2 a3f78d52
+   12-19T23:50 step 7 
+   12-19T23:57 count stage 
+   12-19T23:59 count stage 
+   12-20T00:00 count stage 
+   12-20T00:01 count stage 
+   12-20T00:04 distance stage 
+   12-20T00:04 ant testQuick 
+   12-20T00:04 distance stage 
+   12-20T00:17 ant testOneLibrary 
+   12-20T00:18 step 7 
+   12-20T00:34 step 7 
+## rung:W3 a75e680e
+   12-19T23:56 compileAll 
+   12-19T23:58 compileAll 
+   12-20T00:12 ant testSystem 
+   12-20T00:29 compileAll 
+   12-20T00:32 ant testSystem 
+   12-20T00:39 step 7 
+   12-20T00:45 demos 
+## rung:G2 ab1133d5
+   12-20T00:44 seed 
+   12-20T00:51 step 7 
+   12-20T00:58 count stage 
+   12-20T00:59 compileAll 
+   12-20T01:01 compileAll 
+   12-20T01:03 compileAll 
+   12-20T01:05 count stage 
+   12-20T01:07 count stage 
+   12-20T01:10 compileAll 
+   12-20T01:11 count stage 
+   12-20T01:13 ant testQuick 
+   12-20T01:13 distance stage 
+   12-20T01:16 ant testQuick 
+   12-20T01:16 compileAll 
+   12-20T01:17 count stage 
+   12-20T01:19 ant testQuick 
+   12-20T01:19 distance stage 
+   12-20T01:32 compileAll 
+   12-20T01:33 count stage 
+   12-20T01:35 ant testQuick 
+   12-20T01:35 distance stage 
+   12-20T01:45 ant testOneLibrary 
+   12-20T01:45 step 7 
+   12-20T02:02 ant testSystem 
+   12-20T02:02 demos 
+## rung:D3 aefdb9ab
+   12-20T01:15 seed 
+   12-20T01:27 step 7 
+   12-20T01:37 compileAll 
+   12-20T01:38 library order 
+   12-20T01:46 compileAll 
+   12-20T01:49 step 7 
+   12-20T01:56 count stage 
+   12-20T01:58 count stage 
+   12-20T02:00 count stage 
+   12-20T02:04 compileAll 
+   12-20T02:05 count stage 
+   12-20T02:08 distance stage 
+   12-20T02:11 ant testQuick 
+   12-20T02:22 ant testOneLibrary 
+## rung:Z3 a05f1cd0
+   12-20T02:34 seed 
+   12-20T02:41 count stage 
+   12-20T02:47 compileAll 
+   12-20T02:47 library order 
+   12-20T02:54 compileAll 
+   12-20T02:57 compileAll 
+   12-20T03:00 compileAll 
+   12-20T03:04 compileAll 
+   12-20T03:07 count stage 
+   12-20T03:09 distance stage 
+   12-20T03:09 count stage 
+   12-20T03:12 ant testQuick 
+   12-20T03:23 ant testOneLibrary 
+   12-20T03:40 ant testSystem 
+   12-20T03:48 demos 
+## rung:A2 a617ce8e
+   12-20T02:38 seed 
+   12-20T02:47 step 7 
+   12-20T02:53 compileAll 
+   12-20T02:54 step 7 
+   12-20T03:01 compileAll 
+   12-20T03:02 step 7 
+   12-20T03:15 compileAll 
+   12-20T03:16 step 7 
+   12-20T03:23 count stage 
+   12-20T03:25 count stage 
+   12-20T03:27 distance stage 
+   12-20T03:30 ant testQuick 
+   12-20T03:42 ant testOneLibrary 
+   12-20T03:58 ant testSystem 
+   12-20T03:58 demos 
+   12-20T04:09 step 7 
+## rung:K4 aac25ef7
+   12-20T04:21 seed 
+   12-20T04:26 compileAll 
+   12-20T04:28 byte oracle 
+   12-20T04:28 byte oracle 
+## rung:P a38c62cf
+   12-20T04:33 seed 
+   12-20T04:40 one library, by junit 
+   12-20T04:54 step 7 
+   12-20T05:01 step 7 
+   12-20T05:02 step 7 
+## rung:Q2 ad434062
+   12-20T04:53 seed 
+   12-20T04:55 count stage 
+   12-20T04:57 compileAll 
+   12-20T04:58 library order 
+   12-20T04:59 compileAll 
+   12-20T04:59 library order 
+   12-20T05:01 count stage 
+   12-20T05:03 ant testQuick 
+   12-20T05:03 distance stage 
+   12-20T05:13 ant testOneLibrary 
+   12-20T05:15 count stage 
+## skeptic:K2 ae18da26
+   12-20T05:17 count stage 
+   12-20T05:20 count stage 
+   12-20T05:31 compileAll 
+   12-20T05:31 library order 
+   12-20T05:33 byte oracle 
+## skeptic:D2 a9ab401b
+   12-20T05:59 seed 
+   12-20T06:00 count stage 
+   12-20T06:02 count stage 
+   12-20T06:09 compileAll 
+   12-20T06:09 library order 
+   12-20T06:18 compileAll 
+   12-20T06:18 library order 
+   12-20T06:21 step 7 
+   12-20T06:27 ant testQuick 
+   12-20T06:37 ant testOneLibrary 
+## skeptic:I a6f033ce
+   12-20T05:35 count stage 
+   12-20T05:37 count stage 
+   12-20T05:44 one library, by junit 
+   12-20T06:05 compileAll 
+   12-20T06:08 ant testOneLibrary 
+   12-20T06:08 ant testQuick 
+   12-20T06:08 ant testSystem 
+   FortressLibrary compiled: 12-20T05:44 143 s
+## skeptic:I a9d4b83a
+   12-20T06:44 ant testSystem 
+   FortressLibrary compiled: 12-20T06:46 132 s
+## skeptic:D2 a6bd52f6
+   12-20T06:45 ant testOneLibrary 
+   12-20T06:55 step 7 
+   12-20T06:55 step 7 
+## skeptic:G2 aaf06af1
+## skeptic:W3 a26083d1
+   12-20T07:18 compileAll 
+   12-20T07:20 compileAll 
+## skeptic:G2 a569f451
+   12-20T07:35 count stage 
+   12-20T07:38 count stage 
+   12-20T07:45 compiled microGPT 
+   12-20T07:45 compileAll 
+   12-20T07:49 compileAll 
+   12-20T07:50 compileAll 
+   12-20T07:56 ant testQuick 
+   12-20T08:19 ant testOneLibrary 
+   12-20T08:42 ant testSystem 
+## skeptic:W3 ab8fad4e
+   12-20T07:31 compileAll 
+   12-20T07:35 compileAll 
+   12-20T07:36 ant testSystem 
+   12-20T07:47 compileAll 
+   12-20T07:49 ant testSystem 
+   12-20T08:02 demos 
+   12-20T08:08 step 7 
+   12-20T08:18 demos 
+## skeptic:D3 aa76b514
+   12-20T08:54 count stage 
+   12-20T08:54 count stage 
+   12-20T08:57 count stage 
+## skeptic:Z3 afc5ce51
+   12-20T09:06 count stage 
+   12-20T09:09 count stage 
+## skeptic:A2 a6fb5da7
+   12-20T09:24 count stage 
+   12-20T09:30 count stage 
+## skeptic:K4 a3c64a9a
+   12-20T09:35 byte oracle 
+   12-20T09:58 compileAll 
+## skeptic:P a1f00395
+## judge:W3 aa95d3f4
+## skeptic:Q2 a10d6b1a
+   12-20T10:08 count stage 
+   12-20T10:10 count stage 
+## gather aff596c3
+   12-20T10:47 compileAll 
+   12-20T10:49 library order 
+   12-20T10:52 demos 
+## gate a0cad162
+   12-20T11:35 compileAll 
+   12-20T11:36 distance stage 
+   12-20T11:36 ant testFast 
+   12-20T12:08 ant testSystem 
+   12-20T12:20 step 7 
+   12-20T13:14 count stage 
+## review a6d6ec40
+## judge:gate a4345f41
+## repair:gate ae83c491
+   12-20T13:28 compileAll 
+## gate2 a2a4dbd1
+   12-20T13:35 compileAll 
+   12-20T13:35 distance stage 
+   12-20T13:35 library order 
+   12-20T13:36 ant testFast 
+   12-20T14:05 ant testSystem 
+   12-20T14:18 step 7 
+   12-20T15:21 count stage 
+## commit a159f8c1
+   12-20T15:27 walk microGPT 
+   12-20T15:31 compiled microGPT 
+## starts by role
+   compileAll {'rung': 42, 'skeptic': 13, 'gather': 1, 'gate': 1, 'repair': 1, 'gate2': 1}
+   library order {'rung': 9, 'skeptic': 3, 'gather': 1, 'gate2': 1}
+   one library, by junit {'rung': 2, 'skeptic': 1}
+   ant testOneLibrary {'rung': 8, 'skeptic': 4}
+   ant testQuick {'rung': 11, 'skeptic': 3}
+   ant testFast {'gate': 1, 'gate2': 1}
+   ant testSystem {'rung': 8, 'skeptic': 5, 'gate': 1, 'gate2': 1}
+   step 7 {'rung': 21, 'skeptic': 4, 'gate': 1, 'gate2': 1}
+   count stage {'rung': 31, 'skeptic': 17, 'gate': 1, 'gate2': 1}
+   distance stage {'rung': 11, 'gate': 1, 'gate2': 1}
+   byte oracle {'rung': 3, 'skeptic': 2}
+   compiled microGPT {'skeptic': 1, 'commit': 1}
+   walk microGPT {'commit': 1}
+   demos {'rung': 6, 'skeptic': 2, 'gather': 1}
+   seed {'rung': 11, 'skeptic': 1}
+=== climb batch 42d, run wf_89ba8236-a2d
+## disk a5d33aea
+## rung:W4 a3ae5451
+   12-20T22:33 seed 
+   12-20T22:47 step 7 
+   12-20T23:19 compileAll 
+   12-20T23:25 compileAll 
+   12-20T23:35 compileAll 
+   12-20T23:49 step 7 
+   12-20T23:58 count stage 
+   12-21T00:08 compileAll 
+   12-21T00:08 one library, by junit 
+   12-21T00:13 step 7 
+   12-21T00:28 count stage 
+   12-21T00:39 count stage 
+   12-21T00:55 count stage 
+## rung:G3 a93c4ffe
+   12-20T22:34 seed 
+   12-20T22:35 count stage 
+   12-20T22:45 step 7 
+   12-20T23:01 step 7 
+   12-20T23:10 compileAll 
+   12-20T23:15 library order 
+   12-20T23:16 compileAll 
+   12-20T23:20 compileAll 
+   12-20T23:26 count stage 
+   12-20T23:36 count stage 
+   12-20T23:45 ant testQuick 
+   12-21T00:32 ant testOneLibrary 
+   12-21T00:41 distance stage 
+## rung:K3 a7b9f7d3
+   12-20T22:33 seed 
+   12-20T22:39 compileAll 
+   12-20T22:41 compileAll 
+   12-20T22:46 compileAll 
+   12-20T22:52 library order 
+   12-20T22:57 compileAll 
+   12-20T23:02 byte oracle 
+   12-20T23:02 byte oracle 
+   12-21T00:44 count stage 
+   12-21T00:54 distance stage 
+## rung:C6 a585e372
+   12-20T22:34 seed 
+   12-20T22:40 step 7 
+   12-20T22:50 one library, by junit 
+   12-20T23:11 step 7 
+   12-20T23:16 count stage 
+   12-20T23:24 compileAll 
+   12-20T23:30 library order 
+   12-20T23:30 one library, by junit 
+   12-20T23:44 one library, by junit 
+   12-20T23:44 one library, by junit 
+   12-20T23:44 step 7 
+   12-21T00:17 step 7 
+   12-21T00:23 compileAll 
+   12-21T00:28 library order 
+   12-21T00:53 one library, by junit 
+   12-21T00:53 step 7 
+   FortressLibrary compiled: 12-20T22:50 381 s, 12-20T23:05 502 s
+## rung:D4 a5cfa4f5
+   12-20T22:34 seed 
+   12-20T23:28 compileAll 
+   12-20T23:47 compileAll 
+   12-20T23:53 one library, by junit 
+   12-21T00:10 count stage 
+   12-21T00:19 count stage 
+   12-21T00:29 count stage 
+   12-21T00:40 ant testSystem 
+   12-21T00:41 compileAll 
+   12-21T00:49 ant testSystem 
+## rung:A3 a408bf38
+   12-20T22:34 seed 
+   12-20T22:51 step 7 
+   12-20T23:06 step 7 
+   12-20T23:25 step 7 
+   12-20T23:41 compileAll 
+   12-20T23:46 compileAll 
+   12-20T23:52 compileAll 
+   12-20T23:58 compileAll 
+   12-21T00:06 compileAll 
+   12-21T00:13 library order 
+   12-21T00:18 ant testOneLibrary 
+   12-21T00:18 ant testQuick 
+   12-21T00:18 ant testSystem 
+   12-21T00:18 count stage 
+   12-21T00:18 distance stage 
+   12-21T00:45 step 7 
+   12-21T00:45 demos 
+## rung:Z4 a0873af7
+   12-20T22:34 seed 
+   12-20T22:47 count stage 
+   12-20T22:47 compileAll 
+   12-20T22:51 library order 
+   12-20T22:56 compileAll 
+   12-20T22:56 library order 
+   12-20T23:04 count stage 
+   12-20T23:06 compileAll 
+   12-20T23:06 library order 
+   12-20T23:16 count stage 
+   12-20T23:21 count stage 
+   12-20T23:38 count stage 
+   12-20T23:46 distance stage 
+   12-21T00:08 distance stage 
+   12-21T00:17 ant testQuick 
+## rung:I2 ab94665d
+   12-20T22:33 seed 
+   12-20T22:46 count stage 
+   12-20T22:56 compileAll 
+   12-20T23:08 count stage 
+   12-20T23:18 count stage 
+   12-20T23:25 distance stage 
+   12-20T23:30 step 7 
+   12-20T23:45 distance stage 
+   12-21T00:02 ant testOneLibrary 
+## rung:I2 aec1504c
+   12-21T02:02 distance stage 
+   12-21T02:02 ant testOneLibrary 
+   12-21T02:03 demos 
+   12-21T02:27 step 7 
+   FortressLibrary compiled: 12-21T03:00 397 s
+## rung:D4 ac0bb3b7
+   12-21T03:03 compileAll 
+   12-21T03:04 ant testSystem 
+   12-21T03:17 distance stage 
+   12-21T03:17 demos 
+   12-21T03:23 ant testQuick 
+   12-21T03:40 ant testOneLibrary 
+   12-21T04:12 step 7 
+## rung:C6 ad8d1b4b
+   12-21T02:02 one library, by junit 
+   12-21T02:02 step 7 
+   12-21T02:19 demos 
+   12-21T02:19 ant testOneLibrary 
+   12-21T02:19 ant testQuick 
+   12-21T02:19 ant testSystem 
+   12-21T02:19 step 7 
+   12-21T02:19 count stage 
+   12-21T02:19 distance stage 
+   12-21T02:19 byte oracle 
+   12-21T02:19 demos 
+   12-21T02:28 count stage 
+## rung:W4 a4aaa4c1
+   12-21T04:27 compileAll 
+   12-21T04:27 ant testSystem 
+   12-21T04:40 ant testQuick 
+   12-21T04:52 step 7 
+   12-21T05:04 demos 
+   12-21T05:46 count stage 
+   12-21T05:50 distance stage 
+## rung:K3 a8ee6f34
+   12-21T05:59 seed 
+   12-21T06:00 distance stage 
+   12-21T06:06 byte oracle 
+## rung:Z4 a75cc1bd
+   12-21T05:25 ant testOneLibrary 
+   12-21T05:53 ant testSystem 
+   12-21T06:01 distance stage 
+   12-21T06:07 step 7 
+## rung:G3 a6645fab
+   12-21T06:16 ant testOneLibrary 
+   12-21T06:43 ant testSystem 
+   12-21T06:53 demos 
+   12-21T06:53 step 7 
+   12-21T07:39 distance stage 
+   12-21T07:46 step 7 
+   FortressLibrary compiled: 12-21T07:54 272 s
+## rung:A3 a4f05fa7
+   12-21T06:23 count stage 
+## rung:V ac1495ca
+   12-21T08:02 seed 
+   12-21T08:10 step 7 
+   12-21T08:26 count stage 
+   12-21T08:26 distance stage 
+   12-21T08:31 step 7 
+   12-21T08:44 ant testOneLibrary 
+   12-21T08:53 demos 
+   FortressLibrary compiled: 12-21T08:53 306 s
+## rung:N a919b5b3
+   12-21T08:27 seed 
+   12-21T08:28 count stage 
+   12-21T08:34 compileAll 
+   12-21T08:37 compileAll 
+   12-21T08:39 count stage 
+   12-21T08:39 distance stage 
+   12-21T08:44 ant testQuick 
+   12-21T08:44 count stage 
+   12-21T09:03 ant testOneLibrary 
+   12-21T09:03 byte oracle 
+   12-21T09:15 demos 
+   12-21T09:50 ant testSystem 
+## rung:J a8c06a61
+   12-21T09:44 seed 
+## skeptic:I2 a089130f
+   12-22T11:44 ant testOneLibrary 
+   12-22T11:47 library order 
+   FortressLibrary compiled: 12-22T11:54 388 s
+## judge:I2 af4b5ae0
+## skeptic:W4 a34076b2
+   12-22T11:07 count stage 
+   12-22T11:07 count stage 
+   12-22T11:46 compileAll 
+   12-22T12:08 demos 
+## skeptic:D4 a16da2d2
+   12-22T11:28 compileAll 
+   12-22T11:34 compileAll 
+   12-22T11:34 seed 
+   12-22T11:37 compileAll 
+   12-22T11:48 count stage 
+   12-22T12:38 count stage 
+   12-22T12:45 demos 
+   12-22T14:04 step 7 
+## skeptic:K3 afb40e2d
+   12-22T14:05 compileAll 
+   12-22T14:08 byte oracle 
+## skeptic:G3 afb5a218
+   12-22T14:22 count stage 
+   12-22T14:38 compileAll 
+   12-22T14:44 one library, by junit 
+   FortressLibrary compiled: 12-22T14:55 334 s
+## skeptic:Z4 ac88c60d
+   12-22T12:55 count stage 
+   12-22T13:18 compileAll 
+   12-22T13:18 library order 
+   12-22T13:40 ant testOneLibrary 
+   12-22T13:40 ant testQuick 
+   12-22T14:10 step 7 
+   12-22T14:29 step 7 
+## skeptic:C6 a3541806
+   12-22T11:37 count stage 
+   12-22T11:46 step 7 
+   12-22T11:50 compileAll 
+   12-22T13:08 ant testOneLibrary 
+   12-22T13:08 ant testQuick 
+   12-22T13:08 ant testSystem 
+   12-22T14:31 byte oracle 
+   12-22T14:42 byte oracle 
+   12-22T14:46 byte oracle 
+   FortressLibrary compiled: 12-22T13:17 402 s
+## skeptic:V a6e33ed3
+   12-22T15:15 library order 
+   12-22T15:18 step 7 
+   12-22T15:24 step 7 
+   FortressLibrary compiled: 12-22T15:33 327 s
+## skeptic:N a8773f99
+   12-22T15:19 count stage 
+   12-22T15:19 count stage 
+## skeptic:J ae0e0f50
+## skeptic:A3 a016138f
+   12-22T14:57 count stage 
+   12-22T14:57 count stage 
+   12-22T15:20 compileAll 
+   12-22T15:30 one library, by junit 
+   12-22T15:41 demos 
+   12-22T15:41 demos 
+## gather a58ca7e7
+   12-22T16:31 compileAll 
+   12-22T16:32 library order 
+   12-22T16:34 one library, by junit 
+   12-22T16:34 demos 
+   12-22T16:46 demos 
+## gate a325090e
+   12-22T17:08 compileAll 
+   12-22T17:08 distance stage 
+   12-22T17:08 ant testFast 
+   12-22T17:37 ant testSystem 
+   12-22T17:50 step 7 
+   12-22T18:49 count stage 
+   FortressLibrary compiled: 12-22T17:57 218 s, 12-22T17:57 138 s, 12-22T17:57 216 s, 12-22T17:57 253 s, 12-22T17:57 229 s
+## review adad9c8f
+## commit aba77302
+   12-22T18:54 walk microGPT 
+   12-22T18:58 compiled microGPT 
+## starts by role
+   compileAll {'rung': 29, 'skeptic': 9, 'gather': 1, 'gate': 1}
+   library order {'rung': 8, 'skeptic': 3, 'gather': 1}
+   one library, by junit {'rung': 8, 'skeptic': 2, 'gather': 1}
+   ant testOneLibrary {'rung': 10, 'skeptic': 3}
+   ant testQuick {'rung': 7, 'skeptic': 2}
+   ant testFast {'gate': 1}
+   ant testSystem {'rung': 9, 'skeptic': 1, 'gate': 1}
+   step 7 {'rung': 25, 'skeptic': 6, 'gate': 1}
+   count stage {'rung': 29, 'skeptic': 11, 'gate': 1}
+   distance stage {'rung': 16, 'gate': 1}
+   byte oracle {'rung': 5, 'skeptic': 4}
+   compiled microGPT {'commit': 1}
+   walk microGPT {'commit': 1}
+   demos {'rung': 9, 'skeptic': 4, 'gather': 2}
+   seed {'rung': 12, 'skeptic': 1}

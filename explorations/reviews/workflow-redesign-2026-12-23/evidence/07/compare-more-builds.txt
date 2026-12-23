@@ -1,0 +1,17 @@
+compare-library-builds.py (evidence/00-start/) on more pairs of builds, run 2026-12-23. In each pair no class of the fourteen jars differs; the lines on the jars, all of the form 'entries whose content differs 0', are left out.
+== climb batch 42c, second gate: track (onelib-jars) against step 7 (pristine)
+FILE analyzed_cache/FortressLibrary-34d14513.tfs bytes 30295693 30302482 lines that differ 287 same without source positions True
+FILE analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi bytes 1013378 1010062 lines that differ 11778 same without source positions False
+SAME BYTE FOR BYTE 53
+== climb batch 42c, first gate against second gate, step 7's builds (walk's Constructor.java changed between them)
+FILE analyzed_cache/FortressLibrary-34d14513.tfs bytes 30302482 30302482 lines that differ 36 same without source positions True
+SAME BYTE FOR BYTE 54
+== climb batch 42c, first gate: track against step 7
+FILE analyzed_cache/FortressLibrary-34d14513.tfs bytes 30295693 30302482 lines that differ 251 same without source positions True
+FILE analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi bytes 1013378 1010062 lines that differ 11778 same without source positions False
+SAME BYTE FOR BYTE 53
+== climb batch 42d: the gather's build (default_repository/caches-one, 16:34 to 16:41) against step 7's
+FILE analyzed_cache/FortressLibrary-34d14513.tfs bytes 31299539 31299539 lines that differ 100 same without source positions True
+SAME BYTE FOR BYTE 54
+
+jars compared a pair: 14; jars with an entry whose content differs, over the four pairs: 0

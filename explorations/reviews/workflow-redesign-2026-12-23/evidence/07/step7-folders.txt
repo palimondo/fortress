@@ -1,0 +1,171 @@
+=== wf_01a86230-e03
+## rung:L a740ed10
+   12-18T16:03 tmp/rung-lifted-coercion-name/suite 
+   12-18T16:11 tmp/rung-lifted-coercion-name/suite REUSED, 0 compileAll between
+## rung:U a073a9df
+   12-18T16:06 tmp/rung-tests-dispatch-edge-suite/suite 
+   12-18T16:19 of 
+## rung:F add2a910
+   12-18T16:29 ... 
+## rung:A a597b2f4
+   12-18T16:22 tmp/rung-front-type-aliases/suite 
+   12-18T16:28 file 
+   12-18T16:30 under 
+   12-18T16:34 tmp/rung-front-type-aliases/suite REUSED, 0 compileAll between
+## rung:Z aa1f64b2
+   12-18T16:49 tmp/rung-size-conditions-step-one/suite 
+## skeptic:Z a3d34471
+   12-18T20:03 $S/suite 
+   12-18T20:04 $S/suite REUSED, 1 compileAll between, the folder removed in the command
+## skeptic:A a6c03439
+   12-18T19:25 tmp/rung-front-type-aliases/skeptic/suite 
+   12-18T19:32 tmp/rung-front-type-aliases/skeptic/suite REUSED, 2 compileAll between, the folder removed in the command
+   12-18T20:02 tmp/rung-front-type-aliases/skeptic/suite REUSED, 1 compileAll between, the folder removed in the command
+   12-18T20:13 .../suite 
+   12-18T20:29 tmp/rung-front-type-aliases/skeptic/suite REUSED, 1 compileAll between, the folder removed in the command
+   12-18T20:35 .../suite REUSED, 1 compileAll between
+## gate ac274397
+   12-18T22:43 tmp/gate-batch-42/suite-compiled 
+=== wf_e708c9eb-11a
+## rung:B a35d8e1d
+   12-19T06:45 tmp/rung-library-saturating-operators/suite1 
+   12-19T07:29 tmp/rung-library-saturating-operators/suite 
+## rung:K1 a2da5718
+   12-19T06:38 tmp/rung-compiled-flatten-one-function/guard-suite-base 
+   12-19T06:55 tmp/rung-compiled-flatten-one-function/guard-suite-p1 
+   12-19T07:42 tmp/.../guard-suite-base 
+## rung:M2 aa62a936
+   12-19T08:28 tmp/rung-tests-move-other/s7 
+   12-19T08:42 <work> 
+   12-19T08:47 tmp/rung-tests-move-other/s7 REUSED, 0 compileAll between
+   12-19T08:49 tmp/rung-tests-move-other/s7 REUSED, 0 compileAll between
+## rung:S aa9162bb
+   12-19T09:05 tmp/rung-library-sqcap-rename/suite 
+   12-19T09:18 tmp/rung-library-sqcap-rename/suite REUSED, 0 compileAll between
+## rung:W2 a6543e2d
+   12-19T10:09 tmp/rung-walk-choice-varargs-numerals/suite 
+   12-19T10:36 tmp/rung-walk-choice-varargs-numerals/suite REUSED, 1 compileAll between
+   12-19T10:39 <work> 
+## rung:Z2 a94a306f
+   12-19T11:05 tmp/rung-runtime-size-decisions-once/suite 
+   12-19T11:10 list 
+## skeptic:B a42d0139
+   12-19T11:10 $S/suite 
+   12-19T11:31 ...` 
+## gate ab98ddac
+   12-19T15:50 tmp/gate-batch-42b/suite-compiled 
+=== wf_386b48df-2e8
+## rung:I a7fa7a5e
+   12-19T22:29 tmp/rung-library-small-integer-types/suite 
+   12-19T23:01 tmp/rung-library-small-integer-types/suite2 
+   12-19T23:01 - 
+   12-19T23:09 under 
+## rung:D2 a6e79db5
+   12-19T23:31 tmp/rung-checker-varargs-lone-parameter-refusals/drv-base 
+   12-19T23:39 tmp/rung-checker-varargs-lone-parameter-refusals/drv-s2 
+   12-19T23:45 tmp/rung-checker-varargs-lone-parameter-refusals/drv-s3 
+## rung:D2 a3f78d52
+   12-19T23:50 tmp/rung-checker-varargs-lone-parameter-refusals/drv-s3 
+   12-20T00:18 '$S'/drv-nb-base 
+   12-20T00:34 tmp/.../drv-base 
+   12-20T00:34 tmp/.../drv-nb-base 
+   12-20T00:34 tmp/rung-checker-varargs-lone-parameter-refusals/suite 
+   12-20T00:41 tmp/.../suite 
+   12-20T00:43 the 
+## rung:W3 a75e680e
+   12-20T00:39 tmp/rung-walk-load-check-second/suite 
+## rung:G2 ab1133d5
+   12-20T00:51 tmp/rung-checker-names-dotted-functional/suite-base 
+   12-20T01:45 tmp/rung-checker-names-dotted-functional/suite 
+   12-20T02:18 tmp/rung-checker-names-dotted-functional/suite REUSED, 0 compileAll between
+## rung:D3 aefdb9ab
+   12-20T01:27 tmp/rung-checker-operator-parameter-refusals/fam-base-work 
+   12-20T01:49 tmp/rung-checker-operator-parameter-refusals/suite 
+   12-20T02:14 tmp/.../fam-base-work 
+   12-20T02:14 tmp/.../suite 
+## rung:A2 a617ce8e
+   12-20T02:47 tmp/rung-front-alias-text-and-where/s7base 
+   12-20T02:54 tmp/rung-front-alias-text-and-where/s7-1536 
+   12-20T03:02 tmp/rung-front-alias-text-and-where/s7-1537 
+   12-20T03:16 tmp/rung-front-alias-text-and-where/s7-final 
+   12-20T04:09 tmp/rung-front-alias-text-and-where/suite 
+   12-20T04:19 tmp/rung-front-alias-text-and-where/suite REUSED, 0 compileAll between
+## rung:P a38c62cf
+   12-20T04:54 tmp/rung-tests-pinning-programs/suite 
+   12-20T05:01 tmp/rung-tests-pinning-programs/suite REUSED, 0 compileAll between
+   12-20T05:02 tmp/rung-tests-pinning-programs/suite REUSED, 0 compileAll between
+   12-20T05:09 tmp/rung-tests-pinning-programs/suite REUSED, 0 compileAll between
+   12-20T05:09 tmp/rung-tests-pinning-programs/suite REUSED, 0 compileAll between
+## skeptic:D2 a9ab401b
+   12-20T06:21 $S/drv 
+## skeptic:D2 a6bd52f6
+   12-20T06:55 $PWD/$S/drvL 
+   12-20T06:55 $B/tmp/drvL 
+## skeptic:W3 ab8fad4e
+   12-20T08:08 tmp/rung-walk-load-check-second/skeptic/suite 
+## gate a0cad162
+   12-20T12:20 tmp/gate-batch-42c/suite-compiled 
+## gate2 a2a4dbd1
+   12-20T14:18 tmp/gate-batch-42c/suite-compiled 
+=== wf_89ba8236-a2d
+## rung:W4 a3ae5451
+   12-20T22:47 tmp/rung-walk-map-member-two-lengths/suite-base 
+   12-20T23:49 tmp/rung-walk-map-member-two-lengths/suite-base2 
+   12-21T00:13 tmp/rung-walk-map-member-two-lengths/suite 
+## rung:G3 a93c4ffe
+   12-20T22:45 tmp/rung-names-one-body-accessors/suite-base 
+   12-20T23:01 tmp/rung-names-one-body-accessors/suite-base REUSED, 0 compileAll between, the folder removed in the command
+## rung:C6 a585e372
+   12-20T22:40 tmp/rung-compiled-generic-call-reaches-plain/s7base 
+   12-20T23:11 tmp/rung-compiled-generic-call-reaches-plain/s7base REUSED, 0 compileAll between
+   12-20T23:44 $S/s7$L 
+   12-21T00:17 tmp/rung-compiled-generic-call-reaches-plain/s7a 
+   12-21T00:53 $S/s7$L REUSED, 1 compileAll between
+## rung:A3 a408bf38
+   12-20T22:51 tmp/rung-front-alias-export-third/s7base 
+   12-20T23:06 tmp/rung-front-alias-export-third/s7base REUSED, 0 compileAll between, the folder removed in the command
+   12-20T23:25 tmp/rung-front-alias-export-third/s7base REUSED, 0 compileAll between, the folder removed in the command
+   12-21T00:45 $O/s7final 
+## rung:I2 ab94665d
+   12-20T23:30 tmp/rung-library-small-integers-rr64-ranges/suite 
+## rung:I2 aec1504c
+   12-21T02:27 tmp/rung-library-small-integers-rr64-ranges/suite 
+## rung:D4 ac0bb3b7
+   12-21T04:12 tmp/rung-operator-parameters-second/suite 
+   12-21T04:23 tmp/rung-operator-parameters-second/suite REUSED, 0 compileAll between
+## rung:C6 ad8d1b4b
+   12-21T02:02 $S/s7$L 
+   12-21T02:19 $S/suite 
+   12-21T02:35 tmp/.../s7base 
+   12-21T02:35 tmp/.../s7b 
+## rung:W4 a4aaa4c1
+   12-21T04:52 tmp/rung-walk-map-member-two-lengths/suite 
+   12-21T05:16 ... 
+   12-21T05:46 the 
+## rung:Z4 a75cc1bd
+   12-21T06:07 tmp/rung-sizes-coercion-written-loader/suite 
+   12-21T06:20 tmp/rung-sizes-coercion-written-loader/suite REUSED, 0 compileAll between
+## rung:G3 a6645fab
+   12-21T06:53 -n 
+   12-21T07:46 tmp/rung-names-one-body-accessors/suite 
+   12-21T08:00 tmp/rung-names-one-body-accessors/suite REUSED, 0 compileAll between
+## rung:A3 a4f05fa7
+   12-21T06:28 $O/s7final 
+   12-21T08:15 tmp/rung-front-alias-export-third/s7final 
+   12-21T08:15 tmp/rung-front-alias-export-third/s7final REUSED, 0 compileAll between
+## rung:V ac1495ca
+   12-21T08:10 tmp/rung-library-comparison-test-both-paths/suite-base 
+   12-21T08:31 tmp/rung-library-comparison-test-both-paths/suite 
+   12-21T08:47 tmp/.../suite-base 
+## skeptic:D4 a16da2d2
+   12-22T14:04 $SK/suite 
+## skeptic:Z4 ac88c60d
+   12-22T14:10 $S/suite 
+   12-22T14:29 $S/suite2 
+## skeptic:C6 a3541806
+   12-22T11:46 $SK/\$1 
+## skeptic:V a6e33ed3
+   12-22T15:18 $Q/suite 
+   12-22T15:24 $Q/suite REUSED, 0 compileAll between
+## gate a325090e
+   12-22T17:50 tmp/gate-batch-42d/suite-compiled 
