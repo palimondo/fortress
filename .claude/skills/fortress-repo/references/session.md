@@ -45,11 +45,11 @@ Run `wait_for` until it returns 0, each time as the only call of a new message. 
 
 To change a script that is running, write the new text to another file, and `mv` it over the old one. Bash reads a running script as it goes, so an edit in place breaks the run. The run goes on with the text that it started with. The new text takes effect at the next start.
 
-Your brief can say that you run beside a batch: other agents then build and test at the same time. If it does, put this line after the setup lines of each Bash call that starts a build, a suite, a stage or a program:
+If your brief says that you run beside a batch, a run of other agents that build and test at the same time, give way. Put this line between the setup lines and each command that starts a build, a suite, a stage of the gate or a Fortress program:
 
     echo 19 > /proc/self/autogroup; echo 1000 > /proc/self/oom_score_adj
 
-Everything that the call starts inherits both settings. The first gives the call's programs the smallest share of the processors beside other calls. `nice` cannot do this: it orders only the programs inside one call. The second makes the kernel stop one of these programs first when the memory is full, and not a program of the batch. The stopped program exits with code 137.
+What the call starts inherits both settings. The first gives it the smallest share of the processors while other calls run. `nice` orders only the programs inside one call. The second makes the kernel kill one of your programs, not the batch's, when the memory is full. An exit with code 137 says nothing about your change, so run the command again.
 
 Beside a batch, run one command of your own at a time that starts a JVM. The JVMs that it starts count with it.
 

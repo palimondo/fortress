@@ -96,7 +96,7 @@ Before you edit a file of the original tree, list the ledger rows that cite it, 
 - In an entry or a hand-over, cite the code, the specification, a test or a command, never this skill or its parts.
 - If your brief lets you write FACTS, rewrite a wrong entry in place. Otherwise say in your hand-over that the entry is wrong, with the evidence.
 - POSITIONS holds each of the curator's decisions, in one place. Everything else points there. Write a decision there only if your brief gives it to you to record. If you have evidence against one, do as `exploring.md` says.
-- Put new files of the work under `explorations/`. A file that another report will draw on goes in an `evidence/` folder beside that report, and gets no INDEX line. If you add a note directly in `explorations/` or `explorations/reviews/`, add its line to INDEX. After ``- `PATH`: ``, say what the note answers and what it found, in the words that a search for it would use.
+- Put new files of the work under `explorations/`. A file that only feeds a report, yours or one that your brief names, goes in an `evidence/` folder beside it, with no INDEX line. If you add another note or report directly in `explorations/` or `explorations/reviews/`, add its line to INDEX: ``- `PATH`: `` and its header comment. The comment says what the note answers and what it found, in the words that a reader would search for.
 
 Write the gap ledger only with `ledger.py`, which checks each line that it writes against the row template.
 
