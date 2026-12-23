@@ -14,16 +14,16 @@ R-1611, R-1540). Edits the original tree.
  .../sun/fortress/compiler/FactsPublisher.java | 340 +++++++++++++++
  .../fortress/compiler/codegen/CodeGen.java    |  10 +-
  .../codegen/ComponentFactsJUTest.java         | 117 +++++
- .../compiler/codegen/NumeralCoercionFold.java | 402 +++++++-----------
+ .../compiler/codegen/NumeralCoercionFold.java | 401 +++++++-----------
  .../desugarer/NumeralCoercionFoldJUTest.java  |  45 +-
  .../fortress/compiler/phases/PhaseOrder.java  |  21 +-
  .../compiler/phases/PublishPhase.java         |  27 ++
  .../repository/CacheBasedRepository.java      |  25 ++
  .../fortress/repository/ComponentFacts.java   | 123 ++++++
  .../repository/FortressRepository.java        |  23 +-
- .../fortress/repository/GraphRepository.java  | 122 +++++-
+ .../fortress/repository/GraphRepository.java  | 135 +++++-
  .../fortress/repository/StubRepository.java   |  14 +-
- 13 files changed, 985 insertions(+), 300 deletions(-)
+ 13 files changed, 998 insertions(+), 299 deletions(-)
  create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/FactsPublisher.java
  create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
  create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/phases/PublishPhase.java
@@ -411,7 +411,7 @@ index 0000000000..4ac7912d25
 +    }
 +}
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
-index 3bdc389ca4..0afe3bd6fd 100644
+index d4d6f7dcb4..550e46832d 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
 @@ -415,8 +415,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
@@ -443,7 +443,7 @@ index 3bdc389ca4..0afe3bd6fd 100644
          rewrittenSets = new HashMap<String, RewrittenSet>();
          localFunctionNames = new HashSet<String>();
          closureClassNames = new HashSet<String>();
-@@ -9991,7 +9991,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+@@ -9997,7 +9997,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
       * value, boxed as the place's type is.
       */
      private boolean emitFoldedNumeral(_RewriteFnApp x, String desc) {
@@ -576,17 +576,17 @@ index 0000000000..308693007d
 +    }
 +}
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
-index bb5d0fcc79..a1d85dcefb 100644
+index c160723eec..fa6b35f10f 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
-@@ -10,16 +10,15 @@ import java.util.HashMap;
+@@ -10,16 +10,16 @@ import java.util.HashMap;
  import java.util.List;
  import java.util.Map;
  
 +import com.sun.fortress.compiler.FactsPublisher;
  import com.sun.fortress.nodes.*;
 -import com.sun.fortress.nodes_util.NodeUtil;
--import com.sun.fortress.runtimeSystem.Naming;
+ import com.sun.fortress.runtimeSystem.Naming;
  
  import edu.rice.cs.plt.tuple.Option;
  
@@ -599,7 +599,7 @@ index bb5d0fcc79..a1d85dcefb 100644
   * values. The fold evaluates a closed fragment: an integer, float or boolean
   * constant; one of the four numbers or another bound name; and a call of a
   * native over the built-in number types (a generated import java of a helper
-@@ -36,10 +35,9 @@ public final class NumeralCoercionFold {
+@@ -36,10 +36,9 @@ public final class NumeralCoercionFold {
  
      private NumeralCoercionFold() {}
  
@@ -613,7 +613,7 @@ index bb5d0fcc79..a1d85dcefb 100644
      }
  
      /** The depth of calls the fold follows. */
-@@ -69,13 +67,12 @@ public final class NumeralCoercionFold {
+@@ -69,13 +68,12 @@ public final class NumeralCoercionFold {
          REPRESENTATION.put("Boolean", Boolean.class);
      }
  
@@ -633,7 +633,7 @@ index bb5d0fcc79..a1d85dcefb 100644
      }
  
      /** The JVM constant a place of a coercion with this result holds: an int, long, float or double; or null. */
-@@ -87,10 +84,9 @@ public final class NumeralCoercionFold {
+@@ -87,10 +85,9 @@ public final class NumeralCoercionFold {
       * The constant of a numeral's place: the value of the coercion that ref
       * names, at the four numbers of its static arguments, where it is a JVM
       * int, long, float or double of the representation of the coercion's
@@ -646,7 +646,7 @@ index bb5d0fcc79..a1d85dcefb 100644
          boolean point = numeral instanceof FloatLiteralExpr;
          int k = point ? 4 : 3;
          List<StaticArg> sargs = ref.getStaticArgs();
-@@ -101,74 +97,113 @@ public final class NumeralCoercionFold {
+@@ -101,74 +98,113 @@ public final class NumeralCoercionFold {
              if (b == null) return null;
              numbers.add(b);
          }
@@ -806,7 +806,7 @@ index bb5d0fcc79..a1d85dcefb 100644
      }
  
      private static BigInteger sizeValue(StaticArg a) {
-@@ -177,179 +212,83 @@ public final class NumeralCoercionFold {
+@@ -177,179 +213,83 @@ public final class NumeralCoercionFold {
          return null;
      }
  
@@ -1039,9 +1039,9 @@ index bb5d0fcc79..a1d85dcefb 100644
 +        private Object integer(BigInteger v, Object t) {
 +            Class<?> rep = representation(t);
              if (rep == null) {
-                 int l = v.bitLength();
-                 rep = l <= 31 ? Integer.class : l <= 63 ? Long.class : BigInteger.class;
-@@ -362,14 +301,12 @@ public final class NumeralCoercionFold {
+                 String byDefault = Naming.integerDefault(v);
+                 rep = byDefault.equals("ZZ32") ? Integer.class : byDefault.equals("ZZ64") ? Long.class : BigInteger.class;
+@@ -362,14 +302,12 @@ public final class NumeralCoercionFold {
              return null;
          }
  
@@ -1061,7 +1061,7 @@ index bb5d0fcc79..a1d85dcefb 100644
              if (rep == Double.class) {
                  double d = CodeGen.roundToDouble(num, den);
                  return Double.valueOf(negated ? -d : d);
-@@ -381,24 +318,13 @@ public final class NumeralCoercionFold {
+@@ -381,24 +319,13 @@ public final class NumeralCoercionFold {
              return null;
          }
  
@@ -1090,7 +1090,7 @@ index bb5d0fcc79..a1d85dcefb 100644
              int i = 0;
              while (i < ps.length()) {
                  int j = descriptorEnd(ps, i);
-@@ -409,7 +335,7 @@ public final class NumeralCoercionFold {
+@@ -409,7 +336,7 @@ public final class NumeralCoercionFold {
                  boxes.add(pair[1]);
                  i = j;
              }
@@ -1523,7 +1523,7 @@ index d7bc3febb4..8ada55b5fb 100644
       * Debugging methods.
       */
 diff --git a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
-index bcc0247ffb..7f092909b4 100644
+index bcc0247ffb..836c28361d 100644
 --- a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
 +++ b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
 @@ -89,6 +89,12 @@ public class GraphRepository extends StubRepository implements FortressRepositor
@@ -1546,7 +1546,7 @@ index bcc0247ffb..7f092909b4 100644
 -                result = parseComponent(syntaxExpand(node), result);
 +                String file = cache.file(node);
 +                Component checked = makesCode() && counts(cache, file, phases(), null) ? (Component) cache.getTree(file) : null;
-+                result = checked != null ? parseComponent(checked, PhaseOrder.codePhaseOrder)
++                result = checked != null && !namesOpenedType(checked) ? parseComponent(checked, PhaseOrder.codePhaseOrder)
 +                                         : parseComponent(syntaxExpand(node), order());
                  
                  // At this point, the jar file should have been generated
@@ -1581,7 +1581,7 @@ index bcc0247ffb..7f092909b4 100644
          return record;
      }
  
-@@ -553,26 +571,101 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+@@ -553,26 +571,114 @@ public class GraphRepository extends StubRepository implements FortressRepositor
          return String.join(" ", roots());
      }
  
@@ -1597,8 +1597,9 @@ index bcc0247ffb..7f092909b4 100644
      private boolean makesCode() {
 -        return Arrays.asList(Shell.getPhaseOrder()).contains(PhaseOrder.CODEGEN);
 +        return Arrays.asList(order()).contains(PhaseOrder.CODEGEN);
-+    }
-+
+     }
+ 
+-    /* The tree of a component that has an entry for it, or null; no component is analyzed for it. */
 +    /*
 +     * The facts of components (ComponentFacts).
 +     */
@@ -1606,23 +1607,23 @@ index bcc0247ffb..7f092909b4 100644
 +    /* What the record of a component says of its phases that does not pass its check. */
 +    private static final String REFUSED = "REFUSED";
 +
-+    @Override
-+    public void publish(APIName component, ComponentFacts facts) {
-+        try {
-+            cache.setFacts(cache.file(graph.find(ComponentGraphNode.key(component))), facts);
-+        }
-+        catch (IOException e) {
-+            throw new ShellException(e);
-+        }
-     }
- 
--    /* The tree of a component that has an entry for it, or null; no component is analyzed for it. */
      @Override
 -    public Component getTree(APIName name) {
-+    public List<String> facts(APIName reader, APIName api, String key) {
++    public void publish(APIName component, ComponentFacts facts) {
          try {
 -            String file = cache.file(new ComponentGraphNode(name, getComponentFile(name)));
 -            return counts(cache, file, phases(), null) ? (Component) cache.getTree(file) : null;
++            cache.setFacts(cache.file(graph.find(ComponentGraphNode.key(component))), facts);
+         }
+         catch (IOException e) {
+-            return null;
++            throw new ShellException(e);
+         }
+     }
+ 
++    @Override
++    public List<String> facts(APIName reader, APIName api, String key) {
++        try {
 +            if (reader.getText().equals(api.getText()))
 +                return cache.getFacts(cache.file(graph.find(ComponentGraphNode.key(reader)))).get(key);
 +            List<String> answer = answer(reader, api, key);
@@ -1630,9 +1631,8 @@ index bcc0247ffb..7f092909b4 100644
 +            if (of == null) asked.put(reader.getText(), of = new TreeSet<String>());
 +            of.add(ComponentFacts.digest(answer) + " " + api.getText() + " " + key);
 +            return answer;
-         }
-         catch (IOException e) {
--            return null;
++        }
++        catch (IOException e) {
 +            throw new WrappedException(e);
 +        }
 +    }
@@ -1658,9 +1658,9 @@ index bcc0247ffb..7f092909b4 100644
 +        }
 +        finally {
 +            Shell.setTypeChecking(checking);
-         }
-     }
- 
++        }
++    }
++
 +    private ComponentFacts check(APIName component, String file) throws IOException {
 +        Debug.debug(Debug.Type.REPOSITORY, 1, "Checking ", component, " for its facts");
 +        order = PhaseOrder.factsPhaseOrder;
@@ -1681,6 +1681,19 @@ index bcc0247ffb..7f092909b4 100644
 +        }
 +    }
 +
++    /* Whether the tree names a type that the checker opened from a value: its bound is not in the tree but in the memory of
++     * the check (KindEnv), so that code cannot be made from the kept tree. */
++    private static boolean namesOpenedType(Component tree) {
++        final boolean[] found = { false };
++        tree.accept(new NodeDepthFirstVisitor_void() {
++            @Override
++            public void forVarTypeOnly(VarType that) {
++                if (that.getName().getApiName().isNone() && that.getName().getText().contains("#")) found[0] = true;
++            }
++        });
++        return found[0];
++    }
++
 +    private ComponentFacts refused(APIName component, String file, RuntimeException e) throws IOException {
 +        Debug.debug(Debug.Type.REPOSITORY, 1, "No facts of ", component, ": ", e);
 +        cache.setRecord(file, record(graph.find(ComponentGraphNode.key(component))).with("phases", REFUSED), null);
@@ -1690,7 +1703,7 @@ index bcc0247ffb..7f092909b4 100644
      private List<ComponentGraphNode> sortComponents(List<ComponentGraphNode> nodes) throws FileNotFoundException {
          Graph<GraphNode> componentGraph = new Graph<GraphNode>(graph, new Fn<GraphNode, Boolean>() {
              @Override
-@@ -646,7 +739,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+@@ -646,7 +752,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
  
          List<Component> components = new ArrayList<Component>();
          Shell shell = new Shell(this);
@@ -1699,7 +1712,7 @@ index bcc0247ffb..7f092909b4 100644
                                               knownApis,
                                               unparsed,
                                               components,
-@@ -701,8 +794,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+@@ -701,8 +807,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
          return apis;
      }
  
@@ -1710,7 +1723,7 @@ index bcc0247ffb..7f092909b4 100644
          // GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(parsedApis(Collections.<Api>emptyList()));
          //GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(apiResult.apis());
          GlobalEnvironment knownApis = new GlobalEnvironment.FromMap(parsedApis(new ArrayList<Api>()));
-@@ -715,7 +808,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+@@ -715,7 +821,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
          //         System.err.println("end knownApis");
  
          Shell shell = new Shell(this);
