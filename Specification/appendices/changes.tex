@@ -3331,10 +3331,10 @@ Rule, where that parameter type is a tuple of object types, as in the same
 \EXP{\VAR{ident}(x\COLON (\TYP{Circle}, \TYP{Circle}))\COLON (\TYP{Circle}, \TYP{Circle})}
 (row~1048);
 the compiled code generator fails on two declarations with
-static parameters whose bounds differ, the pair the Return Type Rule allows in
-\secref{overloading-static-params} among them, and on the example of the type
-group's paper of 2019 that overloads a method over an array list and a list
-(row~537), and on an object, or a trait that an object extends, that declares
+static parameters of one name whose bounds differ, the pair the Return Type Rule
+allows in \secref{overloading-static-params} among them (row~1212), on
+declarations with static parameters none of which is less specific than every
+other (row~537), and on an object, or a trait that an object extends, that declares
 a functional method with static parameters of its own beside a plain one of
 its name, as \EXP{\VAR{g}\llbracket{}T \KWD{extends} \TYP{Ping}\rrbracket(\KWD{self}, x\COLON{}T)}
 beside \EXP{\VAR{g}(\KWD{self}, x\COLON \TYP{Pong})} (row~724); and the
@@ -3344,7 +3344,8 @@ by parameter, on the two declared domains, each over its own instances, by these
 rules, but finds a third declaration that holds the overlap of two neither of
 which lies inside the other only where their parameter types are, position by
 position, instances of one generic type or static parameters, so that it
-refuses that example (row~539).
+refuses the example of the type group's paper of 2019 that overloads a method
+over an array list and a list (row~539), which the compiled path runs.
 Of two generic functional methods one of whose declared domains lies inside
 the other's, it refuses at load the pair that a trait or object without
 static parameters declares, as failing the Meet Rule, where it loads the same

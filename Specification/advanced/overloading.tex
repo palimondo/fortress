@@ -640,7 +640,10 @@ then fail to verify.
 The interpreter runs the pair allowed above, reading two declarations with
 static parameters on their declared domains, each over its own instances, where
 no pair of their parameter types excludes each other; the compiled code
-generator fails on it (row~537 of the revival's gap ledger).
+generator fails on it, since its two static parameters share a name (row~1212 of
+the revival's gap ledger), runs it where they do not, and fails on declarations
+with static parameters none of which is less specific than every other
+(row~537).
 The compiled implementation adds one restriction that is not a rule of the
 language.
 When one declaration with static parameters is more specific than another that
