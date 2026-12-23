@@ -1,6 +1,21 @@
-<!-- The record of climb batch 43, a batch of repairs whose cause and form are known, one run of fifteen rungs, planned on 2026-12-23 at the curator's word of 2026-12-22, 16:33 UTC ("We need to put in known fixes like the checker"): what it gives him, how it is run, each rung's section, which is its worker's brief word for word, and what it leaves out. The rungs' other manifest fields, their one line, points to report and briefing keys, are in explorations/compile-ladder/plan-43/manifest/lists43.py and are not copied here. -->
+<!-- Notes for the planner of the batch after climb batch 43, unpolished: a whole draft of a batch of fifteen repairs whose cause and form are known, planned on 2026-12-23 from the list for the next planning, before the curator asked for a small overnight batch. Climb batch 43 took five pieces of it, trimmed: Q, D, K's first step, the whole files of X, and the test edits of B. The rest is here as it was drafted, with each rung's one line, points to report and briefing keys in explorations/compile-ladder/plan-44/manifest/lists44-draft.py. -->
 
-# Climb batch 43
+# Notes for climb batch 44
+
+**How to use this.** The text below is the draft, still in the words of a record named climb batch 43. Read each rung again on the landed tree before it goes into a record. What climb batch 43 has taken: rung Q whole; rung D but the rest of its programs as cases of the family's file; rung K, step 1; of rung X the 19 files and the two cache folders that need no other edit; of rung B, step 5. Take these out of the sections below.
+
+**What was run while this was drafted, 2026-12-23:**
+
+- The patch series of N (1 to 4), Q, D and S (both patches) were applied in each of their six pairs with `git apply --3way` on `75a28c0a3c`: no conflict.
+- Rung F, step 3 (R-1640), a trait's fields out of the scope of its body: tried as the one deleted line, `extendWithFields(joinFields(params, vars))` of `STraitDecl` in `ExprDisambiguator.scala`, on `e95e207f4e`. The one library loads under walk, and 625 of the 1,121 programs of `ant testSystem` ran, none failing, before the run was stopped for climb batch 43. So no declaration of the library and no team test met so far reads a trait's field without `self`; the rest of the suite and the compiled tracks are not run.
+- `lists44-draft.py` holds one key that names two places: `rung-compiled-template-rule-cell-names/REPORT.md#4`, in rung G.
+
+**To decide before they are briefed:** the questions of rung N (items 713, 714, 715); whether every rung but Q is freed of the checker's second pass for speed, as the draft says (P-148 asks one of each rung that changes the checker); whether the four dead helpers left out of climb batch 43 go (`systemHelper`, `FString` of the run time, `ConstraintFormula` with its test, `InitializedInstanceField`), each of which needs an edit of a second file.
+
+**For the coordinator:** the script's head tells every agent "two agents running at a time", which `args.lanes` makes false.
+
+# The draft
+
 
 ## 1. For the curator
 
@@ -294,7 +309,7 @@ The sentences. `Specification/basic/traits.tex:745-746`: "Traits may also includ
 
 1. R-1641, `AbstractMethodChecker.isAbstractMethod`: a trait's field without an explicit getter declares an abstract one, whatever its modifiers. A hidden field of the object, which declares no getter, leaves the inherited one undefined.
 2. R-1639, in `OverloadingChecker` beside `checkSetters`: each explicit getter compared with the field of its name, by subtyping; the setter with the field too. Walk's half stays in the row: walk compares no static types at load until it runs the checker (P-12).
-3. R-1640, `ExprDisambiguator`: a trait's fields leave the scope of its body, as the comment above the line already says ("Do not extend the environment with fields, getters, or setters in a trait. References to all three must have an explicit receiver."). The planner counts what this refuses; the count stands here before the launch.
+3. R-1640, `ExprDisambiguator`: a trait's fields leave the scope of its body, as the comment above the line already says ("Do not extend the environment with fields, getters, or setters in a trait. References to all three must have an explicit receiver."). (What a trial of it refused: the head of these notes.)
 4. The refusal of a varargs object parameter's accessors that the parser never lets through, with its commented twin, and `STypesUtil.ProvidedMember.in`, which nothing reads, deleted (G3's settled fixes; no behaviour, no test).
 5. R-1638, the text alone, in the revision form: an object's field that is `var`, or declared by `:=`, has an implicit setter too, by the team's commits `3a97529083` and `56afbe7a16` of 2008-08-18 (P-26), at `basic/traits.tex:768-783` and `basic/objects.tex:303-306`, with its entry in Appendix I.
 
