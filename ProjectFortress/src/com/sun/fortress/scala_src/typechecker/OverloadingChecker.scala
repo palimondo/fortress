@@ -670,7 +670,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * and function declarations that enclose it, as TypeHierarchyChecker's finders read them. */
     private def objectExpressions(ast: Node): List[(ObjectExpr, List[StaticParam])] = {
       var found = List[(ObjectExpr, List[StaticParam])]()
-      object finder extends Walker {
+      object finder extends ExpressionWalker {
         var scope = List[StaticParam]()
         private def within(sparams: JavaList[StaticParam], node: Any): Any = {
           val outer = scope

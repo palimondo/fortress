@@ -2746,10 +2746,14 @@ object STypesUtil {
    */
   def assertAfterTypeChecking(ast: Node): Boolean = {
     var result = false
+    // A type or an overloading that many nodes share, as a declaration's in each reference to its name, is
+    // looked through once.
+    val seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap[Any, java.lang.Boolean])
     object outFinder extends Walker {
       override def walk(node: Any) =
         if (node.isInstanceOf[OutAfterTypeChecking])
           result = true
+        else if ((node.isInstanceOf[Type] || node.isInstanceOf[Overloading]) && !seen.add(node)) node
         // a grammar's templates are checked where they expand
         else if (node.isInstanceOf[GrammarDecl]) node
         else super.walk(node)
