@@ -16,7 +16,7 @@ What the hand-over asks for:
 
 **One new entry**, for the section that holds the compiled path's run-time costs. If the record pass finds that it changes no choice, drop it.
 
-- **On the compiled path, the first array of each new length costs about 60 ms, because a size is part of a class's name and each new length makes 83 classes.** Measured on `cfc2a73adc` with the one library at one thread: `array[\RR64\](k)` for `k` from 1 to 200, with one element written and the size read, takes 11.7 s the first time and 0.011 s the second. The parent commit takes 22.6 s in the same session, before `Naming.mangleIdentifier` replaced its characters without regular expressions and the loader kept its loaded names in a set. The machine: 4 CPUs, Intel Xeon at 2.10 GHz (family 6, model 207), booted 2026-12-23 03:30:06, JDK 25.0.5.1, load 11 to 12. Limits: `RR64` elements and rank 1; one run each. The count of 83 classes is the earlier study's and was not counted again. Detail: `compile-ladder/rung-loader-ten-slow-lines/REPORT.md` section 2, `reviews/architecture-debt-2026-12-22/runtime.md` T1.
+- **On the compiled path, the first array of each new length costs about 60 ms, because a size is part of a class's name and each new length makes 83 classes.** Measured on `cfc2a73adc` with the one library at one thread: `array[\RR64\](k)` for `k` from 1 to 200, with one element written and the size read, takes 11.7 s the first time and 0.011 s the second. The machine: 4 CPUs, Intel Xeon at 2.10 GHz (family 6, model 207), booted 2026-12-23 03:30:06, JDK 25.0.5.1, load 11 to 12. Limits: `RR64` elements and rank 1; one run each. The count of 83 classes is the earlier study's and was not counted again. Detail: `compile-ladder/rung-loader-ten-slow-lines/REPORT.md` section 2, `reviews/architecture-debt-2026-12-22/runtime.md` T1.
 
 The choice that a later worker would get wrong without it: to read a slow start of a program with many array lengths as slow array code. The number also bears on T1's third step, whether a length known only at run time is part of a class's identity.
 
@@ -31,7 +31,7 @@ No row is closed, changed or added. R-417's notes stay true: a name whose load f
 ## For the batch's record
 
 - The section's sentence for the skeptic, "`loadClass` holds a lock for each name, not one for all" (`CLIMB-BATCH-43.md:241`), is false on the tree: the lock is the loader's own (REPORT.md, section 3). The set is safe under either.
-- Two settled fixes that the patch does not hold: the import of `java.util.Vector` at `InstantiatingClassloader.java:26` has no use left, and `MethodInstantiater.java:280` can say `replace('/', '.')` in place of `replaceAll("[/]", ".")`.
+- One settled fix that the patch does not hold: `MethodInstantiater.java` compiles a regular expression at two more places. Line 280 can say `replace('/', '.')` in place of `replaceAll("[/]", ".")`, and line 135 can join `FVoid`'s name to the rest of the text in place of `replaceFirst(Naming.SNOWMAN, ...)`.
 
 ## The handover line
 

@@ -75,9 +75,9 @@ The set is safe under either lock. The field has two uses, `contains` at `:261` 
 
 The two places are where the time goes, by the profile (`runtime.md:50`). The language and the library have no part in it: both are Java of the run time.
 
-Other sites of the same cost in `runtimeSystem/`: one. `MethodInstantiater.java:280` turns `/` into `.` by `replaceAll("[/]", ".")`. It runs only for an interface call whose owner is renamed to a plain class. I read it; no profile names it, and the patch does not hold it. `Naming.java:302` uses an expression that is compiled once.
+Other sites of the same cost in the loader's code: two, both in `MethodInstantiater.java`, read and named by no profile; the patch holds neither. Line 280 turns `/` into `.` by `replaceAll("[/]", ".")`, only for an interface call whose owner is renamed to a plain class. Line 135 turns a leading `☃`, the void type `()` as a static argument, into the name of `FVoid` by `replaceFirst`, only for the descriptor of such an argument. `Naming.java:302` uses an expression that is compiled once. `FortressExecutable.java:72` and `FortressTaskRunnerGroup.java:46` match one letter of a setting, when a run starts.
 
-`java.util.Vector`'s import (`InstantiatingClassloader.java:26`) has no use left. The patch leaves it.
+The patch leaves `java.util.Vector`'s import without a use, and writes `java.util.Set` in full where the file imports it. The skeptic's trim, `e9eff7a9d8`, repairs both on the lines 26 and 110. No line moves, and the built implementation is the same byte for byte.
 
 ## 5. What was not run, and why
 
@@ -108,6 +108,5 @@ No new defect. The errors of `TopLevelEnvGenJUTest` are on record as an excluded
 
 ## 10. Left open
 
-- Settled fix: the import of `java.util.Vector`, `InstantiatingClassloader.java:26`, has no use and can go.
-- Settled fix: `MethodInstantiater.java:280` can say `replace('/', '.')`.
+- Settled fix: `MethodInstantiater.java:280` can say `replace('/', '.')`, and `:135` can join `FVoid`'s name to the rest of the text in place of `replaceFirst`.
 - Form: the batch record's sentence on the lock, `CLIMB-BATCH-43.md:241`, is false on the tree (section 3).
