@@ -1,0 +1,143 @@
+<title>Topics since batch 42</title>
+<meta name="claude:search" content="An inventory of the talks between the curator and the coordinator of the Fortress revival from 19 to 23 December 2026: what is open and by whom it waits on, what stood in no plan, what a new batch workflow must meet, and each topic with its timeline, decisions, corrections and reports. Lists that open by a tap, a search field, and Select buttons for reading aloud.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="What the curator and the coordinator worked on from 19 to 23 December 2026, what is open, and where each thing stands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c; --note-ink: #7a5a10;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --note-ink: #e0bf6a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --note-ink: #e0bf6a; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px calc(96px + env(safe-area-inset-bottom, 0px)); overflow-wrap: break-word; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.page > * { min-width: 0; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .5rem; text-wrap: balance; }
+h3 { font-size: 1.08rem; margin: 1.6rem 0 .4rem; text-wrap: balance; }
+h4 { font-size: 1rem; margin: 1rem 0 .3rem; }
+p { margin: 0 0 .7rem; }
+p, li { max-width: 65ch; }
+ul, ol { margin: 0 0 .9rem; padding-left: 1.2rem; }
+li { margin-bottom: .45rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+q { color: var(--muted); font-style: italic; }
+q::before { content: "“"; } q::after { content: "”"; }
+blockquote { margin: 0 0 .7rem; padding: .1rem 0 .1rem .9rem; border-left: 3px solid var(--accent); }
+blockquote p { margin: 0; font-style: italic; }
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin: 0; }
+.standfirst, .why { color: var(--muted); }
+.standfirst { margin: 0; }
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .2rem; }
+nav.parts ul { list-style: none; padding: 0; margin: 0 0 .8rem; }
+nav.parts li { margin: 0; border-bottom: 1px solid var(--rule); max-width: none; }
+nav.parts a { display: block; padding: 10px 0; text-decoration: none; }
+section.part { border-top: 2px solid var(--accent); padding-top: 16px; min-width: 0; scroll-margin-top: 8px; }
+details { border-bottom: 1px solid var(--rule); scroll-margin-top: 8px; }
+summary { cursor: pointer; list-style: none; padding: 11px 26px 11px 0; position: relative; min-height: 44px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 6px; top: 20px; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(-135deg); top: 24px; }
+.ti { font-weight: 700; }
+.st { display: block; color: var(--muted); margin-top: .15rem; }
+.tag { font-size: .8rem; margin-left: .5rem; padding: .1em .5em; border-radius: 4px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; -webkit-user-select: none; user-select: none; }
+.tag.y { border-color: var(--note-rule); background: var(--note-bg); color: var(--note-ink); }
+.jump { display: inline-block; padding: 6px 0 14px; font-size: .92rem; -webkit-user-select: none; user-select: none; }
+.day { font-weight: 700; margin: .8rem 0 .3rem; }
+ul.tl { list-style: none; padding: 0; }
+ul.tl li { padding-left: .8rem; border-left: 3px solid var(--rule); }
+ul.tl li.d { border-left-color: var(--accent); }
+ul.tl li.d b { color: var(--accent); }
+ul.tl li.c { border-left-color: var(--note-rule); }
+ul.tl li.c b { color: var(--note-ink); }
+.hm { float: right; margin-left: .6rem; font-family: var(--mono); font-size: .76rem; color: var(--muted); line-height: 1.9; -webkit-user-select: none; user-select: none; }
+.sources { font-size: .88rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin: .8rem 0 1.2rem; }
+.sources .label { font-weight: 700; display: block; margin-bottom: .25rem; }
+.sources ol { padding-left: 1.5rem; margin: 0; }
+.sources li { max-width: none; margin-bottom: .5rem; }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .35em .7em; margin-left: .6rem; vertical-align: .12em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+details:not([open]) > summary button.sel { display: none; }
+.find label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.find input { width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; min-height: 44px; }
+.find p { color: var(--muted); margin: .4rem 0 0; }
+dl.gloss { margin: 0; } dl.gloss dt { font-weight: 700; margin-top: .5em; } dl.gloss dd { margin: .1em 0 0 1.2em; max-width: 65ch; }
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .9rem; color: var(--muted); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: var(--surface); border-top: 1px solid var(--rule); padding: 0 max(8px, env(safe-area-inset-left, 0px)) env(safe-area-inset-bottom, 0px); -webkit-user-select: none; user-select: none; z-index: 2; }
+.bar a { flex: 1; text-align: center; padding: 12px 4px; min-height: 48px; text-decoration: none; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival · 19 to 23 December 2026</p>
+<h1>Topics since batch 42</h1>
+<p class="standfirst">What you and the coordinator worked on since batch 42’s second run landed, what is open, and where each thing stands. It ends with your message of 14:37 on 23 December. Times are yours.</p>
+</header>
+<section class="lead" id="short">
+<p>Most of what you decided is built or stands in the plan. Some points stood in no plan and no list. They come first below. Then come those that you haven’t heard, or where you heard something else than what landed.</p>
+<p>The next launch waits for two things: the talk on the workflow, and your look at the new cache code beside the team’s.</p>
+</section>
+<div class="find"><label for="q">Find a topic by words</label><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="for example: numeral, cache, spiral"><p id="found" hidden></p></div>
+<nav class="parts" aria-label="Sections">
+<h2>What is open</h2><ul><!--NAV-OPEN--></ul>
+<h2>The topics, each with its story</h2><ul><!--NAV-TOPICS--><li><a href="#words">The words this page uses</a></li></ul>
+</nav>
+<!--OPEN-->
+<!--TOPICS-->
+<section id="words" class="part"><h2>The words this page uses</h2>
+<dl class="gloss">
+<dt>batch</dt><dd>set of changes that agents make side by side and that land together, in one run or more</dd>
+<dt>boot note</dt><dd>file of what is in flight, read at each start of the coordinator</dd>
+<dt>gate</dt><dd>one full run of all tests on the merged code, before it lands</dd>
+<dt>gather</dt><dd>stage that merges the rungs and writes their record</dd>
+<dt>held list</dt><dd>list of your points that wait until your reading ends</dd>
+<dt>last step of the gate</dt><dd>run of the interpreter’s test programs on the compiled path, 495 programs today</dd>
+<dt>ledger</dt><dd>list of the known gaps between the team’s design and the tree</dd>
+<dt>probe</dt><dd>short piece of work that answers a question and lands nothing</dd>
+<dt>review queue</dt><dd>list of the questions that wait for your word</dd>
+<dt>rung</dt><dd>one change of a batch, with its own worker</dd>
+<dt>scratchpad</dt><dd>temporary folder of this session, lost with its machine</dd>
+<dt>skeptic</dt><dd>agent that checks a rung after its worker</dd>
+<dt>study</dt><dd>report of 23 December on the batch workflow, unless the topic names another</dd>
+<dt>walk</dt><dd>interpreter, the other way to run a program beside the compiled path</dd>
+</dl></section>
+<footer class="colophon"><p>Nine Sonnet readers took the points from the chat. One Opus worker joined them, read each of your messages, and checked each open point against the repository. “Found in no plan and no list” means that a search by words found nothing. What you have read can’t be seen in the transcript, so “not heard” is a guess for 23 December.</p></footer>
+</div>
+<div class="bar"><a href="#nowhere">Open</a><a href="#talk">Workflow</a><a href="#run">Topics</a><a href="#q" id="tofind">Find</a></div>
+<script>
+{
+  const $ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const pick = (from, to) => { const r = document.createRange(), s = getSelection(); r.setStart(from, 0); r.setEndAfter(to); s.removeAllRanges(); s.addRange(r); };
+  const btn = (host, name, go) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sel'; b.setAttribute('aria-label', 'Select ' + name + ' to have it read aloud'); b.onclick = e => { e.preventDefault(); e.stopPropagation(); go(); }; host.className === 'ti' ? host.after(b) : host.appendChild(b); };
+  $('section.part').forEach(sec => {
+    const h2 = sec.querySelector(':scope > h2'); btn(h2, 'this section', () => pick(h2, sec.lastElementChild));
+    $(':scope > h3', sec).forEach(h3 => btn(h3, 'this part', () => { let n = h3; while (n.nextElementSibling && n.nextElementSibling.tagName !== 'H3') n = n.nextElementSibling; pick(h3, n); }));
+  });
+  $('details').forEach(d => { const t = d.querySelector('.ti'); btn(t, 'this item', () => { d.open = true; pick(t, d.querySelector('.say')); }); });
+  const show = () => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} const el = id && document.getElementById(id); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
+  const q = document.getElementById('q'), found = document.getElementById('found'), items = $('details'), rest = $('nav.parts, #short, #words, .part > ul, .part > .why, .part > h3');
+  const search = () => {
+    const w = q.value.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+    items.forEach(d => { const on = w.every(x => d.textContent.toLowerCase().includes(x)); d.hidden = !on; if (on && d.className === 'topic') n++; });
+    rest.forEach(e => e.hidden = w.length > 0);
+    $('section.part').forEach(s => { if (s.id !== 'words') s.hidden = w.length > 0 && !$('details', s).some(d => !d.hidden); });
+    found.hidden = !w.length; found.textContent = n ? 'Topics and open points that hold these words are below.' : 'No topic holds all these words. Try fewer.';
+  };
+  q.addEventListener('input', search);
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.id === 'tofind') { e.preventDefault(); q.focus(); q.scrollIntoView({ block: 'center' }); return; } if (q.value) { q.value = ''; search(); } if (a.hash === location.hash) show(); });
+  addEventListener('hashchange', show); show();
+}
+</script>
