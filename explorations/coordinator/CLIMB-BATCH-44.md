@@ -137,7 +137,7 @@ This run is climb batch 44, run 2 of the record CLIMB-BATCH-44.md: ten repairs o
 
 ### How the rungs meet
 
-**Run 1.** On the index alone, the patches of C, J and D apply in this order to main at 9b69657116, but for the one place that the gather's paragraph above names. C's sixth patch was made again on 23 December for a changed line of `explorations/coordinator/tools/checker-count/run.sh`. Main's `ProjectFortress/` and `Library/` have not changed since 26837a83fe; its tools and `build.xml` have.
+**Run 1.** On the index alone, the patches of C, J and D apply in this order to main at 9b69657116, but for the one place that the gather's paragraph above names. C's eight apply to it as filed, made again on 23 December for a changed line of `explorations/coordinator/tools/checker-count/run.sh`. Main's `ProjectFortress/` and `Library/` have not changed since 26837a83fe; its tools and `build.xml` have.
 
 Where they meet without a conflict, which only runs can show, is the rehearsal's work, below.
 
@@ -247,11 +247,13 @@ The tests are in the patches: `repository/ComponentStoreJUTest`, 20 methods, and
 
 **The word.** The file beside a kept result is its fingerprint, the curator's word (14:39 UTC on 23 December). "Record" is the project's memory and nothing else. A comment or a message of the patches that still says record for that file is mended here.
 
-**Already shown.** On main's code before this batch: the prelude's five jars the same byte for byte; of 5,158 classes of 410 test programs two differ, by the numbers of opened names; in the one library's fourteen jars one class of List differs so, and 63 of FortressBuiltin by 90 numerals that are constants now. 177 compiled tests named for numerals, coercions, opened types and apis pass. Two trees built apart from the same sources share one store. On the rehearsal's tree: @@ the rehearsal's runs, with J and D on it @@.
+**Already shown.** On main's code before this batch: the prelude's five jars the same byte for byte; of 5,158 classes of 410 test programs two differ, by the numbers of opened names; in the one library's fourteen jars one class of List differs so, and 63 of FortressBuiltin by 90 numerals that are constants now. 177 compiled tests named for numerals, coercions, opened types and apis pass. Two trees built apart from the same sources share one store. These ran on the first six patches; on all eight the 20 methods of `ComponentStoreJUTest` pass. On the rehearsal's tree: @@ the rehearsal's runs, with J and D on it @@.
 
 **Checks left.** @@ From the rehearsal; none is expected. @@ The gate runs the interpreter's suite, the atomic runs, microGPT, the count and the distance on it for the first time.
 
-**What a user notices,** and so what the skeptic tries. A touch compiles nothing. A text that comes back is there at once. A program that was linked keeps its library until it is linked or compiled again. A compile that is refused leaves the last good program in place. A jar that a tool wrote over is made again by the next compile or link. A `typecheck` of a text that has not changed is not made again, and no compile takes its result for a finished one (R-1614); the same for each command that stops at an earlier phase.
+**What a user notices,** and so what the skeptic tries. A touch compiles nothing. A text that comes back is there at once. A program that was linked keeps its library until it is linked or compiled again. A compile that is refused leaves the last good program in place. A jar that a tool wrote over is made again by the next compile or link of its component. A command that stops at an earlier phase, as `typecheck` does, keeps its result under a name of its own: the same command finds it again, and nothing takes it for a finished one (R-1614).
+
+**Its known limits,** which are no findings: `run` looks at no jar's content, and a compile of a program does not look at the library's jars, where `link` does. Four old entries of a unit are kept, so six variants of one name in one shared folder make each other again.
 
 **Not in this rung.** A check, at the run of a program that was only compiled, that its parts fit together: `run` judges nothing, so such a program can meet another library's interface, and ends in a NoSuchMethodError. Until that check is built, the build goes on emptying the caches folders. The class headers behind R-1610. R-342 with R-1520: the interpreter refuses a pair of operators only on the run that analyses their component. The team's `HygienicRenamer`, `JavaDBRepository`, `linker/` and `bin/comp/` stay (P-210); of the linker only the lines change that the third patch names.
 
