@@ -28,6 +28,7 @@ import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeComparator;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.nodes_util.Unprinter;
 import com.sun.fortress.repository.graph.*;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
@@ -464,9 +465,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return f;
     }
 
-    /* A tree holds the place of its source, for the messages, so that its name does too. */
+    /* A tree holds the place of its source, for the messages, so that its name does too: for a file of this checkout, the
+     * place in it. */
     private Fingerprint treeFingerprint(GraphNode node) throws IOException {
-        return fingerprint(node).copy().add("place", node.getSourcePath());
+        return fingerprint(node).copy().add("place", Unprinter.withoutTree(node.getSourcePath()));
     }
 
     private TaggedApiName nameInStore(GraphNode node) throws IOException {
