@@ -1,0 +1,218 @@
+== main/RationalTest
+call                 M nodes   CPU s  questions  different   M nodes by cause
+/                      28.30   20.29       1579         38   C3b 15.42, C3c 9.47, (rest) 2.63, C4 0.68, C2 0.09, C3 0.01
+assert                  3.91    3.08        703         12   C4 2.01, C3c 1.18, C3b 0.71
+-                       1.45    1.10        425          2   C4 1.36, (rest) 0.08
+MIN                     0.36    0.28         39          1   C4 0.25, C3b 0.07, (rest) 0.03
+MAX                     0.36    0.29         39          1   C4 0.25, C3b 0.07, (rest) 0.03
+MINNUM                  0.34    0.38         64          1   C3b 0.32, C4 0.02
+MAXNUM                  0.34    0.35         64          1   C3b 0.32, C4 0.02
+big                     0.17    0.12         22          5   C3c 0.08, C3b 0.07, (rest) 0.02
+(no call open)          0.10    1.59                         (rest) 0.06, C1 0.03
+all                    35.68   27.80       3030         71   
+
+== main/RatioVars
+call                 M nodes   CPU s  questions  different   M nodes by cause
+/                       9.32   11.41       1611          5   C3b 5.64, C4 3.26, (rest) 0.41, C2 0.01, C3 0.01
+-                       2.97    2.40        749          5   C4 2.56, C3b 0.21, (rest) 0.20, C2 0.01
+assert                  1.75    1.54        703          7   C4 1.69, C3b 0.05
+=                       0.64    0.47         48          3   C4 0.51, (rest) 0.10, C3b 0.03
+MIN                     0.47    0.34         64          1   C4 0.42, (rest) 0.05
+MAX                     0.47    0.31         64          1   C4 0.42, (rest) 0.05
+NE                      0.31    0.25         48          3   C4 0.24, (rest) 0.06, C3b 0.02
+<                       0.19    0.15         48          3   C4 0.16, C3b 0.02, (rest) 0.01
+<=                      0.19    0.16         48          3   C4 0.16, C3b 0.02, (rest) 0.01
+all                    17.18   20.20       3775         58   
+
+== main/FormInt200
+call                 M nodes   CPU s  questions  different   M nodes by cause
+assert                 11.33    9.21        200          1   C3c 8.22, C4 1.67, C3b 1.41, (rest) 0.03
+(no call open)          0.02    0.34                         (rest) 0.02
+println                 0.00    0.01          1          1   
+all                    11.35    9.57        201          2   
+
+== main/FormQuot200
+call                 M nodes   CPU s  questions  different   M nodes by cause
+/                       8.48    6.08        400          1   C3b 6.91, (rest) 1.20, C4 0.28, C2 0.09, C3 0.01
+assert                  0.77    0.76        200          1   C4 0.77
+(no call open)          0.02    0.65                         (rest) 0.02
+println                 0.00    0.00          1          1   
+all                     9.27    7.49        601          3   
+
+== main/NumberMixedEqualityWalk
+call                 M nodes   CPU s  questions  different   M nodes by cause
+=                       4.43    5.28        147         77   C4 3.21, C3b 0.76, (rest) 0.41, C2 0.05
+NE                      0.27    0.29         16         16   C4 0.20, C3b 0.06, (rest) 0.01
+/                       0.23    0.62          4          4   C3b 0.10, C2 0.09, C3c 0.03, (rest) 0.01
+assert                  0.13    0.25         61          5   C4 0.11, (rest) 0.02, C3b 0.01
+deny                    0.10    0.27         61          1   C4 0.08, (rest) 0.02
+(no call open)          0.07    0.99                         (rest) 0.05, C3b 0.02, C3 0.01
+big                     0.01    0.04          3          2   
+widen                   0.01    0.11          5          3   
+unsigned                0.00    0.01          2          1   
+all                     5.25    7.87        349        115   
+
+== main/SmallIntegerTypes
+call                 M nodes   CPU s  questions  different   M nodes by cause
+=                       1.39    1.78         37         35   C4 0.85, C3b 0.28, (rest) 0.14, C2 0.12
+^                       0.74    1.52         12         10   C3b 0.30, C2 0.29, C4 0.07, C3c 0.05, (rest) 0.03, C3 0.01
++                       0.54    0.72         20         18   C4 0.27, C3c 0.13, C3b 0.13, (rest) 0.01, C2 0.01
+assert                  0.37    0.63        189          2   C4 0.35, (rest) 0.02
+(no call open)          0.30    1.61                         (rest) 0.21, C3b 0.06, C1 0.03
+LSHIFT                  0.23    0.44          8          8   C3b 0.13, C2 0.07, C4 0.03, (rest) 0.01
+-                       0.22    0.35         17          8   C4 0.12, C3b 0.08, C2 0.01, (rest) 0.01
+DOT                     0.13    0.21         10          4   C4 0.07, C3b 0.05
+juxtaposition           0.08    0.12          5          5   C4 0.05, C3b 0.02
+all                     4.61    8.54        535        170   
+
+== main/MicroGptFlat
+call                 M nodes   CPU s  questions  different   M nodes by cause
+juxtaposition           1.11    1.32         64         32   C4 0.64, C3c 0.33, C3b 0.14
+(no call open)          0.83    1.50                         (rest) 0.68, C3c 0.07, C1 0.06, C3b 0.02
++                       0.29    0.31         23          9   C4 0.24, C3b 0.03, (rest) 0.01
+-                       0.28    0.29         23         11   C4 0.17, C3c 0.07, C3b 0.03, (rest) 0.01
+rows                    0.22    0.17         27         15   C4 0.12, (rest) 0.10
+=                       0.20    0.27          8          8   C3b 0.08, C4 0.08, (rest) 0.04
+|_|                     0.09    0.12          8          3   C4 0.07, (rest) 0.01, C2 0.01
+MAX                     0.08    0.10          1          1   C3c 0.04, C3b 0.02, C4 0.02, C2 0.01
+/                       0.08    0.13         29         10   C4 0.07, C3b 0.01
+all                     3.45    4.55        329        171   
+
+== main/MicroGpt
+call                 M nodes   CPU s  questions  different   M nodes by cause
+juxtaposition           0.96    1.00         75         29   C4 0.71, C3c 0.15, C3b 0.09, (rest) 0.01
+(no call open)          0.53    1.24                         (rest) 0.42, C1 0.05, C3c 0.04, C3b 0.01
+-                       0.32    0.34         27          9   C4 0.21, C3b 0.06, C3c 0.03, (rest) 0.01
++                       0.24    0.26         21          7   C4 0.19, C3b 0.03, (rest) 0.01
+rows                    0.15    0.12         24         12   C4 0.09, (rest) 0.06
+/                       0.09    0.15         29         10   C4 0.08, C3b 0.01
+|_|                     0.08    0.06         15          4   C4 0.07, (rest) 0.01
+DOT                     0.08    0.16         11          3   C4 0.07, C3 0.01, C3b 0.01
+MAX                     0.07    0.12          1          1   C4 0.03, C3b 0.02, C2 0.01, C3c 0.01
+all                     2.82    3.84        342        152   
+
+== main/NativeHelperFamilyRR32Walk
+call                 M nodes   CPU s  questions  different   M nodes by cause
+assert                  1.17    1.43        539          2   C4 1.17
+narrow                  0.48    1.32         23         20   C3c 0.34, C3b 0.13
+(no call open)          0.23    1.72                         (rest) 0.13, C1 0.09
+=                       0.18    0.23         16          1   C4 0.13, (rest) 0.03, C3b 0.02
+-                       0.12    0.22         22          3   C4 0.10, C3b 0.02, (rest) 0.01
+juxtaposition           0.09    0.11         11          1   C4 0.08, C3b 0.01
++                       0.09    0.10         11          1   C4 0.07, C3b 0.01
+MAX                     0.09    0.10         10          1   C4 0.07, C3b 0.01, (rest) 0.01
+MIN                     0.08    0.10         10          1   C4 0.07, C3b 0.01, (rest) 0.01
+all                     3.35    7.04       1506         71   
+
+== main/FortressLibrary
+call                 M nodes   CPU s  questions  different   M nodes by cause
+(no call open)         10.78   10.10                         (rest) 6.38, C1 4.12, C3c 0.20, C3b 0.07
+=                       2.09    2.24         97         30   C4 0.90, (rest) 0.84, C3b 0.34, C2 0.01
+juxtaposition           1.48    1.30        197         26   C4 1.26, C3b 0.14, (rest) 0.07, C3 0.01
+-                       1.24    1.13        123         32   C4 0.85, C3b 0.31, (rest) 0.07
++                       0.97    0.83         87         20   C4 0.64, C3b 0.26, (rest) 0.07
+|_|                     0.59    0.41         57         29   C4 0.48, C3b 0.06, (rest) 0.05
+__generate              0.58    0.83         18         12   C4 0.50, C1 0.08
+<                       0.58    0.71         87         39   C4 0.28, C3b 0.27, (rest) 0.02, C2 0.01
+/                       0.48    0.54         35          8   C3b 0.20, C3c 0.10, C2 0.08, C4 0.06, (rest) 0.04
+all                    24.47   22.87       3533       1763   
+
+== Q/RationalTest
+call                 M nodes   CPU s  questions  different   M nodes by cause
+/                      16.93   13.53       1435         38   C3b 16.16, C4 0.68, C2 0.06, C3c 0.02, C3 0.01, (rest) 0.01
+-                       1.21    0.96        378          2   C4 1.21
+assert                  0.41    0.41        703         12   C3c 0.38, C3b 0.03
+MINNUM                  0.34    0.35         64          1   C3b 0.32, C4 0.02
+MAXNUM                  0.34    0.35         64          1   C3b 0.32, C4 0.02
+MIN                     0.33    0.25         39          1   C4 0.25, C3b 0.07
+MAX                     0.33    0.28         39          1   C4 0.25, C3b 0.07
+ceiling                 0.08    0.06         16          1   C3b 0.08
+floor                   0.08    0.06         16          1   C3b 0.08
+all                    20.34   17.80       2839         71   
+
+== base43/RationalTest
+call                 M nodes   CPU s  questions  different   M nodes by cause
+/                     236.41   87.21       1435         38   C3 98.01, C2 82.94, C3b 24.59, C1 20.98, (rest) 9.19, C4 0.68, C3c 0.02
+(no call open)         28.50    7.85                         C1 28.49, (rest) 0.01
+-                       5.56    2.46        378          2   C3 2.26, C3b 2.09, C4 1.21
+MINNUM                  1.74    0.78         64          1   C3b 0.84, C3 0.81, C2 0.07, C4 0.02
+MAXNUM                  1.74    0.74         64          1   C3b 0.84, C3 0.81, C2 0.07, C4 0.02
+MIN                     0.92    0.46         39          1   C3b 0.34, C3 0.32, C4 0.25, C2 0.01
+MAX                     0.92    0.43         39          1   C3b 0.34, C3 0.32, C4 0.25, C2 0.01
+big                     0.54    0.27         22          5   C3 0.24, C2 0.14, C3b 0.12, (rest) 0.04
+assert                  0.45    0.47        703         12   C3c 0.38, C3b 0.05, C3 0.03
+all                   277.99  101.21       2839         71   
+
+== base43/NumberMixedEqualityWalk
+call                 M nodes   CPU s  questions  different   M nodes by cause
+(no call open)        121.82   26.28                         C1 121.76, (rest) 0.03, C3b 0.01, C3 0.01
+=                      40.49   17.07         85         45   C3 18.71, C2 12.90, C3b 6.81, C3c 1.32, C4 0.64, (rest) 0.11
+/                       0.90    0.98          4          4   C3 0.39, C2 0.34, C3b 0.10, C3c 0.03, (rest) 0.03
+widen                   0.03    0.14          5          3   C3 0.01, C3b 0.01, C2 0.01
+big                     0.02    0.04          3          2   C3 0.01, C3b 0.01
+narrow                  0.01    0.01          2          1   
+deny                    0.01    0.02         45          1   C2 0.01
+unsigned                0.01    0.02          2          1   
+assert                  0.01    0.01         40          1   C2 0.01
+all                   163.29   44.57        189         61   
+
+== base43/SmallIntegerTypes
+call                 M nodes   CPU s  questions  different   M nodes by cause
+=                      60.70   26.18         37         35   C3 29.41, C2 27.89, C3b 3.00, C4 0.29, C3c 0.10
+(no call open)         60.33   14.52                         C1 60.20, C3b 0.05, (rest) 0.05, C3 0.03
+^                       2.07    1.16          6          6   C3 0.96, C2 0.93, C3b 0.14, C4 0.03
+-                       1.89    0.77         17          8   C3 0.89, C2 0.69, C3b 0.18, C4 0.12
++                       1.85    1.04         17         15   C3 0.78, C2 0.56, C3b 0.24, C4 0.23, C3c 0.04
+DOT                     1.31    0.62         10          4   C3 0.62, C2 0.50, C3b 0.13, C4 0.07
+LSHIFT                  0.91    0.43          6          6   C3 0.42, C2 0.38, C3b 0.10, C4 0.01
+juxtaposition           0.53    0.30          4          4   C3 0.25, C2 0.20, C3b 0.05, C4 0.04
+/                       0.52    0.24          4          4   C3 0.25, C2 0.21, C3b 0.05, C4 0.01
+all                   134.36   48.21        503        158   
+
+== deg/RationalTest
+call                 M nodes   CPU s  questions  different   M nodes by cause
+/                      28.08   21.27       1435         38   C3b 15.41, C3c 9.26, (rest) 2.63, C4 0.68, C2 0.09, C3 0.01
+-                       1.30    1.09        381          2   C4 1.22, (rest) 0.07
+assert                  0.50    0.69        703         12   C3c 0.43, C3b 0.06
+MIN                     0.36    0.32         39          1   C4 0.25, C3b 0.07, (rest) 0.03
+MAX                     0.36    0.32         39          1   C4 0.25, C3b 0.07, (rest) 0.03
+MINNUM                  0.34    0.41         64          1   C3b 0.32, C4 0.02
+MAXNUM                  0.34    0.37         64          1   C3b 0.32, C4 0.02
+big                     0.17    0.13         22          5   C3c 0.08, C3b 0.07, (rest) 0.02
+ceiling                 0.08    0.08         16          1   C3b 0.08
+all                    31.85   26.48       2842         71   
+
+== deg/NumberMixedEqualityWalk
+call                 M nodes   CPU s  questions  different   M nodes by cause
+=                       7.00   10.13        147         77   C2 3.33, C3b 2.30, C4 1.29, (rest) 0.08
+(no call open)          1.37    4.87                         (rest) 1.35, C3b 0.02, C3 0.01
+/                       0.23    0.64          4          4   C3b 0.10, C2 0.09, C3c 0.03, (rest) 0.01
+NE                      0.04    0.05         16         16   C4 0.03, C3b 0.01
+assert                  0.03    0.05         61          5   (rest) 0.02, C3c 0.01
+deny                    0.02    0.03         61          1   (rest) 0.02
+big                     0.01    0.05          3          2   
+widen                   0.01    0.12          5          3   
+unsigned                0.00    0.01          2          1   
+all                     8.71   15.96        349        115   
+
+== deg/SmallIntegerTypes
+call                 M nodes   CPU s  questions  different   M nodes by cause
+=                       6.60   10.07         37         35   C2 5.43, C3b 0.86, C4 0.29, (rest) 0.02
+(no call open)          0.96    4.88                         (rest) 0.87, C3b 0.06, C1 0.03
+^                       0.74    1.62         12         10   C3b 0.30, C2 0.28, C4 0.07, C3c 0.05, (rest) 0.03, C3 0.01
++                       0.54    0.92         20         18   C4 0.27, C3c 0.13, C3b 0.13, (rest) 0.01, C2 0.01
+LSHIFT                  0.23    0.45          8          8   C3b 0.13, C2 0.07, C4 0.03, (rest) 0.01
+-                       0.22    0.34         17          8   C4 0.12, C3b 0.08, C2 0.01, (rest) 0.01
+DOT                     0.13    0.17         10          4   C4 0.07, C3b 0.05
+juxtaposition           0.08    0.13          5          5   C4 0.05, C3b 0.02
+RSHIFT                  0.07    0.15          2          2   C3b 0.05, C2 0.01, C4 0.01
+all                    10.14   19.86        535        170   
+
+== a question of a call asked again, against its first answer (counters.py, Probe.answer): the declaration, its static arguments, the arguments' types and the call's type
+FortressLibrary: asked again, ANOTHER answer 3;asked again, the same answer 1270;asked first 2242;
+MicroGpt: asked again, the same answer 168;asked first 167;
+MicroGptFlat: asked again, the same answer 135;asked first 185;
+NativeHelperFamilyRR32Walk: asked again, the same answer 963;asked first 543;
+NumberMixedEqualityWalk: asked again, the same answer 234;asked first 115;
+RationalTest: asked again, the same answer 2354;asked first 88;
+SmallIntegerTypes: asked again, the same answer 344;asked first 191;

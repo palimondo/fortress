@@ -1,0 +1,85 @@
+# One run each, alone on the machine, 2026-12-23 10:15 to 10:22 UTC: compile-one.sh with the classes of marks.py (REPORT.md, section 2)
+
+== main, the empty program: rc=0 seconds=1.9077
+  EmptyPhase	cpu-ms 4	wall-ms 4
+  PreDisambiguationDesugarPhase	cpu-ms 15	wall-ms 15
+  DisambiguatePhase	cpu-ms 304	wall-ms 346
+  GrammarPhase	cpu-ms 1	wall-ms 1
+  PreTypeCheckDesugarPhase	cpu-ms 12	wall-ms 12
+  IntegerLiteralFoldingPhase	cpu-ms 2	wall-ms 2
+  RatioNothing/component/hierarchy	cpu-ms 5	wall-ms 5
+  RatioNothing/component/wellformed	cpu-ms 26	wall-ms 29
+  RatioNothing/component/thunker	cpu-ms 33	wall-ms 35
+  RatioNothing/component/typecheck	cpu-ms 167	wall-ms 172
+  RatioNothing/component/normalize+wellformed2	cpu-ms 6	wall-ms 6
+  RatioNothing/component/overloading	cpu-ms 43	wall-ms 45
+  RatioNothing/component/export+variance	cpu-ms 15	wall-ms 17
+  TypeCheckPhase	cpu-ms 310	wall-ms 325
+  DesugarPhase	cpu-ms 5	wall-ms 5
+  OverloadRewritingPhase	cpu-ms 1	wall-ms 1
+  CodeGenerationPhase	cpu-ms 110	wall-ms 126
+
+== main, 52f9d66b0b: rc=0 seconds=42.434
+  EmptyPhase	cpu-ms 3	wall-ms 3
+  PreDisambiguationDesugarPhase	cpu-ms 265	wall-ms 400
+  DisambiguatePhase	cpu-ms 1260	wall-ms 2208
+  GrammarPhase	cpu-ms 1	wall-ms 1
+  PreTypeCheckDesugarPhase	cpu-ms 683	wall-ms 1370
+  IntegerLiteralFoldingPhase	cpu-ms 74	wall-ms 93
+  RationalTest/component/hierarchy	cpu-ms 24	wall-ms 30
+  RationalTest/component/wellformed	cpu-ms 747	wall-ms 816
+  RationalTest/component/thunker	cpu-ms 45	wall-ms 60
+  RationalTest/component/typecheck	cpu-ms 22816	wall-ms 29487
+  RationalTest/component/normalize+wellformed2	cpu-ms 765	wall-ms 840
+  RationalTest/component/overloading	cpu-ms 1028	wall-ms 1033
+  RationalTest/component/export+variance	cpu-ms 12	wall-ms 12
+  TypeCheckPhase	cpu-ms 25456	wall-ms 32296
+  DesugarPhase	cpu-ms 461	wall-ms 531
+  OverloadRewritingPhase	cpu-ms 51	wall-ms 53
+  CodeGenerationPhase	cpu-ms 2960	wall-ms 3196
+
+== a45ec22ded, RationalTest: rc=0 seconds=105.28
+  EmptyPhase	cpu-ms 3	wall-ms 3
+  PreDisambiguationDesugarPhase	cpu-ms 251	wall-ms 297
+  DisambiguatePhase	cpu-ms 1027	wall-ms 1100
+  GrammarPhase	cpu-ms 1	wall-ms 1
+  PreTypeCheckDesugarPhase	cpu-ms 570	wall-ms 661
+  IntegerLiteralFoldingPhase	cpu-ms 74	wall-ms 82
+  RationalTest/component/hierarchy	cpu-ms 27	wall-ms 27
+  RationalTest/component/wellformed	cpu-ms 786	wall-ms 795
+  RationalTest/component/thunker	cpu-ms 42	wall-ms 43
+  RationalTest/component/typecheck	cpu-ms 87085	wall-ms 93616
+  RationalTest/component/normalize+wellformed2	cpu-ms 684	wall-ms 685
+  RationalTest/component/overloading	cpu-ms 1415	wall-ms 1558
+  RationalTest/component/export+variance	cpu-ms 14	wall-ms 16
+  TypeCheckPhase	cpu-ms 90072	wall-ms 96760
+  DesugarPhase	cpu-ms 620	wall-ms 623
+  OverloadRewritingPhase	cpu-ms 65	wall-ms 71
+  CodeGenerationPhase	cpu-ms 3117	wall-ms 3733
+
+== main, each program four times under names of its own in one JVM (warm.sh)
+  RatioNothingCopy1.fss      wall-ms 1900  body CPU ms 200, checker 347, code generator 113
+  FormStr200Copy1.fss        wall-ms 2204  body CPU ms 877, checker 1267, code generator 235
+  FormInt200Copy1.fss        wall-ms 9565  body CPU ms 6477, checker 6957, code generator 1654
+  FormTyped200Copy1.fss      wall-ms 1398  body CPU ms 647, checker 847, code generator 158
+  RatioWholeCopy1.fss        wall-ms 25879  body CPU ms 19327, checker 21542, code generator 866
+  RatioNothingCopy2.fss      wall-ms 45  body CPU ms 5, checker 9, code generator 3
+  FormStr200Copy2.fss        wall-ms 611  body CPU ms 201, checker 340, code generator 85
+  FormInt200Copy2.fss        wall-ms 6373  body CPU ms 5560, checker 5836, code generator 103
+  FormTyped200Copy2.fss      wall-ms 848  body CPU ms 297, checker 509, code generator 121
+  RatioWholeCopy2.fss        wall-ms 23712  body CPU ms 18031, checker 20192, code generator 773
+  RatioNothingCopy3.fss      wall-ms 47  body CPU ms 6, checker 9, code generator 4
+  FormStr200Copy3.fss        wall-ms 720  body CPU ms 269, checker 433, code generator 78
+  FormInt200Copy3.fss        wall-ms 6911  body CPU ms 5928, checker 6338, code generator 145
+  FormTyped200Copy3.fss      wall-ms 877  body CPU ms 307, checker 516, code generator 119
+  RatioWholeCopy3.fss        wall-ms 28282  body CPU ms 21080, checker 23893, code generator 896
+  RatioNothingCopy4.fss      wall-ms 43  body CPU ms 5, checker 8, code generator 3
+  FormStr200Copy4.fss        wall-ms 725  body CPU ms 200, checker 405, code generator 94
+  FormInt200Copy4.fss        wall-ms 7679  body CPU ms 6556, checker 7047, code generator 93
+  FormTyped200Copy4.fss      wall-ms 882  body CPU ms 331, checker 520, code generator 82
+  RatioWholeCopy4.fss        wall-ms 28069  body CPU ms 20801, checker 23565, code generator 1019
+
+== main, with the JDK's AOT cache and without (aot.sh; the cache trained on FormInt200)
+  RatioNothing 2.4 s, with the cache 1.2 s; its checker 363 and 162 ms of CPU
+  FormStr200 4.4 s, with the cache 2.6 s; its checker 1,501 and 935 ms
+  RationalTest with the cache 34.3 s; its checker 25,979 ms, its body 23,399 ms

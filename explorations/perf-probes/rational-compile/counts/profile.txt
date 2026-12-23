@@ -1,0 +1,46 @@
+# The profile of one compile of RationalTest on main (52f9d66b0b): JFR, settings=profile, the window of the check of the body
+# (stage RationalTest/component/typecheck: 25.8 s of CPU time, 34.3 s of wall time beside the gate). tools/JfrAgg.java of checker-library-growth.
+
+## The innermost of the checker's judgements that is open (mode inner)
+samples 1726, kept 1726, truncated 0
+   754  43.7%  CoercionOracle.buildCoercion
+   383  22.2%  CoercionOracle.getCoercionTargetsFrom
+   147   8.5%  Functionals.checkApplicable
+   129   7.5%  Functionals.resolvedApplication
+   103   6.0%  Functionals.checkApplicableWithInference
+    66   3.8%  Functionals.checkExprFunctionals
+    46   2.7%  Functionals.checkApplicableWithoutInference
+    24   1.4%  Functionals.checkFunctionals
+    16   0.9%  Functionals.checkApplicableWithCoercion
+    15   0.9%  STypeChecker.foldedQuotientAt
+    10   0.6%  Decls.checkDecls
+     8   0.5%  Misc.checkExprMisc
+     7   0.4%  Functionals.typedApplicationOfChecked
+     6   0.3%  Operators.checkExprOperators
+     5   0.3%  Functionals.besideValues
+     3   0.2%  Functionals.getCandidatesForFunction
+     1   0.1%  STypeChecker.placedAt
+
+## The top frame (mode self)
+samples 1726, kept 1726, truncated 0
+   119   6.9%  BoxesRunTime.equals2
+    85   4.9%  Walker.walkCases7$
+    77   4.5%  ASTGenHelper$.scalaify
+    58   3.4%  Walker.walkCases0
+    55   3.2%  Walker.walkCases4
+    51   3.0%  Statics.anyHash
+    39   2.3%  Walker.walkCases1
+    37   2.1%  Walker.walkCases2
+    36   2.1%  Walker.walkCases3
+    29   1.7%  AbstractNode.hashCode
+    21   1.2%  Walker.walkCases6
+    21   1.2%  Walker.walkCases5
+    19   1.1%  ConcurrentHashMap.get
+    18   1.0%  SetBuilderImpl.addOne
+    18   1.0%  STypesUtil$replacer$4$.walk
+    17   1.0%  ASTGenHelper$.javaify
+
+## Who asks for the types that a numeral converts into (mode callers)
+samples 1726, kept 379, truncated 0
+   362  21.0%  STypeCheckerImpl.numeralDefault:111 / Functionals.defaultNumeral:1955
+    17   1.0%  STypeCheckerImpl.numeralDefault:111 / Functionals.numeralMeeting:2002

@@ -1,0 +1,6 @@
+component RatioNothing
+export Executable
+
+run(): () = println("PASS")
+
+end
