@@ -111,7 +111,7 @@ Machine: nproc 4, `Intel(R) Xeon(R) Processor @ 2.10GHz`, cpu family 6, model 20
 ## 5. Defects
 
 1. **The comparison of written types never finds two types with a type parameter alike, the same text twice included.** Home 3, the ledger row alone: NEW-Q-1 in `record.md`. No Fortress program is known to show it, and a unit test that passes today would pin the wrong answer.
-   - The cause: `TypeSchemaAnalyzer.syntacticEqGeneric` (`types/TypeSchemaAnalyzer.scala:274`) instantiates each parameter's bound with the type's own static arguments (`:301`). A bound declares no static parameter, so `staticInstantiation` finds more arguments than parameters and answers `None` (`useful/STypesUtil.scala:752`), and the comparison answers `false`. Every type parameter has a bound, `Any` where its declaration gives none (`:611`).
+   - The cause: `TypeSchemaAnalyzer.syntacticEqGeneric` (`types/TypeSchemaAnalyzer.scala:274`) instantiates each parameter's bound with the type's own static arguments (`:301`). A bound declares no static parameter, so `staticInstantiation` finds more arguments than parameters and answers `None` (`useful/STypesUtil.scala:752`), and the comparison answers `false`. Every type parameter has a bound, `Any` where its declaration gives none (`useful/STypesUtil.scala:614`).
    - The run, a scratch program over `TypeParser.typeSchema` and `syntacticEq`, on the base's code in this worktree and again on the patched build, with the same lines from both:
 
          List[Aa] alike List[Aa]: true
