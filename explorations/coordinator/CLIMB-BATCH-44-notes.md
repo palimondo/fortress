@@ -34,11 +34,10 @@ The first three decide the most. The others are in the order of what waits on th
 - *Mine.* Yes: the first term now, the error for an empty sum, the specification's way with the library's algebra later.
 - *What waits.* R-436, and the dot product of vectors of a program's type. A short probe of parallel and nested sums comes first; none has tried the first term.
 
-**5. `n = x` for a whole number and a float: `false`, or refused?** (714)
-- *The case.* For `n: ZZ64 = 3` and `x: RR64 = 3.0`, `n = x` is `false` with no warning, and `n < x` is refused.
-- *What decides it.* Whether a silent `false` is worse than a rule that also refuses `same("a", 3)` in a program's own generic function, since the compiler may not know `=` by its name.
-- *Mine.* It stays `false` for now. No comparison of this kind stands in the library, the tests, the demos or microGPT.
-- *What waits.* Nothing.
+**5. What does `=` answer where no type takes both sides?** (714)
+- *The case.* `n = x` for `n: ZZ64 = 3` and `x: RR64 = 3.0` is `false` with no warning. Since climb batch 43 a compiled `if b = 0` in generic code is `false` for a zero too: a Euclid over `I extends Integral[\I\]` raises `DivisionByZero` at a `ZZ64` and at a `ZZ32`, where walk gives 6.
+- *The ways.* Item 714 of the review queue holds them, with an example, what each touches and costs, and how it stands against your decisions: two numbers compare by exact value, `false` as landed, or a refusal.
+- *What waits.* No planned work. Until the answer, a program can meet the silent `false`.
 
 **6. `n SEQV 7` for `n: ZZ64 = 7`: `true` or `false`?** (713)
 - *The case.* `SEQV` asks whether two values are the very same. `n = 7` is `true`. `n SEQV 7` is `false`, since the 7 there is a `ZZ32`.
