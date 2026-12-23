@@ -1,0 +1,135 @@
+TREE 54323c51ee, 47 files changed
+
+== 757. an edit, a typecheck, a compile, a run
+$ fortress compile Step.fss
+$ fortress run Step
+before the edit
+$ fortress typecheck Step.fss
+$ fortress compile Step.fss
+$ fortress run Step
+after the edit
+
+== 1612. two programs of one name, in the folders a and b
+$ fortress compile Twin.fss
+$ fortress compile Twin.fss
+$ fortress compile Twin.fss
+$ fortress run Twin
+folder a
+
+== 1613. an older file put back
+$ fortress compile Older.fss
+$ fortress compile Older.fss
+$ fortress run Older
+the older text
+
+== 1614. a tree that an earlier phase left
+$ fortress disambiguate UseLengths.fss
+$ fortress compile Lengths.fss
+$ fortress compile UseLengths.fss
+$ fortress run UseLengths
+42
+
+== 1615. a name gone from an api that the library's root apis import
+$ fortress compile Step.fss
+-- the name is gone
+$ fortress compile Step.fss
+X/s/l5/LibraryBuiltin/CompilerBuiltin.fsi:14:8-52:
+    Attempt to import StandardTotalOrder from the API CompilerAlgebra
+    which does not declare StandardTotalOrder.
+[exit 255]
+
+== 1616. a compile that is killed while it writes the api CompilerBuiltin's tree, five times
+compiles that fail after the kill: 0 of 5
+-- a tree cut in half by hand
+$ fortress compile Step.fss
+$ fortress compile Step.fss
+java.io.EOFException
+java.io.EOFException
+$ fortress run Step
+whole
+
+== 1617. a method of a Java helper renamed, and named back
+-- the helper's method is pick
+compile: exit 0
+$ fortress run Bound
+42
+-- the helper's method is choose
+/tmp/claude-0/s/942566632896/scratchpad/x/s/7/Bound.fss:4:40-83:
+    builtinPrimitive names no static helper: com.sun.fortress.nativeHelpers.ProbeOps.pick
+File Bound.fss has 1 error.
+compile: exit 255
+-- the helper's method is pick
+compile: exit 0
+$ fortress run Bound
+42
+
+== 1618. the caches folder named by a property alone
+$ fortress compile Step.fss
+$ fortress run Step
+found
+
+== 1619. one folder, two libraries
+$ fortress compile Greeting.fss
+fortress/CompilerBuiltin 
+$ fortress compile Greeting.fss
+fortress/FortressLibrary 
+$ fortress compile Greeting.fss
+fortress/CompilerBuiltin 
+
+== 1576. the same program with and without the library's trees in the folder
+$ fortress compile Seven.fss
+3bd82c1d
+$ fortress compile Seven.fss
+3bd82c1d
+
+== 1611. a constant taken from a library that changes
+$ fortress compile Seven.fss
+$ fortress run Seven
+7.0
+-- the library's coercion now divides by ten, and is compiled again
+$ fortress compile X/s/l11/LibraryBuiltin/CompilerBuiltin.fss
+-- run, with no compile of the program
+$ fortress run Seven
+7.0
+$ fortress compile Seven.fss
+$ fortress run Seven
+0.7
+
+== back. a text changed and changed back: is anything compiled?
+$ fortress compile Step.fss
+$ fortress compile Step.fss
+units compiled: 0
+$ fortress run Step
+one
+
+== touch. a new date, the same text: is anything compiled?
+$ fortress compile Step.fss
+units compiled: 0
+
+== relink. a program linked to another implementation, edited and linked again
+$ fortress link Blargh.fss
+$ fortress run Blargh
+Blargh asks: who is there?
+Ralph says hello
+$ fortress link Blargh.fss
+$ fortress run Blargh
+Blargh asks: who is it?
+Ralph says hello
+
+== kept. a library changes its api under a program that was linked to it
+$ fortress link UseShapes.fss
+$ fortress run UseShapes
+9
+4
+42
+-- Shapes' function double is twice now, and Shapes is compiled again
+$ fortress compile Shapes.fss
+$ fortress run UseShapes
+9
+4
+42
+$ fortress link UseShapes.fss
+X/s/15/UseShapes.fss:11:13-17:
+    Variable double is not defined.
+File UseShapes.fss has 1 error.
+[exit 255]
