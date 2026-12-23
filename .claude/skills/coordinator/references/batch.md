@@ -106,7 +106,7 @@ Until the switch-over lands, the gate of every batch reports the checker count a
 
 ## The landing
 
-A batch lands only when `ledger.py landing-check BASE` prints nothing. The record's writer and the merged-diff review repair what it finds.
+A batch lands only when `ledger.py landing-check BASE` reports no finding. The record's writer and the merged-diff review repair what it finds.
 
 If the batch's result gives `pushHeld` true, take steps 1 to 3 at once on the local commits. Only these wait: the push, the parts of step 3's routing check that need the pushed hashes, and step 4, since the record-landing workflow pushes `main` itself. `heldBy` lists the reasons:
 
