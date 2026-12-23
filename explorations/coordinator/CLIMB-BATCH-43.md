@@ -1,6 +1,8 @@
-<!-- The record of climb batch 43, two runs of obvious fixes with known solutions, both fixed on 2026-12-23 at the curator's words of about 03:10 UTC ("Can you trim it down to smaller batch with [rungs] of obvious fixes with known solutions?") and of about 03:14 ("I was hoping for inclusion of the numeral rule, the generic =, the disk cache"): what they give him, how they are run, and each rung's section, which is its worker's brief word for word. The rest of what was drafted for it is CLIMB-BATCH-44-notes.md. -->
+<!-- The record of climb batch 43, two runs of obvious fixes with known solutions, both fixed on 2026-12-23 at the curator's words of about 03:10 UTC ("Can you trim it down to smaller batch with [rungs] of obvious fixes with known solutions?") and of about 03:14 ("I was hoping for inclusion of the numeral rule, the generic =, the disk cache"), of which run 1 landed and run 2, the disk caches, never ran and is dropped: what they give him, how they are run, and each rung's section, which is its worker's brief word for word. The rest of what was drafted for it is CLIMB-BATCH-44-notes.md. -->
 
 # Climb batch 43
+
+**Closed with its run 1, which landed at 09:46 UTC on 2026-12-23 (`c6a052e766`).** Run 2, climb batch 43b, never ran and is dropped: it was planned for the disk caches in our own design, and the curator chooses between that design and the team's from `reviews/cache-designs-compared-2026-12-23/`. The caches go to the planning of climb batch 44. The close is the coordinator's bookkeeping, not a decision of the curator's. The text below stays as it was planned.
 
 ## 1. For the curator
 
@@ -67,6 +69,8 @@ For the gate's agent alone, and only where its role is the whole gate, steps 1 t
 A gate that runs again only the stages that a repair's files touch moves nothing: its step 7 needs the copies that stand there.
 
 ### What every agent of run 2 reads first
+
+Run 2 never ran and is dropped (the head of this record). Launch nothing from its three parts: this one, "Before the launch of run 2" and rung S.
 
 This run is climb batch 43b, run 2 of the record CLIMB-BATCH-43.md, on run 1's landed tree: one rung, S, the disk caches, two patch series on file, the second on the first. The rung applies them on what run 1 landed and proves them; it repairs no patch's design. If the second series fails, the first lands alone.
 

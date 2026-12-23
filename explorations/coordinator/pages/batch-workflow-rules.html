@@ -1,0 +1,302 @@
+<title>Batch workflow rules</title>
+<meta name="claude:search" content="A page for the curator of the Fortress revival before the rebuilt batch workflow lands: the new instructions of the gate’s judge in full, then the curator’s rules that would leave the agents’ instructions, then the rules whose meaning changes, each with old words struck through and new words underlined. One reading column, a Select button on each section and item for reading aloud, references at the bottom. Also called a redline or a review of rule changes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The rebuilt batch workflow before it lands: the judge’s new instructions whole, the curator’s rules that leave the instructions, and those whose meaning changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* House style: the CSS and the Select button's script of the plan's page. One reading column; each section and each item with its own Select button; the references in one section at the bottom. */
+:root {
+  --bg: #f6f7f6; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661; --rule: #d8dedb;
+  --accent: #1f6f5c; --code-bg: #eef1ef; --note-bg: #fbf4e4; --note-rule: #d9b45c; --cut-bg: #fbe6e3; --cut-rule: #b3473a; --add-bg: #dff1e8; --add-rule: #1f6f5c;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --cut-bg: #3a2220; --cut-rule: #e08a7d; --add-bg: #1d3a30; --add-rule: #6cc4a8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211f; --fg: #e3e8e5; --muted: #9aa6a0; --rule: #2d3632;
+  --accent: #6cc4a8; --code-bg: #222a27; --note-bg: #2a2518; --note-rule: #8a7333; --cut-bg: #3a2220; --cut-rule: #e08a7d; --add-bg: #1d3a30; --add-rule: #6cc4a8; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+.page { max-width: 46rem; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h2 { font-size: 1.35rem; margin: 0 0 .6rem; text-wrap: balance; }
+p { margin: 0 0 .8rem; }
+p, li { max-width: 65ch; }
+ol, ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+li { margin-bottom: .45rem; }
+li > ul { margin: .3rem 0 .2rem; padding-left: 1.1rem; }
+li > ul > li { margin-bottom: .25rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .08em .3em; border-radius: 3px; overflow-wrap: anywhere; }
+strong { font-weight: 700; }
+
+header.masthead { display: flex; flex-direction: column; gap: .4rem; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; color: var(--muted); letter-spacing: .02em; margin: 0; }
+.standfirst { color: var(--muted); margin: 0; }
+
+nav.parts { border-top: 1px solid var(--rule); padding-top: 14px; }
+nav.parts h2 { font-size: 1rem; margin: 0 0 .3rem; }
+nav.parts ol { margin: 0; }
+nav.parts li { margin-bottom: .2rem; }
+
+.intro { background: var(--note-bg); border: 1px solid var(--note-rule); border-radius: 8px; padding: 14px 18px; }
+.intro > p { margin: 0 0 .4rem; font-weight: 700; }
+dl.gloss { margin: 0; }
+dl.gloss dt { font-weight: 700; margin-top: .5em; }
+dl.gloss dd { margin: .1em 0 0 1.5em; max-width: 65ch; }
+
+section.part { border-top: 1px solid var(--rule); padding-top: 18px; min-width: 0; }
+section.part h2 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+section.part > ol > li::marker { font-family: var(--mono); font-size: .9em; color: var(--muted); }
+p.group { font-weight: 700; margin-top: 1rem; }
+
+.refs { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--rule); padding-top: .6rem; margin-top: 1rem; }
+.refs-title { font-weight: 700; margin: 0 0 .3rem; }
+.refs ol { margin: 0; }
+.refs li { margin-bottom: .3rem; max-width: none; }
+.refs code { background: none; padding: 0; }
+
+footer.colophon { border-top: 1px solid var(--rule); padding-top: 12px; font-size: .88rem; color: var(--muted); }
+button.sel { font-family: var(--mono); font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2em .6em; margin-left: .6rem; vertical-align: .15em; cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.sel::before { content: "Select"; }
+button.sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+section.part.item { border-top-style: dashed; margin-top: 22px; }
+section.part h3 { font-size: 1.15rem; margin: 0 0 .6rem; text-wrap: balance; }
+section.part h3 .num { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.text { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .7rem .9rem; }
+.text > :last-child { margin-bottom: 0; }
+.where-in { font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
+.change { margin: .3rem 0 .8rem; }
+.change > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .55rem .75rem; min-width: 0; }
+.change .side { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .3rem; }
+.change p { font-size: .95rem; max-width: none; margin: 0 0 .5rem; overflow-wrap: anywhere; }
+.change p.where-in { font-size: .85rem; }
+.change p.lab { font-weight: 700; margin-top: .6rem; }
+.cut { background: var(--cut-bg); text-decoration: line-through; text-decoration-color: var(--cut-rule); }
+.add { background: var(--add-bg); text-decoration: underline; text-decoration-color: var(--add-rule); text-underline-offset: .15em; }
+.add code { background: none; padding: 0; }
+.note { background: var(--note-bg); border-left: 3px solid var(--note-rule); padding: .5rem .75rem; margin: 0 0 .8rem; border-radius: 0 4px 4px 0; max-width: 65ch; }
+.note p { margin: 0; }
+.refs { border-top: 1px solid var(--rule); padding-top: 18px; margin-top: 0; }
+.refs h2 { color: var(--fg); }
+.refs ul { padding-left: 1.1rem; margin: 0; }
+.refs li { overflow-wrap: anywhere; }
+nav.parts ol ol { padding-left: 1.2rem; }
+/* The legend is generated content, so the Select range and Speak leave it out. */
+.legend::before { content: "Struck through: the old words. Underlined: the new words. ...: text left out."; }
+</style>
+
+<div class="page">
+<header class="masthead">
+<p class="eyebrow">Fortress revival &middot; the batch workflow &middot; 23 December 2026</p>
+<h1>Batch workflow rules</h1>
+<p class="standfirst">The batch workflow is rebuilt on a branch, and nothing of it has landed. Each role’s instructions now stand in a file of their own. This page gives the new instructions of the judge, and each rule of the curator that would leave the instructions or change its meaning. A second reader compared the old and the new text. Of what was missing, each sentence that stops a concrete fault is back, and the rest stays out.</p>
+<p class="standfirst">A climb batch is a set of changes that agents make side by side and that land together. One change is a rung. A worker makes it, and a second agent, the skeptic, attacks it and mends what it finds. The gather brings the approved rungs onto main. Then the gate runs every test once on that merged tree, while a reviewer reads the whole. The landing pushes it.</p>
+</header>
+
+<nav class="parts" aria-label="Sections">
+<h2>Four sections</h2>
+<ol>
+<li><a href="#s1">The judge’s new instructions</a></li>
+<li><a href="#s2">Rules that leave the instructions</a><ol><li><a href="#l1">No test’s output is compared with an earlier run</a></li><li><a href="#l2">A decision record, where the section asks for one</a></li><li><a href="#l3">Each rung’s line for the handover file</a></li><li><a href="#l4">The suites run at four threads</a></li></ol></li>
+<li><a href="#s3">Rules whose meaning changes</a><ol><li><a href="#c1">What the judge may do when the gate is red</a></li><li><a href="#c2">What runs again after a repair</a></li><li><a href="#c3">How the gate builds the library</a></li><li><a href="#c4">When the checker count runs</a></li></ol></li>
+<li><a href="#refs">References</a></li>
+</ol>
+</nav>
+
+<section id="s1" class="part">
+<h2><span class="num">Section 1</span>The judge’s new instructions</h2>
+<p>This judge is called when the gate is red, or when the reviewer finds a fault in the merged code. When the gate calls it, it may now also rule “land”: it shows for each red line that nothing is wrong, and the batch lands with nothing changed and nothing run again. If it lands the batch and leaves a red line without a word, the script holds the push.</p>
+<section class="part item" id="j0">
+<h3><span class="num">judge-tree.md, the opening</span>The judge of the merged tree</h3>
+<div class="text">
+<p>The rungs are merged. Either the review found something in the code, or the gate is red. Hours of many agents' work wait on your ruling, and so do the programs that would break if something wrong landed. You find out what is really the case, and rule what the batch needs, no more. You read and rule. You build nothing and run no test.</p>
+<p>You did not do this work. Judge it as somebody who wants a sound compiler and has no wish to be right about a form.</p>
+</div>
+</section>
+<section class="part item" id="j1">
+<h3><span class="num">judge-tree.md</span>If the review sent you</h3>
+<div class="text">
+<p>Your message holds its findings. Those that touch code are yours. The others go to the next batch without you. The gate runs beside you: leave its folder alone.</p>
+<ul>
+<li><code>repair</code>: a repair on the merged tree carries out your numbered instructions.</li>
+<li><code>land</code>: each finding that you uphold is settled by tests and records alone. Nothing is repaired now. Your instructions go to the next batch. A ruling that mixes the two is a repair.</li>
+<li><code>drop</code>: a rung's approach is wrong.</li>
+<li><code>stop</code>: only the curator can decide it.</li>
+</ul>
+</div>
+</section>
+<section class="part item" id="j2">
+<h3><span class="num">judge-tree.md</span>If the gate sent you</h3>
+<div class="text">
+<p>The gate is there so that no batch breaks what worked: no program that ran, no refusal that held, no test that guarded something. A red line is a sign of that and no proof. The comparison knows numbers and words, and not why they changed. You do.</p>
+<p>So ask of each red line, by its number in your message: is anything wrong with the code, or is something no longer guarded that was? Read the evidence before the report about it: the failing test's own output under <code>ProjectFortress/TEST-RESULTS/</code>, the logs in <code>tmp/gate-batch-$BATCH/</code>, the summary and step 7's <code>verdicts.tsv</code> in <code>out/</code> there. Then <code>REPORT.md</code> and <code>SKEPTIC.md</code> of the rungs that the line touches. What a rung did on purpose, and why, stands there.</p>
+<ul>
+<li>If you can show that nothing is wrong, <strong>clear the line</strong>: return it in <code>cleared</code> with what shows it. A count of tests that fell because a rung moved an assertion into another test is such a line, once you have seen the assertion there. So is a compile that met its time limit while other work filled the machine, if it had time to spare at the last gates.</li>
+<li>A demo that stopped because its text breaks a rule that a rung changed on purpose is no fault of the code, and still not cleared: this batch respells it, or gives it a ledger row if nobody knows how, and only that demo runs again (P-79).</li>
+<li>If you cannot explain a failure, it is a fault. "It comes and goes" explains nothing.</li>
+<li>A class file that differs between the incremental build and the one from nothing is a fault of the one or of the compiler, also when every test passes. The gate names both sets: find which is wrong, and in what. A folder emptied, or a second build from nothing, mends neither.</li>
+</ul>
+<p>Then decide:</p>
+<ul>
+<li><code>land</code>: every red line is cleared. The batch lands with nothing changed and nothing run again.</li>
+<li><code>repair</code>: something is wrong in the code or a test. Find the cause as a whole, without taking the rungs apart again, and have that mended by your numbered instructions. The lines that you cleared need no repair.</li>
+<li><code>drop</code>: a rung's approach is wrong.</li>
+<li><code>stop</code>: only the curator can decide it.</li>
+</ul>
+<p>Never order a change whose only use is to turn the gate green. A rule of form gives way to the sense that it serves.</p>
+<p>If this is the gate after a repair, there is no second repair: <code>land</code> if every line is cleared, else <code>stop</code>.</p>
+</div>
+</section>
+<section class="part item" id="j3">
+<h3><span class="num">judge-tree.md</span>Instructions that hold</h3>
+<div class="text">
+<ul>
+<li>Each is concrete enough to be done without your reasoning, and cites the line that it rests on.</li>
+<li>After a repair only what it can change runs again: changed tests, with the tests that import them; the whole gate after a change of the compiler or the library. So choose the smallest repair that is right, not the one that avoids a run.</li>
+<li>If the repair edits the compiler's Java, name <code>explorations/coordinator/tools/after-repair/stages-fit.sh</code>: it says in seconds whether the two counting stages still fit the sources, and what to refresh in the same commit.</li>
+<li>If you keep or restore a test line that was rewritten so that the test kept its expected message, name every such line of the batch (<code>git diff $BASE...HEAD</code> of the test files, and the review's <code>respelled</code>).</li>
+</ul>
+<p>The specification is the standard, and the decisions on record bind. Say which claims of each side were right.</p>
+<p>Write the ruling to <code>explorations/compile-ladder/climb-batch-$BATCH/JUDGE-$KIND.md</code>, and commit it on <code>main</code> without a push. If the file already holds this ruling, an earlier launch of you wrote it: complete it, and return it.</p>
+</div>
+</section>
+</section>
+
+<section id="s2" class="part">
+<h2><span class="num">Section 2</span>Rules that leave the instructions</h2>
+<p>Four rules go, because each stands in another place or has lost its use. Each place was opened and read, and each holds what is said of it here.</p>
+<section class="part item" id="l1">
+<h3><span class="num">Rule 1</span>No test’s output is compared with an earlier run</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the worker, their opening lines</p>
+<p><span class="cut">Compare no output with an earlier run (POSITIONS.md, P-103),</span> ...</p>
+</div></div>
+<p><strong>Who had it.</strong> The worker, the agent that makes one change of the batch.</p>
+<p><strong>Where it stands now.</strong> In the fortress-repo skill, the manual that every agent loads first: “Compare no test’s printed output with an earlier run, and add no expected-output files.” It is the curator’s decision P-103.</p>
+<p><strong>What could go wrong without it.</strong> A worker could again run the tests on the old code and on the new, and compare what they print. The post-mortem of 29 September counted about 9M of one run’s 17M tokens for running all the tests in each rung. In the reports that it read, the comparison had found no fault that the tests missed.</p>
+</section>
+<section class="part item" id="l2">
+<h3><span class="num">Rule 2</span>A decision record, where the section asks for one</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the worker, “What you write”</p>
+<p><span class="cut">A decision record if your section asks for one.</span></p>
+</div></div>
+<p><strong>Who had it.</strong> The worker. A decision record keeps the full reasoning for a change of the specification: each passage before and after, the reason, and the way back. The section is the part of the batch’s plan that belongs to one rung.</p>
+<p><strong>Where it stands now.</strong> In the fortress-repo skill, which asks for the record in every change of the specification, by the curator’s decision P-96. So it is owed also where the section doesn’t name it.</p>
+<p><strong>What could go wrong without it.</strong> A worker that doesn’t open that part of the skill would leave the record out, and no other role is told to look for it.</p>
+</section>
+<section class="part item" id="l3">
+<h3><span class="num">Rule 3</span>Each rung’s line for the handover file</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the worker, “What you write”, and of the gather, “For each rung”</p>
+<p><span class="cut">The handover line.</span></p><p><span class="cut">The handover line in the RECORD.md of the batch, section "Handover lines" (the first section of the old handover file is retired into the first section of PLAN.md, which the coordinator keeps).</span></p>
+</div></div>
+<p><strong>Who had it.</strong> The worker wrote the line, and the gather copied it into the batch’s landing record. The handover file was a note of September that told the next session where the work stood.</p>
+<p><strong>Where it stands now.</strong> Nowhere, because the file was retired on 12 October 2026. Where the work stands is the first section of PLAN.md, and what a rung did is in its report.</p>
+<p><strong>What could go wrong without it.</strong> The landing record loses its account of each rung in one paragraph. No instruction, tool or skill uses it.</p>
+</section>
+<section class="part item" id="l4">
+<h3><span class="num">Rule 4</span>The suites run at four threads</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the gate, step 4, on the two suites testFast and testSystem</p>
+<p><span class="cut">Both run at four threads, pinned in build.xml whatever the shell exports (POSITIONS.md, "The suites run Fortress in parallel.").</span></p>
+</div></div>
+<p><strong>Who had it.</strong> The gate, the agent that runs every test once on the merged code.</p>
+<p><strong>Where it stands now.</strong> In the build file, which sets four threads for every part of both suites, whatever the shell says. It is the curator’s decision P-125.</p>
+<p><strong>What could go wrong without it.</strong> If somebody took that setting out of the build file, the suites would run at the one thread of the gate’s shell. Neither the old instructions nor the new ones would notice.</p>
+</section>
+</section>
+
+<section id="s3" class="part">
+<h2><span class="num">Section 3</span>Rules whose meaning changes</h2>
+<p>Four rules change their meaning. Two more keep it and only moved: the head of a rung’s report is asked for in words and no longer as a form, and the gate runs the team’s demos in place of the gather, so a demo that stops now makes the gate red. In the old words, a word in capitals such as BATCH stands for a value that the script fills in.</p>
+<section class="part item" id="c1">
+<h3><span class="num">Change 1</span>What the judge may do when the gate is red</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the judge, the part for the gate. Now judge-tree.md, “If the gate sent you”</p>
+<p class="lab">Old words:</p>
+<p><span class="cut">The gate is red on the merged tree. Read the failing evidence and decide the repair.</span></p><p>...</p><p><span class="cut">Find the source of the conflict as a whole and rework that part in the merged batch; dropping a rung is the retreat, taken only when its approach is wrong.</span></p>
+<p class="lab">New words:</p>
+<p><span class="add">A red line is a sign of that and no proof. The comparison knows numbers and words, and not why they changed. You do.</span></p><p>... <span class="add">If you can show that nothing is wrong, <strong>clear the line</strong>: return it in <code>cleared</code> with what shows it.</span> ...</p><p><span class="add"><code>land</code>: every red line is cleared. The batch lands with nothing changed and nothing run again.</span> ...</p><p><span class="add">Never order a change whose only use is to turn the gate green. A rule of form gives way to the sense that it serves.</span></p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> In climb batch 43 the judge proved that a lower count of tests hid no lost test, and could then only order a repair, drop or stop. The curator decided on 23 December 2026: “And yes, allow the judge to apply common sense reasoning.” The judge can now clear a red line with its proof, and the batch lands.</p></div>
+</section>
+<section class="part item" id="c2">
+<h3><span class="num">Change 2</span>What runs again after a repair</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the repair, “Your tests, and whether the gate runs again”. Now repair.md, “What runs again after you”</p>
+<p class="lab">Old words:</p>
+<p>...</p><p><span class="cut">The script decides from it whether the gate runs again after you: a path the gate reads that is not a test file (under ProjectFortress/ or Library/, or build.xml) reruns the whole gate; the specification's text and other prose do not, and the first gate's tables stand beside a record of those paths; test files do not, when your runs below pass them, and where they do not, only the gate's stages that read those files run again, the first gate's other stages standing.</span></p><p>...</p><p><span class="cut">A test path you changed that no run exercises, a file you deleted among them, or a run that did not pass, reruns the gate's stages that read it.</span></p><p>...</p><p><span class="cut">The gate does not run again only when every line is answered and your commit changed no path that reruns it. A line no passing run answers that names a test file you changed, as one you withdrew, reruns the gate's stages that read that file; any other such line reruns the whole gate.</span></p>
+<p class="lab">New words:</p>
+<p><span class="add">Only what your commits can change runs again, and the script decides it from what you return:</span> ... <span class="add">If it is not sure, everything runs again.</span></p><p><span class="add"><strong>Test files:</strong></span> ... <span class="add">It prints the tests that your change can reach, yours and those that import one of them, and how each runs. Run each:</span> ...</p><p><span class="add"><strong>The compiler, the library, or anything else that the gate reads:</strong> the whole gate runs after you, so run only your own tests.</span> ...</p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> After climb batch 43’s repair, which added one test, a whole suite and the gate’s step 7, the interpreter’s tests run as compiled programs, ran again for 55 minutes. The curator said on 23 December 2026: “If one test broke, it just repairs that part”. Now the changed tests run again with those that import one of them, and the whole gate runs again after a change of the compiler or the library, or where the script isn’t sure.</p></div>
+</section>
+<section class="part item" id="c3">
+<h3><span class="num">Change 3</span>How the gate builds the library</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the gate, step 3. Now gate.md, steps 2 and 8</p>
+<p class="lab">Old words:</p>
+<p><span class="cut">If step 2's build printed "Caches &lt;tree&gt;/default_repository/caches started again, empty", run the library order (the skill's build-and-caches.md) to tmp/gate-batch-BATCH/library.txt.</span></p>
+<p class="lab">New words:</p>
+<p><span class="add">The second asks the compiler for both libraries in the tree's own caches: what still holds stays, and the rest is made. Everything in the gate runs on this build.</span></p><p><span class="add">A class file that differs or is missing is red, and so is an <code>EXIT=</code> that is not 0: either the incremental build kept what no longer holds, or the compiler gives two results for one source.</span> ...</p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> The old gate compiled the library only after a build that had emptied the caches, the folders of kept results. By the curator’s decision P-211 a build that reuses what still holds must be right by itself, so the gate now asks the compiler every time, and one build from nothing only checks it. The decision isn’t met in full yet: until the repaired caches land, the build file still empties the caches whenever the sources changed.</p></div>
+</section>
+<section class="part item" id="c4">
+<h3><span class="num">Change 4</span>When the checker count runs</h3>
+<div class="change"><div><span class="side legend"></span>
+<p class="where-in">Old instructions of the gate, step 8. Now gate.md, step 3, and landing.md, step 3</p>
+<p class="lab">Old words:</p>
+<p><span class="cut">Start it only once step 7's log has printed EXIT=, never beside step 7 or another step of yours: FACTS keeps its seconds (F-240), and a timing that the record keeps runs with nothing beside it (the skill's records.md, "Timings and citations"); climb batch 36b's gate ran it beside step 7, about 140 s against 66 s at the gate before.</span></p>
+<p class="lab">New words:</p>
+<p><span class="add">It runs the jobs that need nothing of the suites, one after another and at the lowest share of the processors: the distance, a second build of the libraries from nothing that is compared with the first, the checker count, and microGPT compiled.</span> ...</p><p><span class="add">Both ran beside the suites, at the lowest share of the processors: say so, with the load from the summary's <code>beside</code> lines, since such seconds compare with nothing measured alone.</span></p>
+</div></div>
+<div class="note"><p><strong>Why.</strong> The checker count is the number of errors that the compiled checker finds in the interpreter’s library, and it ran alone so that its seconds could be compared. The curator’s decision P-206 says that no measurement asks for a quiet machine, so it now runs beside the suites, and FACTS keeps its seconds with the load. These seconds no longer show a small slowdown of the checker; a rung that changes the checker still times it on the old code and the new.</p></div>
+</section>
+</section>
+
+<section id="refs" class="refs">
+<h2>References</h2>
+<ul>
+<li><strong>The page.</strong> The new texts: the branch wip/workflow-2026-12-23 at bdae203f2c, batch-roles/. The old texts, word for word out of the old script: the same folder at b85d964e26. The rebuild’s list: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/reviews/workflow-redesign-2026-12-23/evidence/10-build/where-each-went.tsv">where-each-went.tsv</a>, printed by <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/reviews/workflow-redesign-2026-12-23/evidence/10-build/old-sentences.py">old-sentences.py</a> with --rules goes. What the second reader found missing, what is back, and why the rest stays out: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md">NOTES.md</a>, section 3.</li>
+<li><strong>The judge.</strong> <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/judge-tree.md">judge-tree.md</a>, printed whole. Its message has the judge read every-role.md and main-tree.md first. What it may rule: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/climb-batch-workflow.js#L373">climb-batch-workflow.js:373</a>, and <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/climb-batch-workflow.js#L374">climb-batch-workflow.js:374</a> for a gate after a repair. A red line without a word holds the push: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/climb-batch-workflow.js#L1023">climb-batch-workflow.js:1023</a> and <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/climb-batch-workflow.js#L1076">climb-batch-workflow.js:1076</a>. The decision: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/reviews/workflow-redesign-2026-12-23/REPORT.md">REPORT.md</a>, section 8.8.</li>
+<li><strong>Rule 1.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/rung-worker.md#L15">rung-worker.md:15</a>, <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/rung-worker.md#L18">rung-worker.md:18</a> at b85d964e26; the rest of the sentence, on waits, stands in each agent’s message. Now: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/.claude/skills/fortress-repo/SKILL.md#L169">SKILL.md:169</a>; P-103. The post-mortem: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/postmortem-2026-09-29/evidence/review-opus.md#L300">review-opus.md:300</a> and :301, on climb batch 6.5b.</li>
+<li><strong>Rule 2.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/rung-worker.md#L88">rung-worker.md:88</a> at b85d964e26. Now: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/.claude/skills/fortress-repo/references/specification.md#L37">specification.md:37</a>; P-96.</li>
+<li><strong>Rule 3.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/rung-worker.md#L87">rung-worker.md:87</a> at b85d964e26; <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/gather.md#L27">gather.md:27</a> at b85d964e26. Retired: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/microgpt-run-c-handover.md">microgpt-run-c-handover.md</a>, “Where the work stands”. The lines since: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/compile-ladder/climb-batch-43/RECORD.md#L245">climb batch 43’s RECORD.md:245</a>.</li>
+<li><strong>Rule 4.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/gate.md#L28">gate.md:28</a>, <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/gate.md#L31">gate.md:31</a> at b85d964e26. Now: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/build.xml#L1267">build.xml:1267</a> and :1529; P-125, F-99. The shell’s one thread: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/.claude/skills/fortress-repo/references/build-and-caches.md#L21">build-and-caches.md:21</a>.</li>
+<li><strong>Change 1.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/judge.md#L59">judge.md:59</a> at b85d964e26; the part left out lists what makes the gate red, which the gate’s own file holds now. New: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/judge-tree.md#L16">judge-tree.md:16</a>. Climb batch 43’s ruling: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/compile-ladder/climb-batch-43/JUDGE-gate.md">JUDGE-gate.md</a>. The curator’s word of 17:04 UTC: REPORT.md, section 8.8.</li>
+<li><strong>Change 2.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/repair.md#L65">repair.md:65</a>, <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/repair.md#L84">repair.md:84</a>, <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/repair.md#L91">repair.md:91</a> at b85d964e26; the parts left out say how the runs are made and returned. New: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/repair.md#L9">repair.md:9</a>; <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/tools/after-repair/tests-reached.py">tests-reached.py</a>; <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/climb-batch-workflow.js#L478">climb-batch-workflow.js:478</a>. The 55 minutes: REPORT.md, section 10, point 2. The curator’s word of 17:00 UTC: section 8.8.</li>
+<li><strong>Change 3.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/gate.md#L26">gate.md:26</a> at b85d964e26. New: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/gate.md#L22">gate.md:22</a>, <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/gate.md#L44">gate.md:44</a>; <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/tools/library-build.sh">library-build.sh</a>. P-211: <a href="https://github.com/palimondo/fortress/blob/cd4e874a43/explorations/coordinator/POSITIONS.md#L164">POSITIONS.md:164 on main</a>. The build file empties the caches: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/build.xml#L580">build.xml:580</a> to :582, and F-100.</li>
+<li><strong>Change 4.</strong> Old: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/gate.md#L78">gate.md:78</a>, <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/gate.md#L81">gate.md:81</a> at b85d964e26. New: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/gate.md#L28">gate.md:28</a>, <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/landing.md#L17">landing.md:17</a>; P-206, F-240, F-53. The rung that changes the checker: <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/rung-new.md#L8">rung-new.md:8</a>.</li>
+<li><strong>Moved.</strong> The head of a report: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/rung-worker.md#L86">rung-worker.md:86</a> at b85d964e26; now <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/rung.md#L28">rung.md:28</a> and <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/main-tree.md#L10">main-tree.md:10</a>. The demos: <a href="https://github.com/palimondo/fortress/blob/b85d964e26/explorations/coordinator/batch-roles/gather.md#L39">gather.md:39</a> at b85d964e26; now <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/gate.md#L28">gate.md:28</a>, <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/repair.md#L21">repair.md:21</a>, <a href="https://github.com/palimondo/fortress/blob/bdae203f2c/explorations/coordinator/batch-roles/judge-tree.md#L23">judge-tree.md:23</a>; P-79.</li>
+</ul>
+</section>
+</div>
+
+<script>
+document.querySelectorAll('section.part').forEach(function (sec) {
+  var h = sec.querySelector(':scope > h2, :scope > h3');
+  if (!h) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'sel';
+  b.setAttribute('aria-label', sec.classList.contains('item') ? 'Select this item to have it read aloud' : 'Select this section to have it read aloud');
+  h.appendChild(b);
+  b.addEventListener('click', function (e) {
+    e.preventDefault();
+    var r = document.createRange();
+    r.setStart(h, 0);
+    r.setEnd(sec, sec.childNodes.length);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  });
+});
+</script>

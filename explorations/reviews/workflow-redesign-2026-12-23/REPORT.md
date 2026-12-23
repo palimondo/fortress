@@ -554,9 +554,11 @@ The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and
 
 ## 8. Decisions
 
-To be filled when the curator and the coordinator have decided. The headings only name what is open.
+Decided in the talk of 2026-12-23, 16:35 to 18:05 UTC, and being built by one worker on the branch `wip/workflow-2026-12-23`. The curator sees its result before it lands: the files of the roles' texts, the judge's first, and each cut sentence that carried a rule of theirs. The trials that need the Workflow tool are the coordinator's to run, before the first launch.
 
 ### 8.1 The defects to repair before the next launch
+
+See 8.13 and 8.15: all of section 4 is with the worker.
 
 ### 8.2 The record and the gate
 
@@ -570,11 +572,19 @@ How many programs at once is settled by section 10, point 10: the compiles in on
 
 ### 8.4 The library that is compiled twice
 
+See 8.13: the gate runs on the incremental build, and one build from nothing beside it is compared with it.
+
 ### 8.5 The count, the distance and the two microGPT checks
+
+See 8.15.
 
 ### 8.6 What the push waits for
 
+See 8.15.
+
 ### 8.7 The demos
+
+See 8.15.
 
 ### 8.8 What runs again after a repair
 
@@ -592,11 +602,23 @@ The curator, 2026-12-23: the rewrite of the workflow is the opportunity to do it
 
 ### 8.13 Small ones, told him at 16:58 UTC, with no objection but the one of 8.8
 
-The holes toward a false green of section 4 are closed. The waiting function refuses a second wait. Each run logs its own load, memory and killed programs. The library stays compiled twice in a gate: since climb batch 43 the second time costs about three and a half minutes, and it is a second look at a compiler fault that comes and goes.
+The holes toward a false green of section 4 are closed: a program of the batch that never ran is red. The old library after a repair is no matter of the gate, by the curator's word of 17:24 UTC (P-211, incremental builds right by design): step 7 empties nothing and asks the compiler for the library each time, and the repaired caches, whichever design lands, know that another build of the compiler made it. The same goes for the count's folder. The waiting function becomes a script file of ours, `explorations/coordinator/tools/wait.sh`, which refuses a second wait in one message and which no agent copies or shortens (the curator, 17:3x UTC: "are we telling workers in skill or in the workflow prompt how to run it, that they have a freedom to fuck it up?"; twelve agents of climb batch 43's run 1 had pasted its text, ten of them in a form of their own). Each run says at its end whether the system killed programs, where the system tells; the log of load and memory every 30 seconds is dropped, since the curator doubted at 17:17 UTC that it pays for itself, and its one question, whether four workers fit, is answered. The gate runs on the incremental build, and beside it the library is compiled once from nothing, in an empty folder of its own, in the idle stretch of `testFast`; the class files of the two are compared, byte for byte, and a difference is red (the curator's form of it, 17:4x UTC: "the default build is incremental, but on the side in the gate, we will run one more build and then compare them bytewise"). It replaces the second compile that the gate makes today.
+
+### 8.15 The rest, settled by the coordinator at 17:52 UTC and told to the curator
+
+The smaller defects of section 4 (3, 5, 6, 8 to 16) are with the worker that rebuilds the workflow, each to be judged and repaired if small. Of the patches in `evidence/patches/`, `D` (`testFast`'s longest part first), `C` (the count beside step 7) and `E` (the compiled microGPT check inside the gate) are taken, `A` and `B` are overtaken by the one JVM and by P-211. The push waits for both microGPT checks. No gate step reads a demo, so a respelled demo re-runs itself alone. The work between two runs is measured after the next batch. Beside a run, planning and reading go on, and no builds during the gate. The launch message lists what the batch decides and deletes. The sentences of the old instructions that carry a rule of the curator's and that go are shown to them.
+
+### 8.14 A rung whose patch is finished
+
+Its worker and its skeptic stay in the run, by the curator's word of 17:21 UTC: the test first, seen to fail, the patch, the test seen to pass, and the skeptic's attack. What goes is the repeats: whole suites, the probe's own runs, a library compiled on the old code (`explorations/reviews/prebuilt-rungs-2026-12-23/REPORT.md`). A rehearsal, all patches on one tree before the launch, is made where the pieces may interact, as for the caches, the checker's kept answers and the one JVM.
 
 ### 8.11 The work between two runs
 
+See 8.15: measured after the next batch.
+
 ### 8.12 What stays as it is, and why
+
+The one full gate at the end of a batch, with every test in it; the limit of 120 seconds for a compile (8.3); a worker and a skeptic for each rung, also for a finished patch (8.14); four agents at once (8.9). The phone gets no second file: a launch writes the batch and its number of rungs into the state file that the curator's widget reads (review-queue item 674, answered at 17:57 UTC).
 
 ## 9. What was not studied
 

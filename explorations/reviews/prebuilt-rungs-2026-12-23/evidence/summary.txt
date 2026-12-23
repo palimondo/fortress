@@ -1,0 +1,34 @@
+full, without 42d                  n 12  worker  27.4 (11 to 67)  skeptic  21.8 (9 to 142)  both  51.6  lines  606  rungs with a code defect 3, defects 8
+part, without 42d                  n  6  worker 115.4 (92 to 162)  skeptic  22.3 (18 to 46)  both 140.2  lines  448  rungs with a code defect 2, defects 2
+none, without 42d                  n 62  worker  72.5 (15 to 161)  skeptic  38.6 (10 to 126)  both 119.1  lines  390  rungs with a code defect 33, defects 51
+full, all                          n 12  worker  27.4 (11 to 67)  skeptic  21.8 (9 to 142)  both  51.6  lines  606  rungs with a code defect 3, defects 8
+part, all                          n  7  worker 121.2 (92 to 345)  skeptic  22.8 (18 to 273)  both 141.5  lines  508  rungs with a code defect 3, defects 5
+none, all                          n 72  worker  76.6 (15 to 267)  skeptic  39.8 (10 to 198)  both 123.1  lines  376  rungs with a code defect 41, defects 66
+38, none                           n  4  worker  64.8 (53 to 83)  skeptic  35.7 (29 to 54)  both  99.4  lines  402  rungs with a code defect 3, defects 5
+38b, none                          n  4  worker  83.8 (63 to 115)  skeptic  59.2 (39 to 70)  both 133.3  lines  441  rungs with a code defect 2, defects 2
+38c, none                          n  3  worker  54.2 (37 to 74)  skeptic  40.6 (31 to 86)  both  85.4  lines  351  rungs with a code defect 2, defects 5
+39, none                           n  4  worker  96.0 (78 to 161)  skeptic  23.1 (22 to 28)  both 119.0  lines  422  rungs with a code defect 0, defects 0
+39b, none                          n  4  worker  80.1 (66 to 113)  skeptic  49.7 (34 to 59)  both 138.1  lines  834  rungs with a code defect 3, defects 4
+39c, none                          n  4  worker  59.6 (49 to 93)  skeptic  29.7 (24 to 41)  both  92.3  lines  594  rungs with a code defect 1, defects 1
+39d, none                          n  4  worker  55.1 (36 to 90)  skeptic  35.6 (19 to 48)  both  88.4  lines  640  rungs with a code defect 1, defects 1
+40, part                           n  1  worker  92.4 (92 to 92)  skeptic  45.7 (46 to 46)  both 138.1  lines  536  rungs with a code defect 1, defects 1
+40, none                           n  3  worker  75.5 (69 to 107)  skeptic  33.6 (21 to 38)  both 109.2  lines  333  rungs with a code defect 2, defects 2
+40b, full                          n  1  worker  35.5 (36 to 36)  skeptic  19.1 (19 to 19)  both  54.6  lines 1529  rungs with a code defect 0, defects 0
+40b, none                          n  5  worker  79.1 (69 to 119)  skeptic  48.2 (29 to 92)  both 127.2  lines  646  rungs with a code defect 4, defects 8
+41, part                           n  5  worker 121.2 (102 to 162)  skeptic  21.8 (18 to 39)  both 141.5  lines  389  rungs with a code defect 1, defects 1
+41, none                           n  1  worker 115.8 (116 to 116)  skeptic  26.0 (26 to 26)  both 141.9  lines  373  rungs with a code defect 0, defects 0
+42, full                           n  4  worker  18.9 (11 to 28)  skeptic  57.5 (19 to 142)  both  77.0  lines  902  rungs with a code defect 2, defects 6
+42, none                           n  7  worker  30.5 (15 to 89)  skeptic  21.6 (10 to 79)  both  51.4  lines   82  rungs with a code defect 4, defects 4
+42b, none                          n  9  worker  64.7 (26 to 104)  skeptic  43.9 (20 to 69)  both 111.4  lines  174  rungs with a code defect 4, defects 5
+42c, full                          n  1  worker  38.1 (38 to 38)  skeptic  21.7 (22 to 22)  both  59.8  lines  115  rungs with a code defect 0, defects 0
+42c, none                          n 10  worker 108.2 (32 to 117)  skeptic  38.2 (15 to 126)  both 152.4  lines  322  rungs with a code defect 7, defects 14
+42d, part                          n  1  worker 344.9 (345 to 345)  skeptic 272.9 (273 to 273)  both 617.7  lines  839  rungs with a code defect 1, defects 3
+42d, none                          n 10  worker 202.4 (27 to 267)  skeptic  66.3 (11 to 198)  both 301.2  lines  301  rungs with a code defect 8, defects 15
+43, full                           n  6  worker  30.7 (13 to 67)  skeptic  17.5 (9 to 51)  both  46.7  lines  390  rungs with a code defect 1, defects 2
+full, worker, mean minutes: reading 5.1, apply 1.2, edits 1.0, builds 1.8, own_tests 8.8, checker_stages 2.8, big_runs 6.7, spec_pdf 0.5, report_record 3.5, other 0.0
+full, skeptic, mean minutes: reading 6.4, apply 0.5, edits 1.6, builds 0.8, own_tests 9.6, checker_stages 1.6, big_runs 14.6, spec_pdf 0.3, report_record 3.2, other 0.0
+part, 41, worker, mean minutes: reading 15.4, apply 0.5, edits 2.5, builds 4.0, own_tests 22.2, checker_stages 1.9, big_runs 71.9, spec_pdf 0.0, report_record 5.5, other 0.1
+part, 41, skeptic, mean minutes: reading 9.7, apply 0.2, edits 2.7, builds 0.4, own_tests 3.6, checker_stages 0.8, big_runs 2.9, spec_pdf 0.0, report_record 3.7, other 0.0
+none, without 42d, worker, mean minutes: reading 16.3, apply 0.0, edits 4.9, builds 3.7, own_tests 12.5, checker_stages 2.5, big_runs 27.6, spec_pdf 0.1, report_record 6.4, other 0.2
+none, without 42d, skeptic, mean minutes: reading 12.7, apply 0.0, edits 3.4, builds 0.8, own_tests 8.9, checker_stages 0.6, big_runs 10.9, spec_pdf 0.1, report_record 5.2, other 0.0
+none, without 42d: last commit of code at 37, after it 34 minutes (medians, 57 rungs)
