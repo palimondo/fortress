@@ -1,5 +1,7 @@
 # A document for the curator's yes opens with what it changes: a draft change to the coordinator skill, 2026-12-19
 
+**Dropped by the curator,** 2026-12-22, 12:31 UTC, with its sister draft: "they achieve nothing and just blow the skill" (review-queue item 706). Nothing of it is in the skill.
+
 ## What the change achieves
 
 The curator will find the purpose of a change and the options of its ask in the linked document itself, without the chat message. The proposed rule gives that document a fixed order. First, it says in plain words what the recommended option achieves and what it changes in practice. Then it gives the options, as the ask numbers them, how they weigh, and the recommendation. The exact words, passage by passage, come last.

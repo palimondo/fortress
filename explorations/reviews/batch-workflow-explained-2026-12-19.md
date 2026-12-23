@@ -2,6 +2,12 @@
 
 For the curator, at your request of 09:34 UTC on 2026-12-19. Written from the tree at `0adc43b36e`: the batch script `explorations/coordinator/climb-batch-workflow.js` with batch 42b's block spliced in, its manual `climb-batch-workflow.md`, the skills, and the transcript scout's timeline `explorations/reviews/p102-test-first-2026-12-18.md`. "Script:N" below is a line of the batch script. Corrected later that day, after your correction of 10:45 UTC ("Corrected on 2026-12-19", below).
 
+## Where it stands, 2026-12-23
+
+- **This describes the batch script as it was up to climb batch 43.** Since then the script was rebuilt: each role's instructions stand in a file of their own under `explorations/coordinator/batch-roles/`, cut to what the role needs, and the script holds only the course of a run (`workflow-redesign-2026-12-23/REPORT.md`, section 8). For how a run goes today, read the manual, `coordinator/climb-batch-workflow.md`.
+- **The question of this report, where the roles' rules live, is answered:** in those files, by the curator's word of 12-23. What no skill holds stands there; what the skill holds is not said again.
+- What still helps here: the plain account of what a workflow, an agent and a role are, and the count of the rules that the old texts had added.
+
 ## Corrected on 2026-12-19
 
 *This report gave as yours a "hold" of 17 December: that every change to the batch script waits for your yes to its exact words. It was the coordinator's reading of your answer to one ask. At 10:45 UTC today you corrected it: "I don't recall stating such a thing"; a launch go covers the whole batch, and only a serious issue stops it between runs. At 10:34 you had called the script's improvement "fully delegated to the coordinator", and said that the workflow prompts should not restate what the fortress-repo skill holds (`coordinator/HELD.md`, the line of 00:0x on 12-17 and the first line of 10:34 on 12-19). The lines below that rested on the hold are corrected in place.*

@@ -2,6 +2,8 @@
 
 # Proposal: a go covers the whole batch
 
+**Landed.** The coordinator skill holds the rule (`SKILL.md`, the glossary's "batch" and "The curator's role and decisions": "That go covers every run of the batch"). The words below are the draft.
+
 The curator's words, 2026-12-19:
 
 - 10:2x UTC: the workflow prompts should not restate what the `fortress-repo` skill holds. The prompt changes that followed a changed position should not have held run 2 for his approval.

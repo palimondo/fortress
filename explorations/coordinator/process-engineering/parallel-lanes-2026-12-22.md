@@ -4,6 +4,12 @@
 
 Written 2026-12-22 for the coordinating session, then the curator. It sets `args.lanes` of `climb-batch-workflow.js`. No command was run for it beyond reading transcripts and logs.
 
+## Where it stands, 2026-12-23
+
+- **Four at once, the rung workers too,** by the curator's word of 12-23. Climb batch 43's run 1 was the first to do so: four fit, with no agent's program killed for memory (`../../reviews/workflow-redesign-2026-12-23/REPORT.md`, section 7). So "three" for workers, below, is overtaken.
+- The lock for two 4 GB programs at once (the last section) was not needed and is not built. The rebuilt workflow keeps no log of the load; it asks once, at a run's end, whether the system killed a program.
+- What stays: eight is wrong; a timing beside other lanes compares only with one taken in the same window; the disk is a limit of its own.
+
 ## The answer
 
 - **The skeptics of run 4, now: `lanes: 4`.** Expect the eleven to take about two thirds of the time that two lanes would take, roughly 3 to 5 hours against 4 to 7. A fifth lane gains 15 minutes in one replay below and loses time in the other, with more kills for memory.
