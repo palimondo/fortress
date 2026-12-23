@@ -78,7 +78,37 @@ class CoercionOracle(traits: TraitTable,
 
   /** The `moreSpecific` relation; no less specific and unequal. */
   def moreSpecific(t: Type, u: Type): Boolean =
-    analyzer.answered("moreSpecific", t, u)(noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u)))
+    analyzer.answered("moreSpecific", t, u)(byElement(t, u) match {
+      case Some(es) => noLessSpecific(es) && !es.forall { case (a, b) => isTrue(analyzer.equivalent(a, b)) }
+      case None => noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u))
+    })
+
+  /**
+   * The elements of two tuples of one size, pair by pair, where each is a trait's type or self at
+   * one. Subtyping, exclusion and coercion of the tuples are then those of their elements, and a
+   * program asks of many tuples of parameter types made of a few types.
+   */
+  private def byElement(t: Type, u: Type): Option[List[(Type, Type)]] = {
+    // no such type is Bottom, below which a tuple is where one of its elements is
+    def ofTrait(e: Type) = e match {
+      case _: TraitType => true
+      case s: TraitSelfType => s.getNamed.isInstanceOf[TraitType]
+      case _ => false
+    }
+    (t, u) match {
+      case (STupleType(_, ts, None, Nil), STupleType(_, us, None, Nil))
+          if ts.size == us.size && ts.forall(ofTrait) && us.forall(ofTrait) => Some(ts.zip(us))
+      case _ => None
+    }
+  }
+
+  // The elements' answers make the tuples': a tuple is a subtype where each element is, two exclude
+  // each other where two elements do, one coerces to the other where it is no subtype and each
+  // element is substitutable (checkCoercionTuple), and no coercion is declared into a tuple to reject.
+  private def noLessSpecific(es: List[(Type, Type)]): Boolean =
+    es.forall { case (a, b) => substitutableFor(a, b) } &&
+      (es.forall { case (a, b) => isTrue(analyzer.subtype(a, b)) } ||
+       es.exists { case (a, b) => analyzer.definitelyExcludes(a, b) })
 
   /**
    * The `moreSpecific` relation on two declarations' arrows, compared on their
@@ -91,9 +121,9 @@ class CoercionOracle(traits: TraitTable,
   }
 
   /** The `noLessSpecific` relation. */
-  def noLessSpecific(t: Type, u: Type): Boolean =
+  def noLessSpecific(t: Type, u: Type): Boolean = byElement(t, u).map(noLessSpecific(_)).getOrElse(
     isTrue(analyzer.subtype(t, u)) ||
-      (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u))
+      (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u)))
 
   /**
    * Determines if T rejects U. A numeral coercion's domain, a numeral type,
