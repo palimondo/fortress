@@ -1,0 +1,9 @@
+#run	batch	why the script cannot tell
+wf_9777a563-c5e	repair	the repair batch's first launch, cut by the VM restart of 2026-09-18 23:22; no agent returned
+wf_aabc0cb2-d31	repair	the repair batch, relaunched; it has no gate/summary.txt
+wf_a29fd04b-a9a	1	climb batch 1's first launch, cut at 07:46 by an interrupt of the coordinator's turn
+wf_3b5a273c-a80	1	climb batch 1; it has no gate/summary.txt
+wf_776d7c2c-6c3	3	ended with the review still blocking; the coordinator landed the batch by hand at 04:36
+wf_eb47c103-304	5	climb batch 5's first launch, stopped at 12:07
+wf_2da3e152-2d5	6b	a second run of rung O, 6 minutes, stopped
+wf_cee35a67-7b3	38b	climb batch 38b's first run, its gate cut at 22:50 in step 7

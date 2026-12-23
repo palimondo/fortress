@@ -1,0 +1,52 @@
+#batch	step	part	count	seconds	note
+41	testFast	fast-library	86	199	the track's own clock
+41	testFast	fast-othercompiler	263	287	the track's own clock
+41	testFast	fast-onelibrary	243	513	the track's own clock
+41	testFast	fast-compiler	2114	851	the track's own clock
+41	testFast	fast-misc	507	196	the sum of its suites' clocks, without the start of a JVM for each
+41	testSystem	shard 1	263	329	
+41	testSystem	shard 2	258	311	
+41	testSystem	shard 3	263	310	
+41	testSystem	shard 4	264	308	
+42	testFast	fast-library	86	194	the track's own clock
+42	testFast	fast-othercompiler	263	267	the track's own clock
+42	testFast	fast-onelibrary	250	497	the track's own clock
+42	testFast	fast-compiler	2146	787	the track's own clock
+42	testFast	fast-misc	515	191	the sum of its suites' clocks, without the start of a JVM for each
+42	testSystem	shard 1	279	272	
+42	testSystem	shard 2	264	258	
+42	testSystem	shard 3	277	241	
+42	testSystem	shard 4	264	235	
+42b	testFast	fast-othercompiler	105	196	the track's own clock
+42b	testFast	fast-library	69	206	the track's own clock
+42b	testFast	fast-compiler	1688	665	the track's own clock
+42b	testFast	fast-onelibrary	892	908	the track's own clock
+42b	testFast	fast-misc	515	214	the sum of its suites' clocks, without the start of a JVM for each
+42b	testSystem	shard 1	272	296	
+42b	testSystem	shard 2	275	279	
+42b	testSystem	shard 3	274	276	
+42b	testSystem	shard 4	268	270	
+42c	testFast	fast-othercompiler	105	222	the track's own clock
+42c	testFast	fast-library	69	241	the track's own clock
+42c	testFast	fast-compiler	1697	802	the track's own clock
+42c	testFast	fast-onelibrary	892	1503	the track's own clock
+42c	testFast	fast-misc	515	252	the sum of its suites' clocks, without the start of a JVM for each
+42c	testSystem	shard 1	271	467	
+42c	testSystem	shard 2	284	433	
+42c	testSystem	shard 3	280	427	
+42c	testSystem	shard 4	270	402	
+42c	step 7	prelude programs	16	59	one at a time; compile 45 s, run 4 s; from 14:18:03
+42c	step 7	one programs	466	3309	one at a time; compile 2627 s, run 588 s; from 14:26:23
+42c	step 7	one library build	14	499	before the first program of this lane
+42d	testFast	fast-othercompiler	105	224	the track's own clock
+42d	testFast	fast-library	69	236	the track's own clock
+42d	testFast	fast-compiler	1711	819	the track's own clock
+42d	testFast	fast-onelibrary	899	1451	the track's own clock
+42d	testFast	fast-misc	515	261	the sum of its suites' clocks, without the start of a JVM for each
+42d	testSystem	shard 1	279	488	
+42d	testSystem	shard 2	284	460	
+42d	testSystem	shard 3	285	456	
+42d	testSystem	shard 4	274	447	
+42d	step 7	prelude programs	19	69	one at a time; compile 55 s, run 1 s; from 17:50:15
+42d	step 7	one programs	489	3084	one at a time; compile 2430 s, run 526 s; from 17:58:13
+42d	step 7	one library build	14	478	before the first program of this lane

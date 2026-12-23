@@ -1,0 +1,167 @@
+#batch	stage	start	end	workers	calls	who
+repair	rung-phase	2026-09-18T22:57:14	2026-09-19T02:22:22	0	0	
+repair	gate 1	2026-09-19T03:01:15	2026-09-19T03:17:24	0	0	
+1	rung-phase	2026-09-19T07:15:21	2026-09-19T10:32:48	3	14	Review the repair batch's process; Audit C4 for parallelism and shared writes; Audit test discipline across the climbs
+1	gate 1	2026-09-19T11:07:15	2026-09-19T11:33:49	0	0	
+2	rung-phase	2026-09-20T05:29:42	2026-09-20T07:13:53	1	2	Post-mortem follow-ups on Opus
+2	gate 1	2026-09-20T07:59:45	2026-09-20T08:25:10	0	0	
+2	gate 2	2026-09-20T09:17:21	2026-09-20T09:51:02	0	0	
+2	gate 3	2026-09-20T10:17:22	2026-09-20T10:39:52	0	0	
+3	rung-phase	2026-09-22T18:52:43	2026-09-22T23:45:45	2	23	Gather the multiple-instantiation exclusion question; Probe call-site dispatch and per-trait route size
+3	gate 1	2026-09-23T00:21:36	2026-09-23T00:43:19	0	0	
+3.5	rung-phase	2026-09-24T00:13:22	2026-09-24T02:33:55	0	0	
+3.5	gate 1	2026-09-24T03:00:54	2026-09-24T03:20:27	0	0	
+3.5	gate 2	2026-09-24T04:28:14	2026-09-24T04:46:57	0	0	
+4	rung-phase	2026-09-26T01:31:13	2026-09-26T05:30:02	1	4	Nine steps on S2, refused spec examples
+4	gate 1	2026-09-26T06:07:24	2026-09-26T06:32:01	1	4	Nine steps on S2, refused spec examples
+4	gate 2	2026-09-26T06:36:08	2026-09-26T06:57:57	1	4	Nine steps on S2, refused spec examples
+5	rung-phase	2026-09-26T11:10:15	2026-09-26T15:49:18	1	5	Fable judgement on SUM replacement
+5	gate 1	2026-09-26T16:19:42	2026-09-26T16:39:36	0	0	
+5	gate 2	2026-09-26T17:31:55	2026-09-26T17:51:29	0	0	
+6	rung-phase	2026-09-26T23:16:55	2026-09-27T05:11:34	1	1	Fable: healthy record keeping
+6	gate 1	2026-09-27T05:52:46	2026-09-27T06:10:50	2	9	Per-rung FACTS extraction for batch agents; Refresh territory map's stale sections
+6	gate 2	2026-09-27T07:27:05	2026-09-27T07:46:04	1	5	Build mission briefings and skeptic checks
+6b	rung-phase	2026-09-27T08:42:57	2026-09-27T12:55:05	4	27	Answer 11: distance on flat tree; Plan the repair batch 6.5; Triage the 1.7K checker errors; Triage the 1.7K checker errors (relaunch)
+6b	gate 1	2026-09-27T13:12:29	2026-09-27T13:40:06	0	0	
+6b	gate 2	2026-09-27T14:15:50	2026-09-27T14:34:41	0	0	
+7	rung-phase	2026-09-27T19:49:23	2026-09-28T01:52:50	3	23	Draft the ranges batch record; Decision D's diff for C4's vocabulary; Draft batch N's record
+7	gate 1	2026-09-28T02:34:29	2026-09-28T02:55:46	0	0	
+7	gate 2	2026-09-28T03:36:08	2026-09-28T03:57:26	0	0	
+7R	rung-phase	2026-09-28T04:32:39	2026-09-28T09:24:55	3	17	Run batch 7b's probes P1, P2, P4, P5; Nine steps on AnyIntegral's comprises clause; Batch N's probe K (walk rule shadow)
+7R	gate 1	2026-09-28T10:01:28	2026-09-28T10:35:14	0	0	
+7R	gate 2	2026-09-28T11:27:36	2026-09-28T11:51:32	0	0	
+7C	rung-phase	2026-09-28T12:22:20	2026-09-28T14:27:33	2	7	Evidence for two questions before N; Soundness check of option 2
+7C	gate 1	2026-09-28T15:00:10	2026-09-28T15:24:51	1	1	Prepare batch 6.5 run 1 for launch
+7C	gate 2	2026-09-28T16:15:37	2026-09-28T16:40:21	0	0	
+6.5	rung-phase	2026-09-28T17:08:51	2026-09-28T19:04:53	1	4	Row 488 probe before batch N
+6.5	gate 1	2026-09-28T19:47:21	2026-09-28T20:21:13	3	9	Nine steps on PLAN item 30; Fable judgement on PLAN item 26; Fable judgement on PLAN item 30
+6.5	gate 2	2026-09-28T21:41:13	2026-09-28T22:05:05	0	0	
+N	rung-phase	2026-09-28T22:56:53	2026-09-29T05:37:09	0	0	
+N	gate 1	2026-09-29T06:52:21	2026-09-29T07:20:19	0	0	
+N	gate 2	2026-09-29T08:45:58	2026-09-29T08:47:40	0	0	
+6.5b	rung-phase	2026-09-29T09:52:07	2026-09-29T14:24:30	3	27	Combined review of batch N's first run; Build the review's batch-script changes; Switch-over natives shape probe
+6.5b	gate 1	2026-09-29T15:20:18	2026-09-29T16:02:30	1	15	Array design clean list of ways
+7b	rung-phase	2026-09-29T22:52:08	2026-09-30T06:43:18	3	8	Clean landed batches' committed scratch; Fable check of consolidations and scripts; Fable review of the cleanup strategy
+7b	gate 1	2026-09-30T07:36:54	2026-09-30T08:04:22	0	0	
+8	rung-phase	2026-10-02T12:55:34	2026-10-02T18:48:06	1	1	Fable: skeptic scope vs intent
+8	gate 1	2026-10-02T19:25:54	2026-10-02T19:52:05	1	3	Archaeology: skeptic role and shared cache
+8	gate 2	2026-10-02T20:00:27	2026-10-02T20:24:54	0	0	
+9	rung-phase	2026-10-02T21:38:35	2026-10-03T02:10:13	1	11	Probe P1: F-bounded instance in walk
+9	gate 1	2026-10-03T02:41:44	2026-10-03T03:11:11	1	11	Probe P1: F-bounded instance in walk
+10	rung-phase	2026-10-03T05:27:09	2026-10-03T09:48:15	5	18	Probe P1 (relaunch); Fold the blinded cache improvements into seeding; Design batch 10's workflow from goals (Fable); Write the content-only brief for blind designs; Blind design of batch 10's workflow (Opus)
+10	gate 1	2026-10-03T10:24:00	2026-10-03T10:53:56	0	0	
+11	rung-phase	2026-10-08T23:42:11	2026-10-09T03:02:18	0	0	
+11	gate 1	2026-10-09T03:35:19	2026-10-09T03:58:31	0	0	
+12	rung-phase	2026-10-09T10:04:17	2026-10-09T13:34:58	0	0	
+12	gate 1	2026-10-09T14:06:41	2026-10-09T14:35:22	0	0	
+13	rung-phase	2026-10-09T16:40:32	2026-10-09T21:49:40	1	15	Measure self-type checker rule shadow
+13	gate 1	2026-10-09T22:26:22	2026-10-09T22:55:47	0	0	
+14	rung-phase	2026-10-14T00:52:54	2026-10-14T04:32:07	0	0	
+14	gate 1	2026-10-14T04:56:31	2026-10-14T05:29:44	0	0	
+15	rung-phase	2026-10-14T10:53:08	2026-10-14T14:51:33	0	0	
+15	gate 1	2026-10-14T15:13:11	2026-10-14T15:51:16	0	0	
+16	rung-phase	2026-10-16T10:02:49	2026-10-16T17:15:24	3	58	Probe P1: the integer power; Measure the where-clause errors; Probe: String's pairs and operators
+16	gate 1	2026-10-16T17:46:07	2026-10-16T18:09:52	1	8	Probe the team's generic distribute
+17	rung-phase	2026-10-17T13:29:14	2026-10-17T17:27:02	0	0	
+17	gate 1	2026-10-17T17:58:06	2026-10-17T18:19:17	0	0	
+18	rung-phase	2026-10-18T00:46:31	2026-10-18T03:00:54	0	0	
+18	gate 1	2026-10-18T03:25:06	2026-10-18T03:45:34	0	0	
+18	gate 2	2026-10-18T04:19:22	2026-10-18T04:37:03	0	0	
+19	rung-phase	2026-10-20T00:37:14	2026-10-20T02:35:24	1	2	Ways for the distance's array sites
+19	gate 1	2026-10-20T02:54:54	2026-10-20T03:15:08	0	0	
+20	rung-phase	2026-10-20T07:07:46	2026-10-20T08:25:19	0	0	
+20	gate 1	2026-10-20T08:50:27	2026-10-20T09:12:00	0	0	
+21	rung-phase	2026-10-23T13:31:41	2026-10-23T16:29:11	0	0	
+21	gate 1	2026-10-23T17:10:08	2026-10-23T17:33:27	0	0	
+21b	rung-phase	2026-10-23T20:05:34	2026-10-23T22:31:42	1	8	Probe: code generation over the one library
+21b	gate 1	2026-10-23T23:18:21	2026-10-23T23:40:07	0	0	
+22	rung-phase	2026-10-24T02:00:29	2026-10-24T03:28:49	0	0	
+22	gate 1	2026-10-24T04:09:36	2026-10-24T04:30:47	0	0	
+22c	rung-phase	2026-10-29T22:13:23	2026-10-30T01:07:46	1	1	Scout: did he already answer P-58
+22c	gate 1	2026-10-30T01:52:10	2026-10-30T02:17:29	0	0	
+23	rung-phase	2026-10-30T04:00:51	2026-10-30T05:31:42	0	0	
+23	gate 1	2026-10-30T06:26:20	2026-10-30T06:51:04	0	0	
+24	rung-phase	2026-10-31T11:10:38	2026-10-31T15:04:15	0	0	
+24	gate 1	2026-10-31T15:40:49	2026-10-31T16:04:49	0	0	
+25	rung-phase	2026-11-02T23:03:51	2026-11-03T02:31:41	0	0	
+25	gate 1	2026-11-03T03:24:35	2026-11-03T03:48:04	0	0	
+26	rung-phase	2026-11-05T20:16:53	2026-11-05T21:31:58	0	0	
+26	gate 1	2026-11-05T22:19:01	2026-11-05T22:39:50	0	0	
+27	rung-phase	2026-11-07T06:35:16	2026-11-07T09:35:36	0	0	
+27	gate 1	2026-11-07T10:25:16	2026-11-07T10:26:04	0	0	
+27	gate 2	2026-11-07T11:37:08	2026-11-07T11:54:49	0	0	
+28	rung-phase	2026-11-08T02:32:25	2026-11-08T07:27:41	0	0	
+28	gate 1	2026-11-08T08:20:59	2026-11-08T08:43:31	1	7	Study literals' representation and equivalence
+29	rung-phase	2026-11-09T01:23:35	2026-11-09T06:51:37	0	0	
+29	gate 1	2026-11-09T07:56:33	2026-11-09T08:21:42	0	0	
+29b	rung-phase	2026-11-09T20:45:06	2026-11-09T23:17:21	0	0	
+29b	gate 1	2026-11-10T00:12:17	2026-11-10T00:35:49	0	0	
+30	rung-phase	2026-11-10T08:40:55	2026-11-10T11:35:05	0	0	
+30	gate 1	2026-11-10T12:21:42	2026-11-10T12:41:13	1	1	Units and typed pipeline sketch
+32	rung-phase	2026-11-15T23:26:09	2026-11-16T04:23:03	1	1	Record worker for P-178
+32	gate 1	2026-11-16T05:08:58	2026-11-16T05:33:41	0	0	
+31	rung-phase	2026-11-17T00:05:19	2026-11-17T02:43:15	0	0	
+31	gate 1	2026-11-17T03:26:55	2026-11-17T03:47:59	0	0	
+31	gate 2	2026-11-17T04:04:00	2026-11-17T04:24:17	0	0	
+31b	rung-phase	2026-11-17T06:54:23	2026-11-17T09:09:31	0	0	
+31b	gate 1	2026-11-17T09:50:46	2026-11-17T10:15:47	0	0	
+33	rung-phase	2026-11-17T17:42:37	2026-11-17T21:22:47	0	0	
+33	gate 1	2026-11-17T22:08:35	2026-11-17T22:33:23	2	8	Review ways to cut transaction checks; Add the compiled path to arrays page
+33b	rung-phase	2026-11-18T02:10:28	2026-11-18T05:24:14	0	0	
+33b	gate 1	2026-11-18T06:05:26	2026-11-18T06:27:27	0	0	
+34	rung-phase	2026-11-20T14:49:05	2026-11-20T17:46:23	3	4	Answer the handover's questions at source; Survey JVM HPC state of the art; Check the speed roadmap's claims at source
+34	gate 1	2026-11-20T18:42:00	2026-11-20T19:10:53	0	0	
+34b	rung-phase	2026-11-20T22:05:00	2026-11-20T23:58:30	0	0	
+34b	gate 1	2026-11-21T00:39:35	2026-11-21T01:09:35	0	0	
+35	rung-phase	2026-11-23T09:59:46	2026-11-23T12:10:22	0	0	
+35	gate 1	2026-11-23T12:48:38	2026-11-23T13:13:30	0	0	
+35	gate 2	2026-11-23T14:05:04	2026-11-23T14:29:48	0	0	
+35b	rung-phase	2026-11-23T17:50:12	2026-11-23T19:59:45	0	0	
+35b	gate 1	2026-11-23T20:35:40	2026-11-23T20:58:08	0	0	
+36	rung-phase	2026-11-24T01:57:28	2026-11-24T05:31:00	0	0	
+36	gate 1	2026-11-24T06:11:27	2026-11-24T06:44:50	0	0	
+36b	rung-phase	2026-11-29T17:58:43	2026-11-29T20:00:09	2	3	Plan climb batch 37: the small defects; Fable check of climb batch 37's record
+36b	gate 1	2026-11-29T20:50:32	2026-11-29T21:37:21	0	0	
+37	rung-phase	2026-11-29T23:15:41	2026-11-30T01:55:49	0	0	
+37	gate 1	2026-11-30T02:39:50	2026-11-30T03:26:43	0	0	
+37b	rung-phase	2026-11-30T04:32:20	2026-11-30T06:41:53	3	23	The DSL parser: generated at every run, or reused?; Bounds check on native arrays: the team's design and the cost; Row 932: repair at the store
+37b	gate 1	2026-11-30T07:30:48	2026-11-30T08:19:19	0	0	
+38	rung-phase	2026-12-07T02:22:38	2026-12-07T06:04:28	0	0	
+38	gate 1	2026-12-07T06:53:25	2026-12-07T07:42:23	0	0	
+38	gate 2	2026-12-07T08:30:52	2026-12-07T09:00:38	0	0	
+38	gate 3	2026-12-07T09:02:26	2026-12-07T09:28:29	0	0	
+38	gate 4	2026-12-07T09:45:46	2026-12-07T10:39:31	0	0	
+38b	rung-phase	2026-12-07T17:33:39	2026-12-08T01:08:18	0	0	
+38b	gate 1	2026-12-07T22:21:33	2026-12-07T22:49:44	0	0	
+38b	gate 2	2026-12-08T01:57:07	2026-12-08T02:26:15	0	0	
+38b	gate 3	2026-12-08T02:27:43	2026-12-08T02:47:19	0	0	
+38c	rung-phase	2026-12-08T05:13:06	2026-12-08T08:09:55	2	19	Probes for item 636; Audit of numerals at every place
+38c	gate 1	2026-12-08T08:48:08	2026-12-08T09:26:01	0	0	
+39	rung-phase	2026-12-08T23:04:24	2026-12-09T03:43:57	3	55	Fable: canonical shortest microGPT; Probe B: R-1172's loaders; Probe A: walls behind batch 39
+39	gate 1	2026-12-09T04:26:16	2026-12-09T04:36:55	0	0	
+39	gate 2	2026-12-09T04:37:42	2026-12-09T05:17:00	0	0	
+39b	rung-phase	2026-12-09T08:07:14	2026-12-09T12:37:30	0	0	
+39b	gate 1	2026-12-09T13:17:54	2026-12-09T14:05:32	0	0	
+39b	gate 2	2026-12-09T14:39:43	2026-12-09T15:01:17	0	0	
+39c	rung-phase	2026-12-09T18:21:30	2026-12-09T21:43:29	0	0	
+39c	gate 1	2026-12-09T22:23:10	2026-12-09T23:06:34	0	0	
+39d	rung-phase	2026-12-10T02:47:03	2026-12-10T06:04:24	0	0	
+39d	gate 1	2026-12-10T07:05:40	2026-12-10T08:11:14	0	0	
+40	rung-phase	2026-12-10T10:59:24	2026-12-10T15:05:09	1	9	Investigate walk check slowdown
+40	gate 1	2026-12-10T15:45:09	2026-12-10T16:31:13	0	0	
+40b	rung-phase	2026-12-10T21:58:45	2026-12-11T04:49:35	0	0	
+40b	gate 1	2026-12-11T05:31:29	2026-12-11T06:28:03	1	40	Probe compiled C4 and C5 time breakdown
+40b	gate 2	2026-12-11T07:24:50	2026-12-11T09:22:55	7	172	Probe compiled C4 and C5 time breakdown; Harvest the prelude before the switch-over; Probe C5's compiled wall R-1436; Probe C4's compiled wall R-1435; Probe an unboxed double store for RR64; Probe the APL program's compiled walls; Probe the naive costs of the run times
+40b	gate 3	2026-12-11T09:23:20	2026-12-11T10:00:32	5	136	Probe compiled C4 and C5 time breakdown; Probe C4's compiled wall R-1435; Probe an unboxed double store for RR64; Probe the APL program's compiled walls; Probe the naive costs of the run times
+41	rung-phase	2026-12-12T01:21:41	2026-12-12T08:50:13	2	52	Run unboxing probe, slice 3; Run unboxing probe, slice H
+41	gate 1	2026-12-12T09:34:47	2026-12-12T10:37:05	1	14	Probe size-proven bounds-check removal
+42	rung-phase	2026-12-18T14:21:48	2026-12-18T21:27:03	1	1	Cold read: test-first rule change
+42	gate 1	2026-12-18T22:20:08	2026-12-18T22:30:52	0	0	
+42	gate 2	2026-12-18T22:34:16	2026-12-18T23:15:10	0	0	
+42b	rung-phase	2026-12-19T06:35:39	2026-12-19T14:34:29	0	0	
+42b	gate 1	2026-12-19T15:22:13	2026-12-19T16:29:48	0	0	
+42c	rung-phase	2026-12-19T21:26:03	2026-12-20T10:27:18	2	13	Fold Fable readings into link design; Research items 21 and 281
+42c	gate 1	2026-12-20T11:35:27	2026-12-20T13:19:07	0	0	
+42c	gate 2	2026-12-20T13:34:16	2026-12-20T15:26:47	0	0	
+42d	rung-phase	2026-12-20T22:33:51	2026-12-22T16:15:03	19	128	Bring F-570 in line with the oracle; Probe the checker's slowdown; Analyze eight lanes against two; Technical debt: the checker; Technical debt: code generator; Technical debt: phases and driver; Technical debt: run time and loader; Merge the four debt reviews; Record the reviews' defects and corrections; Review the disk caches' architecture; Representation design against all types; Design note on
+42d	gate 1	2026-12-22T17:08:24	2026-12-22T18:53:36	2	6	Prepare the demos and suites correction; Draft the shorter numeral question

@@ -1,0 +1,171 @@
+#utc	kind	what	run	args
+2026-09-18T22:57:11	batch	launch	wf_9777a563-c5e	{"base": "49ee5e91"}
+2026-09-18T23:28:32	batch	launch	wf_aabc0cb2-d31	{"base": "49ee5e91"}
+2026-09-19T07:15:15	batch	launch	wf_a29fd04b-a9a	{"base": "cb242a2d8"}
+2026-09-19T08:23:55	stop	stop	wf_a29fd04b-a9a	task wlp1xhwl7
+2026-09-19T08:24:08	batch	launch	wf_3b5a273c-a80	{"base": "cb242a2d8"}
+2026-09-20T05:29:38	batch	launch	wf_d1628adb-2ee	{"base": "8590d7a9e"}
+2026-09-22T18:52:40	batch	launch	wf_776d7c2c-6c3	{"base": "d610695c0c014001687e528fa9fd99078db6ea76"}
+2026-09-24T00:13:19	batch	launch	wf_207012c9-0ef	{"base": "abdfbb2db"}
+2026-09-26T01:31:10	batch	launch	wf_f54d0e4b-63d	{"base": "47437c65f"}
+2026-09-26T11:10:12	batch	launch	wf_eb47c103-304	{"base": "6030e4b36"}
+2026-09-26T12:09:24	stop	stop	wf_eb47c103-304	task wosgu8wr6
+2026-09-26T12:12:57	batch	launch	wf_88172730-ebe	{"base": "6030e4b36"}
+2026-09-26T23:16:53	batch	launch	wf_b262c534-337	{"base": "e5414f5bf"}
+2026-09-27T08:42:31	batch	launch	wf_08949b8a-a21	{"base": "5c368175f"}
+2026-09-27T12:12:15	batch	launch	wf_2da3e152-2d5	{"base": "5c368175f"}
+2026-09-27T12:18:11	stop	stop	wf_2da3e152-2d5	task wo088sj32
+2026-09-27T12:18:20	batch	resume	wf_08949b8a-a21	{"base": "5c368175f"}
+2026-09-27T19:49:20	batch	launch	wf_8a018276-f71	{"base": "ff1649cea772527313aad8b1fe4d7f686874dfb3"}
+2026-09-28T04:32:36	batch	launch	wf_568733d7-19c	{"base": "26c5d3dd7e436ff3b200d32346f92b8f1af1a33e"}
+2026-09-28T07:38:03	batch	resume	wf_568733d7-19c	{"base": "26c5d3dd7e436ff3b200d32346f92b8f1af1a33e"}
+2026-09-28T12:22:15	batch	launch	wf_5c4d7157-2e7	{"base": "715816bdd9672c9947a8e565279e86c4c36b9577"}
+2026-09-28T17:07:58	batch	launch		{"base": "b797d803710cc1860a6986fc42c9aa0b9fa0178e"}
+2026-09-28T17:08:47	batch	launch	wf_fa14416d-889	{"base": "b797d803710cc1860a6986fc42c9aa0b9fa0178e"}
+2026-09-28T20:34:33	batch	resume	wf_fa14416d-889	{"base": "b797d8037"}
+2026-09-28T20:35:12	stop	stop	wf_fa14416d-889	task wa6mft4mg
+2026-09-28T20:35:32	batch	resume	wf_fa14416d-889	{"base": "b797d803710cc1860a6986fc42c9aa0b9fa0178e"}
+2026-09-28T20:35:46	stop	stop	wf_fa14416d-889	task wqmwn0nla
+2026-09-28T22:56:50	batch	launch	wf_4ba3c084-2b3	{"base": "bce66f1fa9179dc309e10c09a76e7ad83ed64fb3"}
+2026-09-29T08:45:26	batch	resume	wf_4ba3c084-2b3	{"base": "bce66f1fa9179dc309e10c09a76e7ad83ed64fb3"}
+2026-09-29T08:47:40	stop	stop	wf_4ba3c084-2b3	task wnmwlefx4
+2026-09-29T09:26:44	batch	resume	wf_4ba3c084-2b3	{"base": "bce66f1fa9179dc309e10c09a76e7ad83ed64fb3"}
+2026-09-29T09:32:33	batch	resume	wf_4ba3c084-2b3	{"base": "bce66f1fa9179dc309e10c09a76e7ad83ed64fb3"}
+2026-09-29T09:52:04	batch	launch	wf_07b95462-a7d	{"base": "382b9fe7f225607a8e4f39df7d8c4a441be6b832"}
+2026-09-29T14:40:22	batch	resume	wf_07b95462-a7d	{"base": "382b9fe7f225607a8e4f39df7d8c4a441be6b832"}
+2026-09-29T22:52:04	batch	launch	wf_61521277-479	{"base": "811053f15786c218dd4a81e8f07a58a0af76f732"}
+2026-09-30T00:00:09	batch	resume	wf_61521277-479	{"base": "811053f15786c218dd4a81e8f07a58a0af76f732"}
+2026-09-30T04:45:07	batch	resume	wf_61521277-479	{"base": "811053f15786c218dd4a81e8f07a58a0af76f732"}
+2026-10-02T12:55:32	batch	launch	wf_603242ca-111	{"base": "493b4076f399e1952bfc2e7c26f1a34af4575a66"}
+2026-10-02T21:38:33	batch	launch	wf_f747fd3e-9e4	{"base": "fa14a190cf9721f4197cbafc160221a0d20660e5", "baseBuild": "/home/user/fortress-base9"}
+2026-10-02T23:37:19	batch	resume	wf_f747fd3e-9e4	{"base": "fa14a190cf9721f4197cbafc160221a0d20660e5", "baseBuild": "/home/user/fortress-base9"}
+2026-10-03T05:27:07	batch	launch	wf_d5ec6194-bcc	{"base": "9c9e823d56144771e4dcc1ee75de1f13132898b1", "baseBuild": "/home/user/fortress-base10"}
+2026-10-08T23:42:00	batch	launch	wf_88561d30-63b	{"base": "83b1cae784df32aac95d9b2c518466583423b092", "baseBuild": "/home/user/fortress-base11"}
+2026-10-09T10:04:15	batch	launch	wf_7814a5bc-549	{"base": "7fa767d482d33377c858dd2be75f6077a759e2cf", "baseBuild": "/home/user/fortress-base12"}
+2026-10-09T16:40:30	batch	launch	wf_33c4de68-284	{"base": "a1a75716a692f7759eaedc981933a34a0102abd7", "baseBuild": "/home/user/fortress-base13"}
+2026-10-09T20:47:10	batch	resume	wf_33c4de68-284	{"base": "a1a75716a692f7759eaedc981933a34a0102abd7", "baseBuild": "/home/user/fortress-base13"}
+2026-10-14T00:52:51	batch	launch	wf_b9a8001b-541	{"base": "5bf8a7c84f313b1ee292de26081238a02b9a8d50", "baseBuild": "/home/user/fortress-base14"}
+2026-10-14T10:53:05	batch	launch	wf_34063069-0ff	{"base": "ee1aa1a95524ad9c3952462f665632deff844bbb", "baseBuild": "/home/user/fortress-base15"}
+2026-10-16T10:02:45	batch	launch	wf_46ebb338-7a8	{"base": "528438ac56f94b74a5fa407c06743d2f5a138426", "baseBuild": "/home/user/fortress-base16"}
+2026-10-16T11:17:00	batch	resume	wf_46ebb338-7a8	{"base": "528438ac56f94b74a5fa407c06743d2f5a138426", "baseBuild": "/home/user/fortress-base16"}
+2026-10-17T13:29:07	batch	launch	wf_3d858dc3-530	{"base": "3aea3da53f57c9062d2b9a9bab4e5d14060a088f", "baseBuild": "/home/user/fortress-base17"}
+2026-10-18T00:46:27	batch	launch	wf_f345f475-9ae	{"base": "db8fecd2223da41a003789bca924c27bde74c726", "baseBuild": "/home/user/fortress-base18"}
+2026-10-20T00:37:10	batch	launch	wf_2408885e-820	{"base": "612869b4a2934caf40cd17a7afcf2ab149fc9252", "baseBuild": "/home/user/fortress-base19"}
+2026-10-20T00:43:51	batch	resume	wf_2408885e-820	{"base": "612869b4a2934caf40cd17a7afcf2ab149fc9252", "baseBuild": "/home/user/fortress-base19"}
+2026-10-20T07:07:35	batch	launch	wf_4cf8e3cb-bf5	{"base": "97ccd5f1f9f8ae69c2c9ff4f3dfca7c7fd102059", "baseBuild": "/home/user/fortress-base20"}
+2026-10-23T13:31:35	batch	launch	wf_225c8ddd-913	{"base": "00f2e1bdc5350b7590e4179e1b04bf6580d915f3", "baseBuild": "/home/user/fortress-base21"}
+2026-10-23T20:05:26	batch	launch	wf_db1dda0a-97d	{"base": "aa5c67d481ea9982f3af3a6a53685bc86801f454", "baseBuild": "/home/user/fortress-base21b"}
+2026-10-24T02:00:25	batch	launch	wf_5e692c7a-778	{"base": "64386618b3717aebade3662cb09483043825e124", "baseBuild": "/home/user/fortress-base22"}
+2026-10-29T22:13:10	batch	launch	wf_1a894dd6-45c	{"base": "c3c22817cba8d5a62523e2d7cb1ec19e474aaf84", "baseBuild": "/home/user/fortress-base23"}
+2026-10-30T04:00:37	batch	launch	wf_a81f810e-eb0	{"base": "3cd65381559c70308c2ffddd940ee6e2bd25cfdb", "baseBuild": "/home/user/fortress-base23"}
+2026-10-30T04:14:24	batch	resume	wf_a81f810e-eb0	{"base": "3cd65381559c70308c2ffddd940ee6e2bd25cfdb", "baseBuild": "/home/user/fortress-base23"}
+2026-10-30T05:48:09	batch	resume	wf_a81f810e-eb0	{"base": "3cd65381559c70308c2ffddd940ee6e2bd25cfdb", "baseBuild": "/home/user/fortress-base23"}
+2026-10-31T11:10:20	batch	launch	wf_fe6a0ece-c70	{"base": "b0f6cd6b7460389333cb7ad1b050b736f8f68e6e", "baseBuild": "/home/user/fortress-base23"}
+2026-11-02T00:59:46	landing	launch	wf_9284ce63-4a1	{"batch": "24", "base": "b0f6cd6b7", "landing": "25238e60c", "at": "43cd61b62"}
+2026-11-02T23:03:49	batch	launch	wf_3d220d41-726	{"base": "97a416b18c9fb39adfe90d396380b49b146c49b6", "baseBuild": "/home/user/fortress-base25"}
+2026-11-03T01:46:04	batch	resume	wf_3d220d41-726	{"base": "97a416b18c9fb39adfe90d396380b49b146c49b6", "baseBuild": "/home/user/fortress-base25"}
+2026-11-03T04:30:06	landing	launch	wf_c21ad72e-68c	{"batch": "25", "base": "97a416b18c9fb39adfe90d396380b49b146c49b6", "landing": "11d2d8764b6718d9d350621d753b3cb8c3e4211d"}
+2026-11-05T20:16:37	batch	launch	wf_d59166e9-114	{"base": "4d27fbcc5571f0157b3dfda3977b63430c66d701", "baseBuild": "/home/user/fortress-base26"}
+2026-11-05T23:29:22	landing	launch	wf_513fd6a7-1ae	{"batch": "26", "base": "4d27fbcc5", "landing": "a12ab5c60"}
+2026-11-07T06:34:48	batch	launch	wf_72601264-7dd	{"base": "ed8652dc08ecac3d713d9cc1611a1141ec9e0775", "baseBuild": "/home/user/fortress-base27"}
+2026-11-07T14:01:40	landing	launch	wf_7c0f91a7-62c	{"batch": "27", "base": "ed8652dc08ecac3d713d9cc1611a1141ec9e0775", "landing": "a2f0b5cf2"}
+2026-11-08T02:32:08	batch	launch	wf_e14c1b80-a93	{"base": "157323e51759f4a46423deab7c35990af7be5a9c", "baseBuild": "/home/user/fortress-base28"}
+2026-11-08T09:22:56	landing	launch	wf_4690d700-6c9	{"batch": "28", "base": "157323e51", "landing": "f56d6516"}
+2026-11-09T01:23:22	batch	launch	wf_110667e0-c4a	{"base": "b430f9f42800e98b0c9848edd654a78b0808dd15", "baseBuild": "/home/user/fortress-base29"}
+2026-11-09T09:30:29	landing	launch	wf_450f4ab6-51d	{"batch": "29", "base": "b430f9f42", "landing": "7daf51fe8"}
+2026-11-09T11:59:48	landing	resume	wf_450f4ab6-51d	{"batch": "29", "base": "b430f9f42", "landing": "7daf51fe8"}
+2026-11-09T20:44:55	batch	launch	wf_ab289a6d-124	{"base": "b5b0f82c139f07f5bc8f57903dbae6f471941655", "baseBuild": "/home/user/fortress-base30"}
+2026-11-10T01:15:59	landing	launch	wf_b5fa84b2-fbe	{"batch": "29b", "base": "b5b0f82c13", "landing": "a2be3e9e1d"}
+2026-11-10T08:40:38	batch	launch	wf_94bad6da-b78	{"base": "9d0147ff9ec4ef22e1849c6e421f6c8440e646b3", "baseBuild": "/home/user/fortress-base31"}
+2026-11-10T13:03:26	landing	launch	wf_bba18fa4-883	{"batch": "30", "base": "9d0147ff9e", "landing": "d89fc0fda4"}
+2026-11-10T13:53:13	landing	resume	wf_bba18fa4-883	{"batch": "30", "base": "9d0147ff9e", "landing": "d89fc0fda4"}
+2026-11-10T14:04:47	stop	stop	wf_bba18fa4-883	task wj4o21i40
+2026-11-13T22:23:45	landing	resume	wf_bba18fa4-883	{"batch": "30", "base": "9d0147ff9e", "landing": "d89fc0fda4"}
+2026-11-15T23:25:50	batch	launch	wf_16f35394-635	{"base": "db352c1776c5f13a0e2f9af31945ecde5396948e", "baseBuild": "/home/user/fortress-base33"}
+2026-11-16T01:27:23	batch	resume	wf_16f35394-635	{"base": "db352c1776c5f13a0e2f9af31945ecde5396948e", "baseBuild": "/home/user/fortress-base33"}
+2026-11-16T05:59:39	landing	launch	wf_f25357fb-f86	{"batch": "32", "base": "db352c1776", "landing": "567c36dadc"}
+2026-11-17T00:05:06	batch	launch	wf_dbc6b8c2-529	{"base": "c1ce2a35e1f1efabb59e0aaed9375994381512b3", "baseBuild": "/home/user/fortress-base35"}
+2026-11-17T02:22:22	batch	resume	wf_dbc6b8c2-529	{"base": "c1ce2a35e1f1efabb59e0aaed9375994381512b3", "baseBuild": "/home/user/fortress-base35"}
+2026-11-17T06:04:47	landing	launch	wf_0ba70a19-5f8	{"batch": "31", "base": "c1ce2a35e1f1efabb59e0aaed9375994381512b3", "landing": "7858d0e97bd767043ced03a0c7cf378c112886c2"}
+2026-11-17T06:54:17	batch	launch	wf_8ca4b98b-7c0	{"base": "647163a9c4beb5058075fb4864e679f830f95a6f", "baseBuild": "/home/user/fortress-base36"}
+2026-11-17T10:49:10	landing	launch	wf_f428fe5b-2d0	{"batch": "31b", "base": "647163a9c4beb5058075fb4864e679f830f95a6f", "landing": "00dd16a891126b4144b993f9f80ffca2972179c7"}
+2026-11-17T12:57:22	landing	resume	wf_f428fe5b-2d0	{"batch": "31b", "base": "647163a9c4beb5058075fb4864e679f830f95a6f", "landing": "00dd16a891126b4144b993f9f80ffca2972179c7"}
+2026-11-17T17:42:25	batch	launch	wf_6339efde-563	{"base": "1609258002b016489c96bd6e438389e89773b9eb", "baseBuild": "/home/user/fortress-base37"}
+2026-11-17T23:12:19	landing	launch	wf_d55ec738-a36	{"batch": "33", "base": "1609258002b016489c96bd6e438389e89773b9eb", "landing": "d3747846c1c3c3a28c6c32e78689576037fd0c99"}
+2026-11-18T00:59:43	landing	resume	wf_d55ec738-a36	{"batch": "33", "base": "1609258002b016489c96bd6e438389e89773b9eb", "landing": "d3747846c1c3c3a28c6c32e78689576037fd0c99"}
+2026-11-18T02:10:07	batch	launch	wf_1413c43f-684	{"base": "c799851472afc09b66e72d37e16f5a39e614ba5f", "baseBuild": "/home/user/fortress-base38"}
+2026-11-18T03:56:02	batch	resume	wf_1413c43f-684	{"base": "c799851472afc09b66e72d37e16f5a39e614ba5f", "baseBuild": "/home/user/fortress-base38"}
+2026-11-18T07:13:29	landing	launch	wf_42295207-c9a	{"batch": "33b", "base": "c799851472afc09b66e72d37e16f5a39e614ba5f", "landing": "ba3c7c876d63e82e91b95c531b3ecdf453a5fa1a"}
+2026-11-20T14:48:56	batch	launch	wf_b2847bd4-92c	{"base": "639eef1806f23bc580e9aa7c25f55e852d580644", "baseBuild": "/home/user/fortress-base40"}
+2026-11-20T17:08:15	batch	resume	wf_b2847bd4-92c	{"base": "639eef1806f23bc580e9aa7c25f55e852d580644", "baseBuild": "/home/user/fortress-base40"}
+2026-11-20T19:51:30	landing	launch	wf_df6b93cb-3bf	{"batch": "34", "base": "639eef1806f23bc580e9aa7c25f55e852d580644", "landing": "285efad8021dce9f3fa685ddc19a04660e0b69d5"}
+2026-11-20T22:04:45	batch	launch	wf_c13d405d-3be	{"base": "a1c244be36c0c79f2f478b6e56a9769bd756fedb", "baseBuild": "/home/user/fortress-base41"}
+2026-11-21T01:40:27	landing	launch	wf_a4427a24-bae	{"batch": "34b", "base": "a1c244be36c0c79f2f478b6e56a9769bd756fedb", "landing": "295c215c2cb888aef28fae364c32a8f40fef96c9"}
+2026-11-23T09:59:31	batch	launch	wf_363d0bfa-6d7	{"base": "13f4fdea7557b867c808d0c32af5dd2a03901f4b", "baseBuild": "/home/user/fortress-base42"}
+2026-11-23T15:02:41	landing	launch	wf_ec454fa0-c7d	{"batch": "35", "base": "13f4fdea7557b867c808d0c32af5dd2a03901f4b", "landing": "0a83a70498ed370f385a80b29c4324afd86d390a"}
+2026-11-23T16:09:33	landing	resume	wf_ec454fa0-c7d	{"batch": "35", "base": "13f4fdea7557b867c808d0c32af5dd2a03901f4b", "landing": "0a83a70498ed370f385a80b29c4324afd86d390a"}
+2026-11-23T17:50:01	batch	launch	wf_63ab85b2-667	{"base": "5a595515546edc5564515d4492ff4d44b5d07153", "baseBuild": "/home/user/fortress-base43"}
+2026-11-23T21:15:34	landing	launch	wf_0b1e2863-560	{"batch": "35b", "base": "5a595515546edc5564515d4492ff4d44b5d07153", "landing": "1caac80b3bfeb8fdf80c76aef6efed0e57a421a0"}
+2026-11-23T21:29:21	landing	resume	wf_0b1e2863-560	{"batch": "35b", "base": "5a595515546edc5564515d4492ff4d44b5d07153", "landing": "1caac80b3bfeb8fdf80c76aef6efed0e57a421a0"}
+2026-11-24T01:57:19	batch	launch	wf_5ccaf405-8a5	{"base": "b5a758846dd8695c25d13a5885088454fb02dae3", "baseBuild": "/home/user/fortress-wsuite"}
+2026-11-24T07:23:44	landing	launch	wf_b580ea72-15e	{"batch": "36", "base": "b5a758846dd8695c25d13a5885088454fb02dae3", "landing": "61b50cd34a4866113d7fa8665a5401cd1819f6a1"}
+2026-11-29T17:58:26	batch	launch	wf_9048e092-ffc	{"base": "557de08c7d8ad1545b3a89a4169417c55df74e22", "baseBuild": "/home/user/fortress-base36b"}
+2026-11-29T22:18:05	landing	launch	wf_3c1fc4f7-262	{"batch": "36b", "base": "557de08c7d8ad1545b3a89a4169417c55df74e22", "landing": "c1e4e3085505fd88dbd7faf26002661ac19ac8c9"}
+2026-11-29T23:15:26	batch	launch	wf_0d87741a-754	{"base": "44f8a2e307789f27f4b82be850d6521a29d548be", "baseBuild": "/home/user/fortress-base37"}
+2026-11-30T04:02:08	landing	launch	wf_0e466a41-3a5	{"batch": "37", "base": "44f8a2e307789f27f4b82be850d6521a29d548be", "landing": "5e0ff14a7a5089b5708c9e8327371f599d54a515"}
+2026-11-30T04:32:05	batch	launch	wf_aefc0d66-39d	{"base": "39d7718690aa330a46633730e5804a5f20e4cfd6", "baseBuild": "/home/user/fortress-base37b"}
+2026-11-30T05:15:47	batch	resume	wf_aefc0d66-39d	{"base": "39d7718690aa330a46633730e5804a5f20e4cfd6", "baseBuild": "/home/user/fortress-base37b"}
+2026-11-30T09:30:14	landing	launch	wf_d067de19-876	{"batch": "37b", "base": "39d7718690aa330a46633730e5804a5f20e4cfd6", "landing": "d56b64bcb0a84548ab18eaddc8b07f682c574eb1"}
+2026-12-05T19:47:19	landing	launch	wf_a7355a8a-91e	{"batch": "36b", "base": "557de08c7d8ad1545b3a89a4169417c55df74e22", "landing": "c1e4e3085505fd88dbd7faf26002661ac19ac8c9", "late": true}
+2026-12-05T21:01:24	landing	launch	wf_a738eee8-449	{"batch": "37", "base": "44f8a2e307789f27f4b82be850d6521a29d548be", "landing": "5e0ff14a7a5089b5708c9e8327371f599d54a515", "late": true}
+2026-12-05T22:24:59	landing	launch	wf_37e67b9a-050	{"batch": "37b", "base": "39d7718690aa330a46633730e5804a5f20e4cfd6", "landing": "d56b64bcb0a84548ab18eaddc8b07f682c574eb1", "late": true}
+2026-12-07T02:22:31	batch	launch	wf_69fd75ae-f60	{"base": "da7e3d7ebc2ea9bbc61b40fc52f37b5383803e53", "baseBuild": "/home/user/fortress-base38"}
+2026-12-07T08:14:11	batch	resume	wf_69fd75ae-f60	{"base": "da7e3d7ebc2ea9bbc61b40fc52f37b5383803e53", "baseBuild": "/home/user/fortress-base38"}
+2026-12-07T09:02:23	batch	resume	wf_69fd75ae-f60	{"base": "da7e3d7ebc2ea9bbc61b40fc52f37b5383803e53", "baseBuild": "/home/user/fortress-base38"}
+2026-12-07T11:14:36	landing	launch	wf_c1f4d79d-2fd	{"batch": "38", "base": "da7e3d7eb", "landing": "31a63ffb3"}
+2026-12-07T17:33:34	batch	launch	wf_cee35a67-7b3	{"base": "dc5a8bd2c61d3ee972a67f429153cbd9dfa71760", "baseBuild": "/home/user/fortress-base38b"}
+2026-12-07T17:39:57	batch	resume	wf_cee35a67-7b3	{"base": "dc5a8bd2c61d3ee972a67f429153cbd9dfa71760", "baseBuild": "/home/user/fortress-base38b"}
+2026-12-07T17:46:41	stop	stop	wf_cee35a67-7b3	task wi14r8fxh
+2026-12-07T17:46:43	batch	resume	wf_cee35a67-7b3	{"base": "dc5a8bd2c61d3ee972a67f429153cbd9dfa71760", "baseBuild": "/home/user/fortress-base38b"}
+2026-12-07T23:45:38	batch	launch	wf_a85d06bd-d57	{"base": "dc5a8bd2c61d3ee972a67f429153cbd9dfa71760", "baseBuild": "/home/user/fortress-base38b"}
+2026-12-08T02:27:40	batch	resume	wf_a85d06bd-d57	{"base": "dc5a8bd2c61d3ee972a67f429153cbd9dfa71760", "baseBuild": "/home/user/fortress-base38b"}
+2026-12-08T03:21:09	landing	launch	wf_512a26b1-af0	{"batch": "38b", "base": "dc5a8bd2c", "landing": "342b01da6"}
+2026-12-08T05:13:01	batch	launch	wf_5a58cec1-c1c	{"base": "bec5d583c4d0a4236250dd82b08d029f134efff4", "baseBuild": "/home/user/fortress-base38c"}
+2026-12-08T09:56:42	landing	launch	wf_303e7767-6a4	{"batch": "38c", "base": "bec5d583c4", "landing": "7a2a4bde82"}
+2026-12-08T23:04:19	batch	launch	wf_97c3708e-7ca	{"base": "d503b733f29d7f3df06653c40233f484219a9623", "baseBuild": "/home/user/fortress-base39"}
+2026-12-09T00:26:59	batch	resume	wf_97c3708e-7ca	{"base": "d503b733f29d7f3df06653c40233f484219a9623", "baseBuild": "/home/user/fortress-base39"}
+2026-12-09T04:37:41	batch	resume	wf_97c3708e-7ca	{"base": "d503b733f29d7f3df06653c40233f484219a9623", "baseBuild": "/home/user/fortress-base39"}
+2026-12-09T05:58:40	landing	launch	wf_9f56956a-380	{"batch": "39", "base": "d503b733f29d7f3df06653c40233f484219a9623", "landing": "ed7fe1a9a3acf2e68c0cb416243f4c5ec3738551"}
+2026-12-09T08:07:10	batch	launch	wf_ae83d63a-47c	{"base": "c065187c33cae16f2c150c4a1bbbe8db4a026d3a", "baseBuild": "/home/user/fortress-base39b"}
+2026-12-09T15:35:02	landing	launch	wf_676b069e-99e	{"batch": "39b", "base": "c065187c33cae16f2c150c4a1bbbe8db4a026d3a", "landing": "2f1b01c2d127ddd42bc43a50f529fd02abd646e7"}
+2026-12-09T17:33:27	landing	resume	wf_676b069e-99e	{"batch": "39b", "base": "c065187c33cae16f2c150c4a1bbbe8db4a026d3a", "landing": "2f1b01c2d127ddd42bc43a50f529fd02abd646e7"}
+2026-12-09T18:21:25	batch	launch	wf_019fe180-865	{"base": "229ff3c188c93d21a4996f08459e1e7f25c453a0", "baseBuild": "/home/user/fortress-base39c"}
+2026-12-09T23:47:05	landing	launch	wf_a1682543-b05	{"batch": "39c", "base": "229ff3c188c93d21a4996f08459e1e7f25c453a0", "landing": "5591d372a119503f1da70c14305304c682de0bce"}
+2026-12-10T00:42:33	landing	resume	wf_a1682543-b05	{"batch": "39c", "base": "229ff3c188c93d21a4996f08459e1e7f25c453a0", "landing": "5591d372a119503f1da70c14305304c682de0bce"}
+2026-12-10T02:46:59	batch	launch	wf_69e81c23-880	{"base": "4fda056c14200b292d2baf5ea57f763a5a074f02", "baseBuild": "/home/user/fortress-base39d"}
+2026-12-10T05:15:46	batch	resume	wf_69e81c23-880	{"base": "4fda056c14200b292d2baf5ea57f763a5a074f02", "baseBuild": "/home/user/fortress-base39d"}
+2026-12-10T08:47:08	landing	launch	wf_e8e77c85-57c	{"batch": "39d", "base": "4fda056c14200b292d2baf5ea57f763a5a074f02", "landing": "f7f7f7edc49729c767e82856ab6f09ecc31eb7db"}
+2026-12-10T10:59:20	batch	launch	wf_41b156a4-056	{"base": "206b7614a00eda3855f76a554ee2e4f5017610d1", "baseBuild": "/home/user/fortress-base40"}
+2026-12-10T12:49:52	batch	resume	wf_41b156a4-056	{"base": "206b7614a00eda3855f76a554ee2e4f5017610d1", "baseBuild": "/home/user/fortress-base40"}
+2026-12-10T17:17:42	landing	launch	wf_5fc78829-f56	{"batch": "40", "base": "206b7614a00eda3855f76a554ee2e4f5017610d1", "landing": "eaf3b4ebc5ee527b4845a815f7b06ee18e454d53"}
+2026-12-10T19:27:26	landing	resume	wf_5fc78829-f56	{"batch": "40", "base": "206b7614a00eda3855f76a554ee2e4f5017610d1", "landing": "eaf3b4ebc5ee527b4845a815f7b06ee18e454d53"}
+2026-12-10T21:58:37	batch	launch	wf_f91f033a-1d7	{"base": "0f595ad34f1f61ac2b75a033b1f8ba7a3a92cc2b", "baseBuild": "/home/user/fortress-base40b"}
+2026-12-11T04:20:23	batch	resume	wf_f91f033a-1d7	{"base": "0f595ad34f1f61ac2b75a033b1f8ba7a3a92cc2b", "baseBuild": "/home/user/fortress-base40b"}
+2026-12-11T09:23:18	batch	resume	wf_f91f033a-1d7	{"base": "0f595ad34f1f61ac2b75a033b1f8ba7a3a92cc2b", "baseBuild": "/home/user/fortress-base40b"}
+2026-12-11T10:44:38	landing	launch	wf_0b5e2305-22e	{"batch": "40b", "base": "0f595ad34f1f61ac2b75a033b1f8ba7a3a92cc2b", "landing": "f0dc7e8ab36c5611f65697e5e19eb54ddc323d45"}
+2026-12-12T01:21:32	batch	launch	wf_d5f7e44f-2a1	{"base": "76ef521a45408760803d4aa3d2bec7f653207aa2", "baseBuild": "/home/user/fortress-base41"}
+2026-12-12T02:09:08	batch	resume	wf_d5f7e44f-2a1	{"base": "76ef521a45408760803d4aa3d2bec7f653207aa2", "baseBuild": "/home/user/fortress-base41"}
+2026-12-12T11:17:20	landing	launch	wf_d2ff81b0-dd0	{"batch": "41", "base": "76ef521a45", "landing": "b8fccfd90d"}
+2026-12-12T11:53:01	landing	resume	wf_d2ff81b0-dd0	{"batch": "41", "base": "76ef521a45", "landing": "b8fccfd90d"}
+2026-12-18T14:21:25	batch	launch	wf_01a86230-e03	{"base": "cc98657cc4f6d5e9e28e2c4398d49f97e1268786", "baseBuild": "/home/user/fortress-base42"}
+2026-12-18T22:34:15	batch	resume	wf_01a86230-e03	{"base": "cc98657cc4f6d5e9e28e2c4398d49f97e1268786", "baseBuild": "/home/user/fortress-base42"}
+2026-12-19T00:15:38	landing	launch	wf_980b0de1-9ba	{"batch": "42", "base": "cc98657cc4", "landing": "a2c2e06c74"}
+2026-12-19T06:35:35	batch	launch	wf_e708c9eb-11a	{"base": "2350a5d511c4210636eaf4522940b0dbe9884a6d", "baseBuild": "/home/user/fortress-base42b"}
+2026-12-19T17:04:29	landing	launch	wf_9c621241-35d	{"batch": "42b", "base": "2350a5d511", "landing": "09528d13be"}
+2026-12-19T21:25:48	batch	launch	wf_386b48df-2e8	{"base": "47ec9dd4967f705724d60e1539ec60b3f6d913ea", "baseBuild": "/home/user/fortress-base42c"}
+2026-12-20T16:12:19	landing	launch	wf_23fc7d8e-6ce	{"batch": "42c", "base": "47ec9dd496", "landing": "8d7128af67"}
+2026-12-20T22:33:43	batch	launch	wf_89ba8236-a2d	{"base": "e95e207f4ea1e6923dbc7c0d65a7affca9d1c1dd", "baseBuild": "/home/user/fortress-base42d"}
+2026-12-21T00:55:35	stop	stop	wf_89ba8236-a2d	task w9tcr4u33
+2026-12-21T01:59:17	batch	resume	wf_89ba8236-a2d	{"base": "e95e207f4ea1e6923dbc7c0d65a7affca9d1c1dd", "baseBuild": "/home/user/fortress-base42d", "holdSkeptics": true}
+2026-12-22T11:03:00	batch	resume	wf_89ba8236-a2d	{"base": "e95e207f4ea1e6923dbc7c0d65a7affca9d1c1dd", "baseBuild": "/home/user/fortress-base42d"}
+2026-12-22T19:24:35	landing	launch	wf_a9b425c8-972	{"batch": "42d", "base": "e95e207f4e", "landing": "386ad87512"}

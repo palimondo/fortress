@@ -1,0 +1,113 @@
+== 41 wf_d5f7e44f-2a1 gather 2026-12-12T08:50:14 to 2026-12-12T09:34:46
+  08:55:21     0s commit                 'Commit rung K on main'
+  08:56:50     0s commit                 'Commit rung C on main'
+  08:58:58     0s record+commit          'Commit rung A on main'
+  09:01:20     0s commit                 'Commit rung P on main'
+  09:02:31     0s commit                 'Commit rung G on main'
+  09:03:34     0s commit                 "Commit rung T on main and list the batch's commits"
+  09:03:38     0s build                  "Start the merged tree's build in the background"
+  09:04:32     0s library-order+test     'Start the library order and the walk tests'
+  09:04:44     0s demos                  'Start the team demos on the merged tree'
+  09:07:12   240s demos                  'Wait for the compiled tests'
+  09:12:42     0s test+record+commit     'Commit the row closes'
+  09:12:46     0s demos+spec             'Start the specification build'
+  09:18:15   240s demos                  'Wait for the demos'
+  09:22:20   240s demos                  'Wait for the demos'
+  09:26:24   230s demos                  'Wait for the demos again'
+  09:30:17   135s demos                  'Wait for the demos to finish'
+  09:33:22     0s demos+record+commit    'Commit step 7: FACTS re-maps, PLAN fix and RECORD.md'
+== 42 wf_01a86230-e03 gather 2026-12-18T21:27:04 to 2026-12-18T22:20:07
+  21:30:08     0s commit                 'Commit rung H'
+  21:32:44     0s commit                 'Commit rung A'
+  21:34:08     0s commit                 'Commit rung C and record progress'
+  21:36:04     0s commit                 'Commit rung Z'
+  21:37:23    31s -                      'Replace NEW-F placeholders with row numbers'
+  21:38:17     0s commit                 'Commit rung F'
+  21:39:38     0s commit                 'Commit rung D'
+  21:40:17     0s commit                 'Commit rung L'
+  21:41:05     0s commit                 'Commit rung T'
+  21:41:36     0s test+commit            'Commit rung E'
+  21:42:43     0s commit                 'Commit rung U'
+  21:44:44     0s commit                 'Commit rung W1'
+  21:44:49     0s build                  "Start the merged tree's build in the background"
+  21:45:16    20s -                      "Wait for the merged tree's build"
+  21:45:45     0s library-order+test     'Start the library order and the walk tests'
+  21:46:07    20s -                      'Wait for the library order'
+  21:47:27   200s -                      'Wait for the one-library compiled tests'
+  21:51:49     0s test+record+commit     "Commit the rows' closes"
+  21:51:56     0s demos+spec             'Start the team demos and the specification build'
+  21:59:47   240s demos                  'Wait for the team demos'
+  22:04:00   240s demos                  'Wait for the team demos'
+  22:08:07   240s demos                  'Wait for the team demos'
+  22:12:21   240s demos                  'Wait for the team demos'
+  22:16:24   120s demos                  'Wait for the team demos'
+  22:18:43     0s demos+record+commit    'Commit the batch record and the FACTS re-mapping'
+== 42b wf_e708c9eb-11a gather 2026-12-19T14:34:30 to 2026-12-19T15:22:12
+  14:38:45     0s record+commit          'Commit rung K1 on main'
+  14:39:19     0s record+commit          'Commit rung Q on main'
+  14:40:39     0s record+commit          'Commit rung G on main'
+  14:42:04     0s record+commit          'Commit rung W2 on main'
+  14:44:08     0s record+commit          'Commit rung M1 on main'
+  14:45:13     0s record+commit          'Commit rung M2 on main'
+  14:46:50     0s record+commit          'Commit rung S on main'
+  14:47:44     0s record+commit          'Commit rung Z2 on main'
+  14:49:29     0s commit                 'Commit rung B on main'
+  14:50:06     0s build                  "Start the merged tree's build in the background"
+  14:50:15    30s -                      "Wait for the merged tree's build"
+  14:50:54     0s library-order+test     'Start the library order and the walk tests in the background'
+  14:53:03     0s demos                  'Start the team demos and check the one-library tests'
+  14:53:49     0s test+commit            'Commit the row closes'
+  14:54:34    75s demos                  'Wait for the one-library tests'
+  14:56:46    51s -                      'Wait for the specification build and check its log'
+  15:02:28   230s demos                  'Wait for the team demos'
+  15:06:25   235s demos                  'Wait for the team demos'
+  15:10:24   235s demos                  'Wait for the team demos'
+  15:14:23   235s demos                  'Wait for the team demos'
+  15:18:21    90s demos                  'Wait for the team demos to finish'
+  15:20:11     6s demos+record+commit    'Commit the batch record and the moved FACTS citations'
+== 42c wf_386b48df-2e8 gather 2026-12-20T10:27:20 to 2026-12-20T11:35:26
+  10:33:57     0s record+commit          'Commit rung I on main'
+  10:35:05     0s record+commit          'Commit rung D2 on main'
+  10:36:48     0s commit                 'Commit rung D3 on main'
+  10:38:48     0s record+commit          'Commit rung K2 on main'
+  10:39:53     0s record+commit          'Commit rung K4 on main'
+  10:42:01     0s record+commit          'Commit rung W3 on main'
+  10:43:03     0s commit                 'Commit rung Q2 on main'
+  10:44:46     0s record+commit          'Commit rung Z3 on main'
+  10:46:08     0s record+commit          'Commit rung G2 on main'
+  10:47:20     0s record+commit          'Commit rung A2 on main'
+  10:47:51     1s commit                 'Commit rung P on main'
+  10:47:57     0s build                  "Start the merged tree's build in the background"
+  10:48:26    35s -                      "Wait for the merged tree's build"
+  10:49:06     0s library-order          'Run the library order in the background'
+  10:49:19    30s -                      'Wait for the library order'
+  10:50:09    50s -                      'Wait for the walk harness run'
+  10:52:14     0s record+commit          "Commit the closes of the batch's rows"
+  10:52:23     4s demos                  'Save the demo driver and run the demos on the merged tree'
+  11:02:47    55s -                      'Wait for the specification build'
+  11:04:21   240s demos                  'Wait for the demos'
+  11:08:36   240s demos                  'Wait for the demos'
+  11:12:40   240s demos                  'Wait for the demos'
+  11:16:47   240s demos                  'Wait for the demos'
+  11:20:53   240s demos                  'Wait for the demos'
+  11:24:56   240s demos                  'Wait for the demos'
+  11:28:59   240s demos                  'Wait for the demos'
+  11:33:03    45s demos                  'Wait for the demos to finish'
+  11:34:13     3s demos+record+commit    'Commit the batch record with the re-mapped FACTS'
+== 42d wf_89ba8236-a2d gather 2026-12-22T16:15:04 to 2026-12-22T17:08:23
+  16:18:26     1s record+commit          'Write the commit helper and stage rung V for review'
+  16:20:37   120s -                      "Find citations of the promoted test and the probe script's lines"
+  16:31:36     2s build                  'Start the merged build and compare landed files with their branches'
+  16:31:48    45s -                      'Wait for the merged build'
+  16:32:42     2s demos+test             "Start the library order and the batch's walk tests, and print the demo driver"
+  16:33:03    40s -                      "Wait for the batch's walk tests"
+  16:34:01     1s demos+test             "Start the batch's compiled tests and the team demos"
+  16:34:14    20s demos                  'Wait for the compiled tests of compiler_tests'
+  16:35:06   240s demos                  "Wait for the batch's one-library tests"
+  16:39:30   105s demos                  "Wait for the batch's one-library tests"
+  16:42:55     2s demos+record+commit    'Commit the row closes'
+  16:52:50   120s demos                  'Wait for the demos, up to four minutes'
+  16:54:54   231s demos                  'Wait for the demos, up to four minutes'
+  16:58:47   235s demos                  'Wait for the demos, up to four minutes'
+  17:02:45   195s demos                  'Wait for the demos, up to four minutes'
+  17:06:28     8s demos+record+commit    'Commit the batch record and check the tree after it'

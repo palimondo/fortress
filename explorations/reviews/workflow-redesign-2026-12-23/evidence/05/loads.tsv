@@ -1,0 +1,38 @@
+#batch	utc	steps running	load1	load5	load15	mem_used_mb	mem_available_mb	read by
+6b	2026-09-27T13:12:32	between steps	3.56	3.74	4.18			gate
+6b	2026-09-27T13:29:41	between steps	6.87	7.84	6.82			gate
+6b	2026-09-27T14:15:52	between steps	0.06	0.06	0.64			gate:after-review
+6b	2026-09-27T14:25:26	between steps	3.85	3.62	2.19			gate:after-review
+6b	2026-09-27T14:27:47	between steps	4.82	4.66	2.82			gate:after-review
+7R	2026-09-28T10:01:33	between steps	2.03	2.44	2.74			gate
+7R	2026-09-28T10:01:42	compileAll	2.02	2.42	2.73			gate
+7R	2026-09-28T10:03:10	distance	4.43	3.18	2.98			gate
+7R	2026-09-28T10:06:13	distance+testFast	6.47	4.51	3.52			gate
+7R	2026-09-28T10:20:31	distance+testSystem	5.73	7.35	6.43			gate
+7R	2026-09-28T10:26:28	atomic	4.43	7.22	6.80			gate
+7R	2026-09-28T10:33:32	count	3.59	4.97	5.88			gate
+6.5b	2026-09-29T15:20:21	between steps	2.77	2.67	3.32			gate
+6.5b	2026-09-29T15:25:18	library-order+distance	5.42	3.83	3.67			gate
+6.5b	2026-09-29T15:47:27	between steps	7.34	7.98	7.76			gate
+6.5b	2026-09-29T15:51:21	between steps	3.43	6.20	7.13			gate
+40b	2026-12-11T08:14:58	suite-compiled	21.10	19.75	14.92			gate:after-review
+40b	2026-12-11T08:23:09	suite-compiled	24.16	21.74	17.73			gate:after-review
+40b	2026-12-11T08:31:23	suite-compiled	20.75	22.54	19.92			gate:after-review
+40b	2026-12-11T08:39:32	suite-compiled	22.67	23.04	21.41			gate:after-review
+40b	2026-12-11T08:51:45	suite-compiled	16.40	18.31	19.81			gate:after-review
+40b	2026-12-11T09:03:57	suite-compiled	18.74	18.64	19.18			gate:after-review
+40b	2026-12-11T09:16:08	suite-compiled	18.06	18.49	19.13			gate:after-review
+40b	2026-12-11T09:23:42	suite-compiled	14.96	16.30	17.95			gate:after-review
+42b	2026-12-19T15:22:30	between steps	0.18	0.97	1.26			gate
+42b	2026-12-19T16:06:54	suite-compiled	2.37	2.53	3.08			gate
+42b	2026-12-19T16:27:16	count	2.07	2.49	2.68			gate
+42c	2026-12-20T12:07:52	between steps	2.23	2.62	3.00			gate
+42c	2026-12-20T12:40:33	suite-compiled	2.76	2.47	2.79			gate
+42c	2026-12-20T13:14:37	between steps	2.30	2.69	2.66			gate
+42c	2026-12-20T14:46:35	suite-compiled	2.58	2.62	2.79			gate2
+42c	2026-12-20T15:21:43	between steps	2.25	2.58	2.63			gate2
+42c	2026-12-20T15:25:52	between steps	1.34	1.93	2.34			gate2
+42d	2026-12-22T17:57:38	suite-compiled	1.38	2.21	3.54			gate
+42d	2026-12-22T18:26:02	suite-compiled	2.19	2.59	2.78	2571	13516	gate
+42d	2026-12-22T18:28:11	suite-compiled	2.33	2.56	2.75			review
+42d	2026-12-22T18:49:56	count	2.12	2.61	2.75			gate
