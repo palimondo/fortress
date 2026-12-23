@@ -1,10 +1,24 @@
-<!-- The inventory of the conversation between the curator and the coordinator from climb batch 42's run 2 (2026-12-19, 16:37 UTC) to 2026-12-23, 13:37 UTC: what is open and by whom it waits on, what stood in no plan and no list, what a redesign of the batch workflow must meet in the curator's words, and 45 topics in six themes, each with its timeline, decisions, corrections, probes and reports. Each open point was checked against the repository. Written by render.py from the data beside it; inventory.py answers questions from the same data. -->
+<!-- The inventory of the conversation between the curator and the coordinator from climb batch 42's run 2 (2026-12-19, 16:37 UTC) to 2026-12-23, 13:37 UTC: what is open and by whom it waits on, what stood in no plan and no list, what a redesign of the batch workflow must meet in the curator's words, and 45 topics in six themes, each with its timeline, decisions, corrections, probes and reports. Each open point was checked against the repository. Written by render.py from the data beside it, but for the section "Since then", which is by hand; inventory.py answers questions from the same data. -->
 
 # What was worked on since batch 42, and what is open
 
 The page for the curator: https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k
 
 Times are UTC. 45 topics, 290 points in time and 87 open ones, joined from the 663 points that nine Sonnet readers took from the chat. `inventory.py` prints one topic, a day, a worker or a search.
+
+## Since then: the state at 19:30 UTC on 2026-12-23
+
+The overview below is the state of 13:37. Of its points, these are closed or have moved. The rest stands as it is written there.
+
+- **The talk on the workflow was held** (16:35 to 18:05), and every point of its list is decided (`../../../reviews/workflow-redesign-2026-12-23/REPORT.md`, section 8). So are the lines "In the study: no" further down that ask something of the workflow: a launch needs a go that names it; the launch message lists what a batch decides and deletes; the team's pieces are kept (P-210). A step-by-step view of a run on the phone is not built, by the curator's word: the widget's file says only that a run is in progress.
+- **Climb batch 43 is closed with its run 1.** Run 2 never ran, so its go and its patch that no longer fits are void.
+- **Climb batch 44's contents are approved** ("Yes.", 19:05): run 1 with the disk caches, the checker, the gate's last step in one JVM and the tool that checks the class files; run 2 with about ten repairs, the wrongly printed pair first, then the checker that accepts a wrong program and the type named `Character`. The clean-up of the compiler comes after it.
+- **The planner's fourteen points** are sorted. Four come to the curator before or beside the batch: items 714, 713 and 711, and the use of a library's name by a program, whose search of the team's code comes first.
+- **The caches:** the team's store was finished as far as one probe went, and the comparison of the two designs is being written.
+- **RationalTest:** the analysis was read, the optimization is coded and being checked: 26 s in the checker before, 3 to 4 s after, on a busy machine.
+- **Filed:** two tasks that write one array element, as item 716; the ground of the closed integers, `../../evidence/anyintegral-closed-context-2026-12-22.md`.
+- **The backup's missing month** is back, and the script keeps the old copy when a transcript is cut at its head. **The index:** `check-index.sh` now names scattered studies.
+- **The skills** follow the rule on the team's code: `fortress-repo`, "Rules for every task".
 
 ## The overview
 

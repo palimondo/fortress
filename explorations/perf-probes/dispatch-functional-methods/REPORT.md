@@ -4,6 +4,13 @@
 
 Brief: the coordinator's of 2026-12-22, so that the next batch can hold the repair with its design decided (P-205). Base: `8d28c2eb3a`, whose code is `7263291eb8`'s. Worktree seeded from the built main tree, removed at the end. Nothing of the original tree is changed by this commit: the prototype is `prototype.patch` beside this report, the programs `Dfm*.fs?`, the runner `run-probes.sh`. Line numbers are the base's, under `ProjectFortress/src/com/sun/fortress/`.
 
+## Where it stands, 2026-12-23
+
+- **Landed** as designed, climb batch 43's rung D (`75f4ac8e29`): the prototype byte for byte, then two fixes of the rung's skeptic. R-1307, R-1635, R-1662, R-1663 and R-1664 are closed. The landed form is in F-444 and F-603.
+- **What the skeptic found that the design lacked:** a caller's own lone generic declaration had no table of instances, so such a program died; and no arm asked the bound that a `where` clause gives (`../../compile-ladder/rung-compiled-call-reaches-functional-method/SKEPTIC.md`, "The fixes").
+- **Left:** a set of generic declarations of which none is less specific than every other (R-537); a method that a generic trait declares at its own static parameter (R-1675); a call at a tuple held as an `Any` (R-1310); two defects of walk (R-1665, R-1666).
+- The library's `=` no longer needs it: the 37 declarations that such a call would have reached left the library in the same batch.
+
 ## 1. The design
 
 **The set of a call holds each visible declaration below the chosen one that no other member's own method already runs.** One function decides it, `STypesUtil.reachedOverloadings` (`scala_src/useful/STypesUtil.scala:1437`); the design changes that function and adds no other site that decides it.

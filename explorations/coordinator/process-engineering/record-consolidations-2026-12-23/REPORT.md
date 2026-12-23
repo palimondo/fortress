@@ -2,6 +2,8 @@
 
 # How FACTS and POSITIONS were consolidated, and what the next pass should do first
 
+**Where it stands, 2026-12-23, evening:** nothing of "What the next pass should do first" has begun. It waits for the curator's word on whether and when.
+
 ## The answer
 
 **What was tried.** Since October the two files were worked over five times. One pass made them small. No pass kept them small.

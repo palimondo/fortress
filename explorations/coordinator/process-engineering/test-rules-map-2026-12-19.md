@@ -2,6 +2,12 @@
 
 # Where the test rules live, and how P-102 reached them
 
+## Where it stands, 2026-12-23
+
+- **Q2 is answered:** the batch roles' own rules live in files, one for each role, under `explorations/coordinator/batch-roles/`; the script no longer holds them (`../../reviews/workflow-redesign-2026-12-23/REPORT.md`, section 8). That is nearest to way (b): the rules stay with the workflow, out of the script.
+- **Q1,** a guard test for work that keeps behaviour, is open: review-queue item 705.
+- The map's lines on the script and its manual describe them before the rebuild. The skills' lines stand but for later landings.
+
 ## Corrected on 2026-12-19
 
 *This map called the coordinator's reading of the curator's words of 2026-12-17 00:05 his hold: that the script's test-first and skeptic words change only after he has seen them. At 10:45 UTC on 2026-12-19 he corrected it: "I don't recall stating such a thing"; a launch go covers the whole batch, and only a serious issue stops it between runs. At 10:34 he had ruled that the workflow prompts should not restate what the `fortress-repo` skill holds, and called the script's improvement "fully delegated to the coordinator" (`coordinator/HELD.md`, the line of 00:0x on 12-17 and the first line of 10:34 on 12-19). The lines that rested on the hold are corrected in place.*

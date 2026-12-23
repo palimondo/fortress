@@ -1,10 +1,24 @@
-<!-- The probe of the numeral rule and the generic = as patches: a numeral beside a value takes the value's type at every call, and the library's 82 = between two number types go for one generic =. Five patches in the order of a rung, each with its test; a marker over the library, the suites, the demos and microGPT that finds no comparison fallen to false; what each answer becomes on both paths; the gaps cured and left; what the rule does to a power of ten with a ZZ64 exponent; and the sentences of the specification to revise. -->
+<!-- The probe of the numeral rule and the generic = as patches: a numeral beside a value takes the value's type at every call, and the library's 82 = between two number types go for one generic =. Eight patches, of which five are landed (the first section), each with its test; a marker over the library, the suites, the demos and microGPT that finds no comparison fallen to false; what each answer becomes on both paths; the gaps cured and left; what the rule does to a power of ten with a ZZ64 exponent; and the sentences of the specification to revise. -->
 
 # The numeral rule and the generic `=`, as patches
 
 Brief: the coordinator's of 2026-12-22, on the curator's two decisions of that day (P-173, P-165, P-209). Base: `c418143e01`; its code is `72a8ea3909`'s. Worktree seeded from the built main tree, removed at the end. No file of the original tree is changed by this commit. Line numbers of the tree are the base's.
 
-Files here: the patches `1-` to `5-`, `marker.patch` (thrown away, section 2), `programs/` (the Fortress programs that this report quotes, with `marks.py`, which reads a marker's file).
+Files here: the patches `1-` to `8-`, `marker.patch` (thrown away, section 2), `programs/` (the Fortress programs that this report quotes, with `marks.py`, which reads a marker's file).
+
+## Where it stands, 2026-12-23
+
+| patch | what | now |
+|---|---|---|
+| 1, 2, 3, 4 | the default in one place; the rule; the meeting of a numeral and a value; the generic `=` | landed, climb batch 43 (`82a6177fb4`) |
+| 6 | the curator's second way of the rule: a value counts only where the declaration takes both at one type (review-queue item 715) | landed with them |
+| 5 | `n SEQV 7` under the rule's first form | replaced by 7 |
+| 7 | `n SEQV 7` is `true` | waits for the curator, item 713; `false` is landed |
+| 8 | `=` compares two numbers by their exact value where no type takes both | waits for the curator, item 714; `false` is landed |
+
+- **Section 14 holds the landed form of the rule, section 15 the two open cases.** Sections 1 to 6 describe the first form of the rule (patches 1 to 4 without 6). Its one unforeseen consequence, `10^n` for `n: ZZ64` as a `ZZ64`, is gone with patch 6, and `Format.fss:95,97` stay as the team wrote them.
+- **Found after the probe, by the rung's skeptic:** the `false` of item 714 also reaches generic code. A compiled `if b = 0` in a body over `T extends Integral[\T\]` is `false` for a zero of another type than the 0's, so a generic Euclid raises `DivisionByZero` at `ZZ64` and `ZZ32`, where walk gives 6 (`../../compile-ladder/rung-numeral-beside-value-generic-equals/SKEPTIC.md:51-82`). Patch 8 would give 6 on both paths.
+- Not run with patches 7 and 8: the whole suites, the count stage, the demos and microGPT.
 
 ## 1. The outcome
 

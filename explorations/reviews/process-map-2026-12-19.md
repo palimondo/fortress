@@ -2,6 +2,12 @@
 
 # The project's processes: a map, and whether now is the time to change them
 
+## Where it stands, 2026-12-23
+
+- **Question 2's case of the batch script is settled:** its roles' instructions went into files of their own, and the curator was shown each rule that left them or changed its words, with the judge's text (`workflow-redesign-2026-12-23/REPORT.md`, section 8). For the other texts that are no skill, the question stays open (review-queue item 703).
+- **Questions 1 and 3** are open: when the process work starts (item 702), and how the skills come back to principles (item 704). The curator holds them since 12-19.
+- The map's lines on the batch script describe the script before its rebuild.
+
 ## Corrected on 2026-12-19
 
 *This map called the coordinator's reading of your words of 17 December your hold: that nothing changes in the batch script until you have seen the exact words. At 10:45 UTC today you corrected it: "I don't recall stating such a thing"; a launch go covers the whole batch, and only a serious issue stops it between runs. At 10:34 you had said of the script's improvised review: "That is the part of the self-improvement of the landing workflow that is fully delegated to the coordinator, which is a process that now works as designed", and that the workflow prompts should not restate what the fortress-repo skill holds (`coordinator/HELD.md`, the line of 00:0x on 12-17 and the first line of 10:34 on 12-19). The lines below that rested on the hold are corrected in place.*

@@ -2,6 +2,10 @@
 
 # Why reports lay scattered over the index, and what would keep them together
 
+## Where it stands, 2026-12-23, evening
+
+**All five changes of "What to change" are in place:** `check-index.sh` names scattered studies first (`d2bb4e010b`), and the four sentences stand in the skills (`coordinator`: `delegating.md`, "What a brief holds"; `batch.md`, "The go"; `record.md`, "INDEX and the gap ledger"; `fortress-repo`: `records.md`, "Writing to the record"). Whether they worked is to be seen on 30 December, by the count that this report gives.
+
 ## The answer
 
 **How it grew.** The index began on 15 September with 46 lines. On the morning of 23 December it had 928. It grew almost in a straight line, by nine lines on a working day. In 100 days, 934 lines came in and 6 went out.

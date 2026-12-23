@@ -2,6 +2,14 @@
 
 # A numeral beside a typed value
 
+## Where it stands, 2026-12-23
+
+- **The rule and the removal are landed**, both as this report recommends, in one rung: climb batch 43, `82a6177fb4`. The curator decided them on 12-22 (P-173, P-165). R-1628, R-1444 and R-1661 are closed.
+- **The rule's words are the curator's, and narrower than section 4.2:** a value counts as beside a numeral only where the declaration takes both at one type (review-queue item 715). So `10^n` for `n: ZZ64` stays as it was.
+- **82, not 74,** declarations of `=` between two number types went (P-165).
+- **Open, with the curator:** `n SEQV 7` for `n: ZZ64 = 7` (item 713, landed as `false`), and `=` where no type takes both sides, as a `ZZ64` 3 beside an `RR64` 3.0 (item 714, landed as `false`). A patch for each other answer stands in the probe's folder.
+- What follows describes the code before the landing.
+
 ## In short
 
 - **The curator is right, and said it before.** On 10 November: "we need to infer that the type in this comparison is between equal types if possible". The record kept the answer `true` and took a review's words for the rule.
@@ -220,7 +228,7 @@ The word comes from the record: read by P-46's words, `(ZZ64, ZZ64)` and `(ZZ64,
 ### 5.2 The recommendation: way 3, in two rungs
 
 1. **The rule, in the checker and in walk, with its text.** It makes the curator's sentence true everywhere, for a program's own types as for the library's. It repairs the wrong answers by itself. It goes before the switch-over, because the prelude hides the defect from compiled programs until then.
-2. **The mixed `=` struck, and the catch-all made generic.** The language then does what the 74 declarations do by hand: a generic call takes the narrowest type into which both arguments convert, so `n = i` for a `ZZ64` and a `ZZ32` runs `ZZ64`'s own `=`. A program's `ZZ128` declares one `=`, its own, and compares with every type that converts into it. This is what P-208 asks for. Today such a type has to write one pair for each narrower type, or the answer is `false` with no error (`OwnNumber.fss`: `w = n`).
+2. **The mixed `=` struck, and the catch-all made generic.** The language then does what the 74 declarations do by hand: a generic call takes the narrowest type into which both arguments convert, so `n = i` for a `ZZ64` and a `ZZ32` runs `ZZ64`'s own `=`. A program's `ZZ128` declares one `=`, its own, and compares with every type that converts into it. Today such a type has to write one pair for each narrower type, or the answer is `false` with no error (`OwnNumber.fss`: `w = n`).
 
 The second rung waits for the first, and for one open row: at a generic declaration, the checker leaves `i` unconverted in `i = 2.5` for an `i: ZZ32` (R-1444). With the mixed `=` gone, a compiled `i = 2.0` for an `i` of 2 would answer `false`.
 
@@ -235,7 +243,7 @@ None is changed here. Each needs the curator's word.
 - **P-49.** Its exception for a numeral follows.
 - **P-165.** "Two numbers of different types compare by `=` only where a coercion carries one into the other" becomes: where some type takes both. An `NN32` and a `ZZ32` then compare by value, at `ZZ64`; today they are never equal. (The second rung.)
 - **P-168** keeps its meaning: a type without its own `=` compares by `SEQV`. The declaration that says so becomes generic (the second rung).
-- **P-74, P-76, P-160, P-172 and P-174** stand. P-208, that the library is built by the means that a program has, speaks for both rungs.
+- **P-74, P-76, P-160, P-172 and P-174** stand.
 
 ## 7. The rest of the report
 

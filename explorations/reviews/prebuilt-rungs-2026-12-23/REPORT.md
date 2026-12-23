@@ -4,6 +4,12 @@
 
 A rung is one change of a batch. A worker makes it, then a second agent, the skeptic, attacks it. The gate is the one full test run at the end.
 
+**What was decided on it** (the curator, 2026-12-23, 17:21 UTC; `../workflow-redesign-2026-12-23/REPORT.md`, 8.14)
+
+- A rung with a finished patch keeps its worker and its skeptic in the run: the test seen to fail, the patch, the test seen to pass, then the skeptic's attack. So points 2 and 3 of "For the next batch", below, are not taken as they stand: no skeptic before the launch, and the test is seen to fail in the run.
+- Taken: the worker repeats nothing that the probe ran, and no rung runs a whole suite. The brief names the checks that are left.
+- A rehearsal, all patches on one tree before the launch, is made where the pieces may interact. Climb batch 44's run 1 is the first.
+
 **Your impression is half right.** Since climb batch 38, 19 of 91 rungs had a patch in their brief.
 
 - In 12 of them the patch was the whole change. The worker took 27 minutes in the middle case (11 to 67). Without a patch it was 77.
