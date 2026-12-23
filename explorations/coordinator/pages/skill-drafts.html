@@ -1,7 +1,7 @@
 <title>Held rule drafts</title>
 <meta name="claude:search" content="A review page of changes to a project&#39;s coordinator skill, each a numbered item with its place, the changed sentences struck through or underlined, and a short reason. A reader goes through the landed changes oldest first and selects an item to have it read aloud. It looks like a change log or a tracked-changes review, with references and a glossary at the end.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Version 78, 22 December 2026: eighty landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; five drafts wait for the curator&#39;s yes.">
+<meta name="description" content="Version 79, 23 December 2026: eighty-four landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; five drafts wait for the curator&#39;s yes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -123,8 +123,8 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 78 &middot; 22 December 2026</p>
-<h1>Held rule drafts, version 78</h1>
+<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 79 &middot; 23 December 2026</p>
+<h1>Held rule drafts, version 79</h1>
 <p class="standfirst">Each change of the coordinator skill, as it reads now. A landed change stays here until the curator has read it, and a draft until the curator&rsquo;s yes.</p>
 </header>
 
@@ -217,6 +217,10 @@ section.part.group > details.beside { margin-top: 22px; }
 <li><a href="#l207">207 &middot; What a landing changes in FACTS and POSITIONS is read at each landing</a></li>
 <li><a href="#l208">208 &middot; The merged-diff review happens once in each run</a></li>
 <li><a href="#l209">209 &middot; Sentences cut that say again what stands beside them or elsewhere in the skill</a></li>
+<li><a href="#l215">215 &middot; Where the report goes that another report draws on, and what its worker commits</a></li>
+<li><a href="#l216">216 &middot; Where the review of a coming batch record goes</a></li>
+<li><a href="#l217">217 &middot; What an INDEX line says, and who moves a run&rsquo;s working files</a></li>
+<li><a href="#l218">218 &middot; An example without whole suites, and the new path of a moved file</a></li>
 </ul>
 <h3>Proposed changes</h3>
 <ul>
@@ -230,7 +234,7 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <section id="s1" class="part">
 <h2>Landed since the curator&rsquo;s last approval</h2>
-<p>Eighty items, oldest first, none read yet. Items 188 to 194 and 203 to 209 are new on 22 December, and items 130, 140 and 174 have a new fold. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
+<p>Eighty-four items, oldest first, none read yet. Items 215 to 218 are new on 23 December, and item 191 has a new fold. Items 188 to 194 and 203 to 209 came on 22 December. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
 <p>An item headed &ldquo;Landed with its default, for your review&rdquo; holds a change of a kind that waits for your yes to its exact words. It landed on 18 December by your go of about 01:3x UTC that day, for your review after the fact. Say which to revert, on its item or in chat.</p>
 <section id="l103" class="part item">
 <h3><span class="num">Change 103</span>How an entry cites a gap, and how a row cites a decision</h3>
@@ -940,10 +944,11 @@ section.part.group > details.beside { margin-top: 22px; }
 <h3><span class="num">Change 191</span>A script sets how many of its agents run at once, and all the runs are counted together</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/delegating.md, &ldquo;The Workflow tool&rdquo;, lines 102 and 103, the bullet on the agents that run at once, now two bullets</p>
-<ul><li><span class="cut">The tool runs at most two agents at once in each Workflow run. The run&rsquo;s other agents wait. Several runs go side by side, each with its own two.</span><span class="add">The tool can start eight agents of a run at once. If they build or run programs, that is more than this machine&rsquo;s memory carries. Have the script of such a run set its number of lanes. A lane runs one agent at a time, and the other agents wait for a free lane. The batch script takes one number for the whole run, <code>args.lanes</code>, else 4. Pass 3 for a run with rung workers in it, and 4 for a run that has only skeptics left.</span></li>
-<li><span class="add">The agents of all the runs and the Agent-tool workers share the memory. Count together those that build or run programs, and keep the sum within the same numbers. An agent that only reads and writes text does not count.</span></li></ul>
+<ul><li><span class="cut">The tool runs at most two agents at once in each Workflow run. The run&rsquo;s other agents wait. Several runs go side by side, each with its own two.</span><span class="add">The tool can start eight agents of a run at once. If they build or run programs, that is more than this machine&rsquo;s memory carries. Have the script of such a run set its number of lanes. A lane runs one agent at a time, and the other agents wait for a free lane. The batch script takes one number for the whole run, <code>args.lanes</code>, else 4.</span></li>
+<li><span class="add">The agents of all the runs and the Agent-tool workers share the memory. Count together those that build or run programs, and keep the sum at four or fewer. An agent that only reads and writes text does not count.</span></li></ul>
 </div></div>
-<div class="note"><p><strong>New rule.</strong> The bullet said that the tool runs at most two agents of a run at once, but on 20 December it started eight, and at least 18 of their processes were killed because the memory was full. All the runs and the Agent-tool workers share that memory, so a number for each run alone is not enough. Now a script whose agents build or run programs sets its number of lanes, 3 with rung workers and 4 with only skeptics, and the coordinator keeps the sum over all the runs within the same numbers.</p></div>
+<div class="note"><p><strong>New rule.</strong> On 20 December the tool started eight agents of a run at once and the memory filled, so a script whose agents build or run programs now sets its number of lanes, and all the runs and the Agent-tool workers are counted together.</p></div>
+<div class="note fold"><p><strong>Fold: changed rule.</strong> The bullet gave three lanes to a run with rung workers, and four only to a run with skeptics alone. By the curator&rsquo;s word of 23 December, four workers run at once, and the first run of climb batch 43 ran six rungs so in 89 % of the memory, with no program killed. The number is now four for every run, and the sum over all the runs and workers is four or fewer.</p></div>
 </section>
 <section id="l192" class="part item">
 <h3><span class="num">Change 192</span>At most nine writing agents at once in a long writing pass</h3>
@@ -1049,6 +1054,43 @@ section.part.group > details.beside { margin-top: 22px; }
 </div></div>
 <div class="note"><p><strong>No new rule.</strong> Each of these passages said again what the sentence before it says, or what stands elsewhere in the skill, and the coordinator does nothing otherwise without it. They are cut so that the skill gets no longer with the changes of 22 December. Every rule stays as it was.</p></div>
 </section>
+<section id="l215" class="part item">
+<h3><span class="num">Change 215</span>Where the report goes that another report draws on, and what its worker commits</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/delegating.md, &ldquo;What a brief holds&rdquo;, lines 68 and 69, the bullets on the commit and on the report&rsquo;s file</p>
+<ul><li>Do not tell the worker to commit nothing. <span class="add">Do not tell it to commit only its report either: the line that the report needs in INDEX is in another file. </span>The worker commits and pushes its own report and work, ...</li>
+<li>A probe, an analysis or a review writes its report to a file and commits it with its work. ... A probe&rsquo;s file <span class="add">always </span>goes in its <code>probes/</code> folder.<span class="add"> If another report will draw on an analysis or a review, name a file in the <code>evidence/</code> folder beside that report. Tell the worker to add no INDEX line for it.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>New rule.</strong> A report that only feeds another gets no line in INDEX, but the part on briefs did not say so, and since 22 October briefs ordered 40 such lines. Other briefs said &ldquo;Commit only that file&rdquo;, which kept the worker from the line where one was due. The coordinator now has such a report written into the evidence folder with no line, and no longer confines a commit to the report.</p></div>
+</section>
+<section id="l216" class="part item">
+<h3><span class="num">Change 216</span>Where the review of a coming batch record goes</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/batch.md, &ldquo;The go&rdquo;, line 52, the bullet on the Fable review before a launch, its end</p>
+<ul><li>... Treat its questions as the batch record&rsquo;s.<span class="add"> The review&rsquo;s file goes in <code>evidence/</code> beside the batch record, and gets no INDEX line.</span></li></ul>
+</div></div>
+<div class="note"><p><strong>New rule.</strong> Nearly every batch brought INDEX a line for this review, though its changes stand in the batch record and nobody searches for the review itself. Its file now goes into the evidence folder from the start, with no line.</p></div>
+</section>
+<section id="l217" class="part item">
+<h3><span class="num">Change 217</span>What an INDEX line says, and who moves a run&rsquo;s working files</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/record.md, &ldquo;INDEX and the gap ledger&rdquo;, lines 135 and 136, the first two bullets</p>
+<ul><li>Give each new note under <code>explorations/</code> one line in INDEX, from its header <span class="cut">comment&rsquo;s first sentence.</span><span class="add">comment. The comment says what the note answers and what it found, in the words that a reader would search for.</span></li>
+<li>Put a run&rsquo;s working files in an <code>evidence/</code> folder beside its results file: ... <span class="cut">Move them there with <code>git mv</code> once the results are judged.</span><span class="add">Have the worker that writes the results file move them there with <code>git mv</code>.</span> Only the results file gets an INDEX line. ...</li></ul>
+</div></div>
+<div class="note"><p><strong>Changed rule.</strong> A header comment&rsquo;s first sentence often did not say what the note found: nine lines of INDEX sent a searcher wrong, and 42 stopped in the middle of a sentence. The header comment now says what the note answers and what it found, and the line comes from it.</p></div>
+<div class="note"><p><strong>Changed rule.</strong> The second bullet named nobody who moves the files, so nearly every move waited for a task of its own. The worker that writes the results file now does it.</p></div>
+</section>
+<section id="l218" class="part item">
+<h3><span class="num">Change 218</span>An example without whole suites, and the new path of a moved file</h3>
+<div class="change solo"><div><span class="side legend"></span>
+<p class="where-in">references/delegating.md, &ldquo;Watching a run&rdquo;, line 79, the first bullet</p>
+<ul><li>If you launch a long or large run outside a batch, such as a probe that builds and <span class="cut">runs suites</span><span class="add">measures</span> for an hour, write its estimate of tokens written in the boot note. ...</li></ul>
+<p class="where-in">references/delegating.md, &ldquo;Interrupts and process stops&rdquo;, line 92, the bullet on a script that has changed, its end</p>
+<ul><li>... <code>explorations/coordinator/process-engineering/<span class="add">evidence/batch-10-designs/</span>design-batch10-opus.md</code> has such a wrapper (<code>resumeOrder</code>).</li></ul>
+</div></div>
+<div class="note"><p><strong>No new rule.</strong> The example was a probe that runs whole suites, which a probe does not do by the rule of 23 December in fortress-repo. The file with the wrapper had moved into an evidence folder.</p></div>
+</section>
 <div class="sources"><span class="label">References</span>
 <ul>
 <li>103 to 108: <code>2a46ab298</code>, and the cold read&rsquo;s fixes, <code>bfbc8cf6a</code>, on main on 2 December, shown against <code>91a454afa</code>. Provenance: references/sources.md, &ldquo;The curator&rsquo;s held rules, 2026-12-02&rdquo;.</li>
@@ -1130,6 +1172,10 @@ section.part.group > details.beside { margin-top: 22px; }
 <li>206: the curator&rsquo;s words in chat, 22 December, 16:22 UTC: &ldquo;Why it fix it now?&rdquo;, read by the coordinator as &ldquo;why not fix it now&rdquo;.</li>
 <li>207: the sentence that left &ldquo;The boot&rdquo; is in the last fold of change 130.</li>
 <li>208: the words of the curator&rsquo;s yes are those of draft 201, <code>62489b0792</code>.</li>
+<li>215 to 218, and 191&rsquo;s fold: <code>71d04f3496</code>, with the cold read&rsquo;s fixes, <code>52431265f6</code>, on main on 23 December, shown against <code>d3a408c5ac</code>. Provenance: references/sources.md, &ldquo;Lanes and reports that feed another, 2026-12-23&rdquo;.</li>
+<li>191&rsquo;s fold: the curator&rsquo;s words in chat, 23 December, 04:51 UTC: &ldquo;Now we&rsquo;ll run at four parallel workers&rdquo;; explorations/reviews/workflow-redesign-2026-12-23/REPORT.md, sections 7 and 8.9: 12,169 MiB of 13,670 at the peak.</li>
+<li>215, 216 and 217: explorations/coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md, sections 2, 4 and 5. fortress-repo got the same rule for the workers, change 350 of the page of fortress-repo changes.</li>
+<li>218: the curator&rsquo;s words in chat, 23 December, 04:01 UTC: &ldquo;Probes aren&rsquo;t supposed to run whole suites!?!&rdquo;; the rule is in fortress-repo&rsquo;s references/tests-running.md, &ldquo;When to run a whole suite&rdquo;, since <code>45d92fa33d</code>.</li>
 <li>Not on this page: <code>bf8e946da</code>, 24 November, which struck three contradictions in references/batch.md and references/record.md at the curator&rsquo;s order, with no skill writer and no cold read.</li>
 </ul>
 </div>
@@ -1224,6 +1270,8 @@ section.part.group > details.beside { margin-top: 22px; }
 <dt>ledger row, R- number</dt><dd>Numbered entry of the gap ledger, the list of the known gaps of the tree; and the number by which a row is cited, as R-307.</dd>
 <dt>FACTS entry, POSITIONS entry</dt><dd>Entry of the record&rsquo;s list of facts about the tree, cited by its F- number; and entry of its list of the curator&rsquo;s decisions, cited by its P- number.</dd>
 <dt>INDEX</dt><dd>List of the record&rsquo;s reports and notes, one line for each, which the coordinator searches by its words.</dd>
+<dt>header comment</dt><dd>Comment at the top of a report or a note, which says what it holds.</dd>
+<dt>evidence folder</dt><dd>Folder <code>evidence/</code> beside a report, for the files that the report draws on, none of which has a line in INDEX.</dd>
 <dt>history of an entry</dt><dd>Earlier texts of an entry, with the reasons of each change and the curator&rsquo;s words that it rests on.</dd>
 <dt>split, repoint</dt><dd>Division of a ledger row or an entry that holds more than one defect or subject, each into a row or entry of its own; and change of a citation of the old number to the number that it means after the split.</dd>
 <dt>tier, alias</dt><dd>Family of Claude models that a worker runs on, as Opus, Sonnet or Fable; and short name of a tier that selects its newest version, as <code>&#39;fable&#39;</code>.</dd>
@@ -1276,6 +1324,7 @@ section.part.group > details.beside { margin-top: 22px; }
 </dl>
 </section>
 <footer class="colophon">
+<p>Version 79, 23 December 2026: four agents at once in every run, folded into change 191, and changes 215 to 218 added. The glossary gains header comment and evidence folder. No comment of the curator since version 78. The next item is 219.</p>
 <p>Version 78, 22 December 2026: the curator&rsquo;s points of that day. Changes 205 to 209 are added, change 130 has a new fold, and drafts 210 to 214 are proposed. The glossary gains INDEX, history of an entry, merged-diff review and git-check switch. No comment of the curator since version 77. The next item is 215.</p>
 <p>Version 77, 22 December 2026: drafts 201 and 202 landed as written, <code>62489b0792</code>, at the curator&rsquo;s yes in chat, and left &ldquo;Proposed changes&rdquo;. Change 140 has a new fold, and changes 203 and 204 are added. The line numbers of the items whose passages the new lines moved are brought up to date. The glossary loses hold. No comment of the curator since version 76. The next item is 205.</p>
 <p>Version 76, 22 December 2026: the section &ldquo;Proposed changes&rdquo; pruned at the curator&rsquo;s comment on draft 180, 12:31 UTC. Drafts 180 and 181 are deleted at that word, and draft 199 as a rule for one case. Draft 200 landed as written, <code>5cec424377</code>. Draft 201 replaces drafts 183 to 187, and draft 202 drafts 195 to 198. The next item is 203.</p>
