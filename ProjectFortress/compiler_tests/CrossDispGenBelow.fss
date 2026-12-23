@@ -1,5 +1,6 @@
-(* The body of the generic gb. *)
+(* The bodies of gb and gc. *)
 component CrossDispGenBelow
 export CrossDispGenBelow
 gb[\X extends Object\](x: X): String = "generic"
+gc(x: Any): String = "plain"
 end

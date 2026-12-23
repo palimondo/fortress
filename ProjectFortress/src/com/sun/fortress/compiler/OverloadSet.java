@@ -3096,11 +3096,12 @@ nameTemp + "\n" +
             return tabledByCaller(f) ? packageAndClassName : super.generateClosureTableOwner(f);
         }
 
-        /** The names of the tables that the arms of this caller's overload set read in the caller's class. */
+        /** The names of the tables that the arms of this caller's overload set read in the caller's
+            class, an api's generic declarations' and its own's. */
         public Set<String> callersTables() {
             Set<String> names = new java.util.TreeSet<String>();
             for (TaggedFunctionName f : lessSpecificThanSoFar)
-                if (tabledByCaller(f) && !f.equals(principalMember))
+                if (staticParametersOf(f.tagF) != null && !f.equals(principalMember))
                     names.add(generateClosureTableName(f));
             return names;
         }

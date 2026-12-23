@@ -1,0 +1,5 @@
+# A compiled gc(s) at s: Any = "s" runs the unit's own generic gc below Object, not CrossDispGenBelow's gc(x: Any).
+tests=CrossComponentDispatchOwnGenericBelow
+link
+run
+run_out_contains=PASS

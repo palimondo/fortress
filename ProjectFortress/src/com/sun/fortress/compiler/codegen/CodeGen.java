@@ -3197,7 +3197,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         // tables to cache dynamic instantiations of generic functions
         // of this component, and, for the arms of its calls' overload sets, of an api's
-        List<String> tables = new ArrayList<String>();
+        // or of this component's where the name has no other declaration here
+        Set<String> tables = new java.util.LinkedHashSet<String>();
         for (Functional def : tabledInWrittenOrder(this.topLevelOverloads))
             //table name built off the unambiguous name for the function definition (includes line numbers)
             tables.add(Naming.cacheTableName(def.unambiguousName().getText()));
