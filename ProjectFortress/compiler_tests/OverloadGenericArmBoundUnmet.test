@@ -1,0 +1,5 @@
+# Compiled, name(q) at q: Shape = Square runs name[\T extends Shape\], not name[\U extends Round\], whose bound the value breaks.
+tests=OverloadGenericArmBoundUnmet
+link
+run
+run_out_contains=PASS

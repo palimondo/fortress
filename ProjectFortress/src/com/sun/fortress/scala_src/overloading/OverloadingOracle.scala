@@ -54,7 +54,7 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   // Checks when f is more specific than g
   def lteq(f: Functional, g: Functional): Boolean = {
     (f, g) match {
-      case (fm: FunctionalMethod, gm: FunctionalMethod) =>
+      case (fm: FunctionalMethod, gm: FunctionalMethod) if fm.selfPosition == gm.selfPosition =>
         val fa = makeSpecialArrowFromFunctionalMethod(fm).get
         val ga = makeSpecialArrowFromFunctionalMethod(gm).get
         lteq(fa, ga)

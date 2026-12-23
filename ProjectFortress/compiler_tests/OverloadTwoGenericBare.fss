@@ -1,5 +1,5 @@
 (* Two generic declarations, each on its own bare type parameter with its own bound: each call runs the most specific declaration applicable to the value. *)
-component XXXOverloadTwoGenericBare
+component OverloadTwoGenericBare
 export Executable
 
 trait Shape end
@@ -11,7 +11,6 @@ name[\T extends Shape\](x: T): String = "shape"
 name[\U extends Round\](x: U): String = "round"
 
 run(): () = do
-  println("REACHED")
   assert(name(Circle), "round", "a Circle gets the declaration bounded by Round")
   assert(name(Square), "shape", "a Square gets the declaration bounded by Shape")
   s: Shape = Circle

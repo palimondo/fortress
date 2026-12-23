@@ -1,0 +1,5 @@
+# Compiled against the one library, a = r and a =/= r at a: ZZ16 = 3 and r: RR64 = 3.0 are not both true.
+tests=EqualityNegationTwoNumberTypes
+compile
+run
+run_out_contains=PASS

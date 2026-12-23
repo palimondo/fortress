@@ -1,0 +1,5 @@
+# Compiled, pair(self, x: Object) of P and pair(x: P, self) of R in one component are ordered: pair(p, o) at o: Object = Ro runs R's.
+tests=FunctionalMethodOverloadSelfPlaces
+link
+run
+run_out_contains=PASS

@@ -1,0 +1,4 @@
+# A compiled p.m(s) at p: P = Qs and s: Object = "s" runs Q's m(x: T) at T = String: it fails after REACHED while the call runs P's m(x: Object).
+tests=XXXMethodNarrowedAtTraitParameter
+run
+run_out_contains=REACHED

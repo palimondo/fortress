@@ -1,0 +1,16 @@
+(* A compiled call that names the caller's own plain gb(x: Any) runs another component's more specific generic gb where the value meets its bound, written in the header or in a where clause (overloading.tex, section "Overloading Resolution"; trait-parameters.tex, section "Where Clauses"). *)
+component CrossComponentDispatchGenericBelow
+import CrossDispGenBelow.{ gb, gw }
+export Executable
+gb(x: Any): String = "plain"
+gw(x: Any): String = "plain"
+run(): () = do
+  s: Any = "s"
+  t: Any = (1, 2)
+  assert(gb(s), "generic", "gb(s: Any = \"s\")")
+  assert(gb(t), "plain", "gb(t: Any = (1, 2))")
+  assert(gw(s), "generic", "gw(s: Any = \"s\")")
+  assert(gw(t), "plain", "gw(t: Any = (1, 2))")
+  println("PASS")
+end
+end

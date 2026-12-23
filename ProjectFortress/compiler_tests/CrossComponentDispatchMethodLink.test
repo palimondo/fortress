@@ -1,3 +1,0 @@
-# The program of a call of CrossDispFnA's choose(s: S) beside CrossDispFnTraits' functional method choose of V compiles and links.
-tests=XXXCrossComponentDispatchMethod
-link

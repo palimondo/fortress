@@ -1,0 +1,20 @@
+(* A compiled call that reaches an object at a trait whose m takes any Object runs the m that a generic trait or object below it declares at its own static parameter, where the argument has that parameter's type (overloading.tex, section "Overloading Resolution"). *)
+component XXXMethodNarrowedAtTraitParameter
+export Executable
+trait P
+  m(x: Object): String = "P"
+end
+trait Q[\T extends Object\] extends P
+  m(x: T): String = "Q"
+end
+object Qs extends Q[\String\] end
+run(): () = do
+  println("REACHED")
+  p: P = Qs
+  s: Object = "s"
+  n: Object = 3
+  assert(p.m(n), "P", "p.m(n: Object = 3) at p: P = Qs")
+  assert(p.m(s), "Q", "p.m(s: Object = \"s\") at p: P = Qs")
+  println("PASS")
+end
+end

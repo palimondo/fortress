@@ -1423,20 +1423,22 @@ object STypesUtil {
    * The overloadings that a call dispatches over: a call dispatches over every
    * visible declaration of its name that its argument types can reach, whichever
    * component declares it (P-181), as walk does.  To the applicable overloadings
-   * of the candidates are added the other overloadings of fn, its every visible
-   * declaration, whose domain lies below the chosen arrow's, where the set then
-   * holds the declarations of more than one owner, the unit or an api: a
-   * declaration of one owner alone is reached by that owner's dispatch method at
-   * the chosen declaration's header.  Where the chosen declaration is generic,
-   * one whose domain lies below some instance of its declared domain is added
-   * too, unless it excludes the chosen arrow's: which of two declarations is more
-   * specific is read on their declared domains (P-46), and the arguments' static
-   * type, as a type parameter of the enclosing function, fixes only the instance.
-   * A written static argument has already left out of fn each declaration that it
-   * does not instantiate.  Not added: a functional or dotted method, a
-   * declaration whose static parameters the call does not fix, a declaration with
-   * a varargs parameter, and any declaration at a call of a method or where an
-   * applicable one has a varargs parameter.
+   * of the candidates is added each other visible declaration of fn, a function
+   * or a functional method, plain or generic, whose declared domain lies below
+   * the chosen declaration's and does not exclude the chosen arrow's: which of
+   * two declarations is more specific is read on their declared domains (P-46),
+   * and the arguments' static type, as a type parameter of the enclosing
+   * function, fixes only the instance.
+   *
+   * A declaration that the own method of another member runs (runs) is left
+   * out, so that a call whose chosen declaration's own method runs them all
+   * keeps its applicable overloadings, and its direct call.  It is not left out
+   * where it lies below a member that does not run it and that the other is not
+   * below: that member's arm would take its arguments first.  A written static
+   * argument has already left out of fn each declaration that it does not
+   * instantiate.  Not added: a declaration with a varargs parameter, and any
+   * declaration at a call of a dotted method or where an applicable one has a
+   * varargs parameter.
    */
   def reachedOverloadings(fn: FunctionalRef,
                           applicable: List[Overloading],
@@ -1445,27 +1447,68 @@ object STypesUtil {
       case t: TupleType => t.getVarargs.isSome
       case _ => false
     }
-    if (applicable.isEmpty || bestArrow.getMethodInfo.isSome ||
+    // The place of self among a functional method's parameters; -1 for a dotted method.
+    def selfPlace(ty: ArrowType) = toOption(ty.getMethodInfo).map(_.getSelfPosition)
+    if (applicable.isEmpty || selfPlace(bestArrow) == Some(-1) ||
         applicable.exists { case SOverloading(_, _, _, Some(ty), _) => varargs(ty); case _ => false })
       return applicable
     def key(o: Overloading) = {
       val n = o.getUnambiguousName
       toOption(n.getApiName).map(_.getText).getOrElse("") + "." + n.getText
     }
-    def owner(o: Overloading) = toOption(o.getUnambiguousName.getApiName).map(_.getText)
+    val oracle = new OverloadingOracle()(analyzer)
+
+    // A visible declaration, with its declared arrow; its owner is the unit or an api.
+    class Visible(val overloading: Overloading, val arrow: ArrowType) {
+      val owner = toOption(overloading.getUnambiguousName.getApiName).map(_.getText)
+      val self = selfPlace(arrow)
+      private val compared = scala.collection.mutable.Map[Visible, Boolean]()
+      def atOrBelow(m: Visible): Boolean = compared.getOrElseUpdate(m,
+        if (hasStaticParams(arrow) || hasStaticParams(m.arrow)) oracle.lteq(arrow, m.arrow)
+        else isSubtype(arrow.getDomain, m.arrow.getDomain))
+      def mayMeet(ty: ArrowType) = {
+        val sps = getStaticParams(arrow)
+        val inScope = if (sps.isEmpty) analyzer else analyzer.extend(sps, getWhere(arrow))
+        !inScope.definitelyExcludes(arrow.getDomain, ty.getDomain)
+      }
+      // The receiver's dispatch at this functional method's header runs d: a functional
+      // method with self at the same place, without static parameters of its own.
+      def receiverRuns(d: Visible) =
+        self.isDefined && self == d.self && getStaticParams(d.arrow).forall(_.isLifted)
+    }
+    val chosen = new Visible(applicable.head,
+                             toOption(applicable.head.getSchema).filter(hasStaticParams(_)).getOrElse(bestArrow))
     val held = applicable.map(key).toSet
-    val chosen = toOption(applicable.head.getSchema).filter(hasStaticParams(_))
-    def belowDeclared(ty: ArrowType) = !hasStaticParams(ty) && chosen.exists { g =>
-      new OverloadingOracle()(analyzer).lteq(ty, g) &&
-        !analyzer.definitelyExcludes(ty.getDomain, bestArrow.getDomain)
+    val others = toListFromImmutable(fn.getNewOverloadings).filterNot(o => held(key(o))).collect {
+      case o@SOverloading(_, _, _, Some(ty), _) if !varargs(ty) && selfPlace(ty) != Some(-1) => new Visible(o, ty)
     }
-    val added = toListFromImmutable(fn.getNewOverloadings).filterNot(o => held(key(o))).flatMap {
-      case o@SOverloading(_, _, _, Some(ty), _) if ty.getMethodInfo.isNone && !varargs(ty) =>
-        isDynamicallyApplicable(o, bestArrow, Nil, Nil).orElse(if (belowDeclared(ty)) Some(o) else None)
-      case _ => None
-    }
-    val all = applicable ++ added
-    if (added.nonEmpty && all.map(owner).distinct.size > 1) all else applicable
+    def reached(d: Visible) = d.atOrBelow(chosen) && d.mayMeet(bestArrow)
+    // The common call, decided without comparing the others among themselves: the chosen
+    // declaration's owner's dispatch method or its receiver's dispatch runs each of them,
+    // and no functional method of its owner with self at another place comes between (no
+    // plain function is more specific than a functional method, source-code.tex).
+    val (own, foreign) = others.partition(_.owner == chosen.owner)
+    val (received, apart) = foreign.partition(chosen.receiverRuns(_))
+    if ((received.isEmpty || own.forall(d => d.self.isEmpty || d.self == chosen.self)) && !apart.exists(reached))
+      return applicable
+    val below = others.filter(reached)
+    val all = chosen :: below
+    // Whether m's own method, its owner's dispatch method at m's header, runs d where d is
+    // the most specific one: it holds the owner's every declaration below m, and calls a
+    // functional method of the owner through the receiver's dispatch.
+    def runs(m: Visible, d: Visible) =
+      m.owner == d.owner || m.receiverRuns(d) ||
+      all.exists(n => n.owner == m.owner && n.receiverRuns(d) && d.atOrBelow(n) && ((m eq chosen) || n.atOrBelow(m)))
+    val decided = scala.collection.mutable.Map[Visible, Boolean](chosen -> false)
+    def leftOut(d: Visible): Boolean = decided.getOrElse(d, {
+      val (running, others) = all.filterNot(_ eq d).partition(runs(_, d))
+      val taking = others.filter(b => (b eq chosen) || d.atOrBelow(b))
+      val answer = running.exists(m => ((m eq chosen) || d.atOrBelow(m) && !m.atOrBelow(d) && !leftOut(m)) &&
+                                       taking.forall(m.atOrBelow(_)))
+      decided(d) = answer
+      answer
+    })
+    applicable ++ below.filterNot(leftOut).map(_.overloading)
   }
 
   /* An argument that is a type assumption, or a tuple of arguments that holds one. */

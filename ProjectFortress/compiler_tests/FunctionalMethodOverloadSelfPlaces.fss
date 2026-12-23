@@ -1,0 +1,35 @@
+(* Two functional methods of one component with self at different places: a call runs the more specific one, by the values of both arguments (overloading.tex, section "Overloading Resolution"). *)
+component FunctionalMethodOverloadSelfPlaces
+export Executable
+
+trait P
+  pair(self, x: Object): String = "pair P"
+end
+object Po extends P end
+trait R
+  pair(x: P, self): String = "pair R"
+end
+object Ro extends R end
+trait A
+  rap(x: Object, self): String = "rap A"
+end
+object Ao extends A end
+trait Z
+  rap(self, x: A): String = "rap Z"
+end
+object Zo extends Z end
+
+run(): () = do
+  p: P = Po
+  o: Object = Ro
+  z: Object = Zo
+  a: A = Ao
+  assert(pair(p, o), "pair R", "pair(p: P = Po, o: Object = Ro)")
+  assert(pair(p, Ro), "pair R", "pair(p: P = Po, Ro)")
+  assert(pair(p, z), "pair P", "pair(p: P = Po, z: Object = Zo)")
+  assert(rap(z, a), "rap Z", "rap(z: Object = Zo, a: A = Ao)")
+  assert(rap(o, a), "rap A", "rap(o: Object = Ro, a: A = Ao)")
+  println("PASS")
+end
+
+end

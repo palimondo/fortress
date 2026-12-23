@@ -1,0 +1,5 @@
+# A compiled choose(s) at s: S = Vo runs V's functional method choose, more specific than the choose(s: S) that the checker names.
+tests=CrossComponentDispatchMethod
+link
+run
+run_out_contains=PASS

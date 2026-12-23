@@ -1,0 +1,3 @@
+# The program of a method that a generic trait narrows at its own static parameter compiles and links.
+tests=XXXMethodNarrowedAtTraitParameter
+link

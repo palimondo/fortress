@@ -1,0 +1,13 @@
+(* A compiled call that names another component's plain gc(x: Any) runs the caller's own more specific generic gc, its only gc, where the value meets its bound (overloading.tex, section "Overloading Resolution"). *)
+component CrossComponentDispatchOwnGenericBelow
+import CrossDispGenBelow.{ gc }
+export Executable
+gc[\X extends Object\](x: X): String = "own generic"
+run(): () = do
+  s: Any = "s"
+  t: Any = (1, 2)
+  assert(gc(s), "own generic", "gc(s: Any = \"s\")")
+  assert(gc(t), "plain", "gc(t: Any = (1, 2))")
+  println("PASS")
+end
+end

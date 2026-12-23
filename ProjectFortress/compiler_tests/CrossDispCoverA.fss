@@ -1,0 +1,6 @@
+(* The one body, the generic cv. *)
+component CrossDispCoverA
+import CrossDispFnTraits.{...}
+export CrossDispCoverA
+cv[\X extends Object\](x: X, y: X): String = "generic"
+end
