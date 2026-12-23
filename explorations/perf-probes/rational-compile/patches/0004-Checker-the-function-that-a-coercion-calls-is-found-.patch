@@ -1,0 +1,123 @@
+From 885538658b0866d3f3ebf3ebdf399c4d407f0ae1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:29:33 +0000
+Subject: [PATCH 4/7] Checker: the function that a coercion calls is found once
+ for two types
+
+It depends on the two types alone, but for the place of its reference. Where the coercions tie, nothing is kept, and
+each argument signals the tie (XXXCoercionTieEachTime.test).
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../compiler_tests/CoercionTieEachTime.fss    | 25 ++++++++++++++
+ .../XXXCoercionTieEachTime.test               |  4 +++
+ .../typechecker/CoercionOracle.scala          | 34 +++++++++++++++----
+ 3 files changed, 56 insertions(+), 7 deletions(-)
+ create mode 100644 ProjectFortress/compiler_tests/CoercionTieEachTime.fss
+ create mode 100644 ProjectFortress/compiler_tests/XXXCoercionTieEachTime.test
+
+diff --git a/ProjectFortress/compiler_tests/CoercionTieEachTime.fss b/ProjectFortress/compiler_tests/CoercionTieEachTime.fss
+new file mode 100644
+index 0000000000..d0a2abfdc0
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/CoercionTieEachTime.fss
+@@ -0,0 +1,25 @@
++(* The same ambiguous coercion at four places, two of them arguments of the same call: each place is refused, also after the first. *)
++component CoercionTieEachTime
++export Executable
++
++trait S end
++trait T end
++trait M extends { S, T } end
++object Mo extends M end
++
++object K(tag: String)
++  coerce(s: S) = K("coercion from S")
++  coerce(t: T) = K("coercion from T")
++end
++
++show(k: K): String = k.tag
++
++run(): () = do
++  m: M = Mo
++  println(show(m))
++  println(show(m))
++  k: K = m
++  j: K = m
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/XXXCoercionTieEachTime.test b/ProjectFortress/compiler_tests/XXXCoercionTieEachTime.test
+new file mode 100644
+index 0000000000..82eb42a8e6
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXCoercionTieEachTime.test
+@@ -0,0 +1,4 @@
++# An ambiguous coercion is refused at each place that asks for it, not at the first alone.
++tests=CoercionTieEachTime
++compile
++compile_err_contains=File CoercionTieEachTime.fss has 4 errors.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index eb9db01e3b..5db2042d01 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -356,7 +356,30 @@ class CoercionOracle(traits: TraitTable,
+                                  : Option[Option[TraitCoercionInvocation]] = {
+     // Most arguments that a call offers a parameter do not coerce: that answer is asked once.
+     if (maybeArg.isDefined && !coercesTo(t, u)) return None
++    maybeArg match {
++      case None => coercionFunction(t, u, None, _ => ()).map(_ => None)
++      case Some(arg) =>
++        // The function that the coercion calls depends on the two types alone, but for the place of
++        // its reference, and is found once; where the coercions tie, each argument signals the tie.
++        var tied = false
++        val fn = analyzer.kept[FnRef](("coercion", t, u), _ => !tied) {
++          coercionFunction(t, u, maybeArg, tie => { tied = true; errors.signal(tie, arg) }).get.get
++        }
++        val span = NU.getSpan(arg)
++        Some(Some(STraitCoercionInvocation(SExprInfo(span, false, Some(u)), arg, u, setSpan(fn, span).asInstanceOf[FnRef])))
++    }
++  }
+ 
++  /**
++   * The function of the trait type U that converts a value of type T, where one does: the reference
++   * to it where the coercion is built for an argument, at the argument's place; `onTie` gets the
++   * message where the coercions into U tie.
++   */
++  private def coercionFunction(t: Type,
++                               u: TraitType,
++                               maybeArg: Option[Expr],
++                               onTie: String => scala.Unit)
++                               : Option[Option[FnRef]] = {
+     // Get a list of all the (coercion, arrow, inferred args, original arrow)
+     // tuples that worked. The inferred args returned are only the unlifted
+     // ones, as the lifted args are given in U.
+@@ -417,9 +440,9 @@ class CoercionOracle(traits: TraitTable,
+         oracle.coversOverlap(fa, ga, allLiftedCoercions.collect {
+           case (h, ha, _) if !(h eq f) && !(h eq g) && oracle.lteq(ha, fa) && oracle.lteq(ha, ga) => ha })
+       if (!tied.forall(f => tied.forall(g => (f._1 eq g._1) || covered(f._1, f._2, g._1, g._2))))
+-        errors.signal(("Ambiguous coercion in coercion to %s: of the declarations applicable to an argument of type %s " +
+-                       "only by coercion, none is more specific than every other: %s.").
+-                      format(u, t, tied.map(_._2.toString).mkString("; ")), arg)
++        onTie(("Ambiguous coercion in coercion to %s: of the declarations applicable to an argument of type %s " +
++               "only by coercion, none is more specific than every other: %s.").
++              format(u, t, tied.map(_._2.toString).mkString("; ")))
+     }
+     val AppCandidate(bestArrow, bestSargs, _, bestOverload, bestFnl) = candidates.head
+     val coercionId = makeCoercionId(u)
+@@ -451,10 +474,7 @@ class CoercionOracle(traits: TraitTable,
+                              bestOverload.get.getSchema)
+ 
+     // Rewrite the FnRef so that it filters out dynamically unapplicable arrows.
+-    val newFnRef = rewriteApplicand(fnRef, candidates, true).asInstanceOf[FnRef]
+-
+-    // Make the coercion invocation!
+-    Some(Some(STraitCoercionInvocation(SExprInfo(argSpan, false, Some(u)), arg, u, newFnRef)))
++    Some(Some(rewriteApplicand(fnRef, candidates, true).asInstanceOf[FnRef]))
+   }
+ 
+   private def checkCoercionTuple(t: TupleType,
+-- 
+2.43.0
+

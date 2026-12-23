@@ -12,4 +12,7 @@ CP=$("$TREE/bin/fortress_classpath" | tail -1)
 javac -nowarn -cp "$CP" -d "$OUT/classes" "$HERE/Compiles.java"
 ( cd "$TREE/ProjectFortress" && one_jvm java $(grep -v '^#' "$TREE/bin/fortress_jvm_flags") -Xmx4g -Xss64m -Djava.io.tmpdir="$OUT/tmp" -Dfile.encoding=UTF-8 \
     -Dfortress.autohome="$TREE" -Dfortress.caches="$OUT/caches" -cp "$OUT/classes:${SHADOW:+$SHADOW:}$CP" Compiles "$OUT/texts" "$LIST" ) > "$OUT/run.txt" 2> "$OUT/err.txt"
-echo "rc=$?" >> "$OUT/run.txt" ; find "$OUT/caches/bytecode_cache" -size 0 -delete ; tail -2 "$OUT/run.txt" ; rm -rf "$OUT/tmp"
+echo "rc=$?" >> "$OUT/run.txt"
+# a failed compile leaves a jar without its end, which no reader opens
+for j in "$OUT"/caches/bytecode_cache/*.jar ; do python3 -I -c 'import sys, zipfile; sys.exit(not zipfile.is_zipfile(sys.argv[1]))' "$j" || { echo "unfinished $(basename "$j")" >> "$OUT/run.txt" ; rm "$j" ; } ; done
+tail -2 "$OUT/run.txt" ; rm -rf "$OUT/tmp"

@@ -1,0 +1,89 @@
+From 232018e49bc4269a24930cbc5649110f825243f2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:46:54 +0000
+Subject: [PATCH 1/7] Checker: a numeral's default type is found by its name,
+ and no other type is asked whether the numeral converts into it
+
+A numeral that nothing fixes takes ZZ32, ZZ64, ZZ or RR64 (P-173). The checker found that type by working out every
+type into which the numeral converts, twelve on the one library, and taking the one of that name. It now asks that
+type alone. The first type of the name is the one found, as before.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../typechecker/CoercionOracle.scala          | 33 ++++++++++++++-----
+ .../typechecker/impls/Functionals.scala       |  6 ++--
+ 2 files changed, 26 insertions(+), 13 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index 81abc4211b..eb9db01e3b 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -148,16 +148,31 @@ class CoercionOracle(traits: TraitTable,
+    * a supertype of T: the types T can be coerced to, found from T where
+    * `getCoercionsTo` goes from the target.
+    */
+-  def getCoercionTargetsFrom(t: Type): List[TraitType] =
++  def getCoercionTargetsFrom(t: Type): List[TraitType] = coercionTargets(t, _ => true)
++
++  /**
++   * The type of the given name that T is, extends or can be coerced to. The
++   * default type of a numeral is known by its name, so that no other type is
++   * asked whether the numeral converts into it.
++   */
++  def typeReachedFrom(t: TraitType, name: String): Option[TraitType] = {
++    def named(u: TraitType) = u.getName.getText == name
++    analyzer.ancestors(t).toList.collect { case u: TraitType if named(u) => u }.headOption.
++      orElse(coercionTargets(t, named).headOption)
++  }
++
++  /** The types that T can be coerced to among those wanted; no other type is tested. */
++  private def coercionTargets(t: Type, wanted: TraitType => Boolean): List[TraitType] =
+     traits.coercingTraits.filter(_.staticParameters.isEmpty).flatMap { ti =>
+-      val arrows = toSet(ti.coercions).toList.flatMap(c => makeArrowFromFunctional(c))
+-      val sources = arrows.filter(a => !hasStaticParams(a)).map(_.getDomain)
+-      // A numeral's type reaches a coercion generic over its four numbers.
+-      def generic = Types.isNumeralType(t) &&
+-        arrows.exists(a => hasStaticParams(a) && Types.isNumeralType(a.getDomain) &&
+-                           inferStaticParams(a, t, None).isDefined)
+-      if (sources.exists(s => isTrue(analyzer.subtype(t, s))) || generic) toOption(ti.typeOfSelf).flatMap(getTraitType)
+-      else None
++      toOption(ti.typeOfSelf).flatMap(getTraitType).filter(wanted).filter { _ =>
++        val arrows = toSet(ti.coercions).toList.flatMap(c => makeArrowFromFunctional(c))
++        val sources = arrows.filter(a => !hasStaticParams(a)).map(_.getDomain)
++        // A numeral's type reaches a coercion generic over its four numbers.
++        def generic = Types.isNumeralType(t) &&
++          arrows.exists(a => hasStaticParams(a) && Types.isNumeralType(a.getDomain) &&
++                             inferStaticParams(a, t, None).isDefined)
++        sources.exists(s => isTrue(analyzer.subtype(t, s))) || generic
++      }
+     }
+ 
+   /**
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index 1ec9914b16..aec7e5c7cb 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -705,8 +705,7 @@ trait Functionals { self: STypeChecker with Common =>
+     // The numeral types now carry each numeral's four numbers, so the targets
+     // are found from one numeral's own type.
+     val from = es.flatMap(e => getType(e).filter(Types.isNumeralType)).collect { case t: TraitType => t }.headOption.getOrElse(return None)
+-    (analyzer.ancestors(from).toList.collect { case t: TraitType => t } ++
+-     coercions.getCoercionTargetsFrom(from)).find(_.getName.getText == name)
++    coercions.typeReachedFrom(from, name)
+   }
+ 
+   /**
+@@ -1934,8 +1933,7 @@ trait Functionals { self: STypeChecker with Common =>
+   def numeralDefault(es: List[Expr]): Option[Type] =
+     if (es.exists(_.isInstanceOf[FloatLiteralExpr])) {
+       val from = es.collect { case f: FloatLiteralExpr => f }.flatMap(getType(_)).collect { case t: TraitType => t }.headOption
+-      from.flatMap(f => (analyzer.ancestors(f).toList.collect { case t: TraitType => t } ++
+-                         coercions.getCoercionTargetsFrom(f)).find(_.getName.getText == "RR64"))
++      from.flatMap(coercions.typeReachedFrom(_, "RR64"))
+     }
+     else numeralReading(es)
+ 
+-- 
+2.43.0
+
