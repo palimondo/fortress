@@ -134,8 +134,9 @@ class CoercionOracle(traits: TraitTable,
           .map(instArrow => (c, instArrow.asInstanceOf[ArrowType], arrow)))
     }
 
-    // Get all the arrows that were found.
-    coercions.flatMap(instantiateArrow)
+    // Get all the arrows that were found, once for a type without static arguments.
+    if (sargs.isEmpty) traits.memoCoercionArrows(name)(coercions.flatMap(instantiateArrow))
+    else coercions.flatMap(instantiateArrow)
   }
 
   /** Determines if T is substitutable for U. */

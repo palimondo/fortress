@@ -20,6 +20,7 @@ import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.NodeFactory
 import com.sun.fortress.compiler.GlobalEnvironment
 import com.sun.fortress.compiler.index.ApiIndex
+import com.sun.fortress.compiler.index.Coercion
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.TraitIndex
@@ -164,6 +165,18 @@ class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) ex
   def sharedAnswer(question: (String, Type, Type)): java.lang.Boolean = sharedAnswers.get(question)
   def shareAnswer(question: (String, Type, Type), answer: Boolean): Unit =
     sharedAnswers.putIfAbsent(question, answer)
+
+  // A memo for CoercionOracle.getCoercionsTo at a type without static arguments: the arrows of
+  // the coercions that its declaration holds, which depend on this table and the name alone.
+  private val coercionArrows = new ConcurrentHashMap[Id, scala.collection.immutable.Set[(Coercion, ArrowType, ArrowType)]]()
+  def memoCoercionArrows(name: Id)(compute: => scala.collection.immutable.Set[(Coercion, ArrowType, ArrowType)]) =
+    coercionArrows.get(name) match {
+      case null =>
+        val result = compute
+        val raced = coercionArrows.putIfAbsent(name, result)
+        if (raced == null) result else raced
+      case v => v
+    }
 
   /** The traits that declare a coercion, for the lookup from a coercion's source to its targets. */
   lazy val coercingTraits: List[TraitIndex] =
