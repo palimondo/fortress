@@ -1009,5 +1009,7 @@ if (commit && !mgPassed(commit.microgptWalk)) mergedItems.push(...numbered('micr
 // names each failing program's first wall, as its rc= line gives it.
 if (commit && !mgPassed(gate.microgptCompiled)) mergedItems.push(...numbered('microgpt-compiled', ['The gate\'s compiled microGPT check did not show all three quick programs passing; each failing program\'s first wall is the wall: segment of its rc= line: ' + ((gate.microgptCompiled || '').trim() || 'no lines returned')]))
 mergedItems.push(...numbered('near-the-limit', strings(gate.nearTheLimit).map(l => 'The compile of a program came near its limit of 120 seconds, which is there to catch a compiler that gets slower: ' + l)))
-if (commit && strings(commit.untested).length) log('Not pushed: code changed after the gate\'s run that no run answers for: ' + strings(commit.untested).join(', '))
+const untested = strings(commit && commit.untested)
+if (untested.length) heldBy.push('code changed after the gate\'s run that no run answers for: ' + untested.join(', '))
+if (untested.length) log('Not pushed: ' + heldBy[heldBy.length - 1])
 return finish({ landed: !!(commit && commit.pushed && commit.pushed.length), pushHeld: heldBy.length > 0, heldBy, holdsSettled, afterGate, microgptWalk: commit && commit.microgptWalk, microgptCompiled: gate.microgptCompiled })
