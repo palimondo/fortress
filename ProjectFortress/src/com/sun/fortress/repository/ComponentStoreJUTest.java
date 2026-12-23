@@ -477,6 +477,19 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         assertEquals("the program after six more parts", "42", prints(dir, "fortress", "run", "CacheUseParts"));
     }
 
+    /* What a tool leaves that copies the new files of a caches folder over another copy: the parts that older code was linked to. */
+    public void testThePartsOfOlderCodeAreNotRun() throws Throwable {
+        File src = program(folder("beside"), "CacheBeside", "linked");
+        File parts = new File(ProjectProperties.BYTECODE_CACHE_DIR, "CacheBeside.parts"), aside = new File(parts.getPath() + ".aside");
+        assertEquals("the exit code of the link", 0, fortress("link", src));
+        assertEquals("the program linked", "linked", prints(src.getParentFile(), "fortress", "run", "CacheBeside"));
+        assertTrue("the parts laid aside", parts.renameTo(aside));
+        program(src.getParentFile(), "CacheBeside", "edited");
+        compiles("of the program edited", src);
+        assertTrue("the parts put back", aside.renameTo(parts));
+        assertEquals("the edited program beside the older one's parts", "edited", prints(src.getParentFile(), "fortress", "run", "CacheBeside"));
+    }
+
     /* R-1684 */
     public void testAProgramLinkedToAnotherImplementationIsLinkedAgain() throws Throwable {
         File dir = folder("relink");

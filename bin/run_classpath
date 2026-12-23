@@ -17,9 +17,10 @@
 . "${0%run_classpath}fortress_classpath" > /dev/null
 
 # The components' code: for the program that the first argument names, if it was linked, the parts that it was linked to;
-# else what the components' names mean now (repository/ComponentCode.java).
+# else what the components' names mean now (repository/ComponentCode.java). The parts are the program's while the code
+# among them is the code that its name means: a tool that copies one folder's new files over another's leaves older parts.
 CODE="$CACHES/bytecode_cache/*"
-if [ -n "$1" -a -d "$CACHES/bytecode_cache/$1.parts" ] ; then
+if [ -n "$1" ] && [ "$CACHES/bytecode_cache/$1.jar" -ef "$CACHES/bytecode_cache/$1.parts/$1.jar" ] ; then
   CODE="$CACHES/bytecode_cache/$1.parts/*"
 fi
 CLASSPATH="$CACHES/bytecode_cache${SEP}$CODE${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
