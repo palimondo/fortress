@@ -159,6 +159,12 @@ class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) ex
   def shareExclusion(question: (Type, Type), answer: Boolean): Unit =
     sharedExclusions.putIfAbsent(question, answer)
 
+  // The same for the answers of TypeAnalyzer.answered whose computation read no context.
+  private val sharedAnswers = new ConcurrentHashMap[(String, Type, Type), java.lang.Boolean]()
+  def sharedAnswer(question: (String, Type, Type)): java.lang.Boolean = sharedAnswers.get(question)
+  def shareAnswer(question: (String, Type, Type), answer: Boolean): Unit =
+    sharedAnswers.putIfAbsent(question, answer)
+
   /** The traits that declare a coercion, for the lookup from a coercion's source to its targets. */
   lazy val coercingTraits: List[TraitIndex] =
     iterator.toList.collect { case ti: TraitIndex if !ti.coercions.isEmpty => ti }

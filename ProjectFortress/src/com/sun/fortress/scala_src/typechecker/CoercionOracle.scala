@@ -78,7 +78,7 @@ class CoercionOracle(traits: TraitTable,
 
   /** The `moreSpecific` relation; no less specific and unequal. */
   def moreSpecific(t: Type, u: Type): Boolean =
-    noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u))
+    analyzer.answered("moreSpecific", t, u)(noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u)))
 
   /**
    * The `moreSpecific` relation on two declarations' arrows, compared on their
@@ -176,7 +176,8 @@ class CoercionOracle(traits: TraitTable,
   }
 
   /** Determines if T ~~> U. */
-  def coercesTo(t: Type, u: Type): Boolean = checkCoercion(t, u, None).isSome
+  def coercesTo(t: Type, u: Type): Boolean =
+    analyzer.answered("coercesTo", t, u)(checkCoercion(t, u, None).isSome)
 
   /**
    * The prefix minus of the type U applied to an expression of type U, checked;
@@ -281,7 +282,8 @@ class CoercionOracle(traits: TraitTable,
     }
     toOption(header.getWhereClause).toList.flatMap(w => toListFromImmutable(w.getConstraints)).forall { k =>
       !SizeConditions.isCondition(k) || SizeConditions.decide(k, vals) != null ||
-      analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs)))
+      { analyzer.traits.readContext() // the conditions are the kind environment's
+        analyzer.env.conditions.exists(h => SizeConditions.alike(h, SizeConditions.substitute(k, exprs))) }
     }
   }
 
@@ -336,8 +338,8 @@ class CoercionOracle(traits: TraitTable,
                                  u: TraitType,
                                  maybeArg: Option[Expr])
                                  : Option[Option[TraitCoercionInvocation]] = {
-    // Make the dummy argument.
-    val dummyArg = makeDummyFor(t)
+    // Most arguments that a call offers a parameter do not coerce: that answer is asked once.
+    if (maybeArg.isDefined && !coercesTo(t, u)) return None
 
     // Get a list of all the (coercion, arrow, inferred args, original arrow)
     // tuples that worked. The inferred args returned are only the unlifted
