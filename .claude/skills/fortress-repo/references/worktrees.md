@@ -1,7 +1,7 @@
 # The base build, seeded worktrees and the old code
 
 **seeding**
-: Making a worktree with a copy of the build and caches of a built, clean worktree. `seed-worktree.sh` makes the copy and rewrites the paths in it (`SKILL.md`, "The caches").
+: Making a worktree with a copy of the build and caches of a built, clean worktree. `seed-worktree.sh` makes the copy.
 
 **base build**
 : Clean worktree at the base, built in place by ant, or seeded. Every other worktree is seeded from it.

@@ -96,16 +96,24 @@ HotSpot, the JVM's compiler, then compiles the hot bytecode to machine code. A n
 
 ### The caches
 
-A run keeps the results of its phases in the caches, so that a later run can reuse them. The caches are folders in `default_repository/caches/`, in `default_repository/caches-one/` with `FORTRESS_LIBRARY=one`, or in a private caches folder that a run names. An entry is one file in a cache, written for one source file.
+A run keeps the results of its phases in the caches, so that a later run can reuse them. The caches are folders in `default_repository/caches/`, in `default_repository/caches-one/` with `FORTRESS_LIBRARY=one`, or in a private caches folder that a run names. An entry is one file in a cache, made from one source file and what that file depends on. It never changes.
 
 - `interpreter_parsed_cache/`: walk's parsed tree of each file, `X-<hash>.tfi` for an api and `X-<hash>.tfs` for a component.
 - `interpreter_cache/`: walk's tree of each component after the phases. Walk loads it back and interprets it. The entry is a text dump of the tree. It starts `(Component @"`.
-- `analyzed_cache/`: the results of the phases that `fortress compile` reuses.
-- `bytecode_cache/`: one jar for each compiled component.
+- `analyzed_cache/`: the results of the phases that `fortress compile` reuses, and the jar of each compiled component.
+- `bytecode_cache/`: for each compiled component X, `X.jar`, a link to the jar that the name X means now. A compile or a link of X sets it.
 
-In the first three caches, `<hash>` is a hash of the source's absolute path, and the entry holds that path. So the entries of a tree copied to another path must be renamed and rewritten. `explorations/coordinator/tools/seed-worktree.sh` does this (`references/worktrees.md`).
+`<hash>` is a hash of all that the entry was made from. The file `<entry>.fingerprint` beside the entry lists it:
 
-`references/build-and-caches.md` says when a run reuses an entry, and when the build empties the caches.
+- the source, and every api that it depends on;
+- the imported Java classes, the library, the desugaring switches and the build of the implementation;
+- for a jar, also what the code took from another component, such as the body of a numeral's coercion.
+
+A compile, or walk, looks only whether the entry of that name is there, so no date counts. An entry holds no path of its tree, so a copied caches folder serves another tree as it is.
+
+`fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` takes these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the names mean at the run.
+
+`references/build-and-caches.md` says what to make again after an edit, and when the build empties the caches.
 
 ### Parallelism and mutable state
 
