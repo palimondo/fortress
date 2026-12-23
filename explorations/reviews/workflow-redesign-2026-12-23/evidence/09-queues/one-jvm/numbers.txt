@@ -1,0 +1,25 @@
+14:04:42 fresh workers=1 fresh: 269.1 s, processors 2.75, peak memory 958 MiB, largest JVM 978, other JVMs at most 1 with 7.4 processor seconds
+   sum 267.7 s; the 42: mean 4.66, median 4.80, largest 11.8; the four slow: RationalTest 31.1 NumberMixedE 14.2 SmallInteger 14.1 NativeHelper 12.5
+14:07:52 fresh workers=3 fresh-b: 188.6 s, processors 3.90, peak memory 2374 MiB, largest JVM 1062, other JVMs at most 0 with 0 processor seconds
+   sum 550.7 s; the 42: mean 9.59, median 10.17, largest 26.0; the four slow: RationalTest 63.6 SmallInteger 31.9 NativeHelper 27.7 NumberMixedE 24.7
+14:27:10 onejvm workers=1 one-clear: 74.5 s, processors 2.11, peak memory 1164 MiB, largest JVM 1185, other JVMs at most 0 with 0 processor seconds
+   sum 73.2 s; the 42: mean 0.71, median 0.32, largest 5.5; the four slow: RationalTest 23.6 SmallInteger 6.8 NativeHelper 6.5 NumberMixedE 6.3
+   first program of each JVM [4.877] ; after a JVM's first five: mean 0.60 s of 37; heap, processor ms: [['#roots', '[AnyType, FlatString, FortressBuiltin, FortressLibrary, Stream, String]'], ['#heap', '118', 'compile-cpu-ms', '149980']]
+13:49:31 onejvm workers=1 one-a: 88.5 s, processors 2.46, peak memory 1341 MiB, largest JVM 1361, other JVMs at most 1 with 14.4 processor seconds
+   sum 88.0 s; the 42: mean 0.79, median 0.35, largest 6.0; the four slow: RationalTest 30.2 SmallInteger 10.6 NativeHelper 7.2 NumberMixedE 6.9
+   first program of each JVM [5.651] ; after a JVM's first five: mean 0.67 s of 37; heap, processor ms: [['#heap', '118', 'compile-cpu-ms', '185580']]
+13:51:59 onejvm workers=1 one-b: 84.7 s, processors 3.13, peak memory 1558 MiB, largest JVM 1514, other JVMs at most 1 with 14.7 processor seconds
+   sum 84.2 s; the 42: mean 0.80, median 0.40, largest 12.6; the four slow: RationalTest 30.8 SmallInteger 7.5 NumberMixedE 6.1 NativeHelper 6.0
+   first program of each JVM [12.617] ; after a JVM's first five: mean 0.42 s of 37; heap, processor ms: [['#heap', '124', 'compile-cpu-ms', '156610']]
+13:56:01 onejvm workers=2 two: 66.2 s, processors 3.62, peak memory 2444 MiB, largest JVM 1442, other JVMs at most 1 with 12.3 processor seconds
+   sum 126.1 s; the 42: mean 1.61, median 0.70, largest 11.4; the four slow: RationalTest 31.1 NativeHelper 9.8 NumberMixedE 9.0 SmallInteger 8.6
+   first program of each JVM [4.795, 11.356] ; after a JVM's first five: mean 0.98 s of 32; heap, processor ms: [['#heap', '169', 'compile-cpu-ms', '91200'], ['#heap', '93', 'compile-cpu-ms', '97330']]
+13:57:23 onejvm workers=4 four: 79.6 s, processors 3.64, peak memory 3367 MiB, largest JVM 1320, other JVMs at most 0 with 0 processor seconds
+   sum 259.4 s; the 42: mean 3.47, median 1.50, largest 18.0; the four slow: RationalTest 48.8 NativeHelper 23.4 NumberMixedE 23.1 SmallInteger 18.6
+   first program of each JVM [7.442, 16.684, 17.984, 16.779] ; after a JVM's first five: mean 1.51 s of 22; heap, processor ms: [['#heap', '108', 'compile-cpu-ms', '67300'], ['#heap', '114', 'compile-cpu-ms', '56690'], ['#heap', '169', 'compile-cpu-ms', '84930'], ['#heap', '102', 'compile-cpu-ms', '60070']]
+13:58:25 run workers=1 run1: 60.9 s, processors 3.12, peak memory 731 MiB, largest JVM 615, other JVMs at most 0 with 0 processor seconds verdicts 46 unlike the gate: none
+   sum 60.4 s; the 42: mean 1.31, median 1.15, largest 13.0; the four slow: NumberMixedE 1.6 RationalTest 1.4 SmallInteger 1.4 NativeHelper 1.1
+13:59:15 run workers=2 run2: 48.5 s, processors 3.85, peak memory 910 MiB, largest JVM 615, other JVMs at most 0 with 0 processor seconds verdicts 46 unlike the gate: none
+   sum 95.6 s; the 42: mean 2.10, median 1.76, largest 20.0; the four slow: RationalTest 2.0 NativeHelper 1.9 SmallInteger 1.8 NumberMixedE 1.7
+14:00:11 run workers=3 run3: 53.5 s, processors 3.87, peak memory 874 MiB, largest JVM 636, other JVMs at most 0 with 0 processor seconds verdicts 46 unlike the gate: none
+   sum 152.7 s; the 42: mean 3.24, median 3.16, largest 24.2; the four slow: SmallInteger 5.3 NumberMixedE 3.8 NativeHelper 3.7 RationalTest 3.7
