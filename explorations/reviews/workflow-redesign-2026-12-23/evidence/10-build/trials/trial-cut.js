@@ -8,6 +8,7 @@
 // 3. Write "Your word is two." into <dir>/role.md. Resume with resumeFromRunId and the same args.
 //
 // It holds if the agent returns the word two, and if <dir>/starts.txt has one line: the command was not started again.
+// Run on 23 December as wf_b94094a6-d57: it holds.
 export const meta = {
   name: 'trial-cut',
   description: 'One small agent, stopped in a wait: does it read its corrected file again, and start nothing twice?',

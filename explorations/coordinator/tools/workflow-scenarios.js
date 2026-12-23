@@ -160,7 +160,7 @@ const codeFinding = { review: review({ approved: false, blockingCode: ['stub cod
 const red = (lines) => () => gateStub({ green: false, failing: lines || ['XXXStub.test: stub'] })()
 const HEAD_BEFORE = 'abc0123'   // the gather's headBefore, the first commit before the batch's own
 const gatherStub = (x) => () => Object.assign({ unresolved: false, built: true, summary: 'stub', headBefore: HEAD_BEFORE, head: 'abc9999', commits: [], conflicts: [] }, x || {})
-const recordStub = (x) => () => Object.assign({ summary: 'stub', headBefore: 'abc9999', headAfter: 'def9999', pathsOutsideExplorations: [], reservedFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
+const recordStub = (x) => () => Object.assign({ summary: 'stub', headBefore: 'abc9999', headAfter: 'def9999', pathsOutsideExplorations: [], pointsFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
 const gateRepair = () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' })
 // The count stage red on its stale copy, and a repair of its tools alone (climb batch 38's gate repair).
 const COUNT_STALE = 'checker count (step 8): SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one'
@@ -205,6 +205,10 @@ const SCEN = [
     after: 'gather, gate, record, review, commit', landed: true, logHas: 'Commits on main that no agent of the batch made' },
   { name: 'X2 code changed after the gate\'s run that no run answers for: the landing pushes nothing', over: { commit: commitStub({ pushed: [], untested: ['Library/List.fss'] }) },
     after: 'gather, gate, record, review, commit', landed: false, logHas: 'Not pushed: code changed after the gate\'s run' },
+  { name: 'Z1 a demo is red and nobody knows how to respell it: the repair\'s ledger row answers the line, and nothing runs again', over: { gate: red(['demos: trips stopped']), 'judge:gate': gateRepair, 'repair:gate': repairStub(['explorations/fortress-gap-ledger.md', 'explorations/compile-ladder/climb-batch-0/REPAIR-gate.md'], [], [{ line: 1, row: 1700 }]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true },
+  { name: 'Z2 a ledger row answers no line but a demo\'s', over: { gate: red(['system-0/SystemJUTest: Foo failed']), 'judge:gate': gateRepair, 'repair:gate': repairStub(['explorations/fortress-gap-ledger.md'], [], [{ line: 1, row: 1700 }]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true },
   { name: 'X4 a compile of step 7 came near its limit: told as a point of its own, and nothing held', over: { gate: gateStub({ nearTheLimit: ['SLOW\tone\ttests/RationalTest.fss\t108 s'] }) },
     after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['near-the-limit.1'] },
   { name: 'X3 the review\'s repair changes a program of microGPT, which the gate runs: the whole gate again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(['explorations/run-c5/fable/src/MicroGpt.fss'], []) }),
@@ -218,7 +222,7 @@ const SCEN = [
   { name: 'Y4 the base build holds no compiled one library: said before the first rung', over: { disk: () => ({ dfOutput: DF_OK + '\nthe base build holds no compiled one library\nkilled 1766000000 4' }) },
     after: 'gather, gate, record, review, commit', landed: true, logHas: 'The base build holds no compiled one library' },
   { name: 'Q1 a rung whose patch is finished: its worker gets the short text, and its skeptic stays', over: {}, agentsHas: ['rung:R3', 'skeptic:R3'],
-    after: 'gather, gate, record, review, commit', landed: true, promptHas: { ['rung:' + R(3)]: ['# A change that is finished as a patch', 'Run nothing that the probe ran'], ['rung:' + R(0)]: ['# A change that you work out'] }, promptLacks: { ['rung:' + R(3)]: ['# A change that you work out'] } },
+    after: 'gather, gate, record, review, commit', landed: true, promptHas: { ['rung:' + R(3)]: ['# A change that is finished as a patch', 'Run nothing that the probe ran', '## It lands only with FA', 'the base lacks that change'], ['skeptic:' + R(3)]: ['## It lands only with FA'], ['rung:' + R(0)]: ['# A change that you work out'] }, promptLacks: { ['rung:' + R(3)]: ['# A change that you work out'] } },
   { name: 'Q2 a judge orders a round on such a rung: a repair is new work', over: { 'skeptic:R3': refused, 'judge:R3': judge('repair') }, agentsHas: ['repair:R3'],
     after: 'gather, gate, record, review, commit', landed: true, promptHas: { ['repair:' + R(3)]: ['# A change that you work out'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
@@ -275,8 +279,8 @@ const SCEN = [
   { name: 'C6 the commit stage pushes the three refs in the skill\'s one atomic command, and its first attempt returns nothing: the retry runs that command again whole', over: { commit: nul, 'commit:attempt2': commitStub() },
     after: 'gather, gate, record, review, commit, commit:attempt2', landed: true,
     promptHas: { commit: [ATOMIC_PUSH, 'run the same command again, whole'], 'commit:attempt2': ['You are attempt 2 of 3 at the role commit', 'Compare what `git ls-remote` shows with `HEAD` before you push', ATOMIC_PUSH] } },
-  { name: 'P1 the record lists a reserved point R0 reached: listed for the curator, and the review checks its entry', over: { record: () => recordStub({ reservedFiled: [{ id: R(0) + '.reserved.1', text: 'which + runs for (3.0 asif RR64) + 17, x.fss:1' }] })() },
-    after: 'gather, gate, record, review, commit', landed: true, items: ['R0.reserved.1'], promptHas: { review: ['"id": "' + R(0) + '.reserved.1"'] } },
+  { name: 'P1 the record lists a point to report that R0 reached: listed for the curator, and the review checks its entry', over: { record: () => recordStub({ pointsFiled: [{ id: R(0) + '.point.1', text: 'which + runs for (3.0 asif RR64) + 17, x.fss:1' }] })() },
+    after: 'gather, gate, record, review, commit', landed: true, items: ['R0.point.1'], promptHas: { review: ['"id": "' + R(0) + '.point.1"'] } },
   { name: 'G1 the rung that brings testSpecData lands: the gate runs it', over: {}, after: 'gather, gate, record, review, commit', landed: true, specData: true },
   { name: 'G2 the rung that brings testSpecData is dropped: the gate runs it only if the landed summary has it', over: JOINS.length ? { ['skeptic:' + JOINS[0]]: refused, ['judge:' + JOINS[0]]: judge('drop') } : {},
     after: 'gather, gate, record, review, commit', landed: true, specData: false },
@@ -633,7 +637,7 @@ function check(sc, out) {
       const from = sc.commitFrom || HEAD_BEFORE
       if (!new RegExp(' FROM=' + from + '\\b').test(raw)) probs.push('the landing does not read the batch\'s own commits from ' + from)
     }
-    if (c.label === 'record' && raw.indexOf('"reservedPoints":') < 0) probs.push('the record\'s message lacks the rungs\' reserved points')
+    if (c.label === 'record' && raw.indexOf('"pointsToReport":') < 0) probs.push('the record\'s message lacks the rungs\' points to report')
   }
   return probs
 }
@@ -662,6 +666,12 @@ function check(sc, out) {
     const probs = check({ name: 'own', after: 'gather, gate, record, review, commit', landed: true, own: true }, o)
     if (o.calls.filter(c => /^rung:/.test(c.label)).map(c => c.label.slice(5)).sort().join() !== ids.slice().sort().join()) probs.push('its rungs did not all run')
     say(ids.length > 0 && !probs.length, 'the script\'s own manifest, rungs ' + ids.join(', ') + ', every agent approving' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+  }
+  // Q3: a finished patch whose section does not say what its probe left to run: refused before anything starts.
+  {
+    const o = await run({ name: 'Q3', over: {} }, null, null, body.replace('**Checks left.** The count.', ''))
+    const probs = o.threw && /section does not name a paragraph "\*\*Checks left\.\*\*"/.test(o.threw.message) && !o.calls.length ? [] : ['not refused: ' + (o.threw && o.threw.message)]
+    say(!probs.length, 'Q3 a finished patch whose section lacks "Checks left": the script refuses to start' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // A18: the run stopped in the commit stage and resumed from its journal.
   {

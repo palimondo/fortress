@@ -94,8 +94,8 @@ G29-G30	every-role.md and the message on waiting; climb batch 25's story goes, a
 G32-G36	gather.md, "The order"
 G38-G43	gather.md, "For each rung", 1 and 2
 G44-G49	record.md, 1 and 2
-G50	gather.md, 3, for a placeholder in a test or a source; record.md, 2, for the others
-G51-G52	record.md, 2, last sentence; climb batch 38c's count goes, an example
+G50	gather.md, 3, for a placeholder in a test or a source; record.md, 1, for the others
+G51-G52	record.md, 1, last sentence; climb batch 38c's count goes, an example
 G53	goes: the handover file was retired in October, and nothing reads the line
 G54	record.md, 8, last part
 G55	main-tree.md, last point
@@ -178,14 +178,14 @@ L63-L65	landing.md, 9
 L66-L68	landing.md, 8, last paragraph
 L69	landing.md, 9, last sentence
 L72	the result's schema
-# A second reader compared the rules below with the new files on the evening of 2026-12-23 and found six conditions lost. Then each row was compared again, by its conditions and exceptions. NOTES.md, section 3, names what was put back.
+# A second reader compared the rules below with the new files on the evening of 2026-12-23 and found six conditions lost. Then each row was compared again, by its conditions and exceptions. NOTES.md, section 3, names what was put back, and what of it went out again because the skill or another file that the same agent reads holds it.
 # The rules and decisions of the curator among these sentences: the ids, whether the rule stays, is changed or goes, and the rule with its entry or his word. old-sentences.py --rules prints each with the old sentences.
 rule	E19	stays	P-111, reversible stops do not hold a batch: every-role.md, "What you may decide"
 rule	E20-E22 R89-R94 L66-L68	stays	Only a step that cannot be undone, or that acts against a decision on record, holds the push, and only the curator lifts it; a repair that settles one lifts it too (2026-11-07: "When it was fixed, then it should land."): every-role.md, repair.md, landing.md, 8, and the script
 rule	E23-E25 G59-G70 V31-V43 R29-R40	stays	Only a fork or an ask reaches the curator, an item with one answer left is work, and each question comes once, in plain words, with its default: every-role.md, "What you may decide"; record.md, 4
 rule	E26	stays	No name of an AI model in a file or a commit: every-role.md, "How you work"
 rule	E14-E15 W58 W57	stays	P-104, nothing is built or run twice on the same code, and one base build that every rung copies and nobody runs in: every-role.md, "How you work"
-rule	S66 J61	stays	P-25, the specification is the standard, the interpreter is evidence and no oracle, and a silent text is a reason to think harder and not to stop, unless PLAN names the point a fork: skeptic.md, "Is it right?"; judge-rung.md; judge-tree.md, "Instructions that hold"
+rule	S66 J61	stays	P-25, the specification is the standard, and the interpreter is evidence and no oracle: skeptic.md, "Is it right?", if the two paths disagree, the specification answers; both judges' texts. That a silent text is a reason to think harder and not to stop: every-role.md, "What you may decide", which leaves an agent only what two defensible answers remain for
 rule	W6	goes from the brief	P-103, the suite's verdict is the check, and no output is compared with an earlier run. It stands in the skill, SKILL.md, "Rules for every task", which every agent loads
 rule	W32-W41 S45-S52 S88-S91	stays	P-102, test first, a pragmatic practice and not a dogma, with the line "Expected failure:" that the skeptic looks for: rung-new.md, 1; rung-patch.md, 1; skeptic.md
 rule	W48-W49 S114	stays	No whole suite and no demos in a rung: the gate runs them once, on the merged code (P-104): rung-new.md, 4; skeptic.md

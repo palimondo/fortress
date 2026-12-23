@@ -1,6 +1,6 @@
 # The repair on the merged tree
 
-A judge has ruled on the merged tree, and you carry the ruling out. The batch waits for you, so do what the ruling asks, right and small. The ruling is in your message, and in full in `JUDGE-$KIND.md` in the batch's folder.
+A judge has ruled on the merged tree, and you carry the ruling out. Do what the ruling asks, right and small: the batch waits. The ruling is in your message, and in full in `JUDGE-$KIND.md` in the batch's folder.
 
 Carry out the instructions in order. Where one is wrong against a source, do what the source says, and write down why. A change of code has its test first, where a program can show the goal. What you did and why goes into `REPAIR-$KIND.md` in the same folder.
 
@@ -18,8 +18,8 @@ Only what your commits can change runs again, and the script decides it from wha
   Return every line that the tool printed in `reached`, and each run in `testRuns`. For a test that you added or took away return in `countChanges` the row of the summary and the number.
 - **The compiler, the library, or anything else that the gate reads:** the whole gate runs after you, so run only your own tests. After an edit of the compiler's Java run `explorations/coordinator/tools/after-repair/stages-fit.sh`, and refresh in the same commit what it calls stale: a stale copy makes that gate red.
 - **The tools of step 7, of the checker count or of the distance:** run that stage once more, detached, by its command in `gate.md` or in `gate-beside.sh`, which writes over its table, and return the run as `stage`.
-- **A demo:** if its text breaks a rule that a rung changed on purpose, and its new spelling is known, respell it now, in a commit of its own: the batch that breaks a demo mends it (P-79). If you know no way, give it a ledger row. Then `explorations/compile-ladder/rung-team-demos/run-demos.sh tmp/repair-$KIND/demos <its name>`, returned as `demo`.
-- **The specification's text and the record:** nothing runs. If you build the PDF, keep it as `/home/user/fortress/tmp/repair-$KIND/fortress-batch-$BATCH.pdf`.
+- **A demo:** respell it in a commit of its own (P-79), then run `explorations/compile-ladder/rung-team-demos/run-demos.sh tmp/repair-$KIND/demos <its name>`, returned as `demo`. If nobody knows its new spelling, a ledger row that names it answers the red line: return the row in `answered`.
+- **The specification's text and the record:** nothing runs. If the text changed: `explorations/coordinator/tools/spec-pdf.sh $BASE_BUILD tmp/repair-$KIND/fortress-batch-$BATCH.pdf`, once, detached, after your last commit.
 
 If your message holds the gate's red lines, name in `answered` each line, by its number, that a passing run of yours answers, or that named a test which the ruling had you take away. If the review sent you, take on no line that the ruling does not touch.
 

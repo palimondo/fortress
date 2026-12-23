@@ -6,6 +6,7 @@
 // 3. Resume with resumeFromRunId and args {dir: the same, lanes: 1}.
 //
 // It holds if only "skeptic:A" and "last" work after the resume, and <dir>/done.txt then has seven lines.
+// Run on 23 December as wf_7733766f-67f: it holds.
 export const meta = {
   name: 'trial-lanes',
   description: 'Three rungs of two small agents, in lanes: does a resume on another number of lanes replay the finished ones?',

@@ -4,11 +4,11 @@ You run every test once on the merged code. A batch lands on your word, so it mu
 
 Your steps are those of the skill's `gate.md`, with what a batch adds. Where the two differ, this file holds. If a step fails, run the rest, so that whoever rules on it sees everything.
 
-Set up each call whole, as the skill's `build-and-caches.md` says, and put this after the setup and the line of your message. Run everything from `/home/user/fortress`:
+Run everything from `/home/user/fortress`. In each call this comes after the line of your message:
 
     export L=tmp/gate-batch-$BATCH O=tmp/gate-batch-$BATCH/out T=explorations/coordinator/tools
 
-Each long step runs detached, with its log, in this form, and a step counts only by its log's `EXIT=` line:
+Each step that has a log runs detached in this form, and counts only by its log's `EXIT=` line:
 
     [ <log> -nt $L/started-$GATE ] || nohup bash -c '( <command> ) > <log> 2>&1; echo EXIT=$? >> <log>' >/dev/null 2>&1 &
 

@@ -20,8 +20,9 @@ No build, no suite and no run of a workflow stands behind this. Others used the 
 | `be94621276` | `wait.sh`; no number of lanes in a brief; killed programs told; defects 12, 14 and 17 | `test_wait.sh`; two real waits in one message, below; scenarios Y1 to Y4, A22, A23 |
 | `f2b202c4ad` | the short text for a finished patch (8.14) | scenarios Q1 and Q2 |
 | `d315d3c40f`, `ad2843b3aa` | the manual; the state file says that a run is in progress | read against the script; four calls of the option |
-
 | `a66fc09e30` | a resume changes no message (section 9); a cut agent looks before it repeats a call; the record's writer runs the pass over FACTS | scenarios A22 to A24 with the tool's own way of knowing a call: five fail on the script before, none after; `test_ledger.py` |
+| `b9a9881afb` | the conditions that the new texts had lost are back; about half went out again after a weighing (section 3) | `old-sentences.py`; the scenarios |
+| the two commits after it | what three readers could not follow in their instructions is repaired (section 9) | scenarios Q3, Z1 and Z2; `test_wait.sh`, `test_spec_pdf.sh` |
 
 `node explorations/coordinator/tools/workflow-scenarios.js` ends with `problems: 0`.
 
@@ -31,34 +32,55 @@ Characters that an agent reads as its instructions, the message with its files, 
 
 | Role | Before | Now |
 |---|---|---|
-| rung worker | 26,400 | 16,100 |
-| worker in a repair round | 27,000 | 16,300 |
-| skeptic | 27,900 | 14,600 |
-| judge of a rung | 9,600 | 10,000 |
+| rung worker | 26,400 | 15,700 |
+| worker in a repair round | 27,000 | 16,000 |
+| skeptic | 27,900 | 13,800 |
+| judge of a rung | 9,600 | 9,800 |
 | gather | 28,400 | 13,800 |
-| record | in the gather | 18,200 |
-| review | 21,400 | 13,200 |
-| gate | 19,400 | 16,200 |
-| judge of the merged tree | 12,500 | 14,400 |
-| repair of the merged tree | 18,500 | 13,300 |
-| landing | 20,000 | 16,000 |
+| record | in the gather | 18,000 |
+| review | 21,400 | 13,100 |
+| gate | 19,400 | 16,000 |
+| judge of the merged tree | 12,500 | 13,900 |
+| repair of the merged tree | 18,500 | 13,200 |
+| landing | 20,000 | 15,900 |
 
-The script went from 288,700 characters to 100,500, the manual from 107,700 to 27,700. The judges' texts did not shrink: they were short, and what they gained is the ruling that a red line is no fault.
+The script went from 288,700 characters to 101,400, the manual from 107,700 to 28,100. The judges' texts did not shrink: they were short, and what they gained is the ruling that a red line is no fault.
 
 ## 3. The old sentences
 
 `where-each-went.tsv` gives each its place now, or why it goes. Its last part marks the rules and decisions of the curator among them. `python3 old-sentences.py --rules goes` prints those that go or are changed, with their old words. Four go from the briefs: P-103's "no output compared", which the skill holds; P-125's four threads, which `build.xml` pins; the decision record, which the skill's `specification.md` asks for in every change of the text; the handover file, retired in October. Six are changed, three of them by the curator's words of this day.
 
-**What the list had wrong.** A second reader (`explorations/coordinator/pages/batch-workflow-rules.html`) found six conditions lost under rows that said "stays" or "changed". So each row was compared again by its conditions and exceptions, not by its subject. Put back, each in the file of the role that needs it:
+**What the list had wrong, and what came back.** A second reader (`explorations/coordinator/pages/batch-workflow-rules.html`) found six conditions lost under rows that said "stays" or "changed", and a second comparison by conditions and exceptions found more. All of them, 2,900 characters, went back in `b9a9881afb`. Then the curator asked whether that undoes the shortening, and each sentence was weighed: which wrong outcome does it stop, and does the skill or another file that the same agent reads stop it already? 1,200 characters of them are left.
 
-- found by the reader: the governing passage of the specification (`rung.md`); nothing under `.claude/` (`rung.md`); the three criteria answered with evidence, and that a slowdown which correctness needs is no fault (`skeptic.md`); the interpreter is evidence, and a silent text no reason to stop (`judge-tree.md`); the classes under `nativeHelpers/` (`gate.md`); a demo respelled in the same batch (`repair.md`, `judge-tree.md`);
-- found in the second round: the coordinator's tools are not edited by a rung, the test and the change may share a commit, prose is checked against the tree, no stage on a part of the library (`rung.md`, `rung-new.md`); each point to report, also one that the worker did not list, the worker's account left alone, what shows the goal where no program can, no count after a repair of its own, a path that no rung may touch (`skeptic.md`); a fork that PLAN names (both judges); a ruling that mixes the two is a repair (`judge-tree.md`); a crash line that a rung declared, and BUILD SUCCESSFUL on each suite (`gate.md`); the row says why where no test can show the departure (`gather.md`); one entry for several items, in the group of its phase, opened with its kind, and a correction that a skeptic left (`record.md`).
+- **Kept:** the governing passage of the specification; no edit of the coordinator's tools or of `.claude/` (`rung.md`); each criterion answered with its evidence; a slowdown that correctness needs is no fault; the points to report that the worker did not list; whether what a report offers shows the goal met; no count after a repair of the skeptic's own (`skeptic.md`); a ruling that mixes the two is a repair; a demo that a rung's rule broke is respelled in the same batch (`judge-tree.md`, `repair.md`); the classes under `nativeHelpers/`; a crash line that no rung declared; BUILD SUCCESSFUL (`gate.md`); a correction that a skeptic left for the merged tree (`record.md`).
+- **Out again, since `every-role.md`, "What you may decide", says it:** a silent text is a reason to think harder; stop only at a fork that PLAN names; the interpreter is not the standard; an item is read with FACTS, its row and the curator's words.
+- **Out again, since the skill says it:** prose is checked against the tree (`tests-writing.md`); the practice by its sense.
+- **Out again, since nothing goes wrong without it:** the test and the change may share a commit; no stage on a part of the library; nothing over-engineered; the three questions written out a second time; the worker's account left alone; a path that no rung may touch; a false sentence of the specification among what the skeptic mends; what shows a repair right where no program can; the proof that a section names, since the section is the whole of what is asked; `land` with no change of source, since "tests and records alone" says it; the row says why (`gather.md`); one entry for several items, opened with its kind, in the group of its phase (`record.md`).
+
+The characters of each role's file. The old texts were one file for several roles, as the new ones are not:
+
+| Old file | Old | New file | Before the restoring | After it | Now |
+|---|---|---|---|---|---|
+| every-role | 5,355 | every-role | 5,215 | 5,215 | 5,109 |
+| rung-worker, repair-round | 27,158 + 2,737 | rung | 4,987 | 5,238 | 5,176 |
+| | | rung-new | 2,706 | 2,940 | 2,706 |
+| | | rung-patch | 1,671 | 1,671 | 1,631 |
+| skeptic | 23,333 | skeptic | 5,632 | 6,683 | 5,987 |
+| judge | 14,685 | judge-rung | 2,122 | 2,238 | 2,122 |
+| | | judge-tree | 4,214 | 4,784 | 4,495 |
+| gather | 22,098 | gather | 3,617 | 3,644 | 3,636 |
+| | | record | 7,527 | 7,768 | 7,521 |
+| reviewer | 14,760 | reviewer | 3,095 | 3,095 | 3,095 |
+| gate | 18,848 | gate | 6,865 | 7,026 | 6,944 |
+| repair | 31,008 | repair | 3,490 | 3,712 | 3,706 |
+| landing | 14,744 | landing | 6,208 | 6,208 | 6,210 |
+| read by the last seven of this column | | main-tree | 1,651 | 1,651 | 1,627 |
 
 ## 4. The waits
 
 3,160 waits in the transcripts of all batches: the second wait of one message began 0.3 to 0.8 seconds after the end of the first (27 cases), a next message's wait never sooner than 2.3 seconds (2,407 cases). A real agent then sent two waits in one message through `wait.sh`: the second came 0.15 seconds after the first and was refused, and the next message's wait was let through.
 
-The mark lies in each worktree, so workers do not meet. In the main tree the gate and the agent beside it share one. If one's wait begins within a second of the end of the other's, it is refused and has to be sent again. That is about one wait in a hundred there, and costs one short message.
+The mark lies in each worktree, so workers do not meet. In the main tree there is one for each first folder under `tmp/`: the gate waits on logs in `tmp/gate`, the agent beside it on its own. Of 39 second waits in one message, 34 were for a log in the same folder. The other 5 would pass in the main tree, two of them only because one log lay in a folder inside the other's.
 
 ## 5. The gate's order now
 
@@ -106,6 +128,8 @@ Two defects wait for the caches: **16**, the specification's examples read back 
 - **The failed programs of step 7** are read by the landing, which starts from the gate's result. No agent waits for them. It is the small agent that the coordinator asked for.
 - **A second red gate** has a judge too, who can only clear or stop.
 - **A change of a microGPT program** runs the whole gate again, since the gate runs these programs.
+- **The PDF in a tree of its own.** The other way was to let the record wait for the gate's end, which lengthens the batch. A seeded tree costs some disk for two minutes.
+- **A section that lacks the probe's report or its open checks is refused**, before any agent starts. A worker who has to guess them runs the probe's work again.
 - **The gate looks at its end** whether the code changed under it, and the landing before its push. So a foreign commit cannot go out untested.
 
 ## 9. What the Workflow tool showed, and what is still to be shown
@@ -118,7 +142,7 @@ Four small agents in the shape of the merged tree: `disk`, then `gate`, which ru
 2. **Without a change a finished agent comes back beside a cut one** (`wf_86f37543-f81`, `trials/trial-resume.js`). `disk` and `record` came from the journal, though `gate`, called before `record`, had no result. `gate` and `review` went on.
 3. **A cut agent goes on in its own conversation** (the same run). `gate` had read `role.md`, which said "one", before the stop. The file said "two" before the resume. The agent kept its ID, saw the line that its call was interrupted, sent the call again, `sleep 100`, and returned "one". In the runs up to 22 December a new agent had started under the old key (thirteen runs, by the agent IDs in their journals). So the instructions have to hold for both.
 
-**What the journals add on the order of the calls.** A key takes in the calls before it, but in the pipeline only those of the same item. In `wf_f91f033a-1d7` the skeptics had first started in the order D, N, W1, C, Z, W2, and at the resume in the order N, D, W1, C, W2, Z. The tool still served 19 of 19 results. In `wf_89ba8236-a2d` the last resume had another argument than the one before it (`holdSkeptics`), which no message holds, and 12 of 12 came back. So the arguments are no part of a key, and the order between rungs does not matter. That was seen with the pipeline alone, and not yet with a resume on another number of lanes: `trials/trial-lanes.js`.
+**What the journals add on the order of the calls.** A key takes in the calls before it, but in the pipeline only those of the same item. In `wf_f91f033a-1d7` the skeptics had first started in the order D, N, W1, C, Z, W2, and at the resume in the order N, D, W1, C, W2, Z. The tool still served 19 of 19 results. In `wf_89ba8236-a2d` the last resume had another argument than the one before it (`holdSkeptics`), which no message holds, and 12 of 12 came back. So the arguments are no part of a key, and the order between rungs does not matter. The trial with lanes, below, shows it for another number of lanes too.
 
 **What broke the rule, and what holds now.** Only `args.resumed`, whose number went into the first message. Every other message was looked through: none holds a time, a count of starts or the number of lanes; the count of killed programs is taken out of each result before it reaches a message; the models hang on constants and on rulings that come back from the journal. The one thing left is the tool's own: a role that came back with nothing has no result under its first message, and starts there again (scenario A24).
 
@@ -137,17 +161,36 @@ Four small agents in the shape of the merged tree: `disk`, then `gate`, which ru
 
 **How a correction reaches a cut agent:** by `every-role.md`, which it has read, and by a line in the main tree's `tmp/to-the-agents.txt`, which every wait shows. No message changes. The scenario checker marks a call that goes on, and no scenario rests on what such an agent has read.
 
-### Still to be shown, in the order of its worth
+### The trials of 18:30 to 18:40 UTC, run by the coordinator
 
-1. `trials/trial-cut.js`, one agent: does it read its corrected file again after a stop, and start nothing twice?
-2. `trials/trial-lanes.js`, seven small agents: a resume on another number of lanes. Until it has run, resume with the lanes of the launch.
-3. `trials/trial-brief.md`: three agents each read one real message, and say which files they read and which commands they would run. No work is done.
-4. On the rehearsal tree, once the caches and the new driver are on it, with the machine to itself:
+4. **A resume may have another number of lanes** (`wf_7733766f-67f`, `trials/trial-lanes.js`). Launched with 3 lanes, resumed with 1: all 5 finished results came back, only `skeptic:A` and `last` worked, and `done.txt` has seven lines.
+5. **A cut agent reads its file again and starts nothing twice** (`wf_b94094a6-d57`, `trials/trial-cut.js`). It returned "two", the corrected word, and its command had started once. So the paragraph in `every-role.md` works.
+6. **Three agents each read one real message** (`trials/trial-brief.md`): the gate's, the record's writer's, and that of a rung with a finished patch. What they could not follow, or read in two ways, and what holds now:
+
+| What they found | Now |
+|---|---|
+| the PDF is built in the main tree beside the gate, against "nobody builds" | `spec-pdf.sh` builds the committed text in a tree of its own, and removes it. Its `test_spec_pdf.sh` runs with a stand-in for LaTeX; no real PDF was built with it |
+| `wait.sh`: one mark for two agents; `to-the-agents.txt` looked for beside the script | section 4; the file is always the main tree's |
+| "FD needs FA": in what? | the message says that only the landing is tied |
+| the finished patch: whose commit is the tests patch, what must the section name? | a commit for each patch. The section names the patches, the probe's `REPORT.md` and `**Checks left.**`; the script refuses it without them, before the first agent |
+| one JVM at a time: whose? | "beyond what your role's file has you run" |
+| the ledger's new rows, before or after FACTS, which cites them | first |
+| a foreign untracked file under `explorations/` stops the gather | it no longer does |
+| "reserved points" and "points to report" | "points to report" everywhere; one filed is `<rung>.point.<n>` |
+| when to detach, and what stands before the values | said once, in the message |
+| a demo that nobody knows how to respell | without an answer its line would stop the batch. A ledger row by the repair answers it, and nothing runs again. The script takes a row for a demo's line only |
+
+Left as they were, since no real batch trips over them: a list of the fields that a role returns, since the tool that takes the result shows the agent its schema, which the three readers did not have; the footer of a commit, which the skill's `committing.md` gives "whatever footer Claude Code suggests"; `(one)` in the list of step 7, which the gate hands on and does not read; what to do with a foreign untracked file, since the skill has an agent commit only what it wrote; "and run that" behind the proof that a section names.
+
+### Still to be shown
+
+1. `spec-pdf.sh` with the real LaTeX, about 90 seconds and a seeded tree, when the machine is free.
+2. On the rehearsal tree, once the caches and the new driver are on it, with the machine to itself:
    - `explorations/coordinator/tools/library-build.sh`, twice: the first makes both libraries, the second should take seconds. Then `library-build.sh --from-nothing tmp/x`: 0 differ.
    - after an edit of one library `.fss` and one `.fsi`, both again: this is the proof of P-211 in small.
    - `gate-beside.sh tmp/g tmp/g/out 0` beside `ant testFast`: the seconds of each job, the length of `testFast` against the last gate's, and the highest memory.
    - step 7 on a list of three programs, then `step7-again.py` on one of them.
-5. The whole gate of the next batch is the first real run of `gate.md`.
+3. The whole gate of the next batch is the first real run of `gate.md`.
 
 ## 10. Before merging
 

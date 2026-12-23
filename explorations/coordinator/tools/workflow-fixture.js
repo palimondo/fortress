@@ -7,7 +7,7 @@ const BRIEFING_LISTS = 'explorations/compile-ladder/plan-43/manifest/lists43.py'
 
 const FA_ENTRY = { id: 'FA', slug: 'rung-fixture-plain', path: '/home/user/fortress-fixture-plain', branch: 'wip/rung-fixture-plain', expectedMinutes: 90, phase: '1',
     writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [],
-    title: 'A plain rung', blurb: 'the rung with nothing special.', section: "**Wrong today.** FA is a plain rung.\n\n**Reserved points.** A value that walk prints.",
+    title: 'A plain rung', blurb: 'the rung with nothing special.', section: "**Wrong today.** FA is a plain rung.\n\n**Points to report.** A value that walk prints.",
     pointsToReport: ['A value that walk prints.', 'A second kind of change.'], briefing: ['ledger:1', 'ledger:2'], reasons: ['Why the first.', 'Why the second.'], checks: ['ledger:1'] }
 const FB_ENTRY = { id: 'FB', slug: 'rung-fixture-stage', path: '/home/user/fortress-fixture-stage', branch: 'wip/rung-fixture-stage', expectedMinutes: 120, phase: '1',
     writesState: false, testIsStage: true, gateJoins: [], expectedMoves: ['tests/FixtureLeaves.fss (one): the fixture says so'],
@@ -19,7 +19,7 @@ const FC_ENTRY = { id: 'FC', slug: 'rung-fixture-state', path: '/home/user/fortr
     pointsToReport: ['A race that is gone.'], briefing: ['ledger:4'], reasons: ['Why the fourth.'], checks: ['ledger:4'] }
 const FD_ENTRY = { id: 'FD', slug: 'rung-fixture-tied', path: '/home/user/fortress-fixture-tied', branch: 'wip/rung-fixture-tied', expectedMinutes: 30, phase: '1',
     writesState: false, testIsStage: false, gateJoins: [], expectedMoves: [], landsOnlyWith: ["FA"], finishedPatch: true,
-    title: 'A rung that lands only with the first', blurb: 'tied to FA.', section: '**Wrong today.** FD needs FA. Its patches: explorations/fixture/1-tests.patch, explorations/fixture/2-code.patch.',
+    title: 'A rung that lands only with the first', blurb: 'tied to FA.', section: '**Wrong today.** FD needs FA. Its patches: explorations/fixture/1-tests.patch, explorations/fixture/2-code.patch, out of the probe explorations/fixture/REPORT.md.\n\n**Checks left.** The count.',
     pointsToReport: ['A sentence of the specification.'], briefing: ['ledger:5'], reasons: ['Why the fifth.'], checks: ['ledger:5'] }
 
 const RUNGS = [FA_ENTRY, FB_ENTRY, FC_ENTRY, FD_ENTRY]

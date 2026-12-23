@@ -22,8 +22,8 @@
 // 10-build/NOTES.md, section 9, did that with a number in the first message. Hence no message here holds a time, a count of
 // starts, the number of lanes or anything else that a resume could change, and what a resume has to do anew is a step of the
 // coordinator's before it, or of an agent that starts after what is to be kept. args.lanes and args.holdSkeptics stand in no
-// message and change the order only between rungs, so by what the journals show they may differ at a resume (seen for
-// holdSkeptics, not yet for lanes: trials/trial-lanes.js there). args.base and args.baseBuild may not, and
+// message and change the order only between rungs, so they may differ at a resume (trials/trial-lanes.js there: 3 lanes,
+// then 1). args.base and args.baseBuild may not, and
 // this file has to be the one of the launch. The files of batch-roles/ may be corrected, since only their names are in a message.
 
 export const meta = {
@@ -189,7 +189,9 @@ RUNGS.forEach(r => {
   }
   const stray = r.checks.filter(q => !r.briefing.includes(q))
   if (stray.length) throw new Error('rung ' + r.id + ': checks is a sub-list of briefing, and these keys are not in the briefing: ' + stray.join(' | '))
-  if (r.finishedPatch !== undefined && (r.finishedPatch !== true || !/\.patch\b/.test(r.section))) throw new Error('rung ' + r.id + ': finishedPatch is true or not there, and its section then names the patch files, since its worker applies them (batch-roles/rung-patch.md)')
+  if (r.finishedPatch !== undefined && r.finishedPatch !== true) throw new Error('rung ' + r.id + ': finishedPatch is true or not there')
+  const lacks = [['the patch files', /\.patch\b/], ['the probe\'s REPORT.md', /REPORT\.md/], ['a paragraph "**Checks left.**", the checks that the probe did not run, or that there are none', /\*\*Checks left\.\*\*/]].filter(([, form]) => !form.test(r.section)).map(([what]) => what)
+  if (r.finishedPatch && lacks.length) throw new Error('rung ' + r.id + ': its worker applies a finished patch (batch-roles/rung-patch.md), and its section does not name ' + lacks.join('; nor '))
   if (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
 })
 const keysOf = (r, field) => Array.isArray(r[field]) ? r[field] : []
@@ -227,7 +229,7 @@ function brief(title, files, values, parts) {
 '',
 ...['every-role.md'].concat(files).map(f => '- ' + MAIN + '/' + ROLE_FILES + f),
 '',
-'They name the values of this run as shell variables. Put this line at the head of each Bash call that uses one:',
+'They name the values of this run as shell variables. In each Bash call that uses one, put this line after the skill\'s setup lines:',
 '',
 '    export ' + Object.keys(given).map(k => k + '=' + shellWord(given[k])).join(' '),
 '',
@@ -250,6 +252,9 @@ RUNGS.length + ' rungs:',
 const rungValues = (rung) => ({ RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, BRANCH: rung.branch })
 const sectionPart = (rung) => ['The section of the batch\'s record: ' + rung.id + ', ' + (rung.title || rung.slug), rung.section]
 const pointsPart = (rung) => ['The rung\'s points to report', (rung.pointsToReport || []).map(p => '- ' + p).join('\n') || 'None is named.']
+// A rung tied to another: only the landing is.
+const tiedPart = (rung) => (rung.landsOnlyWith || []).length > 0 && ['It lands only with ' + rung.landsOnlyWith.join(' and '),
+  'Only the landing is tied: the base lacks that change, so this rung builds and passes without it. What only both together can show goes into its report, as a program for the merged tree.']
 const briefingPart = (rung, field) => ['Your briefing', 'Run this in ' + rung.path + ' and read all that it prints:\n\n' + lookupCommand(rung[field])
   + (field === 'briefing' ? '\n\nWhy each entry is there:\n\n' + rung.briefing.map((k, i) => '- ' + k + ': ' + rung.reasons[i]).join('\n') : '')]
 
@@ -261,10 +266,10 @@ function rungBrief(rung, round) {
   return brief('rung worker for ' + rung.id, ['rung.md', patch ? 'rung-patch.md' : 'rung-new.md'], rungValues(rung), [
     round && ['What you are called for', call + ' The ruling:\n\n' + json(round.decision)],
     rung.testIsStage && ['Its test is a stage', 'This rung\'s test is the checker count or the distance, and no program can show its goal yet: the stage\'s table is the test, the landed one before and yours after.'],
-    briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), sectionPart(rung), pointsPart(rung)])
+    briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), sectionPart(rung), tiedPart(rung), pointsPart(rung)])
 }
 const skepticBrief = (rung, worker) => brief('skeptic for ' + rung.id, ['skeptic.md'], rungValues(rung), [
-  briefingPart(rung, 'checks'), sectionPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
+  briefingPart(rung, 'checks'), sectionPart(rung), tiedPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
 
 const JUDGE_CALLS = {
   contested: ['Contested repairs: rule on each of these.', (worker, verdict) => ({ contested: verdict.contested || [], workerDecisions: (worker && worker.decisions) || [] })],
@@ -281,14 +286,8 @@ const judgeTreeBrief = (kind, extra, red) => brief('judge of the merged tree, fo
 const landsAfterText = (approved) => approved.map(r => RUNGS.find(m => m.id === r.rung))
   .filter(m => m && (m.landsOnlyWith || []).length)
   .map(m => m.id + ' after ' + m.landsOnlyWith.join(' and ')).join('; ') || 'none in this batch'
-// A rung's reserved points, its section's "Reserved points." line, of which the gather lists each one reached.
-const reservedLineOf = (id) => {
-  const m = RUNGS.find(x => x.id === id)
-  const r = m && /\*\*Reserved points\.\*\*\s*([^\n]*)/.exec(String(m.section || ''))
-  return r ? r[1].trim() : ''
-}
 const approvedPart = (approved) => ['The approved rungs', json(approved.map(r => ({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
-    rowsClosed: (r.worker && r.worker.rowsClosed) || [], newRows: (r.worker && r.worker.newRows) || [], reservedPoints: reservedLineOf(r.rung),
+    rowsClosed: (r.worker && r.worker.rowsClosed) || [], newRows: (r.worker && r.worker.newRows) || [], pointsToReport: (RUNGS.find(m => m.id === r.rung) || {}).pointsToReport || [],
     skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
     rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
     pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) })))]
@@ -387,9 +386,9 @@ const GATHER_SCHEMA = OF({
 const RECORD_SCHEMA = OF({
   headBefore: TEXT('the gather\'s head'), headAfter: TEXT('HEAD when you finish'), pathsOutsideExplorations: OUTSIDE,
   rowsOpened: LIST('number, placeholder and rung'), rowsClosed: LIST('number, commit and test'),
-  forCurator: FOR_CURATOR, reservedFiled: LIST_OF('each reserved point that a landed rung reached; empty if none', { id: TEXT('<rung>.reserved.<n>'), text: TEXT('the point and its evidence') }),
+  forCurator: FOR_CURATOR, pointsFiled: LIST_OF('each point to report by which a program now behaves otherwise; empty if none', { id: TEXT('<rung>.point.<n>'), text: TEXT('the point and its evidence') }),
   curatorItems: ROUTED, curatorUnrouted: LIST_OF('each item that you could not place; empty if none', { id: TEXT(), why: TEXT() }), summary: TEXT() },
-  ['headBefore', 'headAfter', 'pathsOutsideExplorations', 'reservedFiled', 'curatorItems', 'curatorUnrouted', 'summary'])
+  ['headBefore', 'headAfter', 'pathsOutsideExplorations', 'pointsFiled', 'curatorItems', 'curatorUnrouted', 'summary'])
 
 const REVIEW_SCHEMA = OF({
   approved: FLAG('blockingCode is empty'), blockingCode: LIST('findings whose repair needs the code, each with file:line; empty if none'),
@@ -411,7 +410,7 @@ const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
   reached: LIST('every line that tests-reached.py printed, each with its tabs; empty if you changed no test file'),
   testRuns: LIST_OF('each run that repair.md, "What runs again after you", asks of you; empty if none', { how: ENUM(['walk', 'compiled', 'step7', 'demo', 'stage']), test: TEXT('as tests-reached.py names it; a demo by its path; a stage as step 7, checker count or distance'), verdict: ENUM(['pass', 'fail']), lines: TEXT('the command and its verdict') }),
   countChanges: LIST_OF('for each row of the gate\'s summary whose number of tests your commits change; empty if none', { suite: TEXT('the row, as system-0/SystemJUTest'), by: { type: 'integer' }, why: TEXT() }),
-  answered: LIST_OF('each red line that a passing run of yours answers, or that named a test which the ruling had you take away; empty if none', { line: { type: 'integer' }, test: TEXT('the test of that run, or the path of the test taken away') }),
+  answered: LIST_OF('each red line that a passing run of yours answers, that named a test which the ruling had you take away, or that a ledger row on a demo answers; empty if none', { line: { type: 'integer' }, test: TEXT('the test of that run, or the path of the test taken away'), row: { type: 'integer', description: 'only for a demo that nobody knows how to respell: the ledger row that names it' } }, ['line']),
   rowsOwed: LIST_OF('each ledger row that your commit fixes; empty if none', { row: { type: 'integer' }, test: TEXT('as ledger.py close --test takes it') }),
   holdsSettled: LIST_OF('one entry for each point that holds the push, if your message holds any', { id: TEXT(), settled: FLAG('the repaired tree keeps the decision again'), evidence: TEXT('the command and the lines that show it, or why not') }),
 }), ['slug', 'landed', 'stopped', 'filesChanged', 'pointsReached', 'summary', 'headBefore', 'headAfter', 'pathsChanged', 'reached', 'testRuns', 'countChanges', 'answered', 'rowsOwed', 'holdsSettled'])
@@ -468,9 +467,11 @@ function redOf(gate) {
   return (lines.length ? lines : ['the gate said that it is red and named no line: ' + (gate.summary || '')]).map((text, i) => ({ n: i + 1, text }))
 }
 const passingRuns = (repair) => (repair && Array.isArray(repair.testRuns) ? repair.testRuns : []).filter(r => r && r.verdict === 'pass')
-// A line is answered by a passing run, or by a test that the ruling took away.
+// A line is answered by a passing run, by a test that the ruling took away, or, for a demo that nobody knows how to respell, by
+// the ledger row that names it (P-79).
 const takenAway = (repair) => strings(repair && repair.reached).map(l => l.split('\t')).filter(l => l[0] === 'FILE' && l[2] === 'deleted').map(l => l[1])
-const answeredBy = (repair, line) => (repair && Array.isArray(repair.answered) ? repair.answered : []).some(a => a && a.line === line.n && passingRuns(repair).map(r => String(r.test).trim()).concat(takenAway(repair)).includes(String(a.test).trim()))
+const answeredBy = (repair, line) => (repair && Array.isArray(repair.answered) ? repair.answered : []).some(a => a && a.line === line.n
+  && ((Number.isInteger(a.row) && /\bdemos?\b/i.test(line.text)) || passingRuns(repair).map(r => String(r.test).trim()).concat(takenAway(repair)).includes(String(a.test).trim())))
 
 // others: the paths that someone else changed since the gate's run, which no run of the repair can answer for. red: the
 // lines that this repair has to answer.
@@ -935,12 +936,12 @@ const record = await callAgent(recordBrief(gather, approved, notLanded, rungItem
   .catch(async (e) => { await gateRun.catch(() => null); throw e })
 report.record = record
 routers.push(record)
-// The reserved points that the record lists, each by its id (<rung>.reserved.<n>).
-const reservedItems = (Array.isArray(record.reservedFiled) ? record.reservedFiled : [])
+// The points to report by which a program now behaves otherwise, each by its id (<rung>.point.<n>).
+const pointItems = (Array.isArray(record.pointsFiled) ? record.pointsFiled : [])
   .filter(e => e && typeof e.id === 'string' && e.id.trim() && typeof e.text === 'string').map(e => ({ id: e.id.trim(), text: e.text }))
 const recordItems = numbered('record', record.forCurator)
-mergedItems.push(...recordItems, ...reservedItems)
-const reviewItems = rungItems.concat(gatherItems, recordItems, reservedItems)
+mergedItems.push(...recordItems, ...pointItems)
+const reviewItems = rungItems.concat(gatherItems, recordItems, pointItems)
 
 let review = await callAgent(reviewBrief(gather, record, reviewItems, checkingByRung), { label: 'review', phase: 'Review', schema: REVIEW_SCHEMA, model: OPUS })
 report.review = review

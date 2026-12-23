@@ -2,7 +2,7 @@
 
 A climb batch is a set of changes to Fortress that agents make side by side and that land together. One change is a **rung**. Its worker makes it on a branch of its own, its skeptic attacks and mends it, and a judge rules where the two cannot settle a point. Then the rungs are merged on `main`, the **gate** runs every test once on the merged code, a review reads the whole, and the batch is landed and pushed.
 
-You hold one role in it. Your message gives the values of this run, and your role's file says what the role is for. How you get there is your judgement: the files give the few rules that something would break without. Where they differ from the `fortress-repo` skill, they hold.
+Your message gives the values of this run, and your role's file says what the role is for. How you get there is your judgement: the files give the few rules that something would break without. Where they differ from the `fortress-repo` skill, they hold.
 
 ## What you may decide
 
@@ -16,12 +16,12 @@ Two kinds of step are not yours: one that cannot be undone, and one that acts ag
 ## How you work
 
 - Open each part of the skill in a call of its own. A call that prints more than 30,000 characters shows you only its beginning.
-- Run each program of your own under `timeout -k 5 120`. A longer command runs detached, with a log that ends in `EXIT=`, and you wait for it as your message says. If a wait shows a line from the coordinator, such as that a file was corrected, act on it.
-- Run at most one JVM of 4 GB at a time. The machine kills the largest program when its memory is full. If a program of yours ends with code 137, that says nothing about the code: run it again.
+- Run each program of your own under `timeout -k 5 120`. If a wait shows a line from the coordinator, such as that a file was corrected, act on it.
+- Beyond what your role's file has you run, start one JVM of 4 GB at a time. The machine kills the largest program when its memory is full. If a program of yours ends with code 137, that says nothing about the code: run it again.
 - Stop only programs that you started, by their process number.
 - `$BASE_BUILD` is the build that every rung's tree is copied from. Nobody builds, compiles or runs in it. The old code runs through `$BASE_BUILD/explorations/coordinator/tools/old-fortress.sh $BASE_BUILD <a caches folder of your own> <fortress arguments>`.
 - Do not run again what stands: a build, a suite, a stage or a measurement of the same code that your message, a report or a log gives. Cite it.
-- What your role does not commit goes under the `tmp/` of the tree that you work in, in a folder of your own. The session's scratch folder is shared by all agents of the run, so write nothing there.
+- What your role does not commit goes under the `tmp/` of the tree that you work in, in a folder of your own. All agents of the run share the session's scratch folder: write nothing there.
 - Cite code as `file:line`, a result by its command and the few lines that show it, and never a file under `tmp/`. No name of an AI model goes into a file or a commit message.
 - At the end run `echo $(cat /proc/stat /proc/vmstat 2>/dev/null | sed -n 's/^btime //p; s/^oom_kill //p')`, and return what it prints in `killed`: when the machine started, and how many programs the system has killed since, because the memory was full. If it prints nothing, return an empty text.
 
