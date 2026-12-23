@@ -6,6 +6,9 @@
 **shard**
 : One of the four JVMs of `ant testSystem`. Shard i of n takes every n-th file of the sorted list, from index i.
 
+**climb batch**
+: Several changes, called rungs, that are built at the same time and merged. One gate checks them all.
+
 **code state**
 : Code of a tree as one edit leaves it. Only an edit of code makes a new code state; a commit does not.
 
@@ -56,7 +59,7 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 - `ant testNotPassing` runs the interpreter programs of `ProjectFortress/not_passing_yet/`, which are expected to fail. It fails if one of them passes.
 - No suite and no stage of the gate runs the team demos, the programs of `ProjectFortress/demos/`. Keep each of the 52 demos that `DemoTests` lists reaching its end (P-79). Check them with the demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, not with `ant testDemos`, whose test of the output is weaker:
-  - If your change edits walk, the parser, a phase that both paths run, a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`interpreter.md`, "Natives") or the interpreter's library, run the driver once, after your last edit of code. In a climb batch ("When to run a whole suite", below), this holds only if you merge the rungs or edit the merged tree. In the tree of one rung, run only a demo that you edit or pick to check your change.
+  - If your change edits walk, the parser, a phase that both paths run, a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`interpreter.md`, "Natives") or the interpreter's library, run the driver once, after your last edit of code. In a climb batch, this holds only if you merge the rungs or edit the merged tree. In the tree of one rung, run only a demo that you edit or pick to check your change.
   - From the tree's root, after you set up the call, run `<driver> tmp/demos` in the background with a log (`session.md`, "Long commands"). It runs the 52 demos under walk, two at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
   - The driver's last line of output, before the log's `EXIT=` line, must read 'demos: 52 run, 52 reached their end'. For single demos, both numbers are theirs. A demo reaches its end if it exits 0 and its output holds no "fail" in upper or lower case.
   - If your change breaks a demo and you know how to repair the demo, repair it in the commit of your change. Otherwise, report the demo, its output and the ledger row that holds the missing feature, as a defect that your change makes or uncovers.
@@ -64,28 +67,21 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 
 ## When to run a whole suite
 
-A whole suite is what `ant testFast`, `ant testSystem` or `ant testSpecData` runs. So is each target of whole tracks, such as `ant testQuick` or `ant testOneLibrary`, and a whole test folder run through the scripts below. The count and distance stages are not suites: run them where `compiler.md` or your brief asks.
+A whole suite is what `ant testFast`, `ant testSystem` or `ant testSpecData` runs. So is a whole track, run by a target such as `ant testQuick` or `ant testOneLibrary`, or by its class through `ant testOnly`. So is a whole test folder run through the scripts below. The count and distance stages are not suites: run them where `compiler.md` or your brief asks.
 
-The gate runs every suite once, on the tree that lands (`gate.md`). Your brief says whether you run the gate. If it does not ask, the rule depends on whether your brief names a climb batch as its run. In a climb batch, several rungs are built at the same time and merged, and one gate checks them all.
+The suites run at the end, in the gate (`gate.md`). One run on the merged tree checks every change in it. If you run a suite for your own change, you repeat that work and slow every agent on the same four CPUs. This holds in a climb batch, outside one and in a probe. If a change lands on `main` by itself, the gate of the next climb batch checks it.
 
-### In a climb batch
+Check your own change with the tests nearest to it. After your last edit of code, run these:
 
-Run no whole suite, whatever your role: not after your last edit, and not after a fix or a trim. The gate runs the suites once for all the rungs, on the merged tree. If you run one too, you repeat that work and slow every agent on the same four CPUs.
+- your own tests;
+- the tests that use the mechanism that you changed. To find them, search the test folders for the construct, the declarations and the messages that your change touches;
+- `OneLibraryComponents.test`, if you edited one of the fourteen components that it compiles. It catches a declaration that the code generator refuses;
+- the four-thread atomic runs (`gate.md`), if `compiler.md` asks for them;
+- the demos, if "Outside the gate" asks for them.
 
-- After your last edit of code, run your own tests. Run also the tests that name or use the mechanism that you changed. Run both through `harness-one.sh` and `junit.sh` (below). To find them, search the test folders for the construct, the declarations and the messages that your change touches. Run an example of the specification directly under walk.
-- If you edited one of the fourteen components that `OneLibraryComponents.test` compiles, that test is one of them. Run it through `junit.sh` ("Compiled tests", below).
-- Do the four-thread atomic runs (`gate.md`) if `compiler.md` asks for them, and run the demos that "Outside the gate" asks for. They are not suites.
-- Quote each command and its verdict lines in your report, with the commit if your code is committed.
+Run the tests through `harness-one.sh` and `junit.sh` (below). Run an example of the specification directly under walk. Quote each command and its verdict lines in your report, with the commit if your code is committed.
 
-### Outside a climb batch
-
-- If your edit changes the Java or Scala of the checker, of walk, of a phase that both paths share or of such a class under `nativeHelpers/`, run all the tests that it reaches. Run them once, after your last edit of code. The run needs no commit.
-  - For the checker, run `ant testQuick`, then `ant testOneLibrary`: the compiler, othercompiler and library tracks at once, then the onelibrary track (above). The onelibrary track compiles its tests, `one_library_tests/`, through the checker too, against the one library.
-  - For walk, run `ant testSystem`. It is the same as its four shards run by hand.
-  - For a shared phase, the parser or such a class, run the three commands above, one at a time. The shared phases are under `compiler/`: name binding, DSL grammars, desugaring, and `OverloadRewriter`, which marks the overloaded calls.
-- Quote each command and its verdict lines in your report, with the commit if your code is committed.
-- After an edit of the code generator (`codegen/`, `OverloadSet`) or the runtime (`runtimeSystem/`), run your own tests, and the four-thread atomic runs (`gate.md`) if `compiler.md` asks for them. Leave the whole tracks to the gate.
-- After every other change, run only your own tests, through the scripts below, and the demos where "Outside the gate" asks for them. Leave the rest to the gate. This includes an edit of either library, though it reaches many tests. After an edit of one of the fourteen components that `OneLibraryComponents.test` compiles, also run `ant testOneLibrary` (`library.md`, "Designing a change").
+Outside the gate, run a whole suite only if your brief asks for it by name. The brief must also give the wrong outcome that nothing smaller would show.
 
 The suites do not check these:
 
@@ -125,13 +121,9 @@ The direct run and the harness use different heaps (`interpreter.md`, "Running a
 
 ### Compiled tests
 
-Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and `other_compiler_tests/`. They link with the library's jars in the tree's `default_repository/caches`. If a build started the caches again, or the tree's caches are empty, run the library order first (`build-and-caches.md`). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. Run the tests in one of these ways. In a climb batch, use `junit.sh`, because `ant testOneLibrary` is a whole suite ("When to run a whole suite", above):
+Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and `other_compiler_tests/`. They link with the library's jars in the tree's `default_repository/caches`. If a build started the caches again, or the tree's caches are empty, run the library order first (`build-and-caches.md`). The tests of `one_library_tests/` compile against the one library, and a run test there needs the jars of its fourteen components. To run them with `junit.sh`, set `FORTRESS_LIBRARY=one ONE_JVM=1`, and name `OneLibraryComponents.test` first. The compiles write to `default_repository/caches-one`, and the jars stay there after the call. Its `FortressLibrary` alone takes about 135 to 160 s, so run the call in the background (`session.md`).
 
-- `ant testOneLibrary` compiles the fourteen first, with `OneLibraryComponents.test`, in its own caches folder, `ProjectFortress/test-caches/fast-onelibrary`. Each suite deletes that folder when it starts, and only `testFast` and `testOneLibrary` fill it again.
-- With `junit.sh`, set `FORTRESS_LIBRARY=one ONE_JVM=1`, and name `OneLibraryComponents.test` first. The compiles write to `default_repository/caches-one`, and the jars stay there after the call. Its `FortressLibrary` alone takes about 135 to 160 s, so run the call in the background (`session.md`).
-- For a run by hand against the onelibrary track's jars, set `FORTRESS_CACHES=<tree>/ProjectFortress/test-caches/fast-onelibrary` and `FORTRESS_LIBRARY=one`. The build does not touch that folder, so run `ant testOneLibrary` again after an edit of Java or Scala.
-
-The script is `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh`. `climb-batch-N` is the folder's real name, not a placeholder. Run your own tree's copy: it runs the tree that it is in.
+`junit.sh` is `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh`. `climb-batch-N` is the folder's real name, not a placeholder. Run your own tree's copy: it runs the tree that it is in.
 
     ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh <label> \
         ProjectFortress/compiler_tests X.test Y.test > <tree>/tmp/junit-<label>.txt 2>&1
@@ -153,9 +145,9 @@ Run all the new files of one test folder together, in one JVM, as the suite does
 
 To run one unit-test class: `FORTRESS_THREADS=4 ant testOnly -DtestPattern=BitsJUTest`. It uses the tree's own caches and the shell's `FORTRESS_THREADS`. The suites set 4 too: at one thread, a test that needs a second thread fails.
 
-`testOnly` runs every class whose name contains the pattern. `CompilerJUTest` also matches `OtherCompilerJUTest`, and `NightlyCompilerJUTest`, which repeats the compiler track. To run a track, use its target below, not `testOnly`.
+`testOnly` runs every class whose name contains the pattern. `CompilerJUTest` also matches `OtherCompilerJUTest`, and `NightlyCompilerJUTest`, which repeats the compiler track.
 
-To run tracks of testFast whole, run their target. Each target runs its tracks as testFast does, with the same JVMs and private caches:
+If your brief asks for a whole track, run its target, not `testOnly`. Each target runs its tracks as testFast does, with the same JVMs and private caches:
 
 - `ant testCompiler`: the compiler and othercompiler tracks.
 - `ant testOtherCompiler`: the othercompiler track.
