@@ -148,16 +148,31 @@ class CoercionOracle(traits: TraitTable,
    * a supertype of T: the types T can be coerced to, found from T where
    * `getCoercionsTo` goes from the target.
    */
-  def getCoercionTargetsFrom(t: Type): List[TraitType] =
+  def getCoercionTargetsFrom(t: Type): List[TraitType] = coercionTargets(t, _ => true)
+
+  /**
+   * The type of the given name that T is, extends or can be coerced to. The
+   * default type of a numeral is known by its name, so that no other type is
+   * asked whether the numeral converts into it.
+   */
+  def typeReachedFrom(t: TraitType, name: String): Option[TraitType] = {
+    def named(u: TraitType) = u.getName.getText == name
+    analyzer.ancestors(t).toList.collect { case u: TraitType if named(u) => u }.headOption.
+      orElse(coercionTargets(t, named).headOption)
+  }
+
+  /** The types that T can be coerced to among those wanted; no other type is tested. */
+  private def coercionTargets(t: Type, wanted: TraitType => Boolean): List[TraitType] =
     traits.coercingTraits.filter(_.staticParameters.isEmpty).flatMap { ti =>
-      val arrows = toSet(ti.coercions).toList.flatMap(c => makeArrowFromFunctional(c))
-      val sources = arrows.filter(a => !hasStaticParams(a)).map(_.getDomain)
-      // A numeral's type reaches a coercion generic over its four numbers.
-      def generic = Types.isNumeralType(t) &&
-        arrows.exists(a => hasStaticParams(a) && Types.isNumeralType(a.getDomain) &&
-                           inferStaticParams(a, t, None).isDefined)
-      if (sources.exists(s => isTrue(analyzer.subtype(t, s))) || generic) toOption(ti.typeOfSelf).flatMap(getTraitType)
-      else None
+      toOption(ti.typeOfSelf).flatMap(getTraitType).filter(wanted).filter { _ =>
+        val arrows = toSet(ti.coercions).toList.flatMap(c => makeArrowFromFunctional(c))
+        val sources = arrows.filter(a => !hasStaticParams(a)).map(_.getDomain)
+        // A numeral's type reaches a coercion generic over its four numbers.
+        def generic = Types.isNumeralType(t) &&
+          arrows.exists(a => hasStaticParams(a) && Types.isNumeralType(a.getDomain) &&
+                             inferStaticParams(a, t, None).isDefined)
+        sources.exists(s => isTrue(analyzer.subtype(t, s))) || generic
+      }
     }
 
   /**
