@@ -101,6 +101,7 @@ public final class Shell {
     private static GraphRepository specificRepository(Path p, CacheBasedRepository cache ) throws IOException {
         // The compiled path rewrites a builtinPrimitive body naming a helper at the parse; walk loads it itself.
         com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(cache != interpreterCache);
+        if (cache != interpreterCache) com.sun.fortress.repository.ForeignJava.startCompile();
         GraphRepository fr = new GraphRepository( p, cache );
         CURRENT_INTERPRETER_REPOSITORY = fr;
         return fr;
@@ -406,6 +407,10 @@ public final class Shell {
     public static int subMain(String[] tokens) throws InterruptedException,
             Throwable {
         int return_code = 0;
+
+        // A command finds the switches as it finds them in a new JVM, whatever command ran before it in this one.
+        compileProperties = new CompileProperties();
+        com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(false);
 
         // Now match the assembled string.
         try {

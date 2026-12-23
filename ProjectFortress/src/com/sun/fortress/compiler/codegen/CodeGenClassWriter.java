@@ -79,7 +79,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
         this.jos = jos;
         this.isRoot = true;
         this.pending = new ArrayList<Held>();
-        clearPending();   // the files of a compile that stopped before its jar closed
+        startJar();
         if (jos==null) throw new Error("CodeGenClassWriter: null JarOutputStream to constructor");
     }
 

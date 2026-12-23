@@ -42,7 +42,16 @@ import java.util.*;
 
 public class ForeignJava {
 
-    public static final ForeignJava only = new ForeignJava();
+    /** What the compile that runs imports from Java. */
+    public static ForeignJava only = new ForeignJava();
+
+    /**
+     * A compile starts with nothing imported from Java.  The api of a Java package holds what the units of one compile
+     * import from it, and a compile writes the wrappers of what it imports.
+     */
+    public static void startCompile() {
+        only = new ForeignJava();
+    }
 
     private ForeignJava() {
         

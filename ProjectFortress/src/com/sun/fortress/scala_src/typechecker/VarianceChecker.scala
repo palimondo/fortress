@@ -44,8 +44,13 @@ import com.sun.fortress.exceptions.TypeError
  *
  */
 object VarianceChecker {
+  /** The errors of this component's variance annotations. */
+  def run(ast: Component): ArrayList[StaticError] = new VarianceChecker().check(ast)
+}
 
- val errors = new ArrayList[StaticError]()
+private class VarianceChecker {
+
+ private val errors = new ArrayList[StaticError]()
  private def error(s:String, n:Node) = errors.add(TypeError.make(s,n))
 
  private def scan[T](l: List[T],P: T => Boolean): Boolean = (true /: l) (_ && P(_))
@@ -54,7 +59,7 @@ object VarianceChecker {
  * @param ast
  * @return
  */
-def run(ast: Component) = {
+private def check(ast: Component): ArrayList[StaticError] = {
 
    val decls = scalaify(ast.getDecls()).asInstanceOf[List[Decl]]
    val b = scan(decls,verifyTrait)
