@@ -32,6 +32,7 @@ import com.sun.fortress.nodes_util.Unprinter;
 import com.sun.fortress.repository.graph.*;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
+import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.Fn;
@@ -405,8 +406,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
                  * that parseComponent is going to return.
                  */
                 Component checked = makesCode() ? cache.getTree(nameInStore(node)) : null;
-                result = checked != null ? parseComponent(checked, PhaseOrder.codePhaseOrder)
-                                         : parseComponent(syntaxExpand(node), order());
+                result = checked != null && !namesOpenedType(checked) ? parseComponent(checked, PhaseOrder.codePhaseOrder)
+                                                                      : parseComponent(syntaxExpand(node), order());
                 
                 for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
                     if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
@@ -610,6 +611,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     private ComponentFacts factsOf(APIName component) {
         boolean checking = Shell.getTypeChecking();
         FortressRepository outer = Shell.getCurrentInterpreterRepository();
+        KindEnv.Opened opened = KindEnv.openedSoFar();
         Shell.setTypeChecking(true);
         try {
             return new GraphRepository(path, cache).ownFacts(component);
@@ -621,6 +623,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             throw new WrappedException(e);
         }
         finally {
+            KindEnv.giveBackOpened(opened);
             Shell.setCurrentInterpreterRepository(outer);
             Shell.setTypeChecking(checking);
         }
@@ -643,6 +646,19 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         catch (ProgramError e) {
             return refused(node, e);
         }
+    }
+
+    /* Whether the tree names a type that the checker opened from a value: its bound is not in the tree but in the memory of
+     * the check (KindEnv), so that code cannot be made from the kept tree. */
+    private static boolean namesOpenedType(Component tree) {
+        final boolean[] found = { false };
+        tree.accept(new NodeDepthFirstVisitor_void() {
+            @Override
+            public void forVarTypeOnly(VarType that) {
+                if (that.getName().getApiName().isNone() && that.getName().getText().contains("#")) found[0] = true;
+            }
+        });
+        return found[0];
     }
 
     /* A component that does not pass its check publishes nothing, which the store keeps, so that it is not checked again. */

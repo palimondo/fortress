@@ -145,6 +145,7 @@ public class StaticChecker {
         Map<APIName,STypeChecker> typeCheckers = new HashMap<APIName,STypeChecker>();
         
         for (Map.Entry<APIName, ComponentIndex> component : components.entrySet()) {
+            com.sun.fortress.scala_src.typechecker.staticenv.KindEnv.startOpened();
             TypeCheckerResult checked = checkCompilationUnit(component.getValue(),
                                                              env, false);
             checkedComponents.add((Component)checked.ast());
