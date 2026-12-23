@@ -1,7 +1,7 @@
-From 1966b3864154aee4e63daf0c66755df1e5b77a58 Mon Sep 17 00:00:00 2001
+From 77b8b96e1f964dff779348b0288c982860c9609d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:40:57 +0000
-Subject: [PATCH 4/6] The store's entries hold no place on the disk, and the
+Subject: [PATCH 4/8] The store's entries hold no place on the disk, and the
  tools stop mending them
 
 A tree names a file of its checkout by its place in the checkout, so that a copied caches folder serves another worktree as

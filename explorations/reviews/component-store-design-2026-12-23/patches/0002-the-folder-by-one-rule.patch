@@ -1,7 +1,7 @@
-From 40fa3bd1ac3a374c78372ae02c24f2a2251fdd8c Mon Sep 17 00:00:00 2001
+From 15b354c916c292b711082bfee947298c7c734eb4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:33:42 +0000
-Subject: [PATCH 2/6] The caches folder's name is worked out by one rule in one
+Subject: [PATCH 2/8] The caches folder's name is worked out by one rule in one
  script
 
 Taken as it is from the revival's repair (explorations/perf-probes/disk-cache-record/patches/0002), with its test. Edits the

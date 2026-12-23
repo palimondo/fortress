@@ -1,0 +1,126 @@
+From 2d03e0c6f49100c8c8bdcb62088f7aada142f55b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:31:28 +0000
+Subject: [PATCH 8/8] Unfinished work is kept under a name of its own
+
+A `typecheck`, `disambiguate`, `grammar` or `desugar` puts its tree into the
+store, too.  The fingerprint of such a tree has the line `until PHASE`, so that
+the same command finds it again and no command takes it for a finished one
+(R-1614).  Where the store has the finished tree, that one serves.  Until now
+each `typecheck` of a file that had not changed checked it again.  Edits the original tree.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../repository/ComponentStoreJUTest.java      | 20 ++++++++++++++++++
+ .../fortress/repository/GraphRepository.java  | 21 +++++++++++++++----
+ 2 files changed, 37 insertions(+), 4 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+index b26b11ae45..da830eb5a2 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+@@ -310,6 +310,26 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
+         prints("after another compile", "two", "CacheOver");
+     }
+ 
++    public void testATypecheckIsKeptAndNeverTakenForACompile() throws Throwable {
++        File src = program(folder("checked"), "CacheChecked", "checked");
++        assertEquals("the exit code of a typecheck", 0, fortress("typecheck", src));
++        File tree = tree(ProjectProperties.ANALYZED_CACHE_DIR, src);
++        FileTime made = Files.getLastModifiedTime(tree.toPath());
++        assertEquals("the exit code of a second typecheck", 0, fortress("typecheck", src));
++        assertEquals("the trees after the second", Arrays.asList(tree), entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheChecked", "tfs"));
++        assertEquals("the date of the tree after the second", made, Files.getLastModifiedTime(tree.toPath()));
++        assertFalse("a typecheck makes code", jar("CacheChecked").exists());
++        compiles("after two typechecks", src);
++        prints("after two typechecks and a compile", "checked", "CacheChecked");
++        assertEquals("the trees after the compile", 2, entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheChecked", "tfs").size());
++        // The compile's tree serves a typecheck, where the typecheck's own is gone.
++        assertTrue(tree.delete());
++        assertEquals("the exit code of a typecheck after the compile", 0, fortress("typecheck", src));
++        assertEquals("the trees after it", 1, entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheChecked", "tfs").size());
++        write(src.getParentFile(), "CacheChecked.fss", "component CacheChecked", "export Executable", "run(): () = println(nobody)", "end");
++        assertFalse("a typecheck of another text, with an undefined name, exits 0", fortress("typecheck", src) == 0);
++    }
++
+     public void testATextThatComesBackIsNotCompiledAgain() throws Throwable {
+         File src = program(folder("back"), "CacheBack", "one");
+         compiles("of the first text", src);
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+index 757d5e11db..442ec92c2f 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+@@ -425,7 +425,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+     /*
+      * The store.  A component or an api never changes once it is made.  Its name in the store holds the hash of all that it
+      * was made from (Fingerprint), so to find it is to know that a new analysis would make the same one now, and no entry is
+-     * ever judged by its age.  Only what has been through all of the compiler's phases, or all of walk's, is kept.
++     * ever judged by its age.  A tree that a command took through a part of the phases only has a name that says so, and is
++     * never found for a finished one.
+      */
+ 
+     /* Give each node that is new in the graph what the store has for it; what it has not, refreshGraph makes. */
+@@ -443,6 +444,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         TaggedApiName name = nameInStore(node);
+         if (node instanceof ApiGraphNode) {
+             ApiIndex api = cache.getApi(name);
++            if (api == null && !finishes()) api = cache.getApi(nameOfFinished(node));
+             if (api != null) ((ApiGraphNode) node).setApi(api);
+             else unmade.add(node);
+         } else {
+@@ -451,6 +453,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+             boolean made = makesCode() ? code != null && ComponentCode.has(code)
+                          : order() != PhaseOrder.factsPhaseOrder || cache.getFacts(name) != null;
+             ComponentIndex component = made ? cache.getComponent(name) : null;
++            if (component == null && !finishes()) component = cache.getComponent(nameOfFinished(node));
+             if (component != null) {
+                 ((ComponentGraphNode) node).setComponent(component);
+                 if (makesCode()) {
+@@ -486,14 +489,25 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+ 
+     /* A tree holds the place of its source, for the messages, so that its name does too: for a file of this checkout, the
+      * place in it. */
+-    private Fingerprint treeFingerprint(GraphNode node) throws IOException {
++    private Fingerprint finishedFingerprint(GraphNode node) throws IOException {
+         return fingerprint(node).copy().add("place", Unprinter.withoutTree(node.getSourcePath()));
+     }
+ 
++    /* The same for the tree that this command makes, which may stop at an earlier phase. */
++    private Fingerprint treeFingerprint(GraphNode node) throws IOException {
++        Fingerprint f = finishedFingerprint(node);
++        return finishes() ? f : f.add("until", order()[order().length - 1].name());
++    }
++
+     private TaggedApiName nameInStore(GraphNode node) throws IOException {
+         return treeFingerprint(node).name(node.getName());
+     }
+ 
++    /* A finished tree serves also a command that stops before. */
++    private TaggedApiName nameOfFinished(GraphNode node) throws IOException {
++        return finishedFingerprint(node).name(node.getName());
++    }
++
+     /* A component's code was made also from the answers to these questions to other components. */
+     private Fingerprint codeFingerprint(GraphNode node, Collection<String> questions) throws IOException {
+         Fingerprint f = fingerprint(node).copy();
+@@ -508,7 +522,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+     /* Put the node, now made, into the store. */
+     private void keep(GraphNode node, CompilationUnit tree) {
+         unmade.remove(node);
+-        if (!finishes()) return;
+         try {
+             boolean code = node instanceof ComponentGraphNode && makesCode();
+             if (sourcesChanged(node)) {
+@@ -1065,7 +1078,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+     public void addRewritten(APIName name, Component tree) {
+         GraphNode node = graph.find(ComponentGraphNode.key(name));
+         try {
+-            if (finishes() && !sourcesChanged(node)) rewritten.keep(tree, treeFingerprint(node));
++            if (!sourcesChanged(node)) rewritten.keep(tree, treeFingerprint(node));
+         }
+         catch (IOException e) {
+             throw new ShellException(e);
+-- 
+2.43.0
+

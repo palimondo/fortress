@@ -1,7 +1,7 @@
-From 81d88254e4b8767f7ed8cbf01873aa52935b6b06 Mon Sep 17 00:00:00 2001
+From 172e7e7d8f036e8aea6455533b1eecebed3fd63a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:33:27 +0000
-Subject: [PATCH 1/6] The store of components: an entry never changes and is
+Subject: [PATCH 1/8] The store of components: an entry never changes and is
  named by the hash of what it was made from
 
 A component or an api has a name in the store that holds the hash of its fingerprint: its source and every api under it by

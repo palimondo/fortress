@@ -1,7 +1,7 @@
-From dd23ba54e79a650f27e59556f070bd601dd7dfd2 Mon Sep 17 00:00:00 2001
+From de23002712dc454dd23e9a39a863918f239607b1 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:37:27 +0000
-Subject: [PATCH 3/6] A link makes a new component, and a program that was
+Subject: [PATCH 3/8] A link makes a new component, and a program that was
  linked keeps its parts
 
 The linker of 2012 wrote the name of the implementing component into a jar in place and kept a history of what it had

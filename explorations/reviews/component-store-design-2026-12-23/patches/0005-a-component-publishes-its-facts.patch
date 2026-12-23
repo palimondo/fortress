@@ -1,7 +1,7 @@
-From 2b3c27341db1edb02b51daca2830dfffa9d01765 Mon Sep 17 00:00:00 2001
+From 448e75522d22b4bbf82800450ddf89147fb35a48 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 15:48:22 +0000
-Subject: [PATCH 5/6] A component publishes the facts that no api states, and a
+Subject: [PATCH 5/8] A component publishes the facts that no api states, and a
  component's code is named also by the facts that it was made from
 
 Taken from the revival's repair (explorations/perf-probes/disk-cache-record/s2/0001) and put on the store: the facts and the
@@ -1398,7 +1398,7 @@ index 37c26016f7..6e3e008675 100644
  
 diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentFacts.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentFacts.java
 new file mode 100644
-index 0000000000..81f311f090
+index 0000000000..17db7d7228
 --- /dev/null
 +++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentFacts.java
 @@ -0,0 +1,123 @@
@@ -1434,7 +1434,7 @@ index 0000000000..81f311f090
 + * line for each of its facts, a term in parentheses (compiler/FactsPublisher).
 + * A key's group is the whole answer to one question, "what does this component
 + * publish under this key"; a key with no group has the answer "nothing". Both
-+ * answers have a digest, which a compile that asked records.
++ * answers have a digest, which the fingerprint of the code that asked holds.
 + */
 +public final class ComponentFacts {
 +

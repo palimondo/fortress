@@ -1,4 +1,4 @@
-<!-- The disk caches designed from the original team's own design, a store of components that never change (the specification's "fortress"): each choice with its place in the team's code or text, the gaps and what is put there, the ways to finish it, and its first part as patches with tests. Working notes for whoever compares this with the revival's repair (`perf-probes/disk-cache-record/`), written 2026-12-23 by an Opus worker, for P-210. Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
+<!-- Chosen by the curator on 2026-12-23 over the revival's own repair, and lands with climb batch 44 as its rung C (`explorations/coordinator/CLIMB-BATCH-44.md`). The disk caches designed from the original team's own design, a store of components that never change (the specification's "fortress"): each choice with its place in the team's code or text, the gaps and what is put there, the ways to finish it, and its first part as patches with tests. Working notes, written 2026-12-23 by an Opus worker, for P-210. "The repair" is the revival's own (`perf-probes/disk-cache-record/`), which is dropped. Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
 
 # A store of components, finished from the team's design: working notes
 
@@ -38,7 +38,7 @@ In the code there is a second design, the caches (Chase, on Rafkind's graph): a 
 
 1. **The unique time stamp becomes the hash of the fingerprint.** The team names an entry by when and where it was made. The hash of all that it was made from says the same thing and one more: two compiles of the same text against the same apis give the same component, so nothing is compiled twice and nothing has to be judged. This is what lets "implementations share common constituents". The "name of the fortress it is compiled on" is in the hash as the compiler's stamp, the library and the switches.
 2. **When is a `compile` needless?** Never, by the text; the caches were made to spare it. Put there: if the store holds an entry of that name, that is the component. There is no question "is it still good?" any more: an entry is there or it is not.
-3. **What is put into the store?** The text knows only finished components. Taken literally: a command that stops at an earlier phase (`typecheck`, `disambiguate`, `grammar`, `desugar`) puts nothing there. It may use what is there.
+3. **What is put into the store?** The text knows only finished components, and only a finished one is found by `compile`, `link`, `run` and `walk`. A command that stops at an earlier phase (`typecheck`, `disambiguate`, `grammar`, `desugar`) uses a finished tree where there is one. Else it puts its own there, whose fingerprint says `until PHASE`: another thing under another name, for the next such command.
 4. **An edited api.** The team's rule, error until every user is removed, cannot be lived with while a library is written. Put there: the new api is another entry, beside the old. Whoever is compiled now is compiled against the new one; whoever was linked before keeps the old one with its code. The team's own condition, that the definitions of one api "match exactly" in one program, then belongs to the link. A `link` makes that so by itself, since it takes every part from the sources as they are.
 5. **A killed run.** The text is silent, and the scripts leave half a folder, whose name `fcompile` then refuses for ever. Put there: an entry is written under another name and renamed.
 6. **Java classes** are outside the text. Chase's hash of a class's public methods goes into the fingerprint, with the methods' names, which it left out.
@@ -51,7 +51,7 @@ In the code there is a second design, the caches (Chase, on Rafkind's graph): a 
 **A. The store under today's commands.** `compile`, `link`, `run` and `walk` stay as they are typed. Entries never change and are named by content; the folder `bytecode_cache` becomes the map from names to code; a program that was linked keeps its parts.
 - *The user sees:* `compile` makes what `run` runs, whatever happened before. A text changed back costs nothing. A linked program goes on running when a library changes under it, until it is linked again. `touch` compiles nothing.
 - *Of the team's code:* the graph and the interface `FortressRepository` stay. Chase's `DerivedFiles`, `IO` and `IOAst` stay and serve trees, facts and questions, where they served walk's last tree alone. `PathTaggedApiName` becomes `TaggedApiName`: the tag is the fingerprint's hash, not the path. His Java hash is finished. The linker makes a new component instead of changing one. What goes: the judging by dates (`OutOfDateVisitor`, the methods that give an entry's date), the files `depends/`, whose idea is the fingerprint, and the linker's use of its history. The block "John Experiment", `bin/comp/`, `HygienicRenamer`, `JavaDBRepository`, `GraphVisitor` and `addComponentComprisesDependencies` stay untouched.
-- *Size:* built here, 51 files, +2539 -1214 lines, 676 of the added lines tests; section 5.
+- *Size:* built here, 51 files, +2600 -1214 lines, 737 of the added lines in test classes; section 5.
 
 **B. The store with its own commands**, after A: `link Gary from Ralph with Blargh`, `upgrade`, `remove`, `extract`, `constrain`, `hide`. Tristan's scripts are finished on A's entries: a compound component is a list of parts, as A's linked program already is, with a name of its own.
 - *Needs:* the types of an api renamed with its functions (R-1685); Allen's rule for names, `Gary?Ralph?helper`, so that two versions of one component fit into one program; the conditions of `upgrade` (`basic.tex:344-398`).
@@ -72,26 +72,28 @@ In the code there is a second design, the caches (Chase, on Rafkind's graph): a 
 
 ## 5. What is built
 
-Way A whole, as six patches on `main` at `f970fdd357`, in `patches/`. They apply as well at `6ce47c180b`. Each step builds (`ant compileAll`, run for each). `/home/user/fortress-store2` is a worktree with the series committed on a detached head, built, its caches filled in the library order and by one walk.
+Way A whole, as eight patches on `main` at `03a59137ca`, in `patches/`; applied there in order, they give the tree of the worktree below, file for file. The original tree is the same from `4c883db658` on. The first six were each built alone on an earlier `main` (`ant compileAll`), 0007 and 0008 together. `/home/user/fortress-store2` is a worktree with the series committed on a detached head, built, its caches filled in the library order and by one walk.
 
     git apply --index patches/000N-*.patch     # in this order; or git am --keep-cr
     ant clean ; ant compileAll                 # clean once: 0001 renames a class (R-1680)
 
 | patch | what | from |
 |---|---|---|
-| `0001-the-store` | the entries under the names of their fingerprints; what is finished alone is kept; `bytecode_cache` as the map from names to code; the sweep; the root apis' edges; the fixed order of the compiles; the Java hash with the names; tests | new; the last three, `WholeFile` and the changes of `graph/`, `ComponentWrapper` and `NumeralCoercionFold` from the repair's `patches/0001` |
+| `0001-the-store` | the entries under the names of their fingerprints; `bytecode_cache` as the map from names to code; the sweep; the root apis' edges; the fixed order of the compiles; the Java hash with the names; tests | new; the last three, `WholeFile` and the changes of `graph/`, `ComponentWrapper` and `NumeralCoercionFold` from the repair's `patches/0001` |
 | `0002-the-folder-by-one-rule` | one script works out the caches folder | the repair's `patches/0002` as it is |
 | `0003-a-linked-program-keeps-its-parts` | the linker makes a new entry; `NAME.parts`; `bin/run` | new |
 | `0004-no-place-on-the-disk` | trees name a file of their checkout by its place in it; `seed-worktree.sh` loses its translation (82 lines out, 8 in), `harness-one.sh` its key | new; `harness-one.sh` from the repair's `patches/0003` |
 | `0005-a-component-publishes-its-facts` | the facts, asked of the repository; the questions beside the tree; the answers in the name of the code | the repair's `s2/0001`; its repository half new |
 | `0006-opened-names-numbered-in-a-component` | the numbers of opened types; the two stages' copies and anchors | the repair's `s2/0002` |
+| `0007-a-jar-that-was-written-over` | the last line of a jar's fingerprint is the hash of the jar; a jar with another content is made again (+47 -19, 25 of the added lines the test) | the repair's idea; it keeps the jar's size and date, too |
+| `0008-unfinished-work-under-its-own-name` | the tree of a command that stops early is kept, with `until PHASE` in its fingerprint (+37 -4, 20 of the added lines the test) | the repair's idea (`PhaseOrder.treePhases`) |
 
 **The parts**
 
-- `repository/Fingerprint.java`: the lines, and the name, 20 digits of their SHA-1. The file `X.fingerprint` lies beside each tree and jar for a reader; no code reads it.
+- `repository/Fingerprint.java`: the lines, and the name, 20 digits of their SHA-1. The file `X.fingerprint` lies beside each tree and jar for a reader. The code reads one line of it, a jar's `content`.
 - `repository/GraphRepository.java`: the graph is built first, from what the sources import (the import reader of the parser, kept in memory by content), and only then is each node looked for. `fingerprint`, `load` and `keep` are the store's whole logic. At the end of an analysis the sources are read again: if one changed meanwhile, nothing is kept, and a compile says "The sources of X changed while it was compiled. Compile it again."
 - `repository/CacheBasedRepository.java`: a folder of trees, with the facts and the questions beside them, each through `DerivedFiles` and an `IO`.
-- `repository/ComponentCode.java`: the jars, the links `bytecode_cache/X.jar -> ../analyzed_cache/X-<hash>.jar`, and the folder `X.parts` with such links for a linked program. `bin/run_classpath X` takes that folder where it is there. The links are relative, so a copied caches folder works.
+- `repository/ComponentCode.java`: the jars, the links `bytecode_cache/X.jar -> ../analyzed_cache/X-<hash>.jar`, and the folder `X.parts` with such links for a linked program. `bin/run_classpath X` takes that folder where it is there. The links are relative, so a copied caches folder works. A tool that writes to `bytecode_cache/X.jar` writes through the link into the entry. So a jar is good only while its content has the hash that its fingerprint ends with, asked at each compile of X and, for every part, at each link. The hash is taken each time and no size or date is asked: 0.3 ms for the prelude's largest jar, 251 kB. (A jar with no link to it, copied into `bytecode_cache`, would need no hash there, but the copy could be written over as well.)
 - `repository/StoreSweep.java`: a unit's new entry drops its older ones but for four, for what a name means and for the parts of a linked program; and what a killed writer left.
 
 **A fingerprint**, of a jar whose code took one fact (hashes shortened):
@@ -105,8 +107,9 @@ Way A whole, as six patches on `main` at `f970fdd357`, in `patches/`. They apply
     source CompilerAlgebra.fsi d9aa6685...      (and each other api that it refers to, at any depth)
     source Seven.fss 9a5be37a...
     fact CompilerBuiltin fn coerce✎RR64 c1ec2890...
+    content 5d0f61b2...                        (the jar itself; not in the name)
 
-A tree's has the line `place` in the place of the facts. It names no phase, since nothing unfinished is kept; the settings stand there because a switch of the compiler (`-Dfortress.compile...`) changes a tree.
+A tree's has the line `place` in the place of the facts and no `content`; an unfinished tree's ends with a line such as `until TYPECHECK`. The settings stand there because a switch of the compiler (`-Dfortress.compile...`) changes a tree.
 
 **What a user notices**
 
@@ -114,12 +117,13 @@ A tree's has the line `place` in the place of the facts. It names no phase, sinc
 2. `touch` compiles nothing. A text that comes back is there at once.
 3. `fortress link P` fixes P's parts: a library compiled later does not change P until P is linked, or compiled, again. After `compile P`, `run P` takes what the names mean now, as today.
 4. A compile that is refused leaves the name as it was, so `run P` runs the last program that compiled. Today that holds for a refused check, and a refusal by the code generator leaves an empty jar.
-5. `typecheck`, `disambiguate`, `grammar` and `desugar` leave nothing in the folder. They use a finished entry where there is one.
-6. An old caches folder: nothing in it is found; each unit is made again beside it.
+5. A second `typecheck` of an unchanged file checks nothing again, and so `disambiguate`, `grammar` and `desugar`. What they leave is never taken for a finished entry, and they use a finished one where there is one. A refused check leaves nothing for the file, and is refused again.
+6. A jar in `bytecode_cache` that something wrote over is made again by the next compile or link of its component. `run` alone does not look, and a compile of a program does not look at the library's jars; `link` does.
+7. An old caches folder: nothing in it is found; each unit is made again beside it.
 
 ## 6. The tests
 
-**`repository/ComponentStoreJUTest`**, 18 methods, a class for `testFast`'s misc track. Eleven are the cases of `CacheRecordsJUTest`; its twelfth asked for the form of the repair's file and is replaced. On `main` all 18 fail; on the series all pass.
+**`repository/ComponentStoreJUTest`**, 20 methods, a class for `testFast`'s misc track. Eleven are the cases of `CacheRecordsJUTest`; its twelfth asked for the form of the repair's file and is replaced. On `main` the first 18 fail (the last two rows were not run there); on the series all 20 pass, `Tests run: 20, Failures: 0`, run on the eight patches.
 
 | test | the row | what `main` says |
 |---|---|---|
@@ -137,8 +141,12 @@ A tree's has the line `place` in the place of the facts. It names no phase, sinc
 | `testAProgramLinkedToAnotherImplementationIsLinkedAgain` | R-1684 | `NoClassDefFoundError` at the run |
 | `testAnEntryIsNamedByWhatItWasMadeFromAndNeverChanges`, `testATextThatComesBackIsNotCompiledAgain`, `testTheLibrarysEntriesHoldNoPlaceOnTheDisk` | none | the store's own properties, which `main` has not |
 | `testOldEntriesGoAndTheNamedOneStays`, `testARefusedCompileLeavesTheNameAsItWas` | none | red for another reason than their own: an edit made right after a compile is not seen, since the entry's date is the later one |
+| `testAJarThatSomethingWroteOverIsMadeAgain` | none | not run. Before 0007 the series ran the old text; the test also flips one byte and puts the date back |
+| `testATypecheckIsKeptAndNeverTakenForACompile` | none | not run. Before 0008 the series kept no tree of a `typecheck` |
 
 **`compiler/codegen/ComponentFactsJUTest`**, 3 methods, from the repair. On `main` the one that compiles there, `testANumeralIsTheConstantOfTheSourcesAsTheyStand`, says "expected:<[0.7]> but was:<[7.0]>" (R-1611); its first assertion, R-1576, is red there only over an empty folder. On the series all pass. `NumeralCoercionFoldJUTest`, 10, pass.
+
+**The comparison's cases `twice` and `tamper`** (`cache-designs-compared-2026-12-23/scripts/more.sh`), on the eight patches. `twice`: the first `typecheck` writes a component tree, the second "no tree, no jar", the compile a tree and the code. `tamper`: the compile writes the code again and `run` prints `two`; it printed `one` before.
 
 **The small cases by commands**, `evidence/cases.sh TREE`: the eleven faults, a text that comes back, a new date, the second link and the changed library. Its outputs: `cases-team.txt` (main), `cases-store.txt` (the series), `cases-our-repair.txt` (left there for the comparison). In the case of R-1616 a compile is killed five times while it writes a tree: on `main` each next compile fails, on the series none.
 
@@ -149,6 +157,8 @@ A tree's has the line `place` in the place of the facts. It names no phase, sinc
 - the prelude's five jars: byte for byte `main`'s;
 - 704 single programs of `compiler_tests/`: the same 410 compile, the outputs are equal, and of 5,158 classes two differ, `OpenTypeChecker` and `OpenTypeWhereConstraintChecker`, by the numbers of opened names (R-1667);
 - the one library's fourteen: `OK (14 tests)`, 12 jars the same; one class of `List` differs by those numbers, and 63 of `FortressBuiltin` by the 90 numerals that are constants now (83 at `ZZ32`, 5 at `ZZ64`, 2 at `RR64`; `class-diff.py`).
+
+The scripts of these three parts, and what follows, ran on the first six patches.
 
 **Also run on the series:** 177 tests of `compiler_tests/` named for numerals, coercions, opened types and apis (`fortress junit`), `OK (177 tests)`; `MethodSizeJUTest`, `DispatchOrderJUTest`, `OpenedSizeTableJUTest`, `ForkByWorkJUTest`, `ClosureTableOrderJUTest`, `SyntaxAbstractionJUTest`, `SyntaxAbstractionJUTestAll` pass; `seed-worktree.sh` in 5 s, and a program linked and walked there made only its own units; `harness-one.sh` twice; `shadow-patch.py` and `add-patch.py` of the distance stage to their ends.
 
@@ -163,6 +173,8 @@ A tree's has the line `place` in the place of the facts. It names no phase, sinc
 - **The wrappers of `nativewrapper_cache`** are no entries. Each follows from its Java class alone, and one folder holds one of each.
 - **`fortress run` over a folder of an older build** still runs what is there, so `build.xml` goes on emptying the two default folders. A run that reads the fingerprints would end that too.
 - **A map of names for each work folder over one store**, and a sweep that knows all maps (section 4).
+- **`run` judges nothing:** it runs what the names mean, also where a source was edited or a jar written over since. `judge_run.py` in the comparison's folder holds a way.
+- **Six variants of one name in a shared folder** make each other again, since four old entries of a unit are kept. Each set of the compiler's settings counts as a variant, so `disambiguate`, `desugar` and `grammar`, one after another, also push the library's finished api trees out, and the next compile makes the five again.
 - **Ways B and C.**
 
 ## 8. Decisions, each mine, each can be undone
@@ -195,4 +207,4 @@ A tree's has the line `place` in the place of the facts. It names no phase, sinc
 
 **Rules for the skills**, if the series lands: in `build-and-caches.md` the sentences that the repair's report lists in its section 9 go, for the same reasons; to force a compile, remove `analyzed_cache/P-*`; `worktrees.md`: the seeding rewrites nothing. A new static field of `ProjectProperties` is a property of every test: give it a name that no command has.
 
-**Question for the curator**, not taken: what a program that was linked does when a library under it is compiled again. The team's text: it keeps the old library until it is linked again or upgraded. Today, and in the repair: it runs with the new one. Built: the team's text for `link`, today's way for `compile`. The other solution, today's way for both, is one call less in `GraphRepository.getLinkedComponent`.
+**Decided**, from the team's text: a linked program keeps its library until it is linked or compiled again; a plain `compile` lets `run` take the newest. So it is built.
