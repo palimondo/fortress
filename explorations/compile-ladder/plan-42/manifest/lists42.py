@@ -57,8 +57,8 @@ PENDING = ('doc:explorations/compile-ladder/plan-42/probes/type-aliases/REPORT.m
 H_BRIEFING = [
   ('ledger:1490', "The hash's unchecked hit, the gap that closes.", CHECK),
   ('ledger:1496', "The sum's unchecked hit, the gap that closes.", CHECK),
-  ("doc:explorations/reviews/jvm-name-collisions-2026-12-17/loader-runtime-verified.md#Finding 1 (site 1): a generic method's instance cache is keyed by a 64-bit hash of its static arguments' text. Confirmed.", 'The probe, its control, the hash and the sites.', CHECK),
-  ("doc:explorations/reviews/jvm-name-collisions-2026-12-17/loader-runtime-verified.md#Finding 2 (site 2): a dispatch method's generic arm keeps its instances by a sum of serial numbers. Confirmed.", 'The probe, its control and the reach.'),
+  ("doc:explorations/reviews/jvm-name-collisions-2026-12-17/evidence/loader-runtime-verified.md#Finding 1 (site 1): a generic method's instance cache is keyed by a 64-bit hash of its static arguments' text. Confirmed.", 'The probe, its control, the hash and the sites.', CHECK),
+  ("doc:explorations/reviews/jvm-name-collisions-2026-12-17/evidence/loader-runtime-verified.md#Finding 2 (site 2): a dispatch method's generic arm keeps its instances by a sum of serial numbers. Confirmed.", 'The probe, its control and the reach.'),
   ('code:' + SRC + 'runtimeSystem/RTHelpers.java#    public static Object loadClosureClass(BAlongTree t, String stem, RTTI[] params) {', "The sum's cache.", CHECK),
   ('code:' + SRC + 'compiler/codegen/CodeGen.java#    public void generateGenericMethodClosureFinder(String method_name, final String table_name, String template_class_name, final String class_file, boolean savedInATrait) {', 'The finder that the code generator writes, whose hit is unchecked.'),
   (DRIFT_SECTION, 'The decision sites that your skeptic names, and where to look in your rung.', CHECK),
@@ -129,7 +129,7 @@ F_BRIEFING = [
 
 D_BRIEFING = [
   ('ledger:1497', 'The gap that closes.', CHECK),
-  ("doc:explorations/reviews/jvm-name-collisions-2026-12-17/loader-runtime-verified.md#Finding 3 (site 3): stamping an instance at a tuple writes a duplicate method. Confirmed, narrowed: the first fault is the checker's, which accepts an invalid set; the loader's missing check is the second.", 'The forms, the refusals today, and why the checker refuses.', CHECK),
+  ("doc:explorations/reviews/jvm-name-collisions-2026-12-17/evidence/loader-runtime-verified.md#Finding 3 (site 3): stamping an instance at a tuple writes a duplicate method. Confirmed, narrowed: the first fault is the checker's, which accepts an invalid set; the loader's missing check is the second.", 'The forms, the refusals today, and why the checker refuses.', CHECK),
   (SPEC + 'advanced/overloading.tex#Declarations with Static Parameters', 'A declaration read over every instance.', CHECK),
   ('code:' + SRC + 'scala_src/typechecker/OverloadingChecker.scala#    private def validOverloadingInner(first: (ArrowType,Option[Int],Option[JavaFunctional]),', 'The rules that read two domains.'),
   ('P-148', "The checker's speed, timed before and after.", CHECK),

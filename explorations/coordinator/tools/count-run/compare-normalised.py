@@ -2,9 +2,9 @@
 """compare-normalised.py <base-commit> <base-dir> <edit-dir>
 
 Compares one edit pass of count-run.sh with one base pass, run from $FORTRESS_HOME of the edit's tree, as
-the synthesis's rule for a named one-time count gives it (postmortem-2026-09-29/synthesis.md, section 2(a)):
+the synthesis's rule for a named one-time count gives it (postmortem-2026-09-29/evidence/synthesis.md, section 2(a)):
 one base pass, and the tests that vary from run to run read from unstable.txt beside this script
-(postmortem-2026-09-29/measures-6.5b.md, "The interpreter tests that vary from run to run") rather than
+(postmortem-2026-09-29/evidence/measures-6.5b.md, "The interpreter tests that vary from run to run") rather than
 found by a second base pass.  <base-commit> is the base pass's commit (the commit= line of <base-dir>/pass.txt).
 Batch N's rung M's copy (git show 9269f7bd2^:explorations/compile-ladder/rung-integer-minmax/
 compare-normalised.py), which took <list-file> <baseA-dir> <baseB-dir> and called a test STABLE when its two

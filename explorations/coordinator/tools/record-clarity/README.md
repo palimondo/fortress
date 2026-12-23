@@ -43,7 +43,7 @@ The re-sort of FACTS that the curator ordered on 2026-12-01 (`../../record-conso
 **Before the run**, for each chunk, write its `plan.md` in `out` + its name:
 
 1. A head, by hand: the chunk's name; its receivers, each entry outside the chunk that takes a claim from an entry of the chunk (the map's section 6, "Order and the parts that cross chunks", and `map.json`'s `cross_chunk_parts`, the rows whose `from_chunk` is the chunk), each with the claim's words, the chunk that writes it, and "the giver keeps it until that chunk lands"; its givers, each entry outside the chunk that sends one (the rows whose `to_chunk` is the chunk), each with the claim's words at the base, which this chunk's writer adds to the taking entry; and the lines that the judges of chunks already run wrote for this chunk, under "For the chunks that follow". Name each entry of the chunk, and each receiver and giver, that changed since the map's base by more than its row citations (a word diff of its line).
-2. The map's lines for the chunk's entries, by the helper of the batch mode's draft, which keeps the head: `python3 -I ../../postmortem-2026-11-24-record-regrowth/adjustments/record-batch/map-lines.py ../../sorting-map-2026-12-02/ OUT/NAME/plan.md F-n ...` (paths from this folder), with the chunk's entries in the map's order.
+2. The map's lines for the chunk's entries, by the helper of the batch mode's draft, which keeps the head: `python3 -I ../../postmortem-2026-11-24-record-regrowth/evidence/adjustments/record-batch/map-lines.py ../../sorting-map-2026-12-02/ OUT/NAME/plan.md F-n ...` (paths from this folder), with the chunk's entries in the map's order.
 
 Then launch as above, `kind: 'facts'`, one run for each stream; runs side by side each have their own stream.
 

@@ -36,7 +36,7 @@ export const meta = {
 // The map reaches the clarity workflow's assessor and writer only through scout.md: after each scout, map-lines.py
 // adds the map's lines for the chunk's entries there (README.md, "How the map reaches the writer").
 // The clarity workflow runs as a child (one level deep); its agents share this run's two at once.
-const HERE = '/home/user/fortress/explorations/coordinator/postmortem-2026-11-24-record-regrowth/adjustments/record-batch/'
+const HERE = '/home/user/fortress/explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/adjustments/record-batch/'
 const B = HERE + 'briefs/'
 const RC = '/home/user/fortress/explorations/coordinator/tools/record-clarity/record-clarity.js'
 const KIT = '/home/user/fortress/explorations/coordinator/process-engineering/record-test/'

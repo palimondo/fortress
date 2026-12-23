@@ -18,7 +18,7 @@
 
 The batch mode consolidates the whole record. It ran twice: on 2026-10-13, when FACTS and POSITIONS went from 361K to 200.6K characters, and on 2026-10-22, the clarity rewrite (`../../WORKFLOW-DIFF.md`, 0.2). Its middle step, the writing, is the clarity workflow. The steps around it were launched by hand, from briefs that were then lost: in October, and again on 2026-11-24. This script holds those steps, so that the next consolidation of the whole record is a run of a tool.
 
-It runs when the record drifts: when entries hold claims of several subjects, keep stale or replaced text, or the whole has grown. The curator's word is "If the record starts drifting again" (`../../HIS-WORDS.md`, 4.2). No measure of drift is set (`../../WORKFLOW-DIFF.md`, section 4, gap 5). It runs only when the coordinator starts it; no landing starts it.
+It runs when the record drifts: when entries hold claims of several subjects, keep stale or replaced text, or the whole has grown. The curator's word is "If the record starts drifting again" (`../../../HIS-WORDS.md`, 4.2). No measure of drift is set (`../../WORKFLOW-DIFF.md`, section 4, gap 5). It runs only when the coordinator starts it; no landing starts it.
 
 ## The stages, in order
 
@@ -56,7 +56,7 @@ The arguments:
 - `from`, `to`: the first and the last stage, of `claims`, `map`, `scouts`, `pilot-1`, `pilot-2`, `chunks`, `test`, `leave`, `sweep`. `from` is `claims` by default. A run ends at the first stop in its range, whatever `to` says.
 - `base`: the commit of `main` whose record the scouts read; give `main`'s head at the launch.
 - `kind`: `facts`, by default, or `positions`, for the scouts and the clarity runs. The sorting reads FACTS only.
-- `record`: for `claims`, the record as it stands, cut in chunks: `[{ name, entries }]`. A list like the one of 2026-11-24 serves: `python3 -c "import json; d = json.load(open('chunks.json')); print(json.dumps([{'name': k, 'entries': v['entries']} for k, v in d.items()]))"` on `../../evidence/consolidation/chunks.json`.
+- `record`: for `claims`, the record as it stands, cut in chunks: `[{ name, entries }]`. A list like the one of 2026-11-24 serves: `python3 -c "import json; d = json.load(open('chunks.json')); print(json.dumps([{'name': k, 'entries': v['entries']} for k, v in d.items()]))"` on `../../consolidation/chunks.json`.
 - `checks`: for `claims`, the files of earlier checks of those entries, such as a scouts' file or a list of stale claims (optional).
 - `asked`: for `map`, entries that the curator asked about (optional).
 - `scenarios`: for `map` and `test`, the folder of the test's scenarios, absolute, ending in `/`.
@@ -70,7 +70,7 @@ The arguments:
 
 The script checks every argument before its first agent and names each one missing.
 
-`S` stands for the script's path, `/home/user/fortress/explorations/coordinator/postmortem-2026-11-24-record-regrowth/adjustments/record-batch/record-batch.js`, and `O` for the batch folder.
+`S` stands for the script's path, `/home/user/fortress/explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/adjustments/record-batch/record-batch.js`, and `O` for the batch folder.
 
 **With the sorting**, for a record whose entries are not sorted by subject. It runs `claims`, `map`, the scouts of the pilot's mix and `pilot-1`, then stops:
 
@@ -118,7 +118,7 @@ A killed run is resumed, not launched again: the same script path and the same a
 The run's result ends with `next`, one line on what the coordinator does. In full:
 
 - **After `map`, if the run stopped there**: read `MAP.md`; its first two sections are for the curator. Then the first round, from `scouts`.
-- **After `pilot-1`**: make a page of the round (the `coordinator` skill, `SKILL.md`, "Pages"): each entry of `chunks/pilot-1/final.apply` with its new text, its current text collapsed, and what changed and why, from `proposals.md` and `judgement.md`; the held entries from `queue.md`. Send it to the curator and wait for his go. Apply nothing before it (`../../HIS-WORDS.md`, 4.8). Meanwhile run the test on the pilot. On his go, apply `final.apply` as the clarity README says, "After a chunk".
+- **After `pilot-1`**: make a page of the round (the `coordinator` skill, `SKILL.md`, "Pages"): each entry of `chunks/pilot-1/final.apply` with its new text, its current text collapsed, and what changed and why, from `proposals.md` and `judgement.md`; the held entries from `queue.md`. Send it to the curator and wait for his go. Apply nothing before it (`../../../HIS-WORDS.md`, 4.8). Meanwhile run the test on the pilot. On his go, apply `final.apply` as the clarity README says, "After a chunk".
 - **After `pilot-2`**: the same page for the chunk, which he skims; on his go, apply it. Then share the other chunks among runs side by side.
 - **After `chunks`**: as each run ends, apply its chunks one after another, by the clarity README, "After a chunk": `final.apply` on a copy of the record, `record.py check --base`, then on `main`; commit the record with the chunk's files, `scout.md` among them; push; file `queue.md` in the review queue; merge `concepts.md` into the concepts list that the orientation workflow reads. A chunk that splits or merges an entry that another chunk also changes goes first (the map's section 6 names the order). Measure the size of FACTS and POSITIONS after each chunk (`../../WORKFLOW-DIFF.md`, 3.2, item 4).
 - **After `test`**: the result's `x` says which of X and Y is the new entries. Read `test/grade/grades.md` and report by "the new entries" and "the old entries" (the kit's README, step 9). If something critical is lost, find the middle ground entry by entry (`references/record.md`, "A consolidation").
@@ -163,17 +163,17 @@ No agent of this script writes the record. The claims and map workers commit and
 
 **Taken word for word, but for the changes listed:**
 
-- `briefs/scout.txt`: October's scouts' template of 2026-10-13, `../../evidence/october-briefs/03-scouts-template.md`. Two changes: an entry's number is now its `F-n` or `P-n`, where October's brief took its line number at a commit (the entries had no numbers yet); and the commit `715641924` is now `@BASE@`.
+- `briefs/scout.txt`: October's scouts' template of 2026-10-13, `../../october-briefs/03-scouts-template.md`. Two changes: an entry's number is now its `F-n` or `P-n`, where October's brief took its line number at a commit (the entries had no numbers yet); and the commit `715641924` is now `@BASE@`.
 - `briefs/sweep.txt`: the brief of the scrape of 2026-10-22, "Scrape status out of the record", copied from the transcript (part `B/002`, line 10748, of the folder `fe616d40-a9c6-56d7-9da1-7168a172765d.until-2026-11-07T23-09.jsonl.parts/` under `/home/user/fortress-transcripts-blinded/projects/-home-user-fortress/`); its result was commit `3822898328`. Three changes: that day's two exceptions cut (F-112's source, and F-238 and F-223 repointed), the sentence on their check cut to "Fix every failure.", and its folder made `@OUT@`.
 - `briefs/test-grader.txt`: the kit's `brief-grader.md` of 2026-10-13, with the four changes that `record-test/2026-11-24/README.md`, "What the kit's grader brief needs changed", gives. "The same twelve scenarios" is written "the same scenarios", so that the brief fits any set.
 - The readers' brief is the kit's `brief-reader.md`, used in place, unchanged.
-- `briefs/claims.txt`: the coordinator's brief of 2026-11-24, `../../evidence/sorting-map/brief-claims.md`. Four changes: "339 entries" cut; the chunks come in the launch message, not from that night's `chunks.json`; that night's scouts' files and list of stale claims are now `@CHECKS@`; its output folder is now `@SORT@`.
-- `briefs/map.txt`: the coordinator's brief of 2026-11-24, saved word for word as `../../evidence/sorting-map/brief-map.md`. Changes: that night's counts ("339", "six workers", "twelve files") cut; its paths now `@SORT@`, `@CLAIMS@` and `@SCENARIOS@`; "Include F-63 if it fits a case, since the curator asked about it." now `@ASKED@`, filled from `asked`; "in the morning" cut.
+- `briefs/claims.txt`: the coordinator's brief of 2026-11-24, `../../sorting-map/brief-claims.md`. Four changes: "339 entries" cut; the chunks come in the launch message, not from that night's `chunks.json`; that night's scouts' files and list of stale claims are now `@CHECKS@`; its output folder is now `@SORT@`.
+- `briefs/map.txt`: the coordinator's brief of 2026-11-24, saved word for word as `../../sorting-map/brief-map.md`. Changes: that night's counts ("339", "six workers", "twelve files") cut; its paths now `@SORT@`, `@CLAIMS@` and `@SCENARIOS@`; "Include F-63 if it fits a case, since the curator asked about it." now `@ASKED@`, filled from `asked`; "in the morning" cut.
 
 October had no brief for the sorting of FACTS: its sections already stood by area, and the model of the sorting is the gap ledger's grouping of 2026-10-08 (`../../WORKFLOW-DIFF.md`, B1). So the two sorting briefs are tonight's.
 
-**Kept in part:** `briefs/leave.txt`, from October's "Step 12: retire the old homes", `../../evidence/october-briefs/07b-step12-brief-as-edited.md`. Kept: the role line's form, the goal with the curator's words of 2026-10-13, "leaves now only where its rule already stands in that skill as it is today; otherwise it stays, and you list it with its home", the grep before each removal, the note that names the home, and the empty headings. Cut, as October's own: the outline of the coordinator skill that was its map of homes, the clauses marked "(moves to ...)", the rewrite of the record's header comments, the README and the protocol, INDEX and HELD. Changed:
-  1. What leaves is `@LEAVE@`, limited to entries that are not about the project, by the curator's word of 2026-11-24 (`../../HIS-WORDS.md`, 5.3; `../../WORKFLOW-DIFF.md`, B8).
+**Kept in part:** `briefs/leave.txt`, from October's "Step 12: retire the old homes", `../../october-briefs/07b-step12-brief-as-edited.md`. Kept: the role line's form, the goal with the curator's words of 2026-10-13, "leaves now only where its rule already stands in that skill as it is today; otherwise it stays, and you list it with its home", the grep before each removal, the note that names the home, and the empty headings. Cut, as October's own: the outline of the coordinator skill that was its map of homes, the clauses marked "(moves to ...)", the rewrite of the record's header comments, the README and the protocol, INDEX and HELD. Changed:
+  1. What leaves is `@LEAVE@`, limited to entries that are not about the project, by the curator's word of 2026-11-24 (`../../../HIS-WORDS.md`, 5.3; `../../WORKFLOW-DIFF.md`, B8).
   2. October's worker applied its file on `main` and committed. Here it writes the file and checks it on a copy, in the words of the sweep's brief of 2026-10-22, and the coordinator applies it.
   3. October said to replace a pointer to a removed entry "by the skill's file and section in words". That would make a fact cite a skill, which the curator's word of 2026-11-24 forbids ("Facts can never cite skill."). The draft keeps only "drop it where the sentence stands without it", and the worker lists each pointer that it cannot drop. This change is his to confirm.
 
@@ -182,9 +182,9 @@ October had no brief for the sorting of FACTS: its sections already stood by are
 - `briefs/test-copies.txt`: a wrapper with no rule of its own. It hands one worker the kit's README, "How to run it", steps 1 to 5, with the changes of the scenarios folder's README, and the values of the run. It also has the worker copy `questions.md` and `key.md` into the test folder, where the grader's brief looks for them.
 - In the script: the order of the stages and its stops; the map returning its chunks and cases as data, through a schema, beside the final message that its brief asks for; the scouts' file in the chunk folder, as the diff's adjustment 15 names it; `map-lines.py`, which adds the map's lines for a chunk's entries to that file, and the Sonnet step that runs it; the pilot's mix run as one chunk named `pilot-1`; the readers writing their answers straight to `answers-X.md` and `answers-Y.md`, by `test.x`, where the kit's step 7 copied them after, with the arms given in the run's result instead of a file.
 
-**Not used:** October's writers' briefs (`05`, `05b`, `06` in `../../evidence/october-briefs/`). The clarity workflow's writer takes their place, since the clarity workflow is the batch mode's way in (`../../WORKFLOW-DIFF.md`, 3.2). The October writers' goal and measure are adjustment 16 of `../../ADJUSTMENTS.md`, a change inside the clarity writer's brief, not here. The two trials of 2026-10-13, `01` on the largest entries and `02` on pairs of FACTS and POSITIONS entries on one ground, made the definition of an entry; the diff counts that step as done once (B2).
+**Not used:** October's writers' briefs (`05`, `05b`, `06` in `../../october-briefs/`). The clarity workflow's writer takes their place, since the clarity workflow is the batch mode's way in (`../../WORKFLOW-DIFF.md`, 3.2). The October writers' goal and measure are adjustment 16 of `../../ADJUSTMENTS.md`, a change inside the clarity writer's brief, not here. The two trials of 2026-10-13, `01` on the largest entries and `02` on pairs of FACTS and POSITIONS entries on one ground, made the definition of an entry; the diff counts that step as done once (B2).
 
-**Where October's scout brief and today's differ.** Today's form is `../../evidence/consolidation/scout-brief.md`. The draft keeps October's words. Today's brief also:
+**Where October's scout brief and today's differ.** Today's form is `../../consolidation/scout-brief.md`. The draft keeps October's words. Today's brief also:
 
 - prints each entry and its history by number (`facts-extract.sh 'F-87'`, `'history:F-87'`), and finds the entries that cite it by number (`grep 'F-87\b'`), with the files under `.claude/skills/`. October's finds the earlier texts and the citing entries by the title's opening words;
 - gives the commit from the history's first block, where October's gives the first and the last commit by `git log -S` on the title;

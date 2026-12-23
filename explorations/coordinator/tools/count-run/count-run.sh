@@ -7,8 +7,8 @@
 # The named one-time count of a batch record (climb-batch-workflow.md, "Preparing a batch record"): one base
 # pass, started by the coordinator on the batch's base before the launch, and one edit pass, started by the
 # rung worker after its last edit, compared by compare-normalised.py with the tests that vary from run to
-# run listed in unstable.txt beside it (postmortem-2026-09-29/synthesis.md, section 2(a);
-# postmortem-2026-09-29/measures-6.5b.md, "The interpreter tests that vary from run to run").
+# run listed in unstable.txt beside it (postmortem-2026-09-29/evidence/synthesis.md, section 2(a);
+# postmortem-2026-09-29/evidence/measures-6.5b.md, "The interpreter tests that vary from run to run").
 # Batch N's rung M's copy (git show 9269f7bd2^:explorations/compile-ladder/rung-integer-minmax/count-run.sh),
 # rung F's runner, moved here four directories below the tree, its list generated when none is given.
 # The shape of explorations/reviews/mie-probes/keep/nestprobe/run-tests.sh without its NestProbe shadow:
