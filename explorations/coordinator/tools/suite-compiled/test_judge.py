@@ -113,5 +113,15 @@ with tempfile.TemporaryDirectory() as w:
     rc, out, lst = judge(w, [('tests/fib.fss', 'one')], ['tests/fmTest1.fss'])
     say(rc == 1 and any(l.startswith('MISSING\tone\ttests/fmTest1.fss') for l in out.splitlines()), 'a program of the batch with no result under one library is MISSING and red: exit %d' % rc)
 
+with tempfile.TemporaryDirectory() as w:
+    # Exit 137 long before the limit is the system's kill, not a program that takes too long (the study, defect 5).
+    row = 'tests\t%s\tX\t%s\t%s\t%s\t%s\n'
+    results(w, 'one', [(f, '0', '0', '', '') for f in ('tests/fib.fss', 'tests/fmTest1.fss', 'tests/ampersand.fss')])
+    results(w, 'prelude', [])
+    open(os.path.join(w, 'one', 'results.tsv'), 'w').write(row % ('fib.fss', '137', '', '31', '') + row % ('fmTest1.fss', '137', '', '125', '') + row % ('ampersand.fss', '0', '137', '20', '4'))
+    rc, out, lst = judge(w, [('tests/fib.fss', 'one'), ('tests/fmTest1.fss', 'one'), ('tests/ampersand.fss', 'one')], [])
+    say(rc == 1 and 'MISSING\tone\ttests/fib.fss\tno verdict: the system killed its compile' in out and 'MISSING\tone\ttests/ampersand.fss\tno verdict: the system killed its run' in out
+        and 'FAIL\tone\ttests/fmTest1.fss\tcompile timed out' in out, 'a compile or a run that the system killed has no verdict; one that timeout had to kill has timed out: %r' % out)
+
 print('%d problem(s)' % bad)
 sys.exit(1 if bad else 0)
