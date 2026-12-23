@@ -143,7 +143,7 @@ R['G'] = dict(
             ('ledger:1067', "The typecase's name, which closes.", CHECK),
             ('ledger:1637', 'The function assigned to a local, which closes.', CHECK),
             ('ledger:1645', "The imported trait's operator, which closes.", CHECK),
-            ('doc:explorations/compile-ladder/rung-compiled-template-rule-cell-names/REPORT.md#4', "R-1637's programs, and why the two casts differ.", CHECK),
+            ('doc:explorations/compile-ladder/rung-compiled-template-rule-cell-names/REPORT.md#4. The cast after', "R-1637's programs, and why the two casts differ.", CHECK),
             (SRC + 'compiler/codegen/CodeGen.java#    private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,', 'The owner that step 1 asks for more calls.', CHECK),
             (SRC + 'compiler/codegen/CodeGen.java#    private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {', 'Where a size gives null.', CHECK)])
 R['W'] = dict(

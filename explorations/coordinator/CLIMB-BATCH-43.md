@@ -43,7 +43,9 @@ Fields common to the rungs: no rung writes state, brings a gate step, lands only
 
 **The merge of run 1.** The gather applies the rungs in the order Q, D, N, T, X, K. The planner did so on `bffa3893cc`: no conflict, and the coordinator did the same with S's two patches after them. The shared files, each at declarations of its own: `CoercionOracle.scala` and `Functionals.scala` (Q, N), `STypesUtil.scala` and `OverloadingOracle.scala` (Q, D), `CodeGen.java` (D, N), `Naming.java` (N, K), `tests/RR32SiblingRungV.fss` (N, T).
 
-**What ran on the merged patches.** All six rungs' patches on `bffa3893cc` build. The byte oracle, on the five without N, and the 52 demos, on all six, are the planner's runs before the launch; their result stands here when they end.
+**What ran on the merged patches.** All six rungs' patches build on `bffa3893cc`, and apply cleanly on `08a71b7fdb`, the asDebugString change that landed since.
+- *The 52 demos*, on all six on `bffa3893cc`: 52 of 52 reached their end, exit 0 and no "fail". 50 ended within the driver's 600 s. `Generator2Demo` and `BirdCount1z` hit that limit at a load of 15 to 30, with no error, and ended when run again with 2,400 s.
+- *The byte oracle*, on Q, K, X, T and D on `08a71b7fdb`, beside `main` there: every step exits 0, 339 jars, 35 differing, the control's 52 flips caught. Every difference is D's or a name. In the one library's jars, the 26 classes that D's probe names (its report, section 4) and no other: 17 in `FortressLibrary`, 6 in `String`, 2 in `FlatString`, 1 in `List`. In the instructions, 25 of them, the two CC64 programs' main classes and the 41 stamped classes that differ change only in the called name of an `=` or a `||`, now D's set. `List`'s class differs in the checker's running numbers alone (`E#160` is `E#156`). `FirstLoadThreadsRungG`, `FlatArrays2`, `FlatArrays` and `ArrayAlgebra` differ in a table's name that holds the folder that the run started from, and are the same without it. No prelude jar differs. So Q, K, X and T change no class file but for those running numbers.
 
 ### What every agent of run 1 reads first
 
