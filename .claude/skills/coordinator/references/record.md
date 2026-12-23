@@ -84,11 +84,11 @@ Before you write or check the first entries of a consolidation, read the five wo
 
 ## The pass
 
-Run the pass when a worker finishes, and before the next boot or batch reads FACTS. In a batch, the record's writer (`references/batch.md`) runs it, by `explorations/coordinator/batch-roles/record.md`. After a lone worker, you run it.
+Run the pass when a worker finishes, and before the next boot or batch reads FACTS. In a batch, the record's writer (`references/batch.md`) runs it, following `explorations/coordinator/batch-roles/record.md`. After a lone worker, you run it.
 
-The pass owns each entry's final wording. A rung writes its findings as draft entry lines for `record.py apply`, each with the parts that `fortress-repo`'s hand-over lists.
+The pass owns each entry's final wording. A rung writes its findings as draft entry lines in `record.md` in its worktree, each with the parts that `fortress-repo`'s hand-over lists. The record's writer adds them with `record.py apply`.
 
-1. Write each new fact as an entry, or rewrite in place the entry that it changes. A rung writes its entries in a file `record.md` in its worktree, and the record's writer folds them in with `record.py apply`.
+1. Write each new fact as an entry, or rewrite in place the entry that it changes.
 2. Give each change its provenance: the report section, the commit, and why.
 3. Check each entry against its source, with bounded `grep`s:
    - The cited report section holds what the entry left out.
