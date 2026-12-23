@@ -3127,23 +3127,26 @@ is declared at all twelve types.
 Until the compiled code moves onto \library, the compiler's own library declares
 \VAR{asRR64} as a method called with parentheses, \EXP{x.\VAR{asRR64}()}, on
 \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32} only.
-Two numbers of different types compare by \EXP{=} where a coercion carries one
-into the other: for each of the library's forty-one coercions between number
-types, the type converted to declares \EXP{=} at the type converted from, and
-that type declares \EXP{=} at the first, each converting the narrower operand as
-the coercion does.
-The library's fifteen coercions from the two numeral types have no such pairs,
-since no value of a numeral type exists when a program runs
-(\secref{revival-numerals}).
-Two numbers of different types that no coercion joins, as a \EXP{\mathbb{Q}}
-and an \EXP{\mathbb{R}64}, compare by the library's fallback \EXP{=} over
-\TYP{Any}, which answers \EXP{a \sequiv b}; a program that means their values
-writes the conversion, \EXP{x.\VAR{asRR64} = y}.
+Two numbers of different types compare by \EXP{=} at the narrowest type into
+which both are converted, by that type's own \EXP{=}: a \EXP{\mathbb{Z}8} and an
+\EXP{\mathbb{N}8} at \EXP{\mathbb{Z}16} (\secref{revival-generic-equals}).
+\Library\ declare no \EXP{=} between two number types, and their general
+\EXP{=} is generic,
+\EXP{\KWD{opr}\;=\llbracket{}T\rrbracket(a\COLON{}T, b\COLON{}T)}, with the
+answer \EXP{a \sequiv b}.
+Where no type takes both, as for a \EXP{\mathbb{Q}} and an \EXP{\mathbb{R}64}, or
+for an \EXP{\mathbb{R}64} and a \EXP{\mathbb{Z}64}, \VAR{T} is its bound and the
+answer is \VAR{false}; a program that means their values writes the conversion,
+\EXP{x.\VAR{asRR64} = y}.
 Two values of different types are never strictly equivalent
-(\secref{equivalence}), so that fallback answers \VAR{false} for them, on the
-interpreter as in the compiled code's helper.
+(\secref{equivalence}), so the general \EXP{=} answers \VAR{false} for them, on
+the interpreter as in the compiled code's helper.
 A number type of a program's own compares by the \EXP{=} it declares, or else by
-the fallback.
+the general \EXP{=}.
+\revision{revival-generic-equals}{The passage said that \library\ declare an
+\EXP{=} at both types of each of their forty-one coercions between number types,
+and that two numbers of other types compare by a fallback \EXP{=} over
+\TYP{Any}.}
 \item[Original text] The Working Draft of February 2011 has no such sentence:
 the revival added it in its own text of 27~September 2026, not the Working
 Draft's.
@@ -4202,11 +4205,9 @@ The compiled type checker converts an integer numeral to the
 integer type, \EXP{\mathbb{Q}} or \EXP{\mathbb{R}64} that its context expects,
 \EXP{\mathbb{N}32} and \EXP{\mathbb{N}64} among them, which refused a numeral
 before.
-A numeral beside a value of an integer type is converted to that type where no
-declaration of the operator is applicable to the two without coercion, or where
-the one that is applicable is less specific than that type's own
-(\secref{revival-numerals}), and that
-type's own declaration of the operator is then the most specific
+A numeral beside a value of an integer type has that type where the operator
+takes both at one type (\secref{coercion}), and that type's own declaration of
+the operator is then the most specific
 (\secref{resolving-coercion}); \library\ state on each integer type the
 comparisons \EXP{<}, \EXP{\leq}, \EXP{>} and \EXP{\geq}, \OPR{CMP},
 \OPR{MAXNUM} and \OPR{MINNUM}, which the types inherited before from a
@@ -4214,7 +4215,12 @@ declaration that a converted numeral leaves tied with those of
 \EXP{\mathbb{Z}64}, \EXP{\mathbb{Q}} and \EXP{\mathbb{R}64}.
 They stated a power with a numeral exponent too, which the change of
 \secref{revival-numerals} removes: a numeral exponent reaches the power's
-declarations over \EXP{\mathbb{Z}32} and \TYP{AnyIntegral}.
+declarations over \EXP{\mathbb{Z}32} and \TYP{AnyIntegral}, and beside a base of
+type \EXP{\mathbb{R}64} or \EXP{\mathbb{R}32} it has the base's type.
+\revision{revival-numeral-beside}{The passage said that a numeral beside a value
+of an integer type is converted to that type only where no declaration fits the
+two without coercion or where the one that does is less specific than that
+type's own, and said nothing of an exponent beside a floating-point base.}
 Equality was stated in pairs instead, each integer type declaring an \EXP{=}
 whose parameter was of the numeral type, and the numeral type one whose
 parameter was of each integer type; since the change of
@@ -4224,11 +4230,13 @@ Inequality was not stated in pairs: \TYP{Equality} declares \EXP{\neq} beside
 \EXP{=}, as the negation of the type's own \EXP{=}, and since the change of
 \secref{revival-numerals} a numeral beside a value of a type that extends
 \TYP{Equality} goes to that declaration, converted into the value's type, and
-not to the top-level declaration of \EXP{\neq}, whose parameters are of type
-\TYP{Any} and which the numeral fits at its default; so \EXP{u \neq 0} is
+not to the top-level declaration of \EXP{\neq}, which is generic; so
+\EXP{u \neq 0} is
 \VAR{false} for a zero \VAR{u} of \EXP{\mathbb{N}32} or \EXP{\mathbb{N}64},
 and \EXP{u = 0} is \VAR{true}, as the effect of
 \secref{revival-numerals} says.
+\revision{revival-generic-equals}{The passage named a top-level declaration
+of \EXP{\neq} whose parameters are of type \TYP{Any}.}
 \EXP{\mathbb{Z}} states in its api, for the same reason, the additive and
 multiplicative operators its body declares.
 \TYP{IntLiteral} declared its own \VAR{zero}, \VAR{one}, \VAR{even},
@@ -5717,6 +5725,9 @@ default as the last resort, so that a number compared with a numeral answers by
 the number's value and the programmer does not write the numeral's type; of two
 declarations that are not ordered, the one that the default fits is invoked,
 and the coercion of a value is not ranked so (\secref{coercion}).
+It decided on 22~December 2026 that beside a value which the declaration takes
+at the same type a numeral has the value's type, so that this rule holds only
+where no such value stands beside it (\secref{revival-numeral-beside}).
 The Working Draft gives numerals types of their own so that library designers
 decide by coercions how numerals meet other types, and so that an interval type
 receives \EXP{3.1415926535897932384} unrounded
@@ -5892,10 +5903,12 @@ The compiled type checker does not apply the rule that a numeral type is written
 only as a parameter type to the libraries' own files.
 A numeral type declares no \EXP{=} with a number type, and a numeral compared by
 \EXP{=} with a number goes to the \EXP{=} of the number's type, into whose
-parameter type the numeral's own coercion converts it, and not to the top-level
-\EXP{=} of \library, whose parameters are of type \TYP{Any} and which the
-numeral fits at its default: at a call a numeral goes to the most specific
-declaration that takes it (\secref{coercion}).
+parameter type the numeral's own coercion converts it, and not to the general
+\EXP{=} of \library, which is generic: beside a value a numeral has the value's
+type (\secref{coercion}).
+\revision{revival-numeral-beside}{The passage named a top-level \EXP{=} whose
+parameters are of type \TYP{Any}, and the rule that a numeral goes to the most
+specific declaration that takes it.}
 The interpreter answers \EXP{u = 0} \VAR{true}, and \EXP{u \neq 0}
 \VAR{false}, for a zero \VAR{u} of \EXP{\mathbb{N}32}, \EXP{\mathbb{N}64} or
 \EXP{\mathbb{R}32}, and the compiled path does so for a zero of
@@ -5910,10 +5923,8 @@ At \EXP{\mathbb{R}32} the compiled path's own library declares no \EXP{\neq},
 and its \EXP{=} is the one of its \TYP{Equality}, which calls that library's
 \EXP{\sequiv}, whose declaration at \EXP{\mathbb{R}32} calls \EXP{=}: so for
 \EXP{c\COLON\mathbb{R}32 = 0} the compiled type checker refuses
-\EXP{c \neq 0}, and refuses \EXP{c = 0} too, since the \EXP{=} of
-\TYP{Equality} and the one at \EXP{\mathbb{R}64} each apply to it only by
-coercion and neither is more specific, while \EXP{c = c} compiles and
-overflows the stack when it runs
+\EXP{c \neq 0}, while \EXP{c = 0} and \EXP{c = c} compile and overflow the stack
+when they run
 (rows~1059 and~528 of the revival's gap ledger;
 \nolinkurl{ProjectFortress/compiler_tests/NumeralNotEqualsFloatCompiled.fss},
 the expected failure \nolinkurl{XXXNumeralEqualsRR32Compiled.fss}, which
@@ -5926,14 +5937,17 @@ numeral its default and the answer \VAR{false} (row~1016 of the revival's
 gap ledger; the expected failure
 \nolinkurl{ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss} asserts
 \VAR{false}).
-Both implementations leave a numeral at a declaration whose parameter is a type
-parameter declared without a bound, which they instantiate at the numeral's
-default, where another declaration, more specific, is reached by the numeral's
-own coercion: of \EXP{g\llbracket{}T\rrbracket(x\COLON{}T)} and
-\EXP{g(x\COLON\mathbb{N}32)}, the call \EXP{g(5)} invokes the first, where the
-text gives the second (row~1017 of the revival's gap ledger; the expected
-failure \nolinkurl{ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss}
-asserts the second).
+The compiled path converts no number typed \TYP{Any} or \TYP{Number}: for an
+\VAR{a} of type \TYP{Any} that holds a \EXP{\mathbb{Z}64}, \EXP{a = i} for an
+\VAR{i} of type \EXP{\mathbb{Z}32} and of its value is \VAR{false}, and the
+interpreter answers \VAR{true}.
+\revision{revival-generic-equals}{Until this change the compiled path answered
+\VAR{true} for \EXP{a = i} too, by one of the declarations of \EXP{=} between
+two number types that \library\ no longer have.}
+\revision{revival-numeral-beside}{Two departures are gone: the compiled type
+checker refused \EXP{c = 0} above, and both implementations left \EXP{g(5)} at
+\EXP{g\llbracket{}T\rrbracket(x\COLON{}T)} beside
+\EXP{g(x\COLON\mathbb{N}32)}, where the text gives the second.}
 The implementations depart from the text in these further ways, each with its
 row of the revival's gap ledger: where a \KWD{nat} or \KWD{int}
 parameter of $2^{31}$ or more, other than one of a numeral type's four numbers,
@@ -7788,6 +7802,203 @@ in the same component.
 \end{quote}
 and \nolinkurl{Specification-1.0-frozen/basic/overloading.tex}, lines 89--98,
 the same rule followed by the note ``This restriction will be relaxed.''
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{A numeral beside a value}
+\seclabel{revival-numeral-beside}
+
+\begin{description}
+\item[Affected sections] \secref{coercion}; \secref{resolving-coercion};
+\secref{static-arg-inference}; \secref{numeral-default}; \secref{literals};
+\secref{revival-numeral-type}; \secref{revival-numerals}.
+\item[Change] \secref{coercion} says that a numeral beside a value in a call has
+the value's type, where that type takes the numeral and where the declaration
+that the call so invokes takes the two at one type: at two parameters of one
+type, or at \KWD{self} and at a parameter of the method's own type.
+The nearest such value on the numeral's left decides, and only where none stands
+there the nearest on its right.
+The numeral is converted once, from its exact value, into the type of its
+parameter.
+Where no value decides, and where the type of both parameters is wider than the
+value's, as \TYP{Any} is, a numeral at a call is read as before.
+\secref{resolving-coercion} says that such a numeral counts as an argument of
+the value's type, without a coercion, in the order of the declarations and in
+the two sets of its definition.
+\secref{static-arg-inference} names two rules for a numeral in the choice of a
+declaration, where it named one.
+\secref{numeral-default} says that a numeral whose conversions tie is read at
+its default also where it fixes a type parameter together with a value.
+\secref{literals} names a value beside the numeral after the places that fix a
+type.
+The effect of \secref{revival-numeral-type} says so of an integer operator and of
+a power's exponent; the rationale of \secref{revival-numerals} says where its
+rule still holds, and its effect loses two departures.
+\item[Rationale] This change does not follow from route~A.
+The revival decided on 22~December 2026 that a numeral has no type of its own
+and gets one from where it stands: beside a value the value's type, in every
+call, for operators and functions alike; at a declared type, that type; and
+with neither, its default.
+A coercion comes into play only where there is a need for it, as where the
+value's type cannot hold the numeral.
+Before, \EXP{f = 0.1} was \VAR{false} for \EXP{f\COLON\mathbb{R}32 = 0.1}, since
+the numeral was read as an \EXP{\mathbb{R}64};
+\EXP{r = 3000000001} was \VAR{true} for \EXP{r\COLON\mathbb{R}64 = 3000000000},
+since it was rounded to an \EXP{\mathbb{R}32}; and \EXP{f(n, 7)} for an \VAR{n}
+of type \EXP{\mathbb{Z}64} invoked a declaration over
+\EXP{(\mathbb{Z}64, \mathbb{Z}32)} beside one over
+\EXP{(\mathbb{Z}64, \mathbb{Z}64)}.
+It decided on 23~December 2026 that a value counts as beside a numeral only where
+the declaration takes both at one type.
+The other reading, every value, gives the base of a power the type of its
+exponent: \EXP{10^{n}} for an \VAR{n} of type \EXP{\mathbb{Z}64} is then a
+\EXP{\mathbb{Z}64}, which no \EXP{\mathbb{R}64} takes, so that
+\EXP{x / 10^{n}} for an \VAR{x} of type \EXP{\mathbb{R}64} is refused, and
+\EXP{10^{b}} for a \EXP{\mathbb{Z}8} of value 5 throws \TYP{IntegerOverflow}.
+A reversal to that reading would drop the sentence on one type and its two
+examples from \secref{coercion}, and the test of it from both implementations; a
+reversal of the whole change would restore the passages below.
+\item[Effect] Both implementations read a numeral at a call as the text says
+(\nolinkurl{ProjectFortress/tests/NumeralEqualsNumberWalk.fss},
+\nolinkurl{NumeralMostSpecificWalk.fss}, \nolinkurl{NumeralMeetingRuleWalk.fss}
+and \nolinkurl{SmallIntegerTypes.fss}, which the revival's gate runs on both
+paths, and
+\nolinkurl{ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss}, on
+the compiled path's own library).
+\EXP{n \sequiv 7} is \VAR{false} for an \VAR{n} of type \EXP{\mathbb{Z}64} and
+of value 7: its one declaration takes both at \TYP{Any}, so the 7 has its
+default, and values of two types are never strictly equivalent
+(\secref{equivalence}).
+Departures: the interpreter, which has no static types, takes the type of the
+value that an argument typed \TYP{Any} or \TYP{Number} holds (row~1016 of the
+revival's gap ledger); the compiled type checker refuses as an ambiguous
+coercion a call whose numeral stands beside a value that does not give it its
+type, where one declaration takes the numeral at \TYP{AnyIntegral} and another
+takes the call only by a coercion of the value (row~1277); and it refuses a
+numeral that rounds to an infinity at an operator of \EXP{\mathbb{R}64}, but not
+always by the message that names the infinity (row~1449).
+\item[Original text] The Working Draft of February 2011 does not say how a
+numeral beside a value is read.
+The passages that this change revises are the revival's own text.
+\nolinkurl{Specification/basic/inference.tex}, lines 62--64, said, before this
+revision:
+\begin{quote}
+The one exception is a numeral's own coercion, by which a numeral reaches a
+declaration more specific than the one that fits it at its default
+(\secref{coercion}).
+\end{quote}
+and lines 397--400:
+\begin{quote}
+This holds in either step: in the choice among declarations that are applicable
+to a call with a numeral only with coercion and that would otherwise be tied,
+whether they differ at the numeral alone or at another argument too,
+and in the instantiation of a type parameter that only numerals fix.
+\end{quote}
+The sentences of \secref{coercion}, \secref{resolving-coercion} and
+\secref{literals} are new, and the paragraphs that they stand in are unchanged.
+The effect of \secref{revival-numeral-type} said:
+\begin{quote}
+A numeral beside a value of an integer type is converted to that type where no
+declaration of the operator is applicable to the two without coercion, or where
+the one that is applicable is less specific than that type's own
+(\secref{revival-numerals}), and that
+type's own declaration of the operator is then the most specific
+(\secref{resolving-coercion});
+\end{quote}
+The effect of \secref{revival-numerals} said that a numeral compared by
+\EXP{=} with a number goes to the number's \EXP{=} ``and not to the top-level
+\EXP{=} of \library, whose parameters are of type \TYP{Any} and which the
+numeral fits at its default: at a call a numeral goes to the most specific
+declaration that takes it''; that for \EXP{c\COLON\mathbb{R}32 = 0} the compiled
+type checker ``refuses \EXP{c = 0} too, since the \EXP{=} of \TYP{Equality} and
+the one at \EXP{\mathbb{R}64} each apply to it only by coercion and neither is
+more specific''; and:
+\begin{quote}
+Both implementations leave a numeral at a declaration whose parameter is a type
+parameter declared without a bound, which they instantiate at the numeral's
+default, where another declaration, more specific, is reached by the numeral's
+own coercion: of \EXP{g\llbracket{}T\rrbracket(x\COLON{}T)} and
+\EXP{g(x\COLON\mathbb{N}32)}, the call \EXP{g(5)} invokes the first, where the
+text gives the second (row~1017 of the revival's gap ledger).
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The general equality of the library}
+\seclabel{revival-generic-equals}
+
+\begin{description}
+\item[Affected sections] \secref{revival-asfloat};
+\secref{revival-numeral-type}; \secref{revival-numerals}.
+\item[Change] The effect of \secref{revival-asfloat} says that two numbers of
+different types compare by \EXP{=} at the narrowest type into which both are
+converted, by that type's own \EXP{=}; that \library\ declare no \EXP{=} between
+two number types; and that their general \EXP{=} is generic, with both operands
+of one type.
+The effect of \secref{revival-numeral-type} says that the top-level declaration
+of \EXP{\neq} is generic, and the effect of \secref{revival-numerals} that the
+compiled path converts no number whose static type is \TYP{Any} or
+\TYP{Number}.
+\item[Rationale] This change does not follow from route~A.
+The revival decided on 22~December 2026 that \EXP{=} works as \EXP{+} does: each
+type's own, plus conversion.
+The general \EXP{=} of \library\ took any two values,
+\EXP{\KWD{opr}\;=(a\COLON\TYP{Any}, b\COLON\TYP{Any})}, so that it applied to
+every pair of numbers without coercion, nothing was converted, and it answered
+\VAR{false} for two numbers of one value and of two types.
+The revival had patched it for 41 pairs of types, by 82 declarations, one at each
+type of each pair where a coercion carries one type into the other; it left out
+the fifteen pairs that meet only at a third type, as \EXP{\mathbb{Z}32} and
+\EXP{\mathbb{N}32} do at \EXP{\mathbb{Z}64}, where \EXP{i = u} was \VAR{false}
+beside \EXP{i \leq u} \VAR{true}, and a number type of a program's own needed one
+more for each type that it converts from.
+The compiled path's own library, the team's later word, declares no \EXP{=}
+between two number types, and no general one.
+A reversal would declare the general \EXP{=} over \TYP{Any} again, and either the
+82 declarations with it or 30 more, for the fifteen pairs left out.
+\item[Effect] \Library\ declare
+\EXP{\KWD{opr}\;=\llbracket{}T\rrbracket(a\COLON{}T, b\COLON{}T)}, with the
+answer \EXP{a \sequiv b}, \EXP{\neq} as its negation in the same form, and none
+of the 82 (\nolinkurl{Library/FortressLibrary.fsi};
+\nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi}).
+On both paths each of the 56 pairs of two number types that have a common type
+answers by the numbers' values, and tuples of one size compare after each
+element is converted
+(\nolinkurl{ProjectFortress/tests/NumberMixedEqualityWalk.fss}); so does a
+number type of a program's own that declares \EXP{=} once, beside a number that
+converts into it (\nolinkurl{NumberEqualityOwnTypeWalk.fss}).
+The ten pairs that no type takes both, an \EXP{\mathbb{R}64} or an
+\EXP{\mathbb{R}32} beside an \EXP{\mathbb{N}32}, a \EXP{\mathbb{Z}64}, an
+\EXP{\mathbb{N}64}, a \EXP{\mathbb{Z}} or a \EXP{\mathbb{Q}}, compare as before:
+\EXP{=} is \VAR{false}, with no error.
+\VAR{assert} and \VAR{deny} of two values are generic in the same way, so that
+\EXP{\VAR{assert}(n, i)} for a \EXP{\mathbb{Z}64} and a \EXP{\mathbb{Z}32} of one
+value passes.
+Departure: at an operand whose static type is \TYP{Any} or \TYP{Number} the
+interpreter converts by the type of the value that it holds, where the compiled
+path, as the text says, converts nothing (row~1016 of the revival's gap ledger).
+\item[Original text] The Working Draft of February 2011 does not say which
+\EXP{=} the libraries declare for numbers of two types.
+The effect of \secref{revival-asfloat}, the revival's own text, said, before
+this revision:
+\begin{quote}
+Two numbers of different types compare by \EXP{=} where a coercion carries one
+into the other: for each of the library's forty-one coercions between number
+types, the type converted to declares \EXP{=} at the type converted from, and
+that type declares \EXP{=} at the first, each converting the narrower operand as
+the coercion does.
+The library's fifteen coercions from the two numeral types have no such pairs,
+since no value of a numeral type exists when a program runs
+(\secref{revival-numerals}).
+Two numbers of different types that no coercion joins, as a \EXP{\mathbb{Q}}
+and an \EXP{\mathbb{R}64}, compare by the library's fallback \EXP{=} over
+\TYP{Any}, which answers \EXP{a \sequiv b}; a program that means their values
+writes the conversion, \EXP{x.\VAR{asRR64} = y}.
+\end{quote}
+and the effect of \secref{revival-numeral-type} that a numeral beside a value goes
+to the \EXP{\neq} of \TYP{Equality} ``and not to the top-level declaration of
+\EXP{\neq}, whose parameters are of type \TYP{Any} and which the numeral fits at
+its default''.
 \item[Route C] The same under route~C.
 \end{description}
 

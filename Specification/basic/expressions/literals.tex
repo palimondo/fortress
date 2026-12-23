@@ -229,6 +229,11 @@ so \EXP{q\COLON\mathbb{Q} = 0.1} binds the rational \EXP{1/10},
 \EXP{n\COLON\mathbb{N}32 = 5} the natural number 5.
 It is a static error if the numeral's value lies outside the range of that
 type, or rounds to an infinity there.
+A value beside the numeral in a call fixes its own type for the numeral too,
+where that type holds the numeral and the declaration that the call invokes
+takes the two at one type (\secref{coercion}): \EXP{f = 0.1} compares an
+\VAR{f} of type \EXP{\mathbb{R}32} with the \EXP{\mathbb{R}32} nearest to 0.1.
+\revision{revival-numeral-beside}{This sentence is new.}
 Where nothing fixes a type, as where a variable is declared without a type, or
 a parameter has the type \TYP{Any}, \TYP{Object} or \TYP{Number} or a type
 parameter declared without a bound, the numeral is converted into its
