@@ -74,7 +74,7 @@ The gate runs the suites, once, on the merged tree (`gate.md`). That one run che
 Check your own change with the tests nearest to it. After your last edit of code, run these:
 
 - your own tests;
-- the tests whose assertions depend on what you changed. To find them, search the test folders for the construct, the declarations and the messages that your change touches. Leave to the gate a test that only uses what you changed and asserts something else;
+- the tests that use the mechanism that you changed. To find them, search the test folders for the construct, the declarations and the messages that your change touches. If they fill most of a folder, run those whose assertions depend on your change, and leave the rest to the gate;
 - `OneLibraryComponents.test`, if you edited one of the fourteen components that it compiles ("Compiled tests", below);
 - the four-thread atomic runs (`gate.md`), if `compiler.md` asks for them;
 - the demos, if "Outside the gate" asks for them.
