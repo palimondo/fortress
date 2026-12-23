@@ -1,0 +1,34 @@
+TREE fortress-cmpstore, stamp 8d17a1295dcd
+
+== UseShapes was made by: fortress compile
+   the check would say: the 6 parts fit
+$ fortress run UseShapes
+9
+4
+44
+-- double is twice now, in the api too
+$ fortress compile Shapes.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Shapes)
+   the check would say: UseShapes and Shapes were made against two contents of Shapes.fsi
+$ fortress run UseShapes
+9
+4
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 Shapes.double(com.sun.fortress.compiler.runtimeValues.FZZ32)'
+   [exit 1]
+
+== UseShapes was made by: fortress link
+   the check would say: the 6 parts fit
+$ fortress run UseShapes
+9
+4
+42
+-- double is twice now, in the api too
+$ fortress compile Shapes.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Shapes)
+   the check would say: the 6 parts fit
+$ fortress run UseShapes
+9
+4
+42
+EXIT=0

@@ -1,0 +1,177 @@
+TREE fortress-cmprep, stamp b779580a45ea
+
+== kills. a compile from an empty folder, killed at sixteen moments spread over its whole time, then compiled again
+   the whole compile takes 20258 ms; killed 16 times, 12 of them with files already written; next compiles that failed: 0
+
+== twice. a typecheck, twice, and then a compile
+$ fortress typecheck Step.fss
+   written: 1 api tree, 1 component tree
+$ fortress typecheck Step.fss
+   written: no tree, no jar
+$ fortress compile Step.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Step)
+
+== place. one text in two folders: does the code name its folder?
+-- in first
+$ fortress compile Where.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Where)
+$ fortress run Where
+here
+FAIL:  wrong
+FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL:  wrong
+   [exit 1]
+   folders named in the jar: 
+-- in second
+$ fortress compile Where.fss
+   written: 1 component tree, 1 jar (code of Where)
+$ fortress run Where
+here
+FAIL:  wrong
+FortressException: class fortress.CompilerLibrary$FailCalled with string FAIL:  wrong
+   [exit 1]
+   folders named in the jar: 
+
+== ahead. a library whose source was edited and not compiled, under a compile of a program
+-- RR64's coercion is edited, and the library is not compiled
+$ fortress compile Seven.fss
+   written: 2 component trees, 1 jar, 16 wrappers (code of Seven)
+$ fortress run Seven
+0.7
+$ fortress link Seven.fss
+   written: 4 component trees, 4 jars, 18 wrappers (code of AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+$ fortress run Seven
+0.7
+
+== relink. R-1684: a program linked to a component of another name, edited and linked again
+$ fortress link Blargh.fss
+   written: 2 api trees, 2 component trees, 2 jars, 18 wrappers (code of Blargh, Ralph)
+$ fortress run Blargh
+Blargh asks: who is there?
+Ralph says hello
+$ fortress link Blargh.fss
+   written: 1 component tree, 1 jar, 18 wrappers (code of Blargh)
+$ fortress run Blargh
+Blargh asks: who is it?
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: Greeter
+Caused by: java.lang.ClassNotFoundException: IO Exception in reading class file: 
+   [exit 1]
+
+== emptied. the trees' folder deleted under a program that was linked
+$ fortress run UseShapes
+9
+4
+1042
+-- rm -r analyzed_cache
+$ fortress run UseShapes
+9
+4
+1042
+
+== tamper. a tool writes over a program's jar in bytecode_cache
+-- cat old.jar > bytecode_cache/Step.jar
+$ fortress compile Step.fss
+   written: 1 component tree, 1 jar (code of Step)
+$ fortress run Step
+two
+
+== why. why is a program compiled again?
+[repository] 6:14:13?PM The entry X/c/wh/analyzed_cache/UseShapes-46f38652.tfs does not count: read 8bd61b4b42c286b8c110250deab8fd5213d49789 303 1798049637656073765 Shape
+[repository] 6:14:13?PM The entry X/c/wh/analyzed_cache/Shapes-3148febf.tfi does not count: source 8bd61b4b42c286b8c110250deab8fd5213d49789 303 1798049637656073765 Shapes
+[repository] 6:14:13?PM Out of date APIs [Api Shapes]
+[repository] 6:14:13?PM Out of date components [Component UseShapes]
+[repository] 6:14:14?PM The entry X/c/wh/analyzed_cache/UseShapes-46f38652.tfs does not count: read 8bd61b4b42c286b8c110250deab8fd5213d49789 303 1798049637656073765 Shape
+[repository] 6:14:14?PM Out of date APIs []
+[repository] 6:14:14?PM Out of date components []
+
+== wrappers. a Java helper changed for another program and changed back
+-- the helper's method is pick
+$ compile Bound
+   written: 1 api tree, 1 component tree, 1 jar, 1 wrapper (code of Bound)
+$ fortress run Bound
+42
+-- the helper's method is choose
+$ compile Chooses
+   written: 1 component tree, 1 jar, 1 wrapper (code of Chooses)
+$ fortress run Chooses
+42
+-- the helper's method is pick
+$ compile Bound
+   written: 1 wrapper
+$ fortress run Bound
+42
+
+== verdict. R-342: the interpreter's refusal of an overloading, over an empty folder and again
+$ fortress walk Coins.fss
+com.sun.fortress.exceptions.ProgramError: TREE/Library/FortressLibrary.fss:3511:1-3513:72: and
+X/s/ve/Coins.fss:7:5-8:1:
+Overloading of +[\T extends FortressLibrary.Number MultiplicativeRing[\T\],nat n,nat m\](me:Matrix[\T,n,m\],other:T):Matrix[\T,n,m\]TREE/Library/Fortr
+Context:
+TREE/Library/FortressLibrary.fss:3511:1-3513:72:
+X/s/ve/Coins.fss:15:30:
+   [exit 1]
+   written: 15 api trees, 15 component trees, 14 rewritten trees
+$ fortress walk Coins.fss
+3
+   written: no tree, no jar
+-- a new folder that another program filled
+$ fortress walk Coins.fss
+3
+   written: 1 component tree, 1 rewritten tree
+
+== grammar. R-1468: two programs of one form that import one grammar
+$ fortress compile GrammarParenGapUse.fss
+Rats! Parser Generator, v. 1.14.1, (C) 2004-2008 Robert Grimm
+Processing X/tmp/fortress10463819953977011655rats/com/sun/fortress/parser/templateparser/TemplateParser.rats ...
+Note: X/tmp/fortress10463819953977011655rats/com/sun/fortress/parser/templateparser/TemplateParser3.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+   written: 17 api trees, 2 component trees, 1 jar, 19 wrappers (code of GrammarParenGapUse)
+$ fortress compile GrammarParenGapToo.fss
+Rats! Parser Generator, v. 1.14.1, (C) 2004-2008 Robert Grimm
+Processing X/tmp/fortress1700394160620901129rats/com/sun/fortress/parser/templateparser/TemplateParser.rats ...
+Note: X/tmp/fortress1700394160620901129rats/com/sun/fortress/parser/templateparser/TemplateParser2.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+   [exit 255]
+   written: no tree, no jar
+
+== crate. R-1604: a verdict of the checker, with the program's apis new and with both there
+$ fortress compile CrateOfAnother.fss
+   written: 3 api trees, 1 component tree, 1 jar (code of CrateOfAnother)
+$ fortress compile CrateOfAnother.fss
+X/s/cr/CrateOfAnother.fss:10:21-46:
+    Could not check call to function takes
+    - CrateGeneric.Crate[\ZZ32\]->ZZ32 is not applicable to an argument of type CrateGeneric.FullCrate[\String\].
+File CrateOfAnother.fss has 1 error.
+   [exit 255]
+   written: no tree, no jar
+
+== killed. a library component's compile killed while it makes the code; then two older programs that call the library
+-- killed: the library component's name now leads to nothing
+$ fortress run Compiled
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: fortress/CompilerLibrary
+   [exit 1]
+$ fortress run Linked
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: fortress/CompilerLibrary
+   [exit 1]
+$ fortress compile Compiled.fss
+   written: no tree, no jar
+$ fortress run Compiled
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: fortress/CompilerLibrary
+   [exit 1]
+$ fortress link Compiled.fss
+   written: 1 component tree, 1 jar, 18 wrappers (code of CompilerLibrary)
+$ fortress run Compiled
+the new library
+Compiled ran
+
+== lost. an edit while the compile runs, of a program with no entry yet and of one that has an entry
+   edited after 3.9 s: the next compile exits 0 and the run prints "before"
+   edited after 4.199999999999999 s: the next compile exits 0 and the run prints "before"
+   edited after 4.8 s: the next compile exits 0 and the run prints "before"
+   edited after 5.1 s: the next compile exits 0 and the run prints "before"
+   a program that has no entry yet: 12 edits in the midst; compiles that refused: 0; edits that the next compile did not see: 4
+   a program that has an entry: 12 edits in the midst; compiles that refused: 0; edits that the next compile did not see: 0
+EXIT=0

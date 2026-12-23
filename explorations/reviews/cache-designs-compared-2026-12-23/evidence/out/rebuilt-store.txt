@@ -1,0 +1,69 @@
+TREE fortress-cmpstore
+   the compiler's stamp: 8d17a1295dcd
+$ fortress link Step.fss
+   written: 1 api tree, 1 component tree, 1 jar, 18 wrappers (code of Step)
+$ fortress run Step
+Step
+-- and in the tree's own folder
+$ fortress run Step
+Step
+   changed: 6 files
+-- the compiler is changed and built
+        [echo] Caches TREE/default_repository/caches started again, empty
+   BUILD SUCCESSFUL
+   the compiler's stamp: f4b9976a96ab
+-- in the tree's own folder, the program that was linked there
+$ fortress run Step
+Could not load Step
+java.lang.ClassNotFoundException: IO Exception in reading class file: 
+Caused by: java.io.IOException: Resource not found : Step.class
+	... 10 more
+   [exit 1]
+-- the private folder that the old compiler filled, not emptied
+   the check would say: Other was made by another compiler; CompilerLibrary was made by another compiler; CompilerBuiltin was made by another compiler; CompilerAlgebra was made by another compiler; AnyType was made by another compiler
+$ fortress run Other
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'void com.sun.fortress.nativeHelpers.simplePrintln.nativePrintln(java.lang.String)'
+   [exit 1]
+$ fortress run Linked
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'void com.sun.fortress.nativeHelpers.simplePrintln.nativePrintln(java.lang.String)'
+   [exit 1]
+$ fortress compile Step.fss
+   written: 5 api trees, 1 component tree, 1 jar (code of Step); 5 files gone
+   the check would say: CompilerLibrary was made by another compiler; CompilerBuiltin was made by another compiler; CompilerAlgebra was made by another compiler; AnyType was made by another compiler
+$ fortress run Step
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'void com.sun.fortress.nativeHelpers.simplePrintln.nativePrintln(java.lang.String)'
+   [exit 1]
+$ fortress walk Step.fss
+Step
+   written: 15 api trees, 15 component trees, 14 rewritten trees
+$ fortress link Step.fss
+   written: 4 component trees, 4 jars, 18 wrappers (code of AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+   the check would say: the 5 parts fit
+$ fortress run Step
+Step!
+   the check would say: Other was made by another compiler
+$ fortress run Other
+Other
+$ fortress run Linked
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FVoid native.com.sun.fortress.nativeHelpers.simplePrintln.nativePrint
+   [exit 1]
+
+-- the compiler is put back and built
+   changed: 0 files
+        [echo] Caches TREE/default_repository/caches started again, empty
+   BUILD SUCCESSFUL
+   the compiler's stamp: 8d17a1295dcd
+$ fortress link Step.fss
+   written: 18 wrappers
+   the check would say: the 5 parts fit
+$ fortress run Step
+Step
+$ fortress compile Other.fss
+   written: no tree, no jar
+$ fortress run Other
+Other
+EXIT=0

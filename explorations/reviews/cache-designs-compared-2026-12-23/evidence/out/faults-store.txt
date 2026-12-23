@@ -1,0 +1,116 @@
+TREE fortress-cmpstore, stamp 8d17a1295dcd
+
+== 1. R-757: an edit, a typecheck, a compile, a run
+$ fortress compile Step.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Step)
+$ fortress typecheck Step.fss
+   written: no tree, no jar
+$ fortress compile Step.fss
+   written: 1 component tree, 1 jar (code of Step)
+$ fortress run Step
+after the edit
+
+== 2. R-1612: two programs of one name, compiled a, b, a
+$ fortress compile Twin.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Twin)
+$ fortress compile Twin.fss
+   written: 1 component tree, 1 jar (code of Twin)
+$ fortress compile Twin.fss
+   written: no tree, no jar
+$ fortress run Twin
+a's program
+
+== 3. R-1613: a source replaced by an older file
+$ fortress compile Older.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Older)
+-- cp -p Old Older.fss
+$ fortress compile Older.fss
+   written: 1 component tree, 1 jar (code of Older)
+$ fortress run Older
+the old text
+
+== 4. R-1614: a tree that an earlier phase left
+$ fortress disambiguate UseLengths.fss
+   written: no tree, no jar
+$ fortress compile Lengths.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Lengths)
+$ fortress compile UseLengths.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of UseLengths)
+$ fortress run UseLengths
+42
+
+== 5. R-1615: a name gone from an api that the library's root apis import
+-- StandardTotalOrder is gone from CompilerAlgebra.fsi
+$ fortress compile Step.fss
+X/s/l5/LibraryBuiltin/CompilerBuiltin.fsi:14:8-52:
+    Attempt to import StandardTotalOrder from the API CompilerAlgebra
+    which does not declare StandardTotalOrder.
+X/s/l5/LibraryBuiltin/CompilerBuiltin.fsi:25:22-38:
+   [exit 255]
+   written: no tree, no jar
+
+== 6. R-1616: a compile killed at twelve moments, then compiled and run
+   killed 12 times, 12 files left behind by the killed; next compiles that failed: 0; next jars without the program's text: 0
+   part files that stay: 0
+-- Step's tree cut to 900 bytes by hand
+$ fortress compile Step.fss
+java.io.EOFException
+java.io.EOFException
+java.io.EOFException
+   written: 1 component tree, 1 jar (code of Step)
+$ fortress run Step
+whole
+
+== 7. R-1617: a method of a Java helper renamed
+-- the helper's method is pick
+   compile: exit 0
+$ fortress run Bound
+42
+-- the helper's method is choose
+X/s/7/Bound.fss:4:40-83:
+    builtinPrimitive names no static helper: com.sun.fortress.nativeHelpers.ProbeOps.pick
+File Bound.fss has 1 error.
+   compile: exit 255
+$ fortress run Bound
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'int com.sun.fortress.nativeHelpers.ProbeOps.pick(int)'
+   [exit 1]
+
+== 8. R-1618: the caches folder named by a property alone
+found
+
+== 9. R-1619: one folder, two libraries
+$ fortress compile Greeting.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Greeting)
+   Greeting's code calls fortress/CompilerBuiltin 
+-- FORTRESS_LIBRARY=one
+$ fortress compile Greeting.fss
+   written: 7 api trees, 1 component tree, 1 jar (code of Greeting)
+   Greeting's code calls fortress/FortressLibrary 
+-- and without
+$ fortress compile Greeting.fss
+   written: no tree, no jar
+   Greeting's code calls fortress/CompilerBuiltin 
+
+== 10. R-1576: the same program with and without the library's trees in the folder
+$ fortress compile Seven.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Seven)
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+   constants 7.0d in its code: 1
+-- the tree of the library's component CompilerBuiltin is deleted
+$ fortress compile Seven.fss
+   written: 1 api tree, 2 component trees, 1 jar, 16 wrappers (code of Seven)
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+   constants 7.0d in its code: 1
+
+== 11. R-1611: a constant taken from a library that changes
+$ fortress run Seven
+7.0
+-- the library now divides a numeral by ten, and is compiled again
+$ fortress compile X/s/l11/LibraryBuiltin/CompilerBuiltin.fss
+   written: 1 component tree, 1 jar, 16 wrappers (code of CompilerBuiltin)
+$ fortress compile Seven.fss
+   written: 1 jar (code of Seven)
+$ fortress run Seven
+0.7
+EXIT=0

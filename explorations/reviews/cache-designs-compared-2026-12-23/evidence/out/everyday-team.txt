@@ -1,0 +1,248 @@
+TREE fortress-base43b, stamp 2e488e0d125b
+
+== edit. an edit of a program, of a comment in an api, of a component's body
+$ fortress compile UseShapes.fss
+   written: no tree, no jar
+-- UseShapes.fss edited
+$ fortress compile UseShapes.fss
+   written: 1 component tree, 1 jar (code of UseShapes)
+$ fortress run UseShapes
+9
+4
+100
+-- a comment of Shapes.fsi edited
+$ fortress compile UseShapes.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of UseShapes)
+-- a body of Shapes.fss edited
+$ fortress compile UseShapes.fss
+   written: no tree, no jar
+$ fortress run UseShapes
+9
+4
+100
+$ fortress compile Shapes.fss
+   written: 1 component tree, 1 jar (code of Shapes)
+$ fortress run UseShapes
+9
+4
+101
+
+== touch. touch of a program and of a library api
+-- touch Step.fss
+$ fortress compile Step.fss
+   written: 1 component tree, 1 jar (code of Step)
+-- touch CompilerBuiltin.fsi
+$ fortress compile Step.fss
+   written: 2 api trees, 1 component tree, 1 jar (code of Step)
+
+== same. an edit of the same length whose date is put back
+$ fortress compile Step.fss
+   written: no tree, no jar
+$ fortress run Step
+one
+
+== during. an edit while the compile runs
+   edited after 1.2 s: the compile exits 0  ; the next compile, then run: after
+   edited after 2.0 s: the compile exits 0  ; the next compile, then run: after
+   edited after 2.8 s: the compile exits 255 File Step.fss has 1 error. ; the next compile, then run: after
+   edited after 3.6 s: the compile exits 0  ; the next compile, then run: before
+
+== branch. a branch switched and back: the library and a program differ on it
+-- on main
+$ fortress link Say.fss
+   written: 6 api trees, 7 component trees, 5 jars, 18 wrappers (code of Say, AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+$ fortress run Say
+the program of main
+-- git checkout work
+$ fortress link Say.fss
+   written: 1 api tree, 3 component trees, 2 jars, 18 wrappers (code of Say, CompilerLibrary)
+$ fortress run Say
+the library of work
+the program of work
+-- git checkout main
+$ fortress compile Say.fss
+   written: 1 component tree, 1 jar (code of Say)
+$ fortress run Say
+the library of work
+the program of main
+$ fortress link Say.fss
+   written: 1 api tree, 2 component trees, 1 jar, 18 wrappers (code of CompilerLibrary)
+$ fortress run Say
+the program of main
+-- git checkout work
+$ fortress link Say.fss
+   written: 1 api tree, 3 component trees, 2 jars, 18 wrappers (code of Say, CompilerLibrary)
+$ fortress run Say
+the library of work
+the program of work
+
+== twins. two programs of one name, run in each folder
+$ fortress compile Twin.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Twin)
+$ fortress compile Twin.fss
+   written: 1 component tree, 1 jar (code of Twin)
+-- in folder a
+$ fortress run Twin
+b's program
+$ fortress compile Twin.fss
+   written: no tree, no jar
+$ fortress run Twin
+b's program
+-- in folder b
+$ fortress compile Twin.fss
+   written: no tree, no jar
+$ fortress run Twin
+b's program
+-- and six folders of one name, each compiled twice
+   written: 1 component tree, 1 jar (code of Many)
+   written: 1 component tree, 1 jar (code of Many)
+   written: 1 component tree, 1 jar (code of Many)
+   written: 1 component tree, 1 jar (code of Many)
+   written: 1 component tree, 1 jar (code of Many)
+   written: 1 component tree, 1 jar (code of Many)
+   written: no tree, no jar
+   written: no tree, no jar
+   written: no tree, no jar
+   written: no tree, no jar
+   written: no tree, no jar
+   written: no tree, no jar
+
+== under. a component changed under a program that was compiled, and under one that was linked
+-- UseShapes was made by: fortress compile
+$ fortress run UseShapes
+9
+4
+44
+-- a body of Shapes is changed
+$ fortress compile Shapes.fss
+   written: 1 component tree, 1 jar (code of Shapes)
+$ fortress run UseShapes
+9
+4
+1044
+-- double is twice now, in the api too
+$ fortress compile Shapes.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Shapes)
+$ fortress run UseShapes
+9
+4
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 Shapes.double(com.sun.fortress.compiler.runtimeValues.FZZ32)'
+   [exit 1]
+$ fortress link UseShapes.fss
+X/s/e7/UseShapes.fss:11:13-17:
+    Variable double is not defined.
+File UseShapes.fss has 1 error.
+   [exit 255]
+   written: 1 api tree, 18 wrappers
+$ fortress run UseShapes
+9
+4
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 Shapes.double(com.sun.fortress.compiler.runtimeValues.FZZ32)'
+   [exit 1]
+-- UseShapes was made by: fortress link
+$ fortress run UseShapes
+9
+4
+42
+-- a body of Shapes is changed
+$ fortress compile Shapes.fss
+   written: 1 component tree, 1 jar (code of Shapes)
+$ fortress run UseShapes
+9
+4
+1042
+-- double is twice now, in the api too
+$ fortress compile Shapes.fss
+   written: 1 api tree, 1 component tree, 1 jar (code of Shapes)
+$ fortress run UseShapes
+9
+4
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 Shapes.double(com.sun.fortress.compiler.runtimeValues.FZZ32)'
+   [exit 1]
+$ fortress link UseShapes.fss
+X/s/e7/UseShapes.fss:11:13-17:
+    Variable double is not defined.
+File UseShapes.fss has 1 error.
+   [exit 255]
+   written: 1 api tree, 18 wrappers
+$ fortress run UseShapes
+9
+4
+java.lang.NoSuchMethodError
+Caused by: java.lang.NoSuchMethodError: 'com.sun.fortress.compiler.runtimeValues.FZZ32 Shapes.double(com.sun.fortress.compiler.runtimeValues.FZZ32)'
+   [exit 1]
+
+== library. a changed library component under a compiled and a linked program
+-- the body of the library's ignore is changed
+$ fortress compile X/s/le8/Library/CompilerLibrary.fss
+   written: 1 api tree, 2 component trees, 1 jar, 2 wrappers (code of CompilerLibrary)
+$ fortress run Compiled
+the new library
+Compiled ran
+$ fortress run Linked
+the new library
+Linked ran
+$ fortress compile Linked.fss
+   written: no tree, no jar
+$ fortress run Linked
+the new library
+Linked ran
+
+== killed. the library's component killed in the middle of its code, then an older program run
+-- killed while CompilerLibrary's jar is made: its name now leads to 0 bytes
+$ fortress run Other
+other
+$ fortress run Step
+whole
+$ fortress compile Other.fss
+   written: no tree, no jar
+$ fortress run Other
+other
+$ fortress link Other.fss
+   written: 1 api tree, 2 component trees, 1 jar, 18 wrappers (code of CompilerLibrary)
+$ fortress run Other
+other
+
+== refused. a compile that is refused, and then a run
+-- refused by the checker
+$ fortress compile Step.fss
+X/s/e10/Step.fss:3:21-26:
+    Variable nothing is not defined.
+File Step.fss has 1 error.
+   [exit 255]
+   written: no tree, no jar
+$ fortress run Step
+the old program
+-- refused by the code generator
+$ fortress compile Step.fss
+Exception in thread "main" java.lang.RuntimeException: typcase match failure!
+   [exit 1]
+   written: 1 jar (code of Step)
+$ fortress run Step
+Could not load Step
+java.lang.ClassNotFoundException: IO Exception in reading class file: 
+Caused by: java.io.IOException: Resource not found : Step.class
+	... 10 more
+   [exit 1]
+
+== private. a private folder: a copy of a copy, and a jar deleted by hand
+-- the folder copied by cp -r, the first one deleted
+$ fortress run UseShapes
+9
+4
+42
+$ fortress link UseShapes.fss
+   written: 1 api tree, 18 wrappers
+-- rm bytecode_cache/Shapes.jar
+$ fortress compile Shapes.fss
+   written: no tree, no jar
+$ fortress run UseShapes
+Exception in thread "main" java.lang.NoClassDefFoundError: Shapes$Shape
+Caused by: java.lang.ClassNotFoundException: IO Exception in reading class file: 
+	... 8 more
+Caused by: java.io.IOException: Resource not found : Shapes$Shape.class
+   [exit 1]
+EXIT=0

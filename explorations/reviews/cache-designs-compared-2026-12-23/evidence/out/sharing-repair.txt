@@ -1,0 +1,86 @@
+TREE fortress-cmprep, stamp b779580a45ea
+TREE fortress-harvest, stamp b779580a45ea
+
+== the same library in both
+-- in the first worktree
+$ fortress link One.fss
+   written: 5 api trees, 5 component trees, 5 jars, 18 wrappers (code of One, AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+$ fortress walk One.fss
+one ran
+   written: 15 api trees, 15 component trees, 14 rewritten trees
+-- in the second worktree
+$ fortress link Two.fss
+   written: 5 api trees, 5 component trees, 5 jars, 18 wrappers (code of Two, AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+$ fortress walk Two.fss
+two ran
+   written: 15 api trees, 15 component trees, 14 rewritten trees
+-- in the first worktree
+$ fortress link One.fss
+   written: 4 component trees, 4 jars, 18 wrappers (code of AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+$ fortress compile One.fss
+   written: no tree, no jar
+$ fortress run One
+one ran
+-- in the second worktree
+$ fortress run Two
+two ran
+
+== a program of one name in each
+-- in the first worktree
+$ fortress compile Both.fss
+   written: 1 component tree, 1 jar (code of Both)
+-- in the second worktree
+$ fortress compile Both.fss
+   written: 1 component tree, 1 jar (code of Both)
+-- in the first worktree
+$ fortress run Both
+the second's program
+$ fortress link Both.fss
+   written: 1 component tree, 1 jar, 18 wrappers (code of Both)
+-- in the second worktree
+$ fortress link Both.fss
+   written: 5 component trees, 5 jars, 18 wrappers (code of Both, AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+-- in the first worktree
+$ fortress run Both
+the second's program
+
+== the second changes a body of its library
+-- in the first worktree
+-- in the second worktree
+$ fortress link Two.fss
+   written: 5 api trees, 4 component trees, 4 jars, 18 wrappers (code of AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+$ fortress run Two
+the second one's library
+two ran
+-- in the first worktree
+$ fortress run One
+the second one's library
+one ran
+$ fortress run Linked
+the second one's library
+linked ran
+$ fortress compile One.fss
+   written: no tree, no jar
+$ fortress run One
+the second one's library
+one ran
+$ fortress link One.fss
+   written: 4 component trees, 4 jars, 18 wrappers (code of AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+$ fortress run One
+one ran
+-- in the second worktree
+$ fortress run Two
+two ran
+$ fortress link Two.fss
+   written: 4 component trees, 4 jars, 18 wrappers (code of AnyType, CompilerAlgebra, CompilerBuiltin, CompilerLibrary)
+
+== both link at one moment, from an empty folder (two JVMs for this case alone)
+   the first's link: exit 0
+   the second's link: exit 0
+-- in the first worktree
+$ fortress run One
+one ran
+-- in the second worktree
+$ fortress run Two
+two ran
+   part files left: 0

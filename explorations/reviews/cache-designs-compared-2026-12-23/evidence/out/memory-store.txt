@@ -1,0 +1,18 @@
+TREE fortress-cmpstore, stamp 8d17a1295dcd
+   same-name-first      the same                       in one JVM: exit 0     alone: exit 0
+   same-name-second     the same                       in one JVM: exit 0     alone: exit 0
+   text-1               the same                       in one JVM: exit 0     alone: exit 0
+   text-2               the same                       in one JVM: exit 0     alone: exit 0
+   api-1                the same                       in one JVM: exit 0     alone: exit 0
+   api-2-refused        the same                       in one JVM: exit -1    alone: exit -1
+   api-back             the same                       in one JVM: exit 0     alone: exit 0
+   constant-7           the same                       in one JVM: exit 0     alone: exit 0
+   constant-0.7         the same                       in one JVM: exit 0     alone: exit 0
+   opened-1             the same                       in one JVM: exit 0     alone: exit 0
+   opened-2             the same                       in one JVM: exit 0     alone: exit 0
+   variance-refused     the same                       in one JVM: exit -1    alone: exit -1
+   after-a-refusal      exit code or messages differ   in one JVM: exit -1    alone: exit 0
+       in one JVM: /tmp/claude-0/s/942566632896/scratchpad/x/store/s/m/Sink.fss:4:10: Type error: static parameter T is declared to be covariant but appears in a contravariant position File Plain.fss has 1 error.
+   typechecked          the same                       in one JVM: exit 0     alone: exit 0
+   after-a-typecheck    the same                       in one JVM: exit 0     alone: exit 0
+EXIT=0
