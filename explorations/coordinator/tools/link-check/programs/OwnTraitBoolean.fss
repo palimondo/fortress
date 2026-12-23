@@ -1,0 +1,27 @@
+(* A program's own trait Boolean, in place of the library's. *)
+component OwnTraitBoolean
+import CompilerBuiltin.{...} except Boolean
+export Executable
+
+trait Boolean
+    getter word(): String
+    opr NOT(self): Boolean
+end
+
+object Yes extends Boolean
+    getter word(): String = "yes"
+    opr NOT(self): Boolean = No
+end
+
+object No extends Boolean
+    getter word(): String = "no"
+    opr NOT(self): Boolean = Yes
+end
+
+run(): () = do
+    println("REACHED")
+    b: Boolean = Yes
+    println((NOT b).word)
+end
+
+end

@@ -275,9 +275,21 @@ public class LinkCheck implements Opcodes {
     static final Map<String, List<Same>> sameName = new HashMap<>();
     /** The classes of which code of another name calls each abstract method, and the templates of which code calls a method, by its name and its number of parameters; each with a caller. */
     static final Map<String, Map<String, String>> calledOf = new HashMap<>(), calledOfTemplate = new HashMap<>();
-    /** The templates of a numeral's coercion that read one of its numbers as if it were an object, and who names each coercion. */
+    /** Code of the method of c that names the class name. */
+    record Named(C c, String method, String desc, String name) { }
+    /** The templates that read a number of a numeral's coercion as if it were an object: its own class, or a task's. And who names each template. */
     static final Set<String> numberAsObject = new TreeSet<>();
-    static final Map<String, List<String[]>> coercionsNamed = new TreeMap<>();
+    static final Map<String, List<Named>> namedBy = new HashMap<>();
+
+    /** The code outside a numeral's coercion that names the template t, straight or through the coercion's own class. */
+    static List<Named> users(String t, Set<String> seen) {
+        List<Named> out = new ArrayList<>();
+        if (seen.add(t)) for (Named n : namedBy.getOrDefault(t, List.of())) {
+            String by = templateFile(n.c.name);
+            if (by != null && n.c.name.contains(COERCION)) out.addAll(users(by, seen)); else out.add(n);
+        }
+        return out;
+    }
 
     static String at(C c, String method, String desc) { return "\tin " + c.name + "." + method + desc; }
     static String in(C c, String method) { return ", in " + (method.equals(Naming.APPLIED_METHOD) ? "" : plain(method) + " of ") + plain(c.name); }
@@ -373,21 +385,23 @@ public class LinkCheck implements Opcodes {
         return null;
     }
 
+    /** What the code generator writes for the loader to replace, which stands for no component. */
+    static final Set<String> NO_COMPONENT = Set.of(Naming.magicInterpClass, Naming.INTERSECTION);
+
     /** The class n that the method of c names, or null where nothing can be said of it. A name of no class is a finding. */
     static C named(C c, String method, String desc, String n) {
         while (n.startsWith("[")) n = n.substring(1);
         if (n.endsWith(";")) n = n.substring(1, n.length() - 1);
         if (n.length() <= 1) return null;                           // an array of the JVM's own numbers
-        String t = n.contains(COERCION) ? templateFile(n) : null;
-        if (t != null && !t.equals(templateFile(c.name))) coercionsNamed.computeIfAbsent(t, k -> new ArrayList<>()).add(new String[] { plain(n) + in(c, method), n + at(c, method, desc) });
+        String t = templateFile(n);
+        if (t != null && (n.contains(COERCION) || n.contains("$task")) && !t.equals(templateFile(c.name))) namedBy.computeIfAbsent(t, k -> new ArrayList<>()).add(new Named(c, method, desc, n));
         C k = get(n);
         if (k != null) return k;
         if (c.params != null && (c.params.contains(n) || n.equals(Naming.magicInterpClass))) return null;   // the loader puts a class or a number here
         if (writtenByTheLoader(n)) { notMade++; return null; }
-        t = templateFile(n);
         if (t != null && classes.containsKey(t)) { notMade++; return null; }
         String component = component(n);
-        if (get(component) == null) { notHere.add(component); return null; }
+        if (get(component) == null && !NO_COMPONENT.contains(component)) { notHere.add(component); return null; }
         found("NO CLASS", outline(n), plain(n) + in(c, method), n + at(c, method, desc));
         return null;
     }
@@ -484,7 +498,7 @@ public class LinkCheck implements Opcodes {
                 // In a template, the read of a type's descriptor stands for the call that the loader writes (MethodInstantiater.rttiReference).
                 String rtti = RIGHT + Naming.RTTI_CLASS_SUFFIX;
                 if (x.owner.endsWith(rtti)) { named(c, m.name, m.desc, x.owner.substring(0, x.owner.length() - rtti.length() + 1)); return; }
-                if (c.name.contains(COERCION) && get(x.owner) == null && c.params.contains(x.owner.substring(x.owner.lastIndexOf('$') + 1))) { numberAsObject.add(templateFile(c.name)); return; }
+                if (get(x.owner) == null && c.params.contains(x.owner.substring(x.owner.lastIndexOf('$') + 1))) { numberAsObject.add(templateFile(c.name)); return; }
             }
             C o = named(c, m.name, m.desc, x.owner);
             if (o == null) return;
@@ -772,9 +786,9 @@ public class LinkCheck implements Opcodes {
         for (C c : toCheck) check(c);
         for (C c : toCheck) bodies(c);
         for (String t : numberAsObject) {
-            List<String[]> by = coercionsNamed.getOrDefault(t, List.of());
-            if (by.isEmpty()) asItIs.merge("numeral coercions whose own class reads a number of the numeral as an object, and that nothing read names", 1, Integer::sum);
-            for (String[] n : by) found("NO CLASS", "a number of the numeral in " + outline(t), n[0], n[1]);
+            List<Named> by = users(t, new HashSet<>());
+            if (by.isEmpty()) asItIs.merge("classes of a numeral's coercion that read a number of the numeral as an object, and that nothing read names", 1, Integer::sum);
+            for (Named n : by) found("NO CLASS", "a number of the numeral in " + outline(t), plain(n.name) + in(n.c, n.method), n.name + at(n.c, n.method, n.desc));
         }
         if (all != null) try (PrintStream f = new PrintStream(new FileOutputStream(all), false, "UTF-8")) {
             for (Finding x : findings.values()) for (String d : x.cases) f.println(x.key + "\t" + d);
@@ -783,7 +797,7 @@ public class LinkCheck implements Opcodes {
         Map<String, Integer> met = new TreeMap<>();
         List<Finding> fresh = new ArrayList<>();
         for (Finding x : findings.values()) {
-            Known k = known.stream().filter(y -> y.line.matcher(x.key).matches()).findFirst().orElse(null);
+            Known k = known.stream().filter(y -> y.line.matcher(x.key + "\n" + x.first).find()).findFirst().orElse(null);
             if (k == null) fresh.add(x); else met.merge(k.row, x.cases.size(), Integer::sum);
         }
         out.println("new: " + (fresh.isEmpty() ? "none" : fresh.size()));
@@ -791,6 +805,6 @@ public class LinkCheck implements Opcodes {
         if (!met.isEmpty()) { StringJoiner j = new StringJoiner(", "); met.forEach((r, n) -> j.add(r + " " + times(n))); out.println("known: " + j); }
         asItIs.forEach((r, n) -> out.printf("right as it is: %,d %s%n", n, r));
         if (notMade > 0) out.printf("not checked: %,d uses of classes that the class loader makes when a program runs, and that are not among those read%n", notMade);
-        if (!notHere.isEmpty()) out.println("not here: " + String.join(", ", notHere));
+        if (!notHere.isEmpty()) out.println("not here: " + String.join(", ", notHere.stream().limit(6).toList()) + (notHere.size() > 6 ? " and " + (notHere.size() - 6) + " more" : ""));
     }
 }

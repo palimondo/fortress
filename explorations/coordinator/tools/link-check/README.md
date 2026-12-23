@@ -19,13 +19,13 @@
 
 ## The report
 
-A clean tree gives a line of counts and `new: none`. A finding of `new` has a line for its kind and member, how often it was met, and its first case. `known` counts the findings that a row of the gap ledger holds, by `known.tsv`; delete a line there when its row closes. A new finding is a defect with a program that dies, or right as it is: write the program first (`programs/` holds those of the first run), then add a row and a line of `known.tsv`, or a rule.
+A clean tree gives a line of counts and `new: none`. A finding of `new` has a line for its kind and member, how often it was met, and its first case. `known` counts the findings that a row of the gap ledger holds, or that stand in a test whose name begins with `XXX`, an expected failure. `known.tsv` says which they are; delete a line there when its row closes. A new finding is a defect with a program that dies, or right as it is: write the program first (`programs/` holds those of the first runs), then add a row and a line of `known.tsv`, or a rule.
 
 `right as it is` counts what the rules set aside. Each rule holds only while nothing read calls the thing:
 
 - **An abstract method of a name with ♙.** The code generator writes a declaration `m` twice: `m`, which dispatches, and `m♙`, the declaration's own. An abstract declaration has no body for the second. Only the dispatch method of the same name calls it, in the arm for that declaration, and an earlier arm with the same tests takes every object where a declaration below defines it.
 - **An abstract method at a tuple's elements, beside the method at the tuple.** An interface made at a tuple declares its method twice, for a call that passes the tuple and for one that passes its elements (`runtimeSystem/Instantiater.java`). A call passes the elements only where a declaration takes them so, and then the code generator writes the body.
-- **A numeral's coercion that reads a number as an object.** `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])` has a class of its own, whose `v` at `ZZ` has no form there. Each place of a numeral has the body compiled into it, with the numbers put in. Code that names the class is a finding (R-1694).
+- **A numeral's coercion that reads a number as an object.** `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\])` has a class of its own, whose `v` at `ZZ` has no form there. Each place of a numeral has the body compiled into it, with the numbers put in. The same holds for the class of a task in such a body. Code outside a coercion that names the class is a finding (R-1694).
 - **A wrapper of a Java method that is not public.** The wrapper of a Java class wraps every method. An `import java` of one that is not public is refused.
 
 ## The classes that a run makes
@@ -45,6 +45,8 @@ With `L=tmp/gate-batch-NN`:
 
 The last three run the program again, a few seconds each. Run one at a time, and start each with `nice -n 19` beside other work.
 
+The programs of the compiled suites are worth more than these, since most of them hold one construct each. `ant testFast` compiles them into `ProjectFortress/test-caches/fast-compiler`, `fast-othercompiler`, `fast-library` and `fast-onelibrary`, and `ant testSystem` deletes those folders when it begins. So check them between the two, or keep a copy of each folder's `bytecode_cache` and `nativewrapper_cache`. A folder without the library's jars gives them as more arguments: `$C fast-compiler default_repository/caches/bytecode_cache/*.jar`.
+
 ## What it does not see
 
 - An instance that no run made. The report counts its uses as `not checked`. The template of each is looked for, and a template that is nowhere is a finding.
@@ -55,4 +57,4 @@ The last three run the program again, a few seconds each. Run one at a time, and
 
 ## Its test
 
-`python3 explorations/coordinator/tools/link-check/test_link_check.py`, about a minute: classes made by hand (`HandMade.java`), one fault at a time, each reported, and the same classes without the fault, not. The verifier's rules were compared with the JVM itself on 32,000 classes of the one library and of microGPT with one instruction or frame changed: the two gave the same verdict on each, but for one error in a frame's place that has since its own check.
+`python3 explorations/coordinator/tools/link-check/test_link_check.py`, about a minute: classes made by hand (`HandMade.java`), one fault at a time, each reported, and the same classes without the fault, not. The verifier's rules were compared with the JVM itself on 36,000 classes of the one library and of microGPT with one instruction or frame changed: the two gave the same verdict on each, but for one error in a frame's place that has since its own check.
