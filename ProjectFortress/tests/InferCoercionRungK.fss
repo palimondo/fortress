@@ -9,7 +9,7 @@ shownK(v: Any): String =
     ZZ64 => v.asString || " : ZZ64"
     NN32 => v.asString || " : NN32"
     RR64 => v.asString || " : RR64"
-    else => v.asString || " : other"
+    else => "" || v || " : other"
   end
 
 object BoxK[\T\](v: T)

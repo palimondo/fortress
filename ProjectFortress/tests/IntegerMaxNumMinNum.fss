@@ -17,7 +17,7 @@ shown(v: Any): String =
     QQ => v.asString || " : QQ"
     RR64 => v.asString || " : RR64"
     RR32 => v.asString || " : RR32"
-    else => v.asString || " : another type"
+    else => "" || v || " : another type"
   end
 
 averages(): () = do

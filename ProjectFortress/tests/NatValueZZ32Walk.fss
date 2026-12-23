@@ -7,7 +7,7 @@ shownK(v: Any): String =
   typecase v of
     ZZ32 => v.asString || " : ZZ32"
     NN32 => v.asString || " : NN32"
-    else => v.asString || " : other"
+    else => "" || v || " : other"
   end
 
 asZZ32K[\nat n\](): ZZ32 = do

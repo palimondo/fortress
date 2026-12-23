@@ -37,7 +37,12 @@ run(): () = do
     assert(instanceOf[\Matrix[\ZZ32,2,2\]\](array[\ZZ32\](2,2)), true, "array at ZZ32 and two run-time sizes gives a matrix")
     assert(instanceOf[\Vector[\NN16,3\]\](array[\NN16\](3)), true, "array at NN16 and a run-time size gives a vector")
     b = array1[\ZZ32,2\]().fill(2)
-    assert(b DOT b, 8, "a ZZ32 vector from array1 has the dot product")
+    dotted =
+      typecase b of
+        v: Vector[\ZZ32,2\] => v DOT v
+        else => 0
+      end
+    assert(dotted, 8, "a ZZ32 vector from array1 has the dot product")
     z: ZZ32 = 5
     filled = array[\ZZ32\](3).fill(z)
     assert(filled[0] + filled[2], 10, "a ZZ32 vector from array holds its filled values")
