@@ -1,0 +1,221 @@
+diff --git a/ProjectFortress/tests/InferCoercionRungK.fss b/ProjectFortress/tests/InferCoercionRungK.fss
+index 44a8aa5e34..c51393872b 100644
+--- a/ProjectFortress/tests/InferCoercionRungK.fss
++++ b/ProjectFortress/tests/InferCoercionRungK.fss
+@@ -9,7 +9,7 @@ shownK(v: Any): String =
+     ZZ64 => v.asString || " : ZZ64"
+     NN32 => v.asString || " : NN32"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : other"
++    else => "" || v || " : other"
+   end
+ 
+ object BoxK[\T\](v: T)
+diff --git a/ProjectFortress/tests/InferExpectedTypeCall.fss b/ProjectFortress/tests/InferExpectedTypeCall.fss
+index 03aab01fed..0545a875b6 100644
+--- a/ProjectFortress/tests/InferExpectedTypeCall.fss
++++ b/ProjectFortress/tests/InferExpectedTypeCall.fss
+@@ -7,7 +7,7 @@ shownK(v: Any): String =
+     ZZ32 => v.asString || " : ZZ32"
+     ZZ64 => v.asString || " : ZZ64"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : other"
++    else => "" || v || " : other"
+   end
+ 
+ object BoxK[\T\](v: T) end
+diff --git a/ProjectFortress/tests/InferVarargs.fss b/ProjectFortress/tests/InferVarargs.fss
+index ba01537a1d..05cfb4f239 100644
+--- a/ProjectFortress/tests/InferVarargs.fss
++++ b/ProjectFortress/tests/InferVarargs.fss
+@@ -8,7 +8,7 @@ shownK(v: Any): String =
+     ZZ32 => v.asString || " : ZZ32"
+     ZZ64 => v.asString || " : ZZ64"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : other"
++    else => "" || v || " : other"
+   end
+ 
+ varK[\T\](xs: T...): String = "[" shownK(xs[0]) ", " shownK(xs[1]) "]"
+diff --git a/ProjectFortress/tests/IntSemanticsRungI.fss b/ProjectFortress/tests/IntSemanticsRungI.fss
+index 848f218801..4867855d89 100644
+--- a/ProjectFortress/tests/IntSemanticsRungI.fss
++++ b/ProjectFortress/tests/IntSemanticsRungI.fss
+@@ -14,7 +14,7 @@ overflows(f: () -> Any): Boolean =
+ zz32Shown(v: Any): String =
+   typecase v of
+     ZZ32 => v.asString || " : ZZ32"
+-    else => v.asString || " : not a ZZ32"
++    else => "" || v || " : not a ZZ32"
+   end
+ 
+ run() = do
+diff --git a/ProjectFortress/tests/IntegerConversionsWalk.fss b/ProjectFortress/tests/IntegerConversionsWalk.fss
+index 59031a12df..c18237d477 100644
+--- a/ProjectFortress/tests/IntegerConversionsWalk.fss
++++ b/ProjectFortress/tests/IntegerConversionsWalk.fss
+@@ -13,7 +13,7 @@ shown(v: Any): String =
+     NN32 => v.asString || " : NN32"
+     NN64 => v.asString || " : NN64"
+     ZZ => v.asString || " : ZZ"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ raises(f: () -> Any): Boolean =
+diff --git a/ProjectFortress/tests/IntegerMaxNumMinNum.fss b/ProjectFortress/tests/IntegerMaxNumMinNum.fss
+index f17f7594ae..1bad525aa8 100644
+--- a/ProjectFortress/tests/IntegerMaxNumMinNum.fss
++++ b/ProjectFortress/tests/IntegerMaxNumMinNum.fss
+@@ -17,7 +17,7 @@ shown(v: Any): String =
+     QQ => v.asString || " : QQ"
+     RR64 => v.asString || " : RR64"
+     RR32 => v.asString || " : RR32"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ averages(): () = do
+diff --git a/ProjectFortress/tests/IntegerMinMaxRungM.fss b/ProjectFortress/tests/IntegerMinMaxRungM.fss
+index 3498bf78a0..58284f5f09 100644
+--- a/ProjectFortress/tests/IntegerMinMaxRungM.fss
++++ b/ProjectFortress/tests/IntegerMinMaxRungM.fss
+@@ -12,7 +12,7 @@ shown(v: Any): String =
+     ZZ => v.asString || " : ZZ"
+     QQ => v.asString || " : QQ"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ pairShown(p: Any, q: Any): String = "(" || shown(p) || ", " || shown(q) || ")"
+diff --git a/ProjectFortress/tests/IntegerOrderNumerals.fss b/ProjectFortress/tests/IntegerOrderNumerals.fss
+index 2ac6832251..8c8a4b1cf8 100644
+--- a/ProjectFortress/tests/IntegerOrderNumerals.fss
++++ b/ProjectFortress/tests/IntegerOrderNumerals.fss
+@@ -13,7 +13,7 @@ shown(v: Any): String =
+     ZZ => v.asString || " : ZZ"
+     QQ => v.asString || " : QQ"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ cmpShown(c: TotalComparison): String =
+diff --git a/ProjectFortress/tests/IntegerPowerContractWalk.fss b/ProjectFortress/tests/IntegerPowerContractWalk.fss
+index 2bfc43afd0..2f0947868d 100644
+--- a/ProjectFortress/tests/IntegerPowerContractWalk.fss
++++ b/ProjectFortress/tests/IntegerPowerContractWalk.fss
+@@ -27,7 +27,7 @@ shown(v: Any): String =
+     ZZ => v.asString || " : ZZ"
+     QQ => v.asString || " : QQ"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ negativeZZ32(): () = do
+diff --git a/ProjectFortress/tests/NatValueZZ32Walk.fss b/ProjectFortress/tests/NatValueZZ32Walk.fss
+index 450142989d..0b7e75c480 100644
+--- a/ProjectFortress/tests/NatValueZZ32Walk.fss
++++ b/ProjectFortress/tests/NatValueZZ32Walk.fss
+@@ -7,7 +7,7 @@ shownK(v: Any): String =
+   typecase v of
+     ZZ32 => v.asString || " : ZZ32"
+     NN32 => v.asString || " : NN32"
+-    else => v.asString || " : other"
++    else => "" || v || " : other"
+   end
+ 
+ asZZ32K[\nat n\](): ZZ32 = do
+diff --git a/ProjectFortress/tests/NativeHelperShiftPowerWalk.fss b/ProjectFortress/tests/NativeHelperShiftPowerWalk.fss
+index cfebbb9f19..f27b9725ce 100644
+--- a/ProjectFortress/tests/NativeHelperShiftPowerWalk.fss
++++ b/ProjectFortress/tests/NativeHelperShiftPowerWalk.fss
+@@ -29,7 +29,7 @@ shown(v: Any): String =
+     NN32 => v.asString || " : NN32"
+     NN64 => v.asString || " : NN64"
+     ZZ => v.asString || " : ZZ"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ shiftsZZ32(): () = do
+diff --git a/ProjectFortress/tests/NumeralLeftOfRR32Walk.fss b/ProjectFortress/tests/NumeralLeftOfRR32Walk.fss
+index b10ed6eae5..a7e1499e20 100644
+--- a/ProjectFortress/tests/NumeralLeftOfRR32Walk.fss
++++ b/ProjectFortress/tests/NumeralLeftOfRR32Walk.fss
+@@ -6,7 +6,7 @@ shownV(v: Any): String =
+   typecase v of
+     RR32 => v.asString || " : RR32"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ run(): () = do
+diff --git a/ProjectFortress/tests/NumeralWithNN32.fss b/ProjectFortress/tests/NumeralWithNN32.fss
+index 090ff14cdb..7a629bda06 100644
+--- a/ProjectFortress/tests/NumeralWithNN32.fss
++++ b/ProjectFortress/tests/NumeralWithNN32.fss
+@@ -12,7 +12,7 @@ shown(v: Any): String =
+     ZZ => v.asString || " : ZZ"
+     QQ => v.asString || " : QQ"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ run(): () = do
+diff --git a/ProjectFortress/tests/RR32SiblingRungV.fss b/ProjectFortress/tests/RR32SiblingRungV.fss
+index 099164af67..75d074f755 100644
+--- a/ProjectFortress/tests/RR32SiblingRungV.fss
++++ b/ProjectFortress/tests/RR32SiblingRungV.fss
+@@ -7,7 +7,7 @@ shownV(v: Any): String =
+   typecase v of
+     RR32 => v.asString || " : RR32"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : other"
++    else => "" || v || " : other"
+   end
+ 
+ floatKindV(v: Any): String =
+diff --git a/ProjectFortress/tests/StringAvFlat.fss b/ProjectFortress/tests/StringAvFlat.fss
+index e36538e19f..d7923cb0ae 100644
+--- a/ProjectFortress/tests/StringAvFlat.fss
++++ b/ProjectFortress/tests/StringAvFlat.fss
+@@ -7,7 +7,7 @@ shownA(v: Any): String =
+   typecase v of
+     RR32 => v.asString || " : RR32"
+     RR64 => v.asString || " : RR64"
+-    else => v.asString || " : other"
++    else => "" || v || " : other"
+   end
+ 
+ run() = do
+diff --git a/ProjectFortress/tests/WrapOperatorsRungD.fss b/ProjectFortress/tests/WrapOperatorsRungD.fss
+index f0557a6e7f..ed57de6049 100644
+--- a/ProjectFortress/tests/WrapOperatorsRungD.fss
++++ b/ProjectFortress/tests/WrapOperatorsRungD.fss
+@@ -14,7 +14,7 @@ shown(v: Any): String =
+     ZZ64 => v.asString || " : ZZ64"
+     NN64 => v.asString || " : NN64"
+     ZZ => v.asString || " : ZZ"
+-    else => v.asString || " : other"
++    else => "" || v || " : other"
+   end
+ 
+ run() = do
+diff --git a/ProjectFortress/tests/ZZ32BigEndsWalk.fss b/ProjectFortress/tests/ZZ32BigEndsWalk.fss
+index f5d9d3b5c4..a22a2ebb89 100644
+--- a/ProjectFortress/tests/ZZ32BigEndsWalk.fss
++++ b/ProjectFortress/tests/ZZ32BigEndsWalk.fss
+@@ -9,7 +9,7 @@ shown(v: Any): String =
+     NN32 => v.asString || " : NN32"
+     NN64 => v.asString || " : NN64"
+     ZZ => v.asString || " : ZZ"
+-    else => v.asString || " : another type"
++    else => "" || v || " : another type"
+   end
+ 
+ run(): () = do

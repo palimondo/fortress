@@ -1,0 +1,42 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 85d0a0e293..58b81fe331 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -107,7 +107,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+ 
+     private final static ClassLoadChecker _classLoadChecker = new ClassLoadChecker();
+ 
+-    private final Vector<String> history = new Vector<String>();
++    private final java.util.Set<String> history = java.util.concurrent.ConcurrentHashMap.newKeySet();
+ 
+     private final Hashtable<String,  Naming.XlationData>
+        stemToXlation = new Hashtable<String, Naming.XlationData>();
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+index 841a105c66..5d4d57de14 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+@@ -981,15 +981,15 @@ public class Naming {
+ 
+             // 2. Replace each dangerous character with an escape sequence (\| for /, etc.)
+ 
+-            mangledString = mangledString.replaceAll("/", "\\\\|");
+-            mangledString = mangledString.replaceAll("\\.", "\\\\,");
+-            mangledString = mangledString.replaceAll(";", "\\\\?");
+-            mangledString = mangledString.replaceAll("\\$", "\\\\%");
+-            mangledString = mangledString.replaceAll("<", "\\\\^");
+-            mangledString = mangledString.replaceAll(">", "\\\\_");
+-            mangledString = mangledString.replaceAll("\\[", "\\\\{");
+-            mangledString = mangledString.replaceAll("\\]", "\\\\}");
+-            mangledString = mangledString.replaceAll(":", "\\\\!");
++            mangledString = mangledString.replace("/", "\\|");
++            mangledString = mangledString.replace(".", "\\,");
++            mangledString = mangledString.replace(";", "\\?");
++            mangledString = mangledString.replace("$", "\\%");
++            mangledString = mangledString.replace("<", "\\^");
++            mangledString = mangledString.replace(">", "\\_");
++            mangledString = mangledString.replace("[", "\\{");
++            mangledString = mangledString.replace("]", "\\}");
++            mangledString = mangledString.replace(":", "\\!");
+ 
+             // Actually, this is NOT ALLOWED.
+     //        // Non-standard name-mangling convention.  Michael Spiegel 6/16/2008

@@ -1,0 +1,2025 @@
+diff --git a/.gitignore b/.gitignore
+index 83173c7b1a..9245612499 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,7 +5,6 @@
+ /default_repository/caches/fortress_cache/
+ /default_repository/caches/interpreter_cache/
+ /default_repository/caches/interpreter_parsed_cache/
+-/default_repository/caches/presyntax_cache/
+ /default_repository/caches/logs/
+ /ProjectFortress/build/*
+ /ProjectFortress/build-one/
+@@ -21,7 +20,6 @@
+ /default_repository/caches/environment_cache/
+ /default_repository/caches/nativewrapper_cache/
+ /default_repository/caches/optimizedbytecode_cache/
+-/default_repository/caches/syntax_cache/
+ # ... and the top-level cache index the repository writes alongside them
+ /default_repository/caches/global.map
+ # ... and the stamp of the implementation the caches belong to (build.xml, checkCaches)
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/ReturnTypeChecker.java b/ProjectFortress/src/com/sun/fortress/compiler/ReturnTypeChecker.java
+deleted file mode 100644
+index 9198a8672d..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/ReturnTypeChecker.java
++++ /dev/null
+@@ -1,47 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2009, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.compiler;
+-
+-import java.util.ArrayList;
+-import java.util.List;
+-import com.sun.fortress.exceptions.StaticError;
+-import com.sun.fortress.nodes.FnDecl;
+-import com.sun.fortress.nodes.Node;
+-import com.sun.fortress.nodes.NodeDepthFirstVisitor_void;
+-import com.sun.fortress.nodes_util.NodeUtil;
+-
+-import edu.rice.cs.plt.collect.CollectUtil;
+-
+-
+-public class ReturnTypeChecker extends NodeDepthFirstVisitor_void {
+-  List<StaticError> errors;
+-
+-  public List<StaticError>  getErrors(Node ast) {
+-      ast.accept(this);
+-      return errors;
+-  }
+-
+-  public ReturnTypeChecker() {
+-      super();
+-      errors = new ArrayList<StaticError>();
+-  }
+-
+-  @Override
+-  public void forFnDecl(FnDecl that) {
+-      if (that.getHeader().getReturnType().isNone() &&
+-          ! NodeUtil.isCoercion(that)) {
+-        errors.add(StaticError.make("The Scala Typechecker requires return types on function:" + that.getUnambiguousName(), that));
+-      }
+-  }
+-
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/Common.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/Common.java
+deleted file mode 100644
+index 674946b36d..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/Common.java
++++ /dev/null
+@@ -1,68 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2008,2010, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-package com.sun.fortress.compiler.codegen;
+-
+-import com.sun.fortress.interpreter.evaluator.Environment;
+-import com.sun.fortress.nodes.NodeAbstractVisitor_void;
+-
+-/**
+- * Common cases for compiling AST nodes.
+- * Subclass for special cases as appropriate.
+- * @author dr2chase
+- */
+-public class Common extends NodeAbstractVisitor_void {
+-    
+-    /**
+-     * Builds a code generator starting in (top-level ?) environment e.
+-     * @param e
+-     */
+-    public Common(Environment e) {
+-        this.e = e;
+-    }
+-    
+-    Environment e;
+-    
+-    public Environment getEnv() {
+-        return this.e;
+-    }
+-
+-    /*
+-     * For each top-level function in a component, generate two things:
+-     * 
+-     * 1) a static method that has some FValue-typed parameters
+-     *    (this will change in the future).
+-     * 2) a class, extending/implementing Closure, that has a single instance,
+-     *    that can be called by the interpreter.
+-     * 
+-     * The static method can be in that class (might as well, right).
+-     * 
+-     * If the function has static (type, opr, nat) parameters, it takes
+-     * them as parameters of the static method.  TBD, it looks like the
+-     * corresponding interpreter datastructure would be a GenericFunction,
+-     * and NOT YET.
+-     * 
+-     * Simplest case, foo():() = ().
+-     * 
+-     * We need to make all the closure boilerplate, and invoke the static
+-     * method, which should have type void, and the closure boilerplate should
+-     * obtain the () and return it (this is FVoid.V).
+-     * 
+-     * What would it take to compile
+-     *   println "Hello World"?
+-     * 
+-     * println is overloaded in FortressLibrary.
+-     * juxtaposition is overloaded in two different files.
+-     * 
+-     * Can we get type information for the parameters?
+-     * 
+-     */
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/SParallelismAnalyzer.scala b/ProjectFortress/src/com/sun/fortress/compiler/codegen/SParallelismAnalyzer.scala
+deleted file mode 100644
+index bd736dbf7c..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/SParallelismAnalyzer.scala
++++ /dev/null
+@@ -1,67 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2009, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+-******************************************************************************/
+-
+-package com.sun.fortress.compiler.codegen
+-
+-import com.sun.fortress.exceptions.CompilerError
+-import com.sun.fortress.nodes._
+-import com.sun.fortress.useful.Debug
+-import com.sun.fortress.scala_src.nodes._
+-import com.sun.fortress.scala_src.useful.Lists._
+-import com.sun.fortress.scala_src.useful.Sets._
+-import scala.collection.mutable.Set
+-
+-class SParallelismAnalyzer extends Walker {
+-    private val ARG_THRESHOLD = 2
+-    private val worthy = Set[ASTNode]()
+-
+-    private def isComputeIntensiveArg(e: Expr) = {
+-        // A FnRef should not be parallelized itself. But, as an argument,
+-        // it supports the case for parallelizing the enclosing application.
+-      e match {
+-        case _: FnRef => true
+-        case _ => worthParallelizing(e)
+-      }
+-    }
+-
+-    private def debug(message: String) = {
+-        Debug.debug(Debug.Type.CODEGEN,1, "ParallelismAnalyzer: " + "::" + message)
+-    }
+-
+-    private def tallyArgs(args: List[Expr]) = {
+-        var count = 0
+-
+-        for (e <- args) {
+-            if (isComputeIntensiveArg(e)) count += 1
+-        }
+-        count >= ARG_THRESHOLD
+-    }
+-
+-    def worthParallelizing(n: ASTNode) = worthy.contains(n)
+-
+-    def printTable() = {
+-        for (node <- worthy)
+-            debug("Parallelizable table has entry " + node)
+-    }
+-
+-    override def walk(x: Any) = {
+-        x match {
+-          case sop@SOpExpr(_, op, args) => {
+-               if (tallyArgs(args)) worthy += sop
+-               walk(args)
+-          }
+-          case fnApp@S_RewriteFnApp(_, fun, STupleExpr(_, exprs, varargs, keywords, _)) => {
+-               if (tallyArgs(exprs)) worthy += fnApp
+-          }
+-          case _ => super.walk(x)
+-        }
+-    }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala
+deleted file mode 100644
+index 495a205dce..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/AssignmentDesugarer.scala
++++ /dev/null
+@@ -1,296 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2009,2010, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.compiler.desugarer
+-
+-import com.sun.fortress.compiler.Types
+-import com.sun.fortress.exceptions.InterpreterBug.bug
+-import com.sun.fortress.nodes._
+-import com.sun.fortress.nodes_util.{ExprFactory => EF}
+-import com.sun.fortress.nodes_util.{NodeFactory => NF}
+-import com.sun.fortress.nodes_util.{NodeUtil => NU}
+-import com.sun.fortress.nodes_util.Span
+-import com.sun.fortress.scala_src.nodes._
+-import com.sun.fortress.scala_src.useful.Lists._
+-import com.sun.fortress.scala_src.useful.Options._
+-import com.sun.fortress.scala_src.useful.Pairs._
+-import com.sun.fortress.scala_src.useful.SExprUtil._
+-import com.sun.fortress.scala_src.useful.STypesUtil._
+-
+-/**
+- * Compound assignment desugaring. Desugars a compound assignment with N LHSes
+- * into a tuple of N ordinary single assignments. Preserves any coercions that
+- * were attached to the compound assignment nodes.
+- */
+-class AssignmentDesugarer extends Walker {
+-
+-  /** Counter for the number of assignments desugared. Used in gensym. */
+-  private val naming = new NameOracle(this)
+-
+-  /** Does the walking. */
+-  override def walk(node: Any) = node match {
+-    // Make sure to recursively desugar assignments in any subexpressions.
+-    case assn@SAssignment(v1, lhses, v3, rhs, v5) =>
+-      val recurredLhses = lhses.map(this.walk(_).asInstanceOf[Lhs])
+-      val recurredRhs = this.walk(rhs).asInstanceOf[Expr]
+-      val recurredAssn = SAssignment(v1, recurredLhses, v3, recurredRhs, v5)
+-      desugarAssignment(assn)
+-    case _ => super.walk(node)
+-  }
+-
+-  def desugarAssignment(assn: Assignment): Expr = {
+-    implicit val impAssn @ SAssignment(SExprInfo(assnSpan, _, _), lhses, _, rhs, assnInfos) = assn
+-
+-    // Phase 1 -----------------------------------------------------------------
+-
+-    // Create the variable Ids for RHS_i vars and the type decl for all of them
+-    // (without initializing expressions).
+-    val (rhsVars, rhsTypeDecl) = makeRhsVarsAndDecl(rhs)
+-
+-    // Same thing but for the LHS_i vars. Only done if compound.
+-    val (lhsVars, lhsTypeDecl) =
+-      if (isCompound)
+-        mapSome(makeLhsVarsAndDecl(lhses))
+-      else
+-        (None, None)
+-
+-    // Collect up the type decls to be done for this phase.
+-    val phaseOneDecls =
+-      if (isCompound)
+-        List(rhsTypeDecl, lhsTypeDecl.get)
+-      else
+-        List(rhsTypeDecl)
+-
+-    // Evaluate the subexpressions of each of the LHSes and get any necessary
+-    // decls for doing so.
+-    val evaledLhsesAndDecls = makeEvaledLhses(lhses)
+-    val (evaledLhses, declsForLhs) = (evaledLhsesAndDecls).unzip
+-
+-    // A list of list of decls. For each component, this will be the list of all
+-    // decls that need to be performed. If compound, add in the decl setting
+-    // LHS_i to evaledLhs_i. Otherwise just use the declsForLhs decls.
+-    val parallelDeclsForLhs =
+-      if (isCompound)
+-        appendLhsDecls(evaledLhsesAndDecls, lhsVars.get)
+-      else
+-        declsForLhs
+-
+-    // Now append the decl setting the RHS_i vars to the original RHS expr.
+-    // We also want to filter out any of the LHS decls that were empty (i.e.
+-    // for VarRef LHSes).
+-    val parallelDecls =
+-      parallelDeclsForLhs.filter(!_.isEmpty) ++
+-        List(List(TempVarDecl(rhsVars, rhs)))
+-
+-    // Collapse each parallel group of decls into nested LocalVarDecls. The
+-    // result is a list of LocalVarDecls that must be done in parallel.
+-    val actualParallelDecls = parallelDecls.map(decls =>
+-      TempVarDecl.makeLocalVarDeclFromList(decls,
+-                                           assnSpan,
+-                                           EF.makeTupleExpr(assnSpan)))
+-
+-    // Create the parallel do expression for the Phase 1 decls.
+-    val phaseOneDoFronts = actualParallelDecls.map(e => EF.makeBlock(e))
+-    val phaseOneDo =
+-      EF.makeDo(assnSpan, false, Some(Types.VOID), toJavaList(phaseOneDoFronts))
+-
+-    // Compound Phase ----------------------------------------------------------
+-
+-    // Create N fresh names and set them equal to the operator expressions.
+-    val (compoundDecl, opExprNames) =
+-      if (isCompound)
+-        mapSome(makeCompoundDecl(lhsVars.get, rhsVars))
+-      else
+-        (None, None)
+-
+-    // Phase 2 -----------------------------------------------------------------
+-
+-    val phaseTwoRhses: List[Expr] = if (isCompound) opExprNames.get else rhsVars
+-    val phaseTwoExpr = makeAssignments(evaledLhses, phaseTwoRhses)
+-
+-    // Collapse all the expressions after Phase 1.
+-    val exprAfterPhaseOne =
+-      if (isCompound)
+-        compoundDecl.get.makeLocalVarDecl(assnSpan, phaseTwoExpr)
+-      else
+-        phaseTwoExpr
+-
+-    // Create the block of expressions after the Phase 1 decls.
+-    val afterPhaseOneDecls = List(phaseOneDo, exprAfterPhaseOne)
+-
+-    // Collapse the block after Phase 1 with the Phase 1 decls to create one
+-    // massive LocalVarDecl.
+-    val phasesOneAndTwo =
+-      TempVarDecl.makeLocalVarDeclFromList(phaseOneDecls, assnSpan, afterPhaseOneDecls)
+-
+-    // Create the do block that wraps around the whole mess (and a void).
+-    EF.makeDo(assnSpan,
+-              Some(Types.VOID),
+-              toJavaList(List(phasesOneAndTwo,
+-                              EF.makeVoidLiteralExpr(assnSpan))))
+-  }
+-
+-  /**
+-   * For the given list of LHSes, make the block of all necessary
+-   * sub-evaluations and a list of the recombined LHSes. For example, for the
+-   * LHSes of `(a[i], b.x, c) += (0, 1, 2)`, return the list
+-   * [`a'[i']`, `b'.x`, `c`] and the list of decls
+-   * [[`(a', i') = (a, i)`], [`b' = b`], Nil] zipped together.
+-   */
+-  private def makeEvaledLhses(lhses: List[Lhs])
+-                             (implicit assn: Assignment)
+-                              : List[(Lhs, List[TempVarDecl])] =
+-    lhses.map {
+-      case e:VarRef => (e, Nil)
+-
+-      // Eval the receiver and recompose.
+-      case SFieldRef(v1, obj, v3, v4) =>
+-        val evaledObj: VarRef = naming.makeVarRef(obj)
+-        val objDecl = TempVarDecl(evaledObj, obj)
+-        (SFieldRef(v1, evaledObj, v3, v4), List(objDecl))
+-
+-      // Eval the receiver and args and recompose.
+-      case SSubscriptExpr(v1 @ SExprInfo(span, _, _), obj, subs, v4, v5) =>
+-        val evaledObj: VarRef = naming.makeVarRef(obj)
+-
+-        // Eval subs with the tuple containing them as the RHS
+-        val evaledSubs: List[VarRef] = subs.map(naming.makeVarRef)
+-        val expr = EF.makeMaybeTupleExpr(span, toJavaList(obj :: subs))
+-        val decls = TempVarDecl(evaledObj :: evaledSubs, expr)
+-        (SSubscriptExpr(v1, evaledObj, evaledSubs, v4, v5), List(decls))
+-
+-      case e => bug("unexpected LHS for assignment: %s".format(e))
+-    }
+-
+-
+-  /**
+-   * Create the LHS_i variable for each component in the assignment.
+-   * Return a tuple of the LHS Ids and the decl binding them to their respective
+-   * types. This is only necessary for a compound assignment.
+-   */
+-  private def makeLhsVarsAndDecl(lhses: List[Lhs])
+-                                (implicit assn: Assignment)
+-                                 : (List[VarRef], TempVarDecl) = {
+-    // Get the N types out of the LHSes.
+-    val lhsTypes = lhses.map(e => getType(e.asInstanceOf[Expr]).get)
+-
+-    // Create the corresponding Ids.
+-    val lhsVars = lhsTypes.map(naming.makeVarRef)
+-
+-    // Create the big decl of all LHS vars.
+-    (lhsVars, TempVarDecl(lhsVars))
+-  }
+-
+-
+-  /**
+-   * Create the RHS_i variable for each component in the assignment.
+-   * Return a tuple of the RHS Ids and the decl binding them to their respective
+-   * types.
+-   */
+-  private def makeRhsVarsAndDecl(rhs: Expr)
+-                                (implicit assn: Assignment)
+-                                 : (List[VarRef], TempVarDecl) = {
+-    // Get the N types out of the RHS.
+-    val n = assn.getLhs.size
+-    val rhsTypes =
+-      if (n == 1)
+-        List(getType(rhs).get)
+-      else
+-        typeIterator(getType(rhs).get).take(n).toList
+-
+-    // Create the corresponding Ids.
+-    val rhsVars = rhsTypes.map(naming.makeVarRef)
+-
+-    // Create the big decl of all RHS vars and their types.
+-    (rhsVars, TempVarDecl(rhsVars))
+-  }
+-
+-  /**
+-   * Append the LHS_i decls onto the existing LHS decls. This is only done for
+-   * compound assignments.
+-   */
+-  private def appendLhsDecls(evaledLhsesAndDecls: List[(Lhs, List[TempVarDecl])],
+-                             lhsVars: List[VarRef])
+-                            (implicit assn: Assignment)
+-                             : List[List[TempVarDecl]] =
+-
+-    // Zip over the evaluated LHSes (with their decls) and the LHS var names.
+-    (evaledLhsesAndDecls, lhsVars).zipped.map {
+-      case ((evaledLhs, decls), lhsVar) =>
+-        // Add the `LHS_i = evaledLhses_i` decl to the existing one.
+-        decls ++ List(TempVarDecl(lhsVar, evaledLhs.asInstanceOf[Expr]))
+-    }
+-
+-  /**
+-   * For each component in the compound assignment, create the OpExpr
+-   * `LHS_i OP RHS_i`. There might also be coercions to apply, as given in
+-   * the assignment infos. Then make the decl for setting some fresh names
+-   * equal to the op exprs. Returns the decl and the list of new VarRefs.
+-   */
+-  private def makeCompoundDecl(lhsVars: List[VarRef],
+-                               rhsVars: List[VarRef])
+-                              (implicit assn: Assignment)
+-                               : (TempVarDecl, List[VarRef]) = {
+-
+-    // Map over (LHS_i, RHS_i, info_i), creating a new OpExpr (or coercion).
+-    val opExprs = ((lhsVars zip rhsVars) zip toListFromImmutable(assn.getAssignmentInfos)) map {
+-      case ((lhsVar, rhsVar), SCompoundAssignmentInfo(op, coercionOuter, coercionInner)) =>
+-
+-        // If there was a coercion on the inner argument, copy it onto LHS_i.
+-        val argL: Expr = coercionInner.map(copyCoercion(_, lhsVar)).getOrElse(lhsVar)
+-
+-        // Get the return type from OP.
+-        val range = getType(op).get.asInstanceOf[ArrowType].getRange
+-        val info = SExprInfo(NU.getSpan(op), false, Some(range))
+-
+-        // Create the OpExpr for `argL OP rhsVar`.
+-        val opExpr = SOpExpr(info, op, List(argL, rhsVar))
+-
+-        // If there was a coercion on the outer argument, copy it onto opExpr.
+-        // Otherwise just return the OpExpr itself.
+-        coercionOuter.map(copyCoercion(_, opExpr)).getOrElse(opExpr)
+-    }
+-
+-    // Make the fresh variables and return the decl.
+-    val freshVars = opExprs.map(naming.makeVarRef)
+-    val opExprsTuple = EF.makeMaybeTupleExpr(NU.getSpan(assn), toJavaList(opExprs))
+-    (TempVarDecl(freshVars, opExprsTuple), freshVars)
+-  }
+-
+-  /**
+-   * Make an assignment or tuple of assignments using the given LHSes and RHSes.
+-   */
+-  private def makeAssignments(evaledLhses: List[Lhs],
+-                              phaseTwoRhses: List[Expr])
+-                             (implicit assn: Assignment): Expr = {
+-
+-    // Create the individual assignments.
+-    val assns = (evaledLhses, phaseTwoRhses).zipped.map { (lhs, rhs) =>
+-      val info = SExprInfo(NU.getSpan(assn),
+-                           NU.isParenthesized(assn),
+-                           Some(Types.VOID))
+-      SAssignment(info, List(lhs), None, rhs, Nil)
+-    }
+-
+-    // Combine them into a tuple, if necessary.
+-    EF.makeMaybeTupleExpr(NU.getSpan(assn), toJavaList(assns))
+-  }
+-
+-
+-
+-  /** Is the given assignment compound? */
+-  private def isCompound(implicit assn: Assignment): Boolean =
+-    assn.getAssignOp.isSome
+-
+-
+-
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DottedMethodRewriteVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DottedMethodRewriteVisitor.java
+deleted file mode 100644
+index c2765bdae4..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/desugarer/DottedMethodRewriteVisitor.java
++++ /dev/null
+@@ -1,117 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2008,2010, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.compiler.desugarer;
+-
+-import java.util.LinkedList;
+-import java.util.List;
+-
+-
+-import com.sun.fortress.nodes.Id;
+-import com.sun.fortress.nodes.IdOrOp;
+-import com.sun.fortress.nodes.Decl;
+-import com.sun.fortress.nodes.Expr;
+-import com.sun.fortress.nodes.FnRef;
+-import com.sun.fortress.nodes.Juxt;
+-import com.sun.fortress.nodes.MethodInvocation;
+-import com.sun.fortress.nodes.Node;
+-import com.sun.fortress.nodes.NodeUpdateVisitor;
+-import com.sun.fortress.nodes.ObjectDecl;
+-import com.sun.fortress.nodes.VarRef;
+-import com.sun.fortress.nodes.TraitTypeHeader;
+-import com.sun.fortress.nodes._RewriteFnApp;
+-import com.sun.fortress.nodes_util.ExprFactory;
+-import com.sun.fortress.nodes_util.NodeFactory;
+-import com.sun.fortress.nodes_util.NodeUtil;
+-import static com.sun.fortress.exceptions.InterpreterBug.bug;
+-
+-public class DottedMethodRewriteVisitor extends NodeUpdateVisitor {
+-    private VarRef receiver;
+-    private List<FnRef> methodRefs;
+-
+-    public DottedMethodRewriteVisitor(VarRef receiver,
+-                                List<FnRef> fnRefs) {
+-        this.receiver = receiver;
+-        this.methodRefs = fnRefs;
+-    }
+-
+-    @Override
+-    public Node forObjectDecl(ObjectDecl that) {
+-        List<Decl> decls_result = recurOnListOfDecl(NodeUtil.getDecls(that));
+-
+-        TraitTypeHeader header = NodeFactory.makeTraitTypeHeaderWithDecls(that.getHeader(), decls_result );
+-
+-        return super.forObjectDeclOnly(that, that.getInfo(), header, that.getSelfType());
+-    }
+-
+-    @Override
+-    public Node forJuxt(Juxt that) {
+-        // FIXME: Not sure if I really need to recur on other things
+-        List<Expr> exprs_result = recurOnListOfExpr(that.getExprs());
+-        Expr first = exprs_result.get(0);
+-        if(first instanceof FnRef && methodRefs.contains(first)) {
+-            FnRef fnRef = (FnRef) first;
+-            MethodInvocation mi = makeMethodInvocationFrom(fnRef, exprs_result.subList(1, exprs_result.size()) );
+-            exprs_result = new LinkedList<Expr>();
+-            exprs_result.add(mi);
+-        }
+-        return forJuxtOnly(that,
+-                           that.getInfo(), that.getMultiJuxt(),
+-                           that.getInfixJuxt(), exprs_result);
+-    }
+-
+-    public Node for_RewriteFnApp(_RewriteFnApp that) {
+-        Expr function = (Expr) recur(that.getFunction());
+-        Expr arg = (Expr) recur(that.getArgument());
+-
+-        if(function instanceof FnRef && methodRefs.contains(function)) {
+-           FnRef fnRef = (FnRef) function;
+-           IdOrOp name = fnRef.getOriginalName();
+-           if ( ! (name instanceof Id) )
+-               bug(name, "The name field of FnRef should be Id.");
+-           MethodInvocation mi = ExprFactory.makeMethodInvocation( NodeUtil.getSpan(fnRef),
+-                                                                   NodeUtil.isParenthesized(fnRef),
+-                                                                   NodeUtil.getExprType(fnRef),
+-                                                                   receiver, (Id)name,
+-                                                                   fnRef.getStaticArgs(),
+-                                                                   arg );
+-           return mi;
+-        }
+-
+-        return for_RewriteFnAppOnly(that, that.getInfo(), function, arg);
+-    }
+-
+-    private MethodInvocation makeMethodInvocationFrom(FnRef fnRef,
+-                                                      List<Expr> args) {
+-        MethodInvocation mi = null;
+-        Expr argExpr = null;
+-
+-        if(args.size() == 1) {
+-            argExpr = args.get(0);
+-        } else {
+-            argExpr = ExprFactory.makeTupleExpr(NodeUtil.getSpan(fnRef), args);
+-        }
+-        IdOrOp name = fnRef.getOriginalName();
+-        if ( ! (name instanceof Id) )
+-            bug(name, "The name field of FnRef should be Id.");
+-
+-        mi = ExprFactory.makeMethodInvocation( NodeUtil.getSpan(fnRef),
+-                                               NodeUtil.isParenthesized(fnRef),
+-                                               NodeUtil.getExprType(fnRef),
+-                                               receiver, (Id)name,
+-                                               fnRef.getStaticArgs(),
+-                                               argExpr );
+-
+-        return mi;
+-    }
+-
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/disambiguator/LocalGetterSetterEnv.java b/ProjectFortress/src/com/sun/fortress/compiler/disambiguator/LocalGetterSetterEnv.java
+deleted file mode 100644
+index 2d07b59a60..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/disambiguator/LocalGetterSetterEnv.java
++++ /dev/null
+@@ -1,47 +0,0 @@
+-/*******************************************************************************
+- Copyright 2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.compiler.disambiguator;
+-
+-import com.sun.fortress.nodes.Id;
+-import com.sun.fortress.nodes.IdOrOp;
+-import edu.rice.cs.plt.collect.CollectUtil;
+-
+-import java.util.Set;
+-
+-public class LocalGetterSetterEnv extends DelegatingNameEnv {
+-
+-    private Set<Id> _gettersAndSetters;
+-
+-    protected LocalGetterSetterEnv(NameEnv parent, Set<Id> gettersAndSetters) {
+-        super(parent);
+-        _gettersAndSetters = gettersAndSetters;
+-    }
+-
+-    @Override
+-    public Set<IdOrOp> explicitFunctionNames(IdOrOp name) {
+-        if (_gettersAndSetters.contains(name)) {
+-            return CollectUtil.singleton(name);
+-        } else {
+-            return super.explicitFunctionNames(name);
+-        }
+-    }
+-
+-    @Override
+-    public Set<IdOrOp> unambiguousFunctionNames(IdOrOp name) {
+-        if (_gettersAndSetters.contains(name)) {
+-            return CollectUtil.singleton(name);
+-        } else {
+-            return super.unambiguousFunctionNames(name);
+-        }
+-    }
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressForeignAdapter.java b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressForeignAdapter.java
+deleted file mode 100644
+index a54421232a..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressForeignAdapter.java
++++ /dev/null
+@@ -1,84 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2009,2010, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+-******************************************************************************/
+-
+-package com.sun.fortress.compiler.nativeInterface;
+-
+-import java.util.HashSet;
+-import java.util.Set;
+-
+-import org.objectweb.asm.ClassVisitor;
+-import org.objectweb.asm.ClassWriter;
+-import org.objectweb.asm.Label;
+-import org.objectweb.asm.MethodVisitor;
+-import org.objectweb.asm.Opcodes;
+-
+-import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
+-import com.sun.fortress.compiler.OverloadSet;
+-import com.sun.fortress.useful.Debug;
+-
+-public class FortressForeignAdapter extends ClassVisitor {
+-    private final Set<OverloadSet> overloads;
+-    HashSet<String> overloadsDone = new HashSet<String>();
+-    String className;
+-    CodeGenClassWriter cw;
+-
+-    public FortressForeignAdapter(CodeGenClassWriter cv,
+-            String outputClassName,
+-            Set<OverloadSet> overloads
+-
+-        ) {
+-        super(Opcodes.ASM9, cv);
+-        this.cw = cv; // same as parent, avoid cast later.
+-        this.overloads = overloads;
+-        className = outputClassName.replace('.','/');
+-    }
+-
+-    public void visit(int version, int access, String name, String signature,
+-                      String superName, String[] interfaces) {
+-        Debug.debug( Debug.Type.COMPILER, 1,
+-                     "visit:" + name + " generate " + className);
+-        cv.visit(version, access, className, signature, superName, interfaces);
+-
+-        // Emit all overloads.
+-
+-
+-
+-    }
+-
+-    public MethodVisitor visitMethod(int access, String name, String desc,
+-            String signature, String[] exceptions) {
+-        // Don't know how to do these, or if we need them...
+-        if (name.equals("<init>") || name.equals("<clinit>"))
+-            Debug.debug(Debug.Type.COMPILER, 1, "Don't visit Method ", name);
+-        else if (SignatureParser.unsayable(desc))
+-            Debug.debug(Debug.Type.COMPILER, 1,
+-                    "Don't visit Method with unsayable desc" + name);
+-        else {
+-
+-            if (!overloadsDone.contains(name)) {
+-                // Generate all the overloadings.
+-                overloadsDone.add(name);
+-                for (OverloadSet o : overloads) {
+-                    String oname = o.getName().stringName();
+-                    // exposed naming conventions, ugh.
+-                    oname = oname.substring(oname.lastIndexOf(".") + 1);
+-                    if (oname.equals(name)) {
+-                        o.generateAnOverloadDefinition(oname, cw);
+-                    }
+-                }
+-            }
+-
+-
+-        }
+-
+-        return super.visitMethod(access, name, desc, signature, exceptions);
+-    }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressTransformer.java b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressTransformer.java
+index cde6f69fab..e4f0b271b1 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressTransformer.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressTransformer.java
+@@ -63,17 +63,6 @@ public class FortressTransformer {
+             byte[] b1 = cw.toByteArray();
+ 
+             ByteCodeWriter.writeClass(repository, outputClassName, b1);
+-
+-//            cr = new ClassReader(b1);
+-//            cw = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+-//
+-//            FortressForeignAdapter ffa = new FortressForeignAdapter(cw,
+-//                    outputClassName, overloads);
+-//            cr.accept(ffa, 0);
+-//            cw.visitEnd();
+-//            byte[] b2 = cw.toByteArray();
+-
+-//            ByteCodeWriter.writeClass(repository, outputClassName, b2);
+         } catch (Throwable e) {
+             e.printStackTrace();
+             InterpreterBug.bug(e);
+diff --git a/ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintArgs.java b/ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintArgs.java
+deleted file mode 100644
+index 417295a15e..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintArgs.java
++++ /dev/null
+@@ -1,19 +0,0 @@
+-/*******************************************************************************
+- Copyright 2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.nativeHelpers;
+-
+-public class simplePrintArgs {
+-
+-    public static void nativePrintZZ32(int x) {
+-        System.out.println("arg = " + x);
+-    }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintResult.java b/ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintResult.java
+deleted file mode 100644
+index 406ad938ae..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/nativeHelpers/simplePrintResult.java
++++ /dev/null
+@@ -1,20 +0,0 @@
+-/*******************************************************************************
+- Copyright 2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.nativeHelpers;
+-// For Debugging the bytecode generator 
+-
+-public class simplePrintResult {
+-
+-    public static void nativePrintZZ32(int x) {
+-        System.out.println("result = " + x);
+-    }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/HasSomeExtraState.java b/ProjectFortress/src/com/sun/fortress/nodes_util/HasSomeExtraState.java
+deleted file mode 100644
+index 9c95f0672f..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/nodes_util/HasSomeExtraState.java
++++ /dev/null
+@@ -1,16 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2008, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.nodes_util;
+-
+-public interface HasSomeExtraState {
+-    void finishClone(Object copy);
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/NodeSpanEquals.java b/ProjectFortress/src/com/sun/fortress/nodes_util/NodeSpanEquals.java
+deleted file mode 100644
+index ada04da654..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/nodes_util/NodeSpanEquals.java
++++ /dev/null
+@@ -1,41 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2008,2010, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.nodes_util;
+-
+-import com.sun.fortress.nodes.ASTNode;
+-
+-public class NodeSpanEquals<T extends ASTNode> {
+-
+-	private T node;
+-
+-	NodeSpanEquals(T node) {
+-		this.node = node;
+-	}
+-
+-    public boolean equals(Object other) {
+-        if (other == null) return false;
+-        if (!(other instanceof ASTNode)) {
+-        	return false;
+-        }
+-        ASTNode oNode = (ASTNode) other;
+-        return (node.equals(other) && NodeUtil.getSpan(node).equals(NodeUtil.getSpan(oNode)));
+-    }
+-
+-    public int hashCode() {
+-        return super.hashCode();
+-    }
+-
+-    public T getNode() {
+-    	return node;
+-    }
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/parser_util/ArrowTypeTail.java b/ProjectFortress/src/com/sun/fortress/parser_util/ArrowTypeTail.java
+deleted file mode 100644
+index c50fe5489a..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/parser_util/ArrowTypeTail.java
++++ /dev/null
+@@ -1,38 +0,0 @@
+-/*******************************************************************************
+- Copyright 2008,2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-/*
+- * Fortress arrow type tail part
+- * Fortress AST node local to the Rats! com.sun.fortress.interpreter.parser.
+- */
+-package com.sun.fortress.parser_util;
+-
+-import com.sun.fortress.nodes.Effect;
+-import com.sun.fortress.nodes.Type;
+-
+-public class ArrowTypeTail {
+-
+-    Type range;
+-    Effect effect;
+-
+-    public ArrowTypeTail(Type in_range, Effect in_effect) {
+-        this.range = in_range;
+-        this.effect = in_effect;
+-    }
+-
+-    public Type getRange() {
+-        return range;
+-    }
+-
+-    public Effect getEffect() {
+-        return effect;
+-    }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/SpanGetterVisitor.java b/ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/SpanGetterVisitor.java
+deleted file mode 100644
+index 6f93cb38c2..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/parser_util/precedence_resolver/SpanGetterVisitor.java
++++ /dev/null
+@@ -1,62 +0,0 @@
+-/*******************************************************************************
+- Copyright 2008,2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.parser_util.precedence_resolver;
+-
+-import com.sun.fortress.nodes_util.NodeUtil;
+-import com.sun.fortress.nodes_util.Span;
+-import com.sun.fortress.parser_util.precedence_opexpr.*;
+-
+-
+-/**
+- * A parametric abstract implementation of a visitor over OpExpr that return a value.
+- * * This visitor implements the visitor interface with methods that
+- * * return the value of the defaultCase.  These methods can be overriden
+- * * in order to achieve different behavior for particular cases.
+- */
+-public class SpanGetterVisitor implements OpExprVisitor<Span> {
+-    /**
+-     * This method is run for all cases by default, unless they are overridden by subclasses.
+-     */
+-
+-    public Span forRealExpr(RealExpr that) {
+-        return NodeUtil.getSpan(that.getExpr());
+-    }
+-
+-    public Span forRealType(RealType that) {
+-        return NodeUtil.getSpan(that.getType());
+-    }
+-
+-    /* Methods to visit an item. */
+-    public Span forLeft(Left that) {
+-        return NodeUtil.getSpan(that.getOp());
+-    }
+-
+-    public Span forRight(Right that) {
+-        return NodeUtil.getSpan(that.getOp());
+-    }
+-
+-    public Span forTightInfix(TightInfix that) {
+-        return NodeUtil.getSpan(that.getOp());
+-    }
+-
+-    public Span forLooseInfix(LooseInfix that) {
+-        return NodeUtil.getSpan(that.getOp());
+-    }
+-
+-    public Span forPrefix(Prefix that) {
+-        return NodeUtil.getSpan(that.getOp());
+-    }
+-
+-    public Span forPostfix(Postfix that) {
+-        return NodeUtil.getSpan(that.getOp());
+-    }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/JavaDBRepository.java b/ProjectFortress/src/com/sun/fortress/repository/JavaDBRepository.java
+deleted file mode 100644
+index 91ac1dca0c..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/repository/JavaDBRepository.java
++++ /dev/null
+@@ -1,246 +0,0 @@
+-/*******************************************************************************
+- Copyright 2009, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.repository;
+-
+-import com.sun.fortress.nodes.APIName;
+-
+-import java.sql.Connection;
+-import java.sql.DriverManager;
+-import java.sql.SQLException;
+-
+-public class JavaDBRepository extends StubRepository implements FortressRepository {
+-
+-    /* 
+-     * The Derby embedded driver. 
+-     */ String driver = "org.apache.derby.jdbc.EmbeddedDriver";
+-
+-    /*
+-     * The database name. 
+-     */ String dbName = "FortressRepository";
+-
+-    /*
+-     * The Derby prefix for database URLs.
+-     */ String urlPrefix = "jdbc:derby:";
+-
+-    /*
+-     * The connection URL to use.
+-     */ String connectionURL = urlPrefix + dbName + ";create=true";
+-
+-    /* 
+-     * The disconnection URL to use.
+-     */ String disconnectionURL = urlPrefix + ";shutdown=true";
+-
+-    /*
+-     * Our handle on the connection to the resident fortress 
+-     */ Connection conn;
+-
+-    /*
+-     * Connect to the resident fortress (creating it if it doesn't already exist).
+-     */
+-    public void connect() {
+-        try {
+-            // This call to Class.forName is not necessary on Java 6. We include it for robustness.
+-            Class.forName(driver);
+-
+-            conn = DriverManager.getConnection(connectionURL);
+-        }
+-        catch (ClassNotFoundException e) {
+-            throw new RuntimeException(e);
+-        }
+-        catch (SQLException e) {
+-            printSQLException(e);
+-            System.err.println("FAIL: Connection to the resident fortress failed!");
+-        }
+-    }
+-
+-    public void disconnect() {
+-        try {
+-            conn.close();
+-            DriverManager.getConnection(disconnectionURL);
+-        }
+-        catch (SQLException e) {
+-            // Derby signals shutdown by throwing an exception!
+-            // Check SQLState to ensure normal shutdown.
+-            if (!e.getSQLState().equals("XJ015")) {
+-                printSQLException(e);
+-                System.err.println("FAIL: The resident fortress did not shut down normally!");
+-            }
+-        }
+-    }
+-
+-    private void printSQLException(SQLException e) {
+-        while (e != null) {
+-            System.out.println("\n---SQLException---\n");
+-            System.out.println("SQLState:   " + e.getSQLState());
+-            System.out.println("Severity: " + e.getErrorCode());
+-            System.out.println("Message:  " + e.getMessage());
+-            e.printStackTrace();
+-
+-            e = e.getNextException();
+-        }
+-    }
+-
+-
+-    /**
+-     * Provide an updating view of the apis present in the repository.
+-     * Need not support mutation.
+-     */
+-    //    public Map<APIName, ApiIndex> apis() { 
+-
+-    //              //  Prepare the insert statement to use
+-
+-    //             psInsert = conn.prepareStatement("insert into WISH_LIST(WISH_ITEM) values (?)");
+-
+-
+-    //             //   ## ADD / DISPLAY RECORD SECTION ##
+-
+-    //             //  The Add-Record Loop - continues until 'exit' is entered
+-
+-    //             do {
+-
+-    //                 // Call utility method to ask user for input
+-
+-    //                 answer = WwdUtils.getWishItem();
+-
+-    //                 // Check if it is time to EXIT, if not insert the data
+-
+-    //                 if (! answer.equals("exit"))
+-
+-    //                 {
+-
+-    //                     //Insert the text entered into the WISH_ITEM table
+-
+-    //                     psInsert.setString(1,answer);
+-
+-    //                     psInsert.executeUpdate();
+-
+-
+-    //                     //   Select all records in the WISH_LIST table
+-
+-    //                     myWishes = s.executeQuery("select ENTRY_DATE, WISH_ITEM from WISH_LIST order by ENTRY_DATE");
+-
+-
+-    //                     //  Loop through the ResultSet and print the data
+-
+-    //                     System.out.println(printLine);
+-
+-    //                     while (myWishes.next())
+-
+-    //                      {
+-
+-    //                            System.out.println("On " + myWishes.getTimestamp(1) + " I wished for " + myWishes.getString(2));
+-
+-    //                       }
+-
+-    //                       System.out.println(printLine);
+-
+-    //                       //  Close the resultSet
+-
+-    //                       myWishes.close();
+-
+-    //                  }       //  END of IF block
+-
+-    //              // Check if it is time to EXIT, if so end the loop
+-
+-    //               } while (! answer.equals("exit")) ;  // End of do-while loop
+-
+-
+-    //              // Release the resources (clean up )
+-
+-    //              psInsert.close();
+-
+-    //              s.close();
+-
+-    //             conn.close();
+-
+-    //             System.out.println("Closed connection");
+-
+-    //    }
+-
+-    /**
+-     * Provide an updating view of the components present in the repository.
+-     * Need not support mutation.
+-     */
+-    //public Map<APIName, ComponentIndex> components();
+-
+-    /**
+-     * Add a compiled/processed api to the repository.
+-     */
+-    //public void addApi(APIName name, ApiIndex definition);
+-
+-    /**
+-     * Add a compiled/processed component to the repository.
+-     */
+-    //public void addComponent(APIName name, ComponentIndex definition);
+-
+-    /**
+-     * Removes the AST for the component form any in-memory caches and/or maps,
+-     * and optionally remove it from any stable storage as well.
+-     *
+-     * Used to avoid memory leaks in unit testing, and to clear non-standard
+-     * scribbles from the cache.
+-     *
+-     * @param name
+-     * @param andTheFileToo
+-     */
+-    //public void deleteComponent(APIName name, boolean andTheFileToo);
+-
+-    /**
+-     * Retrieve an api from the repository given a name.
+-     */
+-    //public ApiIndex getApi(APIName name) throws FileNotFoundException, IOException;
+-
+-    /**
+-     * Retrieve a component from the repository given a name.
+-     */
+-    //public ComponentIndex getComponent(APIName name) throws FileNotFoundException, IOException, StaticError;
+-
+-    /**
+-     * Retrieve a component from the repository that is linked properly to other components.
+-     */
+-    //public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException, StaticError;
+-
+-    /**
+-     * Return the last modification date of an api.
+-     */
+-    //public long getModifiedDateForApi(APIName name) throws FileNotFoundException ;
+-
+-    /**
+-     * Return the last modification date of a component.
+-     */
+-    //public long getModifiedDateForComponent(APIName name) throws FileNotFoundException ;
+-
+-    /**
+-     * True if this API has a foreign implementation.
+-     *
+-     * @param name
+-     * @return
+-     */
+-    //public boolean isForeign(APIName name);
+-
+-    /**
+-     * Debugging methods.
+-     */
+-    //public boolean setVerbose(boolean new_value);
+-    //public boolean verbose();
+-
+-    /**
+-     * Clear
+-     */
+-
+-    //public void clear();
+-    public boolean isForeign(APIName name) {
+-        return false;
+-    }
+-}
+-
+-
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+index 04e0a9c0e7..79a768f549 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java
+@@ -304,11 +304,9 @@ public class ProjectProperties {
+     public static final String INTERPRETER_CACHE_DIR = get("fortress.interpreter.cache", "${CACHES}/interpreter_cache");
+     public static final String INTERPRETER_PARSED_CACHE_DIR = get("fortress.interpreter.parsed.cache",
+                                                                   "${CACHES}/interpreter_parsed_cache");
+-    public static final String PRESYNTAX_CACHE_DIR = get("fortress.presyntax.cache", "${CACHES}/presyntax_cache");
+     public static final String ANALYZED_CACHE_DIR = get("fortress.analyzed.cache", "${CACHES}/analyzed_cache");
+     public static final String ANALYZED_CACHE_DEPENDS_DIR = get("fortress.analyzed.cache.depends",
+                                                                 "${CACHES}/analyzed_cache/depends");
+-    public static final String SYNTAX_CACHE_DIR = get("fortress.syntax.cache", "${CACHES}/syntax_cache");
+     public static final String ENVIRONMENT_CACHE_DIR = get("fortress.environment.cache", "${CACHES}/environment_cache");
+     public static final String BYTECODE_CACHE_DIR = get("fortress.bytecode.cache", "${CACHES}/bytecode_cache");
+     public static final String OPTIMIZED_BYTECODE_CACHE_DIR = get("fortress.optimized.bytecode.cache", "${CACHES}/optimizedbytecode_cache");
+@@ -321,12 +319,10 @@ public class ProjectProperties {
+ 
+ 
+     static {
+-        Useful.ensureDirectoryExists(PRESYNTAX_CACHE_DIR);
+         Useful.ensureDirectoryExists(INTERPRETER_CACHE_DIR);
+         Useful.ensureDirectoryExists(INTERPRETER_PARSED_CACHE_DIR);
+         Useful.ensureDirectoryExists(ANALYZED_CACHE_DIR);
+         Useful.ensureDirectoryExists(ANALYZED_CACHE_DEPENDS_DIR);
+-        Useful.ensureDirectoryExists(SYNTAX_CACHE_DIR);
+         Useful.ensureDirectoryExists(ENVIRONMENT_CACHE_DIR);
+         Useful.ensureDirectoryExists(BYTECODE_CACHE_DIR);
+         Useful.ensureDirectoryExists(NATIVE_WRAPPER_CACHE_DIR);
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/FValueHandle.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/FValueHandle.java
+deleted file mode 100644
+index b2176018a7..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/FValueHandle.java
++++ /dev/null
+@@ -1,73 +0,0 @@
+-/********************************************************************************
+- Copyright 2012, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ********************************************************************************/
+-
+-package com.sun.fortress.runtimeSystem;
+-
+-import com.sun.fortress.compiler.codegen.CodeGenMethodVisitor;
+-import com.sun.fortress.compiler.runtimeValues.FValue;
+-
+-import org.objectweb.asm.Opcodes;
+-
+-public abstract class FValueHandle {
+-    CodeGenMethodVisitor mv;
+-    public void checkValue(FValue val) {
+-        mv.visitLdcInsn(val);
+-        mv.visitMethodInsn(Opcodes.INVOKESTATIC,
+-                           "com.sun.fortress.runtimeSystem.TransactionRecord",
+-                           "checkValue",
+-                           "(Lcom.sun.fortress.compiler.runtimeValues.FValue;Lcom.sun.fortress.compiler.runtimeValues.FValue;)()");
+-    }
+-
+-    public FValueHandle(CodeGenMethodVisitor mv) {
+-        this.mv = mv;
+-    }
+-
+-    public class LocalFValueHandle extends FValueHandle{
+-        int offset;
+-
+-        public void checkValue(FValue val) {
+-            mv.visitVarInsn(Opcodes.ALOAD, offset);
+-            super.checkValue(val);
+-        }
+-
+-        LocalFValueHandle(CodeGenMethodVisitor mv, int offset) {
+-            super(mv);
+-            this.offset = offset;
+-        }
+-    }
+-
+-    public class FieldFValueHandle extends FValueHandle {
+-        Object obj;
+-        String packageAndClassName;
+-        String objectFieldName;
+-        String classDesc;
+-
+-        public void checkValue(FValue val) {
+-            mv.visitLdcInsn(obj);
+-            mv.visitFieldInsn(Opcodes.GETFIELD, packageAndClassName, 
+-                              objectFieldName, classDesc);
+-            super.checkValue(val);
+-        }
+-        
+-        FieldFValueHandle(CodeGenMethodVisitor mv, Object obj, 
+-                          String packageAndClassName, String objectFieldName, 
+-                          String classDesc) {
+-            super(mv);
+-            this.obj = obj;
+-            this.packageAndClassName = packageAndClassName;
+-            this.objectFieldName = objectFieldName;
+-            this.classDesc = classDesc;
+-        }
+-    }
+-}
+-        
+-                               
+-        
+\ No newline at end of file
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/TransactionRecord.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/TransactionRecord.java
+deleted file mode 100644
+index f41c0a77ea..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/TransactionRecord.java
++++ /dev/null
+@@ -1,68 +0,0 @@
+-/********************************************************************************
+- Copyright 2012, Oracle and/or its affiliates.
+- All rights reserved.
+-
+-
+- Use is subject to license terms.
+-
+- This distribution may include materials developed by third parties.
+-
+- ********************************************************************************/
+-
+-package com.sun.fortress.runtimeSystem;
+-import java.util.concurrent.ConcurrentHashMap;
+-import com.sun.fortress.compiler.codegen.VarCodeGen;
+-import com.sun.fortress.compiler.runtimeValues.FValue;
+-import com.sun.fortress.runtimeSystem.FValueHandle;
+-
+-
+-public class TransactionRecord {
+-    TransactionRecord parent;
+-    volatile int snapshot;
+-    ConcurrentHashMap<FValueHandle, FValue> reads;
+-    ConcurrentHashMap<FValueHandle, FValue> writes;
+-    TransactionRecord() {
+-        parent = null;
+-        snapshot = 0;
+-        reads = new ConcurrentHashMap<FValueHandle, FValue>();
+-        writes = new ConcurrentHashMap<FValueHandle, FValue>();
+-    }
+-
+-    TransactionRecord(TransactionRecord p) {
+-        parent = p;
+-        snapshot = p.snapshot;
+-        reads = new ConcurrentHashMap<FValueHandle, FValue>();
+-        writes = new ConcurrentHashMap<FValueHandle, FValue>();
+-    }
+-
+-
+-    void TXBegin() {
+-        snapshot = parent.snapshot;
+-        while ((snapshot & 1) != 0)
+-            snapshot = parent.snapshot;
+-    }
+-
+-    static void TXAbort() {
+-        throw new RuntimeException("Placeholder for now");
+-    }
+-
+-    static void checkValue(FValue v1, FValue v2) {
+-        if (v1 != v2)
+-            TXAbort();
+-    }
+-
+-    int validate() {
+-       int time = snapshot;
+-        while ((time & 1) != 0)
+-            time = snapshot;
+-
+-        for (FValueHandle handle : reads.keySet()) {
+-            FValue fv = reads.get(handle);
+-            handle.checkValue(fv);
+-        }
+-
+-        return time;
+-    }
+-}
+-        
+-    
+\ No newline at end of file
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/linker/HygienicRenamer.scala b/ProjectFortress/src/com/sun/fortress/scala_src/linker/HygienicRenamer.scala
+deleted file mode 100644
+index e3bed0eaa4..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/linker/HygienicRenamer.scala
++++ /dev/null
+@@ -1,293 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2009,2010, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-package com.sun.fortress.scala_src.linker
+-
+-import collection.mutable.HashMap
+-import com.sun.fortress.compiler.GlobalEnvironment
+-import com.sun.fortress.compiler.index.ComponentIndex
+-import com.sun.fortress.nodes.{IdOrOpOrAnonymousName, APIName}
+-import com.sun.fortress.scala_src.nodes._
+-import com.sun.fortress.scala_src.useful.Sets._
+-import com.sun.fortress.repository.FortressRepository
+-
+-
+-/**
+- * This class is responsible for taking an AST corresponding to the constituent of a compound
+- * component and hygienically renaming all names in that constituent. The renamed contents can
+- * then be merged with the contents of other constituents to create a single, flattened representation
+- * of the enclosing compound component.
+- */
+-class HygienicRenamer(constituent: APIName,
+-                      enclosing: APIName,
+-                      repository: FortressRepository) extends Walker {
+-
+-  val SEP = "?" // U+2609
+-
+-  val constituentImported = findImportedNames(repository.getComponent(constituent))
+-  val constituentExported = findExportedNames(repository.getComponent(constituent))
+-  val enclosingImported = findImportedNames(repository.getComponent(enclosing))
+-  val enclosingExported = findExportedNames(repository.getComponent(enclosing))
+-
+-  def constituentImports(name: IdOrOpOrAnonymousName) = { constituentImported contains name }
+-  def constituentExports(name: IdOrOpOrAnonymousName) = { constituentExported contains name }
+-  def enclosingImports(name: IdOrOpOrAnonymousName) = { enclosingImported contains name }
+-  def enclosingExports(name: IdOrOpOrAnonymousName) = { enclosingExported contains name }
+-
+-  def findImportedNames(comp: ComponentIndex) = findNames(comp, false)
+-  def findExportedNames(comp: ComponentIndex) = findNames(comp, true)
+-
+-  def findNames(comp: ComponentIndex, exported: Boolean) = {
+-    val result = new HashMap[IdOrOpOrAnonymousName, APIName]()
+-    var apis = List[APIName]()
+-
+-    if (exported) { for (a <- toSet(comp.exports)) apis = a :: apis }
+-    else { for (a <- toSet(comp.imports)) apis = a :: apis }
+-
+-    for (e <- apis.sortWith((a1,a2) => (a1.getText compareTo a2.getText) < 0)) {
+-      // We are assured at this point that all exported API names refer to an
+-      // API in the globalEnv
+-      val api = repository.getApi(e)
+-      val apiName = api.ast.getName
+-
+-      /* Multiple APIs exported by a single component cannot include
+-       * declarations with the same name and kind.
+-       */
+-      val apiVariables = toSet(api.variables.keySet)
+-      for (v <- apiVariables) { result += v -> apiName }
+-      for (f <- toSet(api.functions.firstSet)) { result += f -> apiName  }
+-      for (t <- toSet(api.typeConses.keySet)) { result += t -> apiName }
+-      for (d <- toSet(api.dimensions.keySet)) { result += d -> apiName }
+-      for (u <- toSet(api.units.keySet)) { result += u -> apiName }
+-      // TODO: What should we do with top-level parametricOperators?
+-      // for (o <- toSet(api.parametricOperators)) { result += o -> apiName }
+-    }
+-    result
+-  }
+-
+-  def replaceAtDecl(name: IdOrOpOrAnonymousName) = {
+-    name match {
+-      case SId(info, Some(apiName), text) => // name must be imported by this constituent
+-         val enclosingAndApiQualified = SId(info, None, enclosing + SEP + apiName + SEP + text)
+-         val enclosingAndConstituentQualified = SId(info, None, enclosing + SEP + constituent + SEP + text)
+-
+-         if (constituentExports(name) && enclosingExports(name)) {
+-            name
+-         } else if (constituentExports(name) && ! enclosingExports(name)) {
+-            enclosingAndApiQualified
+-         } else { // name is not exported by constituent or enclosing
+-           enclosingAndConstituentQualified
+-         }
+-       case _ => name // TODO: Implement Op case
+-     }
+-  }
+-
+-  def replaceAtUse(name: IdOrOpOrAnonymousName) = {
+-     name match {
+-       case SId(info, api, text) => // name must be imported by this constituent
+-          val enclosingAndConstituentQualified = SId(info, None, enclosing + SEP + constituent + SEP + text)
+-
+-          api match {
+-            case Some(apiName) =>
+-              val enclosingAndApiQualified = SId(info, None, enclosing + SEP + apiName + SEP + text)
+-
+-              if (enclosingImports(name) && constituentImports(name)) {
+-                name
+-              } else if (constituentImports(name) && enclosingExports(name)) {
+-                // name must be exported by some other constituent
+-                SId(info, None, text)
+-              } else { // name must be exported by some other constituent but not by enclosing
+-                enclosingAndApiQualified
+-              }
+-            case None =>
+-              if (constituentExports(name) && enclosingExports(name)) {
+-                name
+-              } else if (constituentExports(name) && ! enclosingExports(name)) {
+-                SId(info, None, enclosing + SEP + constituentExported(name) + SEP + text)
+-              } else { // name is not exported by constituent or enclosing
+-                enclosingAndConstituentQualified
+-              }
+-          }
+-       case _ => name // TODO: Implement Op case
+-     }
+-  }
+-
+-    override def walk(node: Any): Any = node match {
+-         case SFnDecl(getInfo, getHeader, getUnambiguousName, getBody, getImplementsUnambiguousName) =>
+-             SFnDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.FnHeader], walk(getUnambiguousName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getBody).asInstanceOf[Option[com.sun.fortress.nodes.Expr]], walk(getImplementsUnambiguousName).asInstanceOf[Option[com.sun.fortress.nodes.IdOrOp]])
+-         case SFnHeader(getStaticParams, getMods, getName, getWhereClause, getThrowsClause, getContract, getParams, getReturnType) =>
+-             SFnHeader(walk(getStaticParams).asInstanceOf[List[com.sun.fortress.nodes.StaticParam]], walk(getMods).asInstanceOf[com.sun.fortress.nodes_util.Modifiers], walk(getName).asInstanceOf[com.sun.fortress.nodes.IdOrOpOrAnonymousName], walk(getWhereClause).asInstanceOf[Option[com.sun.fortress.nodes.WhereClause]], walk(getThrowsClause).asInstanceOf[Option[List[com.sun.fortress.nodes.BaseType]]], walk(getContract).asInstanceOf[Option[com.sun.fortress.nodes.Contract]], walk(getParams).asInstanceOf[List[com.sun.fortress.nodes.Param]], walk(getReturnType).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+-         case SFnRef(getInfo, getStaticArgs, getLexicalDepth, getOriginalName, getNames, getInterpOverloadings, getNewOverloadings, getOverloadingType, getOverloadingSchema) =>
+-             SFnRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getNames).asInstanceOf[List[com.sun.fortress.nodes.IdOrOp]], walk(getInterpOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getNewOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getOverloadingSchema).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+-         case SId(getInfo, getApiName, getText) =>
+-             SId(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getApiName).asInstanceOf[Option[com.sun.fortress.nodes.APIName]], walk(getText).asInstanceOf[String])
+-         case SKeywordExpr(getInfo, getName, getInit) =>
+-             SKeywordExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getInit).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case SLValue(getInfo, getName, getMods, getIdType, isMutable) =>
+-             SLValue(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getMods).asInstanceOf[com.sun.fortress.nodes_util.Modifiers], walk(getIdType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(isMutable).asInstanceOf[Boolean])
+-         case SObjectDecl(getInfo, getHeader, getSelfType) =>
+-             SObjectDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getSelfType).asInstanceOf[Option[com.sun.fortress.nodes.SelfType]])
+-         case SObjectExpr(getInfo, getHeader, getSelfType) =>
+-             SObjectExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getSelfType).asInstanceOf[Option[com.sun.fortress.nodes.SelfType]])
+-         case SNamedOp(getInfo, getApiName, getText, getFixity, isEnclosing) =>
+-             SNamedOp(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getApiName).asInstanceOf[Option[com.sun.fortress.nodes.APIName]], walk(getText).asInstanceOf[String], walk(getFixity).asInstanceOf[com.sun.fortress.nodes.Fixity], walk(isEnclosing).asInstanceOf[Boolean])
+-         case SOpArg(getInfo, isLifted, getId) =>
+-             SOpArg(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(isLifted).asInstanceOf[Boolean], walk(getId).asInstanceOf[com.sun.fortress.nodes.Op])
+-         case SOpExpr(getInfo, getOp, getArgs) =>
+-             SOpExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getOp).asInstanceOf[com.sun.fortress.nodes.FunctionalRef], walk(getArgs).asInstanceOf[List[com.sun.fortress.nodes.Expr]])
+-         case SOpRef(getInfo, getStaticArgs, getLexicalDepth, getOriginalName, getNames, getInterpOverloadings, getNewOverloadings, getOverloadingType, getOverloadingSchema) =>
+-             SOpRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getNames).asInstanceOf[List[com.sun.fortress.nodes.IdOrOp]], walk(getInterpOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getNewOverloadings).asInstanceOf[List[com.sun.fortress.nodes.Overloading]], walk(getOverloadingType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getOverloadingSchema).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+-         case SOptionalSymbol(getInfo, getSymbol) =>
+-             SOptionalSymbol(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getSymbol).asInstanceOf[com.sun.fortress.nodes.SyntaxSymbol])
+-         case SOverloading(getInfo, getUnambiguousName, getOriginalName, getType, getSchema) =>
+-             SOverloading(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getUnambiguousName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getOriginalName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getType).asInstanceOf[Option[com.sun.fortress.nodes.ArrowType]], walk(getSchema).asInstanceOf[Option[com.sun.fortress.nodes.ArrowType]])
+-         case SParam(getInfo, getName, getMods, getIdType, getDefaultExpr, getVarargsType) =>
+-             SParam(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getMods).asInstanceOf[com.sun.fortress.nodes_util.Modifiers], walk(getIdType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getDefaultExpr).asInstanceOf[Option[com.sun.fortress.nodes.Expr]], walk(getVarargsType).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+-         case SParenthesisDelimitedMI(getInfo, getExpr) =>
+-             SParenthesisDelimitedMI(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getExpr).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case SPostFixity =>
+-             SPostFixity
+-         case SPreFixity =>
+-             SPreFixity
+-         case SPreTransformerDef(getInfo, getTransformer) =>
+-             SPreTransformerDef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getTransformer).asInstanceOf[com.sun.fortress.nodes.Transformer])
+-         case SPrefixedSymbol(getInfo, getId, getSymbol) =>
+-             SPrefixedSymbol(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getId).asInstanceOf[com.sun.fortress.nodes.Id], walk(getSymbol).asInstanceOf[com.sun.fortress.nodes.SyntaxSymbol])
+-         case SPropertyDecl(getInfo, getName, getParams, getExpr) =>
+-             SPropertyDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[Option[com.sun.fortress.nodes.Id]], walk(getParams).asInstanceOf[List[com.sun.fortress.nodes.Param]], walk(getExpr).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case SRepeatOneOrMoreSymbol(getInfo, getSymbol) =>
+-             SRepeatOneOrMoreSymbol(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getSymbol).asInstanceOf[com.sun.fortress.nodes.SyntaxSymbol])
+-         case SRepeatSymbol(getInfo, getSymbol) =>
+-             SRepeatSymbol(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getSymbol).asInstanceOf[com.sun.fortress.nodes.SyntaxSymbol])
+-         case SSpanInfo(getSpan) =>
+-             SSpanInfo(walk(getSpan).asInstanceOf[com.sun.fortress.nodes_util.Span])
+-         case SSpawn(getInfo, getBody) =>
+-             SSpawn(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getBody).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case SStaticParam(getInfo, getVariance, getName, getExtendsClause, getDominatesClause, getDimParam, isAbsorbsParam, getKind, isLifted) =>
+-             SStaticParam(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], getVariance, walk(getName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getExtendsClause).asInstanceOf[List[com.sun.fortress.nodes.BaseType]], walk(getDominatesClause).asInstanceOf[List[com.sun.fortress.nodes.BaseType]], walk(getDimParam).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(isAbsorbsParam).asInstanceOf[Boolean], walk(getKind).asInstanceOf[com.sun.fortress.nodes.StaticParamKind], walk(isLifted).asInstanceOf[Boolean])
+-         case SStringLiteralExpr(getInfo, getText) =>
+-             SStringLiteralExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getText).asInstanceOf[String])
+-         case SSubscriptExpr(getInfo, getObj, getSubs, getOp, getStaticArgs) =>
+-             SSubscriptExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getObj).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getSubs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(getOp).asInstanceOf[Option[com.sun.fortress.nodes.Op]], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
+-         case SSubscriptingMI(getInfo, getOp, getExprs, getStaticArgs) =>
+-             SSubscriptingMI(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getOp).asInstanceOf[com.sun.fortress.nodes.Op], walk(getExprs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
+-         case SSuperSyntaxDef(getInfo, getModifier, getNonterminal, getGrammarId) =>
+-             SSuperSyntaxDef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getModifier).asInstanceOf[Option[String]], walk(getNonterminal).asInstanceOf[com.sun.fortress.nodes.Id], walk(getGrammarId).asInstanceOf[com.sun.fortress.nodes.Id])
+-         case SSyntaxDef(getInfo, getModifier, getSyntaxSymbols, getTransformer) =>
+-             SSyntaxDef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getModifier).asInstanceOf[Option[String]], walk(getSyntaxSymbols).asInstanceOf[List[com.sun.fortress.nodes.SyntaxSymbol]], walk(getTransformer).asInstanceOf[com.sun.fortress.nodes.TransformerDecl])
+-         case STabSymbol(getInfo) =>
+-             STabSymbol(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo])
+-         case STaggedDimType(getInfo, getElemType, getDimExpr, getUnitExpr) =>
+-             STaggedDimType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getElemType).asInstanceOf[com.sun.fortress.nodes.Type], walk(getDimExpr).asInstanceOf[com.sun.fortress.nodes.DimExpr], walk(getUnitExpr).asInstanceOf[Option[com.sun.fortress.nodes.Expr]])
+-         case STaggedUnitType(getInfo, getElemType, getUnitExpr) =>
+-             STaggedUnitType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getElemType).asInstanceOf[com.sun.fortress.nodes.Type], walk(getUnitExpr).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case STestDecl(getInfo, getName, getGens, getExpr) =>
+-             STestDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getGens).asInstanceOf[List[com.sun.fortress.nodes.GeneratorClause]], walk(getExpr).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case SThrow(getInfo, getExpr) =>
+-             SThrow(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getExpr).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case STokenSymbol(getInfo, getToken) =>
+-             STokenSymbol(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getToken).asInstanceOf[String])
+-         case STraitDecl(getInfo, getHeader, getExcludesClause, getComprisesClause, isComprisesEllipses, getSelfType) =>
+-             STraitDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getSelfType).asInstanceOf[Option[com.sun.fortress.nodes.SelfType]], walk(getExcludesClause).asInstanceOf[List[com.sun.fortress.nodes.BaseType]], walk(getComprisesClause).asInstanceOf[Option[List[com.sun.fortress.nodes.NamedType]]], walk(isComprisesEllipses).asInstanceOf[Boolean])
+-         case STraitSelfType(getInfo, getNamed, getComprised) =>
+-             STraitSelfType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo],
+-                            walk(getNamed).asInstanceOf[com.sun.fortress.nodes.BaseType],
+-                            walk(getComprised).asInstanceOf[List[com.sun.fortress.nodes.NamedType]])
+-         case SObjectExprType(getInfo, getExtended) =>
+-             SObjectExprType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo],
+-                             walk(getExtended).asInstanceOf[List[com.sun.fortress.nodes.BaseType]])
+-         case STraitType(getInfo, getName, getArgs, getStaticParams) =>
+-             STraitType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getStaticParams).asInstanceOf[List[com.sun.fortress.nodes.StaticParam]])
+-         case STraitTypeHeader(getStaticParams, getMods, getName, getWhereClause, getThrowsClause, getContract, getExtendsClause, getParams, getDecls) =>
+-             STraitTypeHeader(walk(getStaticParams).asInstanceOf[List[com.sun.fortress.nodes.StaticParam]], walk(getMods).asInstanceOf[com.sun.fortress.nodes_util.Modifiers], walk(getName).asInstanceOf[com.sun.fortress.nodes.IdOrOpOrAnonymousName], walk(getWhereClause).asInstanceOf[Option[com.sun.fortress.nodes.WhereClause]], walk(getThrowsClause).asInstanceOf[Option[List[com.sun.fortress.nodes.BaseType]]], walk(getContract).asInstanceOf[Option[com.sun.fortress.nodes.Contract]], walk(getExtendsClause).asInstanceOf[List[com.sun.fortress.nodes.TraitTypeWhere]], walk(getParams).asInstanceOf[Option[List[com.sun.fortress.nodes.Param]]], walk(getDecls).asInstanceOf[List[com.sun.fortress.nodes.Decl]])
+-         case STraitTypeWhere(getInfo, getBaseType, getWhereClause) =>
+-             STraitTypeWhere(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getBaseType).asInstanceOf[com.sun.fortress.nodes.BaseType], walk(getWhereClause).asInstanceOf[Option[com.sun.fortress.nodes.WhereClause]])
+-         case STry(getInfo, getBody, getCatchClause, getForbidClause, getFinallyClause) =>
+-             STry(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getBody).asInstanceOf[com.sun.fortress.nodes.Block], walk(getCatchClause).asInstanceOf[Option[com.sun.fortress.nodes.Catch]], walk(getForbidClause).asInstanceOf[List[com.sun.fortress.nodes.BaseType]], walk(getFinallyClause).asInstanceOf[Option[com.sun.fortress.nodes.Block]])
+-         case STryAtomicExpr(getInfo, getExpr) =>
+-             STryAtomicExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getExpr).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case STupleExpr(getInfo, getExprs, getVarargs, getKeywords, isInApp) =>
+-             STupleExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getExprs).asInstanceOf[List[com.sun.fortress.nodes.Expr]], walk(getVarargs).asInstanceOf[Option[com.sun.fortress.nodes.Expr]], walk(getKeywords).asInstanceOf[List[com.sun.fortress.nodes.KeywordExpr]], walk(isInApp).asInstanceOf[Boolean])
+-         case STupleType(getInfo, getElements, getVarargs, getKeywords) =>
+-             STupleType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getElements).asInstanceOf[List[com.sun.fortress.nodes.Type]], walk(getVarargs).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getKeywords).asInstanceOf[List[com.sun.fortress.nodes.KeywordType]])
+-         case STypeAlias(getInfo, getName, getStaticParams, getTypeDef) =>
+-             STypeAlias(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getStaticParams).asInstanceOf[List[com.sun.fortress.nodes.StaticParam]], walk(getTypeDef).asInstanceOf[com.sun.fortress.nodes.Type])
+-         case STypeArg(getInfo, isLifted, getTypeArg) =>
+-             STypeArg(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(isLifted).asInstanceOf[Boolean], walk(getTypeArg).asInstanceOf[com.sun.fortress.nodes.Type])
+-         case STypeInfo(getSpan, isParenthesized, getStaticParams, getWhereClause) =>
+-             STypeInfo(walk(getSpan).asInstanceOf[com.sun.fortress.nodes_util.Span], walk(isParenthesized).asInstanceOf[Boolean], walk(getStaticParams).asInstanceOf[List[com.sun.fortress.nodes.StaticParam]], walk(getWhereClause).asInstanceOf[Option[com.sun.fortress.nodes.WhereClause]])
+-         case STypecase(getInfo, getBindExpr, getClauses, getElseClause) =>
+-             STypecase(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getBindExpr).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getClauses).asInstanceOf[List[com.sun.fortress.nodes.TypecaseClause]], walk(getElseClause).asInstanceOf[Option[com.sun.fortress.nodes.Block]])
+-         case STypecaseClause(getInfo, getName, getMatchType, getBody) =>
+-             STypecaseClause(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[Option[com.sun.fortress.nodes.Id]], walk(getMatchType).asInstanceOf[com.sun.fortress.nodes.TypeOrPattern], walk(getBody).asInstanceOf[com.sun.fortress.nodes.Block])
+-         case SUnionType(getInfo, getElements) =>
+-             SUnionType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getElements).asInstanceOf[List[com.sun.fortress.nodes.Type]])
+-         case SUnitArg(getInfo, isLifted, getUnitArg) =>
+-             SUnitArg(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(isLifted).asInstanceOf[Boolean], walk(getUnitArg).asInstanceOf[com.sun.fortress.nodes.UnitExpr])
+-         case SUnitBinaryOp(getInfo, isParenthesized, getLeft, getRight, getOp) =>
+-             SUnitBinaryOp(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(isParenthesized).asInstanceOf[Boolean], walk(getLeft).asInstanceOf[com.sun.fortress.nodes.UnitExpr], walk(getRight).asInstanceOf[com.sun.fortress.nodes.UnitExpr], walk(getOp).asInstanceOf[com.sun.fortress.nodes.Op])
+-         case SUnitConstraint(getInfo, getName) =>
+-             SUnitConstraint(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id])
+-         case SUnitDecl(getInfo, isSi_unit, getUnits, getDimType, getDefExpr) =>
+-             SUnitDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(isSi_unit).asInstanceOf[Boolean], walk(getUnits).asInstanceOf[List[com.sun.fortress.nodes.Id]], walk(getDimType).asInstanceOf[Option[com.sun.fortress.nodes.Type]], walk(getDefExpr).asInstanceOf[Option[com.sun.fortress.nodes.Expr]])
+-         case SUnitRef(getInfo, isParenthesized, getName) =>
+-             SUnitRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(isParenthesized).asInstanceOf[Boolean], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id])
+-         case SUnknownFixity =>
+-             SUnknownFixity
+-         case SUnknownType(getInfo) =>
+-             SUnknownType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo])
+-         case SUnparsedTransformer(getInfo, getTransformer, getNonterminal) =>
+-             SUnparsedTransformer(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getTransformer).asInstanceOf[String], walk(getNonterminal).asInstanceOf[com.sun.fortress.nodes.Id])
+-         case SVarDecl(getInfo, getLhs, getInit) =>
+-             SVarDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getLhs).asInstanceOf[List[com.sun.fortress.nodes.LValue]], walk(getInit).asInstanceOf[Option[com.sun.fortress.nodes.Expr]])
+-         case SVarRef(getInfo, getVarId, getStaticArgs, getLexicalDepth) =>
+-             SVarRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getVarId).asInstanceOf[com.sun.fortress.nodes.Id], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]], walk(getLexicalDepth).asInstanceOf[Int])
+-         case SVarType(getInfo, getName, getLexicalDepth) =>
+-             SVarType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getLexicalDepth).asInstanceOf[Int])
+-         case SVoidLiteralExpr(getInfo, getText) =>
+-             SVoidLiteralExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getText).asInstanceOf[String])
+-         case SWhereBinding(getInfo, getName, getSupers, getKind) =>
+-             SWhereBinding(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getSupers).asInstanceOf[List[com.sun.fortress.nodes.BaseType]], walk(getKind).asInstanceOf[com.sun.fortress.nodes.StaticParamKind])
+-         case SWhereClause(getInfo, getBindings, getConstraints) =>
+-             SWhereClause(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getBindings).asInstanceOf[List[com.sun.fortress.nodes.WhereBinding]], walk(getConstraints).asInstanceOf[List[com.sun.fortress.nodes.WhereConstraint]])
+-         case SWhereCoerces(getInfo, getLeft, getRight, isCoerces, isWidens) =>
+-             SWhereCoerces(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getLeft).asInstanceOf[com.sun.fortress.nodes.Type], walk(getRight).asInstanceOf[com.sun.fortress.nodes.Type], walk(isCoerces).asInstanceOf[Boolean], walk(isWidens).asInstanceOf[Boolean])
+-         case SWhereEquals(getInfo, getLeft, getRight) =>
+-             SWhereEquals(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getLeft).asInstanceOf[com.sun.fortress.nodes.Id], walk(getRight).asInstanceOf[com.sun.fortress.nodes.Id])
+-         case SWhereExtends(getInfo, getName, getSupers) =>
+-             SWhereExtends(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getSupers).asInstanceOf[List[com.sun.fortress.nodes.BaseType]])
+-         case SWhereTypeAlias(getInfo, getAlias) =>
+-             SWhereTypeAlias(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getAlias).asInstanceOf[com.sun.fortress.nodes.TypeAlias])
+-         case SWhile(getInfo, getTestExpr, getBody) =>
+-             SWhile(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getTestExpr).asInstanceOf[com.sun.fortress.nodes.GeneratorClause], walk(getBody).asInstanceOf[com.sun.fortress.nodes.Do])
+-         case SWhitespaceSymbol(getInfo, getS) =>
+-             SWhitespaceSymbol(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getS).asInstanceOf[String])
+-         case S_InferenceVarType(getInfo, getName, getId) =>
+-             S_InferenceVarType(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.TypeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.Id], walk(getId).asInstanceOf[_root_.java.lang.Object])
+-         case S_RewriteFnApp(getInfo, getFunction, getArgument) =>
+-             S_RewriteFnApp(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getFunction).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getArgument).asInstanceOf[com.sun.fortress.nodes.Expr])
+-         case S_RewriteFnOverloadDecl(getInfo, getName, getFns, getType) =>
+-             S_RewriteFnOverloadDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getName).asInstanceOf[com.sun.fortress.nodes.IdOrOp], walk(getFns).asInstanceOf[List[com.sun.fortress.nodes.IdOrOp]], walk(getType).asInstanceOf[Option[com.sun.fortress.nodes.Type]])
+-         case S_RewriteFnRef(getInfo, getFnExpr, getStaticArgs) =>
+-             S_RewriteFnRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getFnExpr).asInstanceOf[com.sun.fortress.nodes.Expr], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
+-         case S_RewriteFunctionalMethodDecl(getInfo, getFunctionalMethodNames) =>
+-             S_RewriteFunctionalMethodDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getFunctionalMethodNames).asInstanceOf[List[String]])
+-         case S_RewriteObjectExpr(getInfo, getHeader, getImplicitTypeParameters, getGenSymName, getStaticArgs) =>
+-             S_RewriteObjectExpr(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getHeader).asInstanceOf[com.sun.fortress.nodes.TraitTypeHeader], walk(getImplicitTypeParameters).asInstanceOf[Map[String, com.sun.fortress.nodes.StaticParam]], walk(getGenSymName).asInstanceOf[String], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
+-         case S_RewriteObjectExprDecl(getInfo, getObjectExprs) =>
+-             S_RewriteObjectExprDecl(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ASTNodeInfo], walk(getObjectExprs).asInstanceOf[List[com.sun.fortress.nodes._RewriteObjectExpr]])
+-         case S_RewriteObjectExprRef(getInfo, getGenSymName, getStaticArgs) =>
+-             S_RewriteObjectExprRef(walk(getInfo).asInstanceOf[com.sun.fortress.nodes.ExprInfo], walk(getGenSymName).asInstanceOf[String], walk(getStaticArgs).asInstanceOf[List[com.sun.fortress.nodes.StaticArg]])
+-         case xs:List[_] => xs.map(walk _)
+-         case xs:Option[_] => xs.map(walk _)
+-         case _ => node
+-
+-    }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingChecker.scala
+deleted file mode 100644
+index fa07717b31..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingChecker.scala
++++ /dev/null
+@@ -1,157 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2010,2011, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.scala_src.overloading
+-import _root_.java.util.ArrayList
+-import _root_.java.util.{List => JavaList}
+-import _root_.java.util.{Set => JavaSet}
+-import edu.rice.cs.plt.collect.Relation
+-import edu.rice.cs.plt.tuple.{Option => JavaOption}
+-import edu.rice.cs.plt.tuple.{Pair => JavaPair}
+-import edu.rice.cs.plt.collect.Relation
+-import edu.rice.cs.plt.collect.IndexedRelation
+-import com.sun.fortress.compiler.GlobalEnvironment
+-import com.sun.fortress.compiler.index._
+-import com.sun.fortress.exceptions.InterpreterBug.bug
+-import com.sun.fortress.exceptions.StaticError
+-import com.sun.fortress.exceptions.TypeError
+-import com.sun.fortress.nodes._
+-import com.sun.fortress.nodes_util.MultiSpan
+-import com.sun.fortress.nodes_util.NodeFactory
+-import com.sun.fortress.nodes_util.NodeUtil
+-import com.sun.fortress.nodes_util.Span
+-import com.sun.fortress.parser_util.IdentifierUtil
+-import com.sun.fortress.scala_src.nodes._
+-import com.sun.fortress.scala_src.typechecker.TraitTable
+-import com.sun.fortress.scala_src.types.TypeAnalyzer
+-import com.sun.fortress.scala_src.useful._
+-import com.sun.fortress.scala_src.useful.Lists._
+-import com.sun.fortress.scala_src.useful.Options._
+-import com.sun.fortress.scala_src.useful.STypesUtil._
+-import com.sun.fortress.scala_src.useful.Sets._
+-import com.sun.fortress.scala_src.useful.Maps._
+-import com.sun.fortress.scala_src.useful.Iterators._
+-
+-
+-/* Checks the set of overloadings in a compilation unit. Must be run after typechecking
+- * since return types must be inferred.
+- * TODO : Rename this FunctionalChecker
+- */
+-
+-class OverloadingChecker(current: CompilationUnitIndex,
+-                         global: GlobalEnvironment,
+-                         errors: List[StaticError] = List())
+-                         (analyzer: TypeAnalyzer = TypeAnalyzer.make(new TraitTable(current, global))) {
+-  
+-  def extend(params: List[StaticParam], where: Option[WhereClause]) = 
+-    new OverloadingChecker(current, global, errors)(analyzer.extend(params, where))
+-    
+-  def check(): JavaList[StaticError] = toJavaList(checkFunctions ++ checkMethods)
+-  
+-  private def checkFunctions(): List[StaticError] = {
+-    val compFnRel = current.functions
+-    // Create a map from function names to sets of function indices
+-    val compFns = toSet(compFnRel.firstSet).flatMap(isDeclaredName).map{
+-      f => (f, toSet(compFnRel.matchFirst(f).asInstanceOf[JavaSet[Functional]]))
+-    }
+-    val imports = toListFromImmutable(current.ast.getImports)
+-    val explicitImports = imports.flatMap{
+-      case SImportNames(_, _, api, aliases) =>
+-        aliases.flatMap{
+-          case SAliasedSimpleName(_,name: IdOrOp, Some(alias: IdOrOp)) =>
+-            Some((alias, getFunctions(api, name)))
+-          case SAliasedSimpleName(_, name: IdOrOp, None) => Some(name)
+-            Some((name, getFunctions(api, name)))
+-          case _ => None
+-        }
+-      case _ => List()
+-    }
+-    val explicitFns = (compFns ++ explicitImports).groupBy(_._1.getText).view.mapValues{x =>
+-      val (ids, fns) = x.unzip
+-      (ids, fns.flatMap(y => y))
+-    }.toMap
+-    
+-    val importStar = imports.flatMap{isImportStar}
+-    
+-    // TODO: Crawl component to get all of the function references so I can check implicit imports properly
+-    
+-    val allFns = explicitFns.map{
+-      case (name, (ids, fns)) =>
+-        val implicitFns = importStar.flatMap{
+-          case SImportStar(_, _, api, excepts) if !excepts.exists(_.asInstanceOf[IdOrOp].getText == name) =>
+-            ids.flatMap(getFunctions(api, _))
+-          case _ =>
+-            Set[Functional]()
+-        }
+-        (ids, fns ++ implicitFns)
+-    }
+-    implicit val checkingMethods = false
+-    allFns.flatMap(checkOverloadingRules).toList
+-  }
+-
+-  private def checkMethods(): List[StaticError] = {
+-    // overloading rules
+-    // abstract methods
+-    // getters/setters
+-    // no new functional methods
+-    val typesInCompilationUnit = current.typeConses.values
+-    typesInCompilationUnit.flatMap{
+-      case t: ObjectTraitIndex => List()
+-      case t: ProperTraitIndex => List()
+-      case _ => List()
+-    }.toList
+-  }
+-  
+-  private def checkOverloadingRules(idsAndFns: (Set[IdOrOp], Set[Functional]))(implicit checkingMethods: Boolean): List[StaticError] = {
+-    val (ids, fns) = idsAndFns
+-    noDuplicatesRule(fns) ++ meetRule(fns) ++ returnTypeRule(fns)
+-  }
+-  
+-  private def noDuplicatesRule(fns: Set[Functional])(implicit checkingMethods: Boolean): List[StaticError] = List()
+-  private def meetRule(fns: Set[Functional])(implicit checkingMethods: Boolean): List[StaticError] = List()
+-  private def returnTypeRule(fns: Set[Functional])(implicit checkingMethods: Boolean): List[StaticError] = List()
+-
+-  
+-  private def checkGetterSetters(): List[StaticError] = List()
+-  private def checkAbstractMethods(): List[StaticError] = List()
+-  private def noNewFunctionalMethods(): List[StaticError] = List()
+-  
+-  private def isDeclaredName(f: IdOrOpOrAnonymousName): Option[IdOrOp] = f match {
+-    case i@SId(_,_,str) if IdentifierUtil.validId(str) => Some(i)
+-    case o@SOp(_,_,str,_,_) if NodeUtil.validOp(str) => Some(o) 
+-    case _ => None
+-  }
+-  
+-  private def isImportStar(i: Import): Option[ImportStar] = i match {
+-    case s: ImportStar => Some(s)
+-    case _ => None
+-  }
+-  
+-  private def isArrow(v: Variable): Set[Functional] = v match {
+-    case d@SDeclaredVariable(lvalue) =>
+-      toOption(lvalue.getIdType) match {
+-        case Some(a: ArrowType) => Set(new DummyVariableFunction(d))
+-        case _ => Set()
+-      }
+-    case _ => Set()
+-  }
+-  
+-  private def getFunctions(api: APIName, id: IdOrOp): Set[Functional] = 
+-    getFunctions(global.lookup(api), id, false)
+-  
+-  private def getFunctions(cUnit: CompilationUnitIndex, id: IdOrOp, onlyConcrete: Boolean): Set[Functional] = {
+-    val fns = toSet(cUnit.functions.matchFirst(id)).filter(!onlyConcrete || _.body.isSome)
+-    val vars = cUnit.variables
+-    val mArrowVar = if (vars.containsKey(id)) isArrow(vars.get(id)) else Set()
+-    fns ++ mArrowVar
+-  }
+-
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/KindEnvWalker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/KindEnvWalker.scala
+deleted file mode 100644
+index 85bb3bb026..0000000000
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/KindEnvWalker.scala
++++ /dev/null
+@@ -1,55 +0,0 @@
+-/*******************************************************************************
+-    Copyright 2009,2010, Oracle and/or its affiliates.
+-    All rights reserved.
+-
+-
+-    Use is subject to license terms.
+-
+-    This distribution may include materials developed by third parties.
+-
+- ******************************************************************************/
+-
+-package com.sun.fortress.scala_src.useful
+-
+-import com.sun.fortress.nodes._
+-import com.sun.fortress.nodes_util.{NodeUtil => NU}
+-import com.sun.fortress.scala_src.nodes._
+-import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
+-import com.sun.fortress.scala_src.useful.Lists._
+-
+-/**
+- * Walk an AST, maintaining the correct kind environment. Any node that
+- * introduces static parameters will change the kind environment, so client
+- * code (subclasses of this class) can inject code to be executed with that env.
+- */
+-class KindEnvWalker extends Walker {
+-
+-  /** The kind environment at the current node in the tree. */
+-  protected var env: KindEnv = KindEnv.makeFresh
+-
+-  /**
+-   * Walk the tree, extending the kind environment with static parameters where
+-   * they are introduced.
+-   */
+-  override def walk(node: Any) = node match {
+-    case d:FnDecl =>
+-      withStaticParams(toListFromImmutable(NU.getStaticParams(d)), super.walk(d))
+-    case d:TraitObjectDecl =>
+-      withStaticParams(toListFromImmutable(NU.getStaticParams(d)), super.walk(d))
+-    case _ => super.walk(node)
+-  }
+-
+-  /**
+-   * Evaluate the body code in the environment extended with the given static
+-   * params. Capture the current environment, extend it, evaluate the body with
+-   * the extended environment, restore the original environment, and return the
+-   * evaluated result.
+-   */
+-  private def withStaticParams(sparams: List[StaticParam], body: => Any): Any = {
+-    val currentEnv = env
+-    env = env.extend(sparams)
+-    val result = body
+-    env = currentEnv
+-    result
+-  }
+-}
+diff --git a/ProjectFortress/src/com/sun/fortress/tests/unit_tests/MethodSizeJUTest.java b/ProjectFortress/src/com/sun/fortress/tests/unit_tests/MethodSizeJUTest.java
+index 27e816dcde..b4805dedef 100644
+--- a/ProjectFortress/src/com/sun/fortress/tests/unit_tests/MethodSizeJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/tests/unit_tests/MethodSizeJUTest.java
+@@ -44,8 +44,6 @@ public class MethodSizeJUTest extends TestCase {
+                "the disambiguator, on both paths");
+         listed("com.sun.fortress.scala_src.typechecker.impls.Misc.checkExprMisc", 12893,
+                "the compiled checker, at each expression that Dispatch sends to checkExprMisc");
+-        listed("com.sun.fortress.scala_src.linker.HygienicRenamer.walk", 11599,
+-               "nothing: no code of the tree constructs a HygienicRenamer");
+         listed("com.sun.fortress.useful.MagicNumbers.<clinit>", 16677,
+                "the class's initializer, once");
+         listed("com.sun.fortress.numerics.DirectedRoundingTestData.make_double_divide_data", 21975,
+diff --git a/explorations/coordinator/tools/huge-methods.known b/explorations/coordinator/tools/huge-methods.known
+index 2b2726238f..a616960618 100644
+--- a/explorations/coordinator/tools/huge-methods.known
++++ b/explorations/coordinator/tools/huge-methods.known
+@@ -7,6 +7,5 @@ com/sun/fortress/parser/Fortress pCharLiteralContent$1
+ com/sun/fortress/parser/preparser/PreFortress pCharLiteralContent$1
+ com/sun/fortress/parser/templateparser/TemplateParser pCharLiteralContent$1
+ com/sun/fortress/scala_src/disambiguator/ExprDisambiguator walk
+-com/sun/fortress/scala_src/linker/HygienicRenamer walk
+ com/sun/fortress/scala_src/typechecker/impls/Misc checkExprMisc
+ com/sun/fortress/useful/MagicNumbers <clinit>
