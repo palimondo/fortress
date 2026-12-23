@@ -1,0 +1,3 @@
+tests=XXXReferenceBesideArgument
+compile
+compile_err_contains=Unbound type: T
