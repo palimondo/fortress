@@ -295,6 +295,10 @@ object SNodeUtil {
     checker.found
   }
   
+  /** How far the count of the fresh names is, for KindEnv.openedSoFar and giveBackOpened. */
+  def freshNamesSoFar: Int = freshNameCounter
+  def countFreshNamesFrom(n: Int): Unit = freshNameCounter = n
+
   /**
    * Creates a duplicate of `x` with a fresh name within `node`. Repeatedly
    * creates a duplicate of `x` with a fresh name, checking if it exists within
