@@ -554,7 +554,7 @@ The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and
 
 ## 8. Decisions
 
-Decided in the talk of 2026-12-23, 16:35 to 18:05 UTC, and being built by one worker on the branch `wip/workflow-2026-12-23`. The curator sees its result before it lands: the files of the roles' texts, the judge's first, and each cut sentence that carried a rule of theirs. The trials that need the Workflow tool are the coordinator's to run, before the first launch.
+Decided in the talk of 2026-12-23, 16:35 to 18:05 UTC, built the same day on the branch `wip/workflow-2026-12-23`, and landed on `main` that evening, but for the one change of the build file (8.16). What was built, step by step, and what is still to be shown: `evidence/10-build/NOTES.md`. What has to be true before the first launch: the manual, `coordinator/climb-batch-workflow.md`, "Before the launch".
 
 ### 8.1 The defects to repair before the next launch
 
@@ -619,6 +619,12 @@ See 8.15: measured after the next batch.
 ### 8.12 What stays as it is, and why
 
 The one full gate at the end of a batch, with every test in it; the limit of 120 seconds for a compile (8.3); a worker and a skeptic for each rung, also for a finished patch (8.14); four agents at once (8.9). The phone gets no second file: a launch writes the batch and its number of rungs into the state file that the curator's widget reads (review-queue item 674, answered at 17:57 UTC).
+
+### 8.16 The four rules that leave, and the judge's text
+
+The coordinator put the four into the chat at 19:00 UTC on 2026-12-23, each with what does its work now, and the curator answered at 19:01 UTC: "Yes, those four can go". Three of them stand elsewhere: no test's output is compared with an earlier run (P-103, in the `fortress-repo` skill); a decision record for a change of the text (the skill's `specification.md`); the suites at four threads (P-125, in `build.xml`). The fourth, each rung's line for the handover file, goes whole, since the file was retired in October. The same message gave the core of the gate judge's new text, in its own words: a red line is a sign and no proof, a line that is shown to be no fault is cleared and the batch lands, and no change is ordered only to turn the gate green. The curator raised no objection to it. The whole text of the judge and the rules that change are on the page `coordinator/pages/batch-workflow-rules.html`.
+
+By the coordinator's order, only what no gate has to prove landed that evening: the script, the roles' files, the tools with their tests, the manual and these notes. The patch `D`, `testFast`'s longest track first, changes `build.xml`. It waits on the branch `wip/testfast-longest-track-first` for the rehearsal of the next batch, which puts all patches on one tree.
 
 ## 9. What was not studied
 

@@ -13,8 +13,8 @@ refusalVerdict), on the compiled path's two commands: the compile stands for wal
   own asserts pass compiled.
 The lines it prints, tab-separated, each with its library and program:
 - LISTED and CANDIDATES: the counts.
-- FAIL: a listed program that fails, with its reason; MISSING: a listed program with no result (its driver
-  stopped). Each is red, unless a [declared] argument names the program: then it prints LEAVES, and the
+- FAIL: a listed program that fails, with its reason; MISSING: a listed program with no result, since its driver
+  stopped or the system killed the program for memory. Each is red, unless a [declared] argument names the program: then it prints LEAVES, and the
   program leaves the list. A declared program that passes prints DECLARED-PASS and stays.
 - RENAMED: a listed program whose file is no longer in the tree and that <work-dir>/renames.tsv ("old<TAB>new",
   run.sh's) maps to a file that is: it is judged under its new name, at its listed library, and its line follows
@@ -26,7 +26,8 @@ The lines it prints, tab-separated, each with its library and program:
   name. Its new name is no candidate.
 - GONE: a listed program whose file is no longer in the tree and that no rename maps leaves the list, not red.
 - JOINS: a candidate that passes joins the list, under the one library where it passes there, else under the
-  prelude. A candidate that fails is only counted.
+  prelude. A candidate that fails is only counted. One with no result under a library, since its driver stopped
+  before it, prints MISSING and is red: nobody has seen what the batch's own program does.
 Writes <out-dir>/verdicts.tsv (program, library, listed or candidate, PASS or FAIL, reason) and
 <out-dir>/list.tsv (the list's "#" lines, then its programs, sorted). Exit 1 when red."""
 import os
@@ -91,13 +92,23 @@ def first(text):
     return pick[:200]
 
 
-def verdict(corpus, base, crc, rrc, comp, run):
-    """('PASS' or 'FAIL', reason) for one row of the driver's results.tsv."""
+def killed(code, seconds, limit):
+    """Exit 137 is a kill: by timeout, which sends one 5 s after the limit, or by the system, whose memory was full."""
+    try:
+        return code == 137 and float(seconds) < limit
+    except ValueError:
+        return False
+
+
+def verdict(corpus, base, crc, rrc, comp, run, cs='', rs=''):
+    """('PASS' or 'FAIL', reason) for one row of the driver's results.tsv; ('MISSING', reason) where the system killed it."""
     name = base[:-4] if base.endswith('.fss') else base
     test = os.path.join(ROOT, 'ProjectFortress', corpus, name + '.test')
     keys = {k: v for k, v in props(test).items() if k.startswith('load_')} if os.path.isfile(test) else {}
     crc = int(crc) if crc.strip() else -1
     rrc = int(rrc) if rrc.strip() else None
+    if killed(crc, cs, 120) or killed(rrc, rs, 60):
+        return 'MISSING', 'no verdict: the system killed its %s, most likely for memory; run it again' % ('compile' if killed(crc, cs, 120) else 'run')
     if keys:
         if crc == 0:
             return 'FAIL', 'compiled, not refused as its .test names'
@@ -135,7 +146,7 @@ def main(argv):
                 continue
             corpus, base, crc, rrc = f[0], f[1], f[3], f[4]
             raw = os.path.join(d, 'raw', corpus, base)
-            res[(corpus + '/' + base, lib)] = verdict(corpus, base, crc, rrc, read(raw + '.compile'), read(raw + '.run'))
+            res[(corpus + '/' + base, lib)] = verdict(corpus, base, crc, rrc, read(raw + '.compile'), read(raw + '.run'), *(f[5:7] + ['', ''])[:2])
     renames = {}
     for line in read(os.path.join(work, 'renames.tsv')).splitlines():
         f = [x.strip() for x in line.split('\t')]
@@ -183,9 +194,13 @@ def main(argv):
     cands = [p for p in cands if p not in mapped]
     joins = []
     for prog in cands:
-        got = {lib: res.get((prog, lib), ('MISSING', 'no result')) for lib in LIBS}
+        got = {lib: res.get((prog, lib), ('MISSING', 'no result: its driver stopped')) for lib in LIBS}
         for lib in LIBS:
             rows.append((prog, lib, 'candidate') + got[lib])
+        gone = [l for l in LIBS if got[l][0] == 'MISSING']
+        if gone:
+            red = True
+            lines.append('MISSING\t%s\t%s\ta program of this batch; %s' % (' and '.join(gone), prog, got[gone[0]][1]))
         lib = next((l for l in LIBS if got[l][0] == 'PASS'), None)
         if lib:
             joins.append((prog, lib))

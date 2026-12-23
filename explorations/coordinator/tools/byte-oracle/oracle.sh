@@ -15,8 +15,8 @@
 #   - explorations/cc64-stress's CC64Mandelbrot and CC64MandelbrotStored, compiled on the one library and run;
 #   - microGPT's three quick checks (C4's MicroGptFlatQuick, the APL program's MicroGptAplQuick, C5's MicroGptQuick),
 #     laid out as ../mg-compiled.sh lays them out, compiled on the one library and run;
-#   - the gate's atomic programs: the ones that the gate's atomic runs compile, read from the batch script's
-#     ATOMIC_COMPILER (compiler_tests/) and ATOMIC_OTHER (other_compiler_tests/), ../../climb-batch-workflow.js, in
+#   - the gate's atomic programs: the ones that the gate's atomic runs compile, read from
+#     ATOMIC_COMPILER (compiler_tests/) and ATOMIC_OTHER (other_compiler_tests/) of ../atomic-runs.sh, in
 #     the gate's order; copied into one folder, compiled there on the compiler's prelude, as the gate compiles them,
 #     one after another into one caches folder that starts as a copy of the side's prelude caches, then each run
 #     once. Each compile has 300 s and each run 120 s, the gate's limits. A program that is not in both trees is
@@ -70,7 +70,7 @@ DRY=0; [ "${1:-}" = -n ] && { DRY=1; shift; }
 [ $# -eq 3 ] || { echo "$USAGE" >&2; exit 2; }
 TOOLS=$(cd "$(dirname "$0")" && pwd)
 OLD=$TOOLS/../old-fortress.sh
-WF=$TOOLS/../../climb-batch-workflow.js
+WF=$TOOLS/../atomic-runs.sh
 built () { [ -x "$1/bin/fortress" ] && [ -e "$1/ProjectFortress/build/com/sun/fortress/Shell.class" ]; }
 BASEB=$(realpath -e "$1" 2>/dev/null) && built "$BASEB" || { echo "oracle: $1 is not a built tree" >&2; exit 2; }
 HEAD=$(realpath -e "$2" 2>/dev/null) && built "$HEAD" || { echo "oracle: $2 is not a built tree" >&2; exit 2; }
@@ -79,7 +79,7 @@ case "$W/" in "$BASEB"/*) echo "oracle: $W is inside the base build $BASEB" >&2;
 [ "$BASEB" != "$HEAD" ] || { echo "oracle: the base build and the tree are one folder" >&2; exit 2; }
 
 # The gate's atomic programs, "folder/name" under ProjectFortress/, in the gate's order: those in both trees.
-atomic_names () { sed -n "s/^const $1 = '\([A-Za-z0-9_ ]*\)'\$/\1/p" "$WF" 2>/dev/null; }
+atomic_names () { sed -n "s/^$1=\"\([A-Za-z0-9_ ]*\)\".*/\1/p" "$WF" 2>/dev/null; }
 AC=$(atomic_names ATOMIC_COMPILER) AO=$(atomic_names ATOMIC_OTHER)
 [ -n "$AC" ] && [ -n "$AO" ] || { echo "oracle: ATOMIC_COMPILER and ATOMIC_OTHER not read from $WF" >&2; exit 2; }
 ATOMIC=()

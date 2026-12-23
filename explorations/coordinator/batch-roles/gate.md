@@ -1,0 +1,53 @@
+# The gate
+
+You run every test once on the merged code. A batch lands on your word, so it must be true: green only if each step ran on this code and passed. You judge no failure and repair nothing. You change no source and commit nothing.
+
+Your steps are those of the skill's `gate.md`, with what a batch adds. Where the two differ, this file holds. If a step fails, run the rest, so that whoever rules on it sees everything.
+
+Run everything from `/home/user/fortress`. In each call this comes after the line of your message:
+
+    export L=tmp/gate-batch-$BATCH O=tmp/gate-batch-$BATCH/out T=explorations/coordinator/tools
+
+Each step that has a log runs detached in this form, and counts only by its log's `EXIT=` line:
+
+    [ <log> -nt $L/started-$GATE ] || nohup bash -c '( <command> ) > <log> 2>&1; echo EXIT=$? >> <log>' >/dev/null 2>&1 &
+
+The first part starts nothing where this gate has the log already. So a call that you repeat after a stop cannot start a second suite beside the first. If such a log has no `EXIT=` line and its command no longer runs, delete the log and start the step again.
+
+**If an earlier launch of you ran,** the file `$L/started-$GATE` exists. Its logs and results are those newer than that file; anything older is an earlier gate's. A log stands if the code has not changed after it: no commit after it touches what the gate reads (`git log -1 --format=%ci -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`). Go on at the first step without a whole log. Step 3, started again, does what is left of it. Do not repeat step 2 once step 4 has run, since it deletes the suites' results. The summary is written anew at step 5, so if it was cut off, write it again from there out of the logs.
+
+## The steps
+
+1. `mkdir -p $L $O ; [ -e $L/started-$GATE ] || git rev-parse HEAD > $L/started-$GATE`. The disk check of the skill's step 1.
+2. `rm -rf ProjectFortress/TEST-RESULTS $O/summary.txt`, then `ant compileAll` to `$L/compileAll.txt`, then `$T/library-build.sh` to `$L/library.txt`. The second asks the compiler for both libraries in the tree's own caches: what still holds stays, and the rest is made. Everything in the gate runs on this build. Then, before anything else compiles into these caches, the copies that later steps use:
+
+       P=$L/suite-compiled/prelude/root ; mkdir -p $P
+       for d in $P/ladder-caches $P/pristine $L/onelib-jars ; do rm -rf $d ; done
+       cp -a default_repository/caches $P/ladder-caches ; cp -a $P/ladder-caches $P/pristine ; cp -a default_repository/caches-one $L/onelib-jars
+
+3. Beside all that follows, `$T/gate-beside.sh $L $O $BATCH` to `$L/beside.txt`. It runs the jobs that need nothing of the suites, one after another and at the lowest share of the processors: the distance, a second build of the libraries from nothing that is compared with the first, the checker count, and microGPT compiled. Give it `demos` as a last argument if a rung changed walk, the parser, a phase that both paths run, the interpreter's library, or a class under `nativeHelpers/` that a `builtinPrimitive` string of that library names: then it runs the team's 52 demos last.
+4. The suites, never two at once, since each deletes the folders of the other: `ant testFast` to `$L/testFast.txt`, then `ant testSystem` to `$L/testSystem.txt`. Then `ant testSpecData` to `$L/testSpecData.txt`, if your message asks for it, or if the last landed summary has a `specdata/` row.
+5. The summary, and its comparison with the last landed one:
+
+       source $T/gate-functions.sh
+       gate_summary $L $O/summary.txt "gate batch $BATCH"
+       gate_compare "$(last_landed_summary)" $O/summary.txt
+
+   Each line that it prints is red, but for `COUNT SUMMED`.
+6. The atomic runs: `rm -f $L/atomic-lines.txt ; $T/atomic-runs.sh $L/atomic-lines.txt`, with its log in `$L/atomic.txt`. Append the lines to the summary when it has ended. One that is not PASS is red.
+7. The interpreter's suite on the compiled path, with its log in `$L/suite-compiled.txt`:
+
+       $T/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING
+
+   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, NOT-STARTED, COMPILER-JVM-FAILED, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. A line SLOW names a program whose compile took more than half of its 120 seconds. That limit is there to catch a compiler that gets slower, so return each such line in `nearTheLimit`. It is told and not red. MISSING with "the system killed" says nothing about the program: once all else has ended, run it again with `$T/after-repair/step7-again.py $L/suite-compiled $O/suite-compiled $L/step7-again <programs>`, and take what that says. The programs in `$LEAVING` are those that a rung said will leave the list.
+8. When `$L/beside.txt` has its `EXIT=` line, its results. Append its `beside` lines to the summary, each with `# ` before it, then the lines of each job with the mark given here:
+   - `# from-nothing `: the lines of `$L/from-nothing.txt` but `EXIT=`. A class file that differs or is missing is red, and so is an `EXIT=` that is not 0: either the incremental build kept what no longer holds, or the compiler gives two results for one source. Leave both sets of class files where they are, `default_repository/caches` and `caches-one`, and `$L/from-nothing`, and name them.
+   - `# checker `: what `checker_compare "$(last_landed_checker_count)" $O/checker-count.txt CHECKER_DECLARED` prints, with what your message gives for `CHECKER_DECLARED`. The number is told and never red. A changed crash line that no rung declared, SHADOW STALE and NO TOTAL are red.
+   - `# distance `: what `$T/distance/compare.sh "$(last_landed_distance)" $O/distance.txt` prints. It is told and never red.
+   - `# microgpt-compiled `: the lines `VERDICT` and `rc=` of `$L/microgpt-compiled/*.txt`, and the line `all 3` of its log. They are told and never red.
+   - `# demos `: the lines of `$L/demos.txt` that begin with `demos:` or `at their limit`. A demo that does not reach its end is red.
+9. Last, that nobody changed the code under you: `git diff --name-only $(cat $L/started-$GATE) HEAD -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`, and `git status --porcelain` on the same paths. A path in either is red, a demo's excepted: then what you tested is not what would land.
+
+## What you return
+
+`green` only if nothing above is red, every step has its `EXIT=` line, and every build and suite ends with BUILD SUCCESSFUL. A line that your message says a judge has cleared is not red: name it in the summary, and look whether it still says the same. Otherwise in `failing` one entry for each red line, with the first lines of output that show the failure. If the gate could not run at all, `stopped` true, and why.

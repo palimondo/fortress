@@ -6,7 +6,7 @@
 #
 #   tokens written by role: input plus cache-creation tokens, each message counted once by its id, the method of
 #     explorations/coordinator/process-engineering/labor.md and tools/spend.py; the role is the label's first
-#     word (rung, resume, repair, skeptic, skeptic2, judge, gather, review, gate, coldread, commit), a retry
+#     word (rung, resume, repair, skeptic, skeptic2, judge, gather, record, review, gate, coldread, commit), a retry
 #     counted with its role, a repair or judge on the merged tree (label repair:review, judge:gate ...) apart;
 #   first calls: the writes of each agent's first message, and how many started cold (over 30K written by the
 #     harness's part: the first call's cache read under 20K);
@@ -30,7 +30,7 @@ def role_of(label):
     base = re.sub(r':attempt\d+$', '', label)
     parts = base.split(':')
     head = parts[0]
-    if head in ('repair', 'judge') and len(parts) > 1 and parts[1] in ('review', 'gate'):
+    if head in ('repair', 'judge') and len(parts) > 1 and parts[1] in ('review', 'gate', 'gate2'):
         return head + ':merged'
     if head in ('gate2',) or base.startswith('gate:'):
         return 'gate'
@@ -102,7 +102,7 @@ def agent(path):
 def k(n):
     return '%.0fK' % (n / 1000.0) if n < 1e6 else '%.2fM' % (n / 1e6)
 
-ORDER = ['rung', 'resume', 'repair', 'skeptic', 'judge', 'skeptic2', 'gather', 'review', 'judge:merged',
+ORDER = ['rung', 'resume', 'repair', 'skeptic', 'judge', 'skeptic2', 'gather', 'record', 'review', 'judge:merged',
          'repair:merged', 'gate', 'coldread', 'commit']
 
 for run in sys.argv[1:]:

@@ -61,7 +61,8 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
   add FILE --section TITLE   FILE holds one row line, its # cell `?` (or the
                              seven cells after it); numbers it max + 1 and
                              inserts it in that section's table in number
-                             order
+                             order; refuses a line that a row holds already,
+                             as a call sent again after a stop would add it
   note N TEXT [--check]      adds TEXT to row N's notes, before the row's own
                              "full text: history, row N" marker where it has
                              one (`R-N` or the older `row N`), else at their
@@ -895,6 +896,9 @@ def cmd_add(a, p):
         sec = led.section(a.section, exact=True)
         table = sec.row_tables[-1]
         num = max([r.num for r in led.rows] + [0]) + 1
+        same = [r.num for r in led.rows if r.cells and join_cells([''] + list(r.cells[1:])) == join_cells([''] + cells[1:])]
+        if same:
+            raise LedgerError('row %d holds this line already: a call that was repeated after a stop adds nothing' % same[0])
         cells[0] = str(num)
         line = join_cells(cells)
         template_row(line, {r.num for r in led.rows} | {num}, p.root)

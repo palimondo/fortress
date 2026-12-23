@@ -1,0 +1,214 @@
+# The sentences of the roles' old texts, by their numbers in old-sentences.py, and where each stands now: a file of batch-roles/, the message that the script makes, a tool, the skill; or why it goes. An "example" is an old batch's story that stood beside its rule; the rule's own line names the place of the rule.
+E1-E2 E5 E12-E13 E16	message, its head and "This batch"
+E3-E4	message, its head: load the fortress-repo skill. What to read of it is the skill's own rule
+E6-E7 E15	every-role.md, its opening and "How you work"
+E8	every-role.md, "How you work", first point; the counts of climb batch 26 go, an example
+E9	message, on waiting, and tools/wait.sh, which refuses the second wait and says why; climb batch 26's story goes, an example
+E10	every-role.md, "How you work", second point; climb batch 36b's story goes, an example
+E11 E17 E28 E31	headings
+E14	every-role.md, "How you work": the base build and the old code
+E18-E22	every-role.md, "What you may decide"
+E23-E25	every-role.md, "What you may decide": fork, ask, settled fix, form; the count of climb batch 38 goes, an example
+E26-E27	every-role.md, "How you work", on citing; the footer is the skill's
+E29-E30	every-role.md, "How you work", on the scratch
+E32-E34	every-role.md, its last paragraph
+W1-W5 W7-W8 W25 W78 W102-W103	message, and the headings of rung.md
+W6	the skill, SKILL.md: no output compared with an earlier run; waiting is in the message
+W9-W16	rung.md, "Your tree"
+W17-W22	every-role.md, "If you start on work that is already there"; rung.md, "Your tree": which commits are the earlier launch's. The path of the transcript goes: the tree and the logs say what is done
+W23-W24	rung.md, "Your tree": build once where the copy warns; climb batch 38b's story goes, an example
+W26-W31	rung.md, "Your briefing"
+W32-W41 W43	rung-new.md, 1
+W42 W52-W53	message, "Its test is a stage"
+W44-W46	rung-new.md, 2
+W47	rung-new.md, 3
+W48-W49	rung-new.md, 4
+W50-W51 W54-W61	rung-new.md, 5, first point. The commands go: the tools' heads give them. The minutes go, since they were false after each change of the machine
+W62	rung-new.md, 5, first point: the skill's compiler.md holds
+W63 W68	rung-new.md, 6: the skill's tests-writing.md holds both
+W64-W67 W85-W87	rung.md, "What you write", record.md
+W69	rung-new.md, 5, last point
+W70-W73	rung-new.md, 5, second point. That a listed program that fails is red is gate.md, 7
+W74	rung-new.md, 5, third point
+W75-W77	rung.md, "What you write", REPORT.md; the form of a revision is the skill's
+W79-W81	rung.md, "What you write", REPORT.md. The five provenance lines go as a form: what they held is asked for in words, and the historical files are read from the commit
+W82-W84	rung.md, "What you write", record.md
+W88	goes: the handover file was retired in October, and nothing reads the line
+W89-W95	rung.md, "What you write", record.md, "Revival change"
+W96	goes: the skill's specification.md, the form of a change of the text, step 4, asks for it
+W97 W100	rung.md, "What you write": what the worker does not edit
+W98-W99	rung.md, "What you write": a Bash heredoc; the count of refused writes goes, an example
+W101	rung.md, "Your tree"
+W104-W106 W108-W109	rung.md, "What you write"
+W107	rung.md, "What you write", last line
+RR1-RR8 RR15	message, "What you are called for"
+RR9-RR14	rung.md, its last part
+S1 S6-S9 S11 S35 S38 S80 S84 S107	message, and the headings of skeptic.md
+S2-S5	skeptic.md, its opening
+S10 S12-S19	skeptic.md, "First"
+S20-S26	skeptic.md, "First", second paragraph; climb batch 38b's stories go, examples
+S27 S29-S34	tools/agent-steps.sh, which skeptic.md names: the two jq programs stand there
+S28 S36-S37	skeptic.md, "First", last paragraph; the parts of a long output are rung.md's and the tool's own word
+S39-S44	skeptic.md, "Numbers of the checker count or the distance"
+S45-S52	skeptic.md, "Did the test come first?"
+S53-S55	skeptic.md, "Is it the smallest change", and "Mend it" on a trim
+S56-S57	skeptic.md, "Is it where it belongs"
+S58-S60	skeptic.md, "Does each test say what the specification says?"; the form of a test's citations is the skill's; climb batch 36's story goes, an example
+S61-S67	skeptic.md, "Is it right?"
+S68-S69	skeptic.md, "Is it right?", last sentences; climb batch 38b's story goes, an example
+S70-S75	skeptic.md, "Is the record true?"; the two rules on rows stand in rung.md, record.md
+S76	skeptic.md, "Is it where it belongs"
+S77-S78	skeptic.md, "Has a loud failure become a quiet value?"
+S79	skeptic.md, "What to look at", first and fifth question, and "What you write": each answered with its evidence
+S81-S83	skeptic.md, its opening and "Mend it"; every-role.md: what stands is not run again
+S85-S97	skeptic.md, "Mend it"
+S98-S102	skeptic.md, "Mark it contested"
+S103-S104	skeptic.md, "Refuse"
+S105-S106	skeptic.md, "Mark it contested" and "What you write"
+S108-S113	skeptic.md, "What you write"
+S114	skeptic.md, "Mend it", last sentence
+J1-J5 J42-J47 J60	message, and the headings of judge-rung.md and judge-tree.md
+J6-J10	judge-rung.md and judge-tree.md, their openings
+J11-J20	judge-rung.md, the three questions and "Your decision"
+J21-J31	judge-rung.md and judge-tree.md, their last sentence; every-role.md
+J32-J34	judge-tree.md, "If the review sent you"
+J35-J37	judge-tree.md, "If the review sent you", repair and land
+J38-J39 J41	judge-tree.md, "If the gate sent you"
+J40	goes as a list: the gate names its red lines, and the message holds them
+J48-J50 J54-J59	judge-rung.md, "What to read"
+J51-J53	judge-tree.md, "If the gate sent you"
+J61-J64	both judges' texts: the specification is the standard, the decisions bind, what each side had right; that the interpreter is evidence, judge-rung.md alone
+J65	every-role.md, "What you may decide"
+J66-J68	judge-rung.md, "Your decision", last paragraph; judge-tree.md, "Instructions that hold"; climb batch 38's story goes, an example
+J69 J73 J75-J76	both judges' texts, last paragraph
+J70-J72	judge-tree.md, "Instructions that hold": stages-fit.sh. The runs of the two stages by the repair go with the rule on what runs again
+J74	main-tree.md, on index.lock
+G1-G5 V1-V5 T1-T5 R1-R5 L1-L5	main-tree.md
+G6 G31 G37 G85 G99-G100 G105-G106	message, and the headings of gather.md
+G7-G9	gather.md, its opening and "For each rung"; record.md, 8
+G10-G14	gather.md, "First"
+G15-G23	gather.md, "First", last paragraph
+G24-G27	record.md, its opening: no line and no row goes in twice
+G28	main-tree.md, on index.lock
+G29-G30	every-role.md and the message on waiting; climb batch 25's story goes, an example
+G32-G36	gather.md, "The order"
+G38-G43	gather.md, "For each rung", 1 and 2
+G44-G49	record.md, 1 and 2
+G50	gather.md, 3, for a placeholder in a test or a source; record.md, 1, for the others
+G51-G52	record.md, 1, last sentence; climb batch 38c's count goes, an example
+G53	goes: the handover file was retired in October, and nothing reads the line
+G54	record.md, 8, last part
+G55	main-tree.md, last point
+G56	record.md, 7
+G57-G58	record.md, 3
+G59-G70	record.md, 4, and every-role.md, "What you may decide"
+G71-G75	record.md, 5
+G76-G78	gather.md, 4
+G79-G83	gather.md, 5; main-tree.md on the list of paths and the line historical
+G84	main-tree.md: only the landing pushes
+G86-G92	record.md, 6. The two commits of the record are one now
+G93	record.md, 7
+G94-G95	record.md, 8
+G96-G97	tools/gate-beside.sh, which gate.md starts with `demos`, and gate.md, 8: a demo that stops is red. A repair respells one, by the judge's word: repair.md, "What runs again after you"
+G98	record.md, 3
+G101-G104	record.md, last paragraph
+G107	the result's schema
+G108	goes: a sentence without a rule
+V6-V9	reviewer.md, its opening
+V10-V17	reviewer.md, its opening, on an earlier launch
+V18-V20	reviewer.md, "What to read"
+V21	reviewer.md, 1
+V22-V23	reviewer.md, 2, with tools/agent-steps.sh
+V24-V27	reviewer.md, 3; the two rules on rows stand in rung.md
+V28	reviewer.md, 4
+V29-V30	reviewer.md, 6
+V31-V43	reviewer.md, 6, and every-role.md, "What you may decide"
+V44-V49	landing.md, "The batch's programs that step 7 tried and that failed": the landing reads them, since it starts from the gate's result, and the review no longer waits for step 7
+V50-V55	reviewer.md, 5; climb batch 38's story goes, an example
+V56	message
+V57-V60	reviewer.md, "What you do with a finding", first point; climb batch 36's story goes, an example
+V61	reviewer.md, second point
+V62	reviewer.md, third point
+V63	reviewer.md, 4 and third point
+V64	reviewer.md, its opening; main-tree.md
+V65	reviewer.md, last sentence
+T6-T8 T15	gate.md, its opening
+T9-T10	gate.md, its opening, with the form of a detached step
+T11-T14 T16-T24	gate.md, "If an earlier launch of you ran"; every-role.md
+T25-T26	gate.md, 1
+T27-T29 T32	gate.md, 2
+T30-T31 T83-T85 T92-T95	goes: no gate takes a stage's run from a repair any more
+T33-T34	gate.md, 2, by tools/library-build.sh. It asks for the library every time, and no longer only where the build emptied the caches
+T35 T37 T39	gate.md, 4. The copy of the one library's jars comes from the gate's own build, gate.md, 2
+T36	the skill: the suites' threads are set in build.xml
+T38	goes: the compiled check looks for the folder itself
+T40-T46	gate.md, 5
+T47-T69	tools/atomic-runs.sh, the same program; gate.md, 6
+T70-T76	gate.md, 7; which lines are red is judge.py's own word. The batch's programs that fail are read by the landing: landing.md, 6
+T77	message, "What this batch adds to the steps"
+T78-T82 T86-T88	tools/gate-beside.sh and gate.md, 8. The count no longer waits for step 7: it runs beside the suites, and its seconds carry the load that they ran under
+T89-T91	tools/gate-beside.sh and gate.md, 8
+T96-T100	gate.md, "What you return"
+R6-R7 R24-R25 R41 R45 R54 R53 R62 R83 R88	message, and the headings of repair.md
+R8-R21	repair.md, its opening, on an earlier launch; every-role.md
+R22	message, "The briefings of the rungs"
+R23 R26-R28 R42	repair.md, its opening and its last line
+R29-R40	repair.md, "The rest", third point; record.md, 4
+R43-R44	repair.md, "What runs again after you", last point
+R46-R52	repair.md, "What runs again after you": the changed tests and those that import one, by tests-reached.py, in the place of the suites that read them
+R55-R61	repair.md, "What runs again after you", last paragraph
+R63-R67 R68-R69	repair.md, second point, and tools/after-repair/stages-fit.sh, which says what is stale; climb batch 38's story stands in its head
+R70-R82	goes: the whole gate runs after a change of the compiler, so the repair runs neither stage. After a change of a stage's own tools it runs that one: repair.md, third point
+R84-R87	repair.md, "The rest", first point; climb batch 38's story goes, an example
+R89-R94 R97	repair.md, "The rest", second point
+R95-R96	repair.md, "The rest", first point
+L6 L70-L71	message, and the heading of landing.md
+L7-L8	message, "The push" and "After the gate's run"
+L9-L21	landing.md, "If an earlier launch of you ran", and the guards of step 1; every-role.md
+L22-L28	landing.md, 1. How the tool works stands in its head
+L29-L36	tools/gate-beside.sh and gate.md, 8: the gate runs the compiled check now. How the tool works stands in its head
+L37	landing.md, 2
+L38-L42	landing.md, 3
+L43-L46	landing.md, 4, and the message's list of builds
+L47-L49	landing.md, 1 and 2. The push now waits for both checks, with no limit of 10 or 15 minutes
+L50-L52	landing.md, 5
+L53-L56	landing.md, 7; climb batch 31b's story goes, an example
+L57-L62	landing.md, 8
+L63-L65	landing.md, 9
+L66-L68	landing.md, 8, last paragraph
+L69	landing.md, 9, last sentence
+L72	the result's schema
+# A second reader compared the rules below with the new files on the evening of 2026-12-23 and found six conditions lost. Then each row was compared again, by its conditions and exceptions. NOTES.md, section 3, names what was put back, and what of it went out again because the skill or another file that the same agent reads holds it.
+# The rules and decisions of the curator among these sentences: the ids, whether the rule stays, is changed or goes, and the rule with its entry or his word. old-sentences.py --rules prints each with the old sentences.
+rule	E19	stays	P-111, reversible stops do not hold a batch: every-role.md, "What you may decide"
+rule	E20-E22 R89-R94 L66-L68	stays	Only a step that cannot be undone, or that acts against a decision on record, holds the push, and only the curator lifts it; a repair that settles one lifts it too (2026-11-07: "When it was fixed, then it should land."): every-role.md, repair.md, landing.md, 8, and the script
+rule	E23-E25 G59-G70 V31-V43 R29-R40	stays	Only a fork or an ask reaches the curator, an item with one answer left is work, and each question comes once, in plain words, with its default: every-role.md, "What you may decide"; record.md, 4
+rule	E26	stays	No name of an AI model in a file or a commit: every-role.md, "How you work"
+rule	E14-E15 W58 W57	stays	P-104, nothing is built or run twice on the same code, and one base build that every rung copies and nobody runs in: every-role.md, "How you work"
+rule	S66 J61	stays	P-25, the specification is the standard: both judges' texts, and skeptic.md, "Is it right?", if the two paths disagree, the specification answers. That the interpreter is evidence stands in judge-rung.md alone; judge-tree.md and skeptic.md say only what the standard is. That a silent text is a reason to think harder and not to stop: every-role.md, "What you may decide", which leaves an agent only what two defensible answers remain for
+rule	W6	goes from the brief	P-103, the suite's verdict is the check, and no output is compared with an earlier run. It stands in the skill, SKILL.md, "Rules for every task", which every agent loads
+rule	W32-W41 S45-S52 S88-S91	stays	P-102, test first, a pragmatic practice and not a dogma, with the line "Expected failure:" that the skeptic looks for: rung-new.md, 1; rung-patch.md, 1; skeptic.md
+rule	W48-W49 S114	stays	No whole suite and no demos in a rung: the gate runs them once, on the merged code (P-104): rung-new.md, 4; skeptic.md
+rule	W62 S40	stays	P-148, a rung that changes the compiled checker also makes the change fast: rung-new.md, 5, first point, and the skill's compiler.md; skeptic.md, "Numbers of the checker count"
+rule	W79-W81	changed	The five provenance lines at the head of a report. What they held is asked for in words: what was wrong, where, the way that was followed, the decisions with the ways not taken. The passage of the specification that governs the change, or the search that shows none, is asked for by name. The files of the team's tree that a change edits are read from the commit's own list: rung.md, "What you write"; main-tree.md, historical
+rule	W96	goes from the brief	A decision record, where a section asks for one. The skill's specification.md asks for it in every change of the text (P-96); no section of climb batches 40 to 43 named one, and five rungs wrote one
+rule	W98-W99 S109-S110	stays	The curator's way round the refused write of a report, 2026-12-08: a Bash heredoc: rung.md and skeptic.md, "What you write"
+rule	W100 L54-L56 V65	stays	No agent of a batch writes under .claude/, and no rung edits the record's files or the coordinator's tools: rung.md, "What you write"; main-tree.md; landing.md, 7
+rule	S79	stays	The three criteria of the curator, correct, the smallest change that does the job, and no needless slowness, each answered in SKEPTIC.md with its evidence; a slowdown that correctness needs is no fault: skeptic.md, "What to look at" and "What you write"
+rule	S85-S97	stays	The skeptic mends what it finds, and only a contested repair goes to a judge (P-118): skeptic.md, "What you do with a finding"
+rule	J35-J37	stays	The review's judge may land and route where tests and records settle all: judge-tree.md, "If the review sent you"
+rule	J38-J41	changed	The gate's judge could only order a repair, drop or stop. By the curator's word of 2026-12-23 ("And yes, allow the judge to apply common sense reasoning.") it may show that a red line is no fault, and then nothing changes and nothing runs again: judge-tree.md, "If the gate sent you"
+rule	J40 T44 T97-T98 T100	stays	A count of tests that fell is red. It is a sign now, which the judge explains, and no loss is declared up front (2026-12-23): gate.md, 5; judge-tree.md
+rule	R46-R52 R55-R61	changed	After a repair of tests the suites that read them ran again. By the curator's word of 2026-12-23 ("If one test broke, it just repairs that part") the changed tests run again, with those that import one of them: repair.md, "What runs again after you"
+rule	G53 W88	goes	The handover file, retired in October
+rule	G77-G78 G57-G58	stays	P-95, a change of the specification is recorded with its reason, and a text that no decision settles is filed and holds nothing: gather.md, 4; record.md, 3
+rule	G96-G97	changed	P-79, every team demo is kept running: the gate runs the 52 beside its suites, and no longer the gather, on the same conditions as before. A demo whose text breaks a rule that a rung changed on purpose is respelled in the same batch, now by the repair: gate.md, 3 and 8; judge-tree.md; repair.md
+rule	T36	goes from the brief	P-125, the suites at four threads: build.xml pins it, whatever a shell says
+rule	T39 T100	stays	P-124, the specification's examples are a step of the gate, and each has to pass: gate.md, 4
+rule	T33	changed	P-211, no step rests on a clean build: the gate asks the compiler for the library every time, and one build from nothing is only compared with it: gate.md, 2 and 8
+rule	T70 T73-T76	stays	P-103, the interpreter's suite on the compiled path by its own verdicts: gate.md, 7
+rule	T88 T91	stays	P-39, the count and the distance are told and never red: gate.md, 8
+rule	T78-T80	changed	The count ran with nothing beside it, since FACTS keeps its seconds. It runs beside the suites now, and the seconds are kept with the load (P-206: no measurement asks for a quiet machine): gate.md, 8; landing.md, 3
+rule	L22-L28 L36	stays	P-30, each program of the walk check is timed against its own last run, with nothing beside it. That the three take less than two minutes is the tool's own line: landing.md, 1; tools/mg-run.sh
+rule	L35 L49	stays	Both microGPT checks are told and hold nothing: landing.md, 1; gate.md, 8
+rule	L57-L61	stays	One atomic push of the three branches, not piped, and nothing after a refusal: landing.md, 8

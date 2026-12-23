@@ -212,7 +212,12 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(r.lineno, before.section(self.first_bare).rows[-1].lineno + 1)
         self.assertEqual(ledger.Linter(TREE, {x.num for x in led.rows}).lint(r), [])
         self.assertEqual(len(self.read().split('\n')), len(self.text.split('\n')) + 1)
-        self.assertEqual(self.add(section=self.last), top + 2)
+        # The same line again, as when a stop cut the call and it is sent once more: refused, and nothing written.
+        text = self.read()
+        p = self.run_tool('add', self.row_file(GOOD), '--section', self.last, ok=False)
+        self.assertIn('row %d holds this line already' % n, p.stdout + p.stderr)
+        self.assertEqual(self.read(), text)
+        self.assertEqual(self.add(GOOD.replace('(made up', '(also made up'), section=self.last), top + 2)
         self.assertTrue(os.path.exists(os.path.join(self.dir, 'explorations', '.ledger.lock')))
         self.assertFalse(os.path.exists(self.history))
 

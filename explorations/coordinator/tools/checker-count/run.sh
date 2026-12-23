@@ -65,6 +65,12 @@
 #   #cache      whether the overloading checker's memo is on (it is off: above)
 #   #shadow     whether the instrumented copy still matches the tracked StaticChecker
 # test_run.py beside this script tests these readings on canned run outputs.
+#
+# The scratch folder keeps its caches from one run to the next, and nobody empties it: the compiler says which of its
+# entries still hold and checks the rest (POSITIONS.md, P-211). An api that it did not check again keeps its row of the
+# run before, in <scratch-dir>/table.txt. If nothing was checked, that table stands, but only if the same build of the
+# compiler made it: where another build did and the compiler checked nothing, its caches gave a stale answer. Then there is
+# no table, and this exits 1. The out file is removed first, so that no table of an earlier run stands for this one's.
 set -u
 
 STOCK_SHA=db4c3a3b3ef728c4e49108afaf91eecb854b5967906e968bf9a8d7a2ca275b82   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-09
@@ -79,7 +85,9 @@ SCRATCH=${2:-${TMPDIR:-/tmp}/checker-count.$$}
 STOCK=$FH/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java
 OVERLOAD_CACHE=false     # the overloading checker's memo, off: see the header
 
+rm -f "$OUT"
 mkdir -p "$SCRATCH/classes" "$SCRATCH/caches" "$(dirname "$OUT")" || exit 1
+STAMP=$(cat "${COUNT_STAMP:-$FH/ProjectFortress/build/implementation.stamp}" 2>/dev/null)
 CP=$("$FH/bin/fortress_classpath" 2>/dev/null | tail -1)
 if [ -z "$CP" ] ; then echo "checker-count: no classpath from bin/fortress_classpath" >&2 ; exit 1 ; fi
 
@@ -103,6 +111,16 @@ if [ "$RC" = 0 ] && grep -q '^@@PROBE checkComponent ' "$SCRATCH/run.txt" && gre
    && ! grep -q 'has [0-9]* errors\?\.$' "$SCRATCH/run.txt" ; then
     CLEAN=yes
 fi
+# Nothing checked: the run ended well, and the checker was not called.
+if [ "$RC" = 0 ] && grep -q '^### rc=0$' "$SCRATCH/run.txt" && ! grep -q '^@@PROBE check' "$SCRATCH/run.txt" && [ -f "$SCRATCH/table.txt" ] ; then
+    if [ "$STAMP" = "$(cat "$SCRATCH/table.stamp" 2>/dev/null)" ] ; then
+        cp "$SCRATCH/table.txt" "$OUT" ; cat "$OUT"
+        echo "# checker-count: every entry of $SCRATCH/caches still holds, so the table of the run that checked them stands"
+        exit 0
+    fi
+    echo "checker-count: another build of the compiler made the entries of $SCRATCH/caches, and it checked none of them again: a stale answer" >&2
+    exit 1
+fi
 if [ -z "$CLEAN" ] && ! grep -q 'has [0-9]* errors\?\.$' "$SCRATCH/run.txt" ; then
     echo "checker-count: the run printed no error total (rc=$RC); see $SCRATCH/run.txt" >&2
     tail -20 "$SCRATCH/run.txt" >&2 ; exit 1
@@ -125,8 +143,8 @@ if [ "$API_ERRORS" = 0 ] && ! grep -q '^@@PROBE checkComponent ' "$SCRATCH/run.t
 fi
 {
     printf '#api\terrors\n'
-    grep '^@@PROBE checkApi .* -> errors=' "$SCRATCH/run.txt" \
-        | sed -E 's/^@@PROBE checkApi ([^ ]+) -> errors=([0-9]+)$/\1\t\2/' | sort -u
+    { grep '^@@PROBE checkApi .* -> errors=' "$SCRATCH/run.txt" | sed -E 's/^@@PROBE checkApi ([^ ]+) -> errors=([0-9]+)$/\1\t\2/'
+      [ ! -f "$SCRATCH/table.txt" ] || grep -v '^#' "$SCRATCH/table.txt" ; } | awk -F'\t' '!seen[$1]++' | sort -u
     if [ -n "$CLEAN" ] ; then
         printf '#total\t0\n#locations\t0\n'
     elif [ -z "$STOPPED" ] ; then
@@ -149,6 +167,7 @@ fi
     fi
 } > "$OUT"
 
+[ -n "$STOPPED" ] || { cp "$OUT" "$SCRATCH/table.txt" ; echo "$STAMP" > "$SCRATCH/table.stamp" ; }
 cat "$OUT"
 echo "# checker-count: full output $SCRATCH/run.txt, rc=$RC"
 [ -z "$STOPPED" ]
