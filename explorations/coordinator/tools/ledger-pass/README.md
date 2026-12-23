@@ -67,4 +67,4 @@ About 445K tokens written a chunk of 12 rows (370K to 580K): about 37K a row in 
 
 ## The briefs
 
-The five briefs beside the script are the tool's rules. A run gives the workflow data, never rules (`explorations/coordinator/process-engineering/record-landing-workflow.md`, the reuse of the clarity workflow, `18788035c`). Change a brief only at the curator's yes, and the curator's answer to item 265 enters the ledger's template, which the writer reads, not a run's arguments.
+The five briefs beside the script are the tool's rules. A run gives the workflow data, never rules (`explorations/coordinator/tools/record-landing/evidence/record-landing-workflow.md`, the reuse of the clarity workflow, `18788035c`). Change a brief only at the curator's yes, and the curator's answer to item 265 enters the ledger's template, which the writer reads, not a run's arguments.
