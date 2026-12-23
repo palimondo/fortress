@@ -16,7 +16,7 @@
 
 ## In flight (Agent-tool workers, Opus; a compaction leaves them running), at 13:45 UTC
 
-Nothing runs at 14:35 UTC.
+1. **The design of the disk caches again, from the team's design** (his question of 14:39 UTC, after he read the comparison: "Would it make sense to redo that probe in the team's design"): an Opus worker launched at 14:50 UTC, `explorations/reviews/component-store-design-2026-12-23/REPORT.md`. It goes to him before run 2 is planned further.
 
 Done today: the trial of step 7 in one JVM, 52 minutes to about 15 with the same verdicts (the workflow study, section 10, point 10); the review of run 1; run 2's plan; the analysis of `RationalTest` (`explorations/perf-probes/rational-compile/REPORT.md`, on `main` since `1abc4e0540`; phase 2, the optimization, starts when he has read it, worker `a2b7e3d7a24431d1f`); the 19 files back (`54323c51ee`); the harvest of the team's repository, with the comparison of the disk caches for his judgement in its section 1 (`explorations/reviews/repository-harvest-2026-12-23/REPORT.md`; its work folder `/home/user/fortress-harvest`, `54323c51ee` with run 2's seven patches applied and built, serves the refit of `patches/0004`); the harvest of the 17 small files (`explorations/reviews/unused-files-harvest-2026-12-23.md`); the skill rule on the team's code (`ba3bbf8617`); the points of the inventory that needed no word of his (A4 is now review-queue item 716); the inventory of the conversation (`process-engineering/conversation-inventory-2026-12-23/`, page https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k).
 
@@ -25,7 +25,7 @@ Check-in armed: 15:00 UTC `trig_01QdQMnB2nef7c2WFZ9cnowT`; arm the next each tim
 ## Next, in this order
 
 1. He reads the inventory. Its list "Found in no plan and no list" is to be worked off: what needs no word of his, by a worker; the rest is in the lists below.
-2. He judges the two designs of the disk caches (the harvest's section 1).
+2. He judges the two designs of the disk caches, on the new design probe. **The file beside a cache entry is called a fingerprint, by his word of 14:39: "Fingerprint so that we keep the meaning of the record."** So the patches of run 2 (`CacheRecordsJUTest`, the `.rec` files, their comments), section S and every later text take that name; "record" is the project's memory alone.
 3. The talk on the workflow, then its changes. New for it: step 7 with one JVM kept running, and P-150 (`HELD.md`, "For the talk on the workflow").
 4. Run 2 of climb batch 43, on a go of his that names the launch. Before it: `patches/0004` refitted to the restored `ProjectProperties.java` (delete the three `depends` lines by hand; the harvest's section 1.8), section S and the script on the new base, and a new base build, since `/home/user/fortress-base43b` and `f39d660f13` are out of date. If he chooses otherwise at point 2, section S changes with it.
 5. After run 2 one record-landing workflow for both runs, then the revival page. Nothing of the record is brought in line with run 1 before that: `climb-batch-43/RECORD.md`, "Left for the coordinator", lists it.
