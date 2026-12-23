@@ -32,5 +32,5 @@ Which parts of the climb batch workflow can share slow work or run beside each o
 
 1. The reports are brought into one map of constraints.
 2. The coordinator discusses it with the curator: how the workflow came to be, and why.
-3. The redesign is drawn on the map, and each change says which constraint it keeps and which it removes.
+3. The redesign is drawn on the map, and each change says which constraint it keeps and which it removes. It takes in the roles' texts moved out of the batch script into files of their own, so that a correction reaches the agents that start later in a run: `explorations/coordinator/PLAN.md` holds that design since 2026-12-22, and his word of 04:3x on 12-23 places it here: "[Our] rewrite of the workflow now is the opportunity to do it."
 4. `REPORT.md` closes the study.
