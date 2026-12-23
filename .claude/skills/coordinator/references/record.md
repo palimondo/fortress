@@ -132,8 +132,8 @@ Pick the tool by the job:
 
 ## INDEX and the gap ledger
 
-- Give each new note under `explorations/` one line in INDEX. The line says what the note answers and what it found, in the words that a search for it would use.
-- Put a run's working files in an `evidence/` folder beside its results file: its briefs, chunks and checks, and the worker reports that the results draw on. The worker that writes the results file moves them there with `git mv`. Only the results file gets an INDEX line. `check-index.sh` skips evidence folders. Do not add a folder's name to its list to let the folder pass.
+- Give each new note under `explorations/` one line in INDEX, from its header comment. The comment says what the note answers and what it found, in the words that a reader would search for.
+- Put a run's working files in an `evidence/` folder beside its results file: its briefs, chunks and checks, and the worker reports that the results draw on. Have the worker that writes the results file move them there with `git mv`. Only the results file gets an INDEX line. `check-index.sh` skips evidence folders. Do not add a folder's name to its list to let the folder pass.
 - The gap ledger keeps its rows in topic sections. A row keeps its number for good. `explorations/coordinator/tools/ledger.py` is the only way to write it, and its `split` divides a row (`fortress-repo`'s records part). Other views, such as `explorations/apl/lessons.md`, are derived from it.
 - Split a rewrite of the ledger among small workers, each with a slice of rows that it can hold. Run a duplicate search first, as its own step.
 - Ask the curator before you regroup the ledger's rows or derive its views again.
