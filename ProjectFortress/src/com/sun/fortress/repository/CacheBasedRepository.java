@@ -26,9 +26,12 @@ import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.Fn;
+import com.sun.fortress.useful.WholeFile;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -48,6 +51,10 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
     private final DerivedFiles<CompilationUnit> apiTrees;
     private final DerivedFiles<CompilationUnit> componentTrees;
 
+    /* What a component publishes, and what its code has asked of other components, each beside the component's tree. */
+    private final DerivedFiles<ComponentFacts> facts;
+    private final DerivedFiles<List<String>> questions;
+
     public CacheBasedRepository(String _pwd) {
         pwd = _pwd;
         apiTrees = new DerivedFiles<CompilationUnit>(new IOAst(new Fn<TaggedApiName, String>() {
@@ -62,6 +69,39 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
                 return componentFile(name);
             }
         }));
+        facts = new DerivedFiles<ComponentFacts>(new IOBeside<ComponentFacts>(".facts") {
+            public ComponentFacts read(TaggedApiName name) throws IOException {
+                return ComponentFacts.read(file(name));
+            }
+            public void write(TaggedApiName name, ComponentFacts x) throws IOException {
+                x.write(file(name));
+            }
+        });
+        questions = new DerivedFiles<List<String>>(new IOBeside<List<String>>(".questions") {
+            public List<String> read(TaggedApiName name) throws IOException {
+                return Files.readAllLines(file(name).toPath());
+            }
+            public void write(TaggedApiName name, List<String> x) throws IOException {
+                WholeFile.write(file(name), x.isEmpty() ? "" : String.join("\n", x) + "\n");
+            }
+        });
+    }
+
+    /* Texts beside the components' trees. */
+    private abstract class IOBeside<T> implements IO<TaggedApiName, T> {
+        private final String suffix;
+
+        IOBeside(String suffix) {
+            this.suffix = suffix;
+        }
+
+        File file(TaggedApiName name) {
+            return new File(componentFile(name) + suffix);
+        }
+
+        public boolean has(TaggedApiName name) {
+            return file(name).exists();
+        }
     }
 
     private String apiFile(TaggedApiName name) {
@@ -132,9 +172,29 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
     void keep(CompilationUnit tree, Fingerprint madeFrom) throws IOException {
         TaggedApiName name = madeFrom.name(tree.getName());
         boolean component = tree instanceof Component;
+        DerivedFiles<CompilationUnit> trees = component ? componentTrees : apiTrees;
+        if (trees.get(name) == tree) return;   // its code alone was made now
         madeFrom.writeBeside(new File(component ? componentFile(name) : apiFile(name)));
-        (component ? componentTrees : apiTrees).put(name, tree);
+        trees.put(name, tree);
         StoreSweep.sweep(pwd, tree.getName());
+    }
+
+    /** What the component of this name in the store publishes, or null. */
+    ComponentFacts getFacts(TaggedApiName name) {
+        return facts.get(name);
+    }
+
+    void keepFacts(TaggedApiName name, ComponentFacts x) {
+        facts.put(name, x);
+    }
+
+    /** What the code of the component of this name asked of other components when it was made last, or null. */
+    List<String> getQuestions(TaggedApiName name) {
+        return questions.get(name);
+    }
+
+    void keepQuestions(TaggedApiName name, List<String> x) {
+        questions.put(name, x);
     }
 
     public void deleteApi(APIName name) {
@@ -149,6 +209,8 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
     /** Leaves the component's tree to the disk alone, or takes it out of the store. */
     void forget(TaggedApiName name, boolean andTheFileToo) {
         componentTrees.forget(name);
+        facts.forget(name);
+        questions.forget(name);
         if (andTheFileToo) new File(componentFile(name)).delete();
     }
 
@@ -161,6 +223,8 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         }
         apiTrees.clear();
         componentTrees.clear();
+        facts.clear();
+        questions.clear();
     }
 
 

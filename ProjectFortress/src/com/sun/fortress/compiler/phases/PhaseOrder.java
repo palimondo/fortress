@@ -66,6 +66,10 @@ public enum PhaseOrder {
      * More details in com.sun.fortress.compiler.environments.TopLevelEnvGen
      */
     ENVGEN("Environment Generation"),
+    /* Gives the repository the facts that each component publishes, from the tree that its code is made from.
+     * More details in com.sun.fortress.compiler.FactsPublisher
+     */
+    PUBLISH("Publishing of facts"),
     /* Code generation
      * Parallelizability analysis happens in here somewhere, too
      */
@@ -146,8 +150,16 @@ public enum PhaseOrder {
         TYPECHECK,
         DESUGAR,
         OVERLOADREWRITE,
+        PUBLISH,
         CODEGEN
     };
+
+   /* The compiler's phases up to the facts, which need no other component. */
+   static public final PhaseOrder[] factsPhaseOrder =
+        java.util.Arrays.copyOf(compilerPhaseOrder, java.util.Arrays.asList(compilerPhaseOrder).indexOf(CODEGEN));
+
+   /* The phases that are left to a component after those. */
+   static public final PhaseOrder[] codePhaseOrder = { PUBLISH, CODEGEN };
     
 
   
@@ -162,7 +174,8 @@ public enum PhaseOrder {
         Phase phase = new EmptyPhase(env, apis, components, lastModified);
         
         for (int i = 0; i < order.length; i++) {
-            phase = order[i] == CODEGEN ? new CodeGenerationPhase(phase, repository)
+            phase = order[i] == PUBLISH ? new PublishPhase(phase, repository)
+                  : order[i] == CODEGEN ? new CodeGenerationPhase(phase, repository)
                   : order[i].makePhaseOrderHelper(phase);
         }
         

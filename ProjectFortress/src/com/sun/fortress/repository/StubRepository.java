@@ -13,10 +13,10 @@ package com.sun.fortress.repository;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.nodes.APIName;
-import com.sun.fortress.nodes.Component;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 abstract public class StubRepository implements FortressRepository {
@@ -80,15 +80,19 @@ abstract public class StubRepository implements FortressRepository {
         throw new FileNotFoundException("No such component");
     }
 
-    public Component getTree(APIName name) {
-        throw new UnsupportedOperationException();
-    }
-
     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException {
         throw new FileNotFoundException();
     }
 
     public void clear() {
+    }
+
+    public void publish(APIName component, ComponentFacts facts) {
+        throw new UnsupportedOperationException();
+    }
+
+    public List<String> facts(APIName reader, APIName api, String key) {
+        throw new UnsupportedOperationException();
     }
 
 }

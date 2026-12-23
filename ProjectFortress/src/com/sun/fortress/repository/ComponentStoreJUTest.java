@@ -280,11 +280,11 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         }
     }
 
-    /** Every file of the component in the store, with its content. */
+    /** The component's trees and jars in the store and their fingerprints, with their content. */
     private static Map<File, byte[]> store(String component) throws Exception {
         Map<File, byte[]> found = new java.util.TreeMap<File, byte[]>();
         for (File f : new File(ProjectProperties.ANALYZED_CACHE_DIR).listFiles((dir, name) -> name.startsWith(component + "-")))
-            if (!f.getName().endsWith(".facts")) found.put(f, Files.readAllBytes(f.toPath()));
+            if (f.getName().matches(".*\\.(tfs|jar)(\\.fingerprint)?")) found.put(f, Files.readAllBytes(f.toPath()));
         return found;
     }
 

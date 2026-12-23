@@ -15,10 +15,10 @@ import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.APIName;
-import com.sun.fortress.nodes.Component;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -78,18 +78,27 @@ public interface FortressRepository {
     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException, StaticError;
 
     /**
-     * The tree of a component as it stands after its analysis, where the
-     * repository has it, else null.
-     */
-    public Component getTree(APIName name);
-
-    /**
      * True if this API has a foreign implementation.
      *
      * @param name
      * @return
      */
     public boolean isForeign(APIName name);
+
+    /**
+     * Keep the facts that this component publishes, once it has passed its
+     * check and before its code is made.
+     */
+    public void publish(APIName component, ComponentFacts facts);
+
+    /**
+     * What the component that implements this api for the reader publishes
+     * under this key; empty for nothing. The one road to another component's
+     * facts: it makes them, by a check of that component, where the sources
+     * are later than the ones it has, and it writes down the question and the
+     * answer, on which the reader's class files then rest.
+     */
+    public List<String> facts(APIName reader, APIName api, String key);
 
     /**
      * Debugging methods.

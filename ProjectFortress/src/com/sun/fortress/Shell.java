@@ -116,6 +116,10 @@ public final class Shell {
         CURRENT_INTERPRETER_REPOSITORY = g;
     }
 
+    public static FortressRepository getCurrentInterpreterRepository() {
+        return CURRENT_INTERPRETER_REPOSITORY;
+    }
+
     private static GraphRepository specificRepository(Path p, CacheBasedRepository cache ) throws IOException {
         // The compiled path rewrites a builtinPrimitive body naming a helper at the parse; walk loads it itself.
         com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(cache != interpreterCache);
@@ -1289,8 +1293,18 @@ public final class Shell {
                                         Iterable<Api> apis,
                                         Iterable<Component> components,
                                         final long lastModified) throws StaticError {
+        return analyze(null, repository, env, apis, components, lastModified);
+    }
+
+    /* the same, through these phases, or the command's where they are null */
+    public static AnalyzeResult analyze(PhaseOrder[] phases,
+                                        final FortressRepository repository,
+                                        final GlobalEnvironment env,
+                                        Iterable<Api> apis,
+                                        Iterable<Component> components,
+                                        final long lastModified) throws StaticError {
         Phase ph = 
-            PhaseOrder.makePhaseOrder(finalPhaseOrder, repository, env, apis, components, lastModified);
+            PhaseOrder.makePhaseOrder(phases == null ? finalPhaseOrder : phases, repository, env, apis, components, lastModified);
         AnalyzeResult result = ph.run();
         Debug.debug(Debug.Type.FORTRESS, 1, "All phases done");
         return result;
