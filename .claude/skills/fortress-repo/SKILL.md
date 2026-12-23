@@ -96,22 +96,16 @@ HotSpot, the JVM's compiler, then compiles the hot bytecode to machine code. A n
 
 ### The caches
 
-A run keeps the results of its phases in the caches, so that a later run can reuse them. The caches are folders in `default_repository/caches/`, in `default_repository/caches-one/` with `FORTRESS_LIBRARY=one`, or in a private caches folder that a run names. An entry is one file in a cache, made from one source file and what that file depends on. It never changes.
+A run keeps the results of its phases in the caches, so that a later run can reuse them. The caches are folders in `default_repository/caches/`, in `default_repository/caches-one/` with `FORTRESS_LIBRARY=one`, or in a private caches folder that a run names. An entry is one file in a cache, made from one source file and what that file depends on. An entry never changes.
 
 - `interpreter_parsed_cache/`: walk's parsed tree of each file, `X-<hash>.tfi` for an api and `X-<hash>.tfs` for a component.
 - `interpreter_cache/`: walk's tree of each component after the phases. Walk loads it back and interprets it. The entry is a text dump of the tree. It starts `(Component @"`.
-- `analyzed_cache/`: the results of the phases that `fortress compile` reuses, and the jar of each compiled component.
-- `bytecode_cache/`: for each compiled component X, `X.jar`, a link to the jar that the name X means now. A compile or a link of X sets it.
+- `analyzed_cache/`: the results of the phases that `fortress compile` reuses, and each compiled component's jar, `X-<hash>.jar`.
+- `bytecode_cache/`: for each compiled component X, `X.jar`, a symbolic link to the jar of the last compile or link of X.
 
-`<hash>` is a hash of all that the entry was made from. The file `<entry>.fingerprint` beside the entry lists it:
+`<hash>` is a hash of what the entry was made from: the source, every api that it depends on, the imported Java classes, which of the two libraries the run reads, the build, and for a jar what the code took from another component. The file `<entry>.fingerprint` lists these. A compile, or walk, looks whether the entry of that name is there, so no date counts.
 
-- the source, and every api that it depends on;
-- the imported Java classes, the library, the desugaring switches and the build of the implementation;
-- for a jar, also what the code took from another component, such as the body of a numeral's coercion.
-
-A compile, or walk, looks only whether the entry of that name is there, so no date counts. An entry holds no path of its tree, so a copied caches folder serves another tree as it is.
-
-`fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` takes these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the names mean at the run.
+`fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` uses these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the links of `bytecode_cache/` lead to at the run.
 
 `references/build-and-caches.md` says what to make again after an edit, and when the build empties the caches.
 
@@ -202,7 +196,7 @@ Load the parts below that your task touches before you run the query of the reco
 The parts, in the order that work meets them:
 
 - Setting up each call, building, the caches, what to rebuild after an edit: `references/build-and-caches.md`
-- The Bash tool and its timeout, long commands and polling, waits and the prompt cache, stopping processes, interrupts and stops of the session's process, the automatic permission check: `references/session.md`
+- The Bash tool and its timeout, scratch files, long commands and polling, waits and the prompt cache, stopping processes, interrupts and stops of the session's process, the automatic permission check: `references/session.md`
 - The base and its build, worktrees seeded from it, the old code beside the new: `references/worktrees.md`
 - The build failing, JDKs, scalac and ASM traps, generated sources: `references/toolchain.md`
 - The interpreter area: walk's code (`interpreter/`), where a fix of walk belongs, its checks at load, its natives, running programs under walk, the microGPT check: `references/interpreter.md`

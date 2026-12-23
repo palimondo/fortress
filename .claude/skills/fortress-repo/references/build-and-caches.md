@@ -50,7 +50,7 @@ The Fortress code is the library, the tests and the programs: the `.fss` and `.f
 - Walk runs the phases on each component that a run needs. It needs no `fortress compile`.
 - `fortress compile` writes a component's jar. It is for the compiled path's components only: the compiler's library, compiled tests and compiled programs.
 - `fortress run` compiles no Fortress source.
-- A command uses an entry only if it was made from the sources and the build as they stand now (`SKILL.md`, "The caches"). A `touch` makes nothing again. To make P again from the same text, delete its entries, `analyzed_cache/P-*`.
+- A compile, a link and walk use an entry only if it was made from the present sources and build (`SKILL.md`, "The caches"). A `touch` causes no new compile. To make P again from the same text, delete `P-*` in `analyzed_cache/` of the caches folder that you use, and compile P.
 
 After an edit, make again what was built from it:
 
@@ -75,9 +75,9 @@ With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `def
 
 ## The library order
 
-To run a program of your own, `../bin/fortress link P.fss`, from `ProjectFortress/`, replaces the library order and the compile of P. It compiles each component that P needs and that has no entry for its present text, the library's too, and then P. `fortress compile P.fss` compiles only P. With empty caches, run it in the background (`session.md`, "Long commands").
+To run a program of your own, `../bin/fortress link P.fss`, from `ProjectFortress/`, replaces the library order and the compile of P. It compiles each component that P needs, the library's too, if it has no entry for the present sources and build. Then it compiles P. `fortress compile P.fss` compiles only P. With empty caches, run it in the background (`session.md`, "Long commands").
 
-With `FORTRESS_LIBRARY=one`, run `library-build.sh` first (below). `link` then compiles what P needs beyond the one library's fourteen components, such as `System`. Nobody has filled an empty `caches-one` with `link`.
+With `FORTRESS_LIBRARY=one`, run `library-build.sh` first (below). `link` then compiles what P needs beyond the one library's fourteen components, such as `System`.
 
 For compiled tests, run the library order instead of `link`, since `link` compiles CompilerSystem only for a program that imports it. They need it only in these cases:
 
@@ -110,7 +110,7 @@ Run `ant compileAll` from the tree's root. It is the only build: `ProjectFortres
 
 - It makes the parser and the syntax tree again only if their sources changed.
 - javac compiles only the changed Java files and the files that depend on them. scalac runs only if its inputs changed, and then compiles every Scala file.
-- It decides by a stamp whether it deletes the caches. `ProjectFortress/build/implementation.stamp` is a hash of the built implementation, and each caches folder holds the stamp of the build that filled it. At its end, the build keeps `default_repository/caches` and `default_repository/caches-one`, each if its stamp equals the new one, and empties it if not. It does not touch a private caches folder. It prints `Caches <folder> kept` or `Caches <folder> started again, empty`. The comment "The caches and the implementation" in `build.xml` gives the rule.
+- It decides by a stamp whether it deletes the caches. `ProjectFortress/build/implementation.stamp` is a hash of the built implementation, and each caches folder holds the stamp of the build that filled it. At its end, the build keeps `default_repository/caches` and `default_repository/caches-one`, each if its stamp equals the new one, and empties it if not. It does not empty a private caches folder: after a build, `link` your program again there. It prints `Caches <folder> kept` or `Caches <folder> started again, empty`. The comment "The caches and the implementation" in `build.xml` gives the rule.
 - `ant cleanCache` deletes both folders, whatever their stamp.
 - With nothing changed, it takes about 4 s. After an edit, it takes about 25 to 60 s on an idle machine, scalac about 19 s of it, and about 50 to 80 s on a new or cleaned tree. While other agents build, it takes up to about 140 s.
 - After a build that started the caches again, yours or a test target's, `link` your program, or run the library order ("The library order"). After a Java or Scala edit, allow 2 to 3 minutes before a compiled run.
@@ -118,12 +118,12 @@ Run `ant compileAll` from the tree's root. It is the only build: `ProjectFortres
 
 ## After an edit of the library
 
-The compiled path sees a library edit only when the edited component is compiled again. `fortress compile P.fss` never does that for the library under P. `fortress link P.fss` does.
+The compiled path sees a library edit only when the edited component is compiled again.
 
-- If you edited the `.fss` of one of the five library components, and not its `.fsi`: run `fortress compile` on that component only. Programs made by `compile` then run with it. Programs made by `link` keep the old one until you link or compile them again. If you edited the body of a coercion from a numeral, also compile again the programs that hold such a numeral.
-- If you edited the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra: run the whole library order, or `library-build.sh`, because every api depends on these four. Then compile your programs again.
-- If you edited `CompilerSystem.fsi`: compile CompilerSystem only.
-- If you edited any other file of `Library/` or `ProjectFortress/LibraryBuiltin/`: it is walk's library. Do nothing: walk reads it again, and compiled programs do not link it yet.
+- If you edited the `.fss` of one of the five library components, and not its `.fsi`: run `fortress compile` on that component only. Then `link` again each program that you made by `link`. If you edited the body of a coercion from a numeral, also compile again each program that holds such a numeral.
+- If you edited the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra: `link` your program. For compiled tests, run `library-build.sh`. Every api depends on these four.
+- If you edited `CompilerSystem.fsi`: compile CompilerSystem, then the programs that import it.
+- If you edited any other file of `Library/` or `ProjectFortress/LibraryBuiltin/`: walk reads it again by itself. For a program or a test compiled with `FORTRESS_LIBRARY=one`, run `library-build.sh`, and `link` the program again.
 
 ## Symptoms of a skipped step
 
@@ -132,7 +132,7 @@ If you skip the step for your edit, the run shows it:
 - After an edit of a body, the run uses the old code and gives no warning.
 - After an edit of an api, the run stops with `NoSuchMethodError` or `NoClassDefFoundError` on a library member. Examples: `fortress.CompilerBuiltin.println`, `coerce✎ZZ` (the `✎` is part of the name), `fortress/CompilerLibrary$GeneratorZZ32`. Either the program was compiled against an older form of the api, or the run found no library jar. Without the jar, it uses the bootstrap stubs: old class files of the compiler's library that the build compiles from `ProjectFortress/src/fortress/` into `ProjectFortress/build/fortress/`.
 
-If you see either, do the step now: compile the component or the program again, or run the library order. Do not delete the caches to fix it.
+If you see either, `link` the program. For compiled tests, run the library order. Do not delete the caches to fix it.
 
 Two messages look like a skipped step, but usually show a defect:
 
@@ -141,5 +141,5 @@ Two messages look like a skipped step, but usually show a defect:
 
 More facts help you read a run:
 
-- If you delete or overwrite a component's jar, the next compile or link of that component makes it again. A compile of a program looks at no jar of the library. `link` does.
+- If you delete or overwrite a component's jar, the next compile or link of that component makes it again. If a library jar is missing, `link` the program: `compile` does not make it.
 - A compile or link that fails, of a library component or of a program, leaves the last good code in place. Runs use that code, with no warning, until you fix the error and compile again.

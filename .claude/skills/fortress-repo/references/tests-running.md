@@ -19,8 +19,8 @@
 - compiler: `CompilerJUTest` over `ProjectFortress/compiler_tests/` and `parser_tests/`.
 - library: `LibraryJUTest` over `library_tests/`.
 - othercompiler: `OtherCompilerJUTest` over `other_compiler_tests/`.
-- misc: the unit `*JUTest` classes, except `OneLibraryJUTest`. It starts when another track ends.
-- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It starts first. It is the longest, so it sets the total time.
+- misc: the unit `*JUTest` classes, except `OneLibraryJUTest`.
+- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It is the longest, so it sets the total time.
 
 `ant testSystem` runs `SystemJUTest` over `ProjectFortress/tests/`, the interpreter's test folder. It runs its tests in four shards, in a few minutes.
 
@@ -109,7 +109,7 @@ Run interpreter tests (`ProjectFortress/tests/`) from the tree's root, after you
 - It runs the classes in `ProjectFortress/build/` and builds nothing. After you edit Java, Scala or a parser grammar, run `ant compileAll` first. If your tree has no build, seed it or build it as `worktrees.md` says.
 - Give it a scratch directory that holds nothing else. The script deletes the directory when it starts and when it ends.
 - If a test has an `X.test` file (its keys for a refusal at load), name it beside its `X.fss`.
-- It takes 15 to 25 s with an empty cache, mostly to analyse the library, and about 4 s with a filled one. The first call after a new build takes as long as with an empty cache, although its first line says `cache filled`. Name several files in one call to run them in one JVM.
+- It takes 15 to 25 s with an empty cache, mostly to analyse the library, and about 4 s with a filled one. The first call after a new build takes as long as with an empty cache. Name several files in one call to run them in one JVM.
 - It shows the output of passing tests too, and removes the Java stack frames.
 
 To see the whole diagnostic, with its Java stack, run the program directly, from `ProjectFortress/` as the harness does, because an import is looked up in the current directory first:
@@ -138,7 +138,7 @@ To run the same list in one JVM without the script, and without its removal of c
 
     cd ProjectFortress && ../bin/fortress junit compiler_tests/X.test compiler_tests/Y.test
 
-Run all the new files of one test folder together, in one JVM, as the suite does. If a test passes alone and fails beside others, the compiler kept something from one compile to the next. Record that defect, and do not run the test alone instead.
+Run all the new files of one test folder together, in one JVM, as the suite does. If a test passes alone and fails beside others, record that as a defect, with the files of the run. Do not run the test alone instead.
 
 ## One unit-test class, or one track
 

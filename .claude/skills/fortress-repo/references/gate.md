@@ -27,7 +27,7 @@ If it asks, commit your tree, then check whether the newest gate still holds. Th
 Run these steps from the tree's root. Keep the logs of steps 2 to 4 in `tmp/gate/`, as `compileAll.txt`, `library.txt`, `beside.txt`, `testFast.txt`, `testSystem.txt` and `testSpecData.txt`.
 
 1. Read the Avail column of `df -h /`. Warning: deleting `/tmp/fortress*rats` can break other live runs. If the column shows less than 1 GB, delete `/tmp/fortress*rats`, `ProjectFortress/test-tmp` and `ProjectFortress/test-caches`, and read it again. If it still shows less than 500 MB, stop and report.
-2. Run `rm -rf ProjectFortress/TEST-RESULTS tmp/gate && mkdir -p tmp/gate/out`, then `ant compileAll`, then `explorations/coordinator/tools/library-build.sh`. The last compiles what is missing of both libraries. Before anything else compiles into the tree's caches, make the copies that later steps use:
+2. Run `rm -rf ProjectFortress/TEST-RESULTS tmp/gate && mkdir -p tmp/gate/out`, then `ant compileAll`, then `explorations/coordinator/tools/library-build.sh`. The last makes both libraries, and compiles only what changed. Before anything else compiles into the tree's caches, make the copies that later steps use:
 
        P=tmp/gate/suite-compiled/prelude/root ; mkdir -p $P
        cp -a default_repository/caches $P/ladder-caches ; cp -a $P/ladder-caches $P/pristine
@@ -56,7 +56,7 @@ Step 7 runs, on the compiled path, the programs of the interpreter's suite (`Pro
 
 The step also tries, under both libraries, each unlisted program of `ProjectFortress/tests/` whose `.fss` or `.test` file changed since the base. A tried program that passes joins the list; one that fails is only counted. A listed program leaves the list if its `.fss` file is gone, or if it fails and your brief declares that it leaves.
 
-Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 15 minutes. For each library, one JVM compiles all the programs, one after another, with 120 s for each. Then the programs run two at a time, each in a JVM of its own. A program that fails there and passes alone, or the other way round, shows a defect of the compiler. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
+Run it from the tree's root, in the background, with its log in `tmp/gate/suite-compiled.txt` (`session.md`, "Long commands"). It takes about 15 minutes. For each library, one JVM compiles all the programs, one after another, with 120 s for each. Then the programs run two at a time, each in a JVM of its own. If a program's compile gives something else there than alone, the compiler has a defect. Record it. The program's FAIL line stays red. `<base>` is your base. After the four arguments, name each program that your brief declares leaving the list:
 
     explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv \
         <base> tmp/gate/suite-compiled tmp/gate/out/suite-compiled [tests/X.fss ...]
@@ -73,7 +73,7 @@ These are not red by themselves:
 
 - COMPILES: the number and the time of a library's compiles;
 - SLOW: a compile that took more than half of its 120 s;
-- JVM-ENDED: the compiler's JVM died at that program, which fails. A new JVM goes on with the rest.
+- JVM-ENDED: the compiler's JVM ended at that program, as it does when a compile reaches its 120 s. A listed program then has its own FAIL or MISSING line. A new JVM compiles the rest.
 
 A MISSING line can give as its reason that the system killed the program for memory. That says nothing about the program. When all else has ended, run it again, and put the new verdict in the place of the MISSING line in the summary:
 

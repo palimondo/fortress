@@ -19,7 +19,7 @@ The Bash tool stops a call at 120 s, unless the call passes a longer `timeout`, 
 - In an agent, keep every wait under 240 s, and make it the only tool call of its message. This holds even where you are told to send independent calls together. The calls of one message run one after another, and only the request after the last one renews the cache.
 - In the main session, keep every wait under an hour. The main session can also watch a run with the `Monitor` tool.
 
-The folder that Claude Code names as your scratchpad is one folder for the main session and all its agents. Put your scratch in your tree's `tmp/` instead. If you use the scratchpad, make a folder in it that is named for your task. Write only there, and delete only that folder.
+Put your scratch in your tree's `tmp/`. The folder that Claude Code names as your scratchpad is shared by the main session and all its agents. In it, make a folder named for your task. Write only there, and delete only that folder.
 
 ## Long commands
 
