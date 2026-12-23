@@ -552,8 +552,8 @@ II is the one to review closely: whether `QuestionShape` holds all that a choice
 - Two builds compared over a list in one JVM: set the count of opened sizes back before each program (`Compiles.java`), or their names differ for a reason that is not the change's.
 - A change of a kept answer's question needs a program that asks the same refused question twice. The test folders hold almost none.
 
-**What went against the brief.** The byte oracle did not finish (8.4). At about 16:11 UTC a compile of mine ran beside two others of mine, so three JVMs for about a minute. At the end my cleanup deleted other agents' files in the scratchpad that they share; I stopped it after four minutes and told the coordinator. After that my scripts stopped the
-long comparison while anything else of mine ran, but for one short pair at 19:08. The machine was shared all the time, with a load of 8 to 28.
+**What went against the brief.** The byte oracle did not finish (8.4). At about 16:11 UTC a compile of mine ran beside two others of mine, so three JVMs for about a minute. After that my scripts stopped the
+long comparison while anything else of mine ran, but for one short pair at 19:08. The machine was shared all the time, with a load of 8 to 40. At the end my cleanup deleted other agents' files in the scratchpad that they share; I stopped it after four minutes and told the coordinator.
 
 **Questions for the curator:** none.
 
