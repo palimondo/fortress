@@ -2,6 +2,12 @@
 
 # What the checker does, and what it does again
 
+## Where it stands, 2026-12-23
+
+- **The account of the steps, of what is kept and of who pays holds.** The counts are those of the code before climb batch 43. That batch landed the four patches of section 7 (`b82bca83f0`) and took the 82 `=` between two number types out of the library (`82a6177fb4`). So one `=` compares far fewer pairs today.
+- **"What is not kept is the small answers inside one file's check":** the next step keeps them for one component's check and lets them go at its end, with the choice of a declaration cut out into a module of its own (`../perf-probes/rational-compile/`, planned for climb batch 44).
+- Section 5's disk caches: two designs of their repair stand as patches, and the curator chooses (`cache-designs-compared-2026-12-23/`).
+
 ## 1. In short
 
 - **The checker's answers are right, and it asks for them far too often.** At one `n = 7` in a program of ten lines, compiled against the one library, it compares pairs of the 109 declarations of `=` 23,544 times. A second `=` at the same types costs the same again, and asks nothing new.

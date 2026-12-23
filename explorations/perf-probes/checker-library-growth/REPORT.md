@@ -3,9 +3,17 @@ came in (e143d45f00), and what stops it growing so. For the rung that builds the
 fix. Method: the count stage's checker run over one checker's code (e95e207f4e) with four libraries: without the
 four types, with them, with four clones more, and with run 4's rung I2; copies of the checker's sources with
 counters in them, ahead of the build on the class path; four patches, counted and audited in the same way.
-Nothing here lands: the patches are in patches/, the tools in tools/. -->
+The patches are in patches/, the tools in tools/; the first section says what has landed. -->
 
 # The checker's growth with the library's number types
+
+## Where it stands, 2026-12-23
+
+- **All four patches are landed**, climb batch 43's rung Q (`b82bca83f0`), with the two tests that section 8 asks for, `TypeSchemaAnalyzerJUTest` (256 comparisons before, 16 after) and `AnswersMemoJUTest`. The answers are the same: the stage's table and whole output are equal.
+- **The count stage** took 180 s at the last gate before it and 105 s at climb batch 43's (F-240), where the 82 `=` between number types also left the library.
+- Defect 1 of section 9 is R-1673, open; a second one found by the rung is R-1674.
+- **What comes after it:** the checker still asks a call's questions again where one expression holds many calls, as `tests/RationalTest.fss` does. That is `../rational-compile/`, planned for climb batch 44.
+- The numbers below are those of the code before the landing.
 
 ## 1. In short
 

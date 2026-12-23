@@ -1,6 +1,17 @@
-<!-- Where the compiler, the run time, walk and the library favour the library's own types, against P-208: an inventory of 47 places in three classes, the test of a program's own `ZZ128` written as the library writes `ZZ64` and run on both paths, and what to open, in the order of what each place blocks. Written on 2026-12-22 by an Opus worker at the coordinator's brief, on the code of `e95e207f4e` (the built tree /home/user/fortress-base42d; `main` holds the same code). Nothing in the original tree was changed. Programs: `perf-probes/user-zz128/`, all by `run.sh`. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. -->
+<!-- Where the compiler, the run time, walk and the library favour the library's own types, for the question how open the library's ways are to a program's own types: an inventory of 47 places in three classes, the test of a program's own `ZZ128` written as the library writes `ZZ64` and run on both paths, and what to open, in the order of what each place blocks. Written on 2026-12-22 by an Opus worker at the coordinator's brief, on the code of `e95e207f4e` (the built tree /home/user/fortress-base42d; `main` holds the same code). Its first section, of 2026-12-23, says what the curator decided on it and what in it was wrong. Nothing in the original tree was changed. Programs: `perf-probes/user-zz128/`, all by `run.sh`. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. -->
 
 # Special cases for the library's types
+
+## Where it stands, 2026-12-23
+
+- **Its yardstick is no decision.** The review sorts by "P-208", an entry that the coordinator had drawn from the curator's words. The curator declined it on 12-22 ("I cannot sign off on the P208 as you wrote it") and it was removed. What is right in it stands in P-160, P-174, P-190, P-192, P-198 and P-204, each with its limits. So read class (b) as "a rule open to any type could stand here", not as "this must go".
+- **`ZZ128` is a type of the specification** (`Specification/basic/types-vals-vars.tex:600-604`), not only a program's example. In the library it would join `AnyIntegral`'s list, as the small types did, so the closed list does not stand in its way.
+- **The clause `comprises Integral[\I\] where [\I\]` is the revival's**, of 2026-09-23 (`c2b4e2c959`), in the form of the team's comments on other traits. The review had called it the team's.
+- **Question 1, does `AnyIntegral` open:** no, P-44 keeps it closed. The library's lists get a last case for any other whole number instead (R-1625), in climb batch 44.
+- **Question 2, a computed constant at a program's own type:** open, review-queue item 711. It would change P-174, and it is due before the table of representations (rung C1).
+- **`=`** left the inventory: climb batch 43 took the library's 82 declarations between two number types out, and one generic `=` stands in their place (P-165). The counts of names below are from before that.
+- **`SUM` and `PROD`** over a program's number type (R-436) wait for a probe of a sum that starts from its first term.
+- The corrections' ground: `../coordinator/evidence/anyintegral-closed-context-2026-12-22.md`.
 
 ## In short
 
@@ -26,7 +37,7 @@
 
 ## 1. The three classes
 
-The line is P-208's. A place stays if Fortress cannot run on the JVM without it, or if the language itself is defined by it. Everything else in the flexible core goes, also where it blocks nobody today. What a place blocks and what it costs set only the order (section 4).
+The line is the coordinator's reading of that day, which the curator did not take as a decision (the first section). A place stays if Fortress cannot run on the JVM without it, or if the language itself is defined by it. Everything else in the flexible core goes, also where it blocks nobody today. What a place blocks and what it costs set only the order (section 4).
 
 - **(a) necessary.** The specification says the same of a small part of the library: the "Core Library cannot be written in real Fortress" (`Specification/appendices/FAQ.tex`, "The Fortress Core Library and the Fortress Standard Library").
 - **(b) a special case in the core.** The team's own aim is against these: "By defining as much of the language as possible in libraries, our aim is to allow the language to evolve gracefully" (`Specification/preliminaries/overview.tex`, "Features for Library Development").
@@ -108,7 +119,7 @@ A place here is one decision, however many files hold it. I found them by a scan
 
 29. **`SUM` and `PROD` find their zero and one in a list of twelve number types.** For any other type the list ends in `cast[\T\](0)`, which fails. `Library/FortressLibrary.fss:3876-3932`. 2026-09-27. The team's `SUM` ran over any `Number`. *Open rule:* the specification's `HasIdentity` (P-78).
 30. **`array1` and `array2` build a vector or a matrix for eight number types only**, and a vector's `+`, `-`, scaling and `pmul` cast what those build. `FortressLibrary.fss:3005-3016`, `:3434-3445`, `:2952-2962`. 2026-10-14. The team wrote `() -> Number => vector[\T,s0\]()`, open to any `Number`. *Open rule:* section 4, item 2.
-31. **`AnyIntegral` is closed to the nine library integers.** `FortressLibrary.fss:760`. 2026-09-27. Open in the team's library. P-44 decided it. *Open rule:* the clause that the team left in a comment, `comprises Integral[\I\] where [\I\]`, which lists every integer.
+31. **`AnyIntegral` is closed to the nine library integers.** `FortressLibrary.fss:760`. 2026-09-27. Open in the team's library. P-44 decided it. *Open rule:* the clause that the revival left in a comment, `comprises Integral[\I\] where [\I\]`, which lists every integer.
 32. **A shift count, and an exponent, is read by a list of the nine library integers.** `FortressLibrary.fss:829-879` and `QQ`'s `^`, `:710-721`. 2026-11-07. *Open rule:* a getter `asZZ` on `AnyIntegral`, which each integer has already.
 33. **The norm of a vector is declared at eight element types.** `FortressLibrary.fss:3053-3060`. 2026-11-07, the default of a fork that waits for him (P-165). *Open rule:* one norm, over a bound that promises `asRR64`.
 34. **`BIG BITXOR` is declared at `ZZ32` alone.** `FortressLibrary.fss:4146-4171`. Team: a generic one stands beside it in a comment. `ZZ64` has none either.
@@ -209,8 +220,8 @@ About 6 rungs are new, 2 of them `HasIdentity`. The class (c) places need no run
 
 ## 5. Questions for the curator, as decisions not taken
 
-1. **Does `AnyIntegral` open?** P-44 keeps it closed to the nine library integers. P-208 says that a program's `ZZ128` plugs in as `ZZ64` does. Today it is accepted only because the check does not look below `Integral` (R-487): a repair of that check would refuse it.
-   - *The team's clause*, `comprises Integral[\I\] where [\I\]`, lists every integer, a program's too. It needs R-831's repair. When it was tried on 2026-10-24, it needed the bound written in, and the checker ran out of memory at 4 GB and passed at 11 GB (`perf-probes/anyintegral-comprises-where/REPORT.md`). It has not been measured since.
+1. **Does `AnyIntegral` open?** P-44 keeps it closed to the nine library integers. Today it is accepted only because the check does not look below `Integral` (R-487): a repair of that check would refuse it.
+   - *The clause left in a comment* (the revival's), `comprises Integral[\I\] where [\I\]`, lists every integer, a program's too. It needs R-831's repair. When it was tried on 2026-10-24, it needed the bound written in, and the checker ran out of memory at 4 GB and passed at 11 GB (`perf-probes/anyintegral-comprises-where/REPORT.md`). It has not been measured since.
    - *No clause at all*, as `Number` lost its own (P-160).
    - *Kept closed*: today's behaviour.
    - With either of the first two, nine cases no longer count as all integers, so a list of nine needs an `else`. That is the point: `ZZ128` falls through such a list today.
@@ -234,8 +245,8 @@ About 6 rungs are new, 2 of them `HasIdentity`. The class (c) places need no run
 - **Read:** the places of section 2, at the lines given. The authorship is by `git grep` in `a874948ac` and `git log -S`.
 - **Judged:** the sizes, and the class of each place. The nearest calls are 13, the string rule of juxtaposition, and 26.
 - **Not covered:** the library's other components, such as `Random`, `Format` and `ReflectiveQuickCheck`, whose generator picks a `Number` from a fixed list (F-324); a program's own `RR128` or complex type; the prelude.
-- **A choice of mine:** the library's own closed lists are counted here, although the brief names only the compiler, the run time and walk. They block the most, and P-208 speaks of what the library defines.
+- **A choice of mine:** the library's own closed lists are counted here, although the brief names only the compiler, the run time and walk. They block the most.
 
 **Commands that worked.** To see what a changed library does without touching the tree: put a copy of `FortressLibrary.fss` in the folder that you run from, which the source path searches first. Walk then runs it, and `fortress typecheck FortressLibrary.fss` with `FORTRESS_LIBRARY=one` checks it, in about three minutes on a loaded machine.
 
-**Facts added:** F-597, a program's integer on both paths; F-598, whose the special cases are, with the counts. **POSITIONS:** P-208, the curator's words of this day.
+**Facts added:** F-597, a program's integer on both paths; F-598, whose the special cases are, with the counts. **POSITIONS:** none stands (the first section).
