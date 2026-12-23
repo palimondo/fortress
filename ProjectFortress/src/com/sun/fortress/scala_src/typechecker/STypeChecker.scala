@@ -91,6 +91,18 @@ object STypeCheckerFactory {
       new TryErrorLog)(checker.analyzer, checker.envCache, checker.cycleChecker)
 
   /**
+   * Creates a type checker with a log of its own, which keeps each error that
+   * it signals for whoever made it to read.
+   */
+  def makeNotingChecker(checker: STypeChecker): STypeCheckerImpl =
+    new STypeCheckerImpl(
+      checker.current,
+      checker.traits,
+      checker.env,
+      checker.labelExitTypes,
+      new ErrorLog)(checker.analyzer, checker.envCache, checker.cycleChecker)
+
+  /**
    * Creates a type checker that does not throw or store errors. This is a bit
    * different from a TryChecker in that it silently doesn't report anything.
    */
