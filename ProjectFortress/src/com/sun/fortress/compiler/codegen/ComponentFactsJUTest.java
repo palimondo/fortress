@@ -26,6 +26,7 @@ import com.sun.fortress.repository.ComponentFacts;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.scala_src.typechecker.Formula;
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
+import com.sun.fortress.scala_src.useful.SNodeUtil;
 import com.sun.fortress.useful.TestCaseWrapper;
 
 /** A numeral at a built-in number type is a constant whatever the caches hold of the component that declares the type's coercion, and a program is compiled again once a fact that its code was made from has another answer, and only then. */
@@ -183,9 +184,12 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
         Id name = NodeFactory.makeId(NodeFactory.testSpan, "E#1");
         KindEnv.registerOpened(name, NodeFactory.makeTypeParam(NodeFactory.testSpan, "E#1", "Foo"));
         Object bound = KindEnv.lookupOpened(name);
+        int fresh = 50;
+        SNodeUtil.countFreshNamesFrom(fresh);
         forget("FactsCell");
         com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH.prepend(dir.getPath())).facts(api("FactsUser"), api("FactsCell"), "fn coerce");
         assertEquals("the bound of an opened name after a check of another component", bound, KindEnv.lookupOpened(name));
+        assertEquals("the count of the fresh names after a check of another component", fresh, SNodeUtil.freshNamesSoFar());
     }
 
     public void testAFactsFileIsReadAsItWasWritten() throws Throwable {

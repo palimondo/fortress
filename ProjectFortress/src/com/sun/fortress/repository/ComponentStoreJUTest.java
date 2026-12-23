@@ -499,6 +499,108 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         }
     }
 
+    /** The exit code and the messages of a compile that makes all of the program, in a JVM of its own or in this one, and its class files. */
+    private static Map<String, String> made(File src, boolean alone) throws Throwable {
+        String component = src.getName().replace(".fss", "");
+        for (File f : store(component).keySet()) assertTrue(f.delete());
+        jar(component).delete();
+        Map<String, String> made = new java.util.TreeMap<String, String>();
+        made.put("", String.join(" ", alone ? run(src.getParentFile(), Arrays.asList(bin("fortress"), "compile", src.getPath())) : saidHere(src)));
+        if (!jar(component).exists()) return made;
+        JarFile jar = new JarFile(jar(component));
+        try {
+            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
+                JarEntry e = es.nextElement();
+                made.put(e.getName(), new String(jar.getInputStream(e).readAllBytes(), StandardCharsets.ISO_8859_1));
+            }
+        } finally {
+            jar.close();
+        }
+        return made;
+    }
+
+    private static String[] saidHere(File src) throws Throwable {
+        java.io.PrintStream out = System.out, err = System.err;
+        ByteArrayOutputStream said = new ByteArrayOutputStream();
+        java.io.PrintStream to = new java.io.PrintStream(said, true, "UTF-8");
+        System.setOut(to);
+        System.setErr(to);
+        try {
+            int rc = fortress("compile", src);
+            return new String[] { String.valueOf(rc & 0xff), said.toString("UTF-8").trim() };
+        } finally {
+            System.setOut(out);
+            System.setErr(err);
+        }
+    }
+
+    private static void assertSame(String when, Map<String, String> expected, Map<String, String> made) {
+        assertEquals("the exit code and messages of the compile " + when, expected.get(""), made.get(""));
+        assertEquals("the files of the jar " + when, expected.keySet().toString(), made.keySet().toString());
+        for (String file : expected.keySet()) assertTrue("the bytes of " + file + " " + when, expected.get(file).equals(made.get(file)));
+    }
+
+    /** A program that asks one question of a call twice.  The interface decides it: which declaration takes Ann. */
+    private static File asks(File dir, String function) throws Exception {
+        return write(dir, "CacheAsksFolk.fss", "component CacheAsksFolk", "import CacheFolk.{...}", "export Executable",
+                     "run(): () = do", "  println(" + function + "(Ann))", "  println(" + function + "(Ann))", "end", "end");
+    }
+
+    private static void folk(File dir, String ann) throws Exception {
+        write(dir, "CacheFolk.fsi", "api CacheFolk", "trait Folk end", "object Ann" + ann + " end", "pick(x: Folk): String", "pick(x: Any): Object",
+              "greet(x: Folk): String", "greet(x: ZZ32): String", "end");
+    }
+
+    /** The checker keeps its answers, and the compiler the interfaces that it read, no longer than they hold: pick(Ann) is
+     *  a String where Ann is a Folk, and an Object where it is none; there greet(Ann) is refused. */
+    public void testAnInterfaceOfOneNameInAnotherFolder() throws Throwable {
+        for (String function : new String[] { "pick", "greet" }) {
+            File one = folder("one"), two = folder("two");
+            folk(one, " extends Folk");
+            folk(two, "");
+            File first = asks(one, function), second = asks(two, function);
+            Map<String, String> ofFirst = made(first, true), ofSecond = made(second, true);
+            assertTrue("the first program alone: " + ofFirst.get(""), ofFirst.get("").equals("0 "));
+            assertFalse("the two folders give one result for " + function, ofFirst.equals(ofSecond));
+            assertSame("of " + function + " in the first folder", ofFirst, made(first, false));
+            assertSame("in the second folder after the first", ofSecond, made(second, false));
+            assertSame("in the first folder after the second", ofFirst, made(first, false));
+        }
+    }
+
+    public void testAnInterfaceEditedBetweenTwoCompilesOfOneJVM() throws Throwable {
+        for (String function : new String[] { "pick", "greet" }) {
+            File dir = folder("edited"), src = asks(dir, function);
+            String[] texts = { " extends Folk", "" };
+            List<Map<String, String>> alone = new ArrayList<Map<String, String>>();
+            for (String text : texts) {
+                folk(dir, text);
+                alone.add(made(src, true));
+            }
+            assertFalse("the two texts give one result for " + function, alone.get(0).equals(alone.get(1)));
+            for (int i = 0; i < 4; i++) {
+                folk(dir, texts[i % 2]);
+                assertSame("of " + function + " after " + i + " edits of the interface", alone.get(i % 2), made(src, false));
+            }
+        }
+    }
+
+    /* R-1667 */
+    public void testTheNamesOfOpenedTypesFromOneCompileToTheNext() throws Throwable {
+        File src = write(folder("opened"), "CacheOpened.fss", "component CacheOpened", "export Executable",
+            "trait Foo", "  mark(): ZZ32", "end", "object FooOne extends Foo", "  mark(): ZZ32 = 7", "end",
+            "trait AnyBox comprises { Box[\\E\\] } where [\\E\\] { E extends Foo }", "end",
+            "object Box[\\E extends Foo\\](item: E) extends AnyBox", "  get(): E = item", "end",
+            "mkBox(): AnyBox = Box[\\FooOne\\](FooOne)",
+            "ofBox[\\E extends Foo\\](b: Box[\\E\\]): ZZ32 = b.get().mark()",
+            "inBox[\\E extends Foo\\](b: Box[\\E\\]): E = b.get()",
+            "rank(x: Foo): ZZ32 = x.mark()", "rank(x: FooOne): ZZ32 = 2",
+            "run(): () = println(ofBox(mkBox()) + rank(inBox(mkBox())))", "end");
+        Map<String, String> first = made(src, false);
+        assertTrue("a class of the jar names an opened type", first.toString().contains("E#"));
+        assertSame("of the same program again", first, made(src, false));
+    }
+
     public void testTheLibrarysEntriesHoldNoPlaceOnTheDisk() throws Throwable {
         compiles("of a program", program(folder("place"), "CachePlace", "placed"));
         String tree = ProjectProperties.FORTRESS_AUTOHOME + "/";
