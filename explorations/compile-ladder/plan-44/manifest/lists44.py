@@ -19,6 +19,7 @@ STORE = REVIEW + 'component-store-design-2026-12-23/NOTES.md#'
 ONE_JVM = REVIEW + 'workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/'
 RATIONAL = PROBE + 'rational-compile/REPORT.md#'
 EQUALS = PROBE + 'generic-equals/REPORT.md#'
+DYING = PROBE + 'dying-programs/REPORT.md#'
 SPEED = ('P-148', 'A rung that changes the checker makes its change fast.', CHECK)
 
 R = {}
@@ -100,16 +101,22 @@ R['Z'] = dict(
             (SRC + 'runtimeSystem/Naming.java#    public static String refusedInstance(String stem, XlationData xl, List<String> sargs) {', 'What the loader refuses today.', CHECK),
             (SRC + 'compiler/desugarer/CoercionLifter.scala#  protected def makeLiftedCoercion(f: FnDecl, t: TraitObjectDecl): FnDecl = {', "The lifted function, with the coercion's clause alone.", CHECK)])
 R['G'] = dict(
-  blurb="five valid programs that walk runs and that die compiled: a getter of a number on a type variable, as in matrix[RR64,2,2](1.5) (R-1602), a sized method of a later supertrait (R-1603), a typecase's name above its selector (R-1067), a function of a strict subtype assigned to a local (R-1637), an imported trait's opr parameter (R-1645).",
-  briefing=[('ledger:1602', "The number's getter in a generic body, which closes.", CHECK),
+  blurb="six kinds of valid programs die compiled: a getter of a number on a type variable, as in matrix[RR64,2,2](1.5) (R-1602), a sized method of a later supertrait (R-1603), a method's own operator parameter, each by finished patches; a typecase's name above its selector (R-1067), a function of a strict subtype assigned to a local (R-1637), an imported trait's opr parameter (R-1645).",
+  briefing=[SPEED,
+            ('ledger:1602', "The number's getter in a generic body, which closes.", CHECK),
             ('ledger:1603', 'The sized method of a later supertrait, which closes.', CHECK),
+            ('ledger:1686', "The method's own operator parameter, which closes.", CHECK),
             ('ledger:1067', "The typecase's name, which closes.", CHECK),
             ('ledger:1637', 'The function assigned to a local, which closes.', CHECK),
             ('ledger:1645', "The imported trait's operator, which closes.", CHECK),
-            (PROBE + 'dying-programs/REPORT.md', 'The trial of the first two repairs.', CHECK, WAITS),
-            ('doc:explorations/compile-ladder/rung-compiled-template-rule-cell-names/REPORT.md#4. The cast after', "R-1637's programs, and why the two casts differ.", CHECK),
-            (SRC + 'compiler/codegen/CodeGen.java#    private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,', 'The owner that the first repair asks for more calls.', CHECK),
-            (SRC + 'compiler/codegen/CodeGen.java#    private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {', 'Where a size gives null.', CHECK)])
+            ('ledger:818', 'The refusal that a call on a type variable now meets.', CHECK),
+            ('ledger:764', 'The bool parameter, whose first half closes.'),
+            (DYING + '2. Case 1', 'The first repair, the ways left, and what it does beside the row.', CHECK),
+            (DYING + '3. Case 2', 'The second repair, and the operators.', CHECK),
+            (DYING + '4. The programs', 'What the probe tried, so that the skeptic tries something else.', CHECK),
+            (DYING + '5. The tests, failing and passing', 'The runs that you quote.', CHECK),
+            (DYING + '6. What the rung', 'The three steps in the words of the probe.', CHECK),
+            ('doc:explorations/compile-ladder/rung-compiled-template-rule-cell-names/REPORT.md#4. The cast after', "R-1637's programs, and why the two casts differ.", CHECK)])
 R['W'] = dict(
   blurb="walk refuses a valid set whose meet only a varargs declaration gives (R-1514) and accepts two pairs whose calls can answer two types (R-1648; R-1651, on both paths); override with a parameter of type Any works on neither path (R-1650, R-1652).",
   briefing=[SPEED,

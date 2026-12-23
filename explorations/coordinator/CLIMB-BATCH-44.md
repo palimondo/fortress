@@ -19,7 +19,7 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 - **The checker stops accepting programs that then die.** Today a crate of strings can pass for a crate of integers.
 - **Mistakes with fields are refused.** An object that never defines a field that it inherits compiles today, and dies when something reads the field.
 - **Sizes.** `2^-1` as a size is refused. A valid program with a condition on its type is no longer refused.
-- **Five kinds of valid programs that die compiled run on both paths.** One is `matrix[\RR64,2,2\](1.5)`.
+- **Six kinds of valid programs that die compiled run.** One is `matrix[\RR64,2,2\](1.5)`.
 - **The interpreter's check at load** accepts one valid program that it refuses today, and refuses two that it accepts. `override` with a parameter of type `Any` works on both paths.
 - **Your own type may be named `Character` or `FlatString`.** Today such a program dies compiled.
 - **The check of what a file promises to others** finds three mistakes that it misses today, and its error names only what is missing.
@@ -32,7 +32,7 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 2. **A program that was linked keeps the library that it was linked with,** until it is linked or compiled again. The team wrote it so for a linked component: "not corrupted by actions on other components". After a plain `compile`, `run` takes the newest library, as today.
 3. **`n SEQV 7` is `true`** for a `ZZ64` 7, by your rule that a number written beside a value takes the value's type. It has one ugly side: your own function of two `Any` parameters that prints, called as `show(x, 7)` with an `RR64` `x`, now prints `7.0` and not `7`. No program that we have does this. `print` and `format` stay as they are.
 4. **`=` where no type can hold both numbers,** such as the `ZZ64` 3 and the `RR64` 3.0. @@ The coordinator's choice, after a study and a Fable review, with its reason. @@
-5. **A program that the specification calls wrong is refused from now on,** also where it happens to run today. Section 2 lists the 14 kinds. If such a refusal hits the library, a team test or a demo, the program is respelled only where its right form is plain. Else the step stays out, and you read about it. No line of microGPT is changed for it.
+5. **A program that the specification calls wrong is refused from now on,** also where it happens to run today. Section 2 lists 15 kinds, one of them a limit of our compiler and no fault of the program. If such a refusal hits the library, a team test or a demo, the program is respelled only where its right form is plain. Else the step stays out, and you read about it. No line of microGPT is changed for it.
 6. **Two interfaces may both declare an `area`,** if two functions of the component serve them. One function that serves both is refused. The team's note: "A definition in a component must not match more than one declaration in exported APIs."
 7. **Your own whole-number type works as a shift count and as an exponent.** It still cannot call itself an `AnyIntegral` (your P-44).
 8. **The checker's target of one second is not reached in this batch.** @@ It stands at 3 to 4 seconds. @@ What is there lands, and the rest is planned later. It does not wait for the benchmark suite.
@@ -75,7 +75,7 @@ Each stops at an open place and at a report that is not on `main`. With `--open`
 | 2 | A | `rung-checker-accepts-what-dies` | Four verdicts of the checker against the rules, and its check repeated at a refusal | 4 | 110 |
 | 2 | F | `rung-fields-inherited-getter-naked` | Fields: an inherited one that nobody defines, a getter of another type, and a trait's field without self | 4 | 120 |
 | 2 | Z | `rung-sizes-uncomputed-reference-coercion` | Sizes: an uncomputed size at the class loader, a reference to an overloaded name, and a coercion's object clause | 4 | 110 |
-| 2 | G | `rung-compiled-five-dying-programs` | Five valid programs that die compiled | 4 | 150 |
+| 2 | G | `rung-compiled-dying-programs` | Six kinds of valid programs that die compiled | 4 | 130 |
 | 2 | W | `rung-walk-load-check-override-any` | Walk's load check over expansions, no parameters and varargs, and override at Any on both paths | 4 | 150 |
 | 2 | M | `rung-own-type-beside-runtime-class` | A program's own type named as a run-time class, and a size named twice | 4 | 110 |
 | 2 | E | `rung-export-check-two-apis-where` | The export check: two apis satisfied by one function, one api's errors in another's, and where clauses | 4 | 100 |
@@ -86,7 +86,7 @@ The other fields: C, J and D say `finishedPatch: true`, and J `landsOnlyWith: ['
 
 ### What is refused from now on
 
-Fourteen kinds, each a static error by the text that its rung's section quotes, but for the eighth, which the running program meets:
+Fifteen kinds. The first fourteen are wrong by the text that the rung's section quotes; the eighth shows when the program runs, the others are static errors. The fifteenth is valid, and the compiler cannot do it yet:
 
 1. A crate of strings where a crate of integers is asked for, also where another interface declares a plain `Crate` (A).
 2. A numeral out of its type's range in a `try` with a `finally` (A).
@@ -102,6 +102,7 @@ Fourteen kinds, each a static error by the text that its rung's section quotes, 
 12. `f(x: Any): String` beside `f(): ZZ32`, under the interpreter; the checker refuses it already (W).
 13. `m(x: Any): String` beside `m(a: ZZ32, b: ZZ32, xs: ZZ32...): ZZ32` (W).
 14. A method's size parameter that has the name of a size variable of its trait's `where` clause (M).
+15. `p.m(s asif Object)` on a value of a type parameter whose bound overloads `m`, compiled. It ran the wrong declaration without a word. The same call on a value of the trait's own type is refused already (R-818; G).
 
 ### What every agent of run 1 reads first
 
@@ -125,7 +126,7 @@ This run is climb batch 44, run 2 of the record CLIMB-BATCH-44.md: ten repairs o
 
 **What this run may decide.** Each step here has an answer that the specification, the team's text or a decision gives. If you find that a step needs somebody's judgement after all, leave it out and say what the question is.
 
-**The checker's speed** (P-148). A rung that changes the checker or the name binding makes its change fast in the same rung. A, F, Z, E, W and M do, and B with its fourth step. When the change is right, time the count stage once on the base build and once on your tree, one right after the other. If yours takes several times as long, find out why and mend it. A small difference is noise. No profile and no second pass where there is nothing to find. A question that the checker is asked again and again gets its answer kept by the rule of TypeAnalyzer.kept (F-235), and never in a memory of your own.
+**The checker's speed** (P-148). A rung that changes the checker or the name binding makes its change fast in the same rung. A, F, Z, E, W and M do, G with its third case and B with its fourth step. When the change is right, time the count stage once on the base build and once on your tree, one right after the other. If yours takes several times as long, find out why and mend it. A small difference is noise. No profile and no second pass where there is nothing to find. A question that the checker is asked again and again gets its answer kept by the rule of TypeAnalyzer.kept (F-235), and never in a memory of your own.
 
 **No whole suite and no demo.** Your own tests, and the tests that name the thing that you changed. The gate runs the rest once.
 
@@ -141,7 +142,7 @@ Where they meet without a conflict, which only runs can show, is the rehearsal's
 
 **Run 2.** Each shared file, and who edits what. No two rungs edit one declaration, but for the first line.
 
-- `CodeGen.java`: P in `evalArg`, and in `forMethodInvocation` at the call that puts the arguments on the stack; G in the same method some hundred lines above, where the receiver's type is a type variable, and in `parameterTypesAtInstance`, `bindAndGenerateClauseBody`, `bindElements`, `forAssignment` and `forFunctionalRef`; W in `generateForwardingFor`; M at the callers of the special types, `castReceiver` among them, which G's first step reaches.
+- `CodeGen.java`: P in `evalArg`, and in `forMethodInvocation` at the call that puts the arguments on the stack; G in the same method some hundred lines above, where the receiver's type is a type variable, on the line after P's call, and in `methodCall`, `parameterTypesAtInstance`, `bindAndGenerateClauseBody`, `bindElements`, `forAssignment` and `forFunctionalRef`; W in `generateForwardingFor`; M at the callers of the special types, `castReceiver` and `methodCall` among them. In `methodCall` M's two questions stand beside the lines that G takes out: the gather keeps M's questions in G's form of the method.
 - `Functionals.scala`: A in `tupleJoin`; Z in the case of a reference. `CoercionOracle.scala`, `TypeAnalyzer.scala`, `VarianceChecker.scala`, `STypeChecker.scala`: A alone.
 - `DeclarationChoice.scala`, `Numerals.java`, `NonPrimitive.java`: B alone. `OverloadedFunction.java`: B at the choice of a numeral's type at a call; W at the load check.
 - `OverloadingChecker.scala`: F beside `checkSetters`; W in the loop of `checkOverloading`. `ExprDisambiguator.scala`: F at the scope of a trait's body; M at `checkForShadowingType`. `AbstractMethodChecker.scala`: F alone. `ExportChecker.scala`: E alone.
@@ -159,12 +160,12 @@ What run 1 moves under them: the choice of a call's declaration is in `Declarati
 
 ### What is tried, and what is only read
 
-The draft called a repair known where a run shows its cause and the place is named. That is not a trial. This table says how far each has come. The trials that the last column names for W5, M1, E1, F1 and A3 are made beside run 1, before the launch of run 2, since their results can change the sections.
+The draft called a repair known where a run shows its cause and the place is named. That is not a trial. This table says how far each has come. The five trials that the last column names, W5, M1, E1, F1 and A3, are being made now, before run 1. Their patches and report come to `explorations/perf-probes/batch-44-trials/`, and each result goes into its section.
 
 | rung, step | how far | the smallest trial that settles it |
 |---|---|---|
 | W5, the override's bridge that makes a tuple | read | in `generateForwardingFor`, where the override takes one parameter and the inherited method several, load them, make the tuple with `makeTupleOfSpecifiedType` and call the override, as `tupleElementsMethods` does; then `compiler_tests/XXXOverrideAnyBesideTwoParamsCompiled` and one call through the inherited method's trait |
-| G1, G2 | a trial runs | its result: @@ |
+| G1, G2, G3 | finished patches, 1 to 6 of `perf-probes/dying-programs/` | none |
 | M1, the special types by their interface's name | read | take out the one line of `NamingCzar` that enters each row under its bare name, build, compile the one library's fourteen components and compare the class files: each that differs names a type whose interface was lost on the way |
 | E1, one function for two interfaces | read, and not as its row has it | the change in `checkExports`, then `TwoExportsOneFunction`, the two-functions case below, and a compile of the 16 components of the library and the test folders that export more than one interface |
 | F1, the inherited field | read; the test is one line | that line, then the count stage and a compile of the library's other components, to see whom it refuses |
@@ -194,7 +195,7 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 
 ### Before the launch of run 1
 
-1. The open places filled. Each stands between two @@ signs. In run 1's sections they wait for the final reports and the rehearsal; in run 2's, for the trial of G's first two steps and for the word on `=`.
+1. The open places filled. Each stands between two @@ signs. In run 1's sections they wait for the final reports and the rehearsal; in run 2's, for the word on `=`.
 2. The final reports: of the comparison of the caches' two designs, of the checker's series, of J's proof. Their patches and reports are on main; the checker's still lie uncommitted beside the branch `probe/rational-compile`.
 3. The rehearsal.
 4. The Fable review of this record, and its changes.
@@ -206,7 +207,7 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 1. Run 1 landed and pushed. Its record landing need not have ended.
 2. This record's sections of run 2 read once against the landed tree: the places that they name, and whether run 1's review routed anything to one of these rungs.
 3. The skill's sentences that the store makes false, before any worker of run 2 reads them: every `touch` in `build-and-caches.md`, the rule that an entry is compared by dates, the half-written entry, the deleted jar, and what `worktrees.md` says of a seeded tree's rewritten paths. The store's `NOTES.md` and the first repair's report, section 9, list them.
-4. The five trials of the table above, W5, M1, E1, F1 and A3, which a worker of its own makes beside run 1, on a tree of its own and not during the gate. Each result goes into its section. A repair that turns out to need a design leaves the batch.
+4. The patches of the five trials (`explorations/perf-probes/batch-44-trials/`) tried on the landed tree's index: they were made before run 1. A repair that turned out to need a design has left the batch.
 5. A new base build on the landed tree, and the generator's block for run 2.
 6. The disk. The script asks for 19 GB free for ten rungs, and 11 GB were free on 23 December. The worktrees of what has landed by then go first: those of the caches, of the checker's probe, of the last step and of climb batch 43.
 
@@ -218,7 +219,7 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 - Step 7 runs by J's driver, about 15 minutes. A line `SLOW` is new: it names a compile of more than 60 seconds. None is expected, since `RationalTest` stood at 34.
 - The incremental library equals the one from nothing.
 
-**Run 2** against run 1's. The tests grow. An expected failure that is promoted under a compiled folder may take its companion `...Link.test` with it, so a class can count one test less than before; the rung's report names the test that holds the assertion now, and the gate's judge reads it there. Step 7's list gains the programs that the rungs add. No program leaves it. A new row of the checker's count is most likely F's or A's refusal at a declaration of the library, and then that step should not have been on the branch.
+**Run 2** against run 1's. The tests grow. An expected failure that is promoted under a compiled folder may take its companion `...Link.test` with it, so a class can count one test less than before; the rung's report names the test that holds the assertion now, and the gate's judge reads it there. Step 7's list gains the programs that the rungs add, `tests/ArrayElementAlgebra.fss` among them. No program leaves it. A new row of the checker's count is most likely F's or A's refusal at a declaration of the library, and then that step should not have been on the branch.
 
 ### After the landings
 
@@ -382,27 +383,42 @@ The sentences, `Specification/basic/trait-parameters.tex`. For 1, `:96`: these p
 
 **Rows.** Closes 1631, 1632 and 1633.
 
-### G. Five valid programs that die compiled
+### G. Six kinds of valid programs that die compiled
 
-**Wrong today.** The first four run in the interpreter. The programs of 1 and 2 are in explorations/reviews/architecture-debt-2026-12-22/programs/.
+Cases 1 to 3 are finished patches of a probe: bring them on, and design nothing again. Cases 4 to 6 you work out.
 
-1. `v.zero` for `v: T`, `T extends { Number, MultiplicativeRing[\T\] }`, at `RR64`: NoSuchMethodError. So the library's `matrix[\RR64,2,2\](1.5)` dies (R-1602; `NumberGetterInGenericBody.fss`, `IntegerOneInGenericBody.fss`, `MatrixOfNumber.fss`).
-2. `w.atSize[\2\](1)` for `w: Wide = Later`, `object Later extends { Other, Narrow }`: AbstractMethodError, and the same for a vector's `subarray` (R-1603; `SizedMethodLaterSupertrait.fss`, `SubarrayThroughReadable.fss`).
-3. `typecase a of x: Shape => x.nm()` for `a: Sq`, `object Sq extends Shape`: the class fails verification (R-1067).
-4. `f := fn (x: Any): ZZ32 => 8` for a local `var f: ZZ32 -> ZZ32`, then `f(1)`: ClassCastException (R-1637; explorations/compile-ladder/rung-compiled-template-rule-cell-names/REPORT.md, section 4, has the four kinds of cell).
-5. `Qux OCIRC 5` for `object Qux extends Baz[\OCIRC\]`, where another file's interface declares `trait Baz[\opr OP\]`: NullPointerException in the code generator (R-1645).
+**Wrong today.** The interpreter runs the first five.
 
-**Right after.** Each prints what the interpreter prints. The fifth, at which the interpreter stops by a defect of its own (R-1519), prints `got 5`, as it does where the trait stands in the same component.
+1. `v.zero` for `v: T`, `T extends { Number, MultiplicativeRing[\T\] }`, at `RR64`: NoSuchMethodError. So the library's `matrix[\RR64,2,2\](1.5)` dies (R-1602).
+2. `w.atSize[\2\](1)` for `w: Wide = Later`, `object Later extends { Other, Narrow }`: AbstractMethodError, and the same for a vector's `subarray` (R-1603).
+3. `Sum.by[\+\](1, 2)` for `by[\opr ODOT\](x: ZZ32, y: ZZ32): ZZ32` in `object Sum`: the checker crashes, ClassCastException (R-1686, `MethodOwnOperator.fss`).
+4. `typecase a of x: Shape => x.nm()` for `a: Sq`, `object Sq extends Shape`: the class fails verification (R-1067).
+5. `f := fn (x: Any): ZZ32 => 8` for a local `var f: ZZ32 -> ZZ32`, then `f(1)`: ClassCastException (R-1637; explorations/compile-ladder/rung-compiled-template-rule-cell-names/REPORT.md, section 4, has the four kinds of cell).
+6. `Qux OCIRC 5` for `object Qux extends Baz[\OCIRC\]`, where another file's interface declares `trait Baz[\opr OP\]`: NullPointerException in the code generator (R-1645).
 
-**The trial of 1 and 2,** explorations/perf-probes/dying-programs/ on the branch probe/dying-programs: @@ what it found, its patches, and whether 1 and 2 stay as read here @@.
+**Right after.** Each prints what the interpreter prints. The sixth, at which the interpreter stops by a defect of its own (R-1519), prints `got 5`, as it does where the trait stands in the same component.
 
-**What is known,** all in `compiler/codegen/CodeGen.java`. 1: a dotted call on a type variable finds the method's owner among the variable's bounds only where the method has static arguments of its own (`:8813`). 2: `parameterTypesAtInstance` (`:1632`) gives up at a static parameter that is a size, so `laterSupertraitBridges` skips the method. 3: `bindAndGenerateClauseBody` and `bindElements` store a clause's name at the guard's type, where the checker gives it the meet of the guard and the selector's type. 4: `forAssignment` (`:2943`) stores the value as it is, where a declaration's first value is cast to the variable's type. With the cast there, the two casts after a cell's read may become one (`VarCodeGen.castCellValue`). 5: `forFunctionalRef` (`:5653`) looks the trait up in the component's own table alone.
+**The patches of 1 to 3,** in explorations/perf-probes/dying-programs/patches/, tests and code in turn, with git apply --index in the order of their numbers. The report is explorations/perf-probes/dying-programs/REPORT.md, its section 6 above all. They apply on run 1's code too.
 
-**The tests.** The programs above as they are, each with its value asserted. For 3 `compiler_tests/XXXTypecaseClauseNameAboveSelector` is promoted, with its companion `TypecaseClauseNameAboveSelectorLink.test`; add the clause of a tuple pattern. With 1 repaired, `tests/ArrayElementAlgebra.fss` gets compiled too, if `v` is opened in a `typecase` at `o: Object` (R-1678, a settled fix of climb batch 43's review).
+- 1-tests-type-variable-receiver.patch, 2-code-type-variable-receiver.patch. A dotted call on a type variable finds the method's owner among the variable's bounds at every call, not only at one with static arguments, and the receiver is cast to it. So `methodCall` takes a trait's type alone, and its guess for a type variable goes, with the team's note "BUG HERE" that asked for this repair. No fallback is needed: the checker finds a method on a type variable only through the same bounds.
+- 3-tests-sized-method-later-supertrait.patch, 4-code-sized-method-later-supertrait.patch. `parameterTypesAtInstance` names each static parameter by its place, of whatever kind, by `STypesUtil.staticParamToArg`.
+- 5-tests-method-own-operator.patch, 6-code-method-own-operator.patch. `FnNameInfo.boundsFor` lets every static parameter that is no type stand for itself, and an operator gets its place too. The checker calls `boundsFor`.
 
-**Points to report.** A line of microGPT whose compiled code now casts or calls otherwise in a loop: name it, measure nothing.
+**Already shown,** on main's code before this batch: section 5 of the report has each test failing before and passing after, and 110 neighbouring tests; section 4 has 19 programs of the probe's own. The one library's fourteen components compile, and five of their classes differ. No line of microGPT's three programs casts or calls otherwise, and each quick check passes 7 of 7.
 
-**Rows.** Closes 1602, 1603, 1067, 1637, 1645 and 1678.
+**Checks left.** For 3, the count stage once on the base build and once on your tree, since the checker calls the changed function (P-148). Nothing else of 1 to 3.
+
+**What 1 refuses from now on.** `p.m(s asif Object)` on a type variable, where the bound overloads `m`: "Can't compile a dispatched call whose arguments are not all type assumptions" (R-818). A receiver of the trait's own type has this refusal already. Until now such a call ran the wrong declaration without a word.
+
+**What is known of 4 to 6,** all in `compiler/codegen/CodeGen.java`. 4: `bindAndGenerateClauseBody` and `bindElements` store a clause's name at the guard's type, where the checker gives it the meet of the guard and the selector's type. 5: `forAssignment` (`:2943`) stores the value as it is, where a declaration's first value is cast to the variable's type. With the cast there, the two casts after a cell's read may become one (`VarCodeGen.castCellValue`). 6: `forFunctionalRef` (`:5653`) looks the trait up in the component's own table alone.
+
+**The tests of 4 to 6.** Each program above with its value asserted. For 4 `compiler_tests/XXXTypecaseClauseNameAboveSelector` is promoted, with its companion `TypecaseClauseNameAboveSelectorLink.test`; add the clause of a tuple pattern. The patches of 1 to 3 hold theirs, in the files of their families; `tests/ArrayElementAlgebra.fss` then compiles and joins the list of the gate's last step (R-1678), where `tests/ZZOneGetterWalk.fss` stands already.
+
+**Not in this rung.** Three neighbours that the probe found and left: R-1687, R-1688 and R-1689.
+
+**Points to report.** What differs from the patches as filed. A line of microGPT whose compiled code now casts or calls otherwise in a loop by 4, 5 or 6: name it, measure nothing.
+
+**Rows.** Closes 1602, 1603, 1678, 1686, 1067, 1637 and 1645. Narrows 764 to its second half, a `bool` parameter that passes the checker and stops when the program runs (R-763).
 
 ### W. Walk's load check over expansions, no parameters and varargs, and override at Any on both paths
 
