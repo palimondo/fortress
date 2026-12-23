@@ -1,0 +1,11 @@
+component ListPairNumeral
+import List.{...}
+export Executable
+run(): () = do
+    p = <|[\(ZZ32, ZZ32)\] (1, 2), (3, 4)|>
+    s = "x"
+    t = "ab" || s
+    println(|<|(t, 1)|>|)
+    println(<|(t, 1)|> = <|(t, 1)|>)
+end
+end

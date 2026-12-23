@@ -1,0 +1,15 @@
+component Seqv
+export Executable
+one(a: Any, b: Any): Boolean = a SEQV b
+two(a: Any, b: Any): String = typecase b of
+    ZZ32 => "ZZ32"
+    ZZ64 => "ZZ64"
+    else => "other"
+  end
+two(a: String, b: Any): String = "string"
+run(): () = do
+    n: ZZ64 = 7; i: ZZ32 = 7; a: Any = n; f: RR32 = 0.1; w: NN64 = 1
+    println("n SEQV 7 " (n SEQV 7) ", 7 SEQV n " (7 SEQV n) ", i SEQV 7 " (i SEQV 7) ", f SEQV 0.1 " (f SEQV 0.1) ", n SEQV i " (n SEQV i))
+    println("a: Any SEQV 7 " (a SEQV 7) ", one(n, 7) " one(n, 7) ", two(n, 7) " two(n, 7) ", two(\"s\", 7) " two("s", 7) ", w LSHIFT 3 " (w LSHIFT 3))
+end
+end

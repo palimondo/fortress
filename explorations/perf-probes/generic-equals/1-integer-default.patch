@@ -1,0 +1,193 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index f32696b5b3..56d7ba73aa 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -5908,16 +5908,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             return;
+         }
+         // No numeral value exists at run time: a numeral that no place typed is
+-        // its default, a ZZ32, or a ZZ64 or ZZ by its value. bitLength() counts
+-        // no sign bit, so l <= 31 is exactly the int range and l <= 63 exactly
+-        // the long range, for both signs.
+-        int l = bi.bitLength();
++        // its default, a ZZ32, or a ZZ64 or ZZ by its value.
++        String byDefault = Naming.integerDefault(bi);
+         addLineNumberInfo(x);
+-        if (l <= 31) {
++        if (byDefault.equals("ZZ32")) {
+             pushInteger(bi.intValue());
+             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressZZ32, NamingCzar.make,
+                                Naming.makeMethodDesc(NamingCzar.descInt, NamingCzar.descFortressZZ32));
+-        } else if (l <= 63) {
++        } else if (byDefault.equals("ZZ64")) {
+             mv.visitLdcInsn(Long.valueOf(bi.longValue()));
+             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressZZ64, NamingCzar.make,
+                                Naming.makeMethodDesc(NamingCzar.descLong, NamingCzar.descFortressZZ64));
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
+index c9fa8f0262..1f74d5777c 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NumeralCoercionFold.java
+@@ -390,8 +390,8 @@ public final class NumeralCoercionFold {
+         private Object integer(BigInteger v, Type t) {
+             Class<?> rep = t == null ? null : representation(t);
+             if (rep == null) {
+-                int l = v.bitLength();
+-                rep = l <= 31 ? Integer.class : l <= 63 ? Long.class : BigInteger.class;
++                String byDefault = Naming.integerDefault(v);
++                rep = byDefault.equals("ZZ32") ? Integer.class : byDefault.equals("ZZ64") ? Long.class : BigInteger.class;
+             }
+             if (rep == Integer.class) return Integer.valueOf(v.intValue());
+             if (rep == Long.class) return Long.valueOf(v.longValue());
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java
+index e10fe3834e..679702caa6 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FZZ.java
+@@ -11,6 +11,8 @@
+ 
+ package com.sun.fortress.compiler.runtimeValues;
+ 
++import com.sun.fortress.runtimeSystem.Naming;
++
+ import java.lang.invoke.MethodHandle;
+ import java.math.BigInteger;
+ 
+@@ -49,20 +51,21 @@ public abstract class FZZ extends FValue {
+      * component; the code generator calls these where the checker typed the number so.
+      */
+     public int numberAsZZ32() {
+-        if (val.bitLength() > 31) throw Utility.makeFortressException("IntegerOverflow");
+-        return val.intValue();
++        return inRange("ZZ32").intValue();
+     }
+     public long numberAsZZ64() {
+-        if (val.bitLength() > 63) throw Utility.makeFortressException("IntegerOverflow");
+-        return val.longValue();
++        return inRange("ZZ64").longValue();
+     }
+     public int numberAsNN32() {
+-        if (val.signum() < 0 || val.bitLength() > 32) throw Utility.makeFortressException("IntegerOverflow");
+-        return val.intValue();
++        return inRange("NN32").intValue();
+     }
+     public long numberAsNN64() {
+-        if (val.signum() < 0 || val.bitLength() > 64) throw Utility.makeFortressException("IntegerOverflow");
+-        return val.longValue();
++        return inRange("NN64").longValue();
++    }
++    /** The number, where the integer type of this name holds it. */
++    private BigInteger inRange(String type) {
++        if (!Naming.integerRange(type).holds(val)) throw Utility.makeFortressException("IntegerOverflow");
++        return val;
+     }
+     public int numberAsZZ8() { return com.sun.fortress.nativeHelpers.simpleByteArith.byteFromBigInteger(val); }
+     public int numberAsZZ16() { return com.sun.fortress.nativeHelpers.simpleShortArith.shortFromBigInteger(val); }
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+index 0113903e5b..8e1e49ed50 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+@@ -268,10 +268,11 @@ public final class Numerals {
+             if (s != null) return s.value;
+             BigInteger v = x.getIntVal();
+             s = new Site(NumeralNumbers.of(x), v);
+-            if (Naming.integerRange("ZZ32").holds(v)) {
++            String byDefault = Naming.integerDefault(v);
++            if (byDefault.equals("ZZ32")) {
+                 s.value = new IntNumeral(v.intValue(), s);
+                 s.plain = FInt.make(v.intValue());
+-            } else if (Naming.integerRange("ZZ64").holds(v)) {
++            } else if (byDefault.equals("ZZ64")) {
+                 s.value = new LongNumeral(v.longValue(), s);
+                 s.plain = FLong.make(v.longValue());
+             } else {
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+index 841a105c66..29b4c82575 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+@@ -1367,6 +1367,21 @@ public class Naming {
+         return INTEGER_RANGES.get(type);
+     }
+ 
++    /**
++     * The default type of the integer numerals of these values, where nothing
++     * fixes a type (literals.tex, "Literals"): the first of ZZ32, ZZ64 and ZZ
++     * that holds them all. The one place that decides it: the compiled
++     * checker, the code generator and walk read it here.
++     */
++    public static String integerDefault(java.math.BigInteger... values) {
++        for (String type : new String[] {"ZZ32", "ZZ64"}) {
++            boolean all = true;
++            for (java.math.BigInteger v : values) if (!integerRange(type).holds(v)) all = false;
++            if (all) return type;
++        }
++        return "ZZ";
++    }
++
+     /**
+      * Whether a size is a value of a size static parameter's kind, and the
+      * words that refuse it where it is not: null where it fits, else the
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index e2c5b2c79b..cad201f3b3 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -574,15 +574,9 @@ object NumeralConversion {
+     case _ => false
+   }
+ 
+-  /** The name of the default type of an integer numeral of this value. */
+-  def integerDefaultName(v: java.math.BigInteger): String = {
+-    val l = v.bitLength
+-    if (l < 32) "ZZ32" else if (l < 64) "ZZ64" else "ZZ"
+-  }
+-
+   /** The name of a numeral's default type. */
+   def defaultName(e: Expr): Option[String] = e match {
+-    case i: IntLiteralExpr => Some(integerDefaultName(i.getIntVal))
++    case i: IntLiteralExpr => Some(Naming.integerDefault(i.getIntVal))
+     case _: FloatLiteralExpr => Some("RR64")
+     case _ => None
+   }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
+index 281fcb267e..75ff7ace9d 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeWellFormedChecker.scala
+@@ -226,13 +226,14 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
+               foldSize(e) match {
+                 case b: IntBase =>
+                   val v = b.getIntVal.getIntVal
++                  val zz32 = Naming.integerRange("ZZ32")
+                   // a nat parameter's value that is no int parameter's is no ZZ32
+                   if (Naming.sizeOutOfKind(v, v.toString, true, false) == null &&
+                       Naming.sizeOutOfKind(v, v.toString, false, true) != null &&
+                       readsAsValue(fd.getBody.unwrap, sp.getName.getText))
+                     error("Ill-formed static argument: " + a + "\n    The static argument " + v +
+                           ", which " + text + " reads as a value, is out of range for ZZ32, " +
+-                          "-2147483648 to 2147483647.", a)
++                          zz32.least + " to " + zz32.greatest + ".", a)
+                 case _ =>
+               }
+             case _ =>
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index b5e6548851..130825ebb1 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -34,6 +34,7 @@ import com.sun.fortress.scala_src.typechecker._
+ import com.sun.fortress.exceptions.StaticError
+ import com.sun.fortress.useful.{HasAt, NI}
+ import com.sun.fortress.repository.ProjectProperties
++import com.sun.fortress.runtimeSystem.Naming
+ import com.sun.fortress.compiler.codegen.FnNameInfo
+ /**
+  * Provides the implementation of cases relating to functionals and functional
+@@ -682,11 +683,7 @@ trait Functionals { self: STypeChecker with Common =>
+   def numeralReading(es: List[Expr]): Option[Type] = {
+     val big = es.collect { case l: IntLiteralExpr => l.getIntVal }
+     val point = es.exists(e => getType(e).exists(Types.isRadixPointNumeralType))
+-    val name =
+-      if (point) "RR64"
+-      else if (big.forall(v => v.bitLength < 32)) "ZZ32"
+-      else if (big.forall(v => v.bitLength < 64)) "ZZ64"
+-      else "ZZ"
++    val name = if (point) "RR64" else Naming.integerDefault(big: _*)
+     // The numeral types now carry each numeral's four numbers, so the targets
+     // are found from one numeral's own type.
+     val from = es.flatMap(e => getType(e).filter(Types.isNumeralType)).collect { case t: TraitType => t }.headOption.getOrElse(return None)

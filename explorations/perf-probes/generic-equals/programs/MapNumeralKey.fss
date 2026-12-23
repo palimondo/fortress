@@ -1,0 +1,9 @@
+component MapNumeralKey
+import Map.{...}
+export Executable
+run(): () = do
+    n: ZZ64 = 7
+    m = {1 |-> n}
+    println(|m|)
+end
+end

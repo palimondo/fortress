@@ -1,0 +1,24 @@
+(* A program's own number type with one = and coercions from the library's numbers; one below Equality and one not. *)
+component Own2
+export Executable
+value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Wide(v)
+    coerce(x: ZZ64) = Wide(big(x))
+    coerce(x: ZZ32) = Wide(big(x))
+    opr =(self, other: Wide): Boolean = v = other.v
+end
+(* its = is not SEQV: equal modulo 10 *)
+value object Digit(v: ZZ32) extends Number
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Digit(v)
+    coerce(x: ZZ32) = Digit(x)
+    opr =(self, other: Digit): Boolean = (v MOD 10) = (other.v MOD 10)
+end
+run(): () = do
+    w: Wide = 7; n: ZZ64 = 7; i: ZZ32 = 7; d: Digit = 7; j: ZZ32 = 17; e: Digit = 17
+    println("w = 7 " (w = 7) ", 7 = w " (7 = w) ", w = 8 " (w = 8) ", w =/= 7 " (w =/= 7))
+    println("w = n " (w = n) ", n = w " (n = w) ", w = i " (w = i) ", w =/= n " (w =/= n) ", n =/= w " (n =/= w))
+    println("d = 17 " (d = 17) ", 17 = d " (17 = d) ", d = j " (d = j) ", j = d " (j = d) ", d = e " (d = e))
+    println("d =/= 17 " (d =/= 17) ", d =/= j " (d =/= j) ", j =/= d " (j =/= d) ", d =/= e " (d =/= e))
+    println("d = 18 " (d = 18) ", d =/= 18 " (d =/= 18))
+end
+end

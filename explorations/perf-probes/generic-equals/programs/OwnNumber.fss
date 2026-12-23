@@ -1,0 +1,15 @@
+(* A program's own number type, with one = of its own and coercions from a numeral and from the library's integers. *)
+component OwnNumber
+export Executable
+value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
+    coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = Wide(v)
+    coerce(x: ZZ64) = Wide(big(x))
+    coerce(x: ZZ32) = Wide(big(x))
+    opr =(self, other: Wide): Boolean = v = other.v
+end
+run(): () = do
+    w: Wide = 7; n: ZZ64 = 7; i: ZZ32 = 7
+    println("w = 7 " (w = 7) ", 7 = w " (7 = w) ", w = 8 " (w = 8))
+    println("w = n " (w = n) ", n = w " (n = w) ", w = i " (w = i) ", w =/= n " (w =/= n))
+end
+end

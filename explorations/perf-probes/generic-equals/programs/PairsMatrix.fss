@@ -1,0 +1,488 @@
+(* Every ordered pair of two number types: = and =/= of equal and of different values. *)
+component PairsMatrix
+export Executable
+bad(s: String, got: Boolean, want: Boolean): () = if got =/= want then println(s " gives " got) end
+p0(): () = do
+  x: ZZ8 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("ZZ8 1 = ZZ8 1", (x = y0), true); bad("ZZ8 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("ZZ8 1 = ZZ8 2", (x = z0), false); bad("ZZ8 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("ZZ8 1 = ZZ16 1", (x = y1), true); bad("ZZ8 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("ZZ8 1 = ZZ16 2", (x = z1), false); bad("ZZ8 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("ZZ8 1 = NN8 1", (x = y2), true); bad("ZZ8 1 =/= NN8 1", (x =/= y2), false)
+  bad("ZZ8 1 = NN8 2", (x = z2), false); bad("ZZ8 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("ZZ8 1 = NN16 1", (x = y3), true); bad("ZZ8 1 =/= NN16 1", (x =/= y3), false)
+  bad("ZZ8 1 = NN16 2", (x = z3), false); bad("ZZ8 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("ZZ8 1 = ZZ32 1", (x = y4), true); bad("ZZ8 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("ZZ8 1 = ZZ32 2", (x = z4), false); bad("ZZ8 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("ZZ8 1 = ZZ64 1", (x = y5), true); bad("ZZ8 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("ZZ8 1 = ZZ64 2", (x = z5), false); bad("ZZ8 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("ZZ8 1 = NN32 1", (x = y6), true); bad("ZZ8 1 =/= NN32 1", (x =/= y6), false)
+  bad("ZZ8 1 = NN32 2", (x = z6), false); bad("ZZ8 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("ZZ8 1 = NN64 1", (x = y7), true); bad("ZZ8 1 =/= NN64 1", (x =/= y7), false)
+  bad("ZZ8 1 = NN64 2", (x = z7), false); bad("ZZ8 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("ZZ8 1 = ZZ 1", (x = y8), true); bad("ZZ8 1 =/= ZZ 1", (x =/= y8), false)
+  bad("ZZ8 1 = ZZ 2", (x = z8), false); bad("ZZ8 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("ZZ8 1 = QQ 1", (x = y9), true); bad("ZZ8 1 =/= QQ 1", (x =/= y9), false)
+  bad("ZZ8 1 = QQ 2", (x = z9), false); bad("ZZ8 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("ZZ8 1 = RR64 1", (x = y10), true); bad("ZZ8 1 =/= RR64 1", (x =/= y10), false)
+  bad("ZZ8 1 = RR64 2", (x = z10), false); bad("ZZ8 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("ZZ8 1 = RR32 1", (x = y11), true); bad("ZZ8 1 =/= RR32 1", (x =/= y11), false)
+  bad("ZZ8 1 = RR32 2", (x = z11), false); bad("ZZ8 1 =/= RR32 2", (x =/= z11), true)
+end
+p1(): () = do
+  x: ZZ16 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("ZZ16 1 = ZZ8 1", (x = y0), true); bad("ZZ16 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("ZZ16 1 = ZZ8 2", (x = z0), false); bad("ZZ16 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("ZZ16 1 = ZZ16 1", (x = y1), true); bad("ZZ16 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("ZZ16 1 = ZZ16 2", (x = z1), false); bad("ZZ16 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("ZZ16 1 = NN8 1", (x = y2), true); bad("ZZ16 1 =/= NN8 1", (x =/= y2), false)
+  bad("ZZ16 1 = NN8 2", (x = z2), false); bad("ZZ16 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("ZZ16 1 = NN16 1", (x = y3), true); bad("ZZ16 1 =/= NN16 1", (x =/= y3), false)
+  bad("ZZ16 1 = NN16 2", (x = z3), false); bad("ZZ16 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("ZZ16 1 = ZZ32 1", (x = y4), true); bad("ZZ16 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("ZZ16 1 = ZZ32 2", (x = z4), false); bad("ZZ16 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("ZZ16 1 = ZZ64 1", (x = y5), true); bad("ZZ16 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("ZZ16 1 = ZZ64 2", (x = z5), false); bad("ZZ16 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("ZZ16 1 = NN32 1", (x = y6), true); bad("ZZ16 1 =/= NN32 1", (x =/= y6), false)
+  bad("ZZ16 1 = NN32 2", (x = z6), false); bad("ZZ16 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("ZZ16 1 = NN64 1", (x = y7), true); bad("ZZ16 1 =/= NN64 1", (x =/= y7), false)
+  bad("ZZ16 1 = NN64 2", (x = z7), false); bad("ZZ16 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("ZZ16 1 = ZZ 1", (x = y8), true); bad("ZZ16 1 =/= ZZ 1", (x =/= y8), false)
+  bad("ZZ16 1 = ZZ 2", (x = z8), false); bad("ZZ16 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("ZZ16 1 = QQ 1", (x = y9), true); bad("ZZ16 1 =/= QQ 1", (x =/= y9), false)
+  bad("ZZ16 1 = QQ 2", (x = z9), false); bad("ZZ16 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("ZZ16 1 = RR64 1", (x = y10), true); bad("ZZ16 1 =/= RR64 1", (x =/= y10), false)
+  bad("ZZ16 1 = RR64 2", (x = z10), false); bad("ZZ16 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("ZZ16 1 = RR32 1", (x = y11), true); bad("ZZ16 1 =/= RR32 1", (x =/= y11), false)
+  bad("ZZ16 1 = RR32 2", (x = z11), false); bad("ZZ16 1 =/= RR32 2", (x =/= z11), true)
+end
+p2(): () = do
+  x: NN8 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("NN8 1 = ZZ8 1", (x = y0), true); bad("NN8 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("NN8 1 = ZZ8 2", (x = z0), false); bad("NN8 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("NN8 1 = ZZ16 1", (x = y1), true); bad("NN8 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("NN8 1 = ZZ16 2", (x = z1), false); bad("NN8 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("NN8 1 = NN8 1", (x = y2), true); bad("NN8 1 =/= NN8 1", (x =/= y2), false)
+  bad("NN8 1 = NN8 2", (x = z2), false); bad("NN8 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("NN8 1 = NN16 1", (x = y3), true); bad("NN8 1 =/= NN16 1", (x =/= y3), false)
+  bad("NN8 1 = NN16 2", (x = z3), false); bad("NN8 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("NN8 1 = ZZ32 1", (x = y4), true); bad("NN8 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("NN8 1 = ZZ32 2", (x = z4), false); bad("NN8 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("NN8 1 = ZZ64 1", (x = y5), true); bad("NN8 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("NN8 1 = ZZ64 2", (x = z5), false); bad("NN8 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("NN8 1 = NN32 1", (x = y6), true); bad("NN8 1 =/= NN32 1", (x =/= y6), false)
+  bad("NN8 1 = NN32 2", (x = z6), false); bad("NN8 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("NN8 1 = NN64 1", (x = y7), true); bad("NN8 1 =/= NN64 1", (x =/= y7), false)
+  bad("NN8 1 = NN64 2", (x = z7), false); bad("NN8 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("NN8 1 = ZZ 1", (x = y8), true); bad("NN8 1 =/= ZZ 1", (x =/= y8), false)
+  bad("NN8 1 = ZZ 2", (x = z8), false); bad("NN8 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("NN8 1 = QQ 1", (x = y9), true); bad("NN8 1 =/= QQ 1", (x =/= y9), false)
+  bad("NN8 1 = QQ 2", (x = z9), false); bad("NN8 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("NN8 1 = RR64 1", (x = y10), true); bad("NN8 1 =/= RR64 1", (x =/= y10), false)
+  bad("NN8 1 = RR64 2", (x = z10), false); bad("NN8 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("NN8 1 = RR32 1", (x = y11), true); bad("NN8 1 =/= RR32 1", (x =/= y11), false)
+  bad("NN8 1 = RR32 2", (x = z11), false); bad("NN8 1 =/= RR32 2", (x =/= z11), true)
+end
+p3(): () = do
+  x: NN16 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("NN16 1 = ZZ8 1", (x = y0), true); bad("NN16 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("NN16 1 = ZZ8 2", (x = z0), false); bad("NN16 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("NN16 1 = ZZ16 1", (x = y1), true); bad("NN16 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("NN16 1 = ZZ16 2", (x = z1), false); bad("NN16 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("NN16 1 = NN8 1", (x = y2), true); bad("NN16 1 =/= NN8 1", (x =/= y2), false)
+  bad("NN16 1 = NN8 2", (x = z2), false); bad("NN16 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("NN16 1 = NN16 1", (x = y3), true); bad("NN16 1 =/= NN16 1", (x =/= y3), false)
+  bad("NN16 1 = NN16 2", (x = z3), false); bad("NN16 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("NN16 1 = ZZ32 1", (x = y4), true); bad("NN16 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("NN16 1 = ZZ32 2", (x = z4), false); bad("NN16 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("NN16 1 = ZZ64 1", (x = y5), true); bad("NN16 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("NN16 1 = ZZ64 2", (x = z5), false); bad("NN16 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("NN16 1 = NN32 1", (x = y6), true); bad("NN16 1 =/= NN32 1", (x =/= y6), false)
+  bad("NN16 1 = NN32 2", (x = z6), false); bad("NN16 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("NN16 1 = NN64 1", (x = y7), true); bad("NN16 1 =/= NN64 1", (x =/= y7), false)
+  bad("NN16 1 = NN64 2", (x = z7), false); bad("NN16 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("NN16 1 = ZZ 1", (x = y8), true); bad("NN16 1 =/= ZZ 1", (x =/= y8), false)
+  bad("NN16 1 = ZZ 2", (x = z8), false); bad("NN16 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("NN16 1 = QQ 1", (x = y9), true); bad("NN16 1 =/= QQ 1", (x =/= y9), false)
+  bad("NN16 1 = QQ 2", (x = z9), false); bad("NN16 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("NN16 1 = RR64 1", (x = y10), true); bad("NN16 1 =/= RR64 1", (x =/= y10), false)
+  bad("NN16 1 = RR64 2", (x = z10), false); bad("NN16 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("NN16 1 = RR32 1", (x = y11), true); bad("NN16 1 =/= RR32 1", (x =/= y11), false)
+  bad("NN16 1 = RR32 2", (x = z11), false); bad("NN16 1 =/= RR32 2", (x =/= z11), true)
+end
+p4(): () = do
+  x: ZZ32 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("ZZ32 1 = ZZ8 1", (x = y0), true); bad("ZZ32 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("ZZ32 1 = ZZ8 2", (x = z0), false); bad("ZZ32 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("ZZ32 1 = ZZ16 1", (x = y1), true); bad("ZZ32 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("ZZ32 1 = ZZ16 2", (x = z1), false); bad("ZZ32 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("ZZ32 1 = NN8 1", (x = y2), true); bad("ZZ32 1 =/= NN8 1", (x =/= y2), false)
+  bad("ZZ32 1 = NN8 2", (x = z2), false); bad("ZZ32 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("ZZ32 1 = NN16 1", (x = y3), true); bad("ZZ32 1 =/= NN16 1", (x =/= y3), false)
+  bad("ZZ32 1 = NN16 2", (x = z3), false); bad("ZZ32 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("ZZ32 1 = ZZ32 1", (x = y4), true); bad("ZZ32 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("ZZ32 1 = ZZ32 2", (x = z4), false); bad("ZZ32 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("ZZ32 1 = ZZ64 1", (x = y5), true); bad("ZZ32 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("ZZ32 1 = ZZ64 2", (x = z5), false); bad("ZZ32 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("ZZ32 1 = NN32 1", (x = y6), true); bad("ZZ32 1 =/= NN32 1", (x =/= y6), false)
+  bad("ZZ32 1 = NN32 2", (x = z6), false); bad("ZZ32 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("ZZ32 1 = NN64 1", (x = y7), true); bad("ZZ32 1 =/= NN64 1", (x =/= y7), false)
+  bad("ZZ32 1 = NN64 2", (x = z7), false); bad("ZZ32 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("ZZ32 1 = ZZ 1", (x = y8), true); bad("ZZ32 1 =/= ZZ 1", (x =/= y8), false)
+  bad("ZZ32 1 = ZZ 2", (x = z8), false); bad("ZZ32 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("ZZ32 1 = QQ 1", (x = y9), true); bad("ZZ32 1 =/= QQ 1", (x =/= y9), false)
+  bad("ZZ32 1 = QQ 2", (x = z9), false); bad("ZZ32 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("ZZ32 1 = RR64 1", (x = y10), true); bad("ZZ32 1 =/= RR64 1", (x =/= y10), false)
+  bad("ZZ32 1 = RR64 2", (x = z10), false); bad("ZZ32 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("ZZ32 1 = RR32 1", (x = y11), true); bad("ZZ32 1 =/= RR32 1", (x =/= y11), false)
+  bad("ZZ32 1 = RR32 2", (x = z11), false); bad("ZZ32 1 =/= RR32 2", (x =/= z11), true)
+end
+p5(): () = do
+  x: ZZ64 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("ZZ64 1 = ZZ8 1", (x = y0), true); bad("ZZ64 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("ZZ64 1 = ZZ8 2", (x = z0), false); bad("ZZ64 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("ZZ64 1 = ZZ16 1", (x = y1), true); bad("ZZ64 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("ZZ64 1 = ZZ16 2", (x = z1), false); bad("ZZ64 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("ZZ64 1 = NN8 1", (x = y2), true); bad("ZZ64 1 =/= NN8 1", (x =/= y2), false)
+  bad("ZZ64 1 = NN8 2", (x = z2), false); bad("ZZ64 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("ZZ64 1 = NN16 1", (x = y3), true); bad("ZZ64 1 =/= NN16 1", (x =/= y3), false)
+  bad("ZZ64 1 = NN16 2", (x = z3), false); bad("ZZ64 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("ZZ64 1 = ZZ32 1", (x = y4), true); bad("ZZ64 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("ZZ64 1 = ZZ32 2", (x = z4), false); bad("ZZ64 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("ZZ64 1 = ZZ64 1", (x = y5), true); bad("ZZ64 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("ZZ64 1 = ZZ64 2", (x = z5), false); bad("ZZ64 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("ZZ64 1 = NN32 1", (x = y6), true); bad("ZZ64 1 =/= NN32 1", (x =/= y6), false)
+  bad("ZZ64 1 = NN32 2", (x = z6), false); bad("ZZ64 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("ZZ64 1 = NN64 1", (x = y7), true); bad("ZZ64 1 =/= NN64 1", (x =/= y7), false)
+  bad("ZZ64 1 = NN64 2", (x = z7), false); bad("ZZ64 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("ZZ64 1 = ZZ 1", (x = y8), true); bad("ZZ64 1 =/= ZZ 1", (x =/= y8), false)
+  bad("ZZ64 1 = ZZ 2", (x = z8), false); bad("ZZ64 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("ZZ64 1 = QQ 1", (x = y9), true); bad("ZZ64 1 =/= QQ 1", (x =/= y9), false)
+  bad("ZZ64 1 = QQ 2", (x = z9), false); bad("ZZ64 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("ZZ64 1 = RR64 1", (x = y10), false); bad("ZZ64 1 =/= RR64 1", (x =/= y10), true)
+  bad("ZZ64 1 = RR64 2", (x = z10), false); bad("ZZ64 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("ZZ64 1 = RR32 1", (x = y11), false); bad("ZZ64 1 =/= RR32 1", (x =/= y11), true)
+  bad("ZZ64 1 = RR32 2", (x = z11), false); bad("ZZ64 1 =/= RR32 2", (x =/= z11), true)
+end
+p6(): () = do
+  x: NN32 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("NN32 1 = ZZ8 1", (x = y0), true); bad("NN32 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("NN32 1 = ZZ8 2", (x = z0), false); bad("NN32 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("NN32 1 = ZZ16 1", (x = y1), true); bad("NN32 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("NN32 1 = ZZ16 2", (x = z1), false); bad("NN32 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("NN32 1 = NN8 1", (x = y2), true); bad("NN32 1 =/= NN8 1", (x =/= y2), false)
+  bad("NN32 1 = NN8 2", (x = z2), false); bad("NN32 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("NN32 1 = NN16 1", (x = y3), true); bad("NN32 1 =/= NN16 1", (x =/= y3), false)
+  bad("NN32 1 = NN16 2", (x = z3), false); bad("NN32 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("NN32 1 = ZZ32 1", (x = y4), true); bad("NN32 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("NN32 1 = ZZ32 2", (x = z4), false); bad("NN32 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("NN32 1 = ZZ64 1", (x = y5), true); bad("NN32 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("NN32 1 = ZZ64 2", (x = z5), false); bad("NN32 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("NN32 1 = NN32 1", (x = y6), true); bad("NN32 1 =/= NN32 1", (x =/= y6), false)
+  bad("NN32 1 = NN32 2", (x = z6), false); bad("NN32 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("NN32 1 = NN64 1", (x = y7), true); bad("NN32 1 =/= NN64 1", (x =/= y7), false)
+  bad("NN32 1 = NN64 2", (x = z7), false); bad("NN32 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("NN32 1 = ZZ 1", (x = y8), true); bad("NN32 1 =/= ZZ 1", (x =/= y8), false)
+  bad("NN32 1 = ZZ 2", (x = z8), false); bad("NN32 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("NN32 1 = QQ 1", (x = y9), true); bad("NN32 1 =/= QQ 1", (x =/= y9), false)
+  bad("NN32 1 = QQ 2", (x = z9), false); bad("NN32 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("NN32 1 = RR64 1", (x = y10), false); bad("NN32 1 =/= RR64 1", (x =/= y10), true)
+  bad("NN32 1 = RR64 2", (x = z10), false); bad("NN32 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("NN32 1 = RR32 1", (x = y11), false); bad("NN32 1 =/= RR32 1", (x =/= y11), true)
+  bad("NN32 1 = RR32 2", (x = z11), false); bad("NN32 1 =/= RR32 2", (x =/= z11), true)
+end
+p7(): () = do
+  x: NN64 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("NN64 1 = ZZ8 1", (x = y0), true); bad("NN64 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("NN64 1 = ZZ8 2", (x = z0), false); bad("NN64 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("NN64 1 = ZZ16 1", (x = y1), true); bad("NN64 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("NN64 1 = ZZ16 2", (x = z1), false); bad("NN64 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("NN64 1 = NN8 1", (x = y2), true); bad("NN64 1 =/= NN8 1", (x =/= y2), false)
+  bad("NN64 1 = NN8 2", (x = z2), false); bad("NN64 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("NN64 1 = NN16 1", (x = y3), true); bad("NN64 1 =/= NN16 1", (x =/= y3), false)
+  bad("NN64 1 = NN16 2", (x = z3), false); bad("NN64 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("NN64 1 = ZZ32 1", (x = y4), true); bad("NN64 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("NN64 1 = ZZ32 2", (x = z4), false); bad("NN64 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("NN64 1 = ZZ64 1", (x = y5), true); bad("NN64 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("NN64 1 = ZZ64 2", (x = z5), false); bad("NN64 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("NN64 1 = NN32 1", (x = y6), true); bad("NN64 1 =/= NN32 1", (x =/= y6), false)
+  bad("NN64 1 = NN32 2", (x = z6), false); bad("NN64 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("NN64 1 = NN64 1", (x = y7), true); bad("NN64 1 =/= NN64 1", (x =/= y7), false)
+  bad("NN64 1 = NN64 2", (x = z7), false); bad("NN64 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("NN64 1 = ZZ 1", (x = y8), true); bad("NN64 1 =/= ZZ 1", (x =/= y8), false)
+  bad("NN64 1 = ZZ 2", (x = z8), false); bad("NN64 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("NN64 1 = QQ 1", (x = y9), true); bad("NN64 1 =/= QQ 1", (x =/= y9), false)
+  bad("NN64 1 = QQ 2", (x = z9), false); bad("NN64 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("NN64 1 = RR64 1", (x = y10), false); bad("NN64 1 =/= RR64 1", (x =/= y10), true)
+  bad("NN64 1 = RR64 2", (x = z10), false); bad("NN64 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("NN64 1 = RR32 1", (x = y11), false); bad("NN64 1 =/= RR32 1", (x =/= y11), true)
+  bad("NN64 1 = RR32 2", (x = z11), false); bad("NN64 1 =/= RR32 2", (x =/= z11), true)
+end
+p8(): () = do
+  x: ZZ = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("ZZ 1 = ZZ8 1", (x = y0), true); bad("ZZ 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("ZZ 1 = ZZ8 2", (x = z0), false); bad("ZZ 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("ZZ 1 = ZZ16 1", (x = y1), true); bad("ZZ 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("ZZ 1 = ZZ16 2", (x = z1), false); bad("ZZ 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("ZZ 1 = NN8 1", (x = y2), true); bad("ZZ 1 =/= NN8 1", (x =/= y2), false)
+  bad("ZZ 1 = NN8 2", (x = z2), false); bad("ZZ 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("ZZ 1 = NN16 1", (x = y3), true); bad("ZZ 1 =/= NN16 1", (x =/= y3), false)
+  bad("ZZ 1 = NN16 2", (x = z3), false); bad("ZZ 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("ZZ 1 = ZZ32 1", (x = y4), true); bad("ZZ 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("ZZ 1 = ZZ32 2", (x = z4), false); bad("ZZ 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("ZZ 1 = ZZ64 1", (x = y5), true); bad("ZZ 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("ZZ 1 = ZZ64 2", (x = z5), false); bad("ZZ 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("ZZ 1 = NN32 1", (x = y6), true); bad("ZZ 1 =/= NN32 1", (x =/= y6), false)
+  bad("ZZ 1 = NN32 2", (x = z6), false); bad("ZZ 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("ZZ 1 = NN64 1", (x = y7), true); bad("ZZ 1 =/= NN64 1", (x =/= y7), false)
+  bad("ZZ 1 = NN64 2", (x = z7), false); bad("ZZ 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("ZZ 1 = ZZ 1", (x = y8), true); bad("ZZ 1 =/= ZZ 1", (x =/= y8), false)
+  bad("ZZ 1 = ZZ 2", (x = z8), false); bad("ZZ 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("ZZ 1 = QQ 1", (x = y9), true); bad("ZZ 1 =/= QQ 1", (x =/= y9), false)
+  bad("ZZ 1 = QQ 2", (x = z9), false); bad("ZZ 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("ZZ 1 = RR64 1", (x = y10), false); bad("ZZ 1 =/= RR64 1", (x =/= y10), true)
+  bad("ZZ 1 = RR64 2", (x = z10), false); bad("ZZ 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("ZZ 1 = RR32 1", (x = y11), false); bad("ZZ 1 =/= RR32 1", (x =/= y11), true)
+  bad("ZZ 1 = RR32 2", (x = z11), false); bad("ZZ 1 =/= RR32 2", (x =/= z11), true)
+end
+p9(): () = do
+  x: QQ = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("QQ 1 = ZZ8 1", (x = y0), true); bad("QQ 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("QQ 1 = ZZ8 2", (x = z0), false); bad("QQ 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("QQ 1 = ZZ16 1", (x = y1), true); bad("QQ 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("QQ 1 = ZZ16 2", (x = z1), false); bad("QQ 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("QQ 1 = NN8 1", (x = y2), true); bad("QQ 1 =/= NN8 1", (x =/= y2), false)
+  bad("QQ 1 = NN8 2", (x = z2), false); bad("QQ 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("QQ 1 = NN16 1", (x = y3), true); bad("QQ 1 =/= NN16 1", (x =/= y3), false)
+  bad("QQ 1 = NN16 2", (x = z3), false); bad("QQ 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("QQ 1 = ZZ32 1", (x = y4), true); bad("QQ 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("QQ 1 = ZZ32 2", (x = z4), false); bad("QQ 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("QQ 1 = ZZ64 1", (x = y5), true); bad("QQ 1 =/= ZZ64 1", (x =/= y5), false)
+  bad("QQ 1 = ZZ64 2", (x = z5), false); bad("QQ 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("QQ 1 = NN32 1", (x = y6), true); bad("QQ 1 =/= NN32 1", (x =/= y6), false)
+  bad("QQ 1 = NN32 2", (x = z6), false); bad("QQ 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("QQ 1 = NN64 1", (x = y7), true); bad("QQ 1 =/= NN64 1", (x =/= y7), false)
+  bad("QQ 1 = NN64 2", (x = z7), false); bad("QQ 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("QQ 1 = ZZ 1", (x = y8), true); bad("QQ 1 =/= ZZ 1", (x =/= y8), false)
+  bad("QQ 1 = ZZ 2", (x = z8), false); bad("QQ 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("QQ 1 = QQ 1", (x = y9), true); bad("QQ 1 =/= QQ 1", (x =/= y9), false)
+  bad("QQ 1 = QQ 2", (x = z9), false); bad("QQ 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("QQ 1 = RR64 1", (x = y10), false); bad("QQ 1 =/= RR64 1", (x =/= y10), true)
+  bad("QQ 1 = RR64 2", (x = z10), false); bad("QQ 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("QQ 1 = RR32 1", (x = y11), false); bad("QQ 1 =/= RR32 1", (x =/= y11), true)
+  bad("QQ 1 = RR32 2", (x = z11), false); bad("QQ 1 =/= RR32 2", (x =/= z11), true)
+end
+p10(): () = do
+  x: RR64 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("RR64 1 = ZZ8 1", (x = y0), true); bad("RR64 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("RR64 1 = ZZ8 2", (x = z0), false); bad("RR64 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("RR64 1 = ZZ16 1", (x = y1), true); bad("RR64 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("RR64 1 = ZZ16 2", (x = z1), false); bad("RR64 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("RR64 1 = NN8 1", (x = y2), true); bad("RR64 1 =/= NN8 1", (x =/= y2), false)
+  bad("RR64 1 = NN8 2", (x = z2), false); bad("RR64 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("RR64 1 = NN16 1", (x = y3), true); bad("RR64 1 =/= NN16 1", (x =/= y3), false)
+  bad("RR64 1 = NN16 2", (x = z3), false); bad("RR64 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("RR64 1 = ZZ32 1", (x = y4), true); bad("RR64 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("RR64 1 = ZZ32 2", (x = z4), false); bad("RR64 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("RR64 1 = ZZ64 1", (x = y5), false); bad("RR64 1 =/= ZZ64 1", (x =/= y5), true)
+  bad("RR64 1 = ZZ64 2", (x = z5), false); bad("RR64 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("RR64 1 = NN32 1", (x = y6), false); bad("RR64 1 =/= NN32 1", (x =/= y6), true)
+  bad("RR64 1 = NN32 2", (x = z6), false); bad("RR64 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("RR64 1 = NN64 1", (x = y7), false); bad("RR64 1 =/= NN64 1", (x =/= y7), true)
+  bad("RR64 1 = NN64 2", (x = z7), false); bad("RR64 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("RR64 1 = ZZ 1", (x = y8), false); bad("RR64 1 =/= ZZ 1", (x =/= y8), true)
+  bad("RR64 1 = ZZ 2", (x = z8), false); bad("RR64 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("RR64 1 = QQ 1", (x = y9), false); bad("RR64 1 =/= QQ 1", (x =/= y9), true)
+  bad("RR64 1 = QQ 2", (x = z9), false); bad("RR64 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("RR64 1 = RR64 1", (x = y10), true); bad("RR64 1 =/= RR64 1", (x =/= y10), false)
+  bad("RR64 1 = RR64 2", (x = z10), false); bad("RR64 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("RR64 1 = RR32 1", (x = y11), true); bad("RR64 1 =/= RR32 1", (x =/= y11), false)
+  bad("RR64 1 = RR32 2", (x = z11), false); bad("RR64 1 =/= RR32 2", (x =/= z11), true)
+end
+p11(): () = do
+  x: RR32 = 1
+  y0: ZZ8 = 1; z0: ZZ8 = 2
+  bad("RR32 1 = ZZ8 1", (x = y0), true); bad("RR32 1 =/= ZZ8 1", (x =/= y0), false)
+  bad("RR32 1 = ZZ8 2", (x = z0), false); bad("RR32 1 =/= ZZ8 2", (x =/= z0), true)
+  y1: ZZ16 = 1; z1: ZZ16 = 2
+  bad("RR32 1 = ZZ16 1", (x = y1), true); bad("RR32 1 =/= ZZ16 1", (x =/= y1), false)
+  bad("RR32 1 = ZZ16 2", (x = z1), false); bad("RR32 1 =/= ZZ16 2", (x =/= z1), true)
+  y2: NN8 = 1; z2: NN8 = 2
+  bad("RR32 1 = NN8 1", (x = y2), true); bad("RR32 1 =/= NN8 1", (x =/= y2), false)
+  bad("RR32 1 = NN8 2", (x = z2), false); bad("RR32 1 =/= NN8 2", (x =/= z2), true)
+  y3: NN16 = 1; z3: NN16 = 2
+  bad("RR32 1 = NN16 1", (x = y3), true); bad("RR32 1 =/= NN16 1", (x =/= y3), false)
+  bad("RR32 1 = NN16 2", (x = z3), false); bad("RR32 1 =/= NN16 2", (x =/= z3), true)
+  y4: ZZ32 = 1; z4: ZZ32 = 2
+  bad("RR32 1 = ZZ32 1", (x = y4), true); bad("RR32 1 =/= ZZ32 1", (x =/= y4), false)
+  bad("RR32 1 = ZZ32 2", (x = z4), false); bad("RR32 1 =/= ZZ32 2", (x =/= z4), true)
+  y5: ZZ64 = 1; z5: ZZ64 = 2
+  bad("RR32 1 = ZZ64 1", (x = y5), false); bad("RR32 1 =/= ZZ64 1", (x =/= y5), true)
+  bad("RR32 1 = ZZ64 2", (x = z5), false); bad("RR32 1 =/= ZZ64 2", (x =/= z5), true)
+  y6: NN32 = 1; z6: NN32 = 2
+  bad("RR32 1 = NN32 1", (x = y6), false); bad("RR32 1 =/= NN32 1", (x =/= y6), true)
+  bad("RR32 1 = NN32 2", (x = z6), false); bad("RR32 1 =/= NN32 2", (x =/= z6), true)
+  y7: NN64 = 1; z7: NN64 = 2
+  bad("RR32 1 = NN64 1", (x = y7), false); bad("RR32 1 =/= NN64 1", (x =/= y7), true)
+  bad("RR32 1 = NN64 2", (x = z7), false); bad("RR32 1 =/= NN64 2", (x =/= z7), true)
+  y8: ZZ = 1; z8: ZZ = 2
+  bad("RR32 1 = ZZ 1", (x = y8), false); bad("RR32 1 =/= ZZ 1", (x =/= y8), true)
+  bad("RR32 1 = ZZ 2", (x = z8), false); bad("RR32 1 =/= ZZ 2", (x =/= z8), true)
+  y9: QQ = 1; z9: QQ = 2
+  bad("RR32 1 = QQ 1", (x = y9), false); bad("RR32 1 =/= QQ 1", (x =/= y9), true)
+  bad("RR32 1 = QQ 2", (x = z9), false); bad("RR32 1 =/= QQ 2", (x =/= z9), true)
+  y10: RR64 = 1; z10: RR64 = 2
+  bad("RR32 1 = RR64 1", (x = y10), true); bad("RR32 1 =/= RR64 1", (x =/= y10), false)
+  bad("RR32 1 = RR64 2", (x = z10), false); bad("RR32 1 =/= RR64 2", (x =/= z10), true)
+  y11: RR32 = 1; z11: RR32 = 2
+  bad("RR32 1 = RR32 1", (x = y11), true); bad("RR32 1 =/= RR32 1", (x =/= y11), false)
+  bad("RR32 1 = RR32 2", (x = z11), false); bad("RR32 1 =/= RR32 2", (x =/= z11), true)
+end
+run(): () = do
+  p0()
+  p1()
+  p2()
+  p3()
+  p4()
+  p5()
+  p6()
+  p7()
+  p8()
+  p9()
+  p10()
+  p11()
+  println("done")
+end
+end

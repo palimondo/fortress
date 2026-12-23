@@ -1,0 +1,11 @@
+component LeftBig
+export Executable
+run(): () = do
+    c: NN8 = 200; u: NN32 = 200; w: NN64 = 1000; d: NN16 = 1000; b: ZZ8 = 5; i: ZZ32 = 5; n: ZZ64 = 5
+    println("c + 300 " (c + 300)); println("u + 5000000000 " (u + 5000000000)); println("w + 10^20 " (w + 100000000000000000000))
+    println("d - 100000 " (d - 100000)); println("b + 300 " (b + 300)); println("i + 3000000000 " (i + 3000000000))
+    println("300 + c " (300 + c)); println("5000000000 + u " (5000000000 + u)); println("10^20 + w " (100000000000000000000 + w))
+    println("100000 - d " (100000 - d)); println("300 + b " (300 + b)); println("3000000000 + i " (3000000000 + i))
+    println("300 < c " (300 < c) ", c < 300 " (c < 300) ", 300 MAX c " (300 MAX c) ", c MAX 300 " (c MAX 300))
+end
+end

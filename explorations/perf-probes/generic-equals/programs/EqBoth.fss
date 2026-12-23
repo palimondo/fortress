@@ -1,0 +1,21 @@
+component EqBoth
+export Executable
+run(): () = do
+  i: ZZ32 = 1
+  u: NN32 = 1
+  n: ZZ64 = 7
+  k: ZZ32 = 7
+  u7: NN32 = 7
+  a: Any = n
+  m: Number = n
+  c: Any = u7
+  z: ZZ16 = 3
+  r: RR64 = 3.0
+  println("i = u " (i = u) "; i <= u " (i <= u) "; i CMP u " (i CMP u))
+  println("n = k " (n = k) "; n =/= k " (n =/= k))
+  println("a:Any=ZZ64 7: a = 7 " (a = 7) "; a = n " (a = n) "; a = k " (a = k) "; a = u7 " (a = u7))
+  println("m:Number=ZZ64 7: m = 7 " (m = 7) "; m = n " (m = n) "; m = k " (m = k))
+  println("c:Any=NN32 7: c = 7 " (c = 7) "; c = u7 " (c = u7) "; c = n " (c = n))
+  println("z = r " (z = r) "; z =/= r " (z =/= r) "; r = z " (r = z))
+end
+end

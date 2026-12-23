@@ -1,0 +1,131 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Fcn.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Fcn.java
+index 13d5a3ffc3..e274351d85 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Fcn.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Fcn.java
+@@ -191,6 +191,7 @@ abstract public class Fcn extends FValue implements FortressClosure {
+         try {
+             // We used to do redundant checks for genericity here, but
+             // now we reply on foo.apply to do type inference if necessary.
++            if (GeqWalkMark.FILE != null) GeqWalkMark.SITE.set(site);
+             return this.applyToArgs(args);
+         }
+         catch (UnificationError ue) {
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GeqWalkMark.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GeqWalkMark.java
+new file mode 100644
+index 0000000000..9078f50d73
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/GeqWalkMark.java
+@@ -0,0 +1,42 @@
++package com.sun.fortress.interpreter.evaluator.values;
++
++import java.util.*;
++import com.sun.fortress.interpreter.evaluator.types.*;
++import com.sun.fortress.useful.HasAt;
++
++/** Thrown-away marker: = and =/= over two numbers of different types that reach a declaration as they are, and numerals with two typed values on the left. */
++public final class GeqWalkMark {
++    static final String FILE = System.getenv("GEQ_MARK");
++    static final ThreadLocal<HasAt> SITE = new ThreadLocal<HasAt>();
++    static final Set<String> NUMS = new HashSet<String>(Arrays.asList("ZZ8", "ZZ16", "ZZ32", "ZZ64", "NN8", "NN16", "NN32", "NN64", "ZZ", "QQ", "RR32", "RR64"));
++    static final Set<String> SEEN = Collections.synchronizedSet(new HashSet<String>());
++
++    static void mark(String name, SingleFcn f, List<FValue> args) {
++        String site = SITE.get() == null ? "?" : String.valueOf(SITE.get().at()).replaceAll("^.*/", "");
++        if (args.size() == 2 && (name.contains("=") || name.contains("NE") || name.contains("SEQV")) && !(f instanceof Coercions.CoercedCall)) {
++            String s = LanguageTypes.traitOf(args.get(0).type()).getName(), t = LanguageTypes.traitOf(args.get(1).type()).getName();
++            List<FType> d = f.getDomain();
++            if (NUMS.contains(s) && NUMS.contains(t) && !s.equals(t) && !Numerals.anyNumeral(args) && !name.contains("<") && !name.contains(">"))
++                write("@@WALK|" + name + "|" + s + "|" + t + "|" + args.get(0).getString() + "|" + args.get(1).getString() + "|" + d + "|" + site);
++            if (Numerals.anyNumeral(args) && NUMS.contains(s) && NUMS.contains(t) && !name.contains("<") && !name.contains(">"))
++                write("@@WALKNUM|" + name + "|" + s + "|" + t + "|" + args.get(0).getString() + "|" + args.get(1).getString() + "|" + d + "|" + site);
++        }
++        for (int i = 2; i < args.size(); i++) {
++            if (!Numerals.isNumeral(args.get(i))) continue;
++            Set<String> left = new LinkedHashSet<String>();
++            for (int j = 0; j < i; j++) {
++                String s = LanguageTypes.traitOf(args.get(j).type()).getName();
++                if (!Numerals.isNumeral(args.get(j)) && NUMS.contains(s)) left.add(s);
++            }
++            if (left.size() > 1) write("@@TWOWALK|" + name + "|" + left + "|" + i + "|" + f.getDomain() + "|" + site);
++        }
++    }
++
++    static void write(String s) {
++        if (!SEEN.add(s)) return;
++        synchronized (GeqWalkMark.class) {
++            try (java.io.FileWriter w = new java.io.FileWriter(FILE, true)) { w.write(s + "\n"); }
++            catch (java.io.IOException e) { throw new RuntimeException(e); }
++        }
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+index ba1afb9ad6..fdbb994420 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+@@ -3104,6 +3104,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+ 
+             if (debugMatch) System.err.println("Choosing " + best_f + " for args " + args);
+             if (!ownCoercion[0]) cache.syncPut(args, best_f);
++            if (GeqWalkMark.FILE != null) GeqWalkMark.mark(fnName.stringName(), best_f, args);
+         }
+ 
+         return best_f.applyInnerPossiblyGeneric(args);
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index 0d827861e9..0380ffb6de 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -851,3 +851,42 @@ object NumeralConversion {
+     uses.toMap
+   }
+ }
++
++object GeqMarker {
++  private def ty(e: Expr): String = e match {
++    case c: CoercionInvocation => ty(c.getArg) + "~>" + toOption(e.getInfo.getExprType).map(_.toString).getOrElse("?")
++    case _ => toOption(e.getInfo.getExprType).map(_.toString).getOrElse("?")
++  }
++  def mark(c: Component): scala.Unit = {
++    val f = System.getenv("GEQ_MARK")
++    if (f == null) return
++    val out = new java.io.FileWriter(f, true)
++    def op(what: String, x: Expr, o: FunctionalRef, args: List[Expr]): scala.Unit = {
++      val n = o.getOriginalName.getText
++      val sargs = toListFromImmutable(o.getStaticArgs).map(_.toString)
++      if (n == "=" || n == "=/=" || n == "NE" || sargs.exists(_.contains("OR("))) {
++        val dom = toOption(o.getOverloadingSchema).map(_.toString).getOrElse("?")
++        out.write(List("@@", what, c.getName.getText, NU.getSpan(x).toString.replaceAll(".*/", ""), n, sargs.mkString(";"),
++          args.map(ty).mkString(" , "), dom.replace("\n", " ")).mkString("|") + "\n")
++      }
++    }
++    def core(e: Expr): Expr = e match { case c: CoercionInvocation => core(c.getArg); case _ => e }
++    val nums = Set("ZZ8","ZZ16","ZZ32","ZZ64","NN8","NN16","NN32","NN64","ZZ","QQ","RR32","RR64")
++    def two(what: String, x: Expr, fn: String, args: List[Expr]): scala.Unit = {
++      val es = (args match { case List(t: TupleExpr) => toListFromImmutable(t.getExprs); case _ => args }).map(core)
++      es.zipWithIndex.foreach { case (e, i) if NumeralConversion.isNumeral(e) =>
++          val left = es.take(i).filterNot(NumeralConversion.isNumeral(_)).map(ty).filter(nums).distinct
++          if (left.size > 1) out.write(List("@@TWO", what, c.getName.getText, NU.getSpan(x).toString.replaceAll(".*/", ""), fn, es.map(ty).mkString(" , ")).mkString("|") + "\n")
++        case _ => }
++    }
++    (c: Node).accept(new NodeDepthFirstVisitor_void {
++      override def forMethodInvocationOnly(x: MethodInvocation): scala.Unit = two("method", x, x.getMethod.toString, List(x.getArg))
++      override def forSubscriptExprOnly(x: SubscriptExpr): scala.Unit = two("subscript", x, "[]", toListFromImmutable(x.getSubs))
++      override def forOpExprOnly(x: OpExpr): scala.Unit = x.getOp match { case o: FunctionalRef => op("op", x, o, toListFromImmutable(x.getArgs)); two("op", x, o.getOriginalName.getText, toListFromImmutable(x.getArgs)); case _ => }
++      override def for_RewriteFnAppOnly(x: _RewriteFnApp): scala.Unit = x.getFunction match { case o: FunctionalRef => op("fn", x, o, List(x.getArgument)); two("fn", x, o.getOriginalName.toString, List(x.getArgument)); case _ => }
++      override def forCaseExprOnly(x: CaseExpr): scala.Unit = toListFromImmutable(x.getClauses).foreach { cl =>
++        toOption(cl.getOp).foreach(o => op("case", x, o, toOption(x.getParam).toList :+ cl.getMatchClause)) }
++    })
++    out.close()
++  }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
+index 230a0a5a27..231ab80fbe 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Decls.scala
+@@ -103,6 +103,7 @@ trait Decls { self: STypeChecker with Common =>
+       NumeralConversion.numberRefusals(checked).foreach { case (at, msg) => signal(at, msg) }
+       // A numeral with a radix point at its default that rounds to an infinity.
+       NumeralConversion.infiniteDefaults(checked).foreach { case (at, msg) => signal(at, msg) }
++      GeqMarker.mark(checked)
+       checked
+ 
+     case t@STraitDecl(info,

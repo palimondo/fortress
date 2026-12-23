@@ -1,0 +1,148 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java
+index e3f916cd6c..490767d0b1 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java
+@@ -127,13 +127,34 @@ public abstract class NonPrimitive extends Simple_fcn {
+         return res;
+     }
+ 
++    /**
++     * args with each numeral that stands beside a value, at a parameter whose
++     * type is wider than the value's, as Any, converted into the value's type
++     * (Numerals.besideValues); at any other parameter it converts into the
++     * parameter's type.
++     */
++    private List<FValue> atValuesBeside(List<FValue> args) {
++        if (args == null || !Numerals.anyNumeral(args)) return args;
++        List<FType[]> beside = Numerals.besideValues(args, new boolean[1]);
++        if (beside.isEmpty()) return args;
++        List<FValue> res = args;
++        for (int i = 0; i < args.size() && i < params.size(); i++) {
++            FType t = beside.get(0)[i];
++            FType p = params.get(i).getType();
++            if (t == null || p instanceof FTypeRest || !t.subtypeOf(p) || p.subtypeOf(t)) continue;
++            if (res == args) res = new ArrayList<FValue>(args);
++            res.set(i, Coercions.coerce(t, args.get(i)));
++        }
++        return res;
++    }
++
+     /**
+      * Take passed-in parameters, type check them.
+      * Intended to be called from NativeApp.
+      * Do not bother calling this if you also call buildEnvFromParams.
+      */
+     public List<FValue> typecheckParams(List<FValue> args) {
+-        args = fixupArgCount(args);
++        args = atValuesBeside(fixupArgCount(args));
+         List<FValue> coerced = null;   // args with any converted argument in place
+         Iterator<FValue> argsIter = args.iterator();
+         Iterator<Parameter> paramsIter = params.iterator();
+@@ -218,7 +239,7 @@ public abstract class NonPrimitive extends Simple_fcn {
+         if (argsTemp == null) return bug(
+                 "The number of parameters (" + params.size() + ") does not match with the number of arguments (" +
+                 args.size() + ").");
+-        args = argsTemp;
++        args = atValuesBeside(argsTemp);
+         Iterator<FValue> argsIter = args.iterator();
+         FValue arg = null;
+         int i = 0;
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+index ba1afb9ad6..283d86aced 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+@@ -3149,12 +3149,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+      * The best match where some argument is a numeral, read as the checker
+      * reads one (Functionals.typedApplicationOfChecked).  A numeral that
+      * stands beside a value has the value's type (Numerals.besideValues), so
+-     * the choice is the one for a value of that type in its place.  Where the
+-     * declaration so chosen has a wider type there, as Any, the numeral goes
+-     * to the most specific declaration that its own conversion reaches, or
+-     * else stays at its default, as with no value beside it
+-     * (bestMatchAtDefaults); so it does where no declaration takes it at the
+-     * value's type.
++     * the choice is the one for a value of that type in its place, also where
++     * the declaration so chosen has a wider type there, as Any, unless the
++     * numeral's own conversion reaches a more specific one.  Where no
++     * declaration takes it at the value's type, the choice is the one with no
++     * value beside it (bestMatchAtDefaults).
+      */
+     private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
+         FType[] beside = null;
+@@ -3176,7 +3175,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+             }
+             if (wider) {
+                 SingleFcn own = bestMatchPlaced(args, rest, someOverloads, ownCoercion);
+-                if (own != null && FTypeTuple.make(atCall(own, args.size())).subtypeOf(FTypeTuple.make(chosen))) return own;
++                if (own != null) {
++                    FType o = FTypeTuple.make(atCall(own, args.size()));
++                    FType c = FTypeTuple.make(chosen);
++                    if (o.subtypeOf(c) && !c.subtypeOf(o)) return own;
++                }
+             }
+         }
+         return atValues;
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index 309fd38808..2ca82edf19 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -1149,11 +1149,10 @@ trait Functionals { self: STypeChecker with Common =>
+    * typedApplication over its args checked without an expected type. A
+    * numeral that stands beside a value has the value's type
+    * (besideValues), so the call is resolved as the call with a value of that
+-   * type in its place. Where the declaration so chosen has a wider type
+-   * there, as Any, the numeral goes to the most specific declaration that
+-   * its own conversion reaches, or else stays at its default, as with no
+-   * value beside it; so it does in a call that no declaration takes with the
+-   * numeral at the value's type.
++   * type in its place, also where the declaration so chosen has a wider type
++   * there, as Any, unless the numeral's own conversion reaches a more
++   * specific one. A call that no declaration takes with the numeral at the
++   * value's type is resolved as with no value beside it.
+    */
+   def typedApplicationOfChecked(preCandidates: List[PreAppCandidate],
+                                 iargs: List[Expr],
+@@ -1177,8 +1176,6 @@ trait Functionals { self: STypeChecker with Common =>
+     }
+     def tried(places: Places) =
+       try { resolvedWith(STypeCheckerFactory.makeTryChecker(this), places) } catch { case _: StaticError => None }
+-    def sameDeclaration(a: AppCandidate, b: AppCandidate) =
+-      a.overloading.isDefined && a.overloading.map(_.getUnambiguousName) == b.overloading.map(_.getUnambiguousName)
+     val nearest = (0 until beside.map(_.size).foldLeft(0)(_ max _)).to(LazyList).map(k =>
+                     beside.map(ts => ts.lift(k).orElse(ts.lastOption)))
+     nearest.flatMap(ps => tried(ps).map((ps, _))).headOption match {
+@@ -1188,8 +1185,7 @@ trait Functionals { self: STypeChecker with Common =>
+           p.filterNot { case (t, _) => params.lift(i).exists(u => isSubtype(t, u) && !isSubtype(u, t)) } }
+         if (rest == places) Some(atValues)
+         else tried(rest) match {
+-          case r@Some((own :: _, _))
+-               if sameDeclaration(own, chosen) || coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
++          case r@Some((own :: _, _)) if coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
+           case _ => Some(atValues)
+         }
+       case _ => resolvedWith(this, args.map(_ => None))
+diff --git a/ProjectFortress/tests/NumeralEqualsNumberWalk.fss b/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
+index c5b8aba689..2b75df603b 100644
+--- a/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
++++ b/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
+@@ -3,6 +3,8 @@
+ component NumeralEqualsNumberWalk
+ export Executable
+ 
++strictly(a: Any, b: Any): Boolean = a SEQV b
++
+ run(): () = do
+     u0: NN32 = 0
+     w0: NN64 = 0
+@@ -31,6 +33,11 @@ run(): () = do
+     c8: NN8 = 44
+     assert(NOT (c8 = 300), "an NN8 and a numeral beyond it whose low bits it holds")
+     assert(NOT (300 = c8), "a numeral beyond an NN8 and the NN8 of its low bits")
++    n7: ZZ64 = 7
++    assert(n7 SEQV 7, "a ZZ64 and a numeral are strictly equivalent")
++    assert(7 SEQV n7, "a numeral and a ZZ64 are strictly equivalent")
++    assert(f1 SEQV 0.1, "an RR32 and a numeral are strictly equivalent")
++    assert(strictly(n7, 7), "a ZZ64 and a numeral at a program's function over Any")
+     println "PASS"
+   end
+ 

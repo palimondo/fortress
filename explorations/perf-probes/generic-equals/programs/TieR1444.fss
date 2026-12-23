@@ -1,0 +1,13 @@
+component TieR1444
+export Executable
+firstA[\T\](x: T, y: T): T = x
+same[\T\](a: T, b: T): Boolean = a = b
+run(): () = do
+    i: ZZ32 = 2; k: ZZ16 = 3; c: NN8 = 200; b: ZZ8 = 5
+    println("i = 2.0 " (i = 2.0) ", 2.0 = i " (2.0 = i) ", i = 2.5 " (i = 2.5) ", i =/= 2.0 " (i =/= 2.0))
+    println("k = 3.0 " (k = 3.0) ", k = 3000000000 " (k = 3000000000) ", c = 200.0 " (c = 200.0))
+    println("same(i, 2.0) " same(i, 2.0) ", firstA(i, 2.5) " firstA(i, 2.5) ", firstA(i, 3000000000) " firstA(i, 3000000000))
+    println("firstA(i, 2.5) + 0.25 " (firstA(i, 2.5) + 0.25))
+    println("c = 300 " (c = 300) ", 300 = c " (300 = c) ", b = 300 " (b = 300) ", c =/= 300 " (c =/= 300))
+end
+end

@@ -1,0 +1,10 @@
+component Arrays2
+export Executable
+run(): () = do
+    a: ZZ64[2] = array1[\ZZ64, 2\](7)
+    b: ZZ32[2] = array1[\ZZ32, 2\](7)
+    c: ZZ64[2] = array1[\ZZ64, 2\](7)
+    println("ZZ64[2] = ZZ32[2] " (a = b) "; ZZ64[2] = ZZ64[2] " (a = c))
+    println("ZZ64[2] =/= ZZ32[2] " (a =/= b))
+end
+end

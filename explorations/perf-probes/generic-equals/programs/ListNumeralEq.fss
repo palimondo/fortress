@@ -1,0 +1,8 @@
+component ListNumeralEq
+import List.{...}
+export Executable
+run(): () = do
+    n: ZZ64 = 7
+    println(<|n|> = <|7|>)
+end
+end

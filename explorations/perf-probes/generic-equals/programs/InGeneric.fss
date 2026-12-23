@@ -1,0 +1,24 @@
+(* A type's own = reached from a generic's body, where only the type parameter is known. *)
+component InGeneric
+import List.{...}
+export Executable
+same[\T\](a: T, b: T): Boolean = a = b
+diff[\T\](a: T, b: T): Boolean = a =/= b
+value object Digit(v: ZZ32) extends Equality[\Digit\]
+    opr =(self, other: Digit): Boolean = (v MOD 10) = (other.v MOD 10)
+end
+value object Plain(v: ZZ32)
+    opr =(self, other: Plain): Boolean = (v MOD 10) = (other.v MOD 10)
+end
+run(): () = do
+    z: RR64 = 0.0; m: RR64 = -0.0; g: RR32 = 0.0; k: RR32 = -0.0; x = "x"; s = "abc" x; t = "abc" x; i: ZZ32 = 1; n: ZZ64 = 1
+    println("same: RR64 " same(z, m) ", RR32 " same(g, k) ", String " same(s, t) ", Digit " same(Digit(7), Digit(17)) ", Plain " same(Plain(7), Plain(17)))
+    println("diff: RR64 " diff(z, m) ", RR32 " diff(g, k) ", String " diff(s, t) ", Digit " diff(Digit(7), Digit(17)) ", Plain " diff(Plain(7), Plain(17)))
+    println("same: (String, ZZ32) " same((s, i), (t, i)) ", (RR64, RR32) " same((z, g), (m, k)))
+    println("=/=: (String, ZZ32) " ((s, i) =/= (t, i)) ", (ZZ32, ZZ32) " ((i, i) =/= (i, i)) ", String " (s =/= t) ", RR32 " (g =/= k))
+    println("lists: RR64 " (<|z|> = <|m|>) ", RR32 " (<|g|> = <|k|>) ", String " (<|s|> = <|t|>))
+    println("lists: (String, ZZ32) " (<|(s, i)|> = <|(t, i)|>))
+    println("Just: String " (Just(s) = Just(t)) ", RR32 " (Just(g) = Just(k)) ", (String, ZZ32) " (Just((s, i)) = Just((t, i))))
+    println("same((n, i), (i, n)) " same((n, i), (i, n)))
+end
+end

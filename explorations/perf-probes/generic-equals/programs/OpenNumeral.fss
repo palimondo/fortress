@@ -1,0 +1,32 @@
+component OpenNumeral
+export Executable
+g[\T\](x: T): String = "generic"
+g(x: NN32): String = "nn32"
+k(x: Any): String = "any"
+k(x: NN32): String = "nn32"
+va(xs: Any...): String = "anys"
+va(x: NN32): String = "nn32"
+g2[\T\](x: T, y: Any): String = "generic"
+g2(x: NN32, y: Any): String = "nn32"
+e[\T extends Number\](x: T): String = "generic"
+e(x: RR64): String = "rr64"
+t[\T\](x: T): String = "generic"
+t(x: ZZ32): String = "zz32"
+t(x: NN32): String = "nn32"
+f3(a: ZZ64, b: ZZ64, c: Any): String = "ZZ64 ZZ64 Any"
+f3(a: ZZ64, b: ZZ32, c: Any): String = "ZZ64 ZZ32 Any"
+g4(a: Any, b: Any): String = "Any Any"
+g4(a: ZZ64, b: ZZ32): String = "ZZ64 ZZ32"
+w(a: ZZ, b: ZZ): String = "ZZ ZZ"
+w(a: ZZ, b: ZZ32): String = "ZZ ZZ32"
+r(a: RR64, b: RR64): Boolean = a = b
+vb(xs: Any...): String = "anys"
+vb(x: NN32, y: NN32): String = "nn32"
+run(): () = do
+    println("vb(5, 6) " vb(5, 6))
+    n: ZZ64 = 7; i: ZZ32 = 7; f: RR32 = 0.1; u: NN32 = 7
+    println("g(5) " g(5) ", g(-5) " g(-5) ", g(5000000000) " g(5000000000) ", g(i) " g(i))
+    println("k(5) " k(5) ", va(5) " va(5) ", g2(5, 6) " g2(5, 6) ", e(5) " e(5) ", t(5) " t(5) ", t(3000000000) " t(3000000000))
+    println("f3(n, 7, 7) " f3(n, 7, 7) ", g4(n, 5) " g4(n, 5) ", w(n, 7) " w(n, 7) ", r(f, 0.1) " r(f, 0.1))
+end
+end

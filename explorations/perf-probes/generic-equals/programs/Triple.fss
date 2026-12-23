@@ -1,0 +1,14 @@
+component Triple
+export Executable
+run(): () = do
+    n: ZZ64 = 7; i: ZZ32 = 7; x: RR64 = 7; u: NN32 = 7
+    println("(n, n) = (n, n) " ((n, n) = (n, n)))
+    println("(n, i) = (i, i) " ((n, i) = (i, i)))
+    println("(n, n, n) = (n, n, n) " ((n, n, n) = (n, n, n)))
+    println("(n, n, n) = (n, i, n) " ((n, n, n) = (n, i, n)))
+    println("(n, i, x) = (i, x, i) " ((n, i, x) = (i, x, i)))
+    println("(n, i, n) = (i, n, i) " ((n, i, n) = (i, n, i)))
+    println("(i, i, i) = (i, 7, i) " ((i, i, i) = (i, 7, i)))
+    println("(n, n, n) = (n, 7, n) " ((n, n, n) = (n, 7, n)))
+end
+end

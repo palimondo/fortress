@@ -1,0 +1,24 @@
+(* Numbers of different types inside a Maybe, a tuple, a list, an array and a map. *)
+component ContainersC
+import List.{...}
+export Executable
+same[\T\](a: T, b: T): Boolean = a = b
+run(): () = do
+    n: ZZ64 = 7; i: ZZ32 = 7; u: NN32 = 7; x: RR64 = 7; h: QQ = 0.5; f: RR32 = 0.1
+    println("Just(n) = Just(i)       " (Just(n) = Just(i)))
+    println("Just(n) = Just(7)       " (Just(n) = Just(7)))
+    println("(n, i) = (i, n)         " ((n, i) = (i, n)))
+    println("(n, i) = (7, 7)         " ((n, i) = (7, 7)))
+    println("(i, u) = (u, i)         " ((i, u) = (u, i)))
+    println("(n, i) =/= (i, n)       " ((n, i) =/= (i, n)))
+    println("(f, h) = (0.1, 0.5)     " ((f, h) = (0.1, 0.5)))
+    println("(n, i, x) = (i, x, i)   " ((n, i, x) = (i, x, i)))
+    println("<|n|> = <|i|>           " (<|n|> = <|i|>))
+    println("<|n|> = <|7|>           " (<|n|> = <|7|>))
+    println("same(n, i)              " same(n, i))
+    println("same(i, u)              " same(i, u))
+    println("same(f, 0.1)            " same(f, 0.1))
+    println("same(h, 0.5)            " same(h, 0.5))
+    println("same(n, 7)              " same(n, 7))
+end
+end

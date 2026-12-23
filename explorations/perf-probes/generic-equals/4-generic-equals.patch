@@ -1,0 +1,598 @@
+diff --git a/Library/FortressLibrary.fsi b/Library/FortressLibrary.fsi
+index d8b494dce3..d21764c1c3 100644
+--- a/Library/FortressLibrary.fsi
++++ b/Library/FortressLibrary.fsi
+@@ -66,9 +66,9 @@ here(): Region
+ * \subsection*{Equality and ordering}
+ ************************************************************)
+ 
+-opr =(a:Any, b:Any):Boolean
++opr =[\T\](a:T, b:T):Boolean
+ 
+-opr =/=(a:Any, b:Any):Boolean
++opr =/=[\T\](a:T, b:T):Boolean
+ 
+ trait Equality[\T extends Equality[\T\]\]
+     abstract opr =(self, other:T): Boolean
+@@ -248,7 +248,8 @@ assert(flag: Boolean, failMsg: String): ()
+ 
+ (** This version of %assert% checks the equality of its first two arguments;
+     if unequal it includes the remaining arguments in its error indication. *)
+-assert(x:Any, y:Any, failMsg: Any...): ()
++assert[\T\](x:T, y:T): ()
++assert[\T\](x:T, y:T, failMsg: Any, failMore: Any...): ()
+ 
+ deny(flag:Boolean): ()
+ 
+@@ -256,7 +257,8 @@ deny(flag: Boolean, failMsg: String): ()
+ 
+ (** This version of %deny% checks the inequality of its first two arguments;
+     if equal it includes the remaining arguments in its error indication. *)
+-deny(x:Any, y:Any, failMsg: Any...): ()
++deny[\T\](x:T, y:T): ()
++deny[\T\](x:T, y:T, failMsg: Any, failMore: Any...): ()
+ 
+ shouldRaise[\Ex extends Exception\] (expr: ()->()): ()
+ 
+@@ -328,12 +330,6 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
+     (** The value as a float, the explicit conversion into %RR64%. **)
+     getter asRR64(): RR64
+     opr =(self, b:RR64):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:ZZ8):Boolean
+-    opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+-    opr =(self, b:RR32):Boolean
+     opr <(self, b:RR64):Boolean
+     opr <=(self, b:RR64):Boolean
+     opr >(self, b:RR64):Boolean
+@@ -433,16 +429,7 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
+     abstract numerator(self): ZZ
+     abstract denominator(self): ZZ  (* Ideally would be NN *)
+     opr |self| : QQ
+-    opr =(self, b:ZZ8):Boolean
+-    opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+     opr =(self, other:QQ):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:NN32):Boolean
+-    opr =(self, b:NN64):Boolean
+-    opr =(self, b:ZZ):Boolean
+     opr =/=(self, other:QQ):Boolean
+     opr <(self, other:QQ):Boolean
+     opr <=(self, other:QQ):Boolean
+@@ -565,12 +552,7 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
+     (** The value as a float, the explicit conversion into %RR64%. **)
+     getter asRR64(): RR64
+     opr |self| : NN64
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+     opr =(self, b:NN64):Boolean
+-    opr =(self, b:NN32):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:ZZ):Boolean
+     opr <(self, b:NN64):Boolean
+     opr >(self, b:NN64):Boolean
+     opr >=(self, b:NN64):Boolean
+@@ -651,15 +633,7 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
+ 
+ 
+     opr |self| : ZZ32
+-    opr =(self, b:ZZ8):Boolean
+-    opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+     opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:RR64):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:ZZ):Boolean
+-    opr =(self, b:ZZ64):Boolean
+     opr <(self, b:ZZ32):Boolean
+     opr >(self, b:ZZ32):Boolean
+     opr >=(self, b:ZZ32):Boolean
+@@ -744,15 +718,7 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
+ 
+     opr |self| : ZZ64
+ 
+-    opr =(self, b:ZZ8):Boolean
+-    opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+     opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:NN32):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:ZZ):Boolean
+     opr <(self, b:ZZ64):Boolean
+     opr >(self, b:ZZ64):Boolean
+     opr >=(self, b:ZZ64):Boolean
+@@ -831,16 +797,7 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
+     getter asNN16(): NN16
+     (** The value as a float, the explicit conversion into %RR64%. **)
+     getter asRR64(): RR64
+-    opr =(self, b:ZZ8):Boolean
+-    opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+     opr =(self, b: ZZ):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:NN32):Boolean
+-    opr =(self, b:NN64):Boolean
+-    opr =(self, b:QQ):Boolean
+     opr <(self, other:ZZ): Boolean
+     opr <=(self, other:ZZ): Boolean
+     opr >(self, other:ZZ): Boolean
+diff --git a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
+index 96db4061ca..851c6b16cf 100644
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -93,9 +93,9 @@ here(): Region = Global
+ * Equality and ordering
+ ************************************************************)
+ 
+-opr =(a:Any, b:Any):Boolean = a SEQV b
++opr =[\T\](a:T, b:T):Boolean = a SEQV b
+ 
+-opr =/=(a:Any, b:Any):Boolean = NOT (a=b)
++opr =/=[\T\](a:T, b:T):Boolean = NOT (a=b)
+ 
+ trait Equality[\T extends Equality[\T\]\]
+     opr =(self, other:T): Boolean = self SEQV other
+@@ -308,36 +308,31 @@ assert(flag: Boolean, failMsg: String): () =
+         fail(failMsg)
+     end
+ 
+-assert(x:Any, y:Any, failMsg: Any...): () =
++assert[\T\](x:T, y:T): () =
++    if x =/= y then fail(debugText(x) " =/= " debugText(y) "; ") end
++
++assert[\T\](x:T, y:T, failMsg: Any, failMore: Any...): () =
+     if x =/= y then
+-        xs = typecase x of
+-                 x':Object => x'.asDebugString
+-                 else => "" x
+-             end
+-        ys = typecase y of
+-                 y':Object => y'.asDebugString
+-                 else => "" y
+-             end
+-        msg = xs " =/= " ys "; " (BIG || failMsg)  (* use || here instead of loose juxt *)
+-        fail(msg)
++        fail(debugText(x) " =/= " debugText(y) "; " ("" failMsg) (BIG || failMore)) (* use || here instead of loose juxt *)
++    end
++
++(** How a failed assertion shows a value *)
++debugText(x: Any): String =
++    typecase x of
++        x':Object => x'.asDebugString
++        else => "" x
+     end
+ 
+ deny(flag:Boolean): () = assert(NOT flag)
+ 
+ deny(flag: Boolean, failMsg: String): () = assert(NOT flag, failMsg)
+ 
+-deny(x:Any, y:Any, failMsg: Any...): () =
++deny[\T\](x:T, y:T): () =
++    if x = y then fail(debugText(x) " = " debugText(y) "; ") end
++
++deny[\T\](x:T, y:T, failMsg: Any, failMore: Any...): () =
+     if x = y then
+-        xs = typecase x of
+-                 x':Object => x'.asDebugString
+-                 else => "" x
+-             end
+-        ys = typecase y of
+-                 y':Object => y'.asDebugString
+-                 else => "" y
+-             end
+-        msg = xs " = " ys "; " (BIG || failMsg)
+-        fail(msg)
++        fail(debugText(x) " = " debugText(y) "; " ("" failMsg) (BIG || failMore))
+     end
+ 
+ shouldRaise⟦Ex extends Exception⟧ (expr: ()→()): () = do
+@@ -433,12 +428,6 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleEQ")
+     opr =/=(self, b:RR64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNE")
+-    opr =(self, b:ZZ32):Boolean = do c: RR64 = b; (self = c) end
+-    opr =(self, b:ZZ8):Boolean = do c: RR64 = b; (self = c) end
+-    opr =(self, b:ZZ16):Boolean = do c: RR64 = b; (self = c) end
+-    opr =(self, b:NN8):Boolean = do c: RR64 = b; (self = c) end
+-    opr =(self, b:NN16):Boolean = do c: RR64 = b; (self = c) end
+-    opr =(self, b:RR32):Boolean = do c: RR64 = b; (self = c) end
+     opr <(self, b:RR64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleLT")
+     opr <=(self, b:RR64):Boolean =
+@@ -665,17 +654,8 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
+     denominator(self): ZZ  (* Ideally would be NN *)
+     opr |self| : QQ = |numerator(self)| / denominator(self)
+     (* Note that 0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN) *)
+-    opr =(self, b:ZZ8):Boolean = do c: QQ = b; (self = c) end
+-    opr =(self, b:ZZ16):Boolean = do c: QQ = b; (self = c) end
+-    opr =(self, b:NN8):Boolean = do c: QQ = b; (self = c) end
+-    opr =(self, b:NN16):Boolean = do c: QQ = b; (self = c) end
+     opr =(self, other:QQ):Boolean =
+         numerator(self) = numerator(other) AND: denominator(self) = denominator(other)
+-    opr =(self, b:ZZ32):Boolean = do c: QQ = b; (self = c) end
+-    opr =(self, b:ZZ64):Boolean = do c: QQ = b; (self = c) end
+-    opr =(self, b:NN32):Boolean = do c: QQ = b; (self = c) end
+-    opr =(self, b:NN64):Boolean = do c: QQ = b; (self = c) end
+-    opr =(self, b:ZZ):Boolean = do c: QQ = b; (self = c) end
+     opr =/=(self, other:QQ):Boolean = NOT (self = other)
+     opr <(self, other:QQ):Boolean = do
+         (a, b) = (numerator(self), denominator(self))
+@@ -931,16 +911,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intToDouble")
+ 
+     opr |self| : ZZ32 = if self>=0 then self else -self end
+-    opr =(self, b:ZZ8):Boolean = do c: ZZ32 = b; (self = c) end
+-    opr =(self, b:ZZ16):Boolean = do c: ZZ32 = b; (self = c) end
+-    opr =(self, b:NN8):Boolean = do c: ZZ32 = b; (self = c) end
+-    opr =(self, b:NN16):Boolean = do c: ZZ32 = b; (self = c) end
+     opr =(self, b:ZZ32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+-    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+-    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+     opr <(self, b:ZZ32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+     opr >(self, b:ZZ32):Boolean = b < self
+@@ -1072,16 +1044,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
+ 
+     opr |self| : ZZ64 = if self>=0 then self else -self end
+ 
+-    opr =(self, b:ZZ8):Boolean = do c: ZZ64 = b; (self = c) end
+-    opr =(self, b:ZZ16):Boolean = do c: ZZ64 = b; (self = c) end
+-    opr =(self, b:NN8):Boolean = do c: ZZ64 = b; (self = c) end
+-    opr =(self, b:NN16):Boolean = do c: ZZ64 = b; (self = c) end
+     opr =(self, b:ZZ64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longEQ")
+-    opr =(self, b:ZZ32):Boolean = do c: ZZ64 = b; (self = c) end
+-    opr =(self, b:NN32):Boolean = do c: ZZ64 = b; (self = c) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+     opr <(self, b:ZZ64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longLT")
+     (* Argh!  Due to method ambiguities with ZZ, these definitions must be given
+@@ -1213,13 +1177,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
+     getter asRR64(): RR64 =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongToDouble")
+     opr |self| : NN64 = self
+-    opr =(self, b:NN8):Boolean = do c: NN64 = b; (self = c) end
+-    opr =(self, b:NN16):Boolean = do c: NN64 = b; (self = c) end
+     opr =(self, b:NN64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongEQ")
+-    opr =(self, b:NN32):Boolean = do c: NN64 = b; (self = c) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+     opr <(self, b:NN64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongLT")
+     opr >(self, b:NN64):Boolean = b < self
+@@ -1351,17 +1310,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toDouble")
+     numerator(self):ZZ = self
+     opr |self| : ZZ = if self>=0 then self else -self end
+-    opr =(self, b:ZZ8):Boolean = do c: ZZ = b; (self = c) end
+-    opr =(self, b:ZZ16):Boolean = do c: ZZ = b; (self = c) end
+-    opr =(self, b:NN8):Boolean = do c: ZZ = b; (self = c) end
+-    opr =(self, b:NN16):Boolean = do c: ZZ = b; (self = c) end
+     opr =(self, b: ZZ):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.eq")
+-    opr =(self, b:ZZ32):Boolean = do c: ZZ = b; (self = c) end
+-    opr =(self, b:ZZ64):Boolean = do c: ZZ = b; (self = c) end
+-    opr =(self, b:NN32):Boolean = do c: ZZ = b; (self = c) end
+-    opr =(self, b:NN64):Boolean = do c: ZZ = b; (self = c) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+     opr <(self, other:ZZ): Boolean = self.cmp(other) < 0
+     opr <=(self, other:ZZ): Boolean = self.cmp(other) <= 0
+     opr >(self, other:ZZ): Boolean = self.cmp(other) > 0
+diff --git a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi
+index 5a5ea43c82..8cc125ba0c 100644
+--- a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi
++++ b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi
+@@ -65,7 +65,6 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
+     getter asRR64(): RR64
+     opr |self| : RR32
+     opr =(self, b:RR32):Boolean
+-    opr =(self, b:RR64):Boolean
+     opr =/=(self, b:RR32):Boolean
+     opr <(self, b:RR32):Boolean
+     opr <=(self, b:RR32):Boolean
+@@ -141,12 +140,6 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
+     getter asRR64(): RR64
+     opr |self| : NN32
+     opr =(self, b:NN32):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:ZZ):Boolean
+-    opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:NN64):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+     opr <(self, b:NN32):Boolean
+     opr >(self, b:NN32):Boolean
+     opr >=(self, b:NN32):Boolean
+@@ -217,12 +210,6 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
+     getter asRR64(): RR64
+     opr |self| : ZZ8
+     opr =(self, b:ZZ8):Boolean
+-    opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:ZZ):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:RR64):Boolean
+     opr <(self, b:ZZ8):Boolean
+     opr >(self, b:ZZ8):Boolean
+     opr >=(self, b:ZZ8):Boolean
+@@ -289,13 +276,6 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
+     getter asRR64(): RR64
+     opr |self| : ZZ16
+     opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:ZZ8):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:ZZ):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:RR64):Boolean
+     opr <(self, b:ZZ16):Boolean
+     opr >(self, b:ZZ16):Boolean
+     opr >=(self, b:ZZ16):Boolean
+@@ -360,15 +340,6 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
+     getter asRR64(): RR64
+     opr |self| : NN8
+     opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN16):Boolean
+-    opr =(self, b:NN32):Boolean
+-    opr =(self, b:NN64):Boolean
+-    opr =(self, b:ZZ16):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:ZZ):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:RR64):Boolean
+     opr <(self, b:NN8):Boolean
+     opr >(self, b:NN8):Boolean
+     opr >=(self, b:NN8):Boolean
+@@ -434,14 +405,6 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
+     getter asRR64(): RR64
+     opr |self| : NN16
+     opr =(self, b:NN16):Boolean
+-    opr =(self, b:NN8):Boolean
+-    opr =(self, b:NN32):Boolean
+-    opr =(self, b:NN64):Boolean
+-    opr =(self, b:ZZ32):Boolean
+-    opr =(self, b:ZZ64):Boolean
+-    opr =(self, b:ZZ):Boolean
+-    opr =(self, b:QQ):Boolean
+-    opr =(self, b:RR64):Boolean
+     opr <(self, b:NN16):Boolean
+     opr >(self, b:NN16):Boolean
+     opr >=(self, b:NN16):Boolean
+diff --git a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss
+index 8d013a9535..f9a4da0ea7 100644
+--- a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss
++++ b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss
+@@ -107,7 +107,6 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatAbs")
+     opr =(self, b:RR32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatEQ")
+-    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
+     opr =/=(self, b:RR32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatNE")
+     opr <(self, b:RR32):Boolean =
+@@ -303,12 +302,6 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
+     opr |self| : NN32 = self
+     opr =(self, b:NN32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntEQ")
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+-    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+-    opr =(self, b:NN64):Boolean = do c: NN64 = self; (c = b) end
+-    opr =(self, b:NN8):Boolean = do c: NN32 = b; (self = c) end
+-    opr =(self, b:NN16):Boolean = do c: NN32 = b; (self = c) end
+     opr <(self, b:NN32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntLT")
+     opr >(self, b:NN32):Boolean = b < self
+@@ -435,12 +428,6 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingAbs")
+     opr =(self, b:ZZ8):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+-    opr =(self, b:ZZ16):Boolean = do c: ZZ16 = self; (c = b) end
+-    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+-    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
+     opr <(self, b:ZZ8):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+     opr >(self, b:ZZ8):Boolean = b < self
+@@ -559,13 +546,6 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingAbs")
+     opr =(self, b:ZZ16):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+-    opr =(self, b:ZZ8):Boolean = do c: ZZ16 = b; (self = c) end
+-    opr =(self, b:NN8):Boolean = do c: ZZ16 = b; (self = c) end
+-    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+-    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
+     opr <(self, b:ZZ16):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+     opr >(self, b:ZZ16):Boolean = b < self
+@@ -681,15 +661,6 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
+     opr |self| : NN8 = self
+     opr =(self, b:NN8):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+-    opr =(self, b:NN16):Boolean = do c: NN16 = self; (c = b) end
+-    opr =(self, b:NN32):Boolean = do c: NN32 = self; (c = b) end
+-    opr =(self, b:NN64):Boolean = do c: NN64 = self; (c = b) end
+-    opr =(self, b:ZZ16):Boolean = do c: ZZ16 = self; (c = b) end
+-    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+-    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
+     opr <(self, b:NN8):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+     opr >(self, b:NN8):Boolean = b < self
+@@ -806,14 +777,6 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
+     opr |self| : NN16 = self
+     opr =(self, b:NN16):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
+-    opr =(self, b:NN8):Boolean = do c: NN16 = b; (self = c) end
+-    opr =(self, b:NN32):Boolean = do c: NN32 = self; (c = b) end
+-    opr =(self, b:NN64):Boolean = do c: NN64 = self; (c = b) end
+-    opr =(self, b:ZZ32):Boolean = do c: ZZ32 = self; (c = b) end
+-    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
+-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
+-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
+-    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
+     opr <(self, b:NN16):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
+     opr >(self, b:NN16):Boolean = b < self
+diff --git a/ProjectFortress/tests/NumberEqualityOwnTypeWalk.fss b/ProjectFortress/tests/NumberEqualityOwnTypeWalk.fss
+index 6033776027..317d67cdd2 100644
+--- a/ProjectFortress/tests/NumberEqualityOwnTypeWalk.fss
++++ b/ProjectFortress/tests/NumberEqualityOwnTypeWalk.fss
+@@ -1,7 +1,7 @@
+ component NumberEqualityOwnTypeWalk
+ export Executable
+ 
+-(*) A program's own number types below Number compare by their own = where they declare one, and otherwise by the fallback = through SEQV, never by a float of their values.
++(*) A program's own number types below Number compare by their own = where they declare one, with each type that converts into them too, and otherwise by the fallback = through SEQV, never by a float of their values.
+ 
+ object Cx(re: RR64, im: RR64) extends Number
+     getter asRR64(): RR64 = re
+@@ -12,7 +12,25 @@ object Cy(re: RR64, im: RR64) extends Number
+     getter asRR64(): RR64 = re
+ end
+ 
++value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
++    coerce(x: ZZ64) = Wide(big(x))
++    coerce(x: ZZ32) = Wide(big(x))
++    opr =(self, other: Wide): Boolean = v = other.v
++end
++
++(*) Its = is not SEQV
++value object LastDigit(v: ZZ32) extends Number
++    coerce(x: ZZ32) = LastDigit(x)
++    opr =(self, other: LastDigit): Boolean = (v MOD 10) = (other.v MOD 10)
++end
++
+ run(): () = do
++    n: ZZ64 = 7
++    i: ZZ32 = 7
++    assert(Wide(big(7)) = n AND n = Wide(big(7)), "a program's number type and a ZZ64, by its one =")
++    assert(Wide(big(7)) = i AND NOT (Wide(big(7)) =/= i), "a program's number type and a ZZ32, by its one =")
++    deny(Wide(big(8)) = n, "a program's number type and a ZZ64 of another value")
++    assert(LastDigit(17) = i AND i = LastDigit(17), "the converted value reaches the program's own =, not SEQV")
+     assert(Cx(1.0, 2.0) = Cx(1.0, 2.0), "a program's number type compares by its own =: equal parts")
+     deny(Cx(1.0, 2.0) = Cx(1.0, 5.0), "a program's number type compares by its own =, not by its asRR64: other imaginary parts")
+     deny(Cx(1.0, 2.0) = Cx(3.0, 4.0), "a program's number type compares by its own =: other parts")
+diff --git a/ProjectFortress/tests/NumberMixedEqualityWalk.fss b/ProjectFortress/tests/NumberMixedEqualityWalk.fss
+index 5fdcd8b1ae..2925075851 100644
+--- a/ProjectFortress/tests/NumberMixedEqualityWalk.fss
++++ b/ProjectFortress/tests/NumberMixedEqualityWalk.fss
+@@ -1,7 +1,7 @@
+ component NumberMixedEqualityWalk
+ export Executable
+ 
+-(*) Two numbers of different types compare by = where a coercion carries one into the other, in either order, and otherwise by a written conversion into RR64.
++(*) Two numbers of different types compare by = at the narrowest type that both convert into, in either order, and where no type takes both by a written conversion into RR64.
+ 
+ run(): () = do
+     i0: ZZ32 = 0
+@@ -110,6 +110,48 @@ run(): () = do
+     nan: RR64 = 0.0/0.0
+     deny(nan = i3, "numbers.tex and conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from ZZ32, and NaN equals no number")
+     deny(i3 = nan, "numbers.tex and conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from ZZ32, and NaN equals no number")
++    a3: ZZ8 = 3; a4: ZZ8 = 4
++    b3: ZZ16 = 3; b4: ZZ16 = 4
++    c3: NN8 = 3; c4: NN8 = 4
++    d3: NN16 = 3; d4: NN16 = 4
++    assert(a3 = c3 AND c3 = a3, "ZZ8 and NN8 of one value meet at ZZ16")
++    deny(a3 = c4 OR c4 = a3 OR a3 =/= c3, "ZZ8 and NN8 of other values, and =/=")
++    assert(a3 = d3 AND d3 = a3, "ZZ8 and NN16 of one value meet at ZZ32")
++    deny(a3 = d4 OR d4 = a3 OR a3 =/= d3, "ZZ8 and NN16 of other values, and =/=")
++    assert(a3 = u3 AND u3 = a3, "ZZ8 and NN32 of one value meet at ZZ64")
++    deny(a3 = u4 OR u4 = a3 OR a3 =/= u3, "ZZ8 and NN32 of other values, and =/=")
++    assert(a3 = w3 AND w3 = a3, "ZZ8 and NN64 of one value meet at ZZ")
++    deny(a3 = w4 OR w4 = a3 OR a3 =/= w3, "ZZ8 and NN64 of other values, and =/=")
++    assert(a3 = f3 AND f3 = a3, "ZZ8 and RR32 of one value meet at RR64")
++    deny(a3 = f4 OR f4 = a3 OR a3 =/= f3, "ZZ8 and RR32 of other values, and =/=")
++    assert(b3 = d3 AND d3 = b3, "ZZ16 and NN16 of one value meet at ZZ32")
++    deny(b3 = d4 OR d4 = b3 OR b3 =/= d3, "ZZ16 and NN16 of other values, and =/=")
++    assert(b3 = u3 AND u3 = b3, "ZZ16 and NN32 of one value meet at ZZ64")
++    deny(b3 = u4 OR u4 = b3 OR b3 =/= u3, "ZZ16 and NN32 of other values, and =/=")
++    assert(b3 = w3 AND w3 = b3, "ZZ16 and NN64 of one value meet at ZZ")
++    deny(b3 = w4 OR w4 = b3 OR b3 =/= w3, "ZZ16 and NN64 of other values, and =/=")
++    assert(b3 = f3 AND f3 = b3, "ZZ16 and RR32 of one value meet at RR64")
++    deny(b3 = f4 OR f4 = b3 OR b3 =/= f3, "ZZ16 and RR32 of other values, and =/=")
++    assert(c3 = f3 AND f3 = c3, "NN8 and RR32 of one value meet at RR64")
++    deny(c3 = f4 OR f4 = c3 OR c3 =/= f3, "NN8 and RR32 of other values, and =/=")
++    assert(d3 = f3 AND f3 = d3, "NN16 and RR32 of one value meet at RR64")
++    deny(d3 = f4 OR f4 = d3 OR d3 =/= f3, "NN16 and RR32 of other values, and =/=")
++    assert(i3 = u3 AND u3 = i3, "ZZ32 and NN32 of one value meet at ZZ64")
++    deny(i3 = u4 OR u4 = i3 OR i3 =/= u3, "ZZ32 and NN32 of other values, and =/=")
++    assert(i3 = w3 AND w3 = i3, "ZZ32 and NN64 of one value meet at ZZ")
++    deny(i3 = w4 OR w4 = i3 OR i3 =/= w3, "ZZ32 and NN64 of other values, and =/=")
++    assert(i3 = f3 AND f3 = i3, "ZZ32 and RR32 of one value meet at RR64")
++    deny(i3 = f4 OR f4 = i3 OR i3 =/= f3, "ZZ32 and RR32 of other values, and =/=")
++    assert(l3 = w3 AND w3 = l3, "ZZ64 and NN64 of one value meet at ZZ")
++    deny(l3 = w4 OR w4 = l3 OR l3 =/= w3, "ZZ64 and NN64 of other values, and =/=")
++    (*) in tuples, and at the library's assert
++    assert((l3, i3) = (i3, l3), "pairs meet element by element")
++    assert((l3, i3, r3) = (i3, r3, i3), "triples meet element by element")
++    deny((l3, i3) =/= (i3, l3), "=/= of two pairs")
++    assert(l3, i3, "assert of a ZZ64 and a ZZ32")
++    assert(u3, i3, "assert of an NN32 and a ZZ32")
++    assert(u3, 3, "assert of an NN32 and a numeral")
++    assert((l3, i3), (i3, l3), "assert of two pairs")
+     assert((1/2).asRR64 = 0.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a QQ into RR64, so the program writes asRR64; the float of 1/2 is 0.5")
+     assert(widen(i3).asRR64 = 3.0, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ64 into RR64, so the program writes asRR64")
+     deny(big(i3).asRR64 = 3.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ into RR64, so the program writes asRR64; 3.0 is not 3.5")
+diff --git a/ProjectFortress/tests/SmallIntegerTypes.fss b/ProjectFortress/tests/SmallIntegerTypes.fss
+index fbd5487ad6..5c72dc071c 100644
+--- a/ProjectFortress/tests/SmallIntegerTypes.fss
++++ b/ProjectFortress/tests/SmallIntegerTypes.fss
+@@ -245,7 +245,7 @@ run(): () = do
+   assert(dTo32 = dMax, "the NN32 65535 = the NN16 MAX")
+   assert(dToQ = dMax, "the QQ 65535 = the NN16 MAX")
+   assert(cMax = 255, "the NN8 255 = the numeral 255")
+-  assert(NOT (aOne = cOne), "a ZZ8 and an NN8 are not =, neither coercing into the other")
++  assert(aOne = cOne, "the ZZ8 1 = the NN8 1, at ZZ16")
+   assert(shown(300 + cMax), "555 : ZZ32", "a numeral that NN8 cannot hold, on the left of an NN8")
+   assert(shown(cMax + 300), "555 : ZZ32", "a numeral that NN8 cannot hold, on the right of an NN8")
+   assert(shown(300 + aOne), "301 : ZZ16", "a numeral that ZZ8 cannot hold, on the left of a ZZ8")
+diff --git a/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss b/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss
+index 666b0a3891..8d15a73a19 100644
+--- a/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss
++++ b/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss
+@@ -1,4 +1,4 @@
+-(* A value whose static type is Any fixes no type for a numeral beside it: the numeral takes its default. *)
++(* A value whose static type is Any or Number fixes no type: a numeral beside it takes its default, and no other number converts. *)
+ component XXXNumeralBesideAnyWalk
+ export Executable
+ 
+@@ -10,6 +10,12 @@ run(): () = do
+     a: Any = u
+     assert(same(a, 0), "any", "conversions-coercions.tex, section \"Principles of Coercion\": an argument of static type Any fixes no type for the numeral beside it")
+     assert(NOT (a = 0), "an NN32 zero typed Any and a numeral at its default, a ZZ32, are not strictly equivalent")
++    n: ZZ64 = 7
++    k: ZZ32 = 7
++    m: Number = n
++    assert(NOT (m = 7), "a ZZ64 typed Number and a numeral")
++    assert(NOT (m = k) AND NOT (k = m), "a ZZ64 typed Number and a ZZ32 of its value")
++    assert(m = n, "a ZZ64 typed Number and a ZZ64 of its value")
+     println("PASS")
+   end
+ 

@@ -1,0 +1,11 @@
+(* Where a type's own = is not SEQV: zeros of both signs, NaN. *)
+component FloatEq
+export Executable
+run(): () = do
+    z: RR64 = 0.0; m: RR64 = -0.0; i: ZZ32 = 0; g: RR32 = 0.0; k: RR32 = -0.0; nan: RR64 = z / z; gn: RR32 = g / g
+    println("z = m " (z = m) ", m = i " (m = i) ", i = m " (i = m) ", m = g " (m = g) ", k = z " (k = z) ", k = i " (k = i))
+    println("m =/= i " (m =/= i) ", i =/= m " (i =/= m) ", k =/= z " (k =/= z) ", k =/= i " (k =/= i))
+    println("m = 0 " (m = 0) ", 0 = m " (0 = m) ", m = 0.0 " (m = 0.0) ", k = 0 " (k = 0) ", k = 0.0 " (k = 0.0))
+    println("nan = nan " (nan = nan) ", nan = gn " (nan = gn) ", gn = nan " (gn = nan) ", nan =/= gn " (nan =/= gn) ", nan =/= nan " (nan =/= nan))
+end
+end

@@ -1,0 +1,821 @@
+diff --git a/Library/Format.fss b/Library/Format.fss
+index 76f6cf91aa..6484342a9e 100644
+--- a/Library/Format.fss
++++ b/Library/Format.fss
+@@ -92,9 +92,9 @@ scientificHelper(number:RR64):String = do
+         sign = if power >= 0 then "+" else "-" end
+         tens = |\(|power|)/|
+         if number < 1 AND number > -1 then
+-            ((padRight((number 10^(-power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
++            ((padRight((number 10.0^(-power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
+         else
+-            ((padRight((number / 10^(power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
++            ((padRight((number / 10.0^(power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
+         end
+     end
+ end
+diff --git a/ProjectFortress/compiler_tests/NumeralEqualsRR32CompiledLink.test b/ProjectFortress/compiler_tests/NumeralEqualsRR32CompiledLink.test
+new file mode 100644
+index 0000000000..94b5fdb9d7
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/NumeralEqualsRR32CompiledLink.test
+@@ -0,0 +1,3 @@
++# A numeral compared by = with an RR32 value compiles: it stands at RR32.
++tests=XXXNumeralEqualsRR32Compiled
++link
+diff --git a/ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss b/ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss
+index acf6a418e4..a3900fc797 100644
+--- a/ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss
++++ b/ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss
+@@ -30,8 +30,10 @@ run(): () = do
+     assert(gg(5, w), "zz32", "the declaration that the numeral's default fits is the more specific")
+     assert(width(1.5), "rr64", "of two declarations not ordered by subtyping, the one that the numeral's default fits")
+     assert(x^2 = x x, "an RR64 to a numeral power")
+-    assert(x^3 = x (x x), "the integer power of an RR64 multiplies: the numeral exponent is a ZZ32")
+-    assert(NOT (x^3 = x^e), "the RR64 exponent's power rounds otherwise")
++    three: ZZ32 = 3
++    assert(x^3 = x^e, "the numeral exponent beside an RR64 is an RR64")
++    assert(x^three = x (x x), "the integer power of an RR64 multiplies")
++    assert(NOT (x^3 = x^three), "the RR64 exponent's power rounds otherwise")
+     println("PASS")
+   end
+ 
+diff --git a/ProjectFortress/compiler_tests/XXXNumeralEqualsRR32Compiled.test b/ProjectFortress/compiler_tests/XXXNumeralEqualsRR32Compiled.test
+index b6d2fa7e67..d3ffa3bde2 100644
+--- a/ProjectFortress/compiler_tests/XXXNumeralEqualsRR32Compiled.test
++++ b/ProjectFortress/compiler_tests/XXXNumeralEqualsRR32Compiled.test
+@@ -1,4 +1,4 @@
+-# A numeral compared by = with an RR32 value compiles, and runs RR32's own =.
++# A numeral compared by = with an RR32 value runs RR32's own =; today the prelude's overflows the stack.
+ tests=XXXNumeralEqualsRR32Compiled
+-compile
+-compile_err_contains=Ambiguous coercion in call to operator =
++run
++run_out_contains=REACHED
+diff --git a/ProjectFortress/one_library_tests/OneLibraryFixedWidthOverflowRungB.test b/ProjectFortress/one_library_tests/OneLibraryFixedWidthOverflowRungB.test
+new file mode 100644
+index 0000000000..bc8de3c213
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryFixedWidthOverflowRungB.test
+@@ -0,0 +1,3 @@
++# Under the one library, the walk program that shifts a ZZ64 and an NN64 by numerals compiles.
++tests=../tests/FixedWidthOverflowRungB
++compile
+diff --git a/ProjectFortress/one_library_tests/XXXOneLibraryFixedWidthOverflowRungB.test b/ProjectFortress/one_library_tests/XXXOneLibraryFixedWidthOverflowRungB.test
+deleted file mode 100644
+index bfab38fe23..0000000000
+--- a/ProjectFortress/one_library_tests/XXXOneLibraryFixedWidthOverflowRungB.test
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# Under the one library, the walk program's ZZ64 LSHIFT of a numeral is refused as an ambiguous coercion.
+-tests=../tests/FixedWidthOverflowRungB
+-compile
+-compile_err_contains=Ambiguous coercion in call to operator LSHIFT
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java
+index b41f52c706..b5ed7ef774 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Coercions.java
+@@ -522,26 +522,48 @@ public final class Coercions {
+     static final class CoercedCall extends SingleFcn {
+         private final SingleFcn target;
+         private final SingleFcn[] coercions;
++        /** The type into which each coercion converts, the overload's parameter types where null. */
++        private final FType[] into;
+         private final OverloadedFunction owner;
+ 
+         CoercedCall(SingleFcn target, SingleFcn[] coercions, OverloadedFunction owner) {
++            this(target, coercions, null, owner);
++        }
++
++        CoercedCall(SingleFcn target, SingleFcn[] coercions, FType[] into, OverloadedFunction owner) {
+             super(target.getWithin());
+             this.target = target;
+             this.coercions = coercions;
++            this.into = into;
+             this.owner = owner;
+         }
+ 
++        /** The overload that f calls, f itself where it converts no argument. */
++        static SingleFcn targetOf(SingleFcn f) {
++            return f instanceof CoercedCall ? ((CoercedCall) f).target : f;
++        }
++
+         int arity() {
+             return coercions.length;
+         }
+ 
++        @Override
++        public List<FValue> fixupArgCount(List<FValue> args) {
++            return target.fixupArgCount(args);
++        }
++
+         List<FValue> convert(List<FValue> args) {
+             List<FValue> oargs = target.fixupArgCount(args);
+             List<FValue> res = new ArrayList<FValue>(oargs);
+             List<FType> domain = target.getDomain();
+             for (int j = 0; j < coercions.length; j++) {
+                 if (coercions[j] != null) {
+-                    res.set(j, apply(coercions[j], Useful.clampedGet(domain, j).deRest(), oargs.get(j)));
++                    FType t = into != null ? into[j] : Useful.clampedGet(domain, j).deRest();
++                    res.set(j, apply(coercions[j], t, oargs.get(j)));
++                } else {
++                    // a numeral that the overload takes at its default stands there
++                    // also beside the converted arguments, in the dispatch that follows
++                    res.set(j, Numerals.atDefault(oargs.get(j)));
+                 }
+             }
+             return res;
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+index 8e1e49ed50..bb4761ce66 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+@@ -862,6 +862,66 @@ public final class Numerals {
+         return plain(v);
+     }
+ 
++    /**
++     * The types at which the numerals among args stand beside values, as the
++     * checker finds them (Functionals.besideValues): first each numeral at
++     * the type of the nearest value that takes it, those on its left before
++     * those on its right, then each at the type of the next nearest, or of
++     * its last where it has no more; null for an argument that is no numeral
++     * or stands beside no such value.  Empty where none does.  A value's type
++     * is its own, or, where that declares no coercion from a numeral, the
++     * one narrowest above it that does.  ownCoercion[0] is set where the
++     * answer rests on a program's own coercion (ownCoercionFrom).
++     */
++    static List<FType[]> besideValues(List<FValue> args, boolean[] ownCoercion) {
++        int n = args.size();
++        List<List<FType>> types = new ArrayList<List<FType>>(n);
++        int most = 0;
++        for (int i = 0; i < n; i++) {
++            List<FType> ts = new ArrayList<FType>();
++            types.add(ts);
++            if (!isNumeral(args.get(i))) continue;
++            for (int k = 1; k < n; k++) {
++                FType t = taking(args.get(k <= i ? i - k : k), args.get(i), ownCoercion);
++                if (t != null && !ts.contains(t)) ts.add(t);
++            }
++            most = Math.max(most, ts.size());
++        }
++        List<FType[]> res = new ArrayList<FType[]>(most);
++        for (int k = 0; k < most; k++) {
++            FType[] at = new FType[n];
++            for (int i = 0; i < n; i++) {
++                List<FType> ts = types.get(i);
++                if (!ts.isEmpty()) at[i] = ts.get(Math.min(k, ts.size() - 1));
++            }
++            res.add(at);
++        }
++        return res;
++    }
++
++    /** The type of the value v that takes the numeral n, or null; none where v is a numeral. */
++    private static FType taking(FValue v, FValue n, boolean[] ownCoercion) {
++        if (isNumeral(v)) return null;
++        FType own = LanguageTypes.traitOf(v.type());
++        if (takes(own, n, ownCoercion)) return own;
++        if (!Coercions.numeralCoercions(own, true).isEmpty() || !Coercions.numeralCoercions(own, false).isEmpty()) return null;
++        List<FType> above = new ArrayList<FType>();
++        for (FType t : own.getTransitiveExtends()) {
++            if (t != own && !(t instanceof FTypeTop) && takes(t, n, ownCoercion)) above.add(t);
++        }
++        for (FType t : above) {
++            boolean narrowest = true;
++            for (FType u : above) if (!t.subtypeOf(u)) narrowest = false;
++            if (narrowest) return t;
++        }
++        return null;
++    }
++
++    private static boolean takes(FType t, FValue n, boolean[] ownCoercion) {
++        if (ownCoercionFrom(t, n)) ownCoercion[0] = true;
++        return Coercions.coercionFor(t, n) != null;
++    }
++
+     /** The rank of a quotient's default, QQ, among the defaults (defaultRank). */
+     private static final int QUOTIENT_RANK = 3;
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+index 49d073a184..ba1afb9ad6 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+@@ -3147,7 +3147,88 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+ 
+     /**
+      * The best match where some argument is a numeral, read as the checker
+-     * reads one.  A declaration fits a numeral as it is where its parameter
++     * reads one (Functionals.typedApplicationOfChecked).  A numeral that
++     * stands beside a value has the value's type (Numerals.besideValues), so
++     * the choice is the one for a value of that type in its place.  Where the
++     * declaration so chosen has a wider type there, as Any, the numeral goes
++     * to the most specific declaration that its own conversion reaches, or
++     * else stays at its default, as with no value beside it
++     * (bestMatchAtDefaults); so it does where no declaration takes it at the
++     * value's type.
++     */
++    private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
++        FType[] beside = null;
++        SingleFcn atValues = null;
++        for (FType[] at : Numerals.besideValues(args, ownCoercion)) {
++            beside = at;
++            atValues = bestMatchPlaced(args, at, someOverloads, ownCoercion);
++            if (atValues != null) break;
++        }
++        if (atValues == null) return bestMatchAtDefaults(args, someOverloads, ownCoercion);
++        List<FType> chosen = atCall(atValues, args.size());
++        if (chosen.size() == args.size()) {
++            FType[] rest = beside.clone();
++            boolean wider = false;
++            for (int i = 0; i < rest.length; i++) {
++                if (beside[i] == null || !beside[i].subtypeOf(chosen.get(i)) || chosen.get(i).subtypeOf(beside[i])) continue;
++                rest[i] = null;
++                wider = true;
++            }
++            if (wider) {
++                SingleFcn own = bestMatchPlaced(args, rest, someOverloads, ownCoercion);
++                if (own != null && FTypeTuple.make(atCall(own, args.size())).subtypeOf(FTypeTuple.make(chosen))) return own;
++            }
++        }
++        return atValues;
++    }
++
++    /**
++     * The best match where the numeral args.get(i) stands at the type at[i],
++     * and at its default where at[i] is null, as a call that converts args
++     * and dispatches again; or null where there is none.  A numeral converts
++     * once, from its exact value, into its parameter's type, and into at[i]
++     * where that type is wider, as Any.
++     */
++    private SingleFcn bestMatchPlaced(List<FValue> args, FType[] at, List<Overload> someOverloads, boolean[] ownCoercion) {
++        List<FValue> placed = new ArrayList<FValue>(args);
++        boolean any = false;
++        for (int i = 0; i < at.length; i++) {
++            if (at[i] == null) continue;
++            placed.set(i, Coercions.coerce(at[i], args.get(i)));
++            any = true;
++        }
++        SingleFcn f;
++        try {
++            f = Numerals.anyNumeral(placed) ? bestMatchAtDefaults(placed, someOverloads, ownCoercion)
++                                            : bestMatch(placed, someOverloads, ownCoercion);
++        }
++        catch (FortressException none) {
++            return null;
++        }
++        if (!any) return f;
++        SingleFcn target = Coercions.CoercedCall.targetOf(f);
++        List<FValue> oargs = target.fixupArgCount(args);
++        if (oargs == null) return null;
++        List<FType> domain = target.getDomain();
++        SingleFcn[] coercions = new SingleFcn[oargs.size()];
++        FType[] into = new FType[oargs.size()];
++        boolean converts = false;
++        for (int j = 0; j < oargs.size(); j++) {
++            FValue a = oargs.get(j);
++            into[j] = Useful.clampedGet(domain, j).deRest();
++            FType stands = Numerals.isNumeral(a) && oargs.size() == at.length ? at[j] : null;
++            if (stands == null && argsMatchTypes(Collections.singletonList(a), Collections.singletonList(into[j]))) continue;
++            if (stands != null && stands.subtypeOf(into[j])) into[j] = stands;
++            coercions[j] = Coercions.coercionFor(into[j], a);
++            if (coercions[j] == null) return null;
++            converts = true;
++        }
++        return converts ? new Coercions.CoercedCall(target, coercions, into, this) : target;
++    }
++
++    /**
++     * bestMatchForNumerals with no value beside a numeral that gives it its
++     * type.  A declaration fits a numeral as it is where its parameter
+      * admits the numeral's default, and the default ranks as no coercion: of
+      * the declarations that fit as they are, the most specific.  A numeral
+      * goes to the most specific declaration that takes it, by its own
+@@ -3160,19 +3241,24 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+      * that it finds reads each numeral at its
+      * default (inference.tex, "A Numeral Whose Conversions Tie").
+      */
+-    private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
++    private SingleFcn bestMatchAtDefaults(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
+         List<FValue> plain = Numerals.plain(args);
+-        SingleFcn best = bestMatchInternal(args, someOverloads, true);
++        SingleFcn[] decl = new SingleFcn[1];
++        SingleFcn[] declAtDefault = new SingleFcn[1];
++        SingleFcn best = bestMatchInternal(args, someOverloads, true, decl);
+         if (best != null) {
+-            SingleFcn atDefault = bestMatchInternal(plain, someOverloads, true);
++            SingleFcn atDefault = bestMatchInternal(plain, someOverloads, true, declAtDefault);
+             if (atDefault != null && atDefault != best) {
+                 List<FType> bd = best.getDomain();
+                 List<FType> dd = atDefault.getDomain();
+                 boolean below = bd.size() == dd.size() && FTypeTuple.make(bd).subtypeOf(FTypeTuple.make(dd)) &&
+                                 !FTypeTuple.make(dd).subtypeOf(FTypeTuple.make(bd));
+-                if (!below) best = atDefault;
++                if (!below) {
++                    best = atDefault;
++                    decl = declAtDefault;
++                }
+             }
+-            SingleFcn converted = belowByNumerals(args, someOverloads, best, ownCoercion);
++            SingleFcn converted = belowByNumerals(args, someOverloads, best, decl[0], ownCoercion);
+             return converted != null ? converted : best;
+         }
+         try {
+@@ -3208,23 +3294,29 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+      * and dispatches again; or null where there is none, or no one of them is
+      * more specific than the others.  An overload of one tuple parameter that
+      * takes the call's arguments as one tuple is read as its elements
+-     * (SingleFcn.getNormalizedDomain), the tuple's numerals converting
++     * (atCall), the tuple's numerals converting
+      * element by element (conversions-coercions.tex, "Coercions for Tuple and
+      * Arrow Types").  None is sought where asIs has each numeral at a
+-     * parameter of the numeral's default type.
++     * parameter of the numeral's default type.  Below a declaration asIsDecl
++     * with static parameters of its own, of which asIs is the call's
++     * instance, the declared domains are compared.
+      */
+     private SingleFcn belowByNumerals(List<FValue> args, List<Overload> someOverloads, SingleFcn asIs,
+-                                      boolean[] ownCoercion) {
++                                      SingleFcn asIsDecl, boolean[] ownCoercion) {
+         List<FType> asIsDomain = asIs.getDomain();
+         List<FValue> asIsArgs = asIs.fixupArgCount(args);
+         if (asIsArgs == null) return null;
+         boolean open = false;
+         for (int j = 0; j < asIsArgs.size(); j++) {
+             FValue a = asIsArgs.get(j);
+-            if (Numerals.isNumeral(a) && !atDefaultType(Useful.clampedGet(asIsDomain, j).deRest(), a)) open = true;
++            FType t = Useful.clampedGet(asIsDomain, j).deRest();
++            // at a type parameter of the declaration's own the instance has the numeral's default
++            boolean ownParameter = ownGeneric(asIsDecl) && Useful.clampedGet(asIsDecl.getDomain(), j).deRest() != t;
++            if (Numerals.isNumeral(a) && (ownParameter || !atDefaultType(t, a))) open = true;
+         }
+         if (!open) return null;
+-        FType asIsTuple = FTypeTuple.make(asIsDomain);
++        List<FType> asIsAtCall = atCall(asIs, args.size());
++        FType asIsTuple = FTypeTuple.make(asIsAtCall);
+         List<Coercions.CoercedCall> below = new ArrayList<Coercions.CoercedCall>();
+         for (Overload o : someOverloads) {
+             SingleFcn sfn = o.getFn();
+@@ -3240,7 +3332,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+             List<FValue> oargs = sfn.fixupArgCount(args);
+             if (oargs == null) continue;
+             List<FType> domain = sfn.getDomain();
+-            if (sfn.getNormalizedDomain().size() != asIs.getNormalizedDomain().size()) continue;
++            List<FType> sfnAtCall = atCall(sfn, args.size());
++            if (sfnAtCall.size() != asIsAtCall.size()) continue;
+             SingleFcn[] coercions = new SingleFcn[oargs.size()];
+             boolean applies = true;
+             boolean converts = false;
+@@ -3263,8 +3356,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+                 }
+             }
+             if (!applies || !converts) continue;
+-            FType tuple = FTypeTuple.make(domain);
+-            if (!tuple.subtypeOf(asIsTuple) || asIsTuple.subtypeOf(tuple)) continue;
++            FType sfnTuple = FTypeTuple.make(sfnAtCall);
++            if (ownGeneric(asIsDecl)) {
++                if (!memoDeclaredBelow(o.getFn(), sfn, asIsDecl, asIs) || memoDeclaredBelow(asIsDecl, asIs, o.getFn(), sfn)) continue;
++            }
++            else if (!sfnTuple.subtypeOf(asIsTuple) || asIsTuple.subtypeOf(sfnTuple)) continue;
+             below.add(new Coercions.CoercedCall(sfn, coercions, this));
+         }
+         if (below.isEmpty()) return null;
+@@ -3459,6 +3555,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+      * and dispatches the converted ones again (convertedCall).
+      */
+     private SingleFcn bestMatchInternal(List<FValue> args, List<Overload> someOverloads, boolean reinstantiate) {
++        return bestMatchInternal(args, someOverloads, reinstantiate, new SingleFcn[1]);
++    }
++
++    /** bestMatchInternal; decl[0] is the overload chosen, as it is declared. */
++    private SingleFcn bestMatchInternal(List<FValue> args, List<Overload> someOverloads, boolean reinstantiate,
++                                        SingleFcn[] decl) {
+         SingleFcn best_sfn = null;
+         SingleFcn best_decl = null;
+         GenericFunctionOrMethod best_generic = null;
+@@ -3500,6 +3602,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+             }
+ 
+         }
++        decl[0] = best_decl;
+         if (reinstantiate && best_generic != null) {
+             try {
+                 best_sfn = EvaluatorBase.inferAndInstantiateGenericFunction(args, best_generic, inferenceEnv(best_decl));
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index cad201f3b3..0d827861e9 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -710,6 +710,8 @@ object NumeralConversion {
+   }
+ 
+   private def numeralOutOfRange(e: Expr, u: Type): Option[String] = (e, u) match {
++    // the self parameter of a type's functional method, as at 300 + c
++    case (_, t: TraitSelfType) => numeralOutOfRange(e, t.getNamed)
+     case (i: IntLiteralExpr, t: TraitType) if libraryType(t) =>
+       val name = t.getName.getText
+       val v = i.getIntVal
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index 130825ebb1..178b95b875 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -1128,9 +1128,14 @@ trait Functionals { self: STypeChecker with Common =>
+   }
+ 
+   /**
+-   * typedApplication over its args checked without an expected type. With
+-   * `retry`, a call that no attempt keeps is tried by the argument retry
+-   * before the attempts' fallback.
++   * typedApplication over its args checked without an expected type. A
++   * numeral that stands beside a value has the value's type
++   * (besideValues), so the call is resolved as the call with a value of that
++   * type in its place. Where the declaration so chosen has a wider type
++   * there, as Any, the numeral goes to the most specific declaration that
++   * its own conversion reaches, or else stays at its default, as with no
++   * value beside it; so it does in a call that no declaration takes with the
++   * numeral at the value's type.
+    */
+   def typedApplicationOfChecked(preCandidates: List[PreAppCandidate],
+                                 iargs: List[Expr],
+@@ -1141,12 +1146,101 @@ trait Functionals { self: STypeChecker with Common =>
+                                 retry: Boolean)
+                                (implicit errorFactory: ApplicationErrorFactory)
+                                 : Option[(List[AppCandidate], Type)] = {
++    val beside = besideValues(args)
++    // The call with the numerals at the types given, each its nearest value's
++    // that takes it, or its next nearest's.
++    type Places = List[Option[(Type, Expr)]]
++    def resolvedWith(checker: Functionals, places: Places) = {
++      val placed = places.map(_.map(_._2))
++      checker.resolvedApplication(preCandidates, iargs,
++                                  args.zip(placed).map { case (a, p) => p.map(Left(_)).getOrElse(a) },
++                                  args.zip(placed).map { case (a, p) => p.flatMap(_ => a.left.toOption) },
++                                  context, mOpName, fallBackWithoutContext, retry)
++    }
++    def tried(places: Places) =
++      try { resolvedWith(STypeCheckerFactory.makeTryChecker(this), places) } catch { case _: StaticError => None }
++    def sameDeclaration(a: AppCandidate, b: AppCandidate) =
++      a.overloading.isDefined && a.overloading.map(_.getUnambiguousName) == b.overloading.map(_.getUnambiguousName)
++    val nearest = (0 until beside.map(_.size).foldLeft(0)(_ max _)).to(LazyList).map(k =>
++                    beside.map(ts => ts.lift(k).orElse(ts.lastOption)))
++    nearest.flatMap(ps => tried(ps).map((ps, _))).headOption match {
++      case Some((places, atValues@(chosen :: _, _))) =>
++        val params = zipWithDomain(args, chosen.arrow.getDomain).map(_._2)
++        val rest = places.zipWithIndex.map { case (p, i) =>
++          p.filterNot { case (t, _) => params.lift(i).exists(u => isSubtype(t, u) && !isSubtype(u, t)) } }
++        if (rest == places) Some(atValues)
++        else tried(rest) match {
++          case r@Some((own :: _, _))
++               if sameDeclaration(own, chosen) || coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
++          case _ => Some(atValues)
++        }
++      case _ => resolvedWith(this, args.map(_ => None))
++    }
++  }
++
++  /**
++   * For each argument that is a numeral, the types of the values beside it
++   * that take it, each with the numeral converted into it, none twice: those
++   * on its left first, then those on its right, the nearest first. A value's
++   * type is its own, or, where that declares no coercion from a numeral, the
++   * one narrowest above it that does. A value of a type that takes no
++   * numeral, as Any, Number or a type parameter, fixes none. A constant that
++   * the fold wrote, and a join whose every result is a numeral, stand as a
++   * numeral does.
++   */
++  private def besideValues(args: List[Either[Expr, FnExpr]]): List[List[(Type, Expr)]] = {
++    def isNumeral(a: Either[Expr, FnExpr]) = a match {
++      case Left(e) => foldedConstant(e) || resultLeaves(e).forall(NumeralConversion.isNumeral)
++      case _ => false
++    }
++    def into(e: Expr, t: Type): Option[Expr] =
++      if (foldedConstant(e)) (if (getType(e).exists(isSubtype(_, t))) Some(e) else placedAt(e, t))
++      else numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t))
++    def takes(v: Expr, e: Expr): Option[(Type, Expr)] = getType(v).map(normalize).flatMap {
++      case s: TraitSelfType => Some(s.getNamed)
++      case t => Some(t)
++    }.flatMap { t =>
++      into(e, t).map((t, _)).orElse(t match {
++        case tt: TraitType if !coercions.getCoercionsTo(tt).exists(c => isNumeralType(c._2.getDomain)) =>
++          val above = analyzer.ancestors(tt).toList.flatMap(a => into(e, a).map((a: Type, _)))
++          above.find(a => above.forall(b => isSubtype(a._1, b._1)))
++        case _ => None
++      })
++    }
++    val numerals = args.map(isNumeral)
++    if (!numerals.contains(true) || !numerals.contains(false)) return args.map(_ => Nil)
++    args.zipWithIndex.map {
++      case (Left(e), i) if numerals(i) =>
++        val found = ((i - 1 to 0 by -1) ++ (i + 1 until args.size)).toList.filterNot(numerals(_)).
++                      flatMap(j => args(j).left.toOption.flatMap(takes(_, e)))
++        found.foldLeft(List[(Type, Expr)]())((ts, t) =>
++          if (ts.exists(u => isSubtype(u._1, t._1) && isSubtype(t._1, u._1))) ts else ts :+ t)
++      case _ => Nil
++    }
++  }
++
++  /**
++   * typedApplicationOfChecked for args whose numerals beside a value already
++   * stand at the value's type, each of them in `written` as the program
++   * writes it, from which it converts, exactly, into a parameter type that
++   * is not that type. With `retry`, a call that no attempt keeps is tried by
++   * the argument retry before the attempts' fallback.
++   */
++  private def resolvedApplication(preCandidates: List[PreAppCandidate],
++                                  iargs: List[Expr],
++                                  args: List[Either[Expr, FnExpr]],
++                                  written: List[Option[Expr]],
++                                  context: Option[Type],
++                                  mOpName: Option[Op],
++                                  fallBackWithoutContext: Boolean,
++                                  retry: Boolean)
++                                 (implicit errorFactory: ApplicationErrorFactory)
++                                  : Option[(List[AppCandidate], Type)] = {
+ 
+     // A candidate, with its declaration's arrow when it is compared on its
+     // declared domain, and whether the promotion instantiated it.
+     type Ranked = (AppCandidate, Option[ArrowType], Boolean)
+     type Attempt = List[(Either[AppCandidate, OverloadingError], Option[ArrowType], Boolean)]
+-    def moreSpecific(a: Ranked, b: Ranked) = moreSpecificCandidate(a._1, b._1, a._2, b._2, a._3, b._3)
+     def isUnion(sarg: StaticArg) = sarg match {
+       case STypeArg(_, false, _: UnionType) => true
+       case _ => false
+@@ -1157,12 +1251,34 @@ trait Functionals { self: STypeChecker with Common =>
+     // coercion. A candidate without static parameters is checked alike in
+     // every attempt, so it is checked once.
+     val plain = scala.collection.mutable.Map[Int, (Either[AppCandidate, OverloadingError], Option[ArrowType], Boolean)]()
++    def check(pc: PreAppCandidate, ctx: Option[Type], coerce: Boolean, promote: Option[List[StaticArg]] = None) =
++      checkApplicable(pc, ctx, args, mOpName, coerce, promote) match {
++        case Left(c) if written.exists(_.isDefined) => fromWritten(c) match {
++          case Some(w) => Left(w)
++          case None => Right(errorFactory.makeNotApplicableError(pc.arrow, args))
++        }
++        case e => e
++      }
++    // The candidate with each numeral that stands at a value's type and that
++    // the candidate converts further converted instead as the program writes
++    // it: one conversion, from its exact value. None where the parameter type
++    // takes no such numeral, since coercions do not chain (P-174).
++    def fromWritten(c: AppCandidate): Option[AppCandidate] = {
++      val ps = zipWithDomain(c.args, c.arrow.getDomain).map(_._2)
++      if (c.args.size != args.size || ps.size != args.size) return Some(c)
++      val as = c.args.zip(args).zip(written).zip(ps).map {
++        case (((a, Left(e)), Some(w)), p) if !(a eq e) =>
++          numeralJoinInto(w, p).orElse(coercions.buildCoercion(w, p)).orElse(placedAt(w, p)).getOrElse(return None)
++        case (((a, _), _), _) => a
++      }
++      Some(AppCandidate(c.arrow, c.sargs, as, c.overloading, c.fnl))
++    }
+     def applicable(ctx: Option[Type], coerce: Boolean): Attempt = preCandidates.zipWithIndex.map { case (pc, i) =>
+       if (getStaticParams(pc.arrow).isEmpty)
+-        plain.getOrElseUpdate(i, (checkApplicable(pc, ctx, args, mOpName, coerce), None, false))
+-      else checkApplicable(pc, ctx, args, mOpName, coerce) match {
++        plain.getOrElseUpdate(i, (check(pc, ctx, coerce), None, false))
++      else check(pc, ctx, coerce) match {
+         case Left(c) if !coerce && c.sargs.exists(isUnion) =>
+-          checkApplicable(pc, ctx, args, mOpName, false, Some(c.sargs.filter(!_.isLifted))) match {
++          check(pc, ctx, false, Some(c.sargs.filter(!_.isLifted))) match {
+             case Left(promoted) => (Left(promoted), Some(pc.arrow), true)
+             case _ => (Left(c), None, false)
+           }
+@@ -1186,8 +1302,15 @@ trait Functionals { self: STypeChecker with Common =>
+     }
+     def candidatesOf(es: Attempt): List[Ranked] =
+       es.collect { case (Left(c), d, p) => (c, d, p) }.sortBy(place)
+-    // A coercion the call needs, not one the promotion introduced.
+-    def counted(c: Ranked) = !c._3 && c._1.args.exists(NumeralConversion.counts)
++    // A coercion the call needs, not one the promotion introduced, nor the
++    // one that gave an arg of the call its type, a numeral beside a value.
++    def converted(c: Ranked): List[(Expr, Option[Expr])] = {
++      val as = c._1.args
++      if (as.size == args.size) as.zip(args).map { case (a, e) => (a, e.left.toOption) }
++      else as.map((_, None))
++    }.filter { case (a, e) => !e.exists(_ eq a) && NumeralConversion.counts(a) }
++    def counted(c: Ranked) = !c._3 && converted(c).nonEmpty
++    def moreSpecific(a: Ranked, b: Ranked) = moreSpecificCandidate(a._1, b._1, a._2, b._2, !counted(a), !counted(b))
+     // An attempt by subtyping holds the candidates that fit the call without a
+     // coercion it needs; an attempt with coercion holds all it finds.
+     def holds(es: Attempt, coerce: Boolean) =
+@@ -1371,23 +1494,32 @@ trait Functionals { self: STypeChecker with Common =>
+     // specific candidate of the attempt by subtyping. They are sought only
+     // where such a candidate has a numeral at a parameter whose type is not
+     // the numeral's default type: at its default type no other declaration
+-    // lies below by a numeral's coercion.
++    // lies below by a numeral's coercion. A type parameter of the
++    // declaration's own is no such type, though the call's instance has the
++    // default there: g(5) runs g(x: NN32) beside g[\T\](x: T).
+     val numeralAt = args.zipWithIndex.collect { case (Left(e), i) if NumeralConversion.isNumeral(e) => (i, e) }
+     def atDefaultType(e: Expr, t: Type) = t match {
+       case tt: TraitType => tt.getArgs.isEmpty && NumeralConversion.defaultName(e).exists(_ == tt.getName.getText)
+       case _ => false
+     }
+-    def onlyNumerals(c: Ranked) = c._1.args.size == args.size && c._1.args.zip(args).forall {
+-      case (a, Left(e)) => !NumeralConversion.counts(a) || NumeralConversion.isNumeral(e)
+-      case _ => true
++    def onlyNumerals(c: Ranked) =
++      c._1.args.size == args.size && converted(c).forall(_._2.forall(NumeralConversion.isNumeral))
++    def declared(c: Ranked) = c._2.getOrElse {
++      val d = declaredOf(c)
++      if (ownParams(d).isEmpty) c._1.arrow else d
+     }
+-    def declared(c: Ranked) = c._2.getOrElse(c._1.arrow)
+     def numeralAttempt: Option[Attempt] = keptAttempt match {
+       case Some((withContext, false, a)) if numeralAt.nonEmpty =>
+         val heads = minimal(candidatesOf(a).filter(!counted(_)))
+         def open(h: Ranked) = {
+           val ps = paramTypes(h)
+-          ps.size == args.size && numeralAt.exists { case (i, e) => !atDefaultType(e, ps(i)) }
++          val own = ownParams(declaredOf(h))
++          val written = if (own.isEmpty) ps else zipWithDomain(args, declaredOf(h).getDomain).map(_._2)
++          def isOwn(i: Int) = written.lift(i) match {
++            case Some(v: VarType) => own(v.getName)
++            case _ => false
++          }
++          ps.size == args.size && numeralAt.exists { case (i, e) => !atDefaultType(e, ps(i)) || isOwn(i) }
+         }
+         if (!heads.exists(open)) None
+         else {
+@@ -1542,6 +1674,14 @@ trait Functionals { self: STypeChecker with Common =>
+     numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, false))
+   }
+ 
++  /** The static parameters of the declaration's own, not those of the trait that declares it. */
++  private def ownParams(d: ArrowType): Set[IdOrOp] =
++    getStaticParams(d).filter(!_.isLifted).map(_.getName).toSet[IdOrOp]
++
++  /** The arrow of the candidate's declaration, as it is declared. */
++  private def schema(c: AppCandidate): ArrowType =
++    c.overloading.flatMap(o => toOption(o.getSchema)).getOrElse(c.arrow)
++
+   /**
+    * The argument retry, for a call that no attempt keeps, an argument of
+    * which is itself a call whose static args it inferred with no expected
+diff --git a/ProjectFortress/tests/NumeralEqualsNumberWalk.fss b/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
+index aaeeee1679..c5b8aba689 100644
+--- a/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
++++ b/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
+@@ -1,4 +1,5 @@
+-(* The other operand fixes a numeral's type at =: a numeral and an NN32, NN64, RR32 or QQ of one value are equal, in either order. *)
++(* The other operand fixes a numeral's type at =: a numeral and a number of one value are equal, in either order, and it converts
++   where the number's type cannot hold it. *)
+ component NumeralEqualsNumberWalk
+ export Executable
+ 
+@@ -14,6 +15,22 @@ run(): () = do
+     assert(f0 = 0, "r = 0 for an RR32 zero")
+     assert(h = 0.5, "h = 0.5 for the QQ 1/2")
+     assert(0.5 = h, "0.5 = h for the QQ 1/2")
++    f1: RR32 = 0.1
++    assert(f1 = 0.1, "f = 0.1 for the RR32 nearest 0.1")
++    assert(0.1 = f1, "0.1 = f for the RR32 nearest 0.1")
++    assert(NOT (f1 =/= 0.1), "f =/= 0.1 for the RR32 nearest 0.1")
++    assert((case f1 of 0.1 => "taken"; else => "not taken" end), "taken", "a case clause 0.1 for the RR32 nearest 0.1")
++    x9: RR64 = 3000000001
++    assert(x9 = 3000000001, "an RR64 and a numeral that an RR32 rounds")
++    assert(NOT (x9 = 3000000000), "an RR64 and a numeral that an RR32 rounds to it")
++    i2: ZZ32 = 2
++    assert(i2 = 2.0, "a ZZ32 and a numeral with a radix point meet at RR64")
++    assert(2.0 = i2, "a numeral with a radix point and a ZZ32 meet at RR64")
++    assert(NOT (i2 = 2.5), "a ZZ32 and 2.5")
++    assert(i2 =/= 2.5, "a ZZ32 =/= 2.5")
++    c8: NN8 = 44
++    assert(NOT (c8 = 300), "an NN8 and a numeral beyond it whose low bits it holds")
++    assert(NOT (300 = c8), "a numeral beyond an NN8 and the NN8 of its low bits")
+     println "PASS"
+   end
+ 
+diff --git a/ProjectFortress/tests/NumeralMostSpecificWalk.fss b/ProjectFortress/tests/NumeralMostSpecificWalk.fss
+index bb2c6a14bb..5af7ad5f91 100644
+--- a/ProjectFortress/tests/NumeralMostSpecificWalk.fss
++++ b/ProjectFortress/tests/NumeralMostSpecificWalk.fss
+@@ -1,4 +1,5 @@
+-(* A numeral at a call goes to the most specific declaration that takes it, by its own conversion if need be; its default is the last resort. *)
++(* The declaration that a call with a numeral runs: beside a value the numeral has the value's type; with none beside it, it goes to
++   the most specific declaration that takes it, by its own conversion if need be, its default the last resort. *)
+ component NumeralMostSpecificWalk
+ export Executable
+ 
+@@ -33,6 +34,46 @@ end
+ mul(a: RR64, b: RR64): String = "rr64"
+ mul(a: Q, b: Q): String = "q"
+ 
++g[\T\](x: T): String = "generic"
++g(x: NN32): String = "nn32"
++
++several(xs: Any...): String = "anys"
++several(x: NN32): String = "nn32"
++
++(* Declarations at the value's type and at the numeral's default, or at another type that takes it *)
++two(a: ZZ64, b: ZZ64): String = "zz64 zz64"
++two(a: ZZ64, b: ZZ32): String = "zz64 zz32"
++two(a: ZZ32, b: ZZ64): String = "zz32 zz64"
++narrow8(a: NN32, b: NN32): String = "nn32 nn32"
++narrow8(a: NN32, b: NN8): String = "nn32 nn8"
++opr ODOT(a: ZZ64, b: ZZ64): String = "zz64 zz64"
++opr ODOT(a: ZZ64, b: ZZ32): String = "zz64 zz32"
++plain(a: ZZ64, b: ZZ32): String = "zz64 zz32"
++plain[\T\](a: T, b: T): String = "generic"
++
++object Pairing(v: ZZ64)
++    pair(a: ZZ64, b: ZZ64): String = "zz64 zz64"
++    pair(a: ZZ64, b: ZZ32): String = "zz64 zz32"
++end
++
++count(a: RR64, b: RR64, c: ZZ32): String = "rr64 rr64 zz32"
++thrice(a: RR64, b: RR64, c: RR64): String = "rr64 rr64 rr64"
++thrice(a: RR64, b: RR64, c: ZZ32): String = "rr64 rr64 zz32"
++
++(* A value on each side of the numeral, two on its left, and one whose type cannot hold it *)
++between(a: ZZ64, b: ZZ64, c: NN32): String = "zz64"
++between(a: ZZ64, b: NN32, c: NN32): String = "nn32"
++nearest(a: ZZ64, b: ZZ32, c: ZZ64): String = "zz64"
++nearest(a: ZZ64, b: ZZ32, c: ZZ32): String = "zz32"
++holds(a: NN8, b: ZZ64, c: ZZ64): String = "zz64"
++holds(a: NN8, b: ZZ32, c: ZZ64): String = "zz32"
++
++(* No declaration takes the numeral at the value's type but one over Any *)
++narrower(a: Any, b: Any): String = "any"
++narrower(a: ZZ64, b: ZZ32): String = "zz64 zz32"
++third(a: ZZ64, b: ZZ64, c: Any): String = "zz64 zz64 any"
++third(a: ZZ64, b: ZZ32, c: Any): String = "zz64 zz32 any"
++
+ run(): () = do
+     u: NN32 = 0
+     z: ZZ32 = 5
+@@ -67,6 +108,23 @@ run(): () = do
+     assert(NOT (t = -3), "a negative constant after a numeral at one =: it compares at its default")
+     assert(u < 1, "an NN32 zero is below the numeral 1")
+     assert(NOT (u < -1), "a negative constant after a numeral at NN32's <")
++    assert(g(5), "nn32", "beside a declaration over a type parameter")
++    assert(g(-5), "generic", "a negative constant beside a declaration over a type parameter")
++    assert(several(5), "nn32", "beside a declaration with a varargs parameter")
++    assert(two(w, 7), "zz64 zz64", "a numeral on a ZZ64's right")
++    assert(two(7, w), "zz64 zz64", "a numeral on a ZZ64's left")
++    assert(narrow8(u, 7), "nn32 nn32", "a numeral beside an NN32, not at the narrowest type")
++    assert(w ODOT 7, "zz64 zz64", "a program's operator")
++    assert(Pairing(w).pair(w, 7), "zz64 zz64", "a method")
++    assert(plain(w, 7), "generic", "a generic declaration at the value's type")
++    assert(count(x, 7, 7), "rr64 rr64 zz32", "a count that no declaration takes at the value's type")
++    assert(thrice(x, 7, 7), "rr64 rr64 rr64", "two numerals after one value")
++    assert(between(w, 7, u), "zz64", "the value on the left decides")
++    assert(nearest(w, z, 7), "zz32", "the nearest of two values on the left decides")
++    b8: NN8 = 9
++    assert(holds(b8, 300, w), "zz64", "a value whose type cannot hold the numeral gives it none")
++    assert(narrower(w, 5), "zz64 zz32", "no declaration but one over Any takes the numeral at the value's type")
++    assert(third(w, 7, 7), "zz64 zz64 any", "one numeral at the value's type, one at Any")
+     println("PASS")
+   end
+ 
+diff --git a/ProjectFortress/tests/RR32SiblingRungV.fss b/ProjectFortress/tests/RR32SiblingRungV.fss
+index 099164af67..1b6145c25b 100644
+--- a/ProjectFortress/tests/RR32SiblingRungV.fss
++++ b/ProjectFortress/tests/RR32SiblingRungV.fss
+@@ -50,7 +50,7 @@ run() = do
+     assert(shownV(a + 2.5), "4.0 : RR32", "literals.tex, section \"Literals\", and conversions-coercions.tex, section \"Coercion Resolution\": RR32 + a float numeral by RR32's +, the numeral converting into RR32")
+     assert(shownV(a + z), "3.5 : RR64", "numbers.tex, section \"Rational Numbers\", conversions-coercions.tex, section \"Automatic Widening\": RR32 + ZZ32 by RR64's +")
+     assert(shownV(a + 2), "3.5 : RR32", "literals.tex, section \"Literals\", and conversions-coercions.tex, section \"Coercion Resolution\": RR32 + an integer numeral by RR32's +, the numeral converting into RR32")
+-    assert(shownV(a^2.5), "2.7556759606310752 : RR64", "opr-overview.tex, subsection \"Exponentiation\", conversions-coercions.tex, section \"Automatic Widening\": RR32 ^ a float numeral by RR64's ^ after the coercion")
++    assert(shownV(a^2.5), "2.755676 : RR32", "opr-overview.tex, subsection \"Exponentiation\", conversions-coercions.tex, section \"Principles of Coercion\": RR32 ^ a float numeral by RR32's ^")
+     assert(shownV(a MIN f), "1.5 : RR64", "conversions-coercions.tex, section \"Automatic Widening\": RR32 MIN RR64 by RR64's MIN")
+     assert(shownV(a MAX 2.5), "2.5 : RR32", "literals.tex, section \"Literals\", and conversions-coercions.tex, section \"Coercion Resolution\": RR32 MAX a float numeral by RR32's MAX, the numeral converting into RR32")
+     (lo2, hi2) = a MINMAX f
+@@ -64,7 +64,7 @@ run() = do
+ 
+     assert(a = g, "conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from RR32, so RR32 = RR64 compares at RR64 by RR32's = at RR64")
+     assert(g = a, "conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from RR32, so RR64 = RR32 compares at RR64 by RR64's = at RR32")
+-    assert(a = 1.5, "conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from RR32, so RR32 = a float numeral compares at RR64 by RR32's = at RR64")
++    assert(a = 1.5, "conversions-coercions.tex, section \"Principles of Coercion\": the float numeral beside an RR32 is an RR32, compared by RR32's own =")
+     deny(a = b, "conversions-coercions.tex, section \"Automatic Widening\": RR32 = RR32 by RR32's own =")
+     assert(a < f, "conversions-coercions.tex, section \"Automatic Widening\": RR32 < RR64 by RR64's < after the coercion")
+     assert(a < 2.5, "conversions-coercions.tex, section \"Automatic Widening\": RR32 < a float numeral by RR64's <")
+diff --git a/ProjectFortress/tests/SmallIntegerTypes.fss b/ProjectFortress/tests/SmallIntegerTypes.fss
+index 62454e68a8..fbd5487ad6 100644
+--- a/ProjectFortress/tests/SmallIntegerTypes.fss
++++ b/ProjectFortress/tests/SmallIntegerTypes.fss
+@@ -246,6 +246,9 @@ run(): () = do
+   assert(dToQ = dMax, "the QQ 65535 = the NN16 MAX")
+   assert(cMax = 255, "the NN8 255 = the numeral 255")
+   assert(NOT (aOne = cOne), "a ZZ8 and an NN8 are not =, neither coercing into the other")
++  assert(shown(300 + cMax), "555 : ZZ32", "a numeral that NN8 cannot hold, on the left of an NN8")
++  assert(shown(cMax + 300), "555 : ZZ32", "a numeral that NN8 cannot hold, on the right of an NN8")
++  assert(shown(300 + aOne), "301 : ZZ16", "a numeral that ZZ8 cannot hold, on the left of a ZZ8")
+ 
+   assert(shown(SUM[\ZZ8\][j <- 0#0] aTwo), "0 : ZZ8", "an empty SUM at ZZ8")
+   assert(shown(PROD[\NN16\][j <- 0#0] dTwo), "1 : NN16", "an empty PROD at NN16")
+diff --git a/ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss b/ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss
+deleted file mode 100644
+index 864b0c2de6..0000000000
+--- a/ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss
++++ /dev/null
+@@ -1,13 +0,0 @@
+-(* A numeral at a call goes to the most specific declaration that takes it, also beside a declaration whose parameter is a type parameter without a bound. *)
+-component XXXNumeralBesideTypeParameterWalk
+-export Executable
+-
+-g[\T\](x: T): String = "generic"
+-g(x: NN32): String = "nn32"
+-
+-run(): () = do
+-    assert(g(5), "nn32", "conversions-coercions.tex, section \"Principles of Coercion\": a type parameter without a bound fixes no type for the numeral, whose own conversion reaches the more specific declaration")
+-    println("PASS")
+-  end
+-
+-end

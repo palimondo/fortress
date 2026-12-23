@@ -1,0 +1,9 @@
+component VarargsBeside
+export Executable
+chk[\T\](x: T, y: T, m: Any...): String = "two"
+chk(b: Boolean, m: String): String = "flag"
+run(): () = do
+    println(chk(1, 2))
+    println(chk(true, "x"))
+end
+end

@@ -1,0 +1,18 @@
+(* The base of a power is a numeral and the exponent a value: the base stands at the exponent's type. *)
+component PowerBase
+export Executable
+ofType(x: ZZ8): String = "ZZ8"
+ofType(x: ZZ32): String = "ZZ32"
+ofType(x: ZZ64): String = "ZZ64"
+ofType(x: RR64): String = "RR64"
+run(): () = do
+    n: ZZ64 = 2
+    b: ZZ8 = 2
+    m: ZZ64 = 40
+    x: RR64 = 1.5
+    println("10^n " (10^n) " " ofType(10^n))
+    println("10^b " (10^b) " " ofType(10^b))
+    println("2^m " (2^m))
+    println("x / 10.0^n " (x / 10.0^n))
+end
+end

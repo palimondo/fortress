@@ -1,0 +1,9 @@
+(* A power of ten whose exponent is a ZZ64 is a ZZ64, which no RR64 takes: each implementation accepted this line at 72a8ea3909. *)
+component PowerRefused
+export Executable
+run(): () = do
+    n: ZZ64 = 2
+    x: RR64 = 1.5
+    println("x / 10^n " (x / 10^n))
+end
+end

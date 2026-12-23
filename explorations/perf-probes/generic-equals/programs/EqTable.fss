@@ -1,0 +1,33 @@
+component EqTable
+export Executable
+run(): () = do
+    c: NN8 = 200; b: ZZ8 = 5; d: NN16 = 1000; i: ZZ32 = 7; k: ZZ16 = 3; e: RR32 = 1.5; x: RR64 = 7; n: ZZ64 = 7; u: NN32 = 7; w: NN64 = 7; z: ZZ = 7; q: QQ = 0.5; f: RR32 = 0.1; g: RR32 = 3.0; a: Any = n; m: Number = n; r: RR64 = 3000000000
+    println("n = w  =>  " (n = w))
+    println("n =/= w  =>  " (n =/= w))
+    println("i = u  =>  " (i = u))
+    println("i =/= u  =>  " (i =/= u))
+    println("n = u  =>  " (n = u))
+    println("n =/= u  =>  " (n =/= u))
+    println("k = g  =>  " (k = g))
+    println("k =/= g  =>  " (k =/= g))
+    println("i = 7.0  =>  " (i = 7.0))
+    println("i =/= 7.0  =>  " (i =/= 7.0))
+    println("f = 0.1  =>  " (f = 0.1))
+    println("f =/= 0.1  =>  " (f =/= 0.1))
+    println("f < 0.1  =>  " (f < 0.1))
+    println("r = 3000000001  =>  " (r = 3000000001))
+    println("n = 7  =>  " (n = 7))
+    println("c = 300  =>  " (c = 300))
+    println("n = x  =>  " (n = x))
+    println("n =/= x  =>  " (n =/= x))
+    println("q = 0.5  =>  " (q = 0.5))
+    println("q = e  =>  " (q = e))
+    println("a = 7  =>  " (a = 7))
+    println("a = i  =>  " (a = i))
+    println("m = 7  =>  " (m = 7))
+    println("n SEQV 7  =>  " (n SEQV 7))
+    println("f SEQV 0.1  =>  " (f SEQV 0.1))
+    println("(n, i) = (i, n)  =>  " ((n, i) = (i, n)))
+    println("Just(n) = Just(i)  =>  " (Just(n) = Just(i)))
+end
+end

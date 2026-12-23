@@ -1,0 +1,11 @@
+component TypecaseBind
+export Executable
+sh(v: Any): String =
+    typecase v of
+        a: ZZ32 => "" v " : ZZ32"
+        else => "other"
+    end
+run(): () = do
+    println(sh(1))
+end
+end
