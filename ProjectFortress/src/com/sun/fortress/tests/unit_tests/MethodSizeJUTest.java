@@ -44,8 +44,6 @@ public class MethodSizeJUTest extends TestCase {
                "the disambiguator, on both paths");
         listed("com.sun.fortress.scala_src.typechecker.impls.Misc.checkExprMisc", 12893,
                "the compiled checker, at each expression that Dispatch sends to checkExprMisc");
-        listed("com.sun.fortress.scala_src.linker.HygienicRenamer.walk", 11599,
-               "nothing: no code of the tree constructs a HygienicRenamer");
         listed("com.sun.fortress.useful.MagicNumbers.<clinit>", 16677,
                "the class's initializer, once");
         listed("com.sun.fortress.numerics.DirectedRoundingTestData.make_double_divide_data", 21975,

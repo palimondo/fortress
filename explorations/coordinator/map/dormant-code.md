@@ -161,7 +161,6 @@ Contiguous runs of `//`-commented code of six lines or more, at least half of th
 | `syntax_abstractions/phases/Transform.java:752-762` | `matchClause` repeats the same two-constructor restriction at evaluation time — "Nothing else implemented yet" | 11 | stated | grammar branch | sketch |
 | `repository/ProjectProperties.java:340-346` | `astSuffixForSource(String)` | 7 | no comment | cache naming | superseded |
 | `repository/GraphRepository.java:456-…`, `:902-910` | `dependencies(ComponentGraphNode)` and an api-node lookup | — + 9 | no comment | the repository graph | unknown |
-| `repository/JavaDBRepository.java:97-240` | the whole `FortressRepository` interface commented out inside a class that implements none of it | ~140 of 246 | no comment; the class is referenced by nothing (§2.5) | persistence | sketch |
 | `scala_src/overloading/OverloadingOracle.scala:109-134, 137-148, 150-164, 167-181, 198-…` | four successive versions of `satisfiesReturnTypeRule` and one of `isMeet` | 26+12+15+15+? | no comment; the live method is the fifth | the return-type rule; `Papers/Types/journal/justificationOfRTR.tex` | superseded |
 | `scala_src/typechecker/OverloadingChecker.scala:385-…` | `if (false) { … }` running `validOverloading` eleven times and printing "Inconsistent overloading validity results" if they disagree | ~25 | a determinism harness left in, commented | overloading | finished, unwired |
 | `scala_src/typechecker/CoercionOracle.scala:213-…` | `if (false)` selects a plain `AppCandidate`; the live `else` branch says "Trying to fake an overloading to see if we can get the schema right. So far this breaks things, but why?" | ~18 | the comment is the record: the *live* branch is the one the author distrusts | coercion; ledger 19 | unknown |
@@ -228,9 +227,6 @@ Every `.java`/`.scala` under `ProjectFortress/src/com/sun/fortress` outside `nod
 | Class | Lines | What it is | Design area / step | Judgment |
 |---|---|---|---|---|
 | `compiler/optimization/Unbox.java` | 250 | the only file in its package: an abstract `Unbox` with `bitWidth()`, a Java representation letter, and a four-case taxonomy in its header comment — "1) primitive. ZZ{8,16,32,64}, RR{32,64}, Boolean 2) singleton (non-generic) object. 3) unboxed fields 4) comprises unboxed" | unboxing; step 4, ledger 306 | sketch |
-| `repository/JavaDBRepository.java` | 246 | a Derby-backed repository, with the interface it would implement left as comments (§2.1) | persistence, the cache | sketch |
-| `scala_src/linker/HygienicRenamer.scala` | 293 | renames every name in a constituent of a compound component so constituents can be merged into one flattened component | the linker; `linker_tests/` (9 files, no target) | finished, unwired |
-| `compiler/desugarer/AssignmentDesugarer.scala` | 296 | an assignment desugarer; `AssignmentAndSubscriptDesugarer.scala` is the live one | desugaring | superseded |
 | `exceptions/ApplicationError.scala` | 248 | structured diagnostics for a failed application | diagnostics | finished, unwired |
 | `interpreter/env/IndexedEnv.java` | 427 | an `Environment` implementation whose every method is `// TODO Auto-generated method stub` returning null | the interpreter's environments | sketch |
 | `interpreter/evaluator/ScoutVisitor.java` | 160 | a `NodeAbstractVisitor_void` whose every override calls `super` under an auto-generated stub comment | unknown | sketch |
@@ -332,7 +328,7 @@ None of these is read by any target (`test-coverage.md` A.1); each is a statemen
 | `not_working_compiler_tests/` | 6 `.fss`, 3 `.test`, 1 `.timing` | `MaybeTest15.fss` (the `Maybe` story again, this time importing `CompilerAlgebra` explicitly), `OpParam1/2.fss` (operator-parameterised traits, `opr BAR`), `patternMatching1a.fss`, `MoreOverload.fss` with its own `.timing`, `Compiled5.ad.fss` | 71; §1.4 | sketch |
 | `obsolete_interpreter_tests/` | 3 `.fss` | `monoidal.fss` declares `Identity[\opr OPLUS\]`, `Zero[\opr OTIMES\]`, `Monoid`, `EquivalenceRelation` by hand — the algebraic-trait layer written as user code; `extendOprParam.fss` and `extendOprWithParam.fss` extend a trait by an operator parameter | the tower; step 2 | sketch |
 | `compiler_regressions/` | 6 `.fss`, 1 `.fsi`, 3 `.test` | fixed bugs with `.test` files and no runner: `seqv`, `any`, `object_from_diff_component`, `parent_method_override`, `CoBoA` | — | finished, unwired |
-| `linker_tests/` | 9 `.fss`, 2 `.fsi` | the component-aliasing linker: `A/B/C`, `Foo/Bar/Quux`, `I`/`J` api pairs, `ComplexJar.fss`; the only consumer is `bin/comp/tlink` → `LinkShell.java:21`, and `linker/README` ends "TODO: generation of aliases." | the linker; `HygienicRenamer.scala` (§2.5) | finished, unwired |
+| `linker_tests/` | 9 `.fss`, 2 `.fsi` | the component-aliasing linker: `A/B/C`, `Foo/Bar/Quux`, `I`/`J` api pairs, `ComplexJar.fss`; the only consumer is `bin/comp/tlink` → `LinkShell.java:21`, and `linker/README` ends "TODO: generation of aliases." | the linker | finished, unwired |
 | `BirdyLib/` | 31 `.fss`, 15 `.fsi`, 1 `.orig` | a second, parallel library — `List`, `Map`, `Set`, `Maybe`, `PureList`, `Pairs`, `Comparison`, `Bazaar`, `GenomeUtil2c` — with nine test drivers; it is the only live importer of `GeneratorLibrary`, and nothing names the directory | step 2 (an alternative prelude nobody has read) | unknown |
 
 ## 4. Specification

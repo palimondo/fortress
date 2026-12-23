@@ -94,9 +94,9 @@ Sizes are files/lines. "Path" is interpreter (I), compiler (C), both (B), build-
 | `typechecker/staticenv/` | 3/682 | `STypeEnv` and friends. |
 | `types/` | 7/1,688 | `TypeAnalyzer`, `TypeSchemaAnalyzer`, the subtype lattice. |
 | `useful/` | 15/3,438 | `STypesUtil`, `SExprUtil`, `Lists`, the Java↔Scala bridges; the most-imported subpackage inside `scala_src` (103 imports from `typechecker/`). |
-| `overloading/` | 3/540 | `OverloadingOracle`, `OverloadingChecker` (the spec's overloading rules). |
+| `overloading/` | 2/563 | `OverloadingOracle` (the spec's overloading rules) and its unit test. |
 | `disambiguator/` | 2/1,102 | `ExprDisambiguator` and `SelfParamDisambiguator`, called from `compiler/Disambiguator.java:145,185,300,362`. |
-| `linker/` | 4/494 | `ApiLinker`, `CompoundApiChecker`, `ExportExpander`, `HygienicRenamer` — api-level linking done inside the checker (`compiler/StaticChecker.java:180-183`). |
+| `linker/` | 3/201 | `ApiLinker`, `CompoundApiChecker`, `ExportExpander` — api-level linking done inside the checker (`compiler/StaticChecker.java:180-183`). |
 | `nodes/` | 1/2,016 | Generated `FortressAst.scala`: the Scala case-class view of the same AST. |
 
 `scala_src` has no top-level files; all 59 Scala sources are in these nine subpackages.
@@ -113,7 +113,7 @@ Sizes are files/lines. "Path" is interpreter (I), compiler (C), both (B), build-
 | `syntax_abstractions/phases/` | 13 java/3,333 | `GrammarRewriter` and the steps it runs, plus `Transform` (988 lines), the macro expander. |
 | `syntax_abstractions/rats/` | 4 java/481 | `RatsUtil`, `RatsParserGenerator`, `FortressRatsGrammar`, `JavaC`. |
 | `syntax_abstractions/environments/` | 4 java/382 | Nonterminal and gap environments. |
-| `repository/` top level | 11 java/3,149 | `GraphRepository` (1,038), `ForeignJava` (812), `ProjectProperties` (444), `CacheBasedRepository` (210), `JavaDBRepository` (246, unreferenced). |
+| `repository/` top level | 10 java/2,918 | `GraphRepository` (1,038), `ForeignJava` (812), `ProjectProperties` (459), `CacheBasedRepository` (210). |
 | `repository/graph/` | 5 java/409 | The api/component graph nodes and visitor. |
 
 ## A.3 The dependency table
@@ -148,7 +148,7 @@ Edges are `import com.sun.fortress.X…` statements only (comments and generated
 
 Cycles worth knowing about: `compiler ↔ scala_src` (200/110), `compiler ↔ interpreter` (18/26), `compiler ↔ repository` (23/23), `nodes ↔ nodes_util`, `exceptions ↔ interpreter`.
 
-The `compiler ↔ interpreter` cycle is not accidental: `Driver` and `WellKnownNames` need each other, and `compiler/codegen/Common.java` and `compiler/environments/*` reach into interpreter classes.
+The `compiler ↔ interpreter` cycle is not accidental: `Driver` and `WellKnownNames` need each other, and `compiler/environments/*` reaches into interpreter classes.
 
 ### A.3.1 Inside `scala_src`
 
@@ -186,13 +186,11 @@ Hubs by out-degree: `compiler` (13 modules), `nodes_util` (11), `syntax_abstract
 |---|---|---|---|
 | `fib_tests/` | 1/990 | no reference anywhere | own `main` (`FibTests.java:979`) |
 | `compiler/optimization/` | 1/250 | no reference anywhere | no |
-| `repository/JavaDBRepository.java` | 246 | no reference anywhere; `third_party/javadb/` still ships | no |
 | `compiler/environments/` | 6/1,231 | ENVGEN is commented out of `interpreterPhaseOrder` (`phases/PhaseOrder.java:132-133`) and absent from `compilerPhaseOrder`; the interpreter loads generated environments only if `fortress.test.compiled.environments` is set, default false (`interpreter/env/CUWrapper.java:41-42`); its test is excluded from `testFast` (`build.xml:982`) and from CruiseControl with the comment "TopLevelEnvGen tests are broken" (`build.xml:1097-1098`) | only `SimpleClassLoader`, which `interpreter/env/ClosureMaker.java:49` and `repository/CacheBasedRepository.java:148` still call |
 | `compiler/asmbytecodeoptimizer/` | 43/4,565 | not in any phase; `fortress.unittests.noopt=true` in `default_repository/configuration:51` disables its testing | `bin/BytecodeOptimize:35` |
 | `parser_util/instrumentation/` | 8/1,220 | only from the `instrumentedparser`, `optimizeParser` and `grammarCoverage` targets (`build.xml:1452-1520`), none of which any test target depends on; the file it generates, `parser/FortressInstrumented.java`, is not in the tree | those three ant targets |
 | `syntax_abstractions/SyntaxAbstractionJUTestAll` | 84 | excluded from `testFast` (`build.xml:987`) and from CruiseControl (`build.xml:1100`); it is red as shipped (FACTS, template-checking section) | by hand |
 | Top-level `CompilerLibrary/` | 10 `.fsi`, 3,206 lines | the directory is not on `fortress.source.path` (`default_repository/configuration:44`) and is named in no build file, no script and no source file — only in prose, at root `README.md:155`; the compiler's actual `CompilerLibrary` is `Library/CompilerLibrary.fss`, and the `fortress.CompilerLibrary.jar` on `bin/runOptCollect:32` is built from that one | no |
-| `PRESYNTAX_CACHE_DIR`, `SYNTAX_CACHE_DIR` | — | declared at `repository/ProjectProperties.java:288,292` and created at `:305,310`, read or written by nothing | no |
 | `fortress typecheck-old` | — | sets typechecking on with the Scala checker off (`Shell.java:463-470`), which reaches `throw new Error("The Java version of the type checker is gone now.")` (`compiler/StaticChecker.java:229`) | it runs, and fails |
 
 Half-dead, worth flagging separately: `linker/` (1,031 lines, 2012) is called on both paths from `GraphRepository` (`GraphRepository.java:204,347,404,514`), but everything it does is in terms of jars in `bytecode_cache`, so on the interpreter path it is exercised without doing anything.
@@ -414,7 +412,7 @@ The file name is the api name plus a hex hash — and the hash is of the **sourc
 
 `.tfi` is an api tree, `.tfs` a component tree (`repository/ProjectProperties.java:319,323`).
 
-The cache directories and who writes them: `analyzed_cache` (shared front-end results, `Shell.java:74-75`), `interpreter_parsed_cache` (the interpreter's own analysis cache, `Shell.java:76-77,619`), `interpreter_cache` (the lexically-annotated component, `interpreter/env/ComponentWrapper.java:96`), `environment_cache` (ENVGEN, dead), `bytecode_cache` (jars, `NamingCzar.java:132`), `nativewrapper_cache` (`NamingCzar.java:134`), `optimizedbytecode_cache` (the standalone optimizer), `presyntax_cache` and `syntax_cache` (declared, never used).
+The cache directories and who writes them: `analyzed_cache` (shared front-end results, `Shell.java:74-75`), `interpreter_parsed_cache` (the interpreter's own analysis cache, `Shell.java:76-77,619`), `interpreter_cache` (the lexically-annotated component, `interpreter/env/ComponentWrapper.java:96`), `environment_cache` (ENVGEN, dead), `bytecode_cache` (jars, `NamingCzar.java:132`), `nativewrapper_cache` (`NamingCzar.java:134`), `optimizedbytecode_cache` (the standalone optimizer).
 
 Staleness is decided by file dates alone (`GraphRepository.java:359-398,526-661`), which is why an edit that does not change a date, or a cache written under a different library world, silently wins.
 
@@ -483,7 +481,7 @@ At `fortress run` time the library is not sources at all but jars: `bytecode_cac
 | Natives | `builtinPrimitive` + `interpreter/glue/` | `import java` + `nativeHelpers/` + `nativeInterface/` |
 | Prelude | `FortressLibrary` (4,518 lines) + `FortressBuiltin` (701) | `CompilerLibrary` (592) + `CompilerBuiltin` (1,547) |
 
-Modules on neither path at all: `fib_tests`, `compiler/optimization`, `compiler/environments`, `compiler/asmbytecodeoptimizer`, `parser_util/instrumentation`, `repository/JavaDBRepository` (A.5).
+Modules on neither path at all: `fib_tests`, `compiler/optimization`, `compiler/environments`, `compiler/asmbytecodeoptimizer`, `parser_util/instrumentation` (A.5).
 
 ---
 

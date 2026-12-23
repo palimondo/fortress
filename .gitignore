@@ -5,7 +5,6 @@
 /default_repository/caches/fortress_cache/
 /default_repository/caches/interpreter_cache/
 /default_repository/caches/interpreter_parsed_cache/
-/default_repository/caches/presyntax_cache/
 /default_repository/caches/logs/
 /ProjectFortress/build/*
 /ProjectFortress/build-one/
@@ -21,7 +20,6 @@
 /default_repository/caches/environment_cache/
 /default_repository/caches/nativewrapper_cache/
 /default_repository/caches/optimizedbytecode_cache/
-/default_repository/caches/syntax_cache/
 # ... and the top-level cache index the repository writes alongside them
 /default_repository/caches/global.map
 # ... and the stamp of the implementation the caches belong to (build.xml, checkCaches)
