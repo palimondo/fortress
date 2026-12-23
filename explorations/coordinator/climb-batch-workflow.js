@@ -196,12 +196,17 @@ const lookupCommand = (keys) => ['    ' + LOOKUP_TOOL + ' \\'].concat(keys.map((
 const ROLE_FILES = 'explorations/coordinator/batch-roles/'
 const json = (x) => JSON.stringify(x, null, 2)
 const shellWord = (v) => /^[A-Za-z0-9._\/:@%+=,-]+$/.test(v) ? v : '\'' + String(v).replace(/'/g, '\'\\\'\'') + '\''
-const waitingLines = (name) => [
-'A command that takes more than two minutes runs detached, as the skill\'s session.md, "Long commands", gives it, and you wait for it with that section\'s wait_for. Send each wait alone, as the only call of its message: calls sent together hold your turn past the five minutes that your prompt cache lives.',
+// The waits go through one program, tools/wait.sh, whose header says why. It is run from the main tree, so that a correction
+// of it reaches the agents that are at work, and a worktree at an older commit need not hold it.
+const WAITING = [
+'A command that takes more than two minutes runs detached, as the skill\'s session.md, "Long commands", gives it. Then wait for it with this, in place of the skill\'s wait_for, again and again until it shows the log\'s EXIT= line:',
+'',
+'    ' + MAIN + '/' + TOOLS + '/wait.sh <log>',
+'',
+'Send it alone in its message, with a Bash timeout of 300000 ms. It returns within four minutes, because your prompt cache lives for five and only a new message renews it: two waits in one message would lose it. It shows the verdict, or that the command still runs, and the log\'s last lines, so nothing is needed after it.',
 ]
-const rungTable = RUNGS.length + ' rungs, at most ' + Math.min(LANES, RUNGS.length) + ' of their agents running at a time:'
-// title: what the agent is; name: its own, for its waits and marks; files; values: name -> text; parts: [heading, text] each.
-function brief(title, name, files, values, parts) {
+// title: what the agent is; files: its instructions; values: name -> text; parts: [heading, text] each.
+function brief(title, files, values, parts) {
   const given = Object.assign({ BATCH, BASE, BASE_BUILD }, values)
   return [
 '# Fortress climb batch ' + BATCH + ': ' + title,
@@ -214,13 +219,13 @@ function brief(title, name, files, values, parts) {
 '',
 '    export ' + Object.keys(given).map(k => k + '=' + shellWord(given[k])).join(' '),
 '',
-...waitingLines(name),
+...WAITING,
 '',
 '## This batch',
 '',
 BATCH_INTRO,
 '',
-rungTable,
+RUNGS.length + ' rungs:',
 '',
 ...RUNGS.map(r => '- ' + r.id + ', ' + r.branch + ' in ' + r.path + ': ' + r.blurb),
 '',
@@ -240,12 +245,12 @@ const briefingPart = (rung, field) => ['Your briefing', 'Run this in ' + rung.pa
 // goes on, 'contested' or 'refusal' for a repair round.
 function rungBrief(rung, round) {
   const call = round && (round.kind === 'stop' ? 'You go on after a stop: the judge ruled that the step you stopped at is yours to take.' : 'You repair: the skeptic ' + (round.kind === 'refusal' ? 'refused this rung' : 'marked repairs of its own as contested') + ', and the judge ordered one round.')
-  return brief('rung worker for ' + rung.id, 'rung-' + rung.id, ['rung.md', 'rung-new.md'], rungValues(rung), [
+  return brief('rung worker for ' + rung.id, ['rung.md', 'rung-new.md'], rungValues(rung), [
     round && ['What you are called for', call + ' The ruling:\n\n' + json(round.decision)],
     rung.testIsStage && ['Its test is a stage', 'This rung\'s test is the checker count or the distance: rung-new.md, at its end.'],
     briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), sectionPart(rung), pointsPart(rung)])
 }
-const skepticBrief = (rung, worker) => brief('skeptic for ' + rung.id, 'skeptic-' + rung.id, ['skeptic.md'], rungValues(rung), [
+const skepticBrief = (rung, worker) => brief('skeptic for ' + rung.id, ['skeptic.md'], rungValues(rung), [
   briefingPart(rung, 'checks'), sectionPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
 
 const JUDGE_CALLS = {
@@ -253,10 +258,10 @@ const JUDGE_CALLS = {
   refusal: ['A refusal: the skeptic says that the rung cannot be mended here.', (worker, verdict) => ({ refusalReason: verdict.refusalReason, findings: verdict.findings, fixes: verdict.fixes })],
   stop: ['A stop: is the step one that cannot be undone, or one against a decision on record?', (worker) => ({ stopReason: worker.stopReason, decisions: worker.decisions, summary: worker.summary })],
 }
-const judgeRungBrief = (kind, rung, worker, verdict) => brief('judge of rung ' + rung.id, 'judge-' + rung.id + '-' + kind, ['judge-rung.md'], rungValues(rung), [
+const judgeRungBrief = (kind, rung, worker, verdict) => brief('judge of rung ' + rung.id, ['judge-rung.md'], rungValues(rung), [
   ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), sectionPart(rung)])
 // kind: 'review', 'gate', or 'gate2' for the gate after a repair. red: the gate's red lines that the judge has to rule on, by their numbers.
-const judgeTreeBrief = (kind, extra, red) => brief('judge of the merged tree, for the ' + kind, 'judge-' + kind, ['main-tree.md', 'judge-tree.md'], { KIND: kind }, [
+const judgeTreeBrief = (kind, extra, red) => brief('judge of the merged tree, for the ' + kind, ['main-tree.md', 'judge-tree.md'], { KIND: kind }, [
   ['Your question', kind === 'review' ? 'The review sent you. It returned:' : 'The gate sent you' + (kind === 'gate2' ? ', the one after a repair' : '') + '. Its red lines:\n\n' + red.map(l => l.n + '. ' + l.text).join('\n') + '\n\nAll that it returned:'], ['The result', json(extra)]])
 
 // The pairs the gather's order puts first: each approved rung after the rungs it lands only with.
@@ -274,26 +279,26 @@ const approvedPart = (approved) => ['The approved rungs', json(approved.map(r =>
     skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
     rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
     pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) })))]
-const gatherBrief = (approved) => brief('gather', 'gather', ['main-tree.md', 'gather.md'], {}, [
+const gatherBrief = (approved) => brief('gather', ['main-tree.md', 'gather.md'], {}, [
   ['Rungs that land only with others', landsAfterText(approved) + '.'], approvedPart(approved)])
 // The record is written while the gate runs, since no step of it reads one of its files (the study, section 8.2). What
 // keeps the two apart: the writer changes nothing that the gate reads, one agent at a time commits beside the gate (the
 // writer, then the review, then its judge), and the review starts from the finished record.
-const recordBrief = (gather, approved, notLanded, items) => brief('the record', 'record', ['main-tree.md', 'record.md'], {}, [
+const recordBrief = (gather, approved, notLanded, items) => brief('the record', ['main-tree.md', 'record.md'], {}, [
   ['What the gather returned', json(gather)], approvedPart(approved),
   ['The rungs that did not land', notLanded.length ? json(notLanded.map(r => ({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
     reason: r.withheldReason || (r.judge && r.judge.summary) || (r.worker && r.worker.stopReason) || (r.verdict && r.verdict.refusalReason) || '', skepticFindings: (r.verdict && r.verdict.findings) || [] }))) : 'None: every rung was approved.'],
   ['The items for the curator, by id', json(items)]])
-const reviewBrief = (gather, record, items, checkingByRung) => brief('reviewer of the merged change', 'review', ['main-tree.md', 'reviewer.md'], {}, [
+const reviewBrief = (gather, record, items, checkingByRung) => brief('reviewer of the merged change', ['main-tree.md', 'reviewer.md'], {}, [
   ['What the gather returned', json(gather)], ['What the record\'s writer returned', json(record)], ['The commits after each worker\'s, which nobody has read since they were made', json(checkingByRung)], ['The items for the curator, by id', json(items)]])
 // name: the gate's own, in the mark of its start, so that a resumed launch knows its own logs from those of a gate before it.
 const checkerDeclared = (ec) => '"' + (ec.counts.length ? ec.counts.join(', ') : 'none') + '"' + (ec.crashes.length ? ' "' + ec.crashes[0].replace(/^[^:]*: /, '') + '"' : '')
-const gateBrief = (name, expectedMoves, expectedChecker, specData, cleared) => brief('the gate', name, ['main-tree.md', 'gate.md'],
+const gateBrief = (name, expectedMoves, expectedChecker, specData, cleared) => brief('the gate', ['main-tree.md', 'gate.md'],
   { GATE: name, LEAVING: [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).join(' ') }, [
   ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)],
   cleared && cleared.length > 0 && ['Red lines of the gate before, which its judge cleared', json(cleared)]])
 // red: the gate's red lines, { n, text }. holding: the points that hold the push and that a repair can settle.
-const repairBrief = (kind, decision, red, holding) => brief('repair on the merged tree, for the ' + kind, 'repair-' + kind, ['main-tree.md', 'repair.md'], { KIND: kind }, [
+const repairBrief = (kind, decision, red, holding) => brief('repair on the merged tree, for the ' + kind, ['main-tree.md', 'repair.md'], { KIND: kind }, [
   ['The ruling, for the ' + kind, json(decision)],
   red.length > 0 && ['The gate\'s red lines', red.map(l => l.n + '. ' + l.text).join('\n')],
   holding.length > 0 && ['Points that hold the push', 'Each is a step against a decision on record that a later commit can take back.\n\n' + json(holding.map(h => ({ id: h.id, from: h.from, point: h.s.point, evidence: h.s.evidence })))],
@@ -542,7 +547,7 @@ const keptPdfs = (record, repairs) => ['gate', 'review'].filter(k => repairs[k] 
 // cleared: the red lines that the gate's judge has shown to be no fault, { line, proof } each.
 function landingBrief(gather, record, gate, heldBy, after, repairs, cleared) {
   const owed = closesOwedOf(repairs)
-  return brief('the landing', 'landing', ['main-tree.md', 'landing.md'], { FROM: batchFrom(gather), TESTED: isHash(gate.testedHead) ? gate.testedHead.trim() : gather.head }, [
+  return brief('the landing', ['main-tree.md', 'landing.md'], { FROM: batchFrom(gather), TESTED: isHash(gate.testedHead) ? gate.testedHead.trim() : gather.head }, [
     ['The push', heldBy.length ? 'The push is HELD: do not push. Only the curator lifts these:\n\n' + heldBy.map(h => '- ' + h).join('\n') : 'The push is not held.'],
     ['After the gate\'s run', after.length ? 'The gate ran before these changes and did not run again: it reads nothing of them, or their own runs passed. Its tables stand.\n\n' + json(after) : 'Nothing: the gate ran on the tree as it stands.'],
     cleared.length > 0 && ['The gate\'s red lines, cleared by its judge', 'The gate was red on these, and its judge has shown that nothing is wrong. Land the batch.\n\n' + json(cleared)],
@@ -570,7 +575,7 @@ let runStopNext = null   // how to go on, where a resume would not run the stopp
 function stopRun(why, next) {
   if (!runStop) {
     runStop = why
-    runStopNext = next || 'Resume it with resumeFromRunId, the same script and the same args, once the cause is gone: the agents that finished come back from the journal, and the role that stopped it runs again.'
+    runStopNext = next || 'Resume it with resumeFromRunId, the same script and the same args with a new number in args.resumed, once the cause is gone: the agents that finished come back from the journal, and the role that stopped it runs again.'
     log('The run stops here, nothing decided: ' + why + '. No agent starts after this. ' + runStopNext)
   }
   return new Error('Run stopped, nothing decided: ' + runStop + '. ' + runStopNext)
@@ -582,9 +587,34 @@ const retryHead = (role, attempt, cause) => [
 '',
 ].join('\n')
 
+// The programs that the system killed since the run began, because the memory was full. The kernel counts them from the
+// start of the machine, so an agent returns that count with the time of the start (every-role.md), and the disk check gives
+// the first one. A system that counts none, as macOS, gives an empty answer, and then nothing is said. The count goes into
+// the log and the run's result, and is taken out of the agent's, which stands in later messages.
+const withKilled = (opts) => opts.label === 'disk' ? opts : Object.assign({}, opts, { schema: Object.assign({}, opts.schema, {
+  properties: Object.assign({}, opts.schema.properties, { killed: TEXT('what the command at the end of every-role.md, "How you work", prints; empty if nothing') }) }) })
+const killsSeen = { boots: [], total: 0, stages: [] }   // boots: { boot, from, most } for each start of the machine
+function readKilled(role, result) {
+  const text = role === 'disk' ? String(result.dfOutput || '').split('\n').filter(l => /^killed /.test(l)).join(' ') : String(result.killed || '')
+  if (role !== 'disk') delete result.killed
+  const m = /\b(\d{9,11})\s+(\d+)\s*$/.exec(text.trim())
+  if (!m) return
+  const boot = Number(m[1]), count = Number(m[2])
+  const seen = killsSeen.boots.find(b => Math.abs(b.boot - boot) < 60)
+  if (role === 'disk') killsSeen.boots.push({ boot, from: count, most: count })
+  else if (seen) seen.most = Math.max(seen.most, count)
+  else if (killsSeen.boots.length && boot > killsSeen.boots[0].boot) killsSeen.boots.push({ boot, from: 0, most: count })
+  const total = killsSeen.boots.reduce((n, b) => n + b.most - b.from, 0)
+  if (total <= killsSeen.total) return
+  killsSeen.stages.push({ seenAtTheEndOf: role, killedSinceTheRunBegan: total })
+  killsSeen.total = total
+  log('The system has killed ' + total + ' program(s) since the run began, most likely because the memory was full; seen at the end of ' + role)
+}
+
 const attemptsOf = {}   // the attempts that each role has used, by its label, so that a worker run again for its files goes on from them
 // from: { attempt, cause }, the attempt to start at and what the attempt before it did.
 async function callAgent(prompt, opts, needed, from) {
+  opts = withKilled(opts)
   if (FABLE_WEEK && !opts.effort) opts = Object.assign({}, opts, { effort: 'medium' })
   const role = opts.label
   const first = (from && from.attempt) || 1
@@ -605,6 +635,7 @@ async function callAgent(prompt, opts, needed, from) {
     if (result !== null && result !== undefined) {
       attemptsOf[role] = attempt
       if (retry) log(role + ': attempt ' + attempt + ' of ' + ATTEMPTS + ' returned its result')
+      if (typeof result === 'object' && !Array.isArray(result)) { result = Object.assign({}, result) ; readKilled(role, result) }
       return result
     }
     log(role + ': attempt ' + attempt + ' of ' + ATTEMPTS + ' ended with ' + why
@@ -617,13 +648,22 @@ async function callAgent(prompt, opts, needed, from) {
 
 // ---------------------------------------------------------------------------
 // The disk before the scatter. The script cannot run a command, so one agent reads df -P and returns its output. Under the
-// floor the run stops before any rung starts. Then a new launch, not a resume, which would return this reading again.
+// floor the run stops before any rung starts. Then a new launch, not a resume, which would return this reading again. A
+// resume that gives a new number in args.resumed asks afresh. By then the rungs have their trees, so it needs only the main
+// tree's part. The same agent says whether the base build holds the compiled one library, and how many programs the system
+// has killed so far.
 // ---------------------------------------------------------------------------
 
 const DISK_PATH = '/home/user'
 const DISK_COMMAND = 'df -P ' + DISK_PATH
-const DISK_SCHEMA = OF({ dfOutput: TEXT('everything the command printed, word for word') })
-const diskPrompt = () => 'You are the disk check of climb batch ' + BATCH + ' of the Fortress revival, which runs before any rung starts. Run this one command, alone, and nothing else: no skill, no file, no other command.\n\n    ' + DISK_COMMAND + '\n\nReturn in dfOutput everything it printed, word for word. Delete nothing and free nothing: the script reads the figure and decides.'
+const RESUMED = (args && Number.isInteger(args.resumed) && args.resumed > 0) ? args.resumed : 0
+const NO_LIBRARY = 'the base build holds no compiled one library'
+const DISK_SCHEMA = OF({ dfOutput: TEXT('everything the commands printed, word for word') })
+const diskPrompt = () => 'You are the disk check of climb batch ' + BATCH + ' of the Fortress revival, which runs before any rung starts.' + (RESUMED ? ' This is check ' + (RESUMED + 1) + ' of the run, after a stop.' : '')
+  + ' Run these three lines in one call, and nothing else: no skill, no file, no other command.\n\n    ' + DISK_COMMAND
+  + '\n    [ -f ' + shellWord(BASE_BUILD) + '/default_repository/caches-one/bytecode_cache/fortress.FortressLibrary.jar ] || echo "' + NO_LIBRARY + '"'
+  + '\n    echo killed $(cat /proc/stat /proc/vmstat 2>/dev/null | sed -n \'s/^btime //p; s/^oom_kill //p\')'
+  + '\n\nReturn in dfOutput everything they printed, word for word. Delete nothing and free nothing: the script reads the figures and decides.'
 // The Available column, in 1024-blocks, of the line of df -P's output for the mount; null if there is no such line.
 function dfAvailableKB(out) {
   for (const l of String(out || '').split('\n')) {
@@ -647,15 +687,16 @@ function earlierLaunch(verdict) {
 // ---------------------------------------------------------------------------
 
 {
-  const floorG = DISK_FLOOR_G.perRung * RUNGS.length + DISK_FLOOR_G.mainTree
-  const floorText = floorG + ' G (' + DISK_FLOOR_G.perRung + ' G for each of the ' + RUNGS.length + ' rungs and ' + DISK_FLOOR_G.mainTree + ' G for the main tree)'
+  const floorG = (RESUMED ? 0 : DISK_FLOOR_G.perRung * RUNGS.length) + DISK_FLOOR_G.mainTree
+  const floorText = floorG + ' G (' + (RESUMED ? '' : DISK_FLOOR_G.perRung + ' G for each of the ' + RUNGS.length + ' rungs and ') + DISK_FLOOR_G.mainTree + ' G for the main tree)'
   const disk = await callAgent(diskPrompt(), { label: 'disk', phase: 'Disk', schema: DISK_SCHEMA, model: OPUS, effort: 'low' })
   const read = dfAvailableKB(disk && disk.dfOutput)
-  const relaunch = ' No rung has started. Free disk by the cloud-container skill\'s machine.md, "The disk allowance", then launch the batch again with the same args: a new launch, not resumeFromRunId, which would return this reading from the journal.'
+  const relaunch = (RESUMED ? ' Free disk by the cloud-container skill\'s machine.md, "The disk allowance", then resume with the next number in args.resumed.' : ' No rung has started. Free disk by the cloud-container skill\'s machine.md, "The disk allowance", then launch the batch again with the same args: a new launch, not resumeFromRunId, which would return this reading from the journal.')
   if (!read) throw new Error('Run stopped before the scatter: the disk check of ' + DISK_PATH + ' returned no line of ' + DISK_COMMAND + ' to read (' + JSON.stringify(String((disk && disk.dfOutput) || 'nothing').slice(0, 200)) + '), and the run needs ' + floorText + ' free.' + relaunch)
   const freeG = Math.round(read.kb / 1048576 * 10) / 10
   if (read.kb < floorG * 1048576) throw new Error('Run stopped before the scatter: ' + DISK_PATH + ' has ' + freeG + ' G free, under the floor of ' + floorText + '; ' + DISK_COMMAND + ' printed "' + read.line + '".' + relaunch)
   log('The disk: ' + DISK_PATH + ' has ' + freeG + ' G free, at or above the floor of ' + floorText + ' ("' + read.line + '")')
+  if (String(disk.dfOutput).indexOf(NO_LIBRARY) >= 0) log('The base build holds no compiled one library, so each worker that needs it compiles it on code that nobody changed, about four minutes each time. tools/library-build.sh in the base build makes it.')
 }
 
 log('Climb batch ' + BATCH + ': ' + RUNGS.length + ' rungs (' + RUNGS.map(r => r.id).join(', ') + '), ' + LANES + ' agents at a time, the workers in the order '
@@ -825,7 +866,7 @@ for (const r of rungs) {
     earlierLaunch: early,
   }
 }
-const report = { batch: BATCH, base: BASE, rungs, checking }
+const report = { batch: BATCH, base: BASE, rungs, checking, killedBySystem: killsSeen.stages }
 
 const rungItems = [].concat.apply([], rungs.map(curatorItemsOf))
 const routers = []

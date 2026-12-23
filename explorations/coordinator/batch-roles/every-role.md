@@ -23,7 +23,7 @@ Two kinds of step are not yours: one that cannot be undone, and one that acts ag
 - Do not run again what stands: a build, a suite, a stage or a measurement of the same code that your message, a report or a log gives. Cite it.
 - What your role does not commit goes under the `tmp/` of the tree that you work in, in a folder of your own. The session's scratch folder is shared by all agents of the run, so write nothing there.
 - Cite code as `file:line`, a result by its command and the few lines that show it, and never a file under `tmp/`. No name of an AI model goes into a file or a commit message.
-- At the end run `sed -n 's/^oom_kill //p' /proc/vmstat 2>/dev/null` and return what it prints in `killed`: how many programs the system has killed for memory. If it prints nothing, return an empty text.
+- At the end run `echo $(cat /proc/stat /proc/vmstat 2>/dev/null | sed -n 's/^btime //p; s/^oom_kill //p')`, and return what it prints in `killed`: when the machine started, and how many programs the system has killed since, because the memory was full. If it prints nothing, return an empty text.
 
 ## If you start on work that is already there
 

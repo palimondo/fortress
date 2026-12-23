@@ -1,63 +1,29 @@
 // workflow-scenarios.js [SCRIPT] [--sizes RUN_DIR] [--dump DIR] [--skill SKILL_DIR]
 //
-// The scenario checker of the batch workflow script, explorations/coordinator/climb-batch-workflow.js
-// (its manual: explorations/coordinator/climb-batch-workflow.md; the practice it builds:
-// explorations/coordinator/process-engineering/batch-redesign.md). SCRIPT defaults to the working copy.
-// Nothing is launched and nothing is built: the script runs as the Workflow harness runs it, its text with
-// "export const meta" made "const meta" as the body of an async function, its globals (args, agent,
-// pipeline, parallel, log) stubbed, once per scenario; each run's agents, in the order they are called,
-// and its result are compared with what the scenario expects. Its last line counts the problems; exit 1 if
-// any.
+// The scenario checker of the batch workflow script, explorations/coordinator/climb-batch-workflow.js (its manual: the .md
+// beside it). SCRIPT defaults to the working copy. Run it after every edit of the script or of a file of batch-roles/. Its
+// last line counts the problems; exit 1 if there are any.
 //
-// Before the runs: node --check, and the harness's parse (FACTS.md, "node --check does not check the batch
-// script as the Workflow harness parses it ..."); no backtick and no non-ASCII character; the gate's shell
-// functions file, tools/gate-functions.sh, parsed by bash and defining its six functions. The scenarios name rungs by their place in the manifest the script carries (R0 is the first
-// rung of RUNGS, R1 the second; S0 the first in the scatter's order), so they run on any batch's block of
-// the redesigned form.
+// Nothing is launched and nothing is built. The script runs as the Workflow harness runs it, as the body of an async
+// function, with its globals (args, agent, pipeline, parallel, log) replaced: each agent gives a fixed answer after a
+// while of its own. It runs on the manifest of workflow-fixture.js, whose rungs meet each case, and once on its own. R0 is
+// the first rung of the manifest, S0 the first in the scatter's order.
 //
-// The scenarios (rewritten for the redesign of 2026-10-08; the earlier checker's are in git at
-// cd2393a08): every agent approving; a skeptic that fixes and approves (no judge); a fix contested and
-// upheld, contested and repaired, an earlier launch's contested fixes and ruling that a skeptic took over, counted in the
-// result's checking (climb batch 38b's review, finding 2), a refusal ruled to stand, repaired, dropped; a worker that stops; a rung withheld
-// where a scenario drops or stops a rung it lands only with (landsOnlyWith), nothing gathered if none is left; the
-// merged tree's paths carried over from the earlier checker (the review routing, a code finding repaired
-// with and without a second gate, a red gate and its repair, a review that returns nothing, the judge's
-// land, the paths no gate stage reads); the push held by a step that cannot be undone and not by a
-// reversible point, nor by a point against a decision that the review's repair settled with its evidence (climb
-// batch 27's demo), but by one marked as one that cannot be undone or settled with no evidence; the disk under its
-// floor, or no reading of it, stopping the run before the scatter; no skill text written and no cold read in any run (the batch's revival-change material
-// goes into its RECORD.md for the skill writer: reviews/skills-agenda-audit.md), a path under .claude/ that
-// changed listed as skill-touched, and a gather's stray deltaEntries routed nowhere; the commit stage's checks of
-// footers and .claude/ over the batch's own commits, from the gather's headBefore, and from the base only where the
-// gather gave none, and no item of a path outside .claude/; a reserved point the gather listed in RECORD.md listed
-// for the curator; after a repair of tests only that its runs do not answer for, the gate's stages that read those files
-// again (testFast, testSystem, the atomic runs) and the whole gate where a red line names no file it changed, a
-// red stage-only run stopping the batch; a repair of the two stages' tools only, after which only those stages run again or
-// are taken from the repair's green runs, and a repair that changes a file the stages copy or anchor, sent back to run
-// them where it did not, the gate after it taking its runs (climb batch 38's review, process findings 2 and 3); a row a
-// repair fixed closed by the commit stage after it; testSpecData in the gate
-// when the rung that brings it lands, and not when it is dropped; the stops on a usage limit and the resumes, a process
-// stop mid-commit (A18) and mid-gather (A21), the resumed gather taking over, as attempt 1, its earlier launch's tree;
-// a worker whose branch lacks its REPORT.md, a fault of the rung read as a worker that returned nothing: run again as
-// its next attempt, told to write the file, and the rung landing (W1), or the run stopped after its three attempts,
-// naming a new launch (W2); a file missing on a rung's branch at the gather, logged as a fault of the rung (W3).
-// And in every scenario, each brief: each role in the main tree's take-over of an earlier launch on a resume after a
-// kill; no undefined, NaN or object rendered; the head and the skill named; the
-// skill's revival-changes part named by none; the worker's "Revival change" section in its two labelled parts,
-// the gather's copy of it into RECORD.md, the review's check of it, the commit stage's check of .claude/; the
-// gather's record of the HEAD it starts from, its historical: lines from its staged diff, its reserved points; no
-// global.map restore, no copy of the base, no one-thread pin, no
-// stopsMet, no run_bg (the permission check refuses it; the literal nohup form instead), no person named but
-// in PLAN.md's heading; the worker's seed command, and its result carrying no text of its REPORT.md or record.md;
-// the skeptic's old-code tool, its check of the worker's REPORT.md and record.md on the branch and "You build
-// nothing to check"; no brief naming the journal fallback removed on 2026-12-08 (reportText, recordText,
-// journal-text.py, textCommands); the commit's one atomic push of
-// the three refs, its retry the same command whole (C6), and the quick microGPT check, the base build passed to it as MG_BASE so that
-// each program runs right after the base's run of it on the same host (review queue item 662, (c)); the compiled check of the same
-// three programs (step 0b, compile-ladder/plan-41/gate-step.md), started only after the walk check's EXIT=, never twice on a
-// resume (A18), its jars copied by the gate between testFast and testSystem, and a failure of it listed as microgpt-compiled.1
-// with the push not held (MC1 to MC3); a merged-tree repair's
-// build of the specification kept, and taken by the commit stage only from a repair that landed (D5, D6).
+// Before the runs: node --check, and the harness's own parse, which refuses more; no backtick and no non-ASCII character;
+// the gate's shell functions parsed and all there.
+//
+// Each line of SCEN is a case: what an agent answers (over), and what has to follow: the agents after the scatter in the
+// order of their start (after), whether the batch lands (landed) and the push is held (held), the state of each rung
+// (states), the items for the curator (items), and words that a brief or the log has to hold. The names say what each case
+// is. After them come the stops: in the commit (A18), in each role of the main tree (A21), in the gate together with the
+// agent beside it (A22), among rungs that run side by side, with the resume on another number of lanes (A23), and at the
+// usage limit (L4).
+//
+// In every case, what runs beside what in the main tree: nothing but the gate with the record, the review or its judge. And
+// each brief, which is the message with the files that it names: its files are there; each name that they use has its value
+// in the message; its shell commands parse; it says how the agent knows what an earlier launch left; it names wait.sh and
+// holds no waiting program of its own; it does not say how many agents run at once; it names no person, but in PLAN.md's
+// heading, and no path of the skills; nothing undefined is rendered into it.
 //
 // With --sizes RUN_DIR (a batch run's directory, journal.jsonl and agent transcripts beside it, such as
 // climb batch 10's): renders every role's brief with that run's real agent results as the stubs' returns
@@ -241,6 +207,14 @@ const SCEN = [
     after: 'gather, gate, record, review, commit', landed: false, logHas: 'Not pushed: code changed after the gate\'s run' },
   { name: 'X3 the review\'s repair changes a program of microGPT, which the gate runs: the whole gate again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(['explorations/run-c5/fable/src/MicroGpt.fss'], []) }),
     after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true },
+  { name: 'Y1 the system killed programs while the run was at work: said once for each rise, in the log and the result, and in no message', over: { disk: () => ({ dfOutput: DF_OK + '\nkilled 1766000000 4' }), 'rung:S0': worker({ killed: '1766000001 4' }), gather: gatherStub({ killed: '1766000000 6' }), record: recordStub({ killed: '1766000000 6' }), gate: gateStub({ killed: '1766000000 7' }) },
+    after: 'gather, gate, record, review, commit', landed: true, kills: [{ seenAtTheEndOf: 'gather', killedSinceTheRunBegan: 2 }, { seenAtTheEndOf: 'gate', killedSinceTheRunBegan: 3 }], logHas: 'The system has killed 2 program(s) since the run began', promptLacks: { record: ['1766000000'] } },
+  { name: 'Y2 the machine started again while the run was at work: its count begins at 0', over: { disk: () => ({ dfOutput: DF_OK + '\nkilled 1766000000 4' }), gather: gatherStub({ killed: '1766009000 0' }), record: recordStub({ killed: '1766009000 1' }) },
+    after: 'gather, gate, record, review, commit', landed: true, kills: [{ seenAtTheEndOf: 'record', killedSinceTheRunBegan: 1 }] },
+  { name: 'Y3 a system that counts no kills, as macOS: nothing is said', over: { disk: () => ({ dfOutput: DF_OK + '\nkilled' }), gather: gatherStub({ killed: '' }) },
+    after: 'gather, gate, record, review, commit', landed: true, kills: [] },
+  { name: 'Y4 the base build holds no compiled one library: said before the first rung', over: { disk: () => ({ dfOutput: DF_OK + '\nthe base build holds no compiled one library\nkilled 1766000000 4' }) },
+    after: 'gather, gate, record, review, commit', landed: true, logHas: 'The base build holds no compiled one library' },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, record, review, commit', landed: true, items: ['microgpt-walk.1'], itemsLack: ['microgpt-compiled.1'] },
   { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
@@ -456,15 +430,31 @@ for (const sc of SCEN) {
 let SCATTER_IDS = []
 const subst2 =(s) => subst(s).replace(/\bS(\d)\b/g, (m, d) => SCATTER_IDS[Number(d)])
 
+// An agent's time, in turns of the event loop: the gate runs longer than the record and the review together, as it does.
+const turnsOf = (label) => /^gate/.test(label) ? 40 : /^(record|review)/.test(label) ? 6 : /^(rung|skeptic)/.test(label) ? 3 : 1
+const turns = async (n) => { for (let i = 0; i < n; i++) await new Promise(res => setImmediate(res)) }
+const never = () => new Promise(() => {})
+
+// The journal knows a call by its prompt and its options, wherever it stands in the order: in the journals of real runs a
+// resumed run starts under the same keys the agents that a stop had cut, the gate and the review among them, and no other.
 function mkAgent(sc, calls, journal, replay) {
-  let prevKey = 'root'
   return async (prompt, opts) => {
     const L = opts.label
-    const key = crypto.createHash('sha256').update(prevKey + '\0' + prompt + '\0' + JSON.stringify(opts)).digest('hex').slice(0, 16)
-    prevKey = key
-    if (replay && replay.has(key)) { calls.push({ label: L, prompt: whole(prompt), raw: prompt, opts, fromJournal: true }); return replay.get(key) }
-    calls.push({ label: L, prompt: whole(prompt), raw: prompt, opts })
-    if (sc.killAt === L && !replay) { sc.killed = true; return new Promise(() => {}) }   // a process stop while this agent runs
+    const key = crypto.createHash('sha256').update(prompt + '\0' + JSON.stringify(opts)).digest('hex').slice(0, 16)
+    if (sc.killed && !replay) return never()
+    const call = { label: L, prompt: whole(prompt), raw: prompt, opts, from: sc.clock = (sc.clock || 0) + 1, to: Infinity }
+    calls.push(call)
+    if (replay && replay.has(key)) { call.fromJournal = true; call.to = call.from; return JSON.parse(JSON.stringify(replay.get(key))) }
+    if (sc.killAt === subst2(L) || sc.killAt && L === subst2(sc.killAt)) if (!replay) { sc.killed = true; return never() }   // a process stop while this agent runs
+    const r = await answer(sc, L, prompt, replay)
+    await turns(turnsOf(L))
+    if (sc.killed && !replay) return never()       // the stop ends every agent that is at work
+    call.to = sc.clock = sc.clock + 1
+    if (journal && r !== null && r !== undefined) journal.set(key, JSON.parse(JSON.stringify(r)))
+    return r
+  }
+}
+function answer(sc, L, prompt, replay) {
     const lim = sc.limitAt && subst2(sc.limitAt)
     if (lim && !replay && (L === lim || L.startsWith(lim + ':'))) sc.limited = true
     if (sc.limited && !replay) {
@@ -486,13 +476,17 @@ function mkAgent(sc, calls, journal, replay) {
     else if (L.startsWith('review')) r = review({})()
     else if (L.startsWith('commit')) r = /The push is HELD/.test(prompt) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
     else r = {}
-    if (journal && r !== null && r !== undefined) journal.set(key, r)
     return r
-  }
 }
 
 // The stubbed pipeline runs one item at a time, each through all its stages, and drops to null an item
 // whose stage throws, as the harness's does.
+const stagesOf = async (it, stages) => {
+  let v
+  try { for (const [i, st] of stages.entries()) v = await (i ? st(v, it) : st(it)) } catch (e) { v = null }
+  return v
+}
+const together = (items, ...stages) => Promise.all(items.map(it => stagesOf(it, stages)))   // as the harness runs them
 const pipeline = async (items, ...stages) => {
   const out = []
   for (const it of items) {
@@ -509,8 +503,8 @@ async function run(sc, journal, replay, text) {
   const agent = mkAgent(sc, calls, journal, replay)
   let result, threw = null
   try {
-    const pr = new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', text || body)(sc.args || { base: 'BASE', baseBuild: BASE_BUILD }, agent, pipeline, null, (s) => logs.push(String(s)))
-    result = await Promise.race([pr, new Promise(res => setTimeout(() => res(sc.killed ? '__STOPPED__' : '__HUNG__'), 300))])
+    const pr = new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', text || body)(sc.args || { base: 'BASE', baseBuild: BASE_BUILD }, agent, sc.together ? together : pipeline, null, (s) => logs.push(String(s)))
+    result = await Promise.race([pr, new Promise(res => setTimeout(() => res(sc.killed ? '__STOPPED__' : '__HUNG__'), 600))])
     if (result === '__STOPPED__') { threw = new Error('process stopped in the ' + sc.killAt + ' stage'); result = null }
     else if (result === '__HUNG__') { threw = new Error('the run did not finish (a stall)'); result = null }
   } catch (e) { threw = e }
@@ -525,12 +519,28 @@ const MG_PASS = 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=31\nVERDICT
 const PERSON = /Pavol/g
 const PLAN_HEADING = /Pavol\\?'s answers, in the order they are needed/g
 
+// What runs beside what: in the main tree nothing but the gate with the record, the review or its judge, so that no two
+// agents ever commit there at once; and no agent of the main tree beside a rung's.
+const MAY = (a, b) => /^gate/.test(a) && /^(record|review|judge:review)/.test(b)
+const overlap = (a, b) => a.from < b.to && b.from < a.to
+function besideOf(calls) {
+  const probs = [], live = calls.filter(c => !c.fromJournal)
+  live.forEach((a, i) => live.slice(i + 1).forEach(b => {
+    const main = [a, b].filter(c => MAIN_TREE_LABEL.test(c.label)).length
+    if (main && overlap(a, b) && !(MAY(a.label, b.label) || MAY(b.label, a.label))) probs.push(a.label + ' and ' + b.label + ' run at once')
+  }))
+  return probs
+}
+// The most agents of the rungs at work at once.
+const mostAtOnce = (calls) => Math.max(0, ...calls.filter(c => !c.fromJournal && /^(rung|skeptic|resume|judge|repair):/.test(c.label)).map(c => calls.filter(d => !d.fromJournal && /^(rung|skeptic|resume|judge|repair):/.test(d.label) && d.from <= c.from && c.from < d.to).length))
+
 function check(sc, out) {
   const { result, calls, logs, threw } = out
   const probs = []
   const labels = calls.map(c => c.label)
   const after = labels.filter(l => !SCATTER_LABEL.test(l)).join(', ')
   const commit = calls.find(c => c.label === 'commit')
+  probs.push(...besideOf(calls))
   if (sc.threwWith) {
     if (!threw || threw.message.indexOf(sc.threwWith) < 0) probs.push('expected the script to refuse to start with "' + sc.threwWith + '": ' + (threw ? threw.message.slice(0, 200) : 'it did not'))
   } else if (sc.halts) {
@@ -567,6 +577,7 @@ function check(sc, out) {
     const got = result && result.checking && result.checking[subst(k)]
     for (const [f, v] of Object.entries(want)) if (!got || JSON.stringify(got[f]) !== JSON.stringify(v)) probs.push('the result\'s checking.' + subst(k) + '.' + f + ' is ' + JSON.stringify(got && got[f]) + ' (expected ' + JSON.stringify(v) + ')')
   }
+  if (sc.kills && JSON.stringify(result && result.killedBySystem) !== JSON.stringify(sc.kills)) probs.push('the kills told: ' + JSON.stringify(result && result.killedBySystem))
   if (sc.gateJudgeTier) { const j = calls.find(c => c.label === 'judge:gate'); if (!j || String(j.opts.model) !== sc.gateJudgeTier) probs.push('judge:gate model ' + (j && j.opts.model) + ' (expected ' + sc.gateJudgeTier + ')') }
   if (sc.specData !== undefined && JOINS.length) {
     const g = calls.find(c => c.label === 'gate')
@@ -588,6 +599,8 @@ function check(sc, out) {
     if (/\.claude\/skills\//.test(p)) probs.push(c.label + ' names a path of the skills')
     if (/^disk/.test(c.label)) { if (raw.indexOf('df -P /home/user') < 0) probs.push(c.label + ' does not run df -P /home/user') ; continue }
     // Its files are there, every-role.md first, main-tree.md for each role in the main tree and for no other.
+    if (!/\/home\/user\/fortress\/explorations\/coordinator\/tools\/wait\.sh <log>/.test(raw) || /wait_for \(\)|sleep 5|while !/.test(p)) probs.push(c.label + '\'s brief does not name wait.sh, or holds a waiting program of its own')
+    if (/\b(lanes?|at a time|at most \d+ of their agents)\b/i.test(raw.split('## This batch')[0]) || /of their agents/.test(raw)) probs.push(c.label + '\'s message says how many agents run at once')
     const files = filesOf(raw)
     const gone = files.filter(f => !roleText[f])
     if (files[0] !== 'every-role.md' || files.length < 2 || gone.length) probs.push(c.label + '\'s files: ' + files.join(', ') + (gone.length ? '; missing: ' + gone.join(', ') : ''))
@@ -663,10 +676,43 @@ function check(sc, out) {
     const before = r1.calls.find(c => c.label === at), g = r2.calls.find(c => c.label === at && !c.fromJournal)
     const probs = []
     if (!r1.threw || r1.threw.message.indexOf(at + ' stage') < 0) probs.push('run 1 did not stop in the ' + at)
-    if (live[0] !== at || live.some(l => /:attempt/.test(l))) probs.push('live calls on resume: ' + live.join(', ') + ' (expected the ' + at + ' first, as attempt 1)')
+    if (live.filter(l => l !== 'gate')[0] !== (at === 'gate' ? 'record' : at) || live.some(l => /:attempt/.test(l))) probs.push('live calls on resume: ' + live.join(', ') + ' (expected the ' + at + ' first, as attempt 1, with the gate where the stop cut it too)')
     if (!g || !before || g.raw !== before.raw) probs.push('the resumed ' + at + '\'s message is not its first one')
     if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land: ' + (r2.threw ? r2.threw.message.slice(0, 120) : JSON.stringify(r2.result && r2.result.landed)))
     say(!probs.length, 'A21 a process stop in the ' + at + ', resumed: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+  }
+  // A22: a process stop cuts the gate and the agent beside it together, the stop that hit the main tree most since December.
+  for (const at of ['record', 'review']) {
+    const sc = { name: 'A22', over: {}, killAt: at }
+    const journal = new Map()
+    const r1 = await run(sc, journal, null)
+    const cut = r1.calls.filter(c => c.to === Infinity).map(c => c.label)
+    const r2 = await run({ name: 'A22', over: {}, args: { base: 'BASE', baseBuild: BASE_BUILD, resumed: 1 } }, null, journal)
+    const live = r2.calls.filter(c => !c.fromJournal).map(c => c.label)
+    const probs = besideOf(r2.calls)
+    if (cut.join(', ') !== 'gate, ' + at) probs.push('the stop cut ' + cut.join(', '))
+    if (live.slice(0, 3).join(', ') !== 'disk, gate, ' + at) probs.push('live calls on resume: ' + live.join(', '))
+    for (const l of cut) if (!r2.calls.some(c => c.label === l && !c.fromJournal && c.raw === r1.calls.find(d => d.label === l).raw)) probs.push('the resumed ' + l + '\'s message is not its first one')
+    if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land')
+    say(!probs.length, 'A22 a process stop cuts the gate and the ' + at + ' together, resumed with args.resumed: live ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+  }
+  // A23: the rungs side by side, a stop among them and in the record, and the resume with another number of lanes. No message
+  // says how many run at once, so what had ended comes back, and the lanes hold.
+  for (const [at, first, then] of [['skeptic:S1', 4, 2], ['skeptic:S1', 1, 3], ['record', 4, 1]]) {
+    const args = (lanes, more) => Object.assign({ base: 'BASE', baseBuild: BASE_BUILD, lanes }, more || {})
+    const journal = new Map()
+    const r1 = await run({ name: 'A23', over: {}, killAt: at, together: true, args: args(first) }, journal, null)
+    const done = r1.calls.filter(c => c.to !== Infinity).map(c => c.label)
+    const r2 = await run({ name: 'A23', over: {}, together: true, args: args(then, { resumed: 1 }) }, null, journal)
+    const live = r2.calls.filter(c => !c.fromJournal).map(c => c.label)
+    const probs = besideOf(r2.calls)
+    const twice = done.filter(l => l !== 'disk' && live.includes(l))
+    if (!r1.threw) probs.push('run 1 did not stop')
+    if (twice.length) probs.push('ran again though it had ended: ' + twice.join(', '))
+    if (mostAtOnce(r1.calls) > first) probs.push(mostAtOnce(r1.calls) + ' at once on ' + first + ' lanes')
+    if (mostAtOnce(r2.calls) > then) probs.push(mostAtOnce(r2.calls) + ' at once on ' + then + ' lanes')
+    if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land' + (r2.threw ? ': ' + r2.threw.message.slice(0, 160) : ''))
+    say(!probs.length, 'A23 a stop in ' + subst2(at) + ' on ' + first + ' lane(s), at most ' + mostAtOnce(r1.calls) + ' at once, resumed on ' + then + ', at most ' + mostAtOnce(r2.calls) + ' at once: ' + (r2.calls.length - live.length) + ' from the journal, live ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // L4: L1 resumed once the limit has reset: the finished agents come back from the journal.
   {
