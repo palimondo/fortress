@@ -1,4 +1,4 @@
-<!-- Step 3 of the adversarial review of colliding JVM names (README.md beside this file): the confirmed findings of the four verified files, deduplicated, ranked, each with its ledger row, and which of them could join climb batch 42 as fix rungs. -->
+<!-- Step 3 of the adversarial review of colliding JVM names (evidence/README.md beside this file): the confirmed findings of the four verified files, deduplicated, ranked, each with its ledger row, and which of them could join climb batch 42 as fix rungs. -->
 
 # Colliding JVM names: the ranked findings, and batch 42
 

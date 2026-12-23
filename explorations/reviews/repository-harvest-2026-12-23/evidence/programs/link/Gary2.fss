@@ -1,0 +1,3 @@
+component Gary2 comprises { Ralph, Blargh }
+export Executable
+end

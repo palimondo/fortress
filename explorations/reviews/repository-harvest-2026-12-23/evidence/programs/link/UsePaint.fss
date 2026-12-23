@@ -1,0 +1,8 @@
+component UsePaint
+import Colors.{...}
+export Executable
+object Blue extends Color
+  name(): String = "blue"
+end
+run(): () = println(mix(Red, Blue))
+end

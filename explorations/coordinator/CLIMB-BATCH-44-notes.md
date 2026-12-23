@@ -34,17 +34,16 @@ The first three decide the most. The others are in the order of what waits on th
 - *Mine.* Yes: the first term now, the error for an empty sum, the specification's way with the library's algebra later.
 - *What waits.* R-436, and the dot product of vectors of a program's type. A short probe of parallel and nested sums comes first; none has tried the first term.
 
-**5. `n = x` for a whole number and a float: `false`, or refused?** (714)
-- *The case.* For `n: ZZ64 = 3` and `x: RR64 = 3.0`, `n = x` is `false` with no warning, and `n < x` is refused.
-- *What decides it.* Whether a silent `false` is worse than a rule that also refuses `same("a", 3)` in a program's own generic function, since the compiler may not know `=` by its name.
-- *Mine.* It stays `false` for now. No comparison of this kind stands in the library, the tests, the demos or microGPT.
-- *What waits.* Nothing.
+**5. What does `=` answer where no type takes both sides?** (714)
+- *The case.* `n = x` for `n: ZZ64 = 3` and `x: RR64 = 3.0` is `false` with no warning. Since climb batch 43 a compiled `if b = 0` in generic code is `false` for a zero too: a Euclid over `I extends Integral[\I\]` raises `DivisionByZero` at a `ZZ64` and at a `ZZ32`, where walk gives 6.
+- *The ways.* Item 714 of the review queue holds them, with an example, what each touches and costs, and how it stands against your decisions: two numbers compare by exact value, `false` as landed, or a refusal.
+- *What waits.* No planned work. Until the answer, a program can meet the silent `false`.
 
 **6. `n SEQV 7` for `n: ZZ64 = 7`: `true` or `false`?** (713)
 - *The case.* `SEQV` asks whether two values are the very same. `n = 7` is `true`. `n SEQV 7` is `false`, since the 7 there is a `ZZ32`.
 - *What decides it.* The second way of the numeral rule that you took says that a value counts only where the declaration takes both at one type. `SEQV` takes both at `Any`, which is one type but tells the number nothing.
 - *Mine.* `false`: it follows the way that you chose, and `SEQV` is not the comparison that a program uses.
-- *What waits.* Nothing. A patch for `true` exists on the first way, +45 -18, and would have to be made again.
+- *What waits.* Nothing. A patch for `true` exists, made on the way that you chose, and applies on the landed tree: `perf-probes/generic-equals/7-any-is-one-type.patch`, +94 -30. Item 713 holds what it changes and costs.
 
 **7. Is a computed constant a number for your own type too?** (711, its first half)
 - *The case.* `x: ZZ128 = 3 + 4` for a program's own `ZZ128` is refused compiled, where the type takes a written 7. And `2^100` cannot reach `ZZ128` at all.
@@ -106,7 +105,7 @@ By the rows and the code at `99c3ef8502`; line numbers move with climb batch 43.
 | **G**, five programs that die compiled | steps 3, 4 and 5 known; steps 1 and 2 read | step 1 must fall back where no bound has the method; an hour's trial of steps 1 and 2 before the brief |
 | **W**, walk's load check and `override` | steps 1 to 4 known; step 5 read | point 2 for steps 2 and 3 |
 | **K**, what is left | the first error kept, and the map of exceptions deleted: known. The witness without a length: read | the witness must match one element type only: `() -> ZZ32` also matches `() -> Bottom` |
-| **X**, what is left | known | dead methods and branches; R-1468; R-1668. `compiler/environments/` with its phase after S, which edits the same lines of `PhaseOrder.java` |
+| **X**, what is left | known | R-1468; R-1668; the work done for nothing. Nothing of the team's is deleted for want of a caller: files, methods, branches and `compiler/environments/` with its phase stay, to be studied first (P-210) |
 | **B**, what is left | R-1654 known; `DIVIDES`, `DIVREM` and `DIVMOD` first the ten-minute check | point 9 for the tuples; add R-1625's last case in the library's lists (point 13); the team's `XXXtypeParamShadowing` pinned and renamed |
 | **L**, the link check | known, a tool of its own | none; it shares no file, so it can go at any time |
 | **Operator parameters under walk**, left out of the draft | R-1520 with R-1644 known, one cause in `opRefHelper`; R-1642 read | no library code uses them; R-342 comes after them |
@@ -122,6 +121,8 @@ By the rows and the code at `99c3ef8502`; line numbers move with climb batch 43.
 - `Naming.java`: Z (`refusedInstance`), X (dead names). `NamingCzar.java`: M, X. `InstantiatingClassloader.java`: K, X.
 - `FortressLibrary.fss` and `.fsi`: B, K. `Specification/appendices/changes.tex`: F alone.
 - With S, the disk caches, in run 2 of climb batch 43: X (`repository/`, `PhaseOrder.java`), G and M (`CodeGen.java`, other places).
+
+Where this list or "How the rungs meet", below, gives X dead methods, functions, names or pieces of a file, read only those that the revival wrote: the team's stay (P-210).
 
 A batch from this table once points 1 and 2 are answered: A, F, Z, G, W, L, the rest of K, X and B, R-1495 with R-1592, and E without its first step: eleven rungs, about 10.5 by size.
 
@@ -154,7 +155,7 @@ What later work stands on:
 - **Q.** The checker asks the same questions again and again. Its work on the library falls to about a fifth, with the same answers.
 - **L.** A tool reads the compiled classes and names each call that leads nowhere, in seconds. Its trial found a defect that no test showed.
 - **K.** The first array of each new length costs a tenth of a second. Eleven slow lines go.
-- **X.** About 3,600 lines that nothing runs are deleted.
+- **X.** Two small faults with a grammar's parentheses and a folder's name are gone, and the compiler stops doing some work whose result it throws away.
 
 Taken along:
 
@@ -196,7 +197,7 @@ A second run would cost another base build, gate and landing, about 9M, and give
 | W | `rung-walk-load-check-override-any` | Walk's load check over expansions, no parameters and varargs, and override at Any on both paths | 1.25 | 4 | 220 |
 | S | `rung-cache-records-component-facts` | Each cache entry with a record that one function judges, then the facts that a component publishes | 2.25 | 6 | 330 |
 | K | `rung-loader-slow-lines-array-witness` | The class loader's ten slow lines, a failed class's first error, and the array factories' witness without a length | 0.75 | 6 | 150 |
-| X | `rung-dead-code-deleted` | Dead code deleted, a grammar's cached parentheses, and a folder's name in a class file | 1.25 | 6 | 200 |
+| X | `rung-dead-code-deleted` | A grammar's cached parentheses, a folder's name in a class file, and work done for nothing (its deletions are off, P-210: slug, size and minutes to be set anew) | 1.25 | 6 | 200 |
 | B | `rung-library-cmp-divides-compiled-tests` | The library's CMP with a QQ, DIVIDES and its two neighbours, = on tuples of four, and the tests that run 4's operations lack | 1 | 4 | 150 |
 | L | `rung-link-check-tool` | A tool that checks that the compiled classes fit together | 1 | 6 | 150 |
 
@@ -217,7 +218,7 @@ Each shared file, and who edits what in it. No two rungs edit one declaration.
 - `InstantiatingClassloader.java`: K the load history; X four dead pieces. `NumeralCoercionFold.java`: N two lines; S the reading of facts.
 - `AbstractMethodChecker.scala`: F `isAbstractMethod`; X the dead gathering and prints. `VarianceChecker.scala`: A alone. `ExportChecker.scala`: E alone.
 - `FortressLibrary.fss` and `.fsi`, `FortressBuiltin`: N the 82 `=`, the general `=` and `=/=`, `assert` and `deny`; B `QQ`'s `CMP`, the integer types' three operators, the tuples' `=`; K `array1` and `array2`.
-- `repository/`, `ProjectProperties.java`, the two class path scripts of `bin/`: S alone; X deletes only `JavaDBRepository.java` there.
+- `repository/`, `ProjectProperties.java`, the two class path scripts of `bin/`: S alone; `JavaDBRepository.java` and the lines of `presyntax_cache` and `syntax_cache` in `ProjectProperties.java`, which climb batch 43 deleted, are back (`54323c51ee`) and stay (P-210).
 - `Specification/appendices/changes.tex`: N and F, each at entries of its own.
 
 The gather applies the rungs in the script's order, expected N, Q, D, A, E, F, M, Z, G, W, S, K, X, B, L.
@@ -238,7 +239,7 @@ This run is climb batch 43, the one run of the record CLIMB-BATCH-43.md: fifteen
 - W, walk's load check, and override at Any on both paths;
 - S, a record for each cache entry, then the facts that a component publishes;
 - K, the class loader's slow lines and the array factories' witness;
-- X, dead code deleted, and two small faults beside it;
+- X, two small faults, and work done for nothing;
 - B, the library's comparisons and divisions, and the compiled tests that run 4's operations lack;
 - L, a tool that checks that the compiled classes fit together.
 
@@ -269,7 +270,7 @@ The launch: `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflo
 
 ### The gate, and what it should show
 
-Its comparands are run 4 of batch 42's (`compile-ladder/climb-batch-42d/gate/`): 4,551 tests, none failing; 72 of 72 atomic runs; the checker count 0 and the distance 0, `#crash none`; step 7's list 477 programs. The new tests raise the counts of `testFast` and `testSystem`; no suite loses one but by X's deletion of `ConstraintJUTest`, which the landing names.
+Its comparands are run 4 of batch 42's (`compile-ladder/climb-batch-42d/gate/`): 4,551 tests, none failing; 72 of 72 atomic runs; the checker count 0 and the distance 0, `#crash none`; step 7's list 477 programs. The new tests raise the counts of `testFast` and `testSystem`; no suite loses one: `ConstraintJUTest`, the team's, stays (P-210).
 
 - The count stage takes less time than run 4's, by Q and N.
 - Step 7 gains the five programs of N, the four files of B with run 4's operations, and the walk tests of the other rungs where they pass.
@@ -423,7 +424,7 @@ The sentences. `Specification/basic/traits.tex:745-746`: "Traits may also includ
 1. R-1641, `AbstractMethodChecker.isAbstractMethod`: a trait's field without an explicit getter declares an abstract one, whatever its modifiers. A hidden field of the object, which declares no getter, leaves the inherited one undefined.
 2. R-1639, in `OverloadingChecker` beside `checkSetters`: each explicit getter compared with the field of its name, by subtyping; the setter with the field too. Walk's half stays in the row: walk compares no static types at load until it runs the checker (P-12).
 3. R-1640, `ExprDisambiguator`: a trait's fields leave the scope of its body, as the comment above the line already says ("Do not extend the environment with fields, getters, or setters in a trait. References to all three must have an explicit receiver."). (What a trial of it refused: the head of these notes.)
-4. The refusal of a varargs object parameter's accessors that the parser never lets through, with its commented twin, and `STypesUtil.ProvidedMember.in`, which nothing reads, deleted (G3's settled fixes; no behaviour, no test).
+4. `STypesUtil.ProvidedMember.in`, the revival's own, which nothing reads, deleted (G3's settled fix; no behaviour, no test). The refusal of a varargs object parameter's accessors that the parser never lets through stays with its commented twin: both are the team's (P-210).
 5. R-1638, the text alone, in the revision form: an object's field that is `var`, or declared by `:=`, has an implicit setter too, by the team's commits `3a97529083` and `56afbe7a16` of 2008-08-18 (P-26), at `basic/traits.tex:768-783` and `basic/objects.tex:303-306`, with its entry in Appendix I.
 
 **The test first.** The three expected failures that exist, promoted: `compiler_tests/XXXAbstractFieldUndefined`, whose key becomes the refusal; `tests/XXXNakedTraitFieldRefusedWalk`; and R-1639's program as a compiled refusal, its walk test left `XXX`. New cases: the hidden field of step 1, a setter of a type that the field's is no supertype of, and a getter of a strict supertype, accepted. They catch a field that the program cannot read, found only when it runs; nothing else does.
@@ -538,6 +539,8 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 ### S. Each cache entry with a record that one function judges, then the facts that a component publishes
 
+**Taken by climb batch 43b.** Its section is in `CLIMB-BATCH-43.md`, written from the finished patches; what follows is the older draft.
+
 **Wrong today.** `fortress compile` judges an entry by file dates and never looks at the jar. Edit, `typecheck`, `compile`, `run`: the old text prints (R-757). Two programs of one name: the other one runs (R-1612). A source replaced by an older file: the replaced program runs (R-1613). An entry of an earlier phase is taken as finished (R-1614). A root api of the library never goes stale (R-1615). A half-written entry stops every later run (R-1616). A helper's method renamed is not seen (R-1617). Java and two scripts work the folder out apart (R-1618). One folder for two libraries keeps the wrong jar (R-1619). And the code generator takes facts out of other components' entries and tells nobody: a program keeps the constant that a changed coercion gave it (R-1611), and one source gives two sets of class files (R-1576).
 
 **Right after.** Deleting an entry may cost time and never changes a result; an entry counts only if a new compile would make the same one now; only the repository reads the folder; what was read is recorded, by content (explorations/reviews/disk-caches-2026-12-22/REPORT.md, section 4.1).
@@ -551,7 +554,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 3. A jar belongs to one record: `compile` writes it again where the record of the source at hand does not name the jar that is there.
 4. The root apis get their edges (`GraphRepository.addApiGraph`, the line commented out since 2009). `ForeignJava.subsetHash` takes the methods' names.
 5. The caches folder is worked out by one rule: the two scripts ask what `ProjectProperties.CACHES` answers for the property, the variable and the configuration files.
-6. The two folders that no code uses go, `presyntax_cache` and `syntax_cache`, with the entry for the Java helpers that is written and never read, and the private methods of `GraphRepository` that only comments call. `environment_cache` and `optimizedbytecode_cache` stay with the code that names them.
+6. The entry for the Java helpers goes, which is written and never read, if the curator judges it so. The private methods of `GraphRepository` that only comments call stay, the team's (P-210), and so do the four folders that serve nothing: `presyntax_cache` and `syntax_cache`, which climb batch 43's rung X deleted, are back (`54323c51ee`), and `environment_cache` and `optimizedbytecode_cache` stay with the code that names them.
 
 *Part two, the facts* (explorations/perf-probes/component-summary/REPORT.md, step 1 of its section 7): the two patches there, `0001-a-component-publishes-its-facts` and `0002-opened-sizes-numbered-in-a-component`, in order, with the questions and their digests written in part one's record in place of the `.reads` file, and the patch's `apis` line and its test by dates gone. The checked tree is kept, its record saying "checked, no code yet", so that the library's own compile checks each component once.
 
@@ -561,7 +564,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 **Traps that the probe met.** The report's section 7 lists four; the first is that a check on demand must set the type checker on, or every numeral loses its constant with no error. `compiler/StaticChecker.java` gains a line in the second patch, so the count stage's copy of it is refreshed.
 
-**Files.** `repository/` (all but `JavaDBRepository.java`, which X deletes), `nodes_util/ASTIO.java`, `compiler/phases/`, `compiler/FactsPublisher.java` (new), `compiler/codegen/NumeralCoercionFold.java`, `CodeGen.java` (the jar's opening, the fold's call), `Shell.java`, `compiler/StaticChecker.java`, `typechecker/Formula.scala`, `bin/fortress_classpath`, `bin/run_classpath`, `build.xml` where it names a deleted folder; the tests; the tools that name an entry's file (`seed-worktree.sh`, `harness-one.sh`, `suite-compiled/run.sh`), which copy, rename or prune the record with its entry.
+**Files.** `repository/` (all but `JavaDBRepository.java`, which stays as it is, P-210), `nodes_util/ASTIO.java`, `compiler/phases/`, `compiler/FactsPublisher.java` (new), `compiler/codegen/NumeralCoercionFold.java`, `CodeGen.java` (the jar's opening, the fold's call), `Shell.java`, `compiler/StaticChecker.java`, `typechecker/Formula.scala`, `bin/fortress_classpath`, `bin/run_classpath`, `build.xml` where it names a deleted folder; the tests; the tools that name an entry's file (`seed-worktree.sh`, `harness-one.sh`, `suite-compiled/run.sh`), which copy, rename or prune the record with its entry.
 
 **Rows.** The gather closes 757 and 1612 to 1619 for part one, 1576, 1611 and 1667 for part two.
 
@@ -590,21 +593,23 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 **Reserved points.** An array that is a vector or a matrix where it was not, or the other way.
 
-### X. Dead code deleted, a grammar's cached parentheses, and a folder's name in a class file
+### X. A grammar's cached parentheses, a folder's name in a class file, and work done for nothing
 
-**Wrong today.** About 4,800 lines have no caller, about 3,600 of them this rung's; workers read them, search them and have had to edit them. Beside them two small faults: a grammar's api read back from the cache loses the parentheses that its template wrote, so a second program that uses it is refused (R-1468); and a program compiled from a folder whose path begins with the tree's own path text gets a part of the folder's name in its class file (R-1668).
+**The deletions are off.** This rung was drafted to delete about 3,600 lines without a caller. By P-210 an unfinished or unused piece of the team's code is studied first, what idea it carries and what it was a part of, and is deleted only where its idea lives on, improved, in what replaced it. The lists of the four reviews show that nothing calls a piece, not where its idea lives. So each piece stays until a study says so, and a rung that deletes one names that place.
 
-**Right after.** The lines are gone, and nothing else changes. The second program compiles. The class file names no folder.
+**Wrong today.** Two small faults: a grammar's api read back from the cache loses the parentheses that its template wrote, so a second program that uses it is refused (R-1468); and a program compiled from a folder whose path begins with the tree's own path text gets a part of the folder's name in its class file (R-1668).
+
+**Right after.** The second program compiles. The class file names no folder.
 
 **What you build, in order,** one commit each:
 
-1. The whole files: explorations/reviews/architecture-debt-2026-12-22/phases.md, section 4, checker.md, section 3, "No caller at all", codegen.md, section 5, and runtime.md, section 5, name each with its search. Search each name again before you delete it, over the Java, the Scala, the grammars, `build.xml`, `bin/`, both library folders and every test folder: the reviews read `e95e207f4e`. A tool or a test that names the file goes or changes with it: `MethodSizeJUTest`'s list, `ConstraintJUTest`, and the line of `Shell.java` that the distance stage reads.
-2. The dead methods, fields and branches of the same four lists.
+1. No whole file. Those that explorations/reviews/architecture-debt-2026-12-22/phases.md, section 4, checker.md, section 3, codegen.md, section 5, and runtime.md, section 5, name are the team's, and stay until they are studied (P-210), `ConstraintJUTest` with them.
+2. Of the dead methods, fields and branches of the same four lists, only those that the revival wrote: `git show a874948ac:FILE` does not hold them. Search each name again before you delete it, over the Java, the Scala, the grammars, `build.xml`, `bin/`, both library folders and every test folder: the reviews read `e95e207f4e`.
 3. The work done for nothing: the text of the Java call stack that the code generator builds for each instruction and throws away (`CodeGenMethodVisitor.java`), the check repeated at each error for a debugger (`STypeChecker.scala`), the five more covers in the comment on Eclipse (leave that one if rung E's lines touch it), the prints before a refused object's error, and the empty `TypeError.b0` to `b5`.
 4. R-1668, `NodeFactory.terseSpan`: the tree's path is cut only where a separator follows it.
 5. R-1468, `NodeReflection.getPrintableFields`: a template gap's info is among its printed fields. `RoundTrip.java` of explorations/reviews/disk-caches-2026-12-22/scripts/ becomes a unit test over one api of the library and one grammar: written, read back, equal.
 
-**What stays,** though the lists name it: `compiler/optimization/Unbox.java`, whose place the table of representations takes; the bytecode optimizer and its scripts; the helpers that only the prelude binds; `linker/`; `compiler/environments/` with `EnvGenerationPhase` and `ENVGEN`, since rung S edits the same lines of `PhaseOrder.java`; `CoercionOracle.mostSpecific` and `TypeAnalyzer.anyExclude`, beside rung Q's lines; everything under `repository/` but `JavaDBRepository.java`, which is rung S's; the 150 lines that the checker seems never to reach, which need an assertion over a run of the suites first; commented-out code inside a method that another rung edits.
+**What stays,** though the lists name it: each piece of the team's (P-210), among them `compiler/optimization/Unbox.java`; the bytecode optimizer and its scripts; the helpers that only the prelude binds; `linker/`; `compiler/environments/` with `EnvGenerationPhase` and `ENVGEN`; `CoercionOracle.mostSpecific` and `TypeAnalyzer.anyExclude`, beside rung Q's lines; everything under `repository/`; the 150 lines that the checker seems never to reach; commented-out code inside a method that another rung edits.
 
 **The test first.** For 1 to 3 none: a deletion shows itself by the build, by the byte oracle once, no class differing, and by the count stage's table, equal. For 4, `tools/sibling-folder.sh` of explorations/perf-probes/component-summary/ on the base and after; it needs a folder beside the tree, so no gated test. For 5, the unit test, red on the base at the grammar, where one JVM compiles both programs and so no compiled test shows it.
 
@@ -612,7 +617,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 **Rows.** The gather closes 1468 and 1668.
 
-**Reserved points.** A command, a script of `bin/` or a tool of ours that worked and no longer does. The command `typecheck-old`, which only prints that it is gone, goes: name it.
+**Reserved points.** A command, a script of `bin/` or a tool of ours that worked and no longer does. The command `typecheck-old`, which only prints that it is gone, is the team's and stays (P-210).
 
 ### B. The library's CMP with a QQ, DIVIDES and its two neighbours, = on tuples of four, and the tests that run 4's operations lack
 
@@ -676,4 +681,4 @@ Against the list that it was planned from:
 Two pieces of the list changed on the way:
 
 - The four lines of `NativeHelperShiftPowerWalk` at R-1277 need no program of their own: rung N cures them on the merged tree.
-- The dead folders of the caches moved from the dead-code rung to S, which alone edits the repository, and only two of the four go. The other two wait with the dead code that names them: `compiler/environments/`, its phase and `environment_cache`, about 1,200 lines, whose deletion edits the lines of the phase list that S's second part edits; and the bytecode optimizer's folder.
+- The four dead folders of the caches are off the list: they are the team's and stay, with the code that names them, `compiler/environments/` with its phase and the bytecode optimizer (P-210).

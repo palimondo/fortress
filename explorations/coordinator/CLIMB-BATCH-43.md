@@ -23,7 +23,7 @@ Two runs, fixed now. The first is six fixes that are each a finished patch. The 
 
 **Left out,** each kept for the next planning: everything else that refuses a program or reads a rule.
 
-**Time and tokens.** Run 1: about four to four and a half hours from its launch to the push. The rungs take about 90 minutes, the merge 30, the gate 95 to 105 (105 at the last landing), the checks of the three model programs and the push 25. About 8M to 10M tokens: the last run paid 1.38M a rung with its share of the merge and the gate, and three of these six are small. Run 2 gets its figures with its section.
+**Time and tokens.** Run 1: about four to four and a half hours from its launch to the push. The rungs take about 90 minutes, the merge 30, the gate 95 to 105 (105 at the last landing), the checks of the three model programs and the push 25. About 8M to 10M tokens: the last run paid 1.38M a rung with its share of the merge and the gate, and three of these six are small. Run 2: about four and a half hours. The rung takes about 130 minutes by the size of its patches, the merge about 25, the gate about 90 and the last stage about 10, as at run 1, whose gate ran from 07:05 to 08:33 UTC. A red gate adds about an hour, as it did there. About 2M to 3M tokens, a rough figure: at climb batch 42d the merge, the review, the gate and the last stage took 2.7M for eleven rungs, and a worker 0.4M for each of its launches.
 
 ## 2. How it is run
 
@@ -37,7 +37,7 @@ Two runs, fixed now. The first is six fixes that are each a finished patch. The 
 | 1 | T | `rung-tests-else-clause-compiled` | Seventeen test programs respelled so that the compiled path runs them | 4 | 35 |
 | 1 | X | `rung-dead-files-deleted` | Nineteen files that nothing uses and two cache folders deleted | 6 | 25 |
 | 1 | K | `rung-loader-ten-slow-lines` | The class loader's ten slow lines | 6 | 24 |
-| 2 | S | `rung-cache-records-component-facts` | Each cache entry with a record that one function judges, then the facts that a component publishes | 6 | 240 |
+| 2 | S | `rung-cache-records-component-facts` | Each cache entry with a record that one function judges, then the facts that a component publishes | 6 | 130 |
 
 Fields common to the rungs: no rung writes state, brings a gate step, lands only with another, declares a checker count or a crash, or has the stage as its test. No program leaves step 7's list.
 
@@ -68,9 +68,22 @@ A gate that runs again only the stages that a repair's files touch moves nothing
 
 ### What every agent of run 2 reads first
 
-This run is climb batch 43b, run 2 of the record CLIMB-BATCH-43.md, on run 1's landed tree: one rung, S, the disk caches, two patch series on file, the second on the first. If the first turns out larger than its section says, it lands alone and the second waits: say so. R-342, walk's check that a filled cache skips, is not in this run, since its repair refuses programs that load today.
+This run is climb batch 43b, run 2 of the record CLIMB-BATCH-43.md, on run 1's landed tree: one rung, S, the disk caches, two patch series on file, the second on the first. The rung applies them on what run 1 landed and proves them; it repairs no patch's design. If the second series fails, the first lands alone.
 
-Every wait is under 240 s, and the call that waits is the only call of its message. No more than one 4 GB JVM of yours runs at a time. The rung runs no whole suite and no demo.
+The runs that the section cites stand: run none of them again. The rung runs no whole suite, no demo and no second pass for the checker's speed: its edit of the checker is one counter and one table.
+
+On a tree that holds the rung, the caches follow a new rule, and the manual still gives the old one. An entry counts where its record holds, by content. So `touch` forces no compile: change the text, or delete the program's record, `analyzed_cache/P-*.rec`. After an edit of a library source, `fortress compile` of that component is enough. `fortress compile -debug repository 1` says why an entry did not count.
+
+Every wait is under 240 s, and the call that waits is the only call of its message. No more than one 4 GB JVM of yours runs at a time.
+
+The rung deletes four Java sources, and no step of the build removes the classes of a deleted source (R-1680). So the gather runs `ant clean` once in the main tree, after it has applied the rung and before anything is built there. It deletes the caches too, and the next build fills them again only by the library order. The rung deletes no test file: a suite whose count falls is a fault.
+
+For the gate's agent alone, and only where its role is the whole gate, steps 1 to 9: two things beside those steps.
+
+1. Before step 3's copies, look into `default_repository/caches/bytecode_cache/`. It must hold `fortress.AnyType.jar`, `fortress.CompilerBuiltin.jar`, `fortress.CompilerLibrary.jar`, `fortress.CompilerAlgebra.jar` and `CompilerSystem.jar`. If one is missing, run the library order, whatever step 2's build printed: a repair's own build may have emptied the caches before yours.
+2. If `tmp/gate-batch-43b/` holds the started- mark of another gate, that gate ran on other code, and your step 7 would find its one library and reuse it: a false green. So after your step 1 and before your step 2, move its outputs aside, with M the name of your own mark: `G=tmp/gate-batch-43b; mkdir -p $G/before-$M && find $G -mindepth 1 -maxdepth 1 ! -newer $G/$M ! -name 'started-*' ! -name 'before-*' -exec mv -t $G/before-$M {} + ; mkdir -p $G/out`. It moves only what is older than your mark, so a resumed launch can run it again without harm. Say in your result what it moved.
+
+A gate that runs again only the stages that a repair's files touch moves nothing: its step 7 needs the copies that stand there.
 
 ### Before the launch of run 1
 
@@ -83,19 +96,29 @@ The launch: `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflo
 
 ### Before the launch of run 2
 
-1. Run 1 landed and pushed; its review's findings on the files of S read. If step 7 still reuses a library that it finds (`suite-compiled/run.sh`, `one_library`), run 1's words for the gate's agent go into run 2's text too, with `tmp/gate-batch-43b/`.
-2. S's section written from the final form of explorations/perf-probes/disk-cache-record/ and from component-summary's report, both series applied on the landed tree.
-3. A base build at the new head; `gen43.py --run 2`, `check43.js --run 2 --write`, `workflow-scenarios.js`, the commit.
+1. Run 1 landed and pushed, `c6a052e766`. None of its review's findings touches a file of S but by the two folders that X deleted, which the section no longer names.
+2. The base is the commit that holds this record, the patches and the spliced script. The base build is `/home/user/fortress-base43b`, by the manual's "Before the launch", steps 2 and 3.
+3. The block of run 2 is in the script (`check43.js --run 2`'s last lines say so), and so are its name and the number of agents that run at a time. If this record changes, run `lists43.py --run 2`, `gen43.py --run 2` and `check43.js --run 2 --write` again, then `workflow-scenarios.js`. Ten of that checker's scenarios name a second rung, which this block lacks, so it runs on `two-rungs.py`'s copy of the script, where rung K of run 1 (the script at `c6a052e766`) stands beside S.
+4. The disk: the script's floor for one rung is 5.5 GiB.
+
+The launch, on the curator's word that names it: `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflow.js', args: {base: '<the full hash of the base>', baseBuild: '/home/user/fortress-base43b', lanes: 4}})`. With one rung, the number of lanes changes nothing.
+
+**Why one rung and not two.** The second series applies only on the first: without it, eight files conflict. The script cuts every branch from the base, so a second rung would hold the first series again, and the gather would meet those edits twice, once with the first skeptic's corrections and once without. It would save no time, since its tests need the first series built, and it would pay a second worktree, build and reading of the nine files that the two share. By the probe's measure the two are 1.25 rungs of patches on file. What two rungs would give, that the first lands if the second is refused, the section gives: its commits stand apart, and come out alone.
+
+**What was tried on run 1's code.** On the landed tree the seven patches apply in this order with no conflict, the distance stage's two scripts run to their end on the result, and the count stage's checksum is that of the new `StaticChecker.java`. The caches' worker built run 1's code with its six patches at `084ebfb544`, from which the landed tree differs by one new test file, and ran the three classes and the one library's fourteen components on it, all green (the report's sections 6 and 8). The two stages themselves, the oracle, `MethodSizeJUTest` and every suite have not run on it.
 
 ### The gate, and what it should show
 
 Run 1's comparands are climb batch 42d's (`compile-ladder/climb-batch-42d/gate/`): 4,551 tests, 72 of 72 atomic runs, the count 0 and the distance 0, step 7's list 477 programs. The new tests raise the counts of `testFast` and `testSystem`; no suite loses one, but for the four expected failures that N promotes or moves and the three that D does. Step 7 tries T's seventeen programs and N's changed ones, and gains those that pass, `FixedWidthOverflowRungB`, `NumeralOwnTypeWalk`, `SumSignAccumulator`, `longPrim` and `simpleSum` with them by the probe's count. The count stage takes less time than before.
+
+Run 2's comparands are run 1's (`compile-ladder/climb-batch-43/gate/`). `testFast` gains the twelve methods of `CacheRecordsJUTest` and three of `ComponentFactsJUTest`. No suite loses a test: S deletes and renames no test file. Step 7's list and the count stay as they are. The distance stage says that every shadow edit matched.
 
 ### After the landing
 
 - `rungs.csv`: the phases of the table above.
 - FACTS, POSITIONS, PLAN and the queue, which this planning does not edit. N: items 713 and 714 stay open; 715 is answered; P-173 gains the words on a value that counts as beside a numeral, and P-165 and P-173 lose those on what the tree still does; F-69, F-324, F-341, F-342, F-349, F-366, F-571, F-599 and F-622 change. D: F-444 and F-603. X: F-591 names two folders that are gone. PLAN's list loses the lines of N, D and Q and the test edits of R-1293, and keeps the rest of the dead code and the array factories' witness.
 - D's programs that its section leaves out go into the family's file, `tests/CrossComponentDispatchWalk.fss`, in a later rung.
+- S, before any later batch is launched: the manual's sentences that the rung's report lists, in `build-and-caches.md`, `compiler.md`, `worktrees.md` and `tests-running.md`. Until then each worker is told to `touch` what a `touch` no longer compiles. FACTS: F-589 turns round, F-591 and F-100 lose a sentence, and one is new. Queue and PLAN: the disk caches' lines.
 
 ## 3. The rungs
 
@@ -257,12 +280,30 @@ Run 1's comparands are climb batch 42d's (`compile-ladder/climb-batch-42d/gate/`
 
 **Wrong today.** `fortress compile` judges an entry by file dates and never looks at the jar, so the old program can run with no word (R-757, R-1612 to R-1619). And the code generator takes facts out of other components' entries and tells nobody: a program keeps the constant that a changed coercion gave it (R-1611), and one source gives two sets of class files (R-1576).
 
-**Right after.** Deleting an entry may cost time and never changes a result; an entry counts only if a new compile would make the same one now; only the repository reads the folder; what was read is recorded, by content (explorations/reviews/disk-caches-2026-12-22/REPORT.md, section 4.1).
+**Right after.** Deleting an entry may cost time and never changes a result; an entry counts only if a new compile would make the same one now; one function says so; what was read is recorded, by content (explorations/reviews/disk-caches-2026-12-22/REPORT.md, section 4.1).
 
-**What you do.** Two patch series, one on the other: the entries' records, of explorations/perf-probes/disk-cache-record/, and then the two patches of explorations/perf-probes/component-summary/patches/, `0001-a-component-publishes-its-facts` and `0002-opened-sizes-numbered-in-a-component`.
+**The brief that this section rests on** is explorations/perf-probes/disk-cache-record/REPORT.md, by the worker who made the patches: the record's lines (section 1), each row's test and what it said on the base (2), what went and what stays (3), what a user notices (4), the second series (6), the traps (7). This section adds only what follows.
 
-@@S: the coordinator gives the first series' final form when its probe ends; this section is then written from the two reports, before run 2's launch@@
+**Two series, one rung.** The first is `patches/` of that folder: the record and its judge. The second is `s2/`: the facts. If the second fails a proof that you cannot mend in half an hour, take its commits out, say so, and the first lands alone with its nine rows.
 
-**Rows.** 757 and 1612 to 1619 for the first series, 1576, 1611 and 1667 for the second.
+**What you do, in order.**
 
-**Reserved points.** A command that now compiles again where it did not, in a use that a script or a test of ours relies on.
+1. The first series, `patches/0001` to `0004`, then the second, `s2/0001` and `s2/0002`, `git apply --index` in this order, a commit each. Then explorations/compile-ladder/plan-43/patches/S-1-distance-anchor.patch: 0001 changes a call that the distance stage's `shadow-patch.py` looks for. After the last, `ant clean` and one build: the series deletes four sources, `PathTaggedApiName`, `DerivedFiles`, `IO` and `IOAst`, and no build step removes their classes (R-1680). Push, so that your skeptic can read.
+2. The three classes, by `ant testOnly`, once: `CacheRecordsJUTest`, twelve methods, `ComponentFactsJUTest`, three, and `NumeralCoercionFoldJUTest`, ten; then `MethodSizeJUTest`, which reads every class of the build and which no run of the series holds yet. The first catches an old program that runs after an edit, a copy, a killed run or a change of library with no word; the second a constant that outlives its source, and a component that is checked twice or made from a kept tree that differs. No suite shows any of it, since each starts from an empty folder. How they fail without the patches stands in the report, sections 2 and 6, on code that run 1 leaves as it was: quote it, and run none of it again.
+3. The compiled tests of `compiler_tests/` and `one_library_tests/` that are named for a numeral, a coercion or an opened type, in one JVM: they catch a constant that is lost with no error where run 1's numeral rule and the facts meet, two changes whose programs never ran together.
+4. The byte oracle once, on the final code, the base build beside your tree. What may differ, and nothing else: the numerals that are constants now, 90 of them in 63 classes of `FortressBuiltin` on run 1's code (explorations/perf-probes/component-summary/tools/class-diff.py shows the kind of each line), and such numerals in the classes stamped from them; the numbers of `List`'s two opened names; a table's name that holds the start folder. The base's order of compiles hangs on identity hashes, so its `FortressLibrary` can differ in numerals too (R-1540). If another class differs, find the series that did it.
+5. The count stage once: the landed total, no crash, `#shadow` that matches. Not the distance: `shadow-patch.py` and `add-patch.py`, run on your sources, end with no `AssertionError`, and the gate runs the stage.
+
+**Already shown, not yours to run again.** The first series, before run 1: the prelude's five jars and 405 programs of `compiler_tests/`, byte for byte the base's; 13 of the one library's 14 jars; a worktree seeded from it; the linker's rewriting (the report's section 8). The second: the 405 programs over a folder without the library's trees (section 6). On run 1's code: the build, the three classes, which you run once more only because your tree is the one that lands, and the one library's fourteen components, `OK (28 tests)`, 12 jars the same (section 6).
+
+**Traps.** `touch` forces no compile any more, though the manual still says so: change the text, or delete the program's record, `analyzed_cache/P-*.rec`. A program whose class files you compare lies outside both trees (R-1668). A test that copies the library puts it in a folder named `LibraryBuiltin` or `Library`.
+
+**What this rung does not do.** `fortress run` still judges nothing, so the build goes on emptying the caches, and `build.xml`'s macros stay. No R-342. No class headers in the facts (R-1610), no refusal by `run`. The saving that the report's section 5 names is not taken.
+
+**For the skeptic.** Whether the landed code is the patches. Read whole what came last and rests on reading in part, the table of opened types and `GraphRepository.namesOpenedType` (the report's section 6). A search for a ninth place that judges an entry by a date, a hash or a stamp: `ManglingClassWriter.componentJar` is known, and why it stays is the report's section 3. By a program each: two components that each declare what the other's code asks for; a compile that is refused after one that passed; a compile over a folder that the base build filled. In each, what `run` prints is what the sources say, or it stops.
+
+**Files.** The 44 of the patches: `repository/` (`CacheRecord`, `FileState`, `ComponentFacts` and `CacheRecordsJUTest` new, `DerivedFiles`, `IO` and `IOAst` gone), `compiler/PathTaggedApiName.java` (gone), `useful/WholeFile.java`, `compiler/FactsPublisher.java` and `compiler/phases/PublishPhase.java` (new), `compiler/codegen/CodeGen.java`, `NumeralCoercionFold.java` and `ComponentFactsJUTest.java`, `compiler/phases/`, `Shell.java`, `compiler/StaticChecker.java`, `scala_src/typechecker/Formula.scala` and `staticenv/KindEnv.scala`, `bin/fortress_classpath`, `bin/run_classpath`, `build.xml`, `seed-worktree.sh`, `harness-one.sh`. The two stages' tools. No test file is deleted or renamed, so no suite's count falls.
+
+**Rows.** Your `record.md` holds, for the gather, the close of 757 and 1612 to 1619 with each one's method, and with the second series of 1576, 1611, 1667 and 1540; the new line of 1242, which can no longer come back with no word (the report's section 2); and the new text of F-589, F-591 and F-100 with the new fact of the report's section 9. Your `REPORT.md` holds the list of the manual's sentences that go, from that section, corrected to what landed.
+
+**Reserved points.** A command that now compiles again where it did not, in a use that a script or a test of ours relies on. A program that compiled and is now refused, or the other way round. A component that a compile now checks where it checked none: which, and for which question.

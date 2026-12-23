@@ -88,8 +88,8 @@
 - Show Fortress code as Fortress: 09-19 18:13; P-87. Notation and pictures 08-27 04:53; 09-17 15:51.
 - An ask: `explorations/coordinator/answer-form-archaeology.md`; 09-23 06:43; 09-29 12:17; 10-15 06:23; 10-16 12:27; `explorations/reviews/q1-abstract-sibling-detour.md` (the failed Q1 of 10-15); P-8; P-149.
 - One ask at a time: 09-21 00:38; 10-07 02:30; 10-12 16:33; 10-13 23:13. Surfaced for his learning 09-22 05:21; 09-29 17:44; 10-16 12:27.
-- Length by mode: `explorations/coordinator/postmortem-2026-09-19/wall-of-text-spiral.md`; `explorations/coordinator/answer-form-archaeology.md`; 09-23 05:49; 09-27 03:04; 10-13 00:33.
-- If he answers a long turn piece by piece: `explorations/coordinator/postmortem-2026-09-19/wall-of-text-spiral.md`; 08-21 17:22; 09-20 08:01; 09-27 08:02.
+- Length by mode: `explorations/coordinator/postmortem-2026-09-19/evidence/wall-of-text-spiral.md`; `explorations/coordinator/answer-form-archaeology.md`; 09-23 05:49; 09-27 03:04; 10-13 00:33.
+- If he answers a long turn piece by piece: `explorations/coordinator/postmortem-2026-09-19/evidence/wall-of-text-spiral.md`; 08-21 17:22; 09-20 08:01; 09-27 08:02.
 - When he's tired: 09-19 14:51; 09-19 14:54; 09-29 17:44.
 - When he ends "how wrong am I?": 09-08 17:16; 10-13 09:05.
 - He reads fast and forgets: 09-23 06:43; 10-12 16:33.

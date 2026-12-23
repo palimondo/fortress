@@ -1,0 +1,64 @@
+=== 1. Ralph exports the api Greeter; nothing tells the linker
+$ fortress link Blargh.fss
+/tmp/claude-0/s/942566632896/scratchpad/harvest/z1/link/Blargh.fss:2:8-14:
+    Could not find an implementation for API Greeter on path
+    /tmp/claude-0/s/942566632896/scratchpad/harvest/z1/link:.:/home/user/fortress-vase/ProjectFortress/LibraryBuiltin:/home/user/fortress-vase/Library:/home/user/fortress-vase/ProjectFortress/test_lib
+File Blargh.fss has 1 error.
+[exit 255]
+=== 2. alink: Greeter is implemented by Ralph, for everybody
+$ tlink alink Greeter Ralph
+$ fortress link Blargh.fss
+[exit 0]
+$ fortress run Blargh
+Blargh asks: who is there?
+Ralph says hello
+[exit 0]
+=== 3. clink: for the component Second, by Rita
+$ tlink clink Second Greeter Rita
+$ fortress link Second.fss
+[exit 0]
+$ fortress run Second
+Second asks: who is there?
+Rita says hello
+[exit 0]
+$ fortress run Blargh
+Blargh asks: who is there?
+Ralph says hello
+[exit 0]
+=== 4. an api with a trait and an object
+$ tlink alink Colors Paint
+$ fortress link UsePaint.fss
+[exit 0]
+$ fortress run UsePaint
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: Colors$Red
+Caused by: java.lang.ClassNotFoundException: IO Exception in reading class file: 
+	... 7 more
+[exit 1]
+=== 5. the program of 2 is edited and linked again
+$ fortress link Blargh.fss
+[exit 0]
+$ fortress run Blargh
+Blargh asks: who is it?
+java.lang.NoClassDefFoundError
+Caused by: java.lang.NoClassDefFoundError: Greeter
+Caused by: java.lang.ClassNotFoundException: IO Exception in reading class file: 
+[exit 1]
+=== 6. compound components, as the parser takes them
+$ fortress compile Gary.fss
+[exit 0]
+$ fortress link Gary.fss
+[exit 0]
+      189  2026-12-23 13:52   Gary.class
+---------                     -------
+      189                     1 file
+$ fortress run Gary
+java.lang.NoSuchMethodException: Gary.main()V
+[exit 1]
+$ fortress compile Lost.fss
+[exit 0]
+$ fortress compile Gary2.fss
+/tmp/claude-0/s/942566632896/scratchpad/harvest/z1/link/Gary2.fss:2:8-17:
+    Undefined API in export clause: Executable
+File Gary2.fss has 1 error.
+[exit 255]

@@ -5,8 +5,8 @@
     python3 -I pointers.py 86 --at REV   the files as commit REV holds them
 
 Searches, at the working tree: explorations/coordinator/FACTS.md, POSITIONS.md, PLAN.md,
-review-queue.md, HELD.md and BOOT.md; explorations/reviews/open-asks-*.md; and every file under
-.claude/skills/. The history files (POSITIONS-history.md, FACTS-history.md) are not searched:
+review-queue.md, HELD.md and BOOT.md; explorations/coordinator/evidence/open-asks-*.md, which
+stood in explorations/reviews/ until 2026-12-23; and every file under .claude/skills/. The history files (POSITIONS-history.md, FACTS-history.md) are not searched:
 trail.py reads the first, and both only record. A line counts when it holds the number as a word:
 P-86 matches, as in "P-86's" or "(P-86)", but P-860 and P-186 do not. A line that names a range
 holding the number ("P-85 to P-88") is listed too, marked as a range.
@@ -24,7 +24,7 @@ REPO = '/home/user/fortress'
 FILES = ['explorations/coordinator/FACTS.md', 'explorations/coordinator/POSITIONS.md',
          'explorations/coordinator/PLAN.md', 'explorations/coordinator/review-queue.md',
          'explorations/coordinator/HELD.md', 'explorations/coordinator/BOOT.md']
-GLOBS = ['explorations/reviews/open-asks-*.md']
+GLOBS = ['explorations/coordinator/evidence/open-asks-*.md', 'explorations/reviews/open-asks-*.md']
 TREES = ['.claude/skills']
 RANGE = re.compile(r'(?<![\w-])P-(\d+)\s*(?:to|-|–|through)\s*P-(\d+)(?!\d)')
 
@@ -36,8 +36,8 @@ def _git(*a):
 def files(at=None):
     """The files searched: in the working tree, or at commit `at`."""
     if at:
-        listed = _git('ls-tree', '-r', '--name-only', at, '--', *(FILES + ['explorations/reviews'] + TREES)).split('\n')
-        return ([f for f in FILES if f in listed] + sorted(f for f in listed if fnmatch.fnmatch(f, GLOBS[0]))
+        listed = _git('ls-tree', '-r', '--name-only', at, '--', *(FILES + [os.path.dirname(g) for g in GLOBS] + TREES)).split('\n')
+        return ([f for f in FILES if f in listed] + sorted(f for f in listed if any(fnmatch.fnmatch(f, g) for g in GLOBS))
                 + sorted(f for f in listed if f.startswith(TREES[0] + '/')))
     out = [f for f in FILES if os.path.exists(os.path.join(REPO, f))]
     for g in GLOBS:
@@ -79,7 +79,7 @@ def print_pointers(num, out=sys.stdout, width=400, at=None):
     p = lambda *a: print(*a, file=out)
     hits = pointers(num, at)
     own = re.compile(r'^-\s+%s\s' % re.escape(num))
-    p('Lines that name %s: %d (FACTS, POSITIONS, PLAN, review-queue, HELD, BOOT, reviews/open-asks-*.md, '
+    p('Lines that name %s: %d (FACTS, POSITIONS, PLAN, review-queue, HELD, BOOT, open-asks-*.md, '
       '.claude/skills/; lines cut at %s characters around the number, --whole for whole lines)'
       % (num, len(hits), width or 'no limit'))
     last = None

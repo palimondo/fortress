@@ -24185,3 +24185,39 @@ rewritten
 rewritten
 
 | 1681 | `DIVREM`, `DIVMOD` and `DIVIDES` of a narrower integer beside a wider one are refused on both paths where the wider first is taken: `i DIVREM n` for `i: ZZ32` and `n: ZZ64`, while `n DIVREM i` and `i DIV n` answer | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic-lib/basic-integers.tex`, "Integers" | none | the review of climb batch 43 | siblings: R-1654. The three have one body each in `Integral` (`Library/FortressLibrary.fss:799-801`), whose `self` is the trait, into which no integer type coerces. At 084ebfb544, `FORTRESS_LIBRARY=one bin/fortress typecheck` of `(s, t) = i DIVREM n`: 'Could not check call to operator DIVREM - (Integral[\I\], I)->(I, I) is not applicable to an argument of type (ZZ32, ZZ64).'; walk: 'Failed to find any matching overload'. Fix: each integer type declares the three at its own type, as `MINNUM`. A numeral first is taken: `100 DIVREM n`. Workaround: `m: ZZ64 = i`, then `m DIVREM n`. |
+
+### Row 375
+
+rewritten
+
+| 375 | the compiled path cannot compile an object expression: `o: Shape = object extends Shape end` stops `fortress compile` with `CompilerError: Can't compile ObjectExpr at file:line` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/compiler_tests/XXXObjExprRungS.test` | climb batch 3 rung S's skeptic | siblings: R-570. `CodeGen.defaultCase` throws it (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1675-1677`, `throw sayWhat(x)`, at c124c6b65): `CodeGen` has no `forObjectExpr`, and the desugaring that would lift an object expression into a declaration runs only under `fortress desugar` (`Shell.getObjExprDesugaring()`, `ProjectFortress/src/com/sun/fortress/Shell.java:262-264`, set at `:446`). Walk runs the same program. Over two traits, code generation stops earlier, `emitDesc of type AND(A,B) failed` (R-570). R-127 and R-128 are object-expression defects of the disambiguator and the syntax checker. full text: history, R-375 |
+
+### Row 1225
+
+note added
+
+| 1225 | no class builds a compound component of the components chapter on either path: `fortress link` takes one component and rewrites api names to component names in its jar (`linker/Linker.java:213-269`); it makes no new named component | NEGATIVE-VERIFIED | implementation gap (tools) | `Specification-1.0-frozen/basic/components/basic.tex:89`, "Basic Fortress Operations" | none | fortresses intent note | siblings: R-320, R-1033. The preface lists 'components linking' as not yet supported (`Specification-1.0-frozen/fortress/preamble.tex:95`). `Fortress.Components` is in no library. Detail: `explorations/reviews/fortresses-intent-2026-11-16.md`. |
+
+### Row 1033
+
+note added
+
+| 1033 | the fortress operations `upgrade` and `upgradeAll` of the components chapter exist on neither path: they are no commands of `bin/fortress`, and the api `Upgradable` is in no library | NEGATIVE-VERIFIED | implementation gap (tools) | `Specification-1.0-frozen/basic/components/basic.tex:248`, "Basic Fortress Operations" | none | fortresses intent note | siblings: R-320. `Shell.java:405-489` names neither command; `bin/fortress upgrade Gary` prints the usage message ('Usage:', then ' parse [-out file] ...'). `Upgradable` and `Fortress.Components` are in no library. The preface lists 'components linking' as not yet supported (`Specification-1.0-frozen/fortress/preamble.tex:95`). Detail: `explorations/reviews/fortresses-intent-2026-11-16.md`. |
+
+### Row 1223
+
+note added
+
+| 1223 | the fortress operations `extract` and `install` of the components chapter exist on neither path: they are no commands of `bin/fortress`, and the api `Installable` is in no library | NEGATIVE-VERIFIED | implementation gap (tools) | `Specification-1.0-frozen/basic/components/basic.tex:422`, "Basic Fortress Operations" | none | fortresses intent note | siblings: R-320, R-1033. `Shell.java:405-489` names neither command; `bin/fortress extract Gary` prints the usage message ('Usage:', then ' parse [-out file] ...'). `Installable` and `Fortress.Components` are in no library. Detail: `explorations/reviews/fortresses-intent-2026-11-16.md`. |
+
+### Row 1224
+
+note added
+
+| 1224 | the advanced fortress operations `hide` and `constrain` of the components chapter exist on neither path: they are no commands of `bin/fortress` | NEGATIVE-VERIFIED | implementation gap (tools) | `basic/components/advanced.tex`, "Advanced Features of Fortress Operations" | none | fortresses intent note | siblings: R-320, R-1033. `Shell.java:405-489` names neither command. `Fortress.Components` is in no library. Detail: `explorations/reviews/fortresses-intent-2026-11-16.md`. |
+
+### Row 320
+
+rewritten
+
+| 320 | an api implemented by a component of another name does not link: a reference to its exported variable or function resolves to a class named after the api, which no component emits | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/components/overview.tex:33-35`, "Overview"; `Specification/basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportVarRungXLinked.test` | ours | Fixed half: mutability crosses the api (`Operators.scala:467`, `CodeGen.forVarRef`), fixed 4e4b80253, test `ExportVarRungX`. Open: `packageAndClassName` is the component's (`CodeGen.java:397`); `functionalRefToPackageClassAndMethod` (`:4055-4115`) and `NamingCzar.jvmClassForToplevelDecl` (`NamingCzar.java:1699-1702`) resolve to the api's; `Linker.whoIsImplementingMyAPI` returns the api's own name (`linker/Linker.java:72-76`), so `fortress link` and walk, through `GraphRepository.java:347`, refuse, 'Could not find an implementation for API'; files compiled one by one die `NoClassDefFoundError: P8Api$shared`. Workaround: name the api after its component. full text: history, R-320 |

@@ -1,4 +1,4 @@
-<!-- The first repair of the disk caches (S1 of `reviews/disk-caches-2026-12-22/REPORT.md`, section 4.3) as a patch series that rung S of climb batch 43's run 2 applies, with the trial of the second repair (S2) on top of it. Written on 2026-12-23 by an Opus worker, on `main` at `2caffea9e6`. Nothing here is landed: the patches are in `patches/` and `s2/`, the scripts in `tools/`. Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
+<!-- The first repair of the disk caches (S1 of `reviews/disk-caches-2026-12-22/REPORT.md`, section 4.3) as a patch series that rung S of climb batch 43's run 2 applies, with the trial of the second repair (S2) on top of it. Written on 2026-12-23 by an Opus worker, on `main` with the first run of climb batch 43 landed, `5e3fcaed6d`. Nothing here is landed: the patches are in `patches/` and `s2/`, the scripts in `tools/`. Java paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
 
 # A record for each cache entry, and one judge
 
@@ -9,7 +9,8 @@
 - **Nine rows end**: R-757 and R-1612 to R-1619. Each has a test, red on today's tree and green on the series: `repository/CacheRecordsJUTest`, twelve methods.
 - **The code that a compile makes is the same**: the prelude's five jars, 405 programs of `compiler_tests/` and 13 of the one library's 14 jars are the base's, byte for byte. In the 14th, `List`, one class differs by the numbers of two opened names, which is R-1667.
 - **The work of a compile is the same or less** (section 5). A second compile of an unchanged program reads six small files more, 4.5 KB. A source whose date alone changed costs no compile any more.
-- **S2 lies on it with no change of S1** (section 6): its two patches, joined to the record, build and pass their tests and S1's; what they lose and what is still to run stands there.
+- **S2 lies on it with no change of S1** (section 6): its two patches, joined to the record, pass their tests and S1's, and hold one repair of their own, the table of opened types.
+- **Run 1's tree with both series is built**, and their tests pass on it (section 8). The rung applies six patches and starts from there.
 - **For the curator: nothing.** No program that runs today is refused, and `fortress run` does what it did.
 
 ## 1. The record
@@ -79,7 +80,7 @@ Each test is a method of `repository/CacheRecordsJUTest`, a class of `testFast`'
 
 **The caches folder's name** is worked out in one script, `bin/fortress_classpath`, by the rule of `ProjectProperties.CACHES`; `bin/run_classpath` reads it from there. The property in `JAVA_FLAGS`, the environment variable and the default cost no JVM. Where a configuration file outside `default_repository` may decide, or a name holds a `$`, the script asks the compiler, `fortress expand CACHES`, which does.
 
-**The tools.** `seed-worktree.sh` renames each record with its tree and mends its `tree` and `jar` lines; a program linked in a worktree seeded so compiled only its own two components (`tools/`, section 8). `harness-one.sh` loses its key. `junit.sh` and `suite-compiled/run.sh` need no change: the patterns by which they prune take the record along. The four dead folders of the review's S7 are not touched: climb batch 43's rung X deletes two, and the other two hang on the bytecode optimizer and on a phase of walk that is in no list, which the dead-code rung takes whole.
+**The tools.** `seed-worktree.sh` renames each record with its tree and mends its `tree` and `jar` lines; a program linked in a worktree seeded so compiled only its own two components (`tools/`, section 8). `harness-one.sh` loses its key. `junit.sh` and `suite-compiled/run.sh` need no change: the patterns by which they prune take the record along. The four dead folders of the review's S7 are not touched: climb batch 43's rung X deleted two, and the other two hang on the bytecode optimizer and on a phase of walk that is in no list, which the dead-code rung takes whole.
 
 ## 4. What a user notices
 
@@ -110,16 +111,21 @@ To judge an entry is to ask the size and date of the sources that it names, at m
 
 ## 6. S2 on top
 
-`s2/` holds the two patches of `perf-probes/component-summary/`, joined to the record. They were tried on the series: 
+`s2/` holds the two patches of `perf-probes/component-summary/`, joined to the record. On them:
 
-- `compiler/codegen/ComponentFactsJUTest`, `OK (2 tests)`: a numeral is a constant with nothing of the library in the folder (R-1576), a program compiles again when the coercion's body changes (R-1611), and not after an edit that changes no fact.
-- `repository/CacheRecordsJUTest`, `OK (12 tests)`, so S1's rows stay closed.
-- `NumeralCoercionFoldJUTest`, the 405 programs without the library's trees, and the one library's fourteen: under way when this was written.
+- `compiler/codegen/ComponentFactsJUTest`, three methods: a numeral is a constant with nothing of the library in the folder (R-1576); a program compiles again when the coercion's body changes (R-1611), and not after an edit that changes no fact; and the third, below.
+- `repository/CacheRecordsJUTest`, `OK (12 tests)`, so S1's rows stay closed; `NumeralCoercionFoldJUTest`, `OK (10 tests)`.
+- *A numeral is a constant whatever the folder holds.* The 698 programs of `compiler_tests/`, compiled over a folder without the library's trees and facts, beside the base over a filled one: the same 405 compile, and of 5059 classes two differ, `OpenTypeChecker` and `OpenTypeWhereConstraintChecker`, by the numbers of opened names (R-1667). This ran before run 1, and before the repair of the table below.
+- *The one library's fourteen components*, on run 1's code with the six patches, from an empty folder, beside the jars of run 1's own build: `OK (28 tests)`, "TOTAL jars 14, entries 3478, classes 2319, jars differing 2". 63 classes of `FortressBuiltin` differ, by 90 numerals that are constants now (83 at `ZZ32`, 5 at `ZZ64`, 2 at `RR64`) and by nothing else, once the lines that moved are paired. One class of `List` differs, `E#22` and `E#23` for `E#156` and `E#157`. The log holds "Checking FortressLibrary for its facts" once and no other such line, and `FortressLibrary` goes through the phases from its source once: its own compile starts at the tree of that check, and its jar is the base's byte for byte. The prototype checked it twice. The fourteen facts files hold 364 KB.
+
+**The table of opened types.** A type that the checker opens from a value gets a fresh name, `E#3`, whose bound lies in a table of the whole JVM, `KindEnv.opened`, "registered once and never rebound". As the patch 0002 of the prototype stood, it started the names again at each component and handed only the count back after a check in the midst of another component's compile, so `E#3` could answer with the other component's bound. Now the table goes with the count: `KindEnv.startOpened` at each check, `openedSoFar` and `giveBackOpened` around a check in the midst. The third method of `ComponentFactsJUTest`, `testTheCheckOfAnAskedComponentServesItsCompileAndChangesNoOther`, is red without it, "expected `E#1 extends Foo` but was `E#1 extends Bar`". No program was found whose class files show the fault: two that open types on both sides gave the same code without the repair.
+
+A kept tree holds the names and not the bounds. So a component whose tree names an opened type is checked again by its own compile (`GraphRepository.namesOpenedType`); of the one library's fourteen, that is `List` alone. By reading, not by a program: `CodeGen` asks the analyzer about an expression's type (`genericMethodFinderName`, `lteqOrFalse`), and the second takes a bound that is missing for "no", in silence.
 
 **What S1 gives S2, by its needs:**
 
 - *What a compile read.* A question that a compile asked is a line of its record, `fact DIGEST API KEY`, judged like the jar, only where code is asked for. S1 needs no change for it: a record is a list of lines of any kind, and `counts` one `case` for each.
-- *The checked tree kept.* A component that was checked for its facts alone has an entry with no `jar` line. Its own compile finds the tree, publishes the facts from it again and makes the code, with no second check. A component that does not pass its check has a record with the phases `REFUSED` and no tree, so it is not checked again until a source changes.
+- *The checked tree kept.* A component that was checked for its facts alone has an entry with no `jar` line. Its own compile finds the tree, publishes the facts from it again and makes the code, with no second check, and that code is the code from a fresh check; the third method holds both. A component that does not pass its check has a record with the phases `REFUSED` and no tree, so it is not checked again until a source changes.
 - *One road for the tree of another component*, `FortressRepository.getTree`, which S2 replaces by `facts` and deletes.
 
 **What of the two patches S1 makes needless:**
@@ -133,9 +139,9 @@ To judge an entry is to ask the size and date of the sources that it names, at m
 | the repository handed to the code generation phase and to `CodeGen` | in S1, in the same words |
 | the removal of `NumeralCoercionFold.cached` | done; S2 replaces the trees by facts |
 
-Patch 0002 stands as it was. As they are on file, the two do not apply on S1: seven files conflict. `s2/` is what the rung applies in their place.
+Patch 0002 gained the table. As the prototype's two are on file, they do not apply on S1: seven files conflict. `s2/` is what the rung applies in their place.
 
-**What S2 needs still.** A test that a component which was checked for its facts is not checked again by its own compile, and that the code from the kept tree is the code from a fresh one. The byte oracle, whose differences are the 90 numerals of `FortressBuiltin` and `List`'s two names. Its second step: the class headers for the frames, and `run`'s refusal, which should compare the `build` line too.
+**What S2 needs still.** Its second step: the class headers for the frames, and `run`'s refusal, which should compare the `build` line too.
 
 ## 7. The series, and the rung
 
@@ -145,9 +151,13 @@ Patch 0002 stands as it was. As they are on file, the two do not apply on S1: se
 | `patches/0002` | the folder's name by one rule, with R-1618's test | 4; +62 -29, tests +29 | the same class |
 | `patches/0003` | `seed-worktree.sh` and `harness-one.sh` | 2; +35 -34 | section 8 |
 | `patches/0004` | `analyzed_cache/depends/` goes; the comment in `build.xml` | 2; +5 -6 | the build |
-| `s2/0001`, `s2/0002` | S2's first step, joined | 15; +992 -300, tests +150 -26 | section 6 |
+| `s2/0001` | the facts of a component, published in a phase of their own and asked of the repository | 13; +998 -299, tests +136 -26 | section 6 |
+| `s2/0002` | the opened names numbered in a component, with the table of their bounds; the count stage's copy of `StaticChecker.java` and its checksum | 7; +114 -3, tests +86 | section 6 |
 
-Each patch applies with `git apply` on `2caffea9e6`. On run 1's merged patches (Q, D, N, T, X, K, in that order) the first three apply with `--3way` and no conflict. The fourth meets X's deletion of two lines beside its own in `ProjectProperties.java`; `patches/after-X/` is the fourth for a tree that has X. Both S2 patches apply there too. The merged tree was not built.
+The six apply in this order with `git apply --index` on `main` at `084ebfb544`, which holds run 1's code. With `git am` they need `--keep-cr`: two of the files have CRLF line ends. Two things outside the compiler rest on lines that the series changes:
+
+- *The distance stage.* `explorations/coordinator/tools/distance/shadow-patch.py` looks for the call `new CodeGen(..., apiEnv);`, which 0001 changes. The planner's patch for it, `compile-ladder/plan-43/patches/S-1-distance-anchor.patch`, applies after `s2/0002`, and both scripts of the stage then run on the sources to their end.
+- *The count stage* keeps an instrumented copy of `StaticChecker.java` and the original's checksum. `s2/0002` changes both. So nothing is left of the planner's `S-2-on-run-1.patch`; the import of `Naming` that rung N needs in `NumeralCoercionFold.java` stands in `s2/0001`.
 
 - **S1 is a rung of 0.75**: apply, build, the twelve tests, the byte comparison with an order of compiles that is now fixed, the skill's passages. Its longest check is the one library's compile.
 - **S2's first step is a rung of 0.5 on these patches**, not 1; its second step, the frames and `run`'s refusal, stays at 0.5 (`component-summary/REPORT.md`, section 7).
@@ -162,7 +172,8 @@ Each patch applies with `git apply` on `2caffea9e6`. On run 1's merged patches (
 
 Machine: 4 CPUs, beside the batch's workers; no speed was measured. The base is `7524114b65`.
 
-- *The final series, built* (`ant compileAll`, 53 s): `CacheRecordsJUTest` `OK (12 tests)`, from an empty caches folder; `NumeralCoercionFoldJUTest` `OK (10 tests)`; `SyntaxAbstractionJUTest`, a program with a DSL grammar, `OK (1 test)`.
+- *Run 1's code with the six patches, built* (`ant compileAll`, `BUILD SUCCESSFUL`, no class left of a deleted source): `CacheRecordsJUTest` `OK (12 tests)`, `ComponentFactsJUTest` `OK (3 tests)`, `NumeralCoercionFoldJUTest` `OK (10 tests)`; the one library's fourteen components (section 6). `harness-one.sh` over two walk tests, twice: `OK (2 tests)` each time, and the second run wrote no entry of the first's 15 again.
+- *The series of `patches/` alone, before run 1, built* (53 s): `CacheRecordsJUTest` `OK (12 tests)`, from an empty caches folder; `NumeralCoercionFoldJUTest` `OK (10 tests)`; `SyntaxAbstractionJUTest`, a program with a DSL grammar, `OK (1 test)`. The comparisons below are of this one, but for section 6's.
 - *The base*: the twelve methods, all red, in the words of section 2.
 - *The same code* (`tools/same-code.sh`): the prelude, "TOTAL jars 5, entries 583, classes 476, jars differing 0"; the 698 single programs of `compiler_tests/`, 405 compile on both, "TOTAL jars 405, entries 6185, classes 5059, jars differing 0", and the outputs of all 698 are equal.
 - *The one library* (`tools/one-library.sh`, `OK (28 tests)`): "TOTAL jars 14, entries 3461, classes 2312, jars differing 1", `List$AnyList$DefaultTraitMethods` by `E#116` and `E#117` in place of `E#160` and `E#161`. Before the order was fixed, 64 classes of `FortressBuiltin` and 16 of `FortressLibrary` differed too: that run compiled the two the other way round.
@@ -171,7 +182,7 @@ Machine: 4 CPUs, beside the batch's workers; no speed was measured. The base is 
 - *A worktree seeded from the series' tree* (`seed-worktree.sh`), then `link` of a program with one helper component: "Out of date components [Component UseShapes, Component Shapes]", nothing of the library; the program prints 9, 4, 42.
 - *The linker's rewriting* (R-320's machinery): with `alink LinkI LinkJ`, `link`, `run`, then `compile`: on both trees `run` prints "of LinkJ" and the last compile writes nothing.
 
-**Not run:** any whole suite, by the coordinator's word; the four-thread atomic runs, since no code of the run time changed but the way in which a wrapper's file is written; walk's suite (the class's walk test, and `work.sh`'s two walks); microGPT; the merged tree.
+**Not run:** any whole suite, by the coordinator's word; the four-thread atomic runs, since no code of the run time changed but the way in which a wrapper's file is written; walk's suite (the class's walk test, and `work.sh`'s two walks); microGPT; the count and the distance stage themselves; the comparison of the 405 programs on run 1's tree.
 
 ## 9. Hand-overs
 

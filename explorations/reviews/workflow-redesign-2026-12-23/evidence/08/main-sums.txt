@@ -1,0 +1,1 @@
+written in all 160.52 M; {('compaction', 'nothing'): (156, 9.25), ('lapse', 'nothing'): (128, 54.12), ('early', 'nothing'): (15, 5.15), ('compaction', 'batch'): (33, 1.52), ('lapse', 'batch'): (3, 1.26), ('compaction', 'landing'): (5, 0.33)}

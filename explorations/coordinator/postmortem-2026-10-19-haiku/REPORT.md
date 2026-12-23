@@ -11,6 +11,7 @@
 - **An ask** is one decision put to him in one message, with a default. **The redo plan** is section D of `fable-judgement.md`.
 - **The transcript** is the coordinator's session transcript, `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`. A time below with no file is a time in it, in UTC.
 - A sentence marked **"the writer's judgement"** is this report's own. Everything else is cited.
+- **This folder's other files**, such as `fable-judgement.md`, stand in its `evidence/`, its `README.md` among them.
 
 ## 1. What the post-mortem was
 

@@ -9,6 +9,7 @@
 - **A compaction** replaces the coordinator's context with a summary. **A climb batch** is a Workflow run that makes several changes, called rungs, and lands them together after **the gate**, the full check of the tree. **The switch-over** is the planned step that moves the compiled path onto the interpreter's library.
 - **The transcript** is the coordinator's session transcript, `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`. Its part up to 2026-10-08 is on the branch `transcripts-blinded`. A time below with no file is a time in it, in UTC.
 - A sentence marked **"the writer's judgement"** is this report's own. Everything else is cited.
+- **This folder's other files**, such as `agents.md`, stand in its `evidence/`, its `README.md` among them.
 
 ## 1. What the post-mortem was
 

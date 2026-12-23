@@ -1,4 +1,4 @@
-<!-- This file holds the curator's own rules for the record (FACTS and the files around it), sorted by subject, each with his exact words, their UTC time and the file that holds the full passage; then what he accepted and refused of each result on the record, in order of time; then where his purpose for the record-landing workflow was lost. It is the one place that a later coordinator or worker reads in place of asking him what he has already said. Written 2026-11-24 by an Opus worker from the scouts' files under evidence/his-words/, RESTATEMENT.md and three evidence notes of this folder; it judges what his words decided and adds nothing of its own as his. -->
+<!-- This file holds the curator's own rules for the record (FACTS and the files around it), sorted by subject, each with his exact words, their UTC time and the file that holds the full passage; then what he accepted and refused of each result on the record, in order of time; then where his purpose for the record-landing workflow was lost. It is the one place that a later coordinator or worker reads in place of asking him what he has already said. Written 2026-11-24 by an Opus worker from the scouts' files under evidence/his-words/, evidence/RESTATEMENT.md and three evidence notes of this folder; it judges what his words decided and adds nothing of its own as his. -->
 
 # His words on the record: the rules, the judgements, the lost purpose
 
@@ -17,7 +17,7 @@
   - [C] `words-c-from-11-07.md`
   - [PC] `page-comments-2026-11-24.md`, his five comments on today's pilot page
   - [LW] `landing-workflow-order.md`, with the passage's number H01 to H37
-  - [R] `RESTATEMENT.md` in this folder, not under `evidence/his-words/`
+  - [R] `evidence/RESTATEMENT.md`, not under `evidence/his-words/`
 - **Times** are UTC. A page comment has its stamp to the minute.
 - **A gap in the sources.** The scout of [B1] dropped every page comment ("[Artifact comment" lines). So his comments on the trial page of 2026-10-13 (15:25 to 16:03 UTC, by `evidence/briefs-compared.md`) are not here. The definition "What an entry is" in `explorations/coordinator/process-engineering/record-rule-draft.md` was written from them that day.
 

@@ -1,0 +1,12 @@
+# JavaDBRepository of 2009-06-16, as it stands, with the team's own ProjectFortress/third_party/javadb/derby.jar, on JDK 25
+connected
+apis: java.lang.UnsupportedOperationException
+components: java.lang.UnsupportedOperationException
+disconnected
+# the folder that it made:
+FortressRepository
+derby.log
+log
+seg0
+service.properties
+1.8M

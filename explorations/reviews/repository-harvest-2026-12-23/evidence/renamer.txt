@@ -1,0 +1,13 @@
+# TryRenamer.java over programs/link and a Gary with no export, main at 54323c51ee
+constituent Ralph: exported HashMap(greet -> Greeter, |tmp|claude-0|s|942566632896|scratchpad|harvest|ren|Greeter.fsi:2:1-3:1 -> Greeter), imported HashMap()
+  helper: at a declaration helper, at a use Gary?Ralph?helper
+  greet: at a declaration greet, at a use Gary?Greeter?greet
+  Greeter.greet: at a declaration Gary?Ralph?greet, at a use Gary?Greeter?greet
+  run: at a declaration run, at a use Gary?Ralph?run
+  walk(Ralph) gives the same tree: true; it holds a '?': false
+constituent Blargh: exported HashMap(run -> Executable, _|Library|Executable.fsi:16:3-17:1 -> Executable), imported HashMap(greet -> Greeter, |tmp|claude-0|s|942566632896|scratchpad|harvest|ren|Greeter.fsi:2:1-3:1 -> Greeter)
+  helper: at a declaration helper, at a use Gary?Blargh?helper
+  greet: at a declaration greet, at a use Gary?Blargh?greet
+  Greeter.greet: at a declaration Gary?Blargh?greet, at a use Gary?Greeter?greet
+  run: at a declaration run, at a use Gary?Executable?run
+  walk(Blargh) gives the same tree: true; it holds a '?': false

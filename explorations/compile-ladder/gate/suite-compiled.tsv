@@ -165,6 +165,7 @@ tests/InferredIntegerBindingWalk.fss	one
 tests/InferredStringStaticArgWalk.fss	one
 tests/InheritedOverload2.fss	one
 tests/InitOrderWithMutable.fss	one
+tests/IntSemanticsRungI.fss	one
 tests/IntegerConversionsWalk.fss	one
 tests/IntegerMaxNumMinNum.fss	one
 tests/IntegerMinMaxRungM.fss	one

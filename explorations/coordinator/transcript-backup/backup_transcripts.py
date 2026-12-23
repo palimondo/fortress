@@ -46,6 +46,18 @@ GitHub rejects any single blob over 100 MiB, which silently stopped every
 push from 2026-09-14 to 2026-09-17. Reassemble with
 `cat <session-id>.jsonl.parts/*.jsonl`.
 
+When the live file no longer starts with the snapshot, the snapshot is kept
+(2026-12-23). A session that goes on in a rebuilt container gets its transcript
+from the platform, cut at the last compaction, and until then the first pass
+there deleted the longer snapshot from the branch's tip: 2026-10-08, 11-07 and
+12-07. So a snapshot that is not the head of the new one, and holds a record
+that the new one lacks, is renamed before the new one is written:
+  <session-id>.until-<UTC time of its last record>.jsonl[.parts/NNN.jsonl]
+and the script prints a line "kept ...", which backup.sh logs. This holds for
+every JSONL, subagents' and Workflow agents' included: Claude Code restores
+those from the platform too. An append, which is every usual pass, stays one
+comparison of bytes. Nothing removes a kept copy.
+
 A possibly-incomplete final line (the session appends live) is dropped if it
 fails to parse AND has no trailing newline; the next snapshot picks it up.
 
@@ -68,9 +80,12 @@ dest = the worktree containing this script.
 """
 import argparse
 import hashlib
+import io
 import json
 import os
+import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 REDACT_IMG = ("[transcript-backup redaction: {media} image, {n} base64 chars "
@@ -79,12 +94,17 @@ REDACT_IMG = ("[transcript-backup redaction: {media} image, {n} base64 chars "
 REDACT_HANDOVER = ("[transcript-backup redaction: HANDOVER.md contents "
                    "({n} chars) - standing rule: HANDOVER.md stays "
                    "uncommitted. Set KEEP_HANDOVER=1 to retain.]")
+REDACTED_B = b"[transcript-backup redaction: "
 PDF_MARKER = "PDF pages extracted"
 PDF_MARKER_B = PDF_MARKER.encode()
 # GitHub refuses any blob over 100 MiB, so a transcript past this size is
 # written as <name>.jsonl.parts/NNN.jsonl (see write_snapshot).
 PART_LIMIT = 64 * 1024 * 1024
 STATE_NAME = ".backup.state"
+# The fields in which the platform's copy of a record differs from the record
+# that Claude Code wrote (found in all three rebuilds' transcripts); such a
+# copy also has its keys in another order.
+ENVELOPE = ("cwd", "gitBranch", "promptId", "requestId", "userType", "version")
 
 
 class NotUTF8(Exception):
@@ -279,11 +299,93 @@ def holds(path, data, start, end):
         return not f.read(1)
 
 
+def head_spans(files, data):
+    """{file: (start, end)} when `files`, joined, are the first bytes of
+    `data`; None when they are not."""
+    spans, pos = {}, 0
+    for path in files:
+        end = pos + path.stat().st_size
+        if not holds(path, data, pos, end):
+            return None
+        spans[path] = (pos, end)
+        pos = end
+    return spans
+
+
+def parse_record(line):
+    """(a digest of the record in `line`, its uuid or None, its timestamp or
+    ""). Two records have one digest when their values are equal, whatever the
+    order of their keys and, if they have a uuid, whatever their ENVELOPE."""
+    try:
+        rec = json.loads(line)
+    except ValueError:
+        return hashlib.sha256(line).digest(), None, ""
+    uuid, time = None, ""
+    if isinstance(rec, dict):
+        uuid, time = rec.get("uuid"), rec.get("timestamp")
+        if uuid:
+            for field in ENVELOPE:
+                rec.pop(field, None)
+    value = json.dumps(rec, sort_keys=True).encode()
+    return (hashlib.sha256(value).digest(), uuid,
+            time if isinstance(time, str) else "")
+
+
+def missing_records(files, data):
+    """(how many records of the snapshot `files` the snapshot `data` lacks, the
+    latest timestamp in `files`). A record that `data` has with a redaction in
+    it is not missing: a copy kept for it would undo the redaction."""
+    digests, redacted = set(), set()
+    for line in io.BytesIO(data):
+        digest, uuid, _ = parse_record(line)
+        digests.add(digest)
+        if uuid and REDACTED_B in line:
+            redacted.add(uuid)
+    missing, latest = 0, ""
+    for path in files:
+        with open(path, "rb") as f:
+            for line in f:
+                digest, uuid, time = parse_record(line)
+                latest = max(latest, time)
+                if digest not in digests and uuid not in redacted:
+                    missing += 1
+    return missing, latest
+
+
+def keep_aside(path, dst, missing, latest):
+    """Rename the old snapshot `path` (`dst` or its parts directory) to
+    <name>.until-<time>.jsonl[.parts], and say so on stdout. The time is
+    `latest`, or `path`'s modification time when no record has one."""
+    if not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", latest):
+        latest = datetime.fromtimestamp(path.stat().st_mtime,
+                                        timezone.utc).isoformat()
+    base = f"{dst.name.removesuffix('.jsonl')}.until-{latest[:16].replace(':', '-')}"
+    ending = path.name[len(dst.name) - len(".jsonl"):]
+    aside, n = path.with_name(base + ending), 1
+    while aside.exists():
+        n += 1
+        aside = path.with_name(f"{base}-{n}{ending}")
+    path.rename(aside)
+    print(f"kept {aside}: {missing} record(s) of it are not in the new "
+          f"{dst.name}", flush=True)
+
+
 def write_snapshot(dst, data):
     """Write `data` as `dst`, or as `dst.parts/NNN.jsonl` when it exceeds
     PART_LIMIT. Returns (whether anything on disk changed, the paths that now
-    hold `data`). Reassemble with `cat <name>.jsonl.parts/*.jsonl`."""
+    hold `data`). Reassemble with `cat <name>.jsonl.parts/*.jsonl`. A snapshot
+    there that has records which `data` lacks is kept (see keep_aside)."""
     parts_dir = dst.with_name(dst.name + ".parts")
+    in_place = {}  # the files that hold a span of `data` already
+    for old, files in ((dst, [dst] if dst.exists() else []),
+                       (parts_dir, sorted(parts_dir.glob("*.jsonl")))):
+        spans = head_spans(files, data)
+        if spans is None:
+            missing, latest = missing_records(files, data)
+            if missing:
+                keep_aside(old, dst, missing, latest)
+        else:
+            in_place.update(spans)
     if len(data) <= PART_LIMIT:
         targets = {dst: (0, len(data))}
     else:
@@ -299,7 +401,7 @@ def write_snapshot(dst, data):
         parts_dir.rmdir()
     view = memoryview(data)
     for path, (start, end) in targets.items():
-        if holds(path, data, start, end):
+        if in_place.get(path) == (start, end):
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "wb") as f:

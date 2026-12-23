@@ -4,7 +4,7 @@
 
 ## The method and the measure
 
-- The method is the one of 2026-10-13 (`../evidence/consolidation-of-october.md`), with its writer's brief: cut by default; the history and the reports already keep everything.
+- The method is the one of 2026-10-13 (`../consolidation-of-october.md`), with its writer's brief: cut by default; the history and the reports already keep everything.
 - Each sentence was asked the six questions of "What an entry is" (`.claude/skills/coordinator/references/record.md`), after the five worked examples (`process-engineering/record-rule-draft.md`, "Worked examples"). Below, "question N" is the N-th of those six.
 - Each cut names where its text lives now, and a bounded grep checked that the place holds it. No cut text was left without a place, so no new history block is needed beyond the old line, which `record.py apply` copies word for word.
 - The measure: the four new entries together under 2,400 characters (600 times four), and only one entry over 600, for a named question. The result: 2,388 together; F-252 alone passes 600 (its reason is under its lengths).

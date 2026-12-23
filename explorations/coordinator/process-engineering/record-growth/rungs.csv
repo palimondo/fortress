@@ -304,3 +304,9 @@ batch 42d,386ad8751,2026-12-22 19:03:00Z,W4,4,Map's one member and dotted method
 batch 42d,386ad8751,2026-12-22 19:03:00Z,G3,4,dotted and functional names in one body refused
 batch 42d,386ad8751,2026-12-22 19:03:00Z,A3,6,aliases and exported where clauses compared
 batch 42d,386ad8751,2026-12-22 19:03:00Z,J,4,array store unit test repaired
+batch 43,c6a052e76,2026-12-23 09:46:20Z,Q,4,checker's repeated questions asked once
+batch 43,c6a052e76,2026-12-23 09:46:20Z,D,4,compiled call reaches another component's functional method
+batch 43,c6a052e76,2026-12-23 09:46:20Z,N,4,numeral beside a value and one generic =
+batch 43,c6a052e76,2026-12-23 09:46:20Z,T,4,test programs respelled for the compiled path
+batch 43,c6a052e76,2026-12-23 09:46:20Z,X,6,dead files deleted
+batch 43,c6a052e76,2026-12-23 09:46:20Z,K,6,class loader's slow lines

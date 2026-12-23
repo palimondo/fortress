@@ -1,0 +1,216 @@
+## 2026-08-21_001
+Start: C4 (7,900 characters) landed 11 s before H1, which was still on older text; H2 shows the same.
+Said outright: H4 "wall of text", after C9; short C10, C21, C29 kept H7 to H9 light.
+Behind: H2, H14, H19 ask or propose what C4 already held; H8 re-asks what C9 explained.
+Growth: H11 invited parallel work; its reports and questions piled up (C34, C43, C78).
+Growth: questions on old passages drew long answers (C105, C111, C114, C117, C123, C126).
+Growth: repeated "held files" lines after many turns (C79 to C129) added text without context.
+Cost: H26 had to leave the reading to ask what those lines meant; C78 had explained it.
+Lost in the volume: H16's trash cleanup and graft question show no answer (C45 began only the first).
+Went well: C94 and C128 were short; H29 set the terms and got 400 characters.
+Went well: H30 cleared the held files in one message (C138).
+End: H31 "downward spiral"; C140 promises no more unprompted prose. The stretch doesn't show whether that ended it.
+
+## 2026-09-20_001
+First slips: H9 used the window an hour early (C8 gave UTC only); H16c asks what C21 had said.
+Lag shows at H17 and H18, which work from C15 while C21 to C24 had since arrived.
+Said outright at H23, which quotes C20 an hour after it: wall of text, spiral of open threads.
+Start: from H9 on, parallel threads (post-mortem, model use, array review), mostly raised by the curator's own remarks.
+Growth: long answers (C21, C23, C28, C32, C38, C40), each with new asks, plus going back to reread.
+Also growth: coordinator's own faults drew more turns (Fable launches C16, side branch C30, model aliasing C32 and C36).
+Relief: H23 ordered holding; C44, C46, C55, C56 were short lists with nothing opened.
+Not ended here: H25 to H27 still read back hours later; H25c and H26b had not reached C38.
+C56 helped by pointing ahead to the verdicts; H27 shows the curator unsure what had already run.
+Went well despite length: H22 agreed at once to C40; H25b praised C23; H26a was reassured by C28.
+
+## 2026-09-20_028
+1. Backlog: H28, H34, H38 and H39 still answer C38, sent hours earlier, while newer texts piled up.
+2. H39 says "I'm getting lost": C38's next steps had no visible status. C80 gave it item by item.
+3. H31, H32: a dense review, then a dense TLDR (C65), ending in "I cannot put my finger on this". C66 helped frame it.
+4. H34, H37b: unexplained terms and an unclear pending decision (C38, C73, C76). More findings and workers added list items.
+5. H40 declares the morning's spiral over. C85 answered with bare item numbers, and H41 says they meant nothing.
+6. It eased when H41 narrowed to one subject and handed over a side study, then H43–H45 took one short point at a time.
+7. Went well: short "Holding" notes (C58–C69) let the curator read on and add points.
+8. Went well despite length: H46–C109 orientation and the C112 walk-through drew no complaint, though silence may mean unread.
+9. Reset: H48–H50 moved held items to a record before compaction.
+10. New trouble after compaction: C119's compressed paragraph on edit order, then H53 asks for plain, brief English.
+11. It grew because C121 answered in 3,200 characters and explained again without success (H54).
+12. C125 was short and withdrew the point, but H55 still says "You keep confusing me"; the stretch ends with it unresolved.
+
+## 2026-10-12_001
+First strain: C2, a long answer to H1, leaves its ask unanswered and draws the style complaint (H2).
+It grew as C3, C5 and C8 repeated the boot-file ask, and C6 and C7 stayed dense (H4, H6, H7).
+It eased with C8 and C9, shorter and plainer: "better" (H8), then "Go" (H9).
+H19 "where are we now" follows the long C24 after a break; the text does not show whether C24 was read.
+Went well despite much text: H14 to H18, short orders and short replies, and no complaint about C24.
+Went well: H20 to H23, batch commenting, with 19 comments read at once (C29).
+H24 to H26 lose the thread: the handles explained in C29, the drops, and what the "light file" is.
+H28 asks again where review items live, which C2 had listed.
+H31 came 10 s after C36, so C36 was unread; C37 then landed on top of it.
+H32 says so outright: "second wall of text", not reading it, unlabelled choices in C36, context at 759K.
+It ended with persist and compaction (C38), boot (H33), and lettered choices with defaults (C40).
+
+## 2026-10-12_034
+Before the stretch, H32 says a second wall of text went unread; H34 then answers C37, past C38–C40.
+H40 comes back four hours later to C40 and C41, after C42–C46; calls the output overwhelming.
+Starts: long answers with several asks and choices (C37, C40, C41).
+Growth: remeasuring (C41, H35, H36) and a guessed time (C43, H37) drew explanations and more remarks (H38, H39).
+C47 acted and gave a plan, but passed over H40's point on do-nothing choices.
+End: compaction and switch to Opus (H41, H42), then a new task (H43). C54's ask got no answer.
+Later lag is small: H47's "we" matches C56's draft, already replaced by C58 and C60.
+Crossed messages, not lag: H54 was sent before C78 arrived, H62 before C92.
+Went well: H56 quotes the long C80 and gets a full redraft in C82.
+Went well: "Hold changes" (H58, H59) got short holds (C84, C85) until H60 asked for the draft.
+C108 is 5,000 characters; H64 takes up only the APL link. Its warning about public quotes drew nothing: unknown if reached.
+
+## 2026-10-16_001
+H3–H5: first loss. A mislabel had become asks (before the stretch); C4's long correction grew it (H4 "losing the thread").
+It eased with C5 and C6: shorter, point by point, against his own restatement (H5, H6).
+H8–H11: lost on abstract examples and terms (C9, C12). C11's concrete cases worked despite their length (H10 "rules feel solid").
+H17: he read C25 nearly two hours late; it led with workarounds. C29 was very long, yet H20 decided from it.
+H21: he falls well behind, answering C39 while C40–C50 had arrived. Bare questions and running reports started it.
+H22–H24: it grew with repeated queued questions and teasers (C40, C41); he says he is irritated.
+H25–H27: reading late, he found acts already done and pushed (C43, C44, C49, C50) that he had not approved.
+From C54 the short holding replies worked: he went on reading and reacting without further complaint about them.
+H28, H30: he names the "wall of text" as induced by the coordinator.
+Left open at the end: details of the skill change (H25, H26), the lock (H27), H29 and the held questions.
+
+## 2026-10-20_001
+H18: lost after C43's numbered counts, on top of C40; wants orientation before driving. C44 helps; H19 is still confused; H20 moves on.
+H26: after a break, answers C59's ask 5 and C63 past C67; many answers in one message, cleanly.
+H28: yes under an answered question (C63); owed items "don't ring a bell". C69's bare list started it; C72 restates one ask.
+H30: quotes C74 with C75 and C76 newer; C74–C76 piled a report, an index study and item 1.
+H31–H39: the clear spiral, on review item 1. Started by C76's padded options; C78 rested on P-86 wording.
+It grew with C79's second topic, H33's long reading, C80's reversal, the drafts, and C92's 9,684 characters.
+H40–H42 end it for now: page to comment on, light boot, C97 point by point. No reply to C97 is shown.
+Went well despite length: H6, H8 (quote, quick fix); H16–H17 (C41, patch read, decided).
+Also well: H23 answers C47 and C49 in one go; H25 approves and redirects after C57; H29 settles C72 briefly.
+Coordinator texts often add a pending item while one is open (C20, C69, C72, C77, C79).
+
+## 2026-10-22_001
+H5, H7: says he has not read, then heard the pilot at 2x (C22–C23); ended by deferring questions.
+H10 quotes C30 past C31–C36; no harm, as those were short and repeated the open ask.
+H14 answers long C48 point by point; much text, went well.
+H15: read only the start of C49 (long model, built without the skill); C51, H16 ended it.
+H18: kept one thing from C55 (findings without cause); C57's cause and proposal ended it (H19).
+H20: "thoroughly confused" after C76 (dense options, several causes); C77 and C78 mostly restored it (H21).
+H22–H23: grew when C78 gave a pointer rule a wrong origin and C83 reopened it; C84's quotes settled it.
+H25–H27: asked for a brief; C86 and C87 were very long; H26's addition enlarged it.
+H27–H28: C88, shorter, still rejected; ended with nothing approved and a compaction.
+H28–H29: C89 said what the stop cut, but it did not land; C90's timeline ended it.
+Context size is his own explanation at H12 (708k), H23 (579k) and H28.
+
+## 2026-10-22_031
+H31/C92: a light boot brought back six rules and two options; H32 asked only about the link.
+H33 says outright they can't follow: 24 unsorted page edits (C82, C93), the first five near no change.
+It grew through C95 and C96, with counts, fragments and new asks; H34 doubts, H35 is overwhelmed.
+It ended with defaults (C97, H36), then "apply all" with no manual review (H37, H38).
+H48 was drafted before C109 arrived; H53 answers C115 after C118 and C119 had come.
+H55 "Boot up" crossed C127, which had just reported the boot done.
+H57–H61 read back about 20 minutes (C127, C127, C128, C128, C130) while newer texts piled up.
+Each got a full answer at once (C132, C135–C137, C139), some with new asks; no holding.
+Went well: short answers C101, C105, C119, C121; C132 put H57 right directly.
+H47, H49, H51 are not the curator's; C108, C111–C114 and C116 answer those tests.
+
+## 2026-12-08_001
+First miss: C60 (638 settled) arrived just before H11, which answered C59. It surfaced at H14 and H15; C71 admits it.
+What fed it: the wrong frame (C48 to C60, H12), then C69 giving 637 alone. C72 gave both together and ended that knot.
+Reading back from H18: C69 (H18, H19), C70 (H21), C76 (H22, H23), C79 (H24 to H26), while newer texts piled up.
+Already answered when asked: H19 (C78), H21 (C76), H25b (C80, very likely unread).
+What made it grow: each back remark drew a long reply and often edits or workers (C79, C82, C85), ahead of the reading point.
+C80, sent 07:35, is quoted only at H32, 08:15.
+H33 asks whether 636 was skipped: the thread of the three was lost. C95's three-line status ended it.
+The curator never says outright that they are behind; H15 and H33 come closest.
+Went well: H13 and H36 to H37, one item and a short reply.
+Went well despite long texts: H38 to H40 each answer the newest text (C105, C106, C107) in order, with no backlog.
+H27, H28 and H30 were handled quickly; H31 caught over-cutting and C92 restored two clauses.
+
+## 2026-12-08_041
+H47-H48: lost after ask C122 (options, default); C123 was longer; holding 634 eased it; H54 "rediscovering".
+H49-H53: quotes C128 and C131 while newer texts wait; H51 deja vu, as an 11-30 agreement was dropped.
+H56-H58: "Yes" 24 s after C137, then H57 goes back to C136; the yes brought a form the curator dislikes (H58).
+H58 ended by C140; the planner ask repeated under C136-C144 until H61 stops it.
+H60, H61b, H63: "something else", "I must be missing something"; long C143-C145; H63 moves on to design.
+H66-H68: the sweep not understood twice; one real example (C157) ended it.
+H69: "massively confused"; stale record items reported as bare results in C161; C166 gave the story.
+H70: "don't know where we left"; a long skill-page review (C171-C211) lay between; context 744K.
+H74 may repeat what the end of C216 already said.
+Went well despite length: H62-H64, design moved forward on quotes of C145 and C147.
+Went well: H71-H76 and H79-H80, short questions and short asks, each answered at once.
+
+## 2026-12-08_081
+1. H87: sent 31 s after long C233; "I see this is what you are proposing" suggests he reached its end while dictating.
+2. H95–H98 show him behind: H95 quotes C240 after C249–C250; H98 quotes C251 after C252–C258.
+3. Start: long report-refusal answers (C240, C242) with an option choice, while batch and worker news kept arriving.
+4. Growth: the open choice repeated (C243, C245, C246, C248), and an over-built rule (C245) that needed undoing (C249–C253).
+5. H99 says it outright: "haven't finished reading" (C254), with C255–C258 already after it. H101 "don't know what the final was".
+6. H108 chooses option 2 after C272 had already set it going; he was still at C270.
+7. No request to hold or slow down appears; H100–H103 catch up to the newest texts within minutes.
+8. It ends at H110–H112: short questions on the newest text, short answers (C276–C278), then compaction.
+9. Went well despite length: C226 to H82 (clear ask, one go); C233 to H87–H88.
+10. Went well: C263 to H102 to C265; C274 answers H108's four points in order.
+11. Went well: H109 quotes C271's one question two texts back and settles it in a line.
+
+## 2026-12-14_001
+Start: long pages from 07:07 (C1, C4, C8, C10, C11), several agents reporting, asks repeated under each.
+First lag: H11, H12, H15 go back to C10 and C11; H16 (C11) says "wall of text spiral again".
+Growth: each remark launched work and drew another page; C31's short answer and C32 did not stop the flow.
+H17 names unread answers above; H19 to H22 go back to C33, C12, C15, C17; H21 and H22 were already covered (C32, C36).
+Dense or coined wording added to it: H25 (C19), H27 (C22), H14 (C26).
+H23 demands recovery mode; C49 to C53 are mostly short and end "Holding".
+Long texts return at C54, C60, C61, C62, partly because he asked for them (H27, H33, H34).
+Not ended in the stretch: H31, H34, H35 still quote 08:25 to 08:35 texts, about three hours back; C62 gets no word.
+Went well despite length: H13 and H14 untangled (C26, C27); H17 closed by derivation (C32).
+Went well: audits he ordered found real gaps (C38, C43, C50) and made old quotes safe after compaction (C60).
+
+## 2026-12-14_036
+Reading back shows at H38, H43, H45, H51, H52: quotes from before the part given, with newer texts in between.
+It also shows at H41 (C69, past C70) and H47 (C64, past C65–C77).
+What started it is mostly before the stretch: dense reports with unexplained terms (H43 "Remind me", H51 "Huh, waht?").
+It grew with names never introduced (C68 to H39; C84 "ten-process" to H53) and long answers with shaky claims (C80 to H49).
+The largest growth is the Swift detour, H53–H65: a misread source, then C88's question back, then a link not given (H56–H59).
+H67 asks where to scroll back to; C103 misreads it, and H69 says so ("wall of text back reference?"). C106 gives search words.
+No single end shows. After H66 and C102 the curator is still reading back (H68 to C100, H70 to C102).
+Went well: short answers with "Holding" after a record step, H37 (C66), H41 (C72), H42 (C74), H70 (C107).
+Went well despite length: C83 decoding (H51) and C96 on the series (H62) drew no complaint about length.
+
+## 2026-12-14_071
+Behind the text: H71 says they have not yet read up to the compaction; H95 says they reached it.
+It started before the stretch with long answers and a hunt for their last quote (H67, H69).
+C106 and C108 pointed to places too recent or wrong, so the curator found the phrase themselves (H73, H74).
+H75 quotes an old line about the monitor, which opens a long detour (H75 to H93).
+It grew through answers full of the coordinator's own terms (C110, C115, C116), met by H76, H78, H79, H81.
+C116 defended the finer counts against H80's pass/fail point, so H83 and H87 had to repeat it.
+"Only five" in C116 was wrong; C118's correcting detail did not register, giving H92.
+Long history answers (C123, C126, C127) drew corrections on method and a filler complaint (H86 to H90).
+The detour ended when the monitor was struck (H87, C124) and C131 dropped the watch (H93).
+Went well: C118 and C167 were short; C132 was long with no complaint, though silence may mean unread.
+Went well after the clear: C164 drew one precise question (H102), and long C175 got a plain go (H106).
+
+## 2026-12-17_001
+Reading back to older texts: H7 (C4), H14 (C22), H16 (C15), H33 (C50), H35f (C55), H36 (C58), H37-H38 (C59, C60).
+H5 quotes a text from before the stretch; C4 had already said the sources settled those findings.
+They say they are lost: H22 ("understand almost nothing"), H28 ("I lost myself"), H30 (same).
+Start: H16's short query on ⊡ led C33 to float rounding, then C34, C36-C39 kept adding new terms.
+Growth: side questions (H20, H21), then long dictations H27 and H28, met by 3,500-character answers C45 and C46.
+H26 came 8 seconds after C43, so C43 was very likely unread.
+Ending: H31 narrowed it to value types; H32 handed the whole subject to one overview with review.
+After C58 (3,700 characters) and C59 (4,100), H36 still asked about a line in C58, behind C59's question.
+Went well: H9-H13, short turns, and the wording slip was fixed within two messages.
+Went well: H23-H25 closed the rounding thread into a recorded decision; H37 was a one-word go.
+The curator's worry about lost detail (H35g) came just after the compaction.
+
+## 2026-12-17_039
+He rarely says he is behind: H64 (cannot react), H54 (report unread, "I don't know what I'm talking about").
+Reading back: H50 approves C66's draft though C80 had a newer one waiting; C82 records C66's without flagging it.
+It continues: H51 quotes a text from before the stretch, H52 quotes C82 past C83; each got a full answer and more work.
+Pile-up: C68, C69, C70 arrive in 12 minutes from parallel probes; H43 answers only C70's last question.
+Crossing: H39 comes 2 s after C63; C64's question waits while H40 starts a probe, until H41.
+H64 starts from C98's dense counts ending in an implementation question; C99 ends it, short, by deciding it.
+H61 starts from a wrong sentence in the C94 summary; C95 ends it by admitting the error.
+H67–H68 grow from C101's unasked closing lines on other deletions; C102 withdraws, C103–C104 finish the deletions.
+After long C105, H70 gives only the quota, H71 asks for a trial and H72 says "Next"; item 670 stays open.
+H75 starts from C110 overreading an old decision; C111 ends it by withdrawing the claim.
+Went well despite length: H54→C87, H57→C91, H58→C92→H59, where lists led to a quick yes.
+Short turns that worked: H53→C85, H56→C89, H71→C107.
+

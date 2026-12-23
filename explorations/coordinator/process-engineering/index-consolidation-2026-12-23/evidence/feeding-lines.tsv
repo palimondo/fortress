@@ -1,0 +1,243 @@
+line_added	commit	path	cause	line_by	worker	coordinator	after_the_rule	rule_read_since_last_reset
+2026-09-19T17:29:29	2aad855c2f	explorations/coordinator/batch-2-open-decisions.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-09-20T22:57:44	050ae4f4c0	explorations/coordinator/postmortem-2026-09-19/held-list.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-09-21T00:04:17	2821d720b4	explorations/coordinator/postmortem-2026-09-19/positions-checker-gate.md	ordered in the brief	worker	a0a5a478930badf48	Fable 5.1	no	
+2026-09-21T18:15:58	7e79511548	explorations/perf-probes/nat/REPORT.md	added later by the coordinator or a worker sent for it	coordinator	a8ab364d7db2670d5	Fable 5.1	no	
+2026-09-21T23:23:28	7b88c44bba	explorations/perf-probes/nat/followup.md	added later by the coordinator or a worker sent for it	coordinator	ade59f4b4aaf989a1	Fable 5.1	no	
+2026-09-22T05:30:20	56465dcb92	explorations/perf-probes/nat/java.md	added later by the coordinator or a worker sent for it	coordinator	a168406a23fc4be79	Fable 5.1	no	
+2026-09-22T07:01:47	582a09ba94	explorations/perf-probes/nat/runtime.md	added later by the coordinator or a worker sent for it	coordinator	a7bcc2ff238141379	Fable 5.1	no	
+2026-09-22T07:09:48	de7775d641	explorations/perf-probes/nat/zero.md	added later by the coordinator or a worker sent for it	coordinator	a18c1b0c23442a175	Fable 5.1	no	
+2026-09-22T18:15:41	ddd43831d9	explorations/perf-probes/nat/triage.md	added later by the coordinator or a worker sent for it	coordinator	abd9d7789a0a49117	Fable 5.1	no	
+2026-09-22T22:27:49	5c1defe400	explorations/reviews/mie-probes/dispatch-and-route-c.md	ordered in the brief	worker	a338fd7cf2dd10375	Fable 5.1	no	
+2026-09-23T04:37:31	1f01052bda	explorations/compile-ladder/climb-batch-3/JUDGE-review.md	the coordinator's own file	worker		Fable 5.1	no	
+2026-09-23T04:37:31	1f01052bda	explorations/compile-ladder/climb-batch-3/REPAIR-review.md	the coordinator's own file	worker		Fable 5.1	no	
+2026-09-23T06:10:41	5929339f6c	explorations/coordinator/postmortem-2026-09-19/wall-of-text-spiral.md	ordered in the brief	worker	a64276c9c04083c66	Fable 5.1	no	
+2026-09-23T06:21:44	4d1e55790c	explorations/coordinator/postmortem-2026-09-19/restate-and-hold.md	ordered in the brief	worker	a9979e7d31b2cf9d7	Fable 5.1	no	
+2026-09-23T06:48:43	4aa55b2c37	explorations/coordinator/postmortem-2026-09-19/open-at-compaction-2026-09-23.md	ordered in the brief	worker	a0f178da7d0aa5821	Fable 5.1	no	
+2026-09-23T07:38:42	06a5b461a6	explorations/reviews/mie-probes/spec-sentences-dated.md	ordered in the brief	worker	a5b2425e555e2c43e	Fable 5.1	no	
+2026-09-24T12:24:18	1fa9ea438b	explorations/perf-probes/nat/size-probes.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-09-25T23:14:49	8528c4d5ee	explorations/perf-probes/nat/size-rung-probes.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-26T08:38:01	014dd06c52	explorations/coordinator/open-items-2026-09-26.md	added later by the coordinator or a worker sent for it	coordinator	a364c8de97e1373ee	Opus 5.5	no	
+2026-09-26T11:03:49	7b8d1745ab	explorations/perf-probes/prelude/switch-over-distance.md	added later by the coordinator or a worker sent for it	coordinator	a38c1c10da788daa5	Opus 5.5	no	
+2026-09-26T18:07:07	cd99b80e70	explorations/coordinator/interrupt-archaeology/evidence.md	ordered in the brief	worker	a9883e548a5299e81	Opus 5.5	no	
+2026-09-27T03:09:19	22e5784f25	explorations/coordinator/postmortem-2026-09-27-record-keeping.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-27T07:55:03	b3b7c09ac6	explorations/reviews/mie-probes/price-keep-the-rule.md	added later by the coordinator or a worker sent for it	coordinator	a2b2d11b5b64e56dd	Opus 5.5	no	
+2026-09-27T07:55:03	b3b7c09ac6	explorations/reviews/mie-probes/scope-call-site-dispatch.md	added later by the coordinator or a worker sent for it	coordinator	a7bfd240d68d63be3	Opus 5.5	no	
+2026-09-27T07:55:03	b3b7c09ac6	explorations/perf-probes/prelude/exclusion-trace.md	added later by the coordinator or a worker sent for it	coordinator	a6a662430c764a0fb	Opus 5.5	no	
+2026-09-27T11:20:35	35ef70584e	explorations/perf-probes/prelude/switch-over-distance-flat.md	ordered in the brief	worker	a28807472cb190e8c	Opus 5.5	no	
+2026-09-27T13:47:20	265a0d719b	explorations/perf-probes/prelude/distance-triage.md	not known	worker		Opus 5.5	no	
+2026-09-27T16:35:38	86067615b4	explorations/reviews/numerics-plan-fable.md	added later by the coordinator or a worker sent for it	coordinator	a87151c9ee571bb7e	Opus 5.5	no	
+2026-09-27T16:35:38	86067615b4	explorations/reviews/numerics-plan-coordinator.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-28T22:16:29	6016fac3f8	explorations/reviews/before-n-questions.md	added later by the coordinator or a worker sent for it	coordinator	ac19c54963f18884d	Opus 5.5	no	
+2026-09-28T22:16:29	6016fac3f8	explorations/reviews/option-2-soundness.md	added later by the coordinator or a worker sent for it	coordinator	a8a01633ceaf5e113	Opus 5.5	no	
+2026-09-28T22:16:29	6016fac3f8	explorations/reviews/conversion-overloading-ways.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-28T22:16:29	6016fac3f8	explorations/reviews/comprises-type-level-ways.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-28T22:16:29	6016fac3f8	explorations/reviews/plain-beside-generic-ways.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-29T13:09:35	94585e11c2	explorations/reviews/decisions-review/evidence.md	added later by the coordinator or a worker sent for it	coordinator	a05f665a865c00ebd	Opus 5.5	no	
+2026-09-29T19:22:15	5e737979a9	explorations/coordinator/postmortem-2026-09-29/README.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-29T19:22:15	5e737979a9	explorations/coordinator/postmortem-2026-09-29/archaeology.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-29T19:23:25	4e921ddb5d	explorations/coordinator/postmortem-2026-09-29/measures-6.5b.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-29T21:10:29	8c1158937f	explorations/coordinator/postmortem-2026-09-29/archaeology-testing.md	added later by the coordinator or a worker sent for it	coordinator	a85a6e49701dd8142	Opus 5.5	no	
+2026-09-29T21:10:29	8c1158937f	explorations/coordinator/postmortem-2026-09-29/review-opus.md	added later by the coordinator or a worker sent for it	coordinator	a350397c7af26655f	Opus 5.5	no	
+2026-09-29T21:40:42	9acc5ce338	explorations/coordinator/postmortem-2026-09-29/review-fable.md	added later by the coordinator or a worker sent for it	coordinator	abc5f8bff9c5389c6	Opus 5.5	no	
+2026-09-29T21:40:42	9acc5ce338	explorations/coordinator/postmortem-2026-09-29/synthesis.md	added later by the coordinator or a worker sent for it	coordinator	aad3999bc6f869014	Opus 5.5	no	
+2026-09-29T21:40:42	9acc5ce338	explorations/reviews/numerics-plan-coordinator/evidence-A.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-29T21:40:42	9acc5ce338	explorations/reviews/numerics-plan-coordinator/measure-C.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-09-29T21:40:42	9acc5ce338	explorations/reviews/numerics-plan-fable/README.md	added later by the coordinator or a worker sent for it	coordinator	a87151c9ee571bb7e	Opus 5.5	no	
+2026-09-29T21:40:42	9acc5ce338	explorations/reviews/numerics-plan-synthesis/README.md	added later by the coordinator or a worker sent for it	coordinator	a87151c9ee571bb7e	Opus 5.5	no	
+2026-09-29T23:17:08	8350c0bf2f	explorations/coordinator/postmortem-2026-09-29/script-review.md	added later by the coordinator or a worker sent for it	coordinator	a0616440c55315f8b	Opus 5.5	no	
+2026-09-29T23:17:08	8350c0bf2f	explorations/coordinator/postmortem-2026-09-29/cleanup.md	added later by the coordinator or a worker sent for it	coordinator	a63ff2fbaf3ad7d9a	Opus 5.5	no	
+2026-09-30T05:12:35	51bfe2ccdd	explorations/coordinator/postmortem-2026-09-29/consolidation-review.md	added later by the coordinator or a worker sent for it	coordinator	ac140f68118358f88	Opus 5.5	no	
+2026-09-30T05:19:17	69c70f5815	explorations/coordinator/postmortem-2026-09-29/cleanup-review.md	added later by the coordinator or a worker sent for it	coordinator	a09e294eb84386fc3	Opus 5.5	no	
+2026-10-03T07:59:34	ee8a2c5268	explorations/coordinator/process-engineering/design-batch10-brief.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-03T07:59:34	ee8a2c5268	explorations/coordinator/process-engineering/design-batch10-fable.md	added later by the coordinator or a worker sent for it	coordinator	a7c8e52df13d15560	Opus 5.5	no	
+2026-10-03T07:59:34	ee8a2c5268	explorations/coordinator/process-engineering/design-batch10-opus.md	added later by the coordinator or a worker sent for it	coordinator	a5e48d0757c87ab46	Opus 5.5	no	
+2026-10-03T08:27:52	a0d85e80f5	explorations/coordinator/process-engineering/design-batch10-blind-fable.md	added later by the coordinator or a worker sent for it	coordinator	a443964d4960d099f	Opus 5.5	no	
+2026-10-03T08:27:52	a0d85e80f5	explorations/coordinator/process-engineering/design-batch10-blind-opus.md	added later by the coordinator or a worker sent for it	coordinator	ac1fb73d64775f64d	Opus 5.5	no	
+2026-10-03T08:27:52	a0d85e80f5	explorations/coordinator/process-engineering/blind-brief/content.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-03T08:27:52	a0d85e80f5	explorations/coordinator/process-engineering/blind-brief/requirements.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-03T08:27:52	a0d85e80f5	explorations/coordinator/process-engineering/blind-brief/machine.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-03T17:12:02	050ee40073	explorations/coordinator/process-engineering/design-batch10-ultra-opus.md	added later by the coordinator or a worker sent for it	worker	a36e6edeb5ab3a74b	Opus 5.5	no	
+2026-10-03T17:12:02	050ee40073	explorations/coordinator/process-engineering/design-batch10-ultra-fable.md	added later by the coordinator or a worker sent for it	worker	a86e106397cd483cb	Opus 5.5	no	
+2026-10-03T17:12:02	050ee40073	explorations/coordinator/process-engineering/design-pricing.md	ordered in the brief	worker	a4c5609b5e8f3bfe6	Opus 5.5	no	
+2026-10-04T18:56:38	33902baadf	explorations/reviews/skills-review-fable.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-05T06:10:53	bb7fcf83ae	explorations/reviews/skills-cold-read-fortress-repo.md	added later by the coordinator or a worker sent for it	coordinator	afce7b3ee768da868	Opus 5.5	no	
+2026-10-08T15:20:49	aa8f5d879a	explorations/reviews/fortress-repo-outline.md	ordered in the brief	worker	a4584c8728f8f866e	Opus 5.5	no	
+2026-10-08T16:39:52	2309196c61	explorations/reviews/skills-cold-read-testing-parts.md	not known	unknown		Opus 5.5	no	
+2026-10-08T17:35:25	1fdb45c2ef	explorations/reviews/skills-cold-read-build-layers.md	ordered in the brief	worker	a615b4d29fda016f3	Opus 5.5	no	
+2026-10-08T21:46:28	cdf17e2489	explorations/reviews/skills-cold-read-architecture.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-08T23:37:34	454f2bcd53	explorations/reviews/fortress-repo-rewrite-points.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-09T15:33:42	f1f3e26942	explorations/reviews/tuple-comparisons-ways.md	added later by the coordinator or a worker sent for it	coordinator	a1b26ae4093c026ae	Opus 5.5	no	
+2026-10-09T15:35:05	f8dbae5aa7	explorations/reviews/self-typed-bodies-ways.md	added later by the coordinator or a worker sent for it	coordinator	afbcb9475170c5afe	Opus 5.5	no	
+2026-10-09T15:41:08	3f63e9c7d6	explorations/reviews/generator-size-ways.md	added later by the coordinator or a worker sent for it	coordinator	abb13f4d7610b1f18	Opus 5.5	no	
+2026-10-12T13:25:59	da0de32821	explorations/coordinator/process-engineering/rule-sort.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-10-12T13:56:51	acfa2f7d0b	explorations/coordinator/process-engineering/rule-sort-b.md	added later by the coordinator or a worker sent for it	coordinator	a461696f9c27c6cde	Fable 5.1	no	
+2026-10-12T16:41:23	93e8823f20	explorations/coordinator/baseline-interview/setting.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-10-12T16:41:23	93e8823f20	explorations/coordinator/baseline-interview/questions.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-10-12T16:41:23	93e8823f20	explorations/coordinator/baseline-interview/answers/fable-5.1.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-10-12T16:41:23	93e8823f20	explorations/coordinator/baseline-interview/answers/opus-5.5.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-10-12T16:41:23	93e8823f20	explorations/coordinator/baseline-interview/answers/oneshot/fable-5.1.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-10-12T16:41:23	93e8823f20	explorations/coordinator/baseline-interview/answers/oneshot/opus-5.5.md	the coordinator's own file	coordinator		Fable 5.1	no	
+2026-10-13T02:10:53	3072a043a3	explorations/coordinator/process-engineering/facts-slice-1.md	ordered in the brief	worker	a94630f916fe0b92a	Opus 5.5	no	
+2026-10-13T03:00:03	6f89ced1e8	explorations/coordinator/process-engineering/coordinator-rewrite-plan.md	ordered in the brief	worker	a31368baf41291624	Opus 5.5	no	
+2026-10-13T03:27:00	4feafe6fae	explorations/coordinator/process-engineering/facts-slice-2.md	ordered in the brief	worker	ad0d8a63aa8247319	Opus 5.5	no	
+2026-10-13T03:54:28	427b98c1b9	explorations/coordinator/process-engineering/facts-slice-3.md	ordered in the brief	worker	a0589ff34e83af24e	Opus 5.5	no	
+2026-10-13T04:25:09	920654f120	explorations/coordinator/process-engineering/facts-slice-4.md	ordered in the brief	worker	a96f77ab656755dd1	Opus 5.5	no	
+2026-10-13T04:52:09	4c4b14c230	explorations/coordinator/process-engineering/facts-slice-5.md	ordered in the brief	worker	a041d24c4ac927b84	Opus 5.5	no	
+2026-10-13T05:19:19	da72754c26	explorations/coordinator/process-engineering/facts-slice-6.md	ordered in the brief	worker	aeb96280a856edd94	Opus 5.5	no	
+2026-10-13T05:35:27	1558a22ede	explorations/coordinator/process-engineering/facts-slice-7.md	ordered in the brief	worker	a540b2b853aa93c79	Opus 5.5	no	
+2026-10-13T12:05:46	e695764f40	explorations/coordinator/process-engineering/record-test/questions.md	added later by the coordinator or a worker sent for it	coordinator	a826c51f94e4dcbdc	Opus 5.5	no	
+2026-10-13T12:05:46	e695764f40	explorations/coordinator/process-engineering/record-test/key.md	added later by the coordinator or a worker sent for it	coordinator	a826c51f94e4dcbdc	Opus 5.5	no	
+2026-10-13T12:05:46	e695764f40	explorations/coordinator/process-engineering/record-test/brief-reader.md	added later by the coordinator or a worker sent for it	coordinator	a826c51f94e4dcbdc	Opus 5.5	no	
+2026-10-13T12:05:46	e695764f40	explorations/coordinator/process-engineering/record-test/brief-grader.md	added later by the coordinator or a worker sent for it	coordinator	a826c51f94e4dcbdc	Opus 5.5	no	
+2026-10-13T12:05:46	e695764f40	explorations/coordinator/process-engineering/record-test/grades.md	added later by the coordinator or a worker sent for it	coordinator	a826c51f94e4dcbdc	Opus 5.5	no	
+2026-10-13T16:39:47	69185928d1	explorations/coordinator/process-engineering/coordinator-skill-outline.md	added later by the coordinator or a worker sent for it	coordinator	a9b6051344f4acd5d	Opus 5.5	no	
+2026-10-13T17:30:57	715641924f	explorations/coordinator/process-engineering/coordinator-skill-outline-review.md	added later by the coordinator or a worker sent for it	coordinator	adc905e38f70ae9f1	Opus 5.5	no	
+2026-10-13T19:28:41	d0987c6c00	explorations/coordinator/process-engineering/coordinator-writer-task.md	added later by the coordinator or a worker sent for it	coordinator	a3c03ff009e2a3a88	Opus 5.5	no	
+2026-10-13T19:28:41	d0987c6c00	explorations/coordinator/process-engineering/record-test/grades-pilot.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-13T19:45:41	3ab48e178e	explorations/coordinator/process-engineering/record-test/grades-final.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-13T20:23:20	4d478cc6aa	explorations/coordinator/process-engineering/record-test/grades-scenario6.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-14T13:09:34	6a3e207839	explorations/coordinator/process-engineering/plan-map.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-16T14:01:40	9e04ee19e8	explorations/reviews/open-asks-2026-10-16.md	added later by the coordinator or a worker sent for it	coordinator	a92c449e72e694ae0	Opus 5.5	no	
+2026-10-16T17:58:02	fb0d488f88	explorations/perf-probes/symbolic-operators/REPORT.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-19T21:50:11	5315996823	explorations/coordinator/postmortem-2026-10-19-haiku/README.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-19T21:50:29	103525c88c	explorations/coordinator/postmortem-2026-10-19-haiku/part-1-evening-and-morning.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-19T21:50:29	103525c88c	explorations/coordinator/postmortem-2026-10-19-haiku/part-2-batches.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-19T21:50:29	103525c88c	explorations/coordinator/postmortem-2026-10-19-haiku/part-3-return.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-19T22:18:32	7a5c4cf132	explorations/coordinator/postmortem-2026-10-19-haiku/fable-judgement.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-19T22:29:59	8cd318c079	explorations/perf-probes/symbolic-operators/SORT.md	the coordinator's own file	worker		Opus 5.5	no	
+2026-10-19T23:07:44	472509d97f	explorations/reviews/integer-power-negative-exponent.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-20T03:58:54	fa133ed9a3	explorations/perf-probes/array-sites/REPORT.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-21T18:25:32	52c6a70b18	explorations/coordinator/positions-audit/scout-search-study.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-21T18:53:15	4543f9bf44	explorations/coordinator/positions-audit/scripts-report.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-21T18:53:15	4543f9bf44	explorations/coordinator/positions-audit/sort-2026-10-21.txt	not known	coordinator		Opus 5.5	no	
+2026-10-21T21:38:56	d245ddeaf8	explorations/coordinator/positions-audit/trial/RESULTS.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-21T23:07:40	16a9377718	explorations/coordinator/positions-audit/scripts-report-2.md	the coordinator's own file	coordinator		Opus 5.5	no	
+2026-10-23T10:44:51	105b4a46b6	explorations/reviews/type-decisions-review/evidence.md	the coordinator's own file	coordinator		Opus 5.5	yes	no
+2026-10-24T14:23:01	ef103a4170	explorations/reviews/phase3-exit/decisions-evidence.md	the coordinator's own file	coordinator		Opus 5.5	yes	no
+2026-10-26T06:54:22	ab2ee0c294	explorations/reviews/foundations/bound-archaeology.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-10-26T07:39:26	6c6437dfc3	explorations/reviews/foundations/tenets-evidence.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-10-26T08:10:23	536dba2ff7	explorations/reviews/foundations/prelude-lens.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-10-26T10:03:54	f1e66f2296	explorations/reviews/foundations/rewrite-results.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-10-28T08:25:05	4f3a2e2d72	explorations/coordinator/postmortem-2026-10-28/account.md	the coordinator's own file	coordinator		Fable 5.1	yes	yes
+2026-10-31T09:06:11	6c006d74e4	explorations/reviews/widen-evidence.md	worker beyond its brief	worker	a474139bac23ec38e	Fable 5.1	yes	
+2026-10-31T10:04:39	7cd6f8ee40	explorations/reviews/integer-conversions-evidence.md	ordered in the brief	worker	a13a26cc349f01f1f	Fable 5.1	yes	yes
+2026-10-31T17:25:58	85b2998e97	explorations/coordinator/postmortem-2026-10-28/brief-additions.md	the coordinator's own file	unknown		Fable 5.1	yes	yes
+2026-10-31T17:25:58	85b2998e97	explorations/coordinator/postmortem-2026-10-28/brief-additions-2.md	the coordinator's own file	unknown		Fable 5.1	yes	yes
+2026-10-31T17:25:58	85b2998e97	explorations/coordinator/postmortem-2026-10-28/run.md	the coordinator's own file	unknown		Fable 5.1	yes	yes
+2026-10-31T17:25:58	85b2998e97	explorations/coordinator/postmortem-2026-10-28/revival-page-drift.md	the coordinator's own file	unknown		Fable 5.1	yes	yes
+2026-10-31T17:25:58	85b2998e97	explorations/coordinator/postmortem-2026-10-28/ryu-claims-check.md	the coordinator's own file	unknown		Fable 5.1	yes	yes
+2026-10-31T17:25:58	85b2998e97	explorations/coordinator/postmortem-2026-10-28/ryu-reply-draft.md	the coordinator's own file	unknown		Fable 5.1	yes	yes
+2026-10-31T17:25:58	85b2998e97	explorations/coordinator/postmortem-2026-10-28/ryu-sources-draft.md	the coordinator's own file	unknown		Fable 5.1	yes	yes
+2026-11-02T00:04:47	052c96dcd8	explorations/coordinator/process-engineering/skill-rules-regrounded-2026-11-01.md	ordered in the brief	worker	a4beb0743d494d346	Fable 5.1	yes	yes
+2026-11-02T00:08:31	5384a4f35b	explorations/coordinator/process-engineering/record-landing-workflow.md	ordered in the brief	worker	abf4cd08cb07f7184	Fable 5.1	yes	yes
+2026-11-02T01:42:30	c08100d6ba	explorations/compile-ladder/plan-25/probes/NOTES.md	ordered in the brief	worker	a0b12ac5265352d3b	Fable 5.1	yes	yes
+2026-11-03T05:42:51	784104683c	explorations/coordinator/process-engineering/skill-drafts-2026-11-02.md	added later by the coordinator or a worker sent for it	unknown	a0b59a7ab40acda8c	Fable 5.1	yes	no
+2026-11-03T05:52:58	328402e944	explorations/coordinator/closing-docket-2026-11-03.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-03T19:08:49	3514bc80f5	explorations/coordinator/postmortem-2026-10-28/revival-page-outlines.md	ordered in the brief	worker	aacd65a3c46dbd058	Fable 5.1	yes	no
+2026-11-03T19:38:17	f2414fe637	explorations/coordinator/process-engineering/revival-page-proposal-2026-11-03.md	ordered in the brief	worker	add19f835d862cbcf	Fable 5.1	yes	no
+2026-11-04T19:53:57	f26e53c350	explorations/coordinator/process-engineering/revival-page-blind-review-2026-11-04.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-05T08:16:46	b24507de0a	explorations/coordinator/process-engineering/skill-change-rule-context-2026-11-05.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-06T06:40:38	a826817b78	explorations/coordinator/process-engineering/ledger-pass-design-2026-11-06.md	ordered in the brief	worker	aba95c800148797bb	Fable 5.1	yes	no
+2026-11-06T10:28:00	17d88dcbc0	explorations/coordinator/ledger-pass/follow-ups-2026-11-06.md	added later by the coordinator or a worker sent for it	coordinator	ae30828d5ed1b4900	Fable 5.1	yes	no
+2026-11-08T14:48:16	21aa968373	explorations/reviews/literals-one-picture-2026-11-08.md	the curator's second session	worker	d6340245-852b-4c08-9705-90d628660394	Fable 5.1	yes	
+2026-11-08T21:58:29	ecf918d41f	explorations/compile-ladder/plan-29/probes/literal-default.md	ordered in the brief	worker	af02c1de6155a7afd	Fable 5.1	yes	no
+2026-11-09T00:56:28	2f4b3d7d01	explorations/compile-ladder/plan-29/PROBES.md	added later by the coordinator or a worker sent for it	worker	ac954552ef6deb79a	Opus 5.5	yes	no
+2026-11-09T13:08:36	3bab3569dc	explorations/reviews/numeral-fidelity-2026-11-09.md	the coordinator's own file	coordinator		Opus 5.5	yes	no
+2026-11-09T16:46:21	31014ea3ec	explorations/coordinator/postmortem-2026-11-09-numerals/probe-brief.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/inventory.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/story.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/INDEX.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/dialogue_2026-11-08T0939Z_to_2026-11-08T1950Z.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/dialogue_2026-11-08T1951Z_to_2026-11-08T2302Z.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/dialogue_2026-11-08T2304Z_to_2026-11-09T1420Z.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/briefs-A_2026-11-08T1226Z-1556Z_morning-literals.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/briefs-B_2026-11-08T1936Z-2235Z_prototype-and-design-session.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/briefs-C_2026-11-08T2304Z_fable-judgement.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/briefs-D_2026-11-08T2325Z-2026-11-09T0123Z_record-writer-planner-batch29-prep.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/briefs-E_2026-11-09T0853Z-1420Z_post-batch-and-fidelity-inquiry.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T18:57:54	24a49044ba	explorations/coordinator/postmortem-2026-11-09-numerals/recovery/slices/compaction-summaries.md	the coordinator's own file	coordinator		Fable 5.1	yes	no
+2026-11-09T20:30:30	c94e8eb070	explorations/compile-ladder/plan-29b/PROBES.md	ordered in the brief	worker	a0047798dfe42d7b1	Opus 5.5	yes	no
+2026-11-10T05:46:44	954e159023	explorations/coordinator/postmortem-2026-11-09-numerals/intent-fidelity-design-fresh.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-10T05:46:44	954e159023	explorations/coordinator/postmortem-2026-11-09-numerals/earlier-incident-scout.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-10T05:48:28	54c77e78cd	explorations/coordinator/postmortem-2026-11-09-numerals/intent-replay.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-10T06:46:59	77a7eef039	explorations/coordinator/postmortem-2026-11-09-numerals/recovery-attempts.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-10T08:10:00	0829796281	explorations/compile-ladder/plan-30/PROBES.md	worker beyond its brief	worker	a43010e28fd65e7d3	Fable 5.2	yes	
+2026-11-10T12:47:28	855d629c3b	explorations/reviews/arrays-reminder-2026-11-10.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-10T16:50:33	178ffcf912	explorations/coordinator/ryu-letter-2026-11-10-draft.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-13T23:07:08	c0f43ee67a	explorations/coordinator/switchover-docket-2026-11-10.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-13T23:25:05	98dbf519ed	explorations/compile-ladder/plan-31/PROBES.md	worker beyond its brief	worker	a0f7b4446e8a86e41	Fable 5.2	yes	
+2026-11-15T17:57:02	62372f086b	explorations/coordinator/decision-docket-2026-11-15.md	ordered in the brief	worker	ac0fed509770d05b0	Fable 5.2	yes	yes
+2026-11-15T18:19:49	2545c8e43a	explorations/compile-ladder/plan-32/PROBES.md	worker beyond its brief	worker	abf52bf474c0a9741	Fable 5.2	yes	
+2026-11-16T02:15:03	bd3ae6d477	explorations/coordinator/postmortem-2026-11-16-light-boot/README.md	the coordinator's own file	coordinator		Fable 5.2	yes	yes
+2026-11-17T16:18:28	91029fdea7	explorations/compile-ladder/plan-33/PROBES.md	worker beyond its brief	worker	a7cbdd74bf621a350	Opus 5.5	yes	
+2026-11-17T23:03:37	2b9bc1fd4e	explorations/reviews/arrays-primer-2026-11-17.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-11-23T09:36:21	2fcf2a0acb	explorations/compile-ladder/plan-35/probes/fixes-35.md	worker beyond its brief	worker	aa3656c46b59d0ca2	Opus 5.5	yes	
+2026-11-23T11:50:53	14fc69873f	explorations/coordinator/process-engineering/queue-triage-2026-11-23.md	ordered in the brief	worker	adb051ed4833fcaec	Opus 5.5	yes	yes
+2026-11-23T23:22:42	4b0e3abd6a	explorations/coordinator/process-engineering/revival-page-review-2026-11-23.md	ordered in the brief	worker	af428dfd1f6f7dc44	Opus 5.5	yes	yes
+2026-11-24T01:13:27	fb9cabb6b5	explorations/compile-ladder/plan-36/probes/fixes-36.md	worker beyond its brief	worker	ac60b4333b8bb07fb	Opus 5.5	yes	
+2026-11-24T13:04:56	675781c53a	explorations/coordinator/postmortem-2026-11-24-record-regrowth/pilot/pilot.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-24T13:11:37	f33bbf5549	explorations/coordinator/postmortem-2026-11-24-record-regrowth/pilot/chunk-harness-gate.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-24T14:16:56	97b2d7fb39	explorations/coordinator/postmortem-2026-11-24-record-regrowth/RESTATEMENT.md	the coordinator's own file	coordinator		Fable 5.2	yes	no
+2026-11-24T15:08:05	6660542a07	explorations/coordinator/postmortem-2026-11-24-record-regrowth/LANDING-FIX-BRIEF-DRAFT.md	the coordinator's own file	coordinator		Fable 5.2	yes	yes
+2026-11-24T20:56:58	1cd713f5d2	explorations/coordinator/postmortem-2026-11-24-record-regrowth/WORKFLOW-DIFF.md	ordered in the brief	worker	ae5d1a6d43660bdc1	Fable 5.2	yes	yes
+2026-11-24T22:21:41	71583b36cb	explorations/coordinator/process-engineering/record-test/2026-11-24/README.md	ordered in the brief	worker	a330378fd5d92c15d	Fable 5.2	yes	yes
+2026-11-24T22:34:49	95ae93fdff	explorations/coordinator/postmortem-2026-11-24-record-regrowth/ADJUSTMENTS.md	ordered in the brief	worker	a27be040b94e5f7eb	Fable 5.2	yes	yes
+2026-11-24T22:48:56	43e8cdcbf4	explorations/coordinator/postmortem-2026-11-24-record-regrowth/adjustments/record-batch/README.md	ordered in the brief	worker	afa7e56c92d8910c2	Fable 5.2	yes	yes
+2026-11-24T23:05:06	d80c8ced23	explorations/coordinator/process-engineering/record-test/2026-11-24/questions.md	added later by the coordinator or a worker sent for it	coordinator	a330378fd5d92c15d	Fable 5.2	yes	yes
+2026-11-24T23:05:06	d80c8ced23	explorations/coordinator/process-engineering/record-test/2026-11-24/key.md	added later by the coordinator or a worker sent for it	coordinator	a330378fd5d92c15d	Fable 5.2	yes	yes
+2026-11-30T09:28:36	b89631ca10	explorations/coordinator/process-engineering/landing-skill-update-2026-11-30.md	ordered in the brief	worker	a75e7066b9f516f48	Fable 5.2	yes	yes
+2026-12-01T23:49:24	bed763c17c	explorations/coordinator/process-engineering/workflow-correction-map-2026-12-02.md	ordered in the brief	worker	a7db00877f191c9d3	Opus 5.5	yes	yes
+2026-12-02T00:19:03	cf57f7037c	explorations/coordinator/overnight-2026-12-02/PLAN.md	ordered in the brief	worker	a01a7505e8b12a69d	Opus 5.5	yes	yes
+2026-12-02T00:24:43	956dea9b24	explorations/coordinator/process-engineering/row-mentions-2026-12-02/tests.md	ordered in the brief	worker	aebbcd7a57c37fd74	Opus 5.5	yes	yes
+2026-12-02T00:29:14	a6189bd161	explorations/coordinator/process-engineering/row-mentions-2026-12-02/skills.md	ordered in the brief	worker	a984fbd0c2ee71ef7	Opus 5.5	yes	yes
+2026-12-02T00:33:09	19126f7b2c	explorations/coordinator/process-engineering/row-mentions-2026-12-02/spec.md	ordered in the brief	worker	a377c56f6c49d0025	Opus 5.5	yes	yes
+2026-12-02T00:50:49	299a02e229	explorations/coordinator/process-engineering/positive-rows-2026-12-02.md	ordered in the brief	worker	a19dc3d1801efd18a	Opus 5.5	yes	yes
+2026-12-02T01:23:10	97c24bf787	explorations/coordinator/process-engineering/row-citations/review/REVIEW.md	ordered in the brief	worker	a4fbc8b7127b33277	Opus 5.5	yes	yes
+2026-12-02T01:34:56	cd8e828cc0	explorations/coordinator/resort-rule-test-2026-12-02/REPORT.md	ordered in the brief	worker	a720d37027d7c0b0a	Opus 5.5	yes	yes
+2026-12-02T01:47:52	84fd29ef57	explorations/coordinator/row-splits-2026-12-02/CHECK.md	ordered in the brief	worker	afc3a9d805208b4b6	Opus 5.5	yes	yes
+2026-12-02T01:52:47	b306813edd	explorations/coordinator/process-engineering/workflow-correction-drafts-2026-12-02.md	ordered in the brief	worker	0271871b-a536-4906-9233-6d3e6a2b5d80	Opus 5.5	yes	no
+2026-12-03T23:50:09	5efc43139a	explorations/coordinator/process-engineering/record-test/2026-12-03/questions.md	worker beyond its brief	worker	a2304e15947fe287c	Opus 5.5	yes	
+2026-12-03T23:50:09	5efc43139a	explorations/coordinator/process-engineering/record-test/2026-12-03/key.md	worker beyond its brief	worker	a2304e15947fe287c	Opus 5.5	yes	
+2026-12-03T23:50:09	5efc43139a	explorations/coordinator/process-engineering/record-test/2026-12-03/brief-grader.md	worker beyond its brief	worker	a2304e15947fe287c	Opus 5.5	yes	
+2026-12-03T23:50:09	5efc43139a	explorations/coordinator/process-engineering/record-test/2026-12-03/README.md	worker beyond its brief	worker	a2304e15947fe287c	Opus 5.5	yes	
+2026-12-03T23:50:09	5efc43139a	explorations/coordinator/process-engineering/resort-pilot-prep-2026-12-03.md	ordered in the brief	worker	a2304e15947fe287c	Opus 5.5	yes	yes
+2026-12-03T23:58:41	4858da4d8e	explorations/coordinator/overnight-2026-12-04/PLAN.md	ordered in the brief	worker	a4cee5be8f94495cc	Opus 5.5	yes	yes
+2026-12-04T11:16:54	d6090000c5	explorations/coordinator/process-engineering/ledger-splits-followup-2026-12-04.md	ordered in the brief	worker	af8a24b6d40dc45f3	Opus 5.5	yes	yes
+2026-12-04T21:56:26	3edc901147	explorations/coordinator/process-engineering/landing-rules-of-work-draft-2026-12-04.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-12-04T22:03:52	3b4d8cfefb	explorations/coordinator/process-engineering/rows-by-reading-run-2026-12-04.md	ordered in the brief	worker	ad65f8838a798ea08	Opus 5.5	yes	yes
+2026-12-04T22:36:56	07ef56f50e	explorations/coordinator/overnight-2026-12-02/QUESTIONS.md	added later by the coordinator or a worker sent for it	worker	a726d94d8fb9aba1c	Opus 5.5	yes	yes
+2026-12-07T01:03:11	cc2c4646f7	explorations/coordinator/process-engineering/held-audit-2026-12-07.md	added later by the coordinator or a worker sent for it	coordinator	a9b695ce25d8abb24	Opus 5.5	yes	yes
+2026-12-07T18:48:36	394fac7795	explorations/coordinator/process-engineering/plan-consolidation-2026-12-07/moves.md	worker beyond its brief	worker	a9a8c1893502e4c0d	Opus 5.5	yes	
+2026-12-08T18:13:38	b6df54007d	explorations/coordinator/array-discussion-2026-12-08.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-12-08T20:14:35	6ad79954d0	explorations/run-c5/fable-brief.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-12-08T23:03:15	d503b733f2	explorations/run-c5/fable/check-brief.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-12-08T23:03:15	d503b733f2	explorations/coordinator/process-engineering/report-file-refusal-brief.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-12-14T23:17:19	fb83cd6461	explorations/reviews/arrays-page-review-2026-12-14.md	ordered in the brief	worker	a0755bdf7dac805f2	Fable 5	yes	yes
+2026-12-15T06:30:10	f55fd7e85d	explorations/reviews/revival-page-phases-2026-12-15.md	ordered in the brief	worker	a8ab5629d8046ca16	Fable 5	yes	yes
+2026-12-15T23:22:33	009e85367f	explorations/coordinator/process-engineering/pre-launch-inventory-2026-12-15.md	added later by the coordinator or a worker sent for it	coordinator	af73e70a8298d372d	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/README.md	the coordinator's own file	coordinator		Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/checker-handoff.md	added later by the coordinator or a worker sent for it	coordinator	a1d07be30e67eab66	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/checker-handoff-verified.md	added later by the coordinator or a worker sent for it	coordinator	a3562899b4f2d2e33	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/codegen-dispatch.md	added later by the coordinator or a worker sent for it	coordinator	a0d57ac3527a2aba0	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/codegen-dispatch-verified.md	added later by the coordinator or a worker sent for it	coordinator	a69aa5c1f3d8d69ed	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/generated-names.md	added later by the coordinator or a worker sent for it	coordinator	ae95f2b0e6946467e	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/generated-names-verified.md	added later by the coordinator or a worker sent for it	coordinator	a6d53856236e796f2	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/loader-runtime.md	added later by the coordinator or a worker sent for it	coordinator	aaebbbfd73ce50e5c	Opus 5.5	yes	yes
+2026-12-17T07:37:04	1a3cc164a6	explorations/reviews/jvm-name-collisions-2026-12-17/loader-runtime-verified.md	added later by the coordinator or a worker sent for it	coordinator	a28f3967eab9c2c0d	Opus 5.5	yes	yes
+2026-12-19T00:07:58	42734f73fe	explorations/coordinator/process-engineering/week-review-2026-12-18/w1.md	added later by the coordinator or a worker sent for it	coordinator	a12532aa6641d036a	Opus 5.5	yes	yes
+2026-12-19T00:07:58	42734f73fe	explorations/coordinator/process-engineering/week-review-2026-12-18/w2.md	added later by the coordinator or a worker sent for it	coordinator	ac4ab1cb4395c80f4	Opus 5.5	yes	yes
+2026-12-19T00:07:58	42734f73fe	explorations/coordinator/process-engineering/week-review-2026-12-18/w3.md	added later by the coordinator or a worker sent for it	coordinator	a5b415fe999c27bf0	Opus 5.5	yes	yes
+2026-12-19T00:07:58	42734f73fe	explorations/coordinator/process-engineering/week-review-2026-12-18/w4.md	added later by the coordinator or a worker sent for it	coordinator	ae9e2945fa3714464	Opus 5.5	yes	yes
+2026-12-19T00:07:58	42734f73fe	explorations/coordinator/process-engineering/week-review-2026-12-18/w5.md	added later by the coordinator or a worker sent for it	coordinator	acfea9aa1d2a7166c	Opus 5.5	yes	yes
+2026-12-19T00:07:58	42734f73fe	explorations/coordinator/process-engineering/week-review-2026-12-18/w6.md	added later by the coordinator or a worker sent for it	coordinator	aed841fc2877dd82d	Opus 5.5	yes	yes
+2026-12-19T07:39:48	0f66acde56	explorations/coordinator/process-engineering/skill-draft-readable-2026-12-19.md	added later by the coordinator or a worker sent for it	coordinator	683e0d77-5664-46ff-b5dd-1a134d585941	Opus 5.5	yes	yes
+2026-12-19T11:35:14	279b55c7a5	explorations/coordinator/process-engineering/skill-draft-go-covers-batch-2026-12-19.md	added later by the coordinator or a worker sent for it	coordinator	c7bbec95-e6c6-4a18-aa98-60a3d5ff9ee0	Opus 5.5	yes	yes
+2026-12-23T03:45:23	2bcca76dd3	explorations/reviews/workflow-redesign-2026-12-23/README.md	the coordinator's own file	coordinator		Opus 5.6	yes	yes
+2026-12-23T04:00:24	35b394cd33	explorations/reviews/workflow-redesign-2026-12-23/06-first-changes-held.md	ordered in the brief	worker	a2832d286f35990a5	Opus 5.6	yes	yes
+2026-12-23T04:03:04	7e5124e10c	explorations/reviews/workflow-redesign-2026-12-23/07-builds-and-caches.md	ordered in the brief	worker	a9b714a3423dad4e9	Opus 5.6	yes	yes
+2026-12-23T04:09:25	1c5d581f90	explorations/reviews/workflow-redesign-2026-12-23/02-the-gate.md	ordered in the brief	worker	a3c7168ff77933c94	Opus 5.6	yes	yes
+2026-12-23T04:10:22	44edb103e0	explorations/reviews/workflow-redesign-2026-12-23/03-around-the-gate.md	ordered in the brief	worker	a6f8aca5b9d5d2a57	Opus 5.6	yes	yes
+2026-12-23T04:11:43	55c3e899d1	explorations/reviews/workflow-redesign-2026-12-23/04-what-went-wrong.md	ordered in the brief	worker	a21d9a11d611e0d55	Opus 5.6	yes	yes
+2026-12-23T04:15:33	cfe804c2cf	explorations/reviews/workflow-redesign-2026-12-23/01-words-and-choices.md	ordered in the brief	worker	a44386bfc8cf4e9a4	Opus 5.6	yes	yes
+2026-12-23T04:26:42	3122fb694f	explorations/reviews/workflow-redesign-2026-12-23/05-where-the-time-went.md	ordered in the brief	worker	a85510088f4b19510	Opus 5.6	yes	yes

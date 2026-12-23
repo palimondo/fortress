@@ -32,7 +32,7 @@ The end of the last batch took 168 minutes, against about 65 in early October. T
 
 **What is broken today.** One hole can pass a wrong result as green. If a repair changes the compiler in the middle of a batch, the second gate works in the first one's folder. Step 7 then takes the library that the old compiler made, and tests the repair on it. Three times the agent cleared the folder by its own care. No instruction says so. A run launched tonight has this hole. A second one bites tonight too: if step 7 stops among the batch's own new test programs, the gate stays green and nobody is told. Section 4 has these and the others.
 
-**What we do not know.** How much faster step 7 gets with several programs at once. How near its slowest program then comes to its time limit: it took 108 of 120 seconds once. Whether the memory holds four workers. Each has a small test, in section 7.
+**What we do not know.** How much faster step 7 gets with several programs at once, and how near its slowest program then comes to its time limit, was measured since: a third, and half the limit (section 10, 7). Whether the memory holds four workers. Each has a small test, in section 7.
 
 ## 2. The constraints
 
@@ -351,7 +351,7 @@ Some words. A wrong green is a gate that passes code that it should refuse. The 
 
 **46. The number of agents at once.** Four, the curator's choice of 21 December, which the script takes if the launch names none. The coordinator's skill says three for a run with workers. Neither has been run with workers. Their order hardly matters: two replays gave 0.3 and 1.8 minutes.
 
-**47. An agent waits less than 240 seconds at a time.** After about five minutes it pays for its whole context again. At climb batch 42d that was more than half of all tokens written. The rule is a sentence and was broken in eight later batches, each time in a form that it did not name. The more steps one waiting agent holds, the more it waits.
+**47. An agent waits less than 240 seconds at a time, and sends each wait alone.** After 312 seconds, from sending to sending, it pays for its whole context again. Over all 75 runs that was 90.6M of 479.0M tokens written: 65.8M to climb batch 6.5b, 20.0M in 42d, 1.4M in 43. Both halves of the rule stood in every brief since 6 November, and at 42d four of eleven skeptics sent several waits in one message all the same: Opus 5.6 does so, Opus 5.5 did not. So the sentence does not hold. A refusal of the second wait inside the waiting function held, on one agent, once. The more steps one waiting agent holds, the more it waits. The one place on the prompt cache is `evidence/08-tokens-and-waits.md`; section 10 has its findings for a design.
 
 **48. The build empties both caches folders after any change of the compiler, also one that cannot matter.** A finer rule would need a proof for each folder, and none exists (`coordinator/process-engineering/build-efficiency.md`, section 2).
 
@@ -514,14 +514,14 @@ The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and
   - `B`, step 7 takes the library from `testFast`: 8 minutes. Written. It copies 68 files by name, and builds the library itself where the copy bears another stamp, is older than a source or lacks a file. It also empties step 7's folder once for each gate, which closes defect 1. Step 7 has not run whole with it.
   - `C`, the count beside step 7: 3 minutes. Written. It empties the count's folder, which closes defect 2. No gate ran with it.
   - `E`, the compiled microGPT check inside the gate: 4 minutes. Written, on top of `C`. It rests on a list of the paths that the check reads, which nobody else has checked.
-  - `A`, step 7 with three programs at once: 20 to 25 minutes, a guess from the load. Only a stub exists. It would run the batch's new programs first. Without a change of the judge that moves defect 4 to the front, and it could set one faulty program before two queues at once (20).
+  - `A`, step 7 with three programs at once: 36 minutes in place of 52, as measured since (section 10, 7). Only a stub exists. It would run the batch's new programs first. Without a change of the judge that moves defect 4 to the front, and it could set one faulty program before two queues at once (20).
 - **The gather in two,** a design in `06`, section 4: one agent for the code, one for the record beside the gate. It meets constraints 3 and 9 to 13 by name, but for the edit of step 7's list. About 20 to 25 minutes, an estimate.
 
 ## 7. What only a measurement settles
 
 **Before several programs run at once in step 7**
 
-- Does 120 seconds hold? `RationalTest`, `NumberMixedEqualityWalk` and `SmallIntegerTypes` compiled at the same time, each in its own copy of the clean folder. About 3 minutes.
+- Does 120 seconds hold? It is to stay as the check on the compiler's speed (8.3). `RationalTest` took 34 seconds and `NumberMixedEqualityWalk` 13 at climb batch 43's second gate, so the room is larger now. `RationalTest`, `NumberMixedEqualityWalk` and `SmallIntegerTypes` compiled at the same time, each in its own copy of the clean folder. About 3 minutes.
 - What does it gain, and what memory does it take? Forty listed programs in one queue and then in three, in one session. The verdicts must equal the landed ones.
 - Can two processes lose an error? Two loops that parse one faulty file, 50 times each, and a count of the runs that end well. About 2 minutes. This also decides `testSystem` beside step 7.
 
@@ -543,7 +543,7 @@ The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and
 
 **Before the number of agents changes again**
 
-- Do four workers fit? The same line every 30 seconds through the next run, and the system's own list of killed programs at the end.
+- Do four workers fit? Answered by climb batch 43's run 1: yes. Six rungs and their skeptics took about 1 h 50 min, the programs' memory peaked at 12,169 MiB of 13,670, and nothing was killed.
 - What does a base build with the fourteen save? The next batch with it, and a count of how many workers start that build.
 
 **For their own sake**
@@ -562,6 +562,10 @@ To be filled when the curator and the coordinator have decided. The headings onl
 
 ### 8.3 Step 7: how many programs at once, its limits, its threads
 
+The limit of 120 seconds for a compile stays, as the check on the compiler's speed, by the curator's word of 2026-12-23, 09:0x UTC: "You know we have the 120s gate to catch regressions in the compiler speed." So the design of `A`, which raises it to about 600 seconds, does not stand in that point: a guard against a hang may be longer, but a compile beyond 120 seconds must be reported. A program that comes near the limit is told to him as a point of its own; nobody had told him of `RationalTest` at 108. For later he wants a stress suite of the compiler in place of "winging it with that smoke test of 120s gate" (`explorations/coordinator/PLAN.md`).
+
+How many programs at once is open until the measurement of section 7. `A` is a design and a stub, not a patch.
+
 ### 8.4 The library that is compiled twice
 
 ### 8.5 The count, the distance and the two microGPT checks
@@ -572,9 +576,11 @@ To be filled when the curator and the coordinator have decided. The headings onl
 
 ### 8.8 What runs again after a repair
 
+To decide: a repair repeats only what it can change. Section 10, point 2.
+
 ### 8.9 The number of agents, and the memory
 
-Four at once, the rung workers too, by the curator's word of 2026-12-23: "Now we'll run at four parallel workers, since recent change to Workflow tool". Climb batch 43's run 1 is the first to do so; its load, its memory and its kills are recorded, and they answer the question of section 7 on four workers.
+Four at once, the rung workers too, by the curator's word of 2026-12-23: "Now we'll run at four parallel workers, since recent change to Workflow tool". Climb batch 43's run 1 is the first to do so; its load, its memory and its kills were recorded: four fit (section 7).
 
 ### 8.10 The roles' texts out of the script
 
@@ -592,3 +598,18 @@ The curator, 2026-12-23: the rewrite of the workflow is the opportunity to do it
 - **The price in tokens of a second agent** that reads the rungs' reports again, if the gather is cut in two.
 - **The roles' files.** `PLAN.md` holds what that design must meet. No report asked which of the constraints above live only in those texts and would move with them: by section 2, numbers 9, 11, 17, 18, 29 and 31 are held by sentences in those instructions.
 - **What rung S changes** for each place that copies a caches folder. Its section in `CLIMB-BATCH-43.md` was still open.
+
+## 10. What climb batch 43's run and the day of 23 December added
+
+For the talk with the curator. Nothing of it is built.
+
+1. **What waiting costs,** counted over all 75 runs, `evidence/08-tokens-and-waits.md`. A wait kept in steps of four minutes writes 8K to 12K tokens an hour; one lost context writes 136K for the gate's agent, about 420K for a skeptic and up to 690K for the review. A second agent writes 100K to 200K before its own first step. So a design cares about who waits: the gate's agent and the commit stage wait with small contexts, and the review waits up to 86 minutes for step 7 with the largest. An answer of about 35K tokens also outlasts the cache.
+2. **A repair should repeat only what it can change.** Climb batch 43's repair added one expected failure for walk, and the second gate ran `testSystem` and all 500 programs of step 7 again, 55 minutes, from 08:42 to 09:37. The script ties step 7 to `testSystem` (script:1407-1410, :1739). The library, the compiler and the listed programs were the same: only the new file's own trial was new (`explorations/compile-ladder/climb-batch-43/JUDGE-gate.md`, judge-gate.2).
+3. **The count of tests takes no declared loss.** The same gate was red on one line, `testSystem` 1122 to 1121, because a rung had moved an expected failure's assertion into another test and deleted its file, as the batch's record foresaw. It cost a judge, a repair and the second gate. Two ways are open (judge-gate.1): the comparison takes losses that the manifest declares, as step 7 and the checker's count do, or the planner names for each deleted test the one that keeps the count.
+4. **A run should record its own load, memory and kills,** every 30 seconds. For climb batch 43 a script of the coordinator's did it from outside.
+5. **The refusal of a second wait belongs into the waiting function.** It exists only in the copy that climb batch 43's review read from a file. Most agents paste the function's text, so it must be in the script's own text, and in a form that holds for the whole run: the copy of that day held a fixed window of time. Whether run 2 (climb batch 43b) gets it before the talk is the curator's to say.
+6. **A correction can reach an agent at work** only through a file that the agent runs at each call. A brief or a role file reaches the agents that start later. The curator finds this worth formalizing, with tooling, and wants to talk about it first.
+7. **Step 7 with two or three programs at a time gains a third, not more.** Measured on 46 programs (`evidence/09-queues/RESULT.md`): the whole step takes 52 minutes with one queue, 38 with two and 36 with three. One program keeps 2.7 of the four processors busy, since Java compiles its own code on threads beside it, so the 20 to 25 minutes of design `A` do not hold. No verdict changed, memory is no obstacle. Slow compiles take 1.6 to 1.9 times as long with three queues, 1.3 to 1.4 times with two, so the limit of 120 seconds, the check on the compiler's speed, would then depend on what runs beside a program. What the step pays 500 times is a cold JVM: an empty program takes 1.9 seconds to compile. Two ways there (the second is measured since, point 10): a JVM that starts from a cache of loaded classes (2.4 to 1.2 seconds for the empty program, one run each: `perf-probes/rational-compile/REPORT.md` way H), and many programs in one JVM, as the harness of `testFast` compiles them. The searches found no earlier investigation of more than the step's two queues; the ones that the curator remembered were the `ant` suites (21 August) and the three microGPT checks (10 December): `evidence/00-start/tests-at-once.md`.
+8. **Climb batch 43 made the compiles of step 7 shorter.** Its slowest, `RationalTest`, went from 78 to 108 seconds down to 34. So the measurement of section 7 starts from the new numbers.
+9. **The number of lanes stands in every brief** since `f39d660f13` (`climb-batch-workflow.js:295`). A finished agent is found again on a resume by its brief, so a resume with another number of lanes would run every finished agent again; in climb batch 42d, whose brief did not hold the number, a resume went from two lanes to four and ran none again. The number belongs out of the briefs.
+10. **One JVM for all the compiles of step 7 takes the step from 52 minutes to about 15.** Measured on the step's whole one-library list, 501 programs (`evidence/09-queues/one-jvm/RESULT.md`): their compiles take 222 seconds in one JVM, where this morning's gate took 2,341 with a fresh JVM for each; the 430 runs, each in its own JVM as today but two at a time, take 469; the library's build before them stays, 207. Every verdict and message is the gate's, and the class files are equal, byte for byte: for 46 programs against a fresh JVM each, for all 501 between two orders. A second compiling JVM saves 43 seconds and doubles the memory. What a program could still see of its neighbours: the compiler remembers an api by its name alone, so two programs with an api of one name in two folders gave a wrong refusal; clearing that memory between programs cures it, at no cost that could be measured. A time limit or a death of the JVM costs its own program alone, since the driver starts a new JVM and goes on; an overflowing stack and a full heap inside the compiler were not tried. The limit of 120 seconds then measures the compiler without its start: `RationalTest` took 24 to 31 seconds. The step needs a driver of about 100 lines in place of the compile in `run-subset.sh`; the harness of `testFast` cannot carry the step as it is, since it has no time limits, no start after a death and other verdict rules. This is the resident compiler that P-150 set aside in October, as one step's own long-lived JVM; that count left the suites and stages out, and step 7 came after it. The decision is the curator's.

@@ -95,7 +95,7 @@ A topic reads `topic — level — how to pitch it`. `1 → 3` is a level that r
 - He reads fast and forgets: restate, don't refer back.
 - Plain words, halfway to ASD-STE100, positive phrasing.
 - The phone, with Speak: a Select button per section, links not paths, no tables, numbers as K and M. A stop can be an accidental tap.
-- Dictation: repair a term silently unless two readings differ. Seen, as heard → meant: forty five → Fortify, contact → compact, WordPress → Fortress, Table → Fable, scalar → Scala, Perl → parallel, Docker → checker, time system → type system, rank → rung, net → nat, Sue → Hsu, Popple → POPL, 16 → 64, Lemur → Lemire, tenants → tenets, Karpate → Karpathy, Zyma → dzaima, C64 → CC64, Dagley → (Doug) Lea, Karoy Lorente → Károly Lőrentey.
+- Dictation and the swipe keyboard: repair a term silently unless two readings differ. Three come back often: rank → rung, net → nat, tenants → tenets. Add a pair only when a count over his messages shows that it keeps coming back. The keyboard also changes words further back in a sentence.
 
 ## Words to avoid
 

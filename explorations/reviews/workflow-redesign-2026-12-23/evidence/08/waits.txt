@@ -1,0 +1,45 @@
+## the context when a role waits 100 s or more, climb batches 41 to 43: waits, median K, largest K; waits an agent (median)
+rung worker | 824 | 422 | 683 | 10.0
+skeptic | 381 | 476 | 598 | 4.0
+gather | 29 | 591 | 761 | 5.5
+review | 92 | 457 | 702 | 13
+gate | 158 | 135 | 167 | 16
+commit stage | 12 | 152 | 186 | 2.0
+## a poll (one wait alone in its message): number, written median, mean, 90 %; read mean
+all 3815 567 867 1619 354444
+41 to 43 1330 554 799 1319 390322
+## seconds of a poll outside its wait: median, 90 %, 99 %, over 60 s, over 72 s 5 11 35 11 10 of 3815
+## a wait bounded at 200 to 240 s that ran to its bound: seconds over it, median, 99 %, largest 783 0 3 6
+## a wait of 100 s or more beside other calls in its message [(('41', False), 166), (('41', True), 4), (('42', False), 117), (('42', True), 2), (('42b', False), 153), (('42b', True), 3), (('42c', False), 287), (('42c', True), 2), (('42d', False), 520), (('42d', True), 129), (('43', False), 85), (('43', True), 28)]
+## commands in the foreground that are no wait: 120 s or more, 240 s or more, 300 s or more, by batch
+repair:1/0/0 1:7/2/2 2:1/0/0 3:3/1/0 3.5:3/1/1 4:2/0/0 5:6/0/0 6:3/0/0 6b:5/1/1 7:10/3/3 7R:3/0/0 6.5:1/0/0 N:5/0/0 6.5b:7/5/5 7b:6/0/0 8:5/0/0 9:7/1/0 10:7/0/0 11:6/0/0 12:9/0/0 13:7/2/1 14:4/3/2 15:1/1/0 16:1/0/0 21:1/0/0 27:1/0/0 28:2/1/1 30:5/2/1 32:1/0/0 31:2/1/1 34:1/0/0 34b:1/0/0 35:1/0/0 35b:5/2/1 36b:3/1/1 37b:1/0/0 38:1/1/0 38b:2/0/0 38c:1/0/0 39b:1/0/0 39c:4/0/0 39d:2/0/0 40:1/0/0 40b:2/1/0 42:1/0/0 42b:2/0/0 42c:1/0/0 42d:90/13/6 43:7/0/0
+## written before the first own step (a run, a build, an edit), and the context then, medians in K, climb batches 41 to 43
+rung worker | 66 | 53 | 105
+skeptic | 58 | 147 | 201
+judge | 8 | 201 | 210
+gather | 6 | 148 | 148
+review | 7 | 194 | 208
+gate | 9 | 101 | 101
+commit stage | 6 | 110 | 110
+repair | 3 | 98 | 98
+## the review's waits for the gate's step 7: number, minutes from the first to the last, minutes of the review, its context in K
+36b review 10 37 53 210 214
+37 review 9 33 51 291 297
+37b review 10 37 50 232 237
+38 review 7 28 53 359 402
+38b review 4 13 25 392 400
+38b review 2 4 20 334 335
+38b review 4 13 27 436 442
+38c review 6 22 41 363 395
+39 review 6 21 43 393 411
+39b review 8 29 55 410 419
+39c review 7 24 49 436 446
+39d review 12 44 68 421 439
+40 review 7 26 56 411 427
+40b review 11 41 65 378 389
+41 review 13 48 67 332 356
+42 review 7 25 44 427 446
+42b review 13 50 69 447 467
+42c review 21 79 105 491 512
+42d review 22 86 106 139 168
+43 review 19 66 87 681 702

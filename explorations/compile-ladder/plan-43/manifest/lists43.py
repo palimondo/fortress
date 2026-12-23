@@ -10,7 +10,7 @@ import os, re, subprocess, sys
 CHECK = True
 PROBE = 'doc:explorations/perf-probes/'
 DEBT = 'doc:explorations/reviews/architecture-debt-2026-12-22/'
-CACHES = 'doc:explorations/reviews/disk-caches-2026-12-22/REPORT.md#'
+RECORD = 'doc:explorations/perf-probes/disk-cache-record/REPORT.md#'
 
 R = {}
 R['Q'] = dict(
@@ -73,15 +73,21 @@ R['K'] = dict(
 R['S'] = dict(
   blurb="a run uses the program that was just compiled: each cache entry gets a record of what it was made from, that one function judges (R-757, R-1612 to R-1619); then a compiled component publishes the facts that other components' code rests on, and a use of them is recorded (R-1576, R-1611, R-1667).",
   points=["Whether both series landed, and if not, where the first ends.",
-          "Each row's test: its verdict on the base and on your tree.",
-          "The byte oracle after each series, and each class that differs after the second."],
-  briefing=[('ledger:757', 'The old program that runs, which closes.', CHECK),
-            ('ledger:1576', 'One source, two sets of class files, which closes.', CHECK),
-            ('ledger:1611', 'The constant that outlives its source, which closes.', CHECK),
-            (CACHES + '3. Where a result depends on the folder', 'Each fault, with its script.', CHECK),
-            (CACHES + '4. What it should be', 'The four rules, and the ways weighed.', CHECK),
-            (PROBE + 'component-summary/REPORT.md#4. The road', "How a component's facts are asked for and recorded.", CHECK),
-            (PROBE + 'component-summary/REPORT.md#7. The rung', 'The steps, the files and the four traps.', CHECK)])
+          "Each patch as applied, and what differs from the probe's file.",
+          "Each row's test and its verdict on your tree.",
+          "The byte oracle: each class that differs, by its kind.",
+          "What a compile checks for the facts of another component, over an empty folder and over a filled one, with each library.",
+          "The manual's sentences that go."],
+  briefing=[(RECORD + '1. The record', 'The lines of a record, and when each holds.', CHECK),
+            (RECORD + '2. The rows, each with its test', 'Each fault, its test and what the base said.', CHECK),
+            (RECORD + '3. What went, and what stays', 'The eight places that judged an entry, and why two things stay.', CHECK),
+            (RECORD + '6. S2 on top', 'What the second series takes from the first, and what it needs still.', CHECK),
+            (RECORD + '7. The series, and the rung', 'The patches, their order and the traps.', CHECK),
+            (RECORD + '8. What was run', 'What you do not run again.'),
+            (RECORD + '9. Hand-overs', 'The rows, the facts, the decisions taken and the sentences that go.'),
+            (PROBE + 'component-summary/REPORT.md#4. The road', "How a component's facts are asked for.", CHECK),
+            (PROBE + 'component-summary/REPORT.md#7. The rung', 'The traps that the prototype met.'),
+            ('ledger:1540', "Why the base's own class files can differ from run to run.", CHECK)])
 RUNS = {'1': ('Q', 'D', 'N', 'T', 'X', 'K'), '2': ('S',)}
 assert [r for rs in RUNS.values() for r in rs] == list(R)
 

@@ -1,0 +1,19 @@
+{"t": "12-23 04:23", "words": "One full gate at the tail is OK!", "need": "One full gate at the end of a batch, with every test in it.", "study": "yes: the opening of its section 2"}
+{"t": "12-23 03:41", "words": "We are trying to amortize cost of slow serial parts. But not compromise integrity.", "need": "Do slow work once and share it, but never hide a difference.", "study": "yes: section 2"}
+{"t": "12-23 03:23", "words": "Can't [they] run beside each other? The record update part alongside the tests suite?", "need": "The record is written while the gate runs.", "study": "yes: sections 3 and 8.2"}
+{"t": "12-23 03:28", "words": "This should never happen?!?", "need": "Whoever writes the record touches no code.", "study": "yes: section 2"}
+{"t": "12-23 04:51", "words": "Now we'll run at four parallel workers ... Parallel work speeds things up", "need": "Four agents at once, for workers too.", "study": "yes: section 8.9"}
+{"t": "12-22 13:49", "words": "the workers should be running only code that change[s] in them, not the whole [suite]", "need": "Whole suites run once, in the gate.", "study": "yes: section 6, among what was kept"}
+{"t": "12-23 04:59", "words": "Aspect of this job is also token economy", "need": "An agent never waits longer than its cache lives.", "study": "yes: constraint 47 and section 10, points 1 and 5"}
+{"t": "12-22 13:59", "words": "can't we get this flexibility back to alter the prompts used for workers while the longer run is in progress", "need": "One file for each role. No agent reports its version.", "study": "yes: section 8.10"}
+{"t": "12-23 09:04", "words": "You know we have the 120s gate to catch regressions in the compiler speed.", "need": "The limit of 120 seconds keeps its meaning. A program near it is told to {c}.", "study": "yes: section 8.3"}
+{"t": "12-22 07:19", "words": "that number of rungs is fixed and not self-extending", "need": "No run adds rungs to a batch.", "study": "yes: section 2, in one sentence"}
+{"t": "12-21 01:16", "words": "we might lose the uncommitted work or the work trees on disk", "need": "Work goes to a pushed branch as it is made.", "study": "yes: constraint 31"}
+{"t": "12-23 05:02", "words": "How can it be misconstrued as that?!", "need": "A launch needs a go that names it.", "study": "no", "lack": "go-and-stop.open1"}
+{"t": "12-21 00:55", "words": "Why did you stop the workflow?!?", "need": "Nobody stops a run on a guess.", "study": "no", "lack": "go-and-stop.open1"}
+{"t": "12-20 09:50", "words": "If they are load bearing for the next run, then we will pause between runs until I answer them.", "need": "A batch can pause between its runs for {cs} answer.", "study": "no", "lack": "go-and-stop.open1"}
+{"t": "12-23 03:15", "words": "I just wanted to continue probing and planning with you and not be waiting half day", "need": "The next batch is planned while one runs, and work beside a run does not slow it.", "study": "hardly: section 9 names the planning time as not studied", "lack": "workflow-talk.open5"}
+{"t": "12-22 11:11", "words": "so that they do not land on defaults without my attention when the work deserves it", "need": "A plan shows {c} its decisions before the launch.", "study": "no", "lack": "workflow-talk.open6"}
+{"t": "12-23 13:18", "words": "They hurt nothing. They show the original team's way.", "need": "No idea of the team's is lost with a deleted piece.", "study": "no", "lack": "workflow-talk.open6"}
+{"t": "12-22 12:33", "words": "I want to see some measure of work in progress.", "need": "A run shows its step and what each agent has written.", "study": "no", "lack": "workflow-talk.open7"}
+{"t": "12-22 07:18", "words": "what I would rather spend time doing is before batches reviewing thoroughly the code quality", "need": "A review of the code comes before a batch is planned.", "study": "no", "lack": "workflow-talk.open9"}
