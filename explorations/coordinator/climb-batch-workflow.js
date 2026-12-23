@@ -26,8 +26,8 @@ export const meta = {
     { title: 'Gather', detail: 'each approved rung applied to main in one commit, and the merged code built' },
     { title: 'Record', detail: 'beside the gate, the facts, the ledger, the specification\'s sentences and the plan brought in line with what landed' },
     { title: 'Review', detail: 'after the record, beside the gate: the merged diff, the skeptics\' fixes and the record read as a whole, once' },
-    { title: 'Gate', detail: 'compileAll, the suites at four threads, testSpecData once a rung brings it, the atomic runs, the interpreter\'s suite on the compiled path, the checker count, and the distance stage beside them, reported and never red' },
-    { title: 'Commit', detail: 'the gate\'s tables landed, the two microGPT checks run, main pushed in one atomic push, the worktrees removed; no push while a step that cannot be undone is unlifted' },
+    { title: 'Gate', detail: 'compileAll and both libraries, incrementally; the suites at four threads, the atomic runs, the interpreter\'s suite on the compiled path; beside them, one after another, the distance, the libraries from nothing and compared, the checker count, microGPT compiled, the demos' },
+    { title: 'Commit', detail: 'the gate\'s tables landed, microGPT checked under walk with nothing beside it, main pushed in one atomic push, the worktrees removed; no push while a step that cannot be undone is unlifted' },
   ],
 }
 
@@ -365,7 +365,7 @@ const GATHER_SCHEMA = OF({
   conflicts: LIST('each hunk that did not apply cleanly, and how it was resolved'), unresolved: FLAG('a conflict was left, and the tree is clean again'),
   built: FLAG('the merged code builds, and the library with it'), rowsNumbered: LIST('each row that you had to number for a test: its number and its placeholder; empty if none'),
   programsRun: LIST('each program that a skeptic left for the merged code, with what it printed; empty if none'), filesMissing: LIST('<rung>: <file>, for each report file that a branch lacks; empty if none'),
-  forCurator: FOR_CURATOR, summary: TEXT() }, ['headBefore', 'head', 'commits', 'conflicts', 'unresolved', 'built', 'summary'])
+  foreignCommits: LIST('each commit after headBefore that is not yours; empty if none'), forCurator: FOR_CURATOR, summary: TEXT() }, ['headBefore', 'head', 'commits', 'conflicts', 'unresolved', 'built', 'summary'])
 const RECORD_SCHEMA = OF({
   headBefore: TEXT('the gather\'s head'), headAfter: TEXT('HEAD when you finish'), pathsOutsideExplorations: OUTSIDE,
   rowsOpened: LIST('number, placeholder and rung'), rowsClosed: LIST('number, commit and test'),
@@ -385,7 +385,8 @@ const GATE_SCHEMA = OF({
   green: FLAG('every step ran on this code, and nothing is red'), failing: LIST('one entry for each red line, with the first lines of output that show the failure; empty if green'),
   stopped: FLAG('the gate could not run at all'), compileAll: TEXT(), testFast: TEXT('tests, failures, errors'), testSystem: TEXT('tests, failures, errors'), testSpecData: TEXT('the same, or not run'),
   atomicFourThread: TEXT('how many runs passed, and each line that is not PASS'), demos: TEXT('the driver\'s last line, and each demo that stopped; or why they did not run'), suiteCompiled: TEXT('step 7\'s lines'), fromNothing: TEXT('how many class files were compared with those of a build from nothing, and each that differs'),
-  checkerCount: TEXT('the total, the last landed one, and every line of the comparison'), distance: TEXT('the same'), summary: TEXT() }, ['green', 'failing', 'stopped', 'summary'])
+  microgptCompiled: TEXT('the lines VERDICT and rc= of the three programs, with each one\'s wall, and the line all 3; or why the check did not end'), testedHead: TEXT('the hash that tmp/gate-batch-' + BATCH + '/started-<your GATE> holds'),
+  checkerCount: TEXT('the total, the last landed one, and every line of the comparison'), distance: TEXT('the same'), summary: TEXT() }, ['green', 'failing', 'stopped', 'fromNothing', 'microgptCompiled', 'testedHead', 'summary'])
 
 const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
   curatorItems: ROUTED, headBefore: TEXT('the hash before your first commit'), headAfter: TEXT('the hash after your last'), pathsChanged: LIST('every path that git diff --name-only <headBefore> <headAfter> prints'),
@@ -399,9 +400,9 @@ const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
 
 const COMMIT_SCHEMA = OF({
   mainHead: TEXT(), pushed: LIST('the refs that ls-remote shows at HEAD; empty if the push is held'), pushHeld: FLAG(''), cleanedUp: LIST(''),
-  microgptWalk: TEXT('the lines VERDICT and rc= of the three programs, or why the check did not end'), microgptCompiled: TEXT('the same, with each program\'s wall and the line all 3'),
+  microgptWalk: TEXT('the lines VERDICT and rc= of the three programs, or why the check did not end'), untested: LIST('each path of code that changed after the gate\'s run and that your message does not list; empty if none'),
   candidatesRouted: LIST('each program of the kind candidate that failed in step 7, with its reason and its ledger row; empty if none'),
-  skillTouched: LIST('what git diff --name-only <the batch\'s first commit> HEAD -- .claude/ prints; empty if nothing'), summary: TEXT() }, ['mainHead', 'pushed', 'pushHeld', 'microgptWalk', 'microgptCompiled', 'candidatesRouted', 'skillTouched', 'summary'])
+  skillTouched: LIST('what git diff --name-only <the batch\'s first commit> HEAD -- .claude/ prints; empty if nothing'), summary: TEXT() }, ['mainHead', 'pushed', 'pushHeld', 'microgptWalk', 'untested', 'candidatesRouted', 'skillTouched', 'summary'])
 
 // ---------------------------------------------------------------------------
 // The items for the curator. The gather places the rungs' items, the review its own and any that the gather missed, a
@@ -432,9 +433,9 @@ const STAGE_TOOLS = {
   'checker count': [TOOLS + '/checker-count/'],
   distance: [TOOLS + '/distance/'],
 }
-// Everything else that a step of the gate reads: the build, the two suites, the examples of the specification, its functions
-// and step 7's list. A demo is read by no step of it but the one that runs the demos.
-const GATE_READS = /^((ProjectFortress|Library|SpecData|bin)\/|(build\.xml|default_repository\/configuration|explorations\/coordinator\/tools\/(gate-functions\.sh|atomic-runs\.sh|library-build\.sh|library-same\.py)|explorations\/compile-ladder\/rung-flat-tower\/machine\.sh|explorations\/compile-ladder\/gate\/suite-compiled\.tsv)$)/
+// Everything else that a step of the gate reads: the build, the two suites, the examples of the specification, its functions,
+// step 7's list, and the three programs of microGPT with what they stand on (tools/mg-compiled.sh). A demo is read by no step of it but the one that runs the demos.
+const GATE_READS = /^((ProjectFortress|Library|SpecData|bin)\/|(build\.xml|default_repository\/configuration|explorations\/coordinator\/tools\/(gate-functions\.sh|gate-beside\.sh|atomic-runs\.sh|library-build\.sh|library-same\.py|mg-compiled\.sh)|explorations\/compile-ladder\/rung-flat-tower\/machine\.sh|explorations\/compile-ladder\/gate\/suite-compiled\.tsv)$|explorations\/(run-c|run-c4|run-c5|apl)\/.*(?<!\.md)$)/
 function kindOf(path) {
   if (TEST_FILE.test(path)) return 'test'
   if (path.startsWith('ProjectFortress/demos/')) return 'demo'
@@ -541,7 +542,7 @@ const keptPdfs = (record, repairs) => ['gate', 'review'].filter(k => repairs[k] 
 // cleared: the red lines that the gate's judge has shown to be no fault, { line, proof } each.
 function landingBrief(gather, record, gate, heldBy, after, repairs, cleared) {
   const owed = closesOwedOf(repairs)
-  return brief('the landing', 'landing', ['main-tree.md', 'landing.md'], { FROM: batchFrom(gather) }, [
+  return brief('the landing', 'landing', ['main-tree.md', 'landing.md'], { FROM: batchFrom(gather), TESTED: isHash(gate.testedHead) ? gate.testedHead.trim() : gather.head }, [
     ['The push', heldBy.length ? 'The push is HELD: do not push. Only the curator lifts these:\n\n' + heldBy.map(h => '- ' + h).join('\n') : 'The push is not held.'],
     ['After the gate\'s run', after.length ? 'The gate ran before these changes and did not run again: it reads nothing of them, or their own runs passed. Its tables stand.\n\n' + json(after) : 'Nothing: the gate ran on the tree as it stands.'],
     cleared.length > 0 && ['The gate\'s red lines, cleared by its judge', 'The gate was red on these, and its judge has shown that nothing is wrong. Land the batch.\n\n' + json(cleared)],
@@ -856,6 +857,11 @@ if (filesMissing.length) {
   log('The gather found ' + filesMissing.length + ' file(s) missing on the rungs\' branches, each a fault of its rung and composed by no stage: ' + filesMissing.join('; '))
   report.filesMissing = filesMissing
 }
+const foreign = strings(gather.foreignCommits)
+if (foreign.length) {
+  log('Commits on main that no agent of the batch made, among those that the gate tests: ' + foreign.join('; '))
+  report.foreignCommits = foreign
+}
 if (batchFrom(gather) === BASE) log('The gather returned no headBefore: the commit stage reads every commit since the base for its check of footers and .claude/')
 const gatherItems = numbered('gather', gather.forCurator)
 mergedItems.push(...gatherItems)
@@ -1028,7 +1034,8 @@ if (commit) mergedItems.push(...numbered('skill-touched', touched.map(p => 'The 
 // else, a failing check, a run cut off or refused, is listed for the coordinator; it holds nothing.
 const mgPassed = (t) => typeof t === 'string' && (t.match(/-- ALL PASS/g) || []).length >= 3 && !/-- FAILED|rc=[1-9]/.test(t)
 if (commit && !mgPassed(commit.microgptWalk)) mergedItems.push(...numbered('microgpt-walk', ['The microGPT walk check on the landed tree did not show all three quick programs passing: ' + ((commit.microgptWalk || '').trim() || 'no lines returned')]))
-// The compiled check of the same three programs on the one library (step 0b) is report-only: where its lines do not show
-// all three passing, the item names each failing program's first wall, as its rc= line gives it, and holds nothing.
-if (commit && !mgPassed(commit.microgptCompiled)) mergedItems.push(...numbered('microgpt-compiled', ['The compiled microGPT check on the landed tree, on the one library, did not show all three quick programs passing; each failing program\'s first wall is the wall: segment of its rc= line: ' + ((commit.microgptCompiled || '').trim() || 'no lines returned')]))
-return finish({ landed: !!(commit && commit.pushed && commit.pushed.length), pushHeld: heldBy.length > 0, heldBy, holdsSettled, afterGate, microgptWalk: commit && commit.microgptWalk, microgptCompiled: commit && commit.microgptCompiled })
+// The compiled check of the same three programs, which the gate runs beside its suites, is told in the same way: the item
+// names each failing program's first wall, as its rc= line gives it.
+if (commit && !mgPassed(gate.microgptCompiled)) mergedItems.push(...numbered('microgpt-compiled', ['The gate\'s compiled microGPT check did not show all three quick programs passing; each failing program\'s first wall is the wall: segment of its rc= line: ' + ((gate.microgptCompiled || '').trim() || 'no lines returned')]))
+if (commit && strings(commit.untested).length) log('Not pushed: code changed after the gate\'s run that no run answers for: ' + strings(commit.untested).join(', '))
+return finish({ landed: !!(commit && commit.pushed && commit.pushed.length), pushHeld: heldBy.length > 0, heldBy, holdsSettled, afterGate, microgptWalk: commit && commit.microgptWalk, microgptCompiled: gate.microgptCompiled })

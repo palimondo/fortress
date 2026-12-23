@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Tests of gate-beside.sh with stand-ins for its five jobs: python3 -B test_gate_beside.py"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+root, bad = tempfile.mkdtemp(), 0
+at = lambda *p: os.path.join(root, *p)
+
+
+def put(p, t):
+    os.makedirs(os.path.dirname(at(p)), exist_ok=True)
+    open(at(p), 'w').write(t)
+    os.chmod(at(p), 0o755)
+
+
+def check(ok, name, *more):
+    global bad
+    bad += not ok
+    print(('ok   ' if ok else 'BAD  ') + name + ('' if ok else ': ' + ' | '.join(map(str, more))))
+
+
+def run(*more):
+    r = subprocess.run(['bash', at('explorations/coordinator/tools/gate-beside.sh'), 'tmp/g', 'tmp/g/out', '7'] + list(more), cwd=root, capture_output=True, text=True, env=dict(os.environ, GATE='gate'))
+    ran = open(at('ran')).read().split() if os.path.exists(at('ran')) else []
+    if ran:
+        os.remove(at('ran'))
+    return r.returncode, r.stdout + r.stderr, ran
+
+
+T = 'explorations/coordinator/tools/'
+os.makedirs(at(T))
+shutil.copy(os.path.join(HERE, 'gate-beside.sh'), at(T))
+for f, name in (('distance/run.sh', 'distance'), ('library-build.sh', 'nothing'), ('checker-count/run.sh', 'count'), ('mg-compiled.sh', 'mg')):
+    put(T + f, '#!/bin/bash\necho %s >> ran\necho "$0 $*" >> args\n[ ! -e fail-%s ] || exit $(cat fail-%s)\n' % (name, name, name))
+put('explorations/compile-ladder/rung-team-demos/run-demos.sh', '''#!/bin/bash
+echo demos$# >> ran ; mkdir -p "$1"
+if [ $# -eq 1 ] ; then printf 'a\\tEND\\nGenerator2Demo\\tLIMIT\\nb\\tEND\\nc\\tLIMIT\\n' > "$1/summary.tsv" ; echo "demos: 4 run, 2 reached their end"
+else shift ; echo "demos: $# run, $# reached their end: $*" ; fi
+''')
+put('tmp/g/started-gate', '')
+time.sleep(1.1)
+rc, out, ran = run()
+logs = lambda n: open(at('tmp/g', n + '.txt')).read()
+check(ran == ['distance', 'nothing', 'count', 'mg'] and all(logs(n).endswith('EXIT=0\n') for n in ('distance', 'from-nothing', 'count-run', 'microgpt-compiled')), 'the four jobs, one after another, each with its log', out, ran)
+check(out.count('beside\t') == 4 and 'load' in out, 'and each with its seconds and the load', out)
+rc, out, ran = run('demos')
+check(ran == ['demos1', 'demos3'] and out.count('stands\t') == 4, 'started again after a stop: what has ended stands, and the rest goes on', out, ran)
+check('run again: Generator2Demo c' in logs('demos') and '2 run, 2 reached their end' in logs('demos'), 'the demos that met their limit run once more', logs('demos'))
+put('fail-count', '137')
+os.remove(at('tmp/g/count-run.txt'))
+run()
+os.remove(at('fail-count'))
+check('EXIT=137' in logs('count-run'), 'a job that the system stopped says so', logs('count-run'))
+rc, out, ran = run()
+check(ran == ['count'], 'and runs again at the next start', out, ran)
+put('fail-nothing', '1')
+os.remove(at('tmp/g/from-nothing.txt'))
+rc, out, ran = run()
+check(ran == ['nothing'] and logs('from-nothing').endswith('EXIT=1\n'), 'a difference stops nothing and stays in the log', out, ran)
+time.sleep(1.1)
+put('tmp/g/started-gate', '')
+rc, out, ran = run()
+check(len(ran) == 4, 'a second gate runs all of them again', out, ran)
+put('explorations/coordinator/tools/mg-compiled.sh', '#!/bin/bash\necho mg >> ran\nsleep 3\n')
+os.remove(at('tmp/g/microgpt-compiled.txt'))
+first = subprocess.Popen(['bash', at(T + 'gate-beside.sh'), 'tmp/g', 'tmp/g/out', '7'], cwd=root, stdout=subprocess.DEVNULL, env=dict(os.environ, GATE='gate'))
+time.sleep(1.5)
+r = subprocess.run(['bash', at(T + 'gate-beside.sh'), 'tmp/g', 'tmp/g/out', '7'], cwd=root, capture_output=True, text=True, env=dict(os.environ, GATE='gate'))
+first.wait()
+check(r.returncode == 1 and 'it runs already' in r.stdout, 'it does not start beside itself', r.stdout, r.returncode)
+shutil.rmtree(root)
+print('problems: %d' % bad)
+sys.exit(1 if bad else 0)

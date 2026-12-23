@@ -4,12 +4,12 @@
 # the same three programs as the walk check (mg-run.sh), each laid out in a fresh folder under <work-dir> with its own copy of the
 # one library's fourteen jars, since two programs' components of one name would share one bytecode_cache jar. All run with
 # FORTRESS_LIBRARY=one, FORTRESS_THREADS=<threads> (default 1), JAVA_FLAGS "-Xmx4g -Xss64m" with the folder's own tmp/, each
-# command under timeout -k 10 900.  The batch workflow's commit stage runs it after the walk check has ended, never beside it, and
-# reports it; it turns nothing red (climb-batch-workflow.md, "Commit, and the push held", step 0b).  Built from the composition
+# command under timeout -k 10 900.  The gate runs it beside its suites (gate-beside.sh) and reports it; it turns nothing red.  So
+# its seconds are not those of a machine with nothing beside.  Built from the composition
 # probe's run3.sh (explorations/compile-ladder/plan-41/probes/composition/) by explorations/compile-ladder/plan-41/gate-step.md.
 #
-# The jars: <work-dir>/../onelib-jars, the copy of ProjectFortress/test-caches/fast-onelibrary that the gate makes between
-# testFast and testSystem, the fourteen components that the landed build's onelibrary track compiled.  Where that folder holds no
+# The jars: <work-dir>/../onelib-jars, the copy of default_repository/caches-one that the gate's step 3 makes, with the fourteen
+# components of the tree's own incremental build.  Where that folder holds no
 # bytecode_cache/fortress.FortressLibrary.jar, the script compiles the fourteen itself into <work-dir>/onelib-jars, by
 # FORTRESS_LIBRARY=one FORTRESS_CACHES=<that folder> bin/fortress junit ProjectFortress/one_library_tests/OneLibraryComponents.test
 # (about 3 minutes on a quiet machine, up to about 7.5 under load), its output in <work-dir>/onelib-jars.log, and says so.

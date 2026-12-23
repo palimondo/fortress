@@ -191,7 +191,7 @@ const repairStub = (paths, runs, answered, extra) => () => Object.assign({ slug:
   reached: paths.filter(isTest).map(p => 'FILE\t' + p + '\tchanged\t1').concat(runs.filter(r => /^(walk|compiled|step7)$/.test(r.how)).map(r => r.how + '\t' + r.test + '\tchanged')) }, extra || {})
 const review = (x) => () => Object.assign({ approved: true, blockingCode: [], routed: [], fixed: [], fixesChecked: [], respelled: [], pathsOutsideExplorations: [], pointsReached: [], forCurator: [], curatorItems: [], summary: 's' }, x)
 const codeFinding = { review: review({ approved: false, blockingCode: ['stub code finding'] }), 'judge:review': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'review', summary: 's' }) }
-const red = (lines) => () => ({ green: false, failing: lines || ['XXXStub.test: stub'], countsDown: [], stopped: false, summary: 's' })
+const red = (lines) => () => gateStub({ green: false, failing: lines || ['XXXStub.test: stub'] })()
 const HEAD_BEFORE = 'abc0123'   // the gather's headBefore, the first commit before the batch's own
 const gatherStub = (x) => () => Object.assign({ unresolved: false, built: true, summary: 'stub', headBefore: HEAD_BEFORE, head: 'abc9999', commits: [], conflicts: [] }, x || {})
 const recordStub = (x) => () => Object.assign({ summary: 'stub', headBefore: 'abc9999', headAfter: 'def9999', pathsOutsideExplorations: [], reservedFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
@@ -209,8 +209,9 @@ const ONE_TEST_RUNS = [{ how: 'walk', test: ONE_TEST, verdict: 'pass', lines: 'O
 const SKILL_PATH = '.claude/skills/fortress-repo/references/revival-changes.md'
 // What the compiled check's three programs print when all pass (tools/mg-compiled.sh): each VERDICT, then its rc= line.
 const MGC_PASS = 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=48 MicroGptFlatQuick link=0\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=52 MicroGptAplQuick link=0\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=28 MicroGptQuick link=0\nall 3: secs=128 passed=3 of 3'
-const commitStub = (x) => () => Object.assign({ mainHead: 'h', pushed: ['main', 'claude/worker-brief-fable-vnnuv8', 'blinded-fable'], pushHeld: false, microgptWalk: MG_PASS, microgptCompiled: MGC_PASS, candidatesRouted: [], skillTouched: [], summary: 's' }, x || {})
+const commitStub = (x) => () => Object.assign({ mainHead: 'h', pushed: ['main', 'claude/worker-brief-fable-vnnuv8', 'blinded-fable'], pushHeld: false, microgptWalk: MG_PASS, untested: [], candidatesRouted: [], skillTouched: [], summary: 's' }, x || {})
 const nul = () => null
+const gateStub = (x) => () => Object.assign({ green: true, failing: [], stopped: false, countsDown: [], fromNothing: '4061 compared, 0 differ', microgptCompiled: MGC_PASS, testedHead: 'abc9999', summary: 's' }, x || {})
 // df -P's output: 38 G free, over the floor of any batch of up to 22 rungs, and 2 G free.
 const DF_OK = 'Filesystem     1024-blocks     Used Available Capacity Mounted on\n/dev/vda         264212084 25456108  40000000      39% /'
 const DF_LOW = 'Filesystem     1024-blocks     Used Available Capacity Mounted on\n/dev/vda         264212084 25456108   2000000      93% /'
@@ -227,26 +228,32 @@ const SPEC_ONLY = ['Specification/appendices/changes.tex', 'explorations/compile
 const SCEN = [
   { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, record, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'microgpt-compiled.1', 'skill-touched.1'],
     // What each role has to have before it, whatever else changes in its text.
-    promptHas: { gate: ['never two at once', 'run-demos.sh', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
+    promptHas: { gate: ['never two at once', 'gate-beside.sh', 'Last, that nobody changed the code under you', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
       review: ['## What the record\'s writer returned', 'List each such line in `respelled`', 'landing-check $BASE', 'You are the first to read the changes together'],
-      commit: ['return each program in `candidatesRouted`', 'never beside it', 'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', 'The push is not held.'],
+      commit: ['return each program in `candidatesRouted`', 'has to run with nothing beside it', ' TESTED=abc9999',  'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', 'The push is not held.'],
       gather: ['ant compileAll', 'that row gets its number now'],
       record: ['goes in twice', 'ledger.py close N --commit', 'under "Left for the coordinator"', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md', 'A value that walk prints.', '**The gate runs beside you on this same tree,**', '## What the gather returned'],
       ['skeptic:' + R(0)]: ['You attack rung', 'run `fortress typecheck` on it once', 'What the worker returned'],
       ['rung:' + R(0)]: ['Expected failure:', 'Why the first.', 'If it warns that the build is the base\'s'] } },
-  { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptCompiled: MGC_PASS, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
+  { name: 'X1 somebody else committed on main while the gather worked: said, and in the result', over: { gather: gatherStub({ foreignCommits: ['fff1111 PLAN: a line'] }) },
+    after: 'gather, gate, record, review, commit', landed: true, logHas: 'Commits on main that no agent of the batch made' },
+  { name: 'X2 code changed after the gate\'s run that no run answers for: the landing pushes nothing', over: { commit: commitStub({ pushed: [], untested: ['Library/List.fss'] }) },
+    after: 'gather, gate, record, review, commit', landed: false, logHas: 'Not pushed: code changed after the gate\'s run' },
+  { name: 'X3 the review\'s repair changes a program of microGPT, which the gate runs: the whole gate again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(['explorations/run-c5/fable/src/MicroGpt.fss'], []) }),
+    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true },
+  { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, record, review, commit', landed: true, items: ['microgpt-walk.1'], itemsLack: ['microgpt-compiled.1'] },
-  { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptCompiled: MGC_PASS, microgptWalk: 'the run was refused', summary: 's' }) },
+  { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
     after: 'gather, gate, record, review, commit', landed: true, items: ['microgpt-walk.1'] },
-  { name: 'M3 the microGPT walk check shows two programs passing and no lines of the third: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptCompiled: MGC_PASS, microgptWalk: MG_PASS.split('\n').slice(0, 4).join('\n'), summary: 's' }) },
+  { name: 'M3 the microGPT walk check shows two programs passing and no lines of the third: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n').slice(0, 4).join('\n'), summary: 's' }) },
     after: 'gather, gate, record, review, commit', landed: true, items: ['microgpt-walk.1'] },
   // gate-step.md (compile-ladder/plan-41/): the compiled check of the same three programs, step 0b, report-only: a failing
   // program, a wall at its link, or a check that did not run lists microgpt-compiled.1 with the program's wall and holds no push.
-  { name: 'MC1 the compiled microGPT check fails one program at its link: listed with its wall, the push not held', over: { commit: commitStub({ microgptCompiled: MGC_PASS.split('\n').slice(0, 4).join('\n') + '\nrc=255 secs=40 MicroGptQuick link=255 total=- step2=- threads=1 load=1.00 jvms-beside=0 | host | no ratio | wall: link: MicroGptQuick.fss:9:1-20: some checker message' }) },
+  { name: 'MC1 the compiled microGPT check fails one program at its link: listed with its wall, the push not held', over: { gate: gateStub({ microgptCompiled: MGC_PASS.split('\n').slice(0, 4).join('\n') + '\nrc=255 secs=40 MicroGptQuick link=255 total=- step2=- threads=1 load=1.00 jvms-beside=0 | host | no ratio | wall: link: MicroGptQuick.fss:9:1-20: some checker message' }) },
     after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['microgpt-compiled.1'], itemsLack: ['microgpt-walk.1'], itemText: { 'microgpt-compiled.1': 'wall: link: MicroGptQuick.fss:9:1-20' } },
-  { name: 'MC2 the compiled microGPT check did not run: listed, the push not held', over: { commit: commitStub({ microgptCompiled: 'not started: the walk check printed no EXIT= in 10 minutes' }) },
+  { name: 'MC2 the compiled microGPT check did not run: listed, the push not held', over: { gate: gateStub({ microgptCompiled: 'the check did not end' }) },
     after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['microgpt-compiled.1'], itemsLack: ['microgpt-walk.1'] },
-  { name: 'MC3 the compiled microGPT check runs a program that fails a check: listed', over: { commit: commitStub({ microgptCompiled: MGC_PASS.split('\n').slice(0, 2).join('\n') + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0 secs=52 MicroGptAplQuick link=0\n' + MGC_PASS.split('\n').slice(4).join('\n') }) },
+  { name: 'MC3 the compiled microGPT check runs a program that fails a check: listed', over: { gate: gateStub({ microgptCompiled: MGC_PASS.split('\n').slice(0, 2).join('\n') + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0 secs=52 MicroGptAplQuick link=0\n' + MGC_PASS.split('\n').slice(4).join('\n') }) },
     after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['microgpt-compiled.1'] },
   { name: 'F1 R0\'s skeptic fixes two findings, none contested: no judge, no repair', over: { 'skeptic:R0': skeptic({ fixes: [FIX, Object.assign({}, FIX, { commit: 'f1x0002', kind: 'correction' })] }) },
     agentsHas: ['skeptic:R0'], agentsLack: ['judge:R0', 'repair:R0'], after: 'gather, gate, record, review, commit', landed: true, states: { R0: 'approved' } },
@@ -475,7 +482,7 @@ function mkAgent(sc, calls, journal, replay) {
     else if (L.startsWith('skeptic')) r = skeptic()()
     else if (L === 'gather') r = gatherStub()()
     else if (L.startsWith('record')) r = recordStub()()
-    else if (L.startsWith('gate')) r = { green: true, failing: [], stopped: false, countsDown: [], summary: 's' }
+    else if (L.startsWith('gate')) r = gateStub()()
     else if (L.startsWith('review')) r = review({})()
     else if (L.startsWith('commit')) r = /The push is HELD/.test(prompt) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
     else r = {}
@@ -641,7 +648,7 @@ function check(sc, out) {
     const probs = []
     if (!r1.threw || !/commit stage/.test(r1.threw.message)) probs.push('run 1 did not stop in the commit stage')
     if (live.join(', ') !== 'commit') probs.push('live calls on resume: ' + live.join(', '))
-    for (const f of ['microgpt-walk', 'microgpt-compiled']) if (!(commit && commit.prompt.indexOf('[ -e $L/' + f + '.txt ] || nohup bash -c ') >= 0)) probs.push('the landing does not guard against a second start of ' + f)
+    for (const f of ['microgpt-walk']) if (!(commit && commit.prompt.indexOf('[ -e $L/' + f + '.txt ] || nohup bash -c ') >= 0)) probs.push('the landing does not guard against a second start of ' + f)
     say(!probs.length, 'A18 a process stop mid-commit, resumed with resumeFromRunId: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // A21: a process stop in a role that works in the main tree, resumed with resumeFromRunId. It runs again as attempt 1, with
@@ -710,7 +717,7 @@ async function sizes(dir) {
   over.record = () => Object.assign(rename(results.record || results.gather), { curatorItems: [], curatorUnrouted: [] })
   over.review = () => rename(results.review)
   over.gate = () => rename(results.gate)
-  over.commit = () => Object.assign(rename(results.commit), { microgptWalk: MG_PASS, microgptCompiled: MGC_PASS })
+  over.commit = () => Object.assign(rename(results.commit), { microgptWalk: MG_PASS, untested: [] })
   const o = await run({ name: 'sizes', over })
   if (o.threw) { console.log('the sizes run stopped: ' + o.threw.message); process.exit(2) }
   const mine = {}

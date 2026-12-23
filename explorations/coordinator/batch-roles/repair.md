@@ -17,7 +17,7 @@ Only what your commits can change runs again, and the script decides it from wha
 
   Return every line that the tool printed in `reached`, and each run in `testRuns`. For a test that you added or took away return in `countChanges` the row of the summary and the number.
 - **The compiler, the library, or anything else that the gate reads:** the whole gate runs after you, so run only your own tests. After an edit of the compiler's Java run `explorations/coordinator/tools/after-repair/stages-fit.sh`, and refresh in the same commit what it calls stale: a stale copy makes that gate red.
-- **The tools of step 7, of the checker count or of the distance:** run that stage once more by its step in `gate.md`, which writes over its table, and return the run as `stage`.
+- **The tools of step 7, of the checker count or of the distance:** run that stage once more, detached, by its command in `gate.md` or in `gate-beside.sh`, which writes over its table, and return the run as `stage`.
 - **A demo:** `explorations/compile-ladder/rung-team-demos/run-demos.sh tmp/repair-$KIND/demos <its name>`, returned as `demo`.
 - **The specification's text and the record:** nothing runs. If you build the PDF, keep it as `/home/user/fortress/tmp/repair-$KIND/fortress-batch-$BATCH.pdf`.
 
