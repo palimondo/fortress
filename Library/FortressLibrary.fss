@@ -93,9 +93,9 @@ here(): Region = Global
 * Equality and ordering
 ************************************************************)
 
-opr =(a:Any, b:Any):Boolean = a SEQV b
+opr =[\T\](a:T, b:T):Boolean = a SEQV b
 
-opr =/=(a:Any, b:Any):Boolean = NOT (a=b)
+opr =/=[\T\](a:T, b:T):Boolean = NOT (a=b)
 
 trait Equality[\T extends Equality[\T\]\]
     opr =(self, other:T): Boolean = self SEQV other
@@ -308,36 +308,31 @@ assert(flag: Boolean, failMsg: String): () =
         fail(failMsg)
     end
 
-assert(x:Any, y:Any, failMsg: Any...): () =
+assert[\T\](x:T, y:T): () =
+    if x =/= y then fail(debugText(x) " =/= " debugText(y) "; ") end
+
+assert[\T\](x:T, y:T, failMsg: Any, failMore: Any...): () =
     if x =/= y then
-        xs = typecase x of
-                 x':Object => x'.asDebugString
-                 else => "" x
-             end
-        ys = typecase y of
-                 y':Object => y'.asDebugString
-                 else => "" y
-             end
-        msg = xs " =/= " ys "; " (BIG || failMsg)  (* use || here instead of loose juxt *)
-        fail(msg)
+        fail(debugText(x) " =/= " debugText(y) "; " ("" failMsg) (BIG || failMore)) (* use || here instead of loose juxt *)
+    end
+
+(** How a failed assertion shows a value *)
+debugText(x: Any): String =
+    typecase x of
+        x':Object => x'.asDebugString
+        else => "" x
     end
 
 deny(flag:Boolean): () = assert(NOT flag)
 
 deny(flag: Boolean, failMsg: String): () = assert(NOT flag, failMsg)
 
-deny(x:Any, y:Any, failMsg: Any...): () =
+deny[\T\](x:T, y:T): () =
+    if x = y then fail(debugText(x) " = " debugText(y) "; ") end
+
+deny[\T\](x:T, y:T, failMsg: Any, failMore: Any...): () =
     if x = y then
-        xs = typecase x of
-                 x':Object => x'.asDebugString
-                 else => "" x
-             end
-        ys = typecase y of
-                 y':Object => y'.asDebugString
-                 else => "" y
-             end
-        msg = xs " = " ys "; " (BIG || failMsg)
-        fail(msg)
+        fail(debugText(x) " = " debugText(y) "; " ("" failMsg) (BIG || failMore))
     end
 
 shouldRaise⟦Ex extends Exception⟧ (expr: ()→()): () = do
@@ -433,12 +428,6 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleEQ")
     opr =/=(self, b:RR64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNE")
-    opr =(self, b:ZZ32):Boolean = do c: RR64 = b; (self = c) end
-    opr =(self, b:ZZ8):Boolean = do c: RR64 = b; (self = c) end
-    opr =(self, b:ZZ16):Boolean = do c: RR64 = b; (self = c) end
-    opr =(self, b:NN8):Boolean = do c: RR64 = b; (self = c) end
-    opr =(self, b:NN16):Boolean = do c: RR64 = b; (self = c) end
-    opr =(self, b:RR32):Boolean = do c: RR64 = b; (self = c) end
     opr <(self, b:RR64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleLT")
     opr <=(self, b:RR64):Boolean =
@@ -665,17 +654,8 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     denominator(self): ZZ  (* Ideally would be NN *)
     opr |self| : QQ = |numerator(self)| / denominator(self)
     (* Note that 0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN) *)
-    opr =(self, b:ZZ8):Boolean = do c: QQ = b; (self = c) end
-    opr =(self, b:ZZ16):Boolean = do c: QQ = b; (self = c) end
-    opr =(self, b:NN8):Boolean = do c: QQ = b; (self = c) end
-    opr =(self, b:NN16):Boolean = do c: QQ = b; (self = c) end
     opr =(self, other:QQ):Boolean =
         numerator(self) = numerator(other) AND: denominator(self) = denominator(other)
-    opr =(self, b:ZZ32):Boolean = do c: QQ = b; (self = c) end
-    opr =(self, b:ZZ64):Boolean = do c: QQ = b; (self = c) end
-    opr =(self, b:NN32):Boolean = do c: QQ = b; (self = c) end
-    opr =(self, b:NN64):Boolean = do c: QQ = b; (self = c) end
-    opr =(self, b:ZZ):Boolean = do c: QQ = b; (self = c) end
     opr =/=(self, other:QQ):Boolean = NOT (self = other)
     opr <(self, other:QQ):Boolean = do
         (a, b) = (numerator(self), denominator(self))
@@ -931,16 +911,8 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intToDouble")
 
     opr |self| : ZZ32 = if self>=0 then self else -self end
-    opr =(self, b:ZZ8):Boolean = do c: ZZ32 = b; (self = c) end
-    opr =(self, b:ZZ16):Boolean = do c: ZZ32 = b; (self = c) end
-    opr =(self, b:NN8):Boolean = do c: ZZ32 = b; (self = c) end
-    opr =(self, b:NN16):Boolean = do c: ZZ32 = b; (self = c) end
     opr =(self, b:ZZ32):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
-    opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
-    opr =(self, b:ZZ64):Boolean = do c: ZZ64 = self; (c = b) end
     opr <(self, b:ZZ32):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLT")
     opr >(self, b:ZZ32):Boolean = b < self
@@ -1072,16 +1044,8 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
 
     opr |self| : ZZ64 = if self>=0 then self else -self end
 
-    opr =(self, b:ZZ8):Boolean = do c: ZZ64 = b; (self = c) end
-    opr =(self, b:ZZ16):Boolean = do c: ZZ64 = b; (self = c) end
-    opr =(self, b:NN8):Boolean = do c: ZZ64 = b; (self = c) end
-    opr =(self, b:NN16):Boolean = do c: ZZ64 = b; (self = c) end
     opr =(self, b:ZZ64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longEQ")
-    opr =(self, b:ZZ32):Boolean = do c: ZZ64 = b; (self = c) end
-    opr =(self, b:NN32):Boolean = do c: ZZ64 = b; (self = c) end
-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr <(self, b:ZZ64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longLT")
     (* Argh!  Due to method ambiguities with ZZ, these definitions must be given
@@ -1213,13 +1177,8 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     getter asRR64(): RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongToDouble")
     opr |self| : NN64 = self
-    opr =(self, b:NN8):Boolean = do c: NN64 = b; (self = c) end
-    opr =(self, b:NN16):Boolean = do c: NN64 = b; (self = c) end
     opr =(self, b:NN64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongEQ")
-    opr =(self, b:NN32):Boolean = do c: NN64 = b; (self = c) end
-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
-    opr =(self, b:ZZ):Boolean = do c: ZZ = self; (c = b) end
     opr <(self, b:NN64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongLT")
     opr >(self, b:NN64):Boolean = b < self
@@ -1351,17 +1310,8 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toDouble")
     numerator(self):ZZ = self
     opr |self| : ZZ = if self>=0 then self else -self end
-    opr =(self, b:ZZ8):Boolean = do c: ZZ = b; (self = c) end
-    opr =(self, b:ZZ16):Boolean = do c: ZZ = b; (self = c) end
-    opr =(self, b:NN8):Boolean = do c: ZZ = b; (self = c) end
-    opr =(self, b:NN16):Boolean = do c: ZZ = b; (self = c) end
     opr =(self, b: ZZ):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.eq")
-    opr =(self, b:ZZ32):Boolean = do c: ZZ = b; (self = c) end
-    opr =(self, b:ZZ64):Boolean = do c: ZZ = b; (self = c) end
-    opr =(self, b:NN32):Boolean = do c: ZZ = b; (self = c) end
-    opr =(self, b:NN64):Boolean = do c: ZZ = b; (self = c) end
-    opr =(self, b:QQ):Boolean = do c: QQ = self; (c = b) end
     opr <(self, other:ZZ): Boolean = self.cmp(other) < 0
     opr <=(self, other:ZZ): Boolean = self.cmp(other) <= 0
     opr >(self, other:ZZ): Boolean = self.cmp(other) > 0

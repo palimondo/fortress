@@ -1,7 +1,7 @@
 component NumberMixedEqualityWalk
 export Executable
 
-(*) Two numbers of different types compare by = where a coercion carries one into the other, in either order, and otherwise by a written conversion into RR64.
+(*) Two numbers of different types compare by = at the narrowest type that both convert into, in either order, and where no type takes both by a written conversion into RR64.
 
 run(): () = do
     i0: ZZ32 = 0
@@ -110,6 +110,48 @@ run(): () = do
     nan: RR64 = 0.0/0.0
     deny(nan = i3, "numbers.tex and conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from ZZ32, and NaN equals no number")
     deny(i3 = nan, "numbers.tex and conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from ZZ32, and NaN equals no number")
+    a3: ZZ8 = 3; a4: ZZ8 = 4
+    b3: ZZ16 = 3; b4: ZZ16 = 4
+    c3: NN8 = 3; c4: NN8 = 4
+    d3: NN16 = 3; d4: NN16 = 4
+    assert(a3 = c3 AND c3 = a3, "ZZ8 and NN8 of one value meet at ZZ16")
+    deny(a3 = c4 OR c4 = a3 OR a3 =/= c3, "ZZ8 and NN8 of other values, and =/=")
+    assert(a3 = d3 AND d3 = a3, "ZZ8 and NN16 of one value meet at ZZ32")
+    deny(a3 = d4 OR d4 = a3 OR a3 =/= d3, "ZZ8 and NN16 of other values, and =/=")
+    assert(a3 = u3 AND u3 = a3, "ZZ8 and NN32 of one value meet at ZZ64")
+    deny(a3 = u4 OR u4 = a3 OR a3 =/= u3, "ZZ8 and NN32 of other values, and =/=")
+    assert(a3 = w3 AND w3 = a3, "ZZ8 and NN64 of one value meet at ZZ")
+    deny(a3 = w4 OR w4 = a3 OR a3 =/= w3, "ZZ8 and NN64 of other values, and =/=")
+    assert(a3 = f3 AND f3 = a3, "ZZ8 and RR32 of one value meet at RR64")
+    deny(a3 = f4 OR f4 = a3 OR a3 =/= f3, "ZZ8 and RR32 of other values, and =/=")
+    assert(b3 = d3 AND d3 = b3, "ZZ16 and NN16 of one value meet at ZZ32")
+    deny(b3 = d4 OR d4 = b3 OR b3 =/= d3, "ZZ16 and NN16 of other values, and =/=")
+    assert(b3 = u3 AND u3 = b3, "ZZ16 and NN32 of one value meet at ZZ64")
+    deny(b3 = u4 OR u4 = b3 OR b3 =/= u3, "ZZ16 and NN32 of other values, and =/=")
+    assert(b3 = w3 AND w3 = b3, "ZZ16 and NN64 of one value meet at ZZ")
+    deny(b3 = w4 OR w4 = b3 OR b3 =/= w3, "ZZ16 and NN64 of other values, and =/=")
+    assert(b3 = f3 AND f3 = b3, "ZZ16 and RR32 of one value meet at RR64")
+    deny(b3 = f4 OR f4 = b3 OR b3 =/= f3, "ZZ16 and RR32 of other values, and =/=")
+    assert(c3 = f3 AND f3 = c3, "NN8 and RR32 of one value meet at RR64")
+    deny(c3 = f4 OR f4 = c3 OR c3 =/= f3, "NN8 and RR32 of other values, and =/=")
+    assert(d3 = f3 AND f3 = d3, "NN16 and RR32 of one value meet at RR64")
+    deny(d3 = f4 OR f4 = d3 OR d3 =/= f3, "NN16 and RR32 of other values, and =/=")
+    assert(i3 = u3 AND u3 = i3, "ZZ32 and NN32 of one value meet at ZZ64")
+    deny(i3 = u4 OR u4 = i3 OR i3 =/= u3, "ZZ32 and NN32 of other values, and =/=")
+    assert(i3 = w3 AND w3 = i3, "ZZ32 and NN64 of one value meet at ZZ")
+    deny(i3 = w4 OR w4 = i3 OR i3 =/= w3, "ZZ32 and NN64 of other values, and =/=")
+    assert(i3 = f3 AND f3 = i3, "ZZ32 and RR32 of one value meet at RR64")
+    deny(i3 = f4 OR f4 = i3 OR i3 =/= f3, "ZZ32 and RR32 of other values, and =/=")
+    assert(l3 = w3 AND w3 = l3, "ZZ64 and NN64 of one value meet at ZZ")
+    deny(l3 = w4 OR w4 = l3 OR l3 =/= w3, "ZZ64 and NN64 of other values, and =/=")
+    (*) in tuples, and at the library's assert
+    assert((l3, i3) = (i3, l3), "pairs meet element by element")
+    assert((l3, i3, r3) = (i3, r3, i3), "triples meet element by element")
+    deny((l3, i3) =/= (i3, l3), "=/= of two pairs")
+    assert(l3, i3, "assert of a ZZ64 and a ZZ32")
+    assert(u3, i3, "assert of an NN32 and a ZZ32")
+    assert(u3, 3, "assert of an NN32 and a numeral")
+    assert((l3, i3), (i3, l3), "assert of two pairs")
     assert((1/2).asRR64 = 0.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a QQ into RR64, so the program writes asRR64; the float of 1/2 is 0.5")
     assert(widen(i3).asRR64 = 3.0, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ64 into RR64, so the program writes asRR64")
     deny(big(i3).asRR64 = 3.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ into RR64, so the program writes asRR64; 3.0 is not 3.5")
