@@ -21,7 +21,7 @@ TREE = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
 RUN = os.path.join(HERE, "run.sh")
 GATE_FUNCTIONS = os.path.join(TREE, "explorations", "coordinator", "tools", "gate-functions.sh")
 
-APIS = ["Writer", "NativeArray", "FortressBuiltin", "NatReflect", "RangeInternals", "TypeProxy",
+APIS = ["Writer", "NativeArray", "FortressBuiltin", "NatReflect", "RangeInternals", "TypeProxy", "com.sun.fortress.nativeHelpers",
         "FortressLibrary", "FlatString", "String", "List", "Stream", "AnyType"]
 HEAD = ("### world=INTERPRETER-LIBRARIES (FortressLibrary/FortressBuiltin/AnyType)  phases=codegen"
         "  target=[Library/FortressLibrary.fss]")
@@ -53,7 +53,7 @@ API_PARSE = run_text(HEAD,
     at("Library/FortressLibrary.fsi", "210:5-211:1"), ORDER,
     "File FortressLibrary.fss has 4 errors.", "### rc=-1")
 
-# the component stops at parse after the checker has checked the twelve apis
+# the component stops at parse after the checker has checked the apis
 COMPONENT_PARSE = run_text(HEAD, apis(),
     at("Library/FortressLibrary.fss", "83:5-40"), ORDER,
     "File FortressLibrary.fss has 1 error.", "### rc=-1")
@@ -207,7 +207,9 @@ class Readings(unittest.TestCase):
         self.assertEqual(table.count("\t0\n"), len(APIS) + 2, table)
 
     # A second gate runs in the first one's folder (P-211: nobody empties it, and the compiler says what still holds).
-    NOTHING = run_text(HEAD_CHECK, "### rc=0")
+    # The api of the Java helpers has no entry in the store, so each run checks it: the shape of a second run over one folder.
+    NOTHING = run_text(HEAD_CHECK, "@@PROBE checkApi com.sun.fortress.nativeHelpers",
+                       "@@PROBE checkApi com.sun.fortress.nativeHelpers -> errors=0", "### rc=0")
 
     def test_a_second_run_that_finds_nothing_to_check_keeps_the_table(self):
         _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
@@ -220,6 +222,39 @@ class Readings(unittest.TestCase):
         self.assertEqual((rc, table), (1, ""), "the first run's table must not stand for the second's")
         rc, verdict = self.compare(write(self.d, "landed.txt", "#total\t0\n#crash\tnone\n"), self.table_path("one"))
         self.assertEqual((rc, verdict[:8]), (1, "NO TOTAL"))
+
+    # The caches keep the entries of several texts and of several builds (repository/Fingerprint.java), so a text or a build
+    # that comes back is found there, and the last run's table is another one's.
+    def test_a_text_that_comes_back_has_no_errors_of_the_one_between(self):
+        _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
+        between = run_text(HEAD_CHECK, "@@PROBE checkApi List", "@@PROBE checkApi List -> errors=1",
+                           at("Library/List.fsi", "9:1-20"), "    Invalid overloading of probe.",
+                           "File FortressLibrary.fss has 1 error.", "### rc=-1")
+        _, table = self.stage("two", between, scratch="one")
+        self.assertIn("\nList\t1\n", table)
+        self.assertIn("\n#total\t1\n", table)
+        rc, again = self.stage("three", self.NOTHING, 0, scratch="one")
+        self.assertEqual((rc, again), (0, first))
+
+    def test_an_api_that_is_found_again_has_no_errors_where_another_is_checked(self):
+        _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
+        self.stage("two", run_text(HEAD_CHECK, apis({"List": 1}), at("Library/List.fsi", "9:1-20"), "    Invalid overloading of probe.",
+                                   "File FortressLibrary.fss has 1 error.", "### rc=-1"), scratch="one")
+        some = run_text(HEAD_CHECK, "@@PROBE checkApi Stream", "@@PROBE checkApi Stream -> errors=0", "@@PROBE checkComponent FortressLibrary", "### rc=0")
+        rc, again = self.stage("three", some, 0, scratch="one")
+        self.assertEqual((rc, again), (0, first))
+
+    def test_a_build_that_comes_back_finds_its_own_entries(self):
+        _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
+        self.stage("two", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), scratch="one", stamp="build 2")
+        store = os.path.join(self.d, "one.scratch", "caches", "analyzed_cache")
+        os.makedirs(store)
+        for name, stamp in (("0a", "build 1"), ("0b", "build 2")):
+            write(store, "FortressLibrary-%s.tfs.fingerprint" % name, "unit FortressLibrary.fss\nfor compile\ncompiler %s\n" % stamp)
+        rc, again = self.stage("three", self.NOTHING, 0, scratch="one")
+        self.assertEqual((rc, again), (0, first))
+        rc, table = self.stage("four", self.NOTHING, 0, needs_table=False, scratch="one", stamp="build 3")
+        self.assertEqual((rc, table), (1, ""), "no entry is build 3's")
 
     def test_a_second_run_that_checks_some_apis_keeps_the_rows_of_the_others(self):
         _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
