@@ -1,0 +1,186 @@
+#suite	tests	failures	errors	skipped
+fast-compiler/CompilerJUTest	1730	0	0	0
+fast-library/LibraryJUTest	69	0	0	0
+fast-misc/ABoundingMapJUTest	4	0	0	0
+fast-misc/AQListJUTest	4	0	0	0
+fast-misc/ASTJUTest	13	0	0	0
+fast-misc/AnswersMemoJUTest	5	0	0	0
+fast-misc/ArmInLineJUTest	3	0	0	0
+fast-misc/ArrayStoreJUTest	8	0	0	0
+fast-misc/BA2JUTest	8	0	0	0
+fast-misc/BASetJUTest	12	0	0	0
+fast-misc/BATJUTest	8	0	0	0
+fast-misc/BAlongTreeJUTest	7	0	0	0
+fast-misc/BalancedApplicativeTreeEquivalenceClasssesJUTest	8	0	0	0
+fast-misc/BitsJUTest	2	0	0	0
+fast-misc/ClosureTableOrderJUTest	5	0	0	0
+fast-misc/ConstraintJUTest	4	0	0	0
+fast-misc/ConstructorsJUTest	8	0	0	0
+fast-misc/DispatchInferenceOrderJUTest	1	0	0	0
+fast-misc/DispatchOrderJUTest	6	0	0	0
+fast-misc/EmptyCompilerInvocationJUTest	1	0	0	0
+fast-misc/ExclusionMemoJUTest	4	0	0	0
+fast-misc/ForkByWorkJUTest	5	0	0	0
+fast-misc/FormulaJUTest	5	0	0	0
+fast-misc/FortressTypeToJavaTypeJUTest	11	0	0	0
+fast-misc/ForwarderOrderJUTest	4	0	0	0
+fast-misc/GHashMapJUTest	13	0	0	0
+fast-misc/GenericFinderOrderJUTest	1	0	0	0
+fast-misc/GenericInstanceTableJUTest	1	0	0	0
+fast-misc/IdentifierUtilJUTest	11	0	0	0
+fast-misc/InstantiationMapJUTest	3	0	0	0
+fast-misc/IntNatJUTest	6	0	0	0
+fast-misc/JvmFlagsJUTest	5	0	0	0
+fast-misc/LatticeIntervalMapJUTest	5	0	0	0
+fast-misc/ListJUTest	8	0	0	0
+fast-misc/ListsJUTest	1	0	0	0
+fast-misc/LocalTransactionCheckJUTest	3	0	0	0
+fast-misc/Memo2JUTest	1	0	0	0
+fast-misc/MethodSizeJUTest	2	0	0	0
+fast-misc/ModifiersJUTest	3	0	0	0
+fast-misc/NamingCzarJUTest	3	0	0	0
+fast-misc/NamingJUTest	8	0	0	0
+fast-misc/NarrowingBridgeOrderJUTest	2	0	0	0
+fast-misc/NodeFactoryJUTest	1	0	0	0
+fast-misc/NodeHashJUTest	1	0	0	0
+fast-misc/NumeralCoercionFoldJUTest	10	0	0	0
+fast-misc/NumeralFoldJUTest	9	0	0	0
+fast-misc/ObjectUID_JUTest	1	0	0	0
+fast-misc/OpenedSizeTableJUTest	2	0	0	0
+fast-misc/OptionsJUTest	2	0	0	0
+fast-misc/OverloadJUTest	2	0	0	0
+fast-misc/OverloadingJUTest	1	0	0	0
+fast-misc/ParserJUTest	191	0	0	0
+fast-misc/PartialOrderJUTest	4	0	0	0
+fast-misc/PathJUTest	5	0	0	0
+fast-misc/PrecedenceMapJUTest	14	0	0	0
+fast-misc/PureListJUTest	1	0	0	0
+fast-misc/RTTIsizeJUTest	6	0	0	0
+fast-misc/RatsTempDirJUTest	1	0	0	0
+fast-misc/ReductionMemoJUTest	3	0	0	0
+fast-misc/STypesUtilJUTest	1	0	0	0
+fast-misc/StackMapJoinJUTest	2	0	0	0
+fast-misc/StaticTypeReplacerJUTest	1	0	0	0
+fast-misc/SyntaxAbstractionJUTest	1	0	0	0
+fast-misc/TemplateVarRewriterJUTest	7	0	0	0
+fast-misc/TraitTableMemoJUTest	2	0	0	0
+fast-misc/TransactionJUTest	1	0	0	0
+fast-misc/TrieMapJUTest	6	0	0	0
+fast-misc/TypeAnalyzerJUTest	4	0	0	0
+fast-misc/TypeRangeJUTest	6	0	0	0
+fast-misc/TypeSchemaAnalyzerJUTest	5	0	0	0
+fast-misc/UsefulJUTest	15	0	0	0
+fast-misc/WalkerJUTest	4	0	0	0
+fast-onelibrary/OneLibraryJUTest	905	0	0	0
+fast-othercompiler/OtherCompilerJUTest	105	0	0	0
+specdata/SpecDataJUTest	130	0	0	0
+system-0/SystemJUTest	280	0	0	0
+system-1/SystemJUTest	284	0	0	0
+system-2/SystemJUTest	279	0	0	0
+system-3/SystemJUTest	279	0	0	0
+# compileAll: BUILD SUCCESSFUL
+# compileAll: Total time: 4 seconds
+# testFast: BUILD SUCCESSFUL
+# testFast: Total time: 21 minutes 10 seconds
+# testSystem: BUILD SUCCESSFUL
+# testSystem: Total time: 6 minutes 40 seconds
+# testSpecData: BUILD SUCCESSFUL
+# testSpecData: Total time: 1 minute 22 seconds
+# machine --- gate batch 43 2026-12-23T09:37:39Z
+# machine nproc 4
+# machine model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+# machine cpu MHz		: 2100.000
+# machine loadavg 5.47 5.87 5.74 5/190 8695
+# machine openjdk version "25.0.5.1" 2026-11-17
+# machine FORTRESS_THREADS=1
+# atomic AtomicTopLevelObjectVar run1 threads=4 PASS
+# atomic AtomicTopLevelObjectVar run2 threads=4 PASS
+# atomic AtomicTopLevelObjectVar run3 threads=4 PASS
+# atomic AtomicTopLevelVar run1 threads=4 PASS
+# atomic AtomicTopLevelVar run2 threads=4 PASS
+# atomic AtomicTopLevelVar run3 threads=4 PASS
+# atomic MutableTopLevelVarInLoop run1 threads=4 PASS
+# atomic MutableTopLevelVarInLoop run2 threads=4 PASS
+# atomic MutableTopLevelVarInLoop run3 threads=4 PASS
+# atomic FirstLoadThreadsRungG run1 threads=4 PASS
+# atomic FirstLoadThreadsRungG run2 threads=4 PASS
+# atomic FirstLoadThreadsRungG run3 threads=4 PASS
+# atomic AlsoArmThrowsJoinsCompiled run1 threads=4 PASS
+# atomic AlsoArmThrowsJoinsCompiled run2 threads=4 PASS
+# atomic AlsoArmThrowsJoinsCompiled run3 threads=4 PASS
+# atomic CallArgumentsForkCompiled run1 threads=4 PASS
+# atomic CallArgumentsForkCompiled run2 threads=4 PASS
+# atomic CallArgumentsForkCompiled run3 threads=4 PASS
+# atomic AtomicOwnWriteNestedCompiled run1 threads=4 PASS
+# atomic AtomicOwnWriteNestedCompiled run2 threads=4 PASS
+# atomic AtomicOwnWriteNestedCompiled run3 threads=4 PASS
+# atomic AtomicNestedSameBodyCompiled run1 threads=4 PASS
+# atomic AtomicNestedSameBodyCompiled run2 threads=4 PASS
+# atomic AtomicNestedSameBodyCompiled run3 threads=4 PASS
+# atomic NestedAtomicAbortCompiled run1 threads=4 PASS
+# atomic NestedAtomicAbortCompiled run2 threads=4 PASS
+# atomic NestedAtomicAbortCompiled run3 threads=4 PASS
+# atomic AtomicNestedViewCompiled run1 threads=4 PASS
+# atomic AtomicNestedViewCompiled run2 threads=4 PASS
+# atomic AtomicNestedViewCompiled run3 threads=4 PASS
+# atomic AtomicSharedReadsCompiled run1 threads=4 PASS
+# atomic AtomicSharedReadsCompiled run2 threads=4 PASS
+# atomic AtomicSharedReadsCompiled run3 threads=4 PASS
+# atomic AtomicThrowRevertsCompiled run1 threads=4 PASS
+# atomic AtomicThrowRevertsCompiled run2 threads=4 PASS
+# atomic AtomicThrowRevertsCompiled run3 threads=4 PASS
+# atomic AtomicExprCompiled run1 threads=4 PASS
+# atomic AtomicExprCompiled run2 threads=4 PASS
+# atomic AtomicExprCompiled run3 threads=4 PASS
+# atomic AtomicFieldCompiled run1 threads=4 PASS
+# atomic AtomicFieldCompiled run2 threads=4 PASS
+# atomic AtomicFieldCompiled run3 threads=4 PASS
+# atomic atomic0 run1 threads=4 PASS
+# atomic atomic0 run2 threads=4 PASS
+# atomic atomic0 run3 threads=4 PASS
+# atomic atomic1 run1 threads=4 PASS
+# atomic atomic1 run2 threads=4 PASS
+# atomic atomic1 run3 threads=4 PASS
+# atomic atomic2 run1 threads=4 PASS
+# atomic atomic2 run2 threads=4 PASS
+# atomic atomic2 run3 threads=4 PASS
+# atomic atomic3 run1 threads=4 PASS
+# atomic atomic3 run2 threads=4 PASS
+# atomic atomic3 run3 threads=4 PASS
+# atomic atomic4 run1 threads=4 PASS
+# atomic atomic4 run2 threads=4 PASS
+# atomic atomic4 run3 threads=4 PASS
+# atomic atomic5 run1 threads=4 PASS
+# atomic atomic5 run2 threads=4 PASS
+# atomic atomic5 run3 threads=4 PASS
+# atomic atomic6 run1 threads=4 PASS
+# atomic atomic6 run2 threads=4 PASS
+# atomic atomic6 run3 threads=4 PASS
+# atomic nestedTransactions0 run1 threads=4 PASS
+# atomic nestedTransactions0 run2 threads=4 PASS
+# atomic nestedTransactions0 run3 threads=4 PASS
+# atomic nestedTransactions1 run1 threads=4 PASS
+# atomic nestedTransactions1 run2 threads=4 PASS
+# atomic nestedTransactions1 run3 threads=4 PASS
+# atomic nestedTransactions2 run1 threads=4 PASS
+# atomic nestedTransactions2 run2 threads=4 PASS
+# atomic nestedTransactions2 run3 threads=4 PASS
+# suite-compiled LISTED	495	PASS 495	FAIL 0	LEAVES 0	GONE 0
+# suite-compiled CANDIDATES	8	JOINS 1
+# suite-compiled JOINS	one	tests/IntSemanticsRungI.fss
+# checker COUNT SAME   0, declared none
+# distance DISTANCE SAME   0
+# suites-again	testSystem, step 7 (the interpreter's suite on the compiled path)	after the repair (gate)	52f9d66b0b	the other stages' lines are the gate before's
+# microgpt-walk VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-walk rc=0 secs=58 MicroGptAplQuick total=33 step2=6368ms threads=1 load=5.98 jvms-beside=2 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-23T03:30Z | base on this host (fortress-base43 at a45ec22ded): secs=52 total=28 step2=4909ms load=6.16 jvms-beside=2 | x1.12 secs, x1.30 step2 | last landing (climb-batch-42d): secs=51 step2=4141ms threads=1 on Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-22T10:35Z | same host: x1.14 secs, x1.54 step2
+# microgpt-walk VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-walk rc=0 secs=43 MicroGptFlatQuick total=27 step2=5471ms threads=1 load=5.64 jvms-beside=2 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-23T03:30Z | base on this host (fortress-base43 at a45ec22ded): secs=46 total=31 step2=5996ms load=4.03 jvms-beside=1 | x0.93 secs, x0.91 step2 | last landing (climb-batch-42d): secs=34 step2=4180ms threads=1 on Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-22T10:35Z | same host: x1.26 secs, x1.31 step2
+# microgpt-walk VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-walk rc=0 secs=39 MicroGptQuick total=21 step2=6301ms threads=1 load=6.48 jvms-beside=2 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-23T03:30Z | base on this host (fortress-base43 at a45ec22ded): secs=38 total=22 step2=6479ms load=6.08 jvms-beside=2 | x1.03 secs, x0.97 step2 | last landing (climb-batch-42d): secs=31 step2=4521ms threads=1 on Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-22T10:35Z | same host: x1.26 secs, x1.39 step2
+# microgpt-compiled VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-compiled rc=0 secs=65 MicroGptAplQuick link=0 total=4 step2=179ms threads=1 load=7.90 jvms-beside=2 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-23T03:30Z | last landing (climb-batch-42d): secs=83 step2=96ms threads=1 on Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-22T10:35Z | same host: x0.78 secs, x1.86 step2
+# microgpt-compiled VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-compiled rc=0 secs=50 MicroGptFlatQuick link=0 total=4 step2=150ms threads=1 load=6.44 jvms-beside=2 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-23T03:30Z | last landing (climb-batch-42d): secs=67 step2=92ms threads=1 on Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-22T10:35Z | same host: x0.75 secs, x1.63 step2
+# microgpt-compiled VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS
+# microgpt-compiled rc=0 secs=62 MicroGptQuick link=0 total=2 step2=146ms threads=1 load=8.19 jvms-beside=2 | Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-23T03:30Z | last landing (climb-batch-42d): secs=78 step2=96ms threads=1 on Intel(R) Xeon(R) Processor @ 2.10GHz 2100.000 MHz family 6 model 207 boot 2026-12-22T10:35Z | same host: x0.79 secs, x1.52 step2
+# microgpt-compiled all 3: secs=178 passed=3 of 3
