@@ -304,6 +304,7 @@ tests/TestCompiledEnvironments.fss	one
 tests/TestCompiledNestedImports.fss	one
 tests/TestModifierWalk.fss	one
 tests/ToTheEOLComment.fss	one
+tests/TraitGenericMethodInference.fss	one
 tests/TraitGenericMethodValueBoundWalk.fss	one
 tests/TraitTableApiTraitWalk.fss	one
 tests/TransitiveImportMethodLookup.fss	one
@@ -372,6 +373,7 @@ tests/XXXNatSizeExclusionWalk.fss	one
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXNumeralTypeParameterWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
+tests/XXXOverloadExistentialMeetWalk.fss	one
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	one
 tests/XXXTraitBoundGenericMethod.fss	one
