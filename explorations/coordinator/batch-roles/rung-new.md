@@ -1,0 +1,14 @@
+# A change that you work out
+
+1. **The goal, and its test first.** Say what your change makes true. If a Fortress program can observe that, write the test before the change, in the suite's folder for its kind, and see it fail through the harness on the code as it is (the skill's `tests-writing.md`, "The order"). In the command that first runs it, echo a line `Expected failure: ...` before the run, and see it fail that way. A test that fails in another way tests something else. The skeptic reads this order in your transcript. If no program can observe the goal, write no test for it, and say what shows the goal met. Where these lines do not fit your change, do what the practice is for, and say why.
+2. **Where the change belongs.** `explorations/coordinator/map/spec-to-implementation.md` and `modules-and-phases.md` name the place, and the library shows its own way. See whether the team has done this elsewhere, and how many places have the same fault. List the ways before you choose.
+3. **The change,** as small as its goal needs, and the build it needs.
+4. **Your tests after your last edit:** your own, and those that use the mechanism that you changed. No whole suite, and not the 52 demos: the gate runs them.
+5. **Only if your change touches these:**
+   - The compiled checker, or another phase that the compiler runs over the library: the checker count and the distance can move. Run them once, on your final code, and only where your section asks: `explorations/coordinator/tools/checker-count/run.sh` and `tools/distance/run.sh`, detached, each into your scratch. The values before are the last landed gate's, never a run on the old code. For the checker itself the skill's `compiler.md`, "The checker's time", holds. A change that lies wholly in the specification, the tests, walk's evaluator or `explorations/` moves neither, so run neither.
+   - The compiled path or a library: programs of `ProjectFortress/tests/` that now pass compiled join the list of the gate's step 7. Try those that your change can make pass, on a list of your own, with `explorations/coordinator/tools/suite-compiled/run.sh` (its header says how), and add each that passes to `explorations/compile-ladder/gate/suite-compiled.tsv`.
+   - A test of `ProjectFortress/tests/` that asserts what the checker also judges, such as an overloading: run `fortress typecheck` on it once. If the checker refuses it, read the specification before the test calls the case valid.
+   - A name that you add: look for other declarations of it in the test folders and in `ProjectFortress/src/com/sun/fortress/`.
+6. **Each defect that you meet on the way** gets a home by the skill's `tests-writing.md`, "How a defect is recorded".
+
+If your message says that the rung's test is a stage of the gate, no program can show its goal yet: the stage's table is the test, the landed one before and yours after.

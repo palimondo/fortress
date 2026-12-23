@@ -1,36 +1,19 @@
-// Workflow script: one batch of the compile-path ladder climb.
+// Workflow script: one batch of the compile-path ladder climb. Its manual, with the reason for each rule in force, is
+// explorations/coordinator/climb-batch-workflow.md. What must stay true of any change here, each with its reason, is in
+// explorations/reviews/workflow-redesign-2026-12-23/REPORT.md, section 2.
 //
-// What it does, stage by stage, and why: explorations/coordinator/climb-batch-workflow.md
-// (the manual) and explorations/coordinator/process-engineering/batch-redesign.md (the
-// practice it builds, with the evidence and the cost of each choice). A batch is a manifest
-// change and nothing else: the coordinator splices the block between the MANIFEST and END
-// MANIFEST lines from the batch's generator (explorations/compile-ladder/plan-<N>/manifest/)
-// and launches. Before the launch the coordinator builds the batch's one base build; each
-// rung worker makes its own worktree, seeded from it:
+// This file holds the order of the stages, the data that passes between them and what each returns. What each role is for
+// and how it works stands in files, batch-roles/, which the agents read themselves ("The briefs", below).
+//
+// A batch changes the block between the MANIFEST and END MANIFEST lines and nothing else: the coordinator splices it from
+// the batch's generator (explorations/compile-ladder/plan-<N>/manifest/), builds the batch's one base build, and launches:
 //   Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflow.js',
 //             args: {base: '<the full hash of the base>', baseBuild: '<the base build, a built worktree at that commit>'}})
 //
-// The shape since the redesign of 2026-10-08: each rung's worker does the rung from its goal, test first where a program can observe it (P-102);
-// its skeptic checks it and fixes what it finds, by the same practice; a judge rules only on a fix
-// the skeptic marks contested or on a rung it cannot fix, and a repair round runs only on
-// the judge's word; no second skeptic. Then the gather lands the approved rungs on main,
-// the merged-diff review and the gate run side by side, and the commit stage lands the
-// gate's tables, runs the microGPT walk check and pushes. The batch writes no skill text:
-// each rung's revival-change material goes into the batch's RECORD.md, and the standing
-// skill writer writes the skill from it after the landing, before a cold read
-// (explorations/reviews/skills-agenda-audit.md, "Proposed fix to the mechanism"). Every
-// agent is pinned to Opus but a judge's second ruling on the same rung or tree, which runs
-// on Fable (POSITIONS.md, "The judge's rulings."). Every prompt
-// points to the fortress-repo skill for how to build, test, run the old code, wait and
-// commit, and says only what the role does in this batch. No backticks and no non-ASCII
-// character anywhere in this file.
-//
-// Every agent() call goes through callAgent ("An agent that comes back with nothing"),
-// which runs a role again, up to two more times, when its agent returns nothing; a usage
-// or rate limit, or a rung worker, skeptic or judge that returns nothing after its
-// attempts, stops the run there and decides nothing, and resumeFromRunId with the same
-// script and args then runs that role again. A rung worker whose branch lacks its REPORT.md or
-// record.md counts as one that returned nothing (rungFilesMissing).
+// Each rung has a worker and then a skeptic, which mends what it finds. A judge rules only where the two cannot settle a
+// point. The gather brings the approved rungs onto main, the review and the gate run side by side on the merged code, and
+// the landing puts the results in place and pushes. Every agent runs on Opus but a judge's second ruling, which runs on
+// Fable. No backticks and no non-ASCII character anywhere in this file. tools/workflow-scenarios.js checks it.
 
 export const meta = {
   name: 'climb-batch-43b',
@@ -43,7 +26,7 @@ export const meta = {
     { title: 'Gather', detail: 'each approved rung applied to main in one commit with its record folded, the new ledger rows added through ledger.py, the rows it fixed closed' },
     { title: 'Review', detail: 'the merged diff, the skeptics\' fixes and the folded record read as a whole, once, beside the gate' },
     { title: 'Gate', detail: 'compileAll, the suites at four threads, testSpecData once a rung brings it, the atomic runs, the interpreter\'s suite on the compiled path, the checker count, and the distance stage beside them, reported and never red' },
-    { title: 'Commit', detail: 'the gate\'s tables landed, the microGPT walk check run, the batch checked for skill text it should not have written, main pushed to its three branches in one atomic push, the worktrees removed; no push while a step that cannot be undone is unlifted' },
+    { title: 'Commit', detail: 'the gate\'s tables landed, the two microGPT checks run, main pushed in one atomic push, the worktrees removed; no push while a step that cannot be undone is unlifted' },
   ],
 }
 
@@ -57,19 +40,12 @@ const FABLE = FABLE_MODEL // a judge's second ruling on the same rung or tree
 const judgeTier = (priorRuling) => priorRuling ? (FABLE_WEEK ? { model: FABLE, effort: 'high' } : { model: FABLE }) : { model: OPUS }
 const BASE = args && args.base
 if (!BASE) throw new Error('args.base is required: the commit every wip/ branch is cut from')
-// The batch's one base build (POSITIONS.md, "Nothing is built or run twice on the same code."): a
-// worktree at BASE that the coordinator built once before the launch. Every rung worktree is
-// seeded from it (tools/seed-worktree.sh), and the old code runs from it through
-// tools/old-fortress.sh, each rung with a private caches folder in its worktree's tmp/; nobody
-// builds, compiles or runs anything else in it.
+// The batch's one base build, a worktree at BASE that the coordinator built once before the launch: every rung's tree is
+// copied from it, and the old code runs from it. Nobody builds, compiles or runs anything else in it.
 const BASE_BUILD = args && args.baseBuild
 if (typeof BASE_BUILD !== 'string' || !/^\/[A-Za-z0-9._\/-]+$/.test(BASE_BUILD) || /\/$/.test(BASE_BUILD))
   throw new Error('args.baseBuild is required: the absolute path of the worktree at the base, built once before the launch (climb-batch-workflow.md, "Before the launch"), with no trailing slash, space or quote')
 const TOOLS = 'explorations/coordinator/tools'
-const SEED = BASE_BUILD + '/' + TOOLS + '/seed-worktree.sh'
-const OLD = BASE_BUILD + '/' + TOOLS + '/old-fortress.sh'   // runs the base's code from the base build
-const oldCaches = (rung) => rung.path + '/tmp/old-caches'   // a rung's private caches folder for the old code
-const PUSH_BRANCHES = ['claude/worker-brief-fable-vnnuv8', 'blinded-fable']   // every push of main goes to these too, in one atomic push (the fortress-repo skill's committing.md, "Pushing")
 const MAIN = '/home/user/fortress'
 const LEDGER = TOOLS + '/ledger.py'
 
@@ -170,34 +146,15 @@ const S_ENTRY = { id: 'S', slug: 'rung-cache-records-component-facts', path: '/h
 const RUNGS = [S_ENTRY]
 const BATCH_INTRO = "This run is climb batch 43b, run 2 of the record CLIMB-BATCH-43.md, on run 1's landed tree: one rung, S, the disk caches, two patch series on file, the second on the first. The rung applies them on what run 1 landed and proves them; it repairs no patch's design. If the second series fails, the first lands alone.\n\nThe runs that the section cites stand: run none of them again. The rung runs no whole suite, no demo and no second pass for the checker's speed: its edit of the checker is one counter and one table.\n\nOn a tree that holds the rung, the caches follow a new rule, and the manual still gives the old one. An entry counts where its record holds, by content. So touch forces no compile: change the text, or delete the program's record, analyzed_cache/P-*.rec. After an edit of a library source, fortress compile of that component is enough. fortress compile -debug repository 1 says why an entry did not count.\n\nEvery wait is under 240 s, and the call that waits is the only call of its message. No more than one 4 GB JVM of yours runs at a time.\n\nThe rung deletes four Java sources, and no step of the build removes the classes of a deleted source (R-1680). So the gather runs ant clean once in the main tree, after it has applied the rung and before anything is built there. It deletes the caches too, and the next build fills them again only by the library order. The rung deletes no test file: a suite whose count falls is a fault.\n\nFor the gate's agent alone, and only where its role is the whole gate, steps 1 to 9: two things beside those steps.\n\n1. Before step 3's copies, look into default_repository/caches/bytecode_cache/. It must hold fortress.AnyType.jar, fortress.CompilerBuiltin.jar, fortress.CompilerLibrary.jar, fortress.CompilerAlgebra.jar and CompilerSystem.jar. If one is missing, run the library order, whatever step 2's build printed: a repair's own build may have emptied the caches before yours.\n2. If tmp/gate-batch-43b/ holds the started- mark of another gate, that gate ran on other code, and your step 7 would find its one library and reuse it: a false green. So after your step 1 and before your step 2, move its outputs aside, with M the name of your own mark: G=tmp/gate-batch-43b; mkdir -p $G/before-$M && find $G -mindepth 1 -maxdepth 1 ! -newer $G/$M ! -name 'started-*' ! -name 'before-*' -exec mv -t $G/before-$M {} + ; mkdir -p $G/out. It moves only what is older than your mark, so a resumed launch can run it again without harm. Say in your result what it moved.\n\nA gate that runs again only the stages that a repair's files touch moves nothing: its step 7 needs the copies that stand there."
 // =========================== END MANIFEST ==================================
-// The lanes: one for each CPU (args.lanes, else this machine's 4), at the curator's word of 10:2x UTC
-// on 2026-12-21; how they run is at the scatter, below.
+// The lanes: one for each CPU (args.lanes, else this machine's 4); how they run is at the scatter, below.
 const LANES = (args && Number.isInteger(args.lanes) && args.lanes > 0) ? args.lanes : 4
 
 const BATCH_DIR = 'explorations/compile-ladder/climb-batch-' + BATCH
-const GATE_DIR = BATCH_DIR + '/gate'
-const SITES = 'explorations/compile-ladder/gate/distance-sites.tsv'   // the distance stage's per-site list, one path overwritten at each landing
-const SUITE_LIST = 'explorations/compile-ladder/gate/suite-compiled.tsv'   // the programs of tests/ that the gate's step 7 runs compiled, one path overwritten at each landing (P-103)
-const LOG_DIR = 'tmp/gate-batch-' + BATCH          // untracked: .gitignore ignores /tmp/
-const GATE_OUT = LOG_DIR + '/out'   // the gate writes here; the commit stage copies it to GATE_DIR
-// The one library's fourteen jars as the landed build compiled them: the gate copies testFast's onelibrary track's caches
-// here before testSystem deletes ProjectFortress/test-caches/, and the commit stage's compiled microGPT check (step 0b,
-// tools/mg-compiled.sh) reads them from its work folder's parent (compile-ladder/plan-41/gate-step.md).
-const ONELIB_JARS = LOG_DIR + '/onelib-jars'
-const SPEC_PDF = MAIN + '/tmp/gather/fortress-batch-' + BATCH + '.pdf'   // the gather's build of the specification, which the commit stage takes when no later commit changes Specification/
-// A repair's build of the specification on the merged tree, kept as the gather keeps its own, which the commit stage
-// takes when no commit after the repair's changes Specification/: climb batch 33b's review repair removed its build and
-// kept no PDF, and the commit stage built the same text again (reviews/batch-33b-review.md, section 6 and process finding 6).
-const repairPdf = (kind) => MAIN + '/tmp/repair-' + kind + '/fortress-batch-' + BATCH + '.pdf'
+const LOG_DIR = 'tmp/gate-batch-' + BATCH   // the gate's logs, and its results in out/ there; the landing copies them into BATCH_DIR
+const PLAN_SECTIONS = ['Pavol\'s answers, in the order they are needed', 'Off the path, parked']   // PLAN.md's two headings for his items
 
-// The disk free on /home/user that the run needs before its scatter, in GiB: 1.5 a rung and 4 for the
-// main tree. A rung worktree is seeded at about 206 MB (the skill's worktrees.md) and grows with its
-// builds, its test runs and the old code's private caches: du -sh gave 0.28 to 1.1 G each in climb
-// batch 27's agents. The main tree's stages write the gather's builds and demos, the gate's
-// TEST-RESULTS and step 7's copies of the caches, and the specification's build. Climb batch
-// 27 started its ten rungs without that margin: the allowance ran out (31 MB to 443 MB free through
-// the batch), rungs S and T never started, and other stages skipped their measures (its RECORD.md,
-// "Not landed"; PLAN.md item 68). The figures are the coordinator's of 2026-11-07, after that batch.
+// The disk free on /home/user that the run needs before its scatter, in GiB: 1.5 a rung and 4 for the main tree. A rung's
+// tree starts at about 0.2 G and grew to 1.1 in climb batch 27, which started without this margin and ran out.
 const DISK_FLOOR_G = { perRung: 1.5, mainTree: 4 }
 
 // The scatter order: longest expected worker first. Manifest order is kept for the gather.
@@ -215,533 +172,233 @@ RUNGS.forEach(r => {
   if (!/^\/[A-Za-z0-9._\/-]+$/.test(r.path) || r.branch !== 'wip/' + r.slug) throw new Error('rung ' + r.id + ': path must be an absolute path and branch wip/<slug>')
   for (const field of ['briefing', 'checks']) {
     if (!Array.isArray(r[field]) || !r[field].length) throw new Error('rung ' + r.id + ': ' + field + ' is required, a list of keys that is not empty')
-    const bad = Array.isArray(r[field]) ? r[field].filter(q => !keyOk(q)) : [String(r[field])]
+    const bad = r[field].filter(q => !keyOk(q))
     if (bad.length) throw new Error('rung ' + r.id + ': ' + field + ' is a list of strings, none empty or opening with -, and none holding a double quote, a backtick, a dollar sign, a backslash or a newline, since each is rendered in double quotes: ' + bad.join(' | '))
   }
-  const stray = (Array.isArray(r.checks) ? r.checks : []).filter(q => !(Array.isArray(r.briefing) && r.briefing.includes(q)))
+  const stray = r.checks.filter(q => !r.briefing.includes(q))
   if (stray.length) throw new Error('rung ' + r.id + ': checks is a sub-list of briefing, and these keys are not in the briefing: ' + stray.join(' | '))
-  if (Array.isArray(r.briefing) && (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length)) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
+  if (!Array.isArray(r.reasons) || r.reasons.length !== r.briefing.length) throw new Error('rung ' + r.id + ': reasons holds one line per briefing key, in order')
 })
 const keysOf = (r, field) => Array.isArray(r[field]) ? r[field] : []
-const lookupCommand = (keys) => ['        ' + LOOKUP_TOOL + ' \\'].concat(keys.map((q, i) => '            "' + q + '"' + (i < keys.length - 1 ? ' \\' : '')))
-const SEARCH_FIRST = 'the record (explorations/coordinator/INDEX.md, FACTS.md, POSITIONS.md, the gap ledger through ' + LEDGER + ' find, and the maps under explorations/coordinator/map/)'
-// What {{LOOKUP}} stands for: the command that prints a rung's briefing, or the slice of it that a check needs.
-const lookupText = (keys) => lookupCommand(keys).join('\n')
-const MORE_PARTS = 'Output that ends by naming a next part is continued by the same command with --part 2, then 3, until it says it printed the last, each part in a call of its own: two parts in one call pass the 30,000 characters past which the tool saves the output to a file, and climb batch 26\'s rung S, which printed its parts 2 and 3 together, then read them only by grep.'
+const lookupCommand = (keys) => ['    ' + LOOKUP_TOOL + ' \\'].concat(keys.map((q, i) => '        "' + q + '"' + (i < keys.length - 1 ? ' \\' : ''))).join('\n')
 
-// The worker's briefing, read whole as its first step after making its worktree: the
-// agents were not trained on Fortress, and the briefing is in-context learning
-// (POSITIONS.md, "The mission briefing.").
+// ---------------------------------------------------------------------------
+// The briefs. What a role is for, what is at stake and the rules that hold for it stand in files, batch-roles/<role>.md,
+// with every-role.md for all of them and main-tree.md for those that work in the main tree. The agent reads them itself,
+// from the main tree, since a script reads no file. So a corrected file reaches the agents that start later in a run, and a
+// resume still finds the finished ones by their unchanged messages (the study of 2026-12-23, section 8.10; correct a file
+// only by a commit, and never while the gather works in the main tree). This script makes the message: the files' names,
+// the values of the run as shell variables, which the files use by name, and the results of the stages before. Nothing in
+// it may hang on which of two agents ended first, or a resume would run finished work again.
+// ---------------------------------------------------------------------------
 
-// The checks slice of a briefing, read first by the skeptic, a judge and a repair round on
-// one rung (rungs = [rung]), or by a repair on the merged tree for the rungs its ruling names.
-function sliceStep(rungs, where, lead) {
-  const sliced = rungs.filter(r => keysOf(r, 'checks').length)
-  const one = rungs.length === 1
-  const open = lead || 'Before anything else,'
-  if (!sliced.length) return [open + ' search ' + SEARCH_FIRST + ' for the decisions and ledger rows ' + (one ? 'this rung rests on' : 'the rungs rest on') + ', before the tree.']
-  return [
-open + ' run ' + (sliced.length > 1 ? 'these commands' : 'this command') + ' in ' + where + ' and read all ' + (sliced.length > 1 ? 'they print' : 'it prints') + ': the part of ' + (one ? 'the rung\'s briefing' : 'each rung\'s briefing') + ' that a check of it needs, the decisions and ledger rows it rests on and the specification\'s sections and code it is checked against, each whole. ' + MORE_PARTS,
-'',
-...[].concat.apply([], sliced.map((r, i) => (i ? [''] : []).concat(one ? [] : ['        # ' + r.id]).concat(lookupCommand(keysOf(r, 'checks'))))),
-'',
-  ]
-}
-
-// The run's directory, found by an agent's own label, and the two jq programs that list a
-// transcript's steps and print one call. They were tried on climb batch 8's transcripts (run
-// wf_603242ca-111) and batch 9's (wf_f747fd3e-9e4).
-const runDirLine = (label) => '    D=$(dirname "$(ls -t ~/.claude/projects/*/*/subagents/workflows/*/agent-*.meta.json | xargs grep -lE \'"description":"' + label + '(:attempt[0-9]+)?"\' | head -1)")'
-const transcriptsLine = (labels) => '    grep -lE \'"description":"(' + labels.join('|') + ')(:attempt[0-9]+)?"\' $(ls -tr "$D"/agent-*.meta.json) | sed \'s/[.]meta[.]json$/.jsonl/\''
-const JQ_LIST = 'select(.type == "assistant") | .timestamp as $t | .message.content[]? | select(.type == "tool_use") | select(.name == "Edit" or .name == "Write" or (.name == "Bash" and (.input.command | test("git (commit|stash)|junit|harness|nohup|wait_for|fortress compile|compileAll|ant ")))) | [$t[11:19], .id[-6:], .name, ((.input.command // .input.file_path) | gsub("[[:space:]]+"; " ") | .[0:150])] | join("  ")'
-const JQ_CALL = 'select(.message.content | type == "array") | .timestamp as $t | .message.content[] | select((.type == "tool_use" and (.id | endswith($id))) or (.type == "tool_result" and (.tool_use_id | endswith($id)))) | $t[11:19] + "  " + (if .type == "tool_use" then (.input.command // .input.file_path // (.input | tostring)) else (.content | if type == "array" then map(.text // "") | join("\\n") else . end) end)'
-const JQ_LINES = [
-'    jq -r \'' + JQ_LIST + '\' T',
-'    jq -r --arg id ID \'' + JQ_CALL + '\' T | head -80',
+const ROLE_FILES = 'explorations/coordinator/batch-roles/'
+const json = (x) => JSON.stringify(x, null, 2)
+const shellWord = (v) => /^[A-Za-z0-9._\/:@%+=,-]+$/.test(v) ? v : '\'' + String(v).replace(/'/g, '\'\\\'\'') + '\''
+const waitingLines = (name) => [
+'A command that takes more than two minutes runs detached, as the skill\'s session.md, "Long commands", gives it, and you wait for it with that section\'s wait_for. Send each wait alone, as the only call of its message: calls sent together hold your turn past the five minutes that your prompt cache lives.',
 ]
-const reId = (id) => id.replace(/[^A-Za-z0-9]/g, '.')
-
-// ---------------------------------------------------------------------------
-// The head every role's brief opens with. Agents share the prompt cache only for the system
-// prompt and tools, and the first message only when the whole prompt is identical (FACTS.md,
-// "The Workflow harness runs two agents at once on this box"), so a head shared byte for byte
-// saves nothing, and each role is given only what it needs. What every agent needs to know of
-// how to work here is the fortress-repo skill's, which CLAUDE.md has every agent load
-// (POSITIONS.md, "The skills are written for a reader new to the repository ..."): the head
-// points there and does not repeat it.
-// ---------------------------------------------------------------------------
-
-// The texts of the roles are files under explorations/coordinator/batch-roles/, one for each role and one for all of them.
-// A brief names its files and gives the values of the names that they use; the agent reads the files itself, from the
-// main tree, since a script reads none. So a file corrected while a run goes on reaches the agents that start later, and
-// a resume still finds the finished ones by their unchanged briefs. In a file, {{NAME}} stands for a value, and the lines
-// between "when" and "end" hold for the cases named there.
-const ROLE_FILES = MAIN + '/explorations/coordinator/batch-roles/'
-function fromFiles(files, values) {
+const rungTable = RUNGS.length + ' rungs, at most ' + Math.min(LANES, RUNGS.length) + ' of their agents running at a time:'
+// title: what the agent is; name: its own, for its waits and marks; files; values: name -> text; parts: [heading, text] each.
+function brief(title, name, files, values, parts) {
+  const given = Object.assign({ BATCH, BASE, BASE_BUILD }, values)
   return [
-'Your brief is in files of the main tree. Before anything else, read each of them whole, in this order; together with this message they are all your instructions:',
+'# Fortress climb batch ' + BATCH + ': ' + title,
 '',
-...files.map(([f, c]) => '- ' + ROLE_FILES + f + ', your case: ' + c),
+'You are an agent of a climb batch of the Fortress revival. Fortress is an experimental language that Sun Labs designed from 2003 to 2012 and left unfinished, and this project finishes it. Load the fortress-repo skill first, as CLAUDE.md asks. Then read these files whole. With this message they are your instructions:',
 '',
-'{{NAME}} in them stands for the text that this message gives below under === NAME ===. The lines between <!-- when A, B --> and <!-- end --> are for you only where your case in that file is one of those named.',
+...['every-role.md'].concat(files).map(f => '- ' + MAIN + '/' + ROLE_FILES + f),
 '',
-...[].concat.apply([], Object.keys(values).map(k => ['=== ' + k + ' ===', values[k]])),
-'=== END ===',
+'They name the values of this run as shell variables. Put this line at the head of each Bash call that uses one:',
+'',
+'    export ' + Object.keys(given).map(k => k + '=' + shellWord(given[k])).join(' '),
+'',
+...waitingLines(name),
+'',
+'## This batch',
+'',
+BATCH_INTRO,
+'',
+rungTable,
+'',
+...RUNGS.map(r => '- ' + r.id + ', ' + r.branch + ' in ' + r.path + ': ' + r.blurb),
+'',
+'The batch\'s record is ' + BATCH_RECORD + '; you have here what you need of it.',
+...[].concat.apply([], parts.filter(Boolean).map(([h, t]) => ['', '## ' + h, '', t])),
 '',
   ].join('\n')
 }
-const everyRole = (role) => ({ ROLE: role, BATCH, BATCH_INTRO, RUNG_COUNT: RUNGS.length, AGENTS: Math.min(LANES, RUNGS.length), RUNG_TABLE:
-  RUNGS.map(r => '- ' + r.id + ', slug ' + r.slug + ', worktree ' + r.path + ', branch ' + r.branch + ': ' + r.blurb).join('\n'), BASE, BASE_BUILD, BATCH_RECORD })
-const brief = (role, files, values) => fromFiles([['every-role.md', 'all']].concat(files), Object.assign(everyRole(role), values))
-const json = (x) => JSON.stringify(x, null, 2)
-const pointsOf = (rung) => (rung.pointsToReport || []).map(p => '- ' + p).join('\n')
 
-// ---------------------------------------------------------------------------
-// The rung worker.
-// ---------------------------------------------------------------------------
+const rungValues = (rung) => ({ RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, BRANCH: rung.branch })
+const sectionPart = (rung) => ['The section of the batch\'s record: ' + rung.id + ', ' + (rung.title || rung.slug), rung.section]
+const pointsPart = (rung) => ['The rung\'s points to report', (rung.pointsToReport || []).map(p => '- ' + p).join('\n') || 'None is named.']
+const briefingPart = (rung, field) => ['Your briefing', 'Run this in ' + rung.path + ' and read all that it prints:\n\n' + lookupCommand(rung[field])
+  + (field === 'briefing' ? '\n\nWhy each entry is there:\n\n' + rung.briefing.map((k, i) => '- ' + k + ': ' + rung.reasons[i]).join('\n') : '')]
 
-// The paths neither the checker count nor the distance stage reads: both run the compiler's
-// phase order over the library (tools/checker-count/WorldFlip.java,
-// tools/distance/DistanceMulti.java call Shell.compilerPhases), which reads no test, text or
-// record and runs no code of walk's evaluator or natives or of the test harness (FACTS.md,
-// "The checker-count and distance stages read only the compiler's phases ...").
-const STAGE_BLIND = ['explorations/', 'Specification/', 'Documentation/', 'ProjectFortress/tests/', 'ProjectFortress/*_tests/',
-  'ProjectFortress/src/com/sun/fortress/tests/', 'ProjectFortress/src/com/sun/fortress/interpreter/evaluator/', 'ProjectFortress/src/com/sun/fortress/interpreter/glue/']
-const STAGE_BLIND_TEXT = STAGE_BLIND.slice(0, -1).join(', ') + ' or ' + STAGE_BLIND[STAGE_BLIND.length - 1]
-
-const COUNT_RUN = TOOLS + '/checker-count/run.sh'
-const DIST_RUN = TOOLS + '/distance/run.sh'
-const DIST_COMPARE = TOOLS + '/distance/compare.sh'
-const SUITE_RUN = TOOLS + '/suite-compiled/run.sh'   // the gate's step 7, and a rung's step 10
-const LANDED_TABLES = 'the last landed gate\'s tables: checker-count.txt and distance.txt in the newest explorations/compile-ladder/climb-batch-*/gate/, and the per-site list ' + SITES
-
-// The checker count and the distance, for a rung. Its before is the landed tables (POSITIONS.md,
-// "No re-measuring what the record holds."); its after runs once, on its final code, with no
-// partial run before it (climb batch 9's review, finding 4; batch 10's rung G ran one anyway).
-
-// How a worker and a skeptic write their reports, by the curator's decision of 2026-12-08, 20:55 UTC: Claude Code's
-// Write tool refuses every subagent's write of a .md file whose name starts with REPORT, SUMMARY, FINDINGS or
-// ANALYSIS, in any letter case, 186 of 186 from 2026-09-20 to 2026-12-08; it never refused record.md, and it refused
-// none of 257 Bash writes (process-engineering/report-file-refusal-2026-12-08.md, sections 2 and 3.1). The rule dates
-// from climb batch 24 (reviews/batch-24-review.md, finding 5).
-const BY_HEREDOC = 'through a Bash heredoc or a script, not the Write tool: Claude Code\'s Write tool refuses every subagent\'s write of a .md file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case (\'Subagents should return findings as text, not write report files.\'), and it has refused no write through Bash'
-
-// Two rules for a row that a worker, a skeptic or the review writes (reviews/batch-36b-review.md, process findings 3
-// and 4): the CONTESTED status only after the rules that might settle the case are read against it, and a whole new
-// line that widens a claim only after a search of the open rows for its new words.
-const ROW_RULES = 'Before a row is filed CONTESTED, its notes name the reading on which its case\'s own answer turns and the rules that might settle it, each read against the case, among them the sentence of Specification/basic/components/source-code.tex, "Import Statements", that the declarations a component declares or imports must satisfy the overloading rules; where one settles the case, the row is NEGATIVE-VERIFIED, and its notes name the part that stays open (climb batch 36b filed rows 1150 and 1151 CONTESTED where the text settled each case). Before a row\'s whole new line widens its claim, a case or a cause added, run ' + LEDGER + ' find --open on the new words: an open row it prints that holds the added case or cause keeps it, and the new line names that row in place of taking it (climb batch 36b\'s rung F widened row 579 into row 1000\'s cause).'
-
-// mode: 'first' (the first pass), 'resume' (after a judge ruled that a stop is none), 'repair'
-// (after a judge's ruling on a refusal or a contested fix).
-// mode: 'first' (the first pass), 'resume' (after a judge ruled that a stop is none), 'repair' (after a judge's ruling).
-const rungBrief = (rung, mode, round) => brief('rung worker', [['rung-worker.md', mode + (rung.testIsStage ? '-stage' : '')]].concat(round ? [['repair-round.md', round.kind]] : []),
-  Object.assign({ RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, LOOKUP: lookupText(keysOf(rung, mode === 'repair' ? 'checks' : 'briefing')), POINTS: pointsOf(rung) }, round ? { DECISION: json(round.decision) } : {}))
-
-// The rung's own section, and the worker's briefing reasons, at the end of a worker's brief.
-function rungTail(rung, withReasons) {
-  const lines = ['', '## Your rung: ' + rung.id + ' - ' + rung.title, '', 'SLUG is ' + rung.slug + '. WORKTREE is ' + rung.path + ', branch ' + rung.branch + '.', '', rung.section, '']
-  if (withReasons && keysOf(rung, 'briefing').length) {
-    lines.push('**Your briefing, entry by entry.** Step 2\'s command prints these entries in this order. Each line names an entry, then says why it is there and what you do with it.')
-    rung.briefing.forEach((k, i) => lines.push('- ' + k + ': ' + rung.reasons[i]))
-    lines.push('')
-  }
-  return lines.join('\n')
+// round: null for the first pass; { kind, decision } after a judge: 'stop', where a stop was ruled to be none and the worker
+// goes on, 'contested' or 'refusal' for a repair round.
+function rungBrief(rung, round) {
+  const call = round && (round.kind === 'stop' ? 'You go on after a stop: the judge ruled that the step you stopped at is yours to take.' : 'You repair: the skeptic ' + (round.kind === 'refusal' ? 'refused this rung' : 'marked repairs of its own as contested') + ', and the judge ordered one round.')
+  return brief('rung worker for ' + rung.id, 'rung-' + rung.id, ['rung.md', 'rung-new.md'], rungValues(rung), [
+    round && ['What you are called for', call + ' The ruling:\n\n' + json(round.decision)],
+    rung.testIsStage && ['Its test is a stage', 'This rung\'s test is the checker count or the distance: rung-new.md, at its end.'],
+    briefingPart(rung, round && round.kind !== 'stop' ? 'checks' : 'briefing'), sectionPart(rung), pointsPart(rung)])
 }
+const skepticBrief = (rung, worker) => brief('skeptic for ' + rung.id, 'skeptic-' + rung.id, ['skeptic.md'], rungValues(rung), [
+  briefingPart(rung, 'checks'), sectionPart(rung), pointsPart(rung), ['What the worker returned', 'Its own account, a claim and no evidence:\n\n' + json(worker)]])
 
-// ---------------------------------------------------------------------------
-// The skeptic, which checks the rung and fixes what it finds (the curator, 2026-10-08:
-// "just allowing Skeptic to fix the things that it discovers and then a judge just rules on
-// that fix"). In batch 10 the three refusals cost 1.75M of 6.26M, a judge, a repair worker and
-// a second skeptic each, for defects the first skeptic had already measured, and the second
-// skeptics found nothing new but two citations (process-engineering/checking-roles-cost.md,
-// sections 1 and 4; reviews/batch-10-review.md, section 4). The skeptic already holds the
-// context: it fixes, test first where a program can observe the goal, builds its own fix once (a new code state, which POSITIONS.md,
-// "Nothing is built or run twice on the same code.", allows), and a judge rules only on a fix
-// it marks contested or on a rung it cannot fix. process-engineering/batch-redesign.md,
-// "The skeptic that fixes".
-// ---------------------------------------------------------------------------
-
-// What a skeptic runs to check, and what it builds: nothing, until its own fix.
-
-const skepticBrief = (rung, worker) => brief('skeptic', [['skeptic.md', (rung.testIsStage ? 'stage' : 'plain') + (rung.writesState ? '-state' : '')]],
-  { RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, SECTION: rung.section, POINTS: pointsOf(rung), LOOKUP: lookupText(keysOf(rung, 'checks')), WORKER_RESULT: json(worker) })
-
-// ---------------------------------------------------------------------------
-// The judge. Called only on a contested fix, a refusal, a worker that stopped, a blocking
-// review or a red gate. Its first ruling on a rung or on the merged tree runs on Opus, a second
-// on the same one on Fable (judgeTier). It does not build or test. Its brief carries what it
-// rules on and points to the files for the rest: in batch 10 a judge's brief carried the
-// worker's whole result and the skeptic's verdict, two thirds of its 61K tokens, of which it
-// used about 30% (checking-roles-cost.md, section 2).
-// ---------------------------------------------------------------------------
-
-function judgeBrief(kind, rung, worker, verdict, extra) {
-  return brief('judge', [['judge.md', kind]], Object.assign(rung ? { RUNG: rung.id, SLUG: rung.slug, WORKTREE: rung.path, SECTION: rung.section, LOOKUP: lookupText(keysOf(rung, 'checks')) } : {}, {
-    contested: () => ({ CONTESTED: json(verdict.contested || []), WORKER_DECISIONS: json(worker.decisions || []) }),
-    refusal: () => ({ REFUSAL: json({ refusalReason: verdict.refusalReason, findings: verdict.findings, fixes: verdict.fixes }) }),
-    stop: () => ({ STOP: json({ stopReason: worker.stopReason, decisions: worker.decisions, summary: worker.summary }) }),
-    review: () => ({ ESCALATED: json(extra) }),
-    gate: () => ({ ESCALATED: json(extra) }),
-  }[kind]()))
+const JUDGE_CALLS = {
+  contested: ['Contested repairs: rule on each of these.', (worker, verdict) => ({ contested: verdict.contested || [], workerDecisions: (worker && worker.decisions) || [] })],
+  refusal: ['A refusal: the skeptic says that the rung cannot be mended here.', (worker, verdict) => ({ refusalReason: verdict.refusalReason, findings: verdict.findings, fixes: verdict.fixes })],
+  stop: ['A stop: is the step one that cannot be undone, or one against a decision on record?', (worker) => ({ stopReason: worker.stopReason, decisions: worker.decisions, summary: worker.summary })],
 }
-
-// The repair round on a rung, after a judge's ruling: a worker's brief with the ruling.
-// No second skeptic follows it: its own test first where one applies, the merged-diff review, which reads every
-// commit after the worker's, and the gate check it (batch-redesign.md, "No second skeptic").
-
-const STATE_SCHEMA_POINTS = { type: 'array', description: 'every point to report reached: the kinds of change the curator reviews after the landing, from the rung\'s list or another of that kind; empty if none',
-  items: { type: 'object', properties: {
-    rung: { type: 'string', description: 'the rung id; may be empty in a rung\'s own result' },
-    point: { type: 'string', description: 'the point, in the words of the list where it is on it' },
-    evidence: { type: 'string', description: 'file:line, or the command and its line' },
-    holdsPush: { type: 'boolean', description: 'true only for a step taken that cannot be undone, or that acts against a decision on record: it holds the push until the curator lifts it, or a repair on the merged tree settles one that can be undone; false for every reversible point' },
-    cannotBeUndone: { type: 'boolean', description: 'with holdsPush true: true for a step that cannot be undone, which only the curator lifts; false for a step against a decision on record that a later commit can take back, which a repair on the merged tree can settle. false with holdsPush false' },
-  }, required: ['point', 'evidence', 'holdsPush', 'cannotBeUndone'] } }
-
-const RUNG_SCHEMA = {
-  type: 'object',
-  properties: {
-    slug: { type: 'string' },
-    landed: { type: 'boolean', description: 'true if the edit is in place and its test passes, or, where no program can observe its goal, its proof shows the goal met' },
-    stopped: { type: 'boolean', description: 'true only if the rung met a step it could not take because it cannot be undone or acts against a decision on record' },
-    stopReason: { type: 'string', description: 'empty unless stopped' },
-    filesChanged: { type: 'array', items: { type: 'string' }, description: 'path:line-range per changed source file, and the new test files' },
-    historicalFiles: { type: 'array', items: { type: 'string' }, description: 'files of the original 2012 tree the rung edits, for the commit message; empty if none' },
-    recordedFailure: { type: 'string', description: 'the harness command and the two to five lines of its run on the base\'s code that show the test failing, with the call\'s time; where no program can observe the rung\'s goal, none, and what shows the goal met' },
-    recordedPass: { type: 'string', description: 'the harness command and the verdict line of the test\'s last run on the edit' },
-    precedentSearch: { type: 'string', description: 'what the team already did here, by citation, and which precedent was followed' },
-    decisions: { type: 'array', items: { type: 'string' }, description: 'each choice made among ways: what was chosen, the ways not taken, and the evidence' },
-    defectHomes: { type: 'array', items: { type: 'string' }, description: 'one line per measured defect: the defect, its home (1, 2 or 3) and where it is' },
-    newRows: { type: 'array', items: { type: 'string' }, description: 'the placeholders of the new rows record.md holds (NEW-<rung>-<n>), each with its claim\'s first words' },
-    rowsClosed: { type: 'array', items: { type: 'string' }, description: 'each row the rung fixes, with the test that closes it' },
-    notDone: { type: 'array', items: { type: 'string' } },
-    pointsReached: STATE_SCHEMA_POINTS,
-    forCurator: { type: 'array', items: { type: 'string' }, description: 'every item the rung leaves open, after the test of the brief\'s "Points to report", one entry each, opening with its kind (fork, ask, settled fix or form), with its evidence as file:line; empty if none' },
-    summary: { type: 'string', description: 'at most 15 lines of prose' },
-  },
-  required: ['slug', 'landed', 'stopped', 'filesChanged', 'recordedFailure', 'decisions', 'pointsReached', 'summary'],
-}
-
-const SKEPTIC_SCHEMA = {
-  type: 'object',
-  properties: {
-    slug: { type: 'string' },
-    verdict: { type: 'string', enum: ['approved', 'contested', 'refused'], description: 'approved: right with your fixes, none contested; contested: right with your fixes, one or more contested; refused: it cannot be fixed here' },
-    refusalReason: { type: 'string', description: 'empty unless refused: the one thing that must change' },
-    missing: { type: 'array', items: { type: 'string' }, description: 'each of REPORT.md and record.md that the worker\'s head lacks, as the first step\'s line prints it MISSING; empty when both are there. A file named here means you returned at once, with nothing checked, fixed or committed' },
-    fixes: { type: 'array', description: 'every commit of yours that changes the rung, corrections included', items: { type: 'object', properties: {
-      commit: { type: 'string' },
-      finding: { type: 'string', description: 'what was wrong, with file:line' },
-      kind: { type: 'string', enum: ['correction', 'defect'], description: 'correction: report, record, citation, test or row; defect: a fix of the change itself' },
-      settledBy: { type: 'string', description: 'for a settled fix, the sentence of the section, the specification or a decision on record that settles it, at file:line; empty for a contested one' },
-      test: { type: 'string', description: 'for a defect, the test or assertion with its failing line on the worker\'s head and its passing line, each with its command; where no program can observe the fix\'s goal, none, and what shows the fix right' },
-      paths: { type: 'array', items: { type: 'string' } },
-    }, required: ['commit', 'finding', 'kind', 'paths'] } },
-    contested: { type: 'array', description: 'each contested fix, for the judge; empty if none', items: { type: 'object', properties: {
-      commit: { type: 'string' },
-      finding: { type: 'string' },
-      why: { type: 'string', enum: ['worker-argued', 'unsettled', 'beyond-the-rung'] },
-      workerArgument: { type: 'string', description: 'the worker\'s argument for what the fix changes, cited from REPORT.md or its decisions' },
-      skepticArgument: { type: 'string' },
-    }, required: ['commit', 'finding', 'why', 'workerArgument', 'skepticArgument'] } },
-    failureWasRecorded: { type: 'boolean', description: 'whether the worker\'s transcript shows its test failing through the harness on the base\'s code before the edit was built, and then passing; false where no program can observe the rung\'s goal' },
-    differentialsRun: { type: 'array', items: { type: 'string' }, description: 'your own programs: program, walk answer, compiled answer, old against new; both thread columns where the rung writes state' },
-    findings: { type: 'array', items: { type: 'string' } },
-    pointsReached: STATE_SCHEMA_POINTS,
-    forCurator: { type: 'array', items: { type: 'string' }, description: 'every item the rung leaves open, after the test of the brief\'s "Points to report", one entry each, opening with its kind (fork, ask, settled fix or form), with its evidence as file:line; empty if none' },
-    leftForGather: { type: 'array', items: { type: 'string' }, description: 'for the gather: a correction you could not make on the branch, or a program to run on the merged tree, with its path, its command, the answer that shows the defect gone and the row it bears on; empty if none' },
-    skepticText: { type: 'string', description: 'the single word committed once SKEPTIC.md is committed' },
-    headJudged: { type: 'string', description: 'the head the worker left, before your first commit' },
-    headAfter: { type: 'string', description: 'the head after your last commit' },
-    earlierLaunch: { type: 'object', description: 'only where you took over an earlier launch of this role whose SKEPTIC.md is committed on the branch: its checking as that file and JUDGE.md record it, for the batch\'s result; omit it where no earlier launch wrote SKEPTIC.md', properties: {
-      verdict: { type: 'string', enum: ['approved', 'contested', 'refused'], description: 'the verdict its SKEPTIC.md records' },
-      fixes: { type: 'integer', description: 'the fix commits its SKEPTIC.md lists' },
-      contested: { type: 'integer', description: 'those of them it marked contested' },
-      judge: { type: 'string', enum: ['stands', 'repair', 'drop', 'stop', 'none'], description: 'the decision of the ruling JUDGE.md records on those contested fixes or that refusal; none where JUDGE.md holds no such ruling' },
-      reverted: { type: 'integer', description: 'the contested fixes that ruling reverted' },
-      evidence: { type: 'string', description: 'the commits of SKEPTIC.md and of JUDGE.md on the branch, and the lines that state the verdict and the decision' },
-    }, required: ['verdict', 'fixes', 'contested', 'judge', 'evidence'] },
-    summary: { type: 'string' },
-  },
-  required: ['slug', 'verdict', 'fixes', 'contested', 'failureWasRecorded', 'differentialsRun', 'pointsReached', 'headJudged', 'summary'],
-}
-
-// The earlier launch's checking that a skeptic returns where it took over that launch's SKEPTIC.md, or null.
-function earlierLaunch(verdict) {
-  const e = verdict && verdict.earlierLaunch
-  if (!e || typeof e !== 'object' || ['approved', 'contested', 'refused'].indexOf(e.verdict) < 0) return null
-  const n = (x) => (typeof x === 'number' && x >= 0) ? Math.floor(x) : 0
-  return { verdict: e.verdict, fixes: n(e.fixes), contested: n(e.contested),
-    judge: ['stands', 'repair', 'drop', 'stop'].indexOf(e.judge) >= 0 ? e.judge : 'none', reverted: n(e.reverted), evidence: String(e.evidence || 'no evidence given') }
-}
-
-const JUDGE_SCHEMA = {
-  type: 'object',
-  properties: {
-    kind: { type: 'string' },
-    decision: { type: 'string', enum: ['stands', 'repair', 'drop', 'stop'], description: 'stands: the rung lands as the branch now holds it; repair: one repair round carries out the instructions; drop: the rung\'s approach is wrong, it does not land; stop: a fork reserved for the curator, it does not land' },
-    rulings: { type: 'array', description: 'on contested fixes: one per fix', items: { type: 'object', properties: {
-      commit: { type: 'string' }, ruling: { type: 'string', enum: ['uphold', 'revert'] }, revertCommit: { type: 'string', description: 'the commit of your revert; empty when upheld' }, why: { type: 'string' },
-    }, required: ['commit', 'ruling', 'why'] } },
-    instructions: { type: 'array', items: { type: 'string' }, description: 'numbered steps for the repair round, each with the file:line it rests on; empty unless repair' },
-    ruling: { type: 'string', description: 'which claims of each side were right and wrong, by citation' },
-    forCurator: { type: 'array', items: { type: 'string' }, description: 'what you leave open, after the test of the brief\'s "Points to report", each opening with its kind: a fork with its ways and costs, an ask, a settled fix not made, a question of form; empty if nothing' },
-    summary: { type: 'string', description: 'at most 10 lines' },
-  },
-  required: ['kind', 'decision', 'instructions', 'ruling', 'summary'],
-}
-
-// The merged-diff review's judge has the decision land (POSITIONS.md, "A tests-only repair does
-// not rerun the gate."): a ruling settled by tests and records only does not hold the batch for
-// a repair; its steps go to the next batch, listed for the curator.
-const LAND_RULE = 'You have a decision land beside repair, drop and stop: decide land when every finding you uphold is settled by tests and records only, test files of the corpora and files under explorations/, with no source, library, checker, interpreter or specification file changed. Then no repair runs: the batch lands on its gate, and your numbered instructions, written as for a repair worker, go to the next batch with the findings you uphold, listed for the curator. A finding whose settlement needs any other file is a repair, and so is a ruling that mixes the two.'
-const REVIEW_JUDGE_SCHEMA = Object.assign({}, JUDGE_SCHEMA, {
-  properties: Object.assign({}, JUDGE_SCHEMA.properties, {
-    decision: { type: 'string', enum: ['repair', 'land', 'drop', 'stop'], description: 'repair: a repair on the merged tree carries out the instructions; land: every finding upheld is settled by tests and records only, the batch lands on its gate and the instructions go to the next batch; drop: a rung\'s approach is wrong; stop: a fork reserved for the curator' },
-    instructions: { type: 'array', items: { type: 'string' }, description: 'numbered steps, each with the file:line it rests on: for the repair on repair, for the next batch on land; empty otherwise' },
-  }),
-})
-
-const GATE_JUDGE_SCHEMA = Object.assign({}, JUDGE_SCHEMA, {
-  properties: Object.assign({}, JUDGE_SCHEMA.properties, {
-    decision: { type: 'string', enum: ['repair', 'drop', 'stop'], description: 'repair: a repair on the merged tree carries out the instructions; drop: a rung\'s approach is wrong; stop: a fork reserved for the curator' },
-  }),
-})
-
-// ---------------------------------------------------------------------------
-// For the curator. Every item a rung's worker, skeptic or judge, the gather, the review or a
-// merged-tree judge marks for the curator becomes an entry of PLAN.md, under one of the two
-// sections named below (PLAN.md's own headings). The gather routes the rungs' items, the review
-// its own and any the gather missed, a repair on the merged tree its judge's. Nothing waits on
-// them: an item not in PLAN.md is logged and carried in the result for the coordinator.
-// ---------------------------------------------------------------------------
-
-const PLAN_SECTIONS = ['Pavol\'s answers, in the order they are needed', 'Off the path, parked']
-const PLAN_RULE = 'Each item for the curator becomes an entry of explorations/coordinator/PLAN.md: under the heading "' + PLAN_SECTIONS[0] + '" when it asks for a decision or an answer before work on the path can go on, in the group of the phase it must come before; under "' + PLAN_SECTIONS[1] + '" otherwise. The entry says in one or two plain sentences what is asked or told, the default or recommendation on record if there is one, and where the evidence is, by file:line. An item PLAN.md already holds is not written again: name that entry. Several items on one point make one entry.'
-// Routed work, a step owed and no question, goes on the list for the batch after, not under a heading "listed for
-// his review" (reviews/batch-36b-review.md, process finding 5: climb batch 36b's review filed review-routed.1 and .2
-// there).
-const PLAN_LIST_AFTER = 'the list for the batch after, the line of a phase of PLAN.md that holds that list, as PLAN.md\'s "Where we stand", "Next", names it: one clause each, with the step owed, and never under a heading "listed for his review", which holds questions for him (climb batch 36b\'s review filed its two routed findings there)'
-// Only an item that nothing on record settles goes to him: the test before a filing, on ROW_RULES's model
-// (reviews/batch-37-review.md, process finding 2: three of climb batch 37's eight entries listed for his review were
-// settled by P-180, F-383 and this manual, and one asked for work the gather had done).
-const ITEM_RULE = 'Before an item is filed for him, apply to it the test of "Points to report" above, whatever kind its role gave it: read against it first the entries that might settle it, the decisions on record (POSITIONS.md), FACTS.md, its ledger row, his words that the record quotes and the rules of the batch workflow\'s manual, explorations/coordinator/climb-batch-workflow.md, then the team\'s text, the library as the team wrote it, the design\'s intent and plain sense. Only a fork or an ask is filed for him, its entry opening with its kind. A settled fix is no question for him and goes under no heading for him: give it in curatorItems the section "settled by <the entry>", the entry or the source that leaves one answer, and where it owes work, put that work on ' + PLAN_LIST_AFTER + '. A question of form goes under none either: give it the section "left for the coordinator", and the gather lists it in RECORD.md under that heading. An item that asks for work already done is not filed: give it the section "done in <the commit>". RECORD.md\'s list of the items gives each one\'s kind and its entry, source or commit (climb batch 37 filed A.worker.2 and P.worker.1, which P-180 and F-383 settle, as "No default on record", and an item on the preamble that the gather had already reworded; climb batch 38c filed for him R-1130\'s close and ExclusionOracle\'s deletion, which the ledger\'s form and plain sense settle).'
-const PLAN_RULE_SETTLED = PLAN_RULE + ' ' + ITEM_RULE
-const CURATOR_ROUTED = { type: 'array', description: 'one entry per item for the curator this role put into PLAN.md or found there, by its id; several ids may share one entry',
-  items: { type: 'object', properties: {
-    id: { type: 'string', description: 'the item\'s id, as the role gives it' },
-    section: { type: 'string', description: 'the PLAN.md section the entry is in: ' + PLAN_SECTIONS.map(x => '"' + x + '"').join(' or ') + ', or for routed work the heading of the phase whose line holds the list for the batch after, as "Phase 4. The switch-over"; for a settled fix, "settled by <the entry>", as "settled by P-180"; for a question of form, "left for the coordinator"; and for one that asks for work already done, "done in <the commit>"' },
-    entry: { type: 'string', description: 'the entry\'s opening words, enough to find it' },
-  }, required: ['id', 'section', 'entry'] } }
-const strings = (x) => Array.isArray(x) ? x.filter(t => typeof t === 'string' && t.trim()) : (typeof x === 'string' && x.trim() ? [x] : [])
-const numbered = (prefix, list) => strings(list).map((text, i) => ({ id: prefix + '.' + (i + 1), text }))
-// A rung's items: its last worker's, its skeptic's and its judges'.
-function curatorItemsOf(r) {
-  return [].concat(
-    numbered(r.rung + '.worker', r.worker && r.worker.forCurator),
-    numbered(r.rung + '.skeptic', r.verdict && r.verdict.forCurator),
-    numbered(r.rung + '.judge-stop', r.stopJudge && r.stopJudge.forCurator),
-    (r.judge && r.judge !== r.stopJudge) ? numbered(r.rung + '.judge', r.judge.forCurator) : [])
-}
-// An item counts as routed under a PLAN.md section, on a phase's line, settled or done by what its section names, or left for the coordinator (ITEM_RULE).
-const inPlanSection = (x) => typeof x === 'string' && (PLAN_SECTIONS.some(sec => x.toLowerCase().indexOf(sec.toLowerCase().replace(/^pavol's /, '')) >= 0) || /\bphase [0-9]/i.test(x) || /^\s*((settled by|done in) \S|left for the coordinator)/i.test(x))
-const routedIds = (results) => new Set([].concat.apply([], results.filter(Boolean).map(x => Array.isArray(x.curatorItems) ? x.curatorItems : []))
-  .filter(e => e && typeof e.id === 'string' && inPlanSection(e.section)).map(e => e.id))
-
-// ---------------------------------------------------------------------------
-// The stages on the merged tree, in the main tree.
-// ---------------------------------------------------------------------------
-
-const MAIN_TREE_ROLE = [
-'',
-'---',
-'',
-'You work in the main tree, ' + MAIN + ', on branch main; the rungs\' worktrees are read-only history to you. Set up each call as the skill\'s build-and-caches.md says. The batch\'s base is ' + BASE + '. Commit locally with the skill\'s footer; push only if your role says so. Another agent of this batch may work in this tree at the same time: if a git command fails on index.lock, wait five seconds and retry, up to four times.',
-'',
-].join('\n')
-
-// A rung's files come from its branch, with its net diff: its worker, or a repair round after it, commits
-// REPORT.md and record.md there, and its skeptic SKEPTIC.md. No stage composes them. Until 2026-12-08 a worker
-// also returned both texts in its result, and the skeptic and the gather wrote a file the branch lacked from the
-// run's journal with tools/journal-text.py (3c36c7ba19), so each worker wrote each text twice; the curator had
-// that fallback removed before climb batch 39 (process-engineering/report-file-refusal-2026-12-08.md,
-// section 3.1). A file a rung's branch lacks is a fault of that rung: its skeptic finds a worker's
-// (rungFilesMissing), and the gather names any other in filesMissing.
+const judgeRungBrief = (kind, rung, worker, verdict) => brief('judge of rung ' + rung.id, 'judge-' + rung.id + '-' + kind, ['judge-rung.md'], rungValues(rung), [
+  ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), sectionPart(rung)])
+// kind: 'review' or 'gate'. red: the gate's red lines that the judge has to rule on, by their numbers.
+const judgeTreeBrief = (kind, extra, red) => brief('judge of the merged tree, for the ' + kind, 'judge-' + kind, ['main-tree.md', 'judge-tree.md'], { KIND: kind }, [
+  ['Your question', kind === 'review' ? 'The review sent you. It returned:' : 'The gate sent you. Its red lines:\n\n' + red.map(l => l.n + '. ' + l.text).join('\n') + '\n\nAll that it returned:'], ['The result', json(extra)]])
 
 // The pairs the gather's order puts first: each approved rung after the rungs it lands only with.
 const landsAfterText = (approved) => approved.map(r => RUNGS.find(m => m.id === r.rung))
   .filter(m => m && (m.landsOnlyWith || []).length)
   .map(m => m.id + ' after ' + m.landsOnlyWith.join(' and ')).join('; ') || 'none in this batch'
-
-// The HEAD the gather starts from, kept in a file so that a retry returns the first attempt's: the
-// commit stage reads the batch's own commits from it (reviews/batch-31b-review.md, process finding 1).
-const GATHER_HEAD = 'tmp/gather/head-before-batch-' + BATCH
-// The team's last commit (the fortress-repo skill's records.md): a file it holds is a file of the
-// original 2012 tree, which a commit's historical: line names (batch-31b-review.md, process finding 5).
-const TEAM_LAST = 'a874948ac'
-// A rung's reserved points, its section's "Reserved points." line, for the gather to list each one
-// reached, which the landing names in one line (batch-31b-review.md, process finding 4; the coordinator
-// skill's references/batch.md, "Reserved points and repairs").
+// A rung's reserved points, its section's "Reserved points." line, of which the gather lists each one reached.
 const reservedLineOf = (id) => {
   const m = RUNGS.find(x => x.id === id)
   const r = m && /\*\*Reserved points\.\*\*\s*([^\n]*)/.exec(String(m.section || ''))
   return r ? r[1].trim() : ''
 }
-
-// The PLAN.md and review-queue.md lines that name a row the batch closed, for the coordinator's pass at the
-// landing: every row whose line the batch's diff of the ledger writes as FIXED, DUPLICATE or RETIRED, by its
-// number, through both files. Climb batch 37b's gather listed 5 PLAN lines of 12 and 3 queue items, and climb
-// batch 38's missed PLAN.md:301 and :305, which name R-780 (reviews/batch-37b-review.md and batch-38-review.md,
-// process findings 3 and 7). On climb batch 38's diff, da7e3d7eb..31a63ffb3, it reads 18 rows and prints 14
-// lines, :301 and :305 among them.
-const CLOSED_ROWS_GREP = 'N=$(git diff -U0 ' + BASE + ' HEAD -- explorations/fortress-gap-ledger.md | sed -n \'s/^+| \\([0-9]\\{1,\\}\\) | .* | \\(FIXED\\|DUPLICATE\\|RETIRED\\) | .*/\\1/p\' | sort -un | paste -sd\'|\'); [ -z "$N" ] || grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md'
-
-const gatherBrief = (approved, notLanded, items) => brief('gather', [['gather.md', notLanded.length ? 'some-not' : 'all-land']], Object.assign({
-  LANDS_AFTER: landsAfterText(approved), ITEM_COUNT: items.length ? items.length + ' of them' : 'none', ITEMS: json(items),
-  APPROVED: json(approved.map(r => Object.assign({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
-  historicalFiles: (r.worker && r.worker.historicalFiles) || [], rowsClosed: (r.worker && r.worker.rowsClosed) || [], newRows: (r.worker && r.worker.newRows) || [],
-  reservedPoints: reservedLineOf(r.rung),
-  skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
-  rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
-  pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) }))) },
-  notLanded.length ? { NOT_LANDED: json(notLanded.map(r => Object.assign({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state, reason: r.withheldReason || (r.judge && r.judge.summary) || (r.worker && r.worker.stopReason) || (r.verdict && r.verdict.refusalReason) || '', skepticFindings: (r.verdict && r.verdict.findings) || [] }))) } : {}))
-
-const GATHER_SCHEMA = {
-  type: 'object',
-  properties: {
-    commits: { type: 'array', items: { type: 'object', properties: { rung: { type: 'string' }, hash: { type: 'string' }, files: { type: 'array', items: { type: 'string' } } }, required: ['rung', 'hash'] } },
-    applyOrder: { type: 'string', description: 'the order the rungs were applied in and what decided it: a rung after the rungs it lands only with, then the lowest edited line in each file two rungs share' },
-    conflicts: { type: 'array', items: { type: 'string' }, description: 'each hunk that did not apply cleanly, the file, and how it was resolved or that it was not' },
-    unresolved: { type: 'boolean', description: 'true if a conflict was left unresolved and the tree was returned to clean' },
-    rowsOpened: { type: 'array', items: { type: 'string' }, description: 'one line per row added: its number, its placeholder and its rung' },
-    rowsClosed: { type: 'array', items: { type: 'string' }, description: 'one line per row closed: its number, the commit and the test' },
-    notLandedFolded: { type: 'array', items: { type: 'string' } },
-    filesMissing: { type: 'array', items: { type: 'string' }, description: 'each file of a rung that its branch lacks, REPORT.md, record.md or SKEPTIC.md, as <rung>: <file>; a fault of that rung, composed by no stage; empty if none' },
-    headBefore: { type: 'string', description: 'the hash HEAD was at before your first commit, as ' + GATHER_HEAD + ' holds it' },
-    head: { type: 'string', description: 'the hash HEAD is at when you finish' },
-    forCurator: { type: 'array', items: { type: 'string' }, description: 'every item this gather finds itself, after the test of the brief\'s "Points to report", one entry each, opening with its kind, with its evidence as file:line; each routed by step 4 as gather.1, gather.2 in this order; empty if none' },
-    reservedFiled: { type: 'array', description: 'one entry per reserved point a landed rung reached that changes what a program does or accepts, listed in RECORD.md for the landing\'s one line (step 4); empty if none',
-      items: { type: 'object', properties: {
-        id: { type: 'string', description: 'the rung, .reserved. and its number within the rung, as O.reserved.1' },
-        text: { type: 'string', description: 'the point and its evidence as file:line, as the entry gives it' },
-      }, required: ['id', 'text'] } },
-    curatorItems: CURATOR_ROUTED,
-    curatorUnrouted: { type: 'array', description: 'every item for the curator you could not put into PLAN.md, for the coordinator; empty if none', items: { type: 'object', properties: {
-      id: { type: 'string' }, why: { type: 'string' } }, required: ['id', 'why'] } },
-    summary: { type: 'string' },
-  },
-  required: ['headBefore', 'commits', 'conflicts', 'unresolved', 'reservedFiled', 'curatorItems', 'curatorUnrouted', 'summary'],
-}
-
-// The merged-diff review, once, beside the gate (POSITIONS.md, "A blocking second review does
-// not hold a green batch.": it stays inside the batch as the check of the merged tree's records,
-// the points and the routing before the push). Since the redesign it also reads every commit
-// made after a worker's, a skeptic's fixes and a repair round, which no second skeptic reads,
-// and it no longer re-reads what the skeptic read on each rung (the provenance lines, the three
-// homes) or what the commit stage checks (the footers).
-const reviewBrief = (gather, items, checkingByRung) => brief('merged-diff reviewer', [['reviewer.md', 'all']], { GATHER_RESULT: json(gather), CHECKING: json(checkingByRung), ITEMS: json(items) })
-
-const REVIEW_SCHEMA = {
-  type: 'object',
-  properties: {
-    approved: { type: 'boolean', description: 'true if blockingCode is empty after your own record fixes' },
-    blockingCode: { type: 'array', items: { type: 'string' }, description: 'findings whose repair touches a path outside explorations/ that is not a test file, each with file:line and the rule or claim it breaks; empty if none' },
-    routed: { type: 'array', items: { type: 'string' }, description: 'findings settled by tests and records only that you did not fix, each with file:line, the step the next batch owes and the batch or batch record that owns it; each into PLAN.md as review-routed.N; empty if none' },
-    fixed: { type: 'array', items: { type: 'string' }, description: 'record or mechanical defects you fixed, and the commit hash' },
-    fixesChecked: { type: 'array', items: { type: 'string' }, description: 'one line per skeptic fix or repair commit you checked: the commit and what you found' },
-    headBefore: { type: 'string' },
-    headAfter: { type: 'string' },
-    pathsOutsideExplorations: { type: 'array', items: { type: 'string' }, description: 'every path from git diff --name-only <headBefore> <headAfter> that is not under explorations/; empty if none' },
-    candidatesRouted: { type: 'array', items: { type: 'string' }, description: 'check 7: one line per candidate row of step 7\'s verdicts.tsv that failed, its program, library and reason, and the row that holds it or that you added, or why step 7 could not be read; empty if no candidate failed' },
-    respelled: { type: 'array', items: { type: 'string' }, description: 'check 8: one line per respelled test line of the batch, its file:line, before and after, commit and maker, what the earlier form reports now, and the rule that asks for another error, or none; empty if none' },
-    pointsReached: STATE_SCHEMA_POINTS,
-    forCurator: { type: 'array', items: { type: 'string' }, description: 'every item this review leaves open, after the test of the brief\'s "Points to report", opening with its kind, with its evidence as file:line; empty if none' },
-    curatorItems: CURATOR_ROUTED,
-    summary: { type: 'string' },
-  },
-  required: ['approved', 'blockingCode', 'routed', 'fixed', 'fixesChecked', 'candidatesRouted', 'respelled', 'pointsReached', 'forCurator', 'curatorItems', 'summary'],
-}
+const gatherBrief = (approved, notLanded, items) => brief('gather', 'gather', ['main-tree.md', 'gather.md'], {}, [
+  ['The approved rungs', 'A rung that lands only with others goes after them: ' + landsAfterText(approved) + '.\n\n' + json(approved.map(r => ({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
+    rowsClosed: (r.worker && r.worker.rowsClosed) || [], newRows: (r.worker && r.worker.newRows) || [], reservedPoints: reservedLineOf(r.rung),
+    skepticFixes: ((r.verdict && r.verdict.fixes) || []).map(f => f && (f.commit + ' ' + f.kind + ': ' + f.finding)),
+    rulings: (r.judge && r.judge.rulings) || [], leftForGather: (r.verdict && r.verdict.leftForGather) || [],
+    pointsReached: [].concat((r.worker && r.worker.pointsReached) || [], (r.verdict && r.verdict.pointsReached) || []) })))],
+  ['The rungs that did not land', notLanded.length ? json(notLanded.map(r => ({ rung: r.rung, slug: r.slug, branch: r.branch, state: r.state,
+    reason: r.withheldReason || (r.judge && r.judge.summary) || (r.worker && r.worker.stopReason) || (r.verdict && r.verdict.refusalReason) || '', skepticFindings: (r.verdict && r.verdict.findings) || [] }))) : 'None: every rung was approved.'],
+  ['The items for the curator, by id', json(items)]])
+const reviewBrief = (gather, items, checkingByRung) => brief('reviewer of the merged change', 'review', ['main-tree.md', 'reviewer.md'], {}, [
+  ['What the gather returned', json(gather)], ['The commits after each worker\'s, which nobody has read since they were made', json(checkingByRung)], ['The items for the curator, by id', json(items)]])
+// name: the gate's own, in the mark of its start, so that a resumed launch knows its own logs from those of a gate before it.
+const checkerDeclared = (ec) => '"' + (ec.counts.length ? ec.counts.join(', ') : 'none') + '"' + (ec.crashes.length ? ' "' + ec.crashes[0].replace(/^[^:]*: /, '') + '"' : '')
+const gateBrief = (name, expectedMoves, expectedChecker, specData) => brief('the gate', name, ['main-tree.md', 'gate.md'],
+  { GATE: name, LEAVING: [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).join(' ') }, [
+  ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)]])
+// red: the gate's red lines, { n, text }. holding: the points that hold the push and that a repair can settle.
+const repairBrief = (kind, decision, red, holding) => brief('repair on the merged tree, for the ' + kind, 'repair-' + kind, ['main-tree.md', 'repair.md'], { KIND: kind }, [
+  ['The ruling, for the ' + kind, json(decision)],
+  red.length > 0 && ['The gate\'s red lines', red.map(l => l.n + '. ' + l.text).join('\n')],
+  holding.length > 0 && ['Points that hold the push', 'Each is a step against a decision on record that a later commit can take back.\n\n' + json(holding.map(h => ({ id: h.id, from: h.from, point: h.s.point, evidence: h.s.evidence })))],
+  strings(decision.forCurator).length > 0 && ['The judge\'s items for the curator, by id', json(numbered('judge-' + kind, decision.forCurator))],
+  ['The briefings of the rungs', 'For a rung that the ruling names, and for no other, run its command and read what it prints.\n\n' + RUNGS.map(r => r.id + ':\n\n' + lookupCommand(r.checks)).join('\n\n')]])
 
 // ---------------------------------------------------------------------------
-// The gate. Its steps and their reasons are the skill's gate.md, which this role follows; what
-// stands here is what the skill points to the script for: the calls of the shell functions that
-// write and compare the summary (tools/gate-functions.sh, which a gate run by hand sources too),
-// the atomic runs' lines in the summary, step 7's runner (tools/suite-compiled/run.sh, P-103), the
-// checker count and the distance stage
-// (the ladder's metrics, which the skill does not carry: POSITIONS.md, "The skills are written for
-// a reader new to the repository ..."), testSpecData once a rung brings it, and the machine line.
-// It commits nothing: the review commits in this tree beside it, and the commit stage lands its
-// outputs.
+// What each role returns.
 // ---------------------------------------------------------------------------
 
-const ATOMIC_OTHER = 'atomic0 atomic1 atomic2 atomic3 atomic4 atomic5 atomic6 nestedTransactions0 nestedTransactions1 nestedTransactions2'
-// The eight before the last two are those of climb batch 30's first run (its record's section 2, "The atomic runs"): its rung P's two, then its rung X's six; the last two are rung A's of climb batch 31 (its record's section 3, fork B2).
-const ATOMIC_COMPILER = 'AtomicTopLevelObjectVar AtomicTopLevelVar MutableTopLevelVarInLoop FirstLoadThreadsRungG AlsoArmThrowsJoinsCompiled CallArgumentsForkCompiled AtomicOwnWriteNestedCompiled AtomicNestedSameBodyCompiled NestedAtomicAbortCompiled AtomicNestedViewCompiled AtomicSharedReadsCompiled AtomicThrowRevertsCompiled AtomicExprCompiled AtomicFieldCompiled'
-const GATE_FUNCTIONS = TOOLS + '/gate-functions.sh'   // gate_summary, gate_compare and last_landed_summary (step 5), checker_compare, last_landed_checker_count and last_landed_distance (steps 8 and 9); its gate_summary writes the machine line
+const TEXT = (description) => description ? { type: 'string', description } : { type: 'string' }
+const LIST = (description) => ({ type: 'array', items: { type: 'string' }, description })
+const FLAG = (description) => ({ type: 'boolean', description })
+const OF = (properties, required, description) => Object.assign({ type: 'object', properties, required: required || Object.keys(properties) }, description ? { description } : {})
+const LIST_OF = (description, properties, required) => ({ type: 'array', description, items: OF(properties, required) })
+const ENUM = (values, description) => Object.assign({ type: 'string', enum: values }, description ? { description } : {})
 
-// Step 7's command: the list, the batch's base (the programs of tests/ it added or changed are tried), its work
-// folder, its outputs, and the programs that a rung declared leaving the list (expectedMoves, "path (library):
-// reason"), each by its path.
-const suiteCommand = (expectedMoves, log) => 'nohup bash -c \'( ' + SUITE_RUN + ' ' + SUITE_LIST + ' ' + BASE + ' ' + LOG_DIR + '/suite-compiled ' + GATE_OUT + '/suite-compiled'
-  + [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).map(p => ' ' + p).join('')
-  + ' ) > ' + log + ' 2>&1; echo EXIT=$? >> ' + log + '\' >/dev/null 2>&1 &'
-const declaredText = (expectedMoves) => expectedMoves.length ? expectedMoves.map(m => '     - ' + m).join('\n') : '     (none: no rung of this batch declared a program leaving the list)'
+const FOR_CURATOR = LIST('each item that you leave open, by every-role.md, "What you may decide": it opens with its kind (fork, ask, settled fix or form) and gives its evidence; empty if none')
+const POINTS = LIST_OF('every point to report reached; empty if none', {
+  rung: TEXT('the rung\'s id'), point: TEXT(), evidence: TEXT('file:line, or the command and its line'),
+  holdsPush: FLAG('true only for a step taken that cannot be undone, or that acts against a decision on record'),
+  cannotBeUndone: FLAG('with holdsPush: true if no later commit can take the step back; else false') }, ['point', 'evidence', 'holdsPush', 'cannotBeUndone'])
 
-// The gate's atomic_runs, which the gate's step 6 defines and a run of its stages again after a repair
-// of tests only (gateSuitesRole) defines the same way.
-const ATOMIC_FN = [
-'        ATOMIC_OTHER="' + ATOMIC_OTHER + '"        # other_compiler_tests/',
-'        ATOMIC_COMPILER="' + ATOMIC_COMPILER + '"  # compiler_tests/',
-'        atomic_runs () {                  # atomic_runs <out-file>; appends "# atomic ..." lines, exit 1 if any is not PASS',
-'            local O="$1" p d i out rc',
-'            case "$O" in /*) ;; *) O="$PWD/$O" ;; esac     # resolve before the cd',
-'            cd "$FORTRESS_HOME/ProjectFortress" || return 1',
-'            for p in $ATOMIC_COMPILER $ATOMIC_OTHER ; do',
-'                case " $ATOMIC_COMPILER " in *" $p "*) d=compiler_tests ;; *) d=other_compiler_tests ;; esac',
-'                [ -f "$d/$p.fss" ] || { echo "# atomic $p ABSENT" >> "$O" ; continue ; }',
-'                if ! timeout -k 5 300 ../bin/fortress compile "$d/$p.fss" >/dev/null 2>&1 ; then',
-'                    echo "# atomic $p COMPILE-FAILED" >> "$O" ; continue',
-'                fi',
-'                for i in 1 2 3 ; do',
-'                    out=$(FORTRESS_THREADS=4 timeout -k 5 120 ../bin/fortress run "$p" 2>&1) ; rc=$?',
-'                    if [ "$rc" -eq 124 ] ; then',
-'                        out=$(FORTRESS_THREADS=4 timeout -k 5 120 ../bin/fortress run "$p" 2>&1) ; rc=$?',
-'                        [ "$rc" -eq 124 ] && { echo "# atomic $p run$i threads=4 TIMEOUT-TWICE" >> "$O" ; continue ; }',
-'                    fi',
-'                    case "$out" in',
-'                      *FAIL*) echo "# atomic $p run$i threads=4 FAIL" >> "$O" ;;',
-'                      *PASS*) echo "# atomic $p run$i threads=4 PASS" >> "$O" ;;',
-'                      *)      echo "# atomic $p run$i threads=4 NO-PASS rc=$rc" >> "$O" ;;',
-'                    esac',
-'                done',
-'            done',
-'            ! grep \'^# atomic \' "$O" | grep -q \'FAIL\\|TIMEOUT-TWICE\\|NO-PASS\\|COMPILE-FAILED\'   # only its own lines: the summary may hold a suite\'s BUILD FAILED',
-'        }',
-]
-
-const gateBrief = (expectedMoves, expectedChecker, specData, label) => brief('gate', [['gate.md', specData ? 'spec' : 'no-spec']], Object.assign({ GATE_NAME: String(label).replace(/[^A-Za-z0-9-]+/g, '-'),
-  SUITE_COMMAND: suiteCommand(expectedMoves, LOG_DIR + '/suite-compiled.txt'), DECLARED: declaredText(expectedMoves), CHECKER_DECLARED: checkerDeclared(expectedChecker) }, specData ? { SPEC_DATA: specData } : {}))
-
-const GATE_SCHEMA = {
-  type: 'object',
-  properties: {
-    green: { type: 'boolean' },
-    compileAll: { type: 'string', description: 'BUILD SUCCESSFUL or the first error' },
-    testFast: { type: 'string', description: 'suites, tests, failures, errors' },
-    testSystem: { type: 'string', description: 'shards, tests, failures, errors' },
-    testSpecData: { type: 'string', description: 'tests, failures, errors, or not run' },
-    onelibJars: { type: 'string', description: 'the folder step 4 copied the one library\'s jars to, ' + ONELIB_JARS + ', or why it is missing' },
-    countsDown: { type: 'array', items: { type: 'string' }, description: 'every COUNT DOWN or SUITE GONE line, with the suite named; empty if none' },
-    atomicFourThread: { type: 'string', description: 'how many of the ' + (3 * (ATOMIC_COMPILER + ' ' + ATOMIC_OTHER).split(' ').length) + ' runs PASS, and every line that is not PASS' },
-    suiteCompiled: { type: 'string', description: 'step 7: its LISTED and CANDIDATES lines, every FAIL, MISSING, LEAVES, RENAMED, GONE and JOINS line, and every candidate row of verdicts.tsv that failed, with its library and reason' },
-    checkerCount: { type: 'string', description: 'the total, the last landed total, the crash line, every verdict line, the rows that moved' },
-    distance: { type: 'string', description: 'the table\'s #total, the verdict line of compare.sh with the last landed total, the kinds and classes that moved, the crashes that went or came, #seconds and #shadow; or why the run produced no table' },
-    failing: { type: 'array', items: { type: 'string' }, description: 'failing test names with the key output line each' },
-    stopped: { type: 'boolean', description: 'true if the gate could not be run (disk, a build failure before the tests)' },
-    summary: { type: 'string' },
-  },
-  required: ['green', 'failing', 'stopped', 'summary'],
+const RUNG_FIELDS = {
+  slug: TEXT(), landed: FLAG('the change is in place and its test passes, or what shows its goal does'),
+  stopped: FLAG('only for a step that is not yours to take'), stopReason: TEXT('empty unless stopped'),
+  filesChanged: LIST('each changed source file and new test'),
+  recordedFailure: TEXT('the command and the lines of the test\'s run on the code before the change; if no program can observe the goal, "none" and what shows it'),
+  recordedPass: TEXT('the command and the verdict of its last run on the change'),
+  decisions: LIST('each choice among ways: the way taken, those not taken, and what decided it'),
+  newRows: LIST('the placeholders of the rows that record.md adds, each with its first words'), rowsClosed: LIST('each ledger row fixed, with the test that shows it'),
+  pointsReached: POINTS, forCurator: FOR_CURATOR, summary: TEXT('at most 15 lines'),
 }
+const RUNG_SCHEMA = OF(RUNG_FIELDS, ['slug', 'landed', 'stopped', 'filesChanged', 'recordedFailure', 'decisions', 'pointsReached', 'summary'])
+
+const SKEPTIC_SCHEMA = OF({
+  slug: TEXT(), verdict: ENUM(['approved', 'contested', 'refused']), refusalReason: TEXT('empty unless refused: the one thing that must change'),
+  missing: LIST('REPORT.md or record.md, if the worker\'s head lacks it: then you did nothing else; else empty'),
+  fixes: LIST_OF('every commit of yours that changes the rung', { commit: TEXT(), finding: TEXT('what was wrong, with file:line'), kind: ENUM(['correction', 'defect'], 'defect: of the change itself; correction: of a report, a row, a citation or a test'),
+    settledBy: TEXT('the source that settles it; empty for a contested one'), test: TEXT('for a defect its test, failing before and passing after, or what shows the repair right'), paths: LIST('') }, ['commit', 'finding', 'kind', 'paths']),
+  contested: LIST_OF('those of them that the judge has to rule on; empty if none', { commit: TEXT(), finding: TEXT(), why: ENUM(['worker-argued', 'unsettled']), workerArgument: TEXT(), skepticArgument: TEXT() }),
+  failureWasRecorded: FLAG('the worker\'s transcript shows its test failing before the change and passing after it'),
+  differentialsRun: LIST('your own programs: the program, what walk and the compiled run answer, old code and new'),
+  findings: LIST('each finding, with what you did about it'), pointsReached: POINTS, forCurator: FOR_CURATOR,
+  leftForGather: LIST('what only the merged code can show: the program, its command, the answer that shows the fault gone, and its row; empty if none'),
+  headJudged: TEXT('the worker\'s head, before your first commit'), headAfter: TEXT('the head after your last commit'),
+  earlierLaunch: OF({ verdict: ENUM(['approved', 'contested', 'refused']), fixes: { type: 'integer' }, contested: { type: 'integer' }, judge: ENUM(['stands', 'repair', 'drop', 'stop', 'none']), reverted: { type: 'integer' }, evidence: TEXT('the commits of its SKEPTIC.md and JUDGE.md') },
+    ['verdict', 'fixes', 'contested', 'judge', 'evidence'], 'only where an earlier launch of you had committed SKEPTIC.md: what that file and JUDGE.md record of it; else leave it out'),
+  summary: TEXT() }, ['slug', 'verdict', 'fixes', 'contested', 'failureWasRecorded', 'differentialsRun', 'pointsReached', 'headJudged', 'summary'])
+
+const judgeSchema = (decisions, more) => OF(Object.assign({
+  decision: ENUM(decisions), instructions: LIST('numbered steps, each with what it rests on: for the repair, or for the next batch on land; else empty'),
+  ruling: TEXT('what is really the case, and what each side had right'), forCurator: FOR_CURATOR, summary: TEXT('at most 10 lines') }, more), ['decision', 'instructions', 'ruling', 'summary'])
+const JUDGE_SCHEMA = judgeSchema(['stands', 'repair', 'drop', 'stop'], { rulings: LIST_OF('on contested repairs, one for each', { commit: TEXT(), ruling: ENUM(['uphold', 'revert']), revertCommit: TEXT('empty if upheld'), why: TEXT() }, ['commit', 'ruling', 'why']) })
+const REVIEW_JUDGE_SCHEMA = judgeSchema(['repair', 'land', 'drop', 'stop'], {})
+const GATE_JUDGE_SCHEMA = judgeSchema(['repair', 'drop', 'stop'], {})
+
+const ROUTED = LIST_OF('one entry for each item for the curator that you placed or found placed', { id: TEXT('the item\'s id'),
+  section: TEXT('where it is: the heading in PLAN.md, ' + PLAN_SECTIONS.map(x => '"' + x + '"').join(' or ') + ', or the phase whose line holds it, as "Phase 4"; or "settled by <entry>", "done in <commit>", "left for the coordinator"'), entry: TEXT('its opening words') })
+const GATHER_SCHEMA = OF({
+  headBefore: TEXT('the hash that tmp/gather/head-before-batch-' + BATCH + ' holds'), head: TEXT('HEAD when you finish'),
+  commits: LIST_OF('', { rung: TEXT(), hash: TEXT(), files: LIST('') }, ['rung', 'hash']), applyOrder: TEXT('the order of the rungs, and what decided it'),
+  conflicts: LIST('each hunk that did not apply cleanly, and how it was resolved'), unresolved: FLAG('a conflict was left, and the tree is clean again'),
+  rowsOpened: LIST('number, placeholder and rung'), rowsClosed: LIST('number, commit and test'), filesMissing: LIST('<rung>: <file>, for each report file that a branch lacks; empty if none'),
+  forCurator: FOR_CURATOR, reservedFiled: LIST_OF('each reserved point that a landed rung reached; empty if none', { id: TEXT('<rung>.reserved.<n>'), text: TEXT('the point and its evidence') }),
+  curatorItems: ROUTED, curatorUnrouted: LIST_OF('each item that you could not place; empty if none', { id: TEXT(), why: TEXT() }), summary: TEXT() },
+  ['headBefore', 'commits', 'conflicts', 'unresolved', 'reservedFiled', 'curatorItems', 'curatorUnrouted', 'summary'])
+
+const REVIEW_SCHEMA = OF({
+  approved: FLAG('blockingCode is empty'), blockingCode: LIST('findings whose repair needs the code, each with file:line; empty if none'),
+  routed: LIST('findings for the next batch, each with the step owed and who owes it, entered in PLAN.md as review-routed.<n>; empty if none'),
+  fixed: LIST('what you mended, with the commit'), fixesChecked: LIST('one line for each skeptic\'s repair or later round that you checked'),
+  headBefore: TEXT(), headAfter: TEXT(), pathsOutsideExplorations: LIST('every path that git diff --name-only <headBefore> <headAfter> prints and that is not under explorations/; empty if none'),
+  candidatesRouted: LIST('each program that step 7 tried and that failed, with its reason and its ledger row; empty if none'), respelled: LIST('each rewritten test line, before and after, with what the earlier form would report; empty if none'),
+  pointsReached: POINTS, forCurator: FOR_CURATOR, curatorItems: ROUTED, summary: TEXT() },
+  ['approved', 'blockingCode', 'routed', 'fixed', 'fixesChecked', 'candidatesRouted', 'respelled', 'pointsReached', 'forCurator', 'curatorItems', 'summary'])
+
+const GATE_SCHEMA = OF({
+  green: FLAG('every step ran on this code, and nothing is red'), failing: LIST('one entry for each red line, with the first lines of output that show the failure; empty if green'),
+  stopped: FLAG('the gate could not run at all'), compileAll: TEXT(), testFast: TEXT('tests, failures, errors'), testSystem: TEXT('tests, failures, errors'), testSpecData: TEXT('the same, or not run'),
+  atomicFourThread: TEXT('how many runs passed, and each line that is not PASS'), suiteCompiled: TEXT('step 7\'s lines, and each program of the kind candidate that failed, with its library and reason'),
+  checkerCount: TEXT('the total, the last landed one, and every line of the comparison'), distance: TEXT('the same'), summary: TEXT() }, ['green', 'failing', 'stopped', 'summary'])
+
+const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
+  curatorItems: ROUTED, headBefore: TEXT('the hash before your first commit'), headAfter: TEXT('the hash after your last'), pathsChanged: LIST('every path that git diff --name-only <headBefore> <headAfter> prints'),
+  reached: LIST('every line that tests-reached.py printed, each with its tabs; empty if you changed no test file'),
+  testRuns: LIST_OF('each run that repair.md, "What runs again after you", asks of you; empty if none', { how: ENUM(['walk', 'compiled', 'step7', 'demo', 'stage']), test: TEXT('as tests-reached.py names it; a demo by its path; a stage as step 7, checker count or distance'), verdict: ENUM(['pass', 'fail']), lines: TEXT('the command and its verdict') }),
+  countChanges: LIST_OF('for each row of the gate\'s summary whose number of tests your commits change; empty if none', { suite: TEXT('the row, as system-0/SystemJUTest'), by: { type: 'integer' }, why: TEXT() }),
+  answered: LIST_OF('each red line that a passing run of yours answers, or that named a test which the ruling had you take away; empty if none', { line: { type: 'integer' }, test: TEXT('the test of that run, or the path of the test taken away') }),
+  rowsOwed: LIST_OF('each ledger row that your commit fixes; empty if none', { row: { type: 'integer' }, test: TEXT('as ledger.py close --test takes it') }),
+  holdsSettled: LIST_OF('one entry for each point that holds the push, if your message holds any', { id: TEXT(), settled: FLAG('the repaired tree keeps the decision again'), evidence: TEXT('the command and the lines that show it, or why not') }),
+}), ['slug', 'landed', 'stopped', 'filesChanged', 'pointsReached', 'summary', 'headBefore', 'headAfter', 'pathsChanged', 'reached', 'testRuns', 'countChanges', 'answered', 'rowsOwed', 'holdsSettled'])
+
+const COMMIT_SCHEMA = OF({
+  mainHead: TEXT(), pushed: LIST('the refs that ls-remote shows at HEAD; empty if the push is held'), pushHeld: FLAG(''), cleanedUp: LIST(''),
+  microgptWalk: TEXT('the lines VERDICT and rc= of the three programs, or why the check did not end'), microgptCompiled: TEXT('the same, with each program\'s wall and the line all 3'),
+  skillTouched: LIST('what git diff --name-only <the batch\'s first commit> HEAD -- .claude/ prints; empty if nothing'), summary: TEXT() }, ['mainHead', 'pushed', 'pushHeld', 'microgptWalk', 'microgptCompiled', 'skillTouched', 'summary'])
+
+// ---------------------------------------------------------------------------
+// The items for the curator. The gather places the rungs' items, the review its own and any that the gather missed, a
+// repair its judge's. Nothing waits for them: one that is placed nowhere is logged and returned for the coordinator.
+// ---------------------------------------------------------------------------
+
+function strings(x) { return Array.isArray(x) ? x.filter(t => typeof t === 'string' && t.trim()) : (typeof x === 'string' && x.trim() ? [x] : []) }
+function numbered(prefix, list) { return strings(list).map((text, i) => ({ id: prefix + '.' + (i + 1), text })) }
+const curatorItemsOf = (r) => [].concat(
+  numbered(r.rung + '.worker', r.worker && r.worker.forCurator),
+  numbered(r.rung + '.skeptic', r.verdict && r.verdict.forCurator),
+  numbered(r.rung + '.judge-stop', r.stopJudge && r.stopJudge.forCurator),
+  (r.judge && r.judge !== r.stopJudge) ? numbered(r.rung + '.judge', r.judge.forCurator) : [])
+const inPlanSection = (x) => typeof x === 'string' && (PLAN_SECTIONS.some(sec => x.toLowerCase().indexOf(sec.toLowerCase().replace(/^pavol's /, '')) >= 0) || /\bphase [0-9]/i.test(x) || /^\s*((settled by|done in) \S|left for the coordinator)/i.test(x))
+const routedIds = (results) => new Set([].concat.apply([], results.filter(Boolean).map(x => Array.isArray(x.curatorItems) ? x.curatorItems : []))
+  .filter(e => e && typeof e.id === 'string' && inPlanSection(e.section)).map(e => e.id))
 
 // What runs again after a repair on the merged tree: only what it can change (the curator, 2026-12-23: "If one test
 // broke, it just repairs that part"; reviews/workflow-redesign-2026-12-23/REPORT.md, section 8.8). A repair of test files
@@ -766,8 +423,6 @@ function kindOf(path) {
   return stage || (GATE_READS.test(path) ? 'code' : '')
 }
 const outside = (paths) => strings(paths).map(repoPath).filter(p => !p.startsWith('explorations/') && !p.startsWith('.claude/'))
-const checkerDeclared = (ec) => ' "' + ((ec && ec.counts && ec.counts.length) ? ec.counts.join(', ') : 'none') + '"' + ((ec && ec.crashes && ec.crashes.length) ? ' "' + ec.crashes[0].replace(/^[^:]*: /, '') + '"' : '')
-
 // The lines that make a gate red, numbered, so that a repair's result can name each by its number.
 function redOf(gate) {
   if (!gate || gate.stopped || gate.green) return []
@@ -803,55 +458,6 @@ function runsAgain(repair, others, red) {
   return { whole: false, runs: passingRuns(repair), paths: changed.filter(p => !p.startsWith('explorations/') || kindOf(p)),
     why: (of('test').length ? 'test files' : stages.length ? 'the tools of ' + stages.join(' and ') : outside(changed).length ? 'only what no step of the gate reads' : 'records alone') + (passingRuns(repair).length ? ', and its own ' + passingRuns(repair).length + ' run(s) of what that reaches pass' : '') }
 }
-
-function repairBrief(decision, kind, failing, holding) {
-  const items = strings(decision && decision.forCurator).length > 0, red = (failing || []).length > 0, holds = (holding || []).length > 0
-  return brief('repair on the merged tree', [['repair.md', kind + (items ? '-items' : '') + (red ? '-red' : '') + (holds ? '-holds' : '')]], Object.assign(
-    { LOOKUP: sliceStep(RUNGS, 'the main tree (' + MAIN + ')', 'First, for the rungs the ruling\'s instructions name and no other (by letter, slug or a path a rung\'s commit changed),').join('\n'), DECISION: json(decision), CHECKER_DECLARED: checkerDeclared(expectedChecker) },
-    items ? { JUDGE_ITEMS: json(numbered('judge-' + kind, decision.forCurator)) } : {},
-    red ? { FAILING: failing.map(l => l.n + '. ' + l.text).join('\n') } : {},
-    holds ? { HOLDING: json(holding.map(h => ({ id: h.id, from: h.from, point: h.s.point, evidence: h.s.evidence }))) } : {}))
-}
-
-// The ledger rows a repair on the merged tree fixed. ledger.py close takes a commit already in HEAD, and the
-// repair makes one commit, so it cannot close them; it returns them, and the commit stage closes each after
-// it (closesOwedOf, commitRole's step 1b). Climb batch 38's review repair left R-1285 open, written "to close
-// after this commit", as climb batch 35's gate repair left R-1100 (reviews/batch-38-review.md, finding 2 and
-// process finding 5).
-
-
-const MERGED_REPAIR_SCHEMA = Object.assign({}, RUNG_SCHEMA, {
-  properties: Object.assign({}, RUNG_SCHEMA.properties, {
-    curatorItems: CURATOR_ROUTED,
-    headBefore: { type: 'string', description: 'the hash HEAD was at before your first commit' },
-    headAfter: { type: 'string', description: 'the hash HEAD is at after your last commit' },
-    pathsChanged: { type: 'array', items: { type: 'string' }, description: 'every path git diff --name-only <headBefore> <headAfter> prints' },
-    reached: { type: 'array', items: { type: 'string' }, description: 'every line that tests-reached.py printed for your commits, each with its tabs; empty where you changed no test file' },
-    testRuns: { type: 'array', description: 'one entry for each run that your changes ask for: each run line of tests-reached.py, each demo you changed, each stage whose tools you changed; empty if none',
-      items: { type: 'object', properties: {
-        how: { type: 'string', enum: ['walk', 'compiled', 'step7', 'demo', 'stage'] },
-        test: { type: 'string', description: 'the test as tests-reached.py names it; for a demo its path; for a stage step 7, checker count or distance' },
-        verdict: { type: 'string', enum: ['pass', 'fail'] },
-        lines: { type: 'string', description: 'the command, and the line of its output that gives the verdict' },
-      }, required: ['how', 'test', 'verdict', 'lines'] } },
-    countChanges: { type: 'array', description: 'for each suite row of the summary whose number of tests your commits change, by how many, so that the next gate compares with the right number; empty if none',
-      items: { type: 'object', properties: { suite: { type: 'string', description: 'the row, as system-0/SystemJUTest or fast-compiler/CompilerJUTest' }, by: { type: 'integer' }, why: { type: 'string' } }, required: ['suite', 'by', 'why'] } },
-    answered: { type: 'array', description: 'each red line of the gate that one of your passing runs answers, by its number in your brief; empty if none',
-      items: { type: 'object', properties: { line: { type: 'integer' }, test: { type: 'string', description: 'the test of that run, as testRuns gives it, or the path of a test that the ruling had you take away' } }, required: ['line', 'test'] } },
-    rowsOwed: { type: 'array', description: 'each ledger row your commit fixes, which the commit stage closes after it; empty if none',
-      items: { type: 'object', properties: {
-        row: { type: 'integer', description: 'the row\'s number' },
-        test: { type: 'string', description: 'the test that checks the fix, as ledger.py close --test takes it' },
-      }, required: ['row', 'test'] } },
-    holdsSettled: { type: 'array', description: 'one entry per point of your brief\'s "The points that hold the push"; empty when it lists none',
-      items: { type: 'object', properties: {
-        id: { type: 'string', description: 'the point\'s id, as hold.1' },
-        settled: { type: 'boolean', description: 'true only when the repaired tree no longer acts against the decision the point names, as the evidence shows' },
-        evidence: { type: 'string', description: 'the command run on the repaired tree and two to five lines it printed; for a point not settled, why' },
-      }, required: ['id', 'settled', 'evidence'] } },
-  }),
-  required: ['slug', 'landed', 'stopped', 'filesChanged', 'pointsReached', 'summary', 'headBefore', 'headAfter', 'pathsChanged', 'reached', 'testRuns', 'countChanges', 'answered', 'rowsOwed', 'holdsSettled'],
-})
 
 // The push is held only by a step taken that cannot be undone, or that still acts against a
 // decision on record after the repairs (POSITIONS.md, "Reversible stops do not hold a batch."; the
@@ -892,150 +498,71 @@ function pushHeldBy(landed, review, repairs) {
 const holdsSettledBy = (landed, review, repairs) => holdState(landed, review, repairs).filter(h => h.settledBy)
   .map(h => holdLine(h) + ', settled by ' + h.settledBy + ': ' + h.settledEvidence)
 
-// What was done after the gate's run and stands beside its tables, in place of a second gate: { kind, commits, paths, runs, countChanges }.
-function afterGateStep(after) {
-  if (!after.length) return []
-  return [
-'1a. The gate ran before what the entries below changed, and did not run again: they changed nothing that it reads, or only test files or a stage\'s tools, whose runs passed. Its tables stand. Say so beside them, in step 1\'s commit, at the end of the summary, tab-separated: for each run below a line "# after-gate" with the kind, how it ran, the test and its verdict; for each entry with paths that no run answers for, a line "# after-gate" with the kind, its commits and the paths; and for each count change a line "# tests-after-gate" with the suite, the number with its sign and the reason, which the next gate\'s comparison adds to that suite\'s row. Do not change the gate\'s own rows. The entries:',
-'',
-json(after),
-'',
-  ]
-}
+// ---------------------------------------------------------------------------
+// The landing.
+// ---------------------------------------------------------------------------
 
-// The closes a landed repair on the merged tree owes (rowsOwedStep), each with its commit: the repair's last
-// commit where it returned its hash, else the last commit that touched its report.
-function closesOwedOf(repairs) {
-  return [].concat.apply([], ['review', 'gate'].map(k => {
-    const r = (repairs || {})['repair:' + k]
-    if (!r || r.landed !== true || r.stopped === true || !Array.isArray(r.rowsOwed)) return []
-    const commit = isHash(r.headAfter) ? r.headAfter.trim() : '"$(git log -1 --format=%h -- ' + BATCH_DIR + '/REPAIR-' + k + '.md)"'
-    return r.rowsOwed.filter(o => o && Number.isInteger(o.row) && o.row > 0 && typeof o.test === 'string' && o.test.trim() && !/["\x60$\\\n]/.test(o.test))
-      .map(o => ({ kind: k, row: o.row, command: 'python3 ' + LEDGER + ' close ' + o.row + ' --commit ' + commit + ' --test "' + o.test.trim() + '"' }))
-  }))
-}
-function closesOwedStep(owed) {
-  if (!owed.length) return []
-  return [
-'1b. Close the ledger rows that the repairs on the merged tree fixed and could not close in their own commit (ledger.py close takes a commit already in HEAD), one command each, from ' + MAIN + ':',
-'',
-...owed.map(o => '        ' + o.command + '        # R-' + o.row + ', the ' + o.kind + '\'s repair'),
-'',
-'   Then ' + LEDGER + ' landing-check ' + BASE + ' prints no finding. A close that the tool refuses you leave open and name in your summary with what it printed. One commit, after step 1\'s, titled "Close the rows the repairs of climb batch ' + BATCH + ' fixed", the ledger and its history file. Climb batch 38\'s review repair left R-1285 open so (reviews/batch-38-review.md, finding 2).',
-  ]
-}
-
-const COMMIT_TITLE = 'Record the gate\'s tables and the microGPT walk check'
-// The first commit before the batch's own, which the commit stage's step 2 reads from: the HEAD the
-// gather started from (its headBefore); the base only where the gather returned no hash.
-const batchFrom = (gather) => (gather && typeof gather.headBefore === 'string' && /^[0-9a-f]{7,40}$/.test(gather.headBefore.trim())) ? gather.headBefore.trim() : BASE
-const MG_LOG = LOG_DIR + '/microgpt-walk.txt'
-const MG_DIR = LOG_DIR + '/microgpt-walk'
-// The compiled check of the same three programs, step 0b: started only once the walk check has ended (P-30 times each walk
-// program against its own last run), its jars from ONELIB_JARS, the parent of its work folder.
-const MG_COMPILED_LOG = LOG_DIR + '/microgpt-compiled.txt'
-const MG_COMPILED_DIR = LOG_DIR + '/microgpt-compiled'
-// The one push of main to its three refs, the fortress-repo skill's (committing.md, "Pushing"): with --atomic they update
-// together or not at all, and a retry runs the same command whole. Climb batch 33b's commit stage pushed them one at a
-// time, and its third push printed an error and still updated its ref (reviews/batch-33b-review.md, section 7 and
-// process finding 3). PUSH_REFS reads the three on origin.
-const PUSH_COMMAND = 'git push --atomic origin main ' + PUSH_BRANCHES.map(b => 'main:' + b).join(' ')
-const PUSH_REFS = 'git ls-remote origin ' + ['main'].concat(PUSH_BRANCHES).map(b => 'refs/heads/' + b).join(' ')
 const isHash = (h) => typeof h === 'string' && /^[0-9a-f]{7,40}$/.test(h.trim())
-
-// The commit stage. The gather already put every hash where it belongs and closed the rows the
-// batch fixed through ledger.py, so this stage lands the gate's outputs, writes FACTS.md's landed
-// figures, runs the microGPT walk check, three quick programs one after another, each right after the base build's run of it on
-// the same host, in about 160 to 220 s on the 2.30 GHz host (P-30: the landed three under two minutes, each program timed against
-// its base on this host and against its last landing), then, once that check has ended and never beside it, the
-// compiled check of the same three programs on the one library, report-only (step 0b; compile-ladder/plan-41/gate-step.md),
-// pushes main to its three branches, and removes the worktrees.
-function commitBrief(gather, gate, heldBy, after, repairs) {
-  // The builds of the specification a stage kept, newest first: a landed repair's on the merged tree, the gate's then
-  // the review's, each on the text of its last commit, and the gather's on the text of its head.
-  const keptPdfs = ['gate', 'review'].map(k => ({ k, r: (repairs || {})['repair:' + k] }))
-    .filter(x => x.r && x.r.landed === true && x.r.stopped !== true && isHash(x.r.headAfter))
-    .map(x => repairPdf(x.k) + ', kept by the ' + x.k + '\'s repair on the merged tree, on the text of its last commit, ' + x.r.headAfter.trim())
-    .concat([SPEC_PDF + ', kept by the gather, on the text of its head (head in its result below)'])
-  const tree = after.length
-    ? 'The gate ran before a repair, or the review\'s corrections, that asked for no second gate; its tables stand (step 1a).'
-    : 'The gate is green on the tree as it stands.'
-  return brief('commit', [['landing.md', heldBy.length ? 'held' : 'push']], Object.assign({ TREE: tree, FROM: batchFrom(gather),
-    KEPT_PDFS: keptPdfs.map((t, i) => '(' + (i + 1) + ') ' + t).join('; '), WORKTREES: RUNGS.map(r => r.path).join(', '),
-    STEPS_MORE: [''].concat(afterGateStep(after), closesOwedStep(closesOwedOf(repairs))).join('\n'),
-    GATHER_RESULT: json(gather), GATE_RESULT: json(gate) }, heldBy.length ? { HELD_BY: heldBy.map(h => '- ' + h).join('\n') } : {}))
-}
-
-const COMMIT_SCHEMA = {
-  type: 'object',
-  properties: {
-    mainHead: { type: 'string' },
-    pushed: { type: 'array', items: { type: 'string' }, description: 'the branches pushed; empty when the push is held' },
-    cleanedUp: { type: 'array', items: { type: 'string' } },
-    pushHeld: { type: 'boolean' },
-    heldBy: { type: 'array', items: { type: 'string' } },
-    microgptWalk: { type: 'string', description: 'each program\'s VERDICT and rc= lines, or why the check did not finish' },
-    microgptCompiled: { type: 'string', description: 'step 0b, the compiled check: each program\'s VERDICT and rc= lines, its wall among them, and its all 3 line, or why the check did not run or finish' },
-    skillTouched: { type: 'array', items: { type: 'string' }, description: 'every path git diff --name-only <the gather\'s headBefore> HEAD -- .claude/ prints, step 2\'s command; empty if none' },
-    summary: { type: 'string' },
-  },
-  required: ['mainHead', 'pushed', 'pushHeld', 'microgptWalk', 'microgptCompiled', 'skillTouched', 'summary'],
+// The first commit before the batch's own: the HEAD that the gather started from; the base only where it returned no hash.
+const batchFrom = (gather) => (gather && isHash(gather.headBefore)) ? gather.headBefore.trim() : BASE
+// The closes that a landed repair on the merged tree owes: ledger.py close takes a commit that is already in HEAD, so a
+// repair cannot close in its own commit.
+const closesOwedOf = (repairs) => [].concat.apply([], ['review', 'gate'].map(k => {
+  const r = repairs[k]
+  if (!r || r.landed !== true || r.stopped === true || !Array.isArray(r.rowsOwed)) return []
+  const commit = isHash(r.headAfter) ? r.headAfter.trim() : '"$(git log -1 --format=%h -- ' + BATCH_DIR + '/REPAIR-' + k + '.md)"'
+  return r.rowsOwed.filter(o => o && Number.isInteger(o.row) && o.row > 0 && typeof o.test === 'string' && o.test.trim() && !/["\x60$\\\n]/.test(o.test))
+    .map(o => 'python3 ' + LEDGER + ' close ' + o.row + ' --commit ' + commit + ' --test "' + o.test.trim() + '"')
+}))
+// The specification's PDFs that a stage kept, newest first, each with the commit whose text it shows.
+const keptPdfs = (gather, repairs) => ['gate', 'review'].filter(k => repairs[k] && repairs[k].landed === true && repairs[k].stopped !== true && isHash(repairs[k].headAfter))
+  .map(k => 'tmp/repair-' + k + '/fortress-batch-' + BATCH + '.pdf, on the text of ' + repairs[k].headAfter.trim())
+  .concat(gather && isHash(gather.head) ? ['tmp/gather/fortress-batch-' + BATCH + '.pdf, on the text of ' + gather.head.trim()] : [])
+// after: what was done after the gate's run and stands beside its tables, { kind, commits, paths, runs, countChanges } each.
+function landingBrief(gather, gate, heldBy, after, repairs) {
+  const owed = closesOwedOf(repairs)
+  return brief('the landing', 'landing', ['main-tree.md', 'landing.md'], { FROM: batchFrom(gather) }, [
+    ['The push', heldBy.length ? 'The push is HELD: do not push. Only the curator lifts these:\n\n' + heldBy.map(h => '- ' + h).join('\n') : 'The push is not held.'],
+    ['After the gate\'s run', after.length ? 'The gate ran before these changes and did not run again: it reads nothing of them, or their own runs passed. Its tables stand.\n\n' + json(after) : 'Nothing: the gate ran on the tree as it stands.'],
+    owed.length > 0 && ['Rows that a repair fixed', 'After your first commit:\n\n' + owed.map(c => '    ' + c).join('\n')],
+    ['Builds of the specification, newest first', keptPdfs(gather, repairs).map(t => '- ' + t).join('\n') || 'None.'],
+    ['What the gather returned', json(gather)], ['What the gate returned', json(gate)]])
 }
 
 // ---------------------------------------------------------------------------
-// An agent that comes back with nothing, and the retry (climb-batch-workflow.md, "An agent that
-// comes back with nothing"; "A usage limit stops the run and decides nothing").
+// An agent that comes back with nothing, and the retry (climb-batch-workflow.md, "An agent that comes back with nothing").
 //
-// agent() returns null for an agent the harness marked failed, even after it delivered its
-// result (FACTS.md, "agent() in a Workflow returns null ..."), and throws on a malformed call, a
-// spent budget or an abort. callAgent is the one door to agent(): it treats null, undefined and a
-// thrown error alike, runs the role again up to two more times, each retry's prompt opening with
-// what the earlier attempt may have left (the recover functions below) and its label ending
-// ":attempt<n>", so that no two attempts share a journal key; attempt 1 is the call unchanged.
-// A usage or rate limit (LIMIT_ERROR), or a role whose nothing would be read as a decision (a
-// rung worker, a skeptic or a judge: needed), stops the run and decides nothing; resumeFromRunId
-// with the same script and args then runs the stopped role again. The gather, the review, the
-// gate, the commit and a repair on the merged tree that come back with nothing keep their
-// paths. A rung worker whose branch lacks its REPORT.md or record.md counts as one that returned
-// nothing (rungFilesMissing, below): it runs again as its next attempt (from), and after ATTEMPTS
-// attempts the run stops and decides nothing.
+// agent() returns null for an agent that the harness marked failed, even after it delivered its result, and throws on a
+// malformed call, a spent budget or an abort. callAgent is the one door to agent(). It takes null and an error alike and
+// runs the role again, up to two more times, under a label ending in ":attempt<n>", told that an earlier attempt may have
+// left work (every-role.md, "If you start on work that is already there"). A usage limit, or a role whose nothing would
+// be read as a decision (needed), stops the run and decides nothing: resumeFromRunId with the same script and args then
+// runs that role again.
 // ---------------------------------------------------------------------------
 
 const ATTEMPTS = 3
 const LIMIT_ERROR = /usage limit|rate limit|rate_limit|ratelimit|weekly limit|daily limit|hit your .{0,30}limit|limit reached|reached your .{0,30}limit|too many requests|\b429\b/i
 let runStop = null
-let runStopNext = null   // how to go on, where a resume would not run the stopped role again (rungFilesMissing)
+let runStopNext = null   // how to go on, where a resume would not run the stopped role again
 
 function stopRun(why, next) {
   if (!runStop) {
     runStop = why
-    runStopNext = next || null
-    log('The run stops here, nothing decided: ' + why + '. No agent starts after this. ' + (next || 'Resume it with resumeFromRunId, the same script and the same args, once the cause is gone (a usage limit reset): the agents that finished come back from the journal, and this role runs again.'))
+    runStopNext = next || 'Resume it with resumeFromRunId, the same script and the same args, once the cause is gone: the agents that finished come back from the journal, and the role that stopped it runs again.'
+    log('The run stops here, nothing decided: ' + why + '. No agent starts after this. ' + runStopNext)
   }
-  return new Error('Run stopped, nothing decided: ' + runStop + '. ' + (runStopNext || 'Resume it with resumeFromRunId, the same script and the same args, once the cause is gone; the agents that finished come back from the journal, and the role that stopped it runs again.'))
+  return new Error('Run stopped, nothing decided: ' + runStop + '. ' + runStopNext)
 }
 
-// cause: what the earlier attempt did, where it returned a result that counts as none (filesCause).
-function retryHead(role, attempt, recovery, cause) {
-  const earlier = attempt === 2 ? 'The first attempt' : 'The first ' + ['', 'one', 'two', 'three', 'four'][attempt - 1] + ' attempts'
-  return [
-'# Attempt ' + attempt + ' of ' + ATTEMPTS + ' at the role ' + role + ': read this first',
+const retryHead = (role, attempt, cause) => [
+'You are attempt ' + attempt + ' of ' + ATTEMPTS + ' at the role ' + role + '. The one before ' + (cause || 'ended without returning a result, and may have done none of the work, a part of it or all') + '. So begin by every-role.md, "If you start on work that is already there", and return the result that your role asks for. What follows is the message that the first attempt got.',
 '',
-earlier + ' at this same role ' + (cause || 'ended without returning a result to the script: a false positive of the API\'s safety filter, or an agent that died') + '. What came before you may have done none of this role\'s work, part of it, or all of it. What it left is yours: read it first, continue from where it stopped rather than redo it, and return the result your role asks for. Say in your summary that you are attempt ' + attempt + ', what you found, and what you took over.',
 '',
-'What ' + (attempt === 2 ? 'the earlier attempt' : 'the earlier attempts') + ' may have left, and how to take it over:',
-'',
-...recovery.map(s => '- ' + s),
-'',
-'The brief below is the one the first attempt received, word for word. Where it assumes a fresh start, read it as continuing from the state you found.',
-'',
-  ].join('\n')
-}
+].join('\n')
 
-// The attempts each role has used, by its label, so that a rung worker run again for its files goes on from them.
-const attemptsOf = {}
-// from: { attempt, cause }, the attempt to start at and what the attempt before it did (rungFilesMissing).
-async function callAgent(prompt, opts, recovery, needed, from) {
+const attemptsOf = {}   // the attempts that each role has used, by its label, so that a worker run again for its files goes on from them
+// from: { attempt, cause }, the attempt to start at and what the attempt before it did.
+async function callAgent(prompt, opts, needed, from) {
   if (FABLE_WEEK && !opts.effort) opts = Object.assign({}, opts, { effort: 'medium' })
   const role = opts.label
   const first = (from && from.attempt) || 1
@@ -1045,7 +572,7 @@ async function callAgent(prompt, opts, recovery, needed, from) {
     let result = null
     let why = 'no result (null: the agent died, was blocked, or was skipped)'
     try {
-      result = await agent(retry ? retryHead(role, attempt, recovery, attempt === first && from ? from.cause : null) + prompt : prompt,
+      result = await agent(retry ? retryHead(role, attempt, attempt === first && from ? from.cause : null) + prompt : prompt,
                            retry ? Object.assign({}, opts, { label: role + ':attempt' + attempt }) : opts)
     } catch (e) {
       const msg = String((e && e.message) || e).slice(0, 300)
@@ -1062,135 +589,35 @@ async function callAgent(prompt, opts, recovery, needed, from) {
         + (attempt < ATTEMPTS ? '; running the role again as attempt ' + (attempt + 1) + ', told to take over what this one left'
           : needed ? '; no attempt left' : '; no attempt left, so the script takes its path for a dead agent'))
   }
-  if (needed) throw stopRun(role + ' returned nothing after ' + ATTEMPTS + ' attempts, and a rung worker, skeptic or judge that returns nothing is read neither as a dead worker, a refusal nor a drop')
+  if (needed) throw stopRun(role + ' returned nothing after ' + ATTEMPTS + ' attempts, and its nothing is read as no decision')
   return null
 }
 
-const bgCheck = (tree) => 'A command the earlier attempt started in the background with nohup may still be running. Before you start a build, a test or any long run, list what runs (ps -eo pid,etime,args | grep -E "ant|java|fortress" | grep -v grep, and readlink /proc/<pid>/cwd for the tree each runs in) and, as the skill\'s session.md says, wait for a step still running in ' + tree + ' and use its result; never start the same step beside it.'
-
-function recoverRung(rung) {
-  return [
-    'Your worktree is ' + rung.path + ', on ' + rung.branch + '; if it does not exist, make it by step 1. Read git log --oneline ' + BASE + '..HEAD, git status --short, git status -sb (commits not pushed show as ahead) and ls -lt tmp/ | head -20, and what exists of explorations/compile-ladder/' + rung.slug + '/ and of tmp/' + rung.slug + '/.',
-    'Committed work is yours to verify, not to redo; uncommitted edits are yours once you have read them; a log that ends in its EXIT= line, or whose verdict or table is whole, stands unless the tree changed after it, and one cut off or failed is a step still to do (the skill\'s session.md). The earlier attempt\'s transcript is in this run\'s directory, under your own label: ' + runDirLine('rung:' + reId(rung.id)).trim() + ', then grep for your label in "$D"/agent-*.meta.json; read it with jq, never whole.',
-    'Test first still holds where step 3 asks for it: if the earlier attempt made the edit before its test was seen failing, see the test fail on the base\'s code with the old code tool (the skill\'s worktrees.md, "Running the old code"), never by reverting and rebuilding your worktree, and say so in REPORT.md.',
-    bgCheck(rung.path),
-    'Commit what you took over once you have read it, push it, and go on from the first step not done.',
-  ]
-}
-
-function recoverRungRepair(rung) {
-  return [
-    'Your worktree is ' + rung.path + ', on ' + rung.branch + '. Read git log --oneline ' + BASE + '..HEAD, git status --short, git status -sb, and explorations/compile-ladder/' + rung.slug + '/JUDGE.md, SKEPTIC.md and REPORT.md. The commits after the one that carries the judge\'s ruling, and uncommitted edits, are the earlier attempt\'s.',
-    'Take the judge\'s instructions one at a time and check each against the tree before acting: a step done is not done again, an assertion in place is not added twice, a harness run made after the edit is not made again unless it was cut off.',
-    bgCheck(rung.path),
-    'Commit what you took over, push it, and finish as the ruling below says, with REPORT.md and record.md on the branch describing the rung as it now stands.',
-  ]
-}
-
-function recoverSkeptic(rung) {
-  const dir = 'explorations/compile-ladder/' + rung.slug + '/'
-  return [
-    'The worktree is ' + rung.path + ', on ' + rung.branch + '. Read git log --format="%h %ci %s" ' + BASE + '..HEAD, git status --short, git status -sb and ls -lt tmp/' + rung.slug + '/skeptic/. A commit whose title begins "Skeptic\'s fix:", and a commit of ' + dir + 'SKEPTIC.md, after the worker\'s last commit, are the earlier attempt\'s.',
-    'A fix already committed is not made again: read its diff, and confirm in its transcript (this run\'s directory, your own label with :attempt) that its test, where a program can observe its goal, was seen failing before it and passing after; a fix whose test was not is finished, not redone. Uncommitted edits are a fix in progress: read them, and finish or discard them.',
-    'If SKEPTIC.md is committed and complete, it is your verdict: return it, with skepticText the word committed, headJudged the worker\'s head and headAfter the branch\'s. If it is partial, finish the checks it has not done and complete it in place, never a second copy of a section. A program whose output exists and is whole is not run again.',
-    bgCheck(rung.path),
-  ]
-}
-
-function recoverJudgeRung(rung, kind) {
-  const f = 'explorations/compile-ladder/' + rung.slug + '/JUDGE.md'
-  return [
-    'The worktree is ' + rung.path + ', on ' + rung.branch + '. Read git log --format="%h %ci %s" ' + BASE + '..HEAD, git status --short and git status -sb, and ' + f + '.',
-    'JUDGE.md may hold an earlier ruling on this rung on another question (a stop comes before a skeptic\'s verdict). The earlier attempt\'s is a ruling on this question, the ' + kind + ', written after the skeptic\'s last commit; a revert commit after it is the earlier attempt\'s too, and a fix already reverted is not reverted again.',
-    'If that ruling is complete, it is yours: commit and push it if it is not, and return the decision it records. If it is partial, complete it in place, then commit and push once.',
-  ]
-}
-
-function recoverJudgeMain(kind) {
-  const f = BATCH_DIR + '/JUDGE-' + kind + '.md'
-  return [
-    'You are in the main tree, ' + MAIN + '. Read git log --oneline ' + BASE + '..HEAD and git status --short, and ' + f + '. Whatever that file holds is the earlier attempt\'s.',
-    'If its ruling is complete, it is yours: commit it locally if it is not, and return the decision it records. If it is partial, complete it in place and commit once. Do not push.',
-  ]
-}
-
-// A resume after a kill is not a retry: resumeFromRunId runs an unfinished agent again from its start, with its first
-// brief and as attempt 1, so no retryHead and no recover lines reach it (the coordinator skill's references/delegating.md,
-// "Interrupts and process stops"; climb-batch-workflow.md, "An agent that comes back with nothing"). So each role in
-// the main tree carries its recover lines in its first brief too, as the rung worker's and the skeptic's briefs carry
-// their own line for that case: when says how the role tells that a launch of it ran before.
-const RESUMED_ANY = 'Where the tree holds what the lines below name as the earlier attempt\'s, a launch of this role ran before you, and its work is yours to take over; where it holds none of it, this is the first launch, and you start as the brief says.'
-function resumedStep(when, recovery) {
-  return [
-'When the run is resumed after a kill, you run again from your start, with this brief, as attempt 1, and with no retry\'s head. ' + when + ' Take that work over first, as a retry would, by these lines, in which the earlier attempt is that launch:',
-'',
-...recovery.map(s => '- ' + s),
-'',
-  ]
-}
-
-function recoverGather() {
-  return [
-    'You are in the main tree, ' + MAIN + ', and it need not be clean: a dirty tree now is the earlier attempt\'s work in progress and your starting point. Check only that ' + BASE + ' is still an ancestor of HEAD.',
-    'Read git log --format="%h %s" ' + BASE + '..HEAD, git status --short, git diff --cached --stat and git diff --stat. ' + GATHER_HEAD + ' holds the HEAD the first attempt started from: never write it again, and return it as headBefore. An approved rung whose commit is already on main is done: never apply its patch again. Before you apply another, regenerate it and run git apply --reverse --check on it: if that succeeds, it is applied and not committed; continue that rung after the apply. A file with conflict markers is a 3-way apply left half resolved.',
-    'The record may already carry a rung\'s fold. Before you fold, grep FACTS.md and the ledger (' + LEDGER + ' find with the row\'s words, and for each placeholder its claim) for its lines, and fold only what is missing: never a line or a row twice. A row closed already is not closed again (' + LEDGER + ' show N). The same holds for PLAN.md\'s entries and RECORD.md.',
-    'Retry a git command that fails on index.lock.',
-  ]
-}
-
-function recoverReview() {
-  return [
-    'You are in the main tree, ' + MAIN + ', with the gate running beside you or finished. A commit titled "Fold the review\'s corrections" after the gather\'s last commit is the earlier attempt\'s: then headBefore is that commit\'s parent, so that pathsOutsideExplorations covers both attempts\' corrections.',
-    'Uncommitted edits under explorations/, or of a clause under Specification/ that a finding names, are the earlier attempt\'s corrections in progress: keep what is right and commit them with your own, in one more commit of the same title. Do not fix a finding twice. Never touch ' + GATE_OUT + '/ or ' + LOG_DIR + '/.',
-  ]
-}
-
-function recoverMergedRepair(kind) {
-  return [
-    'You are in the main tree, ' + MAIN + ', and it need not be clean. Read git log --format="%h %s" ' + BASE + '..HEAD, git status --short, git diff --stat, ' + BATCH_DIR + '/JUDGE-' + kind + '.md and ' + BATCH_DIR + '/REPAIR-' + kind + '.md if it exists. A commit after the one that carries JUDGE-' + kind + '.md is the earlier attempt\'s repair, and uncommitted edits its repair in progress.',
-    'Take the judge\'s instructions one at a time and check each against the tree: a step done is not done again. If the earlier attempt made its commit, what you finish goes in one more commit; headBefore is then the parent of its first commit, and a run that it captured under ' + LOG_DIR + '/repair-' + kind + '-tests/ on the tree as it still is stands. Do not push.',
-    bgCheck(MAIN),
-  ]
-}
-
-function recoverGate() {
-  return [
-    'You are in the main tree, ' + MAIN + '. The earlier attempt\'s logs are under ' + LOG_DIR + '/ and its outputs under ' + GATE_OUT + '/: ls -lt both. A log counts only if it is newer than the newest commit that touches a path outside explorations/ and .claude/ (git log -1 --format=%ci -- . ":(exclude)explorations" ":(exclude).claude").',
-    bgCheck(MAIN),
-    'A step whose log ends in EXIT=0 with BUILD SUCCESSFUL is done: do not run it again, and above all do not repeat step 2 once step 4 has finished, since its rm -rf ProjectFortress/TEST-RESULTS deletes the suites\' results. Step 3\'s copies stand only if both exist. The distance stage: when its log ends in EXIT= it finished; when not and a java DistanceMulti runs in ' + MAIN + ', it still runs; either way do not start it again. Only when its log has no EXIT= line and no such process runs, remove the log and start it again.',
-    'Steps 5 to 9 write into summary.txt, step 5 anew and the later ones appending: continue at the first whose lines are not there; if one stopped partway, run again from step 5, so that no line lands twice (the distance stage itself is not run again for that, only its comparison, nor step 7 once its log ends in EXIT=: its lines are appended again from that log; a step 7 cut off partway runs again whole, by the same command, and builds the one library again only if its pristine copy lacks it).',
-  ]
-}
-
-function recoverCommit(held) {
-  return [
-    'You are in the main tree, ' + MAIN + '. Read git log --format="%h %s" ' + BASE + '..HEAD and git status --short. A commit titled "' + COMMIT_TITLE + '" is the earlier attempt\'s step 1: do not make it again, and finish what it left in one more commit. Lines "# repair-tests", "# repair-ungated", "# microgpt-walk" or "# microgpt-compiled" already in ' + GATE_DIR + '/summary.txt are the earlier attempt\'s: do not copy the gate\'s summary over the file again, and do not append them twice.',
-    'If ' + MG_LOG + ' exists, step 0 was taken: do not start the check again; wait for it. If ' + MG_COMPILED_LOG + ' exists, step 0b was taken: do not start the compiled check again; wait for it.',
-    held
-      ? 'The push is held: a "Not pushed." paragraph in ' + BATCH_DIR + '/RECORD.md is the earlier attempt\'s; do not append it again. Push nothing.'
-      : 'Check what is pushed: git rev-parse HEAD, then ' + PUSH_REFS + '. Where any of the three is short of HEAD, run step 3\'s one command again, whole, never one ref alone, as its retry does: a ref already at HEAD is left as it is. git worktree list and git branch --list "wip/*" show what step 4 has already removed.',
-  ]
-}
-
 // ---------------------------------------------------------------------------
-// The disk before the scatter (climb-batch-workflow.md, "The disk before the scatter"). The script
-// cannot run a command, so one agent reads df -P and returns its output; the script reads the
-// Available column of the line for /home/user and decides. Under the floor (DISK_FLOOR_G) the run
-// stops before any rung starts: the coordinator frees disk and launches again. A launch, not a
-// resume: a resume would return this reading from the journal.
+// The disk before the scatter. The script cannot run a command, so one agent reads df -P and returns its output. Under the
+// floor the run stops before any rung starts. Then a new launch, not a resume, which would return this reading again.
 // ---------------------------------------------------------------------------
 
 const DISK_PATH = '/home/user'
 const DISK_COMMAND = 'df -P ' + DISK_PATH
-const DISK_SCHEMA = { type: 'object', properties: { dfOutput: { type: 'string', description: 'everything the command printed, word for word' } }, required: ['dfOutput'] }
+const DISK_SCHEMA = OF({ dfOutput: TEXT('everything the command printed, word for word') })
 const diskPrompt = () => 'You are the disk check of climb batch ' + BATCH + ' of the Fortress revival, which runs before any rung starts. Run this one command, alone, and nothing else: no skill, no file, no other command.\n\n    ' + DISK_COMMAND + '\n\nReturn in dfOutput everything it printed, word for word. Delete nothing and free nothing: the script reads the figure and decides.'
-// The Available column, in 1024-blocks, of the line of df -P's output for the mount; null if no such line.
+// The Available column, in 1024-blocks, of the line of df -P's output for the mount; null if there is no such line.
 function dfAvailableKB(out) {
   for (const l of String(out || '').split('\n')) {
     const m = /^\S+\s+(\d+)\s+(\d+)\s+(\d+)\s+\d+%\s+(\/\S*)\s*$/.exec(l.trim())
     if (m) return { kb: Number(m[3]), line: l.trim() }
   }
   return null
+}
+
+// The earlier launch's checking that a skeptic returns where it took over that launch's SKEPTIC.md, or null.
+function earlierLaunch(verdict) {
+  const e = verdict && verdict.earlierLaunch
+  if (!e || typeof e !== 'object' || ['approved', 'contested', 'refused'].indexOf(e.verdict) < 0) return null
+  const n = (x) => (typeof x === 'number' && x >= 0) ? Math.floor(x) : 0
+  return { verdict: e.verdict, fixes: n(e.fixes), contested: n(e.contested),
+    judge: ['stands', 'repair', 'drop', 'stop'].indexOf(e.judge) >= 0 ? e.judge : 'none', reverted: n(e.reverted), evidence: String(e.evidence || 'no evidence given') }
 }
 
 // ---------------------------------------------------------------------------
@@ -1200,7 +627,7 @@ function dfAvailableKB(out) {
 {
   const floorG = DISK_FLOOR_G.perRung * RUNGS.length + DISK_FLOOR_G.mainTree
   const floorText = floorG + ' G (' + DISK_FLOOR_G.perRung + ' G for each of the ' + RUNGS.length + ' rungs and ' + DISK_FLOOR_G.mainTree + ' G for the main tree)'
-  const disk = await callAgent(diskPrompt(), { label: 'disk', phase: 'Disk', schema: DISK_SCHEMA, model: OPUS, effort: 'low' }, ['Nothing is left to take over: run the one command again and return its output.'])
+  const disk = await callAgent(diskPrompt(), { label: 'disk', phase: 'Disk', schema: DISK_SCHEMA, model: OPUS, effort: 'low' })
   const read = dfAvailableKB(disk && disk.dfOutput)
   const relaunch = ' No rung has started. Free disk by the cloud-container skill\'s machine.md, "The disk allowance", then launch the batch again with the same args: a new launch, not resumeFromRunId, which would return this reading from the journal.'
   if (!read) throw new Error('Run stopped before the scatter: the disk check of ' + DISK_PATH + ' returned no line of ' + DISK_COMMAND + ' to read (' + JSON.stringify(String((disk && disk.dfOutput) || 'nothing').slice(0, 200)) + '), and the run needs ' + floorText + ' free.' + relaunch)
@@ -1210,41 +637,26 @@ function dfAvailableKB(out) {
 }
 
 log('Climb batch ' + BATCH + ': ' + RUNGS.length + ' rungs (' + RUNGS.map(r => r.id).join(', ') + '), ' + LANES + ' agents at a time, the workers in the order '
-    + SCATTER.map(r => r.id).join(', ') + '; each rung checked by a skeptic that fixes what it finds; then gather, review beside the gate, commit. Base ' + BASE + '.')
+    + SCATTER.map(r => r.id).join(', ') + '; each rung checked by a skeptic that fixes what it finds; then gather, review beside the gate, landing. Base ' + BASE + '.')
 
-// A rung worker's call, its brief, options and recover lines: the scatter's first pass ('first'), and the
-// continuation after a stop that a judge ruled none ('resume'). A worker whose branch lacks its files runs the
-// same call again (rungFilesMissing).
-function workerCall(rung, mode, stopJudge) {
-  return mode === 'first'
-    ? { prompt: rungBrief(rung, 'first') + rungTail(rung, true),
-        opts: { label: 'rung:' + rung.id, phase: 'Rung', schema: RUNG_SCHEMA, model: OPUS }, recovery: recoverRung(rung) }
-    : { prompt: rungBrief(rung, 'resume', { kind: 'stop', decision: stopJudge }) + rungTail(rung, true),
-        opts: { label: 'resume:' + rung.id, phase: 'Rung', schema: RUNG_SCHEMA, model: OPUS }, recovery: recoverRungRepair(rung) }
-}
+// A rung worker's call: the first pass, or the continuation after a stop that a judge ruled none. A worker whose branch
+// lacks its files runs the same call again.
+const workerCall = (rung, stopJudge) => ({ prompt: rungBrief(rung, stopJudge ? { kind: 'stop', decision: stopJudge } : null),
+  opts: { label: (stopJudge ? 'resume:' : 'rung:') + rung.id, phase: 'Rung', schema: RUNG_SCHEMA, model: OPUS } })
 
-// A worker's REPORT.md and record.md are on its branch or nowhere: its result carries neither text, and no stage
-// composes them (the journal fallback removed on 2026-12-08, at the curator's word: the comment "A rung's files
-// come from its branch", above the gather's role). So a branch that lacks either at the worker's head is a fault
-// of the rung, which the script reports as it reports a rung worker that returned nothing (callAgent): its
-// skeptic finds the file missing first and returns at once, with the file in missing; the worker runs again as
-// its next attempt, its head naming the file, and a skeptic after it; after ATTEMPTS attempts of the worker the
-// run stops and decides nothing. A resume would return the skeptic's finding from the journal and stop again, so
-// the stop names a new launch, as the disk check's does.
+// A worker's REPORT.md and record.md are on its branch or nowhere. A branch that lacks either is a fault of the rung: its
+// skeptic finds it first and returns at once, the worker runs again as its next attempt, told what is missing, and a
+// skeptic after it. After ATTEMPTS attempts the run stops. A resume would return the skeptic's finding from the journal
+// and stop again, so the stop names a new launch.
 const rungFilesMissing = (verdict) => strings(verdict && verdict.missing)
-const filesCause = (rung, missing, attempt) => 'ended without what the script reads: ' + (attempt === 2 ? 'it' : 'the last of them') + ' returned its result, but its branch lacked ' + missing.join(' and ') + ' at its head, as its skeptic found. The script, the skeptic and the gather read a rung\'s REPORT.md and record.md from its branch only, and no stage composes them, so that attempt counts as one that returned nothing. Before you return, write each file the branch lacks in explorations/compile-ladder/' + rung.slug + '/, as the brief\'s "What you write" says, from the branch, tmp/' + rung.slug + '/ and the earlier attempt\'s transcript, and commit and push it'
+const filesCause = (rung, missing) => 'returned its result, but its branch lacked ' + missing.join(' and ') + ' at its head, as its skeptic found, and no stage writes them for it. Write each file that is missing in explorations/compile-ladder/' + rung.slug + '/, from the branch, tmp/' + rung.slug + '/ and the earlier transcript, and commit and push it'
 const FILES_NEXT = 'Launch the batch again with the same args once the cause is gone: a new launch, not resumeFromRunId, which would return the skeptic\'s finding from the journal and stop here again; its rung workers and skeptics take over the branches this launch pushed.'
 
-// The lanes. The Workflow tool ran at most two agents at once, first come first served, in every
-// batch run from 2026-09-18 to 2026-12-19, and eight at once in climb batch 42d's first launch
-// (2026-12-20), on the same machine of 4 CPUs and 15 GB. So the script sets the number of lanes
-// itself, one for each CPU, at the curator's word of 10:2x UTC on 2026-12-21 (eight was too many,
-// two too few for 4 cores): args.lanes where the launch passes it (the coordinator passes nproc's
-// count), else 4, this machine's (LANES, at the head). Each lane holds one agent's work at a time: a
-// rung's worker, and later its skeptic with its judge and repair; a freed lane goes to the next one
-// waiting, in the order asked. Every worker asks for its lane at the start and
-// each skeptic only when its worker returns, so the workers run in the scatter's order before any
-// skeptic, as in 70 of the 74 earlier runs, and a resume replays them in that order.
+// The lanes. The Workflow tool starts up to eight agents of a run at once, more than this machine's memory carries. So the
+// script sets the number itself, LANES. Each lane holds one agent's work at a time: a rung's worker, and later its skeptic
+// with its judge and repair. A freed lane goes to the next one waiting, in the order asked. Every worker asks at the start
+// and each skeptic only when its worker returns, so the workers run in the scatter's order before any skeptic, and a
+// resume replays them in that order.
 let lanesFree = LANES
 const laneQueue = []
 const inLane = async (work) => {
@@ -1253,53 +665,44 @@ const inLane = async (work) => {
   try { return await work() } finally { const next = laneQueue.shift(); if (next) next(); else lanesFree++ }
 }
 
-// args.holdSkeptics: the run ends once every rung's worker has returned, before any skeptic, judge
-// or later stage, at the curator's word of 01:4x UTC on 2026-12-21 (the weekly limit near; run 4's
-// skeptics wait for its reset). A resume without it replays the workers and goes on.
+// args.holdSkeptics: the run ends once every rung's worker has returned. A resume without it replays the workers and goes on.
 const HOLD_SKEPTICS = !!(args && args.holdSkeptics)
 
 const results = await pipeline(
   SCATTER,
 
   // Stage 1: the rung worker, in a lane.
-  (rung) => inLane(() => { const w = workerCall(rung, 'first'); return callAgent(w.prompt, w.opts, w.recovery, true) }),
+  (rung) => inLane(() => { const w = workerCall(rung); return callAgent(w.prompt, w.opts, true) }),
 
-  // Stage 2: the skeptic, which fixes what it finds; a judge only on a contested fix, a refusal
-  // or a worker's stop; one repair round only on the judge's word. It runs in a lane, or not at
-  // all where args.holdSkeptics holds it.
+  // Stage 2: the skeptic, which mends what it finds; a judge only on a contested repair, a refusal or a worker's stop; one
+  // repair round only on the judge's word, and no second skeptic after it.
   async (worker, rung) => {
     if (HOLD_SKEPTICS) return { rung: rung.id, slug: rung.slug, branch: rung.branch, state: 'held', worker }
     return inLane(async () => {
     let stopJudge = null
-    let call = workerCall(rung, 'first')
+    let call = workerCall(rung)
     const out = (state, extra) => Object.assign({ rung: rung.id, slug: rung.slug, branch: rung.branch, state, stopJudge }, extra)
     if (!worker) return out('worker-died', { worker: null, verdict: null })
 
     if (worker.stopped) {
       log(rung.id + ' stopped: ' + (worker.stopReason || '(no reason given)') + '; the judge rules whether it is a step that cannot be undone')
-      stopJudge = await callAgent(judgeBrief('stop', rung, worker, null, null), Object.assign({
-        label: 'judge:' + rung.id + ':stop', phase: 'Judge', schema: JUDGE_SCHEMA }, judgeTier(null)), recoverJudgeRung(rung, 'stop'), true)
+      stopJudge = await callAgent(judgeRungBrief('stop', rung, worker, null), Object.assign({ label: 'judge:' + rung.id + ':stop', phase: 'Judge', schema: JUDGE_SCHEMA }, judgeTier(null)), true)
       if (stopJudge.decision !== 'repair') return out('stopped', { worker, verdict: null, judge: stopJudge })
-      call = workerCall(rung, 'resume', stopJudge)
-      const resumed = await callAgent(call.prompt, call.opts, call.recovery, true)
+      call = workerCall(rung, stopJudge)
+      const resumed = await callAgent(call.prompt, call.opts, true)
       if (resumed.stopped || !resumed.landed) return out('stopped', { worker: resumed, verdict: null, judge: stopJudge })
       worker = resumed
     }
 
-    let verdict = await callAgent(skepticBrief(rung, worker), {
-      label: 'skeptic:' + rung.id, phase: 'Skeptic', schema: SKEPTIC_SCHEMA, model: OPUS,
-    }, recoverSkeptic(rung), true)
-    // A branch that lacks the worker's REPORT.md or record.md: the worker's attempt counts as one that returned nothing.
+    let verdict = await callAgent(skepticBrief(rung, worker), { label: 'skeptic:' + rung.id, phase: 'Skeptic', schema: SKEPTIC_SCHEMA, model: OPUS }, true)
     for (let missing = rungFilesMissing(verdict); missing.length; missing = rungFilesMissing(verdict)) {
       const role = call.opts.label
       const next = (attemptsOf[role] || 1) + 1
       const what = missing.join(' and ') + ' missing from its branch at the worker\'s head' + (isHash(verdict.headJudged) ? ', ' + verdict.headJudged.trim() : '')
       if (next > ATTEMPTS) throw stopRun(role + ' left ' + what + ', after ' + ATTEMPTS + ' attempts, as its skeptic found: a fault of the rung, read as a rung worker that returned nothing', FILES_NEXT)
-      log(rung.id + ': its skeptic found ' + what + ': a fault of the rung, read as a worker that returned nothing; ' + role + ' runs again as attempt ' + next + ' of ' + ATTEMPTS + ', told to write ' + (missing.length > 1 ? 'them' : 'it') + ', and a skeptic after it')
-      worker = await callAgent(call.prompt, call.opts, call.recovery, true, { attempt: next, cause: filesCause(rung, missing, next) })
-      verdict = await callAgent(skepticBrief(rung, worker), {
-        label: 'skeptic:' + rung.id + ':attempt' + next, phase: 'Skeptic', schema: SKEPTIC_SCHEMA, model: OPUS,
-      }, recoverSkeptic(rung), true)
+      log(rung.id + ': its skeptic found ' + what + ': a fault of the rung, read as a worker that returned nothing; ' + role + ' runs again as attempt ' + next + ' of ' + ATTEMPTS + ', and a skeptic after it')
+      worker = await callAgent(call.prompt, call.opts, true, { attempt: next, cause: filesCause(rung, missing) })
+      verdict = await callAgent(skepticBrief(rung, worker), { label: 'skeptic:' + rung.id + ':attempt' + next, phase: 'Skeptic', schema: SKEPTIC_SCHEMA, model: OPUS }, true)
     }
     const fixes = Array.isArray(verdict.fixes) ? verdict.fixes.length : 0
     const early = earlierLaunch(verdict)
@@ -1314,14 +717,11 @@ const results = await pipeline(
     log(rung.id + ': ' + (kind === 'contested'
       ? 'its skeptic marked ' + (verdict.contested || []).length + ' of its ' + fixes + ' fix(es) contested; the judge rules on those alone'
       : 'its skeptic refused it (' + (verdict.refusalReason || 'no reason returned') + '); the judge rules'))
-    const decision = await callAgent(judgeBrief(kind, rung, worker, verdict, null), Object.assign({
-      label: 'judge:' + rung.id, phase: 'Judge', schema: JUDGE_SCHEMA }, judgeTier(stopJudge)), recoverJudgeRung(rung, kind), true)
+    const decision = await callAgent(judgeRungBrief(kind, rung, worker, verdict), Object.assign({ label: 'judge:' + rung.id, phase: 'Judge', schema: JUDGE_SCHEMA }, judgeTier(stopJudge)), true)
     if (decision.decision === 'stands') return out('approved-after-ruling', { worker, verdict, judge: decision })
     if (decision.decision !== 'repair') return out(decision.decision === 'stop' ? 'stopped' : 'dropped', { worker, verdict, judge: decision })
 
-    const repaired = await callAgent(rungBrief(rung, 'repair', { kind, decision }) + rungTail(rung, false), {
-      label: 'repair:' + rung.id, phase: 'Rung', schema: RUNG_SCHEMA, model: OPUS,
-    }, recoverRungRepair(rung), true)
+    const repaired = await callAgent(rungBrief(rung, { kind, decision }), { label: 'repair:' + rung.id, phase: 'Rung', schema: RUNG_SCHEMA, model: OPUS }, true)
     return out((repaired.landed && !repaired.stopped) ? 'approved-after-repair' : 'dropped', { worker: repaired, verdict, judge: decision, repaired: true })
     })
   },
@@ -1374,12 +774,9 @@ const expectedChecker = {
   counts: approvedEntries.filter(m => m.expectedCheckerCount !== undefined).map(m => m.id + ': ' + m.expectedCheckerCount),
   crashes: approvedEntries.filter(m => m.expectedCheckerCrash !== undefined).map(m => m.id + ': ' + m.expectedCheckerCrash),
 }
-// A gate step an approved rung brings (testSpecData with W), or one the last landed summary
-// already carries, which the gate then runs from that batch on.
-const joins = [].concat.apply([], approvedEntries.map(m => (m.gateJoins || []).map(j => j + ' (rung ' + m.id + ')')))
-const specData = joins.some(j => /^testSpecData /.test(j))
-  ? 'rung ' + joins.filter(j => /^testSpecData /.test(j)).map(j => j.replace(/^.*\(rung |\)$/g, '')).join(', ') + ' brings it into the gate in this batch (POSITIONS.md, "The specification\'s examples join the gate at zero red.")'
-  : 'run it only if the last landed summary has a specdata/ row, which makes it a step of every gate after the batch that brought it'
+// testSpecData, which an approved rung brings into the gate, or which the last landed summary already carries.
+const bringsSpecData = approvedEntries.filter(m => (m.gateJoins || []).includes('testSpecData')).map(m => m.id)
+const specData = bringsSpecData.length ? 'run it: rung ' + bringsSpecData.join(', ') + ' brings it into the gate in this batch' : 'run it only if the last landed summary has a specdata/ row'
 
 // What the checking cost in agents, per rung, for the post-batch review's measures
 // (process-engineering/batch-redesign.md, "The measures"). Where the skeptic took over an earlier launch's
@@ -1425,7 +822,7 @@ log('Approved: ' + approved.map(r => r.rung + ' (' + r.state + ')').join(', ')
     + (notLanded.length ? '. Not landed, findings folded anyway: ' + notLanded.map(r => r.rung + ' (' + r.state + ')').join(', ') : '')
     + '. Gathering onto main.')
 
-const gather = await callAgent(gatherBrief(approved, notLanded, rungItems), { label: 'gather', phase: 'Gather', schema: GATHER_SCHEMA, model: OPUS }, recoverGather())
+const gather = await callAgent(gatherBrief(approved, notLanded, rungItems), { label: 'gather', phase: 'Gather', schema: GATHER_SCHEMA, model: OPUS })
 report.gather = gather
 routers.push(gather)
 if (!gather || gather.unresolved) {
@@ -1454,9 +851,9 @@ const checkingByRung = approved.map(r => ({ rung: r.rung, branch: r.branch, stat
 
 // The review beside the gate: the review reads and never builds, the gate builds and never reads
 // the record; the gate commits nothing, so the two never commit at once.
-const gateRun = callAgent(gateBrief(expectedMoves, expectedChecker, specData, 'gate'), { label: 'gate', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
+const gateRun = callAgent(gateBrief('gate', expectedMoves, expectedChecker, specData), { label: 'gate', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
 gateRun.catch(() => null)
-let review = await callAgent(reviewBrief(gather, reviewItems, checkingByRung), { label: 'review', phase: 'Review', schema: REVIEW_SCHEMA, model: OPUS }, recoverReview())
+let review = await callAgent(reviewBrief(gather, reviewItems, checkingByRung), { label: 'review', phase: 'Review', schema: REVIEW_SCHEMA, model: OPUS })
 report.review = review
 routers.push(review)
 mergedItems.push(...numbered('review', review && review.forCurator))
@@ -1475,7 +872,7 @@ const reviewBlocks = !!(review && strings(review.blockingCode).length)
 let reviewDecision = null
 if (reviewBlocks) {
   log('Review found ' + strings(review.blockingCode).length + ' finding(s) that touch code; the judge rules while the gate runs on')
-  reviewDecision = await callAgent(judgeBrief('review', null, null, null, review), Object.assign({ label: 'judge:review', phase: 'Judge', schema: REVIEW_JUDGE_SCHEMA }, judgeTier(null)), recoverJudgeMain('review'), true)
+  reviewDecision = await callAgent(judgeTreeBrief('review', review), Object.assign({ label: 'judge:review', phase: 'Judge', schema: REVIEW_JUDGE_SCHEMA }, judgeTier(null)), true)
   report.reviewJudge = reviewDecision
   mergedItems.push(...numbered('judge-review', reviewDecision && reviewDecision.forCurator))
 }
@@ -1498,7 +895,7 @@ if (reviewBlocks) {
   } else if (!decision || decision.decision !== 'repair') {
     return finish({ landed: false, reason: 'review blocking, judge did not order a repair' })
   } else {
-    const rr = await callAgent(repairBrief(decision, 'review', red, settleable(approved, review, {})), { label: 'repair:review', phase: 'Review', schema: MERGED_REPAIR_SCHEMA, model: OPUS }, recoverMergedRepair('review'))
+    const rr = await callAgent(repairBrief('review', decision, red, settleable(approved, review, {})), { label: 'repair:review', phase: 'Review', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
     report.repairReview = rr
     routers.push(rr)
     if (!rr || rr.stopped || rr.landed === false) {
@@ -1522,7 +919,7 @@ if (!stale && outside(correctedPaths).length) afterGate.push({ kind: 'review-cor
 
 if (stale || !gate) {
   log('The whole gate runs again: ' + (stale || 'the first returned nothing'))
-  gate = await callAgent(gateBrief(expectedMoves, expectedChecker, specData, 'gate:after-review'), { label: 'gate:after-review', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
+  gate = await callAgent(gateBrief('gate-after-review', expectedMoves, expectedChecker, specData), { label: 'gate:after-review', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
   report.gateAfterReview = gate
   afterGate.length = 0
   red = redOf(gate)
@@ -1531,18 +928,18 @@ if (stale || !gate) {
 if (!gate || gate.stopped) return finish({ landed: false, reason: 'gate could not run' })
 if (red.length) {
   log('Gate red on ' + red.length + ' line(s); the judge diagnoses on the merged tree')
-  const decision = await callAgent(judgeBrief('gate', null, null, null, gate), Object.assign({ label: 'judge:gate', phase: 'Judge', schema: GATE_JUDGE_SCHEMA }, judgeTier(report.reviewJudge)), recoverJudgeMain('gate'), true)
+  const decision = await callAgent(judgeTreeBrief('gate', gate, red), Object.assign({ label: 'judge:gate', phase: 'Judge', schema: GATE_JUDGE_SCHEMA }, judgeTier(report.reviewJudge)), true)
   report.gateJudge = decision
   mergedItems.push(...numbered('judge-gate', decision && decision.forCurator))
   if (decision.decision !== 'repair') return finish({ landed: false, reason: 'gate red, judge did not order a repair' })
-  const rg = await callAgent(repairBrief(decision, 'gate', red, settleable(approved, review, { 'repair:review': report.repairReview })), { label: 'repair:gate', phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS }, recoverMergedRepair('gate'))
+  const rg = await callAgent(repairBrief('gate', decision, red, settleable(approved, review, { 'repair:review': report.repairReview })), { label: 'repair:gate', phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
   report.repairGate = rg
   routers.push(rg)
   const again = runsAgain(rg, [], red)
   report.repairGateRerun = again
   if (again.whole) {
     log('After the gate\'s repair the whole gate runs again: ' + again.why)
-    gate = await callAgent(gateBrief(expectedMoves, expectedChecker, specData, 'gate2'), { label: 'gate2', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
+    gate = await callAgent(gateBrief('gate2', expectedMoves, expectedChecker, specData), { label: 'gate2', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
     report.gate2 = gate
     afterGate.length = 0
     if (!gate || !gate.green) {
@@ -1564,7 +961,7 @@ const heldBy = pushHeldBy(approved, review, mergedRepairs)
 const holdsSettled = holdsSettledBy(approved, review, mergedRepairs)
 if (holdsSettled.length) log('Settled by a repair on the merged tree, so no longer holding the push: ' + holdsSettled.join('; '))
 if (heldBy.length) log('Push held: ' + heldBy.length + ' step(s) that cannot be undone or still act against a decision on record: ' + heldBy.join('; '))
-const commit = await callAgent(commitBrief(gather, gate, heldBy, afterGate, mergedRepairs), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS }, recoverCommit(heldBy.length > 0))
+const commit = await callAgent(landingBrief(gather, gate, heldBy, afterGate, { review: report.repairReview, gate: report.repairGate }), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS })
 report.commit = commit
 // A batch writes no skill text (skills-agenda-audit.md): a path under .claude/ that the batch's own
 // commits changed, from the gather's start to the commit stage's head, is listed for the coordinator,

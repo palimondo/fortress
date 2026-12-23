@@ -88,34 +88,12 @@ const spliced = (() => {
   return given.slice(0, s) + fixture.slice(fixture.indexOf("const BATCH = '")) + given.slice(e)
 })()
 const orig = spliced
-// The roles' texts, files that a brief names and the agent reads. A brief as the agent has it, its files read and the
-// names in them filled in, is what the checks below read (whole).
+// The roles' texts, files that a message names and the agent reads. A brief as the agent has it is the message and its files.
 const ROLE_DIR = path.join(ROOT, 'explorations/coordinator/batch-roles')
 const roleText = {}
-const roleFile = (f) => { if (!(f in roleText)) { const p = path.join(ROLE_DIR, f); roleText[f] = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null } return roleText[f] }
-const caseFaults = []
-function filePart(file, kase) {
-  const text = roleFile(file)
-  if (text === null) { caseFaults.push('no file ' + file); return '' }
-  const out = [], cases = new Set()
-  let on = true
-  for (const l of text.split('\n')) {
-    const w = /^<!-- when (.*) -->$/.exec(l)
-    if (w) { w[1].split(', ').forEach(c => cases.add(c)); on = w[1].split(', ').includes(kase); continue }
-    if (l === '<!-- end -->') { on = true; continue }
-    if (on) out.push(l)
-  }
-  return out.join('\n')
-}
-function whole(p) {
-  const m = /^([\s\S]*?)Your brief is in files of the main tree\.[\s\S]*?\n\n((?:- \S+, your case: \S+\n)+)\n[\s\S]*?\n\n(=== [\s\S]*?\n)?=== END ===\n([\s\S]*)$/.exec(p)
-  if (!m) return p
-  const values = {}
-  let name = null
-  for (const l of (m[3] || '').replace(/\n$/, '').split('\n')) { const h = /^=== ([A-Z_]+) ===$/.exec(l); if (h) { name = h[1]; values[name] = [] } else values[name].push(l) }
-  const text = m[2].trim().split('\n').map(l => /^- (\S+), your case: (\S+)$/.exec(l)).map(([, f, c]) => filePart(path.basename(f), c)).join('')
-  return m[1] + text.replace(/\{\{([A-Z_]+)\}\}/g, (w, n) => values[n] ? values[n].join('\n') : 'undefined') + m[4]
-}
+for (const f of fs.existsSync(ROLE_DIR) ? fs.readdirSync(ROLE_DIR).filter(f => /\.md$/.test(f)) : []) roleText[f] = fs.readFileSync(path.join(ROLE_DIR, f), 'utf8')
+const filesOf = (p) => [...p.matchAll(/^- \/home\/user\/fortress\/explorations\/coordinator\/batch-roles\/(\S+)$/gm)].map(m => m[1])
+const whole = (p) => p + filesOf(p).map(f => '\n\n=== ' + f + ' ===\n\n' + (roleText[f] || '')).join('')
 
 let bad = 0
 const say = (ok, line) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'BAD  ') + line) }
@@ -152,7 +130,7 @@ const body = orig.replace(/^export const meta/m, 'const meta')
   if (fs.existsSync(refs)) for (const f of fs.readdirSync(refs)) if (/\.md$/.test(f) && f !== 'sources.md') files[f] = path.join(refs, f)
   files['climb-batch-workflow.md'] = path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.md')
   files['batch-redesign.md'] = path.join(ROOT, 'explorations/coordinator/process-engineering/batch-redesign.md')
-  const text = [orig.replace(/\n\s*\/\/ ?/g, ' ')].concat(fs.existsSync(ROLE_DIR) ? fs.readdirSync(ROLE_DIR).filter(f => /\.md$/.test(f)).map(roleFile) : []).join('\n')
+  const text = [orig.replace(/\n\s*\/\/ ?/g, ' ')].concat(Object.values(roleText)).join('\n').replace(/\x60/g, '')
   const cited = new Map()
   const re = /\b([a-z][a-z-]*\.md)(?:\s+says)?(?:,\s*|\s*\()((?:"[^"]+"(?:;\s*|\s+and\s+|,\s*)?)+)/g
   let m
@@ -160,12 +138,28 @@ const body = orig.replace(/^export const meta/m, 'const meta')
     if (!files[m[1]]) continue
     for (const q of m[2].match(/"[^"]+"/g)) { const name = q.slice(1, -1).replace(/\\'/g, "'"); cited.set(m[1] + ' "' + name + '"', [m[1], name]) }
   }
+  files['every-role.md'] = path.join(ROLE_DIR, 'every-role.md')
+  for (const f of Object.keys(roleText)) files[f] = path.join(ROLE_DIR, f)
+  while ((m = re.exec(text))) if (files[m[1]]) for (const q of m[2].match(/"[^"]+"/g)) cited.set(m[1] + ' ' + q, [m[1], q.slice(1, -1).replace(/\\'/g, "'")])
   const missing = []
   for (const [key, [file, name]] of cited) {
     const heads = fs.existsSync(files[file]) ? fs.readFileSync(files[file], 'utf8').split('\n').filter(l => /^#+ /.test(l)).map(l => l.replace(/^#+\s+/, '').replace(/^\d+(\.\d+)*\.?\s+/, '').replace(/\x60/g, '')) : []
     if (!heads.some(h => h === name || h.startsWith(name))) missing.push(key)
   }
   say(Object.keys(files).length > 2 && !missing.length, 'the sections the script and the role files cite by name, ' + cited.size + ' of them, are headings of their files (the skill at ' + SKILL_DIR + ')' + (missing.length ? '; not found: ' + missing.join('; ') : ''))
+}
+
+// The commands in the role files, each block of lines indented by four, are shell that bash can read, once a <place> in
+// them stands for a word.
+{
+  const wrong = []
+  let n = 0
+  for (const [f, text] of Object.entries(roleText)) for (const block of text.match(/(?:^ {4,}\S.*\n)+/gm) || []) {
+    const r = cp.spawnSync('bash', ['-n', '-c', block.replace(/<[a-z][^<>\n]*>/g, 'X')], { encoding: 'utf8' })
+    n++
+    if (r.status !== 0) wrong.push(f + ': ' + r.stderr.trim().split('\n')[0])
+  }
+  say(n > 10 && !wrong.length, n + ' blocks of commands in the role files parse' + (wrong.length ? '; not: ' + wrong.join('; ') : ''))
 }
 
 // The manifest's rungs, in order, and the one that brings a gate step.
@@ -199,7 +193,7 @@ const review = (x) => () => Object.assign({ approved: true, blockingCode: [], ro
 const codeFinding = { review: review({ approved: false, blockingCode: ['stub code finding'] }), 'judge:review': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'review', summary: 's' }) }
 const red = (lines) => () => ({ green: false, failing: lines || ['XXXStub.test: stub'], countsDown: [], stopped: false, summary: 's' })
 const HEAD_BEFORE = 'abc0123'   // the gather's headBefore, the first commit before the batch's own
-const gatherStub = (x) => () => Object.assign({ unresolved: false, summary: 'stub', headBefore: HEAD_BEFORE, commits: [], conflicts: [], reservedFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
+const gatherStub = (x) => () => Object.assign({ unresolved: false, summary: 'stub', headBefore: HEAD_BEFORE, head: 'abc9999', commits: [], conflicts: [], reservedFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
 const gateRepair = () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' })
 // The count stage red on its stale copy, and a repair of its tools alone (climb batch 38's gate repair).
 const COUNT_STALE = 'checker count (step 8): SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one'
@@ -231,34 +225,13 @@ const SPEC_ONLY = ['Specification/appendices/changes.tex', 'explorations/compile
 // scatter). landed, held, items, states: the result; inPlan: whether each item named counts as routed.
 const SCEN = [
   { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'microgpt-compiled.1', 'skill-touched.1'],
-    // climb batch 36's review, process findings 1 to 5: step 7's failing candidates listed by the gate and routed by the
-    // review; a plain test's cases read against the text, with fortress typecheck; the gather's cycle rule and its one-library
-    // tests in one junit.sh call; the review's own clause of the specification
-    // climb batch 36b's review, process findings 1 to 7: the count stage after step 7, and F-240's figure with what ran
-    // beside it; probes under timeout; the rules before CONTESTED and before a widening rewrite; routed work on the list
-    // for the batch after; a FACTS entry's detail at SKEPTIC.md; a one-library run test with its compile test
-    // climb batch 38's review, process finding 7: the gather greps PLAN.md and the review queue for every row the batch closed
-    // climb batch 37's review, process findings 2, 3 and 5: an item that the record settles or that asks for work done is
-    // filed for him under no heading; the FACTS citations the batch's hunks moved re-mapped at the gather; a routed step's owner named
-    // climb batch 38c's review, process findings 1, 4 and 5: the test before an item goes to him, and its kind named; a home for
-    // each new row; a defect known only by reading left for the coordinator with its probe
-    promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL', 'Start it only once step 7\'s log has printed EXIT=', 'under timeout at 120 s or less'],
-      review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/', 'never under a heading "listed for his review"', 'find --open on the new words',
-        'the section "settled by <the entry>"', 'where it gives the item as settled or done', 'its owner by name', 'each FACTS citation of a line that the batch\'s hunks moved',
-        '8. Each respelled test line', 'Return each in respelled', 'do two defensible answers remain?', 'that is no fork or ask by that test'],
-      commit: ['step 7 ran beside the stage'],
-      gather: ['gives way first', 'run none of the rungs\' tests again, and no stage', 'points to the section of SKEPTIC.md', 'run nothing but a program that a skeptic left for the merged tree',
-        'the section "settled by <the entry>"', 'give it the section "done in <the commit>"', 'First the FACTS citations that the batch\'s own edits moved',
-        'PLAN.md and review-queue.md lines that name a closed row', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md',
-        'under the heading "Left for the coordinator", each item that explorations/coordinator/CLIMB-BATCH-', 'do two defensible answers remain?',
-        'give it the section "left for the coordinator"', 'Give each new row that stays open a home', 'grep -n "no run shows it" in both'],
-      // climb batch 38b's review, process finding 2: a walk rung's skeptic runs the compiled tests of its mechanism under walk
-      ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED', 'the programs of ProjectFortress/compiler_tests/ whose names name the mechanism of the rung\'s rows',
-        'A worktree seeded for a take-over holds the base\'s build until it is built',
-        'after the test of "Points to report" and opening with its kind'],
-      // climb batch 38b's review, Part 3: a takeover launch's worktree holds the base's build until it builds
-      ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED', 'the worktree holds the base\'s build, not the branch\'s, until it is built',
-        'each opening with its kind: a fork or an ask for the curator'] } },
+    // What each role has to have before it, whatever else changes in its text.
+    promptHas: { gate: ['of the kind `candidate` that failed', 'never two at once', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
+      review: ['Return each in `candidatesRouted`', 'List each such line in `respelled`', 'landing-check $BASE', 'You are the first to read the changes together'],
+      commit: ['never beside it', 'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', 'The push is not held.'],
+      gather: ['goes in twice', 'ledger.py close N --commit', 'under "Left for the coordinator"', 'grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md', 'A value that walk prints.'],
+      ['skeptic:' + R(0)]: ['You attack rung', 'run `fortress typecheck` on it once', 'What the worker returned'],
+      ['rung:' + R(0)]: ['Expected failure:', 'Why the first.', 'If it warns that the build is the base\'s'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptCompiled: MGC_PASS, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'], itemsLack: ['microgpt-compiled.1'] },
   { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptCompiled: MGC_PASS, microgptWalk: 'the run was refused', summary: 's' }) },
@@ -277,8 +250,7 @@ const SCEN = [
     agentsHas: ['skeptic:R0'], agentsLack: ['judge:R0', 'repair:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved' } },
   { name: 'F2 a contested fix the judge upholds: the rung stands, no repair', over: { 'skeptic:R0': contested, 'judge:R0': judge('stands', { rulings: [{ commit: 'f1x0001', ruling: 'uphold', why: 'w' }] }) },
     agentsHas: ['judge:R0'], agentsLack: ['repair:R0', 'skeptic2:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved-after-ruling' }, contestedBrief: 'R0',
-    checking: { R0: { contested: 1, judge: 'stands', earlierLaunch: null } },
-    promptHas: { ['judge:' + R(0)]: ['every such line of the rung, the worker\'s, its skeptic\'s and a repair round\'s'] } },
+    checking: { R0: { contested: 1, judge: 'stands', earlierLaunch: null } }, promptHas: { ['judge:' + R(0)]: ['name every such line of the rung'] } },
   // climb batch 38b's review, finding 2: a relaunch's skeptic took over rung T's pushed SKEPTIC.md and JUDGE.md, and the
   // result gave no contest and no judge
   { name: 'F7 a skeptic that took over an earlier launch whose skeptic contested two fixes and whose judge upheld both: the result counts them, and no judge runs again',
@@ -286,7 +258,7 @@ const SCEN = [
     agentsLack: ['judge:R0', 'repair:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved' },
     checking: { R0: { skepticVerdict: 'approved', skepticFixes: 1, contested: 2, judge: 'stands', reverted: 0 } },
     logHas: 'took over an earlier launch whose skeptic contested it with 3 fix(es), 2 contested, and whose judge ruled stands (SKEPTIC.md at 5ce0001',
-    promptHas: { ['skeptic:' + R(0)]: ['return its checking in earlierLaunch', 'reviews/batch-38b-review.md, Part 1, finding 2'] } },
+    promptHas: { ['skeptic:' + R(0)]: ['return what it recorded in `earlierLaunch`'] } },
   { name: 'F3 a contested fix the judge rules a repair for: one repair round, no second skeptic', over: { 'skeptic:R1': contested, 'judge:R1': judge('repair') },
     agentsHas: ['judge:R1', 'repair:R1'], agentsLack: ['skeptic2:R1'], after: 'gather, gate, review, commit', landed: true, states: { R1: 'approved-after-repair' } },
   { name: 'F4 a refusal the judge drops: the rung does not land, the others do', over: { 'skeptic:R1': refused, 'judge:R1': judge('drop') },
@@ -313,9 +285,7 @@ const SCEN = [
     after: 'gather, gate, review, commit', landed: true, items: ['skill-touched.1'], itemsLack: ['skill-touched.2'], itemText: { 'skill-touched.1': 'The batch changed ' + SKILL_PATH + ' (git diff --name-only ' + HEAD_BEFORE + ' HEAD -- .claude/' } },
   { name: 'C6 the commit stage pushes the three refs in the skill\'s one atomic command, and its first attempt returns nothing: the retry runs that command again whole', over: { commit: nul, 'commit:attempt2': commitStub() },
     after: 'gather, gate, review, commit, commit:attempt2', landed: true,
-    promptHas: { commit: [ATOMIC_PUSH, 'run that same command again, whole, never one ref alone', 'git ls-remote origin refs/heads/main refs/heads/claude/worker-brief-fable-vnnuv8 refs/heads/blinded-fable'],
-      'commit:attempt2': ['run step 3\'s one command again, whole, never one ref alone', ATOMIC_PUSH] },
-    promptLacks: { 'commit:attempt2': ['push only what a branch lacks', 'git fetch origin'] } },
+    promptHas: { commit: [ATOMIC_PUSH, 'run the same command again, whole'], 'commit:attempt2': ['You are attempt 2 of 3 at the role commit', 'Compare what `git ls-remote` shows with `HEAD` before you push', ATOMIC_PUSH] } },
   { name: 'P1 the gather lists a reserved point R0 reached: listed for the curator, and the review checks its entry', over: { gather: () => gatherStub({ reservedFiled: [{ id: R(0) + '.reserved.1', text: 'which + runs for (3.0 asif RR64) + 17, x.fss:1' }] })() },
     after: 'gather, gate, review, commit', landed: true, items: ['R0.reserved.1'], promptHas: { review: ['"id": "' + R(0) + '.reserved.1"'] } },
   { name: 'G1 the rung that brings testSpecData lands: the gate runs it', over: {}, after: 'gather, gate, review, commit', landed: true, specData: true },
@@ -328,9 +298,9 @@ const SCEN = [
   { name: 'H3 a malformed point holds the push', over: { review: review({ pointsReached: ['not an object'] }) },
     after: 'gather, gate, review, commit', landed: false, held: true },
   { name: 'H4 the review\'s point against a decision, settled by its repair with evidence: the push not held', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [HOLD] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles()) }),
-    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true, held: false, promptHas: { 'repair:review': ['## The points that hold the push', '"id": "hold.1"'] } },
+    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true, held: false, promptHas: { 'repair:review': ['## Points that hold the push', '"id": "hold.1"'] } },
   { name: 'H5 as H4, the point marked as one that cannot be undone: not given to the repair, the push held', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [Object.assign({}, HOLD, { cannotBeUndone: true })] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles()) }),
-    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: false, held: true, promptLacks: { 'repair:review': ['## The points that hold the push'] } },
+    after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: false, held: true, promptLacks: { 'repair:review': ['## Points that hold the push'] } },
   { name: 'H6 as H4, the repair says settled with no evidence: the push held', over: Object.assign({}, codeFinding, { review: review({ approved: false, blockingCode: ['stub code finding'], pointsReached: [HOLD] }), 'repair:review': repairStub(CODE, [RUN_OK], [], settles({ holdsSettled: [{ id: 'hold.1', settled: true, evidence: ' ' }] })) }),
     after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: false, held: true },
   { name: 'H7 a rung\'s point against a decision, settled by the gate\'s repair after the review\'s left it: the push not held', over: { 'rung:R0': worker({ pointsReached: [HOLD] }), gate: red(), 'judge:gate': () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' }), 'repair:gate': repairStub(CODE, [RUN_OK], [], settles()) },
@@ -344,7 +314,7 @@ const SCEN = [
   { name: 'R2 the review routes a tests-only finding, no judge', over: { review: review({ routed: ['XXXFoo owed'] }) }, after: 'gather, gate, review, commit', landed: true, items: ['review-routed.1'] },
   // climb batch 38's review, process finding 1: a judge's repair lists every respelled test line, not only the worker's
   { name: 'R5 a code finding, its repair changes a checker source: the gate runs again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]) }), after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true,
-    promptHas: { 'judge:review': ['your instructions list every such line of the batch', 'the review\'s respelled list', 'tools/after-repair/stages-fit.sh'], 'repair:review': ['## What runs again after you'] } },
+    promptHas: { 'judge:review': ['name every such line of the batch', 'the review\'s `respelled`', 'tools/after-repair/stages-fit.sh'], 'repair:review': ['## What runs again after you'] } },
   { name: 'A5 a red gate the judge cannot answer (stop)', over: { gate: red(), 'judge:gate': () => ({ decision: 'stop', forCurator: ['fork'], instructions: [], ruling: 'r', kind: 'gate', summary: 's' }) },
     after: 'gather, gate, review, judge:gate', landed: false, items: ['judge-gate.1'] },
   { name: 'A6 a red gate whose judge returns nothing three times: the run stops', over: { gate: red(), 'judge:gate': nul },
@@ -357,7 +327,7 @@ const SCEN = [
     after: 'gather, gate, review, judge:review, repair:review, commit', landed: true, step1a: true },
   // What runs again after a repair: only what it can change (the study of 2026-12-23, section 8.8).
   { name: 'T1 a repair of one test: its own runs answer the red line, and nothing else runs', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { countChanges: [{ suite: 'system-2/SystemJUTest', by: 1, why: 'StubWalk is new' }] }) },
-    after: 'gather, gate, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'repair:gate': ['1. system-2/SystemJUTest: StubWalk', 'tools/after-repair/tests-reached.py', 'No suite runs'], commit: ['"# after-gate"', '"# tests-after-gate"', 'StubWalk is new'] } },
+    after: 'gather, gate, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'repair:gate': ['1. system-2/SystemJUTest: StubWalk', 'tools/after-repair/tests-reached.py'], commit: ['# after-gate', '# tests-after-gate', 'StubWalk is new'] } },
   { name: 'T2 a repair of the compiler: the whole gate runs again', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub(['ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }]) },
     after: 'gather, gate, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed what the gate reads and is no test file: ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', promptHas: { 'repair:gate': ['tools/after-repair/stages-fit.sh'] } },
   { name: 'T3 as T1, a test that imports the changed one was not run: the whole gate', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { reached: ['FILE\t' + ONE_TEST + '\tchanged\t3', 'walk\t' + ONE_TEST + '\tchanged', 'step7\t' + ONE_TEST + '\tchanged', 'walk\tProjectFortress/tests/Importer.fss\tuses StubWalk'] }) },
@@ -394,19 +364,18 @@ const SCEN = [
     after: 'gather, gate, review, commit', landed: true, step1a: true, ungatedIn1a: 'Specification/basic/types.tex', notIn1a: '.claude/', items: ['skill-touched.1'] },
   { name: 'D5 the review\'s repair changes only the specification\'s text and keeps its build: the commit stage takes it first, by its commit, then the gather\'s', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(SPEC_ONLY, [], [], { headAfter: 'def4567' }) }),
     after: 'gather, gate, review, judge:review, repair:review, commit', landed: true, step1a: true, ungatedIn1a: 'Specification/appendices/changes.tex',
-    promptHas: { 'repair:review': ['specification.md, "Building it"', 'copy Specification/fortress/fortress.pdf to /home/user/fortress/tmp/repair-review/fortress-batch-'],
-      commit: ['git diff --name-only <the commit of its text> HEAD -- Specification/', '(1) /home/user/fortress/tmp/repair-review/fortress-batch-', 'on the text of its last commit, def4567; (2) /home/user/fortress/tmp/gather/fortress-batch-'] } },
+    promptHas: { 'repair:review': ['tmp/repair-$KIND/fortress-batch-$BATCH.pdf'], commit: ['- tmp/repair-review/fortress-batch-0.pdf, on the text of def4567\n- tmp/gather/fortress-batch-0.pdf, on the text of '] } },
   { name: 'D6 as D5, the repair does not land: the commit stage takes only the gather\'s build', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(SPEC_ONLY, [], [], { headAfter: 'def4567', landed: false }) }),
     after: 'gather, gate, review, judge:review, repair:review, commit', landed: true, step1a: true, items: ['review-unrepaired.1'],
-    promptHas: { commit: ['(1) /home/user/fortress/tmp/gather/fortress-batch-'] }, promptLacks: { commit: ['tmp/repair-review/'] } },
+    promptLacks: { commit: ['tmp/repair-review/'] } },
   // climb batch 38's review, finding 2 and process finding 5: a row a repair on the merged tree fixed, which ledger.py close
   // cannot close in the repair's own commit, is closed by the commit stage after it, with the repair's commit.
   { name: 'D7 the review\'s repair fixes a row and returns it owed: the commit stage closes it with the repair\'s commit', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK], [], { headAfter: 'def4567', rowsOwed: [{ row: 1285, test: 'XXXGenericMethodBoundsInheritedNoMeetCompiled' }] }) }),
     after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true,
-    promptHas: { 'repair:review': ['## The rows your commit fixes', 'under "Rows owed"'], commit: ['1b. Close the ledger rows that the repairs on the merged tree fixed', 'ledger.py close 1285 --commit def4567 --test "XXXGenericMethodBoundsInheritedNoMeetCompiled"', 'landing-check BASE prints no finding'] } },
+    promptHas: { 'repair:review': ['Return it in `rowsOwed`'], commit: ['## Rows that a repair fixed', 'ledger.py close 1285 --commit def4567 --test "XXXGenericMethodBoundsInheritedNoMeetCompiled"', 'ledger.py landing-check $BASE'] } },
   { name: 'D8 as D7, the repair does not land: no row closed', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK], [], { headAfter: 'def4567', landed: false, rowsOwed: [{ row: 1285, test: 'XXXStub' }] }) }),
     after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true, items: ['review-unrepaired.1'],
-    promptLacks: { commit: ['1b. Close the ledger rows', 'close 1285'] } },
+    promptLacks: { commit: ['## Rows that a repair fixed', 'close 1285'] } },
   // A repair of one stage's own tools runs that stage, and nothing else runs (climb batch 38's gate repair changed only such
   // tools, and the whole gate ran again, 54 minutes).
   { name: 'G3 the gate red on the count\'s stale copy, the repair refreshes it and runs the stage: nothing else runs', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, [COUNT_RUN_OK], [{ line: 1, test: 'checker count' }]) },
@@ -426,14 +395,13 @@ const SCEN = [
     over: { 'skeptic:R0': reportMissing, 'skeptic:R0:attempt2': skeptic() },
     agentsHas: ['rung:R0:attempt2', 'skeptic:R0:attempt2'], agentsLack: ['rung:R0:attempt3', 'judge:R0', 'repair:R0'], after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved' },
     logHas: 'REPORT.md missing from its branch at the worker\'s head, abc1234: a fault of the rung, read as a worker that returned nothing; rung:' + R(0) + ' runs again as attempt 2 of 3',
-    promptHas: { ['rung:' + R(0) + ':attempt2']: ['# Attempt 2 of 3 at the role rung:' + R(0) + ': read this first', 'it returned its result, but its branch lacked REPORT.md at its head, as its skeptic found', 'Before you return, write each file the branch lacks'],
-      ['skeptic:' + R(0) + ':attempt2']: ['for f in REPORT.md record.md ; do git cat-file -e HEAD:explorations/compile-ladder/'] } },
+    promptHas: { ['rung:' + R(0) + ':attempt2']: ['You are attempt 2 of 3 at the role rung:' + R(0), 'its branch lacked REPORT.md at its head, as its skeptic found', 'Write each file that is missing'] } },
   { name: 'W2 as W1, the branch lacks REPORT.md after each of the worker\'s three attempts: the run stops, nothing decided, and names a new launch', over: { 'skeptic:R0': reportMissing },
     agentsHas: ['rung:R0:attempt2', 'skeptic:R0:attempt2', 'rung:R0:attempt3', 'skeptic:R0:attempt3'], agentsLack: ['rung:R0:attempt4', 'judge:R0'], halts: 'rung:R0',
     logHas: 'a new launch, not resumeFromRunId, which would return the skeptic\'s finding from the journal' },
   { name: 'W3 the gather finds a rung\'s record.md missing on its branch: logged as a fault of the rung, composed by no stage, the batch lands', over: { gather: gatherStub({ filesMissing: [R(1) + ': record.md'] }) },
     after: 'gather, gate, review, commit', landed: true, logHas: 'each a fault of its rung and composed by no stage: ' + R(1) + ': record.md',
-    promptHas: { gather: ['No stage composes them, and you compose none', 'name it in filesMissing, as <rung>: <file>'] } },
+    promptHas: { gather: ['name it in `filesMissing`, and write none yourself'] } },
 ]
 
 // landsOnlyWith: a scenario that drops or stops a rung expects every rung that lands only with it, in the
@@ -488,7 +456,7 @@ function mkAgent(sc, calls, journal, replay) {
     else if (L === 'gather') r = gatherStub()()
     else if (L.startsWith('gate')) r = { green: true, failing: [], stopped: false, countsDown: [], summary: 's' }
     else if (L.startsWith('review')) r = review({})()
-    else if (L.startsWith('commit')) r = /Do NOT push/.test(whole(prompt)) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
+    else if (L.startsWith('commit')) r = /The push is HELD/.test(prompt) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
     else r = {}
     if (journal && r !== null && r !== undefined) journal.set(key, r)
     return r
@@ -522,9 +490,6 @@ async function run(sc, journal, replay, text) {
 }
 
 const HALT_TEXT = /nothing decided/i
-// A resume after a kill runs an unfinished agent again as attempt 1, with its first brief and no retry's head: the line
-// by which each role in the main tree takes over what an earlier launch of it left (the script's resumedStep).
-const RESUMED = 'When the run is resumed after a kill, you run again from your start, with this brief, as attempt 1'
 const MAIN_TREE_LABEL = /^(gather|review|judge:(review|gate)|repair:(review|gate)|gate|commit)/
 const SCATTER_LABEL = /^(disk|rung|skeptic|resume|repair:(?!review|gate)|judge:(?!review|gate))/
 // What the three quick programs print when all pass (MicroGptFlatQuick.fss:57, MicroGptAplQuick.fss:59, run-c5/fable/check/MicroGptQuick.fss:81).
@@ -556,15 +521,15 @@ function check(sc, out) {
   for (const [l, ts] of Object.entries(sc.promptLacks || {})) { const c = calls.find(x => x.label === l); for (const t of ts) if (c && c.prompt.indexOf(t) >= 0) probs.push(l + '\'s brief holds ' + JSON.stringify(t)) }
   if (sc.landed !== undefined && (!result || !!result.landed !== sc.landed)) probs.push('landed ' + (result && result.landed) + ' (expected ' + sc.landed + ')')
   if (sc.held !== undefined && result && !!result.pushHeld !== sc.held) probs.push('pushHeld ' + result.pushHeld + ' (expected ' + sc.held + ')')
-  if (commit && /1a\. The gate ran before/.test(commit.prompt) !== !!sc.step1a) probs.push('step 1a ' + !sc.step1a)
-  if (sc.ungatedIn1a && !(commit && commit.prompt.indexOf(sc.ungatedIn1a) >= 0 && commit.prompt.indexOf('"# after-gate"') >= 0)) probs.push('step 1a does not record ' + sc.ungatedIn1a)
-  if (sc.notIn1a && commit && /"paths": \[[^\]]*\.claude\//.test(commit.prompt)) probs.push('step 1a records ' + sc.notIn1a + ' as an ungated path')
+  if (commit && /The gate ran before these changes/.test(commit.raw) !== !!sc.step1a) probs.push('what was done after the gate ' + (sc.step1a ? 'is not' : 'is') + ' in the landing\'s message')
+  if (sc.ungatedIn1a && !(commit && commit.raw.indexOf(sc.ungatedIn1a) >= 0)) probs.push('the landing\'s message does not hold ' + sc.ungatedIn1a)
+  if (sc.notIn1a && commit && /"paths": \[[^\]]*\.claude\//.test(commit.raw)) probs.push('the landing\'s message holds ' + sc.notIn1a + ' as a path changed after the gate')
   if (labels.some(l => /^coldread/.test(l))) probs.push('a cold reader ran: the batch writes no skill text, and the cold read follows the skill writer after the landing')
   if (sc.states) for (const [k, st] of Object.entries(sc.states)) {
     const r = (result && result.rungs || []).find(x => x.rung === subst(k))
     if (!r || r.state !== st) probs.push(subst(k) + ' state ' + (r && r.state) + ' (expected ' + st + ')')
   }
-  if (sc.notLanded) { const g = calls.find(c => c.label === 'gather'); for (const k of sc.notLanded) if (!g || g.prompt.indexOf('"rung": "' + subst(k) + '"') < 0 || g.prompt.indexOf('"Not landed"') < 0) probs.push('the gather\'s prompt does not fold ' + subst(k) + ' as not landed') }
+  if (sc.notLanded) { const g = calls.find(c => c.label === 'gather'); for (const k of sc.notLanded) if (!g || g.prompt.indexOf('"rung": "' + subst(k) + '"') < 0 || g.prompt.indexOf('Not landed') < 0) probs.push('the gather\'s prompt does not fold ' + subst(k) + ' as not landed') }
   if (sc.items) { const ids = (result && result.forCurator || []).map(i => i.id); for (const id of sc.items) if (!ids.includes(subst(id))) probs.push('item ' + subst(id) + ' not in the result (' + ids.join(', ') + ')') }
   if (sc.itemsLack) { const ids = (result && result.forCurator || []).map(i => i.id); for (const id of sc.itemsLack) if (ids.includes(subst(id))) probs.push('item ' + subst(id) + ' is in the result, where it should not be') }
   for (const [id, v] of Object.entries(sc.inPlan || {})) { const it = (result && result.forCurator || []).find(i => i.id === subst(id)); if (!it || !!it.inPlan !== v) probs.push('item ' + subst(id) + ' routed ' + (it && it.inPlan) + ' (expected ' + v + ')') }
@@ -577,77 +542,44 @@ function check(sc, out) {
   if (sc.gateJudgeTier) { const j = calls.find(c => c.label === 'judge:gate'); if (!j || String(j.opts.model) !== sc.gateJudgeTier) probs.push('judge:gate model ' + (j && j.opts.model) + ' (expected ' + sc.gateJudgeTier + ')') }
   if (sc.specData !== undefined && JOINS.length) {
     const g = calls.find(c => c.label === 'gate')
-    const runs = !!(g && /Then ant testSpecData to /.test(g.prompt) && /brings it into the gate in this batch/.test(g.prompt))
+    const runs = !!(g && /testSpecData: run it: rung \S+ brings it/.test(g.raw))
     if (runs !== sc.specData) probs.push('the gate ' + (runs ? 'runs' : 'does not run') + ' testSpecData (expected ' + sc.specData + ')')
   }
   if (sc.contestedBrief) {
     const s = calls.find(c => c.label === 'skeptic:' + subst(sc.contestedBrief)), j = calls.find(c => c.label === 'judge:' + subst(sc.contestedBrief))
-    if (!j || j.prompt.indexOf('git revert --no-edit') < 0 || j.prompt.indexOf('"workerArgument"') < 0) probs.push('the contested judge\'s brief lacks the revert or the contested fixes')
+    if (!j || j.prompt.indexOf('git revert --no-edit') < 0 || j.raw.indexOf('"workerArgument"') < 0) probs.push('the contested judge\'s brief lacks the revert or the contested fixes')
     if (s && j && j.prompt.length >= s.prompt.length) probs.push('the contested judge\'s brief, ' + j.prompt.length + ' characters, is not shorter than its skeptic\'s, ' + s.prompt.length)
   }
-  // Every brief.
+  // Every brief: the message, and with its files.
   for (const c of calls) {
-    const p = c.prompt
-    const m = /.{0,60}((?<!\bis )\bundefined\b(?! name)|\[object Object\]|(?:[:=]\s*|\bis\s+)NaN\b|\bNaN\s+(?:minutes|min|tokens|K|M)\b).{0,60}/.exec(p)   // a templating slip: an undefined or NaN where a value or a count was. The manifest's own text speaks of an undefined name, quotes the checker's 'X is undefined.' and names the float value NaN in prose, which passes.
-    if (m) probs.push(c.label + ' prompt holds: ' + JSON.stringify(m[0]))
-    if (/global\.map/.test(p)) probs.push(c.label + ' still restores or names global.map')
-    if (/-base - |WORKTREE-base|private copy of the base/.test(p)) probs.push(c.label + ' still names a per-rung copy of the base')
-    if (/pinned to one thread/.test(p)) probs.push(c.label + ' says the gate is pinned to one thread')
-    if (/\brun_bg\b/.test(p)) probs.push(c.label + ' names run_bg, which the permission check refuses: the skill\'s session.md, "Long commands", gives the nohup form')
-    if (/stopsMet|liftedBy|second judgement/.test(p)) probs.push(c.label + ' names the old stops or the second skeptic')
+    const p = c.prompt, raw = c.raw
+    const m = /.{0,60}((?<!\bis )\bundefined\b(?! name)|\[object Object\]|(?:[:=]\s*|\bis\s+)NaN\b|\bNaN\s+(?:minutes|min|tokens|K|M)\b).{0,60}/.exec(raw)   // a templating slip. The manifest's own text may speak of an undefined name or of the value NaN in prose.
+    if (m) probs.push(c.label + '\'s message holds: ' + JSON.stringify(m[0]))
     const persons = (p.replace(PLAN_HEADING, '').match(PERSON) || []).length
     if (persons) probs.push(c.label + ' names the curator by name ' + persons + ' time(s) outside PLAN.md\'s heading')
-    if (/^disk/.test(c.label)) {
-      if (p.indexOf('df -P /home/user') < 0) probs.push(c.label + ' does not run df -P /home/user')
-      continue
+    if (/\.claude\/skills\//.test(p)) probs.push(c.label + ' names a path of the skills')
+    if (/^disk/.test(c.label)) { if (raw.indexOf('df -P /home/user') < 0) probs.push(c.label + ' does not run df -P /home/user') ; continue }
+    // Its files are there, every-role.md first, main-tree.md for each role in the main tree and for no other.
+    const files = filesOf(raw)
+    const gone = files.filter(f => !roleText[f])
+    if (files[0] !== 'every-role.md' || files.length < 2 || gone.length) probs.push(c.label + '\'s files: ' + files.join(', ') + (gone.length ? '; missing: ' + gone.join(', ') : ''))
+    if (files.includes('main-tree.md') !== MAIN_TREE_LABEL.test(c.label)) probs.push(c.label + (files.includes('main-tree.md') ? ' has' : ' lacks') + ' main-tree.md')
+    if (!files.slice(1).some(f => /earlier launch/.test(roleText[f] || ''))) probs.push(c.label + '\'s files do not say how it knows what an earlier launch left')
+    // Each name that its files use is given by the message's export line, or set in the file itself.
+    const given = new Set((/^ {4}export (.*)$/m.exec(raw) || ['', ''])[1].match(/\b[A-Z_]+(?==)/g) || [])
+    for (const f of files) {
+      const own = new Set(((roleText[f] || '').match(/(?:^|[\s;(])[A-Z][A-Z_]*(?==)/gm) || []).map(x => x.trim().replace(/^[;(]/, '').trim()))
+      for (const n of new Set((roleText[f] || '').match(/\$[A-Z][A-Z_]*/g) || [])) if (!given.has(n.slice(1)) && !own.has(n.slice(1)) && n !== '$PWD') probs.push(c.label + ': ' + f + ' uses ' + n + ', which the message does not give')
     }
-    if (MAIN_TREE_LABEL.test(c.label) && p.indexOf(RESUMED) < 0) probs.push(c.label + ' lacks the take-over of what an earlier launch of its role left, which a resume after a kill reaches with no retry\'s head')
-    if (p.indexOf('# Fortress climb batch ') < 0 || p.indexOf('The fortress-repo skill says how to work in this repository') < 0 || p.indexOf('## Points to report') < 0) probs.push(c.label + ' lacks the head, its pointer to the skill, or the points to report')
-    if (/revival-changes\.md|\.claude\/skills\//.test(p)) probs.push(c.label + ' names the skill\'s revival-changes part or a skill path: no stage of a batch writes skill text')
-    if (/\b(reportText|recordText|textCommands)\b|journal-text\.py/.test(p)) probs.push(c.label + ' still names the journal fallback (reportText, recordText, journal-text.py or textCommands), removed on 2026-12-08')
     if (/^(rung|resume|repair):/.test(c.label) && !/^repair:(review|gate)/.test(c.label)) {
-      if (p.indexOf(BASE_BUILD + '/explorations/coordinator/tools/seed-worktree.sh ' + BASE_BUILD + ' ') < 0) probs.push(c.label + ' lacks the seed command')
-      if (p.indexOf('Your result carries no text of REPORT.md or record.md: you write both on your branch') < 0) probs.push(c.label + ' does not say that its result carries no text of REPORT.md or record.md, which it commits on its branch')
-      if (p.indexOf('NEW-') < 0 || p.indexOf('ledger.py') < 0) probs.push(c.label + ' lacks the ledger placeholders or ledger.py')
-      if (p.indexOf('a section headed "Revival change"') < 0 || p.indexOf('"The change"') < 0 || p.indexOf('"Provenance"') < 0 || p.indexOf('Name no question, item, batch, rung or record file in the change, and give no decision\'s status there; provenance goes in its own part.') < 0) probs.push(c.label + ' does not ask for the "Revival change" section in its two labelled parts, with the rule on the change part')
-    }
-    if (/^skeptic:/.test(c.label)) {
-      if (p.indexOf('## You build nothing to check') < 0 || p.indexOf(BASE_BUILD + '/explorations/coordinator/tools/old-fortress.sh ' + BASE_BUILD + ' ') < 0 || p.indexOf('/tmp/old-caches') < 0) probs.push(c.label + ' lacks "You build nothing to check" or the old-code tool with the rung\'s caches folder')
-      if (p.indexOf('for f in REPORT.md record.md ; do git cat-file -e HEAD:explorations/compile-ladder/') < 0 || p.indexOf('return at once, with each file it names MISSING in missing') < 0) probs.push(c.label + ' lacks the check of the worker\'s REPORT.md and record.md on its branch, or its return at once with a missing one in missing')
-      if (p.indexOf('## What you do with a finding: fix it') < 0 || p.indexOf('Skeptic\'s fix:') < 0) probs.push(c.label + ' does not have the skeptic fix what it finds')
-      const chk = p.slice(p.indexOf('## What you check'), p.indexOf('## You build nothing to check'))
-      if (/(^|[^A-Za-z])ant compileAll|rebuil|git (checkout|switch|stash|reset)/.test(chk)) probs.push(c.label + ' asks for a build or a checkout in its checks')
-    }
-    if (c.label === 'commit') {   // step 2 reads the batch's own commits: from the gather's headBefore, the base only where it gave none
-      const from = sc.commitFrom || HEAD_BEFORE
-      if (p.indexOf('git diff --name-only ' + from + ' HEAD -- .claude/') < 0 || p.indexOf('git log ' + from + '..HEAD --format=%B') < 0 || p.indexOf('skillTouched') < 0) probs.push('the commit stage does not check .claude/ and the footers over the batch\'s own commits, from ' + from + ', or return skillTouched')
-      if (from !== 'BASE' && /git (diff --name-only BASE HEAD|log BASE\.\.HEAD --format=%B)/.test(p)) probs.push('the commit stage still checks .claude/ or the footers from the base')
+      if (raw.indexOf('facts-extract.sh') < 0 || raw.indexOf('## The section of the batch\'s record') < 0) probs.push(c.label + ' lacks its briefing or its section')
+      if (/^repair:/.test(c.label) !== (raw.indexOf('You repair:') >= 0) || /^resume:/.test(c.label) !== (raw.indexOf('You go on after a stop') >= 0)) probs.push(c.label + '\'s message does not say what it is called for')
     }
     if (c.label === 'commit') {
-      if (p.indexOf('Do NOT push') < 0 && p.indexOf(ATOMIC_PUSH) < 0) probs.push('the commit stage does not push the three refs in the skill\'s one atomic command')
-      if (/git push origin main(:|,)/.test(p)) probs.push('the commit stage still pushes a ref alone')
-      const mg = p.match(/mg-run\.sh[^']*'/)   // step 0's line, to the end of its nohup bash -c '...'
-      if (!mg || / full/.test(mg[0])) probs.push('the commit stage does not run the quick microGPT check')
-      if (!/\[ -e \S*microgpt-walk\.txt \] \|\| nohup bash -c '\( MG_BASE=\S+ \S*\/mg-run\.sh \S*microgpt-walk batch-\S+ \)/.test(p) || p.indexOf("'( MG_BASE=" + BASE_BUILD + ' ') < 0) probs.push('the commit stage\'s step 0 does not pass the base build, ' + BASE_BUILD + ', to the walk check as MG_BASE, so no program is timed against the base on the same host (review queue item 662, (c))')
-      const mgc = p.indexOf('/mg-compiled.sh '), walkEnd = p.search(/0b\. As soon as step 0's check has ended, and never beside it[^\n]*holds its EXIT= line \(wait_for \S*microgpt-walk\.txt\)/)
-      if (mgc < 0 || !/\[ -e \S*microgpt-compiled\.txt \] \|\| nohup bash -c '\( \S*\/mg-compiled\.sh \S*microgpt-compiled batch-\S+ \)/.test(p)) probs.push('the commit stage does not start the compiled microGPT check, guarded against a second start (step 0b)')
-      if (walkEnd < 0 || walkEnd > mgc || p.indexOf('/mg-run.sh') > walkEnd) probs.push('the commit stage does not start the compiled check only after the walk check\'s EXIT= (step 0b after step 0)')
-      if (p.indexOf('take step 0b if you have not') < 0 || p.indexOf('prefixed "# microgpt-compiled "') < 0 || p.indexOf('microgptCompiled') < 0) probs.push('the commit stage does not wait for the compiled check, append its lines to the summary, or return them')
-      if (p.indexOf('<short hash>') >= 0) probs.push('the commit stage still replaces hash placeholders')
+      const from = sc.commitFrom || HEAD_BEFORE
+      if (!new RegExp(' FROM=' + from + '\\b').test(raw)) probs.push('the landing does not read the batch\'s own commits from ' + from)
     }
-    if (c.label === 'gather' && (p.indexOf('/ledger.py add FILE') < 0 || p.indexOf('/ledger.py close N --commit') < 0 || p.indexOf('"Revival changes, for the skill writer"') < 0 || p.indexOf('Write nothing under .claude/') < 0)) probs.push('the gather lacks ledger.py add, close, the copy of the revival-change material into RECORD.md, or the rule to write nothing under .claude/')
-    if (c.label === 'gather') {
-      if (!/\[ -s tmp\/gather\/head-before-batch-\S+ \] \|\| git rev-parse HEAD > tmp\/gather\/head-before-batch-/.test(p) || p.indexOf('as headBefore') < 0) probs.push('the gather does not record, once, the HEAD it starts from as headBefore')
-      if (p.indexOf('git diff --cached --no-renames --name-only | while read -r p ; do git cat-file -e a874948ac:"$p"') < 0) probs.push('the gather does not write the historical: line from its staged diff against the team\'s last commit')
-      if (p.indexOf('"reservedPoints":') < 0 || p.indexOf('<rung>.reserved.<n>') < 0 || p.indexOf('the landing names it in one line: list it in RECORD.md') < 0 || p.indexOf('reservedFiled') < 0) probs.push('the gather does not list the rungs\' reserved points in RECORD.md for the landing\'s one line, with each rung\'s reserved points and the ids')
-    }
-    if (/^gate/.test(c.label) && (p.indexOf('source explorations/coordinator/tools/gate-functions.sh') < 0 || !/gate_summary \S+ \S+ "gate batch [^"]+"/.test(p) || (p.indexOf('four threads') < 0 && p.indexOf('2. No suite runs again') < 0))) probs.push(c.label + ' lacks the source of the gate\'s functions, gate_summary\'s machine label or the four threads')
-    if (c.label === 'gate' && !/ant testFast to \S+, then rm -rf (\S+\/onelib-jars) && cp -a ProjectFortress\/test-caches\/fast-onelibrary \1, then ant testSystem/.test(p)) probs.push('the gate does not copy the onelibrary track\'s jars between testFast and testSystem, for the compiled microGPT check')
-    if (/^gate/.test(c.label) && /\b(gate_summary|gate_compare|last_landed_summary|last_landed_checker_count|last_landed_distance|checker_compare) \(\) \{/.test(p)) probs.push(c.label + ' defines a gate function inline, which tools/gate-functions.sh holds')
-    if (/^gate/.test(c.label) && /log --name-only --pretty=format: -- /.test(p)) probs.push(c.label + ' picks a landed table by every commit that touched it, where last_landed_checker_count and last_landed_distance read the commits that added it (reviews/batch-38-review.md, finding 3)')
-    if (c.label === 'gate' && (p.indexOf('tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv ') < 0 || /ladder_compare|mg_phases|baseline-2026-09-19/.test(p))) probs.push('the gate does not run step 7 by tools/suite-compiled/run.sh on the list, or still compares the ladder with its baseline')
-    if (c.label === 'review' && (p.indexOf('NEW-[A-Z][0-9]*-[0-9]') < 0 || p.indexOf('skepticFixes') < 0)) probs.push('the review does not check the placeholders or the skeptics\' fixes')
-    if (c.label === 'review' && !/revival-change material the gather copied into [^ ]*RECORD\.md, under "Revival changes, for the skill writer", true of the code as landed/.test(p)) probs.push('the review does not check the revival-change material in RECORD.md against the landed code')
+    if (c.label === 'gather' && raw.indexOf('"reservedPoints":') < 0) probs.push('the gather\'s message lacks the rungs\' reserved points')
   }
   return probs
 }
@@ -677,7 +609,6 @@ function check(sc, out) {
     if (o.calls.filter(c => /^rung:/.test(c.label)).map(c => c.label.slice(5)).sort().join() !== ids.slice().sort().join()) probs.push('its rungs did not all run')
     say(ids.length > 0 && !probs.length, 'the script\'s own manifest, rungs ' + ids.join(', ') + ', every agent approving' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
-  say(!caseFaults.length, 'every file that a brief names is in ' + path.relative(ROOT, ROLE_DIR) + '/' + (caseFaults.length ? ': ' + [...new Set(caseFaults)].join(', ') : ''))
   // A18: the run stopped in the commit stage and resumed from its journal.
   {
     const sc = { name: 'A18', over: {}, killAt: 'commit' }
@@ -689,40 +620,25 @@ function check(sc, out) {
     const probs = []
     if (!r1.threw || !/commit stage/.test(r1.threw.message)) probs.push('run 1 did not stop in the commit stage')
     if (live.join(', ') !== 'commit') probs.push('live calls on resume: ' + live.join(', '))
-    if (!(commit && /\[ -e [^\]]*microgpt-walk\.txt \] \|\| nohup bash -c /.test(commit.prompt))) probs.push('step 0 does not guard against a second microGPT start')
-    if (!(commit && /\[ -e [^\]]*microgpt-compiled\.txt \] \|\| nohup bash -c /.test(commit.prompt) && /microgpt-compiled\.txt exists, step 0b was taken: do not start the compiled check again/.test(commit.prompt))) probs.push('step 0b does not guard against a second start of the compiled check on a resume')
+    for (const f of ['microgpt-walk', 'microgpt-compiled']) if (!(commit && commit.prompt.indexOf('[ -e $L/' + f + '.txt ] || nohup bash -c ') >= 0)) probs.push('the landing does not guard against a second start of ' + f)
     say(!probs.length, 'A18 a process stop mid-commit, resumed with resumeFromRunId: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
-  // A21: a process stop mid-gather, resumed with resumeFromRunId. The gather runs again as attempt 1, with its first brief
-  // and no retry's head, on the main tree as its earlier launch left it, dirty or not (the coordinator skill's
-  // references/delegating.md, "Interrupts and process stops"). So that brief carries every line of take-over that a
-  // retry's head gives the gather (recoverGather), under its own check of the file of the HEAD it started from, and
-  // checks a clean tree only where no launch ran. Until the fix, only a retry's head carried them, and the first brief
-  // checked first that git status --porcelain is empty (climb-batch-workflow.md, "An agent that comes back with nothing").
-  {
-    const retried = await run({ name: 'A21 retry', over: { gather: nul, 'gather:attempt2': gatherStub() } })
-    const head2 = retried.calls.find(c => c.label === 'gather:attempt2')
-    const m = head2 && /What the earlier attempt may have left, and how to take it over:\n\n([\s\S]*?)\n\nThe brief below is the one/.exec(head2.prompt)
-    const retryLines = m ? m[1].split('\n').filter(Boolean) : []
-    const sc = { name: 'A21', over: {}, killAt: 'gather' }
+  // A21: a process stop in a role that works in the main tree, resumed with resumeFromRunId. It runs again as attempt 1, with
+  // its first message and no word of the stop, on the tree as its earlier launch left it. So its file has to say by which
+  // sign it knows that launch and what is its own (every brief is checked for that, above).
+  for (const at of ['gather', 'review', 'gate']) {
+    const sc = { name: 'A21', over: {}, killAt: at }
     const journal = new Map()
     const r1 = await run(sc, journal, null)
     const r2 = await run(sc, null, journal)
     const live = r2.calls.filter(c => !c.fromJournal).map(c => c.label)
-    const before = r1.calls.find(c => c.label === 'gather'), g = r2.calls.find(c => c.label === 'gather' && !c.fromJournal)
-    const p = g ? g.prompt : ''
-    const file = (/\[ -s (tmp\/gather\/head-before-batch-\S+) \] \|\| git rev-parse HEAD/.exec(p) || [])[1]
+    const before = r1.calls.find(c => c.label === at), g = r2.calls.find(c => c.label === at && !c.fromJournal)
     const probs = []
-    if (!r1.threw || !/gather stage/.test(r1.threw.message)) probs.push('run 1 did not stop in the gather')
-    if (live[0] !== 'gather' || live.some(l => /^gather:attempt/.test(l))) probs.push('live calls on resume: ' + live.join(', ') + ' (expected the gather first, as attempt 1)')
-    if (!g || !before || p !== before.prompt) probs.push('the resumed gather\'s brief is not its first brief')
-    if (/^# Attempt \d+ of \d+ at the role/m.test(p)) probs.push('the resumed gather\'s brief opens with a retry\'s head')
-    if (retryLines.length < 3) probs.push('no take-over lines read from the retry\'s head (' + retryLines.length + ')')
-    for (const t of [RESUMED, 'Where [ -s ' + file + ' ] was true at your first check, a launch of the gather ran before you, and the main tree is as it left it, dirty or not', 'Where it is false, check that git status --porcelain is empty'].concat(retryLines))
-      if (!file || p.indexOf(t) < 0) probs.push('the resumed gather\'s brief lacks ' + JSON.stringify(t.slice(0, 110)))
-    if (/check that git status --porcelain is empty and that/.test(p)) probs.push('the resumed gather\'s brief checks a clean tree whether or not a launch ran before it')
+    if (!r1.threw || r1.threw.message.indexOf(at + ' stage') < 0) probs.push('run 1 did not stop in the ' + at)
+    if (live[0] !== at || live.some(l => /:attempt/.test(l))) probs.push('live calls on resume: ' + live.join(', ') + ' (expected the ' + at + ' first, as attempt 1)')
+    if (!g || !before || g.raw !== before.raw) probs.push('the resumed ' + at + '\'s message is not its first one')
     if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land: ' + (r2.threw ? r2.threw.message.slice(0, 120) : JSON.stringify(r2.result && r2.result.landed)))
-    say(!probs.length, 'A21 a process stop mid-gather, resumed with resumeFromRunId: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + '; the gather, as attempt 1, takes over its earlier launch\'s tree by the ' + retryLines.length + ' lines a retry\'s head gives it' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+    say(!probs.length, 'A21 a process stop in the ' + at + ', resumed: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // L4: L1 resumed once the limit has reset: the finished agents come back from the journal.
   {
