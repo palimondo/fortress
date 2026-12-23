@@ -1,0 +1,68 @@
+495 entries, 864935 characters
+cited in the skills: 212 entries, 460671 characters
+cited in reports and evidence: 492 entries, 860944 characters
+cited in PLAN, queue, notes, pages: 272 entries, 575171 characters
+cited in batch records and tools: 358 entries, 672724 characters
+cited in POSITIONS: 64 entries, 129883 characters
+cited by another FACTS entry: 299, 609248
+cited by no other entry, no decision, no skill, no plan, no batch record: 55, 57008
+  of them numbered after F-430, so added since 2026-12-04: 31 of 167, 37550 of 332092 characters
+the boot: openings 77000 characters; the 64 entries that POSITIONS cites, whole: 129883 characters, median 1758
+the 15 longest of those: F-341 5207, F-350 4777, F-444 4619, F-489 3965, F-140 3925, F-497 3838, F-347 3746, F-519 3585, F-443 3358, F-290 3135, F-75 3133, F-294 3051, F-333 2808, F-225 2728, F-332 2724
+
+the entries that nothing cites, with their length and opening
+F-23	879	**A comment placed after a declaration that ends in an expression or a type becomes part of that declaration's source span and of the unambiguous name
+F-28	619	**Walk instantiates a generic declaration declared to return `Any`.**
+F-38	593	**The compiled dispatcher chooses an overload arm generic in a size by the value's size, and the arm reads its size.**
+F-52	844	**Neither path can use `RationalQuantity` as the specification declares it: the advanced numbers chapter's rational type, refined by `bool` static par
+F-61	863	**`perf-probes/prelude/REPORT.md` names three steps to making the interpreter's library the compiler's.**
+F-77	730	**The one library repairs the overload families that the compiled checker refused with exclusions of its own.**
+F-81	867	**In the interpreter's library, every Meet Rule pair of methods that one type provides, inherited ones included, has a declaration on its meet.**
+F-93	1021	**The one library's `Generator` gives a generator's size by a counted default.**
+F-98	672	**The harness checks three streams of a command, its output, its error output and a thrown exception, by the check keys of its `.test` file that `File
+F-101	446	**`harness-one.sh` keeps its Fortress cache between calls.**
+F-113	951	**A `.test` file's `run` step finds the caches folder by the environment variable `FORTRESS_CACHES`, not by the property `-Dfortress.caches`.**
+F-148	430	**Under walk, a `where` clause's bound on a static parameter bounds that parameter alone.**
+F-157	1148	**In the library, an array is a trait with `get` and `put`, and a view is an object that implements it over other storage.**
+F-226	1241	**The compiled checker renames an inherited method's own static parameters apart before it uses them: from the static parameters of the trait or objec
+F-230	1004	**`IntMap`'s `UPLUS` throws `KeyOverlap` on any shared key, in either order.**
+F-295	1052	**The distance stage counts each api's own errors and crashes.**
+F-389	1300	**The code generator names the class of a function expression or a local function by its component and its source span, and a later one at a span alre
+F-397	1210	**A numeral with a radix point keeps its digits as written in the node that both paths read, so its digit count `n` counts its leading zeros.**
+F-419	684	**Walk refuses a cyclic type hierarchy at load.**
+F-421	1273	**`DIVIDES`, `DIVREM` and `DIVMOD` have their bodies in the one library's `Integral` alone.**
+F-423	463	**`RatsUtil.getTempDir` deletes its `fortress<random>rats` parser folder by a shutdown hook, so only a JVM killed without its hooks leaves one.**
+F-424	432	**After an edit of a parser grammar, the build regenerates the two tracked parsers, `parser/Fortress.java` and `parser/templateparser/TemplateParser.j
+F-425	369	**The front end accepts a `dim` declaration without its `default` clause.**
+F-430	367	**Under walk, an operator that nothing declares, used in a chain such as `x APPROX y`, is refused at load with the compiled path's message, 'Operator 
+F-438	1020	**On the compiled path, a generic method's body holds `self` at the trait or object that declares the method, so a function expression in the body tha
+F-445	1340	**The compiled checker refuses a declared trait or object without the modifier `value` that extends a value trait, as walk refuses it at load.**
+F-495	1070	**Compiled, `RR64`'s `^` at a `ZZ32` exponent answers different last bits against the compiler's prelude and against the one library.**
+F-504	1592	**A name read through a template's `Id` gap is the gap's value, the use site's name, on both paths.**
+F-509	993	**On the landed tree `b8fccfd90d`, 46 of the compiled ladder's 53 microGPT-shaped programs compile against the one library as written, run, and print 
+F-518	1276	**Under walk at one thread, climb batch 41's landed code ran microGPT's three quick checks in 0.84 to 0.87 of its base's wall time and in 0.51 to 0.65
+F-523	1882	**The specification's "a program must not read values that were never written" has stood unchanged from the 1.0 alpha of 2006-09-19 through the Workin
+F-529	1273	**The no-op collector Epsilon cannot run the boxed CC64 benchmark forms to a steady state on this machine.**
+F-531	1369	**On JDK 28 EA, C2 passes and returns a concrete value class as its fields across a call that it does not inline, so a value `CC64` allocates 0 bytes 
+F-541	752	**On JDK 25.0.5.1 a `byte[]` viewed as `double` through `MethodHandles.byteArrayViewVarHandle` gives plain access only, and a heap `MemorySegment` ove
+F-542	650	**On JDK 25.0.5.1, on a CPU of this machine, `Float.floatToFloat16` and `Float.float16ToFloat` are intrinsics, and `jdk.incubator.vector.Float16`'s `a
+F-543	800	**On the JVM a `byte`, a `short` and a `boolean` keep their own letters `B`, `S` and `Z` in a field's and a method's descriptor, and are loaded, compu
+F-544	882	**On JDK 25.0.5.1, `MethodHandles.arrayElementVarHandle` of `byte[]`, `short[]` and `char[]` supports opaque, acquire and volatile reads, release and 
+F-546	751	**On JDK 28 EA, a one-field `byte`, `short`, `char` or `boolean` value class is as dense as its primitive array only in the internal null-restricted a
+F-548	1188	**The compiled run time's caches of generic instances check each hit against the static arguments that its instance was made for.**
+F-551	604	**The one library spells each number type also as a double-struck alias, `ℤ8`, `ℤ16`, `ℤ32`, `ℤ64`, `ℤ`, `ℕ8`, `ℕ16`, `ℕ32`, `ℕ64`, `ℚ`, `ℝ32` and `ℝ6
+F-558	1384	**A compiled program starts at its component class's static `main` of descriptor `()V`, the springboard that the code generator writes, which calls `r
+F-560	454	**When the compiled checker reads the one library, a `case` expression with no comparison operator never matches where its clauses' values are typed b
+F-574	1568	**The pawn, `Naming.NON_OVERLOADED_TAG` on a declaration's own method or class, is decided by one set per scope and one function.**
+F-577	1480	**The compiled checker compares two dotted declarations by their receivers and their parameter types both, as one tuple, in the order of a call's cand
+F-584	1131	**About half of the methods in the one library's compiled `FortressLibrary` classes only forward a call.**
+F-585	1312	**In the one library's compiled `FortressLibrary` classes, more than a quarter of the dispatch methods with a generic arm are too large for HotSpot to
+F-586	2287	**At every reference to an overloaded name the compiled checker compares each two of the name's declarations in reach, and at a call no later step rea
+F-590	1095	**A syntax tree read back from the caches is the tree that was written, field by field, but for the parentheses of a DSL template's gap.**
+F-593	1281	**On the compiled path a type's run-time descriptor answers the static arguments of each generic trait above the type, but the descriptors' subtype te
+F-594	1550	**In the team's sources only a trait's static parameter can carry a variance, never an object's.**
+F-596	1405	**The compiled checker keeps its small answers for one file's check and its result, the file's checked tree, on disk, so a compile checks its own file
+F-604	1128	**A reference that the compiled checker has typed, with static arguments, stands as it is when the checker checks it again.**
+F-608	1212	**The library's maps, `Map`, `IntMap` and `PrefixMap`, declare one `member`, of one key, answering a `Maybe`; a lookup with a default is written `m.me
+F-619	1588	**Of the trees that a compile makes, only the last, the one that the code generator is handed, states each fact that another component's class files t
+F-621	1233	**Each comparison of two declarations by `OverloadingOracle.lteq` that its analyzer has not made before makes two new type analyzers with empty memos,

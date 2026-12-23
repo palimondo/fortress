@@ -1,0 +1,57 @@
+origin	stand	characters	rewritten by the landing workflow	net of those rewrites	never	their characters	with file and line: rewritten	never
+between landings: probes, reviews, the coordinator's filings	76	152418	31	4686	45	70299	16	12
+commits that change the code, most of them batch rungs	76	157587	74	1417	2	3465	33	1
+landing workflow	13	20216	3	3397	10	12375	0	1
+
+the boot reads, start:
+openings 46644; cited entries 49, whole 76282, median 1395; POSITIONS 120514
+now:
+openings 77000; cited entries 64, whole 129883, median 1758; POSITIONS 162305
+cited then and now: 47, 71313 then, 87237 now; cited since: 17, 42646; no longer: 2
+
+filed between landings and never rewritten by the landing workflow: number, length, L where it holds a file with a line, opening
+F-495	1070	-	**Compiled, `RR64`'s `^` at a `ZZ32` exponent answers different last bits against the compiler's prelude and against the one library.**
+F-499	1900	L	**In microGPT's compiled programs C4 and C5, no library matrix product has two `__DefaultMatrix` operands: each has a `TransposedMatrix` or a matrix v
+F-508	1349	-	**On the landed tree `b8fccfd90d`, compiled against the one library, microGPT's steady training step is about 10 ms at one thread.**
+F-509	993	-	**On the landed tree `b8fccfd90d`, 46 of the compiled ladder's 53 microGPT-shaped programs compile against the one library as written, run, and print 
+F-511	4988	-	**A program's own `value object CC64(re: RR64, im: RR64)` runs P-192's two stress programs, a Mandelbrot escape count and its form stored in the plain
+F-512	1393	L	**In microGPT's compiled step every call of the library's bounds check `offset` comes from a subscript in the programs' vocabularies; the library's ma
+F-513	2738	L	**On the compiled path C2 inlines the library's `offset` at every compiled subscript of microGPT's C5, and the rank-2 check costs by the size and the 
+F-514	2118	-	**The library's three `offset`s written with plain `<` tests keep the library's error at every subscript and take as much off C5's compiled step as re
+F-515	1176	L	**Two canonical Booleans in the compiled runtime, `FBoolean.make` answering one of two objects made once, take 0.7 to 1.2 ms off C5's compiled step.**
+F-516	2337	L	**The arrays' static sizes prove 55 % of C5's and 77 % of C4's compiled calls of `offset` in range, by two rules that the tree does not build.**
+F-517	2711	-	**C2 removes the JVM's range checks from a compiled matrix product's inner loop only where the loop's strides are constants; a `double[]` store of exa
+F-518	1276	-	**Under walk at one thread, climb batch 41's landed code ran microGPT's three quick checks in 0.84 to 0.87 of its base's wall time and in 0.51 to 0.65
+F-520	1865	L	**A written-bit test per array read costs little in a scalar loop but stops C2's vectorisation of an elementwise loop, in a Java model of the unboxed 
+F-523	1882	L	**The specification's "a program must not read values that were never written" has stood unchanged from the 1.0 alpha of 2006-09-19 through the Workin
+F-524	1036	L	**The specification declares `hashCode` and `hash(maxval)` on `Any`, and the library implements neither and holds no hash table.**
+F-526	2816	-	**The drift of the compiled CC64 benchmark forms' sweep times is not caused by the garbage collector, by the compilation of their hot code or by the g
+F-527	1803	-	**In the compiled CC64 benchmark forms the hot code reaches C2 before the first timed sweep, and the JIT goes on compiling the per-sweep scaffolding u
+F-528	1589	-	**Compiled and boxed, the CC64 benchmark forms allocate about 190 to 420 MiB a sweep, and G1's collections take about 1.5 % of an arithmetic sweep and
+F-529	1273	-	**The no-op collector Epsilon cannot run the boxed CC64 benchmark forms to a steady state on this machine.**
+F-530	2124	-	**On JDK 28 EA the JVM flattens an array of a two-`double` value class such as `CC64` only through its internal null-restricted non-atomic factory, an
+F-531	1369	-	**On JDK 28 EA, C2 passes and returns a concrete value class as its fields across a call that it does not inline, so a value `CC64` allocates 0 bytes 
+F-533	1175	-	**With its fields `FRR64` boxes, `CC64` as a JDK 28 value class makes the compiled stored benchmark no faster and raises its lowest allocation about 1
+F-534	2196	-	**Compact object headers, the default in JDK 28 EA and a product flag off by default in JDK 25, are on for every Fortress JVM since `fd49387e8b`; they
+F-535	1234	-	**A class file of version 50 can call a method handle held in a `static final` field, such as a `MutableCallSite`'s invoker, so dispatch through call 
+F-538	2104	-	**The compiled path's class names are an uncompressed encoding of the generic signature, and the name strings are 48 % of the one library's compiled c
+F-541	752	-	**On JDK 25.0.5.1 a `byte[]` viewed as `double` through `MethodHandles.byteArrayViewVarHandle` gives plain access only, and a heap `MemorySegment` ove
+F-542	650	-	**On JDK 25.0.5.1, on a CPU of this machine, `Float.floatToFloat16` and `Float.float16ToFloat` are intrinsics, and `jdk.incubator.vector.Float16`'s `a
+F-543	800	-	**On the JVM a `byte`, a `short` and a `boolean` keep their own letters `B`, `S` and `Z` in a field's and a method's descriptor, and are loaded, compu
+F-544	882	-	**On JDK 25.0.5.1, `MethodHandles.arrayElementVarHandle` of `byte[]`, `short[]` and `char[]` supports opaque, acquire and volatile reads, release and 
+F-545	1073	-	**On JDK 28 EA, a value class's flat array element is its layout rounded up to a power of two, and a flat layout over 8 bytes exists only non-atomic, 
+F-546	751	-	**On JDK 28 EA, a one-field `byte`, `short`, `char` or `boolean` value class is as dense as its primitive array only in the internal null-restricted a
+F-583	1129	-	**A compile of a program with a numeral at a built-in number type reads the whole analyzed tree of the library component that declares the type's nume
+F-584	1131	-	**About half of the methods in the one library's compiled `FortressLibrary` classes only forward a call.**
+F-585	1312	-	**In the one library's compiled `FortressLibrary` classes, more than a quarter of the dispatch methods with a generic arm are too large for HotSpot to
+F-587	908	-	**The compiled checker checks an operand again at each level of nesting around it, and the checks add up and do not multiply.**
+F-588	1596	-	**The compiled check of a component reads the apis' entries of the caches alone, no other component's tree and no jar, so its verdict does not depend 
+F-590	1095	-	**A syntax tree read back from the caches is the tree that was written, field by field, but for the parentheses of a DSL template's gap.**
+F-591	1219	L	**Four folders of the caches serve nothing, `environment_cache`, `presyntax_cache`, `syntax_cache` and `optimizedbytecode_cache`, and the entry `com.s
+F-593	1281	L	**On the compiled path a type's run-time descriptor answers the static arguments of each generic trait above the type, but the descriptors' subtype te
+F-596	1405	-	**The compiled checker keeps its small answers for one file's check and its result, the file's checked tree, on disk, so a compile checks its own file
+F-597	1802	-	**A program's own integer, a value object below `Integral`, runs on both paths with its operators, order, coercions and written numerals, and lacks wh
+F-619	1588	-	**Of the trees that a compile makes, only the last, the one that the code generator is handed, states each fact that another component's class files t
+F-620	1170	-	**In the one library, compiled calls of two operators alone, `=` and `||`, miss a more specific declaration of another component.**
+F-621	1233	L	**Each comparison of two declarations by `OverloadingOracle.lteq` that its analyzer has not made before makes two new type analyzers with empty memos,
+F-622	2007	L	**Compiled against the one library, `=` between a number typed `Any` or `Number` and a number of another type is chosen when it runs, among the librar

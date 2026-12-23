@@ -1,0 +1,69 @@
+start 119487 characters in 107 entries, median 987, over 600 92, over 2000 9
+end   161252 characters in 133 entries, median 1049, over 600 115, over 2000 14
+net +41765
+
+kind	commits	new entries	characters at birth	entries changed	grown	cut	removed	net	share
+between landings: probes, reviews, the coordinator's filings	58	27	34349	76	12768	-4019	-1182	41916	100%
+commits that change the code, most of them batch rungs	2	0	0	2	251	-95	0	156	0%
+landing workflow	13	1	757	50	1207	-2271	0	-307	-1%
+
+new entries that stand: 27, 33764 characters at birth, 34429 now (+665 after birth); median at birth 1070, now 1149
+entries of the start that stand: 106, +7994; 26 longer, 19 shorter, 59 unchanged; gone 1, -658
+
+section	entries start	entries now	characters start	now	change
+Arrays and the model program	7	14	5739	19066	13327
+The one library and the compiled checker	44	51	55080	65179	10099
+Numbers	27	29	33886	42534	8648
+The standard and the sources	10	18	10912	19059	8147
+The suites and the gate	6	7	3644	4563	919
+The goal	6	7	4788	5418	630
+History he knows (do not re-explain)	2	2	1253	1278	25
+The specification's revision	5	5	4185	4155	-30
+
+sentences by marker (one sentence can hold several)	start	now	change
+a date, a batch, a rung or a commit hash	4992	9608	+4616
+names a gap-ledger row	4532	5827	+1295
+points to another entry	43567	58407	+14840
+names a file with a line	6117	9810	+3693
+a measured number with a unit	0	878	+878
+names tests	1405	2720	+1315
+names its report	4979	7245	+2266
+none of these	59604	78142	+18538
+openings, the bold titles	13850	18491	+4641
+
+the 25 entries that grew most since the start (or since birth)
+P-173	1955	5565	- P-173 **A numeral has no type of its own. It gets one from where it stands.** 1. Beside a value, it takes the value's 
+P-165	1469	3727	- P-165 **`asFloat` and the `=` built on it leave `trait Number`; each built-in number type declares its own `=`, for tw
+P-73	1149	2202	- P-73 **Fixed-width integer arithmetic raises `IntegerOverflow` under walk when its result does not fit; the specificat
+P-33	937	2797	- P-33 **The work follows the phases that the curator approved, each a completion state that one batch can carry rungs o
+P-182	859	1785	- P-182 **The one library's api declares `print`, `println` and `errorPrintln` only where its component does, at `String
+P-87	738	1706	- P-87 **The model's text is the notation, and the vocabulary is repaired around it.** The model is microGPT's three pro
+P-38	673	1369	- P-38 **The compiler prelude's own text is not repaired, since the switch-over deletes it; but a piece of the prelude t
+P-37	594	1977	- P-37 **One library, the interpreter's, is the library that the compiler checks.** The interpreter's prelude, `Fortress
+P-74	350	1233	- P-74 **Mixed integer widths convert by declared coercions: each wider integer type declares a `coerce` from each narro
+P-102	324	1028	- P-102 **Test first, a pragmatic practice.** Work on source code in the original tree starts from its goal. Where a For
+P-45	289	2242	- P-45 **Overloaded declarations may differ in their static parameters.** The specification drops its sentence that forb
+P-197	280	1634	- P-197 **Type aliases are built as the Working Draft defines them, with the weighing of the specified types.** A type a
+P-30	212	959	- P-30 **The check of microGPT under walk after a batch must take less than two minutes for its three quick programs, an
+P-84	206	1439	- P-84 **On the compiled path, the array of every number type is to be stored unboxed, in a Java array of its primitive 
+P-196	170	1836	- P-196 **The specification's 8- and 16-bit integer types, `ZZ8`, `ZZ16`, `NN8` and `NN16`, are built now, and the repre
+P-49	164	1146	- P-49 **The compiled checker tries a call first by subtyping, without the expected type, and coerces its arguments only
+P-180	128	955	- P-180 **The work cleans up defects as it goes, to make the implementation more coherent on both paths: a defect is fix
+P-85	116	1000	- P-85 **Two of the array design's questions are open, with no default: whether the store also keeps the size as a field
+P-188	111	1041	- P-188 **The comparison's flip, the operator that turns `a CMP b` into `b CMP a`, is named `CONVERSE` in the one librar
+P-151	76	1657	- P-151 **Only the `where`-clause forms that the team wrote down are built: conditional extension, a function's or a met
+P-189	67	1303	- P-189 **The comparisons' meet, the operator that combines two comparisons axis by axis, is named `SQCAP` (⊓) in the on
+P-176	65	1160	- P-176 **A numeral at a place denotes one value, the same on both paths and made once: the compiler folds the coercion 
+P-91	57	964	- P-91 **What an object with no `asString` prints: its bare Fortress type name, walk's spelling, on both paths; and what
+P-8	56	602	- P-8 **Where the designers' own sources, the specification, the papers, the library and the implementations, give no an
+P-62	54	790	- P-62 **The `covariant` keyword is future work.** The keyword, with `contravariant`, is the team's 2012 declaration-sit
+
+file-and-line citations: entries that hold one, and the change in their number by kind of commit
+entries	13	22
+between landings: probes, reviews, the coordinator's filings	+15
+commits that change the code, most of them batch rungs	+0
+landing workflow	-2
+
+new entries by the kind that made them
+between landings: probes, reviews, the coordinator's filings	26	33007	1125
+landing workflow	1	757	757

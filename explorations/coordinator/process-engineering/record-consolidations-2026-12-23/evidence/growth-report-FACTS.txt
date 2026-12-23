@@ -1,0 +1,71 @@
+start 433307 characters in 332 entries, median 1197, over 600 308, over 2000 39
+end   864935 characters in 495 entries, median 1471, over 600 470, over 2000 138
+net +431628
+
+kind	commits	new entries	characters at birth	entries changed	grown	cut	removed	net	share
+commits that change the code, most of them batch rungs	88	97	172332	321	60731	-5958	0	227105	53%
+between landings: probes, reviews, the coordinator's filings	64	80	128990	148	52094	-1827	-1695	177562	41%
+landing workflow	16	13	16409	427	88054	-41077	-39363	24023	6%
+batch: gather, fold and gate commits	35	0	0	50	3246	-308	0	2938	1%
+
+new entries that stand: 165, 279208 characters at birth, 330221 now (+51013 after birth); median at birth 1589, now 1759
+entries of the start that stand: 330, +103102; 164 longer, 32 shorter, 133 unchanged; gone 2, -1695
+
+section	entries start	entries now	characters start	now	change
+The checker and the one library	138	198	181324	334720	153396
+Execution model	30	90	39818	168480	128662
+Landed semantics	96	130	136584	250002	113418
+The harness and the gate	26	31	24890	47789	22899
+The library's arrays and algebra	15	17	17665	24625	6960
+The specification and the repository's lineage	20	22	25600	31848	6248
+The territory map	7	7	7426	7471	45
+
+sentences by marker (one sentence can hold several)	start	now	change
+a date, a batch, a rung or a commit hash	41232	96943	+55711
+names a gap-ledger row	47137	76397	+29260
+points to another entry	136330	245384	+109054
+names a file with a line	310	45252	+44942
+a measured number with a unit	5562	28846	+23284
+names tests	41087	81411	+40324
+names its report	47005	85906	+38901
+none of these	166226	331041	+164815
+openings, the bold titles	46644	77000	+30356
+
+the 25 entries that grew most since the start (or since birth)
+F-354	10766	11726	- F-354 **Two cold compiles of one source by one build of the compiler give the same class files, but for two kinds of g
+F-547	5261	6487	- F-547 **Each size condition and equation of a `where` clause is computed exactly wherever its sizes are numerals, by o
+F-408	4974	6972	- F-408 **The compiled checker decides a call by the declared signatures of its declarations, coerced or not, and refuse
+F-435	4890	6895	- F-435 **Walk's load check reads the dotted methods of an object, of a trait without static parameters and, over every 
+F-368	3349	4687	- F-368 **Under walk an array literal is built into a library array, at the element type that its place declares, else a
+F-511	3168	4988	- F-511 **A program's own `value object CC64(re: RR64, im: RR64)` runs P-192's two stress programs, a Mandelbrot escape 
+F-140	2770	3925	- F-140 **A `nat` or `int` size outside its kind's range is refused by the compiled checker, by walk and by the class lo
+F-483	2729	4048	- F-483 **A dotted method's signature in the compiled overloading check is its plain receiver and its parameters, a one 
+F-505	2719	4274	- F-505 **Under walk, every task keeps a pedigree, its place in walk's tree of tasks, as the compiled run time's tasks d
+F-339	2480	3948	- F-339 **Both paths fold an expression of numerals alone exactly into a numeral before the checker.** The fold phase is
+F-380	2453	4540	- F-380 **On the compiled path a numeral converts where it stands: at the expected type where one reaches it, else at th
+F-429	2299	4109	- F-429 **An import adds an api's declarations of a name to the importing unit's overload set for that name, beside the 
+F-341	2221	5207	- F-341 **Walk's numeral is its default, carrying the numeral's four numbers, and converts from them where its place fix
+F-519	2213	3585	- F-519 **The built-in types' machine representations are written in twelve places of the compiled path, each a partial 
+F-347	2174	3746	- F-347 **A place of a numeral as written, on the compiled path, is one value, made once.** Where the fold of the place 
+F-521	2173	3813	- F-521 **The compiled path writes every class at class-file version 69, and computes each stack-map frame from a regist
+F-294	2067	3051	- F-294 **The specification's export rule asks a component to declare each field and method of an api's trait or object,
+F-282	2029	4519	- F-282 **The compiled export check matches each member of an api with a component member of the same name and header, o
+F-119	2004	2935	- F-119 **The library declares `+`, `-`, `MIN` and `MAX` between an array and a number as sixteen generic declarations, 
+F-433	1968	3865	- F-433 **A call that writes static arguments reaches only the declarations of its name whose static parameters take tho
+F-27	1960	3888	- F-27 **Walk's load check reads three kinds of overload pair beyond its parameter-by-parameter check: a generic declara
+F-449	1912	3373	- F-449 **`fortress compile P.fss` compiles `P` alone, so a run of `P` dies at the first generic member of an imported a
+F-268	1850	3091	- F-268 **The code generator emits an `extends` clause's static argument that is `Any`, a tuple type, an arrow type or a
+F-448	1814	3136	- F-448 **Against the one library, the compiled checker types an array literal of numerals, alone or beside typed elemen
+F-290	1740	3135	- F-290 **The compiled checker finds errors in the library's components and apis that the distance does not check.** Mea
+
+file-and-line citations: entries that hold one, and the change in their number by kind of commit
+entries	2	104
+between landings: probes, reviews, the coordinator's filings	+120
+commits that change the code, most of them batch rungs	+129
+batch: gather, fold and gate commits	+3
+landing workflow	-45
+
+new entries by the kind that made them
+between landings: probes, reviews, the coordinator's filings	76	124748	1494
+commits that change the code, most of them batch rungs	76	138051	1751
+landing workflow	13	16409	1080

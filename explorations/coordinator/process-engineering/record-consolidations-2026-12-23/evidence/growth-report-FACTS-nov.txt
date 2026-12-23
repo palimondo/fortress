@@ -1,0 +1,74 @@
+start 89263 characters in 157 entries, median 576, over 600 38, over 2000 0
+end   426280 characters in 339 entries, median 1198, over 600 299, over 2000 31
+net +337017
+
+kind	commits	new entries	characters at birth	entries changed	grown	cut	removed	net	share
+commits that change the code, most of them batch rungs	131	132	173163	229	30153	-5435	-2403	195478	58%
+a pass over the whole record: clarity or re-sort chunks	6	11	11929	150	74229	-2705	-2790	80663	24%
+between landings: probes, reviews, the coordinator's filings	56	45	41277	242	25900	-13560	-3410	50207	15%
+batch: gather, fold and gate commits	58	0	0	120	8231	-1653	0	6578	2%
+landing workflow	14	2	1836	179	10265	-8010	0	4091	1%
+
+new entries that stand: 182, 220120 characters at birth, 260246 now (+40126 after birth); median at birth 1192, now 1323
+entries of the start that stand: 157, +76771; 129 longer, 6 shorter, 21 unchanged; gone 0, 0
+
+section	entries start	entries now	characters start	now	change
+The checker and the one library	62	148	36922	186737	149815
+Landed semantics	31	92	18423	130875	112452
+Execution model	17	29	8316	35876	27560
+The specification and the repository's lineage	14	23	8518	27182	18664
+The library's arrays and algebra	8	16	4566	18454	13888
+The harness and the gate	18	24	9201	19985	10784
+The territory map	7	7	3317	7171	3854
+
+sentences by marker (one sentence can hold several)	start	now	change
+a date, a batch, a rung or a commit hash	7036	39398	+32362
+names a gap-ledger row	0	0	+0
+points to another entry	39661	143742	+104081
+names a file with a line	883	38960	+38077
+a measured number with a unit	1045	6512	+5467
+names tests	6210	37178	+30968
+names its report	9992	35919	+25927
+none of these	33073	179491	+146418
+openings, the bold titles	22120	61585	+39465
+
+the 25 entries that grew most since the start (or since birth)
+F-180	1757	2337	- F-180 **`import java` is wired on walk through `ForeignComponentWrapper` and `ClosureMaker`, but four gaps stop it and
+F-341	1708	2941	- F-341 **Walk's numeral is its default, carrying the numeral's four numbers, and converts from them where its place fix
+F-299	1612	3232	- F-299 **Walk loads a `builtinPrimitive` string that names a static helper of `nativeHelpers/` beside its glue classes,
+F-240	1606	2201	- F-240 **The checker's count stage takes about 65 s and its distance stage 117 s at the last landed gate, climb batch 3
+F-19	1605	2028	- F-19 **By the specification, the iterations of a `for` loop, the elements of a tuple, and the arguments of a call or a
+F-58	1590	2401	- F-58 **Under the compiled checker against today's one library, microGPT's flat program, C4, has 42 distinct error site
+F-174	1580	2179	- F-174 **The specification states the type group's 2011 overloading model: declarations of one name may differ in their
+F-75	1423	1999	- F-75 **The compiled checker checks the Return Type Rule over every instance, save those whose domain cannot meet an ob
+F-377	1411	3197	- F-377 **The compiled code casts `self` where the checker reads it as a listed type or as the self-type parameter.** `C
+F-26	1400	1997	- F-26 **Under walk, when one of two applicable declarations has static parameters of its own, the call chooses on their
+F-40	1349	1856	- F-40 **Measured on 2026-09-24 for two size designs that were not built, a size cost a few kilobytes at load and nothin
+F-252	1312	4330	- F-252 **Under walk, where the parameter-by-parameter check refuses two declarations with static parameters of their ow
+F-141	1306	2282	- F-141 **Under `walk`, a type parameter that nothing at a call fixes takes its declared bound, and a lone one with no n
+F-121	1302	1870	- F-121 **The team's spelling of `AnyIntegral`'s `comprises` clause, `comprises Integral[\I\] where [\I\]`, stays a comm
+F-325	1294	2633	- F-325 **The code generator compiles a type assumption at a method call's receiver, at a call whose every dispatched ar
+F-44	1205	1832	- F-44 **The compiled checker enforces the multiple instantiation exclusion rule and relies on it, and the one library m
+F-225	1195	3019	- F-225 **In a self-typed trait with no `comprises` clause, or one that lists only `...`, the compiled checker types `se
+F-27	1193	1769	- F-27 **Walk's load check reads again two kinds of overload pair that its parameter-by-parameter check refuses, and acc
+F-90	1189	1755	- F-90 **In the interpreter's library, several array and matrix declarations and `SUFFIX_SUM` are written so that the co
+F-181	1175	1636	- F-181 **The code generator compiles a function, method, object or trait declaration that carries a `where` clause in i
+F-140	1159	1727	- F-140 **A size beyond `NN32` or `ZZ32` is refused by the compiled checker when it is a literal or folded from literals
+F-32	1149	1897	- F-32 **The compiled path cannot reuse walk's glue classes, the Java classes that 28 of the one library's 401 live nati
+F-159	1138	1735	- F-159 **In probes of 2026-09-29, a generic factory with a written static argument selected a store written for `RR64` 
+F-253	1096	2241	- F-253 **Under walk, a call of a generic method that writes no static argument infers the method's own static arguments
+F-34	1095	1873	- F-34 **Against the interpreter's library, the code generator refuses none of the declarations of the fourteen componen
+
+file-and-line citations: entries that hold one, and the change in their number by kind of commit
+entries	8	126
+commits that change the code, most of them batch rungs	+195
+batch: gather, fold and gate commits	+1
+between landings: probes, reviews, the coordinator's filings	+17
+a pass over the whole record: clarity or re-sort chunks	+31
+landing workflow	-23
+
+new entries by the kind that made them
+a pass over the whole record: clarity or re-sort chunks	11	11929	1148
+between landings: probes, reviews, the coordinator's filings	40	37427	813
+commits that change the code, most of them batch rungs	129	168928	1280
+landing workflow	2	1836	918
