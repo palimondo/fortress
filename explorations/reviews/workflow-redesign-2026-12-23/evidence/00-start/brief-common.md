@@ -1,0 +1,22 @@
+# Common part of the research briefs: the climb batch workflow, before its redesign for speed
+
+You work in the Fortress revival, repository /home/user/fortress. Load the `fortress-repo` skill first; its records part says how to query the record.
+
+WHAT IT IS FOR. The curator, Pavol, who directs the work, wants the climb batch workflow made faster. His words of today, dictated, slips repaired: "For the redesign of the workflow to speed it up, run as many archeology and technical research processes as you need to establish solid ground for what we did, changed, and how. Not just last batch, but each evolution of the workflow at crucial points. So that you have full context for constraints of the design. I worry you'll accidentally break a working system out of ignorance."
+So the product is the list of the design's constraints, each with the reason that it exists, before anyone changes anything. A part of the workflow that looks slow or odd may be the answer to a failure that nobody remembers. Find that failure, or say that you looked where and found none.
+
+THE WORKFLOW. explorations/coordinator/climb-batch-workflow.js, its manual climb-batch-workflow.md beside it, the coordinator skill's references/batch.md, the gate's part of the fortress-repo skill (references/gate.md), and the runners under explorations/coordinator/tools/. Its ancestors: ladder-workflow.js, repair-batch-workflow.js and batched-climb-plan.md in explorations/coordinator/. Its runs: explorations/compile-ladder/climb-batch-*/, each with a RECORD.md and a gate/summary.txt, and explorations/reviews/batch-*-review.md.
+
+FOR EACH CONSTRAINT THAT YOU FIND, give:
+- what the workflow does today, at file:line;
+- why: the event, the measurement or the decision that put it there, with the commit, the report's section, or the transcript message with its UTC time, quoted in a line or two. Mark a reason that you inferred as inferred;
+- whether the reason still holds today, by the evidence, and what changed since if it does not;
+- what would break, and how it would show, if the part were removed, moved or run beside another part: a red gate, a false green, a lost result, a stopped machine, or nothing;
+- hard (it cannot run otherwise), soft (a cost or a risk to weigh) or leftover (the reason is gone and nothing uses it).
+
+SOURCES. Git first (`git log --follow -S'words' -- FILE`, `git show COMMIT`), then the record (`facts-extract.sh 'index:WORDS'`), then the transcripts: /home/user/fortress-transcripts-blinded (branch transcripts-blinded, from 2026-09-08, folders `*.jsonl.parts/`), the branch origin/transcripts before that date, and the live session /root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl. For a transcript search launch a Sonnet scout (Agent tool, model sonnet) that returns exact words with times. The curator's words are only in messages that he typed: check-ins, agent messages, notifications and compaction summaries are not his. A report's claim is evidence to check at its source, not a source.
+
+LIMITS. Read only, apart from your report: start no build, suite, program or timing, and change no script. Other workers land on main. Other research workers work beside you, each on one subject: the timeline of his words and of the choices; the gate; the stages around the gate; what went wrong; the time of each stage in every batch. Where a finding belongs to another subject, name it in one line and leave it.
+
+THE REPORT goes to the file that your brief names under explorations/reviews/workflow-redesign-2026-12-23/, written with a Bash heredoc with a quoted delimiter. First a page that a reader takes in alone, in plain short sentences, no tables, no coined labels; then the constraints, one after another; then what you looked for and did not find; then the questions that only a measurement would settle, each with the smallest measurement that would. Propose no redesign. Where you see that two parts are independent, say so as a finding, with its evidence. Begin the file with an HTML comment that says in one sentence what it holds. Add its line to explorations/coordinator/INDEX.md. Commit both by path and push by the skill's committing part, others' commits brought in first. No model name in a commit or a report.
+Your final message: at most 2,500 characters, the constraints that matter most, hard ones first, then the leftovers.

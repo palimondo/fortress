@@ -1,0 +1,17 @@
+FILE analyzed_cache/FortressLibrary-34d14513.tfs bytes 31299539 31299539 lines that differ 31 same without source positions True
+FILE analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi bytes 1020294 1016978 lines that differ 11869 same without source positions False
+JAR  bytecode_cache/CovariantCollection.jar entries 117 117 same order True entries whose content differs 0 whose date differs 117
+JAR  bytecode_cache/FlatString.jar entries 10 10 same order True entries whose content differs 0 whose date differs 10
+JAR  bytecode_cache/List.jar entries 161 161 same order True entries whose content differs 0 whose date differs 161
+JAR  bytecode_cache/NatReflect.jar entries 11 11 same order True entries whose content differs 0 whose date differs 11
+JAR  bytecode_cache/NativeArray.jar entries 19 19 same order True entries whose content differs 0 whose date differs 19
+JAR  bytecode_cache/OneShotFlag.jar entries 5 5 same order True entries whose content differs 0 whose date differs 5
+JAR  bytecode_cache/RangeInternals.jar entries 291 291 same order True entries whose content differs 0 whose date differs 291
+JAR  bytecode_cache/Stream.jar entries 19 19 same order True entries whose content differs 0 whose date differs 19
+JAR  bytecode_cache/String.jar entries 73 73 same order True entries whose content differs 0 whose date differs 73
+JAR  bytecode_cache/TypeProxy.jar entries 5 5 same order True entries whose content differs 0 whose date differs 5
+JAR  bytecode_cache/Writer.jar entries 9 9 same order True entries whose content differs 0 whose date differs 9
+JAR  bytecode_cache/fortress.AnyType.jar entries 1 1 same order True entries whose content differs 0 whose date differs 1
+JAR  bytecode_cache/fortress.FortressBuiltin.jar entries 138 138 same order True entries whose content differs 0 whose date differs 138
+JAR  bytecode_cache/fortress.FortressLibrary.jar entries 2602 2602 same order True entries whose content differs 0 whose date differs 2602
+SAME BYTE FOR BYTE 53
