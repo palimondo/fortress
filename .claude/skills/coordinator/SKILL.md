@@ -268,7 +268,7 @@ At session start and after each compaction, take these steps in order. If the cu
 4. `git log --oneline -15`, for a worker's commit newer than the boot note.
 5. If the boot note says that a batch runs, load `references/batch.md` and read what its "While it runs" names. Say nothing about the batch before that.
 6. Load `references/delegating.md`.
-7. Run `explorations/coordinator/check-index.sh | head -30`: it prints first the notes that lack an INDEX line. Add a line for each.
+7. Run `explorations/coordinator/check-index.sh | head -30`. Do what it says for each study, and add a line for each other note that lacks one.
 8. After a compaction, if the curator is not away ("Quiet times"), give a calibration check in a few short lines:
    - the current goals;
    - where the work stands, with each phase's state, from PLAN's first section, not from the history of the batches;

@@ -637,7 +637,7 @@ Landed with their defaults at the curator's go of about 01:3x UTC 2026-12-18, fo
 
 ## The week review's points, 2026-12-18
 
-Landed with their defaults at the curator's go of about 01:3x UTC 2026-12-18, in place of the yes to their exact words that "The curator's role and decisions" asks: the promise bullet, "Talking to the curator", the boot's step 8 and the bullet on the order of the work. The points are listed in `explorations/coordinator/process-engineering/week-review-2026-12-18/CORRECTIONS-record.md`, "For the skill writer".
+Landed with their defaults at the curator's go of about 01:3x UTC 2026-12-18, in place of the yes to their exact words that "The curator's role and decisions" asks: the promise bullet, "Talking to the curator", the boot's step 8 and the bullet on the order of the work. The points are listed in `explorations/coordinator/process-engineering/week-review-2026-12-18/evidence/CORRECTIONS-record.md`, "For the skill writer".
 
 - `SKILL.md`, "Talking to the curator": only the curator's own words given as the curator's; the author of other words named. The curator's words of 21:57 UTC 2026-12-11 and 07:09 UTC 2026-12-17 (the week review, w1 A1). The next bullet's sentence on an example of the coordinator's cut as covered.
 - `SKILL.md`, "The standing goal": the sources of a decision read by the coordinator itself, after a worker's map. The curator's words of 16:36 UTC 2026-12-15 (the week review, w4 W4-6).
@@ -688,3 +688,17 @@ Landed with their defaults at the curator's go of about 01:3x UTC 2026-12-18, in
 - `references/record.md`, "INDEX and the gap ledger", the second bullet: who moves the working files. The same report, section 4, change 4. Settled by the coordinator.
 - `references/record.md`, the same section, the first bullet: a changed meaning, what the header comment says, from which the INDEX line comes. The same report, section 5: nine lines sent a searcher wrong, and 42 stopped in the middle of a sentence. Settled by the coordinator.
 - After the cold read of the same day, settled by the coordinator, in the passages above: the count of four said once; `evidence/` for an analysis or a review, a probe's file always in `probes/`; the brief says to add no INDEX line; the sentence on the joining report cut, since `record.md` has it; a probe that builds and measures as the example; the review named as the file's owner; the header comment kept as the source of the INDEX line; the coordinator has the worker move the files.
+
+## The rebuilt batch workflow, 2026-12-23
+
+The ground of these changes is the script, its manual, `explorations/coordinator/batch-roles/` and the tools at `4d3242c945`. An older line of this file that cites a line of the script or a section of the manual means the form at `21a392e542`. The wording is the skill writer's, from the coordinator's task.
+
+- `references/batch.md`: the order of the stages, the glossary, the roles, the repairs, the gather's check, the held push and the landing check, each brought in line with the workflow. The rules that the roles' files hold were cut here. "Commit stage" became "landing stage", and "reserved point" became "point to report". Changed meanings: a red gate lands if its judge clears every red line; the standing go for a held push covers only a point to report.
+- `references/batch.md`, "The go": a new rule, the patches of pieces that may interact are put on one tree before the launch. The curator in chat, 2026-12-23, 16:5x UTC: "yes, do the rehearsal before the launch"; its limit, 17:21 UTC: "I don't want to do everything in probes … what's the point of the climb batch?" The sentence on `finishedPatch`: the manual, "Preparing a batch record".
+- `references/delegating.md`, "What a brief holds": three new rules.
+  - A script named by its path: `explorations/reviews/workflow-redesign-2026-12-23/evidence/08-tokens-and-waits.md` (of twelve agents that copied the waiting function, ten shortened it), and the curator in chat, 2026-12-23, 17:3x UTC: "are we telling workers in skill or in the workflow prompt how to run it, that they have a freedom to fuck it up?"
+  - The team's design first: P-210, and the curator, 2026-12-23, 14:39 UTC: the design "did not pick up the original team's design".
+  - Two designs weighed by a third worker: the curator, 2026-12-23, 15:16 UTC: "that should go to a different worker after both are done to compare those designs and prepare the report".
+- `references/delegating.md`, "Interrupts and process stops": what a resume keeps, and what a cut agent does. `explorations/reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 9.
+- `references/record.md`, "The pass": the record's writer runs it, in place of the commit stage and the gather.
+- `SKILL.md`, "The boot", step 7: the studies that `check-index.sh` lists. `explorations/coordinator/process-engineering/index-consolidation-2026-12-23/REPORT.md`, section 4, change 1.

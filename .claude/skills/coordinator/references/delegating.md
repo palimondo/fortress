@@ -40,7 +40,8 @@
 
 A brief holds what only you know: the problem, the question, what the answer is for, and where the sources are. Give the readings that the task needs and no more, and an order or steps only where they matter. A worker on the repository has `fortress-repo` loaded, and that skill loads the parts that the work needs. So leave the choice of those parts to the worker. Each extra reading costs your context, and the worker chooses well without it.
 
-- The problem, never the expected answer. On a design choice, ask the worker to list every way that the language and the library offer, and give it none of our notes or options.
+- The problem, never the expected answer, and none of our notes or options. For a design, or a repair of a part that the team built, ask first what the team built and meant there. The code, the text and the history show it. Ask how that is finished. Ask next for every way that the language and the library offer, and last for the ways of other compilers.
+- To weigh two designs, have each built as working code, equally far. Have a worker who built neither try both on the same cases.
 - If a rule blocks an option, ask how the library gets around it.
 - If a probe may change the compiled path to treat a named library class or function unlike a program's own, ask its report to say:
   - which build did so;
@@ -67,10 +68,10 @@ A brief holds what only you know: the problem, the question, what the answer is 
 - No request to measure or cap its own token spend. The spend is yours to watch.
 - Do not tell the worker to commit nothing. Do not tell it to commit only its report either: the line that the report needs in INDEX is in another file. The worker commits and pushes its own report and work, as `fortress-repo`'s `references/committing.md` says. If the workflow that runs the worker, or this skill, sets who commits and pushes, follow that setting. Committing and pushing are the most menial part of the work that you delegate. When you do them yourself, you waste your context and only add steps that can fail.
 - A probe, an analysis or a review writes its report to a file and commits it with its work. Its brief names the file and asks for a short version in the final message. A probe's file always goes in its `probes/` folder. If another report will draw on an analysis or a review, name a file in the `evidence/` folder beside that report. Tell the worker to add no INDEX line for it.
-- The brief tells the worker to write the report file with Bash, in a heredoc with a quoted delimiter (`cat > <file> <<'EOF'`), not with the Write tool. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case. A subagent is an Agent-tool worker or a Workflow agent. A subagent can write the same file with Bash.
+- The brief tells the worker to write the report file with Bash, in a heredoc with a quoted delimiter (`cat > <file> <<'EOF'`), not with the Write tool. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case. A subagent is an Agent-tool worker or a Workflow agent.
 - If a worker's final message says that its report file is not written, save the report from that message to the file. Then commit it.
 - A worker that only returns text, such as a Sonnet scout that fetches exact words, writes no file. It gives its answer in its final message.
-- For an Agent-tool worker: every wait under 240 s, and the only tool call of its message. A long run is polled in steps, or handed to a script while the agent ends its turn.
+- What every agent must do in one way is a script of ours. Name its path in the brief, because agents change a text that they copy. A wait, for example, is `/home/user/fortress/explorations/coordinator/tools/wait.sh <log>`, the only call of its message (`fortress-repo`, its session part).
 
 `fortress-repo` tells a worker on the repository which choices are its own. A worker loads no part of this skill by itself. If it does part of your work, such as an analysis, name the parts of this skill that the work needs.
 
@@ -87,11 +88,11 @@ A brief holds what only you know: the problem, the question, what the answer is 
 An interrupt or a process stop kills every running Workflow agent and Agent-tool worker (`fortress-repo`, its session part). A compaction between turns leaves a Workflow run alive.
 
 - After an accidental interrupt, tell the curator, and resume the run.
-- Resume a Workflow run, never relaunch it: `resumeFromRunId`, with the same script and arguments as at launch, byte for byte. A finished agent keeps its result. An unfinished one runs from its start, on its worktree's leftovers.
-- The resume reuses the longest unchanged prefix of `agent()` calls, in call order. A hash given short where the launch gave it in full misses from the first call.
-- If the script has changed since launch, resume from a copy as launched: `git show <launch commit>:<path>`. If the call order would differ, wrap `agent()` in the copy, so that the finished calls come in the journal's order of `started` lines. `explorations/coordinator/process-engineering/evidence/batch-10-designs/design-batch10-opus.md` has such a wrapper (`resumeOrder`).
-- If a batch's commit stage was killed before it committed, its edits are in `/home/user/fortress`. Resume with a commit prompt that names them.
-- If a batch's gather was killed mid-work, resume the run, and leave the main tree as the gather left it. On the resume, the batch script's `recoverGather()` gives the gather a prompt that takes the uncommitted changes as its earlier attempt's work, so you write no prompt. Only the gather's first start checks that the main tree is clean.
+- Resume a Workflow run, never relaunch it: `resumeFromRunId`, with the same script and arguments as at launch, byte for byte. If the script has changed since, take it from `git show <launch commit>:<path>`.
+- A finished agent keeps its result, also beside a cut one that was called before it. The tool knows it by its message, its options and the calls before it. One changed word in an early message makes every later agent work again. An argument counts only by what it changes in these: `args.lanes` may differ.
+- A cut agent goes on in its own conversation, and tends to send the interrupted call again. Have a workflow's instructions tell it to look first what that call did, and to read its files again.
+- If `agent()` calls outside a pipeline would come in another order, wrap `agent()` so that the finished ones follow the journal's `started` lines. The model is `resumeOrder` in `explorations/coordinator/process-engineering/evidence/batch-10-designs/design-batch10-opus.md`.
+- If a batch's gather or landing stage was killed, write no prompt, and leave the main tree as it is. The agent knows its earlier work by its role's file.
 - A new session cannot resume another session's run.
 - If the harness's notice does not list a Workflow run that the boot note names as running, look at the run's folder. That folder, `subagents/workflows/<run>/`, can be under more than one `<session>` folder of `~/.claude/projects/<project>/`. If a file there changed in the last few minutes, the run runs. Then do not stop its task with TaskStop, which kills its agents mid-work. Do not resume it, which starts its unfinished agents a second time. Resume it only when no file there has changed for some minutes and `ps` lists no process of its agents.
 - An Agent-tool worker that a process stop killed goes on from its transcript on a `SendMessage`. One that an interrupt killed cannot. Relaunch it only at the curator's explicit ask, and tell the new worker its predecessor's leftovers.
