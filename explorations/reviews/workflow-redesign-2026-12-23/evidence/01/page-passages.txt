@@ -1,0 +1,32 @@
+# The passages of page-comments.md, in the form of passages.txt; the time is the comment's, to the minute.
+
+@ 2026-10-06T17:47 | page of the fortress-repo skill, on running tests
+= ALL
+> 17:47 on: taken into the skill: a worker starts from a green tree, does not measure it again, runs its own tests for a local change, and "more only where its edit reaches" (`.claude/skills/fortress-repo/references/sources.md`, line 15).
+@ 2026-10-08T12:03 | page of the fortress-repo skill, on the suites' one thread
+= Yeah, I’m not sure why it was changed ~~ which I ruled against
+> 15:31 in chat: the question is put to him with the recommendation to measure first; his chat message of 15:53 settles it.
+@ 2026-10-08T15:24 | page of the fortress-repo skill, on testFast's tracks
+= ALL
+> 15:24: a parallel runner that the revival added on 2026-08-21; each track has its own caches folder because four JVMs in one folder "would overwrite each other's compiled files".
+@ 2026-10-08T15:27 | page of the fortress-repo skill, on the tracks' caches
+= ALL
+> 15:27: not integrated with the seeding of worktrees; each track starts empty and compiles the library that it imports; "Starting each track from a copy of an already filled cache is possible and has never been tried."
+@ 2026-10-08T15:34 | page of the fortress-repo skill, on warm caches for the suites
+= ALL
+> 15:34: "Probably yes, and it does not have to give up the clean run"; a measurement first. Measured the same evening: a warm start halves both suites. Not built, because a library edit could then be tested against the old library with no warning (`explorations/coordinator/process-engineering/build-efficiency.md`, section 8.1). The chat message of 19:55 does not name the refusal; the note lists it as one of five defaults.
+@ 2026-10-08T16:13 | page of the fortress-repo skill, on harness-one.sh
+= ALL
+> 16:13: "You are right, and I said it wrong." Built the same evening: `harness-one.sh` keeps its cache, 17.6 s cold, 2.9 s warm.
+@ 2026-10-08T21:30 | page of the fortress-repo skill, on the whole part "Running tests"
+= ALL
+> 21:30 in chat: "You've approved all three testing parts. The whole-suite rule stays as written: a whole-suite run is required wherever an edit reaches." At 20:38 he had been told in chat that the part used to say "may", that "the writer made it required", and "That changes the rule's meaning, so it's yours. My default is to keep it required."
+@ 2026-10-10T09:23 | page of the coordinator skill, on the batch workflow
+= We’ve been actively optimizing ~~ It is not out of scope.
+> 09:24 in chat: "The batch workflow is in scope. We improve it whenever it shows a problem".
+@ 2026-11-23T22:31 | page of the skill drafts, on what the gate compares
+= ALL
+> 22:32 in chat: step 7 compares 85 programs' output with a baseline of 2026-09-19.
+@ 2026-11-23T22:35 | page of the skill drafts, on what the gate compares
+= I said that we are building ~~ no comparison with previous runs.
+> 22:45 in chat: "You're right, and the record kept your rule"; the comparison leaves the gate.

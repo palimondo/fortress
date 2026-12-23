@@ -1,0 +1,43 @@
+# The passages of coordinator-words.md, in the form of passages.txt; the line under each says what it bears on.
+
+@ 2026-09-17T16:26 | the cached library, called impossible
+= **2. A worktree cannot be given a warm cache ~~ library build before its first rung command
+> the plan's reviewer had shown that the names differ; nobody had tried to translate them.
+@ 2026-09-17T17:16 | the cache probe of 15:41
+= Correction: the cache probe is dead ~~ Nothing is lost except the answer it owed
+> the last word on that probe until 2 October.
+@ 2026-09-19T13:11 | where a batch's time is
+= Of the 111 minutes with one agent running ~~ That is where the time is.
+> the first naming of the line of stages; one item of a long message, to which he answers at 14:51 that he cannot absorb it.
+@ 2026-09-19T14:53 | the origin of step 7
+= **5. Protect the ladder.** ~~ compares their output with the last landed output.
+= about 3 minutes per batch
+> he answers at 14:54: "I am not reading this, but go."
+@ 2026-09-28T09:25 | the end of batch 7
+= What's left is the gather ~~ that tail took two to three hours
+> told as an estimate of the time of landing.
+@ 2026-09-30T11:41 | whole suites in a rung
+= at most one full run per code state in a rung, and only for rungs that change the checker or walk
+> his next message, 11:48, says yes to the script's fixes.
+@ 2026-10-02T19:41 | his words on the caches
+= **The record:** none of your words ever reached POSITIONS.
+> said of his messages of 27 August, 17 September (three) and 30 September.
+@ 2026-10-08T19:55 | the build worker's five decisions
+= It shows each `build.xml` ~~ each already at its default.
+> one of the five is the refusal to start the suites from a filled cache; the message does not say so.
+@ 2026-10-08T20:38 | whole suites, on the page about running tests
+= One decision waits for when you reach ~~ My default is to keep it required.
+> he writes "LGTM" on that part of the page at 21:30 (page-comments.md).
+@ 2026-12-12T11:17 | step 7's list, run by rungs
+= **The record list I gave the rungs** ~~ priced at.
+> the only message found before 23 December that gives him step 7's length.
+@ 2026-12-14T08:54 | step 7's list and the switch-over
+= Step 7: 107 of 110.
+> the move that left one of step 7's two lines nearly empty on 19 December; nothing on time.
+@ 2026-12-22T13:55 | whole suites, the coordinator's account
+= **8 October:** a redesign dropped ~~ nobody told you.
+= **Before 8 October,** ~~ every time.
+> against it: 2026-10-08, 20:38, above.
+@ 2026-12-23T03:26 | the end of the batch
+= The part after the fixes should drop ~~ the rest are estimates.
+> the first message found that says that step 7 runs its programs one by one (further down in it).
