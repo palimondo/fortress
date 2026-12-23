@@ -78,7 +78,44 @@ const SKILL_DIR = skillAt >= 0 ? argv[skillAt + 1] : path.join(ROOT, '.claude/sk
 const valued = new Set([sizesAt, dumpAt, skillAt].filter(i => i >= 0).map(i => i + 1))
 const target = argv.filter((a, i) => !/^--(sizes|dump|skill)$/.test(a) && !valued.has(i))[0] || path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.js')
 const BASE_BUILD = '/home/user/fortress-base'
-const orig = fs.readFileSync(target, 'utf8')
+const given = fs.readFileSync(target, 'utf8')
+// The scenarios run on a manifest of their own, tools/workflow-fixture.js, spliced in the place of the script's; the
+// script's own block is run once beside them, at the end.
+const spliced = (() => {
+  const s = given.indexOf("const BATCH = '"), e = given.indexOf('// =========================== END MANIFEST')
+  if (s < 0 || e < s) throw new Error('the MANIFEST block of ' + target + ' is not found')
+  const fixture = fs.readFileSync(path.join(__dirname, 'workflow-fixture.js'), 'utf8')
+  return given.slice(0, s) + fixture.slice(fixture.indexOf("const BATCH = '")) + given.slice(e)
+})()
+const orig = spliced
+// The roles' texts, files that a brief names and the agent reads. A brief as the agent has it, its files read and the
+// names in them filled in, is what the checks below read (whole).
+const ROLE_DIR = path.join(ROOT, 'explorations/coordinator/batch-roles')
+const roleText = {}
+const roleFile = (f) => { if (!(f in roleText)) { const p = path.join(ROLE_DIR, f); roleText[f] = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null } return roleText[f] }
+const caseFaults = []
+function filePart(file, kase) {
+  const text = roleFile(file)
+  if (text === null) { caseFaults.push('no file ' + file); return '' }
+  const out = [], cases = new Set()
+  let on = true
+  for (const l of text.split('\n')) {
+    const w = /^<!-- when (.*) -->$/.exec(l)
+    if (w) { w[1].split(', ').forEach(c => cases.add(c)); on = w[1].split(', ').includes(kase); continue }
+    if (l === '<!-- end -->') { on = true; continue }
+    if (on) out.push(l)
+  }
+  return out.join('\n')
+}
+function whole(p) {
+  const m = /^([\s\S]*?)Your brief is in files of the main tree\.[\s\S]*?\n\n((?:- \S+, your case: \S+\n)+)\n[\s\S]*?\n\n(=== [\s\S]*?\n)?=== END ===\n([\s\S]*)$/.exec(p)
+  if (!m) return p
+  const values = {}
+  let name = null
+  for (const l of (m[3] || '').replace(/\n$/, '').split('\n')) { const h = /^=== ([A-Z_]+) ===$/.exec(l); if (h) { name = h[1]; values[name] = [] } else values[name].push(l) }
+  const text = m[2].trim().split('\n').map(l => /^- (\S+), your case: (\S+)$/.exec(l)).map(([, f, c]) => filePart(path.basename(f), c)).join('')
+  return m[1] + text.replace(/\{\{([A-Z_]+)\}\}/g, (w, n) => values[n] ? values[n].join('\n') : 'undefined') + m[4]
+}
 
 let bad = 0
 const say = (ok, line) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'BAD  ') + line) }
@@ -89,8 +126,8 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
   let err = null
   try { new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', orig.replace(/^export const meta/m, 'const meta')) } catch (e) { err = e }
   say(!err, 'the harness\'s parse: ' + (err ? 'refused, ' + err.message : 'accepted as an async function body, its export made const'))
-  const ticks = orig.match(/\x60/g) || []
-  say(!ticks.length && !/[^\x00-\x7f]/.test(orig), 'the script holds ' + ticks.length + ' backtick(s) and ' + ((orig.match(/[^\x00-\x7f]/g) || []).length) + ' non-ASCII character(s)')
+  const ticks = given.match(/\x60/g) || []
+  say(!ticks.length && !/[^\x00-\x7f]/.test(given), 'the script holds ' + ticks.length + ' backtick(s) and ' + ((given.match(/[^\x00-\x7f]/g) || []).length) + ' non-ASCII character(s)')
   const GATE_FNS = ['gate_summary', 'gate_compare', 'last_landed_summary', 'last_landed_checker_count', 'last_landed_distance', 'checker_compare']
   const fnFile = path.join(ROOT, 'explorations/coordinator/tools/gate-functions.sh')
   const g = cp.spawnSync('bash', ['-c', 'source "$1" && declare -F ' + GATE_FNS.join(' ') + ' && declare -f gate_summary', 'x', fnFile], { encoding: 'utf8' })
@@ -129,7 +166,7 @@ const body = orig.replace(/^export const meta/m, 'const meta')
   if (fs.existsSync(refs)) for (const f of fs.readdirSync(refs)) if (/\.md$/.test(f) && f !== 'sources.md') files[f] = path.join(refs, f)
   files['climb-batch-workflow.md'] = path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.md')
   files['batch-redesign.md'] = path.join(ROOT, 'explorations/coordinator/process-engineering/batch-redesign.md')
-  const text = orig.replace(/\n\s*\/\/ ?/g, ' ')
+  const text = [orig.replace(/\n\s*\/\/ ?/g, ' ')].concat(fs.existsSync(ROLE_DIR) ? fs.readdirSync(ROLE_DIR).filter(f => /\.md$/.test(f)).map(roleFile) : []).join('\n')
   const cited = new Map()
   const re = /\b([a-z][a-z-]*\.md)(?:\s+says)?(?:,\s*|\s*\()((?:"[^"]+"(?:;\s*|\s+and\s+|,\s*)?)+)/g
   let m
@@ -142,7 +179,7 @@ const body = orig.replace(/^export const meta/m, 'const meta')
     const heads = fs.existsSync(files[file]) ? fs.readFileSync(files[file], 'utf8').split('\n').filter(l => /^#+ /.test(l)).map(l => l.replace(/^#+\s+/, '').replace(/^\d+(\.\d+)*\.?\s+/, '').replace(/\x60/g, '')) : []
     if (!heads.some(h => h === name || h.startsWith(name))) missing.push(key)
   }
-  say(Object.keys(files).length > 2 && !missing.length, 'the sections the script cites by name, ' + cited.size + ' of them, are headings of their files (the skill at ' + SKILL_DIR + ')' + (missing.length ? '; not found: ' + missing.join('; ') : ''))
+  say(Object.keys(files).length > 2 && !missing.length, 'the sections the script and the role files cite by name, ' + cited.size + ' of them, are headings of their files (the skill at ' + SKILL_DIR + ')' + (missing.length ? '; not found: ' + missing.join('; ') : ''))
 }
 
 // The manifest's rungs, in order, and the one that brings a gate step.
@@ -458,8 +495,8 @@ function mkAgent(sc, calls, journal, replay) {
     const L = opts.label
     const key = crypto.createHash('sha256').update(prevKey + '\0' + prompt + '\0' + JSON.stringify(opts)).digest('hex').slice(0, 16)
     prevKey = key
-    if (replay && replay.has(key)) { calls.push({ label: L, prompt, opts, fromJournal: true }); return replay.get(key) }
-    calls.push({ label: L, prompt, opts })
+    if (replay && replay.has(key)) { calls.push({ label: L, prompt: whole(prompt), raw: prompt, opts, fromJournal: true }); return replay.get(key) }
+    calls.push({ label: L, prompt: whole(prompt), raw: prompt, opts })
     if (sc.killAt === L && !replay) { sc.killed = true; return new Promise(() => {}) }   // a process stop while this agent runs
     const lim = sc.limitAt && subst2(sc.limitAt)
     if (lim && !replay && (L === lim || L.startsWith(lim + ':'))) sc.limited = true
@@ -479,7 +516,7 @@ function mkAgent(sc, calls, journal, replay) {
     else if (L === 'gather') r = gatherStub()()
     else if (L.startsWith('gate')) r = { green: true, failing: [], stopped: false, countsDown: [], summary: 's' }
     else if (L.startsWith('review')) r = review({})()
-    else if (L.startsWith('commit')) r = /Do NOT push/.test(prompt) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
+    else if (L.startsWith('commit')) r = /Do NOT push/.test(whole(prompt)) ? commitStub({ pushed: [], pushHeld: true })() : commitStub()()
     else r = {}
     if (journal && r !== null && r !== undefined) journal.set(key, r)
     return r
@@ -498,13 +535,13 @@ const pipeline = async (items, ...stages) => {
   return out
 }
 
-async function run(sc, journal, replay) {
+async function run(sc, journal, replay, text) {
   const calls = [], logs = []
   sc.overResolved = Object.fromEntries(Object.entries(sc.over || {}).map(([k, v]) => [subst2(k), v]))
   const agent = mkAgent(sc, calls, journal, replay)
   let result, threw = null
   try {
-    const pr = new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', body)(sc.args || { base: 'BASE', baseBuild: BASE_BUILD }, agent, pipeline, null, (s) => logs.push(String(s)))
+    const pr = new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', text || body)(sc.args || { base: 'BASE', baseBuild: BASE_BUILD }, agent, pipeline, null, (s) => logs.push(String(s)))
     result = await Promise.race([pr, new Promise(res => setTimeout(() => res(sc.killed ? '__STOPPED__' : '__HUNG__'), 300))])
     if (result === '__STOPPED__') { threw = new Error('process stopped in the ' + sc.killAt + ' stage'); result = null }
     else if (result === '__HUNG__') { threw = new Error('the run did not finish (a stall)'); result = null }
@@ -659,6 +696,16 @@ function check(sc, out) {
     const what = o.threw ? 'stopped: ' + o.threw.message.slice(0, 120) : 'landed ' + (o.result && o.result.landed) + (o.result && o.result.pushHeld ? '; push held' : '') + (ids.length ? '; items ' + ids.join(', ') : '')
     say(!probs.length, sc.name + ': ' + (o.calls.map(c => c.label).filter(l => !SCATTER_LABEL.test(l)).join(', ') || '(no stage after the scatter)') + '; ' + what + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
+  // The script's own manifest, once, every agent approving.
+  {
+    const ids = ((given.match(/^const RUNGS = \[([^\]]*)\]/m) || [])[1] || '').split(',').map(x => x.trim()).filter(Boolean)
+      .map(e => (given.match(new RegExp('^const ' + e + ' = \\{ id: \'([A-Za-z0-9]+)\'', 'm')) || [])[1])
+    const o = await run({ name: 'own', over: {} }, null, null, given.replace(/^export const meta/m, 'const meta'))
+    const probs = check({ name: 'own', after: 'gather, gate, review, commit', landed: true, own: true }, o)
+    if (o.calls.filter(c => /^rung:/.test(c.label)).map(c => c.label.slice(5)).sort().join() !== ids.slice().sort().join()) probs.push('its rungs did not all run')
+    say(ids.length > 0 && !probs.length, 'the script\'s own manifest, rungs ' + ids.join(', ') + ', every agent approving' + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+  }
+  say(!caseFaults.length, 'every file that a brief names is in ' + path.relative(ROOT, ROLE_DIR) + '/' + (caseFaults.length ? ': ' + [...new Set(caseFaults)].join(', ') : ''))
   // A18: the run stopped in the commit stage and resumed from its journal.
   {
     const sc = { name: 'A18', over: {}, killAt: 'commit' }
