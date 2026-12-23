@@ -2,6 +2,14 @@
 
 # Boot note
 
+**Climb batch 44's run 1 is launched, about 21:35 UTC on 2026-12-23** (rungs C, J and D; base build `/home/user/fortress-base44`). The run's ID and the check-ins' IDs: `/tmp/claude-0/s/942566632896/scratchpad/batch44/checkins.txt`. What stands below is the state before the launch: of its list "In flight" everything has ended, and of its "road to the launch" points 1 to 5 are done. Load `references/batch.md` and read its "While it runs".
+
+- The record, `CLIMB-BATCH-44.md`, holds what the run does, "Decided without you", and "Between the two runs". The planner is `af6edbbbdeb51869c` (resumable). Run 2's sections have no open place; its finished patches are tried once more on run 1's landed tree before its launch.
+- The rehearsal, `evidence/climb-batch-44-rehearsal.md`, by `a68fc94d21907bf9f` (tree `fortress-rehearsal`). At the launch its last point still ran: the workflow's tools on a real tree. If it mends a tool on `main`, that must be before the gather.
+- The class-link tool, once rung L: `aa993864a4bcc782d`, `explorations/coordinator/tools/link-check/`; after the gate it is run over the jars that the gate keeps.
+- `=` where no type takes both sides: taken, the exact value, for run 2's rung B.
+- After run 2's landing: the reports of skill changes and the points for him (`HELD.md`, "Reports of skill changes"); two points for the skill writer in the scratch folder's `skill-task-next.md`.
+
 **State at 19:30 UTC on 2026-12-23** (20:30 his time, CET). No batch runs. Climb batch 43 is closed with its run 1. The planning of climb batch 44 is under way, and **its launch has his go.**
 
 ## The go: nothing more is asked of him
