@@ -1,0 +1,6 @@
+(* Under walk this program never starts: it imports by name an operator that the library declares too. Compiled it prints 7, and so does walk with import PlusOf.{...}. The note beside this folder, section 5. *)
+component ImportOperatorByName
+import PlusOf.{Foo, opr +}
+export Executable
+run(): () = println("" (Foo + Foo))
+end

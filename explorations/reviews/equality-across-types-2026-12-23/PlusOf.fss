@@ -1,0 +1,5 @@
+component PlusOf
+export PlusOf
+object Foo end
+opr +(a: Foo, b: Foo): ZZ32 = 7
+end

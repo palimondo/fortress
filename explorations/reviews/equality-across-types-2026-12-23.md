@@ -45,7 +45,7 @@ Here `b - 1` and `b < 1` are errors today, because the checker does not know tha
 
 **What is lost.** `a = b` for two variables typed `Any` or `Number` is an error in a program's text; it writes `a SEQV b`, or finds the types first. An object that wants `=` says `extends Equality[\Pt\]`, one phrase, and then has today's answer. And the written conversion rounds: `n.asRR64 = x` is `true` for 2^53 + 1 and 2^53. Section 6 has the small addition that mends this.
 
-**What it costs.** No new rule in the checker. The library's general `=` moves out of a program's sight, into an api of its own; the checker accepts the library so, and refuses the three examples. Walk, the interpreter, does not yet load the library in that form, so the rung has a repair to make there (section 5).
+**What it costs.** No new rule in the checker. The library's general `=` moves out of a program's sight, into an api of its own; the checker accepts the library so, and refuses the three examples. Walk, the interpreter, loads it too, and stops at `n = x` as it stops at `n < x`. Two things are open: `=/=` needs a form of its own, without which some valid comparisons are refused, and nothing of it has run as bytecode (section 5, "What a rung needs to know").
 
 **Two ways for two places.** In a program's text, refuse. Inside a container of `Any`, where one list holds a string and two kinds of 3, nothing can be refused, and `k IN xs` has to say something. There the present answer stays: the elements' own `=` where they have one type, else strict equivalence.
 
@@ -111,7 +111,7 @@ Here `b - 1` and `b < 1` are errors today, because the checker does not know tha
 | Agrees with `<` | `n = x` is `false` where `n < x` is refused | the same mismatch: an equality with no order beside it | yes, both refused |
 | The same answer when `ZZ32` widens to `ZZ64` | **no**, silently | yes | no, but you are told |
 | The same when a number is held at `Any` | compiled **no**: `i = n` turns `false` | yes for the library's numbers | refused in a program's text |
-| Walk and compiled alike | not at `Any` or in generic code (P-209) | yes, but for the rest of the exception | compiled refused; walk see section 5 |
+| Walk and compiled alike | not at `Any` or in generic code (P-209) | yes, but for the rest of the exception | both refuse, walk when the line runs, as for `<`; at `Any` walk goes on comparing two numbers that have a common type, until it runs the checker |
 | Survives a new type that holds both | **no**: `false` would become `true` | yes | yes: an error would become an answer |
 
 The last line matters for a library that grows. The day someone adds a 128-bit float, `n = x` has a meeting place. Under `false`, old programs change their answers.
@@ -148,7 +148,7 @@ Run under walk on the landed library, on the one with patch 8's library part, an
 | `'a' = 97`, `"3" = 3`, `Just(3) = 3`, a list and its element | `false`, silently | **`false`, silently** | told |
 | `Just` of a `ZZ32` 3 and of a `ZZ64` 3 | `false` | **`false`, beside `i = n` `true`** | still `false`: `Maybe`'s own `=` takes any other `Maybe` |
 | A `List[\ZZ32\]` and a `List[\ZZ64\]` of 3 | `false` | **`false`**, the same | told |
-| A list literal of mixed numbers, counted for 3 in a `List[\Any\]` of `ZZ64`, `RR64`, `ZZ32` 3s | walk: 3 for a `ZZ32` key, 2 for the others; compiled: 1 for each | 3 for each | compiled as landed (section 5) |
+| A list literal of mixed numbers, counted for 3 in a `List[\Any\]` of `ZZ64`, `RR64`, `ZZ32` 3s | walk: 3 for a `ZZ32` key, 2 for the others; compiled: 1 for each | 3 for each | as landed |
 | Two values typed `Any` or `Number` | the types decide | by value | **refused**: the price |
 | An object with no `=` | `SEQV` | `SEQV` | **refused until it extends `Equality`**: the price |
 | Generic `b = 0` | compiled wrong | right | told |
@@ -171,20 +171,38 @@ Run under walk on the landed library, on the one with patch 8's library part, an
 
 ### What the refusal costs, checked
 
-*The small form.* The general `=` and `=/=` stay as they are, but in an api of their own, which the library's components import and a program does not see, unless it writes `import GeneralEquality.{opr =, opr =/=}`. Taking the two lines out of `FortressLibrary`'s api alone is not allowed: of a set of overloaded declarations "it is not permitted to export some of them and not others" (`basic/components/source-code.tex:424-425`), and the checker says so. On copies of the library:
+*The small form.* The general `=` and `=/=` stay as they are, but in an api of their own, which the library's components import and a program does not see, unless it writes `import GeneralEquality.{...}`. Taking the two lines out of `FortressLibrary`'s api alone is not allowed: of a set of overloaded declarations "it is not permitted to export some of them and not others" (`basic/components/source-code.tex:424-425`), and the checker says so. On copies of the library:
 
-- The checker finds no error in `FortressLibrary`, in the new component, or in the other twelve components that the gate compiles.
-- `RefusedEquals.fss` has 21 comparisons. All are accepted today. Ten are refused: `n = x`, `q = x`, `s = i`, `c = i`, `m = i`, a list of `ZZ32` with one of `ZZ64`, two objects that declare no `=`, two `Any`s, two `Number`s, and the generic `b = 0`. Accepted are `n = i`, `i = u`, `n = 7`, `n.asRR64 = x`, `x = y` for an `RR32` `y`, `b = b.zero`, `a SEQV b`, a pair with its elements' types the other way round, and two lists of one type.
+- The checker finds no error in `FortressLibrary`, in the new component, or in the other twelve components that the gate compiles. What that leaves of `=/=` is point 4 below.
+- `RefusedEquals.fss` has 21 comparisons by `=` and `SEQV`. All are accepted today. Ten are refused: `n = x`, `q = x`, `s = i`, `c = i`, `m = i`, a list of `ZZ32` with one of `ZZ64`, two objects that declare no `=`, two `Any`s, two `Number`s, and the generic `b = 0`. Accepted are `n = i`, `i = u`, `n = 7`, `n.asRR64 = x`, `x = y` for an `RR32` `y`, `b = b.zero`, `a SEQV b`, a pair with its elements' types the other way round, and two lists of one type.
 - microGPT's C4 checks with no error. Of 100 of the team's tests, checked one by one, 60 pass and 34 stop with the messages that they give today. Three find no helper component, since my copy left `test_library` out. Three are refused at an `=`: `GS3.fss`, and `OverloadConstructor2.fss` and `OverloadConstructor3.fss`, whose generic object compares two values of an unbounded `T` and needs `T extends Equality[\T\]`.
-- **Not done yet: walk.** Its loader does not end on this library, in the loop of `Driver.java:201-211` over `injectLibraryTraits`. That repair belongs to the rung. And until walk runs the checker (P-12) it would find `n = x` only when it runs, as it finds `n < x`.
+- Walk loads the library in this form if `FortressLibrary` writes `import GeneralEquality.{...}`. Numbers with a common type compare as before, `n = x` stops, 'Failed to find any matching overload', and lists, sets, `Just`, `IN` and `assert` of a pair answer as before. A program that imports `GeneralEquality.{...}` has today's answers back: `n = x` is `false`, and an object with no `=` equals itself.
+- Under walk, the same 200 team tests as below give the same result, 190 pass and the same three stop.
 - `assert(n, x)` stays a call of a generic function, so it is not refused. It fails, loudly: 'FAIL: ZZ64: 3 =/= RR64: 3.0'.
-- Not run: the library compiled to bytecode in this form.
 
 *The whole form.* The two declarations leave the component too, and generic code that compares says so, `E extends Equality[\E\]`.
 
 - The checker then reports 40 errors at **23 places** of `FortressLibrary.fss`. Each compares two values of a type parameter that no bound gives an `=`: four in `assert` and `deny`, one in `MATCH`, two `IN`, four in `Just`, one in `indexOf`, the array's `=`, eight in four reductions over pairs, two in the `=` of tuples. No comparison of two known types is among them.
 - Walk loads the library, and all pairs of numbers that have a common type still compare, the ones that meet at a third type too: `i = u` for a `ZZ32` and an `NN32`. `n = x` stops: 'Failed to find any matching overload'.
 - Of 200 team tests drawn at random from 325, 193 could run in my folder, and 190 pass under walk. The three that stop: `GS3.fss` (two unlike instances, which it wants unequal), `ReflectiveQuickCheckTest.fss` (two objects of `Library/Reflect.fss:138` that declare no `=`), and `Brackets.fss:35`, `=/=` between a `ZZ64` and a `ZZ32`, 'Ambiguous coercion': `=/=` needs Steele's bounded form of row 13. Walk sees no static types, so this count is a floor.
+
+*What a rung needs to know.*
+
+1. **Walk's loader never ends if the import is by name,** `import GeneralEquality.{opr =, opr =/=}`, my first form. The loop is the fixed point in `Driver.evalComponent` (`ProjectFortress/src/com/sun/fortress/interpreter/Driver.java:198-207`).
+   - By reading, `DesugarerVisitor.injectAtTopLevel` (`interpreter/rewrite/DesugarerVisitor.java:438-458`) meets two sources for `=`, drops the name, notes it in `excludedImportNames`, and reports a change. The import by name (`Driver.java:301`) and `Driver.injectLibraryTraits` (`:339-353`) put it back in the next round without looking at that note. The import on demand looks (`:320`, `:325`), and so the loop ends there.
+   - It is a defect of today's tree, with a five-line program: R-1692. The rung can write `{...}` and leave it, but a program that imports the general `=` by name would meet it, so its repair belongs there.
+2. **None of the refusal has run as bytecode.** On the compiled path only the checker ran: on `FortressLibrary`, `GeneralEquality`, the other twelve components, `RefusedEquals.fss`, C4 and 100 team tests. Never compiled to class files, and so never run:
+   - `GeneralEquality` itself, and the fourteen components beside it;
+   - the general `=` called from another component, so whether its dispatch at run time still finds each type's own `=`, a program's own type among them, in `IN`, `Just`'s `=`, `assert` and a tuple's `=`;
+   - a program that imports it;
+   - microGPT's three programs, their answers and their speed; C5 and the APL program were not checked either.
+   The whole form was not brought to zero errors, so there is nothing of it to compile yet.
+3. **`b = b.zero` dies compiled today** (R-1602), and it is what a refused `b = 0` becomes.
+4. **`=/=` is the harder half.** With nothing but the two declarations moved, both paths refuse a valid comparison: `n =/= i`, the wider type at the left, 'Ambiguous coercion', since most number types have no `=/=` of their own and inherit `Equality`'s. `i =/= n` passes. I tried two cures on the copy:
+   - *Each integer type declares its own `=/=`,* 18 lines in the four files, as the compiler's library does. The numbers are right in both orders on both paths. A program's own number type is not: `n =/= w` is refused where `n = w` is `true`.
+   - *Steele's form of 14 January 2011,* `opr =/=[\T extends Equality[\T\]\](a:T, b:T)`, in place of the four `=/=` of `Equality`, `RR64`, `RR32` and `QQ`, and one each for pairs and triples. Under walk every case is right, a program's own number type and tuples too, and `n =/= x` stops. The checker still refuses `Just(1) =/= Just(1)`, whose `Equality` is `AnyMaybe`'s and not its own type's. It also reports one error in the library, a Return Type Rule between this declaration and the general `=/=`, both of which answer `Boolean`; I did not trace it.
+   The second is the team's and the shorter. It needs those two repairs. `small-form.patch`, in the folder beside this note, holds the small form with it; it applies on `main` at `e409f060b4` and is a probe's, not a rung's.
+5. **The suites, the demos and the distance stage** have run on neither form.
 
 **The order that I would take:** the small form first, before the switch-over, since the compiled path would otherwise begin to accept `n = x` there; the whole form when the library's generic code gets its bounds, or never. With either goes the repair of R-1602, without which `b = b.zero` dies compiled.
 
@@ -219,12 +237,12 @@ On `perf-probes/generic-equals/REPORT.md`, section 15.2, and item 714.
 
 ### Defects
 
-Two, both at `case`, each with its row; neither has a gated test yet.
+Three, each with its row; none has a gated test yet.
 
 - **R-1690.** Compiled against the one library, a `case` whose comparison runs the general `=` stops the code generator, 'Error trying to close method scope', also at two objects of one type that declares no `=`.
 - **R-1691.** The checker accepts a `case` whose `=` takes no two values of those types, where the text asks for a static error; on the compiler's library the code generator then dies.
 
-A third needs a changed library to show, so it has no row: walk's loader loops where the library's main component imports a second declaration of an operator that it declares itself (section 5).
+- **R-1692.** Under walk a program that imports by name an operator that the library declares too never starts (`ImportOperatorByName.fss`, with `PlusOf.fsi` and `.fss`). Compiled it runs.
 
 ### Decisions
 
@@ -232,7 +250,7 @@ None is the curator's. I read `Any` in a program's text as refused with the rest
 
 ### The decision not taken
 
-**Item 714.** The ways, with what each keeps: `false` keeps the tree as it is; the exact value changes the body of the general `=` (patch 8, 51 lines); the refusal moves two declarations to an api of their own, and changes P-165's sentence on the general `=` and P-168's "where a type declares no `=`". Words for P-165, if the refusal is taken: "The library offers a program no general `=`. A type that can be compared extends `Equality` of itself, or declares its `=`. Two values of different types compare where one type takes both; elsewhere `=` is refused, as `+` and `<` are, and the program writes the conversion, or `SEQV`."
+**Item 714.** The ways, with what each keeps: `false` keeps the tree as it is; the exact value changes the body of the general `=` (patch 8, 51 lines); the refusal moves two declarations to an api of their own and gives `=/=` Steele's form, and changes P-165's sentence on the general `=` and P-168's "where a type declares no `=`". Words for P-165, if the refusal is taken: "The library offers a program no general `=`. A type that can be compared extends `Equality` of itself, or declares its `=`. Two values of different types compare where one type takes both; elsewhere `=` is refused, as `+` and `<` are, and the program writes the conversion, or `SEQV`."
 
 ### Sentences of the specification that it would make false
 
@@ -249,4 +267,4 @@ None is the curator's. I read `Any` in a program's text as refused with the rest
 - `EqRefused`: `f(x: RR64, n: ZZ64): Boolean = x = n`, `fortress compile` without `FORTRESS_LIBRARY`: 'Could not check call to operator ='.
 - The samples of team tests: `python3`, `random.seed(714)`, `random.sample` of 200 from the sorted list of `a874948ac:ProjectFortress/tests/*.fss` without the `XXX` files, run by `rung-inference-walk/harness-one.sh`; 100 of those 200, by `shuf --random-source=<(yes 714)`, checked by `FORTRESS_LIBRARY=one fortress typecheck`.
 
-The programs are in `equality-across-types-2026-12-23/`: `LawsOfEquals.fss`, `RefusedEquals.fss`, `CaseOfTwoTypes.fss`.
+The programs are in `equality-across-types-2026-12-23/`: `LawsOfEquals.fss`, `RefusedEquals.fss`, `CaseOfTwoTypes.fss`, `ImportOperatorByName.fss` and its `PlusOf`. `small-form.patch` is there too.

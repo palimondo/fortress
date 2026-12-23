@@ -1,0 +1,141 @@
+diff -ruN a/Library/FortressLibrary.fsi b/Library/FortressLibrary.fsi
+--- a/Library/FortressLibrary.fsi	2026-12-23 21:09:49.411323659 +0000
++++ b/Library/FortressLibrary.fsi	2026-12-23 21:09:49.422244286 +0000
+@@ -66,15 +66,16 @@
+ * \subsection*{Equality and ordering}
+ ************************************************************)
+ 
+-opr =[\T\](a:T, b:T):Boolean
+ 
+-opr =/=[\T\](a:T, b:T):Boolean
++
++
+ 
+ trait Equality[\T extends Equality[\T\]\]
+     abstract opr =(self, other:T): Boolean
+-    opr =/=(self, other:T): Boolean
+ end
+ 
++opr =/=[\T extends Equality[\T\]\](a:T, b:T): Boolean
++
+ (** Total ordering *)
+ object LexicographicPartialReduction
+         extends { MonoidReduction[\Comparison\],
+@@ -430,7 +431,6 @@
+     abstract denominator(self): ZZ  (* Ideally would be NN *)
+     opr |self| : QQ
+     opr =(self, other:QQ):Boolean
+-    opr =/=(self, other:QQ):Boolean
+     opr <(self, other:QQ):Boolean
+     opr <=(self, other:QQ):Boolean
+     opr >(self, other:QQ):Boolean
+@@ -2932,6 +2932,10 @@
+ 
+ opr +[\T extends Number\](x:T):T
+ 
++opr =/=[\A,B\](t1:(A,B), t2:(A,B)): Boolean
++
++opr =/=[\A,B,C\](t1:(A,B,C), t2:(A,B,C)): Boolean
++
+ opr =[\A,B\](t1:(A,B), t2:(A,B)): Boolean
+ opr <[\A extends StandardPartialOrder[\A\], B extends StandardPartialOrder[\B\]\](t1:(A,B), t2:(A,B)): Boolean
+ opr <=[\A extends StandardPartialOrder[\A\], B extends StandardPartialOrder[\B\]\](t1:(A,B), t2:(A,B)): Boolean
+diff -ruN a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
+--- a/Library/FortressLibrary.fss	2026-12-23 21:09:49.399323659 +0000
++++ b/Library/FortressLibrary.fss	2026-12-23 21:09:49.406483484 +0000
+@@ -19,6 +19,7 @@
+ import Writer.{...}
+ import Stream.{...}
+ import String.{...}
++import GeneralEquality.{...}
+ import List.{opr <| |>}
+ 
+ 
+@@ -93,15 +94,16 @@
+ * Equality and ordering
+ ************************************************************)
+ 
+-opr =[\T\](a:T, b:T):Boolean = a SEQV b
+ 
+-opr =/=[\T\](a:T, b:T):Boolean = NOT (a=b)
++
++
+ 
+ trait Equality[\T extends Equality[\T\]\]
+     opr =(self, other:T): Boolean = self SEQV other
+-    opr =/=(self, other:T): Boolean = NOT (self = other)
+ end
+ 
++opr =/=[\T extends Equality[\T\]\](a:T, b:T): Boolean = NOT (a = b)
++
+ (** Total ordering *)
+ 
+ object LexicographicPartialReduction
+@@ -426,8 +428,6 @@
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleAbs")
+     opr =(self, b:RR64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleEQ")
+-    opr =/=(self, b:RR64):Boolean =
+-        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNE")
+     opr <(self, b:RR64):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleLT")
+     opr <=(self, b:RR64):Boolean =
+@@ -656,7 +656,6 @@
+     (* Note that 0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN) *)
+     opr =(self, other:QQ):Boolean =
+         numerator(self) = numerator(other) AND: denominator(self) = denominator(other)
+-    opr =/=(self, other:QQ):Boolean = NOT (self = other)
+     opr <(self, other:QQ):Boolean = do
+         (a, b) = (numerator(self), denominator(self))
+         (c, d) = (numerator(other), denominator(other))
+@@ -5229,6 +5228,10 @@
+ 
+ opr +[\T extends Number\](x:T):T = x
+ 
++opr =/=[\A,B\](t1:(A,B), t2:(A,B)): Boolean = NOT (t1 = t2)
++
++opr =/=[\A,B,C\](t1:(A,B,C), t2:(A,B,C)): Boolean = NOT (t1 = t2)
++
+ opr =[\A,B\](t1:(A,B), t2:(A,B)): Boolean = do
+     (a1,b1) = t1
+     (a2,b2) = t2
+diff -ruN a/Library/GeneralEquality.fsi b/Library/GeneralEquality.fsi
+--- a/Library/GeneralEquality.fsi	1970-01-01 00:00:00.000000000 +0000
++++ b/Library/GeneralEquality.fsi	2026-12-23 21:09:49.446522290 +0000
+@@ -0,0 +1,4 @@
++api GeneralEquality
++opr =[\T\](a:T, b:T):Boolean
++opr =/=[\T\](a:T, b:T):Boolean
++end
+diff -ruN a/Library/GeneralEquality.fss b/Library/GeneralEquality.fss
+--- a/Library/GeneralEquality.fss	1970-01-01 00:00:00.000000000 +0000
++++ b/Library/GeneralEquality.fss	2026-12-23 21:09:49.446551463 +0000
+@@ -0,0 +1,5 @@
++component GeneralEquality
++export GeneralEquality
++opr =[\T\](a:T, b:T):Boolean = a SEQV b
++opr =/=[\T\](a:T, b:T):Boolean = NOT (a=b)
++end
+diff -ruN a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi
+--- a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi	2026-12-23 21:09:49.435323661 +0000
++++ b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi	2026-12-23 21:09:49.442284807 +0000
+@@ -65,7 +65,6 @@
+     getter asRR64(): RR64
+     opr |self| : RR32
+     opr =(self, b:RR32):Boolean
+-    opr =/=(self, b:RR32):Boolean
+     opr <(self, b:RR32):Boolean
+     opr <=(self, b:RR32):Boolean
+     opr >(self, b:RR32):Boolean
+diff -ruN a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss
+--- a/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss	2026-12-23 21:09:49.423323660 +0000
++++ b/ProjectFortress/LibraryBuiltin/FortressBuiltin.fss	2026-12-23 21:09:49.430381284 +0000
+@@ -102,8 +102,6 @@
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatAbs")
+     opr =(self, b:RR32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatEQ")
+-    opr =/=(self, b:RR32):Boolean =
+-        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatNE")
+     opr <(self, b:RR32):Boolean =
+         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleFloatArith.floatLT")
+     opr <=(self, b:RR32):Boolean =
