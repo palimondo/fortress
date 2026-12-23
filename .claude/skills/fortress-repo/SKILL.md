@@ -103,7 +103,7 @@ A run keeps the results of its phases in the caches, so that a later run can reu
 - `analyzed_cache/`: the results of the phases that `fortress compile` reuses, and each compiled component's jar, `X-<hash>.jar`.
 - `bytecode_cache/`: for each compiled component X, `X.jar`, a symbolic link to the jar of the last compile or link of X.
 
-`<hash>` is a hash of what the entry was made from: the source, every api that it depends on, the imported Java classes, which of the two libraries the run reads, the build, and for a jar what the code took from another component. The file `<entry>.fingerprint` lists these. A compile, or walk, looks whether the entry of that name is there, so no date counts.
+`<hash>` is a hash of what the file `<entry>.fingerprint` lists: the source, every api that it depends on, the imported Java classes, which of the two libraries the run reads, and the build. For a jar, it also covers what the code took from another component. A compile, or walk, looks whether the entry of that name is there, so no date counts.
 
 `fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` uses these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the links of `bytecode_cache/` lead to at the run.
 
