@@ -1,0 +1,26 @@
+(* The same with a boolean parameter of the method's own. *)
+component SizedBoolean
+export Executable
+
+trait Wide
+    abstract by[\bool b\](x: ZZ32): Wide
+    tag(): String
+end
+trait Narrow extends Wide
+    by[\bool b\](x: ZZ32): Narrow = self
+    tag(): String = "narrow"
+end
+trait Other end
+object First extends { Narrow, Other } end
+object Later extends { Other, Narrow } end
+
+by2(w: Wide): Wide = w.by[\true\](1)
+
+run(): () = do
+    assert(by2(First).tag(), "narrow", "the subtrait first")
+    println("REACHED")
+    assert(by2(Later).tag(), "narrow", "the subtrait later")
+    println("PASS")
+end
+
+end

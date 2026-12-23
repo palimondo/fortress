@@ -1,0 +1,27 @@
+(* A dotted method called on a value whose type is the variable that the checker opens from a comprises clause. *)
+component ReceiverOpened
+export Executable
+
+trait Shape
+    area(): ZZ32
+end
+object Sq extends Shape
+    area(): ZZ32 = 4
+end
+trait AnyBox comprises Box[\E\] where [\E extends Shape\] end
+object Box[\E extends Shape\](v: E) extends AnyBox end
+
+held[\E extends Shape\](b: Box[\E\]): E = b.v
+inside[\E extends Shape\](b: Box[\E\]): ZZ32 = held(b).area()
+through(b: AnyBox): ZZ32 = inside(b)
+opened(b: AnyBox): ZZ32 = held(b).area()
+
+run(): () = do
+    println("REACHED")
+    assert(through(Box[\Sq\](Sq)) = 4, "inside a generic function")
+    println("inside")
+    assert(opened(Box[\Sq\](Sq)) = 4, "on the opened variable")
+    println("PASS")
+end
+
+end

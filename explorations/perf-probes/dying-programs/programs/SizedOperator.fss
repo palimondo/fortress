@@ -1,0 +1,26 @@
+(* The same with an operator parameter of the method's own. *)
+component SizedOperator
+export Executable
+
+trait Wide
+    abstract by[\opr ODOT\](x: ZZ32): Wide
+    tag(): String
+end
+trait Narrow extends Wide
+    by[\opr ODOT\](x: ZZ32): Narrow = self
+    tag(): String = "narrow"
+end
+trait Other end
+object First extends { Narrow, Other } end
+object Later extends { Other, Narrow } end
+
+by2(w: Wide): Wide = w.by[\+\](1)
+
+run(): () = do
+    assert(by2(First).tag(), "narrow", "the subtrait first")
+    println("REACHED")
+    assert(by2(Later).tag(), "narrow", "the subtrait later")
+    println("PASS")
+end
+
+end

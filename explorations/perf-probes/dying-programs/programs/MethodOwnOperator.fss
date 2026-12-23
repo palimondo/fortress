@@ -1,0 +1,15 @@
+(* A dotted method with an operator parameter of its own, declared once and called at its object. *)
+component MethodOwnOperator
+export Executable
+
+object Sum
+    by[\opr ODOT\](x: ZZ32, y: ZZ32): ZZ32 = x + y
+end
+
+run(): () = do
+    println("REACHED")
+    assert(Sum.by[\+\](1, 2), 3, "the method runs")
+    println("PASS")
+end
+
+end

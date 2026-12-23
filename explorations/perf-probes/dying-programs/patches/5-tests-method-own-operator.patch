@@ -1,0 +1,63 @@
+diff --git a/ProjectFortress/compiler_tests/BoolStaticArgMethodWrittenLink.test b/ProjectFortress/compiler_tests/BoolStaticArgMethodWrittenLink.test
+new file mode 100644
+index 0000000..f8eece8
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/BoolStaticArgMethodWrittenLink.test
+@@ -0,0 +1,2 @@
++tests=XXXBoolStaticArgMethodWritten
++link
+diff --git a/ProjectFortress/compiler_tests/GenericNarrowThroughLaterSupertrait.fss b/ProjectFortress/compiler_tests/GenericNarrowThroughLaterSupertrait.fss
+index 926b6ab..23554b4 100644
+--- a/ProjectFortress/compiler_tests/GenericNarrowThroughLaterSupertrait.fss
++++ b/ProjectFortress/compiler_tests/GenericNarrowThroughLaterSupertrait.fss
+@@ -1,4 +1,4 @@
+-(* A generic method narrowed in a trait, reached through a supertrait other than an object's first, called at the wider trait's type, runs the narrowing, where the method's own static parameter is a type, a size that a parameter's type holds, and a type beside a size. *)
++(* A generic method narrowed in a trait, reached through a supertrait other than an object's first, called at the wider trait's type, runs the narrowing, where the method's own static parameter is a type, a size that a parameter's type holds, a type beside a size, and an operator. *)
+ component GenericNarrowThroughLaterSupertrait
+ export Executable
+ 
+@@ -8,12 +8,14 @@ trait G
+   m[\R extends Object\](f: ZZ32->R): G
+   sized[\nat n\](v: V[\n\]): G
+   both[\T, int i\](x: T): G
++  by[\opr ODOT\](x: ZZ32): G
+   tag(): String
+ end
+ trait H extends G
+   m[\R extends Object\](f: ZZ32->R): H = self
+   sized[\nat k\](v: V[\k\]): H = Tagged("size " || k)
+   both[\S, int j\](x: S): H = Tagged("int " || j)
++  by[\opr OCIRC\](x: ZZ32): H = Tagged("operator " || x)
+   tag(): String = "h"
+ end
+ trait Other end
+@@ -29,6 +31,7 @@ run(): () = do
+   assert(r.tag(), "h", "traits.tex, section \"Method Declarations\": m through G runs H's narrowing, H not O's first supertrait")
+   assert(g.sized[\2\](V[\2\](1)).tag(), "size 2", "the same for a method with a size of its own")
+   assert(g.both[\String, 3\]("s").tag(), "int 3", "the same for a method with a type and an int of its own")
++  assert(g.by[\+\](4).tag(), "operator 4", "the same for a method with an operator of its own")
+   println("PASS")
+ end
+ 
+diff --git a/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.fss b/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.fss
+index aa2abec..7d627db 100644
+--- a/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.fss
++++ b/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.fss
+@@ -10,6 +10,7 @@ object O
+ end
+ 
+ run(): () = do
++    println("REACHED")
+     assert(O.unflag[\true\](Flag[\true\](7)), 7, "the method is instantiated at the boolean written at the call")
+     println("PASS")
+   end
+diff --git a/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test b/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test
+index 5a9478b..23d030f 100644
+--- a/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test
++++ b/ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test
+@@ -1,3 +1,3 @@
+ tests=XXXBoolStaticArgMethodWritten
+-compile
+-compile_exception_contains=cannot be cast to class com.sun.fortress.nodes.BoolExpr
++run
++run_out_contains=REACHED

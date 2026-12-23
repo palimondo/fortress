@@ -1,0 +1,34 @@
+(* The getters asString, ilkName and asDebugString, read in a generic body on a value of a type parameter bounded by Object, at a number, a string, a character, a boolean and an object, and of a type parameter bounded by the object's own trait. *)
+component ReceiverAsString
+export Executable
+
+shown[\T extends Object\](v: T): String = v.asString
+kindName[\T extends Object\](v: T): String = v.ilkName
+debug[\T extends Object\](v: T): String = v.asDebugString
+trait Shape extends Object end
+object Sq extends Shape
+    getter asString(): String = "sq"
+end
+object Bx[\T extends Object\](x: T)
+    getter asString(): String = "<" || x.asString || ">"
+end
+through[\T extends Shape\](v: T): String = v.asString
+
+run(): () = do
+    println("REACHED")
+    x: RR64 = 2.5
+    assert(shown[\RR64\](x) = "2.5", "a number")
+    assert(shown[\String\]("ab") = "ab", "a string")
+    assert(shown[\Char\]('c') = "c", "a character")
+    assert(shown[\Boolean\](true) = "true", "a boolean")
+    assert(shown[\Sq\](Sq) = "sq", "an object")
+    assert(shown[\Bx[\ZZ32\]\](Bx[\ZZ32\](3)) = "<3>", "a generic object")
+    assert(through[\Sq\](Sq) = "sq", "through a trait's bound")
+    println("asString")
+    assert(kindName[\Sq\](Sq) = "Sq", "an object's ilkName")
+    println(kindName[\RR64\](x))
+    println(debug[\RR64\](x))
+    println("PASS")
+end
+
+end

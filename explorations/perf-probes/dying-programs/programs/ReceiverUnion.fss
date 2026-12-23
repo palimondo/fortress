@@ -1,0 +1,26 @@
+(* A dotted method called in a generic body whose type parameter two arguments of two types fix. *)
+component ReceiverUnion
+export Executable
+
+trait Shape
+    area(): ZZ32
+end
+trait Named
+    name(): String = "named"
+end
+object Sq extends { Shape, Named }
+    area(): ZZ32 = 4
+end
+object Circ extends { Named, Shape }
+    area(): ZZ32 = 3
+end
+
+both[\T extends Shape\](a: T, b: T): ZZ32 = 10 a.area() + b.area()
+
+run(): () = do
+    println("REACHED")
+    assert(both(Sq, Circ) = 43, "a.area() at the join of two objects")
+    println("PASS")
+end
+
+end

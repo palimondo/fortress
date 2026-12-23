@@ -1,0 +1,13 @@
+(* The library's matrix factory at an integer. *)
+component MatrixIntegers
+export Executable
+
+run(): () = do
+    println("REACHED")
+    m = matrix[\ZZ32,2,2\](3)
+    assert(m[1,1] = 3, "the diagonal")
+    assert(m[1,0] = 0, "off the diagonal")
+    println("PASS")
+end
+
+end

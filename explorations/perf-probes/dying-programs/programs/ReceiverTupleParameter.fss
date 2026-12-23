@@ -1,0 +1,28 @@
+(* A dotted method whose one parameter a bound makes a tuple, called in a generic body on a value of the type parameter. *)
+component ReceiverTupleParameter
+export Executable
+
+trait Sink[\E\]
+    put(e: E): ZZ32
+end
+object Pairs extends Sink[\(ZZ32, ZZ32)\]
+    put(e: (ZZ32, ZZ32)): ZZ32 = do (a, b) = e; 10 a + b end
+end
+object Keeps[\E\] extends Sink[\E\]
+    put(e: E): ZZ32 = 7
+end
+
+plain(t: Sink[\(ZZ32, ZZ32)\]): ZZ32 = t.put((1, 2))
+send[\T extends Sink[\(ZZ32, ZZ32)\]\](t: T): ZZ32 = t.put((1, 2))
+
+run(): () = do
+    assert(plain(Pairs) = 12, "at the trait's own type")
+    assert(plain(Keeps[\(ZZ32, ZZ32)\]) = 7, "at the trait's own type, a generic object")
+    println("REACHED")
+    assert(send[\Pairs\](Pairs) = 12, "on a value of the type parameter")
+    println("an object")
+    assert(send[\Keeps[\(ZZ32, ZZ32)\]\](Keeps[\(ZZ32, ZZ32)\]) = 7, "on a value of the type parameter, a generic object")
+    println("PASS")
+end
+
+end

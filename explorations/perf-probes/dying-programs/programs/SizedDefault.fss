@@ -1,0 +1,32 @@
+(* The same where the supertrait's method has a body: a call at the supertrait's type runs the subtrait's. *)
+component SizedDefault
+export Executable
+
+trait Wide
+    atType[\T\](x: ZZ32): Wide = self
+    atSize[\nat b\](x: ZZ32): Wide = Plain
+    tag(): String = "wide"
+end
+trait Narrow extends Wide
+    atType[\T\](x: ZZ32): Narrow = self
+    atSize[\nat b\](x: ZZ32): Narrow = self
+    tag(): String = "narrow"
+end
+trait Other end
+object Plain extends Wide end
+object First extends { Narrow, Other } end
+object Later extends { Other, Narrow } end
+
+typedOf(w: Wide): Wide = w.atType[\String\](1)
+sizedOf(w: Wide): Wide = w.atSize[\2\](1)
+
+run(): () = do
+    println("REACHED")
+    println(sizedOf(First).tag())
+    println(typedOf(Later).tag())
+    println(sizedOf(Later).tag())
+    assert(sizedOf(Later).tag(), "narrow", "the subtrait's body")
+    println("PASS")
+end
+
+end
