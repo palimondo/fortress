@@ -578,7 +578,7 @@ How many programs at once is settled by section 10, point 10: the compiles in on
 
 ### 8.8 What runs again after a repair
 
-Decided on 2026-12-23, 16:57 UTC: "Yes", to the coordinator's proposal of two changes. (1) The plan names each test that goes away and where its check went, and the count expects one fewer. (2) A repair repeats only what it can change. The curator narrowed the coordinator's form at 17:00 UTC, "I disagree that we need to run whole suite. If one test broke, it just repairs that part": if only test files changed, the changed tests run again, with the tests that import one of them, and not their suite; if anything else changed, such as the compiler or the library, the whole gate. The script decides by the changed files, and where it isn't sure, everything runs. (3) The gate's judge may rule that a red line is no fault, with its proof, and the batch lands with nothing changed and nothing run again: the script gave the judge of a red gate only `repair`, `drop` and `stop` (`climb-batch-workflow.js:766`), where the review's judge has `land` too (`:759`). Climb batch 43's judge proved that the lost file was no lost test and that no code was at fault, and then ordered a test that was owed anyway, which put the count back; in the curator's words, "That's some pretty brain dead logic. How to fool a judge." The third is the coordinator's answer to that, told him in the same talk. Section 10, points 2 and 3.
+Decided on 2026-12-23, 16:57 to 17:04 UTC, in the talk. (1) No loss of a test is declared up front: the coordinator had proposed it, and the curator does not want it. A count that fell stays a sign, and the gate's judge reads its reason where it stands already, in the report of the rung and of its skeptic: "The whole reasoning is there, so the judge can just read it." (2) A repair repeats only what it can change. The curator narrowed the coordinator's form at 17:00 UTC, "I disagree that we need to run whole suite. If one test broke, it just repairs that part": if only test files changed, the changed tests run again, with the tests that import one of them, and not their suite; if anything else changed, such as the compiler or the library, the whole gate. The script decides by the changed files, and where it isn't sure, everything runs. (3) The gate's judge may rule that a red line is no fault, with its proof, and the batch lands with nothing changed and nothing run again: the script gave the judge of a red gate only `repair`, `drop` and `stop` (`climb-batch-workflow.js:766`), where the review's judge has `land` too (`:759`). Climb batch 43's judge proved that the lost file was no lost test and that no code was at fault, and then ordered a test that was owed anyway, which put the count back; in the curator's words, "That's some pretty brain dead logic. How to fool a judge." His word on the third, 17:04 UTC: "And yes, allow the judge to apply common sense reasoning." So the judge's text says what the gate is for, and that a rule of form gives way to it where he can prove that nothing is wrong. Section 10, points 2 and 3.
 
 ### 8.9 The number of agents, and the memory
 
@@ -586,7 +586,13 @@ Four at once, the rung workers too, by the curator's word of 2026-12-23: "Now we
 
 ### 8.10 The roles' texts out of the script
 
+Confirmed at 17:04 UTC: the instructions of all the agent types of the workflow go to files of their own.
+
 The curator, 2026-12-23: the rewrite of the workflow is the opportunity to do it. The design is in `explorations/coordinator/PLAN.md`, "The roles' texts out of the batch script". No agent reports which version of a file it read, by his word: "In extremely rare event that it would matter, git holds the answer."
+
+### 8.13 Small ones, told him at 16:58 UTC, with no objection but the one of 8.8
+
+The holes toward a false green of section 4 are closed. The waiting function refuses a second wait. Each run logs its own load, memory and killed programs. The library stays compiled twice in a gate: since climb batch 43 the second time costs about three and a half minutes, and it is a second look at a compiler fault that comes and goes.
 
 ### 8.11 The work between two runs
 
