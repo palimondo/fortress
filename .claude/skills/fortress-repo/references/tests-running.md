@@ -58,8 +58,8 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 ## Outside the gate
 
 - `ant testNotPassing` runs the interpreter programs of `ProjectFortress/not_passing_yet/`, which are expected to fail. It fails if one of them passes.
-- No suite and no stage of the gate runs the team demos, the programs of `ProjectFortress/demos/`. Keep each of the 52 demos that `DemoTests` lists reaching its end (P-79). Check them with the demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, not with `ant testDemos`, whose test of the output is weaker:
-  - If your change edits walk, the parser, a phase that both paths run, a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`interpreter.md`, "Natives") or the interpreter's library, run the driver once, after your last edit of code. In a climb batch, this holds only if you merge the rungs or edit the merged tree. In the tree of one rung, run only a demo that you edit or pick to check your change.
+- No suite runs the team demos, the programs of `ProjectFortress/demos/`. Keep each of the 52 demos that `DemoTests` lists reaching its end (P-79). Check them with the demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, not with `ant testDemos`, whose test of the output is weaker:
+  - If your change edits walk, the parser, a phase that both paths run, a class under `nativeHelpers/` that a `builtinPrimitive` string of the interpreter's library names (`interpreter.md`, "Natives") or the interpreter's library, run the driver once, after your last edit of code. In a climb batch, run only a demo that you edit or pick to check your change. The batch's gate runs the 52 beside its suites.
   - From the tree's root, after you set up the call, run `<driver> tmp/demos` in the background with a log (`session.md`, "Long commands"). It runs the 52 demos under walk, two at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
   - The driver's last line of output, before the log's `EXIT=` line, must read 'demos: 52 run, 52 reached their end'. For single demos, both numbers are theirs. A demo reaches its end if it exits 0 and its output holds no "fail" in upper or lower case.
   - If your change breaks a demo and you know how to repair the demo, repair it in the commit of your change. Otherwise, report the demo, its output and the ledger row that holds the missing feature, as a defect that your change makes or uncovers.
@@ -130,7 +130,7 @@ Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and 
 
 - `<label>` is any word. It marks the run's lines in the output. The script writes to standard output only, so redirect it to your `tmp/`.
 - With `ONE_JVM=1`, the whole list runs in one `fortress junit` run, in one JVM. The compile and link tests run before the run tests, as in the suite. Without `ONE_JVM=1`, each file gets its own JVM.
-- It removes the named components' entries from the tree's `default_repository/caches` before the whole list and after it, not between files. So a link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
+- It removes the named components' entries from the caches of the library that it runs with. It does so before the whole list and after it, not between files. So a link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
 - It runs the classes in `ProjectFortress/build/` and builds nothing, as `harness-one.sh` does.
 - It removes the Java stack frames, and cuts each line at 240 characters.
 - Its JVMs keep their temporary files in the tree's `tmp/`, and run at `FORTRESS_THREADS=4`.

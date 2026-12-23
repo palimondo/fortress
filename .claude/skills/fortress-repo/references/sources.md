@@ -2409,3 +2409,15 @@ At the coordinator's task of 2026-12-23, by the curator's words, UTC: 2026-12-22
 
 - `SKILL.md`, "Rules for every task": a changed rule on consolidation, which narrows the rule of 2026-12-17 (the line dated 2026-12-18 above): code that it leaves without a caller is deleted at once only if the team did not write it; and a new rule on code of the team's that is unfinished or has no caller, for any task and any list of such code. P-210, "The revival keeps the original team's work as its custodian", as rewritten 2026-12-23 13:31 UTC. Its history tells the curator's words from what the coordinator and a worker inferred: among the inferred, that the rule holds for every piece of the team's, and what a list says of each piece. The case: `6d3792ba92` deleted 19 source files, and `54323c51ee` brought them back. The wording was settled by the skill writer.
 - The same two rules, after their cold read on commit `409821eb91` (`tmp/skill-writer/coldread-custodian-fr.out`), settled by the coordinator: the old words on the copies put back; the team's code left without a caller sent to the next rule; that rule bound to unfinished or uncalled code; what an idea is; a deletion only by the curator's decision (P-210 leaves those as they are), or where the task calls for it and the idea lives on in the tree; the sentence on how a list reads cut.
+
+## The rebuilt batch workflow, 2026-12-23
+
+The ground of these changes is the script, its manual, `explorations/coordinator/batch-roles/` and the tools at `4d3242c945`. An older line of this file that cites a line of the script or a section of the manual means the form at `21a392e542`. The wording is the skill writer's, from the coordinator's task.
+
+- `SKILL.md`, "Rules for every task": a new rule, a fault is repaired where it arises. P-211, and the curator in chat, 2026-12-23, 17:24 UTC: "If we rely on a crutch of a clean build, that shit will never work correctly." In exchange, three passages were cut: the sentence on starting with a failing test, which the rule on the test first has; the reason for leaving the suites to the gate, which `tests-running.md` has; and "Do not guess it" after the rule on authorship.
+- `session.md`: `tools/wait.sh` in place of the function `wait_for`. `explorations/reviews/workflow-redesign-2026-12-23/evidence/08-tokens-and-waits.md`.
+- `gate.md`: the steps numbered as in `batch-roles/gate.md`, with both libraries, the jobs beside the suites, the results in one folder, and the paths that `main-tree.md` says the gate reads. Changed meanings: a tried program with no verdict is red, and so is a class file that differs from a build from nothing.
+- `worktrees.md`: a base build with both libraries, `library-build.sh`, and one library for each folder of `old-fortress.sh`.
+- `build-and-caches.md`: `library-build.sh`. A changed rule: a missing jar is reported, and not made again (P-211).
+- `tests-running.md`: a climb batch's gate runs the demos; the caches that `junit.sh` clears.
+- `specification.md`, "Building it": `spec-pdf.sh`, by its header.

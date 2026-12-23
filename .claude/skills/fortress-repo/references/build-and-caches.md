@@ -71,7 +71,7 @@ All the caches are gitignored. A caches folder also holds:
 
 Only these runs read `default_repository/caches`: `fortress compile`, `fortress run`, `fortress junit` (and `junit.sh`), `ant testOnly`, and a direct walk run. These runs use private caches (`-Dfortress.caches` and `FORTRESS_CACHES`), and need neither the library order nor warm caches: `harness-one.sh`, the gate's step 7 (`gate.md`) and both ant suites. `harness-one.sh` keeps its private cache beside its scratch folder between calls (`tests-running.md`).
 
-With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds the jars of a single library. Set the environment variable, not only the property `-Dfortress.library=one`. The class path scripts, `bin/fortress_classpath` and `bin/run_classpath`, read only the variable. With the property alone, the compile writes to `caches-one`, but the run looks in `caches` and prints 'Could not load P'. Run the library order without the variable: it fills `caches` with the prelude's jars. A program compiled with the variable runs only if its caches folder holds the jars of the one library's fourteen components, which `one_library_tests/OneLibraryComponents.test` compiles. To fill `caches-one` with them, run that test with `junit.sh` and the variable (`tests-running.md`, "Compiled tests").
+With `FORTRESS_LIBRARY=one`, a run that names no private caches folder uses `default_repository/caches-one` in place of `default_repository/caches`, because a caches folder holds the jars of a single library. Set the environment variable, not only the property `-Dfortress.library=one`. The class path scripts, `bin/fortress_classpath` and `bin/run_classpath`, read only the variable. With the property alone, the compile writes to `caches-one`, but the run looks in `caches` and prints 'Could not load P'. Run the library order without the variable: it fills `caches` with the prelude's jars. A program compiled with the variable runs only if its caches folder holds the jars of the one library's fourteen components, which `one_library_tests/OneLibraryComponents.test` compiles. To fill `caches-one` with them, run `library-build.sh` (below).
 
 ## The library order
 
@@ -79,7 +79,7 @@ To run a program of your own, `../bin/fortress link P.fss`, from `ProjectFortres
 
 Do not use `link` with `FORTRESS_LIBRARY=one`: nobody has tried it. Run the library order instead of `link` for these:
 
-- compiled tests and a base build (`worktrees.md`), since `link` compiles CompilerSystem only for a program that imports it;
+- compiled tests, since `link` compiles CompilerSystem only for a program that imports it;
 - class files that you compare, since some of `link`'s library classes differ (ledger R-1540).
 
 They need the library order only when the caches lack the library's jars, or hold stale ones:
@@ -87,7 +87,7 @@ They need the library order only when the caches lack the library's jars, or hol
 - after a build that printed `Caches <tree>/default_repository/caches started again, empty`, and in a tree whose caches are empty;
 - after you edit the `.fsi` of AnyType, CompilerBuiltin, CompilerLibrary or CompilerAlgebra.
 
-The five commands take about 100 to 110 s after `ant compileAll`:
+To make both libraries in the tree's own caches, run `explorations/coordinator/tools/library-build.sh`. It takes about 4 minutes from empty caches, and names a missing jar. For the prelude alone, the five commands take about 100 to 110 s after `ant compileAll`:
 
     cd ProjectFortress
     ../bin/fortress compile LibraryBuiltin/AnyType.fss            # 17 s
@@ -98,9 +98,7 @@ The five commands take about 100 to 110 s after `ant compileAll`:
 
 After the library order, check that `default_repository/caches/bytecode_cache/` holds five jars: `fortress.AnyType.jar`, `fortress.CompilerBuiltin.jar`, `fortress.CompilerLibrary.jar`, `fortress.CompilerAlgebra.jar` and `CompilerSystem.jar`, which has no prefix. Sometimes all five compiles exit 0 and a jar is missing. The cause is not known.
 
-- If a jar is missing, run the five commands again. Once, this made the jars.
-- If a jar is still missing, report it as a defect. Quote the commands, their exit codes and the folder's listing.
-- Keep the caches in this case too. Once, emptying them made the jars, but a deletion hides the cause.
+A missing jar is a defect, also where a second run makes it. Report it with the commands, their exit codes and the folder's listing. Leave the caches as they are: they are the evidence.
 
 ## Name resolution
 

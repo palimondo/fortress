@@ -14,17 +14,17 @@ Once the base build is built, run its code only as "Running the old code" says, 
 ## Finding or building a base build
 
 - If your brief names a base build, use it.
-- If not, look in `git worktree list`. Earlier base builds are at paths such as `/home/user/fortress-base<N>`. A worktree can be your base build if it passes three checks:
+- If not, look in `git worktree list`. Earlier base builds are at paths such as `/home/user/fortress-base<N>`. A worktree can be your base build if it passes these checks:
   - `git -C <it> rev-parse HEAD` prints your base;
   - `git -C <it> status --porcelain` prints nothing;
-  - it holds `default_repository/caches/bytecode_cache/fortress.CompilerBuiltin.jar`.
-- If no worktree passes them, build one at a path of your own, outside the main tree. It takes about 200 s: start the build and the library order detached, with the `nohup` line of `session.md`, "Long commands". `<base-commit>` is your base: the commit that your brief names, else your tree's `HEAD` when you start. Say so in your report.
+  - in `default_repository/`, it holds `caches/bytecode_cache/fortress.CompilerBuiltin.jar` and `caches-one/bytecode_cache/fortress.FortressLibrary.jar`.
+- If no worktree passes them, build one at a path of your own, outside the main tree. It takes about 6 minutes: start both builds detached (`session.md`, "Long commands"). `<base-commit>` is your base: the commit that your brief names, else your tree's `HEAD` when you start. Say so in your report.
 
       git worktree add --detach <base-build> <base-commit>
       cd <base-build>          # then set up the call as build-and-caches.md says
       ant compileAll
-      # then the library order (build-and-caches.md), then this walk run, which warms walk's caches:
-      bin/fortress ProjectFortress/tests/BooleanOps.fss
+      explorations/coordinator/tools/library-build.sh      # both libraries
+      bin/fortress ProjectFortress/tests/BooleanOps.fss    # warms walk's caches
       git status --porcelain   # must print nothing: the seeding script refuses a base build that is not clean
 
 If you check a fix against its old code, use a base build at the commit that the fix starts from. If a brief names the fix's base, the fix starts there. If not, the fix starts from `git merge-base <its branch> main`, or from the parent of its first commit on `main`.
@@ -59,7 +59,7 @@ If your worktree holds an edit and you need the base's behaviour, run the old co
     $OLD <base-build> <worktree>/tmp/old-caches junit <worktree>/ProjectFortress/compiler_tests/X.test [Y.test ...]   # compiled .test files, in one JVM
 
 - Any copy of the tool works, because it runs the base build that its first argument names.
-- On first use, it fills the private folder with a copy of the base build's caches (36 MB, 0.04 s). Later runs use the same folder.
+- On first use, it fills the private folder with a copy of the base build's caches (36 MB, 0.04 s). With `FORTRESS_LIBRARY=one`, it copies `caches-one`. Later runs use the same folder. A folder serves one library: the tool refuses the other.
 - Every cache file that a run writes goes to the private folder, and nothing else that it writes under the base build stays. So several agents can run the old code at once.
 - Keep your programs outside the base build too, because a program writes its own logs beside it. The tool refuses a private folder inside the base build (exit 2).
 

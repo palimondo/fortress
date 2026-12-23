@@ -14,7 +14,7 @@
 
 ## The Bash tool and waits
 
-The Bash tool stops a call at 120 s, unless the call passes a longer `timeout`, at most 600 s. It kills the command, or moves it to the background. It also refuses a command that starts with `sleep N` and goes on to another command, such as `sleep 60; tail build.log`. Wait with `wait_for` instead (below).
+The Bash tool stops a call at 120 s, unless the call passes a longer `timeout`, at most 600 s. It kills the command, or moves it to the background. It also refuses a command that starts with `sleep N` and goes on to another command, such as `sleep 60; tail build.log`. Wait with `wait.sh` instead (below).
 
 - In an agent, keep every wait under 240 s, and make it the only tool call of its message. This holds even where you are told to send independent calls together. The calls of one message run one after another, and only the request after the last one renews the cache.
 - In the main session, keep every wait under an hour. The main session can also watch a run with the `Monitor` tool.
@@ -29,19 +29,11 @@ Keep the setup lines and the `nohup` line as separate lines. `A && nohup B &` ru
 
 The log gets the output, then a last line `EXIT=<status>`. The automatic permission check refuses a shell function that passes the command to `bash -c` in a variable, because it cannot read the command.
 
-The shell function `wait_for` waits for the `EXIT=` line, for 240 s at most. If the line is there, it prints the log's verdict lines and returns 0: ant's `BUILD` and `Total time:`, JUnit's `OK (`, `FAILURES!!!` and `Tests run:`, and `EXIT=`. If not, it returns 1.
+Wait for the `EXIT=` line with the main tree's script, whatever tree you work in:
 
-Run `wait_for` until it returns 0, each time as the only call of a new message. Give that call a `timeout` above 240 s, such as 300000 ms: the timeout only guards the call, and `wait_for` itself returns by 240 s. Define the function in each call that uses it. Grep the log for the lines that you need.
+    /home/user/fortress/explorations/coordinator/tools/wait.sh <log> [<other log>] [-g PATTERN]
 
-    wait_for () {    # wait_for <logfile> [max seconds, at most 240]; one call per message, until it returns 0
-        local n=0 max=${2:-240}
-        case "$max" in ''|*[!0-9]*) max=240 ;; esac ; [ "$max" -gt 240 ] && max=240
-        while ! grep -q '^EXIT=' "$1" 2>/dev/null ; do
-            sleep 5 ; n=$((n+5))
-            [ "$n" -ge "$max" ] && { echo "still running after ${n}s" ; return 1 ; }
-        done
-        grep -n '^BUILD \|^Total time:\|^OK (\|^FAILURES!!!\|^Tests run:\|^EXIT=' "$1"
-    }
+Run it each time as the only call of a new message, with a `timeout` of 300000 ms, until it shows that line. It returns within 240 s, with the log's verdict lines or `Still running`, and with its last three lines. It gives the last line of a second log, and the lines of the first that match PATTERN.
 
 To change a script that is running, write the new text to another file, and `mv` it over the old one. Bash reads a running script as it goes, so an edit in place breaks the run. The run goes on with the text that it started with. The new text takes effect at the next start.
 
@@ -53,7 +45,7 @@ What the call starts inherits both settings. The first gives it the smallest sha
 
 Beside a batch, run one command of your own at a time that starts a JVM. The JVMs that it starts count with it.
 
-- Start such a command only when the `available` column of `free -g` shows 6 GB or more. If it shows less, check again in each call of a wait, as `wait_for` waits, for at most 30 minutes. If it still shows less, start nothing and report back.
+- Start such a command only when the `available` column of `free -g` shows 6 GB or more. If it shows less, check again once in each message, less than 240 s apart, for at most 30 minutes. If it still shows less, start nothing and report back.
 - A timed run of the checker is a plain run, under the rules for every other run here; it takes no lock and waits for no other work.
 
 ## Stopping processes
@@ -68,7 +60,7 @@ If your work starts again after an interrupt or a stop of the process:
 
 1. Read what is on disk first: `git log` and `git status` in your tree, and your logs.
 2. If a step's log has ended and the tree has not changed since, the step is done. A log has ended if it has its `EXIT=` line, or its verdict or table is complete.
-3. If a log has no `EXIT=` line yet, its command may still run. Look for its process under your tree's path. If it runs, wait for it with `wait_for`.
+3. If a log has no `EXIT=` line yet, its command may still run. Look for its process under your tree's path. If it runs, wait for it with `wait.sh`.
 4. Continue at the first step whose log is missing, cut off or failed.
 
 ## When the automatic permission check refuses a call

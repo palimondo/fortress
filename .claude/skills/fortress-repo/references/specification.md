@@ -48,7 +48,8 @@ To check your LaTeX, build the specification in a built tree, after the setup li
 
 - Both commands must end in `BUILD SUCCESSFUL`, and `grep -c 'LaTeX Warning: Reference\|LaTeX Warning: Label .* multiply defined\|LaTeX Warning: There were multiply-defined labels\|^! Undefined control sequence' Specification/fortress/fortress.log` must print 0.
 - If `pdflatex` is missing, install the packages of the `PKGS` line of `explorations/experiment/setup.sh` with `apt-get update -qq && apt-get install -y`.
-- The build writes only ignored files, its log among them, which can reach 400 MB. Remove them afterwards: `git clean -fXq -- Specification`.
+- The build leaves only ignored files, its log among them, which can reach 400 MB. Remove them afterwards: `git clean -fXq -- Specification`.
+- In the main tree, and wherever a gate may run, start `explorations/coordinator/tools/spec-pdf.sh <base build> <out.pdf> [commit]` instead, detached. While the build above runs, it writes files beside the sources that a gate reads. The script builds the committed text in a tree of its own, prints each wrong reference and removes the tree.
 - Update `Specification/fortress.pdf` only if your brief asks for it: copy `Specification/fortress/fortress.pdf` over it.
 
 ## When the text and an implementation disagree
