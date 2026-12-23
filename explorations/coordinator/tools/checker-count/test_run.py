@@ -227,12 +227,13 @@ class Readings(unittest.TestCase):
     # that comes back is found there, and the last run's table is another one's.
     def test_a_text_that_comes_back_has_no_errors_of_the_one_between(self):
         _, first = self.stage("one", CLEAN_CODEGEN, 1, check=(CLEAN_CHECK, 0), needs_table=False)
-        between = run_text(HEAD_CHECK, "@@PROBE checkApi List", "@@PROBE checkApi List -> errors=1",
-                           at("Library/List.fsi", "9:1-20"), "    Invalid overloading of probe.",
+        between = run_text(HEAD_CHECK, "@@PROBE checkApi List", "@@PROBE OverloadingChecker CRASHED on List : java.lang.Error: probe",
+                           "@@PROBE checkApi List -> errors=1", at("Library/List.fsi", "9:1-20"), "    Invalid overloading of probe.",
                            "File FortressLibrary.fss has 1 error.", "### rc=-1")
         _, table = self.stage("two", between, scratch="one")
         self.assertIn("\nList\t1\n", table)
         self.assertIn("\n#total\t1\n", table)
+        self.assertIn("\n#crash\tOverloadingChecker CRASHED on List : java.lang.Error: probe\n", table)
         rc, again = self.stage("three", self.NOTHING, 0, scratch="one")
         self.assertEqual((rc, again), (0, first))
 

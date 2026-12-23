@@ -71,9 +71,9 @@
 # (repository/GraphRepository.java, keep), so an api of the last table that was found and not checked has 0 errors now,
 # whatever it had in that table: a text that comes back is found again, and the table is the one between's. If the target
 # was found, nothing was checked but the api of the Java helpers, which has no entry and is made in each run: the count is
-# 0, and the crash line is the last table's. If then no entry of the target names this build of the compiler
-# (repository/Fingerprint.java), the caches gave a stale answer: there is no table, and this exits 1. The out file is
-# removed first, so that no table of an earlier run stands for this one's.
+# 0, and the crash line is that of the last table with a count of 0, clean.txt beside it. If then no entry of the target
+# names this build of the compiler (repository/Fingerprint.java), the caches gave a stale answer: there is no table, and
+# this exits 1. The out file is removed first, so that no table of an earlier run stands for this one's.
 set -u
 
 STOCK_SHA=c4f136c1d02310584355dee58daacd2d867df1c944af84eb297d2f1e8ce8e074   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-23
@@ -163,7 +163,7 @@ fi
     site=$(grep -m1 -A6 '^@@PROBE OverloadingChecker CRASHED on ' "$SCRATCH/run.txt" \
            | grep -oE '\([A-Za-z0-9_$]+\.(scala|java):[0-9]+\)' | grep -v '(NI\.java:' \
            | head -1 | tr -d '()')      # the first frame that is not the nyi helper itself
-    if [ -n "$FOUND" ] ; then grep '^#crash' "$SCRATCH/table.txt"
+    if [ -n "$FOUND" ] ; then grep '^#crash' "$SCRATCH/clean.txt" 2>/dev/null || grep '^#crash' "$SCRATCH/table.txt"
     else printf '#crash\t%s\n' "${crash:-none}${site:+ at $site}" ; fi
     printf '#cache\toverloading memo %s (-Dfortress.analyzer.overload.cache=%s)\n' \
            "$( [ "$OVERLOAD_CACHE" = false ] && echo off || echo on )" "$OVERLOAD_CACHE"
@@ -175,6 +175,7 @@ fi
 } > "$OUT"
 
 [ -n "$STOPPED" ] || { cp "$OUT" "$SCRATCH/table.txt" ; echo "$STAMP" > "$SCRATCH/table.stamp" ; }
+[ -z "$CLEAN" ] || cp "$OUT" "$SCRATCH/clean.txt"
 cat "$OUT"
 [ -z "$FOUND" ] || echo "# checker-count: $TARGET was not checked again: $SCRATCH/caches holds what this compiler made of these sources"
 echo "# checker-count: full output $SCRATCH/run.txt, rc=$RC"
