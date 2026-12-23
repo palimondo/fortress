@@ -32,7 +32,7 @@ These lines name a deleted file or folder; each needs the name taken out, or the
 
 - `map/dormant-code.md:164`, `:231`, `:232`, `:233` (rows of deleted files), `:335` (`HygienicRenamer.scala`).
 - `map/modules-and-phases.md:97`, `:99`, `:116`, `:151`, `:417`, `:486` (the name in a line that stays), `:189`, `:195` (rows of deleted things).
-- `map/spec-to-implementation.md:156`, `:182`, `:214`, `:357` (the name in a line that stays). `:262` names `rewrite/DottedMethodRewriteVisitor.java`, a file that was never at that path and is gone from `compiler/desugarer/`.
+- `map/spec-to-implementation.md:156`, `:182`, `:214`, `:357` (the name in a line that stays). `:262` names `rewrite/DottedMethodRewriteVisitor.java`, a file that was never at that path and is gone from `compiler/desugarer/`. `:357` also names `ExclusionOracle.scala`, as `:194` does; that file went in climb batch 39c (`1821603602`), so take it out of both lines.
 
 ## Handover line
 

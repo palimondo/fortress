@@ -121,9 +121,11 @@ The record, for the gather; `record.md` gives the two FACTS entries' new lines:
 
 ## 9. Left over, not touched
 
-- `ProjectFortress/third_party/javadb/` and its lines in `build.xml:83`, `:206-207`: `JavaDBRepository.java` was the last source that named Derby (`git grep -niw derby -- ProjectFortress/src bin default_repository` prints nothing now). For a later deletion.
+- `ProjectFortress/third_party/javadb/` (21 tracked files) and what names it: `build.xml:83`, `:206-207`, and two IDE settings files, `.classpath:19-37` and `DOT_idea/libraries/javadb.xml`: `JavaDBRepository.java` was the last source that named Derby (`git grep -niw derby -- ProjectFortress/src bin default_repository` prints nothing now). For a later deletion.
 - No remaining top-level class was used only by the deleted ones (the base's constant pools, read the other way; the same script finds `WorseEnv` when the classes that use it are taken as deleted).
 
 **Commands** that the skill does not give: `ant clean`, for a tree whose sources lost a file (section 4).
+
+**Rules for the skills:** after the deletion of a Java or Scala source, run `ant clean` once before `ant compileAll`, in each tree whose build is older than the deletion (section 4). `build-and-caches.md` gives only `ant compileAll` for an edit of Java or Scala ("Two layers of code"), and for a build that fails "Clear nothing by hand" ("Building").
 
 **Questions for the curator:** none.
