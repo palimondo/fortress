@@ -304,9 +304,11 @@ public class ProjectProperties {
     public static final String INTERPRETER_CACHE_DIR = get("fortress.interpreter.cache", "${CACHES}/interpreter_cache");
     public static final String INTERPRETER_PARSED_CACHE_DIR = get("fortress.interpreter.parsed.cache",
                                                                   "${CACHES}/interpreter_parsed_cache");
+    public static final String PRESYNTAX_CACHE_DIR = get("fortress.presyntax.cache", "${CACHES}/presyntax_cache");
     public static final String ANALYZED_CACHE_DIR = get("fortress.analyzed.cache", "${CACHES}/analyzed_cache");
     public static final String ANALYZED_CACHE_DEPENDS_DIR = get("fortress.analyzed.cache.depends",
                                                                 "${CACHES}/analyzed_cache/depends");
+    public static final String SYNTAX_CACHE_DIR = get("fortress.syntax.cache", "${CACHES}/syntax_cache");
     public static final String ENVIRONMENT_CACHE_DIR = get("fortress.environment.cache", "${CACHES}/environment_cache");
     public static final String BYTECODE_CACHE_DIR = get("fortress.bytecode.cache", "${CACHES}/bytecode_cache");
     public static final String OPTIMIZED_BYTECODE_CACHE_DIR = get("fortress.optimized.bytecode.cache", "${CACHES}/optimizedbytecode_cache");
@@ -319,10 +321,12 @@ public class ProjectProperties {
 
 
     static {
+        Useful.ensureDirectoryExists(PRESYNTAX_CACHE_DIR);
         Useful.ensureDirectoryExists(INTERPRETER_CACHE_DIR);
         Useful.ensureDirectoryExists(INTERPRETER_PARSED_CACHE_DIR);
         Useful.ensureDirectoryExists(ANALYZED_CACHE_DIR);
         Useful.ensureDirectoryExists(ANALYZED_CACHE_DEPENDS_DIR);
+        Useful.ensureDirectoryExists(SYNTAX_CACHE_DIR);
         Useful.ensureDirectoryExists(ENVIRONMENT_CACHE_DIR);
         Useful.ensureDirectoryExists(BYTECODE_CACHE_DIR);
         Useful.ensureDirectoryExists(NATIVE_WRAPPER_CACHE_DIR);

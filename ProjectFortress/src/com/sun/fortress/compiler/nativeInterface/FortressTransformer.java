@@ -63,6 +63,17 @@ public class FortressTransformer {
             byte[] b1 = cw.toByteArray();
 
             ByteCodeWriter.writeClass(repository, outputClassName, b1);
+
+//            cr = new ClassReader(b1);
+//            cw = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
+//
+//            FortressForeignAdapter ffa = new FortressForeignAdapter(cw,
+//                    outputClassName, overloads);
+//            cr.accept(ffa, 0);
+//            cw.visitEnd();
+//            byte[] b2 = cw.toByteArray();
+
+//            ByteCodeWriter.writeClass(repository, outputClassName, b2);
         } catch (Throwable e) {
             e.printStackTrace();
             InterpreterBug.bug(e);
