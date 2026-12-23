@@ -1,0 +1,46 @@
+== 1. edit, typecheck, compile, run (R-757)
+$ fortress compile Step.fss
+$ fortress run Step
+before the edit
+$ fortress typecheck Step.fss
+$ fortress compile Step.fss
+$ fortress run Step
+after the edit
+== 2. two programs of one name in two folders (R-1612)
+$ fortress compile Twin.fss
+$ fortress compile Twin.fss
+$ fortress compile Twin.fss
+$ fortress run Twin
+the program of folder a
+== 3. an older file in the place of a newer one (R-1613)
+$ fortress compile Older.fss
+$ fortress run Older
+the newer text
+$ fortress compile Older.fss
+$ fortress run Older
+the older text
+== 4. half a tree, as a killed run leaves it (R-1616)
+$ fortress compile Step.fss
+$ fortress run Step
+after the edit
+== 5. touch, with the same text: is the jar written again?
+$ fortress compile Step.fss
+$ fortress compile Step.fss
+the jar is the same
+== what the folder holds for Step
+Step-44bd0605.tfs
+Step-44bd0605.tfs.facts
+Step-44bd0605.tfs.rec
+record 1
+build b779580a45ea6cae892c08f44e4440dc45ad1425 java 25.0.5.1+2-1-24.04.1-Ubuntu
+library CompilerLibrary CompilerBuiltin CompilerAlgebra AnyType
+phases PREDISAMBIGUATEDESUGAR+macro+chainexpr DISAMBIGUATE GRAMMAR PRETYPECHECKDESUGAR+assignment+compiledexpr INTEGERLITERALFOLDING TYPECHECK+check+s
+source 0205608ce02378920bbe76e3f05a93bf7ab45856 75 1798032915904235588 Step.fss
+read 78eb4837a7585cd4bb8a2d4356325a44cd8a8aa1 383 1798019677778455737 AnyType.fsi
+read d9aa668596c479f2590632c3a7d826923d0cc7af 793 1798019677742505014 CompilerAlgebra.fsi
+read 5563394a750c9a6fa5ad34a72fe8af34e9c4d06a 25698 1798019677780354427 CompilerBuiltin.fsi
+read 9142b663b7b734450cdefdcd06e1312e84f5ac0c 11625 1798019677742505014 CompilerLibrary.fsi
+read 895426ec765049a4c67d86a14ccdfbf17fd55427 463 1798019677742505014 Executable.fsi
+jar 29d2d0ac95779d1c144c10be850b0756e0ecfa01 706 1798032931896236539
+tree 3777
+end

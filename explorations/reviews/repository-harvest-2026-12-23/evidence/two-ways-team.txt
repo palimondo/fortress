@@ -1,0 +1,34 @@
+== 1. edit, typecheck, compile, run (R-757)
+$ fortress compile Step.fss
+$ fortress run Step
+before the edit
+$ fortress typecheck Step.fss
+$ fortress compile Step.fss
+$ fortress run Step
+before the edit
+== 2. two programs of one name in two folders (R-1612)
+$ fortress compile Twin.fss
+$ fortress compile Twin.fss
+$ fortress compile Twin.fss
+$ fortress run Twin
+the program of folder b
+== 3. an older file in the place of a newer one (R-1613)
+$ fortress compile Older.fss
+$ fortress run Older
+the newer text
+$ fortress compile Older.fss
+$ fortress run Older
+the newer text
+== 4. half a tree, as a killed run leaves it (R-1616)
+$ fortress compile Step.fss
+java.io.EOFException
+** bug! Error reading node type ArrowType
+File Step.fss has 1 error.
+$ fortress run Step
+before the edit
+== 5. touch, with the same text: is the jar written again?
+$ fortress compile Step.fss
+$ fortress compile Step.fss
+the jar was written again
+== what the folder holds for Step
+Step-62df3c66.tfs
