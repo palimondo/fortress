@@ -1,0 +1,14 @@
+(* An object inherits the getter that the component of an imported api gives for the api's field. *)
+component FieldOfApiConcreteUser
+import FieldOfApiConcrete.{...}
+export Executable
+
+object I extends R end
+
+run(): () = do
+    r: R = I
+    println("REACHED")
+    println(r.y)
+end
+
+end

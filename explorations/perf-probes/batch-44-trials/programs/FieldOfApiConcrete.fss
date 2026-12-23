@@ -1,0 +1,7 @@
+(* The component gives its api's field by a getter with a body. *)
+component FieldOfApiConcrete
+export FieldOfApiConcrete
+trait R
+    getter y(): ZZ32 = 7
+end
+end

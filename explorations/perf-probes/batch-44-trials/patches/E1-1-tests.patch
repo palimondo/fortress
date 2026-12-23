@@ -1,0 +1,158 @@
+diff --git a/ProjectFortress/compiler_tests/ExportOneDefinitionTwice.fss b/ProjectFortress/compiler_tests/ExportOneDefinitionTwice.fss
+new file mode 100644
+index 0000000000..daa0d8b065
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportOneDefinitionTwice.fss
+@@ -0,0 +1,10 @@
++(* One function and one variable satisfy the declarations of two exported apis, neither of which contains the other: refused (components/intro.tex, "Declaration exported by multiple APIs"). The function of the third api has the name of the first and a definition of its own. *)
++component ExportOneDefinitionTwice
++export { ExportOneDefinitionTwiceA, ExportOneDefinitionTwiceB, ExportOneDefinitionTwiceC }
++
++half(x: ZZ32): ZZ32 = x
++half(x: String): ZZ32 = 0
++var level: ZZ32 = 3
++kept(x: ZZ32): ZZ32 = x
++
++end
+diff --git a/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceA.fsi b/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceA.fsi
+new file mode 100644
+index 0000000000..272495eafd
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceA.fsi
+@@ -0,0 +1,5 @@
++api ExportOneDefinitionTwiceA
++half(x: ZZ32): ZZ32
++var level: ZZ32
++kept(x: ZZ32): ZZ32
++end
+diff --git a/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceB.fsi b/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceB.fsi
+new file mode 100644
+index 0000000000..4a3e65af80
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceB.fsi
+@@ -0,0 +1,4 @@
++api ExportOneDefinitionTwiceB
++half(x: ZZ32): ZZ32
++var level: ZZ32
++end
+diff --git a/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceC.fsi b/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceC.fsi
+new file mode 100644
+index 0000000000..ea81fb1f83
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportOneDefinitionTwiceC.fsi
+@@ -0,0 +1,3 @@
++api ExportOneDefinitionTwiceC
++half(x: String): ZZ32
++end
+diff --git a/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.fss b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.fss
+new file mode 100644
+index 0000000000..894db8db90
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.fss
+@@ -0,0 +1,16 @@
++(* Two exported apis declare a function of one name, and a trait whose opr parameter has one name, and the component has a function and a trait for each: accepted, since each definition satisfies one declaration (components/intro.tex, "Declaration exported by multiple APIs"). *)
++component ExportTwoDefinitionsOneName
++export { ExportTwoDefinitionsOneNameA, ExportTwoDefinitionsOneNameB }
++
++trait Square extends Object excludes Cube end
++trait Cube extends Object end
++area(s: Square): ZZ32 = 1
++area(c: Cube): ZZ32 = 2
++trait Fst[\opr OP\]
++  opr OP(self, y: Fst[\OP\]): ZZ32 = 1
++end
++trait Snd[\opr OP\]
++  opr OP(self, y: Snd[\OP\]): ZZ32 = 2
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.test b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.test
+new file mode 100644
+index 0000000000..1952157246
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.test
+@@ -0,0 +1,2 @@
++tests=ExportTwoDefinitionsOneName
++compile
+diff --git a/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneNameA.fsi b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneNameA.fsi
+new file mode 100644
+index 0000000000..a4f61711e1
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneNameA.fsi
+@@ -0,0 +1,8 @@
++api ExportTwoDefinitionsOneNameA
++import ExportTwoDefinitionsOneNameB.{Cube}
++trait Square extends Object excludes Cube end
++area(s: Square): ZZ32
++trait Fst[\opr OP\]
++  opr OP(self, y: Fst[\OP\]): ZZ32
++end
++end
+diff --git a/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneNameB.fsi b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneNameB.fsi
+new file mode 100644
+index 0000000000..8052792e04
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoDefinitionsOneNameB.fsi
+@@ -0,0 +1,7 @@
++api ExportTwoDefinitionsOneNameB
++trait Cube extends Object end
++area(c: Cube): ZZ32
++trait Snd[\opr OP\]
++  opr OP(self, y: Snd[\OP\]): ZZ32
++end
++end
+diff --git a/ProjectFortress/compiler_tests/ExportTwoWholes.fss b/ProjectFortress/compiler_tests/ExportTwoWholes.fss
+new file mode 100644
+index 0000000000..91cc574884
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoWholes.fss
+@@ -0,0 +1,8 @@
++(* One trait and one function satisfy the declarations of an api that two exported apis both contain: accepted, since each satisfies one declaration (components/intro.tex, "Declaration exported by multiple APIs"). *)
++component ExportTwoWholes
++export { ExportTwoWholesA, ExportTwoWholesB }
++
++trait Held end
++half(x: ZZ32): ZZ32 = x
++
++end
+diff --git a/ProjectFortress/compiler_tests/ExportTwoWholes.test b/ProjectFortress/compiler_tests/ExportTwoWholes.test
+new file mode 100644
+index 0000000000..4c57aa1c65
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoWholes.test
+@@ -0,0 +1,2 @@
++tests=ExportTwoWholes
++compile
+diff --git a/ProjectFortress/compiler_tests/ExportTwoWholesA.fsi b/ProjectFortress/compiler_tests/ExportTwoWholesA.fsi
+new file mode 100644
+index 0000000000..183e4804f9
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoWholesA.fsi
+@@ -0,0 +1 @@
++api ExportTwoWholesA comprises { ExportTwoWholesPart } end
+diff --git a/ProjectFortress/compiler_tests/ExportTwoWholesB.fsi b/ProjectFortress/compiler_tests/ExportTwoWholesB.fsi
+new file mode 100644
+index 0000000000..6742e84872
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoWholesB.fsi
+@@ -0,0 +1 @@
++api ExportTwoWholesB comprises { ExportTwoWholesPart } end
+diff --git a/ProjectFortress/compiler_tests/ExportTwoWholesPart.fsi b/ProjectFortress/compiler_tests/ExportTwoWholesPart.fsi
+new file mode 100644
+index 0000000000..705ba0fca5
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/ExportTwoWholesPart.fsi
+@@ -0,0 +1,4 @@
++api ExportTwoWholesPart
++trait Held end
++half(x: ZZ32): ZZ32
++end
+diff --git a/ProjectFortress/compiler_tests/XXXExportOneDefinitionTwice.test b/ProjectFortress/compiler_tests/XXXExportOneDefinitionTwice.test
+new file mode 100644
+index 0000000000..7df5bb47a3
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXExportOneDefinitionTwice.test
+@@ -0,0 +1,3 @@
++tests=ExportOneDefinitionTwice
++compile
++compile_err_WIcontains=Multiple exported API declarations must not be satisfied by a single definition. Multiple declarations: {(ExportOneDefinitionTwiceA.half,ExportOneDefinitionTwiceB.half), (ExportOneDefinitionTwiceA.level,ExportOneDefinitionTwiceB.level)}

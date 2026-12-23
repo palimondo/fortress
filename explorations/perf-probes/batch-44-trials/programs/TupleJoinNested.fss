@@ -1,0 +1,14 @@
+(* A join of tuples as the element of a tuple that is itself a result. *)
+component TupleJoinNested
+export Executable
+
+run(): () = do
+    n: ZZ32 = 5
+    p = if n = 5 then (if n = 4 then (1, 2) else (3, 4) end, 5) else ((6, 7), 8) end
+    (a, b) = p
+    (c, d) = a
+    assert(100 c + 10 d + b, 345, "a join inside a tuple")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,7 @@
+(* One function satisfies a variable of an arrow type in one exported api and the function in another: refused. *)
+component ExportArrowVariable
+export { ExportArrowVariableA, ExportSameFunctionC }
+
+half(x: String): ZZ32 = 0
+
+end

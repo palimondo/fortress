@@ -1,0 +1,15 @@
+(* A tuple of numerals beside a throw. *)
+component TupleJoinThrow
+export Executable
+
+object Odd extends UncheckedException end
+
+run(): () = do
+    n: ZZ32 = 5
+    p = if n = 5 then (1, 2) else throw Odd end
+    (a, b) = p
+    assert(10 a + b, 12, "a tuple beside a throw")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,65 @@
+diff --git a/ProjectFortress/one_library_tests/OneLibraryRunOwnTypeNames.fss b/ProjectFortress/one_library_tests/OneLibraryRunOwnTypeNames.fss
+new file mode 100644
+index 0000000000..cb715d0b2b
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryRunOwnTypeNames.fss
+@@ -0,0 +1,48 @@
++(* Under the one library's selection, a program's own types that have the names of run-time classes, Character, JavaString, ZZ32Vector, StringVector and FlatString, are the program's own: as a receiver, a parameter's type, a static argument, a typecase's clause, in an arrow and in a pair, and as a value. *)
++component OneLibraryRunOwnTypeNames
++export Executable
++
++object Character(code: ZZ32)
++  describe(): String = "mine " || code
++end
++value object JavaString(s: String)
++  twice(): String = s || s
++end
++trait ZZ32Vector
++  size2(): ZZ32
++end
++object StringVector extends ZZ32Vector
++  size2(): ZZ32 = 7
++end
++object FlatString
++  tag(): String = "own"
++end
++
++twice(c: Character): ZZ32 = 2 c.code
++sizeOf(v: ZZ32Vector): ZZ32 = v.size2()
++pick[\T extends ZZ32Vector\](v: T): ZZ32 = v.size2()
++
++run(): () = do
++  c = Character(65)
++  assert(c.describe(), "mine 65", "a method of the program's Character")
++  assert(twice(c), 130, "Character as a parameter's type")
++  assert(JavaString("ab").twice(), "abab", "a value object JavaString")
++  assert(sizeOf(StringVector), 7, "a trait ZZ32Vector and an object StringVector below it")
++  assert(pick[\StringVector\](StringVector), 7, "StringVector as a static argument")
++  x = FlatString
++  assert(x.tag(), "own", "the object FlatString as a value")
++  a: Any = c
++  t = typecase a of
++      k: Character => k.code
++      else => 0
++    end
++  assert(t, 65, "Character in a typecase")
++  f = fn (k: Character): ZZ32 => k.code
++  assert(f(c), 65, "Character in an arrow type")
++  p = (c, "x")
++  (d, e) = p
++  assert(d.code, 65, "Character in a pair")
++  println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/one_library_tests/OneLibraryRunOwnTypeNames.test b/ProjectFortress/one_library_tests/OneLibraryRunOwnTypeNames.test
+new file mode 100644
+index 0000000000..11b6e7b9aa
+--- /dev/null
++++ b/ProjectFortress/one_library_tests/OneLibraryRunOwnTypeNames.test
+@@ -0,0 +1,5 @@
++# A program whose own types have the names of run-time classes, compiled under the one library's selection, runs and passes its checks.
++tests=OneLibraryRunOwnTypeNames
++link
++run
++run_out_contains=PASS

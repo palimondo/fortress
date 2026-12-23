@@ -1,0 +1,18 @@
+(* An immutable field gives the inherited settable field's getter and not its setter. *)
+component FieldSetterUndefined
+export Executable
+
+trait W
+    settable z: ZZ32
+end
+object I(z: ZZ32) extends W end
+
+run(): () = do
+    w: W = I(3)
+    println("REACHED")
+    println(w.z)
+    w.z := 4
+    println(w.z)
+end
+
+end

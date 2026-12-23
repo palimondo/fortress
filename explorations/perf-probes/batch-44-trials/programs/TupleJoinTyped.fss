@@ -1,0 +1,19 @@
+(* A tuple of typed values beside a tuple of numerals. *)
+component TupleJoinTyped
+export Executable
+
+run(): () = do
+    n: ZZ32 = 5
+    p = if n = 5 then (n, n) else (1, 2) end
+    (a, b) = p
+    assert(10 a + b, 55, "a typed tuple beside one of numerals")
+    q = typecase n of
+        m: ZZ32 => (n, 2)
+        else => (1, n)
+    end
+    (c, d) = q
+    assert(10 c + d, 52, "tuples each half typed")
+    println("PASS")
+end
+
+end

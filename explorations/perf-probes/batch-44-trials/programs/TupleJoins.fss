@@ -1,0 +1,48 @@
+(* Tuples of numerals as the results of a join, each at its numerals' defaults: a typecase, a label and its exits, an exit in a branch, a throw, a join inside a tuple, a typed tuple beside one of numerals. *)
+component TupleJoins
+export Executable
+
+object Odd extends UncheckedException end
+
+pick(x: Any): ZZ32 = do
+    q = typecase x of
+        s: String => (1, 2)
+        n: ZZ32 => (3, 4)
+        else => (5, 6)
+    end
+    (c, d) = q
+    10 c + d
+end
+
+lab(x: ZZ32): ZZ32 = do
+    p = label out
+        if x = 5 then exit out with (1, 2) end
+        if x = 6 then exit out with (7, 8) end
+        (3, 4)
+    end out
+    (a, b) = p
+    10 a + b
+end
+
+branch(x: ZZ32): ZZ32 = do
+    p = label out
+        if x = 5 then exit out with (1, 2) else (3, 4) end
+    end out
+    (a, b) = p
+    10 a + b
+end
+
+run(): () = do
+    println("REACHED")
+    assert(pick("s"), 12, "the first clause of a typecase")
+    assert(pick(3), 34, "the second")
+    assert(pick(Odd), 56, "its else")
+    assert(lab(5), 12, "an exit from a label")
+    assert(lab(6), 78, "another")
+    assert(lab(7), 34, "the label's own value")
+    assert(branch(5), 12, "an exit in a branch")
+    assert(branch(7), 34, "the other branch")
+    println("PASS")
+end
+
+end

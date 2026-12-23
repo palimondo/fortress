@@ -1,0 +1,23 @@
+(* One override at Any over two inherited overloads of two parameters. *)
+component OverrideAnyTwoInherited
+export Executable
+
+trait T
+    m(a: ZZ32, b: ZZ32): String = "T ZZ32"
+    m(a: String, b: String): String = "T String"
+end
+
+object O extends T
+    override m(x: Any): String = "O"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    t: T = O
+    println("REACHED")
+    assert(t.m(n, n), "O", "the first overload")
+    assert(t.m("a", "b"), "O", "the second overload")
+    println("PASS")
+end
+
+end

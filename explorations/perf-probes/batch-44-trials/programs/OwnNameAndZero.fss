@@ -1,0 +1,18 @@
+(* A program's own type named Character beside a number's getter read on a value of a type parameter: the merged tree's case of rungs M and G. *)
+component OwnNameAndZero
+export Executable
+
+object Character(code: ZZ32)
+    describe(): String = "mine"
+end
+zeroOf[\T extends { Number, MultiplicativeRing[\T\] }\](v: T): T = v.zero
+said[\T extends Character\](c: T): String = c.describe()
+
+run(): () = do
+    x: RR64 = 2.5
+    assert(zeroOf[\RR64\](x) = 0.0, "the getter zero")
+    assert(said[\Character\](Character(3)), "mine", "the program's own Character as a bound")
+    println("PASS")
+end
+
+end

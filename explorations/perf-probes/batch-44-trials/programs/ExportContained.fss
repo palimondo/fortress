@@ -1,0 +1,7 @@
+(* One function satisfies the same declaration of an api and of the api that contains it: accepted. *)
+component ExportContained
+export { ExportContainedWhole, ExportContainedPart }
+
+half(x: ZZ32): ZZ32 = x
+
+end

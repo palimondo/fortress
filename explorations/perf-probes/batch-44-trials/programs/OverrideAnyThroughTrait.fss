@@ -1,0 +1,45 @@
+(* An override whose one parameter has the type Any, over inherited methods of two and three parameters: a call through the trait that declares them runs it, with the arguments as one tuple. *)
+component OverrideAnyThroughTrait
+export Executable
+
+trait T
+    m(a: ZZ32, b: ZZ32): String = "T"
+    k(a: ZZ32, b: String, c: ZZ32): Object = "T"
+    p(a: ZZ32, b: ZZ32): (ZZ32, ZZ32) = (a, b)
+end
+
+object O extends T
+    override m(x: Any): String = typecase x of
+        t: (ZZ32, ZZ32) => do (a, b) = t; "O " || a || " " || b end
+        else => "O other"
+      end
+    override k(x: Any): String = typecase x of
+        t: (ZZ32, String, ZZ32) => do (a, b, c) = t; "O " || a || b || c end
+        else => "O other"
+      end
+    override p(x: Any): (ZZ32, ZZ32) = (7, 8)
+end
+
+trait U end
+object Later extends { U, Mid } end
+trait Mid extends T
+    override m(x: Any): String = "Mid"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    k: ZZ32 = 4
+    t: T = O
+    println("REACHED")
+    println(t.m(n, k))
+    assert(t.m(n, k), "O 3 4", "two parameters")
+    println(t.k(n, "x", k).asString)
+    (a, b) = t.p(n, k)
+    assert(10 a + b, 78, "a pair as the result")
+    l: T = Later
+    println(l.m(n, k))
+    assert(l.m(n, k), "Mid", "an override inherited through a later supertrait")
+    println("PASS")
+end
+
+end

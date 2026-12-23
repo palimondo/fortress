@@ -1,0 +1,8 @@
+(* One dimension and one unit satisfy the declarations of two exported apis: refused. *)
+component ExportDimension
+export { ExportDimensionA, ExportDimensionB }
+
+dim Length
+unit meter: Length
+
+end

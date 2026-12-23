@@ -1,0 +1,10 @@
+(* One function and one variable satisfy the declarations of two exported apis, and a third api's overloads of the function's name have functions of their own: the function and the variable are refused. *)
+component ExportSameFunction
+export { ExportSameFunctionA, ExportSameFunctionB, ExportSameFunctionC }
+
+half(x: ZZ32): ZZ32 = x
+half(x: String): ZZ32 = 0
+var level: ZZ32 = 3
+kept(x: ZZ32): ZZ32 = x
+
+end

@@ -1,0 +1,16 @@
+(* A program's own singleton object FlatString, read as a value. *)
+component OwnFlatString
+export Executable
+
+object FlatString
+    tag(): String = "mine"
+end
+
+run(): () = do
+    println("REACHED")
+    x = FlatString
+    assert(x.tag(), "mine", "the program's own object")
+    println("PASS")
+end
+
+end

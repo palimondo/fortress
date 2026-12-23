@@ -1,0 +1,152 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+index 1c0ab9df82..ec0c4a9c51 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+@@ -598,7 +598,19 @@ public class NamingCzar {
+ 
+     private static void b(APIName api, String str, String cl) {
+         b(NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, api, str)), cl);
+-        b(NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, /* api, */ str)), cl);
++    }
++
++    /*
++     * The trait type t under the name by which the tables of special types hold it, that of the
++     * api that declares it: a type whose name gives no api is one of the component ifNone that
++     * is compiled, and a program's own type of a special type's name is not that type.
++     */
++    private static com.sun.fortress.nodes.Type byDeclaringApi(com.sun.fortress.nodes.Type t, APIName ifNone) {
++        if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
++        if (!(t instanceof TraitType) || ifNone == null) return t;
++        Id id = ((TraitType) t).getName();
++        return id.getApiName().isSome() ? t :
++            NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, ifNone, id.getText()));
+     }
+ 
+     private static void b(com.sun.fortress.nodes.Type t, String cl) {
+@@ -628,7 +640,7 @@ public class NamingCzar {
+         bl(NodeFactory.makeVoidType(span), "FVoid");
+         /*
+          * The one library's types that a run-time class of the second set carries, entered only
+-         * where the one library is selected, since each row also enters the type's bare name.
++         * where the one library is selected.
+          * FortressBuiltin's Boolean, NN32 and RR32 are fortLib's rows above.
+          */
+         if (WellKnownNames.compiledPathUsesOneLibrary) {
+@@ -694,13 +706,12 @@ public class NamingCzar {
+     }
+ 
+     /**
+-     * The row of the payload object name declared by api, or null; with api null, a bare name,
+-     * the row of the library that this compile reads.  A row of the other library is never
+-     * the answer.
++     * The row of the payload object name declared by api, or null.  A row of a library that
++     * this compile does not read is never the answer.
+      */
+     private static String[] payloadObjectRow(String api, String name) {
+         for (String[] e : payloadObjects)
+-            if (e[1].equals(name) && inSelectedLibrary(e[0]) && (api == null || e[0].equals(api)))
++            if (e[1].equals(name) && inSelectedLibrary(e[0]) && e[0].equals(api))
+                 return e;
+         return null;
+     }
+@@ -727,15 +738,15 @@ public class NamingCzar {
+ 
+     /**
+      * The class that the code generator writes for the payload object t, which holds the
+-     * object's methods, or null if t is no payload object's type.
++     * object's methods, or null if t is no payload object's type.  A type whose name gives no
++     * api is one of ifNone, the component or api that is compiled.
+      */
+-    public static String payloadObjectClass(com.sun.fortress.nodes.Type t) {
++    public static String payloadObjectClass(com.sun.fortress.nodes.Type t, APIName ifNone) {
+         if (!(t instanceof com.sun.fortress.nodes.TraitType)) return null;
+         com.sun.fortress.nodes.TraitType tt = (com.sun.fortress.nodes.TraitType) t;
+         if (tt.getArgs().size() > 0) return null;
+         Id id = tt.getName();
+-        String[] e = payloadObjectRow(id.getApiName().isSome() ? id.getApiName().unwrap().getText() : null,
+-                                      id.getText());
++        String[] e = payloadObjectRow(id.getApiName().unwrap(ifNone).getText(), id.getText());
+         return e == null ? null : javaPackageClassForApi(e[0], "/") + "$" + e[1];
+     }
+ 
+@@ -747,8 +758,8 @@ public class NamingCzar {
+      * invocation should be invoke interface or invoke virtual, and
+      * arguably that is a bug in how these are defined.
+      */
+-    public static boolean fortressTypeIsSpecial(com.sun.fortress.nodes.Type t) {
+-        return specialFortressDescriptors.containsKey(t);
++    public static boolean fortressTypeIsSpecial(com.sun.fortress.nodes.Type t, APIName ifNone) {
++        return specialFortressDescriptors.containsKey(byDeclaringApi(t, ifNone));
+     }
+ 
+     public static boolean typeIsFortressSpecialType(String t) {
+@@ -1675,7 +1686,7 @@ public class NamingCzar {
+                 // - DRC 2009-08-10
+                 String result = specialFortressAsInterfaces ? null :
+                     (withLSemi ? specialFortressDescriptors :
+-                        specialFortressTypes).get(t);
++                        specialFortressTypes).get(byDeclaringApi(t, ifNone));
+                 if (result != null) {
+                     Debug.debug(Debug.Type.CODEGEN, 1, "forTrait Type ", t ,
+                                 " builtin ", result);
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 7c22c16f33..3b9b36ab32 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -693,14 +693,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+          * FOR NOW, guess INVOKEINTERFACE.
+          */
+         if (receiverType instanceof VarType || typeAnalyzer.typeCons(((TraitType)receiverType).getName()).ast() instanceof TraitDecl &&
+-                !NamingCzar.fortressTypeIsSpecial(receiverType)) {
++                !NamingCzar.fortressTypeIsSpecial(receiverType, thisApi())) {
+             opcode = INVOKEINTERFACE;
+         } else {
+             opcode = INVOKEVIRTUAL;
+         }
+         /* A payload object's methods are its class's, which descriptors do not name:
+            they name its payload class.  The receiver was cast to it (castReceiver). */
+-        String methodClass = NamingCzar.payloadObjectClass(receiverType);
++        String methodClass = NamingCzar.payloadObjectClass(receiverType, thisApi());
+         if (methodClass == null)
+             methodClass = NamingCzar.jvmTypeDesc(receiverType, thisApi(), Flatten.Role.CLASS);
+         mv.visitMethodInsn(opcode, methodClass, methodName, sig);
+@@ -8391,7 +8391,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             ty = typeAnalyzer.normalize(ty);
+             /* A built-in number object is no singleton (forObjectDeclPrePass): its class has
+                no field that holds a sole value, so its name is not compiled as a value. */
+-            if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty) != null &&
++            if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty, thisApi()) != null &&
+                 ((TraitType) ty).getName().getText().equals(id.getText()))
+                 throw sayWhat(v, "Can't compile the number type " + id.getText() + " as a value yet");
+             /* TODO if ty is an intersection type,
+@@ -9139,7 +9139,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+        a payload object's class, where receiverType, the owner that intersectionMethodOwner
+        found or the receiver's own type, is a payload object's; else that owner, if any. */
+     private void castReceiver(TraitType owner, Type receiverType) {
+-        String payloadObject = NamingCzar.payloadObjectClass(receiverType);
++        String payloadObject = NamingCzar.payloadObjectClass(receiverType, thisApi());
+         if (payloadObject != null)
+             mv.visitTypeInsn(CHECKCAST, payloadObject);
+         else if (owner != null)
+@@ -9870,7 +9870,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         Option<Type> et = v.getInfo().getExprType();
+         if (et.isNone()) return;
+         Type t = withoutSelfType(et.unwrap());
+-        if (!(t instanceof TraitType) || NamingCzar.payloadObjectClass(t) == null) return;
++        if (!(t instanceof TraitType) || NamingCzar.payloadObjectClass(t, thisApi()) == null) return;
+         String[] conversion = NUMBER_CONVERSIONS.get(((TraitType) t).getName().getText());
+         if (conversion == null) return;
+         String payload = conversion[1];
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
+index ee92cbaa60..56e268d369 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala
+@@ -679,7 +679,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
+         // its name denotes no value (objects.tex, "Object Declarations").
+         case STraitType(_, name, Nil, _)
+           if sargs.isEmpty && name.getText == id.getText &&
+-             com.sun.fortress.compiler.NamingCzar.payloadObjectClass(ty) != null =>
++             com.sun.fortress.compiler.NamingCzar.payloadObjectClass(ty, current.ast.getName) != null =>
+           signal(v, id.getText + " is a type of many values, not a value.")
+           return expr
+         case _ =>

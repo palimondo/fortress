@@ -1,0 +1,18 @@
+(* A hidden field declares no getter, so it leaves the inherited field undefined. *)
+component FieldHidden
+export Executable
+
+trait R
+    y: ZZ32
+end
+object H extends R
+    hidden y: ZZ32 = 3
+end
+
+run(): () = do
+    r: R = H
+    println("REACHED")
+    println(r.y)
+end
+
+end

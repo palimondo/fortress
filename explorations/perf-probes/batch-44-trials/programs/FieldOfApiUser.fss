@@ -1,0 +1,14 @@
+(* An object leaves the field of an imported api's trait undefined. *)
+component FieldOfApiUser
+import FieldOfApi.{...}
+export Executable
+
+object I extends R end
+
+run(): () = do
+    r: R = I
+    println("REACHED")
+    println(r.y)
+end
+
+end

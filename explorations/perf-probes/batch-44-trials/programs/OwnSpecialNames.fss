@@ -1,0 +1,51 @@
+(* A program's own types that have the names of run-time classes: each is the program's own. *)
+component OwnSpecialNames
+export Executable
+
+object Character(code: ZZ32)
+    describe(): String = "mine " || code
+end
+value object JavaString(s: String)
+    twice(): String = s || s
+end
+trait ZZ32Vector
+    size2(): ZZ32
+end
+object StringVector extends ZZ32Vector
+    size2(): ZZ32 = 7
+end
+object FlatString[\T\](x: T)
+    held(): T = x
+end
+object Boxed
+    FVoid(): ZZ32 = 1
+end
+
+twice(c: Character): ZZ32 = 2 c.code
+sizeOf(v: ZZ32Vector): ZZ32 = v.size2()
+pick[\T extends ZZ32Vector\](v: T): ZZ32 = v.size2()
+
+run(): () = do
+    println("REACHED")
+    c = Character(65)
+    assert(c.describe(), "mine 65", "a method of the program's own Character")
+    assert(twice(c), 130, "the program's own Character as a parameter's type")
+    assert(JavaString("ab").twice(), "abab", "a value object")
+    assert(sizeOf(StringVector), 7, "a trait and an object below it")
+    assert(pick[\StringVector\](StringVector), 7, "as a static argument")
+    assert(FlatString[\ZZ32\](5).held(), 5, "a generic object")
+    a: Any = c
+    t = typecase a of
+          x: Character => x.describe()
+          else => "other"
+        end
+    assert(t, "mine 65", "in a typecase")
+    f = fn (x: Character): ZZ32 => x.code
+    assert(f(c), 65, "in an arrow type")
+    p = (c, "x")
+    (d, e) = p
+    assert(d.code, 65, "in a pair")
+    println("PASS")
+end
+
+end

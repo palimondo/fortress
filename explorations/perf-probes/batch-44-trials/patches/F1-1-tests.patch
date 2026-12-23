@@ -1,0 +1,154 @@
+diff --git a/ProjectFortress/compiler_tests/AbstractFieldDefined.fss b/ProjectFortress/compiler_tests/AbstractFieldDefined.fss
+new file mode 100644
+index 0000000000..981c8ab4c6
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/AbstractFieldDefined.fss
+@@ -0,0 +1,65 @@
++(* The ways in which an object defines the abstract fields that it inherits: a value parameter, a field, a getter, a getter of a trait between, a field of a narrower type, a static argument, a settable field, a var field, a getter and a setter (basic/traits.tex, section "Abstract Field Declarations"). *)
++component AbstractFieldDefined
++export Executable
++
++trait R
++    y: ZZ32
++end
++trait O2
++    n: Object
++end
++trait G[\T\]
++    v: T
++end
++trait W
++    settable z: ZZ32
++end
++trait S extends R
++    getter y(): ZZ32 = 4
++end
++trait Mid extends { R, O2 } end
++
++object ByParam(y: ZZ32) extends R end
++object ByField extends R
++    y: ZZ32 = 5
++end
++object ByGetter extends R
++    getter y(): ZZ32 = 6
++end
++object ByTrait extends S end
++object Narrow(n: String, y: ZZ32) extends Mid end
++object AtInstance(v: ZZ32) extends G[\ZZ32\] end
++object Settable(settable z: ZZ32) extends W end
++object ByVar(var z: ZZ32) extends W end
++object ByPair extends W
++    var held: ZZ32 = 9
++    getter z(): ZZ32 = held
++    setter z(x: ZZ32): () = do held := x end
++end
++
++run(): () = do
++    rs: R = ByParam(3)
++    assert(rs.y, 3, "a value parameter")
++    b: R = ByField
++    assert(b.y, 5, "a field")
++    g: R = ByGetter
++    assert(g.y, 6, "a getter")
++    t: R = ByTrait
++    assert(t.y, 4, "a getter of a trait between")
++    m: Mid = Narrow("n", 8)
++    assert(m.y, 8, "a field of a trait between")
++    a: G[\ZZ32\] = AtInstance(2)
++    assert(a.v, 2, "a static argument")
++    s: W = Settable(1)
++    s.z := 7
++    assert(s.z, 7, "a settable field")
++    v: W = ByVar(1)
++    v.z := 8
++    assert(v.z, 8, "a var field")
++    p: W = ByPair
++    p.z := 11
++    assert(p.z, 11, "a getter and a setter")
++    println("PASS")
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/AbstractFieldDefined.test b/ProjectFortress/compiler_tests/AbstractFieldDefined.test
+new file mode 100644
+index 0000000000..a0e1675ba5
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/AbstractFieldDefined.test
+@@ -0,0 +1,4 @@
++tests=AbstractFieldDefined
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/AbstractFieldUndefined.fss b/ProjectFortress/compiler_tests/AbstractFieldUndefined.fss
+new file mode 100644
+index 0000000000..1145418bed
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/AbstractFieldUndefined.fss
+@@ -0,0 +1,23 @@
++(* An abstract field declares an abstract getter, and a settable one a setter too, so an object that inherits the field and defines neither it nor a getter of its name is refused; a hidden field declares no getter, and an immutable field no setter (basic/traits.tex, section "Abstract Field Declarations"). *)
++component AbstractFieldUndefined
++export Executable
++
++trait R
++  y: ZZ32
++end
++object I extends R end
++object Hides extends R
++  hidden y: ZZ32 = 3
++end
++
++trait W
++  settable z: ZZ32
++end
++object Immutable(z: ZZ32) extends W end
++
++run(): () = do
++    r: R = I
++    println(r.y)
++  end
++
++end
+diff --git a/ProjectFortress/compiler_tests/AbstractFieldUndefinedLink.test b/ProjectFortress/compiler_tests/AbstractFieldUndefinedLink.test
+deleted file mode 100644
+index 00694024dc..0000000000
+--- a/ProjectFortress/compiler_tests/AbstractFieldUndefinedLink.test
++++ /dev/null
+@@ -1,3 +0,0 @@
+-# The program of XXXAbstractFieldUndefined links clean, though its object leaves an inherited abstract field undefined.
+-tests=XXXAbstractFieldUndefined
+-link
+diff --git a/ProjectFortress/compiler_tests/XXXAbstractFieldUndefined.fss b/ProjectFortress/compiler_tests/XXXAbstractFieldUndefined.fss
+deleted file mode 100644
+index 6422da6c46..0000000000
+--- a/ProjectFortress/compiler_tests/XXXAbstractFieldUndefined.fss
++++ /dev/null
+@@ -1,16 +0,0 @@
+-(* An abstract field declares an abstract getter, so an object that inherits the field and defines neither it nor a getter of its name is refused (basic/traits.tex, section "Abstract Field Declarations"). *)
+-component XXXAbstractFieldUndefined
+-export Executable
+-
+-trait R
+-  y: ZZ32
+-end
+-object I extends R end
+-
+-run(): () = do
+-    r: R = I
+-    println("REACHED")
+-    println(r.y)
+-  end
+-
+-end
+diff --git a/ProjectFortress/compiler_tests/XXXAbstractFieldUndefined.test b/ProjectFortress/compiler_tests/XXXAbstractFieldUndefined.test
+index 65dd56d226..ea3b489c74 100644
+--- a/ProjectFortress/compiler_tests/XXXAbstractFieldUndefined.test
++++ b/ProjectFortress/compiler_tests/XXXAbstractFieldUndefined.test
+@@ -1,4 +1,4 @@
+-# A read of an inherited abstract field that the object leaves undefined dies at run time.
+-tests=XXXAbstractFieldUndefined
+-run
+-run_out_contains=REACHED
++# An object that leaves an inherited abstract field undefined is refused.
++tests=AbstractFieldUndefined
++compile
++compile_err_matches=(?s)(?=.*y:ZZ32 from the trait R\\s+has no concrete implementation in the object I in)(?=.*y:ZZ32 from the trait R\\s+has no concrete implementation in the object Hides)(?=.*settable z:ZZ32 from the trait W\\s+has no concrete implementation in the object Immutable).*3 errors.*

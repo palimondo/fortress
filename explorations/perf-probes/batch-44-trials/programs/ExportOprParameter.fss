@@ -1,0 +1,12 @@
+(* Two exported apis each declare a trait whose opr parameter is named OP, and the component has both traits: accepted. *)
+component ExportOprParameter
+export { ExportOprParameterA, ExportOprParameterB }
+
+trait Fst[\opr OP\]
+    opr OP(self, y: Fst[\OP\]): ZZ32 = 1
+end
+trait Snd[\opr OP\]
+    opr OP(self, y: Snd[\OP\]): ZZ32 = 2
+end
+
+end

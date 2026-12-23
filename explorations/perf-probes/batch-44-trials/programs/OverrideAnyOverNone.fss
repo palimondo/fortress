@@ -1,0 +1,24 @@
+(* An override whose one parameter has the type Any over an inherited method without parameters: a call through the trait runs it with the void value. *)
+component OverrideAnyOverNone
+export Executable
+
+trait T
+    m(): String = "T"
+end
+
+object O extends T
+    override m(x: Any): String = typecase x of
+        v: () => "O void"
+        else => "O other"
+      end
+end
+
+run(): () = do
+    t: T = O
+    println("REACHED")
+    println(t.m())
+    assert(t.m(), "O void", "no parameters")
+    println("PASS")
+end
+
+end

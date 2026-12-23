@@ -1,0 +1,219 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala
+index f4c145df0f..c979c91a4f 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala
+@@ -101,12 +101,14 @@ object ExportChecker {
+     var missingDecls  = List[ASTNode]()
+     var multipleDecls = List[(String,String)]()
+     var wrongDecls  = List[(ASTNode,String)]()
+-    var declaredVariables           = Map[IdOrOpOrAnonymousName,APIName]()
+-    var declaredFunctions           = Map[IdOrOpOrAnonymousName,APIName]()
+-    var declaredParametricOperators = Map[IdOrOpOrAnonymousName,APIName]()
+-    var declaredTypeConses          = Map[IdOrOpOrAnonymousName,APIName]()
+-    var declaredDimensions          = Map[IdOrOpOrAnonymousName,APIName]()
+-    var declaredUnits               = Map[IdOrOpOrAnonymousName,APIName]()
++    type Declared = Map[IdOrOpOrAnonymousName,(APIName,ASTNode)]
++    var declaredVariables: Declared  = Map()
++    var declaredTypeConses: Declared = Map()
++    var declaredDimensions: Declared = Map()
++    var declaredUnits: Declared      = Map()
++    // Each function of the component that satisfies a declaration, with the first
++    // that it satisfies, and its API.
++    val satisfyingFunctions = new java.util.IdentityHashMap[FnDecl,(APIName,ASTNode)]()
+     /* From the spec:
+      * "A component must provide a declaration, or a set of declarations,
+      *  that satisfies every top-level declaration in any API
+@@ -123,90 +125,46 @@ object ExportChecker {
+       val api = globalEnv.api(e)
+       val apiName = api.ast.getName
+ 
+-      /* Multiple APIs exported by a single component cannot include
+-       * declarations with the same name and kind.
++      /* One definition of the component must not satisfy two declarations in the exported
++       * APIs (intro.tex, "Declaration exported by multiple APIs"): first is the declaration
++       * that the definition satisfies already, with its API, and here is this API's.  An
++       * API that contains another holds the other's declaration, which is one.
+        */
+-      val apiVariables = toSet(api.variables.keySet)
+-      for ( v <- apiVariables ) {
+-        if ( declaredVariables.keySet.contains(v) )
+-          // If the two matched APIs are related via containment,
+-          // there is no error.
+-          if (!((globalEnv.contains(declaredVariables.get(v).get, apiName)) ||
+-                (globalEnv.contains(apiName, declaredVariables.get(v).get))))
+-            multipleDecls = (declaredVariables.get(v).get + "." + v,
+-                             apiName + "." + v) :: multipleDecls
+-          else {
+-            val kv = (v, apiName)
+-            declaredVariables = declaredVariables + kv
+-          }
+-      }
+-      for ( f <- toSet(api.functions.firstSet) ) {
+-        if ( declaredFunctions.keySet.contains(f) )
+-          // If the two matched APIs are related via containment,
+-          // there is no error.
+-          if (!((globalEnv.contains(declaredFunctions.get(f).get, apiName)) ||
+-                (globalEnv.contains(apiName, declaredFunctions.get(f).get))))
+-            multipleDecls = (declaredFunctions.get(f).get + "." + f,
+-                             apiName + "." + f) :: multipleDecls
+-          else {
+-            val kv = (f, apiName)
+-            declaredFunctions = declaredFunctions + kv
+-          }
+-      }
+-      for ( o <- toSet(api.parametricOperators) ) {
+-        val name = o.name
+-        if ( declaredParametricOperators.keySet.contains(name) )
+-          // If the two matched APIs are related via containment,
+-          // there is no error.
+-          if (!((globalEnv.contains(declaredParametricOperators.get(name).get, apiName)) ||
+-                (globalEnv.contains(apiName, declaredParametricOperators.get(name).get))))
+-            multipleDecls = (declaredParametricOperators.get(name).get + "." +
+-                             name, apiName + "." + name) :: multipleDecls
+-          else {
+-            val kv = (name, apiName)
+-            declaredParametricOperators = declaredParametricOperators + kv
+-          }
+-      }
+-      for ( t <- toSet(api.typeConses.keySet) ) {
+-        if ( declaredTypeConses.keySet.contains(t) ) {
+-          // If the two matched APIs are related via containment,
+-          // there is no error.
+-          if (!((globalEnv.contains(declaredTypeConses.get(t).get, apiName)) ||
+-                (globalEnv.contains(apiName, declaredTypeConses.get(t).get))))
+-            multipleDecls = (declaredTypeConses.get(t).get + "." + t,
+-                             apiName + "." + t) :: multipleDecls
+-          }
+-        else {
+-          val kv = (t, apiName)
+-          declaredTypeConses = declaredTypeConses + kv
++      def satisfiesAlso(first: (APIName,ASTNode), name: IdOrOpOrAnonymousName, here: ASTNode): Unit =
++        if ( ! globalEnv.contains(first._1, apiName) && ! globalEnv.contains(apiName, first._1) &&
++             NodeUtil.getSpan(first._2) != NodeUtil.getSpan(here) )
++          multipleDecls = (first._1 + "." + name, apiName + "." + name) :: multipleDecls
++
++      /* The declarations of a kind for whose names a component holds one definition each, a
++       * variable, a trait or an object, a dimension, a unit, each kept with the first exported
++       * API that declares the name.  A function's definitions, several to a name, are told
++       * apart where each is matched, below; an operator method of a trait's opr parameter
++       * is the trait's.
++       */
++      def oneDefinition(declared: Declared, here: Map[IdOrOpOrAnonymousName,ASTNode]): Declared =
++        here.foldLeft(declared) { case (known, (n, d)) => known.get(n) match {
++          case Some(first) => satisfiesAlso(first, n, d); known
++          case None => known + ((n, (apiName, d)))
++        } }
++      def satisfies(d: FnDecl, name: IdOrOpOrAnonymousName, here: ASTNode): Unit =
++        satisfyingFunctions.get(d) match {
++          case null => satisfyingFunctions.put(d, (apiName, here))
++          case first => satisfiesAlso(first, name, here)
+         }
+-      }
+-      for ( d <- toSet(api.dimensions.keySet) ) {
+-        if ( declaredDimensions.keySet.contains(d) )
+-          // If the two matched APIs are related via containment,
+-          // there is no error.
+-          if (!((globalEnv.contains(declaredDimensions.get(d).get, apiName)) ||
+-                (globalEnv.contains(apiName, declaredDimensions.get(d).get))))
+-            multipleDecls = (declaredDimensions.get(d).get + "." + d,
+-                             apiName + "." + d) :: multipleDecls
+-          else {
+-            val kv = (d, apiName)
+-            declaredDimensions = declaredDimensions + kv
+-          }
+-      }
+-      for ( u <- toSet(api.units.keySet) ) {
+-        if ( declaredUnits.keySet.contains(u) )
+-          // If the two matched APIs are related via containment,
+-          // there is no error.
+-          if (!((globalEnv.contains(declaredUnits.get(u).get, apiName)) ||
+-                (globalEnv.contains(apiName, declaredUnits.get(u).get))))
+-            multipleDecls = (declaredUnits.get(u).get + "." + u,
+-                             apiName + "." + u) :: multipleDecls
+-          else {
+-            val kv = (u, apiName)
+-            declaredUnits = declaredUnits + kv
+-          }
+-      }
++
++      val apiVariables = toSet(api.variables.keySet)
++      // An object without parameters is a variable too, told as a type; a function can
++      // satisfy a variable of an arrow type, below.
++      declaredVariables = oneDefinition(declaredVariables,
++        (for ( v <- apiVariables ; if component.variables.containsKey(v) ;
++               d <- api.variables.get(v) match { case d: JavaDeclaredVariable => Some(d.ast); case _ => None } )
++           yield ((v: IdOrOpOrAnonymousName), (d: ASTNode))).toMap)
++      declaredTypeConses = oneDefinition(declaredTypeConses,
++        toSet(api.typeConses.keySet).map(t => ((t: IdOrOpOrAnonymousName), api.typeConses.get(t).ast.asInstanceOf[ASTNode])).toMap)
++      declaredDimensions = oneDefinition(declaredDimensions,
++        toSet(api.dimensions.keySet).map(d => ((d: IdOrOpOrAnonymousName), (api.dimensions.get(d).ast: ASTNode))).toMap)
++      declaredUnits = oneDefinition(declaredUnits,
++        toSet(api.units.keySet).map(u => ((u: IdOrOpOrAnonymousName), (api.units.get(u).ast: ASTNode))).toMap)
+ 
+       /* From the spec:
+        * "A top-level variable declaration declaring a single variable
+@@ -253,9 +211,11 @@ object ExportChecker {
+                 // no overloading for abstract function declarations for now
+                 val overloadingInComp =
+                   overloadingChecker.coverOverloading(toSet(component.functions.matchFirst(v)))
+-                if ( ! existsMatching(lvalue, overloadingInComp) ) {
+-                  TypeError.b2(overloadingInComp, v);
+-                  missingDecls = lvalue :: missingDecls
++                matching(lvalue, overloadingInComp) match {
++                  case Some(d) => satisfies(d, v, lvalue)
++                  case None =>
++                    TypeError.b2(overloadingInComp, v);
++                    missingDecls = lvalue :: missingDecls
+                 }
+               } else {
+                 TypeError.b2(vsInComp, v);
+@@ -291,7 +251,9 @@ object ExportChecker {
+ // 		System.out.println(fnsInComp)
+ //           }     
+           for ( g <- overloadingInAPI ) {
+-            if ( ! existsMatching(g, overloadingInComp) ) {
++            matching(g, overloadingInComp) match {
++              case Some(d) => satisfies(d, f, g)
++              case None => {
+               // This junk is all here because Scala does not play nice with
+               // the Eclipse debugger.  Since the bug is a Heisenbug, the
+               // offending code is repeated several times to give multiple
+@@ -312,6 +274,7 @@ object ExportChecker {
+                    overloadingChecker.coverOverloading(compFns)
+               TypeError.b0();
+               missingDecls = g :: missingDecls
++              }
+             }
+           }
+           
+@@ -477,23 +440,15 @@ object ExportChecker {
+     errors
+   }
+   
+-  private def existsMatching(g: FnDecl, set: Set[FnDecl]): Boolean = {
+-    for ( f <- set ) {
+-      if ( equalFnHeaders(g.getHeader, f.getHeader, false) )
+-        return true
+-    }
+-    false
+-  }
++  /* The declaration of set that satisfies the api's function g, if any. */
++  private def matching(g: FnDecl, set: Set[FnDecl]): Option[FnDecl] =
++    set.find(f => equalFnHeaders(g.getHeader, f.getHeader, false))
+ 
+-  // Invariant: The first argument g has an arrow type.
+-  private def existsMatching(g: LValue, set: Set[FnDecl]): Boolean = {
++  /* The same for g, a variable of an arrow type that a function satisfies. */
++  private def matching(g: LValue, set: Set[FnDecl]): Option[FnDecl] = {
+     val arrow = g.getIdType.unwrap.asInstanceOf[ArrowType]
+-    for ( f <- set ) {
+-      if ( equalTypes(arrow.getDomain, NodeUtil.getParamType(f)) &&
+-           equalTypes(arrow.getRange, f.getHeader.getReturnType.unwrap) )
+-        return true
+-    }
+-    false
++    set.find(f => equalTypes(arrow.getDomain, NodeUtil.getParamType(f)) &&
++                  equalTypes(arrow.getRange, f.getHeader.getReturnType.unwrap))
+   }
+ 
+   private def getMessage(n: ASTNode) =

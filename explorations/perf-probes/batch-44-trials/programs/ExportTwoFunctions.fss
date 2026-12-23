@@ -1,0 +1,10 @@
+(* Two exported apis declare a function of one name, and two functions of the component satisfy them, one each: accepted. *)
+component ExportTwoFunctions
+export { ExportTwoFunctionsA, ExportTwoFunctionsB }
+
+trait Square extends Object excludes Cube end
+trait Cube extends Object end
+area(s: Square): ZZ32 = 1
+area(c: Cube): ZZ32 = 2
+
+end
