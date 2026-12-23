@@ -7,7 +7,7 @@
 | row | test |
 |---|---|
 | R-757 | `Store.testAnEditThatWasTypecheckedFirstIsCompiled` |
-| R-1540 | `compiler/codegen/ComponentFactsJUTest.testTheCheckOfAnAskedComponentServesItsCompileAndChangesNoOther`: a component's code is the same with the others' facts there and without. The library's own class files: `explorations/coordinator/evidence/climb-batch-44-rehearsal.md`, "What ran on the tree" |
+| R-1540 | `compiler/codegen/ComponentFactsJUTest.testTheCheckOfAnAskedComponentServesItsCompileAndChangesNoOther`: a component's code is the same with the others' facts there and without. The library's own class files: a link from an empty folder and the library order give the same 581 (`REPORT.md`, "3. The tests") |
 | R-1576 | `compiler/codegen/ComponentFactsJUTest.testANumeralIsTheConstantOfTheSourcesAsTheyStand` |
 | R-1611 | the same |
 | R-1612 | `Store.testTheLastCompiledOfTwoProgramsOfOneNameIsThere` |
@@ -56,7 +56,7 @@
 - **F-354**: in the title "but for two kinds of generated name" becomes "but for one kind", R-1668's, which rung J closes in this batch; the opened types' numbers start at each component's check (`KindEnv.startOpened`; R-1667 closed). The limit that begins "'Cold' matters" keeps the stack-map frame (R-1610) alone; R-1576, R-1540 and R-1611 go.
 - **F-381**: "and the two class path scripts follow the variable only" becomes "and the class path scripts follow both".
 - **F-404**: nothing of it turns false. The seeding translates no path any more.
-- **F-449**: "that implements an api that `P` imports and has no current analysis" becomes "... and is not in the store". The sentences on `CompilerLibrary`'s other class files in a link (R-1540) and "Neither command looks at the jar ..." up to "... read in the code" go: both look at the jar of what they compile, and by F-589.
+- **F-449**: "that implements an api that `P` imports and has no current analysis" becomes "... and is not in the store". The sentences on `CompilerLibrary`'s other class files in a link (R-1540) and "Neither command looks at the jar ..." up to "... read in the code" go: both look at the jar of what they compile, and by F-589. A link from an empty folder gives the class files of the library order, 581 compared, none differs, and still makes `CompilerSystem` only where the program imports it (`compile-ladder/rung-store-of-components/REPORT.md`, "3. The tests").
 - **F-583**: a compile of a program with a numeral reads no component's tree. It reads the facts of the component that declares the coercion, 132,428 bytes for `CompilerBuiltin`, where its tree has 8,216,885. Seen with `-Dfortress.astio.logfile` on a program with one numeral, against the prelude: five `.tfi` read, no `.tfs`. The entry's times are of the old way and go.
 - **F-588**: in its limits R-1614 and R-1615 go. The code generator reads facts and class headers, not trees.
 - **F-591**: strike the half on `com.sun.fortress.nativeHelpers-*.tfi`: the api of a Java package has no entry. It is made in each run that meets it.

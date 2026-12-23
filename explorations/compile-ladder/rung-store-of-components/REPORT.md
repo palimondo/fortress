@@ -42,7 +42,9 @@ Each fails with the words that NOTES.md, section 6, gives for it. That section a
 | `compiler/codegen/ComponentFactsJUTest` | `Tests run: 3, Failures: 0, Errors: 0` | the nine patches; nothing that it reads changed after |
 | `compiler/desugarer/NumeralCoercionFoldJUTest` | `Tests run: 10, Failures: 0, Errors: 0` | the same |
 
-`library-build.sh` over the emptied caches: "the tree's two libraries stand, asked for in 422 s".
+`library-build.sh` over the emptied caches: "the tree's two libraries stand, asked for in 453 s".
+
+**R-1540, the case that no test holds:** `fortress link` of a small program from an empty folder, against the five compiles of the library order, by `library-same.py prelude=<the tree's caches>,<the folder>`: "library prelude: 581 class files compared, 0 differ". The link makes no `CompilerSystem`, which the program does not import. On the old code 67 of `CompilerLibrary`'s 213 classes differed (the row).
 
 "Checks left" in the rung's section is none. No other change since the patches' own base touches this code: `git diff b991b02e0f 5f8704a944 -- ProjectFortress Library bin build.xml` is empty.
 
@@ -115,6 +117,6 @@ None. "The new component shadows the old one" was false of the implementation fo
 
 ## 10. Defects and rows
 
-- Closed: R-757, R-1540, R-1576, R-1611 to R-1619, R-1667, R-1684, each with its test in `record.md`.
+- To close: R-757, R-1540, R-1576, R-1611 to R-1619, R-1667, R-1684, each with its test in `record.md`.
 - Changed: R-883 (three parses, not four) and R-1225 (a link makes other code, not a changed jar); a note on R-1242.
 - Found and repaired here: sections 5 and 6. No row, since nothing of them is left.
