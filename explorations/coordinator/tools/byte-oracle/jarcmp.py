@@ -2,6 +2,9 @@
 # jarcmp.py [--flip REL]... DIR_A DIR_B : compare every jar under DIR_A with the jar of the same relative path under
 # DIR_B, entry by entry: the set of entry names, then each entry's bytes (zip timestamps and order ignored).
 # A loose .class file (the native wrappers' cache) is compared as a one-entry jar.
+# In a caches folder the jars are those that the names of bytecode_cache/ lead to. The jars of analyzed_cache/, where the
+# code lies, and the links of a linked program's NAME.parts are left out: they are the same jars, and the hash in a jar's
+# own name holds the stamp of the build that made it (repository/Fingerprint.java), so two builds never share one.
 # Prints one line per jar and a total; exits 1 on any difference.
 #
 # --flip REL, the negative control in place: DIR_B's jar (or loose class) at the relative path REL is read with one bit
@@ -19,7 +22,9 @@ if len(args) != 2:
 a, b = args
 def jars(d):
     out = {}
-    for root, _, files in os.walk(d):
+    for root, dirs, files in os.walk(d):
+        if 'bytecode_cache' in dirs and 'analyzed_cache' in dirs: dirs.remove('analyzed_cache')
+        if os.path.basename(root) == 'bytecode_cache': dirs[:] = [x for x in dirs if not x.endswith('.parts')]
         for f in files:
             if f.endswith('.jar') or f.endswith('.class'):
                 p = os.path.join(root, f); out[os.path.relpath(p, d)] = p
