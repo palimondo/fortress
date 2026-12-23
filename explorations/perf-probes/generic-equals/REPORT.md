@@ -43,6 +43,8 @@ Files here: the patches `1-` to `8-`, `marker.patch` (thrown away, section 2), `
 
 The last line's cases are `XXXNumeralBesideAnyWalk` (the exception's own test) and `generatorTest.fss:16`, two values typed `Number`. The rest of what reaches the general `=` there is no pair of number types: a `Tally`, a `Byte` and an `NN8` beside a numeral that the type does not take, where `false` is right, and three comparisons of a program's own objects.
 
+The marker reads the tree as it is, so "none" does not say that no program ever met the ten pairs: eight lines of the team's tests did, six of `testRR32.fss` and two of `expTest.fss`, until the revival wrote their conversions out on 2026-11-07 (`a97d60dc60`; `../../reviews/equality-across-types-2026-12-23.md`, section 1, row 7).
+
 - **The 54 library lines** lay in seven of the fourteen components. All 207 comparisons of those seven are in the record, so each of the 54 is.
 - **The 12 tests.** `IntLiteralValue` was deleted on 2026-11-09 (`3de571bac7`). The other eleven pass under walk. Compiled, `ComparisonAtNaNWalk`, `RationalTest`, `expTest` and `testRR32` compile and pass; the other seven are refused for other constructs, on the base too (`BigNum`: 'Don't know how to compile this kind of FnDecl').
 - **All pairs.** `PairsMatrix.fss` compares all 132 ordered pairs of the twelve types, by `=` and `=/=`, at equal and at unequal values. Both paths give the value's answer at the 56 pairs that have a common type, in both orders, and `false` for `=` at the other ten.
@@ -357,7 +359,7 @@ A series of its own, on top of patches 1, 2, 3, 4 and 6: `7-any-is-one-type.patc
 | **D. Twenty exact declarations** | none for typed numbers | yes for typed numbers; a number typed `Any` only where the compiled dispatch reaches them (F-622) | served | nothing | not built |
 | **E. The general `=` compares two numbers by their exact values** | none | yes, also for the library's numbers typed `Any` or `Number` | served | nothing | **built, patch 8** |
 | **F. The general `=` raises** at two numbers with no common type | none | yes | served | yes: a search in a list of `Any` or `Number` stops at the first number of another type | not built |
-| **G. No general `=`**, as in the compiler's prelude | none | nearly: refused compiled, stopped under walk | served | yes: every `=` of values whose type declares none, and of values typed `Any`; at least 19 places of the library's main component | not built |
+| **G. No general `=`**, as in the compiler's prelude | none | nearly: refused compiled, stopped under walk | served | yes: every `=` of values whose type declares none, and of values typed `Any`; 23 places of the library's main component, each in a generic body (checked since on a copy: `../../reviews/equality-across-types-2026-12-23.md`, section 5) | not built here |
 | **H. `QQ` takes an `RR64` by a coercion**, exact but for NaN and the infinities | none | yes | served | nothing, but `n + x` and `n < x` then run too, in rational arithmetic, unasked | not built |
 | **I. `RR64` takes a `ZZ64` by a coercion** | yes: 2^53 + 1 equals 2.0^53 | yes | served | nothing | not built; P-74 rules it out |
 
