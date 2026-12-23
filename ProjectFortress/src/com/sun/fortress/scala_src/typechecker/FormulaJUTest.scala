@@ -159,6 +159,17 @@ class FormulaJUTest extends TestCase {
     }
   }
   
+  /** An implication that an exception ends, as on a type that no trait table holds, leaves nothing for a later one. */
+  def testImpliesAfterOneThatAnExceptionEnds() = {
+    implicit val analyzer = typeAnalyzer("{trait Aa, trait Bb extends {Aa}}")
+    val ivar = make_InferenceVarType(typeSpan)
+    def below(name: String) = And(Map(ivar -> TPrimitive(Set(), Set(), Set(typ(name)), Set(), Set(), Set())), Map())
+    for (_ <- 1 to 9)
+      try { implies(below("Zz"), below("Aa")); fail("no trait table holds Zz") }
+      catch { case e: RuntimeException => assertTrue("the implication on Zz: " + e, e.getMessage.contains("Not in the trait table")) }
+    assertTrue(implies(below("Bb"), below("Aa")))
+  }
+
   def testReduce(){
     {
       implicit val ta = typeAnalyzer("{}")

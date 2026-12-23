@@ -308,10 +308,10 @@ object Formula{
 
   private def forall[S, T](as: Map[S, T], bs: Map[S,T], pred: (T, T) => Boolean, unit: T): Boolean = {
     stackLevel += 1
-    if (stackLevel == 10) bug("forall stack overflow")
-    val result = (as.keySet ++ bs.keySet).forall(k => pred(as.getOrElse(k, unit), bs.getOrElse(k, unit)))
-    stackLevel -= 1
-    result
+    try {
+      if (stackLevel == 10) bug("forall stack overflow")
+      (as.keySet ++ bs.keySet).forall(k => pred(as.getOrElse(k, unit), bs.getOrElse(k, unit)))
+    } finally stackLevel -= 1
   }
   
   def implies(e1: EFormula, e2: EFormula)(implicit ta: TypeAnalyzer) =
