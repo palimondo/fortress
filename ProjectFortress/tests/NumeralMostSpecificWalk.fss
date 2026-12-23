@@ -68,6 +68,13 @@ nearest(a: ZZ64, b: ZZ32, c: ZZ32): String = "zz32"
 holds(a: NN8, b: ZZ64, c: ZZ64): String = "zz64"
 holds(a: NN8, b: ZZ32, c: ZZ64): String = "zz32"
 
+(* A value that the declaration takes at another type than the numeral gives it none *)
+raised(base: ZZ64, n: AnyIntegral): String = "zz64"
+raised(base: ZZ32, n: AnyIntegral): String = "zz32"
+after(a: ZZ64, n: AnyIntegral, c: ZZ64): String = "zz64"
+after(a: ZZ64, n: AnyIntegral, c: ZZ32): String = "zz32"
+parted[\A, B\](a: A, b: B): String = typecase b of ZZ32 => "zz32"; ZZ64 => "zz64"; else => "other" end
+
 (* No declaration takes the numeral at the value's type but one over Any *)
 narrower(a: Any, b: Any): String = "any"
 narrower(a: ZZ64, b: ZZ32): String = "zz64 zz32"
@@ -123,6 +130,9 @@ run(): () = do
     assert(nearest(w, z, 7), "zz32", "the nearest of two values on the left decides")
     b8: NN8 = 9
     assert(holds(b8, 300, w), "zz64", "a value whose type cannot hold the numeral gives it none")
+    assert(raised(10, w), "zz32", "a value taken at a wider type than its own gives the numeral none")
+    assert(after(w, z, 7), "zz64", "nor does the nearest of two values, and the next one decides")
+    assert(parted(w, 7), "zz32", "nor does a value at another type parameter than the numeral's")
     assert(narrower(w, 5), "zz64 zz32", "no declaration but one over Any takes the numeral at the value's type")
     assert(third(w, 7, 7), "zz64 zz64 any", "one numeral at the value's type, one at Any")
     println("PASS")

@@ -1149,11 +1149,14 @@ trait Functionals { self: STypeChecker with Common =>
    * typedApplication over its args checked without an expected type. A
    * numeral that stands beside a value has the value's type
    * (besideValues), so the call is resolved as the call with a value of that
-   * type in its place. Where the declaration so chosen has a wider type
-   * there, as Any, the numeral goes to the most specific declaration that
-   * its own conversion reaches, or else stays at its default, as with no
-   * value beside it; so it does in a call that no declaration takes with the
-   * numeral at the value's type.
+   * type in its place. The value counts only where the declaration so chosen
+   * takes both at one type (atOneType): the 10 of 10^n does not stand at the
+   * type of an n that the power takes at AnyIntegral. Where it does not
+   * count, and in a call that no declaration takes with the numeral at its
+   * type, the next nearest value decides. Where none does, or where that one
+   * type is wider than the value's, as Any, the numeral goes to the most
+   * specific declaration that its own conversion reaches, or else stays at
+   * its default, as with no value beside it.
    */
   def typedApplicationOfChecked(preCandidates: List[PreAppCandidate],
                                 iargs: List[Expr],
@@ -1164,49 +1167,84 @@ trait Functionals { self: STypeChecker with Common =>
                                 retry: Boolean)
                                (implicit errorFactory: ApplicationErrorFactory)
                                 : Option[(List[AppCandidate], Type)] = {
-    val beside = besideValues(args)
-    // The call with the numerals at the types given, each its nearest value's
-    // that takes it, or its next nearest's.
-    type Places = List[Option[(Type, Expr)]]
+    // The call with the numerals at the types of the values given.
+    type Places = List[Option[Beside]]
     def resolvedWith(checker: Functionals, places: Places) = {
-      val placed = places.map(_.map(_._2))
+      val placed = places.map(_.map(_.numeral))
       checker.resolvedApplication(preCandidates, iargs,
                                   args.zip(placed).map { case (a, p) => p.map(Left(_)).getOrElse(a) },
                                   args.zip(placed).map { case (a, p) => p.flatMap(_ => a.left.toOption) },
                                   context, mOpName, fallBackWithoutContext, retry)
     }
-    def tried(places: Places) =
-      try { resolvedWith(STypeCheckerFactory.makeTryChecker(this), places) } catch { case _: StaticError => None }
+    val results = scala.collection.mutable.Map[List[Option[Type]], Option[(List[AppCandidate], Type)]]()
+    def tried(places: Places) = results.getOrElseUpdate(places.map(_.map(_.valueType)),
+      try { resolvedWith(STypeCheckerFactory.makeTryChecker(this), places) } catch { case _: StaticError => None })
     def sameDeclaration(a: AppCandidate, b: AppCandidate) =
       a.overloading.isDefined && a.overloading.map(_.getUnambiguousName) == b.overloading.map(_.getUnambiguousName)
-    val nearest = (0 until beside.map(_.size).foldLeft(0)(_ max _)).to(LazyList).map(k =>
-                    beside.map(ts => ts.lift(k).orElse(ts.lastOption)))
-    nearest.flatMap(ps => tried(ps).map((ps, _))).headOption match {
-      case Some((places, atValues@(chosen :: _, _))) =>
-        val params = zipWithDomain(args, chosen.arrow.getDomain).map(_._2)
-        val rest = places.zipWithIndex.map { case (p, i) =>
-          p.filterNot { case (t, _) => params.lift(i).exists(u => isSubtype(t, u) && !isSubtype(u, t)) } }
-        if (rest == places) Some(atValues)
-        else tried(rest) match {
-          case r@Some((own :: _, _))
-               if sameDeclaration(own, chosen) || coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
-          case _ => Some(atValues)
-        }
-      case _ => resolvedWith(this, args.map(_ => None))
+    // The call decided with each numeral at the first of the values left to it.
+    @scala.annotation.tailrec
+    def decided(left: List[List[Beside]]): Option[(List[AppCandidate], Type)] = {
+      val places = left.map(_.headOption)
+      val none = places.forall(_.isEmpty)
+      (if (none) None else tried(places)) match {
+        case Some(atValues@(chosen :: _, _)) =>
+          val apart = places.zipWithIndex.map { case (p, i) => p.exists(v => !atOneType(chosen, args, i, v.at)) }
+          if (apart.contains(true))
+            decided(left.zip(apart).map { case (vs, a) => if (a) vs.tail else vs })
+          else {
+            val params = zipWithDomain(args, chosen.arrow.getDomain).map(_._2)
+            val rest = places.zipWithIndex.map { case (p, i) =>
+              p.filterNot(v => params.lift(i).exists(u => isSubtype(v.valueType, u) && !isSubtype(u, v.valueType))) }
+            if (rest == places) Some(atValues)
+            else tried(rest) match {
+              case r@Some((own :: _, _))
+                   if sameDeclaration(own, chosen) || coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
+              case _ => Some(atValues)
+            }
+          }
+        case _ if left.exists(_.size > 1) => decided(left.map(vs => if (vs.size > 1) vs.tail else vs))
+        case _ => resolvedWith(this, args.map(_ => None))
+      }
     }
+    decided(besideValues(args))
   }
 
   /**
-   * For each argument that is a numeral, the types of the values beside it
-   * that take it, each with the numeral converted into it, none twice: those
-   * on its left first, then those on its right, the nearest first. A value's
+   * Whether the candidate takes the args at positions i and j at one type: at
+   * two parameters of one type, a type parameter of the declaration's own
+   * being the same type only as itself, or at self and at a parameter whose
+   * type lies below the trait that declares the method, as at
+   * =(self, other: T) in Equality[\T\].
+   */
+  private def atOneType(c: AppCandidate, args: List[Either[Expr, FnExpr]], i: Int, j: Int): Boolean = {
+    def paramsOf(domain: Type) = zipWithDomain(args, domain).map(_._2).lift
+    val own = ownParams(schema(c))
+    def ownAt(k: Int) = paramsOf(schema(c).getDomain)(k).collect { case v: VarType if own(v.getName) => v.getName }
+    def below(t: Type, u: Type) = u match {
+      case s: TraitSelfType => isSubtype(t, s.getNamed)
+      case _ => false
+    }
+    if (ownAt(i).isDefined || ownAt(j).isDefined) ownAt(i) == ownAt(j)
+    else (paramsOf(c.arrow.getDomain)(i), paramsOf(c.arrow.getDomain)(j)) match {
+      case (Some(t), Some(u)) => isSubtype(t, u) && isSubtype(u, t) || below(t, u) || below(u, t)
+      case _ => true
+    }
+  }
+
+  /** A value beside a numeral in a call: its position, the type of it that takes the numeral, and the numeral so converted. */
+  private case class Beside(at: Int, valueType: Type, numeral: Expr)
+
+  /**
+   * For each argument that is a numeral, the values beside it whose types
+   * take it: those on its left first, then those on its right, the nearest
+   * first. A value's
    * type is its own, or, where that declares no coercion from a numeral, the
    * one narrowest above it that does. A value of a type that takes no
    * numeral, as Any, Number or a type parameter, fixes none. A constant that
    * the fold wrote, and a join whose every result is a numeral, stand as a
    * numeral does.
    */
-  private def besideValues(args: List[Either[Expr, FnExpr]]): List[List[(Type, Expr)]] = {
+  private def besideValues(args: List[Either[Expr, FnExpr]]): List[List[Beside]] = {
     def isNumeral(a: Either[Expr, FnExpr]) = a match {
       case Left(e) => foldedConstant(e) || resultLeaves(e).forall(NumeralConversion.isNumeral)
       case _ => false
@@ -1229,10 +1267,8 @@ trait Functionals { self: STypeChecker with Common =>
     if (!numerals.contains(true) || !numerals.contains(false)) return args.map(_ => Nil)
     args.zipWithIndex.map {
       case (Left(e), i) if numerals(i) =>
-        val found = ((i - 1 to 0 by -1) ++ (i + 1 until args.size)).toList.filterNot(numerals(_)).
-                      flatMap(j => args(j).left.toOption.flatMap(takes(_, e)))
-        found.foldLeft(List[(Type, Expr)]())((ts, t) =>
-          if (ts.exists(u => isSubtype(u._1, t._1) && isSubtype(t._1, u._1))) ts else ts :+ t)
+        ((i - 1 to 0 by -1) ++ (i + 1 until args.size)).toList.filterNot(numerals(_)).
+          flatMap(j => args(j).left.toOption.flatMap(takes(_, e)).map { case (t, c) => Beside(j, t, c) })
       case _ => Nil
     }
   }

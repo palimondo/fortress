@@ -92,9 +92,9 @@ scientificHelper(number:RR64):String = do
         sign = if power >= 0 then "+" else "-" end
         tens = |\(|power|)/|
         if number < 1 AND number > -1 then
-            ((padRight((number 10.0^(-power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
+            ((padRight((number 10^(-power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
         else
-            ((padRight((number / 10.0^(power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
+            ((padRight((number / 10^(power))"",'0',8))[0#8]) "e" sign "" padLeft(tens"",'0',2)
         end
     end
 end

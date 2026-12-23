@@ -166,6 +166,18 @@ run(): () = do
   assert(shown(cTwo^7), "128 : NN8", "NN8 2^7")
   assert(overflows(fn () => cTwo^8), "NN8 2^8 raises")
   assert(shown(dTwo^bTwo), "4 : NN16", "NN16 2 to the ZZ16 2")
+  aFive: ZZ8 = 5
+  a7: ZZ8 = 7
+  n2: ZZ64 = 2
+  n40: ZZ64 = 40
+  threeHalves: RR64 = 1.5
+  assert(shown(10^aFive), "100000 : ZZ32", "a numeral to a ZZ8 power stands at its default")
+  assert(shown(10^n2), "100 : ZZ32", "a numeral to a ZZ64 power stands at its default")
+  assert(shown(threeHalves 10^n2), "150.0 : RR64", "an RR64 times that power")
+  assert(shown(threeHalves / 10^n2), "0.015 : RR64", "an RR64 over that power")
+  assert(overflows(fn () => 2^n40), "2 to the ZZ64 40 raises at ZZ32")
+  assert(shown(1 LSHIFT a7), "128 : ZZ32", "a numeral shifted by a ZZ8 stands at its default")
+  assert(shown(1 LSHIFT n40), "1099511627776 : ZZ64", "a numeral shifted by a ZZ64, at which ZZ64 declares its count")
   assert(shown(cMax GCD c15), "15 : NN8", "NN8 255 GCD 15")
   assert(shown(c16 LCM c15), "240 : NN8", "NN8 16 LCM 15")
   assert(overflows(fn () => cMax LCM cTwo), "NN8 255 LCM 2 raises")

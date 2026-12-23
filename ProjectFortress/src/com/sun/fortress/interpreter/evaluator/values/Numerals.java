@@ -862,39 +862,36 @@ public final class Numerals {
         return plain(v);
     }
 
+    /** A value beside a numeral in a call: its position, and the type of it that takes the numeral. */
+    static final class Beside {
+        final int at;
+        final FType type;
+        Beside(int at, FType type) {
+            this.at = at;
+            this.type = type;
+        }
+    }
+
     /**
-     * The types at which the numerals among args stand beside values, as the
-     * checker finds them (Functionals.besideValues): first each numeral at
-     * the type of the nearest value that takes it, those on its left before
-     * those on its right, then each at the type of the next nearest, or of
-     * its last where it has no more; null for an argument that is no numeral
-     * or stands beside no such value.  Empty where none does.  A value's type
+     * For each of args that is a numeral, the values beside it whose types
+     * take it, as the checker finds them (Functionals.besideValues): those on
+     * its left before those on its right, the nearest first.  A value's type
      * is its own, or, where that declares no coercion from a numeral, the
      * one narrowest above it that does.  ownCoercion[0] is set where the
      * answer rests on a program's own coercion (ownCoercionFrom).
      */
-    static List<FType[]> besideValues(List<FValue> args, boolean[] ownCoercion) {
+    static List<List<Beside>> besideValues(List<FValue> args, boolean[] ownCoercion) {
         int n = args.size();
-        List<List<FType>> types = new ArrayList<List<FType>>(n);
-        int most = 0;
+        List<List<Beside>> res = new ArrayList<List<Beside>>(n);
         for (int i = 0; i < n; i++) {
-            List<FType> ts = new ArrayList<FType>();
-            types.add(ts);
+            List<Beside> values = new ArrayList<Beside>();
+            res.add(values);
             if (!isNumeral(args.get(i))) continue;
             for (int k = 1; k < n; k++) {
-                FType t = taking(args.get(k <= i ? i - k : k), args.get(i), ownCoercion);
-                if (t != null && !ts.contains(t)) ts.add(t);
+                int j = k <= i ? i - k : k;
+                FType t = taking(args.get(j), args.get(i), ownCoercion);
+                if (t != null) values.add(new Beside(j, t));
             }
-            most = Math.max(most, ts.size());
-        }
-        List<FType[]> res = new ArrayList<FType[]>(most);
-        for (int k = 0; k < most; k++) {
-            FType[] at = new FType[n];
-            for (int i = 0; i < n; i++) {
-                List<FType> ts = types.get(i);
-                if (!ts.isEmpty()) at[i] = ts.get(Math.min(k, ts.size() - 1));
-            }
-            res.add(at);
         }
         return res;
     }
@@ -1038,7 +1035,7 @@ public final class Numerals {
      * The name of the type parameter of sps that the declared type ty is as
      * a whole, or null.
      */
-    private static String wholeTypeParam(Type ty, List<StaticParam> sps) {
+    static String wholeTypeParam(Type ty, List<StaticParam> sps) {
         if (!(ty instanceof VarType)) return null;
         String n = NodeUtil.nameString(((VarType) ty).getName());
         for (StaticParam sp : sps) if (NodeUtil.isTypeParam(sp) && NodeUtil.getName(sp).equals(n)) return n;
