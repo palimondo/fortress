@@ -1,0 +1,15 @@
+component PairArrow
+export Executable
+show(x: Any): String =
+  typecase x of
+    (ZZ32, ZZ32) => "a pair"
+    ZZ32 => "a ZZ32"
+    else => "other"
+  end
+run(): () = do
+  println("REACHED")
+  p = (1, 2)
+  h: Any -> String = show
+  println(h(p))
+end
+end

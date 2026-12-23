@@ -1,0 +1,19 @@
+component PairPrint
+import List.{...}
+export Executable
+show(x: Any): String =
+  typecase x of
+    (ZZ32, ZZ32) => "a pair"
+    ZZ32 => "a ZZ32"
+    else => "other"
+  end
+g[\T\](x: T): String = show(x)
+run(): () = do
+  println("REACHED")
+  println(<|(1, 2), (3, 4)|>[1])
+  p = (1, 2)
+  println(p)
+  println(show(p))
+  println(g(p))
+end
+end

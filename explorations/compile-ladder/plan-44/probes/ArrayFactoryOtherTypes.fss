@@ -1,0 +1,16 @@
+component ArrayFactoryOtherTypes
+export Executable
+object Own(k: ZZ32) end
+run(): () = do
+  a = array[\Any\](2)
+  a[0] := 1
+  assert(instanceOf[\AnyVector\](a), false, "an array of Any is no vector")
+  e = array1[\Number, 2\]()
+  assert(instanceOf[\AnyVector\](e), false, "an array of Number is no vector")
+  o = array1[\Own, 2\]()
+  assert(instanceOf[\AnyVector\](o), false, "an array of a program's own type is no vector")
+  p = array1[\(ZZ32, ZZ32), 2\]()
+  assert(instanceOf[\AnyVector\](p), false, "an array of pairs is no vector")
+  println("PASS")
+end
+end

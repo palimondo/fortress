@@ -1,0 +1,17 @@
+component ManySizes
+export Executable
+touch(k: ZZ32): ZZ32 = do
+  a = array[\RR64\](k)
+  a[0] := 1.0
+  |a|
+end
+run(): () = do
+  var s: ZZ32 := 0
+  var k: ZZ32 := 1
+  while k <= 100 do
+    s := s + touch(k)
+    k := k + 1
+  end
+  println("sum " s)
+end
+end

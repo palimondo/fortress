@@ -1,0 +1,22 @@
+component PairMethod
+export Executable
+show(x: Any): String =
+  typecase x of
+    (ZZ32, ZZ32) => "a pair"
+    ZZ32 => "a ZZ32"
+    else => "other"
+  end
+trait T
+  n(x: Any): String
+end
+object O extends T
+  m(x: Any): String = show(x)
+  n(x: Any): String = show(x)
+end
+run(): () = do
+  println("REACHED")
+  p = (1, 2)
+  t: T = O
+  println(t.n(p))
+end
+end
