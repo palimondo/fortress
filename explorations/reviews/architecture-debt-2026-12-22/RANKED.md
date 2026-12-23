@@ -1,6 +1,33 @@
-<!-- The one ranked list of the compiled path's technical debt, made from the four reviews beside it (checker.md, codegen.md, runtime.md, phases.md), from which the curator decides what the next batch holds: 22 items by worth, each with its cost, size and place in the order; one proposal of a fixed batch of 18 rungs in three runs; the three questions left for him; then each item's evidence as checked in the code, its design, what the reviews disagreed on and which held, the order beside the plan, and the dead code as one item. Written on 2026-12-22 by an Opus worker at the coordinator's brief, on the code of `e95e207f4e` (run 3 of climb batch 42; run 4 has not landed). Read only: nothing was built, and the one program run is a count over an existing jar. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. -->
+<!-- The one ranked list of the compiled path's technical debt, made from the four reviews beside it (checker.md, codegen.md, runtime.md, phases.md), from which the curator decides what the next batch holds: 22 items by worth, each with its cost, size and place in the order; one proposal of a fixed batch of 18 rungs in three runs; the three questions left for him; then each item's evidence as checked in the code, its design, what the reviews disagreed on and which held, the order beside the plan, and the dead code as one item. Its first section says what has landed, been decided or been probed since, and which items climb batch 44 takes. Written on 2026-12-22 by an Opus worker at the coordinator's brief, on the code of `e95e207f4e` (run 3 of climb batch 42); brought up to date on 2026-12-23. Read only: nothing was built, and the one program run is a count over an existing jar. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. -->
 
 # The compiled path's technical debt, ranked
+
+## Where the list stands, 2026-12-23
+
+**Decided by the curator**
+
+- **The order.** The next batch, climb batch 44, holds the finished pieces and about ten repairs with a known cause ("Yes.", 19:05 UTC on 12-23). This clean-up comes after it, as a batch of its own, and before the unboxing work (P-33). So question 1 of section 3 is answered: neither the 18 rungs nor the core of 13 comes next.
+- **The team's code is not deleted for want of a caller** (P-210). Item 22, rung 3 and section 9 are read so: a piece goes only where its idea lives on in what replaced it, and the list then says where. What the revival wrote and nobody calls may go. The first try, 19 files that climb batch 43 deleted, was undone by the curator's order (`54323c51ee`); what each of 17 of them was for is in `../unused-files-harvest-2026-12-23.md`.
+- **Clean builds stand in for nothing** (P-211), which holds for the cache repairs of items 5 and 21b.
+
+**Landed since**
+
+- Item 2, its first step, by climb batch 43 (`5e3fcaed6d`): the ten slow lines. The first array of a new length takes about 60 ms, not 112 (F-624). Its other two steps, the first error of a failed class and the array factories, are in climb batch 44.
+- Item 3, one of its rows: a compiled call reaches a functional method and a generic declaration of another component, decided by one function (`75f4ac8e29`; R-1307, R-1635). The choice is still not written on the tree.
+- The checker's slowdown: four patches of `../../perf-probes/checker-library-growth/REPORT.md` (`b82bca83f0`), which this list left open.
+
+**In climb batch 44, by its plan**
+
+- Item 1, the tool that reads the class files, in run 1.
+- Item 5 with 21b, by the disk caches: a component publishes its facts, and each entry says what it was made from. The probe that rung 10 asked for is done (`../../perf-probes/component-summary/REPORT.md`): the facts are taken from the tree that the code generator is handed, after the check and the desugaring. This settles "When is the summary made?" in section 6.
+- The first step of item 14: the choice of a declaration becomes a module of its own, with the checker's speed (`../../perf-probes/rational-compile/REPORT.md`).
+- R-1602, R-1603 and R-1067, which the list gives to rungs 8, 17 and 5, as repairs of their own in run 2, and R-1495.
+
+**Still open**
+
+- Two probes before the clean-up is planned: rung 15 (the form that an expression leaves) and rung 18 (the compact names).
+- Questions 2 and 3 of section 3, for the curator before the rungs that need them: may a native operation keep its own form in the tree, and is an array's length part of its class when only the running program knows it (P-85).
+- Everything else below stands as it was found on 12-22. Climb batches 42d and 43 have moved the line numbers.
 
 ## 0. The words used
 
@@ -275,7 +302,7 @@ This is no rung of its own. It widens the first rung of the unboxing work, C1.
 | **How large is it?** | Checker: 1 rung for the record and all searches. Code generator: 2.5. | **2.5**, with half a rung for the record. The searches are 513 lines, and the one function that answers them has to be built. |
 | **Does a method call on a value of type `T` wait for that record?** | Run time: yes, and 1 rung. | **No, and about 0.5.** The code generator already finds the trait that has the method, in `typeVariableMethodOwner` (`CodeGen.java:9088`), but only for a method with static arguments of its own (`:8792`). Widening that test is the repair. This is read, not run. |
 | **Where does a numeral's constant come from?** | Code generator: from the table of representations, by the type. Phases: from the component's published conversion, and it asks whether the table could serve. | **From the published conversion.** P-174 has every number type take a numeral through its conversion, "the library's too", and P-176 has the compiler fold it. A table row would state the library's rule a second time. |
-| **When is the summary made?** | Phases: from the tree before the check. | **Open: the probe settles it.** Today's evaluation reads types that the checker wrote. |
+| **When is the summary made?** | Phases: from the tree before the check. | **After the check, the desugaring and the rewriting of overloaded names**, from the tree that the code generator is handed: before the check, 42 of 450 bodies can be read (`../../perf-probes/component-summary/REPORT.md`). |
 | **How is `case` rewritten?** | Checker: with typed nodes, after the check. Phases: before the check, or with its own types. | **After the check, with its own types.** The checker picks `=` or `IN` for each clause from the types (`Functionals.scala:2657-2715`), so an earlier rewrite would lose the choice. |
 | **How urgent is the plan of a class's methods?** | The review of 14 December: a clean-up that no unboxing rung needs. Code generator: before C2a. Checker: its half before the rung for stamped classes, L3a. | **Before C2a, if the batch has room.** The earlier review rested on one writer of forwarders, and there are seven. |
 | **Is the helpers' test needed before the native template?** | Run time: yes, since the code generator will then write the operation in the helper's place. | **No.** The unboxing design writes a call of the same helper, and says "no table of opcodes" (`01-table-and-codegen.md`, section 5). The test is worth having at any time. |
