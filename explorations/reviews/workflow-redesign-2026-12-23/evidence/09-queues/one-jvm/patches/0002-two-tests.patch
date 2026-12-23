@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:08:39 +0000
+Subject: [PATCH 2/5] Two tests of what one compile gives after another: an api
+ of the same name in another folder, and the names of opened types (R-1667)
+
+Both are red until the repair of the disk caches is in the tree, or the small cure of the next commit. Edits the
+original tree.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../codegen/NeighbourCompilesJUTest.java      | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java
+index ce769d86de..4353f06cba 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java
+@@ -96,6 +96,29 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
+             assertTrue("the bytes of " + name, before.get(name).equals(after.get(name)));
+     }
+ 
++    public void testAnApiOfTheSameNameInAnotherFolder() throws Throwable {
++        write("one/NbTwin.fsi", "api NbTwin\n  f(x: ZZ32): ZZ32\nend\n");
++        write("two/NbTwin.fsi", "api NbTwin\n  g(x: ZZ32): ZZ32\nend\n");
++        String use = "component NbUseNAME\nimport NbTwin.{...}\nexport Executable\nrun(): () = println(NAME(1))\nend\n";
++        assertEquals("the program that reads the first api", "0:", compile(write("one/NbUsef.fss", use.replace("NAME", "f"))));
++        assertEquals("the program that reads the second api", "0:", compile(write("two/NbUseg.fss", use.replace("NAME", "g"))));
++    }
++
++    public void testTheNamesOfOpenedTypesAndSizes() throws Throwable {
++        File src = write("NbOpened.fss", program("NbOpened",
++            "trait Foo\n  mark(): ZZ32\nend\nobject FooOne extends Foo\n  mark(): ZZ32 = 7\nend\n" +
++            "trait AnyBox comprises { Box[\\E\\] } where [\\E\\] { E extends Foo }\nend\n" +
++            "object Box[\\E extends Foo\\](item: E) extends AnyBox\n  get(): E = item\nend\n" +
++            "mkBox(): AnyBox = Box[\\FooOne\\](FooOne)\n" +
++            "ofBox[\\E extends Foo\\](b: Box[\\E\\]): ZZ32 = b.get().mark()\n" +
++            "inBox[\\E extends Foo\\](b: Box[\\E\\]): E = b.get()\n" +
++            "rank(x: Foo): ZZ32 = x.mark()\nrank(x: FooOne): ZZ32 = 2\n" +
++            "run(): () = println(ofBox(mkBox()) + rank(inBox(mkBox())))\n"));
++        Map<String, String> before = made(src);
++        assertTrue("a class of the jar names an opened type", before.toString().contains("E#"));
++        assertSame(before, made(src));
++    }
++
+     public void testARefusedVarianceAnnotation() throws Throwable {
+         File good = write("NbInvariant.fss", program("NbInvariant", RUN));
+         Map<String, String> before = made(good);

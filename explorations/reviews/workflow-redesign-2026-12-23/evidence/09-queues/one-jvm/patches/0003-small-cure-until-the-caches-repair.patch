@@ -1,0 +1,181 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:08:40 +0000
+Subject: [PATCH 3/5] A small cure of the two leaks that the repair of the disk
+ caches cures at the root (R-1667 is one)
+
+The memory of apis and components holds the source's path beside the name, and a unit's check numbers the types and
+sizes that it opens from the first. The repair of the disk caches replaces this commit: a tree that has it leaves this
+one out. Edits the original tree.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../compiler/phases/TypeCheckPhase.java       |  1 +
+ .../repository/CacheBasedRepository.java      | 42 +++++++++++++++----
+ .../scala_src/typechecker/Formula.scala       |  2 +
+ .../typechecker/staticenv/KindEnv.scala       | 11 ++++-
+ 4 files changed, 46 insertions(+), 10 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java b/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java
+index 9ecd878a4e..3d122454cc 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java
+@@ -32,6 +32,7 @@ public class TypeCheckPhase extends Phase {
+     public AnalyzeResult execute() throws StaticError {
+         Debug.debug(Debug.Type.FORTRESS, 1, "Start phase TypeCheck");
+         AnalyzeResult previous = parentPhase.getResult();
++        com.sun.fortress.scala_src.typechecker.staticenv.KindEnv.startOpened();
+         com.sun.fortress.scala_src.useful.SNodeUtil.startFreshNames();
+ 
+         IndexBuilder.ApiResult apiIndex = IndexBuilder.buildApis(previous.apiIterator(), this.env, lastModified);
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java b/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
+index b6d7c72cd9..45b236625e 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/CacheBasedRepository.java
+@@ -49,7 +49,31 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+             new BATree<APIName, ComponentIndex>(NodeComparator.apiNameComparer);
+ 
+     protected final String pwd;
+-    
++
++    /* The folder that each api and component in memory came from: two folders can each hold one of one name, and the
++     * memory holds the last one asked for.  The repair of the disk caches, which keys the memory by an entry's file,
++     * replaces this. */
++    private final Map<APIName, String> apiPlaces = new HashMap<APIName, String>();
++    private final Map<APIName, String> componentPlaces = new HashMap<APIName, String>();
++
++    private ApiIndex apiInMemory(APIName name, String sourcePath) {
++        return sourcePath.equals(apiPlaces.get(name)) ? apis.get(name) : null;
++    }
++
++    private ComponentIndex componentInMemory(APIName name, String sourcePath) {
++        return sourcePath.equals(componentPlaces.get(name)) ? components.get(name) : null;
++    }
++
++    private void keep(APIName name, ApiIndex api, String sourcePath) {
++        apis.put(name, api);
++        apiPlaces.put(name, sourcePath);
++    }
++
++    private void keep(APIName name, ComponentIndex component, String sourcePath) {
++        components.put(name, component);
++        componentPlaces.put(name, sourcePath);
++    }
++
+     public CacheBasedRepository(String _pwd) {
+         pwd = _pwd;
+     }
+@@ -63,7 +87,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+     }
+ 
+     public ApiIndex getApi(APIName name, String sourcePath) throws FileNotFoundException, IOException {
+-        ApiIndex ci = apis.get(name);
++        ApiIndex ci = apiInMemory(name, sourcePath);
+         if (ci != null) return ci;
+         String s = apiFileName(name, sourcePath);
+ 
+@@ -77,12 +101,12 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         }
+         ci = (ApiIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
+                                                               f.lastModified(), true);
+-        apis.put(name, ci);
++        keep(name, ci, sourcePath);
+         return ci;
+     }
+ 
+     public ComponentIndex getComponent(APIName name, String sourcePath) throws FileNotFoundException, IOException {
+-        ComponentIndex ci = components.get(name);
++        ComponentIndex ci = componentInMemory(name, sourcePath);
+         if (ci != null) return ci;
+         String s = compFileName(name, sourcePath);
+ 
+@@ -96,7 +120,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         }
+         ci = (ComponentIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
+                                                                     f.lastModified(), false);
+-        components.put(name, ci);
++        keep(name, ci, sourcePath);
+         return ci;
+ 
+     }
+@@ -106,7 +130,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         checkName(name, ast);
+ 
+         Debug.debug(Debug.Type.REPOSITORY, 2, "Api ", name, " created at ", def.modifiedDate());
+-        apis.put(name, def);
++        keep(name, def, sourcePath);
+ 
+         try {
+             ASTIO.writeJavaAst(ast, apiFileName(ast.getName(), sourcePath));
+@@ -129,7 +153,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         checkName(name, ast);
+         Debug.debug(Debug.Type.REPOSITORY, 2, "addComponent: Component ", name, " created at ", def.modifiedDate());
+         // Cache component for quick retrieval.
+-        components.put(name, def);
++        keep(name, def, sourcePath);
+ 
+         try {
+             ASTIO.writeJavaAst(ast, compFileName(ast.getName(), sourcePath));
+@@ -165,7 +189,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+     public long getModifiedDateForApi(ApiGraphNode node) throws FileNotFoundException {
+         APIName name = node.getName();
+         String sourcePath = node.getSourcePath();
+-        ApiIndex i = apis.get(name);
++        ApiIndex i = apiInMemory(name, sourcePath);
+ 
+         if (i != null) {
+             Debug.debug(Debug.Type.REPOSITORY, 2, "Cached modified date for api ", name, " is ", i.modifiedDate());
+@@ -181,7 +205,7 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
+         APIName name = node.getName();
+         String sourcePath = node.getSourcePath();
+ 
+-        ComponentIndex i = components.get(name);
++        ComponentIndex i = componentInMemory(name, sourcePath);
+         if (i != null) {
+             Debug.debug(Debug.Type.REPOSITORY,
+                         2,
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
+index 699a01d719..1aa0e39ffc 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
+@@ -149,6 +149,8 @@ object Formula{
+   def openedSizeName(where: String): String = where + openedSizeMark + openedSizes.incrementAndGet
+   // How many sizes have been opened so far: a computation that opens one is not repeated by a memo.
+   def openedSizeCount: Int = openedSizes.get
++  // KindEnv.startOpened alone, with the bounds of the names.
++  private[typechecker] def startOpenedSizes(): Unit = openedSizes.set(0)
+   def isOpenedSize(e: IntExpr): Boolean = e match {
+     case r: IntRef => r.getName.getText.contains(openedSizeMark)
+     case _ => false
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+index 875c15be17..cba94f0e5b 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+@@ -16,6 +16,7 @@ import com.sun.fortress.compiler.WellKnownNames
+ import com.sun.fortress.nodes._
+ import com.sun.fortress.nodes_util.{NodeFactory => NF}
+ import com.sun.fortress.scala_src.nodes._
++import com.sun.fortress.scala_src.typechecker.Formula
+ import com.sun.fortress.scala_src.useful.Lists._
+ import com.sun.fortress.scala_src.useful.Options._
+ import com.sun.fortress.useful.NI
+@@ -217,9 +218,17 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
+   /* The types opened from values (TypeAnalyzer.openWhereSizes), each a fresh
+    * name (Formula.openedSizeName) bound as its where-clause binding bounds it
+    * at the trait's static arguments. A name is registered once and never
+-   * rebound, so an answer that reads its bound depends on the name alone. */
++   * rebound in a component's check and the making of its code, so an answer
++   * that reads its bound depends on the name alone. */
+   private val opened = new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()
+ 
++  /** A unit's check starts with nothing opened, since a component's class files hold the names. The repair of the
++   *  disk caches replaces this. */
++  def startOpened(): Unit = {
++    Formula.startOpenedSizes()
++    opened.clear()
++  }
++
+   def registerOpened(id: Id, sp: StaticParam): Unit = opened.put(id.getText, KindBinding(id, sp))
+ 
+   def lookupOpened(x: Name): Option[KindBinding] = x match {

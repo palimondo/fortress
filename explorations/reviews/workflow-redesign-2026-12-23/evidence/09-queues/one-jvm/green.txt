@@ -1,0 +1,22 @@
+# green.txt: the tests on the branch, each class in one JVM
+.  testAnApiOfTheSameNameInAnotherFolder(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheNamesOfOpenedTypesAndSizes(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testARefusedVarianceAnnotation(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testARefusedJavaImport(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheWrappersOfAJavaImport(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheSwitchesOfAnotherCommand(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheNotesOfARefusedObject(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheNotesOfARefusedGenericMethod(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheNamesOfARefusedOverloading(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheOrderOfAnOverloadedNamesTypes(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheParseAfterACompile(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+.  testTheClassesOfAComponentWhoseJarIsGone(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+Time: 70.329
+OK (12 tests)
+
+.  testAFolderBesideTheTreeWithItsNameAtTheStart(com.sun.fortress.compiler.codegen.SiblingFolderJUTest) OK
+Time: 5.839
+OK (1 test)
+
+# The .test files of the 46 programs of compiler_tests/ whose messages the repairs change, by fortress junit:
+OK (46 tests)

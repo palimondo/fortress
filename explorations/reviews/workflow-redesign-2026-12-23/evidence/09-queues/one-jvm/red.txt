@@ -1,0 +1,101 @@
+# red.txt: the tests on the code of 6ce47c180b, each in a JVM of its own; stack frames left out, lines cut
+
+## testAnApiOfTheSameNameInAnotherFolder
+.F  testAnApiOfTheSameNameInAnotherFolder(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testAnApiOfTheSameNameInAnotherFolder(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.ComparisonFailure: the program that reads the second api expected:<0:> but was:<-1:/home/user/fortress-step7/tmp/jt/NeighbourCompilesJUTest-13365
+    Variable g is not defined.
+File NbUseg.fss has 1 error.
+>
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testTheNamesOfOpenedTypesAndSizes
+.F  testTheNamesOfOpenedTypesAndSizes(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheNamesOfOpenedTypesAndSizes(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.AssertionFailedError: the bytes of NbOpened.class
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testARefusedVarianceAnnotation
+.F  testARefusedVarianceAnnotation(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testARefusedVarianceAnnotation(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.ComparisonFailure: the compile's exit code and messages expected:<0:> but was:<-1:/home/user/fortress-step7/tmp/jt/NeighbourCompilesJUTest-1341161615738
+    Type error: static parameter T is declared to be covariant but appears in a contravariant position
+File NbInvariant.fss has 1 error.
+>
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testARefusedJavaImport
+.F  testARefusedJavaImport(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testARefusedJavaImport(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.ComparisonFailure: a program that imports another class of the package expected:<0:> but was:<-1:java.lang.Error: No Fortress type (yet) for foreign Java type d
+java.lang.Error: No Fortress type (yet) for foreign Java type descriptor 'Lcom/sun/fortress/compiler/codegen/NbRefusedHelper;'
+File NbJavaGood.fss has 1 error.
+>
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testTheWrappersOfAJavaImport
+.F  testTheWrappersOfAJavaImport(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheWrappersOfAJavaImport(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.AssertionFailedError: the wrapper that the same compile writes later in the JVM: /home/user/fortress-step7/tmp/ju-base/nativewrapper_cache/native/com/sun/
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testTheSwitchesOfAnotherCommand
+.E  testTheSwitchesOfAnotherCommand(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheSwitchesOfAnotherCommand(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)java.lang.Error: The Java version of the type checker is gone now.
+Tests run: 1,  Failures: 0,  Errors: 1
+
+## testTheNotesOfARefusedObject
+.F  testTheNotesOfARefusedObject(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheNotesOfARefusedObject(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.AssertionFailedError: the notes before it: -1:/home/user/fortress-step7/tmp/jt/NeighbourCompilesJUTest-13482880980252/NbNoted.fss:6:1-34:
+    The inherited abstract method named():String from the trait Named
+    has no concrete implementation in the object NbNameless in component NbNoted.
+File NbNoted.fss has 1 error.
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testTheNotesOfARefusedGenericMethod
+.  testTheNotesOfARefusedGenericMethod(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) OK
+OK (1 test)
+
+## testTheNamesOfARefusedOverloading
+.F  testTheNamesOfARefusedOverloading(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheNamesOfARefusedOverloading(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.ComparisonFailure: the same compile again expected:<...Use..-(x:NbExcept.Pm, y:NbExcept.Pm):ZZ32
+# NbExcept..-(x:NbExcept.Pm, y:NbExcept.Pm):ZZ32
+Likely bug in static analysis, apparently malformed overload set not rejected for
+NbExceptUse...> but was:<.....-(x:NbExcept.Pm, y:NbExcept.Pm):ZZ32
+# NbExceptUse..-(x:NbExcept.Pm, y:NbExcept.Pm):ZZ32
+Likely bug in static analysis, apparently malformed overload set not rejected for
+NbExcept...>
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testTheOrderOfAnOverloadedNamesTypes
+.F  testTheOrderOfAnOverloadedNamesTypes(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheOrderOfAnOverloadedNamesTypes(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.ComparisonFailure: the analyzed tree of the same compile again expected:<.../home/user/fortress-step7/tmp/jt/NeighbourCompilesJUTest-1354267894663
+                   _info=(TypeInfo)
+                   _elements=[
+                    (TraitType @4:6~8
+                     _info=(TypeInfo)
+                     _name=(Id @"/home/user/fortress-step7/ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi":210:14~16 _apiName=(Some _value=(APIName @"Type checker generated.":0:0 _info=(SpanInfo) _text="CompilerBuiltin" _ids=[(Id _info=(SpanInfo) _text="Co
+                    (TraitType @"/home/user/fortress-step7/tmp/jt/NeighbourCompilesJUTest-13542678946636/NbArities.fss":4:15~17
+                     _info=(TypeInfo)
+
+## testTheParseAfterACompile
+.F  testTheParseAfterACompile(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheParseAfterACompile(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.ComparisonFailure: what the parse says expected:<0:Ok...> but was:<-1:/home/user/fortress-step7/tmp/jt/NeighbourCompilesJUTest-13574356045557/NbMisspelt.fss:
+    builtinPrimitive names no static helper: com.sun.fortress.nativeHelpers.simpleIntArith.intNegg...>
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testTheClassesOfAComponentWhoseJarIsGone
+.F  testTheClassesOfAComponentWhoseJarIsGone(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheClassesOfAComponentWhoseJarIsGone(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.AssertionFailedError: the bytes of NbJoin.class
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testAFolderBesideTheTreeWithItsNameAtTheStart
+.F  testAFolderBesideTheTreeWithItsNameAtTheStart(com.sun.fortress.compiler.codegen.SiblingFolderJUTest) FAIL
+1) testAFolderBesideTheTreeWithItsNameAtTheStart(com.sun.fortress.compiler.codegen.SiblingFolderJUTest)junit.framework.AssertionFailedError: the bytes of SiblingFolder.class
+Tests run: 1,  Failures: 1,  Errors: 0
+
+## testTheNotesOfARefusedGenericMethod, on the build with the first repairs (above it is green, since the notes go to another stream)
+.F  testTheNotesOfARefusedGenericMethod(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest) FAIL
+1) testTheNotesOfARefusedGenericMethod(com.sun.fortress.compiler.codegen.NeighbourCompilesJUTest)junit.framework.ComparisonFailure: the same compile again expected:<...(self:Joiner, x:Pong, y:Ping):ZZ32,(Pong, Ping)), (Joiner.g[\T extends Side\](self:Joiner, x
+More specific concrete methods and domains: List((Joiner.g(self:Joiner, x:Pong, y:Ping):ZZ32,(Pong, Ping)), (Joiner.g[\T extends Side\](self:Joiner, x:Ping, y:T):ZZ32,(Ping, T)))
+Domain union of List((Pong, Ping), (Ping, T)) is OR((Pong, Ping),(Ping, T$33))
+Domain (Side, Side) is not a subtype of OR((Pong, Ping),(Ping, T$33...> but was:<...[\T extends Side\](self:Joiner, x:Ping, y:T):ZZ32,(Ping, T)), (Joiner.g(self:Joiner, x:Pong, y:Ping):ZZ32,(Pong, Ping)))
+More specific concrete methods and domains: List((Joiner.g[\T extends Side\](self:Joiner, x:Ping, y:T):ZZ32,(Ping, T)), (Joiner.g(self:Joiner, x:Pong, y:Ping):ZZ32,(Pong, Ping)))
+Domain union of List((Ping, T), (Pong, Ping)) is OR((Ping, T$54$55),(Pong, Ping))
+Domain (Side, Side) is not a subtype of OR((Ping, T$54$55),(Pong, Ping...>
+Tests run: 1,  Failures: 1,  Errors: 0

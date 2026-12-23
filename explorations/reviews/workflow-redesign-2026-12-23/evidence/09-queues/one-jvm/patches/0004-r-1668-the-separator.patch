@@ -1,0 +1,105 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:08:41 +0000
+Subject: [PATCH 4/5] The name of a generated class holds no part of a folder
+ whose path begins with the tree's own (R-1668)
+
+NodeFactory.terseSpan cut the tree's path from a place by its text and did not ask for the separator after it. Edits the
+original tree. The test, SiblingFolderJUTest, was red before.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../compiler/codegen/SiblingFolderJUTest.java | 65 +++++++++++++++++++
+ .../sun/fortress/nodes_util/NodeFactory.java  |  6 +-
+ 2 files changed, 69 insertions(+), 2 deletions(-)
+ create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/codegen/SiblingFolderJUTest.java
+
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/SiblingFolderJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/SiblingFolderJUTest.java
+new file mode 100644
+index 0000000000..1fa650b886
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/SiblingFolderJUTest.java
+@@ -0,0 +1,65 @@
++package com.sun.fortress.compiler.codegen;
++
++import java.io.File;
++import java.io.FileWriter;
++import java.util.Enumeration;
++import java.util.Map;
++import java.util.TreeMap;
++import java.util.jar.JarEntry;
++import java.util.jar.JarFile;
++
++import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.useful.TestCaseWrapper;
++
++/** A source gives the same class files wherever it sits, also in a folder whose path begins with the text of the tree's own path. */
++public class SiblingFolderJUTest extends TestCaseWrapper {
++
++    private static final String COMPONENT = "SiblingFolder";
++
++    private static final String SOURCE =
++        "component " + COMPONENT + "\n" +
++        "export Executable\n" +
++        "trait Holder[\\T extends Any\\] end\n" +
++        "object NameHolder extends Holder[\\String\\] end\n" +
++        "probe[\\T extends Any\\](h: Holder[\\T\\], x: T): String = \"generic\"\n" +
++        "probe(h: Any, x: Any): String = \"any\"\n" +
++        "run(): () = do\n  h: Any = NameHolder\n  x: Any = \"a\"\n  println(probe(h, x))\nend\n" +
++        "end\n";
++
++    /** The files of the source's jar, compiled in this folder, which is made for it. */
++    private static Map<String, String> compiledIn(File dir) throws Throwable {
++        assertTrue("the folder " + dir, dir.mkdirs());
++        File src = new File(dir, COMPONENT + ".fss");
++        try {
++            FileWriter w = new FileWriter(src);
++            w.write(SOURCE);
++            w.close();
++            assertEquals("the compile in " + dir, 0, com.sun.fortress.Shell.subMain(new String[] { "compile", src.getPath() }));
++        } finally {
++            src.delete();
++            dir.delete();
++        }
++        Map<String, String> files = new TreeMap<String, String>();
++        JarFile jar = new JarFile(new File(ProjectProperties.BYTECODE_CACHE_DIR, COMPONENT + ".jar"));
++        try {
++            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
++                JarEntry e = es.nextElement();
++                files.put(e.getName(), new String(jar.getInputStream(e).readAllBytes(), "ISO-8859-1"));
++            }
++        } finally {
++            jar.close();
++        }
++        return files;
++    }
++
++    public void testAFolderBesideTheTreeWithItsNameAtTheStart() throws Throwable {
++        com.sun.fortress.Shell.useCompilerLibraries();
++        String tree = new File(ProjectProperties.FORTRESS_AUTOHOME).getCanonicalPath();
++        String own = "SiblingFolderJUTest-" + System.nanoTime();
++        Map<String, String> inside = compiledIn(new File(tree + "/ProjectFortress/" + own));
++        Map<String, String> beside = compiledIn(new File(tree + "-" + own));
++        assertEquals("the files of the jar", inside.keySet().toString(), beside.keySet().toString());
++        for (String name : inside.keySet())
++            assertTrue("the bytes of " + name, inside.get(name).equals(beside.get(name)));
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/nodes_util/NodeFactory.java b/ProjectFortress/src/com/sun/fortress/nodes_util/NodeFactory.java
+index cd2686f910..9b0f875849 100644
+--- a/ProjectFortress/src/com/sun/fortress/nodes_util/NodeFactory.java
++++ b/ProjectFortress/src/com/sun/fortress/nodes_util/NodeFactory.java
+@@ -451,8 +451,10 @@ public class NodeFactory {
+      */
+     public static String terseSpan(Span span) {
+         String s = span.toString();
+-        if (s.startsWith(ProjectProperties.FORTRESS_AUTOHOME)) {
+-            s = "_" + s.substring(ProjectProperties.FORTRESS_AUTOHOME.length());
++        String tree = ProjectProperties.FORTRESS_AUTOHOME;
++        // The tree's folder, and not one beside it whose name begins with the tree's.
++        if (s.startsWith(tree) && s.startsWith("/", tree.length())) {
++            s = "_" + s.substring(tree.length());
+         }
+         return s;
+     }

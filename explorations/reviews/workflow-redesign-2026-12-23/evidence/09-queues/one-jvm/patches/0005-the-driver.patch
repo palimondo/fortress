@@ -1,0 +1,483 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:10:15 +0000
+Subject: [PATCH 5/5] The gate's step 7 compiles its programs in one JVM, then
+ runs them two at a time
+
+CompileSuite.java compiles a library's programs one after another; nothing is cleared between them, and a program that
+fails is not tried again. The limit stays 120 s a program, and one past half of it gets a line. After a time-out, a
+stack overflow, a full heap or another death of the JVM the program that was compiling fails and a new JVM goes on. The
+judge and its rules are as they were. It needs the commits before it: without them a compile can see its neighbours.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../repair-r1-atomic-static/run-subset.sh     |  52 +++++--
+ .../tools/suite-compiled/CompileSuite.java    | 142 ++++++++++++++++++
+ .../tools/suite-compiled/README.md            |  27 +++-
+ .../coordinator/tools/suite-compiled/run.sh   | 105 ++++++++++---
+ 4 files changed, 295 insertions(+), 31 deletions(-)
+ create mode 100644 explorations/coordinator/tools/suite-compiled/CompileSuite.java
+
+diff --git a/explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh b/explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh
+index ace3b049c6..3c1eded639 100644
+--- a/explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh
++++ b/explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh
+@@ -71,11 +71,16 @@ sanity () {
+ 
+ # Keep only the library's own cache entries; a program's entries are never reused.
+ prune_cache () {
+-    ( cd "$LADDER_CACHES" && find . -type f -print ) | sort > "$LADDER_TMP/.now"
+-    ( cd "$PRISTINE" && find . -type f -print ) | sort > "$LADDER_TMP/.keep"
++    # Links too, and the folders of links that a linked program has: bytecode_cache maps a component's name to its code by one.
++    ( cd "$LADDER_CACHES" && find . \( -type f -o -type l \) -print ) | sort > "$LADDER_TMP/.now"
++    ( cd "$PRISTINE" && find . \( -type f -o -type l \) -print ) | sort > "$LADDER_TMP/.keep"
+     comm -23 "$LADDER_TMP/.now" "$LADDER_TMP/.keep" | while read -r p; do
+         rm -f "$LADDER_CACHES/$p"
+     done
++    ( cd "$PRISTINE" && find . -type l -print ) | while read -r p; do
++        [ "$(readlink "$LADDER_CACHES/$p")" = "$(readlink "$PRISTINE/$p")" ] || { rm -f "$LADDER_CACHES/$p"; cp -a "$PRISTINE/$p" "$LADDER_CACHES/$p"; }
++    done
++    [ ! -d "$LADDER_CACHES/bytecode_cache" ] || find "$LADDER_CACHES/bytecode_cache" -mindepth 1 -type d -name '*.parts*' -empty -delete
+ }
+ 
+ # A program whose compiled run fails, and that imports an api whose component is on the source path and has no jar in
+@@ -118,31 +123,50 @@ component_of () {
+ 
+ run_one () {
+     local corpus="$1" path="$2"
+-    local base name comp crc rrc t0 t1 ct rt cmd=compile
++    local base name comp crc rrc t0 t1 ct rt note= cmd=compile
+     base=$(basename "$path")
+     name="${base%.*}"
+     comp=$(component_of "$path")
+     [ -n "$comp" ] || comp="$name"
+ 
+     attempt "$cmd"
++    [ -n "$crc" ] || { echo "$corpus/$base has no compile"; return; }
+     if [ "${base##*.}" = "fss" ] && [ "$crc" -eq 0 ] && [ "$rrc" != 0 ] && imports_unbuilt "$path"; then
+         mv -f "$RAW/$corpus/$base.run" "$RAW/$corpus/$base.unlinked.run"
+         cmd=link
+         attempt "$cmd"
+     fi
+ 
+-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+-        "$corpus" "$base" "$comp" "$crc" "$rrc" "$ct" "$rt" >> "$TSV"
++    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
++        "$corpus" "$base" "$comp" "$crc" "$rrc" "$ct" "$rt" "$note" >> "$TSV"
+     echo "$corpus/$base $cmd crc=$crc rrc=$rrc ${ct}s"
+ }
+ 
++# Step 7 of the gate compiles its programs together, before they run (coordinator/tools/suite-compiled/run.sh,
++# compile_all). Where SUITE_COMPILED names the folder of those compiles, a program's exit code, seconds and note come from
++# its row there, and its output and the files that it added to the caches from beside it. A program without a row, its
++# JVM never started, gets none here either: the judge calls it MISSING.
++take_compiled () {
++    local row
++    row=$(awk -F'\t' -v c="$corpus" -v f="$base" '$1==c && $2==f' "$SUITE_COMPILED/compiles.tsv")
++    [ -n "$row" ] || { crc= ; ct= ; return 1; }
++    IFS=$'\t' read -r _ _ crc ct note <<< "$row"
++    ct=$(awk "BEGIN{printf \"%.1f\", $ct/1000}")
++    cp "$SUITE_COMPILED/raw/$corpus/$base.compile" "$RAW/$corpus/"
++    [ ! -d "$SUITE_COMPILED/files/$corpus/$base" ] || cp -a "$SUITE_COMPILED/files/$corpus/$base/." "$LADDER_CACHES/"
++}
++
+ # attempt <compile|link>: the program compiled, or linked, then run if it is a component; sets crc, rrc, ct, rt.
+ attempt () {
+-    t0=$(date +%s)
+-    timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress "$1" "$path" \
+-        > "$RAW/$corpus/$base.compile" 2>&1
+-    crc=$?
+-    t1=$(date +%s); ct=$((t1-t0))
++    if [ "$1" = compile ] && [ -n "${SUITE_COMPILED:-}" ]; then
++        take_compiled || return
++    else
++        t0=$(date +%s)
++        timeout -k 5 "$COMPILE_TIMEOUT" ../bin/fortress "$1" "$path" \
++            > "$RAW/$corpus/$base.compile" 2>&1
++        crc=$?
++        t1=$(date +%s); ct=$((t1-t0))
++    fi
+ 
+     rrc=""
+     rt=""
+@@ -162,17 +186,19 @@ main () {
+         build_library
+         rm -rf "$PRISTINE"; cp -a "$LADDER_CACHES" "$PRISTINE"
+     fi
+-    sanity || { echo "SANITY FAILED: library_tests/Integer1 did not print PASS"; exit 1; }
+-    echo "sanity ok: library_tests/Integer1 compiles and prints PASS"
++    [ -n "${SUITE_COMPILED:-}" ] || sanity || { echo "SANITY FAILED: library_tests/Integer1 did not print PASS"; exit 1; }
++    [ -n "${SUITE_COMPILED:-}" ] || echo "sanity ok: library_tests/Integer1 compiles and prints PASS"
+     prune_cache
+     UNBUILT=$(unbuilt_components)
+ 
+     : > "$TSV"
+     cd "$FORTRESS_HOME/ProjectFortress" || exit 1
+ 
+-    local n=0 line corpus f
++    # Several drivers share a list where SUITE_CLAIMS names a folder: each takes a program by making its number there.
++    local n=0 i=0 line corpus f
+     while IFS=$'\t' read -r corpus f; do
+         [ -n "$corpus" ] || continue
++        i=$((i+1)); [ -z "${SUITE_CLAIMS:-}" ] || mkdir "$SUITE_CLAIMS/$i" 2>/dev/null || continue
+         run_one "$corpus" "$corpus/$f"
+         n=$((n+1))
+         rm -rf "${LADDER_TMP:?}"/fortress*rats
+diff --git a/explorations/coordinator/tools/suite-compiled/CompileSuite.java b/explorations/coordinator/tools/suite-compiled/CompileSuite.java
+new file mode 100644
+index 0000000000..c633ec11c3
+--- /dev/null
++++ b/explorations/coordinator/tools/suite-compiled/CompileSuite.java
+@@ -0,0 +1,142 @@
++import java.io.*;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.*;
++import java.nio.file.attribute.BasicFileAttributes;
++import java.util.*;
++
++/**
++ * CompileSuite &lt;list&gt; &lt;out&gt; &lt;clean caches&gt;: the compiles of the gate's step 7 in one JVM, one program after another
++ * (run.sh beside this file, compile_all).  The list holds a line "corpus TAB file" for each program, as
++ * ProjectFortress/corpus/file; the caches are fortress.caches'.  Each program is compiled as "fortress compile" compiles
++ * it, by Shell.subMain, and what one leaves in the JVM changes nothing for the next (NeighbourCompilesJUTest).
++ *
++ * Writes, for each program: what it printed, to &lt;out&gt;/raw/corpus/file.compile; the files that it added to the caches or
++ * wrote again, to &lt;out&gt;/files/corpus/file/, after which the caches are the clean ones again; and a row of
++ * &lt;out&gt;/compiles.tsv: corpus, file, exit code, milliseconds, note.  A program that has a row is not compiled again, so a
++ * JVM that ended is followed by another that goes on with the rest; &lt;out&gt;/current names the program in the compiler.
++ *
++ * suite.limit, 120 by default, is the seconds that a program may take.  A JVM cannot stop one of its threads, so at the
++ * limit the program gets exit code 124, as timeout gives it, and the JVM ends.  It ends also after a program that
++ * overflowed the stack; a full heap ends it by itself (run.sh passes ExitOnOutOfMemoryError).  A program past half the
++ * limit gets a SLOW line on the standard output.
++ */
++public class CompileSuite {
++    private static Path out, caches, clean;
++    private static String program = null;
++    private static long started;
++
++    public static void main(String[] args) throws Exception {
++        List<String> list = Files.readAllLines(Paths.get(args[0]));
++        out = Paths.get(args[1]);
++        clean = Paths.get(args[2]);
++        caches = Paths.get(System.getProperty("fortress.caches"));
++        final long limit = Long.getLong("suite.limit", 120) * 1000;
++        Path rows = out.resolve("compiles.tsv");
++        Set<String> done = new HashSet<String>();
++        if (Files.exists(rows))
++            for (String row : Files.readAllLines(rows)) done.add(row.split("\t")[0] + "\t" + row.split("\t")[1]);
++        PrintStream log = System.out, err = System.err;
++
++        Thread clock = new Thread(() -> {
++            while (true) {
++                synchronized (CompileSuite.class) {
++                    long ms = System.currentTimeMillis() - started;
++                    if (program != null && ms > limit) {
++                        row(124, ms, "the limit of " + limit / 1000 + " s: its JVM ended, a new one goes on");
++                        memory(log);
++                        Runtime.getRuntime().halt(124);
++                    }
++                }
++                try { Thread.sleep(200); } catch (InterruptedException e) { return; }
++            }
++        });
++        clock.setDaemon(true);
++        clock.start();
++
++        Map<String, Long> before = scan();
++        for (String line : list) {
++            if (line.trim().isEmpty() || done.contains(line)) continue;
++            String[] f = line.split("\t");
++            Path raw = out.resolve("raw").resolve(f[0]).resolve(f[1] + ".compile");
++            Files.createDirectories(raw.getParent());
++            Files.writeString(out.resolve("current"), line);
++            PrintStream said = new PrintStream(new FileOutputStream(raw.toFile()), true, "UTF-8");
++            int rc;
++            synchronized (CompileSuite.class) { program = line; started = System.currentTimeMillis(); }
++            System.setOut(said);
++            System.setErr(said);
++            try {
++                rc = com.sun.fortress.Shell.subMain(new String[] { "compile", f[0] + "/" + f[1] }) & 0xff;
++            } catch (Throwable t) {
++                said.print("Exception in thread \"main\" ");
++                t.printStackTrace(said);
++                rc = 1;
++            } finally {
++                System.setOut(log);
++                System.setErr(err);
++                said.close();
++            }
++            boolean overflow = Files.readString(raw, StandardCharsets.ISO_8859_1).contains("java.lang.StackOverflowError");
++            synchronized (CompileSuite.class) {
++                long ms = System.currentTimeMillis() - started;
++                if (ms > limit / 2)
++                    log.printf("SLOW\t%s/%s\tcompiled in %d s, past half of the limit of %d%n", f[0], f[1], ms / 1000, limit / 1000);
++                row(rc, ms, overflow ? "the compiler's stack overflowed: its JVM ended, a new one goes on" : "");
++                program = null;
++            }
++            if (overflow) {
++                memory(log);
++                Runtime.getRuntime().halt(3);
++            }
++            Files.deleteIfExists(out.resolve("current"));
++            takeFiles(before, out.resolve("files").resolve(f[0]).resolve(f[1]));
++        }
++        memory(log);
++        System.exit(0);
++    }
++
++    /** Says the largest memory of this JVM so far, in MiB. */
++    private static void memory(PrintStream log) {
++        try {
++            for (String l : Files.readAllLines(Paths.get("/proc/self/status")))
++                if (l.startsWith("VmHWM:")) log.println("MEMORY\t" + (Long.parseLong(l.replaceAll("[^0-9]", "")) >> 10));
++        } catch (IOException e) {
++            log.println("MEMORY\t0");
++        }
++    }
++
++    private static void row(int rc, long ms, String note) {
++        try {
++            Files.writeString(out.resolve("compiles.tsv"), program + "\t" + rc + "\t" + ms + "\t" + note + "\n",
++                              StandardOpenOption.CREATE, StandardOpenOption.APPEND);
++        } catch (IOException e) {
++            throw new UncheckedIOException(e);
++        }
++    }
++
++    /** The files of the caches, each with its date.  A link counts as itself, not as the file that it names. */
++    private static Map<String, Long> scan() throws IOException {
++        final Map<String, Long> files = new TreeMap<String, Long>();
++        Files.walkFileTree(caches, new SimpleFileVisitor<Path>() {
++            @Override
++            public FileVisitResult visitFile(Path f, BasicFileAttributes a) {
++                files.put(caches.relativize(f).toString(), a.lastModifiedTime().toMillis());
++                return FileVisitResult.CONTINUE;
++            }
++        });
++        return files;
++    }
++
++    private static void takeFiles(Map<String, Long> before, Path to) throws IOException {
++        for (Map.Entry<String, Long> e : scan().entrySet()) {
++            Long was = before.get(e.getKey());
++            if (e.getValue().equals(was)) continue;
++            Path here = caches.resolve(e.getKey()), there = to.resolve(e.getKey());
++            Files.createDirectories(there.getParent());
++            Files.move(here, there, StandardCopyOption.REPLACE_EXISTING);   // a link as itself: its place beside its target stays
++            if (was == null) continue;
++            Files.copy(clean.resolve(e.getKey()), here, StandardCopyOption.COPY_ATTRIBUTES, LinkOption.NOFOLLOW_LINKS);
++            before.put(e.getKey(), Files.getLastModifiedTime(here, LinkOption.NOFOLLOW_LINKS).toMillis());   // a copied link has a new date
++        }
++    }
++}
+diff --git a/explorations/coordinator/tools/suite-compiled/README.md b/explorations/coordinator/tools/suite-compiled/README.md
+index 07fde90db8..2fe46c7e7f 100644
+--- a/explorations/coordinator/tools/suite-compiled/README.md
++++ b/explorations/coordinator/tools/suite-compiled/README.md
+@@ -3,6 +3,7 @@
+ The gate's step 7, by the curator's decision P-103, "The suite's verdict is the check.": the gate runs the interpreter's suite on the compiled path, each program that compiles there runs, and its own asserts give the verdict; the list grows as more programs compile, and at the switch-over every program of the suite runs on both paths, except those that need walk's reflection. Nothing compares what a test prints with an earlier run.
+ 
+ - `run.sh` runs the step; its header gives its usage and what it needs. A batch's gate calls it (`../../batch-roles/gate.md`, step 7), and a rung on the compiled path runs it on a list of its own (`rung-new.md` there, point 5).
++- `CompileSuite.java` compiles the programs of one library, all in one JVM ("The compiles in one JVM", below). `run.sh` starts it from its source.
+ - `judge.py` judges each program; its header gives the rules, read from the walk harness (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java`, `SourceFileTest.testFile` and `refusalVerdict`).
+ - `test_judge.py` checks the judge on made-up results and runs no Fortress: `python3 -B explorations/coordinator/tools/suite-compiled/test_judge.py` prints one line a check and "0 problem(s)".
+ - The list is `explorations/compile-ladder/gate/suite-compiled.tsv`. Its header says where its first form came from.
+@@ -15,12 +16,36 @@ A listed program that fails turns the gate red, unless a rung's manifest entry d
+ 
+ The list grows in two ways. The gate tries the batch's new and changed programs of `tests/`, and each program whose `.test` alone the batch added or changed, so a new test that passes compiled joins at its landing, and so does a refusal program whose key a rung widened to the compiled checker's words. A rung whose change is on the compiled path runs, after its edit, the programs that its change can make pass, and adds to the list those that pass; this is the way an old program joins when a fix of the compiled path reaches it.
+ 
++## The compiles in one JVM
++
++Until 2026-12-23 each program was compiled in a JVM of its own, by `fortress compile`, and run, before the next one was compiled: 48 minutes for the 501 programs of climb batch 43's second gate. Most of a small program's compile was the JVM's start, the reading of the library and cold code. So `run.sh` now compiles all programs of a library first, one after another in one JVM, and then runs them, two at a time, each in a JVM of its own as before. On a quiet machine the 501 programs then took 4 minutes to compile and 8 to run, so the step takes about 15 with the one library's build. The compiling JVM needs up to 1.8 GB, and the prelude's few programs beside it 0.4. The measurements are in `../../../reviews/workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/`.
++
++- **A program's result does not depend on the programs before it.** Nothing is cleared in the JVM between two programs, and no program is compiled twice. What the compiler keeps from one compile to the next was looked through, and what a later compile could see of an earlier one was repaired in the compiler. `NeighbourCompilesJUTest` tests the repairs. A program that still passes here and fails alone, or the other way round, shows a defect of the compiler.
++- **The files are another matter.** After each program its new files are moved out of the caches folder, as the driver deleted them before, since they can decide the next program's verdict (ledger R-1130). They go to the program's own folder, from where its run takes them.
++- **The limit stays 120 s for a program.** A JVM cannot stop one of its threads, so at the limit the program gets exit code 124, the JVM ends, and a new one goes on with the rest. The same happens after an overflow of the stack, a full heap, and any other death of the JVM: the program that was compiling fails, and a `JVM-ENDED` line names it. If the system killed the JVM for memory, the program gets no verdict but `MISSING`, as a run that it kills does.
++- **A program past half the limit** gets a `SLOW` line. The seconds are now the compiler's own, without the JVM's start.
++- **A link still has a JVM of its own.** A program whose run fails for want of a component is linked and run again, as before (`run.sh`'s header). That took about a fifth of the run stage's work, for twelve programs.
++
++The step's log begins with these lines, then the judge's:
++
++    COMPILES	<library>	<n> programs in <s> s, <j> JVM(s), at most <m> MiB
++    SLOW	<library>	<program>	compiled in <s> s, past half of the limit of 120
++    JVM-ENDED	<library>	<program>	<why>
++    NOT-STARTED	<library>	<log>        the library's first program did not print PASS
++    COMPILER-JVM-FAILED	<library>	<why>	<log>
++
++The first three are not red by themselves: the judge's `FAIL` or `MISSING` line follows for the program where it is listed. After either of the last two the programs without a result are `MISSING`, which is red.
++
++`SUITE_JAVA_FLAGS` adds options to the compiling JVM, as `-Dsuite.limit=10` for a limit of 10 s, and `SUITE_KEEP=1` keeps each program's jar and trees in `<work-dir>/<library>/compiled/files/`.
++
+ ## The microGPT compile
+ 
+ The ladder regression also compiled the eighteen components of microGPT's two programs, never linked or run, and compared each one's phase with its baseline. The step drops it. They are no program of the suite, they give no verdict of their own when only compiled, and the comparison with a baseline is the kind P-103 rules out. The measure could not move before the switch-over either: it compiled against the prelude, which lacks the names that microGPT uses, and all 18 stopped at disambiguate from 2026-09-19 to climb batch 35b's gate (`compile-ladder/climb-batch-35b/gate/ladder/microgpt-phase.md`; `process-engineering/output-comparisons-2026-11-23.md`, section 3.1). The model program keeps its check under walk at the commit stage (`../mg-run.sh`), whose verdict comes from the asserts inside its two quick programs.
+ 
+ ## The gate's minutes
+ 
++These are the numbers of 2026-11-24, when each compile had a JVM of its own; "The compiles in one JVM", above, has today's.
++
+ The ladder regression took about 235 s: 200 s for its 85 programs and 35 s for microGPT's eighteen components (the `fortress-repo` skill's `gate.md`, "The ladder regression"). This step took 8 min 19 s in its first whole run below, the two libraries side by side: the prelude's 136 programs in 6 min 28 s, about 2.9 s each; the one library's fourteen components in 167 s, then its 91 programs in 5 min 32 s, about 3.6 s each. So it adds about 4 minutes to the gate. The ways weighed, each against the gate's minutes:
+ 
+ - Each program under both libraries where it passes under both: 63 more runs on the prelude's side, about 3 minutes, and that side becomes the longer: about 1 minute more than this way.
+@@ -29,7 +54,7 @@ The ladder regression took about 235 s: 200 s for its 85 programs and 35 s for m
+ - The one library's jars copied from `testFast`'s onelibrary track before `testSystem` deletes them, which saves the 167 s: the copy must come between the two suites, and that folder also holds the track's own programs. Not taken.
+ - No tried programs, the list grown by rungs alone: about 1 minute less, at batch 35b's size of 15 tried programs, and a new test that passes would wait for a rung to add it.
+ 
+-Each program is compiled from the pristine caches, the driver's prune run after every file, not every tenth: it costs a `find` over the caches folder a file, and no second at the gate's scale.
++Each program is compiled from the pristine caches, its files taken out after it, and not after every tenth, as the ladder's driver does.
+ 
+ ## The first run
+ 
+diff --git a/explorations/coordinator/tools/suite-compiled/run.sh b/explorations/coordinator/tools/suite-compiled/run.sh
+index f801c425d8..0d15ea336a 100755
+--- a/explorations/coordinator/tools/suite-compiled/run.sh
++++ b/explorations/coordinator/tools/suite-compiled/run.sh
+@@ -16,23 +16,31 @@
+ # the gate's commit stage lands in the list's place) and prints its lines (its header). Exit 1 when a listed
+ # program fails, not renamed, and no [declared] argument names it: a program that a rung declared leaving the list.
+ #
+-# The two libraries run at once, each in <work-dir>/<library>/ by a copy of the compile ladder's driver,
+-# explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh: a private caches folder, pruned here to its
+-# pristine copy after every file, 120 s for a compile and 60 s for a run, FORTRESS_THREADS=1. A program whose
++# The two libraries run at once, each in <work-dir>/<library>/. First one JVM compiles all its programs, one after
++# another (compile_all; CompileSuite.java beside this script): a program gets 120 s, one past half of that a SLOW line,
++# and where a compile reaches the limit, overflows the stack, fills the heap or kills the JVM, that is the program's own
++# failure, a JVM-ENDED line says so, and a new JVM goes on with the rest. Nothing is compiled a second time, and nothing
++# is cleared in the JVM: a compile gives what it gives alone (NeighbourCompilesJUTest). Then two copies of the compile
++# ladder's driver, explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh, take the programs from one list and
++# run each in a JVM of its own (run_all), with FORTRESS_THREADS=1 and 60 s a run. Every one of the three has its own
++# caches folder, made anew from the pristine copy, and gives it back as it was after each program. A program whose
+ # compiled run fails and that imports an api whose component has no jar in the pristine caches, a helper in
+ # ProjectFortress/test_library/ or a library component outside the library that those caches hold (under the one
+ # library, any but its fourteen, as System), is linked (fortress link), which builds that component first, as it
+ # builds it for any program, and run again, its linked attempt standing: fortress compile builds no component that a
+ # program imports, so such a run dies at the component's first class (ledger R-1284, R-1594); a program whose compiled
+-# run passes is never linked (the driver's unbuilt_components, imports_unbuilt and attempt). Each program then
+-# compiles from the same caches, whatever ran before it: under the driver's own prune of every ten files,
+-# tests/OverloadSingleParamUnbounded.fss passed where an earlier compile had left the api Executable's analyzed
+-# entry in the caches and failed where none had (2026-11-24; ledger R-1130). The prelude's
++# run passes is never linked (the driver's unbuilt_components, imports_unbuilt and attempt). The caches are as they were
++# before each program because its files can decide the next one's verdict: tests/OverloadSingleParamUnbounded.fss passed
++# where an earlier compile had left the api Executable's analyzed entry in the caches and failed where none had
++# (2026-11-24; ledger R-1130). <work-dir>/<library>/compiled/compiles.tsv has each compile's milliseconds, and
++# results.tsv beside it each program's seconds, its note last. The prelude's
+ # caches are <work-dir>/prelude/root/ladder-caches and pristine where the gate's step 3 copied the tree's caches
+ # there; without them the driver compiles the prelude itself (about 145 s). The one library's are made below
+ # (one_library), by one_library_tests/OneLibraryComponents.test in one JVM. It needs ProjectFortress/build
+ # and build-one, which ant compileAll makes. It runs the tree it sits in, from any directory; relative paths are
+-# taken from that tree's root. Its log lines are the judge's, and a line for a one library that did not build.
++# taken from that tree's root. Its log lines are the judge's, before them a COMPILES line for each library, with the
++# compiles' time and the JVM's largest memory, and the SLOW and JVM-ENDED lines, and one for a one library that did not
++# build.
+ # Check the judge with: python3 -B explorations/coordinator/tools/suite-compiled/test_judge.py
+ set -u
+ U='usage: run.sh <list> <base|-> <work-dir> <out-dir> [declared ...]'
+@@ -76,18 +84,78 @@ mkdir -p "$W/prelude/root" "$W/one/root" "$O"
+         END { for (o in gone) { b = substr(o, 7) ; n = "tests/" (b ~ /^XXX/ ? substr(b, 4) : "XXX" b)
+                                 if (n in added) print o "\t" n } }' > "$W/renames.tsv"
+ 
+-# Each library's subset, its listed programs whose file exists and then the candidates, and its driver.
++# Each library's subset, its listed programs whose file exists and then the candidates.
+ for lib in prelude one ; do
+     { grep -v '^#' "$LIST" | awk -F'\t' -v l=$lib 'NF >= 2 && $2 == l { print $1 }' ; cat "$W/candidates.txt" ; } \
+         | while read -r p ; do [ -f "ProjectFortress/$p" ] && printf '%s\t%s\n' "${p%%/*}" "${p#*/}" ; done > "$W/$lib/subset.txt"
+     : > "$W/$lib/results.tsv"           # an earlier run's results never stand for this one's
+-    cp explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh "$W/$lib/"
+-    sed -i -e "s|^OUT=.*|OUT=$W/$lib|" -e "s|^LADDER_ROOT=.*|LADDER_ROOT=$W/$lib/root|" \
+-           -e "s|^source .*/explorations/experiment/env.sh\"\$|source \"$ROOT/explorations/experiment/env.sh\"|" \
+-           -e 's/\$((n % 10))/$((n % 1))/' "$W/$lib/run-subset.sh"
+-    grep -q 'n % 1))' "$W/$lib/run-subset.sh" || { echo "run.sh: the driver's prune line has moved" >&2 ; exit 2 ; }
+ done
+ 
++# driver <folder>: the compile ladder's driver on the folder's subset.txt, with the folder's root/ for its caches.
++driver () {
++    mkdir -p "$1/root"
++    sed -e "s|^OUT=.*|OUT=$1|" -e "s|^LADDER_ROOT=.*|LADDER_ROOT=$1/root|" \
++        -e "s|^source .*/explorations/experiment/env.sh\"\$|source \"$ROOT/explorations/experiment/env.sh\"|" \
++        -e 's/\$((n % 10))/$((n % 1))/' explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh > "$1/run-subset.sh"
++    grep -q 'n % 1))' "$1/run-subset.sh" || { echo "run.sh: the driver's prune line has moved" >&2 ; exit 2 ; }
++    bash "$1/run-subset.sh" > "$1/driver.txt" 2>&1
++}
++
++# compile_all <library's folder>: its programs compiled by CompileSuite.java, into compiled/. A JVM that ended holds the
++# program that current names; that program's row says how it ended, and the next JVM starts from the pristine caches.
++compile_all () {
++    local D="$1" lib=${1##*/} C="$1/root/ladder-caches" X="$1/compiled" jvms=0 t0 rc row most
++    rm -rf "$X" ; mkdir -p "$X" "$D/root/ladder-tmp" ; : > "$X/compiles.tsv" ; : > "$X/notes.txt" ; t0=$(date +%s)
++    while [ "$(wc -l < "$X/compiles.tsv")" -lt "$(wc -l < "$D/subset.txt")" ] ; do
++        rm -rf "$C" "$X/current" ; cp -a "$D/root/pristine" "$C" ; jvms=$((jvms+1))
++        { ( cd ProjectFortress && FORTRESS_CACHES="$C" FORTRESS_THREADS=1 exec java $(grep -v '^#' "$ROOT/bin/fortress_jvm_flags") \
++            -Xmx2g -Xss64m -XX:+ExitOnOutOfMemoryError -XX:-OmitStackTraceInFastThrow $SUITE_JAVA_FLAGS \
++            -Dfile.encoding=UTF-8 -Dfortress.caches="$C" -Djava.io.tmpdir="$D/root/ladder-tmp" \
++            -cp "$(FORTRESS_CACHES="$C" "$ROOT/bin/fortress_classpath" | tail -1)" \
++            "$HERE/CompileSuite.java" "$D/subset.txt" "$X" "$D/root/pristine" ) >> "$X/notes.txt" 2> "$X/jvm-$jvms.txt"
++        rc=$? ; } 2>/dev/null          # not the shell's own word on a JVM that was killed
++        [ $rc -eq 0 ] && break
++        [ -f "$X/current" ] || { echo "COMPILER-JVM-FAILED	$lib	exit $rc before a program	$X/jvm-$jvms.txt" ; break ; }
++        row=$(cat "$X/current")
++        if ! grep -qF "$row	" "$X/compiles.tsv" ; then
++            echo "The compiler's JVM died at this program, exit $rc." >> "$X/raw/$(tr '\t' / <<< "$row").compile"
++            printf '%s\t%s\t%s\t%s\n' "$row" $rc $((($(date +%s)-$(stat -c %Y "$X/current"))*1000)) "its JVM died, exit $rc, a new one goes on" >> "$X/compiles.tsv"
++        fi
++        printf 'JVM-ENDED\t%s\t%s\t%s\n' "$lib" "$(tr '\t' / <<< "$row")" "$(grep -F "$row	" "$X/compiles.tsv" | cut -f5)" >> "$X/notes.txt"
++    done
++    rm -rf "$C"
++    most=$(sed -n 's/^MEMORY\t//p' "$X/notes.txt" | sort -n | tail -1)
++    echo "COMPILES	$lib	$(wc -l < "$X/compiles.tsv") programs in $(($(date +%s)-t0)) s, $jvms JVM(s), at most ${most:-?} MiB"
++    sed -e '/^MEMORY/d' -e "s/^SLOW\t/SLOW\t$lib\t/" "$X/notes.txt"
++}
++
++# run_all <library's folder>: the compiled programs run, two at a time, and the two drivers' results in the subset's order.
++run_all () {
++    local D="$1" q
++    rm -rf "$D/claims" "$D/raw" "$D"/queue[12] ; mkdir -p "$D/claims"
++    for q in 1 2 ; do
++        mkdir -p "$D/queue$q/root" ; cp "$D/subset.txt" "$D/queue$q/"
++        cp -a "$D/root/pristine" "$D/queue$q/root/ladder-caches" ; ln -s "$D/root/pristine" "$D/queue$q/root/pristine"
++        SUITE_COMPILED="$D/compiled" SUITE_CLAIMS="$D/claims" driver "$D/queue$q" &
++    done
++    wait
++    cat "$D"/queue[12]/results.tsv | awk -F'\t' 'NR==FNR { row[$1 FS $2] = $0 ; next } ($1 FS $2) in row { print row[$1 FS $2] }' - "$D/subset.txt" > "$D/results.tsv"
++    mkdir -p "$D/raw" ; cp -a "$D"/queue1/raw/. "$D"/queue2/raw/. "$D/raw/"
++    rm -rf "$D"/queue[12]/root "$D"/queue[12]/raw "$D/claims"
++    [ -n "${SUITE_KEEP:-}" ] || rm -rf "$D/compiled/files"     # SUITE_KEEP=1 keeps each program's jar and trees
++}
++
++# lane <library's folder>: the pristine caches first, by the driver on an empty list, which makes them where there are
++# none, and sees one program of the library's print PASS.
++lane () {
++    local D="$1"
++    [ -s "$D/subset.txt" ] || return 0
++    mkdir -p "$D/first" ; : > "$D/first/subset.txt" ; ln -sfn "$D/root" "$D/first/root"
++    [ ! -d "$D/root/pristine" ] || { rm -rf "$D/root/ladder-caches" ; cp -a "$D/root/pristine" "$D/root/ladder-caches" ; }
++    driver "$D/first" || { echo "NOT-STARTED	${D##*/}	$D/first/driver.txt" ; return 1 ; }
++    compile_all "$D" && run_all "$D"
++}
++
+ # The one library's fourteen components, once, into the one root's caches and its pristine copy.
+ # The compiler is asked for them at every run: it says which of the files there still hold, and makes the rest again. That a file is there answers for nothing, and no
+ # folder is emptied to be sure (POSITIONS.md, P-211). In a gate they are the tree's own, which its step 2 has just asked for
+@@ -100,7 +168,8 @@ one_library () {
+     rm -rf "$C" ; mkdir -p "$C" "$R/ladder-tmp"
+     if [ -d "$W/../onelib-jars" ] ; then
+         cp -a "$W/../onelib-jars/." "$C/"
+-        find "$C/analyzed_cache" "$C/bytecode_cache" -type f 2>/dev/null | grep -v -E "/(fortress\.)?($lib)(\.jar|-[^/]*)\$" | tr '\n' '\0' | xargs -0 -r rm -f
++        find "$C/analyzed_cache" "$C/bytecode_cache" \( -type f -o -type l \) 2>/dev/null | grep -v -E "/(fortress\.)?($lib)(\.jar|-[^/]*)\$" | tr '\n' '\0' | xargs -0 -r rm -f
++        find "$C/bytecode_cache" -mindepth 1 -type d -name '*.parts*' -empty -delete 2>/dev/null     # of a linked program
+     elif [ -d "$R/pristine" ] ; then cp -a "$R/pristine/." "$C/" ; old=$(cat "$R/library.stamp" 2>/dev/null) ; fi
+     touch "$R/asked"
+     ( cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES="$C" FORTRESS_THREADS=1 \
+@@ -114,7 +183,9 @@ one_library () {
+     rm -rf "$R/pristine" "$R/ladder-caches" ; mv "$C" "$R/pristine" ; cp -a "$R/pristine" "$R/ladder-caches" ; echo "$new" > "$R/library.stamp"
+ }
+ 
+-( one_library && FORTRESS_LIBRARY=one bash "$W/one/run-subset.sh" > "$W/one/driver.txt" 2>&1 ) &
+-bash "$W/prelude/run-subset.sh" > "$W/prelude/driver.txt" 2>&1
++SUITE_JAVA_FLAGS=${SUITE_JAVA_FLAGS:-}   # more options for the compiling JVM, as -Dsuite.limit=<seconds>
++( one_library && FORTRESS_LIBRARY=one lane "$W/one" ) > "$W/one/lane.txt" 2>&1 &
++lane "$W/prelude" > "$W/prelude/lane.txt" 2>&1
+ wait
++cat "$W/prelude/lane.txt" "$W/one/lane.txt"
+ python3 -B "$HERE/judge.py" "$LIST" "$W" "$O" "$@"

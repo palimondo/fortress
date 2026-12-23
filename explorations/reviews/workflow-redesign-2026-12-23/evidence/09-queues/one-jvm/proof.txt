@@ -1,0 +1,55 @@
+== one: p1 against p2
+FILE ONLY IN a analyzed_cache/Executable-2c8c617c.tfi at 1 programs, as tests/AfterTypeChecking.fss
+FILE ONLY IN a analyzed_cache/Containment-23d59e1c.tfi at 1 programs, as tests/GeneratorNullPointer.fss
+FILE ONLY IN a analyzed_cache/Set-4b7a6e4c.tfi at 1 programs, as tests/GeneratorNullPointer.fss
+FILE ONLY IN a analyzed_cache/BoundSameNameTrait-4a256d06.tfi at 1 programs, as tests/GenericMethodBoundRedeclaredThroughApiWalk.fss
+FILE ONLY IN b analyzed_cache/BoundSameNameTrait-4a256d06.tfi at 1 programs, as tests/GenericMethodBoundSameNameWalk.fss
+FILE ONLY IN a analyzed_cache/ImportedCoverMeetRuleChoose-2775ab22.tfi at 1 programs, as tests/ImportedCoverMeetRuleWalk.fss
+FILE ONLY IN a analyzed_cache/ImportedCoverMeetRuleTraits-41c6ce30.tfi at 1 programs, as tests/ImportedCoverMeetRuleWalk.fss
+FILE ONLY IN a analyzed_cache/System-1eb266e1.tfi at 1 programs, as tests/NativeHelperStringRopeWalk.fss
+FILE ONLY IN b analyzed_cache/Containment-23d59e1c.tfi at 1 programs, as tests/NumeralTest.fss
+FILE ONLY IN b analyzed_cache/Set-4b7a6e4c.tfi at 1 programs, as tests/NumeralTest.fss
+FILE ONLY IN b analyzed_cache/System-1eb266e1.tfi at 1 programs, as tests/SystemArgsWalk.fss
+FILE ONLY IN a analyzed_cache/TypeAliasApi-3de1d0ab.tfi at 1 programs, as tests/TypeAliasDeclaredTwiceRefused.fss
+FILE ONLY IN b analyzed_cache/TypeAliasApi-3de1d0ab.tfi at 1 programs, as tests/TypeAliasImported.fss
+FILE ONLY IN b analyzed_cache/ImportedCoverMeetRuleChoose-2775ab22.tfi at 1 programs, as tests/XXXImportedCoverExportedWalk.fss
+FILE ONLY IN b analyzed_cache/ImportedCoverMeetRuleTraits-41c6ce30.tfi at 1 programs, as tests/XXXImportedCoverExportedWalk.fss
+FILE ONLY IN b analyzed_cache/Executable-2c8c617c.tfi at 1 programs, as tests/whileTest.fss
+tmp/p1: 494 programs, 456 s of compiling, median 309 ms, longest 50166 ms
+tmp/p2: 494 programs, 844 s of compiling, median 562 ms, longest 79165 ms
+jars compared 429 with 4607 entries; differ: {'codes': 0, 'messages': 0, 'frames': 0, 'jars': 0, 'others': 16}
+== one: p1 against r/fresh
+FILE ONLY IN b analyzed_cache/Executable-2c8c617c.tfi at 492 programs, as tests/AliasedGetterTest.fss
+FILE ONLY IN b analyzed_cache/BoundSameNameTrait-4a256d06.tfi at 1 programs, as tests/GenericMethodBoundSameNameWalk.fss
+FILE ONLY IN b analyzed_cache/Containment-23d59e1c.tfi at 1 programs, as tests/NumeralTest.fss
+FILE ONLY IN b analyzed_cache/Set-4b7a6e4c.tfi at 1 programs, as tests/NumeralTest.fss
+FILE ONLY IN b analyzed_cache/System-1eb266e1.tfi at 1 programs, as tests/SystemArgsWalk.fss
+FILE ONLY IN b analyzed_cache/TypeAliasApi-3de1d0ab.tfi at 1 programs, as tests/TypeAliasImported.fss
+FILE ONLY IN b analyzed_cache/ImportedCoverMeetRuleChoose-2775ab22.tfi at 1 programs, as tests/XXXImportedCoverExportedWalk.fss
+FILE ONLY IN b analyzed_cache/ImportedCoverMeetRuleTraits-41c6ce30.tfi at 1 programs, as tests/XXXImportedCoverExportedWalk.fss
+tmp/p1: 494 programs, 456 s of compiling, median 309 ms, longest 50166 ms
+tmp/r/fresh: 494 programs, 12991 s of compiling, median 20076 ms, longest 250813 ms
+jars compared 429 with 4607 entries; differ: {'codes': 0, 'messages': 0, 'frames': 0, 'jars': 0, 'others': 499}
+== one: p2 against r/fresh
+FILE ONLY IN b analyzed_cache/Executable-2c8c617c.tfi at 492 programs, as tests/AfterTypeChecking.fss
+FILE ONLY IN b analyzed_cache/Containment-23d59e1c.tfi at 1 programs, as tests/GeneratorNullPointer.fss
+FILE ONLY IN b analyzed_cache/Set-4b7a6e4c.tfi at 1 programs, as tests/GeneratorNullPointer.fss
+FILE ONLY IN b analyzed_cache/BoundSameNameTrait-4a256d06.tfi at 1 programs, as tests/GenericMethodBoundRedeclaredThroughApiWalk.fss
+FILE ONLY IN b analyzed_cache/ImportedCoverMeetRuleChoose-2775ab22.tfi at 1 programs, as tests/ImportedCoverMeetRuleWalk.fss
+FILE ONLY IN b analyzed_cache/ImportedCoverMeetRuleTraits-41c6ce30.tfi at 1 programs, as tests/ImportedCoverMeetRuleWalk.fss
+FILE ONLY IN b analyzed_cache/System-1eb266e1.tfi at 1 programs, as tests/NativeHelperStringRopeWalk.fss
+FILE ONLY IN b analyzed_cache/TypeAliasApi-3de1d0ab.tfi at 1 programs, as tests/TypeAliasDeclaredTwiceRefused.fss
+tmp/p2: 494 programs, 844 s of compiling, median 562 ms, longest 79165 ms
+tmp/r/fresh: 494 programs, 12991 s of compiling, median 20076 ms, longest 250813 ms
+jars compared 429 with 4607 entries; differ: {'codes': 0, 'messages': 0, 'frames': 0, 'jars': 0, 'others': 499}
+== prelude: p1 against p2
+FILE ONLY IN a analyzed_cache/Executable-2c8c617c.tfi at 1 programs, as tests/GenericMethodOverloadSetWalk.fss
+FILE ONLY IN b analyzed_cache/Executable-2c8c617c.tfi at 1 programs, as tests/emptyLoop.fss
+tmp/p1: 2 programs, 23 s of compiling, median 21517 ms, longest 21517 ms
+tmp/p2: 2 programs, 49 s of compiling, median 31123 ms, longest 31123 ms
+jars compared 2 with 56 entries; differ: {'codes': 0, 'messages': 0, 'frames': 0, 'jars': 0, 'others': 2}
+== prelude: p1 against r/fresh-prelude
+FILE ONLY IN b analyzed_cache/Executable-2c8c617c.tfi at 1 programs, as tests/emptyLoop.fss
+tmp/p1: 2 programs, 23 s of compiling, median 21517 ms, longest 21517 ms
+tmp/r/fresh-prelude: 2 programs, 95 s of compiling, median 65016 ms, longest 65016 ms
+jars compared 2 with 56 entries; differ: {'codes': 0, 'messages': 0, 'frames': 0, 'jars': 0, 'others': 1}
