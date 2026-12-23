@@ -196,6 +196,15 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
         assertEquals("what the parse says", before, command("parse", src.getPath()));
     }
 
+    /** The precedence resolver reads the elements of an array literal by a rule of their own, which ends with them. */
+    public void testTheParseAfterAnArrayLiteral() throws Throwable {
+        File src = write("NbMinuses.fss", program("NbMinuses", "opr (x: ZZ32)!: ZZ32 = x\nf(a: ZZ32, b: ZZ32): ZZ32 = -a! -b\n" + RUN));
+        String before = compile(src);
+        assertTrue("the refusal: " + before, before.contains("Prefix operator - near loose juxtaposition."));
+        compile(write("NbLiteral.fss", program("NbLiteral", "g(): Any = [1 2 3]\n" + RUN)));
+        assertEquals("the same compile again", before, compile(src));
+    }
+
     /** The headers of another component's classes are those that its jar holds now, not those that the JVM wrote. */
     public void testTheClassesOfAComponentWhoseJarIsGone() throws Throwable {
         write("NbHeads.fsi", "api NbHeads\n  object NbLeft end\n  object NbRight end\nend\n");

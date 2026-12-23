@@ -1057,8 +1057,13 @@ public class Resolver {
         }
     }
 
+    /** Resolves an element of an array literal, and no expression after it, by the rule for elements. */
     public static Expr resolveOpsNoSpace(BufferedWriter writer, Span span, PureList<PrecedenceOpExpr> opExprs) {
         noSpace = true;
-        return resolveOps(writer, span, opExprs);
+        try {
+            return resolveOps(writer, span, opExprs);
+        } finally {
+            noSpace = false;
+        }
     }
 }
