@@ -1,0 +1,91 @@
+#start	end	run	label	agent	result	steps	lines
+		wf_69fd75ae-f60		aa9002f2f46645dfb	GREEN		
+2026-09-19T03:01:11	2026-09-19T03:17:24	wf_aabc0cb2-d31	gate	a3bc5228bdf437932	GREEN		
+2026-09-19T11:07:14	2026-09-19T11:33:49	wf_3b5a273c-a80	gate	a1bd9503fa72536cc	GREEN		
+2026-09-20T07:59:43	2026-09-20T08:25:10	wf_d1628adb-2ee	gate	ad17dd476ffa23d4b	GREEN		
+2026-09-20T09:17:18	2026-09-20T09:51:02	wf_d1628adb-2ee	gate:after-review	ae75946e862074fb9	RED	compare	COUNT DOWN system-2/SystemJUTest 97 -> 95 — the only non-clean line the gate produced. It is a shard-membership shift, not a lost test: testSystem is 
+2026-09-20T10:17:19	2026-09-20T10:39:52	wf_d1628adb-2ee	gate2	a2620e31ed1b86bb4	GREEN		
+2026-09-23T00:21:34	2026-09-23T00:43:19	wf_776d7c2c-6c3	gate	a719daeb6f9a42a62	RED	count	No test failed in either suite. The one red item is the checker-count stage, which is not a test: 'COUNT UP 93 -> 103' from checker_compare, run with 
+2026-09-24T03:00:53	2026-09-24T03:20:27	wf_207012c9-0ef	gate	ab0c6b16bf85a6d7c	GREEN		
+2026-09-24T04:28:13	2026-09-24T04:46:57	wf_207012c9-0ef	gate:after-review	aabfce5edd6c007e3	GREEN		
+2026-09-26T06:07:23	2026-09-26T06:32:01	wf_f54d0e4b-63d	gate	a8da77ccee01827a9	GREEN		
+2026-09-26T06:36:07	2026-09-26T06:57:57	wf_f54d0e4b-63d	gate:after-review	a6146fe7d22fa4bf8	GREEN		
+2026-09-26T16:19:38	2026-09-26T16:39:36	wf_88172730-ebe	gate	aefaeab12a247e11a	GREEN		
+2026-09-26T17:31:52	2026-09-26T17:51:29	wf_88172730-ebe	gate:after-review	ac84ff062df44563f	GREEN		
+2026-09-27T05:52:44	2026-09-27T06:10:50	wf_b262c534-337	gate	ab778741af45ccf96	GREEN		
+2026-09-27T07:27:04	2026-09-27T07:46:04	wf_b262c534-337	gate:after-review	ad15c34cc24e3d940	GREEN		
+2026-09-27T13:12:22	2026-09-27T13:40:06	wf_08949b8a-a21	gate	a01d887fa19c969cb	GREEN		
+2026-09-27T14:15:47	2026-09-27T14:34:41	wf_08949b8a-a21	gate:after-review	aac6aa24a3169f829	GREEN		
+2026-09-28T02:34:27	2026-09-28T02:55:46	wf_8a018276-f71	gate	a66cf7edd10e17501	GREEN		
+2026-09-28T03:36:06	2026-09-28T03:57:26	wf_8a018276-f71	gate:after-review	a519bb5e4bde5ee5b	GREEN		
+2026-09-28T10:01:27	2026-09-28T10:35:14	wf_568733d7-19c	gate	a5654e832af9f4d64	GREEN		
+2026-09-28T11:27:34	2026-09-28T11:51:32	wf_568733d7-19c	gate:after-review	aa78e47f1b551a2e8	GREEN		
+2026-09-28T15:00:08	2026-09-28T15:24:51	wf_5c4d7157-2e7	gate	a07cb0c8c208f154b	GREEN		
+2026-09-28T16:15:36	2026-09-28T16:40:21	wf_5c4d7157-2e7	gate:after-review	a060beb914b0592c2	GREEN		
+2026-09-28T19:47:19	2026-09-28T20:21:13	wf_fa14416d-889	gate	ae7981982da7ff1e2	RED	testFast	compiler_tests/WitnessIdentityRungG (fast-compiler/CompilerJUTest), run step: "run /home/user/fortress/ProjectFortress/compiler_tests/WitnessIdentityR
+2026-09-28T21:41:11	2026-09-28T22:05:05	wf_fa14416d-889	gate:after-review	a9e8eebdd1266bc8f	GREEN		
+2026-09-29T06:52:18	2026-09-29T07:20:19	wf_4ba3c084-2b3	gate	af0431dade0785b5e	GREEN		
+2026-09-29T15:20:16	2026-09-29T16:02:30	wf_07b95462-a7d	gate	aee10be3dc99c3a84	RED	testFast	fast-library/LibraryJUTest: /home/user/fortress/ProjectFortress/library_tests/XXXRR32EqualityRungV (rung V's new expected failure). Key lines, tmp/gat
+2026-09-30T07:36:49	2026-09-30T08:04:22	wf_61521277-479	gate	addfa01d3410ec14c	GREEN		
+2026-10-02T19:25:51	2026-10-02T19:52:05	wf_603242ca-111	gate	aedac8b038d4fbcd2	GREEN		
+2026-10-02T20:00:24	2026-10-02T20:24:54	wf_603242ca-111	gate:after-review	ac0f1d4f53e9bf88d	GREEN		
+2026-10-03T02:41:42	2026-10-03T03:11:11	wf_f747fd3e-9e4	gate	ad6cdc862946fbd4a	GREEN		
+2026-10-03T10:23:59	2026-10-03T10:53:56	wf_d5ec6194-bcc	gate	a22495745dd170a6e	GREEN		
+2026-10-09T03:35:18	2026-10-09T03:58:31	wf_88561d30-63b	gate	aa2952eac7e96353e	GREEN		
+2026-10-09T14:06:39	2026-10-09T14:35:22	wf_7814a5bc-549	gate	a9ade2f3356b57b7d	GREEN		
+2026-10-09T22:26:20	2026-10-09T22:55:47	wf_33c4de68-284	gate	afaa81bf2a2140b33	GREEN		
+2026-10-14T04:56:30	2026-10-14T05:29:44	wf_b9a8001b-541	gate	ad9348a742779664a	GREEN		
+2026-10-14T15:13:09	2026-10-14T15:51:16	wf_34063069-0ff	gate	afea4e90c2968f612	GREEN		
+2026-10-16T17:46:05	2026-10-16T18:09:52	wf_46ebb338-7a8	gate	af0bc52979394de0c	GREEN		
+2026-10-17T17:58:01	2026-10-17T18:19:17	wf_3d858dc3-530	gate	a306bb3f117c20979	GREEN		
+2026-10-18T03:24:59	2026-10-18T03:45:34	wf_f345f475-9ae	gate	ae1e6556c0767af2b	GREEN		
+2026-10-18T04:19:18	2026-10-18T04:37:03	wf_f345f475-9ae	gate:after-review	a9f5d09741d99aa0d	GREEN		
+2026-10-20T02:54:47	2026-10-20T03:15:08	wf_2408885e-820	gate	a71cac6792240f9b9	GREEN		
+2026-10-20T08:50:18	2026-10-20T09:12:00	wf_4cf8e3cb-bf5	gate	a0a2628af6f457b90	GREEN		
+2026-10-23T17:09:59	2026-10-23T17:33:27	wf_225c8ddd-913	gate	a34fe20d783a7420c	GREEN		
+2026-10-23T23:18:15	2026-10-23T23:40:07	wf_db1dda0a-97d	gate	ae76f97e36abd109c	GREEN		
+2026-10-24T04:09:32	2026-10-24T04:30:47	wf_5e692c7a-778	gate	a504a0baa8d8b0b07	GREEN		
+2026-10-30T01:52:05	2026-10-30T02:17:29	wf_1a894dd6-45c	gate	abdc379f97ccde21d	GREEN		
+2026-10-30T06:26:16	2026-10-30T06:51:04	wf_a81f810e-eb0	gate	a57c11ed1b7cd8555	GREEN		
+2026-10-31T15:40:45	2026-10-31T16:04:49	wf_fe6a0ece-c70	gate	acd250e60f57382e6	GREEN		
+2026-11-03T03:24:32	2026-11-03T03:48:04	wf_3d220d41-726	gate	a2011284cfc899dd3	GREEN		
+2026-11-05T22:18:57	2026-11-05T22:39:50	wf_d59166e9-114	gate	aae1977476410325f	GREEN		
+2026-11-07T10:25:11	2026-11-07T10:26:04	wf_72601264-7dd	gate	a57d12d738bea505a	STOPPED		
+2026-11-07T11:37:04	2026-11-07T11:54:49	wf_72601264-7dd	gate:after-review	a7fd6fe222ef929e9	GREEN		
+2026-11-08T08:20:55	2026-11-08T08:43:31	wf_e14c1b80-a93	gate	a536ebbe090449744	GREEN		
+2026-11-09T07:56:29	2026-11-09T08:21:42	wf_110667e0-c4a	gate	a5cf765ef0766c36f	GREEN		
+2026-11-10T00:12:15	2026-11-10T00:35:49	wf_ab289a6d-124	gate	a974fcf8dd175f14d	GREEN		
+2026-11-10T12:21:38	2026-11-10T12:41:13	wf_94bad6da-b78	gate	a28c976ce0d2b9b94	GREEN		
+2026-11-16T05:08:54	2026-11-16T05:33:41	wf_16f35394-635	gate	a88ca7b84e9ffb7de	GREEN		
+2026-11-17T03:26:51	2026-11-17T03:47:59	wf_dbc6b8c2-529	gate	a6b4e7314b165f4be	RED	testFast	compiler_tests/XXXOverloadGenericObjectTwoParams (fast-compiler/CompilerJUTest, ant testFast): 'Saw failure, but did not satisfy compile_err_contains;
+2026-11-17T04:03:55	2026-11-17T04:24:17	wf_dbc6b8c2-529	gate2	acdaae2c60cddc148	GREEN		
+2026-11-17T09:50:45	2026-11-17T10:15:47	wf_8ca4b98b-7c0	gate	a6f0c49b59115d21c	GREEN		
+2026-11-17T22:08:30	2026-11-17T22:33:23	wf_6339efde-563	gate	a194d2e82c2e729d7	GREEN		
+2026-11-18T06:05:20	2026-11-18T06:27:27	wf_1413c43f-684	gate	ac2b753e247bdef4e	GREEN		
+2026-11-20T18:41:56	2026-11-20T19:10:53	wf_b2847bd4-92c	gate	a016535801eec470a	GREEN		
+2026-11-21T00:39:32	2026-11-21T01:09:35	wf_c13d405d-3be	gate	aae037b5dcfdd0281	GREEN		
+2026-11-23T12:48:37	2026-11-23T13:13:30	wf_363d0bfa-6d7	gate	afef395197fa73767	RED	testFast	one_library_tests/OneLibraryVarargsCount (run): Exception in thread "main" java.lang.VerifyError: Bad type on operand stack -- fortress/FortressLibrar || one_library_tests/OneLibraryGenericAsString (run): java.lang.VerifyError: Bad type on operand stack (same QQ$DefaultTraitMethods.isFinite location) || one_library_tests/OneLibraryHalf (run): java.lang.VerifyError: Bad type on operand stack (same location) || one_library_tests/OneLibraryConditionalReduction (run): java.lang.VerifyError: Bad type on operand stack (same location) || one_library_tests/OneLibraryRunHello (run): java.lang.VerifyError: Bad type on operand stack (same location) || one_library_tests/OneLibraryHelperRaiseSingleton (run): java.lang.VerifyError: Bad type on operand stack (same location) || one_library_tests/OneLibraryStringEquality (run): java.lang.VerifyError: Bad type on operand stack (same location) || one_library_tests/OneLibraryCatchHelperRaises (run): java.lang.VerifyError: Bad type on operand stack (same location) || one_library_tests/OneLibraryUncaughtRaise (run): java.lang.VerifyError: Bad type on operand stack (same location)
+2026-11-23T14:05:03	2026-11-23T14:29:48	wf_363d0bfa-6d7	gate2	aefbc61a82768d4e6	GREEN		
+2026-11-23T20:35:39	2026-11-23T20:58:08	wf_63ab85b2-667	gate	ae77d1faa679adce5	GREEN		
+2026-11-24T06:11:26	2026-11-24T06:44:50	wf_5ccaf405-8a5	gate	a845e94dfa81c7dc7	GREEN		
+2026-11-29T20:50:28	2026-11-29T21:37:21	wf_9048e092-ffc	gate	ab8a8c57cc935b96f	GREEN		
+2026-11-30T02:39:47	2026-11-30T03:26:43	wf_0d87741a-754	gate	a17209c8a31951fa1	GREEN		
+2026-11-30T07:30:45	2026-11-30T08:19:19	wf_aefc0d66-39d	gate	a1c4d5fbc14ced993	GREEN		
+2026-12-07T09:02:23	2026-12-07T09:28:29	wf_69fd75ae-f60	gate:after-review	a465b26e6d550f36e	RED	count	No test failed. The one red item is step 8, the checker count (a gate stage, not a test): its table's '#shadow STALE: ProjectFortress/src/com/sun/fort
+2026-12-07T09:45:45	2026-12-07T10:39:31	wf_69fd75ae-f60	gate2	a0def6c40bfd240c9	GREEN		
+2026-12-08T02:27:42	2026-12-08T02:47:19	wf_a85d06bd-d57	gate	a35247704444a0e2a	GREEN		
+2026-12-08T08:48:07	2026-12-08T09:26:01	wf_5a58cec1-c1c	gate	aa7856d876bda8e06	GREEN		
+2026-12-09T04:37:42	2026-12-09T05:17:00	wf_97c3708e-7ca	gate	a843fee33f9229f95	GREEN		
+2026-12-09T13:17:53	2026-12-09T14:05:32	wf_ae83d63a-47c	gate	a174e10e4643fc32f	RED	step 7	tests/Array2SliceAtNonzeroBase.fss, one library, compiled path (gate step 7, a listed program): run exit 1: java.lang.AbstractMethodError: Receiver cl
+2026-12-09T14:39:42	2026-12-09T15:01:17	wf_ae83d63a-47c	gate2:stages	a61aa3a2e13590f32	GREEN		
+2026-12-09T22:23:09	2026-12-09T23:06:34	wf_019fe180-865	gate	aa9204fff09353355	GREEN		
+2026-12-10T07:05:39	2026-12-10T08:11:14	wf_69e81c23-880	gate	a93f55f21ab6fedc2	GREEN		
+2026-12-10T15:45:08	2026-12-10T16:31:13	wf_41b156a4-056	gate	a4319d9f10e9757eb	GREEN		
+2026-12-11T05:31:28	2026-12-11T06:28:03	wf_f91f033a-1d7	gate	aaa923cc14033e216	RED	step 7	tests/RationalTest.fss, step 7 (the interpreter's suite on the compiled path), library one, a listed program: FAIL, compile exit 255. The key output l
+2026-12-11T09:23:19	2026-12-11T10:00:32	wf_f91f033a-1d7	gate:after-review	a2af697eec18b7072	GREEN		
+2026-12-12T09:34:46	2026-12-12T10:37:05	wf_d5f7e44f-2a1	gate	a9a3a766e43829061	GREEN		
+2026-12-18T22:34:15	2026-12-18T23:15:10	wf_01a86230-e03	gate	ac274397c820e10e9	RED	testFast	fast-onelibrary/OneLibraryJUTest: one_library_tests/OneLibraryRunTupleElementsThroughGenericTrait fails 3 testcases (the link step twice, 'Must satisf
+2026-12-19T15:22:12	2026-12-19T16:29:48	wf_e708c9eb-11a	gate	ab98ddac1177b9793	GREEN		
+2026-12-20T11:35:26	2026-12-20T13:19:07	wf_386b48df-2e8	gate	a0cad162abed0b026	RED	testFast, testSpecData	fast-misc/ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic (testFast, 1 error, took 60.011 sec): 'Caused by: java.lang.AssertionError: the  || specdata/SpecDataJUTest, SpecData/examples/basic/Trait.Method.e (testSpecData, 1 failure of 130): 'Overloading of catalyze(reaction:Reaction):()/home/
+2026-12-20T13:34:15	2026-12-20T15:26:47	wf_386b48df-2e8	gate2	a2a4dbd12324f98af	GREEN		
+2026-12-22T15:44:11	2026-12-22T18:53:36	wf_89ba8236-a2d	gate	a325090e4bbeb2523	GREEN		

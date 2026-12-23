@@ -1,0 +1,90 @@
+
+== What ant compileAll does at each ant target, with nothing changed (tmp/gate-batch-42d/compileAll.txt)
+8:   [delete] Deleting directory /home/user/fortress/ProjectFortress/build/.fingerprint
+9:   [delete] Deleting directory /home/user/fortress/ProjectFortress/build/.fingerprint
+10:   [delete] Deleting: /home/user/fortress/ProjectFortress/build/implementation.stamp
+11:   [delete] Deleting: /home/user/fortress/ProjectFortress/build/implementation.sources
+12:     [echo] Sources and build as the last build left them? yes
+36:   [delete] Deleting directory /home/user/fortress/ProjectFortress/build/.fingerprint
+37:     [echo] Scala classes up to date? yes
+42:     [echo] Caches /home/user/fortress/default_repository/caches kept
+43:     [echo] Caches /home/user/fortress/default_repository/caches-one kept
+46:Total time: 3 seconds
+
+== The files that each shard of testSystem counted at its own start: the second number must agree in all four
+41: Shard 0/4: 308 of 1229 files;Shard 1/4: 307 of 1229 files;Shard 2/4: 307 of 1229 files;Shard 3/4: 307 of 1229 files;
+42: Shard 0/4: 323 of 1289 files;Shard 1/4: 322 of 1289 files;Shard 2/4: 322 of 1289 files;Shard 3/4: 322 of 1289 files;
+42b: Shard 0/4: 325 of 1297 files;Shard 1/4: 324 of 1297 files;Shard 2/4: 324 of 1297 files;Shard 3/4: 324 of 1297 files;
+42c: Shard 0/4: 331 of 1323 files;Shard 1/4: 331 of 1323 files;Shard 2/4: 331 of 1323 files;Shard 3/4: 330 of 1323 files;
+42d: Shard 0/4: 338 of 1351 files;Shard 1/4: 338 of 1351 files;Shard 2/4: 338 of 1351 files;Shard 3/4: 337 of 1351 files;
+
+== testFast's tracks and testSystem's shards at climb batch 42d, seconds of each JVM's suite (ProjectFortress/TEST-RESULTS)
+fast-compiler Tests run: 1711, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 819.063 sec
+fast-othercompiler Tests run: 105, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 224.323 sec
+fast-library Tests run: 69, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 236.262 sec
+fast-onelibrary Tests run: 899, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1,450.753 sec
+system-0 Tests run: 284, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 459.745 sec
+system-1 Tests run: 279, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 488.435 sec
+system-2 Tests run: 285, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 456.329 sec
+system-3 Tests run: 274, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 447.349 sec
+
+== testSpecData writes walk's entries into the tree's own caches: entries of default_repository/caches/interpreter_cache by the minute of their date; the gate ran testSpecData from 17:45:27 to 17:47:08, the gather its programs before 17:08
+12-22_17:45 30
+12-22_17:46 88
+12-22_17:47 13
+before 17:08 on 12-22: 93
+after 18:00 on 12-22: 33
+
+== Step 7, the two lanes: start, end, programs (driver.txt, results.tsv)
+tmp/gate-batch-42c/gate1-before-repair/suite-compiled/prelude: === ladder start 2026-12-20T12:20:16+00:00 === === ladder done 2026-12-20T12:21:19+00:00, 16 files === 16 programs, compile 48 s, run 4 s
+tmp/gate-batch-42c/gate1-before-repair/suite-compiled/one: === ladder start 2026-12-20T12:29:01+00:00 === === ladder done 2026-12-20T13:14:30+00:00, 466 files === 466 programs, compile 2170 s, run 467 s
+tmp/gate-batch-42c/suite-compiled/prelude: === ladder start 2026-12-20T14:18:03+00:00 === === ladder done 2026-12-20T14:19:02+00:00, 16 files === 16 programs, compile 45 s, run 4 s
+tmp/gate-batch-42c/suite-compiled/one: === ladder start 2026-12-20T14:26:23+00:00 === === ladder done 2026-12-20T15:21:32+00:00, 466 files === 466 programs, compile 2627 s, run 588 s
+tmp/gate-batch-42d/suite-compiled/prelude: === ladder start 2026-12-22T17:50:15+00:00 === === ladder done 2026-12-22T17:51:24+00:00, 19 files === 19 programs, compile 55 s, run 1 s
+tmp/gate-batch-42d/suite-compiled/one: === ladder start 2026-12-22T17:58:13+00:00 === === ladder done 2026-12-22T18:49:37+00:00, 489 files === 489 programs, compile 2430 s, run 526 s
+
+== Step 7, the slowest compiles against the limit of 120 s (results.tsv, seconds)
+tmp/gate-batch-42c/gate1-before-repair/suite-compiled: RationalTest.fss 88, NumberMixedEqualityWalk.fss 42, SmallIntegerTypes.fss 35, NativeHelperFamilyRR32Walk.fss 21, FlatWeightsImmutableArray.fss 20, 
+tmp/gate-batch-42c/suite-compiled: RationalTest.fss 108, NumberMixedEqualityWalk.fss 53, SmallIntegerTypes.fss 40, FlatWeightsImmutableArray.fss 27, NativeHelperFamilyRR32Walk.fss 26, 
+tmp/gate-batch-42d/suite-compiled: RationalTest.fss 78, NumberMixedEqualityWalk.fss 40, SmallIntegerTypes.fss 37, NativeHelperFamilyRR32Walk.fss 23, FlatWeightsImmutableArray.fss 21, 
+
+== Step 7, the build of the one library in its own lane (42d, one/library.txt)
+. compile one_library_tests/../LibraryBuiltin/AnyType  OK (time = 47388ms)
+. compile one_library_tests/../LibraryBuiltin/FortressBuiltin  OK (time = 44339ms)
+. compile one_library_tests/../../Library/FortressLibrary  OK (time = 218413ms)
+. compile one_library_tests/../../Library/RangeInternals  OK (time = 118889ms)
+. compile one_library_tests/../LibraryBuiltin/NativeArray  OK (time = 4046ms)
+. compile one_library_tests/../../Library/FlatString  OK (time = 4623ms)
+. compile one_library_tests/../../Library/String  OK (time = 23137ms)
+. compile one_library_tests/../../Library/List  OK (time = 11999ms)
+. compile one_library_tests/../../Library/Stream  OK (time = 175ms)
+. compile one_library_tests/../LibraryBuiltin/NatReflect  OK (time = 2200ms)
+. compile one_library_tests/../../Library/TypeProxy  OK (time = 40ms)
+. compile one_library_tests/../../Library/Writer  OK (time = 587ms)
+. compile one_library_tests/../../Library/CovariantCollection  OK (time = 1828ms)
+. compile one_library_tests/../../Library/OneShotFlag  OK (time = 60ms)
+Time: 477.742
+OK (14 tests)
+
+== What step 7's lane leaves in its caches after its last program, against the pristine copy (diff -rq)
+42c one:
+    Files ladder-caches/analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi and pristine/analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi differ
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: library_tests
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: test_library
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: tests
+42c prelude:
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: library_tests
+42d one:
+    Files ladder-caches/analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi and pristine/analyzed_cache/com.sun.fortress.nativeHelpers-d13bcf6.tfi differ
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: library_tests
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: test_library
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: tests
+42d prelude:
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: library_tests
+    Only in ladder-caches/logs/home/user/fortress/ProjectFortress: tests
+
+== The count stage keeps the caches it filled: the library's checked trees stay in its scratch folder (42d)
+AnyType-6d4f5273.tfi CovariantCollection-44e5763.tfi FlatString-2db025fa.tfi FortressBuiltin-6ca8efd2.tfi FortressLibrary-34d14509.tfi FortressLibrary-34d14513.tfs List-2d22492e.tfi NatReflect-5c320e6b.tfi NativeArray-25f54e2f.tfi RangeInternals-56230529.tfi Stream-50935e90.tfi String-3a06bea1.tfi TypeProxy-54fd43a0.tfi Writer-72dd0203.tfi com.sun.fortress.nativeHelpers-d13bcf6.tfi depends 
+
+== Files under the onelibrary track's folder that the gate copies for the compiled microGPT check: jars, and trees
+387 jars, 469 trees, where the library alone has 14 jars
