@@ -1,0 +1,36 @@
+(* Rungs G and B: a dotted call on a value of a type parameter, whose method takes a value and a numeral at Any. *)
+component MeetReceiverAndNumerals
+export Executable
+
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; else => "other" end
+
+trait Tells
+    second(a: Any, b: Any): String = kind(b)
+    many(xs: Any...): String = kind(xs[1])
+end
+object Teller extends Tells end
+trait Later end
+object Late extends { Later, Mid } end
+trait Mid extends Tells
+    pick[\nat k\](a: Any, b: Any): String = k || kind(b)
+end
+
+askSecond[\T extends Tells\](t: T, n: ZZ64): String = t.second(n, 7)
+askSecondLeft[\T extends Tells\](t: T, n: ZZ64): String = t.second(7, n)
+askMany[\T extends Tells\](t: T, n: ZZ64): String = t.many(n, 7)
+askPick[\T extends Mid\](t: T, n: ZZ64): String = t.pick[\5\](n, 7)
+strictZero[\I extends { Number, AdditiveGroup[\I\] }\](v: I, w: I): Boolean = v.zero SEQV w
+
+run(): () = do
+    n: ZZ64 = 7
+    z: ZZ64 = 0
+    assert(askSecond[\Teller\](Teller, n), "zz64", "a numeral beside a value, both at Any, in a dotted call on a type parameter")
+    assert(askSecondLeft[\Teller\](Teller, n), "zz64", "the numeral first")
+    assert(askMany[\Teller\](Teller, n), "zz32", "at a varargs parameter")
+    assert(askSecond[\Late\](Late, n), "zz64", "a method reached through a later supertrait")
+    assert(askPick[\Late\](Late, n), "5zz64", "a method with a size of its own, reached through a later supertrait")
+    assert(strictZero[\ZZ64\](n, z), "the getter zero, strictly")
+    println("PASS")
+end
+
+end

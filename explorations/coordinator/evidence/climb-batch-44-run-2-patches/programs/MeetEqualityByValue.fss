@@ -1,0 +1,61 @@
+(* Rungs A, G and K beside B's = by value: numbers of two types from tuples, from a type parameter's getter and from arrays. *)
+component MeetEqualityByValue
+export Executable
+
+trait Tells
+    same(a: Number, b: Number): Boolean = a = b
+end
+object Teller extends Tells end
+
+askSame[\T extends Tells, N extends Number\](t: T, n: N): Boolean = t.same(n, 7)
+isZero[\I extends { Number, AdditiveGroup[\I\] }\](v: I): Boolean = v = 0
+zeroIsZero[\I extends { Number, AdditiveGroup[\I\] }\](v: I): Boolean = v.zero = 0
+filled[\T extends Number, nat s\](x: T): Boolean = do
+    a = array1[\T, s\]()
+    a[0] := x
+    (a[0] = 7)
+end
+
+run(): () = do
+    n: ZZ64 = 7
+    x: RR64 = 7.0
+    i: ZZ32 = 3
+    (*) A
+    assert((n, x) = (x, n), "a pair whose elements have no common type")
+    q = if i = 3 then (i, 7) else (7, i) end
+    (c, d) = q
+    y: RR64 = 3.0
+    assert(c = y AND y = c, "an element of a join half typed equals an RR64 of its value")
+    assert(q = (y, x), "a join half typed equals a pair of RR64s")
+    s: (ZZ64, RR64) = if i = 3 then (7, 7) else (8, 8) end
+    (g, h) = s
+    assert(g = h AND g = 7, "the elements of a declared pair")
+    (*) G
+    z: ZZ64 = 0
+    r: RR64 = 0.0
+    b: ZZ = 0
+    assert(askSame[\Teller, ZZ64\](Teller, n), "= by value in a method called on a type parameter")
+    assert(isZero[\ZZ64\](z) AND isZero[\RR64\](r) AND isZero[\ZZ\](b), "a zero of a type parameter's type and the numeral 0")
+    assert(zeroIsZero[\ZZ64\](n) AND zeroIsZero[\RR64\](2.5), "the getter zero read on a type parameter, and the numeral 0")
+    assert(NOT isZero[\ZZ64\](n), "another value")
+    (*) K
+    k = array[\ZZ64\](3)
+    k[0] := 7
+    l = array[\RR64\](3)
+    l[0] := 7
+    assert(k[0] = l[0], "a ZZ64 and an RR64 read from two arrays")
+    assert(k[0] SEQV 7, "an element and a numeral, strictly")
+    e = array1[\Number, 2\]()
+    e[0] := n
+    e[1] := x
+    assert(e[0] = e[1] AND e[0] = 7, "a ZZ64 and an RR64 typed Number")
+    assert(NOT (e[0] SEQV e[1]), "which are not strictly equivalent")
+    assert(filled[\ZZ64, 3\](n) AND filled[\RR64, 3\](x) AND filled[\ZZ, 2\](big(n)), "an array of a type parameter's type")
+    m = array2[\RR64, 2, 2\]()
+    m[0, 0] := 7
+    assert(m[0, 0] = n, "an element of a matrix and a ZZ64")
+    assert(NOT instanceOf[\AnyVector\](e) AND instanceOf[\AnyVector\](k), "a vector is an array of a number type")
+    println("PASS")
+end
+
+end

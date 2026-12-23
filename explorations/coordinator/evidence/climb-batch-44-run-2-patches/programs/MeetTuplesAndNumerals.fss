@@ -1,0 +1,31 @@
+(* Rungs A and B: tuples of numerals from an if, a typecase or a declared pair, and joins of numerals beside a value taken at Any. *)
+component MeetTuplesAndNumerals
+export Executable
+
+strictly(a: Any, b: Any): Boolean = a SEQV b
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; RR64 => "rr64"; else => "other" end
+kindOf(a: Any, b: Any): String = kind(b)
+
+run(): () = do
+    n: ZZ64 = 7
+    i: ZZ32 = 3
+    p = if i = 3 then (1, 2) else (3, 4) end
+    (a, b) = p
+    assert(kind(a), "zz32", "the elements of a join of pairs of numerals stand at their default")
+    assert(p = (1, 2), "a join of pairs of numerals equals the pair")
+    assert(kindOf(n, a), "zz32", "an element is a value and no numeral")
+    q = if i = 3 then (i, 7) else (7, i) end
+    (c, d) = q
+    assert(10 c + d, 37, "tuples each half typed")
+    assert(kindOf(n, if i = 3 then 7 else 8 end), "zz64", "a join of numerals beside a value taken at Any has the value's type")
+    assert(n SEQV (if i = 3 then 7 else 8 end), "a join of numerals and a ZZ64 are strictly equivalent")
+    assert(strictly(n, case i of 3 => 7; else => 8 end), "a case of numerals beside a value taken at Any")
+    (e, f) = if kindOf(n, 7) = "zz64" then (7, 1) else throw CastError end
+    assert(kindOf(n, e), "zz32", "a tuple of numerals beside a throw")
+    s: (ZZ64, RR64) = if i = 3 then (7, 7) else (8, 8) end
+    (g, h) = s
+    assert(kind(g) || kind(h), "zz64rr64", "a declared pair")
+    println("PASS")
+end
+
+end

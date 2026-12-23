@@ -1,0 +1,36 @@
+(* Rungs G and W: an override of one parameter of type Any over a method of two, reached by a dotted call on a value of a type parameter. *)
+component MeetOverrideAndReceiver
+export Executable
+
+trait T
+    m(a: ZZ32, b: ZZ32): String = "T"
+    k[\nat s\](a: ZZ32, b: ZZ32): String = "T" || s
+end
+object O extends T
+    override m(x: Any): String = typecase x of
+        t: (ZZ32, ZZ32) => do (a, b) = t; "O " || a || " " || b end
+        else => "O other"
+      end
+end
+trait U end
+object Later extends { U, Mid } end
+trait Mid extends T
+    override m(x: Any): String = "Mid"
+end
+
+ask[\V extends T\](v: V, a: ZZ32, b: ZZ32): String = v.m(a, b)
+askNumerals[\V extends T\](v: V): String = v.m(3, 4)
+askSized[\V extends T\](v: V, a: ZZ32): String = v.k[\6\](a, a)
+
+run(): () = do
+    n: ZZ32 = 3
+    k: ZZ32 = 4
+    assert(ask[\T\](O, n, k), "O 3 4", "the bound itself")
+    assert(ask[\O\](O, n, k), "O 3 4", "the object's type")
+    assert(ask[\Later\](Later, n, k), "Mid", "an override inherited through a later supertrait")
+    assert(askNumerals[\O\](O), "O 3 4", "two numerals")
+    assert(askSized[\Later\](Later, n), "T6", "a method with a size of its own beside the override")
+    println("PASS")
+end
+
+end

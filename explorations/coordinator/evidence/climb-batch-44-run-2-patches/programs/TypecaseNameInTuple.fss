@@ -1,0 +1,15 @@
+(* A tuple that holds the variable of a typecase's clause, taken apart: compiled, it dies as it loads, 'Unable to read serialized data for Intersection'. *)
+component TypecaseNameInTuple
+export Executable
+
+run(): () = do
+    i: ZZ32 = 3
+    s = typecase i of
+        m: ZZ32 => do p = (m, m); (a, b) = p; 10 a + b end
+        else => 0
+      end
+    assert(s, 33, "a tuple of the clause's variable")
+    println("PASS")
+end
+
+end

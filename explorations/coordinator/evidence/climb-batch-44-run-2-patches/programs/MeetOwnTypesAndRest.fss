@@ -1,0 +1,50 @@
+(* Rungs M, W, G, B, K and A: a program's own types with the names of run-time classes, in an overridden method, a dotted call on a type parameter, an equality, an array and a join of tuples. *)
+component MeetOwnTypesAndRest
+export Executable
+
+object Character(code: ZZ32)
+    getter half(): ZZ32 = code DIV 2
+    near(a: Any, b: Any): Boolean = a SEQV b
+end
+value object JavaString(s: ZZ64) extends Equality[\JavaString\]
+    opr =(self, other: JavaString): Boolean = s = other.s
+end
+trait ZZ32Vector
+    join(a: Character, b: JavaString): String = "trait"
+end
+object StringVector extends ZZ32Vector
+    override join(x: Any): String = typecase x of
+        t: (Character, JavaString) => do (c, j) = t; "own " || c.code || " " || j.s end
+        else => "other"
+      end
+end
+
+ask[\V extends ZZ32Vector\](v: V, c: Character, j: JavaString): String = v.join(c, j)
+near[\C extends Character\](c: C, n: ZZ64): Boolean = c.near(n, 7)
+halfOf[\C extends Character\](c: C): ZZ32 = c.half
+
+run(): () = do
+    c = Character(8)
+    n: ZZ64 = 7
+    j = JavaString(n)
+    v: ZZ32Vector = StringVector
+    assert(v.join(c, j), "own 8 7", "an override at Any over parameters of own types")
+    assert(ask[\StringVector\](StringVector, c, j), "own 8 7", "the same on a type parameter")
+    assert(near[\Character\](c, n), "a numeral beside a value at Any in an own type's method")
+    assert(halfOf[\Character\](c), 4, "a getter of an own type on a type parameter")
+    assert(j = JavaString(7), "an own value type's =")
+    assert(c = c AND NOT (c = Character(8)), "the general = of two reference objects")
+    a = array1[\Character, 2\]()
+    a[0] := c
+    a[1] := Character(9)
+    assert(a[1].code, 9, "an array of an own type")
+    assert(NOT instanceOf[\AnyVector\](a), "such an array is no vector")
+    b = array1[\JavaString, 2\]()
+    b[0] := j
+    assert(b[0] = JavaString(7), "an array of an own value type")
+    (d, e) = if n = 7 then (c, 1) else (Character(1), 2) end
+    assert(d.code + e, 9, "a join of tuples with an own type and a numeral")
+    println("PASS")
+end
+
+end
