@@ -27,7 +27,7 @@ The script holds this order, the data that passes between the stages and what ea
 | `skeptic.md`, `judge-rung.md` | the rung's skeptic and judge |
 | `gather.md`, `record.md`, `reviewer.md`, `gate.md`, `judge-tree.md`, `repair.md`, `landing.md` | the roles of the merged tree |
 
-An agent gets a message with the names of its files, the values of the run as shell variables, which the files use by name, the results of the stages before, and for a rung its briefing and its section of the batch's record. It reads the files itself, from the main tree. So a corrected file reaches every agent that starts later, also in a run that is under way, and a resume still finds the finished agents, since their messages have not changed. Correct a file only by a commit, and not while the gather works in the main tree. The study has the old texts sentence by sentence, with the place of each in the new files or the reason why it went: `reviews/workflow-redesign-2026-12-23/evidence/10-build/where-each-went.tsv`.
+An agent gets a message with the names of its files, the values of the run as shell variables, which the files use by name, the results of the stages before, and for a rung its briefing and its section of the batch's record. It reads the files itself, from the main tree. So a corrected file reaches every agent that starts later, also in a run that is under way, and a resume still finds the finished agents, since their messages have not changed. An agent that a stop had cut reads it again only by itself ("A resume"). Correct a file only by a commit, and not while the gather works in the main tree. The study has the old texts sentence by sentence, with the place of each in the new files or the reason why it went: `reviews/workflow-redesign-2026-12-23/evidence/10-build/where-each-went.tsv`.
 
 The practice behind the stages, and what each cost and gave, is in `process-engineering/batch-redesign.md` and in the study. Every agent runs on Opus but a judge's second ruling on the same rung or tree, which runs on Fable (the `coordinator` skill's `references/batch.md`, "The roles").
 
@@ -106,9 +106,22 @@ The launch:
     Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflow.js',
               args: {base: '<full hash>', baseBuild: '/home/user/fortress-base<N>'}})
 
-More args: `lanes: <n>`, and `holdSkeptics: true`, which ends the run once every worker has returned, so that a resume without it goes on with the skeptics.
+More args: `lanes: <n>`, and `holdSkeptics: true`, which ends the run once every worker has returned, so that a resume without it goes on with the skeptics. The base build stays until the landing.
 
-**A resume** takes `resumeFromRunId`, the same script and the same args, with `resumed: 1` added, at the next resume 2, and so on. That number makes the first agent read the disk afresh. The agents that had finished come back from the journal. The one that a stop had cut starts again with its first message, on the tree as it was left. Do not clean the main tree by a stash first: what lies there is its work. The base build stays until the landing.
+### A resume
+
+After a stop, in this order:
+
+1. `df -P /home/user`: 4 GB free at least. The first agent's reading comes back from the journal, so nobody else looks before the gather or the gate starts.
+2. Leave the main tree as it is. What lies there is the work of the agent that was cut. Do not clean it by a stash.
+3. If the launch's script has changed since, take the one of the launch: `git show <launch commit>:explorations/coordinator/climb-batch-workflow.js`.
+4. `Workflow` with `resumeFromRunId`, that script, and the launch's `base` and `baseBuild` to the letter.
+
+**What may differ from the launch, and what may not.** The tool knows a finished agent by its message, its model and effort, and the calls before it. One changed word in the first message makes every finished agent work again (the trial of 23 December, in the study's `evidence/10-build/NOTES.md`, section 9). So change nothing that a message holds, and do not switch `tier-mode.sh` while a run is open. `args.lanes` and `args.holdSkeptics` stand in no message, and they change the order only between rungs, which no key takes in: these two may differ. The files of `batch-roles/` may be corrected, since a message holds only their names.
+
+**What a cut agent does.** Since 23 December it goes on in its own conversation. It sees that a call was interrupted, and tends to send that call again. Before that a new agent began with the same message. Each role's instructions hold for both. So a corrected file reaches at once every agent that had not started. It reaches a cut one in two ways. `every-role.md` tells an agent whose call was interrupted to read its files again, before anything else. And the coordinator has a way without any message: write a line into `/home/user/fortress/tmp/to-the-agents.txt`, such as "gate.md was corrected at 18:40 UTC: read it again", before the resume. `wait.sh` shows it at the end of every wait, also to agents that were never cut. Delete the file when they have seen it.
+
+**What a resume costs beyond the cut agents.** A role that came back with nothing and then succeeded at a second attempt has no result under its first message. A resume starts there again, with all that follows it in its rung, and after the scatter.
 
 ## While the merged tree is worked on
 
@@ -145,7 +158,7 @@ The review explains every new or risen row of the checker count by a named rung 
 
 ## An agent that comes back with nothing
 
-Every call goes through `callAgent`. A null result and a thrown error are treated alike, and the role runs up to two more times, told that an attempt before it may have left work. `every-role.md`, "If you start on work that is already there", says what it does then, and each role's file by which signs it knows its own work. The same holds for an agent that a stop cut and a resume starts again: it gets its first message, with no word of the stop.
+Every call goes through `callAgent`. A null result and a thrown error are treated alike, and the role runs up to two more times, told that an attempt before it may have left work. `every-role.md`, "If you start on work that is already there", says what it does then, and each role's file by which signs it knows its own work. The same holds for an agent that a stop had cut ("A resume").
 
 A worker whose branch lacks its `REPORT.md` or `record.md` counts as one that returned nothing, since no stage writes them for it. Its skeptic finds that first and returns at once. The worker runs again, told what is missing, and then a skeptic.
 

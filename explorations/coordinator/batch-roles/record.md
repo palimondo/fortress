@@ -8,7 +8,7 @@ You are the only one who numbers rows and writes in this tree now. Begin with `m
 
 Your message holds the gather's result, the rungs with their rows and points, and the items for the curator. Take each rung's `record.md` from `tmp/gather/<slug>-record.md`.
 
-1. **FACTS,** through `python3 explorations/coordinator/tools/record.py`, the only way into that file: `add` for a new entry, `set` for one that changes, or `apply` for several in one file. The rung's entry goes under its area, in the form that landed: if a skeptic's repair replaced the mechanism, the entry gives the repaired one and points to `SKEPTIC.md`.
+1. **FACTS,** by the pass below. The rung's entry goes under its area, in the form that landed: if a skeptic's repair replaced the mechanism, the entry gives the repaired one and points to `SKEPTIC.md`.
 2. **The ledger,** through `ledger.py`: `add` for a new row, whose number then replaces its placeholder wherever the record cites it (the gather has numbered those that a test cites, and names them), `rewrite` for a row whose text changes, `note` for an added fact. If the tool refuses a line for its length or form, shorten the line and lose no claim. A new row that stays open gets a place in PLAN: a clause with its number on the list for the batch after, which PLAN's "Where we stand" names, on the line of its area.
 3. **The specification.** Correct each sentence that a report lists as made false and that the rung did not edit, after you have checked it against the code. If you build the PDF, build it once, after the last edit, and keep it as `/home/user/fortress/tmp/gather/fortress-batch-$BATCH.pdf`.
 4. **The items for the curator** (in your message). Read each once more by "What you may decide": most have one answer. A fork or an ask becomes an entry of `PLAN.md`, one or two plain sentences with the default and the evidence, under the heading "Pavol's answers, in the order they are needed" if work waits for it, else under "Off the path, parked". Work goes on the list for the batch after. What PLAN holds already gets no second entry. Return where each went in `curatorItems`: the heading, or `settled by <entry>`, `done in <commit>`, `left for the coordinator`.
@@ -19,6 +19,22 @@ Your message holds the gather's result, the rungs with their rows and points, an
 
        N=$(git diff -U0 $BASE HEAD -- explorations/fortress-gap-ledger.md | sed -n 's/^+| \([0-9]\{1,\}\) | .* | \(FIXED\|DUPLICATE\|RETIRED\) | .*/\1/p' | sort -un | paste -sd'|'); [ -z "$N" ] || grep -n -w -E "R-($N)" explorations/coordinator/PLAN.md explorations/coordinator/review-queue.md
 
-   under "Left for the coordinator" what no stage of the batch does: steps that the batch's record leaves for after the landing, new rows without a line in PLAN, defects that a report calls read and not run ("no run shows it"); and last, under "Revival changes, for the skill writer", each rung's section "Revival change", word for word.
+   under "The pass" what its last point asks for; under "Left for the coordinator" what no stage of the batch does: steps that the batch's record leaves for after the landing, new rows without a line in PLAN, defects that a report calls read and not run ("no run shows it"); and last, under "Revival changes, for the skill writer", each rung's section "Revival change", word for word.
 
 A rung that did not land leaves no code here. Take its `REPORT.md` and `SKEPTIC.md` from its branch by their paths, put its findings under "Not landed", and add its new rows.
+
+## The pass over FACTS
+
+A rung's lines are drafts. You own the wording of each entry, since the next batch acts on it without opening the report.
+
+1. **Write** each new fact as an entry, or rewrite in place the entry that it changes, through `python3 explorations/coordinator/tools/record.py`, the only way into the file. One `apply` file for all is best: sent twice, it writes nothing twice. Each change gets its provenance: `--from` the report's section, `--commit`, `--by`, and why in `--note`.
+2. **What an entry is.** It reads on its own. Its title is one sentence, the main claim, in the words that a search would use. Then only what it needs: limits, how it works, an open defect by its row, the kind of its evidence (observed in a run or a test, read in the code, read in the history, inferred), and the report's section with the detail. It holds one claim that can be kept up to date by itself, and states the present: no plan, no status, no batch, no date.
+3. **Check it against its source.**
+   - It claims no more than the evidence shows: which path, which form of call, which values, under which conditions. That a form runs needs a run.
+   - If a behaviour changed, search FACTS for it, also in other words. Each entry that states it is updated, or says how it differs.
+   - An entry that rests on the compiled path treating a named library class or function unlike a program's own says so. It says that P-190 rules out such a build as a design, and names the general rule that would give every program the same gain, or that none is known.
+   - Before a claim goes, `facts-extract.sh 'F-<n>+'` and `git grep -n -F` of its words show who cites it. Repoint them, or keep it.
+4. **Ask of each sentence:** would a worker act otherwise without it, or misread another one? Is it the evidence? If a row, a decision or a test holds it already, put its number there instead. A sentence that no question keeps goes.
+5. **POSITIONS.** Where the batch changed a fact that a decision states, bring the fact up to date by the same tool, and never what was decided.
+6. `record.py check --base $BASE` prints 0 failures. The file and its history go into one commit.
+7. In `RECORD.md`, under "The pass": each entry that you wrote or changed; each sentence of your own in it, with the question that keeps it; each rule of work and each unknown term that you met, for the skill writer.

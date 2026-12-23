@@ -30,6 +30,10 @@
 #
 # The end of the last wait is kept for each worktree, in its tmp/.last-wait, so that agents in other trees are not in the way.
 # Agents run this file from the main tree, so a correction of it reaches those that are at work. It runs on Linux and macOS.
+#
+# A word from the coordinator. If <main tree>/tmp/to-the-agents.txt is there, each wait shows its lines. An agent that goes on
+# after a stop does not see that a file which it had read was corrected, and no message can tell it. This can. The coordinator
+# writes the file, such as "gate.md was corrected at 18:40 UTC: read it again", and deletes it when each agent has seen it.
 set -u
 log= other= max=240 pattern=
 while [ $# -gt 0 ] ; do
@@ -48,6 +52,7 @@ tree=$(cd "$(dirname "$log")" 2>/dev/null && pwd || pwd)
 while [ "$tree" != / ] && [ ! -e "$tree/.git" ] ; do tree=$(dirname "$tree") ; done
 [ "$tree" = / ] && tree=${TMPDIR:-/tmp}
 mark=$tree/tmp/.last-wait
+word=$(cd "$(dirname "$0")/../../.." 2>/dev/null && pwd)/tmp/to-the-agents.txt
 mkdir -p "$tree/tmp"
 
 finish () {      # finish <status>: shows where the program stands, and keeps the time at which this wait ended
@@ -58,6 +63,7 @@ finish () {      # finish <status>: shows where the program stands, and keeps th
     else
         echo "There is no file $log."
     fi
+    [ ! -s "$word" ] || { echo "-- from the coordinator" ; cut -c 1-400 "$word" ; }
     [ -z "$other" ] || { echo "-- the last line of $other" ; tail -n 1 "$other" 2>&1 | cut -c 1-200 ; }
     date +%s > "$mark"
     exit "$1"

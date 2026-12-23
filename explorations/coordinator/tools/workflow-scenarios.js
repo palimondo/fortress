@@ -441,22 +441,33 @@ const turnsOf = (label) => /^gate/.test(label) ? 40 : /^(record|review)/.test(la
 const turns = async (n) => { for (let i = 0; i < n; i++) await new Promise(res => setImmediate(res)) }
 const never = () => new Promise(() => {})
 
-// The journal knows a call by its prompt and its options, wherever it stands in the order: in the journals of real runs a
-// resumed run starts under the same keys the agents that a stop had cut, the gate and the review among them, and no other.
+// The journal knows a call by a key, which takes in its message, its options and the calls before it. Two trials and the journals
+// of nine resumed runs show how (reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md, section 9). In the main
+// line of the script "before it" means every earlier call, finished or not. In the pipeline each item has a line of its own,
+// which begins with what was called before the pipeline: skeptics that ended in another order than their rungs were called
+// in came back all the same. The arguments of the run are no part of a key, but what they change in a message is.
+// A call whose key the journal holds with a result comes back at once. One that had started and not ended goes on, as the
+// same agent, from its own transcript (goesOn): it has read its files and does not see a correction of them by itself.
+const { AsyncLocalStorage } = require('async_hooks')
+const line = new AsyncLocalStorage()
+const branch = (f) => line.run({ before: line.getStore().before }, f)
 function mkAgent(sc, calls, journal, replay) {
   return async (prompt, opts) => {
-    const L = opts.label
-    const key = crypto.createHash('sha256').update(prompt + '\0' + JSON.stringify(opts)).digest('hex').slice(0, 16)
+    const L = opts.label, at = line.getStore()
+    const key = at.before = crypto.createHash('sha256').update(at.before + '\0' + prompt + '\0' + JSON.stringify(opts)).digest('hex').slice(0, 16)
     if (sc.killed && !replay) return never()
     const call = { label: L, prompt: whole(prompt), raw: prompt, opts, from: sc.clock = (sc.clock || 0) + 1, to: Infinity }
     calls.push(call)
-    if (replay && replay.has(key)) { call.fromJournal = true; call.to = call.from; return JSON.parse(JSON.stringify(replay.get(key))) }
-    if (sc.killAt === subst2(L) || sc.killAt && L === subst2(sc.killAt)) if (!replay) { sc.killed = true; return never() }   // a process stop while this agent runs
+    if (journal && !journal.has(key)) journal.set(key, { started: L })
+    const kept = replay && replay.get(key)
+    if (kept && 'result' in kept) { call.fromJournal = true; call.to = call.from; return JSON.parse(JSON.stringify(kept.result)) }
+    call.goesOn = !!kept
+    if (sc.killAt && L === subst2(sc.killAt) && !replay) { sc.killed = true; return never() }   // a process stop while this agent runs
     const r = await answer(sc, L, prompt, replay)
     await turns(turnsOf(L))
     if (sc.killed && !replay) return never()       // the stop ends every agent that is at work
     call.to = sc.clock = sc.clock + 1
-    if (journal && r !== null && r !== undefined) journal.set(key, JSON.parse(JSON.stringify(r)))
+    if (journal && r !== null && r !== undefined) journal.set(key, { started: L, result: JSON.parse(JSON.stringify(r)) })
     return r
   }
 }
@@ -492,14 +503,10 @@ const stagesOf = async (it, stages) => {
   try { for (const [i, st] of stages.entries()) v = await (i ? st(v, it) : st(it)) } catch (e) { v = null }
   return v
 }
-const together = (items, ...stages) => Promise.all(items.map(it => stagesOf(it, stages)))   // as the harness runs them
+const together = (items, ...stages) => Promise.all(items.map(it => branch(() => stagesOf(it, stages))))   // as the harness runs them
 const pipeline = async (items, ...stages) => {
   const out = []
-  for (const it of items) {
-    let v
-    try { for (const [i, st] of stages.entries()) v = await (i ? st(v, it) : st(it)) } catch (e) { v = null }
-    out.push(v)
-  }
+  for (const it of items) out.push(await branch(() => stagesOf(it, stages)))
   return out
 }
 
@@ -509,7 +516,7 @@ async function run(sc, journal, replay, text) {
   const agent = mkAgent(sc, calls, journal, replay)
   let result, threw = null
   try {
-    const pr = new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', text || body)(sc.args || { base: 'BASE', baseBuild: BASE_BUILD }, agent, sc.together ? together : pipeline, null, (s) => logs.push(String(s)))
+    const pr = line.run({ before: 'root' }, () => new AsyncFunction('args', 'agent', 'pipeline', 'parallel', 'log', text || body)(sc.args || { base: 'BASE', baseBuild: BASE_BUILD }, agent, sc.together ? together : pipeline, null, (s) => logs.push(String(s))))
     result = await Promise.race([pr, new Promise(res => setTimeout(() => res(sc.killed ? '__STOPPED__' : '__HUNG__'), 600))])
     if (result === '__STOPPED__') { threw = new Error('process stopped in the ' + sc.killAt + ' stage'); result = null }
     else if (result === '__HUNG__') { threw = new Error('the run did not finish (a stall)'); result = null }
@@ -670,9 +677,10 @@ function check(sc, out) {
     for (const f of ['microgpt-walk']) if (!(commit && commit.prompt.indexOf('[ -e $L/' + f + '.txt ] || nohup bash -c ') >= 0)) probs.push('the landing does not guard against a second start of ' + f)
     say(!probs.length, 'A18 a process stop mid-commit, resumed with resumeFromRunId: ' + (r2.calls.length - live.length) + ' calls from the journal, live: ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
-  // A21: a process stop in a role that works in the main tree, resumed with resumeFromRunId. It runs again as attempt 1, with
-  // its first message and no word of the stop, on the tree as its earlier launch left it. So its file has to say by which
-  // sign it knows that launch and what is its own (every brief is checked for that, above).
+  // A21: a process stop in a role that works in the main tree, resumed with resumeFromRunId. The cut agent goes on from its own
+  // transcript, or, as until 22 December, a new one starts with the same message and no word of the stop. Either way its
+  // message is the first one, and the tree is as it was left. So its file has to say by which sign it knows its earlier work
+  // (every brief is checked for that, above).
   for (const at of ['gather', 'record', 'review', 'gate']) {
     const sc = { name: 'A21', over: {}, killAt: at }
     const journal = new Map()
@@ -693,32 +701,46 @@ function check(sc, out) {
     const journal = new Map()
     const r1 = await run(sc, journal, null)
     const cut = r1.calls.filter(c => c.to === Infinity).map(c => c.label)
-    const r2 = await run({ name: 'A22', over: {}, args: { base: 'BASE', baseBuild: BASE_BUILD, resumed: 1 } }, null, journal)
+    const r2 = await run({ name: 'A22', over: {}, args: { base: 'BASE', baseBuild: BASE_BUILD } }, null, journal)
     const live = r2.calls.filter(c => !c.fromJournal).map(c => c.label)
     const probs = besideOf(r2.calls)
     if (cut.join(', ') !== 'gate, ' + at) probs.push('the stop cut ' + cut.join(', '))
-    if (live.slice(0, 3).join(', ') !== 'disk, gate, ' + at) probs.push('live calls on resume: ' + live.join(', '))
-    for (const l of cut) if (!r2.calls.some(c => c.label === l && !c.fromJournal && c.raw === r1.calls.find(d => d.label === l).raw)) probs.push('the resumed ' + l + '\'s message is not its first one')
+    if (live.slice(0, 2).join(', ') !== 'gate, ' + at) probs.push('live calls on resume: ' + live.join(', '))
+    for (const l of cut) if (!r2.calls.some(c => c.label === l && c.goesOn)) probs.push('the ' + l + ' does not go on as the agent that the stop had cut')
     if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land')
-    say(!probs.length, 'A22 a process stop cuts the gate and the ' + at + ' together, resumed with args.resumed: live ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+    say(!probs.length, 'A22 a process stop cuts the gate and the ' + at + ' together, resumed: live ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // A23: the rungs side by side, a stop among them and in the record, and the resume with another number of lanes. No message
   // says how many run at once, so what had ended comes back, and the lanes hold.
   for (const [at, first, then] of [['skeptic:S1', 4, 2], ['skeptic:S1', 1, 3], ['record', 4, 1]]) {
-    const args = (lanes, more) => Object.assign({ base: 'BASE', baseBuild: BASE_BUILD, lanes }, more || {})
+    const args = (lanes) => ({ base: 'BASE', baseBuild: BASE_BUILD, lanes })
     const journal = new Map()
     const r1 = await run({ name: 'A23', over: {}, killAt: at, together: true, args: args(first) }, journal, null)
     const done = r1.calls.filter(c => c.to !== Infinity).map(c => c.label)
-    const r2 = await run({ name: 'A23', over: {}, together: true, args: args(then, { resumed: 1 }) }, null, journal)
+    const r2 = await run({ name: 'A23', over: {}, together: true, args: args(then) }, null, journal)
     const live = r2.calls.filter(c => !c.fromJournal).map(c => c.label)
     const probs = besideOf(r2.calls)
-    const twice = done.filter(l => l !== 'disk' && live.includes(l))
+    const twice = done.filter(l => live.includes(l))
     if (!r1.threw) probs.push('run 1 did not stop')
     if (twice.length) probs.push('ran again though it had ended: ' + twice.join(', '))
     if (mostAtOnce(r1.calls) > first) probs.push(mostAtOnce(r1.calls) + ' at once on ' + first + ' lanes')
     if (mostAtOnce(r2.calls) > then) probs.push(mostAtOnce(r2.calls) + ' at once on ' + then + ' lanes')
     if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land' + (r2.threw ? ': ' + r2.threw.message.slice(0, 160) : ''))
     say(!probs.length, 'A23 a stop in ' + subst2(at) + ' on ' + first + ' lane(s), at most ' + mostAtOnce(r1.calls) + ' at once, resumed on ' + then + ', at most ' + mostAtOnce(r2.calls) + ' at once: ' + (r2.calls.length - live.length) + ' from the journal, live ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
+  }
+  // A24: a role that once came back with nothing leaves no result under its first message. A resume starts there again, and
+  // what follows it in its line has new keys. That is the tool's way, and no text of ours changes it: this case says what it costs.
+  {
+    let first = true
+    const over = { ['rung:' + R(0)]: () => { if (first) { first = false; return null } return worker()() } }
+    const journal = new Map()
+    const r1 = await run({ name: 'A24', over, killAt: 'record', together: true }, journal, null)
+    const r2 = await run({ name: 'A24', over: {}, together: true }, null, journal)
+    const live = r2.calls.filter(c => !c.fromJournal).map(c => c.label)
+    const probs = besideOf(r2.calls)
+    if (live.join(', ') !== 'rung:' + R(0) + ', skeptic:' + R(0) + ', gate, record, review, commit') probs.push('live calls on resume: ' + live.join(', '))
+    if (r2.threw || !r2.result || !r2.result.landed) probs.push('the resume did not land')
+    say(!probs.length, 'A24 a worker that came back with nothing once, and a later stop in the record: on the resume it and its skeptic work again, live ' + live.join(', ') + (probs.length ? '\n     ' + probs.join('\n     ') : ''))
   }
   // L4: L1 resumed once the limit has reset: the finished agents come back from the journal.
   {

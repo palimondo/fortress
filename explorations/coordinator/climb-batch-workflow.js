@@ -14,6 +14,16 @@
 // point. The gather brings the approved rungs onto main and builds. Then the gate runs, and beside it the record is written and
 // the review reads the whole. The landing puts the results in place and pushes. Every agent runs on Opus but a judge's second ruling, which runs on
 // Fable. No backticks and no non-ASCII character anywhere in this file. tools/workflow-scenarios.js checks it.
+//
+// A resume. The tool knows a finished agent by a key that takes in its message, its options (label, model, effort, schema)
+// and the calls before it. In the main line these are all earlier calls. A rung's calls are a line of their own, which hangs
+// on what was called before the scatter, and not on the other rungs. So a change in one message, in a model or in the order of
+// one line makes every later agent of that line work again: trial 1 of reviews/workflow-redesign-2026-12-23/evidence/
+// 10-build/NOTES.md, section 9, did that with a number in the first message. Hence no message here holds a time, a count of
+// starts, the number of lanes or anything else that a resume could change, and what a resume has to do anew is a step of the
+// coordinator's before it, or of an agent that starts after what is to be kept. args.lanes and args.holdSkeptics stand in no
+// message and change the order only between rungs, so they may differ at a resume. args.base and args.baseBuild may not, and
+// this file has to be the one of the launch. The files of batch-roles/ may be corrected, since only their names are in a message.
 
 export const meta = {
   name: 'climb-batch-43b',
@@ -577,7 +587,7 @@ let runStopNext = null   // how to go on, where a resume would not run the stopp
 function stopRun(why, next) {
   if (!runStop) {
     runStop = why
-    runStopNext = next || 'Resume it with resumeFromRunId, the same script and the same args with a new number in args.resumed, once the cause is gone: the agents that finished come back from the journal, and the role that stopped it runs again.'
+    runStopNext = next || 'Resume it with resumeFromRunId, the same script and the same args, once the cause is gone: the agents that finished come back from the journal, and the role that stopped it runs again.'
     log('The run stops here, nothing decided: ' + why + '. No agent starts after this. ' + runStopNext)
   }
   return new Error('Run stopped, nothing decided: ' + runStop + '. ' + runStopNext)
@@ -650,18 +660,17 @@ async function callAgent(prompt, opts, needed, from) {
 
 // ---------------------------------------------------------------------------
 // The disk before the scatter. The script cannot run a command, so one agent reads df -P and returns its output. Under the
-// floor the run stops before any rung starts. Then a new launch, not a resume, which would return this reading again. A
-// resume that gives a new number in args.resumed asks afresh. By then the rungs have their trees, so it needs only the main
-// tree's part. The same agent says whether the base build holds the compiled one library, and how many programs the system
-// has killed so far.
+// floor the run stops before any rung starts. Then a new launch, not a resume, which returns this reading again. This message
+// never changes, since every later call hangs on it ("A resume", above): before a resume the coordinator reads the disk (the
+// manual, "A resume"), and the gather and the gate read it at their start. The same agent says whether the base build holds the
+// compiled one library, and how many programs the system has killed so far.
 // ---------------------------------------------------------------------------
 
 const DISK_PATH = '/home/user'
 const DISK_COMMAND = 'df -P ' + DISK_PATH
-const RESUMED = (args && Number.isInteger(args.resumed) && args.resumed > 0) ? args.resumed : 0
 const NO_LIBRARY = 'the base build holds no compiled one library'
 const DISK_SCHEMA = OF({ dfOutput: TEXT('everything the commands printed, word for word') })
-const diskPrompt = () => 'You are the disk check of climb batch ' + BATCH + ' of the Fortress revival, which runs before any rung starts.' + (RESUMED ? ' This is check ' + (RESUMED + 1) + ' of the run, after a stop.' : '')
+const diskPrompt = () => 'You are the disk check of climb batch ' + BATCH + ' of the Fortress revival, which runs before any rung starts.'
   + ' Run these three lines in one call, and nothing else: no skill, no file, no other command.\n\n    ' + DISK_COMMAND
   + '\n    [ -f ' + shellWord(BASE_BUILD) + '/default_repository/caches-one/bytecode_cache/fortress.FortressLibrary.jar ] || echo "' + NO_LIBRARY + '"'
   + '\n    echo killed $(cat /proc/stat /proc/vmstat 2>/dev/null | sed -n \'s/^btime //p; s/^oom_kill //p\')'
@@ -689,11 +698,11 @@ function earlierLaunch(verdict) {
 // ---------------------------------------------------------------------------
 
 {
-  const floorG = (RESUMED ? 0 : DISK_FLOOR_G.perRung * RUNGS.length) + DISK_FLOOR_G.mainTree
-  const floorText = floorG + ' G (' + (RESUMED ? '' : DISK_FLOOR_G.perRung + ' G for each of the ' + RUNGS.length + ' rungs and ') + DISK_FLOOR_G.mainTree + ' G for the main tree)'
+  const floorG = DISK_FLOOR_G.perRung * RUNGS.length + DISK_FLOOR_G.mainTree
+  const floorText = floorG + ' G (' + DISK_FLOOR_G.perRung + ' G for each of the ' + RUNGS.length + ' rungs and ' + DISK_FLOOR_G.mainTree + ' G for the main tree)'
   const disk = await callAgent(diskPrompt(), { label: 'disk', phase: 'Disk', schema: DISK_SCHEMA, model: OPUS, effort: 'low' })
   const read = dfAvailableKB(disk && disk.dfOutput)
-  const relaunch = (RESUMED ? ' Free disk by the cloud-container skill\'s machine.md, "The disk allowance", then resume with the next number in args.resumed.' : ' No rung has started. Free disk by the cloud-container skill\'s machine.md, "The disk allowance", then launch the batch again with the same args: a new launch, not resumeFromRunId, which would return this reading from the journal.')
+  const relaunch = ' No rung has started. Free disk by the cloud-container skill\'s machine.md, "The disk allowance", then launch the batch again with the same args: a new launch, not resumeFromRunId, which would return this reading from the journal.'
   if (!read) throw new Error('Run stopped before the scatter: the disk check of ' + DISK_PATH + ' returned no line of ' + DISK_COMMAND + ' to read (' + JSON.stringify(String((disk && disk.dfOutput) || 'nothing').slice(0, 200)) + '), and the run needs ' + floorText + ' free.' + relaunch)
   const freeG = Math.round(read.kb / 1048576 * 10) / 10
   if (read.kb < floorG * 1048576) throw new Error('Run stopped before the scatter: ' + DISK_PATH + ' has ' + freeG + ' G free, under the floor of ' + floorText + '; ' + DISK_COMMAND + ' printed "' + read.line + '".' + relaunch)

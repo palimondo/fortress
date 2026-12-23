@@ -24,6 +24,11 @@ sleep 2.3
     && echo "ok   a program that still runs: its last three lines, cut, the other log's last line, and the lines asked for" || { echo "BAD  what it shows of a running program: $rc" ; cat "$T/out" ; bad=$((bad+1)) ; }
 sleep 2.3
 out=$("$W" "$T/a/tmp/run" 5 ; tail -3 "$T/a/tmp/run" ; ls "$T/a/tmp" ; "$W" "$T/a/tmp/run" 5) ; case "$out" in *"Still running after 5"*"NOT WAITED"*) echo "ok   a tail behind a wait does no harm, and a second wait behind the tail is still seen" ;; *) echo "BAD  a tail between two waits: $out" ; bad=$((bad+1)) ;; esac
+sleep 2.3
+"$W" "$T/a/tmp/run" 60 > /dev/null 2>&1 & cut=$! ; sleep 1 ; kill $cut ; wait $cut 2>/dev/null
+try "a wait that a stop had cut leaves nothing behind: the next one waits" 1 "Still running after 5" "$T/a/tmp/run" 5
+mkdir -p "$T/main/explorations/coordinator/tools" "$T/main/tmp" ; cp "$W" "$T/main/explorations/coordinator/tools/" ; echo "gate.md was corrected: read it again" > "$T/main/tmp/to-the-agents.txt"
+out=$("$T/main/explorations/coordinator/tools/wait.sh" "$T/a/tmp/x/log") ; case "$out" in *"-- from the coordinator"*"read it again"*) echo "ok   a word that the coordinator left in the main tree is shown" ;; *) echo "BAD  the coordinator's word: $out" ; bad=$((bad+1)) ;; esac
 "$W" > "$T/out" ; [ $? -eq 2 ] && grep -q usage "$T/out" && echo "ok   no log named: the usage" || { echo "BAD  no log named" ; bad=$((bad+1)) ; }
 grep -q '%N\|%3N' "$W" && { echo "BAD  a date that a Mac does not know" ; bad=$((bad+1)) ; }
 echo "problems: $bad" ; exit $((bad > 0))

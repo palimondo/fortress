@@ -10,9 +10,11 @@ Set up each call whole, as the skill's `build-and-caches.md` says, and put this 
 
 Each long step runs detached, with its log, in this form, and a step counts only by its log's `EXIT=` line:
 
-    nohup bash -c '( <command> ) > <log> 2>&1; echo EXIT=$? >> <log>' >/dev/null 2>&1 &
+    [ <log> -nt $L/started-$GATE ] || nohup bash -c '( <command> ) > <log> 2>&1; echo EXIT=$? >> <log>' >/dev/null 2>&1 &
 
-**If an earlier launch of you ran,** the file `$L/started-$GATE` exists. Its logs and results are those newer than that file; anything older is an earlier gate's. A log stands if the code has not changed after it: no commit after it touches what the gate reads (`git log -1 --format=%ci -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`). Go on at the first step without a whole log, and start step 3 again too: it does what is left of it. Do not repeat step 2 once step 4 has run, since it deletes the suites' results. The summary is written anew at step 5, so if it was cut off, write it again from there out of the logs.
+The first part starts nothing where this gate has the log already. So a call that you repeat after a stop cannot start a second suite beside the first. If such a log has no `EXIT=` line and its command no longer runs, delete the log and start the step again.
+
+**If an earlier launch of you ran,** the file `$L/started-$GATE` exists. Its logs and results are those newer than that file; anything older is an earlier gate's. A log stands if the code has not changed after it: no commit after it touches what the gate reads (`git log -1 --format=%ci -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`). Go on at the first step without a whole log. Step 3, started again, does what is left of it. Do not repeat step 2 once step 4 has run, since it deletes the suites' results. The summary is written anew at step 5, so if it was cut off, write it again from there out of the logs.
 
 ## The steps
 
@@ -32,7 +34,7 @@ Each long step runs detached, with its log, in this form, and a step counts only
        gate_compare "$(last_landed_summary)" $O/summary.txt
 
    Each line that it prints is red, but for `COUNT SUMMED`.
-6. `$T/atomic-runs.sh $O/summary.txt`, with its log in `$L/atomic.txt`. A line that is not PASS is red.
+6. The atomic runs: `rm -f $L/atomic-lines.txt ; $T/atomic-runs.sh $L/atomic-lines.txt`, with its log in `$L/atomic.txt`. Append the lines to the summary when it has ended. One that is not PASS is red.
 7. The interpreter's suite on the compiled path, with its log in `$L/suite-compiled.txt`:
 
        $T/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING

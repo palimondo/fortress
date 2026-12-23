@@ -16,7 +16,7 @@ Two kinds of step are not yours: one that cannot be undone, and one that acts ag
 ## How you work
 
 - Open each part of the skill in a call of its own. A call that prints more than 30,000 characters shows you only its beginning.
-- Run each program of your own under `timeout -k 5 120`. A longer command runs detached, with a log that ends in `EXIT=`, and you wait for it as your message says.
+- Run each program of your own under `timeout -k 5 120`. A longer command runs detached, with a log that ends in `EXIT=`, and you wait for it as your message says. If a wait shows a line from the coordinator, such as that a file was corrected, act on it.
 - Run at most one JVM of 4 GB at a time. The machine kills the largest program when its memory is full. If a program of yours ends with code 137, that says nothing about the code: run it again.
 - Stop only programs that you started, by their process number.
 - `$BASE_BUILD` is the build that every rung's tree is copied from. Nobody builds, compiles or runs in it. The old code runs through `$BASE_BUILD/explorations/coordinator/tools/old-fortress.sh $BASE_BUILD <a caches folder of your own> <fortress arguments>`.
@@ -27,7 +27,14 @@ Two kinds of step are not yours: one that cannot be undone, and one that acts ag
 
 ## If you start on work that is already there
 
-A stop of the run kills its agents. After it, you start again with this same message, on what your earlier launch left. The same holds if your message says that you are a second attempt. So look before you begin: `git status --short`, `git log --oneline`, your folder under `tmp/`. Your role's file says which signs are yours.
+A stop of the run cuts its agents. After it you go on in your own conversation, where the call that was cut says that it was interrupted. Or you start with this same message, on what your earlier launch left. The same holds if your message says that you are a second attempt.
+
+**If a call of yours says that it was interrupted, do not send it again as it was.** It may have run in part or whole, and what it started may still run.
+
+1. Read the files that your message names again, all of them. They may have been corrected during the stop, and nothing else tells you.
+2. Look what the call did: `git status --short`, `git log --oneline -5`, the log of what it started, the end of a file that it appends to. Then do only what is missing.
+
+In every case look before you begin, also in your folder under `tmp/`. Your role's file says which signs are yours.
 
 - What is committed is done. Verify it, do not do it again.
 - Uncommitted changes of yours are work in progress: read them, then finish or drop them.
