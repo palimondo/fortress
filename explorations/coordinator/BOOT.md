@@ -32,7 +32,7 @@ Check-ins armed: 10:10 `trig_013cqNJZjh6t3JAQdXwAqRaf`, 10:55 `trig_01Xupri4Drvq
 - The talk on tooling, with the spiral study's four decisions, the hook for his quotes, the technique of correcting an agent at work, and the review of the conversation for promises.
 - The two number cases, items 713 (`n SEQV 7`) and 714 (the ten pairs of number types, and now generic code), in one message with cases (`perf-probes/generic-equals/REPORT.md`, section 15).
 - The planner's fourteen points, `CLIMB-BATCH-44-notes.md`, section 1.
-- The page of skill drafts, changes 210 to 214 (version 78); `model-check.sh`'s small change; review-queue items 711, 710, 675; 702 to 705 held.
+- The page of skill drafts, changes 210 to 214 (version 79); `model-check.sh`'s small change; review-queue items 711, 710, 675; 702 to 705 held.
 - The removal of the worktrees `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe` and `fortress-wordprobe`, only at his word. `fortress-base42d` and `fortress-base43` can go once nothing needs them; the rational probe may use `fortress-base43`.
 
 ## The aim (his words)
@@ -58,6 +58,6 @@ Check-ins armed: 10:10 `trig_013cqNJZjh6t3JAQdXwAqRaf`, 10:55 `trig_01Xupri4Drvq
 
 - Weekly quota 9 % at 18:4x UTC on 12-22. Model Opus 5.6. The VM restarted at 03:30 UTC on 12-23; the backup is sound since. Disk 20 GB free.
 - An agent's wait is under 240 s and alone in its message; a sentence does not hold Opus 5.6 to that, a refusal in the waiting function did (`reviews/workflow-redesign-2026-12-23/evidence/08-tokens-and-waits.md`).
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 78); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 47; he was told of 45, changes 341 to 345); the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm, which he is reading (it still says that the repair is not in the tree); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q, to be published again for its moved links.
+- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr (version 79; 215 to 218 landed on 12-23); `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P (version 48; changes 346 to 350 are new to him); the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm, which he is reading (it still says that the repair is not in the tree); revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q, to be published again for its moved links.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
 - The coordinator's transcript of 2026-11-07 to 2026-12-06 is in the backup's git history only: commit `077ca259a5` of `transcripts-blinded`.
