@@ -13,7 +13,8 @@
 #                         moved between corpora moves its count between tracks (CLIMB-BATCH-42.md, "The merge");
 #                         failures and empty suites still count per row, and where any of the four tracks'
 #                         own counts changed, one line, COUNT SUMMED (not red) or COUNT DOWN, gives the sum
-#                         and each track's count, before -> after
+#                         and each track's count, before -> after; a line "# tests-after-gate<TAB>row<TAB>n<TAB>why" of the
+#                         last landed summary, a test that a repair added or took away after its gate, counts to that row
 #   last_landed_summary   prints the path of the newest landed summary.txt
 #   last_landed_checker_count
 #   last_landed_distance  print the path of the newest landed checker-count.txt and distance.txt, the
@@ -73,6 +74,7 @@ gate_compare () {
           for (i = 1; i <= n; i++) for (t in trk) if (index(t, "fast-" p[i] "/") == 1)
               out = out (out == "" ? "" : ", ") t " " ((t in tb) ? tb[t] : "absent") " -> " ((t in tc) ? tc[t] : "absent")
           return out }
+      FNR == NR && $1 == "# tests-after-gate" { k = key($2) ; base[k] += $3 ; if (k == "compiled-tracks") { tb[$2] += $3 ; trk[$2] = 1 } ; next }
       FNR == NR { if ($0 !~ /^#/ && NF == 5) { k = key($1) ; base[k] += $2 ; if (k == "compiled-tracks") { tb[$1] += $2 ; trk[$1] = 1 } } ; next }
       $0 !~ /^#/ && NF == 5 {
           k = key($1) ; seen[k] = 1 ; cur[k] += $2
