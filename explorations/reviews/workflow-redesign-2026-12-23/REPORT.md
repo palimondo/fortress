@@ -594,6 +594,10 @@ The curator, 2026-12-23: the rewrite of the workflow is the opportunity to do it
 
 The holes toward a false green of section 4 are closed. The waiting function refuses a second wait. Each run says at its end whether the system killed programs, where the system tells; the log of load and memory every 30 seconds is dropped, since the curator doubted at 17:17 UTC that it pays for itself, and its one question, whether four workers fit, is answered. The library stays compiled twice in a gate: since climb batch 43 the second time costs about three and a half minutes, and it is a second look at a compiler fault that comes and goes.
 
+### 8.14 A rung whose patch is finished
+
+Its worker and its skeptic stay in the run, by the curator's word of 17:21 UTC: the test first, seen to fail, the patch, the test seen to pass, and the skeptic's attack. What goes is the repeats: whole suites, the probe's own runs, a library compiled on the old code (`explorations/reviews/prebuilt-rungs-2026-12-23/REPORT.md`). A rehearsal, all patches on one tree before the launch, is made where the pieces may interact, as for the caches, the checker's kept answers and the one JVM.
+
 ### 8.11 The work between two runs
 
 ### 8.12 What stays as it is, and why
