@@ -1,0 +1,4 @@
+# One error: the refusal at unstated is not the answer at stated.
+tests=SizeConditionCoercionTwoScopes
+compile
+compile_err_contains=File SizeConditionCoercionTwoScopes.fss has 1 error.

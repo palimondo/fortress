@@ -1,0 +1,23 @@
+(* A coercion's open condition is judged by the where clause around each use: refused at unstated, which states none, and met at stated, which states it, for the same two types (trait-parameters.tex, section "Where Clauses"). *)
+component SizeConditionCoercionTwoScopes
+export Executable
+
+object Octet(n: ZZ32) end
+
+value object Word[\nat b\](bits: ZZ32) where { b <= 4 }
+  coerce(x: Octet) where { b >= 3 } = Word[\b\](x.n)
+end
+
+unstated[\nat k\](o: Octet): ZZ32 = do
+  w: Word[\k\] = o
+  w.bits
+end
+
+stated[\nat k\](o: Octet): ZZ32 where { k >= 3 } = do
+  w: Word[\k\] = o
+  w.bits
+end
+
+run(): () = println(stated[\4\](Octet(9)))
+
+end
