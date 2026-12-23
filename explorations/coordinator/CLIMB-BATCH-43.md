@@ -59,6 +59,13 @@ A skeptic here checks that the landed code is the patch on file, that the rung's
 
 The gather applies the rungs in the order Q, D, N, T, X, K, which is known to merge cleanly.
 
+For the gate's agent alone, and only where its role is the whole gate, steps 1 to 9: two things beside those steps.
+
+1. Before step 3's copies, look into `default_repository/caches/bytecode_cache/`. It must hold `fortress.AnyType.jar`, `fortress.CompilerBuiltin.jar`, `fortress.CompilerLibrary.jar`, `fortress.CompilerAlgebra.jar` and `CompilerSystem.jar`. If one is missing, run the library order, whatever step 2's build printed: a repair's own build may have emptied the caches before yours.
+2. If `tmp/gate-batch-43/` holds the started- mark of another gate, that gate ran on other code, and your step 7 would find its one library and reuse it: a false green. So after your step 1 and before your step 2, move its outputs aside, with M the name of your own mark: `G=tmp/gate-batch-43; mkdir -p $G/before-$M && find $G -mindepth 1 -maxdepth 1 ! -newer $G/$M ! -name 'started-*' ! -name 'before-*' -exec mv -t $G/before-$M {} + ; mkdir -p $G/out`. It moves only what is older than your mark, so a resumed launch can run it again without harm. Say in your result what it moved.
+
+A gate that runs again only the stages that a repair's files touch moves nothing: its step 7 needs the copies that stand there.
+
 ### What every agent of run 2 reads first
 
 This run is climb batch 43b, run 2 of the record CLIMB-BATCH-43.md, on run 1's landed tree: one rung, S, the disk caches, two patch series on file, the second on the first. If the first turns out larger than its section says, it lands alone and the second waits: say so. R-342, walk's check that a filled cache skips, is not in this run, since its repair refuses programs that load today.
@@ -76,7 +83,7 @@ The launch: `Workflow({scriptPath: 'explorations/coordinator/climb-batch-workflo
 
 ### Before the launch of run 2
 
-1. Run 1 landed and pushed; its review's findings on the files of S read.
+1. Run 1 landed and pushed; its review's findings on the files of S read. If step 7 still reuses a library that it finds (`suite-compiled/run.sh`, `one_library`), run 1's words for the gate's agent go into run 2's text too, with `tmp/gate-batch-43b/`.
 2. S's section written from the final form of explorations/perf-probes/disk-cache-record/ and from component-summary's report, both series applied on the landed tree.
 3. A base build at the new head; `gen43.py --run 2`, `check43.js --run 2 --write`, `workflow-scenarios.js`, the commit.
 
