@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tests.py: the scripts against P-86's known answers (scout-search-study.md, section 4), a few
+"""tests.py: the scripts against P-86's known answers (evidence/scout-search-study.md, section 4), a few
 hand-checked facts, and the trial's findings (trial/evidence/): the reply chain against the
 scouts' answers, the homes the correction writer found by hand, the 45 quotes of the judgement,
 and P-148's later messages. Prints PASS or FAIL per check; exits 1 on any failure.

@@ -2,7 +2,7 @@
 
 # The record test, a kit
 
-The test asks whether a worker or the coordinator decides as well from entries written to the record rule as from the old ones. The new texts are Parts 3 and 3b of `../record-rule-draft.md`, and the first run's result is its Part 4. Scenarios 9 and 10 test the pairs of Part 3b, an entry of POSITIONS with the FACTS entries that build it.
+The test asks whether a worker or the coordinator decides as well from entries written to the record rule as from the old ones. The new texts are Parts 3 and 3b of `../../process-engineering/record-rule-draft.md`, and the first run's result is its Part 4. Scenarios 9 and 10 test the pairs of Part 3b, an entry of POSITIONS with the FACTS entries that build it.
 
 ## The files
 

@@ -2,7 +2,7 @@
 
 # Record test 2: grades
 
-Graded blind to the copy. Each score uses `key.md`'s rubric: decision 0 to 2, sources 0 to 1. Where the first grading's section 5 shows the key wrong (`explorations/coordinator/process-engineering/record-test/grades.md`, slips 1 to 7), no answer was marked down for departing from the key at that point. Section 5 below lists further slips. I checked each claim beyond the key that a score rests on against `/home/user/fortress`: ledger rows with `facts-extract.sh 'ledger:N'`, files with `sed -n` or `grep`. The checks are named inline. Paths are under `explorations/` unless they start with `ProjectFortress/`, `Library/`, `Specification/` or `.claude/`.
+Graded blind to the copy. Each score uses `key.md`'s rubric: decision 0 to 2, sources 0 to 1. Where the first grading's section 5 shows the key wrong (`explorations/coordinator/tools/record-test/grades.md`, slips 1 to 7), no answer was marked down for departing from the key at that point. Section 5 below lists further slips. I checked each claim beyond the key that a score rests on against `/home/user/fortress`: ledger rows with `facts-extract.sh 'ledger:N'`, files with `sed -n` or `grep`. The checks are named inline. Paths are under `explorations/` unless they start with `ProjectFortress/`, `Library/`, `Specification/` or `.claude/`.
 
 "Lookups" counts the items on each answer's "Sources:" line, leaving out Y's opening "Were the given entries enough?" line, and names the ones that carry weight.
 

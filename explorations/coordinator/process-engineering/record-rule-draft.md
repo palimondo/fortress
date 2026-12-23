@@ -329,7 +329,7 @@ Part of the entry's form at his yes of 2026-10-13, 11:05 UTC, and his comment of
 51. `check-verbatim.py` still runs, since it is cheap. It shows that the history holds the old text. It is not the pass's goal. (on record that it runs; new that it is not the goal)
 52. The same pass runs on POSITIONS at each landing and whenever he replaces a decision. (on record)
 
-How this part itself is checked, beside the checks of each pass: a change to the part is tried on a slice, tested blind with the kit (`record-test/`), each missing fact restored and its scenario re-run, and only then applied widely. Next is the cold read: a fresh worker given only this part consolidates a slice of mid-size entries (1K to 2K characters), and the kit's quiz checks it. The test of Part 4 cost 2.49M written, against an estimate of 1.6M. (new, the method of Parts 3 and 4; his words, 10:14, for what the test checks: "we want to see whether this compression keeps enough information for most decisions and that you would know to follow the breadcrumbs to the source original source when needed")
+How this part itself is checked, beside the checks of each pass: a change to the part is tried on a slice, tested blind with the kit (`explorations/coordinator/tools/record-test/`), each missing fact restored and its scenario re-run, and only then applied widely. Next is the cold read: a fresh worker given only this part consolidates a slice of mid-size entries (1K to 2K characters), and the kit's quiz checks it. The test of Part 4 cost 2.49M written, against an estimate of 1.6M. (new, the method of Parts 3 and 4; his words, 10:14, for what the test checks: "we want to see whether this compression keeps enough information for most decisions and that you would know to follow the breadcrumbs to the source original source when needed")
 
 ### What `fortress-repo`'s `references/records.md` would need to change
 
@@ -621,7 +621,7 @@ Blind, the new entries scored the same as the old: 27 points of 30 each. The two
 - Two worktrees of `main` at `0f54a698b`. Copy p kept the old entries. Copy q got the new texts of Parts 3 and 3b, with the old texts moved to the history files. Both had this report, the boot notes and the report's INDEX line removed.
 - `fill.py` filled each copy's scenarios with that copy's entry texts. One fresh Opus reader in each copy answered blind: no other commit, no transcripts, nothing outside its copy.
 - A Fable grader scored the two answer files against the key, blind to the copy, and checked against the tree every claim beyond the key.
-- The kit, to run it again: `record-test/README.md`, beside this report.
+- The kit, to run it again: `explorations/coordinator/tools/record-test/README.md`.
 
 ### The results, by scenario
 
@@ -666,7 +666,7 @@ Decision and sources, the new entries first:
 
 ### The slips in the key
 
-The grader found seven (`record-test/grades.md` section 5):
+The grader found seven (`explorations/coordinator/tools/record-test/grades.md` section 5):
 
 1. Scenario 4: none of the rank-2 and factory rows that the key names is among the sized arrays' 17 errors (`coordinator/tools/distance/classify.py:372-376`). So "no ledger row names any of the 17" is right, and the rubric should not count it against a reader.
 2. Scenario 10: the first half of way (b) does not turn the first test green as written, since the test binds the call's result to both candidates' types. And the rubric's R-541 clause gives 1 to an answer that is otherwise whole, though R-541 changes no step there.

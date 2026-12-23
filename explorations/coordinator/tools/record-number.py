@@ -40,7 +40,7 @@ from ledger import norm   # noqa: E402
 COORD = R.COORD
 LIVE_DOCS = ['explorations/coordinator/PLAN.md', 'explorations/coordinator/review-queue.md',
              'explorations/coordinator/climb-batch-workflow.md',
-             'explorations/coordinator/process-engineering/record-test/key.md']
+             'explorations/coordinator/tools/record-test/key.md']
 OPENING = 60      # the shared opening that links an old history text to an entry retitled at its end
 
 # `FACTS, "X"`, `POSITIONS "X"`, `FACTS.md`, "X"`, `FACTS ("X"`, `FACTS entry ("X"`, `FACTS: "X"`

@@ -5,7 +5,7 @@
 I graded blind to the copy. I did not open `arms.txt`, `brief-reader-f.md`, `questions-f.md` or `answers-f.md`.
 
 Each score uses `key.md`'s rubric: decision 0 to 2, sources 0 to 1. I applied the fourteen slips of the two earlier gradings:
-- section 5 of `explorations/coordinator/process-engineering/record-test/grades.md`, slips 1 to 7;
+- section 5 of `explorations/coordinator/tools/record-test/grades.md`, slips 1 to 7;
 - section 5 of `grades-pilot.md` in the same folder, slips 1 to 7.
 
 Where a slip shows the key wrong, no answer was marked down for departing from it. In particular, following the pilot, I did not score the absence of R-541 in scenario 10 (first grading's slip 2).

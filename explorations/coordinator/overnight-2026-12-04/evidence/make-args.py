@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 NIGHT = HERE + '/'
 MAP = os.path.join(ROOT, 'explorations/coordinator/sorting-map-2026-12-02/MAP.md')
-KIT = os.path.join(ROOT, 'explorations/coordinator/process-engineering/record-test/2026-11-24/')
+KIT = os.path.join(ROOT, 'explorations/coordinator/tools/record-test/2026-11-24/')
 VALUE = ['runtime', 'numerals', 'natives', 'integers', 'inference', 'overloading', 'classes',
          'export', 'comprises', 'sizes', 'arrays', 'harness']
 PILOT = 'inference'   # the pilot's chunk (resort-pilot-2026-12-03/runs.json); its test is the prep's

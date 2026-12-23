@@ -16,14 +16,14 @@ export const meta = {
 //         readers: 2 (per copy), openings: true (a pilot: three more readers in copy q, given the openings only),
 //         grader: 'opus' | 'fable' (optional, default opus) }
 // The night of 2026-12-04 (PLAN.md beside this script) runs it for the pilot, for each chunk and for the whole. Its
-// method is the pilot's test, process-engineering/record-test/2026-12-03/README.md; the setup's brief is
+// method is the pilot's test, tools/record-test/2026-12-03/README.md; the setup's brief is
 // T1-test-setup.md beside this script; the readers' brief is the kit's record-test/brief-reader.md and the grader's
 // record-test/2026-12-03/brief-grader.md, both unchanged. The setup gives each answer file a letter at random and
 // writes which is which where the grader does not look (/home/user/fortress/tmp/overnight-12-04/arms/NAME.txt).
 // A run gives data, never rules.
 const FABLE_MODEL = 'claude-fable-5-1'   // Claude Fable 5.1, by the curator's rule of 2026-11-30, until a newer Fable is released; then 'fable' again
 const B = '/home/user/fortress/explorations/coordinator/overnight-2026-12-04/briefs/'
-const KIT = '/home/user/fortress/explorations/coordinator/process-engineering/record-test/'
+const KIT = '/home/user/fortress/explorations/coordinator/tools/record-test/'
 if (!args || !args.name || !args.dir || !args.p || (!args.apply && !args.q) || (args.apply && args.q)) {
   throw new Error('args: { name, dir, p, apply | q, questions, key, readers, openings, grader }')
 }
