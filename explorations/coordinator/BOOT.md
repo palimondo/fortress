@@ -4,6 +4,15 @@
 
 **State at 03:05 UTC on 2026-12-23** (04:05 his time, CET). Climb batch 42 is finished and its record is in line (`68e2cde297`). Climb batch 43, known fixes, is being planned while he sleeps. He asked at 03:0x UTC whether to compact now, and the coordinator said yes.
 
+## Since 03:20 UTC on 2026-12-23: the launch held, and the research before the workflow's redesign
+
+- **The launch of climb batch 43's run 1 waits for his word.** He wrote "W8" (wait) about 03:21 UTC, and nothing since releases it. The planner's block is on `main` (`b81a4e33d7`). When he says go: four lanes, by his hope of 03:19 UTC ("[our] batch with 4 threads will finish sooner in [wall] time"), after the article's landing, the planner's byte oracle and 52 demos, and the base build.
+- **He asked whether the end of the batch workflow can run its independent parts beside each other,** and then, about 03:37 UTC: "For the redesign of the workflow to speed it up, run as many archeology and technical research process as you need to establish solid ground for what we did change things and how. Not just last batch, but each evolution of the workflow at crucial points. So that your [you] have full context for constraints of the design. I['m] worry you'll accidentally break a working system out of ignorance." So no change of the workflow lands before the research is read and discussed with him: "Then we'll discuss how and why". Tonight's run goes with the workflow as it last ran.
+- **Research, five Opus workers that only read, reports in `explorations/reviews/workflow-redesign-2026-12-23/`:** `01-words-and-choices.md` (`a44386bfc8cf4e9a4`), `02-the-gate.md` (`a3c7168ff77933c94`), `03-around-the-gate.md` (`a6f8aca5b9d5d2a57`), `04-what-went-wrong.md` (`a21d9a11d611e0d55`), `05-where-the-time-went.md` (`a85510088f4b19510`). Their common brief: `/tmp/claude-0/s/942566632896/scratchpad/batch43/research-common.md`. When all have ended: one worker brings the constraints into one map, the coordinator discusses it with him, and only then is a redesign drawn.
+- **The first changes, held:** `a2832d286f35990a5` takes its one landed change off `main` again (`80d2a9b806`, the order of testFast's tracks) and writes `06-first-changes-held.md` with the patches. Found by the coordinator: the gate builds the one library twice, and the two builds hold the same classes, byte for byte; only the dates in the jars differ. His point: writing the record beside the tests never changes code, and the last four batch records show none.
+- **The planner's fourteen points for him** are on `main`: `explorations/coordinator/CLIMB-BATCH-44-notes.md`, section 1.
+- The VM restarted at 03:30 UTC; every worker went on; the backup is sound since 03:32.
+
 ## The aim (his words)
 
 - 12-22, 16:33 UTC: "No, we do not bring me yet the roadmap to optimizing because we do not have designed the benchmark suite, and I'm not in the mood for that. We need to put in known fixes like the checker, and you need to ask me those review queue questions. But I need to make sure you are a good coordinator and that the forking practice is, the clone, that it is followed without me telling you to do it."
