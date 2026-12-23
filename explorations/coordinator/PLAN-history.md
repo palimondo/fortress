@@ -5959,3 +5959,13 @@ The planned deletions of the team's unused code, taken off PLAN, each as it stoo
 ### "Off the path, parked", the line of the fortress operations
 
 - Two of the team's files belong to this item and had no caller; climb batch 43 deleted them, and they stand in git at `a45ec22ded`:
+
+## Changed on 2026-12-23 at the curator's words on the goal and on superseded drafts (P-210 narrowed)
+
+### "Parked by his words", the first item
+
+- the specification's fortress operations (13:12 UTC on 2026-11-16);
+
+### "Off the path, parked", the line of the fortress operations
+
+- The fortress operations of the specification's components chapter (a store of immutable components, compound components, `upgrade`, `extract`, `install`, `hide`, `constrain`; R-1033, R-1223, R-1224, R-1225; `explorations/reviews/fortresses-intent-2026-11-16.md`): parked at his word of 13:12 UTC on 2026-11-16, in a page comment: "I think like our immediate goal is to getting a jar out of this and making it run on JVM. The rest is from their alternate universe that I cannot muster any enthusiasm for at the moment." With it, at very low priority and far in the future, in his words "Just keep a note about asking the team with very low priorities sometime very far in the future for this paper": to ask the team for the paper of 2005 that the chapter says it is based on, "Encapsulated Upgradable Components", a Sun Labs technical report that the repository does not hold. An api implemented by a component of another name stays part of the switch-over's design (R-320; P-33). Two of the team's files belong to this item; nothing calls them, and they stay in the tree, to be studied before anything takes their place (P-210): `ProjectFortress/src/com/sun/fortress/scala_src/linker/HygienicRenamer.scala`, a start on compound components (first committed by Eric Allen in August 2009), which renames the parts of a compound component so that they can be merged into one, and `ProjectFortress/src/com/sun/fortress/repository/JavaDBRepository.java`, which keeps the repository's components in a database.

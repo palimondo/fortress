@@ -194,7 +194,7 @@ R['K'] = dict(
             ('ledger:417', 'What the loader does at a class that failed.'),
             (SRC + 'runtimeSystem/InstantiatingClassloader.java#    private Class loadClassHoldingLock(String name, boolean resolve)', 'The history that a name enters too early.', CHECK)])
 R['X'] = dict(
-  blurb="a grammar's template read back from the cache keeps its parentheses (R-1468); a class file holds no part of its folder's name (R-1668); work whose result is thrown away is no longer done; no unused piece of the team's code is deleted (P-210).",
+  blurb="a grammar's template read back from the cache keeps its parentheses (R-1468); a class file holds no part of its folder's name (R-1668); work whose result is thrown away is no longer done; no unused piece of the team's code is deleted before a study shows where its idea lives on (P-210).",
   points=["The lines deleted, by file, each with the revival's commit that wrote it.",
           "The byte oracle's verdict and the count stage's table.",
           "Each tool, script or test list that changed with a deletion.",

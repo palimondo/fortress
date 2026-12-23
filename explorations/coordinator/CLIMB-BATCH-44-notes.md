@@ -595,7 +595,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 ### X. A grammar's cached parentheses, a folder's name in a class file, and work done for nothing
 
-**The deletions are off.** This rung was drafted to delete about 3,600 lines without a caller. By P-210 an unfinished or unused piece of the team's code is not deleted: it is studied first, what idea it carries and what it was a part of; then its idea is finished or carried over, or it stays where it is. Whether a replacement is better is the curator's to judge. So the lists of the four reviews name such pieces and leave them.
+**The deletions are off.** This rung was drafted to delete about 3,600 lines without a caller. By P-210 an unfinished or unused piece of the team's code is studied first, what idea it carries and what it was a part of, and is deleted only where its idea lives on, improved, in what replaced it. The lists of the four reviews show that nothing calls a piece, not where its idea lives. So each piece stays until a study says so, and a rung that deletes one names that place.
 
 **Wrong today.** Two small faults: a grammar's api read back from the cache loses the parentheses that its template wrote, so a second program that uses it is refused (R-1468); and a program compiled from a folder whose path begins with the tree's own path text gets a part of the folder's name in its class file (R-1668).
 
@@ -603,7 +603,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 **What you build, in order,** one commit each:
 
-1. No whole file. Those that explorations/reviews/architecture-debt-2026-12-22/phases.md, section 4, checker.md, section 3, codegen.md, section 5, and runtime.md, section 5, name are the team's, and stay (P-210), `ConstraintJUTest` with them.
+1. No whole file. Those that explorations/reviews/architecture-debt-2026-12-22/phases.md, section 4, checker.md, section 3, codegen.md, section 5, and runtime.md, section 5, name are the team's, and stay until they are studied (P-210), `ConstraintJUTest` with them.
 2. Of the dead methods, fields and branches of the same four lists, only those that the revival wrote: `git show a874948ac:FILE` does not hold them. Search each name again before you delete it, over the Java, the Scala, the grammars, `build.xml`, `bin/`, both library folders and every test folder: the reviews read `e95e207f4e`.
 3. The work done for nothing: the text of the Java call stack that the code generator builds for each instruction and throws away (`CodeGenMethodVisitor.java`), the check repeated at each error for a debugger (`STypeChecker.scala`), the five more covers in the comment on Eclipse (leave that one if rung E's lines touch it), the prints before a refused object's error, and the empty `TypeError.b0` to `b5`.
 4. R-1668, `NodeFactory.terseSpan`: the tree's path is cut only where a separator follows it.
