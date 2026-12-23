@@ -1,0 +1,30 @@
+(* Two dotted methods of one name and one parameter type whose own static parameter is a size in the supertrait and a type in the subtrait: a call with a size runs the one, a call with a type the other. *)
+component KindsApart
+export Executable
+
+trait Wide
+    pick[\nat b\](x: ZZ32): Wide = self
+    tag(): String = "wide"
+end
+trait Narrow extends Wide
+    pick[\T\](x: ZZ32): Narrow = Inner
+    tag(): String = "narrow"
+end
+trait Other end
+object Inner extends Narrow
+    tag(): String = "inner"
+end
+object Later extends { Other, Narrow } end
+
+run(): () = do
+    println("REACHED")
+    w: Wide = Later
+    println(w.pick[\2\](1).tag())
+    assert(w.pick[\2\](1).tag(), "narrow", "at a size, Wide's body answers Later itself")
+    n: Narrow = Later
+    println(n.pick[\String\](1).tag())
+    assert(n.pick[\String\](1).tag(), "inner", "at a type, Narrow's body")
+    println("PASS")
+end
+
+end

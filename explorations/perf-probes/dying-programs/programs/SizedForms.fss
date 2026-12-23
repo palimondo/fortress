@@ -1,0 +1,43 @@
+(* A dotted method whose own static parameter is an int, whose static parameter has another name in the subtrait and stands in a parameter's type, that has a type and a size, and an object that reaches the subtrait through a trait: each declared again with a narrower result and called at the supertrait's type. *)
+component SizedForms
+export Executable
+
+object Vec[\nat n\](v: ZZ32) end
+
+trait Wide
+    abstract atInt[\int b\](x: ZZ32): Wide
+    abstract atVec[\nat n\](x: Vec[\n\]): Wide
+    abstract atBoth[\T, nat n\](x: T, y: Vec[\n\]): Wide
+    tag(): String
+end
+
+trait Narrow extends Wide
+    atInt[\int b\](x: ZZ32): Narrow = self
+    atVec[\nat k\](x: Vec[\k\]): Narrow = self
+    atBoth[\S, nat k\](x: S, y: Vec[\k\]): Narrow = self
+    tag(): String = "narrow"
+end
+
+trait Other end
+trait Between extends { Other, Narrow } end
+object Later extends { Other, Narrow } end
+object Below extends Between end
+
+check(w: Wide, name: String): () = do
+    println(name)
+    assert(w.atInt[\2\](1).tag(), "narrow", "an int parameter")
+    println("  int")
+    assert(w.atVec[\2\](Vec[\2\](1)).tag(), "narrow", "a size in a parameter's type")
+    println("  size in a parameter's type")
+    assert(w.atBoth[\String, 2\]("s", Vec[\2\](1)).tag(), "narrow", "a type and a size")
+    println("  a type and a size")
+end
+
+run(): () = do
+    println("REACHED")
+    check(Later, "Later")
+    check(Below, "Below")
+    println("PASS")
+end
+
+end

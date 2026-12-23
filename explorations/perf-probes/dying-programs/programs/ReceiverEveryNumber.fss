@@ -1,0 +1,40 @@
+(* The getters zero and one, in a generic body, at each number type; and the library's own use of them. *)
+component ReceiverEveryNumber
+export Executable
+
+both[\T extends { Number, MultiplicativeRing[\T\] }\](v: T, name: String): () = do
+    println(name || " " || v.zero || " " || v.one)
+    assert(v.zero + v = v, name || ": v.zero + v")
+    assert(v.one v = v, name || ": v.one v")
+end
+
+run(): () = do
+    println("REACHED")
+    a: ZZ8 = 3
+    b: ZZ16 = 3
+    c: ZZ32 = 3
+    d: ZZ64 = 3
+    e: ZZ = 3
+    f: NN8 = 3
+    g: NN16 = 3
+    h: NN32 = 3
+    i: NN64 = 3
+    j: RR32 = 2.5
+    k: RR64 = 2.5
+    q: QQ = 3/2
+    both[\QQ\](q, "QQ")
+    both[\ZZ8\](a, "ZZ8")
+    both[\ZZ16\](b, "ZZ16")
+    both[\ZZ32\](c, "ZZ32")
+    both[\ZZ64\](d, "ZZ64")
+    both[\ZZ\](e, "ZZ")
+    both[\NN8\](f, "NN8")
+    both[\NN16\](g, "NN16")
+    both[\NN32\](h, "NN32")
+    both[\NN64\](i, "NN64")
+    both[\RR32\](j, "RR32")
+    both[\RR64\](k, "RR64")
+    println("PASS")
+end
+
+end

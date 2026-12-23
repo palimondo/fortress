@@ -1,0 +1,49 @@
+(* The getter zero read on a value typed by an object's, a trait's or a method's type parameter, by a where clause's bound, in a function expression and in a loop, and at a bound that is a number type. *)
+component ReceiverPlaces
+export Executable
+
+object Holder[\F extends { Number, MultiplicativeRing[\F\] }\](x: F)
+    nil(): F = x.zero
+end
+trait Shelf[\F extends { Number, MultiplicativeRing[\F\] }\]
+    item(): F
+    nil(): F = item().zero
+end
+object ShelfOf5 extends Shelf[\ZZ64\]
+    item(): ZZ64 = 5
+end
+object Methods
+    nil[\F extends { Number, MultiplicativeRing[\F\] }\](x: F): F = x.zero
+end
+whereZero[\F extends Number\](x: F): F where { F extends MultiplicativeRing[\F\] } = x.zero
+closureZero[\F extends { Number, MultiplicativeRing[\F\] }\](x: F): F = do
+    f = fn (k: ZZ32): F => x.zero
+    f(1)
+end
+loopZero[\F extends { Number, MultiplicativeRing[\F\] }\](x: F): F = do
+    var r: F = x
+    for i <- 0#20 do atomic do r := x.zero end end
+    r
+end
+atNumber[\F extends RR64\](x: F): RR64 = x.zero
+
+run(): () = do
+    x: RR64 = 2.5
+    println("REACHED")
+    assert(Holder[\RR64\](x).nil() = 0.0, "an object's type parameter")
+    println("object")
+    assert(ShelfOf5.nil() = 0, "a trait's type parameter")
+    println("trait")
+    assert(Methods.nil[\RR64\](x) = 0.0, "a method's type parameter")
+    println("method")
+    assert(whereZero[\RR64\](x) = 0.0, "a where clause's bound")
+    println("where")
+    assert(closureZero[\RR64\](x) = 0.0, "in a function expression")
+    println("closure")
+    assert(loopZero[\RR64\](x) = 0.0, "in a loop")
+    println("loop")
+    assert(atNumber[\RR64\](x) = 0.0, "at a bound that is a number type")
+    println("PASS")
+end
+
+end

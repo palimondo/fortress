@@ -1,0 +1,13 @@
+(* The getter asString on a value of a type parameter written without a bound. *)
+component ReceiverBare
+export Executable
+
+shown[\T\](v: T): String = v.asString
+
+run(): () = do
+    x: RR64 = 2.5
+    println(shown[\RR64\](x))
+    println("PASS")
+end
+
+end

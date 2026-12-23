@@ -1,0 +1,17 @@
+(* Methods and a subscript of a string and of a character, read in a generic body on a value of the type parameter. *)
+component ReceiverString
+export Executable
+
+nth[\T extends String\](s: T, i: ZZ32): Char = s[i]
+code[\T extends Char\](c: T): ZZ32 = c.codePoint
+
+run(): () = do
+    println("REACHED")
+    assert(code[\Char\]('a') = 97, "c.codePoint in a generic body at Char")
+    println("Char")
+    s = "abc"
+    assert(nth[\String\](s, 1) = 'b', "s[1] in a generic body at String")
+    println("PASS")
+end
+
+end

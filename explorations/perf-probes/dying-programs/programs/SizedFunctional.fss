@@ -1,0 +1,31 @@
+(* The same with functional methods: one with a type parameter of its own, one with a size, declared again with a narrower result. *)
+component SizedFunctional
+export Executable
+
+trait Wide
+    abstract plainOf(self, x: ZZ32): Wide
+    abstract typeOf[\T\](self, x: ZZ32): Wide
+    abstract sizeOf[\nat b\](self, x: ZZ32): Wide
+    tag(): String
+end
+trait Narrow extends Wide
+    plainOf(self, x: ZZ32): Narrow = self
+    typeOf[\T\](self, x: ZZ32): Narrow = self
+    sizeOf[\nat b\](self, x: ZZ32): Narrow = self
+    tag(): String = "narrow"
+end
+trait Other end
+object Later extends { Other, Narrow } end
+
+run(): () = do
+    println("REACHED")
+    w: Wide = Later
+    assert(plainOf(w, 1).tag(), "narrow", "no static parameter")
+    println("plain")
+    assert(typeOf[\String\](w, 1).tag(), "narrow", "a type parameter")
+    println("type")
+    assert(sizeOf[\2\](w, 1).tag(), "narrow", "a size parameter")
+    println("PASS")
+end
+
+end

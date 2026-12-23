@@ -1,0 +1,20 @@
+(* A type assumption at the argument of an overloaded dotted method, called on a value of a type parameter: the declaration chosen at the assumed type runs. *)
+component ReceiverAssumedArgument
+export Executable
+
+trait P
+    m(x: Object): String = "Object"
+    m(x: String): String = "String"
+end
+object O extends P end
+
+assumed[\T extends P\](p: T, s: String): String = p.m(s asif Object)
+
+run(): () = do
+    println("REACHED")
+    println(assumed[\O\](O, "s"))
+    assert(assumed[\O\](O, "s"), "Object", "the assumed type's declaration")
+    println("PASS")
+end
+
+end

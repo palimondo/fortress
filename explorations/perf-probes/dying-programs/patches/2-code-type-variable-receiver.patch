@@ -1,0 +1,75 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+index 7c22c16..d3b826a 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java
+@@ -668,7 +668,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+     /** Factor out method call path so that we do it right
+         everywhere we invoke a dotted method of any kind. */
+     private void methodCall(IdOrOp method,
+-                            NamedType receiverType,
++                            TraitType receiverType,
+                             Type domainType, Type rangeType) {       
+         String sig = NamingCzar.jvmSignatureFor(domainType, rangeType, thisApi());
+         String methodName = method.getText();
+@@ -681,18 +681,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+         or they could not easily be encoded into AST anyway.
+     */
+     private void methodCall(String methodName,
+-            NamedType receiverType,
++            TraitType receiverType,
+             String sig) {
+         int opcode;
+-        // TODO BUG
+-        /*
+-         * BUG HERE.  When receiverType is a VarType, we are forced to guess
+-         * what the receiverType will be.  I think we have an opportunity
+-         * to figure this out at template rewriting time.
+-         * 
+-         * FOR NOW, guess INVOKEINTERFACE.
+-         */
+-        if (receiverType instanceof VarType || typeAnalyzer.typeCons(((TraitType)receiverType).getName()).ast() instanceof TraitDecl &&
++        if (typeAnalyzer.typeCons(receiverType.getName()).ast() instanceof TraitDecl &&
+                 !NamingCzar.fortressTypeIsSpecial(receiverType)) {
+             opcode = INVOKEINTERFACE;
+         } else {
+@@ -8808,9 +8800,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+             receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, mt);
+             receiverType = receiverCast;
+         }
+-        /* A type variable, at a call of a generic method: the call goes to the method's
+-           owner among the variable's bounds, and the receiver is cast to it. */
+-        if (receiverType instanceof VarType && method_sargs.size() > 0) {
++        /* A type variable: the call goes to the method's owner among the variable's
++           bounds, and the receiver is cast to it. */
++        if (receiverType instanceof VarType) {
+             receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt);
+             receiverType = receiverCast;
+         }
+@@ -8925,7 +8917,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+                     domain_type = NodeFactory.makeTupleType(NodeUtil.getSpan(domain_type), Useful.list(domain_type));
+                 } else
+                     evalArg(x, domain_type, arg);
+-                methodCall(method, (NamedType)receiverType, domain_type, range_type);
++                methodCall(method, (TraitType)receiverType, domain_type, range_type);
+             }
+         } finally {
+             paramCount = savedParamCount;
+@@ -9099,12 +9091,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
+     }
+ 
+     /*
+-     * The trait to which a dotted call of a generic method casts a receiver whose static
+-     * type is a type variable: the variable's bound that declares or inherits the called
+-     * method, the most specific where several do, chosen as intersectionMethodOwner
+-     * chooses among the conjuncts of an intersection.  The bounds are those of the kind
+-     * environment, a where clause's among them; a bound that is not a trait type is not
+-     * a candidate.
++     * The trait to which a dotted call casts a receiver whose static type is a type
++     * variable: the variable's bound that declares or inherits the called method, the most
++     * specific where several do, chosen as intersectionMethodOwner chooses among the
++     * conjuncts of an intersection.  The bounds are those of the kind environment, a where
++     * clause's among them; a bound that is not a trait type is not a candidate, as the
++     * checker finds no method through one (Common.traitTypesCallable).
+      */
+     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
+                                               Option<Type> overloadingType) {

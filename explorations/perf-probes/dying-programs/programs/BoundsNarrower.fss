@@ -1,0 +1,32 @@
+(* The same where the subtrait's bound is the narrower one: a static argument that only the supertrait's bound takes runs the supertrait's body. *)
+component BoundsNarrower
+export Executable
+
+trait Shape extends Object end
+object Sq extends Shape end
+
+trait Wide
+    pick[\T extends Object\](x: ZZ32): Wide = Plain
+    tag(): String = "wide"
+end
+trait Narrow extends Wide
+    pick[\T extends Shape\](x: ZZ32): Narrow = self
+    tag(): String = "narrow"
+end
+trait Other end
+object Plain extends Wide end
+object First extends { Narrow, Other } end
+object Later extends { Other, Narrow } end
+
+atString(w: Wide): String = w.pick[\String\](1).tag()
+atSq(w: Wide): String = w.pick[\Sq\](1).tag()
+
+run(): () = do
+    println("REACHED")
+    println("at String, the subtrait first: " || atString(First))
+    println("at String, the subtrait later: " || atString(Later))
+    println("at Sq, the subtrait first: " || atSq(First))
+    println("at Sq, the subtrait later: " || atSq(Later))
+end
+
+end
