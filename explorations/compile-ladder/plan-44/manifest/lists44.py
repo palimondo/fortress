@@ -174,8 +174,8 @@ R['B'] = dict(
 R['K'] = dict(
   blurb="a class that failed to load forgets its first error, every raised exception is kept for ever, the first array of each new length makes 83 classes, the code generator builds a text for nobody at each instruction, and a grammar read back from the caches loses its template's parentheses (R-1468).",
   briefing=[('P-210', "The team's lines that stop running stay readable.", CHECK),
-            (DEBT + 'runtime.md#T9. Failures and exceptions are kept badly', 'The failed class and the kept exceptions.', CHECK),
-            (DEBT + 'runtime.md#T1. Making an instance is far too expensive, and arrays make many', 'The cost of a length, and the witness.', CHECK),
+            (DEBT + 'evidence/runtime.md#T9. Failures and exceptions are kept badly', 'The failed class and the kept exceptions.', CHECK),
+            (DEBT + 'evidence/runtime.md#T1. Making an instance is far too expensive, and arrays make many', 'The cost of a length, and the witness.', CHECK),
             ('F-624', 'What a new length costs since climb batch 43.'),
             ('F-229', 'Why array1 and array2 test a witness, and what must stay.', CHECK),
             ('ledger:417', 'What the loader does at a class that failed.', CHECK),

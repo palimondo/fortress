@@ -4,10 +4,10 @@
 
 ## Where it stands, 2026-12-23
 
-- **The faults stand:** nothing of it is repaired on `main` yet. The repair is in climb batch 44, run 1.
-- **Two repairs exist as patches,** and each ends all eleven faults: the one that section 4.3 proposes (`../../perf-probes/disk-cache-record/`, with `../../perf-probes/component-summary/`), and the team's own design, a store of components that never change, finished as far as one probe went (`../component-store-design-2026-12-23/NOTES.md`). The curator chooses by their comparison (`../cache-designs-compared-2026-12-23/`) and leans to the team's.
+- **The faults stand on `main` until climb batch 44, run 1, lands:** its rung C ends all eleven.
+- **Two repairs exist as patches,** and each ends all eleven faults: the one that section 4.3 proposes (`../../perf-probes/disk-cache-record/`, with `../../perf-probes/component-summary/`), and the team's own design, a store of components that never change, finished as far as today's commands need it (`../component-store-design-2026-12-23/NOTES.md`, eight patches). **The curator chose the team's.** What ours had and the store lacked is in it. The one result to read is the comparison, `../cache-designs-compared-2026-12-23/REPORT.md`: both on the same cases, and what neither does yet, first that `fortress run` checks nothing.
 - **Corrected since:** this review calls the store "never built". Its scripts are in the tree and run after three small repairs (`../repository-harvest-2026-12-23/REPORT.md`, 3.6).
-- **Decided since:** P-210, the team's design is the place to start from; P-211, no build from nothing stands in for a cache that is wrong, so the steps that empty the folders go once the repair has landed. The file that says what an entry was made from is a **fingerprint**, the curator's word, where this report says "record".
+- **Decided since:** P-210, the team's design is the place to start from; P-211, no build from nothing stands in for a cache that is wrong, so the steps that empty the folders go, one by one: after the store has landed, once `run` checks that a program's parts fit together. The file that says what an entry was made from is a **fingerprint**, the curator's word, where this report says "record".
 - The faults' rows: R-757, R-1576 and R-1611 to R-1619.
 
 ## 0. In short

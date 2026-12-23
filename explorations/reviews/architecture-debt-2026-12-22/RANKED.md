@@ -1,4 +1,4 @@
-<!-- The one ranked list of the compiled path's technical debt, made from the four reviews beside it (checker.md, codegen.md, runtime.md, phases.md), from which the curator decides what the next batch holds: 22 items by worth, each with its cost, size and place in the order; one proposal of a fixed batch of 18 rungs in three runs; the three questions left for him; then each item's evidence as checked in the code, its design, what the reviews disagreed on and which held, the order beside the plan, and the dead code as one item. Its first section says what has landed, been decided or been probed since, and which items climb batch 44 takes. Written on 2026-12-22 by an Opus worker at the coordinator's brief, on the code of `e95e207f4e` (run 3 of climb batch 42); brought up to date on 2026-12-23. Read only: nothing was built, and the one program run is a count over an existing jar. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. -->
+<!-- The one ranked list of the compiled path's technical debt, made from four reviews (checker.md, codegen.md, runtime.md and phases.md in evidence/), from which the curator decides what the next batch holds: 22 items by worth, each with its cost, size and place in the order; one proposal of a fixed batch of 18 rungs in three runs; the three questions left for him; then each item's evidence as checked in the code, its design, what the reviews disagreed on and which held, the order beside the plan, and the dead code as one item. Its first section says what has landed, been decided or been probed since, and which items climb batch 44 takes. Written on 2026-12-22 by an Opus worker at the coordinator's brief, on the code of `e95e207f4e` (run 3 of climb batch 42); brought up to date on 2026-12-23. Read only: nothing was built, and the one program run is a count over an existing jar. Java and Scala paths are under `ProjectFortress/src/com/sun/fortress/`. -->
 
 # The compiled path's technical debt, ranked
 
@@ -20,7 +20,7 @@
 
 - Item 1, the tool that reads the class files, in run 1.
 - Item 5 with 21b, by the disk caches: a component publishes its facts, and each entry says what it was made from. The probe that rung 10 asked for is done (`../../perf-probes/component-summary/REPORT.md`): the facts are taken from the tree that the code generator is handed, after the check and the desugaring. This settles "When is the summary made?" in section 6.
-- The first step of item 14: the choice of a declaration becomes a module of its own, with the checker's speed (`../../perf-probes/rational-compile/REPORT.md`).
+- The first step of item 14: the choice of a declaration becomes a module of its own, with the checker's speed (`../../perf-probes/rational-compile/REPORT.md`); the seven patches stand and are tested.
 - R-1602, R-1603 and R-1067, which the list gives to rungs 8, 17 and 5, as repairs of their own in run 2, and R-1495.
 
 **Still open**

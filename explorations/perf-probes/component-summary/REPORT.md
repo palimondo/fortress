@@ -2,6 +2,8 @@
 
 # The facts that a compiled component publishes
 
+**Where it stands, 2026-12-23.** The answer below holds: the facts come from the tree that the code generator is handed. The team's store of components, which the curator chose over the revival's own repair, publishes them so in its fifth patch (`../../reviews/component-store-design-2026-12-23/patches/0005-a-component-publishes-its-facts.patch`), and lands with climb batch 44, rung C. The prototype in `patches/` here was made for the repair that was not taken, and is not applied.
+
 ## 0. In short
 
 **The question.** The code generator needs facts about other components that no api states: how a number type takes a numeral, later which Java method a native operation calls and which fields a value type has. Today it takes them out of the cache folder and says nothing (R-1576, R-1611). A component is to publish them in a small file. From which tree, when, and in what form?

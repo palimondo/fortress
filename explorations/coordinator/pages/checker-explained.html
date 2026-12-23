@@ -86,7 +86,7 @@ figure.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .4re
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; 22 December 2026</p>
+<p class="eyebrow">Fortress revival &middot; 22 December 2026, brought up to date on 23 December</p>
 <h1>What the checker does</h1>
 <p class="standfirst">You asked what the compiled type checker does, and why it does the same work again and again. This page follows one small program through it. A worker counted the work today, with counters in a copy of the checker. The code is that of 20 December.</p>
 </header>
@@ -128,7 +128,8 @@ figure.fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .4re
 <li><strong>Its answers are right.</strong> No run shows a wrong verdict from this cause. The amount of work is what’s wrong.</li>
 <li><strong>Most of the waste is old and was harmless.</strong> The team wrote a plain loop for a library with 14 declarations of <code>=</code>. The revival pointed the same loop at a library with 109, and on 16 December one change of the revival’s own doubled the largest part.</li>
 <li><strong>Not every run pays.</strong> Each compile pays, and each check of the library pays a lot. Running a compiled program costs nothing here, and neither does walk today. microGPT’s training speed isn’t touched.</li>
-<li><strong>The repair is small and measured, and it isn’t in the tree yet.</strong> Four patches cut the check of the library from 603M steps to 130M, with the same answers. They also help programs: 39 test programs went from 106M steps to 20M.</li>
+<li><strong>The first repair is in the tree since 23 December.</strong> Four patches cut the check of the library from 603M steps to 130M, with the same answers. They also help programs: 39 test programs went from 106M steps to 20M.</li>
+<li><strong>The second repair is finished and lands with climb batch 44.</strong> The checker now answers each different question once for a file. <code>RationalTest</code> was the slowest program of the gate. Its check took 25 to 31 seconds of processor time, and takes 3 to 4. About 2.5 of these are the start of the Java machine: in one that is already warm the check takes 0.9 seconds, where it took 18.</li>
 </ul><div class="refs"><p class="refs-title">References</p>
 <ol>
 <li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, sections 1 and 8.</li>
@@ -246,7 +247,7 @@ opr =(self, b: QQ): Boolean</code></pre>
 <li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, sections 3.2 and 3.3: the counts for one and two uses, before and after.</li>
 <li>That a call never reads the first round is read in the code and seen in one checked tree; no run shows it for every form of call.</li>
 <li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/checker-library-growth/REPORT.md">the probe of the checker’s growth</a>, section 3, for the library: 294M of 603M steps for the first question, 58M for the second, 44M for the third; section 4 for expressions checked again.</li>
-<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/architecture-debt-2026-12-22/checker.md">the review of the checker’s debt</a>, finding 2; the file is Library/Tuple.fss, gap ledger row R-1480.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/architecture-debt-2026-12-22/evidence/checker.md">the review of the checker’s debt</a>, finding 2; the file is Library/Tuple.fss, gap ledger row R-1480.</li>
 </ol>
 </div>
 </section>
@@ -347,9 +348,17 @@ opr =(self, b: QQ): Boolean</code></pre>
 <li>expressions that are checked twice;</li>
 <li>the speed of a compiled program.</li>
 </ul>
-<p><strong>Where it stands:</strong> the patches are tested in a probe and aren’t in the tree. The plan holds them as one piece of work for the next batch’s planning. That work still has to run the one library’s tests and the comparison of all class files, and to write the test that counts the work.</p><div class="refs"><p class="refs-title">References</p>
+<p><strong>Where it stands on 23 December:</strong> the four patches are in the tree, since climb batch 43.</p>
+<p class="group">Seven more patches are finished and land with climb batch 44:</p>
+<ul>
+<li>The program <code>RationalTest</code> asks 3,030 times which declaration a call runs, and only 71 of these questions differ. The checker now answers each one once, and gives the answer again at the next place.</li>
+<li>The code that chooses the declaration becomes a part of its own, with its own tests.</li>
+<li>A worker compiled 2,796 programs with the old and the new checker. Each was accepted or refused as before. Two messages differ, for a reason outside the checker.</li>
+<li>The check of the whole library gets no slower: 187 seconds of processor time, where it took 201.</li>
+</ul><div class="refs"><p class="refs-title">References</p>
 <ol>
-<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/checker-library-growth/REPORT.md">the probe of the checker’s growth</a>, sections 5 to 8, with the patches beside it.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/checker-library-growth/REPORT.md">the probe of the checker’s growth</a>, sections 5 to 8, with the four patches beside it.</li>
+<li><a href="https://github.com/palimondo/fortress/blob/main/explorations/perf-probes/rational-compile/REPORT.md">the probe of RationalTest</a>, sections 1 and 8, with the seven patches beside it.</li>
 <li><a href="https://github.com/palimondo/fortress/blob/main/explorations/reviews/checker-explained-2026-12-22.md">the report behind this page</a>, section 7, for the 39 programs.</li>
 </ol>
 </div>

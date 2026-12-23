@@ -572,7 +572,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 ### K. The class loader's ten slow lines, a failed class's first error, and the array factories' witness without a length
 
-**Wrong today.** The first array of each new length costs 112 ms and 83 classes. `Naming.mangleIdentifier` spells a name by nine calls of `String.replaceAll`, each of which compiles a regular expression, for every name in every instruction, 51 % of the time; the loader searches the names that it has loaded in a `Vector` from the start at each load, 18 % (explorations/reviews/architecture-debt-2026-12-22/runtime.md, T1). A class that failed to load is remembered as loaded, so its second request answers null, another error than the first (T9). `FException` keeps every raised exception for ever in a map that nothing reads.
+**Wrong today.** The first array of each new length costs 112 ms and 83 classes. `Naming.mangleIdentifier` spells a name by nine calls of `String.replaceAll`, each of which compiles a regular expression, for every name in every instruction, 51 % of the time; the loader searches the names that it has loaded in a `Vector` from the start at each load, 18 % (explorations/reviews/architecture-debt-2026-12-22/evidence/runtime.md, T1). A class that failed to load is remembered as loaded, so its second request answers null, another error than the first (T9). `FException` keeps every raised exception for ever in a map that nothing reads.
 
 **Right after.** 48 ms, measured on a scratch copy with the ten lines changed; about half the classes for a new length; the first error at each request.
 
@@ -603,7 +603,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 **What you build, in order,** one commit each:
 
-1. No whole file. Those that explorations/reviews/architecture-debt-2026-12-22/phases.md, section 4, checker.md, section 3, codegen.md, section 5, and runtime.md, section 5, name are the team's, and stay until they are studied (P-210), `ConstraintJUTest` with them.
+1. No whole file. Those that explorations/reviews/architecture-debt-2026-12-22/evidence/phases.md, section 4, checker.md, section 3, codegen.md, section 5, and runtime.md, section 5, name are the team's, and stay until they are studied (P-210), `ConstraintJUTest` with them.
 2. Of the dead methods, fields and branches of the same four lists, only those that the revival wrote: `git show a874948ac:FILE` does not hold them. Search each name again before you delete it, over the Java, the Scala, the grammars, `build.xml`, `bin/`, both library folders and every test folder: the reviews read `e95e207f4e`.
 3. The work done for nothing: the text of the Java call stack that the code generator builds for each instruction and throws away (`CodeGenMethodVisitor.java`), the check repeated at each error for a debugger (`STypeChecker.scala`), the five more covers in the comment on Eclipse (leave that one if rung E's lines touch it), the prints before a refused object's error, and the empty `TypeError.b0` to `b5`.
 4. R-1668, `NodeFactory.terseSpan`: the tree's path is cut only where a separator follows it.
@@ -648,7 +648,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 **Right after.** One command reads the jars that a suite or a run left, with the classes that the loader stamped, and lists each call or field that resolves nowhere, each class that can be made and lacks a body for a method of its interfaces, and each method that fails the JVM's verifier. It takes seconds and loads no class.
 
-**What you build.** `explorations/coordinator/tools/link-check/`: `LinkCheck.java`, `run.sh` and `README.md`. Start from the program of the appendix of explorations/reviews/architecture-debt-2026-12-22/runtime.md, 60 lines, which read 3,424 stamped classes and checked 39,801 calls in 1.6 s.
+**What you build.** `explorations/coordinator/tools/link-check/`: `LinkCheck.java`, `run.sh` and `README.md`. Start from the program of the appendix of explorations/reviews/architecture-debt-2026-12-22/evidence/runtime.md, 60 lines, which read 3,424 stamped classes and checked 39,801 calls in 1.6 s.
 
 1. The input: jars or folders to check, then `--`, then what they may call. An owner that names an instance which the run did not stamp is counted apart, not reported.
 2. The three checks above. The verifier: ASM's analyzer with the class hierarchy read from the input.

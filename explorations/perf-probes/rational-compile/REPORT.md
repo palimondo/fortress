@@ -266,7 +266,7 @@ The target is the checker's own time on this program, below 1 s. Today it is 25.
 The three are one case: `=` on two values of type `E`, where one function declares `E` without a bound and another gives it one with its own `=` (`Library/FortressLibrary.fss:96` and `:236`). The type is written alike, and the scope differs. So an answer that read the scope must stay in its scope, which is F-235's rule for the checker's other kept answers.
 The first form of my key held the declarations' arrows without their places. It then gave another answer 471 times in one program, two getters of one type. So the key must name the declarations. The 588 questions of RationalTest that a trial check refused are not in this comparison.
 
-**D is also what the architecture review asks for**, for other reasons (`../../reviews/architecture-debt-2026-12-22/checker.md`, 3: "The choice of a call's declaration is one method of 409 lines"): a module that gets types and returns its choice as a value, and signals nothing. Such a value can be kept. As the method stands, it reports errors while it decides, so D should follow that step and not go round it (P-204).
+**D is also what the architecture review asks for**, for other reasons (`../../reviews/architecture-debt-2026-12-22/evidence/checker.md`, 3: "The choice of a call's declaration is one method of 409 lines"): a module that gets types and returns its choice as a value, and signals nothing. Such a value can be kept. As the method stands, it reports errors while it decides, so D should follow that step and not go round it (P-204).
 
 ### 6.1 The degenerate case
 

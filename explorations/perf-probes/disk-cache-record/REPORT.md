@@ -2,6 +2,8 @@
 
 # A record for each cache entry, and one judge
 
+**Not taken, 2026-12-23.** The curator chose the team's store of components over this repair, and it lands with climb batch 44, rung C (`../../reviews/component-store-design-2026-12-23/NOTES.md`). What this repair did and the store lacked, a jar that something writes over and a `typecheck` that is kept, is in the store now, as its patches 0007 and 0008; both designs side by side on the same cases: `../../reviews/cache-designs-compared-2026-12-23/REPORT.md`. That comparison found three faults of this repair that no line below names: an edit made while a new program first compiles can be lost, a killed library compile leaves no jar, and an edit of equal length with its date put back is not seen. Nothing of it lands. The file beside an entry, "record" below, is called a **fingerprint** now, the curator's word.
+
 ## 0. In short
 
 - **Beside each tree of the caches lies a record**, a small text file: which build made the entry, for which library, which phases the tree has been through, every source and Java class that it rests on, by content, and the state of the component's jar.

@@ -5,8 +5,8 @@
 ## Where it stands, 2026-12-23
 
 - **The account of the steps, of what is kept and of who pays holds.** The counts are those of the code before climb batch 43. That batch landed the four patches of section 7 (`b82bca83f0`) and took the 82 `=` between two number types out of the library (`82a6177fb4`). So one `=` compares far fewer pairs today.
-- **"What is not kept is the small answers inside one file's check":** the next step keeps them for one component's check and lets them go at its end, with the choice of a declaration cut out into a module of its own (`../perf-probes/rational-compile/`, planned for climb batch 44).
-- Section 5's disk caches: two designs of their repair stand as patches, and the curator chooses (`cache-designs-compared-2026-12-23/`).
+- **"What is not kept is the small answers inside one file's check":** seven patches keep them for one component's check and let them go at its end, with the choice of a declaration cut out into a module of its own. They are finished and tested, and land with climb batch 44, rung D (`../perf-probes/rational-compile/REPORT.md`). For `RationalTest`, the slowest program of the gate, the checker's CPU time falls from 25 to 31 s to 3 to 4 s in a new JVM, about 2.5 s of it the JVM's warm-up, and from 18 s to 0.9 s in a warm one.
+- Section 5's disk caches: the curator chose the team's store of components that never change, which lands with climb batch 44, rung C (`cache-designs-compared-2026-12-23/REPORT.md`).
 
 ## 1. In short
 
@@ -69,7 +69,7 @@ Counted by the probe's counters, `count-compile.sh`, `counts.txt`:
 
 ### 3.3 An expression checked twice
 
-The checker also checks some expressions more than once: 1.32 times on average over `FortressLibrary`, a name's reference 1.76 times (F-587). To try a reading of an expression, it builds a new node around operands that it has already checked, and checks the whole again (`reviews/architecture-debt-2026-12-22/checker.md`, finding 2). In a chain of nine `+` without parentheses the innermost sum is checked nine times. It is a constant factor on everything above, and it has stopped a valid file (R-1480, open). The four patches do not touch it.
+The checker also checks some expressions more than once: 1.32 times on average over `FortressLibrary`, a name's reference 1.76 times (F-587). To try a reading of an expression, it builds a new node around operands that it has already checked, and checks the whole again (`reviews/architecture-debt-2026-12-22/evidence/checker.md`, finding 2). In a chain of nine `+` without parentheses the innermost sum is checked nine times. It is a constant factor on everything above, and it has stopped a valid file (R-1480, open). The four patches do not touch it.
 
 ## 4. Whose code, and why
 
@@ -117,7 +117,7 @@ CPU shares are the checker's thread against the whole JVM, compile threads of th
 | `fortress run`, walk | nothing: `run` compiles nothing, and `walk` sets no type checking (`Shell.java:432-436`) | | 0 |
 | one program compiled | its own file; the interfaces come from disk | not the file, if it was edited. But the comparisons among the library's own 109 declarations are the same in every program | ten lines: 0.87 of 6.5 s CPU, 13 %, on the prelude; 1.5 of 9.0 s, 17 %, on the one library. Of 39 programs of step 7's list in one JVM: 24.2 of 76.4 s, 32 %. Counted here |
 | a library component compiled after an edit | the whole file, whatever the edit; after an edit of an interface, that one and all that import it, at any depth | all but what the edit reaches: `FortressLibrary` alone has 14,728 expressions | `CompilerBuiltin`, 7.2 of 42.2 s, 17 %; `FortressBuiltin` against the one library, 28.3 of 75.5 s, 37 %. Counted here. `FortressLibrary` not measured |
-| the count stage | from an empty folder, 14 interfaces and the `FortressLibrary` component: 602.7 million steps | all but what changed in the checker or the library since | 96 %: of 13,348 samples of a recording, 473 are in the parser, name binding, the index and the cache (`architecture-debt-2026-12-22/phases.md`, M5). About 236 s at the last gate (F-240) |
+| the count stage | from an empty folder, 14 interfaces and the `FortressLibrary` component: 602.7 million steps | all but what changed in the checker or the library since | 96 %: of 13,348 samples of a recording, 473 are in the parser, name binding, the index and the cache (`architecture-debt-2026-12-22/evidence/phases.md`, M5). About 236 s at the last gate (F-240) |
 | the distance stage | from an empty folder, the fourteen components and their interfaces | the count stage's whole work, 218 of its 400 s, in the same gate; the rest as above | as the count stage's, by reading: the same phases (F-111) |
 | `testFast` | each program of the compiled test folders once, the library's interfaces from the JVM's own folder; before them the prelude three times and the one library's fourteen components once, from empty folders | the library's builds: the same sources as the tree's own caches | 58 programs of `compiler_tests/` in one JVM: 9.5 of 55.7 s, 17 %, counted here. The builds: not measured |
 | `testSystem`, `testSpecData` | nothing, they walk | | 0 |

@@ -146,7 +146,7 @@ arrow from the declaration and instantiates it. Nothing keeps the answer.
 
 ## 4. The checks of each expression
 
-The coordinator asked for this count, for finding 2 of `explorations/reviews/architecture-debt-2026-12-22/checker.md`: that operands are checked two or three times at each
+The coordinator asked for this count, for finding 2 of `explorations/reviews/architecture-debt-2026-12-22/evidence/checker.md`: that operands are checked two or three times at each
 nesting level. Counted over FortressLibrary's component, an expression being one place in the source with one node class:
 
 | | none | four |

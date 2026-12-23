@@ -212,7 +212,7 @@ About 6 rungs are new, 2 of them `HasIdentity`. The class (c) places need no run
 
 **What must come before the table of representations (rung C1).**
 
-- **Items 4 to 7, the numerals.** RANKED item 12 and the text of C1 move the checker's list of number types into the table: "the kind, the bits, the range, whether a constant is written with its sign" (`reviews/architecture-debt-2026-12-22/checker.md`, finding 8). That would give the library's privilege a permanent home. If a constant goes by the type's own coercion, and the coercion states its range, the checker needs none of these. Then the table holds what P-192 meant it to hold: layouts. So RANKED's item 13, now "better before than after", becomes a condition.
+- **Items 4 to 7, the numerals.** RANKED item 12 and the text of C1 move the checker's list of number types into the table: "the kind, the bits, the range, whether a constant is written with its sign" (`reviews/architecture-debt-2026-12-22/evidence/checker.md`, finding 8). That would give the library's privilege a permanent home. If a constant goes by the type's own coercion, and the coercion states its range, the checker needs none of these. Then the table holds what P-192 meant it to hold: layouts. So RANKED's item 13, now "better before than after", becomes a condition.
 - **Place 42**, the bare names. PLAN has it there already (R-1495).
 - **Not the library's places.** They do not touch the table. They are the cheapest and the most visible, so they can go first, or beside anything.
 
