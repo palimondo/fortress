@@ -23,6 +23,7 @@ The linker package depends on the following important types:
 	com.sun.fortress.nodes.APIName -- The identity of components and apis in the GraphRepository;
 	com.sun.fortress.nodes_util.NodeFactory -- to forge APInames;
 	com.sun.fortress.repository.ProjectProperties -- to get information about the repository location;
+	com.sun.fortress.repository.ComponentCode -- to read a component's code and to keep a new one;
 	com.sun.fortress.runtimeSystem.ByteCodeWriter -- to write jar files (this dependency can be easily removed);	
 
 The linker is only being imported and used by GraphRepository.java, the compilation manager. The GraphRepository 
@@ -45,6 +46,9 @@ Function getComponent(APIName name)	calls Linker.linkall()
 	and then calls function refreshGraph. This refreshing can trigger the compilation for some 
 	of the nodes. Once the graph has been refreshed, every component has been built and the linking 
 	can happen. Function Linker.linkall() is called after the graph has been refreshed. 
+	A link changes no component's code: it makes another file in the store, with the names of the implementing 
+	components in the place of the apis' names, and lets the component's name mean that one 
+	(com.sun.fortress.repository.ComponentCode). 
 	
 Function findFile(APIName name, String suffix) calls Linker.whatToSearchFor(name)
 

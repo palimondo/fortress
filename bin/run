@@ -22,7 +22,7 @@ else
   CP="${CP}:${MORE_PATH}"
 fi
 
-CP="`"$FORTRESS_HOME"/bin/run_classpath`"
+CP="`"$FORTRESS_HOME"/bin/run_classpath "$1"`"
 # echo $CP
 if [ -z "$JAVA_HOME" ] ; then
   JAVACMD=java

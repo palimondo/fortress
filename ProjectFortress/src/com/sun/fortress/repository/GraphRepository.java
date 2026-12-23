@@ -433,7 +433,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             ComponentIndex component = made ? cache.getComponent(name) : null;
             if (component != null) {
                 ((ComponentGraphNode) node).setComponent(component);
-                if (makesCode()) ComponentCode.bind(node.getName(), fingerprint(node).name(node.getName()));
+                if (makesCode()) {
+                    ComponentCode.bind(node.getName(), fingerprint(node).name(node.getName()));
+                    Linker.generateAliases(node.getName());
+                }
             }
             else unmade.add(node);
         }
@@ -770,7 +773,24 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         addRootComponents();
         ComponentIndex node = getComponent(name);
         link = false;
+        if (makesCode()) ComponentCode.link(name, linkedTo(name));
         return node;
+    }
+
+    /* The component and those that implement the APIs that it names, at any depth, and the root components. */
+    private Set<APIName> linkedTo(APIName name) {
+        Set<APIName> found = new LinkedHashSet<APIName>();
+        Deque<APIName> next = new ArrayDeque<APIName>();
+        next.add(name);
+        for (String root : roots()) next.add(NodeFactory.makeAPIName(NodeFactory.shellSpan, root));
+        while (!next.isEmpty()) {
+            APIName component = next.remove();
+            GraphNode node = graph.find(ComponentGraphNode.key(component));
+            if (node == null || !found.add(component)) continue;
+            for (GraphNode api : graph.depends(node))
+                if (!foreignJava.definesApi(api)) next.add(Linker.whoIsImplementingMyAPI(component, api.getName()));
+        }
+        return found;
     }
 
     private void addRootComponents() throws FileNotFoundException, IOException {

@@ -16,7 +16,13 @@
 # FORTRESS_HOME, SEP, CACHES, the caches folder, and the basic CLASSPATH
 . "${0%run_classpath}fortress_classpath" > /dev/null
 
-CLASSPATH="$CACHES/bytecode_cache${SEP}$CACHES/bytecode_cache/*${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
+# The components' code: for the program that the first argument names, if it was linked, the parts that it was linked to;
+# else what the components' names mean now (repository/ComponentCode.java).
+CODE="$CACHES/bytecode_cache/*"
+if [ -n "$1" -a -d "$CACHES/bytecode_cache/$1.parts" ] ; then
+  CODE="$CACHES/bytecode_cache/$1.parts/*"
+fi
+CLASSPATH="$CACHES/bytecode_cache${SEP}$CODE${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
 
 if [ -z "$MORE_PATH" ] ; then
   true

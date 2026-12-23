@@ -9,11 +9,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.jar.JarFile;
 
 /**
  * The code of components.  Each component's code is a jar in the store beside its tree, which never changes.  The folder
- * bytecode_cache is the map from names to components: for each name a link to the code that it means now.
+ * bytecode_cache is the map from names to components: for each name a link to the code that it means now, and, for a program
+ * that was linked, the folder NAME.parts with such links to its parts, which it keeps whatever is compiled later.
  */
 public final class ComponentCode {
 
@@ -60,8 +64,16 @@ public final class ComponentCode {
         StoreSweep.sweep(ProjectProperties.ANALYZED_CACHE_DIR, component);
     }
 
-    /** From now on the component's name means this code. */
+    /** As keep, for code that a link made out of the component's code by putting names in the place of others. */
+    public static void keepLinked(APIName component, File from, List<String> links) throws IOException {
+        Fingerprint madeFrom = new Fingerprint().add("code", from.getName());
+        for (String link : links) madeFrom.add("link", link);
+        keep(component, madeFrom);
+    }
+
+    /** From now on the component's name means this code, which is linked to nothing yet. */
     static void bind(APIName component, TaggedApiName code) throws IOException {
+        delete(parts(component));
         Path name = named(component).toPath().toAbsolutePath();
         Path to = name.getParent().relativize(entry(code).toPath().toAbsolutePath());
         if (Files.isSymbolicLink(name) && Files.readSymbolicLink(name).equals(to)) return;
@@ -69,5 +81,44 @@ public final class ComponentCode {
         Files.deleteIfExists(part);
         Files.createSymbolicLink(part, to);
         Files.move(part, name, StandardCopyOption.ATOMIC_MOVE);
+    }
+
+    private static File parts(APIName program) {
+        return new File(ProjectProperties.BYTECODE_CACHE_DIR, program.getText() + ".parts");
+    }
+
+    /** From now on the program that this name means runs with the code that these components' names mean now. */
+    static void link(APIName program, Collection<APIName> components) throws IOException {
+        File parts = parts(program);
+        File made = new File(parts.getPath() + "." + ProcessHandle.current().pid() + ".part");
+        delete(made);
+        Files.createDirectory(made.toPath());
+        for (APIName c : components) {
+            File code = of(c);
+            if (code != null)
+                Files.createSymbolicLink(made.toPath().resolve(named(c).getName()),
+                                         parts.toPath().toAbsolutePath().relativize(code.toPath().toAbsolutePath()));
+        }
+        delete(parts);
+        Files.move(made.toPath(), parts.toPath(), StandardCopyOption.ATOMIC_MOVE);
+    }
+
+    /** The links of the folder that maps names, and those of its linked programs. */
+    static List<Path> links() throws IOException {
+        List<Path> found = new ArrayList<Path>();
+        File[] names = new File(ProjectProperties.BYTECODE_CACHE_DIR).listFiles();
+        if (names == null) return found;
+        for (File f : names) {
+            File[] parts = f.getName().contains(".parts") ? f.listFiles() : null;
+            for (File link : parts == null ? new File[] { f } : parts)
+                if (Files.isSymbolicLink(link.toPath())) found.add(link.toPath());
+        }
+        return found;
+    }
+
+    private static void delete(File folder) {
+        File[] files = folder.listFiles();
+        if (files != null) for (File f : files) f.delete();
+        folder.delete();
     }
 }

@@ -396,4 +396,62 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         compiles("with the prelude again", src);
         assertEquals("the code after the prelude's compile", prelude, code("CacheGreeting"));
     }
+
+    /** What bin/fortress prints for this command, in a JVM of its own; it exits 0. */
+    private static String prints(File dir, String... command) throws Exception {
+        List<String> words = new ArrayList<String>(Arrays.asList(command));
+        words.set(0, bin(command[0]));
+        String[] out = run(dir, words);
+        assertEquals(words + ": " + out[1], "0", out[0]);
+        return out[1];
+    }
+
+    public void testALinkedProgramKeepsItsParts() throws Throwable {
+        File dir = folder("parts");
+        String[] api = { "api CacheParts", "once(n: ZZ32): ZZ32", "end" };
+        String[] component = { "component CacheParts", "export CacheParts", "once(n: ZZ32): ZZ32 = n + 1", "end" };
+        write(dir, "CacheParts.fsi", api);
+        File parts = write(dir, "CacheParts.fss", component);
+        File use = write(dir, "CacheUseParts.fss", "component CacheUseParts", "import CacheParts.{...}", "export Executable",
+                         "run(): () = println(once(41))", "end");
+        assertEquals("the exit code of the link", 0, fortress("link", use));
+        assertEquals("the program linked", "42", prints(dir, "fortress", "run", "CacheUseParts"));
+        // The part gets another function in the place of its one, and is compiled again.
+        api[1] = "twice(n: ZZ32): ZZ32";
+        component[2] = "twice(n: ZZ32): ZZ32 = n + n";
+        write(dir, "CacheParts.fsi", api);
+        write(dir, "CacheParts.fss", component);
+        compiles("of the part", parts);
+        assertEquals("the program with the parts that it was linked to", "42", prints(dir, "fortress", "run", "CacheUseParts"));
+        assertFalse("a link of a program that names a function that is gone exits 0", fortress("link", use) == 0);
+        assertEquals("the program after a refused link", "42", prints(dir, "fortress", "run", "CacheUseParts"));
+        for (int i = 0; i < 6; i++) {
+            component[2] = "twice(n: ZZ32): ZZ32 = n + n + " + i;
+            write(dir, "CacheParts.fss", component);
+            compiles("of the part again", parts);
+        }
+        assertEquals("the program after six more parts", "42", prints(dir, "fortress", "run", "CacheUseParts"));
+    }
+
+    /* R-1684 */
+    public void testAProgramLinkedToAnotherImplementationIsLinkedAgain() throws Throwable {
+        File dir = folder("relink");
+        write(dir, "CacheGreeter.fsi", "api CacheGreeter", "greet(): String", "end");
+        write(dir, "CacheRalph.fss", "component CacheRalph", "export CacheGreeter", "greet(): String = \"Ralph\"", "end");
+        String[] asks = { "component CacheAsks", "import CacheGreeter.{...}", "export Executable", "run(): () = println(\"who? \" || greet())", "end" };
+        write(dir, "CacheAsks.fss", asks);
+        prints(dir, "comp/tlink", "alink", "CacheGreeter", "CacheRalph");
+        try {
+            prints(dir, "fortress", "link", "CacheAsks.fss");
+            assertEquals("the program linked", "who? Ralph", prints(dir, "fortress", "run", "CacheAsks"));
+            asks[3] = asks[3].replace("who?", "and now?");
+            write(dir, "CacheAsks.fss", asks);
+            prints(dir, "fortress", "link", "CacheAsks.fss");
+            assertEquals("the program edited and linked again", "and now? Ralph", prints(dir, "fortress", "run", "CacheAsks"));
+            prints(dir, "fortress", "link", "CacheAsks.fss");
+            assertEquals("the program linked once more", "and now? Ralph", prints(dir, "fortress", "run", "CacheAsks"));
+        } finally {
+            prints(dir, "comp/tlink", "arm", "CacheGreeter");
+        }
+    }
 }
