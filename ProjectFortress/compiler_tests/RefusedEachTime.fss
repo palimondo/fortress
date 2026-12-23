@@ -1,0 +1,22 @@
+(* Calls that no declaration takes, each written twice: the second is refused at its own place with the first's message,
+   which names a numeral by the type that the declaration's inference read it at. *)
+component RefusedEachTime
+export Executable
+
+trait A end
+object B extends A end
+object D end
+
+f[\T extends A\](x: T, y: T): T = x
+g(x: A, y: A): String = "g"
+
+run(): () = do
+  println(g(B, D))
+  println(g(B, D))
+  println(f(3, 4))
+  println(f(3, 4))
+  println(f[\B\](D, D))
+  println(f[\B\](D, D))
+end
+
+end

@@ -655,9 +655,27 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
    * declaration that takes the argument as it is runs (inference.tex, "The
    * Static Arguments of a Call").
    */
-  def placedAt(e: Expr, p: Type): Option[Expr] =
+  def placedAt(e: Expr, p: Type): Option[Expr] = {
+    if (foldedConstant(e) && readsNumerals(e, p)) numeralsRead = true
     foldedQuotientAt(e, p).orElse(foldedNegativeAt(e, p)).orElse(arrayLiteralAt(e, p)).
       map(NumeralConversion.countsAsCoercion)
+  }
+
+  /**
+   * Whether this checker placed a folded constant at a type where its numerals'
+   * values decide the answer; anywhere else the constant is a value of its type.
+   */
+  private[typechecker] var numeralsRead = false
+
+  /** Whether placing the folded constant e at p reads its numerals: a quotient's only a float type does. */
+  private def readsNumerals(e: Expr, p: Type): Boolean = literalOperands(e) match {
+    case SOpExpr(_, op, List(_, _)) if op.getOriginalName.getText == "/" => isFloat(p)
+    case _ => true
+  }
+
+  /** Whether the type is one of the library's float types. */
+  private def isFloat(t: Type): Boolean =
+    NumeralConversion.numberTarget(t).exists(n => Set("RR64", "RR32")(n.getName.getText))
 
   /**
    * An array literal checked without an expected type, at an array type: the
@@ -717,8 +735,8 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
     }
     literalOperands(expr) match {
       case SOpExpr(info, op, List(n, d)) if op.getOriginalName.getText == "/" =>
-        val name = NumeralConversion.numberTarget(expected).map(_.getName.getText).getOrElse(return None)
-        if (name != "RR64" && name != "RR32") return None
+        if (!isFloat(expected)) return None
+        val name = NumeralConversion.numberTarget(expected).get.getName.getText
         val ((nn, nd), (dn, dd)) = (exact(n).getOrElse(return None), exact(d).getOrElse(return None))
         if (dn.signum == 0) return None
         val num = nn.multiply(dd)

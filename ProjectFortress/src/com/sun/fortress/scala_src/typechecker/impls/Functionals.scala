@@ -257,6 +257,7 @@ trait Functionals { self: STypeChecker with Common =>
             case _ if atConstructor => None
             case _ =>
               val here = SizeConditions.substitute(c, exprs)
+              analyzer.traits.readContext() // the conditions are the kind environment's
               if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
               else Some(SizeConditions.show(here, vals) + ", which nothing here states")
           }
@@ -1145,9 +1146,7 @@ trait Functionals { self: STypeChecker with Common =>
   private def typedByChoice(question: CallQuestion, iargs: List[Expr])
                            (implicit errorFactory: ApplicationErrorFactory)
                             : Option[(List[AppCandidate], Type)] = {
-    val quiet = STypeCheckerFactory.makeNotingChecker(this)
-    val choice = try { quiet.choice(question, iargs) } finally { quiet.noted.foreach(errors.signal(_)) }
-    choice match {
+    keptChoice(question, iargs) match {
       case Chosen(candidates, callType) => return Some((candidates, callType))
       // No candidate: each declaration's refusal, and each numeral outside
       // the range of a parameter type that would take it.
@@ -1160,45 +1159,121 @@ trait Functionals { self: STypeChecker with Common =>
     None
   }
 
+  /**
+   * The choice among the question's declarations, made once for the questions of
+   * one shape (QuestionShape) in this check of the unit, those whose answer reads
+   * the static parameters or conditions in scope in that scope alone. The choice
+   * is made each time where it signals a tie among a type's coercions, or reads an
+   * argument as it is written, and where an argument has no shape (shapeOf).
+   */
+  private def keptChoice(question: CallQuestion, iargs: List[Expr])
+                        (implicit errorFactory: ApplicationErrorFactory): Choice = {
+    lazy val quiet = STypeCheckerFactory.makeNotingChecker(this)
+    // The choice, and whether it read nothing but the question's shape.
+    def made: (Choice, Boolean) =
+      try { quiet.choice(question, iargs) } finally { quiet.noted.foreach(errors.signal(_)) }
+    KeptChoice.shapeOf(question, shapeOf) match {
+      case None => made._1
+      case Some(shape) =>
+        var first: Option[Choice] = None
+        def answer = analyzer.kept[KeptChoice](shape, _ ne NotKept) {
+          val (choice, ofShape) = made
+          first = Some(choice)
+          if (ofShape) KeptChoice.of(question, choice) else NotKept
+        }
+        val given = shape.withoutNumerals match {
+          case None => answer
+          case Some(s) => analyzer.kept[KeptChoice](s, _ ne NotKept) {
+            val a = answer
+            if (first.isEmpty || quiet.numeralsRead) ByNumerals else a
+          } match {
+            case ByNumerals if first.isEmpty => answer
+            case a => a
+          }
+        }
+        first.getOrElse(given.at(question, getStaticArgsFromApp(errorFactory.app).getOrElse(Nil)))
+    }
+  }
+
+  /**
+   * What a choice reads of a checked argument; None for one of which it may read
+   * more: a numeral coercion's number, an array literal, and an expression whose
+   * numerals convert where they stand, as a tuple or an if.
+   */
+  private def shapeOf(e: Expr): Option[ArgumentShape] = {
+    def value(t: Type) = ValueShape(t, retypable(e), NumeralConversion.counts(e))
+    def numeral(n: Expr): Option[NumeralShape] = getType(n).flatMap(t => n match {
+      case SIntLiteralExpr(SExprInfo(_, paren, _), text, v) => Some(NumeralShape(text, List(v), paren, t))
+      case SFloatLiteralExpr(SExprInfo(_, paren, _), text, i, n, b, p) =>
+        def big(k: Int) = _root_.java.math.BigInteger.valueOf(k)
+        Some(NumeralShape(text, List(i, n, big(b), big(p)), paren, t))
+      case _ => None
+    })
+    getType(e).flatMap(t => e match {
+      case _ if NumeralConversion.isNumeral(e) => numeral(e)
+      case SOpExpr(SExprInfo(_, paren, _), op, args) if foldedConstant(e) =>
+        val numerals = args.map(a => numeral(a match {
+          case c: CoercionInvocation => c.getArg
+          case _ => a
+        }).getOrElse(return None))
+        Some(ConstantShape(Some(ConstantNumerals(numerals, toListFromImmutable(op.getNewOverloadings).map(_.getUnambiguousName),
+                                                 toListFromImmutable(op.getStaticArgs), paren)), value(t)))
+      case _ if mayDefault(e) || e.isInstanceOf[ArrayElements] || coercions.isNumber(e) => None
+      case _ => Some(value(t))
+    })
+  }
+
   /** The errors that this checker's log holds, in the order in which they came. */
   private[typechecker] def noted: List[StaticError] = errors.errors.reverse
 
   /**
-   * The choice among the question's declarations, by this checker's rules;
-   * `iargs` are the arguments as they are written. A checker made for it, whose
-   * log only notes, meets the ties among a type's coercions.
+   * The choice among the question's declarations, by this checker's rules, and
+   * whether it read nothing but the question's shape; `iargs` are the arguments
+   * as they are written. A checker made for it, whose log only notes, meets the
+   * ties among a type's coercions.
    */
   private[typechecker] def choice(question: CallQuestion, iargs: List[Expr])
-                                 (implicit errorFactory: ApplicationErrorFactory): Choice =
-    declarationChoice(question, iargs).choose(question)
+                                 (implicit errorFactory: ApplicationErrorFactory): (Choice, Boolean) = {
+    val rules = new CheckerRules(question, iargs)
+    val choice = declarationChoice(rules).choose(question)
+    (choice, !rules.readAsWritten && noted.isEmpty)
+  }
 
   /** The same choice only tried: None where it is no declaration, or a tie among coercions was met on the way. */
   private[typechecker] def choiceIfAny(question: CallQuestion, iargs: List[Expr])
                                       (implicit errorFactory: ApplicationErrorFactory): Option[Chosen] = {
-    val dc = declarationChoice(question, iargs)
+    val dc = declarationChoice(new CheckerRules(question, iargs))
     dc.trying(dc.choose(question))
   }
 
-  private def declarationChoice(question: CallQuestion, iargs: List[Expr])
-                               (implicit errorFactory: ApplicationErrorFactory): DeclarationChoice = {
-    object rules extends CallRules {
-      private lazy val tryChecker = STypeCheckerFactory.makeTryChecker(Functionals.this)
-      def applicable(pc: PreAppCandidate, expected: Option[Type], args: List[Either[Expr, FnExpr]],
-                     operator: Option[Op], coerce: Boolean, promote: Option[List[StaticArg]]) =
-        checkApplicable(pc, expected, args, operator, coerce, promote)
-      def notApplicable(arrow: ArrowType, args: List[Either[Expr, FnExpr]]) = errorFactory.makeNotApplicableError(arrow, args)
-      def converted(e: Expr, t: Type) = numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t))
-      def placed(e: Expr, t: Type) = placedAt(e, t)
-      def isFoldedConstant(e: Expr) = foldedConstant(e)
-      def results(e: Expr) = resultLeaves(e)
-      def isNumeral(e: Expr) = Functionals.this.isNumeral(e)
-      def reading(es: List[Expr]) = numeralReading(es)
-      def isRetypable(i: Int) =
-        iargs.size == question.args.size && question.args(i).left.toOption.exists(retypable)
-      def writesStaticArgs(i: Int) = Functionals.this.writesStaticArgs(iargs(i))
-      def retyped(i: Int, expected: Type) = tryChecker.tryCheckExpr(iargs(i), Some(expected))
-    }
+  private def declarationChoice(rules: CallRules): DeclarationChoice =
     new DeclarationChoice(rules, traits, errors, NU.getSpan(current.ast).getFileName)(analyzer, coercions)
+
+  /** What this checker answers to a choice about the question's declarations and arguments. */
+  private class CheckerRules(question: CallQuestion, iargs: List[Expr])
+                            (implicit errorFactory: ApplicationErrorFactory) extends CallRules {
+    private lazy val tryChecker = STypeCheckerFactory.makeTryChecker(Functionals.this)
+
+    /** Whether the choice asked for an argument as it is written, checked again. */
+    var readAsWritten = false
+
+    def applicable(pc: PreAppCandidate, expected: Option[Type], args: List[Either[Expr, FnExpr]],
+                   operator: Option[Op], coerce: Boolean, promote: Option[List[StaticArg]]) =
+      checkApplicable(pc, expected, args, operator, coerce, promote)
+    def notApplicable(arrow: ArrowType, args: List[Either[Expr, FnExpr]]) = errorFactory.makeNotApplicableError(arrow, args)
+    def converted(e: Expr, t: Type) = numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t))
+    def placed(e: Expr, t: Type) = placedAt(e, t)
+    def isFoldedConstant(e: Expr) = foldedConstant(e)
+    def results(e: Expr) = resultLeaves(e)
+    def isNumeral(e: Expr) = Functionals.this.isNumeral(e)
+    def reading(es: List[Expr]) = numeralReading(es)
+    def isRetypable(i: Int) =
+      iargs.size == question.args.size && question.args(i).left.toOption.exists(retypable)
+    def writesStaticArgs(i: Int) = Functionals.this.writesStaticArgs(iargs(i))
+    def retyped(i: Int, expected: Type) = {
+      readAsWritten = true
+      tryChecker.tryCheckExpr(iargs(i), Some(expected))
+    }
   }
 
   /**
@@ -2149,20 +2224,21 @@ trait Functionals { self: STypeChecker with Common =>
         }
       }
 
-      // Make the intersection type of all the overloadings, its arrows in the
-      // order of their declarations (declaredBefore).
-      val byPlace = checkedOverloadings.sortWith(declaredBefore)
-      val overloadingTypes = byPlace.map(_.getType.unwrap)
-      val intersectionType = NF.makeMaybeIntersectionType(toJavaList(overloadingTypes))
-      // val intersectionType = analyzer.meet(overloadingTypes)
-      
       // A reference to a generic function takes its static arguments from the
       // arrow type that receives it. Any other reference takes its overloadings,
       // which calls read, and its overloading type and schema, which name a
       // reference with written static arguments in the code, in the order of
-      // declarations.
-      instantiatedReference(fn, checkedOverloadings, expected).getOrElse(
-        addType(addOverloadings(fn, byPlace, false), intersectionType))
+      // declarations. These, and its type, the intersection of the overloadings'
+      // arrows in the same order (declaredBefore), are made once for the
+      // references to the same declarations.
+      instantiatedReference(fn, checkedOverloadings, expected).getOrElse {
+        val typed = analyzer.kept[FunctionalRef](("reference", checkedOverloadings), _ => true) {
+          val byPlace = checkedOverloadings.sortWith(declaredBefore)
+          addType(addOverloadings(fn, byPlace, false),
+                  NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
+        }
+        addType(withOverloadingsOf(fn, typed), getType(typed).get)
+      }
     }
 
     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
