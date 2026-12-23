@@ -560,11 +560,13 @@ To be filled when the curator and the coordinator have decided. The headings onl
 
 ### 8.2 The record and the gate
 
+Decided by the curator's words of the night (section 2): writing the record never changes code. The coordinator told them on 2026-12-23, 16:55 UTC, that the record will be written while the gate runs, and they did not object. It needs the conditions 3 and 8 to 13, and the small trial of section 7 on a cut agent.
+
 ### 8.3 Step 7: how many programs at once, its limits, its threads
 
 The limit of 120 seconds for a compile stays, as the check on the compiler's speed, by the curator's word of 2026-12-23, 09:0x UTC: "You know we have the 120s gate to catch regressions in the compiler speed." So the design of `A`, which raises it to about 600 seconds, does not stand in that point: a guard against a hang may be longer, but a compile beyond 120 seconds must be reported. A program that comes near the limit is told to him as a point of its own; nobody had told him of `RationalTest` at 108. For later he wants a stress suite of the compiler in place of "winging it with that smoke test of 120s gate" (`explorations/coordinator/PLAN.md`).
 
-How many programs at once is open until the measurement of section 7. `A` is a design and a stub, not a patch.
+How many programs at once is settled by section 10, point 10: the compiles in one JVM, the runs two at a time, by the curator's word of 2026-12-23, 16:4x UTC: "Yes, we want". Not taken: clearing the compiler's memory between programs, and a second compile of a failed program in a fresh JVM. A leak between two compiles is a bug of the compiler and is repaired as one. Built on the branch `wip/step7-one-jvm`.
 
 ### 8.4 The library that is compiled twice
 
@@ -576,7 +578,7 @@ How many programs at once is open until the measurement of section 7. `A` is a d
 
 ### 8.8 What runs again after a repair
 
-To decide: a repair repeats only what it can change. Section 10, point 2.
+Decided on 2026-12-23, 16:57 UTC: "Yes", to the coordinator's proposal of two changes. (1) The plan names each test that goes away and where its check went, and the count expects one fewer. (2) A repair repeats only what it can change: if only test files changed, the whole suite that holds them runs again; if anything else changed, the whole gate; the script decides by the changed files, and where it isn't sure, everything runs. Section 10, points 2 and 3.
 
 ### 8.9 The number of agents, and the memory
 

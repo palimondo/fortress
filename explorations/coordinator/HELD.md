@@ -12,7 +12,7 @@ His reading back of 12-23, from 07:29 UTC on. He has not said that it is done.
 **For the talk on the workflow** ("Then we'll discuss how and why", 03:30). Its ground is `reviews/workflow-redesign-2026-12-23/REPORT.md`; section 10 holds what the day added.
 
 - 08:16 Whether climb batch 43's run 2 gets the waiting function that refuses a second wait before that talk. It is his to say, since he held every change of the workflow until then.
-- 08:52 A repair repeats only what it can change; 08:39, the count of tests takes no declared loss; 05:07, a run records its own load, memory and kills. The coordinator's points, promised to him for this talk.
+- 08:52 A repair repeats only what it can change; 08:39, the count of tests takes no declared loss: both decided, his "Yes" of 16:57 UTC (the study's section 8.8). 05:07, a run records its own load, memory and kills: still to be told him in this talk.
 - 08:40 His question why step 7 runs one program after another. The coordinator promised to measure one queue against three on about 40 programs, the slowest among them, before the talk: minutes, timeouts, memory.
 - 09:0x His word on the limit of 120 s, "to catch regressions in the compiler speed": it stays (section 8.3 there).
 - 15:5x **What the next batch holds: the caches and the checker in one run?** He asked whether they can go into the next batch, and wants the talk on the workflow "combined with the planning". The coordinator's proposal, not his word: they change different files and can be two rungs of one run; climb batch 43 closes with its run 1, and the caches, the checker and what else he chooses make climb batch 44. The one point where they meet, a component checked in the midst of another's compile, is with the checker's worker.
