@@ -354,6 +354,35 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         Files.write(f.toPath(), w.toByteArray());
     }
 
+    /* R-1618 */
+    public void testTheScriptsAndTheCompilerNameOneFolder() throws Throwable {
+        File dir = folder("work");
+        String home = ProjectProperties.FORTRESS_AUTOHOME;
+        String f = new File(dir, "F").getPath();
+        folderIs(dir, f, "FORTRESS_CACHES=" + f);
+        folderIs(dir, f, "FORTRESS_CACHES", "JAVA_FLAGS=-Xmx1g -Dfortress.caches=" + f);
+        folderIs(dir, f, "FORTRESS_CACHES=" + f + "2", "JAVA_FLAGS=-Dfortress.caches=" + f);
+        folderIs(dir, home + "/default_repository/caches", "FORTRESS_CACHES", "JAVA_FLAGS=-Xmx1g");
+        folderIs(dir, home + "/default_repository/caches-one", "FORTRESS_CACHES", "JAVA_FLAGS=-Dfortress.library=one -Xmx1g");
+        folderIs(dir, home + "/default_repository/caches-one", "FORTRESS_CACHES", "FORTRESS_LIBRARY=one");
+        File user = new File(dir, ".fortress");
+        assertTrue(user.mkdir());
+        write(user, "configuration", "fortress.caches=" + dir + "/${NAMED}/F");
+        folderIs(dir, dir + "/named/F", "FORTRESS_CACHES", "NAMED=named");
+    }
+
+    /** With these settings both a run's class path and the compiler name this caches folder. */
+    private static void folderIs(File dir, String folder, String... environment) throws Exception {
+        String settings = " with " + Arrays.asList(environment);
+        String[] classPath = run(dir, Arrays.asList(bin("run_classpath")), environment);
+        assertEquals("the first folder of a run's class path" + settings, folder + "/bytecode_cache", classPath[1].split(File.pathSeparator)[0]);
+        List<String> java = new ArrayList<String>(Arrays.asList(System.getProperty("java.home") + "/bin/java"));
+        for (String s : environment)
+            if (s.startsWith("JAVA_FLAGS=")) java.addAll(Arrays.asList(s.substring("JAVA_FLAGS=".length()).split(" ")));
+        java.addAll(Arrays.asList("-cp", System.getProperty("java.class.path"), "com.sun.fortress.Shell", "expand", "CACHES"));
+        assertEquals("the compiler's folder" + settings, folder, run(dir, java, environment)[1]);
+    }
+
     /* R-1619 */
     public void testTheLastCompilesLibraryGivesTheJar() throws Throwable {
         File dir = folder("both");

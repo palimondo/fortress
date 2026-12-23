@@ -13,23 +13,10 @@
 
 # This script takes the Fortress tool classpath, and prepends those entries necessary to run compiled Fortress programs
 
-export FORTRESS_HOME="`${0%run_classpath}fortress_home`"
+# FORTRESS_HOME, SEP, CACHES, the caches folder, and the basic CLASSPATH
+. "${0%run_classpath}fortress_classpath" > /dev/null
 
-if (uname | egrep CYGWIN > /dev/null) ; then
-  SEP=";"
-else
-  SEP=":"
-fi
-
-BASIC_CLASS_PATH="`"${FORTRESS_HOME}"/bin/fortress_classpath`"
-# The caches folder: the one that FORTRESS_CACHES names; else, with FORTRESS_LIBRARY=one, where the
-# compiled path reads the one library, default_repository/caches-one, as ProjectProperties.CACHES does.
-if [ "$FORTRESS_LIBRARY" = "one" ] ; then
-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches-one}"
-else
-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches}"
-fi
-CLASSPATH="$CACHES/bytecode_cache${SEP}$CACHES/bytecode_cache/*${SEP}$CACHES/nativewrapper_cache${SEP}${BASIC_CLASS_PATH}"
+CLASSPATH="$CACHES/bytecode_cache${SEP}$CACHES/bytecode_cache/*${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
 
 if [ -z "$MORE_PATH" ] ; then
   true
