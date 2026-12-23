@@ -670,6 +670,13 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         catch (ProgramError e) {
             return refused(node, e);
         }
+        catch (RuntimeException | Error e) {
+            // A failure of the checker itself on that component, which that component's own compile shows. It is no matter of
+            // the reader's, which knows the component by its api alone; but a store that cannot be written or a full memory is.
+            if (e instanceof ShellException || e instanceof OutOfMemoryError) throw e;
+            Debug.debug(Debug.Type.REPOSITORY, 1, "No facts of ", component, ": ", e);
+            return ComponentFacts.NONE;
+        }
     }
 
     /* Whether the tree names a type that the checker opened from a value: its bound is not in the tree but in the memory of

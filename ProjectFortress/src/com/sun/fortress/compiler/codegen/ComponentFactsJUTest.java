@@ -192,6 +192,21 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
         assertEquals("the count of the fresh names after a check of another component", fresh, SNodeUtil.freshNamesSoFar());
     }
 
+    /* A program is checked against apis alone, so what its component's check does is no matter of the program's compile: the
+     * checker itself fails on an object whose parameter has no type (compiler_tests/XXXObjectParameterWithoutType). */
+    public void testAFailureOfTheCheckerOnAnotherComponentIsNotTheReaders() throws Throwable {
+        com.sun.fortress.Shell.useCompilerLibraries();
+        File dir = new File(new File(System.getProperty("java.io.tmpdir"), "ComponentFactsJUTest-" + System.nanoTime()), "fails");
+        assertTrue("a scratch folder for the programs", dir.mkdirs());
+        write(new File(dir, "FactsBroken.fsi"), coerces("api FactsBroken", "Broken", null));
+        write(new File(dir, "FactsReader.fss"), "component FactsReader\nimport FactsBroken.{...}\nexport Executable\n" +
+              "run(): () = do\n  b: Broken = 3\n  println(b.v)\nend\nend\n");
+        for (String rest : new String[] { "object Bare(x) end\n", "g(): ZZ32 = nobody\n", "" }) {
+            write(new File(dir, "FactsBroken.fss"), coerces("component FactsBroken\nexport FactsBroken", "Broken", rest));
+            compiledTo(new File(dir, "FactsReader.fss"), "FactsReader");
+        }
+    }
+
     public void testAFactsFileIsReadAsItWasWritten() throws Throwable {
         Map<String, List<String>> facts = new HashMap<String, List<String>>();
         facts.put("method T +", Arrays.asList("(b)", "(a)"));
