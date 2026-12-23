@@ -1,0 +1,4 @@
+# Under the one library, the walk program's read of a string's avFlat is refused: the api String declares no such getter of StringStats.
+tests=../tests/StringAvFlat
+compile
+compile_err_contains=String.StringStats has no getter called avFlat

@@ -19,6 +19,7 @@ tests/AnyNativesIntrinsicWalk.fss	one
 tests/Array2SliceAtNonzeroBase.fss	one
 tests/Array3SliceAtNonzeroBase.fss	one
 tests/ArrayFactoryAbstractNumber.fss	one
+tests/ArrayFactoryNumberTypes.fss	one
 tests/ArrayInferredElementVectorWalk.fss	one
 tests/ArrayLiteralWholeStaticArgsSizeWalk.fss	one
 tests/AsExprSimple.fss	one
@@ -153,14 +154,20 @@ tests/GrainKnobDefaultWalk.fss	one
 tests/HiddenFieldBesideFunctionalMethod.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferContravariantWalk.fss	one
+tests/InferExpectedTypeCall.fss	one
 tests/InferLoneBoundWalk.fss	one
 tests/InferLoneUnboundedWalk.fss	one
 tests/InferTupleMixedWidthsWalk.fss	one
 tests/InferUnfixedBoundWalk.fss	one
+tests/InferVarargs.fss	one
 tests/InferredIntegerBindingWalk.fss	one
 tests/InferredStringStaticArgWalk.fss	one
 tests/InheritedOverload2.fss	one
 tests/InitOrderWithMutable.fss	one
+tests/IntegerConversionsWalk.fss	one
+tests/IntegerMaxNumMinNum.fss	one
+tests/IntegerMinMaxRungM.fss	one
+tests/IntegerPowerContractWalk.fss	one
 tests/LabelEvaluationIdentityWalk.fss	one
 tests/LateExitDiscardsAtomicWalk.fss	one
 tests/LexicoUnorderedWalk.fss	one
@@ -219,6 +226,7 @@ tests/NumeralEqualsNumberWalk.fss	one
 tests/NumeralFoldWalk.fss	one
 tests/NumeralGenericOwnTypeWalk.fss	one
 tests/NumeralJoinNarrowestWalk.fss	one
+tests/NumeralLeftOfRR32Walk.fss	one
 tests/NumeralListDisplayDeclaredWalk.fss	one
 tests/NumeralMeetingRuleWalk.fss	one
 tests/NumeralMinusOnceWalk.fss	one
@@ -233,6 +241,7 @@ tests/NumeralTypeTypecaseWalk.fss	one
 tests/NumeralTypeVariableTypeWalk.fss	one
 tests/NumeralTypeWrittenWalk.fss	one
 tests/NumeralVarargsConvertsWalk.fss	one
+tests/NumeralWithNN32.fss	one
 tests/NumeratorPerType.fss	one
 tests/ObjectExprFieldLaterFieldRefusedWalk.fss	one
 tests/ObjectFieldShadowing.fss	one
@@ -258,6 +267,7 @@ tests/PostfixAfterExponentiation.fss	one
 tests/PowChooseLcmRungE.fss	one
 tests/QQPowerExponent.fss	one
 tests/RR32MixedRungF.fss	one
+tests/RR32SiblingRungV.fss	one
 tests/RadixPointLeadingZerosWalk.fss	one
 tests/RangeBoundedEveryForward.fss	one
 tests/RangeBoundsRungO.fss	one
@@ -382,6 +392,7 @@ tests/XXXWhereBoundImplementsAbstractMethodWalk.fss	one
 tests/XXXWhereVariableMemberWalk.fss	one
 tests/XXXWhereVariableObjectWalk.fss	one
 tests/XXXWhereVariableScopeWalk.fss	one
+tests/ZZ32BigEndsWalk.fss	one
 tests/ZZOneGetterWalk.fss	one
 tests/ampersand.fss	one
 tests/anyLenArray.fss	one
