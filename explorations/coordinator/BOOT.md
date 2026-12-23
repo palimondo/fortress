@@ -16,11 +16,10 @@
 
 ## In flight (Agent-tool workers, Opus; a compaction leaves them running), at 13:45 UTC
 
-1. **The harvest of the team's repository** (`JavaDBRepository`, `HygienicRenamer`, the caches, the linker), `afab2c50973ab7eac`: `explorations/reviews/repository-harvest-2026-12-23/REPORT.md`. Its section 1, the team's disk caches beside run 2's, is done and pushed (`56c220e51f`); the rest is being written.
-2. **The trial of step 7's programs in one, two and four long-running JVMs,** `a68fc94d21907bf9f`: scratchpad `queues/RESULT-one-jvm.md`. Its result goes to him and into the workflow study, section 10.
-3. **The points that the inventory found in no plan and no list,** those that need no word of his, and the harvest's corrections to the record: a worker launched at 13:50 UTC, which commits its own work.
+1. **The trial of step 7's programs in one, two and four long-running JVMs,** `a68fc94d21907bf9f`: scratchpad `queues/RESULT-one-jvm.md`. Its result goes to him and into the workflow study, section 10.
+2. **The points that the inventory found in no plan and no list,** those that need no word of his, and the harvest's corrections to the record: a worker launched at 13:50 UTC, which commits its own work.
 
-Done today: the review of run 1; run 2's plan; the analysis of `RationalTest` (its report is on the branch `probe/rational-compile`; phase 2, the optimization, starts when he has read it, worker `a2b7e3d7a24431d1f`); the 19 files back (`54323c51ee`); the harvest of the 17 small files (`explorations/reviews/unused-files-harvest-2026-12-23.md`); the skill rule on the team's code (`ba3bbf8617`); the inventory of the conversation (`process-engineering/conversation-inventory-2026-12-23/`, page https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k).
+Done today: the review of run 1; run 2's plan; the analysis of `RationalTest` (its report is on the branch `probe/rational-compile`; phase 2, the optimization, starts when he has read it, worker `a2b7e3d7a24431d1f`); the 19 files back (`54323c51ee`); the harvest of the team's repository, with the comparison of the disk caches for his judgement in its section 1 (`explorations/reviews/repository-harvest-2026-12-23/REPORT.md`; its work folder `/home/user/fortress-harvest`, `54323c51ee` with run 2's seven patches applied and built, serves the refit of `patches/0004`); the harvest of the 17 small files (`explorations/reviews/unused-files-harvest-2026-12-23.md`); the skill rule on the team's code (`ba3bbf8617`); the inventory of the conversation (`process-engineering/conversation-inventory-2026-12-23/`, page https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k).
 
 Check-in armed: 14:09 UTC `trig_01HcVgV9n7fNDoHeC4HPXLZr`; arm the next each time. The next process stop: after 01:00 UTC on 12-24 (12 to 13 hours after the VM's restart of 13:10, inferred). The backup's push fails now and then and works at the next run: read its last line at each check-in.
 
