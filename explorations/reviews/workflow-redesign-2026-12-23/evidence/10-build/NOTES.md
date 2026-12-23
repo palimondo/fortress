@@ -21,6 +21,8 @@ No build, no suite and no run of a workflow stands behind this. Others used the 
 | `f2b202c4ad` | the short text for a finished patch (8.14) | scenarios Q1 and Q2 |
 | `d315d3c40f`, `ad2843b3aa` | the manual; the state file says that a run is in progress | read against the script; four calls of the option |
 
+| `a66fc09e30` | a resume changes no message (section 9); a cut agent looks before it repeats a call; the record's writer runs the pass over FACTS | scenarios A22 to A24 with the tool's own way of knowing a call: five fail on the script before, none after; `test_ledger.py` |
+
 `node explorations/coordinator/tools/workflow-scenarios.js` ends with `problems: 0`.
 
 ## 2. How large a brief is
@@ -29,23 +31,28 @@ Characters that an agent reads as its instructions, the message with its files, 
 
 | Role | Before | Now |
 |---|---|---|
-| rung worker | 26,400 | 14,900 |
-| worker in a repair round | 27,000 | 15,200 |
-| skeptic | 27,900 | 13,000 |
-| judge of a rung | 9,600 | 9,200 |
-| gather | 28,400 | 13,100 |
-| record | in the gather | 14,800 |
-| review | 21,400 | 12,500 |
-| gate | 19,400 | 14,700 |
-| judge of the merged tree | 12,500 | 13,100 |
-| repair of the merged tree | 18,500 | 12,400 |
-| landing | 20,000 | 15,200 |
+| rung worker | 26,400 | 16,100 |
+| worker in a repair round | 27,000 | 16,300 |
+| skeptic | 27,900 | 14,600 |
+| judge of a rung | 9,600 | 10,000 |
+| gather | 28,400 | 13,800 |
+| record | in the gather | 18,200 |
+| review | 21,400 | 13,200 |
+| gate | 19,400 | 16,200 |
+| judge of the merged tree | 12,500 | 14,400 |
+| repair of the merged tree | 18,500 | 13,300 |
+| landing | 20,000 | 16,000 |
 
-The script went from 288,700 characters to 99,400, the manual from 107,700 to 25,900. The judges' texts did not shrink: they were short, and what they gained is the ruling that a red line is no fault.
+The script went from 288,700 characters to 100,500, the manual from 107,700 to 27,700. The judges' texts did not shrink: they were short, and what they gained is the ruling that a red line is no fault.
 
 ## 3. The old sentences
 
-`where-each-went.tsv` gives each its place now, or why it goes. Its last part marks the rules and decisions of the curator among them. `python3 old-sentences.py --rules goes` prints those that go or are changed, with their old words. Four go from the briefs: P-103's "no output compared", which the skill holds; P-125's four threads, which `build.xml` pins; the decision record, which a section asks for itself; the handover file, retired in October. Six are changed, three of them by the curator's words of this day.
+`where-each-went.tsv` gives each its place now, or why it goes. Its last part marks the rules and decisions of the curator among them. `python3 old-sentences.py --rules goes` prints those that go or are changed, with their old words. Four go from the briefs: P-103's "no output compared", which the skill holds; P-125's four threads, which `build.xml` pins; the decision record, which the skill's `specification.md` asks for in every change of the text; the handover file, retired in October. Six are changed, three of them by the curator's words of this day.
+
+**What the list had wrong.** A second reader (`explorations/coordinator/pages/batch-workflow-rules.html`) found six conditions lost under rows that said "stays" or "changed". So each row was compared again by its conditions and exceptions, not by its subject. Put back, each in the file of the role that needs it:
+
+- found by the reader: the governing passage of the specification (`rung.md`); nothing under `.claude/` (`rung.md`); the three criteria answered with evidence, and that a slowdown which correctness needs is no fault (`skeptic.md`); the interpreter is evidence, and a silent text no reason to stop (`judge-tree.md`); the classes under `nativeHelpers/` (`gate.md`); a demo respelled in the same batch (`repair.md`, `judge-tree.md`);
+- found in the second round: the coordinator's tools are not edited by a rung, the test and the change may share a commit, prose is checked against the tree, no stage on a part of the library (`rung.md`, `rung-new.md`); each point to report, also one that the worker did not list, the worker's account left alone, what shows the goal where no program can, no count after a repair of its own, a path that no rung may touch (`skeptic.md`); a fork that PLAN names (both judges); a ruling that mixes the two is a repair (`judge-tree.md`); a crash line that a rung declared, and BUILD SUCCESSFUL on each suite (`gate.md`); the row says why where no test can show the departure (`gather.md`); one entry for several items, in the group of its phase, opened with its kind, and a correction that a skeptic left (`record.md`).
 
 ## 4. The waits
 
@@ -100,17 +107,52 @@ Two defects wait for the caches: **16**, the specification's examples read back 
 - **A second red gate** has a judge too, who can only clear or stop.
 - **A change of a microGPT program** runs the whole gate again, since the gate runs these programs.
 - **The gate looks at its end** whether the code changed under it, and the landing before its push. So a foreign commit cannot go out untested.
-- **`args.resumed`** is the only way for a script to know a resume.
 
-## 9. What only the Workflow tool, or a build, can show
+## 9. What the Workflow tool showed, and what is still to be shown
 
-In the order of their worth, each as small as it can be.
+### The trials of 23 December, 18:14 to 18:17 UTC, run by the coordinator
 
-1. `trials/trial-resume.js`: does a resume replay a finished agent beside a cut one, after a corrected file and with a changed first message? Four small agents, about three minutes. The scenarios assume it, by the journals of real runs.
-2. `trials/trial-brief.md`: three agents each read one real message, and say which files they read and which commands they would run. No work is done.
-3. On the rehearsal tree, once the caches and the new driver are on it, with the machine to itself:
+Four small agents in the shape of the merged tree: `disk`, then `gate`, which runs long, and beside it `record` and `review`, one after the other. Each run was stopped once `disk` and `record` had ended.
+
+1. **A changed first message makes every finished agent work again** (`wf_b7b5f21e-cc3`). The resume raised a number in the message of `disk`. `record` ran again too, though its own message was the same: `record.txt` holds two dates, and every key in the journal after `disk` is new. The tool's own line: "Resume matched nothing: 0 of the journal's 2 saved results served from cache."
+2. **Without a change a finished agent comes back beside a cut one** (`wf_86f37543-f81`, `trials/trial-resume.js`). `disk` and `record` came from the journal, though `gate`, called before `record`, had no result. `gate` and `review` went on.
+3. **A cut agent goes on in its own conversation** (the same run). `gate` had read `role.md`, which said "one", before the stop. The file said "two" before the resume. The agent kept its ID, saw the line that its call was interrupted, sent the call again, `sleep 100`, and returned "one". In the runs up to 22 December a new agent had started under the old key (thirteen runs, by the agent IDs in their journals). So the instructions have to hold for both.
+
+**What the journals add on the order of the calls.** A key takes in the calls before it, but in the pipeline only those of the same item. In `wf_f91f033a-1d7` the skeptics had first started in the order D, N, W1, C, Z, W2, and at the resume in the order N, D, W1, C, W2, Z. The tool still served 19 of 19 results. In `wf_89ba8236-a2d` the last resume had another argument than the one before it (`holdSkeptics`), which no message holds, and 12 of 12 came back. So the arguments are no part of a key, and the order between rungs does not matter. That was seen with the pipeline alone, and not yet with a resume on another number of lanes: `trials/trial-lanes.js`.
+
+**What broke the rule, and what holds now.** Only `args.resumed`, whose number went into the first message. Every other message was looked through: none holds a time, a count of starts or the number of lanes; the count of killed programs is taken out of each result before it reaches a message; the models hang on constants and on rulings that come back from the journal. The one thing left is the tool's own: a role that came back with nothing has no result under its first message, and starts there again (scenario A24).
+
+**A cut call that is sent again,** role by role:
+
+| Role | What it could do twice | What keeps it harmless |
+|---|---|---|
+| all | a build or a suite beside itself | `every-role.md`: look first. An instruction, no lock |
+| gate | a suite, step 7, the row of jobs | a step starts only where this gate has no log of it; `gate-beside.sh` looks for itself, and leaves what has ended |
+| gate | lines in the summary | it is written anew at step 5 out of the logs, the atomic runs' lines too |
+| gather | a patch, a commit | the reverse check of the patch; a commit with nothing staged fails |
+| gather, record | a row, an entry | `ledger.py add` refuses a line that a row holds; `record.py apply` writes nothing twice. A note to a row can go in twice: `every-role.md` |
+| repair | a test, a verdict of step 7 | the same result again |
+| landing | the walk check, lines in the summary, the push | its log; the copy and the lines in one call; a push of what is there changes nothing |
+| all | a wait | a cut wait leaves no mark (`test_wait.sh`). If its program lived on, one later wait may be refused once |
+
+**How a correction reaches a cut agent:** by `every-role.md`, which it has read, and by a line in the main tree's `tmp/to-the-agents.txt`, which every wait shows. No message changes. The scenario checker marks a call that goes on, and no scenario rests on what such an agent has read.
+
+### Still to be shown, in the order of its worth
+
+1. `trials/trial-cut.js`, one agent: does it read its corrected file again after a stop, and start nothing twice?
+2. `trials/trial-lanes.js`, seven small agents: a resume on another number of lanes. Until it has run, resume with the lanes of the launch.
+3. `trials/trial-brief.md`: three agents each read one real message, and say which files they read and which commands they would run. No work is done.
+4. On the rehearsal tree, once the caches and the new driver are on it, with the machine to itself:
    - `explorations/coordinator/tools/library-build.sh`, twice: the first makes both libraries, the second should take seconds. Then `library-build.sh --from-nothing tmp/x`: 0 differ.
    - after an edit of one library `.fss` and one `.fsi`, both again: this is the proof of P-211 in small.
    - `gate-beside.sh tmp/g tmp/g/out 0` beside `ant testFast`: the seconds of each job, the length of `testFast` against the last gate's, and the highest memory.
    - step 7 on a list of three programs, then `step7-again.py` on one of them.
-4. The whole gate of the next batch is the first real run of `gate.md`.
+5. The whole gate of the next batch is the first real run of `gate.md`.
+
+## 10. Before merging
+
+- `D` changes `build.xml`, so every tree's caches start again.
+- Climb batch 43b's intro, in the script, still orders old outputs moved aside, against P-211. It goes with the next manifest.
+- P-79 says that no suite or step of the gate runs the demos, and the skill's `tests-running.md`, line 61, says it too. The gate runs them now. The curator's decision stays, its fact changes: `record.py set P-79`.
+- `PLAN.md`, line 489, still asks each rung's commit for the handover line, and nothing reads that line.
+- The skill writer's list stands apart from this branch, with the coordinator.

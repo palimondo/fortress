@@ -442,7 +442,7 @@ const turns = async (n) => { for (let i = 0; i < n; i++) await new Promise(res =
 const never = () => new Promise(() => {})
 
 // The journal knows a call by a key, which takes in its message, its options and the calls before it. Two trials and the journals
-// of nine resumed runs show how (reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md, section 9). In the main
+// of thirteen resumed runs show how (reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md, section 9). In the main
 // line of the script "before it" means every earlier call, finished or not. In the pipeline each item has a line of its own,
 // which begins with what was called before the pipeline: skeptics that ended in another order than their rungs were called
 // in came back all the same. The arguments of the run are no part of a key, but what they change in a message is.

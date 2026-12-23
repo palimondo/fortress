@@ -15,7 +15,7 @@ Your message says which question is yours, and holds what the two sides say.
 - `drop`: the approach is wrong.
 - `stop`: only the curator can decide it. Give the ways, what each costs, and what you would do.
 
-The specification is the standard, and the decisions on record bind. The interpreter is evidence. Where the text is silent, think as its authors would, by the library's way and by what a user of the language needs. Say what each side had right.
+The specification is the standard, and the decisions on record bind. The interpreter is evidence, not the standard. Where the text is silent, that is a reason to think harder and not to stop: think as its authors would, by the library's way and by what a user of the language needs. Stop there only if PLAN names the point a fork. Say what each side had right.
 
 If you keep or restore a test line that was rewritten so that the test kept its expected message, your instructions name every such line of the rung, not only the one in question.
 

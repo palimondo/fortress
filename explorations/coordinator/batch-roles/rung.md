@@ -26,12 +26,13 @@ In `explorations/compile-ladder/$SLUG/`, on your branch. Your skeptic and the ga
 **`REPORT.md`,** for the skeptic, the review and whoever asks later why:
 
 - what was wrong, what you changed and where, and which way of the library or the team you followed;
+- the passage of the specification that governs the change, quoted with its file and line, or the search that shows that there is none;
 - the test's failing run and its passing run, each with its command and the lines that show it; or, where no program can show the goal, what does;
 - your decisions, each with the ways that you did not take;
 - the sentences of the specification that your change makes false, with file and line. The record's writer corrects those that your section does not give you. For each ledger row that you close, look at what `grep -rn '~<row>' Specification --include=*.tex` prints;
 - each point to report that you reached, and each defect that you found, with its test or row.
 
-**`record.md`,** the lines that go into the project's record. You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, since every rung would collide there.
+**`record.md`,** the lines that go into the project's record. You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, nor the tools under `explorations/coordinator/tools/`, since every rung would collide there. Write nothing under `.claude/`: only the skill writer does.
 
 - The FACTS entry that the change earns: the fact, its source and its test, in a few lines.
 - Ledger rows, in the template of `explorations/coordinator/tools/ledger.py`: a new row under the number `NEW-$RUNG-1`, `NEW-$RUNG-2`, which gets its real number after the merge, also where a test names it; a changed row as its whole new line, which says how the gap stands now; a short note where it only adds a fact. Check each line with `ledger.py check --rows <file>`, and never run its `add`, `note`, `rewrite` or `close`. Before you call a row CONTESTED, read the rules that might settle its case. Before a row's claim gets wider, look with `ledger.py find --open` whether another row holds the added case.

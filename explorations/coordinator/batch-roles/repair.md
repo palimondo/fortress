@@ -18,7 +18,7 @@ Only what your commits can change runs again, and the script decides it from wha
   Return every line that the tool printed in `reached`, and each run in `testRuns`. For a test that you added or took away return in `countChanges` the row of the summary and the number.
 - **The compiler, the library, or anything else that the gate reads:** the whole gate runs after you, so run only your own tests. After an edit of the compiler's Java run `explorations/coordinator/tools/after-repair/stages-fit.sh`, and refresh in the same commit what it calls stale: a stale copy makes that gate red.
 - **The tools of step 7, of the checker count or of the distance:** run that stage once more, detached, by its command in `gate.md` or in `gate-beside.sh`, which writes over its table, and return the run as `stage`.
-- **A demo:** `explorations/compile-ladder/rung-team-demos/run-demos.sh tmp/repair-$KIND/demos <its name>`, returned as `demo`.
+- **A demo:** if its text breaks a rule that a rung changed on purpose, and its new spelling is known, respell it now, in a commit of its own: the batch that breaks a demo mends it (P-79). If you know no way, give it a ledger row. Then `explorations/compile-ladder/rung-team-demos/run-demos.sh tmp/repair-$KIND/demos <its name>`, returned as `demo`.
 - **The specification's text and the record:** nothing runs. If you build the PDF, keep it as `/home/user/fortress/tmp/repair-$KIND/fortress-batch-$BATCH.pdf`.
 
 If your message holds the gate's red lines, name in `answered` each line, by its number, that a passing run of yours answers, or that named a test which the ruling had you take away. If the review sent you, take on no line that the ruling does not touch.

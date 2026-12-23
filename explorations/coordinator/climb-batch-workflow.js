@@ -22,7 +22,8 @@
 // 10-build/NOTES.md, section 9, did that with a number in the first message. Hence no message here holds a time, a count of
 // starts, the number of lanes or anything else that a resume could change, and what a resume has to do anew is a step of the
 // coordinator's before it, or of an agent that starts after what is to be kept. args.lanes and args.holdSkeptics stand in no
-// message and change the order only between rungs, so they may differ at a resume. args.base and args.baseBuild may not, and
+// message and change the order only between rungs, so by what the journals show they may differ at a resume (seen for
+// holdSkeptics, not yet for lanes: trials/trial-lanes.js there). args.base and args.baseBuild may not, and
 // this file has to be the one of the launch. The files of batch-roles/ may be corrected, since only their names are in a message.
 
 export const meta = {
