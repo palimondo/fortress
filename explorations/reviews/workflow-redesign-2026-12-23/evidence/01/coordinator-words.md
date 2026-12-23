@@ -1,4 +1,4 @@
-<!-- The coordinating session's own messages to the curator that ../../01-words-and-choices.md quotes, 2026-09-17 to 2026-12-23, each with its UTC time and what it bears on. Written by build.py from coordinator-passages.txt and the transcripts; do not edit by hand. -->
+<!-- The coordinating session's own messages to the curator that ../01-words-and-choices.md quotes, 2026-09-17 to 2026-12-23, each with its UTC time and what it bears on. Written by build.py from coordinator-passages.txt and the transcripts; do not edit by hand. -->
 
 # What the coordinator told him
 

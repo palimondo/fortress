@@ -10,7 +10,7 @@ tr = {}
 for b, step, part, n, s, note in tsv('tracks.tsv'):
     if step == 'testFast': tr.setdefault(b, {})[part] = float(s) / 60
 G, DIST = {}, {}
-for r in tsv('../../times.tsv'):
+for r in tsv('../times.tsv'):
     b, step, a, z, m = r[:5]
     if step == 'gate' and m: G.setdefault(b, []).append([float(m), {}])
     elif step == 'stage.distance': DIST[b] = float(m)     # the stage's own seconds: the gate's agent often looks late

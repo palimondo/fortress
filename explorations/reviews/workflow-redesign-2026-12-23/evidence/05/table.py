@@ -5,7 +5,7 @@
 import re, sys, os
 from sources import T
 R = {}
-for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../times.tsv')):
+for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../times.tsv')):
     if l.startswith('#'): continue
     b, step, s, e, m, src, note = l.rstrip('\n').split('\t'); R.setdefault(b, []).append((step, s, e, float(m) if m else None, note))
 def rows(b, st): return [r for r in R[b] if r[0] == st]

@@ -1,4 +1,4 @@
-<!-- What a redesign of the climb batch workflow must keep, what it may move and what is broken today, each with its reason and its source: how the workflow came to its shape, the constraints once each, the parts that only their order keeps apart, the open defects, where the time goes, what was tried before, the questions left to a measurement, and room for the decisions; drawn on 2026-12-23 from the seven reports of this folder and checked at their sources. -->
+<!-- What a redesign of the climb batch workflow must keep, what it may move and what is broken today, each with its reason and its source: how the workflow came to its shape, the constraints once each, the parts that only their order keeps apart, the open defects, where the time goes, what was tried before, the questions left to a measurement, and room for the decisions; drawn on 2026-12-23 from seven reports, which lie in evidence/ beside it, and checked at their sources. -->
 
 # The climb batch workflow: what holds it in its shape
 
@@ -38,7 +38,7 @@ The end of the last batch took 168 minutes, against about 65 in early October. T
 
 How to read. The first part holds what cannot be otherwise as things are built. The second holds costs to weigh. The third holds rules whose reason is gone. "Held by" says whether a tool enforces it or only a sentence. "By reading" means that the code says so and no run shows it.
 
-The sources. `01` to `07` are the reports beside this file, by their first numbers. "Script" is `explorations/coordinator/climb-batch-workflow.js` at `b81a4e33d7`, and "manual" the `.md` beside it. "`run.sh`" and "`judge.py`" are those of `explorations/coordinator/tools/suite-compiled/`. "Driver" is `explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh`, which `run.sh` copies and runs. "The coordinator's skill" is `.claude/skills/coordinator/`. `R-`, `F-` and `P-` numbers are rows of the gap ledger, facts and the curator's decisions. Paths that begin with `coordinator/`, `compile-ladder/`, `reviews/` or `perf-probes/` lie under `explorations/`. `tools/` is `explorations/coordinator/tools/`, where the batch records, `CLIMB-BATCH-<N>.md`, lie one folder up. `evidence/` and `patches/` are beside this file. The path of a Java file starts at `ProjectFortress/src/com/sun/fortress/`. Times are of climb batch 42d, on 4 CPUs at 2.10 GHz, unless a line says otherwise.
+The sources. `01` to `07` are the seven reports in `evidence/`, by their first numbers; `evidence/README.md` says what each holds and gives the curator's words. "Script" is `explorations/coordinator/climb-batch-workflow.js` at `b81a4e33d7`, and "manual" the `.md` beside it. "`run.sh`" and "`judge.py`" are those of `explorations/coordinator/tools/suite-compiled/`. "Driver" is `explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh`, which `run.sh` copies and runs. "The coordinator's skill" is `.claude/skills/coordinator/`. `R-`, `F-` and `P-` numbers are rows of the gap ledger, facts and the curator's decisions. Paths that begin with `coordinator/`, `compile-ladder/`, `reviews/` or `perf-probes/` lie under `explorations/`. `tools/` is `explorations/coordinator/tools/`, where the batch records, `CLIMB-BATCH-<N>.md`, lie one folder up. `evidence/` is beside this file. The path of a Java file starts at `ProjectFortress/src/com/sun/fortress/`. Times are of climb batch 42d, on 4 CPUs at 2.10 GHz, unless a line says otherwise.
 
 Some words. A wrong green is a gate that passes code that it should refuse. The one library is the interpreter's large library, which compiled programs will all use one day. The prelude is the compiler's own small library, which that day removes; the project calls that day the switch-over. The fourteen are the one library's compiled components. The gather is the stage that merges the rungs and writes the record. The landing is the last stage, which the script calls the commit stage. A skeptic is the agent that checks a rung after its worker. The checker count and the distance are two stages of the gate that count the type checker's errors on the one library.
 
@@ -447,7 +447,7 @@ Marked **tonight**: a run launched now can meet it. That run would be climb batc
 
 ## 5. Where the time goes
 
-The figures are in `times.tsv` and `evidence/05/`. An agent's start and end are exact. The suites' times are `ant`'s own. The other steps end when the agent first looked, seconds to a few minutes late.
+The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and end are exact. The suites' times are `ant`'s own. The other steps end when the agent first looked, seconds to a few minutes late.
 
 **A run.** From the launch to the push, without pauses, the last five took between 9 and 19 hours. The first half, making and checking the rungs, took 71 to 85 %. An agent that could have started waited for a free place for 70 to 81 % of the working time. That holds for two places; for climb batch 42d it is a mix of eight, two and four. What more places would win is the least sure figure here: two agents used 2.0 to 2.9 of the 4 processors, so at best 28 to 50 % of that waiting, and less where the memory ends first.
 
@@ -509,7 +509,7 @@ The figures are in `times.tsv` and `evidence/05/`. An agent's start and end are 
 
 - A lock that lets two 4 GB programs run at once, drawn twice, last in `coordinator/process-engineering/parallel-lanes-2026-12-22.md`.
 - A push that refuses while a gather is open, proposed after climb batch 30.
-- **Five changes of 23 December,** held for this study, in `patches/`. The minutes are their author's estimates.
+- **Five changes of 23 December,** held for this study, in `evidence/patches/`. The minutes are their author's estimates.
   - `D`, `testFast` starts its longest part first: 4 minutes. Finished, landed and taken back within a quarter of an hour, with nothing found wrong.
   - `B`, step 7 takes the library from `testFast`: 8 minutes. Written. It copies 68 files by name, and builds the library itself where the copy bears another stamp, is older than a source or lacks a file. It also empties step 7's folder once for each gate, which closes defect 1. Step 7 has not run whole with it.
   - `C`, the count beside step 7: 3 minutes. Written. It empties the count's folder, which closes defect 2. No gate ran with it.

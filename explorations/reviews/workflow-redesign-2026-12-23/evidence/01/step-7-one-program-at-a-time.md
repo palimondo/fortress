@@ -1,4 +1,4 @@
-<!-- How the gate's step 7 got the shape that it had on 2026-12-23, one program at a time in each of two lanes: the coordinator's brief and the worker's report of the night of 2026-11-24, copied from the transcript because the brief's file is gone. The evidence of ../../01-words-and-choices.md. -->
+<!-- How the gate's step 7 got the shape that it had on 2026-12-23, one program at a time in each of two lanes: the coordinator's brief and the worker's report of the night of 2026-11-24, copied from the transcript because the brief's file is gone. The evidence of ../01-words-and-choices.md. -->
 
 # The brief and the report behind step 7's shape
 

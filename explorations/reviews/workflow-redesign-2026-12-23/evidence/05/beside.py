@@ -5,7 +5,7 @@ from sources import tsv
 O = [(r[3], r[4], int(r[2]), r[6] + ('' if r[5] == 'Agent' else f' [{r[5]}]')) for r in tsv('others.tsv')]
 print('#batch\tstage\tstart\tend\tworkers\tcalls\twho')
 n = 0
-for r in tsv('../../times.tsv'):
+for r in tsv('../times.tsv'):
     b, step, s, e = r[:4]
     if step == 'gate': n = n + 1 if last == b else 1; last = b
     if step == 'rung-phase': last = b; n = 0

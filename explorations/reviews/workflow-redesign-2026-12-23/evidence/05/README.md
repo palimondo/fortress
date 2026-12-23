@@ -2,7 +2,7 @@
 
 # The evidence of `05-where-the-time-went.md`
 
-**To add the next batch:** once it has landed and its transcripts are in the backup, run `./run-all.sh`. It reads everything again and writes `../../times.tsv`. It takes a few minutes of one processor and puts itself behind other work. Four things need a hand:
+**To add the next batch:** once it has landed and its transcripts are in the backup, run `./run-all.sh`. It reads everything again and writes `../times.tsv`. It takes a few minutes of one processor and puts itself behind other work. Four things need a hand:
 
 - `runs-by-hand.tsv`: a run that did not commit its gate's summary itself. `batches.py` prints `?` for a run that it cannot place.
 - `BUILT` in `waits.py`: when the gather's merged build was ready, read from `gather-steps.py BATCH`. Without it the whole gather counts as the merge.

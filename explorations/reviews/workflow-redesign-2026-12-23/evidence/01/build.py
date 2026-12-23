@@ -7,7 +7,7 @@ import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import transcript
 
-HEAD = """<!-- The curator's messages on the climb batch workflow from 2026-08-21 to 2026-12-23, in order of time, each with its UTC time, its session and the coordinator's answer in a line or two: the evidence of ../../01-words-and-choices.md, which cites them by their times. Written by build.py from passages.txt and the transcripts; do not edit by hand. -->
+HEAD = """<!-- The curator's messages on the climb batch workflow from 2026-08-21 to 2026-12-23, in order of time, each with its UTC time, its session and the coordinator's answer in a line or two: the evidence of ../01-words-and-choices.md, which cites them by their times. Written by build.py from passages.txt and the transcripts; do not edit by hand. -->
 
 # His words on the workflow, in order
 
@@ -16,14 +16,14 @@ The words in the quote blocks are his, copied by a program from the transcripts,
 Sessions: **A** is `bdff267d-67dc-5bb9-b970-8c3dfaa634b6`, **B** is `fe616d40-a9c6-56d7-9da1-7168a172765d`. `python3 transcript.py show TIME` prints a message whole, with the answer after it; its header says where each month's transcript is.
 """
 
-PAGE = """<!-- The curator's comments on published pages that bear on the climb batch workflow, 2026-10-06 to 2026-11-23, each with its UTC time and the answer in a line or two: the evidence of ../../01-words-and-choices.md. Written by build.py from page-passages.txt and the transcripts; do not edit by hand. -->
+PAGE = """<!-- The curator's comments on published pages that bear on the climb batch workflow, 2026-10-06 to 2026-11-23, each with its UTC time and the answer in a line or two: the evidence of ../01-words-and-choices.md. Written by build.py from page-passages.txt and the transcripts; do not edit by hand. -->
 
 # His comments on the pages
 
 The curator reads the skills and other texts as published pages and comments on them there. These comments are no chat messages, so a search of the messages does not find them: they stand in the transcripts only inside the results of the tool that reads a page's comments. All are of session **B**, `fe616d40-a9c6-56d7-9da1-7168a172765d`. `python3 transcript.py comments REGEX` prints them whole. The words in the quote blocks are his, copied by a program.
 """
 
-COORD = """<!-- The coordinating session's own messages to the curator that ../../01-words-and-choices.md quotes, 2026-09-17 to 2026-12-23, each with its UTC time and what it bears on. Written by build.py from coordinator-passages.txt and the transcripts; do not edit by hand. -->
+COORD = """<!-- The coordinating session's own messages to the curator that ../01-words-and-choices.md quotes, 2026-09-17 to 2026-12-23, each with its UTC time and what it bears on. Written by build.py from coordinator-passages.txt and the transcripts; do not edit by hand. -->
 
 # What the coordinator told him
 

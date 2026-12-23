@@ -1,6 +1,6 @@
-<!-- The entry to the study of the climb batch workflow before its redesign for speed, begun on 2026-12-23: the question, the curator's words, what each report and evidence folder holds, and what comes next. -->
+<!-- The inputs of ../REPORT.md, the study of the climb batch workflow before its redesign for speed, begun on 2026-12-23: the question, the curator's words, what each report and folder here holds, and what comes next. A path in these files that begins with evidence/ starts at the folder above. -->
 
-# The climb batch workflow, before its redesign
+# The inputs of the workflow study
 
 ## The question
 
@@ -18,7 +18,7 @@ Which parts of the climb batch workflow can share slow work or run beside each o
 
 ## What is here
 
-- `REPORT.md`, written last: the constraints of the design in one map, each with its reason and whether the reason still holds; what was decided with the curator, and why; what changed in the workflow, and what each change saved.
+- `../REPORT.md`, the result, the one file that INDEX names: the constraints of the design in one map, each with its reason and whether the reason still holds; what was decided with the curator, and why; what changed in the workflow, and what each change saved.
 - `01-words-and-choices.md`: what the curator asked for and what was built, at each turning point since August 2026.
 - `02-the-gate.md`: why each step of the gate stands where it stands, and what the steps share.
 - `03-around-the-gate.md`: the stages from the launch to the push, and what a resumed run needs.
@@ -26,11 +26,11 @@ Which parts of the climb batch workflow can share slow work or run beside each o
 - `05-where-the-time-went.md`, with `times.tsv`: each stage's time in every batch.
 - `06-first-changes-held.md`, with `patches/`: five changes drawn before the study began, held back, and what they rest on.
 - `07-builds-and-caches.md`: each slow build, who repeats it, how caches are copied, and what the second library added.
-- `evidence/NN/`: what the report of that number rests on, in a form that outlives the sources: quoted messages with their times, extracts of logs and journals, the scripts that made a figure. `evidence/00-start/` holds the common brief, the first reading of climb batch 42d's end, and the comparison of the gate's two builds of the one library.
+- `NN/`: what the report of that number rests on, in a form that outlives the sources: quoted messages with their times, extracts of logs and journals, the scripts that made a figure. `00-start/` holds the common brief, the first reading of climb batch 42d's end, and the comparison of the gate's two builds of the one library.
 
 ## What comes next
 
-1. The reports are brought into one map of constraints.
+1. The reports are brought into one map of constraints: done, `../REPORT.md`.
 2. The coordinator discusses it with the curator: how the workflow came to be, and why.
 3. The redesign is drawn on the map, and each change says which constraint it keeps and which it removes. It takes in the roles' texts moved out of the batch script into files of their own, so that a correction reaches the agents that start later in a run: `explorations/coordinator/PLAN.md` holds that design since 2026-12-22, and his word of 04:3x on 12-23 places it here: "[Our] rewrite of the workflow now is the opportunity to do it."
-4. `REPORT.md` closes the study.
+4. The decisions and what each change saved go into `../REPORT.md`, sections 8 and on.

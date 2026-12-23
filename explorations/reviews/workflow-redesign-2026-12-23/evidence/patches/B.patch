@@ -68,7 +68,7 @@ index e1c5ad91c8..8143d677c9 100755
 +# entry is valid where no source is dated later than its file (FACTS.md, F-589). It leaves the track's own programs, and the
 +# helpers' own entry, com.sun.fortress.nativeHelpers-*.tfi, which is written and never read (F-591). At climb batch 42d's gate
 +# the two builds of the library were the same, but for the dates inside the jars and 31 source positions in one entry
-+# (reviews/workflow-redesign-2026-12-23/06-first-changes-held.md). The line reads ONE-LIBRARY, then "taken from testFast's onelibrary track".
++# (reviews/workflow-redesign-2026-12-23/evidence/06-first-changes-held.md). The line reads ONE-LIBRARY, then "taken from testFast's onelibrary track".
 +# Where that folder is missing, is another build's, is older than a source of the library, lacks one of the files, or its
 +# track did not pass a component, the line gives the reason, and the library is built here, by the same test in one JVM of 4 GB
 +# (170 s on a quiet host, 478 s at climb batch 42d's gate); a build that fails prints ONE-LIBRARY-NOT-BUILT, and every

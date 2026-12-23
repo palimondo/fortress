@@ -1,4 +1,4 @@
-# times.py > ../../times.tsv: one line for each batch and step, from the files that the other scripts of this folder
+# times.py > ../times.tsv: one line for each batch and step, from the files that the other scripts of this folder
 # wrote. Columns: batch, step, start and end (UTC), minutes, source, note. A number that no source holds has no line,
 # or an empty field with a note that says so.
 #   launch, resume, stop      a call of the coordinating session (launches.tsv)

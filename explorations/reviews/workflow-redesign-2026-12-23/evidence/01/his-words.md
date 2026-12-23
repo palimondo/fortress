@@ -1,4 +1,4 @@
-<!-- The curator's messages on the climb batch workflow from 2026-08-21 to 2026-12-23, in order of time, each with its UTC time, its session and the coordinator's answer in a line or two: the evidence of ../../01-words-and-choices.md, which cites them by their times. Written by build.py from passages.txt and the transcripts; do not edit by hand. -->
+<!-- The curator's messages on the climb batch workflow from 2026-08-21 to 2026-12-23, in order of time, each with its UTC time, its session and the coordinator's answer in a line or two: the evidence of ../01-words-and-choices.md, which cites them by their times. Written by build.py from passages.txt and the transcripts; do not edit by hand. -->
 
 # His words on the workflow, in order
 

@@ -1,4 +1,4 @@
-<!-- The curator's comments on published pages that bear on the climb batch workflow, 2026-10-06 to 2026-11-23, each with its UTC time and the answer in a line or two: the evidence of ../../01-words-and-choices.md. Written by build.py from page-passages.txt and the transcripts; do not edit by hand. -->
+<!-- The curator's comments on published pages that bear on the climb batch workflow, 2026-10-06 to 2026-11-23, each with its UTC time and the answer in a line or two: the evidence of ../01-words-and-choices.md. Written by build.py from page-passages.txt and the transcripts; do not edit by hand. -->
 
 # His comments on the pages
 
