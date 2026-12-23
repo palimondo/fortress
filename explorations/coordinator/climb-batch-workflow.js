@@ -293,8 +293,6 @@ function fromFiles(files, values) {
 const everyRole = (role) => ({ ROLE: role, BATCH, BATCH_INTRO, RUNG_COUNT: RUNGS.length, AGENTS: Math.min(LANES, RUNGS.length), RUNG_TABLE:
   RUNGS.map(r => '- ' + r.id + ', slug ' + r.slug + ', worktree ' + r.path + ', branch ' + r.branch + ': ' + r.blurb).join('\n'), BASE, BASE_BUILD, BATCH_RECORD })
 const brief = (role, files, values) => fromFiles([['every-role.md', 'all']].concat(files), Object.assign(everyRole(role), values))
-// For the two briefs whose own part still stands in this script: they go with the rule on what runs again.
-const everyBrief = (role) => brief(role, [], {})
 const json = (x) => JSON.stringify(x, null, 2)
 const pointsOf = (rung) => (rung.pointsToReport || []).map(p => '- ' + p).join('\n')
 
@@ -721,14 +719,8 @@ const ATOMIC_FN = [
 '        }',
 ]
 
-function gateBrief(expectedMoves, expectedChecker, specData, taken, label) {
-  const has = (k) => (taken || []).some(t => t.stage === k)
-  const took = has('checker-count') ? (has('distance') ? 'both' : 'count') : has('distance') ? 'distance' : 'none'
-  return brief('gate', [['gate.md', 'take-' + took + (specData ? '-spec' : '')]], Object.assign({ GATE_NAME: String(label || 'gate').replace(/[^A-Za-z0-9-]+/g, '-'),
-    SUITE_COMMAND: suiteCommand(expectedMoves, LOG_DIR + '/suite-compiled.txt'), DECLARED: declaredText(expectedMoves), CHECKER_DECLARED: checkerDeclared(expectedChecker) },
-    specData ? { SPEC_DATA: specData } : {},
-    (taken || []).length ? { TAKEN_FROM: taken[0].kind, TAKEN_HEAD: taken[0].head, TAKEN: taken.map(t => t.stage + ' from the ' + t.kind + '\'s repair at ' + t.head).join(', ') } : {}))
-}
+const gateBrief = (expectedMoves, expectedChecker, specData, label) => brief('gate', [['gate.md', specData ? 'spec' : 'no-spec']], Object.assign({ GATE_NAME: String(label).replace(/[^A-Za-z0-9-]+/g, '-'),
+  SUITE_COMMAND: suiteCommand(expectedMoves, LOG_DIR + '/suite-compiled.txt'), DECLARED: declaredText(expectedMoves), CHECKER_DECLARED: checkerDeclared(expectedChecker) }, specData ? { SPEC_DATA: specData } : {}))
 
 const GATE_SCHEMA = {
   type: 'object',
@@ -751,174 +743,73 @@ const GATE_SCHEMA = {
   required: ['green', 'failing', 'stopped', 'summary'],
 }
 
-// After a repair on the merged tree, the gate runs again only for a path it reads (POSITIONS.md,
-// "A tests-only repair does not rerun the gate." and "Nothing is built or run twice on the same
-// code."): the whole gate for a path under ProjectFortress/ that is not a test file, under Library/,
-// or build.xml; only the stages that read a test file, for one that no passing run of the repair
-// exercised (stagesReading, gateSuitesRole). Every other path, the specification's text and the
-// skill's among them, leaves the first gate's tables standing, recorded beside its summary.
-const TEST_FILE = /^ProjectFortress\/(tests|[A-Za-z_]+_tests)\/[^/]+\.(fss|fsi|test)$/
+// What runs again after a repair on the merged tree: only what it can change (the curator, 2026-12-23: "If one test
+// broke, it just repairs that part"; reviews/workflow-redesign-2026-12-23/REPORT.md, section 8.8). A repair of test files
+// alone runs these tests and the tests that import one of them, itself, and no suite; one of a stage's own tools runs that
+// stage; anything else that the gate reads runs the whole gate. The script decides by the changed paths and by the runs
+// that the repair returns, and where it is not sure, the whole gate runs.
+const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py, stages-fit.sh
 const repoPath = (p) => p.trim().replace(/^\.\//, '')
-const codePathsOf = (paths) => strings(paths).map(repoPath).filter(p => !p.startsWith('explorations/') && !p.startsWith('.claude/') && !TEST_FILE.test(p))
-const testPathsOf = (paths) => strings(paths).map(repoPath).filter(p => TEST_FILE.test(p))
-const GATE_READS = 'ProjectFortress/, Library/ or build.xml'
-const gateReads = (p) => /^(ProjectFortress|Library)\//.test(p) || p === 'build.xml'
-const gateCodeOf = (paths) => codePathsOf(paths).filter(gateReads)
-const ungatedOf = (paths) => codePathsOf(paths).filter(p => !gateReads(p))
-// The gate's stages that read a test file (the skill's gate.md, "The steps"; tests-running.md, "The two
-// suites"): testSystem reads ProjectFortress/tests/, testFast the other test folders, and the atomic
-// runs their programs by name. Step 7 reads the programs of ProjectFortress/tests/ too, so it runs
-// again wherever testSystem does (gateSuitesRole, step 4).
-const ATOMIC_PROGRAMS = ATOMIC_COMPILER.split(' ').map(p => 'ProjectFortress/compiler_tests/' + p + '.fss')
-  .concat(ATOMIC_OTHER.split(' ').map(p => 'ProjectFortress/other_compiler_tests/' + p + '.fss'))
-const stagesReading = (tests) => ({
-  suites: ['testFast', 'testSystem'].filter(s => tests.some(p => (s === 'testSystem') === p.startsWith('ProjectFortress/tests/'))),
-  atomic: tests.some(p => ATOMIC_PROGRAMS.includes(p)) })
-const testNameOf = (p) => p.replace(/^.*\//, '').replace(/\.[^.]*$/, '')
-const namesTest = (line, p) => new RegExp('(^|[^A-Za-z0-9_])' + testNameOf(p).replace(/[^A-Za-z0-9_]/g, '\\$&') + '([^A-Za-z0-9_]|$)').test(line)
-
-// The gate's measuring stages whose tools live under explorations/, by step. A repair that changes the tools of one
-// and no path the gate reads makes the gate's run of that stage stale and no other's, so that stage alone runs again,
-// or the gate takes the repair's own green run of it (repairRerun, gateSuitesRole): climb batch 38's gate repair
-// changed only the two stages' tools and ran both, and the whole gate ran again on the code the gate before had run,
-// 54 minutes and 142K (reviews/batch-38-review.md, process finding 3). line reads a red line of the gate as the stage's.
-const STAGES = {
-  'suite-compiled': { name: 'step 7, the interpreter\'s suite on the compiled path', tools: [TOOLS + '/suite-compiled/', 'explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh', 'explorations/experiment/env.sh'],
-    line: /^# suite-compiled |\bsuite-compiled\b|\bstep 7\b/i },
-  'checker-count': { name: 'the checker count', tools: [TOOLS + '/checker-count/'],
-    line: /^# checker |\bchecker[ -]count\b|\bcount stage\b|\bstep 8\b|\bSHADOW STALE\b|\bCRASH CHANGED\b|\bNO TOTAL\b/i },
-  distance: { name: 'the distance stage', tools: [TOOLS + '/distance/'], line: /^# distance |\bdistance stage\b|\bstep 9\b/i },
+const TEST_FILE = /^ProjectFortress\/([A-Za-z_]+_tests|tests|test_library)\/[^/]+\.(fss|fsi|test)$/
+const STAGE_TOOLS = {
+  'step 7': [TOOLS + '/suite-compiled/', 'explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh', 'explorations/experiment/env.sh'],
+  'checker count': [TOOLS + '/checker-count/'],
+  distance: [TOOLS + '/distance/'],
 }
-const MEASURED = ['checker-count', 'distance']   // the two stages a repair runs itself, whose green runs a gate takes
-const toolOf = (k, p) => STAGES[k].tools.some(t => t.endsWith('/') ? p.startsWith(t) : p === t)
-const stageToolsOf = (paths) => Object.keys(STAGES).filter(k => strings(paths).map(repoPath).some(p => toolOf(k, p)))
-const stageToolPaths = (paths) => strings(paths).map(repoPath).filter(p => Object.keys(STAGES).some(k => toolOf(k, p)))
-
-// The files the two stages hold in another form (judge-gate.2 of climb batch 38; reviews/batch-38-review.md, process
-// finding 2). The count stage runs an instrumented copy of each STAGE_COPIED file, from tools/checker-count/shadow-src/,
-// ahead of the build and checks the tracked file's checksum (its run.sh, STOCK_SHA), so a change of the file turns its
-// table SHADOW STALE, red, until the copy and the checksum are refreshed. The distance stage makes its shadows from each
-// STAGE_ANCHORED file by text edits that must each match once (tools/distance/shadow-patch.py and add-patch.py, and its
-// run.sh's reading of Shell.java), so a change of an anchored line stops it with no table. A repair that changes one
-// runs both stages, or is sent back to (stagesAfterRepair). workflow-scenarios.js checks both lists against the tools.
-const FORTRESS_SRC = 'ProjectFortress/src/com/sun/fortress/'
-const STAGE_COPIED = ['compiler/StaticChecker.java'].map(p => FORTRESS_SRC + p)
-const STAGE_ANCHORED = ['Shell.java', 'compiler/StaticChecker.java', 'compiler/Desugarer.java', 'compiler/codegen/CodeGen.java',
-  'compiler/phases/CodeGenerationPhase.java', 'compiler/phases/DesugarPhase.java', 'compiler/phases/TypeCheckPhase.java', 'nodes_util/NodeComparator.java'].map(p => FORTRESS_SRC + p)
-const stageSourcesOf = (paths) => strings(paths).map(repoPath).filter((p, i, a) => (STAGE_COPIED.includes(p) || STAGE_ANCHORED.includes(p)) && a.indexOf(p) === i)
-
-// A repair's runs of the two stages, in its own folder (stageRunDir), and the ones a gate takes in place of its own:
-// green, and on the repair's last commit, each tagged with the repair's kind.
-const stageRunDir = (kind) => 'tmp/repair-' + kind
-const sameHead = (a, b) => isHash(a) && isHash(b) && (a.trim().startsWith(b.trim()) || b.trim().startsWith(a.trim()))
-const greenRunsOf = (repair, kind) => (repair && Array.isArray(repair.stageRuns) ? repair.stageRuns : [])
-  .filter(r => r && MEASURED.includes(r.stage) && r.verdict === 'green' && sameHead(r.head, repair.headAfter))
-  .map(r => ({ kind, stage: r.stage, head: r.head.trim() }))
-  .filter((r, i, a) => a.findIndex(x => x.stage === r.stage) === i)
+// Everything else that a step of the gate reads: the build, the two suites, the examples of the specification, its functions
+// and step 7's list. A demo is read by no step of it but the one that runs the demos.
+const GATE_READS = /^((ProjectFortress|Library|SpecData|bin)\/|(build\.xml|default_repository\/configuration|explorations\/coordinator\/tools\/gate-functions\.sh|explorations\/compile-ladder\/rung-flat-tower\/machine\.sh|explorations\/compile-ladder\/gate\/suite-compiled\.tsv)$)/
+function kindOf(path) {
+  if (TEST_FILE.test(path)) return 'test'
+  if (path.startsWith('ProjectFortress/demos/')) return 'demo'
+  const stage = Object.keys(STAGE_TOOLS).find(k => STAGE_TOOLS[k].some(t => t.endsWith('/') ? path.startsWith(t) : path === t))
+  return stage || (GATE_READS.test(path) ? 'code' : '')
+}
+const outside = (paths) => strings(paths).map(repoPath).filter(p => !p.startsWith('explorations/') && !p.startsWith('.claude/'))
 const checkerDeclared = (ec) => ' "' + ((ec && ec.counts && ec.counts.length) ? ec.counts.join(', ') : 'none') + '"' + ((ec && ec.crashes && ec.crashes.length) ? ' "' + ec.crashes[0].replace(/^[^:]*: /, '') + '"' : '')
-const STAGE_RUNS = { type: 'array', description: 'each run of the checker count or the distance stage you made on the merged tree, into ' + stageRunDir('<kind>') + '/; empty if none',
-  items: { type: 'object', properties: {
-    stage: { type: 'string', enum: MEASURED },
-    head: { type: 'string', description: 'git rev-parse --short HEAD when the run started' },
-    verdict: { type: 'string', enum: ['green', 'red'], description: 'green when checker_compare exits 0 (the count), or when the table has a #total row and its #shadow row says every shadow edit matched (the distance); else red' },
-    compare: { type: 'string', description: 'the lines checker_compare or compare.sh printed' },
-  }, required: ['stage', 'head', 'verdict', 'compare'] } }
 
-// The two stages' commands for a repair, into its own folder.
-function stageRunLines(kind) {
-  const D = stageRunDir(kind)
-  return [
-'        nohup bash -c \'( ' + DIST_RUN + ' ' + D + '/distance.txt ' + D + '/distance ) > ' + D + '/distance-run.txt 2>&1; echo EXIT=$? >> ' + D + '/distance-run.txt\' >/dev/null 2>&1 &',
-'        nohup bash -c \'( ' + COUNT_RUN + ' ' + D + '/checker-count.txt ' + D + '/checker-count ) > ' + D + '/count-run.txt 2>&1; echo EXIT=$? >> ' + D + '/count-run.txt\' >/dev/null 2>&1 &',
-  ]
+// The lines that make a gate red, numbered, so that a repair's result can name each by its number.
+function redOf(gate) {
+  if (!gate || gate.stopped || gate.green) return []
+  const lines = strings(gate.failing).concat(strings(gate.countsDown))
+  return (lines.length ? lines : ['the gate said that it is red and named no line: ' + (gate.summary || '')]).map((text, i) => ({ n: i + 1, text }))
 }
+const passingRuns = (repair) => (repair && Array.isArray(repair.testRuns) ? repair.testRuns : []).filter(r => r && r.verdict === 'pass')
+// A line is answered by a passing run, or by a test that the ruling took away.
+const takenAway = (repair) => strings(repair && repair.reached).map(l => l.split('\t')).filter(l => l[0] === 'FILE' && l[2] === 'deleted').map(l => l[1])
+const answeredBy = (repair, line) => (repair && Array.isArray(repair.answered) ? repair.answered : []).some(a => a && a.line === line.n && passingRuns(repair).map(r => String(r.test).trim()).concat(takenAway(repair)).includes(String(a.test).trim()))
 
-// The repair's brief on the two stages (judge-gate.2 of climb batch 38).
-function stagesRepairStep(kind) {
-  const D = stageRunDir(kind)
-  return [
-'',
-'## The checker count and the distance',
-'',
-'The gate\'s two stages read every path outside ' + STAGE_BLIND_TEXT + ': the checker\'s Java and Scala, the code the build generates, the library (FACTS.md, F-111). Two of their tools hold files of the tree in another form. The count stage runs an instrumented copy of ' + STAGE_COPIED.join(', ') + ' from ' + TOOLS + '/checker-count/shadow-src/ ahead of the build and checks the tracked file\'s checksum (' + COUNT_RUN + ', STOCK_SHA): a change of that file turns its table SHADOW STALE, red, until the copy, its instrumentation hunks put back, and the checksum are refreshed (python3 ' + TOOLS + '/checker-count/test_run.py checks run.sh). The distance stage makes its shadows from ' + STAGE_ANCHORED.join(', ') + ' by text edits that must each match once (' + TOOLS + '/distance/shadow-patch.py and add-patch.py; its run.sh reads the line of Shell.java that opens useCompilerLibraries): a change of an anchored line stops it with no table until the anchor is refreshed, which python3 ' + TOOLS + '/distance/shadow-patch.py ProjectFortress/src/com/sun/fortress ' + D + '/shadow-src && python3 ' + TOOLS + '/distance/add-patch.py ' + D + '/shadow-src checks without a run. Climb batch 38\'s review repair changed StaticChecker.java and ran neither stage, and the gate after it was red on the stale copy: a second ruling, repair and gate, 0.53M and 71 minutes (reviews/batch-38-review.md, process finding 2).',
-'',
-'Where your commit changes one of those files, refresh in the same commit the copy, the checksum or the anchors it made stale, and run both stages once on the merged tree after your last commit, your build current; where it changes another path the stages read and the judge\'s instructions name the stages, run both the same way; where it changes the stages\' own tools (' + MEASURED.map(k => STAGES[k].tools.join(', ')).join(', ') + ') and no path the gate reads, run the stage whose tools you changed. From ' + MAIN + ', mkdir -p ' + D + ', then the distance stage first and the count stage after it, with nothing beside it, each detached and waited for with wait_for (the skill\'s session.md, "Long commands"):',
-'',
-...stageRunLines(kind),
-'',
-'Then, in a call set up whole as build-and-caches.md gives it, that sources ' + GATE_FUNCTIONS + ': checker_compare "$(last_landed_checker_count)" ' + D + '/checker-count.txt' + checkerDeclared(expectedChecker) + '; and ' + DIST_COMPARE + ' "$(last_landed_distance)" ' + D + '/distance.txt. Return each run in stageRuns: the stage (checker-count or distance), the short hash HEAD was at when it started, its verdict, and the compare\'s lines. A red run you fix, where the judge\'s instructions reach it, and run again. The gate after you takes a green run on the code it measures, by copying it from ' + D + '/, and does not run that stage again: no stage measures a code state that another stage ran (the coordinator\'s batch.md, "The workflow"). The script checks your pathsChanged against the copied and anchored files above: where one is among them and stageRuns lacks a green run of either stage on your last commit, it sends you back to run them.',
-'',
-  ]
+// others: the paths that someone else changed since the gate's run, which no run of the repair can answer for. red: the
+// lines that this repair has to answer.
+function runsAgain(repair, others, red) {
+  const whole = (why) => ({ whole: true, why })
+  if (!repair) return whole('the repair returned nothing')
+  if (!Array.isArray(repair.pathsChanged)) return whole('the repair did not say which paths it changed')
+  const changed = strings(repair.pathsChanged).concat(strings(others)).map(repoPath).filter((p, i, a) => a.indexOf(p) === i)
+  const of = (kind) => changed.filter(p => kindOf(p) === kind)
+  if (of('code').length) return whole('it changed what the gate reads and is no test file: ' + of('code').join(', '))
+  const failed = (Array.isArray(repair.testRuns) ? repair.testRuns : []).filter(r => !r || r.verdict !== 'pass')
+  if (failed.length) return whole('a run of the repair did not pass: ' + failed.map(r => r && r.test).join(', '))
+  const passed = (how, test) => passingRuns(repair).some(r => r.how === how && repoPath(String(r.test)) === test)
+  const reached = strings(repair.reached).map(l => l.split('\t').map(x => x.trim()))
+  const unseen = of('test').filter(p => !reached.some(l => l[0] === 'FILE' && l[1] === p))
+  if (unseen.length) return whole('no answer of tests-reached.py on ' + unseen.join(', '))
+  const owed = reached.filter(l => l[0] !== 'FILE' && !passed(l[0], l[1])).map(l => l.join(' ')).concat(of('demo').filter(p => !passed('demo', p)))
+  if (owed.length) return whole('no passing run for ' + owed.join('; '))
+  const stages = Object.keys(STAGE_TOOLS).filter(k => of(k).length), stale = stages.filter(k => !passed('stage', k))
+  if (stale.length) return whole('it changed the tools of ' + stale.join(' and ') + ' and returned no passing run of ' + (stale.length > 1 ? 'them' : 'it'))
+  const open = (red || []).filter(l => !answeredBy(repair, l))
+  if (open.length) return whole('no passing run answers ' + open.map(l => l.text).join('; '))
+  return { whole: false, runs: passingRuns(repair), paths: changed.filter(p => !p.startsWith('explorations/') || kindOf(p)),
+    why: (of('test').length ? 'test files' : stages.length ? 'the tools of ' + stages.join(' and ') : outside(changed).length ? 'only what no step of the gate reads' : 'records alone') + (passingRuns(repair).length ? ', and its own ' + passingRuns(repair).length + ' run(s) of what that reaches pass' : '') }
 }
-
-// The repair sent back to run the two stages: its commit changed a file they copy or anchor, and it returned no
-// green run of one of them on its last commit (stagesAfterRepair).
-function stagesAgainRole(kind, repair, sources, missing) {
-  return MAIN_TREE_ROLE + [
-'# Your role: the repair on the merged tree (' + kind + '), its two stages',
-'',
-'The repair on the merged tree (' + kind + ') landed its commit, ' + (isHash(repair.headAfter) ? repair.headAfter.trim() : 'at HEAD') + ', which changes ' + sources.join(', ') + ': files that the gate\'s two stages copy or anchor. It returned no green run of ' + missing.map(k => STAGES[k].name).join(' and ') + ' on its last commit. You take that step and no other: change no path outside ' + TOOLS + '/checker-count/, ' + TOOLS + '/distance/ and ' + BATCH_DIR + '/REPAIR-' + kind + '.md, and run nothing but the checks and the stages below. Its report is ' + BATCH_DIR + '/REPAIR-' + kind + '.md, and its ruling ' + BATCH_DIR + '/JUDGE-' + kind + '.md.',
-'',
-...resumedStep(RESUMED_ANY, recoverStagesAgain(kind, repair)).slice(0, -1),
-...stagesRepairStep(kind),
-'Where you refresh a copy, a checksum or an anchor, commit it, one commit, with the skill\'s footer, its message saying that no file of the original tree changes, and run both stages after it; where you change nothing, run only ' + missing.map(k => STAGES[k].name).join(' and ') + '. Add to ' + BATCH_DIR + '/REPAIR-' + kind + '.md a section "The stages", with each compare\'s lines, in that commit or in one of its own. Do not push. Return headBefore and headAfter (the same where you committed nothing), pathsChanged (git diff --name-only <headBefore> <headAfter>), and stageRuns.',
-'',
-  ].join('\n')
-}
-
-const STAGES_AGAIN_SCHEMA = {
-  type: 'object',
-  properties: {
-    headBefore: { type: 'string', description: 'the hash HEAD was at before your first commit' },
-    headAfter: { type: 'string', description: 'the hash HEAD is at after your last commit' },
-    pathsChanged: { type: 'array', items: { type: 'string' }, description: 'every path git diff --name-only <headBefore> <headAfter> prints' },
-    stageRuns: STAGE_RUNS,
-    summary: { type: 'string' },
-  },
-  required: ['headBefore', 'headAfter', 'pathsChanged', 'stageRuns', 'summary'],
-}
-
-// After a repair on the merged tree that changed a file the two stages copy or anchor and returned no green run of
-// each on its last commit, the script sends it back to run them (judge-gate.2 of climb batch 38), and merges what it
-// returns into the repair's result: its later head, its paths and its runs.
-async function stagesAfterRepair(kind, rr, phase) {
-  if (!rr || rr.stopped || rr.landed === false) return rr
-  const sources = stageSourcesOf(rr.pathsChanged)
-  if (!sources.length) return rr
-  const missing = MEASURED.filter(s => !greenRunsOf(rr, kind).some(r => r.stage === s))
-  if (!missing.length) return rr
-  log('The ' + kind + '\'s repair changed ' + sources.join(', ') + ', which the gate\'s two stages copy or anchor, and returned no green run of ' + missing.map(k => STAGES[k].name).join(' and ') + ' on its last commit: it is sent back to run them (judge-gate.2 of climb batch 38)')
-  const more = await callAgent(everyBrief('repair on the merged tree') + stagesAgainRole(kind, rr, sources, missing), { label: 'repair:' + kind + ':stages', phase, schema: STAGES_AGAIN_SCHEMA, model: OPUS }, recoverStagesAgain(kind, rr))
-  if (!more) {
-    log('The ' + kind + '\'s repair, sent back for its stages, returned nothing: the gate after it runs both stages itself')
-    return rr
-  }
-  const merged = Object.assign({}, rr, {
-    headAfter: isHash(more.headAfter) ? more.headAfter.trim() : rr.headAfter,
-    pathsChanged: strings(rr.pathsChanged).concat(strings(more.pathsChanged)),
-    stageRuns: (Array.isArray(rr.stageRuns) ? rr.stageRuns : []).concat(Array.isArray(more.stageRuns) ? more.stageRuns : []),
-    stagesAgain: more,
-  })
-  const still = MEASURED.filter(s => !greenRunsOf(merged, kind).some(r => r.stage === s))
-  if (still.length) log('The ' + kind + '\'s repair still has no green run of ' + still.map(k => STAGES[k].name).join(' and ') + ' on its last commit: the gate after it runs ' + (still.length > 1 ? 'them' : 'it') + ' itself')
-  return merged
-}
-
-// What a partial gate (rerun 'suites') runs again and takes, for the log and the commit stage.
-const partText = (again) => (again.suites || []).concat(again.atomic ? ['the atomic runs'] : [], (again.stages || []).filter(k => !(again.taken || []).some(t => t.stage === k)).map(k => STAGES[k].name),
-  (again.taken || []).map(t => STAGES[t.stage].name + ' taken from the ' + t.kind + '\'s repair')).join(', ')
-const partLabel = (again) => (again.suites || []).length || again.atomic ? 'suites' : 'stages'
-
-
-// The points that hold the push and that this repair can settle (holdState), each by its id: the
-// repair says of each whether it settled it, with the evidence, and pushHeldBy decides from that.
 
 function repairBrief(decision, kind, failing, holding) {
-  const items = strings(decision && decision.forCurator).length > 0, red = strings(failing).length > 0, holds = (holding || []).length > 0
+  const items = strings(decision && decision.forCurator).length > 0, red = (failing || []).length > 0, holds = (holding || []).length > 0
   return brief('repair on the merged tree', [['repair.md', kind + (items ? '-items' : '') + (red ? '-red' : '') + (holds ? '-holds' : '')]], Object.assign(
     { LOOKUP: sliceStep(RUNGS, 'the main tree (' + MAIN + ')', 'First, for the rungs the ruling\'s instructions name and no other (by letter, slug or a path a rung\'s commit changed),').join('\n'), DECISION: json(decision), CHECKER_DECLARED: checkerDeclared(expectedChecker) },
     items ? { JUDGE_ITEMS: json(numbered('judge-' + kind, decision.forCurator)) } : {},
-    red || kind === 'gate' ? { FAILING: json(strings(failing)) } : {},
+    red ? { FAILING: failing.map(l => l.n + '. ' + l.text).join('\n') } : {},
     holds ? { HOLDING: json(holding.map(h => ({ id: h.id, from: h.from, point: h.s.point, evidence: h.s.evidence }))) } : {}))
 }
 
@@ -935,18 +826,18 @@ const MERGED_REPAIR_SCHEMA = Object.assign({}, RUNG_SCHEMA, {
     headBefore: { type: 'string', description: 'the hash HEAD was at before your first commit' },
     headAfter: { type: 'string', description: 'the hash HEAD is at after your last commit' },
     pathsChanged: { type: 'array', items: { type: 'string' }, description: 'every path git diff --name-only <headBefore> <headAfter> prints' },
-    testRuns: { type: 'array', description: 'one entry per test file added or changed outside explorations/, run on the merged tree with the other files of its corpus; empty if none',
+    reached: { type: 'array', items: { type: 'string' }, description: 'every line that tests-reached.py printed for your commits, each with its tabs; empty where you changed no test file' },
+    testRuns: { type: 'array', description: 'one entry for each run that your changes ask for: each run line of tests-reached.py, each demo you changed, each stage whose tools you changed; empty if none',
       items: { type: 'object', properties: {
-        file: { type: 'string' },
-        paths: { type: 'array', items: { type: 'string' } },
-        suite: { type: 'string', description: 'fast-compiler/CompilerJUTest, fast-library/LibraryJUTest, or system' },
-        cases: { type: 'integer' },
+        how: { type: 'string', enum: ['walk', 'compiled', 'step7', 'demo', 'stage'] },
+        test: { type: 'string', description: 'the test as tests-reached.py names it; for a demo its path; for a stage step 7, checker count or distance' },
         verdict: { type: 'string', enum: ['pass', 'fail'] },
-        capture: { type: 'string' },
-      }, required: ['file', 'paths', 'suite', 'cases', 'verdict', 'capture'] } },
-    failingAnswered: { type: 'array', description: 'one entry per line of the gate\'s failing list when it is in your role; otherwise empty',
-      items: { type: 'object', properties: { failing: { type: 'string' }, file: { type: 'string' } }, required: ['failing', 'file'] } },
-    stageRuns: STAGE_RUNS,
+        lines: { type: 'string', description: 'the command, and the line of its output that gives the verdict' },
+      }, required: ['how', 'test', 'verdict', 'lines'] } },
+    countChanges: { type: 'array', description: 'for each suite row of the summary whose number of tests your commits change, by how many, so that the next gate compares with the right number; empty if none',
+      items: { type: 'object', properties: { suite: { type: 'string', description: 'the row, as system-0/SystemJUTest or fast-compiler/CompilerJUTest' }, by: { type: 'integer' }, why: { type: 'string' } }, required: ['suite', 'by', 'why'] } },
+    answered: { type: 'array', description: 'each red line of the gate that one of your passing runs answers, by its number in your brief; empty if none',
+      items: { type: 'object', properties: { line: { type: 'integer' }, test: { type: 'string', description: 'the test of that run, as testRuns gives it, or the path of a test that the ruling had you take away' } }, required: ['line', 'test'] } },
     rowsOwed: { type: 'array', description: 'each ledger row your commit fixes, which the commit stage closes after it; empty if none',
       items: { type: 'object', properties: {
         row: { type: 'integer', description: 'the row\'s number' },
@@ -959,138 +850,8 @@ const MERGED_REPAIR_SCHEMA = Object.assign({}, RUNG_SCHEMA, {
         evidence: { type: 'string', description: 'the command run on the repaired tree and two to five lines it printed; for a point not settled, why' },
       }, required: ['id', 'settled', 'evidence'] } },
   }),
-  required: ['slug', 'landed', 'stopped', 'filesChanged', 'pointsReached', 'summary', 'headBefore', 'headAfter', 'pathsChanged', 'testRuns', 'stageRuns', 'rowsOwed', 'holdsSettled'],
+  required: ['slug', 'landed', 'stopped', 'filesChanged', 'pointsReached', 'summary', 'headBefore', 'headAfter', 'pathsChanged', 'reached', 'testRuns', 'countChanges', 'answered', 'rowsOwed', 'holdsSettled'],
 })
-
-// Whether the gate runs again after a repair on the merged tree (repairRerun), and how much of it.
-// The whole gate (rerun true) when the repair did not say what it changed, or when it, or the
-// review's corrections before it, changed a path the gate reads that is not a test file; and, after
-// the gate's repair, when the gate named no failing line, or when a line it failed on is answered
-// by no passing run and names neither a test file the repair changed nor a stage whose tools it
-// changed. A whole gate takes the repair's green runs of the two stages on its last commit (taken),
-// and runs those stages only where it has none. Only some stages (rerun 'suites', gateSuitesRole)
-// when the change is of test files, of the stages' own tools and of paths no stage reads: the stages
-// that read the changed test files (stagesReading's suites and atomic) where a test path they changed
-// is exercised by no passing run, one deleted among them, a run did not pass, the gate's own counts
-// fell, or a line it failed on that no passing run answers names a changed test file; and each stage
-// whose tools it changed (stages), its run taken from the repair where the repair returned a green one
-// (taken). In climb batch 31 the gate's repair withdrew one test of compiler_tests/, and the second
-// gate ran every stage again, 20 minutes and 114K, where only testFast reads that folder
-// (reviews/batch-31-review.md, section 6); in climb batch 38 the gate's repair changed only the two
-// stages' tools and ran both, and the second gate ran every stage again, 54 minutes and 142K
-// (reviews/batch-38-review.md, process finding 3).
-function repairRerun(repair, reviewPaths, redGate, kind) {
-  if (!repair) return { rerun: true, why: 'the repair returned nothing', taken: [] }
-  if (!Array.isArray(repair.pathsChanged)) return { rerun: true, why: 'the repair did not list the paths it changed', taken: [] }
-  const changed = strings(repair.pathsChanged).concat(strings(reviewPaths))
-  const code = gateCodeOf(changed)
-  const taken = greenRunsOf(repair, kind)
-  if (code.length) return { rerun: true, why: 'changed a path the gate reads (' + GATE_READS + '), not a test file: ' + code.join(', '), taken }
-  const tests = testPathsOf(changed)
-  const tools = stageToolsOf(changed)
-  const again = []   // the reasons for running the stages that read the changed test files again
-  const runs = Array.isArray(repair.testRuns) ? repair.testRuns.filter(t => t && typeof t === 'object') : []
-  const passing = runs.filter(t => t.verdict === 'pass')
-  if (passing.length < runs.length) again.push('a test run of the repair did not pass: ' + runs.filter(t => t.verdict !== 'pass').map(t => t.file).join(', '))
-  const exercised = new Set([].concat.apply([], passing.map(t => testPathsOf([t.file].concat(strings(t.paths))))))
-  const unrun = tests.filter(p => !exercised.has(p))
-  if (unrun.length) again.push('test path(s) no passing run of the repair exercises: ' + unrun.join(', '))
-  const lines = redGate ? strings(redGate.failing) : []
-  if (redGate) {
-    if (strings(redGate.countsDown).length) again.push('the gate\'s own counts fell or a suite went: ' + strings(redGate.countsDown).join('; '))
-    if (!lines.length) return { rerun: true, why: 'the gate was red and named no failing line for the repair to answer', taken }
-    const answers = Array.isArray(repair.failingAnswered) ? repair.failingAnswered : []
-    const passed = new Set(passing.map(t => repoPath(String(t.file))))
-    const open = lines.filter(l => !answers.some(a => a && String(a.failing).trim() === l.trim() && typeof a.file === 'string' && passed.has(repoPath(a.file))))
-    const ofTools = (l) => tools.some(k => STAGES[k].line.test(l))
-    const loose = open.filter(l => !tests.some(p => namesTest(l, p)) && !ofTools(l))
-    if (loose.length) return { rerun: true, why: 'gate line(s) no passing run of the repair answers' + (tests.length ? ' and that name no test file it changed' : '') + (tools.length ? ', nor a stage whose tools it changed' : '') + ': ' + loose.join('; '), taken }
-    const onTests = open.filter(l => tests.some(p => namesTest(l, p)))
-    if (onTests.length) again.push('gate line(s) no passing run of the repair answers, each naming a test file it changed: ' + onTests.join('; '))
-  }
-  if (again.length && !tests.length) return { rerun: true, why: again.join('; '), taken }
-  if (again.length || tools.length) {
-    const why = again.concat(tools.length ? ['the tools of ' + tools.map(k => STAGES[k].name).join(' and ') + ' changed (' + stageToolPaths(changed).join(', ') + '), so the gate\'s run' + (tools.length > 1 ? 's' : '') + ' of ' + (tools.length > 1 ? 'those stages are' : 'that stage is') + ' stale, and no other'] : []).join('; ')
-    return Object.assign({ rerun: 'suites', why, tests: again.length ? tests : [], stages: tools, taken: taken.filter(t => tools.includes(t.stage)) },
-      again.length ? stagesReading(tests) : { suites: [], atomic: false })
-  }
-  const ungated = ungatedOf(changed)
-  const kinds = [testPathsOf(changed).length ? 'test files' : '', ungated.length ? 'paths no gate stage reads (' + ungated.join(', ') + ')' : ''].filter(Boolean)
-  return { rerun: false, runs: passing, answered: lines.length ? repair.failingAnswered : [], ungated, why: (kinds.length ? kinds.join(', ') + ' and ' : '') + 'records only' }
-}
-
-// The gate's stages that read the test files a repair changed, run again on the tree as it stands
-// (repairRerun's rerun 'suites'). The gate before's other stages stand, since no path they read
-// changed (the skill's gate.md, "When to run it"). Its summary is the gate's own form: gate_summary
-// over TEST-RESULTS, which keeps the gate before's results of the suites not run, then the other
-// stages' lines, its own or the gate before's, kept in a folder of their own before anything runs.
-const keptBefore = (kind) => LOG_DIR + '/before-suites-' + kind
-function gateSuitesRole(again, kind, expectedMoves) {
-  const KEEP = keptBefore(kind)
-  const suites = again.suites || []
-  const stages = again.stages || []
-  const taken = (again.taken || []).filter(t => stages.includes(t.stage))
-  const takes = (k) => taken.some(t => t.stage === k)
-  const runs = (k) => stages.includes(k) && !takes(k)
-  // step 7 runs the programs of ProjectFortress/tests/, as testSystem does, and runs again where its tools changed
-  const sc = suites.indexOf('testSystem') >= 0 || stages.includes('suite-compiled')
-  const count = stages.includes('checker-count'), dist = stages.includes('distance')
-  const stand = ['its build and the library order'].concat(['testFast', 'testSystem'].filter(s => suites.indexOf(s) < 0),
-    ['testSpecData where it ran'], again.atomic ? [] : ['the atomic runs'], sc ? [] : ['step 7, the interpreter\'s suite on the compiled path'],
-    count ? [] : ['the checker count'], dist ? [] : ['the distance stage'])
-  const ranAgain = suites.concat(again.atomic ? ['the atomic runs'] : [], sc ? ['step 7, the interpreter\'s suite on the compiled path'] : [],
-    MEASURED.filter(runs).map(k => STAGES[k].name))
-  const tookText = taken.map(t => STAGES[t.stage].name + ' from the ' + t.kind + '\'s repair\'s run on ' + t.head)
-  const countAgain = 'rm -rf ' + LOG_DIR + '/checker-count && ' + COUNT_RUN + ' ' + GATE_OUT + '/checker-count.txt ' + LOG_DIR + '/checker-count'
-  const distAgain = 'nohup bash -c \'( rm -rf ' + LOG_DIR + '/distance && ' + DIST_RUN + ' ' + GATE_OUT + '/distance.txt ' + LOG_DIR + '/distance ) > ' + LOG_DIR + '/distance.txt 2>&1; echo EXIT=$? >> ' + LOG_DIR + '/distance.txt\' >/dev/null 2>&1 &'
-  const takeLines = (t, n) => {
-    const D = stageRunDir(t.kind)
-    return t.stage === 'checker-count'
-      ? n + '. The checker count stands from the ' + t.kind + '\'s repair\'s run on this code, ' + t.head + ': do not run it. Once every step above has ended, check that git rev-parse --short HEAD and ' + t.head + ' name one commit and that ' + D + '/checker-count.txt and ' + D + '/checker-count/ exist; then cp -p ' + D + '/checker-count.txt ' + GATE_OUT + '/checker-count.txt, and rm -rf ' + LOG_DIR + '/checker-count && cp -a ' + D + '/checker-count ' + LOG_DIR + '/checker-count, which keeps its file times, from which the commit stage reads its seconds. Where HEAD differs or a file is missing, run the stage yourself, with nothing beside it: ' + countAgain
-      : n + '. The distance stage stands from the ' + t.kind + '\'s repair\'s run on this code, ' + t.head + ': do not run it. Once every step above has ended, check HEAD as for the checker count, and that ' + D + '/distance.txt, ' + D + '/distance/ and ' + D + '/distance-run.txt exist; then cp -p ' + D + '/distance.txt ' + GATE_OUT + '/distance.txt, rm -rf ' + LOG_DIR + '/distance && cp -a ' + D + '/distance ' + LOG_DIR + '/distance, and cp -p ' + D + '/distance-run.txt ' + LOG_DIR + '/distance.txt. Where HEAD differs or a file is missing, run the stage yourself, with nothing beside it, detached and waited for with wait_for: ' + distAgain
-  }
-  return MAIN_TREE_ROLE + [
-'# Your role: the gate, again for ' + (suites.length || again.atomic ? 'the test files' + (stages.length ? ' and the stages\' tools' : '') : 'the stages\' tools') + ' a repair changed',
-'',
-'The gate ran on the merged tree. Then the repair on the merged tree (' + kind + ') changed no path the gate reads (' + GATE_READS + ') but ' + [again.tests && again.tests.length ? 'test files that its own runs do not answer for' : '', stages.length ? 'the stages\' own tools' : ''].filter(Boolean).join(' and ') + ': ' + again.why + '.' + (again.tests && again.tests.length ? ' The test files it changed:' : ''),
-'',
-...(again.tests && again.tests.length ? [JSON.stringify(again.tests, null, 2), ''] : []),
-'A gate\'s results stay valid until the tree changes under ProjectFortress/ or Library/, or in build.xml, outside the test files (the skill\'s gate.md, "When to run it"), and a stage\'s run until its own tools change. So ' + (ranAgain.length ? 'you run again, on the tree as it stands, only ' + ranAgain.join(', ') : 'you run no stage again') + (taken.length ? '; you take, in place of a run of your own, ' + tookText.join(', ') + ', since no stage measures a code state that another stage ran (the coordinator\'s batch.md, "The workflow")' : '') + '; and the gate before you stands for every other stage: ' + stand.join(', ') + '. You change no source and commit nothing; the commit stage lands the gate\'s outputs. You rewrite ' + GATE_OUT + '/summary.txt, by the functions below and never by hand' + (sc ? ', and ' + GATE_OUT + '/suite-compiled/ where step 4 runs' : '') + (count || dist ? ', and ' + [count ? 'checker-count.txt' : '', dist ? 'distance.txt' : ''].filter(Boolean).join(' and ') + ' there with ' + [count ? LOG_DIR + '/checker-count/' : '', dist ? LOG_DIR + '/distance/' : ''].filter(Boolean).join(' and ') + ', by the steps below' : '') + (count && dist ? '' : '; ' + [count ? '' : 'checker-count.txt', dist ? '' : 'distance.txt'].filter(Boolean).join(' and ') + ' there, and ' + [count ? '' : LOG_DIR + '/checker-count/', dist ? '' : LOG_DIR + '/distance/'].filter(Boolean).join(' and ') + ', stay as the gate before you wrote them') + '. Start every long step detached with nohup and wait for it with wait_for, both as the skill\'s session.md, "Long commands", gives them. If a step fails, run the rest, as gate.md asks, so that the summary holds every step\'s result.',
-'',
-...resumedStep(RESUMED_ANY, recoverGateSuites(kind)),
-'1. The disk check of gate.md\'s step 1. Then keep the gate before you, once: [ -d ' + KEEP + ' ] || { mkdir -p ' + KEEP + ' && cp -p ' + GATE_OUT + '/summary.txt ' + LOG_DIR + '/*.txt ' + KEEP + '/ ; }. Run no ant compileAll of your own, and do not remove ProjectFortress/TEST-RESULTS: the summary reads there the gate before\'s results of every suite you do not run.',
-(suites.length
-  ? '2. ' + suites.map(s => 'rm -rf ProjectFortress/TEST-RESULTS/' + (s === 'testFast' ? 'fast-*' : 'system-*') + ', then ant ' + s + ' to ' + LOG_DIR + '/' + s + '.txt').join('; then ') + (suites.length > 1 ? ', never both at once. Both run' : '. It runs') + ' at four threads, pinned in build.xml whatever the shell exports, and builds first, which on this tree compiles nothing new.'
-  : '2. No suite runs again: none of the files the repair changed is read by testFast or testSystem.'),
-(again.atomic
-  ? '3. The four-thread atomic runs of gate.md, into a file of their own:\n\n' + ATOMIC_FN.join('\n') + '\n\n   Run atomic_runs ' + LOG_DIR + '/atomic-again.txt: ' + (3 * (ATOMIC_COMPILER + ' ' + ATOMIC_OTHER).split(' ').length) + ' lines. Any FAIL, NO-PASS, COMPILE-FAILED or TIMEOUT-TWICE is red; a single timeout whose re-run passes is not.'
-  : '3. The atomic runs stand: none of their programs is among the files the repair changed.'),
-(sc
-  ? '4. Step 7 again, the interpreter\'s suite on the compiled path, by the gate\'s command with its log in ' + LOG_DIR + '/suite-compiled-again.txt, detached, waited for with wait_for (' + SUITE_RUN + ', its header; the gate\'s copies of the caches under ' + LOG_DIR + '/suite-compiled/ stand, so it builds no library again):\n\n        ' + suiteCommand(expectedMoves, LOG_DIR + '/suite-compiled-again.txt') + '\n\n   Each program is judged by its own verdict, never against an earlier run.'
-  : '4. Step 7, the interpreter\'s suite on the compiled path, stands: none of the files the repair changed is under ProjectFortress/tests/ or among its tools.'),
-...(dist ? [takes('distance') ? takeLines(taken.find(t => t.stage === 'distance'), '4a')
-  : '4a. The distance stage again, once every step above has ended, with nothing beside it, detached and waited for with wait_for (the gate\'s step 2 starts it beside the suites; here it runs alone):\n\n        ' + distAgain] : []),
-...(count ? [takes('checker-count') ? takeLines(taken.find(t => t.stage === 'checker-count'), '4b')
-  : '4b. The checker count again, once every step above has ended, with nothing beside it, since F-240 keeps its seconds (the gate\'s step 8), from ' + MAIN + ':\n\n        ' + countAgain] : []),
-'5. The summary. Its functions are in ' + GATE_FUNCTIONS + ': source it from ' + MAIN + ', in each call that uses them, after the call\'s whole setup of the skill\'s build-and-caches.md, its exports and its unset JAVA_TOOL_OPTIONS, not FORTRESS_HOME alone, since gate_summary\'s machine lines read that shell:',
-'',
-'        source ' + GATE_FUNCTIONS,
-'',
-'   Then gate_summary ' + LOG_DIR + ' ' + GATE_OUT + '/summary.txt "gate batch ' + BATCH + '": its rows hold ' + (suites.length ? 'your suites\' results and the gate before\'s of the others' : 'the gate before\'s results of every suite') + '. Append to it, in this order: the atomic lines (' + (again.atomic ? 'yours: cat ' + LOG_DIR + '/atomic-again.txt' : 'the gate before\'s: grep \'^# atomic \' ' + KEEP + '/summary.txt') + '); step 7\'s lines (' + (sc ? 'yours: each line of ' + LOG_DIR + '/suite-compiled-again.txt but EXIT=, each prefixed "# suite-compiled "' : 'the gate before\'s: grep \'^# suite-compiled \' ' + KEEP + '/summary.txt') + '); ' + (count || dist
-    ? [count ? 'the checker count\'s, checker_compare "$(last_landed_checker_count)" ' + GATE_OUT + '/checker-count.txt' + checkerDeclared(expectedChecker) + ', each line prefixed "# checker "' : 'the checker count\'s, grep \'^# checker \' ' + KEEP + '/summary.txt',
-       dist ? 'the distance\'s, ' + DIST_COMPARE + ' "$(last_landed_distance)" ' + GATE_OUT + '/distance.txt, each line prefixed "# distance "' : 'the distance\'s, grep \'^# distance \' ' + KEEP + '/summary.txt'].join('; ')
-    : 'the checker count\'s and the distance\'s, grep -E \'^# (checker|distance) \' ' + KEEP + '/summary.txt') + '; and last one line, tab-separated: "# suites-again", the stages you ran' + (taken.length ? ' and those you took, each with "taken from the <kind>\'s repair" and its hash' : '') + ', "after the repair (' + kind + ')", git rev-parse --short HEAD, and "the other stages\' lines are the gate before\'s". Then gate_compare "$(last_landed_summary)" ' + GATE_OUT + '/summary.txt. A COUNT DOWN or SUITE GONE line is red, with the suite named.',
-'',
-'## What green means',
-'',
-'What it means for the gate, read on the summary you wrote: zero failures and zero errors in every suite row, BUILD SUCCESSFUL at the end of each suite you ran, no COUNT DOWN and no SUITE GONE line, every # atomic line PASS, no # suite-compiled FAIL or MISSING line (a program a rung declared leaving the list prints LEAVES), and no # checker line the gate reads as red (CRASH CHANGED, SHADOW STALE, NO TOTAL). Declared leaving the list:',
-'',
-declaredText(expectedMoves),
-'',
-'Return the structured result; for a stage you did not run, give the gate before\'s figures and say it stands, and for one you took, the repair\'s and say so. If red, name every failing test and copy the first failure\'s output lines into it.',
-'',
-  ].join('\n')
-}
 
 // The push is held only by a step taken that cannot be undone, or that still acts against a
 // decision on record after the repairs (POSITIONS.md, "Reversible stops do not hold a batch."; the
@@ -1131,20 +892,13 @@ function pushHeldBy(landed, review, repairs) {
 const holdsSettledBy = (landed, review, repairs) => holdState(landed, review, repairs).filter(h => h.settledBy)
   .map(h => holdLine(h) + ', settled by ' + h.settledBy + ': ' + h.settledEvidence)
 
-// The repairs whose tests, or whose paths no gate stage reads, stand beside the gate's summary
-// instead of a second gate: each { kind, runs, answered, ungated, commits }.
-function besideStep(beside) {
-  if (!beside.length) return []
-  const cases = [].concat.apply([], beside.map(b => b.runs || [])).reduce((n, t) => n + (Number(t.cases) || 0), 0)
-  const runs = beside.some(b => (b.runs || []).length)
-  const ungated = beside.some(b => strings(b.ungated).length)
+// What was done after the gate's run and stands beside its tables, in place of a second gate: { kind, commits, paths, runs, countChanges }.
+function afterGateStep(after) {
+  if (!after.length) return []
   return [
-'1a. The gate below ran on the tree before a repair on the merged tree, or the review\'s corrections, that changed no path the gate reads (' + GATE_READS + ') but test files the repair ran, so it did not run again (POSITIONS.md, "A tests-only repair does not rerun the gate."): its tables stand. Record that beside the summary, in step 1\'s commit, after the gate\'s own lines, tab-separated:'
-  + ' ' + [ungated ? 'for each entry below with ungated paths, a line "# repair-ungated" with its kind, its commits and those paths, saying that the tables above are of the tree before them' : '',
-           runs ? 'one line per run below, prefixed "# repair-tests", with the repair\'s kind, the summary row it adds to, its JUnit cases, its verdict and the file; then, for each line the gate failed on that the repair answered, a line "# repair-tests answered", the gate\'s line and the file whose run answers it; and last "# repair-tests total" with ' + cases + ', the cases these runs add' : ''].filter(Boolean).join('; then ')
-  + '. Do not change the gate\'s own rows. The entries:',
+'1a. The gate ran before what the entries below changed, and did not run again: they changed nothing that it reads, or only test files or a stage\'s tools, whose runs passed. Its tables stand. Say so beside them, in step 1\'s commit, at the end of the summary, tab-separated: for each run below a line "# after-gate" with the kind, how it ran, the test and its verdict; for each entry with paths that no run answers for, a line "# after-gate" with the kind, its commits and the paths; and for each count change a line "# tests-after-gate" with the suite, the number with its sign and the reason, which the next gate\'s comparison adds to that suite\'s row. Do not change the gate\'s own rows. The entries:',
 '',
-JSON.stringify(beside, null, 2),
+json(after),
 '',
   ]
 }
@@ -1159,18 +913,6 @@ function closesOwedOf(repairs) {
     return r.rowsOwed.filter(o => o && Number.isInteger(o.row) && o.row > 0 && typeof o.test === 'string' && o.test.trim() && !/["\x60$\\\n]/.test(o.test))
       .map(o => ({ kind: k, row: o.row, command: 'python3 ' + LEDGER + ' close ' + o.row + ' --commit ' + commit + ' --test "' + o.test.trim() + '"' }))
   }))
-}
-// The landed runs of the two stages that had nothing of the gate beside them: taken from a repair's run (the repair
-// runs the distance stage, then the count stage, alone), or run again by a partial gate after its other steps, so that
-// F-240 keeps their figures without the words that the distance stage ran beside testFast and without step 7's test.
-function aloneStep(again, taken) {
-  const fromRepair = (taken || []).map(t => ({ stage: t.stage, how: 'taken from the ' + t.kind + '\'s repair\'s run on ' + t.head + ', with ' + stageRunDir(t.kind) + '/ copied into the gate\'s paths' }))
-  const rerun = (again && again.stages ? again.stages : []).filter(k => MEASURED.includes(k) && !fromRepair.some(t => t.stage === k)).map(k => ({ stage: k, how: 'run again by the gate after its other steps' }))
-  const alone = fromRepair.concat(rerun)
-  if (!alone.length) return []
-  return [
-'1c. In F-240, read the seconds of ' + alone.map(a => STAGES[a.stage].name + ' (' + a.how + ')').join(' and ') + ' as runs with nothing of the gate beside them: ' + (alone.some(a => a.stage === 'distance') ? 'the distance stage\'s figure goes in without the words that it ran beside the first minutes of testFast, which hold only for a run that the gate\'s step 2 started; ' : '') + (alone.some(a => a.stage === 'checker-count') ? 'the count stage\'s figure goes in without step 7\'s test, whose log is older or newer than that run for another reason; ' : '') + 'say in the entry where each run came from, as this step names it. Step 1 does the rest as it says.',
-  ]
 }
 function closesOwedStep(owed) {
   if (!owed.length) return []
@@ -1208,23 +950,19 @@ const isHash = (h) => typeof h === 'string' && /^[0-9a-f]{7,40}$/.test(h.trim())
 // its base on this host and against its last landing), then, once that check has ended and never beside it, the
 // compiled check of the same three programs on the one library, report-only (step 0b; compile-ladder/plan-41/gate-step.md),
 // pushes main to its three branches, and removes the worktrees.
-function commitBrief(gather, gate, heldBy, beside, again, repairs, taken) {
-  beside = beside || []
+function commitBrief(gather, gate, heldBy, after, repairs) {
   // The builds of the specification a stage kept, newest first: a landed repair's on the merged tree, the gate's then
   // the review's, each on the text of its last commit, and the gather's on the text of its head.
   const keptPdfs = ['gate', 'review'].map(k => ({ k, r: (repairs || {})['repair:' + k] }))
     .filter(x => x.r && x.r.landed === true && x.r.stopped !== true && isHash(x.r.headAfter))
     .map(x => repairPdf(x.k) + ', kept by the ' + x.k + '\'s repair on the merged tree, on the text of its last commit, ' + x.r.headAfter.trim())
     .concat([SPEC_PDF + ', kept by the gather, on the text of its head (head in its result below)'])
-  const answered = beside.some(b => strings((b.answered || []).map(a => a && a.failing)).length)
-  const tree = beside.length
-    ? 'The gate ran on the tree before a repair, or the review\'s corrections, that changed no path the gate reads but test files the repair ran, and did not run again; its tables stand, ' + (answered ? 'the lines it was red on answered by the repair\'s passing runs' : 'green') + ' (step 1a).'
-    : again
-      ? 'The gate is green on the tree as it stands: after a repair that changed test files or the stages\' tools and no other path the gate reads, the stages those changes reach (' + partText(again) + ', and step 7 where testSystem ran) ran again on this tree or were taken from the repair\'s runs on it, and its other stages stand from the gate before, since no path they read changed (the summary\'s "# suites-again" line).'
-      : 'The gate is green on the tree as it stands.'
+  const tree = after.length
+    ? 'The gate ran before a repair, or the review\'s corrections, that asked for no second gate; its tables stand (step 1a).'
+    : 'The gate is green on the tree as it stands.'
   return brief('commit', [['landing.md', heldBy.length ? 'held' : 'push']], Object.assign({ TREE: tree, FROM: batchFrom(gather),
     KEPT_PDFS: keptPdfs.map((t, i) => '(' + (i + 1) + ') ' + t).join('; '), WORKTREES: RUNGS.map(r => r.path).join(', '),
-    STEPS_MORE: [''].concat(besideStep(beside), aloneStep(again, taken), closesOwedStep(closesOwedOf(repairs))).join('\n'),
+    STEPS_MORE: [''].concat(afterGateStep(after), closesOwedStep(closesOwedOf(repairs))).join('\n'),
     GATHER_RESULT: json(gather), GATE_RESULT: json(gate) }, heldBy.length ? { HELD_BY: heldBy.map(h => '- ' + h).join('\n') } : {}))
 }
 
@@ -1410,18 +1148,7 @@ function recoverReview() {
 function recoverMergedRepair(kind) {
   return [
     'You are in the main tree, ' + MAIN + ', and it need not be clean. Read git log --format="%h %s" ' + BASE + '..HEAD, git status --short, git diff --stat, ' + BATCH_DIR + '/JUDGE-' + kind + '.md and ' + BATCH_DIR + '/REPAIR-' + kind + '.md if it exists. A commit after the one that carries JUDGE-' + kind + '.md is the earlier attempt\'s repair, and uncommitted edits its repair in progress.',
-    'Take the judge\'s instructions one at a time and check each against the tree: a step done is not done again. If the earlier attempt made its commit, what you finish goes in one more commit; headBefore is then the parent of its first commit, and a test run it captured under ' + LOG_DIR + '/repair-' + kind + '-tests/ on the tree as it still is stands, as does a run of the two stages under ' + stageRunDir(kind) + '/ whose log ends in EXIT= and that started on that tree. Do not push.',
-    bgCheck(MAIN),
-  ]
-}
-
-// The repair sent back for its two stages (stagesAgainRole): its own refresh and runs, after the repair's last commit.
-function recoverStagesAgain(kind, repair) {
-  const last = isHash(repair && repair.headAfter) ? repair.headAfter.trim() : null
-  const D = stageRunDir(kind)
-  return [
-    'You are in the main tree, ' + MAIN + '. Read git log --format="%h %s" ' + BASE + '..HEAD and git status --short. ' + (last ? 'A commit after the repair\'s last, ' + last + ',' : 'A commit after the one that carries ' + BATCH_DIR + '/JUDGE-' + kind + '.md whose message says that no file of the original tree changes') + ' is the earlier attempt\'s refresh, and uncommitted edits under ' + TOOLS + '/checker-count/, ' + TOOLS + '/distance/ or of REPAIR-' + kind + '.md its refresh in progress: finish it in one commit, and refresh no copy, checksum or anchor twice; headBefore is then ' + (last || 'that commit\'s parent') + '.',
-    'A run of a stage under ' + D + '/ whose log (distance-run.txt, count-run.txt) ends in EXIT= and is newer than HEAD\'s commit (git log -1 --format=%ci) is done: compare it, and do not run it again; one cut off runs again by the same command, with nothing beside it.',
+    'Take the judge\'s instructions one at a time and check each against the tree: a step done is not done again. If the earlier attempt made its commit, what you finish goes in one more commit; headBefore is then the parent of its first commit, and a run that it captured under ' + LOG_DIR + '/repair-' + kind + '-tests/ on the tree as it still is stands. Do not push.',
     bgCheck(MAIN),
   ]
 }
@@ -1432,15 +1159,6 @@ function recoverGate() {
     bgCheck(MAIN),
     'A step whose log ends in EXIT=0 with BUILD SUCCESSFUL is done: do not run it again, and above all do not repeat step 2 once step 4 has finished, since its rm -rf ProjectFortress/TEST-RESULTS deletes the suites\' results. Step 3\'s copies stand only if both exist. The distance stage: when its log ends in EXIT= it finished; when not and a java DistanceMulti runs in ' + MAIN + ', it still runs; either way do not start it again. Only when its log has no EXIT= line and no such process runs, remove the log and start it again.',
     'Steps 5 to 9 write into summary.txt, step 5 anew and the later ones appending: continue at the first whose lines are not there; if one stopped partway, run again from step 5, so that no line lands twice (the distance stage itself is not run again for that, only its comparison, nor step 7 once its log ends in EXIT=: its lines are appended again from that log; a step 7 cut off partway runs again whole, by the same command, and builds the one library again only if its pristine copy lacks it).',
-  ]
-}
-
-function recoverGateSuites(kind) {
-  const KEEP = keptBefore(kind)
-  return [
-    'You are in the main tree, ' + MAIN + '. If ' + KEEP + '/ exists, the earlier attempt\'s step 1 kept the gate before you there: never copy over it again, and read the gate before\'s summary there, not in ' + GATE_OUT + '/, which step 5 rewrites. Never remove ProjectFortress/TEST-RESULTS.',
-    bgCheck(MAIN),
-    'A suite whose log in ' + LOG_DIR + '/ is newer than ' + KEEP + '/ and ends in its BUILD line and EXIT= is done: do not run it again. Remove an atomic-again.txt or suite-compiled-again.txt that a step left partway, and run that step again. Where your brief runs the checker count or the distance stage again, a table of it in ' + GATE_OUT + '/ newer than ' + KEEP + '/, with a #total row, is done; one whose run was cut off runs again by the same command. Where it takes a stage\'s run from a repair, copy it again whole. Step 5 writes the summary anew, so run it whole once the steps before it are done.',
   ]
 }
 
@@ -1736,7 +1454,7 @@ const checkingByRung = approved.map(r => ({ rung: r.rung, branch: r.branch, stat
 
 // The review beside the gate: the review reads and never builds, the gate builds and never reads
 // the record; the gate commits nothing, so the two never commit at once.
-const gateRun = callAgent(gateBrief(expectedMoves, expectedChecker, specData, null, 'gate'), { label: 'gate', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
+const gateRun = callAgent(gateBrief(expectedMoves, expectedChecker, specData, 'gate'), { label: 'gate', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
 gateRun.catch(() => null)
 let review = await callAgent(reviewBrief(gather, reviewItems, checkingByRung), { label: 'review', phase: 'Review', schema: REVIEW_SCHEMA, model: OPUS }, recoverReview())
 report.review = review
@@ -1764,19 +1482,12 @@ if (reviewBlocks) {
 let gate = await gateRun
 report.gate = gate
 
-const reviewPaths = strings(review && review.pathsOutsideExplorations)
-const reviewGated = reviewPaths.map(repoPath).filter(gateReads)
-const reviewUngated = ungatedOf(reviewPaths)
-let gateIsStale = reviewGated.length > 0
-const beside = []
-if (gateIsStale) log('The review\'s corrections touched ' + reviewGated.length + ' path(s) the gate reads (' + reviewGated.join(', ') + '); the gate runs again')
-else if (reviewUngated.length) log('The review\'s corrections touched ' + reviewUngated.length + ' path(s) outside explorations/ that no gate stage reads (' + reviewUngated.join(', ') + '); the gate stands, and the commit stage records why')
-const redBeside = !!(gate && !gate.stopped && !gate.green && !gateIsStale)
-let redAnswered = false
-let suitesAfterReview = null   // the review's repair changed test files its runs did not answer for: those stages again
-let suitesRan = null           // the last gate that ran only the stages a repair's test files or tools reach, for the commit stage
-let takenAfterReview = []      // the review's repair's green runs of the two stages, which the whole gate after it takes
-let stagesTaken = []           // the stage runs the last gate took from a repair, for the commit stage
+const correctedPaths = strings(review && review.pathsOutsideExplorations).map(repoPath)
+const afterGate = []   // what was done after the gate's run and stands beside its tables, for the commit stage
+let stale = correctedPaths.filter(kindOf).length ? 'the review\'s corrections touched what the gate reads: ' + correctedPaths.filter(kindOf).join(', ') : ''
+let red = stale ? [] : redOf(gate)
+const commitsOf = (r) => ((r && r.headBefore) || '?') + '..' + ((r && r.headAfter) || '?')
+const standBeside = (kind, r, what) => afterGate.push({ kind, commits: commitsOf(r), paths: what.paths, runs: what.runs, countChanges: Array.isArray(r.countChanges) ? r.countChanges : [] })
 
 if (reviewBlocks) {
   const decision = reviewDecision
@@ -1787,87 +1498,60 @@ if (reviewBlocks) {
   } else if (!decision || decision.decision !== 'repair') {
     return finish({ landed: false, reason: 'review blocking, judge did not order a repair' })
   } else {
-    report.repairReview = await callAgent(repairBrief(decision, 'review', redBeside ? gate.failing : undefined, settleable(approved, review, {})), { label: 'repair:review', phase: 'Review', schema: MERGED_REPAIR_SCHEMA, model: OPUS }, recoverMergedRepair('review'))
-    report.repairReview = await stagesAfterRepair('review', report.repairReview, 'Review')
-    routers.push(report.repairReview)
-    const rr = report.repairReview
+    const rr = await callAgent(repairBrief(decision, 'review', red, settleable(approved, review, {})), { label: 'repair:review', phase: 'Review', schema: MERGED_REPAIR_SCHEMA, model: OPUS }, recoverMergedRepair('review'))
+    report.repairReview = rr
+    routers.push(rr)
     if (!rr || rr.stopped || rr.landed === false) {
       log('The review\'s repair ' + (!rr ? 'returned nothing' : rr.stopped ? 'stopped (' + (rr.stopReason || 'no reason given') + ')' : 'did not land') + ': its code finding(s) go to the next batch as review-unrepaired, listed for the curator; they do not hold the push')
       report.reviewUnrepaired = strings(review.blockingCode)
       mergedItems.push(...numbered('review-unrepaired', review.blockingCode))
     }
-    const after = repairRerun(report.repairReview, reviewPaths, null, 'review')
-    report.repairReviewRerun = after
-    if (after.rerun) {
-      log('After the review\'s repair the gate runs again' + (after.rerun === 'suites' ? ', only the stages its changes reach (' + partText(after) + '): ' : (after.taken.length ? ', taking ' + after.taken.map(t => STAGES[t.stage].name).join(' and ') + ' from the repair\'s runs on its last commit: ' : ': ')) + after.why)
-      gateIsStale = true
-      if (after.rerun === 'suites') suitesAfterReview = after
-      else takenAfterReview = after.taken
-    } else {
-      const red = redBeside ? repairRerun(report.repairReview, reviewPaths, gate, 'review') : null
-      if (red) report.repairReviewRed = red
-      if (red && !red.rerun) {
-        redAnswered = true
-        log('The review\'s repair changed ' + red.why + ' and its runs answer the line(s) the gate beside the review was red on; the gate does not run again, and no gate judge or gate repair runs')
-        beside.push({ kind: 'review', runs: red.runs, answered: red.answered, ungated: red.ungated, commits: (rr.headBefore || '?') + '..' + (rr.headAfter || '?') })
-      } else {
-        if (red) log('The gate beside the review was red, and the review\'s repair does not answer it (' + red.why + '); the gate judge rules on it')
-        if (strings(rr && rr.pathsChanged).length) {
-          log('The review\'s repair changed ' + after.why + '; the gate does not run again and its tables stand')
-          beside.push({ kind: 'review', runs: after.runs, answered: [], ungated: after.ungated, commits: (rr.headBefore || '?') + '..' + (rr.headAfter || '?') })
-        }
-      }
-      gateIsStale = false
+    const again = runsAgain(rr, correctedPaths)
+    report.repairReviewRerun = again
+    if (again.whole) stale = again.why
+    else {
+      log('After the review\'s repair the gate does not run again: it changed ' + again.why)
+      standBeside('review', rr, again)
+      const open = red.filter(l => !answeredBy(rr, l))
+      if (open.length < red.length) log('Its runs answer ' + (red.length - open.length) + ' of the ' + red.length + ' line(s) that the gate beside the review was red on')
+      red = open
     }
   }
 }
+if (!stale && outside(correctedPaths).length) afterGate.push({ kind: 'review-corrections', commits: commitsOf(review), paths: outside(correctedPaths), runs: [], countChanges: [] })
 
-if (!gateIsStale && reviewUngated.length && !beside.some(b => b.kind === 'review')) {
-  beside.push({ kind: 'review-corrections', runs: [], answered: [], ungated: reviewUngated, commits: ((review && review.headBefore) || '?') + '..' + ((review && review.headAfter) || '?') })
-}
-
-if (gateIsStale || !gate) {
-  if (suitesAfterReview && gate && !gate.stopped) {
-    gate = await callAgent(everyBrief('gate') + gateSuitesRole(suitesAfterReview, 'review', expectedMoves), { label: 'gate:' + partLabel(suitesAfterReview) + '-after-review', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGateSuites('review'))
-    report.gateSuitesAfterReview = gate
-    suitesRan = suitesAfterReview
-    stagesTaken = suitesAfterReview.taken || []
-  } else {
-    gate = await callAgent(gateBrief(expectedMoves, expectedChecker, specData, takenAfterReview, 'gate:after-review'), { label: 'gate:after-review', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
-    stagesTaken = takenAfterReview
-    report.gateAfterReview = gate
-  }
-  beside.length = 0
+if (stale || !gate) {
+  log('The whole gate runs again: ' + (stale || 'the first returned nothing'))
+  gate = await callAgent(gateBrief(expectedMoves, expectedChecker, specData, 'gate:after-review'), { label: 'gate:after-review', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
+  report.gateAfterReview = gate
+  afterGate.length = 0
+  red = redOf(gate)
 }
 
 if (!gate || gate.stopped) return finish({ landed: false, reason: 'gate could not run' })
-if (!gate.green && !redAnswered) {
-  log('Gate red: ' + strings(gate.failing).length + ' failing; the judge diagnoses on the merged tree')
+if (red.length) {
+  log('Gate red on ' + red.length + ' line(s); the judge diagnoses on the merged tree')
   const decision = await callAgent(judgeBrief('gate', null, null, null, gate), Object.assign({ label: 'judge:gate', phase: 'Judge', schema: GATE_JUDGE_SCHEMA }, judgeTier(report.reviewJudge)), recoverJudgeMain('gate'), true)
   report.gateJudge = decision
   mergedItems.push(...numbered('judge-gate', decision && decision.forCurator))
   if (decision.decision !== 'repair') return finish({ landed: false, reason: 'gate red, judge did not order a repair' })
-  report.repairGate = await callAgent(repairBrief(decision, 'gate', gate.failing, settleable(approved, review, { 'repair:review': report.repairReview })), { label: 'repair:gate', phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS }, recoverMergedRepair('gate'))
-  report.repairGate = await stagesAfterRepair('gate', report.repairGate, 'Gate')
-  routers.push(report.repairGate)
-  const after = repairRerun(report.repairGate, [], gate, 'gate')
-  report.repairGateRerun = after
-  if (after.rerun) {
-    const only = after.rerun === 'suites'
-    log('After the gate\'s repair the gate runs again' + (only ? ', only the stages its changes reach (' + partText(after) + '): ' : (after.taken.length ? ', taking ' + after.taken.map(t => STAGES[t.stage].name).join(' and ') + ' from the repair\'s runs on its last commit: ' : ': ')) + after.why)
-    gate = await callAgent(only ? everyBrief('gate') + gateSuitesRole(after, 'gate', expectedMoves) : gateBrief(expectedMoves, expectedChecker, specData, after.taken, 'gate2'),
-      { label: only ? 'gate2:' + partLabel(after) : 'gate2', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, only ? recoverGateSuites('gate') : recoverGate())
-    stagesTaken = after.taken || []
+  const rg = await callAgent(repairBrief(decision, 'gate', red, settleable(approved, review, { 'repair:review': report.repairReview })), { label: 'repair:gate', phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS }, recoverMergedRepair('gate'))
+  report.repairGate = rg
+  routers.push(rg)
+  const again = runsAgain(rg, [], red)
+  report.repairGateRerun = again
+  if (again.whole) {
+    log('After the gate\'s repair the whole gate runs again: ' + again.why)
+    gate = await callAgent(gateBrief(expectedMoves, expectedChecker, specData, 'gate2'), { label: 'gate2', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS }, recoverGate())
     report.gate2 = gate
-    suitesRan = only ? after : null
-    beside.length = 0
+    afterGate.length = 0
     if (!gate || !gate.green) {
       log('Gate red after one repair: the batch stops here, nothing pushed')
       return finish({ landed: false, reason: 'gate red twice' })
     }
   } else {
-    log('The gate\'s repair changed ' + after.why + ' and its runs answer the line(s) the gate was red on; the gate does not run again and its tables stand beside the runs')
-    beside.push({ kind: 'gate', runs: after.runs, answered: after.answered, ungated: after.ungated, commits: ((report.repairGate && report.repairGate.headBefore) || '?') + '..' + ((report.repairGate && report.repairGate.headAfter) || '?') })
+    log('After the gate\'s repair nothing else runs again: it changed ' + again.why)
+    standBeside('gate', rg, again)
   }
 }
 
@@ -1880,7 +1564,7 @@ const heldBy = pushHeldBy(approved, review, mergedRepairs)
 const holdsSettled = holdsSettledBy(approved, review, mergedRepairs)
 if (holdsSettled.length) log('Settled by a repair on the merged tree, so no longer holding the push: ' + holdsSettled.join('; '))
 if (heldBy.length) log('Push held: ' + heldBy.length + ' step(s) that cannot be undone or still act against a decision on record: ' + heldBy.join('; '))
-const commit = await callAgent(commitBrief(gather, gate, heldBy, beside, suitesRan, mergedRepairs, stagesTaken), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS }, recoverCommit(heldBy.length > 0))
+const commit = await callAgent(commitBrief(gather, gate, heldBy, afterGate, mergedRepairs), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS }, recoverCommit(heldBy.length > 0))
 report.commit = commit
 // A batch writes no skill text (skills-agenda-audit.md): a path under .claude/ that the batch's own
 // commits changed, from the gather's start to the commit stage's head, is listed for the coordinator,
@@ -1894,4 +1578,4 @@ if (commit && !mgPassed(commit.microgptWalk)) mergedItems.push(...numbered('micr
 // The compiled check of the same three programs on the one library (step 0b) is report-only: where its lines do not show
 // all three passing, the item names each failing program's first wall, as its rc= line gives it, and holds nothing.
 if (commit && !mgPassed(commit.microgptCompiled)) mergedItems.push(...numbered('microgpt-compiled', ['The compiled microGPT check on the landed tree, on the one library, did not show all three quick programs passing; each failing program\'s first wall is the wall: segment of its rc= line: ' + ((commit.microgptCompiled || '').trim() || 'no lines returned')]))
-return finish({ landed: !!(commit && commit.pushed && commit.pushed.length), pushHeld: heldBy.length > 0, heldBy, holdsSettled, besideGate: beside, microgptWalk: commit && commit.microgptWalk, microgptCompiled: commit && commit.microgptCompiled })
+return finish({ landed: !!(commit && commit.pushed && commit.pushed.length), pushHeld: heldBy.length > 0, heldBy, holdsSettled, afterGate, microgptWalk: commit && commit.microgptWalk, microgptCompiled: commit && commit.microgptCompiled })
