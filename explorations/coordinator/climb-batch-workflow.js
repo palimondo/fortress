@@ -365,7 +365,7 @@ const GATE2_JUDGE_SCHEMA = judgeSchema(['land', 'stop'], CLEARED)
 
 const ROUTED = LIST_OF('one entry for each item for the curator that you placed or found placed', { id: TEXT('the item\'s id'),
   section: TEXT('where it is: the heading in PLAN.md, ' + PLAN_SECTIONS.map(x => '"' + x + '"').join(' or ') + ', or the phase whose line holds it, as "Phase 4"; or "settled by <entry>", "done in <commit>", "left for the coordinator"'), entry: TEXT('its opening words') })
-const OUTSIDE = LIST('every path that git diff --name-only <headBefore> <headAfter> prints and that is not under explorations/, or that the gate reads there (explorations/coordinator/tools/, explorations/compile-ladder/gate/); empty if none')
+const OUTSIDE = LIST('every path that git diff --name-only <headBefore> <headAfter> prints and that is not under explorations/, or that the gate reads there (main-tree.md names them); empty if none')
 const GATHER_SCHEMA = OF({
   headBefore: TEXT('the hash that tmp/gather/head-before-batch-' + BATCH + ' holds'), head: TEXT('HEAD when you finish'),
   commits: LIST_OF('', { rung: TEXT(), hash: TEXT(), files: LIST('') }, ['rung', 'hash']), applyOrder: TEXT('the order of the rungs, and what decided it'),

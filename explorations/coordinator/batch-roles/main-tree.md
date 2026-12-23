@@ -2,7 +2,7 @@
 
 You work in `/home/user/fortress`, on `main`. The rungs' trees are history to you.
 
-What the gate tests is what lands. So from the merge to the push the tree changes only by the batch's own agents, and what a step of the gate reads changes only where your role's file says so. The gate reads `ProjectFortress/` (but not `demos/`), `Library/`, `SpecData/`, `bin/`, `build.xml`, `default_repository/configuration`, its tools under `explorations/coordinator/tools/`, and the list of its step 7, `explorations/compile-ladder/gate/suite-compiled.tsv`.
+What the gate tests is what lands. So from the merge to the push the tree changes only by the batch's own agents, and what a step of the gate reads changes only where your role's file says so. The gate reads `ProjectFortress/` (but not `demos/`), `Library/`, `SpecData/`, `bin/`, `build.xml`, `default_repository/configuration`, its tools under `explorations/coordinator/tools/`, the list of its step 7, `explorations/compile-ladder/gate/suite-compiled.tsv`, and the programs of microGPT under `explorations/run-c`, `run-c4`, `run-c5` and `apl`.
 
 - While the gate runs, one other agent at most commits here, and nobody builds. A program that you run then gets a caches folder of its own: `FORTRESS_CACHES=$PWD/tmp/<your folder>/caches`.
 - Commit by an explicit list of paths, and read `git diff --cached --stat` first. If git finds `index.lock`, wait five seconds and try again.
