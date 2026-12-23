@@ -1,0 +1,12 @@
+(* The void value written as the argument of a function whose one parameter has type Any compiles and passes the value, since () is the value of the type (), whose supertype is Any (types-vals-vars.tex, section "Special Types"). *)
+component XXXVoidArgumentAtAnyCompiled
+export Executable
+
+f(x: Any): String = "a value"
+
+run(): () = do
+  assert(f(()), "a value", "the void value at a parameter of type Any")
+  println("PASS")
+end
+
+end

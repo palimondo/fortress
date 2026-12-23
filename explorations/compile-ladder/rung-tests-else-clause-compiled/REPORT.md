@@ -31,7 +31,12 @@ and each file has as many `assert(` as at the base.
     tests/IntegerMaxNumMinNum.fss	one	candidate	FAIL	compile exit 255: File IntegerMaxNumMinNum.fss has 1 error.
     tests/NativeHelperShiftPowerWalk.fss	one	candidate	FAIL	compile exit 255: File NativeHelperShiftPowerWalk.fss has 5 errors.
 
-with the messages in `explorations/compile-ladder/climb-batch-42d/RECORD.md:524`. Under the one library, sixteen of the eighteen stopped in the type checker in the count of 2026-11-24 (`explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv`, as `:403`, `:449`, `:535`, `:895`). `InferExpectedTypeCall` stands there under its earlier name, `XXXInferExpectedTypeRungK` (`:1205`), and `InferVarargs` is younger than the count; R-1293's row names both. No program was run on the old code again.
+with the messages in `explorations/compile-ladder/climb-batch-42d/RECORD.md:524`. Under the one library, sixteen of the eighteen stopped in the type checker in the count of 2026-11-24 (`explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv`, as `:403`, `:449`, `:535`, `:895`). `InferExpectedTypeCall` stands there under its earlier name, `XXXInferExpectedTypeRungK` (`:1205`), and `InferVarargs` is younger than the count; R-1293's row names both. The base's text of these two, compiled against the one library by the check of the rung (`SKEPTIC.md`, section 2), is refused at its `else` clause alone:
+
+    InferVarargs.fss:11:13-21:
+        Any has no getter called asString
+    InferExpectedTypeCall.fss:10:13-21:
+        Any has no getter called asString
 
 **Walk, at `1426ef3878`**, all eighteen files and `NatValueZZ32Walk.test`:
 
@@ -75,7 +80,7 @@ No file stops at its respelled line any more. R-1277 stops three files, not the 
 
 ## 4. Where the fix belongs, and the decisions
 
-The fix belongs in the tests. The checker's refusals are right: `Any` declares no member, and `array1` is typed `Array1[\T,0,s0\]` (`Library/FortressLibrary.fsi:1958`), over which the library declares no `DOT`. The other sites: `grep -rnE 'else *=> *v\.asString' ProjectFortress/tests ProjectFortress/*_tests` prints nothing after the patch.
+The fix belongs in the tests. The checker's refusals are right: `Any` declares no member, and `array1` is typed `Array1[\T,0,s0\]` (`Library/FortressLibrary.fsi:1958`), over which the library declares no `DOT`. The other sites: `grep -rnE 'else *=> *v\.asString' ProjectFortress/tests ProjectFortress/*_tests` prints nothing after the patch. One more test reads members of an `Any`, outside an `else` clause: `ProjectFortress/tests/ArrayElementAlgebra.fss:6`, `shown(v: Any): String = v.asString || " : " || v.ilkName`. The section excludes its respelling, so it gets a row, NEW-T-3 (section 5).
 
 Decisions, none covered by a decision of the curator but where one is named:
 
@@ -102,6 +107,8 @@ Decisions, none covered by a decision of the curator but where one is named:
       junit.framework.AssertionFailedError: Saw wrong failure. compile
       Tests run: 1,  Failures: 1,  Errors: 0
 
+- NEW-T-3, `ProjectFortress/tests/ArrayElementAlgebra.fss:6` reads `asString` and `ilkName` on an `Any`, which the compiled checker refuses rightly. Home 3, a row in `record.md`, as NEW-T-1; the reproducer is the program.
+- NEW-T-4, met by the check of the rung: the void value written as an argument at a parameter of type `Any` stops the code generator. Home 2, the expected failure `ProjectFortress/compiler_tests/XXXVoidArgumentAtAnyCompiled.test`, and a row in `record.md`.
 - The key of `ProjectFortress/tests/NatValueZZ32Walk.test:1`, `load_exception_contains=is not assignable to LHS type`, names walk's words, so step 7 counts the checker's right refusal as a failure. No defect of the language and no row: a settled fix, section 7.
 - `IntegerOrderNumerals` meets R-339 and R-661, both on record; `record.md` gives each row a note.
 
@@ -119,11 +126,12 @@ Open, each a settled fix that this rung's section excludes ("No other respelling
 1. `ProjectFortress/tests/InferCoercionRungK.fss:21`: the bound `T extends { Number, AdditiveGroup[\T\] }`, as the library's `+` over an array has (`Library/FortressLibrary.fsi:3037`). Settled by P-165.
 2. `ProjectFortress/tests/NatValueZZ32Walk.test:1`: `load_exception_matches=(?s).*(is not assignable to LHS type|Right-hand side has type ZZ32, but declared type is NN32).*`, the form of `ProjectFortress/tests/ReturnRuleTupleInstanceRefused.test:1`. The expression matches the compile's whole output.
 3. `Library/String.fsi:37-44`: `getter avFlat(): RR32` in `StringStats`. Settled by the component, `Library/String.fss:529`, and by the team's own program that reads it, `ProjectFortress/tests/LongStringTests.fss:107`. No run shows the edit.
+4. `ProjectFortress/tests/ArrayElementAlgebra.fss:6`: `v` opened in a `typecase` at `o: Object`, `o.asString || " : " || o.ilkName`. Settled by `Specification/basic/expressions/field-access.tex`, "Dotted Field Accesses": a getter that the receiver's static type does not provide is a static error. A copy so respelled passes under walk; compiled, it goes past the checker and dies at R-1602.
 
 And one question of form, the coordinator's: the tool's limit of 900 s for the one library's build is short where several rungs run beside it (section 2).
 
 ## 8. The stages not run
 
-Every path that this rung changes is under `ProjectFortress/tests/`, `ProjectFortress/one_library_tests/` or `explorations/`, so neither the checker count nor the distance can move, and neither ran. No whole suite and no demo ran.
+Every path that this rung changes is under `ProjectFortress/tests/`, `ProjectFortress/one_library_tests/`, `ProjectFortress/compiler_tests/` or `explorations/`, so neither the checker count nor the distance can move, and neither ran. No whole suite and no demo ran.
 
-The names added: `dotted`, a local variable, which no `.fss` or `.fsi` of `ProjectFortress/` or `Library/` declares as a function, a method or a variable (the word stands in comments and messages only), and the test file's name, which nothing else has.
+The names added: `dotted`, a local variable, which no `.fss` or `.fsi` of `ProjectFortress/` or `Library/` declares as a function, a method or a variable (the word stands in comments and messages only), and the names of the two expected failures, which nothing else has.
