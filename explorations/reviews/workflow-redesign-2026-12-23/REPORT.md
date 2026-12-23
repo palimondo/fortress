@@ -554,9 +554,11 @@ The figures are in `evidence/times.tsv` and `evidence/05/`. An agent's start and
 
 ## 8. Decisions
 
-To be filled when the curator and the coordinator have decided. The headings only name what is open.
+Decided in the talk of 2026-12-23, 16:35 to 18:05 UTC, and being built by one worker on the branch `wip/workflow-2026-12-23`. The curator sees its result before it lands: the files of the roles' texts, the judge's first, and each cut sentence that carried a rule of theirs. The trials that need the Workflow tool are the coordinator's to run, before the first launch.
 
 ### 8.1 The defects to repair before the next launch
+
+See 8.13 and 8.15: all of section 4 is with the worker.
 
 ### 8.2 The record and the gate
 
@@ -570,11 +572,19 @@ How many programs at once is settled by section 10, point 10: the compiles in on
 
 ### 8.4 The library that is compiled twice
 
+See 8.13: the gate runs on the incremental build, and one build from nothing beside it is compared with it.
+
 ### 8.5 The count, the distance and the two microGPT checks
+
+See 8.15.
 
 ### 8.6 What the push waits for
 
+See 8.15.
+
 ### 8.7 The demos
+
+See 8.15.
 
 ### 8.8 What runs again after a repair
 
@@ -604,7 +614,11 @@ Its worker and its skeptic stay in the run, by the curator's word of 17:21 UTC: 
 
 ### 8.11 The work between two runs
 
+See 8.15: measured after the next batch.
+
 ### 8.12 What stays as it is, and why
+
+The one full gate at the end of a batch, with every test in it; the limit of 120 seconds for a compile (8.3); a worker and a skeptic for each rung, also for a finished patch (8.14); four agents at once (8.9). The phone gets no second file: a launch writes the batch and its number of rungs into the state file that the curator's widget reads (review-queue item 674, answered at 17:57 UTC).
 
 ## 9. What was not studied
 
