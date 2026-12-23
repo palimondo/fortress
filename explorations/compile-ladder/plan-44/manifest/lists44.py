@@ -20,6 +20,7 @@ ONE_JVM = REVIEW + 'workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/'
 RATIONAL = PROBE + 'rational-compile/REPORT.md#'
 MEET = 'doc:explorations/coordinator/evidence/climb-batch-44-rehearsal.md#Where the pieces meet'
 EQUALS = PROBE + 'generic-equals/REPORT.md#'
+TRIALS = PROBE + 'batch-44-trials/REPORT.md#'
 DYING = PROBE + 'dying-programs/REPORT.md#'
 SPEED = ('P-148', 'A rung that changes the checker makes its change fast.', CHECK)
 
@@ -85,12 +86,14 @@ R['A'] = dict(
             ('ledger:1620', "The modifier on an object's parameter, which closes.", CHECK),
             (SPEC + 'basic/expressions/literals.tex#Literals', 'A numeral outside its range is a static error.'),
             (SPEC + 'basic/inference.tex#A Numeral Whose Conversions Tie', 'The sentence that gains the typecase and the label.', CHECK),
+            (TRIALS + '6. A3', 'The tuples of step 2, tried: the better place, and what else it cures.', CHECK),
             ('doc:explorations/representation-design/05-variance.md#5.1', "Why an object's parameters are invariant."),
             (SCALA + 'typechecker/impls/Functionals.scala#  def resultLeaves(e: Expr): List[Expr] = e match {', 'The forms that tupleJoin is to match.')])
 R['F'] = dict(
   blurb="an object that never defines an inherited abstract field compiles and dies (R-1641), a getter of another type than its field is accepted (R-1639), a trait's field read without self dies (R-1640): each refused; and the specification's text on which fields have a setter (R-1638).",
   briefing=[SPEED,
             ('ledger:1641', 'The inherited field that nobody defines, which closes.', CHECK),
+            (TRIALS + '5. F1', 'Step 1, tried: whom it refuses, and the imported trait that stays accepted.', CHECK),
             ('ledger:1639', "The getter's type, whose compiled half closes.", CHECK),
             ('ledger:1640', "The trait's field without self, which closes.", CHECK),
             ('ledger:1638', 'The setter that the text does not give, which closes.', CHECK),
@@ -133,6 +136,7 @@ R['W'] = dict(
             ('ledger:1651', 'The varargs method beside a lone Any, which closes.', CHECK),
             ('ledger:1650', 'The override under walk, which closes.', CHECK),
             ('ledger:1652', 'The override compiled, which closes.', CHECK),
+            (TRIALS + '2. W5', 'The compiled half of step 4, tried, and what its test cannot call.', CHECK),
             ('ledger:1647', 'The dotted pair that stays unread, and why.', CHECK),
             (SPEC + 'advanced/overloading.tex#Subtype Rule', 'The rule that the two pairs break.', CHECK),
             (SPEC + 'basic/overloading.tex#Applicability for Functionals with Varargs and Keyword Parameters', 'A varargs declaration as its expansions.', CHECK),
@@ -144,6 +148,7 @@ R['M'] = dict(
   briefing=[SPEED,
             ('ledger:1495', 'The type taken for a run-time class, which closes.', CHECK),
             ('ledger:1592', 'The size variable named again, which closes.', CHECK),
+            (TRIALS + '3. M1', 'Step 1, tried: the callers, and that no type of the library had lost its interface.', CHECK),
             ('P-190', 'No name of the library decides anything in the compiler.', CHECK),
             (SPEC + 'basic/declarations.tex#Reach and Scope of Declarations', 'Two declarations of one name whose reaches overlap.', CHECK),
             (SRC + 'compiler/NamingCzar.java#    private static String[] payloadObjectRow(String api, String name) {', 'The look-up that already checks the interface.', CHECK),
@@ -151,7 +156,8 @@ R['M'] = dict(
 R['E'] = dict(
   blurb="the export check misses one function that satisfies two exported interfaces (R-1605), lists the first interface's missing declarations under the second (R-1606), and ignores the where clause of a method (R-1656) and of an extends entry (R-1657).",
   briefing=[SPEED,
-            ('ledger:1605', 'One function for two interfaces, which closes; its repair as written is not the one.', CHECK),
+            ('ledger:1605', 'One function for two interfaces, which closes; the repair that its row proposes is not the one.', CHECK),
+            (TRIALS + '4. E1', 'Step 1, tried: by the definition, and the cases that stay accepted.', CHECK),
             ('ledger:1606', "One interface's errors in another's, which closes.", CHECK),
             ('ledger:1656', "A method's where clause, which closes.", CHECK),
             ('ledger:1657', "An extends entry's where clause, which closes.", CHECK),
