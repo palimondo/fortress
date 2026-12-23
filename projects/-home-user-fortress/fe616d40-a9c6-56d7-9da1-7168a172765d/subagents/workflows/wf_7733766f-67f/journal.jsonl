@@ -11,3 +11,6 @@
 {"type":"result","key":"v2:03444fb79c39c5a60ed9de0a820617020c1ac05b0ef6ebaf1bd502b4d1cef1a4","agentId":"a3afc37a199b9ddb6","result":"worker-A","remoteControlDeviceReport":false,"toolsUsed":["Bash","SubagentHandback"],"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
 {"type":"started","key":"v2:e30e13c33935ae30b43a9b7136ed93b078127a8928ff7349f6d2548ac4c8d0d0","agentId":"a4d78d0aa125a84fa","label":"skeptic:A","phase":"Trial"}
 {"type":"started","key":"v2:e30e13c33935ae30b43a9b7136ed93b078127a8928ff7349f6d2548ac4c8d0d0","agentId":"a81fbce028087a4b1","label":"skeptic:A","phase":"Trial"}
+{"type":"result","key":"v2:e30e13c33935ae30b43a9b7136ed93b078127a8928ff7349f6d2548ac4c8d0d0","agentId":"a81fbce028087a4b1","result":"skeptic-A","remoteControlDeviceReport":false,"toolsUsed":["Bash","SubagentHandback"],"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
+{"type":"started","key":"v2:f500b66a562b9b2b91a6ca2161cf300e633fa6b5d81a04d74078faa5dca0ed1f","agentId":"a022516b2fe6c3fd7","label":"last","phase":"Trial"}
+{"type":"result","key":"v2:f500b66a562b9b2b91a6ca2161cf300e633fa6b5d81a04d74078faa5dca0ed1f","agentId":"a022516b2fe6c3fd7","result":"last","remoteControlDeviceReport":false,"toolsUsed":["Bash","SubagentHandback"],"sessionId":"fe616d40-a9c6-56d7-9da1-7168a172765d"}
