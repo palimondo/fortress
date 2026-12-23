@@ -576,6 +576,8 @@ To be filled when the curator and the coordinator have decided. The headings onl
 
 ### 8.10 The roles' texts out of the script
 
+The curator, 2026-12-23: the rewrite of the workflow is the opportunity to do it. The design is in `explorations/coordinator/PLAN.md`, "The roles' texts out of the batch script". No agent reports which version of a file it read, by his word: "In extremely rare event that it would matter, git holds the answer."
+
 ### 8.11 The work between two runs
 
 ### 8.12 What stays as it is, and why
