@@ -23909,3 +23909,75 @@ note added
 rewritten
 
 | 1425 | under walk, a program's top-level function more specific than a library trait's functional method of its name loads, and a call runs the method: `opr +[\nat s\](a: Vector[\RR64,s\], x: RR64)` beside `Vector`'s `opr +(self, other: T)`, a static error; the compiled run takes the program's body | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | ProjectFortress/tests/XXXProgramVectorPlusBesideLibraryMethodWalk.fss | climb batch 40 rung Y's skeptic | siblings: R-1385, R-918, R-342, R-237. Walk checks a program's declarations of a library operator name against the library's only where the program declares two or more of the name, and only on a cold cache (R-342); within one component it refuses such a function at load. Read in the code: the overload sets that join a unit's declarations with the library's come from the shared phases (`compiler/OverloadRewriter.java`), and walk's load reads them (`interpreter/evaluator/BuildTopLevelEnvironments.java:122-185`). The checker accepts the program by R-918's cause. |
+
+### Row 1017
+
+rewritten
+
+| 1017 | on both paths a numeral beside a declaration whose parameter is a type parameter without a bound does not go to a more specific one that its own coercion reaches: `g(5)` for `g[\T\](x: T)` beside `g(x: NN32)` runs the generic declaration at `ZZ32`, where beside `k(x: Any)` it runs `k(x: NN32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/XXXNumeralBesideTypeParameterWalk.fss` | climb batch 32 rung N's skeptic | siblings: R-973. Both paths seek a declaration below the fitting one only where that one has the numeral at a parameter not of its default type, and read the instance's type, `ZZ32`, not the declared `T` (`open`, `Functionals.scala:827-831`; `OverloadedFunction.belowByNumerals`, `:2378-2385`, at 5e436b5b19). Walk and the compiled run on the prelude print `generic` (compiled: a probe, not kept). Under walk `va(5)` for `va(xs: Any...)` beside `va(x: NN32)` prints `anys`; compiled, it stopped at R-1091 (fixed since) and was not run again. The repair reaches every numeral at a generic declaration, so its rung also times the checker. Workaround: `n: NN32 = 5`, then `g(n)`. |
+
+### Row 1566
+
+rewritten
+
+| 1566 | compiled against the one library, an integer numeral left of an integer operator is converted into the right operand's type, which cannot hold it: `5000000000 + u`, `u: NN32`, gives the `NN32` 705032904 and `300 + c`, `c: NN8`, raises `IntegerOverflow`; walk: the `ZZ64` 5000000200, the `ZZ32` 500 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | none | climb batch 42 rung I's skeptic | siblings: 1449. On the right of the operator the numeral runs the wider type's operator on both paths: `u + 5000000000` gives the `ZZ64` 5000000200. At 47ec9dd496, `FORTRESS_LIBRARY=one`, compiled `100000000000000000000 + w` for `w: NN64` 1000 prints the `NN64` 7766279631452242920, walk the `ZZ` 100000000000000001000. With rung I's types the numeral's value passes the type's range into its helper, which raises: `100000 - d` for `d: NN16` 1000 raises where walk gives the `ZZ32` 99000. A numeral converts exactly or is refused, and the numeral on the right shows the reading both paths share. Not traced. |
+
+### Row 1444
+
+rewritten
+
+| 1444 | the compiled checker meets a `ZZ32` value and a float numeral at `RR64` in an array literal or a join, but at one type parameter at their union, the value unconverted: `[k 2.5]` is an `RR64[2]`, `firstA(k, 2.5)` for `firstA[\T\](x: T, y: T): T` an `OR(ZZ32,RR64)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | none | climb batch 40b rung N's skeptic | siblings: 1373, 1413, 1415. The candidates tie, `QQ` and `RR64` for `k` and 2.5: `numeralMeeting` (`impls/Functionals.scala`) reads it at its default there, as row 1413 reads 2.5's tie, but the promotion in `checkApplicableWithCoercion` reads numerals only where numerals alone fix the parameter, so the union stands. The same with 3000000000 at `OR(ZZ32,ZZ64)`, and at `ZZ8`, `ZZ16`, `NN8` and `NN16` since each coerces into `RR64`: compiled, `firstA(k, 3000000000)` for `k: ZZ16` ran at `ZZ64` before. Walk gives `RR64` 3.0 and `ZZ64` 3. `FORTRESS_LIBRARY=one fortress typecheck` of `x1 = firstA(k, 2.5); y1: String = x1`: 'Right-hand side has type OR(ZZ32,RR64), but declared type is String.' |
+
+### Row 1628
+
+rewritten
+
+| 1628 | on both paths, under the one library, a call can take a numeral at another type than the value's beside it: `n = 7` for `n: ZZ64` runs `ZZ64`'s `=` with a `ZZ32`, and `f = 0.1` is `false` for `f: RR32 = 0.1` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `explorations/perf-probes/numeral-pairs/NumeralValues.fss` | the review of numerals beside typed values | siblings: 1016, 1017. The curator's rule: a numeral beside a value of a known type takes the value's type; the section named here still states the default's order. For `x: RR64 = 3000000000`, `x = 3000000001` is `true`: the narrowest type that takes it, `RR32`, rounds it (`numeralAttempt`, `Functionals.scala:1365`, at e95e207f4e). `<=` answers right. A program's `f(n, 7)` runs `f(a: ZZ64, b: ZZ32)` beside `f(a: ZZ64, b: ZZ64)` (`NumeralOwn.fss`, beside the reproducer). Repair with a prototype: `explorations/reviews/numerals-beside-typed-values-2026-12-22.md`, section 5. Workaround: bind the numeral at the value's type. |
+
+### Row 1661
+
+rewritten
+
+| 1661 | `=` of two equal numbers of different types is `false` on both paths where neither type coerces into the other, though a third type takes both: `i = u` for `i: ZZ32 = 1` and `u: NN32 = 1`, beside `i <= u` `true` and `i CMP u` `EqualTo` | NEGATIVE-VERIFIED | library bug (library) | silent | explorations/perf-probes/mixed-equality/EqMixed.fss | the read of the library's mixed `=` | siblings: 1628. The curator's decision: the library's general `=` becomes generic, so a pair compares at the narrowest type that both convert into. At 386ad87512 the library declares a pair of `=` for each of its 41 coercions between number types; any other pair reaches `opr =(a:Any, b:Any) = a SEQV b` (`Library/FortressLibrary.fss:96`), `false` at two types. 15 pairs have a common type and no coercion, as `ZZ8` with `NN8`, asserted unequal in `tests/SmallIntegerTypes.fss:245`; ten, as `RR64` with `ZZ64`, have none. Repair, run under walk: `explorations/reviews/numerals-beside-typed-values-2026-12-22.md`, section 5. Workaround: convert one operand first, as `n: ZZ64 = i`, then `n = u`. |
+
+### Row 506
+
+rewritten
+
+| 506 | **the compiled checker's coercion attempt tries at most 64 combinations of the types it chooses for a generic's lone type parameters, and refuses a call beyond them**: `g4(z, z, z, z, z)` for a `ZZ32` `z` with `g4[\A, B, C, D\](a: A, b: B, c: C, d: D, m: ZZ64)` is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/conversions-coercions.tex`, "Applicability with Coercion" | `ProjectFortress/compiler_tests/XXXInferComboCap.fss` | climb batch N rung I | siblings: R-507. The cap is `combos.size > 64` (`scala_src/typechecker/impls/Functionals.scala:394` at fa13e6383c). A lone parameter that numerals alone fix takes their default, its one choice, so `g3(1, 2, 3, 4)` is accepted. A `ZZ32` argument has four choices on the prelude (none, `ZZ32`, `ZZ64`, `ZZ`), so three such parameters make 64 and pass, and four make 256. The choices of independent lone parameters could be made one parameter at a time, except that the expected type couples them (`context` in `constraint`). Workaround: write the static arguments. full text: history, R-506 |
+
+### Row 1277
+
+rewritten
+
+| 1277 | the compiled checker counts no declaration whose parameter at a numeral has a trait type that the numeral's default extends, as `AnyIntegral`, so a call that another reaches by coercion is 'Ambiguous coercion': `widen(1) LSHIFT 40` between `(ZZ64, ZZ64)` and `(ZZ, ZZ32)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/tests/FlatTowerRungF.fss` | climb batch 38 rung G | siblings: R-579. `ZZ64` declares `opr LSHIFT(self,b:AnyIntegral):ZZ64` (`Library/FortressLibrary.fsi:705`), which `40` takes at its default `ZZ32` (P-173), and P-46 lets the numeral reach `LSHIFT(self,b:ZZ64)`. A program's own `k(a:W,b:ZZ64)`, `k(a:W,b:AnyIntegral)` beside `k(a:V,b:ZZ32)`, `V` with `coerce(w:W)`: `fortress typecheck` under the one library at 9262c7c41, 'Ambiguous coercion in call to function k: ... (W, ZZ64)->ZZ32; (V, ZZ32)->ZZ32.'; walk runs `k(W, ZZ64)`. Without `V`'s declaration it compiles. Step 7: :132. Not traced in the checker. Under the one library: `one_library_tests/XXXOneLibraryFixedWidthOverflowRungB.test`, which compiles the step 7 program in place. |
+
+### Row 1449
+
+rewritten
+
+| 1449 | against the one library the compiled checker accepts a numeral with a radix point, written or folded, that rounds to an infinity at `RR64` where it is an operand of `RR64`'s `+` or prefix `-`: `(1.5 TIMES 10^400) + d` for `d: RR64`, and `w: RR64 = -1.5 TIMES 10^400`, but refuses one at a receiver | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | none | climb batch 40b rung W2 | siblings: R-1376, R-980, R-1375. `FORTRESS_LIBRARY=one bin/fortress typecheck` exits 0 on `ProjectFortress/tests/NumeralFoldedInfinityAtOperandWalk.fss`, `NumeralFoldedInfinityNegatedWalk.fss` and `NumeralPointInfinityAtOperandWalk.fss`, and on `NumeralFoldedInfinityAtReceiverWalk.fss` reports 'The numeral (150…0.0) rounds to infinity in RR64.', at 64cdc68266; walk refuses all four. The fold writes the negative constant as prefix minus on the numeral (`IntegerLiteralFoldingVisitor.written`). Not traced. Its gated expected failure is left to the checker's rung. |
+
+### Row 1166
+
+rewritten
+
+| 1166 | on the compiled path a pair-valued call as the argument of a function whose one parameter has type `Any` passes the pair as two JVM arguments: the callee gets the second element, the first stays on the stack: `show(pairOf(k))` answers for a `ZZ32`; in a `try` with a `catch`, verification fails | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/types-vals-vars.tex`, "Tuple Types" | `ProjectFortress/compiler_tests/XXXPairCallAtAnyCompiled.test` | climb batch 37b rung N | siblings: R-1080, R-917, R-322, R-526, R-891. `ignore(f())` for `f: () -> (ZZ32, ZZ32)` compiles to both elements, then `invokestatic FortressLibrary.ignore:(Lfortress/AnyType$Any;)`, one parameter; the first element left at the `try`'s join gives 'Inconsistent stackmap frames at branch target 60' (`one_library_tests/XXXOneLibraryTryIgnorePair.test`), not `forTry`'s frames (javap at dc5a8bd2c). Walk passes the pair. `tests/DivRemDivModWalk.fss` meets it compiled. Workaround: bind the call first, `p: Any = f()`, and pass `p`. |
+
+### Row 1307
+
+rewritten
+
+| 1307 | a compiled call never runs another component's more specific functional method: `choose(s)` at `s: S = Vo`, with an api's `choose(s: S)` and another api's trait `V extends S` that declares `choose(self)`, runs `choose(s: S)` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Cross-Component Overloading" | ProjectFortress/compiler_tests/XXXCrossComponentDispatchMethod.test | climb batch 38c rung D, its skeptic | siblings: 1141, 894. The call's set adds no functional method (`ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala:1248` at b3d243863a), and a caller's overload method has no arm for one. With the trait and both declarations in one component, the compiled call runs the method. Walk prints 'method at V'; the base's compiled run 'top-level at S', as the rung's. It reaches the one library: compiled, `=/=` and a call of `=` at `Any` run `SEQV` where the left operand is a `FortressBuiltin` number and the right another type: for `a: ZZ16 = 3` and `r: RR64 = 3.0`, `a = r` and `a =/= r` are both `true`; so for `NN32` with `ZZ64` and `RR32` with `RR64`. |
+
+### Row 1331
+
+rewritten
+
+| 1331 | against the one library the checker refuses a list display of one value of a type parameter: `wrap[\T\](x: T): List[\T\] = <\|x\|>` gives 'Could not check call to operator <\|_\|> - [\E\](E...)->List.List[\E\] is not applicable to an argument of type T.'; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "List Expressions" | `explorations/reviews/numeral-places-audit/chk/NpSideListTC.fss` | numeral places audit | The generic varargs operator `opr <\|[\E\] xs: E... \|>` (`Library/List.fsi:114`) is not applicable to one argument of an unbounded type parameter `T`. Not traced. Workaround: a generic of another shape, as `wrapB[\T\](x: T): Box[\T\]`. Climb batch 42d rung W4: the same refusal at one pair argument: compiled against the one library, `tests/MapTest.fss:36` and `:56`, `{ k \|-> v }` against `Map`'s `opr {\|->[\Key,Val\] xs: (Key,Val)... }` (`Library/Map.fsi:97`): 'Could not check call to operator {\|->_} ... not applicable to an argument of type (String, ZZ32)'; walk runs it. R-1578's refused `member` stopped the check there before. |
+
+### Row 1298
+
+note added
+
+| 1298 | on the compiled path a call of a value of static type `Any`, `(v(3)).asString` for `v: Any`, is reported nowhere: `fortress typecheck` and `fortress compile` print nothing and exit 0, the compile writes no jar, and `fortress run` stops 'Could not load'; walk runs the call | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | none | climb batch 38b rung T's skeptic | The same on the base (dc5a8bd2c) and on 32835391a, under the prelude, with fresh caches, so not R-757. `fortress compile -debug stacktrace` prints an empty line and a stack from `ApplicationErrorFactory.makeApplicationError` at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1181` (`resolved`, at 32835391a). By the text a value whose type is no arrow type is a non-function element, so `v(3)` is a juxtaposition, and none applies to `(Any, ZZ32)`. No gated test can pass while it shows: a typecheck reports no error. Workaround: declare the value at an arrow type. |

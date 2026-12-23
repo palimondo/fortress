@@ -1,0 +1,25 @@
+(* A numeral as the base of a power, or as the value of a shift, beside a typed exponent or count. At 24bdfead8e both paths, compiled against the one library, print the same seven lines: 10^n 100 ZZ32; 10^b 100000 ZZ32; 2^m IntegerOverflow; two^m 1099511627776; 1 LSHIFT m 0 ZZ32; x / 10^n 0.015; x 10^n 150.0. The numeral stands at its default, a ZZ32. *)
+component NumeralBase
+export Executable
+ofType(x: ZZ8): String = "ZZ8"
+ofType(x: ZZ32): String = "ZZ32"
+ofType(x: ZZ64): String = "ZZ64"
+run(): () = do
+    n: ZZ64 = 2
+    b: ZZ8 = 5
+    m: ZZ64 = 40
+    two: ZZ64 = 2
+    x: RR64 = 1.5
+    println("10^n " (10^n) " " ofType(10^n))
+    println("10^b " (10^b) " " ofType(10^b))
+    try
+        println("2^m " (2^m))
+    catch e
+        IntegerOverflow => println("2^m IntegerOverflow")
+    end
+    println("two^m " (two^m))
+    println("1 LSHIFT m " (1 LSHIFT m) " " ofType(1 LSHIFT m))
+    println("x / 10^n " (x / 10^n))
+    println("x 10^n " (x 10^n))
+end
+end

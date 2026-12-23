@@ -5911,3 +5911,19 @@ Each text as it stood in PLAN, under its line; the work stays in PLAN, in the ne
 ### The line on `where` clauses
 
 - and the text's `HasIdentity`, until which an empty `SUM` or `PROD` over another algebra fails under walk (P-78; R-436).
+
+## Changed on 2026-12-23 at the results of the probe of the numeral rule and the generic `=`
+
+Each text as it stood in PLAN, under its line; the work stays in PLAN, in the new words.
+
+### "Climb batch 42's content", the line of the numeral rule and the generic `=`
+
+The probe `perf-probes/generic-equals/`, under way since that evening, prepares its patches on one tree: the two halves, R-1444's repair, without which a compiled `i = 2.0` for an `i: ZZ32` of 2 turns `false`, the numeral faults that belong with them, such as R-1566, and one family of tests that states each answer once and runs on both paths (P-209). It checks first that the removal does not bring back what the 82 were added for, a comparison that turns `false` with no error: when `Number`'s `=` left with nothing in its place, 12 of the 756 walk tests failed, and 54 comparisons of the library and 24 of the 52 demos had reached it (`CLIMB-BATCH-27.md`, section 5, probes 8, 10 and 13). The rung then applies the patches and runs the suites. It waits for no answer: it takes the default of review-queue item 713, `n SEQV 7`, unless the curator says otherwise, and leaves the ten pairs of item 714 as they are.
+
+### "Climb batch 42's content", the line of the numeral rule and the generic `=`, "The specification"
+
+- The specification: `basic/conversions-coercions.tex`, "Principles of Coercion", from "A numeral's conversion into its default ... is not a coercion" to the end of its box, and "Coercion Resolution", its sentence on a numeral's own coercion with its box; `basic/inference.tex`, "A Numeral Whose Conversions Tie", which gives every tie at a numeral to the default; `basic/expressions/literals.tex`, "Literals", whose places that fix a type leave out the value beside the numeral; and Appendix I, "The numeral types, their conversion and their default" (`appendices/changes.tex`), its change, its rationale ("of two declarations that are not ordered, the one that the default fits is invoked") and its effect.
+
+### "Climb batch 42's content", the line of the numeral rule and the generic `=`, "Tests whose asserted answer changes"
+
+- Tests whose asserted answer changes: `tests/RR32SiblingRungV.fss:53`, `a^2.5` for an `RR32` as an `RR64`; `tests/SmallIntegerTypes.fss:245`, a `ZZ8` 1 and an `NN8` 1 not `=`; and, by reading, `compiler_tests/NumeralMostSpecificCompiled.fss:33-35`, `x^3` for an `x: RR64` at the prelude's integer power, whose last bits differ from the power at `RR64` that the rule gives (against the one library the two powers agree).
