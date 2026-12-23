@@ -1,0 +1,36 @@
+74 batch runs with a journal; 27 of them hold a call that started twice
+2026-09-27  climb batch 6b    wf_08949b8a-a21  started twice: repair:O
+2026-09-28  climb batch 6.5   wf_fa14416d-889  started twice: judge:review, rung:G, rung:P, skeptic:G, skeptic:P
+    KEY CHANGED: rung:G, rung:P, skeptic:G, skeptic:P
+2026-09-28  climb batch 7R    wf_568733d7-19c  started twice: rung:J
+    KEPT AFTER AN UNFINISHED ONE: rung:U kept, rung:J ran again; skeptic:U kept, rung:J ran again
+2026-09-28  climb batch N     wf_4ba3c084-2b3  started twice: commit
+    KEY CHANGED: commit
+2026-09-29  climb batch 6.5b  wf_07b95462-a7d  started twice: gather
+2026-09-29  climb batch 7b    wf_61521277-479  started twice: gather, judge:C, rung:C, rung:L, skeptic:C, skeptic:L, skeptic:S
+    KEY CHANGED: gather, judge:C
+2026-10-02  climb batch 9     wf_f747fd3e-9e4  started twice: rung:S, rung:W
+2026-10-09  climb batch 13    wf_33c4de68-284  started twice: skeptic:O, skeptic:W
+    KEY CHANGED: skeptic:W
+2026-10-16  climb batch 16    wf_46ebb338-7a8  started twice: rung:H, rung:S
+    KEPT AFTER AN UNFINISHED ONE: rung:W kept, rung:S ran again
+2026-10-20  climb batch 19    wf_2408885e-820  started twice: rung:P, rung:S
+2026-10-30  climb batch 23    wf_a81f810e-eb0  started twice: gather, rung:C, rung:W
+2026-11-02  climb batch 25    wf_3d220d41-726  started twice: rung:A, skeptic:P
+2026-11-15  climb batch 32    wf_16f35394-635  started twice: rung:N, rung:P
+2026-11-17  climb batch 31    wf_dbc6b8c2-529  started twice: skeptic:K, skeptic:X
+2026-11-18  climb batch 33b   wf_1413c43f-684  started twice: rung:R, skeptic:N
+    KEPT AFTER AN UNFINISHED ONE: rung:W kept, rung:R ran again
+2026-11-20  climb batch 34    wf_b2847bd4-92c  started twice: skeptic:G, skeptic:T
+2026-11-30  climb batch 37b   wf_aefc0d66-39d  started twice: rung:L, rung:N
+2026-12-07  climb batch 38    wf_69fd75ae-f60  started twice: gate:after-review
+2026-12-07  climb batch 38b   wf_a85d06bd-d57  started twice: gate, review
+2026-12-08  climb batch 39    wf_97c3708e-7ca  started twice: gate, review, rung:G, rung:K
+2026-12-10  climb batch 39d   wf_69e81c23-880  started twice: skeptic:E, skeptic:H
+2026-12-10  climb batch 40    wf_41b156a4-056  started twice: rung:F, rung:R
+2026-12-10  climb batch 40b   wf_f91f033a-1d7  started twice: gate:after-review, skeptic:W2
+    KEPT AFTER AN UNFINISHED ONE: judge:N kept, skeptic:W2 ran again
+2026-12-12  climb batch 41    wf_d5f7e44f-2a1  started twice: rung:P, rung:T
+2026-12-18  climb batch 42    wf_01a86230-e03  started twice: gate, review
+2026-12-19  climb batch 42c   wf_386b48df-2e8  started twice: rung:D2, rung:W3, skeptic:D2, skeptic:G2, skeptic:I, skeptic:W3
+2026-12-20  climb batch 42d   wf_89ba8236-a2d  started twice: rung:A3, rung:C6, rung:D4, rung:G3, rung:I2, rung:K3, rung:W4, rung:Z4

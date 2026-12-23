@@ -1,0 +1,112 @@
+2026-09-18T22:57:12  batch           wf_9777a563-c5e  ended 2026-09-18T23:22:23 (rung:R1), 2 agents
+2026-09-18T23:28:34  batch    repair wf_aabc0cb2-d31  ended 2026-09-19T03:23:57 (commit), 11 agents
+2026-09-19T07:15:17  batch    1      wf_a29fd04b-a9a  ended 2026-09-19T07:46:42 (rung:M), 2 agents
+2026-09-19T08:24:09  batch    1      wf_3b5a273c-a80  ended 2026-09-19T11:44:15 (commit), 15 agents
+2026-09-20T05:29:40  batch    2      wf_d1628adb-2ee  ended 2026-09-20T10:45:44 (commit), 17 agents
+2026-09-22T18:52:41  batch    3      wf_776d7c2c-6c3  ended 2026-09-23T01:31:23 (review2), 30 agents
+2026-09-24T00:13:20  batch    3.5    wf_207012c9-0ef  ended 2026-09-24T04:50:08 (commit), 17 agents
+2026-09-26T01:31:11  batch    4      wf_f54d0e4b-63d  ended 2026-09-26T07:04:31 (commit), 19 agents
+2026-09-26T11:10:13  batch    5      wf_eb47c103-304  ended 2026-09-26T12:07:47 (rung:Z), 2 agents
+2026-09-26T12:12:58  batch    5      wf_88172730-ebe  ended 2026-09-26T17:55:09 (commit), 17 agents
+2026-09-26T23:16:54  batch    6      wf_b262c534-337  ended 2026-09-27T07:53:21 (commit), 23 agents
+2026-09-27T08:42:32  batch    6b     wf_08949b8a-a21  ended 2026-09-27T14:39:08 (commit), 14 agents
+2026-09-27T12:12:32  batch    6b     wf_2da3e152-2d5  ended 2026-09-27T12:18:11 (rung:O), 1 agents
+2026-09-27T19:49:21  batch    7      wf_8a018276-f71  ended 2026-09-28T04:05:38 (commit), 14 agents
+2026-09-28T04:32:37  batch    7R     wf_568733d7-19c  ended 2026-09-28T11:59:09 (commit), 13 agents
+2026-09-28T12:22:18  batch    7c     wf_5c4d7157-2e7  ended 2026-09-28T16:49:59 (commit), 12 agents
+2026-09-28T17:08:50  batch    6.5    wf_fa14416d-889  ended 2026-09-28T22:13:46 (commit), 17 agents
+2026-09-28T22:56:52  batch    N      wf_4ba3c084-2b3  ended 2026-09-29T09:45:20 (commit), 26 agents
+2026-09-29T09:52:05  batch    6.5b   wf_07b95462-a7d  ended 2026-09-29T17:35:13 (commit), 17 agents
+2026-09-29T22:52:06  batch    7b     wf_61521277-479  ended 2026-09-30T08:10:38 (commit), 38 agents
+2026-10-02T12:55:32  batch    8      wf_603242ca-111  ended 2026-10-02T20:32:15 (commit), 21 agents
+2026-10-02T21:38:34  batch    9      wf_f747fd3e-9e4  ended 2026-10-03T03:23:01 (commit), 22 agents
+2026-10-03T05:27:07  batch    10     wf_d5ec6194-bcc  ended 2026-10-03T11:00:00 (commit), 21 agents
+2026-10-08T23:42:09  batch    11     wf_88561d30-63b  ended 2026-10-09T04:06:47 (commit), 14 agents
+2026-10-09T10:04:16  batch    12     wf_7814a5bc-549  ended 2026-10-09T14:40:58 (commit), 17 agents
+2026-10-09T16:40:31  batch    13     wf_33c4de68-284  ended 2026-10-09T23:04:30 (commit), 20 agents
+2026-10-14T00:52:52  batch    14     wf_b9a8001b-541  ended 2026-10-14T05:35:22 (commit), 14 agents
+2026-10-14T10:53:06  batch    15     wf_34063069-0ff  ended 2026-10-14T15:56:55 (commit), 12 agents
+2026-10-16T10:02:46  batch    16     wf_46ebb338-7a8  ended 2026-10-16T18:34:05 (commit), 17 agents
+2026-10-17T13:29:08  batch    17     wf_3d858dc3-530  ended 2026-10-17T18:57:09 (commit), 16 agents
+2026-10-18T00:46:27  batch    18     wf_f345f475-9ae  ended 2026-10-18T04:42:52 (commit), 14 agents
+2026-10-20T00:37:11  batch    19     wf_2408885e-820  ended 2026-10-20T03:33:19 (commit), 12 agents
+2026-10-20T07:07:36  batch    20     wf_4cf8e3cb-bf5  ended 2026-10-20T09:17:58 (commit), 8 agents
+2026-10-23T13:31:36  batch    21     wf_225c8ddd-913  ended 2026-10-23T17:57:27 (commit), 14 agents
+2026-10-23T20:05:26  batch    21b    wf_db1dda0a-97d  ended 2026-10-23T23:45:21 (commit), 10 agents
+2026-10-24T02:00:26  batch    22     wf_5e692c7a-778  ended 2026-10-24T04:35:40 (commit), 10 agents
+2026-10-29T22:13:21  batch    22c    wf_1a894dd6-45c  ended 2026-10-30T02:50:16 (commit), 15 agents
+2026-10-30T04:00:48  batch    23     wf_a81f810e-eb0  ended 2026-10-30T06:57:49 (commit), 11 agents
+2026-10-31T11:10:31  batch    24     wf_fe6a0ece-c70  ended 2026-10-31T16:11:49 (commit), 18 agents
+2026-11-02T00:59:47  landing  24     wf_9284ce63-4a1  ended 2026-11-02T02:04:29 (judge), 6 agents
+2026-11-02T23:03:49  batch    25     wf_3d220d41-726  ended 2026-11-03T03:50:42 (commit), 20 agents
+2026-11-03T04:30:08  landing  25     wf_c21ad72e-68c  ended 2026-11-03T05:04:41 (judge), 6 agents
+2026-11-05T20:16:49  batch    26     wf_d59166e9-114  ended 2026-11-05T22:43:25 (commit), 12 agents
+2026-11-05T23:29:24  landing  26     wf_513fd6a7-1ae  ended 2026-11-06T00:42:44 (push), 24 agents
+2026-11-07T06:35:08  batch    27     wf_72601264-7dd  ended 2026-11-07T11:57:11 (commit), 29 agents
+2026-11-07T14:01:40  landing  27     wf_7c0f91a7-62c  ended 2026-11-07T16:39:52 (revival page), 25 agents
+2026-11-08T02:32:12  batch    28     wf_e14c1b80-a93  ended 2026-11-08T08:47:43 (commit), 20 agents
+2026-11-08T09:22:56  landing  28     wf_4690d700-6c9  ended 2026-11-08T11:50:40 (revival page), 25 agents
+2026-11-09T01:23:25  batch    29     wf_110667e0-c4a  ended 2026-11-09T08:50:36 (commit), 21 agents
+2026-11-09T09:30:30  landing  29     wf_450f4ab6-51d  ended 2026-11-09T12:53:27 (revival publish), 27 agents
+2026-11-09T20:44:58  batch    29b    wf_ab289a6d-124  ended 2026-11-10T00:39:58 (commit), 9 agents
+2026-11-10T01:15:59  landing  29b    wf_b5fa84b2-fbe  ended 2026-11-10T03:57:13 (revival publish), 26 agents
+2026-11-10T08:40:41  batch    30     wf_94bad6da-b78  ended 2026-11-10T12:43:20 (commit), 11 agents
+2026-11-10T13:03:28  landing  30     wf_bba18fa4-883  ended 2026-11-13T22:59:07 (revival publish), 28 agents
+2026-11-15T23:25:50  batch    32     wf_16f35394-635  ended 2026-11-16T05:36:22 (commit), 21 agents
+2026-11-16T05:59:42  landing  32     wf_f25357fb-f86  ended 2026-11-16T07:31:04 (revival publish), 26 agents
+2026-11-17T00:05:07  batch    31     wf_dbc6b8c2-529  ended 2026-11-17T04:28:17 (commit), 24 agents
+2026-11-17T06:04:53  landing  31     wf_0ba70a19-5f8  ended 2026-11-17T08:31:25 (revival page), 25 agents
+2026-11-17T06:54:18  batch    31b    wf_8ca4b98b-7c0  ended 2026-11-17T10:18:59 (commit), 11 agents
+2026-11-17T10:49:11  landing  31b    wf_f428fe5b-2d0  ended 2026-11-17T13:42:10 (revival page), 24 agents
+2026-11-17T17:42:29  batch    33     wf_6339efde-563  ended 2026-11-17T22:37:28 (commit), 17 agents
+2026-11-17T23:12:28  landing  33     wf_d55ec738-a36  ended 2026-11-18T01:43:47 (revival publish), 28 agents
+2026-11-18T02:10:09  batch    33b    wf_1413c43f-684  ended 2026-11-18T06:43:16 (commit), 18 agents
+2026-11-18T07:13:30  landing  33b    wf_42295207-c9a  ended 2026-11-18T09:19:07 (revival publish), 26 agents
+2026-11-20T14:48:59  batch    34     wf_b2847bd4-92c  ended 2026-11-20T19:14:23 (commit), 18 agents
+2026-11-20T19:51:31  landing  34     wf_df6b93cb-3bf  ended 2026-11-20T21:54:42 (revival publish), 26 agents
+2026-11-20T22:04:47  batch    34b    wf_c13d405d-3be  ended 2026-11-21T01:12:54 (commit), 7 agents
+2026-11-21T01:40:29  landing  34b    wf_a4427a24-bae  ended 2026-11-21T03:10:19 (revival page), 14 agents
+2026-11-23T09:59:40  batch    35     wf_363d0bfa-6d7  ended 2026-11-23T14:32:43 (commit), 21 agents
+2026-11-23T15:02:42  landing  35     wf_ec454fa0-c7d  ended 2026-11-23T17:24:07 (revival page), 26 agents
+2026-11-23T17:50:07  batch    35b    wf_63ab85b2-667  ended 2026-11-23T21:00:25 (commit), 11 agents
+2026-11-23T21:15:35  landing  35b    wf_0b1e2863-560  ended 2026-11-23T22:58:10 (revival page), 26 agents
+2026-11-24T01:57:24  batch    36     wf_5ccaf405-8a5  ended 2026-11-24T06:52:25 (commit), 15 agents
+2026-11-24T07:23:44  landing  36     wf_b580ea72-15e  ended 2026-11-24T09:12:15 (revival page), 25 agents
+2026-11-24T22:45:33  landing  36     wf_95a4b414-eb2  ended 2026-11-24T22:49:37 (sort), 1 agents
+2026-11-29T17:58:32  batch    36b    wf_9048e092-ffc  ended 2026-11-29T21:46:02 (commit), 13 agents
+2026-11-29T22:18:06  landing  36b    wf_3c1fc4f7-262  ended 2026-11-29T22:50:54 (land), 7 agents
+2026-11-29T23:15:31  batch    37     wf_0d87741a-754  ended 2026-11-30T03:34:15 (commit), 13 agents
+2026-11-30T04:02:11  landing  37     wf_0e466a41-3a5  ended 2026-11-30T04:30:48 (land), 7 agents
+2026-11-30T04:32:11  batch    37b    wf_aefc0d66-39d  ended 2026-11-30T08:23:16 (commit), 16 agents
+2026-11-30T09:30:16  landing  37b    wf_d067de19-876  ended 2026-11-30T09:51:11 (land), 7 agents
+2026-12-04T00:34:29  landing  37b    wf_4e180cec-ff2  ended 2026-12-04T01:19:26 (judge), 6 agents
+2026-12-04T01:47:52  landing  37b    wf_cc6c8bc9-21b  ended 2026-12-04T02:51:53 (judge), 6 agents
+2026-12-07T08:14:14  batch    38     wf_69fd75ae-f60  ended 2026-12-07T10:43:03 (commit), 21 agents
+2026-12-07T11:14:36  landing  38     wf_c1f4d79d-2fd  ended 2026-12-07T12:45:08 (revival publish), 15 agents
+2026-12-07T17:38:44  batch    38b    wf_cee35a67-7b3  ended 2026-12-07T22:50:23 (review), 15 agents
+2026-12-07T23:45:39  batch    38b    wf_a85d06bd-d57  ended 2026-12-08T02:50:50 (commit), 15 agents
+2026-12-08T03:21:10  landing  38b    wf_512a26b1-af0  ended 2026-12-08T04:49:00 (revival page), 14 agents
+2026-12-08T05:13:02  batch    38c    wf_5a58cec1-c1c  ended 2026-12-08T09:31:30 (commit), 11 agents
+2026-12-08T09:56:42  landing  38c    wf_303e7767-6a4  ended 2026-12-08T12:13:49 (revival page), 25 agents
+2026-12-08T23:04:20  batch    39     wf_97c3708e-7ca  ended 2026-12-09T05:25:12 (commit), 17 agents
+2026-12-09T05:58:40  landing  39     wf_9f56956a-380  ended 2026-12-09T07:21:44 (revival page), 14 agents
+2026-12-09T08:07:11  batch    39b    wf_ae83d63a-47c  ended 2026-12-09T15:03:48 (commit), 17 agents
+2026-12-09T15:35:09  landing  39b    wf_676b069e-99e  ended 2026-12-09T18:13:09 (revival publish), 27 agents
+2026-12-09T18:21:26  batch    39c    wf_019fe180-865  ended 2026-12-09T23:15:40 (commit), 13 agents
+2026-12-09T23:47:05  landing  39c    wf_a1682543-b05  ended 2026-12-10T02:46:00 (revival publish), 27 agents
+2026-12-10T02:46:59  batch    39d    wf_69e81c23-880  ended 2026-12-10T08:19:07 (commit), 15 agents
+2026-12-10T08:47:08  landing  39d    wf_e8e77c85-57c  ended 2026-12-10T10:58:04 (revival publish), 26 agents
+2026-12-10T10:59:20  batch    40     wf_41b156a4-056  ended 2026-12-10T16:44:27 (commit), 16 agents
+2026-12-10T17:17:42  landing  40     wf_5fc78829-f56  ended 2026-12-10T19:38:55 (revival publish), 27 agents
+2026-12-10T21:58:41  batch    40b    wf_f91f033a-1d7  ended 2026-12-11T10:04:41 (commit), 23 agents
+2026-12-11T10:44:39  landing  40b    wf_0b5e2305-22e  ended 2026-12-11T13:09:05 (revival publish), 26 agents
+2026-12-12T01:21:36  batch    41     wf_d5f7e44f-2a1  ended 2026-12-12T10:49:40 (commit), 19 agents
+2026-12-12T11:17:20  landing  41     wf_d2ff81b0-dd0  ended 2026-12-12T13:24:22 (revival publish), 28 agents
+2026-12-18T14:21:44  batch    42     wf_01a86230-e03  ended 2026-12-18T23:39:56 (commit), 32 agents
+2026-12-19T00:15:38  landing  42     wf_980b0de1-9ba  ended 2026-12-19T02:37:03 (revival publish), 26 agents
+2026-12-19T06:35:35  batch    42b    wf_e708c9eb-11a  ended 2026-12-19T16:38:39 (commit), 25 agents
+2026-12-19T17:04:30  landing  42b    wf_9c621241-35d  ended 2026-12-19T18:48:51 (revival page), 14 agents
+2026-12-19T21:25:59  batch    42c    wf_386b48df-2e8  ended 2026-12-20T15:41:22 (commit), 37 agents
+2026-12-20T16:12:20  landing  42c    wf_23fc7d8e-6ce  ended 2026-12-20T18:59:28 (revival publish), 26 agents
+2026-12-20T22:33:46  batch    42d    wf_89ba8236-a2d  ended 2026-12-22T19:05:27 (commit), 39 agents
+2026-12-22T19:24:39  landing  42d    wf_a9b425c8-972  ended 2026-12-22T21:30:20 (revival publish), 26 agents

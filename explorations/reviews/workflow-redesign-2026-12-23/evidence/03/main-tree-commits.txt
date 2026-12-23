@@ -1,0 +1,9 @@
+67 runs with a gather and a commit stage; 8 with a commit of the coordinator between them
+batch 7R   wf_568733d7-19c  gather 2026-09-28T09:25  gate 10:01  commit stage ends 11:59:  09:33:07 9102042ae1
+batch 6.5  wf_fa14416d-889  gather 2026-09-28T19:04  gate 19:47  commit stage ends 22:13:  19:07:37 54208c7961
+batch N    wf_4ba3c084-2b3  gather 2026-09-29T05:37  gate 06:52  commit stage ends 09:45:  08:59:19 407cd3d6fd, 09:08:29 2bad5a2d16, 09:08:48 bac81d8a94, 09:15:39 bca5e884a6
+batch 7b   wf_61521277-479  gather 2026-09-30T02:16  gate 07:36  commit stage ends 08:10:  04:14:05 55715c9e63, 04:14:19 d1d87e1b1a, 04:45:24 a4fb9704b1, 05:37:17 bc8902f474, 05:53:50 25cba24fcc
+batch 20   wf_4cf8e3cb-bf5  gather 2026-10-20T08:25  gate 08:50  commit stage ends 09:17:  08:41:25 e487cec2d3
+batch 27   wf_72601264-7dd  gather 2026-11-07T09:35  gate 10:25  commit stage ends 11:57:  10:39:49 bd7efb95b0
+batch 30   wf_94bad6da-b78  gather 2026-11-10T11:35  gate 12:21  commit stage ends 12:43:  11:46:11 2b73940ecf, 11:46:23 b8dafc382e
+batch 40   wf_41b156a4-056  gather 2026-12-10T15:05  gate 15:45  commit stage ends 16:44:  15:07:57 44b3265082
