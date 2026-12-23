@@ -14,6 +14,8 @@ A compile could give something else after another compile in its JVM than in a J
 | `d72a4bbe7e` | `testFast` starts its longest track first | 0004 |
 | `a8ee057e98` | **new**: the parser's rule for an array literal's elements ends with them | none |
 
+After these, the skeptic repaired three more leaks, two of which come from identity hashes: `ffed5c95bb`, `69a74dcec9` and `167c426a31`. `SKEPTIC.md` beside this file has them, with their tests.
+
 The four patches applied by `git apply --index` without a change. I left nothing of them out.
 
 The way that they follow is the tree's own. A counter is the unit's, never the JVM's (F-354), as `DesugarerUtil.beginUnit` does it. What a loop writes goes in the order of the declarations, as `declaredBefore` and `PLACE_ORDER` order it.
@@ -41,7 +43,7 @@ BUILT.md's list was made by reading the static fields. `Sweep.java` beside this 
 
     1484 programs, 707 fields before, 1820 after
 
-What a neighbour changed was the repository of the newest command, the switches made anew, the names of the library's types made anew (`Types`), `defaultCache.apis` (C's), `ManglingClassWriter.WRITTEN` (started again with each jar), `SimpleClassLoader.reloadEnvs` (walk's) and `UIDObject.prevUID`. Of the fields of classes loaded later, the ones that are neither constants nor on BUILT.md's list were `Resolver.noSpace`, true, and `Formula.stackLevel`, 0 ("Defects", below). `Formula.openedSizes`, 281, and `KindEnv.opened`, 222 names, are C's.
+What a neighbour changed was the repository of the newest command, the switches made anew, the names of the library's types made anew (`Types`), `defaultCache.apis` (C's), `ManglingClassWriter.WRITTEN` (started again with each jar), `SimpleClassLoader.reloadEnvs` (walk's) and `UIDObject.prevUID`. Of the fields of classes loaded later, the ones that are neither constants nor on BUILT.md's list were `Resolver.noSpace`, true, and `Formula.stackLevel`, 0 ("Defects", below). It does not see what goes by identity hashes and is kept nowhere: `Repeat.java` beside this file shows that (`SKEPTIC.md`, "Repeat"). `Formula.openedSizes`, 281, and `KindEnv.opened`, 222 names, are C's.
 
 Its limits: it ran no program that imports a grammar on purpose, and nothing against the one library; and of a class loaded later it does not print a field that holds a plain object, only that object's collections, numbers and texts, one level deep. The command, from `ProjectFortress/`, with a private caches folder `C`, a folder of classes `K` that holds `Sweep.class`, and the lines that set up a call:
 
@@ -104,7 +106,7 @@ I read the three together on the rehearsal's tree, for a thing that one keeps an
 
 **For the merged tree.** Only C and J together show that nothing is left:
 
-1. `NeighbourCompilesJUTest`, 11 tests and not the 10 of the batch's record, `SiblingFolderJUTest`, 1, and `ComponentStoreJUTest`, whose `testAnInterfaceOfOneNameInAnotherFolder` is the leak that this branch still has.
+1. `NeighbourCompilesJUTest`, 14 tests and not the 10 of the batch's record, `SiblingFolderJUTest`, 1, and `ComponentStoreJUTest`, whose `testAnInterfaceOfOneNameInAnotherFolder` is the leak that this branch still has.
 2. `Sweep.java`, by the command above. On the merged tree `Formula.openedSizes` and `KindEnv.opened` should no longer grow with the programs, and `Resolver.noSpace` should be false. Any other CHANGED or NEW line that is no constant and is not named here or in BUILT.md is a new leak.
 
 ## Decisions
@@ -113,7 +115,7 @@ I read the three together on the rehearsal's tree, for a thing that one keeps an
 |---|---|---|---|
 | the thirteenth leak | repaired here, its test first | reported alone | the section's "a leftover is a defect of the compiler, and it is repaired there", the curator's word of 16:44 UTC on 23 December, and P-211 |
 | how | the rule ends with the element, in a `finally` | the switch and `resolveOpsNoSpace` deleted; the switch reset at each parse | the switch is the team's, and its idea, a rule for elements, stays; reset at each parse, a literal higher in one file would still change the message of an expression below it |
-| `Formula.stackLevel` | reported | a `finally` there too | no run shows it, and C edits that file |
+| `Formula.stackLevel` | reported; then the skeptic repaired it, `69a74dcec9` | leaving it | the curator's word above: a leftover is repaired in the compiler. C edits another place of the file, and the two merge without a conflict |
 | the red run | the two test classes compiled into a folder of their own | `ant testOnly` on the tests alone | `ant` would have built the tree a second time for the same lines |
 | a ledger row for the thirteenth leak | none | a new row, closed at once | the change repairs it, and a plain gated test holds it (`tests-writing.md`, "How a defect is recorded", way 1) |
 
@@ -124,5 +126,6 @@ I read the three together on the rehearsal's tree, for a thing that one keeps an
 
 ## Defects
 
-- `Formula.stackLevel` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:307-315`) counts the nesting of `forall`, and stops the compiler at ten, 'forall stack overflow'. An exception inside `forall` leaves it raised, for every later compile of the JVM: such a compile then stops at a smaller nesting, or, after that stop itself, never. **No run shows it:** it was 0 after each of the 1,484 compiles of the sweep, and no program of mine reaches ten. Repair: a `finally`.
-- The three things that BUILT.md left ("Three that are not right") are as they were.
+- `Formula.stackLevel` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala:307-315`) counts the nesting of `forall`, and stops the compiler at ten, 'forall stack overflow'. An exception inside `forall` leaves it raised, for every later compile of the JVM: such a compile then stops at a smaller nesting, or, after that stop itself, never. No program showed it: it was 0 after each of the 1,484 compiles of the sweep, and none reaches ten. Repaired in `69a74dcec9`; `FormulaJUTest.testImpliesAfterOneThatAnExceptionEnds` was red before, 'forall stack overflow'.
+- A call that passes an overloaded function beside an argument of its result's type is taken or refused by the order of the function's declarations. The base does the same. Two tests hold it, and its row is in `record.md`; `SKEPTIC.md`, "What stays open".
+- Of the three things that BUILT.md left ("Three that are not right"), two are as they were. The third, the identity hash in the name of an inference variable, is now its number (`167c426a31`).
