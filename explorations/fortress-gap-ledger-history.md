@@ -23981,3 +23981,15 @@ rewritten
 note added
 
 | 1298 | on the compiled path a call of a value of static type `Any`, `(v(3)).asString` for `v: Any`, is reported nowhere: `fortress typecheck` and `fortress compile` print nothing and exit 0, the compile writes no jar, and `fortress run` stops 'Could not load'; walk runs the call | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | none | climb batch 38b rung T's skeptic | The same on the base (dc5a8bd2c) and on 32835391a, under the prelude, with fresh caches, so not R-757. `fortress compile -debug stacktrace` prints an empty line and a stack from `ApplicationErrorFactory.makeApplicationError` at `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1181` (`resolved`, at 32835391a). By the text a value whose type is no arrow type is a non-function element, so `v(3)` is a juxtaposition, and none applies to `(Any, ZZ32)`. No gated test can pass while it shows: a typecheck reports no error. Workaround: declare the value at an arrow type. |
+
+### Row 363
+
+rewritten
+
+| 363 | **`asDebugString` of an object with no `asString` of its own differs between the paths**: walk prints `a Box: Box`, the compiled path `Box` | NEGATIVE-VERIFIED | implementation gap (prelude) | silent | none | climb batch 3 rung S | The one library's `asDebugString` is article + `ilkName` + `": "` + `asString` (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:41-46`); the compiled `Object`'s under the prelude is `self.asString` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:357`), the article body commented out. `ProjectFortress/not_working_library_tests/Comparison1.fss:33-36` asserts `U.asDebugString = "Unordered"`, the prelude's form. By the curator's decision, a debug marker belongs in `asDebugString`, not in the printed form. The team's `one_library_tests/ComparisonTest1.fss:33-36` asserts the one library's form, `a Unordered: Unordered`, and runs compiled on it. full text: history, R-363 |
+
+### Row 1085
+
+rewritten
+
+| 1085 | a spread argument to a varargs parameter, `f(1, ys...)`, is dropped on both paths: walk and the compiled path call the declaration with the arguments before it only, so `count(1, ys...)` counts 1 where `ys` holds two | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/functions.tex`, "Function Applications" | ProjectFortress/tests/XXXVarargsSpreadArgument.fss | climb batch 33b rung G | siblings: R-624. The parser keeps the spread part (`parser/DelimitedExpr.rats:180-186`); walk evaluates only an argument tuple's plain elements (`interpreter/evaluator/Evaluator.java:1471-1473` at c799851472), and the compiled checker's `getArgList` takes only them (`scala_src/typechecker/impls/Functionals.scala:87`), so the code generator never meets one. Under walk the test prints 'FAIL: a ZZ32: 1 =/= a ZZ32: 3'. Workaround: pass the elements as arguments. |

@@ -343,7 +343,7 @@ test stringifyChars():() = do
     println '\"'.asExprString
     assert('\"'.asExprString, "'\\\"'")
     println f.asDebugString
-    assert(f.asDebugString, "a Char: f")
+    assert(f.asDebugString, "Char: f")
 end
 
 (*
