@@ -174,7 +174,7 @@ R['B'] = dict(
             (EQUALS + '15.1', 'n SEQV 7: the reading, its two limits and its harm.', CHECK),
             (EQUALS + '15.2', 'The = by the exact value: why it stands so, and what stays of the exception.', CHECK),
             (EQUALS + '15.5', 'The new words of each passage.', CHECK),
-            (REVIEW + 'equality-across-types-2026-12-23/fable-review.md#What decides', 'The grounds of the exact value, and its cost.', CHECK)])
+            (REVIEW + 'equality-across-types-2026-12-23/evidence/fable-review.md#What decides', 'The grounds of the exact value, and its cost.', CHECK)])
 R['K'] = dict(
   blurb="a class that failed to load forgets its first error, every raised exception is kept for ever, the first array of each new length makes 83 classes, the code generator builds a text for nobody at each instruction, and a grammar read back from the caches loses its template's parentheses (R-1468).",
   briefing=[('P-210', "The team's lines that stop running stay readable.", CHECK),

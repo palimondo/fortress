@@ -4,6 +4,8 @@
 
 Written for review-queue item 714, on `main` at `28bcf32b31`, whose code is `54323c51ee`'s. It is the ground for a decision that is the curator's. No file of the original tree is changed.
 
+**What was chosen, on 23 December:** the comparison by exact value, `perf-probes/generic-equals/8-equals-by-value.patch`, not the refusal that this study recommends. The coordinator chose it, by the curator's rule that the default stands after a study and a Fable review; it lands with climb batch 44's run 2 (rung B). The review, `equality-across-types-2026-12-23/evidence/fable-review.md`, finds the team's word for a refusal weaker than this study does, and the exact value stronger. The refusal stays possible later; section 5 holds what it would still cost.
+
 ## The judgement, in plain words
 
 Fortress has twelve built-in number types, and none is a kind of another. Where a conversion loses nothing, Fortress makes it for you: a `ZZ32` (Swift's `Int32`, Java's `int`) beside a `ZZ64` (`Int64`, `long`) becomes a `ZZ64`, and the two compare. A `ZZ64` and an `RR64` (`Double`) have no such meeting place, because neither can hold every value of the other. For those two, `n + x` and `n < x` are errors today. `n = x` is not: it says `false`, with no warning.
