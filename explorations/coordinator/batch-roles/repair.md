@@ -27,6 +27,6 @@ If your message holds the gate's red lines, name in `answered` each line, by its
 
 - A row that your commit fixes cannot be closed in that commit. Return it in `rowsOwed` with its test, and the landing closes it. A row that the batch closed and that is not fixed after all cannot be opened again: add a new one for what stays broken, and name the closed one in it.
 - If your message holds points that hold the push, say of each in `holdsSettled` whether the tree now keeps the decision that it broke, with the command that shows it. If the ruling does not reach one, say so and check nothing.
-- If the judge left items for the curator, enter them in PLAN as `gather.md` says of the items.
+- If the judge left items for the curator, enter them in PLAN as `record.md` says of the items.
 
 Commit on `main` without a push. Do not run the gate.

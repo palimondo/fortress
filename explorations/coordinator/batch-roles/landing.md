@@ -2,7 +2,7 @@
 
 The batch is tested and read. You bring the gate's results into the repository, check that nothing foreign or broken goes out with them, and push. After your push others build on this, and a lost machine is set up again from it. So the push comes last, and it is the one step that cannot be taken back.
 
-Your message says whether the push is held, and holds the results of the gather, the gate and the review's repairs.
+Your message says whether the push is held, and holds the results of the gather and the gate.
 
 If an earlier launch of you ran, its signs are a commit titled "Record the gate's tables and the microGPT walk check", the two logs of step 1, lines `# after-gate`, `# microgpt-` in the landed summary, and worktrees that are gone. Do none of it twice. Compare what `git ls-remote` shows with `HEAD` before you push.
 
@@ -21,12 +21,13 @@ If an earlier launch of you ran, its signs are a commit titled "Record the gate'
 3. **The figures in FACTS,** by `python3 explorations/coordinator/tools/record.py set`: in F-53 the distance and the checker count from the two tables; in F-240 the seconds of the two stages. The distance's are in its table, with the load it ran under, beside the suites. The count's are the time from `$L/checker-count/javac.txt` to `run.txt` there. Say what ran beside a stage. Bring the batch's number in both along, change no other word, and name in your summary a sentence that the new figures make false.
 4. **The specification's PDF,** if a commit of the batch changed `Specification/`. Take the first of the builds that your message lists whose text no later commit changed (`git diff --name-only <its commit> HEAD -- Specification/` prints nothing). If there is none, build it once in `Specification/fortress/`: `./ant genSource`, then `./ant tex`. It goes to `Specification/fortress.pdf`.
 5. **Commit** all this in one commit titled "Record the gate's tables and the microGPT walk check". With the PDF its message holds "historical: Specification/fortress.pdf, built from the landed text". Then, if your message lists rows that a repair fixed, run its commands and `explorations/coordinator/tools/ledger.py landing-check $BASE`, in a second commit. Leave open a row that the tool refuses, and name it.
-6. **Look at the batch's own commits,** from `$FROM` to `HEAD`, and at none before them: each ends in the skill's footer; each that touches a path outside `explorations/` and `.claude/` has its `historical:` line; `git diff --name-only $FROM HEAD -- .claude/` prints nothing. Return what it prints in `skillTouched`.
-7. **Push,** in this one command, not piped into another:
+6. **The batch's programs that step 7 tried and that failed.** They turn nothing red, and nobody else reads them, though some show a fault. Take each row of `$G/suite-compiled/verdicts.tsv` with the kind `candidate` and the verdict `FAIL`. Find the ledger row that holds it (`explorations/coordinator/tools/ledger.py find`), or add one. If the program calls valid what the checker refuses, read the case against the specification, and say in the row which is right. Commit the rows, and return each program in `candidatesRouted`.
+7. **Look at the batch's own commits,** from `$FROM` to `HEAD`, and at none before them: each ends in the skill's footer; each that touches a path outside `explorations/` and `.claude/` has its `historical:` line; `git diff --name-only $FROM HEAD -- .claude/` prints nothing. Return what it prints in `skillTouched`.
+8. **Push,** in this one command, not piped into another:
 
        git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
 
    Then `git ls-remote origin refs/heads/main refs/heads/claude/worker-brief-fable-vnnuv8 refs/heads/blinded-fable` shows the three at `HEAD`. If the push failed without a refusal, such as on a broken connection, run the same command again, whole, up to four times, with 2, 4, 8 and 16 seconds between. After a refusal push nothing more, and return what git said.
 
    If your message says that the push is held, do not push. Append to `RECORD.md` a paragraph "Not pushed.", with each reason from your message and the hash at which `origin/main` stays, and commit it.
-8. **After the push,** for each of the rungs' worktrees: if `git -C <tree> status -sb` shows nothing that is not pushed, `git worktree remove <tree>`, without `--force`, and `git branch -D <branch>`. Keep one that git refuses to remove, and name it. The base build and the branches on `origin` stay. If the push is held, keep all.
+9. **After the push,** for each of the rungs' worktrees: if `git -C <tree> status -sb` shows nothing that is not pushed, `git worktree remove <tree>`, without `--force`, and `git branch -D <branch>`. Keep one that git refuses to remove, and name it. The base build and the branches on `origin` stay. If the push is held, keep all.

@@ -38,7 +38,14 @@ Each long step runs detached, with its log, in this form, and a step counts only
        gate_compare "$(last_landed_summary)" $O/summary.txt
 
    Each line that it prints is red, but for `COUNT SUMMED`.
-6. `explorations/coordinator/tools/atomic-runs.sh $O/summary.txt`. A line that is not PASS is red.
+6. `explorations/coordinator/tools/atomic-runs.sh $O/summary.txt`, detached, with its log in `$L/atomic.txt`. A line that is not PASS is red.
+
+   Then the team's 52 demos, if a rung changed walk, the parser, a phase that both paths run or the interpreter's library, and your message does not say that they ran on this code. They run beside step 7, with the smallest share of the processors:
+
+       echo 19 2>/dev/null > /proc/self/autogroup ; echo 1000 2>/dev/null > /proc/self/oom_score_adj
+       nohup bash -c '( explorations/compile-ladder/rung-team-demos/run-demos.sh $L/demos ) > $L/demos.txt 2>&1; echo EXIT=$? >> $L/demos.txt' >/dev/null 2>&1 &
+
+   A demo that does not reach its end is red. One with `rc=137` in `$L/demos/summary.tsv` was killed for memory: run it again by its name, in a folder of its own, before you say so. Write the driver's last line into the summary, with `# demos ` before it.
 7. The interpreter's suite on the compiled path, detached, with its log in `$L/suite-compiled.txt`:
 
        explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING
@@ -46,7 +53,7 @@ Each long step runs detached, with its log, in this form, and a step counts only
    Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. The programs in `$LEAVING` are those that a rung said will leave the list. Then a sum for each class file of the library, which the next batch's base build is compared with:
 
        explorations/coordinator/tools/library-sums.py write $O/library-sums.tsv one=$L/suite-compiled/one/root/pristine prelude=$L/suite-compiled/prelude/root/pristine
-8. When step 7 has ended, the checker count, detached, with its log in `$L/count-run.txt`: `explorations/coordinator/tools/checker-count/run.sh $O/checker-count.txt $L/checker-count`. Then
+8. When step 7 and the demos have ended, the checker count, detached, with its log in `$L/count-run.txt`: `explorations/coordinator/tools/checker-count/run.sh $O/checker-count.txt $L/checker-count`. Then
 
        checker_compare "$(last_landed_checker_count)" $O/checker-count.txt CHECKER_DECLARED
 
@@ -55,4 +62,4 @@ Each long step runs detached, with its log, in this form, and a step counts only
 
 ## What you return
 
-`green` only if nothing above is red and every step has its `EXIT=` line. A line that your message says a judge has cleared is not red: name it in the summary, and look whether it still says the same. Otherwise in `failing` one entry for each red line, with the first lines of output that show the failure. In `suiteCompiled`, also each program of step 7's `verdicts.tsv` of the kind `candidate` that failed, with its reason. If the gate could not run at all, `stopped` true, and why.
+`green` only if nothing above is red and every step has its `EXIT=` line. A line that your message says a judge has cleared is not red: name it in the summary, and look whether it still says the same. Otherwise in `failing` one entry for each red line, with the first lines of output that show the failure. If the gate could not run at all, `stopped` true, and why.

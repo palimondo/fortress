@@ -28,13 +28,13 @@ In `explorations/compile-ladder/$SLUG/`, on your branch. Your skeptic and the ga
 - what was wrong, what you changed and where, and which way of the library or the team you followed;
 - the test's failing run and its passing run, each with its command and the lines that show it; or, where no program can show the goal, what does;
 - your decisions, each with the ways that you did not take;
-- the sentences of the specification that your change makes false, with file and line. The gather corrects those that your section does not give you. For each ledger row that you close, look at what `grep -rn '~<row>' Specification --include=*.tex` prints;
+- the sentences of the specification that your change makes false, with file and line. The record's writer corrects those that your section does not give you. For each ledger row that you close, look at what `grep -rn '~<row>' Specification --include=*.tex` prints;
 - each point to report that you reached, and each defect that you found, with its test or row.
 
 **`record.md`,** the lines that go into the project's record. You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, since every rung would collide there.
 
 - The FACTS entry that the change earns: the fact, its source and its test, in a few lines.
-- Ledger rows, in the template of `explorations/coordinator/tools/ledger.py`: a new row under the number `NEW-$RUNG-1`, `NEW-$RUNG-2`, which the gather replaces with the real one, also where a test names it; a changed row as its whole new line, which says how the gap stands now; a short note where it only adds a fact. Check each line with `ledger.py check --rows <file>`, and never run its `add`, `note`, `rewrite` or `close`. Before you call a row CONTESTED, read the rules that might settle its case. Before a row's claim gets wider, look with `ledger.py find --open` whether another row holds the added case.
+- Ledger rows, in the template of `explorations/coordinator/tools/ledger.py`: a new row under the number `NEW-$RUNG-1`, `NEW-$RUNG-2`, which gets its real number after the merge, also where a test names it; a changed row as its whole new line, which says how the gap stands now; a short note where it only adds a fact. Check each line with `ledger.py check --rows <file>`, and never run its `add`, `note`, `rewrite` or `close`. Before you call a row CONTESTED, read the rules that might settle its case. Before a row's claim gets wider, look with `ledger.py find --open` whether another row holds the added case.
 - A section "Revival change", if revived Fortress now differs from what a source of the team says or does. Its part "The change" gives the source and what it says, what the tree now does with the test that shows it, and the reason, and names no rung, batch or question. Its part "Provenance" gives those. Otherwise the line "Revival change: none", with the reason.
 
 Your result is short. The detail stands in the files.

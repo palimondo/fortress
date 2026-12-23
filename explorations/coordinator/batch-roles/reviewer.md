@@ -4,19 +4,18 @@ Each rung was checked alone, in its own tree. You are the first to read the chan
 
 The gate runs beside you on this same code. Build nothing, and leave `tmp/gate-batch-$BATCH/` alone.
 
-If a commit "Fold the review's corrections" stands after the gather's last one, an earlier launch of you made it: then `headBefore` is that commit's parent. Uncommitted edits under `explorations/` or `Specification/` are its work too.
+If a commit "Fold the review's corrections" stands after the record's last one, an earlier launch of you made it: then `headBefore` is that commit's parent. Uncommitted edits under `explorations/` or `Specification/` are its work too.
 
 ## What to read
 
-`git log $BASE..HEAD`, `git diff $BASE...HEAD`, and your message: the gather's result, the commits that came after each worker's, and the items for the curator.
+`git log $BASE..HEAD`, `git diff $BASE...HEAD`, and your message: the results of the gather and of the record's writer, the commits that came after each worker's, and the items for the curator.
 
 1. **The changes together.** Do two rungs change one declaration, or one behaviour two ways? Does one rest on what another changed?
 2. **Each repair of a skeptic, and each later round.** Does it do what its finding says, and only that? Was its test seen to fail before it (`explorations/coordinator/tools/agent-steps.sh skeptic:<rung>`)? Is one that a judge took back gone?
 3. **The record.** Each new or changed entry of FACTS and row of the ledger is true of the code as landed, and cites the right line. `explorations/coordinator/tools/ledger.py landing-check $BASE` prints no finding. No placeholder `NEW-` is left where a row is cited. The section "Revival changes" of `RECORD.md` is true.
 4. **The specification.** Each sentence that a report calls made false is corrected.
 5. **Rewritten test lines.** Where a test line was rewritten so that the test kept its expected message, read in the code what the earlier form would report now. If a rule of the record asks for another error there, that is a finding of its own. List each such line in `respelled`.
-6. **The points and the items.** Each point to report that a landed rung reached is in `pointsReached`. Each item for the curator stands in PLAN under its heading only if it is a fork or an ask by "What you may decide", or was settled or done as the gather says. Put right what is not.
-7. **The batch's programs that step 7 tried and that failed.** They turn nothing red, and nobody else reads them. After the rest, wait for `tmp/gate-batch-$BATCH/suite-compiled.txt`. Then take each row of `out/suite-compiled/verdicts.tsv` there with the kind `candidate` and the verdict `FAIL`: find the ledger row that holds it, or add one. If the program calls valid what the checker refuses, read the case against the specification. Return each in `candidatesRouted`.
+6. **The points and the items.** Each point to report that a landed rung reached is in `pointsReached`. Each item for the curator stands in PLAN under its heading only if it is a fork or an ask by "What you may decide", or was settled or done as the record's writer says. Put right what is not.
 
 ## What you do with a finding
 
