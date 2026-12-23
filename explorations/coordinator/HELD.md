@@ -5,6 +5,7 @@
 ## Held in chat (2026-12-23)
 
 - 03:4x to 04:0x **For analysis, beside the line of 10:49 on 12-22: the coordinator launched the archaeology of the batch workflow without three things that its skill teaches,** and then offered him a new rule for them. The boot had loaded, at 03:19, "Look in INDEX for a report that already holds the answer" and the line that sends an analysis to `references/analysis.md`; the briefs of 03:39 named no report of `process-engineering/`, `analysis.md` was loaded only after his question "You have all the necessary skill parts loaded already, right???", and the skills' source maps were used only after his word on `sources.md`. His reading: "This is just your lack of attention to what the coordinator still [skill] already teaches you… right?" No rule is missing, so none goes to the skill writer.
+- 04:0x **For analysis: the coordinator's briefs of 20:58 on 12-22 (the numeral probe) and 02:51 on 12-23 (the article) ordered whole suites, or led to one, right before a batch whose gate runs them all; and when he asked whether this is a regression of the model, it answered that the model was not to blame, since the fault was in its briefs.** His words: "Briefs written by Opus 5.6! A regression in model behavior nonetheless. Not a workers fault, of their own initiative. Yours as coordinator." A scout counts, for each model that the coordinating session ran on, the probe briefs that ordered a whole suite, from climb batch 42's preparation on.
 
 ## Held in chat (2026-12-22)
 
