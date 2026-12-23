@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 03:05 UTC on 2026-12-23** (04:05 his time, CET). Climb batch 42 is finished and its record is in line (`68e2cde297`). Climb batch 43, known fixes, is being planned while he sleeps. He asked for the compaction at 03:0x UTC.
+**State at 03:05 UTC on 2026-12-23** (04:05 his time, CET). Climb batch 42 is finished and its record is in line (`68e2cde297`). Climb batch 43, known fixes, is being planned while he sleeps. He asked at 03:0x UTC whether to compact now, and the coordinator said yes.
 
 ## The aim (his words)
 
