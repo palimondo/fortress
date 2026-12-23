@@ -710,6 +710,8 @@ object NumeralConversion {
   }
 
   private def numeralOutOfRange(e: Expr, u: Type): Option[String] = (e, u) match {
+    // the self parameter of a type's functional method, as at 300 + c
+    case (_, t: TraitSelfType) => numeralOutOfRange(e, t.getNamed)
     case (i: IntLiteralExpr, t: TraitType) if libraryType(t) =>
       val name = t.getName.getText
       val v = i.getIntVal

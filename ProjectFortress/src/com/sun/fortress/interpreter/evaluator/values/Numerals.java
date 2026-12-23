@@ -862,6 +862,66 @@ public final class Numerals {
         return plain(v);
     }
 
+    /**
+     * The types at which the numerals among args stand beside values, as the
+     * checker finds them (Functionals.besideValues): first each numeral at
+     * the type of the nearest value that takes it, those on its left before
+     * those on its right, then each at the type of the next nearest, or of
+     * its last where it has no more; null for an argument that is no numeral
+     * or stands beside no such value.  Empty where none does.  A value's type
+     * is its own, or, where that declares no coercion from a numeral, the
+     * one narrowest above it that does.  ownCoercion[0] is set where the
+     * answer rests on a program's own coercion (ownCoercionFrom).
+     */
+    static List<FType[]> besideValues(List<FValue> args, boolean[] ownCoercion) {
+        int n = args.size();
+        List<List<FType>> types = new ArrayList<List<FType>>(n);
+        int most = 0;
+        for (int i = 0; i < n; i++) {
+            List<FType> ts = new ArrayList<FType>();
+            types.add(ts);
+            if (!isNumeral(args.get(i))) continue;
+            for (int k = 1; k < n; k++) {
+                FType t = taking(args.get(k <= i ? i - k : k), args.get(i), ownCoercion);
+                if (t != null && !ts.contains(t)) ts.add(t);
+            }
+            most = Math.max(most, ts.size());
+        }
+        List<FType[]> res = new ArrayList<FType[]>(most);
+        for (int k = 0; k < most; k++) {
+            FType[] at = new FType[n];
+            for (int i = 0; i < n; i++) {
+                List<FType> ts = types.get(i);
+                if (!ts.isEmpty()) at[i] = ts.get(Math.min(k, ts.size() - 1));
+            }
+            res.add(at);
+        }
+        return res;
+    }
+
+    /** The type of the value v that takes the numeral n, or null; none where v is a numeral. */
+    private static FType taking(FValue v, FValue n, boolean[] ownCoercion) {
+        if (isNumeral(v)) return null;
+        FType own = LanguageTypes.traitOf(v.type());
+        if (takes(own, n, ownCoercion)) return own;
+        if (!Coercions.numeralCoercions(own, true).isEmpty() || !Coercions.numeralCoercions(own, false).isEmpty()) return null;
+        List<FType> above = new ArrayList<FType>();
+        for (FType t : own.getTransitiveExtends()) {
+            if (t != own && !(t instanceof FTypeTop) && takes(t, n, ownCoercion)) above.add(t);
+        }
+        for (FType t : above) {
+            boolean narrowest = true;
+            for (FType u : above) if (!t.subtypeOf(u)) narrowest = false;
+            if (narrowest) return t;
+        }
+        return null;
+    }
+
+    private static boolean takes(FType t, FValue n, boolean[] ownCoercion) {
+        if (ownCoercionFrom(t, n)) ownCoercion[0] = true;
+        return Coercions.coercionFor(t, n) != null;
+    }
+
     /** The rank of a quotient's default, QQ, among the defaults (defaultRank). */
     private static final int QUOTIENT_RANK = 3;
 

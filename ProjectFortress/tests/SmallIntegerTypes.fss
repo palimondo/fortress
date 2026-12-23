@@ -246,6 +246,9 @@ run(): () = do
   assert(dToQ = dMax, "the QQ 65535 = the NN16 MAX")
   assert(cMax = 255, "the NN8 255 = the numeral 255")
   assert(NOT (aOne = cOne), "a ZZ8 and an NN8 are not =, neither coercing into the other")
+  assert(shown(300 + cMax), "555 : ZZ32", "a numeral that NN8 cannot hold, on the left of an NN8")
+  assert(shown(cMax + 300), "555 : ZZ32", "a numeral that NN8 cannot hold, on the right of an NN8")
+  assert(shown(300 + aOne), "301 : ZZ16", "a numeral that ZZ8 cannot hold, on the left of a ZZ8")
 
   assert(shown(SUM[\ZZ8\][j <- 0#0] aTwo), "0 : ZZ8", "an empty SUM at ZZ8")
   assert(shown(PROD[\NN16\][j <- 0#0] dTwo), "1 : NN16", "an empty PROD at NN16")

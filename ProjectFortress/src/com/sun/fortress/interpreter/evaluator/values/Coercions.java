@@ -522,17 +522,34 @@ public final class Coercions {
     static final class CoercedCall extends SingleFcn {
         private final SingleFcn target;
         private final SingleFcn[] coercions;
+        /** The type into which each coercion converts, the overload's parameter types where null. */
+        private final FType[] into;
         private final OverloadedFunction owner;
 
         CoercedCall(SingleFcn target, SingleFcn[] coercions, OverloadedFunction owner) {
+            this(target, coercions, null, owner);
+        }
+
+        CoercedCall(SingleFcn target, SingleFcn[] coercions, FType[] into, OverloadedFunction owner) {
             super(target.getWithin());
             this.target = target;
             this.coercions = coercions;
+            this.into = into;
             this.owner = owner;
+        }
+
+        /** The overload that f calls, f itself where it converts no argument. */
+        static SingleFcn targetOf(SingleFcn f) {
+            return f instanceof CoercedCall ? ((CoercedCall) f).target : f;
         }
 
         int arity() {
             return coercions.length;
+        }
+
+        @Override
+        public List<FValue> fixupArgCount(List<FValue> args) {
+            return target.fixupArgCount(args);
         }
 
         List<FValue> convert(List<FValue> args) {
@@ -541,7 +558,12 @@ public final class Coercions {
             List<FType> domain = target.getDomain();
             for (int j = 0; j < coercions.length; j++) {
                 if (coercions[j] != null) {
-                    res.set(j, apply(coercions[j], Useful.clampedGet(domain, j).deRest(), oargs.get(j)));
+                    FType t = into != null ? into[j] : Useful.clampedGet(domain, j).deRest();
+                    res.set(j, apply(coercions[j], t, oargs.get(j)));
+                } else {
+                    // a numeral that the overload takes at its default stands there
+                    // also beside the converted arguments, in the dispatch that follows
+                    res.set(j, Numerals.atDefault(oargs.get(j)));
                 }
             }
             return res;

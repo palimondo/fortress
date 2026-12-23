@@ -30,8 +30,10 @@ run(): () = do
     assert(gg(5, w), "zz32", "the declaration that the numeral's default fits is the more specific")
     assert(width(1.5), "rr64", "of two declarations not ordered by subtyping, the one that the numeral's default fits")
     assert(x^2 = x x, "an RR64 to a numeral power")
-    assert(x^3 = x (x x), "the integer power of an RR64 multiplies: the numeral exponent is a ZZ32")
-    assert(NOT (x^3 = x^e), "the RR64 exponent's power rounds otherwise")
+    three: ZZ32 = 3
+    assert(x^3 = x^e, "the numeral exponent beside an RR64 is an RR64")
+    assert(x^three = x (x x), "the integer power of an RR64 multiplies")
+    assert(NOT (x^3 = x^three), "the RR64 exponent's power rounds otherwise")
     println("PASS")
   end
 

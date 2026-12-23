@@ -1,4 +1,5 @@
-(* The other operand fixes a numeral's type at =: a numeral and an NN32, NN64, RR32 or QQ of one value are equal, in either order. *)
+(* The other operand fixes a numeral's type at =: a numeral and a number of one value are equal, in either order, and it converts
+   where the number's type cannot hold it. *)
 component NumeralEqualsNumberWalk
 export Executable
 
@@ -14,6 +15,22 @@ run(): () = do
     assert(f0 = 0, "r = 0 for an RR32 zero")
     assert(h = 0.5, "h = 0.5 for the QQ 1/2")
     assert(0.5 = h, "0.5 = h for the QQ 1/2")
+    f1: RR32 = 0.1
+    assert(f1 = 0.1, "f = 0.1 for the RR32 nearest 0.1")
+    assert(0.1 = f1, "0.1 = f for the RR32 nearest 0.1")
+    assert(NOT (f1 =/= 0.1), "f =/= 0.1 for the RR32 nearest 0.1")
+    assert((case f1 of 0.1 => "taken"; else => "not taken" end), "taken", "a case clause 0.1 for the RR32 nearest 0.1")
+    x9: RR64 = 3000000001
+    assert(x9 = 3000000001, "an RR64 and a numeral that an RR32 rounds")
+    assert(NOT (x9 = 3000000000), "an RR64 and a numeral that an RR32 rounds to it")
+    i2: ZZ32 = 2
+    assert(i2 = 2.0, "a ZZ32 and a numeral with a radix point meet at RR64")
+    assert(2.0 = i2, "a numeral with a radix point and a ZZ32 meet at RR64")
+    assert(NOT (i2 = 2.5), "a ZZ32 and 2.5")
+    assert(i2 =/= 2.5, "a ZZ32 =/= 2.5")
+    c8: NN8 = 44
+    assert(NOT (c8 = 300), "an NN8 and a numeral beyond it whose low bits it holds")
+    assert(NOT (300 = c8), "a numeral beyond an NN8 and the NN8 of its low bits")
     println "PASS"
   end
 
