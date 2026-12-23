@@ -29,8 +29,8 @@ plan.md's stale list is cut:
                queue, and each review finding that a later commit names; that list is cut at STALE_CHARS
                (40,000 characters, about 250 LOOK lines), and only then is the whole list written to
                plan-stale.txt beside it, which the cut line of plan.md names
-  checks.md    at AT: record.py check --base BASE, ledger.py landing-check BASE, the notes that
-               check-index.sh finds without an INDEX line, and the citations of PLAN by line number in the
+  checks.md    at AT: record.py check --base BASE, ledger.py landing-check BASE, the studies
+               and the notes that check-index.sh finds without an INDEX line, and the citations of PLAN by line number in the
                record's own files
   sources.md   the facts-extract.sh queries of the post-batch review's routing part, its findings and its
                part for the curator, and of the batch record's items for the curator and what it left for
@@ -753,8 +753,9 @@ def checks_md():
         code, text = run(cmd)
         out += ['## ' + title, '', 'Exit %d.' % code, '', '```', text, '```', '']
     code, text = run(['bash', 'explorations/coordinator/check-index.sh'])
-    m = re.search(r'== notes missing from INDEX.md.*?(?=\n== )', text, re.S)
-    out += ['## check-index.sh', '', 'Exit %d. The notes without an INDEX line:' % code, '', '```', (m.group(0) if m else text).strip(), '```', '']
+    # The studies with several new notes come first, then the other notes without a line.
+    m = re.search(r'== studies with three new notes.*?\n(?=== index lines)', text, re.S)
+    out += ['## check-index.sh', '', 'Exit %d. The studies with several new notes, then the notes without an INDEX line:' % code, '', '```', (m.group(0) if m else text).strip(), '```', '']
     r = git('grep', '-n', r'PLAN\.md:[0-9]', AT, '--', *LIVE)
     hits = [l.split(':', 1)[1] for l in r.stdout.split('\n') if l.strip()]
     total = git('grep', '-c', r'PLAN\.md:[0-9]', AT, '--', '.').stdout

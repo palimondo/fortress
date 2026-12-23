@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
-# Checks explorations/coordinator/INDEX.md against the tree: which standalone
+# Checks explorations/coordinator/INDEX.md against the tree: which studies have
+# several new notes, where one line for the result would do, which standalone
 # notes are missing a line, which lines name a file that is gone, which lines
 # fall outside the set the index is meant to cover, and which paths named in a
-# line's prose no longer resolve. Read-only. Exit 1 if the first two are
-# non-empty.
+# line's prose no longer resolve. Read-only. Exit 1 if a note is missing a line
+# or a line names a file that is gone. The list of studies asks for a judgement
+# and does not change the exit code: a study's notes may answer different
+# questions, and then each keeps its line.
+#
+# A note is new if it has no line, or if its line came in the seven days before
+# the last commit. A line that was only reworded is not new: its path stood in
+# INDEX.md before. In a clone without that history, only the notes without a
+# line count.
 #
 # The note set is every *.md under explorations/ except run/experiment trees
 # (which document themselves in their own README) and evidence directories.
@@ -38,6 +46,22 @@ stale=$(printf '%s\n' "$keys" | while read -r p; do
 done)
 outside=$(comm -13 <(printf '%s\n' "$notes") <(printf '%s\n' "$key_notes"))
 
+# Studies: a folder with three new notes or more. The folders that hold notes on
+# many subjects are not studies.
+shared='explorations(/(coordinator(/process-engineering)?|reviews|perf-probes))?'
+now=$(cd "$root" && git log -1 --format=%ct 2>/dev/null)
+before=$(cd "$root" && git rev-list -1 --before="$(( ${now:-0} - 604800 ))" HEAD -- explorations/coordinator/INDEX.md 2>/dev/null)
+recent=
+[ -n "$before" ] && recent=$(comm -23 <(printf '%s\n' "$key_notes") \
+  <(cd "$root" && git show "$before:explorations/coordinator/INDEX.md" | grep -oP '^- `\K[^`]+' | sort -u) \
+  | grep -v '/evidence/' | while read -r p; do [ -e "$root/$p" ] && echo "$p"; done)
+new=$(printf '%s\n' "$missing" "$recent" | grep . | sort -u)
+studies=$(printf '%s\n' "$new" | grep . | sed 's|/[^/]*$||' | grep -vxE "$shared" | sort | uniq -c | awk '$1 >= 3 {print $2}')
+# The missing notes that no study in that list holds.
+single=$(printf '%s\n' "$missing" | grep . | while read -r p; do
+  printf '%s\n' "$studies" | grep -qxF -- "${p%/*}" || echo "$p"
+done)
+
 tracked=$(mktemp); trap 'rm -f "$tracked"' EXIT
 (cd "$root" && git ls-files) > "$tracked" 2>/dev/null || : > "$tracked"
 
@@ -55,8 +79,22 @@ n() { [ -z "$1" ] && echo 0 || printf '%s\n' "$1" | wc -l | tr -d ' '; }
 echo "INDEX.md check — $(cd "$root" && git rev-parse --short HEAD 2>/dev/null || echo 'no git')"
 echo "notes in scope: $(n "$notes")   index entries: $(n "$keys")"
 echo
-echo "== notes missing from INDEX.md ($(n "$missing")) =="
-[ -n "$missing" ] && printf '%s\n' "$missing"
+echo "== studies with three new notes or more ($(n "$studies")) =="
+[ -n "$studies" ] && echo "One line for the result. The notes that only feed it go into the folder's evidence/ by git mv, and get no line; a note that answers a question of its own keeps its line." \
+  && printf '%s\n' "$studies" | while read -r d; do
+  names=$(printf '%s\n' "$new" | grep . | while read -r p; do
+    [ "${p%/*}" = "$d" ] || continue
+    printf '%s\n' "$missing" | grep -qxF -- "$p" && echo "${p##*/} (no line)" || echo "${p##*/}"
+  done)
+  result=$(printf '%s\n' "$names" | grep -E '^(REPORT|RESULTS|RANKED)\b')
+  others=$(printf '%s\n' "$names" | grep -vE '^(REPORT|RESULTS|RANKED)\b')
+  echo "$d: $(n "$names") new"
+  echo "  the result: $([ -n "$result" ] && printf '%s\n' "$result" | paste -sd, | sed 's/,/, /g' || echo 'none named REPORT, RESULTS or RANKED')"
+  echo "  the others: $(printf '%s\n' "$others" | paste -sd, | sed 's/,/, /g')"
+done
+echo
+echo "== notes missing from INDEX.md ($(n "$missing"))$([ "$(n "$missing")" != "$(n "$single")" ] && echo ", $(( $(n "$missing") - $(n "$single") )) of them in the studies above") =="
+[ -n "$single" ] && printf '%s\n' "$single"
 echo
 echo "== index lines naming a file that does not exist ($(n "$stale")) =="
 [ -n "$stale" ] && printf '%s\n' "$stale"
