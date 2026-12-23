@@ -1330,12 +1330,13 @@ object STypesUtil {
 
     val sparams = getStaticParams(fnType).filter(_.isLifted)
     if (sparams.isEmpty || fnType.getMethodInfo.isNone) return Some((fnType, Nil))
+    val receiver = getTypeAt(argType, fnType.getMethodInfo.unwrap.getSelfPosition)
 
     // Builds a constraint given the arrow with inference variables.
     def makeConstraint(infArrow: ArrowType, map: Map[Op, Op]): CFormula = {
       // Get the type of the `self` arg and form selfArg <:? selfType
-      val SMethodInfo(selfType, selfPosition) = infArrow.getMethodInfo.unwrap
-      val tConstraint = getTypeAt(argType, selfPosition) match {
+      val SMethodInfo(selfType, _) = infArrow.getMethodInfo.unwrap
+      val tConstraint = receiver match {
         case Some(selfArgType) => checkSubtype(selfArgType, selfType)
         case None => False
       }
@@ -1348,8 +1349,10 @@ object STypesUtil {
     }
 
     // Do the inference, the method's own static params renamed apart from the
-    // receiver's static args.
-    inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
+    // receiver's static args: once for the calls whose receivers have one type.
+    analyzer.kept[Option[(ArrowType, List[StaticArg])]](("lifted", fnType, receiver, mOps), _ => true) {
+      inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
+    }
   }
 
   /**

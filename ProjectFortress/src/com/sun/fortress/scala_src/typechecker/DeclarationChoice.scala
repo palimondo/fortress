@@ -295,15 +295,17 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
     // arrow before any static argument is inferred, a dotted method's with
     // the static parameters of the trait that declares it, and self at its
     // trait's type, as a functional method's self parameter has it in the
-    // signature (FunctionalMethod.parameters).
+    // signature (FunctionalMethod.parameters). An arrow is read so once in the
+    // unit's check, not at each call that offers it.
     lazy val declared: ArrowType = {
       val schema = candidate.overloading.flatMap(o => toOption(o.getSchema)).orElse(generic).getOrElse(candidate.arrow)
-      atTrait(candidate.fnl match {
+      val arrow = candidate.fnl match {
         // a dotted member, getters and setters among them, at its declaration with its
         // trait's static parameters lifted, so that they are bound where it is compared
         case Some(m: Method) => makeArrowFromFunctional(m.originalMethod, true).getOrElse(schema)
         case _ => schema
-      }).asInstanceOf[ArrowType]
+      }
+      analyzer.kept[ArrowType](("at its trait", arrow), _ => true)(atTrait(arrow).asInstanceOf[ArrowType])
     }
 
     def isDotted: Boolean = candidate.fnl.exists(_.isInstanceOf[Method])
