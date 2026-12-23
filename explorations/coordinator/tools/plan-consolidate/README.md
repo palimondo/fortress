@@ -4,7 +4,7 @@
 
 ## What the run does
 
-PLAN's third consolidation follows the method of the consolidations of 2026-10-15 and 2026-10-30 (PLAN's header comment; `process-engineering/plan-map.md`; the commits `ad56edb62` and `19cc0223f`). A closed item moves word for word to PLAN-history, under the heading it stood under. An open item whose text stands in another home is cut to one line with a pointer. An open item with no other home stays. The inventory gives each of PLAN's 504 lines from line 15 to line 702 a verdict and a mark, by its line number at `8ab0dcd48`.
+PLAN's third consolidation follows the method of the consolidations of 2026-10-15 and 2026-10-30 (PLAN's header comment; `evidence/plan-map.md`; the commits `ad56edb62` and `19cc0223f`). A closed item moves word for word to PLAN-history, under the heading it stood under. An open item whose text stands in another home is cut to one line with a pointer. An open item with no other home stays. The inventory gives each of PLAN's 504 lines from line 15 to line 702 a verdict and a mark, by its line number at `8ab0dcd48`.
 
 The run has a mechanical part and a writing part:
 

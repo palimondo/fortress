@@ -76,7 +76,7 @@ X_BRIEFING = [
   (WC + "B.6 Decisions", "The probe's decisions: only clauses of constraints alone are conditional, and ZeroIndexed is written outside the condition."),
   (TCJ + "2. The ways, weighed", "Way 3 for lists, and the structural = that a list of pairs loses without it."),
   (TCJ + "3. The recommendation", "The rung's shape: the bound, the conditional entry, the structural =, and the partial order of lists left to the rung."),
-  ("doc:explorations/reviews/open-asks-2026-10-16.md#Ask 1. A", "A primer on the clause, what walk does with it today, and walk's override check under it since climb batch 13."),
+  ("doc:explorations/coordinator/evidence/open-asks-2026-10-16.md#Ask 1. A", "A primer on the clause, what walk does with it today, and walk's override check under it since climb batch 13."),
   (WHERE, "The where clauses' rules: the section your revision box joins, with the condition's meaning."),
   ("doc:Specification/basic/operators/opr-overview.tex#Comparisons Operators", "The text's sentence that lists compare lexicographically when their elements support the comparison."),
   (CHG + "Where-clause variables in extends clauses", "The entry your new Appendix I entry follows; a clause that binds a new variable keeps its reading."),

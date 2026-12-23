@@ -300,7 +300,7 @@ def apply(where):
         s, e, intro, subs, order = sec
     else:
         s = e = None
-        intro = ['', 'Moved or rewritten at PLAN\'s third consolidation, on 2026-11-03, by the method of the consolidations of 2026-10-15 and 2026-10-30 (`process-engineering/plan-map.md`), on the inventory `process-engineering/plan-consolidation-2026-11-03/inventory.md`, from `PLAN.md` as at `%s`: the earlier texts word for word, each under the heading it stood under; a line kept word for word in PLAN is not repeated here.' % base, '']
+        intro = ['', 'Moved or rewritten at PLAN\'s third consolidation, on 2026-11-03, by the method of the consolidations of 2026-10-15 and 2026-10-30 (`evidence/plan-map.md`), on the inventory `process-engineering/plan-consolidation-2026-11-03/inventory.md`, from `PLAN.md` as at `%s`: the earlier texts word for word, each under the heading it stood under; a line kept word for word in PLAN is not repeated here.' % base, '']
         subs, order = {}, []
     for n in sorted(where):
         h = head0[n - 1]
