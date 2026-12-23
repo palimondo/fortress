@@ -1368,6 +1368,21 @@ public class Naming {
     }
 
     /**
+     * The default type of the integer numerals of these values, where nothing
+     * fixes a type (literals.tex, "Literals"): the first of ZZ32, ZZ64 and ZZ
+     * that holds them all. The one place that decides it: the compiled
+     * checker, the code generator and walk read it here.
+     */
+    public static String integerDefault(java.math.BigInteger... values) {
+        for (String type : new String[] {"ZZ32", "ZZ64"}) {
+            boolean all = true;
+            for (java.math.BigInteger v : values) if (!integerRange(type).holds(v)) all = false;
+            if (all) return type;
+        }
+        return "ZZ";
+    }
+
+    /**
      * Whether a size is a value of a size static parameter's kind, and the
      * words that refuse it where it is not: null where it fits, else the
      * refusal, the size shown as shown. A nat parameter's values are those

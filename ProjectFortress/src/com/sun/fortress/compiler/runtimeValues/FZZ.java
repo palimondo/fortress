@@ -11,6 +11,8 @@
 
 package com.sun.fortress.compiler.runtimeValues;
 
+import com.sun.fortress.runtimeSystem.Naming;
+
 import java.lang.invoke.MethodHandle;
 import java.math.BigInteger;
 
@@ -49,20 +51,21 @@ public abstract class FZZ extends FValue {
      * component; the code generator calls these where the checker typed the number so.
      */
     public int numberAsZZ32() {
-        if (val.bitLength() > 31) throw Utility.makeFortressException("IntegerOverflow");
-        return val.intValue();
+        return inRange("ZZ32").intValue();
     }
     public long numberAsZZ64() {
-        if (val.bitLength() > 63) throw Utility.makeFortressException("IntegerOverflow");
-        return val.longValue();
+        return inRange("ZZ64").longValue();
     }
     public int numberAsNN32() {
-        if (val.signum() < 0 || val.bitLength() > 32) throw Utility.makeFortressException("IntegerOverflow");
-        return val.intValue();
+        return inRange("NN32").intValue();
     }
     public long numberAsNN64() {
-        if (val.signum() < 0 || val.bitLength() > 64) throw Utility.makeFortressException("IntegerOverflow");
-        return val.longValue();
+        return inRange("NN64").longValue();
+    }
+    /** The number, where the integer type of this name holds it. */
+    private BigInteger inRange(String type) {
+        if (!Naming.integerRange(type).holds(val)) throw Utility.makeFortressException("IntegerOverflow");
+        return val;
     }
     public int numberAsZZ8() { return com.sun.fortress.nativeHelpers.simpleByteArith.byteFromBigInteger(val); }
     public int numberAsZZ16() { return com.sun.fortress.nativeHelpers.simpleShortArith.shortFromBigInteger(val); }

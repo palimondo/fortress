@@ -268,10 +268,11 @@ public final class Numerals {
             if (s != null) return s.value;
             BigInteger v = x.getIntVal();
             s = new Site(NumeralNumbers.of(x), v);
-            if (Naming.integerRange("ZZ32").holds(v)) {
+            String byDefault = Naming.integerDefault(v);
+            if (byDefault.equals("ZZ32")) {
                 s.value = new IntNumeral(v.intValue(), s);
                 s.plain = FInt.make(v.intValue());
-            } else if (Naming.integerRange("ZZ64").holds(v)) {
+            } else if (byDefault.equals("ZZ64")) {
                 s.value = new LongNumeral(v.longValue(), s);
                 s.plain = FLong.make(v.longValue());
             } else {

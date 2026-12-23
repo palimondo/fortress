@@ -390,8 +390,8 @@ public final class NumeralCoercionFold {
         private Object integer(BigInteger v, Type t) {
             Class<?> rep = t == null ? null : representation(t);
             if (rep == null) {
-                int l = v.bitLength();
-                rep = l <= 31 ? Integer.class : l <= 63 ? Long.class : BigInteger.class;
+                String byDefault = Naming.integerDefault(v);
+                rep = byDefault.equals("ZZ32") ? Integer.class : byDefault.equals("ZZ64") ? Long.class : BigInteger.class;
             }
             if (rep == Integer.class) return Integer.valueOf(v.intValue());
             if (rep == Long.class) return Long.valueOf(v.longValue());

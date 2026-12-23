@@ -34,6 +34,7 @@ import com.sun.fortress.scala_src.typechecker._
 import com.sun.fortress.exceptions.StaticError
 import com.sun.fortress.useful.{HasAt, NI}
 import com.sun.fortress.repository.ProjectProperties
+import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.compiler.codegen.FnNameInfo
 /**
  * Provides the implementation of cases relating to functionals and functional
@@ -682,11 +683,7 @@ trait Functionals { self: STypeChecker with Common =>
   def numeralReading(es: List[Expr]): Option[Type] = {
     val big = es.collect { case l: IntLiteralExpr => l.getIntVal }
     val point = es.exists(e => getType(e).exists(Types.isRadixPointNumeralType))
-    val name =
-      if (point) "RR64"
-      else if (big.forall(v => v.bitLength < 32)) "ZZ32"
-      else if (big.forall(v => v.bitLength < 64)) "ZZ64"
-      else "ZZ"
+    val name = if (point) "RR64" else Naming.integerDefault(big: _*)
     // The numeral types now carry each numeral's four numbers, so the targets
     // are found from one numeral's own type.
     val from = es.flatMap(e => getType(e).filter(Types.isNumeralType)).collect { case t: TraitType => t }.headOption.getOrElse(return None)
