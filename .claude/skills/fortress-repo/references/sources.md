@@ -2437,3 +2437,4 @@ The ground of these changes is three branches of climb batch 44, run 1: C, `wip/
 - `compiler.md`, "Testing an edit here", the quick loop: C, `REPORT.md`, section 7, C, and `Shell.settings` for the switches that an entry's name holds.
 - `compiler.md`, "Testing an edit here", the bullet on the choice of a declaration: a new rule. D, `REPORT.md`, section 3, the two reads that the question lacked, and `record.md`, "FACTS", 1. Settled by the coordinator.
 - `compiler.md`, "The checker's time", a scratch folder for each timed, profiled or instrumented run: a new rule. C, `checker-count/run.sh`, its header. Settled by the coordinator.
+- `session.md`, "The Bash tool and waits", its last paragraph: a new rule on the scratchpad. A worker deleted all of the shared folder on 2026-12-23, with the folder of another running worker in it. Settled by the coordinator.
