@@ -22611,3 +22611,17 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-626
 
 2026-12-23 14:01Z · added · from `explorations/reviews/unused-files-harvest-2026-12-23.md`, "4. For the record" · by a worker (Opus), at the coordinator's brief: the hand-over checked: ExprInfo.equals and SpanInfo as generated, and a run of NodeEq.java, which makes the fact an observed one for VarRef; the parentheses, which ignoreForEquals also names, added
+
+### F-22
+
+2026-12-23 14:02Z · rewritten · from `explorations/reviews/repository-harvest-2026-12-23/REPORT.md`, "3.4 `linker/` (signed Tristan King, January and February 2012)" · commit `b65b3bd25` · by a worker (Opus), at the coordinator's brief: the hand-over's third fact: the map links functions, not types; checked in linker.txt, 2 to 5, and in ClassRewriter.rewrite, which replaces a whole constant alone
+
+- F-22 **When a component's name differs from the api that it exports, neither path finds the component, for an exported function or variable alike.** The specification resolves an imported api to any component that exports it (`Specification/basic/components/overview.tex`). The tree looks for the component only under the api's name, in `Linker.whoIsImplementingMyAPI`, unless a user maps the api to its component by hand with the `alink` or `clink` command of `linker/LinkShell.java`. So `fortress link` and walk refuse the program at link or at load. The code generator names a reference to an exported declaration after the api, and the declaring class after the component. The link step rewrites such a reference to the component only when the repository names it, so files compiled one by one, without `fortress link`, fail when they run (R-320, the messages and the workaround). The missing step is the component repository's: finding the component that exports the api. No api of the one library is implemented by a component of another name: every `Library/*.fsi` and `ProjectFortress/LibraryBuiltin/*.fsi` has a `.fss` of its name, but `Executable`, which a program exports (read in the tree). Gated by the expected failure `compiler_tests/XXXExportVarRungXLinked.test`. Detail: `compile-ladder/rung-export-var/REPORT.md`, "The measurement that separates them".
+
+### F-627
+
+2026-12-23 14:02Z · added · from `explorations/reviews/repository-harvest-2026-12-23/REPORT.md`, "3.6 `bin/comp/`: the store of January 2012" · commit `b65b3bd25` · by a worker (Opus), at the coordinator's brief: the hand-over's first fact, checked in component-system.txt, the patch and the scripts
+
+### F-628
+
+2026-12-23 14:02Z · added · from `explorations/reviews/repository-harvest-2026-12-23/REPORT.md`, "3.1 `HygienicRenamer.scala` (Allen, 2009-08-14, 293 lines)" · commit `b65b3bd25` · by a worker (Opus), at the coordinator's brief: the hand-over's second fact, checked in renamer.txt and in the class

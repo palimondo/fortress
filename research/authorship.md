@@ -50,7 +50,7 @@ committing within a week of its username starting, on the same files.
 | **Guy L. Steele Jr.** (177) | gls, Guy Steele | 2008-07 → 2012-06 | Certain |
 | **Janus Dam Nielsen** (144) | jdn | 2007-10 → 2009-01 | High — syntax-abstraction commits; *Growing a Syntax* co-author |
 | **Scott Kilpatrick** (119) | skilpat | 2008-02 → 2011-08 | **Verified**: spec acknowledgments ("skilpat, who signed SCA"); GitHub github.com/skilpat; OOPSLA 2011 co-author |
-| **Tristan King** (112) | tristan.king@gmail.com | 2012-01 → 2012-06 | Real name in history; mailing-list admin "tristan"; compiler tests (BigOpTests, BirdCount). Background unresolved |
+| **Tristan King** (112) | tristan.king@gmail.com | 2012-01 → 2012-06 | Real name in history; mailing-list admin "tristan"; compiler tests (BigOpTests, BirdCount); the linker of January 2012, `linker/`. Background unresolved. Perhaps the same person as Jean-Baptiste Tristan below [inferred]: `22a5f0ca9b`, the first commit under this name (2012-01-19, 19:42), says "Removed the code I added to the Instantiating class loader", code that `8267d2d088`, the last commit under the other, had brought three hours before (`explorations/reviews/repository-harvest-2026-12-23/REPORT.md`, 2.2). Kept as two |
 | **Michael Spiegel** (110) | mspiegel | 2007-11 → 2008-08 | **Verified**: spec acknowledgments ("mspiegel, who signed SCA"); interpreter/memory-footprint work |
 | **Nels Beckman** (95) | nbeckman | 2008-05 → 2009-07 | High — typechecker commits; CMU PhD student era |
 | **Victor Luchangco** (76) | victorl, Victor Luchangco | 2008-07 → 2012-05 | Certain — spec co-author |
@@ -59,7 +59,7 @@ committing within a week of its username starting, on the same files.
 | **Andrew P. Black?** (56) | black | 2008-08 → 2008-12 | Medium — printing-in-the-presence-of-concurrency library work over one semester, consistent with a Fall 2008 sabbatical visit; unconfirmed |
 | **Karl Naden** (48) | karl.naden | 2011-06 → 2012-08 | **Verified**: his CMU page — Oracle Labs intern, summer 2011, "techniques for instantiating generic types at runtime"; his 2012-08-31 instantiation writeup is nearly the last commit of the whole history |
 | **Steve Heller** (35) | steve.heller | 2008-08 → 2008-12 | Certain by name; listed in spec acknowledgments; benchmark programs (paraffins, gauntlet) |
-| **Jean-Baptiste Tristan** (27) | Jean-Baptiste Tristan | 2011-11 → 2012-01 | Certain — Oracle Labs researcher; experimental component-system prototype and ZZ/NN64 numeric test suites |
+| **Jean-Baptiste Tristan** (27) | Jean-Baptiste Tristan | 2011-11 → 2012-01 | Certain — Oracle Labs researcher; experimental component-system prototype (`bin/comp/`) and ZZ/NN64 numeric test suites. Perhaps also "Tristan King" above |
 | **Ryan Culpepper** (23) | ryanc | 2008-05 → 2008-08 | High — grammar composition / macro keywords; *Growing a Syntax* co-author |
 | **Kento Emoto** (6) | emoken | 2008-12 → 2009-07 | High — spec acknowledgments list Emoto (U. Tokyo); commits are "GoGs (generators of generators) for 2D arrays", his research topic |
 | **Changhee Park** (8) | changhee.park | 2010-04 → 2012-06 | High — pattern-matching desugarer/typechecker; KAIST, Ryu's group |
