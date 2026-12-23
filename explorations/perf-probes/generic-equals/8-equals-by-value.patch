@@ -1,0 +1,174 @@
+diff --git a/Library/FortressLibrary.fss b/Library/FortressLibrary.fss
+index 851c6b16cf..6a9f0b09b3 100644
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -93,7 +93,56 @@ here(): Region = Global
+ * Equality and ordering
+ ************************************************************)
+ 
+-opr =[\T\](a:T, b:T):Boolean = a SEQV b
++(** Two values with no %=% of a type of their own: two numbers are equal if
++    their values are, exactly, and any other two if they are strictly equivalent. *)
++opr =[\T\](a:T, b:T):Boolean =
++    typecase (a, b) of
++        (x:Number, y:Number) => equalNumbers(x, y)
++        else => a SEQV b
++    end
++
++(* No type takes both a ZZ64 and an RR64, so neither converts: each has a
++   rational value, unless it is a NaN or an infinity, which equals no number
++   of an exact type. A number type of a program's own has no such value. *)
++private equalNumbers(a:Number, b:Number):Boolean =
++    typecase (a, b) of
++        (x:RR64, y:RR64) => (x = y)
++        (x:RR64, y:RR32) => (x = y.asRR64)
++        (x:RR32, y:RR64) => (x.asRR64 = y)
++        (x:RR32, y:RR32) => (x = y)
++        else => do
++            (v, w) = (exactValue(a), exactValue(b))
++            if v.holds AND: w.holds then (v.get = w.get) else a SEQV b end
++        end
++    end
++
++private exactValue(a:Number):Maybe[\QQ\] =
++    typecase a of
++        x:RR64 => if x.isFinite then Just[\QQ\](exactRR64(x)) else Nothing[\QQ\] end
++        x:RR32 => exactValue(x.asRR64)
++        x:QQ => if x.isFinite then Just[\QQ\](x) else Nothing[\QQ\] end
++        x:ZZ => Just[\QQ\](x)
++        x:ZZ64 => Just[\QQ\](x)
++        x:ZZ32 => Just[\QQ\](x)
++        x:ZZ16 => Just[\QQ\](x)
++        x:ZZ8 => Just[\QQ\](x)
++        x:NN64 => Just[\QQ\](x)
++        x:NN32 => Just[\QQ\](x)
++        x:NN16 => Just[\QQ\](x)
++        x:NN8 => Just[\QQ\](x)
++        else => Nothing[\QQ\]
++    end
++
++(* A finite float: its 53-bit significand, times a power of two. *)
++private exactRR64(x:RR64):QQ = do
++    bits = x.rawBits
++    biased = narrow((bits RSHIFT 52) BITAND 2047)
++    fraction = big(bits BITAND 4503599627370495)
++    significand = if biased = 0 then fraction else fraction + big(4503599627370496) end
++    scale = (if biased = 0 then 1 else biased end) - 1075
++    size:QQ = if scale >= 0 then significand LSHIFT scale else significand / (big(1) LSHIFT (-scale)) end
++    if bits < 0 then -size else size end
++end
+ 
+ opr =/=[\T\](a:T, b:T):Boolean = NOT (a=b)
+ 
+@@ -317,7 +366,7 @@ assert[\T\](x:T, y:T, failMsg: Any, failMore: Any...): () =
+     end
+ 
+ (** How a failed assertion shows a value *)
+-debugText(x: Any): String =
++private debugText(x: Any): String =
+     typecase x of
+         x':Object => x'.asDebugString
+         else => "" x
+diff --git a/ProjectFortress/tests/NumberMixedEqualityWalk.fss b/ProjectFortress/tests/NumberMixedEqualityWalk.fss
+index 2925075851..556cf6c582 100644
+--- a/ProjectFortress/tests/NumberMixedEqualityWalk.fss
++++ b/ProjectFortress/tests/NumberMixedEqualityWalk.fss
+@@ -1,7 +1,7 @@
+ component NumberMixedEqualityWalk
+ export Executable
+ 
+-(*) Two numbers of different types compare by = at the narrowest type that both convert into, in either order, and where no type takes both by a written conversion into RR64.
++(*) Two numbers of different types compare by = at the narrowest type that both convert into, in either order, and where no type takes both by their exact values. A number typed Any or Number compares by its value too.
+ 
+ run(): () = do
+     i0: ZZ32 = 0
+@@ -144,7 +144,52 @@ run(): () = do
+     deny(i3 = f4 OR f4 = i3 OR i3 =/= f3, "ZZ32 and RR32 of other values, and =/=")
+     assert(l3 = w3 AND w3 = l3, "ZZ64 and NN64 of one value meet at ZZ")
+     deny(l3 = w4 OR w4 = l3 OR l3 =/= w3, "ZZ64 and NN64 of other values, and =/=")
++    (*) no type takes both
++    assert(l3 = r3 AND r3 = l3, "ZZ64 and RR64 of one value")
++    deny(l3 = r4 OR r4 = l3 OR l3 =/= r3, "ZZ64 and RR64 of other values, and =/=")
++    assert(l3 = f3 AND f3 = l3, "ZZ64 and RR32 of one value")
++    deny(l3 = f4 OR f4 = l3 OR l3 =/= f3, "ZZ64 and RR32 of other values, and =/=")
++    assert(u3 = r3 AND r3 = u3, "NN32 and RR64 of one value")
++    deny(u3 = r4 OR r4 = u3 OR u3 =/= r3, "NN32 and RR64 of other values, and =/=")
++    assert(u3 = f3 AND f3 = u3, "NN32 and RR32 of one value")
++    deny(u3 = f4 OR f4 = u3 OR u3 =/= f3, "NN32 and RR32 of other values, and =/=")
++    assert(w3 = r3 AND r3 = w3, "NN64 and RR64 of one value")
++    deny(w3 = r4 OR r4 = w3 OR w3 =/= r3, "NN64 and RR64 of other values, and =/=")
++    assert(w3 = f3 AND f3 = w3, "NN64 and RR32 of one value")
++    deny(w3 = f4 OR f4 = w3 OR w3 =/= f3, "NN64 and RR32 of other values, and =/=")
++    assert(g3 = r3 AND r3 = g3, "ZZ and RR64 of one value")
++    deny(g3 = r4 OR r4 = g3 OR g3 =/= r3, "ZZ and RR64 of other values, and =/=")
++    assert(g3 = f3 AND f3 = g3, "ZZ and RR32 of one value")
++    deny(g3 = f4 OR f4 = g3 OR g3 =/= f3, "ZZ and RR32 of other values, and =/=")
++    assert(q3 = r3 AND r3 = q3, "QQ and RR64 of one value")
++    deny(q3 = r4 OR r4 = q3 OR q3 =/= r3, "QQ and RR64 of other values, and =/=")
++    assert(q3 = f3 AND f3 = q3, "QQ and RR32 of one value")
++    deny(q3 = f4 OR f4 = q3 OR q3 =/= f3, "QQ and RR32 of other values, and =/=")
++    beyond: ZZ64 = 9007199254740993
++    nearest: RR64 = 9007199254740992.0
++    deny(beyond = nearest, "a ZZ64 that no RR64 holds, and the RR64 nearest to it")
++    assert((beyond - 1) = nearest, "the ZZ64 that this RR64 holds")
++    assert(beyond.asRR64 = nearest, "the written conversion rounds")
++    tenth: QQ = 1/10
++    nearTenth: RR64 = 0.1
++    deny(tenth = nearTenth, "1/10 is no RR64")
++    infinite: RR64 = 1.0/0.0
++    zeroBelow: RR64 = -0.0
++    deny(l0 = nan OR g0 = nan OR l0 = infinite OR infinite = q0, "a NaN and an infinity equal no exact number")
++    assert(l0 = zeroBelow, "the zero of either sign has the value 0")
++    (*) a number whose static type gives it no conversion
++    anyL: Any = l3
++    anyR: Any = r3
++    numberU: Number = u3
++    assert(anyL = i3 AND i3 = anyL AND anyL = 3, "a ZZ64 typed Any and a ZZ32")
++    assert(anyL = r3 AND anyL = anyR AND anyR = 3.0, "a ZZ64 typed Any and an RR64")
++    assert(numberU = i3 AND numberU = l3 AND numberU = 3 AND numberU = f3, "an NN32 typed Number")
++    deny(anyL = i4 OR anyL = r4 OR anyL =/= i3 OR numberU = i4, "of other values, and =/=")
++    deny(anyL = "3", "a number and a string")
++    anyNan: Any = nan
++    deny(anyNan = anyNan, "a NaN typed Any")
+     (*) in tuples, and at the library's assert
++    assert((l3, i3) = (r3, i3), "a pair whose elements have no common type")
+     assert((l3, i3) = (i3, l3), "pairs meet element by element")
+     assert((l3, i3, r3) = (i3, r3, i3), "triples meet element by element")
+     deny((l3, i3) =/= (i3, l3), "=/= of two pairs")
+diff --git a/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss b/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss
+index 8d15a73a19..4dc8494747 100644
+--- a/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss
++++ b/ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss
+@@ -1,21 +1,26 @@
+-(* A value whose static type is Any or Number fixes no type: a numeral beside it takes its default, and no other number converts. *)
++(* A value whose static type is Any or Number fixes no type: a numeral beside it takes its default, and it converts into no type itself. *)
+ component XXXNumeralBesideAnyWalk
+ export Executable
+ 
+ same(a: Any, b: Any): String = "any"
+ same(a: NN32, b: NN32): String = "nn32"
+ 
++value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
++    coerce(x: ZZ64) = Wide(big(x))
++    opr =(self, other: Wide): Boolean = v = other.v
++end
++
+ run(): () = do
+     u: NN32 = 0
+     a: Any = u
+     assert(same(a, 0), "any", "conversions-coercions.tex, section \"Principles of Coercion\": an argument of static type Any fixes no type for the numeral beside it")
+-    assert(NOT (a = 0), "an NN32 zero typed Any and a numeral at its default, a ZZ32, are not strictly equivalent")
++    assert(NOT (a SEQV 0), "an NN32 zero typed Any and a numeral at its default, a ZZ32, are not strictly equivalent")
++    f: RR32 = 0.1
++    b: Any = f
++    assert(NOT (b = 0.1), "the RR32 nearest 0.1 typed Any and a numeral at its default, the RR64 nearest 0.1")
+     n: ZZ64 = 7
+-    k: ZZ32 = 7
+     m: Number = n
+-    assert(NOT (m = 7), "a ZZ64 typed Number and a numeral")
+-    assert(NOT (m = k) AND NOT (k = m), "a ZZ64 typed Number and a ZZ32 of its value")
+-    assert(m = n, "a ZZ64 typed Number and a ZZ64 of its value")
++    assert(NOT (m = Wide(big(7))), "a ZZ64 typed Number and a program's number type that takes a ZZ64")
+     println("PASS")
+   end
+ 

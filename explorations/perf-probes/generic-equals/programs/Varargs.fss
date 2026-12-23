@@ -1,0 +1,22 @@
+(* A numeral beside a value where the declaration takes both at Any or at a type parameter without a bound. *)
+component Varargs
+import List.{...}
+export Executable
+kind(x: Any): String = typecase x of ZZ32 => "ZZ32"; ZZ64 => "ZZ64"; RR64 => "RR64"; RR32 => "RR32"; NN8 => "NN8"; else => "other" end
+two(a: Any, b: Any): String = kind(b)
+all(xs: Any...): String = (do var r: String = ""; for x <- seq(xs) do r := r || kind(x) || " " end; r end)
+print2(xs: Any...): String = (do var r: String = ""; for x <- seq(xs) do r := r || ("" x) || " " end; r end)
+more(xs: Any...): String = "any " || ((do var r: String = ""; for x <- seq(xs) do r := r || kind(x) || " " end; r end))
+more(x: String): String = "string"
+numbers(a: Number, b: Number): String = kind(b)
+same2[\T\](a: T, b: T): String = kind(b)
+parted[\A, B\](a: A, b: B): String = kind(b)
+run(): () = do
+    n: ZZ64 = 7; x: RR64 = 1.5; c: NN8 = 200; a: Any = n
+    println("two(n, 7) " two(n, 7) ", two(x, 7) " two(x, 7) ", two(c, 300) " two(c, 300) ", two(a, 7) " two(a, 7) ", two(7, n) " two(7, n))
+    println("all(n, 7) " all(n, 7) "; all(x, 7) " all(x, 7) "; all(7, x, 8) " all(7, x, 8))
+    println("more(n, 7) " more(n, 7) "; print2(x, 7) " print2(x, 7))
+    println("numbers(n, 7) " numbers(n, 7) ", same2(n, 7) " same2(n, 7) ", parted(n, 7) " parted(n, 7))
+    println("n SEQV 7 " (n SEQV 7) ", 7 SEQV n " (7 SEQV n) ", n = 7 " (n = 7))
+end
+end

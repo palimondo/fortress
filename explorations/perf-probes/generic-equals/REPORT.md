@@ -311,3 +311,109 @@ The last row is 0 on the base, a `ZZ32` shifted by 40. `ZZ64` alone declares its
 - *`appendices/changes.tex:4205-4210`*, "A numeral beside a value of an integer type is converted to that type where no declaration of the operator is applicable to the two without coercion, or where the one that is applicable is less specific than that type's own". Proposed: "A numeral beside a value of an integer type has that type where the operator takes both at one type (`\secref{coercion}`), and that type's own declaration of the operator is then the most specific".
 - *`appendices/changes.tex:4215-4218`*, "a numeral exponent reaches the power's declarations over `\EXP{\mathbb{Z}32}` and `\TYP{AnyIntegral}`". It stays true at the integer types. At `\EXP{\mathbb{R}64}` and `\EXP{\mathbb{R}32}` a numeral exponent now stands at the base's type. Proposed, after it: "beside a base of type `\EXP{\mathbb{R}64}` or `\EXP{\mathbb{R}32}` it has the base's type".
 - *`appendices/changes.tex:5715-5720`*, "that a numeral at a call goes to the most specific declaration that takes it, by its own coercion if need be, with its default as the last resort". It records the decision of 10 November and stays as history. Proposed, after it: "It decided on 22~December 2026 that beside a value which the declaration takes at the same type a numeral has the value's type, so that this rule holds only where no such value stands beside it."
+
+## 15. `n SEQV 7` and the ten pairs, as patches after the rung
+
+A series of its own, on top of patches 1, 2, 3, 4 and 6: `7-any-is-one-type.patch`, then `8-equals-by-value.patch`. `5-seqv-not-decided.patch` is replaced by 7. Nothing is kept apart.
+
+### 15.1 `n SEQV 7` (item 713)
+
+**The rule, in the words that the curator read:** a value counts where the function takes it and the numeral as the same type. `SEQV` takes both at `Any`, so the 7 beside a `ZZ64` `n` is a `ZZ64`, and `n SEQV 7` is `true` on both paths. So is `f SEQV 0.1` for the `RR32` nearest 0.1. A value typed `Any` or `Number` is still no known type.
+
+**The reading holds, with two limits that I found by building it to the letter first.**
+
+1. **A varargs parameter.** To the letter, the arguments of `xs: Any...` are all taken at one type, so the 7 of `format("loss %f after %d steps", x, 7)` beside an `RR64` `x` becomes 7.0. The library's own `format` then stops: 'Unification error: Closure/Constructor for radix param 2 (val:ZZ64) got arg 7.0:RR64'. Today it prints `loss 1.5 after 7 steps`. `print` and `println` of `Stream` and `File` would print `7.0`. Such a parameter relates no two of its arguments. So patch 7 takes each argument of a varargs parameter by itself where its type is wider than the value's. At a varargs parameter of a number type nothing changes, since the numeral converts into that type anyway.
+2. **A more specific declaration that the numeral's own conversion reaches.** `g(n, 5)` over `g(a: Any, b: Any)` and `g(a: ZZ64, b: ZZ32)` still runs the second, as P-173 says in so many words. So the older check at `Any` does not go as a whole. What goes is its last clause: with no such declaration, the numeral now has the value's type and not its default.
+
+**What is left of the harm.** A program's own function of two parameters of type `Any` that prints and does not compare: `show(x, 7)` for `show(a: Any, b: Any)` and an `RR64` `x` gives `1.5 7.0`, where it gives `1.5 7` today. No rule that names no function tells `show` from `SEQV`. A search of the library, the suites, the demos and microGPT for such calls finds none whose printed form moves: the declarations over two parameters of type `Any` that receive a numeral beside a typed number are `SEQV` and the test helpers `tst` (`tests/Brackets.fss:34`, a `ZZ64` where it was a `ZZ32`, printed alike). The marker that shows it for whole suites has not run through one yet (15.4).
+
+**What moves** (`programs/Varargs.fss`, `PrintBeside.fss`), on both paths alike: `n SEQV 7`, `7 SEQV n` and `f SEQV 0.1` from `false` to `true`; the 7 of `two(n, 7)` for `two(a: Any, b: Any)` or `(a: Number, b: Number)` from a `ZZ32` to a `ZZ64`. `parted[\A, B\](a: A, b: B)` and every varargs call stay.
+
+### 15.2 The ten pairs (item 714)
+
+`n = x` for the `ZZ64` 3 and the `RR64` 3.0 is `false` today, with no warning, where `n + x` and `n < x` are refused.
+
+**Every way that I found, judged by the brief's four things.** The cases are `programs/TenWays.fss` and `TenPairs.fss`. "Own type" is a program's number type with one `=` of its own and a coercion from `ZZ64`.
+
+| Way | A silent wrong answer | Both paths the same | Own type, one `=` | Refuses what is valid today | Tried |
+|---|---|---|---|---|---|
+| **A. `false` stays** | yes, all ten pairs | yes, but not for a number typed `Any` | served | nothing | the tree |
+| **B. The checker refuses** a call whose type parameter meets two unlike arguments at no type | none compiled | no: walk sees no static type, and goes on answering `false` until it runs the checker (P-12) | served | yes: the rule can name neither `=` nor a number, so it also refuses `<|"x", 1|>`, and the comparison of a `G[\String\]` with a `G[\ZZ32\]` in `tests/GS3.fss` | not built |
+| **C. A declaration at `Number`**, `=(a: Number, b: Number)` or `=[\T extends Number\](a: T, b: T)` | – | – | the first takes `Wide = n` before `n` converts | – | both, under walk: the library does not load |
+| **D. Twenty exact declarations** | none for typed numbers | yes for typed numbers; a number typed `Any` only where the compiled dispatch reaches them (F-622) | served | nothing | not built |
+| **E. The general `=` compares two numbers by their exact values** | none | yes, also for the library's numbers typed `Any` or `Number` | served | nothing | **built, patch 8** |
+| **F. The general `=` raises** at two numbers with no common type | none | yes | served | yes: a search in a list of `Any` or `Number` stops at the first number of another type | not built |
+| **G. No general `=`**, as in the compiler's prelude | none | nearly: refused compiled, stopped under walk | served | yes: every `=` of values whose type declares none, and of values typed `Any`; at least 19 places of the library's main component | not built |
+| **H. `QQ` takes an `RR64` by a coercion**, exact but for NaN and the infinities | none | yes | served | nothing, but `n + x` and `n < x` then run too, in rational arithmetic, unasked | not built |
+| **I. `RR64` takes a `ZZ64` by a coercion** | yes: 2^53 + 1 equals 2.0^53 | yes | served | nothing | not built; P-74 rules it out |
+
+**Why C cannot be.** `Number` is open (P-160), so a value can be a `Number` and a `Region` at once. A declaration at `Number` then stands beside `Region`'s own `=` with no more specific one for their meet, and walk refuses the library: 'first parameters a:[Number,Number] and self:[Region,Region] are unrelated (neither subtype, excludes, nor equal)'. The bounded form is refused in the same way. Each trait with an `=` of its own, a program's too, would have to exclude `Number`.
+
+**The way that I choose is E.** Its one change is in the body of a declaration that P-165 already rewrites:
+
+    opr =[\T\](a:T, b:T):Boolean =
+        typecase (a, b) of
+            (x:Number, y:Number) => equalNumbers(x, y)
+            else => a SEQV b
+        end
+
+- **It is reached only where no type takes both**, or where a static type hides the numbers. Typed numbers that meet run their common type's own `=`, as before.
+- **It compares exact values.** Every number of the library's types has a rational value, but for a NaN and the infinities. `equalNumbers` compares the two; the significand and the exponent of a float are read from its bits, with no rounding. A NaN or an infinity equals no exact number.
+- **Every implicit conversion of the library is exact (P-74).** So with E, `=` between two of its numbers means one thing at every pair, whether they convert or not: they have the same value. The written `beyond.asRR64 = nearest` rounds, and is `true` for the `ZZ64` 2^53 + 1 and the `RR64` 2^53; `beyond = nearest` is `false`.
+- **It forces no float on a program's number.** The struck `asFloat` was a method that each number type had to supply. Here a type of a program's own has no value that the library knows, and compares by its own `=`, or by `SEQV` where it declares none. `Cx(3.0, 0.0) = x` is `false`.
+- **It mends most of the accepted exception.** `a = i`, `a = 7` and `a = x` for `a: Any` holding a `ZZ64` give the value's answer on both paths, since the general `=` looks at the values. With patches 1 to 6 alone the compiled answers were `false`. The team's `generatorTest.fss:39` will then hold when walk runs the checker.
+- **Its cost.** 50 lines in `FortressLibrary.fss`, three private helpers of it, no line in the api, none in the checker or in walk.
+
+**What E changes against P-165**, whose words are "its general `=` is generic, both sides of one type: `opr =[\T\](a: T, b: T) = a SEQV b`. So `=` works like `+`: each type's own, plus conversion".
+
+| P-165 | With E |
+|---|---|
+| No `=` between two different number types is declared | the same |
+| One general `=`, generic, at one type parameter | the same declaration |
+| Its body is `a SEQV b` | two numbers compare by value; any two other values by `SEQV` |
+| Both sides are of one type | true where a type takes both. At the ten pairs `T` is `Any` or `Number`, so the type parameter relates the two sides in name only, and the body compares numbers of two types |
+| `=` works like `+` | up to the ten pairs: there `n + x` is refused, and `n = x` answers |
+| Where no type takes both, the program writes `x.asRR64 = y`; what `=` does without it is open | the program need not write it. The two can differ: the written conversion rounds, the general `=` does not |
+| A number typed `Any` or `Number` is not converted | still not converted; its value is compared |
+
+P-168 stands: `n SEQV x` is `false`. The way nearest to P-165's letter would be a refusal, B or G, and each has the cost that the table above gives.
+
+**What stays of the exception** (P-59, P-209), each asserted in `XXXNumeralBesideAnyWalk.fss`, which walk fails and the compiled path passes: the choice among a program's overloads beside a value typed `Any`; `a SEQV 7`; a numeral that rounds, `b = 0.1` for the `RR32` nearest 0.1 typed `Any`; and a program's own number type, `m = Wide(big(7))`, whose coercion walk applies by the run-time type.
+
+### 15.3 The patches
+
+| Patch | Sources | Library | Tests | In all |
+|---|---|---|---|---|
+| `7-any-is-one-type` | +77 −30, 4 files | – | +17 | +94 −30, 6 files |
+| `8-equals-by-value` | – | +51 −2, 1 file | +57 −7 | +108 −9, 3 files |
+
+- **7.** The check at a type wider than the value's keeps the value's type, unless the numeral's own conversion reaches a more specific declaration. `atOneType` refuses a varargs parameter there. Walk's `NonPrimitive.atValuesBeside` does the same for a function that is not overloaded, which walk never sends through its choice of a declaration.
+- **8.** The body of the general `=`, and its three helpers. `debugText`, which patch 4 adds, becomes `private`, as the helpers are: a program can use each of these names for its own.
+- *Tests of 7:* `NumeralEqualsNumberWalk` (`n7 SEQV 7`, `7 SEQV n7`, `f1 SEQV 0.1`, `strictly(n7, 7)`), seen failing without the change on both paths; `NumeralMostSpecificWalk` (`ofTwo`, `ofMany`, `ofBoth`).
+- *Tests of 8:* `NumberMixedEqualityWalk`, the ten pairs in both orders, the edges, and numbers typed `Any` or `Number`; `XXXNumeralBesideAnyWalk`, now with what stays of the exception.
+
+### 15.4 What ran, and what did not
+
+On the form with 7 and 8, on both paths, with one answer for both:
+
+- `NumberMixedEqualityWalk`, `NumeralMostSpecificWalk`, `NumeralEqualsNumberWalk` and `NumberEqualityOwnTypeWalk` pass under walk and compiled. `SmallIntegerTypes` passes under walk. `XXXNumeralBesideAnyWalk` fails under walk as it is meant to, and passes compiled.
+- `TenPairs.fss` prints the same on both paths. `TenWays.fss` differs at one answer, `a = Wide(...)` for a number typed `Any`: the exception.
+- The fourteen components compile with the new `=`, 'OK (14 tests)', on a build that had patch 7 in its first form, to the letter.
+
+Not run: `ant testSystem` (started, and stopped on the coordinator's word), `ant testOneLibrary`, microGPT on either path, the demos, the count stage.
+
+### 15.5 Sentences of the specification
+
+On top of sections 8 and 14.
+
+- `basic/conversions-coercions.tex`, the new passage of section 8's item 1. Its last sentence becomes: "Where no such value stands beside the numeral, the numeral is read as follows; so it is where the two parameters are of a type wider than the value's, as `\TYP{Any}` is, and a declaration that the numeral's own coercion reaches is more specific. The arguments of a varargs parameter of such a type stand each by itself."
+- `basic/expressions/literals.tex:227-232`, "Where nothing fixes a type, as where … a parameter has the type `\TYP{Any}` … the numeral is converted into its default". Proposed, after it: "Beside a value that the call takes at the same parameter type, the value fixes the type there too: `\EXP{n \sequiv 7}` is `\VAR{true}` for an `\EXP{n}` of type `\EXP{\mathbb{Z}64}` that is 7 (`\secref{coercion}`)."
+- `appendices/changes.tex:3130-3146`, section 8's item 7. From "their general `=` is generic" on it becomes: "their general `\EXP{=}` is generic, `\EXP{\KWD{opr}\;=\llbracket{}T\rrbracket(a\COLON{}T, b\COLON{}T)}`. It compares two numbers by their exact values and any other two values by `\EXP{\sequiv}`. So where no type takes both, as for an `\EXP{\mathbb{R}64}` and a `\EXP{\mathbb{Z}64}`, they are equal if their values are: the `\EXP{\mathbb{Z}64}` 3 and 3.0, but not $2^{53}+1$ and the `\EXP{\mathbb{R}64}` $2^{53}$. A NaN or an infinity equals no number of an exact type. The written conversion `\EXP{x.\VAR{asRR64} = y}` rounds first. A number type of a program's own that declares no `\EXP{=}` compares by `\EXP{\sequiv}`."
+- `appendices/changes.tex:5922-5928`, section 8's item 11. The proposal there is false with patch 8. In its place: "The compiled path converts no number typed `\TYP{Any}` or `\TYP{Number}`, but the general `\EXP{=}` compares its value, so that `\EXP{a = 0}` is `\VAR{true}` there too. The paths differ where the numeral's default is another value than its conversion, as for the `\EXP{\mathbb{R}32}` nearest to 0.1 beside 0.1, at a call that chooses among a program's declarations, and at `\EXP{\sequiv}`."
+
+### 15.6 Left for the curator
+
+1. **The ten pairs:** E, or `false`, or a refusal. The table of 15.2 is the case; E is built.
+2. **The varargs limit on `n SEQV 7`'s rule.** The words that the curator read do not hold it. Without it `format` and `print` get worse.
+
+**A defect met on the way:** under walk `m.nextUp` for the `RR64` −0.0 gives 0.0, whose bits are 0, where 0.0's own `nextUp` is 4.9E-324. Not run compiled; no ledger row looked for.

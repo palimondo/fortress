@@ -1,0 +1,14 @@
+(* A function over Any that prints its arguments, and does not compare them: a numeral beside a typed value. *)
+component PrintBeside
+import Format.{...}
+export Executable
+show(a: Any, b: Any): String = "" a " " b
+showAll(xs: Any...): String = do var r: String = ""; for x <- seq(xs) do r := r || ("" x) || " " end; r end
+run(): () = do
+    x: RR64 = 1.5; n: ZZ64 = 3
+    println("show(x, 7) " show(x, 7) "; showAll(x, 7) " showAll(x, 7))
+    println("n SEQV 3 " (n SEQV 3))
+
+    println(format("loss %f after %d steps", x, 7))
+end
+end

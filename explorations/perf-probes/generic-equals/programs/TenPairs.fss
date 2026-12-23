@@ -1,0 +1,23 @@
+(* Two numbers whose types no type takes both, and numbers typed Any or Number. *)
+component TenPairs
+export Executable
+run(): () = do
+    n: ZZ64 = 3; u: NN32 = 3; w: NN64 = 3; z: ZZ = 3; q: QQ = 3; h: QQ = 1/2; t: QQ = 1/10
+    x: RR64 = 3.0; f: RR32 = 3.0; y: RR64 = 0.5; g: RR32 = 0.5; d: RR64 = 0.1; e: RR32 = 0.1; m: RR64 = -0.0; o: ZZ64 = 0
+    nan: RR64 = 0.0/0.0; inf: RR64 = 1.0/0.0; infS: RR32 = narrow(inf); min: RR64 = m.nextUp
+    println("equal " (n = x) (x = n) (u = x) (x = u) (w = x) (x = w) (z = x) (x = z) (q = x) (x = q))
+    println("equal " (n = f) (f = n) (u = f) (f = u) (w = f) (f = w) (z = f) (f = z) (q = f) (f = q))
+    println("=/= " (n =/= x) (x =/= n) (u =/= x) (f =/= z) (q =/= f))
+    println("halves " (h = y) (g = h) (n = y) (h = x))
+    println("tenths " (t = d) (t = e) (t =/= d))
+    big53: ZZ64 = 9007199254740993; x53: RR64 = 9007199254740992.0
+    println("2^53 + 1 " (big53 = x53) ((big53 - 1) = x53) (big53.asRR64 = x53))
+    huge: ZZ = big(1) LSHIFT 1000
+    println("2^1000 " (huge = huge.asRR64) ((huge + 1) = huge.asRR64))
+    println("zero, NaN, infinity " (o = m) (o = nan) (o = inf) ((1/0) = inf) (min = (big(1) / (big(1) LSHIFT 1074))))
+    a: Any = n; b: Any = x; i: ZZ32 = 3; c: Number = u; s: Any = "3"; k: Any = nan; l: Any = infS
+    println("typed Any " (a = i) (a = 3) (a = x) (a = b) (c = x) (c = i) (b = 3.0) (a = 4) (a = s) (k = k) (l = inf) (a =/= i) (b =/= i))
+    println("SEQV typed Any " (a SEQV i) (n SEQV x))
+    println("pairs " ((n, i) = (x, i)) ((n, x) = (x, n)) (Just[\Number\](n) = Just[\Number\](x)))
+end
+end

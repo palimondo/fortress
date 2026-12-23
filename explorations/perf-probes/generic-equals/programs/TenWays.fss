@@ -1,0 +1,23 @@
+(* The cases by which the ways for two numbers with no common type are judged. *)
+component TenWays
+export Executable
+value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
+    coerce(x: ZZ64) = Wide(big(x))
+    opr =(self, other: Wide): Boolean = v = other.v
+end
+value object LastDigit(v: ZZ32) extends Number
+    coerce(x: ZZ32) = LastDigit(x)
+    opr =(self, other: LastDigit): Boolean = (v MOD 10) = (other.v MOD 10)
+end
+object Cx(re: RR64, im: RR64) extends Number
+    opr =(self, other: Cx): Boolean = (re = other.re) AND (im = other.im)
+end
+object Tally(v: ZZ32) extends Number end
+run(): () = do
+    n: ZZ64 = 3; x: RR64 = 3.0; i: ZZ32 = 3; a: Any = n; s: Any = "3"; j: ZZ32 = 7
+    println("n = x " (n = x) ", n = i " (n = i) ", n =/= x " (n =/= x))
+    println("Wide = n " (Wide(big(3)) = n) ", LastDigit = j " (LastDigit(17) = j) ", Cx = Cx " (Cx(3.0, 1.0) = Cx(3.0, 1.0)))
+    println("Cx = x " (Cx(3.0, 0.0) = x) ", Tally = Tally " (Tally(3) = Tally(3)) ", Tally = i " (Tally(3) = i))
+    println("typed Any: a = i " (a = i) ", a = x " (a = x) ", a = s " (a = s) ", a = Wide " (a = Wide(big(3))))
+end
+end

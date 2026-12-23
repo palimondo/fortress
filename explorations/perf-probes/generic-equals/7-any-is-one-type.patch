@@ -1,0 +1,281 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java
+index e3f916cd6c..16f4107b6d 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/NonPrimitive.java
+@@ -127,13 +127,43 @@ public abstract class NonPrimitive extends Simple_fcn {
+         return res;
+     }
+ 
++    /**
++     * args with each numeral that stands beside a value taken at a parameter
++     * of the same type, wider than the value's, as Any, converted into the
++     * value's type (Numerals.taking), the nearest such value on its left
++     * before those on its right; at any other parameter, and at a varargs
++     * parameter, a numeral converts into the parameter's type.
++     */
++    private List<FValue> atValuesBeside(List<FValue> args) {
++        if (args == null || !Numerals.anyNumeral(args)) return args;
++        int n = args.size();
++        List<FValue> res = args;
++        for (int i = 0; i < n; i++) {
++            if (!Numerals.isNumeral(args.get(i))) continue;
++            FType p = Useful.clampedGet(params, i).getType();
++            if (p instanceof FTypeRest) continue;
++            for (int k = 1; k < n; k++) {
++                int j = k <= i ? i - k : k;
++                if (!Useful.clampedGet(params, j).getType().equals(p)) continue;
++                FType t = Numerals.taking(args.get(j), args.get(i), new boolean[1]);
++                if (t == null) continue;
++                if (t.subtypeOf(p) && !p.subtypeOf(t)) {
++                    if (res == args) res = new ArrayList<FValue>(args);
++                    res.set(i, Coercions.coerce(t, args.get(i)));
++                }
++                break;
++            }
++        }
++        return res;
++    }
++
+     /**
+      * Take passed-in parameters, type check them.
+      * Intended to be called from NativeApp.
+      * Do not bother calling this if you also call buildEnvFromParams.
+      */
+     public List<FValue> typecheckParams(List<FValue> args) {
+-        args = fixupArgCount(args);
++        args = atValuesBeside(fixupArgCount(args));
+         List<FValue> coerced = null;   // args with any converted argument in place
+         Iterator<FValue> argsIter = args.iterator();
+         Iterator<Parameter> paramsIter = params.iterator();
+@@ -218,7 +248,7 @@ public abstract class NonPrimitive extends Simple_fcn {
+         if (argsTemp == null) return bug(
+                 "The number of parameters (" + params.size() + ") does not match with the number of arguments (" +
+                 args.size() + ").");
+-        args = argsTemp;
++        args = atValuesBeside(argsTemp);
+         Iterator<FValue> argsIter = args.iterator();
+         FValue arg = null;
+         int i = 0;
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+index 9475017a5a..c583535ecc 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/Numerals.java
+@@ -897,7 +897,7 @@ public final class Numerals {
+     }
+ 
+     /** The type of the value v that takes the numeral n, or null; none where v is a numeral. */
+-    private static FType taking(FValue v, FValue n, boolean[] ownCoercion) {
++    static FType taking(FValue v, FValue n, boolean[] ownCoercion) {
+         if (isNumeral(v)) return null;
+         FType own = LanguageTypes.traitOf(v.type());
+         if (takes(own, n, ownCoercion)) return own;
+diff --git a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+index edb5a6cf7f..757562f8ac 100644
+--- a/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
++++ b/ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java
+@@ -3155,10 +3155,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+      * (atOneType): the 10 of 10^n does not stand at the type of an n that
+      * the power takes at AnyIntegral.  Where it does not count, and where no
+      * declaration takes the numeral at its type, the next nearest value
+-     * decides.  Where none does, or where that one type is wider than the
+-     * value's, as Any, the numeral goes to the most specific declaration
+-     * that its own conversion reaches, or else stays at its default, as with
+-     * no value beside it (bestMatchAtDefaults).
++     * decides.  Where none does, the numeral goes to the most specific
++     * declaration that its own conversion reaches, or else stays at its
++     * default, as with no value beside it (bestMatchAtDefaults); so it does
++     * where that one type is wider than the value's, as Any, and such a
++     * declaration is more specific than the one so chosen.
+      */
+     private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
+         List<List<Numerals.Beside>> left = Numerals.besideValues(args, ownCoercion);
+@@ -3180,7 +3181,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+             for (int i = 0; i < beside.length; i++) {
+                 List<Numerals.Beside> values = left.get(i);
+                 if (values.isEmpty()) continue;
+-                if (atValues == null ? values.size() == 1 : atOneType(atValues, i, values.get(0).at, args.size())) continue;
++                if (atValues == null ? values.size() == 1 : atOneType(atValues, i, values.get(0), args.size())) continue;
+                 values.remove(0);
+                 settled = false;
+             }
+@@ -3197,26 +3198,35 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
+             }
+             if (wider) {
+                 SingleFcn own = bestMatchPlaced(args, rest, someOverloads, ownCoercion);
+-                if (own != null && FTypeTuple.make(atCall(own, args.size())).subtypeOf(FTypeTuple.make(chosen))) return own;
++                if (own != null) {
++                    FType o = FTypeTuple.make(atCall(own, args.size()));
++                    FType c = FTypeTuple.make(chosen);
++                    if (o.subtypeOf(c) && !c.subtypeOf(o)) return own;
++                }
+             }
+         }
+         return atValues;
+     }
+ 
+     /**
+-     * Whether f takes the arguments at positions i and j of a call of n
+-     * arguments at one type: at two parameters of one type, a type parameter
+-     * of f's own being the same type only as itself, or at self and at a
+-     * parameter whose type lies below the trait that declares f, as at
+-     * =(self, other: T) in Equality[\T\].
++     * Whether f takes the numeral at position i of a call of n arguments and
++     * the value v beside it at one type: at two parameters of one type, a
++     * type parameter of f's own being the same type only as itself, or at
++     * self and at a parameter whose type lies below the trait that declares
++     * f, as at =(self, other: T) in Equality[\T\].  The arguments of a
++     * varargs parameter whose type is wider than the value's are taken each
++     * by itself: print(xs: Any...) relates no two of them.
+      */
+-    private static boolean atOneType(SingleFcn f, int i, int j, int n) {
++    private static boolean atOneType(SingleFcn f, int i, Numerals.Beside v, int n) {
++        int j = v.at;
+         SingleFcn target = Coercions.CoercedCall.targetOf(f);
+         String pi = ownParameterAt(target, i), pj = ownParameterAt(target, j);
+         if (pi != null || pj != null) return pi != null && pi.equals(pj);
+         List<FType> domain = atCall(target, n);
+         if (domain.size() != n) return true;
+         FType t = domain.get(i), u = domain.get(j);
++        List<FType> declared = target.getNormalizedDomain();
++        if (hasRest(declared) && Math.max(i, j) >= declared.size() - 1 && v.type.subtypeOf(t) && !t.subtypeOf(v.type)) return false;
+         int self = target instanceof FunctionalMethod ? ((FunctionalMethod) target).getSelfParameterIndex() : -1;
+         return t.subtypeOf(u) && (u.subtypeOf(t) || self == j) || u.subtypeOf(t) && self == i;
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index 1ec9914b16..0a4c5e1ba7 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -1153,10 +1153,11 @@ trait Functionals { self: STypeChecker with Common =>
+    * takes both at one type (atOneType): the 10 of 10^n does not stand at the
+    * type of an n that the power takes at AnyIntegral. Where it does not
+    * count, and in a call that no declaration takes with the numeral at its
+-   * type, the next nearest value decides. Where none does, or where that one
+-   * type is wider than the value's, as Any, the numeral goes to the most
+-   * specific declaration that its own conversion reaches, or else stays at
+-   * its default, as with no value beside it.
++   * type, the next nearest value decides. Where none does, the numeral goes
++   * to the most specific declaration that its own conversion reaches, or else
++   * stays at its default, as with no value beside it; so it does where that
++   * one type is wider than the value's, as Any, and such a declaration is
++   * more specific than the one so chosen.
+    */
+   def typedApplicationOfChecked(preCandidates: List[PreAppCandidate],
+                                 iargs: List[Expr],
+@@ -1179,8 +1180,6 @@ trait Functionals { self: STypeChecker with Common =>
+     val results = scala.collection.mutable.Map[List[Option[Type]], Option[(List[AppCandidate], Type)]]()
+     def tried(places: Places) = results.getOrElseUpdate(places.map(_.map(_.valueType)),
+       try { resolvedWith(STypeCheckerFactory.makeTryChecker(this), places) } catch { case _: StaticError => None })
+-    def sameDeclaration(a: AppCandidate, b: AppCandidate) =
+-      a.overloading.isDefined && a.overloading.map(_.getUnambiguousName) == b.overloading.map(_.getUnambiguousName)
+     // The call decided with each numeral at the first of the values left to it.
+     @scala.annotation.tailrec
+     def decided(left: List[List[Beside]]): Option[(List[AppCandidate], Type)] = {
+@@ -1188,7 +1187,7 @@ trait Functionals { self: STypeChecker with Common =>
+       val none = places.forall(_.isEmpty)
+       (if (none) None else tried(places)) match {
+         case Some(atValues@(chosen :: _, _)) =>
+-          val apart = places.zipWithIndex.map { case (p, i) => p.exists(v => !atOneType(chosen, args, i, v.at)) }
++          val apart = places.zipWithIndex.map { case (p, i) => p.exists(v => !atOneType(chosen, args, i, v)) }
+           if (apart.contains(true))
+             decided(left.zip(apart).map { case (vs, a) => if (a) vs.tail else vs })
+           else {
+@@ -1197,8 +1196,7 @@ trait Functionals { self: STypeChecker with Common =>
+               p.filterNot(v => params.lift(i).exists(u => isSubtype(v.valueType, u) && !isSubtype(u, v.valueType))) }
+             if (rest == places) Some(atValues)
+             else tried(rest) match {
+-              case r@Some((own :: _, _))
+-                   if sameDeclaration(own, chosen) || coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
++              case r@Some((own :: _, _)) if coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
+               case _ => Some(atValues)
+             }
+           }
+@@ -1210,13 +1208,16 @@ trait Functionals { self: STypeChecker with Common =>
+   }
+ 
+   /**
+-   * Whether the candidate takes the args at positions i and j at one type: at
+-   * two parameters of one type, a type parameter of the declaration's own
+-   * being the same type only as itself, or at self and at a parameter whose
+-   * type lies below the trait that declares the method, as at
+-   * =(self, other: T) in Equality[\T\].
++   * Whether the candidate takes the numeral at position i and the value v
++   * beside it at one type: at two parameters of one type, a type parameter of
++   * the declaration's own being the same type only as itself, or at self and
++   * at a parameter whose type lies below the trait that declares the method,
++   * as at =(self, other: T) in Equality[\T\]. The arguments of a varargs
++   * parameter whose type is wider than the value's are taken each by itself:
++   * print(xs: Any...) relates no two of them.
+    */
+-  private def atOneType(c: AppCandidate, args: List[Either[Expr, FnExpr]], i: Int, j: Int): Boolean = {
++  private def atOneType(c: AppCandidate, args: List[Either[Expr, FnExpr]], i: Int, v: Beside): Boolean = {
++    val j = v.at
+     def paramsOf(domain: Type) = zipWithDomain(args, domain).map(_._2).lift
+     val own = ownParams(schema(c))
+     def ownAt(k: Int) = paramsOf(schema(c).getDomain)(k).collect { case v: VarType if own(v.getName) => v.getName }
+@@ -1224,7 +1225,13 @@ trait Functionals { self: STypeChecker with Common =>
+       case s: TraitSelfType => isSubtype(t, s.getNamed)
+       case _ => false
+     }
++    def inVarargs(k: Int) = c.arrow.getDomain match {
++      case STupleType(_, es, Some(_), _) => k >= es.size
++      case _ => false
++    }
++    def wider(t: Type) = isSubtype(v.valueType, t) && !isSubtype(t, v.valueType)
+     if (ownAt(i).isDefined || ownAt(j).isDefined) ownAt(i) == ownAt(j)
++    else if ((inVarargs(i) || inVarargs(j)) && paramsOf(c.arrow.getDomain)(i).exists(wider)) false
+     else (paramsOf(c.arrow.getDomain)(i), paramsOf(c.arrow.getDomain)(j)) match {
+       case (Some(t), Some(u)) => isSubtype(t, u) && isSubtype(u, t) || below(t, u) || below(u, t)
+       case _ => true
+diff --git a/ProjectFortress/tests/NumeralEqualsNumberWalk.fss b/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
+index c5b8aba689..2b75df603b 100644
+--- a/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
++++ b/ProjectFortress/tests/NumeralEqualsNumberWalk.fss
+@@ -3,6 +3,8 @@
+ component NumeralEqualsNumberWalk
+ export Executable
+ 
++strictly(a: Any, b: Any): Boolean = a SEQV b
++
+ run(): () = do
+     u0: NN32 = 0
+     w0: NN64 = 0
+@@ -31,6 +33,11 @@ run(): () = do
+     c8: NN8 = 44
+     assert(NOT (c8 = 300), "an NN8 and a numeral beyond it whose low bits it holds")
+     assert(NOT (300 = c8), "a numeral beyond an NN8 and the NN8 of its low bits")
++    n7: ZZ64 = 7
++    assert(n7 SEQV 7, "a ZZ64 and a numeral are strictly equivalent")
++    assert(7 SEQV n7, "a numeral and a ZZ64 are strictly equivalent")
++    assert(f1 SEQV 0.1, "an RR32 and a numeral are strictly equivalent")
++    assert(strictly(n7, 7), "a ZZ64 and a numeral at a program's function over Any")
+     println "PASS"
+   end
+ 
+diff --git a/ProjectFortress/tests/NumeralMostSpecificWalk.fss b/ProjectFortress/tests/NumeralMostSpecificWalk.fss
+index 576bd493d1..eefb77d452 100644
+--- a/ProjectFortress/tests/NumeralMostSpecificWalk.fss
++++ b/ProjectFortress/tests/NumeralMostSpecificWalk.fss
+@@ -75,6 +75,12 @@ after(a: ZZ64, n: AnyIntegral, c: ZZ64): String = "zz64"
+ after(a: ZZ64, n: AnyIntegral, c: ZZ32): String = "zz32"
+ parted[\A, B\](a: A, b: B): String = typecase b of ZZ32 => "zz32"; ZZ64 => "zz64"; else => "other" end
+ 
++(* Two parameters of type Any are of one type; the arguments of a varargs parameter of type Any stand each by itself *)
++kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; else => "other" end
++ofTwo(a: Any, b: Any): String = kind(b)
++ofMany(xs: Any...): String = kind(xs[1])
++ofBoth(a: Any, xs: Any...): String = kind(xs[0])
++
+ (* No declaration takes the numeral at the value's type but one over Any *)
+ narrower(a: Any, b: Any): String = "any"
+ narrower(a: ZZ64, b: ZZ32): String = "zz64 zz32"
+@@ -133,6 +139,10 @@ run(): () = do
+     assert(raised(10, w), "zz32", "a value taken at a wider type than its own gives the numeral none")
+     assert(after(w, z, 7), "zz64", "nor does the nearest of two values, and the next one decides")
+     assert(parted(w, 7), "zz32", "nor does a value at another type parameter than the numeral's")
++    assert(ofTwo(w, 7), "zz64", "a declaration that takes both at Any")
++    assert(ofTwo(7, w), "zz64", "the value there keeps its own type")
++    assert(ofMany(w, 7), "zz32", "two arguments of a varargs parameter of type Any")
++    assert(ofBoth(w, 7), "zz32", "an argument of a varargs parameter of type Any beside one of a parameter of type Any")
+     assert(narrower(w, 5), "zz64 zz32", "no declaration but one over Any takes the numeral at the value's type")
+     assert(third(w, 7, 7), "zz64 zz64 any", "one numeral at the value's type, one at Any")
+     println("PASS")
