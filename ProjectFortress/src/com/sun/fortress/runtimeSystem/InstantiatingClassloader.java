@@ -107,7 +107,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
     private final static ClassLoadChecker _classLoadChecker = new ClassLoadChecker();
 
-    private final Vector<String> history = new Vector<String>();
+    private final java.util.Set<String> history = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     private final Hashtable<String,  Naming.XlationData>
        stemToXlation = new Hashtable<String, Naming.XlationData>();
