@@ -170,6 +170,21 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
         for (int k = 0; k < 12; k++) assertEquals("the same compile again", said, compile(src));
     }
 
+    /** Of three declarations that are alike, and of two functional methods below which a function stands, the refusals name pairs. */
+    public void testThePairsOfARefusedOverloading() throws Throwable {
+        File src = write("NbAlike.fss", program("NbAlike",
+            "f(x: ZZ32): ZZ32 = 1\nf(y: ZZ32): ZZ32 = 2\nf(z: ZZ32): ZZ32 = 3\n" +
+            "trait Dotted\n  k(x: ZZ32): ZZ32 = 1\n  k(y: ZZ32): ZZ32 = 2\n  k(z: ZZ32): ZZ32 = 3\nend\n" +
+            "trait Side\n  m(self, x: ZZ32): ZZ32 = 1\nend\ntrait Other\n  m(self, x: ZZ32): ZZ32 = 2\nend\n" +
+            "object Both extends { Side, Other }\n  p(self, x: ZZ32): ZZ32 = 1\n  p(self, y: ZZ32): ZZ32 = 2\n  p(self, z: ZZ32): ZZ32 = 3\nend\n" +
+            "m(x: Both, y: ZZ32): ZZ32 = 3\n" + RUN));
+        String said = compile(src);
+        for (String name : new String[] { "f", "k", "p" })
+            assertTrue("the refusal of " + name + ": " + said, said.contains("multiple declarations of " + name + " "));
+        assertTrue("the refusal of m: " + said, said.contains("is more specific than the declaration of the functional method m"));
+        for (int k = 0; k < 12; k++) assertEquals("the same compile again", said, compile(src));
+    }
+
     /** One of the arrows of an overloaded name has no place of its own, that of no parameters. */
     public void testTheOrderOfAnOverloadedNamesTypes() throws Throwable {
         write("NbArityOne.fsi", "api NbArityOne\nh(x: Any): String\nend\n");

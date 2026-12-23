@@ -92,8 +92,7 @@ class AbstractMethodChecker(component: ComponentIndex,
     // traceObjectDeclMethods(od, methods)
     val tsa = new TypeSchemaAnalyzer()(typeAnalyzer)
     // In the order of their declarations, as the errors and the notes below give them.
-    val byPlace = methods.secondSet.toList.sortWith((x, y) =>
-      declaredBefore(x._1, y._1) || (!declaredBefore(y._1, x._1) && x._3.toString.compareTo(y._3.toString) < 0))
+    val byPlace = methods.secondSet.toList.sortWith(providedBefore)
     val concreteMethods = byPlace.filter(x => x match { case (meth, _, tt) => 
       !isAbstractMethod(meth, tt)})
     // For each abstract method, check to see whether it is covered by one or more concrete definitions.

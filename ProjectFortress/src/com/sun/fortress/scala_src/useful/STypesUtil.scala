@@ -74,6 +74,10 @@ object STypesUtil {
     c < 0
   }
 
+  /** declaredBefore of methods as a type provides them: a declaration that it has from two types goes by these types' printed forms. */
+  def providedBefore(x: (Functional, StaticTypeReplacer, TraitType), y: (Functional, StaticTypeReplacer, TraitType)): Boolean =
+    declaredBefore(x._1, y._1) || (!declaredBefore(y._1, x._1) && x._3.toString.compareTo(y._3.toString) < 0)
+
   final val debugInheritedMethods = false
   
   // Make sure we don't infinitely explore supertraits that are cyclic
