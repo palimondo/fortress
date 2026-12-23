@@ -19,8 +19,13 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
+import com.sun.fortress.nodes.APIName;
+import com.sun.fortress.nodes.Id;
+import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.repository.ComponentFacts;
 import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.scala_src.typechecker.Formula;
+import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
 import com.sun.fortress.useful.TestCaseWrapper;
 
 /** A numeral at a built-in number type is a constant whatever the caches hold of the component that declares the type's coercion, and a program is compiled again once a fact that its code was made from has another answer, and only then. */
@@ -99,6 +104,88 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
         write(lib, text.replace(BODY, BODY.replace("r, 0)", "r, 1)")));
         assertEquals("7 at RR64, once its coercion divides by the radix, the program's source as it was (R-1611)",
                      Collections.singletonList(0.7), compiled(src));
+    }
+
+    /** The files of the component's jar, compiled with this exit code. */
+    private static Map<String, List<Byte>> compiledTo(File src, String component) throws Throwable {
+        assertEquals("the exit code of the compile of " + component, 0, com.sun.fortress.Shell.subMain(new String[] { "compile", src.getPath() }));
+        Map<String, List<Byte>> files = new HashMap<String, List<Byte>>();
+        JarFile jar = new JarFile(new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar"));
+        try {
+            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
+                JarEntry e = es.nextElement();
+                List<Byte> bytes = new ArrayList<Byte>();
+                for (byte b : jar.getInputStream(e).readAllBytes()) bytes.add(b);
+                files.put(e.getName(), bytes);
+            }
+        } finally {
+            jar.close();
+        }
+        return files;
+    }
+
+    /** The component taken out of the store, so that its next compile makes all of it. */
+    private static void forget(String component) {
+        File[] entries = new File(ProjectProperties.ANALYZED_CACHE_DIR).listFiles(
+            (dir, name) -> name.startsWith(component + "-") && !name.contains(".tfi"));
+        assertTrue("the entries of " + component, entries.length > 0);
+        for (File f : entries) assertTrue(f.delete());
+    }
+
+    private static APIName api(String name) {
+        return NodeFactory.makeAPIName(NodeFactory.testSpan, name);
+    }
+
+    /** A type of one numeral, declared in a component of this name. */
+    private static String coerces(String component, String type, String rest) {
+        return component + "\nobject " + type + "(v: ZZ32)\n  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])" +
+               (rest == null ? "\nend\nend\n" : " = " + type + "(v)\nend\n" + rest + "end\n");
+    }
+
+    /* Types opened from values (OpenTypeWhereConstraintChecker) in the user and in FactsCell, which it asks; none in FactsPlain. */
+    public void testTheCheckOfAnAskedComponentServesItsCompileAndChangesNoOther() throws Throwable {
+        com.sun.fortress.Shell.useCompilerLibraries();
+        File dir = new File(new File(System.getProperty("java.io.tmpdir"), "ComponentFactsJUTest-" + System.nanoTime()), "own");
+        assertTrue("a scratch folder for the programs", dir.mkdirs());
+        String opens = "trait BOUND\n  mark(): ZZ32\nend\nobject BOUNDOne extends BOUND\n  mark(): ZZ32 = 7\nend\n" +
+            "trait AnyBOX comprises { BOX[\\E\\] } where [\\E\\] { E extends BOUND }\nend\n" +
+            "object BOX[\\E extends BOUND\\](item: E) extends AnyBOX\n  get(): E = item\nend\n" +
+            "mkBOX(): AnyBOX = BOX[\\BOUNDOne\\](BOUNDOne)\n" +
+            "ofBOX[\\E extends BOUND\\](b: BOX[\\E\\]): ZZ32 = b.get().mark()\n" +
+            "inBOX[\\E extends BOUND\\](b: BOX[\\E\\]): E = b.get()\n" +
+            "rankBOUND(x: BOUND): ZZ32 = x.mark()\nrankBOUND(x: BOUNDOne): ZZ32 = 2\n";
+        File cell = new File(dir, "FactsCell.fss"), plain = new File(dir, "FactsPlain.fss"), user = new File(dir, "FactsUser.fss");
+        write(new File(dir, "FactsCell.fsi"), coerces("api FactsCell", "Cell", null));
+        write(cell, coerces("component FactsCell\nexport FactsCell", "Cell", opens.replace("BOUND", "Bar").replace("BOX", "Crate") +
+                            "two(): ZZ32 = ofCrate(mkCrate()) + rankBar(inCrate(mkCrate()))\n"));
+        write(new File(dir, "FactsPlain.fsi"), coerces("api FactsPlain", "Plain", null));
+        write(plain, coerces("component FactsPlain\nexport FactsPlain", "Plain", ""));
+        write(user, "component FactsUser\nimport FactsCell.{...}\nimport FactsPlain.{...}\nexport Executable\n" +
+              opens.replace("BOUND", "Foo").replace("BOX", "Box") + "run(): () = do\n  c: Cell = 3\n  p: Plain = 5\n  println(c.v + p.v)\n" +
+              "  println(ofBox(mkBox()))\n  println(rankFoo(inBox(mkBox())))\nend\nend\n");
+
+        Map<String, List<Byte>> midst = compiledTo(user, "FactsUser");
+        forget("FactsUser");
+        assertEquals("the user's code with the others' facts there, and with their checks in its midst", compiledTo(user, "FactsUser"), midst);
+
+        // Each check starts the count of the opened names.
+        Formula.openedSizeName("E");
+        int opened = Formula.openedSizeCount();
+        Map<String, List<Byte>> kept = compiledTo(plain, "FactsPlain");
+        assertEquals("the opened names, after a compile that finds the component checked", opened, Formula.openedSizeCount());
+        forget("FactsPlain");
+        assertEquals("a component's code from its source, and from the tree of the check for its facts", compiledTo(plain, "FactsPlain"), kept);
+        kept = compiledTo(cell, "FactsCell");
+        forget("FactsCell");
+        assertEquals("the same where the tree names an opened type", compiledTo(cell, "FactsCell"), kept);
+
+        // A name that FactsCell's check opens too, opened by the compile that asks for its facts.
+        Id name = NodeFactory.makeId(NodeFactory.testSpan, "E#1");
+        KindEnv.registerOpened(name, NodeFactory.makeTypeParam(NodeFactory.testSpan, "E#1", "Foo"));
+        Object bound = KindEnv.lookupOpened(name);
+        forget("FactsCell");
+        com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH.prepend(dir.getPath())).facts(api("FactsUser"), api("FactsCell"), "fn coerce");
+        assertEquals("the bound of an opened name after a check of another component", bound, KindEnv.lookupOpened(name));
     }
 
     public void testAFactsFileIsReadAsItWasWritten() throws Throwable {
