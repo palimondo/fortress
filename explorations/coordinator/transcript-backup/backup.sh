@@ -21,7 +21,8 @@
 #   .backup.lock     flock(1) lock, held by the runner for as long as it runs
 #   .backup.pending  a request that no pass has taken up yet
 #   .backup.state    backup_transcripts.py's record of what it last read/wrote
-#   .backup.log      one line per pass; the last 200 are kept
+#   .backup.log      one line per pass, after one for each old snapshot that
+#                    the pass kept beside the new one; the last 200 are kept
 #
 # No request is lost: the hook creates .backup.pending before it tries the
 # lock; a pass removes it before it starts; and a runner looks for it once
@@ -87,19 +88,23 @@ clear_stale_index_lock() {
 }
 
 pass() {
-  local t0 c0 c1 rc commit=none push=none ahead
+  local t0 c0 c1 rc kept line commit=none push=none ahead
   t0=$(now_ms)
   clear_stale_index_lock
   c0=$(now_ms)
-  python3 "$WT/scripts/backup_transcripts.py" --dest "$WT" \
-    ${BACKUP_PROJECTS_DIR:+--projects-dir "$BACKUP_PROJECTS_DIR"}
+  kept=$(python3 "$WT/scripts/backup_transcripts.py" --dest "$WT" \
+    ${BACKUP_PROJECTS_DIR:+--projects-dir "$BACKUP_PROJECTS_DIR"})
   rc=$?
   c1=$(now_ms)
+  # Of the copier's output, only the snapshots it kept (see its docstring).
+  kept=$(grep '^kept ' <<<"$kept")
+  [ -z "$kept" ] || while IFS= read -r line; do log "$line"; done <<<"$kept"
   git add -A projects/
   if ! git diff --cached --quiet; then
     commit=failed
     git commit -q -m "Transcript snapshot $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
       -m "Automated backup of live session JSONL (redactions per scripts/backup_transcripts.py)." \
+      ${kept:+-m "$kept"} \
       && commit=$(git rev-parse --short HEAD)
   fi
   # Push whenever the branch is ahead of its upstream (or has none yet), not
