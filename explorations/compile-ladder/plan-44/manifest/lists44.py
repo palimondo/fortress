@@ -21,6 +21,7 @@ RATIONAL = PROBE + 'rational-compile/REPORT.md#'
 MEET = 'doc:explorations/coordinator/evidence/climb-batch-44-rehearsal.md#Where the pieces meet'
 EQUALS = PROBE + 'generic-equals/REPORT.md#'
 TRIALS = PROBE + 'batch-44-trials/REPORT.md#'
+TOGETHER = 'doc:explorations/coordinator/evidence/climb-batch-44-run-2-patches/README.md#'
 DYING = PROBE + 'dying-programs/REPORT.md#'
 SPEED = ('P-148', 'A rung that changes the checker makes its change fast.', CHECK)
 
@@ -78,10 +79,13 @@ R['P'] = dict(
             (SRC + 'compiler/codegen/CodeGen.java#    private void evalArg(ASTNode x, Type domain_type, Expr arg) {', 'The place where an argument is put on the stack.', CHECK),
             (SRC + 'compiler/codegen/CodeGen.java#    private boolean callTakesTupleBoxed(TraitType t, IdOrOp method, Type domain_type) {', 'The dotted call that passes a tuple as one value already.', CHECK)])
 R['A'] = dict(
-  blurb="four verdicts of the checker: a crate of strings taken for a crate of integers beside another interface's plain Crate (R-1604), tuples of numerals out of a typecase or a label refused (R-1608), a numeral out of range in a try with a finally (R-1609), covariant on an object's parameter (R-1620); and a check that runs three times at each refusal.",
+  blurb="four verdicts of the checker: a crate of strings taken for a crate of integers beside another interface's plain Crate (R-1604), tuples of numerals out of a typecase or a label refused (R-1608), a numeral out of range in a try with a finally (R-1609), covariant on an object's parameter (R-1620); a pair that holds the variable of a typecase clause dies as it loads (R-340, a route of R-559); and a check that runs three times at each refusal.",
   briefing=[SPEED,
             ('ledger:1604', 'A type compared through another of its bare name, which closes.', CHECK),
             ('ledger:1608', 'The two forms that tupleJoin lacks, which closes.', CHECK),
+            ('ledger:340', 'The tuple clause that crashes the code generator, which closes.', CHECK),
+            ('ledger:559', 'The instance at an intersection, of which step 6 repairs one route.', CHECK),
+            (TOGETHER + 'What they do to each other', 'Why step 6 goes with step 2, and what stays refused.', CHECK),
             ('ledger:1609', 'The try with a finally, which closes.', CHECK),
             ('ledger:1620', "The modifier on an object's parameter, which closes.", CHECK),
             (SPEC + 'basic/expressions/literals.tex#Literals', 'A numeral outside its range is a static error.'),
@@ -144,7 +148,7 @@ R['W'] = dict(
             (SRC + 'interpreter/evaluator/values/OverloadedFunction.java#    static private DomainReading acrossLengths(SingleFcn f, SingleFcn g, boolean receivers) {', 'The reading across lengths.', CHECK),
             (SRC + 'compiler/codegen/CodeGen.java#    private void tupleElementsMethods(TraitType tt, Set<Functional> viaFirst) {', 'The body that makes a tuple of parameters, for another case.', CHECK)])
 R['M'] = dict(
-  blurb="a program's own type named Character, JavaString, ZZ32Vector, StringVector or FlatString dies compiled, since a table knows types by their bare name (R-1495); a method's size parameter named as a size variable of its trait's where clause is accepted (R-1592).",
+  blurb="a program's own type named Character, JavaString, ZZ32Vector, StringVector, FlatString or Boolean dies compiled, since a table knows types by their bare name (R-1495); a method's size parameter named as a size variable of its trait's where clause is accepted (R-1592).",
   briefing=[SPEED,
             ('ledger:1495', 'The type taken for a run-time class, which closes.', CHECK),
             ('ledger:1592', 'The size variable named again, which closes.', CHECK),
@@ -164,11 +168,10 @@ R['E'] = dict(
             (SPEC + 'basic/components/source-code.tex#Export Statements', 'What satisfies an exported declaration.', CHECK),
             (SCALA + 'typechecker/ExportChecker.scala#  def checkExports(component: ComponentIndex,', 'The six blocks and the three lists.', CHECK)])
 R['B'] = dict(
-  blurb="the library answers in one order of the operands only: DIVREM, DIVMOD and DIVIDES of two integer types (R-1681), CMP of an integer with a QQ (R-1654); n SEQV 7 is false for a ZZ64 7; = between two numbers that no type holds is false at equal values, so that a generic Euclid dies compiled; and tests that climb batch 43 owes.",
+  blurb="the library answers in one order of the operands only: DIVREM, DIVMOD and DIVIDES of two integer types (R-1681), CMP of an integer with a QQ (R-1654); n SEQV 7 is false for a ZZ64 7; and tests that climb batch 43 owes.",
   briefing=[SPEED,
             ('ledger:1681', 'The three operators, which closes.', CHECK),
             ('ledger:1654', 'The CMP that QQ lacks, which closes.', CHECK),
-            ('ledger:1016', 'What stays of the difference between the paths, which is written again.', CHECK),
             ('ledger:1676', 'A test that the static rules refuse, which closes.'),
             ('ledger:1677', 'The getter that an interface leaves out, which closes.'),
             ('P-209', 'Both paths give the same answer.', CHECK),
@@ -177,10 +180,9 @@ R['B'] = dict(
             ('P-173', 'A numeral beside a value takes its type.', CHECK),
             ('P-165', 'What = and SEQV do between number types.', CHECK),
             ('doc:explorations/compile-ladder/rung-library-small-integers-rr64-ranges/JUDGE.md', 'The ruling on a body in Integral against one on each type.', CHECK),
+            (TOGETHER + 'Which patch for which rung', 'The fitted patches, and what a kept answer reads.', CHECK),
             (EQUALS + '15.1', 'n SEQV 7: the reading, its two limits and its harm.', CHECK),
-            (EQUALS + '15.2', 'The = by the exact value: why it stands so, and what stays of the exception.', CHECK),
-            (EQUALS + '15.5', 'The new words of each passage.', CHECK),
-            (REVIEW + 'equality-across-types-2026-12-23/evidence/fable-review.md#What decides', 'The grounds of the exact value, and its cost.', CHECK)])
+            (EQUALS + '15.5', 'The new words of each passage.', CHECK)])
 R['K'] = dict(
   blurb="a class that failed to load forgets its first error, every raised exception is kept for ever, the first array of each new length makes 83 classes, the code generator builds a text for nobody at each instruction, and a grammar read back from the caches loses its template's parentheses (R-1468).",
   briefing=[('P-210', "The team's lines that stop running stay readable.", CHECK),

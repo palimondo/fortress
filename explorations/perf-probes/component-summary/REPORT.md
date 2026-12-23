@@ -2,7 +2,7 @@
 
 # The facts that a compiled component publishes
 
-**Where it stands, 2026-12-23.** The answer below holds: the facts come from the tree that the code generator is handed. The team's store of components, which the curator chose over the revival's own repair, publishes them so in its fifth patch (`../../reviews/component-store-design-2026-12-23/patches/0005-a-component-publishes-its-facts.patch`), and lands with climb batch 44, rung C. The prototype in `patches/` here was made for the repair that was not taken, and is not applied.
+**Where it stands, 2026-12-23.** The answer below holds: the facts come from the tree that the code generator is handed. The team's store of components, which the curator chose over the revival's own repair, publishes them so in its fifth patch (`../../reviews/component-store-design-2026-12-23/patches/0005-a-component-publishes-its-facts.patch`), and landed with climb batch 44, rung C. The prototype in `patches/` here was made for the repair that was not taken, and is not applied.
 
 ## 0. In short
 

@@ -5,8 +5,8 @@
 ## Where it stands, 2026-12-23
 
 - **The account of the steps, of what is kept and of who pays holds.** The counts are those of the code before climb batch 43. That batch landed the four patches of section 7 (`b82bca83f0`) and took the 82 `=` between two number types out of the library (`82a6177fb4`). So one `=` compares far fewer pairs today.
-- **"What is not kept is the small answers inside one file's check":** seven patches keep them for one component's check and let them go at its end, with the choice of a declaration cut out into a module of its own. They are finished and tested, and land with climb batch 44, rung D (`../perf-probes/rational-compile/REPORT.md`). For `RationalTest`, the slowest program of the gate, the checker's CPU time falls from 25 to 31 s to 3 to 4 s in a new JVM, about 2.5 s of it the JVM's warm-up, and from 18 s to 0.9 s in a warm one.
-- Section 5's disk caches: the curator chose the team's store of components that never change, which lands with climb batch 44, rung C (`cache-designs-compared-2026-12-23/REPORT.md`).
+- **"What is not kept is the small answers inside one file's check":** seven patches keep them for one component's check and let them go at its end, with the choice of a declaration cut out into a module of its own. They are finished and tested, and landed with climb batch 44, rung D (`../perf-probes/rational-compile/REPORT.md`). For `RationalTest`, the slowest program of the gate, the checker's CPU time falls from 25 to 31 s to 3 to 4 s in a new JVM, about 2.5 s of it the JVM's warm-up, and from 18 s to 0.9 s in a warm one.
+- Section 5's disk caches: the curator chose the team's store of components that never change, which landed with climb batch 44, rung C (`cache-designs-compared-2026-12-23/REPORT.md`).
 
 ## 1. In short
 
