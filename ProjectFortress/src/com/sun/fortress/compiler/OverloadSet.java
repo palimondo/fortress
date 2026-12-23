@@ -2306,15 +2306,11 @@ nameTemp + "\n" +
      */
     protected List<StaticParam> staticParametersOf(Functional fu) {
         List<StaticParam> params = null;
-        if (fu instanceof FunctionalMethod) {
-            List<StaticParam> ltsp = ((FunctionalMethod) fu).traitStaticParameters();
-            List<StaticParam> lfsp = ((FunctionalMethod) fu).staticParameters();
-            List<StaticParam> lsp = Useful.concat(ltsp, lfsp);
-            if (lsp.size() > 0)
-                params = lsp;
-        } else if (fu instanceof DeclaredFunction) {
-            DeclaredFunction df = (DeclaredFunction) fu;
-            List<StaticParam> lsp = df.staticParameters();
+        if (fu instanceof FunctionalMethod || fu instanceof DeclaredFunction) {
+            /* a functional method's trait's first; each of its own also with the bounds that
+               its where clause gives it, which an arm tests as it does a bound of the header */
+            List<StaticParam> lsp =
+                com.sun.fortress.scala_src.typechecker.OverloadingChecker$.MODULE$.boundedStaticParameters(fu, true);
             if (lsp.size() > 0)
                 params = lsp;
         } else if (fu instanceof DeclaredMethod) {

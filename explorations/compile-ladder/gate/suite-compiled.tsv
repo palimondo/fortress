@@ -145,6 +145,7 @@ tests/GenericSizePairNestedWalk.fss	one
 tests/GenericTraitGenericFunctionalMethodWalk.fss	one
 tests/GenericTraitNumberFirstMethodWalk.fss	one
 tests/GenericTraitNumberFirstOperatorWalk.fss	one
+tests/GenericWhereBesideUnboundedWalk.fss	one
 tests/GetterInheritedBesideMethodPQ.fss	one
 tests/GetterInheritedBesideMethodQP.fss	one
 tests/GetterInheritedBesideOwnMethod.fss	one

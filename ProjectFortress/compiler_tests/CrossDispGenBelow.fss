@@ -1,6 +1,7 @@
-(* The bodies of gb and gc. *)
+(* The bodies of gb, gw and gc. *)
 component CrossDispGenBelow
 export CrossDispGenBelow
 gb[\X extends Object\](x: X): String = "generic"
+gw[\X\](x: X): String where { X extends Object } = "generic"
 gc(x: Any): String = "plain"
 end

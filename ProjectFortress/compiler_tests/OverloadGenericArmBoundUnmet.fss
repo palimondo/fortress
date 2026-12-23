@@ -1,4 +1,4 @@
-(* A component's dispatch runs a generic declaration only where the value meets its bound (overloading.tex, section "Declarations with Static Parameters"). *)
+(* A component's dispatch runs a generic declaration only where the value meets its bound, written in the header or in a where clause (overloading.tex, section "Declarations with Static Parameters"; trait-parameters.tex, section "Where Clauses"). *)
 component OverloadGenericArmBoundUnmet
 export Executable
 
@@ -9,12 +9,16 @@ object Square extends Shape end
 
 name[\T extends Shape\](x: T): String = "shape"
 name[\U extends Round\](x: U): String = "round"
+kind[\T extends Shape\](x: T): String = "shape"
+kind[\U\](x: U): String where { U extends Round } = "round"
 
 run(): () = do
   s: Shape = Circle
   q: Shape = Square
   assert(name(s), "round", "a Circle held as a Shape gets the declaration bounded by Round")
   assert(name(q), "shape", "a Square held as a Shape gets the declaration bounded by Shape")
+  assert(kind(s), "round", "a Circle held as a Shape gets the declaration whose where clause bounds it by Round")
+  assert(kind(q), "shape", "a Square held as a Shape gets the declaration bounded by Shape in its header")
   println("PASS")
 end
 
