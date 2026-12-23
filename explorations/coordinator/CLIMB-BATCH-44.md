@@ -4,7 +4,7 @@
 
 ## 1. For the curator
 
-One batch in two runs. The first lands four finished pieces and a new tool. The second lands ten repairs on top of them. The list is fixed: nothing that a run finds adds to it.
+One batch in two runs. The first lands four finished pieces. The second lands ten repairs on top of them. The list is fixed: nothing that a run finds adds to it.
 
 **What the first run gives**
 
@@ -12,7 +12,6 @@ One batch in two runs. The first lands four finished pieces and a new tool. The 
 - **The type checker answers a question once.** `RationalTest` asks 3,030 times which declaration a call runs, and only 71 of the questions differ. The checker's part of its compile goes from about 25 seconds to @@ 3 to 4 seconds, by the final report @@.
 - **The gate's last step takes about 15 minutes, not 52,** since one process compiles all of its 500 programs. For that, nothing of one compile may reach the next. Twelve kinds of leftover were found, and all go. One example: after one program with a wrong `covariant`, every later program was refused with that program's error.
 - **The test suites start their longest part first,** which saves about four minutes.
-- **A new tool reads the compiled classes and names each call that leads nowhere.** Today such a mistake shows only when a program runs into it. The tool changes nothing in Fortress.
 
 **What the second run gives**
 
@@ -53,23 +52,28 @@ One batch in two runs. The first lands four finished pieces and a new tool. The 
 - A sum over a number type of your own; operators as parameters in the interpreter; the interpreter's half of a getter's type.
 - What comes after it, in this order: the clean-up of the compiler, then the unboxing. The benchmark suite is designed with you before any speed work on programs.
 
-**Time and tokens.** Before the launch, a rehearsal puts all finished pieces on one tree and looks for what they do to each other. The first run then takes about 3 hours, or 4 if the new tool is written inside it. The second takes about 7: its ten rungs about 5, the merge, the gate and the landing the rest. Tokens: about 5M for the first run and 12M to 14M for the second, at the 1.2M to 1.4M a rung of the last two batches. The rehearsal is not in it, 1M to 2M by my guess.
+**Time and tokens.** Before the launch, a rehearsal puts all finished pieces on one tree and looks for what they do to each other. The first run then takes about 3 hours. The second takes about 7: its ten rungs about 5, the merge, the gate and the landing the rest. Tokens: about 4M for the first run and 12M to 14M for the second, at the 1.2M to 1.4M a rung of the last two batches. The rehearsal is not in it, 1M to 2M by my guess.
 
 ## 2. How it is run
 
 ### The manifest
 
-The batch's generator, `explorations/compile-ladder/plan-44/manifest/gen44.py`, still to be made from `plan-43`'s, writes each run's block from this table, the run's intro below, section 3 and the lists of `lists44.py`. The minutes only order the start.
+Run 1 is climb batch 44, run 2 climb batch 44b. `explorations/compile-ladder/plan-44/manifest/` makes each run's block of the script from this table, the run's intro below, section 3 and its own `lists44.py`, which holds each rung's one line and its briefing:
+
+    python3 -B lists44.py --run N      every key is one place on this checkout
+    python3 -B gen44.py --run N        writes tmp/manifest44.js or manifest44b.js
+    node check44.js --run N [--write]  checks it in a scratch copy of the script, and splices it
+
+Each stops at an open place and at a report that is not on `main`. With `--open` they tell these and go on, and nothing is spliced. The minutes only order the start.
 
 | run | rung | slug | title | phase | minutes |
 |---|---|---|---|---|---|
 | 1 | C | `rung-store-of-components` | The disk caches as the team's store of components, by six patches | 6 | 80 |
 | 1 | J | `rung-one-compile-after-another` | A compile leaves nothing for the next one, and the gate's last step compiles in one JVM | 6 | 50 |
 | 1 | D | `rung-checker-choice-of-declaration` | The checker's choice of a call's declaration, a module whose answers are kept, by seven patches | 4 | 55 |
-| 1 | L | `rung-link-check-tool` | A tool that checks that the compiled classes fit together | 6 | 120 |
 | 2 | P | `rung-tuple-at-any-parameter` | A pair, or the void value, passed where a parameter has the type Any | 4 | 75 |
 | 2 | A | `rung-checker-accepts-what-dies` | Four verdicts of the checker against the rules, and its check repeated at a refusal | 4 | 110 |
-| 2 | F | `rung-fields-inherited-getter-naked` | Fields: an inherited one left undefined, a getter of another type, and a trait's field without self | 4 | 120 |
+| 2 | F | `rung-fields-inherited-getter-naked` | Fields: an inherited one that nobody defines, a getter of another type, and a trait's field without self | 4 | 120 |
 | 2 | Z | `rung-sizes-uncomputed-reference-coercion` | Sizes: an uncomputed size at the class loader, a reference to an overloaded name, and a coercion's object clause | 4 | 110 |
 | 2 | G | `rung-compiled-five-dying-programs` | Five valid programs that die compiled | 4 | 150 |
 | 2 | W | `rung-walk-load-check-override-any` | Walk's load check over expansions, no parameters and varargs, and override at Any on both paths | 4 | 150 |
@@ -78,13 +82,7 @@ The batch's generator, `explorations/compile-ladder/plan-44/manifest/gen44.py`, 
 | 2 | B | `rung-library-integers-order-of-operands` | The library's integers and fractions in either order, a count of a program's own type, a numeral beside a value at Any, and owed tests | 4 | 140 |
 | 2 | K | `rung-loader-first-error-array-witness` | A failed class's first error, the array factories' witness without a length, and a grammar's cached parentheses | 6 | 100 |
 
-The other fields: C, J and D say `finishedPatch: true`. J has `landsOnlyWith: ['C']`. No rung writes state, brings a step into the gate, declares a checker count or a crash, or has the stage as its test. No program is known to leave the list of the gate's step 7.
-
-The briefings are those of `plan-44/manifest/lists44-draft.py` with these changes, which its final form takes:
-
-- C, J, D and P have none there. C: P-211, P-210, rows 757 and 1611, and sections 2, 5 and 6 of the store's `NOTES.md`. J: P-211, rows 1299, 882 and 1668, and `BUILT.md`. D: P-148, P-173, P-174, P-204, F-235, F-586, and sections 5 and 6 of the probe's report. P: rows 1166, 1080 and 1679, `basic/types-vals-vars.tex`, "Tuple Types", F-378, and `CodeGen.evalArg` with `callTakesTupleBoxed`.
-- A loses row 1607. M loses row 1629, the section "Import Statements" and the note on an own name beside an import. X's own entry goes; what is left of it, row 1468, goes to K. B loses rows 923, 1293 and 1653, and gains rows 1681, 1625, 1676 and 1677, P-44, P-173, and sections 15.1 and 15.5 of the report of the generic `=`. K gains P-210. G gains the report of the trial.
-- Each rung that edits the checker gains P-148.
+The other fields: C, J and D say `finishedPatch: true`, and J `landsOnlyWith: ['C']`. No rung writes state, brings a step into the gate, declares a checker count or a crash, or has the stage as its test. No program is known to leave the list of the gate's step 7. A section's paragraph "Points to report" becomes the list of that name, one point for each sentence.
 
 ### What is refused from now on
 
@@ -93,7 +91,7 @@ Fourteen kinds, each a static error by the text that its rung's section quotes, 
 1. A crate of strings where a crate of integers is asked for, also where another interface declares a plain `Crate` (A).
 2. A numeral out of its type's range in a `try` with a `finally` (A).
 3. `covariant` or `contravariant` on an object's parameter (A).
-4. An object that leaves an inherited field undefined, compiled; the interpreter refuses it already (F).
+4. An object that does not define a field that it inherits, compiled; the interpreter refuses it already (F).
 5. A field whose own getter gives another type, `x: ZZ32` beside `getter x(): String`, compiled (F).
 6. A trait's field read without `self.` in the trait's body (F).
 7. A reference with a written size, `k[\0\]`, where no fitting declaration's condition holds; the interpreter refuses it already (Z).
@@ -107,7 +105,7 @@ Fourteen kinds, each a static error by the text that its rung's section quotes, 
 
 ### What every agent of run 1 reads first
 
-This run is climb batch 44, run 1 of the record CLIMB-BATCH-44.md. C, J and D bring finished patches onto the batch's code; L writes a tool. The rehearsal had C, J and D on one tree, in the order C, J, D, built, with their tests, and its results stand in each section. Nobody repeats them, and nobody designs a patch again.
+This run is climb batch 44, run 1 of the record CLIMB-BATCH-44.md. Its three rungs, C, J and D, bring finished patches onto the batch's code. The rehearsal had them on one tree, in the order C, J, D, built, with their tests, and its results stand in each section. Nobody repeats them, and nobody designs a patch again.
 
 Three of these rungs change what the compiler remembers, so what they do to each other matters more than what each does alone. If you see that one of them keeps something that another one empties, or the other way round, report it, whichever rung is yours.
 
@@ -117,7 +115,7 @@ With C in a tree, a file's date decides nothing. A touch compiles nothing. To fo
 
 C renames a Java class, and no step of the build removes the class file of a source that is gone (ledger R-1680). So C's worker runs `ant clean` once after its patches and before its build, and the gather does the same once in the main tree, after it has applied the rungs and before it builds.
 
-For the gather. The order is C, J, D, L. Two patches meet at the end of the case of a reference in Functionals.scala: J's first makes a reference keep its overloadings in the order of their declarations, and D's third makes the types of a reference once and keeps them. Both hold on the merged tree: D's lines, with the one call `addOverloadings(fn, byPlace, false)` in the place of the two nested ones. The rehearsal's file holds the lines as they were tested: @@ its path @@.
+For the gather. The order is C, J, D. Two patches meet at the end of the case of a reference in Functionals.scala: J's first makes a reference keep its overloadings in the order of their declarations, and D's third makes the types of a reference once and keeps them. Both hold on the merged tree: D's lines, with the one call `addOverloadings(fn, byPlace, false)` in the place of the two nested ones. The rehearsal's file holds the lines as they were tested: @@ its path @@.
 
 ### What every agent of run 2 reads first
 
@@ -137,7 +135,7 @@ This run is climb batch 44, run 2 of the record CLIMB-BATCH-44.md: ten repairs o
 
 ### How the rungs meet
 
-**Run 1.** On the index alone, the patches of C, J and D apply in this order to main at 26837a83fe, but for the one place that the gather's paragraph above names. D's series was made at ee490fb89e and J's at 6ce47c180b; main's code has not changed since. L shares no file with anybody.
+**Run 1.** On the index alone, the patches of C, J and D apply in this order to main at 26837a83fe, but for the one place that the gather's paragraph above names. D's series was made at ee490fb89e and J's at 6ce47c180b; main's code has not changed since.
 
 Where they meet without a conflict, which only runs can show, is the rehearsal's work, below.
 
@@ -161,7 +159,7 @@ What run 1 moves under them: the choice of a call's declaration is in `Declarati
 
 ### What is tried, and what is only read
 
-The draft called a repair known where a run shows its cause and the place is named. That is not a trial. This table says how far each has come. A trial in the last column is worth its time before the launch of run 2, since its result can change the section.
+The draft called a repair known where a run shows its cause and the place is named. That is not a trial. This table says how far each has come. The trials that the last column names for W5, M1, E1, F1 and A3 are made beside run 1, before the launch of run 2, since their results can change the sections.
 
 | rung, step | how far | the smallest trial that settles it |
 |---|---|---|
@@ -200,17 +198,15 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 2. The final reports: of the comparison of the caches' two designs, of the checker's series, of J's proof. Their patches and reports are on main; the checker's still lie uncommitted beside the branch `probe/rational-compile`.
 3. The rehearsal.
 4. The Fable review of this record, and its changes.
-5. `lists44.py` and `gen44.py`. The new generator writes `finishedPatch` and `landsOnlyWith`, and asks each section for its line "Points to report", not for "Reserved points" (the manual, "Before the launch", step 4).
-6. The base build, the seed, the disk (10 GB free for four rungs), the check-ins: the manual, steps 1 to 6.
-
-L need not wait for any of this. If it is written before the launch by a worker of its own, it lands on `main` as any tool does, leaves this run, and the run is about an hour shorter, since L is its longest rung.
+5. The class check (section 4) on `main`. Its worker writes it now, outside the runs.
+6. The base build, the seed, the disk (8.5 GB free for three rungs), the check-ins, and the block by the three commands above: the manual, steps 1 to 6.
 
 ### Between the two runs
 
 1. Run 1 landed and pushed. Its record landing need not have ended.
 2. This record's sections of run 2 read once against the landed tree: the places that they name, and whether run 1's review routed anything to one of these rungs.
 3. The skill's sentences that the store makes false, before any worker of run 2 reads them: every `touch` in `build-and-caches.md`, the rule that an entry is compared by dates, the half-written entry, the deleted jar, and what `worktrees.md` says of a seeded tree's rewritten paths. The store's `NOTES.md` and the first repair's report, section 9, list them.
-4. The trials of the table above, with the place for G filled.
+4. The five trials of the table above, W5, M1, E1, F1 and A3, which a worker of its own makes beside run 1, on a tree of its own and not during the gate. Each result goes into its section. A repair that turns out to need a design leaves the batch.
 5. A new base build on the landed tree, and the generator's block for run 2.
 6. The disk. The script asks for 19 GB free for ten rungs, and 11 GB were free on 23 December. The worktrees of what has landed by then go first: those of the caches, of the checker's probe, of the last step and of climb batch 43.
 
@@ -227,14 +223,14 @@ L need not wait for any of this. If it is written before the launch by a worker 
 ### After the landings
 
 - `rungs.csv`: the phases of the table above.
-- The coordinator runs L's tool once over the jars that run 1's gate kept, and adds it to the gate's steps, report only.
+- The coordinator runs the class check (`explorations/coordinator/tools/link-check/`) over the jars that run 1's gate kept, and adds it to the gate's steps, report only. After run 2 its findings are compared: R-1603 has to be gone.
 - P-150 takes its exception: one step of the gate keeps one JVM for its compiles (the curator, 16:4x UTC on 23 December).
 - Rows, FACTS and POSITIONS as each rung's `record.md` says. PLAN's list for the next planning loses what landed: its lines "A pair or `()` at a parameter of type `Any`" and "The disk caches", and items 1, 2, 4, 5 and 14 of climb batch 43's list, with 13 if `=` by value goes in.
 - The places that still empty a caches folder go one by one, now that the store tells a stale entry (P-211): the list is in `reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 6.
 
 ## 3. The rungs
 
-Run 1 holds C, J, D and L, run 2 the ten from P to K. The paths of Java and Scala files are under `ProjectFortress/src/com/sun/fortress/`. Line numbers are of main at 26837a83fe, before run 1. Each defect of run 2 was looked for again on 23 December on that code: by a run of its program, by its expected failure in the last landed gate, or in the code, where a section says that something is read.
+Run 1 holds C, J and D, run 2 the ten from P to K. The paths of Java and Scala files are under `ProjectFortress/src/com/sun/fortress/`. Line numbers are of main at 26837a83fe, before run 1. Each defect of run 2 was looked for again on 23 December on that code: by a run of its program, by its expected failure in the last landed gate, or in the code, where a section says that something is read.
 
 ### C. The disk caches as the team's store of components, by six patches
 
@@ -296,27 +292,9 @@ The tests are in the patches: `DeclarationChoiceJUTest`, `KeptChoiceJUTest`, and
 
 **Where to attack it.** An answer that was kept where it read something that has changed since: a second scope with another bound for the same name; a second component in one JVM; a component checked in the midst of another; a call that is refused, asked again; two declarations of one type at two places. The key names a declaration by its place in the list of the reference, so also a list in another order.
 
-**Points to report.** An answer or a message of the checker that changes. None is expected.
+**Points to report.** An answer or a message of the checker that changes; none is expected.
 
 **Rows.** None: the slowness has no row.
-
-### L. A tool that checks that the compiled classes fit together
-
-**Wrong today.** A call to a method that does not exist is found only when a program runs into it. 59 of the code generator's 230 rows are such mistakes. The one check that exists is off, only prints, and looks at one class at a time (explorations/reviews/architecture-debt-2026-12-22/RANKED.md, item 1).
-
-**Right after.** One command reads the jars that a suite or a run left, with the classes that the class loader made, and lists each call or field that leads nowhere, each class that can be made and lacks a body for a method of its interfaces, and each method that the JVM's verifier would refuse. It takes seconds and loads no class.
-
-**What is known.** The appendix of explorations/reviews/architecture-debt-2026-12-22/runtime.md holds a program of 60 lines that did the first check over 3,424 classes and 39,801 calls in 1.6 seconds, and found R-1603. It takes a class that the loader would still have to make for unknown, not for missing. Its findings fall into a few shapes, some of them right as they are: the first was an abstract method with the mark that keeps a declaration's own method apart from its dispatch method.
-
-**What it needs to have.** A folder `explorations/coordinator/tools/link-check/` with the program, a script and a README. A rule for each shape that is right as it is, with its reason. A way to get the classes that a run made; if there is none without an edit of the loader, say so and take what a run can save today. A run over the one library's fourteen jars, the prelude's five and what microGPT's quick checks make: each finding that is left is a known row, a new row with a program that dies, or a rule. R-1603 must be among them, since its repair is in run 2. It reports only and ends with 0.
-
-**The test.** No Fortress program sees a tool. A test beside it, as the count stage has one: a class made by hand that calls a method that is not there is reported, and the same class with the method is not. Without it, a tool that reads nothing would look like a clean result.
-
-**Files.** That folder alone, and new rows. No file of the original tree, and no edit of the loader.
-
-**Points to report.** Each finding that is no known row, with its program.
-
-**Rows.** None closes.
 
 ### P. A pair, or the void value, passed where a parameter has the type Any
 
@@ -363,7 +341,7 @@ The sentences. For 1, the call is refused today wherever no second `Crate` is lo
 
 **Rows.** Closes 1604, 1608, 1609 and 1620.
 
-### F. Fields: an inherited one left undefined, a getter of another type, and a trait's field without self
+### F. Fields: an inherited one that nobody defines, a getter of another type, and a trait's field without self
 
 **Wrong today.**
 
@@ -376,7 +354,7 @@ The sentences. For 1, the call is refused today wherever no second `Crate` is lo
 
 The sentences. `Specification/basic/traits.tex:745-746`: "Traits may also include abstract field declarations that are implicit declarations of abstract getter methods." `Specification/basic/declarations.tex:603-604`: "the type of the field must be a subtype of the return type of any getter and a supertype of the parameter type of any setter." `Specification/basic/traits.tex:433-435`, the team's note of 8 November 2008: a naked reference to a field "within trait declarations are not allowed. We require a dotted field access by a 'self.' prefix." For 4 the team's later word wins (P-26).
 
-**What is known.** 1: `AbstractMethodChecker.isAbstractMethod` (`:260`) asks for a field's implicit getter whether the modifier `abstract` is written. A hidden field of the object declares no getter, so it leaves the inherited one undefined too. Mind a trait that comes from an interface: for a method, the function beside it calls a missing body abstract only where the trait is the component's own, since an interface cannot say whether its component has one. `compiler_tests/ExportFieldByGetter` has a field of an interface that its component gives by a getter. 2: `OverloadingChecker.checkSetters` compares a setter with a getter, and nobody compares a getter with its field, nor a setter with it. The interpreter compares no static types until it runs the checker (P-12), so its half stays in the row. 3: `ExprDisambiguator.scala:168` puts a trait's fields in scope, under the comment that says not to. With that line gone the one library loaded and 625 of the interpreter's 1,121 tests ran, none failing. 4: `basic/traits.tex:768-783` and `basic/objects.tex:303-306`, in the revision form, with an entry in Appendix I. Beside it, the field `in` of `STypesUtil.ProvidedMember` is the revival's own and nothing reads it: it goes.
+**What is known.** 1: `AbstractMethodChecker.isAbstractMethod` (`:260`) asks for a field's implicit getter whether the modifier `abstract` is written. A hidden field of the object declares no getter, so the inherited one stays without a definition too. Mind a trait that comes from an interface: for a method, the function beside it calls a missing body abstract only where the trait is the component's own, since an interface cannot say whether its component has one. `compiler_tests/ExportFieldByGetter` has a field of an interface that its component gives by a getter. 2: `OverloadingChecker.checkSetters` compares a setter with a getter, and nobody compares a getter with its field, nor a setter with it. The interpreter compares no static types until it runs the checker (P-12), so its half stays in the row. 3: `ExprDisambiguator.scala:168` puts a trait's fields in scope, under the comment that says not to. With that line gone the one library loaded and 625 of the interpreter's 1,121 tests ran, none failing. 4: `basic/traits.tex:768-783` and `basic/objects.tex:303-306`, in the revision form, with an entry in Appendix I. Beside it, the field `in` of `STypesUtil.ProvidedMember` is the revival's own and nothing reads it: it goes.
 
 **The tests.** Promoted: `compiler_tests/XXXAbstractFieldUndefined`, whose key becomes the refusal, with its companion `AbstractFieldUndefinedLink.test`; `tests/XXXNakedTraitFieldRefusedWalk`. For 2 a compiled refusal; the interpreter's `tests/XXXFieldGetterTypeRefusedWalk` stays as it is. New cases: the hidden field; a setter of a type that the field's type does not fit; a getter of a wider type, accepted.
 
@@ -520,7 +498,7 @@ The sentences. `Specification/basic/components/intro.tex:41`, the team's note: "
 
 **Not in this rung.** `=` on tuples of more than three (R-923). The curator wants it for any length, which needs a design.
 
-**Points to report.** Each program of the library, the tests, the demos or microGPT whose printed line changes with 4: a function of two parameters of type `Any` that prints a numeral beside an `RR64` now prints `7.0`. The probe found none.
+**Points to report.** Each program of the library, the tests, the demos or microGPT whose printed line changes with 4: a function of two parameters of type `Any` that prints a numeral beside an `RR64` now prints `7.0`; the probe found none.
 
 **Rows.** Closes 1681, 1654, 1625, 1676 and 1677.
 
@@ -544,3 +522,22 @@ The sentences. `Specification/basic/components/intro.tex:41`, the team's note: "
 
 **Rows.** Closes 1468. A note on 417 if 1 makes its last sentence false.
 
+## 4. The class check: a worker's brief, until the tool lands
+
+No rung of a run. A worker of its own writes this tool before the launch of run 1, and it lands on `main` as any tool does. When it has, this section goes.
+
+**Wrong today.** A call to a method that does not exist is found only when a program runs into it. 59 of the code generator's 230 rows are such mistakes. The one check that exists is off, only prints, and looks at one class at a time (explorations/reviews/architecture-debt-2026-12-22/RANKED.md, item 1).
+
+**Right after.** One command reads the jars that a suite or a run left, with the classes that the class loader made, and lists each call or field that leads nowhere, each class that can be made and lacks a body for a method of its interfaces, and each method that the JVM's verifier would refuse. It takes seconds and loads no class.
+
+**What is known.** The appendix of explorations/reviews/architecture-debt-2026-12-22/runtime.md holds a program of 60 lines that did the first check over 3,424 classes and 39,801 calls in 1.6 seconds, and found R-1603. It takes a class that the loader would still have to make for unknown, not for missing. Its findings fall into a few shapes, some of them right as they are: the first was an abstract method with the mark that keeps a declaration's own method apart from its dispatch method.
+
+**What it needs to have.** A folder `explorations/coordinator/tools/link-check/` with the program, a script and a README. A rule for each shape that is right as it is, with its reason. A way to get the classes that a run made; if there is none without an edit of the loader, say so and take what a run can save today. A run over the one library's fourteen jars, the prelude's five and what microGPT's quick checks make: each finding that is left is a known row, a new row with a program that dies, or a rule. R-1603 must be among them, since its repair is in run 2. It reports only and ends with 0.
+
+**The test.** No Fortress program sees a tool. A test beside it, as the count stage has one: a class made by hand that calls a method that is not there is reported, and the same class with the method is not. Without it, a tool that reads nothing would look like a clean result.
+
+**Files.** That folder alone, and new rows. No file of the original tree, and no edit of the loader.
+
+**Points to report.** Each finding that is no known row, with its program.
+
+**Rows.** None closes.
