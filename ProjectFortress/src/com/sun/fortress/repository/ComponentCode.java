@@ -12,7 +12,6 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.jar.JarFile;
 
 /**
  * The code of components.  Each component's code is a jar in the store beside its tree, which never changes.  The folder
@@ -43,22 +42,15 @@ public final class ComponentCode {
         return new File(ProjectProperties.ANALYZED_CACHE_DIR, NamingCzar.deCaseName(name) + ".jar");
     }
 
-    /** Whether the store has this code, whole. */
+    /** Whether the store has this code, as it was made.  A component's name leads to it, so that a tool can write over it. */
     static boolean has(TaggedApiName name) {
-        File f = entry(name);
-        if (!f.exists()) return false;
-        try {
-            new JarFile(f).close();
-            return true;
-        } catch (IOException e) {
-            return false;   // damaged since it was made
-        }
+        return Fingerprint.holds(entry(name));
     }
 
     /** Puts the code that was made for the component into the store, and lets the component's name mean it. */
     static void keep(APIName component, Fingerprint madeFrom) throws IOException {
         TaggedApiName name = madeFrom.name(component);
-        madeFrom.writeBeside(entry(name));
+        madeFrom.writeBeside(entry(name), inTheMaking(component));
         Files.move(inTheMaking(component).toPath(), entry(name).toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
         bind(component, name);
         StoreSweep.sweep(ProjectProperties.ANALYZED_CACHE_DIR, component);

@@ -16,12 +16,12 @@ import java.util.List;
 
 /**
  * What an entry of the store was made from, one line for each thing.  The entry's name holds the hash of these lines, so an
- * entry of that name is the one that would be made again now.  The lines lie beside the entry, to be read: nothing in the
- * store is judged by them.
+ * entry of that name is the one that would be made again now.  The lines lie beside the entry, to be read.  Beside a jar one
+ * line more says what came out, by its hash: a jar that something wrote over since is made again.
  */
 final class Fingerprint {
 
-    private static final String SUFFIX = ".fingerprint";
+    private static final String SUFFIX = ".fingerprint", CONTENT = "content ";
     private static final int LENGTH = 20;
 
     private final List<String> lines;
@@ -54,10 +54,24 @@ final class Fingerprint {
     }
 
     void writeBeside(File entry) throws IOException {
-        WholeFile.write(new File(entry.getPath() + SUFFIX), text());
+        WholeFile.write(beside(entry), text());
     }
 
-    static File beside(File entry) {
+    /** The same, for an entry that will hold what the file made holds now. */
+    void writeBeside(File entry, File made) throws IOException {
+        WholeFile.write(beside(entry), text() + CONTENT + of(made) + "\n");
+    }
+
+    /** Whether the entry is there and holds what its maker put into it. */
+    static boolean holds(File entry) {
+        try {
+            return Files.readString(beside(entry).toPath()).endsWith("\n" + CONTENT + of(entry) + "\n");
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    private static File beside(File entry) {
         return new File(entry.getPath() + SUFFIX);
     }
 
