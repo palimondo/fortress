@@ -146,7 +146,7 @@ A tree's has the line `place` in the place of the facts and no `content`; an unf
 
 **`compiler/codegen/ComponentFactsJUTest`**, 3 methods, from the repair. On `main` the one that compiles there, `testANumeralIsTheConstantOfTheSourcesAsTheyStand`, says "expected:<[0.7]> but was:<[7.0]>" (R-1611); its first assertion, R-1576, is red there only over an empty folder. On the series all pass. `NumeralCoercionFoldJUTest`, 10, pass.
 
-**The comparison's cases `twice` and `tamper`** (`cache-designs-compared-2026-12-23/scripts/more.sh`), on the eight patches. `twice`: the first `typecheck` writes a component tree, the second "no tree, no jar", the compile a tree and the code. `tamper`: the compile writes the code again and `run` prints `two`; it printed `one` before.
+**The comparison's cases `twice` and `tamper`** (`cache-designs-compared-2026-12-23/evidence/more.sh`), on the eight patches. `twice`: the first `typecheck` writes a component tree, the second "no tree, no jar", the compile a tree and the code. `tamper`: the compile writes the code again and `run` prints `two`; it printed `one` before.
 
 **The small cases by commands**, `evidence/cases.sh TREE`: the eleven faults, a text that comes back, a new date, the second link and the changed library. Its outputs: `cases-team.txt` (main), `cases-store.txt` (the series), `cases-our-repair.txt` (left there for the comparison). In the case of R-1616 a compile is killed five times while it writes a tree: on `main` each next compile fails, on the series none.
 
