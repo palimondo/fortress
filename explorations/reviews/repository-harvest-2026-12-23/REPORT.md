@@ -1,6 +1,15 @@
-<!-- What the Fortress team was building around its repository of components (Eric Allen's compound apis, `HygienicRenamer` and `JavaDBRepository` of 2009; David Chase's caches of 2008 to 2009; Jean-Baptiste Tristan's component system in scripts and the linker of 2012), beside what the revival plans: first the disk caches, the team's way against rung S of climb batch 43, for the curator's judgement of run 2; then the idea and who built what, each piece apart, and what it would take to finish. Written 2026-12-23 by an Opus worker, for P-210. Java and Scala paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
+<!-- What the Fortress team was building around its repository of components (Eric Allen's compound apis, `HygienicRenamer` and `JavaDBRepository` of 2009; David Chase's caches of 2008 to 2009; Jean-Baptiste Tristan's component system in scripts and the linker of 2012), beside what the revival plans: first the disk caches, the team's way against the revival's own repair, for the curator's choice between the two; then the idea and who built what, each piece apart, and what it would take to finish. Written 2026-12-23 by an Opus worker, for P-210. Java and Scala paths without a prefix are under `ProjectFortress/src/com/sun/fortress/`. -->
 
 # The team's repository, and what the revival makes of it
+
+## Where it stands, 2026-12-23
+
+- **The curator's decision** after reading this: the revival is the custodian of the team's work, and none of its pieces goes because it is unfinished or unused (P-210). So `HygienicRenamer`, `JavaDBRepository`, `CompoundApiChecker`, the linker and `bin/comp` stay.
+- **The store was then built**, at the curator's question why the repair of the caches had not started from the team's design: one probe finished its first part as six patches with 18 tests (`../component-store-design-2026-12-23/NOTES.md`). It ends the same eleven faults as our repair. The sizes below, "2 to 3 after our repair", were wrong: it needs nothing of our repair.
+- **Open:** which of the two lands. The comparison is being written (`../cache-designs-compared-2026-12-23/`), and the curator leans to the team's. Ways A and B of section 1.8 are answered by that choice.
+- **A later part,** not planned: an api linked to a component of another name (R-320), components made of components with clean names, a database under the store.
+- "Our repair" is what the plan of climb batch 43 called rung S (`../../perf-probes/disk-cache-record/`). The file beside an entry is a **fingerprint**, the curator's word; the code of the patches still says "record".
+- In the record since: F-627 (what `bin/comp/` holds) and F-628 (`HygienicRenamer` renames nothing).
 
 **The idea.** The team wanted a store of finished components, called a *fortress*.
 
@@ -32,13 +41,13 @@
 - `HygienicRenamer` is a sketch, not a finished tool. It works out the new names and never puts them in. Its idea stands nowhere else in the code.
 - `JavaDBRepository` opens a database and closes it. I ran it, and it still does. It stores nothing. Its idea, a store that can be exchanged, lives in the team's interface `FortressRepository`.
 
-**The caches (part 1).** Rung S gives each entry a record of what it was made from. That is Chase's own second idea, carried through. Of the four files that it deletes, the ideas of three live on, improved. The fourth, `IO`, lives on one floor higher. Nothing in the rung blocks the store.
+**The caches (part 1).** Our repair gives each entry a fingerprint, a small file of what it was made from. That is Chase's own second idea, carried through. Of the four files that it deletes, the ideas of three live on, improved. The fourth, `IO`, lives on one floor higher. Nothing in the rung blocks the store.
 
 **To finish it** (a rung is one piece of work; sizes are my judgement)
 
 - Link an api to a component of another name: 1. Functions work today with the team's linker. Types do not.
 - Components made of components, with clean names: 1.5 more.
-- A store whose entries never change: 2 to 3, after rung S.
+- A store whose entries never change: 2 to 3, after our repair.
 - A database under it: 1 to 1.5. It gives the least.
 
 **What it would give us.** Two versions of a library side by side. Two implementations of one api, compared by the same program. One library build shared by many test runs; that part needs the store, not the linking.
@@ -49,21 +58,21 @@
 - One component asks about another only through the repository.
 - The pieces stay in the tree, `bin/comp` too.
 
-What I would do: rung S as planned, with a line in its code that says whose idea the record is; then the first of the four.
+What I would do: our repair, with a line in its code that says whose idea the fingerprint is; then the first of the four.
 
 ---
 
-## 1. The disk caches: the team's way beside rung S's
+## 1. The disk caches: the team's way beside our repair's
 
 This part came first, since the curator judges run 2 by it. Its marks: **[code]** read in the code, **[text]** read in the specification or a comment, **[git]** seen in the history, **[run]** run for this report or for the two reports that it names, **[inferred]** a conclusion of mine.
 
 ### 1.1 In short
 
 - **The caches folder** keeps what a compile made, so that the next command need not make it again. An **entry** is what it keeps for one source file: a **tree**, which is the checked program, and for a component also a **jar**, which is the code that runs.
-- **The question is always the same: may I use this entry, or must I make it again?** The team and rung S answer it in two ways.
+- **The question is always the same: may I use this entry, or must I make it again?** The team and our repair answer it in two ways.
 - **The team's way: by dates.** If the entry is younger than every source under it, use it. David Chase wrote the rule in December 2008, on the graph of dependences that Jon Rafkind had built in May.
-- **Rung S's way: by a record.** Beside each entry lies a small text file that says what the entry was made from, by content. If a line of it is no longer true, make the entry again.
-- **The record is the team's own second idea, carried through.** In January 2009 Chase met a case where dates did not work, the Java classes that a program calls. Chase's code there writes down a hash of what was read, and compares it the next time. Rung S does so for everything.
+- **Our repair's way: by a fingerprint.** Beside each entry lies a small text file that says what the entry was made from, by content. If a line of it is no longer true, make the entry again.
+- **The fingerprint is the team's own second idea, carried through.** In January 2009 Chase met a case where dates did not work, the Java classes that a program calls. Chase's code there writes down a hash of what was read, and compares it the next time. Our repair does so for everything.
 
 **A small example.** `Step.fss` prints "before the edit". It is compiled. Then the text is changed to "after the edit":
 
@@ -71,9 +80,9 @@ This part came first, since the curator judges run 2 by it. Its marks: **[code]*
     fortress compile Step.fss
     fortress run Step
     the team's way:  before the edit
-    rung S:          after the edit
+    our repair:      after the edit
 
-`typecheck` wrote a young tree. `compile` saw the young tree, took it for finished work and stopped. The old jar lay there still, and it ran. No command said a word. [run: `evidence/two-ways.sh`, on `main` and on `main` with rung S's patches]
+`typecheck` wrote a young tree. `compile` saw the young tree, took it for finished work and stopped. The old jar lay there still, and it ran. No command said a word. [run: `evidence/two-ways.sh`, on `main` and on `main` with our repair's patches]
 
 ### 1.2 How each decides that an entry counts
 
@@ -84,56 +93,56 @@ This part came first, since the curator judges run 2 by it. Its marks: **[code]*
 - *Walk's last tree of a component:* its file is no older than the tree that it was made from (`DerivedFiles.java:35`; Chase, `a8fc54d31d`, 2008-10-06).
 - *The gap:* nobody asks about the jar.
 
-**Rung S has one test**, `GraphRepository.counts`: each line of the entry's record holds now. The lines: the build of the compiler; the library; the phases that the tree has been through; the source and every api under it, by content; each Java class, by its methods; the jar; the tree's size. The second half of the rung adds a line for each fact that the code took from another component. [code: `explorations/perf-probes/disk-cache-record/patches/0001`, `s2/0001`]
+**Our repair has one test**, `GraphRepository.counts`: each line of the entry's fingerprint holds now. The lines: the build of the compiler; the library; the phases that the tree has been through; the source and every api under it, by content; each Java class, by its methods; the jar; the tree's size. The second half of the rung adds a line for each fact that the code took from another component. [code: `explorations/perf-probes/disk-cache-record/patches/0001`, `s2/0001`]
 
 To save time, a file with the same size and the same date is taken as the same, as git does. Only otherwise is it read and hashed. So the date still helps; it no longer decides.
 
 ### 1.3 The defects, each on its small case
 
-What the team's way does, then rung S. The first four I ran on both; the others are the rung's own tests, `CacheRecordsJUTest`, which I ran on today's `main` with the patches: 12 of 12 pass. That each fails on the team's way is shown in section 2 of `explorations/perf-probes/disk-cache-record/REPORT.md`.
+What the team's way does, then our repair. The first four I ran on both; the others are the repair's own tests, `CacheRecordsJUTest`, which I ran on today's `main` with the patches: 12 of 12 pass. That each fails on the team's way is shown in section 2 of `explorations/perf-probes/disk-cache-record/REPORT.md`.
 
-- **R-757**, the example above. *S:* the tree that `typecheck` left has no line for a jar, so `compile` works.
-- **R-1612**, two programs named `Twin` in two folders, compiled a, b, a: `run` prints "the program of folder b". *S:* folder a's. The jar there is not the one that a's record names.
-- **R-1613**, a file put back from an old copy: `run` prints "the newer text". *S:* "the older text". The content decides, not the date.
-- **R-1616**, a tree cut in half by a killed run: "bug! Error reading node type", at each later compile, until someone deletes the file by hand. *S:* it is made again; and a file now appears whole or not at all.
-- **R-1614**, a tree left by the earlier phase `disambiguate`: a valid component is refused. *S:* the record says how far the tree got.
-- **R-1615**, a name removed from an api that the library's own first apis import: the compile passes. *S:* it is refused, as from an empty folder. Eric Allen switched this dependence off on 2009-07-14, among other edits (`f86b10acf5`) [git]. Four of Allen's commits of the day before speak of hunting a "performance bug". No reason is written; that it was the speed is my guess.
-- **R-1617**, a Java method renamed: the compile passes, the run dies. *S:* the hash takes the names too.
-- **R-1618**, the folder's place worked out in Java and again in two scripts, which disagree. *S:* one rule.
-- **R-1619**, one folder used with both libraries keeps the wrong library's jar. *S:* the record names the library.
-- **R-1611 and R-1576**, the second half: a program keeps a constant that it took from the library after the library changed. *S:* what was taken is a line of the record.
+- **R-757**, the example above. *Repair:* the tree that `typecheck` left has no line for a jar, so `compile` works.
+- **R-1612**, two programs named `Twin` in two folders, compiled a, b, a: `run` prints "the program of folder b". *Repair:* folder a's. The jar there is not the one that a's fingerprint names.
+- **R-1613**, a file put back from an old copy: `run` prints "the newer text". *Repair:* "the older text". The content decides, not the date.
+- **R-1616**, a tree cut in half by a killed run: "bug! Error reading node type", at each later compile, until someone deletes the file by hand. *Repair:* it is made again; and a file now appears whole or not at all.
+- **R-1614**, a tree left by the earlier phase `disambiguate`: a valid component is refused. *Repair:* the fingerprint says how far the tree got.
+- **R-1615**, a name removed from an api that the library's own first apis import: the compile passes. *Repair:* it is refused, as from an empty folder. Eric Allen switched this dependence off on 2009-07-14, among other edits (`f86b10acf5`) [git]. Four of Allen's commits of the day before speak of hunting a "performance bug". No reason is written; that it was the speed is my guess.
+- **R-1617**, a Java method renamed: the compile passes, the run dies. *Repair:* the hash takes the names too.
+- **R-1618**, the folder's place worked out in Java and again in two scripts, which disagree. *Repair:* one rule.
+- **R-1619**, one folder used with both libraries keeps the wrong library's jar. *Repair:* the fingerprint names the library.
+- **R-1611 and R-1576**, the second half: a program keeps a constant that it took from the library after the library changed. *Repair:* what was taken is a line of the fingerprint.
 
 ### 1.4 The four files, and where their ideas live on
 
 All four are David Chase's. Three were written on one day, 2008-10-06, so that walk could keep one more kind of tree. Walk's last tree is still their only use. [git, code]
 
-- **`PathTaggedApiName.java`** (February 2009). *The idea:* a component is known by its name **and** its source's place, so two of one name do not mix. *Lives on:* yes. The entry's file name holds both, by the team's own function `NamingCzar.deCaseName`, and rung S uses that file name as the key. *Improved:* the record also holds the source's content, so a clash of two short path hashes is seen. *Not reached by either way:* the jar is still named by the component alone, so of two `Twin`s one jar is kept, and the other is made again when it is asked for.
+- **`PathTaggedApiName.java`** (February 2009). *The idea:* a component is known by its name **and** its source's place, so two of one name do not mix. *Lives on:* yes. The entry's file name holds both, by the team's own function `NamingCzar.deCaseName`, and our repair uses that file name as the key. *Improved:* the fingerprint also holds the source's content, so a clash of two short path hashes is seen. *Not reached by either way:* the jar is still named by the component alone, so of two `Twin`s one jar is kept, and the other is made again when it is asked for.
 - **`IOAst.java`.** *The idea:* one place that reads and writes a tree's file. *Lives on:* yes, in `CacheBasedRepository.getTree` and `write`. *Improved:* a tree is written whole or not at all, and one that cannot be read counts as missing.
 - **`DerivedFiles.java`.** *The idea:* a memory in front of the disk, for anything made from a source, with one question at the door: is it young enough? *Lives on:* yes, in `CacheBasedRepository.entries`, `GraphRepository.getRewritten` and `counts`. *Improved:* one question for all kinds of entry. *A little lost:* the class was generic, `DerivedFiles<T>`; the new code holds trees, and facts beside them.
-- **`IO.java`.** *The idea:* an interface of three verbs, `read`, `write`, `lastModified`. Whoever uses it does not know where the data lies: files today, something else tomorrow. *Lives on:* **not at this level.** Rung S has one class for the disk and no interface in front of it. The same idea stands one floor higher, in the team's `FortressRepository`, which stays. Its comment, of 2007: "May be based on a file system, database, transient memory, etc." It is the interface that Allen's `JavaDBRepository` was to fill.
+- **`IO.java`.** *The idea:* an interface of three verbs, `read`, `write`, `lastModified`. Whoever uses it does not know where the data lies: files today, something else tomorrow. *Lives on:* **not at this level.** Our repair has one class for the disk and no interface in front of it. The same idea stands one floor higher, in the team's `FortressRepository`, which stays. Its comment, of 2007: "May be based on a file system, database, transient memory, etc." It is the interface that Allen's `JavaDBRepository` was to fill.
 
-**More than the four files goes** [code, by the patches]. Run 2's section in `CLIMB-BATCH-43.md` names only the files; the probe's report names the rest in its section 3: inside `GraphRepository.java` Chase's judge by dates, `OutOfDateVisitor`, about 130 lines; inside `ForeignJava.java` Chase's `depends/` files, about 140. The first idea is replaced by the record; the second **is** the record. Rafkind's small interface `GraphVisitor` stays, with nobody left who calls it.
+**More than the four files goes** [code, by the patches]. Run 2's section in `CLIMB-BATCH-43.md` names only the files; the probe's report names the rest in its section 3: inside `GraphRepository.java` Chase's judge by dates, `OutOfDateVisitor`, about 130 lines; inside `ForeignJava.java` Chase's `depends/` files, about 140. The first idea is replaced by the fingerprint; the second **is** the record. Rafkind's small interface `GraphVisitor` stays, with nobody left who calls it.
 
 ### 1.5 What each can do that the other cannot
 
 **Only the team's way:**
 
-- `touch` forces a compile. With rung S the text must change, or the record be deleted.
-- It reads nothing but dates to judge an entry. Rung S reads one small file for each: six files, 4.5 KB, for a small program.
-- A folder of one's own stays in use after the compiler was built again. That is quick, and it is also a way to run code of a compiler that is gone. Rung S makes such entries again.
+- `touch` forces a compile. With our repair the text must change, or the fingerprint be deleted.
+- It reads nothing but dates to judge an entry. Our repair reads one small file for each: six files, 4.5 KB, for a small program.
+- A folder of one's own stays in use after the compiler was built again. That is quick, and it is also a way to run code of a compiler that is gone. Our repair makes such entries again.
 
-**Only rung S's:**
+**Only our repair's:**
 
 - Each case of 1.3.
 - A file whose date changed and whose text did not costs no compile: a branch switched to and back, a copy.
 - It can say why: `-debug repository 1` names the line that no longer holds.
-- The record names no place on the disk. A later step needs that, to share one compiled library among many work folders. (The trees, and the entries' file names, still hold the place.)
+- The fingerprint names no place on the disk. A later step needs that, to share one compiled library among many work folders. (The trees, and the entries' file names, still hold the place.)
 
 ### 1.6 Better, only different, or a loss
 
 - **Better:** the test itself. The new one asks what the old one meant to ask, "would I make the same again?", where a date only hints at it. One place asks it, where eight do today.
 - **Only different:** the four classes' work done by `CacheBasedRepository` and three small new classes; the text file in place of the `depends/` files; `touch`.
-- **A loss, small:** the interface `IO`. Nothing uses it but one class, and no defect needs it gone. It goes because its only user goes. Whoever later puts another store under the caches writes such an interface again. The step is short: after rung S, one class, `CacheBasedRepository`, and three lines of `GraphRepository` know that the trees and records are files [code].
+- **A loss, small:** the interface `IO`. Nothing uses it but one class, and no defect needs it gone. It goes because its only user goes. Whoever later puts another store under the caches writes such an interface again. The step is short: after our repair, one class, `CacheBasedRepository`, and three lines of `GraphRepository` know that the trees and records are files [code].
 
 ### 1.7 Would a store like Allen's, or the specification's, cure the same defects?
 
@@ -144,24 +153,24 @@ All four are David Chase's. Three were written on one day, 2008-10-06, so that w
 - *Cured by the idea itself:* R-757, since a component is installed whole; R-1612, since the first `Twin` still exists behind the second; R-1613, since `compile` always makes a new component and compares no dates [text: `basic/components/basic.tex`, "Compile"]; R-1614, since nothing unfinished is installed.
 - *Not touched by it:* R-1617 and R-1618, since the text does not speak of Java classes or of folders; R-1611 and R-1576, since the text lets no compile look into another component.
 - *Left open by the text:* R-1615, what becomes of a component when an api under it is replaced; and R-1619, unless the library is linked in as one of the parts.
-- *The price:* the user says when to compile. The team gave that up in version 1.0, for "a hidden persistent cache". A cache that refreshes itself must judge, and to judge it needs a record.
+- *The price:* the user says when to compile. The team gave that up in version 1.0, for "a hidden persistent cache". A cache that refreshes itself must judge, and to judge it needs a fingerprint.
 
-**So they answer two questions.** The store says what a name means. The record says whether an entry is still what its source gives. A finished repository needs both.
+**So they answer two questions.** The store says what a name means. The fingerprint says whether an entry is still what its source gives. A finished repository needs both.
 
-**Does rung S lead there, or away?** [inferred, from the code]
+**Does our repair lead there, or away?** [inferred, from the code]
 
 - *Towards:* an entry now says what it was made from, by content and with no path. The hash of those lines, the dates left out, could be the name of an entry that never changes. The trees' files are behind one class. The code generator asks the repository, through the team's interface, and opens no tree's file itself. One reader still goes around it, for other components' jars (R-1610).
 - *Unchanged:* an entry is still overwritten in place, and the linker still rewrites a jar in place.
-- *Left outside:* the linker keeps notes of its own on what each jar went through, in `global.map`, and nothing clears them. A program linked to a component of another name, then edited and linked again, dies at the run, with rung S as without it (draft row 2 of part 5) [run]. That file also holds the user's own choice of who implements what. It lies in the caches folder, and the build empties that folder. So there, deleting an entry does change a result.
-- *One thing to know:* the second half lets a program's code rest on facts of the component behind an api. The specification chooses that component later, at `link`. So whoever links another one must compile the program again. This is so today, in silence. Rung S writes it down, and then does it.
-- Nothing in rung S must be taken out to build the store.
+- *Left outside:* the linker keeps notes of its own on what each jar went through, in `global.map`, and nothing clears them. A program linked to a component of another name, then edited and linked again, dies at the run, with our repair as without it (draft row 2 of part 5) [run]. That file also holds the user's own choice of who implements what. It lies in the caches folder, and the build empties that folder. So there, deleting an entry does change a result.
+- *One thing to know:* the second half lets a program's code rest on facts of the component behind an api. The specification chooses that component later, at `link`. So whoever links another one must compile the program again. This is so today, in silence. Our repair writes it down, and then does it.
+- Nothing in our repair must be taken out to build the store.
 
 ### 1.8 The ways, with what each keeps of the team's
 
-- **A. Rung S as planned.** Keeps the graph, the dependences on apis alone, the names of the entries, the tree's text form, the hash of Java classes, and the interface `FortressRepository`. The four files go; the ideas of three live on, improved, and that of `IO` one floor up.
-- **B. Rung S, with the store behind an interface.** `IO.java` stays, or grows into the interface that `CacheBasedRepository` fills. Keeps the fourth idea in the code too. About a quarter of a rung more [my judgement]. Nothing needs it now.
+- **A. Our repair as it is planned.** Keeps the graph, the dependences on apis alone, the names of the entries, the tree's text form, the hash of Java classes, and the interface `FortressRepository`. The four files go; the ideas of three live on, improved, and that of `IO` one floor up.
+- **B. Our repair, with the store behind an interface.** `IO.java` stays, or grows into the interface that `CacheBasedRepository` fills. Keeps the fourth idea in the code too. About a quarter of a rung more [my judgement]. Nothing needs it now.
 - **C. The team's dates, each fault mended where it is.** Keeps all their code. Ends the faults one by one, but an older file stays unseen for as long as dates decide, and the next reader that goes around the repository brings the same faults again. The caches review priced it at about one rung, as much as A's first half.
-- **D. First the store.** Three to four rungs by that review's guess, and it needs the record all the same.
+- **D. First the store.** Three to four rungs by that review's guess, and it needs a fingerprint all the same. (Built since as six patches of one probe: "Where it stands".)
 
 **For run 2, a practical matter.** The nineteen files are back, and with them two lines that the patch `patches/0004` expects gone. It no longer applies to `ProjectProperties.java`. The mend is to delete the three `depends` lines by hand. With that, all seven patches go onto `main` at `54323c51ee`, `ant clean` and `ant compileAll` succeed, and `CacheRecordsJUTest` passes, 12 of 12 [run]. `ComponentFactsJUTest`, `NumeralCoercionFoldJUTest` and the suites I did not run.
 
@@ -274,7 +283,7 @@ The parser takes it. `fortress compile Gary.fss` then exits 0 and writes an empt
 - **What it lacks** [run]. Mona is linked with the old Ralph, Lisa with a new one, and both go into one program. By the text, each keeps its own. The store does hold both. But the folder with the code to run has room for one file `Ralph.class`, and the later copy wins: both print "The new Ralph says". **This is the exact gap that Allen's names were to close.**
 - **Elsewhere?** No. `linker/`, two weeks later, took over the renaming of class files and the table. The compound component, the copies and the upgrade were left behind. So by P-210 the scripts are not a draft whose idea lives on.
 
-### 3.7 The four files of rung S
+### 3.7 The four files of our repair
 
 Part 1.4.
 
@@ -284,7 +293,7 @@ Sizes are rungs and my judgement; nothing was built to test them. Part 2.3 lists
 
 **A. An api implemented by a component of another name (R-320): 1.**
 
-- *Needs:* the types renamed as the functions are, in every string of a class file that holds the api's name; the linker's notes on a jar moved into rung S's record; and a search for the component that exports an api. If exactly one does, take it. If two do, ask, or go by an order of preference, as the text has it (`basic.tex`, "a list of components that implements it, in order of preference").
+- *Needs:* the types renamed as the functions are, in every string of a class file that holds the api's name; the linker's notes on a jar moved into our repair's fingerprint; and a search for the component that exports an api. If exactly one does, take it. If two do, ask, or go by an order of preference, as the text has it (`basic.tex`, "a list of components that implements it, in order of preference").
 - *Gives a program:* it may name its files as it likes, as in the team's own paper, where `QuuxGeometry` exports `Geometry`.
 - *Gives us:* one program run with two implementations of an api, with no change to the program. That is a clean way to compare two array stores, or a mock beside the real thing.
 - The table of who implements what must leave the caches folder, which the build empties.
@@ -297,16 +306,16 @@ Sizes are rungs and my judgement; nothing was built to test them. Part 2.3 lists
 - Allen's **rule** for the names serves all three. The **tool** serves B2.
 - *Gives a program:* the specification's `link` and `upgrade`, and a library that two parts of one program use in two versions.
 
-**C. A store whose entries never change: 2 to 3, after rung S.**
+**C. A store whose entries never change: 2 to 3, after our repair.**
 
-- *Needs:* trees that hold no place on the disk (S5 of the caches review, 1.5); an entry named by the hash of its record; a table from names to entries; an entry removed when nothing names it.
+- *Needs:* trees that hold no place on the disk (S5 of the caches review, 1.5); an entry named by the hash of its fingerprint; a table from names to entries; an entry removed when nothing names it.
 - *Gives us:* the part that the daily work would feel. One gate builds the same library thirteen times today, by the caches review's count. That review reckons that sharing one library folder spares about eight of these, already with S5.
 - It does not need A or B.
 
 **D. A database under it: 1 to 1.5.**
 
 - *Needs:* the interface that part 1.4 speaks of under `IO`; tables for components, apis, parts and names; and code that the JVM loads out of the database, or a copy of it in files, since `run` hands the JVM a list of jars.
-- *Gives:* several things stored in one step, and questions such as "who exports `Greeter`?". Files with records and renames give the first already, and a small index gives the second.
+- *Gives:* several things stored in one step, and questions such as "who exports `Greeter`?". Files with fingerprints and renames give the first already, and a small index gives the second.
 - *A price:* Derby inside a program lets one JVM at a time open a database [general knowledge, not tried]. Our gate runs several at once.
 
 **E. The other commands: 1 to 1.5, after B.** `hide`, `extract` to a file, `install`, and `Upgradable`, by which a component says which upgrades it takes. The conditions are written out in the text.
@@ -314,9 +323,9 @@ Sizes are rungs and my judgement; nothing was built to test them. Part 2.3 lists
 **What the work of today must not foreclose**
 
 - *Class names keep the component's name at the front*, made in one place, `NamingCzar`. The unboxing work will make new names; they must follow.
-- *One component learns about another only through the repository*, which asks the linker who implements an api. Rung S's second half does this. Each such fact is recorded, so choosing another implementation leads to a new compile and not to a wrong program.
+- *One component learns about another only through the repository*, which asks the linker who implements an api. Our repair's second half does this. Each such fact is recorded, so choosing another implementation leads to a new compile and not to a wrong program.
 - *Checking a component needs apis alone.* This holds today (F-588). It is what makes a late choice possible at all.
-- *A record names no place on the disk.* Rung S keeps to that.
+- *A fingerprint names no place on the disk.* Our repair keeps to that.
 - *The user's choices are not kept among things that may be deleted.*
 - *The pieces stay:* `bin/comp/`, `linker_tests/`, the commented block in `CodeGenerationPhase.java`, `addComponentComprisesDependencies`, the syntax. At the switch-over the script `finit` must name the one library.
 
@@ -326,17 +335,17 @@ Sizes are rungs and my judgement; nothing was built to test them. Part 2.3 lists
 - *A alone.* Keeps and finishes `linker/`.
 - *A, then B1 or B3.* Keeps Tristan's store and Allen's rule for the names. Allen's walk is not used.
 - *A, then B2.* Keeps Allen's plan whole, and the compiler gains most.
-- *C first.* Serves the gate. Keeps the specification's idea of entries that never change, and Chase's record as their name.
+- *C first.* Serves the gate. Keeps the specification's idea of entries that never change, and Chase's hash of what was read as their name.
 - *D.* Finishes Allen's door. It can come last, under any of these, if the store has an interface.
 
 ## 5. Hand-overs
 
-**What was run.** Two worktrees of mine, both at `54323c51ee`: `/home/user/fortress-harvest`, with rung S's seven patches, and `/home/user/fortress-vase`, with `evidence/component-system.patch`. No suite. My first linker runs, about two minutes, wrote into the main tree's own caches folder by mistake, through a symbolic link. I put the folder back to its state of before, file by file, and compared it with a copy made earlier: no difference.
+**What was run.** Two worktrees of mine, both at `54323c51ee`: `/home/user/fortress-harvest`, with our repair's seven patches, and `/home/user/fortress-vase`, with `evidence/component-system.patch`. No suite. My first linker runs, about two minutes, wrote into the main tree's own caches folder by mistake, through a symbolic link. I put the folder back to its state of before, file by file, and compared it with a copy made earlier: no difference.
 
 **Defects.** Three draft rows, `evidence/draft-rows.txt`, each shown by a run; `ledger.py check` names only the missing number:
 
 1. a compound component compiles to nothing, exit 0, its parts not looked for (3. Traits, objects and components, beside R-1225);
-2. a program linked through the table, edited and linked again, dies at the run (beside R-320; with rung S's patches too);
+2. a program linked through the table, edited and linked again, dies at the run (beside R-320; with our repair's patches too);
 3. the linker renames functions alone, not an api's objects and traits (beside R-320).
 
 Read in the code, and no run shows it: `ClassRewriter.UTF16toMUTF8` masks with `0x70c` where the form of two bytes needs `0x7c0` (`linker/ClassRewriter.java`), so a component's name with a letter such as "é" would be written wrong.

@@ -2,6 +2,13 @@
 
 # Seventeen unused files of the team's: the idea of each, and what became of it
 
+## Where it stands, 2026-12-23
+
+- **All of the files are in the tree again.** Climb batch 43 had deleted 19 that nothing calls; the curator had them brought back ("They hurt nothing. They show the original team's way", `54323c51ee`), and P-210 holds the rule: a piece of the team's goes only where its idea lives on, improved, in what replaced it.
+- **Named by the curator as pieces that may go:** `TransactionRecord.java` and `FValueHandle.java`, if Flood's later code took their place. Section 1 finds that it did. Nobody has deleted them yet.
+- **Four stay for an idea that the tree lacks:** `DottedMethodRewriteVisitor`, `KindEnvWalker`, `AssignmentDesugarer` and `Common`. Section 3 says where each idea belongs. No work on them is planned; the first bears on R-375.
+- F-625 (walk lifts an object expression to a declaration of its own, the compiled path does not) came from here.
+
 **The compiled transactions work the way Christine Flood made them.** The two classes of January 2012 were Flood's sketch. Flood's own `Transaction.java` replaced it in April. The revival repaired and extended that file. It did not invent another way.
 
 **A transaction** is how `atomic` runs: the block works on private notes, and its writes appear all at once.
