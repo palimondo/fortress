@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Which suites batch 42's probes ran","toolUseId":"toolu_01S1F3984PFwwRi245Bvf8ZB","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","effort":"xhigh","pickedEffortModel":"claude-opus-5-6"}
