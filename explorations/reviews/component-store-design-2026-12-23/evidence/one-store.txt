@@ -1,0 +1,16 @@
+130409cc7b87786ecb782c1792f318743cd87987 java 25.0.5.1+2-1-24.04.1-Ubuntu  the stamp of fortress-store
+130409cc7b87786ecb782c1792f318743cd87987 java 25.0.5.1+2-1-24.04.1-Ubuntu  the stamp of fortress-store2
+== 1. fortress-store links One
+5 components made
+1.0
+== fortress-store2 links and walks Two over the same folder
+Two-61e5e6b6102925a4094f Two.fss
+2.0
+walk: Two-da950931c8582eb77a80 Two.fss
+2.0
+== 2. both at one moment, from an empty folder
+Two: link ended
+One: link ended
+1.0
+2.0
+parts of files left: 0 ; names that mean nothing: 0

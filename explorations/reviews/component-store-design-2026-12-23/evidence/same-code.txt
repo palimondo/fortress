@@ -1,0 +1,15 @@
+# explorations/perf-probes/disk-cache-record/tools/same-code.sh, BASE = main at f39d660f13 (the same sources as f970fdd357), HEAD = the series
+TOTAL jars 5, entries 583, classes 476, jars differing 0
+base: 410 of 704 compiled
+head: 410 of 704 compiled
+DIFFER OpenTypeChecker.jar: 15 entries (11 classes), 1 differ, 0 in one only
+   differs: OpenTypeChecker.class
+DIFFER OpenTypeWhereConstraintChecker.jar: 20 entries (17 classes), 1 differ, 0 in one only
+   differs: OpenTypeWhereConstraintChecker.class
+TOTAL jars 410, entries 6305, classes 5158, jars differing 2
+outputs equal
+# one-library.sh, the one library's fourteen components, BASEJARS made by main
+OK (14 tests)
+DIFFER List.jar: 161 entries (90 classes), 1 differ, 0 in one only
+DIFFER fortress.FortressBuiltin.jar: 135 entries (119 classes), 63 differ, 0 in one only
+TOTAL jars 14, entries 3478, classes 2319, jars differing 2

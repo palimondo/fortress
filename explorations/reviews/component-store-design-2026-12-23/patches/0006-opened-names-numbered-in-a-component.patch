@@ -1,0 +1,316 @@
+From c67ed92a593cd133612b9c5c929aa26564cb8be3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:50:38 +0000
+Subject: [PATCH 6/6] The names of the sizes and types that the checker opens
+ are numbered within a component
+
+Taken from the revival's repair (explorations/perf-probes/disk-cache-record/s2/0002). shadow-patch.py of the distance stage
+finds the code generation phase as it stands now. Edits the original tree. Closes R-1667.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../sun/fortress/compiler/StaticChecker.java  |  1 +
+ .../codegen/ComponentFactsJUTest.java         | 87 +++++++++++++++++++
+ .../fortress/repository/GraphRepository.java  | 20 ++++-
+ .../scala_src/typechecker/Formula.scala       |  2 +
+ .../typechecker/staticenv/KindEnv.scala       | 22 ++++-
+ .../coordinator/tools/checker-count/run.sh    |  2 +-
+ .../sun/fortress/compiler/StaticChecker.java  |  1 +
+ .../tools/distance/shadow-patch.py            | 24 ++++-
+ 8 files changed, 150 insertions(+), 9 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java b/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java
+index a71fbba988..6a9ef94e7d 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java
+@@ -145,6 +145,7 @@ public class StaticChecker {
+         Map<APIName,STypeChecker> typeCheckers = new HashMap<APIName,STypeChecker>();
+         
+         for (Map.Entry<APIName, ComponentIndex> component : components.entrySet()) {
++            com.sun.fortress.scala_src.typechecker.staticenv.KindEnv.startOpened();
+             TypeCheckerResult checked = checkCompilationUnit(component.getValue(),
+                                                              env, false);
+             checkedComponents.add((Component)checked.ast());
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
+index 308693007d..e93b1e2a67 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
+@@ -19,8 +19,13 @@ import org.objectweb.asm.ClassVisitor;
+ import org.objectweb.asm.MethodVisitor;
+ import org.objectweb.asm.Opcodes;
+ 
++import com.sun.fortress.nodes.APIName;
++import com.sun.fortress.nodes.Id;
++import com.sun.fortress.nodes_util.NodeFactory;
+ import com.sun.fortress.repository.ComponentFacts;
+ import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.scala_src.typechecker.Formula;
++import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
+ import com.sun.fortress.useful.TestCaseWrapper;
+ 
+ /** A numeral at a built-in number type is a constant whatever the caches hold of the component that declares the type's coercion, and a program is compiled again once a fact that its code was made from has another answer, and only then. */
+@@ -101,6 +106,88 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
+                      Collections.singletonList(0.7), compiled(src));
+     }
+ 
++    /** The files of the component's jar, compiled with this exit code. */
++    private static Map<String, List<Byte>> compiledTo(File src, String component) throws Throwable {
++        assertEquals("the exit code of the compile of " + component, 0, com.sun.fortress.Shell.subMain(new String[] { "compile", src.getPath() }));
++        Map<String, List<Byte>> files = new HashMap<String, List<Byte>>();
++        JarFile jar = new JarFile(new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar"));
++        try {
++            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
++                JarEntry e = es.nextElement();
++                List<Byte> bytes = new ArrayList<Byte>();
++                for (byte b : jar.getInputStream(e).readAllBytes()) bytes.add(b);
++                files.put(e.getName(), bytes);
++            }
++        } finally {
++            jar.close();
++        }
++        return files;
++    }
++
++    /** The component taken out of the store, so that its next compile makes all of it. */
++    private static void forget(String component) {
++        File[] entries = new File(ProjectProperties.ANALYZED_CACHE_DIR).listFiles(
++            (dir, name) -> name.startsWith(component + "-") && !name.contains(".tfi"));
++        assertTrue("the entries of " + component, entries.length > 0);
++        for (File f : entries) assertTrue(f.delete());
++    }
++
++    private static APIName api(String name) {
++        return NodeFactory.makeAPIName(NodeFactory.testSpan, name);
++    }
++
++    /** A type of one numeral, declared in a component of this name. */
++    private static String coerces(String component, String type, String rest) {
++        return component + "\nobject " + type + "(v: ZZ32)\n  coerce[\\nat n, nat r, nat v\\](x: NaturalNumeral[\\n, r, v\\])" +
++               (rest == null ? "\nend\nend\n" : " = " + type + "(v)\nend\n" + rest + "end\n");
++    }
++
++    /* Types opened from values (OpenTypeWhereConstraintChecker) in the user and in FactsCell, which it asks; none in FactsPlain. */
++    public void testTheCheckOfAnAskedComponentServesItsCompileAndChangesNoOther() throws Throwable {
++        com.sun.fortress.Shell.useCompilerLibraries();
++        File dir = new File(new File(System.getProperty("java.io.tmpdir"), "ComponentFactsJUTest-" + System.nanoTime()), "own");
++        assertTrue("a scratch folder for the programs", dir.mkdirs());
++        String opens = "trait BOUND\n  mark(): ZZ32\nend\nobject BOUNDOne extends BOUND\n  mark(): ZZ32 = 7\nend\n" +
++            "trait AnyBOX comprises { BOX[\\E\\] } where [\\E\\] { E extends BOUND }\nend\n" +
++            "object BOX[\\E extends BOUND\\](item: E) extends AnyBOX\n  get(): E = item\nend\n" +
++            "mkBOX(): AnyBOX = BOX[\\BOUNDOne\\](BOUNDOne)\n" +
++            "ofBOX[\\E extends BOUND\\](b: BOX[\\E\\]): ZZ32 = b.get().mark()\n" +
++            "inBOX[\\E extends BOUND\\](b: BOX[\\E\\]): E = b.get()\n" +
++            "rankBOUND(x: BOUND): ZZ32 = x.mark()\nrankBOUND(x: BOUNDOne): ZZ32 = 2\n";
++        File cell = new File(dir, "FactsCell.fss"), plain = new File(dir, "FactsPlain.fss"), user = new File(dir, "FactsUser.fss");
++        write(new File(dir, "FactsCell.fsi"), coerces("api FactsCell", "Cell", null));
++        write(cell, coerces("component FactsCell\nexport FactsCell", "Cell", opens.replace("BOUND", "Bar").replace("BOX", "Crate") +
++                            "two(): ZZ32 = ofCrate(mkCrate()) + rankBar(inCrate(mkCrate()))\n"));
++        write(new File(dir, "FactsPlain.fsi"), coerces("api FactsPlain", "Plain", null));
++        write(plain, coerces("component FactsPlain\nexport FactsPlain", "Plain", ""));
++        write(user, "component FactsUser\nimport FactsCell.{...}\nimport FactsPlain.{...}\nexport Executable\n" +
++              opens.replace("BOUND", "Foo").replace("BOX", "Box") + "run(): () = do\n  c: Cell = 3\n  p: Plain = 5\n  println(c.v + p.v)\n" +
++              "  println(ofBox(mkBox()))\n  println(rankFoo(inBox(mkBox())))\nend\nend\n");
++
++        Map<String, List<Byte>> midst = compiledTo(user, "FactsUser");
++        forget("FactsUser");
++        assertEquals("the user's code with the others' facts there, and with their checks in its midst", compiledTo(user, "FactsUser"), midst);
++
++        // Each check starts the count of the opened names.
++        Formula.openedSizeName("E");
++        int opened = Formula.openedSizeCount();
++        Map<String, List<Byte>> kept = compiledTo(plain, "FactsPlain");
++        assertEquals("the opened names, after a compile that finds the component checked", opened, Formula.openedSizeCount());
++        forget("FactsPlain");
++        assertEquals("a component's code from its source, and from the tree of the check for its facts", compiledTo(plain, "FactsPlain"), kept);
++        kept = compiledTo(cell, "FactsCell");
++        forget("FactsCell");
++        assertEquals("the same where the tree names an opened type", compiledTo(cell, "FactsCell"), kept);
++
++        // A name that FactsCell's check opens too, opened by the compile that asks for its facts.
++        Id name = NodeFactory.makeId(NodeFactory.testSpan, "E#1");
++        KindEnv.registerOpened(name, NodeFactory.makeTypeParam(NodeFactory.testSpan, "E#1", "Foo"));
++        Object bound = KindEnv.lookupOpened(name);
++        forget("FactsCell");
++        com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH.prepend(dir.getPath())).facts(api("FactsUser"), api("FactsCell"), "fn coerce");
++        assertEquals("the bound of an opened name after a check of another component", bound, KindEnv.lookupOpened(name));
++    }
++
+     public void testAFactsFileIsReadAsItWasWritten() throws Throwable {
+         Map<String, List<String>> facts = new HashMap<String, List<String>>();
+         facts.put("method T +", Arrays.asList("(b)", "(a)"));
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+index 9ab2997391..757d5e11db 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+@@ -32,6 +32,7 @@ import com.sun.fortress.nodes_util.Unprinter;
+ import com.sun.fortress.repository.graph.*;
+ import com.sun.fortress.runtimeSystem.ByteCodeWriter;
+ import com.sun.fortress.scala_src.typechecker.IndexBuilder;
++import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
+ import com.sun.fortress.useful.BATree;
+ import com.sun.fortress.useful.Debug;
+ import com.sun.fortress.useful.Fn;
+@@ -405,8 +406,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+                  * that parseComponent is going to return.
+                  */
+                 Component checked = makesCode() ? cache.getTree(nameInStore(node)) : null;
+-                result = checked != null ? parseComponent(checked, PhaseOrder.codePhaseOrder)
+-                                         : parseComponent(syntaxExpand(node), order());
++                result = checked != null && !namesOpenedType(checked) ? parseComponent(checked, PhaseOrder.codePhaseOrder)
++                                                                      : parseComponent(syntaxExpand(node), order());
+                 
+                 for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
+                     if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
+@@ -610,6 +611,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+     private ComponentFacts factsOf(APIName component) {
+         boolean checking = Shell.getTypeChecking();
+         FortressRepository outer = Shell.getCurrentInterpreterRepository();
++        KindEnv.Opened opened = KindEnv.openedSoFar();
+         Shell.setTypeChecking(true);
+         try {
+             return new GraphRepository(path, cache).ownFacts(component);
+@@ -621,6 +623,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+             throw new WrappedException(e);
+         }
+         finally {
++            KindEnv.giveBackOpened(opened);
+             Shell.setCurrentInterpreterRepository(outer);
+             Shell.setTypeChecking(checking);
+         }
+@@ -645,6 +648,19 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         }
+     }
+ 
++    /* Whether the tree names a type that the checker opened from a value: its bound is not in the tree but in the memory of
++     * the check (KindEnv), so that code cannot be made from the kept tree. */
++    private static boolean namesOpenedType(Component tree) {
++        final boolean[] found = { false };
++        tree.accept(new NodeDepthFirstVisitor_void() {
++            @Override
++            public void forVarTypeOnly(VarType that) {
++                if (that.getName().getApiName().isNone() && that.getName().getText().contains("#")) found[0] = true;
++            }
++        });
++        return found[0];
++    }
++
+     /* A component that does not pass its check publishes nothing, which the store keeps, so that it is not checked again. */
+     private ComponentFacts refused(GraphNode node, Object why) throws IOException {
+         Debug.debug(Debug.Type.REPOSITORY, 1, "No facts of ", node, ": ", why);
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
+index 699a01d719..416669b942 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Formula.scala
+@@ -149,6 +149,8 @@ object Formula{
+   def openedSizeName(where: String): String = where + openedSizeMark + openedSizes.incrementAndGet
+   // How many sizes have been opened so far: a computation that opens one is not repeated by a memo.
+   def openedSizeCount: Int = openedSizes.get
++  // KindEnv.startOpened and giveBackOpened alone, with the bounds of the names.
++  private[typechecker] def countOpenedSizesFrom(count: Int): Unit = openedSizes.set(count)
+   def isOpenedSize(e: IntExpr): Boolean = e match {
+     case r: IntRef => r.getName.getText.contains(openedSizeMark)
+     case _ => false
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+index 875c15be17..ed148a6f51 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+@@ -16,6 +16,7 @@ import com.sun.fortress.compiler.WellKnownNames
+ import com.sun.fortress.nodes._
+ import com.sun.fortress.nodes_util.{NodeFactory => NF}
+ import com.sun.fortress.scala_src.nodes._
++import com.sun.fortress.scala_src.typechecker.Formula
+ import com.sun.fortress.scala_src.useful.Lists._
+ import com.sun.fortress.scala_src.useful.Options._
+ import com.sun.fortress.useful.NI
+@@ -217,8 +218,25 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
+   /* The types opened from values (TypeAnalyzer.openWhereSizes), each a fresh
+    * name (Formula.openedSizeName) bound as its where-clause binding bounds it
+    * at the trait's static arguments. A name is registered once and never
+-   * rebound, so an answer that reads its bound depends on the name alone. */
+-  private val opened = new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()
++   * rebound in a component's check and the making of its code, so an answer
++   * that reads its bound depends on the name alone. */
++  @volatile private var opened = new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()
++
++  /** What has been opened: the names' count, and the bounds of the types. */
++  final class Opened private[KindEnv] (private[KindEnv] val names: Int,
++                                       private[KindEnv] val bounds: java.util.concurrent.ConcurrentHashMap[String, KindBinding])
++
++  /**
++   * A component's check starts with nothing opened, since its class files hold
++   * the names. A check of another component in the midst of the making of its
++   * code gives back what it found.
++   */
++  def startOpened(): Unit = giveBackOpened(new Opened(0, new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()))
++  def openedSoFar: Opened = new Opened(Formula.openedSizeCount, opened)
++  def giveBackOpened(o: Opened): Unit = {
++    Formula.countOpenedSizesFrom(o.names)
++    opened = o.bounds
++  }
+ 
+   def registerOpened(id: Id, sp: StaticParam): Unit = opened.put(id.getText, KindBinding(id, sp))
+ 
+diff --git a/explorations/coordinator/tools/checker-count/run.sh b/explorations/coordinator/tools/checker-count/run.sh
+index fa3fc2264d..e999f1d43a 100755
+--- a/explorations/coordinator/tools/checker-count/run.sh
++++ b/explorations/coordinator/tools/checker-count/run.sh
+@@ -67,7 +67,7 @@
+ # test_run.py beside this script tests these readings on canned run outputs.
+ set -u
+ 
+-STOCK_SHA=db4c3a3b3ef728c4e49108afaf91eecb854b5967906e968bf9a8d7a2ca275b82   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-09
++STOCK_SHA=c4f136c1d02310584355dee58daacd2d867df1c944af84eb297d2f1e8ce8e074   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-23
+ 
+ OUT=${1:-}
+ if [ -z "$OUT" ] ; then echo "usage: $0 <out-file> [scratch-dir]" >&2 ; exit 1 ; fi
+diff --git a/explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java b/explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java
+index 22a7fc474e..6a34a95bbf 100644
+--- a/explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java
++++ b/explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java
+@@ -155,6 +155,7 @@ public class StaticChecker {
+         Map<APIName,STypeChecker> typeCheckers = new HashMap<APIName,STypeChecker>();
+         
+         for (Map.Entry<APIName, ComponentIndex> component : components.entrySet()) {
++            com.sun.fortress.scala_src.typechecker.staticenv.KindEnv.startOpened();
+             System.err.println("@@PROBE checkComponent " + component.getKey());
+             TypeCheckerResult checked = checkCompilationUnit(component.getValue(),
+                                                              env, false);
+diff --git a/explorations/coordinator/tools/distance/shadow-patch.py b/explorations/coordinator/tools/distance/shadow-patch.py
+index 4d28b9f761..1ae48289ad 100644
+--- a/explorations/coordinator/tools/distance/shadow-patch.py
++++ b/explorations/coordinator/tools/distance/shadow-patch.py
+@@ -155,10 +155,26 @@ patch("compiler/StaticChecker.java", [
+ patch("compiler/phases/CodeGenerationPhase.java", [
+ ("            TypeAnalyzer sta = newTypeAnalyzer(new TraitTable(ci, apiEnv));",
+  "            try {  // PROBE\n            TypeAnalyzer sta = newTypeAnalyzer(new TraitTable(ci, apiEnv));"),
+-("""            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
+-            component.accept(c);""",
+- """            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
+-            component.accept(c);
++("""            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
++            boolean done = false;
++            ManglingClassWriter.startComponent(NamingCzar.javaPackageClassForApi(component.getName(), "."));
++            try {
++                component.accept(c);
++                done = true;
++            } finally {
++                ManglingClassWriter.startComponent(null);
++                if (!done) ComponentCode.inTheMaking(component.getName()).delete();
++            }""",
++ """            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
++            boolean done = false;
++            ManglingClassWriter.startComponent(NamingCzar.javaPackageClassForApi(component.getName(), "."));
++            try {
++                component.accept(c);
++                done = true;
++            } finally {
++                ManglingClassWriter.startComponent(null);
++                if (!done) ComponentCode.inTheMaking(component.getName()).delete();
++            }
+             System.out.println("@@CG COMPONENT-OK\\t" + component.getName());
+             } catch (Throwable __t) {   // PROBE: what ended code generation here?
+                 System.out.println("@@CG COMPONENT-FAIL\\t" + component.getName()
+-- 
+2.43.0
+

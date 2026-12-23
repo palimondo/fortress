@@ -1,0 +1,437 @@
+From dd23ba54e79a650f27e59556f070bd601dd7dfd2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:37:27 +0000
+Subject: [PATCH 3/6] A link makes a new component, and a program that was
+ linked keeps its parts
+
+The linker of 2012 wrote the name of the implementing component into a jar in place and kept a history of what it had
+replaced. It makes another entry of the store now, out of the component's own code, which stays. fortress link leaves the
+list of a program's parts beside its name, and fortress run runs the program with them. Edits the original tree. Closes
+R-1684.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../src/com/sun/fortress/linker/Linker.java   | 55 ++++++++----------
+ .../src/com/sun/fortress/linker/README        |  4 ++
+ .../fortress/repository/ComponentCode.java    | 55 +++++++++++++++++-
+ .../repository/ComponentStoreJUTest.java      | 58 +++++++++++++++++++
+ .../fortress/repository/GraphRepository.java  | 22 ++++++-
+ .../sun/fortress/repository/StoreSweep.java   | 10 ++--
+ bin/run                                       |  2 +-
+ bin/run_classpath                             |  8 ++-
+ 8 files changed, 171 insertions(+), 43 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/linker/Linker.java b/ProjectFortress/src/com/sun/fortress/linker/Linker.java
+index 583d30b9a8..2efac82ad9 100644
+--- a/ProjectFortress/src/com/sun/fortress/linker/Linker.java
++++ b/ProjectFortress/src/com/sun/fortress/linker/Linker.java
+@@ -28,7 +28,7 @@ import java.util.zip.ZipEntry;
+ 
+ import com.sun.fortress.nodes.APIName;
+ import com.sun.fortress.nodes_util.NodeFactory;
+-import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.repository.ComponentCode;
+ import com.sun.fortress.runtimeSystem.ByteCodeWriter;
+ import com.sun.fortress.useful.Pair;
+ 
+@@ -85,7 +85,7 @@ public final class Linker {
+         	l = new ArrayList<Pair<APIName,APIName>>();  
+         	rewrites.put(component, l);
+         }
+-        l.add(rewrite_rule);
++        if (!l.contains(rewrite_rule)) l.add(rewrite_rule);
+     
+         //st.recordLink(component.getText(), api.getText(), implementer.getText());
+         //st.writeState();
+@@ -94,13 +94,15 @@ public final class Linker {
+         
+ 	}
+ 	
+-	private static void substituteJarFile(String src, String dst, List<Pair<String,String>> substitutions, boolean isAlias) throws IOException {
++	/* The code of src with its names substituted becomes the code that the name dst means. The code of src stays as it is. */
++	private static void substituteJarFile(APIName src, APIName dst, List<Pair<String,String>> substitutions, boolean isAlias) throws IOException {
+ 		
+-		String srcPath = ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, src, "jar");
+-		JarFile jarIn = new JarFile(srcPath);
++		File from = ComponentCode.of(src);
++		if (from == null || from.equals(linked.get(dst)))
++			return;
++		JarFile jarIn = new JarFile(from);
+ 		
+-		String dstPath = ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, dst, "jar");		
+-		FileOutputStream out = new FileOutputStream(dstPath);
++		FileOutputStream out = new FileOutputStream(ComponentCode.inTheMaking(dst));
+ 		JarOutputStream jos = new JarOutputStream(out);
+ 		
+ 		Enumeration contentList = jarIn.entries();
+@@ -122,8 +124,8 @@ public final class Linker {
+ 
+ 			// In the case of an alias, we want to change the name of the .class itself
+ 			if (isAlias) 
+-				if (name.equals(src))
+-					name = dst;
++				if (name.equals(src.getText()))
++					name = dst.getText();
+ 					
+ 			ByteCodeWriter.writeJarredClass(jos, name, toWrite);
+ 			
+@@ -132,8 +134,17 @@ public final class Linker {
+ 		jos.close();
+ 		jarIn.close();
+ 		
++		List<String> links = new ArrayList<String>();
++		for (Pair<String,String> subs: substitutions)
++			links.add(subs.first() + " " + subs.second());
++		ComponentCode.keepLinked(dst, from, links);
++		linked.put(dst, ComponentCode.of(dst));
++		
+ 	}
+ 	
++	/* The code that this JVM's links made last for each name. */
++	private static final Map<APIName,File> linked = new HashMap<APIName,File>();
++	
+ 	/**
+ 	 * Use this function to generate the jar files for all of the aliases of a given component.
+ 	 * @param component The component for which you want to generate the aliases.
+@@ -158,12 +169,10 @@ public final class Linker {
+         
+     		for (String alias: aliases) {
+     			
+-    			File aliasOut = new File(ProjectProperties.fileName(ProjectProperties.BYTECODE_CACHE_DIR, alias, "jar"));
+     			try {
+-    				aliasOut.createNewFile();
+     				List<Pair<String,String>> l = new ArrayList<Pair<String,String>>();
+     				l.add(new Pair<String,String>(cmp,alias)); 
+-    				substituteJarFile(cmp,alias,l,true);
++    				substituteJarFile(component,NodeFactory.makeAPIName(NodeFactory.repoSpan,alias),l,true);
+     			} catch (IOException msg) {
+     				throw new Error("Failed to copy file " + cmp + " from " + alias );
+     			}
+@@ -232,37 +241,19 @@ public final class Linker {
+         List<Pair<String,String>> substs = new ArrayList<Pair<String,String>>(); 
+         
+         for (Pair<APIName,APIName> x: l) {
+-			// Use bookkeeping to find out the current name for x.first()
++			// The component's own code in the store has the names of the apis, whatever was linked before
+ 			String toReplace = x.first().getText();
+-			
+-			List<Pair<String,String>> history = st.getRewrites().get(component.getText());
+-			if (history != null) {
+-				for (Pair<String,String> p: history) 
+-					if (p.first().equals(toReplace)) {
+-						toReplace = p.second();
+-						break;
+-					}
+-			}
+-					
+ 			substs.add(new Pair<String,String>(toReplace,x.second().getText()));
+ 	        st.recordLink(component.getText(), toReplace, x.second().getText());
+ 		}
+         st.writeState();
+ 
+         try {
+-        substituteJarFile(component.getText(),component.getText() + "HACKHACK",substs,false);
++        substituteJarFile(component,component,substs,false);
+         } catch (IOException msg) {
+         	throw new Error("Jar file substitution failed while linking");
+         }
+         
+-        String dir = ProjectProperties.BYTECODE_CACHE_DIR;
+-        
+-        File oldfile = new File(ProjectProperties.fileName(dir, component.getText(), "jar"));
+-        File newfile = new File(ProjectProperties.fileName(dir, component.getText() + "HACKHACK", "jar"));
+-        
+-        oldfile.delete();
+- 		newfile.renameTo(oldfile);
+-        
+ 	}
+ 		
+ }        
+diff --git a/ProjectFortress/src/com/sun/fortress/linker/README b/ProjectFortress/src/com/sun/fortress/linker/README
+index 542e7c7592..bd0c56fe43 100644
+--- a/ProjectFortress/src/com/sun/fortress/linker/README
++++ b/ProjectFortress/src/com/sun/fortress/linker/README
+@@ -23,6 +23,7 @@ The linker package depends on the following important types:
+ 	com.sun.fortress.nodes.APIName -- The identity of components and apis in the GraphRepository;
+ 	com.sun.fortress.nodes_util.NodeFactory -- to forge APInames;
+ 	com.sun.fortress.repository.ProjectProperties -- to get information about the repository location;
++	com.sun.fortress.repository.ComponentCode -- to read a component's code and to keep a new one;
+ 	com.sun.fortress.runtimeSystem.ByteCodeWriter -- to write jar files (this dependency can be easily removed);	
+ 
+ The linker is only being imported and used by GraphRepository.java, the compilation manager. The GraphRepository 
+@@ -45,6 +46,9 @@ Function getComponent(APIName name)	calls Linker.linkall()
+ 	and then calls function refreshGraph. This refreshing can trigger the compilation for some 
+ 	of the nodes. Once the graph has been refreshed, every component has been built and the linking 
+ 	can happen. Function Linker.linkall() is called after the graph has been refreshed. 
++	A link changes no component's code: it makes another file in the store, with the names of the implementing 
++	components in the place of the apis' names, and lets the component's name mean that one 
++	(com.sun.fortress.repository.ComponentCode). 
+ 	
+ Function findFile(APIName name, String suffix) calls Linker.whatToSearchFor(name)
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java
+index 20ab951028..9358ecaeb1 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java
+@@ -9,11 +9,15 @@ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.nio.file.StandardCopyOption;
++import java.util.ArrayList;
++import java.util.Collection;
++import java.util.List;
+ import java.util.jar.JarFile;
+ 
+ /**
+  * The code of components.  Each component's code is a jar in the store beside its tree, which never changes.  The folder
+- * bytecode_cache is the map from names to components: for each name a link to the code that it means now.
++ * bytecode_cache is the map from names to components: for each name a link to the code that it means now, and, for a program
++ * that was linked, the folder NAME.parts with such links to its parts, which it keeps whatever is compiled later.
+  */
+ public final class ComponentCode {
+ 
+@@ -60,8 +64,16 @@ public final class ComponentCode {
+         StoreSweep.sweep(ProjectProperties.ANALYZED_CACHE_DIR, component);
+     }
+ 
+-    /** From now on the component's name means this code. */
++    /** As keep, for code that a link made out of the component's code by putting names in the place of others. */
++    public static void keepLinked(APIName component, File from, List<String> links) throws IOException {
++        Fingerprint madeFrom = new Fingerprint().add("code", from.getName());
++        for (String link : links) madeFrom.add("link", link);
++        keep(component, madeFrom);
++    }
++
++    /** From now on the component's name means this code, which is linked to nothing yet. */
+     static void bind(APIName component, TaggedApiName code) throws IOException {
++        delete(parts(component));
+         Path name = named(component).toPath().toAbsolutePath();
+         Path to = name.getParent().relativize(entry(code).toPath().toAbsolutePath());
+         if (Files.isSymbolicLink(name) && Files.readSymbolicLink(name).equals(to)) return;
+@@ -70,4 +82,43 @@ public final class ComponentCode {
+         Files.createSymbolicLink(part, to);
+         Files.move(part, name, StandardCopyOption.ATOMIC_MOVE);
+     }
++
++    private static File parts(APIName program) {
++        return new File(ProjectProperties.BYTECODE_CACHE_DIR, program.getText() + ".parts");
++    }
++
++    /** From now on the program that this name means runs with the code that these components' names mean now. */
++    static void link(APIName program, Collection<APIName> components) throws IOException {
++        File parts = parts(program);
++        File made = new File(parts.getPath() + "." + ProcessHandle.current().pid() + ".part");
++        delete(made);
++        Files.createDirectory(made.toPath());
++        for (APIName c : components) {
++            File code = of(c);
++            if (code != null)
++                Files.createSymbolicLink(made.toPath().resolve(named(c).getName()),
++                                         parts.toPath().toAbsolutePath().relativize(code.toPath().toAbsolutePath()));
++        }
++        delete(parts);
++        Files.move(made.toPath(), parts.toPath(), StandardCopyOption.ATOMIC_MOVE);
++    }
++
++    /** The links of the folder that maps names, and those of its linked programs. */
++    static List<Path> links() throws IOException {
++        List<Path> found = new ArrayList<Path>();
++        File[] names = new File(ProjectProperties.BYTECODE_CACHE_DIR).listFiles();
++        if (names == null) return found;
++        for (File f : names) {
++            File[] parts = f.getName().contains(".parts") ? f.listFiles() : null;
++            for (File link : parts == null ? new File[] { f } : parts)
++                if (Files.isSymbolicLink(link.toPath())) found.add(link.toPath());
++        }
++        return found;
++    }
++
++    private static void delete(File folder) {
++        File[] files = folder.listFiles();
++        if (files != null) for (File f : files) f.delete();
++        folder.delete();
++    }
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+index 4cfc33001f..8ca5f86e25 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+@@ -396,4 +396,62 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
+         compiles("with the prelude again", src);
+         assertEquals("the code after the prelude's compile", prelude, code("CacheGreeting"));
+     }
++
++    /** What bin/fortress prints for this command, in a JVM of its own; it exits 0. */
++    private static String prints(File dir, String... command) throws Exception {
++        List<String> words = new ArrayList<String>(Arrays.asList(command));
++        words.set(0, bin(command[0]));
++        String[] out = run(dir, words);
++        assertEquals(words + ": " + out[1], "0", out[0]);
++        return out[1];
++    }
++
++    public void testALinkedProgramKeepsItsParts() throws Throwable {
++        File dir = folder("parts");
++        String[] api = { "api CacheParts", "once(n: ZZ32): ZZ32", "end" };
++        String[] component = { "component CacheParts", "export CacheParts", "once(n: ZZ32): ZZ32 = n + 1", "end" };
++        write(dir, "CacheParts.fsi", api);
++        File parts = write(dir, "CacheParts.fss", component);
++        File use = write(dir, "CacheUseParts.fss", "component CacheUseParts", "import CacheParts.{...}", "export Executable",
++                         "run(): () = println(once(41))", "end");
++        assertEquals("the exit code of the link", 0, fortress("link", use));
++        assertEquals("the program linked", "42", prints(dir, "fortress", "run", "CacheUseParts"));
++        // The part gets another function in the place of its one, and is compiled again.
++        api[1] = "twice(n: ZZ32): ZZ32";
++        component[2] = "twice(n: ZZ32): ZZ32 = n + n";
++        write(dir, "CacheParts.fsi", api);
++        write(dir, "CacheParts.fss", component);
++        compiles("of the part", parts);
++        assertEquals("the program with the parts that it was linked to", "42", prints(dir, "fortress", "run", "CacheUseParts"));
++        assertFalse("a link of a program that names a function that is gone exits 0", fortress("link", use) == 0);
++        assertEquals("the program after a refused link", "42", prints(dir, "fortress", "run", "CacheUseParts"));
++        for (int i = 0; i < 6; i++) {
++            component[2] = "twice(n: ZZ32): ZZ32 = n + n + " + i;
++            write(dir, "CacheParts.fss", component);
++            compiles("of the part again", parts);
++        }
++        assertEquals("the program after six more parts", "42", prints(dir, "fortress", "run", "CacheUseParts"));
++    }
++
++    /* R-1684 */
++    public void testAProgramLinkedToAnotherImplementationIsLinkedAgain() throws Throwable {
++        File dir = folder("relink");
++        write(dir, "CacheGreeter.fsi", "api CacheGreeter", "greet(): String", "end");
++        write(dir, "CacheRalph.fss", "component CacheRalph", "export CacheGreeter", "greet(): String = \"Ralph\"", "end");
++        String[] asks = { "component CacheAsks", "import CacheGreeter.{...}", "export Executable", "run(): () = println(\"who? \" || greet())", "end" };
++        write(dir, "CacheAsks.fss", asks);
++        prints(dir, "comp/tlink", "alink", "CacheGreeter", "CacheRalph");
++        try {
++            prints(dir, "fortress", "link", "CacheAsks.fss");
++            assertEquals("the program linked", "who? Ralph", prints(dir, "fortress", "run", "CacheAsks"));
++            asks[3] = asks[3].replace("who?", "and now?");
++            write(dir, "CacheAsks.fss", asks);
++            prints(dir, "fortress", "link", "CacheAsks.fss");
++            assertEquals("the program edited and linked again", "and now? Ralph", prints(dir, "fortress", "run", "CacheAsks"));
++            prints(dir, "fortress", "link", "CacheAsks.fss");
++            assertEquals("the program linked once more", "and now? Ralph", prints(dir, "fortress", "run", "CacheAsks"));
++        } finally {
++            prints(dir, "comp/tlink", "arm", "CacheGreeter");
++        }
++    }
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+index a97a015313..50ecd5191b 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/GraphRepository.java
+@@ -433,7 +433,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+             ComponentIndex component = made ? cache.getComponent(name) : null;
+             if (component != null) {
+                 ((ComponentGraphNode) node).setComponent(component);
+-                if (makesCode()) ComponentCode.bind(node.getName(), fingerprint(node).name(node.getName()));
++                if (makesCode()) {
++                    ComponentCode.bind(node.getName(), fingerprint(node).name(node.getName()));
++                    Linker.generateAliases(node.getName());
++                }
+             }
+             else unmade.add(node);
+         }
+@@ -770,9 +773,26 @@ public class GraphRepository extends StubRepository implements FortressRepositor
+         addRootComponents();
+         ComponentIndex node = getComponent(name);
+         link = false;
++        if (makesCode()) ComponentCode.link(name, linkedTo(name));
+         return node;
+     }
+ 
++    /* The component and those that implement the APIs that it names, at any depth, and the root components. */
++    private Set<APIName> linkedTo(APIName name) {
++        Set<APIName> found = new LinkedHashSet<APIName>();
++        Deque<APIName> next = new ArrayDeque<APIName>();
++        next.add(name);
++        for (String root : roots()) next.add(NodeFactory.makeAPIName(NodeFactory.shellSpan, root));
++        while (!next.isEmpty()) {
++            APIName component = next.remove();
++            GraphNode node = graph.find(ComponentGraphNode.key(component));
++            if (node == null || !found.add(component)) continue;
++            for (GraphNode api : graph.depends(node))
++                if (!foreignJava.definesApi(api)) next.add(Linker.whoIsImplementingMyAPI(component, api.getName()));
++        }
++        return found;
++    }
++
+     private void addRootComponents() throws FileNotFoundException, IOException {
+         boolean added = false;
+         for (String root : roots()) {
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/StoreSweep.java b/ProjectFortress/src/com/sun/fortress/repository/StoreSweep.java
+index 7076e5617f..beef2d47c7 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/StoreSweep.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/StoreSweep.java
+@@ -5,6 +5,7 @@ import com.sun.fortress.nodes.APIName;
+ import java.io.File;
+ import java.io.IOException;
+ import java.nio.file.Files;
++import java.nio.file.Path;
+ import java.util.Arrays;
+ import java.util.Comparator;
+ import java.util.HashSet;
+@@ -14,7 +15,7 @@ import java.util.regex.Pattern;
+ 
+ /**
+  * Removes a unit's old entries from the store when it gets a new one: all but the last few, and but for the code that a name
+- * means.  To remove an entry costs time at most: it is made again when it is asked for.
++ * means or that a linked program has for a part.  To remove an entry costs time at most: it is made again when it is asked for.
+  */
+ final class StoreSweep {
+ 
+@@ -42,13 +43,10 @@ final class StoreSweep {
+         }
+     }
+ 
+-    /** The code that components' names mean now. */
++    /** The code that a component's name means now, or that is a part of a linked program. */
+     private static Set<String> used() throws IOException {
+         Set<String> used = new HashSet<String>();
+-        File[] names = new File(ProjectProperties.BYTECODE_CACHE_DIR).listFiles();
+-        if (names != null)
+-            for (File f : names)
+-                if (Files.isSymbolicLink(f.toPath())) used.add(Files.readSymbolicLink(f.toPath()).getFileName().toString());
++        for (Path link : ComponentCode.links()) used.add(Files.readSymbolicLink(link).getFileName().toString());
+         return used;
+     }
+ }
+diff --git a/bin/run b/bin/run
+index 93e99e32c9..b8661c7e57 100755
+--- a/bin/run
++++ b/bin/run
+@@ -22,7 +22,7 @@ else
+   CP="${CP}:${MORE_PATH}"
+ fi
+ 
+-CP="`"$FORTRESS_HOME"/bin/run_classpath`"
++CP="`"$FORTRESS_HOME"/bin/run_classpath "$1"`"
+ # echo $CP
+ if [ -z "$JAVA_HOME" ] ; then
+   JAVACMD=java
+diff --git a/bin/run_classpath b/bin/run_classpath
+index d27ce01e71..dde3b40cd1 100755
+--- a/bin/run_classpath
++++ b/bin/run_classpath
+@@ -16,7 +16,13 @@
+ # FORTRESS_HOME, SEP, CACHES, the caches folder, and the basic CLASSPATH
+ . "${0%run_classpath}fortress_classpath" > /dev/null
+ 
+-CLASSPATH="$CACHES/bytecode_cache${SEP}$CACHES/bytecode_cache/*${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
++# The components' code: for the program that the first argument names, if it was linked, the parts that it was linked to;
++# else what the components' names mean now (repository/ComponentCode.java).
++CODE="$CACHES/bytecode_cache/*"
++if [ -n "$1" -a -d "$CACHES/bytecode_cache/$1.parts" ] ; then
++  CODE="$CACHES/bytecode_cache/$1.parts/*"
++fi
++CLASSPATH="$CACHES/bytecode_cache${SEP}$CODE${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
+ 
+ if [ -z "$MORE_PATH" ] ; then
+   true
+-- 
+2.43.0
+

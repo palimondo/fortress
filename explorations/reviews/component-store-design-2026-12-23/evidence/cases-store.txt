@@ -1,4 +1,4 @@
-TREE 54323c51ee, 47 files changed
+TREE 0d385d6d2c, 0 files changed
 
 == 757. an edit, a typecheck, a compile, a run
 $ fortress compile Step.fss
@@ -45,6 +45,7 @@ $ fortress compile Step.fss
 $ fortress compile Step.fss
 java.io.EOFException
 java.io.EOFException
+java.io.EOFException
 $ fortress run Step
 whole
 
@@ -54,7 +55,7 @@ compile: exit 0
 $ fortress run Bound
 42
 -- the helper's method is choose
-/tmp/claude-0/s/942566632896/scratchpad/x/s/7/Bound.fss:4:40-83:
+X/s/7/Bound.fss:4:40-83:
     builtinPrimitive names no static helper: com.sun.fortress.nativeHelpers.ProbeOps.pick
 File Bound.fss has 1 error.
 compile: exit 255
