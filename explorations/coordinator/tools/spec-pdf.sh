@@ -20,7 +20,7 @@ gone                    # what an earlier run left that a stop had cut
 trap gone EXIT
 "$HERE/seed-worktree.sh" "$1" "$TREE" - "$COMMIT" || exit 1
 cd "$TREE/Specification/fortress" || exit 1
-export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-25-openjdk-amd64} FORTRESS_HOME=$TREE
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 FORTRESS_HOME=$TREE
 export PATH="$JAVA_HOME/bin:$PATH"
 unset JAVA_TOOL_OPTIONS
 ./ant genSource && ./ant tex || { echo "the specification does not build" ; exit 1 ; }

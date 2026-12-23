@@ -29,7 +29,7 @@ fi
 HERE=$(cd "$(dirname "$0")" && pwd) ; ROOT=$(cd "$HERE/../../.." && pwd)
 case "${2:-}" in '') OUT=$ROOT/tmp/library ;; /*) OUT=$2 ;; *) OUT=$PWD/$2 ;; esac
 cd "$ROOT/ProjectFortress" || exit 2
-export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-25-openjdk-amd64} FORTRESS_HOME=$ROOT FORTRESS_THREADS=1
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 FORTRESS_HOME=$ROOT FORTRESS_THREADS=1
 export PATH="$JAVA_HOME/bin:$PATH"
 unset JAVA_TOOL_OPTIONS FORTRESS_LIBRARY FORTRESS_CACHES
 KEPT_PRELUDE=$ROOT/default_repository/caches KEPT_ONE=$ROOT/default_repository/caches-one
@@ -75,6 +75,6 @@ if [ $# -eq 2 ] ; then
     python3 -B "$HERE/library-same.py" prelude="$KEPT_PRELUDE,$PRELUDE" one="$KEPT_ONE,$ONE" || bad=1
 else
     python3 -B "$HERE/library-same.py" prelude="$PRELUDE,$PRELUDE" one="$ONE,$ONE" | grep '^NO JAR' && bad=1
-    echo "the tree's two libraries stand, asked for in $(($(date +%s)-t0)) s"
+    [ $bad -ne 0 ] || echo "the tree's two libraries stand, asked for in $(($(date +%s)-t0)) s"
 fi
 exit $bad

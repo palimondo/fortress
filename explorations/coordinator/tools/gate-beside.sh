@@ -31,7 +31,7 @@ if [ -s "$L/beside.pid" ] && ps -o args= -p "$(cat "$L/beside.pid")" 2>/dev/null
     echo "it runs already, as process $(cat "$L/beside.pid")" ; exit 1
 fi
 echo $$ > "$L/beside.pid"
-export JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-25-openjdk-amd64} FORTRESS_HOME=$PWD FORTRESS_THREADS=1
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 FORTRESS_HOME=$PWD FORTRESS_THREADS=1
 export PATH="$JAVA_HOME/bin:$PATH" JAVA_FLAGS="${JAVA_FLAGS:--Xmx4g -Xss64m}"
 unset JAVA_TOOL_OPTIONS FORTRESS_LIBRARY FORTRESS_CACHES
 load () { cut -d' ' -f1 /proc/loadavg 2>/dev/null || uptime | sed 's/.*average[s]*: *//; s/[, ].*//' ; }
