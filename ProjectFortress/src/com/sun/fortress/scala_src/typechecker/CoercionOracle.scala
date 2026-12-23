@@ -148,7 +148,8 @@ class CoercionOracle(traits: TraitTable,
    * a supertype of T: the types T can be coerced to, found from T where
    * `getCoercionsTo` goes from the target.
    */
-  def getCoercionTargetsFrom(t: Type): List[TraitType] = coercionTargets(t, _ => true)
+  def getCoercionTargetsFrom(t: Type): List[TraitType] =
+    analyzer.kept[List[TraitType]](("targets", t), _ => true)(coercionTargets(t, _ => true))
 
   /**
    * The type of the given name that T is, extends or can be coerced to. The
@@ -157,8 +158,10 @@ class CoercionOracle(traits: TraitTable,
    */
   def typeReachedFrom(t: TraitType, name: String): Option[TraitType] = {
     def named(u: TraitType) = u.getName.getText == name
-    analyzer.ancestors(t).toList.collect { case u: TraitType if named(u) => u }.headOption.
-      orElse(coercionTargets(t, named).headOption)
+    analyzer.kept[Option[TraitType]](("reached", t, name), _ => true) {
+      analyzer.ancestors(t).toList.collect { case u: TraitType if named(u) => u }.headOption.
+        orElse(coercionTargets(t, named).headOption)
+    }
   }
 
   /** The types that T can be coerced to among those wanted; no other type is tested. */
@@ -385,18 +388,22 @@ class CoercionOracle(traits: TraitTable,
     // ones, as the lifted args are given in U.
     // The coercions are taken in the order of their declarations' places,
     // file then line then column, not in that of a hashed set (P-181).
+    // They are found once for the two types, for the question whether T
+    // coerces to U and for the coercion that is built then.
     val liftedSargs = toListFromImmutable(u.getArgs)
     def place(c: Coercion) = {
       val s = NU.getSpan(c.ast)
       (s.getFileName, s.getBegin.getLine, s.getBegin.column)
     }
-    val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
-    val coercionsAndArgs = allLiftedCoercions flatMap { liftedCoercion =>
-      inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
-        (liftedCoercion._1,
-         arrowAndSargs._1,
-         liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
-         liftedCoercion._3)
+    lazy val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
+    val coercionsAndArgs = analyzer.kept[List[(Coercion, ArrowType, List[StaticArg], ArrowType)]](("coercions", t, u), _ => true) {
+      allLiftedCoercions flatMap { liftedCoercion =>
+        inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
+          (liftedCoercion._1,
+           arrowAndSargs._1,
+           liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
+           liftedCoercion._3)
+        }
       }
     }
     if (coercionsAndArgs.isEmpty) return None
