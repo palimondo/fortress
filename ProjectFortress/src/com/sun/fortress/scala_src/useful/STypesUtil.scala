@@ -534,6 +534,7 @@ object STypesUtil {
    * ToDo: Handle where clauses
    */
   def insertStaticParams(typ: Type, sparams: List[StaticParam]): Type = {
+    if (sparams.isEmpty && getStaticParams(typ).isEmpty) return typ
     var inserted = false
     // A walker that adds static params to the outermost type info
     object paramWalker extends Walker {
