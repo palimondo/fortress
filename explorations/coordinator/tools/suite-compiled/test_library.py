@@ -80,6 +80,8 @@ for f in LIB + ['analyzed_cache/OneLibraryRunX-99.tfs', 'bytecode_cache/OneLibra
     put('gate/onelib-jars/' + f, 'build 3\n')
 out, made, files = run(root)
 check(made == [] and files == sorted(LIB + ['global.map', 'nativewrapper_cache/native/X.class']), 'the library that the gate\'s step 2 asked for: taken, less the suite\'s own programs, and nothing made', out, made, files)
+r = subprocess.run(['bash', 'explorations/coordinator/tools/suite-compiled/run.sh', 'list.tsv', 'NOBASE', 'gate/suite-compiled', 'out'], cwd=root, capture_output=True, text=True)
+check(r.returncode == 2 and 'no such base: NOBASE' in r.stderr, 'a base that is no commit: refused, and not a run without the programs of the batch', r.returncode, r.stderr)
 shutil.rmtree(root)
 print('problems: %d' % bad)
 sys.exit(1 if bad else 0)

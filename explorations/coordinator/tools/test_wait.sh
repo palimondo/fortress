@@ -1,5 +1,5 @@
 #!/bin/bash
-# Tests of wait.sh, in about 40 seconds: bash explorations/coordinator/tools/test_wait.sh
+# Tests of wait.sh, in about a minute: bash explorations/coordinator/tools/test_wait.sh
 W=$(cd "$(dirname "$0")" && pwd)/wait.sh ; T=$(mktemp -d) ; trap 'rm -rf "$T"' EXIT ; bad=0
 mkdir -p "$T/a/tmp/x" "$T/b/tmp" ; : > "$T/a/.git" ; : > "$T/b/.git"
 try () {         # try <what> <status> <text in the output> <arguments of wait.sh>
@@ -27,8 +27,17 @@ out=$("$W" "$T/a/tmp/run" 5 ; tail -3 "$T/a/tmp/run" ; ls "$T/a/tmp" ; "$W" "$T/
 sleep 2.3
 "$W" "$T/a/tmp/run" 60 > /dev/null 2>&1 & cut=$! ; sleep 1 ; kill $cut ; wait $cut 2>/dev/null
 try "a wait that a stop had cut leaves nothing behind: the next one waits" 1 "Still running after 5" "$T/a/tmp/run" 5
-mkdir -p "$T/main/explorations/coordinator/tools" "$T/main/tmp" ; cp "$W" "$T/main/explorations/coordinator/tools/" ; echo "gate.md was corrected: read it again" > "$T/main/tmp/to-the-agents.txt"
-out=$("$T/main/explorations/coordinator/tools/wait.sh" "$T/a/tmp/x/log") ; case "$out" in *"-- from the coordinator"*"read it again"*) echo "ok   a word that the coordinator left in the main tree is shown" ;; *) echo "BAD  the coordinator's word: $out" ; bad=$((bad+1)) ;; esac
+# The main tree, where the gate and the writer of the record work at once: neither is in the way of the other.
+M=$T/main ; mkdir -p "$M/tmp/gate-batch-1/deep" "$M/tmp/gather" "$M/explorations/coordinator/tools" ; git init -q "$M"
+try "in the main tree the gate waits" 1 "Still running after 5" "$M/tmp/gate-batch-1/suite.txt" 5
+try "and right after it the writer of the record, in its own folder" 1 "Still running after 5" "$M/tmp/gather/pdf.txt" 5
+try "a second wait of the same agent, also for a log deeper in its folder: it does not wait" 1 "NOT WAITED" "$M/tmp/gather/deep/x.txt" 5 
+# A word from the coordinator lies in the main tree, whatever tree the script is in.
+cp "$W" "$M/explorations/coordinator/tools/" ; ( cd "$M" && git add explorations && git -c user.name=t -c user.email=t@t -c commit.gpgsign=false commit -qm x && git worktree add -q --detach "$T/linked" )
+echo "gate.md was corrected: read it again" > "$M/tmp/to-the-agents.txt"
+for from in "$M" "$T/linked" ; do
+    out=$("$from/explorations/coordinator/tools/wait.sh" "$T/a/tmp/x/log") ; case "$out" in *"-- from the coordinator"*"read it again"*) echo "ok   the coordinator's word is shown, by the script in $(basename "$from")" ;; *) echo "BAD  the coordinator's word: $out" ; bad=$((bad+1)) ;; esac
+done
 "$W" > "$T/out" ; [ $? -eq 2 ] && grep -q usage "$T/out" && echo "ok   no log named: the usage" || { echo "BAD  no log named" ; bad=$((bad+1)) ; }
 grep -q '%N\|%3N' "$W" && { echo "BAD  a date that a Mac does not know" ; bad=$((bad+1)) ; }
 echo "problems: $bad" ; exit $((bad > 0))

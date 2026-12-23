@@ -44,6 +44,7 @@ LIST=$(abs "$1") BASE=$2 W=$(abs "$3") O=$(abs "$4")
 shift 4
 cd "$ROOT" || exit 2
 [ -f "$LIST" ] || { echo "no list: $LIST" >&2 ; exit 2 ; }
+[ "$BASE" = - ] || git rev-parse -q --verify "$BASE^{commit}" > /dev/null || { echo "no such base: $BASE, so nobody would know the batch's own programs" >&2 ; exit 2 ; }
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 PATH="/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH" FORTRESS_HOME="$ROOT"
 unset JAVA_TOOL_OPTIONS FORTRESS_LIBRARY FORTRESS_CACHES
 mkdir -p "$W/prelude/root" "$W/one/root" "$O"
