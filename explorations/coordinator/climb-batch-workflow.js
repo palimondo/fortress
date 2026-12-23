@@ -33,8 +33,8 @@
 // record.md counts as one that returned nothing (rungFilesMissing).
 
 export const meta = {
-  name: 'climb-batch-42d',
-  description: 'Climb batch 42d, run 4 of batch 42: V, I2, N, Z4, K3, C6, D4, W4, G3, A3 and J',
+  name: 'climb-batch-43b',
+  description: 'Climb batch 43b, run 2 of batch 43: S, the disk caches',
   phases: [
     { title: 'Disk', detail: 'df -P /home/user read before the scatter; under the floor of 1.5 G a rung and 4 G for the main tree, the run stops before any rung starts' },
     { title: 'Rung', detail: 'the rung done from its goal, test first where a program can observe it, in its own seeded worktree, committed and pushed to its wip/ branch as it goes' },
@@ -292,7 +292,7 @@ function head(role) {
 '',
 '## The batch',
 '',
-RUNGS.length + ' rungs, each in its own worktree on its own branch, two agents running at a time, gated once together after the merge:',
+RUNGS.length + ' rungs, each in its own worktree on its own branch, at most ' + Math.min(LANES, RUNGS.length) + ' of their agents running at a time, gated once together after the merge:',
 '',
 RUNGS.map(r => '- ' + r.id + ', slug ' + r.slug + ', worktree ' + r.path + ', branch ' + r.branch + ': ' + r.blurb).join('\n'),
 '',
