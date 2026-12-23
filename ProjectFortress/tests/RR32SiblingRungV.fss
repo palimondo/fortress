@@ -50,7 +50,7 @@ run() = do
     assert(shownV(a + 2.5), "4.0 : RR32", "literals.tex, section \"Literals\", and conversions-coercions.tex, section \"Coercion Resolution\": RR32 + a float numeral by RR32's +, the numeral converting into RR32")
     assert(shownV(a + z), "3.5 : RR64", "numbers.tex, section \"Rational Numbers\", conversions-coercions.tex, section \"Automatic Widening\": RR32 + ZZ32 by RR64's +")
     assert(shownV(a + 2), "3.5 : RR32", "literals.tex, section \"Literals\", and conversions-coercions.tex, section \"Coercion Resolution\": RR32 + an integer numeral by RR32's +, the numeral converting into RR32")
-    assert(shownV(a^2.5), "2.7556759606310752 : RR64", "opr-overview.tex, subsection \"Exponentiation\", conversions-coercions.tex, section \"Automatic Widening\": RR32 ^ a float numeral by RR64's ^ after the coercion")
+    assert(shownV(a^2.5), "2.755676 : RR32", "opr-overview.tex, subsection \"Exponentiation\", conversions-coercions.tex, section \"Principles of Coercion\": RR32 ^ a float numeral by RR32's ^")
     assert(shownV(a MIN f), "1.5 : RR64", "conversions-coercions.tex, section \"Automatic Widening\": RR32 MIN RR64 by RR64's MIN")
     assert(shownV(a MAX 2.5), "2.5 : RR32", "literals.tex, section \"Literals\", and conversions-coercions.tex, section \"Coercion Resolution\": RR32 MAX a float numeral by RR32's MAX, the numeral converting into RR32")
     (lo2, hi2) = a MINMAX f
@@ -64,7 +64,7 @@ run() = do
 
     assert(a = g, "conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from RR32, so RR32 = RR64 compares at RR64 by RR32's = at RR64")
     assert(g = a, "conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from RR32, so RR64 = RR32 compares at RR64 by RR64's = at RR32")
-    assert(a = 1.5, "conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from RR32, so RR32 = a float numeral compares at RR64 by RR32's = at RR64")
+    assert(a = 1.5, "conversions-coercions.tex, section \"Principles of Coercion\": the float numeral beside an RR32 is an RR32, compared by RR32's own =")
     deny(a = b, "conversions-coercions.tex, section \"Automatic Widening\": RR32 = RR32 by RR32's own =")
     assert(a < f, "conversions-coercions.tex, section \"Automatic Widening\": RR32 < RR64 by RR64's < after the coercion")
     assert(a < 2.5, "conversions-coercions.tex, section \"Automatic Widening\": RR32 < a float numeral by RR64's <")

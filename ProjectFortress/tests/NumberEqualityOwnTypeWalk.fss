@@ -1,7 +1,7 @@
 component NumberEqualityOwnTypeWalk
 export Executable
 
-(*) A program's own number types below Number compare by their own = where they declare one, and otherwise by the fallback = through SEQV, never by a float of their values.
+(*) A program's own number types below Number compare by their own = where they declare one, with each type that converts into them too, and otherwise by the fallback = through SEQV, never by a float of their values.
 
 object Cx(re: RR64, im: RR64) extends Number
     getter asRR64(): RR64 = re
@@ -12,7 +12,25 @@ object Cy(re: RR64, im: RR64) extends Number
     getter asRR64(): RR64 = re
 end
 
+value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
+    coerce(x: ZZ64) = Wide(big(x))
+    coerce(x: ZZ32) = Wide(big(x))
+    opr =(self, other: Wide): Boolean = v = other.v
+end
+
+(*) Its = is not SEQV
+value object LastDigit(v: ZZ32) extends Number
+    coerce(x: ZZ32) = LastDigit(x)
+    opr =(self, other: LastDigit): Boolean = (v MOD 10) = (other.v MOD 10)
+end
+
 run(): () = do
+    n: ZZ64 = 7
+    i: ZZ32 = 7
+    assert(Wide(big(7)) = n AND n = Wide(big(7)), "a program's number type and a ZZ64, by its one =")
+    assert(Wide(big(7)) = i AND NOT (Wide(big(7)) =/= i), "a program's number type and a ZZ32, by its one =")
+    deny(Wide(big(8)) = n, "a program's number type and a ZZ64 of another value")
+    assert(LastDigit(17) = i AND i = LastDigit(17), "the converted value reaches the program's own =, not SEQV")
     assert(Cx(1.0, 2.0) = Cx(1.0, 2.0), "a program's number type compares by its own =: equal parts")
     deny(Cx(1.0, 2.0) = Cx(1.0, 5.0), "a program's number type compares by its own =, not by its asRR64: other imaginary parts")
     deny(Cx(1.0, 2.0) = Cx(3.0, 4.0), "a program's number type compares by its own =: other parts")

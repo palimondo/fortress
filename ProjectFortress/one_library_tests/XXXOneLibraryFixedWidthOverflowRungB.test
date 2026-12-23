@@ -1,4 +1,0 @@
-# Under the one library, the walk program's ZZ64 LSHIFT of a numeral is refused as an ambiguous coercion.
-tests=../tests/FixedWidthOverflowRungB
-compile
-compile_err_contains=Ambiguous coercion in call to operator LSHIFT

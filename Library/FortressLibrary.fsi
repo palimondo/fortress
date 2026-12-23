@@ -66,9 +66,9 @@ here(): Region
 * \subsection*{Equality and ordering}
 ************************************************************)
 
-opr =(a:Any, b:Any):Boolean
+opr =[\T\](a:T, b:T):Boolean
 
-opr =/=(a:Any, b:Any):Boolean
+opr =/=[\T\](a:T, b:T):Boolean
 
 trait Equality[\T extends Equality[\T\]\]
     abstract opr =(self, other:T): Boolean
@@ -248,7 +248,8 @@ assert(flag: Boolean, failMsg: String): ()
 
 (** This version of %assert% checks the equality of its first two arguments;
     if unequal it includes the remaining arguments in its error indication. *)
-assert(x:Any, y:Any, failMsg: Any...): ()
+assert[\T\](x:T, y:T): ()
+assert[\T\](x:T, y:T, failMsg: Any, failMore: Any...): ()
 
 deny(flag:Boolean): ()
 
@@ -256,7 +257,8 @@ deny(flag: Boolean, failMsg: String): ()
 
 (** This version of %deny% checks the inequality of its first two arguments;
     if equal it includes the remaining arguments in its error indication. *)
-deny(x:Any, y:Any, failMsg: Any...): ()
+deny[\T\](x:T, y:T): ()
+deny[\T\](x:T, y:T, failMsg: Any, failMore: Any...): ()
 
 shouldRaise[\Ex extends Exception\] (expr: ()->()): ()
 
@@ -328,12 +330,6 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
     (** The value as a float, the explicit conversion into %RR64%. **)
     getter asRR64(): RR64
     opr =(self, b:RR64):Boolean
-    opr =(self, b:ZZ32):Boolean
-    opr =(self, b:ZZ8):Boolean
-    opr =(self, b:ZZ16):Boolean
-    opr =(self, b:NN8):Boolean
-    opr =(self, b:NN16):Boolean
-    opr =(self, b:RR32):Boolean
     opr <(self, b:RR64):Boolean
     opr <=(self, b:RR64):Boolean
     opr >(self, b:RR64):Boolean
@@ -433,16 +429,7 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     abstract numerator(self): ZZ
     abstract denominator(self): ZZ  (* Ideally would be NN *)
     opr |self| : QQ
-    opr =(self, b:ZZ8):Boolean
-    opr =(self, b:ZZ16):Boolean
-    opr =(self, b:NN8):Boolean
-    opr =(self, b:NN16):Boolean
     opr =(self, other:QQ):Boolean
-    opr =(self, b:ZZ32):Boolean
-    opr =(self, b:ZZ64):Boolean
-    opr =(self, b:NN32):Boolean
-    opr =(self, b:NN64):Boolean
-    opr =(self, b:ZZ):Boolean
     opr =/=(self, other:QQ):Boolean
     opr <(self, other:QQ):Boolean
     opr <=(self, other:QQ):Boolean
@@ -565,12 +552,7 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     (** The value as a float, the explicit conversion into %RR64%. **)
     getter asRR64(): RR64
     opr |self| : NN64
-    opr =(self, b:NN8):Boolean
-    opr =(self, b:NN16):Boolean
     opr =(self, b:NN64):Boolean
-    opr =(self, b:NN32):Boolean
-    opr =(self, b:QQ):Boolean
-    opr =(self, b:ZZ):Boolean
     opr <(self, b:NN64):Boolean
     opr >(self, b:NN64):Boolean
     opr >=(self, b:NN64):Boolean
@@ -651,15 +633,7 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
 
 
     opr |self| : ZZ32
-    opr =(self, b:ZZ8):Boolean
-    opr =(self, b:ZZ16):Boolean
-    opr =(self, b:NN8):Boolean
-    opr =(self, b:NN16):Boolean
     opr =(self, b:ZZ32):Boolean
-    opr =(self, b:RR64):Boolean
-    opr =(self, b:QQ):Boolean
-    opr =(self, b:ZZ):Boolean
-    opr =(self, b:ZZ64):Boolean
     opr <(self, b:ZZ32):Boolean
     opr >(self, b:ZZ32):Boolean
     opr >=(self, b:ZZ32):Boolean
@@ -744,15 +718,7 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
 
     opr |self| : ZZ64
 
-    opr =(self, b:ZZ8):Boolean
-    opr =(self, b:ZZ16):Boolean
-    opr =(self, b:NN8):Boolean
-    opr =(self, b:NN16):Boolean
     opr =(self, b:ZZ64):Boolean
-    opr =(self, b:ZZ32):Boolean
-    opr =(self, b:NN32):Boolean
-    opr =(self, b:QQ):Boolean
-    opr =(self, b:ZZ):Boolean
     opr <(self, b:ZZ64):Boolean
     opr >(self, b:ZZ64):Boolean
     opr >=(self, b:ZZ64):Boolean
@@ -831,16 +797,7 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     getter asNN16(): NN16
     (** The value as a float, the explicit conversion into %RR64%. **)
     getter asRR64(): RR64
-    opr =(self, b:ZZ8):Boolean
-    opr =(self, b:ZZ16):Boolean
-    opr =(self, b:NN8):Boolean
-    opr =(self, b:NN16):Boolean
     opr =(self, b: ZZ):Boolean
-    opr =(self, b:ZZ32):Boolean
-    opr =(self, b:ZZ64):Boolean
-    opr =(self, b:NN32):Boolean
-    opr =(self, b:NN64):Boolean
-    opr =(self, b:QQ):Boolean
     opr <(self, other:ZZ): Boolean
     opr <=(self, other:ZZ): Boolean
     opr >(self, other:ZZ): Boolean

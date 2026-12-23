@@ -10,7 +10,7 @@ ident[\T extends Shape\](x: T): T = x
 ident(x: Round): Round = x
 
 run(): () = do
-  c: Circle = ident(Circle)
+  c: Round = ident(Circle)
   println("PASS")
 end
 

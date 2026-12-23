@@ -268,10 +268,11 @@ public final class Numerals {
             if (s != null) return s.value;
             BigInteger v = x.getIntVal();
             s = new Site(NumeralNumbers.of(x), v);
-            if (Naming.integerRange("ZZ32").holds(v)) {
+            String byDefault = Naming.integerDefault(v);
+            if (byDefault.equals("ZZ32")) {
                 s.value = new IntNumeral(v.intValue(), s);
                 s.plain = FInt.make(v.intValue());
-            } else if (Naming.integerRange("ZZ64").holds(v)) {
+            } else if (byDefault.equals("ZZ64")) {
                 s.value = new LongNumeral(v.longValue(), s);
                 s.plain = FLong.make(v.longValue());
             } else {
@@ -861,6 +862,63 @@ public final class Numerals {
         return plain(v);
     }
 
+    /** A value beside a numeral in a call: its position, and the type of it that takes the numeral. */
+    static final class Beside {
+        final int at;
+        final FType type;
+        Beside(int at, FType type) {
+            this.at = at;
+            this.type = type;
+        }
+    }
+
+    /**
+     * For each of args that is a numeral, the values beside it whose types
+     * take it, as the checker finds them (Functionals.besideValues): those on
+     * its left before those on its right, the nearest first.  A value's type
+     * is its own, or, where that declares no coercion from a numeral, the
+     * one narrowest above it that does.  ownCoercion[0] is set where the
+     * answer rests on a program's own coercion (ownCoercionFrom).
+     */
+    static List<List<Beside>> besideValues(List<FValue> args, boolean[] ownCoercion) {
+        int n = args.size();
+        List<List<Beside>> res = new ArrayList<List<Beside>>(n);
+        for (int i = 0; i < n; i++) {
+            List<Beside> values = new ArrayList<Beside>();
+            res.add(values);
+            if (!isNumeral(args.get(i))) continue;
+            for (int k = 1; k < n; k++) {
+                int j = k <= i ? i - k : k;
+                FType t = taking(args.get(j), args.get(i), ownCoercion);
+                if (t != null) values.add(new Beside(j, t));
+            }
+        }
+        return res;
+    }
+
+    /** The type of the value v that takes the numeral n, or null; none where v is a numeral. */
+    private static FType taking(FValue v, FValue n, boolean[] ownCoercion) {
+        if (isNumeral(v)) return null;
+        FType own = LanguageTypes.traitOf(v.type());
+        if (takes(own, n, ownCoercion)) return own;
+        if (!Coercions.numeralCoercions(own, true).isEmpty() || !Coercions.numeralCoercions(own, false).isEmpty()) return null;
+        List<FType> above = new ArrayList<FType>();
+        for (FType t : own.getTransitiveExtends()) {
+            if (t != own && !(t instanceof FTypeTop) && takes(t, n, ownCoercion)) above.add(t);
+        }
+        for (FType t : above) {
+            boolean narrowest = true;
+            for (FType u : above) if (!t.subtypeOf(u)) narrowest = false;
+            if (narrowest) return t;
+        }
+        return null;
+    }
+
+    private static boolean takes(FType t, FValue n, boolean[] ownCoercion) {
+        if (ownCoercionFrom(t, n)) ownCoercion[0] = true;
+        return Coercions.coercionFor(t, n) != null;
+    }
+
     /** The rank of a quotient's default, QQ, among the defaults (defaultRank). */
     private static final int QUOTIENT_RANK = 3;
 
@@ -977,7 +1035,7 @@ public final class Numerals {
      * The name of the type parameter of sps that the declared type ty is as
      * a whole, or null.
      */
-    private static String wholeTypeParam(Type ty, List<StaticParam> sps) {
+    static String wholeTypeParam(Type ty, List<StaticParam> sps) {
         if (!(ty instanceof VarType)) return null;
         String n = NodeUtil.nameString(((VarType) ty).getName());
         for (StaticParam sp : sps) if (NodeUtil.isTypeParam(sp) && NodeUtil.getName(sp).equals(n)) return n;

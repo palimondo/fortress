@@ -37,6 +37,9 @@ run(): () = do
     assert(same(q1, 0.1), "0.1 is the QQ 1/10")
     y: Byte = 7
     assert(same(y, 7), "a numeral beside a program's own number type with a numeral coercion")
+    k: ZZ32 = 3
+    assert(tn(pickb(2.5, k)), "RR64 3.0", "a ZZ32 value beside 2.5, whose conversions into QQ and RR64 tie")
+    assert(tn(pickb(3000000000, k)), "ZZ64 3", "a ZZ32 value beside a numeral beyond ZZ32")
     assert(tn(tupS((1, 2.5))), "RR64 1.0", "numerals through a tuple parameter (T, T)")
     assert(tn(tupS((u, 1))), "NN32 2", "a numeral beside an NN32 value through a tuple parameter (T, T)")
 end

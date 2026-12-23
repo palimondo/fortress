@@ -1,0 +1,29 @@
+(* An if yields the value of the block that it evaluates, at that value's own type: if.tex, section "If Expressions". *)
+component XXXOneLibraryIfBranchConverted
+export Executable
+
+kind(a: Any): String = typecase a of
+    ZZ32 => "ZZ32"
+    ZZ64 => "ZZ64"
+    ZZ => "ZZ"
+    RR64 => "RR64"
+    else => "other"
+  end
+
+seven[\T extends Integral[\T\]\](a: T): Boolean = a = 7
+
+run(): () = do
+    println("REACHED")
+    k: ZZ32 = 7
+    w: ZZ64 = 8
+    a: Any = if k = 7 then k else w end
+    assert(kind(a), "ZZ32", "a ZZ32 block beside a ZZ64 block, at Any")
+    b: Any = if k = 7 then k else 2.5 end
+    assert(kind(b), "ZZ32", "a ZZ32 block beside a float numeral, at Any")
+    c: AnyIntegral = 7
+    assert(kind(c), "ZZ32", "a numeral at AnyIntegral, whose coercion ends in an if")
+    assert(seven(k), "a ZZ32 typed by a type parameter below Integral, and a numeral")
+    println("PASS")
+  end
+
+end

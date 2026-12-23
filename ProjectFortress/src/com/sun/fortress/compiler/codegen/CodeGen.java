@@ -5916,16 +5916,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             return;
         }
         // No numeral value exists at run time: a numeral that no place typed is
-        // its default, a ZZ32, or a ZZ64 or ZZ by its value. bitLength() counts
-        // no sign bit, so l <= 31 is exactly the int range and l <= 63 exactly
-        // the long range, for both signs.
-        int l = bi.bitLength();
+        // its default, a ZZ32, or a ZZ64 or ZZ by its value.
+        String byDefault = Naming.integerDefault(bi);
         addLineNumberInfo(x);
-        if (l <= 31) {
+        if (byDefault.equals("ZZ32")) {
             pushInteger(bi.intValue());
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressZZ32, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descInt, NamingCzar.descFortressZZ32));
-        } else if (l <= 63) {
+        } else if (byDefault.equals("ZZ64")) {
             mv.visitLdcInsn(Long.valueOf(bi.longValue()));
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressZZ64, NamingCzar.make,
                                Naming.makeMethodDesc(NamingCzar.descLong, NamingCzar.descFortressZZ64));

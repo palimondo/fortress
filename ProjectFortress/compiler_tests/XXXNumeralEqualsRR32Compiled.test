@@ -1,4 +1,4 @@
-# A numeral compared by = with an RR32 value compiles, and runs RR32's own =.
+# A numeral compared by = with an RR32 value runs RR32's own =; today the prelude's overflows the stack.
 tests=XXXNumeralEqualsRR32Compiled
-compile
-compile_err_contains=Ambiguous coercion in call to operator =
+run
+run_out_contains=REACHED

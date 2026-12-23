@@ -103,7 +103,7 @@ tests/ExtendsClauseSizeArithWalk.fss	one
 tests/ExtendsGenericAtAnyWalk.fss	one
 tests/FieldInitializerLaterFieldRefusedWalk.fss	one
 tests/FinallyOnEscapeWalk.fss	one
-tests/FixedWidthOverflowRungB.fss	prelude
+tests/FixedWidthOverflowRungB.fss	one
 tests/FlatStringSplit.fss	one
 tests/FlatWeightsImmutableArray.fss	one
 tests/FloatNextUpSignedZeroWalk.fss	one
@@ -225,6 +225,7 @@ tests/NumeralMeetingRuleWalk.fss	one
 tests/NumeralMinusOnceWalk.fss	one
 tests/NumeralMostSpecificWalk.fss	one
 tests/NumeralOutOfRangeSmallIntegers.fss	one
+tests/NumeralOwnTypeWalk.fss	one
 tests/NumeralTest.fss	one
 tests/NumeralTypeBoundWalk.fss	one
 tests/NumeralTypeFieldTypeWalk.fss	one
@@ -297,6 +298,7 @@ tests/StringLiteralIdentityWalk.fss	one
 tests/StringPieces.fss	one
 tests/SubscriptAssignTupleIndexWalk.fss	one
 tests/SubscriptedExpr.fss	one
+tests/SumSignAccumulator.fss	one
 tests/SuperscriptAfterDottedAccess.fss	one
 tests/SuperscriptAfterParenthesisedCall.fss	one
 tests/SyntaxCheckRefusalAtLoad.fss	one
@@ -440,6 +442,7 @@ tests/infixBars.fss	one
 tests/initOrder.fss	one
 tests/instantiateNatParam.fss	one
 tests/intDivisionTest.fss	one
+tests/longPrim.fss	one
 tests/matchingCharacterMarks.fss	one
 tests/matchingStringMarks.fss	one
 tests/mixedTypeAnnotation.fss	one
@@ -476,6 +479,7 @@ tests/rshiftbug.fss	one
 tests/seqLoop.fss	one
 tests/simpleBig.fss	one
 tests/simpleExp.fss	one
+tests/simpleSum.fss	one
 tests/simplify1.fss	one
 tests/taskTrace2.fss	one
 tests/taskTrace3.fss	one

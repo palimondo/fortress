@@ -1,5 +1,5 @@
-(* The coercion attempt refuses a call whose lone type parameters give more than 64 combinations of the types it chooses. *)
-component XXXInferComboCap
+(* The static arguments of a call that converts an argument, where four type parameters each have several types to choose from. *)
+component InferManyLoneParameters
 export Executable
 
 g4[\A, B, C, D\](a: A, b: B, c: C, d: D, m: ZZ64): ZZ64 = m + m

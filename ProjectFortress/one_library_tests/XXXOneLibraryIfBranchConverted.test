@@ -1,0 +1,4 @@
+# Under the one library, the value of an if's block is converted into the wider type of another block: the run fails after REACHED.
+tests=XXXOneLibraryIfBranchConverted
+run
+run_out_contains=REACHED

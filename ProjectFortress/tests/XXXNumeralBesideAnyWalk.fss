@@ -1,15 +1,24 @@
-(* A value whose static type is Any fixes no type for a numeral beside it: the numeral takes its default. *)
+(* A value whose static type is Any, Number or a type parameter fixes no type: a numeral beside it takes its default, and no other number converts. *)
 component XXXNumeralBesideAnyWalk
 export Executable
 
 same(a: Any, b: Any): String = "any"
 same(a: NN32, b: NN32): String = "nn32"
+seven[\T\](a: T): Boolean = a = 7
 
 run(): () = do
     u: NN32 = 0
     a: Any = u
     assert(same(a, 0), "any", "conversions-coercions.tex, section \"Principles of Coercion\": an argument of static type Any fixes no type for the numeral beside it")
     assert(NOT (a = 0), "an NN32 zero typed Any and a numeral at its default, a ZZ32, are not strictly equivalent")
+    n: ZZ64 = 7
+    k: ZZ32 = 7
+    assert(NOT seven(n), "a ZZ64 typed by a type parameter and a numeral")
+    assert(seven(k), "a ZZ32 typed by a type parameter and a numeral at its default")
+    m: Number = n
+    assert(NOT (m = 7), "a ZZ64 typed Number and a numeral")
+    assert(NOT (m = k) AND NOT (k = m), "a ZZ64 typed Number and a ZZ32 of its value")
+    assert(m = n, "a ZZ64 typed Number and a ZZ64 of its value")
     println("PASS")
   end
 

@@ -1,0 +1,12 @@
+(* An NN64 shifted by a numeral: conversions-coercions.tex, section "Coercion Resolution": the numeral reaches the declaration over a ZZ64 count by its own coercion. *)
+component XXXOneLibraryShiftNN64ByNumeral
+export Executable
+
+run(): () = do
+    w: NN64 = 1
+    eight: NN64 = 8
+    assert(w LSHIFT 3, eight, "an NN64 shifted left by a numeral")
+    println("PASS")
+end
+
+end

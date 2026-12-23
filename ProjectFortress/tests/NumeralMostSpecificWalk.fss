@@ -1,4 +1,5 @@
-(* A numeral at a call goes to the most specific declaration that takes it, by its own conversion if need be; its default is the last resort. *)
+(* The declaration that a call with a numeral runs: beside a value the numeral has the value's type; with none beside it, it goes to
+   the most specific declaration that takes it, by its own conversion if need be, its default the last resort. *)
 component NumeralMostSpecificWalk
 export Executable
 
@@ -32,6 +33,53 @@ end
 
 mul(a: RR64, b: RR64): String = "rr64"
 mul(a: Q, b: Q): String = "q"
+
+g[\T\](x: T): String = "generic"
+g(x: NN32): String = "nn32"
+
+several(xs: Any...): String = "anys"
+several(x: NN32): String = "nn32"
+
+(* Declarations at the value's type and at the numeral's default, or at another type that takes it *)
+two(a: ZZ64, b: ZZ64): String = "zz64 zz64"
+two(a: ZZ64, b: ZZ32): String = "zz64 zz32"
+two(a: ZZ32, b: ZZ64): String = "zz32 zz64"
+narrow8(a: NN32, b: NN32): String = "nn32 nn32"
+narrow8(a: NN32, b: NN8): String = "nn32 nn8"
+opr ODOT(a: ZZ64, b: ZZ64): String = "zz64 zz64"
+opr ODOT(a: ZZ64, b: ZZ32): String = "zz64 zz32"
+plain(a: ZZ64, b: ZZ32): String = "zz64 zz32"
+plain[\T\](a: T, b: T): String = "generic"
+
+object Pairing(v: ZZ64)
+    pair(a: ZZ64, b: ZZ64): String = "zz64 zz64"
+    pair(a: ZZ64, b: ZZ32): String = "zz64 zz32"
+end
+
+count(a: RR64, b: RR64, c: ZZ32): String = "rr64 rr64 zz32"
+thrice(a: RR64, b: RR64, c: RR64): String = "rr64 rr64 rr64"
+thrice(a: RR64, b: RR64, c: ZZ32): String = "rr64 rr64 zz32"
+
+(* A value on each side of the numeral, two on its left, and one whose type cannot hold it *)
+between(a: ZZ64, b: ZZ64, c: NN32): String = "zz64"
+between(a: ZZ64, b: NN32, c: NN32): String = "nn32"
+nearest(a: ZZ64, b: ZZ32, c: ZZ64): String = "zz64"
+nearest(a: ZZ64, b: ZZ32, c: ZZ32): String = "zz32"
+holds(a: NN8, b: ZZ64, c: ZZ64): String = "zz64"
+holds(a: NN8, b: ZZ32, c: ZZ64): String = "zz32"
+
+(* A value that the declaration takes at another type than the numeral gives it none *)
+raised(base: ZZ64, n: AnyIntegral): String = "zz64"
+raised(base: ZZ32, n: AnyIntegral): String = "zz32"
+after(a: ZZ64, n: AnyIntegral, c: ZZ64): String = "zz64"
+after(a: ZZ64, n: AnyIntegral, c: ZZ32): String = "zz32"
+parted[\A, B\](a: A, b: B): String = typecase b of ZZ32 => "zz32"; ZZ64 => "zz64"; else => "other" end
+
+(* No declaration takes the numeral at the value's type but one over Any *)
+narrower(a: Any, b: Any): String = "any"
+narrower(a: ZZ64, b: ZZ32): String = "zz64 zz32"
+third(a: ZZ64, b: ZZ64, c: Any): String = "zz64 zz64 any"
+third(a: ZZ64, b: ZZ32, c: Any): String = "zz64 zz32 any"
 
 run(): () = do
     u: NN32 = 0
@@ -67,6 +115,26 @@ run(): () = do
     assert(NOT (t = -3), "a negative constant after a numeral at one =: it compares at its default")
     assert(u < 1, "an NN32 zero is below the numeral 1")
     assert(NOT (u < -1), "a negative constant after a numeral at NN32's <")
+    assert(g(5), "nn32", "beside a declaration over a type parameter")
+    assert(g(-5), "generic", "a negative constant beside a declaration over a type parameter")
+    assert(several(5), "nn32", "beside a declaration with a varargs parameter")
+    assert(two(w, 7), "zz64 zz64", "a numeral on a ZZ64's right")
+    assert(two(7, w), "zz64 zz64", "a numeral on a ZZ64's left")
+    assert(narrow8(u, 7), "nn32 nn32", "a numeral beside an NN32, not at the narrowest type")
+    assert(w ODOT 7, "zz64 zz64", "a program's operator")
+    assert(Pairing(w).pair(w, 7), "zz64 zz64", "a method")
+    assert(plain(w, 7), "generic", "a generic declaration at the value's type")
+    assert(count(x, 7, 7), "rr64 rr64 zz32", "a count that no declaration takes at the value's type")
+    assert(thrice(x, 7, 7), "rr64 rr64 rr64", "two numerals after one value")
+    assert(between(w, 7, u), "zz64", "the value on the left decides")
+    assert(nearest(w, z, 7), "zz32", "the nearest of two values on the left decides")
+    b8: NN8 = 9
+    assert(holds(b8, 300, w), "zz64", "a value whose type cannot hold the numeral gives it none")
+    assert(raised(10, w), "zz32", "a value taken at a wider type than its own gives the numeral none")
+    assert(after(w, z, 7), "zz64", "nor does the nearest of two values, and the next one decides")
+    assert(parted(w, 7), "zz32", "nor does a value at another type parameter than the numeral's")
+    assert(narrower(w, 5), "zz64 zz32", "no declaration but one over Any takes the numeral at the value's type")
+    assert(third(w, 7, 7), "zz64 zz64 any", "one numeral at the value's type, one at Any")
     println("PASS")
   end
 

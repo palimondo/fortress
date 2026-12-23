@@ -226,13 +226,14 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
               foldSize(e) match {
                 case b: IntBase =>
                   val v = b.getIntVal.getIntVal
+                  val zz32 = Naming.integerRange("ZZ32")
                   // a nat parameter's value that is no int parameter's is no ZZ32
                   if (Naming.sizeOutOfKind(v, v.toString, true, false) == null &&
                       Naming.sizeOutOfKind(v, v.toString, false, true) != null &&
                       readsAsValue(fd.getBody.unwrap, sp.getName.getText))
                     error("Ill-formed static argument: " + a + "\n    The static argument " + v +
                           ", which " + text + " reads as a value, is out of range for ZZ32, " +
-                          "-2147483648 to 2147483647.", a)
+                          zz32.least + " to " + zz32.greatest + ".", a)
                 case _ =>
               }
             case _ =>

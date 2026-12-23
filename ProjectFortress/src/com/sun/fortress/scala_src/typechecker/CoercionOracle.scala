@@ -577,15 +577,9 @@ object NumeralConversion {
     case _ => false
   }
 
-  /** The name of the default type of an integer numeral of this value. */
-  def integerDefaultName(v: java.math.BigInteger): String = {
-    val l = v.bitLength
-    if (l < 32) "ZZ32" else if (l < 64) "ZZ64" else "ZZ"
-  }
-
   /** The name of a numeral's default type. */
   def defaultName(e: Expr): Option[String] = e match {
-    case i: IntLiteralExpr => Some(integerDefaultName(i.getIntVal))
+    case i: IntLiteralExpr => Some(Naming.integerDefault(i.getIntVal))
     case _: FloatLiteralExpr => Some("RR64")
     case _ => None
   }
@@ -719,6 +713,8 @@ object NumeralConversion {
   }
 
   private def numeralOutOfRange(e: Expr, u: Type): Option[String] = (e, u) match {
+    // the self parameter of a type's functional method, as at 300 + c
+    case (_, t: TraitSelfType) => numeralOutOfRange(e, t.getNamed)
     case (i: IntLiteralExpr, t: TraitType) if libraryType(t) =>
       val name = t.getName.getText
       val v = i.getIntVal

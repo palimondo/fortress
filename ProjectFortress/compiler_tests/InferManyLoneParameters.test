@@ -1,0 +1,4 @@
+tests=InferManyLoneParameters
+link
+run
+run_out_WIcontains=g4(z, z, z, z, z): 2

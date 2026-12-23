@@ -120,6 +120,36 @@ A numeral's conversion into its default (\secref{literals}) is not a coercion,
 and applies where coercion does not: where the declared type is a supertype of
 the default, as \TYP{Any}, \TYP{Object} and \TYP{Number} are, or is a type
 parameter declared without a bound, and where no type is declared.
+A numeral that stands beside a value in a call has the value's type, where that
+type takes the numeral: the type of the nearest argument on the numeral's left
+that is no numeral, and only where none on its left takes it, of the nearest on
+its right.
+A type takes a numeral that its coercion from the numeral's type converts, so
+\EXP{\mathbb{Z}8} takes no 300; a type that declares no such coercion takes one
+at the narrowest type above it that takes it.
+The value counts only where the declaration that the call so invokes takes it
+and the numeral at one type: at two parameters of one type, or at \KWD{self}
+and at a parameter of the type that declares the method or of a type below it;
+where it does not count, the next nearest such value is tried.
+So the 10 of \EXP{10^{n}} has its default for an \VAR{n} of any integer type,
+since a power takes such an exponent at \TYP{AnyIntegral}; and the 1 of
+\EXP{1 \OPR{LSHIFT} n} for an \VAR{n} of type \EXP{\mathbb{Z}64} is a
+\EXP{\mathbb{Z}64}, since that type takes a shift's count at itself.
+An argument whose static type is \TYP{Any}, \TYP{Object}, \TYP{Number} or a type
+parameter fixes no type.
+The call invokes the declaration that it would invoke with a value of that type
+in the numeral's place, and the numeral is converted once, from its exact value,
+into the type of its parameter there.
+So of \EXP{f(a\COLON\mathbb{Z}64, b\COLON\mathbb{Z}64)} and
+\EXP{f(a\COLON\mathbb{Z}64, b\COLON\mathbb{Z}32)}, the call \EXP{f(n, 7)} for an
+\VAR{n} of type \EXP{\mathbb{Z}64} invokes the first.
+Where no such value stands beside the numeral, or where the parameter type of
+both is wider than the value's type, as \TYP{Any} is, the numeral is read as
+follows.
+\revision{revival-numeral-beside}{Until 22~December 2026 this section read a
+numeral at a call alike whether or not a value stood beside it: the most
+specific declaration that takes it, by its default or its own coercion.}
+
 At a call, a numeral is applicable to a parameter of its default type and to a
 parameter of a type that fixes no type for it, at its default, and to a
 parameter whose type declares a coercion from the numeral's type, by that
@@ -544,6 +574,10 @@ chosen.  \secref{restrictions-coercion} and
 \chapref{overloaded-declarations} describe overloading rules for the
 declarations of coercions and overloaded functionals that guarantee
 there exists always a most specific coercion when two or more are possible.
+A numeral beside a value stands at that value's type before this order applies
+(\secref{coercion}), so that no coercion is counted for it.
+\revision{revival-numeral-beside}{This sentence is new: beside a value a numeral
+has the value's type, where the declaration takes both at one type.}
 A numeral's own coercion is the one exception to this order: a declaration that
 it makes applicable, every other argument being applicable without coercion,
 and that is more specific, on the parameter types declared, than the most
@@ -622,6 +656,9 @@ applicable to the call.
 Let $\Sigma'$ be the set of parameter types of
 functional declarations of $\f$ that are
 applicable with coercion to the call.
+In $\Sigma$ and $\Sigma'$, a numeral that stands beside a value counts as an
+argument of the value's type (\secref{coercion}).
+\revision{revival-numeral-beside}{This sentence is new.}
 If $\Sigma$ is not empty then we use the overloading resolution
 described in \secref{resolving-overloading} to determine which
 element of $\Sigma$ is called, unless the call has a numeral argument and an

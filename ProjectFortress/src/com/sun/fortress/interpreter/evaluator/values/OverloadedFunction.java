@@ -23,6 +23,7 @@ import com.sun.fortress.interpreter.evaluator.InstantiationLock;
 import com.sun.fortress.interpreter.evaluator.types.*;
 import com.sun.fortress.nodes.AbstractNode;
 import com.sun.fortress.nodes.AnyType;
+import com.sun.fortress.nodes.Applicable;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.BoolRef;
 import com.sun.fortress.nodes.Decl;
@@ -3147,7 +3148,136 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
     /**
      * The best match where some argument is a numeral, read as the checker
-     * reads one.  A declaration fits a numeral as it is where its parameter
+     * reads one (Functionals.typedApplicationOfChecked).  A numeral that
+     * stands beside a value has the value's type (Numerals.besideValues), so
+     * the choice is the one for a value of that type in its place.  The value
+     * counts only where the declaration so chosen takes both at one type
+     * (atOneType): the 10 of 10^n does not stand at the type of an n that
+     * the power takes at AnyIntegral.  Where it does not count, and where no
+     * declaration takes the numeral at its type, the next nearest value
+     * decides.  Where none does, or where that one type is wider than the
+     * value's, as Any, the numeral goes to the most specific declaration
+     * that its own conversion reaches, or else stays at its default, as with
+     * no value beside it (bestMatchAtDefaults).
+     */
+    private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
+        List<List<Numerals.Beside>> left = Numerals.besideValues(args, ownCoercion);
+        FType[] beside;
+        SingleFcn atValues;
+        while (true) {
+            beside = new FType[args.size()];
+            boolean any = false;
+            boolean more = false;
+            for (int i = 0; i < beside.length; i++) {
+                if (left.get(i).isEmpty()) continue;
+                beside[i] = left.get(i).get(0).type;
+                any = true;
+                more |= left.get(i).size() > 1;
+            }
+            atValues = any ? bestMatchPlaced(args, beside, someOverloads, ownCoercion) : null;
+            if (atValues == null && !more) return bestMatchAtDefaults(args, someOverloads, ownCoercion);
+            boolean settled = atValues != null;
+            for (int i = 0; i < beside.length; i++) {
+                List<Numerals.Beside> values = left.get(i);
+                if (values.isEmpty()) continue;
+                if (atValues == null ? values.size() == 1 : atOneType(atValues, i, values.get(0).at, args.size())) continue;
+                values.remove(0);
+                settled = false;
+            }
+            if (settled) break;
+        }
+        List<FType> chosen = atCall(atValues, args.size());
+        if (chosen.size() == args.size()) {
+            FType[] rest = beside.clone();
+            boolean wider = false;
+            for (int i = 0; i < rest.length; i++) {
+                if (beside[i] == null || !beside[i].subtypeOf(chosen.get(i)) || chosen.get(i).subtypeOf(beside[i])) continue;
+                rest[i] = null;
+                wider = true;
+            }
+            if (wider) {
+                SingleFcn own = bestMatchPlaced(args, rest, someOverloads, ownCoercion);
+                if (own != null && FTypeTuple.make(atCall(own, args.size())).subtypeOf(FTypeTuple.make(chosen))) return own;
+            }
+        }
+        return atValues;
+    }
+
+    /**
+     * Whether f takes the arguments at positions i and j of a call of n
+     * arguments at one type: at two parameters of one type, a type parameter
+     * of f's own being the same type only as itself, or at self and at a
+     * parameter whose type lies below the trait that declares f, as at
+     * =(self, other: T) in Equality[\T\].
+     */
+    private static boolean atOneType(SingleFcn f, int i, int j, int n) {
+        SingleFcn target = Coercions.CoercedCall.targetOf(f);
+        String pi = ownParameterAt(target, i), pj = ownParameterAt(target, j);
+        if (pi != null || pj != null) return pi != null && pi.equals(pj);
+        List<FType> domain = atCall(target, n);
+        if (domain.size() != n) return true;
+        FType t = domain.get(i), u = domain.get(j);
+        int self = target instanceof FunctionalMethod ? ((FunctionalMethod) target).getSelfParameterIndex() : -1;
+        return t.subtypeOf(u) && (u.subtypeOf(t) || self == j) || u.subtypeOf(t) && self == i;
+    }
+
+    /** The type parameter of f's own that is the declared type of its parameter at position i of a call, or null. */
+    private static String ownParameterAt(SingleFcn f, int i) {
+        if (!(f instanceof FunctionClosure)) return null;
+        Applicable def = ((FunctionClosure) f).getDef();
+        List<Param> params = NodeUtil.getParams(def);
+        if (i >= params.size()) return null;
+        TypeOrPattern t = params.get(i).getIdType().unwrap(null);
+        return t instanceof Type ? Numerals.wholeTypeParam((Type) t, NodeUtil.getStaticParams(def)) : null;
+    }
+
+    /**
+     * The best match where the numeral args.get(i) stands at the type at[i],
+     * and at its default where at[i] is null, as a call that converts args
+     * and dispatches again; or null where there is none.  A numeral converts
+     * once, from its exact value, into its parameter's type, and into at[i]
+     * where that type is wider, as Any.
+     */
+    private SingleFcn bestMatchPlaced(List<FValue> args, FType[] at, List<Overload> someOverloads, boolean[] ownCoercion) {
+        List<FValue> placed = new ArrayList<FValue>(args);
+        boolean any = false;
+        for (int i = 0; i < at.length; i++) {
+            if (at[i] == null) continue;
+            placed.set(i, Coercions.coerce(at[i], args.get(i)));
+            any = true;
+        }
+        SingleFcn f;
+        try {
+            f = Numerals.anyNumeral(placed) ? bestMatchAtDefaults(placed, someOverloads, ownCoercion)
+                                            : bestMatch(placed, someOverloads, ownCoercion);
+        }
+        catch (FortressException none) {
+            return null;
+        }
+        if (!any) return f;
+        SingleFcn target = Coercions.CoercedCall.targetOf(f);
+        List<FValue> oargs = target.fixupArgCount(args);
+        if (oargs == null) return null;
+        List<FType> domain = target.getDomain();
+        SingleFcn[] coercions = new SingleFcn[oargs.size()];
+        FType[] into = new FType[oargs.size()];
+        boolean converts = false;
+        for (int j = 0; j < oargs.size(); j++) {
+            FValue a = oargs.get(j);
+            into[j] = Useful.clampedGet(domain, j).deRest();
+            FType stands = Numerals.isNumeral(a) && oargs.size() == at.length ? at[j] : null;
+            if (stands == null && argsMatchTypes(Collections.singletonList(a), Collections.singletonList(into[j]))) continue;
+            if (stands != null && stands.subtypeOf(into[j])) into[j] = stands;
+            coercions[j] = Coercions.coercionFor(into[j], a);
+            if (coercions[j] == null) return null;
+            converts = true;
+        }
+        return converts ? new Coercions.CoercedCall(target, coercions, into, this) : target;
+    }
+
+    /**
+     * bestMatchForNumerals with no value beside a numeral that gives it its
+     * type.  A declaration fits a numeral as it is where its parameter
      * admits the numeral's default, and the default ranks as no coercion: of
      * the declarations that fit as they are, the most specific.  A numeral
      * goes to the most specific declaration that takes it, by its own
@@ -3160,19 +3290,24 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * that it finds reads each numeral at its
      * default (inference.tex, "A Numeral Whose Conversions Tie").
      */
-    private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
+    private SingleFcn bestMatchAtDefaults(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
         List<FValue> plain = Numerals.plain(args);
-        SingleFcn best = bestMatchInternal(args, someOverloads, true);
+        SingleFcn[] decl = new SingleFcn[1];
+        SingleFcn[] declAtDefault = new SingleFcn[1];
+        SingleFcn best = bestMatchInternal(args, someOverloads, true, decl);
         if (best != null) {
-            SingleFcn atDefault = bestMatchInternal(plain, someOverloads, true);
+            SingleFcn atDefault = bestMatchInternal(plain, someOverloads, true, declAtDefault);
             if (atDefault != null && atDefault != best) {
                 List<FType> bd = best.getDomain();
                 List<FType> dd = atDefault.getDomain();
                 boolean below = bd.size() == dd.size() && FTypeTuple.make(bd).subtypeOf(FTypeTuple.make(dd)) &&
                                 !FTypeTuple.make(dd).subtypeOf(FTypeTuple.make(bd));
-                if (!below) best = atDefault;
+                if (!below) {
+                    best = atDefault;
+                    decl = declAtDefault;
+                }
             }
-            SingleFcn converted = belowByNumerals(args, someOverloads, best, ownCoercion);
+            SingleFcn converted = belowByNumerals(args, someOverloads, best, decl[0], ownCoercion);
             return converted != null ? converted : best;
         }
         try {
@@ -3208,23 +3343,29 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * and dispatches again; or null where there is none, or no one of them is
      * more specific than the others.  An overload of one tuple parameter that
      * takes the call's arguments as one tuple is read as its elements
-     * (SingleFcn.getNormalizedDomain), the tuple's numerals converting
+     * (atCall), the tuple's numerals converting
      * element by element (conversions-coercions.tex, "Coercions for Tuple and
      * Arrow Types").  None is sought where asIs has each numeral at a
-     * parameter of the numeral's default type.
+     * parameter of the numeral's default type.  Below a declaration asIsDecl
+     * with static parameters of its own, of which asIs is the call's
+     * instance, the declared domains are compared.
      */
     private SingleFcn belowByNumerals(List<FValue> args, List<Overload> someOverloads, SingleFcn asIs,
-                                      boolean[] ownCoercion) {
+                                      SingleFcn asIsDecl, boolean[] ownCoercion) {
         List<FType> asIsDomain = asIs.getDomain();
         List<FValue> asIsArgs = asIs.fixupArgCount(args);
         if (asIsArgs == null) return null;
         boolean open = false;
         for (int j = 0; j < asIsArgs.size(); j++) {
             FValue a = asIsArgs.get(j);
-            if (Numerals.isNumeral(a) && !atDefaultType(Useful.clampedGet(asIsDomain, j).deRest(), a)) open = true;
+            FType t = Useful.clampedGet(asIsDomain, j).deRest();
+            // at a type parameter of the declaration's own the instance has the numeral's default
+            boolean ownParameter = ownGeneric(asIsDecl) && Useful.clampedGet(asIsDecl.getDomain(), j).deRest() != t;
+            if (Numerals.isNumeral(a) && (ownParameter || !atDefaultType(t, a))) open = true;
         }
         if (!open) return null;
-        FType asIsTuple = FTypeTuple.make(asIsDomain);
+        List<FType> asIsAtCall = atCall(asIs, args.size());
+        FType asIsTuple = FTypeTuple.make(asIsAtCall);
         List<Coercions.CoercedCall> below = new ArrayList<Coercions.CoercedCall>();
         for (Overload o : someOverloads) {
             SingleFcn sfn = o.getFn();
@@ -3240,7 +3381,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             List<FValue> oargs = sfn.fixupArgCount(args);
             if (oargs == null) continue;
             List<FType> domain = sfn.getDomain();
-            if (sfn.getNormalizedDomain().size() != asIs.getNormalizedDomain().size()) continue;
+            List<FType> sfnAtCall = atCall(sfn, args.size());
+            if (sfnAtCall.size() != asIsAtCall.size()) continue;
             SingleFcn[] coercions = new SingleFcn[oargs.size()];
             boolean applies = true;
             boolean converts = false;
@@ -3263,8 +3405,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 }
             }
             if (!applies || !converts) continue;
-            FType tuple = FTypeTuple.make(domain);
-            if (!tuple.subtypeOf(asIsTuple) || asIsTuple.subtypeOf(tuple)) continue;
+            FType sfnTuple = FTypeTuple.make(sfnAtCall);
+            if (ownGeneric(asIsDecl)) {
+                if (!memoDeclaredBelow(o.getFn(), sfn, asIsDecl, asIs) || memoDeclaredBelow(asIsDecl, asIs, o.getFn(), sfn)) continue;
+            }
+            else if (!sfnTuple.subtypeOf(asIsTuple) || asIsTuple.subtypeOf(sfnTuple)) continue;
             below.add(new Coercions.CoercedCall(sfn, coercions, this));
         }
         if (below.isEmpty()) return null;
@@ -3459,6 +3604,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * and dispatches the converted ones again (convertedCall).
      */
     private SingleFcn bestMatchInternal(List<FValue> args, List<Overload> someOverloads, boolean reinstantiate) {
+        return bestMatchInternal(args, someOverloads, reinstantiate, new SingleFcn[1]);
+    }
+
+    /** bestMatchInternal; decl[0] is the overload chosen, as it is declared. */
+    private SingleFcn bestMatchInternal(List<FValue> args, List<Overload> someOverloads, boolean reinstantiate,
+                                        SingleFcn[] decl) {
         SingleFcn best_sfn = null;
         SingleFcn best_decl = null;
         GenericFunctionOrMethod best_generic = null;
@@ -3500,6 +3651,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
 
         }
+        decl[0] = best_decl;
         if (reinstantiate && best_generic != null) {
             try {
                 best_sfn = EvaluatorBase.inferAndInstantiateGenericFunction(args, best_generic, inferenceEnv(best_decl));

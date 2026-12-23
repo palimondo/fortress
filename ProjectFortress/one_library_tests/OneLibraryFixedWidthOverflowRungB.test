@@ -1,0 +1,3 @@
+# Under the one library, the walk program that shifts a ZZ64 by a numeral compiles.
+tests=../tests/FixedWidthOverflowRungB
+compile
