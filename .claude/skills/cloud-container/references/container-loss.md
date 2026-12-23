@@ -18,7 +18,7 @@ A rebuilt container comes up blank: no other folder under `/home/user`, JDK 21 a
 If the session cannot go on, start a new session in a container that has the checkout and the toolchain. Fast-forward that checkout to `main`, re-arm the backup (below), and go on from what was pushed and from the old session's transcript (below).
 
 - Only one container at a time may back up to a branch. While one does, the pushes of a second to the same branch are refused.
-- A session resumed in a rebuilt container can start from a shortened copy of its transcript. The backup keeps the full one beside it, as `<session>.until-<UTC time of its last record>.jsonl`, or `.jsonl.parts/` for a large one, and writes a line `kept ...` in `.backup.log`. The later transcript goes on at the usual path.
+- A session resumed in a rebuilt container can start from a shortened copy of its transcript. The backup branch then holds the full one beside it, as `<session>.until-<UTC time>.jsonl` or `.jsonl.parts/`. Read both.
 
 ## Re-arming the backup
 

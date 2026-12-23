@@ -162,3 +162,4 @@ From `cold-read-2.md` (the coordinator's scratchpad, `skill-outline/checks/`), w
 ## The rebuilt batch workflow, 2026-12-23
 
 - `container-loss.md`, "Re-provisioning", the last bullet: the backup keeps the full transcript itself, so the reader copies nothing. `ff6f255a41` on the branch `transcripts-blinded`, `scripts/backup_transcripts.py`.
+- The same bullet, after the cold read of the same day, settled by the coordinator: shorter, with the action, to read both transcripts.
