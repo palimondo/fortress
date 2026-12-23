@@ -1,0 +1,74 @@
+From 505e39a04244712b45729a0f7924c0364c80e198 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:02:39 +0000
+Subject: [PATCH 7/7] Checker: two lists of parameter types are ranked type by
+ type
+
+Subtyping, exclusion and coercion of two tuples of one size are those of their elements, where each is a trait's type
+or self at one. So the order of two declarations is read from the answers on single types, which are few, and not worked
+out for each pair of lists. It matters where a name has many declarations: 117 of = with the 82 that main took out.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../typechecker/CoercionOracle.scala          | 36 +++++++++++++++++--
+ 1 file changed, 33 insertions(+), 3 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index 5b1f8851ba..c8b8eee411 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -78,7 +78,37 @@ class CoercionOracle(traits: TraitTable,
+ 
+   /** The `moreSpecific` relation; no less specific and unequal. */
+   def moreSpecific(t: Type, u: Type): Boolean =
+-    analyzer.answered("moreSpecific", t, u)(noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u)))
++    analyzer.answered("moreSpecific", t, u)(byElement(t, u) match {
++      case Some(es) => noLessSpecific(es) && !es.forall { case (a, b) => isTrue(analyzer.equivalent(a, b)) }
++      case None => noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u))
++    })
++
++  /**
++   * The elements of two tuples of one size, pair by pair, where each is a trait's type or self at
++   * one. Subtyping, exclusion and coercion of the tuples are then those of their elements, and a
++   * program asks of many tuples of parameter types made of a few types.
++   */
++  private def byElement(t: Type, u: Type): Option[List[(Type, Type)]] = {
++    // no such type is Bottom, below which a tuple is where one of its elements is
++    def ofTrait(e: Type) = e match {
++      case _: TraitType => true
++      case s: TraitSelfType => s.getNamed.isInstanceOf[TraitType]
++      case _ => false
++    }
++    (t, u) match {
++      case (STupleType(_, ts, None, Nil), STupleType(_, us, None, Nil))
++          if ts.size == us.size && ts.forall(ofTrait) && us.forall(ofTrait) => Some(ts.zip(us))
++      case _ => None
++    }
++  }
++
++  // The elements' answers make the tuples': a tuple is a subtype where each element is, two exclude
++  // each other where two elements do, one coerces to the other where it is no subtype and each
++  // element is substitutable (checkCoercionTuple), and no coercion is declared into a tuple to reject.
++  private def noLessSpecific(es: List[(Type, Type)]): Boolean =
++    es.forall { case (a, b) => substitutableFor(a, b) } &&
++      (es.forall { case (a, b) => isTrue(analyzer.subtype(a, b)) } ||
++       es.exists { case (a, b) => analyzer.definitelyExcludes(a, b) })
+ 
+   /**
+    * The `moreSpecific` relation on two declarations' arrows, compared on their
+@@ -91,9 +121,9 @@ class CoercionOracle(traits: TraitTable,
+   }
+ 
+   /** The `noLessSpecific` relation. */
+-  def noLessSpecific(t: Type, u: Type): Boolean =
++  def noLessSpecific(t: Type, u: Type): Boolean = byElement(t, u).map(noLessSpecific(_)).getOrElse(
+     isTrue(analyzer.subtype(t, u)) ||
+-      (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u))
++      (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u)))
+ 
+   /**
+    * Determines if T rejects U. A numeral coercion's domain, a numeral type,
+-- 
+2.43.0
+

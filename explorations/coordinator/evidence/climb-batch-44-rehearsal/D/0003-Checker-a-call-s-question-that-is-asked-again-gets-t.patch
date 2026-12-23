@@ -1,0 +1,818 @@
+From cda2662a3b460f86718fc717f05bd469ae8f591f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:29:32 +0000
+Subject: [PATCH 3/7] Checker: a call's question that is asked again gets the
+ answer that was kept, and a reference's types are made once
+
+A question holds what its answer reads: each declaration's arrow, name and place, each argument's type and kind, the
+expected type and the operator (QuestionShape). A folded constant's numerals are in it only where the answer reads
+them. The answer names the declarations by their positions, and is given at the new call's own arguments and places.
+Not kept: a choice that signals a tie among coercions, or that checks an argument again as it is written, and a
+question with an argument that has no such shape, as an unchecked function expression.
+
+TypeAnalyzer.kept is the rule that `answered` had, for any question: an answer that read the scope stays in that
+scope, one that read none is shared through the trait table, and one that opened a size is not kept. So every answer
+ends with the check of its component. A declaration's arrow, the type of a reference and the overloadings that a call
+keeps are made once by the same rule.
+
+KeptChoiceJUTest shows that a question asked again is not chosen again, that two components in one JVM, one checked in
+the midst of the other, and two scopes of one component answer for themselves, and that each refused call is refused.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../compiler_tests/RefusedEachTime.fss        |  22 +++
+ .../compiler_tests/XXXRefusedEachTime.test    |   4 +
+ .../scala_src/typechecker/KeptChoice.scala    | 160 ++++++++++++++++++
+ .../typechecker/KeptChoiceJUTest.scala        | 145 ++++++++++++++++
+ .../scala_src/typechecker/STypeChecker.scala  |  24 ++-
+ .../scala_src/typechecker/TraitTable.scala    |   9 +-
+ .../typechecker/impls/Functionals.scala       | 154 ++++++++++++-----
+ .../typechecker/staticenv/STypeEnv.scala      |  10 +-
+ .../scala_src/types/TypeAnalyzer.scala        |  46 ++---
+ .../fortress/scala_src/useful/SExprUtil.scala |  11 ++
+ .../scala_src/useful/STypesUtil.scala         |  24 +--
+ 11 files changed, 527 insertions(+), 82 deletions(-)
+ create mode 100644 ProjectFortress/compiler_tests/RefusedEachTime.fss
+ create mode 100644 ProjectFortress/compiler_tests/XXXRefusedEachTime.test
+ create mode 100644 ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoice.scala
+ create mode 100644 ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoiceJUTest.scala
+
+diff --git a/ProjectFortress/compiler_tests/RefusedEachTime.fss b/ProjectFortress/compiler_tests/RefusedEachTime.fss
+new file mode 100644
+index 0000000000..adf07f0a8e
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/RefusedEachTime.fss
+@@ -0,0 +1,22 @@
++(* Calls that no declaration takes, each written twice: the second is refused at its own place with the first's message,
++   which names a numeral by the type that the declaration's inference read it at. *)
++component RefusedEachTime
++export Executable
++
++trait A end
++object B extends A end
++object D end
++
++f[\T extends A\](x: T, y: T): T = x
++g(x: A, y: A): String = "g"
++
++run(): () = do
++  println(g(B, D))
++  println(g(B, D))
++  println(f(3, 4))
++  println(f(3, 4))
++  println(f[\B\](D, D))
++  println(f[\B\](D, D))
++end
++
++end
+diff --git a/ProjectFortress/compiler_tests/XXXRefusedEachTime.test b/ProjectFortress/compiler_tests/XXXRefusedEachTime.test
+new file mode 100644
+index 0000000000..1a6ba9f179
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/XXXRefusedEachTime.test
+@@ -0,0 +1,4 @@
++# A call that no declaration takes is refused each time that it is written, at its own place and with the same message.
++tests=RefusedEachTime
++compile
++compile_err_matches=(?s).*fss:14:.*type \\(B, D\\).*fss:15:.*type \\(B, D\\).*fss:16:.*type \\(ZZ32, ZZ32\\).*fss:17:.*type \\(ZZ32, ZZ32\\).*fss:18:.*\\(B, B\\)->B is not applicable to an argument of type \\(D, D\\).*fss:19:.*\\(B, B\\)->B is not applicable to an argument of type \\(D, D\\).*has 6 errors.*
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoice.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoice.scala
+new file mode 100644
+index 0000000000..3caee26d2e
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoice.scala
+@@ -0,0 +1,160 @@
++/*******************************************************************************
++    Copyright 2009,2011, Oracle and/or its affiliates.
++    All rights reserved.
++
++
++    Use is subject to license terms.
++
++    This distribution may include materials developed by third parties.
++
++ ******************************************************************************/
++
++package com.sun.fortress.scala_src.typechecker
++
++import _root_.java.math.BigInteger
++import com.sun.fortress.exceptions._
++import com.sun.fortress.nodes._
++import com.sun.fortress.nodes_util.{NodeUtil => NU}
++import com.sun.fortress.nodes_util.Span
++import com.sun.fortress.scala_src.nodes._
++import com.sun.fortress.scala_src.useful.Options._
++import com.sun.fortress.scala_src.useful.SNodeUtil.setSpan
++import com.sun.fortress.scala_src.useful.STypesUtil._
++
++/** What the choice of a call's declaration reads of an argument: its type and its kind, never its place. */
++sealed abstract class ArgumentShape
++
++/** A numeral, which converts by its value: P-173, P-174. */
++case class NumeralShape(text: String, value: List[BigInteger], parenthesized: Boolean, typ: Type) extends ArgumentShape
++
++/**
++ * A constant that the numeral fold wrote, n / d or -(0.5), which a float type converts by its numerals'
++ * values: with them, the declarations that its operator reaches, and its static arguments. Of a value,
++ * what ValueShape holds. `numerals` is None in a question that does not hold them (QuestionShape).
++ */
++case class ConstantShape(numerals: Option[ConstantNumerals], value: ValueShape) extends ArgumentShape
++case class ConstantNumerals(numerals: List[ArgumentShape], operator: List[IdOrOp], sargs: List[StaticArg],
++                            parenthesized: Boolean)
++
++/** Any other expression, whose value the call takes as it is: CallRules.isRetypable, and NumeralConversion.counts. */
++case class ValueShape(typ: Type, retypable: Boolean, converted: Boolean) extends ArgumentShape
++
++/** A declaration that a call offers: its arrow there, and its name and place, which tell two with one arrow apart. */
++case class OfferedDeclaration(arrow: ArrowType, name: Option[IdOrOp], place: Option[Span], kind: Option[Class[_]])
++
++/**
++ * A call's question without the places of the call and of its arguments: all that its answer reads
++ * beside the unit's trait table and the static parameters and conditions in scope, whose reads
++ * TraitTable.readContext counts.
++ */
++case class QuestionShape(declarations: List[OfferedDeclaration],
++                         args: List[ArgumentShape],
++                         expected: Option[Type],
++                         operator: Option[String],
++                         fallBackWithoutExpected: Boolean) {
++
++  /**
++   * The question without its constants' numerals, where it holds a constant: most answers take a
++   * constant as a value of its type, and are one answer for them all.
++   */
++  def withoutNumerals: Option[QuestionShape] =
++    if (args.exists(_.isInstanceOf[ConstantShape]))
++      Some(copy(args = args.map { case ConstantShape(_, v) => ConstantShape(None, v) ; case a => a }))
++    else None
++}
++
++/**
++ * The answer to a call's question as it is kept: it names the declarations by their positions
++ * among those that the call offers, and gives no expression of the call that asked first.
++ */
++sealed abstract class KeptChoice {
++  /** The answer to a question of the same shape, at its own declarations and arguments; `sargs` are the call's written ones. */
++  def at(q: CallQuestion, sargs: => List[StaticArg]): Choice
++}
++
++/** The answer that a constant's numerals decide: the question with them is another question (QuestionShape.withoutNumerals). */
++case object ByNumerals extends KeptChoice {
++  def at(q: CallQuestion, sargs: => List[StaticArg]) =
++    throw new InterpreterBug("A question that a constant's numerals decide is answered without them.")
++}
++
++/** An answer that is not kept. */
++case object NotKept extends KeptChoice {
++  def at(q: CallQuestion, sargs: => List[StaticArg]) =
++    throw new InterpreterBug("An answer that is not kept is given again.")
++}
++
++/** A refusal: of what its reasons name, only the static arguments that the call writes are the call's own. */
++case class KeptRefusal(refusal: Choice) extends KeptChoice {
++  def at(q: CallQuestion, sargs: => List[StaticArg]) = {
++    def reason(e: OverloadingError) = e match {
++      case r: NotApplicableError => r.copy(sargs = sargs)
++      case _ => e
++    }
++    refusal match {
++      case NoneApplies(reasons) => NoneApplies(reasons.map(reason))
++      case Unfixed(reasons) => Unfixed(reasons.map(reason))
++      case c => c
++    }
++  }
++}
++
++/** The instances of the declarations chosen, the most specific first, with that one's conversion of each argument. */
++case class KeptInstances(instances: List[(Int, ArrowType, List[StaticArg])],
++                         conversions: List[Option[TraitCoercionInvocation]],
++                         callType: Type) extends KeptChoice {
++
++  def at(q: CallQuestion, sargs: => List[StaticArg]) = {
++    val args = q.args.map(_.left.toOption.get)
++    val converted = args.zip(conversions).map {
++      case (e, Some(c)) => KeptChoice.convertedAt(c, e)
++      case (e, None) => e
++    }
++    Chosen(instances.zipWithIndex.map { case ((d, arrow, inferred), i) =>
++      val declaration = q.declarations(d)
++      AppCandidate(arrow, inferred, if (i == 0) converted else args, declaration.overloading, declaration.fnl)
++    }, callType)
++  }
++}
++
++object KeptChoice {
++
++  /** The question's shape, or None where an argument has none: the choice may read more of it. */
++  def shapeOf(q: CallQuestion, shape: Expr => Option[ArgumentShape]): Option[QuestionShape] = {
++    val args = q.args.map(_.left.toOption.flatMap(shape).getOrElse(return None))
++    Some(QuestionShape(q.declarations.map(offered), args, q.expected, q.operator.map(_.getText), q.fallBackWithoutExpected))
++  }
++
++  private def offered(pc: PreAppCandidate) =
++    OfferedDeclaration(pc.arrow, pc.overloading.map(_.getUnambiguousName), pc.fnl.map(_.getSpan), pc.fnl.map(_.getClass))
++
++  /**
++   * The answer as it is kept. The conversions of the arguments that the chosen declaration needs
++   * are kept where each is a coercion into a trait type of the argument as it is; an answer with
++   * any other, as a negated numeral's into QQ, is not kept. Those of the other candidates are
++   * not kept: a call reads their arrows and static arguments alone.
++   */
++  def of(q: CallQuestion, choice: Choice): KeptChoice = choice match {
++    case Chosen(candidates@(best :: _), callType) if best.args.size == q.args.size =>
++      val conversions = best.args.zip(q.args).map {
++        case (a, Left(e)) if a eq e => None
++        case (c: TraitCoercionInvocation, Left(e)) if c.getArg eq e => Some(c)
++        case _ => return NotKept
++      }
++      KeptInstances(candidates.map { c =>
++        val i = q.declarations.indexWhere(pc => (pc.overloading eq c.overloading) && (pc.fnl eq c.fnl))
++        if (i < 0) return NotKept
++        (i, c.arrow, c.sargs)
++      }, conversions, callType)
++    case Chosen(_, _) => NotKept
++    case NoneApplies(reasons) if reasons.exists(_.isInstanceOf[FnInferenceError]) => NotKept
++    case refusal => KeptRefusal(refusal)
++  }
++
++  /** The coercion of another argument of the same shape: the same coercion, at that argument's place. */
++  def convertedAt(c: TraitCoercionInvocation, e: Expr): TraitCoercionInvocation = {
++    val span = NU.getSpan(e)
++    val STraitCoercionInvocation(SExprInfo(_, paren, typ), _, to, fn) = c
++    STraitCoercionInvocation(SExprInfo(span, paren, typ), e, to, setSpan(fn, span).asInstanceOf[FnRef])
++  }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoiceJUTest.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoiceJUTest.scala
+new file mode 100644
+index 0000000000..9fcb896d2e
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/KeptChoiceJUTest.scala
+@@ -0,0 +1,145 @@
++package com.sun.fortress.scala_src.typechecker
++
++import _root_.junit.framework._
++import _root_.junit.framework.Assert._
++import com.sun.fortress.compiler.index._
++import com.sun.fortress.exceptions.ApplicationErrorFactory
++import com.sun.fortress.nodes._
++import com.sun.fortress.nodes_util.{ExprFactory => EF}
++import com.sun.fortress.nodes_util.{NodeFactory => NF}
++import com.sun.fortress.nodes_util.{NodeUtil => NU}
++import com.sun.fortress.scala_src.nodes._
++import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
++import com.sun.fortress.scala_src.typechecker.staticenv.STypeEnv
++import com.sun.fortress.scala_src.types.TypeAnalyzer
++import com.sun.fortress.scala_src.useful.ErrorLog
++import com.sun.fortress.scala_src.useful.Options._
++import com.sun.fortress.scala_src.useful.STypesUtil._
++import com.sun.fortress.scala_src.useful.TypeParser
++
++/* A question that a call asks again is not chosen again, and its answer never leaves the component,
++ * nor the scope that it read. */
++class KeptChoiceJUTest extends TestCase {
++
++  def typ(str: String) = TypeParser.parse(TypeParser.typ, str).get
++  def arrow(str: String) = TypeParser.parse(TypeParser.arrowTypeSchema, str).get
++  def nTyp(str: String) = TypeParser.parse(TypeParser.namedType, str).get
++
++  /* An analyzer that counts the choices that it makes, of the calls' questions. */
++  class Counting(traits: TraitTable, env: KindEnv) extends TypeAnalyzer(traits, env) {
++    var made = 0
++    override def kept[A <: AnyRef](question: AnyRef, keeps: A => Boolean)(compute: => A): A =
++      super.kept(question, keeps) { if (question.isInstanceOf[QuestionShape]) made += 1; compute }
++  }
++
++  /* The check of one component that declares the traits, open at the scope of the static parameters. */
++  class Check(traits: String) {
++    val component = TypeParser.makeComponentIndex("KeptChoiceTest",
++                      TypeParser.parse(TypeParser.repsep(TypeParser.traitIndex | TypeParser.objectIndex, ","), traits).get)
++    val table = new TraitTable(component, TypeParser.GLOBAL_ENV)
++    val log = new ErrorLog
++    private val top = TypeAnalyzer.make(table)
++    def scope(params: StaticParam*): Scope = new Scope(this, new Counting(table, top.extend(params.toList, None).env))
++  }
++
++  class Scope(check: Check, val analyzer: Counting) {
++    def made = analyzer.made
++
++    /* The call g(x), where x is a variable of the type, at the line of the file. */
++    def g(declarations: List[PreAppCandidate], argument: String, line: Int): Option[(List[AppCandidate], Type)] = {
++      val x = NF.makeId(at(line), "x" + line)
++      val checker = STypeCheckerFactory.make(check.component, check.table, STypeEnv.EMPTY, check.log)(
++                      analyzer, new CyclicReferenceChecker(new ErrorLog)).
++                    extend(List((x, typ(argument)))).asInstanceOf[STypeCheckerImpl]
++      val arg = EF.makeVarRef(at(line), x)
++      val fn = EF.makeFnRef(NF.makeId(at(line), "g"))
++      val app = S_RewriteFnApp(SExprInfo(at(line), false, None), fn, arg)
++      checker.typedApplication(declarations, List(arg), None, None, false)(new ApplicationErrorFactory(app, None, true))
++    }
++  }
++
++  def at(line: Int) = NF.makeSpan("KeptChoiceTest.fss", line, 1, 9)
++
++  /* The declaration g with the arrow, at the line. */
++  def declared(str: String, line: Int): PreAppCandidate = {
++    val a = arrow(str)
++    PreAppCandidate(a, Some(NF.makeOverloading(NF.makeSpanInfo(at(line)), NF.makeId(at(line), "g at " + line),
++                                               NF.makeId(at(line), "g"), toJavaOption(Some(a)), toJavaOption(Some(a)))), None)
++  }
++
++  def tBoundedBy(bound: String): StaticParam = {
++    val t = nTyp("T")
++    SStaticParam(t.getInfo, 0, t.getName, List(nTyp(bound).asInstanceOf[BaseType]), Nil, None, false, SKindType(), false)
++  }
++
++  /* The line of the declaration that the call runs. */
++  def line(chosen: Option[(List[AppCandidate], Type)]): Int =
++    NU.getSpan(chosen.get._1.head.overloading.get.getUnambiguousName).getBegin.getLine
++
++  def testQuestionAskedAgainIsNotChosenAgain() = {
++    val s = new Check("trait Aa, trait Bb extends {Aa}").scope()
++    val g = List(declared("Aa -> Aa", 1), declared("Bb -> Bb", 2), declared("[T extends {Aa}] T -> T", 3))
++    val first = s.g(g, "Bb", 11)
++    assertEquals("g of a Bb runs the declaration for Bb", 2, line(first))
++    assertEquals("the first question is chosen", 1, s.made)
++    val second = s.g(g, "Bb", 12)
++    assertEquals("the second call runs the same", 2, line(second))
++    assertEquals("the second question is not chosen", 1, s.made)
++    assertEquals("the call has the first's type", first.get._2, second.get._2)
++    assertEquals("the second call keeps its own argument", 12, NU.getSpan(second.get._1.head.args.head).getBegin.getLine)
++    assertEquals("an Aa is another question", 1, line(s.g(g, "Aa", 13)))
++    assertEquals("and is chosen", 2, s.made)
++  }
++
++  def testDeclarationsAreToldApartByTheirPlaces() = {
++    val s = new Check("trait Aa").scope()
++    assertEquals(1, line(s.g(List(declared("Aa -> Aa", 1)), "Aa", 11)))
++    assertEquals("a declaration with the same arrow at another place", 2, line(s.g(List(declared("Aa -> Aa", 2)), "Aa", 12)))
++    assertEquals(2, s.made)
++  }
++
++  def testComponentsInOneJVMAnswerForThemselves() = {
++    // The two declare traits of the same names, and offer g at the same places; one is checked in the midst of the other.
++    val g = List(declared("Aa -> Aa", 1), declared("ANY -> ANY", 2))
++    val one = new Check("trait Aa, trait Bb extends {Aa}").scope()
++    assertEquals("Bb is an Aa in the first", 1, line(one.g(g, "Bb", 11)))
++    val other = new Check("trait Aa, trait Bb").scope()
++    assertEquals("Bb is no Aa in the second", 2, line(other.g(g, "Bb", 11)))
++    assertEquals("the first goes on", 1, line(one.g(g, "Bb", 12)))
++    assertEquals("the second goes on", 2, line(other.g(g, "Bb", 12)))
++    assertEquals("each chose once", List(1, 1), List(one.made, other.made))
++  }
++
++  def testAnswerThatReadTheScopeStaysInIt() = {
++    val g = List(declared("Aa -> Aa", 1), declared("ANY -> ANY", 2))
++    for (order <- List(List("Aa", "Cc"), List("Cc", "Aa"))) {
++      val check = new Check("trait Aa, trait Cc")
++      val scopes = order.map(b => (b, check.scope(tBoundedBy(b))))
++      for ((b, s) <- scopes ++ scopes)
++        assertEquals("T extends " + b, if (b == "Aa") 1 else 2, line(s.g(g, "T", 11)))
++      assertEquals("each scope chose once", List(1, 1), scopes.map(_._2.made))
++    }
++  }
++
++  def testAnswerThatReadNoScopeIsSharedByTheScopes() = {
++    val check = new Check("trait Aa, trait Bb extends {Aa}")
++    val g = List(declared("Aa -> Aa", 1), declared("ANY -> ANY", 2))
++    val (one, other) = (check.scope(tBoundedBy("Aa")), check.scope(tBoundedBy("Bb")))
++    assertEquals(1, line(one.g(g, "Bb", 11)))
++    assertEquals(1, line(other.g(g, "Bb", 12)))
++    assertEquals("the second scope has the first's answer", List(1, 0), List(one.made, other.made))
++  }
++
++  def testRefusalIsReportedAtEachCall() = {
++    val check = new Check("trait Aa, trait Cc")
++    val s = check.scope()
++    val g = List(declared("Aa -> Aa", 1))
++    assertEquals(None, s.g(g, "Cc", 11))
++    assertEquals(None, s.g(g, "Cc", 12))
++    assertEquals("the second question is not chosen", 1, s.made)
++    val errors = check.log.errors.reverse.map(_.toString)
++    assertEquals("each call is refused", 2, errors.size)
++    assertTrue(errors(0), errors(0).contains("KeptChoiceTest.fss:11:"))
++    assertEquals("at its own place, and otherwise alike", errors(0).replace("fss:11:", "fss:12:"), errors(1))
++  }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala
+index 4caf86c666..2c9e29b748 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/STypeChecker.scala
+@@ -655,9 +655,27 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
+    * declaration that takes the argument as it is runs (inference.tex, "The
+    * Static Arguments of a Call").
+    */
+-  def placedAt(e: Expr, p: Type): Option[Expr] =
++  def placedAt(e: Expr, p: Type): Option[Expr] = {
++    if (foldedConstant(e) && readsNumerals(e, p)) numeralsRead = true
+     foldedQuotientAt(e, p).orElse(foldedNegativeAt(e, p)).orElse(arrayLiteralAt(e, p)).
+       map(NumeralConversion.countsAsCoercion)
++  }
++
++  /**
++   * Whether this checker placed a folded constant at a type where its numerals'
++   * values decide the answer; anywhere else the constant is a value of its type.
++   */
++  private[typechecker] var numeralsRead = false
++
++  /** Whether placing the folded constant e at p reads its numerals: a quotient's only a float type does. */
++  private def readsNumerals(e: Expr, p: Type): Boolean = literalOperands(e) match {
++    case SOpExpr(_, op, List(_, _)) if op.getOriginalName.getText == "/" => isFloat(p)
++    case _ => true
++  }
++
++  /** Whether the type is one of the library's float types. */
++  private def isFloat(t: Type): Boolean =
++    NumeralConversion.numberTarget(t).exists(n => Set("RR64", "RR32")(n.getName.getText))
+ 
+   /**
+    * An array literal checked without an expected type, at an array type: the
+@@ -717,8 +735,8 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
+     }
+     literalOperands(expr) match {
+       case SOpExpr(info, op, List(n, d)) if op.getOriginalName.getText == "/" =>
+-        val name = NumeralConversion.numberTarget(expected).map(_.getName.getText).getOrElse(return None)
+-        if (name != "RR64" && name != "RR32") return None
++        if (!isFloat(expected)) return None
++        val name = NumeralConversion.numberTarget(expected).get.getName.getText
+         val ((nn, nd), (dn, dd)) = (exact(n).getOrElse(return None), exact(d).getOrElse(return None))
+         if (dn.signum == 0) return None
+         val num = nn.multiply(dd)
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
+index eb9b021cbe..c7d03fe399 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
+@@ -160,11 +160,10 @@ class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) ex
+   def shareExclusion(question: (Type, Type), answer: Boolean): Unit =
+     sharedExclusions.putIfAbsent(question, answer)
+ 
+-  // The same for the answers of TypeAnalyzer.answered whose computation read no context.
+-  private val sharedAnswers = new ConcurrentHashMap[(String, Type, Type), java.lang.Boolean]()
+-  def sharedAnswer(question: (String, Type, Type)): java.lang.Boolean = sharedAnswers.get(question)
+-  def shareAnswer(question: (String, Type, Type), answer: Boolean): Unit =
+-    sharedAnswers.putIfAbsent(question, answer)
++  // The same for the answers of TypeAnalyzer.kept whose computation read no context, by their questions.
++  private val sharedAnswers = new ConcurrentHashMap[AnyRef, AnyRef]()
++  def sharedAnswer(question: AnyRef): AnyRef = sharedAnswers.get(question)
++  def shareAnswer(question: AnyRef, answer: AnyRef): Unit = sharedAnswers.putIfAbsent(question, answer)
+ 
+   // A memo for CoercionOracle.getCoercionsTo at a type without static arguments: the arrows of
+   // the coercions that its declaration holds, which depend on this table and the name alone.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index d3578ebc8f..40ac53628c 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -257,6 +257,7 @@ trait Functionals { self: STypeChecker with Common =>
+             case _ if atConstructor => None
+             case _ =>
+               val here = SizeConditions.substitute(c, exprs)
++              analyzer.traits.readContext() // the conditions are the kind environment's
+               if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
+               else Some(SizeConditions.show(here, vals) + ", which nothing here states")
+           }
+@@ -1145,9 +1146,7 @@ trait Functionals { self: STypeChecker with Common =>
+   private def typedByChoice(question: CallQuestion, iargs: List[Expr])
+                            (implicit errorFactory: ApplicationErrorFactory)
+                             : Option[(List[AppCandidate], Type)] = {
+-    val quiet = STypeCheckerFactory.makeNotingChecker(this)
+-    val choice = try { quiet.choice(question, iargs) } finally { quiet.noted.foreach(errors.signal(_)) }
+-    choice match {
++    keptChoice(question, iargs) match {
+       case Chosen(candidates, callType) => return Some((candidates, callType))
+       // No candidate: each declaration's refusal, and each numeral outside
+       // the range of a parameter type that would take it.
+@@ -1160,45 +1159,121 @@ trait Functionals { self: STypeChecker with Common =>
+     None
+   }
+ 
++  /**
++   * The choice among the question's declarations, made once for the questions of
++   * one shape (QuestionShape) in this check of the unit, those whose answer reads
++   * the static parameters or conditions in scope in that scope alone. The choice
++   * is made each time where it signals a tie among a type's coercions, or reads an
++   * argument as it is written, and where an argument has no shape (shapeOf).
++   */
++  private def keptChoice(question: CallQuestion, iargs: List[Expr])
++                        (implicit errorFactory: ApplicationErrorFactory): Choice = {
++    lazy val quiet = STypeCheckerFactory.makeNotingChecker(this)
++    // The choice, and whether it read nothing but the question's shape.
++    def made: (Choice, Boolean) =
++      try { quiet.choice(question, iargs) } finally { quiet.noted.foreach(errors.signal(_)) }
++    KeptChoice.shapeOf(question, shapeOf) match {
++      case None => made._1
++      case Some(shape) =>
++        var first: Option[Choice] = None
++        def answer = analyzer.kept[KeptChoice](shape, _ ne NotKept) {
++          val (choice, ofShape) = made
++          first = Some(choice)
++          if (ofShape) KeptChoice.of(question, choice) else NotKept
++        }
++        val given = shape.withoutNumerals match {
++          case None => answer
++          case Some(s) => analyzer.kept[KeptChoice](s, _ ne NotKept) {
++            val a = answer
++            if (first.isEmpty || quiet.numeralsRead) ByNumerals else a
++          } match {
++            case ByNumerals if first.isEmpty => answer
++            case a => a
++          }
++        }
++        first.getOrElse(given.at(question, getStaticArgsFromApp(errorFactory.app).getOrElse(Nil)))
++    }
++  }
++
++  /**
++   * What a choice reads of a checked argument; None for one of which it may read
++   * more: a numeral coercion's number, an array literal, and an expression whose
++   * numerals convert where they stand, as a tuple or an if.
++   */
++  private def shapeOf(e: Expr): Option[ArgumentShape] = {
++    def value(t: Type) = ValueShape(t, retypable(e), NumeralConversion.counts(e))
++    def numeral(n: Expr): Option[NumeralShape] = getType(n).flatMap(t => n match {
++      case SIntLiteralExpr(SExprInfo(_, paren, _), text, v) => Some(NumeralShape(text, List(v), paren, t))
++      case SFloatLiteralExpr(SExprInfo(_, paren, _), text, i, n, b, p) =>
++        def big(k: Int) = _root_.java.math.BigInteger.valueOf(k)
++        Some(NumeralShape(text, List(i, n, big(b), big(p)), paren, t))
++      case _ => None
++    })
++    getType(e).flatMap(t => e match {
++      case _ if NumeralConversion.isNumeral(e) => numeral(e)
++      case SOpExpr(SExprInfo(_, paren, _), op, args) if foldedConstant(e) =>
++        val numerals = args.map(a => numeral(a match {
++          case c: CoercionInvocation => c.getArg
++          case _ => a
++        }).getOrElse(return None))
++        Some(ConstantShape(Some(ConstantNumerals(numerals, toListFromImmutable(op.getNewOverloadings).map(_.getUnambiguousName),
++                                                 toListFromImmutable(op.getStaticArgs), paren)), value(t)))
++      case _ if mayDefault(e) || e.isInstanceOf[ArrayElements] || coercions.isNumber(e) => None
++      case _ => Some(value(t))
++    })
++  }
++
+   /** The errors that this checker's log holds, in the order in which they came. */
+   private[typechecker] def noted: List[StaticError] = errors.errors.reverse
+ 
+   /**
+-   * The choice among the question's declarations, by this checker's rules;
+-   * `iargs` are the arguments as they are written. A checker made for it, whose
+-   * log only notes, meets the ties among a type's coercions.
++   * The choice among the question's declarations, by this checker's rules, and
++   * whether it read nothing but the question's shape; `iargs` are the arguments
++   * as they are written. A checker made for it, whose log only notes, meets the
++   * ties among a type's coercions.
+    */
+   private[typechecker] def choice(question: CallQuestion, iargs: List[Expr])
+-                                 (implicit errorFactory: ApplicationErrorFactory): Choice =
+-    declarationChoice(question, iargs).choose(question)
++                                 (implicit errorFactory: ApplicationErrorFactory): (Choice, Boolean) = {
++    val rules = new CheckerRules(question, iargs)
++    val choice = declarationChoice(rules).choose(question)
++    (choice, !rules.readAsWritten && noted.isEmpty)
++  }
+ 
+   /** The same choice only tried: None where it is no declaration, or a tie among coercions was met on the way. */
+   private[typechecker] def choiceIfAny(question: CallQuestion, iargs: List[Expr])
+                                       (implicit errorFactory: ApplicationErrorFactory): Option[Chosen] = {
+-    val dc = declarationChoice(question, iargs)
++    val dc = declarationChoice(new CheckerRules(question, iargs))
+     dc.trying(dc.choose(question))
+   }
+ 
+-  private def declarationChoice(question: CallQuestion, iargs: List[Expr])
+-                               (implicit errorFactory: ApplicationErrorFactory): DeclarationChoice = {
+-    object rules extends CallRules {
+-      private lazy val tryChecker = STypeCheckerFactory.makeTryChecker(Functionals.this)
+-      def applicable(pc: PreAppCandidate, expected: Option[Type], args: List[Either[Expr, FnExpr]],
+-                     operator: Option[Op], coerce: Boolean, promote: Option[List[StaticArg]]) =
+-        checkApplicable(pc, expected, args, operator, coerce, promote)
+-      def notApplicable(arrow: ArrowType, args: List[Either[Expr, FnExpr]]) = errorFactory.makeNotApplicableError(arrow, args)
+-      def converted(e: Expr, t: Type) = numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t))
+-      def placed(e: Expr, t: Type) = placedAt(e, t)
+-      def isFoldedConstant(e: Expr) = foldedConstant(e)
+-      def results(e: Expr) = resultLeaves(e)
+-      def isNumeral(e: Expr) = Functionals.this.isNumeral(e)
+-      def reading(es: List[Expr]) = numeralReading(es)
+-      def isRetypable(i: Int) =
+-        iargs.size == question.args.size && question.args(i).left.toOption.exists(retypable)
+-      def writesStaticArgs(i: Int) = Functionals.this.writesStaticArgs(iargs(i))
+-      def retyped(i: Int, expected: Type) = tryChecker.tryCheckExpr(iargs(i), Some(expected))
+-    }
++  private def declarationChoice(rules: CallRules): DeclarationChoice =
+     new DeclarationChoice(rules, traits, errors, NU.getSpan(current.ast).getFileName)(analyzer, coercions)
++
++  /** What this checker answers to a choice about the question's declarations and arguments. */
++  private class CheckerRules(question: CallQuestion, iargs: List[Expr])
++                            (implicit errorFactory: ApplicationErrorFactory) extends CallRules {
++    private lazy val tryChecker = STypeCheckerFactory.makeTryChecker(Functionals.this)
++
++    /** Whether the choice asked for an argument as it is written, checked again. */
++    var readAsWritten = false
++
++    def applicable(pc: PreAppCandidate, expected: Option[Type], args: List[Either[Expr, FnExpr]],
++                   operator: Option[Op], coerce: Boolean, promote: Option[List[StaticArg]]) =
++      checkApplicable(pc, expected, args, operator, coerce, promote)
++    def notApplicable(arrow: ArrowType, args: List[Either[Expr, FnExpr]]) = errorFactory.makeNotApplicableError(arrow, args)
++    def converted(e: Expr, t: Type) = numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t))
++    def placed(e: Expr, t: Type) = placedAt(e, t)
++    def isFoldedConstant(e: Expr) = foldedConstant(e)
++    def results(e: Expr) = resultLeaves(e)
++    def isNumeral(e: Expr) = Functionals.this.isNumeral(e)
++    def reading(es: List[Expr]) = numeralReading(es)
++    def isRetypable(i: Int) =
++      iargs.size == question.args.size && question.args(i).left.toOption.exists(retypable)
++    def writesStaticArgs(i: Int) = Functionals.this.writesStaticArgs(iargs(i))
++    def retyped(i: Int, expected: Type) = {
++      readAsWritten = true
++      tryChecker.tryCheckExpr(iargs(i), Some(expected))
++    }
+   }
+ 
+   /**
+@@ -2149,21 +2224,22 @@ trait Functionals { self: STypeChecker with Common =>
+         }
+       }
+ 
+-      // Make the intersection type of all the overloadings, its arrows in the
+-      // order of their declarations (declaredBefore).
+-      val byPlace = checkedOverloadings.sortWith(declaredBefore)
+-      val overloadingTypes = byPlace.map(_.getType.unwrap)
+-      val intersectionType = NF.makeMaybeIntersectionType(toJavaList(overloadingTypes))
+-      // val intersectionType = analyzer.meet(overloadingTypes)
+-      
+       // A reference to a generic function takes its static arguments from the
+       // arrow type that receives it. Any other reference keeps its overloadings
+       // in their order, which calls read, and takes its overloading type and
+       // schema, which name a reference with written static arguments in the
+-      // code, in the order of declarations.
+-      instantiatedReference(fn, checkedOverloadings, expected).getOrElse(
+-        addType(addOverloadings(addOverloadings(fn, byPlace, false), checkedOverloadings, true),
+-                intersectionType))
++      // code, in the order of declarations. These, and its type, the
++      // intersection of the overloadings' arrows in the order of their
++      // declarations (declaredBefore), are made once for the references to the
++      // same declarations.
++      instantiatedReference(fn, checkedOverloadings, expected).getOrElse {
++        val typed = analyzer.kept[FunctionalRef](("reference", checkedOverloadings), _ => true) {
++          val byPlace = checkedOverloadings.sortWith(declaredBefore)
++          addType(addOverloadings(addOverloadings(fn, byPlace, false), checkedOverloadings, true),
++                  NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
++        }
++        addType(withOverloadingsOf(fn, typed), getType(typed).get)
++      }
+     }
+ 
+     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala
+index 25703461c0..3cb1668fd2 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala
+@@ -300,9 +300,15 @@ object STypeEnv extends StaticEnvCompanion[Type] {
+       // Create the binding for each overloading of the function named f.
+       val unambiguousBindings = fns.map { fn =>
+ 
+-        // Create a lazy computation for the type of this overloading.
++        // Create a lazy computation for the type of this overloading, made
++        // once: a function without a declared return type has none until its
++        // body is checked.
+         val lazyType = new TypeThunk {
+-          def apply: Option[Type] = makeArrowFromFunctional(fn)
++          private var made: Option[Type] = None
++          def apply: Option[Type] = {
++            if (made.isEmpty) made = makeArrowFromFunctional(fn)
++            made
++          }
+         }
+ 
+         // Bind the unambiguous name of this overloading to its type.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
+index 5ee8efea43..f57b44a727 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/types/TypeAnalyzer.scala
+@@ -453,34 +453,36 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
+       }
+     }
+ 
+-  // The answers of a judgement on two types that is built on this analyzer's questions alone, as
+-  // the no-less-specific order of coercions is, by the judgement's name and the two types: an
+-  // answer is kept as dExc's is, marked if its computation read the context, shared through the
+-  // trait table if it read none, and not kept if the computation opened a size.
++  // The answers of a question that is built on this analyzer's questions alone, by the question,
++  // which holds everything else that the answer reads: an answer is kept as dExc's is, marked if its
++  // computation read the context, shared through the trait table if it read none, and not kept if the
++  // computation opened a size, or where `keeps` refuses it. So an answer ends with the check of the
++  // unit whose trait table this is.
+   private final val cacheAnswers = ProjectProperties.getBoolean("fortress.analyzer.answers.cache", true)
+-  private val answersMemo = new scala.collection.mutable.HashMap[(String, Type, Type), (Boolean, Boolean)]()
++  private val answersMemo = new scala.collection.mutable.HashMap[AnyRef, (AnyRef, Boolean)]()
+ 
+-  def answered(judgement: String, x: Type, y: Type)(compute: => Boolean): Boolean =
++  def kept[A <: AnyRef](question: AnyRef, keeps: A => Boolean)(compute: => A): A =
+     if (!cacheAnswers) compute
+-    else {
+-      val question = (judgement, x, y)
+-      answersMemo.get(question) match {
+-        case Some((v, contextual)) => if (contextual) traits.readContext(); v
+-        case None => traits.sharedAnswer(question) match {
+-          case null =>
+-            val before = traits.contextReads
+-            val opened = openedSizeCount
+-            val result = compute
+-            if (openedSizeCount == opened) {
+-              if (traits.contextReads != before) answersMemo += (question -> (result, true))
+-              else traits.shareAnswer(question, result)
+-            }
+-            result
+-          case shared => shared.booleanValue
+-        }
++    else answersMemo.get(question) match {
++      case Some((v, contextual)) => if (contextual) traits.readContext(); v.asInstanceOf[A]
++      case None => traits.sharedAnswer(question) match {
++        case null =>
++          val before = traits.contextReads
++          val opened = openedSizeCount
++          val result = compute
++          if (openedSizeCount == opened && keeps(result)) {
++            if (traits.contextReads != before) answersMemo += (question -> (result, true))
++            else traits.shareAnswer(question, result)
++          }
++          result
++        case shared => shared.asInstanceOf[A]
+       }
+     }
+ 
++  /** The answer of a judgement on two types, as the no-less-specific order of coercions is, kept by its name and the types. */
++  def answered(judgement: String, x: Type, y: Type)(compute: => Boolean): Boolean =
++    kept[_root_.java.lang.Boolean]((judgement, x, y), _ => true)(compute).booleanValue
++
+   /*
+    * Given two types x and y this method computes the constraints
+    * under which x and y do not exclude one another. For example if
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala
+index 4f27741969..e9cce0484d 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SExprUtil.scala
+@@ -150,6 +150,17 @@ object SExprUtil {
+       
+   }
+ 
++  /** The reference with the overloadings of another of its name, their overloading type and their schema. */
++  def withOverloadingsOf(fnRef: FunctionalRef, other: FunctionalRef): FunctionalRef = {
++    val overs = toListFromImmutable(other.getNewOverloadings)
++    val (typ, schema) = (toOption(other.getOverloadingType), toOption(other.getOverloadingSchema))
++    fnRef match {
++      case SFnRef(a, b, c, d, e, f, _, _, _) => SFnRef(a, b, c, d, e, f, overs, typ, schema)
++      case SOpRef(a, b, c, d, e, f, _, _, _) => SOpRef(a, b, c, d, e, f, overs, typ, schema)
++      case _ => NI.nyi()
++    }
++  }
++
+   /**
+    * Replaces the static args in a FunctionalRef with the given ones, but only
+    * if the FunctionalRef didn't already have any.
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index 082d1e87c4..d9045a08fb 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -1540,8 +1540,7 @@ object STypesUtil {
+         // Get the dynamically applicable overloadings. Any time this method is
+         // called, the candidates would have been created with corresponding
+         // Overloading nodes; so use those instead of the ones on fn.
+-        val pruned = pruneMethodCandidates(candidates, sma)
+-        val applicable = if (skipOverloads)  Nil else pruned.flatMap { c =>
++        def applicable = if (skipOverloads) Nil else pruneMethodCandidates(candidates, sma).flatMap { c =>
+           c.overloading.flatMap { o =>
+             isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
+           }
+@@ -1550,18 +1549,21 @@ object STypesUtil {
+         // overloadings: it dispatches at the assumed type.  A call whose chosen
+         // declaration takes static arguments reaches the plain declarations below
+         // it, as any other call does.
+-        val overloadings =
+-          if (skipOverloads || sma.args.exists(assumesType)) applicable
+-          else reachedOverloadings(fn, applicable, bestArrow)
++        val assumed = sma.args.exists(assumesType)
++        def filtered = addOverloadings(fn, if (skipOverloads || assumed) applicable
++                                           else reachedOverloadings(fn, applicable, bestArrow), skipOverloads)
++
++        // They depend on the reference's declarations and on the candidates'
++        // instances alone, so they are found once for the calls that are alike.
++        val overloaded =
++          if (skipOverloads) filtered
++          else withOverloadingsOf(fn, analyzer.kept[FunctionalRef](
++                 ("applicand", toListFromImmutable(fn.getNewOverloadings),
++                  candidates.map(c => (c.arrow, c.sargs, c.overloading)), assumed), _ => true)(filtered))
+ 
+         // Add in the filtered overloadings, the inferred static args,
+         // and the statically most applicable arrow to the fn.
+-
+-        addType(
+-          addStaticArgs(
+-            addOverloadings(fn, overloadings, skipOverloads),
+-            unliftedSargs),
+-          bestArrow)
++        addType(addStaticArgs(overloaded, unliftedSargs), bestArrow)
+ 
+       case _ if !bestSargs.isEmpty =>
+         NI.nyi("No place to put inferred static args in application.")
+-- 
+2.43.0
+

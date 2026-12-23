@@ -1,0 +1,533 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 18:08:38 +0000
+Subject: [PATCH 1/5] A compile gives what it gives in a JVM of its own: ten
+ kinds of state no longer reach the next compile
+
+Each has a test that was red before (NeighbourCompilesJUTest). Kept from one compile to the next in one JVM were: the
+errors of the variance checker; the Java classes that a program imports, a refused one among them (R-1299), and which
+of their wrappers were written; the switches of the command before, walk's or the natives' rewrite (R-882); the stream
+of Scala's println; the headers of another component's classes, by the class's name; and the number of a fresh static
+parameter. The order of the methods in the checker's notes, of an overloaded name's types in the analyzed tree, and of
+the names in the code generator's refusal of an overloading came from identity hashes; it is now the order of the
+declarations, or of the names. Edits the original tree.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../src/com/sun/fortress/Shell.java           |   5 +
+ .../sun/fortress/compiler/OverloadSet.java    |  11 +-
+ .../compiler/codegen/CodeGenClassWriter.java  |   2 +-
+ .../compiler/codegen/ManglingClassWriter.java |  11 +-
+ .../codegen/NeighbourCompilesJUTest.java      | 220 ++++++++++++++++++
+ .../compiler/phases/TypeCheckPhase.java       |   1 +
+ .../sun/fortress/repository/ForeignJava.java  |  11 +-
+ .../typechecker/AbstractMethodChecker.scala   |  20 +-
+ .../typechecker/VarianceChecker.scala         |   9 +-
+ .../typechecker/impls/Functionals.scala       |  11 +-
+ .../typechecker/staticenv/STypeEnv.scala      |   3 +-
+ .../fortress/scala_src/useful/SNodeUtil.scala |   3 +-
+ .../scala_src/useful/STypesUtil.scala         |  15 ++
+ 13 files changed, 293 insertions(+), 29 deletions(-)
+ create mode 100644 ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java
+
+diff --git a/ProjectFortress/src/com/sun/fortress/Shell.java b/ProjectFortress/src/com/sun/fortress/Shell.java
+index ff8212c262..c18a24ffd1 100644
+--- a/ProjectFortress/src/com/sun/fortress/Shell.java
++++ b/ProjectFortress/src/com/sun/fortress/Shell.java
+@@ -101,6 +101,7 @@ public final class Shell {
+     private static GraphRepository specificRepository(Path p, CacheBasedRepository cache ) throws IOException {
+         // The compiled path rewrites a builtinPrimitive body naming a helper at the parse; walk loads it itself.
+         com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(cache != interpreterCache);
++        if (cache != interpreterCache) com.sun.fortress.repository.ForeignJava.startCompile();
+         GraphRepository fr = new GraphRepository( p, cache );
+         CURRENT_INTERPRETER_REPOSITORY = fr;
+         return fr;
+@@ -407,6 +408,10 @@ public final class Shell {
+             Throwable {
+         int return_code = 0;
+ 
++        // A command finds the switches as it finds them in a new JVM, whatever command ran before it in this one.
++        compileProperties = new CompileProperties();
++        com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(false);
++
+         // Now match the assembled string.
+         try {
+             String what = tokens[0];
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+index 2f6456cd8f..131ab12c25 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadSet.java
+@@ -473,18 +473,19 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
+             atOrBelow.put(pofuns[fi], i);
+         }
+ 
+-        TaggedFunctionName nameTemp = pofuns[0].x;
+         List<TopSortItemImpl<TaggedFunctionName>> specificFirst;
+         try {
+             specificFirst = TopSort.prioritized(Arrays.asList(pofuns), ARM_ORDER);
+         } catch (CycleInRelation ex) {
+ 
+-	    for (int fi = 0; fi < pofuns.length; fi++) {
+-		System.out.println("# " + pofuns[fi].x);
+-	    }
++            // By their names: the set's own order is by identity hashes, which depend on all that the JVM did.
++            List<String> members = new ArrayList<String>();
++            for (TopSortItemImpl<TaggedFunctionName> f : pofuns) members.add(f.x.toString());
++            Collections.sort(members);
++            for (String member : members) System.out.println("# " + member);
+             throw new CompilerBug(
+ "Likely bug in static analysis, apparently malformed overload set not rejected for\n" +
+-nameTemp + "\n" +
++members.get(0) + "\n" +
+ "Probable cause is a functional method and top level function with same signature.", ex);
+         }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+index 3f3dd1ce20..68e9294692 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+@@ -79,7 +79,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+         this.jos = jos;
+         this.isRoot = true;
+         this.pending = new ArrayList<Held>();
+-        clearPending();   // the files of a compile that stopped before its jar closed
++        startJar();
+         if (jos==null) throw new Error("CodeGenClassWriter: null JarOutputStream to constructor");
+     }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+index 3787857dec..524eba159a 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+@@ -48,8 +48,8 @@ public class ManglingClassWriter extends ClassVisitor {
+      * ASM's own answer loads both classes; this one loads none.  It reads each class's header,
+      * its access, superclass and interfaces, from the first of:
+      *   - the class under construction, as its visit gives it;
+-     *   - every class that a writer of this JVM has begun, the code generator's and the class
+-     *     loader's alike, as its visit gave it (WRITTEN);
++     *   - every class that a writer has begun, the class loader's since the JVM started, the code
++     *     generator's since the jar that it writes started, as its visit gave it (WRITTEN);
+      *   - the class's file: in the jar being written (PENDING), in the bytecode cache's jar of
+      *     its component, or on the class path;
+      *   - for a name that the class loader stamps from a template, the template's header put
+@@ -214,8 +214,11 @@ public class ManglingClassWriter extends ClassVisitor {
+         PENDING.remove(file);
+     }
+ 
+-    static void clearPending() {
+-        PENDING.clear();
++    /** A jar starts: of the other components' classes, the registry knows what their jars hold now. */
++    static void startJar() {
++        PENDING.clear();   // also the files of a compile that stopped before its jar closed
++        WRITTEN.clear();
++        READ.clear();
+     }
+ 
+     private static class FortressClassWriter extends ClassWriter {
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java
+new file mode 100644
+index 0000000000..ce769d86de
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/NeighbourCompilesJUTest.java
+@@ -0,0 +1,220 @@
++package com.sun.fortress.compiler.codegen;
++
++import java.io.ByteArrayOutputStream;
++import java.io.File;
++import java.io.FileWriter;
++import java.io.PrintStream;
++import java.util.Enumeration;
++import java.util.Map;
++import java.util.TreeMap;
++import java.util.jar.JarEntry;
++import java.util.jar.JarFile;
++
++import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.useful.TestCaseWrapper;
++
++/** A compile gives what it gives in a JVM of its own, whatever the JVM compiled before it: the same exit code, messages and class files. */
++public class NeighbourCompilesJUTest extends TestCaseWrapper {
++
++    private File dir;
++
++    protected void setUp() throws Exception {
++        com.sun.fortress.Shell.useCompilerLibraries();
++        dir = new File(System.getProperty("java.io.tmpdir"), "NeighbourCompilesJUTest-" + System.nanoTime()).getCanonicalFile();
++        assertTrue("a scratch folder for the programs", dir.mkdirs());
++    }
++
++    private File write(String name, String source) throws Exception {
++        File f = new File(dir, name);
++        f.getParentFile().mkdirs();
++        FileWriter w = new FileWriter(f);
++        w.write(source);
++        w.close();
++        return f;
++    }
++
++    private static String program(String name, String rest) {
++        return "component " + name + "\nexport Executable\n" + rest + "end\n";
++    }
++
++    private static final String RUN = "run(): () = println(\"PASS\")\n";
++
++    /** What the command prints, after its exit code. */
++    private static String command(String... tokens) throws Throwable {
++        PrintStream out = System.out, err = System.err;
++        ByteArrayOutputStream said = new ByteArrayOutputStream();
++        PrintStream to = new PrintStream(said, true, "UTF-8");
++        int rc;
++        System.setOut(to);
++        System.setErr(to);
++        try {
++            rc = com.sun.fortress.Shell.subMain(tokens);
++        } finally {
++            System.setOut(out);
++            System.setErr(err);
++        }
++        return rc + ":" + said.toString("UTF-8");
++    }
++
++    private static String compile(File src) throws Throwable {
++        return command("compile", src.getPath());
++    }
++
++    private static File jar(String component) {
++        return new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar");
++    }
++
++    /** The component's entries in the analyzed cache, whatever the rule for the rest of their names. */
++    private static File[] entries(final String component, final String kind) {
++        return new File(ProjectProperties.ANALYZED_CACHE_DIR).listFiles((dir, name) -> name.startsWith(component + "-") && name.endsWith(kind));
++    }
++
++    /** The component compiled anew: its exit code, its messages and its jar's files. */
++    private static Map<String, String> made(File src) throws Throwable {
++        String component = src.getName().replace(".fss", "");
++        for (File entry : entries(component, "")) entry.delete();
++        jar(component).delete();
++        Map<String, String> files = new TreeMap<String, String>();
++        files.put("", compile(src));
++        if (jar(component).length() == 0) return files;
++        JarFile jar = new JarFile(jar(component));
++        try {
++            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
++                JarEntry e = es.nextElement();
++                files.put(e.getName(), new String(jar.getInputStream(e).readAllBytes(), "ISO-8859-1"));
++            }
++        } finally {
++            jar.close();
++        }
++        return files;
++    }
++
++    private static void assertSame(Map<String, String> before, Map<String, String> after) {
++        assertEquals("the compile's exit code and messages", before.get(""), after.get(""));
++        assertEquals("the files of the jar", before.keySet().toString(), after.keySet().toString());
++        for (String name : before.keySet())
++            assertTrue("the bytes of " + name, before.get(name).equals(after.get(name)));
++    }
++
++    public void testARefusedVarianceAnnotation() throws Throwable {
++        File good = write("NbInvariant.fss", program("NbInvariant", RUN));
++        Map<String, String> before = made(good);
++        String refused = compile(write("NbSink.fss", program("NbSink",
++            "trait Sink[\\covariant T\\]\n  put(x: T): ZZ32 = 3\nend\n" + RUN)));
++        assertTrue("the refusal of the neighbour: " + refused, refused.contains("appears in a contravariant position"));
++        assertSame(before, made(good));
++    }
++
++    private static String imports(String name, String method) {
++        return "component " + name + "\nimport java com.sun.fortress.compiler.codegen.{" + method + " => jUsed}\n" +
++               "export Executable\n" + RUN + "end\n";
++    }
++
++    public void testARefusedJavaImport() throws Throwable {
++        String refused;
++        try {
++            refused = compile(write("NbJavaBad.fss", imports("NbJavaBad", "NbRefusedHelper.over")));
++        } catch (Throwable t) {
++            refused = t.toString();
++        }
++        assertFalse("the neighbour is refused: " + refused, refused.startsWith("0:"));
++        assertEquals("a program that imports another class of the package", "0:", compile(write("NbJavaGood.fss", imports("NbJavaGood", "NbTakenHelper.twice"))));
++    }
++
++    public void testTheWrappersOfAJavaImport() throws Throwable {
++        File src = write("NbWrapped.fss", imports("NbWrapped", "NbTakenHelper.twice"));
++        File wrapper = new File(ProjectProperties.NATIVE_WRAPPER_CACHE_DIR, "native/com/sun/fortress/compiler/codegen/NbTakenHelper.class");
++        assertEquals("the compile", "0:", made(src).get(""));
++        assertTrue("the wrapper that the compile writes: " + wrapper, wrapper.delete());
++        made(src);
++        assertTrue("the wrapper that the same compile writes later in the JVM: " + wrapper, wrapper.isFile());
++    }
++
++    public void testTheSwitchesOfAnotherCommand() throws Throwable {
++        File src = write("NbCovariant.fss", program("NbCovariant",
++            "trait Sink[\\covariant T\\]\n  put(x: T): ZZ32 = 3\nend\n" + RUN));
++        Map<String, String> before = made(src);
++        assertTrue("the refusal alone: " + before.get(""), before.get("").contains("appears in a contravariant position"));
++        command("walk");
++        assertSame(before, made(src));
++    }
++
++    public void testTheNotesOfARefusedObject() throws Throwable {
++        String source = program("NAME", "trait Named\n  named(): String\nend\nobject NbNameless extends Named end\n" + RUN);
++        compile(write("NbNotedFirst.fss", source.replace("NAME", "NbNotedFirst")));
++        String said = compile(write("NbNoted.fss", source.replace("NAME", "NbNoted")));
++        assertTrue("the refusal: " + said, said.contains("has no concrete implementation in the object NbNameless"));
++        assertTrue("the notes before it: " + said, said.contains("This domain: ()"));
++    }
++
++    /** The notes name fresh static parameters, and the methods in the order of their declarations. */
++    public void testTheNotesOfARefusedGenericMethod() throws Throwable {
++        File src = write("NbPairs.fss", program("NbPairs",
++            "trait Side end\nobject Ping extends Side end\nobject Pong extends Side end\n" +
++            "trait Joins\n  g(self, x: Side, y: Side): ZZ32\nend\n" +
++            "object Joiner extends Joins\n  g[\\T extends Side\\](self, x: Ping, y: T): ZZ32 = 1\n  g(self, x: Pong, y: Ping): ZZ32 = 2\n" +
++            "  h(self, x: Ping): ZZ32 = 3\nend\n" + RUN));
++        compile(src);
++        String said = compile(src);
++        assertTrue("the refusal: " + said, said.contains("has no concrete implementation in the object Joiner"));
++        for (int k = 0; k < 6; k++) assertEquals("the same compile again", said, compile(src));
++    }
++
++    /** The code generator refuses two declarations of one operator at the same parameter types, and names both. */
++    public void testTheNamesOfARefusedOverloading() throws Throwable {
++        write("NbExcept.fsi", "api NbExcept\ntrait Pm comprises { Pm1 } end\nobject Pm1 extends Pm end\nopr -(x: Pm, y: Pm): ZZ32\nend\n");
++        File src = write("NbExceptUse.fss", "component NbExceptUse\nimport NbExcept.{...} except { opr - }\nexport Executable\n" +
++            "opr -(x: Pm, y: Pm): ZZ32 = 2\nrun(): () = println(Pm1 - Pm1)\nend\n");
++        String said = compile(src);
++        assertTrue("the refusal: " + said, said.contains("malformed overload set"));
++        for (int k = 0; k < 12; k++) assertEquals("the same compile again", said, compile(src));
++    }
++
++    /** One of the arrows of an overloaded name has no place of its own, that of no parameters. */
++    public void testTheOrderOfAnOverloadedNamesTypes() throws Throwable {
++        write("NbArityOne.fsi", "api NbArityOne\nh(x: Any): String\nend\n");
++        File src = write("NbArities.fss", "component NbArities\nimport NbArityOne.{ h }\nexport Executable\n" +
++            "h(x: ZZ32, y: ZZ32): String = \"two\"\nh(): String = \"none\"\n" +
++            "run(): () = do\n  a: Any = 3\n  println(h(a))\n  println(h())\nend\nend\n");
++        String first = tree(src);
++        for (int k = 0; k < 12; k++) assertEquals("the analyzed tree of the same compile again", first, tree(src));
++    }
++
++    private static String tree(File src) throws Throwable {
++        assertEquals("the compile", "0:", made(src).get(""));
++        File[] trees = entries(src.getName().replace(".fss", ""), ".tfs");
++        assertEquals("the trees of the component", 1, trees.length);
++        return new String(java.nio.file.Files.readAllBytes(trees[0].toPath()), "UTF-8");
++    }
++
++    public void testTheParseAfterACompile() throws Throwable {
++        File src = write("NbMisspelt.fss", program("NbMisspelt",
++            "f(x: ZZ32): ZZ32 = builtinPrimitive(\"com.sun.fortress.nativeHelpers.simpleIntArith.intNegg\")\n" + RUN));
++        com.sun.fortress.compiler.BuiltinPrimitiveRewriter.setEnabled(false);
++        String before = command("parse", src.getPath());
++        compile(write("NbAny.fss", program("NbAny", RUN)));
++        assertEquals("what the parse says", before, command("parse", src.getPath()));
++    }
++
++    /** The headers of another component's classes are those that its jar holds now, not those that the JVM wrote. */
++    public void testTheClassesOfAComponentWhoseJarIsGone() throws Throwable {
++        write("NbHeads.fsi", "api NbHeads\n  object NbLeft end\n  object NbRight end\nend\n");
++        File heads = write("NbHeads.fss", "component NbHeads\nexport NbHeads\nobject NbLeft end\nobject NbRight end\nend\n");
++        File src = write("NbJoin.fss", "component NbJoin\nimport NbHeads.{...}\nexport Executable\n" +
++            "use(x: Any): () = ()\npick(b: Boolean): () = do\n  if b then\n    l: NbLeft = NbLeft\n    use(l)\n    use(l)\n  else\n" +
++            "    r: NbRight = NbRight\n    use(r)\n    use(r)\n  end\n  println(\"PASS\")\nend\nrun(): () = pick(true)\nend\n");
++        Map<String, String> before = made(src);
++        assertEquals("the compile of the other component", "0:", compile(heads));
++        assertTrue(jar("NbHeads").delete());
++        assertSame(before, made(src));
++    }
++}
++
++/** A class that no Fortress program can import: no Fortress type stands for it. */
++class NbRefusedHelper {
++    public static NbRefusedHelper over(NbRefusedHelper x) { return x; }
++}
++
++class NbTakenHelper {
++    public static int twice(int x) { return 2 * x; }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java b/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java
+index f9d2b19f45..9ecd878a4e 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/phases/TypeCheckPhase.java
+@@ -32,6 +32,7 @@ public class TypeCheckPhase extends Phase {
+     public AnalyzeResult execute() throws StaticError {
+         Debug.debug(Debug.Type.FORTRESS, 1, "Start phase TypeCheck");
+         AnalyzeResult previous = parentPhase.getResult();
++        com.sun.fortress.scala_src.useful.SNodeUtil.startFreshNames();
+ 
+         IndexBuilder.ApiResult apiIndex = IndexBuilder.buildApis(previous.apiIterator(), this.env, lastModified);
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java b/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java
+index 31ec636e8f..36a67225e5 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ForeignJava.java
+@@ -42,7 +42,16 @@ import java.util.*;
+ 
+ public class ForeignJava {
+ 
+-    public static final ForeignJava only = new ForeignJava();
++    /** What the compile that runs imports from Java. */
++    public static ForeignJava only = new ForeignJava();
++
++    /**
++     * A compile starts with nothing imported from Java.  The api of a Java package holds what the units of one compile
++     * import from it, and a compile writes the wrappers of what it imports.
++     */
++    public static void startCompile() {
++        only = new ForeignJava();
++    }
+ 
+     private ForeignJava() {
+         
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+index 77d2c32cc4..8e28589280 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+@@ -91,10 +91,13 @@ class AbstractMethodChecker(component: ComponentIndex,
+       case (meth, str, _) => makeArrowWithoutSelfFromFunctional(meth).map(_ => str.replaceIn(domainApart(meth))) })
+     // traceObjectDeclMethods(od, methods)
+     val tsa = new TypeSchemaAnalyzer()(typeAnalyzer)
+-    val concreteMethods = methods.secondSet.filter(x => x match { case (meth, _, tt) => 
+-      !isAbstractMethod(meth, tt)}).toList
++    // In the order of their declarations, as the errors and the notes below give them.
++    val byPlace = methods.secondSet.toList.sortWith((x, y) =>
++      declaredBefore(x._1, y._1) || (!declaredBefore(y._1, x._1) && x._3.toString.compareTo(y._3.toString) < 0))
++    val concreteMethods = byPlace.filter(x => x match { case (meth, _, tt) => 
++      !isAbstractMethod(meth, tt)})
+     // For each abstract method, check to see whether it is covered by one or more concrete definitions.
+-    for ((meth, str, tt) <- methods.secondSet) {
++    for ((meth, str, tt) <- byPlace) {
+       if (isAbstractMethod(meth, tt)) {
+         val thisDomain = str.replaceIn(domainApart(meth))
+ 	val relevantConcreteMethods = concreteMethods.filter(x => x match { case (meth2, _, _) =>
+@@ -105,12 +108,13 @@ class AbstractMethodChecker(component: ComponentIndex,
+         val domainList = moreSpecificConcreteMethodsAndDomains.map(x => x match { case (concMeth, domain) => domain }).toList
+         val domainUnion = domainList.fold(BOTTOM)(tsa.joinED)
+         if (!tsa.subtypeED(thisDomain, domainUnion) && !coveredByParts(thisDomain, domainList)) {
+-	  println("\nThis domain: " + thisDomain)
+-	  println("Concrete methods and domains: " + concreteMethodsAndDomains)
+-	  println("More specific concrete methods and domains: " + moreSpecificConcreteMethodsAndDomains)
+-	  println("Domain union of " + domainList + " is " + domainUnion)
++	  // Not Scala's println, which keeps the stream that System.out was at its first use in the JVM.
++	  System.out.println("\nThis domain: " + thisDomain)
++	  System.out.println("Concrete methods and domains: " + concreteMethodsAndDomains)
++	  System.out.println("More specific concrete methods and domains: " + moreSpecificConcreteMethodsAndDomains)
++	  System.out.println("Domain union of " + domainList + " is " + domainUnion)
+ 	  // GLS 5/30/12 The following println produces a lousy message because the bounds of any method type parameters are not printed, and that matters.
+-  	  println("Domain " + thisDomain + " is not a subtype of " + domainUnion)
++  	  System.out.println("Domain " + thisDomain + " is not a subtype of " + domainUnion)
+ 	  error(NU.getSpan(od),
+ 		"The inherited abstract method " + meth.asInstanceOf[HasSelfType].ast + " from the trait " + tt +
+ 		"\n    has no concrete implementation in the object " + tth.getName +
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/VarianceChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/VarianceChecker.scala
+index 3cb418ecaa..43873a75e8 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/VarianceChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/VarianceChecker.scala
+@@ -44,8 +44,13 @@ import com.sun.fortress.exceptions.TypeError
+  *
+  */
+ object VarianceChecker {
++  /** The errors of this component's variance annotations. */
++  def run(ast: Component): ArrayList[StaticError] = new VarianceChecker().check(ast)
++}
+ 
+- val errors = new ArrayList[StaticError]()
++private class VarianceChecker {
++
++ private val errors = new ArrayList[StaticError]()
+  private def error(s:String, n:Node) = errors.add(TypeError.make(s,n))
+ 
+  private def scan[T](l: List[T],P: T => Boolean): Boolean = (true /: l) (_ && P(_))
+@@ -54,7 +59,7 @@ object VarianceChecker {
+  * @param ast
+  * @return
+  */
+-def run(ast: Component) = {
++private def check(ast: Component): ArrayList[StaticError] = {
+ 
+    val decls = scalaify(ast.getDecls()).asInstanceOf[List[Decl]]
+    val b = scan(decls,verifyTrait)
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+index 1ec9914b16..1b94f4c1bf 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala
+@@ -2792,13 +2792,12 @@ trait Functionals { self: STypeChecker with Common =>
+       // val intersectionType = analyzer.meet(overloadingTypes)
+       
+       // A reference to a generic function takes its static arguments from the
+-      // arrow type that receives it. Any other reference keeps its overloadings
+-      // in their order, which calls read, and takes its overloading type and
+-      // schema, which name a reference with written static arguments in the
+-      // code, in the order of declarations.
++      // arrow type that receives it. Any other reference takes its overloadings,
++      // which calls read, and its overloading type and schema, which name a
++      // reference with written static arguments in the code, in the order of
++      // declarations.
+       instantiatedReference(fn, checkedOverloadings, expected).getOrElse(
+-        addType(addOverloadings(addOverloadings(fn, byPlace, false), checkedOverloadings, true),
+-                intersectionType))
++        addType(addOverloadings(fn, byPlace, false), intersectionType))
+     }
+ 
+     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala
+index 25703461c0..b2be242786 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/STypeEnv.scala
+@@ -295,7 +295,8 @@ object STypeEnv extends StaticEnvCompanion[Type] {
+     // Collect all bindings found among all these functions.
+     functions.flatMap { nameAndFunctions =>
+       val (f, fnsSet) = nameAndFunctions
+-      val fns = fnsSet.toList
++      // In the order of their declarations: the set's own is by identity hashes, which depend on all that the JVM did.
++      val fns = if (fnsSet.size < 2) fnsSet.toList else fnsSet.toList.sortWith(declaredBefore(_, _))
+ 
+       // Create the binding for each overloading of the function named f.
+       val unambiguousBindings = fns.map { fn =>
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala
+index 96ee5d49a2..9a801dabc5 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala
+@@ -338,8 +338,9 @@ object SNodeUtil {
+     makeFreshNameHelper(tempId, y => !env.contains(y))
+   }
+   
+-  /** Counter used for generating fresh names. */
++  /** Counter used for generating fresh names. A message can show one, so a unit's check starts at the first. */
+   private var freshNameCounter = 1
++  def startFreshNames(): Unit = freshNameCounter = 1
+   
+   /**
+    * Helper for the companion method that takes in an arbitrary predicate
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index 082d1e87c4..bfe2d4052b 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -59,6 +59,21 @@ import java.util.Collections;
+ 
+ object STypesUtil {
+ 
++  /**
++   * Whether f is declared before g: by the name of its file without the folder, then by its line and column, then by
++   * its printed form.  It reads no identity hash.
++   */
++  def declaredBefore(f: Functional, g: Functional): Boolean = {
++    val a = f.getSpan
++    val b = g.getSpan
++    var c = if (a.getFileName == b.getFileName) 0
++            else new java.io.File(a.getFileName).getName.compareTo(new java.io.File(b.getFileName).getName)
++    if (c == 0) c = Integer.compare(a.getBegin.getLine, b.getBegin.getLine)
++    if (c == 0) c = Integer.compare(a.getBegin.column, b.getBegin.column)
++    if (c == 0) c = f.toString.compareTo(g.toString)
++    c < 0
++  }
++
+   final val debugInheritedMethods = false
+   
+   // Make sure we don't infinitely explore supertraits that are cyclic

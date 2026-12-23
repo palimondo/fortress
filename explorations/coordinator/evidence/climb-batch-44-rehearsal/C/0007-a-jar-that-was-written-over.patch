@@ -1,0 +1,152 @@
+From 89ead0ce810c175ca925a1b8b690ad92e5e1ead7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:11:48 +0000
+Subject: [PATCH 7/8] A jar that something wrote over is made again
+
+A component's name in bytecode_cache leads to the entry, so a tool that writes to the name writes into the store. The jar's
+fingerprint says by its last line what came out, and a compile or a link that finds another content makes the jar again.
+Edits the original tree.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../fortress/repository/ComponentCode.java    | 14 ++--------
+ .../repository/ComponentStoreJUTest.java      | 28 +++++++++++++++++--
+ .../sun/fortress/repository/Fingerprint.java  | 24 ++++++++++++----
+ 3 files changed, 47 insertions(+), 19 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java
+index 9358ecaeb1..1b1ef3b290 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentCode.java
+@@ -12,7 +12,6 @@ import java.nio.file.StandardCopyOption;
+ import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.List;
+-import java.util.jar.JarFile;
+ 
+ /**
+  * The code of components.  Each component's code is a jar in the store beside its tree, which never changes.  The folder
+@@ -43,22 +42,15 @@ public final class ComponentCode {
+         return new File(ProjectProperties.ANALYZED_CACHE_DIR, NamingCzar.deCaseName(name) + ".jar");
+     }
+ 
+-    /** Whether the store has this code, whole. */
++    /** Whether the store has this code, as it was made.  A component's name leads to it, so that a tool can write over it. */
+     static boolean has(TaggedApiName name) {
+-        File f = entry(name);
+-        if (!f.exists()) return false;
+-        try {
+-            new JarFile(f).close();
+-            return true;
+-        } catch (IOException e) {
+-            return false;   // damaged since it was made
+-        }
++        return Fingerprint.holds(entry(name));
+     }
+ 
+     /** Puts the code that was made for the component into the store, and lets the component's name mean it. */
+     static void keep(APIName component, Fingerprint madeFrom) throws IOException {
+         TaggedApiName name = madeFrom.name(component);
+-        madeFrom.writeBeside(entry(name));
++        madeFrom.writeBeside(entry(name), inTheMaking(component));
+         Files.move(inTheMaking(component).toPath(), entry(name).toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+         bind(component, name);
+         StoreSweep.sweep(ProjectProperties.ANALYZED_CACHE_DIR, component);
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+index d619ab52cb..b26b11ae45 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+@@ -270,10 +270,10 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
+             assertTrue("changed: " + e.getKey(), Arrays.equals(e.getValue(), Files.readAllBytes(e.getKey().toPath())));
+         for (File f : store("CacheNamed").keySet()) {
+             if (!f.getName().endsWith(".fingerprint")) continue;
+-            byte[] text = Files.readAllBytes(f.toPath());
+-            String hash = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(text));
++            // The lines of what it was made from give the name; a jar's last line says what came out.
++            String lines = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).replaceFirst("(?m)^content .*\n\\z", "");
++            String hash = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(lines.getBytes(StandardCharsets.UTF_8)));
+             assertTrue("the name of " + f, hash.startsWith(f.getName().replaceAll(".*-([0-9a-f]{20})\\..*", "$1")));
+-            String lines = new String(text, StandardCharsets.UTF_8);
+             for (String line : new String[] { "unit CacheNamed.fss", "compiler ", "library CompilerLibrary ",
+                                               "source CacheNamed.fss ", "source CompilerBuiltin.fsi ", "source Executable.fsi " })
+                 assertTrue("the line " + line + " in " + lines, ("\n" + lines).contains("\n" + line));
+@@ -288,6 +288,28 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
+         return found;
+     }
+ 
++    public void testAJarThatSomethingWroteOverIsMadeAgain() throws Throwable {
++        File src = program(folder("over"), "CacheOver", "one");
++        compiles("of the first text", src);
++        byte[] old = Files.readAllBytes(jar("CacheOver").toPath());
++        program(src.getParentFile(), "CacheOver", "two");
++        compiles("of the second text", src);
++        // As "cat old.jar > CacheOver.jar" does: through the link, into the store.
++        Files.write(jar("CacheOver").toPath(), old);
++        prints("written over", "one", "CacheOver");
++        compiles("over the other jar", src);
++        prints("after a compile", "two", "CacheOver");
++        // One byte changed, the size and the date as they were.
++        byte[] bytes = Files.readAllBytes(jar("CacheOver").toPath());
++        bytes[bytes.length / 2] ^= 1;
++        FileTime made = Files.getLastModifiedTime(jar("CacheOver").toPath());
++        Files.write(jar("CacheOver").toPath(), bytes);
++        Files.setLastModifiedTime(jar("CacheOver").toPath(), made);
++        compiles("over a jar of the same size and date", src);
++        assertFalse("the changed jar is still there", Arrays.equals(bytes, Files.readAllBytes(jar("CacheOver").toPath())));
++        prints("after another compile", "two", "CacheOver");
++    }
++
+     public void testATextThatComesBackIsNotCompiledAgain() throws Throwable {
+         File src = program(folder("back"), "CacheBack", "one");
+         compiles("of the first text", src);
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/Fingerprint.java b/ProjectFortress/src/com/sun/fortress/repository/Fingerprint.java
+index 86e9ec8d7a..9923691461 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/Fingerprint.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/Fingerprint.java
+@@ -16,12 +16,12 @@ import java.util.List;
+ 
+ /**
+  * What an entry of the store was made from, one line for each thing.  The entry's name holds the hash of these lines, so an
+- * entry of that name is the one that would be made again now.  The lines lie beside the entry, to be read: nothing in the
+- * store is judged by them.
++ * entry of that name is the one that would be made again now.  The lines lie beside the entry, to be read.  Beside a jar one
++ * line more says what came out, by its hash: a jar that something wrote over since is made again.
+  */
+ final class Fingerprint {
+ 
+-    private static final String SUFFIX = ".fingerprint";
++    private static final String SUFFIX = ".fingerprint", CONTENT = "content ";
+     private static final int LENGTH = 20;
+ 
+     private final List<String> lines;
+@@ -54,10 +54,24 @@ final class Fingerprint {
+     }
+ 
+     void writeBeside(File entry) throws IOException {
+-        WholeFile.write(new File(entry.getPath() + SUFFIX), text());
++        WholeFile.write(beside(entry), text());
+     }
+ 
+-    static File beside(File entry) {
++    /** The same, for an entry that will hold what the file made holds now. */
++    void writeBeside(File entry, File made) throws IOException {
++        WholeFile.write(beside(entry), text() + CONTENT + of(made) + "\n");
++    }
++
++    /** Whether the entry is there and holds what its maker put into it. */
++    static boolean holds(File entry) {
++        try {
++            return Files.readString(beside(entry).toPath()).endsWith("\n" + CONTENT + of(entry) + "\n");
++        } catch (IOException e) {
++            return false;
++        }
++    }
++
++    private static File beside(File entry) {
+         return new File(entry.getPath() + SUFFIX);
+     }
+ 
+-- 
+2.43.0
+

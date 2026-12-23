@@ -1,0 +1,207 @@
+From: Claude <noreply@anthropic.com>
+Subject: [PATCH] A check in the midst of a compile gives back the count of the fresh names, and tests of what one JVM keeps
+
+GraphRepository.factsOf gives back what a check of another component found: the opened names, and now also the count of the
+fresh static parameters' names (SNodeUtil), which rung J starts again at each check. ComponentFactsJUTest holds it; it
+was red with rung J and without this patch.
+ComponentStoreJUTest gains three methods: an interface of one name in another folder, an interface edited between two
+compiles of one JVM, each compared with a compile in a JVM of its own, and the names of opened types from one compile to
+the next (R-1667).
+---
+ .../compiler/codegen/ComponentFactsJUTest.java     |   4 +
+ .../fortress/repository/ComponentStoreJUTest.java  | 102 +++++++++++++++++++++
+ .../scala_src/typechecker/staticenv/KindEnv.scala  |  11 ++-
+ .../sun/fortress/scala_src/useful/SNodeUtil.scala  |   4 +
+ 4 files changed, 117 insertions(+), 4 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
+index e93b1e2a67..cd805567fa 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ComponentFactsJUTest.java
+@@ -26,6 +26,7 @@ import com.sun.fortress.repository.ComponentFacts;
+ import com.sun.fortress.repository.ProjectProperties;
+ import com.sun.fortress.scala_src.typechecker.Formula;
+ import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
++import com.sun.fortress.scala_src.useful.SNodeUtil;
+ import com.sun.fortress.useful.TestCaseWrapper;
+ 
+ /** A numeral at a built-in number type is a constant whatever the caches hold of the component that declares the type's coercion, and a program is compiled again once a fact that its code was made from has another answer, and only then. */
+@@ -183,9 +184,12 @@ public class ComponentFactsJUTest extends TestCaseWrapper {
+         Id name = NodeFactory.makeId(NodeFactory.testSpan, "E#1");
+         KindEnv.registerOpened(name, NodeFactory.makeTypeParam(NodeFactory.testSpan, "E#1", "Foo"));
+         Object bound = KindEnv.lookupOpened(name);
++        int fresh = 50;
++        SNodeUtil.countFreshNamesFrom(fresh);
+         forget("FactsCell");
+         com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH.prepend(dir.getPath())).facts(api("FactsUser"), api("FactsCell"), "fn coerce");
+         assertEquals("the bound of an opened name after a check of another component", bound, KindEnv.lookupOpened(name));
++        assertEquals("the count of the fresh names after a check of another component", fresh, SNodeUtil.freshNamesSoFar());
+     }
+ 
+     public void testAFactsFileIsReadAsItWasWritten() throws Throwable {
+diff --git a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+index da830eb5a2..334d28a543 100644
+--- a/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/repository/ComponentStoreJUTest.java
+@@ -499,6 +499,108 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
+         }
+     }
+ 
++    /** The exit code and the messages of a compile that makes all of the program, in a JVM of its own or in this one, and its class files. */
++    private static Map<String, String> made(File src, boolean alone) throws Throwable {
++        String component = src.getName().replace(".fss", "");
++        for (File f : store(component).keySet()) assertTrue(f.delete());
++        jar(component).delete();
++        Map<String, String> made = new java.util.TreeMap<String, String>();
++        made.put("", String.join(" ", alone ? run(src.getParentFile(), Arrays.asList(bin("fortress"), "compile", src.getPath())) : saidHere(src)));
++        if (!jar(component).exists()) return made;
++        JarFile jar = new JarFile(jar(component));
++        try {
++            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
++                JarEntry e = es.nextElement();
++                made.put(e.getName(), new String(jar.getInputStream(e).readAllBytes(), StandardCharsets.ISO_8859_1));
++            }
++        } finally {
++            jar.close();
++        }
++        return made;
++    }
++
++    private static String[] saidHere(File src) throws Throwable {
++        java.io.PrintStream out = System.out, err = System.err;
++        ByteArrayOutputStream said = new ByteArrayOutputStream();
++        java.io.PrintStream to = new java.io.PrintStream(said, true, "UTF-8");
++        System.setOut(to);
++        System.setErr(to);
++        try {
++            int rc = fortress("compile", src);
++            return new String[] { String.valueOf(rc & 0xff), said.toString("UTF-8").trim() };
++        } finally {
++            System.setOut(out);
++            System.setErr(err);
++        }
++    }
++
++    private static void assertSame(String when, Map<String, String> expected, Map<String, String> made) {
++        assertEquals("the exit code and messages of the compile " + when, expected.get(""), made.get(""));
++        assertEquals("the files of the jar " + when, expected.keySet().toString(), made.keySet().toString());
++        for (String file : expected.keySet()) assertTrue("the bytes of " + file + " " + when, expected.get(file).equals(made.get(file)));
++    }
++
++    /** A program that asks one question of a call twice.  The interface decides it: which declaration takes Ann. */
++    private static File asks(File dir, String function) throws Exception {
++        return write(dir, "CacheAsksFolk.fss", "component CacheAsksFolk", "import CacheFolk.{...}", "export Executable",
++                     "run(): () = do", "  println(" + function + "(Ann))", "  println(" + function + "(Ann))", "end", "end");
++    }
++
++    private static void folk(File dir, String ann) throws Exception {
++        write(dir, "CacheFolk.fsi", "api CacheFolk", "trait Folk end", "object Ann" + ann + " end", "pick(x: Folk): String", "pick(x: Any): Object",
++              "greet(x: Folk): String", "greet(x: ZZ32): String", "end");
++    }
++
++    /** The checker keeps its answers, and the compiler the interfaces that it read, no longer than they hold: pick(Ann) is
++     *  a String where Ann is a Folk, and an Object where it is none; there greet(Ann) is refused. */
++    public void testAnInterfaceOfOneNameInAnotherFolder() throws Throwable {
++        for (String function : new String[] { "pick", "greet" }) {
++            File one = folder("one"), two = folder("two");
++            folk(one, " extends Folk");
++            folk(two, "");
++            File first = asks(one, function), second = asks(two, function);
++            Map<String, String> ofFirst = made(first, true), ofSecond = made(second, true);
++            assertTrue("the first program alone: " + ofFirst.get(""), ofFirst.get("").equals("0 "));
++            assertFalse("the two folders give one result for " + function, ofFirst.equals(ofSecond));
++            assertSame("of " + function + " in the first folder", ofFirst, made(first, false));
++            assertSame("in the second folder after the first", ofSecond, made(second, false));
++            assertSame("in the first folder after the second", ofFirst, made(first, false));
++        }
++    }
++
++    public void testAnInterfaceEditedBetweenTwoCompilesOfOneJVM() throws Throwable {
++        for (String function : new String[] { "pick", "greet" }) {
++            File dir = folder("edited"), src = asks(dir, function);
++            String[] texts = { " extends Folk", "" };
++            List<Map<String, String>> alone = new ArrayList<Map<String, String>>();
++            for (String text : texts) {
++                folk(dir, text);
++                alone.add(made(src, true));
++            }
++            assertFalse("the two texts give one result for " + function, alone.get(0).equals(alone.get(1)));
++            for (int i = 0; i < 4; i++) {
++                folk(dir, texts[i % 2]);
++                assertSame("of " + function + " after " + i + " edits of the interface", alone.get(i % 2), made(src, false));
++            }
++        }
++    }
++
++    /* R-1667 */
++    public void testTheNamesOfOpenedTypesFromOneCompileToTheNext() throws Throwable {
++        File src = write(folder("opened"), "CacheOpened.fss", "component CacheOpened", "export Executable",
++            "trait Foo", "  mark(): ZZ32", "end", "object FooOne extends Foo", "  mark(): ZZ32 = 7", "end",
++            "trait AnyBox comprises { Box[\\E\\] } where [\\E\\] { E extends Foo }", "end",
++            "object Box[\\E extends Foo\\](item: E) extends AnyBox", "  get(): E = item", "end",
++            "mkBox(): AnyBox = Box[\\FooOne\\](FooOne)",
++            "ofBox[\\E extends Foo\\](b: Box[\\E\\]): ZZ32 = b.get().mark()",
++            "inBox[\\E extends Foo\\](b: Box[\\E\\]): E = b.get()",
++            "rank(x: Foo): ZZ32 = x.mark()", "rank(x: FooOne): ZZ32 = 2",
++            "run(): () = println(ofBox(mkBox()) + rank(inBox(mkBox())))", "end");
++        Map<String, String> first = made(src, false);
++        assertTrue("a class of the jar names an opened type", first.toString().contains("E#"));
++        assertSame("of the same program again", first, made(src, false));
++    }
++
+     public void testTheLibrarysEntriesHoldNoPlaceOnTheDisk() throws Throwable {
+         compiles("of a program", program(folder("place"), "CachePlace", "placed"));
+         String tree = ProjectProperties.FORTRESS_AUTOHOME + "/";
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+index ed148a6f51..bd629999f5 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/staticenv/KindEnv.scala
+@@ -19,6 +19,7 @@ import com.sun.fortress.scala_src.nodes._
+ import com.sun.fortress.scala_src.typechecker.Formula
+ import com.sun.fortress.scala_src.useful.Lists._
+ import com.sun.fortress.scala_src.useful.Options._
++import com.sun.fortress.scala_src.useful.SNodeUtil
+ import com.sun.fortress.useful.NI
+ 
+ /**
+@@ -222,19 +223,21 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
+    * that reads its bound depends on the name alone. */
+   @volatile private var opened = new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()
+ 
+-  /** What has been opened: the names' count, and the bounds of the types. */
++  /** What has been opened: the names' count, and the bounds of the types; and the count of the fresh names (SNodeUtil). */
+   final class Opened private[KindEnv] (private[KindEnv] val names: Int,
+-                                       private[KindEnv] val bounds: java.util.concurrent.ConcurrentHashMap[String, KindBinding])
++                                       private[KindEnv] val bounds: java.util.concurrent.ConcurrentHashMap[String, KindBinding],
++                                       private[KindEnv] val fresh: Int)
+ 
+   /**
+    * A component's check starts with nothing opened, since its class files hold
+    * the names. A check of another component in the midst of the making of its
+    * code gives back what it found.
+    */
+-  def startOpened(): Unit = giveBackOpened(new Opened(0, new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()))
+-  def openedSoFar: Opened = new Opened(Formula.openedSizeCount, opened)
++  def startOpened(): Unit = giveBackOpened(new Opened(0, new java.util.concurrent.ConcurrentHashMap[String, KindBinding](), SNodeUtil.freshNamesSoFar))
++  def openedSoFar: Opened = new Opened(Formula.openedSizeCount, opened, SNodeUtil.freshNamesSoFar)
+   def giveBackOpened(o: Opened): Unit = {
+     Formula.countOpenedSizesFrom(o.names)
++    SNodeUtil.countFreshNamesFrom(o.fresh)
+     opened = o.bounds
+   }
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala
+index 96ee5d49a2..00ba34f6ac 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/SNodeUtil.scala
+@@ -295,6 +295,10 @@ object SNodeUtil {
+     checker.found
+   }
+   
++  /** How far the count of the fresh names is, for KindEnv.openedSoFar and giveBackOpened. */
++  def freshNamesSoFar: Int = freshNameCounter
++  def countFreshNamesFrom(n: Int): Unit = freshNameCounter = n
++
+   /**
+    * Creates a duplicate of `x` with a fresh name within `node`. Repeatedly
+    * creates a duplicate of `x` with a fresh name, checking if it exists within

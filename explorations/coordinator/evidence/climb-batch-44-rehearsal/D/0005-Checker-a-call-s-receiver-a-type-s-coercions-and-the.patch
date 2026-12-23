@@ -1,0 +1,136 @@
+From 592b80d246e108f442f176f6e05c5e34d950c843 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:57:33 +0000
+Subject: [PATCH 5/7] Checker: a call's receiver, a type's coercions and their
+ targets are read once
+
+Three answers are kept by TypeAnalyzer.kept's rule: the static arguments that a receiver's type gives a functional
+method, the coercions from one type into another, and the types that a type can be coerced to. The arrow by which a
+declaration is ranked, with self at its trait's type, is made once too.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../typechecker/CoercionOracle.scala          | 27 ++++++++++++-------
+ .../typechecker/DeclarationChoice.scala       |  8 +++---
+ .../scala_src/useful/STypesUtil.scala         | 11 +++++---
+ 3 files changed, 29 insertions(+), 17 deletions(-)
+
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+index 5db2042d01..5b1f8851ba 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/CoercionOracle.scala
+@@ -148,7 +148,8 @@ class CoercionOracle(traits: TraitTable,
+    * a supertype of T: the types T can be coerced to, found from T where
+    * `getCoercionsTo` goes from the target.
+    */
+-  def getCoercionTargetsFrom(t: Type): List[TraitType] = coercionTargets(t, _ => true)
++  def getCoercionTargetsFrom(t: Type): List[TraitType] =
++    analyzer.kept[List[TraitType]](("targets", t), _ => true)(coercionTargets(t, _ => true))
+ 
+   /**
+    * The type of the given name that T is, extends or can be coerced to. The
+@@ -157,8 +158,10 @@ class CoercionOracle(traits: TraitTable,
+    */
+   def typeReachedFrom(t: TraitType, name: String): Option[TraitType] = {
+     def named(u: TraitType) = u.getName.getText == name
+-    analyzer.ancestors(t).toList.collect { case u: TraitType if named(u) => u }.headOption.
+-      orElse(coercionTargets(t, named).headOption)
++    analyzer.kept[Option[TraitType]](("reached", t, name), _ => true) {
++      analyzer.ancestors(t).toList.collect { case u: TraitType if named(u) => u }.headOption.
++        orElse(coercionTargets(t, named).headOption)
++    }
+   }
+ 
+   /** The types that T can be coerced to among those wanted; no other type is tested. */
+@@ -385,18 +388,22 @@ class CoercionOracle(traits: TraitTable,
+     // ones, as the lifted args are given in U.
+     // The coercions are taken in the order of their declarations' places,
+     // file then line then column, not in that of a hashed set (P-181).
++    // They are found once for the two types, for the question whether T
++    // coerces to U and for the coercion that is built then.
+     val liftedSargs = toListFromImmutable(u.getArgs)
+     def place(c: Coercion) = {
+       val s = NU.getSpan(c.ast)
+       (s.getFileName, s.getBegin.getLine, s.getBegin.column)
+     }
+-    val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
+-    val coercionsAndArgs = allLiftedCoercions flatMap { liftedCoercion =>
+-      inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
+-        (liftedCoercion._1,
+-         arrowAndSargs._1,
+-         liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
+-         liftedCoercion._3)
++    lazy val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
++    val coercionsAndArgs = analyzer.kept[List[(Coercion, ArrowType, List[StaticArg], ArrowType)]](("coercions", t, u), _ => true) {
++      allLiftedCoercions flatMap { liftedCoercion =>
++        inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
++          (liftedCoercion._1,
++           arrowAndSargs._1,
++           liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
++           liftedCoercion._3)
++        }
+       }
+     }
+     if (coercionsAndArgs.isEmpty) return None
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
+index fe18655658..954bcafa38 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/DeclarationChoice.scala
+@@ -295,15 +295,17 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
+     // arrow before any static argument is inferred, a dotted method's with
+     // the static parameters of the trait that declares it, and self at its
+     // trait's type, as a functional method's self parameter has it in the
+-    // signature (FunctionalMethod.parameters).
++    // signature (FunctionalMethod.parameters). An arrow is read so once in the
++    // unit's check, not at each call that offers it.
+     lazy val declared: ArrowType = {
+       val schema = candidate.overloading.flatMap(o => toOption(o.getSchema)).orElse(generic).getOrElse(candidate.arrow)
+-      atTrait(candidate.fnl match {
++      val arrow = candidate.fnl match {
+         // a dotted member, getters and setters among them, at its declaration with its
+         // trait's static parameters lifted, so that they are bound where it is compared
+         case Some(m: Method) => makeArrowFromFunctional(m.originalMethod, true).getOrElse(schema)
+         case _ => schema
+-      }).asInstanceOf[ArrowType]
++      }
++      analyzer.kept[ArrowType](("at its trait", arrow), _ => true)(atTrait(arrow).asInstanceOf[ArrowType])
+     }
+ 
+     def isDotted: Boolean = candidate.fnl.exists(_.isInstanceOf[Method])
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index d9045a08fb..01b3633094 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -1315,12 +1315,13 @@ object STypesUtil {
+ 
+     val sparams = getStaticParams(fnType).filter(_.isLifted)
+     if (sparams.isEmpty || fnType.getMethodInfo.isNone) return Some((fnType, Nil))
++    val receiver = getTypeAt(argType, fnType.getMethodInfo.unwrap.getSelfPosition)
+ 
+     // Builds a constraint given the arrow with inference variables.
+     def makeConstraint(infArrow: ArrowType, map: Map[Op, Op]): CFormula = {
+       // Get the type of the `self` arg and form selfArg <:? selfType
+-      val SMethodInfo(selfType, selfPosition) = infArrow.getMethodInfo.unwrap
+-      val tConstraint = getTypeAt(argType, selfPosition) match {
++      val SMethodInfo(selfType, _) = infArrow.getMethodInfo.unwrap
++      val tConstraint = receiver match {
+         case Some(selfArgType) => checkSubtype(selfArgType, selfType)
+         case None => False
+       }
+@@ -1333,8 +1334,10 @@ object STypesUtil {
+     }
+ 
+     // Do the inference, the method's own static params renamed apart from the
+-    // receiver's static args.
+-    inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
++    // receiver's static args: once for the calls whose receivers have one type.
++    analyzer.kept[Option[(ArrowType, List[StaticArg])]](("lifted", fnType, receiver, mOps), _ => true) {
++      inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
++    }
+   }
+ 
+   /**
+-- 
+2.43.0
+

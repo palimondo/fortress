@@ -1,0 +1,38 @@
+FINISHED, landed as 80d2a9b806 and reverted as 2268fffcaa with nothing found wrong. D: testFast starts its longest track, the one library's, first. Applies to main by git apply.
+
+diff --git a/build.xml b/build.xml
+index 3dbab68e8e..8c40b6ece0 100644
+--- a/build.xml
++++ b/build.xml
+@@ -1285,9 +1285,17 @@ testOtherCompiler, testCruiseControl
+     <mkdir dir="${test.results}"/>
+     <mkdir dir="${PF}/test-tmp" />
+     <delete quiet="true" dir="${test.caches}"/>
+-    <!-- The three big suites each dominate a track; everything else shares
+-         the fourth. Wall clock is the slowest single suite, not the sum. -->
++    <!-- The four big suites each dominate a track; everything else shares
++         the fifth, which starts when one of the four above it ends: parallel
++         starts its tracks in the order below. So the longest track, the one
++         library's, stands first, and the wall clock is that suite, not the
++         sum. No track reads another's caches or results, so the order
++         changes no result. -->
+     <parallel threadcount="4">
++      <!-- The compiled path against the one library, under its selection. -->
++      <fastTrack id="onelibrary" library="one" classesFirst="${buildOne}">
++        <include name="**/OneLibraryJUTest.class"/>
++      </fastTrack>
+       <fastTrack id="compiler">
+         <include name="**/CompilerJUTest.class"/>
+       </fastTrack>
+@@ -1316,11 +1324,6 @@ testOtherCompiler, testCruiseControl
+         <exclude name="**/ObjectExpressionVisitorJUTest.class"/>
+         <exclude name="**/tools/AstJUTest.class"/>
+       </fastTrack>
+-      <!-- The compiled path against the one library, under its selection;
+-           it starts when one of the four above ends. -->
+-      <fastTrack id="onelibrary" library="one" classesFirst="${buildOne}">
+-        <include name="**/OneLibraryJUTest.class"/>
+-      </fastTrack>
+     </parallel>
+     <delete dir="${PF}/test-tmp" />
+     <fail message="Tests expected to pass are failing!" if="tests.failed"/>

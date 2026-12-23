@@ -1,0 +1,19 @@
+For the gather: the end of the case of a reference, `checkExprFunctionals` in
+ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala, with C, J and D on one tree. git stops here when D
+comes after J, and nowhere else. These lines take the place of both sides.
+
+      // A reference to a generic function takes its static arguments from the
+      // arrow type that receives it. Any other reference takes its overloadings,
+      // which calls read, and its overloading type and schema, which name a
+      // reference with written static arguments in the code, in the order of
+      // declarations. These, and its type, the intersection of the overloadings'
+      // arrows in the same order (declaredBefore), are made once for the
+      // references to the same declarations.
+      instantiatedReference(fn, checkedOverloadings, expected).getOrElse {
+        val typed = analyzer.kept[FunctionalRef](("reference", checkedOverloadings), _ => true) {
+          val byPlace = checkedOverloadings.sortWith(declaredBefore)
+          addType(addOverloadings(fn, byPlace, false),
+                  NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
+        }
+        addType(withOverloadingsOf(fn, typed), getType(typed).get)
+      }
