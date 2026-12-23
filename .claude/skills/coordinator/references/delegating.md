@@ -65,8 +65,8 @@ A brief holds what only you know: the problem, the question, what the answer is 
 - For an update of a document: a length cap against the version before. The update adds what landed.
 - No second reader named in the brief, since that reframes the document.
 - No request to measure or cap its own token spend. The spend is yours to watch.
-- Do not tell the worker to commit nothing. The worker commits and pushes its own report and work, as `fortress-repo`'s `references/committing.md` says. If the workflow that runs the worker, or this skill, sets who commits and pushes, follow that setting. Committing and pushing are the most menial part of the work that you delegate. When you do them yourself, you waste your context and only add steps that can fail.
-- A probe, an analysis or a review writes its report to a file and commits it with its work. Its brief names the file and asks for a short version in the final message. A probe's file goes in its `probes/` folder.
+- Do not tell the worker to commit nothing, or only its report: the INDEX line, where one is due, is in another file. The worker commits and pushes its own report and work, as `fortress-repo`'s `references/committing.md` says. If the workflow that runs the worker, or this skill, sets who commits and pushes, follow that setting. Committing and pushing are the most menial part of the work that you delegate. When you do them yourself, you waste your context and only add steps that can fail.
+- A probe, an analysis or a review writes its report to a file and commits it with its work. Its brief names the file and asks for a short version in the final message. A probe's file goes in its `probes/` folder. If another report will draw on the worker's report, the brief names a file in the `evidence/` folder beside that other report. It asks for no INDEX line. Only the brief of the report that joins them asks for one.
 - The brief tells the worker to write the report file with Bash, in a heredoc with a quoted delimiter (`cat > <file> <<'EOF'`), not with the Write tool. Claude Code refuses a subagent's Write of a `.md` file whose name starts with REPORT, SUMMARY, FINDINGS or ANALYSIS, in any letter case. A subagent is an Agent-tool worker or a Workflow agent. A subagent can write the same file with Bash.
 - If a worker's final message says that its report file is not written, save the report from that message to the file. Then commit it.
 - A worker that only returns text, such as a Sonnet scout that fetches exact words, writes no file. It gives its answer in its final message.
@@ -76,7 +76,7 @@ A brief holds what only you know: the problem, the question, what the answer is 
 
 ## Watching a run
 
-- If you launch a long or large run outside a batch, such as a probe that builds and runs suites for an hour, write its estimate of tokens written in the boot note. A probe can write ten times its estimate.
+- If you launch a long or large run outside a batch, such as a study by several workers, write its estimate of tokens written in the boot note. A probe can write ten times its estimate.
 - Watch its spend: `spend.py <since-epoch> <path>`, where the path is the session's `subagents/` folder for agents, or the project's folder for headless sessions. If it passes the estimate, give the worker an instruction or end it. Watch no other run this way.
 - When an overnight or long run starts, arm its check-ins: `send_later` reminders 45 minutes apart, in one turn (`cloud-container`, its stops part).
 - Keep each wait of yours under an hour. The `Monitor` tool can watch a run.
@@ -87,9 +87,9 @@ A brief holds what only you know: the problem, the question, what the answer is 
 An interrupt or a process stop kills every running Workflow agent and Agent-tool worker (`fortress-repo`, its session part). A compaction between turns leaves a Workflow run alive.
 
 - After an accidental interrupt, tell the curator, and resume the run.
-- Resume a Workflow run, never relaunch it: `resumeFromRunId`, with the same script and arguments as at launch, byte for byte. A finished agent keeps its result. An unfinished one runs from its start, on its worktree's leftovers.
-- The resume reuses the longest unchanged prefix of `agent()` calls, in call order. A hash given short where the launch gave it in full misses from the first call.
-- If the script has changed since launch, resume from a copy as launched: `git show <launch commit>:<path>`. If the call order would differ, wrap `agent()` in the copy, so that the finished calls come in the journal's order of `started` lines. `explorations/coordinator/process-engineering/design-batch10-opus.md` has such a wrapper (`resumeOrder`).
+- Resume a Workflow run, never relaunch it: `resumeFromRunId`. A finished agent keeps its result. An unfinished one runs from its start, on its worktree's leftovers.
+- The resume finds a finished agent's result by the agent's brief and options, in any call order. Pass each argument that stands in a brief or an option exactly as at launch. If one differs, such as a hash given short where the launch gave it in full, every agent whose brief or options hold it runs again.
+- If the script has changed since launch, resume from a copy as launched: `git show <launch commit>:<path>`.
 - If a batch's commit stage was killed before it committed, its edits are in `/home/user/fortress`. Resume with a commit prompt that names them.
 - If a batch's gather was killed mid-work, resume the run, and leave the main tree as the gather left it. On the resume, the batch script's `recoverGather()` gives the gather a prompt that takes the uncommitted changes as its earlier attempt's work, so you write no prompt. Only the gather's first start checks that the main tree is clean.
 - A new session cannot resume another session's run.
@@ -99,8 +99,8 @@ An interrupt or a process stop kills every running Workflow agent and Agent-tool
 
 ## The Workflow tool
 
-- The tool can start eight agents of a run at once. If they build or run programs, that is more than this machine's memory carries. Have the script of such a run set its number of lanes. A lane runs one agent at a time, and the other agents wait for a free lane. The batch script takes one number for the whole run, `args.lanes`, else 4. Pass 3 for a run with rung workers in it, and 4 for a run that has only skeptics left.
-- The agents of all the runs and the Agent-tool workers share the memory. Count together those that build or run programs, and keep the sum within the same numbers. An agent that only reads and writes text does not count.
+- The tool can start eight agents of a run at once. If they build or run programs, that is more than this machine's memory carries. Have the script of such a run set its number of lanes. A lane runs one agent at a time, and the other agents wait for a free lane. The batch script takes one number for the whole run, `args.lanes`, else 4. Four fit, rung workers included.
+- The agents of all the runs and the Agent-tool workers share the memory. Count together those that build or run programs, and keep the sum within the same number. An agent that only reads and writes text does not count.
 - Across agents, the cache serves the first message only when the whole prompt is identical. A project agent type's system prompt is cached for every agent of the type, so put text that every agent needs there.
 - A project agent type written during the session is found only after a process stop. A project skill appears at once.
 - `agent()` can return null for an agent that the harness marks failed after it delivered its result. Read its branch before you run it again.

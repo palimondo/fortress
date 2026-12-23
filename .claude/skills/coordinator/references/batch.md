@@ -49,7 +49,7 @@ The batch workflow is `explorations/coordinator/climb-batch-workflow.js` and its
 - A new deliverable still waits for its go (`SKILL.md`, "The curator's role and decisions"). Work that is not well defined, or that would put the batch's merge at risk, waits for a later planning. Two rungs put it at risk if the gather cannot merge their edits of one file or one declaration cleanly. A pair that merges cleanly but changes one behaviour two ways, or where one needs the other's result, goes in one batch only if one lands only with the other (the manifest's `landsOnlyWith`).
 - If a question that the batch record raises is the curator's to decide (`SKILL.md`), take its recommended default, and launch. Otherwise decide it. A question that is the curator's goes in the review queue, with the batch as the work that needs it. If that default would reverse a decision of the curator, hold that batch, and launch the repair batch (`explorations/coordinator/REPAIR-BATCH.md`) in its place.
 - Have the planner give each rung of the manifest a `phase` field. The field names the phase of PLAN that the rung's work moves forward. The planner chooses it by the guide in `explorations/coordinator/process-engineering/record-growth/rungs-classification.md`.
-- Have one Fable review read each coming batch record before the launch, with a go in advance. It is written for the curator in place of reading the record. Treat its questions as the batch record's.
+- Have one Fable review read each coming batch record before the launch, with a go in advance. It is written for the curator in place of reading the record. Treat its questions as the batch record's. Its file goes in the `evidence/` folder beside the batch record, and gets no INDEX line.
 
 ## The workflow
 
