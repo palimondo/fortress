@@ -10,6 +10,7 @@ import java.util.TreeMap;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
+import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.TestCaseWrapper;
 
@@ -200,6 +201,28 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
             assertSame(first, made(one));
             assertSame(second, made(two));
         }
+    }
+
+    /** Each makes this many inference variables, the phase and the one that runs inside it. */
+    private static com.sun.fortress.compiler.phases.Phase phase(final int variables, final Runnable inside) {
+        return new com.sun.fortress.compiler.phases.Phase(null) {
+            public com.sun.fortress.compiler.AnalyzeResult execute() {
+                for (int k = 0; k < variables; k++) NodeFactory.make_InferenceVarType(NodeFactory.typeSpan);
+                if (inside != null) inside.run();
+                return null;
+            }
+        };
+    }
+
+    public void testAPhaseInsideAnotherGivesBackItsCount() {
+        final int[] count = new int[2];
+        phase(3, () -> {
+            count[0] = NodeFactory.inferenceVarsSoFar();
+            phase(5, null).run();
+            count[1] = NodeFactory.inferenceVarsSoFar();
+        }).run();
+        assertEquals("the inference variables of the phase, counted from 1", 3, count[0]);
+        assertEquals("the same after the phase inside it", 3, count[1]);
     }
 
     /** One of the arrows of an overloaded name has no place of its own, that of no parameters. */
