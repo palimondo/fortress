@@ -120,7 +120,7 @@ By the rows and the code at `99c3ef8502`; line numbers move with climb batch 43.
 - `VarianceChecker.scala`: A alone. `ExportChecker.scala`: E, and X's five debugging lines, which E can take.
 - `Naming.java`: Z (`refusedInstance`), X (dead names). `NamingCzar.java`: M, X. `InstantiatingClassloader.java`: K, X.
 - `FortressLibrary.fss` and `.fsi`: B, K. `Specification/appendices/changes.tex`: F alone.
-- With S, the disk caches, in run 2 of climb batch 43: X (`repository/`, `PhaseOrder.java`), G and M (`CodeGen.java`, other places).
+- With the disk caches, whose design the curator chooses (climb batch 43's run 2, planned for ours, never ran): X (`repository/`, `PhaseOrder.java`), G and M (`CodeGen.java`, other places).
 
 Where this list or "How the rungs meet", below, gives X dead methods, functions, names or pieces of a file, read only those that the revival wrote: the team's stay (P-210).
 
@@ -539,7 +539,7 @@ The sentences. `Specification/advanced/overloading.tex:200-201`, the Subtype Rul
 
 ### S. Each cache entry with a record that one function judges, then the facts that a component publishes
 
-**Taken by climb batch 43b.** Its section is in `CLIMB-BATCH-43.md`, written from the finished patches; what follows is the older draft.
+**Open again.** Climb batch 43b, which had taken it, never ran and is dropped. The curator chooses between two designs, ours and the team's store, from `reviews/cache-designs-compared-2026-12-23/`, and the rung is written for the one chosen. Our design's section, from the finished patches, is in `CLIMB-BATCH-43.md`; what follows is its older draft.
 
 **Wrong today.** `fortress compile` judges an entry by file dates and never looks at the jar. Edit, `typecheck`, `compile`, `run`: the old text prints (R-757). Two programs of one name: the other one runs (R-1612). A source replaced by an older file: the replaced program runs (R-1613). An entry of an earlier phase is taken as finished (R-1614). A root api of the library never goes stale (R-1615). A half-written entry stops every later run (R-1616). A helper's method renamed is not seen (R-1617). Java and two scripts work the folder out apart (R-1618). One folder for two libraries keeps the wrong jar (R-1619). And the code generator takes facts out of other components' entries and tells nobody: a program keeps the constant that a changed coercion gave it (R-1611), and one source gives two sets of class files (R-1576).
 
