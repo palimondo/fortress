@@ -13,7 +13,10 @@ landed line records before it, runs record-growth/measure.py and chart.py, and s
 the date range in the HTML's chart alt text to the data's last day; then it writes the GitHub
 Pages copy (docs/revival-story/ with state.json, and docs/index.html, which keeps every other
 page's link that it holds).  --pages writes only that copy.  With --check it reads the values
-and prints the block and the state file it would write, and changes no file.  It never
+and prints the block and the state file it would write, and changes no file.  With
+--running N --rungs K, before a launch, it writes only the field "running" of the state file and
+of its Pages copy: that climb batch N is in progress, with K rungs, since now.  A landing's run
+sets that field to null, and --running none does it for a run that is given up.  It never
 publishes: it prints the commit and the republish that the coordinator then runs.
 
 Where a source's form is not the one this script parses, it says so and stops; the one
@@ -450,6 +453,7 @@ def state(v):
         'tests': v['tests'],
         'step_ms': v['step_ms'],
         'next': v['next']['batch'] if v['next'] else None,
+        'running': None,                                            # a landing ends the run; mark_running sets it
         'rungs': [{k: r[k] for k in ('batch', 'rung', 'phase', 'label')} for r in rrows or []],
     }
     if yard is not None:
@@ -743,6 +747,29 @@ def write_pages():
 
 # ---------------------------------------------------------------- main
 
+def mark_running(batch, rungs):
+    """The field "running" alone, in the state file and its Pages copy: the batch in progress, or null for "none"."""
+    was = open(STATE, encoding='utf-8').read()
+    if not os.path.exists(PAGES_STATE) or open(PAGES_STATE, encoding='utf-8').read() != was:
+        stop('%s is not the copy of %s: run --pages first' % (rel(PAGES_STATE), rel(STATE)))
+    s = json.loads(was)
+    if state_text(s) != was:
+        stop('%s is not in the form that this script writes, so more than the one field would change' % rel(STATE))
+    now = None if batch == 'none' else {'batch': batch, 'rungs': rungs, 'since': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}
+    out = {}
+    for k, val in s.items():
+        if k != 'running':
+            out[k] = val
+        if k == 'next':
+            out['running'] = now
+    text = state_text(out)
+    for p in (STATE, PAGES_STATE):
+        open(p, 'w', encoding='utf-8').write(text)
+    print('"running" is %s in:' % json.dumps(now))
+    print('  %s\n  %s' % (rel(STATE), rel(PAGES_STATE)))
+    print('Commit both with the launch commit, before the run starts, and push main.' if now else 'Commit both, and push main.')
+
+
 def digest(p):
     return hashlib.sha256(open(p, 'rb').read()).hexdigest() if os.path.exists(p) else None
 
@@ -753,7 +780,15 @@ def main():
     ap.add_argument('--landing', metavar='N', help='the landed batch as the record names it, such as 31b (default: the last that PLAN.md names)')
     ap.add_argument('--run-start', metavar='T', help='the run start for a new landings.csv row: YYYY-MM-DDTHH:MM UTC, or base')
     ap.add_argument('--pages', action='store_true', help='write only the GitHub Pages copy from the HTML, the chart and the state file as they are')
+    ap.add_argument('--running', metavar='N', help='write only that climb batch N is in progress; "none" for a run that is given up')
+    ap.add_argument('--rungs', metavar='K', type=int, help='with --running N: the number of its rungs')
     a = ap.parse_args()
+    if a.running:
+        if (a.running == 'none') != (a.rungs is None) or a.rungs is not None and a.rungs < 1 or not re.fullmatch(r'none|\d+[a-z]?', a.running):
+            stop('--running N --rungs K, with N as 44 or 44b, or --running none')
+        return mark_running(a.running, a.rungs)
+    if a.rungs is not None:
+        stop('--rungs goes with --running')
     if a.pages:
         before = {p: digest(p) for p in PAGES_FILES}
         write_pages()
