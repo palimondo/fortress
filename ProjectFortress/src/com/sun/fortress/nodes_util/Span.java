@@ -152,7 +152,7 @@ public class Span implements Serializable, HasAt {
             if (printer) w.append("\"");
             // Need to add escapes to the file name
             String beginFileName;
-            if (printer) beginFileName = Unprinter.enQuote(begin.getFileName());
+            if (printer) beginFileName = Unprinter.enQuote(Unprinter.withoutTree(begin.getFileName()));
             else beginFileName = begin.getFileName();
             w.append(beginFileName);
             if (printer) w.append("\"");
@@ -168,7 +168,7 @@ public class Span implements Serializable, HasAt {
                 if (printer) w.append("\"");
                 // Need to add escapes to the file name
                 String endFileName;
-                if (printer) endFileName = Unprinter.enQuote(end.getFileName());
+                if (printer) endFileName = Unprinter.enQuote(Unprinter.withoutTree(end.getFileName()));
                 else endFileName = end.getFileName();
                 w.append(endFileName);
                 if (printer) w.append("\"");

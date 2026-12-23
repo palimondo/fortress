@@ -24,6 +24,8 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.Shell;
+import com.sun.fortress.nodes_util.ASTIO;
+import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.useful.TestCaseWrapper;
 
 /**
@@ -453,5 +455,18 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         } finally {
             prints(dir, "comp/tlink", "arm", "CacheGreeter");
         }
+    }
+
+    public void testTheLibrarysEntriesHoldNoPlaceOnTheDisk() throws Throwable {
+        compiles("of a program", program(folder("place"), "CachePlace", "placed"));
+        String tree = ProjectProperties.FORTRESS_AUTOHOME + "/";
+        File api = entries(ProjectProperties.ANALYZED_CACHE_DIR, "CompilerLibrary", "tfi").get(0);
+        for (File f : new File[] { api, new File(api + ".fingerprint") }) {
+            String text = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+            assertTrue("the place in the checkout, in " + f, text.contains("$TREE/Library/CompilerLibrary.fsi"));
+            assertFalse("the checkout's own place, in " + f, text.contains(tree));
+        }
+        assertEquals("the file that the tree names, read again", tree + "Library/CompilerLibrary.fsi",
+                     NodeUtil.getSpan(ASTIO.readJavaAst(api.getPath()).unwrap()).begin.getFileName());
     }
 }
