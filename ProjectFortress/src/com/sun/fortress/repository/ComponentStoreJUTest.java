@@ -270,10 +270,10 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
             assertTrue("changed: " + e.getKey(), Arrays.equals(e.getValue(), Files.readAllBytes(e.getKey().toPath())));
         for (File f : store("CacheNamed").keySet()) {
             if (!f.getName().endsWith(".fingerprint")) continue;
-            byte[] text = Files.readAllBytes(f.toPath());
-            String hash = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(text));
+            // The lines of what it was made from give the name; a jar's last line says what came out.
+            String lines = new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).replaceFirst("(?m)^content .*\n\\z", "");
+            String hash = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(lines.getBytes(StandardCharsets.UTF_8)));
             assertTrue("the name of " + f, hash.startsWith(f.getName().replaceAll(".*-([0-9a-f]{20})\\..*", "$1")));
-            String lines = new String(text, StandardCharsets.UTF_8);
             for (String line : new String[] { "unit CacheNamed.fss", "compiler ", "library CompilerLibrary ",
                                               "source CacheNamed.fss ", "source CompilerBuiltin.fsi ", "source Executable.fsi " })
                 assertTrue("the line " + line + " in " + lines, ("\n" + lines).contains("\n" + line));
@@ -286,6 +286,28 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         for (File f : new File(ProjectProperties.ANALYZED_CACHE_DIR).listFiles((dir, name) -> name.startsWith(component + "-")))
             if (f.getName().matches(".*\\.(tfs|jar)(\\.fingerprint)?")) found.put(f, Files.readAllBytes(f.toPath()));
         return found;
+    }
+
+    public void testAJarThatSomethingWroteOverIsMadeAgain() throws Throwable {
+        File src = program(folder("over"), "CacheOver", "one");
+        compiles("of the first text", src);
+        byte[] old = Files.readAllBytes(jar("CacheOver").toPath());
+        program(src.getParentFile(), "CacheOver", "two");
+        compiles("of the second text", src);
+        // As "cat old.jar > CacheOver.jar" does: through the link, into the store.
+        Files.write(jar("CacheOver").toPath(), old);
+        prints("written over", "one", "CacheOver");
+        compiles("over the other jar", src);
+        prints("after a compile", "two", "CacheOver");
+        // One byte changed, the size and the date as they were.
+        byte[] bytes = Files.readAllBytes(jar("CacheOver").toPath());
+        bytes[bytes.length / 2] ^= 1;
+        FileTime made = Files.getLastModifiedTime(jar("CacheOver").toPath());
+        Files.write(jar("CacheOver").toPath(), bytes);
+        Files.setLastModifiedTime(jar("CacheOver").toPath(), made);
+        compiles("over a jar of the same size and date", src);
+        assertFalse("the changed jar is still there", Arrays.equals(bytes, Files.readAllBytes(jar("CacheOver").toPath())));
+        prints("after another compile", "two", "CacheOver");
     }
 
     public void testATextThatComesBackIsNotCompiledAgain() throws Throwable {
