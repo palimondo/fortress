@@ -54,7 +54,7 @@ The Fortress code is the library, the tests and the programs: the `.fss` and `.f
 
 An edit makes stale what was built from it:
 
-- Java or Scala: the classes in `ProjectFortress/build/`. Run `ant compileAll`. The cache entries that the edited code wrote are stale too, and no entry notices it: an entry is compared with its sources, never with the implementation. For example, after a change to a native helper's signature, its old wrapper stays in `nativewrapper_cache/`, and the run links the old signature. For this reason, the build deletes the caches when the implementation changes ("Building").
+- Java or Scala: the classes in `ProjectFortress/build/`. Run `ant compileAll`. It keeps the classes of a deleted source (ledger R-1680). If your tree's build is older than the deletion, run `ant clean` once first. It deletes the caches too. Without it, a green build does not show that nothing uses the deleted class, and a test over the built classes still reads it. The cache entries that the edited code wrote are stale too, and no entry notices it: an entry is compared with its sources, never with the implementation. For example, after a change to a native helper's signature, its old wrapper stays in `nativewrapper_cache/`, and the run links the old signature. For this reason, the build deletes the caches when the implementation changes ("Building").
 - A parser grammar: the generated parser, and every entry that it parsed. Run `ant compileAll`.
 - A `.fss` or `.fsi` file of the library: the entries of that component, and after an `.fsi` edit, the entries of every component that imports the api. Walk analyses them again by itself. A component of the compiler's library needs a compile, or the library order ("After an edit of the library").
 - A test or a program: its own entries. Walk and the harness analyse a walk test again by themselves. Compile a compiled test or program again, or let the harness do it.
@@ -120,7 +120,7 @@ Run `ant compileAll` from the tree's root. It is the only build: `ProjectFortres
 - `ant cleanCache` deletes both folders, whatever their stamp.
 - With nothing changed, it takes about 4 s. After an edit, it takes about 25 to 60 s on an idle machine, scalac about 19 s of it, and about 50 to 80 s on a new or cleaned tree. While other agents build, it takes up to about 140 s.
 - After a build that started the caches again, yours or a test target's, `link` your program, or run the library order ("The library order"). After a Java or Scala edit, allow 2 to 3 minutes before a compiled run.
-- If it fails, fix the error and run the same command again. Clear nothing by hand.
+- If it fails, fix the error and run the same command again. Clear nothing by hand, except with `ant clean` after a source was deleted ("Two layers of code").
 
 ## After an edit of the library
 

@@ -45,7 +45,13 @@ Run `wait_for` until it returns 0, each time as the only call of a new message. 
 
 To change a script that is running, write the new text to another file, and `mv` it over the old one. Bash reads a running script as it goes, so an edit in place breaks the run. The run goes on with the text that it started with. The new text takes effect at the next start.
 
-If your brief says that you run beside a batch, a run of other agents that build and test at the same time, run every build, suite, stage and program under `nice -n 19`, after `nohup`. Run one command of your own at a time that starts a JVM. The JVMs that it starts count with it.
+Your brief can say that you run beside a batch: other agents then build and test at the same time. If it does, put this line after the setup lines of each Bash call that starts a build, a suite, a stage or a program:
+
+    echo 19 > /proc/self/autogroup; echo 1000 > /proc/self/oom_score_adj
+
+Everything that the call starts inherits both settings. The first gives the call's programs the smallest share of the processors beside other calls. `nice` cannot do this: it orders only the programs inside one call. The second makes the kernel stop one of these programs first when the memory is full, and not a program of the batch. The stopped program exits with code 137.
+
+Beside a batch, run one command of your own at a time that starts a JVM. The JVMs that it starts count with it.
 
 - Start such a command only when the `available` column of `free -g` shows 6 GB or more. If it shows less, check again in each call of a wait, as `wait_for` waits, for at most 30 minutes. If it still shows less, start nothing and report back.
 - A timed run of the checker is a plain run, under the rules for every other run here; it takes no lock and waits for no other work.
