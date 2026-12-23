@@ -219,12 +219,10 @@ On `perf-probes/generic-equals/REPORT.md`, section 15.2, and item 714.
 
 ### Defects
 
-Two, both at `case`; the draft rows pass `ledger.py check --rows` but for the number.
+Two, both at `case`, each with its row; neither has a gated test yet.
 
-| # | claim | status | class | spec citation | reproducer | found by | notes / workaround |
-|---|---|---|---|---|---|---|---|
-| ? | compiled against the one library, a `case` whose comparison runs the library's general `=` stops the code generator, for an object with no `=` of its own as for an `RR64` beside a `ZZ64`: `case x of n => 1 else => 2 end` gives 'Error trying to close method scope'; walk gives 2 | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/case.tex`, "Case Expressions" | `explorations/reviews/equality-across-types-2026-12-23/CaseOfTwoTypes.fss` | equality across types, item 714 | At 28bcf32b31, `FORTRESS_LIBRARY=one`: 'Caused by: java.lang.NegativeArraySizeException: -1'. `if x = n` in its place compiles and runs, and so does a `case` at a type with its own `=`, also `ZZ64` beside `ZZ32`. The general `=` is generic since 82a6177fb4; the code before it was not run. Workaround: write the `if`. |
-| ? | the compiled checker accepts a `case` whose `=` takes no two values of those types, where the text asks for a static error: on the prelude `case x of n => 1 else => 2 end` for an `RR64` `x` and a `ZZ64` `n` passes the check, and the code generator dies, 'ClassCastException'; `x = n` is refused | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/case.tex`, "Case Expressions" | `explorations/reviews/equality-across-types-2026-12-23/CaseOfTwoTypes.fss` | equality across types, item 714 | `checkOp` tries the operator with a checker that reports nothing and, where no declaration applies, returns it as it was (`Functionals.scala:2971-2984`, at 28bcf32b31). The team's `compiler_tests/Compiled9.ai.fss`, `case 5#10 of … 1 => 1 …`, reads as such a program and is gated as passing the check, so a repair meets it. With the one library's general `=` every pair has a declaration, and nothing shows. |
+- **R-1690.** Compiled against the one library, a `case` whose comparison runs the general `=` stops the code generator, 'Error trying to close method scope', also at two objects of one type that declares no `=`.
+- **R-1691.** The checker accepts a `case` whose `=` takes no two values of those types, where the text asks for a static error; on the compiler's library the code generator then dies.
 
 A third needs a changed library to show, so it has no row: walk's loader loops where the library's main component imports a second declaration of an operator that it declares itself (section 5).
 
