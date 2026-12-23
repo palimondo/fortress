@@ -18,6 +18,7 @@ DEBT = REVIEW + 'architecture-debt-2026-12-22/'
 STORE = REVIEW + 'component-store-design-2026-12-23/NOTES.md#'
 ONE_JVM = REVIEW + 'workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/'
 RATIONAL = PROBE + 'rational-compile/REPORT.md#'
+MEET = 'doc:explorations/coordinator/evidence/climb-batch-44-rehearsal.md#Where the pieces meet'
 EQUALS = PROBE + 'generic-equals/REPORT.md#'
 DYING = PROBE + 'dying-programs/REPORT.md#'
 SPEED = ('P-148', 'A rung that changes the checker makes its change fast.', CHECK)
@@ -35,6 +36,7 @@ R['C'] = dict(
             (STORE + '5. What is built', 'The patches, the parts, a fingerprint, and what a user notices.', CHECK),
             (STORE + '6. The tests', 'Each test with its row, and what has run.', CHECK),
             (STORE + '8. Decisions, each mine, each can be undone', 'The choices that the patches hold.', CHECK),
+            (MEET, 'What the rehearsal found between the three rungs, and the test of each place.', CHECK),
             (STORE + '9. Hand-overs', 'The rows, the facts and the sentences of the skills, for your record.md.')])
 R['J'] = dict(
   finished=True, lands_only_with=['C'],
@@ -47,6 +49,7 @@ R['J'] = dict(
             (ONE_JVM + 'BUILT.md#What one compile left for the next', 'The twelve leaks, each with its repair.', CHECK),
             (ONE_JVM + 'BUILT.md#What stays from one compile to the next, and why it is right', 'What was looked at and left.', CHECK),
             (ONE_JVM + 'BUILT.md#The driver', 'What the driver does at a time-out, a full heap and a death.', CHECK),
+            (MEET, 'What the rehearsal found between the three rungs, and the test of each place.', CHECK),
             (ONE_JVM + 'BUILT.md#The proof', 'The whole list in two orders and alone, and what was not run.', CHECK)])
 R['D'] = dict(
   finished=True,
@@ -61,6 +64,7 @@ R['D'] = dict(
             (RATIONAL + '6. The ways, and the target of one second', 'The design, the evidence that it is right, and the three answers that differed by their scope.', CHECK),
             (RATIONAL + '8.3 What is kept', 'The one rule that keeps every answer, and what is not kept.', CHECK),
             (RATIONAL + '8.4 What each step could break', 'Each step with the run that shows that it does not, and the audit.', CHECK),
+            (MEET, 'What the rehearsal found between the three rungs, and the test of each place.', CHECK),
             (RATIONAL + '8.6 The degenerate case', 'The case that the curator asked to be run once.')])
 R['P'] = dict(
   blurb="a pair, or the void value, passed compiled where a parameter has the type Any arrives in pieces or stops the code generator: println of a pair out of a list prints 4 for (3,4) (R-1166, R-1080, R-1679), and a function type or a dotted method over Any dies.",
