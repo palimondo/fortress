@@ -1524,18 +1524,33 @@ nameTemp + "\n" +
         return Naming.internalToDesc(NamingCzar.makeArrowDescriptor(ifNone, domain, range));
     }
 
-    private StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
+    protected StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
         List<StaticParam> tsp = templateStaticParams();
         List<StaticParam> fsp = staticParametersOf(f.getF());
         if (tsp == null || fsp == null || tsp.size() != fsp.size()
-            || !(f.getF() instanceof DeclaredFunction) || !(principalMember.getF() instanceof DeclaredFunction))
+            || !callersPrincipal(f) &&
+               (!(f.getF() instanceof DeclaredFunction) || !(principalMember.getF() instanceof DeclaredFunction)))
             return null;
         List<StaticArg> args = new ArrayList<StaticArg>();
         for (StaticParam sp : tsp) {
             if (!(sp.getKind() instanceof KindType) && !callersPrincipal(f)) return null;
             args.add(STypesUtil.staticParamToArg(sp));
         }
-        return new StaticTypeReplacer(fsp, args);
+        StaticTypeReplacer atT = new StaticTypeReplacer(fsp, args);
+        return f.equals(principalMember) || boundsHold(fsp, atT, args) ? atT : null;
+    }
+
+    /* Whether the template's static parameters, args, meet the bounds of the arm's, fsp:
+       where one does not, the arm runs at the values' types, and its bounds are tested. */
+    private boolean boundsHold(List<StaticParam> fsp, StaticTypeReplacer atT, List<StaticArg> args) {
+        TypeAnalyzer inTemplate = ta.extendJ(templateStaticParams(),
+                edu.rice.cs.plt.tuple.Option.<com.sun.fortress.nodes.WhereClause>none());
+        for (int i = 0; i < fsp.size(); i++)
+            for (BaseType b : fsp.get(i).getExtendsClause())
+                if (!(args.get(i) instanceof TypeArg)
+                    || !inTemplate.lteq(((TypeArg) args.get(i)).getTypeArg(), atT.replaceIn(b)))
+                    return false;
+        return true;
     }
 
     /*
@@ -3051,6 +3066,43 @@ nameTemp + "\n" +
         @Override
         protected boolean callersPrincipal(TaggedFunctionName f) {
             return callTargets != null && f.equals(principalMember);
+        }
+
+        /* A caller's overload set runs its principal member alone at the template's static
+           arguments, the call's: each other generic member's come from the values. */
+        @Override
+        protected StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
+            return callTargets != null && !f.equals(principalMember) ? null : super.atTemplateParams(f);
+        }
+
+        /*
+         * Whether f is a generic declaration of an api in a caller's overload set.  Its
+         * component's table of instances has a name that the api does not give, so the arm
+         * keeps its instances in a table of the caller's (callersTables).
+         */
+        private boolean tabledByCaller(TaggedFunctionName f) {
+            return callTargets != null && !f.tagA.equals(ifNone) && staticParametersOf(f.tagF) != null;
+        }
+
+        @Override
+        protected String generateClosureTableName(TaggedFunctionName f) {
+            return tabledByCaller(f) ?
+                Naming.cacheTableName(f.tagA.getText() + "." + f.tagF.unambiguousName().getText()) :
+                super.generateClosureTableName(f);
+        }
+
+        @Override
+        protected String generateClosureTableOwner(TaggedFunctionName f) {
+            return tabledByCaller(f) ? packageAndClassName : super.generateClosureTableOwner(f);
+        }
+
+        /** The names of the tables that the arms of this caller's overload set read in the caller's class. */
+        public Set<String> callersTables() {
+            Set<String> names = new java.util.TreeSet<String>();
+            for (TaggedFunctionName f : lessSpecificThanSoFar)
+                if (tabledByCaller(f) && !f.equals(principalMember))
+                    names.add(generateClosureTableName(f));
+            return names;
         }
 
         /**

@@ -170,7 +170,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
                              Option<Type> type_result, Option<Type> schema_result) {
         List<IdOrOp> members = Useful.applyToAll(the_overloads, overloadingToIdOrOp);
         if (the_overloads.size() > 1) {
-            String overloadingName = setName(originalName, members, hasOneGenericMember(the_overloads));
+            String overloadingName = setName(originalName, members, hasGenericMember(the_overloads));
             sets.put(the_overloads, new TypedIdOrOpList(NodeUtil.getSpan(that), overloadingName, members,
                                                         that.getInfo().getExprType()));
             IdOrOp overloadingName_ = that instanceof OpRef
@@ -192,7 +192,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
      * The name of a call's overload set: the call's name, then its members' names.  The name
      * is a function of the members alone, since one declaration is made for each list of
      * members (OverloadRewriter.rewriteComponent), and walk binds the set by its name.  Where
-     * one member is generic (hasOneGenericMember), the set is written as a template class
+     * a member is generic (hasGenericMember), the set is written as a template class
      * (OverloadSet, generateAnOverloadDefinition), whose name the class loader reads: there
      * the members are parted by a middle dot, and a dot of a member's name is a character
      * that no api's name holds, since the loader reads a comma as the static arguments'
@@ -216,19 +216,17 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
     }
 
     /*
-     * Whether exactly one member of a call's overload set has static parameters in its
-     * schema: the set's principal member then, less specific than each other member, at whose
-     * schema the set's template is written (OverloadSet.templateSchema).  A set of two or
-     * more generic members keeps a name that the class loader cannot read.
+     * Whether a member of a call's overload set has static parameters in its schema: where
+     * the set's principal member, less specific than each other member, is such a one, the
+     * set's template is written at its schema (OverloadSet.templateSchema).
      */
-    private static boolean hasOneGenericMember(List<Overloading> set) {
-        int found = 0;
+    private static boolean hasGenericMember(List<Overloading> set) {
         for (Overloading o : set) {
             Option<ArrowType> s = o.getSchema();
             if (s.isSome() && !s.unwrap().getInfo().getStaticParams().isEmpty() && o.getType().isSome())
-                found++;
+                return true;
         }
-        return found == 1;
+        return false;
     }
 
 

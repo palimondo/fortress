@@ -3196,10 +3196,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          */
         
         // tables to cache dynamic instantiations of generic functions
-        for (Functional def : tabledInWrittenOrder(this.topLevelOverloads)) {
-            
+        // of this component, and, for the arms of its calls' overload sets, of an api's
+        List<String> tables = new ArrayList<String>();
+        for (Functional def : tabledInWrittenOrder(this.topLevelOverloads))
             //table name built off the unambiguous name for the function definition (includes line numbers)
-            String tableName = Naming.cacheTableName(def.unambiguousName().getText());
+            tables.add(Naming.cacheTableName(def.unambiguousName().getText()));
+        Set<String> callersTables = new java.util.TreeSet<String>();
+        for (RewrittenSet named : rewrittenSets.values())
+            for (OverloadSet.AmongApis os : named.sets.values())
+                callersTables.addAll(os.callersTables());
+        tables.addAll(callersTables);
+        for (String tableName : tables) {
             
             //owning class is the component class
             String className = packageAndClassName;
@@ -10416,7 +10423,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private static final class RewrittenSet {
         final MultiMap<Integer, OverloadSet.TaggedFunctionName> members =
             new MultiMap<Integer, OverloadSet.TaggedFunctionName>();
-        final Map<Integer, OverloadSet> sets = new HashMap<Integer, OverloadSet>();
+        final Map<Integer, OverloadSet.AmongApis> sets = new HashMap<Integer, OverloadSet.AmongApis>();
 
         /* The one member of n parameters; null where there are more or none. */
         OverloadSet.TaggedFunctionName alone(int n) {
@@ -10474,7 +10481,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * number that one member alone has gets no overload method from the split, and a call
      * that chose that member names the method at its signature: the method nm there calls the
      * member's plain method, or the api's uncovered declaration above a covered one
-     * (apiDeclarationAbove), as a direct call does.  A generic member needs none: the call
+     * (apiDeclarationAbove, genericCoverAbove), as a direct call does.  A generic member needs none: the call
      * names its own template (genericTemplate).
      */
     private void forwardToMember(String nm, OverloadSet.TaggedFunctionName f) {
@@ -10490,11 +10497,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         fmv.visitCode();
         for (int k = 0; k < args.size(); k++)
             fmv.visitVarInsn(ALOAD, k);
-        fmv.visitMethodInsn(INVOKESTATIC, NamingCzar.apiAndMethodToMethodOwner(f.getA(), f.getF()),
-                NamingCzar.apiAndMethodToMethod(f.getA(), f.getF()), targetSig);
-        if (!sig.substring(sig.indexOf(')')).equals(targetSig.substring(targetSig.indexOf(')'))))
-            InstantiatingClassloader.generalizedCastTo(fmv,
-                    NamingCzar.jvmTypeDesc(f.getF().getReturnType().unwrap(), f.getA(), Flatten.Role.CAST_TARGET));
+        GenericCover g = f.getA().equals(thisApi()) || w != null ? null : genericCoverAbove(f.getA(), f.getF());
+        if (g != null) {
+            callGenericCover(fmv, g, sig, f.getReturnType(), f.getA());
+        } else {
+            fmv.visitMethodInsn(INVOKESTATIC, NamingCzar.apiAndMethodToMethodOwner(f.getA(), f.getF()),
+                    NamingCzar.apiAndMethodToMethod(f.getA(), f.getF()), targetSig);
+            if (!sig.substring(sig.indexOf(')')).equals(targetSig.substring(targetSig.indexOf(')'))))
+                InstantiatingClassloader.generalizedCastTo(fmv,
+                        NamingCzar.jvmTypeDesc(f.getF().getReturnType().unwrap(), f.getA(), Flatten.Role.CAST_TARGET));
+        }
         fmv.visitInsn(ARETURN);
         fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
         fmv.visitEnd();
