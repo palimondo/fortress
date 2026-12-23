@@ -163,6 +163,8 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.SourceLoc;
 import com.sun.fortress.nodes_util.Span;
+import com.sun.fortress.repository.ComponentCode;
+import com.sun.fortress.repository.FortressRepository;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.BAlongTree;
 import com.sun.fortress.runtimeSystem.InitializedInstanceField;
@@ -412,6 +414,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
 
+    /* The other components' trees, as the repository has them. */
+    private final NumeralCoercionFold.Components trees;
+
     // Create a fresh codegen object for a nested scope.  Technically,
     // we ought to be able to get by with a single lexEnv, because
     // variables ought to be unique by location etc.  But in practice
@@ -463,12 +468,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         this.receivedFnRef = c.receivedFnRef;
         this.receivedArrow = c.receivedArrow;
         this.rewrittenSets = c.rewrittenSets;
+        this.trees = c.trees;
     }
 
     public CodeGen(Component c,
                    TypeAnalyzer ta, ParallelismAnalyzer pa, FreeVariables fv,
-                   FreeVarTypes fvt, ComponentIndex ci, GlobalEnvironment env) {
+                   FreeVarTypes fvt, ComponentIndex ci, GlobalEnvironment env,
+                   final FortressRepository repository) {
         component = c;
+        trees = repository::getTree;
         rewrittenSets = new HashMap<String, RewrittenSet>();
         localFunctionNames = new HashSet<String>();
         closureClassNames = new HashSet<String>();
@@ -477,10 +485,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         openedSizeTables = new int[1];
         taskClasses = new int[1];
         packageAndClassName = NamingCzar.javaPackageClassForApi(c.getName());
-        String dotted = NamingCzar.javaPackageClassForApi(c.getName(), ".");
         JarOutputStream jos;
         try {
-            jos = new JarOutputStream(new BufferedOutputStream( new FileOutputStream(NamingCzar.cache + dotted + ".jar")));
+            jos = new JarOutputStream(new BufferedOutputStream( new FileOutputStream(ComponentCode.inTheMaking(c.getName()))));
         } catch (FileNotFoundException e) {
             throw new RuntimeException(e);
         } catch (IOException e) {
@@ -9978,7 +9985,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * value, boxed as the place's type is.
      */
     private boolean emitFoldedNumeral(_RewriteFnApp x, String desc) {
-        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component);
+        Object k = NumeralCoercionFold.fold((FnRef) x.getFunction(), x.getArgument(), component, trees);
         if (k == null) return false;
         String prim = k instanceof Integer ? NamingCzar.descInt : k instanceof Long ? NamingCzar.descLong
                     : k instanceof Float ? NamingCzar.descFloat : NamingCzar.descDouble;

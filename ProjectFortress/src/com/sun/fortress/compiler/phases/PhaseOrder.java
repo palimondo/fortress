@@ -162,7 +162,8 @@ public enum PhaseOrder {
         Phase phase = new EmptyPhase(env, apis, components, lastModified);
         
         for (int i = 0; i < order.length; i++) {
-            phase = order[i].makePhaseOrderHelper(phase);
+            phase = order[i] == CODEGEN ? new CodeGenerationPhase(phase, repository)
+                  : order[i].makePhaseOrderHelper(phase);
         }
         
         return phase;
@@ -206,8 +207,6 @@ public enum PhaseOrder {
                 return new OverloadRewritingForInterpreterPhase(phase);
             case ENVGEN:
                 return new EnvGenerationPhase(phase);
-            case CODEGEN:
-                return new CodeGenerationPhase(phase);
             default:
                 return InterpreterBug.bug("Unknown static analysis phase: "
                         + phaseName);

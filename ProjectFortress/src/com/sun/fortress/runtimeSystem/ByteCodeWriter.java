@@ -12,8 +12,9 @@
 package com.sun.fortress.runtimeSystem;
 
 import com.sun.fortress.useful.Useful;
+import com.sun.fortress.useful.WholeFile;
 
-import java.io.FileOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
@@ -51,9 +52,8 @@ public class ByteCodeWriter {
         String directoryName = fileName.substring(0, fileName.lastIndexOf(slash));
         try {
             Useful.ensureDirectoryExists(directoryName);
-            FileOutputStream out = new FileOutputStream(fileName);
+            WholeFile out = new WholeFile(new File(fileName));
             out.write(bytes);
-            out.flush();  // Is this implicit in close?
             out.close();
         } catch (Throwable t) {
             throw new RuntimeException(t);

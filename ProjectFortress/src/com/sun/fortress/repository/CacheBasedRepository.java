@@ -12,34 +12,29 @@
 package com.sun.fortress.repository;
 
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.TaggedApiName;
 import com.sun.fortress.compiler.environments.SimpleClassLoader;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.exceptions.shell.RepositoryError;
-import com.sun.fortress.exceptions.shell.ShellException;
 import com.sun.fortress.nodes.APIName;
-import com.sun.fortress.nodes.Api;
 import com.sun.fortress.nodes.CompilationUnit;
 import com.sun.fortress.nodes.Component;
-import com.sun.fortress.nodes_util.ASTIO;
 import com.sun.fortress.nodes_util.NodeComparator;
 import com.sun.fortress.nodes_util.NodeUtil;
-import com.sun.fortress.repository.graph.ApiGraphNode;
-import com.sun.fortress.repository.graph.ComponentGraphNode;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.Debug;
-import com.sun.fortress.exceptions.*;
-import edu.rice.cs.plt.tuple.Option;
+import com.sun.fortress.useful.Fn;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.FileInputStream;
-import java.nio.charset.Charset;
-import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * The trees of analyzed apis and components, in one folder of the store.  A tree's file is named by the hash of all that the
+ * tree was made from (Fingerprint), and never changes: another source, or another library, gives another file.
+ */
 public class CacheBasedRepository { // extends StubRepository implements FortressRepository {
 
 
@@ -49,9 +44,32 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
             new BATree<APIName, ComponentIndex>(NodeComparator.apiNameComparer);
 
     protected final String pwd;
-    
+
+    private final DerivedFiles<CompilationUnit> apiTrees;
+    private final DerivedFiles<CompilationUnit> componentTrees;
+
     public CacheBasedRepository(String _pwd) {
         pwd = _pwd;
+        apiTrees = new DerivedFiles<CompilationUnit>(new IOAst(new Fn<TaggedApiName, String>() {
+            @Override
+            public String apply(TaggedApiName name) {
+                return apiFile(name);
+            }
+        }));
+        componentTrees = new DerivedFiles<CompilationUnit>(new IOAst(new Fn<TaggedApiName, String>() {
+            @Override
+            public String apply(TaggedApiName name) {
+                return componentFile(name);
+            }
+        }));
+    }
+
+    private String apiFile(TaggedApiName name) {
+        return ProjectProperties.apiFileName(pwd, NamingCzar.deCaseName(name));
+    }
+
+    String componentFile(TaggedApiName name) {
+        return ProjectProperties.compFileName(pwd, NamingCzar.deCaseName(name));
     }
 
     public Map<APIName, ApiIndex> apis() {
@@ -62,58 +80,37 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         return components;
     }
 
-    public ApiIndex getApi(APIName name, String sourcePath) throws FileNotFoundException, IOException {
-        ApiIndex ci = apis.get(name);
-        if (ci != null) return ci;
-        String s = apiFileName(name, sourcePath);
-
-        File f = new File(s);
-        if (!f.exists()) {
-            throw new FileNotFoundException(s);
+    /** The api of this name in the store, or null. */
+    ApiIndex getApi(TaggedApiName name) {
+        CompilationUnit tree = apiTrees.get(name);
+        ApiIndex ci = apis.get(name.getName());
+        if (tree != null && (ci == null || ci.ast() != tree)) {
+            ci = (ApiIndex) IndexBuilder.buildCompilationUnitIndex(tree, new File(apiFile(name)).lastModified(), true);
+            apis.put(name.getName(), ci);
         }
-        Option<CompilationUnit> candidate = ASTIO.readJavaAst(s);
-        if (candidate.isNone()) {
-            throw new RepositoryError("Could not deserialize contents of repository file " + s);
-        }
-        ci = (ApiIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
-                                                              f.lastModified(), true);
-        apis.put(name, ci);
-        return ci;
+        return tree == null ? null : ci;
     }
 
-    public ComponentIndex getComponent(APIName name, String sourcePath) throws FileNotFoundException, IOException {
-        ComponentIndex ci = components.get(name);
-        if (ci != null) return ci;
-        String s = compFileName(name, sourcePath);
-
-        File f = new File(s);
-        if (!f.exists()) {
-            throw new FileNotFoundException(s);
+    /** The component of this name in the store, or null. */
+    ComponentIndex getComponent(TaggedApiName name) {
+        CompilationUnit tree = componentTrees.get(name);
+        ComponentIndex ci = components.get(name.getName());
+        if (tree != null && (ci == null || ci.ast() != tree)) {
+            ci = (ComponentIndex) IndexBuilder.buildCompilationUnitIndex(tree, new File(componentFile(name)).lastModified(), false);
+            components.put(name.getName(), ci);
         }
-        Option<CompilationUnit> candidate = ASTIO.readJavaAst(s);
-        if (candidate.isNone()) {
-            throw new RepositoryError("Could not deserialize contents of repository file " + s);
-        }
-        ci = (ComponentIndex)IndexBuilder.buildCompilationUnitIndex(candidate.unwrap(),
-                                                                    f.lastModified(), false);
-        components.put(name, ci);
-        return ci;
-
+        return tree == null ? null : ci;
     }
 
-    public void addApi(APIName name, ApiIndex def, String sourcePath) {
-        CompilationUnit ast = def.ast();
-        checkName(name, ast);
+    /** The tree of the component of this name in the store, or null. */
+    Component getTree(TaggedApiName name) {
+        return (Component) componentTrees.get(name);
+    }
 
+    public void addApi(APIName name, ApiIndex def) {
+        checkName(name, def.ast());
         Debug.debug(Debug.Type.REPOSITORY, 2, "Api ", name, " created at ", def.modifiedDate());
         apis.put(name, def);
-
-        try {
-            ASTIO.writeJavaAst(ast, apiFileName(ast.getName(), sourcePath));
-        }
-        catch (IOException e) {
-            throw new ShellException(e);
-        }
     }
 
     private void checkName(APIName name, CompilationUnit ast) throws RepositoryError {
@@ -124,19 +121,20 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         }
     }
 
-    public void addComponent(APIName name, ComponentIndex def, String sourcePath) {
-        CompilationUnit ast = def.ast();
-        checkName(name, ast);
+    public void addComponent(APIName name, ComponentIndex def) {
+        checkName(name, def.ast());
         Debug.debug(Debug.Type.REPOSITORY, 2, "addComponent: Component ", name, " created at ", def.modifiedDate());
         // Cache component for quick retrieval.
         components.put(name, def);
+    }
 
-        try {
-            ASTIO.writeJavaAst(ast, compFileName(ast.getName(), sourcePath));
-        }
-        catch (IOException e) {
-            throw new ShellException(e);
-        }
+    /** Puts a tree into the store. */
+    void keep(CompilationUnit tree, Fingerprint madeFrom) throws IOException {
+        TaggedApiName name = madeFrom.name(tree.getName());
+        boolean component = tree instanceof Component;
+        madeFrom.writeBeside(new File(component ? componentFile(name) : apiFile(name)));
+        (component ? componentTrees : apiTrees).put(name, tree);
+        StoreSweep.sweep(pwd, tree.getName());
     }
 
     public void deleteApi(APIName name) {
@@ -148,53 +146,10 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         SimpleClassLoader.reloadEnvironment(NodeUtil.nameString(name));
     }
 
-    private String compFileName(APIName name, String sourcePath) {
-        return NamingCzar.cachedPathNameForCompAst(pwd, sourcePath, name);
-    }
-
-    private String apiFileName(APIName name, String sourcePath) {
-        return NamingCzar.cachedPathNameForApiAst(pwd, sourcePath, name);
-    }
-
-    private long dateFromFile(APIName name, String s, String tag) throws FileNotFoundException {
-        File f = new File(s);
-        if (!f.exists()) throw new FileNotFoundException(tag + name.toString() + " (file " + s + ")");
-        return f.lastModified();
-    }
-
-    public long getModifiedDateForApi(ApiGraphNode node) throws FileNotFoundException {
-        APIName name = node.getName();
-        String sourcePath = node.getSourcePath();
-        ApiIndex i = apis.get(name);
-
-        if (i != null) {
-            Debug.debug(Debug.Type.REPOSITORY, 2, "Cached modified date for api ", name, " is ", i.modifiedDate());
-            return i.modifiedDate();
-        }
-
-        String s = apiFileName(name, sourcePath);
-        String tag = "API ";
-        return dateFromFile(name, s, tag);
-    }
-
-    public long getModifiedDateForComponent(ComponentGraphNode node) throws FileNotFoundException {
-        APIName name = node.getName();
-        String sourcePath = node.getSourcePath();
-
-        ComponentIndex i = components.get(name);
-        if (i != null) {
-            Debug.debug(Debug.Type.REPOSITORY,
-                        2,
-                        "Cached modified date for component ",
-                        name,
-                        " is ",
-                        i.modifiedDate());
-            return i.modifiedDate();
-        }
-
-        String s = compFileName(name, sourcePath);
-        String tag = "Component ";
-        return dateFromFile(name, s, tag);
+    /** Leaves the component's tree to the disk alone, or takes it out of the store. */
+    void forget(TaggedApiName name, boolean andTheFileToo) {
+        componentTrees.forget(name);
+        if (andTheFileToo) new File(componentFile(name)).delete();
     }
 
     public void clear() {
@@ -204,7 +159,9 @@ public class CacheBasedRepository { // extends StubRepository implements Fortres
         for (APIName componentName : components.keySet()) {
             deleteComponent(componentName);
         }
+        apiTrees.clear();
+        componentTrees.clear();
     }
-        
+
 
 }

@@ -25,9 +25,7 @@ import com.sun.fortress.nodes.*;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
-import com.sun.fortress.repository.DerivedFiles;
 import com.sun.fortress.repository.GraphRepository;
-import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.BASet;
 import com.sun.fortress.useful.Useful;
 import edu.rice.cs.plt.tuple.Option;
@@ -42,8 +40,6 @@ public class ComponentWrapper extends NonApiWrapper {
      * Next three lines are for the "cache" of rewritten ASTs
      */
 
-    private final DerivedFiles<CompilationUnit> componentCache;
-
     public static boolean noCache;
     private final GraphRepository graphRepository;
     Component transformed;
@@ -52,8 +48,7 @@ public class ComponentWrapper extends NonApiWrapper {
 
     private Component getCached(ComponentIndex comp) {
         if (cacheDisabled) return null;
-        else return (Component) componentCache.get(graphRepository.pathTaggedComponent(comp.ast().getName()),
-                                                   comp.modifiedDate());
+        else return graphRepository.getRewritten(comp.ast().getName());
     }
 
     // called from evalComponent
@@ -64,7 +59,6 @@ public class ComponentWrapper extends NonApiWrapper {
         super((Component) comp.ast(), linker, implicitLibs);
         cacheDisabled = noCache;
         graphRepository = gr;
-        componentCache = gr.getDerivedComponentCache(ProjectProperties.INTERPRETER_CACHE_DIR);
         transformed = getCached(comp);
     }
 
@@ -93,7 +87,6 @@ public class ComponentWrapper extends NonApiWrapper {
                             GraphRepository gr) {
         super((Component) comp.ast(), api_list, linker, implicitLibs);
         cacheDisabled = noCache;
-        componentCache = gr.getDerivedComponentCache(ProjectProperties.INTERPRETER_CACHE_DIR);
         graphRepository = gr;
         transformed = getCached(comp);
     }
@@ -109,13 +102,13 @@ public class ComponentWrapper extends NonApiWrapper {
             cu = (Component) RewriteInPresenceOfTypeInfoVisitor.Only.visit(comp_unit);
             transformed = (Component) desugarer.visit(cu); // Rewrites cu!
             if (!cacheDisabled) {
-                componentCache.put(graphRepository.pathTaggedComponent(transformed.getName()), transformed);
+                graphRepository.addRewritten(transformed.getName(), transformed);
             }
         }
 
         if (!cacheDisabled && exportsMain(transformed)) {
             // It's not a library, no point keeping this copy in memory.
-            componentCache.forget(graphRepository.pathTaggedComponent(transformed.getName()));
+            graphRepository.forgetRewritten(transformed.getName());
         }
         cu = transformed;
         getEnvBuilder().visit(cu);

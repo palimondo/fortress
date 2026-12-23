@@ -23,8 +23,8 @@ public class ComponentGraphNode extends GraphNode {
     private Option<ComponentIndex> component;
     private final String k;
 
-    public ComponentGraphNode(APIName name, String canonicalSourceName, long sourceDate) {
-        super(name, canonicalSourceName, sourceDate);
+    public ComponentGraphNode(APIName name, String canonicalSourceName) {
+        super(name, canonicalSourceName);
         k = key(name);
         this.component = Option.none();
     }
@@ -51,9 +51,8 @@ public class ComponentGraphNode extends GraphNode {
         return component;
     }
 
-    public void setComponent(ComponentIndex c, long cacheDate) {
+    public void setComponent(ComponentIndex c) {
         this.component = Option.wrap(c);
-        this.cacheDate = cacheDate;
     }
 
 

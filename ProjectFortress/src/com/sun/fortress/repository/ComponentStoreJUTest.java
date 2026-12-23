@@ -1,0 +1,370 @@
+package com.sun.fortress.repository;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
+import com.sun.fortress.Shell;
+import com.sun.fortress.useful.TestCaseWrapper;
+
+/**
+ * The store of components: what a compile makes is what a run runs, whatever lay in the store before; nothing in it changes
+ * once it is made; and what is there is not made again.
+ */
+public class ComponentStoreJUTest extends TestCaseWrapper {
+
+    private static final String TMP = new File(System.getProperty("java.io.tmpdir")).getAbsolutePath();
+    private static int folders = 0;
+
+    /** A new folder for a test's sources. */
+    private static File folder(String name) {
+        File f = new File(new File(TMP, "ComponentStoreJUTest-" + System.nanoTime() + "-" + folders++), name);
+        assertTrue("a scratch folder", f.mkdirs());
+        return f;
+    }
+
+    private static File write(File dir, String name, String... lines) throws Exception {
+        File f = new File(dir, name);
+        Files.write(f.toPath(), Arrays.asList(lines), StandardCharsets.UTF_8);
+        return f;
+    }
+
+    private static File program(File dir, String name, String prints) throws Exception {
+        return write(dir, name + ".fss", "component " + name, "export Executable", "run(): () = println(\"" + prints + "\")", "end");
+    }
+
+    /** The exit code of the command, run in this JVM. */
+    private static int fortress(String command, File src) throws Throwable {
+        Shell.useCompilerLibraries();
+        return Shell.subMain(new String[] { command, src.getPath() });
+    }
+
+    private static void compiles(String when, File src) throws Throwable {
+        assertEquals("the exit code of the compile " + when, 0, fortress("compile", src));
+    }
+
+    private static File jar(String component) {
+        return new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar");
+    }
+
+    /** The strings that the component's classes load, and the owners of the methods that they call. */
+    private static TreeSet<String> code(String component) throws Exception {
+        final TreeSet<String> found = new TreeSet<String>();
+        if (!jar(component).exists()) return found;
+        JarFile jar = new JarFile(jar(component));
+        try {
+            for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
+                JarEntry e = es.nextElement();
+                if (!e.getName().endsWith(".class")) continue;
+                InputStream in = jar.getInputStream(e);
+                new ClassReader(in).accept(new ClassVisitor(Opcodes.ASM9) {
+                    public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+                        return new MethodVisitor(Opcodes.ASM9) {
+                            public void visitLdcInsn(Object k) {
+                                if (k instanceof String) found.add((String) k);
+                            }
+                            public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
+                                found.add(owner);
+                            }
+                        };
+                    }
+                }, 0);
+                in.close();
+            }
+        } finally {
+            jar.close();
+        }
+        return found;
+    }
+
+    private static void prints(String when, String text, String component) throws Exception {
+        assertTrue("the text \"" + text + "\" in " + component + "'s jar " + when + ": " + code(component), code(component).contains(text));
+    }
+
+    /** The files of the component of that kind in one of the folders of the caches, the last made first. */
+    private static List<File> entries(String folder, String component, String suffix) {
+        File[] found = new File(folder).listFiles((dir, name) -> name.startsWith(component + "-") && name.endsWith("." + suffix));
+        Arrays.sort(found, Comparator.comparingLong(File::lastModified).reversed());
+        return Arrays.asList(found);
+    }
+
+    /** The component's tree in one of the folders of trees, the last made. */
+    private static File tree(String cache, File src) {
+        List<File> trees = entries(cache, src.getName().substring(0, src.getName().length() - 4), "tfs");
+        assertFalse("no tree of " + src + " in " + cache, trees.isEmpty());
+        return trees.get(0);
+    }
+
+    private static void cutInHalf(File f) throws Exception {
+        assertTrue("the entry " + f, f.length() > 0);
+        byte[] b = Files.readAllBytes(f.toPath());
+        Files.write(f.toPath(), Arrays.copyOf(b, b.length / 2));
+    }
+
+    /** What a command prints that is run in a JVM of its own, or a script, over this JVM's caches, and its exit code. */
+    private static String[] run(File dir, List<String> command, String... environment) throws Exception {
+        ProcessBuilder b = new ProcessBuilder(command).directory(dir).redirectErrorStream(true);
+        Map<String, String> env = b.environment();
+        env.remove("JAVA_TOOL_OPTIONS");
+        env.remove("FORTRESS_LIBRARY");
+        env.put("FORTRESS_HOME", ProjectProperties.FORTRESS_AUTOHOME);
+        env.put("FORTRESS_CACHES", ProjectProperties.CACHES);
+        env.put("JAVA_FLAGS", "-Xmx2g -Xss64m -Djava.io.tmpdir=" + TMP);
+        for (String s : environment) {
+            int i = s.indexOf('=');
+            if (i < 0) env.remove(s);
+            else env.put(s.substring(0, i), s.substring(i + 1));
+        }
+        Process p = b.start();
+        p.getOutputStream().close();
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        p.getInputStream().transferTo(out);
+        // A JVM says which options it takes from the environment.
+        return new String[] { String.valueOf(p.waitFor()), out.toString("UTF-8").replaceAll("(?m)^Picked up .*\\R", "").trim() };
+    }
+
+    private static String bin(String script) {
+        return ProjectProperties.FORTRESS_AUTOHOME + "/bin/" + script;
+    }
+
+    /* R-757 */
+    public void testAnEditThatWasTypecheckedFirstIsCompiled() throws Throwable {
+        File src = program(folder("step"), "CacheStep", "before the edit");
+        compiles("of the program", src);
+        prints("before the edit", "before the edit", "CacheStep");
+        program(src.getParentFile(), "CacheStep", "after the edit");
+        assertEquals("the exit code of the typecheck", 0, fortress("typecheck", src));
+        compiles("after the typecheck", src);
+        prints("after an edit, a typecheck and a compile", "after the edit", "CacheStep");
+        assertTrue("the jar deleted", jar("CacheStep").delete());
+        compiles("with the jar gone", src);
+        prints("deleted and compiled again", "after the edit", "CacheStep");
+    }
+
+    /* R-1612 */
+    public void testTheLastCompiledOfTwoProgramsOfOneNameIsThere() throws Throwable {
+        File a = program(folder("a"), "CacheTwin", "the program of folder a");
+        File b = program(folder("b"), "CacheTwin", "the program of folder b");
+        compiles("of a", a);
+        compiles("of b", b);
+        prints("after b", "the program of folder b", "CacheTwin");
+        compiles("of a again", a);
+        prints("after a again", "the program of folder a", "CacheTwin");
+    }
+
+    /* R-1613 */
+    public void testASourceReplacedByAnOlderFileIsCompiled() throws Throwable {
+        File src = program(folder("older"), "CacheOlder", "the newer text");
+        compiles("of the newer text", src);
+        program(src.getParentFile(), "CacheOlder", "the older text");
+        Files.setLastModifiedTime(src.toPath(), FileTime.from(java.time.Instant.parse("2026-01-01T00:00:00Z")));
+        compiles("of the older text", src);
+        prints("after the older file took its place", "the older text", "CacheOlder");
+    }
+
+    /* R-1614 */
+    public void testAnEntryOfAnEarlierPhaseIsNotTakenAsFinished() throws Throwable {
+        File dir = folder("alias");
+        write(dir, "CacheLengths.fsi", "api CacheLengths", "type Len = ZZ32", "twice(n: Len): Len", "end");
+        File lengths = write(dir, "CacheLengths.fss", "component CacheLengths", "export CacheLengths", "type Len = ZZ32", "twice(n: Len): Len = n + n", "end");
+        File use = write(dir, "CacheUseLengths.fss", "component CacheUseLengths", "import CacheLengths.{...}", "export Executable",
+                         "run(): () = do", "  k: ZZ32 = twice(21)", "  println(k)", "end", "end");
+        assertEquals("the exit code of the disambiguate", 0, fortress("disambiguate", use));
+        compiles("of a component whose api was disambiguated", lengths);
+        compiles("of its user", use);
+    }
+
+    /* R-1615 */
+    public void testAnApiThatARootApiImportsIsReadByIt() throws Throwable {
+        // The library's CompilerBuiltin.fsi imports StandardTotalOrder from this copy, which lies nearer.
+        File dir = folder("Library");
+        File algebra = new File(dir, "CompilerAlgebra.fsi");
+        String text = new String(Files.readAllBytes(ProjectProperties.SOURCE_PATH.findFile("CompilerAlgebra.fsi").toPath()), StandardCharsets.UTF_8);
+        assertTrue("the trait in the library's api", text.contains("StandardTotalOrder"));
+        write(dir, "CompilerAlgebra.fsi", text);
+        File src = program(dir, "CacheRoots", "over a copy of CompilerAlgebra.fsi");
+        compiles("over the copy", src);
+        write(dir, "CompilerAlgebra.fsi", text.replace("StandardTotalOrder", "TotalOrder"));
+        assertFalse("the compile exits 0 with a name gone that a root api imports", fortress("compile", src) == 0);
+        write(dir, "CompilerAlgebra.fsi", text);
+        compiles("with the name back", src);
+    }
+
+    /* R-1616 */
+    public void testAnEntryCutInHalfIsMadeAgain() throws Throwable {
+        File src = program(folder("torn"), "CacheTorn", "whole");
+        compiles("of the program", src);
+        File tree = tree(ProjectProperties.ANALYZED_CACHE_DIR, src);
+        long whole = tree.length();
+        cutInHalf(tree);
+        compiles("over half of its tree", src);
+        assertEquals("the length of the tree", whole, tree.length());
+        prints("after half a tree", "whole", "CacheTorn");
+        cutInHalf(jar("CacheTorn"));
+        compiles("over half of its jar", src);
+        prints("after half a jar", "whole", "CacheTorn");
+    }
+
+    /* R-1616 */
+    public void testAnEntryOfWalkCutInHalfIsMadeAgain() throws Throwable {
+        File src = program(folder("walk"), "CacheTornWalk", "walked");
+        List<String> walk = Arrays.asList(bin("fortress"), "walk", src.getName());
+        assertEquals("walk", "0 walked", String.join(" ", run(src.getParentFile(), walk)));
+        for (String cache : new String[] { ProjectProperties.INTERPRETER_PARSED_CACHE_DIR, ProjectProperties.INTERPRETER_CACHE_DIR }) {
+            cutInHalf(tree(cache, src));
+            String[] again = run(src.getParentFile(), walk);   // which may say what it found before it makes the tree again
+            assertTrue("walk over half of its tree in " + cache + ": " + again[1], again[0].equals("0") && again[1].endsWith("walked"));
+        }
+    }
+
+    /** The dates of the program's tree and jar. */
+    private static List<FileTime> written(File src, String component) throws Exception {
+        return Arrays.asList(Files.getLastModifiedTime(tree(ProjectProperties.ANALYZED_CACHE_DIR, src).toPath()),
+                             Files.getLastModifiedTime(jar(component).toPath()));
+    }
+
+    public void testAnUnchangedProgramIsNotCompiledAgain() throws Throwable {
+        File src = program(folder("same"), "CacheSame", "the same");
+        compiles("of the program", src);
+        List<FileTime> written = written(src, "CacheSame");
+        compiles("of the program again", src);
+        assertEquals("the dates of its tree and jar after a second compile", written, written(src, "CacheSame"));
+        assertEquals("the exit code of a typecheck", 0, fortress("typecheck", src));
+        assertEquals("the dates after a typecheck", written, written(src, "CacheSame"));
+        Files.setLastModifiedTime(src.toPath(), FileTime.fromMillis(System.currentTimeMillis() + 2000));
+        compiles("of the program with a later date and the same text", src);
+        assertEquals("the dates after the source's date alone changed", written, written(src, "CacheSame"));
+    }
+
+    public void testAnEntryIsNamedByWhatItWasMadeFromAndNeverChanges() throws Throwable {
+        File src = program(folder("named"), "CacheNamed", "one");
+        compiles("of the first text", src);
+        Map<File, byte[]> first = store("CacheNamed");
+        assertEquals("the entries of one compile, each with its fingerprint: " + first.keySet(), 4, first.size());
+        program(src.getParentFile(), "CacheNamed", "two");
+        compiles("of the second text", src);
+        prints("after the second", "two", "CacheNamed");
+        assertEquals("the entries of two compiles", 8, store("CacheNamed").size());
+        for (Map.Entry<File, byte[]> e : first.entrySet())
+            assertTrue("changed: " + e.getKey(), Arrays.equals(e.getValue(), Files.readAllBytes(e.getKey().toPath())));
+        for (File f : store("CacheNamed").keySet()) {
+            if (!f.getName().endsWith(".fingerprint")) continue;
+            byte[] text = Files.readAllBytes(f.toPath());
+            String hash = java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-1").digest(text));
+            assertTrue("the name of " + f, hash.startsWith(f.getName().replaceAll(".*-([0-9a-f]{20})\\..*", "$1")));
+            String lines = new String(text, StandardCharsets.UTF_8);
+            for (String line : new String[] { "unit CacheNamed.fss", "compiler ", "library CompilerLibrary ",
+                                              "source CacheNamed.fss ", "source CompilerBuiltin.fsi ", "source Executable.fsi " })
+                assertTrue("the line " + line + " in " + lines, ("\n" + lines).contains("\n" + line));
+        }
+    }
+
+    /** Every file of the component in the store, with its content. */
+    private static Map<File, byte[]> store(String component) throws Exception {
+        Map<File, byte[]> found = new java.util.TreeMap<File, byte[]>();
+        for (File f : new File(ProjectProperties.ANALYZED_CACHE_DIR).listFiles((dir, name) -> name.startsWith(component + "-")))
+            if (!f.getName().endsWith(".facts")) found.put(f, Files.readAllBytes(f.toPath()));
+        return found;
+    }
+
+    public void testATextThatComesBackIsNotCompiledAgain() throws Throwable {
+        File src = program(folder("back"), "CacheBack", "one");
+        compiles("of the first text", src);
+        List<FileTime> written = written(src, "CacheBack");
+        program(src.getParentFile(), "CacheBack", "two");
+        compiles("of the second text", src);
+        program(src.getParentFile(), "CacheBack", "one");
+        compiles("of the first text again", src);
+        prints("with the first text back", "one", "CacheBack");
+        assertEquals("the date of its jar", written.get(1), Files.getLastModifiedTime(jar("CacheBack").toPath()));
+    }
+
+    public void testOldEntriesGoAndTheNamedOneStays() throws Throwable {
+        File src = program(folder("many"), "CacheMany", "text 0");
+        for (int i = 1; i <= 7; i++) {
+            program(src.getParentFile(), "CacheMany", "text " + i);
+            compiles("of text " + i, src);
+        }
+        prints("after seven texts", "text 7", "CacheMany");
+        for (String kind : new String[] { "tfs", "jar" })
+            assertEquals("the entries that are left", 4, entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheMany", kind).size());
+    }
+
+    public void testARefusedCompileLeavesTheNameAsItWas() throws Throwable {
+        File src = program(folder("refused"), "CacheRefused", "accepted");
+        compiles("of a program", src);
+        write(src.getParentFile(), "CacheRefused.fss", "component CacheRefused", "export Executable", "run(): () = println(nobody)", "end");
+        assertFalse("the compile of a program with an undefined name exits 0", fortress("compile", src) == 0);
+        prints("after a refused compile", "accepted", "CacheRefused");
+    }
+
+    /* R-1617 */
+    public void testARenamedHelperIsRefusedAtTheCompile() throws Throwable {
+        File dir = folder("helper");
+        File src = write(dir, "CacheBound.fss", "component CacheBound", "export Executable",
+                         "pick(n: ZZ32): ZZ32 = builtinPrimitive(\"com.sun.fortress.nativeHelpers.CacheProbeOps.pick\")",
+                         "run(): () = println(pick(41))", "end");
+        File helpers = new File(dir, "classes");
+        String classPath = helpers + File.pathSeparator + System.getProperty("java.class.path");
+        List<String> compile = Arrays.asList(System.getProperty("java.home") + "/bin/java", "-Xmx1g", "-Xss64m", "-Dfile.encoding=UTF-8",
+            "-Djava.io.tmpdir=" + TMP, "-Dfortress.caches=" + ProjectProperties.CACHES,
+            "-cp", classPath, "com.sun.fortress.Shell", "compile", src.getPath());
+        helper(helpers, "pick");
+        String[] first = run(dir, compile);
+        assertEquals("the compile with the helper: " + first[1], "0", first[0]);
+        helper(helpers, "choose");
+        String[] second = run(dir, compile);
+        assertTrue("the compile with the helper's method renamed, exit " + second[0] + ": " + second[1],
+                   !second[0].equals("0") && second[1].contains("names no static helper"));
+    }
+
+    /** A helper class with one method, from an int to an int. */
+    private static void helper(File dir, String method) throws Exception {
+        String name = "com/sun/fortress/nativeHelpers/CacheProbeOps";
+        ClassWriter w = new ClassWriter(0);
+        w.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC, name, null, "java/lang/Object", null);
+        MethodVisitor m = w.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, method, "(I)I", null, null);
+        m.visitCode();
+        m.visitVarInsn(Opcodes.ILOAD, 0);
+        m.visitInsn(Opcodes.IRETURN);
+        m.visitMaxs(1, 1);
+        m.visitEnd();
+        w.visitEnd();
+        File f = new File(dir, name + ".class");
+        f.getParentFile().mkdirs();
+        Files.write(f.toPath(), w.toByteArray());
+    }
+
+    /* R-1619 */
+    public void testTheLastCompilesLibraryGivesTheJar() throws Throwable {
+        File dir = folder("both");
+        write(dir, "CacheGreeting.fsi", "api CacheGreeting", "greet(name: String): String", "end");
+        File src = write(dir, "CacheGreeting.fss", "component CacheGreeting", "export CacheGreeting", "greet(name: String): String = \"hello \" || name", "end");
+        compiles("with the prelude", src);
+        TreeSet<String> prelude = code("CacheGreeting");
+        String[] one = run(dir, Arrays.asList(bin("fortress"), "compile", src.getName()), "FORTRESS_LIBRARY=one");
+        assertEquals("the compile with the one library: " + one[1], "0", one[0]);
+        assertFalse("the code of the two libraries' compiles is the same: " + prelude, prelude.equals(code("CacheGreeting")));
+        compiles("with the prelude again", src);
+        assertEquals("the code after the prelude's compile", prelude, code("CacheGreeting"));
+    }
+}

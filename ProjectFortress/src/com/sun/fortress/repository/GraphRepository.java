@@ -14,15 +14,17 @@ package com.sun.fortress.repository;
 import com.sun.fortress.Shell;
 import com.sun.fortress.compiler.*;
 import com.sun.fortress.compiler.Parser.Result;
+import com.sun.fortress.compiler.phases.PhaseOrder;
 import static com.sun.fortress.compiler.WellKnownNames.defaultLibrary;
 import com.sun.fortress.compiler.index.ApiIndex;
+import com.sun.fortress.compiler.index.CompilationUnitIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.exceptions.MultipleStaticError;
 import com.sun.fortress.exceptions.ProgramError;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.exceptions.WrappedException;
+import com.sun.fortress.exceptions.shell.ShellException;
 import com.sun.fortress.nodes.*;
-import com.sun.fortress.nodes_util.ASTIO;
 import com.sun.fortress.nodes_util.NodeComparator;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
@@ -31,7 +33,6 @@ import com.sun.fortress.runtimeSystem.ByteCodeWriter;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.Debug;
-import com.sun.fortress.useful.DefaultComparator;
 import com.sun.fortress.useful.Fn;
 import com.sun.fortress.useful.Path;
 import com.sun.fortress.useful.Useful;
@@ -81,8 +82,14 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     /* If link is true then pull in a component for an API */
     private boolean link = false;
     
-    static private Map<String, DerivedFiles<CompilationUnit>> otherCaches =
-            new BATree<String, DerivedFiles<CompilationUnit>>(DefaultComparator.<String>normal());
+    /* The nodes that the store does not have, which refreshGraph makes. */
+    private final Set<GraphNode> unmade = new HashSet<GraphNode>();
+
+    /* What each node is made from, for those that load has seen. */
+    private final Map<GraphNode, Fingerprint> fingerprints = new HashMap<GraphNode, Fingerprint>();
+
+    /* The hash of each source, by its file's name, as this repository first met it. */
+    private final Map<String, String> sources = new HashMap<String, String>();
 
     ForeignJava foreignJava = ForeignJava.only;
 
@@ -101,27 +108,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return foreignJava.definesApi(name);
     }
 
-    public DerivedFiles<CompilationUnit> getDerivedComponentCache(final String cache_path) {
-        String key = path + "//" + cache_path;
-        DerivedFiles<CompilationUnit> derived_cache = otherCaches.get(key);
-        if (derived_cache == null) {
-
-            Fn<PathTaggedApiName, String> toCompFileName = new Fn<PathTaggedApiName, String>() {
-                @Override
-                public String apply(PathTaggedApiName x) {
-                    return ProjectProperties.compFileName(cache_path, NamingCzar.deCaseName(x));
-                }
-            };
-
-            IOAst componentReaderWriter = new IOAst(toCompFileName);
-
-            derived_cache = new DerivedFiles<CompilationUnit>(componentReaderWriter);
-
-            otherCaches.put(key, derived_cache);
-        }
-        return derived_cache;
-    }
-
     private static String[] roots() {
         /* files that are dependencies of everything */
         return defaultLibrary();
@@ -135,14 +121,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             APIName name = NodeFactory.makeAPIName(NodeFactory.shellSpan, root);
             File api_file = getApiFile(name);
             ApiGraphNode api = new ApiGraphNode(name, api_file);
-            try {
-                long cache_date = cache.getModifiedDateForApi(api);
-                api.setApi(cache.getApi(api.getName(), api.getSourcePath()), cache_date);
-            }
-            catch (FileNotFoundException e) {
-            }
-            catch (IOException e) {
-            }
             graph.addNode(api);
         }
 
@@ -152,9 +130,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             try {
                 for (APIName api : dependencies(node)) {
                     Debug.debug(Debug.Type.REPOSITORY, 2, "Add edge ", api);
-                    //                    graph.addEdge(node, addApiGraph(api));
-                    addApiGraph(api);
-
+                    graph.addEdge(node, addApiGraph(api));
                 }
             }
             catch (FileNotFoundException e) {
@@ -212,9 +188,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         }
     }
 
-    /* Add an API node to the graph and return the node. If the API exists in the
-     * cache it is loaded, otherwise it will remain empty until it gets
-     * recompiled (probably via refreshGraph).
+    /* Add an API node to the graph and return the node. It remains empty until
+     * refreshGraph, which knows by the whole graph whether the store has it.
      */
     private ApiGraphNode addApiGraph(APIName name) throws FileNotFoundException, IOException {
         Debug.debug(Debug.Type.REPOSITORY, 2, "Add API graph ", name);
@@ -222,10 +197,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         if (node == null) {
 
             if (foreignJava.definesApi(name)) {
-                // TODO not smart about age of native API yet
-                // Make the native API be very old, so nothing is out of date;
+                // A native API has no entry: it is made in each run that meets it.
                 needUpdate = true;
-                node = new ApiGraphNode(name, "ForeignJava", Long.MIN_VALUE);
+                node = new ApiGraphNode(name, "ForeignJava");
                 graph.addNode(node);
                 return node;
             }
@@ -235,22 +209,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             File api_file = getApiFile(name);
             node = new ApiGraphNode(name, api_file);
             graph.addNode(node);
-            try {
-                /* try to load the API from the cache.
-                 * if it fails then it will be reloaded later on
-                 * in refreshGraph
-                 */
-                long cache_date = getCacheDate(node);
-                if (cache_date >= getApiFileDate(node)) {
-                    Debug.debug(Debug.Type.REPOSITORY, 2, "Found cached version of ", node);
-                    node.setApi(cache.getApi(name, node.getSourcePath()), cache_date);
-                }
-            }
-            catch (FileNotFoundException f) {
-                /* oh well */
-            }
-            catch (IOException e) {
-            }
             /* make this API depend on the APIs it imports and comprises */
             for (APIName api : dependencies(node)) {
                 Debug.debug(Debug.Type.REPOSITORY, 2, "Add edge ", api);
@@ -274,24 +232,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             File component_file = getComponentFile(name);
             node = new ComponentGraphNode(name, component_file);
             graph.addNode(node);
-            try {
-                /* try to load the component from the cache.
-                 * if it fails then it will be reloaded later on
-                 * in refreshGraph
-                 */
-                long cache_date = getCacheDate(node);
-                if (cache_date >= getComponentFileDate(node)) {
-                    Debug.debug(Debug.Type.REPOSITORY, 2, "Found cached version of ", node);
-                    node.setComponent(cache.getComponent(name, node.getSourcePath()), cache_date);
-              
-                    
-                }
-            }
-            catch (FileNotFoundException f) {
-                /* oh well */
-            }
-            catch (IOException e) {
-            }
 
             /* Make this component depend on the APIs it imports.
              * For now, calling nodeDependsOnApi when linking will
@@ -356,43 +296,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         }
     }
 
-    private long getCacheDate(ApiGraphNode node) {
-        try {
-            return cache.getModifiedDateForApi(node);
-        }
-        catch (FileNotFoundException e) {
-            return Long.MIN_VALUE;
-        }
-    }
-
-    private long getCacheDate(ComponentGraphNode node) {
-        try {
-            return cache.getModifiedDateForComponent(node);
-        }
-        catch (FileNotFoundException e) {
-            return Long.MIN_VALUE;
-        }
-    }
-
-    private long getCacheDate(GraphNode node) {
-        try {
-            return node.accept(new CacheVisitor());
-        }
-        catch (FileNotFoundException e) {
-            return Long.MIN_VALUE;
-        }
-    }
-
-    private long getComponentFileDate(ComponentGraphNode node) throws FileNotFoundException {
-        return node.getSourceDate();
-    }
-
     private File getComponentFile(APIName name) throws FileNotFoundException {
         return findFile(name, ProjectProperties.COMP_SOURCE_SUFFIX);
-    }
-
-    private long getApiFileDate(ApiGraphNode node) throws FileNotFoundException {
-        return node.getSourceDate();
     }
 
     private File getApiFile(APIName name) throws FileNotFoundException {
@@ -420,20 +325,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return fdot;
     }
 
-    private class CacheVisitor implements GraphVisitor<Long, FileNotFoundException> {
-        public Long visit(ApiGraphNode node) throws FileNotFoundException {
-            return getCacheDate(node);
-        }
-
-        public Long visit(ComponentGraphNode node) throws FileNotFoundException {
-            return getCacheDate(node);
-        }
-    }
-
-    /* What if the file has been edited to include import statements that the cached
-     * version doesn't have? that's ok because the cached version won't be loaded unless it
-     * is newer than the file on disk.
-     */
     private List<APIName> dependencies(ApiGraphNode node) throws FileNotFoundException, StaticError {
         CompilationUnit cu = node.getApi().isSome() ? node.getApi().unwrap().ast() : readCUFor(node,
                                                                                                ProjectProperties.API_SOURCE_SUFFIX);
@@ -457,41 +348,32 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     //     return collectComponentDependencies(nodeToComponent(node));
     // }
 
-    private boolean inApiList(APIName name, List<ApiGraphNode> nodes) {
-        for (ApiGraphNode node : nodes) {
-            if (node.getName().equals(name)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private boolean inComponentList(APIName name, List<ComponentGraphNode> nodes) {
-        for (ComponentGraphNode node : nodes) {
-            if (node.getName().equals(name)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     /* reparse anything that is out of date */
     private AnalyzeResult refreshGraph() throws FileNotFoundException, IOException, StaticError {
         AnalyzeResult result = new AnalyzeResult(IterUtil.<StaticError>empty());
         if (needUpdate) {
             needUpdate = false;
-            OutOfDateVisitor date = new OutOfDateVisitor();
-            for (GraphNode node : graph.nodes()) {
-                node.accept(date);
+            loadAll();
+            List<GraphNode> stale = graph.filter(new Fn<GraphNode, Boolean>() {
+                @Override
+                public Boolean apply(GraphNode node) {
+                    // TODO is this strictly necessary for a native API?
+                    return unmade.contains(node) || node instanceof ApiGraphNode && foreignJava.definesApi(node.getName());
+                }
+            });
+            List<ApiGraphNode> reparseApis = new ArrayList<ApiGraphNode>();
+            List<ComponentGraphNode> reparseComponents = new ArrayList<ComponentGraphNode>();
+            for (GraphNode node : stale) {
+                if (node instanceof ApiGraphNode) reparseApis.add((ApiGraphNode) node);
+                else reparseComponents.add((ComponentGraphNode) node);
             }
-            List<ApiGraphNode> reparseApis = date.apis();
-            List<ComponentGraphNode> reparseComponents = sortComponents(date.components());
+            reparseComponents = sortComponents(reparseComponents);
             Debug.debug(Debug.Type.REPOSITORY, 1, "Out of date APIs ", reparseApis);
             Debug.debug(Debug.Type.REPOSITORY, 1, "Out of date components ", reparseComponents);
             /* these can be parsed all at once */
-            result = parseApis(date.outOfDateApi());
+            result = parseApis(reparseApis);
             for (Map.Entry<APIName, ApiIndex> entry : result.apis().entrySet()) {
-                if (inApiList(entry.getKey(), reparseApis)) {
+                if (reparseApis.contains(graph.find(ApiGraphNode.key(entry.getKey())))) {
                     addApi(entry.getKey(), entry.getValue());
                 }
             }
@@ -510,153 +392,162 @@ public class GraphRepository extends StubRepository implements FortressRepositor
                  */
                 result = parseComponent(syntaxExpand(node), result);
                 
-                // At this point, the jar file should have been generated
-                Linker.generateAliases(node.getName());
-                
                 for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
-                    if (inComponentList(entry.getKey(), reparseComponents)) {
+                    if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
                         addComponent(entry.getKey(), entry.getValue());
                     }
                 }
+                
+                // At this point, the jar file should have been generated
+                Linker.generateAliases(node.getName());
             }
         }
         return result;
     }
 
-    private class OutOfDateVisitor implements GraphVisitor<Boolean, FileNotFoundException> {
-        // Rebuilds get triggered transitively across chains of API dependence.
-        // "Youngest" is computed transitively.
-        private Map<GraphNode, Long> youngestSourceDependedOn;
+    /*
+     * The store.  A component or an api never changes once it is made.  Its name in the store holds the hash of all that it
+     * was made from (Fingerprint), so to find it is to know that a new analysis would make the same one now, and no entry is
+     * ever judged by its age.  Only what has been through all of the compiler's phases, or all of walk's, is kept.
+     */
 
-        // Dates are not available for foreign imports.  Therefore, keep track
-        // of a hashcode of the last-seen build, and if it does not match, then
-        // assume stale.
-        private Set<GraphNode> foreignChange;
-
-        // In a second pass, if anything is stale, or depends on stale, it is
-        // marked for rebuild.
-        private Map<GraphNode, Boolean> staleOrDependsOnStale;
-
-
-        public OutOfDateVisitor() {
-            youngestSourceDependedOn = new HashMap<GraphNode, Long>();
-            staleOrDependsOnStale = new HashMap<GraphNode, Boolean>();
-            foreignChange = new HashSet<GraphNode>();
+    /* Give each node that is new in the graph what the store has for it; what it has not, refreshGraph makes. */
+    private void loadAll() throws IOException {
+        List<GraphNode> components = new ArrayList<GraphNode>();
+        for (GraphNode node : graph.nodes()) {
+            if (fingerprints.containsKey(node) || foreignJava.definesApi(node)) continue;
+            if (node instanceof ComponentGraphNode) components.add(node);
+            else load(node);
         }
+        for (GraphNode node : components) load(node);
+    }
 
-        Fn<GraphNode, Boolean> outOfDateApi() {
-            return new Fn<GraphNode, Boolean>() {
-                @Override
-                public Boolean apply(GraphNode g) {
-                    return g instanceof ApiGraphNode && (staleOrDependsOnStale.get(g) ||
-                                                         // TODO is this strictly necessary?
-                                                         foreignJava.definesApi(((ApiGraphNode) g).getName()));
-                }
-            };
-        }
-
-        Fn<GraphNode, Boolean> outOfDateComponent() {
-            return new Fn<GraphNode, Boolean>() {
-                @Override
-                public Boolean apply(GraphNode g) {
-                    return g instanceof ComponentGraphNode && staleOrDependsOnStale.get(g);
-                }
-            };
-        }
-
-        public List<ApiGraphNode> apis() {
-            return Useful.convertList(Useful.filter(youngestSourceDependedOn.keySet(), outOfDateApi()));
-        }
-
-        /* returns out of date components */
-        public List<ComponentGraphNode> components() {
-            return Useful.convertList(Useful.filter(youngestSourceDependedOn.keySet(), outOfDateComponent()));
-        }
-
-        private Long handle(GraphNode node) throws FileNotFoundException {
-            if (youngestSourceDependedOn.containsKey(node)) {
-                return youngestSourceDependedOn.get(node);
+    private void load(GraphNode node) throws IOException {
+        TaggedApiName name = nameInStore(node);
+        if (node instanceof ApiGraphNode) {
+            ApiIndex api = cache.getApi(name);
+            if (api != null) ((ApiGraphNode) node).setApi(api);
+            else unmade.add(node);
+        } else {
+            boolean made = !makesCode() || ComponentCode.has(fingerprint(node).name(node.getName()));
+            ComponentIndex component = made ? cache.getComponent(name) : null;
+            if (component != null) {
+                ((ComponentGraphNode) node).setComponent(component);
+                if (makesCode()) ComponentCode.bind(node.getName(), fingerprint(node).name(node.getName()));
             }
-            long youngest = node.getSourceDate();
-            youngestSourceDependedOn.put(node, youngest);
-
-            List<GraphNode> depends = graph.depends(node);
-            Debug.debug(Debug.Type.REPOSITORY, 2, node, " depends on ", depends);
-            for (GraphNode next : depends) {
-                if (foreignJava.definesApi(next)) {
-                    // no date information here; need to look for the dependence
-                    // info for this node.
-                    if (foreignJava.dependenceChanged(node, next)) {
-                        Debug.debug(Debug.Type.REPOSITORY, 1, "" + node + " added to foreign change by change in " + next);
-                        foreignChange.add(node);
-                    }
-                }
-
-                long dependent_youngest = handle(next);
-                if (dependent_youngest > youngest) {
-
-                    Debug.debug(Debug.Type.REPOSITORY, 3, next + " has younger source than " + node);
-                    youngest = dependent_youngest;
-                }
-
-            }
-
-            youngestSourceDependedOn.put(node, youngest);
-
-            return youngest;
+            else unmade.add(node);
         }
+        Debug.debug(Debug.Type.REPOSITORY, 1, unmade.contains(node) ? "Not in the store: " : "In the store: ", name, " ", sourceName(node));
+    }
 
-        private Boolean isStale(GraphNode node) throws FileNotFoundException {
-            if (staleOrDependsOnStale.containsKey(node)) {
-                return staleOrDependsOnStale.get(node);
-            }
-
-            boolean stale1 = youngestSourceDependedOn.get(node) > getCacheDate(node);
-            boolean stale2 = foreignChange.contains(node);
-            boolean stale = stale1 || stale2;
-            
-            // If anything depended on has source that is younger than our compiled code,
-            // then this is stale.
-            if (stale) {
-                if (stale1)
-                    Debug.debug(Debug.Type.REPOSITORY,
-                            1,
-                            node,
-                            " or dependent is newer ",
-                            youngestSourceDependedOn.get(node),
-                            " than the cache ",
-                            getCacheDate(node));
-                if (stale2)
-                    Debug.debug(Debug.Type.REPOSITORY,
-                            1,
-                            node, " is in foreign change ", foreignChange);
-                    
-            }
-
-            staleOrDependsOnStale.put(node, stale);
-
-            List<GraphNode> depends = graph.depends(node);
-            Debug.debug(Debug.Type.REPOSITORY, 2, node, " depends on ", depends);
-            for (GraphNode next : depends) {
-                boolean dependent_stale = isStale(next);
-
-                if (dependent_stale) {
-                    stale = true;
-                    Debug.debug(Debug.Type.REPOSITORY, 1, node, " is stale ", next, " is stale");
-                    staleOrDependsOnStale.put(node, stale);
-                }
-            }
-            return stale;
+    /* What a node is made from, with no place on the disk: its own source and every api that it names, at any depth, by their
+     * content; the Java classes that they import; the library, the compiler's settings and the compiler. */
+    private Fingerprint fingerprint(GraphNode node) throws IOException {
+        Fingerprint known = fingerprints.get(node);
+        if (known != null) return known;
+        SortedSet<String> read = new TreeSet<String>();
+        SortedSet<String> java = new TreeSet<String>();
+        for (GraphNode n : restsOn(node)) {
+            read.add(sourceName(n) + " " + sourceHash(sourceName(n)));
+            for (Map.Entry<org.objectweb.asm.Type, Long> c : foreignJava.classesImportedBy(n).entrySet())
+                java.add(c.getKey().getInternalName() + " " + c.getValue());
         }
+        Fingerprint f = new Fingerprint();
+        f.add("unit", sourceName(node)).add("for", order() == PhaseOrder.interpreterPhaseOrder ? "walk" : "compile");
+        f.add("compiler", ProjectProperties.IMPLEMENTATION_STAMP).add("settings", Shell.settings()).add("library", String.join(" ", roots()));
+        for (String s : read) f.add("source", s);
+        for (String s : java) f.add("java", s);
+        fingerprints.put(node, f);
+        return f;
+    }
 
-        public Boolean visit(ApiGraphNode node) throws FileNotFoundException {
-            handle(node);
-            return isStale(node);
+    /* A tree holds the place of its source, for the messages, so that its name does too. */
+    private Fingerprint treeFingerprint(GraphNode node) throws IOException {
+        return fingerprint(node).copy().add("place", node.getSourcePath());
+    }
+
+    private TaggedApiName nameInStore(GraphNode node) throws IOException {
+        return treeFingerprint(node).name(node.getName());
+    }
+
+    /* Put the node, now made, into the store. */
+    private void keep(GraphNode node, CompilationUnit tree) {
+        unmade.remove(node);
+        if (!finishes()) return;
+        try {
+            boolean code = node instanceof ComponentGraphNode && makesCode();
+            if (sourcesChanged(node)) {
+                if (!code) return;
+                ComponentCode.inTheMaking(node.getName()).delete();
+                throw StaticError.make("The sources of " + node.getName() + " changed while it was compiled. Compile it again.", tree);
+            }
+            cache.keep(tree, treeFingerprint(node));
+            if (code) ComponentCode.keep(node.getName(), fingerprint(node));
         }
+        catch (IOException e) {
+            throw new ShellException(e);
+        }
+    }
 
-        public Boolean visit(ComponentGraphNode node) throws FileNotFoundException {
-            handle(node);
-            return isStale(node);
+    /* Whether an edit came between the first look at one of the node's sources and now. */
+    private boolean sourcesChanged(GraphNode node) throws IOException {
+        for (GraphNode n : restsOn(node))
+            if (!sourceHash(sourceName(n)).equals(Fingerprint.of(sourceFile(sourceName(n))))) return true;
+        return false;
+    }
+
+    private PhaseOrder[] order() {
+        return Shell.getPhaseOrder();
+    }
+
+    private boolean makesCode() {
+        return Arrays.asList(order()).contains(PhaseOrder.CODEGEN);
+    }
+
+    /* Whether the command takes a unit through all phases, the compiler's or walk's. */
+    private boolean finishes() {
+        return order() == PhaseOrder.compilerPhaseOrder || order() == PhaseOrder.interpreterPhaseOrder;
+    }
+
+    /* The node and the apis that its analysis reads: those that it names, at any depth, and the library's roots. */
+    private Set<GraphNode> restsOn(GraphNode node) {
+        Set<GraphNode> found = new LinkedHashSet<GraphNode>();
+        Deque<GraphNode> next = new ArrayDeque<GraphNode>();
+        next.add(node);
+        for (String root : roots())
+            next.add(graph.find(ApiGraphNode.key(NodeFactory.makeAPIName(NodeFactory.shellSpan, root))));
+        while (!next.isEmpty()) {
+            GraphNode n = next.remove();
+            if (!foreignJava.definesApi(n) && found.add(n)) next.addAll(graph.depends(n));
+        }
+        return found;
+    }
+
+    private String sourceHash(String name) throws IOException {
+        String hash = sources.get(name);
+        if (hash == null) sources.put(name, hash = Fingerprint.of(sourceFile(name)));
+        return hash;
+    }
+
+    private File sourceFile(String name) throws FileNotFoundException {
+        int dot = name.lastIndexOf('.');
+        return findFile(NodeFactory.makeAPIName(NodeFactory.repoSpan, name.substring(0, dot)), name.substring(dot + 1));
+    }
+
+    private static String sourceName(GraphNode node) {
+        return node.getName().getText() + "." +
+               (node instanceof ApiGraphNode ? ProjectProperties.API_SOURCE_SUFFIX : ProjectProperties.COMP_SOURCE_SUFFIX);
+    }
+
+    /* The tree of a component as its sources stand, where the store has it, or null; no component is analyzed for it. */
+    @Override
+    public Component getTree(APIName name) {
+        try {
+            GraphRepository other = new GraphRepository(path, cache);
+            return cache.getTree(other.nameInStore(other.addComponentGraph(name)));
+        }
+        catch (IOException e) {
+            return null;
         }
     }
 
@@ -693,30 +584,31 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         }
 
         List<GraphNode> sorted = componentGraph.sorted();
+        List<String> roots = Arrays.asList(roots());
         List<ComponentGraphNode> rest = new ArrayList<ComponentGraphNode>();
 
         for (GraphNode node : sorted) {
-            ComponentGraphNode comp = (ComponentGraphNode) node;
-            if (nodes.contains(comp)) {
-                /* force root components to come in front of other things */
-                if (Arrays.asList(roots()).contains(comp.getName().toString())) {
-                    rest.add(0, comp);
-                } else {
-                    rest.add(comp);
-                }
+            if (nodes.contains(node) && !roots.contains(node.getName().getText())) rest.add((ComponentGraphNode) node);
+        }
+
+        /* force root components to come in front of other things, each after the ones that it depends on, which the
+         * list of the roots names after it: what the code generator finds of a component hangs on this order */
+        for (String root : roots) {
+            for (ComponentGraphNode node : nodes) {
+                if (node.getName().getText().equals(root)) rest.add(0, node);
             }
         }
 
         return rest;
     }
 
-    private AnalyzeResult parseApis(final Fn<GraphNode, Boolean> these_apis) {
+    private AnalyzeResult parseApis(List<ApiGraphNode> these_apis) {
 
-        List<Api> unparsed = Useful.applyToAll(graph.filter(these_apis), new Fn<GraphNode, Api>() {
+        List<Api> unparsed = Useful.applyToAll(these_apis, new Fn<ApiGraphNode, Api>() {
             @Override
-            public Api apply(GraphNode g) {
+            public Api apply(ApiGraphNode g) {
                 Debug.debug(Debug.Type.REPOSITORY, 1, "Parsing API ", g);
-                return parseApi((ApiGraphNode) g);
+                return parseApi(g);
             }
         });
 
@@ -755,8 +647,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
                 if (api instanceof Api) {
                     // Is this a good side-effect?
                     node.setApi((ApiIndex)IndexBuilder.buildCompilationUnitIndex(api,
-                                                                                 fdot.lastModified(), true),
-                                fdot.lastModified());
+                                                                                 fdot.lastModified(), true));
                     return (Api) api;
                 } else {
                     throw StaticError.make("Unexpected parse of API " + api_name);
@@ -839,12 +730,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         if (node == null) {
             throw new RuntimeException("No such API '" + name + "'");
         } else {
-            // TODO if the name is native-implemented, be sure not to write
-            // it to a file.
-            node.setApi(definition, definition.modifiedDate());
-            cache.addApi(name, definition, node.getSourcePath());
-            foreignJava.writeDependenceDataForAST(node);
-
+            node.setApi(definition);
+            cache.addApi(name, definition);
+            // A native-implemented API is not written to a file.
+            if (!foreignJava.definesApi(name)) keep(node, definition.ast());
         }
     }
 
@@ -855,9 +744,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         if (node == null) {
             throw new RuntimeException("No such component " + name);
         } else {
-            node.setComponent(definition, definition.modifiedDate());
-            cache.addComponent(name, definition, node.getSourcePath());
-            foreignJava.writeDependenceDataForAST(node);
+            node.setComponent(definition);
+            cache.addComponent(name, definition);
+            keep(node, definition.ast());
         }
     }
 
@@ -866,15 +755,11 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         ComponentGraphNode node = (ComponentGraphNode) graph.find(ComponentGraphNode.key(name));
         if (node != null) {
             cache.deleteComponent(name);
-            if (andTheFileToo) {
-                try {
-                    ASTIO.deleteJavaAst(NamingCzar.cachedPathNameForCompAst(ProjectProperties.ANALYZED_CACHE_DIR,
-                                                                            node.getSourcePath(),
-                                                                            name));
-                }
-                catch (IOException e) {
-                    // We tried.  Maybe it was never written anyhow.
-                }
+            try {
+                if (fingerprints.containsKey(node)) cache.forget(nameInStore(node), andTheFileToo);
+            }
+            catch (IOException e) {
+                // We tried.  Maybe it was never written anyhow.
             }
         }
     }
@@ -909,16 +794,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             //            graph.addNode( comp );
             //            graph.addEdge( comp, node );
         }
-    }
-
-    @Override
-    public long getModifiedDateForApi(APIName name) throws FileNotFoundException {
-        return 0;
-    }
-
-    @Override
-    public long getModifiedDateForComponent(APIName name) throws FileNotFoundException {
-        return 0;
     }
 
     @Override
@@ -1019,20 +894,55 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return all;
     }
 
+    /* What each source imports, by its place and its content, as this JVM read it for walk or for the compiler. */
+    private static final Map<String, CompilationUnit> imports = new HashMap<String, CompilationUnit>();
+
     private CompilationUnit readCUFor(GraphNode node, String sourceSuffix) throws FileNotFoundException {
         APIName name = node.getName();
         File fdot = findFile(name, sourceSuffix);
-        return Parser.importCollector(fdot);
+        String key;
+        try {
+            key = fdot + " " + sourceHash(sourceName(node)) + " " + BuiltinPrimitiveRewriter.enabled();
+        }
+        catch (IOException e) {
+            throw new WrappedException(e);
+        }
+        CompilationUnit cu = imports.get(key);
+        if (cu == null) imports.put(key, cu = Parser.importCollector(fdot));
+        return cu;
     }
 
-    public String getComponentSourcePath(APIName name) {
-        ComponentGraphNode node = (ComponentGraphNode) graph.find(ComponentGraphNode.key(name));
+    /* walk's tree of a component after its last rewriting, in a folder of its own, under the component's name in the store. */
 
-        return node.getSourcePath();
+    private static final CacheBasedRepository rewritten = new CacheBasedRepository(ProjectProperties.INTERPRETER_CACHE_DIR);
+
+    public Component getRewritten(APIName name) {
+        try {
+            return rewritten.getTree(nameInStore(graph.find(ComponentGraphNode.key(name))));
+        }
+        catch (IOException e) {
+            return null;
+        }
     }
 
-    public PathTaggedApiName pathTaggedComponent(APIName name) {
-        return new PathTaggedApiName(getComponentSourcePath(name), name);
+    public void addRewritten(APIName name, Component tree) {
+        GraphNode node = graph.find(ComponentGraphNode.key(name));
+        try {
+            if (finishes() && !sourcesChanged(node)) rewritten.keep(tree, treeFingerprint(node));
+        }
+        catch (IOException e) {
+            throw new ShellException(e);
+        }
+    }
+
+    /* It's not a library, no point keeping its tree in memory. */
+    public void forgetRewritten(APIName name) {
+        try {
+            rewritten.forget(nameInStore(graph.find(ComponentGraphNode.key(name))), false);
+        }
+        catch (IOException e) {
+            // Then it was never kept.
+        }
     }
 
 }

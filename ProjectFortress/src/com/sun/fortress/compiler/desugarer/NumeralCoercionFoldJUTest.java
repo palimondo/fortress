@@ -9,6 +9,7 @@ import java.util.Map;
 
 import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.codegen.NumeralCoercionFold;
+import com.sun.fortress.compiler.phases.PhaseOrder;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.Component;
 import com.sun.fortress.nodes.Expr;
@@ -38,13 +39,14 @@ public class NumeralCoercionFoldJUTest extends TestCaseWrapper {
         if (prelude != null) return prelude;
         // The compiled path's library names, before any class reads them.
         com.sun.fortress.Shell.useCompilerLibraries();
-        components = NumeralCoercionFold.components(null);
+        com.sun.fortress.Shell.setTypeChecking(true);
+        com.sun.fortress.Shell.setPhaseOrder(PhaseOrder.compilerPhaseOrder);
+        components = com.sun.fortress.Shell.specificRepository(ProjectProperties.SOURCE_PATH)::getTree;
         prelude = components.get(api("CompilerBuiltin"));
         if (prelude == null) {
             String lib = ProjectProperties.BASEDIR + "LibraryBuiltin/";
             com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "AnyType.fss" });
             com.sun.fortress.Shell.subMain(new String[] { "compile", lib + "CompilerBuiltin.fss" });
-            components = NumeralCoercionFold.components(null);
             prelude = components.get(api("CompilerBuiltin"));
         }
         assertNotNull("the analyzed prelude, CompilerBuiltin", prelude);

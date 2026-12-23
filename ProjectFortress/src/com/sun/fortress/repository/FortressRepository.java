@@ -15,6 +15,7 @@ import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.APIName;
+import com.sun.fortress.nodes.Component;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -77,14 +78,10 @@ public interface FortressRepository {
     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException, StaticError;
 
     /**
-     * Return the last modification date of an api.
+     * The tree of a component as it stands after its analysis, where the
+     * repository has it, else null.
      */
-    public long getModifiedDateForApi(APIName name) throws FileNotFoundException;
-
-    /**
-     * Return the last modification date of a component.
-     */
-    public long getModifiedDateForComponent(APIName name) throws FileNotFoundException;
+    public Component getTree(APIName name);
 
     /**
      * True if this API has a foreign implementation.

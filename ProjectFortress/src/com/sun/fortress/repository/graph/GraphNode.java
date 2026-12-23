@@ -18,31 +18,20 @@ import java.io.IOException;
 
 public abstract class GraphNode {
 
-    long cacheDate = Long.MIN_VALUE; /* Missing = very old */
-    long sourceDate;
     private final APIName name;
     private String canonicalSourceName;
 
-    public GraphNode(APIName name, String canonicalSourceName, long sourceDate) {
+    public GraphNode(APIName name, String canonicalSourceName) {
         this.name = name;
-        this.sourceDate = sourceDate;
         this.canonicalSourceName = canonicalSourceName;
     }
 
     public GraphNode(APIName name, File source_file) throws IOException {
-        this(name, source_file.getCanonicalPath(), source_file.lastModified());
-    }
-
-    public long getCacheDate() {
-        return cacheDate;
+        this(name, source_file.getCanonicalPath());
     }
 
     public APIName getName() {
         return name;
-    }
-
-    public long getSourceDate() {
-        return sourceDate;
     }
 
     public String getSourcePath() {

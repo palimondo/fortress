@@ -24,7 +24,8 @@ public class Graph<GNode extends GraphNode> {
     private Map<String, GNode> index;
 
     public Graph() {
-        edges = new HashMap<GNode, List<GNode>>();
+        // In the order in which the nodes were met: a node's hash code is another one in each run.
+        edges = new LinkedHashMap<GNode, List<GNode>>();
         index = new HashMap<String, GNode>();
     }
 
