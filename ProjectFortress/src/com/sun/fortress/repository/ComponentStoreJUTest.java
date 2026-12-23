@@ -477,6 +477,61 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         assertEquals("the program after six more parts", "42", prints(dir, "fortress", "run", "CacheUseParts"));
     }
 
+    /* A link that is refused at one part, whatever it made before it came to that part. */
+    public void testARefusedLinkLeavesTheProgramAsItWas() throws Throwable {
+        File dir = folder("unlinked");
+        String[] says = { "component CacheSays", "export CacheSays", "says(): String = \"one\"", "end" };
+        String[] adds = { "component CacheAdds", "export CacheAdds", "adds(): String = \" and more\"", "end" };
+        String[] use = { "component CacheUnlinked", "import CacheSays.{...}", "import CacheAdds.{...}", "export Executable",
+                         "run(): () = println(says() || adds())", "end" };
+        write(dir, "CacheSays.fsi", "api CacheSays", "says(): String", "end");
+        write(dir, "CacheAdds.fsi", "api CacheAdds", "adds(): String", "end");
+        write(dir, "CacheAdds.fss", adds);
+        File first = write(dir, "CacheSays.fss", says), src = write(dir, "CacheUnlinked.fss", use);
+        assertEquals("the exit code of the link", 0, fortress("link", src));
+        assertEquals("the program linked", "one and more", prints(dir, "fortress", "run", "CacheUnlinked"));
+
+        // One part is compiled again, and the other gets an error.
+        says[2] = "says(): String = \"two\"";
+        write(dir, "CacheSays.fss", says);
+        compiles("of a part", first);
+        write(dir, "CacheAdds.fss", adds[0], adds[1], "adds(): String = nobody", "end");
+        assertFalse("a link with an error in a part exits 0", fortress("link", src) == 0);
+        assertEquals("the program after a link that is refused", "one and more", prints(dir, "fortress", "run", "CacheUnlinked"));
+
+        // The program itself passes, and calls what the part with the error does not have yet.
+        write(dir, "CacheAdds.fsi", "api CacheAdds", "addsMore(): String", "end");
+        use[4] = "run(): () = println(says() || addsMore())";
+        write(dir, "CacheUnlinked.fss", use);
+        assertFalse("a link of another text with an error in a part exits 0", fortress("link", src) == 0);
+        assertEquals("the program after another refused link", "one and more", prints(dir, "fortress", "run", "CacheUnlinked"));
+
+        write(dir, "CacheAdds.fss", adds[0], adds[1], "addsMore(): String = \" and still more\"", "end");
+        assertEquals("the exit code of the link without the error", 0, fortress("link", src));
+        assertEquals("the program linked again", "two and still more", prints(dir, "fortress", "run", "CacheUnlinked"));
+    }
+
+    /* A program that is also a part of another one: a link of that one finds it, and does not compile it again. */
+    public void testALinkOfAnotherProgramLeavesAPartsOwnParts() throws Throwable {
+        File dir = folder("inner");
+        String[] deep = { "component CacheDeep", "export CacheDeep", "deep(): String = \"one\"", "end" };
+        write(dir, "CacheDeep.fsi", "api CacheDeep", "deep(): String", "end");
+        File low = write(dir, "CacheDeep.fss", deep);
+        write(dir, "CacheInner.fsi", "api CacheInner", "inner(): String", "end");
+        File inner = write(dir, "CacheInner.fss", "component CacheInner", "import CacheDeep.{...}", "export { CacheInner, Executable }",
+                           "inner(): String = \"inner \" || deep()", "run(): () = println(inner())", "end");
+        File outer = write(dir, "CacheOuter.fss", "component CacheOuter", "import CacheInner.{...}", "export Executable",
+                           "run(): () = println(\"outer \" || inner())", "end");
+        assertEquals("the exit code of the link", 0, fortress("link", inner));
+        deep[2] = "deep(): String = \"two\"";
+        write(dir, "CacheDeep.fss", deep);
+        assertEquals("the exit code of the other program's link", 0, fortress("link", outer));
+        assertEquals("the other program", "outer inner two", prints(dir, "fortress", "run", "CacheOuter"));
+        assertEquals("the program that is a part of it", "inner one", prints(dir, "fortress", "run", "CacheInner"));
+        compiles("of the program that is a part", inner);
+        assertEquals("the same once it is compiled", "inner two", prints(dir, "fortress", "run", "CacheInner"));
+    }
+
     /* What a tool leaves that copies the new files of a caches folder over another copy: the parts that older code was linked to. */
     public void testThePartsOfOlderCodeAreNotRun() throws Throwable {
         File src = program(folder("beside"), "CacheBeside", "linked");

@@ -83,6 +83,10 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     private boolean needUpdate = true;
     /* If link is true then pull in a component for an API */
     private boolean link = false;
+    /* The program that is linked, and its code, where the store has it. Its name means that code only when all parts are
+     * made: a link that is refused leaves the program as it was. */
+    private APIName program = null;
+    private TaggedApiName programsCode = null;
     
     /* The nodes that the store does not have, which refreshGraph makes. */
     private final Set<GraphNode> unmade = new HashSet<GraphNode>();
@@ -191,6 +195,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         
         ComponentGraphNode node = addComponentGraph(name);
         refreshGraph();
+        if (programsCode != null) bind(name, programsCode);
+        if (makesCode() && !link) ComponentCode.unlink(name);
         
         Linker.linkAll();
         
@@ -457,13 +463,18 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             if (component != null) {
                 ((ComponentGraphNode) node).setComponent(component);
                 if (makesCode()) {
-                    ComponentCode.bind(node.getName(), code);
-                    Linker.generateAliases(node.getName());
+                    if (program != null && program.getText().equals(node.getName().getText())) programsCode = code;
+                    else bind(node.getName(), code);
                 }
             }
             else unmade.add(node);
         }
         Debug.debug(Debug.Type.REPOSITORY, 1, unmade.contains(node) ? "Not in the store: " : "In the store: ", name, " ", sourceName(node));
+    }
+
+    private static void bind(APIName component, TaggedApiName code) throws IOException {
+        ComponentCode.bind(component, code);
+        Linker.generateAliases(component);
     }
 
     /* What a node is made from, with no place on the disk: its own source and every api that it names, at any depth, by their
@@ -900,6 +911,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     @Override
     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException {
         link = true;
+        program = name;
         addRootComponents();
         ComponentIndex node = getComponent(name);
         link = false;

@@ -63,12 +63,12 @@ public final class ComponentCode {
         keep(component, madeFrom);
     }
 
-    /** From now on the component's name means this code, which is linked to nothing yet. */
+    /** From now on the component's name means this code.  Where it meant other code, this one is linked to nothing yet. */
     static void bind(APIName component, TaggedApiName code) throws IOException {
-        delete(parts(component));
         Path name = named(component).toPath().toAbsolutePath();
         Path to = name.getParent().relativize(entry(code).toPath().toAbsolutePath());
         if (Files.isSymbolicLink(name) && Files.readSymbolicLink(name).equals(to)) return;
+        unlink(component);
         Path part = name.resolveSibling(name.getFileName() + "." + ProcessHandle.current().pid() + ".part");
         Files.deleteIfExists(part);
         Files.createSymbolicLink(part, to);
@@ -93,6 +93,11 @@ public final class ComponentCode {
         }
         delete(parts);
         Files.move(made.toPath(), parts.toPath(), StandardCopyOption.ATOMIC_MOVE);
+    }
+
+    /** From now on the program runs with what the names of its parts mean when it runs. */
+    static void unlink(APIName program) {
+        delete(parts(program));
     }
 
     /** The links of the folder that maps names, and those of its linked programs. */
