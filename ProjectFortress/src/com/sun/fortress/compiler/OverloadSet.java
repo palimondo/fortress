@@ -473,18 +473,19 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
             atOrBelow.put(pofuns[fi], i);
         }
 
-        TaggedFunctionName nameTemp = pofuns[0].x;
         List<TopSortItemImpl<TaggedFunctionName>> specificFirst;
         try {
             specificFirst = TopSort.prioritized(Arrays.asList(pofuns), ARM_ORDER);
         } catch (CycleInRelation ex) {
 
-	    for (int fi = 0; fi < pofuns.length; fi++) {
-		System.out.println("# " + pofuns[fi].x);
-	    }
+            // By their names: the set's own order is by identity hashes, which depend on all that the JVM did.
+            List<String> members = new ArrayList<String>();
+            for (TopSortItemImpl<TaggedFunctionName> f : pofuns) members.add(f.x.toString());
+            Collections.sort(members);
+            for (String member : members) System.out.println("# " + member);
             throw new CompilerBug(
 "Likely bug in static analysis, apparently malformed overload set not rejected for\n" +
-nameTemp + "\n" +
+members.get(0) + "\n" +
 "Probable cause is a functional method and top level function with same signature.", ex);
         }
 
