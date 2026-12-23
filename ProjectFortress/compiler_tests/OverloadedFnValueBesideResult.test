@@ -1,0 +1,3 @@
+# The compile takes the call at [\ZZ64, Boolean\], since hh(x: ZZ64) stands first; in the other order of the two it refuses the call (XXXOverloadedFnValueBesideResult).
+tests=OverloadedFnValueBesideResult
+compile
