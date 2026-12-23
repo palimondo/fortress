@@ -574,6 +574,8 @@ To be filled when the curator and the coordinator have decided. The headings onl
 
 ### 8.9 The number of agents, and the memory
 
+Four at once, the rung workers too, by the curator's word of 2026-12-23: "Now we'll run at four parallel workers, since recent change to Workflow tool". Climb batch 43's run 1 is the first to do so; its load, its memory and its kills are recorded, and they answer the question of section 7 on four workers.
+
 ### 8.10 The roles' texts out of the script
 
 The curator, 2026-12-23: the rewrite of the workflow is the opportunity to do it. The design is in `explorations/coordinator/PLAN.md`, "The roles' texts out of the batch script". No agent reports which version of a file it read, by his word: "In extremely rare event that it would matter, git holds the answer."
