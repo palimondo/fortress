@@ -205,6 +205,8 @@ const SCEN = [
     after: 'gather, gate, record, review, commit', landed: true, logHas: 'Commits on main that no agent of the batch made' },
   { name: 'X2 code changed after the gate\'s run that no run answers for: the landing pushes nothing', over: { commit: commitStub({ pushed: [], untested: ['Library/List.fss'] }) },
     after: 'gather, gate, record, review, commit', landed: false, logHas: 'Not pushed: code changed after the gate\'s run' },
+  { name: 'X4 a compile of step 7 came near its limit: told as a point of its own, and nothing held', over: { gate: gateStub({ nearTheLimit: ['SLOW\tone\ttests/RationalTest.fss\t108 s'] }) },
+    after: 'gather, gate, record, review, commit', landed: true, held: false, items: ['near-the-limit.1'] },
   { name: 'X3 the review\'s repair changes a program of microGPT, which the gate runs: the whole gate again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(['explorations/run-c5/fable/src/MicroGpt.fss'], []) }),
     after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true },
   { name: 'Y1 the system killed programs while the run was at work: said once for each rise, in the log and the result, and in no message', over: { disk: () => ({ dfOutput: DF_OK + '\nkilled 1766000000 4' }), 'rung:S0': worker({ killed: '1766000001 4' }), gather: gatherStub({ killed: '1766000000 6' }), record: recordStub({ killed: '1766000000 6' }), gate: gateStub({ killed: '1766000000 7' }) },
@@ -638,7 +640,7 @@ function check(sc, out) {
     const o = await run(sc)
     if (DUMP_DIR) {
       fs.mkdirSync(DUMP_DIR, { recursive: true })
-      for (const c of o.calls) fs.writeFileSync(path.join(DUMP_DIR, sc.name.split(' ')[0] + '--' + c.label.replace(/[^A-Za-z0-9-]+/g, '_') + '.txt'), c.prompt)
+      for (const c of o.calls) for (const [end, text] of [['.txt', c.prompt], ['.message.txt', c.raw]]) fs.writeFileSync(path.join(DUMP_DIR, sc.name.split(' ')[0] + '--' + c.label.replace(/[^A-Za-z0-9-]+/g, '_') + end), text)
     }
     const probs = check(sc, o)
     const ids = (o.result && o.result.forCurator || []).map(i => i.id)

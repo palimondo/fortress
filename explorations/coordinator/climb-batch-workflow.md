@@ -153,6 +153,6 @@ The run stops, and decides nothing, if an agent meets a usage limit, if a worker
 
 ## How the script is checked
 
-Nothing is launched to check it. `node explorations/coordinator/tools/workflow-scenarios.js` runs the script as the harness runs it, with stand-ins for the agents, on a manifest of its own and once on the batch's. Its header says what it looks at. `--sizes RUN_DIR` compares the briefs with a real run's, and `--dump DIR` writes every brief, with its files, for reading.
+Nothing is launched to check it. `node explorations/coordinator/tools/workflow-scenarios.js` runs the script as the harness runs it, with stand-ins for the agents, on a manifest of its own and once on the batch's. Its header says what it looks at. `--sizes RUN_DIR` compares the briefs with a real run's, and `--dump DIR` writes every brief for reading, with its files, and beside it the message alone.
 
 The tools beside it have tests of their own: `test_wait.sh`, `test_gate_beside.py`, `test_library_build.py`, `after-repair/test_*.py`, `suite-compiled/test_*.py`, `checker-count/test_run.py`.

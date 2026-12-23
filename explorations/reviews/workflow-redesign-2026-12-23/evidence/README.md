@@ -32,6 +32,7 @@ Which parts of the climb batch workflow can share slow work or run beside each o
 - `06-first-changes-held.md`, with `patches/`: five changes drawn before the study began, held back, and what they rest on.
 - `07-builds-and-caches.md`: each slow build, who repeats it, how caches are copied, and what the second library added.
 - `08-tokens-and-waits.md`: what agents lost in tokens because a wait outlived the prompt cache, in every batch run, and the one place for what is known, decided and tried about that cache. Written after `../REPORT.md`, whose section 10 takes it in.
+- `10-build/`: what was then built, in `NOTES.md`: each step with its check, what was left, the trials that are still to run; and the list of the roles' old sentences with the place of each. Of `patches/`, `C`, `D` and `E` are in it, and `A` and `B` were overtaken.
 - `NN/`: what the report of that number rests on, in a form that outlives the sources: quoted messages with their times, extracts of logs and journals, the scripts that made a figure. `00-start/` holds the common brief, the first reading of climb batch 42d's end, `tests-at-once.md` on every earlier try to run tests side by side, and the comparison of the gate's two builds of the one library.
 
 ## What comes next

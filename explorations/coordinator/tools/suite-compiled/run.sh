@@ -89,7 +89,7 @@ done
 
 # The one library's fourteen components, once, into the one root's caches and its pristine copy.
 # The compiler is asked for them at every run: it says which of the files there still hold, and makes the rest again. That a file is there answers for nothing, and no
-# folder is emptied to be sure (POSITIONS.md, P-211). In a gate they are the tree's own, which its step 3 has just asked for
+# folder is emptied to be sure (POSITIONS.md, P-211). In a gate they are the tree's own, which its step 2 has just asked for
 # and copied to <work-dir>/../onelib-jars. What does not belong to the fourteen stays out of the copy, since a program's files
 # can decide the next one's verdict. Elsewhere they are what an earlier run left in <work-dir>.
 one_library () {

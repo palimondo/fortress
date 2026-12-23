@@ -8,7 +8,7 @@
 # its seconds are not those of a machine with nothing beside.  Built from the composition
 # probe's run3.sh (explorations/compile-ladder/plan-41/probes/composition/) by explorations/compile-ladder/plan-41/gate-step.md.
 #
-# The jars: <work-dir>/../onelib-jars, the copy of default_repository/caches-one that the gate's step 3 makes, with the fourteen
+# The jars: <work-dir>/../onelib-jars, the copy of default_repository/caches-one that the gate's step 2 makes, with the fourteen
 # components of the tree's own incremental build.  Where that folder holds no
 # bytecode_cache/fortress.FortressLibrary.jar, the script compiles the fourteen itself into <work-dir>/onelib-jars, by
 # FORTRESS_LIBRARY=one FORTRESS_CACHES=<that folder> bin/fortress junit ProjectFortress/one_library_tests/OneLibraryComponents.test

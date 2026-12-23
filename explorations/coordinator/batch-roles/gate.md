@@ -12,40 +12,39 @@ Each long step runs detached, with its log, in this form, and a step counts only
 
     nohup bash -c '( <command> ) > <log> 2>&1; echo EXIT=$? >> <log>' >/dev/null 2>&1 &
 
-**If an earlier launch of you ran,** the file `$L/started-$GATE` exists. Its logs and results are those newer than that file; anything older is an earlier gate's. A log stands if the code has not changed after it: no commit after it touches what the gate reads (`git log -1 --format=%ci -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`). Go on at the first step without a whole log, and start step 4 again too: it does what is left of it. Do not repeat step 2 once step 5 has run, since it deletes the suites' results. The summary is written anew at step 6, so if it was cut off, write it again from there out of the logs.
+**If an earlier launch of you ran,** the file `$L/started-$GATE` exists. Its logs and results are those newer than that file; anything older is an earlier gate's. A log stands if the code has not changed after it: no commit after it touches what the gate reads (`git log -1 --format=%ci -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`). Go on at the first step without a whole log, and start step 3 again too: it does what is left of it. Do not repeat step 2 once step 4 has run, since it deletes the suites' results. The summary is written anew at step 5, so if it was cut off, write it again from there out of the logs.
 
 ## The steps
 
 1. `mkdir -p $L $O ; [ -e $L/started-$GATE ] || git rev-parse HEAD > $L/started-$GATE`. The disk check of the skill's step 1.
-2. `rm -rf ProjectFortress/TEST-RESULTS $O/summary.txt`, then `ant compileAll` to `$L/compileAll.txt`.
-3. `$T/library-build.sh` to `$L/library.txt`. It asks the compiler for both libraries in the tree's own caches: what still holds stays, and the rest is made. Everything in the gate runs on this build. Then, before anything else compiles into these caches, the copies that later steps use:
+2. `rm -rf ProjectFortress/TEST-RESULTS $O/summary.txt`, then `ant compileAll` to `$L/compileAll.txt`, then `$T/library-build.sh` to `$L/library.txt`. The second asks the compiler for both libraries in the tree's own caches: what still holds stays, and the rest is made. Everything in the gate runs on this build. Then, before anything else compiles into these caches, the copies that later steps use:
 
        P=$L/suite-compiled/prelude/root ; mkdir -p $P
        for d in $P/ladder-caches $P/pristine $L/onelib-jars ; do rm -rf $d ; done
        cp -a default_repository/caches $P/ladder-caches ; cp -a $P/ladder-caches $P/pristine ; cp -a default_repository/caches-one $L/onelib-jars
 
-4. Beside all that follows, `$T/gate-beside.sh $L $O $BATCH` to `$L/beside.txt`. It runs the jobs that need nothing of the suites, one after another and at the lowest share of the processors: the distance, a second build of the libraries from nothing that is compared with the first, the checker count, and microGPT compiled. Give it `demos` as a last argument if a rung changed walk, the parser, a phase that both paths run or the interpreter's library: then it runs the team's 52 demos last.
-5. The suites, never two at once, since each deletes the folders of the other: `ant testFast` to `$L/testFast.txt`, then `ant testSystem` to `$L/testSystem.txt`. Then `ant testSpecData` to `$L/testSpecData.txt`, if your message asks for it, or if the last landed summary has a `specdata/` row.
-6. The summary, and its comparison with the last landed one:
+3. Beside all that follows, `$T/gate-beside.sh $L $O $BATCH` to `$L/beside.txt`. It runs the jobs that need nothing of the suites, one after another and at the lowest share of the processors: the distance, a second build of the libraries from nothing that is compared with the first, the checker count, and microGPT compiled. Give it `demos` as a last argument if a rung changed walk, the parser, a phase that both paths run or the interpreter's library: then it runs the team's 52 demos last.
+4. The suites, never two at once, since each deletes the folders of the other: `ant testFast` to `$L/testFast.txt`, then `ant testSystem` to `$L/testSystem.txt`. Then `ant testSpecData` to `$L/testSpecData.txt`, if your message asks for it, or if the last landed summary has a `specdata/` row.
+5. The summary, and its comparison with the last landed one:
 
        source $T/gate-functions.sh
        gate_summary $L $O/summary.txt "gate batch $BATCH"
        gate_compare "$(last_landed_summary)" $O/summary.txt
 
    Each line that it prints is red, but for `COUNT SUMMED`.
-7. `$T/atomic-runs.sh $O/summary.txt`, with its log in `$L/atomic.txt`. A line that is not PASS is red.
-8. The interpreter's suite on the compiled path, the skill's step 7, with its log in `$L/suite-compiled.txt`:
+6. `$T/atomic-runs.sh $O/summary.txt`, with its log in `$L/atomic.txt`. A line that is not PASS is red.
+7. The interpreter's suite on the compiled path, with its log in `$L/suite-compiled.txt`:
 
        $T/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING
 
-   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. MISSING with "the system killed" says nothing about the program: once all else has ended, run it again with `$T/after-repair/step7-again.py $L/suite-compiled $O/suite-compiled $L/step7-again <programs>`, and take what that says. The programs in `$LEAVING` are those that a rung said will leave the list.
-9. When `$L/beside.txt` has its `EXIT=` line, its results. Append its `beside` lines to the summary, each with `# ` before it, then the lines of each job with the mark given here:
+   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, NOT-STARTED, COMPILER-JVM-FAILED, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. A line SLOW names a program whose compile took more than half of its 120 seconds. That limit is there to catch a compiler that gets slower, so return each such line in `nearTheLimit`. It is told and not red. MISSING with "the system killed" says nothing about the program: once all else has ended, run it again with `$T/after-repair/step7-again.py $L/suite-compiled $O/suite-compiled $L/step7-again <programs>`, and take what that says. The programs in `$LEAVING` are those that a rung said will leave the list.
+8. When `$L/beside.txt` has its `EXIT=` line, its results. Append its `beside` lines to the summary, each with `# ` before it, then the lines of each job with the mark given here:
    - `# from-nothing `: the lines of `$L/from-nothing.txt` but `EXIT=`. A class file that differs or is missing is red, and so is an `EXIT=` that is not 0: either the incremental build kept what no longer holds, or the compiler gives two results for one source. Leave both sets of class files where they are, `default_repository/caches` and `caches-one`, and `$L/from-nothing`, and name them.
    - `# checker `: what `checker_compare "$(last_landed_checker_count)" $O/checker-count.txt CHECKER_DECLARED` prints, with what your message gives for `CHECKER_DECLARED`. The number is told and never red. A changed crash line, SHADOW STALE and NO TOTAL are red.
    - `# distance `: what `$T/distance/compare.sh "$(last_landed_distance)" $O/distance.txt` prints. It is told and never red.
    - `# microgpt-compiled `: the lines `VERDICT` and `rc=` of `$L/microgpt-compiled/*.txt`, and the line `all 3` of its log. They are told and never red.
    - `# demos `: the lines of `$L/demos.txt` that begin with `demos:` or `at their limit`. A demo that does not reach its end is red.
-10. Last, that nobody changed the code under you: `git diff --name-only $(cat $L/started-$GATE) HEAD -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`, and `git status --porcelain` on the same paths. A path in either is red, a demo's excepted: then what you tested is not what would land.
+9. Last, that nobody changed the code under you: `git diff --name-only $(cat $L/started-$GATE) HEAD -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`, and `git status --porcelain` on the same paths. A path in either is red, a demo's excepted: then what you tested is not what would land.
 
 ## What you return
 
