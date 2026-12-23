@@ -44,12 +44,13 @@ R['J'] = dict(
             ('ledger:882', "The switch of the natives' rewrite, which closes.", CHECK),
             ('ledger:1668', "The folder's name in a class, which closes.", CHECK),
             (ONE_JVM + 'RESULT.md#What a program can still see of its neighbours', 'The trial that found the first of them.'),
-            (ONE_JVM + 'BUILT.md#What one compile left for the next', 'The twelve leaks, each with its repair.', CHECK, WAITS),
-            (ONE_JVM + 'BUILT.md#What stays from one compile to the next, and why it is right', 'What was looked at and left.', CHECK, WAITS),
-            (ONE_JVM + 'BUILT.md#The driver', 'What the driver does at a time-out, a full heap and a death.', CHECK, WAITS)])
+            (ONE_JVM + 'BUILT.md#What one compile left for the next', 'The twelve leaks, each with its repair.', CHECK),
+            (ONE_JVM + 'BUILT.md#What stays from one compile to the next, and why it is right', 'What was looked at and left.', CHECK),
+            (ONE_JVM + 'BUILT.md#The driver', 'What the driver does at a time-out, a full heap and a death.', CHECK),
+            (ONE_JVM + 'BUILT.md#The proof', 'The whole list in two orders and alone, and what was not run.', CHECK)])
 R['D'] = dict(
   finished=True,
-  blurb="the checker asks the same question at every call, 3,030 times in RationalTest for 71 different ones; the choice of a call's declaration becomes a module whose answers are kept, with every verdict and message the same; finished patches.",
+  blurb="the checker asks the same question at every call, 3,030 times in RationalTest for a few hundred different ones; the choice of a call's declaration becomes a module whose answers are kept, with every verdict and message the same; finished patches.",
   briefing=[SPEED,
             ('P-204', 'Each decision of the compiler in one place first.', CHECK),
             ('P-173', "The numeral's rule, which the choice holds.", CHECK),
@@ -58,7 +59,9 @@ R['D'] = dict(
             ('F-586', 'The answers that are kept already.', CHECK),
             (RATIONAL + '5. Which work the language asks for', 'What may be asked once and what may not.', CHECK),
             (RATIONAL + '6. The ways, and the target of one second', 'The design, the evidence that it is right, and the three answers that differed by their scope.', CHECK),
-            (RATIONAL + '6.1 The degenerate case', 'The case that the curator asked to be run once.')])
+            (RATIONAL + '8.3 What is kept', 'The one rule that keeps every answer, and what is not kept.', CHECK),
+            (RATIONAL + '8.4 What each step could break', 'Each step with the run that shows that it does not, and the audit.', CHECK),
+            (RATIONAL + '8.6 The degenerate case', 'The case that the curator asked to be run once.')])
 R['P'] = dict(
   blurb="a pair, or the void value, passed compiled where a parameter has the type Any arrives in pieces or stops the code generator: println of a pair out of a list prints 4 for (3,4) (R-1166, R-1080, R-1679), and a function type or a dotted method over Any dies.",
   briefing=[('ledger:1166', 'The pair that arrives as its last element, which closes.', CHECK),
@@ -77,6 +80,7 @@ R['A'] = dict(
             ('ledger:1609', 'The try with a finally, which closes.', CHECK),
             ('ledger:1620', "The modifier on an object's parameter, which closes.", CHECK),
             (SPEC + 'basic/expressions/literals.tex#Literals', 'A numeral outside its range is a static error.'),
+            (SPEC + 'basic/inference.tex#A Numeral Whose Conversions Tie', 'The sentence that gains the typecase and the label.', CHECK),
             ('doc:explorations/representation-design/05-variance.md#5.1', "Why an object's parameters are invariant."),
             (SCALA + 'typechecker/impls/Functionals.scala#  def resultLeaves(e: Expr): List[Expr] = e match {', 'The forms that tupleJoin is to match.')])
 R['F'] = dict(
@@ -150,21 +154,23 @@ R['E'] = dict(
             (SPEC + 'basic/components/source-code.tex#Export Statements', 'What satisfies an exported declaration.', CHECK),
             (SCALA + 'typechecker/ExportChecker.scala#  def checkExports(component: ComponentIndex,', 'The six blocks and the three lists.', CHECK)])
 R['B'] = dict(
-  blurb="the library answers in one order of the operands only: DIVREM, DIVMOD and DIVIDES of two integer types (R-1681), CMP of an integer with a QQ (R-1654); a shift or a power by a program's own integer type dies (R-1625); n SEQV 7 is false for a ZZ64 7; and tests that climb batch 43 owes.",
+  blurb="the library answers in one order of the operands only: DIVREM, DIVMOD and DIVIDES of two integer types (R-1681), CMP of an integer with a QQ (R-1654); n SEQV 7 is false for a ZZ64 7; = between two numbers that no type holds is false at equal values, so that a generic Euclid dies compiled; and tests that climb batch 43 owes.",
   briefing=[SPEED,
             ('ledger:1681', 'The three operators, which closes.', CHECK),
             ('ledger:1654', 'The CMP that QQ lacks, which closes.', CHECK),
-            ('ledger:1625', "The count of a program's own type, which closes.", CHECK),
+            ('ledger:1016', 'What stays of the difference between the paths, which is written again.', CHECK),
             ('ledger:1676', 'A test that the static rules refuse, which closes.'),
             ('ledger:1677', 'The getter that an interface leaves out, which closes.'),
-            ('P-44', 'AnyIntegral stays closed.', CHECK),
+            ('P-209', 'Both paths give the same answer.', CHECK),
             ('P-47', "An operator's operands take the type that both convert into.", CHECK),
             ('P-74', 'An exact conversion is implicit.', CHECK),
             ('P-173', 'A numeral beside a value takes its type.', CHECK),
             ('P-165', 'What = and SEQV do between number types.', CHECK),
             ('doc:explorations/compile-ladder/rung-library-small-integers-rr64-ranges/JUDGE.md', 'The ruling on a body in Integral against one on each type.', CHECK),
             (EQUALS + '15.1', 'n SEQV 7: the reading, its two limits and its harm.', CHECK),
-            (EQUALS + '15.5', 'The new words of each passage.')])
+            (EQUALS + '15.2', 'The = by the exact value: why it stands so, and what stays of the exception.', CHECK),
+            (EQUALS + '15.5', 'The new words of each passage.', CHECK),
+            (REVIEW + 'equality-across-types-2026-12-23/fable-review.md#What decides', 'The grounds of the exact value, and its cost.', CHECK)])
 R['K'] = dict(
   blurb="a class that failed to load forgets its first error, every raised exception is kept for ever, the first array of each new length makes 83 classes, the code generator builds a text for nobody at each instruction, and a grammar read back from the caches loses its template's parentheses (R-1468).",
   briefing=[('P-210', "The team's lines that stop running stay readable.", CHECK),

@@ -9,7 +9,7 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 **What the first run gives**
 
 - **`fortress run` runs the program that you just compiled.** Today, after an edit, a type check and a compile, the old text can still print. Each kept result now says what it was made from, and is used only where that still holds. A changed library no longer leaves an old constant in your compiled program.
-- **The type checker answers a question once.** `RationalTest` asks 3,030 times which declaration a call runs, and only 71 of the questions differ. The checker's part of its compile goes from about 25 seconds to @@ 3 to 4 seconds, by the final report @@.
+- **The type checker answers a question once.** `RationalTest` asks 3,030 times which declaration a call runs, and only a few hundred of the questions differ. The checker's part of its compile goes from 25 to 31 seconds down to 3 to 4. Where one process compiles many programs, it goes from 18 seconds to 0.9.
 - **The gate's last step takes about 15 minutes, not 52,** since one process compiles all of its 500 programs. For that, nothing of one compile may reach the next. Twelve kinds of leftover were found, and all go. One example: after one program with a wrong `covariant`, every later program was refused with that program's error.
 - **The test suites start their longest part first,** which saves about four minutes.
 
@@ -23,19 +23,18 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 - **The interpreter's check at load** accepts one valid program that it refuses today, and refuses two that it accepts. `override` with a parameter of type `Any` works on both paths.
 - **Your own type may be named `Character` or `FlatString`.** Today such a program dies compiled.
 - **The check of what a file promises to others** finds three mistakes that it misses today, and its error names only what is missing.
-- **The library** divides a `ZZ32` by a `ZZ64` with `DIVREM`, compares a `ZZ32` with a fraction in both orders, and takes a whole number of your own type as a shift count.
+- **The library** divides a `ZZ32` by a `ZZ64` with `DIVREM`, compares a `ZZ32` with a fraction in both orders, and finds two numbers equal when their values are (item 4 below).
 - **Small ones.** The first array of a new length makes fewer classes. A class that fails to load gives its own error at the second request too. A second program that uses a grammar compiles.
 
 **Decided without you.** Each stands as written unless you turn it round. One word is enough, also after the landing.
 
-1. **The caches take the team's design,** the store, and gain what our own repair has and the store lacks. That follows your word of 17:15 UTC on 23 December: "continue the Teams work". @@ What the comparison adds, one line each. @@
+1. **The caches take the team's design,** the store. It gains the two things that our own repair had and the store lacked: a class file that was written over is noticed, and the result of a `typecheck` is kept. All else of our repair is in the store already. That follows your word of 17:15 UTC on 23 December: "continue the Teams work".
 2. **A program that was linked keeps the library that it was linked with,** until it is linked or compiled again. The team wrote it so for a linked component: "not corrupted by actions on other components". After a plain `compile`, `run` takes the newest library, as today.
-3. **`n SEQV 7` is `true`** for a `ZZ64` 7, by your rule that a number written beside a value takes the value's type. It has one ugly side: your own function of two `Any` parameters that prints, called as `show(x, 7)` with an `RR64` `x`, now prints `7.0` and not `7`. No program that we have does this. `print` and `format` stay as they are.
-4. **`=` where no type can hold both numbers,** such as the `ZZ64` 3 and the `RR64` 3.0. @@ The coordinator's choice, after a study and a Fable review, with its reason. @@
+3. **`n SEQV 7` is `true`** for a `ZZ64` 7, by your rule that a number written beside a value takes the value's type. It has one ugly side: your own function of two `Any` parameters that prints, called as `show(x, 7)` with an `RR64` `x`, now prints `7.0` and not `7`. No program that we have does this. `print` and `format` stay as they are, by an exception to the letter of your rule: at a parameter that takes any number of values, as `format`'s `Any...`, each value stands by itself, so a number written there keeps its default type. Without the exception `format("loss %f after %d steps", x, 7)` stops, since its 7 becomes `7.0`.
+4. **`=` between two numbers that no type can hold together compares their values, exactly.** Today the `ZZ64` 3 and the `RR64` 3.0 are not equal, with no warning. From now on they are, and 2^53 + 1 is still not equal to the float 2^53. Nothing else is converted for you: `n + x` still asks for a conversion that you write.
 5. **A program that the specification calls wrong is refused from now on,** also where it happens to run today. Section 2 lists 15 kinds, one of them a limit of our compiler and no fault of the program. If such a refusal hits the library, a team test or a demo, the program is respelled only where its right form is plain. Else the step stays out, and you read about it. No line of microGPT is changed for it.
-6. **Two interfaces may both declare an `area`,** if two functions of the component serve them. One function that serves both is refused. The team's note: "A definition in a component must not match more than one declaration in exported APIs."
-7. **Your own whole-number type works as a shift count and as an exponent.** It still cannot call itself an `AnyIntegral` (your P-44).
-8. **The checker's target of one second is not reached in this batch.** @@ It stands at 3 to 4 seconds. @@ What is there lands, and the rest is planned later. It does not wait for the benchmark suite.
+6. **Two interfaces may both declare an `area`,** if two functions of the component serve them. One function that serves both is refused. The team wrote into the specification's notes in November 2009: "A definition in a component must not match more than one declaration in exported APIs." It built that check, and the check works for types alone. I apply its word, the definition, to functions too.
+7. **The checker's target of one second is reached where one process compiles many programs, and not in a fresh one.** There a check of `RationalTest` takes 0.9 seconds; in a fresh process it takes 3 to 4, and about 2.5 of them are Java warming up. What is there lands, and the rest is planned later. It does not wait for the benchmark suite.
 
 **What it deletes**
 
@@ -49,6 +48,8 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 
 - `=` on tuples of any length, which you want designed first. Tuples of four and more stay as they are.
 - Whether a program may use a name that the library also has, such as a local `even` or a function named as an imported constant. That needs your judgement.
+- Your own whole-number type as a shift count or an exponent, `x^k`. It needs a judgement first: what the library's closed trait of whole numbers, `AnyIntegral`, should promise (your P-44).
+- A check, when a program runs, that its parts still fit the library. Until it is there, the build goes on emptying the caches' folders.
 - A sum over a number type of your own; operators as parameters in the interpreter; the interpreter's half of a getter's type.
 - What comes after it, in this order: the clean-up of the compiler, then the unboxing. The benchmark suite is designed with you before any speed work on programs.
 
@@ -68,7 +69,7 @@ Each stops at an open place and at a report that is not on `main`. With `--open`
 
 | run | rung | slug | title | phase | minutes |
 |---|---|---|---|---|---|
-| 1 | C | `rung-store-of-components` | The disk caches as the team's store of components, by six patches | 6 | 80 |
+| 1 | C | `rung-store-of-components` | The disk caches as the team's store of components, by eight patches | 6 | 80 |
 | 1 | J | `rung-one-compile-after-another` | A compile leaves nothing for the next one, and the gate's last step compiles in one JVM | 6 | 50 |
 | 1 | D | `rung-checker-choice-of-declaration` | The checker's choice of a call's declaration, a module whose answers are kept, by seven patches | 4 | 55 |
 | 2 | P | `rung-tuple-at-any-parameter` | A pair, or the void value, passed where a parameter has the type Any | 4 | 75 |
@@ -79,7 +80,7 @@ Each stops at an open place and at a report that is not on `main`. With `--open`
 | 2 | W | `rung-walk-load-check-override-any` | Walk's load check over expansions, no parameters and varargs, and override at Any on both paths | 4 | 150 |
 | 2 | M | `rung-own-type-beside-runtime-class` | A program's own type named as a run-time class, and a size named twice | 4 | 110 |
 | 2 | E | `rung-export-check-two-apis-where` | The export check: two apis satisfied by one function, one api's errors in another's, and where clauses | 4 | 100 |
-| 2 | B | `rung-library-integers-order-of-operands` | The library's integers and fractions in either order, a count of a program's own type, a numeral beside a value at Any, and owed tests | 4 | 140 |
+| 2 | B | `rung-library-integers-order-of-operands` | The library's integers and fractions in either order, a numeral beside a value at Any, equality by value, and owed tests | 4 | 140 |
 | 2 | K | `rung-loader-first-error-array-witness` | A failed class's first error, the array factories' witness without a length, and a grammar's cached parentheses | 6 | 100 |
 
 The other fields: C, J and D say `finishedPatch: true`, and J `landsOnlyWith: ['C']`. No rung writes state, brings a step into the gate, declares a checker count or a crash, or has the stage as its test. No program is known to leave the list of the gate's step 7. A section's paragraph "Points to report" becomes the list of that name, one point for each sentence.
@@ -126,7 +127,7 @@ This run is climb batch 44, run 2 of the record CLIMB-BATCH-44.md: ten repairs o
 
 **What this run may decide.** Each step here has an answer that the specification, the team's text or a decision gives. If you find that a step needs somebody's judgement after all, leave it out and say what the question is.
 
-**The checker's speed** (P-148). A rung that changes the checker or the name binding makes its change fast in the same rung. A, F, Z, E, W and M do, G with its third case and B with its fourth step. When the change is right, time the count stage once on the base build and once on your tree, one right after the other. If yours takes several times as long, find out why and mend it. A small difference is noise. No profile and no second pass where there is nothing to find. A question that the checker is asked again and again gets its answer kept by the rule of TypeAnalyzer.kept (F-235), and never in a memory of your own.
+**The checker's speed** (P-148). A rung that changes the checker or the name binding makes its change fast in the same rung. A, F, Z, E, W and M do, G with its third case and B with its third step. When the change is right, time the count stage once on the base build and once on your tree, one right after the other. If yours takes several times as long, find out why and mend it. A small difference is noise. No profile and no second pass where there is nothing to find. A question that the checker is asked again and again gets its answer kept by the rule of TypeAnalyzer.kept (F-235), and never in a memory of your own.
 
 **No whole suite and no demo.** Your own tests, and the tests that name the thing that you changed. The gate runs the rest once.
 
@@ -136,7 +137,7 @@ This run is climb batch 44, run 2 of the record CLIMB-BATCH-44.md: ten repairs o
 
 ### How the rungs meet
 
-**Run 1.** On the index alone, the patches of C, J and D apply in this order to main at 26837a83fe, but for the one place that the gather's paragraph above names. D's series was made at ee490fb89e and J's at 6ce47c180b; main's code has not changed since.
+**Run 1.** On the index alone, the patches of C, J and D apply in this order to main at 9b69657116, but for the one place that the gather's paragraph above names. C's sixth patch was made again on 23 December for a changed line of `explorations/coordinator/tools/checker-count/run.sh`. Main's `ProjectFortress/` and `Library/` have not changed since 26837a83fe; its tools and `build.xml` have.
 
 Where they meet without a conflict, which only runs can show, is the rehearsal's work, below.
 
@@ -147,8 +148,8 @@ Where they meet without a conflict, which only runs can show, is the rehearsal's
 - `DeclarationChoice.scala`, `Numerals.java`, `NonPrimitive.java`: B alone. `OverloadedFunction.java`: B at the choice of a numeral's type at a call; W at the load check.
 - `OverloadingChecker.scala`: F beside `checkSetters`; W in the loop of `checkOverloading`. `ExprDisambiguator.scala`: F at the scope of a trait's body; M at `checkForShadowingType`. `AbstractMethodChecker.scala`: F alone. `ExportChecker.scala`: E alone.
 - `Naming.java`: Z. `NamingCzar.java`: M. `InstantiatingClassloader.java`, `NodeReflection.java`, `CodeGenMethodVisitor.java`, `FException.java`: K.
-- `FortressLibrary.fss`: B at the integer types, at `QQ` and at the shift counts; K at `array1` and `array2`.
-- `Library/String.fsi`: B. `Specification/appendices/changes.tex`: F and B, each at entries of its own.
+- `FortressLibrary.fss`: B at the integer types, at `QQ` and at the general `=` with its helpers; K at `array1` and `array2`.
+- `Library/String.fsi`: B. `Specification/appendices/changes.tex`: A, F and B, each at entries of its own. `Specification/basic/inference.tex`: A; `conversions-coercions.tex` and `expressions/literals.tex` beside it: B.
 
 What run 1 moves under them: the choice of a call's declaration is in `DeclarationChoice.scala` after D, and `Functionals.scala` is some 560 lines shorter; `tupleJoin`, the case of a reference, `outOfRangeAt`, `isAbstractMethod` and the case of two instances in `TypeAnalyzer` stand as they were, at other lines. J has emptied the variance checker's errors (R-1607) and mended a folder's name in a class (R-1668), so neither is in run 2.
 
@@ -160,20 +161,20 @@ What run 1 moves under them: the choice of a call's declaration is in `Declarati
 
 ### What is tried, and what is only read
 
-The draft called a repair known where a run shows its cause and the place is named. That is not a trial. This table says how far each has come. The five trials that the last column names, W5, M1, E1, F1 and A3, are being made now, before run 1. Their patches and report come to `explorations/perf-probes/batch-44-trials/`, and each result goes into its section.
+The draft called a repair known where a run shows its cause and the place is named. That is not a trial. This table says how far each has come. The five trials that the last column names are being made now, before run 1, under the names W5, M1, E1, F1 and A3. Their patches and report come to `explorations/perf-probes/batch-44-trials/`, and each result goes into its section.
 
 | rung, step | how far | the smallest trial that settles it |
 |---|---|---|
-| W5, the override's bridge that makes a tuple | read | in `generateForwardingFor`, where the override takes one parameter and the inherited method several, load them, make the tuple with `makeTupleOfSpecifiedType` and call the override, as `tupleElementsMethods` does; then `compiler_tests/XXXOverrideAnyBesideTwoParamsCompiled` and one call through the inherited method's trait |
+| W4 compiled, the override's bridge that makes a tuple (the trial W5) | read | in `generateForwardingFor`, where the override takes one parameter and the inherited method several, load them, make the tuple with `makeTupleOfSpecifiedType` and call the override, as `tupleElementsMethods` does; then `compiler_tests/XXXOverrideAnyBesideTwoParamsCompiled` and one call through the inherited method's trait |
 | G1, G2, G3 | finished patches, 1 to 6 of `perf-probes/dying-programs/` | none |
 | M1, the special types by their interface's name | read | take out the one line of `NamingCzar` that enters each row under its bare name, build, compile the one library's fourteen components and compare the class files: each that differs names a type whose interface was lost on the way |
 | E1, one function for two interfaces | read, and not as its row has it | the change in `checkExports`, then `TwoExportsOneFunction`, the two-functions case below, and a compile of the 16 components of the library and the test folders that export more than one interface |
 | F1, the inherited field | read; the test is one line | that line, then the count stage and a compile of the library's other components, to see whom it refuses |
-| A3, a tuple of numerals at a `label` | read | `NumeralTupleLabel.fss` with the case for `label` alone: the exits stand anywhere in the body, so more than the last expression has to change |
+| A2 at a `label`, a tuple of numerals (the trial A3) | read | `NumeralTupleLabel.fss` with the case for `label` alone: the exits stand anywhere in the body, so more than the last expression has to change |
 | F3, a trait's fields out of scope | half tried: with the line gone the one library loads, and 625 of 1,121 programs of the interpreter's suite ran, none failing | none; the gate shows the rest |
 | K3, the array factories' witness | tried on both paths by this planning, a finished patch | none |
-| B3, a count of a program's own type | tried under the interpreter, `openings.patch` | none; the rung compiles it |
-| B4, a numeral beside a value at `Any` | a finished patch, tried on main's code; run 1 moves the methods that it edits | its four hunks brought into `DeclarationChoice.scala` on the rehearsal's tree, with its two tests |
+| B3, a numeral beside a value at `Any` | a finished patch, tried on main's code; run 1 moves the methods that it edits | its four hunks brought into `DeclarationChoice.scala` on the rehearsal's tree, with its two tests |
+| B4, `=` by the exact value | a finished patch, tried on both paths; one hunk of a test to write again | none; the suites and microGPT are the gate's |
 | K5, a grammar's cached parentheses | tried by climb batch 41 | none |
 | all others | read, each a few lines at a place that a run points to | none: the rung's own test is the trial |
 
@@ -181,7 +182,7 @@ The draft called a repair known where a run shows its cause and the place is nam
 
 One worker, on one tree seeded from the base build. Its reason: C, J and D each change what the compiler remembers, and each was tried without the other two. It gives back patches that a rung can apply alone, and the text for the open places of this record.
 
-1. **The tree.** The six patches of C, then J's, then D's, one commit for each, on main's head. J's third patch stays out, since C cures what it cures. The conflict in `Functionals.scala` is settled as the gather's paragraph says. `ant clean` once, then the build and both libraries.
+1. **The tree.** The eight patches of C, then J's, then D's, one commit for each, on main's head. J's third patch stays out, since C cures what it cures. The conflict in `Functionals.scala` is settled as the gather's paragraph says. `ant clean` once, then the build and both libraries.
 2. **Their tests:** `ComponentStoreJUTest`, `ComponentFactsJUTest`, `NumeralCoercionFoldJUTest`, `NeighbourCompilesJUTest`, `SiblingFolderJUTest`, `DeclarationChoiceJUTest`, `KeptChoiceJUTest`, the four test classes of the checker's older memories (`ReductionMemoJUTest`, `ExclusionMemoJUTest`, `TraitTableMemoJUTest`, `AnswersMemoJUTest`), `MethodSizeJUTest`, `DispatchOrderJUTest`, `OpenedSizeTableJUTest`, `SyntaxAbstractionJUTest`, and the two refusals that D adds.
 3. **New tests for the places where they meet.** Each is written to fail if the one piece forgets the other:
    - *What one JVM remembers from program to program.* D's kept answers beside C's kept interfaces: two programs that ask the same question of a call and must get different answers, since an interface of one name says something else in each folder. Compiled one after the other in both orders, each gives the class files and the messages of a JVM of its own.
@@ -189,16 +190,16 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
    - *The memory of interfaces,* `CacheBasedRepository.getApi`: an interface that is edited between two compiles of one JVM is read anew by both C's memory and D's trait table.
    - *The order of a reference's overloadings* (found on 23 December by this planning): D names a chosen declaration by its position in that list, and J changes the list's order. A kept answer and a fresh one name the same declaration, whatever the order in which the JVM met them.
 4. **The whole list of step 7,** once, by J's driver on this tree: 495 verdicts, those of the last landed gate, and no line `SLOW`. J's own proof had neither C nor D under it.
-5. **The count stage** once: the table and the output of the last landed gate, and the seconds. **The one library's fourteen** compared with main's class files: only the 90 numerals and two opened names of C's report differ, and what D's report names.
+5. **The count stage** once: the table and the output of the last landed gate, and the seconds of CPU. **The one library's fourteen** compared with main's class files: only the 90 numerals and two opened names of C's report differ, and what D's report names.
 6. **The workflow's tools** that no real tree has seen, by the list in `reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 9, "Still to be shown".
 7. **What it hands over.** For each rung, its patches on file under `explorations/`, each applying to main alone, with every test of a rung green on that rung's own branch. So the two tests of J's second patch, which need C, become two methods of `ComponentStoreJUTest`. The lines for the gather. The text for each open place here.
 
 ### Before the launch of run 1
 
-1. The open places filled. Each stands between two @@ signs. In run 1's sections they wait for the final reports and the rehearsal; in run 2's, for the word on `=`.
-2. The final reports: of the comparison of the caches' two designs, of the checker's series, of J's proof. Their patches and reports are on main; the checker's still lie uncommitted beside the branch `probe/rational-compile`.
+1. The open places filled. Each stands between two @@ signs. All are in run 1's part, and wait for the rehearsal and for one number of the checker's.
+2. The final report of the comparison of the caches' two designs. Those of the checker's series and of J's proof are on main, with their patches.
 3. The rehearsal.
-4. The Fable review of this record, and its changes.
+4. The Fable review of this record, `evidence/climb-batch-44-fable-review.md`. Its changes are in, but for the names of the patches to apply, which the rehearsal hands over.
 5. The class check (section 4) on `main`. Its worker writes it now, outside the runs.
 6. The base build, the seed, the disk (8.5 GB free for three rungs), the check-ins, and the block by the three commands above: the manual, steps 1 to 6.
 
@@ -216,7 +217,7 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 **Run 1** against climb batch 43's (`compile-ladder/climb-batch-43/gate/`): 4,582 tests, none failing; 72 atomic runs; the checker's count 0 and the distance 0, no crash; step 7's 495 programs.
 
 - `testFast` gains the classes named under the rehearsal and loses none. It starts the one library's track first.
-- Step 7 runs by J's driver, about 15 minutes. A line `SLOW` is new: it names a compile of more than 60 seconds. None is expected, since `RationalTest` stood at 34.
+- Step 7 runs by J's driver, about 15 minutes. A line `SLOW` is new: it names a compile of more than 60 seconds. None is expected, since `RationalTest` stood at 34, and D brings it far below.
 - The incremental library equals the one from nothing.
 
 **Run 2** against run 1's. The tests grow. An expected failure that is promoted under a compiled folder may take its companion `...Link.test` with it, so a class can count one test less than before; the rung's report names the test that holds the assertion now, and the gate's judge reads it there. Step 7's list gains the programs that the rungs add, `tests/ArrayElementAlgebra.fss` among them. No program leaves it. A new row of the checker's count is most likely F's or A's refusal at a declaration of the library, and then that step should not have been on the branch.
@@ -226,22 +227,23 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 - `rungs.csv`: the phases of the table above.
 - The coordinator runs the class check (`explorations/coordinator/tools/link-check/`) over the jars that run 1's gate kept, and adds it to the gate's steps, report only. After run 2 its findings are compared: R-1603 has to be gone.
 - P-150 takes its exception: one step of the gate keeps one JVM for its compiles (the curator, 16:4x UTC on 23 December).
-- Rows, FACTS and POSITIONS as each rung's `record.md` says. PLAN's list for the next planning loses what landed: its lines "A pair or `()` at a parameter of type `Any`" and "The disk caches", and items 1, 2, 4, 5 and 14 of climb batch 43's list, with 13 if `=` by value goes in.
-- The places that still empty a caches folder go one by one, now that the store tells a stale entry (P-211): the list is in `reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 6.
+- Rows, FACTS and POSITIONS as each rung's `record.md` says. Review-queue items 713 and 714 close. PLAN's list for the next planning loses what landed: its lines "A pair or `()` at a parameter of type `Any`" and "The disk caches", and items 1, 2, 4, 5, 13 and 14 of climb batch 43's list.
+- The skill's `references/revival-changes.md` takes B's two answers: the point on `n SEQV 7`, and the paragraph on each number type's own `=`.
+- The places that still empty a caches folder go one by one, now that the store tells a stale entry (P-211), but for the build's own: those wait for the check at `run` (PLAN's list for the next planning). The list is in `reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 6.
 
 ## 3. The rungs
 
-Run 1 holds C, J and D, run 2 the ten from P to K. The paths of Java and Scala files are under `ProjectFortress/src/com/sun/fortress/`. Line numbers are of main at 26837a83fe, before run 1. Each defect of run 2 was looked for again on 23 December on that code: by a run of its program, by its expected failure in the last landed gate, or in the code, where a section says that something is read.
+Run 1 holds C, J and D, run 2 the ten from P to K. The paths of Java and Scala files are under `ProjectFortress/src/com/sun/fortress/`. Line numbers are of main at 26837a83fe, before run 1. After run 1 they have moved, beside `Functionals.scala`, in `CodeGen.java`, `NamingCzar.java`, `AbstractMethodChecker.scala`, `VarianceChecker.scala`, `STypeChecker.scala`, `CoercionOracle.scala` and `OverloadingChecker.scala` too: find each place by the name that the section gives. Each defect of run 2 was looked for again on 23 December on that code: by a run of its program, by its expected failure in the last landed gate, or in the code, where a section says that something is read.
 
-### C. The disk caches as the team's store of components, by six patches
+### C. The disk caches as the team's store of components, by eight patches
 
 **Wrong today.** `fortress compile` judges a kept result by the dates of files, and never looks at the class file. Edit, `typecheck`, `compile`, `run`: the old text prints (R-757). Two programs of one name in two folders: the other one runs (R-1612). A source replaced by an older file: the replaced program runs (R-1613). A result of an earlier phase is taken as finished (R-1614). An interface that a root interface of the library imports is edited, and nobody reads it again (R-1615). A half-written result stops every later run (R-1616). A renamed method of a Java helper is not seen (R-1617). Two scripts and the compiler work out the folder apart (R-1618). One folder used with two libraries keeps the wrong class file (R-1619). And the code generator takes facts out of other components' results and tells nobody: a program keeps the constant that a changed coercion gave it (R-1611), and one source gives two sets of class files (R-1576, R-1667, R-1540).
 
 **Right after.** A finished component or interface is a thing that never changes. It is named by the hash of all that it was made from: the text, each interface that it refers to at any depth, the compiler, the library, the settings, and each fact that its code took from another component. A compile looks whether that thing is there. Nobody asks any more whether something is still good. This is the team's own store of components, the specification's "fortress", finished as far as today's commands need it. The curator chose to extend the team's work (17:15 UTC on 23 December).
 
-**The patches,** in explorations/reviews/component-store-design-2026-12-23/patches/, in this order, with git apply --index: 0001-the-store.patch, 0002-the-folder-by-one-rule.patch, 0003-a-linked-program-keeps-its-parts.patch, 0004-no-place-on-the-disk.patch, 0005-a-component-publishes-its-facts.patch, 0006-opened-names-numbered-in-a-component.patch. @@ What the comparison found in our own repair and missing in the store, as patches of the same folder. @@ NOTES.md beside them is the probe's report: section 2 for what the team left open and what stands there now, section 5 for the parts, section 6 for the tests. The report of the comparison: explorations/reviews/cache-designs-compared-2026-12-23/REPORT.md.
+**The patches,** in explorations/reviews/component-store-design-2026-12-23/patches/, in this order, with git apply --index: 0001-the-store.patch, 0002-the-folder-by-one-rule.patch, 0003-a-linked-program-keeps-its-parts.patch, 0004-no-place-on-the-disk.patch, 0005-a-component-publishes-its-facts.patch, 0006-opened-names-numbered-in-a-component.patch, 0007-a-jar-that-was-written-over.patch, 0008-unfinished-work-under-its-own-name.patch. @@ The rehearsal's hand-over folder, whose files are the ones to apply; these are their origin. @@ The last two bring what our own repair had and the store lacked: a class file that something wrote over is made again, and the result of a `typecheck` is kept. NOTES.md beside them is the probe's report: section 2 for what the team left open and what stands there now, section 5 for the parts, section 6 for the tests. The report of the comparison: explorations/reviews/cache-designs-compared-2026-12-23/REPORT.md.
 
-The tests are in the patches: `repository/ComponentStoreJUTest`, 18 methods, and `compiler/codegen/ComponentFactsJUTest`, three. The first patch holds the tests of its own rows, so its test file goes on first, alone, for the failing run. Two more methods come from the rehearsal: an interface of one name in another folder, and the names of opened types from one compile to the next (R-1667).
+The tests are in the patches: `repository/ComponentStoreJUTest`, 20 methods, and `compiler/codegen/ComponentFactsJUTest`, three. The first patch holds the tests of its own rows, so its test file goes on first, alone, for the failing run. Two more methods come from the rehearsal: an interface of one name in another folder, and the names of opened types from one compile to the next (R-1667).
 
 **The word.** The file beside a kept result is its fingerprint, the curator's word (14:39 UTC on 23 December). "Record" is the project's memory and nothing else. A comment or a message of the patches that still says record for that file is mended here.
 
@@ -249,9 +251,9 @@ The tests are in the patches: `repository/ComponentStoreJUTest`, 18 methods, and
 
 **Checks left.** @@ From the rehearsal; none is expected. @@ The gate runs the interpreter's suite, the atomic runs, microGPT, the count and the distance on it for the first time.
 
-**What a user notices,** and so what the skeptic tries. A touch compiles nothing. A text that comes back is there at once. A program that was linked keeps its library until it is linked or compiled again. A compile that is refused leaves the last good program in place. A command that stops at an earlier phase leaves nothing behind.
+**What a user notices,** and so what the skeptic tries. A touch compiles nothing. A text that comes back is there at once. A program that was linked keeps its library until it is linked or compiled again. A compile that is refused leaves the last good program in place. A jar that a tool wrote over is made again by the next compile or link. A `typecheck` of a text that has not changed is not made again, and no compile takes its result for a finished one (R-1614); the same for each command that stops at an earlier phase.
 
-**Not in this rung.** A check, at the run of a program that was only compiled, that its parts fit together. The class headers behind R-1610. The folders that the build still empties. The team's `HygienicRenamer`, `JavaDBRepository`, `linker/` and `bin/comp/` stay (P-210); of the linker only the lines change that the third patch names.
+**Not in this rung.** A check, at the run of a program that was only compiled, that its parts fit together: `run` judges nothing, so such a program can meet another library's interface, and ends in a NoSuchMethodError. Until that check is built, the build goes on emptying the caches folders. The class headers behind R-1610. R-342 with R-1520: the interpreter refuses a pair of operators only on the run that analyses their component. The team's `HygienicRenamer`, `JavaDBRepository`, `linker/` and `bin/comp/` stay (P-210); of the linker only the lines change that the third patch names.
 
 **Points to report.** Each piece of the team's code that a patch takes away or renames, with the place where its idea lives on. A command that compiles again where it did not, or the other way round, in a use that a script or a test relies on. A sentence of the skill or of a tool's header that the store makes false.
 
@@ -263,11 +265,11 @@ The tests are in the patches: `repository/ComponentStoreJUTest`, 18 methods, and
 
 **Right after.** A compile gives the same class files and the same messages, whatever the JVM compiled before it. The gate's last step compiles its programs one after another in one JVM, and then runs them two at a time. It takes about 15 minutes with the same verdicts. Nothing is cleared between two programs, and a program that fails is not tried again: a leftover is a defect of the compiler, and it is repaired there (the curator, 16:44 UTC on 23 December).
 
-**The patches,** in explorations/reviews/workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/patches/, each a commit of the branch wip/step7-one-jvm. 0001: the ten leaks, with `compiler/codegen/NeighbourCompilesJUTest`. 0004: R-1668, with `SiblingFolderJUTest`. 0005: the driver `suite-compiled/CompileSuite.java` with its `run.sh` and `run-subset.sh`. Then, as a commit of its own, explorations/reviews/workflow-redesign-2026-12-23/evidence/patches/D.patch: testFast starts its longest track, the one library's, first. The series' 0003 stays out, since rung C cures what it cures. Its 0002, two tests for the same two leaks, goes with C. BUILT.md in the series' folder is the report of the series; explorations/reviews/workflow-redesign-2026-12-23/REPORT.md, section 10, point 10, has the measurement that it began with.
+**The patches,** in explorations/reviews/workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/patches/, each a commit of the branch wip/step7-one-jvm. @@ The rehearsal's hand-over folder, whose files are the ones to apply; these are their origin. @@ 0001: the ten leaks, with `compiler/codegen/NeighbourCompilesJUTest`. 0004: R-1668, with `SiblingFolderJUTest`. 0005: the driver `suite-compiled/CompileSuite.java` with its `run.sh` and `run-subset.sh`. Then, as a commit of its own, explorations/reviews/workflow-redesign-2026-12-23/evidence/patches/D.patch: testFast starts its longest track, the one library's, first. The series' 0003 stays out, since rung C cures what it cures. Its 0002, two tests for the same two leaks, goes with C. `0001-after-the-checkers-patches.patch` is for a tree that has D's patches already, and this rung is applied before D. BUILT.md in the series' folder is the report of the series; explorations/reviews/workflow-redesign-2026-12-23/REPORT.md, section 10, point 10, has the measurement that it began with.
 
 **It lands only with C.** Two of the twelve leaks are C's to cure: an interface of the same name in another folder, and the numbers of opened types. Without C the driver could give a wrong verdict.
 
-**Already shown.** Each leak's test red on the code before and green after it. The driver tried with a time limit, a full heap, a kill and a stack overflow: the program that was compiling fails, and the others go on. @@ The proof over the whole list. @@ On the rehearsal's tree: @@ the rehearsal's runs @@.
+**Already shown.** Each leak's test red on the code before and green after it. The driver tried with a time limit, a full heap, a kill and a stack overflow: the program that was compiling fails, and the others go on. The whole list of step 7, compiled in one JVM in the list's order, in one JVM in the reverse order, and in a JVM for each: every exit code, every message, each of the 4,663 files of the 431 jars and every analyzed tree the same. The step itself ran once by the new driver, on a machine under load: 495 verdicts as they were, and one time-out, `CrossComponentDispatchWalk` in its link, which passes alone. BUILT.md, "The proof", has the numbers. On the rehearsal's tree: @@ the rehearsal's runs @@.
 
 **Checks left.** @@ From the rehearsal; none is expected. @@ No program can show the order of testFast's tracks: the gate's log does.
 
@@ -277,19 +279,19 @@ The tests are in the patches: `repository/ComponentStoreJUTest`, 18 methods, and
 
 ### D. The checker's choice of a call's declaration, a module whose answers are kept, by seven patches
 
-**Wrong today.** The checker asks the same question again at every call. In `tests/RationalTest.fss` it asks 3,030 times which declaration a call runs, and 71 of the questions are different. For a numeral it works out every number type that the numeral can become, to find the one whose name it knew before. That program's checking takes about 25 seconds. Any program with many calls of an overloaded name pays the same way.
+**Wrong today.** The checker asks the same question again at every call. In `tests/RationalTest.fss` it asks 3,030 times which declaration a call runs, and only a few hundred of the questions differ. For a numeral it works out every number type that the numeral can become, to find the one whose name it knew before. That program's check takes 25 to 31 seconds of CPU in a new JVM. Any program with many calls of an overloaded name pays the same way.
 
-**Right after.** Each question is answered once in its scope. The choice of a declaration is a module of its own, `DeclarationChoice`, that takes types, returns its choice as a value and reports no error itself. The curator's target is less than a second (09:20 UTC on 23 December). @@ Where the final series stands, in seconds of the checker: 3 to 4 at 18:43 UTC. @@ No step is added here to reach the target; what is left is said as it is.
+**Right after.** Each question is answered once in its scope. The choice of a declaration is a module of its own, `DeclarationChoice`, that takes types, returns its choice as a value and reports no error itself. The curator's target is less than a second (09:20 UTC on 23 December). In a warm JVM `RationalTest`'s check reaches it, 0.9 s for 18. In a new JVM it does not, 3 to 4 s for 25 to 31, of which about 2.5 s are the JVM's warm-up. The program's whole compile among 1,540 others in one JVM takes 3.8 s of CPU for 28.5. No step is added here to reach the target; what is left is said as it is.
 
 **The programs that are accepted and refused, and every message, stay the same.**
 
-**The patches,** in explorations/perf-probes/rational-compile/patches/, seven, in the order of their numbers: 0001, a numeral's default by its name; 0002, the module; 0003, the kept answers; 0004, the function that a coercion calls; 0005, a receiver, a type's coercions and their targets; 0006, walks that pass over types; 0007, two lists of parameter types compared type by type. Each is a file 000N-*.patch. The report is explorations/perf-probes/rational-compile/REPORT.md, sections 5 and 6 for the design. @@ The final report's section on the series. @@
+**The patches,** in explorations/perf-probes/rational-compile/patches/, seven, in the order of their numbers: 0001, a numeral's default by its name; 0002, the module; 0003, the kept answers; 0004, the function that a coercion calls; 0005, a receiver, a type's coercions and their targets; 0006, walks that pass over types; 0007, two lists of parameter types compared type by type. Each is a file 000N-*.patch. @@ The rehearsal's hand-over folder, whose files are the ones to apply; these are their origin. @@ The report is explorations/perf-probes/rational-compile/REPORT.md: sections 5 and 6 for the design, section 8 for the series, 8.3 for what is kept and 8.4 for what each step could break.
 
 The tests are in the patches: `DeclarationChoiceJUTest`, `KeptChoiceJUTest`, and two programs whose refusal must come each time, `compiler_tests/XXXRefusedEachTime` and `XXXCoercionTieEachTime`. These two are refusals that are right, not expected failures of a defect.
 
-**Already shown.** @@ The audit of the kept answers over the count stage and the list of programs; the degenerate case, the library with the 82 = back, run once, as the curator asked at 09:20 UTC on 23 December; the seconds. @@ On the rehearsal's tree: @@ the rehearsal's runs, the count stage's table and output equal to the last landed gate's @@.
+**Already shown.** On 2,796 compiles, 1,256 on the compiler's prelude and 1,540 on the one library: each verdict, each message and each of 18,032 classes as main's, but for two texts that vary on main too, the order of two lines before an internal error (`compiler_tests/XXXImportExceptOperator`) and the number in a made name (`tests/XXXGenericBoundObjectOverlapWalk`). The count stage's total is 0, and its output is the same text. In 86 programs each of 5,848 kept choices and of some 320,000 other kept answers was worked out again, and none differs. `KeptChoiceJUTest` fails on each of four builds that were broken on purpose. The library with the 82 `=` back, once, as the curator asked (09:20 UTC on 23 December): `RationalTest`'s check from 24.5 to 3.3 s. On the rehearsal's tree: @@ the rehearsal's runs, the count stage's table and output equal to the last landed gate's @@.
 
-**Checks left.** @@ From the rehearsal; none is expected. @@
+**Checks left.** Three. The count stage's seconds of CPU on both builds: @@ the number, which the probe's author measures now @@. The one library's fourteen jars byte for byte, where the probe's oracle was stopped: @@ from the rehearsal @@. And two small changes that were made after the audit of the kept answers: the words of a refusal that is given again, which `XXXRefusedEachTime` holds, and the last change of patch 0007. Read these two in the code.
 
 **Where to attack it.** An answer that was kept where it read something that has changed since: a second scope with another bound for the same name; a second component in one JVM; a component checked in the midst of another; a call that is refused, asked again; two declarations of one type at two places. The key names a declaration by its place in the list of the reference, so also a list in another order.
 
@@ -334,7 +336,7 @@ The first five lines compile without an error. R-1166, R-1080 and R-1679 hold th
 
 The sentences. For 1, the call is refused today wherever no second `Crate` is loaded. For 3, `Specification/basic/expressions/literals.tex:230`: "It is a static error if the numeral's value lies outside the range of that type, or rounds to an infinity there." For 4, `Papers/Variance/lang.tex:113-115`, an object's "type parameters do not have variance annotations because they are always invariant", and `Documentation/Specification/Prose/Language/types.tick:322-323`, which gives the modifier to a trait's parameter. For 2, `Specification/basic/inference.tex`, "A Numeral Whose Conversions Tie".
 
-**What is known.** 1: `scala_src/types/TypeAnalyzer.scala:268` looks the static parameters up by the trait's bare text (`declaredTypeCons`), where the guard one line above has just found the trait itself; it is the only caller. 2: `Functionals.tupleJoin` has no case for the two forms, which `resultLeaves` beside it has. At a `label` the exits stand anywhere in the body, so more than its last expression changes. 3: `CoercionOracle.outOfRangeAt` reads a `try` only where it has no `finally` clause; a `finally` gives the `try` no value. 4: `VarianceChecker` passes over each declaration that is no trait. No object of the library, the tests or the demos has the modifier (searched on 23 December). 5: the two lines are the team's, and their idea is a place to step into with a debugger. They stay, and run only when debugging is on, by a switch such as `useful/Debug` has for the other parts. No type of that list is the checker's yet.
+**What is known.** 1: `scala_src/types/TypeAnalyzer.scala:268` looks the static parameters up by the trait's bare text (`declaredTypeCons`), where the guard one line above has just found the trait itself; it is the only caller. 2: `Functionals.tupleJoin` has no case for the two forms, which `resultLeaves` beside it has. At a `label` the exits stand anywhere in the body, so more than its last expression changes. The sentence of `Specification/basic/inference.tex:389-391` names the branches of an `if` or a `case` alone: it gains `typecase` and the exits of a `label`, in the revision form, with its entry in Appendix I (P-95). 3: `CoercionOracle.outOfRangeAt` reads a `try` only where it has no `finally` clause, though a `finally` adds no value of its own: the `try`'s value is still its block's or a `catch` clause's (`Specification/basic/expressions/try.tex:84-87`), as `tupleJoin` reads it. 4: `VarianceChecker` passes over each declaration that is no trait. No object of the library, the tests or the demos has the modifier (searched on 23 December). 5: the two lines are the team's, and their idea is a place to step into with a debugger. They stay, and run only when debugging is on, by a switch such as `useful/Debug` has for the other parts. No type of that list is the checker's yet.
 
 **The tests.** In `compiler_tests/`, each program as a refusal with its message or as a run that asserts `c` and `d`; 2 and 3 in the family of the numeral tests where one fits. Program 1 varies with what the store holds: run it with both interfaces compiled before and without.
 
@@ -475,7 +477,7 @@ The sentences. For 1, nothing in the specification reserves these names, and no 
 
 **What must stay accepted.** Two interfaces that both declare a function of one name, where two functions of the component serve them: `Shapes` declares `area(s: Square)`, `Solids` declares `area(c: Cube)`, and the component has both. And two interfaces of which one contains the other.
 
-The sentences. `Specification/basic/components/intro.tex:41`, the team's note: "A definition in a component must not match more than one declaration in exported APIs." So the unit is the definition, not the name. A comment in the checker, `ExportChecker.scala:126-128`, speaks of the name; its own message speaks of the definition. For 3 and 4 `Specification/basic/components/source-code.tex:392-405`: a trait is satisfied "by a declaration that has the same header", whose footnote lets only the order of the modifiers, the clauses and three clauses' types differ, and an abstract method by "a method declaration with the same header".
+The sentences. `Specification/basic/components/intro.tex:41`: "A definition in a component must not match more than one declaration in exported APIs." It stands in a note, not in the text: the team added it on 11 November 2009 with "the technical decisions since F1.0beta and the issues to discuss" (`93f5018fd2`), and built it into the export check, where it takes effect for types alone. The coordinator applies its word, the definition, to functions too. So the unit is the definition, not the name. A comment in the checker, `ExportChecker.scala:126-128`, speaks of the name; its own message speaks of the definition. For 3 and 4 `Specification/basic/components/source-code.tex:392-405`: a trait is satisfied "by a declaration that has the same header", whose footnote lets only the order of the modifiers, the clauses and three clauses' types differ, and an abstract method by "a method declaration with the same header".
 
 **What is known,** all in `scala_src/typechecker/ExportChecker.scala`. 1: `checkExports` records an exported name only inside the test that it is recorded already, so never. Recording each name, as the row proposes, would refuse the two functions of `area`. For a function the check has to know which definition matched which declaration; `existsMatching` answers only whether one did. A variable, a dimension, a unit or an operator parameter has one definition for its name, so there the name is enough. Not tried. 2: the three lists of errors are made before the loop over the interfaces and not emptied in it. 3 and 4: `equalFnHeaders` and `equalTraitTypeWheres` do not compare the clauses; `equalOptWhereClauses`, which does, is there since climb batch 42d. Six blocks do the same for six kinds of name: one function for them, if your change touches them all anyway.
 
@@ -485,25 +487,26 @@ The sentences. `Specification/basic/components/intro.tex:41`, the team's note: "
 
 **Rows.** Closes 1605, 1606, 1656 and 1657.
 
-### B. The library's integers and fractions in either order, a count of a program's own type, a numeral beside a value at Any, and owed tests
+### B. The library's integers and fractions in either order, a numeral beside a value at Any, equality by value, and owed tests
 
 **Wrong today.**
 
 1. `i DIVREM n` for `i: ZZ32` and `n: ZZ64` is refused on both paths, and so are `DIVMOD` and `DIVIDES`, where `n DIVREM i` and `i DIV n` answer (R-1681).
 2. `z CMP q` for a `ZZ32` and a `QQ` is refused, where `q CMP z` and `z < q` answer (R-1654).
-3. `x LSHIFT k` and `x^k` for a `k` of a program's own integer type end in MatchFailure on both paths, though the library declares both for every `AnyIntegral` (R-1625; explorations/perf-probes/user-zz128/Checks128.fss, `e1` to `e4`).
-4. `n SEQV 7` is `false` for a `ZZ64` 7, since the 7 is read as a `ZZ32`.
-5. @@ The switch for `=` where no type takes both numbers: IN or OUT. If it is IN, this line stays, and the last paragraph of "What is known" with it; if it is OUT, both go. @@ `n = x` for the `ZZ64` 3 and the `RR64` 3.0 is `false` with no warning, and so is a compiled `b = 0` for a zero `b` of type `I` in code over `I extends Integral[\I\]`, so that a generic Euclid divides by zero; the interpreter gives 6.
+3. `n SEQV 7` is `false` for a `ZZ64` 7, since the 7 is read as a `ZZ32`.
+4. `n = x` for the `ZZ64` 3 and the `RR64` 3.0 is `false` with no warning. No type holds both, so the library's general `=` answers, and it says `a SEQV b`. A compiled `b = 0` for a zero `b` of type `I`, in code over `I extends Integral[\I\]`, is `false` in the same way, so that a generic Euclid divides by zero; the interpreter gives 6.
 
-**Right after.** 1, 2 and 3 answer by value, in either order. In 4 the 7 is a `ZZ64`, and the answer is `true`.
+**Right after.** 1 and 2 answer by value, in either order. In 3 the 7 is a `ZZ64`, and the answer is `true`. In 4 two numbers are equal when their exact values are: the `ZZ64` 3 equals the `RR64` 3.0, and the `ZZ64` 2^53 + 1 does not equal the `RR64` 2^53. Any other two values compare by `SEQV`, as before. No conversion is added: `n + x` stays refused.
 
-**What settles them.** 1: the specification's `ZZ` declares `opr DIVREM(self, other: ZZ)` for itself (`Specification/basic-lib/basic-integers.tex:306`), and every integer type but one converts into a wider one (P-74). 2: the specification's `QQ` declares `opr CMP(self, other: QQ): Comparison` (`Specification/basic-lib/numbers.tex:417`). 3: `AnyIntegral` stays closed (P-44), so the library's lists get a last case. 4: the curator's rule, "when numerals are being operated in pairs with known types, they must always take the left side's type" (11:54 UTC on 22 December; P-173); the coordinator told them on 23 December at 02:51 UTC that it makes `n SEQV 7` `true`, with no exception.
+**What settles them.** 1: the specification's `ZZ` declares `opr DIVREM(self, other: ZZ)` for itself (`Specification/basic-lib/basic-integers.tex:306`), and every integer type but one converts into a wider one (P-74). 2: the specification's `QQ` declares `opr CMP(self, other: QQ): Comparison` (`Specification/basic-lib/numbers.tex:417`). 3: the curator's rule, "when numerals are being operated in pairs with known types, they must always take the left side's type" (11:54 UTC on 22 December; P-173); the coordinator told them on 23 December at 02:51 UTC that it makes `n SEQV 7` `true`, with no exception. 4: the coordinator's decision under the curator's go. Both paths must give one answer (P-209), and in generic code they do not. No source of the team's answers `false`; the Working Draft and the interpreter's library gave `true`, by a rounded float, and here it is exact (P-74). The review of the ways: explorations/reviews/equality-across-types-2026-12-23/fable-review.md. To refuse such a comparison stays a possible later step.
 
-**What is known.** 1: the three stand once, in `Integral` (`Library/FortressLibrary.fss:799-805`), whose `self` is the trait, into which no integer converts. Each integer type declares `MINNUM` and `floorAverage` at its own type for the same reason, the way that climb batch 42d's judge chose. 2: `QQ` inherits the `CMP` of a trait, with the same fault; its own has the trait's body. 3: the first four hunks of explorations/perf-probes/user-zz128/openings.patch, one last case in `QQ`'s `^`, `shiftCount32`, `shiftCount64` and `powerCount32`. They ran under the interpreter, not compiled. Its other hunks are not this rung's. 4: explorations/perf-probes/generic-equals/7-any-is-one-type.patch, whose report has its reasons and its two limits in section 15.1. It applied on main. Run 1 has moved the methods of its four hunks in `Functionals.scala`, `atOneType` and its caller, into `DeclarationChoice.scala`: they go there word for word. A question about a call is kept since run 1, so the kept answer must read what the new clause reads. The passages of the specification that it changes are in section 15.5, the first two of the four.
+**What is known.** 1: the three stand once, in `Integral` (`Library/FortressLibrary.fss:799-805`), whose `self` is the trait, into which no integer converts. Each integer type declares `MINNUM` and `floorAverage` at its own type for the same reason, the way that climb batch 42d's judge chose. 2: `QQ` inherits the `CMP` of a trait, with the same fault; its own has the trait's body.
 
-@@ With the switch IN: @@ 5: explorations/perf-probes/generic-equals/8-equals-by-value.patch, on top of 4: the general `=` compares two numbers by their exact values and any other two values by `SEQV`. One hunk, that of `tests/XXXNumeralBesideAnyWalk.fss`, no longer applies and is written again. The reasons are in section 15.2 of the report, the passages of the specification the last two of section 15.5.
+3: explorations/perf-probes/generic-equals/7-any-is-one-type.patch, whose report has its reasons and its two limits in section 15.1. One limit departs from the letter of the curator's rule, and the first page tells them: the arguments of a varargs parameter, as `format`'s `Any...`, each stand by themselves. The patch applies on main. Run 1 has moved the methods of its four hunks in `Functionals.scala`, `atOneType` and its caller, into `DeclarationChoice.scala`: they go there word for word. A question about a call is kept since run 1, so the kept answer must read what the new clause reads. The specification: the first two passages of the report's section 15.5, and the sentence of `Specification/appendices/changes.tex:7870` that says `false` for this very case, which that section does not list.
 
-**The tests.** Promoted: `tests/XXXDivRemNarrowerIntegerFirstWalk`, `tests/XXXRationalCmpIntegerFirst`, both compiled by the gate's last step too. 3: the four cases of `Checks128.fss`. 4: the patch holds its own. Then the tests that climb batch 43 owes, each of which holds an answer that no gated test holds today:
+4: explorations/perf-probes/generic-equals/8-equals-by-value.patch, after 3: the body of the general `=` with three private helpers, and `debugText` made private. It ran on both paths. One hunk, that of `tests/XXXNumeralBesideAnyWalk.fss`, no longer applies and is written again: the test then holds what stays of the accepted difference between the paths (the end of section 15.2). The specification: the last two passages of section 15.5, which stand at `changes.tex:3137-3140` and `:5941-5945` today. The sentence before the second, on `a = 0`, becomes false with it, and changes too.
+
+**The tests.** Promoted: `tests/XXXDivRemNarrowerIntegerFirstWalk`, `tests/XXXRationalCmpIntegerFirst`, both compiled by the gate's last step too. 3 and 4: each patch holds its own. 4 also gets the generic Euclid of the appendix of explorations/reviews/batch-43-review.md, for `ZZ` and `ZZ64`, in `tests/`, where both paths run it. Then the tests that climb batch 43 owes, each of which holds an answer that no gated test holds today:
 
 - A compiled test of `m(1, 2)` for `m[\U\](x: U): String` beside `m(a: ZZ32, b: ZZ32): String`, which prints the second's answer (R-1547), and of `3037000500 + j`.
 - `tests/InferCoercionRungK.fss:21`: `T extends { Number, AdditiveGroup[\T\] }`, so that it compiles (R-1676). `Library/String.fsi` declares the getter `avFlat(): RR32` of `StringStats`, which its component has and the team's test reads; `one_library_tests/XXXOneLibraryStringStatsAvFlat` is promoted (R-1677).
@@ -514,9 +517,11 @@ The sentences. `Specification/basic/components/intro.tex:41`, the team's note: "
 
 **Not in this rung.** `=` on tuples of more than three (R-923). The curator wants it for any length, which needs a design.
 
-**Points to report.** Each program of the library, the tests, the demos or microGPT whose printed line changes with 4: a function of two parameters of type `Any` that prints a numeral beside an `RR64` now prints `7.0`; the probe found none.
+**Points to report.** Each program of the library, the tests, the demos or microGPT whose printed line changes with 3: a function of two parameters of type `Any` that prints a numeral beside an `RR64` now prints `7.0`; the probe found none. Each comparison there whose answer changes with 4; the probe's marker found none that is not a wrong `false` today.
 
-**Rows.** Closes 1681, 1654, 1625, 1676 and 1677.
+**Rows.** Closes 1681, 1654, 1676 and 1677. Row 1016 is written again: the compiled path now finds a number typed `Any`, `Number` or a type parameter equal by its value, and what stays of the row is the end of section 15.2.
+
+For the record's writer: the clause `= a SEQV b` of P-165 becomes "it compares two numbers by their exact values and any other two values by `SEQV`"; F-324's sentence on the ten pairs with no common type says the same; the sentences of P-173 and F-599 on `n SEQV 7` say `true`.
 
 ### K. A failed class's first error, the array factories' witness without a length, and a grammar's cached parentheses
 
