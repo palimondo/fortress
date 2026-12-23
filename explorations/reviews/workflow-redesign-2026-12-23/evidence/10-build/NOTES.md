@@ -1,4 +1,4 @@
-<!-- What the worker of 2026-12-23 built on the decisions of ../../REPORT.md, section 8, on the branch wip/workflow-2026-12-23: each step with its check, the sizes, the list of the old sentences, the places that still empty a folder, what the gate's last step needs of its new driver, what was left, and the trials that only the coordinator can run. -->
+<!-- What the worker of 2026-12-23 built on the decisions of ../../REPORT.md, section 8, on the branch wip/workflow-2026-12-23, landed on main that evening: each step with its check, the sizes, the list of the old sentences, the places that still empty a folder, what the gate's last step needs of its new driver, what was left, and the trials that only the coordinator can run. -->
 
 # The workflow rebuilt: notes
 
@@ -15,7 +15,7 @@ No build, no suite and no run of a workflow stands behind this. Others used the 
 | `a14ae209f0`, `84d19b10e7` | defects 1, 2, 4, 5 and 13 | tests of `judge.py`, `checker-count/run.sh` and of the library's way into step 7, with stand-ins |
 | `737254cad0` | the record is written beside the gate (8.2) | scenarios E1 to E3, A17, A21, A22 |
 | `0e03d53a9b` | the incremental build of the library is compared with one from nothing (P-211) | `test_library_build.py`; and on climb batch 43's libraries, 3,478 and 583 class files, none differs |
-| `dcaa5bbe40` | patch `D`: `testFast` starts its longest track first | the file parses; no suite ran |
+| `dcaa5bbe40`, taken back before the landing | patch `D`: `testFast` starts its longest track first. It waits on the branch `wip/testfast-longest-track-first` | the file parses; no suite ran |
 | `7306e0af47` | patches `C` and `E`, and the demos: one row of jobs beside the suites; defect 11 | `test_gate_beside.py`; scenarios X1 to X4 |
 | `be94621276` | `wait.sh`; no number of lanes in a brief; killed programs told; defects 12, 14 and 17 | `test_wait.sh`; two real waits in one message, below; scenarios Y1 to Y4, A22, A23 |
 | `f2b202c4ad` | the short text for a finished patch (8.14) | scenarios Q1 and Q2 |
@@ -23,6 +23,7 @@ No build, no suite and no run of a workflow stands behind this. Others used the 
 | `a66fc09e30` | a resume changes no message (section 9); a cut agent looks before it repeats a call; the record's writer runs the pass over FACTS | scenarios A22 to A24 with the tool's own way of knowing a call: five fail on the script before, none after; `test_ledger.py` |
 | `b9a9881afb` | the conditions that the new texts had lost are back; about half went out again after a weighing (section 3) | `old-sentences.py`; the scenarios |
 | the two commits after it | what three readers could not follow in their instructions is repaired (section 9) | scenarios Q3, Z1 and Z2; `test_wait.sh`, `test_spec_pdf.sh` |
+| the commits of the landing | no batch stands in the script; `byte-oracle/oracle.sh`, which read the gate's atomic programs from the old script and would have stopped, reads them from `atomic-runs.sh`; what the rebuild made false in PLAN, P-79, P-39 and the index | the scenarios; the oracle's dry run on two base builds; `check43.js` on the empty block; `record.py check`; `check-index.sh` |
 
 `node explorations/coordinator/tools/workflow-scenarios.js` ends with `problems: 0`.
 
@@ -44,7 +45,7 @@ Characters that an agent reads as its instructions, the message with its files, 
 | repair of the merged tree | 18,500 | 13,200 |
 | landing | 20,000 | 15,900 |
 
-The script went from 288,700 characters to 101,400, the manual from 107,700 to 28,100. The judges' texts did not shrink: they were short, and what they gained is the ruling that a red line is no fault.
+The script went from 288,700 characters to 88,700, without a batch in it, the manual from 107,700 to 30,100. The judges' texts did not shrink: they were short, and what they gained is the ruling that a red line is no fault.
 
 ## 3. The old sentences
 
@@ -68,7 +69,7 @@ The characters of each role's file. The old texts were one file for several role
 | skeptic | 23,333 | skeptic | 5,632 | 6,683 | 5,987 |
 | judge | 14,685 | judge-rung | 2,122 | 2,238 | 2,122 |
 | | | judge-tree | 4,214 | 4,784 | 4,495 |
-| gather | 22,098 | gather | 3,617 | 3,644 | 3,636 |
+| gather | 22,098 | gather | 3,617 | 3,644 | 3,766 |
 | | | record | 7,527 | 7,768 | 7,521 |
 | reviewer | 14,760 | reviewer | 3,095 | 3,095 | 3,095 |
 | gate | 18,848 | gate | 6,865 | 7,026 | 6,944 |
@@ -107,7 +108,7 @@ By P-211 each goes once the repaired caches have landed, but the first two.
 | `distance/run.sh`, `run-demos.sh`, `mg-compiled.sh` | private folders for each run |
 | `seed-worktree.sh` | a copy into a new tree |
 
-Two defects wait for the caches: **16**, the specification's examples read back the results of an earlier run, so that a refusal at the first reading (R-342) is not seen again; and what an edited `.fsi` leaves stale (R-1615), which the comparison of section 5 now turns red. Climb batch 43b's intro, which stands in the script, still tells its gate to move old outputs aside. It goes with the next manifest.
+Two defects wait for the caches: **16**, the specification's examples read back the results of an earlier run, so that a refusal at the first reading (R-342) is not seen again; and what an edited `.fsi` leaves stale (R-1615), which the comparison of section 5 now turns red. Until then the gather does the `touch` that the skill gives for such an edit (`gather.md`, "Then", 2).
 
 **15** is gone: the gate asks for the library every time.
 
@@ -119,12 +120,12 @@ Two defects wait for the caches: **16**, the specification's examples read back 
 - A list with `-` for the base, and folders of its own whose `pristine` is prepared, go on working: that is how one program runs again.
 - `one_library` stays as it is here: it asks the compiler, and copies only the fourteen.
 - Each row of `results.tsv` keeps its seconds in the sixth and seventh column. `judge.py` tells by them a program that the system killed (137 long before the limit: no verdict, red, run again) from one that took too long.
-- The place for it is there: `gate.md`, step 7, knows its lines. `COMPILER-JVM-FAILED` and `NOT-STARTED` are red. A `SLOW` line, a compile past half of its 120 seconds, is told as a point of its own (scenario X4).
+- The place for it is there: `gate.md`, step 7, knows its lines. `COMPILER-JVM-FAILED` and `NOT-STARTED` are red. A `SLOW` line, a compile past half of its 120 seconds, is told as a point of its own (scenario X4). The driver on `main` prints none: the manual, "Before the launch", has the command that looks for such a compile.
 - **Defect 9 is left to that branch**, since it lies in the lines that it is writing: `compiles.tsv` has each verdict as it falls, but both result files are emptied at the start. They should stand if `HEAD`, the build's stamp and the list are those of the run before. Until then a restart costs about 15 minutes, no longer an hour.
 
 ## 8. Choices of mine
 
-- **A gate that a red comparison stops.** A class file that differs is red like any line, and the judge rules. On the caches as they are, an edited `.fsi` can cause one with no fault in the batch.
+- **A gate that a red comparison stops.** A class file that differs is red like any line, and the judge rules. On the caches as they are, an edited `.fsi` that a root api imports can cause one with no fault in the batch, if the gather forgets the `touch`.
 - **The failed programs of step 7** are read by the landing, which starts from the gate's result. No agent waits for them. It is the small agent that the coordinator asked for.
 - **A second red gate** has a judge too, who can only clear or stop.
 - **A change of a microGPT program** runs the whole gate again, since the gate runs these programs.
@@ -192,10 +193,9 @@ Left as they were, since no real batch trips over them: a list of the fields tha
    - step 7 on a list of three programs, then `step7-again.py` on one of them.
 3. The whole gate of the next batch is the first real run of `gate.md`.
 
-## 10. Before merging
+## 10. What the landing left
 
-- `D` changes `build.xml`, so every tree's caches start again.
-- Climb batch 43b's intro, in the script, still orders old outputs moved aside, against P-211. It goes with the next manifest.
-- P-79 says that no suite or step of the gate runs the demos, and the skill's `tests-running.md`, line 61, says it too. The gate runs them now. The curator's decision stays, its fact changes: `record.py set P-79`.
-- `PLAN.md`, line 489, still asks each rung's commit for the handover line, and nothing reads that line.
-- The skill writer's list stands apart from this branch, with the coordinator.
+- **Off `main`:** `D`, on `wip/testfast-longest-track-first`, with its reason. It changes `build.xml`, so every tree's caches start again with it.
+- **Before the next launch:** the manual, "Before the launch", "What has to be true first".
+- **The skill writer's list** is with the coordinator. The skill's `tests-running.md`, line 61, still says that the gate runs no demos.
+- **For the planner of the next batch:** its generator (the manual, "Before the launch", step 4).

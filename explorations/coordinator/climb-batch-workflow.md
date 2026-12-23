@@ -83,6 +83,15 @@ The record's "After the landing" has its forks recorded in FACTS, and only its c
 
 ## Before the launch
 
+**What has to be true first,** as of the landing of this form of the workflow on 2026-12-23. Strike a point once it is done.
+
+- **Its tools have run on a real tree.** `library-build.sh`, `gate-beside.sh`, `spec-pdf.sh` and `after-repair/step7-again.py` were tested with stand-ins alone. The rehearsal of the next batch runs them, by the list in the study's `evidence/10-build/NOTES.md`, section 9, "Still to be shown".
+- **The skills say the same.** The roles' files win where the two differ, so a batch can run before that. But the skills still name `wait_for` and the gate's old steps, and an agent reads both.
+- **Step 7 has its new driver, or you look yourself.** That driver, one JVM for all compiles, is on the branch `wip/step7-one-jvm`, not finished. With the one on `main` the step works by the same instructions and takes about 50 minutes, not 15. It prints no `SLOW` line, so nobody says that a compile came near its limit of 120 seconds. After the gate, look: `awk -F'\t' '$6 > 60' tmp/gate-batch-<N>/suite-compiled/*/results.tsv`.
+- **The disk caches are repaired, or every edited api gets its `touch`.** The entry of a root api of the library stays as it was when an api that it imports is edited (R-1615). The incremental library is then wrong, and the gate's comparison with the one from nothing is red. Until the repair lands, the gather does the skill's `touch` before it builds (`gather.md`, "Then", 2). A repair of the merged tree that edits such an api needs it too: its judge says so.
+
+Nothing here waits for `wip/testfast-longest-track-first`, which starts `testFast`'s longest track first and saves about four minutes. It changes `build.xml`, so it lands with a batch whose gate runs it.
+
 The coordinator, in this order:
 
 1. The script, the roles' files, this manual and the batch's generator on `main`. The base is `main`'s head after them, by its full hash: `args.base`.
@@ -97,7 +106,7 @@ The coordinator, in this order:
 
    Its path is `args.baseBuild`, without which the script does not start. With the one library in it no worker compiles that library on code that nobody changed. At climb batch 42d four of eight did.
 3. One trial seed proves the base build, about 3 s: `explorations/coordinator/tools/seed-worktree.sh /home/user/fortress-base<N> /home/user/fortress-seedcheck - <base>`, then `git -C /home/user/fortress worktree remove /home/user/fortress-seedcheck`. One `old-fortress.sh /home/user/fortress-base<N> /home/user/fortress-seedcheck-caches ProjectFortress/tests/BooleanOps.fss`, run from the main tree, proves that the old code runs. Its folder is removed after.
-4. The briefings checked on the base (`python3 explorations/compile-ladder/plan-<N>/manifest/lists<N>.py`). The block generated (`gen<N>.py`), checked in a scratch copy and spliced (`check<N>.js`, then `check<N>.js --write`). Then `node explorations/coordinator/tools/workflow-scenarios.js`: 0 problems. Then `python3 explorations/coordinator/tools/revival-page/update.py --running <N> --rungs <K>`, which tells the curator's phone that a run is in progress and with how many rungs. Then the launch commit, with all of it, pushed: nothing changes on `main` for this while a gate runs. The usual update at the landing takes the word back, and `--running none` does it for a run that is given up.
+4. The briefings checked on the base (`python3 explorations/compile-ladder/plan-<N>/manifest/lists<N>.py`). The block generated (`gen<N>.py`), checked in a scratch copy and spliced (`check<N>.js`, then `check<N>.js --write`), and the batch's name put into the script's `meta`, which the list of runs shows. Between two batches the block is empty, and the script refuses to start. The last generator, `plan-43/manifest/gen43.py`, writes no `finishedPatch` and stops at a section without a "Reserved points." line, which nothing reads any more: change both in the next. Then `node explorations/coordinator/tools/workflow-scenarios.js`: 0 problems. Then `python3 explorations/coordinator/tools/revival-page/update.py --running <N> --rungs <K>`, which tells the curator's phone that a run is in progress and with how many rungs. Then the launch commit, with all of it, pushed: nothing changes on `main` for this while a gate runs. The usual update at the landing takes the word back, and `--running none` does it for a run that is given up.
 5. `df -P /home/user`: at least 1.5 GB free for each rung and 4 for the main tree, which the script asks for again and stops under. `git status --porcelain` empty in the main tree, and nobody else writing there or pushing `main` from the gather to the landing. The gather, the gate and the landing each look whether somebody did.
 6. Check-ins armed for the run's length, 45 minutes apart (the `coordinator` skill's `references/delegating.md`, "Watching a run").
 
@@ -168,4 +177,4 @@ The run stops, and decides nothing, if an agent meets a usage limit, if a worker
 
 Nothing is launched to check it. `node explorations/coordinator/tools/workflow-scenarios.js` runs the script as the harness runs it, with stand-ins for the agents, on a manifest of its own and once on the batch's. Its header says what it looks at. `--sizes RUN_DIR` compares the briefs with a real run's, and `--dump DIR` writes every brief for reading, with its files, and beside it the message alone.
 
-The tools beside it have tests of their own: `test_wait.sh`, `test_gate_beside.py`, `test_library_build.py`, `after-repair/test_*.py`, `suite-compiled/test_*.py`, `checker-count/test_run.py`.
+The tools beside it have tests of their own: `test_wait.sh`, `test_gate_beside.py`, `test_library_build.py`, `after-repair/test_*.py`, `suite-compiled/test_*.py`, `checker-count/test_run.py`, `test_spec_pdf.sh`.

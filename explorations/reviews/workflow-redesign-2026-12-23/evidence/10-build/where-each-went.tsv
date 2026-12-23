@@ -77,7 +77,7 @@ J38-J39 J41	judge-tree.md, "If the gate sent you"
 J40	goes as a list: the gate names its red lines, and the message holds them
 J48-J50 J54-J59	judge-rung.md, "What to read"
 J51-J53	judge-tree.md, "If the gate sent you"
-J61-J64	both judges' texts: the specification is the standard, the decisions bind, what each side had right
+J61-J64	both judges' texts: the specification is the standard, the decisions bind, what each side had right; that the interpreter is evidence, judge-rung.md alone
 J65	every-role.md, "What you may decide"
 J66-J68	judge-rung.md, "Your decision", last paragraph; judge-tree.md, "Instructions that hold"; climb batch 38's story goes, an example
 J69 J73 J75-J76	both judges' texts, last paragraph
@@ -185,7 +185,7 @@ rule	E20-E22 R89-R94 L66-L68	stays	Only a step that cannot be undone, or that ac
 rule	E23-E25 G59-G70 V31-V43 R29-R40	stays	Only a fork or an ask reaches the curator, an item with one answer left is work, and each question comes once, in plain words, with its default: every-role.md, "What you may decide"; record.md, 4
 rule	E26	stays	No name of an AI model in a file or a commit: every-role.md, "How you work"
 rule	E14-E15 W58 W57	stays	P-104, nothing is built or run twice on the same code, and one base build that every rung copies and nobody runs in: every-role.md, "How you work"
-rule	S66 J61	stays	P-25, the specification is the standard, and the interpreter is evidence and no oracle: skeptic.md, "Is it right?", if the two paths disagree, the specification answers; both judges' texts. That a silent text is a reason to think harder and not to stop: every-role.md, "What you may decide", which leaves an agent only what two defensible answers remain for
+rule	S66 J61	stays	P-25, the specification is the standard: both judges' texts, and skeptic.md, "Is it right?", if the two paths disagree, the specification answers. That the interpreter is evidence stands in judge-rung.md alone; judge-tree.md and skeptic.md say only what the standard is. That a silent text is a reason to think harder and not to stop: every-role.md, "What you may decide", which leaves an agent only what two defensible answers remain for
 rule	W6	goes from the brief	P-103, the suite's verdict is the check, and no output is compared with an earlier run. It stands in the skill, SKILL.md, "Rules for every task", which every agent loads
 rule	W32-W41 S45-S52 S88-S91	stays	P-102, test first, a pragmatic practice and not a dogma, with the line "Expected failure:" that the skeptic looks for: rung-new.md, 1; rung-patch.md, 1; skeptic.md
 rule	W48-W49 S114	stays	No whole suite and no demos in a rung: the gate runs them once, on the merged code (P-104): rung-new.md, 4; skeptic.md
