@@ -8,7 +8,7 @@ shownK(v: Any): String =
     ZZ32 => v.asString || " : ZZ32"
     ZZ64 => v.asString || " : ZZ64"
     RR64 => v.asString || " : RR64"
-    else => v.asString || " : other"
+    else => "" || v || " : other"
   end
 
 varK[\T\](xs: T...): String = "[" shownK(xs[0]) ", " shownK(xs[1]) "]"

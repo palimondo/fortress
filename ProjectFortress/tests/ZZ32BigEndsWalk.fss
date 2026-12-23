@@ -9,7 +9,7 @@ shown(v: Any): String =
     NN32 => v.asString || " : NN32"
     NN64 => v.asString || " : NN64"
     ZZ => v.asString || " : ZZ"
-    else => v.asString || " : another type"
+    else => "" || v || " : another type"
   end
 
 run(): () = do

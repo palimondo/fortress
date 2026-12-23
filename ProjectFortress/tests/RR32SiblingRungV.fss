@@ -7,7 +7,7 @@ shownV(v: Any): String =
   typecase v of
     RR32 => v.asString || " : RR32"
     RR64 => v.asString || " : RR64"
-    else => v.asString || " : other"
+    else => "" || v || " : other"
   end
 
 floatKindV(v: Any): String =

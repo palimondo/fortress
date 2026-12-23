@@ -14,7 +14,7 @@ shown(v: Any): String =
     ZZ64 => v.asString || " : ZZ64"
     NN64 => v.asString || " : NN64"
     ZZ => v.asString || " : ZZ"
-    else => v.asString || " : other"
+    else => "" || v || " : other"
   end
 
 run() = do

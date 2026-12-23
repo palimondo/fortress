@@ -12,7 +12,7 @@ shown(v: Any): String =
     ZZ => v.asString || " : ZZ"
     QQ => v.asString || " : QQ"
     RR64 => v.asString || " : RR64"
-    else => v.asString || " : another type"
+    else => "" || v || " : another type"
   end
 
 pairShown(p: Any, q: Any): String = "(" || shown(p) || ", " || shown(q) || ")"
