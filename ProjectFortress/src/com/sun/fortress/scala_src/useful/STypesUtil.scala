@@ -1540,8 +1540,7 @@ object STypesUtil {
         // Get the dynamically applicable overloadings. Any time this method is
         // called, the candidates would have been created with corresponding
         // Overloading nodes; so use those instead of the ones on fn.
-        val pruned = pruneMethodCandidates(candidates, sma)
-        val applicable = if (skipOverloads)  Nil else pruned.flatMap { c =>
+        def applicable = if (skipOverloads) Nil else pruneMethodCandidates(candidates, sma).flatMap { c =>
           c.overloading.flatMap { o =>
             isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
           }
@@ -1550,18 +1549,21 @@ object STypesUtil {
         // overloadings: it dispatches at the assumed type.  A call whose chosen
         // declaration takes static arguments reaches the plain declarations below
         // it, as any other call does.
-        val overloadings =
-          if (skipOverloads || sma.args.exists(assumesType)) applicable
-          else reachedOverloadings(fn, applicable, bestArrow)
+        val assumed = sma.args.exists(assumesType)
+        def filtered = addOverloadings(fn, if (skipOverloads || assumed) applicable
+                                           else reachedOverloadings(fn, applicable, bestArrow), skipOverloads)
+
+        // They depend on the reference's declarations and on the candidates'
+        // instances alone, so they are found once for the calls that are alike.
+        val overloaded =
+          if (skipOverloads) filtered
+          else withOverloadingsOf(fn, analyzer.kept[FunctionalRef](
+                 ("applicand", toListFromImmutable(fn.getNewOverloadings),
+                  candidates.map(c => (c.arrow, c.sargs, c.overloading)), assumed), _ => true)(filtered))
 
         // Add in the filtered overloadings, the inferred static args,
         // and the statically most applicable arrow to the fn.
-
-        addType(
-          addStaticArgs(
-            addOverloadings(fn, overloadings, skipOverloads),
-            unliftedSargs),
-          bestArrow)
+        addType(addStaticArgs(overloaded, unliftedSargs), bestArrow)
 
       case _ if !bestSargs.isEmpty =>
         NI.nyi("No place to put inferred static args in application.")

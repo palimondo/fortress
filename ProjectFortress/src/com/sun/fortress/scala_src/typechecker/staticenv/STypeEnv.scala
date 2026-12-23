@@ -300,9 +300,15 @@ object STypeEnv extends StaticEnvCompanion[Type] {
       // Create the binding for each overloading of the function named f.
       val unambiguousBindings = fns.map { fn =>
 
-        // Create a lazy computation for the type of this overloading.
+        // Create a lazy computation for the type of this overloading, made
+        // once: a function without a declared return type has none until its
+        // body is checked.
         val lazyType = new TypeThunk {
-          def apply: Option[Type] = makeArrowFromFunctional(fn)
+          private var made: Option[Type] = None
+          def apply: Option[Type] = {
+            if (made.isEmpty) made = makeArrowFromFunctional(fn)
+            made
+          }
         }
 
         // Bind the unambiguous name of this overloading to its type.

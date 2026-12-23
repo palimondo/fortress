@@ -160,11 +160,10 @@ class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) ex
   def shareExclusion(question: (Type, Type), answer: Boolean): Unit =
     sharedExclusions.putIfAbsent(question, answer)
 
-  // The same for the answers of TypeAnalyzer.answered whose computation read no context.
-  private val sharedAnswers = new ConcurrentHashMap[(String, Type, Type), java.lang.Boolean]()
-  def sharedAnswer(question: (String, Type, Type)): java.lang.Boolean = sharedAnswers.get(question)
-  def shareAnswer(question: (String, Type, Type), answer: Boolean): Unit =
-    sharedAnswers.putIfAbsent(question, answer)
+  // The same for the answers of TypeAnalyzer.kept whose computation read no context, by their questions.
+  private val sharedAnswers = new ConcurrentHashMap[AnyRef, AnyRef]()
+  def sharedAnswer(question: AnyRef): AnyRef = sharedAnswers.get(question)
+  def shareAnswer(question: AnyRef, answer: AnyRef): Unit = sharedAnswers.putIfAbsent(question, answer)
 
   // A memo for CoercionOracle.getCoercionsTo at a type without static arguments: the arrows of
   // the coercions that its declaration holds, which depend on this table and the name alone.

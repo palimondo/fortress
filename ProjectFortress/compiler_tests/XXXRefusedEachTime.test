@@ -1,0 +1,4 @@
+# A call that no declaration takes is refused each time that it is written, at its own place and with the same message.
+tests=RefusedEachTime
+compile
+compile_err_matches=(?s).*fss:14:.*type \\(B, D\\).*fss:15:.*type \\(B, D\\).*fss:16:.*type \\(ZZ32, ZZ32\\).*fss:17:.*type \\(ZZ32, ZZ32\\).*fss:18:.*\\(B, B\\)->B is not applicable to an argument of type \\(D, D\\).*fss:19:.*\\(B, B\\)->B is not applicable to an argument of type \\(D, D\\).*has 6 errors.*
