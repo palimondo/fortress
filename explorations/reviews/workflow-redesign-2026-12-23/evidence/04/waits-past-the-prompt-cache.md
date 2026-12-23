@@ -1,0 +1,4 @@
+<!-- Waits longer than the prompt cache lives, each of which wrote an agent's whole context again. -->
+- 2026-10-02, climb batch 8, `explorations/reviews/batch-8-review.md:124`: "Its next request came 289 s after the last and wrote 464K of context to cache again". Guard: fe8d8e5404, waits under 270 s.
+- Again: climb batch 13, a stage in the foreground to its limit of 600 s, 309K (`batch-13-review.md:98`); 25, two waits of 600 s, 0.71M (`batch-25-review.md:90`; 888712bb61); 26, 94K (7e774ce223); 28, 204K; 31, 159K (`batch-31-review.md:162`); 35b, 398K, one foreground comparison that ran to the tool's 600 s (`batch-35b-review.md:152`); 36b, 144.5K (`batch-36b-review.md:184`; 20b6332e9b); 42d, 42 refills, 20.09M of the run's 35.26M (`batch-42d-review.md:111`; e126371c8c, 2026-12-22).
+- The guard was a sentence each time. In 42d the wait was short enough, but it stood in one message with other calls, which run one after another.

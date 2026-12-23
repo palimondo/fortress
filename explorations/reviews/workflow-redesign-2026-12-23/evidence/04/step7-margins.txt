@@ -1,0 +1,14 @@
+Step 7 of the gate against its own time limits: 120 s for a compile, 60 s for a run, 900 s for the build of the one
+library (explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh:37-38, tools/suite-compiled/run.sh:97).
+Read on 2026-12-23 from the results.tsv files of the two gates, under the main tree's tmp/ (not tracked):
+columns 6 and 7 are the seconds of the compile and of the run, columns 4 and 5 their exit codes (124 is a timeout).
+
+batch 42c, the one library: 466 programs, compiles 2,627 s, runs 588 s, no timeout
+  longest compiles: RationalTest 108, NumberMixedEqualityWalk 53, SmallIntegerTypes 40, FlatWeightsImmutableArray 27
+  longest runs: 4 s; the one library's build 499 s
+batch 42d, the one library: 489 programs, compiles 2,430 s, runs 526 s, no timeout
+  longest compiles: RationalTest 78, NumberMixedEqualityWalk 40, SmallIntegerTypes 37, NativeHelperFamilyRR32Walk 23
+  longest runs: 4 s; the one library's build 478 s
+the prelude: 16 programs (42c) and 19 (42d), longest compile 7 s
+
+The command: awk -F'\t' '{c+=$6; r+=$7; if($4==124)t++; if($5==124)u++} END{print c, r, t+0, u+0}' results.tsv

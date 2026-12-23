@@ -1,0 +1,6 @@
+<!-- Tests that pass alone and fail in the suite, or the other way round: each a wrong red of a gate, or a true defect that a lone run hid. -->
+- 2026-09-28, climb batch 6.5, `explorations/compile-ladder/climb-batch-6.5/JUDGE-review.md`, section 2: "The suite run failed; the fresh-cache run passed" (`WitnessIdentityRungG`). Guard: a rung's new tests run together in one JVM, as the suite runs them (`ONE_JVM=1 junit.sh`; `tests-running.md:150`; manual `:316`).
+- Climb batch 31, `explorations/reviews/batch-31-review.md:141`: `XXXOverloadGenericObjectTwoParams` "reported 'Saw wrong failure' inside the suite's shared JVM; seven lone compiles gave the expected message". The test was withdrawn; the defects R-1046 and R-1047 were fixed later, da5f70777. The second gate ran whole for two test files, 20 minutes (`:202`).
+- Climb batch 35, R-1100: nine failures of the one library's track from a tie broken by the hash order of the JVM. A true defect, fixed in the checker; 0.79M.
+- Climb batch 39b, `explorations/reviews/batch-39b-review.md:170`: `Array2SliceAtNonzeroBase` passed when it was put on step 7's list and failed at the gate, by the draw of a hash order (R-996). "The chain cost 818K and 48.8 minutes". Fixed 9c7b8e514.
+- 2026-12-20, climb batch 42c, `ArrayStoreJUTest.testFourTasksAddIntoOneElementInsideAtomic` (R-1069): see r-1069-the-barrier.md.

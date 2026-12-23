@@ -1,0 +1,11 @@
+<!-- The rule that a run beside a batch goes under `nice -n 19` protected no batch from it: the kernel shares the processors by session first; which events and claims this touches. -->
+- The measurement of 2026-12-23: `../00-start/nice-between-commands.md`. `/proc/sys/kernel/sched_autogroup_enabled` is 1, so each Bash call, a session of its own, gets an equal share, and `nice` orders only the threads inside one call.
+- The same setting on an earlier start of the machine: 2026-12-14 08:15:05 UTC, session B, the worker `agent-a972cb2a3ad67ee00` (the report on measuring on the JVM) read four kernel settings in one command; the last of them, `cat /proc/sys/kernel/sched_autogroup_enabled`, printed `1`. The report does not name it. Print it: `messages.py <that agent's file> 2026-12-14T08:15 2026-12-14T08:15 'khugepaged|madvise' result`.
+- The machine was started again several times between the two (`../03/stops.txt`), so the setting is the platform's and not one start's. Before 2026-12-14 it was not read.
+- The guard: `fortress-repo`'s `session.md:48`, f78a45dde5, 2026-10-16. Its other two halves do not rest on `nice` and stand: one command with a JVM at a time, and 6 GB free before it starts.
+- What was called safe by it:
+  - Climb batch 16, `explorations/reviews/batch-16-review.md:43`: "The probes ran at `nice -n 19`, which yields the CPU to work at normal priority, so they cost a timed run less than the load average they add." By the setting, they cost it a full share for each session.
+  - Climb batch 19 (`batch-19-review.md:38`), 40 (`batch-40-review.md:251`), 41 (`batch-41-review.md:174`, a program at four threads beside the commit stage).
+  - Climb batches 21b to 24: the gather's checks before the landing ran niced, with the rungs' or the review's work beside them. No claim rests on it.
+- What it does not touch: a pair of runs in one call, one after the other, each meeting the same neighbours; and every verdict that is not a time.
+- What follows by the rule of the kernel, not measured here: a stage that starts five programs in one call gets, when the machine is full, the share of one session, the same as a probe with one program. So one worker's single command can take as much from the gate's `testFast` as the distance stage does.

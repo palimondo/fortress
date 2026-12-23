@@ -1,0 +1,6 @@
+<!-- Suites and gates that ran again though nothing that they read had changed. -->
+- Climb batch 8: a second whole gate for one sentence of the specification, 24 minutes. Guard: c5d3bd401a, paths that no stage reads.
+- Climb batch 31, `explorations/reviews/batch-31-review.md:202`: two test files, the whole gate, 20 minutes and 114K. Guard: 8109b61c63, a repair of tests only runs the suite that reads them.
+- Climb batch 38, `explorations/reviews/batch-38-review.md:248`: a repair of tools only, 54 minutes and 142K: "Only the two stages were owed". Guard: 7c7c30399a.
+- Climb batch 42c, `explorations/reviews/batch-42c-review.md:177`: the repair edited walk's `Constructor.java` alone, "and step 7, the atomic runs, the count and the distance read nothing of walk: those steps took from 14:15 to 15:26, about 70 of the second gate's 112 minutes". Finding 4; not built.
+- Climb batch 42, `explorations/reviews/batch-42-review.md:194`: a skeptic's three runs of `testFast`, 142 minutes. Climb batch 7b: five whole suites in rungs. The curator, 2026-12-22 13:49:11 UTC, session B: "we have a gate step when we are running the suit, and the workers should be running only code that change in them, not the whole suit." Guards: b00817dca2, 0e0d126e3e, d63af182e9.
