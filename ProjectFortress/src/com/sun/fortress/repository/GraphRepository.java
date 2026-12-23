@@ -425,7 +425,8 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     /*
      * The store.  A component or an api never changes once it is made.  Its name in the store holds the hash of all that it
      * was made from (Fingerprint), so to find it is to know that a new analysis would make the same one now, and no entry is
-     * ever judged by its age.  Only what has been through all of the compiler's phases, or all of walk's, is kept.
+     * ever judged by its age.  A tree that a command took through a part of the phases only has a name that says so, and is
+     * never found for a finished one.
      */
 
     /* Give each node that is new in the graph what the store has for it; what it has not, refreshGraph makes. */
@@ -443,6 +444,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         TaggedApiName name = nameInStore(node);
         if (node instanceof ApiGraphNode) {
             ApiIndex api = cache.getApi(name);
+            if (api == null && !finishes()) api = cache.getApi(nameOfFinished(node));
             if (api != null) ((ApiGraphNode) node).setApi(api);
             else unmade.add(node);
         } else {
@@ -451,6 +453,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             boolean made = makesCode() ? code != null && ComponentCode.has(code)
                          : order() != PhaseOrder.factsPhaseOrder || cache.getFacts(name) != null;
             ComponentIndex component = made ? cache.getComponent(name) : null;
+            if (component == null && !finishes()) component = cache.getComponent(nameOfFinished(node));
             if (component != null) {
                 ((ComponentGraphNode) node).setComponent(component);
                 if (makesCode()) {
@@ -486,12 +489,23 @@ public class GraphRepository extends StubRepository implements FortressRepositor
 
     /* A tree holds the place of its source, for the messages, so that its name does too: for a file of this checkout, the
      * place in it. */
-    private Fingerprint treeFingerprint(GraphNode node) throws IOException {
+    private Fingerprint finishedFingerprint(GraphNode node) throws IOException {
         return fingerprint(node).copy().add("place", Unprinter.withoutTree(node.getSourcePath()));
+    }
+
+    /* The same for the tree that this command makes, which may stop at an earlier phase. */
+    private Fingerprint treeFingerprint(GraphNode node) throws IOException {
+        Fingerprint f = finishedFingerprint(node);
+        return finishes() ? f : f.add("until", order()[order().length - 1].name());
     }
 
     private TaggedApiName nameInStore(GraphNode node) throws IOException {
         return treeFingerprint(node).name(node.getName());
+    }
+
+    /* A finished tree serves also a command that stops before. */
+    private TaggedApiName nameOfFinished(GraphNode node) throws IOException {
+        return finishedFingerprint(node).name(node.getName());
     }
 
     /* A component's code was made also from the answers to these questions to other components. */
@@ -508,7 +522,6 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     /* Put the node, now made, into the store. */
     private void keep(GraphNode node, CompilationUnit tree) {
         unmade.remove(node);
-        if (!finishes()) return;
         try {
             boolean code = node instanceof ComponentGraphNode && makesCode();
             if (sourcesChanged(node)) {
@@ -1065,7 +1078,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     public void addRewritten(APIName name, Component tree) {
         GraphNode node = graph.find(ComponentGraphNode.key(name));
         try {
-            if (finishes() && !sourcesChanged(node)) rewritten.keep(tree, treeFingerprint(node));
+            if (!sourcesChanged(node)) rewritten.keep(tree, treeFingerprint(node));
         }
         catch (IOException e) {
             throw new ShellException(e);

@@ -310,6 +310,26 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         prints("after another compile", "two", "CacheOver");
     }
 
+    public void testATypecheckIsKeptAndNeverTakenForACompile() throws Throwable {
+        File src = program(folder("checked"), "CacheChecked", "checked");
+        assertEquals("the exit code of a typecheck", 0, fortress("typecheck", src));
+        File tree = tree(ProjectProperties.ANALYZED_CACHE_DIR, src);
+        FileTime made = Files.getLastModifiedTime(tree.toPath());
+        assertEquals("the exit code of a second typecheck", 0, fortress("typecheck", src));
+        assertEquals("the trees after the second", Arrays.asList(tree), entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheChecked", "tfs"));
+        assertEquals("the date of the tree after the second", made, Files.getLastModifiedTime(tree.toPath()));
+        assertFalse("a typecheck makes code", jar("CacheChecked").exists());
+        compiles("after two typechecks", src);
+        prints("after two typechecks and a compile", "checked", "CacheChecked");
+        assertEquals("the trees after the compile", 2, entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheChecked", "tfs").size());
+        // The compile's tree serves a typecheck, where the typecheck's own is gone.
+        assertTrue(tree.delete());
+        assertEquals("the exit code of a typecheck after the compile", 0, fortress("typecheck", src));
+        assertEquals("the trees after it", 1, entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheChecked", "tfs").size());
+        write(src.getParentFile(), "CacheChecked.fss", "component CacheChecked", "export Executable", "run(): () = println(nobody)", "end");
+        assertFalse("a typecheck of another text, with an undefined name, exits 0", fortress("typecheck", src) == 0);
+    }
+
     public void testATextThatComesBackIsNotCompiledAgain() throws Throwable {
         File src = program(folder("back"), "CacheBack", "one");
         compiles("of the first text", src);
