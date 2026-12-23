@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 18:12 UTC on 2026-12-23** (19:12 his time, CET). No batch runs. Climb batch 43's run 1 landed at 09:46 UTC (`c6a052e766`). The talk on the workflow is done, and four workers build what the next batch is to land. **The next step with him is the planning of that batch;** he proposed the compaction for it: "I would rather compact you now when we go to planning the workflow batch contents, and that workflow implementation can run there."
+**State at 18:10 UTC on 2026-12-23** (19:12 his time, CET). No batch runs. Climb batch 43's run 1 landed at 09:46 UTC (`c6a052e766`). The talk on the workflow is done, and four workers build what the next batch is to land. **The next step with him is the planning of that batch;** he proposed the compaction for it: "I would rather compact you now when we go to planning the workflow batch contents, and that workflow implementation can run there."
 
 ## In flight (Agent-tool workers, Opus; a compaction leaves them running)
 
