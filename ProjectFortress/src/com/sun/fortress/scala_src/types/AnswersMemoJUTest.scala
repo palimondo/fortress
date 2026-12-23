@@ -18,7 +18,6 @@ class AnswersMemoJUTest extends TestCase {
   var computed = 0
   override def setUp() = { computed = 0 }
 
-  /* The judgement of the tests: x is below y. */
   def below(ta: TypeAnalyzer, x: String, y: String): Boolean =
     ta.answered("below", typ(x), typ(y)) { computed += 1; isTrue(ta.subtype(typ(x), typ(y)))(ta) }
 
