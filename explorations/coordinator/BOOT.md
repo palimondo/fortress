@@ -4,6 +4,8 @@
 
 **State at 09:55 UTC on 2026-12-23** (10:55 his time, CET). Climb batch 43's run 1 has landed and is pushed (`c6a052e766`, 09:46 UTC): six rungs, every suite green, step 7 495 of 495, the checker count and the distance 0. **He is awake and reading back turn by turn since 07:29 UTC, and has not said that he is done.**
 
+
+**13:1x UTC, 12-23, the curator's order:** "Before I give you the go for launch, I want the process for running the workflows to be improved." So run 2 of climb batch 43 waits for the talk on the workflow and its changes. Before that talk: an inventory of the conversation since climb batch 42's run 2 landed (12-19 16:37 UTC), topics with what is decided, open, corrected and lost, tied to the probes and their reports. Work in `/tmp/claude-0/s/942566632896/scratchpad/inventory/` (`extract.py`, `slices/`, `FORM.md`, `entries/` by nine Sonnet readers); then one Opus worker joins them, checks each open point against the repository, and makes the report and its page. He was away from about 11:00 to 13:1x and has not read the coordinator's messages of that time.
 ## How to answer him now
 
 - **Hold, and answer to the need.** His sign 🧱📚🌀, or his quoting older messages, means that he is reading back. The study of the day (`process-engineering/text-spirals-2026-12-23/REPORT.md`) says what each kind of remark needs: an order, a stop or a correction is done at once and said in one line; a short question gets five lines at most; a thought is kept in one line; nothing new is asked. 🧱📚🌀 means "hold until I say I'm done", as told him at 08:11.
