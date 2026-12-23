@@ -234,10 +234,10 @@ asserts the second).
 After:
 
 ```tex
-The compiled path converts no number typed \TYP{Any} or \TYP{Number}: for an
-\VAR{a} of type \TYP{Any} that holds a \EXP{\mathbb{Z}64}, \EXP{a = i} for an
-\VAR{i} of type \EXP{\mathbb{Z}32} and of its value is \VAR{false}, and the
-interpreter answers \VAR{true}.
+The compiled path converts no number typed \TYP{Any}, \TYP{Number} or a type
+parameter: for an \VAR{a} of such a type that holds a \EXP{\mathbb{Z}64},
+\EXP{a = i} for an \VAR{i} of type \EXP{\mathbb{Z}32} and of its value is
+\VAR{false}, and the interpreter answers \VAR{true}.
 \revision{revival-generic-equals}{Until this change the compiled path answered
 \VAR{true} for \EXP{a = i} too, by one of the declarations of \EXP{=} between
 two number types that \library\ no longer have.}
@@ -373,7 +373,7 @@ numerals alone fix, and no value beside the numeral.}
 
 ## 3. The two entries
 
-`Specification/appendices/changes.tex:7808-8005`. Each has the affected sections, the change, its rationale, its effect with the departures and their ledger rows, and the original text. The passages changed are the revival's own text, so the original text is the revival's; the Working Draft says nothing of either question.
+`Specification/appendices/changes.tex:7808-8009`. Each has the affected sections, the change, its rationale, its effect with the departures and their ledger rows, and the original text. The passages changed are the revival's own text, so the original text is the revival's; the Working Draft says nothing of either question.
 
 ## 4. Where the words differ from the proposal
 

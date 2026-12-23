@@ -102,8 +102,10 @@ The probe's programs (`explorations/perf-probes/generic-equals/programs/`: `EqTa
 | `1 LSHIFT m`, `m: ZZ64 = 40` | `ZZ32` 0 | `ZZ64` 1099511627776 |
 | `a = 7`, `a = i`, `m = 7`, for `a: Any` and `m: Number` holding the `ZZ64` 7 | `true` | walk `true`, compiled `false` |
 | `println(<|(1, 2), (3, 4)|>[1])` | (3,4) | walk (3,4), compiled 4 |
+| `a = 7` in a generic body, for an `a: T` that is the `ZZ64` 7 | `true` | walk `true`, compiled `false` |
+| `a = 7`, for the `ZZ32` 7 typed `AnyIntegral` or by a `T extends Integral[\T\]` | `true` | walk `true`, compiled `false` |
 
-- **No answer differs from the probe's table as section 14 corrects it.**
+- **No answer differs from the probe's table as section 14 corrects it.** The last two rows are not in that table; the rung's skeptic measured them (`SKEPTIC.md`). The first of them is the text's answer: a type parameter fixes no type. The second is a defect of the compiled `if`, on the base too, which the generic `=` now meets (section 9, R-1541).
 - **`n SEQV 7` is `false` on both paths** (`EqTable`: 'n SEQV 7  =>  false').
 - **The ten pairs are unchanged.** `PairsMatrix.fss` compares all 132 ordered pairs by `=` and `=/=`, at equal and unequal values, and prints each answer that differs from the value's, or from `false` at the ten: 'done' alone, on both paths. `n = x` for the `ZZ64` 7 and the `RR64` 7 is `false`.
 - **Two typed values of different types beside one numeral.** `near(n, i, 7)` for `n: ZZ64`, `i: ZZ32`, over `(ZZ64, ZZ32, ZZ32)` and `(ZZ64, ZZ32, ZZ64)`, runs the first: the nearest decides. `one(n, s, 7)` with a `String` between runs the declaration over `ZZ64`. Both paths.
@@ -160,7 +162,8 @@ One run each, one after the other, beside the batch's other work: `explorations/
 |---|---|---|
 | Compiled, `w LSHIFT 3` and `w RSHIFT 1` for `w: NN64` are 'Ambiguous coercion', on the base and here; walk runs them. A program's `k(W, 40)` too | 2 | `one_library_tests/XXXOneLibraryShiftNN64ByNumeral.test`, new; R-1277, rewritten |
 | Compiled, `w: RR64 = -1.5 TIMES 10^400` is refused as a `QQ` at an `RR64`, with no word of the infinity | 3 | R-1449, rewritten; the other two of its three programs now name the infinity |
-| Under walk a value typed `Any` or `Number` counts by its run-time type | 2 | `tests/XXXNumeralBesideAnyWalk.fss`; R-1016, rewritten |
+| Under walk a value typed `Any`, `Number` or a type parameter counts by its run-time type | 2 | `tests/XXXNumeralBesideAnyWalk.fss`; R-1016, rewritten |
+| Compiled, an `if` converts the value of its block into another block's wider type, so a numeral at `AnyIntegral` is a `ZZ`, and `a = 7` is `false` for a `ZZ32` 7 typed `AnyIntegral` or by a `T extends Integral[\T\]` | 2 | `one_library_tests/XXXOneLibraryIfBranchConverted.test`, new; R-1541, rewritten |
 | Compiled, a program's type with its own `=`, not below `Equality`, compares by `SEQV` in a generic body (`InGeneric.fss`, `Plain`: walk `true`, compiled `false`) | 2 | R-1307, whose rung is in this batch |
 | Compiled, a pair printed from a list prints its last element | 2 | R-1166, `compiler_tests/XXXPairCallAtAnyCompiled.test` |
 | On the prelude, `c = 0` at `RR32` overflows the stack | 2 | R-528, `compiler_tests/XXXNumeralEqualsRR32Compiled.test` |
@@ -178,7 +181,7 @@ The three programs of R-1449 have the key `load_exception_contains=rounds to an 
 - **Each line of the team's changed:** `opr =(a:Any, b:Any)`, `opr =/=(a:Any, b:Any)`, `assert(x:Any, y:Any, failMsg: Any...)` and `deny` of the same form, with their bodies, in `Library/FortressLibrary.fss` and `.fsi`. The 82 are the revival's. No test and no demo of the team changes; `tests/generatorTest.fss:39` stays.
 - **The count stage's seconds:** section 7.
 
-**Reserved points.** An answer that changes beyond the probe's sections 3 and 14: none seen in what ran. A line of the team's beyond the declarations named: none.
+**Reserved points.** An answer that changes beyond the probe's sections 3 and 14: two, compiled, the last two rows of section 5's table; no test of the suites that ran holds one. A line of the team's beyond the declarations named: none.
 
 ## 11. Decisions
 

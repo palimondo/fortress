@@ -5937,10 +5937,10 @@ numeral its default and the answer \VAR{false} (row~1016 of the revival's
 gap ledger; the expected failure
 \nolinkurl{ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss} asserts
 \VAR{false}).
-The compiled path converts no number typed \TYP{Any} or \TYP{Number}: for an
-\VAR{a} of type \TYP{Any} that holds a \EXP{\mathbb{Z}64}, \EXP{a = i} for an
-\VAR{i} of type \EXP{\mathbb{Z}32} and of its value is \VAR{false}, and the
-interpreter answers \VAR{true}.
+The compiled path converts no number typed \TYP{Any}, \TYP{Number} or a type
+parameter: for an \VAR{a} of such a type that holds a \EXP{\mathbb{Z}64},
+\EXP{a = i} for an \VAR{i} of type \EXP{\mathbb{Z}32} and of its value is
+\VAR{false}, and the interpreter answers \VAR{true}.
 \revision{revival-generic-equals}{Until this change the compiled path answered
 \VAR{true} for \EXP{a = i} too, by one of the declarations of \EXP{=} between
 two number types that \library\ no longer have.}
@@ -7871,8 +7871,8 @@ of value 7: its one declaration takes both at \TYP{Any}, so the 7 has its
 default, and values of two types are never strictly equivalent
 (\secref{equivalence}).
 Departures: the interpreter, which has no static types, takes the type of the
-value that an argument typed \TYP{Any} or \TYP{Number} holds (row~1016 of the
-revival's gap ledger); the compiled type checker refuses as an ambiguous
+value that an argument typed \TYP{Any}, \TYP{Number} or a type parameter holds
+(row~1016 of the revival's gap ledger); the compiled type checker refuses as an ambiguous
 coercion a call whose numeral stands beside a value that does not give it its
 type, where one declaration takes the numeral at \TYP{AnyIntegral} and another
 takes the call only by a coercion of the value (row~1277); and it refuses a
@@ -7938,8 +7938,8 @@ two number types; and that their general \EXP{=} is generic, with both operands
 of one type.
 The effect of \secref{revival-numeral-type} says that the top-level declaration
 of \EXP{\neq} is generic, and the effect of \secref{revival-numerals} that the
-compiled path converts no number whose static type is \TYP{Any} or
-\TYP{Number}.
+compiled path converts no number whose static type is \TYP{Any}, \TYP{Number}
+or a type parameter.
 \item[Rationale] This change does not follow from route~A.
 The revival decided on 22~December 2026 that \EXP{=} works as \EXP{+} does: each
 type's own, plus conversion.
@@ -7975,9 +7975,13 @@ The ten pairs that no type takes both, an \EXP{\mathbb{R}64} or an
 \VAR{assert} and \VAR{deny} of two values are generic in the same way, so that
 \EXP{\VAR{assert}(n, i)} for a \EXP{\mathbb{Z}64} and a \EXP{\mathbb{Z}32} of one
 value passes.
-Departure: at an operand whose static type is \TYP{Any} or \TYP{Number} the
-interpreter converts by the type of the value that it holds, where the compiled
-path, as the text says, converts nothing (row~1016 of the revival's gap ledger).
+Departures: at an operand whose static type is \TYP{Any}, \TYP{Number} or a type
+parameter the interpreter converts by the type of the value that it holds, where the compiled
+path, as the text says, converts nothing (row~1016 of the revival's gap ledger);
+and beside an operand of type \TYP{AnyIntegral}, or of a type parameter below
+\TYP{Integral}, the compiled path makes the 7 of \EXP{a = 7} a \EXP{\mathbb{Z}},
+where the coercion of \TYP{AnyIntegral} gives a \EXP{\mathbb{Z}32}, so that the
+answer is \VAR{false} for a \EXP{\mathbb{Z}32} of value 7 (row~1541).
 \item[Original text] The Working Draft of February 2011 does not say which
 \EXP{=} the libraries declare for numbers of two types.
 The effect of \secref{revival-asfloat}, the revival's own text, said, before

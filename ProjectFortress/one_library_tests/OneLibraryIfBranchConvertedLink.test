@@ -1,0 +1,3 @@
+# Under the one library, an if whose blocks have two number types compiles and links.
+tests=XXXOneLibraryIfBranchConverted
+link
