@@ -96,6 +96,29 @@ public class NeighbourCompilesJUTest extends TestCaseWrapper {
             assertTrue("the bytes of " + name, before.get(name).equals(after.get(name)));
     }
 
+    public void testAnApiOfTheSameNameInAnotherFolder() throws Throwable {
+        write("one/NbTwin.fsi", "api NbTwin\n  f(x: ZZ32): ZZ32\nend\n");
+        write("two/NbTwin.fsi", "api NbTwin\n  g(x: ZZ32): ZZ32\nend\n");
+        String use = "component NbUseNAME\nimport NbTwin.{...}\nexport Executable\nrun(): () = println(NAME(1))\nend\n";
+        assertEquals("the program that reads the first api", "0:", compile(write("one/NbUsef.fss", use.replace("NAME", "f"))));
+        assertEquals("the program that reads the second api", "0:", compile(write("two/NbUseg.fss", use.replace("NAME", "g"))));
+    }
+
+    public void testTheNamesOfOpenedTypesAndSizes() throws Throwable {
+        File src = write("NbOpened.fss", program("NbOpened",
+            "trait Foo\n  mark(): ZZ32\nend\nobject FooOne extends Foo\n  mark(): ZZ32 = 7\nend\n" +
+            "trait AnyBox comprises { Box[\\E\\] } where [\\E\\] { E extends Foo }\nend\n" +
+            "object Box[\\E extends Foo\\](item: E) extends AnyBox\n  get(): E = item\nend\n" +
+            "mkBox(): AnyBox = Box[\\FooOne\\](FooOne)\n" +
+            "ofBox[\\E extends Foo\\](b: Box[\\E\\]): ZZ32 = b.get().mark()\n" +
+            "inBox[\\E extends Foo\\](b: Box[\\E\\]): E = b.get()\n" +
+            "rank(x: Foo): ZZ32 = x.mark()\nrank(x: FooOne): ZZ32 = 2\n" +
+            "run(): () = println(ofBox(mkBox()) + rank(inBox(mkBox())))\n"));
+        Map<String, String> before = made(src);
+        assertTrue("a class of the jar names an opened type", before.toString().contains("E#"));
+        assertSame(before, made(src));
+    }
+
     public void testARefusedVarianceAnnotation() throws Throwable {
         File good = write("NbInvariant.fss", program("NbInvariant", RUN));
         Map<String, String> before = made(good);
