@@ -35,6 +35,15 @@
 - The skill writer's task: `skill-task-2026-12-23.md` in the scratch folder, part B, items 13 and 15 to 35; items 27, 28 and 34 need his yes to the words, 15 to 18 the tooling talk; 29 to 33 land after a cold read and wait on nothing, but for the workflow's landing (32, 33).
 - The worktrees `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe` and `fortress-wordprobe` go only at his word.
 
+## Reports to close out once their workers end
+
+Started at his order of 19:07 UTC on 12-23, "to close out reports that need consolidation from all the evidence and research". Done: the debt list's first page, the numerals, the checker, the dispatch, the team's pieces, the week's review, the workflow's older studies, the inventory. Each of these waits for a worker:
+
+- **The caches,** when the comparison lands: `reviews/cache-designs-compared-2026-12-23/REPORT.md` becomes the one result. Then `perf-probes/disk-cache-record/`, `perf-probes/component-summary/` and `reviews/component-store-design-2026-12-23/NOTES.md` get a first line on the choice, `disk-caches-2026-12-22/REPORT.md` its last state, and "record" becomes "fingerprint" in the design that is kept.
+- **The debt list,** when the planner of climb batch 44 ends: `checker.md`, `codegen.md`, `phases.md` and `runtime.md` of `reviews/architecture-debt-2026-12-22/` go to its `evidence/`; to correct with them: F-57, F-347, F-583, F-584, F-585 and F-624 by `record.py`, PLAN, review-queue item 711, INDEX and the notes for batch 44.
+- **`perf-probes/rational-compile/REPORT.md`,** when the checker's worker ends: today it holds the analysis alone; its first page then says what was built, the numbers, and the 1 s that was or was not reached. `reviews/checker-explained-2026-12-22.md` and its page follow.
+- **`reviews/workflow-redesign-2026-12-23/REPORT.md`,** when the workflow is on `main` and step 7's worker has ended: sections 4 to 7 describe the old workflow and its defects, section 8 the decisions, section 10 the day; it needs a first page that says what the workflow is now, what was measured and what is left. `coordinator/process-engineering/parallel-lanes-2026-12-22.md` and the manual point there.
+
 ## The aim (his words)
 
 - 12-22: "We need to put in known fixes like the checker, and you need to ask me those review queue questions."

@@ -8,6 +8,8 @@ The ledger now holds eleven new rows, R-1490 to R-1500. R-1310, R-1113 and R-559
 
 The order is wrong results first, then crashes, then bytes only. Within each kind, the findings nearest to microGPT and to the representation work (P-191, P-192) come first. A size is a rough count of rungs.
 
+**Where it stands, 2026-12-23.** Climb batch 42 repaired ten of the fourteen: R-1490 to R-1494, R-1496, R-1497, R-1499, R-1500 and R-1113. Four are open: R-1495, a program's own type named `Character`, which climb batch 44 takes; R-1310; R-1498; and R-559. The two questions that this list left to the curator, in R-1491 and R-1113, were settled from the team's texts as static errors (`SETTLED.md` beside this file; P-181).
+
 ## Wrong result
 
 1. **R-1310.** A lone tuple parameter is grouped apart from declarations with that many parameters, in one component as well as across components and among an object's methods. `g(a, b)` on two `Object`s holding `3` and `4` must run `g(p: (ZZ32, ZZ32))`, as walk does. The ground is that a declaration of one tuple parameter applies to a tuple argument (`basic/functions.tex`, "Function Applications"; `basic/overloading.tex`, "Applicability to Named Functional Calls"), and the curator's rule that a compiled call dispatches over every visible declaration that its arguments can reach. It is nearest because the model programs index through a lone pair parameter (`explorations/run-c4/src/FlatArrays.fss:37`), and P-192 flattens value objects the way this spreads tuples. Size: 1 to 2 rungs, after K1.
