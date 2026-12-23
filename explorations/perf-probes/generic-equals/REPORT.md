@@ -247,3 +247,67 @@ Draft rows, each shown by a program here on the base and on the patched tree:
 ## 13. INDEX
 
 - `explorations/perf-probes/generic-equals/REPORT.md`: The probe of the numeral rule and the generic `=` as patches: a numeral beside a value takes the value's type at every call, and the library's 82 `=` between two number types go for one generic `=`; no comparison falls to `false`; `x / 10^n` for a `ZZ64` `n` is refused; the gaps, the sentences to revise and three questions.
+
+## 14. For the rung's worker: patches 1 to 4 and the second way
+
+The curator takes the second way for a power's base (item 715, his word of 2026-12-23): a value counts as beside the numeral only where the declaration takes both at one type. `6-one-type.patch` builds it on top of patches 1 to 4. In this form `n SEQV 7` and the ten pairs answer `false`, as today.
+
+**The order:** `1-integer-default`, `2-numeral-beside-value`, `3-meeting`, `4-generic-equals`, `6-one-type`. Each applies with `git apply` after the one before it; all five were applied to `main` at `140d976fa6`. Leave out `5-seqv-not-decided.patch`: it is not in this rung, and it does not apply after `6-one-type`. The size of the five together: 799 lines added, 314 removed, in 32 files, 577 and 86 of them in 10 source files. `6-one-type` alone: +178 −74, of it +154 −72 in `Functionals.scala`, `Numerals.java` and `OverloadedFunction.java`.
+
+**What `6-one-type` does.**
+
+- `atOneType`, one on each path, asks of the declaration that the numeral's placement chose whether it takes the numeral and the value at one type: two parameters of one type; or `self` and a parameter below the trait that declares the method, as in `Equality[\T\]`'s `=(self, other: T)`; a type parameter of the declaration's own counts only as itself, so `parted[\A, B\](a: A, b: B)` relates no two arguments.
+- Where the answer is no, the next nearest value is tried, and where none is left the numeral is read as with no value beside it.
+- It names no operator and no library type (P-190). Section 4's sentence on the check for `Any` and `AnyIntegral` holds for the first form: a numeral at `AnyIntegral` beside a value taken at its own type is now one case of this check. At `(Any, Any)` the older check stands.
+- `Format.fss:95` and `:97` go back to the team's text. Patches 2 and 6 cancel there, so the rung changes no line of that file.
+
+**What each patch's test shows.**
+
+| Patch | Test | Fails before it |
+|---|---|---|
+| 1 | none: no program can observe it; the byte oracle, 28,137 classes, none differs | – |
+| 2 | `NumeralEqualsNumberWalk`, `NumeralMostSpecificWalk`, `RR32SiblingRungV`, `SmallIntegerTypes` (`300 + cMax`), `NumeralMostSpecificCompiled`, `NumeralEqualsRR32CompiledLink`, `OneLibraryFixedWidthOverflowRungB` | seen (section 4) |
+| 3 | `NumeralMeetingRuleWalk`, `InferManyLoneParameters` | seen, compiled |
+| 4 | `NumberMixedEqualityWalk`, `NumberEqualityOwnTypeWalk`, `SmallIntegerTypes` (`aOne = cOne`), `XXXNumeralBesideAnyWalk` | seen, under walk |
+| 6 | `NumeralMostSpecificWalk` (`raised`, `after`, `parted`), `SmallIntegerTypes` (the powers and shifts of a numeral), `formatTest` | not run without patch 6; a marker that computes both ways records the other answer at `raised`, `after`, `10^n2`, `10^aFive` and `1 LSHIFT a7`; `formatTest` failed with patch 2 and the team's text |
+
+**Where the two ways differ.** A marker computed both ways at each call where the check says no, over `ant testSystem` and the fourteen components. Outside the new test cases they differ nowhere. In the fourteen components, 9 such calls, each a shift by a numeral, give the same answer.
+
+| Case, on both paths | First way | Second way |
+|---|---|---|
+| `10^n`, `n: ZZ64 = 2` | `ZZ64` 100 | `ZZ32` 100 |
+| `x / 10^n`, `x: RR64` | refused | 0.015 |
+| `10^b`, `b: ZZ8 = 5` | `IntegerOverflow` | `ZZ32` 100000 |
+| `2^m`, `m: ZZ64 = 40` | 1099511627776 | `IntegerOverflow` |
+| `1 LSHIFT b`, `b: ZZ8 = 7` | `ZZ8` −128 | `ZZ32` 128 |
+| `1 LSHIFT m`, `m: ZZ64 = 40` | `ZZ64` 1099511627776 | the same |
+
+The last row is 0 on the base, a `ZZ32` shifted by 40. `ZZ64` alone declares its shift's count at its own type, so for an `NN64` or a `ZZ` count the 1 stays a `ZZ32`.
+
+**What ran on this form.**
+
+- `ant testSystem`, once, with the marker in: 'BUILD SUCCESSFUL', 270 + 288 + 286 + 277 tests, no failure. `formatTest` is among them, with the team's text.
+- The fourteen components compile: 'OK (14 tests)'.
+- Compiled on the one library: `NumeralMostSpecificWalk`, `SmallIntegerTypes`, `NumeralEqualsNumberWalk`, `NumeralMeetingRuleWalk`, `NumberMixedEqualityWalk`, `NumberEqualityOwnTypeWalk`, and the five programs that step 7's list gains (section 9), all passing. The five ran on a build that also held the start of the next change, on `(Any, Any)`.
+
+**What did not run on this form:** `ant testOneLibrary`, any test on the compiler's prelude, step 7, the demos, microGPT's quick checks and the count stage. All of these passed on patches 1 to 4 as section 4 says, but the prelude's and step 7 only in part.
+
+**The test edits that are known.** All are in the patches.
+
+- `testOneLibrary`'s four failures of section 4: one is `XXXOneLibraryFixedWidthOverflowRungB`, promoted in patch 2. The other three were one wrong promotion of mine, which the patches do not hold. None is left to do.
+- `formatTest` needs none.
+- `XXXOverloadReturnEveryInstance.fss:13`, in patch 3.
+
+**Traps.**
+
+- Three `XXX` tests go or are renamed while an open row names them: `XXXNumeralBesideTypeParameterWalk` (R-1017), `XXXInferComboCap` (R-506) and `XXXOneLibraryFixedWidthOverflowRungB` (R-1277, and FACTS). `ledger.py landing-check` reports each until its row is closed or rewritten.
+- R-1277 stays open, narrowed (section 6).
+- In a test, a parameter named `count` does not load: 'Variable count is already declared'.
+- The demo `BiCGSTAB` and `RationalTest` are slow on the base too.
+
+**The specification.** Section 8's list, with three changes.
+
+- *Its item 1* gets, after "the nearest on its right": "The value counts only where the declaration that the call so invokes takes it and the numeral at one type: at two parameters of one type, or at `\KWD{self}` and at a parameter of the method's own type. So the 10 of `\EXP{10^n}` has its default for an `\EXP{n}` of any type, since a power takes its exponent at `\TYP{AnyIntegral}`; and the 1 of `\EXP{1 \mathrel{\OPR{LSHIFT}} n}` for an `\EXP{n}` of type `\EXP{\mathbb{Z}64}` is a `\EXP{\mathbb{Z}64}`, since that type takes a shift's count at itself." Its last sentence then reads "Where no such value stands beside the numeral, or where the parameter type of both is wider than the value's type, as `\TYP{Any}` is, the numeral is read as follows."
+- *`appendices/changes.tex:4205-4210`*, "A numeral beside a value of an integer type is converted to that type where no declaration of the operator is applicable to the two without coercion, or where the one that is applicable is less specific than that type's own". Proposed: "A numeral beside a value of an integer type has that type where the operator takes both at one type (`\secref{coercion}`), and that type's own declaration of the operator is then the most specific".
+- *`appendices/changes.tex:4215-4218`*, "a numeral exponent reaches the power's declarations over `\EXP{\mathbb{Z}32}` and `\TYP{AnyIntegral}`". It stays true at the integer types. At `\EXP{\mathbb{R}64}` and `\EXP{\mathbb{R}32}` a numeral exponent now stands at the base's type. Proposed, after it: "beside a base of type `\EXP{\mathbb{R}64}` or `\EXP{\mathbb{R}32}` it has the base's type".
+- *`appendices/changes.tex:5715-5720`*, "that a numeral at a call goes to the most specific declaration that takes it, by its own coercion if need be, with its default as the last resort". It records the decision of 10 November and stays as history. Proposed, after it: "It decided on 22~December 2026 that beside a value which the declaration takes at the same type a numeral has the value's type, so that this rule holds only where no such value stands beside it."
