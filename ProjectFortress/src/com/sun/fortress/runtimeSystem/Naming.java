@@ -981,15 +981,15 @@ public class Naming {
 
             // 2. Replace each dangerous character with an escape sequence (\| for /, etc.)
 
-            mangledString = mangledString.replaceAll("/", "\\\\|");
-            mangledString = mangledString.replaceAll("\\.", "\\\\,");
-            mangledString = mangledString.replaceAll(";", "\\\\?");
-            mangledString = mangledString.replaceAll("\\$", "\\\\%");
-            mangledString = mangledString.replaceAll("<", "\\\\^");
-            mangledString = mangledString.replaceAll(">", "\\\\_");
-            mangledString = mangledString.replaceAll("\\[", "\\\\{");
-            mangledString = mangledString.replaceAll("\\]", "\\\\}");
-            mangledString = mangledString.replaceAll(":", "\\\\!");
+            mangledString = mangledString.replace("/", "\\|");
+            mangledString = mangledString.replace(".", "\\,");
+            mangledString = mangledString.replace(";", "\\?");
+            mangledString = mangledString.replace("$", "\\%");
+            mangledString = mangledString.replace("<", "\\^");
+            mangledString = mangledString.replace(">", "\\_");
+            mangledString = mangledString.replace("[", "\\{");
+            mangledString = mangledString.replace("]", "\\}");
+            mangledString = mangledString.replace(":", "\\!");
 
             // Actually, this is NOT ALLOWED.
     //        // Non-standard name-mangling convention.  Michael Spiegel 6/16/2008

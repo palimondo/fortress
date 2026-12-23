@@ -22311,3 +22311,13 @@ pointers to F-352 rewritten to F-396 in: P-33
 ### F-623
 
 2026-12-23 06:52Z · added · from `explorations/compile-ladder/rung-dead-files-deleted/REPORT.md`, "4. The build keeps the classes of deleted sources, so the merged tree's gate would be red" · by climb batch 43 gather: rung X's finding: MethodSizeJUTest was red over the base's build, green after ant clean
+
+### F-25
+
+2026-12-23 06:53Z · rewritten · from `explorations/compile-ladder/rung-loader-ten-slow-lines/REPORT.md`, "3. The set under two threads" · by climb batch 43 gather: rung K: which lock it is, the loader's own monitor, and the names' set under it
+
+- F-25 **On the compiled path, the class loader loads each class under the JDK's class-loading lock, so the first load of an instantiation's class is safe when threads load it at once, as tested at four threads.** `InstantiatingClassloader.loadClass` holds `getClassLoadingLock(name)` for the whole load, as the JDK's own `ClassLoader.loadClass` does. Without the lock, two threads that first loaded such classes at the same time could race, and the run died with a `NullPointerException`. The test `compiler_tests/FirstLoadThreadsRungG` calls the generic overload `f[\T\](v: Vt[\T\])` at eight instantiations, `Vt[\A1\]` to `Vt[\A8\]`, from a parallel `for` loop of 800 iterations. Observed at four threads, it failed 5 runs of 5 without the lock, and passed 5 of 5 with it. It is one of the gate's atomic runs, which run each program at four threads (`gate.md`). Detail: `compile-ladder/rung-generic-runtime/REPORT.md` sections 1 (the runs) and 12 (why this lock).
+
+### F-624
+
+2026-12-23 06:53Z · added · from `explorations/compile-ladder/rung-loader-ten-slow-lines/REPORT.md`, "2. What shows the goal met" · by climb batch 43 gather: rung K's measurement after its change

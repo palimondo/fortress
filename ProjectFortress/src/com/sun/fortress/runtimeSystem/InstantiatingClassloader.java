@@ -23,7 +23,7 @@ import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.Vector;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.jar.JarOutputStream;
 
 import org.objectweb.asm.ClassReader;
@@ -107,7 +107,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
     private final static ClassLoadChecker _classLoadChecker = new ClassLoadChecker();
 
-    private final Vector<String> history = new Vector<String>();
+    private final Set<String> history = ConcurrentHashMap.newKeySet();
 
     private final Hashtable<String,  Naming.XlationData>
        stemToXlation = new Hashtable<String, Naming.XlationData>();
