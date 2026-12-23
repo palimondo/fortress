@@ -98,6 +98,16 @@ class KeptChoiceJUTest extends TestCase {
     assertEquals(2, s.made)
   }
 
+  def testDeclarationsInAnotherOrderGiveTheSameOne() = {
+    // A kept answer names a declaration by its position, so it holds for the declarations in this order alone.
+    val s = new Check("trait Aa, trait Bb extends {Aa}").scope()
+    val g = List(declared("Aa -> Aa", 1), declared("Bb -> Bb", 2), declared("ANY -> ANY", 3))
+    for (_ <- 1 to 2; order <- g.permutations) {
+      val lines = order.map(d => NU.getSpan(d.overloading.get.getUnambiguousName).getBegin.getLine)
+      assertEquals("g of a Bb, its declarations in the order " + lines, 2, line(s.g(order, "Bb", 11)))
+    }
+  }
+
   def testComponentsInOneJVMAnswerForThemselves() = {
     // The two declare traits of the same names, and offer g at the same places; one is checked in the midst of the other.
     val g = List(declared("Aa -> Aa", 1), declared("ANY -> ANY", 2))
