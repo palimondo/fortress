@@ -14,6 +14,7 @@ Which parts of the climb batch workflow can share slow work or run beside each o
 - 03:39: "For the redesign of the workflow to speed it up, run as many archeology and technical research process as you need to establish solid ground for what we did change things and how. Not just last batch, but each evolution of the workflow at crucial points. So that you have full context for constraints of the design. I['m] worry[ied] you'll accidentally break a working system out of ignorance."
 - 03:41: "We are trying to amortize cost of slow serial parts. But not compromise integrity. The caches are one of the issues. We had techniques for cloning it for workers … but design that runs baseline and the modified build against one library changed things substantially (that's until the switch over is finished)"
 - 03:44: "This is turning into workflow engineering. [Gather] inputs into evidence folders and produce a report at the end as well, so that we don't have to go archeology next time."
+- 04:2x, on the list of asks not carried out in report 01: "You seem to be over correcting from the scout's archeology of my words. One full gate at the tail is OK!" So the one full gate at the end of a batch stands, and no test leaves it. Report 01's first item under "not built", a test run chosen by what changed (17 September), was answered that same day by one gate for several rungs, which he called "fully in line with this": it is no open ask.
 
 ## What is here
 
