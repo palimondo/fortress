@@ -1,0 +1,108 @@
+# Each step of the series, one compile each in a new JVM (tools/count.sh, tools/nodes.py): 0 is main at ee490fb89e, 1 to 7 the patches
+                                      body M   other M checker M |  s body s other s check   s gen
+0/RationalTest                         35.68     13.27     48.94 |   27.16    3.80   30.96    4.16
+1/RationalTest                         26.01     13.27     39.28 |   24.14    3.25   27.39    3.71
+2/RationalTest                         24.68     13.27     37.94 |   18.69    2.92   21.61    2.89
+3/RationalTest                          3.20     13.27     16.47 |    5.54    2.99    8.53    4.00
+4/RationalTest                          1.38     13.27     14.65 |    3.66    3.29    6.95    3.32
+5/RationalTest                          0.74     13.27     14.00 |    2.68    2.56    5.24    3.20
+6/RationalTest                          0.74      0.79      1.53 |    2.57    0.57    3.14    2.94
+7/RationalTest                          0.70      0.79      1.49 |    3.69    0.72    4.41    3.92
+                                      body M   other M checker M |  s body s other s check   s gen
+0/SmallIntegerTypes                     4.62      2.36      6.98 |   10.04    1.47   11.52    4.07
+1/SmallIntegerTypes                     4.42      2.36      6.78 |    9.46    1.21   10.67    4.28
+2/SmallIntegerTypes                     4.29      2.36      6.66 |    8.29    1.27    9.56    3.88
+3/SmallIntegerTypes                     3.56      2.36      5.92 |    8.51    1.73   10.24    3.98
+4/SmallIntegerTypes                     2.59      2.36      4.96 |    5.43    1.01    6.44    4.01
+5/SmallIntegerTypes                     1.63      2.36      3.99 |    3.97    1.13    5.11    3.70
+6/SmallIntegerTypes                     1.63      0.19      1.82 |    3.84    0.43    4.27    3.81
+7/SmallIntegerTypes                     1.43      0.19      1.62 |    4.56    0.45    5.02    4.38
+                                      body M   other M checker M |  s body s other s check   s gen
+0/NumberMixedEqualityWalk               5.26      1.90      7.17 |    8.91    1.23   10.14    3.52
+1/NumberMixedEqualityWalk               5.24      1.90      7.14 |    8.28    1.18    9.45    3.73
+2/NumberMixedEqualityWalk               4.94      1.90      6.84 |    7.29    1.36    8.65    3.28
+3/NumberMixedEqualityWalk               2.89      1.90      4.80 |    5.29    1.33    6.62    3.71
+4/NumberMixedEqualityWalk               2.42      1.90      4.32 |    4.69    0.96    5.64    3.80
+5/NumberMixedEqualityWalk               1.37      1.90      3.27 |    3.74    1.37    5.11    3.25
+6/NumberMixedEqualityWalk               1.37      0.13      1.50 |    3.12    0.33    3.45    3.09
+7/NumberMixedEqualityWalk               1.33      0.13      1.46 |    4.24    0.49    4.73    3.97
+
+# The same on main's library with the 82 = of a45ec22ded
+                                      body M   other M checker M |  s body s other s check   s gen
+0/RationalTest                         31.85     12.77     44.61 |   22.02    2.45   24.46    2.30
+6/RationalTest                          0.40      0.78      1.18 |    2.79    0.74    3.54    2.23
+7/RationalTest                          0.37      0.78      1.15 |    2.44    0.84    3.28    3.03
+                                      body M   other M checker M |  s body s other s check   s gen
+0/SmallIntegerTypes                    10.14      2.56     12.69 |   18.46    1.22   19.68    1.62
+6/SmallIntegerTypes                     3.34      0.20      3.54 |    7.21    0.44    7.66    1.88
+7/SmallIntegerTypes                     1.74      0.20      1.94 |    7.19    0.50    7.69    2.01
+                                      body M   other M checker M |  s body s other s check   s gen
+0/NumberMixedEqualityWalk               8.71      7.30     16.01 |   16.25    2.11   18.36    1.38
+6/NumberMixedEqualityWalk               2.52      0.14      2.66 |    6.73    0.42    7.14    1.33
+7/NumberMixedEqualityWalk               1.66      0.14      1.80 |    6.55    0.38    6.94    1.33
+
+# FortressLibrary: main (phase 1's run) and all seven
+                                      body M   other M checker M |  s body s other s check   s gen
+main/FortressLibrary                   24.47     59.48     83.95 |   23.23   37.16   60.39   46.41
+7/FortressLibrary                      13.37     47.74     61.10 |   17.61   32.79   50.40   50.52
+
+# Seven compiles in one JVM, an empty program and RationalTest in turn (tools/warm.sh); n3-7 is all seven patches, n-base main
+== n3-7 load average: 27.59, 26.81, 23.64
+EmptyCopy1.fss             rc 0  wall-ms 12512  check of the body, CPU ms 207, checker 288, code generator 122
+RationalTestCopy1.fss      rc 0  wall-ms 43806  check of the body, CPU ms 2925, checker 3454, code generator 3342
+EmptyCopy2.fss             rc 0  wall-ms 121  check of the body, CPU ms 9, checker 13, code generator 5
+RationalTestCopy2.fss      rc 0  wall-ms 17283  check of the body, CPU ms 1279, checker 1574, code generator 893
+EmptyCopy3.fss             rc 0  wall-ms 40  check of the body, CPU ms 6, checker 8, code generator 3
+RationalTestCopy3.fss      rc 0  wall-ms 15688  check of the body, CPU ms 1195, checker 1426, code generator 976
+EmptyCopy4.fss             rc 0  wall-ms 138  check of the body, CPU ms 11, checker 16, code generator 5
+RationalTestCopy4.fss      rc 0  wall-ms 10973  check of the body, CPU ms 830, checker 1032, code generator 699
+EmptyCopy5.fss             rc 0  wall-ms 60  check of the body, CPU ms 7, checker 9, code generator 3
+RationalTestCopy5.fss      rc 0  wall-ms 9811  check of the body, CPU ms 810, checker 1007, code generator 809
+EmptyCopy6.fss             rc 0  wall-ms 66  check of the body, CPU ms 7, checker 10, code generator 3
+RationalTestCopy6.fss      rc 0  wall-ms 8724  check of the body, CPU ms 758, checker 1050, code generator 813
+EmptyCopy7.fss             rc 0  wall-ms 64  check of the body, CPU ms 5, checker 8, code generator 3
+RationalTestCopy7.fss      rc 0  wall-ms 6797  check of the body, CPU ms 725, checker 928, code generator 768
+== n-base load average: 22.13, 24.96, 23.38
+EmptyCopy1.fss             rc 0  wall-ms 7645  check of the body, CPU ms 171, checker 280, code generator 140
+RationalTestCopy1.fss      rc 0  wall-ms 97082  check of the body, CPU ms 22115, checker 24510, code generator 2942
+EmptyCopy2.fss             rc 0  wall-ms 509  check of the body, CPU ms 9, checker 13, code generator 5
+RationalTestCopy2.fss      rc 0  wall-ms 58584  check of the body, CPU ms 19244, checker 21237, code generator 905
+EmptyCopy3.fss             rc 0  wall-ms 163  check of the body, CPU ms 8, checker 12, code generator 4
+RationalTestCopy3.fss      rc 0  wall-ms 43786  check of the body, CPU ms 16815, checker 18670, code generator 720
+EmptyCopy4.fss             rc 0  wall-ms 123  check of the body, CPU ms 6, checker 11, code generator 3
+RationalTestCopy4.fss      rc 0  wall-ms 39595  check of the body, CPU ms 15975, checker 18018, code generator 736
+
+# The parts of a call's check in RationalTest after step 5, before its last kept answer, the arrow at its trait (tools/parts.py)
+(rest)	calls 0	nodes 4971	MB 42	cpu-ms 458
+1 a choice made	calls 222	nodes 1	MB 7	cpu-ms 135
+1a a declaration without static parameters	calls 1929	nodes 16229	MB 15	cpu-ms 250
+1b a generic declaration, by subtyping	calls 168	nodes 143426	MB 17	cpu-ms 204
+1c a generic declaration, with coercion	calls 26	nodes 204902	MB 23	cpu-ms 231
+1d a numeral's default before inference	calls 168	nodes 2992	MB 0	cpu-ms 9
+1e where numerals meet	calls 32	nodes 12320	MB 0	cpu-ms 10
+1f a constant placed	calls 1816	nodes 1716	MB 22	cpu-ms 214
+1g the function of a coercion	calls 925	nodes 8096	MB 5	cpu-ms 136
+1h the receiver's static arguments	calls 2348	nodes 26915	MB 6	cpu-ms 107
+1i two declarations ranked	calls 502	nodes 4849	MB 2	cpu-ms 35
+1k values beside numerals	calls 222	nodes 2770	MB 2	cpu-ms 36
+1l the numerals' own attempt	calls 239	nodes 69864	MB 4	cpu-ms 53
+1m the choice among candidates	calls 239	nodes 32532	MB 24	cpu-ms 244
+1n an inference, for the targets of a type	calls 46	nodes 27049	MB 4	cpu-ms 45
+1o an inference, for a coercion	calls 2421	nodes 245632	MB 47	cpu-ms 601
+2 a choice given again	calls 2384	nodes 1908	MB 5	cpu-ms 43
+3 the shape of a question	calls 2606	nodes 0	MB 4	cpu-ms 47
+4 an applicand made	calls 302	nodes 876	MB 4	cpu-ms 48
+5 a function's reference	calls 800	nodes 800	MB 9	cpu-ms 42
+5 an operator's reference	calls 1810	nodes 1816	MB 31	cpu-ms 200
+
+# The two lines of XXXImportExceptOperator's text after so many other programs in the JVM
+3 before it, base: # ImportExceptOperatorApi..-(x:Impor
+3 before it, S: # ImportExceptOperatorApi..-(x:Impor
+8 before it, base: # XXXImportExceptOperator..-(x:Impor
+8 before it, S: # ImportExceptOperatorApi..-(x:Impor
+15 before it, base: # XXXImportExceptOperator..-(x:Impor
+15 before it, S: # XXXImportExceptOperator..-(x:Impor
+25 before it, base: # ImportExceptOperatorApi..-(x:Impor
+25 before it, S: # ImportExceptOperatorApi..-(x:Impor
+40 before it, base: # ImportExceptOperatorApi..-(x:Impor
+40 before it, S: # ImportExceptOperatorApi..-(x:Impor

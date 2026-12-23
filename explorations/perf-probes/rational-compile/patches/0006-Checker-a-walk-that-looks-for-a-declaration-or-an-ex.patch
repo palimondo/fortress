@@ -1,0 +1,142 @@
+From 24e5b55bfb94e34de6adfacc63c5fb97be8b1b9b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:36:43 +0000
+Subject: [PATCH 6/7] Checker: a walk that looks for a declaration or an
+ expression passes over types and references
+
+Four walks of the checked component look for object expressions. They walked every type, and in each reference to a
+function or an operator every declaration of its name. Neither holds a declaration or an expression but a size's
+numeral. The walk that looks for what must be gone after the check needs both, and now looks through a type or an
+overloading that many nodes share once.
+
+Co-Authored-By: Claude <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB
+---
+ .../typechecker/AbstractMethodChecker.scala   |  3 +-
+ .../typechecker/OverloadingChecker.scala      |  2 +-
+ .../typechecker/TypeHierarchyChecker.scala    |  5 ++--
+ .../scala_src/useful/ExpressionWalker.scala   | 28 +++++++++++++++++++
+ .../scala_src/useful/STypesUtil.scala         |  4 +++
+ 5 files changed, 38 insertions(+), 4 deletions(-)
+ create mode 100644 ProjectFortress/src/com/sun/fortress/scala_src/useful/ExpressionWalker.scala
+
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+index 77d2c32cc4..404be35591 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/AbstractMethodChecker.scala
+@@ -41,6 +41,7 @@ import com.sun.fortress.scala_src.typechecker.Formula._
+ import com.sun.fortress.scala_src.types.TypeAnalyzer
+ import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
+ import com.sun.fortress.scala_src.types.TypeAnalyzerUtil
++import com.sun.fortress.scala_src.useful.ExpressionWalker
+ import com.sun.fortress.scala_src.useful.Iterators._
+ import com.sun.fortress.scala_src.useful.Lists._
+ import com.sun.fortress.scala_src.useful.Options._
+@@ -54,7 +55,7 @@ import com.sun.fortress.scala_src.useful.STypesUtil._
+  */
+ class AbstractMethodChecker(component: ComponentIndex,
+                             globalEnv: GlobalEnvironment)
+-    extends Walker {
++    extends ExpressionWalker {
+   implicit var typeAnalyzer = TypeAnalyzer.make(new TraitTable(component, globalEnv))
+   var errors = List[StaticError]()
+   val componentName = component.ast.getName
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
+index dc445f21fc..9f91a70465 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/OverloadingChecker.scala
+@@ -670,7 +670,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
+      * and function declarations that enclose it, as TypeHierarchyChecker's finders read them. */
+     private def objectExpressions(ast: Node): List[(ObjectExpr, List[StaticParam])] = {
+       var found = List[(ObjectExpr, List[StaticParam])]()
+-      object finder extends Walker {
++      object finder extends ExpressionWalker {
+         var scope = List[StaticParam]()
+         private def within(sparams: JavaList[StaticParam], node: Any): Any = {
+           val outer = scope
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala
+index dab66544cc..e3a6a729cc 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala
+@@ -33,6 +33,7 @@ import com.sun.fortress.scala_src.typechecker.Formula._
+ import com.sun.fortress.scala_src.types.TypeAnalyzer
+ import com.sun.fortress.scala_src.types.TypeAnalyzerUtil._
+ import com.sun.fortress.scala_src.useful.Errors._
++import com.sun.fortress.scala_src.useful.ExpressionWalker
+ import com.sun.fortress.scala_src.useful.Lists._
+ import com.sun.fortress.scala_src.useful.Options._
+ import com.sun.fortress.scala_src.useful.SNodeUtil
+@@ -73,7 +74,7 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
+   private def checkObjectExprComprises(ast: Node,
+                                        errors: JavaList[StaticError],
+                                        analyzer: TypeAnalyzer): Unit = {
+-    object finder extends Walker {
++    object finder extends ExpressionWalker {
+       var scope = analyzer
+       private def within(sparams: JavaList[StaticParam], node: Any): Any = {
+         val outer = scope
+@@ -137,7 +138,7 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
+   private def checkObjectExprSelfParams(ast: Node,
+                                         errors: JavaList[StaticError],
+                                         analyzer: TypeAnalyzer): Unit = {
+-    object finder extends Walker {
++    object finder extends ExpressionWalker {
+       var scope = analyzer
+       private def within(sparams: JavaList[StaticParam], node: Any): Any = {
+         val outer = scope
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/ExpressionWalker.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/ExpressionWalker.scala
+new file mode 100644
+index 0000000000..98349c50ff
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/ExpressionWalker.scala
+@@ -0,0 +1,28 @@
++/*******************************************************************************
++    Copyright 2009, Oracle and/or its affiliates.
++    All rights reserved.
++
++
++    Use is subject to license terms.
++
++    This distribution may include materials developed by third parties.
++
++ ******************************************************************************/
++
++package com.sun.fortress.scala_src.useful
++
++import com.sun.fortress.nodes._
++import com.sun.fortress.scala_src.nodes.Walker
++
++/**
++ * A walker over the declarations and expressions of a unit, for whoever looks for one of those. It
++ * passes over the types, and over the references to functions and operators, whose lists hold each
++ * declaration of the name with its type: neither holds a declaration or an expression but a size's
++ * numeral, and in a program of many operators they are nearly all of the checked tree.
++ */
++class ExpressionWalker extends Walker {
++  override def walk(node: Any): Any = node match {
++    case _: Type | _: FunctionalRef => node
++    case _ => super.walk(node)
++  }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+index 01b3633094..35b53d14d1 100644
+--- a/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
++++ b/ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala
+@@ -2746,10 +2746,14 @@ object STypesUtil {
+    */
+   def assertAfterTypeChecking(ast: Node): Boolean = {
+     var result = false
++    // A type or an overloading that many nodes share, as a declaration's in each reference to its name, is
++    // looked through once.
++    val seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap[Any, java.lang.Boolean])
+     object outFinder extends Walker {
+       override def walk(node: Any) =
+         if (node.isInstanceOf[OutAfterTypeChecking])
+           result = true
++        else if ((node.isInstanceOf[Type] || node.isInstanceOf[Overloading]) && !seen.add(node)) node
+         // a grammar's templates are checked where they expand
+         else if (node.isInstanceOf[GrammarDecl]) node
+         else super.walk(node)
+-- 
+2.43.0
+
