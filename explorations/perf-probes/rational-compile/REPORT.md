@@ -40,7 +40,7 @@ compile that I ran alone. The start and the parse take 2 s, the phases before th
 program holds no `=` that reaches the checker, since the fold decides each of them first. With the 82 back in the library, today's
 checker does 11 % less work on this program, not more. And no `/` across two types is declared, in either library.
 
-**It was slow from the first day that it compiled**, 24 November. The four small integer types doubled its cost on 20 December.
+**It was slow from the first day that it passed compiled**, 24 November. The four small integer types doubled its cost on 20 December.
 Batch 43's kept answers took 93 % of that away. Its new numeral rule then added half as much again to what was left.
 
 **Under one second is reachable, but not by one change.** One small change is clearly right: look the default type up by its
@@ -136,7 +136,7 @@ numeral, as `/` at `NN8` cannot take `-1`: the checker then tries the numeral's 
 | main's checker, both | 31.9 | 35.7 |
 
 - **The 82 `=`: no cost here.** No question about `=` is asked, in any of these runs. The program costs a little more without them, for another reason: the same change made `assert` generic, so that cause 3 meets it.
-  There is no time from before the 82 of 7 November to compare. The program joined step 7's list on 24 November (`3a0bae976c`), and that day's study of the suite, made before it, still has its link refused (`../../compile-ladder/suite-compiled-2026-11-24/programs.tsv:835`). I take it that early November refused it too and made no build; no run shows it.
+  There is no compile from before the 82 of 7 November to compare with. The compile command reads the one library only since 17 November (`c7ba100d14`), and on the compiler's prelude the program stops at name binding, 'Variable big is not defined.' So a build of early November could show nothing, and I made none. The program first passed on 24 November (`3a0bae976c`).
 - **They do cost where a program uses `=`.** `NumberMixedEqualityWalk`: 5.3 million nodes on main, 8.7 with main's checker and the 82 back; `SmallIntegerTypes`: 4.6 and 10.1.
 - **The numerals: yes.** On main causes 1 and 2 are 79 % of the nodes and 66 % of the samples. The same program with each numeral bound first, `n1: ZZ32 = 1` and so on, costs 17.2 in place of 35.7, although the fold can then decide nothing and the checker is asked 3,775 questions in place of 3,030.
   On the base it was the other way: 305 with variables, 278 as it is. There the comparison of the declarations was the cost, whatever stood beside the `/`.
