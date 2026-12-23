@@ -566,7 +566,7 @@ trait Functionals { self: STypeChecker with Common =>
                     flatMap(sp => toListFromImmutable(sp.getExtendsClause)).
                     filter(b => b.isInstanceOf[TraitType] && mentioned(b).isEmpty &&
                                 !Set("Object", "Any")(b.asInstanceOf[TraitType].getName.getText))
-      val all = (ts ++ ts.flatMap(coercions.getCoercionTargetsFrom(_)) ++ bound).distinct
+      val all = (ts ++ tupleMeeting(ts) ++ ts.flatMap(coercions.getCoercionTargetsFrom(_)) ++ bound).distinct
       // A numeral's own type is no static argument that the numeral fixes.
       if (own(n).exists(p => NumeralConversion.isNumeral(p._2))) all.filterNot(isNumeralType) else all
     }
@@ -598,10 +598,25 @@ trait Functionals { self: STypeChecker with Common =>
     }
     if (promote.isDefined && !chosen.exists(n => valueOf(promote.get, n).exists(_.isInstanceOf[UnionType])))
       return notApplicable
-    def combosOf(choices: List[List[Option[Type]]]) =
-      choices.foldRight(List(List[Option[Type]]())) { (cs, acc) => for (c <- cs; m <- acc) yield c :: m }
-    val combos = combosOf(choicesOf(byDefault))
-    if (combos.size > 64) return notApplicable
+    // Each combination of the choices. A type that some arg of its parameter
+    // does not convert into gives no candidate, and is left out; where more
+    // than 64 combinations are left, as for the three parameters of a pair of
+    // triples, each parameter that has a narrowest type takes that one alone.
+    def combosOf(choices: List[List[Option[Type]]]) = {
+      def fits(n: IdOrOp, t: Type) = own(n).forall { case (a, e) =>
+        (if (isNumeral(e)) isSubtype(a, t) else coercions.substitutableFor(a, t)) ||
+        numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t)).orElse(defaultFits(e, t)).
+          orElse(placedAt(e, t)).isDefined }
+      val fitting = chosen.zip(choices).map { case (n, cs) => cs.filter(_.forall(fits(n, _))) }
+      def alone(cs: List[Option[Type]]) = {
+        val ts = cs.flatten
+        ts.find(t => ts.forall(coercions.noLessSpecific(t, _))).map(t => List(Some(t))).getOrElse(cs)
+      }
+      val kept = if (fitting.map(_.size.toLong).product > 64) fitting.map(alone) else fitting
+      if (kept.map(_.size.toLong).product > 64) None
+      else Some(kept.foldRight(List(List[Option[Type]]())) { (cs, acc) => for (c <- cs; m <- acc) yield c :: m })
+    }
+    val combos = combosOf(choicesOf(byDefault)).getOrElse(return notApplicable)
     // The candidate that the types at the positions give: the args' own, or
     // an overloaded function value's taken at one of its arrows
     // (ambiguousInstances).
@@ -631,9 +646,7 @@ trait Functionals { self: STypeChecker with Common =>
       }
       val found = combos.flatMap(attempt(_, !(byDefault && contextFixesNone))) match {
         case Nil if byDefault =>
-          val plain = combosOf(choicesOf(false))
-          if (plain.size > 64) return None
-          plain.flatMap(attempt(_))
+          combosOf(choicesOf(false)).getOrElse(return None).flatMap(attempt(_))
         case f => f
       }
       def noWider(a: AppCandidate, b: AppCandidate) = chosen.forall { n =>
@@ -645,15 +658,20 @@ trait Functionals { self: STypeChecker with Common =>
       def narrowest(cs: List[AppCandidate]) = cs.find(a => cs.forall(noWider(a, _)))
       narrowest(found).orElse {
         // A parameter that numerals alone fix, with no one type narrowest: the
-        // numerals are read as ZZ32, or as ZZ64 or ZZ by magnitude.
-        val byNumerals = chosen.filter(n => own(n).nonEmpty && own(n).forall(p => isNumeral(p._2)))
-        if (byNumerals.isEmpty) None
-        else {
-          val readings = byNumerals.map(n => numeralReading(own(n).map(_._2)))
-          if (readings.exists(_.isEmpty)) None
-          else narrowest(found.filter(c => byNumerals.zip(readings.map(_.get)).forall { case (n, r) =>
-                   valueOf(c.sargs, n).exists(coercions.substitutableFor(r, _)) }))
-        }
+        // numerals are read as ZZ32, or as ZZ64 or ZZ by magnitude. One that a
+        // numeral and a typed value fix takes the type at which the two meet
+        // (numeralMeeting), as an array literal's elements do: the numeral's
+        // default, of the narrowest types that tie.
+        val (byNumerals, mixed) = chosen.filter(n => own(n).exists(p => isNumeral(p._2))).
+                                    partition(n => own(n).forall(p => isNumeral(p._2)))
+        val readings = byNumerals.map(n => numeralReading(own(n).map(_._2)))
+        val meetings = mixed.map(n => numeralMeeting(own(n).map(_._2)))
+        if (byNumerals.isEmpty && mixed.isEmpty || (readings ++ meetings).exists(_.isEmpty)) None
+        else narrowest(found.filter(c =>
+               byNumerals.zip(readings.map(_.get)).forall { case (n, r) =>
+                 valueOf(c.sargs, n).exists(coercions.substitutableFor(r, _)) } &&
+               mixed.zip(meetings.map(_.get)).forall { case (n, m) =>
+                 valueOf(c.sargs, n).exists(t => isSubtype(t, m) && isSubtype(m, t)) }))
       }
     }
     select(positions.map(_._1)) match {
@@ -1310,7 +1328,18 @@ trait Functionals { self: STypeChecker with Common =>
       else as.map((_, None))
     }.filter { case (a, e) => !e.exists(_ eq a) && NumeralConversion.counts(a) }
     def counted(c: Ranked) = !c._3 && converted(c).nonEmpty
-    def moreSpecific(a: Ranked, b: Ranked) = moreSpecificCandidate(a._1, b._1, a._2, b._2, !counted(a), !counted(b))
+    // By the instances at the call, but not against the order of the declared
+    // domains: a declaration with static parameters whose instance is the more
+    // specific, as =/=[\T\](a: T, b: T) at ZZ32 beside Equality[\ZZ32\]'s
+    // =/=(self, other: ZZ32), stays the less specific where its declared
+    // domain holds the other's (P-45), as walk orders the two.
+    def moreSpecific(a: Ranked, b: Ranked) = {
+      def byInstance(a: Ranked, b: Ranked) =
+        moreSpecificCandidate(a._1, b._1, a._2, b._2, !counted(a), !counted(b))
+      def against(a: Ranked, b: Ranked) =
+        !counted(a) && !counted(b) && ownParams(declaredOf(a)).nonEmpty && above(b, a)
+      if (byInstance(a, b)) !against(a, b) else byInstance(b, a) && against(b, a)
+    }
     // An attempt by subtyping holds the candidates that fit the call without a
     // coercion it needs; an attempt with coercion holds all it finds.
     def holds(es: Attempt, coerce: Boolean) =
@@ -1671,7 +1700,26 @@ trait Functionals { self: STypeChecker with Common =>
           (if (decided.isDefined) None else tieType(top)).getOrElse(head.getOrElse(sorted.head)._1.arrow.getRange)))
     }
 
-    numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, false))
+    // The call's args, once they are converted into the type at which it
+    // instantiates a declaration with static parameters, reach the most
+    // specific declaration that takes them so, as a call of them does: n = i
+    // for a ZZ64 and a ZZ32 runs ZZ64's own = and not =[\T\](a: T, b: T) at
+    // ZZ64 (walk, OverloadedFunction.convertedCall).
+    def asConverted(r: (List[AppCandidate], Type)): (List[AppCandidate], Type) = r match {
+      case (c :: _, _) if c.args.size == args.size && ownParams(schema(c)).nonEmpty &&
+                          converted((c, None, false)).nonEmpty =>
+        val quiet: Functionals = STypeCheckerFactory.makeTryChecker(this)
+        val reached = try {
+          quiet.resolvedApplication(preCandidates, iargs, c.args.map(Left(_)), c.args.map(_ => None), context,
+                                    mOpName, fallBackWithoutContext, false)
+        } catch { case _: StaticError => None }
+        reached match {
+          case Some(s@(d :: _, _)) if coercions.moreSpecificDeclared(schema(d), schema(c)) => s
+          case _ => r
+        }
+      case _ => r
+    }
+    numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, false)).map(asConverted)
   }
 
   /** The static parameters of the declaration's own, not those of the trait that declares it. */
@@ -1954,6 +2002,23 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
+   * The tuple type at which tuples of one size meet, element by element: the
+   * type that holds each, or the narrowest that typedMeeting gives, as a pair
+   * of a ZZ64 and a ZZ32 beside one of a ZZ32 and a ZZ64 at (ZZ64, ZZ64).
+   * None for other types, and where some elements meet at none.
+   */
+  private def tupleMeeting(types: List[Type]): Option[Type] = {
+    val elements = types.map {
+      case STupleType(_, es, None, Nil) if es.size > 1 => es
+      case _ => return None
+    }
+    if (elements.size < 2 || elements.exists(_.size != elements.head.size)) return None
+    val met = elements.transpose.map(ts =>
+      ts.find(t => ts.forall(isSubtype(_, t))).orElse(tupleMeeting(ts)).orElse(typedMeeting(ts)).getOrElse(return None))
+    Some(NF.makeTupleType(NU.getSpan(types.head), toJavaList(met)))
+  }
+
+  /**
    * A join whose every result is a tuple, each tuple's numerals at their
    * defaults: numerals of different values have different types, so the
    * branches meet at one type only once their numerals take their defaults.
@@ -2212,12 +2277,16 @@ trait Functionals { self: STypeChecker with Common =>
       case v: VarType if sparams(v.getName) => Some(v.getName)
       case _ => None
     }
-    var elsewhere = Set[IdOrOp]()
-    object finder extends Walker {
-      override def walk(node: Any): Any = node match {
-        case v: VarType => elsewhere += v.getName; node
-        case _ => super.walk(node)
+    def named(t: Type): Set[IdOrOp] = {
+      var found = Set[IdOrOp]()
+      object finder extends Walker {
+        override def walk(node: Any): Any = node match {
+          case v: VarType => found += v.getName; node
+          case _ => super.walk(node)
+        }
       }
+      finder(t)
+      found
     }
     // A tuple argument at a parameter type that is a tuple of its size stands
     // element by element, each element at its own declared type, as an
@@ -2238,7 +2307,7 @@ trait Functionals { self: STypeChecker with Common =>
       case _ => List((a, d))
     }
     val flatDomain = domain.flatMap { case (a, d) => flat(Left(a), d) }
-    flatDomain.foreach { case (_, d) => if (bare(d).isEmpty) finder(d) }
+    val elsewhere = flatDomain.collect { case (_, d) if bare(d).isEmpty => named(d) }.flatten.toSet
     val groups: Map[IdOrOp, Type] =
       if (context.isDefined) Map()
       else flatDomain.flatMap(p => bare(p._2)).distinct.filterNot(elsewhere).flatMap { n =>
@@ -2268,6 +2337,10 @@ trait Functionals { self: STypeChecker with Common =>
       }
       case _ if numeralResult(e) && bare(d).exists(groups.contains) =>
         joinInto(e, groups(bare(d).get)).getOrElse(e)
+      // a tuple that a type parameter takes whole: its numerals stand at their
+      // defaults, unless the expected type fixes the parameter
+      case (_: TupleExpr, v: VarType) if numeralResult(e) && bare(d).isDefined && !(context.isDefined && named(arrow.getRange)(v.getName)) =>
+        defaultNumeral(e)
       case _ => e
     }
     domain.map {
