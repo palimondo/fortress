@@ -5927,3 +5927,35 @@ The probe `perf-probes/generic-equals/`, under way since that evening, prepares 
 ### "Climb batch 42's content", the line of the numeral rule and the generic `=`, "Tests whose asserted answer changes"
 
 - Tests whose asserted answer changes: `tests/RR32SiblingRungV.fss:53`, `a^2.5` for an `RR32` as an `RR64`; `tests/SmallIntegerTypes.fss:245`, a `ZZ8` 1 and an `NN8` 1 not `=`; and, by reading, `compiler_tests/NumeralMostSpecificCompiled.fss:33-35`, `x^3` for an `x: RR64` at the prelude's integer power, whose last bits differ from the power at `RR64` that the rule gives (against the one library the two powers agree).
+
+## Changed on 2026-12-23 at the curator's order on the team's unused code (P-210)
+
+The planned deletions of the team's unused code, taken off PLAN, each as it stood in its line.
+
+### Phase 4, the line of fork N11 of climb batch 29
+
+- Fork N11 of climb batch 29, for the names batch's clean-up: walk's glue classes `interpreter/glue/prim/IntLiteral.java` and `FloatLiteral.java` stay in the tree, unused, until that clean-up removes them (`coordinator/CLIMB-BATCH-29.md`, section 3, fork N11; `reviews/batch-29-review.md`, section 6).
+
+### The checker's line
+
+- name binding's refusal of a varargs object parameter that would declare an accessor, a copy of `NodeUtil`'s predicate that no program reaches since the parser refuses every such parameter first (`parser/TraitObject.rats:198`), deleted with its commented twin (`scala_src/disambiguator/ExprDisambiguator.scala:216-221`, `:127-131`; G3.worker.2, G3.skeptic.2)
+
+### Walk's line
+
+- and `make` deleted once the dead class `IntLiteral` is (fork N11 of climb batch 29, above)
+
+### "Climb batch 42's content", the line of the disk caches
+
+- S7, the four dead folders, with the dead-code rung.
+
+### "Climb batch 42's content", the line of the build and the last leftovers of the dead code
+
+- **The build and the last leftovers of the dead code**, from climb batch 43's rung X (`compile-ladder/climb-batch-43/RECORD.md`), settled fixes: R-1680, `ant compileAll` made to remove the classes of a Java or Scala source that is gone, since the build should hold only what the tree's sources make (`build.xml:808-860`; `compile-ladder/rung-dead-files-deleted/REPORT.md:114`; X.worker.2, X.skeptic.3); and the Derby jars of `ProjectFortress/third_party/javadb/`, 21 files that no source names since `JavaDBRepository.java` went, deleted with every line that names them, `build.xml:83` and `:206-207`, `.classpath:19-37` and `DOT_idea/libraries/javadb.xml` (the same report, `:124`; X.worker.3, X.skeptic.4), by the rule that code without a reader is deleted. Depends on: none.
+
+### The line of the names work and the prelude's deletion
+
+- among what goes with them: fork N11's glue classes
+
+### "Off the path, parked", the line of the fortress operations
+
+- Two of the team's files belong to this item and had no caller; climb batch 43 deleted them, and they stand in git at `a45ec22ded`:

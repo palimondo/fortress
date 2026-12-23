@@ -194,8 +194,8 @@ R['K'] = dict(
             ('ledger:417', 'What the loader does at a class that failed.'),
             (SRC + 'runtimeSystem/InstantiatingClassloader.java#    private Class loadClassHoldingLock(String name, boolean resolve)', 'The history that a name enters too early.', CHECK)])
 R['X'] = dict(
-  blurb="about 3,600 lines that nothing runs deleted, by the four reviews' lists, each name searched again; a grammar's template read back from the cache keeps its parentheses (R-1468); a class file holds no part of its folder's name (R-1668).",
-  points=["The lines deleted, by file, and each listed name that stayed, with the reason.",
+  blurb="a grammar's template read back from the cache keeps its parentheses (R-1468); a class file holds no part of its folder's name (R-1668); work whose result is thrown away is no longer done; no unused piece of the team's code is deleted (P-210).",
+  points=["The lines deleted, by file, each with the revival's commit that wrote it.",
           "The byte oracle's verdict and the count stage's table.",
           "Each tool, script or test list that changed with a deletion.",
           "What the round trip of a grammar compares."],
@@ -203,7 +203,7 @@ R['X'] = dict(
             (DEBT + 'checker.md#3. Dead code', 'The second.', CHECK),
             (DEBT + 'codegen.md#5. Dead code, with the searches', 'The third.', CHECK),
             (DEBT + 'runtime.md#5. Dead code, with the searches', 'The fourth.', CHECK),
-            (DEBT + 'RANKED.md#9. The dead code, as one item', 'What each deletion takes along, and what is not dead yet.', CHECK),
+            (DEBT + 'RANKED.md#9. The dead code, as one item', 'The work done for nothing; its deletions of the team\'s code are off (P-210).', CHECK),
             ('ledger:1468', "The template's parentheses, which closes.", CHECK),
             ('ledger:1668', "The folder's name in a class file, which closes.", CHECK)])
 R['B'] = dict(
