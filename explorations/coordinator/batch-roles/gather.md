@@ -27,6 +27,6 @@ A rung goes after every rung that it lands only with (named in your message). Am
 ## Then
 
 1. `explorations/coordinator/tools/after-repair/stages-fit.sh`: refresh what it calls stale, and commit that.
-2. Build: `ant compileAll`, detached, then the library order. If the merged code does not build, mend what the merge broke, such as a name that one rung moved and another uses, in a commit that says so. If it takes more than that, the rungs do not fit together: return `built` false, and why.
+2. Build: `ant compileAll`, detached, then `explorations/coordinator/tools/library-build.sh`. If the merged code does not build, mend what the merge broke, such as a name that one rung moved and another uses, in a commit that says so. If it takes more than that, the rungs do not fit together: return `built` false, and why.
 3. If a skeptic left a program for the merged code (`leftForGather`), run it now, and return what it printed in `programsRun`.
 4. Leave `git status --porcelain` empty.

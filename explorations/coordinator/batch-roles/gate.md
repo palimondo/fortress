@@ -17,20 +17,18 @@ Each long step runs detached, with its log, in this form, and a step counts only
 ## The steps
 
 1. `mkdir -p $L $O ; [ -e $L/started-$GATE ] || touch $L/started-$GATE`. The disk check of the skill's step 1.
-2. `rm -rf ProjectFortress/TEST-RESULTS $O/summary.txt`, then `ant compileAll` to `$L/compileAll.txt`. Then start the distance beside the next steps, once:
-
-       nohup bash -c '( explorations/coordinator/tools/distance/run.sh $O/distance.txt $L/distance ) > $L/distance.txt 2>&1; echo EXIT=$? >> $L/distance.txt' >/dev/null 2>&1 &
-
-3. The library order (`build-and-caches.md`), to `$L/library.txt`, whether or not the build started the caches again: the compiler says which parts of the library still hold and makes the rest, and where nothing changed that costs a moment. Then, before anything else compiles into the tree's caches, step 7's copies of them:
+2. `rm -rf ProjectFortress/TEST-RESULTS $O/summary.txt`, then `ant compileAll` to `$L/compileAll.txt`.
+3. `explorations/coordinator/tools/library-build.sh` to `$L/library.txt`. It asks the compiler for both libraries in the tree's own caches: what still holds stays, and the rest is made. Everything in the gate runs on this build. Then, before anything else compiles into these caches, the copies that step 7 and the landing use:
 
        P=$L/suite-compiled/prelude/root ; mkdir -p $P
-       for d in ladder-caches pristine ; do rm -rf $P/$d ; cp -a default_repository/caches $P/$d ; done
+       for d in $P/ladder-caches $P/pristine $L/onelib-jars ; do rm -rf $d ; done
+       cp -a default_repository/caches $P/ladder-caches ; cp -a $P/ladder-caches $P/pristine ; cp -a default_repository/caches-one $L/onelib-jars
 
-4. The suites, never two at once, since each deletes the folders of the other: `ant testFast` to `$L/testFast.txt`. Then keep the library that it compiled, which the next suite deletes. Step 7 and the landing use it, so that the gate compiles it once:
+   Then start, in one command, the distance and after it the look at the incremental build. That compiles the libraries once more, from nothing, in a folder of its own, and compares the class files, byte for byte. The two run one after the other beside the suites, since the memory does not hold both, and the second takes only the processor time that the suites leave:
 
-       rm -rf $L/onelib-jars && cp -a ProjectFortress/test-caches/fast-onelibrary $L/onelib-jars
+       nohup bash -c '( explorations/coordinator/tools/distance/run.sh $O/distance.txt $L/distance ) > $L/distance.txt 2>&1; echo EXIT=$? >> $L/distance.txt; ( explorations/coordinator/tools/library-build.sh --from-nothing $L/from-nothing ) > $L/from-nothing.txt 2>&1; echo EXIT=$? >> $L/from-nothing.txt' >/dev/null 2>&1 &
 
-   Then `ant testSystem` to `$L/testSystem.txt`. Then `ant testSpecData` to `$L/testSpecData.txt`, if your message asks for it, or if the last landed summary has a `specdata/` row.
+4. The suites, never two at once, since each deletes the folders of the other: `ant testFast` to `$L/testFast.txt`, then `ant testSystem` to `$L/testSystem.txt`. Then `ant testSpecData` to `$L/testSpecData.txt`, if your message asks for it, or if the last landed summary has a `specdata/` row.
 5. The summary, and its comparison with the last landed one:
 
        source explorations/coordinator/tools/gate-functions.sh
@@ -50,15 +48,14 @@ Each long step runs detached, with its log, in this form, and a step counts only
 
        explorations/coordinator/tools/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING
 
-   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. The programs in `$LEAVING` are those that a rung said will leave the list. Then a sum for each class file of the library, which the next batch's base build is compared with:
-
-       explorations/coordinator/tools/library-sums.py write $O/library-sums.tsv one=$L/suite-compiled/one/root/pristine prelude=$L/suite-compiled/prelude/root/pristine
+   Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. The programs in `$LEAVING` are those that a rung said will leave the list.
 8. When step 7 and the demos have ended, the checker count, detached, with its log in `$L/count-run.txt`: `explorations/coordinator/tools/checker-count/run.sh $O/checker-count.txt $L/checker-count`. Then
 
        checker_compare "$(last_landed_checker_count)" $O/checker-count.txt CHECKER_DECLARED
 
    with what your message gives for `CHECKER_DECLARED`, each line into the summary with `# checker ` before it. Its number is told and never red. A changed crash line, SHADOW STALE and NO TOTAL are red.
-9. When the distance has ended: `explorations/coordinator/tools/distance/compare.sh "$(last_landed_distance)" $O/distance.txt`, each line into the summary with `# distance ` before it. It is told and never red.
+9. The lines of `$L/from-nothing.txt` but `EXIT=`, each into the summary with `# from-nothing ` before it. A class file that differs or is missing is red, and so is an `EXIT=` that is not 0: either the incremental build kept what no longer holds, or the compiler gives two results for one source. Leave both sets of class files where they are, `default_repository/caches` and `caches-one`, and `$L/from-nothing`, and name them.
+10. When the distance has ended: `explorations/coordinator/tools/distance/compare.sh "$(last_landed_distance)" $O/distance.txt`, each line into the summary with `# distance ` before it. It is told and never red.
 
 ## What you return
 

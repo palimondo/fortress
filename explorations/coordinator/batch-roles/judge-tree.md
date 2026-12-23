@@ -21,6 +21,7 @@ So ask of each red line, by its number in your message: is anything wrong with t
 
 - If you can show that nothing is wrong, **clear the line**: return it in `cleared` with what shows it. A count of tests that fell because a rung moved an assertion into another test is such a line, once you have seen the assertion there. So is a compile that met its time limit while other work filled the machine, if it had time to spare at the last gates.
 - If you cannot explain a failure, it is a fault. "It comes and goes" explains nothing.
+- A class file that differs between the incremental build and the one from nothing is a fault of the one or of the compiler, also when every test passes. The gate names both sets: find which is wrong, and in what. A folder emptied, or a second build from nothing, mends neither.
 
 Then decide:
 

@@ -384,7 +384,7 @@ const REVIEW_SCHEMA = OF({
 const GATE_SCHEMA = OF({
   green: FLAG('every step ran on this code, and nothing is red'), failing: LIST('one entry for each red line, with the first lines of output that show the failure; empty if green'),
   stopped: FLAG('the gate could not run at all'), compileAll: TEXT(), testFast: TEXT('tests, failures, errors'), testSystem: TEXT('tests, failures, errors'), testSpecData: TEXT('the same, or not run'),
-  atomicFourThread: TEXT('how many runs passed, and each line that is not PASS'), demos: TEXT('the driver\'s last line, and each demo that stopped; or why they did not run'), suiteCompiled: TEXT('step 7\'s lines'),
+  atomicFourThread: TEXT('how many runs passed, and each line that is not PASS'), demos: TEXT('the driver\'s last line, and each demo that stopped; or why they did not run'), suiteCompiled: TEXT('step 7\'s lines'), fromNothing: TEXT('how many class files were compared with those of a build from nothing, and each that differs'),
   checkerCount: TEXT('the total, the last landed one, and every line of the comparison'), distance: TEXT('the same'), summary: TEXT() }, ['green', 'failing', 'stopped', 'summary'])
 
 const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
@@ -434,7 +434,7 @@ const STAGE_TOOLS = {
 }
 // Everything else that a step of the gate reads: the build, the two suites, the examples of the specification, its functions
 // and step 7's list. A demo is read by no step of it but the one that runs the demos.
-const GATE_READS = /^((ProjectFortress|Library|SpecData|bin)\/|(build\.xml|default_repository\/configuration|explorations\/coordinator\/tools\/(gate-functions\.sh|atomic-runs\.sh)|explorations\/compile-ladder\/rung-flat-tower\/machine\.sh|explorations\/compile-ladder\/gate\/suite-compiled\.tsv)$)/
+const GATE_READS = /^((ProjectFortress|Library|SpecData|bin)\/|(build\.xml|default_repository\/configuration|explorations\/coordinator\/tools\/(gate-functions\.sh|atomic-runs\.sh|library-build\.sh|library-same\.py)|explorations\/compile-ladder\/rung-flat-tower\/machine\.sh|explorations\/compile-ladder\/gate\/suite-compiled\.tsv)$)/
 function kindOf(path) {
   if (TEST_FILE.test(path)) return 'test'
   if (path.startsWith('ProjectFortress/demos/')) return 'demo'

@@ -79,7 +79,7 @@ os.remove(os.path.join(root, 'ProjectFortress/stale'))
 for f in LIB + ['analyzed_cache/OneLibraryRunX-99.tfs', 'bytecode_cache/OneLibraryRunX.jar', 'analyzed_cache/File-77.tfi', 'bytecode_cache/File.jar', 'global.map', 'nativewrapper_cache/native/X.class']:
     put('gate/onelib-jars/' + f, 'build 3\n')
 out, made, files = run(root)
-check(made == [] and files == sorted(LIB + ['global.map', 'nativewrapper_cache/native/X.class']), 'the library of the gate\'s testFast: taken, less the suite\'s own programs, and nothing made', out, made, files)
+check(made == [] and files == sorted(LIB + ['global.map', 'nativewrapper_cache/native/X.class']), 'the library that the gate\'s step 3 asked for: taken, less the suite\'s own programs, and nothing made', out, made, files)
 shutil.rmtree(root)
 print('problems: %d' % bad)
 sys.exit(1 if bad else 0)
