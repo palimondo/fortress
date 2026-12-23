@@ -32,6 +32,7 @@ public class TypeCheckPhase extends Phase {
     public AnalyzeResult execute() throws StaticError {
         Debug.debug(Debug.Type.FORTRESS, 1, "Start phase TypeCheck");
         AnalyzeResult previous = parentPhase.getResult();
+        com.sun.fortress.scala_src.useful.SNodeUtil.startFreshNames();
 
         IndexBuilder.ApiResult apiIndex = IndexBuilder.buildApis(previous.apiIterator(), this.env, lastModified);
 

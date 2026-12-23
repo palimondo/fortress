@@ -48,8 +48,8 @@ public class ManglingClassWriter extends ClassVisitor {
      * ASM's own answer loads both classes; this one loads none.  It reads each class's header,
      * its access, superclass and interfaces, from the first of:
      *   - the class under construction, as its visit gives it;
-     *   - every class that a writer of this JVM has begun, the code generator's and the class
-     *     loader's alike, as its visit gave it (WRITTEN);
+     *   - every class that a writer has begun, the class loader's since the JVM started, the code
+     *     generator's since the jar that it writes started, as its visit gave it (WRITTEN);
      *   - the class's file: in the jar being written (PENDING), in the bytecode cache's jar of
      *     its component, or on the class path;
      *   - for a name that the class loader stamps from a template, the template's header put
@@ -222,8 +222,11 @@ public class ManglingClassWriter extends ClassVisitor {
         PENDING.remove(file);
     }
 
-    static void clearPending() {
-        PENDING.clear();
+    /** A jar starts: of the other components' classes, the registry knows what their jars hold now. */
+    static void startJar() {
+        PENDING.clear();   // also the files of a compile that stopped before its jar closed
+        WRITTEN.clear();
+        READ.clear();
     }
 
     private static class FortressClassWriter extends ClassWriter {

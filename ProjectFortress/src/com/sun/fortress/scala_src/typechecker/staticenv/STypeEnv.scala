@@ -295,7 +295,8 @@ object STypeEnv extends StaticEnvCompanion[Type] {
     // Collect all bindings found among all these functions.
     functions.flatMap { nameAndFunctions =>
       val (f, fnsSet) = nameAndFunctions
-      val fns = fnsSet.toList
+      // In the order of their declarations: the set's own is by identity hashes, which depend on all that the JVM did.
+      val fns = if (fnsSet.size < 2) fnsSet.toList else fnsSet.toList.sortWith(declaredBefore(_, _))
 
       // Create the binding for each overloading of the function named f.
       val unambiguousBindings = fns.map { fn =>
