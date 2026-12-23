@@ -479,6 +479,14 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
       }
     }
 
+  /**
+   * Whether an answer's types, references and static arguments are well-formed in this scope, for a
+   * question's `keeps`: no answer is kept that holds an ill-formed one, since TypeWellFormedChecker
+   * refuses each call that made such a type, and tells the calls apart by the type's node.
+   */
+  def wellFormed(parts: List[Any]): Boolean =
+    new TypeWellFormedChecker(traits.current, traits.globalEnv, this).accepts(parts)
+
   /** The answer of a judgement on two types, as the no-less-specific order of coercions is, kept by its name and the types. */
   def answered(judgement: String, x: Type, y: Type)(compute: => Boolean): Boolean =
     kept[_root_.java.lang.Boolean]((judgement, x, y), _ => true)(compute).booleanValue

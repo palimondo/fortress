@@ -1,0 +1,25 @@
+(* An ill-formed type that a call makes is refused at each call that makes it, also where two calls are alike: a call of a function,
+   of a method whose receiver fixes the size, and a constructor taken as a value. *)
+component IllFormedAtEachAlikeCall
+export Executable
+
+object Size[\nat n\]() end
+value object Word[\nat b\](d: ZZ32) where { b <= 4 } end
+trait Source[\nat b\]
+  word(): Word[\b\]
+end
+
+wordOf[\nat b\](s: Size[\b\]): Word[\b\] = Word[\b\](1)
+
+f(s: Size[\9\], p: Source[\9\]): () = do
+  a = wordOf(s)
+  b = wordOf(s)
+  c = p.word()
+  d = p.word()
+  g = Word[\9\]
+  h = Word[\9\]
+end
+
+run(): () = ()
+
+end

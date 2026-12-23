@@ -116,6 +116,24 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
     errors
   }
 
+  /**
+   * Whether the walk finds no fault in the types, references and static arguments of an answer that
+   * may be given to several calls (TypeAnalyzer.wellFormed). An arrow's own static parameters are in
+   * scope in it, and a size stands alone here, so it is held to the values of both kinds.
+   */
+  def accepts(parts: List[Any]): Boolean = {
+    parts.foreach {
+      case size: IntArg => List(SKindNat(), SKindInt()).foreach(k => sizeOutOfRange(size, List(k)).foreach(error(_, size)))
+      case arrow: ArrowType =>
+        val outer = analyzer
+        analyzer = outer.extend(STypesUtil.getStaticParams(arrow), STypesUtil.getWhere(arrow))
+        walk(arrow)
+        analyzer = outer
+      case part => walk(part)
+    }
+    errors.isEmpty && moved.isEmpty
+  }
+
   // An error on n is reported at n. Where n lies outside the nearest expression the walk is
   // in, as a call's type keeps the spans of the callee's declared type, and n is not
   // ill-formed where it is written, the error is reported at an expression instead: at the
@@ -346,6 +364,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case _:AnyType => // OK
       case _:BottomType => // OK
       case t@SVarType(_, name, _) =>
+      analyzer.traits.readContext()
       if ( ! analyzer.env.contains(name) )
         error("Unbound type: " + name, t)
       case t@STraitSelfType(_, named, tys) => walk(named); tys.foreach(walk)
@@ -432,7 +451,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case _:DimBase => // OK
       case a:IntArg =>
         sizeOutOfRange(a, Nil).foreach(m => error("Ill-formed static argument: " + a + "\n    " + m, a))
-      case SFunctionalRef(_, args, _, name, _, _, newOverloadings, _, schema) if !args.isEmpty =>
+      case fn@SFunctionalRef(_, args, _, name, _, _, newOverloadings, _, schema) if !args.isEmpty =>
         val schemas = newOverloadings.flatMap(o => toOption(o.getSchema).toList) ++ schema.toList
         // A coercion generic over a numeral's four numbers takes them at any size (P-174).
         val numeral = schemas.exists { case a: ArrowType => Types.isNumeralType(a.getDomain); case _ => false }
@@ -441,11 +460,7 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
         if (schemas.isEmpty) sizesReadAsValues(name, args)
         // A constructor's reference is a use of its object's type, also where
         // it is passed as a value.
-        newOverloadings.foreach {
-          case o@SOverloading(_, _, _, Some(a: ArrowType), _)
-            if a.getInfo.getStaticParams.isEmpty && STypesUtil.isConstructor(o)(analyzer) => walk(a.getRange)
-          case _ =>
-        }
+        STypesUtil.constructedTypes(fn.asInstanceOf[FunctionalRef])(analyzer).foreach(walk)
       case SFunctionalRef(_, args, _, _, _, _, _, _, _) =>
         // Only the static arguments are written at the reference site.  The two
         // overloading lists and the overloading type are assembled by overload

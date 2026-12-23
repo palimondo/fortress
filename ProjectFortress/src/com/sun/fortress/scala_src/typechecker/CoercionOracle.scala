@@ -395,7 +395,7 @@ class CoercionOracle(traits: TraitTable,
         // The function that the coercion calls depends on the two types alone, but for the place of
         // its reference, and is found once; where the coercions tie, each argument signals the tie.
         var tied = false
-        val fn = analyzer.kept[FnRef](("coercion", t, u), _ => !tied) {
+        val fn = analyzer.kept[FnRef](("coercion", t, u), fn => !tied && analyzer.wellFormed(List(fn))) {
           coercionFunction(t, u, maybeArg, tie => { tied = true; errors.signal(tie, arg) }).get.get
         }
         val span = NU.getSpan(arg)
@@ -426,7 +426,8 @@ class CoercionOracle(traits: TraitTable,
       (s.getFileName, s.getBegin.getLine, s.getBegin.column)
     }
     lazy val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
-    val coercionsAndArgs = analyzer.kept[List[(Coercion, ArrowType, List[StaticArg], ArrowType)]](("coercions", t, u), _ => true) {
+    val coercionsAndArgs = analyzer.kept[List[(Coercion, ArrowType, List[StaticArg], ArrowType)]](("coercions", t, u),
+        cs => analyzer.wellFormed(cs.flatMap(_._3))) {
       allLiftedCoercions flatMap { liftedCoercion =>
         inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
           (liftedCoercion._1,

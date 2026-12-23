@@ -31,7 +31,7 @@ import com.sun.fortress.scala_src.useful.Iterators._
 import scala.collection.mutable.HashSet
 import scala.collection.mutable.Set
 
-class TraitTable(current: CompilationUnitIndex, globalEnv: GlobalEnvironment) extends Iterable[TypeConsIndex] {
+class TraitTable(val current: CompilationUnitIndex, val globalEnv: GlobalEnvironment) extends Iterable[TypeConsIndex] {
   // Memos for typeCons and declaredTypeCons, sound while both depend on nothing but this table and
   // the name (its api and its text; a span takes no part in a lookup): the indices' maps of types
   // do not change once built.

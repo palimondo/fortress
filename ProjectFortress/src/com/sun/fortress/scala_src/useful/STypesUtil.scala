@@ -494,6 +494,13 @@ object STypesUtil {
     case _ => false
   }
 
+  /** The object types that a reference uses: those that its constructors make, at their static arguments. */
+  def constructedTypes(fn: FunctionalRef)(implicit analyzer: TypeAnalyzer): List[Type] =
+    toListFromImmutable(fn.getNewOverloadings).flatMap(o => toOption(o.getType) match {
+      case Some(a: ArrowType) if getStaticParams(a).isEmpty && isConstructor(o) => Some(a.getRange)
+      case _ => None
+    })
+
   /**
    * Return an identical type but with the given static params removed from it,
    * and its where clause dropped. With keepConditions, its where clause keeps
@@ -1335,7 +1342,8 @@ object STypesUtil {
 
     // Do the inference, the method's own static params renamed apart from the
     // receiver's static args: once for the calls whose receivers have one type.
-    analyzer.kept[Option[(ArrowType, List[StaticArg])]](("lifted", fnType, receiver, mOps), _ => true) {
+    analyzer.kept[Option[(ArrowType, List[StaticArg])]](("lifted", fnType, receiver, mOps),
+        _.forall { case (arrow, sargs) => analyzer.wellFormed(arrow :: sargs) }) {
       inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
     }
   }
@@ -1562,7 +1570,8 @@ object STypesUtil {
           if (skipOverloads) filtered
           else withOverloadingsOf(fn, analyzer.kept[FunctionalRef](
                  ("applicand", toListFromImmutable(fn.getNewOverloadings),
-                  candidates.map(c => (c.arrow, c.sargs, c.overloading)), assumed), _ => true)(filtered))
+                  candidates.map(c => (c.arrow, c.sargs, c.overloading)), assumed),
+                 ref => analyzer.wellFormed(constructedTypes(ref)))(filtered))
 
         // Add in the filtered overloadings, the inferred static args,
         // and the statically most applicable arrow to the fn.

@@ -1163,8 +1163,9 @@ trait Functionals { self: STypeChecker with Common =>
    * The choice among the question's declarations, made once for the questions of
    * one shape (QuestionShape) in this check of the unit, those whose answer reads
    * the static parameters or conditions in scope in that scope alone. The choice
-   * is made each time where it signals a tie among a type's coercions, or reads an
-   * argument as it is written, and where an argument has no shape (shapeOf).
+   * is made each time where it signals a tie among a type's coercions, reads an
+   * argument as it is written, or makes an ill-formed type (TypeAnalyzer.wellFormed),
+   * and where an argument has no shape (shapeOf).
    */
   private def keptChoice(question: CallQuestion, iargs: List[Expr])
                         (implicit errorFactory: ApplicationErrorFactory): Choice = {
@@ -1179,7 +1180,7 @@ trait Functionals { self: STypeChecker with Common =>
         def answer = analyzer.kept[KeptChoice](shape, _ ne NotKept) {
           val (choice, ofShape) = made
           first = Some(choice)
-          if (ofShape) KeptChoice.of(question, choice) else NotKept
+          if (ofShape && analyzer.wellFormed(KeptChoice.madeBy(choice))) KeptChoice.of(question, choice) else NotKept
         }
         val given = shape.withoutNumerals match {
           case None => answer
@@ -2237,7 +2238,9 @@ trait Functionals { self: STypeChecker with Common =>
       // declarations (declaredBefore), are made once for the references to the
       // same declarations.
       instantiatedReference(fn, checkedOverloadings, expected).getOrElse {
-        val typed = analyzer.kept[FunctionalRef](("reference", checkedOverloadings), _ => true) {
+        // Written static arguments make types, which are refused at each reference that makes them.
+        def formed = sargs.isEmpty || analyzer.wellFormed(checkedOverloadings.map(_.getType.unwrap))
+        val typed = analyzer.kept[FunctionalRef](("reference", checkedOverloadings), _ => formed) {
           val byPlace = checkedOverloadings.sortWith(declaredBefore)
           addType(addOverloadings(addOverloadings(fn, byPlace, false), checkedOverloadings, true),
                   NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]

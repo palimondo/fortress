@@ -152,6 +152,14 @@ object KeptChoice {
     case refusal => KeptRefusal(refusal)
   }
 
+  /** The types, references and static arguments that the choice makes and that the checked call then holds. */
+  def madeBy(choice: Choice): List[Any] = choice match {
+    case Chosen(best :: _, callType) =>
+      callType :: best.arrow :: best.sargs ++
+        best.args.collect { case c: TraitCoercionInvocation => List(c.getToType, c.getCoercionFn) }.flatten
+    case _ => Nil
+  }
+
   /** The coercion of another argument of the same shape: the same coercion, at that argument's place. */
   def convertedAt(c: TraitCoercionInvocation, e: Expr): TraitCoercionInvocation = {
     val span = NU.getSpan(e)
