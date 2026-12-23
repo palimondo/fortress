@@ -180,7 +180,7 @@ The draft called a repair known where a run shows its cause and the place is nam
 
 ### The rehearsal, before run 1's launch
 
-**Done on 23 December,** but for step 7's list and the workflow's tools, points 4 and 6, which run now. The report: `evidence/climb-batch-44-rehearsal.md`; the patches that the rungs apply are in the folder beside it. The four places of point 3 hold, but for one count, which nobody gave back after a check in the midst of a compile: C's ninth patch repairs it. Its brief was:
+**Done on 23 December,** but for the last of the workflow's tools, point 6, which runs now. Step 7's list passes whole (rung J's section). The report: `evidence/climb-batch-44-rehearsal.md`; the patches that the rungs apply are in the folder beside it. The four places of point 3 hold, but for one count, which nobody gave back after a check in the midst of a compile: C's ninth patch repairs it. Its brief was:
 
 One worker, on one tree seeded from the base build. Its reason: C, J and D each change what the compiler remembers, and each was tried without the other two. It gives back patches that a rung can apply alone, and the text for the open places of this record.
 
@@ -198,9 +198,9 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 
 ### Before the launch of run 1
 
-1. The one open place filled, in J's section, between two @@ signs: the result of step 7's list on the rehearsal's tree.
+1. The open places filled: done, none is left.
 2. The final reports are on main, with their patches: of the caches' comparison, of the checker's series and of J's proof.
-3. The rehearsal's last two points, 4 and 6.
+3. The rehearsal's last point, 6.
 4. The Fable review of this record, `evidence/climb-batch-44-fable-review.md`. Its changes are in.
 5. The class check (section 4) on `main`. Its worker writes it now, outside the runs.
 6. The base build, the seed, the disk (8.5 GB free for three rungs), the check-ins, and the block by the three commands above: the manual, steps 1 to 6.
@@ -216,10 +216,10 @@ One worker, on one tree seeded from the base build. Its reason: C, J and D each 
 
 ### The gate, and what it should show
 
-**Run 1** against climb batch 43's (`compile-ladder/climb-batch-43/gate/`): 4,582 tests, none failing; 72 atomic runs; the checker's count 0 and the distance 0, no crash; step 7's 495 programs.
+**Run 1** against climb batch 43's (`compile-ladder/climb-batch-43/gate/`): 4,582 tests, none failing; 72 atomic runs; the checker's count 0 and the distance 0, no crash; step 7's 496 programs, the 495 of that gate and `tests/IntSemanticsRungI.fss`, which joined there.
 
 - `testFast` gains the classes named under the rehearsal and loses none. It starts the one library's track first.
-- Step 7 runs by J's driver, about 15 minutes. A line `SLOW` is new: it names a compile of more than 60 seconds. None is expected, since `RationalTest` stood at 34, and D brings it far below.
+- Step 7 runs by J's driver, about 15 minutes. A line `SLOW` is new: it names a compile of more than 60 seconds. None is expected: `RationalTest`, which stood at 34, compiled in 7 on the rehearsal's tree.
 - The incremental library equals the one from nothing.
 
 **Run 2** against run 1's. The tests grow. An expected failure that is promoted under a compiled folder may take its companion `...Link.test` with it, so a class can count one test less than before; the rung's report names the test that holds the assertion now, and the gate's judge reads it there. Step 7's list gains the programs that the rungs add, `tests/ArrayElementAlgebra.fss` among them. No program leaves it. A new row of the checker's count is most likely F's or A's refusal at a declaration of the library, and then that step should not have been on the branch.
@@ -275,7 +275,9 @@ The tests are in the patches: `repository/ComponentStoreJUTest`, 23 methods, and
 
 **Already shown.** Each leak's test red on the code before and green after it. The driver tried with a time limit, a full heap, a kill and a stack overflow: the program that was compiling fails, and the others go on. The whole list of step 7, compiled in one JVM in the list's order, in one JVM in the reverse order, and in a JVM for each: every exit code, every message, each of the 4,663 files of the 431 jars and every analyzed tree the same. The step itself ran once by the new driver, on a machine under load: 495 verdicts as they were, and one time-out, `CrossComponentDispatchWalk` in its link, which passes alone. BUILT.md, "The proof", has the numbers. On the rehearsal's tree, with C and D on it, and on main alone: `NeighbourCompilesJUTest` 10 and `SiblingFolderJUTest` 1 pass, and no class file of either library changes.
 
-**Checks left.** The whole list of step 7 by this driver with C and D under it, where a component's jar is a link: @@ the result; it runs now, in the rehearsal @@. No program can show the order of testFast's tracks: the gate's log does.
+The whole step 7 ran there once by this driver, with C and D under it, where a component's jar is a link: all 496 programs of the list pass, the last landed gate's 495 and `tests/IntSemanticsRungI.fss`, which joined there, with no line `SLOW`, `JVM-ENDED` or `COMPILER-JVM-FAILED`. It took 988 s at a load of 15 to 20; one JVM compiled 494 of the programs in 256 s, in at most 1,580 MiB.
+
+**Checks left.** None. No program can show the order of testFast's tracks: the gate's log does.
 
 **Points to report.** A kept thing that a neighbour could still see, beyond BUILT.md's section "What stays from one compile to the next, and why it is right". A verdict of the last step that differs between the two drivers.
 
