@@ -105,7 +105,7 @@ QUERY is one of:
   positions-titles:, positions-titles:HEADING
                          the same for POSITIONS.md; a ## section's titles
                          include those of the ### sections inside it
-  index:WORDS            the INDEX.md lines that hold every one of WORDS (at most 10)
+  index:WORDS            the INDEX.md lines that hold every one of WORDS, the newest first (at most 10)
   ledger:ROW             row ROW of the gap ledger, whole, under its section and
                          the table's header
   ledger-find:WORDS      one line for each gap ledger row that holds every one of
@@ -953,11 +953,11 @@ def main(argv):
             if not hits:
                 f.bad, f.missing = True, 'no INDEX.md line holds every word'
             else:
-                shown = hits[:INDEX_LINES]
+                shown = hits[::-1][:INDEX_LINES]     # new notes get their line near the file's end, so the newest come first
                 ctx = '== %s, the lines holding "%s"%s' % (rec.rel(rec.index), q[len('index:'):].strip(),
                                                            '' if len(hits) <= INDEX_LINES else ' (%d of %d)' % (len(shown), len(hits)))
                 f.blocks.append((ctx, '\n'.join('%d: %s' % (n, ln) for n, ln in shown)))
-                f.where = '%d INDEX.md lines%s' % (len(hits), '' if len(hits) <= INDEX_LINES else ', the first %d printed' % INDEX_LINES)
+                f.where = '%d INDEX.md lines%s' % (len(hits), '' if len(hits) <= INDEX_LINES else ', the newest %d printed, newest first' % INDEX_LINES)
         elif q.startswith('ledger:'):
             f = Found(q)
             want = q[len('ledger:'):].strip()
