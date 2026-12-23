@@ -71,7 +71,9 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
     sa.subtypeED(fd, gd)
   }
 
-  def equiv(fa: ArrowType, ga: ArrowType): Boolean = lteq(fa, ga) && lteq(ga, fa)
+  // An answer below a domain without static parameters needs no inference, so it is asked first.
+  def equiv(fa: ArrowType, ga: ArrowType): Boolean =
+    if (getStaticParams(ga).isEmpty) lteq(fa, ga) && lteq(ga, fa) else lteq(ga, fa) && lteq(fa, ga)
 
   // Checks the return type rule
   def satisfiesReturnTypeRule(f: Functional, g: Functional): Boolean = {
@@ -81,6 +83,12 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   }
 
   def satisfiesReturnTypeRule(x: ArrowType, y: ArrowType): Boolean =
+    // The rule asks something of y's return type only where x's domain is below an instance of
+    // y's: without static parameters, where x is the more specific, which lteq answers from its memo.
+    if (getStaticParams(x).isEmpty && getStaticParams(y).isEmpty && !lteq(x, y)) true
+    else ta.answered("returnTypeRule", x, y)(returnTypeRuleHolds(x, y))
+
+  private def returnTypeRuleHolds(x: ArrowType, y: ArrowType): Boolean =
     (alphaRenameTypeSchema(x, ta.extend(toList(x.getInfo.getStaticParams), None).env),
      alphaRenameTypeSchema(y, ta.extend(toList(y.getInfo.getStaticParams), None).env)) match {
       case (fa@SArrowType(STypeInfo(s1, p1, sp1, w1), d1, r1, e1, i1, m1), 

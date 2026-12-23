@@ -534,6 +534,7 @@ object STypesUtil {
    * ToDo: Handle where clauses
    */
   def insertStaticParams(typ: Type, sparams: List[StaticParam]): Type = {
+    if (sparams.isEmpty && getStaticParams(typ).isEmpty) return typ
     var inserted = false
     // A walker that adds static params to the outermost type info
     object paramWalker extends Walker {
@@ -1131,6 +1132,9 @@ object STypesUtil {
   def inferStaticParams(fnType: ArrowType,
     argType: Type,
     context: Option[Type])(implicit analyzer: TypeAnalyzer): Option[(ArrowType, List[StaticArg])] = {
+
+    // With no static parameter to infer, an argument type that is not the domain's fits nowhere.
+    if (getStaticParams(fnType).forall(_.isLifted) && checkSubtype(argType, fnType.getDomain) == False) return None
 
     // Builds a constraint given the arrow with inference variables.
     def makeConstraint(infArrow: ArrowType, map: Map[Op, Op]): CFormula = {

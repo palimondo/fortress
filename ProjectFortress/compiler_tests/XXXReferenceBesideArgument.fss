@@ -1,0 +1,23 @@
+(* A reference to a name with a generic declaration passes where a plain declaration has the parameter's arrow type, beside another argument as alone (inference.tex, section "The Static Arguments of a Call"). *)
+component XXXReferenceBesideArgument
+export Executable
+
+trait Shape end
+trait Round extends Shape excludes { Flat } end
+trait Flat extends Shape end
+object Ball extends Round end
+
+name(x: Shape): String = "shape"
+name(x: Round): String = "round"
+name[\T extends Flat\](x: T): String = "flat"
+
+alone(f: Shape -> String): String = f(Ball)
+beside(f: Shape -> String, x: Shape): String = f(x)
+
+run(): () = do
+  assert(alone(name), "round", "the reference as the one argument")
+  assert(beside(name, Ball), "round", "the reference beside another argument")
+  println("PASS")
+end
+
+end

@@ -453,6 +453,34 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
       }
     }
 
+  // The answers of a judgement on two types that is built on this analyzer's questions alone, as
+  // the no-less-specific order of coercions is, by the judgement's name and the two types: an
+  // answer is kept as dExc's is, marked if its computation read the context, shared through the
+  // trait table if it read none, and not kept if the computation opened a size.
+  private final val cacheAnswers = ProjectProperties.getBoolean("fortress.analyzer.answers.cache", true)
+  private val answersMemo = new scala.collection.mutable.HashMap[(String, Type, Type), (Boolean, Boolean)]()
+
+  def answered(judgement: String, x: Type, y: Type)(compute: => Boolean): Boolean =
+    if (!cacheAnswers) compute
+    else {
+      val question = (judgement, x, y)
+      answersMemo.get(question) match {
+        case Some((v, contextual)) => if (contextual) traits.readContext(); v
+        case None => traits.sharedAnswer(question) match {
+          case null =>
+            val before = traits.contextReads
+            val opened = openedSizeCount
+            val result = compute
+            if (openedSizeCount == opened) {
+              if (traits.contextReads != before) answersMemo += (question -> (result, true))
+              else traits.shareAnswer(question, result)
+            }
+            result
+          case shared => shared.booleanValue
+        }
+      }
+    }
+
   /*
    * Given two types x and y this method computes the constraints
    * under which x and y do not exclude one another. For example if

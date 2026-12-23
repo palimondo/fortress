@@ -133,8 +133,8 @@ object SExprUtil {
       case SOverloading(_, _, _, typ, schma) => (schma.get)
     }
     val tsa = new TypeSchemaAnalyzer()
-    val ityps = tsa.duplicateFreeIntersection(typs)
-    val ischms = tsa.duplicateFreeIntersection(schms)
+    lazy val ityps = tsa.duplicateFreeIntersection(typs)
+    lazy val ischms = tsa.duplicateFreeIntersection(schms)
     if (skipOverloads) 
     fnRef match {
       case SFnRef(a, b, c, d, e, f, _, g, h) => SFnRef(a, b, c, d, e, f, overs, g, h)

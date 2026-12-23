@@ -180,4 +180,19 @@ class TypeSchemaAnalyzerJUTest extends TestCase {
                  tsa.equivalentED(reducedMeet, expectedMeet))
     }
   }
+
+  /** A type is compared only with the types of its outline, not with every type before it. */
+  def testRemoveDuplicatesComparesOnlyTypesOfOneOutline() = {
+    class CountingAnalyzer extends TypeSchemaAnalyzer()(basicTsa.ta) {
+      var comparisons = 0
+      override def syntacticEq(s: Type, t: Type): Boolean = { comparisons += 1; super.syntacticEq(s, t) }
+    }
+    val tsa = new CountingAnalyzer
+    val names = List("Aa", "Bb", "Zz", "String")
+    def written(): List[Type] = for (l <- names; r <- names) yield typeSchema("(%s, %s) -> Aa".format(l, r))
+    val ts = written()
+    assertEquals("each type is kept once, in its place", ts, tsa.removeDuplicates(ts ++ written()))
+    assertTrue("%d types of %d outlines take %d comparisons".format(2 * ts.size, ts.size, tsa.comparisons),
+               tsa.comparisons <= ts.size)
+  }
 }

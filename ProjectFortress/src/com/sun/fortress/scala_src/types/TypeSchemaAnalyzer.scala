@@ -87,19 +87,10 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
           t
   }
 
-  private val subtypeUAMemo = new scala.collection.mutable.HashMap[(ArrowType, ArrowType), Boolean]()
-    
   def subtypeUA(x: ArrowType, y: ArrowType): Boolean = {
      val rval = if (x == y)
            true
-         else if (cacheSchemaSubtypes)
-           subtypeUAMemo.get((x, y)) match {
-            case Some(v) => v
-            case _ => 
-              val result = subtypeUAInner(x,y)
-              subtypeUAMemo += ((x, y) -> result)
-              result
-           }
+         else if (cacheSchemaSubtypes) ta.answered("subtypeUA", x, y)(subtypeUAInner(x, y))
          else subtypeUAInner(x,y)
      rval
   }
@@ -145,25 +136,21 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
     case (s, t) => ta.lteq(s, t)
   }}
   
-  private val subtypeEDMemo = new scala.collection.mutable.HashMap[(Type, Type), Boolean]()
-    
   def subtypeED(x: Type, y: Type): Boolean = {
      val rval = if (x == y)
            true
-         else if (cacheSchemaSubtypes)
-           subtypeEDMemo.get((x, y)) match {
-            case Some(v) => v
-            case _ => 
-              val result = subtypeEDInner(x,y)
-              subtypeEDMemo += ((x, y) -> result)
-              result
-           }
+         else if (cacheSchemaSubtypes) ta.answered("subtypeED", x, y)(subtypeEDInner(x, y))
          else subtypeEDInner(x,y)
      rval
   }
 
   // Subtyping for existential domains
-  private def subtypeEDInner(s: Type, t: Type) = {
+  private def subtypeEDInner(s: Type, t: Type): Boolean =
+    // Without static parameters the two are types, and this is subtyping.
+    if (getStaticParams(s).isEmpty && getStaticParams(t).isEmpty && getWhere(s).isEmpty && getWhere(t).isEmpty) ta.lteq(s, t)
+    else subtypeEDGeneric(s, t)
+
+  private def subtypeEDGeneric(s: Type, t: Type): Boolean = {
     val arn1 = alphaRenameTypeSchema(s, ta.env)
     val arn2 = alphaRenameTypeSchema(t, ta.env)
     val tsa1 = this.extend(getStaticParams(arn1), getWhere(arn1))
@@ -286,6 +273,10 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
    */
   protected def syntacticEqGeneric(s: Type, t: Type): Boolean = {
     
+    // A lifted static param of t stays in t's instance below, and the type of s that the
+    // instance is compared with has none, so the two differ.
+    if (getStaticParams(t).exists(_.isLifted)) return false
+
     // Extract out the explicit static params of each.
     // TODO: What to do about lifted static params?
     val s_sp = getStaticParams(s).filterNot(_.isLifted)
@@ -328,10 +319,34 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
    * every other type.
    */
   def removeDuplicates(ts: List[Type]): List[Type] = ts match {
-    case Nil => Nil
-    case t :: rest =>
-      val restMinusTs = rest.filterNot(s => syntacticEq(t, s))
-      t :: removeDuplicates(restMinusTs)
+    case Nil | List(_) => ts
+    case _ =>
+      // Two syntactically equivalent types have one outline, so a type is compared only with
+      // the kept types of its outline, not with every type before it.
+      val kept = new scala.collection.mutable.HashMap[Int, List[Type]]()
+      ts.filter { s =>
+        val o = outline(s)
+        val alike = kept.getOrElse(o, Nil)
+        if (alike.exists(t => syntacticEq(t, s))) false
+        else { kept(o) = alike :+ s ; true }
+      }
+  }
+
+  /* A number that depends only on what syntacticEq compares and no renaming of static
+   * parameters changes: the names of t's traits and the shape in which t holds them, with
+   * every variable, every static argument other than a type and every other kind of type
+   * read alike. */
+  private def outline(t: Type): Int = {
+    def all(ts: List[Type]) = ts.foldLeft(ts.size)((h, x) => 31 * h + outline(x))
+    t match {
+      case STraitType(_, n, args, _) =>
+        args.foldLeft(n.getText.hashCode)((h, a) => 31 * h + (a match {
+          case STypeArg(_, _, x) => outline(x)
+          case _ => 1 }))
+      case STupleType(_, es, vt, _) => 31 * all(es) + all(vt.toList)
+      case SArrowType(_, d, r, _, _, _) => 37 * outline(d) + outline(r)
+      case _ => 7
+    }
   }
   
   /** Remove syntactically equivalent duplicates and take the intersection. */
@@ -569,11 +584,9 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
   /* The meet of two existential domains, renamed apart and not reduced, is empty by
    * emptyWithBounds. Neither domain having static parameters, it is not. An answer is
    * reused for the same two domains in this analyzer, as subtypeED's is. */
-  private val meetEmptyWithBoundsMemo = new scala.collection.mutable.HashMap[(Type, Type), Boolean]()
-
   def meetEmptyWithBounds(x: Type, y: Type): Boolean =
     if (getStaticParams(x).isEmpty && getStaticParams(y).isEmpty) false
-    else if (cacheSchemaSubtypes) meetEmptyWithBoundsMemo.getOrElseUpdate((x, y), meetEmptyWithBoundsInner(x, y))
+    else if (cacheSchemaSubtypes) ta.answered("meetEmptyWithBounds", x, y)(meetEmptyWithBoundsInner(x, y))
     else meetEmptyWithBoundsInner(x, y)
 
   private def meetEmptyWithBoundsInner(x: Type, y: Type): Boolean = {
