@@ -43,7 +43,7 @@ The first three decide the most. The others are in the order of what waits on th
 - *The case.* `SEQV` asks whether two values are the very same. `n = 7` is `true`. `n SEQV 7` is `false`, since the 7 there is a `ZZ32`.
 - *What decides it.* The second way of the numeral rule that you took says that a value counts only where the declaration takes both at one type. `SEQV` takes both at `Any`, which is one type but tells the number nothing.
 - *Mine.* `false`: it follows the way that you chose, and `SEQV` is not the comparison that a program uses.
-- *What waits.* Nothing. A patch for `true` exists on the first way, +45 -18, and would have to be made again.
+- *What waits.* Nothing. A patch for `true` exists, made on the way that you chose, and applies on the landed tree: `perf-probes/generic-equals/7-any-is-one-type.patch`, +94 -30. Item 713 holds what it changes and costs.
 
 **7. Is a computed constant a number for your own type too?** (711, its first half)
 - *The case.* `x: ZZ128 = 3 + 4` for a program's own `ZZ128` is refused compiled, where the type takes a written 7. And `2^100` cannot reach `ZZ128` at all.
