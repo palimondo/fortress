@@ -1,76 +1,61 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Rewritten whole only before a compaction or a clear (coordinator SKILL.md, "The boot"), and pushed; this one was written by a copy of the coordinator at the curator's order to compact, 19:27 UTC on 2026-12-23. The note before this one: `git show HEAD~1:explorations/coordinator/BOOT.md` at this note's commit. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Rewritten whole only before a compaction or a clear (coordinator SKILL.md, "The boot"), and pushed; this one was written by a copy of the coordinator at 22:45 UTC on 2026-12-23, when the curator proposed to compact, with a batch running. The note before this one: `git show HEAD~1:explorations/coordinator/BOOT.md` at this note's commit. -->
 
 # Boot note
 
-**Climb batch 44's run 1 is launched, about 21:35 UTC on 2026-12-23** (rungs C, J and D; base build `/home/user/fortress-base44`). The run's ID and the check-ins' IDs: `/tmp/claude-0/s/942566632896/scratchpad/batch44/checkins.txt`. What stands below is the state before the launch: of its list "In flight" everything has ended, and of its "road to the launch" points 1 to 5 are done. Load `references/batch.md` and read its "While it runs".
+**State at 22:45 UTC on 2026-12-23** (23:45 his time, CET). **Climb batch 44's run 1 runs since 21:30 UTC.** Load `references/batch.md`, "While it runs", before anything about it.
 
-- The record, `CLIMB-BATCH-44.md`, holds what the run does, "Decided without you", and "Between the two runs". The planner is `af6edbbbdeb51869c` (resumable). Run 2's sections have no open place; its finished patches are tried once more on run 1's landed tree before its launch.
-- The rehearsal, `evidence/climb-batch-44-rehearsal.md`, by `a68fc94d21907bf9f` (tree `fortress-rehearsal`). At the launch its last point still ran: the workflow's tools on a real tree. If it mends a tool on `main`, that must be before the gather.
-- The class-link tool, once rung L: `aa993864a4bcc782d`, `explorations/coordinator/tools/link-check/`; after the gate it is run over the jars that the gate keeps.
-- `=` where no type takes both sides: taken, the exact value, for run 2's rung B.
-- After run 2's landing: the reports of skill changes and the points for him (`HELD.md`, "Reports of skill changes"); two points for the skill writer in the scratch folder's `skill-task-next.md`.
+`<scratchpad>` below is `/tmp/claude-0/s/942566632896/scratchpad`.
 
-**State at 19:30 UTC on 2026-12-23** (20:30 his time, CET). No batch runs. Climb batch 43 is closed with its run 1. The planning of climb batch 44 is under way, and **its launch has his go.**
+## What runs
 
-## The go: nothing more is asked of him
+1. **Run 1:** rungs C (the disk caches as the team's store), J (nothing of one compile reaches the next; the gate's last step in one JVM) and D (the checker's kept choices). Run `wf_74279671-fdb`, task `wy189f3n1`; launch commit and base `5f8704a9443d7a59db4107267274f57af37d463f`; `baseBuild` `/home/user/fortress-base44`. At 22:44 UTC C and J were done and at their skeptics, D still at work. About 3 hours by the record, so until about 00:30 UTC.
+   - Look at it with `<scratchpad>/batch44/check.sh wf_74279671-fdb`: the agents, the machine, the backup, the main tree.
+   - From the gather's start until the push, nothing changes in the main tree, this note included.
+   - If it stopped: the manual, `climb-batch-workflow.md`, "A resume": `resumeFromRunId`, the script of the launch commit, the same `base` and `baseBuild` to the letter.
+2. **`af65083774b047386`** (Agent tool, Opus) fits run 2's finished patches onto run 1's tree, `/home/user/fortress-rehearsal`. Committed: `dfc2dc2f93`, `evidence/climb-batch-44-run-2-patches/`. What is left: the build with all of them, both libraries, their tests, and what two of them do to each other. If the gather has started when it ends, its last commit stays on `wip/run-2-patches`.
 
-- 19:06, "Yes.": the contents of climb batch 44. One batch, two runs. **Run 1, the finished pieces:** the disk caches, the checker's speed, the gate's last step in one JVM with the compiler's leaks and R-1668, and the tool that finds compiled calls that lead nowhere. **Run 2, on run 1's landed tree:** about ten repairs with a known cause. The compiler's clean-up is the batch after it, then the unboxing.
-- 19:19: "Prep this on your own and you have my go for lunch [launch] after table [Fable] review."
-- 19:25: "You have my go for launch of that batch, okay? I don't need now to have my word everywhere."
+## When run 1 has landed
 
-The go covers both runs and the time between them. **No question to him before the launch or during the runs,** save for something that cannot be undone or that goes against his word. The coordinator takes each open choice itself, by the team's text and his principles, and lists it in the launch message. He is away from the keyboard since 19:15.
+1. The landing's steps of `references/batch.md` that cannot wait: the tasks swept, one Opus review of the landed changes against the decisions on record. The record-landing workflow runs **once, after run 2,** for climb batch 44 and for climb batch 43's run 1 (`climb-batch-43/RECORD.md`, "Left for the coordinator"); items 713 and 714 close with it.
+2. `<scratchpad>/batch44/between-runs.md` (my list) and the record's "Between the two runs": the skills' sentences that the store makes false, rung M's wider R-1495, the class check over the gate's jars, the manual's two points, worktrees that can go.
+3. Run 2 by the manual's "Before the launch": a new base build on the landed tree, `gen44.py --run 2`, `check44.js --run 2 --write`, the scenarios, `update.py --running 44b --rungs 10`, the launch commit, check-ins, the launch. It has no open place. Its planner is `af6edbbbdeb51869c` (resumable; it owns `CLIMB-BATCH-44.md`).
+4. One short message to him: run 1 landed, with what the gate showed, and that run 2 runs. If a run fails or does not land, that goes to him at once.
 
-**`=` is finished for him. Never put it to him again.** His rule landed that morning (`82a6177fb4`, climb batch 43's run 1). One corner is left, an integer beside a float with no conversion (item 714), and it is the coordinator's.
+**The go covers both runs.** 19:19 UTC: "Prep this on your own and you have my go for lunch [launch] after table [Fable] review." 19:25: "You have my go for launch of that batch, okay? I don't need now to have my word everywhere." So no question to him before or between the runs, save for something that cannot be undone or goes against his word.
+
+## Decided: ask nobody again
+
+- **The caches:** the team's store, extended by the two things that only our repair had.
+- **`=` where no type holds both numbers** (item 714): the exact value, patch 8, in run 2's rung B; the refusal that the study recommends stays possible later.
+- **A linked program** keeps its library until it is linked or compiled again.
+- **`n SEQV 7`** is `true`, with the exception for a varargs parameter.
+- **Rung B's step on a program's own type as a shift count or exponent** left the batch: what `AnyIntegral` should declare is a judgement for a later planning.
+- **Rung L** landed as a tool, `explorations/coordinator/tools/link-check/` (`bce84fadd4`), with five new rows, R-1694 to R-1698.
+- He was told all of "Decided without you" in the launch message of 21:3x UTC, and has turned nothing round.
+
+**His question of 22:4x UTC: "run 1 had only 3 rungs?!"** Right: when L left the run, the coordinator put no other rung in its place. E and K, whole, share no file with C, J and D; so do B's library half and W's half of the interpreter. In run 2 they stay where they are: a running batch gains no rung.
 
 ## How to answer him
 
-He is worn out by questions that were settled: "This is stressing me out" (19:25); "But didn't it already land? Like, why are we talking about this?" (19:26); "WTF. … you are really stupid in the dumb zone" (19:27); "I don't know what should I look at" (19:00).
+He came back at about 22:36 UTC, awake, in a good mood. Earlier today settled matters put to him again wore him out (`HELD.md`, "For analysis").
 
-- One or two lines, plain words. Nothing that needs his word.
-- **Before a sentence calls something open, look whether it landed on `main` or stands in POSITIONS or `HELD.md`.** Name a leftover as a leftover, and settle it.
-- Never put a matter of bookkeeping as an ask. No page as homework: what matters goes into the message.
-- A search is a copy's work, but its answer comes before any talk about the search. When he names a span ("from landing of batch 42"), read only that.
+- Short, plain words. Before a sentence calls something open, look whether it landed on `main` or stands in POSITIONS, `HELD.md` or the list above.
+- No bookkeeping as an ask, no page as homework, one ask at most in a message, and none before run 2 has landed.
+- A search is a copy's work. Nothing about the running batch unless he asks.
 
-## In flight (Agent-tool workers; a compaction leaves them running)
+## Waiting for him, after the batch, one at a time, without a reminder
 
-1. **`af6edbbbdeb51869c`, the planner** of `CLIMB-BATCH-44.md` (Opus). It knows of the go and of nine points, told at 19:24: run 2 holds only "obvious fixes with known solutions" (his words of 03:08), no step that needs his judgement; the caches take the team's design; `n SEQV 7` is `true`, so patch 7 of `perf-probes/generic-equals/patches/` goes in; the place of `=` stays open until the coordinator tells it; equality of longer tuples leaves the batch, since he wants any length; no refusal of a program's own function that is named like an imported variable; a program that a repair makes invalid is respelled only where that is plain, else the step goes; nothing of the team's is deleted unless its idea lives on; the clean-up comes afterwards. The scouts' files of his words: `/tmp/claude-0/s/942566632896/scratchpad/dialog/found-*.md`. *When it reports:* fill in run 1's marked places from the workers below, check the first page and its list "Decided without you", then the Fable review.
-2. **`afc9fcd3b2510030f`, the comparison of the two designs of the caches,** `reviews/cache-designs-compared-2026-12-23/`. The design is chosen: the team's, extended (his words of 17:15; told him so at 19:20, no objection). *Use the report for one thing:* the list of what our repair has and the store lacks. Then the store's author, `a4dfd9ade39f9497c` (tree `fortress-store2`, notes `reviews/component-store-design-2026-12-23/NOTES.md`), closes that list as patches with tests. Its question, whether a linked program keeps the old library or takes the new one after the library is compiled again, is the coordinator's now: the team's text first.
-3. **`a2b7e3d7a24431d1f`, the checker,** branch `probe/rational-compile`. All seven steps are coded; `RationalTest` went from about 26 s to 3 or 4. Still running: 1,540 programs on the one library, the count, the byte oracle. Asked: how much of the rest is the JVM's warm-up. *When it ends:* its patches go into run 1. He was told the first numbers at 18:4x, and that a second is not reached yet.
-4. **`a68fc94d21907bf9f`, the last step in one JVM,** branch `wip/step7-one-jvm`. *When it ends:* its patches go into run 1. The branch conflicts with `main` in `tools/suite-compiled/README.md`: keep `main`'s line on `run.sh`, add the branch's line on `CompileSuite.java`. P-150 takes its exception when it lands (`HELD.md`, 13:37).
-5. **`af65083774b047386`, a trial of two repairs** (R-1602, R-1603: valid programs that die compiled), branch `probe/dying-programs`, seeded from `fortress-base43b`. *When it ends:* its result into the planner's rung G; bring its report to `main`.
-6. **`ac409b5571046e3c7`, what the team says about `=` across types,** `reviews/equality-across-types-2026-12-23.md`. *When it ends:* one Fable review of it (his rule of 12-20: "investigate that thoroughly with a worker and let a fable review it, and then the default should stand"), then the coordinator chooses: patch `8-equals-by-value.patch` in or out. Tell the planner.
-7. **`ad57efa6a9e39412c`, the skill changes** of the day and their two pages; it has uncommitted edits of the `coordinator` skill in the main tree. *When it ends:* its new rules' lines wait for the message after the batch; the drafts that need his yes stay on the page.
-
-## The road to the launch, in this order
-
-1. The caches' store completed; the checker's and the last step's final reports in; the planner's record stands.
-2. **The rehearsal** (his yes, 16:56): one worker puts all of run 1's patches on one tree, one commit for each, with `wip/testfast-longest-track-first` (`0b5737619d`, the order of `testFast` in `build.xml`), builds, runs their tests, and writes tests for the three places where they meet: what one JVM remembers from program to program; a component checked in the midst of another's compile; the memory of interfaces (`CacheBasedRepository.getApi`). It also runs the tools that only stand-ins have tested: `library-build.sh` (twice, then `--from-nothing`), `gate-beside.sh`, `spec-pdf.sh`, `after-repair/step7-again.py`, by the study's `evidence/10-build/NOTES.md`, section 9.
-3. The Fable review of the batch record, on Fable 5.1 (`claude-fable-5-1`; as a Workflow agent or a headless session). Its findings go into the record.
-4. The manual, `climb-batch-workflow.md`, "Before the launch", point by point: a generator for 44 that writes `finishedPatch`; the scenarios; a new base build from `main`; 1.5 GB of disk for each rung and 4 for the main tree; `update.py --running 44 --rungs <K>`; the launch commit. The skill changes should be on `main` by then.
-5. **Launch run 1.** One message to him, short: what runs, "Decided without you", and what the batch deletes. Then silence until it lands or fails. Check-ins 45 minutes apart.
-6. Run 1 lands: run 2 at once, on its tree, under the same go. After run 2, one record-landing workflow for climb batch 44 and for climb batch 43's run 1 (`climb-batch-43/RECORD.md`, "Left for the coordinator"); the review-queue items 713 and 714 close with it.
-
-The rebuilt batch workflow is on `main` since `4d3242c945`. A resume keeps every finished agent only if no message changes; an agent that was cut goes on in its own transcript.
-
-## Waiting on him, only after the batch, one at a time, without a reminder
-
+- The reports of the day's skill changes, one message (`HELD.md`, "Reports of skill changes").
 - The talk on tooling (`HELD.md`, "For the talk on tooling"). Items 711, 716, 675, 710; 702 to 705 held.
-- The page of skill drafts, 210 to 214 and 219, and what the skill worker adds; not told yet: 215 to 218 and `fortress-repo` 346 to 351. `model-check.sh`'s small change.
+- Drafts for his yes on the page of skill drafts: 210 to 214, 219, 231 to 234. `model-check.sh`'s small change.
 - The worktrees `fortress-cacheprobe`, `fortress-checkerprobe`, `fortress-sizeprobe` and `fortress-wordprobe` go only at his word.
+- For the skill writer: `<scratchpad>/skill-task-next.md`, items 38 to 40.
 
-## Reports to close out
-
-None. All that his order of 19:07 UTC on 12-23 named are closed (`8ccfea807f` to `d5361145f8`, `138f75568d`, and the workflow's study after the rehearsal). When climb batch 44 has landed, its two studies of the caches and of the workflow lose the words "lands with run 1".
-
-## The aim (his words)
-
-- 12-22: "We need to put in known fixes like the checker."
-- 12-23, 03:20: "We [had] the goal to use up the [quota] until Friday. We are balancing the time remaining with spend on good work." The week resets on Friday 12-25, 10:00 UTC.
+No report waits to be closed out. The week resets on Friday 12-25, 10:00 UTC; his aim is to use it on good work until then.
 
 ## Machine, pages, push
 
-- **Check-in armed:** 20:08 UTC, `trig_01EjVS9Lt16fKDHwoZ7j8Wmx` ("Check-in 19"); arm the next each time, 50 minutes on. The VM started last at 14:38 UTC; the next process stop comes about 02:40 to 03:40 UTC (inferred). After a restart look whether the workers still run, and send a stopped one a message to go on.
-- **Disk: 9.9 GB free at 19:27,** shrinking. `fortress-base42d` is ours and unneeded (0.4 GB). `fortress-base43b` is in use by the trial (5). `fortress-ratprobe` and `fortress-step7` hold over 2 GB each, their workers' own. A batch needs room: free it before the base build.
-- Backup: `push=ok` at 19:26. Scratch folder: `/tmp/claude-0/s/942566632896/scratchpad/`; the conversation as text in its `dialog/`. The skill writer's lists there: `skill-task-2026-12-23.md`, `skill-task-workflow-2026-12-23.md`. Model Opus 5.6.
-- Pages: skill drafts https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; the workflow's rules https://claude.ai/artifact/949NRE7c5dY3DT1QLn9a8U (his yes to the four that left: 19:01); the inventory https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k ; the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm ; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q , to be published again for its moved links.
+- **Check-ins armed:** 23:20 UTC (`trig_01THibZcqN4QWjgDNRYHqtPx`), 00:05 (`trig_01BpZ8PHPQXgicahi1yyDMgQ`), 00:50 (`trig_01DRKt6VSgeEbbfmjBqk52bm`); arm the next ones 45 minutes apart. Also in `<scratchpad>/batch44/checkins.txt`. The machine started at 14:38 UTC; the next process stop comes about 02:40 to 03:40 UTC (inferred).
+- Disk: 23 GB free at 22:44; run 2 needs 19. Backup: `push=ok` at 22:40. Model Opus 5.6, effort `xhigh`.
+- Pages: skill drafts, version 81, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, version 50, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; the checker, version 2, https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm ; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; the inventory https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k ; the workflow's rules, no longer watched, https://claude.ai/artifact/949NRE7c5dY3DT1QLn9a8U ; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q , to be published again for its moved links.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
