@@ -63,6 +63,7 @@ The patch in `A/` gives the variable the clause's own type where that lies below
 | E's three programs a second time, edited, so that the store gives their interfaces | the same verdicts |
 | `DeclarationChoiceJUTest`, `KeptChoiceJUTest` | 4 and 7 |
 | `link-check.sh` on both caches folders, and on a run of a program of G and B | nothing new |
+| the one library from nothing with A's new patch | its fourteen components compile. Eleven classes differ, in five jars: ten lose casts of a clause's variable, and the eleventh names its type in the table of local variables |
 | A's new patch, on the tree of all: every test of `compiler_tests/` and `one_library_tests/` whose program has a `typecase` | 165 of 166, and 90 of 90. The one is `XXXTupleClauseSpreadRungG`, whose program now passes; the patch promotes it |
 
-Not run: a whole suite, step 7, the count and distance stages, microGPT, and the checker's time. A's new patch was not in the one library's compile.
+Not run: a whole suite, step 7, the count and distance stages, microGPT, and the checker's time.
