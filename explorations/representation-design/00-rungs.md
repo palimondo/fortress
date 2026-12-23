@@ -32,7 +32,7 @@ Each item of work is in exactly one rung. The documents keep their rung sections
   - **No test first.** The oracle and the suites are the proof. A test of the new function would fail only because the function does not exist yet, which detects nothing: a refactoring has no wrong behaviour for a test to catch. A test of the function belongs to the later rung that widens it and so changes behaviour. The curator's word, 2026-12-16; it declines the coordinator's "JUnit first" determination of 2026-12-14.
 ## The table
 
-"Awaits" names the answers of the curator that the consistency review puts to him (A1 to A4, its section 1) before the rung lands. A1 is review-queue item 675: its default (the note below the table) is the coordinator's derivation, and the curator objected to its raise half, which is unanswered. "AR" cites the compiler architecture review by section.
+"Awaits" names the answers of the curator that the consistency review puts to him (A1 to A4, its section 1) before the rung lands. A1 is review-queue item 675: its default (the note below the table) is the coordinator's derivation, and the curator objected to its raise half, which is unanswered. A4 is item 716, with no default. "AR" cites the compiler architecture review by section.
 
 | rung | content | doc | depends on | earliest batch | awaits | shares | verified by | size |
 |---|---|---|---|---|---|---|---|---|
