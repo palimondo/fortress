@@ -1,0 +1,3 @@
+tests=XXXExportHeaderOrder
+compile
+compile_err_contains=are not matched

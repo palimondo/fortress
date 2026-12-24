@@ -43,6 +43,7 @@ import com.sun.fortress.scala_src.useful.Sets._
 import com.sun.fortress.scala_src.useful.SExprUtil._
 import com.sun.fortress.scala_src.useful.SNodeUtil._
 import com.sun.fortress.scala_src.useful.TryErrorLog
+import com.sun.fortress.useful.Debug
 import com.sun.fortress.useful.HasAt
 
 import scala.collection.mutable.{Map => MMap}
@@ -567,9 +568,12 @@ abstract class STypeChecker(val current: CompilationUnitIndex,
                 coercions.numeralRefusal(checkedExpr, expected).map((checkedExpr, _))) match {
                 case Some((at, range)) => signal(at, range)
                 case None =>
-                  val someE = Some(expected)
-                  val checkedExpr2 = checkExpr(expr, someE) // Repeat calculation for debugging
-                  val checkedExpr3 = checkExpr(expr, someE) // Repeat calculation for debugging
+                  // Where the checker is debugged, a place to step into the check that refused
+                  if (Debug.isOnFor(1, Debug.Type.CHECKER)) {
+                    val someE = Some(expected)
+                    val checkedExpr2 = checkExpr(expr, someE) // Repeat calculation for debugging
+                    val checkedExpr3 = checkExpr(expr, someE) // Repeat calculation for debugging
+                  }
                   signal(location, message.format(normalize(typ), normalize(expected)))
               }
             case None =>

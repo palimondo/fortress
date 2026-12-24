@@ -11,11 +11,14 @@
 
 package com.sun.fortress.compiler.runtimeValues;
 
-import java.util.HashMap;
+// import java.util.HashMap;
 
 public class FException extends java.lang.Error {
 
-    static HashMap exceptions = new HashMap();
+    // The team's table of the raised exceptions, each under its Fortress value: the way back from an exception's
+    // value to the Java exception that carried it.  Nothing reads the table, and it would keep every exception for
+    // ever, so it is not filled.
+    // static HashMap exceptions = new HashMap();
 
     final FValue error;
     
@@ -23,7 +26,7 @@ public class FException extends java.lang.Error {
         super("Fortress Exception: " + v.asString());
         // System.out.println("Creating Fortress exception with error value " + v);
         error = v;
-        exceptions.put(v, this);
+        // exceptions.put(v, this);
     }
 
     public String toString() {

@@ -131,10 +131,11 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
    * declaration so chosen takes both at one type (atOneType): the 10 of 10^n
    * does not stand at the type of an n that the power takes at AnyIntegral.
    * Where it does not count, and in a call that no declaration takes with the
-   * numeral at its type, the next nearest value decides. Where none does, or
-   * where that one type is wider than the value's, as Any, the numeral goes to
-   * the most specific declaration that its own conversion reaches, or else
-   * stays at its default, as with no value beside it.
+   * numeral at its type, the next nearest value decides. Where none does, the
+   * numeral goes to the most specific declaration that its own conversion
+   * reaches, or else stays at its default, as with no value beside it; so it
+   * does where that one type is wider than the value's, as Any, and such a
+   * declaration is more specific than the one so chosen.
    */
   def choose(q: CallQuestion): Choice = choose(q, true)
 
@@ -147,8 +148,6 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
     }
     val results = scala.collection.mutable.Map[List[Option[Type]], Option[Chosen]]()
     def tried(places: Places) = results.getOrElseUpdate(places.map(_.map(_.valueType)), trying(resolvedWith(places)))
-    def sameDeclaration(a: AppCandidate, b: AppCandidate) =
-      a.overloading.isDefined && a.overloading.map(_.getUnambiguousName) == b.overloading.map(_.getUnambiguousName)
     // The call decided with each numeral at the first of the values left to it.
     @scala.annotation.tailrec
     def decided(left: List[List[Beside]]): Choice = {
@@ -156,7 +155,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
       val none = places.forall(_.isEmpty)
       (if (none) None else tried(places)) match {
         case Some(atValues@Chosen(chosen :: _, _)) =>
-          val apart = places.zipWithIndex.map { case (p, i) => p.exists(v => !atOneType(chosen, args, i, v.at)) }
+          val apart = places.zipWithIndex.map { case (p, i) => p.exists(v => !atOneType(chosen, args, i, v)) }
           if (apart.contains(true))
             decided(left.zip(apart).map { case (vs, a) => if (a) vs.tail else vs })
           else {
@@ -165,8 +164,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
               p.filterNot(v => params.lift(i).exists(u => isSubtype(v.valueType, u) && !isSubtype(u, v.valueType))) }
             if (rest == places) atValues
             else tried(rest) match {
-              case Some(r@Chosen(own :: _, _))
-                   if sameDeclaration(own, chosen) || coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
+              case Some(r@Chosen(own :: _, _)) if coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
               case _ => atValues
             }
           }
@@ -194,13 +192,16 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
   }
 
   /**
-   * Whether the candidate takes the args at positions i and j at one type: at
-   * two parameters of one type, a type parameter of the declaration's own
-   * being the same type only as itself, or at self and at a parameter whose
-   * type lies below the trait that declares the method, as at
-   * =(self, other: T) in Equality[\T\].
+   * Whether the candidate takes the numeral at position i and the value v
+   * beside it at one type: at two parameters of one type, a type parameter of
+   * the declaration's own being the same type only as itself, or at self and
+   * at a parameter whose type lies below the trait that declares the method,
+   * as at =(self, other: T) in Equality[\T\]. The arguments of a varargs
+   * parameter whose type is wider than the value's are taken each by itself:
+   * print(xs: Any...) relates no two of them.
    */
-  private def atOneType(c: AppCandidate, args: List[Either[Expr, FnExpr]], i: Int, j: Int): Boolean = {
+  private def atOneType(c: AppCandidate, args: List[Either[Expr, FnExpr]], i: Int, v: Beside): Boolean = {
+    val j = v.at
     def paramsOf(domain: Type) = zipWithDomain(args, domain).map(_._2).lift
     val own = ownParams(schema(c))
     def ownAt(k: Int) = paramsOf(schema(c).getDomain)(k).collect { case v: VarType if own(v.getName) => v.getName }
@@ -208,7 +209,13 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
       case s: TraitSelfType => isSubtype(t, s.getNamed)
       case _ => false
     }
+    def inVarargs(k: Int) = c.arrow.getDomain match {
+      case STupleType(_, es, Some(_), _) => k >= es.size
+      case _ => false
+    }
+    def wider(t: Type) = isSubtype(v.valueType, t) && !isSubtype(t, v.valueType)
     if (ownAt(i).isDefined || ownAt(j).isDefined) ownAt(i) == ownAt(j)
+    else if ((inVarargs(i) || inVarargs(j)) && paramsOf(c.arrow.getDomain)(i).exists(wider)) false
     else (paramsOf(c.arrow.getDomain)(i), paramsOf(c.arrow.getDomain)(j)) match {
       case (Some(t), Some(u)) => isSubtype(t, u) && isSubtype(u, t) || below(t, u) || below(u, t)
       case _ => true

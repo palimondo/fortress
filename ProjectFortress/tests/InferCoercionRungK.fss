@@ -18,7 +18,7 @@ end
 
 scaleK[\T\](b: BoxK[\T\], x: T): String = b.accept(x)
 sameK[\T extends Number\](a: T, b: T): String = "[" shownK(a) ", " shownK(b) "]"
-sameAddK[\T extends Number\](a: T, b: T): String = shownK(a + b) " from [" shownK(a) ", " shownK(b) "]"
+sameAddK[\T extends { Number, AdditiveGroup[\T\] }\](a: T, b: T): String = shownK(a + b) " from [" shownK(a) ", " shownK(b) "]"
 lohiK[\I extends AnyIntegral\](lo: I, hi: I): String = "[" shownK(lo) ", " shownK(hi) "]"
 twiceK[\T extends Integral[\T\]\](a: T, b: T): String = shownK(a + b) " from [" shownK(a) ", " shownK(b) "]"
 pickK[\T\](a: T, b: T): String = "[" shownK(a) ", " shownK(b) "]"

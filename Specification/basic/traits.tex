@@ -768,7 +768,11 @@ modifier \KWD{hidden} has no implicit getter method.
 \paragraph{\KWD{settable}:}
 A field declaration with the modifier \KWD{settable} has an implicit
 setter method unless there is an explicit setter declared in the enclosing
-trait.  An implicit setter method takes a parameter
+trait.
+A field of an object that is declared with the modifier \KWD{var} or
+initialized with `\EXP{\ASSIGN}' has one too, without the modifier
+\KWD{settable} (\secref{fields}).
+An implicit setter method takes a parameter
 (with no default expression) whose type is the type of the field, and
 returns \EXP{()}. When called, the implicit setter rebinds the
 corresponding field to its argument.
@@ -779,9 +783,14 @@ If a field declaration includes the modifier \KWD{hidden} without
 \KWD{settable}, it is a static error.
 If an abstract field declaration includes the modifier \KWD{settable},
 it is mutable.
-Because the \KWD{settable} modifier implies \KWD{var}, and
+Because the \KWD{settable} modifier implies \KWD{var}, and, for an API,
 the \KWD{var} modifier without \KWD{settable} only affects implementations,
 abstract field declarations do not include the \KWD{var} modifier.
+An API declares the setter of a mutable field with the modifier \KWD{settable}.
+\revision{revival-mutable-field-setter}{The Working Draft of February 2011 gave
+an implicit setter to a \KWD{settable} field alone, and said of every
+declaration that \KWD{var} without \KWD{settable} only affects implementations.
+The team had given one to an object's other mutable fields in August 2008.}
 
 
 

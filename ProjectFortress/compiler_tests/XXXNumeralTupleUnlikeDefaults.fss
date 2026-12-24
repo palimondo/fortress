@@ -1,0 +1,14 @@
+(* The numerals at one position of the tuples that end the branches of an if take the narrowest default that holds them, 1 and 3000000000 a ZZ64, so that two names can be bound to it (inference.tex, "A Numeral Whose Conversions Tie"). *)
+component XXXNumeralTupleUnlikeDefaults
+export Executable
+
+run(): () = do
+    k: ZZ32 = 1
+    (a, b) = if k = 1 then (1, 2) else (3000000000, 4) end
+    c: ZZ64 = a
+    d: ZZ32 = b
+    println(c)
+    println(d)
+end
+
+end

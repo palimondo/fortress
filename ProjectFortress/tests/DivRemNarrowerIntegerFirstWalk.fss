@@ -1,0 +1,100 @@
+(* DIVREM, DIVMOD and DIVIDES of two integer types run at the narrowest type that takes both, whichever operand stands first. *)
+component DivRemNarrowerIntegerFirstWalk
+export Executable
+
+shown(v: Any): String =
+  typecase v of
+    ZZ8 => v.asString || " : ZZ8"
+    ZZ16 => v.asString || " : ZZ16"
+    NN8 => v.asString || " : NN8"
+    NN16 => v.asString || " : NN16"
+    ZZ32 => v.asString || " : ZZ32"
+    ZZ64 => v.asString || " : ZZ64"
+    NN32 => v.asString || " : NN32"
+    NN64 => v.asString || " : NN64"
+    ZZ => v.asString || " : ZZ"
+    else => "" || v || " : another type"
+  end
+
+run(): () = do
+    i: ZZ32 = -45
+    n: ZZ64 = 7
+    (q, r) = i DIVREM n
+    assert(q, -6, "the truncating quotient of a ZZ32 -45 and a ZZ64 7")
+    assert(r, -3, "the remainder of the truncating division")
+    (fq, fr) = i DIVMOD n
+    assert(fq, -7, "the floor quotient of a ZZ32 -45 and a ZZ64 7")
+    assert(fr, 4, "the remainder of the floor division")
+    five: ZZ32 = 5
+    w: ZZ64 = 45
+    assert(five DIVIDES w, "a ZZ32 5 divides a ZZ64 45")
+    deny(five DIVIDES n, "a ZZ32 5 does not divide a ZZ64 7")
+
+    a: ZZ8 = -45
+    b: ZZ16 = 7
+    c: NN8 = 45
+    d: NN16 = 7
+    u: NN32 = 7
+    v: NN64 = 7
+    z: ZZ = 7
+    (q1, r1) = 100 DIVREM a
+    (f1, m1) = 100 DIVMOD a
+    assert(shown(q1) ", " shown(r1), "-2 : ZZ8, 10 : ZZ8", "a numeral DIVREM a ZZ8")
+    assert(shown(f1) ", " shown(m1), "-3 : ZZ8, -35 : ZZ8", "a numeral DIVMOD a ZZ8")
+    (q2, r2) = a DIVREM b
+    (f2, m2) = a DIVMOD b
+    assert(shown(q2) ", " shown(r2), "-6 : ZZ16, -3 : ZZ16", "a ZZ8 DIVREM a ZZ16")
+    assert(shown(f2) ", " shown(m2), "-7 : ZZ16, 4 : ZZ16", "a ZZ8 DIVMOD a ZZ16")
+    (q3, r3) = a DIVREM d
+    (f3, m3) = a DIVMOD d
+    assert(shown(q3) ", " shown(r3), "-6 : ZZ32, -3 : ZZ32", "a ZZ8 DIVREM an NN16")
+    assert(shown(f3) ", " shown(m3), "-7 : ZZ32, 4 : ZZ32", "a ZZ8 DIVMOD an NN16")
+    (q4, r4) = i DIVREM u
+    (f4, m4) = i DIVMOD u
+    assert(shown(q4) ", " shown(r4), "-6 : ZZ64, -3 : ZZ64", "a ZZ32 DIVREM an NN32")
+    assert(shown(f4) ", " shown(m4), "-7 : ZZ64, 4 : ZZ64", "a ZZ32 DIVMOD an NN32")
+    (q5, r5) = i DIVREM z
+    (f5, m5) = i DIVMOD z
+    assert(shown(q5) ", " shown(r5), "-6 : ZZ, -3 : ZZ", "a ZZ32 DIVREM a ZZ")
+    assert(shown(f5) ", " shown(m5), "-7 : ZZ, 4 : ZZ", "a ZZ32 DIVMOD a ZZ")
+    (q6, r6) = 100 DIVREM c
+    (f6, m6) = 100 DIVMOD c
+    assert(shown(q6) ", " shown(r6), "2 : NN8, 10 : NN8", "a numeral DIVREM an NN8")
+    assert(shown(f6) ", " shown(m6), "2 : NN8, 10 : NN8", "a numeral DIVMOD an NN8")
+    (q7, r7) = c DIVREM d
+    (f7, m7) = c DIVMOD d
+    assert(shown(q7) ", " shown(r7), "6 : NN16, 3 : NN16", "an NN8 DIVREM an NN16")
+    assert(shown(f7) ", " shown(m7), "6 : NN16, 3 : NN16", "an NN8 DIVMOD an NN16")
+    (q8, r8) = c DIVREM u
+    (f8, m8) = c DIVMOD u
+    assert(shown(q8) ", " shown(r8), "6 : NN32, 3 : NN32", "an NN8 DIVREM an NN32")
+    assert(shown(f8) ", " shown(m8), "6 : NN32, 3 : NN32", "an NN8 DIVMOD an NN32")
+    (q9, r9) = c DIVREM v
+    (f9, m9) = c DIVMOD v
+    assert(shown(q9) ", " shown(r9), "6 : NN64, 3 : NN64", "an NN8 DIVREM an NN64")
+    assert(shown(f9) ", " shown(m9), "6 : NN64, 3 : NN64", "an NN8 DIVMOD an NN64")
+
+    ten: ZZ8 = 10
+    ten16: ZZ16 = 10
+    nine: NN8 = 9
+    nine32: NN32 = 9
+    big45: ZZ = 45
+    top: NN64 = 18446744073709551610
+    assert(5 DIVIDES ten, "a numeral that divides a ZZ8")
+    assert(five DIVIDES ten, "a ZZ32 that divides a ZZ8")
+    assert(ten DIVIDES ten16, "a ZZ8 that divides a ZZ16")
+    assert(3 DIVIDES nine, "a numeral that divides an NN8")
+    assert(nine DIVIDES big45, "an NN8 that divides a ZZ")
+    assert(nine32 DIVIDES w, "an NN32 that divides a ZZ64")
+    assert(five DIVIDES top, "a ZZ32 that divides an NN64 beyond a ZZ64")
+    assert(nine DIVIDES nine32, "an NN8 that divides an NN32")
+    assert(c DIVIDES (c.asNN16), "an NN8 that divides an NN16")
+    deny(ten DIVIDES big45, "a ZZ8 that does not divide a ZZ")
+    deny(nine DIVIDES top, "an NN8 that does not divide an NN64")
+    deny(ten16 DIVIDES five, "a ZZ16 that does not divide a ZZ32")
+    zero: ZZ8 = 0
+    deny(zero DIVIDES w, "zero divides nothing")
+    println("PASS")
+  end
+
+end

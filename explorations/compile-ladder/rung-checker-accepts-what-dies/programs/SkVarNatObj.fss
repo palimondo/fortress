@@ -1,0 +1,8 @@
+component SkVarNatObj
+export Executable
+object N1[\covariant nat n\]()
+  size(): ZZ32 = n
+end
+read(t: N1[\3\]): ZZ32 = t.size()
+run(): () = println(read(N1[\4\]()))
+end

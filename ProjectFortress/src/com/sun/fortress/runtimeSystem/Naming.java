@@ -1405,10 +1405,11 @@ public class Naming {
 
     /**
      * Why a generic's instance at these static arguments is not made: a size
-     * outside its parameter's kind (sizeOutOfKind), or a size condition of
+     * outside its parameter's kind (sizeOutOfKind), one that is not computed,
+     * as a power at a negative exponent, among them, or a size condition of
      * the generic's where clause that is false, or not computed, at its
-     * sizes; null where none applies. A size that is not a numeral here is
-     * passed over.
+     * sizes; null where none applies. A size that reads a name whose size is
+     * not known is passed over.
      */
     public static String refusedInstance(String stem, XlationData xl, List<String> sargs) {
         List<String> kinds = xl.staticParameterKinds();
@@ -1417,11 +1418,15 @@ public class Naming {
         for (int i = 0; i < kinds.size() && i < sargs.size(); i++) {
             String k = kinds.get(i), a = sargs.get(i);
             boolean nat = XL_NAT.equals(k), intKind = XL_INTNAT.equals(k);
-            if (!(nat || intKind) || !isSizeNumeral(a)) continue;
-            sizes.put(names.get(i), a);
-            String out = sizeOutOfKind(new java.math.BigInteger(a), a, nat, intKind);
+            if (!(nat || intKind)) continue;
+            String[] ts = a.split(ENTER, -1);
+            ArrayList<PostfixSize> read = readPostfix(ts, ts.length, null);
+            if (read.size() != 1 || read.get(0).open) continue;
+            PostfixSize size = read.get(0);
+            String out = sizeOutOfKind(size.value, size.shown, nat, intKind);
             // the refusal's words continue the instance's name
             if (out != null) return stem + ": " + Character.toLowerCase(out.charAt(0)) + out.substring(1);
+            sizes.put(names.get(i), size.spelled);
         }
         for (String c : xl.sizeConditions()) {
             // a condition's two sides in postfix, then its comparison (NamingCzar.addSizeConditions)

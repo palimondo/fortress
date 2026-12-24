@@ -1,0 +1,8 @@
+component LabelWide
+export Executable
+wide(c: Boolean, k: ZZ32, w: ZZ64): ZZ64 = label out
+    if c then exit out with k end
+    w
+  end out
+run(): () = println(wide(true, 5, widen(6)))
+end

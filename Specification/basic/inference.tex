@@ -309,9 +309,16 @@ numeral being converted into it exactly: so for
 \EXP{\VAR{pick}(3, 3000000000)} is instantiated at \EXP{\mathbb{Z}64}, and the
 list \EXP{\langle 3000000000, 0.5\rangle} is a
 \EXP{\TYP{List}\llbracket\mathbb{R}64\rrbracket}.
-The branches of an \KWD{if} or \KWD{case} expression whose value is bound to a
-variable declared without a type are read in the same way: numerals there take
-the narrowest default that holds them all.
+The branches of an \KWD{if}, \KWD{case} or \KWD{typecase} expression, the block
+and the \KWD{catch} clauses of a \KWD{try} expression, and the body of a
+\KWD{label} expression with the \KWD{with} value of each \KWD{exit} from it, are
+read in the same way where the value of the expression is bound to a variable
+declared without a type: numerals there take the narrowest default that holds
+them all, also where the expression is the last of a block or the body of an
+\KWD{atomic} expression.
+A \KWD{throw} or an \KWD{exit} among them gives no value and does not count.
+\revision{revival-numeral-results}{The passage named the branches of an \KWD{if}
+or \KWD{case} expression alone.}
 Where the types to which a numeral can be converted are incomparable under
 $\morespecificeq$, as \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32} are, each
 taking a numeral and neither converting into the other, the numeral is read as

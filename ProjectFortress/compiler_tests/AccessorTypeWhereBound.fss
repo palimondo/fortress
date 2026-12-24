@@ -1,0 +1,33 @@
+(* The type of a field is compared with its getter's return type where the constraints of the declaration around it hold: a where clause of an object, of a function and of a conditional extends entry bounds a field's type, also for a field of an object expression inside (basic/declarations.tex, section "Reach and Scope of Declarations"; basic/trait-parameters.tex, section "Where Clauses"). *)
+component AccessorTypeWhereBound
+export Executable
+
+trait Marked
+  n(): ZZ32
+end
+
+object One extends Marked
+  n(): ZZ32 = 1
+end
+
+object InObject[\T extends Object\](x: T) where { T extends Marked }
+  getter x(): Marked = x
+  copy(): Object = object
+      y: T = x
+      getter y(): Marked = y
+    end
+end
+
+object Conditional[\T extends Object\](x: T) extends { Marked where { T extends Marked } }
+  getter x(): Marked = x
+  n(): ZZ32 = 2
+end
+
+inFunction[\T extends Object\](t: T): Object where { T extends Marked } = object
+    y: T = t
+    getter y(): Marked = y
+  end
+
+run(): () = println(InObject[\One\](One).x.n())
+
+end

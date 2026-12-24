@@ -1,0 +1,3 @@
+tests=XXXVoidParameterReadCompiled
+run
+run_out_contains=REACHED

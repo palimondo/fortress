@@ -1,0 +1,33 @@
+(* A program's own trait Boolean, in place of the library's, is the program's own: as the type of a variable, of a parameter and of a result, and as the receiver of a getter and of its operators. *)
+component OwnTraitBoolean
+import CompilerBuiltin.{...} except Boolean
+export Executable
+
+trait Boolean
+    getter word(): String
+    opr NOT(self): Boolean
+    opr AND(self, other: Boolean): Boolean
+end
+
+object Yes extends Boolean
+    getter word(): String = "yes"
+    opr NOT(self): Boolean = No
+    opr AND(self, other: Boolean): Boolean = other
+end
+
+object No extends Boolean
+    getter word(): String = "no"
+    opr NOT(self): Boolean = Yes
+    opr AND(self, other: Boolean): Boolean = No
+end
+
+differ(a: Boolean, b: Boolean): Boolean = NOT ((a AND b) AND (b AND a))
+
+run(): () = do
+    b: Boolean = Yes
+    assert(differ(b, b).word, "no", "the program's Boolean as a parameter's and a result's type")
+    assert(differ(b, NOT b).word, "yes", "an operator of the program's Boolean")
+    println((NOT b).word)
+end
+
+end

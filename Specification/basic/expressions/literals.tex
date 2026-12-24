@@ -240,6 +240,10 @@ parameter declared without a bound, the numeral is converted into its
 \emph{default}: a numeral without a radix point into \EXP{\mathbb{Z}32}, or into
 \EXP{\mathbb{Z}64} or \EXP{\mathbb{Z}} when its value does not fit in the
 narrower type, and a numeral with a radix point into \EXP{\mathbb{R}64}.
+Beside a value that the declaration takes at the same type, as \TYP{Any}, the
+value fixes the numeral's type there too (\secref{coercion}):
+\EXP{n \sequiv 7} is \VAR{true} for an \EXP{n\COLON\mathbb{Z}64} of value 7.
+\revision{revival-numeral-beside}{This sentence is new.}
 So \EXP{x = 3} binds \VAR{x} as a \EXP{\mathbb{Z}32},
 \EXP{\VAR{bigN} = 3000000000} binds \VAR{bigN} as a \EXP{\mathbb{Z}64} and
 \EXP{y = 0.5} binds \VAR{y} as an \EXP{\mathbb{R}64};

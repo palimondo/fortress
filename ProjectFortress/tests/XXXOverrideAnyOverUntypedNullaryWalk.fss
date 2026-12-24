@@ -1,0 +1,22 @@
+component XXXOverrideAnyOverUntypedNullaryWalk
+export Executable
+
+(* O's override m(x: Any): () overrides the inherited m(), whose argument type () is a strict subtype of Any and whose return type, left out, is its body's, () (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, section "Applicability to Dotted Method Calls"). *)
+
+ran: String := "none"
+
+trait T
+  m() = do ran := "T" end
+end
+
+object O extends T
+  override m(x: Any): () = do ran := "O" end
+end
+
+run(): () = do
+    t: T = O
+    t.m()
+    assert(ran, "O", "the override runs at t.m()")
+  end
+
+end

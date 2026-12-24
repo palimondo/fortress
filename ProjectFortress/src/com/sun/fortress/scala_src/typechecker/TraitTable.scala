@@ -32,12 +32,11 @@ import scala.collection.mutable.HashSet
 import scala.collection.mutable.Set
 
 class TraitTable(val current: CompilationUnitIndex, val globalEnv: GlobalEnvironment) extends Iterable[TypeConsIndex] {
-  // Memos for typeCons and declaredTypeCons, sound while both depend on nothing but this table and
-  // the name (its api and its text; a span takes no part in a lookup): the indices' maps of types
-  // do not change once built.
+  // A memo for typeCons, sound while it depends on nothing but this table and the name (its api
+  // and its text; a span takes no part in a lookup): the indices' maps of types do not change
+  // once built.
   private final val cacheTypeCons = ProjectProperties.getBoolean("fortress.analyzer.typecons.cache", true)
   private val typeConsMemo = new ConcurrentHashMap[(Option[APIName], String), JOption[TypeConsIndex]]()
-  private val declaredMemo = new ConcurrentHashMap[String, Option[TypeConsIndex]]()
 
   def typeCons(name: Id): JOption[TypeConsIndex] =
     if (!cacheTypeCons) lookUpTypeCons(name)
@@ -51,24 +50,6 @@ class TraitTable(val current: CompilationUnitIndex, val globalEnv: GlobalEnviron
         case v => v
       }
     }
-
-  /** The first type of this table, in its walk, that declares a trait or object of the given name. */
-  def declaredTypeCons(text: String): Option[TypeConsIndex] =
-    if (!cacheTypeCons) findDeclared(text)
-    else declaredMemo.get(text) match {
-      case null =>
-        val result = findDeclared(text)
-        val raced = declaredMemo.putIfAbsent(text, result)
-        if (raced == null) result else raced
-      case v => v
-    }
-
-  private def findDeclared(text: String): Option[TypeConsIndex] =
-    find(idx => idx.ast() match {
-      // A type alias of an api is no trait or object (types-vals-vars.tex, "Type Aliases").
-      case d: TraitObjectDecl => text.equals(d.getHeader().getName().asInstanceOf[Id].getText())
-      case _ => false
-    })
 
   private def lookUpTypeCons(name: Id): JOption[TypeConsIndex] = {
     val simpleName: Id = NodeFactory.makeId(NodeFactory.makeSpan(name), name.getText)

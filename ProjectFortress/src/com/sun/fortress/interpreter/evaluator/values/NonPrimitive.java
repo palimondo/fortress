@@ -22,8 +22,14 @@ import com.sun.fortress.interpreter.evaluator.Environment;
 import com.sun.fortress.interpreter.evaluator.EvaluatorBase;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeRest;
+import com.sun.fortress.interpreter.evaluator.types.FTypeTuple;
 import com.sun.fortress.interpreter.glue.Glue;
 import com.sun.fortress.interpreter.glue.IndexedArrayWrapper;
+import com.sun.fortress.nodes.Param;
+import com.sun.fortress.nodes.StaticParam;
+import com.sun.fortress.nodes.TupleType;
+import com.sun.fortress.nodes.Type;
+import com.sun.fortress.nodes.TypeOrPattern;
 import com.sun.fortress.useful.HasAt;
 import com.sun.fortress.useful.Useful;
 
@@ -31,6 +37,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 
 public abstract class NonPrimitive extends Simple_fcn {
 
@@ -128,12 +135,77 @@ public abstract class NonPrimitive extends Simple_fcn {
     }
 
     /**
+     * args with each numeral that stands beside a value taken at a parameter
+     * of the same type, wider than the value's, as Any, converted into the
+     * value's type (Numerals.taking), the nearest such value on its left
+     * before those on its right; at any other parameter, and at a varargs
+     * parameter, a numeral converts into the parameter's type.  Two
+     * parameters at two type parameters of the declaration's own are of one
+     * type at no instance.  A declaration whose one parameter is a tuple
+     * takes the arguments as the tuple's elements.
+     */
+    private List<FValue> atValuesBeside(List<FValue> args) {
+        if (args == null || args.isEmpty()) return args;
+        if (args.size() == 1) {
+            FType p = params.get(0).getType();
+            if (!(p instanceof FTypeTuple && args.get(0) instanceof FTuple)) return args;
+            List<FValue> elements = ((FTuple) args.get(0)).getVals();
+            List<FValue> res = atValuesBeside(elements, ((FTypeTuple) p).getTypes());
+            return res == elements ? args : Collections.singletonList(FTuple.make(res));
+        }
+        return Numerals.anyNumeral(args) ? atValuesBeside(args, typeListFromParameters(params)) : args;
+    }
+
+    private List<FValue> atValuesBeside(List<FValue> args, List<FType> types) {
+        int n = args.size();
+        List<FValue> res = args;
+        for (int i = 0; i < n; i++) {
+            if (!Numerals.isNumeral(args.get(i))) continue;
+            FType p = Useful.clampedGet(types, i);
+            if (p instanceof FTypeRest) continue;
+            String own = ownTypeParameterAt(i);
+            for (int k = 1; k < n; k++) {
+                int j = k <= i ? i - k : k;
+                if (!Useful.clampedGet(types, j).equals(p) || !Objects.equals(own, ownTypeParameterAt(j))) continue;
+                FType t = Numerals.taking(args.get(j), args.get(i), new boolean[1]);
+                if (t == null) continue;
+                if (t.subtypeOf(p) && !p.subtypeOf(t)) {
+                    if (res == args) res = new ArrayList<FValue>(args);
+                    res.set(i, Coercions.coerce(t, args.get(i)));
+                }
+                break;
+            }
+        }
+        return res;
+    }
+
+    /**
+     * The type parameter of the declaration's own that is the whole type
+     * which it declares for the argument at position i, or null.
+     */
+    String ownTypeParameterAt(int i) {
+        return null;
+    }
+
+    /** ownTypeParameterAt of a declaration of these parameters and static parameters. */
+    static String ownTypeParameterAt(List<Param> params, List<StaticParam> sps, int i) {
+        if (sps.isEmpty()) return null;
+        List<Type> types = new ArrayList<Type>();
+        for (Param p : params) {
+            TypeOrPattern t = p.getIdType().unwrap(null);
+            types.add(t instanceof Type ? (Type) t : null);
+        }
+        if (types.size() == 1 && types.get(0) instanceof TupleType) types = ((TupleType) types.get(0)).getElements();
+        return i < types.size() && types.get(i) != null ? Numerals.wholeTypeParam(types.get(i), sps) : null;
+    }
+
+    /**
      * Take passed-in parameters, type check them.
      * Intended to be called from NativeApp.
      * Do not bother calling this if you also call buildEnvFromParams.
      */
     public List<FValue> typecheckParams(List<FValue> args) {
-        args = fixupArgCount(args);
+        args = atValuesBeside(fixupArgCount(args));
         List<FValue> coerced = null;   // args with any converted argument in place
         Iterator<FValue> argsIter = args.iterator();
         Iterator<Parameter> paramsIter = params.iterator();
@@ -218,7 +290,7 @@ public abstract class NonPrimitive extends Simple_fcn {
         if (argsTemp == null) return bug(
                 "The number of parameters (" + params.size() + ") does not match with the number of arguments (" +
                 args.size() + ").");
-        args = argsTemp;
+        args = atValuesBeside(argsTemp);
         Iterator<FValue> argsIter = args.iterator();
         FValue arg = null;
         int i = 0;

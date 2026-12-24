@@ -1,0 +1,27 @@
+(* CMP of an integer and a rational compares the two as rationals, whichever stands first. *)
+component RationalCmpIntegerFirst
+export Executable
+
+run(): () = do
+    z: ZZ32 = 5
+    q: QQ = 7/2
+    assert(q CMP z, LessThan, "basic-lib/numbers.tex, section \"Rational Numbers\", opr CMP: 7/2 CMP the ZZ32 5")
+    assert(z CMP q, GreaterThan, "basic-lib/numbers.tex, section \"Rational Numbers\", opr CMP: the ZZ32 5 CMP 7/2")
+    three: QQ = 6/2
+    n: ZZ64 = 3
+    b: ZZ8 = 3
+    w: NN64 = 3
+    g: ZZ = 3
+    assert(n CMP three, EqualTo, "a ZZ64 CMP a QQ of its value")
+    assert(b CMP three, EqualTo, "a ZZ8 CMP a QQ of its value")
+    assert(w CMP three, EqualTo, "an NN64 CMP a QQ of its value")
+    assert(g CMP three, EqualTo, "a ZZ CMP a QQ of its value")
+    assert(3 CMP q, LessThan, "a numeral CMP 7/2")
+    above: QQ = 1/0
+    undefined: QQ = 0/0
+    assert(z CMP above, LessThan, "a ZZ32 CMP the infinity 1/0")
+    assert(z CMP undefined, Unordered, "a ZZ32 CMP 0/0")
+    println("PASS")
+  end
+
+end

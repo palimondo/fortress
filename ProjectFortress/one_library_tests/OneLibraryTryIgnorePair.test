@@ -1,0 +1,5 @@
+# The program whose try ignores a pair-valued call runs under the one library's selection and passes its checks.
+tests=OneLibraryTryIgnorePair
+link
+run
+run_out_contains=PASS

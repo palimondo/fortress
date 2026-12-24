@@ -13,7 +13,7 @@ A point to report is a kind of change or finding that the curator wants to revie
 Put each of these that you have in your report, in this form, whatever else your brief asks for:
 
 - **Defects.** Each defect that you measured, and the test or ledger row that records it (`tests-writing.md`, "How a defect is recorded"). Also each defect that you read in the code and could not reproduce, with its file:line and the words "no run shows it".
-- **Sentences of the specification made false.** Each sentence of the specification that your change makes false, quoted with its file and line. Such a sentence says what walk or the compiled path does. It is in the effect of an Appendix I entry (`Specification/appendices/changes.tex`), or in a `\revision` or `\note{}` box beside a passage.
+- **Sentences of the specification made false.** Each sentence of the specification that your change makes false, quoted with its file and line. Such a sentence says what walk or the compiled path does. It stands in a `\revision` or `\note{}` box beside a passage, in an entry of Appendix I (`Specification/appendices/changes.tex`), or in the front matter (`Specification/fortress/preamble.tex`).
 - **Decisions.** Each choice that you made among alternatives, as a decision apart from the findings: what you chose, the alternatives, and the evidence, cited. If no decision of the curator covers it, say so, and say which reading you acted on. A decision left as a line inside the findings counts as not made.
 - **Points to report.** Each point that your brief names and the work reached, with its evidence, also one that only part of the work reached.
 - **For FACTS.** Each fact that your work established, in the hand-over form of "Writing to the record". If your brief let you write FACTS, give instead the number of each entry that you added or rewrote. If your work established no fact, write "none". A rule of how to do a task, such as how to cite or what to check before a run, is not a fact: list it under "Rules for the skills". If a property of the tree implies such a rule, hand over the property here, and the rule there.
@@ -48,6 +48,8 @@ A row is one line of eight cells, at most 1,200 characters, in the table of a to
 A row holds one gap. A new gap gets a new row, even when it is in the same code as another row's gap: never add it to that row as a note. If a row that your brief gives you holds more than one gap, split it with `split` (below). Report any other such row under "Defects".
 
 Cite a row as `R-307`, as an entry is cited as `F-87`. Write a list of rows out in full, `R-523, R-524, R-525`, never as a range: a search for `R-524` does not find a range.
+
+In a row's specification cell, cite the passage that the gap departs from. A row points to the specification, never the other way (`specification.md`, "Changing the text: the revision form").
 
 - Its status is one of seven words: `POSITIVE-VERIFIED`, `NEGATIVE-VERIFIED`, `NEGATIVE-BOUNDED`, `CONTESTED`, `RETIRED`, `FIXED`, `DUPLICATE`. The last three close a row. The row template (below) defines each.
 - Its class is a kind and an area, such as `implementation gap (checker)`.
@@ -124,7 +126,12 @@ To change a row:
   3. Run `$L split 307 KEPT NEW... --repoint FILE`, without `--dry-run`. It refuses a file that does not judge each citation once, but a file that you left unedited repoints nothing. It writes the rows, their history and every repointed citation in one step, and commits nothing. Its last line names the files that it wrote: commit those, with the history files beside the record files, in one commit.
 - `$L duplicate N --of M` makes row N a pointer to row M.
 - `$L close N --commit HASH --test NAME` marks row N `FIXED`, by the commit HASH and its test NAME. Run it once that commit is in `HEAD`, and commit the close after it. NAME can also be a file under `explorations/coordinator/tools/`, or `none` with `--note REASON`. For a `CONTESTED` row, add `--settled TEXT`, which names what settled its question.
-- `$L landing-check BASE` prints each problem, and exits 1 on any. Run it when your brief asks for it. It checks the whole ledger against the template, so a broken row that BASE already had counts too. The problems are a row that breaks the template, an `XXX` test deleted or renamed while a row that is not closed names it, a row that is not closed though a commit says it fixed it, and a FACTS or POSITIONS entry that disagrees with a row's status.
+- `$L landing-check BASE` prints each problem, and exits 1 on any. Run it when your brief asks for it. It checks the whole ledger against the template, and all of `Specification/`, so a problem that BASE already had there counts too. The problems are:
+  - a row that breaks the template;
+  - an `XXX` test deleted or renamed while a row that is not closed names it;
+  - a row that is not closed though a commit says it fixed it;
+  - a FACTS or POSITIONS entry that disagrees with a row's status;
+  - a line of `Specification/` that names a row or the ledger.
 
 ## The repository's history
 

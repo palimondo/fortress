@@ -1,0 +1,63 @@
+(* A trait and an object overload a method of their conditional parent at a narrower type, or narrow its result: a call runs the narrower declaration where its argument fits, else the parent's. *)
+component CondParentOverload
+export Executable
+
+trait Shape
+  area(): ZZ32
+end
+object Sq(n: ZZ32) extends Shape
+  area(): ZZ32 = n n
+end
+trait Par
+  low(o: Object): String = "Par.low"
+  fun(self, o: Object): String = "Par.fun"
+  own(o: Par): String = "Par.own"
+  me(): Par = self
+  tag(): String = "Par.tag"
+end
+trait Seq[\E extends Object\] extends { Par where { E extends Shape } }
+  low(o: String): String = "Seq.low"
+  fun(self, o: String): String = "Seq.fun"
+  own(o: Seq[\E\]): String = "Seq.own"
+  me(): Seq[\E\] = self
+  tag(): String = "Seq.tag"
+end
+object One[\E extends Object\](h: E) extends Seq[\E\]
+end
+object Box[\E extends Object\](h: E) extends { Par where { E extends Shape } }
+  low(o: String): String = "Box.low"
+end
+(* A closed trait whose clause lists the overloading type at any argument is not that type at its own. *)
+trait AnyLst comprises { Lst[\E\] } where [\E\]
+  cat(o: AnyLst): AnyLst = o
+  nm(): String
+end
+trait Lst[\E\] extends { AnyLst, Par where { E extends Shape } }
+  cat(o: Lst[\E\]): Lst[\E\] = self
+end
+object ALst[\E\](h: E, n: String) extends Lst[\E\]
+  nm(): String = n
+end
+
+viaPar(x: Par, o: Object): String = x.low(o)
+funPar(x: Par, o: Object): String = fun(x, o)
+ownPar(x: Par, o: Par): String = x.own(o)
+catAny(x: AnyLst, o: AnyLst): String = x.cat(o).nm()
+
+run(): () = do
+    assert(viaPar(One[\Sq\](Sq(1)), "s") = "Seq.low", "the trait's own")
+    assert(viaPar(One[\Sq\](Sq(1)), Sq(2)) = "Par.low", "the trait's inherited")
+    assert(viaPar(Box[\Sq\](Sq(1)), "s") = "Box.low", "the object's own")
+    assert(viaPar(Box[\Sq\](Sq(1)), Sq(2)) = "Par.low", "the object's inherited")
+    assert(funPar(One[\Sq\](Sq(1)), "s") = "Seq.fun", "a functional method, the trait's own")
+    assert(funPar(One[\Sq\](Sq(1)), Sq(2)) = "Par.fun", "a functional method, the trait's inherited")
+    assert(ownPar(One[\Sq\](Sq(1)), One[\Sq\](Sq(2))) = "Seq.own", "a parameter of the trait's type below its parent, the trait's own")
+    assert(ownPar(One[\Sq\](Sq(1)), Box[\Sq\](Sq(2))) = "Par.own", "a parameter of the trait's type below its parent, the trait's inherited")
+    viaMe: Par = One[\Sq\](Sq(1))
+    assert(viaMe.me().tag() = "Seq.tag", "a result narrowed below the parent's")
+    assert(catAny(ALst[\ZZ32\](1, "x"), ALst[\ZZ32\](2, "y")) = "x", "a closed trait's value of the same argument, the type's own")
+    assert(catAny(ALst[\ZZ32\](1, "x"), ALst[\String\]("s", "y")) = "y", "a closed trait's value of another argument, the trait's")
+    println("PASS")
+  end
+
+end

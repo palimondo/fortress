@@ -65,7 +65,7 @@ run() = do
     zeroUL: NN64 = widen(unsigned(0))
     oneUL: NN64 = widen(unsigned(1))
     maxUL: NN64 = BITNOT zeroUL
-    bigUL: NN64 = oneUL LSHIFT 32
+    bigUL: NN64 = 4294967296
 
     assert(shown(maxUL DOTPLUS oneUL), "0 : NN64", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN64 MAX DOTPLUS 1 wraps")
     assert(shown(zeroUL DOTMINUS oneUL), "18446744073709551615 : NN64", "opr-overview.tex, subsection \"Addition and Subtraction Operators\": NN64 0 DOTMINUS 1 wraps")

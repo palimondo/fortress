@@ -30,9 +30,9 @@ def role_of(label):
     base = re.sub(r':attempt\d+$', '', label)
     parts = base.split(':')
     head = parts[0]
-    if head in ('repair', 'judge') and len(parts) > 1 and parts[1] in ('review', 'gate', 'gate2'):
+    if head in ('repair', 'judge') and len(parts) > 1 and (parts[1] == 'review' or re.fullmatch(r'gate\d*', parts[1])):
         return head + ':merged'
-    if head in ('gate2',) or base.startswith('gate:'):
+    if re.fullmatch(r'gate\d+', head) or base.startswith('gate:'):
         return 'gate'
     return head
 

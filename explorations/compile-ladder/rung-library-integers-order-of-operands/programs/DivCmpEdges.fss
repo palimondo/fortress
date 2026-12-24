@@ -1,0 +1,20 @@
+component DivCmpEdges
+export Executable
+f[\T extends Number\](a: T, b: T): Boolean = a = b
+run(): () = do
+  z: ZZ32 = 5; n: ZZ64 = 7; q: QQ = 7/2; x: RR64 = 2.5; u: NN64 = 9; b: ZZ8 = -7; w: NN16 = 3
+  println("minmax   " (z MINMAX q) " " (z MIN q) " " (n MAX q) " " (z MINNUM q) " " (z MAXNUM q) " " (z MINMAX x) " " (z CMP x) " " (z MINMAX n))
+  println("juxt     " (z q) " " (z + q) " " (z - q) " " (z / q) " " (z =/= q) " " (z <= q) " " (z >= q) " " (z > q))
+  println("cmp      " (z CMP q) (q CMP z) (u CMP q) (b CMP q) (z CMP (0/0)) ((0/0) CMP z) ((1/0) CMP (1/0)) (z CMP (-1/0)) (1/2 CMP q))
+  println("divs     " (b DIVREM n) " " (b DIVMOD n) " " (b DIVIDES n) " " (w DIVREM b) " " (w DIVMOD b) " " (z DIVREM u) " " (w DIVMOD u))
+  println("lit      " (20 DIVREM n) " " (n DIVREM 20) " " (20 DIVMOD b) " " (7 DIVIDES n) " " (n DIVIDES 21) " " (300 DIVREM b) " " (20 DIVREM 3) " " (3 DIVIDES 21))
+  println("gen      " g(b, n) " " h[\ZZ8\](b, b))
+  try println("zero " (z DIVREM (0 z))) catch e DivisionByZero => println("zero raised") end
+  try println("zerom " (b DIVMOD (0 b))) catch e DivisionByZero => println("zero raised") end
+  m8: ZZ8 = -128; one8: ZZ8 = -1
+  try println("ovf " (m8 DIVMOD one8)) catch e IntegerOverflow => println("ovf raised") end
+  println("ok " (m8 DIVMOD (2 one8)) " " (m8 DIVMOD m8) " " (m8 DIVIDES m8) " " (0 DIVIDES b))
+end
+g[\I extends Integral[\I\]\](a: I, b: I): (I, I) = a DIVMOD b
+h[\I extends Integral[\I\]\](a: I, b: I): Boolean = a DIVIDES b
+end

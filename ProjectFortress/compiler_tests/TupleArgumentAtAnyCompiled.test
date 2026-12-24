@@ -1,0 +1,4 @@
+tests=TupleArgumentAtAnyCompiled
+link
+run
+run_out_contains=PASS

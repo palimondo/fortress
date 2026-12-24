@@ -1,0 +1,4 @@
+# Compiled, a call that two varargs functions take, at a number of arguments that no declaration of the name has as plain parameters, runs the less specific one after REACHED: the dispatch method holds the numbers that a declaration's parameter list has alone.
+tests=XXXOneLibraryVarargsPairChoice
+run
+run_out_contains=REACHED

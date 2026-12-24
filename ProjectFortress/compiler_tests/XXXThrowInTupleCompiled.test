@@ -1,0 +1,3 @@
+tests=XXXThrowInTupleCompiled
+compile
+compile_err_contains=is not implemented!

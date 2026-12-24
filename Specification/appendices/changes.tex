@@ -2514,17 +2514,20 @@ which both are converted, by that type's own \EXP{=}: a \EXP{\mathbb{Z}8} and an
 \EXP{\mathbb{N}8} at \EXP{\mathbb{Z}16} (\secref{revival-generic-equals}).
 \Library\ declare no \EXP{=} between two number types, and their general
 \EXP{=} is generic,
-\EXP{\KWD{opr}\;=\llbracket{}T\rrbracket(a\COLON{}T, b\COLON{}T)}, with the
-answer \EXP{a \sequiv b}.
-Where no type takes both, as for a \EXP{\mathbb{Q}} and an \EXP{\mathbb{R}64}, or
-for an \EXP{\mathbb{R}64} and a \EXP{\mathbb{Z}64}, \VAR{T} is its bound and the
-answer is \VAR{false}; a program that means their values writes the conversion,
-\EXP{x.\VAR{asRR64} = y}.
-Two values of different types are never strictly equivalent
-(\secref{equivalence}), so the general \EXP{=} answers \VAR{false} for them, on
-the interpreter as in the compiled code's helper.
+\EXP{\KWD{opr}\;=\llbracket{}T\rrbracket(a\COLON{}T, b\COLON{}T)}.
+It compares two numbers of the libraries' types by their exact values, and any
+other two values by \EXP{\sequiv}.
+So where no type takes both, as for a \EXP{\mathbb{Q}} and an \EXP{\mathbb{R}64}, or
+for an \EXP{\mathbb{R}64} and a \EXP{\mathbb{Z}64}, they are equal if their values
+are: the \EXP{\mathbb{Z}64} 3 equals the \EXP{\mathbb{R}64} 3.0, and the
+\EXP{\mathbb{Z}64} $2^{53}+1$ does not equal the \EXP{\mathbb{R}64} $2^{53}$.
+An infinity of \EXP{\mathbb{Q}} equals the floating-point infinity of its sign and
+no other number, and a floating-point NaN equals nothing.
+The written conversion \EXP{x.\VAR{asRR64} = y} rounds first, and the unwritten
+\EXP{=} does not.
 A number type of a program's own compares by the \EXP{=} it declares, or else by
-the general \EXP{=}.
+the general \EXP{=}, which compares its values by \EXP{\sequiv}, also beside a
+number of the libraries.
 \revision{revival-generic-equals}{The passage said that \library\ declare an
 \EXP{=} at both types of each of their forty-one coercions between number types,
 and that two numbers of other types compare by a fallback \EXP{=} over
@@ -4870,17 +4873,16 @@ specific declaration that takes it.}
 \EXP{\neq} as the negation of the type's own \EXP{=}
 (\nolinkurl{ProjectFortress/tests/NumeralEqualsNumberWalk.fss},
 \nolinkurl{NotEqualNumeral.fss} and \nolinkurl{NumeralMostSpecificWalk.fss}).
-For a variable \VAR{a} declared of type \TYP{Any} that holds a zero of
-\EXP{\mathbb{N}32}, \EXP{a = 0} is \VAR{false}: nothing gives the numeral a type,
-so it has its default.
-A number typed \TYP{Any}, \TYP{Number} or a type
-parameter is not converted: for an \VAR{a} of such a type that holds a
-\EXP{\mathbb{Z}64},
-\EXP{a = i} for an \VAR{i} of type \EXP{\mathbb{Z}32} and of its value is
-\VAR{false}.
-\revision{revival-generic-equals}{Until this change \EXP{a = i} was
-\VAR{true}, by one of the declarations of \EXP{=} between
-two number types that \library\ no longer have.}
+For a variable \VAR{a} declared of type \TYP{Any} that holds the
+\EXP{\mathbb{R}32} nearest to 0.1, \EXP{a = 0.1} is \VAR{false}: nothing gives
+the numeral a type, so it has its default, the \EXP{\mathbb{R}64} nearest to 0.1.
+A number typed \TYP{Any}, \TYP{Number} or a type parameter is not converted, but
+the general \EXP{=} compares its value (\secref{revival-asfloat}): for an
+\VAR{a} of such a type that holds a zero of \EXP{\mathbb{N}32} both \EXP{a = 0},
+and \EXP{a = i} for a zero \VAR{i} of type \EXP{\mathbb{Z}64}, are \VAR{true}.
+\revision{revival-generic-equals}{The passage said that \EXP{a = 0} and
+\EXP{a = i} are \VAR{false}: the general \EXP{=} then compared two numbers by
+\EXP{\sequiv}.}
 A \KWD{nat} or \KWD{int} parameter of $2^{31}$ or more, other than one of a
 numeral type's four numbers, used as a value is refused statically where the type
 checker knows the size, as the revival decided on 8~December 2026, and throws an
@@ -6233,6 +6235,52 @@ This type can be abbreviated as \EXP{T [n_{\mathrm{0}}, \cdots, n_{k-1}]}.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The numerals among the results of an expression}
+\seclabel{revival-numeral-results}
+
+\begin{description}
+\item[Affected section] \secref{numeral-default}.
+\item[Change] The sentence that gives the numerals in the branches of an
+\KWD{if} or \KWD{case} expression, whose value is bound to a variable declared
+without a type, the narrowest default that holds them all names every
+expression that gives one of several results: a \KWD{typecase} expression, by
+its clauses; a \KWD{try} expression, by its block and its \KWD{catch} clauses;
+and a \KWD{label} expression, by its body and the \KWD{with} value of each
+\KWD{exit} from it.
+It says that the rule holds also where such an expression is the last of a
+block or the body of an \KWD{atomic} expression, and that a \KWD{throw} or an
+\KWD{exit} among the results gives no value.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+revival's decision on numerals, that a numeral takes its default where nothing
+fixes a type (\secref{revival-numerals}).
+A variable has one type, so the numerals that it can hold take one default
+together, whichever expression chooses among them: the reason that the sentence
+has for an \KWD{if} expression holds for each of the others.
+Both implementations already read a numeral that is such a result so.
+A \KWD{throw} and an \KWD{exit} have the type \TYP{BottomType}, which adds
+nothing to the type of the expression.
+A reversal would restore the two forms, and then say what type the numerals in
+the others have.
+\item[Effect] Both implementations bind \VAR{y} as a \EXP{\mathbb{Z}64} where
+the results are 1 and 3000000000, in each of the forms.
+A \KWD{typecase} expression whose clauses end in \EXP{(1, 2)} and \EXP{(3, 4)}
+is a pair of \EXP{\mathbb{Z}32} values.
+The text does not speak of a numeral beside a result that is no numeral, as a
+\EXP{\mathbb{Z}64} value.
+\item[Original text] The Working Draft of February 2011 does not say how such a
+numeral is read.
+The passage that this change revises is the revival's own text;
+\nolinkurl{Specification/basic/inference.tex}, lines 389--391, said, before this
+revision:
+\begin{quote}
+The branches of an \KWD{if} or \KWD{case} expression whose value is bound to a
+variable declared without a type are read in the same way: numerals there take
+the narrowest default that holds them all.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{A method without a body that the API does not export}
 \seclabel{revival-export-unexported-abstract}
 
@@ -6284,6 +6332,47 @@ with method or field declarations provided by
 (contained in or inherited by)
 any declarations exported by the API.
 \end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{One definition for the declarations of two APIs}
+\seclabel{revival-export-one-definition}
+
+\begin{description}
+\item[Affected section] \secref{export-statements}.
+\item[Change] A sentence states that one definition of a component must not
+participate in satisfying declarations of two exported \apisN.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it states in the text
+a technical decision of the team that a release build hides.
+A draft note in \chapref{components}, which came into the repository with the
+decisions made since the 1.0 release (commit \texttt{93f5018fd} of 11~November
+2009), says: ``A definition in a component must not match more than one
+declaration in exported APIs.''
+The team's export check quoted a rule of its own, by the name of the
+declaration, and applied it to traits, objects and type aliases alone.
+The revival's check counts the definition, the note's word: with overloading, a
+name does not tell which definition satisfies which declaration.
+Within one \apiN, a function of a wider parameter type still satisfies the
+declarations that it covers, so the sentence speaks of two \apisN.
+A reversal would leave the rule in the draft note, and a reader of a release build
+without the reason why such a component is refused.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-export-check-two-apis-where/decision-record.md}
+in the revival's repository.
+\item[Effect] A component one of whose
+functions, variables, traits, objects or type aliases satisfies a declaration of
+each of two exported \apisN\ is refused
+(\nolinkurl{ProjectFortress/compiler_tests/XXXExportOneDefinitionTwice.test}), and
+one whose two functions of one name satisfy one declaration each is valid
+(\nolinkurl{ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.test}).
+A declaration that two exported \apisN\ both hold, by the \KWD{comprises} clause of
+an \apiN\ that the draft notes propose and the implementations build, counts as one.
+\item[Original text] None.
+The sentence stands after the paragraph of
+\nolinkurl{Specification-1.0-frozen/basic/components/source-code.tex} that begins
+``A component must provide a declaration, or a set of declarations'', which is
+unchanged.
 \item[Route C] The same under route~C.
 \end{description}
 
@@ -6401,7 +6490,8 @@ at a constructor call, its static arguments inferred or written, the
 object's condition is decided as at a use of its type.
 The condition is decided at a reference where the reference is made, its
 static arguments written or fixed by the arrow type that receives it, also
-where it is passed as a value.
+where it is passed as a value; a reference with written static arguments to an
+overloaded name is to the declarations whose conditions hold at them.
 The interpreter, which checks no static types, decides each condition at
 each instance where the program makes it, and refuses there a call, a
 coercion or a type whose condition is false; where it makes an object, it
@@ -6414,7 +6504,10 @@ static argument is outside its parameter's kind, or at which a size
 condition of its type's own \KWD{where} clause is false or not computed,
 with an error that no handler of the program catches
 (\nolinkurl{ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.test}
-and \nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test}).
+and \nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test}), and in
+the same words an instance at a size that it cannot compute, as a power at a
+negative exponent
+(\nolinkurl{ProjectFortress/compiler_tests/IntPowerUncomputedInstanceRun.test}).
 \item[Original text] No such paragraph: the list of the forms of a static
 parameter constraint and the sentences after it,
 \nolinkurl{Specification-1.0-frozen/basic/trait-parameters.tex}, lines
@@ -6485,6 +6578,100 @@ lines 283--285:
 Similarly, a declaration
 $\Ps_0.\f(\Ps)$ is more specific than a declaration $\Qs_0.\f(\Qs)$
 if $\Ps_0 \strictsubtype \Qs_0$ and $\Ps \strictsubtype \Qs$.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{The setter of a mutable field}
+\seclabel{revival-mutable-field-setter}
+
+\begin{description}
+\item[Affected sections] \secref{abstract-fields}; \secref{fields}.
+\item[Change] A field of an object that is declared with the modifier \KWD{var}
+or initialized with `\EXP{\ASSIGN}' has an implicit setter method, as a field
+with the modifier \KWD{settable} does, whether or not it is \KWD{hidden}, unless
+the object declares an explicit one.
+\secref{fields} states the rule, and \secref{abstract-fields} names it beside
+the modifier \KWD{settable}.
+The sentence that \KWD{var} without \KWD{settable} only affects implementations
+now speaks of an API, whose field declarations do not include \KWD{var}: an API
+declares the setter of such a field with the modifier \KWD{settable}.
+Each passage gains a box.
+\item[Rationale] This change does not follow from route~A.
+It follows the revival's rule that the team's later decision wins over its
+earlier one.
+The team gave a field initialized with `\EXP{\ASSIGN}', and one declared
+\KWD{var}, a setter in two commits of 18~August 2008, ``Fixed a bug recognizing
+settable fields without modifiers'' and ``Removed the atomic/var modifier from
+the generated getter/setter declarations'' (commits \texttt{3a9752908} and
+\texttt{56afbe7a1}), each with an assignment from outside the object added to
+\nolinkurl{ProjectFortress/tests/setterTest.fss}.
+The text came into the repository with the rest of the specification on
+6~November 2009 (commit \texttt{0f49d8698}), before the technical decisions made
+since the 1.0 release were written into it, as that commit's message says.
+A reversal to the original sentence would let only the object's own methods assign
+a field without \KWD{settable}; it would take the setter from such a field in both
+implementations, and give the modifier to each field that code outside its object
+assigns, in \library\ and in programs.
+\item[Effect] None on the implementations, which both follow the rule:
+\nolinkurl{ProjectFortress/tests/setterTest.fss} assigns both kinds of field
+from outside the object under the interpreter, and
+\nolinkurl{ProjectFortress/compiler_tests/AbstractFieldDefined.fss} on the
+compiled path.
+An object whose field is declared \KWD{var} or initialized with `\EXP{\ASSIGN}'
+satisfies an \apiN\ that declares the field \KWD{settable}, by the field's implicit
+setter (\secref{export-statements}).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/traits.tex},
+lines 598--600 and 611--613:
+\begin{quote}
+A field declaration with the modifier \KWD{settable} has an implicit
+setter method unless there is an explicit setter declared in the enclosing
+trait.
+\end{quote}
+\begin{quote}
+Because the \KWD{settable} modifier implies \KWD{var}, and
+the \KWD{var} modifier without \KWD{settable} only affects implementations,
+abstract field declarations do not include the \KWD{var} modifier.
+\end{quote}
+\nolinkurl{Specification-1.0-frozen/basic/objects.tex}, lines 275--278, whose two
+sentences are unchanged and enclose the new one.
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{A reference to a field of a trait}
+\seclabel{revival-trait-field-receiver}
+
+\begin{description}
+\item[Affected section] \secref{fields}.
+\item[Change] A ``naked'' identifier reference to a field of a trait, within the
+declaration of the trait, is a static error: the trait's body names the field by
+dotted field access, as \EXP{\mathord{\KWD{self}}.\VAR{id}}.
+The Working Draft implied that such a reference invokes the getter of the field.
+The passage gains a box.
+An object declaration or object expression still names its own fields by
+``naked'' references.
+\item[Rationale] This change does not follow from route~A.
+A note of the team in \secref{methods}, of 11~August 2008, says that such a
+reference is not allowed, ``We require a dotted field access by a `self.'
+prefix'', and a release build hides it.
+The team's name resolution states the same rule in a comment of 14~August 2008
+(commit \texttt{3de10c33e}): ``References to all three must have an explicit
+receiver'', of the fields, getters and setters of a trait.
+No implementation ran the other reading: both accepted the reference and stopped
+where it was evaluated.
+A reversal would make the reference a call of the getter, or of the setter where
+it is assigned, in the name resolution that both implementations share.
+\item[Effect] The reference is refused
+(\nolinkurl{ProjectFortress/tests/NakedTraitFieldRefusedWalk.fss}).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/objects.tex},
+lines 337--345:
+\begin{quote}
+Within an object declaration or object expression, a field can be accessed by a
+``naked'' identifier reference.
+Unlike within trait declarations, such a reference does \emph{not} invoke the
+getter or setter method of that name.
+To invoke a getter or setter of that name, it is necessary to use dotted field
+access.
 \end{quote}
 \item[Route C] The same under route~C.
 \end{description}
@@ -6584,8 +6771,11 @@ The nearest such value on the numeral's left decides, and only where none stands
 there the nearest on its right.
 The numeral is converted once, from its exact value, into the type of its
 parameter.
-Where no value decides, and where the type of both parameters is wider than the
-value's, as \TYP{Any} is, a numeral at a call is read as before.
+Where the type of both parameters is wider than the value's, as \TYP{Any} is, the
+numeral has the value's type too, unless its own coercion reaches a more specific
+declaration; and the arguments of a varargs parameter of such a type stand each
+by itself.
+Where no value decides, a numeral at a call is read as before.
 \secref{resolving-coercion} says that such a numeral counts as an argument of
 the value's type, without a coercion, in the order of the declarations and in
 the two sets of its definition.
@@ -6622,17 +6812,30 @@ exponent: \EXP{10^{n}} for an \VAR{n} of type \EXP{\mathbb{Z}64} is then a
 A reversal to that reading would drop the sentence on one type and its two
 examples from \secref{coercion}, and the test of it from both implementations; a
 reversal of the whole change would restore the passages below.
-\item[Effect] Both implementations read a numeral at a call as the text says
-(\nolinkurl{ProjectFortress/tests/NumeralEqualsNumberWalk.fss},
+Until 24~December 2026 the text left out a declaration that takes both at a type
+wider than the value's, as \EXP{\sequiv} does: its numeral had its default, and
+\EXP{n \sequiv 7} was \VAR{false} for an \VAR{n} of type \EXP{\mathbb{Z}64} and of
+value 7.
+The rule of 22~December has no such exception, so the revival took it out.
+Two limits stay.
+A numeral still goes to a more specific declaration that its own coercion
+reaches, which that rule names.
+And a varargs parameter of a wider type relates no two of its arguments: read to
+the letter there, the rule makes the 7 of
+\EXP{\VAR{format}(\hbox{\rm``\STR{loss~\%f~after~\%d~steps}''}, x, 7)} a 7.0
+beside an \VAR{x} of type \EXP{\mathbb{R}64}, which that conversion refuses.
+\item[Effect] The programs
+\nolinkurl{ProjectFortress/tests/NumeralEqualsNumberWalk.fss},
 \nolinkurl{NumeralMostSpecificWalk.fss}, \nolinkurl{NumeralMeetingRuleWalk.fss}
 and \nolinkurl{SmallIntegerTypes.fss}, which the revival's gate runs on both
 paths, and
 \nolinkurl{ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss}, on
-the compiled path's own library).
-\EXP{n \sequiv 7} is \VAR{false} for an \VAR{n} of type \EXP{\mathbb{Z}64} and
-of value 7: its one declaration takes both at \TYP{Any}, so the 7 has its
-default, and values of two types are never strictly equivalent
-(\secref{equivalence}).
+the compiled path's own library, read a numeral at a call as the text says.
+\EXP{n \sequiv 7} is \VAR{true} for an \VAR{n} of type \EXP{\mathbb{Z}64} and
+of value 7: its one declaration takes both at \TYP{Any}, so the 7 is a
+\EXP{\mathbb{Z}64} too.
+So a program's own function of two parameters of type \TYP{Any} that prints the
+numeral beside an \EXP{\mathbb{R}64} prints 7.0 for the 7.
 \item[Original text] The Working Draft of February 2011 does not say how a
 numeral beside a value is read.
 The passages that this change revises are the revival's own text.
@@ -6678,12 +6881,12 @@ declaration that takes it''.
 \item[Change] The effect of \secref{revival-asfloat} says that two numbers of
 different types compare by \EXP{=} at the narrowest type into which both are
 converted, by that type's own \EXP{=}; that \library\ declare no \EXP{=} between
-two number types; and that their general \EXP{=} is generic, with both operands
-of one type.
+two number types; and that their general \EXP{=} is generic, and compares two
+numbers by their exact values and any other two values by \EXP{\sequiv}.
 The effect of \secref{revival-numeral-type} says that the top-level declaration
 of \EXP{\neq} is generic, and the effect of \secref{revival-numerals} that a
 number whose static type is \TYP{Any}, \TYP{Number}
-or a type parameter is not converted.
+or a type parameter is not converted, but compared by its value.
 \item[Rationale] This change does not follow from route~A.
 The revival decided on 22~December 2026 that \EXP{=} works as \EXP{+} does: each
 type's own, plus conversion.
@@ -6699,12 +6902,25 @@ beside \EXP{i \leq u} \VAR{true}, and a number type of a program's own needed on
 more for each type that it converts from.
 The compiled path's own library, the team's later word, declares no \EXP{=}
 between two number types, and no general one.
-A reversal would declare the general \EXP{=} over \TYP{Any} again, and either the
-82 declarations with it or 30 more, for the fifteen pairs left out.
+On 24~December 2026 the revival gave the general \EXP{=} its comparison of two
+numbers by value.
+Until then its answer was \EXP{a \sequiv b}, and so \VAR{false} for two numbers
+that no type takes both, as the \EXP{\mathbb{Z}64} 3 and the \EXP{\mathbb{R}64}
+3.0, with no error, and in the compiled code for numbers whose static type hides
+them: a generic Euclid's test \EXP{b = 0} was \VAR{false} for a zero of
+\EXP{\mathbb{Z}64}, so that it divided by zero.
+In the Working Draft \EXP{=} compares two numbers numerically
+(\secref{basic-rationals}); every implicit conversion of \library\ is exact
+(\secref{revival-int-float}), and so is this comparison, where one after a
+conversion into \EXP{\mathbb{R}64} would find the \EXP{\mathbb{Z}64} $2^{53}+1$
+equal to the \EXP{\mathbb{R}64} $2^{53}$.
+The way not taken is to refuse such a comparison, as \EXP{n < x} is refused.
+A reversal would give the general \EXP{=} the answer \EXP{a \sequiv b} again, or
+declare it over \TYP{Any}, and either the 82 declarations with it or 30 more, for
+the fifteen pairs left out.
 \item[Effect] \Library\ declare
-\EXP{\KWD{opr}\;=\llbracket{}T\rrbracket(a\COLON{}T, b\COLON{}T)}, with the
-answer \EXP{a \sequiv b}, \EXP{\neq} as its negation in the same form, and none
-of the 82 (\nolinkurl{Library/FortressLibrary.fsi};
+\EXP{\KWD{opr}\;=\llbracket{}T\rrbracket(a\COLON{}T, b\COLON{}T)}, \EXP{\neq} as
+its negation in the same form, and none of the 82 (\nolinkurl{Library/FortressLibrary.fsi};
 \nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi}).
 On both paths each of the 56 pairs of two number types that have a common type
 answers by the numbers' values, and tuples of one size compare after each
@@ -6714,8 +6930,10 @@ number type of a program's own that declares \EXP{=} once, beside a number that
 converts into it (\nolinkurl{NumberEqualityOwnTypeWalk.fss}).
 The ten pairs that no type takes both, an \EXP{\mathbb{R}64} or an
 \EXP{\mathbb{R}32} beside an \EXP{\mathbb{N}32}, a \EXP{\mathbb{Z}64}, an
-\EXP{\mathbb{N}64}, a \EXP{\mathbb{Z}} or a \EXP{\mathbb{Q}}, compare as before:
-\EXP{=} is \VAR{false}, with no error.
+\EXP{\mathbb{N}64}, a \EXP{\mathbb{Z}} or a \EXP{\mathbb{Q}}, compare by their exact
+values, a \EXP{\mathbb{Q}}'s infinity equal to the floating-point infinity of its
+sign; and so does a number of \library\ whose static type is \TYP{Any},
+\TYP{Number} or a type parameter, beside another number of \library.
 \VAR{assert} and \VAR{deny} of two values are generic in the same way, so that
 \EXP{\VAR{assert}(n, i)} for a \EXP{\mathbb{Z}64} and a \EXP{\mathbb{Z}32} of one
 value passes.

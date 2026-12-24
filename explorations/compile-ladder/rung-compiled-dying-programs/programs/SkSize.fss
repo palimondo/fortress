@@ -1,0 +1,55 @@
+component SkSize
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object N[\nat n\]
+  v(): ZZ32 = n
+end
+trait Other end
+trait Wide
+  a[\nat n\](x: N[\n\]): Shape
+  b[\nat n, T extends Object\](x: T, k: ZZ32): Shape
+  c[\nat n, nat m\](): Shape
+  d[\opr OOP\](x: ZZ32): Shape
+  e[\nat n\](x: ZZ32): Shape
+  e[\nat n\](x: String): Shape
+
+end
+trait Narrow extends Wide
+  a[\nat k\](x: N[\k\]): Sq
+  b[\nat k, U extends Object\](x: U, j: ZZ32): Sq
+  c[\nat i, nat j\](): Sq
+  d[\opr PLX\](x: ZZ32): Sq
+  e[\nat k\](x: ZZ32): Sq
+  e[\nat k\](x: String): Sq
+end
+object Later extends { Other, Narrow }
+  a[\nat k\](x: N[\k\]): Sq = do println(k.asString || x.v().asString); Sq end
+  b[\nat k, U extends Object\](x: U, j: ZZ32): Sq = do println(k.asString || " " || x || j.asString); Sq end
+  c[\nat i, nat j\](): Sq = do println((i - j).asString); Sq end
+  d[\opr PLX\](x: ZZ32): Sq = do println(x.asString); Sq end
+  e[\nat k\](x: ZZ32): Sq = do println("Z" || (k + x).asString); Sq end
+  e[\nat k\](x: String): Sq = do println("S" || k.asString || x); Sq end
+
+end
+viaT[\T extends Wide\](t: T): String = t.c[\9, 4\]().nm() || t.e[\1\]("t").nm() || t.a(N[\6\]).nm()
+run(): () = do
+  w: Wide = Later
+  println(w.a(N[\3\]).nm())
+  println(w.a[\3\](N[\3\]).nm())
+  println(w.b[\4, String\]("x", 5).nm())
+  println(w.c[\7, 2\]().nm())
+  println(w.d[\+\](5).nm())
+  println(w.e[\2\](5).nm())
+  println(w.e[\2\]("five").nm())
+  println(viaT[\Later\](Later))
+  n: Narrow = Later
+  println(n.a(N[\3\]).nm())
+  println(n.d[\+\](5).nm())
+  println("PASS")
+end
+end

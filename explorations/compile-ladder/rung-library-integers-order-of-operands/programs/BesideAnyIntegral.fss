@@ -1,0 +1,26 @@
+component BesideAnyIntegral
+export Executable
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; ZZ => "zz"; RR64 => "rr64"; RR32 => "rr32"; else => "other" end
+two(a: Any, b: Any): String = kind(a) " " kind(b)
+gen[\I extends Integral[\I\]\](k: I): String = two(k, 7) " " (k SEQV 7) " " (7 SEQV k) " " (k = 7)
+genA[\I extends AnyIntegral\](k: I): String = two(k, 7) " " (k SEQV 7)
+genQ[\I extends { Number, StandardPartialOrder[\I\] }\](k: I): String = two(k, 7) " " (k SEQV 7)
+run(): () = do
+  n: ZZ64 = 7
+  i: ZZ32 = 7
+  z: ZZ = 7
+  k: AnyIntegral = i
+  l: AnyIntegral = n
+  m: AnyIntegral = z
+  h: AnyIntegral = 7
+  println("anyint zz32 " two(k, 7) " " (k SEQV 7) " " (7 SEQV k) " " (k = 7))
+  println("anyint zz64 " two(l, 7) " " (l SEQV 7) " " (l = 7))
+  println("anyint zz   " two(m, 7) " " (m SEQV 7) " " (m = 7))
+  println("anyint num  " two(h, 7) " " (h SEQV 7) " " (h = 7))
+  println("gen zz32    " gen(i))
+  println("gen zz64    " gen(n))
+  println("gen zz      " gen(z))
+  println("genA zz32   " genA(i))
+  println("genQ zz32   " genQ(i))
+end
+end

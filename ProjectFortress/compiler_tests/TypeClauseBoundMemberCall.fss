@@ -1,0 +1,81 @@
+(* A member of a trait or an object calls a method of the bound that the type's where clause, or the condition of its conditional extends entry, gives a static parameter. *)
+component TypeClauseBoundMemberCall
+export Executable
+
+trait Shape
+  getter side(): ZZ32
+  area(): ZZ32
+  more[\V\](v: V): ZZ32
+end
+object Sq(n: ZZ32) extends Shape
+  getter side(): ZZ32 = n
+  area(): ZZ32 = n n
+  more[\V\](v: V): ZZ32 = n + 1
+end
+trait Named
+  name(): String
+end
+object Tag(s: String) extends Named
+  name(): String = s
+end
+trait Sized
+  size(): ZZ32
+end
+
+object Hold[\T extends Object\](x: T) where { T extends Shape }
+  dot[\U\](y: U): ZZ32 = x.area()
+  fun[\U\](self, y: U): ZZ32 = x.area() + 1
+  both[\U extends Object\](y: U): String where { U extends Named } = y.name() || " " || x.side
+end
+trait Held[\T extends Object\] where { T extends Shape }
+  v(): T
+  tdot[\U\](y: U): ZZ32 = v().area()
+  tgen[\U\](y: U): ZZ32 = v().more[\U\](y)
+  tfun[\U\](y: U, self): ZZ32 = v().area() + 1
+end
+object HeldO[\T extends Object\](x: T) extends Held[\T\] where { T extends Shape }
+  v(): T = x
+end
+
+trait CondT[\T extends Object\] extends { Sized where { T extends Shape } }
+  c(): T
+  size(): ZZ32 = c().area()
+  cdot[\U\](y: U): ZZ32 = c().area() + 1
+  cfun[\U\](self, y: U): ZZ32 = c().area() + 2
+end
+object CondTO[\T extends Object\](x: T) extends CondT[\T\]
+  c(): T = x
+end
+object CondO[\T extends Object\](x: T) extends { Sized where { T extends Shape } }
+  kept: ZZ32 = x.side
+  size(): ZZ32 = x.area()
+  odot[\U\](y: U): ZZ32 = x.area() + 1
+  ogen(): ZZ32 = x.more[\String\]("a")
+  ofun[\U\](self, y: U): ZZ32 = x.area() + 2
+  clo(): ZZ32 = do g = fn (k: ZZ32): ZZ32 => x.area() + k; g(3) end
+end
+
+run(): () = do
+    h = Hold[\Sq\](Sq(3))
+    assert(h.dot[\String\]("a") = 9, "an object's where clause, a generic method")
+    assert(fun[\String\](h, "a") = 10, "an object's where clause, a generic functional method")
+    assert(h.both[\Tag\](Tag("t")) = "t 3", "an object's where clause beside the method's own")
+    t = HeldO[\Sq\](Sq(3))
+    assert(t.tdot[\String\]("a") = 9, "a trait's where clause, a generic method")
+    assert(t.tgen[\String\]("a") = 4, "a trait's where clause, a generic method that calls one")
+    assert(tfun[\String\]("a", t) = 10, "a trait's where clause, a generic functional method")
+    c = CondTO[\Sq\](Sq(3))
+    assert(c.size() = 9, "a trait's conditional parent, a method")
+    assert(c.cdot[\String\]("a") = 10, "a trait's conditional parent, a generic method")
+    assert(cfun[\String\](c, "a") = 11, "a trait's conditional parent, a generic functional method")
+    o = CondO[\Sq\](Sq(3))
+    assert(o.kept = 3, "an object's conditional parent, a field")
+    assert(o.size() = 9, "an object's conditional parent, a method")
+    assert(o.odot[\String\]("a") = 10, "an object's conditional parent, a generic method")
+    assert(o.ogen() = 4, "an object's conditional parent, a method that calls a generic one")
+    assert(ofun[\String\](o, "a") = 11, "an object's conditional parent, a generic functional method")
+    assert(o.clo() = 12, "an object's conditional parent, a closure")
+    println("PASS")
+  end
+
+end

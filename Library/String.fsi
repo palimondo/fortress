@@ -40,6 +40,7 @@ api String
     getter numFlat(): ZZ32
     getter ssize(): ZZ32
     getter sdepth(): ZZ32
+    getter avFlat(): RR32
     collectStatsFor(s: String): ()
   end StringStats
 

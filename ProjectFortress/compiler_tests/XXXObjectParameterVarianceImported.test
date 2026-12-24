@@ -1,0 +1,3 @@
+tests=ObjectParameterVarianceImported
+compile
+compile_err_WImatches=(?s).*ObjectParameterVarianceApi\\.fsi:9:[0-9:-]* Type error: static parameter S of the object Tag is declared to be covariant, but an object's static parameters are always invariant.*

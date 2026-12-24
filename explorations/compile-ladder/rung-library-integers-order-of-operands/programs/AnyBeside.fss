@@ -1,0 +1,54 @@
+component AnyBeside
+export Executable
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; RR64 => "rr64"; RR32 => "rr32"; else => "other" end
+two(a: Any, b: Any): String = kind(a) " " kind(b)
+parted[\A, B\](a: A, b: B): String = kind(a) " " kind(b)
+one[\T\](a: T, b: T): String = kind(a) " " kind(b)
+num(a: Number, b: Number): String = kind(a) " " kind(b)
+three(a: Any, b: Any, c: Any): String = kind(a) " " kind(b) " " kind(c)
+anyObj(a: Any, b: Object): String = kind(a) " " kind(b)
+pairOf(p: (Any, Any)): String = do (a, b) = p; kind(a) " " kind(b) end
+object Box2(a: Any, b: Any)
+  show(): String = kind(a) " " kind(b)
+  m(x: Any, y: Any): String = kind(x) " " kind(y)
+  fm(self, x: Any, y: Any): String = kind(x) " " kind(y)
+end
+trait Trt
+  g(x: Any, y: Any): String = kind(x) " " kind(y)
+end
+object Imp extends Trt end
+over(a: Any, b: Any): String = "any " kind(a) " " kind(b)
+over(a: String, b: String): String = "string"
+opr OPLUS(a: Any, b: Any): String = kind(a) " " kind(b)
+run(): () = do
+  n: ZZ64 = 7
+  i: ZZ32 = 7
+  x: RR64 = 1.5
+  f: RR32 = 1.5
+  println("two       " two(n, 7) ", " two(7, n) ", " two(x, 7) ", " two(f, 0.5) ", " two(i, 0.5))
+  println("two big   " two(i, 3000000000) ", " two(n, -7) ", " two(n, 3 + 4) ", " two(x, -7) ", " two(x, 1/2))
+  println("number    " num(n, 7) ", " num(x, 7))
+  println("parted    " parted(n, 7))
+  println("partedAny " parted[\Any, Any\](n, 7))
+  println("one       " one(n, 7) ", " one(x, 7))
+  println("oneAny    " one[\Any\](n, 7))
+  println("three     " three(n, 7, x) ", " three(n, x, 7) ", " three(7, n, x) ", " three(7, 8, x))
+  println("anyObj    " anyObj(n, 7))
+  println("over      " over(n, 7))
+  println("oplus     " (n OPLUS 7) ", " (7 OPLUS n))
+  bx = Box2(n, 7)
+  println("object    " bx.show())
+  println("method    " bx.m(n, 7))
+  println("fmethod   " fm(bx, n, 7))
+  t: Trt = Imp
+  println("trait     " t.g(n, 7))
+  g: (Any, Any) -> String = two
+  println("value     " g(n, 7))
+  h = fn (a: Any, b: Any): String => kind(a) " " kind(b)
+  println("fn        " h(n, 7))
+  loc(a: Any, b: Any): String = kind(a) " " kind(b)
+  println("local     " loc(n, 7))
+  println("tuple     " pairOf((n, 7)))
+  println("seqv      " (n SEQV 7) (7 SEQV n) (f SEQV 1.5) (x SEQV 1.5) (i SEQV 7))
+end
+end

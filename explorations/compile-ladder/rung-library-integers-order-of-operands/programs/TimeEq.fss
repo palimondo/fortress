@@ -1,0 +1,23 @@
+component TimeEq
+export Executable
+eqAny(a: Any, b: Any): Boolean = a = b
+eqT[\T\](a: T, b: T): Boolean = a = b
+eqI[\I extends Integral[\I\]\](a: I): Boolean = a = 0
+spin(f: () -> Boolean, n: ZZ32): ZZ64 = do
+  t0 = nanoTime()
+  var i: ZZ32 = 0
+  var c: ZZ32 = 0
+  while i < n do
+    if f() then c := c + 1 end
+    i := i + 1
+  end
+  (nanoTime() - t0) DIV 1000000
+end
+run(): () = do
+  i: ZZ32 = 7; j: ZZ32 = 8; n: ZZ64 = 7; x: RR64 = 7.0; y: RR64 = 8.0
+  n1: ZZ32 = 200000
+  for r <- seq(0#3) do
+    println("ms for 200000: ZZ32 ZZ32 " spin(fn () => eqAny(i, j), n1) ", RR64 RR64 " spin(fn () => eqAny(x, y), n1) ", ZZ64 ZZ32 " spin(fn () => eqAny(n, i), n1) ", ZZ64 RR64 " spin(fn () => eqAny(n, x), n1) ", T ZZ32 " spin(fn () => eqT(i, j), n1) ", Integral ZZ32 = 0 " spin(fn () => eqI(i), n1))
+  end
+end
+end

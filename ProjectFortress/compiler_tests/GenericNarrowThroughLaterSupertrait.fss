@@ -1,23 +1,37 @@
-(* A generic method narrowed in a trait, reached through a supertrait other than an object's first, called at the wider trait's type, runs the narrowing. *)
+(* A generic method narrowed in a trait, reached through a supertrait other than an object's first, called at the wider trait's type, runs the narrowing, where the method's own static parameter is a type, a size that a parameter's type holds, a type beside a size, and an operator. *)
 component GenericNarrowThroughLaterSupertrait
 export Executable
 
+object V[\nat n\](x: ZZ32) end
+
 trait G
   m[\R extends Object\](f: ZZ32->R): G
+  sized[\nat n\](v: V[\n\]): G
+  both[\T, int i\](x: T): G
+  by[\opr ODOT\](x: ZZ32): G
   tag(): String
 end
 trait H extends G
   m[\R extends Object\](f: ZZ32->R): H = self
+  sized[\nat k\](v: V[\k\]): H = Tagged("size " || k)
+  both[\S, int j\](x: S): H = Tagged("int " || j)
+  by[\opr OCIRC\](x: ZZ32): H = Tagged("operator " || x)
   tag(): String = "h"
 end
 trait Other end
 trait K extends { Other, H } end
 object O extends K end
+object Tagged(s: String) extends H
+  tag(): String = s
+end
 
 run(): () = do
   g: G = O
   r = g.m[\String\](fn (i: ZZ32): String => "x")
   assert(r.tag(), "h", "traits.tex, section \"Method Declarations\": m through G runs H's narrowing, H not O's first supertrait")
+  assert(g.sized[\2\](V[\2\](1)).tag(), "size 2", "the same for a method with a size of its own")
+  assert(g.both[\String, 3\]("s").tag(), "int 3", "the same for a method with a type and an int of its own")
+  assert(g.by[\+\](4).tag(), "operator 4", "the same for a method with an operator of its own")
   println("PASS")
 end
 

@@ -503,6 +503,57 @@ object STypesUtil {
     toOption(typ.getInfo.getWhereClause)
 
   /**
+   * The where clause that holds inside the function's declaration: its own,
+   * and for a coercion that the desugarer lifted out of its trait or object
+   * (CoercionLifter), which keeps the coercion's own clause alone, that of
+   * the type too, as inside the type's methods: the type is well formed
+   * wherever the coercion applies to it. The lifted coercion returns the
+   * type's self type. Whether the coercion applies is decided by its own
+   * clause alone (CoercionOracle.whereHolds): the type's holds, or is left to
+   * the instance, where the type is used.
+   */
+  def whereInside(f: FnDecl)(implicit analyzer: TypeAnalyzer): Option[WhereClause] = {
+    val own = toOption(f.getHeader.getWhereClause)
+    val owner =
+      if (!NU.isLiftedCoercion(f)) None
+      else (toOption(f.getHeader.getReturnType) match {
+        case Some(STraitSelfType(_, t: TraitType, _)) => Some(t.getName)
+        case Some(t: TraitType) => Some(t.getName)
+        case _ => None
+      }).flatMap(name => toOption(analyzer.traits.typeCons(name))).flatMap {
+        case ti: TraitIndex => toOption(NU.getWhereClause(ti.ast))
+        case _ => None
+      }
+    (own, owner) match {
+      case (Some(SWhereClause(info, bs, cs)), Some(SWhereClause(_, obs, ocs))) =>
+        Some(SWhereClause(info, bs ++ obs, cs ++ ocs))
+      case _ => own.orElse(owner)
+    }
+  }
+
+  /** The analyzer inside the function's declaration, for the code generator. */
+  def analyzerInside(f: FnDecl, analyzer: TypeAnalyzer): TypeAnalyzer =
+    analyzer.extend(toListFromImmutable(f.getHeader.getStaticParams), whereInside(f)(analyzer))
+
+  /**
+   * The analyzer inside the trait or object of the header, for the code
+   * generator: its members are read under its where clause and under the
+   * conditions of its conditional extends entries, as the checker reads them.
+   */
+  def analyzerInside(h: TraitTypeHeader, analyzer: TypeAnalyzer): TypeAnalyzer =
+    analyzer.extend(toListFromImmutable(h.getStaticParams),
+                    staticenv.KindEnv.withExtendsConditions(toOption(h.getWhereClause),
+                                                            toListFromImmutable(h.getExtendsClause)))
+
+  /** The type schema with each static parameter that is in scope, its own declaration's, at the bounds that it has there. */
+  def atBoundsInScope(t: Type)(implicit analyzer: TypeAnalyzer): Type = {
+    val sparams = getStaticParams(t)
+    val scoped = sparams.map(p => analyzer.env.staticParam(p.getName)
+                                          .filter(b => NU.getSpan(b) == NU.getSpan(p)).getOrElse(p))
+    if (scoped == sparams) t else insertStaticParams(clearStaticParams(t), scoped)
+  }
+
+  /**
    * Whether the overloading is an object's constructor, whose arrow carries
    * the object's where clause (STypeEnv): its unambiguous name is the
    * object's, with its api where it is imported; that of a function or a
@@ -2037,7 +2088,8 @@ object STypesUtil {
   /**
    * providedMethods, and beside it each declaration o of a type the walk reaches that keeps
    * that type from inheriting a declaration p, as (name, o, p, equal): equal when their
-   * parameter types are the same, else o has the modifier override and p's are below o's.
+   * parameter types are the same, else o has the modifier override and p's are below o's,
+   * and o is no setter beside a getter p.
    * What a type inherits through a conditional extends entry is read under the entry's
    * conditions, where they bound a static parameter of tt. self is tt's index where the
    * trait table does not know tt, as for an object expression (IndexBuilder.buildObjectExprIndex).
@@ -2056,14 +2108,22 @@ object STypesUtil {
     def selfAt(f: Functional): Int = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
     def indexOf(n: Id): Option[TypeConsIndex] =
       if (self.isDefined && key(n) == key(tt.getName)) self else toOption(analyzer.traits.typeCons(n))
+    // o, of one parameter, is a setter and p, of none, the getter of its name, which a setter does
+    // not override (traits.tex, "Method Declarations"). The desugarer makes both declared methods,
+    // which what they answer tells apart, as under walk (Constructor.setterBesideGetter): a setter
+    // (), and a getter its field's value.
+    def answersVoid(f: Functional) = toOption(f.getReturnType).exists(NU.isVoidType(_))
+    def setterBesideGetter(o: Functional, p: Functional): Boolean =
+      p.parameters.isEmpty && o.parameters.size == 1 &&
+      (o.isInstanceOf[FieldSetterMethod] || (answersVoid(o) && !answersVoid(p)))
     // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None
     def excludes(o: D, p: D, a: TypeSchemaAnalyzer): Option[Boolean] =
       if (o._1.isInstanceOf[FunctionalMethod] != p._1.isInstanceOf[FunctionalMethod] ||
-          selfAt(o._1) != selfAt(p._1)) None
+          selfAt(o._1) != selfAt(p._1) || !takesAsMany(o._1, p._1)) None
       else (paramsOf(o), paramsOf(p)) match {
         case (Some(od), Some(pd)) =>
           if (a.equivalentED(pd, od)) Some(true)
-          else if (o._1.mods.isOverride && a.subtypeED(pd, od)) Some(false)
+          else if (o._1.mods.isOverride && a.subtypeED(pd, od) && !setterBesideGetter(o._1, p._1)) Some(false)
           else None
         case _ => None }
     // each extends entry's type, and whether the entry is a conditional extension
@@ -2125,6 +2185,20 @@ object STypesUtil {
   }
 
   /**
+   * Of two methods of one kind, o takes each number of arguments that p takes. A dotted call
+   * passes its arguments as one tuple, which one parameter of o may hold. A functional method's
+   * parameter type holds self in its place (overloading.tex, "Applicability to Named Functional
+   * Calls"), so the types without self compare only where the parameters are as many: x: Any
+   * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number.
+   */
+  private def takesAsMany(o: Functional, p: Functional): Boolean = {
+    def varargs(f: Functional) = !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
+    if (!o.isInstanceOf[FunctionalMethod]) true
+    else if (varargs(o)) p.parameters.size - (if (varargs(p)) 1 else 0) >= o.parameters.size - 1
+    else !varargs(p) && o.parameters.size == p.parameters.size
+  }
+
+  /**
    * The method declarations of the trait or object tt and of the types that it extends
    * (allMethods), without each declaration that another replaces: one of the same name
    * and kind, with self at the same position, declared by a type strictly below the
@@ -2149,7 +2223,7 @@ object STypesUtil {
     def replaces(o: D, p: D): Boolean =
       !(o._1 eq p._1) &&
       o._1.isInstanceOf[FunctionalMethod] == p._1.isInstanceOf[FunctionalMethod] &&
-      selfAt(o._1) == selfAt(p._1) &&
+      selfAt(o._1) == selfAt(p._1) && takesAsMany(o._1, p._1) &&
       analyzer.lteq(o._3, p._3) && !analyzer.lteq(p._3, o._3) &&
       ((paramsWithoutSelfApart(o._1, o._2, taken), paramsWithoutSelfApart(p._1, p._2, taken)) match {
         case (Some(od), Some(pd)) => tsa.equivalentED(pd, od)
@@ -2425,11 +2499,10 @@ object STypesUtil {
 
   /* A member that a type provides, as name binding reads it: its name, the number of its
    * parameters (count) and their types where name binding knows them (types, else None),
-   * self's not counted, whether it is a getter or setter (accessor), the position of its
-   * self parameter, -1 but for a functional method, and the trait or object that declares it
-   * (in, its index). */
+   * self's not counted, whether it is a getter or setter (accessor), and the position of its
+   * self parameter, -1 but for a functional method. */
   case class ProvidedMember(name: String, count: Int, types: Option[List[Type]],
-                            accessor: Boolean, self: Int, in: AnyRef = null)
+                            accessor: Boolean, self: Int)
 
   /* The types of the parameters ps where name binding knows each: written, neither varargs
    * nor keyword, and naming only types that env holds as traits or objects (an alias, which
@@ -2505,20 +2578,20 @@ object STypesUtil {
         ms.map(m => m.copy(types = m.types.map(_.map(r.replaceIn(_)))))
       }
     }
-    def member(f: Functional, accessor: Boolean, in: TraitIndex): ProvidedMember = {
+    def member(f: Functional, accessor: Boolean): ProvidedMember = {
       val self = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
       val ps = toListFromImmutable(f.parameters).zipWithIndex.filter(_._2 != self).map(_._1)
       ProvidedMember(f.name.getText, ps.size, exprParamTypes(ps, !f.staticParameters.isEmpty, env),
-                     accessor, self, in)
+                     accessor, self)
     }
     def ofIndex(t: TraitIndex, visiting: Set[AnyRef]): Set[ProvidedMember] =
       if (visiting(t)) Set()
       else if (memo.containsKey(t)) memo.get(t)
       else {
-        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => member(m, true, t)) ++
-                  t.setters.values.toSet.map((m: FieldSetterMethod) => member(m, true, t)) ++
-                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => member(m, false, t)) ++
-                  toSet(t.functionalMethods.secondSet).map((m: FunctionalMethod) => member(m, false, t))
+        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => member(m, true)) ++
+                  t.setters.values.toSet.map((m: FieldSetterMethod) => member(m, true)) ++
+                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => member(m, false)) ++
+                  toSet(t.functionalMethods.secondSet).map((m: FunctionalMethod) => member(m, false))
         val inherited = t.extendsTypes.toList.flatMap(w => ofType(w.getBaseType, visiting + t))
         val provided = own ++ inherited.filter(p => !own.exists(o => keepsOut(o, p)))
         memo.put(t, provided)

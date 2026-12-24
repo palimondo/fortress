@@ -32,14 +32,11 @@ class TraitTableMemoJUTest extends TestCase {
     assertTrue("a lookup at another place is the same answer", table.typeCons(makeId(typeSpan, "Mm")) eq first)
   }
 
-  def testDeclaredTypeIsFoundOnce() = {
+  def testInstancesAreComparedByTheTraitThatTheirNameDenotes() = {
     val table = new CountingTable(traitIndices("trait Aa, trait Bb, trait Mm[T]"))
     val ta = TypeAnalyzer.make(table)
     assertFalse("Mm[Aa] is not a subtype of Mm[Bb]", ta.lteq(typ("Mm[Aa]"), typ("Mm[Bb]")))
-    val once = table.walks
-    assertTrue("comparing two instances of Mm finds Mm's declaration", once > 0)
-    assertFalse("Mm[Bb] is not a subtype of Mm[Aa]", ta.lteq(typ("Mm[Bb]"), typ("Mm[Aa]")))
-    assertEquals("comparing two other instances of Mm does not search the table again", once, table.walks)
     assertTrue("Mm[Aa] is a subtype of Mm[Aa]", ta.lteq(typ("Mm[Aa]"), typ("Mm[Aa]")))
+    assertEquals("comparing two instances of Mm searches the table for no type of Mm's text", 0, table.walks)
   }
 }

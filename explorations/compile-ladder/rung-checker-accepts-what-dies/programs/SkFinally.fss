@@ -1,0 +1,27 @@
+component SkFinally
+export Executable
+object Odd extends UncheckedException end
+g(): () = println("fin")
+var seen: ZZ32 = 0
+
+viaBlock(): ZZ32 = try do g(); 2147483648 end finally g() end
+viaInner(): NN32 = try (try 4294967296 finally g() end) finally g() end
+viaIf(k: ZZ32): ZZ32 = try if k = 1 then 1 else 3000000000 end finally g() end
+viaPair(): (ZZ32, ZZ32) = try (1, 3000000000) finally g() end
+viaBig(): RR32 = try 1000000000000000000000000000000000000000.0 finally g() end
+viaTypecase(v: Any): ZZ32 = typecase v of
+    s: String => try 3000000000 finally g() end
+    else => 1
+  end
+viaForbid(): ZZ32 = try 3000000000 forbid Odd finally g() end
+takes(n: ZZ32): ZZ32 = n
+viaArg(): ZZ32 = takes(try 3000000000 finally g() end)
+object Holder
+  f: ZZ32 = try 3000000000 finally g() end
+end
+run(): () = do
+    var a: ZZ32 = 1
+    a := try 3000000000 finally g() end
+    b: ZZ32 = try 5 finally 3000000000 end
+end
+end

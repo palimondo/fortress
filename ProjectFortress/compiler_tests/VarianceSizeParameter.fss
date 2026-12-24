@@ -1,0 +1,25 @@
+(* A size parameter of a trait can have the covariant or contravariant modifier. Two instances of the trait are then one type where their sizes are the same, and no subtypes of each other elsewhere, since a size has no subtype but itself (Documentation/Specification/Prose/Language/types.tick, on a covariant parameter of a trait declaration). *)
+component VarianceSizeParameter
+export Executable
+
+trait Row[\covariant nat n\]
+  size(): ZZ32
+end
+object Filled[\nat n\]() extends Row[\n\]
+  size(): ZZ32 = n
+end
+
+trait Shift[\contravariant int k\] end
+object Down[\int k\]() extends Shift[\k\] end
+
+ofRow[\nat m\](r: Row[\m\]): ZZ32 = 10 m + r.size()
+ofShift[\int j\](s: Shift[\j\], n: ZZ32): ZZ32 = n + 1
+
+run(): () = do
+    assert(ofRow(Filled[\3\]()), 33, "a covariant size, inferred")
+    assert(ofRow[\4\](Filled[\4\]()), 44, "a covariant size, written")
+    assert(ofShift(Down[\2\](), 5), 6, "a contravariant size, inferred")
+    println("PASS")
+end
+
+end

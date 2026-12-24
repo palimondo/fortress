@@ -34,6 +34,7 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 ## references/delegating.md
 
+- "Which tier runs what", the scout or copy that fetches the curator's words takes `workbench.py`, in place of the transcripts' places, 2026-12-24. Settled by the coordinator.
 - Tiers and Fable: P-117, P-119; protocol 130-141; F-212. A line "Weigh a Fable review's ideas critically ... An Opus worker is enough for a check", written on 2026-10-13 from HELD 7 (17:16), generalized the curator's note on the record consolidation; on 2026-10-14 it moved to `record.md` (below).
 - A brief: P-108, P-110; protocol 79-83 and 141-149. Entries quoted under their numbers: `record-rule-draft.md`, Part 2, item 34; P-134; HELD 37. Length cap for an update: HELD 54 (decision 14). No second reader: HELD 55. No spend cap in a brief: P-105. The page's house style: HELD 46. The wait cap: F-204. `fortress-repo` loaded by itself: F-206.
 - Watching a run: P-105; `p1-cost.md`; check-ins: P-127, F-207. Headless sessions: F-205.
@@ -43,6 +44,8 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 ## references/batch.md
 
+- "While it runs", the first bullet, `run-status.sh`, 2026-12-24: the script existed, and no part named it. The curator, 08:53 UTC ("references/analysis.md", below).
+- "The landing", step 3, `batch-measures.py`, 2026-12-24: the same. Settled by the coordinator.
 - The standing go: P-121. The workflow in scope: P-135. The yardstick: P-122. Weighing each rule: P-114.
 - The base built once and seeded worktrees: P-104. The mission briefing: P-109. The skeptic: P-104, P-102's clause. The judge: P-118. No comparison and no baseline: P-103's clause.
 - The checker count and the distance: P-39 (cited), P-110, F-53's clause, F-111's clause, P-134. Masked differences and respelled lines: P-123's clause.
@@ -56,6 +59,7 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 ## references/record.md
 
+- "Reading and writing", `leads.py` and `quote.py`, and "INDEX and the gap ledger", the three scripts of `ledger-health-2026-10-22/`, 2026-12-24: tools that no part named ("references/analysis.md", below). Settled by the coordinator.
 - The form of an entry, the questions, the size and the curator's words: `record-rule-draft.md`, Part 2, "What an entry is" and items 5 to 32. The pass: items 43 to 52. Who reads which stage: items 33 to 38.
 - The tool, the reads and the checks: `record.py`'s header; `facts-extract.sh --help`; `record-store-review.md`, sections 2 and 3, which answer HELD 13 to 19 (2026-10-13 16:46 to 17:08).
 - A consolidation: `record-store-review.md`, section 4; HELD 23 (16:16), 45 (09:22), 47 (10:14), 48 (10:20).
@@ -68,6 +72,10 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 ## references/analysis.md
 
+- "Finding out what happened", the script `workbench.py`, and `references/delegating.md`, "What a brief holds", its bullet on it, 2026-12-24: a new rule. The curator in chat, 2026-12-24, 08:53 UTC: "these scripts weren't documented, they need to go to skills, as a script part of the skill"; 09:22: "a process engineering workbench, a substrate that our studies for process improvement can quickly work from without reinventing ad hoc the same thing". 59 scripts of the tree read transcripts, and no skill named one (`explorations/coordinator/process-engineering/workbench/`). The test's reason: since 2026-12-15 `curator-profile/show.py` missed 477 of 498 typed messages, because the order of a record's keys had changed.
+- "Finding out what happened", the ID of a message, 2026-12-24: the curator in chat, 11:42 UTC (`806c0bd8-ab6a`), "Yes, shorten it to that prefix of 12 digits with that 1 dash so that there is an exact match".
+- "Measuring", the first bullet on `workbench.py`, `turn-spend.py` and `transcript-study/`, 2026-12-24: scripts that no part named, by the same words of the curator's.
+- `SKILL.md`, "The boot", `push=left`, 2026-12-24: `cloud-container`'s `references/sources.md`, `hooks.md`; settled by the coordinator.
 - F-189, F-190, F-212; P-31; P-128's index clause; HELD 48 (10:20), 78 (2026-10-12 15:53), 129 to 134 (2026-09-27); `spend.py`'s and `journal-text.py`'s headers.
 
 ## Changes of 2026-10-13, step 10
@@ -714,3 +722,44 @@ The ground of these changes is the script, its manual, `explorations/coordinator
 
 - `references/batch.md`, "The go", the bullet on the `description` in the script's `meta`: a new rule. The curator in chat, 2026-12-20, 17:58 UTC: "The last Climb-batch run and this landing workflow don't have a good simple readable title", and 18:04, "Batch name etc. but look up your past good practice"; climb batch 42d carried such a line. On 2026-12-21 at 01:01 UTC they declined a copy of the script named for the run: "No need to copy the script to name it in chat. Stable name for workflow of [is] good." No skill held the practice: climb batch 43 started with 42d's line, and `159cbc73bb` put one fixed sentence in its place, with which both runs of climb batch 44 started. The curator, 2026-12-24, 06:34 UTC: "practice for naming or giving a description to the climb batch has slipped again". That the card's title is the file's name: the cards of climb batches 42d and 44b, whose `meta.name` were `climb-batch-42d` and `climb-batch-44b`.
 - After the cold read of the same day, in the same bullet: the last run's line is replaced, in the launch commit, and "card" became the entry in the curator's client.
+
+## The coordinator's copies of itself, 2026-12-24
+
+The ground is `explorations/reviews/copy-practice-2026-12-24.md`, section 4, the review that the curator ordered at 06:43 UTC. Settled by the coordinator.
+
+- `SKILL.md`, "The standing goal", the bullet on context: one quick look counts for the question, not for each look. The same review, section 2, the cause of the searches that the coordinator did itself.
+- The same bullet: a changed meaning, copies for different questions may run at the same time, in place of "one copy at a time". That limit had two grounds. The coordinator in chat, 2026-12-22, 07:47 UTC: "every step of a fork re-reads my whole context, so forks should be short and run one at a time. The review found one user's session that ran four forks, reached 96% of its limit and delivered nothing." And `explorations/reviews/coordinator-fork-join-2026-12-19.md`, 2.3: copies launched together tried to do each other's work, and they edit one checkout. The first no longer holds on the curator's plan: cached reads count almost nothing there, and 46 copies wrote 2.19M tokens in two days. The second stays, as the three conditions.
+- `SKILL.md`, "The boot", the bullet on the boot note, and the bullet on context, where the boot note was an example of work for a copy: a changed meaning, the coordinator writes it itself. The same review, section 3: seven copies, up to 15 minutes before the compaction that emptied the context.
+- `references/delegating.md`, "Which tier runs what": a changed meaning, a small fetch of past words goes to a copy. The same review, section 1, "The cost": five copies wrote 16K to 59K for such fetches, thirteen scouts 144K to 540K. The scout for a recheck of the coordinator's own summary: `coordinator-fork-join-2026-12-19.md`, section 3.
+- After the cold read of the same day, settled by the skill writer, in the passages above: the quick look bounded by an example; copies for different questions, any number, and the coordinator itself kept off a file that a copy writes; the brief's rules on past words kept for a scout.
+
+## The copy's prompt and the hook that asks for a copy, 2026-12-24
+
+The curator in chat, 2026-12-24, 10:40 UTC: "Note for after the compaction, we need to write a hook that stops your second consequent tool call to remind you to ask whether this is something that a copy of yourself can finish, and also briefing the copy, like when you are writing the prompt for yourself in a copy, like is that even necessary? The prompt should be just, you are a copy, finish the ask and inform the main coordinator. You don't need to self-prompt yourself. You have everything in your context to do the job already."
+
+- `SKILL.md`, "The standing goal", the bullet on context: a changed meaning, the copy's prompt is that one sentence and retells nothing, in place of the question. The hook is `.claude/hooks/clone-question.sh`, and the sentence in `.claude/hooks/after-compaction.sh` follows.
+- The same bullet, settled by the coordinator: the question added to the prompt only where several copies run, and the call that finishes the work made again. After the cold read of the same day: the ask said as the work that the coordinator was about to do, the hook by its path, and the launch of a copy let through.
+
+## The copies, back to the curator's idea, 2026-12-24
+
+- `SKILL.md`, "The standing goal", the first bullet on copies: rewritten in the words that the coordinator put to the curator at 12:1x UTC and that he took ("idea, and we should then check it in a cleared context"). Its ground, his words, fetched by a scout from the transcripts: 2026-12-19, 10:45, "fork yourself, let you finish that idea, and get back a message from that fork back to the main thread, and save yourself here for the highest level thinking"; 11:10 the same day, the trouble to follow instructions deep in the context; 2026-12-22, 11:34, "Nothing saves the extra work. ... just this sedimentation pattern is the benefit"; 2026-12-24, 11:59, "Record is essential knowledge. ... That's why reading record is exempted."
+- Cut, since no word of his stands behind them: the limit of 20K characters for one message (the coordinator's proposal of 2026-12-22, 07:44, against his exemption of the record), "One quick look stays yours", and the measure of the answer against the work as the test of the choice.
+- The two bullets after it keep what the old one said beside the idea: how a copy is launched, the hook, fresh workers, and the passages of an ask.
+- `.claude/hooks/after-compaction.sh` says the same, for a compaction and a clear. The hook `clone-question.sh` is again as he ordered it, at the second tool call, with the record and small tools let through; a form that measured what a turn had read is gone.
+- `SKILL.md`, "The standing goal", the bullet on the launch of a copy: the keyword `no-clone:` passes the hook knowingly, with a reason. The curator, 2026-12-24, about 12:30 UTC: "some kind of override keyword that you echo or somehow use in a shell script if you want to bypass it knowingly". That the reason is required, and is listed by `clone-hook-stops.py`, is the coordinator's addition.
+- `references/delegating.md`, "Which tier runs what": a copy fetches a small thing since it knows which words are meant; the reason by cost is cut.
+- After a cold read of the same day: what goes to a copy and what to a fresh worker, said by what the work needs, and the question for each of several copies in the text of `after-compaction.sh`.
+
+## The word clone, 2026-12-24
+
+- `SKILL.md`, the glossary and "The standing goal"; `references/delegating.md`, "Which tier runs what"; the text of `after-compaction.sh`; the hook, now `clone-question.sh`, and `clone-hook-stops.py`: the practice is called a clone, no longer a copy, and the prompt opens "You are a clone." The curator, 2026-12-24, about 12:28 UTC: "I think that would be a good nomenclature to stay with, unless there is a really big conflict with something in our project." There is none: no glossary defines the word, and a git clone is called so. "Copy" had been chosen on 2026-12-22 only in place of "fork", which the glossary has for a design question. The wording that the curator took at 12:1x UTC is otherwise unchanged. No cold read: one word.
+
+## The part on the workbench, 2026-12-24
+
+- `references/workbench.md`, a new part, with its line in `SKILL.md`, "The parts", and the pointer in `references/analysis.md`, "Finding out what happened". The curator, 2026-12-24, 13:15 UTC: "the workbench needs to have its own section … in the coordinator skill. Once we are done with it, but also this work in progress should go in, so that when we now do a clean, we are fine."
+- The three stages, about 12:42 UTC: "a mechanical scripted transformation, a filtered lens on top of the transcript file. And we are just caching it on disk", and "tools that are post-processing it and saving their results in structured files we call lenses. And then we are building scripts tooling that connect those together to useful outputs".
+- The folders and names, about 12:22 UTC; the twelve digits, 11:42; the transcript's own fields and the relevant subset, about 12:36 and 12:51; trial and permanent, and scripts in the hook, models not, about 12:30. That a model's lens is decided on soon is the coordinator's.
+- "A study": the pilot on known places and tuned efforts, 09:21; cheap readers side by side, 08:47 and 08:51. That a study ends in a change is the coordinator's reading of 08:39 and 08:45.
+- The part as built, 2026-12-24, about 14:00 UTC: "The files and their backup" and "The lenses". The curator, in chat: "How do we do the backups of this? In the transcripts? Do we add proven lenses, and prototypes are gitignored first? Is this documented already?" and "Excellent. This is the substrate", of the lens `workers` and the comments on pages. How the four lenses work is read off `lenses.py` and `DESIGN.md`, sections 4 and 9. Cold read the same day, 29 points, the ones on contradictions and on what to do taken in.
+- "Where it stands" is state, against the rule that state stands in the boot note, at the curator's word above. It goes when the work is done.
+- `references/batch.md`, "Points to report and repairs", the last bullet, and the stage line at the top: a red gate is repaired round after round, no longer once. The curator in chat, 2026-12-24, about 13:35 UTC: "allow more than one repair? Everything broken needs to be repaired." The occasion: climb batch 44b ended at its second gate, on a line that its first had shown. The script and the roles' files hold the same (`explorations/coordinator/climb-batch-workflow.md`, "While the merged tree is worked on").

@@ -1,0 +1,26 @@
+component XXXGetterNamedNakedRefusedWalk
+export Executable
+
+(* A getter that a trait or object declares or inherits, an inherited abstract field's too, shadows a top-level variable or function of its name in the body, where it is named through a receiver only, so a naked reference there is refused (basic/declarations.tex, section "Reach and Scope of Declarations"; basic/traits.tex, section "Method Declarations"). *)
+
+v: ZZ32 = 7
+f(x: ZZ32): ZZ32 = x + 100
+
+trait T
+  v: ZZ32
+  getter f(): ZZ32
+end
+
+trait S extends T
+  besideVariable(): ZZ32 = v
+  besideFunction(): ZZ32 = f(3)
+end
+
+object O
+  getter v(): ZZ32 = 1
+  own(): ZZ32 = v
+end
+
+run(): () = println("loaded")
+
+end

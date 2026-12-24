@@ -1,0 +1,15 @@
+component SkAbove
+export Executable
+trait Shape end
+object Disc extends Shape end
+eats(d: Disc): ZZ32 = 1
+run(): () = do
+    println("REACHED")
+    d: Disc = Disc
+    (e, f) = typecase d of
+        m: Shape => (m, 2)
+        else => (d, 3)
+      end
+    println(eats(e) + f)
+end
+end

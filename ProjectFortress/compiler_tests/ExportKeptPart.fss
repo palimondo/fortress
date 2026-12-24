@@ -1,0 +1,8 @@
+(* The component of an api that the api of ExportKeptWhole comprises. *)
+component ExportKeptPart
+export ExportKeptPart
+
+trait Held end
+half(x: ZZ32): ZZ32 = x
+
+end

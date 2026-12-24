@@ -1,0 +1,16 @@
+component OverrideReturnTypeRefused
+export Executable
+
+(* Object O's override m(x: Any): String overrides the inherited m(a: ZZ32, b: ZZ32): ZZ32, and String is no subtype of ZZ32, so the program is refused: the return type of an overriding declaration must be a subtype of that of the declaration it overrides (basic/traits.tex, section "Method Declarations", modifier override). *)
+
+trait T
+  m(a: ZZ32, b: ZZ32): ZZ32 = a + b
+end
+
+object O extends T
+  override m(x: Any): String = "any"
+end
+
+run(): () = println("refused at load")
+
+end

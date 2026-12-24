@@ -3,7 +3,10 @@ export Executable
 
 (* Vector and Matrix operations and the scalar block run for an integer and a float element type, and matrix(v) puts the element type's own zero off the diagonal. *)
 
-shown(v: Any): String = v.asString || " : " || v.ilkName
+shown(v: Any): String = typecase v of
+    o: Object => o.asString || " : " || o.ilkName
+    else => "" || v
+  end
 
 run(): () = do
     u = vector[\ZZ32,3\]()

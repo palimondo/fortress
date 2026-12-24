@@ -1,4 +1,4 @@
-(* A typecase over a variable without a binding narrows the variable in each clause to its meet with the clause's type (typecase.tex, section "Typecase Expressions"). *)
+(* A typecase over a variable without a binding narrows the variable in each clause to its meet with the clause's type, which is the clause's type where that lies below the variable's, also in a tuple (typecase.tex, section "Typecase Expressions"). *)
 component TypecaseNarrowsVariable
 export Executable
 
@@ -25,11 +25,27 @@ relOr[\E\](c: Cond, d: E): E =
     else => d
   end
 
+paired(v: ZZ32): ZZ32 =
+  typecase v of
+    n: ZZ32 => do p = (n, n); (a, b) = p; 10 a + b end
+    else => 0
+  end
+
+ofCond(c: Cond): ZZ32 = 1
+
+markedPair(c: Cond): ZZ32 =
+  typecase c of
+    o: CondObj => do p = (o, 4); (q, n) = p; n + ofCond(q) end
+    else => 0
+  end
+
 run(): () = do
   assert(doubled(7), "14", "v narrowed to ZZ32 in its clause")
   assert(doubled("s"), "other", "a String takes the else clause")
   assert(relOr[\ZZ32\](RelObj[\ZZ32\](5), 0), 5, "c narrowed to a generic subtrait in its clause")
   assert(relOr[\ZZ32\](CondObj, 0), 0, "a Cond that is no Rel takes the else clause")
+  assert(paired(3), 33, "a tuple of a clause's variable, whose type is the selector's")
+  assert(markedPair(CondObj), 5, "a tuple of a clause's variable, whose type lies below the selector's")
   println("PASS")
 end
 

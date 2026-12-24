@@ -1,0 +1,141 @@
+component SkJoins
+export Executable
+object Odd extends UncheckedException end
+object Even extends UncheckedException end
+
+nested(v: Any): ZZ32 = do
+    (p, c) = typecase v of
+        s: String => ((1, 2), 3)
+        n: ZZ32 => ((4, 5), 6)
+        else => ((7, 8), 9)
+      end
+    (a, b) = p
+    100 a + 10 b + c
+  end
+
+triple(v: Any): ZZ32 = do
+    (a, b, c) = typecase v of
+        s: String => (1, 2, 3)
+        else => (4, 5, 6)
+      end
+    100 a + 10 b + c
+  end
+
+floats(v: Any): RR64 = do
+    (a, b) = typecase v of
+        s: String => (1.5, 2)
+        else => (2.5, 3)
+      end
+    c: ZZ32 = b
+    a
+  end
+
+boomTuple(k: ZZ32): (ZZ32, ZZ32) = if k = 1 then throw Odd else (k, k) end
+
+tries(k: ZZ32): ZZ32 = do
+    var fin: ZZ32 = 0
+    (a, b) = try
+        if k = 1 then throw Odd end
+        if k = 2 then throw Even end
+        (1, 2)
+      catch e
+        Odd => (3, 4)
+        Even => (5, 6)
+      finally
+        fin := 100
+      end
+    fin + 10 a + b
+  end
+
+wide(v: Any): ZZ64 = do
+    (a, b) = typecase v of
+        s: String => (3000000000, 1)
+        else => (4000000000, 2)
+      end
+    c: ZZ32 = b
+    a
+  end
+
+innerJoin(v: Any, k: ZZ32): ZZ64 = do
+    (a, b) = typecase v of
+        s: String => (if k = 1 then 1 else 3000000000 end, 7)
+        else => (if k = 1 then 3000000001 else 2 end, 8)
+      end
+    a
+  end
+
+labels(k: ZZ32): ZZ32 = do
+    (a, b) = label outer
+        (c, d) = label inner
+            if k = 1 then exit outer with (1, 2) end
+            if k = 2 then exit inner with (3, 4) end
+            (5, 6)
+          end inner
+        if c = 3 then exit outer with (c, d) end
+        (7, 8)
+      end outer
+    10 a + b
+  end
+
+onlyExits(k: ZZ32): ZZ32 = do
+    (a, b) = label out
+        if k = 1 then exit out with (1, 2) else exit out with (3, 4) end
+      end out
+    10 a + b
+  end
+
+labelTypecase(v: Any): ZZ32 = do
+    (a, b) = label out
+        typecase v of
+            s: String => exit out with (1, 2)
+            n: ZZ32 => (n, 3)
+            else => throw Odd
+        end
+      end out
+    10 a + b
+  end
+
+localDecl(v: Any): ZZ32 = do
+    (a, b) = do
+        k: ZZ32 = 4
+        f(x: ZZ32): ZZ32 = x + k
+        typecase v of
+            s: String => (f(1), 2)
+            else => (3, f(2))
+        end
+      end
+    10 a + b
+  end
+
+gen[\T extends Object\](v: Any, d: T): ZZ32 = do
+    (a, b) = typecase v of
+        t: T => (t, 1)
+        else => (d, 2)
+      end
+    b
+  end
+
+whole(v: Any): ZZ32 = do
+    q = typecase v of
+        s: String => (1, 2)
+        else => (3, 4)
+      end
+    (a, b) = q
+    10 a + b
+  end
+
+run(): () = do
+    println("nested " nested("s") " " nested(1) " " nested(1.5))
+    println("triple " triple("s") " " triple(1))
+    println("floats " floats("s") " " floats(1))
+    println("tries " tries(0) " " tries(1) " " tries(2))
+    println("wide " wide("s") " " wide(1))
+    println("innerJoin " innerJoin("s", 1) " " innerJoin("s", 2) " " innerJoin(1, 1) " " innerJoin(1, 2))
+    println("labels " labels(1) " " labels(2) " " labels(3))
+    println("onlyExits " onlyExits(1) " " onlyExits(2))
+    println("labelTypecase " labelTypecase("s") " " labelTypecase(2))
+    println("localDecl " localDecl("s") " " localDecl(2))
+    println("gen " gen[\ZZ32\]("s", 4) " " gen[\ZZ32\](3, 4) " " gen[\String\]("s", "t"))
+    println("whole " whole("s") " " whole(2))
+end
+end

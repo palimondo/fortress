@@ -1,0 +1,24 @@
+(* A function's result whose type is a strict subtype of the declared arrow or tuple type is a value of the declared type, compiled: the caller applies the function, and takes the tuple apart (types-vals-vars.tex, sections "Arrow Types" and "Tuple Types"). *)
+component XXXResultAtSubtypeArrowReturned
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+wide(x: Any): ZZ32 = 8
+narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+shapes(p: (Sq, ZZ32)): (Shape, ZZ32) = p
+
+run(): () = do
+  println("REACHED")
+  assert((narrow(wide))(1), 8, "a function returned at an arrow type above its own")
+  (s, n) = shapes((Sq, 1))
+  assert(s.nm(), "sq", "a tuple returned at a tuple type above its own")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,13 @@
+component LoneTypeParameterBesideVarargsRefused
+export Executable
+
+(* In object Q, m(x: T) takes a dotted call's arguments as one tuple at each instance where T is a tuple type, as Q[\(ZZ32, ZZ32)\], where m(a: ZZ32, b: ZZ32, xs: ZZ32...) takes them too: a declaration with static parameters is read over every instance, so the two are refused, no instance made (basic/overloading.tex, sections "Applicability to Dotted Method Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, sections "Declarations with Static Parameters" and "Meet Rule"). *)
+
+object Q[\T\]
+  m(x: T): String = "m(x: T)"
+  m(a: ZZ32, b: ZZ32, xs: ZZ32...): String = "m(a, b, xs...)"
+end
+
+run(): () = println("refused at load")
+
+end
