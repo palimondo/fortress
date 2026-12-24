@@ -24491,3 +24491,21 @@ rewritten
 rewritten
 
 | 1242 | the library order's five `fortress compile` commands can each report exit 0 and leave the bytecode cache with no jar, though the analysis caches fill, so a compiled run that follows finds no library | CONTESTED | implementation gap (tools) | silent | none | the boxing probe | siblings: R-757. Seen once, on 2026-09-15, over folders emptied by hand; the cause was never found (`explorations/perf-probes/boxing/REPORT.md`, section 1; `libcompile.out`). It cannot pass in silence any more, read in the code: a compile puts its jar into the store and names it by its content, so with no jar it stops with an error (`GraphRepository.keep`, `ComponentCode.keep`), and a compile that finds the component in the store reads its jar first (`ComponentCode.has`). Close it if no run shows it again. Workaround: check the five jars before a compiled run. |
+
+### Row 705
+
+rewritten
+
+| 705 | under walk, a call written as another call's argument gets no expected type, so a static argument only its result mentions takes its bound: `takesBox64(mk())` with `mk[\T\](): BoxT[\T\]` fails at run time, 'got arg BoxT[\Any\]' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/inference.tex`, "The Static Arguments of a Call" | `ProjectFortress/tests/XXXInferCallArgumentWalk.fss` | climb batch 14 rung A | siblings: R-510. 'Unification error: Closure/Constructor for takesBox64 param 1 (b:BoxT[\ZZ64\]) got arg BoxT[\Any\]' at `XXXInferCallArgumentWalk.fss:15`; `takesBox64(wrapT(3))` gets `BoxT[\ZZ32\]` the same way. Walk takes an expected type only at a typed binding, a top-level variable, a field, an assignment or a declared return, not at an argument. Where another declaration accepts the argument at its bound, walk runs it: `s: String = f(mk())` runs `f(x: Any): Any`, not `f(b: BoxT[\ZZ64\])`. The compiled checker retries such an argument against each declaration's parameter type (`Functionals.retypedApplication`, R-455's fix). Workaround: write the static argument, `mk[\ZZ64\]()`. |
+
+### Row 1456
+
+rewritten
+
+| 1456 | against the one library the compiled checker refuses `1.0 / 3000000000.0`, which the fold writes as `1.0 / 3000000000`, 'Ambiguous coercion in call to operator /' between `(QQ, QQ)->QQ` and `(RR32, RR32)->RR32`, at `assert`'s parameter of type `Any`; the base refuses it too | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/tests/XXXFoldedQuotientWideDenominatorWalk.fss` | climb batch 40b's review | siblings: R-1451, R-1374, R-1452. The fold's radix-point form `p.0 / d` (`compiler/desugarer/IntegerLiteralFoldingVisitor.java:247-248`): `numeralTie` (`scala_src/typechecker/impls/Functionals.scala`) reads `1.0` at `RR64` and `3000000000` at `ZZ64`, which no `/` takes. `FORTRESS_LIBRARY=one bin/fortress compile` of the file, on the base `0f595ad34f` and at `235febbc74` alike: 'Ambiguous coercion in call to operator /' at `:9:15-16` and `:10:29-30`. Its first case, `1/(0/1)` (`tests/RationalTest.fss:34`), fixed by `235febbc74`: the fold's constant `0 / 1` (`:232-233`, read back `:178-185`), placed at `RR32` by `placedAt`, went unread by `numeralTie`. |
+
+### Row 1430
+
+rewritten
+
+| 1430 | compiled against the one library, `AnyList`'s `\|\|` of two lists of different element types dies at run time, 'NoClassDefFoundError: E#160$RTTIc': `a \|\| <\|[\String\] "x"\|>` for `a = <\|[\ZZ32\] 1, 2\|>`; walk answers a list of the three elements | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/tests/AnyListElementTypeWalk.fss` | climb batch 40's review | siblings: R-867, R-1274. Step 7 of climb batch 40's gate, one library, at `:11`: the program compiles, and its run dies in the static initializer of the arrow class of the instance of `app` that `AnyList`'s `opr \|\|(self, f:AnyList): AnyList = app(self,f)` calls (`Library/List.fss:88`, `app` at `:91`), whose name holds the `where`-clause variables `E#160` and `E#161` of `AnyList comprises { List[\E\] } where [\E\]` (`:86-87`) and their union; no RTTI class of such a variable exists. Not traced further. Workaround: concatenate two lists of one element type, by `List`'s own `\|\|` (`:121`). Unchanged by 5fbd97a3cc, which makes a static argument's string at load: E#160$RTTIc again. |

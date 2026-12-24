@@ -35,6 +35,16 @@ On `bcaa53be28`, against the prelude, in a private caches folder copied from the
 - **The case of J.skeptic.1 with one declaration.** With `give[\T, U\](f: T -> U, y: U): U = y` and `one(x: ZZ32): ZZ32 = 1`, `fortress compile` takes `call(): Any = give(one, true)`, exit 0. With `two(x: ZZ32): ZZ32` and `two(x: String): String` it refuses `give(two, true)`: 'fits the call's arguments at more than one instance, [\String, OR(String,Boolean)\] and [\ZZ32, OR(ZZ32,Boolean)\], and no rule chooses one'. So the checker takes a value that is no value of the function's result type where the function has one declaration, and the refusal counts such instances.
 - **What a compile with a numeral reads.** A component with `x: RR64 = 7`, compiled with `-Dfortress.astio.logfile=<file>`: five lines `R`, the `.tfi` of `CompilerLibrary`, `CompilerBuiltin`, `CompilerAlgebra`, `AnyType` and `Executable`, and one line `W`, its own tree. `CompilerBuiltin`'s `.tfs.facts` has 132,428 bytes and its `.tfs` 8,216,492. The jar's fingerprint has the lines `fact CompilerBuiltin fn coerce✎RR64 ...` and `fact CompilerBuiltin fn coerce✎ZZ32 ...`. The program prints 7.0.
 
+## The review's runs
+
+On `3db9439863`, whose code is `a753eff0a0`'s, each in a private caches folder copied from the tree's.
+
+- **Code from a kept tree against code from a fresh check, with all three rungs in the tree.** Rung C's skeptic ran this without D, whose kept answers put one node into several places of a checked tree, and without J. All programs of a list compiled in one JVM, their jars deleted, and all compiled again in a second JVM, which then makes code from the trees that the store kept. The 1,295 programs of `compiler_tests/`, `library_tests/` and `other_compiler_tests/` on the prelude: 712 jars, and with the library's five `TOTAL jars 717, entries 9246, classes 7714, jars differing 0` (`jarcmp.py`). The 494 of step 7's list on the one library: 429 jars, and with the library's fourteen `TOTAL jars 443, entries 8085, classes 6225, jars differing 0`. Every exit code and every message is the same in both passes, that of `XXXImportExceptOperator` too, which varied before J.
+- **The checker's switches and the store.** `fortress typecheck` of one program over one folder, first with `-Dfortress.analyzer.answers.cache=true` and then with `false`: 'Not in the store', then 'In the store', and nothing is checked. No switch `fortress.analyzer.*` is in an entry's name (F-589), so a comparison by a switch needs a folder for each setting. D's `check.sh` has two.
+- **A refused link of a program that was edited too.** Five programs, linked, then the program's text and its part's changed, the part to one with an error, under names that sort before and after each other: `fortress link` is refused, and `fortress run` prints the text of the first link each time, 'prog one,  lib one'. The program's own code is made last.
+- **Step 7 finds the library.** `fortress junit one_library_tests/OneLibraryComponents.test` over a copy of the gate's `onelib-jars`, as `suite-compiled/run.sh` asks: 'OK (14 tests)' in 17 s, and no new entry.
+- **R-1430 again:** 'java.lang.NoClassDefFoundError: E#22$RTTIc', where the row had `E#160`.
+
 ## Rows
 
 **Opened:**
@@ -46,7 +56,7 @@ On `bcaa53be28`, against the prelude, in a private caches folder copied from the
 
 **Closed,** by C's commit: R-757, R-1540, R-1576, R-1611, R-1612, R-1613, R-1614, R-1615, R-1616, R-1617, R-1618, R-1619, R-1667, R-1684. By J's: R-882, R-1299, R-1607, R-1668. Each row names its test method. D closes none.
 
-**Rewritten:** R-883 (three parses, not four), R-1225 (a link makes other code of a component), R-1242 (a compile that leaves no jar stops with an error); and five that the closes made false in part: R-354, R-368, R-885, R-1131 (another component's coercion is read as facts, whatever was compiled first) and R-1250 (its fix can be gated now).
+**Rewritten:** R-883 (three parses, not four), R-1225 (a link makes other code of a component), R-1242 (a compile that leaves no jar stops with an error); and five that the closes made false in part: R-354, R-368, R-885, R-1131 (another component's coercion is read as facts, whatever was compiled first) and R-1250 (its fix can be gated now). The review rewrote three more: R-705 and R-1456, whose methods D moved to `DeclarationChoice.scala`, and R-1430, whose two opened names have other numbers since C.
 
 `ledger.py landing-check` prints no finding.
 
@@ -119,9 +129,9 @@ explorations/coordinator/review-queue.md:1334:026-11-03", "Climb batch 24, liste
 
 **FACTS, new:** F-629 (a linked program's parts), F-630 (another component's facts), F-631 (the team's rules for a store), F-632 (a compile after another in one JVM), F-633 (the kept choice of a declaration), F-634 (`RationalTest`'s check), F-635 (`ExpressionWalker`).
 
-**FACTS, rewritten for what changed:** F-589 whole; F-17, F-22, F-97, F-100, F-101, F-106, F-113, F-232, F-237, F-298, F-309, F-347, F-354, F-381, F-449, F-522, F-562, F-583, F-586, F-588, F-590, F-591, F-596. F-404, which rung C's record names, needs no change.
+**FACTS, rewritten for what changed:** F-589 whole; F-17, F-22, F-97, F-100, F-101, F-106, F-113, F-232, F-237, F-298, F-309, F-347, F-354, F-381, F-449, F-521, F-522, F-562, F-583, F-586, F-588, F-590, F-591, F-596. F-404, which rung C's record names, needs no change.
 
-**FACTS, only cited lines or names:** F-78, F-334, F-365, F-366, F-383, F-408, F-444, F-456, F-483, F-490, F-492, F-502, F-503, F-521, F-549, F-556, F-557, F-558, F-561, F-563, F-565, F-572, F-574, F-593, F-599, F-603. F-519 stays, whose lines are those of the code that it names.
+**FACTS, only cited lines or names:** F-78, F-334, F-365, F-366, F-383, F-408, F-444, F-456, F-483, F-490, F-492, F-502, F-503, F-549, F-556, F-557, F-558, F-561, F-563, F-565, F-572, F-574, F-593, F-599, F-603. F-519 stays, whose lines are those of the code that it names.
 
 **POSITIONS:** P-211, its two sentences on the caches: the design is chosen and built. What it decides did not change.
 
@@ -137,6 +147,9 @@ explorations/coordinator/review-queue.md:1334:026-11-03", "Climb batch 24, liste
 | F-449 | A deleted or overwritten jar is made again by the next compile or link | the entry said that neither command looks |
 | F-583 | A small program's compile time is not in the read of the library's tree | older measurements in the reports name that read |
 | F-589 | A compile gives what a compile from nothing gives | without it a worker empties a folder to be sure |
+| F-589 | The checker's switches are in no name | a worker would compare a check with its own kept result |
+| F-596 | Step 7 finds the library in its copy of the tree's caches | the entry counted a check that the gate does not make |
+| F-521 | From when on the registry knows the classes that a writer has begun | since J the code generator's start again with each jar |
 | F-590 | The code generator makes the same class files of a tree read back; its two counts | the evidence, on both libraries, that the older comparison lacked |
 | F-596 | A component whose facts another's compile reads is checked in its midst | "its own file alone" would mislead about a compile's time |
 | F-630 | The limit on class headers | "only as facts" would be false of stack-map frames |
@@ -148,7 +161,7 @@ explorations/coordinator/review-queue.md:1334:026-11-03", "Climb batch 24, liste
 **Rules of work, for the skill writer:**
 
 - `ledger.py close` takes no unit-test class as `--test`. Close with `--test none` and a `--note` that names the test method, then `rewrite` the row with the class's path as its reproducer.
-- `-Dfortress.analyzer.answers.cache=false` turns off every answer that `TypeAnalyzer.kept` keeps. A program checked with and without it shows what a key leaves out, with no second build. A change of a kept answer's question needs a program that asks two almost alike questions, since the test folders hold almost none.
+- `-Dfortress.analyzer.answers.cache=false` turns off every answer that `TypeAnalyzer.kept` keeps. A program checked with and without it shows what a key leaves out, with no second build, but only with a caches folder for each: the store does not name the switch, and gives the second check the first one's entry ("The review's runs"). A change of a kept answer's question needs a program that asks two almost alike questions, since the test folders hold almost none.
 - `-Dfortress.astio.logfile=<file>` lists the trees that a command reads and writes. The facts and the jars are not in it.
 - A class folder of another tree at the head of the class path changes the library that a compile reads: pass `-Dfortress.autohome=<tree>` (`explorations/perf-probes/rational-compile/REPORT.md`, "7. Findings").
 - `ant testOnly` on `ComponentStoreJUTest` writes its programs into the tree's own caches, and an alias for `CacheAsks` into `default_repository/caches/global.map`. The suites have caches folders of their own.
