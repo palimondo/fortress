@@ -11,3 +11,8 @@ incremental. The branch's `.gitignore` there ignores `/.backup.*`, the
 runner's local files (lock, request flag, copier state, log), which is not
 copied here. `transcripts` still carries the scripts of 2026-09-17; the hook in this
 container points at `transcripts-blinded`.
+
+Changed on 2026-12-24: a pass whose session has ended makes its commit and
+leaves the push to the next (`push=left`), `push=failed` is followed by git's
+reason, and each push is followed by a step that brings `workbench/` up to
+date (`../process-engineering/workbench/README.md`).

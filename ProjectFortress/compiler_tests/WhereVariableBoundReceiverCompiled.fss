@@ -1,0 +1,53 @@
+(* A method called on a receiver typed by a type variable whose bound names a where-clause variable runs the receiver's own method: under an object's and a trait's own where clause, at a method that a supertype of the bound declares or that the bound's trait declares itself, at a getter, at a narrower return type, at a pair for a parameter of type Any, at a generic method, and at a trait for the static argument. *)
+component WhereVariableBoundReceiverCompiled
+export Executable
+
+trait T
+  f(): String
+  part(): Any
+  same[\A\](a: A): A = a
+end
+trait X[\nat n\] extends {T}
+  getter g(): String = "g"
+  own(k: ZZ32): ZZ32 = k + 1
+  part(): String = "part"
+  any(x: Any): String = "any"
+end
+object O extends {X[\1\]}
+  f() = "O"
+end
+trait Y extends {X[\2\]}
+  own(k: ZZ32): ZZ32 = k + 2
+end
+object P extends {Y}
+  f() = "P"
+end
+object W[\U\](u: U) where [\nat n\]{U extends {X[\n\]}}
+  show(): String = "w" || u.f()
+  own(): ZZ32 = u.own(3)
+  got(): String = u.g
+  part(): String = "w" || u.part()
+  pair(): String = u.any((1, 2))
+  same(): String = u.same[\String\]("s")
+end
+trait Shelf[\U\] where [\nat n\]{U extends {X[\n\]}}
+  show(u: U): String = "shelf " || u.f()
+  own(u: U): ZZ32 = u.own(3)
+end
+object S[\U\](u: U) extends Shelf[\U\] end
+
+run(): () = do
+  assert(W[\O\](O).show(), "wO", "an object's where clause introduces the variable")
+  assert(S[\O\](O).show(O), "shelf O", "a trait's where clause introduces the variable")
+  assert(W[\Y\](P).show(), "wP", "the static argument is a trait")
+  assert(W[\O\](O).own(), 4, "the bound's own trait declares the method")
+  assert(W[\Y\](P).own(), 5, "the bound's own trait declares the method, and the static argument is a trait")
+  assert(S[\Y\](P).own(P), 5, "the bound's own trait declares the method, under a trait's where clause")
+  assert(W[\O\](O).got(), "g", "a getter of the bound's own trait")
+  assert(W[\O\](O).part(), "wpart", "the bound's own trait narrows the return type")
+  assert(W[\O\](O).pair(), "any", "a pair at a parameter of type Any of the bound's own trait")
+  assert(W[\O\](O).same(), "s", "a generic method of the bound's supertype")
+  println("PASS")
+end
+
+end
