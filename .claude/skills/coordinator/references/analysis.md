@@ -14,7 +14,7 @@ Process engineering measures what the work costs and how long it takes, and test
 
 ## Finding out what happened
 
-`.claude/skills/coordinator/scripts/workbench.py` prints what the curator and the coordinator wrote in every session since the first. It also prints the work between two messages, the state at a moment, what the workers did, and sums. Write no script of your own that reads transcripts. Without arguments, the script prints an overview, and `--help` prints every call. A context is the stretch from a session's start, a compaction or a `/clear` to the next one. Give times in UTC. Run the script from the root of the tree, and set `W` in each Bash call:
+`.claude/skills/coordinator/scripts/workbench.py` prints what the curator and the coordinator wrote in every session since the first. It also prints the work between two messages, the state at a moment, what the workers did, and sums. Write no script of your own that reads transcripts. Without arguments, the script prints an overview, and `--help` prints every form of the command. A context is the stretch from a session's start, a compaction or a `/clear` to the next one. Give it times in UTC. Run it from the root of the tree, and set `W` in each Bash call:
 
     W=.claude/skills/coordinator/scripts/workbench.py
     $W 2026-12-22T08:01 2026-12-22T09:30      who said what, and when, with the work in between
@@ -23,15 +23,15 @@ Process engineering measures what the work costs and how long it takes, and test
     $W --raw 16e74bff --next 2                raw records of the transcript, also what a tool printed
     $W --at 16e74bff                          the state then: size of the context, tokens written since the context opened, turns, model, effort
     $W --hand 16e74bff --grep POSITIONS       what the coordinator had read, loaded and searched in that context by then
-    $W --sum 2026-12-22 --by tool             the coordinator's own tokens and calls, also by model, day or context
-    $W --sum 2026-12-22 --by worker           the workers' tokens and calls, by their kind, model and effort
-    $W --workers 2026-12-22                   a line for each worker: its tokens, calls, start and end
-    $W --inside a18717b01acbdde99 --short     what one worker or one run (wf_...) did
+    $W --sum 2026-12-22 --by tool             the coordinator's own tokens (input, written, cached, output) and tool calls, also by model, day or context
+    $W --sum 2026-12-22 --by worker           the same for the workers, by their kind, model and effort
+    $W --workers 2026-12-22                   a line for each worker: its ID, tokens, tool calls, start and end
+    $W --inside a18717b01acbdde99 --short     what one worker, by its ID, or one run (wf_...) did
 
-- If you need a number that the script does not print, compute it from the script's data. `--rows` prints the messages and calls of a span as JSON, one object a line, and `--workers` does so for the agents. If a second study needs the same number, add it to the script, with a test in `test_workbench.py` beside it.
-- Start a study, for which agents read many messages, from `explorations/coordinator/process-engineering/workbench/README.md`. Before you brief the agents, read `DESIGN.md` beside it. It says what such a brief holds, and in what form the agents write what they find.
-- Run a single call yourself. Send archaeology to Sonnet scouts, with the script's path in their brief (`references/delegating.md`).
+- If you need a number that the script does not print, compute it from the script's data. `--rows` prints the messages and tool calls of a span, and `--workers` the workers, as JSON, one object a line. If a second study needs the same number, add it to the script, with a test in `test_workbench.py` beside it.
+- If agents must read many messages to answer a question, start from `explorations/coordinator/process-engineering/workbench/README.md`. Before you brief the agents, read `DESIGN.md` beside it. It says what such a brief holds, and in what form the agents write what they find.
+- If the script's output is short, run it yourself. Send archaeology to Sonnet scouts, with the script's path in their brief (`references/delegating.md`).
 - `explorations/coordinator/tools/journal-text.py` copies a field of an agent's result from a Workflow journal.
-- In a post-mortem, cite a message by the ID that the script prints before it. Never restate the transcript.
+- In a post-mortem, cite a message by the ID that the script prints before it, as `631d76d4-0faf`. The record's own uuid begins with it, so a search for it finds the record in the raw transcript too. Write it whole into a file: its first eight digits are only for a question to the script. Never restate the transcript.
 - After you change the script, or when a number looks wrong, run `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`. If a test fails, repair the script before you use its numbers. Claude Code changes the form of its transcripts without notice. The script can then miss messages and print no error.
 - Build the profile of what the curator knows as a task of its own, by archaeology, in a file of its own.

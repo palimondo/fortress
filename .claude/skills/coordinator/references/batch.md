@@ -99,7 +99,7 @@ Until the switch-over lands, the gate of every batch reports the checker count a
 
 ## While it runs
 
-- At a boot, read the batch record's sections for the curator. Then run `explorations/coordinator/tools/run-status.sh <run> --long`, with the run's ID from the check-in file (below). For each agent of the run, it prints the start of its result, or how many seconds ago the agent last wrote. The whole results are in the run's journal (`references/delegating.md`). At a check-in, run it without `--long`: it prints two lines.
+- At a boot, read the batch record's sections for the curator. Then run `explorations/coordinator/tools/run-status.sh <run> --long`, with the run's ID from the check-in file (below). For an agent that has finished, it prints how the result begins. For any other agent, it prints how many seconds ago the agent last wrote. The whole results are in the run's journal (`references/delegating.md`). At a check-in, run it without `--long`. It then prints two lines. The first says how many agents are done, which are at work, and when each last wrote. The second gives the free disk space, the machine's last start and the backup's last pass.
 - The rungs work in their own worktrees. From the gather on, the batch works in the main tree. At its first start, the gather stops if that tree holds a change, untracked files under `explorations/` excepted. Until then, commit there as usual, by named paths, and push at once from there. From the gather's start until the batch's push, change nothing there, the boot note included. In that time, push `main` from no tree: the landing stage pushes it. A compaction ask waits for the push.
 - Before the launch, name the check-in file in the boot note: `<scratchpad>/batch<N>/checkins.txt`, where `<N>` is the batch's number. After the launch, write the run's ID and each armed check-in's ID in that file. If the scratchpad loses a check-in's ID, find the check-in again with `list_triggers`.
 - Workers push to their own `wip/` branches as they go. A branch holds only what `main` is to hold (`fortress-repo`, its committing part).
@@ -125,6 +125,8 @@ The review's commit goes with that push. Then run step 4.
    - the run: from that launch to the batch's last commit, pushed or not.
 
    Have the reviewer count a span as `spend.py` from its start less `spend.py` from its end, over the same folders. A transcript then counts in the span where it last changed.
+
+   Give the reviewer also the folder of each Workflow run of the batch, `~/.claude/projects/-home-user-fortress/<session>/subagents/workflows/<run>/`, and those of earlier batches to compare. Have the reviewer run `python3 explorations/coordinator/tools/batch-measures.py <folder>...` on them. It prints the tokens written by role, and each worker's builds. It also prints the tokens written again after a prompt cache expired, and those written on each rung after its first skeptic. These numbers explain the span of the run. They do not replace it.
 
    Have the reviewer report each decision site that a rung added for a thing that code elsewhere already decides. The reviewer puts each in its list for the batch after. Each is work that moves the decision into the place that already makes it. The compiled path then keeps one place for each decision, not special cases. A decision site is code that chooses one of these:
 

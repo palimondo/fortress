@@ -45,8 +45,8 @@ import subprocess
 import sys
 
 REPO = '/home/user/fortress'
-SHOW_DIR = REPO + '/explorations/coordinator/curator-profile'
 HERE = os.path.dirname(os.path.abspath(__file__))
+SHOW_DIR = os.path.normpath(os.path.join(HERE, '..', '..', 'curator-profile'))      # of the same tree
 CACHE = os.path.join(HERE, 'cache')
 INDEX_VERSION = 2       # 2: show.py's test of a line no longer rests on the order of a record's keys
 
