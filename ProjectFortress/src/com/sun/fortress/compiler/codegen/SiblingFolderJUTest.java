@@ -78,13 +78,25 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
         "run(): () = do\n  _ = a + b\n  (c, _) = pair()\n  o = object extends Six\n    six(): ZZ32 = 6\n  end\n  println(c + o.six())\nend\n" +
         "end\n";
 
+    /** What walk prints of the program, in a JVM of its own over this one's caches. */
+    private static String walk(File src) throws Exception {
+        ProcessBuilder b = new ProcessBuilder(ProjectProperties.FORTRESS_AUTOHOME + "/bin/fortress", "walk", src.getPath()).redirectErrorStream(true);
+        b.environment().remove("JAVA_TOOL_OPTIONS");
+        b.environment().put("FORTRESS_HOME", ProjectProperties.FORTRESS_AUTOHOME);
+        b.environment().put("FORTRESS_CACHES", ProjectProperties.CACHES);
+        b.environment().put("JAVA_FLAGS", "-Xmx2g -Xss64m");
+        Process p = b.start();
+        p.getOutputStream().close();
+        return new String(p.getInputStream().readAllBytes(), "UTF-8").replaceAll("(?m)^Picked up .*\\R", "").trim();
+    }
+
     /** The tree of the source that walk keeps, run in this folder, which is made for it.  The place is the folder as a tree writes it. */
     private static String walkedIn(File dir, String place) throws Throwable {
         assertTrue("the folder " + dir, dir.mkdirs());
         File src = new File(dir, WALKED + ".fss"), cache = new File(ProjectProperties.INTERPRETER_CACHE_DIR);
         try {
             Files.writeString(src.toPath(), WALKED_SOURCE);
-            assertEquals("walk in " + dir, 0, com.sun.fortress.Shell.subMain(new String[] { "walk", src.getPath() }));
+            assertEquals("walk in " + dir, "7", walk(src));
             File[] trees = cache.listFiles((d, name) -> name.startsWith(WALKED + "-") && name.endsWith(".tfs"));
             assertEquals("the trees of the program", 1, trees.length);
             String tree = Files.readString(trees[0].toPath());
