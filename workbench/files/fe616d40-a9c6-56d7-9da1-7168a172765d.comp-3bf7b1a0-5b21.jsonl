@@ -231,3 +231,33 @@
 {"id": "2c6d883d-11fa", "file": "explorations/coordinator/CLIMB-BATCH-45.md", "version": "9c5171f5c6d8", "how": "read", "part": "517-576, filtered"}
 {"id": "62746d8d-5601", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "searched", "part": "23-23", "words": "part [0-9]+ of 17"}
 {"id": "62746d8d-5601", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/store.log", "how": "read", "part": "last 2, filtered"}
+{"id": "97c13699-ee77", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/NEW-TALK.md", "tree": "fortress-new-talk", "how": "searched", "part": "1-90", "words": "switching on\\|switch it on\\|## .*on$"}
+{"id": "97c13699-ee77", "file": ".claude/skills/coordinator/scripts/annotate/new-talk.json", "tree": "fortress-new-talk", "how": "read"}
+{"id": "97c13699-ee77", "file": "#", "tree": "fortress-new-talk", "how": "read"}
+{"id": "97c13699-ee77", "file": "no-clone:", "tree": "fortress-new-talk", "how": "read"}
+{"id": "97c13699-ee77", "file": "switching", "tree": "fortress-new-talk", "how": "read"}
+{"id": "97c13699-ee77", "file": "on", "tree": "fortress-new-talk", "how": "read"}
+{"id": "97c13699-ee77", "file": "is", "tree": "fortress-new-talk", "how": "read"}
+{"id": "97c13699-ee77", "file": "mine", "tree": "fortress-new-talk", "how": "read"}
+{"id": "7ae380cd-5225", "file": "#", "how": "read", "part": "1-1"}
+{"id": "7ae380cd-5225", "file": "no-clone:", "how": "read", "part": "1-1"}
+{"id": "7ae380cd-5225", "file": "switching", "how": "read", "part": "1-1"}
+{"id": "7ae380cd-5225", "file": "it", "how": "read", "part": "1-1"}
+{"id": "7ae380cd-5225", "file": "on", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/test_marks.py", "version": "3a5ee8b5ecbd", "how": "read", "part": "530-540, filtered"}
+{"id": "319ec220-9b96", "file": "#", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "no-clone:", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "the", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "test", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "asked", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "that", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "it", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "is", "how": "read", "part": "1-1"}
+{"id": "319ec220-9b96", "file": "off", "how": "read", "part": "1-1"}
+{"id": "805e099f-3f17", "file": "explorations/coordinator/transcript-backup/backup.sh", "version": "c45b89b89db5", "how": "read", "part": "part, filtered"}
+{"id": "805e099f-3f17", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part, filtered"}
+{"id": "805e099f-3f17", "file": "#", "how": "read", "part": "1-60"}
+{"id": "805e099f-3f17", "file": "no-clone:", "how": "read", "part": "1-60"}
+{"id": "805e099f-3f17", "file": "switching", "how": "read", "part": "1-60"}
+{"id": "805e099f-3f17", "file": "it", "how": "read", "part": "1-60"}
+{"id": "805e099f-3f17", "file": "on", "how": "read", "part": "1-60"}
