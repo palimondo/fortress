@@ -7067,17 +7067,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         Type domain_type = ((ArrowType)(op.getInfo().getExprType().unwrap())).getDomain();
         
-        boolean tupleOperand = args.size() == 1 && domain_type instanceof TupleType &&
-            !NodeUtil.isVoidType(domain_type) &&
-            (args.get(0) instanceof TupleExpr || exprType(args.get(0)) instanceof TupleType);
-        /* The one operand () of an operator that takes no parameter, as in BIG OPLUS[\T\](),
-         * is no operand: the operator takes no value, as a function called with () takes none. */
-        boolean noOperand = args.size() == 1 && args.get(0) instanceof VoidLiteralExpr &&
-            NodeUtil.isVoidType(domain_type);
+        /* One operand at an operator whose domain is (), as in BIG OPLUS[\T\](), or a tuple type:
+         * the operator takes no JVM parameter, or one for each of the tuple's elements, as a
+         * function does. */
+        boolean asArgument = args.size() == 1 && domain_type instanceof TupleType;
         int savedParamCount = paramCount;
-        if (tupleOperand || noOperand)
-            /* One operand, a tuple, at an operator whose one parameter has a tuple type: the
-             * operator takes the tuple's elements, one JVM parameter each, as a function does. */
+        if (asArgument)
             evalArg(x, domain_type, args.get(0));
         else
             evaluateSubExprsAppropriately(x, domain_type, args);
@@ -7087,7 +7082,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             op.accept(this);
         } finally {
             callArgsForAssumption = null;
-            if (tupleOperand || noOperand) paramCount = savedParamCount;
+            if (asArgument) paramCount = savedParamCount;
         }
     }
 
