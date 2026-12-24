@@ -4,6 +4,13 @@
 
 ## Held in chat (2026-12-24)
 
+**For his return, reports, one line each** (from the record's landing for climb batches 43, 44 and 44b, ended 18:58 UTC):
+
+- POSITIONS, no decision changed (`2d71134ded`): P-39, P-46, P-49 and P-79 lost sentences that were no longer true; P-165 says that `=` answers alike on both paths; P-173 holds his answer to review-queue item 715 (a value counts as beside a numeral only where the declaration takes both at one type); P-209, two sentences swapped.
+- Against the letter of P-211: the build still empties its caches after a change of the compiler, until `fortress run` checks that the parts fit (R-1748). The order is the coordinator's and the worker's; he can object.
+- Questions that wait for him, in the review queue: item 719 (a native binding kept as a node of its own, P-58; a finished rung waits on it), 717 and 718.
+- microGPT under walk took 151 s, over his 120: the machine, not the code (PLAN, "Runs.").
+
 His reading of the two studies' plan and of Fable's review, from 15:33 UTC on; at about 15:49 he named the spiral himself ("do you see I'm in a anti-pattern of mine? Do you know what to do now?"). **Held until he says that he is done.**
 
 - 16:2x He left for the evening before the reading back was done: "You see that I haven't finished the recovery from the wall of text spiral. I just have to trust you." When he returns, the reading goes on where he takes it up. Settled meanwhile, each in `process-engineering/workbench/evidence/index-2026-12-24/PLAN-OF-THE-INDEX.md`: the study "owed", its reading confirmed by him; the three further layers, "I guess, yes, and probably more"; the pattern of his work is sought in episodes, not in single questions; readers are compared by price.
