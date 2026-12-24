@@ -50,6 +50,10 @@ public class CodeGenMethodVisitor extends MethodVisitor {
     /** The number of atomic blocks of this method that enclose the code being written. */
     int atomicDepth;
 
+    /** What the operand stack holds, the lowest first, where the code of an expression starts:
+        the values of this method that wait for that expression's. */
+    List<Left> waiting = new ArrayList<Left>();
+
     // This stuff is kept around to emit debugging information.
     // All these lists are managed stack-fashion and indexed by handle.
     private List<String> varNames;

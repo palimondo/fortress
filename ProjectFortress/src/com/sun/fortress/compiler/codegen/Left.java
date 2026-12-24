@@ -39,6 +39,11 @@ final class Left {
         return new Left(t);
     }
 
+    /** Whether a value is on the stack. */
+    boolean isValue() {
+        return this != NEVER && this != NOTHING;
+    }
+
     public String toString() {
         return this == NEVER ? "never" : this == NOTHING ? "nothing" : "at " + type;
     }
