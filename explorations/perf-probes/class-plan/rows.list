@@ -1,7 +1,7 @@
 # The programs of the rows, a path from the tree's root to a line, a component before the ones that import it.
-ProjectFortress/compiler_tests/XXXGenericMethodNarrowedBySubtrait.fss           # R-1464
+ProjectFortress/compiler_tests/GenericMethodNarrowedBySubtrait.fss              # R-1464
 explorations/perf-probes/variance/NarrowAtParameter.fss                         # R-1623
-ProjectFortress/compiler_tests/XXXMethodNarrowedAtTraitParameter.fss            # R-1675
+ProjectFortress/compiler_tests/MethodNarrowedAtTraitParameter.fss               # R-1675
 explorations/perf-probes/dying-programs/programs/BoundsApart.fss                # R-1687
 explorations/perf-probes/dying-programs/programs/BoundsNarrower.fss             # R-1688
 explorations/coordinator/tools/link-check/programs/MethodNotInApiLib.fss
@@ -10,17 +10,17 @@ explorations/coordinator/tools/link-check/programs/GenericOverloadLib.fss
 explorations/coordinator/tools/link-check/programs/GenericOverloadOfImported.fss # R-1696
 explorations/coordinator/tools/link-check/programs/FunctionalNarrowedLib.fss
 explorations/coordinator/tools/link-check/programs/FunctionalNarrowed.fss       # R-1697
-ProjectFortress/compiler_tests/XXXGenericFunctionalMethodBesidePlain.fss        # R-724
-ProjectFortress/compiler_tests/XXXOverrideOverStaticParameterCompiled.fss       # R-1106
-ProjectFortress/compiler_tests/XXXOverrideGenericMethodCompiled.fss             # R-1230
-ProjectFortress/compiler_tests/XXXInheritedGenericBesidePlainMethod.fss         # R-1354
+ProjectFortress/compiler_tests/GenericFunctionalMethodBesidePlain.fss           # R-724
+ProjectFortress/compiler_tests/OverrideOverStaticParameterCompiled.fss          # R-1106
+ProjectFortress/compiler_tests/OverrideGenericMethodCompiled.fss                # R-1230
+ProjectFortress/compiler_tests/InheritedGenericBesidePlainMethod.fss            # R-1354
 ProjectFortress/compiler_tests/XXXWhereBoundMethodOverloadCompiled.fss          # R-1389
 ProjectFortress/compiler_tests/XXXOprParamTwoObjectsOneInstance.fss             # R-1486
 ProjectFortress/compiler_tests/XXXOprParamThroughSubtrait.fss                   # R-1486
 explorations/compile-ladder/fix-deterministic-compile/probes/OrphanDiamondB.fss # R-1486
-ProjectFortress/compiler_tests/XXXOverrideAnyBesideOwnNarrower.fss              # R-1729
-ProjectFortress/compiler_tests/XXXLaterSupertraitConditionalParent.fss          # R-1740
-ProjectFortress/compiler_tests/XXXComprisesWhereDottedOverload.fss              # R-1741
+ProjectFortress/compiler_tests/OverrideAnyBesideOwnNarrower.fss                 # R-1729
+ProjectFortress/compiler_tests/LaterSupertraitConditionalParent.fss             # R-1740
+ProjectFortress/compiler_tests/ComprisesWhereDottedOverload.fss                 # R-1741
 explorations/perf-probes/class-plan/programs/GenericNarrowedSameName.fss        # draft 1
 explorations/perf-probes/class-plan/programs/TableOwnerAtInstance.fss           # R-1354, a second shape
 explorations/perf-probes/class-plan/programs/OverrideAnyInherited.fss           # R-1729, a second shape

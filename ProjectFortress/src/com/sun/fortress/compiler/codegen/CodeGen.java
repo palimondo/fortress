@@ -1148,6 +1148,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private final Map<Functional, ClassPlan.Member> inheritedMembers = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
     private final Map<ClassPlan.Member, Functional> instances = new java.util.IdentityHashMap<ClassPlan.Member, Functional>();
 
+    /* The names and descriptors of the dispatch methods that the class or interface being written has by its plan. */
+    private final Set<String> dispatchSlots = new HashSet<String>();
+
+    /** Whether the class or interface being written has a dispatch method of that name and descriptor by its plan. */
+    public boolean dispatchesAt(String name, String desc) {
+        return dispatchSlots.contains(name + desc);
+    }
+
     /** The inherited declaration whose instance f stands in a dispatch of the current trait or object, else null. */
     public ClassPlan.Member inheritedMember(Functional f) {
         return inheritedMembers.get(f);
@@ -1172,8 +1180,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> dispatched(Map<String, ClassPlan.Entry> entries) {
         Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> out = new HashMap<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>();
+        dispatchSlots.clear();
         for (ClassPlan.Entry e : entries.values()) {
-            if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited || e.apart()) continue;
+            if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited) continue;
+            dispatchSlots.add(e.key());
+            if (e.apart()) continue;
             for (ClassPlan.Member m : e.among()) {
                 Functional f = atInstance(m);
                 IdOrOpOrAnonymousName name = m.instance.replaceIn(m.functional.name());
@@ -2869,8 +2880,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String method_name = NamingCzar.genericMethodName(new FnNameInfo(x, trait_static_parameters, thisApi()), self_index, thisApi());
         boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(method_name);
         String table_name = NamingCzar.ownName(Naming.cacheTableName(method_name), overloaded);  //closure table uses the unmangled method name
-        method_name = NamingCzar.ownName(method_name, overloaded);
-        generateGenericMethodClosureFinder(method_name, table_name, template_class_name, selfType, savedInATrait);
+        /* A dispatch of the object asks the table itself; a trait's finder answers for the types below it. */
+        if (overloaded && !savedInATrait) closureTable(table_name, selfType);
+        else generateGenericMethodClosureFinder(NamingCzar.ownName(method_name, overloaded), table_name, template_class_name, selfType, savedInATrait);
         
         
     }
@@ -3012,6 +3024,31 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     
     final static String genericMethodClosureFinderSig = "(JLjava/lang/String;)Ljava/lang/Object;";
     
+    /** The static field table_name of the class class_file, which this writes: the closures that a generic method has had. */
+    private void closureTable(final String table_name, final String class_file) {
+        initializedStaticFields_TO.add(new InitializedStaticField() {
+
+            @Override
+            public void forClinit(MethodVisitor my_mv) {
+                my_mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
+                my_mv.visitInsn(DUP);
+                my_mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
+                my_mv.visitFieldInsn(PUTSTATIC, class_file, table_name, Naming.internalToDesc(Naming.CACHE_TABLE_TYPE));
+            }
+
+            @Override
+            public String asmName() {
+                return table_name;
+            }
+
+            @Override
+            public String asmSignature() {
+                return Naming.internalToDesc(Naming.CACHE_TABLE_TYPE);
+            }
+            
+        });
+    }
+
     /**
      * Generates the method that is called to find the closure for a generic method.
      * The method name is some minor frob on the Fortress method name, but it needs
@@ -3035,29 +3072,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param savedInATrait 
      */
     public void generateGenericMethodClosureFinder(String method_name, final String table_name, String template_class_name, final String class_file, boolean savedInATrait) {
-        
-        initializedStaticFields_TO.add(new InitializedStaticField() {
-
-            @Override
-            public void forClinit(MethodVisitor my_mv) {
-                my_mv.visitTypeInsn(NEW, Naming.CACHE_TABLE_TYPE);
-                my_mv.visitInsn(DUP);
-                my_mv.visitMethodInsn(INVOKESPECIAL, Naming.CACHE_TABLE_TYPE, "<init>", "()V");
-                my_mv.visitFieldInsn(PUTSTATIC, class_file, table_name, Naming.internalToDesc(Naming.CACHE_TABLE_TYPE));
-            }
-
-            @Override
-            public String asmName() {
-                return table_name;
-            }
-
-            @Override
-            public String asmSignature() {
-                return Naming.internalToDesc(Naming.CACHE_TABLE_TYPE);
-            }
-            
-        });
-        
+        closureTable(table_name, class_file);
         int hashOff = savedInATrait ? 0 : 1;
         int stringOff = hashOff + 2;
         int tmpOff = stringOff + 1;

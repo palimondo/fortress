@@ -2922,7 +2922,8 @@ members.get(0) + "\n" +
 
                 // throw new CompilerError("Not yet ready for overloaded generic methods:\n>> " + principalMember + "\n" + this);
 
-            } else {
+            } else if (cg.dispatchesAt(overloaded_name, signature)) {
+                /* Not a subset whose declarations no slot has together, nor one whose method the superclass has. */
                 ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
 
                 MethodVisitor mv = cv.visitMethod(Opcodes.ACC_PUBLIC, // access,
