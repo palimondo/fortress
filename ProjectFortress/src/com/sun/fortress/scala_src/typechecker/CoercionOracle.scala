@@ -15,6 +15,7 @@ import com.sun.fortress.compiler.index._
 import com.sun.fortress.compiler.Types
 import com.sun.fortress.nodes_util.NumeralNumbers
 import com.sun.fortress.nodes_util.SizeConditions
+import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.runtimeSystem.Naming
 import com.sun.fortress.exceptions.CompilerError
 import com.sun.fortress.exceptions.InterpreterBug.bug
@@ -403,16 +404,13 @@ class CoercionOracle(traits: TraitTable,
     // Get a list of all the (coercion, arrow, inferred args, original arrow)
     // tuples that worked. The inferred args returned are only the unlifted
     // ones, as the lifted args are given in U.
-    // The coercions are taken in the order of their declarations' places,
-    // file then line then column, not in that of a hashed set (P-181).
+    // The coercions are taken in the order of their declarations' places
+    // (Span.comparePlaces), not in that of a hashed set (P-181).
     // They are found once for the two types, for the question whether T
     // coerces to U and for the coercion that is built then.
     val liftedSargs = toListFromImmutable(u.getArgs)
-    def place(c: Coercion) = {
-      val s = NU.getSpan(c.ast)
-      (s.getFileName, s.getBegin.getLine, s.getBegin.column)
-    }
-    lazy val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
+    lazy val allLiftedCoercions = getCoercionsTo(u).toList.
+      sortWith((c, d) => Span.comparePlaces(NU.getSpan(c._1.ast), NU.getSpan(d._1.ast)) < 0)
     val coercionsAndArgs = analyzer.kept[List[(Coercion, ArrowType, List[StaticArg], ArrowType)]](("coercions", t, u),
         cs => analyzer.wellFormed(cs.flatMap(_._3))) {
       allLiftedCoercions flatMap { liftedCoercion =>

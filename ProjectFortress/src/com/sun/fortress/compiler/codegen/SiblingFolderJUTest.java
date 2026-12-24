@@ -39,8 +39,13 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
             src.delete();
             dir.delete();
         }
+        return filesOf(COMPONENT);
+    }
+
+    /** The files of the jar that the last compile of the component wrote, by their names. */
+    static Map<String, String> filesOf(String component) throws Throwable {
         Map<String, String> files = new TreeMap<String, String>();
-        JarFile jar = new JarFile(new File(ProjectProperties.BYTECODE_CACHE_DIR, COMPONENT + ".jar"));
+        JarFile jar = new JarFile(new File(ProjectProperties.BYTECODE_CACHE_DIR, component + ".jar"));
         try {
             for (Enumeration<JarEntry> es = jar.entries(); es.hasMoreElements(); ) {
                 JarEntry e = es.nextElement();
@@ -52,14 +57,18 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
         return files;
     }
 
+    static void assertSame(Map<String, String> one, Map<String, String> other) {
+        assertEquals("the files of the jar", one.keySet().toString(), other.keySet().toString());
+        for (String name : one.keySet())
+            assertTrue("the bytes of " + name, one.get(name).equals(other.get(name)));
+    }
+
     public void testAFolderBesideTheTreeWithItsNameAtTheStart() throws Throwable {
         com.sun.fortress.Shell.useCompilerLibraries();
         String tree = new File(ProjectProperties.FORTRESS_AUTOHOME).getCanonicalPath();
         String own = "SiblingFolderJUTest-" + System.nanoTime();
         Map<String, String> inside = compiledIn(new File(tree + "/ProjectFortress/" + own));
         Map<String, String> beside = compiledIn(new File(tree + "-" + own));
-        assertEquals("the files of the jar", inside.keySet().toString(), beside.keySet().toString());
-        for (String name : inside.keySet())
-            assertTrue("the bytes of " + name, inside.get(name).equals(beside.get(name)));
+        assertSame(inside, beside);
     }
 }

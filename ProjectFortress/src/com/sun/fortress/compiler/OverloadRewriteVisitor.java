@@ -58,13 +58,25 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
         }
     };
 
+    /*
+     * The order of a set's members, which its name lists (setName) and by which a set is found
+     * again: two names by the places of their declarations (Span.comparePlaces), then by
+     * their apis, as a.Shapes and b.Shapes, whose files have one name, and by their text,
+     * which holds the folders of the file, only where these find them alike; one name at two
+     * types, as a type's coercions have it, by the types.
+     */
     public final static Comparator<Overloading> overloadComparator = new Comparator<Overloading>() {
 
         @Override
         public int compare(Overloading o1, Overloading o2) {
-            int rc = NodeComparator.idOrOpComparer.compare(o1.getUnambiguousName(), o2.getUnambiguousName());
-            if (rc != 0)
-                return rc;
+            IdOrOp n1 = o1.getUnambiguousName();
+            IdOrOp n2 = o2.getUnambiguousName();
+            int rc = NodeComparator.idOrOpComparer.compare(n1, n2);
+            if (rc != 0) {
+                int c = Span.comparePlaces(NodeUtil.getSpan(n1), NodeUtil.getSpan(n2));
+                if (c == 0) c = apiText(n1).compareTo(apiText(n2));
+                return c != 0 ? c : rc;
+            }
             Option<ArrowType> ot1 = o1.getType();
             Option<ArrowType> ot2 = o2.getType();
             if (ot1.isNone()) {
@@ -82,6 +94,10 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
             }
         }
     };
+
+    private static String apiText(IdOrOp name) {
+        return name.getApiName().isSome() ? NodeUtil.nameString(name.getApiName().unwrap()) : "";
+    }
 
     public final static Comparator<List<? extends Overloading>> overloadListComparator = new AnyListComparer<Overloading>(overloadComparator);
 
