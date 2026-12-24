@@ -1,0 +1,16 @@
+(* The ten pairs of number types that no type takes both of, in both orders: the note beside this folder, section 3. *)
+component TenPairsBothOrders
+export Executable
+run(): () = do
+    u: NN32 = 3; n: ZZ64 = 3; w: NN64 = 3; z: ZZ = 3; q: QQ = 3
+    x: RR64 = 3.0; f: RR32 = 3.0; y: RR64 = 3.5; g: RR32 = 3.5; h: QQ = 7/2
+    println("RR64 equal " (u = x) (x = u) (n = x) (x = n) (w = x) (x = w) (z = x) (x = z) (q = x) (x = q) (h = y) (y = h))
+    println("RR32 equal " (u = f) (f = u) (n = f) (f = n) (w = f) (f = w) (z = f) (f = z) (q = f) (f = q) (h = g) (g = h))
+    println("RR64 other " (u = y) (y = u) (n = y) (y = n) (w = y) (y = w) (z = y) (y = z) (q = y) (y = q) (h = x) (x = h))
+    println("RR32 other " (u = g) (g = u) (n = g) (g = n) (w = g) (g = w) (z = g) (g = z) (q = g) (g = q) (h = f) (f = h))
+    println("=/= equal  " (u =/= x) (x =/= u) (n =/= x) (x =/= n) (w =/= f) (f =/= w) (z =/= f) (f =/= z) (q =/= x) (x =/= q))
+    m: ZZ64 = 9007199254740993
+    d: RR64 = 9007199254740992.0
+    println("2^53 + 1   " (m = d) (d = m) ((m - 1) = d) (m.asRR64 = d))
+end
+end

@@ -137,17 +137,19 @@ What was missed is that the 82 did a second job. A compiled call chooses its dec
 
 | What a program asks | Was right | Broke | Today | With the exact comparison |
 |---|---|---|---|---|
-| **The ten pairs** at equal values, `n = x` | until 7 November | `a97d60dc60` | `false`, both paths | **right, both paths** (`NumberMixedEqualityWalk`, run under walk and compiled) |
+| **The ten pairs** at equal values, `n = x` | until 7 November | `a97d60dc60` | `false`, both paths | **right, both paths**, in both orders, at equal and other values (`TenPairsBothOrders.fss`; `NumberMixedEqualityWalk`) |
 | The pairs that meet at a third type, as `ZZ32` and `NN32` | until 7 November for the four pairs of that time; eleven more came with the 8- and 16-bit types | the same | right, both paths, since 23 December | the same |
-| `b = 0` in code over `I extends Integral[\I\]` | until 23 December, compiled; walk always | `82a6177fb4`, at `ZZ64`; at `ZZ32` together with R-1541 | compiled `false`, and Euclid divides by zero | **right** at `ZZ64`, `ZZ32` and `ZZ`: walk run here; compiled, the same comparison as a program's own function ran at all three (`reviews/batch-43-review.md`, section 2), and `v = 0` with the patch itself at `ZZ64`, `RR64` and `ZZ` (`MeetEqualityByValue`). This very Euclid has not run compiled with the patch |
-| `a = 7`, `a = i` for a number typed `Any`, `Number` or by a type parameter | until 23 December, compiled; walk always | `82a6177fb4` | compiled `false` | **right, both paths** (the same test) |
-| Counting 3 in a `List[\Any\]` of a `ZZ64`, an `RR64` and a `ZZ32` 3 | under walk until 7 November, by reading; compiled in part until 23 December | both | walk 3, 2 and 2 by the key's type, compiled 1 | **3 for each key**; walk run here, compiled by the same body |
-| **An infinity of `QQ` beside an `RR64`'s,** `1/0 = 1.0/0.0` | until 7 November, by reading | `a97d60dc60` | `false` | **still `false`.** Patch 8 gives an infinity no exact value. `infinities.patch`, beside this note, adds it in five lines on top of patch 8; run under walk only |
-| **A compiled `case` that needs the general `=`:** `case x of n => …` for one of the ten pairs, or a `case` over an object with no `=` | not known: the code before 23 December was not run | perhaps `82a6177fb4`, which made that `=` generic | the code generator stops, 'Error trying to close method scope' (R-1690) | **the same.** It is a defect of the code generator, with its own repair. An `if` in its place runs |
+| `b = 0` in code over `I extends Integral[\I\]` | until 23 December, compiled; walk always | `82a6177fb4`, at `ZZ64`; at `ZZ32` together with R-1541 | compiled `false`, and Euclid divides by zero | **right, both paths**: Euclid gives 6 at `ZZ`, `ZZ64` and `ZZ32` (`EuclidAnyInteger.fss`) |
+| `a = 7`, `a = i` for a number typed `Any`, `Number` or by a type parameter | until 23 December, compiled; walk always | `82a6177fb4` | compiled `false`, but for a `ZZ32` typed `Any`, `Number` or by a parameter without an `Integral` bound | **right, both paths**, for nine of the number types (`HiddenNumbers.fss`) |
+| Counting 3 in a `List[\Any\]` of a `ZZ64`, an `RR64` and a `ZZ32` 3 | under walk until 7 November, by reading; compiled in part until 23 December | both | walk 3, 2 and 2 by the key's type, compiled 1 | **3 for each key**, both paths |
+| **An infinity of `QQ` beside an `RR64`'s,** `1/0 = 1.0/0.0` | until 7 November, by reading | `a97d60dc60` | `false` | **still `false`.** Patch 8 gives an infinity no exact value. `infinities.patch`, beside this note, adds it on top of patch 8, six lines in place of two. With it the answer is right on both paths (`Infinities.fss`) |
+| **A compiled `case` that needs the general `=`:** `case x of n => …` for one of the ten pairs, or a `case` over an object with no `=` | not known: the code before 23 December was not run | perhaps `82a6177fb4`, which made that `=` generic | the code generator stops, 'Error trying to close method scope' (R-1690) | **the same**, run with patch 8. It is a defect of the code generator, with its own repair. An `if` in its place runs |
 | `1/3 = (1/3).asRR64`, `2^53 + 1 = 2.0^53` | never: they answered `true` until 7 November by rounding | – | `false` | `false`, which is right |
 | `n < x` | until 27 September, rounded | `d846e3644c` | refused | refused; section 4 |
 
-**So: for every pair of finite numbers of the library's types, yes, it gives back what the two changes took, on both paths.** Two places remain, in bold: the infinities, which the five lines repair, and the compiled `case`.
+**So: for every pair of finite numbers of the library's types, yes, it gives back what the two changes took, on both paths.** Two places remain, in bold: the infinities, which the small patch repairs, and the compiled `case`.
+
+The runs with patch 8 are on the tree of all of run 2's patches (`38df28f59d`), under walk and compiled against its one library. The compiled column "Today" is from the same programs on `5f8704a944`, which has none of them: there Euclid prints 6 at `ZZ` and stops at `ZZ64`, `DivisionByZero`.
 
 *What differs between the paths and is no loss.* An `RR32` nearest 0.1, held at `Any` or a type parameter, beside `0.1`: walk says `true`, compiled `false` (`XXXNumeralBesideAnyWalk`), because compiled the numeral is an `RR64` there. Before 23 December the comparison was `false` even between known types. A program's own number type held at `Any` is the other case; both end when walk runs the checker.
 
@@ -252,8 +254,8 @@ What was checked for it, so that nobody has to do it again:
 **Ready for climb batch 44's run 2,** at the curator's word (`coordinator/HELD.md`, 23:00):
 
 - `coordinator/evidence/climb-batch-44-run-2-patches/B/8-equals-by-value.patch`: the body of the general `=` and three private helpers, 51 lines in `FortressLibrary.fss`, and its two tests. It has been on one tree with the run's other patches; both libraries compile, and its tests pass on both paths. It touches neither the checker nor walk. The whole suites, the count stage and microGPT have not run with it; the run's gate does that.
-- `infinities.patch`, beside this note, on top of it: five lines and four assertions. `NumberMixedEqualityWalk` fails at them without it and passes with it, under walk. It has not run compiled. If the rung has no room, the infinities can wait: they are `false` today.
-- One test more is worth its place in the rung: the generic Euclid at `ZZ64`, `ZZ32` and `ZZ`, on both paths, since that is what the change of 23 December broke. `BeforeAndAfter.fss` has it.
+- `infinities.patch`, beside this note, on top of it: six lines in place of two, and three assertions. `NumberMixedEqualityWalk` fails at them on patch 8 alone, and passes with the patch, under walk and compiled. `FortressLibrary` compiles with it in 2 min 14 s, with no error; the other thirteen components were not compiled again. If the rung has no room, the infinities can wait: they are `false` today.
+- One test more is worth its place in the rung: the generic Euclid at `ZZ64`, `ZZ32` and `ZZ`, on both paths, since that is what the change of 23 December broke. `EuclidAnyInteger.fss` has it, and `HiddenNumbers.fss` the numbers that a type hides; both print and assert nothing yet.
 - The sentences: the general `=` in `Specification/appendices/changes.tex`, the entry `revival-generic-equals`, by the wording of `perf-probes/generic-equals/REPORT.md`, section 15.5; and P-165's clause. Words for it: "Two numbers of different types compare by `=` at the narrowest type that both convert into, and where no type takes both, by their exact values. Any other two values compare by `SEQV`, unless their type declares an `=`."
 
 **Later:** `<` and its kin, after a probe of the form (section 4). The compiled `case` (R-1690). R-1541, which the exact comparison hides here and does not repair. A hash, if one is ever built on `=`, must give equal numbers one value (F-524). The question of section 8.
@@ -310,6 +312,7 @@ Three rows of the first form, none with a gated test yet; no new one.
 
 ### Commands
 
+- `EuclidAnyInteger.fss`, `HiddenNumbers.fss`, `TenPairsBothOrders.fss`, `Infinities.fss`, `CaseOfTwoTypes.fss`: `old-fortress.sh <tree> <private caches> compile P.fss`, then `run P`, with `FORTRESS_LIBRARY=one`; and `old-fortress.sh <tree> <other private caches> P.fss` for walk. `<tree>` is a build of `38df28f59d` or of `5f8704a944`. For `infinities.patch`, a tree seeded from the first, with `FortressLibrary.fss` compiled again.
 - `BeforeAndAfter.fss` and `OrderBesideEquals.fss`: `bin/fortress <program>` in a worktree seeded from a build of `5f8704a944`, with patch 8's library part applied and taken out again.
 - `FORTRESS_AUTOHOME=<tree>` beside `FORTRESS_HOME`: a tree whose `ProjectFortress/build` is a link into another tree reads that other tree's library without it.
 - `EqRefused`: `f(x: RR64, n: ZZ64): Boolean = x = n`, `fortress compile` without `FORTRESS_LIBRARY`: 'Could not check call to operator ='.
