@@ -1,0 +1,3 @@
+# The program links; its run runs a declaration whose size condition is false.
+tests=XXXSizeConditionDispatchCompiled
+link
