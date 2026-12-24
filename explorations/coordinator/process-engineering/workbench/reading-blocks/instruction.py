@@ -39,8 +39,7 @@ TASK = '''Mark this conversation for an index. Scripts will answer questions suc
 - line: the number of the line in which it stands.
 - act: what the speaker does with it, one of the eleven below.
 - words: where the point stands, from its first word to its last. Give the first four words or so, copied exactly, then " ... ", then the last four or so; a point of up to ten words whole. Lines after ">" are somebody else's words and never a point, unless they are plainly the curator's own.
-- says: the point in one plain sentence of at most 20 words that can be understood without the conversation. Name the thing instead of "it", and mend what dictation garbled (%(garbled)s).
-- subject: what it is about, in two to five words, as in the index of a book. Use the same words for the same subject.
+%(says)s- subject: what it is about, in two to five words, as in the index of a book. Use the same words for the same subject.
 %(fields)s
 **The act.** The names are those of the standard for dialogue acts, ISO 24617-2. Judge by what the words do, not by their form. Go down this list and take the first that fits:
 1. "retract": takes back something of their own, said or done, or admits it as a mistake. "You're right" alone accepts; as soon as the speaker's own fault is named, it retracts.
@@ -56,7 +55,7 @@ TASK = '''Mark this conversation for an index. Scripts will answer questions suc
    "promise": will do it, is doing it, or has set a worker to it, whether it was asked for or not: "I'm rewriting it now", "a worker is counting them", "it's on the list", "I'll wait". All work that is not finished is a promise, never a decide.
 7. "decide": settles how something shall be, or that it shall not be, and nobody had put it to them: a name, a form, a rule, an order, what is left out, what is stopped: "the old form goes", "no launch before noon", "I've told the builder to leave the pictures out". What the curator wants from the coordinator is a request.
 8. "inform": tells how something is, and none of the others fits.
-**Finished work** gets "+executionPositive" behind "inform", or behind "answer" where a question asked for it: a piece of work that was asked for, promised or begun is done, and nothing of it is still to come. Its sentence ("says") names just what is done and no more. "Running", "started" and "a worker is on it" are promises. How the work was done, how long it took and what came out of it is no finished work but an answer or an inform.
+**Finished work** gets "+executionPositive" behind "inform", or behind "answer" where a question asked for it: a piece of work that was asked for, promised or begun is done, and nothing of it is still to come. %(done)s "Running", "started" and "a worker is on it" are promises. How the work was done, how long it took and what came out of it is no finished work but an answer or an inform.
 %(more)s%(to)s%(episodes)s
 **Names.** Where the coordinator says in plain words what a name, a code or a figure stands for, so that somebody who meets it there for the first time knows afterwards what it is: ["D", line, name, words]. words as above. A name that is only used gets no line, nor does the number or the heading of an item in a list of this same text.
 
@@ -70,6 +69,13 @@ TASK = '''Mark this conversation for an index. Scripts will answer questions suc
 
 Give the points in the order of the text, one line each, then the names%(last)s, then ["Z"] as the last line, and nothing around them.'''
 LINE = '["P", line, act, words, says, subject%s]'
+SAYS = {          # the sentence of a point: always, never, or only where its words can't be understood alone
+    'always': '''- says: the point in one plain sentence of at most 20 words that can be understood without the conversation. Name the thing instead of "it", and mend what dictation garbled (%(garbled)s).
+''',
+    'never': '',
+    'needed': '''- says: scripts show the words of a point and its subject, without the text around them. Where that is enough to know what is meant, "". Where it isn't, the point in one plain sentence of at most 20 words, which names the thing and mends what dictation garbled (%(garbled)s).
+'''}
+DONE_SAYS = {'always': 'Its sentence ("says") names just what is done and no more.', 'never': 'Its words hold just what is done and no more.', 'needed': 'Its words hold just what is done and no more.'}
 FIELDS = '''- episode: the number of the matter that it belongs to (below).
 - to, passage: what the point goes back to (below).
 '''
@@ -132,6 +138,16 @@ EXAMPLE = [
     ['E', 2, 'test run', 'The curator wanted to know when the tests run.', 'They run tomorrow.'],
     ['E', 3, 'old logs', 'The curator wanted to know whether the old logs are kept.', 'They are in the archive; the page on them is still to come.'],
     ['Z']]
+SPEAKS = ('undo it first', '2', 'For a month')           # the words of the example that say too little without the text around them
+
+
+def says_out(line, says):
+    """A line of the example, by the setting for the sentence."""
+    if line[0] != 'P' or says == 'always':
+        return line
+    return line[:4] + ([line[4] if line[3] in SPEAKS else ''] if says == 'needed' else []) + line[5:]
+
+
 CHECKED = '''
 **This text has been marked already.** Those points stand here with a number, by their line, without what set them off. Two acts with "or" between them mean that two readers differed. Hold each point against the text.
 - A point that is right gets its line with "#" and its number in place of words, says and subject: %(line)s
@@ -168,6 +184,8 @@ CUT = '''Below stand points out of a conversation between two people who revive 
 
 Scripts follow each point alone: was it answered, done, refused, does it still hold? What lies inside another point shares that one's end, and nobody looks for it again. So say which sentences are one thing. Two sentences stay together if the one would be of no use without the other: it is its reason, a doubt about it, an example, the same thing said or asked again, a false start. They part if the one could be settled while the other still waits, or still holds: two questions that need two answers, a wish beside a complaint, an idea or a fact beside a question, two steps of which the second could be forgotten.
 Answer with one line for each number and nothing else, a JSON list: the number, the letters of the first thing, and for each further thing a list of its letters, what the speaker does with it, and one plain sentence of at most 20 words that says it: [1, "a"], [2, "ab", ["c", "question", "The curator asks what it costs."]]. What the speaker does is one of these: %s.'''
+CUT_SAYS = {'never': (', what the speaker does with it, and one plain sentence of at most 20 words that says it', ' and what the speaker does with it', ', "The curator asks what it costs."', ''),
+            'needed': ('one plain sentence of at most 20 words that says it', '"", or one plain sentence of at most 20 words that says it, if its own words can\'t be understood alone', '"The curator asks what it costs."', '""')}
 AGAIN = '''Below stand points of a conversation between two people who revive a programming language, in the order in which they were said. ''' + WHO + ''' Each has a number, who speaks, what they do with it, and one sentence that says it.
 
 %s
@@ -182,6 +200,18 @@ TOPICS = '''Below stand subjects from the index of a long conversation about rev
 
 Readers chose the words freely, so one thing stands here under several names. Group them into topics, on two levels: some twelve wide ones, and under each the narrow ones, as many as are needed. A narrow topic is what somebody would ask for by name: "the time that the gate takes", not "the gate" and not "minutes of batch 12". Go by what is meant, not by the words. Every number stands in exactly one narrow topic.
 %sAnswer with one line for each narrow topic and nothing else, a JSON list: [wide topic, narrow topic, [numbers]].'''
+AGAIN_SAYS = ('and one sentence that says it.', 'its subject in brackets, and the words themselves; behind "=", where they say too little alone, what is meant.')
+
+
+def by_words(text, says):
+    """The question of "cut" or "again" where points have no sentence, or not all."""
+    if says == 'always':
+        return text
+    a, b, *more = CUT_SAYS[says] if text == CUT else AGAIN_SAYS
+    text = text.replace(a, b)
+    return text.replace(*more) if more else text
+
+
 TOPICS_KNOWN = '''These topics are there from other parts of the talk, a wide one with its narrow ones in each line. Put a subject under one of them wherever it fits, in the very same words, and make a new one only where none does.
 %s
 '''

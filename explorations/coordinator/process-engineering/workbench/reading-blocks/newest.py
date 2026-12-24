@@ -18,7 +18,8 @@ of the curator's that a reader has read in the talk. A step is done anew if its 
 
 ARGS: "out": the run's folder; "name": the lenses are marks-NAMEtalk and so on; "from": the oldest day; "part": characters of a part;
       "lanes": sessions at once, sixteen at most; "steps": [[step, reader, effort], ...]; "dollars": what a million characters cost in
-      each step, "minutes": how long all steps take for them; "known": the file of the known days
+      each step, "minutes": how long all steps take for them; "known": the file of the known days;
+      "says": the sentence of a point, "always", "needed" or "never" (marker.py)
 """
 import collections
 import fcntl
@@ -88,7 +89,7 @@ class Newest:
 
     def rules(self, k):
         """What a step rests on: its own question and those of the steps before it."""
-        asked = [K.Form().RULES_KEY] + [ASKED[go] + reader + effort for go, reader, effort in self.steps[1:k + 1]]
+        asked = [K.Form(says=self.a.get('says', 'always')).RULES_KEY] + [ASKED[go] + reader + effort for go, reader, effort in self.steps[1:k + 1]]
         return hashlib.sha1(' '.join([str(self.a['size']), *self.steps[0][1:], *asked]).encode()).hexdigest()[:12]
 
     def todo(self, contexts, k):

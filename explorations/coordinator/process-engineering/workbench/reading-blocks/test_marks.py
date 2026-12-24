@@ -293,6 +293,32 @@ def inside():
     assert len(asked) == 1, len(asked)
     K.Sessions.call = first
 
+    # the sentence of a point: never, or only where its words can't be understood alone; the later goes then get the words
+    assert K.Form().RULES_KEY == K.Form(says='always').RULES_KEY and '- says:' in K.Form().task
+    never, needed = K.Form(says='never'), K.Form(says='needed')
+    assert '"P", line, act, words, subject, episode, to, passage' in never.task and '- says' not in never.task and '"says"' not in never.task and 'mend what' not in never.task
+    assert '"undo it first", "The curator wants' in needed.task and '"I took the wrong file", "", "settings file"' in needed.task and '%' not in re.sub(r'\d+ ?%', '', (never.task + needed.task) % ('', ''))
+    B1 = [['P', n9, 'question', 'Can it find a name?', 'search', 1, '-', ''], ['P', n12, 'offer', 'Shall I mend the printer?', 'printer', 1, '-', ''], ['P', n13, 'accept', 'Yes, mend the printer. The letters wait until I am back.', 'printer', 1, n12, 'mend the printer', ['to', n9, '']]]
+    N1 = [x[:4] + ['The curator says yes.' if x[1] == n13 else ''] + x[4:] for x in B1]
+    end = [['E', 1, 'x', 'x', 'x'], ['Z']]
+    assert len(K.Form().sort(late, [['answer', said(*N1, *end)]])['wrong']) == 2 and len(never.sort(late, [['answer', said(*N1, *end)]])['wrong']) == 3
+    for says, form, lines, piece in (('never', never, B1, ['b', 'request']), ('needed', needed, N1, ['b', 'request', ''])):
+        got = form.sort(late, [['answer', said(*lines, *end)]])
+        assert not got['wrong'] and len(got['good']) == 4, got['wrong']
+        K.write([(late, got)], says, 'test')
+        asked, c = [], dict(b, says=says)
+        def later(self, label, role, text, session, again=False):
+            asked.append(text)
+            return said(*[[n, 'a', piece] for n, _ in enumerate(re.findall(r'^\d+\. .*$', text, re.M), 1)]) if label.startswith('cut') else said(['Z']) if label.startswith('again') else said(['all', 'all', [1, 2]]), True
+        K.Sessions.call = later
+        for go in ('cut', 'again', 'topics'):
+            assert not K.over(c, go, says, 'small', 'low')
+        assert len(asked) == 3 and ('one plain sentence' in asked[0]) == (says == 'needed'), asked
+        assert '1. curator, question: (search) "Can it find a name?"\n' in asked[1] and ('accept: (printer) "Yes, mend the printer."' + ' = The curator says yes.' * (says == 'needed') + '\n') in asked[1], asked[1]
+        assert '4. curator, request: (printer) "The letters wait until I am back."\n' in asked[1] and '1. search (Can it find a name?)' in asked[2], asked[1:]
+        assert ('The curator says yes.' if says == 'needed' else 'accept: Yes, mend the printer.') in shown(Q, says, '--kind', 'accept', '--says')
+    K.Sessions.call = first
+
     # a turn at a time: the ground and the points that wait are shown, and nothing before the turn may be marked
     asked, answers = [], [said(*A[:5], *E[:2], ['Z']), said(*A[5:], *B_, ['Z']), said(*C[:3], ['P', 7, 'reject', "But 12 minutes can't be right", 'The curator doubts the 12 minutes.', 'dry run', 3, 'B1', ''], ['P', 1, 'inform', 'Please raise', 'x', 'x', 1, '-', ''], E[2], ['Z'])]
     R.Reading.turn = lambda self, job, text, session, again=False: (asked.append(text), (answers.pop(0) if answers else said(['Z']), True))[1]
