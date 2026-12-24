@@ -31,14 +31,34 @@ Then decide:
 - `drop`: a rung's approach is wrong.
 - `stop`: only the curator can decide it, because it turns on what the language or the project should be. A repair that you can write is no such case.
 
-Everything that is broken gets repaired, however many repairs went before. After each one the gate runs again, and if it is red you are asked again. Rule on every line that you did not clear, also on one that an earlier gate showed and nobody took up. If the repair before did not mend its line, its `REPAIR-*.md` and your new reading say why: order another way, not the same one again.
+Everything that is broken gets repaired, however many repairs went before. After each one runs again what it can change, and if that is red you are asked again. Rule on every line that you did not clear, also on one that an earlier gate showed and nobody took up. If the repair before did not mend its line, its `REPAIR-*.md` and your new reading say why: order another way, not the same one again.
 
 Never order a change whose only use is to turn the gate green. A rule of form gives way to the sense that it serves.
+
+## What runs again after the repair
+
+A repair of tests alone is run by the one who makes it: the changed tests and those that import them. After any other repair the tree is built again, and of the gate's steps only those run that the repair can reach. You say which, with common sense: a repair of the code generator says nothing about a demo that runs under walk, and 40 minutes of demos then prove nothing.
+
+With `repair`, return in `gateAgain` one entry for each step of the gate below. Set `again` to false where the repair cannot change what the step shows, and say why. A step without an entry, or without a reason, runs again. Ask what code the step runs, and whether the code that your instructions change is in it. If you do not know who uses a class, look (`grep` its name under `ProjectFortress/src/`). If you still cannot tell, the step runs again.
+
+- `testFast`: the tests of the compiled path on both libraries, and the unit tests of all the Java and Scala code.
+- `testSystem`: the interpreter's suite, `ProjectFortress/tests/`, under walk.
+- `testSpecData`: the specification's examples, under walk.
+- `atomic`: compiled programs with `atomic` blocks, at four threads.
+- `suite-compiled`: the interpreter's suite on the compiled path, on both libraries.
+- `distance` and `count-run`: the static checker over the interpreter's library, with the parser and the phases before it. Neither generates or runs code.
+- `from-nothing`: both libraries compiled from nothing and compared with the incremental build, so everything from the parser to the code generator.
+- `microgpt-compiled`: microGPT's programs, compiled and run on the interpreter's library.
+- `demos`: the team's 52 demos, under walk.
+
+Under walk run the parser, the phases that both paths share, the interpreter, its library, and the classes of `nativeHelpers/` that this library names. The static checker, the code generator and the runtime of compiled programs do not, except for the few of their classes that code under `interpreter/` or a shared phase imports.
+
+The step whose red line the repair mends runs again, unless the red line names one test or one demo that the repair is to run by itself. A step that the gate before left out, as the demos where no rung changed walk, stays out unless the repair reaches it. If the gate says that somebody changed the code under it, every step runs again.
 
 ## Instructions that hold
 
 - Each is concrete enough to be done without your reasoning, and cites the line that it rests on.
-- After a repair only what it can change runs again: changed tests, with the tests that import them; the whole gate after a change of the compiler or the library. So choose the smallest repair that is right, not the one that avoids a run.
+- Choose the smallest repair that is right, not the one that avoids a run.
 - If the repair edits the compiler's Java, name `explorations/coordinator/tools/after-repair/stages-fit.sh`: it says in seconds whether the two counting stages still fit the sources, and what to refresh in the same commit.
 - If you keep or restore a test line that was rewritten so that the test kept its expected message, name every such line of the batch (`git diff $BASE...HEAD` of the test files, and the review's `respelled`).
 

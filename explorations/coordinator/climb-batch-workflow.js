@@ -936,10 +936,14 @@ const reviewBrief = (gather, record, items, checkingByRung) => brief('reviewer o
   ['What the gather returned', json(gather)], ['What the record\'s writer returned', json(record)], ['The commits after each worker\'s, which nobody has read since they were made', json(checkingByRung)], ['The items for the curator, by id', json(items)]])
 // name: the gate's own, in the mark of its start, so that a resumed launch knows its own logs from those of a gate before it.
 const checkerDeclared = (ec) => '"' + (ec.counts.length ? ec.counts.join(', ') : 'none') + '"' + (ec.crashes.length ? ' "' + ec.crashes[0].replace(/^[^:]*: /, '') + '"' : '')
-const gateBrief = (name, expectedMoves, expectedChecker, specData, cleared) => brief('the gate', ['main-tree.md', 'gate.md'],
+// told.cleared: the red lines that a judge has shown to be no fault. told.answered: those that a repair's own run answers.
+// told.part: what runs again after a repair and what stands (runsAgain), where that is not everything.
+const gateBrief = (name, expectedMoves, expectedChecker, specData, told) => brief('the gate', ['main-tree.md', 'gate.md'],
   { GATE: name, LEAVING: [].concat.apply([], expectedMoves.map(m => m.match(/\btests\/[A-Za-z0-9_.]+\.fss\b/g) || [])).join(' ') }, [
   ['What this batch adds to the steps', '- Step 4, testSpecData: ' + specData + '.\n- Step 7, declared to leave the list: ' + (expectedMoves.join('; ') || 'none') + '.\n- Step 8, CHECKER_DECLARED: ' + checkerDeclared(expectedChecker)],
-  cleared && cleared.length > 0 && ['Red lines of the gate before, which its judge cleared', json(cleared)]])
+  told && told.part && ['Only some steps run again', 'A repair changed the tree, and its judge ruled what it can reach. Run again, by gate.md, "When only some steps run again": ' + (told.part.steps.join(', ') || 'none of the steps below the build') + '.\n\nThe others stand as they ran. Each has a line for the summary, tab-separated as it is here:\n\n' + told.part.stand.map(x => ['# stands', x.step, x.gate, x.head, x.why].join('\t')).join('\n')],
+  told && told.cleared.length > 0 && ['Red lines of the gate before, which its judge cleared', json(told.cleared)],
+  told && told.answered.length > 0 && ['Red lines of the gate before, which a repair\'s own run answers', json(told.answered)]])
 // red: the gate's red lines, { n, text }. holding: the points that hold the push and that a repair can settle.
 const repairBrief = (kind, decision, red, holding) => brief('repair on the merged tree, for the ' + kind, ['main-tree.md', 'repair.md'], { KIND: kind }, [
   ['The ruling, for the ' + kind, json(decision)],
@@ -996,12 +1000,17 @@ const judgeSchema = (decisions, more) => OF(Object.assign({
   decision: ENUM(decisions), instructions: LIST('numbered steps, each with what it rests on: for the repair, or for the next batch on land; else empty'),
   ruling: TEXT('what is really the case, and what each side had right'), forCurator: FOR_CURATOR, summary: TEXT('at most 10 lines') }, more), ['decision', 'instructions', 'ruling', 'summary'])
 const JUDGE_SCHEMA = judgeSchema(['stands', 'repair', 'drop', 'stop'], { rulings: LIST_OF('on contested repairs, one for each', { commit: TEXT(), ruling: ENUM(['uphold', 'revert']), revertCommit: TEXT('empty if upheld'), why: TEXT() }, ['commit', 'ruling', 'why']) })
-const REVIEW_JUDGE_SCHEMA = judgeSchema(['repair', 'land', 'drop', 'stop'], {})
+// The steps of the gate that can stand after a repair, each by the name of its log. After a repair of code the judge says of
+// each whether the repair can reach it, and only those run again (the curator, 2026-12-24: "make the judge use common sense
+// and run only what changed after such repair in a gate"). The build, the comparison and the gate's last look are always made.
+const GATE_STEPS = ['testFast', 'testSystem', 'testSpecData', 'atomic', 'suite-compiled', 'distance', 'from-nothing', 'count-run', 'microgpt-compiled', 'demos']
+const GATE_AGAIN = { gateAgain: LIST_OF('with repair, one entry for each step of the gate (judge-tree.md, "What runs again after the repair"); a step without one runs again. Else empty', { step: ENUM(GATE_STEPS), again: FLAG('the repair can change what this step shows'), why: TEXT('what of the step the repair reaches; or why nothing, and where you saw it') }) }
+const REVIEW_JUDGE_SCHEMA = judgeSchema(['repair', 'land', 'drop', 'stop'], GATE_AGAIN)
 // The gate's judge may show that a red line is no fault: then the batch lands with nothing changed and nothing run again
 // (the curator, 2026-12-23: "allow the judge to apply common sense reasoning"; the study, section 8.8). What is a fault is
 // repaired, also after a repair (the curator, 2026-12-24: "Everything broken needs to be repaired").
 const CLEARED = { cleared: LIST_OF('each red line that you have shown to be no fault, by its number; empty if none', { line: { type: 'integer' }, proof: TEXT('what shows that nothing is wrong, with where it stands') }) }
-const GATE_JUDGE_SCHEMA = judgeSchema(['land', 'repair', 'drop', 'stop'], CLEARED)
+const GATE_JUDGE_SCHEMA = judgeSchema(['land', 'repair', 'drop', 'stop'], Object.assign({}, CLEARED, GATE_AGAIN))
 
 const ROUTED = LIST_OF('one entry for each item for the curator that you placed or found placed', { id: TEXT('the item\'s id'),
   section: TEXT('where it is: the heading in PLAN.md, ' + PLAN_SECTIONS.map(x => '"' + x + '"').join(' or ') + ', or the phase whose line holds it, as "Phase 4"; or "settled by <entry>", "done in <commit>", "left for the coordinator"'), entry: TEXT('its opening words') })
@@ -1029,7 +1038,7 @@ const REVIEW_SCHEMA = OF({
   ['approved', 'blockingCode', 'routed', 'fixed', 'fixesChecked', 'respelled', 'pointsReached', 'forCurator', 'curatorItems', 'summary'])
 
 const GATE_SCHEMA = OF({
-  green: FLAG('every step ran on this code, and nothing is red'), failing: LIST('one entry for each red line, with the first lines of output that show the failure; empty if green'),
+  green: FLAG('every step ran on this code or stands by your message, and nothing is red'), failing: LIST('one entry for each red line, with the first lines of output that show the failure; empty if green'),
   stopped: FLAG('the gate could not run at all'), compileAll: TEXT(), testFast: TEXT('tests, failures, errors'), testSystem: TEXT('tests, failures, errors'), testSpecData: TEXT('the same, or not run'),
   atomicFourThread: TEXT('how many runs passed, and each line that is not PASS'), demos: TEXT('the driver\'s last line, and each demo that stopped; or why they did not run'), suiteCompiled: TEXT('step 7\'s lines'), nearTheLimit: LIST('each line SLOW of step 7: a program whose compile came near its limit; empty if none'), fromNothing: TEXT('how many class files were compared with those of a build from nothing, and each that differs'),
   microgptCompiled: TEXT('the lines VERDICT and rc= of the three programs, with each one\'s wall, and the line all 3; or why the check did not end'), testedHead: TEXT('the hash that tmp/gate-batch-' + BATCH + '/started-<your GATE> holds'),
@@ -1041,9 +1050,10 @@ const MERGED_REPAIR_SCHEMA = OF(Object.assign({}, RUNG_FIELDS, {
   testRuns: LIST_OF('each run that repair.md, "What runs again after you", asks of you; empty if none', { how: ENUM(['walk', 'compiled', 'step7', 'demo', 'stage']), test: TEXT('as tests-reached.py names it; a demo by its path; a stage as step 7, checker count or distance'), verdict: ENUM(['pass', 'fail']), lines: TEXT('the command and its verdict') }),
   countChanges: LIST_OF('for each row of the gate\'s summary whose number of tests your commits change; empty if none', { suite: TEXT('the row, as system-0/SystemJUTest'), by: { type: 'integer' }, why: TEXT() }),
   answered: LIST_OF('each red line that a passing run of yours answers, that named a test which the ruling had you take away, or that a ledger row on a demo answers; empty if none', { line: { type: 'integer' }, test: TEXT('the test of that run, or the path of the test taken away'), row: { type: 'integer', description: 'only for a demo that nobody knows how to respell: the ledger row that names it' } }, ['line']),
+  gateAgain: LIST_OF('each step of the gate that the ruling lets stand and that your commits can reach all the same; empty if none', { step: ENUM(GATE_STEPS), why: TEXT('what of it they reach') }),
   rowsOwed: LIST_OF('each ledger row that your commit fixes; empty if none', { row: { type: 'integer' }, test: TEXT('as ledger.py close --test takes it') }),
   holdsSettled: LIST_OF('one entry for each point that holds the push, if your message holds any', { id: TEXT(), settled: FLAG('the repaired tree keeps the decision again'), evidence: TEXT('the command and the lines that show it, or why not') }),
-}), ['slug', 'landed', 'stopped', 'filesChanged', 'pointsReached', 'summary', 'headBefore', 'headAfter', 'pathsChanged', 'reached', 'testRuns', 'countChanges', 'answered', 'rowsOwed', 'holdsSettled'])
+}), ['slug', 'landed', 'stopped', 'filesChanged', 'pointsReached', 'summary', 'headBefore', 'headAfter', 'pathsChanged', 'reached', 'testRuns', 'countChanges', 'answered', 'gateAgain', 'rowsOwed', 'holdsSettled'])
 
 const COMMIT_SCHEMA = OF({
   mainHead: TEXT(), pushed: LIST('the refs that ls-remote shows at HEAD; empty if the push is held'), pushHeld: FLAG(''), cleanedUp: LIST(''),
@@ -1070,11 +1080,15 @@ const routedIds = (results) => new Set([].concat.apply([], results.filter(Boolea
 // What runs again after a repair on the merged tree: only what it can change (the curator, 2026-12-23: "If one test
 // broke, it just repairs that part"; reviews/workflow-redesign-2026-12-23/REPORT.md, section 8.8). A repair of test files
 // alone runs these tests and the tests that import one of them, itself, and no suite; one of a stage's own tools runs that
-// stage; anything else that the gate reads runs the whole gate. The script decides by the changed paths and by the runs
-// that the repair returns, and where it is not sure, the whole gate runs.
+// stage. For anything else that the gate reads, a gate builds the tree again and runs the steps that the judge did not let
+// stand (gateAgain), those that the repair names besides, and those that a run missing or failed here asks for. Where the
+// judge named none, or somebody else changed the code too, the whole gate runs.
 const AFTER_REPAIR = TOOLS + '/after-repair'   // tests-reached.py, step7-again.py, stages-fit.sh
 const repoPath = (p) => p.trim().replace(/^\.\//, '')
 const TEST_FILE = /^ProjectFortress\/([A-Za-z_]+_tests|tests|test_library)\/[^/]+\.(fss|fsi|test)$/
+const RUN_STEP = { walk: 'testSystem', compiled: 'testFast', step7: 'suite-compiled', demo: 'demos' }     // the step whose verdict on a test a repair's own run replaces
+const STAGE_STEP = { 'step 7': 'suite-compiled', 'checker count': 'count-run', distance: 'distance' }
+const ROW_STEP = (row) => /^fast-/.test(row) ? 'testFast' : /^system/.test(row) ? 'testSystem' : /^specdata/.test(row) ? 'testSpecData' : ''
 const STAGE_TOOLS = {
   'step 7': [TOOLS + '/suite-compiled/', 'explorations/compile-ladder/repair-r1-atomic-static/run-subset.sh', 'explorations/experiment/env.sh'],
   'checker count': [TOOLS + '/checker-count/'],
@@ -1104,29 +1118,42 @@ const answeredBy = (repair, line) => (repair && Array.isArray(repair.answered) ?
   && ((Number.isInteger(a.row) && /\bdemos?\b/i.test(line.text)) || passingRuns(repair).map(r => String(r.test).trim()).concat(takenAway(repair)).includes(String(a.test).trim())))
 
 // others: the paths that someone else changed since the gate's run, which no run of the repair can answer for. red: the
-// lines that this repair has to answer.
-function runsAgain(repair, others, red) {
+// lines that this repair has to answer. decision: the ruling that ordered it. It returns whole, or the steps that run again
+// and those that stand, or neither where no gate has to run.
+function runsAgain(repair, others, red, decision) {
   const whole = (why) => ({ whole: true, why })
   if (!repair) return whole('the repair returned nothing')
   if (!Array.isArray(repair.pathsChanged)) return whole('the repair did not say which paths it changed')
   const changed = strings(repair.pathsChanged).concat(strings(others)).map(repoPath).filter((p, i, a) => a.indexOf(p) === i)
   const of = (kind) => changed.filter(p => kindOf(p) === kind)
-  if (of('code').length) return whole('it changed what the gate reads and is no test file: ' + of('code').join(', '))
+  const whys = [], asked = new Set()      // why a gate has to run, and the steps that a run missing or failed here asks for
+  const because = (why, steps) => { whys.push(why); (steps || []).forEach(k => asked.add(k)) }
+  if (of('code').length) because('it changed what the gate reads and is no test file: ' + of('code').join(', '))
   const failed = (Array.isArray(repair.testRuns) ? repair.testRuns : []).filter(r => !r || r.verdict !== 'pass')
-  if (failed.length) return whole('a run of the repair did not pass: ' + failed.map(r => r && r.test).join(', '))
+  if (failed.length) because('a run of the repair did not pass: ' + failed.map(r => r && r.test).join(', '), failed.map(stepOfRun))
   const passed = (how, test) => passingRuns(repair).some(r => r.how === how && repoPath(String(r.test)) === test)
   const reached = strings(repair.reached).map(l => l.split('\t').map(x => x.trim()))
   const unseen = of('test').filter(p => !reached.some(l => l[0] === 'FILE' && l[1] === p))
-  if (unseen.length) return whole('no answer of tests-reached.py on ' + unseen.join(', '))
-  const owed = reached.filter(l => l[0] !== 'FILE' && !passed(l[0], l[1])).map(l => l.join(' ')).concat(of('demo').filter(p => !passed('demo', p)))
-  if (owed.length) return whole('no passing run for ' + owed.join('; '))
+  if (unseen.length) because('no answer of tests-reached.py on ' + unseen.join(', '), ['testFast', 'testSystem', 'suite-compiled'])
+  const owed = reached.filter(l => l[0] !== 'FILE' && !passed(l[0], l[1])).concat(of('demo').filter(p => !passed('demo', p)).map(p => ['demo', p]))
+  if (owed.length) because('no passing run for ' + owed.map(l => l.join(' ')).join('; '), owed.map(l => RUN_STEP[l[0]]))
   const stages = Object.keys(STAGE_TOOLS).filter(k => of(k).length), stale = stages.filter(k => !passed('stage', k))
-  if (stale.length) return whole('it changed the tools of ' + stale.join(' and ') + ' and returned no passing run of ' + (stale.length > 1 ? 'them' : 'it'))
+  if (stale.length) because('it changed the tools of ' + stale.join(' and ') + ' and returned no passing run of ' + (stale.length > 1 ? 'them' : 'it'), stale.map(k => STAGE_STEP[k]))
   const open = (red || []).filter(l => !answeredBy(repair, l))
-  if (open.length) return whole('no passing run answers ' + open.map(l => l.text).join('; '))
-  return { whole: false, runs: passingRuns(repair), paths: changed.filter(p => !p.startsWith('explorations/') || kindOf(p)),
-    why: (of('test').length ? 'test files' : stages.length ? 'the tools of ' + stages.join(' and ') : outside(changed).length ? 'only what no step of the gate reads' : 'records alone') + (passingRuns(repair).length ? ', and its own ' + passingRuns(repair).length + ' run(s) of what that reaches pass' : '') }
+  if (open.length && !of('code').length) because('no passing run answers ' + open.map(l => l.text).join('; '))
+  const runs = passingRuns(repair), paths = changed.filter(p => !p.startsWith('explorations/') || kindOf(p))
+  if (!whys.length) return { whole: false, runs, paths,
+    why: (of('test').length ? 'test files' : stages.length ? 'the tools of ' + stages.join(' and ') : outside(changed).length ? 'only what no step of the gate reads' : 'records alone') + (runs.length ? ', and its own ' + runs.length + ' run(s) of what that reaches pass' : '') }
+  const why = whys.join('; ')
+  if (strings(others).map(repoPath).filter(kindOf).length || asked.has(undefined)) return whole(why)
+  const ruled = (decision && Array.isArray(decision.gateAgain) ? decision.gateAgain : []).filter(Boolean)
+  const besides = (Array.isArray(repair.gateAgain) ? repair.gateAgain : []).filter(Boolean).map(x => x.step)
+  const stand = GATE_STEPS.filter(k => !asked.has(k) && !besides.includes(k) && ruled.some(x => x.step === k) && ruled.filter(x => x.step === k).every(x => x.again === false && strings(x.why).length))
+    .map(step => ({ step, why: ruled.find(x => x.step === step).why.replace(/\s+/g, ' ').trim() }))
+  if (!stand.length || (stand.length === GATE_STEPS.length && open.length)) return whole(why)
+  return { whole: false, steps: GATE_STEPS.filter(k => !stand.some(x => x.step === k)), stand, runs, paths, why }
 }
+function stepOfRun(r) { return r ? (r.how === 'stage' ? STAGE_STEP[r.test] : RUN_STEP[r.how]) : undefined }
 
 // The push is held only by a step taken that cannot be undone, or that still acts against a
 // decision on record after the repairs (POSITIONS.md, "Reversible stops do not hold a batch."; the
@@ -1194,7 +1221,7 @@ function landingBrief(gather, record, gate, heldBy, after, repairs, cleared) {
   const owed = closesOwedOf(repairs)
   return brief('the landing', ['main-tree.md', 'landing.md'], { FROM: batchFrom(gather), TESTED: isHash(gate.testedHead) ? gate.testedHead.trim() : gather.head }, [
     ['The push', heldBy.length ? 'The push is HELD: do not push. Only the curator lifts these:\n\n' + heldBy.map(h => '- ' + h).join('\n') : 'The push is not held.'],
-    ['After the gate\'s run', after.length ? 'The gate ran before these changes and did not run again: it reads nothing of them, or their own runs passed. Its tables stand.\n\n' + json(after) : 'Nothing: the gate ran on the tree as it stands.'],
+    ['After the gate\'s run', after.length ? 'Each of these came after the gate\'s run, or after the last run of the step that it belongs to, and nothing of the gate ran again for it: the gate reads nothing of it, or its own runs passed. The tables stand.\n\n' + json(after) : 'Nothing: the gate ran on the tree as it stands.'],
     cleared.length > 0 && ['The gate\'s red lines, cleared by its judge', 'The gate was red on these, and its judge has shown that nothing is wrong. Land the batch.\n\n' + json(cleared)],
     owed.length > 0 && ['Rows that a repair fixed', 'After your first commit:\n\n' + owed.map(c => '    ' + c).join('\n')],
     ['Builds of the specification, newest first', keptPdfs(record, repairs).map(t => '- ' + t).join('\n') || 'None.'],
@@ -1606,9 +1633,30 @@ const afterGate = []   // what was done after the gate's run and stands beside i
 const besideGate = recordPaths.concat(correctedPaths)
 let stale = besideGate.filter(kindOf).length ? 'the record or the review\'s corrections touched what the gate reads: ' + besideGate.filter(kindOf).join(', ') : ''
 let red = stale ? [] : redOf(gate)
+const cleared = []    // the red lines that a judge has shown to be no fault, { line, proof } each
+const answered = []   // those that a repair's own run answers, { line, by } each: where their step stands, a later gate reads them again
+const ranIn = {}      // the gate that each step last ran in, and the commit that it ran on
+const ran = (name, g, steps) => { if (g && !g.stopped) (steps || GATE_STEPS).forEach(k => { ranIn[k] = { gate: name, head: isHash(g.testedHead) ? g.testedHead.trim() : '?' } }) }
+ran('gate', gate)
+const answers = (by, r, lines) => answered.push(...lines.filter(l => answeredBy(r, l)).map(l => ({ line: l.text, by })))
+// A gate after a repair: the whole one, or the steps that runsAgain names. What was done after the gate before is then told
+// to the landing only where it belongs to a step that stands.
+async function gateAgain(name, label, again) {
+  const part = again && again.steps ? { steps: again.steps, stand: again.stand.map(x => Object.assign({}, ranIn[x.step], x)) } : null
+  if (!part) answered.length = 0
+  const g = await callAgent(gateBrief(name, expectedMoves, expectedChecker, specData, { part, cleared, answered }), { label, phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
+  ran(name, g, part && part.steps)
+  const stands = (step) => !!part && !part.steps.includes(step)
+  const left = afterGate.map(e => Object.assign({}, e, { paths: [], runs: e.runs.filter(r => stands(stepOfRun(r))), countChanges: e.countChanges.filter(c => c && stands(ROW_STEP(String(c.suite)))) }))
+  afterGate.length = 0
+  afterGate.push(...left.filter(e => e.runs.length || e.countChanges.length))
+  return g
+}
+const partText = (again) => 'The gate builds the tree and runs ' + (again.steps.join(', ') || 'no step besides') + ' again, for the repair: ' + again.why + '. These stand: ' + again.stand.map(x => x.step + ' (' + x.why + ')').join('; ')
 const commitsOf = (r) => ((r && r.headBefore) || '?') + '..' + ((r && r.headAfter) || '?')
 const standBeside = (kind, r, what) => afterGate.push({ kind, commits: commitsOf(r), paths: what.paths, runs: what.runs, countChanges: Array.isArray(r.countChanges) ? r.countChanges : [] })
 
+let part = null      // what of the gate runs again after the review's repair, where not everything does
 if (reviewBlocks) {
   const decision = reviewDecision
   if (decision && decision.decision === 'land') {
@@ -1626,12 +1674,14 @@ if (reviewBlocks) {
       report.reviewUnrepaired = strings(review.blockingCode)
       mergedItems.push(...numbered('review-unrepaired', review.blockingCode))
     }
-    const again = runsAgain(rr, besideGate)
+    const again = runsAgain(rr, besideGate, [], decision)
     report.repairReviewRerun = again
-    if (again.whole) stale = again.why
+    if (again.whole || (again.steps && (!gate || gate.stopped))) stale = again.why
     else {
-      log('After the review\'s repair the gate does not run again: it changed ' + again.why)
+      if (!again.steps) log('After the review\'s repair the gate does not run again: it changed ' + again.why)
       standBeside('review', rr, again)
+      answers('repair:review', rr, red)
+      if (again.steps) part = again
       const open = red.filter(l => !answeredBy(rr, l))
       if (open.length < red.length) log('Its runs answer ' + (red.length - open.length) + ' of the ' + red.length + ' line(s) that the gate beside the review was red on')
       red = open
@@ -1641,16 +1691,14 @@ if (reviewBlocks) {
 if (!stale && outside(recordPaths).length) afterGate.push({ kind: 'record', commits: commitsOf(record), paths: outside(recordPaths), runs: [], countChanges: [] })
 if (!stale && outside(correctedPaths).length) afterGate.push({ kind: 'review-corrections', commits: commitsOf(review), paths: outside(correctedPaths), runs: [], countChanges: [] })
 
-if (stale || !gate) {
-  log('The whole gate runs again: ' + (stale || 'the first returned nothing'))
-  gate = await callAgent(gateBrief('gate-after-review', expectedMoves, expectedChecker, specData), { label: 'gate:after-review', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
+if (stale || !gate || part) {
+  log(part ? partText(part) : 'The whole gate runs again: ' + (stale || 'the first returned nothing'))
+  gate = await gateAgain('gate-after-review', 'gate:after-review', part)
   report.gateAfterReview = gate
-  afterGate.length = 0
   red = redOf(gate)
 }
 
 if (!gate || gate.stopped) return finish({ landed: false, reason: 'gate could not run' })
-const cleared = []    // the red lines that a judge has shown to be no fault, { line, proof } each
 const noWord = []     // red lines that a judge landed the batch over without a word on them: they hold the push
 // What a ruling leaves red. With land nothing is left: a line without a proof goes to the coordinator, and holds the push.
 function clearBy(decision, lines) {
@@ -1663,8 +1711,7 @@ function clearBy(decision, lines) {
   return []
 }
 // The rounds. A red gate goes to its judge, who clears the lines that are no fault, and the rest is repaired; then what the
-// repair can change runs again, or the whole gate, and if that is red the next round begins. So nothing that is broken lands,
-// and no batch stops because a repair was already spent: climb batch 44b's did, on a line that the first gate had shown and
+// repair can change runs again, and if that is red the next round begins. So nothing that is broken lands, and no batch stops because a repair was already spent: climb batch 44b's did, on a line that the first gate had shown and
 // that no judge had been asked about. Only a judge's stop or drop ends the rounds, or the last of GATE_ROUNDS, which is there
 // for a repair that goes round in circles.
 const GATE_ROUNDS = 8
@@ -1690,17 +1737,19 @@ for (let round = 1; red.length; round++) {
   report['repairG' + kind.slice(1)] = rg
   if (rg) treeRepairs[kind] = rg
   routers.push(rg)
-  const again = runsAgain(rg, [], red)
+  const again = runsAgain(rg, [], red, decision)
   report['repairG' + kind.slice(1) + 'Rerun'] = again
   if (!again.whole) {
-    log('After the gate\'s repair nothing else runs again: it changed ' + again.why)
     standBeside(kind, rg, again)
-    break
+    answers('repair:' + kind, rg, red)
+    if (!again.steps) {
+      log('After the gate\'s repair nothing else runs again: it changed ' + again.why)
+      break
+    }
   }
-  log('After the gate\'s repair the whole gate runs again: ' + again.why)
-  gate = await callAgent(gateBrief(next, expectedMoves, expectedChecker, specData, cleared), { label: next, phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
+  log(again.whole ? 'After the gate\'s repair the whole gate runs again: ' + again.why : partText(again))
+  gate = await gateAgain(next, next, again)
   report[next] = gate
-  afterGate.length = 0
   if (!gate || gate.stopped) return finish({ landed: false, reason: 'the gate after the repair could not run' })
   red = redOf(gate)
 }
