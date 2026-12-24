@@ -1,6 +1,8 @@
 <!-- The requirements of the process engineering workbench, the substrate on which the revival's studies of its own work are to run: who uses it and for what, the curator's ideas of 2026-12-24 with their words and times, twenty case studies (earlier studies, the two that wait, questions and an idea of that morning), the requirements that follow, W-1 to W-34 without W-29 and W-32, sorted by when each must hold, with a test for each, what it is not to do, what the prototype has shown, and what was decided on Fable's review (evidence/fable-review.md). DESIGN.md beside it answers them; STUDIES.md lists every earlier study. -->
 
-# The workbench: requirements
+# The workbench: the older list of requirements
+
+**This list is older than `../REQUIREMENTS.md`, and that text overrules it.** It is the numbered list for the builders as it stood on 24 December, 10:15 UTC, before the curator's corrections of the same day. Where it speaks of marks, of rows for each answer and call, or of a study's marks on `main`, it no longer holds. It stays for its case studies and for the sources of the points.
 
 **Process engineering** is the work of improving how the revival works. **The workbench** is what that work is done on. **A study** is one job on it: a post-mortem, a count of what something costs, a search for how a practice came about. **A mark** is one thing that a study found, tied to the place where it stands. Times are UTC on 2026-12-24 unless a date is given. The curator directs the project; the coordinator is the session that talks to them.
 
