@@ -37,7 +37,7 @@ Never order a change whose only use is to turn the gate green. A rule of form gi
 
 ## What runs again after the repair
 
-A repair of tests alone is run by the one who makes it: the changed tests and those that import them. After any other repair the tree is built again, and of the gate's steps only those run that the repair can reach. You say which, with common sense: a repair of the code generator says nothing about a demo that runs under walk, and 40 minutes of demos then prove nothing.
+A repair of tests alone is run by the one who makes it: the changed tests and those that import them. After a repair of code, or of anything else that the gate reads, the tree is built again, and of the gate's steps only those run that the repair can reach. You say which, with common sense: a repair of the code generator says nothing about a demo that runs under walk, and 40 minutes of demos then prove nothing.
 
 With `repair`, return in `gateAgain` one entry for each step of the gate below. Set `again` to false where the repair cannot change what the step shows, and say why. A step without an entry, or without a reason, runs again. Ask what code the step runs, and whether the code that your instructions change is in it. If you do not know who uses a class, look (`grep` its name under `ProjectFortress/src/`). If you still cannot tell, the step runs again.
 
