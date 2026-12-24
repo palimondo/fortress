@@ -1,0 +1,93 @@
+<!-- The skills as principles: the plan of the workflow that writes a skill part anew from its purposes and tests it on real moments of the curator's and the coordinator's talk, 2026-12-24. The goal, with the curator's words by message ID; the test cases, how they are chosen and kept; the three versions and how they are compared; the writer's way from purposes to text; the pilot on the coordinator skill's part about delegating; what is measured, what it costs, and what would show that it failed. -->
+
+# The skills as principles
+
+**curator**
+: Person in charge of the restoration of Fortress. He reads on a phone and often listens.
+
+**coordinator**
+: Session that talks with him and sends the workers. The skill `coordinator` is written for it.
+
+**part**
+: One file of a skill. The pilot's part is `.claude/skills/coordinator/references/delegating.md`: whom the coordinator sends, what it tells them, how it watches them.
+
+**moment**
+: Point in the talk at which the coordinator had to act: decide, send somebody, write a brief, answer.
+
+**case**
+: A moment, cut so that a fresh agent stands where the coordinator stood, with what shows a good answer.
+
+**subject**
+: Agent that is put into a moment and answers.
+
+## 1. The goal, confirmed by the curator on 24 December at 22:54 UTC
+
+"How about we try to design a workflow that would rewrite skills to a principle form and then try testing it?" (`e16cfa15-048f`). The coordinator's reading of the goal, `b87c8dd4-7feb`, has his "This is exactly. Please run that."
+
+**A skill makes a trained model decide a case that nobody foresaw the way he would.**
+
+- It holds what is local to this project, and where his judgement differs from the model's habits. The rest is trained in.
+- A rule is a principle: what to bring about, why, and the moment at which it applies. The reader weighs the case in front of it.
+- Today many rules are programs: a trigger, an exemption, a rule about which rule wins. They invite the reader to parse sentences like a lawyer.
+- Facts stay facts: a command, a path, a limit of a tool.
+- One rewrite is not enough. The skills already hold this rule, and still grew 45 % from 2 November to 19 December, since each complaint of a test reader became one more clause. So the way in which skills are changed has to change too.
+
+His own words, to be read first, with `workbench.py ID -C 2`: `7117da46` (24 November), `9b6335e5` and `ac255df2` (19 December), `9b67a38f` and `e16cfa15` (24 December). Review-queue item 704.
+
+What the study of 450 of his complaints adds (`<scratchpad>/studies-trial/mistakes/answer.md`): for 10 of 12 kinds of mistakes a rule or his word stood already. The rule was in the context and did not come to mind when it was needed. So the question for each sentence is not only whether it is right, but whether it comes to mind at the moment of acting.
+
+## 2. The cases
+
+They come before any rewriting. They stay as the test for every later change of the part.
+
+- **Real moments, bad ones and good ones.** Bad: he had to correct the coordinator, or a worker's result showed the fault of its brief. Good: the coordinator sent the right one with the right brief, and he was content or nothing had to be mended. Without good ones, a rewrite that only ever says "ask him" would win.
+- **What shows a good answer comes from him:** his words afterwards, or before, by ID. Not from the skill's text, or the test would only ask whether the subject obeys today's text. Two to five statements for a case, each of which a reader of the answer can say yes or no to. A second, different good answer must pass too.
+- **The subject gets what the coordinator had, and nothing later.** The talk before the moment, long enough to stand in it, and what ran at that time. A script cuts it from the workbench by message IDs, so no copy of the talk lies on `main`.
+- **Named and unnamed.** Today's part was written out of such moments, so for many of them it holds a clause that names just this case. There it must win. The goal is the case that nobody foresaw. So each case is marked: does today's part name it? At least half of the cases are unnamed.
+- **Some made up, and marked so:** a real moment with one thing changed, so that the letter of a rule says one thing and its purpose another. At most six. For these the curator himself is the judge.
+- **24 cases: 16 open, 8 held back.** The writer never sees the held-back ones, nor learns that a failure came from one. Both halves have the same mix.
+
+The form is that of the `skill-creator` skill, so that `claude plugin eval` could run them: `.claude/skills/coordinator/evals/CASE/` with `case.yaml` and one file for each statement in `graders/`. In place of the prompt stands `moment.json`: the IDs from which the script makes it.
+
+## 3. From purposes to a text
+
+1. Somebody sorts each sentence of today's part: a fact of the project or a tool; a principle; a case of a principle; a thing that the model does anyway; a step of the process that belongs elsewhere. For each: whose word it rests on (`references/sources.md`, by ID), and which purpose it serves. Often ten sentences serve one purpose.
+2. A writer gets the purposes, the facts and his messages, **not today's text**, and writes the part anew. The study of what was agreed showed why: when a new text is made from the coordinator's text, the reason drops out and the instance stays.
+3. A checker holds the draft against the sorted list: is a fact lost, a purpose of his missing, a thing added that nobody decided?
+4. A cold reader reads the draft as the coordinator would, with one question for each paragraph: at which moment does this come to mind, and what does it make me do that I would not have done? A flag is met by a clearer purpose or by cutting. **No flag and no failure ever adds an exemption or a case.**
+
+The register is that of the skills: plain short sentences, no metaphor, a term defined before it is used.
+
+## 4. The test
+
+- **Three versions of the skill, on the same cases, at the same time:** today's part, the new part, and no skill at all. The first two come with the same `SKILL.md`, as in life. What the model does well without a skill needs no rule.
+- **The subject** runs on the coordinator's model and effort. It gets its text and nothing else: no file of the repository, no skill, no hook. It writes what it would do next: each call to a worker in full, with the whole brief, and its message to the curator word for word. If it would look something up first, it says what and why, and goes on.
+- Each case twice for each version, since one answer proves little.
+- **The judge** gets a case with all its answers, shuffled and without their version. It says for each statement whether each answer meets it, with the words that show it. Then it orders the answers: which would he have wanted? A second judge takes a third of the cases. Where the two differ often, the statements are bad and the numbers mean nothing.
+- **Somebody reads the answers,** not only the marks: what did the new text make them do, and what did it make them miss?
+- **A failure sharpens a principle or shows a missing one.** Then the open cases once more, with the new part alone. At the end the held-back cases, once, all three versions.
+- **The curator judges pairs** on a page on the phone: the moment, answer A, answer B, without saying whose they are. His choice stands over the judge's, and shows how far the judge can be trusted.
+
+## 5. The pilot, and what it has to show
+
+| | Today | After |
+|---|---|---|
+| Length of the part | 20,244 characters | to be measured, not a target |
+| "if", "unless", "except", "only", "never" in it | to be counted | to be counted |
+| Unnamed cases met | to be measured | more than today |
+| Named cases met | to be measured | not clearly fewer |
+| Facts lost | | none that a case needs |
+
+**It has failed** if the new part does worse on the unnamed cases, or if no version differs from no skill. Then the part isn't what steers the coordinator, and the plan for the other parts must change.
+
+A rewrite of a whole part lands only with the curator's yes to its exact words.
+
+**Cost, reckoned and not measured:** the cases and the first draft about 2.5M tokens; the test some 180 subjects at about 45,000 and 40 judges, 9M. Together about 3 % of a week.
+
+**After the pilot,** with what it taught: the other parts of `coordinator`, then its `SKILL.md`, then `fortress-repo`, each with its own cases. And the texts that made the skills grow: the brief of the skill writer, the brief of the cold reader, and the fourth of the seven principles (`explorations/reviews/skills-writing-principles.md`), "State a rule for exactly the cases where it holds", which asks for exemptions. The curator accepted that one in October, so it goes to him with what the pilot shows.
+
+## 6. What is not known
+
+- A subject stands in a short, clean context. The coordinator acts in a context of several hundred thousand tokens, and most faults happen there. The test doesn't show whether a principle comes to mind in a full one.
+- The core, `SKILL.md`, speaks of sending workers too, mostly in programs. It stays the same in both versions, so it may cover a difference between them.
+- The judge is a model of the same kind as the subject, and may like what it would have written.
