@@ -431,7 +431,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 // output error msg if this is a real problem
                 ioe.printStackTrace();
                 throw new ClassNotFoundException(
-                                                 "ClassFormatError in reading class file: ", ioe);
+                                                 "ClassFormatError in reading class file: " + name, ioe);
             } catch (IOException ioe) {
                 // this incl FileNotFoundException which is used by resource
                 // loader
@@ -442,7 +442,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 // ClassNotFoundException("IO Exception in reading class file: "
                 // + ioe);
                 throw new ClassNotFoundException(
-                                                 "IO Exception in reading class file: ", ioe);
+                                                 "IO Exception in reading class file: " + name, ioe);
             }
         }
 
