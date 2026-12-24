@@ -23,7 +23,7 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
                                              model, effort or size; it warns of words that tell them
   workbench.py --check marks.jsonl           the faults of a study's marks (their form: DESIGN.md of the workbench)
 
-  Not for a question:  --read FILE prints a file of conversation/;  --write DIR brings the base in DIR/workbench up to date
+  Not for a question:  --read FILE prints a .jsonl of conversation/;  --write DIR brings the base in DIR/workbench up to date
   from the backup in DIR/projects, as the backup does after each push.
 
 A TIME is UTC: a day, 2026-12-22T14:05, with seconds, or "now". TO counts whole: a day to its end, a minute to its last
@@ -65,10 +65,12 @@ branch. Each row is one JSON object with id, kind, context and ts. An id is the 
 a page's comment, the same in every copy of a transcript; ".2" is the second message in that record. A context has the id
 of the record that opened it. An answer, a call and a block can share an id, so name the kind too.
 
-  conversation/<start>.<session>.<id>.jsonl, and .txt    a context as rows and as text: from a session's start, a /clear
-      or a compaction to the next one. The first row says what opened it, and counts its records: read, unparsed, left out
-      by kind. summary: the id of a compaction's summary. read: when a message reached the coordinator. final, after, via,
-      page, thread: as in the text. size, entries, cites: of a report's whole text.
+  conversation/<start>.<session>.<id>.jsonl    a context: from a session's start, a /clear or a compaction to the next one.
+      The first row says what opened it, and counts its records: read, unparsed, left out by kind. summary: the id of a
+      compaction's summary. read: when a message reached the coordinator. final, after, via, page, thread: as in the
+      text. size, entries, cites: of a report's whole text.
+  conversation/<the same name>.md    the same for a person, to read on GitHub: each block of work is folded, and a link
+      reaches one message: https://github.com/palimondo/fortress/blob/transcripts-blinded/workbench/conversation/<name>.md#ID
   calls/<the same name>    answer: one answer of the model, with input, written and cached (its input: new, written to the
       cache, read from it), output, chars (the characters that were new to it), stop, model, effort. call: one tool call,
       with block, answer, tool, text (its description), input (a command up to 2,000 characters), asked and size (the
@@ -984,8 +986,8 @@ def head(r, blind=None):
                                   stamp(r['ts']), ', '.join(how))))
 
 
-def work(block, calls, grew, blind=None):
-    """One line for a block of tool calls."""
+def doing(block, calls):
+    """What a block of tool calls was: how long it took and its calls by tool, and what each call was for."""
     said = []
     for c in calls:
         marks = [c.get('failed'), k(c['size']) + ' result' if c.get('size', 0) >= LARGE else None]
@@ -995,12 +997,57 @@ def work(block, calls, grew, blind=None):
         else:
             said.append([what, 1])
     end = max(seconds(c['ts']) + c.get('took', 0) for c in calls)
-    if blind:
-        grew = None
-    return '%s %s, %d call%s (%s)%s: %s' % (
-        head(block, blind), took(end - seconds(block['ts'])), len(calls), 's' * (len(calls) > 1),
-        ', '.join('%s %d' % t for t in collections.Counter(c['tool'] for c in calls).most_common()),
-        ', context %+dK' % round(grew / 1000) if grew is not None else '', '; '.join(w + (' x%d' % n if n > 1 else '') for w, n in said))
+    return '%s, %d call%s (%s)' % (took(end - seconds(block['ts'])), len(calls), 's' * (len(calls) > 1),
+                                   ', '.join('%s %d' % t for t in collections.Counter(c['tool'] for c in calls).most_common())
+                                   ), [w + (' x%d' % n if n > 1 else '') for w, n in said]
+
+
+def work(block, calls, grew, blind=None):
+    """One line for a block of tool calls."""
+    much, said = doing(block, calls)
+    return '%s %s%s: %s' % (head(block, blind), much, ', context %+dK' % round(grew / 1000) if grew is not None and not blind else '', '; '.join(said))
+
+
+def marked(text, lines=False):
+    """Words as Markdown that GitHub shows whole: "<" stays a character outside code, a fence ends with its message, and
+    with lines each line stays one."""
+    out, fence = [], ''
+    for x in text.split('\n'):
+        mark = re.match(r' {0,3}(```+|~~~+)', x)
+        if mark and not fence:
+            fence = mark.group(1)
+        elif fence:
+            fence = '' if mark and mark.group(1).startswith(fence) and x.strip() == mark.group(1) else fence
+        else:
+            x = ''.join(y if n % 2 else y.replace('<', '&lt;') for n, y in enumerate(re.split(r'(`+[^`]+`+)', x))) + '  ' * lines
+        out.append(x)
+    return '\n'.join(out + [fence] * bool(fence))
+
+
+def page(context):
+    """One context as a page for GitHub, to be read on a phone: each message under a heading, the work folded."""
+    calls, out, day = collections.defaultdict(list), [], ''
+    for r in context:
+        if r['kind'] == 'call':
+            calls[r['block']].append(r)
+    for r in sorted((r for r in context if r['kind'] not in ROWS), key=lambda r: r['ts']):
+        kind, one, date, time, how = (head(r).split(' ', 5) + [''])[1:6]
+        if r.get('text') == '.' and kind == 'coordinator' or kind == 'work' and not calls[one]:
+            continue
+        if date != day:
+            day = date
+            out.append('## ' + day)
+        name = '<a id="%s"></a>%s %s' % (one, kind, time)
+        if kind == 'work':
+            much, said = doing(r, calls[one])
+            out.append('<details><summary>%s %s</summary>\n\n%s\n\n</details>' % (name, much, '\n'.join('- ' + marked(x) for x in said)))
+        elif kind in ('curator', 'coordinator'):
+            out.append('%s %s <sub>%s</sub>' % ('###' if kind == 'curator' else '####', name, marked(', '.join(filter(None, (one, how))))))
+            out.append(marked(r['text'], kind == 'curator'))
+        else:
+            how = {'context': 'of session %s, opened by ' % r.get('session')}.get(kind, 'from %s: ' % r['worker'] if r.get('worker') else '')
+            out.append('<sub>%s %s</sub>' % (name, marked(how + squash(r['text']))))
+    return '\n\n'.join(out) + '\n'
 
 
 def chosen(rows, hits, before=0, after=0):
@@ -1286,7 +1333,7 @@ def write(root, projects=None):
         for c in parts:
             name = '%s.%s.%s.jsonl' % (c[0]['ts'][:16].replace(':', '-'), session[:8], c[0]['id'])
             for path, rows in (('conversation/' + name, [r for r in c if r['kind'] not in ROWS]), ('calls/' + name, [r for r in c if r['kind'] in ROWS]),
-                               ('conversation/' + name[:-1 - len('jsonl')] + '.txt', view([c]))):
+                               ('conversation/' + name[:-1 - len('jsonl')] + '.md', page(c))):
                 if put(os.path.join(out, path), rows):
                     wrote.append(path)
     if put(out + '/sessions.json', sessions_list([s for s in folder(os.path.join(projects, PROJECT)) if s.id in changed or s.cloud] + ([] if old else branch(FIRST)), out) + '\n'):
