@@ -4,7 +4,8 @@
   marks.py TAG --owed                      what waits and in what state, oldest first; what the coordinator settled alone or put off
   marks.py TAG --yes [ID]                  each yes of the curator's, with the offers that it covers, those of the ten texts before it
                                            that no yes covers, and what was launched in that turn; launches without a yes too
-  marks.py TAG --kind request,suggest      points by their act or an extra; --about 'gate|test' by their sentence or subject
+  marks.py TAG --kind request,suggest      points by their act or an extra; --about 'gate|test' by their sentence or subject;
+                                           --topic 'workbench' by the name of their topic; --topics lists the topics
   marks.py TAG --unanswered                the coordinator's offers and questions that they never reacted to
   marks.py TAG --back ID                   from a point to where its matter began
   marks.py --figures 'conversation|transcript'          each number with a unit in a sentence that fits, in order of time; it needs no marks
@@ -46,7 +47,7 @@ class Marks:
                     if x['id'] in self.points:
                         self.points[x['id']]['more'] += [y for y in x.get('more', ()) if y not in self.points[x['id']]['more']]
                         self.points[x['id']].update({k: [{'id': i} for i in x[k]] for k in ('restates', 'replaces') if k in x})
-                        self.points[x['id']].update({k: x[j] for j, k in (('ground', 'ground'), ('asked', 'asked'), ('by', 'closed_by'), ('how', 'closed_how')) if j in x})
+                        self.points[x['id']].update({k: x[j] for j, k in (('ground', 'ground'), ('asked', 'asked'), ('topic', 'topic'), ('by', 'closed_by'), ('how', 'closed_how')) if j in x})
         when = lambda x: (self.text[B.bare(x['id'])].ts, x.get('at') or [0])
         self.points = {p['id']: p for p in sorted(self.points.values(), key=when)}
         by = collections.defaultdict(list)
@@ -244,10 +245,13 @@ def main(*what):
         return
     M = Marks(tag)
     stamp = lambda p: M.ts(p)[5:16].replace('T', ' ')
-    fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not o.get('about') or re.search(o['about'][0], p.get('says', '') + ' ' + p['subject'], re.I)) and (
+    fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not o.get('about') or re.search(o['about'][0], p.get('says', '') + ' ' + p['subject'], re.I)) and (not o.get('topic') or re.search(o['topic'][0], ' / '.join(p.get('topic', ())), re.I)) and (
         not o.get('kind') or {p['act'], *p['more']} & set(o['kind'][0].split(',')))
     line = lambda p: '%s %s %s, %s: %s' % (p['id'], stamp(p), M.who(p['id']), '+'.join([p['act'], *p['more']]), p.get('says') or '"%s"' % ' '.join(M.words(p).split())[:200])
-    if 'owed' in o:
+    if 'topics' in o:
+        for (wide, narrow), n in sorted(collections.Counter(tuple(p['topic']) for p in M.points.values() if p.get('topic') and fits(p)).items()):
+            print('%3d  %s / %s' % (n, wide, narrow))
+    elif 'owed' in o:
         L = [x for x in M.owed() if fits(x[2])]
         print('; '.join('%s: %s' % (w, ', '.join('%d %s' % (n, s) for s, n in collections.Counter(s for s, _, p, _ in L if M.who(p['id']) == w).most_common())) for w in ('curator', 'coordinator')))
         for s, by, p, again in L:

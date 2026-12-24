@@ -61,7 +61,7 @@ def used(a, column=10):
     for path in glob.glob(a['out'] + '/*/log.tsv'):
         with open(path) as f:
             n += sum(float(x.rstrip('\n').split('\t')[10]) if column == 10 else int(x.split('\t')[5]) + int(x.split('\t')[7]) for x in f)
-    return n
+    return n + (a.get('unlogged', 0) if column == 10 else 0)          # what sessions had cost that were stopped before they told it
 
 
 def fits(a, need, spare=0):
@@ -586,17 +586,17 @@ def step(a, n, *more):
         r = a['readings'][more[0]]
         if r.get('checks'):
             sys.exit('reading %s checks another one: add that one to ARGS for the stretches of the proof, and run it first' % more[0])
-        a['readings']['proof'] = dict(r, stretches=a['proof'], limit=a['proof_limit'], plan=a['proof_plan'])
+        a['readings']['proof'] = dict(r, stretches=a['proof'], limit=a['proof_limit'], plan=a['proof_first'])
         a['file'] = a['out'] + '/proof.json'
         with open(a['file'], 'w') as f:
             json.dump(a, f)
         read(a, 'proof')
         t = tag(a, 'proof')
-        K.over(a, 'extras', t, a.get('extras by', 'middle'), 'medium')
-        K.over(a, 'topics', '+'.join([t, tag(a, '1'), tag(a, '2')]), 'large', 'low')
-        K.over(a, 'closings', t, 'middle', 'medium')
+        for go, over, reader, effort, need in (('extras', t, 'small', 'medium', 0.15), ('again', t, 'middle', 'medium', 0.5), ('topics', '+'.join([t, tag(a, '1m'), tag(a, '2m')]), 'large', 'low', 0.45), ('closings', t, 'middle', 'medium', 0.4)):
+            room(a, need)
+            K.over(a, go, over, reader, effort)
         topics_met(a)
-        return print('now: marks.py %s+extras-%s.%s+closings-%s.middle --owed (or --yes, --about)' % (t, t, a.get('extras by', 'middle'), t))
+        return print('now: marks.py %s+extras-%s.small+again-%s.middle+topics-%s.large+closings-%s.middle --owed (or --yes, --topics)' % (t, t, t, t, t))
     report(a)
 
 
@@ -606,7 +606,7 @@ def topics_met(a):
         T = json.load(f)
     topic = lambda p: tuple(T.get(p['subject'].strip().lower(), ('?', p['subject'])))
     ids = records(a)
-    one, two = ([p for i, p in Q.Marks(tag(a, n)).points.items() if B.bare(i) in ids and not p.get('made')] for n in ('1', '2'))
+    one, two = ([p for i, p in Q.Marks(tag(a, n)).points.items() if B.bare(i) in ids and not p.get('made')] for n in ('1m', '2m'))
     both = pairs(one, two)
     print('topics: the same narrow one for %d of %d points, the same wide one for %d' % (sum(topic(p) == topic(o) for p, o in both), len(both), sum(topic(p)[0] == topic(o)[0] for p, o in both)))
     M = Q.Marks(tag(a, 'proof'))

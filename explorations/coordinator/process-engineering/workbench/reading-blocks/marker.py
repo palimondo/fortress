@@ -33,6 +33,7 @@ The lenses, a line for each:
   names-TAG      {"id", "at", "name"}
   episodes-TAG   {"id": its first point, "subject", "wanted", "came"}
   extras-TAG.READER, claims-..., asked-..., closings-...: {"id": point, "more": [...]}, {"id", "ground"}, {"id", "asked"}, {"id", "how", "by"},
+                 topics-...: {"id", "topic": [wide, narrow]}
                  again-...: {"id", "restates": [points], "replaces": [points]}, in place of what the first go had set
 """
 import collections
@@ -565,7 +566,7 @@ def keep(name, lines, by, on, records=()):
 
 
 def topics(a, S, role, readings, tags, name):
-    """All subjects of these readings into one list on two levels: OUT/topics.json {subject: [wide, narrow]}."""
+    """All subjects of these readings into one list on two levels: OUT/topics.json {subject: [wide, narrow]}, and for each point as a lens."""
     said = collections.OrderedDict()
     for M in readings:
         for p in M.points.values():
@@ -590,6 +591,8 @@ def topics(a, S, role, readings, tags, name):
     if got:
         with open(a['out'] + '/topics.json', 'w') as f:
             json.dump(got, f, ensure_ascii=False, indent=0)
+        for t, M in zip(tags, readings):
+            keep(name.replace('+'.join(tags), t), [dict(id=i, topic=list(got[p['subject'].strip().lower()])) for i, p in M.points.items() if p['subject'].strip().lower() in got], 'marker.py, topics of all subjects', 'marks-' + t)
         print('%d subjects in %d narrow topics under %d wide ones' % (len(L), len({tuple(x) for x in got.values()}), len({x[0] for x in got.values()})))
 
 
@@ -688,6 +691,15 @@ def main(file, *what):
         return print(*(['<system>', x.form.system, '</system>', ''] if x.form.turn else []), x.form.prompt(share), sep='\n')
     only = [x for x in what if x != '--write'] or list(a['readings'])
     runs = [Run(a, n, '--write' in what) for n in only]
+    slots = threading.BoundedSemaphore(a.get('lanes', 8))          # so many sessions at once for all readings together
+
+    def in_turn(call):
+        def of(*x, **y):
+            with slots:
+                return call(*x, **y) if not any(r.S.stopped for r in runs) else ('', False)
+        return of
+    for r in runs:
+        r.S.call = in_turn(r.S.call)
 
     def stop(*_):                               # each Sessions had set the signal for itself alone
         for r in runs:
