@@ -800,9 +800,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       toSet(allMethods(tt, ta).secondSet).toList
     }
 
-    /* An operator method whose name is an opr parameter of its trait or object (the index's
-     * ParametricOperator) must satisfy the overloading rules with every operator declaration of
-     * its unit (trait-parameters.tex, "Operator Parameters"). Each such method is read at each instance of its type that the unit
+    /* An operator method whose name is an opr parameter of its trait or object must satisfy the
+     * overloading rules with every operator declaration of its unit (trait-parameters.tex,
+     * "Operator Parameters"). Each such method is read at each instance of its type that the unit
      * makes (oprInstances), its type's static arguments in place: at the operator that the
      * instance passes for the parameter, or, where it passes an opr parameter of a declaration
      * around it, at each operator that the unit declares; where the unit makes no instance of the
