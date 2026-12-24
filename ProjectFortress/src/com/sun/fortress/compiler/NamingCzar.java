@@ -14,7 +14,6 @@ package com.sun.fortress.compiler;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 
 import java.io.Serializable;
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -31,13 +30,8 @@ import org.objectweb.asm.Type;
 import com.sun.fortress.compiler.codegen.FnNameInfo;
 import com.sun.fortress.compiler.environments.TopLevelEnvGen;
 import com.sun.fortress.compiler.index.Functional;
-import com.sun.fortress.compiler.runtimeValues.FortressArrayStore;
 import com.sun.fortress.compiler.runtimeValues.FortressBufferedReader;
 import com.sun.fortress.compiler.runtimeValues.FortressBufferedWriter;
-import com.sun.fortress.compiler.runtimeValues.FortressRR64ArrayStore;
-import com.sun.fortress.compiler.runtimeValues.FZZ;
-import com.sun.fortress.compiler.runtimeValues.FZZ32Vector;
-import com.sun.fortress.compiler.runtimeValues.FStringVector;
 import com.sun.fortress.exceptions.CompilerError;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.AnyType;
@@ -70,6 +64,7 @@ import com.sun.fortress.nodes.KindNat;
 import com.sun.fortress.nodes.KindOp;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.KindUnit;
+import com.sun.fortress.nodes.NativeHelper;
 import com.sun.fortress.nodes.Node;
 import com.sun.fortress.nodes.NodeAbstractVisitor;
 import com.sun.fortress.nodes.Op;
@@ -199,7 +194,7 @@ public class NamingCzar {
     public static final String internalSingleton  = internalObject;
     public static final String internalClass      = org.objectweb.asm.Type.getInternalName(Class.class);
 
-    // If you change these, you may also need to change items in file nativeInterface/FortressMethodAdapter.java
+    // If you change these, you may also need to change items in file NativeTypes.java
     public static final String descFloat         = org.objectweb.asm.Type.getDescriptor(float.class);
     public static final String descInt           = org.objectweb.asm.Type.getDescriptor(int.class);
     public static final String descDouble        = org.objectweb.asm.Type.getDescriptor(double.class);
@@ -306,95 +301,6 @@ public class NamingCzar {
         return fortLib;
     }
 
-    static APIName anyLib =
-        NodeFactory.makeAPIName(span, WellKnownNames.anyTypeLibrary());
-
-    public static boolean jvmTypeExtendsAny(String jvmArgType ) {
-        if (jvmArgType.startsWith("L")) {
-            String class_desc = Useful.substring(jvmArgType, 1, -1);
-            class_desc = Useful.replace(class_desc, "/", "."); // Leave $ alone for inner classes.
-            try {
-                Class cl = Class.forName(class_desc);
-                if (fortress.AnyType.Any.class.isAssignableFrom(cl)) {
-                    // If so, this is a fortress implementation type, allowed to flow through unmolested.
-                    return true;
-                }
-            } catch (ClassNotFoundException e) {
-                // Ignore error, report by other route below.
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Given an ASM Type t from foreign Java, what is the corresponding type
-     * in Fortress (expressed as an AST Type node)?
-     *
-     * If it is not defined in the current foreign interface implementation,
-     * null is returned.
-     */
-    // One reference, from ForeignJava.recurOnOpaqueClass
-    public static com.sun.fortress.nodes.Type fortressTypeForForeignJavaType(Type t, String method_name, boolean isResultType) {
-        String s = t.getDescriptor();
-        com.sun.fortress.nodes.Type y = fortressTypeForForeignJavaType(t.getDescriptor(), method_name, isResultType);
-        if (y == null) {
-            if (jvmTypeExtendsAny(s)) {
-                // Special case for now, will generalize later.
-                if (s.equals("Lfortress/AnyType$Any;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, anyLib, "Any"));
-                } else if (s.equals("Lcom/sun/fortress/compiler/runtimeValues/FZZ32Vector;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, fortLib, "ZZ32Vector"));
-                } else if (s.equals("Lcom/sun/fortress/compiler/runtimeValues/FStringVector;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, fortLib, "StringVector"));
-                } else if (s.equals("Lcom/sun/fortress/compiler/runtimeValues/FZZ;")) {
-                    return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, fortLib, "ZZ"));
-                } else throw new Error("Unhandled case in import of native method dealing in implementation types, native type is " + s);
-            }
-        }
-        return y;
-    }
-
-    /**
-     * Given a Java type String descriptor ("Ljava/lang/Object;", V, [J, etc),
-     * what is the corresponding type in Fortress
-     * (expressed as an AST Type node)?
-     *
-     * If it is not defined in the current foreign interface implementation,
-     * null is returned.
-     */
-    // Used in this class, in test, in FortressMethodAdapter.toImplFFFF,
-    // and in ForeignJava.recurOnOpaqueClass
-        public static com.sun.fortress.nodes.Type fortressTypeForForeignJavaType(String s) {
-            return specialForeignJavaTranslations.get(s);
-        }
-
-
-    // The following version is needed to hack the methods "jMakeCharacter" and "jCodePoint".
-    // If other methods also need to be hacked, then this mechanism should be generalized.
-    public static com.sun.fortress.nodes.Type fortressTypeForForeignJavaType(String s, String method_name, boolean isResultType) {
-	if (WellKnownNames.fortressBuiltin().equals("FortressBuiltin")) {
-	    com.sun.fortress.nodes.Type t = oneLibraryTypeForForeignJavaType(s, method_name, isResultType);
-	    if (t != null) return t;
-	}
-	if (isResultType && method_name.equals("charMakeCharacterWithSpecialCompilerHackForCharacterResultType") && s.equals("I")) {
-	    return fortressCharacterType;
-	} else if ((!isResultType) && method_name.equals("charCodePointWithSpecialCompilerHackForCharacterArgumentType") && s.equals("I")) {
-	    return fortressCharacterType;
-	} else if (isResultType && method_name.equals("makeNN32FromZZ32WithSpecialCompilerHackForNN32ResultType") && s.equals("I")) {
-	    return fortressNN32Type;
-	} else if ((!isResultType) && method_name.equals("makeZZ32FromNN32WithSpecialCompilerHackForNN32ArgumentType") && s.equals("I")) {
-	    return fortressNN32Type;
-	} else if (isResultType && method_name.equals("makeNN64FromZZ64WithSpecialCompilerHackForNN64ResultType") && s.equals("J")) {
-	    return fortressNN64Type;
-	} else if ((!isResultType) && method_name.equals("makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType") && s.equals("J")) {
-	    return fortressNN64Type;
-	} else if (s.equals("[I")) {
-	    return fortressZZ32VectorType;
-	} else if (s.equals("[String")) {
-	    return fortressStringVectorType;
-	} else return specialForeignJavaTranslations.get(s);
-    }
-
     // Translate among Java type names
     // (Section 2.1.3 in ASM 3.0: A Java bytecode engineering library)
 
@@ -410,112 +316,11 @@ public class NamingCzar {
     }
 
 
-    private static Map<String, com.sun.fortress.nodes.Type> specialForeignJavaTranslations =
-        new HashMap<String, com.sun.fortress.nodes.Type>();
-
-    /* Minor hackery here -- because we know these types are already loaded
-     * and not eligible for ASM-wrapping, we just go ahead and refer to the
-     * loaded class.
-     */
-    private static void s(Class cl, APIName api, String str) {
-        s(Type.getType(cl), api, str);
-    }
-
-    private static void s(Type cl, APIName api, String str) {
-        s(cl.getDescriptor(), api, str);
-    }
-
-    private static void s(String cl, APIName api, String str) {
-        specialForeignJavaTranslations.put(cl, ss(api, str));
-    }
-
-    private static TraitType ss(APIName api, String str) {
-	return NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, api, str));
-    }
-
-    static {
-        s(Boolean.class, fortLib, "Boolean");
-        s(Type.BOOLEAN_TYPE, fortLib, "Boolean");
-        s(Integer.class, fortLib, "ZZ32");
-        s(Type.INT_TYPE, fortLib, "ZZ32");
-        s(Long.class, fortLib, "ZZ64");
-        s(Type.LONG_TYPE, fortLib, "ZZ64");
-        s(Float.class, fortLib, "RR32");
-        s(Type.FLOAT_TYPE, fortLib, "RR32");
-        s(Double.class, fortLib, "RR64");
-        s(Type.DOUBLE_TYPE, fortLib, "RR64");
-        s(Object.class, anyLib, "Any");
-        s(String.class, fortLib, "JavaString");
-        s(FortressBufferedReader.class, fortLib, "JavaBufferedReader");
-        s(FortressBufferedWriter.class, fortLib, "JavaBufferedWriter");
-        s(BigInteger.class, fortLib, "ZZ");
-        specialForeignJavaTranslations.put("V", NodeFactory.makeVoidType(span));
-	// You would think the following would be correct, but it's not, because
-	// we actually use Java int values to represent Fortress Character values.
-	//        s(Type.CHAR_TYPE,fortLib, "Character");
-	//        s(Character.class,fortLib, "Character");
-	// Instead, we need a specially coded hack in method fortressTypeForForeignJavaType,
-	// and it relies on the following static field definition.
-     }
-    /* The same reading in walk's world, where the checker reads a helper that a builtinPrimitive body names against
-     * the one library's types: ZZ32, ZZ64, RR64, String, ZZ, NN64, JavaBufferedReader, JavaBufferedWriter,
-     * JavaArrayStore and JavaRR64ArrayStore are FortressLibrary's, Boolean, RR32, NN32, Char, ZZ8, ZZ16, NN8 and NN16 FortressBuiltin's.  A type the one library lacks keeps the prelude's reading above, and the
-     * compiler's world keeps the prelude's names.
-     */
     private static final APIName oneLib = NodeFactory.makeAPIName(span, "FortressLibrary");
     private static final APIName oneBuiltin = NodeFactory.makeAPIName(span, "FortressBuiltin");
     /** The one library's api of the object FlatString, a payload object (payloadObjects). */
     private static final String oneFlatStringApi = "FlatString";
     private static final APIName oneFlatString = NodeFactory.makeAPIName(span, oneFlatStringApi);
-    private static final Map<String, com.sun.fortress.nodes.Type> oneLibraryForeignJavaTranslations =
-        new HashMap<String, com.sun.fortress.nodes.Type>();
-    private static void o(Type cl, APIName api, String str) {
-        oneLibraryForeignJavaTranslations.put(cl.getDescriptor(), ss(api, str));
-    }
-    static {
-        o(Type.getType(Boolean.class), oneBuiltin, "Boolean");
-        o(Type.BOOLEAN_TYPE, oneBuiltin, "Boolean");
-        o(Type.getType(Integer.class), oneLib, "ZZ32");
-        o(Type.INT_TYPE, oneLib, "ZZ32");
-        o(Type.getType(Long.class), oneLib, "ZZ64");
-        o(Type.LONG_TYPE, oneLib, "ZZ64");
-        o(Type.getType(Float.class), oneBuiltin, "RR32");
-        o(Type.FLOAT_TYPE, oneBuiltin, "RR32");
-        o(Type.getType(Double.class), oneLib, "RR64");
-        o(Type.DOUBLE_TYPE, oneLib, "RR64");
-        o(Type.getType(Object.class), anyLib, "Any");
-        o(Type.getType(String.class), oneLib, "String");
-        o(Type.getType(BigInteger.class), oneLib, "ZZ");
-        o(Type.getType(FortressBufferedReader.class), oneLib, "JavaBufferedReader");
-        o(Type.getType(FortressBufferedWriter.class), oneLib, "JavaBufferedWriter");
-        o(Type.getType(FortressArrayStore.class), oneLib, "JavaArrayStore");
-        o(Type.getType(FortressRR64ArrayStore.class), oneLib, "JavaRR64ArrayStore");
-        oneLibraryForeignJavaTranslations.put("V", NodeFactory.makeVoidType(span));
-    }
-
-    private static com.sun.fortress.nodes.Type oneLibraryTypeForForeignJavaType(String s, String method_name, boolean isResultType) {
-        if ((isResultType && method_name.equals("charMakeCharacterWithSpecialCompilerHackForCharacterResultType")
-             || !isResultType && method_name.equals("charCodePointWithSpecialCompilerHackForCharacterArgumentType")) && s.equals("I"))
-            return ss(oneBuiltin, "Char");
-        if ((isResultType && method_name.equals("makeNN32FromZZ32WithSpecialCompilerHackForNN32ResultType")
-             || !isResultType && method_name.equals("makeZZ32FromNN32WithSpecialCompilerHackForNN32ArgumentType")) && s.equals("I"))
-            return ss(oneBuiltin, "NN32");
-        if ((isResultType && method_name.equals("makeNN64FromZZ64WithSpecialCompilerHackForNN64ResultType")
-             || !isResultType && method_name.equals("makeZZ64FromNN64WithSpecialCompilerHackForNN64ArgumentType")) && s.equals("J"))
-            return ss(oneLib, "NN64");
-        for (String t : new String[] { "ZZ8", "ZZ16", "NN8", "NN16" })
-            if ((isResultType && method_name.equals("make" + t + "FromZZ32WithSpecialCompilerHackFor" + t + "ResultType")
-                 || !isResultType && method_name.equals("makeZZ32From" + t + "WithSpecialCompilerHackFor" + t + "ArgumentType")) && s.equals("I"))
-                return ss(oneBuiltin, t);
-        return oneLibraryForeignJavaTranslations.get(s);
-    }
-
-    private static TraitType fortressCharacterType = ss(fortLib, "Character");
-    private static TraitType fortressZZ32VectorType = ss(fortLib, "ZZ32Vector");
-    private static TraitType fortressStringVectorType = ss(fortLib, "StringVector");
-    private static TraitType fortressNN32Type = ss(fortLib, "NN32");
-    private static TraitType fortressNN64Type = ss(fortLib, "NN64");
-    private static TraitType fortressZZType = ss(fortLib, "ZZ");
 
     /**
      * Package prefix for runtime values
@@ -1904,6 +1709,11 @@ public class NamingCzar {
         return id.getText();
     }
 
+    /** The class of the wrappers of a Java method's class, whose method of the same name takes and gives Fortress values. */
+    public static String nativeWrapperClass(NativeHelper helper) {
+        return (Naming.NATIVE_PREFIX_DOT + helper.getJavaClass()).replace('.', '/');
+    }
+
     // This might generalize beyond functions
     public static Pair<String, String> idToPackageClassAndName(IdOrOp fnName, APIName ifMissingApi) {
         Option<APIName> possibleApiName = fnName.getApiName();
@@ -1925,19 +1735,10 @@ public class NamingCzar {
                 calleePackageAndClass =
                     javaPackageClassForApi(apiName);
             } else {
-                // Foreign function call
-                // TODO this prefix op belongs in naming czar.
-                String n = Naming.NATIVE_PREFIX_DOT + fnName;
-                // Cheating by assuming class is everything before the dot.
-                int lastDot = n.lastIndexOf(".");
-                calleePackageAndClass = n.substring(0, lastDot).replace(".", "/");
-                method = n.substring(lastDot+2);
-                int foreign_tag = method.indexOf(Naming.FOREIGN_TAG);
-                calleePackageAndClass = calleePackageAndClass + "/" + method.substring(0, foreign_tag);
-                method = method.substring(foreign_tag+1);
-                int paren_tag = method.indexOf("(");
-                if (paren_tag != -1)
-                    method = method.substring(0, paren_tag);
+                // A Java method that an import java names.
+                NativeHelper helper = ForeignJava.only.method(fnName);
+                calleePackageAndClass = nativeWrapperClass(helper);
+                method = helper.getMethod();
             }
         }
         Pair<String, String> calleeInfo =

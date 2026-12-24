@@ -410,6 +410,12 @@ object NamedTransformerDef  extends TransformerDecl
  asString():String = "NamedTransformerDef"
  end
 trait NamedType extends BaseType  end
+object NativeHelper  extends AbstractNode
+ asString():String = "NativeHelper"
+ end
+object NativeOperation  extends Primary
+ asString():String = "NativeOperation"
+ end
 object NestedPattern  extends PatternBinding
  asString():String = "NestedPattern"
  end
