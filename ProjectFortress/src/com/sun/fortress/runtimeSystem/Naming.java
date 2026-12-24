@@ -22,6 +22,7 @@ import java.util.Map;
 import org.objectweb.asm.Type;
 
 import com.sun.fortress.compiler.nativeInterface.SignatureParser;
+import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.CheapSerializer;
 import com.sun.fortress.useful.F;
 import com.sun.fortress.useful.Pair;
@@ -336,39 +337,42 @@ public class Naming {
          * This code is duplicated, mostly, in runtime Naming.java,
          * except that it deals only in strings.
          */
-        bl(COMPILER_BUILTIN, "$Boolean", "FBoolean");
-        bl(COMPILER_BUILTIN, "$Character", "FCharacter");
-        bl(COMPILER_BUILTIN, "$JavaBufferedReader", "FJavaBufferedReader");
-        bl(COMPILER_BUILTIN, "$JavaBufferedWriter", "FJavaBufferedWriter");
-        bl(COMPILER_BUILTIN, "$RR32", "FRR32");
-        bl(COMPILER_BUILTIN, "$RR64", "FRR64");
-        bl(COMPILER_BUILTIN, "$ZZ32", "FZZ32");
-        bl(COMPILER_BUILTIN, "$ZZ64", "FZZ64");
-        bl(COMPILER_BUILTIN, "$ZZ", "FZZ");        
-        bl(COMPILER_BUILTIN, "$JavaString", "FJavaString");
         bl("", SNOWMAN, "FVoid");
         bl("", INTERNAL_SNOWMAN, "FVoid");
-        bl(COMPILER_BUILTIN, "$Vector", "FVector");
-        /* The one library's types that a run-time class of the second set carries, as
-           NamingCzar's rows; each key names its library, so both libraries' rows stand. */
-        bl("FortressLibrary", "$ZZ32", "FZZ32");
-        bl("FortressLibrary", "$ZZ64", "FZZ64");
-        bl("FortressLibrary", "$ZZ", "FZZ");
-        bl("FortressLibrary", "$NN64", "FNN64");
-        bl("FortressLibrary", "$RR64", "FRR64");
-        bl("FortressLibrary", "$JavaBufferedReader", "FJavaBufferedReader");
-        bl("FortressLibrary", "$JavaBufferedWriter", "FJavaBufferedWriter");
-        bl("FortressLibrary", "$JavaArrayStore", "FJavaArrayStore");
-        bl("FortressLibrary", "$JavaRR64ArrayStore", "FJavaRR64ArrayStore");
-        bl("FortressBuiltin", "$Boolean", "FBoolean");
-        bl("FortressBuiltin", "$NN32", "FNN32");
-        bl("FortressBuiltin", "$RR32", "FRR32");
-        bl("FortressBuiltin", "$Char", "FCharacter");
-        bl("FortressBuiltin", "$ZZ8", "FZZ8");
-        bl("FortressBuiltin", "$ZZ16", "FZZ16");
-        bl("FortressBuiltin", "$NN8", "FNN8");
-        bl("FortressBuiltin", "$NN16", "FNN16");
-        bl("FlatString", "$FlatString", "FJavaString");
+        /* The rows of the library that this JVM's compiled path reads, as NamingCzar's: a
+           program's component may have the name of a component of the other library. */
+        if (ProjectProperties.compiledPathUsesOneLibrary) {
+            bl("FortressLibrary", "$ZZ32", "FZZ32");
+            bl("FortressLibrary", "$ZZ64", "FZZ64");
+            bl("FortressLibrary", "$ZZ", "FZZ");
+            bl("FortressLibrary", "$NN64", "FNN64");
+            bl("FortressLibrary", "$RR64", "FRR64");
+            bl("FortressLibrary", "$JavaBufferedReader", "FJavaBufferedReader");
+            bl("FortressLibrary", "$JavaBufferedWriter", "FJavaBufferedWriter");
+            bl("FortressLibrary", "$JavaArrayStore", "FJavaArrayStore");
+            bl("FortressLibrary", "$JavaRR64ArrayStore", "FJavaRR64ArrayStore");
+            bl("FortressBuiltin", "$Boolean", "FBoolean");
+            bl("FortressBuiltin", "$NN32", "FNN32");
+            bl("FortressBuiltin", "$RR32", "FRR32");
+            bl("FortressBuiltin", "$Char", "FCharacter");
+            bl("FortressBuiltin", "$ZZ8", "FZZ8");
+            bl("FortressBuiltin", "$ZZ16", "FZZ16");
+            bl("FortressBuiltin", "$NN8", "FNN8");
+            bl("FortressBuiltin", "$NN16", "FNN16");
+            bl("FlatString", "$FlatString", "FJavaString");
+        } else {
+            bl(COMPILER_BUILTIN, "$Boolean", "FBoolean");
+            bl(COMPILER_BUILTIN, "$Character", "FCharacter");
+            bl(COMPILER_BUILTIN, "$JavaBufferedReader", "FJavaBufferedReader");
+            bl(COMPILER_BUILTIN, "$JavaBufferedWriter", "FJavaBufferedWriter");
+            bl(COMPILER_BUILTIN, "$RR32", "FRR32");
+            bl(COMPILER_BUILTIN, "$RR64", "FRR64");
+            bl(COMPILER_BUILTIN, "$ZZ32", "FZZ32");
+            bl(COMPILER_BUILTIN, "$ZZ64", "FZZ64");
+            bl(COMPILER_BUILTIN, "$ZZ", "FZZ");
+            bl(COMPILER_BUILTIN, "$JavaString", "FJavaString");
+            bl(COMPILER_BUILTIN, "$Vector", "FVector");
+        }
     }
 
     public static String opForString(String op, String s) {
