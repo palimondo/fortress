@@ -47,9 +47,10 @@ public abstract class Phase {
 
     public abstract AnalyzeResult execute() throws StaticError;
 
+    /** Run the phases up to this one; one whose result has errors is the last to run. */
     public final AnalyzeResult run() throws StaticError {
-        if (parentPhase != null)
-            parentPhase.run();
+        if (parentPhase != null && !parentPhase.run().isSuccessful())
+            return result = parentPhase.getResult();
         // A phase that runs inside another one, as in the check of a component that the other's code needs, gives it back its count.
         int outer = NodeFactory.inferenceVarsSoFar();
         NodeFactory.countInferenceVarsFrom(0);

@@ -31,6 +31,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Unprinter;
 import com.sun.fortress.repository.graph.*;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
+import com.sun.fortress.scala_src.typechecker.FollowUps;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
 import com.sun.fortress.useful.BATree;
@@ -369,7 +370,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     //     return collectComponentDependencies(nodeToComponent(node));
     // }
 
-    /* reparse anything that is out of date */
+    /* reparse anything that is out of date; a unit that is refused keeps no other from its own check */
     private AnalyzeResult refreshGraph() throws FileNotFoundException, IOException, StaticError {
         AnalyzeResult result = new AnalyzeResult(IterUtil.<StaticError>empty());
         if (needUpdate) {
@@ -393,11 +394,17 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             Debug.debug(Debug.Type.REPOSITORY, 1, "Out of date components ", reparseComponents);
             /* these can be parsed all at once */
             result = parseApis(reparseApis);
+            List<StaticError> ofApis = new ArrayList<StaticError>();
+            for (StaticError error : result.errors()) ofApis.add(error);
             for (Map.Entry<APIName, ApiIndex> entry : result.apis().entrySet()) {
-                if (reparseApis.contains(graph.find(ApiGraphNode.key(entry.getKey())))) {
-                    addApi(entry.getKey(), entry.getValue());
+                GraphNode node = graph.find(ApiGraphNode.key(entry.getKey()));
+                if (reparseApis.contains(node)) {
+                    if (ofApis.isEmpty()) addApi(entry.getKey(), entry.getValue());
+                    else ((ApiGraphNode) node).setApi(entry.getValue());
                 }
             }
+            List<RuntimeException> refusals = new ArrayList<RuntimeException>();
+            if (!ofApis.isEmpty()) refusals.add(new MultipleStaticError(ofApis));
 
             /* but these have to be done in a specific order due to
              * syntax expansion requiring some components, like
@@ -406,26 +413,66 @@ public class GraphRepository extends StubRepository implements FortressRepositor
              * the APIs and components could be parsed at the same time.
              */
             for (ComponentGraphNode node : reparseComponents) {
-                /* parseComponent will call Fortress.analyze which
-                 * will call repository.add(component). That add() will
-                 * call setComponent() on this node with the same component
-                 * that parseComponent is going to return.
-                 */
-                Component checked = makesCode() ? cache.getTree(nameInStore(node)) : null;
-                result = checked != null && !namesOpenedType(checked) ? parseComponent(checked, PhaseOrder.codePhaseOrder)
-                                                                      : parseComponent(syntaxExpand(node), order());
-                
-                for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
-                    if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
-                        addComponent(entry.getKey(), entry.getValue());
+                try {
+                    if (!ofApis.isEmpty()) {
+                        checkAgainst(ofApis, node);
+                        continue;
                     }
+                    /* parseComponent will call Fortress.analyze which
+                     * will call repository.add(component). That add() will
+                     * call setComponent() on this node with the same component
+                     * that parseComponent is going to return.
+                     */
+                    Component checked = makesCode() ? cache.getTree(nameInStore(node)) : null;
+                    result = checked != null && !namesOpenedType(checked) ? parseComponent(checked, PhaseOrder.codePhaseOrder)
+                                                                          : parseComponent(syntaxExpand(node, null), order());
+
+                    for (Map.Entry<APIName, ComponentIndex> entry : result.components().entrySet()) {
+                        if (reparseComponents.contains(graph.find(ComponentGraphNode.key(entry.getKey())))) {
+                            addComponent(entry.getKey(), entry.getValue());
+                        }
+                    }
+
+                    // At this point, the jar file should have been generated
+                    Linker.generateAliases(node.getName());
                 }
-                
-                // At this point, the jar file should have been generated
-                Linker.generateAliases(node.getName());
+                catch (RuntimeException | Error | IOException e) {
+                    if (errorsOf(e) != null) refusals.add((RuntimeException) e);
+                    // What else ends the work on a component is told where nothing is refused, which can be its cause.
+                    else if (refusals.isEmpty() || !Useful.canGoOnAfter(e)) throw e;
+                }
+            }
+            if (refusals.size() == 1) throw refusals.get(0);
+            if (!refusals.isEmpty()) {
+                List<StaticError> all = new ArrayList<StaticError>();
+                for (RuntimeException refusal : refusals)
+                    for (StaticError error : errorsOf(refusal)) all.add(error);
+                throw new MultipleStaticError(all);
             }
         }
         return result;
+    }
+
+    /* The errors of the program that e reports, or null where it reports none. */
+    private static Iterable<? extends StaticError> errorsOf(Throwable e) {
+        if (e instanceof MultipleStaticError) return (MultipleStaticError) e;
+        if (e instanceof StaticError) return Collections.singletonList((StaticError) e);
+        return e instanceof ProgramError ? ((ProgramError) e).getStaticErrors() : null;
+    }
+
+    /* Check a component against apis with these errors, for its own errors only: nothing is made of it. */
+    private void checkAgainst(List<StaticError> ofApis, ComponentGraphNode node) throws FileNotFoundException, IOException {
+        GlobalEnvironment apis = new GlobalEnvironment.FromMap(parsedApis(new ArrayList<Api>()));
+        Component component = syntaxExpand(node, apis);
+        try {
+            parseComponent(component, PhaseOrder.asFarAs(PhaseOrder.TYPECHECK, order()));
+        }
+        catch (StaticError e) {
+            List<StaticError> errors = new ArrayList<StaticError>();
+            for (StaticError error : errorsOf(e)) errors.add(error);
+            errors = FollowUps.withoutThoseOf(ofApis, apis, component, errors);
+            if (!errors.isEmpty()) throw new MultipleStaticError(errors);
+        }
     }
 
     /*
@@ -774,15 +821,11 @@ public class GraphRepository extends StubRepository implements FortressRepositor
 
         List<Component> components = new ArrayList<Component>();
         Shell shell = new Shell(this);
-        AnalyzeResult result = Shell.analyze(order(), shell.getRepository(),
-                                             knownApis,
-                                             unparsed,
-                                             components,
-                                             System.currentTimeMillis());
-        if (!result.isSuccessful()) {
-            throw new MultipleStaticError(result.errors());
-        }
-        return result;
+        return Shell.analyze(order(), shell.getRepository(),
+                             knownApis,
+                             unparsed,
+                             components,
+                             System.currentTimeMillis());
     }
 
     /* return a parsed API */
@@ -853,8 +896,9 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         return result;
     }
 
-    /* parse a component and run it through syntax expansion */
-    private Component syntaxExpand(ComponentGraphNode node) throws FileNotFoundException, IOException {
+    /* parse a component and run it through syntax expansion, with the grammars of these apis, or where they are null of those
+     * that a repository of its own makes */
+    private Component syntaxExpand(ComponentGraphNode node, GlobalEnvironment apis) throws FileNotFoundException, IOException {
         Debug.debug(Debug.Type.REPOSITORY, 1, "Expand component ", node);
 
         APIName api_name = node.getName();
@@ -862,10 +906,15 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         GraphRepository g1 = new GraphRepository(this.path, this.cache);
         /* FIXME: hack to prevent infinite recursion */
         Shell.setCurrentInterpreterRepository(g1);
-        Result result = Parser.macroParse(file, new GlobalEnvironment.FromRepository(g1), verbose());
-        // Result result = FortressParser.parse(file, new GlobalEnvironment.FromRepository(this), verbose());
-        /* FIXME: hack to prevent infinite recursion */
-        Shell.setCurrentInterpreterRepository(this);
+        Result result;
+        try {
+            result = Parser.macroParse(file, apis != null ? apis : new GlobalEnvironment.FromRepository(g1), verbose());
+            // Result result = FortressParser.parse(file, new GlobalEnvironment.FromRepository(this), verbose());
+        }
+        finally {
+            /* FIXME: hack to prevent infinite recursion */
+            Shell.setCurrentInterpreterRepository(this);
+        }
         if (result.isSuccessful()) {
             Debug.debug(Debug.Type.REPOSITORY, 1, "Expanded component ", node);
             Iterator<Component> components = result.components().iterator();

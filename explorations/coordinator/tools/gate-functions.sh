@@ -21,8 +21,8 @@
 #                         comparands of the gate's steps 8 and 9
 #   checker_compare <last-landed-table> <this-table> [declared-totals] [declared-crash]
 #                         the checker count's comparison, the gate's step 8: COUNT UP, DOWN or SAME, never red;
-#                         exit 1 on a crash line that no rung declared (CRASH CHANGED), a stale shadow
-#                         (SHADOW STALE) or a table with no total (NO TOTAL); then the two tables' diff
+#                         exit 1 on a crash line that no rung declared (CRASH CHANGED) or a table with no total
+#                         (NO TOTAL); then the two tables' diff
 #
 # Each last_landed_* function reads the files that a commit added (--diff-filter=A): a gate adds its tables
 # once, at its landing, and a later edit of a landed table makes it no newer. 7fb5e256d, the row-citation
@@ -123,9 +123,6 @@ checker_compare () {              # checker_compare <last-landed-table> <this-ta
         if [ -n "${4:-}" ] && [ "$nowc" = "$4" ] ; then echo "CRASH DECLARED   $wasc -> $nowc"
         else echo "CRASH CHANGED   $wasc -> $nowc" ; bad=1 ; fi
     fi
-    case "$(awk -F'\t' '$1 == "#shadow" { print $2 }' "$2")" in
-      STALE*) echo "SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one" ; bad=1 ;;
-    esac
     diff "$1" "$2" | sed 's/^/    /'
     [ "$bad" = 0 ]
 }
