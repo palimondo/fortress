@@ -16,7 +16,7 @@ A lens is permanent if workbench/.gitignore names it, else on trial: on this mac
 lens that is permanent is made anew after each backup; a model's never, and a part that has not ended gets none.
 
   files    a line for each load: a moment at which a file's text came into the context, read off the calls in the raw
-           transcript. id, ts, file, version (git's hash of the text), at (a commit that was asked for), tree (the worktree,
+           transcript. id, timestamp, file, version (git's hash of the text), at (a commit that was asked for), tree (the worktree,
            where it lay in another one; "fortress" where the main tree's text was not yet on main), how (read; loaded, a
            skill or a part of one; given, by the harness; searched, where the hits brought lines of the file), part (the
            lines that came, if not all; "filtered" where a pipe cut them further), cut (the harness showed only the start
@@ -26,11 +26,13 @@ lens that is permanent is made anew after each backup; a model's never, and a pa
            "how": "program": the call's description, in the conversation, says what it was to achieve
   commits  the commits that a message, or a call's description, names: id, hash (as it is written there), commit (all its
            forty digits). Git knows each of them; whether it is the team's or ours, and when it was made, git says too
-  runs     which Workflow run was which climb batch: id (of the call that launched it), run, kind (batch, landing), name
-  workers  the sums of each worker, under the part in which it, or the first agent of its run, started: id (the harness's
-           own), call (the ID of the call that launched it), type ("copy": a fork of the coordinator), run, title, model,
-           effort, start, end, answers, calls, the four token sums, first and last (the context's size at its first and last
-           answer), spent_first and spent_most (input and written of the first answer and of the largest), output_last
+  runs     which Workflow run was which climb batch: id (of the call that launched it), runId, kind (batch, landing), name
+  workers  the sums of each worker, under the part in which it, or the first agent of its run, started: id (of the call that
+           launched it, null where that is not known), agentId, or sessionId of a headless session with its folder; from the
+           harness's notes agentType ("fork" is a clone of the coordinator), description, workflowPhase, runId; model and
+           effort of its last answer; usage, the four numbers of all its answers together; start, end, answers, calls;
+           first and last (the size of the context at its first and last answer), spent_first and spent_most (new input of
+           the first answer and of the largest), output_last
 """
 import bisect
 import collections
@@ -50,7 +52,7 @@ import sys
 import conversation
 import touched
 from conversation import iso, origin, seconds, text_of
-from rows import rows_of, short_id, tokens
+from rows import rows_of, short_id
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = '-home-user-fortress'
@@ -76,12 +78,13 @@ def say(text):
 
 # ---- the parts ----
 
-Part = collections.namedtuple('Part', 'name of part uuid start end opened full path open')
+Part = collections.namedtuple('Part', 'name of part uuid start end opened full after path open')
 
 
 def chronology(base):
-    """The parts of the conversation in order of time, from the first and the last line of each file. open: the last part
-    of a session that was at work within two days of the newest."""
+    """The parts of the conversation in order of time, from the first and the last line of each file. after: the last record
+    before the part, which leads to the part before it, as the transcript names it, or in brackets as the filter found it.
+    open: the last part of a session that was at work within two days of the newest."""
     out = []
     for path in glob.glob(base + '/conversation/*.jsonl'):
         with open(path, 'rb') as f:
@@ -98,7 +101,8 @@ def part_of(name, first, end, path=None):
     of, part = name.split('.')
     cut = first.get('compactMetadata') or {}
     return Part(name, of, part, first.get('uuid') or '', first['timestamp'], end, 'an automatic compaction' if cut.get('trigger') == 'auto' else 'a compaction by the curator' if cut else
-                'a /clear' if part.startswith('clear') else 'a new session', cut.get('preTokens'), path, path is None)
+                'a /clear' if part.startswith('clear') else 'a new session', cut.get('preTokens'), '(%s)' % short_id(first['workbench']['after']) if (first.get('workbench') or {}).get('after') else
+                short_id(first.get('logicalParentUuid') or ''), path, path is None)
 
 
 def lines(path):
@@ -315,15 +319,14 @@ def where_is(base, wanted):
         with open(p.path) as f:
             data = f.read()
         out.update({x: p for x in wanted if x not in out and '"%s-' % x in data and re.search(r'"(uu)?id":"%s-' % x, data)})
-    for guid, files in transcripts(os.path.dirname(os.path.abspath(base)) + '/projects').items() if len(out) < len(wanted) else ():
-        for x in [x for x in wanted if x not in out]:
-            for path in files:
-                at = find(path, b'"uuid":"%s-' % x.encode())
-                if at >= 0:
-                    with open(path, 'rb') as f:
-                        f.seek(at)
-                        ts = json.loads(f.readline())['timestamp']
-                    out[x] = max([p for p in parts if p.of == guid and p.start <= ts] or [None], key=lambda p: p and p.start)
+    left, raw = {x.encode() for x in wanted if x not in out}, transcripts(os.path.dirname(os.path.abspath(base)) + '/projects')
+    for guid in {p.of for p in parts} if left else ():
+        for data in (open(p, 'rb').read() for p in raw[guid]) if guid in raw else [b'\n'.join(first_lines())]:
+            for m in re.finditer(rb'"uuid":"([0-9a-f]{8}-[0-9a-f]{4})-', data):
+                if m.group(1) in left:
+                    line = data[data.rfind(b'\n', 0, m.start()) + 1:data.find(b'\n', m.end())]
+                    ts = STAMP.search(line).group(1).decode()
+                    out.setdefault(m.group(1).decode(), max([p for p in parts if p.of == guid and p.start <= ts], key=lambda p: p.start, default=None))
     return {x: p for x, p in out.items() if p}
 
 
@@ -407,6 +410,13 @@ class History:
         n = bisect.bisect_right([x[0] for x in there], seconds(ts)) - 1 + later
         return there[n][1] if 0 <= n < len(there) and there[n][1].strip('0') else None
 
+    def expand(self, path, ts):
+        """The files that a path with "*" names; none for a path with a variable."""
+        if not re.search(r'[$*?]', path):
+            return [path]
+        like = re.compile(re.escape(path).replace(r'\*', '[^/]*').replace(r'\?', '[^/]'))
+        return [] if '$' in path else [p for p in self.of if like.fullmatch(p) and self.at(p, ts)] or [path]
+
     def text(self, name):
         """The text of a hash, or of COMMIT:PATH, with its hash; None if git has none."""
         if name not in self.texts:
@@ -454,7 +464,7 @@ def files_of(found, history):
             for path, size in zip(r['paths'], r['sizes']):
                 x = located(path, history, r['ts'])
                 text = history.text(x['version']) if x.get('version') else None
-                out.append(dict(id=r['id'], ts=r['ts'], **x, how='given', **(dict(part='part') if text and size < .95 * len(text[0]) else {})))
+                out.append(dict(id=r['id'], timestamp=r['ts'], **x, how='given', **(dict(part='part') if text and size < .95 * len(text[0]) else {})))
         elif r['kind'] in ('call', 'report') and not r.get('failed'):
             out += loads(r, history)
     return list({json.dumps(x, sort_keys=True): x for x in out}.values())
@@ -466,15 +476,16 @@ def loads(call, history):
     for x in (call.get('entries') or '').split():
         entries[RECORD[x[0]]][x.partition('=')[0]] = int(x.partition('=')[2])
     things, unread = touched.touches(call) if call['tool'] else ([], [])
-    if any(x['how'] == 'named' or x['how'] == 'ran' and not NO_TEXT.fullmatch(x['path'].split('/')[-1]) for x in things) or any(PROGRAM.fullmatch(x) for x in unread):
-        out.append(dict(id=call['id'], ts=call['ts'], file=None, how='program'))
+    dark = any(x['how'] == 'named' or x['how'] == 'ran' and not NO_TEXT.fullmatch(x['path'].split('/')[-1]) for x in things) or any(PROGRAM.fullmatch(x) for x in unread)
     for x in things:
         if x['how'] == 'searched':
             out += hits(call, x, history)
         elif x['how'] in ('read', 'loaded') and not x['path'].startswith(('git ', 'commit ')):
             asked = x.get('range') or ''
-            for place in [RECORD[y] for y in sorted(set(re.findall(r'\b([FPR])-?\d+', asked)))] if x['path'] in ('the record', 'FACTS or POSITIONS') else [x['path']]:
-                line = dict(id=call['id'], ts=call['ts'], **located(place, history, call['ts'], x.get('at')), how=x['how'])
+            places = [RECORD[y] for y in sorted(set(re.findall(r'\b([FPR])-?\d+', asked)))] if x['path'] in ('the record', 'FACTS or POSITIONS') else history.expand(x['path'], call['ts'])
+            dark = dark or not places       # a variable that the command does not resolve
+            for place in places:
+                line = dict(id=call['id'], timestamp=call['ts'], **located(place, history, call['ts'], x.get('at')), how=x['how'])
                 if call['tool'] == 'Read' and call.get('lines') and 'version' in line:       # is it what main held?
                     held = [y for y in (history.at(place, call['ts'], later) for later in (0, 1)) if y and is_text(call, history.text(y)[0])]
                     line.update(dict(version=held[0][:12]) if held else dict(tree='fortress'))
@@ -482,10 +493,12 @@ def loads(call, history):
                         del line['version']
                 line.update({a: b for a, b in (('part', re.sub(r' of \d+$', '', asked)), ('cut', call.get('cut') and not call.get('lines'))) if b})
                 out.append(line)
+    if dark:
+        out.append(dict(id=call['id'], timestamp=call['ts'], file=None, how='program'))
     for place, came in entries.items():
         line = next((x for x in out if x['file'] == place), None)
         if not line:
-            line = dict(id=call['id'], ts=call['ts'], **located(place, history, call['ts']), how='read' if call['tool'] else 'given', part='part')
+            line = dict(id=call['id'], timestamp=call['ts'], **located(place, history, call['ts']), how='read' if call['tool'] else 'given', part='part')
             out.append(line)
         text = history.text(line['version']) if line.get('version') else None
         whole = entry_lines(text[0]) if text else {}
@@ -499,7 +512,7 @@ def hits(call, search, history):
     """The files of which a search brought lines, with these lines. A hit counts if it stands in the file: at its number, or
     where its text does."""
     places = search['places'] if search['places'] != ['the record'] else [*RECORD.values(), 'explorations/coordinator/INDEX.md']
-    named = {x['file']: x for x in (located(p, history, call['ts']) for p in places)}
+    named = {x['file']: x for x in (located(p, history, call['ts']) for p in places) if not re.search(r'[$*?]', x['file'])}
     came = collections.defaultdict(dict)
     for line in (call.get('text') or '').split('\n'):
         m = re.match(r'((?:/|\.)?[\w.-]+(?:/[\w.-]+)*\.\w+)[:-](?=.)', line)
@@ -521,7 +534,7 @@ def hits(call, search, history):
             else:
                 continue
             break
-    return [dict(id=call['id'], ts=call['ts'], **named[name], how='searched', part=ranges(those) + ', filtered' * any(those.values()), **(dict(cut=True) if call.get('cut') else {}),
+    return [dict(id=call['id'], timestamp=call['ts'], **named[name], how='searched', part=ranges(those) + ', filtered' * any(those.values()), **(dict(cut=True) if call.get('cut') else {}),
                  words=search['words']) for name, those in came.items()]
 
 
@@ -593,17 +606,12 @@ def runs_of(found, history):
                     kind, batch = 'batch', m.group(1)
                     break
         if batch:
-            out.append(dict(id=r['id'], run=r['run'], kind=kind, name='the repair runs before climb batch 1' if batch == 'repair' else
+            out.append(dict(id=r['id'], runId=r['run'], kind=kind, name='the repair runs before climb batch 1' if batch == 'repair' else
                             ('the record landing after climb batch %s' if kind == 'landing' else 'climb batch %s') % batch))
     return out
 
 
 # ---- workers: the sums of each ----
-
-def size(answer):
-    """How full the context was at an answer: its whole input."""
-    return answer['input'] + answer['written'] + answer['cached']
-
 
 def worker_files(root, since=0):
     """The transcripts of the agents and the headless sessions under root, by worker, where one of them changed since."""
@@ -641,21 +649,26 @@ def worker_row(folder, name, files):
                 if not m or m.get('model') == '<synthetic>':
                     continue
                 uses = [b.get('id') for b in m.get('content') or [] if b.get('type') == 'tool_use']
-                if meta.get('toolUseId') in uses:       # a copy's transcript opens with the call that launched it
+                if meta.get('toolUseId') in uses:       # a clone's transcript opens with the call that launched it
                     answers[m['id']] = None
                 elif answers.get(m['id'], {}) is not None:
-                    answers[m['id']] = dict(tokens(m.get('usage')), model=re.sub(r'^claude-', '', m.get('model') or '?'), effort=r.get('effort'))
+                    answers[m['id']] = dict(usage=m.get('usage') or {}, model=m.get('model') or '?', effort=r.get('effort'))
                     calls.update(uses)
     own = [x for x in answers.values() if x]
     if not own:
         return None
     run = next((x.group(1) for p in files for x in [re.search(r'/workflows/([^/]+)/agent-', p)] if x), None)
-    kind = 'headless' if folder else 'workflow' if run else 'copy' if meta.get('agentType') == 'fork' else meta.get('agentType') or 'agent'
-    row = dict(id=name, kind='worker', type=kind, run=run, folder=folder or None, title=meta.get('description'), phase=meta.get('workflowPhase'),
-               model=own[-1]['model'], effort=own[-1]['effort'], start=times[0], end=times[1], answers=len(own), calls=len(calls),
-               **{x: sum(y[x] for y in own) for x in ('input', 'written', 'cached', 'output')}, first=size(own[0]), last=size(own[-1]),
-               spent_first=own[0]['input'] + own[0]['written'], spent_most=max(x['input'] + x['written'] for x in own), output_last=own[-1]['output'])
-    return {x: y for x, y in row.items() if y is not None}
+    row = dict(id=None, agentId=None if folder else name, sessionId=name if folder else None, folder=folder or None, runId=run, agentType=meta.get('agentType'),
+               description=meta.get('description'), workflowPhase=meta.get('workflowPhase'), model=own[-1]['model'], effort=own[-1]['effort'], start=times[0], end=times[1],
+               answers=len(own), calls=len(calls), usage={x: sum(y['usage'].get(x) or 0 for y in own) for x in USAGE}, first=full(own[0]), last=full(own[-1]),
+               spent_first=spent(own[0]), spent_most=max(map(spent, own)), output_last=own[-1]['usage'].get('output_tokens') or 0)
+    return {x: y for x, y in row.items() if y is not None or x == 'id'}
+
+
+USAGE = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
+full = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:3])       # how full the context was
+spent = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:2])
+who = lambda r: (r.get('folder'), r.get('agentId') or r.get('sessionId'))
 
 
 def write_workers(base, projects, since, launched):
@@ -665,19 +678,18 @@ def write_workers(base, projects, since, launched):
     for path in glob.glob(base + '/workers/*.jsonl'):
         name = os.path.basename(path)[:-6]
         for r in lines(path)[1:]:
-            stored[name][r.get('folder'), r['id']] = r
-            home.update({x: name for x in ((r.get('folder'), r['id']), r.get('run')) if x})
+            stored[name][who(r)] = r
+            home.update({x: name for x in (who(r), r.get('runId')) if x})
     fresh = [worker_row(where, name, files) for (where, name), files in sorted(worker_files(projects, since).items()) if not (where == PROJECT and is_ours(name, files, own))]
     changed = set()
     for r in sorted((r for r in fresh if r), key=lambda r: r['start']):
-        key = r.get('folder'), r['id']
-        name = home.get(key) or home.get(r.get('run')) or max([p for p in parts if p.start <= r['start']] or parts[:1], key=lambda p: p.start).name
-        home.update({x: name for x in (key, r.get('run')) if x})
-        call = launched.get(r['id']) or launched.get(r.get('run')) or (stored[name].get(key) or {}).get('call')
-        stored[name][key] = dict(id=r.pop('id'), **(dict(call=call) if call else {}), **r)
+        name = home.get(who(r)) or home.get(r.get('runId')) or max([p for p in parts if p.start <= r['start']] or parts[:1], key=lambda p: p.start).name
+        home.update({x: name for x in (who(r), r.get('runId')) if x})
+        r['id'] = launched.get(r.get('agentId')) or launched.get(r.get('runId')) or (stored[name].get(who(r)) or {}).get('id')
+        stored[name][who(r)] = r
         changed.add(name)
     return ['workers/' + p.name for p in parts if p.name in changed and write_lens(
-        base, 'workers', p, sorted(stored[p.name].values(), key=lambda r: (r['start'], r['id'])), by_script(), on=())]
+        base, 'workers', p, sorted(stored[p.name].values(), key=lambda r: (r['start'], who(r)[1])), by_script(), on=())]
 
 
 # ---- the pass after a backup ----
@@ -757,6 +769,8 @@ def write(root):
             context = rows_of(lines(p.path), p.of, p.part)
             made.append((p, files_of(found, history), commits_of(context), runs_of(found, history), context))
         for lens, at in (('files', 1), ('commits', 2), ('runs', 3)):
+            if is_permanent(base, lens):
+                os.makedirs('%s/%s' % (base, lens), exist_ok=True)
             for x in made if is_permanent(base, lens) else ():
                 if (x[at] or lens == 'files') and write_lens(base, lens, x[0], x[at], by_script()):
                     wrote.append('%s/%s' % (lens, x[0].name))

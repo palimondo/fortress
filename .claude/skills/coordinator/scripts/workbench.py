@@ -10,7 +10,9 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   workbench.py --grep 'nine questions' --short --last 10
   workbench.py 2026-12-22 --calls 'Bash(git commit*),Edit(*.md)'         calls, by the patterns of Claude Code's permissions
 
-  workbench.py --parts 2026-12-22 now        the contexts in order: start, end, how each opened, the tokens before, its file
+  workbench.py --parts 2026-12-22 now        the contexts in order: start, end, how each opened, the tokens before, the last
+                                             record of the context before (in brackets where the transcript names none, and
+                                             the filter found it), its file
   workbench.py --at 16e74bff now             the state at each: how full the context was, the model and the effort, and since
                                              the context opened: the tokens spent (input and written), messages, turns
   workbench.py --sum 2026-12-22 --by tool    sums of the coordinator's own work: also --by model, context or day, or none of
@@ -25,8 +27,8 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              index, in the repository, only in the conversation, or not known yet. A
                                              piece is an entry of the record, a file's path, or words of a line
   workbench.py --rows 2026-12-22T08:01       the lines of the conversation as they stand, for a query of your own
-  workbench.py --workers 2026-12-22          a row for each worker that ran then, whenever it started, with the
-                                             call that launched it: over 100 rows for a busy day
+  workbench.py --workers 2026-12-22          a row for each worker that ran then, whenever it started; its id is
+                                             the call that launched it: over 100 rows for a busy day
   workbench.py --inside a18717b01acbdde99 --short        a worker or a run (wf_...) in the same form
   workbench.py --brief a18717b01acbdde99     what a worker was told; --report: what it gave back
   workbench.py --commit 82a6177fb4 2026-12-23T19:07      where the conversation names a commit; of a moment, or an ID, the
@@ -107,8 +109,8 @@ sys.dont_write_bytecode = True
 import conversation  # noqa: E402
 import lenses  # noqa: E402
 from conversation import iso, seconds, text_of  # noqa: E402
-from lenses import RECORD, Lock, chronology, git, say, size  # noqa: E402
-from rows import ROWS, rows_of, short_id, squash  # noqa: E402
+from lenses import RECORD, Lock, chronology, git, say  # noqa: E402
+from rows import ROWS, rows_of, short_id, squash, tokens  # noqa: E402
 
 LIVE = os.path.expanduser('~/.claude/projects')
 BACKUP = '/home/user/fortress-transcripts-blinded'
@@ -225,6 +227,11 @@ def span(a, b=None):
 
 # ---- the numbers ----
 
+def size(answer):
+    """How full the context was at an answer: its whole input."""
+    return answer['input'] + answer['written'] + answer['cached']
+
+
 def states(context):
     """Each row of a context with the state at that moment, before the row itself, in the order in which the
     coordinator came to know them. The one dict is changed as it goes: copy what you keep."""
@@ -308,7 +315,7 @@ def table(found, by=None):
 
 def listing(parts):
     """The parts in order of time, a line each."""
-    return '\n'.join('%s to %s  %s%s  %s' % (stamp(p.start), stamp(p.end), p.opened, ', %s before it' % k(p.full) if p.full else '', p.name) for p in parts) + '\n'
+    return '\n'.join('%s to %s  %s%s%s  %s' % (stamp(p.start), stamp(p.end), p.opened, ', %s before it' % k(p.full) if p.full else '', ', after ' + p.after if p.after else '', p.name) for p in parts) + '\n'
 
 
 # ---- the workers ----
@@ -379,7 +386,7 @@ def files_until(c, moment, base=None):
     part, following = part_named(c, base)
     path = lenses.lens_file(os.path.join(BACKUP, 'workbench') if base is None else base, 'files', part.name)
     found = lenses.lines(path)[1:] if os.path.exists(path) and (part.path and not part.open or base) else lenses.files_of(raw_details(part, following, base), history())
-    return [r for r in found if r['ts'] <= moment]
+    return [r for r in found if r['timestamp'] <= moment]
 
 
 @functools.lru_cache(None)
@@ -438,18 +445,18 @@ def near(c, moment, piece, path=None, base=None):
     places = [p for p in places if text(p) and (not piece or lines_with(text(p), piece))]
     if not places:
         said = [r for x in load(START, moment, base=base) for r in x if piece and r['kind'] in ('curator', 'coordinator') and clock(r) <= moment and squash(piece).lower() in squash(r['text']).lower()]
-        return dict(stood=CASES[4], by=said[0]['id'], ts=said[0]['ts']) if said else dict(stood=CASES[5])
+        return dict(stood=CASES[4], by=said[0]['id'], timestamp=said[0]['ts']) if said else dict(stood=CASES[5])
     found = files_until(c, moment, base)
     n, r, p = max(((*in_lens(found, p, piece, text(p)), p) for p in places), key=lambda x: x[0])
     if n > 1:
-        return dict(stood=CASES[3 - n], file=p, commit=commit, by=r['id'], ts=r['ts'], how=r['how'], **({'part': r['part']} if 'part' in r else {}))
+        return dict(stood=CASES[3 - n], file=p, commit=commit, by=r['id'], timestamp=r['timestamp'], how=r['how'], **({'part': r['part']} if 'part' in r else {}))
     index = text('explorations/coordinator/INDEX.md')
     named = lambda p: p in RECORD.values() or p.startswith('.claude/skills/') or any(x in index for x in (p, re.sub('^explorations/(coordinator/)?', '', p)))
     p = next((p for p in places if named(p)), places[0])
     out = dict(stood=CASES[2 if named(p) else 3], file=p, commit=commit)
     seen = next((r for r in found if r['file'] == p), None)
     if seen:        # another part of the same file was there
-        out.update(by=seen['id'], ts=seen['ts'], how=seen['how'], part=seen.get('part', ''))
+        out.update(by=seen['id'], timestamp=seen['timestamp'], how=seen['how'], part=seen.get('part', ''))
     every = [x for x in everything(base)[0] if x.of == part_named(c, base)[0].of and x.start < c[0]['ts']]
     earlier = rows(every[-1], base) if every else []
     n, r = max((in_lens(files_until(earlier, '9', base), p, piece, text(p)) for p in places), key=lambda x: x[0]) if earlier else (0, None)
@@ -526,10 +533,10 @@ def take(names, found, wanted, base=None):
         for name in names:
             path = lenses.lens_file(here, name, part.name)
             for r in lenses.lines(path)[1:] if name != 'conversation' and os.path.exists(path) else ():
-                last = r.get('ts') or (order.get(r['id']) or {}).get('ts') or last
+                last = r.get('timestamp') or (order.get(r['id']) or {}).get('ts') or last
                 blocks = {x['block'] for x in c if x['kind'] == 'call' and x['id'] == r['id']}
                 if whole or a <= last <= b or blocks & {x['id'] for x in mine}:
-                    said = {x: y for x, y in r.items() if x not in ('id', 'ts')}
+                    said = {x: y for x, y in r.items() if x not in ('id', 'timestamp')}
                     lines.append((last, 1, '§ %s %s %s %s' % (name, r['id'], stamp(last), '; '.join('%s: %s' % (x, y if isinstance(y, str) else json.dumps(y, ensure_ascii=False)) for x, y in said.items()))))
         out += [x[2] for x in sorted(lines, key=lambda x: x[:2])]
     return '\n'.join(x for x in out if x) + '\n'
@@ -874,11 +881,11 @@ def main():
             elif len(moments) < len(o.what):
                 for piece in [y for y in o.what if y not in moments]:
                     r = near(c, moment, piece, base=o.base)
-                    print('%s: %s%s' % (piece, r.pop('stood'), ''.join('; %s %s' % (y, stamp(z) if y == 'ts' else z[:10] if y == 'commit' else z) for y, z in r.items())))
+                    print('%s: %s%s' % (piece, r.pop('stood'), ''.join('; %s %s' % (y, stamp(z) if y == 'timestamp' else z[:10] if y == 'commit' else z) for y, z in r.items())))
             else:
                 said = {r['id']: r['text'] for r in c or () if r['kind'] == 'call'}
                 for r in files_until(c, moment, o.base) if c else ():
-                    line = '%s %s %s %s' % (r['id'], stamp(r['ts']), r['how'], (r['file'] or said.get(r['id'], '')) + ''.join('; %s %s' % (y, z if isinstance(z, str) else ' '.join(z) if isinstance(z, list) else 'yes') for y, z in r.items() if y not in ('id', 'ts', 'how', 'file')))
+                    line = '%s %s %s %s' % (r['id'], stamp(r['timestamp']), r['how'], (r['file'] or said.get(r['id'], '')) + ''.join('; %s %s' % (y, z if isinstance(z, str) else ' '.join(z) if isinstance(z, list) else 'yes') for y, z in r.items() if y not in ('id', 'timestamp', 'how', 'file')))
                     if not o.grep or re.search(o.grep, line, re.I):
                         print(line[:1500])
     else:
@@ -940,7 +947,8 @@ def show(p, o, command):
             return print('\n'.join(json.dumps(r, ensure_ascii=False) for r in ran))
         by = collections.defaultdict(collections.Counter)
         for r in ran:
-            by['%s, %s at %s' % (r['type'], r['model'], r.get('effort'))].update(workers=1, answers=r['answers'], calls=r['calls'], **{x: r[x] for x in TOKENS})
+            kind = 'headless' if 'sessionId' in r else 'workflow' if 'runId' in r else 'clone' if r.get('agentType') == 'fork' else r.get('agentType')
+            by['%s, %s at %s' % (kind, r['model'].replace('claude-', ''), r.get('effort'))].update(workers=1, answers=r['answers'], calls=r['calls'], **tokens(r['usage']))
         return table(by)
     if not found:
         raise SystemExit('workbench.py: nothing there')
