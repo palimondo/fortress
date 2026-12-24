@@ -76,6 +76,11 @@ public class EntryJUTest extends TestCaseWrapper {
         "  println(generic[\\ZZ32\\](3))\n" +
         "  println(over(4))\n" +
         "  println(Pack[\\ZZ32\\](5, (6, 7)).held(8))\n" +
+        "  box: Box[\\(ZZ32, String)\\] = Pack[\\(ZZ32, String)\\]((1, \"a\"), ((2, \"b\"), 3))\n" +
+        "  (n, s) = box.held((4, \"c\"))\n" +
+        "  println(n)\n" +
+        "  f: (ZZ32, String) -> ZZ32 = two\n" +
+        "  println(f(9, \"d\"))\n" +
         "end\n" +
         "end\n";
 
@@ -232,14 +237,24 @@ public class EntryJUTest extends TestCaseWrapper {
         }
     }
 
-    /** A call names the declaration's entry at the call's static arguments: its class's closure, or the method. */
-    public void testInstances() throws Throwable {
+    /** What the function run names: the methods that it calls, with their signatures, and the closures that it reads. */
+    private static Set<String> namedByRun() throws Throwable {
         Set<String> named = new HashSet<String>();
         for (AbstractInsnNode i : holds(Entry.of(declaration(null, "run", 0), Entry.Place.FUNCTION, null)).instructions)
             if (i instanceof MethodInsnNode)
                 named.add(((MethodInsnNode) i).owner + "." + ((MethodInsnNode) i).name + ((MethodInsnNode) i).desc);
             else if (i instanceof FieldInsnNode && ((FieldInsnNode) i).name.equals(Naming.CLOSURE_FIELD_NAME))
                 named.add(((FieldInsnNode) i).owner);
+        return named;
+    }
+
+    private static String methodAsNamed(Entry e) {
+        return Naming.mangleFortressIdentifier(e.owner) + "." + Naming.mangleMemberName(e.name) + Naming.mangleMethodSignature(e.signature());
+    }
+
+    /** A call names the declaration's entry at the call's static arguments: its class's closure, or the method. */
+    public void testInstances() throws Throwable {
+        Set<String> named = namedByRun();
         FnNameInfo over = declaration(null, "over", 0);
         List<StaticArg> zz32 = Useful.<StaticArg>list(NodeFactory.makeTypeArg(over.returnType()));
         for (FnNameInfo d : new FnNameInfo[] { declaration(null, "generic", 0), new FnNameInfo((ObjectDecl) type("Pack"), here()) }) {
@@ -247,7 +262,24 @@ public class EntryJUTest extends TestCaseWrapper {
             assertTrue("run reads the closure of " + e + " among " + named, named.contains(Naming.mangleFortressIdentifier(e.owner)));
         }
         Entry e = Entry.of(over, Entry.Place.FUNCTION, Collections.<StaticArg>emptyList());
-        assertTrue("run calls " + e + " among " + named,
-                   named.contains(e.owner + "." + Naming.mangleMemberName(e.name) + Naming.mangleMethodSignature(e.signature())));
+        assertTrue("run calls " + e + " among " + named, named.contains(methodAsNamed(e)));
+    }
+
+    /** A parameter whose declared type is a static parameter is one JVM parameter, also at an instance that makes it a tuple type. */
+    public void testAnInstanceAtATuple() throws Throwable {
+        List<StaticArg> pair = Useful.<StaticArg>list(NodeFactory.makeTypeArg(declaration(null, "one", 0).paramType()));
+        Entry e = Entry.of(declaration("Box", "held", 0), Entry.Place.METHOD, pair);
+        assertEquals("the parameters of " + e, 1, e.parameters.size());
+        Set<String> named = namedByRun();
+        assertTrue("run calls " + e + " among " + named, named.contains(methodAsNamed(e)));
+    }
+
+    /** A function as a value is its entry's closure. */
+    public void testClosures() throws Throwable {
+        MethodNode pushes = new MethodNode();
+        Entry.of(declaration(null, "two", 0), Entry.Place.FUNCTION, null).pushClosure(pushes);
+        String closure = Naming.mangleFortressIdentifier(((FieldInsnNode) pushes.instructions.getFirst()).owner);
+        Set<String> named = namedByRun();
+        assertTrue("run reads " + closure + " among " + named, named.contains(closure));
     }
 }

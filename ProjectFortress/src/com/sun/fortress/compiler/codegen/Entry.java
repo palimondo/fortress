@@ -17,7 +17,9 @@ import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.StaticParam;
+import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
+import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
 
@@ -138,9 +140,11 @@ public final class Entry {
     private final String signature;
     private final Template template;
     private final String decoration;
+    /* The class's name for a function's arrow type at the instance; null for a type's own methods. */
+    private final String arrow;
 
     private Entry(String owner, String name, Call call, List<Passed> parameters, Passed result,
-                  String signature, Template template, String decoration) {
+                  String signature, Template template, String decoration, String arrow) {
         this.owner = owner;
         this.name = name;
         this.call = call;
@@ -149,11 +153,12 @@ public final class Entry {
         this.signature = signature;
         this.template = template;
         this.decoration = decoration;
+        this.arrow = arrow;
     }
 
-    private Entry(String owner, String name, Call call, List<Passed> parameters, Passed result) {
+    private Entry(String owner, String name, Call call, List<Passed> parameters, Passed result, String arrow) {
         this(owner, name, call, parameters, result,
-             Naming.makeMethodDesc(descriptors(parameters), result == null ? Naming.descVoid : result.desc), null, null);
+             Naming.makeMethodDesc(descriptors(parameters), result == null ? Naming.descVoid : result.desc), null, null, arrow);
     }
 
     /** The signature of a finder: the hash and the text of the static arguments, for a closure. */
@@ -176,32 +181,33 @@ public final class Entry {
             String pkg = NamingCzar.apiAndMethodToMethodOwner(d.ifNone, text);
             text = NamingCzar.apiAndMethodToMethod(d.ifNone, text);
             return statics.isEmpty()
-                ? new Entry(pkg, text, Call.STATIC, parameters, result)
-                : ofTemplate(new Template(pkg, text, schema(d), statics), decoration(statics, at, d), parameters, result);
+                ? new Entry(pkg, text, Call.STATIC, parameters, result, arrow(d, inst))
+                : ofTemplate(new Template(pkg, text, schema(d), statics), decoration(statics, at, d), parameters, result,
+                             arrow(d, inst));
         }
         case METHOD: {
             Call call = d.typeIsObject ? Call.CLASS : Call.INTERFACE;
             return generic
                 ? new Entry(typeClass(d, inst), NamingCzar.genericMethodName(d, d.self, d.ifNone), call,
-                            Collections.<Passed>emptyList(), null, FINDER_SIGNATURE, null, null)
-                : new Entry(typeClass(d, inst), dotted(d), call, parameters(d, inst, true), result(d, inst));
+                            Collections.<Passed>emptyList(), null, FINDER_SIGNATURE, null, null, null)
+                : new Entry(typeClass(d, inst), dotted(d), call, parameters(d, inst, true), result(d, inst), null);
         }
         case BODY: {
             if (generic) return ofClosureBody(d, statics, at, inst);
             if (d.typeIsObject) return of(d, Place.METHOD, at).pawned();
             List<Passed> parameters = parameters(d, inst, true);
             parameters.add(0, new Passed(d.self, NamingCzar.jvmTypeDesc(type(d, inst), d.ifNone, Flatten.Role.ELEMENT), Form.BOX));
-            return new Entry(typeClass(d, inst) + NamingCzar.springBoard, dotted(d), Call.STATIC, parameters, result(d, inst));
+            return new Entry(typeClass(d, inst) + NamingCzar.springBoard, dotted(d), Call.STATIC, parameters, result(d, inst), null);
         }
         case INIT:
-            return new Entry(typeClass(d, inst), "<init>", Call.CONSTRUCTOR, parameters(d, inst, false), null);
+            return new Entry(typeClass(d, inst), "<init>", Call.CONSTRUCTOR, parameters(d, inst, false), null, null);
         }
         throw new AssertionError(place);
     }
 
     /** The entry of a function expression or a local function: the method of its closure's class className. */
     public static Entry ofClosure(FnNameInfo d, String className) {
-        return new Entry(className, Naming.APPLY_METHOD, Call.CLASS, parameters(d, null, false), result(d, null));
+        return new Entry(className, Naming.APPLY_METHOD, Call.CLASS, parameters(d, null, false), result(d, null), null);
     }
 
     /* The body of a method with static parameters: the function of self, at the type's own
@@ -218,12 +224,12 @@ public final class Entry {
         return ofTemplate(new Template(NamingCzar.javaPackageClassForApi(d.ifNone),
                                        d.type.getName().getText() + Naming.UP_INDEX + d.getName().getText(),
                                        schema(closure), statics),
-                          decoration(statics, at, d), parameters, result(d, inst));
+                          decoration(statics, at, d), parameters, result(d, inst), null);
     }
 
-    private static Entry ofTemplate(Template template, String decoration, List<Passed> parameters, Passed result) {
+    private static Entry ofTemplate(Template template, String decoration, List<Passed> parameters, Passed result, String arrow) {
         return new Entry(template.at(decoration), Naming.APPLIED_METHOD, Call.STATIC, parameters, result,
-                         Naming.makeMethodDesc(descriptors(parameters), result.desc), template, decoration);
+                         Naming.makeMethodDesc(descriptors(parameters), result.desc), template, decoration, arrow);
     }
 
     private static String dotted(FnNameInfo d) {
@@ -231,7 +237,12 @@ public final class Entry {
     }
 
     private static String schema(FnNameInfo d) {
-        return NamingCzar.jvmTypeDesc(d.functionArrowType(), d.ifNone, Flatten.Role.CLASS);
+        return arrow(d, null);
+    }
+
+    private static String arrow(FnNameInfo d, StaticTypeReplacer inst) {
+        Type t = d.functionArrowType();
+        return NamingCzar.jvmTypeDesc(inst == null ? t : inst.replaceIn(t), d.ifNone, Flatten.Role.CLASS);
     }
 
     private static String decoration(List<StaticParam> statics, List<StaticArg> at, FnNameInfo d) {
@@ -253,10 +264,16 @@ public final class Entry {
                           NamingCzar.jvmTypeDesc(inst == null ? t : inst.replaceIn(t), d.ifNone, Flatten.Role.RESULT), Form.BOX);
     }
 
-    /* The JVM parameters of d's parameters, in order, self's too, or without it. */
+    /*
+     * The JVM parameters of d's parameters, in order, self's too, or without it.  The declaration
+     * settles their number for every instance: one parameter whose declared type is no tuple type
+     * travels as one value, also where the instance makes that type a tuple type.
+     */
     private static List<Passed> parameters(FnNameInfo d, StaticTypeReplacer inst, boolean withoutSelf) {
         Type t = d.paramType();
-        List<String> descs = NamingCzar.jvmParameters(inst == null ? t : inst.replaceIn(t), d.ifNone);
+        List<String> descs = inst == null || NodeUtil.isVoidType(t) ? NamingCzar.jvmParameters(t, d.ifNone)
+            : t instanceof TupleType ? NamingCzar.jvmParameters(inst.replaceIn(t), d.ifNone)
+            : Collections.singletonList(NamingCzar.jvmTypeDesc(inst.replaceIn(t), d.ifNone, Flatten.Role.ELEMENT));
         List<Passed> result = new ArrayList<Passed>();
         for (int i = 0; i < descs.size(); i++)
             if (!(withoutSelf && i == d.self))
@@ -306,22 +323,22 @@ public final class Entry {
     /** The same entry under the name that a declaration's own method has beside a dispatch method (NamingCzar.ownName). */
     public Entry pawned() {
         if (template == null)
-            return new Entry(owner, NamingCzar.ownName(name, true), call, parameters, result, signature, null, null);
+            return new Entry(owner, NamingCzar.ownName(name, true), call, parameters, result, signature, null, null, arrow);
         Template t = new Template(template.pkg, NamingCzar.ownName(template.function, true), template.schema, template.statics);
-        return new Entry(t.at(decoration), name, call, parameters, result, signature, t, decoration);
+        return new Entry(t.at(decoration), name, call, parameters, result, signature, t, decoration, arrow);
     }
 
     /** The dispatch method that takes this entry's place under the name function in the class pkg. */
     public Entry named(String pkg, String function) {
         if (template == null)
-            return new Entry(pkg, function, call, parameters, result, signature, null, null);
+            return new Entry(pkg, function, call, parameters, result, signature, null, null, arrow);
         Template t = new Template(pkg, function, template.schema, template.statics);
-        return new Entry(t.at(decoration), name, call, parameters, result, signature, t, decoration);
+        return new Entry(t.at(decoration), name, call, parameters, result, signature, t, decoration, arrow);
     }
 
     /** The same method, called on a receiver of the class receiverClass, a class or an interface as call says. */
     public Entry on(String receiverClass, Call call) {
-        return new Entry(receiverClass, name, call, parameters, result, signature, template, decoration);
+        return new Entry(receiverClass, name, call, parameters, result, signature, template, decoration, arrow);
     }
 
     /** Whether the method stands in a class that is made from a template for each instance. */
@@ -331,7 +348,12 @@ public final class Entry {
 
     /** The name of the template's class file, which leaves the static parameters out. */
     public String templateClass() {
-        return template.at(Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD);
+        return templateClass(Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD);
+    }
+
+    /** The name of the template's class at the decoration that names an instance's static arguments. */
+    public String templateClass(String decoration) {
+        return template.at(decoration);
     }
 
     /** The template's static parameters, as the class loader reads them. */
@@ -339,6 +361,16 @@ public final class Entry {
         Naming.XlationData data = CodeGen.xlationData(Naming.FUNCTION_GENERIC_TAG);
         NamingCzar.genericDecoration(template.statics, data, null);
         return data;
+    }
+
+    /**
+     * Pushes a function's closure, the object that is the function as a value: a template's
+     * class is the closure's class too; for another function the class loader makes the class
+     * that has this name, whose apply calls the method (InstantiatingClassloader.instantiateClosure).
+     */
+    public void pushClosure(MethodVisitor mv) {
+        mv.visitFieldInsn(Opcodes.GETSTATIC, template != null ? owner : owner + "$" + name + Naming.ENVELOPE + "$" + arrow,
+                          Naming.CLOSURE_FIELD_NAME, Naming.internalToDesc(arrow));
     }
 
     /** Writes the call, with the arguments on the stack. */

@@ -687,211 +687,6 @@ members.get(0) + "\n" +
     }
 
     /**
-     * Given an intersection of arrow types (what we get for at least some
-     * overloaded functions) and an indication of how many parameters actually
-     * appeared, create the signature for the overloaded function that will be
-     * called.
-     * 
-     * Also needs an appropriate  TypeAnalyzer
-     * <p/>
-     * There's some fiddliness with varargs that has to be sorted out.
-     *
-     * @param t
-     * @param paramCount
-     * @param ta
-     * @return
-     */
-    public static String getSignature(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-
-        String s = overloadedDomainSig(t, paramCount, ta);
-
-        Type r = getRange(t, paramCount, ta);
-
-        /* The result: a tuple range spreads here, as PARAMETERS spread it. */
-        s += NamingCzar.jvmTypeDesc(r, null, Flatten.Role.PARAMETERS);
-
-        return s;
-    }
-
-    /**
-     * The arrow type of the overloaded function that getSignature describes: each
-     * parameter type and the range joined over the members of t that take paramCount
-     * arguments.  A reference to an overloaded name that no arrow type receives makes its
-     * closure at this type (CodeGen.forFnRef).
-     */
-    public static ArrowType getArrow(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-        Span span = NodeUtil.getSpan(t);
-        Type domain;
-        if (paramCount == 0) {
-            domain = NodeFactory.makeVoidType(span);
-        } else if (paramCount == 1) {
-            domain = getParamType(t, 0, 1, ta);
-        } else {
-            List<Type> elements = new ArrayList<Type>(paramCount);
-            for (int i = 0; i < paramCount; i++)
-                elements.add(getParamType(t, i, paramCount, ta));
-            domain = NodeFactory.makeTupleType(span, elements);
-        }
-        return NodeFactory.makeArrowType(span, domain, getRange(t, paramCount, ta));
-    }
-
-    /**
-     * Checks the parameter count against the intersection type to see if
-     * this is a real overloading, or one that can trivially be disambiguated
-     * by counting parameters.
-     *
-     * @param t
-     * @param paramCount
-     * @return
-     */
-    public static boolean actuallyOverloaded(IntersectionType t, int paramCount) {
-        return matchingCount(t, paramCount) > 1;
-    }
-
-    /**
-     * Returns the number of types in the intersection t whose domain have
-     * paramCount args, except if paramCount is zero, in which case, it returns
-     * zero, even if the true answer is one.
-     * 
-     * @param t
-     * @param paramCount
-     * @return
-     */
-    private static int matchingCount(IntersectionType t, int paramCount) {
-        int sum = 0;
-        List<Type> types = t.getElements();
-
-        Type r = null;
-
-        for (Type type : types) {
-            Type r0;
-
-            if (type instanceof ArrowType) {
-                ArrowType at = (ArrowType) type;
-                r0 = at.getDomain();
-                if (r0 instanceof TupleType) {
-                    TupleType tt = (TupleType) r0;
-                    if (paramCount == tt.getElements().size())
-                        sum++;
-                } else if (paramCount == 1) {
-                    // not a tuple means singleton
-                    sum++;
-                }
-            } else if (type instanceof IntersectionType) {
-                sum += matchingCount((IntersectionType) type, paramCount);
-            } else {
-                throw new CompilerError("Non arrowtype " + type + " in (function) intersection type");
-            }
-        }
-        return sum;
-    }
-
-    /**
-     * Returns the range derived from the an intersection type.
-     * 
-     * Note the implicit assumption that the paramCount is not zero;
-     * that this is called for principal members of overload subsets, and
-     * f() can never be a principal member of such a subset because it would
-     * be a singleton.
-     * 
-     * 
-     * @param t
-     * @param paramCount GREATER THAN ZERO.
-     * @param ta
-     * @return
-     */
-    private static Type getRange(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-        List<Type> types = t.getElements();
-        List<Type> typesToJoin = new ArrayList(types.size());
-
-        for (Type type : types) {
-            Type r0;
-
-            if (type instanceof ArrowType) {
-                ArrowType at = (ArrowType) type;
-
-                // Ensure that the domain count matches the paramCount
-                r0 = at.getDomain();
-                if (r0 instanceof TupleType) {
-                    TupleType tt = (TupleType) r0;
-                    if (paramCount != tt.getElements().size())
-                        continue;
-                } else if (paramCount != 1) {
-                    continue;
-                }
-
-                r0 = at.getRange();
-            } else if (type instanceof IntersectionType) {
-                r0 = getRange((IntersectionType) type, paramCount, ta);
-            } else {
-                throw new CompilerError("Non arrowtype " + type + " in (function) intersection type");
-            }
-            typesToJoin.add(r0);
-        }
-        return join(ta,typesToJoin);
-    }
-
-    /**
-     * Gets the type of parameter i from the type derived for those members of the intersection
-     * type with paramCount parameters, with help from the TypeAnalyzer ta.
-     * 
-     * @param t
-     * @param i
-     * @param paramCount
-     * @param ta
-     * @return
-     */
-    private static Type getParamType(IntersectionType t, int i, int paramCount, TypeAnalyzer ta) {
-        List<Type> types = t.getElements();
-        List<Type> typesToJoin = new ArrayList(types.size());
-
-        for (Type type : types) {
-            Type r0;
-
-            r0 = getParamType(type, i, paramCount, ta);
-            if (r0==null) continue;
-
-            typesToJoin.add(normalizeSelfType(r0));
-        }
-        return join(ta,typesToJoin);
-    }
-
-    /**
-     * Gets the type of parameter i from the type derived for those members of  
-     * the type with paramCount parameters, with help from the TypeAnalyzer ta.
-     * 
-     * @param type
-     * @param i  0 <= i < paramCount
-     * @param paramCount > 0
-     * @param ta
-     * @return
-     */
-    public static Type getParamType(Type type, int i, int paramCount,
-                                    TypeAnalyzer ta) {
-        Type r0;
-        if (type instanceof ArrowType) {
-            ArrowType at = (ArrowType) type;
-            r0 = at.getDomain();
-
-            // Ensure that the domain count matches the paramCount
-            if (r0 instanceof TupleType) {
-                TupleType tt = (TupleType) r0;
-                if (paramCount != tt.getElements().size())
-                    r0 = null;
-                else
-                    r0 = tt.getElements().get(i);
-            } else if (paramCount != 1) {
-                r0 = null;
-            }
-        } else if (type instanceof IntersectionType) {
-            r0 = getParamType((IntersectionType) type, i, paramCount, ta);
-        } else {
-            throw new CompilerError("Non arrowtype " + type + " in (function) intersection type");
-        }
-        return r0;
-    }
-
-    /**
      * @param ti
      * @return
      */
@@ -906,20 +701,6 @@ members.get(0) + "\n" +
         super_type = normalizeSelfType(super_type);
         TypeSchemaAnalyzer tsa = new TypeSchemaAnalyzer(ta);
         return tsa.subtypeED(sub_type, super_type);
-    }
-
-    /**
-     * @param paramCount
-     * @return
-     */
-    private static String overloadedDomainSig(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-        StringBuilder buf = new StringBuilder();
-        buf.append("(");
-        for (int i = 0; i < paramCount; i++) {
-            buf.append(NamingCzar.jvmTypeDesc(getParamType(t, i, paramCount, ta), null, Flatten.Role.PARAMETERS));
-        }
-        buf.append(")");
-        return buf.toString();
     }
 
     private String overloadedDomainSig(int param_to_skip) {
@@ -1363,9 +1144,9 @@ members.get(0) + "\n" +
              */
             if (fullname.equals(Naming.UP_INDEX)) {
                 // has to be a declared method
-                DeclaredMethod dm = (DeclaredMethod) eff;
+                Method dm = (Method) eff;
                 if (dm.traitStaticParameters().size() > 0) {
-                    TraitType tt = NodeFactory.makeTraitTypeFromParams(dm.declaringTrait(), dm.traitStaticParameters());
+                    TraitType tt = NodeFactory.makeTraitTypeFromParams(NodeFactory.makeId(dm.declaringApi(), dm.declaringTrait()), dm.traitStaticParameters());
                     x = makeTypeStructure(tt, spmap,
                                           variance, storeAtIndex,
                                           staticParams,
@@ -1404,36 +1185,6 @@ members.get(0) + "\n" +
     
     protected List<StaticParam> templateStaticParams() {
         return principalMember == null ? null : staticParametersOf(principalMember.tagF);
-    }
-
-    /*
-     * The schema at which this set's template class is named, where its principal member is
-     * generic: the principal member's parameter types and return type over its static
-     * parameters.  The template is written at it (generateAnOverloadDefinitionInner), and a
-     * call or a reference that names the set names it at it (CodeGen.genericTemplate).  Null
-     * where the set is written as no template.
-     */
-    public String templateSchema() {
-        if (templateStaticParams() == null) return null;
-        return NamingCzar.makeArrowDescriptor(ifNone, overloadedDomain(), getRange());
-    }
-
-    /*
-     * The descriptor of the closure field of this set's template at the static arguments
-     * sargs: the principal member's arrow with each of its static parameters replaced by its
-     * argument, as the class loader instantiates the template's schema.  Null where the set
-     * is written as no template.
-     */
-    public String templateFieldDesc(List<StaticArg> sargs) {
-        List<StaticParam> sps = templateStaticParams();
-        if (sps == null || sps.size() != sargs.size()) return null;
-        StaticTypeReplacer atArgs = new StaticTypeReplacer(sps, sargs);
-        List<Param> params = principalMember.getParameters();
-        List<Type> domain = new ArrayList<Type>(paramCount);
-        for (int i = 0; i < paramCount; i++)
-            domain.add(atArgs.replaceIn(normalizeSelfType((Type) params.get(i).getIdType().unwrap())));
-        Type range = atArgs.replaceIn(normalizeSelfType(principalMember.getReturnType()));
-        return Naming.internalToDesc(NamingCzar.makeArrowDescriptor(ifNone, domain, range));
     }
 
     protected StaticTypeReplacer atTemplateParams(TaggedFunctionName f) {
@@ -1481,6 +1232,15 @@ members.get(0) + "\n" +
      */
     protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
         return Entry.of(new FnNameInfo(f.tagF, f.tagA), Entry.Place.FUNCTION, at).own(overloadNames);
+    }
+
+    public boolean hasPrincipalMember() {
+        return principalMember != null;
+    }
+
+    /** Whether this set has a principal member, one of members. */
+    public boolean isPrincipalAmong(java.util.Collection<TaggedFunctionName> members) {
+        return principalMember != null && members.contains(principalMember);
     }
 
     /**
@@ -2245,16 +2005,6 @@ members.get(0) + "\n" +
         }
     }
 
-    /**
-     * Overloaded functions get a slightly mangled name.
-     *
-     * @param name
-     * @return
-     */
-    public static String oMangle(String name) {
-        return name; // no mangling after all.
-    }
-
     /** Writes the dispatch methods of this set and of each of its subsets that has a principal member. */
     public void generateAnOverloadDefinition(CodeGenClassWriter cv) {
         // System.err.println("Generating "+ name + "\n" +
@@ -2688,14 +2438,8 @@ members.get(0) + "\n" +
          */
         @Override
         protected String generateClosureTableOwner(TaggedFunctionName f) {
-            FnNameInfo info = new FnNameInfo(f.tagF, f.tagA);
-            Method m = (Method) f.tagF;
-            Id declaringTO = m.declaringTrait();
-            
-            ClassNameBundle cnb = this.cg.new_ClassNameBundle(declaringTO, 
-                                                              info.getTrait_static_params(), 
-                                                              null);
-            return  m.declarerIsObject() ? cnb.className : (cnb.className + NamingCzar.springBoard);
+            Entry finder = Entry.of(info(f.tagF), Entry.Place.METHOD, null);
+            return finder.call == Entry.Call.CLASS ? finder.owner : finder.owner + NamingCzar.springBoard;
         }
         
         /**
@@ -2721,15 +2465,12 @@ members.get(0) + "\n" +
     }
 
     /**
-     * For a caller's overload method: where the arm f names an api declaration that the
-     * api's cover drops, the api's uncovered plain declaration above it, whose method the arm
-     * calls, else null; and where the one above it is generic, writes the arm's call of that
-     * declaration, at the instance that f's parameter types give it, in place of a method of
-     * signature sig, and answers whether it did.
+     * For a caller's overload method: where the arm f names an api declaration that the api's
+     * cover drops, the entry of the api's uncovered declaration above it, which the arm calls;
+     * else null.
      */
     public interface CallTargets {
-        Functional above(APIName api, Functional f);
-        boolean callsGenericAbove(MethodVisitor mv, TaggedFunctionName f, String sig);
+        Entry above(TaggedFunctionName f);
     }
 
     static public class AmongApis extends OverloadSet {
@@ -2793,17 +2534,14 @@ members.get(0) + "\n" +
         @Override
         protected void invokeParticularMethod(MethodVisitor mv, TaggedFunctionName f) {
             Entry entry = entry(f, null);
-            Functional above = callTargets == null ? null : callTargets.above(f.tagA, f.tagF);
-            if (above != null) {
-                /* The api's declaration above f, at its own header: the exporting
-                   component's dispatch method there; the result cast back to f's type. */
-                Entry aboveEntry = entry(new TaggedFunctionName(f.tagA, above), null);
-                aboveEntry.call(mv);
-                if (!entry.result.desc.equals(aboveEntry.result.desc))
+            Entry above = callTargets == null ? null : callTargets.above(f);
+            if (above == null) {
+                entry.call(mv);
+            } else {
+                above.call(mv);
+                if (!entry.result.desc.equals(above.result.desc))
                     InstantiatingClassloader.generalizedCastTo(mv,
                             NamingCzar.jvmTypeDesc(f.getReturnType(), f.tagA, Flatten.Role.CAST_TARGET));
-            } else if (callTargets == null || !callTargets.callsGenericAbove(mv, f, entry.signature())) {
-                entry.call(mv);
             }
         }
 

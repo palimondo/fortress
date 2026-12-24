@@ -19,6 +19,7 @@ import com.sun.fortress.compiler.index.Constructor;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.HasSelfType;
 import com.sun.fortress.compiler.index.HasTraitStaticParameters;
+import com.sun.fortress.compiler.index.Method;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.ArrowType;
@@ -118,13 +119,14 @@ public class FnNameInfo {
              ifNone, (IdOrOp) x.getHeader().getName(), NodeUtil.getSpan(x));
     }
 
-    /** A declaration in an index. */
+    /** A declaration in an index; a method in an api's index stands in that api, whichever component asks. */
     public FnNameInfo(Functional x, APIName ifNone) {
         this(x, x instanceof HasTraitStaticParameters ? ((HasTraitStaticParameters) x).traitStaticParameters()
                  : Collections.<StaticParam>emptyList(),
              x instanceof HasSelfType ? NodeFactory.makeTraitType(((HasSelfType) x).declaringTrait(),
                      STypesUtil.staticParamsToArgs(((HasSelfType) x).traitStaticParameters())) : null,
-             x instanceof HasSelfType && ((HasSelfType) x).declarerIsObject(), ifNone);
+             x instanceof HasSelfType && ((HasSelfType) x).declarerIsObject(),
+             x instanceof Method ? ((Method) x).declaringApi().unwrap(ifNone) : ifNone);
     }
 
     /** A declaration in an index, as a method of the type in, which declares or inherits it. */

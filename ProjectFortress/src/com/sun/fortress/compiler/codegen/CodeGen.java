@@ -22,9 +22,12 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.jar.JarOutputStream;
 
 import org.objectweb.asm.ClassVisitor;
@@ -182,6 +185,7 @@ import com.sun.fortress.scala_src.typechecker.ExportChecker;
 import com.sun.fortress.scala_src.typechecker.Formula;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
+import com.sun.fortress.scala_src.useful.Lists;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.BASet;
 import com.sun.fortress.useful.BATree;
@@ -2354,90 +2358,54 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param methodName
      */
     private void callStaticSingleOrOverloaded(FunctionalRef x,
-            com.sun.fortress.nodes.Type arrow, String pkgAndClassName,
+            ArrowType arrow, String pkgAndClassName,
             String methodName) {
 
         debug("class = ", pkgAndClassName, " method = ", methodName );
         addLineNumberInfo(x);
 
-        Pair<String, String> method_and_signature =
-            resolveMethodAndSignature(x, arrow, methodName);
-
-        /* A call of an api declaration that the api's cover drops names the api's
-           uncovered declaration above it, whose header the exporting component holds as
-           its dispatch method over its own declarations, and casts the result back to the
-           call's type; the checker's choice and the call's type stay. */
-        Pair<APIName, Function> above = arrow instanceof ArrowType ? coveredApiCallTarget(x) : null;
-        if (above != null) {
-            String sig = method_and_signature.second();
-            Entry entry = functionEntry(above.first(), above.second());
-            String aboveSig = entry.signature();
-            entry.call(mv);
-            if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
-                InstantiatingClassloader.generalizedCastTo(mv,
-                        NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), Flatten.Role.CAST_TARGET));
-            return;
-        }
-        /* Where the api's uncovered declaration above is generic, the call names it at the
-           instance that the dropped declaration's parameter types give it, as the export
-           check's cover reads its return type, and as a call that wrote those static
-           arguments would name it. */
-        GenericCover g = arrow instanceof ArrowType ? coveredApiGenericCallTarget(x) : null;
-        if (g != null) {
-            callGenericCover(mv, g, method_and_signature.second(), ((ArrowType) arrow).getRange(), thisApi());
-            return;
-        }
-
-        mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName,
-                method_and_signature.first(), method_and_signature.second());
-
+        String sig = NamingCzar.jvmTypeDesc(arrow, component.getName(), Flatten.Role.METHOD);
+        OverloadSet.TaggedFunctionName f = x.getStaticArgs().isEmpty() ? declared(x) : null;
+        Entry above = f == null ? null : entryAboveCovered(f);
+        if (above != null)
+            callAbove(mv, above, sig, arrow.getRange(), thisApi());
+        else
+            mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName, methodName, sig);
     }
 
-    /* Calls g's generic declaration at g's static arguments, with the arguments on m's
-       stack, in place of a method of signature sig, and casts the result to range, a type
-       of the api typesIn, where the two results differ. */
-    private void callGenericCover(MethodVisitor m, GenericCover g, String sig, Type range, APIName typesIn) {
-        String atSig = NamingCzar.jvmTypeDesc(arrowAt(g.w, g.args), component.getName(), Flatten.Role.METHOD);
-        String template = Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(g.api),
-                NamingCzar.idOrOpToString(g.w.name()),
-                NamingCzar.instantiatedGenericDecoration(g.args, thisApi()),
-                NamingCzar.makeArrowDescriptor(g.w.parameters(), g.w.getReturnType().unwrap(), g.api));
-        m.visitMethodInsn(INVOKESTATIC, template, Naming.APPLIED_METHOD, atSig);
-        if (!sig.substring(sig.indexOf(')')).equals(atSig.substring(atSig.indexOf(')'))))
-            InstantiatingClassloader.generalizedCastTo(m,
-                    NamingCzar.jvmTypeDesc(range, typesIn, Flatten.Role.CAST_TARGET));
+    /*
+     * What a call of the declaration f of an api reaches where the api's cover drops f: the
+     * entry of the api's uncovered declaration above it, whose header the exporting component
+     * holds as its dispatch method over its own declarations.  A generic one is entered at the
+     * static arguments that f's parameter types give it, as the export check's cover reads its
+     * return type, and as a call that wrote those static arguments would enter it.  Null where
+     * the cover drops no such declaration.
+     */
+    private Entry entryAboveCovered(OverloadSet.TaggedFunctionName f) {
+        APIName api = f.getA();
+        if (api.equals(thisApi())) return null;
+        Function above = apiDeclarationAbove(api, f.getF());
+        if (above != null) return functionEntry(api, above);
+        GenericCover g = genericCoverAbove(api, f.getF());
+        return g == null ? null : Entry.of(new FnNameInfo(g.w, api), Entry.Place.FUNCTION, g.args);
     }
 
-    /* The arrow type of the generic declaration f at the static arguments args. */
-    private static ArrowType arrowAt(Functional f, List<StaticArg> args) {
-        StaticTypeReplacer inst = new StaticTypeReplacer(f.staticParameters(), args);
-        Span span = f.getSpan();
-        return NodeFactory.makeArrowType(span, inst.replaceIn(NodeUtil.getParamType(f.parameters(), span)),
-                inst.replaceIn(f.getReturnType().unwrap()));
+    /* Calls the entry above, with the arguments on m's stack, in place of a method of signature
+       sig, and casts the result to range, a type of the api typesIn, where the two differ in it. */
+    private static void callAbove(MethodVisitor m, Entry above, String sig, Type range, APIName typesIn) {
+        above.call(m);
+        if (!sig.endsWith(")" + above.result.desc))
+            InstantiatingClassloader.generalizedCastTo(m, NamingCzar.jvmTypeDesc(range, typesIn, Flatten.Role.CAST_TARGET));
     }
 
     /* An api's generic declaration w that covers a plain declaration of the api, with the
        static arguments at which w takes that declaration's parameter types. */
     private static final class GenericCover {
-        final APIName api;
         final Function w;
         final List<StaticArg> args;
-        GenericCover(APIName api, Function w, List<StaticArg> args) {
-            this.api = api; this.w = w; this.args = args;
+        GenericCover(Function w, List<StaticArg> args) {
+            this.w = w; this.args = args;
         }
-    }
-
-    /* For a call that names one declaration of an api, without static arguments, the
-       generic declaration that genericCoverAbove gives for it; else null. */
-    private GenericCover coveredApiGenericCallTarget(FunctionalRef x) {
-        if (!x.getStaticArgs().isEmpty() || x.getNames().size() != 1) return null;
-        IdOrOp n = x.getNames().get(0);
-        if (n.getApiName().isNone()) return null;
-        APIName a = n.getApiName().unwrap();
-        ApiIndex ai = env.apis().get(a);
-        if (ai == null) return null;
-        Set<Function> ds = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(n));
-        return ds.size() == 1 ? genericCoverAbove(a, ds.iterator().next()) : null;
     }
 
     /* For a plain declaration d of the api a, which the api's cover drops below a generic
@@ -2467,22 +2435,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             args.add(sarg);
         }
         if (args.size() != w.staticParameters().size()) return null;
-        return new GenericCover(a, w, args);
-    }
-
-    /* For a call that names one declaration d of an api, without static arguments: the
-       api's declaration that apiDeclarationAbove gives for d, with the api; else null. */
-    private Pair<APIName, Function> coveredApiCallTarget(FunctionalRef x) {
-        if (!x.getStaticArgs().isEmpty() || x.getNames().size() != 1) return null;
-        IdOrOp n = x.getNames().get(0);
-        if (n.getApiName().isNone()) return null;
-        APIName a = n.getApiName().unwrap();
-        ApiIndex ai = env.apis().get(a);
-        if (ai == null) return null;
-        Set<Function> ds = ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(n));
-        if (ds.size() != 1) return null;
-        Function w = apiDeclarationAbove(a, ds.iterator().next());
-        return w == null ? null : new Pair<APIName, Function>(a, w);
+        return new GenericCover(w, args);
     }
 
     /* The api declarations that apiDeclarationAbove has answered, by api and declaration. */
@@ -2525,38 +2478,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (Param p : f.parameters())
             if (NodeUtil.isVarargsParam(p)) return false;
         return true;
-    }
-
-    /**
-     * @param x
-     * @param arrow
-     * @param methodName
-     * @return
-     * @throws Error
-     */
-    private Pair<String, String> resolveMethodAndSignature(ASTNode x,
-            com.sun.fortress.nodes.Type arrow, String methodName) throws Error {
-        Pair<String, String> method_and_signature = null;
-        String signature = null;
-
-        if ( arrow instanceof ArrowType ) {
-            // TODO should this be non-colliding single name instead?
-            // answer depends upon how intersection types are normalized.
-            // conservative answer is "no".
-            // methodName = Naming.mangleIdentifier(methodName);
-            signature = NamingCzar.jvmTypeDesc(arrow, component.getName(), Flatten.Role.METHOD);
-
-        } else if (arrow instanceof IntersectionType) {
-            IntersectionType it = (IntersectionType) arrow;
-            methodName = OverloadSet.actuallyOverloaded(it, paramCount) ?
-                    OverloadSet.oMangle(methodName) : methodName;
-
-            signature = OverloadSet.getSignature(it, paramCount, typeAnalyzer);
-
-        } else {
-                throw sayWhat( x, "Neither arrow nor intersection type: " + arrow );
-        }
-        return new Pair<String,String>(methodName, signature);
     }
 
     // paramCount communicates this information from call to function reference,
@@ -5060,7 +4981,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * among it and the declarations more specific than it.  Null where nothing receives the
      * value or no declaration is the most specific.
      */
-    private ArrowType declarationReceivedAt(IntersectionType it, Type received) {
+    private ArrowType declarationReceivedAt(Type it, Type received) {
         if (!(received instanceof ArrowType)) return null;
         Type domain = ((ArrowType) received).getDomain();
         List<ArrowType> arrows = new ArrayList<ArrowType>();
@@ -5078,77 +4999,169 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return null;
     }
 
-    /* The declaration whose closure an overloaded name as a value is: the class and the
-       method that the closure invokes, the method's arrow type, and the api in which that
-       type's names are read. */
-    private static final class DeclaredValue {
-        final Pair<String, String> classAndMethod;
-        final ArrowType arrow;
-        final APIName typesIn;
-        DeclaredValue(Pair<String, String> classAndMethod, ArrowType arrow, APIName typesIn) {
-            this.classAndMethod = classAndMethod;
-            this.arrow = arrow;
-            this.typesIn = typesIn;
+    /*
+     * Pushes the value of the overloaded name x, whose type is the intersection of its
+     * declarations' arrow types at the static arguments sargs.  A parameter of an arrow type that
+     * receives the value takes the closure of the declaration that a call at that type would
+     * choose (declarationReceivedAt).  Else the value is the overloaded function: at each number
+     * of arguments, the closure of the one declaration that takes it, or of the dispatch among
+     * them; for more numbers than one, one function made of these closures (OverloadedFunction).
+     */
+    private void overloadedValue(FnRef x, List<StaticArg> sargs) {
+        RewrittenSet named = rewrittenSets.get(x.getNames().get(0).getText());
+        ArrowType taken = declarationReceivedAt(exprType(x), x == receivedFnRef ? receivedArrow : null);
+        String takenSig = taken == null ? null : NamingCzar.jvmTypeDesc(taken, thisApi(), Flatten.Role.METHOD);
+        /* The declarations that take sargs are those whose arrow types at them the reference has. */
+        List<ArrowType> arrows = new ArrayList<ArrowType>();
+        arrowsOf(exprType(x), arrows);
+        Set<String> sigs = new HashSet<String>();
+        boolean open = false;
+        for (ArrowType a : arrows) {
+            sigs.add(NamingCzar.jvmTypeDesc(a, thisApi(), Flatten.Role.METHOD));
+            open = open || !a.getInfo().getStaticParams().isEmpty() ||
+                a.getDomain() instanceof TupleType && ((TupleType) a.getDomain()).getVarargs().isSome();
         }
+        Map<Integer, Entry> functions = new TreeMap<Integer, Entry>();
+        for (int count : new TreeSet<Integer>(named.members.keySet())) {
+            List<OverloadSet.TaggedFunctionName> members = new ArrayList<OverloadSet.TaggedFunctionName>();
+            for (OverloadSet.TaggedFunctionName f : named.members.get(count))
+                if (STypesUtil.staticArgsMatchStaticParams(Lists.toList(sargs), Lists.toList(f.getF().staticParameters()), typeAnalyzer)
+                    && sigs.contains(entryAt(f, sargs).signature()))
+                    members.add(f);
+            for (OverloadSet.TaggedFunctionName f : members) {
+                if (entryAt(f, sargs).signature().equals(takenSig)) {
+                    calledEntry(f, sargs).pushClosure(mv);
+                    return;
+                }
+            }
+            if (members.isEmpty() || open) continue;
+            OverloadSet among = named.sets.get(count);
+            Entry function = members.size() == 1 ? calledEntry(members.get(0), sargs)
+                : among.isPrincipalAmong(members) ? among.entry(sargs.isEmpty() ? null : sargs) : null;
+            if (function == null)
+                throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
+                              "where no declaration of " + count + " parameters is less specific than each other one");
+            if (functions.put(function.parameters.size(), function) != null)
+                throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
+                              "where one declaration takes a tuple and another its elements");
+        }
+        if (open)
+            throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
+                          "where a declaration has static parameters or varargs");
+        if (functions.isEmpty()) throw sayWhat(x, "Can't find the declarations of the overloaded name at its type");
+        if (functions.size() == 1)
+            functions.values().iterator().next().pushClosure(mv);
+        else
+            overloadedFunction(x, functions);
+    }
+
+    /* The declaration that the reference x names alone, with the api or component that holds it;
+       null where x names a set of declarations, or a Java function. */
+    private OverloadSet.TaggedFunctionName declared(FunctionalRef x) {
+        IdOrOp n = x.getNames().get(0);
+        APIName api = n.getApiName().unwrap(thisApi());
+        ApiIndex ai = env.apis().get(api);
+        if (n.getApiName().isSome() && ai == null) return null;
+        Set<Function> fs = n.getApiName().isNone() ? ci.functions().matchFirst(n)
+            : ai.functions().matchFirst(NodeFactory.makeLocalIdOrOp(n));
+        return fs.size() == 1 ? new OverloadSet.TaggedFunctionName(api, fs.iterator().next()) : null;
+    }
+
+    private static Entry entryAt(OverloadSet.TaggedFunctionName f, List<StaticArg> sargs) {
+        return Entry.of(new FnNameInfo(f.getF(), f.getA()), Entry.Place.FUNCTION, sargs.isEmpty() ? null : sargs);
     }
 
     /*
-     * The declaration of the overloaded name x at the arrow taken: the member of x's overload
-     * declaration, which the overload rewriter wrote with each member's api, whose signature
-     * is taken's, by its own name in the component or api that declares it, as a call of it
-     * names it; where the api's cover drops the member, the api's uncovered declaration above
-     * it, which dispatches to it, as a direct call names it (coveredApiCallTarget).  Null where
-     * no member has that signature.
+     * What a call of the declaration f at the static arguments sargs reaches: its entry, or that
+     * of the api's declaration above it (entryAboveCovered).
      */
-    private DeclaredValue declarationAt(FunctionalRef x, ArrowType taken) {
-        String sig = NamingCzar.jvmTypeDesc(taken, component.getName(), Flatten.Role.METHOD);
-        String overloaded = x.getNames().get(0).getText();
-        for (Decl d : component.getDecls()) {
-            if (!(d instanceof _RewriteFnOverloadDecl) ||
-                !((_RewriteFnOverloadDecl) d).getName().getText().equals(overloaded))
-                continue;
-            for (IdOrOp fn : ((_RewriteFnOverloadDecl) d).getFns()) {
-                Option<APIName> fnapi = fn.getApiName();
-                APIName a = fnapi.isSome() ? fnapi.unwrap() : thisApi();
-                Set<Function> fs = fnapi.isSome() ?
-                    env.api(a).functions().matchFirst(NodeFactory.makeLocalIdOrOp(fn)) :
-                    ci.functions().matchFirst(fn);
-                for (Function f : fs) {
-                    if (!f.staticParameters().isEmpty() || !functionEntry(a, f).signature().equals(sig))
-                        continue;
-                    Function w = fnapi.isSome() ? apiDeclarationAbove(a, f) : null;
-                    if (w == null)
-                        return new DeclaredValue(new Pair<String, String>(NamingCzar.apiAndMethodToMethodOwner(a, f),
-                                                                          NamingCzar.apiAndMethodToMethod(a, f)),
-                                                 taken, thisApi());
-                    scala.Option<ArrowType> wa = STypesUtil.makeArrowFromFunctional(w, true);
-                    if (wa.isEmpty())
-                        return null;
-                    return new DeclaredValue(new Pair<String, String>(NamingCzar.apiAndMethodToMethodOwner(a, w),
-                                                                      NamingCzar.apiAndMethodToMethod(a, w)),
-                                             wa.get(), a);
-                }
-            }
-        }
-        return null;
+    private Entry calledEntry(OverloadSet.TaggedFunctionName f, List<StaticArg> sargs) {
+        Entry above = sargs.isEmpty() ? entryAboveCovered(f) : null;
+        return above != null ? above : entryAt(f, sargs);
     }
 
-    /* The number of arguments that every declaration of an overloaded name as a value takes. */
-    private int overloadedValueArity(FnRef x, IntersectionType it) {
-        List<ArrowType> arrows = new ArrayList<ArrowType>();
-        arrowsOf(it, arrows);
-        int k = -1;
-        for (ArrowType a : arrows) {
-            Type d = a.getDomain();
-            int n = d instanceof TupleType ? ((TupleType) d).getElements().size() : 1;
-            if (!a.getInfo().getStaticParams().isEmpty() ||
-                (d instanceof TupleType && ((TupleType) d).getVarargs().isSome()) ||
-                (k >= 0 && n != k))
-                throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
-                              "where a declaration has static parameters or varargs, or the declarations take different numbers of arguments");
-            k = n;
+    /*
+     * Pushes the function made of functions, one for each number of JVM parameters: an object of
+     * a class of its own, which at each of these numbers is a function of Objects, as each arrow
+     * type's cast takes one (InstantiatingClassloader.instantiateAbstractArrow), that calls the
+     * closure of that number.  A function of no arguments is there one of the void value.
+     */
+    private void overloadedFunction(FnRef x, Map<Integer, Entry> functions) {
+        String className = NamingCzar.gensymArrowClassName(Naming.deDot(thisApi().getText()), NodeUtil.getSpan(x), closureClassNames);
+        String closures = "[" + Naming.internalToDesc(Naming.ANY_TYPE_CLASS), init = Naming.makeMethodDesc(closures, Naming.descVoid);
+        String superClass = Naming.runtimeValues + "OverloadedFunction";
+        Set<String> arrows = new LinkedHashSet<String>();
+        for (int n : functions.keySet()) arrows.add(objectArrow(n));
+        CodeGenClassWriter c = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
+        c.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
+        c.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_SUPER, className, null, superClass,
+                arrows.toArray(new String[0]));
+        MethodVisitor m = c.visitCGMethod(ACC_PUBLIC, "<init>", init, null, null);
+        m.visitCode();
+        m.visitVarInsn(ALOAD, 0);
+        m.visitVarInsn(ALOAD, 1);
+        m.visitMethodInsn(INVOKESPECIAL, superClass, "<init>", init);
+        m.visitInsn(RETURN);
+        m.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+        m.visitEnd();
+        for (String arrow : arrows) {
+            m = c.visitCGMethod(ACC_PUBLIC, "getWrappee", Naming.makeMethodDesc("", Naming.internalToDesc(arrow)), null, null);
+            m.visitCode();
+            m.visitVarInsn(ALOAD, 0);
+            m.visitInsn(ARETURN);
+            m.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+            m.visitEnd();
         }
-        return k;
+        List<Integer> numbers = new ArrayList<Integer>(functions.keySet());
+        for (int k = 0; k < numbers.size(); k++) {
+            int n = Math.max(numbers.get(k), 1);
+            String obj = Naming.internalToDesc("java/lang/Object"), sig = Naming.makeMethodDesc(obj.repeat(n), obj);
+            m = c.visitCGMethod(ACC_PUBLIC, Naming.APPLY_METHOD, sig, null, null);
+            m.visitCode();
+            if (numbers.get(k) == 0 && functions.containsKey(1)) {
+                org.objectweb.asm.Label one = new org.objectweb.asm.Label();
+                m.visitVarInsn(ALOAD, 1);
+                m.visitTypeInsn(INSTANCEOF, Naming.runtimeValues + "FVoid");
+                m.visitJumpInsn(IFEQ, one);
+                applyClosure(m, superClass, closures, k++, n, sig);
+                m.visitLabel(one);
+            }
+            applyClosure(m, superClass, closures, k, n, sig);
+            m.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+            m.visitEnd();
+        }
+        c.dumpClass(className, null);
+
+        mv.visitTypeInsn(NEW, className);
+        mv.visitInsn(DUP);
+        mv.visitLdcInsn(numbers.size());
+        mv.visitTypeInsn(ANEWARRAY, Naming.ANY_TYPE_CLASS);
+        for (int k = 0; k < numbers.size(); k++) {
+            mv.visitInsn(DUP);
+            mv.visitLdcInsn(k);
+            functions.get(numbers.get(k)).pushClosure(mv);
+            mv.visitInsn(AASTORE);
+        }
+        mv.visitMethodInsn(INVOKESPECIAL, className, "<init>", init);
+    }
+
+    private static void applyClosure(MethodVisitor m, String owner, String closures, int k, int n, String sig) {
+        m.visitVarInsn(ALOAD, 0);
+        m.visitFieldInsn(GETFIELD, owner, "closures", closures);
+        m.visitLdcInsn(k);
+        m.visitInsn(AALOAD);
+        m.visitTypeInsn(CHECKCAST, objectArrow(n));
+        for (int i = 1; i <= n; i++) m.visitVarInsn(ALOAD, i);
+        m.visitMethodInsn(INVOKEINTERFACE, objectArrow(n), Naming.APPLY_METHOD, sig);
+        m.visitInsn(ARETURN);
+    }
+
+    /* The interface of a function of n Objects whose result is an Object, which every closure of n JVM parameters has. */
+    private static String objectArrow(int n) {
+        String object = "java/lang/Object";
+        String domain = n < 2 ? object : Useful.listInDelimiters(Naming.TUPLE_TAG + Naming.LEFT_OXFORD,
+                Collections.nCopies(n, object), Naming.RIGHT_OXFORD, Naming.GENERIC_SEPARATOR);
+        return Naming.ARROW_TAG + Naming.LEFT_OXFORD + domain + Naming.GENERIC_SEPARATOR + object + Naming.RIGHT_OXFORD;
     }
 
     // Setting up the alias table which we will refer to at runtime.
@@ -5170,68 +5183,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (fn != null)
             throw sayWhat(x, "Haven't figured out references to local/parameter functions yet");
 
-        Pair<String, String> pc_and_m= functionalRefToPackageClassAndMethod(x);
-
         List<StaticArg> sargs = x.getStaticArgs();
-        if (NamingCzar.instantiatedGenericDecoration(sargs, thisApi()).length() > 0) {
+        IdOrOp n = x.getNames().get(0);
+        OverloadSet.TaggedFunctionName f = declared(x);
+        if (rewrittenSets.containsKey(n.getText())) {
+            overloadedValue(x, sargs);
+        } else if (f != null) {
             TraitType receiver = receiverOfTemplate(x, x.getOverloadingType().unwrap(null), sargs);
-            if (receiver != null)
-                sargs = templateStaticArgs(x, receiver, sargs);
-            Pair<String, String> template =
-                genericTemplate(x, pc_and_m.first(), pc_and_m.second(),
-                                NamingCzar.instantiatedGenericDecoration(sargs, thisApi()), sargs,
-                                x.getOverloadingType().unwrap(null));
-            mv.visitFieldInsn(GETSTATIC, template.first(), Naming.CLOSURE_FIELD_NAME, template.second());
-
-        } else { // not generic reference.
-
-            com.sun.fortress.nodes.Type arrow = exprType(x);
-            com.sun.fortress.nodes.Type resolveAt = arrow;
-            APIName typesIn = thisApi();
-            int savedParamCount = paramCount;
-            Pair<String, String> method_and_signature;
-            try {
-                if (arrow instanceof IntersectionType) {
-                    /* An overloaded name as a value, which no application gives a number of
-                       arguments: its closure is the declaration that the receiving arrow type
-                       takes, else the overloaded function at the number of arguments that
-                       all its declarations take. */
-                    IntersectionType it = (IntersectionType) arrow;
-                    ArrowType taken = declarationReceivedAt(it, x == receivedFnRef ? receivedArrow : null);
-                    DeclaredValue declared = taken == null ? null : declarationAt(x, taken);
-                    if (declared != null) {
-                        arrow = resolveAt = declared.arrow;
-                        typesIn = declared.typesIn;
-                        pc_and_m = declared.classAndMethod;
-                    } else {
-                        paramCount = overloadedValueArity(x, it);
-                        arrow = OverloadSet.getArrow(it, paramCount, typeAnalyzer);
-                    }
-                }
-                method_and_signature = resolveMethodAndSignature(x, resolveAt, pc_and_m.second());
-            } finally {
-                paramCount = savedParamCount;
-            }
-            /* we now have package+class, method name, and signature.
-             * Emit a static reference to a field in package/class/method+envelope+mangled_sig.
-             * Classloader will see this, and it will trigger demangling of the name, to figure
-             * out the contents of the class to be loaded.
-             */
-            String arrow_desc = NamingCzar.jvmTypeDesc(arrow, typesIn, Flatten.Role.FIELD);
-            String arrow_type = NamingCzar.jvmTypeDesc(arrow, typesIn, Flatten.Role.CLASS);
-            String PCN = pc_and_m.first() + "$" +
-
-            method_and_signature.first() +
-            Naming.ENVELOPE + "$"+ // "ENVELOPE"
-            arrow_type;
-            /* The suffix will be
-             * (potentially mangled)
-             * functionName<ENVELOPE>closureType (which is an arrow)
-             *
-             * must generate code for the class with a method apply, that
-             * INVOKE_STATICs prefix.functionName .
-             */
-            mv.visitFieldInsn(GETSTATIC, PCN, Naming.CLOSURE_FIELD_NAME, arrow_desc);
+            calledEntry(f, receiver == null ? sargs : templateStaticArgs(x, receiver, sargs)).pushClosure(mv);
+        } else {
+            // a Java function, which has no declaration
+            Pair<String, String> java = functionalRefToPackageClassAndMethod(x);
+            String arrow = NamingCzar.jvmTypeDesc(exprType(x), thisApi(), Flatten.Role.CLASS);
+            mv.visitFieldInsn(GETSTATIC, java.first() + "$" + java.second() + Naming.ENVELOPE + "$" + arrow,
+                              Naming.CLOSURE_FIELD_NAME, Naming.internalToDesc(arrow));
         }
     }
 
@@ -5271,36 +5236,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The one reading of the template class that a reference x with static arguments names:
-     * its class at the decoration given, the function fn of pkgClass, with the descriptor of
-     * the closure field of its instance at the static arguments sargs (a receiver's first,
-     * templateStaticArgs), or null for that descriptor where sargs is null.  Where x names an
-     * overload set of this component whose principal member at x's number of parameters is
-     * generic, the set gives both from its principal member (OverloadSet.templateSchema and
-     * templateFieldDesc), as it writes its template; where one generic member alone has that
-     * number, x names that member's own template.  Otherwise x names its declaration's own
-     * template, at x's overloading schema, or at arrow where x has none or has Any, and the
-     * field has x's overloading type, or no descriptor where x has none.
+     * The one reading of the template class that a call of x with static arguments names: its
+     * class at the decoration given, the function fn of pkgClass.  Where x names an overload set
+     * of this component whose principal member at x's number of parameters is generic, the set
+     * gives it from its principal member, as it writes its template; where one generic member
+     * alone has that number, x names that member's own template.  Otherwise x names its
+     * declaration's own template, at x's overloading schema, or at arrow where x has none or has
+     * Any.
      */
-    private Pair<String, String> genericTemplate(FunctionalRef x, String pkgClass, String fn,
-                                                 String decoration, List<StaticArg> sargs, Type arrow) {
+    private String genericTemplate(FunctionalRef x, String pkgClass, String fn, String decoration, Type arrow) {
         IdOrOp n = x.getNames().get(0);
         RewrittenSet named = n.getApiName().isSome() ? null : rewrittenSets.get(n.getText());
         if (named != null) {
             for (int count : parameterCounts(x.getInfo().getExprType().unwrap(null))) {
                 OverloadSet set = named.sets.get(count);
-                if (set != null && set.templateSchema() != null)
-                    return new Pair<String, String>(
-                        Naming.genericFunctionPkgClass(pkgClass, fn, decoration, set.templateSchema()),
-                        sargs == null ? null : set.templateFieldDesc(sargs));
+                Entry template = set == null || !set.hasPrincipalMember() ? null : set.entry(null);
+                if (template != null && template.isTemplate()) return template.templateClass(decoration);
                 OverloadSet.TaggedFunctionName g = named.alone(count);
                 if (g != null && !g.getF().staticParameters().isEmpty())
-                    return new Pair<String, String>(
-                        Naming.genericFunctionPkgClass(NamingCzar.javaPackageClassForApi(g.getA()),
-                            NamingCzar.apiAndMethodToMethod(g.getA(), g.getF()), decoration,
-                            NamingCzar.makeArrowDescriptor(g.getParameters(), g.getReturnType(), thisApi())),
-                        sargs == null ? null
-                            : NamingCzar.jvmTypeDesc(arrowAt(g.getF(), sargs), thisApi(), Flatten.Role.FIELD));
+                    return entryAt(g, Collections.<StaticArg>emptyList()).templateClass(decoration);
             }
         }
         Option<Type> oschema = x.getOverloadingSchema();
@@ -5310,14 +5264,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (!(oschema.unwrap() instanceof AnyType))
                 schema = oschema.unwrap();
         } else {
-            System.err.println(NodeUtil.getSpan(x) + ": FunctionalRef " + x + " lacks overloading schema; using "+schema+" sargs "+sargs);
+            System.err.println(NodeUtil.getSpan(x) + ": FunctionalRef " + x + " lacks overloading schema; using "+schema+" sargs "+x.getStaticArgs());
         }
-        Option<Type> otype = x.getOverloadingType();
-        return new Pair<String, String>(
-            Naming.genericFunctionPkgClass(pkgClass, fn, decoration,
-                                           NamingCzar.jvmTypeDesc(schema, thisApi(), Flatten.Role.CLASS)),
-            sargs == null || otype.isNone() ? null
-                : NamingCzar.jvmTypeDesc(otype.unwrap(), thisApi(), Flatten.Role.FIELD));
+        return Naming.genericFunctionPkgClass(pkgClass, fn, decoration,
+                                              NamingCzar.jvmTypeDesc(schema, thisApi(), Flatten.Role.CLASS));
     }
 
     /* The numbers of parameters that a declaration of the arrow type t can have: the
@@ -5383,14 +5333,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          */
         
         if (decoration.length() > 0) {
-            pkgClass = genericTemplate(x, pkgClass, theFunction, decoration, null, arrow).first();
+            pkgClass = genericTemplate(x, pkgClass, theFunction, decoration, arrow);
             theFunction = Naming.APPLIED_METHOD;
         }
 
         List<Expr> assumptionArgs = callArgsForAssumption;
         callArgsForAssumption = null;
         /* A varargs declaration's call of the dispatch method at its number of arguments. */
-        Type callArrow = arrow;
+        ArrowType callArrow = arrow;
         if (varargsDispatchDomain != null) {
             callArrow = NodeFactory.makeArrowType(NodeUtil.getSpan(arrow), varargsDispatchDomain, arrow.getRange());
             varargsDispatchDomain = null;
@@ -8218,8 +8168,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /* The static method of a trait's springboard that holds the body of the method m, self first. */
     private Entry traitBody(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m) {
-        return Entry.of(new FnNameInfo(m._1(), m._3().getName().getApiName().unwrap(component.getName())),
-                        Entry.Place.BODY, m._3().getArgs());
+        return Entry.of(new FnNameInfo(m._1(), component.getName()), Entry.Place.BODY, m._3().getArgs());
     }
 
     /*
@@ -8313,9 +8262,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             refuseGenericAssumption(x);
             return false;
         }
-        Pair<String, String> method_and_signature = resolveMethodAndSignature(x, arrow, theFunction);
-        String mname = method_and_signature.first();
-        String sig = method_and_signature.second();
+        String mname = theFunction;
+        String sig = NamingCzar.jvmTypeDesc(arrow, component.getName(), Flatten.Role.METHOD);
         boolean overloaded = topLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(mname, sig));
         if (!overloaded)
             return false; // a call of one declaration, which no argument's type changes
@@ -9788,7 +9736,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         openedSizeTable();
         Pair<String, String> calleeInfo = functionalRefToPackageClassAndMethod(fn);
         mv.visitLdcInsn(genericTemplate(fn, calleeInfo.first(), calleeInfo.second(),
-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, null, arrow).first());
+                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, arrow));
         /* Six descriptors at most as arguments of their own, more in an array, as
            RTHelpers.loadClosureClass takes them. */
         boolean inArray = sargs.size() > 6;
@@ -10144,13 +10092,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             OverloadSet.AmongApis os = new OverloadSet.AmongApis(thisApi(), x.getName(),
                                                        typeAnalyzer, entry.getValue(), entry.getKey());
             os.setCallTargets(new OverloadSet.CallTargets() {
-                public Functional above(APIName api, Functional f) {
-                    return api.equals(thisApi()) ? null : apiDeclarationAbove(api, f);
-                }
-                public boolean callsGenericAbove(MethodVisitor m, OverloadSet.TaggedFunctionName f, String sig) {
-                    GenericCover g = f.getA().equals(thisApi()) ? null : genericCoverAbove(f.getA(), f.getF());
-                    if (g != null) callGenericCover(m, g, sig, f.getReturnType(), f.getA());
-                    return g != null;
+                public Entry above(OverloadSet.TaggedFunctionName f) {
+                    return entryAboveCovered(f);
                 }
             });
             os.split(true);
@@ -10175,22 +10118,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (String a : args)
             if (a.charAt(0) != 'L') return;
         if (!rewrittenOverloadsWritten.add(nm + sig)) return;
-        Functional w = f.getA().equals(thisApi()) ? null : apiDeclarationAbove(f.getA(), f.getF());
-        String targetSig = w == null ? sig : NamingCzar.jvmSignatureFor(w, f.getA());
         MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, sig, null, null);
         fmv.visitCode();
         for (int k = 0; k < args.size(); k++)
             fmv.visitVarInsn(ALOAD, k);
-        GenericCover g = f.getA().equals(thisApi()) || w != null ? null : genericCoverAbove(f.getA(), f.getF());
-        if (g != null) {
-            callGenericCover(fmv, g, sig, f.getReturnType(), f.getA());
-        } else {
-            fmv.visitMethodInsn(INVOKESTATIC, NamingCzar.apiAndMethodToMethodOwner(f.getA(), f.getF()),
-                    NamingCzar.apiAndMethodToMethod(f.getA(), f.getF()), targetSig);
-            if (!sig.substring(sig.indexOf(')')).equals(targetSig.substring(targetSig.indexOf(')'))))
-                InstantiatingClassloader.generalizedCastTo(fmv,
-                        NamingCzar.jvmTypeDesc(f.getF().getReturnType().unwrap(), f.getA(), Flatten.Role.CAST_TARGET));
-        }
+        callAbove(fmv, calledEntry(f, Collections.<StaticArg>emptyList()), sig, f.getReturnType(), f.getA());
         fmv.visitInsn(ARETURN);
         fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
         fmv.visitEnd();
