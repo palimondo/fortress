@@ -1,4 +1,4 @@
-<!-- Rung P of climb batch 44b: on the compiled path an argument is put on the stack as the parameter's type takes it, so a tuple or () at a parameter of type Any reaches the callee as one value; the one place is CodeGen.evalArg. Closes R-1166, R-1080, R-1679, R-917 and R-1459. -->
+<!-- Rung P of climb batch 44b: on the compiled path an argument is put on the stack as the parameter's type takes it, so a tuple or () at a parameter of type Any reaches the callee as one value; the place is CodeGen.evalArg, which a call and an operator of one operand ask. Closes R-1166, R-1080, R-1679, R-917, R-1459 and R-340. The skeptic's three repairs are in SKEPTIC.md. -->
 
 # A tuple or the void value at a parameter of type Any, compiled
 
@@ -10,23 +10,25 @@ A compiled call made the form of its argument from the argument's own type, and 
 
 - **A tuple-typed argument** that is no tuple expression was spread into its elements. The callee, of one JVM parameter, took the last, and the others stayed on the stack. So `println(p)` for `p = (1, 2)` printed 2. In a `try` with a `catch` the class failed the JVM's verification, and at a dotted method or a function value the call was made on the pair's first element, an `IncompatibleClassChangeError` or a `VerifyError`.
 - **A tuple expression** put nothing on the stack, with the comment "Passed to Any, probably.", and **a written `()`** neither. The compile stopped, 'Error trying to close method scope', or, in the body of a generic function, the class failed the verification, 'Operand stack underflow' (R-1459).
-- **At a parameter of type `()`,** which takes no JVM parameter, the value of a variable or a call of type `()` stayed on the stack: `println("b " v(u))` printed `()v`. No row held this one.
+- **At a parameter of type `()`,** which takes no JVM parameter, the value of a variable or a call of type `()` stayed on the stack: `println("b " v(u))` printed `()v`. No row held this one. An operator over `()` did the same.
+- **An argument whose type is no one tuple type,** as an `if` whose branches are pairs of different types, or a `typecase` clause's name in a generic function, went as one value to a callee of several JVM parameters, and the compile stopped (R-340).
+- **A function over `Any` held at the type `() -> T`** was called with a Java null in the place of `()`, and answered for some other value.
 
 ## What changed, and where
 
-`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `evalArg` (:9404), and nothing else. The parameter's type decides, by the question that the callee's binding (`addParams`) and its descriptor ask, `NamingCzar.spreadsTuple` at the role `PARAMETERS`:
+`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`, `evalArg` (:9399). The parameter's type decides, by the question that the callee's binding (`addParams`) and its descriptor ask, `NamingCzar.spreadsTuple` at the role `PARAMETERS`:
 
 - at `()`: a written `()` puts nothing on the stack, and any other argument is evaluated and dropped;
-- at a tuple type: the elements, as before;
+- at a tuple type: the elements, as before; a value whose own type is no one tuple type is cast to the parameter's first;
 - at any other type, `Any` or the one library's `Index`: one value. A tuple expression makes its tuple by `forTupleExpr`, and a written `()` pushes the void value.
 
-The dotted call, the call of a function value and the call of a function all put their argument on the stack here, so one place mends them. `callTakesTupleBoxed` stays as it was: it answers for a parameter that is a type parameter, whose type at the call is the tuple type itself.
+The dotted call, the call of a function value and the call of a function all put their argument on the stack here, so one place mends them. An operator of one operand asks it too, whatever the operand's type (`forOpExpr`, :7051). In `InstantiatingClassloader.instantiateWrappedArrow` (`runtimeSystem/`, :1118), the wrapper of a function at the type `() -> T` passes the void value. `callTakesTupleBoxed` stays as it was: it answers for a parameter that is a type parameter, whose type at the call is the tuple type itself.
 
 The way followed is the team's and F-561's: one role gives a position its form, and both sides of a call ask it.
 
 ## What governs it
 
-`Specification/basic/types-vals-vars.tex:327`: "Every tuple type is a subtype of `Any`." The same file, :547-549: "The type `()` is the type of the value `()`. Its only supertype (other than itself) is `Any`, and it excludes every other type." So a tuple and `()` are values that a parameter of type `Any` takes. That the callee gets the value and not its pieces is P-209 beside them.
+`Specification/basic/types-vals-vars.tex:327`: "Every tuple type is a subtype of `Any`." The same file, :548-550: "The type `()` is the type of the value `()`. Its only supertype (other than itself) is `Any`, and it excludes every other type." So a tuple and `()` are values that a parameter of type `Any` takes. That the callee gets the value and not its pieces is P-209 beside them.
 
 ## The tests
 
@@ -38,10 +40,12 @@ The four expected failures are plain tests now, and each holds the new cases of 
 | `compiler_tests/XXXTupleArgumentAtAnyCompiled.*` | `compiler_tests/TupleArgumentAtAnyCompiled.*` |
 | `compiler_tests/XXXVoidArgumentAtAnyCompiled.*` | `compiler_tests/VoidArgumentAtAnyCompiled.*` |
 | `one_library_tests/XXXOneLibraryTryIgnorePair.*` | `one_library_tests/OneLibraryTryIgnorePair.*`, with `OneLibraryTryIgnorePairLink.test` |
+| `compiler_tests/XXXTupleClauseSpreadRungG.*` | `compiler_tests/TupleClauseSpreadRungG.*`, the same two files as on rung A's branch |
 
 - The first three each hold a function, a function value `h: Any -> String = show`, a dotted method of a trait and of an object, and a function that is declared twice.
 - `TupleArgumentAtAnyCompiled` also holds a receiver of a type variable whose bound declares the method. The gather's paragraph names that program as still to be written, for P and G together.
-- `VoidArgumentAtAnyCompiled` also holds `cast[\T\](())` in a generic function (R-1459) and a variable at a parameter of type `()`.
+- `VoidArgumentAtAnyCompiled` also holds `cast[\T\](())` in a generic function (R-1459) and a variable at a parameter of type `()`, a function's and an operator's, and a function over `Any` at the type `() -> String`.
+- New: `compiler_tests/TupleBranchesArgumentCompiled`, an `if` whose branches are pairs of different types as the argument at two parameters, at one pair, at an operator, a function value and a dotted method, and a `typecase` clause's name in a generic function.
 - `AnyNativesIntrinsicCompiled` has a new line for R-917: a pair at a native binding over `Any`, the call an operand of `||`.
 - New: `one_library_tests/OneLibraryPrintPairArgument`, `println` of a pair out of a list, in a variable and written. Its check takes `(3,4)` and `(3, 4)`, since R-369 is about the space.
 
@@ -91,7 +95,7 @@ R-1459's case, the variable at `()` and R-917's line came after the change, so t
 - The five programs under walk: `PASS`, and `(3,4)`, `(5,6)`, `(7,8)`.
 - 29 small programs of mine ran on both paths, compiled against the one library, and gave the same lines: setters, local functions, function expressions, generic functions and methods at `[\Any\]`, a trait at `Any`, operators, subscripts, varargs, assumptions, `Index`, blocks and branches as arguments, throws, tasks at one and four threads. The exceptions are the defects below, R-1310, a `try` as an operand (R-526) and a native binding, which walk does not take.
 
-The three expected failures beside this change stay so in those runs: R-1055, R-1056 and R-1310.
+These runs are of the code before the skeptic's repairs; SKEPTIC.md gives the runs after them. The three expected failures beside this change stay so: R-1055, R-1056 and R-1310.
 
 ## What the change does to the rest
 
@@ -100,7 +104,7 @@ The three expected failures beside this change stay so in those runs: R-1055, R-
 - **The point to report,** a call of the library or of microGPT whose compiled code now makes a tuple in a loop: none, by those two.
 - **Step 7's list** gets the programs that pass by this change: `tests/DivRemDivModWalk.fss`, `tests/TypecaseTupleArmMixedBinderWalk.fss` and `tests/printTests.fss`. All three failed on the base. To find them, 112 unlisted programs with a tuple or an `Any` in a likely place ran through `suite-compiled/run.sh`, and the other 381 were compiled by the printing copy, which named three, of which `printTests` passes. Ten more unlisted programs pass, on the base too, so they are not mine to add: `FileWriteStreamParallelWalk`, `ImmutableArrayRangeSubscript`, `MethodStaticArgCases`, `NativeHelperReaderWalk`, `OverloadConstructor2`, `OverloadConstructor3`, `StringMembersPromisedWalk`, `realArith` and, as refusals, `TypecaseUndefinedArmWalk` and `TypecaseUndefinedNameInArmTypeWalk`.
 
-No whole suite and no demo ran, and neither the count nor the distance: the change is in the code generator alone.
+No whole suite and no demo ran, and neither the count nor the distance: the change is in the code generator and the class loader, not in the checker.
 
 ## Decisions
 
@@ -118,6 +122,9 @@ No whole suite and no demo ran, and neither the count nor the distance: the chan
 | the compiled checker does not let two numerals reach a pair, or two parameters, of `NN32` beside a parameter of type `Any` | NEW-P-2, `compiler_tests/XXXNumeralPairBesideAnyCompiled.test` |
 | compiled, a parameter of type `()` read in the body dies, 'NoClassDefFoundError' | NEW-P-3, `compiler_tests/XXXVoidParameterReadCompiled.test` |
 | a `throw` as a tuple's element stops the compile | NEW-P-4, `compiler_tests/XXXThrowInTupleCompiled.test` |
+| compiled, a function over `Any` dies where it is passed at the type of a function of two parameters or of a pair | NEW-P-5, `compiler_tests/XXXFunctionOverAnyAtPairArrowCompiled.test` |
+| compiled, an object whose one value parameter has the type `()` dies when it is constructed | NEW-P-6, `compiler_tests/XXXObjectVoidValueParameterCompiled.test` |
+| compiled, a method with static parameters of its own and one parameter `()` dies at the call | NEW-P-7, `compiler_tests/XXXGenericMethodVoidParameterCompiled.test` |
 
 `XXXFieldAssignedVoidWalk` was shown to work through `harness-one.sh`: as it is, 'OK Saw expected exception'; with the assignment moved into a method of the object, for one run, 'Missing expected failure'.
 
