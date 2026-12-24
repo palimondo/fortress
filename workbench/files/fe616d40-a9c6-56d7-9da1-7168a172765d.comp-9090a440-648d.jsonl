@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "7a8f96df99b9"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T15:43Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "f2ad96bbd42f"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T15:44Z"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": null, "how": "program"}
 {"id": "f7f68d4c-588d", "timestamp": "2026-12-24T15:24:42.134Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "loaded"}
@@ -64,3 +64,7 @@
 {"id": "09480fdb-8122", "timestamp": "2026-12-24T15:40:42.257Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/reading-trial/questions/questions.jsonl", "how": "read", "part": "1-1, filtered"}
 {"id": "f8d8685a-27c0", "timestamp": "2026-12-24T15:43:12.878Z", "file": null, "how": "program"}
 {"id": "9f938683-8494", "timestamp": "2026-12-24T15:43:23.265Z", "file": null, "how": "program"}
+{"id": "51a1cc62-3d20", "timestamp": "2026-12-24T15:43:48.795Z", "file": "explorations/reviews/self-check-readers-2026-12-19.md", "version": "d436d362de13", "how": "read", "part": "1-7000 bytes"}
+{"id": "30192a72-3369", "timestamp": "2026-12-24T15:43:50.951Z", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/TRIAL.md", "tree": "fortress-reading", "how": "read", "part": "1-15000 bytes"}
+{"id": "30192a72-3369", "timestamp": "2026-12-24T15:43:50.951Z", "file": null, "how": "program"}
+{"id": "20b5691b-5cbc", "timestamp": "2026-12-24T15:44:17.456Z", "file": null, "how": "program"}
