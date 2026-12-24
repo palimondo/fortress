@@ -24929,3 +24929,15 @@ closed by f915db8ac
 rewritten
 
 | 1468 | a grammar api's entry in the analyzed cache keeps no template gap's info, so a gap that the template writes in parentheses arrives unparenthesized … | FIXED | implementation gap (parser) | `advanced/domain-specific-languages.tex`, "Support for Domain-Specific Languages" | none | climb batch 41 rung A | fixed `f915db8ac`; test method `testATreeReadBackIsTheTreeThatWasWritten`; full text: history, R-1468 |
+
+### Row 559
+
+rewritten
+
+| 559 | on the compiled path a generic declaration or a tuple at an intersection type dies loading its instance, 'Unable to read serialized data for Intersection⟦⟧', and the checker gives such an instance by six routes | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/inference.tex`, "The Static Arguments of a Call"; `basic/types-vals-vars.tex`, "Intersection and Union Types" | `ProjectFortress/compiler_tests/XXXCoverageReturnInferred.test` | climb batch 8 rung I, its skeptic | siblings: R-448, R-616, R-1067. No class for one. Route 1, an intersection fixes a bare parameter: `pass[\X\](x: X): X` on `choose(m)`. 2, a bound meets an unrelated expected trait (`XXXInferBoundMeetsExpectedTrait`). 3, an overloaded function passed to `idy[\X\]`. 4, a function expression so typed (`XXXIntersectionClosureResult`). 5, two arrow arguments' meet, `tag2(fa, fb)` (`explorations/reviews/jvm-name-collisions-2026-12-17/probes/ChkMeetOrder.fss`); walk refuses only this. 6, a tuple of a `typecase` clause's name, where the clause's type is beside the selector's (`XXXTypecaseNameTupleIntersection`) or above a union; among branches with numerals the checker refuses it. |
+
+### Row 1506
+
+note added
+
+| 1506 | compiled against the one library, `f(a, a)` for `a: ZZ32` runs `f[\T\](x: T)` beside the more specific `f(xs: ZZ32...)`, and `f()` then dies, 'AbstractMethodError: ... does not define or inherit an implementation of ... apply()' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeVarargsBesideGenericOne.fss | the dispatch edge-suite design | siblings: 1086, 1228, 1308, 1505. At d90e35fd11 `f(a)` runs the varargs body, as it should. The mechanism is not read; `CodeGen.partitionByArgCount` groups declarations by their number of parameters, a varargs one counted once (R-1086's notes). The prelude refuses the varargs parameter. Walk runs the generic at every call, R-1505. |
