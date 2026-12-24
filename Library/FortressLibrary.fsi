@@ -435,6 +435,7 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     opr <=(self, other:QQ):Boolean
     opr >(self, other:QQ):Boolean
     opr >=(self, other:QQ):Boolean
+    opr CMP(self, other:QQ):Comparison
     (** In case of 0/0, %MIN% and %MAX% return 0/0, otherwise it respects the total order. **)
     opr MIN(self, other:QQ):QQ
     opr MAX(self, other:QQ):QQ

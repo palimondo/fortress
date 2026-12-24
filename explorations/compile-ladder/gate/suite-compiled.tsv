@@ -283,6 +283,7 @@ tests/RangeSizeRungO.fss	one
 tests/RangeSubscriptPositions.fss	one
 tests/RangeTupleShiftWalk.fss	one
 tests/RatioReadAtQQWalk.fss	one
+tests/RationalCmpIntegerFirst.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
 tests/ReturnRuleAnyBesideTwoParamsRefused.fss	one

@@ -665,6 +665,12 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     opr <=(self, other:QQ):Boolean = (self < other) OR (self = other)
     opr >(self, other:QQ):Boolean = (other < self)
     opr >=(self, other:QQ):Boolean = (other <= self)
+    opr CMP(self, other:QQ):Comparison =
+        if self < other then LessThan
+        elif other < self then GreaterThan
+        elif self = other then EqualTo
+        else Unordered
+        end
     (** In case of 0/0, %MIN% and %MAX% return 0/0, otherwise it respects the
         total order. **)
     opr MIN(self, other:QQ):QQ =
