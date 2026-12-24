@@ -2554,6 +2554,11 @@ public class NodeFactory {
                 in_type, in_schema);
     }
 
+    public static NativeHelper makeNativeHelper(Span span, String javaClass, String method, String descriptor,
+                                                List<Type> domain, Type range) {
+        return new NativeHelper(makeASTNodeInfo(span), javaClass, method, descriptor, domain, range);
+    }
+
     public static List<LValue> ids2Lvs(List<Id> ids) {
         List<LValue> lvs = new ArrayList<LValue>(ids.size());
         for (Id id : ids) {

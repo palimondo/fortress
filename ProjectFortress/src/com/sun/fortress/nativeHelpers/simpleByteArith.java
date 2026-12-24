@@ -11,7 +11,7 @@ public final class simpleByteArith {
 
     private static final int MIN = -128, MAX = 127, BITS = 8;
 
-    /* The transfer helpers, which the checker reads at ZZ8 (NamingCzar); each returns its argument. */
+    /* The transfer helpers, which the compiler reads at ZZ8 (NativeTypes); each returns its argument. */
     public static int makeZZ8FromZZ32WithSpecialCompilerHackForZZ8ResultType(int x) { return x; }
     public static int makeZZ32FromZZ8WithSpecialCompilerHackForZZ8ArgumentType(int x) { return x; }
 

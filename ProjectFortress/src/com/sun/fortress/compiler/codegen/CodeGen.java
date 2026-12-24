@@ -37,6 +37,7 @@ import scala.Tuple2;
 
 import com.sun.fortress.compiler.GlobalEnvironment;
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.compiler.index.ApiIndex;
@@ -115,6 +116,8 @@ import com.sun.fortress.nodes.LocalVarDecl;
 import com.sun.fortress.nodes.MethodInfo;
 import com.sun.fortress.nodes.MethodInvocation;
 import com.sun.fortress.nodes.NamedType;
+import com.sun.fortress.nodes.NativeHelper;
+import com.sun.fortress.nodes.NativeOperation;
 import com.sun.fortress.nodes.Node;
 import com.sun.fortress.nodes.NodeAbstractVisitor_void;
 import com.sun.fortress.nodes.ObjectDecl;
@@ -164,6 +167,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.SourceLoc;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ComponentCode;
+import com.sun.fortress.repository.ForeignJava;
 import com.sun.fortress.repository.FortressRepository;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.BAlongTree;
@@ -5802,10 +5806,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         IdOrOp n = names.get(0);
 
-        if (n.getText().contains(Naming.FOREIGN_TAG))
+        Option<APIName> oapi = n.getApiName();
+        if (oapi.isSome() && ForeignJava.only.definesApi(oapi.unwrap()))
             return idToPackageClassAndName(n);
 
-        Option<APIName> oapi = n.getApiName();
         if (oapi.isSome()) {
             APIName a = oapi.unwrap();
             ApiIndex ai = env.apis().get(a);
@@ -10455,6 +10459,48 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } catch (RuntimeException e) {
             return false;
         }
+    }
+
+    /**
+     * Calls the helper that the checker picked for a declaration's builtinPrimitive body: its wrapper, which
+     * takes and gives values of the Fortress types at which an import java reads the helper.  A value that the
+     * declaration gives another type of the same Java type goes through that type's transfer method.
+     */
+    public void forNativeOperation(NativeOperation x) {
+        debug("forNativeOperation ", x);
+        if (x.getHelper().isNone()) throw sayWhat(x, "No helper for " + x.getText());
+        NativeHelper helper = x.getHelper().unwrap();
+        int savedParamCount = paramCount;
+        List<Expr> args = x.getArgs();
+        for (int i = 0; i < args.size(); i++) {
+            Expr arg = args.get(i);
+            NativeHelper transfer = NativeTypes.argumentTransfer(helper, i);
+            if (transfer != null) {
+                evalArg(x, transfer.getDomain().get(0), arg);
+                callNativeWrapper(x, transfer);
+            } else if (args.size() == 1) {
+                evalArg(x, NativeTypes.wrapperDomain(helper, i), arg);
+            } else {
+                arg.accept(this);
+                conditionallyCastParameter(arg, NativeTypes.wrapperDomain(helper, i));
+            }
+        }
+        callNativeWrapper(x, helper);
+        NativeHelper transfer = NativeTypes.resultTransfer(helper);
+        if (transfer != null) callNativeWrapper(x, transfer);
+        // Where the wrapper gives a wider type, Any at a type variable or String at a FlatString, the declaration
+        // says that the value has its type.
+        Type range = transfer == null ? NativeTypes.wrapperRange(helper) : transfer.getRange();
+        String given = NamingCzar.jvmTypeDesc(range, thisApi(), Flatten.Role.CAST_TARGET);
+        String declared = NamingCzar.jvmTypeDesc(NodeUtil.getExprType(x).unwrap(), thisApi(), Flatten.Role.CAST_TARGET);
+        if (!declared.equals(given)) InstantiatingClassloader.generalizedCastTo(mv, declared);
+        paramCount = savedParamCount;
+    }
+
+    private void callNativeWrapper(NativeOperation x, NativeHelper helper) {
+        addLineNumberInfo(x);
+        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.nativeWrapperClass(helper), helper.getMethod(),
+                           NativeTypes.wrapperSignature(helper));
     }
 
     private void emitFnApp(_RewriteFnApp x) {

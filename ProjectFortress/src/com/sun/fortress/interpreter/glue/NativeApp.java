@@ -14,6 +14,7 @@ package com.sun.fortress.interpreter.glue;
 import static com.sun.fortress.exceptions.InterpreterBug.bug;
 import static com.sun.fortress.exceptions.ProgramError.error;
 import static com.sun.fortress.exceptions.ProgramError.errorMsg;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.interpreter.evaluator.values.FValue;
 import com.sun.fortress.interpreter.evaluator.values.NativeConstructor;
 import com.sun.fortress.nodes.*;
@@ -178,7 +179,8 @@ public abstract class NativeApp implements Applicable {
      * so, return the corresponding native action.
      * Otherwise, return null.
      *
-     * Right now this does a naive pattern-match for the expression:
+     * It is either a native operation, whose string names a static
+     * method of a helper class (StaticNativeApp), or the expression
      *
      * builtinPrimitive("name.of.java.class.as.literal.String")
      *
@@ -206,28 +208,10 @@ public abstract class NativeApp implements Applicable {
         Option<Expr> optBody = NodeUtil.getBody(defn);
         if (optBody.isNone()) return defn;
         Expr body = optBody.unwrap();
-        Expr fn;
-        Expr arg;
-        if (body instanceof Juxt && ((Juxt) body).isTight()) {
-            List<Expr> juxts = ((Juxt) body).getExprs();
-            if (juxts.size() != 2) return defn;
-            fn = juxts.get(0);
-            arg = juxts.get(1);
-        } else if (body instanceof MathPrimary) {
-            MathPrimary mp = (MathPrimary) body;
-            List<MathItem> args = mp.getRest();
-            if (args.size() != 1) return defn;
-            fn = mp.getFront();
-            MathItem mi = args.get(0);
-            if (mi instanceof ExprMI) arg = ((ExprMI) mi).getExpr();
-            else return defn;
-        } else // (!(body instanceof TightJuxt || body instanceof MathPrimary))
-            return defn;
-        if (!(fn instanceof VarRef)) return defn;
-        if (!(arg instanceof StringLiteralExpr)) return defn;
-        Id name = ((VarRef) fn).getVarId();
-        if (!name.getText().equals("builtinPrimitive")) return defn;
-        String str = ((StringLiteralExpr) arg).getText();
+        NativeOperation operation = body instanceof NativeOperation ? (NativeOperation) body : null;
+        Option<String> named = operation == null ? NodeUtil.builtinPrimitiveString(body) : Option.some(operation.getText());
+        if (named.isNone()) return defn;
+        String str = named.unwrap();
         String own = OWN_OPERATIONS.get(str);
         if (own != null) str = own;
         else if (str.startsWith(ARRAY_HELPERS)) str = ARRAY_OPERATIONS + str.substring(ARRAY_HELPERS.length());
@@ -235,10 +219,10 @@ public abstract class NativeApp implements Applicable {
         synchronized (cache) {
             NativeApp res = cache.get(key);
             if (res != null) return res;
-            if (StaticNativeApp.isHelperString(str)) {
-                Object found = StaticNativeApp.find(str, defn, declarer);
-                if (found instanceof String) return bug(defn, (String) found);
-                res = new StaticNativeApp((java.lang.reflect.Method) found, defn);
+            if (operation != null && str.equals(operation.getText())) {
+                NativeTypes.Choice helper = StaticNativeApp.choose(operation, defn, declarer);
+                if (helper.refusal != null) return bug(defn, helper.refusal);
+                res = new StaticNativeApp(helper.method, defn);
                 res.init(defn, isFunctionalMethod);
                 cache.put(key, res);
                 return res;

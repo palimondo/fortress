@@ -1384,6 +1384,10 @@ public class ExprFactory {
                                  Option.<Type>none(), e_1, e_2);
     }
 
+    public static NativeOperation makeNativeOperation(Span span, String text, List<Expr> args) {
+        return new NativeOperation(NodeFactory.makeExprInfo(span, false, Option.<Type>none()), text, args);
+    }
+
     // For desugaring, marked as parenthesized.
     public static _RewriteFnApp make_RewriteFnApp(Span span, Expr e_1, Expr e_2) {
         return make_RewriteFnApp(span, true,
