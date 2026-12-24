@@ -1,0 +1,20 @@
+(* An overloaded name of two components, passed at a parameter of an arrow type, is the overloaded function: a call of the parameter runs the most specific declaration at its argument, as a call of the name does (source-code.tex, section "Cross-Component Overloading"). *)
+component CrossComponentDispatchValue
+import CrossDispTraits.{...}
+import CrossDispA.{ choose }
+import CrossDispB.{ choose }
+export Executable
+atS(g: S -> LeftResult, s: S): LeftResult = g(s)
+atT(g: T -> RightResult, t: T): RightResult = g(t)
+word(x: Any): String = typecase x of
+    BothResult => "both"
+    LeftResult => "left"
+    RightResult => "right"
+  end
+run(): () = do
+  assert(word(choose(Vo)), "both", "the call at V")
+  assert(word(atS(choose, Vo)), "both", "the value at S -> LeftResult, called at V")
+  assert(word(atT(choose, Vo)), "both", "the value at T -> RightResult, called at V")
+  println("PASS")
+end
+end

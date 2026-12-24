@@ -1238,9 +1238,18 @@ members.get(0) + "\n" +
         return principalMember != null;
     }
 
-    /** Whether this set has a principal member, one of members. */
-    public boolean isPrincipalAmong(java.util.Collection<TaggedFunctionName> members) {
-        return principalMember != null && members.contains(principalMember);
+    /**
+     * The entry of the dispatch method that members, some of this set's, have as one function: the
+     * one that this set, or a subset of it, has at the member that is less specific than each
+     * other one.  It dispatches among whatever else of this set is more specific than that member
+     * too, as a call of the member does.  Null where there is no such member, or nothing below it.
+     */
+    public Entry entryAmong(java.util.Collection<TaggedFunctionName> members, List<StaticArg> at) {
+        for (OverloadSet s : getOverloadSubsets().values())
+            if (s.principalMember != null && members.contains(s.principalMember)
+                && s.lessSpecificThanSoFar.containsAll(members))
+                return s.entry(at);
+        return null;
     }
 
     /**

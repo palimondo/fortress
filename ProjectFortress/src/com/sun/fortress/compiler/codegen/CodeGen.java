@@ -5028,16 +5028,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (STypesUtil.staticArgsMatchStaticParams(Lists.toList(sargs), Lists.toList(f.getF().staticParameters()), typeAnalyzer)
                     && sigs.contains(entryAt(f, sargs).signature()))
                     members.add(f);
+            OverloadSet among = named.sets.get(count);
             for (OverloadSet.TaggedFunctionName f : members) {
                 if (entryAt(f, sargs).signature().equals(takenSig)) {
-                    calledEntry(f, sargs).pushClosure(mv);
+                    memberValue(among, Collections.singletonList(f), sargs).pushClosure(mv);
                     return;
                 }
             }
             if (members.isEmpty() || open) continue;
-            OverloadSet among = named.sets.get(count);
-            Entry function = members.size() == 1 ? calledEntry(members.get(0), sargs)
-                : among.isPrincipalAmong(members) ? among.entry(sargs.isEmpty() ? null : sargs) : null;
+            Entry function = memberValue(among, members, sargs);
             if (function == null)
                 throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
                               "where no declaration of " + count + " parameters is less specific than each other one");
@@ -5053,6 +5052,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             functions.values().iterator().next().pushClosure(mv);
         else
             overloadedFunction(x, functions);
+    }
+
+    /*
+     * The function that the declarations members are at the static arguments sargs: the dispatch
+     * among them, which the set among of their number of parameters writes, else the one member's
+     * entry, else null.
+     */
+    private Entry memberValue(OverloadSet among, List<OverloadSet.TaggedFunctionName> members, List<StaticArg> sargs) {
+        Entry dispatch = among == null ? null : among.entryAmong(members, sargs.isEmpty() ? null : sargs);
+        return dispatch != null || members.size() != 1 ? dispatch : calledEntry(members.get(0), sargs);
     }
 
     /* The declaration that the reference x names alone, with the api or component that holds it;
