@@ -16,7 +16,9 @@ import java.util.concurrent.Callable;
 
 public class FortressTaskRunner extends ForkJoinWorkerThread {
 
-    public volatile BaseTask task;
+    /* The task that this thread runs, which only BaseTask sets: compute round a task's
+       body, and enterArmInLine and leaveArmInLine round an arm that has no task. */
+    volatile BaseTask task;
     private int retries;
     private long elapsedTime = 0;
     private static long startTime = System.currentTimeMillis();
@@ -95,15 +97,9 @@ public class FortressTaskRunner extends ForkJoinWorkerThread {
         return runner.task;
     }
 
-    public void setTask(BaseTask t) {
+    void setTask(BaseTask t) {
         task = t;
     }
-
-    public static void setCurrentTask(BaseTask task) {
-        FortressTaskRunner runner = (FortressTaskRunner) Thread.currentThread();
-        runner.setTask(task);
-    }
-
 
     public FortressTaskRunner(FortressTaskRunnerGroup group) {
         super(group);

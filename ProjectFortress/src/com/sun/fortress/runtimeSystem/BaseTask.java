@@ -110,24 +110,60 @@ public abstract class BaseTask extends FortressExecutable {
         return dotProduct;
     }
 
-    /* For a group of arms that completes abruptly: waits for this arm
-     * where it was forked, and takes what it threw.  An arm that was never
-     * forked is not run.  The current task is saved and restored around the
-     * join, as joinOrRun does. */
-    public final void joinIfForked() {
-        if (actuallyForked == UNFORKED) return;
+    /* Keeps in a transaction that begins the place that this task has now: the
+     * gamma that it last gave a child, and the dot product that it last gave a
+     * draw. */
+    private void keepPlace(Transaction begun) {
+        begun.gammaAtStart = this.gamma;
+        begun.dotProductAtStart = this.dotProduct;
+    }
+
+    /* Puts this task back in the place that it had when the abandoned
+     * transaction began, so that the evaluation that starts again draws, and
+     * numbers the tasks that it makes, as an evaluation that runs once does,
+     * and so does the code after it.  Every effect of an abandoned evaluation
+     * is discarded (Specification/basic/expressions/atomic.tex, section "Atomic
+     * Expressions"), and a draw depends on its place, not on how often a
+     * conflict made its block start again. */
+    private void returnToPlace(Transaction abandoned) {
+        this.gamma = abandoned.gammaAtStart;
+        this.dotProduct = abandoned.dotProductAtStart;
+    }
+
+    /* What the task does: for a generated task, the code of its arm; for a
+     * program, its run(). */
+    protected abstract void body();
+
+    /* Runs the task.  While its body runs, the task is the current task of the
+     * thread that runs it, through which the code reaches the transaction, the
+     * draws of DeterministicRandom and the parent of each new task.  However
+     * the body ends, the thread's current task is then the one from before.  So
+     * a thread that runs other tasks while it waits for one, as a join does,
+     * still has its own current task after the wait.  A thread that is no
+     * worker of the compiled pool has no current task.  The field is put back
+     * without a call: where the stack had no room for the body's call, it has
+     * none for another. */
+    public final void compute() {
         Thread thread = Thread.currentThread();
         if (thread instanceof FortressTaskRunner) {
             FortressTaskRunner ftr = (FortressTaskRunner) thread;
-            BaseTask saved = ftr.task();
+            BaseTask saved = ftr.task;
+            ftr.task = this;
             try {
-                this.quietlyJoin();
+                body();
             } finally {
-                ftr.setTask(saved);
+                ftr.task = saved;
             }
         } else {
-            this.quietlyJoin();
+            body();
         }
+    }
+
+    /* For a group of arms that completes abruptly: waits for this arm
+     * where it was forked, and takes what it threw.  An arm that was never
+     * forked is not run. */
+    public final void joinIfForked() {
+        if (actuallyForked != UNFORKED) this.quietlyJoin();
     }
 
     /* For a group of arms that an error of the JVM itself leaves, as a
@@ -203,7 +239,7 @@ public abstract class BaseTask extends FortressExecutable {
             return taskClass;
         }
 
-        public void compute() {
+        protected void body() {
             throw new IllegalStateException("The stand-in of an arm in line is never run as a task");
         }
     }
@@ -245,7 +281,7 @@ public abstract class BaseTask extends FortressExecutable {
     }
 
     /* Ends an arm that ran in line, by any way out: the task that was current is current
-     * again, as joinOrRun restores it round an arm that it runs. */
+     * again, as compute restores it round a task's body. */
     public static void leaveArmInLine(BaseTask saved) {
         FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
         ftr.popArmInLine();
@@ -265,51 +301,12 @@ public abstract class BaseTask extends FortressExecutable {
     public final void joinOrRun() {
         // Emphasize common UNFORKED case.
         if (actuallyForked == UNFORKED) {
-            // A generated compute() points the worker's current-task field at
-            // its own task and never restores it; run inline, the task would
-            // stay the current one for the rest of the joiner's code, so that
-            // a draw of DeterministicRandom there advanced the finished
-            // task's pedigree, and a task made there took it as its parent.
-            // Save and restore the field round the run, as round the join below.
-            Thread thread = Thread.currentThread();
-            if (thread instanceof FortressTaskRunner) {
-                FortressTaskRunner ftr = (FortressTaskRunner) thread;
-                BaseTask saved = ftr.task();
-                try {
-                    this.compute();
-                } finally {
-                    ftr.setTask(saved);
-                }
-            } else {
-                this.compute();
-            }
+            this.compute();
         } else {
             // java.util.concurrent has no helpJoin(); its join() already
             // helps by running queued subtasks when called from a worker
             // thread, so FORTRESS_HELP_JOIN (useHelpJoin) is now a no-op.
-            //
-            // That helping breaks an invariant jsr166y's blocking join
-            // preserved: generated compute() bodies point the worker's
-            // current-task field at themselves (BaseTask.setTask) and never
-            // restore it, and the transaction statics below resolve the
-            // current transaction through that field.  A task run on this
-            // thread while join() helps leaves the field pointing at an
-            // unrelated task, corrupting transaction state in the joiner's
-            // continuation.  Save and restore the field across join(),
-            // mirroring Evaluator's setCurrentTask(currentTask) after
-            // TupleTask.invokeAll on the interpreter side.
-            Thread thread = Thread.currentThread();
-            if (thread instanceof FortressTaskRunner) {
-                FortressTaskRunner ftr = (FortressTaskRunner) thread;
-                BaseTask saved = ftr.task();
-                try {
-                    this.join();
-                } finally {
-                    ftr.setTask(saved);
-                }
-            } else {
-                this.join();
-            }
+            this.join();
         }
     }
 
@@ -320,6 +317,7 @@ public abstract class BaseTask extends FortressExecutable {
 
         Transaction transaction = Transaction.TXBegin(currentTask.transaction());
         if (debug) debug("Start transaction ftr = " + ftr + " current action = " + currentTask + " trans = " + transaction);
+        currentTask.keepPlace(transaction);
         currentTask.setTransaction(transaction);
     }
 
@@ -375,12 +373,6 @@ public abstract class BaseTask extends FortressExecutable {
         return getCurrentTransaction() != null;
     }
 
-    public static void setTask(BaseTask t) {
-        FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
-        if (debug) debug("setTask: ftr = " + ftr + " task = " + t);
-        ftr.setTask(t);
-    }
-
     Transaction transaction() {
         return transaction;
     }
@@ -403,7 +395,9 @@ public abstract class BaseTask extends FortressExecutable {
      * LabelExit, keeps the block's writes (Specification/basic/expressions/atomic.tex, section
      * "Atomic Expressions"): the transaction commits, as at a normal end, and a commit that fails
      * is such an abort.  Any other exception discards them; a nested transaction first hands the
-     * reads on which that exception was thrown to its parent (Transaction.TXLeave).
+     * reads on which that exception was thrown to its parent (Transaction.TXLeave).  An abort of any
+     * of these kinds abandons the block's evaluation, and the task goes back to its place in the
+     * pedigree; an exit and an exception complete it, and keep what it drew.
      */
     public static void leaveTransaction(Throwable t) {
         FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
@@ -428,6 +422,7 @@ public abstract class BaseTask extends FortressExecutable {
             }
         }
         if (t instanceof TransactionAbortException) {
+            currentTask.returnToPlace(transaction);
             Transaction named = ((TransactionAbortException) t).transaction();
             if (named == null || named == transaction || transaction.getParent() == null)
                 return;

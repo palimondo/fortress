@@ -111,8 +111,7 @@ public abstract class FortressExecutable extends RecursiveAction {
         FortressTaskRunnerGroup pool = new FortressTaskRunnerGroup(1);
         try {
             pool.invoke(new BaseTask() {
-                public void compute() {
-                    BaseTask.setTask(this);
+                protected void body() {
                     try {
                         for (String name : names) {
                             Class<?> c = Class.forName(name, true, loader);
