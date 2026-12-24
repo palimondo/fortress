@@ -142,5 +142,5 @@ Two messages look like a skipped step, but usually show a defect:
 More facts help you read a run:
 
 - If you delete or overwrite a component's jar, the next compile or link of that component makes it again. If a library jar is missing, `link` the program: `compile` does not make it.
-- To find why an entry was made again, `diff` its `.fingerprint` file with the old entry's, which stays beside it in the cache. The lines that differ name what changed. `-Dfortress.astio.logfile=<file>` in `JAVA_FLAGS` logs each syntax tree that a command reads (`R`) and writes (`W`).
+- To find why a compile or walk made a new entry for a component, `diff` the `.fingerprint` files of its two newest entries in that cache. What changed is in the lines that differ. To see which syntax trees a command reused and which it made, add `-Dfortress.astio.logfile=<file>` to `JAVA_FLAGS`: `R` marks a tree that it read, `W` one that it wrote.
 - A compile or link that fails, of a library component or of a program, leaves the last good code in place. Runs use that code, with no warning, until you fix the error and compile again.

@@ -7,7 +7,7 @@ Process engineering measures what the work costs and how long it takes, and test
 - Each batch's spend by stage is in `explorations/coordinator/postmortem-2026-09-29/characterization.md`, and by role in `process-engineering/README.md` beside it. Each batch record holds its own.
 - For the tokens and calls of a span, a worker or a run, use `workbench.py` ("Finding out what happened", below). `explorations/coordinator/tools/turn-spend.py` lists for each turn what the curator's messages, the reports, the check-ins and each tool added to the coordinating session's context; with `--short` it prints one line for each turn. `explorations/coordinator/tools/transcript-study/README.md` says how to split a batch's tokens by role and by kind of work.
 - Estimate a boot from the files' sizes: a read costs one token per 2.5 to 3 bytes. `/context` shows what the last call held.
-- To compare what two models or two ways of reading cost, weigh the tokens by each model's list price, and give a ratio. By the curator's rule of thumb, the subscription's limits count a model's tokens in the ratio of the list prices, so raw numbers mislead. To check the ratio, ask the curator to read the usage panel over a window with each model.
+- To compare what two models cost, or two ways to do the same work, weigh the tokens by each model's list prices (the `claude-api` skill). Give the curator the ratio. As a rule of thumb, the subscription's limits count tokens in the ratio of these prices, so a plain count of tokens misleads. To check the ratio, ask the curator to read the usage panel before and after a stretch of work with each model.
 - If an iteration of the work waits long on something, find the cause and fix it.
 - Keep a test of a process change small, and run it on the records at hand. Design no elaborate evaluation.
 - If you compare two workflows, compare what each run found, not only what it cost. Check first that the batch represents the workload: the specification, the checker, the interpreter and the library.
@@ -25,7 +25,7 @@ Process engineering measures what the work costs and how long it takes, and test
     $W --hand 16e74bff --grep POSITIONS       what the coordinator had read, loaded and searched in that context by then
     $W --sum 2026-12-22 --by tool             the coordinator's own tokens (input, written, cached, output) and tool calls, also by model, day or context
     $W --sum 2026-12-22 --by worker           the same for the workers, by their kind, model and effort
-    $W --workers 2026-12-22                   a line for each worker: its ID, tokens, tool calls, start and end
+    $W --workers 2026-12-22                   a line for each worker: its ID, description, tokens, tool calls, start and end
     $W --inside a18717b01acbdde99 --short     what one worker, by its ID, or one run (wf_...) did
 
 - If you need a number that the script does not print, compute it from the script's data. `--rows` prints the lines of a span, in the transcript's own fields, for `jq`, and `--workers` the workers, one object a line. If a second study needs the same number, add it to the script, with a test in `test_workbench.py` beside it.
