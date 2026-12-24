@@ -87,6 +87,8 @@ put(L + 'class-check/fast-compiler/answer', KNOWN + KNOWN)
 rc, out = step('suites')
 check(rc == 0 and 'CHECKED\tfast-compiler\t1,234 classes\tnew 0\tknown R-1 2\n' in out, 'run again when testSystem has deleted test-caches: it reads the folders that it kept; and a known finding is told, not red', rc, out)
 
+tracks()
+shutil.rmtree(at(C + 'fast-compiler'))
 folder(C + 'fast-compiler', PRELUDE, 'Compiled2', answer=KNOWN + GONE + GONE)
 put(L + 'onelib-jars/answer', GONE)
 rc, out = step('suites')
@@ -97,14 +99,13 @@ rc, out = step('suites')
 check(rc == 1 and out.count('NEW\t') == 41 and 'NEW\tand 6 more findings' in out, 'forty findings are named, and the rest counted', rc, out)
 
 folder(L + 'onelib-jars', ONE)
-shutil.rmtree(at(L + 'class-check'))
 tracks()
-shutil.rmtree(at(C + 'fast-library'))
+shutil.rmtree(at(C + 'fast-library'))           # which the testFast before left, and is not read in its place
 os.remove(at(C + 'fast-othercompiler/bytecode_cache/Other1.jar'))
 put(C + 'fast-compiler/dies', '')
 put(C + 'fast-onelibrary/empty', '')
 rc, out = step('suites')
-check(rc == 1 and out.count('NOT CHECKED\t') == 4 and out.count('no program in') == 2 and 'fast-compiler\tlink-check: it stopped' in out and 'fast-onelibrary\tNOTHING READ' in out,
+check(rc == 1 and out.count('NOT CHECKED\t') == 4 and out.count('testFast left no program in') == 2 and 'fast-compiler\tlink-check: it stopped' in out and 'fast-onelibrary\tNOTHING READ' in out,
       'red too: a track that is missing, one that holds the library alone, a check that fails, and one that reads nothing', rc, out)
 shutil.rmtree(at(L + 'onelib-jars'))
 check('NOT CHECKED\tone-library\tno fortress.FortressLibrary.jar in' in step('suites')[1], 'and a library that is not there')
