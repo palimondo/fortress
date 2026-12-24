@@ -1,5 +1,4 @@
 import java.io.*;
-import java.lang.reflect.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
@@ -38,18 +37,6 @@ public class Repeat {
         return new String[] { "" + rc, said.toString().replaceAll("(?m)^\\s+at .*\\R?", "") };
     }
 
-    /** Before rung C the numbers of the opened types go on over the JVM: they start again here, as C starts them. */
-    private static void startOpened() throws Exception {
-        for (String[] x : new String[][] { { "Formula$", "openedSizes" }, { "staticenv.KindEnv$", "opened" } }) {
-            Class<?> c = Class.forName("com.sun.fortress.scala_src.typechecker." + x[0]);
-            Field f = c.getDeclaredField(x[1]);
-            f.setAccessible(true);
-            Object v = f.get(Modifier.isStatic(f.getModifiers()) ? null : c.getField("MODULE$").get(null));
-            if (v instanceof java.util.concurrent.atomic.AtomicInteger) ((java.util.concurrent.atomic.AtomicInteger) v).set(0);
-            else ((Map<?, ?>) v).clear();
-        }
-    }
-
     private static File[] entries(String component) {
         File[] es = CACHES.resolve("analyzed_cache").toFile().listFiles((d, n) -> n.startsWith(component + "-"));
         return es == null ? new File[0] : es;
@@ -60,13 +47,14 @@ public class Repeat {
         for (File e : entries(component)) e.delete();
         Path jar = CACHES.resolve("bytecode_cache").resolve(component + ".jar");
         Files.deleteIfExists(jar);
-        startOpened();
         Map<String, String> m = new TreeMap<>();
         String[] r = run(file);
         m.put(" rc", r[0]);
         m.put(" said", r[1]);
-        for (File e : entries(component))
-            if (e.isFile()) m.put("tree " + e.getName(), Files.readString(e.toPath(), StandardCharsets.ISO_8859_1));
+        for (File e : entries(component))   // the code is compared by its classes below: a jar, and the hash of it, hold the time
+            if (e.isFile() && !e.getName().endsWith(".jar"))
+                m.put("tree " + e.getName(), Files.readString(e.toPath(), StandardCharsets.ISO_8859_1)
+                                                  .replaceFirst("(?m)^content [0-9a-f]+$", ""));
         if (Files.exists(jar) && Files.size(jar) > 0)
             try (JarFile j = new JarFile(jar.toFile())) {
                 for (Enumeration<JarEntry> es = j.entries(); es.hasMoreElements(); ) {
