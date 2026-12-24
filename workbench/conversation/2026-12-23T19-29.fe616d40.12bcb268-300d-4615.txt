@@ -1,0 +1,165 @@
+§ curator 9498cfd2-e4de-873a 2026-12-23 19:28:38Z typed, read 19:29:28Z
+🥾🆙
+§ context 12bcb268-300d-4615 2026-12-23 19:29:28Z of session fe616d40, opened by a compaction by the curator
+§ work e4ce11ce-aa48-4431 2026-12-23 19:29:30Z 29s, 25 calls (Bash 20, Skill 2, Read 1, ToolSearch 1, ListAgents 1): Skill fortress-repo; Skill coordinator; Check serving model, clock and transcript backup; Read the record part of the coordinator skill [21K result]; Read the records part of the repo skill; Print the first slice of the facts for the boot [28K result]; Print slice 2 of the facts [28K result]; Print slice 3 of the facts [27K result]; Print slice 4 of the facts [27K result]; Print slice 5 of the facts [28K result]; Print slice 6 of the facts [28K result]; Print slice 7 of the facts [28K result]; Print slice 8 of the facts; Read coordinator/POSITIONS.md [166K result]; Read the boot note; Read the held list; Read the plan's first section, recent commits and index check; Read the delegating part; Read the batch part; Read the held list's section of today; Check the tree's state and read the manual's launch section; ToolSearch select:SendMessage,Monitor,PushNotification,TaskStop,ArtifactComments; Push main with its two mirrors; Size and headings of the batch record, and the two untracked reports; ListAgents
+§ report 02b17212-fa4c-47a8 2026-12-23 19:30:01Z from af6edbbbdeb51869c: The record stands and is pushed (`19ea783154`): `/home/user/fortress/explorations/coordinator/CLIMB-BATCH-44.md`. Places still open stand between `@@` signs: ru
+§ notice ad6c63c6-2418-468d 2026-12-23 19:30:01Z Agent "Plan climb batch 44, two runs" finished
+§ coordinator 2d0c4b35-4d52-4698 2026-12-23 19:30:01Z interim
+The boot is done and nothing was lost: all seven workers are still running. I'm reading the plan for climb batch 44 now.
+§ work 735d8047-8104-4c21 2026-12-23 19:30:02Z 1m32s, 8 calls (Bash 5, Read 1, SendMessage 1, Agent 1): Read coordinator/CLIMB-BATCH-44.md [31K result]; List the running Claude and Java processes; Read rung L's section and list worktrees with their sizes; SendMessage af6edbbbdeb51869c: Next: lists44.py and gen44.py; L goes out early; Agent general-purpose opus: Write the class-link check tool; Look at the older worktrees before freeing disk; See which processes use the older base builds; Remove the unneeded base build and see the workers' latest commits
+§ coordinator 9c4582fa-6556-450d 2026-12-23 19:31:40Z
+Boot is done. The plan for climb batch 44 is written, and the last pieces for its first run are being finished. I launch it after the rehearsal and the Fable review, on your go. I don't need anything from you.
+§ report 28d8fb30-7856-4d95 2026-12-23 19:35:39Z from af6edbbbdeb51869c: The generator for climb batch 44 is ready and pushed (`28bcf32b31`): `lists44.py`, `gen44.py` and `check44.js` in `/home/user/fortress/explorations/compile-ladd
+§ notice 78c6b0a9-b968-4ebb 2026-12-23 19:35:40Z Agent "Plan climb batch 44, two runs" finished
+§ notice 2d91e5be-ecab-44ec 2026-12-23 19:50:54Z Agent "Skill changes of the day, whole loop" finished
+§ report d194b2eb-89aa-4a53 2026-12-23 19:50:54Z from ad57efa6a9e39412c: The loop is done: the skills are on `main` and both pages are updated. **My fault first:** at about 19:55 UTC I started a Sonnet test session without `FORTRESS_
+§ work 818d5c9c-5145-4634 2026-12-23 19:51:03Z 52s, 8 calls (Bash 7, PushNotification 1): Check the serving model and find the push-held logic in the batch script; Run the transcript backup by hand and read its log; Read the script's rule for a held push; PushNotification The MODEL ALARM on your phone was false: a small test session set it off. This s; Make the script's result name untested code as a reason for a held push, and run its scenarios; Write the held skill-change report into the held list; Commit the script fix and the held list; Push main with its two mirrors
+§ coordinator 2a70d5d5-7288-4f6e 2026-12-23 19:51:56Z after notice
+The MODEL ALARM on your phone was false. A small test session set it off; this one runs on Opus 5.6.
+
+The work toward the launch goes on.
+§ notice d8c49d4b-62fd-428b 2026-12-23 19:56:46Z Agent "Trial of two repairs in the code generator" finished
+§ report d0111c93-743d-4f87 2026-12-23 19:56:46Z from af65083774b047386: Both repairs work: the five programs of R-1602 and R-1603 die on the base (`26837a83fe`) and pass on the change. Neighbouring compiled tests and microGPT's thre
+§ work 3e85453a-acc2-4956 2026-12-23 19:56:59Z 3s, 2 calls (SendMessage 2): SendMessage af65083774b047386: Land the report, add the rows, then five trials; SendMessage af6edbbbdeb51869c: Fill rung G from the trial's report
+§ report ac664ee0-f663-437e 2026-12-23 19:59:18Z from af6edbbbdeb51869c: G is filled from the probe's report and pushed (`4c883db658`). - **Section G:** it now has six kinds of programs. Cases 1 to 3 are the probe's six patches, and 
+§ notice faa67d93-ff9a-49fb 2026-12-23 19:59:19Z Agent "Plan climb batch 44, two runs" finished
+§ notice df9a3f05-207c-4da1 2026-12-23 20:08:17Z check-in
+§ work f4d7e26f-3bdf-4408 2026-12-23 20:08:18Z 10s, 4 calls (ReadNotifications 1, Bash 1, send_later 1, SendMessage 1): ReadNotifications; Read the clock, the disk and the backup's last line; send_later 50; SendMessage afc9fcd3b2510030f: Design chosen; the list of gaps first
+§ report f10ad2a9-352d-409c 2026-12-23 20:09:30Z from afc9fcd3b2510030f: The list for batch 44: what our repair does and the team's store does not, or does wrong; then the faults that both have. Two runs still go and can add an entry
+§ work 78c8f851-c276-4ec8 2026-12-23 20:09:49Z 23s, 4 calls (SendMessage 3, Bash 1): Read rung C's section and the ledger row on walk's second verdict; SendMessage a4dfd9ade39f9497c: Store chosen: two more patches before it lands; SendMessage a68fc94d21907bf9f: State, and two joints with the caches' store; SendMessage a2b7e3d7a24431d1f: State, and the patches on main
+§ report 1ed9a034-f606-4f91 2026-12-23 20:10:50Z from a2b7e3d7a24431d1f: All seven patches passed: 2,796 programs compared with main, 1,630 equal jars, the count stage's table and output equal, 86 programs audited. I stopped the byte
+§ report e7e2a57f-1949-4e77 2026-12-23 20:10:51Z from a68fc94d21907bf9f: Step 7 in one JVM: the proof is complete. All 496 programs give equal exit codes, messages, class files and trees in one JVM in both orders and in a JVM each. N
+§ work 2c646508-840c-4712 2026-12-23 20:10:54Z 35s, 5 calls (SendMessage 2, Bash 2, Workflow 1): SendMessage a2b7e3d7a24431d1f: Put the folder on main yourself; SendMessage a68fc94d21907bf9f: You are the rehearsal's worker too; Find the previous Fable review of a batch record and how it was launched; Search the tracked files and workflow scripts for earlier batch-record reviews; Workflow inline
+§ coordinator dff52993-8bd2-4c1a 2026-12-23 20:11:31Z after notice
+The plan of climb batch 44 is with its Fable reviewer now. In parallel, one worker puts the first run's finished pieces on one tree and tests them together. Then comes the launch.
+§ report 71ad5e27-a9d1-49f0 2026-12-23 20:21:56Z from a2b7e3d7a24431d1f: On main as `1e72a13ecd`: the folder `explorations/perf-probes/rational-compile/` with the seven patches, the report and its INDEX line. The seven applied in ord
+§ notice 440b0382-076a-44da 2026-12-23 20:22:06Z Agent "What the team says about = across types" finished
+§ report 890fa7ef-4d6e-4f20 2026-12-23 20:22:06Z from ac409b5571046e3c7: Item 714's ground is written, committed and pushed (`e227b4621b`): `/home/user/fortress/explorations/reviews/equality-across-types-2026-12-23.md`, three program
+§ work 2055a0bb-9d2f-469a 2026-12-23 20:22:22Z 3s, 2 calls (Workflow 1, SendMessage 1): Workflow inline; SendMessage ac409b5571046e3c7: File the two rows; correct item 714's ground
+§ notice fcad31a6-c1f3-4864 2026-12-23 20:29:53Z Dynamic workflow "One Fable 5.1 read of the record of climb batch 44 before its launch" completed
+§ work 15c4b0b8-0b33-4d48 2026-12-23 20:30:04Z 0s, 1 call (SendMessage 1): SendMessage af6edbbbdeb51869c: Bring the Fable review into the record
+§ notice 40d0842d-5feb-43f9 2026-12-23 20:34:21Z Dynamic workflow "One Fable 5.1 read of the study on = between two numbers that no type can hold" completed
+§ work 8a96fc1e-0332-4a2e 2026-12-23 20:34:35Z 0s, 1 call (SendMessage 1): SendMessage af6edbbbdeb51869c: The word on =: patch 8 goes in
+§ report d3ec1400-eaa4-4d3d 2026-12-23 20:35:16Z from a2b7e3d7a24431d1f: I made a mistake: I deleted other agents' files in the shared scratchpad `/tmp/claude-0/s/942566632896/scratchpad/`. At about 20:31 UTC I cleaned up with `rm -r
+§ work 0703368b-ec8a-4a7a 2026-12-23 20:35:21Z 41s, 13 calls (SendMessage 8, Bash 5): See what is left in the shared scratch folder; SendMessage aa993864a4bcc782d: Your scratch folder was emptied at 20:3x; SendMessage af65083774b047386: Scratch files deleted by mistake at 20:3x; SendMessage afc9fcd3b2510030f: Scratch files deleted by mistake at 20:3x; SendMessage a68fc94d21907bf9f: Scratch files deleted by mistake at 20:3x; SendMessage a4dfd9ade39f9497c: Scratch files deleted by mistake at 20:3x; SendMessage a2b7e3d7a24431d1f: Told them; no restoring; finish the report; List the scratch folder and what the skills say of scratch; SendMessage a2b7e3d7a24431d1f: One thing left: the count's CPU seconds, as a pair; Record the fault in the held list and note the points for the skill writer; Push main with its two mirrors; Read the first page of the checker's report; SendMessage af6edbbbdeb51869c: The checker's final report is on main
+§ report 6d75b395-7b90-4bd3 2026-12-23 20:35:36Z from a2b7e3d7a24431d1f: **A mistake that needs you first.** From 20:31 to 20:35 UTC my `rm -rf` ran over the scratchpad that all agents share. All entries whose names sort before `pgh`
+§ notice 3a789f6c-e365-4ace 2026-12-23 20:35:36Z Agent "Probe: why RationalTest compiles so slowly" is waiting on its own background work
+§ coordinator ed649deb-f9d7-429e 2026-12-23 20:36:05Z after notice
+Climb batch 44 is getting its last checks before the launch:
+
+- **Checker:** the speedup is finished. For `RationalTest`, the checker now takes 3 to 4 s in a fresh JVM, down from 25 to 31 s, and 0.9 s in a warm one.
+- **Fable review:** it found the plan sound. I took one weak step out of the second run and am bringing in the smaller fixes.
+- **Still running:** the test of all the first run's pieces together on one tree. I launch once it passes.
+§ report c2d383e5-9d74-4566 2026-12-23 20:38:26Z from a2b7e3d7a24431d1f: What my deletion took from the scratchpad: everything that sorted before `pgh`. I have no listing from before, so this is from the transcripts' tool calls: 907 
+§ notice 7e445553-20f5-4a1f 2026-12-23 20:41:17Z Agent "Design the caches from the team's design" finished
+§ report 70771dff-59f4-4822 2026-12-23 20:41:17Z from a4dfd9ade39f9497c: Patches 0007 and 0008 are done, committed and pushed (`9cf943d66f`), so the rehearsal can start. **Series:** eight patches in `/home/user/fortress/explorations/
+§ work c9ecc28c-a18e-4007 2026-12-23 20:41:22Z 2s, 2 calls (SendMessage 2): SendMessage a68fc94d21907bf9f: The store's eight patches are on main; SendMessage af6edbbbdeb51869c: The store has eight patches: three lines of section C
+§ notice fdb084ce-3d08-412c 2026-12-23 20:42:37Z Agent "Plan climb batch 44, two runs" finished
+§ report 5c129dd1-97bd-4005 2026-12-23 20:42:37Z from af6edbbbdeb51869c: The Fable review, the word on `=`, the checker's report and the store's eight patches are in `CLIMB-BATCH-44.md`, pushed as `cd811701c6` and `9764765b23`. The g
+§ work e0afee61-55eb-4fd5 2026-12-23 20:42:41Z 5s, 2 calls (Bash 1, SendMessage 1): Find the plan's lines on the caches and the next batch; SendMessage af6edbbbdeb51869c: PLAN: the planned batch's line and the caches' entry
+§ report 0f0c31fd-ced8-4cc7 2026-12-23 20:44:39Z from a68fc94d21907bf9f: Rehearsal of climb batch 44: the final tree is put together, and its clean build runs; the build and the test groups are not through yet. Tree `/home/user/fortr
+§ work f370f514-6caa-4d8e 2026-12-23 20:44:50Z 1s, 2 calls (SendMessage 1, Bash 1): SendMessage a68fc94d21907bf9f: Leave out what the gate runs; hand over early; See the machine's load and which jobs run at which priority
+§ report faba1031-f6df-400c 2026-12-23 20:45:24Z from af6edbbbdeb51869c: PLAN is brought to climb batch 44 and pushed as `a5effdfbbb`. Each of the ten lines that left or changed stands word for word in `PLAN-history.md`, under "Chang
+§ notice 930243c9-7a08-46e1 2026-12-23 20:45:26Z Agent "Plan climb batch 44, two runs" finished
+§ report 832141ab-2147-4451 2026-12-23 20:46:52Z from a2b7e3d7a24431d1f: The patches do not slow the library's check: the count stage's JVM took 186.6 s of CPU (user and system) with them and 201.3 s on main's build. I started the tw
+§ notice 8b33bb65-ceef-4784 2026-12-23 20:46:54Z Agent "Probe: why RationalTest compiles so slowly" finished
+§ work 419c4f68-88fd-4d59 2026-12-23 20:46:57Z 2m31s, 7 calls (Bash 6, SendMessage 1): SendMessage a68fc94d21907bf9f: One number for D's open place; ratprobe; Read how to set up a call for a build and the library build's header; Create the worktree of the batch's base and its build script; Build the batch's base from nothing, with both libraries; Look at three finished worktrees before removing them; Remove the finished worktrees and mend one path in the store's notes; Push main with its two mirrors
+§ report b84bbadd-bd40-4713 2026-12-23 20:47:02Z from a68fc94d21907bf9f: I no longer read `/home/user/fortress-ratprobe`: my tree has the patches from `main`, and main's class files I take from the last gate's folder (`tmp/gate-batch
+§ report 93083016-78ab-429b 2026-12-23 20:47:08Z from afc9fcd3b2510030f: The comparison is done and pushed to `main`, 392dea6a8c: /home/user/fortress/explorations/reviews/cache-designs-compared-2026-12-23/REPORT.md, with scripts and 
+§ notice 3fdcfc86-5c76-4206 2026-12-23 20:47:08Z Agent "Compare the two cache designs" finished
+§ coordinator 935ec69e-500e-49bd 2026-12-23 20:49:30Z after notice
+The comparison of the two cache designs is finished. The one you leaned toward, the team's, now also has the two things that only ours had. I'm building the starting tree for climb batch 44 while the combined test runs.
+§ notice ca64a16a-5504-4855 2026-12-23 20:50:44Z Background command "Remove the finished worktrees and mend one path in the store's notes" completed (exit code 0)
+§ work 38d2c7c5-3cb1-403f 2026-12-23 20:50:46Z 14s, 3 calls (Bash 2, Agent 1): Push the small fix and look at the base build; Check that the comparison's report is on main; Agent fork: Close out the reports whose workers ended
+§ work 05e2dc82-0f42-4a7f 2026-12-23 20:54:57Z 2s, 3 calls (ArtifactComments 3): ArtifactComments watch x3
+§ notice 7883c73c-21c1-42df 2026-12-23 20:55:22Z Agent "Close out the reports whose workers ended" finished
+§ notice a2f82e8a-34f0-4d2f 2026-12-23 20:59:20Z check-in
+§ work 16db6fec-daf3-4c9a 2026-12-23 20:59:21Z 7s, 4 calls (Bash 2, ReadNotifications 1, send_later 1): ReadNotifications; Read the clock, the disk, the backup and the base build's progress; send_later 50; See what loads the machine
+§ notice e5ebb56c-1090-4773 2026-12-23 21:06:30Z Agent "Plan climb batch 44, two runs" is working again: another agent (a68fc94d21907bf9f) sent it a message after it had stopped
+§ notice 08473960-2911-47a1 2026-12-23 21:08:03Z Background command "Build the batch's base from nothing, with both libraries" completed (exit code 0)
+§ work 230b4aa8-b869-44c9 2026-12-23 21:08:05Z 0s, 1 call (Bash 1): Read the base build's result and check that no code has changed since
+§ notice baf9bc9e-e390-4f87 2026-12-23 21:08:39Z Agent "Plan climb batch 44, two runs" finished
+§ report 40a5f59b-499f-434d 2026-12-23 21:08:39Z from af6edbbbdeb51869c: The rehearsal's texts are in run 1's sections of `CLIMB-BATCH-44.md`, pushed as `e409f060b4`. One open place is left, so the generator still refuses run 1 witho
+§ work 61a8e513-a986-47b8 2026-12-23 21:08:43Z 2s, 2 calls (Bash 1, get_session 1): Find how the agents' effort is checked before a launch; get_session
+§ notice 0f1d2107-f952-4f32 2026-12-23 21:10:11Z Agent "What the team says about = across types" finished
+§ report bb8f460c-7046-472e 2026-12-23 21:10:11Z from ac409b5571046e3c7: All three are done and pushed to `main` (`41e73dae79`, `fa0f616657`, `51a7cfcd12`). The third turned up a cost that my first report missed, and the Fable review
+§ work 5c2ba0f0-b729-42fe 2026-12-23 21:10:15Z 21s, 5 calls (Bash 5): Find the pointers to the review and read the study's head; Move the review into evidence, say what was chosen, and find the queue's item; Prove the generator with the new path and note the choice in the queue's item; Commit the choice on = and the moved review; Push, and look at the study's leftover folder [failed]
+§ notice c0d1fed7-0231-4402 2026-12-23 21:25:09Z Agent "Plan climb batch 44, two runs" is working again: another agent (a68fc94d21907bf9f) sent it a message after it had stopped
+§ notice 459fd56a-5eba-4dde 2026-12-23 21:25:45Z Agent "Trial of two repairs in the code generator" finished
+§ report 59717cfe-e61a-4fd1 2026-12-23 21:25:45Z from af65083774b047386: **All five trials work (W5, M1, E1, F1, A3), and no step needs a design or a judgement.** None changes a jar of the library. None refuses a library program or a
+§ work eecaf8f2-b984-4bb9 2026-12-23 21:25:54Z 1m22s, 4 calls (Bash 3, SendMessage 1): SendMessage af6edbbbdeb51869c: The five trials are in: run 2's sections; Look at the trial's worktree before removing it; Compare the trials' folder with main and remove the finished worktree; Generate run 1's block strictly and re-read the first page
+§ notice 269f200f-48e8-4a92 2026-12-23 21:29:24Z Agent "Plan climb batch 44, two runs" finished
+§ report b85f6463-d305-4fcc 2026-12-23 21:29:24Z from af6edbbbdeb51869c: Run 1 is ready from my side: the record has no open place, and its strict generator run and the scenarios pass with 0 problems. Run 2 passes strict too, with th
+§ work d358e815-780a-46f8 2026-12-23 21:29:33Z 55s, 6 calls (Bash 6): Splice run 1's block into the batch script and run its scenarios; Mark the batch as running on the revival page's state and in the boot note; Make the launch commit, move the base build to it and prove a trial seed; Push the launch commit with its two mirrors; Prove that the old code runs, remove the trial seed, and check the disk and the tree; Run the old code with the build's own JDK
+§ coordinator a02f769b-c317-477a 2026-12-23 21:30:31Z interim, after notice
+I'm launching the first run of climb batch 44 now.
+§ work cfc26f3c-a9a2-454c 2026-12-23 21:30:31Z 9s, 5 calls (send_later 3, Workflow 1, Bash 1): Workflow explorations/coordinator/climb-batch-workflow.js; Write the run's ID and the check-in into the batch's check-in file; send_later 2026-12-23T22:35:00Z; send_later 2026-12-23T23:20:00Z; send_later 2026-12-24T00:05:00Z
+§ coordinator 8e463bed-fff7-47a0 2026-12-23 21:30:49Z after notice
+The first run of climb batch 44 is running since 21:30 UTC (22:30 your time). It should take about 3 hours. The second run follows by itself and takes about 7. I need nothing from you.
+
+Two checks came first:
+- **Fable review:** it found the plan sound. One weak step left the batch.
+- **All four finished pieces on one tree:** this found one fault where two of them meet, and it's repaired. The gate's last step then passed all 496 programs there, in 16 minutes instead of 52.
+
+**Decided without you.** One word turns any of these round, also after the landing.
+1. **Caches:** the batch takes the team's design. The two things that only our repair had are now in it.
+2. **Linked programs:** a linked program keeps its library until you link or compile it again. That is the team's rule.
+3. **`n SEQV 7`** is `true` for a `ZZ64` 7, by your rule for numerals. One side effect: your own function that takes two `Any` values and prints them, called as `show(x, 7)` with an `RR64` `x`, prints `7.0` instead of `7`.
+4. **`=` between an integer and a float** that no type can hold together compares the exact values. The `ZZ64` 3 equals the `RR64` 3.0; today that is `false`.
+5. **Refusals:** 14 kinds of programs that the specification calls wrong are refused, also where they happen to run today. One more kind is refused because our compiler can't handle it yet. No line of microGPT changes.
+6. **Two interfaces** may both declare `area` if two functions serve them. One function for both is refused.
+7. **Checker:** the one-second target for `RationalTest` is met in a JVM that is already warm (0.9 s), but not in a fresh one (3 to 4 s).
+
+**Deleted:**
+- **The team's code:** the parts that judged a cached result by its date. The store now does that by content.
+- **The team's tests:** none is lost.
+§ notice 018de123-398c-4805 2026-12-23 21:45:25Z Agent "Measure the gate's last step in queues" finished
+§ report cf6fcdc2-f246-414f 2026-12-23 21:45:25Z from a68fc94d21907bf9f: **Run 1 of climb batch 44 is ready from my side.** Patches, gather lines and report are on `main` (`aff641eef5`): `/home/user/fortress/explorations/coordinator/
+§ work 6054b5a0-4805-4a42 2026-12-23 21:45:29Z 15s, 3 calls (Bash 1, SendMessage 1, Agent 1): See what changed on main since the launch and the run's journal; SendMessage af65083774b047386: Fit run 2's finished patches onto run 1's tree; Agent fork: Close out the workflow study's report
+§ notice c29ed30f-3211-4de7 2026-12-23 21:46:50Z Agent "Close out the workflow study's report" finished
+§ work fc42c224-8872-4b15 2026-12-23 21:46:53Z 0s, 1 call (SendMessage 1): SendMessage aa993864a4bcc782d: The batch runs: commit your edits before its gather
+§ notice d718da0d-9c65-4265 2026-12-23 21:50:19Z check-in
+§ work f5fabd14-a7e3-42b4 2026-12-23 21:50:20Z 2s, 2 calls (ReadNotifications 1, Bash 1): ReadNotifications; Check the batch run, the machine, the backup and the tree
+§ notice 9ca38754-dfd1-4257 2026-12-23 21:54:22Z Agent "Write the class-link check tool" finished
+§ report 5f3783ac-e6f6-4c60 2026-12-23 21:54:22Z from aa993864a4bcc782d: **The tool is on `main` and pushed, commits `1b3822fadd` and `bce84fadd4`.** It is `explorations/coordinator/tools/link-check/`, with five new ledger rows. No f
+§ work a6d67b56-21ae-4efb 2026-12-23 21:54:29Z 0s, 1 call (Bash 1): Write down what the time between the two runs needs
+§ notice ed81f2b4-aa1e-480e 2026-12-23 22:35:25Z check-in
+§ work 11f727b3-6b04-4ba0 2026-12-23 22:35:27Z 9s, 4 calls (Bash 2, ReadNotifications 1, send_later 1): ReadNotifications; Check the batch run, the machine and the tree with one script; send_later 2026-12-24T00:50:00Z; Note the armed check-ins in the batch's file
+
+§ curator 2362562c-f411-8364 2026-12-23 22:39:58Z typed
+Back from Arrakis. Didn't fall asleep this (third) time :-)
+
+Did you finish all the investigations with final consolidated reports? (And did you previously consolidate scattered reports into less files? (This was one of the open things we worked on after batch 42) How many entries are in INDEX now?)
+§ work 8f8e0cbb-fd89-49e8 2026-12-23 22:40:02Z 5s, 3 calls (Bash 3): Count the index's entries over time and find the consolidation commits; Find what is on file about consolidating the index; Read the first page of the study on the index
+§ coordinator 9a1acef0-727b-4e21 2026-12-23 22:40:17Z
+Welcome back. Yes to both.
+
+**INDEX has 738 entries now.** It had 928 on the morning of 23 December.
+
+**Scattered reports:** I consolidated them early on 23 December, around 05:30 UTC (06:30 your time):
+- About 190 lines left INDEX. They were for reports that only feed another report. Those reports moved into evidence folders and no text was lost.
+- For example, the consolidation of FACTS and POSITIONS now has one report, where INDEX had 32 other lines.
+- The start-up check now names any study that has three or more new reports. It finds none today.
+
+**Investigations:** every one has its final report on `main`, and none is left to close.
+- **One report each, inputs in evidence folders:** the week's review, the workflow study, the technical debt list, and `=` between different types.
+- **Checker:** one report, with the final numbers.
+- **Caches:** the comparison is the result. The older cache reports still have their own files and INDEX lines. Each now says on its first page which design was chosen.
+
+§ curator c007e1be-01d0-8b09 2026-12-23 22:43:36Z typed
+You're at 523K. Compact now?  Also… run 1 had only 3 rungs?! So we didn't take advantage of 4way parallelism? Why? Didn't you have any filler rungs?
+§ work 3e45ab40-d2f7-4457 2026-12-23 22:43:47Z 1m18s, 3 calls (Bash 1, ListAgents 1, Agent 1): See the run's stage and which files each rung of run 2 touches; ListAgents; Agent fork: Rewrite the boot note before a compaction
+§ coordinator 07dfa712-5a95-4343 2026-12-23 22:45:09Z
+Yes, compact now. The notes are written and pushed, and the run goes on through a compaction.
+
+**The three rungs: my mistake.** Run 1 was planned with four rungs. The fourth was the tool that finds compiled calls leading nowhere. It was finished on its own before the launch, so I took it out, and I didn't look for a filler to put in its place.
+
+Two rungs of run 2 would have fit, since they touch none of run 1's files:
+- **E:** the check of what a file exports.
+- **K:** small repairs to class loading, array creation and grammars.
+
+By my estimate that costs one round. Run 2 now has ten rungs, so three rounds on four lanes. With eight it would need two. The other eight could not have moved whole, because they change files that run 1 changes too.
+
+The fourth lane did get some use: a worker is fitting run 2's finished patches onto run 1's code, so that run 2 can start right after the landing. The four processors were also busy the whole time.
+
+I've noted the rule for the skill: when a rung leaves a planned run, look for a replacement before the launch.

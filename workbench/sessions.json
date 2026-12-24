@@ -1,0 +1,35 @@
+{
+ "left_out": [
+  {
+   "before": "2026-09-18T09:50",
+   "reason": "runs of the blinded microGPT experiments, which the curator started in this session",
+   "session": "fe616d40-a9c6-56d7-9da1-7168a172765d"
+  }
+ ],
+ "sessions": {
+  "024a3cb6-7c82-51f1-b298-6a3ebffe5719": [
+   "024a3cb6-7c82-51f1-b298-6a3ebffe5719"
+  ],
+  "bdff267d-67dc-5bb9-b970-8c3dfaa634b6": [
+   "bdff267d-67dc-5bb9-b970-8c3dfaa634b6"
+  ],
+  "fe616d40-a9c6-56d7-9da1-7168a172765d": [
+   "0271871b-a536-4906-9233-6d3e6a2b5d80",
+   "0c5c7bff-efde-4612-a225-f70d03bf049c",
+   "675d9774-8b90-4f55-ade1-363ac5cf6108",
+   "84609af7-a995-4755-b329-651e4fda2141",
+   "925d7fbd-f14c-4f3f-96c6-199d3c5d929f",
+   "a0569475-1264-446a-8898-9a37021330d0",
+   "a9188bda-1530-41e9-8469-f0c91a8d2920",
+   "be088109-9cc1-405f-8f1c-c867eca832cb",
+   "d1c8a60d-ba2e-4987-8c32-ee162712c17a",
+   "d6340245-852b-4c08-9705-90d628660394",
+   "dab27fdc-62dd-4280-b4c7-b1a337f58123",
+   "e565ca96-7661-4959-859b-8d30b8c390a8",
+   "ef29e048-af48-40a4-883b-59c529321360",
+   "f570dc96-606c-408e-a373-82203f13723b",
+   "fca83145-749f-4c04-8bc0-3990252cd358",
+   "fe616d40-a9c6-56d7-9da1-7168a172765d"
+  ]
+ }
+}

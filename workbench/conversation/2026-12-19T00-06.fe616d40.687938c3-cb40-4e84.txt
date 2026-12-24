@@ -1,0 +1,220 @@
+§ context 687938c3-cb40-4e84 2026-12-19 00:06:19Z of session fe616d40, opened by an automatic compaction
+§ work fec7f77f-8462-4b68 2026-12-19 00:06:21Z 15s, 8 calls (Bash 3, Skill 2, Read 2, ReadNotifications 1): ReadNotifications; Check serving model and current UTC time; Skill fortress-repo; Skill coordinator; Check transcript backup worktree and last log line; Read .claude/skills/coordinator/references/record.md [22K result]; Read .claude/skills/fortress-repo/references/records.md; Check git state against origin and process start times
+§ coordinator 2f8bf033-0046-4d3c 2026-12-19 00:06:39Z interim, after notice
+The VM restarted at 00:02 UTC (01:02 your time). I'm booting again and checking what the restart killed.
+§ work 116e01ce-d143-41ac 2026-12-19 00:06:40Z 36s, 7 calls (Bash 5, Skill 1, Read 1): Skill cloud-container; Read .claude/skills/cloud-container/references/stops.md; Run backup by hand, list worktrees and scratchpad; Print boot slice 1 of FACTS [28K result]; Print boot slice 2 of FACTS [28K result]; Print boot slice 3 of FACTS [27K result]; Print boot slice 4 of FACTS [27K result]
+§ coordinator 7a79f072-9867-494b 2026-12-19 00:07:17Z interim, after notice
+Still booting: reading the record after the restart. Then I'll check what the restart killed.
+§ work f476dbf7-2550-4fc5 2026-12-19 00:07:18Z 8s, 6 calls (Bash 4, Read 2): Print boot slice 5 of FACTS [28K result]; Print boot slice 6 of FACTS [28K result]; Print boot slice 7 of FACTS; Read coordinator/POSITIONS.md [126K result]; Read coordinator/POSITIONS.md [27K result]; Read PLAN first section and boot note [20K result]
+§ coordinator a001d2a8-5beb-4c38 2026-12-19 00:07:29Z interim, after notice
+Boot nearly done. Next: check the post-batch review that the restart killed, then resume run 1's landing steps.
+§ work cf5a42d5-a671-45ba 2026-12-19 00:07:30Z 15s, 7 calls (Bash 5, Read 2): Read git log, check-in file and held list; List sections of batch and delegating parts; Read .claude/skills/coordinator/references/batch.md; Read .claude/skills/coordinator/references/delegating.md; Check INDEX gaps, review file and subagent transcripts; Read header lines of notes missing from INDEX; Find where to insert new process-engineering lines in INDEX
+§ coordinator 3a8a3b5c-4156-43d6 2026-12-19 00:07:46Z interim, after notice
+Adding the ten missing INDEX lines, then resuming the post-batch review.
+§ work cd25a364-ad81-416e 2026-12-19 00:07:54Z 51s, 5 calls (Bash 5): Append ten INDEX lines and recheck; Commit the INDEX lines; Push main to the three refs; Inspect the killed post-batch reviewer's last steps; Check whether the reviewer's transcript still grows
+§ coordinator b174d1e9-ef22-4e71 2026-12-19 00:09:01Z after notice
+Boot done after the restart. The post-batch review of run 1 survived and is still writing; nothing else was running.
+§ notice 56eab1e6-6770-4355 2026-12-19 00:15:20Z Agent "Post-batch review of batch 42 run 1" finished
+§ report f087ff45-e577-4a25 2026-12-19 00:15:20Z from ad649d3c443b493d7: I wrote the post-batch review of climb batch 42, run 1, and pushed it. It is `/home/user/fortress/explorations/reviews/batch-42-review.md`, about 99K characters
+§ work da65f6db-e4b3-44b5 2026-12-19 00:15:23Z 22s, 6 calls (Bash 4, Read 1, Workflow 1): Size and headings of the record-landing README; Read coordinator/tools/record-landing/README.md; See earlier record-landing args and batch 42's folder; Workflow coordinator/tools/record-landing/record-landing.js; Record the landing run in the check-in file; Correct the landing run's launch time
+§ coordinator 45b71504-d8bc-40e9 2026-12-19 00:16:01Z after notice
+The post-batch review of run 1 is pushed. I launched the record-landing workflow, which brings the record and the worker skill in line with run 1. It takes about 1.5 to 2 hours. Planning run 2 starts once it ends.
+§ notice 66203ea0-5c74-4831 2026-12-19 00:50:17Z check-in
+§ work 10353220-1f42-442a 2026-12-19 00:50:18Z 2s, 2 calls (ReadNotifications 1, Bash 1): ReadNotifications; Check the record-landing run's journal
+§ notice dccaf07c-146b-4dab 2026-12-19 01:35:26Z check-in
+§ work 345e9ca5-bffe-454e 2026-12-19 01:35:27Z 28s, 11 calls (send_later 8, Bash 2, ReadNotifications 1): ReadNotifications; Check the record-landing run's progress; send_later 2026-12-19T02:20:00Z; send_later 2026-12-19T03:05:00Z; send_later 2026-12-19T03:50:00Z; send_later 2026-12-19T04:35:00Z; send_later 2026-12-19T05:20:00Z; send_later 2026-12-19T06:05:00Z; send_later 2026-12-19T06:50:00Z; send_later 2026-12-19T07:35:00Z; Record the new check-in series in the check-in file
+§ notice c1e2d0d4-dc50-4be6 2026-12-19 02:20:21Z check-in
+§ work 45887896-85c9-4813 2026-12-19 02:20:22Z 2s, 2 calls (ReadNotifications 1, Bash 1): ReadNotifications; Check the record-landing run's progress
+§ notice 9985053f-3a97-419d 2026-12-19 02:37:03Z Dynamic workflow "The record brought in line with a landed batch, in a worktree of its own: the evidence script and an Opus sort b
+§ work ae295941-0a15-41a7 2026-12-19 02:37:06Z 10s, 5 calls (Bash 5): Extract the landing workflow's result fields [failed]; Inspect the landing output file format; Parse the landing result's key fields; Read the landing's commits and diff.md; Inspect the uncommitted changes the workflow left
+§ coordinator 4eb5a6c7-6dd9-4557 2026-12-19 02:37:19Z interim, after notice
+Landing done. Committing three files the workflow left unstaged, then reviewing its result.
+§ work 189d9004-b022-41ad 2026-12-19 02:37:21Z 48s, 12 calls (Bash 12): Check who commits the regression quiz and page source; Commit the page source and regression quiz; Push main to the three refs; Look for new rules listed in the writer's reports; Read writer-2's open items, the orientation queue and tests-running.md:70; Headings of the batch 42 record; Read the batch record's curator sections on runs; Read the go, the runs and run 2 sections [25K result]; List plan-42 folder and scratchpad for planner briefs; Read the manifest tools' headers and find briefs; List the later headings of the batch record; Read the before-launch and before-each-later-run steps
+§ coordinator 2e8544ac-9d3f-41e8 2026-12-19 02:38:30Z interim, after notice
+Landing done and pushed. Now preparing run 2: a planner amends the batch record, and I build run 2's base meanwhile.
+§ work d45d26ec-28a7-4064 2026-12-19 02:38:31Z 33s, 6 calls (Bash 5, Agent 1): Find the manual's base-build instructions; Read the base-build commands and disk room; Read the library order and call setup; Create run 2's base-build worktree and start its build; Agent worker opus: Amend batch 42 record for run 2; Read the skill-rewrite method and skill-writer usage
+§ coordinator 1deaddc2-2ed9-4b35 2026-12-19 02:39:09Z interim, after notice
+I'm also sending the skill writer one small rule change from the landing: a worker who changes the checker also runs the one-library test track. Run 1's gate caught that miss late.
+§ work 78e92e48-4ca8-4e83 2026-12-19 02:39:17Z 50s, 5 calls (Bash 5): Write the skill writer's task and start a fresh writer; Check the writer and the base build are running; Check leftover worktrees for unpushed or uncommitted work; Remove run 1's leftover worktrees and the old base build; Note running work in the check-in file
+§ coordinator 265e48a1-f654-4140 2026-12-19 02:40:08Z after notice
+Run 1's record landing is finished and pushed. Three jobs are running now:
+- the planner, amending the batch record for run 2;
+- the build of run 2's base;
+- the skill writer, adding one rule from run 1: a worker who changes the checker also runs the one-library test track.
+
+Run 2's launch also waits for your yes on the test-first wording for the batch script.
+§ notice 9a44792b-8c7e-4336 2026-12-19 03:05:21Z check-in
+§ work b26238d8-0342-4f5a 2026-12-19 03:05:23Z 24s, 5 calls (Bash 4, ReadNotifications 1): ReadNotifications; Check writer, base build and commits; Verify base build state and read the cold-read brief; Locate the base builds' bytecode caches; Trial seed of the base build and old-code run
+§ coordinator 78ecd52b-44d3-4746 2026-12-19 03:05:50Z interim, after notice
+Run 2's base build is done and proven by a trial seed. Now a cold read of the skill writer's one-line change.
+§ work 1dbcc6f9-810a-4e5c 2026-12-19 03:05:54Z 0s, 1 call (Agent 1): Agent worker opus: Cold read of tests-running.md change
+§ notice d302610e-1bc1-4dad 2026-12-19 03:09:22Z Agent "Cold read of tests-running.md change" finished
+§ report 146cc04b-8e6a-4e6b 2026-12-19 03:09:22Z from a58b0dda28fd24300: The full report is at `/home/user/fortress/tmp/cold-read-c156.md`. I edited no file and committed nothing. **What I read:** base `083f4d17c3`, change `68a92f5fa
+§ work 1293477d-9b76-40a1 2026-12-19 03:09:29Z 59s, 4 calls (Bash 3, Agent 1): Resume the skill writer on the cold read's flags; List unpushed commits and working tree state; Push main to the three refs; Agent worker opus: Update fortress-repo changes page
+§ notice a9c988ea-aae1-4fd7 2026-12-19 03:14:07Z Agent "Amend batch 42 record for run 2" finished
+§ report 04053385-a749-435c 2026-12-19 03:14:07Z from a4f272ec271b81cbf: ## Run 2's amendment of climb batch 42: done and pushed The record is amended for run 2 and pushed. Two commits: `8dbefe357e`, which reached `origin/main` with 
+§ work e8444080-7c4d-4570 2026-12-19 03:14:21Z 1m28s, 5 calls (Bash 5): Find the earlier Fable read prompt and the last process start; Find the earlier Fable read prompt; Read the header of run 1's Fable read; Write the Fable read's prompt and a session id; Run the Fable 5.1 read of run 2's amendment
+§ report 28f8c7dc-ad65-4d5f 2026-12-19 03:14:52Z from a012c5ad3b436d74d: I updated the page of fortress-repo changes to **version 34** (version id 1797650055-0e62) at https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P. I published it 
+§ notice 2e2dbb0b-505e-4a0f 2026-12-19 03:14:52Z Agent "Update fortress-repo changes page" finished
+§ coordinator 9335e85d-4aa5-4ea8 2026-12-19 03:15:51Z interim, after notice
+Run 2's amendment is done. A Fable reader now checks it against the tree. Meanwhile I'm updating the review queue's "Needed by" lines that the amendment moved.
+§ work 48ca77ee-0a04-40ef 2026-12-19 03:15:52Z 29s, 9 calls (Bash 9): Find queue items needed by run 2's amendment; Name the items whose Needed by lines move; Move the Needed by lines to run 3's amendment; List the junction variants to clean up; Clean the junctions and run the queue check; Locate the queue check; Run the queue check against HEAD; Commit the queue edit; Push the queue commit
+§ coordinator 20457222-0e7a-4d5b 2026-12-19 03:16:25Z after notice
+The review queue is updated and pushed. The Fable reader is still checking run 2's amendment; its result comes back by itself.
+§ notice 4245c981-c933-426d 2026-12-19 03:37:49Z Background command "Run the Fable 5.1 read of run 2's amendment" completed (exit code 0)
+§ work 6b05e1d9-ef53-44ba 2026-12-19 03:37:51Z 27s, 4 calls (Bash 3, Agent 1): Read the Fable read's result; Read section 8 of the batch record; Agent worker opus: Prepare test-first script patches; Read the principle candidates on the held list
+§ coordinator 800cb04c-72af-45a9 2026-12-19 03:38:21Z after notice
+The Fable read of run 2's plan found nothing that holds the launch. A worker is preparing the test-first change to the batch script as two ready patches, one for each option. That way run 2 can launch soon after your answer.
+§ notice d4e66020-ca09-4a9f 2026-12-19 03:43:34Z Agent "Prepare test-first script patches" finished
+§ report 933f1ad6-2277-4368 2026-12-19 03:43:34Z from abd0cadd4793676f6: ## Patches for the test-first draft: both apply cleanly, the scenario check finds no problems, and one sentence in the patched script still contradicts P-102 I 
+§ work 7baea07a-6672-4a98 2026-12-19 03:43:54Z 0s, 1 call (SendMessage 1): SendMessage abd0cadd4793676f6: Revise draft with the missed passages
+§ coordinator 4522d1d5-b9dd-45cb 2026-12-19 03:43:55Z after notice
+The patch check found three more passages in the script that still contradict P-102. Your yes covers exact words, so the worker is adding them to the draft before you read it.
+§ notice b215877c-e3a9-45ac 2026-12-19 03:50:27Z check-in
+§ work 3f2b5c61-effe-4025 2026-12-19 03:50:28Z 0s, 1 call (ReadNotifications 1): ReadNotifications
+§ notice 71575578-22be-48b7 2026-12-19 03:50:56Z Agent "Prepare test-first script patches" finished
+§ report 7239a3a0-5bc5-41e1 2026-12-19 03:50:56Z from abd0cadd4793676f6: ## Draft revised, patches regenerated, record corrected, both commits pushed All four steps are done. Both patches pass `git apply --check`, the scenario check 
+§ work a8a094f4-16d7-4ca1 2026-12-19 03:51:02Z 2s, 3 calls (Bash 1, ToolSearch 1, PushNotification 1): Read the clock and the landing commit time; ToolSearch select:PushNotification; PushNotification Batch 42 run 1 landed and recorded; run 2 is planned and checked. Its launch wai
+§ coordinator 46b7ec48-dfb8-40a5 2026-12-19 03:51:09Z after notice
+Run 1 of batch 42 has landed, and its record landing finished at 02:36 UTC (03:36 your time). All eleven rungs landed. The gate passed after one repair: a revival test that rung D's new checker refusal made invalid was rewritten. The checker count and the distance are both 0.
+
+Run 2 is planned. It has nine rungs: the eight planned (K1, Q, G, S, B, W2, M1 and M2) and Z2, new from the run 1 review. A Fable reader checked the plan against the tree and found nothing that blocks the launch. Run 2's base is built.
+
+Run 2's launch waits on your answer to my question about the batch script's test-first wording: option 1 (the whole draft) or option 2 (without the six comments).
+
+The draft changed after I put that question. Checking the edited script found three more passages that still contradicted P-102, and they are added:
+- The reviewer of each rung will no longer count a guard test that passes before the change as a defect. Run 2 has such guards for K1.
+- One clause from your 17 December rule had been dropped by mistake: a test is needed only where nothing the build already runs catches the wrong outcome. It is restored.
+- One sentence of the repair step is reworded so it cannot be misread.
+
+The two options are unchanged, and the draft is here: [script-test-first-2026-12-18.md](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/script-test-first-2026-12-18.md). I still recommend option 1.
+§ notice a704e6cb-d0b2-472e 2026-12-19 04:35:37Z check-in
+§ work 15a3f96f-b948-4f23 2026-12-19 04:35:39Z 0s, 1 call (ReadNotifications 1): ReadNotifications
+§ notice 8359383b-2aa1-49be 2026-12-19 05:20:33Z check-in
+§ work c994fe5f-0409-48ab 2026-12-19 05:20:35Z 0s, 1 call (ReadNotifications 1): ReadNotifications
+§ notice cc5185c5-21a4-4aeb 2026-12-19 06:05:23Z check-in
+§ work 544bb3df-1c01-411e 2026-12-19 06:05:25Z 0s, 1 call (ReadNotifications 1): ReadNotifications
+
+§ curator 7e02d6f1-294a-8c9a 2026-12-19 06:08:31Z typed
+Hello.
+§ work 0011bfe3-5af1-4e36 2026-12-19 06:08:39Z 6s, 3 calls (Bash 3): Read the clock and the curator profile; Find the script ask's home and run 1's landed decisions; Read run 1's landed reserved points
+§ coordinator 53f87f1c-264c-493e 2026-12-19 06:09:04Z
+Good morning. It's 06:09 UTC, 07:09 your time. The session restarted at 00:02 UTC, I booted again, and nothing was lost.
+
+**Where we stand:**
+- **Goal:** finish the team's design, measured by microGPT compiled and fast. Batch 42 is the clean-up before the representation work.
+- **Phases:** 3 is done. 4 is done in spirit; moving the compiled tests onto the one library is in run 2. 5 is reached. 6 is live, and its representation program comes after batch 42.
+- **Run 1 of batch 42** landed at 23:37 UTC (00:37 your time), all eleven rungs. Checker count 0, distance 0. Its record landing finished at 02:36 UTC.
+- **Run 2** is planned, checked by Fable, and its base is built. It has nine rungs: K1, Q, G, S, B, W2, M1, M2, and Z2, new from run 1's review. It takes about 11 hours and runs through the platform's stop at about 13:00 UTC; a check-in resumes it.
+
+**Waiting on you:** the batch script's test-first wording, option 1 (the whole draft) or option 2 (without the six comments). Run 2 launches as soon as you answer. The draft gained three passages after I asked; my last message lists them. [The draft](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/script-test-first-2026-12-18.md). I recommend option 1.
+
+**POSITIONS, changed by the landing** ([commit](https://github.com/palimondo/fortress/commit/b0a65d68c1)):
+- P-102 (test first): its pointer to the skill is cut. The decision is unchanged.
+- P-151 (which `where` forms are built): the size conditions are added, from your words of 04:59 UTC on 18 December.
+- P-199 (class files at version 69) and P-200 (the frames registry): "today the compiler writes…" became past tense, since run 1 built both.
+- P-197 (type aliases) still says that both paths refuse an alias. Run 1 made that false. The landing held the fix, so I owe it.
+
+**Decisions that landed with run 1, at their defaults:**
+- `ℤ32` and the other double-struck aliases now run.
+- The class loader refuses a size outside its kind.
+- Task classes print as `task@0`.
+- A program without `run` but with its own `main()` no longer runs that `main`.
+- Two library and test declarations got the meets that the new load check asks for.
+- Review-queue items 682 and 683 (size conditions) and 701 (the loader's error type) landed at their defaults. They stay open for your word.
+
+**Skills:** the [fortress-repo changes page](https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P) is at version 34.
+- The landing's update is commits `8cbe2ccd3d` to `0f19b4a33a`.
+- A new rule: a worker who changes the checker also runs the one-library test track. Run 1's gate caught that miss late. Commits `68a92f5fa4` and `158614116f`.
+- I dropped no rule.
+
+§ curator b9f35364-ccc9-8e4e 2026-12-19 06:24:31Z typed
+I skimmed the draft and it is not human readable. What are you trying to achieve there? What are the options? (Can't find them in the draft)
+§ work e8235c76-d06e-41ba 2026-12-19 06:24:41Z 3s, 2 calls (Bash 2): List the draft's sections; Read the worker's and skeptic's key passages
+§ coordinator fe2956d7-5ef0-4378 2026-12-19 06:25:03Z
+You're right. The draft is written for applying the change, passage by passage with line numbers, not for reading. The options were only in my chat message. Here is the change in plain words.
+
+**What it's for.** The batch script's prompts tell each rung's worker and its skeptic, the reviewer that checks each rung, how to work. They should say what P-102 now says: the test comes first where a Fortress program can observe the goal, and no test is made up where none can.
+
+**What the script says today, and what changes:**
+- **Worker:** today it already writes no test for a pure clean-up, a rename or a move of tests. The change adds three things:
+  - The worker first states its goal.
+  - It judges by sense whether a program can observe that goal, not by a list of cases.
+  - Where no program can, its report says what shows the goal met.
+- **Skeptic:** today, any test that doesn't fail before the change counts as a defect. That includes a guard test that passes before and after on purpose. Run 1's rung C had five such guards, rung U was all such cases, and run 2's K1 has three. After the change:
+  - The test-first order is checked only for the test that observes the goal.
+  - A guard test that passes on both sides is no defect.
+  - A goal that a program could observe but that has no test becomes a defect.
+
+I overstated the risk in my first ask. The worker prompt already spares a clean-up like K1. The real gap is the skeptic's check. Run 1 ran on the old words, and its skeptics used sense on rung U.
+
+**The options:**
+1. Apply the change now, before run 2, with six code comments that no agent reads brought in line too.
+2. The same, but leave those six comments as they are.
+3. Launch run 2 on the script as it is, and apply option 1 after run 2 lands.
+
+**How they weigh.** Options 1 and 2 differ only in comments, so the agents behave the same under both. Option 3 launches with no change, as run 1 did, and leaves run 2's skeptics the same contradiction to settle by sense. The change is ready as a checked patch, so options 1 and 2 cost minutes.
+
+I recommend option 1.
+
+§ curator c877f5a1-99e7-8991 2026-12-19 06:29:06Z typed
+Apply the whole change now and launch run 2
+§ work d76d7451-584e-4872 2026-12-19 06:29:15Z 1m10s, 5 calls (Bash 5): Apply the whole test-first change and check the script; Commit the test-first change; Generate and check run 2's manifest block; Splice run 2's block and recheck the script; Commit the splice and push
+§ coordinator 8fc66f2c-8e37-4390 2026-12-19 06:30:28Z interim
+Change applied and the run 2 block spliced into the script. Now pinning the base build to the launch commit.
+§ work 22a78cac-d5c4-4479 2026-12-19 06:30:30Z 1m55s, 23 calls (send_later 17, Bash 3, delete_trigger 2, get_session 1): Check the base build needs no rebuild and move it to the base; get_session; delete_trigger x2; send_later 2026-12-19T06:35:00Z; send_later 2026-12-19T07:20:00Z; send_later 2026-12-19T08:05:00Z; send_later 2026-12-19T08:50:00Z; send_later 2026-12-19T09:35:00Z; send_later 2026-12-19T10:20:00Z; send_later 2026-12-19T11:05:00Z; send_later 2026-12-19T11:50:00Z; send_later 2026-12-19T12:35:00Z; send_later 2026-12-19T13:06:00Z; Record run 2's check-ins and wait out the rate limit; send_later 2026-12-19T13:50:00Z; send_later 2026-12-19T14:35:00Z; send_later 2026-12-19T15:20:00Z; send_later 2026-12-19T16:05:00Z; send_later 2026-12-19T16:50:00Z; send_later 2026-12-19T17:35:00Z; send_later 2026-12-19T18:20:00Z; Record the rest of run 2's check-ins
+§ coordinator baef4472-7ad6-4adf 2026-12-19 06:32:37Z
+Done:
+- **The test-first change** is applied, the whole draft (commit `b052d72a28`). The script's own check reports no problems.
+- **Run 2's plan** is in the script (commit `2350a5d511`). Its base build is pinned to that commit.
+- **Run 2 launches** from a scheduled check-in at 06:35 UTC (07:35 your time), so that no tap of yours on this turn can interrupt it.
+  - It has nine rungs and the planner's price is about 8.2M tokens written, 9.5M with the reserve, for 10 h 45 min to 11 h 45 min.
+  - It runs through the platform's stop at about 13:00 UTC. A check-in at 13:06 resumes it.
+  - Check-ins run every 45 minutes until 18:20.
+  - Effort is `xhigh` on Opus.
+
+**Principles still on the held list, for your review** (not an ask, and the launch doesn't wait on them). Each is my wording of your words. Review-queue item 694 asks whether such a list must reach POSITIONS before a launch.
+1. Fortress is built from the bits up: binary words are the base, and the number types add their meaning through types, with sizes in the types. Your words of 02:4x UTC on 18 December, which you wanted to judge rested.
+2. A conversion of the integer family exists at every width with the same meaning, or at none. 18 December, 01:48 and 01:59 UTC.
+3. Tests of one kind live as a family of cases in one file. A new case goes where similar tests live, nothing is duplicated, and a poorly named file is renamed for its family. 17 December, 02:30 UTC.
+4. Load-bearing structures are built to the team's whole specified design and measured. Either the design holds, or it is redesigned on measured facts. 17 December, 08:16 UTC.
+5. Benchmark programs with asserted values pin the path, so that workers can't take shortcuts. 14 December, about 07:5x UTC.
+6. Consolidate before complicating. Each decision the compiler makes lives in one place, and copies are merged, with behaviour kept, before new architecture lands on them. 14 December, about 07:5x UTC.
+7. A rung is briefed from a concrete design, prototyped, with its data decided, never from a vague aim. 13 December, 21:25 UTC.
+§ notice a8353a99-c653-495d 2026-12-19 06:35:30Z check-in
+§ work 784c2026-f5f8-4f28 2026-12-19 06:35:31Z 7s, 4 calls (Bash 2, ReadNotifications 1, Workflow 1): ReadNotifications; Check main and the base build before the launch; Workflow explorations/coordinator/climb-batch-workflow.js; Record run 2's ID and resume line
+§ notice d73fa2e2-be86-467e 2026-12-19 07:20:52Z check-in
+§ work 2e979ef8-2fb8-4289 2026-12-19 07:20:53Z 4s, 3 calls (Bash 2, ReadNotifications 1): ReadNotifications; Check run 2's journal progress; List the run's newest files
+
+§ curator e52a0ce1-356b-83a6 2026-12-19 07:31:45Z typed
+Should we come back now? And without having read the chat or our transcript of your messages while I was AFK, your automatic suggestion here is telling me to fix P197's 2 false sentences about aliases. What is that about? I'm not saying you should do it, I just haven't gotten to reading this, and I'm curious.
+§ coordinator b67ee8ec-5a73-4a70 2026-12-19 07:31:56Z
+**Coming back:** nothing needs you right now. Run 2 started at 06:35 UTC and is in its rung stage. Its landing should come at about 17:30 to 18:30 UTC (18:30 to 19:30 your time). That's the next point that needs you. The principles list in my last message can wait until you have time.
+
+**P-197 (type aliases):** the entry records your decision to build type aliases as the Working Draft defines them. It still has two sentences that describe the tree as it was before run 1:
+- "Today both paths refuse an alias at the index builder (R-18)."
+- "today both paths refuse `x: ℤ32 = 3`, 'ℤ32 is undefined'."
+
+Run 1's rung A built aliases, and the double-struck spellings such as `ℤ32`. So both sentences are now false.
+
+The record-landing workflow tried to cut them, but its own check held the edit back. The check holds any entry whose bold opening carries another entry's number, and P-197's opening says "with P-196's weighing". The fix would cut the two sentences and write that opening in words, "with the weighing of the specified types", without the number. Your decision doesn't change.
+
+The record's rules let me bring an entry in line with the tree without your yes, so I owe this edit. I'd make it and tell you the old and the new words.
+
+§ curator 72e066e0-3ec5-8b7b 2026-12-19 07:32:09Z typed
+Come back now = compact now
+§ work 5aea6b99-a254-4364 2026-12-19 07:32:27Z 1m15s, 9 calls (Bash 9): Save P-197's line and read record.py usage; Read record.py's usage; Write P-197's new line with the false sentences cut; Rewrite P-197 with record.py and check the record; Commit and push the P-197 fix; Write the skill writer's task for the readable-draft rule; Make the writer draft into a file, not the skill; Run a fresh skill writer on the readable-draft rule; Rewrite the boot note and push it
+§ coordinator 4b06ca98-3ec2-4226 2026-12-19 07:33:48Z
+Yes, you can compact now. The boot note is rewritten and pushed (`bffcbd1f2f`). Run 2 keeps running through a compaction, and its check-ins will wake the session.
+
+**P-197 is fixed** (`aa8922841b`). Your decision is unchanged.
+- **Opening, before:** "…as the Working Draft defines them, with P-196's weighing of the specified types, once a probe has tried an implementation."
+- **Opening, after:** "…with the weighing of the specified types, once…"
+- **Cut:** "Today both paths refuse an alias at the index builder (R-18)."
+- **Cut:** "today both paths refuse `x: ℤ32 = 3`, 'ℤ32 is undefined'"
+
+**One thing still running beside run 2:** the skill writer is drafting a rule from your point about the unreadable draft. A document put to you for a yes on its exact words will open with what the change does and the options, with the passage-by-passage words after. The rule changes how I put asks to you, so it waits for your yes. You'll see the exact words after a cold read, in chat and on the page of skill drafts.
+§ notice 98b3fe67-f2d9-447d 2026-12-19 07:34:43Z Background command "Run a fresh skill writer on the readable-draft rule" completed (exit code 0)
+§ work dbb4d3fb-d5bc-4b0c 2026-12-19 07:34:45Z 20s, 4 calls (Bash 3, Agent 1): Read the writer's report and check commits; Push the writer's draft commit; Agent worker opus: Cold read of readable-draft rule; Update the boot note's writer line and push
+§ coordinator 6449c0d2-de14-4261 2026-12-19 07:35:07Z after notice
+The skill writer finished. Its proposal is pushed (`89f6d43dc5`), and a cold read of it is running. The boot note says so (`985b7c26b4`), so a compaction now loses nothing.

@@ -1,0 +1,101 @@
+§ context 585b48c8-6d62-4035 2026-08-19 05:27:13Z of session bdff267d, opened by an automatic compaction
+§ work 5a301cab-46a6-4cf3 2026-08-19 05:27:19Z 0s, 1 call (Bash 1): Check testFast progress
+§ coordinator a7c51012-4a82-4f50 2026-08-19 05:27:26Z after notice
+`testFast` is still mid-run (deep in the compiler test suite, all results so far are OK or expected failures — zero unexpected failures). The background task will notify on completion; I'll finish the rung then: verify EXIT:0, update the plan doc and CLAUDE.md, commit, push, and fast-forward `main`.
+§ notice 6193d02f-a1f2-4d63 2026-08-19 05:37:16Z Background command "Gate step 3: ant testFast (full compiler suite)" completed (exit code 0)
+§ work e5244c0e-f5fe-4cc7 2026-08-19 05:37:25Z 6s, 2 calls (Bash 2): Check testFast final result; Check working tree state
+§ coordinator e698e707-afa6-4b17 2026-08-19 05:37:36Z interim, after notice
+Working tree is clean. Now updating the plan doc.
+§ work 178d153d-3c08-4455 2026-08-19 05:37:36Z 21s, 3 calls (Edit 2, Read 1): Read modernization-plan.md; Edit modernization-plan.md x2
+§ coordinator 67d51ea6-1b19-42af 2026-08-19 05:38:01Z interim, after notice
+Now CLAUDE.md's toolchain line:
+§ work a985c4a9-8fc5-4a27 2026-08-19 05:38:06Z 25s, 5 calls (Bash 2, Edit 1, ToolSearch 1, TaskUpdate 1): Edit CLAUDE.md; Commit docs update and push; Fast-forward main to the gated rung tip; ToolSearch select:TaskUpdate; TaskUpdate
+§ coordinator c22f01a9-acdf-48ee 2026-08-19 05:38:43Z interim, after notice
+Rung 7 is fully gated and `main` is fast-forwarded. Per the standing orders I'll kick off rung 8's evaluation (read-only survey) in the background while reporting.
+§ work 93a9f8fb-ba1c-4564 2026-08-19 05:38:56Z 2s, 1 call (Agent 1): Agent Explore: Survey Scala 2.13 migration cost
+§ coordinator af83edda-1ace-4cf1 2026-08-19 05:39:17Z after notice
+## Rung 7 complete: ASM 3.1 → 9.10.1, fully gated, `main` fast-forwarded
+
+**The gate is green on JDK 21:** `ant clean compileAll` (47s) → `ant testSystem` **382/0/0** (2m10s) → `ant testFast` **0 failures, BUILD SUCCESSFUL** (13m34s, full compiler suite). The compiler-path smoke test also passed end-to-end: the library chain and `hello.fss` compile and run through the ASM 9 pipeline ("Hello, World!"), exercising ManglingClassWriter, the native-interface adapters, and generic instantiation at runtime.
+
+**Pushed:** `2f1fdbf2e` (the 35-file rung commit) and `c24202857` (plan doc + CLAUDE.md marking rung 7 DONE); `main` fast-forwarded to `c24202857`.
+
+**⚠️ Original-tree edits to flag (per standing orders)** — all in `2f1fdbf2e`, full reasoning in its commit message:
+- **17 Java sources**: the codegen package (ManglingClassWriter restructured to a ClassVisitor delegating to an internal ClassWriter — ASM 9 made ClassWriter's visit methods final; CodeGenMethodVisitor, ManglingMethodVisitor, CodeGen, VarCodeGen), the asmbytecodeoptimizer package (ByteCode*Visitor, MethodInsn, with ASM constants fully qualified because Fortress's own `Opcodes` class shadows ASM's there), the nativeInterface adapters (FortressMethodAdapter now also drops JDK-11+ nest attributes via first-class ASM 9 events), and runtimeSystem (Instantiater, MethodInstantiater, InstantiatingClassloader).
+- **Build/tooling**: `build.xml` classpath, `bin/fortress_classpath`, `fortress.bat`, `debugOpt`, `runOptCollect`, `ProjectFortress/test`+`testText`, `.classpath`, `DOT_idea/libraries/asm.xml`, `THIRDPARTYLICENSEREADME.txt`.
+- **Vendored jars**: `asm-all-3.1.jar` + sources removed; asm/asm-util/asm-tree/asm-analysis 9.10.1 + sources added (SHA-1 verified against Maven Central). asm-commons wasn't needed.
+
+Notably, ~195 old 4-arg `visitMethodInsn` emit sites were deliberately left untouched — ASM 9's deprecated forwarder computes the interface flag identically — so the diff stays reviewable; only genuine visitor overrides were re-signed.
+
+This rung also **unblocks** (but doesn't change) raising `-source/-target` above 1.8 and emitting classfiles newer than V1_6 — both are now conventions, not constraints, which is the gateway to the bytecode-compiler work in project goal #4.
+
+**Next: rung 8 (Scala 2.13 evaluation).** I've started a background read-only survey of the ~75 `scala_src` files for 2.13 breakage (JavaConversions, collection-hierarchy changes, CanBuildFrom, etc.) and will bring you a cost/benefit recommendation when it completes — no source changes until then.
+§ notice 02efa45b-0983-41b8 2026-08-19 05:42:48Z Agent "Survey Scala 2.13 migration cost" finished
+§ coordinator 74cd59fd-6671-48fe 2026-08-19 05:43:21Z interim, after notice
+The survey came back unusually favorable — only ~7 files and ~20 edit sites of real source migration; the dominant cost is that Scala 2.13 removed the Ant `<scalac>` task, so `build.xml`'s two scalac invocations need rewriting. That's a bounded, well-understood cost, so per the standing approval I'm proceeding with rung 8 (still gated on the fully green suite, and everything happens on the working branch).
+
+First, verify the key facts myself: current Scala 2.13 versions on Maven Central, and whether `scala/tools/ant` is really gone from the 2.13 compiler jar.
+§ work cb740b89-0fc3-461b 2026-08-19 05:43:23Z 3s, 1 call (Bash 1): Check latest Scala 2.13 and parser-combinators versions on Maven Central
+§ coordinator 2bc73161-6c8b-4bc9 2026-08-19 05:43:35Z interim, after notice
+Scala 2.13.18 is the latest, and `scala-parser-combinators_2.13:1.1.2` exists (same version as currently vendored — minimal delta). Downloading the jars and checking the compiler for the Ant task:
+§ work d3fd05a5-4296-4224 2026-08-19 05:43:37Z 15s, 2 calls (Bash 2): Download Scala 2.13.18 jars from Maven Central; Verify SHA-1s and check for scala/tools/ant in 2.13 compiler jar
+§ coordinator 1e6d3f2a-c061-428f 2026-08-19 05:43:58Z interim, after notice
+Confirmed: SHA-1s all verified, and `scala/tools/ant` is entirely gone from the 2.13 compiler (38 entries in 2.12.20 → 0). The build.xml rewrite is required. Examining the current wiring:
+§ work a248411c-053e-4135 2026-08-19 05:43:58Z 1m07s, 6 calls (Bash 4, ToolSearch 1, TaskCreate 1): Find scala references in build.xml; ToolSearch select:TaskCreate; Read scalac-related build.xml sections; Survey verdict: ~7 files/~20 source edit sites (JavaConversions×5 files, mapValues×1, Iterable.iterator()×1); main cost is build.xml — scala.tools.ant removed in 2.13, rewrite two <scalac> calls as java scala.tools.nsc.Main with argfiles. Vendored jars: scala-library/compiler/reflect 2.13.18 + scala-parser-combinators_2.13-1.1.2 (SHA-1 verified, downloaded to scratchpad/scala213). Gate: clean compileAll → testSystem 382/0/0 → testFast 0 failures, then fast-forward main.; Check astgen generators dir for scala files and memory properties; Locate astgen generators source dir and classpaths
+§ coordinator 2e985933-80e3-449c 2026-08-19 05:45:48Z interim, after notice
+astgen source dir has no `.scala` files (the first `<scalac>` call compiles an empty set today). Verifying that, and finding all other references to the vendored Scala jars across the repo:
+§ work 6040d4da-b6ef-4e48 2026-08-19 05:45:49Z 9s, 3 calls (Bash 3): Verify astgen scala emptiness and find scala jar references; Show exact scala jar references in live scripts; Find where scala version vars are set in scripts [failed]
+§ coordinator df253bed-ee0a-4f5d 2026-08-19 05:46:15Z interim, after notice
+All references mapped. Now the source edits — reading the seven files' relevant sections:
+§ work 22608a38-13cc-4ed2 2026-08-19 05:46:17Z 5s, 2 calls (Bash 2): Read the four converter files; Read remaining edit sites
+§ coordinator 6ff87d8f-f47a-457f 2026-08-19 05:46:47Z interim, after notice
+Checking every `JavaConversions` occurrence repo-wide plus ASTGenHelper's import block, so the sweep is exhaustive:
+§ work 31d7f8a5-d3d0-4599 2026-08-19 05:46:49Z 3s, 2 calls (Bash 1, TaskUpdate 1): Exhaustive JavaConversions sweep and ASTGenHelper header; TaskUpdate
+§ coordinator 3f319e06-3de8-4503 2026-08-19 05:47:35Z interim, after notice
+Now making the edits. First the five converter files (mechanical `JavaConversions` → `scala.jdk.javaapi.CollectionConverters`):
+§ work 4400bad8-2479-4c8e 2026-08-19 05:47:38Z 11s, 2 calls (Bash 2): Swap JavaConversions for scala.jdk.javaapi.CollectionConverters in 5 files; Verify converter edits landed
+§ coordinator ab083212-9770-49e0 2026-08-19 05:47:54Z interim, after notice
+Now the two semantic edits — `mapValues` and `iterator()`:
+§ work 1ec27da3-9262-4d0d 2026-08-19 05:47:56Z 1s, 2 calls (Edit 2): Edit ProjectFortress/src/com/sun/fortress/scala_src/overloading/OverloadingChecker.sc; Edit ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TraitTable.scala
+§ coordinator a9037f56-fcc5-41e5 2026-08-19 05:48:03Z interim, after notice
+Source edits done. Now build.xml — checking for any other `<scalac` occurrences, then editing:
+§ work 809349f4-0698-42f8 2026-08-19 05:48:04Z 27s, 5 calls (Edit 4, Bash 1): Find all scalac references in build files; Edit build.xml x4
+§ coordinator 7b35c436-8280-48db 2026-08-19 05:48:36Z interim, after notice
+Now swapping the vendored jars:
+§ work 6e7a8ca5-45eb-4394 2026-08-19 05:48:39Z 21s, 3 calls (Bash 2, Edit 1): Vendor 2.13.18 jars, remove 2.12.20 set; Check license file first line; Edit ProjectFortress/third_party/scala/THIRDPARTYLICENSEREADME.txt
+§ coordinator 31979225-3dfb-4cbc 2026-08-19 05:49:08Z interim, after notice
+Now the scripts and IDE configs:
+§ work b87c58fb-1379-4a1a 2026-08-19 05:49:11Z 8s, 2 calls (Bash 1, Write 1): Bump Scala version in live scripts; Write DOT_idea/libraries/scala.xml
+§ coordinator 494fb729-94dc-459e 2026-08-19 05:49:29Z interim, after notice
+Now the first build attempt — expecting possible 2.13 strictness errors beyond the survey; running in background:
+§ work 52930e00-2e11-4133 2026-08-19 05:49:32Z 1s, 1 call (Bash 1): First Scala 2.13 build attempt
+§ coordinator 9463e9bd-150a-4253 2026-08-19 05:49:43Z after notice
+Build running in the background. While it runs I'll hold off on further tree changes (standing order: nothing touches `build/` or `build.xml` mid-build). Status so far on rung 8:
+
+- **Source edits done** (7 files): the five `JavaConversions` → `scala.jdk.javaapi.CollectionConverters` conversions, the `mapValues` → `.view.mapValues{…}.toMap` fix in OverloadingChecker, and the `iterator()` → `iterator` override fix in TraitTable.
+- **build.xml rewritten**: Scala 2.13.18 properties, taskdef removed, the joint-compile `<scalac>` replaced with a direct `scala.tools.nsc.Main` invocation via `@argfile` (the astGenerators `<scalac>` compiled zero files and was retired with an explanatory comment).
+- **Jars vendored**: 2.13.18 library/compiler/reflect + parser-combinators_2.13-1.1.2 (SHA-1 verified), 2.12.20 set removed, license README updated for the Apache-2.0 switch.
+- **Scripts bumped**: `fortress_classpath`, `debugOpt`, `runOptCollect`, `fortress.bat`, `test`/`testText`, IntelliJ `scala.xml`.
+
+I'll pick up when the first build attempt completes and iterate on whatever 2.13 errors surface.
+§ notice a03a6a27-78e6-4a3b 2026-08-19 05:49:46Z Background command "First Scala 2.13 build attempt" completed (exit code 0)
+§ work 32424a26-0b56-4e31 2026-08-19 05:49:52Z 0s, 1 call (Bash 1): Check what is uncommitted
+§ coordinator 368095d0-38cf-4ca3 2026-08-19 05:50:01Z interim, after notice
+The build finished — checking result, and restoring `global.map` (something deleted it; it's tracked and must stay):
+§ work 0c2ee061-e353-4fec 2026-08-19 05:50:03Z 8s, 2 calls (Bash 2): Restore global.map and check build result; Show the 4 compile errors
+§ coordinator bb661773-efca-47b2 2026-08-19 05:50:19Z interim, after notice
+Four errors, all `postfixOps` (a warning in 2.12, an error in 2.13). Fixing the sites directly rather than enabling the discouraged feature globally:
+§ work 6f08df82-30c0-47b0 2026-08-19 05:50:20Z 16s, 4 calls (Bash 3, Edit 1): Show the postfix sites; Edit ProjectFortress/src/com/sun/fortress/scala_src/useful/STypesUtil.scala; Fix postfix .r in TypeParser; List exact error lines
+§ coordinator 51ce4699-932b-492c 2026-08-19 05:50:39Z interim, after notice
+All four errors are covered. Rebuilding:
+§ work 27216ce5-f6bf-486d 2026-08-19 05:50:42Z 1s, 1 call (Bash 1): Second Scala 2.13 build attempt
+§ coordinator e585d343-2e5f-43f0 2026-08-19 05:50:52Z after notice
+Second build is running with the postfix fixes in. I'll commit the rung 8 work as soon as this compile attempt reports back (so the commit reflects a known compile state) — the notification will wake me momentarily.
+§ notice 8930ade2-b37f-438b 2026-08-19 05:51:20Z Background command "Second Scala 2.13 build attempt" completed (exit code 0)
+§ work 3e5199d6-c5f4-4803 2026-08-19 05:51:25Z 0s, 1 call (Bash 1): Check second build result
+§ coordinator 632e9495-4b72-49c7 2026-08-19 05:51:32Z interim, after notice
+Build successful — Scala 2.13.18 compiles the whole tree. Quick smoke tests before committing, with caches wiped first:
+§ work 766c354e-9aa3-41c8 2026-08-19 05:51:33Z 2m26s, 2 calls (Bash 2): Interpreter smoke test on Scala 2.13 build; Compiler-path smoke test through Scala 2.13 build [failed]
+§ coordinator 5016c93d-6471-4ccc 2026-08-19 05:54:06Z interim, after notice
+The library chain takes several minutes — rerunning in background with adequate time:
+§ work d4a490a5-98f3-45ed 2026-08-19 05:54:10Z 1s, 1 call (Bash 1): Compiler-path smoke test in background

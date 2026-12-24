@@ -1,0 +1,795 @@
+§ report 07553176-ef9f-45b4 2026-12-23 07:57:40Z from a0372efb5c9f50086: File: /tmp/claude-0/s/942566632896/scratchpad/token-study/existing-evidence.md About 70 files and 38 of his typed messages. Most is in: rev/batch-*-review.md (e
+§ notice 0ec438b4-9059-4db4 2026-12-23 07:57:40Z Agent "Scout: everything on record about the prompt cache" finished
+§ context 5c2115d6-e650-4ec5 2026-12-23 07:57:45Z of session fe616d40, opened by an automatic compaction
+§ work 579c1526-709f-4a95 2026-12-23 07:57:50Z 1m08s, 31 calls (Bash 26, Skill 2, ToolSearch 1, Agent 1, SendMessage 1): Check the model, the backup and the batch's state; Skill fortress-repo; Skill coordinator; Load the two parts on the record; Print the first slice of the facts for the boot [28K result]; Read the plan's first section and the last commits; Read the boot note and the held list; ToolSearch select:SendMessage,ArtifactComments,PushNotification,TaskList; Print the facts for the boot, slice 2 [28K result]; Print the facts for the boot, slice 3 [27K result]; Print the facts for the boot, slice 4 [27K result]; Print the facts for the boot, slice 5 [28K result]; Print the facts for the boot, slice 6 [27K result]; Print the facts for the boot, slice 7 [28K result]; Print the facts for the boot, slice 8; Read the curator's decisions, page 1 [27K result]; Read the curator's decisions, page 2 [27K result]; Read the curator's decisions, page 3 [27K result]; Read the curator's decisions, page 4 [27K result]; Read the curator's decisions, page 5 [27K result]; Read the curator's decisions, page 6 [27K result]; Read the boot note and the curator's profile [24K result]; Read the held list, first half [29K result]; Read the held list, second half [30K result]; Load the part on batches; Load the part on delegating and check the index [20K result]; Load the part on keeping the record [21K result]; Load the workers' part on records and my list for after the landing [21K result]; Agent claude-code-guide: Check the hook for user messages; SendMessage a094bc9bf5d63bf1f: The scout's file is ready for your study; Note the question on my list for after the landing
+§ report 4d7af04f-f12c-416c 2026-12-23 07:58:58Z from aa3675fec30a3cb2e: Source: https://code.claude.com/docs/en/hooks (fetched; the UserPromptSubmit section was read in two parts). 1. Input: "receive the `prompt` field containing th
+§ coordinator 03fb7aea-9162-490d 2026-12-23 07:59:09Z
+Yes, a hook can do that. It gets your message and the path of the transcript before I see either, and it can add text for me to read with your message.
+
+I tried the search part on last night's messages, in a scratch script:
+
+- **Found:** 17 of your 18 quotes, in 1.5 seconds over the whole transcript. The hook's time limit is 30 seconds.
+- **Missed:** one, your quote from a scout's brief. The script searches only my messages to you, and that can be widened.
+
+**What it would add:**
+
+- **For every quote:** one line with the time of the message you quote, and that you're reading back. That line might have stopped last night's launch, when I took your remark on an older passage as a go.
+- **For a quote from before a compaction:** also the passage around it and your message before it. The limit is 10K characters, which is enough.
+
+**Not known yet:**
+
+- **Messages sent while I'm working:** the documentation doesn't say whether the hook runs for those, and user reports disagree. Many of yours arrive that way, so I'd test this first.
+- **Which quotes are from before a compaction:** my script doesn't tell these apart correctly yet. The transcript records each compaction, so it should be fixable.
+
+I've put it with the tooling talk you asked to hold, and nothing is installed.
+
+The session compacted just before this reply, and the boot is done. Batch 43's first run is in the last long step of its gate and hasn't stopped. After it lands comes our talk on how and why the workflow should change. Holding.
+§ notice 1628aad3-d609-41bc 2026-12-23 08:04:52Z Agent "Tokens lost to waits, in every batch" finished
+§ report 3c9714f3-3cfa-4f67 2026-12-23 08:04:52Z from a094bc9bf5d63bf1f: The report is ready: /tmp/claude-0/s/942566632896/scratchpad/token-study/08-tokens-and-waits.md. It has his page (3,307 characters), the count, then the consoli
+§ work d477df33-5664-4dcc 2026-12-23 08:04:56Z 2s, 2 calls (Bash 2): Read the first page of the token study; Note the study's result on my list for after the landing
+§ coordinator b38d6784-bb75-42f0 2026-12-23 08:05:05Z after notice
+The token study you asked for is done. It covers 75 batch runs since 18 September.
+
+- **Total:** they wrote 478M tokens. 91M of that, about a fifth, was rewritten only because a worker had waited longer than its five-minute cache lives.
+- **September:** 66M of the 91M. Our own waiting function waited eight minutes at a time. It was cut to four and a half on 29 September, and the loss stopped with the next batch.
+- **Batch 42's last run:** 20M. Skeptics sent two or three waits in one message, and those run one after another.
+- **Batch 43 so far:** 1.4M, all from its reviewer doing the same. It has waited singly since I made the function refuse a second wait.
+
+**I told you something wrong.** I said the fix couldn't reach those skeptics while they ran. In fact, "one wait in a message" was in their briefs from the start, and three of the five ignored it. For the redesign, that means a sentence in a brief isn't enough. The refusal in the function worked, but so far only once, on one worker.
+
+Opus 5.6 bundles its waits far more often than Opus 5.5 did: 43 of 294 messages against 2 of 4,449. The program around it changed the same day, so the model may not be the only cause.
+
+The first page is written for you, and the rest gathers everything we know about the cache in one place. It goes into the workflow study once batch 43 has landed: `/tmp/claude-0/s/942566632896/scratchpad/token-study/08-tokens-and-waits.md`
+
+Holding.
+
+§ curator a2c29a11-b6d8-81b9 2026-12-23 08:10:46Z typed
+Re: Found/Missed — that fine
+
+Add also a distance measure of how far back (in terms of user turns (and I mean MY exact words, not your synthetic messages that are done as user, IIRC there are such, right?)) am I quoting from. This should indicate to you whether you should activate the holding  pattern to help me recover from wall of text spiral (are these terms defined in skills glossary? Do you know exactly what I mean here?) wall text spiral 🧱📚🌀 (these emojis might be a good concise way to indicate or trigger modes ?? Maybe I am overthinking and over engineering now)
+§ work 0c92a5dd-0cae-4b7a 2026-12-23 08:10:56Z 43s, 5 calls (Bash 5): Look up the term in the skills, and what marks his own messages in the transcript; Read the note on the spiral and list the kinds of user messages [26K result]; Add the distance to the trial and run it on the last day's messages; Read the note where his words on the spiral are kept; Run the measure over the whole transcript and note the point
+§ coordinator 34cec61e-64f7-4184 2026-12-23 08:11:45Z
+I've added the distance to the trial, and it works.
+
+**Your exact words:** yes, there are synthetic messages, and the transcript marks yours as human. Workers' reports, notices and compaction summaries carry other marks, so I count only yours.
+
+**What it shows,** as the number of your own messages between the one you quote and your remark:
+
+- **Your quotes since early December:** 158 of 171 found. 41 are at 0, where you're answering my latest message. The other 117 are at 1 or more, up to 71.
+- **Last night, 04:23 to 05:06 UTC (05:23 to 06:06 your time):** all nine quotes were at 1 to 4. I answered every one at length.
+- **The remark I took for a launch go:** it was at 3.
+- **Quotes from before a compaction:** 24 of the 158. The script now tells these apart.
+
+My proposal is that 1 or more switches holding on, and only your word that you're done switches it off. A later 0 wouldn't, because you also reach my newest message while catching up.
+
+**Is the spiral in the skill's glossary?** No. The skill has the rule for holding, but not your name for the problem. That's only in your profile's evidence and in a note from September. This is how I understand it:
+
+- You read my messages one at a time on the phone and answer each one.
+- I answer every remark at length, so text piles up faster than you can read it, and you never reach the end.
+- What gets you out is that I acknowledge in a line or two, collect your points, and answer them as one list when you say you're done.
+
+**The emojis aren't over-engineering.** They cost nothing, and they work when you don't quote, which the distance can't catch. From now on I'll read 🧱📚🌀 as "hold until I say I'm done".
+
+The name and the sign should go in the skill's glossary. I'll bring you the exact words after your reading. Holding.
+
+§ curator 14e5154b-6404-8137 2026-12-23 08:15:16Z typed
+> Opus 5.6 bundles its waits far more often than Opus 5.5 did: 43 of 294 messages against 2 of 4,449. The program around it changed the same day, so the model may not be the only cause.
+
+Expand
+
+(Also this is example of a close quote, which the hook should ignore and not amend the messages. Everybody knows that everything is in fresh memory. No need to bloat the tragic with needless metadata.)
+§ work cee37c1b-4e16-49e3 2026-12-23 08:15:21Z 47s, 7 calls (Bash 7): Find what the study says on the two models and their waits; Read the study's part on the causes and what is not settled; Read the study's part on the model and how the waits were counted; Count the bundled waits by worker and model in the last runs; List the program's versions and models that the batch workers ran on; Look for a model that ran on both versions of the program, to tell the two causes apart; Check the distance of the example quote and note the counts
+§ coordinator 22f33f9d-05e5-4c47 2026-12-23 08:16:13Z
+It's a broader habit. Opus 5.6 puts several commands of any kind in one message; waits are just where that hurts. I counted all workers since 17 December:
+
+- **Opus 5.5:** 3% of its messages with a command held two or more (18K messages).
+- **Opus 5.6:** 45% (4K messages), and 47% after today's update of the program (2K).
+
+**Why it's usually good:** three searches in one message cost one turn, not three.
+
+**Why it hurts with waits:** each wait is kept under four minutes, so the worker's five-minute cache survives. Two waits in one message ran one after the other, eight minutes or more, and then the whole context is written again.
+
+**Who did it:** 13 of the 32 Opus 5.6 workers in batch 42's last run and batch 43. Three skeptics made most of the cases, 41 of 60. Most of the others lost nothing, because their bundled waits were short.
+
+**Model or program:** both changed between 21 and 22 December, and no model has enough messages on both versions to compare. I think it's the model: Sonnet moved to the new program too, and in this morning's work it bundles about as little as before. One Opus 5.5 worker on today's program would settle it, but I wouldn't spend that. The fix is the same either way: the waiting function refuses a second wait.
+
+**The hook:** agreed, it adds nothing to a close quote. Your example also corrects my threshold. It's at distance 1, so holding should start at 2. That still catches seven of last night's nine quotes, including the one I took for a launch go.
+
+§ curator 6e2a6085-85eb-8955 2026-12-23 08:21:59Z typed
+> That's only in your profile's evidence and in a note from September. This is how I understand it
+
+Send scout, even for Transcripts from backup. It's one of the earliest *failure mode* of mine we tried to encode into coordinator skill so that it helps me recover as an executive assistant would. the *wall of text* (*spiral*) is my name for it. Emphasis on search keywords for the archeologist scout, expand as needed.
+§ work 1b23a6d1-2ad9-4a16 2026-12-23 08:22:15Z 2s, 2 calls (Agent 1, Bash 1): Agent general-purpose sonnet: Scout: the curator's wall of text spiral; Note the scout on my list
+§ coordinator 0384a324-f547-4265 2026-12-23 08:22:19Z
+Scout's out. It takes your exact words from the live transcript and both backup branches, from August on, with the search widened to spiral, drowning, executive function, protect me, scrolling back and more.
+
+I also asked it when your name for this fell out of the skill, and which of your asks were lost with it. Holding.
+
+§ curator f47f3942-e543-8dde 2026-12-23 08:26:51Z typed
+Scout is Sonnet, right? (5.6 now?)
+§ work 19c53c58-edc3-4d7b 2026-12-23 08:26:53Z 0s, 1 call (Bash 1): Read which model the scout runs on
+§ coordinator e69bec7c-b73a-4bc7 2026-12-23 08:26:54Z
+Yes, Sonnet, and it's 5.6: that's the model its replies carry.
+
+§ curator 89d64c57-245d-8012 2026-12-23 08:28:54Z typed
+Review and gate stages are dragging still now. WTH?
+§ work 09ad048e-9530-4986 2026-12-23 08:28:59Z 10s, 3 calls (Bash 3): See where the gate and the review stand; Count the programs that the gate's last step has done; Check the last programs and how long the commit stage took in the last runs
+§ coordinator daedcf57-dc9d-4c8a 2026-12-23 08:29:14Z
+It isn't stuck. The gate was at 491 of its last 500 programs at 08:29 UTC (09:29 your time), so it should end within a minute or two.
+
+**Why it drags:** it's the last step, the interpreter's tests run on the compiled path.
+
+- It runs its programs one after another, about 6 seconds each. It has been at that since 07:39, 50 of the gate's 85 minutes.
+- All that time most of the machine's four processors have had nothing to do for the batch.
+- The reviewer finished reading long ago and only waits for this step's result. It costs hardly anything now that it waits properly.
+
+**It's the known one.** On 19 December, 107 programs moved into this slow queue, and the last two runs of batch 42 had it too: their gates took about 105 minutes. The patch that runs several at a time is written. I held it back, because no change to the workflow lands before our talk.
+
+**What's left:** the reviewer looks at the result, then the commit stage lands it. That took 7 to 15 minutes in batch 42's runs. If the review finds nothing to repair, expect the landing around 09:00 UTC (10:00 your time).
+
+§ curator 09b3b74a-ec13-8664 2026-12-23 08:31:23Z typed
+> -rw-r--r--  1 root root  16279 Dec 23 07:36 testSpecData.txt
+> -rw-r--r--  1 root root 145072 Dec 23 07:34 testSystem.txt
+> -rw-r--r--  1 root root 859176 Dec 23 07:27 testFast.txt
+
+These seem large… is the log output from gate?
+Was this always so verbose even before arrival or did we cause this? I hope we're not bloating out git with these… do we?
+§ work 0b1f05bd-6778-44b5 2026-12-23 08:31:27Z 1m26s, 10 calls (Bash 10): See whether git tracks the logs and what fills the largest; Check what of the gate goes into git, and what the team's build printed; Find which test prints the long stack traces; See the build's test output settings, now and in the team's tree, and what the batch folders hold; Split the log into its parts and measure what git really holds; Measure the packed size of the batch files in git; Find what takes the most room in the main branch's history; See when the third overflowing test came in; Compare the long traces with the logs of the runs before; See why that expected failure now overflows
+§ coordinator c9de5bd3-6a93-4099 2026-12-23 08:32:59Z
+Yes, those are the gate's logs, and no, none of them goes into git. They sit in the main tree's `tmp/`, which git ignores.
+
+**Always this verbose?** Yes. The team's own build file already printed everything each test prints. What we added is more tests and longer output from a few of them.
+
+**What fills the largest, testFast's 859K:**
+
+- **Error traces: about half.** Three tests that are meant to fail overflow the stack, and each prints about 1,000 lines, 346K together. All three tests are ours.
+- **One line for each compile, link and run: about a third.**
+
+It was 735K in the last run. The extra 124K is the third of those tests. The new numeral rule now takes it to the old compiler library's own `=` for `RR32`, which calls itself forever. That's a known defect, and it goes away when that library is deleted.
+
+**What a batch does put into git:** a short summary of the gate, 44K for the last run. The working files of the record landing are bigger: 32M over all batches, about 7M compressed.
+
+**You're right to watch the size, though.** `main`'s history is 616M, and the team's part of that is 92M. The largest pieces of the rest:
+
+- `FACTS-history.md`: 73M over 637 versions
+- the specification's PDF: 61M over 68 versions
+- the gap ledger's history file: 47M over 487 versions
+
+The history files are large and get a new version at nearly every record change. I'll put that on the list for the process talk.
+
+The gate has ended, and the review's corrections are committed. Holding.
+§ notice 6d5f4591-92a7-48e7 2026-12-23 08:33:34Z Agent "Scout: the curator's wall of text spiral" finished
+§ report 65b37c94-2baf-420b 2026-12-23 08:33:34Z from aac10f24f6dee4187: Findings: /tmp/claude-0/s/942566632896/scratchpad/wall-of-text/findings.md (88 messages quoted whole, history, breaks). Keyword search, so not exhaustive; page 
+§ work 7f56c6ef-f2b3-44ea 2026-12-23 08:33:39Z 14s, 3 calls (Bash 3): Check the scout's main quotes and the commit that dropped the name; Read his definition at its source in the transcripts; Load the part on changing a skill and note the scout's result
+§ coordinator 56e7664c-7483-4f7b 2026-12-23 08:33:59Z after notice
+The scout is back. You were right: it's among the first things we wrote down, and your name for it was cut later.
+
+- **First naming:** 21 August, as "wall of text failure mode".
+- **Your definition, 23 September:** "I'm replying to your previous conversation turns as I'm reading them… and then you reply with a long message… And this all spirals that each of my remarks produces yet more text from you."
+- **What you asked for then:** "just hold on to my points, do not reply… we prepare a list and then we go through that list and kill it." On 20 September you had said that "the coordinator's job is to protect me from this".
+- **When the name went:** 13 October. The skill said you fall behind "in a wall of text", and an edit changed that to "buries the curator in text". No commit says why. "Spiral" never got into the skill at all.
+
+**Also missing from the skill today:**
+
+- how to notice the spiral without you naming it, such as when you quote older messages
+- going through the list one point at a time once you're done reading
+- telling you at the end that nothing was left out
+- not compacting while you're still reading
+- that this is part of the executive assistant's job
+
+The first of those is what your distance measure is for.
+
+After the landing, a skill writer drafts one glossary entry and puts these into the rule that's there. You get the exact words before anything changes. Holding.
+
+§ curator ddee1360-0a1d-8776 2026-12-23 08:34:27Z typed
+[image]
+Are these useful human readable labels/annotations for the tool calls part of the transcript or is this something Claude Code clients get from post processing it with some cheap LLM (Haiku? Or a specialist model for this use case?)
+§ work f3d5b04b-8000-408d 2026-12-23 08:34:33Z 20s, 2 calls (Bash 2): Look for the labels in the transcript, as I wrote them and as the app shows them; See which entries of the transcript hold the labels, and how the program makes its summaries
+§ coordinator 2d374ea8-d5bf-4949 2026-12-23 08:34:58Z
+They're in the transcript, because I write them. Every command I run has a field for a short description next to the command itself, and I fill it in as I make the call. No other model is involved in that part.
+
+Only the tense isn't mine. I wrote "See whether git tracks the logs and what fills the largest". Your app shows "Saw whether…" once it's done, and "Finding…" while it's still running. Neither those forms nor "Ran 7 commands" are in the transcript, so they're made when the list is shown to you. I can't see whether a simple verb rule or a small model does that.
+
+Your guess isn't far off, though. The Claude Code program also contains a prompt that has a model write one-line labels for finished work, such as "Fixed NPE in UserService". I found no such labels in our transcript, so I don't think it's in use here.
+
+Holding.
+§ notice 3806cc39-1933-4a3d 2026-12-23 08:39:25Z check-in
+§ work 697340fe-b88d-4b37 2026-12-23 08:39:26Z 19s, 6 calls (Bash 5, ReadNotifications 1): ReadNotifications; Check the run's state for the check-in; Read why the gate went to repair; Note the red line's cause and look at the batch's new programs in the last step; See why six of the seven new programs stop on the compiled path; Check whether the rung's report names those six stops
+§ coordinator 2e499346-f445-40e9 2026-12-23 08:39:49Z after notice
+A correction to my estimate: the gate ended red on one line, so the landing comes a little after 09:00 UTC (10:00 your time).
+
+No test failed. testSystem ran one test fewer than last time, because the numeral rung moved an assertion into another test and deleted the old file, as planned. The comparison can't take a planned loss, so a worker is adding a test that the batch owed anyway. That goes on the list for the workflow talk.
+
+Holding.
+
+§ curator 0e2be296-1ec7-817a 2026-12-23 08:40:03Z typed
+> It runs its programs one after another, about 6 seconds each. It has been at that since 07:39, 50 of the gate's 85 minutes.
+
+That's in the `ant`? Didn't we investigate running these in parallel at the count of threads equal cores? (Scout go)
+§ work fa2dcdbe-b23f-44af 2026-12-23 08:40:07Z 19s, 4 calls (Bash 3, Agent 1): Look up what the workflow study holds on running that step in parallel; Look up the evidence on running tests at the same time; Agent general-purpose sonnet: Scout: test programs in parallel per core; Check what the ant suites already run at the same time
+§ coordinator 53ec0f67-3321-416e 2026-12-23 08:40:31Z
+No, it isn't in `ant`, and that's the reason. The `ant` suites already use all four cores: testFast runs four groups of tests side by side, and testSystem splits its tests into four parts. This last step is a shell script of ours from September, a plain loop over a list of programs.
+
+No decision made it run one at a time, by last night's study. It had two queues side by side, one for each library, and that was enough until 107 programs moved into one of them on 19 December.
+
+**A correction:** I told you that the patch for running several at a time is written. It isn't. What exists is the design and a stub. Each queue would get its own folder and take the next program from one shared list. The study guesses 20 to 25 minutes in place of 59, and nobody has measured that.
+
+**Two things to test first:**
+
+- **The time limit:** one program has taken 108 of its 120 seconds, so it could time out with others beside it.
+- **Memory:** each program may take up to 2 GB.
+
+The scout is out for the investigation you remember: what was to run at one per core, what was measured, and whether it covered this step.
+§ notice 01b0c840-2bd1-49ff 2026-12-23 08:43:01Z Agent "Scout: test programs in parallel per core" finished
+§ report c7b253ee-1aac-4270 2026-12-23 08:43:01Z from a01c5ce845869a1d6: He most likely remembers one of two studies (my inference); neither covered step 7. 1. 08-21, built (`e0f550094e`): testSystem as 4 shards, 1 Fortress thread ea
+§ work 7498bc03-65c3-4f94 2026-12-23 08:43:11Z 6s, 2 calls (Bash 2): Check the scout's numbers at the commit, and how busy the machine was during that step; See how busy that step alone keeps the machine
+§ coordinator c0488cd2-b838-48bc 2026-12-23 08:43:23Z after notice
+The scout found two earlier investigations. Neither covered this step.
+
+- **21 August, the `ant` suites:** testFast in four groups went from 8m53s to 5m23s. testSystem in four parts gained nothing, 2m08s before and after, because the interpreter already kept all cores busy by itself.
+- **10 December, the three microGPT checks:** you had asked whether running them in turn at the full thread count would be faster. It was the slowest, 152 to 166 seconds. In turn at one thread took 80, and that's how they run now.
+
+For this step, nobody looked beyond the two queues until last night's study, and nobody has measured it.
+
+**One more correction:** I said that most of the four processors had nothing to do during that step. That's wrong. One program keeps about 1.7 of them busy, because Java compiles its own code on extra threads. So several at once can make the program part a little more than twice as fast at best, not four times.
+
+After the landing I'll measure it on about 40 of the programs, the slowest included: one queue against three, with minutes, timeouts and memory. Then we have numbers for the workflow talk.
+
+The missing test is in, and the gate is repeating its test suites. Holding.
+
+§ curator 8de89394-173f-868b 2026-12-23 08:46:27Z typed
+Wall of text originates from when I read long response and have to reach to it's part, then another and another, still processing same assistant response, and you reply to each with another page full of text, which multiplies and spirals out of control, as I am correcting misconceptions or fine-tuning direction. Script can analyze how of then am I quoting same response and what the dependencies are. And which of intermediate responses from you I didn't acknowledge at all.  Is that worth a study in session that had extensive spirals, so that we devise tooling and strategies for handling them? I bet there's a lot of nuance in there and one size countermeasure does not fit all cases. Is worth a separate analysis?
+§ work 26555950-85f4-4e36 2026-12-23 08:46:41Z 1s, 1 call (Bash 1): Take a first look at which of my messages were quoted several times
+§ coordinator 979cfba0-0b0d-4cd3 2026-12-23 08:46:58Z
+Yes, I think it's worth a study. Your point about nuance is the reason.
+
+I took a first look with the script, over your messages since 7 December:
+
+- **You quote in 163 of 860 messages.** A script alone would miss most of a spiral, because you often dictate a remark without quoting. Someone has to read those and tie each one to its source.
+- **You came back to the same message of mine 17 times, always twice, never more.** So the recent spirals look less like one long message taken apart, and more like a queue: you work through several of my messages while new ones pile up behind them.
+- **What you never acknowledged:** the script can list it, but it can't tell "read and fine" from "never reached".
+
+**Why one remedy won't fit,** from last night alone:
+
+- **A correction:** "One full gate at the tail is OK!" If I only hold that, work goes on from a wrong idea.
+- **A stop:** "W8". It has to act at once.
+- **A question:** it needs a short answer now.
+- **A thought to keep:** one line on the list is enough.
+
+I gave most of them the same thing, a page of text.
+
+**The study I'd run:** five sessions with bad spirals (21 August, 20 September, 8 and 14 December, last night). For each remark of yours: which message it answers, what kind it is, what I sent back, whether you ever picked that up, and what would have been enough. It ends in one short report with a remedy for each kind, as input for the tooling talk. It only reads transcripts, so it can run beside the batch. I expect it to cost about as much as this morning's token study.
+
+Shall I start the study of the five sessions?
+
+§ curator 658c67d3-ddaf-8d6c 2026-12-23 08:49:17Z typed
+> The time limit: one program has taken 108 of its 120 seconds, so it could time out with others beside it.
+
+What is it? Is it team's or revival's?
+§ work 539d54a6-79d8-429c 2026-12-23 08:49:21Z 20s, 2 calls (Bash 2): Look at the slowest program: who wrote it, what it does, how long it takes; Read this morning's time for that program and where the limit comes from
+
+§ curator c9c17de1-4af9-49c2 2026-12-23 08:49:38Z queued
+Is it slow on walk or run?
+§ notice 5fc26418-e97e-458d 2026-12-23 08:49:44Z Background command "Read this morning's time for that program and where the limit comes from" completed (exit code 0)
+§ work eb1d9494-e937-462a 2026-12-23 08:49:44Z 18s, 3 calls (Bash 3): Read the times of that program, compiled and under walk; See what the gate's repeat is running and why; Split the program's time into compile and run, and find its author
+§ coordinator 74138e1e-a518-466c 2026-12-23 08:50:10Z
+Neither. Running it is fast, compiling it is slow:
+
+- **compile:** 78 to 108 seconds in the last gates
+- **compiled run:** 1 second
+- **walk:** 2 to 3 seconds
+
+**What it is:** `RationalTest`, the team's test of rational numbers. Guy Steele wrote it in July 2008, the day he added `QQ`, and our copy is identical to the team's last version. It's about 700 assertions on fractions in one file, such as `assert(1/2, 3/6, …)`.
+
+**Why it compiles slowly:** walk doesn't check types and the compiler does, so I assume the time goes into the type checker, over 700 lines full of `/` and numerals. I haven't seen a profile that shows it. Batch 43 makes the checker faster, and I'll look at what that does here when the gate reaches this program again.
+
+**The 120-second limit** is ours, from the script's first day in September. No reason for that number is on record.
+
+**The gate is slower than I told you.** Its repeat runs the whole slow step again, all 500 programs. The repair added a single test, for walk only, so nearly all of that is wasted. It started at 08:49 UTC. Expect the landing around 10:00 UTC (11:00 your time), not soon after 09:00. That's another point for the workflow talk: a repair should repeat only what it can change.
+
+§ curator cb619f9a-6384-893a 2026-12-23 08:56:25Z typed
+> You quote in 163 of 860 messages. A script alone would miss most of a spiral, because you often dictate a remark without quoting. Someone has to read those and tie each one to its source.
+
+Right, I quote in markdown with exact text snippets copy/pasted when I am silent IRL to not disturb fellow humans. When I am alone and dictate, these often end up as inexact transcripts and finding them needs fuzzier script logic (aren't there any super fast text processing tools written in Rust, that could help here? I don't think pure Python would cut it… or are there some NLP packages with past C backends that could? I'm just thinking how to make this tooling and hooks portable between OSs, Linux here, Mac at home… and maybe some poor sole will try working in a fork of this repo in Windows, so I don't want to wall them off)
+§ work 486edc71-f166-4611 2026-12-23 08:56:45Z 6s, 1 call (Bash 1): Try fuzzy matching on real quotes with words made wrong on purpose
+§ coordinator 3924362c-d7d8-4b24 2026-12-23 08:57:01Z
+Plain Python cuts it. The transcript is big, but my messages in it are only 1.7 MB of text, and that's all it has to compare.
+
+I just tried it. I took 148 of your real quotes, cut them to 40 words, and made words wrong on purpose, replaced or dropped. The script looks for the message that shares the most rare words and word pairs with the quote.
+
+- **0% of the words wrong:** 148 of 148 found
+- **20%:** 144 of 147
+- **40%:** 140 of 148
+- **60%:** 125 of 148
+
+Each search takes about 5 milliseconds. Reading the transcript takes 0.8 seconds.
+
+**Faster tools exist, but I'd leave them out:**
+
+- `ripgrep` is the fast Rust one, but it finds exact text and patterns, not inexact quotes.
+- SQLite's text search is written in C and usually comes with Python. It did a little worse here: 130 of 148 at 40% wrong.
+- `rapidfuzz` is a C++ package for exactly this, with builds for all three systems as far as I remember. It would be one more thing to install.
+
+A single Python file with nothing to install should run on Linux, your Mac and Windows, as long as Python is there.
+
+**Where it fails:** remarks that point at something without repeating my words, like "So if we go through that review queue item". I tried six dictated messages of yours, and the best match was often just one of my longest messages. It should help to favour recent and shorter messages. Some will still need a reader, so the study should measure how many.
+
+§ curator 9b26ac94-5ad7-8f4e 2026-12-23 08:59:23Z typed
+> Shall I start the study of the five sessions?
+
+Yes. And I want samples from October and December as well.
+§ work b1fb4728-5403-4d2e 2026-12-23 08:59:27Z 51s, 4 calls (Bash 3, Agent 1): Load the part on analyses and list the scout's messages by date; Count the curator's messages by day, to choose the sessions; Agent general-purpose opus: Study: how the text spirals arise and end; Note the study on my list and look at the gate
+§ coordinator c9c42e90-eb08-4cc7 2026-12-23 09:00:21Z
+The study is running, on these days:
+
+- **21 August and 20 September**
+- **October:** the 12th, 16th and 20th
+- **December:** the 8th, the 14th, and last night
+- **For comparison:** 22 October and 17 December. You quoted a lot on both, and nobody called them a spiral. If a remedy also triggers on those days, we'll see it.
+
+I gave the worker your description and no list of kinds from me, so it has to find them in the material. It also counts how many of your remarks a script can place alone, how many need fuzzy matching, and how many need a reader.
+
+The gate's repeat is at 138 of 500. Holding.
+
+§ curator 5b78af01-f450-84f2 2026-12-23 09:04:25Z typed
+> What it is: RationalTest, the team's test of rational numbers. Guy Steele wrote it in July 2008, the day he added QQ, and our copy is identical to the team's last version. It's about 700 assertions on fractions in one file, such as assert(1/2, 3/6, …).
+
+Run a separate probe now for how to optimize this compilation. Run it in chases: analysis, let it report back, then optimization… I'm curious and think it should drive a rungs. You know we have the 120s gate to catch regressions in the compiler speed. Such extreme case sitting outside and nobody tells me about that?!?
+§ work f6da2d44-f7b7-41e0 2026-12-23 09:04:45Z 22s, 3 calls (Bash 2, Agent 1): Find the earlier work on the checker's time for the probe's brief; Agent general-purpose opus: Probe: why RationalTest compiles so slowly; Note the order on my list, and look for this morning's time
+§ coordinator 05729308-79b7-49aa 2026-12-23 09:05:11Z
+The probe is running. It stops after the analysis and reports back, and optimization starts only after you've read that.
+
+**What it finds out first:**
+
+- where the time goes, and which work the checker does more than once
+- how the cost grows with the number of assertions, their nesting and the numerals
+- since when it's this slow, and which landing moved it
+- what batch 43's faster checker changes for it
+
+It runs one program at a time at the lowest priority, and nothing while the gate compiles `RationalTest`, so it can't push that over the limit.
+
+**You're right that you should have been told.** Last night's study named it as a risk for running several programs at once. I passed it on only in that context, instead of telling you that a program sits at 90% of the limit. A program that comes near one of the gate's limits now goes to you as a point of its own.
+
+**Your word on the 120 seconds changes the workflow plan.** The study's design raised that limit to 600 seconds, to make room for several queues. That would switch off your regression check, so the design has to keep it.
+
+Holding.
+
+§ curator d652950a-3f36-844c 2026-12-23 09:08:58Z typed
+> Why it compiles slowly: walk doesn't check types and the compiler does, so I assume the time goes into the type checker, over 700 lines full of / and numerals. I haven't seen a profile that shows it. Batch 43 makes the checker faster, and I'll look at what that does here when the gate reaches this program again.
+
+Trace its runtime before and after the 82 equal signs were defined. (Did that worker create cross type division operators as well that could explain this?) or are the slow numeral coersions?
+§ work 46380990-2f87-4b79 2026-12-23 09:09:06Z 3m38s, 4 calls (Bash 3, SendMessage 1): Count the library's equality and division operators before and after; SendMessage a2b7e3d7a24431d1f: The curator's two suspects for the time; Note the suspects and look for the program's row; Wait for this morning's time of that program
+§ coordinator 799fbd75-7d9e-48ce 2026-12-23 09:12:50Z
+Your question already has a first answer from this morning's gate, because batch 43 removes those 82 `=`:
+
+- **`RationalTest`:** 34 seconds to compile, down from 78 to 108
+- **`NumberMixedEqualityWalk`,** the second slowest, which compares numbers of different types: 13 seconds, down from 40 to 53
+
+That fits your suspicion, but doesn't prove it. Batch 43 also makes the checker stop repeating questions, and changes how numerals get their type. The probe now measures the three apart.
+
+**Division:** no, that worker added none across types. The library has 13 divisions, each of one type with itself. There were 10 before the 82 `=` came in on 7 November.
+
+**What did grow besides `=`:** the coercions between number types and from numerals, from 22 to 57 since early November. They're all still there, so they stay a suspect for the 34 seconds that remain. The probe compiles a copy of the test with no numerals in its assertions, to see what they cost.
+
+For the time before 7 November, the probe first tells me whether an old build would show anything new. Holding.
+
+§ curator df7170e3-c758-8251 2026-12-23 09:14:10Z typed
+Let your clone review our conversation for anything you promised and did not yet record, that's supposed to come back. You know the pattern? We discussed it in the past week, not sure whether that landed in skill already. But we ran a clone/copy vs. Sonnet and Haiku review of that.
+§ work d871a112-2393-4145 2026-12-23 09:14:20Z 1m53s, 2 calls (Agent 1, Bash 1): Agent fork: Copy: promises not yet recorded; Check the lines that the copy wrote and the gate's progress
+§ coordinator c695d03c-93d6-48a9 2026-12-23 09:16:19Z
+The copy read everything since 03:19 UTC (04:19 your time). Nine things I'd promised or owed you stood in no file. They're on my list now, and go into the repository after the landing:
+
+- **Launch rule:** your next go has to name the launch. The boot note still says that I launch run 2 myself.
+- **Index study:** its closing report still has to go in.
+- **Skill error:** the order to use `nice`, which has no effect between two workers.
+- **Workflow talk, two points:** a repair repeats only what it can change, and a run records its load and memory itself.
+- **Process talk:** the size of the repository.
+- **The spiral rule:** what it lacks today, and that 🧱📚🌀 already counts.
+- **For analysis:** the two times you told me I was overcorrecting.
+- **This check itself,** as a practice (below).
+
+**One question is yours, for the workflow talk:** whether batch 43's run 2 gets the function that refuses a second wait before we've had that talk.
+
+**The comparison** was on 19 December, on 19 real problems, 11 of them important:
+
+- **Sonnet:** found 17, 10 of them important, with 3 mild false alarms
+- **The copy:** 8, all important, none false, in 95 seconds
+- **Haiku:** 11
+- **Copy and Sonnet together:** 18, including all 11 important ones
+
+The report's advice was a copy every few turns, and a fresh Sonnet reader before a compaction or after a landing.
+
+**It never got into a skill.** I told you that day it waits with your other held points, but I never wrote it there. It's the same fault the check is meant to catch. It goes into the tooling talk, beside the hook for quotes.
+
+Holding.
+
+§ curator 87d56556-0eed-8477 2026-12-23 09:20:05Z typed
+> RationalTest: 34 seconds to compile, down from 78 to 108
+
+Nevertheless, this goes back to earlier checker discussion. Checker should be able to handle this in under a second! We must optimize that part thoroughly and use the degenerate case (with those many definitions between types) at least once to confirm the gain. Not sure we should turn that into a standing part of the gate. Probably at some point we should build a separate benchmark suite for compiler (stress testing around such degenerate cases), rather then winging it with that smoke test of 120s gate. Otherwise we might end up with Swift compiler's slow reputation… ;-)
+§ work dd35227a-4fef-4273 2026-12-23 09:20:13Z 4s, 2 calls (SendMessage 1, Bash 1): SendMessage a2b7e3d7a24431d1f: The curator's target and the degenerate case; Note the target on my list and look up what every compile costs at least
+§ coordinator c61b7f1e-7584-4f0c 2026-12-23 09:20:22Z
+Agreed, and both go to the probe as its target:
+
+- **Under a second** for the checker's own work on this program. The gate's smallest compiles take 2 seconds in all, so starting Java and reading the library cost about that much for any program. The probe splits the 34 seconds, so we see the checker's part alone and what stands between it and one second.
+- **Your degenerate case,** the library with those 82 definitions back in. Each way to make the checker faster has to say what it does there. If a gain comes only from the definitions being gone, the checker hasn't become faster. The optimization phase confirms it on that case once, and it doesn't become part of the gate.
+
+The stress suite for the compiler goes into the plan beside the benchmark suite, as "at some point". I won't design it until you ask.
+
+I'd agree that it should replace the 120 seconds as the speed check. A limit like that only speaks up when a program crosses it. `RationalTest` came within 12 seconds of it, and the gate stayed green and silent.
+
+Holding.
+
+§ curator 1767ef5e-578e-83b9 2026-12-23 09:23:57Z typed
+> I just tried it. I took 148 of your real quotes, cut them to 40 words, and made words wrong on purpose, replaced or dropped. 
+
+Wrong in what way? Because these aren't keyboard typos. Swipe keyboard and iOS's autocorrect as well as the distraction [dictation! That was autocorrect in action] produce grammatically correct words, but is silently curious [corrupts!] intended meaning. Did your tests account for that? Or do you compensate for that in another way?
+§ work ccaf881d-9a3b-4b2a 2026-12-23 09:24:05Z 20s, 3 calls (Bash 2, SendMessage 1): Test the search when the rare, telling words are the ones that go wrong; SendMessage a83c8a90126dd647f: Fuzzy matching: which words go wrong matters; Note the point for the study and the profile, and check the gate
+§ coordinator 9ced789e-928a-433f 2026-12-23 09:24:30Z
+Only partly, and it matters. My test replaced or dropped words at random. The replacements were real words, not typos, but any word could be hit, and they had nothing to do with how your keyboard goes wrong.
+
+Your keyboard tends to hit the worst ones: names and terms, which are rare. The search leans on exactly those. So I ran it again with the rarest words of each quote going wrong first, each turned into a common word:
+
+- **20% wrong:** 152 of 153 found
+- **40%:** 107
+- **60%:** 5
+
+So the 95% I gave you was too rosy. If the telling words go, the search goes with them.
+
+**What could help:**
+
+- **Your own list:** the profile holds about twenty pairs we've seen, such as "Docker" for checker, "Popple" for POPL and "time system" for type system. The script can treat each pair as the same word. "Distraction" for dictation and "curious" for corrupts go on it.
+- **Matching by sound:** that suits dictation. Swiping confuses words with similar paths on the keyboard, so sound won't help there.
+- **How recent the message is,** as a tie-breaker.
+
+How often your real remarks lose their rare words, I don't know yet. I've asked the study to measure that on them, instead of on errors I made up.
+
+Holding.
+§ notice 8ca213a6-0098-467d 2026-12-23 09:24:34Z check-in
+§ work 19eff774-5629-4e4b 2026-12-23 09:24:36Z 17s, 9 calls (Bash 3, ToolSearch 2, send_later 2, ReadNotifications 1, SendMessage 1): ReadNotifications; Check the run's state for the check-in; ToolSearch select:Monitor; ToolSearch select:mcp__Claude_Code_Remote__send_later; send_later 45; send_later 90; See what loads the machine beside the gate; SendMessage a2b7e3d7a24431d1f: One JVM at a time until the gate ends; Write down the check-ins and look at the machine again
+
+§ curator 9640af83-0ed4-80b0 2026-12-23 09:27:33Z typed
+> Your own list: the profile holds about twenty pairs we've seen, such as "Docker" for checker, "Popple" for POPL and "time system" for type system. The script can treat each pair as the same word. "Distraction" for dictation and "curious" for corrupts go on it.
+
+That's **your** own list and rather naive approach and ultimately a baste of  [waste of] tokens. How often did these repeat and were a useful? (Measure and cut the waste if data supports my suspicion)
+§ work 677f4be9-34e7-41b2 2026-12-23 09:27:45Z 21s, 3 calls (Bash 2, SendMessage 1): Count how often each misheard word on the list came back; See when the list was made, what it costs, and whether I understood the words before it; SendMessage a83c8a90126dd647f: Drop the list of misheard words
+§ coordinator 128db8c9-3018-464e 2026-12-23 09:28:14Z
+Your suspicion holds, and I'm cutting the list. I counted its 19 pairs over 2,798 of your messages since 8 September:
+
+- **Three came back often:** "rank" for rung in 48 messages, "net" for nat in about 12, "tenants" for tenets in 12.
+- **Six came back a few times,** such as "Perl" for parallel in 4 and "Popple" for POPL in 3.
+- **Ten came at most once,** among them "Docker" and "time system", the two I offered you as examples.
+
+I can't count how often the list actually helped me. But "rank" was there from September, a month before the list was written, and the rest of your sentence made it clear. For the search it would add next to nothing, because most mistakes are new ones.
+
+What stays is the one line above it: repair a word silently, unless two readings differ. The list goes once the main tree is free, and my two new entries never go in. I've told the study's worker to drop it too, and to test what the surrounding words and the timing of a message can do.
+
+Holding.
+
+§ curator 96a29319-6900-89c2 2026-12-23 09:30:04Z typed
+You might keep the mist repeated dictation mis-transcriptions, but discourage extending the list without strong data evidence.
+§ work a3f44920-f270-418f 2026-12-23 09:30:08Z 0s, 1 call (Bash 1): Write his correction on my list and look at the gate
+§ coordinator 00583031-e95e-49b0 2026-12-23 09:30:09Z
+Done that way: three pairs stay, "rank" for rung, "net" for nat and "tenants" for tenets. Beside them goes one line: add a pair only when a count over your messages shows that it keeps coming back.
+
+Holding.
+§ notice 41778de0-a2e6-4348 2026-12-23 09:34:21Z Agent "Study: how the text spirals arise and end" finished
+§ report e27f986d-fb54-4d39 2026-12-23 09:34:21Z from a83c8a90126dd647f: The study is done: 634 messages, 1,001 remarks, no day replaced. No Agent tool here, so headless Sonnet sessions coded nine days and I coded December 23; I chec
+§ work f6d4c34c-47bb-41fe 2026-12-23 09:34:23Z 5s, 2 calls (Bash 2): Read the spiral study's first page; Note the study's result on my list
+§ coordinator 5f3b871d-dc66-41b9 2026-12-23 09:34:33Z after notice
+The spiral study is done: ten days, 634 of your messages, 1,001 separate points. You were right that one remedy doesn't fit all.
+
+- **There are two spirals.** In one, you read back while my new text lands below. In the other, you go round one thing you can't follow, and my next explanation fails too, 27 times out of 48.
+- **I feed the first one.** Each point drew about 1.5K characters, even where one line was enough. By the study's estimate, a third of the text would have done.
+- **I never noticed it first.** Each time somebody did, it was you.
+- **Holding everything fits only about one point in five.** Most need one line and an action, or five lines at most.
+- **My distance rule was wrong.** Going silent at two messages back would be the wrong answer to 73 of the 83 messages it catches. The distance can tell me where you are, but not that I should go silent.
+- **It corrects you in one place:** you mostly walk down a queue of my answers, not through one long one.
+
+The first page is written for you and ends in four decisions for our talk: `/tmp/claude-0/s/942566632896/scratchpad/spiral-study/REPORT.md`
+
+Until that talk I'll give each point only the length it needs. Holding.
+
+§ curator e8abf12a-375c-8a55 2026-12-23 09:43:33Z typed
+I want to finish reading the checker report (artifact) and understand why a type check isn't a path dependent hash with constant time complexity instead of suspected exponential (?) lookups. But without reading that report, I don't know what I am talking about and probably am accusing you of gross incompetence where it's my ignorance of reality.
+§ work 52f2d7dc-d9cf-4254 2026-12-23 09:43:39Z 2s, 2 calls (Bash 1, Artifact 1): Look up what the checker already remembers and what it doesn't; Artifact read [41K result]
+§ coordinator bb2c9218-96f9-4847 2026-12-23 09:43:47Z
+You're not accusing anyone wrongly. The page says you're half right:
+
+- **Not exponential.** The worst part grows with the square of the number of declarations. 109 declarations of `=` made one use of `=` cost 23.5K comparisons.
+- **A lookup table did exist,** but only for some questions, such as "is this type a kind of that one?". The three costliest answers were computed again at every use and forgotten.
+- **Why it can't all be constant time:** a table only answers what was asked before. And inside generic code the answer depends on what's known about `T` at that place, so it can't be shared everywhere.
+
+**For your question, sections 4 and 6 are enough.** Section 9 then goes through your picture point by point: https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm
+
+**One thing on the page is out of date:** it says that the repair isn't in the tree. Batch 43 carries it, along with the removal of the 82 `=`. The probe is now looking at what still makes `RationalTest` take 34 seconds.
+
+Read on, I'm holding.
+
+§ curator a3792e5c-b9b3-8872 2026-12-23 09:45:16Z typed
+Memoization and hasmaps are key to performance, right? ;-) (oversimplifying for comedic effect)
+§ coordinator 01186101-684b-4ec7 2026-12-23 09:45:19Z
+Half the story here ;-) Every big speedup of the checker since September came from remembering answers: 1,149 seconds down to 112, then 437 down to 97.
+
+But the best patch in batch 43 remembers nothing. It stops asking 23K questions whose answer is obviously no.
+§ notice ce92b5b9-0837-478c 2026-12-23 09:49:53Z Dynamic workflow "Climb batch 42d, run 4 of batch 42: V, I2, N, Z4, K3, C6, D4, W4, G3, A3 and J" completed
+§ work f6e8a641-3d3a-4b28 2026-12-23 09:49:56Z 1m01s, 8 calls (Bash 5, Agent 2, SendMessage 1): Read how the batch ended; List what the batch leaves for the curator, and find my load recorder; Stop my load recorder, clear the agents' to-dos, read what the batch leaves [20K result]; Collect the times that the review after the batch needs; Agent general-purpose opus: Review of climb batch 43's run 1; SendMessage a1a922aaa333f8942: Run 1 has landed: make run 2 ready; Agent fork: Copy: bring the held notes into the repository; Read the one case that the numeral rung made worse
+§ coordinator cc542371-96d2-464d 2026-12-23 09:51:03Z after notice
+Climb batch 43's first run has landed (`c6a052e766`), with all six rungs in. The gate is green, and microGPT's quick checks pass 7 of 7 on both paths.
+
+**What changed:**
+
+- **The checker** asks its repeated questions once. Checking the library took 152 seconds against 450, one run each.
+- **A compiled call** now reaches a method that another component declares, as walk does.
+- **A numeral beside a value** takes the value's type, and one general `=` replaces the 82. `f = 0.1` is now `true` for `f: RR32 = 0.1`.
+- **Clean-up:** 17 test programs respelled for the compiled path, 19 unused source files deleted, and ten slow lines in the class loader fixed.
+
+**One thing got worse.** Compiled, `b = 0` can now be `false` for a zero whose type is a type parameter:
+
+`euclid[\I extends Integral[\I\]\](a: I, b: I): I = if b = 0 then a else euclid(b, a REM b) end`
+
+At 12 and 18 in `ZZ32` or `ZZ64` this used to give 6. Now the compiled program stops with `DivisionByZero`, while walk still gives 6. So it breaks your rule that both paths give the same answer. No program in the tree is known to be affected. A patch that should repair it exists but hasn't been run on this case. It belongs to a question that's already yours: what `=` does when no type fits both sides. I'll bring you the two together after your reading.
+
+**Running now:** the review of this run, the preparation of run 2 (the disk caches) and the `RationalTest` probe. A copy of me is also bringing today's notes into the repository. Run 2 waits for your go.
+
+Holding.
+§ notice 5c963fc3-e0d9-432d 2026-12-23 09:56:08Z Agent "Copy: bring the held notes into the repository" finished
+§ work 45a04579-e3e9-4417 2026-12-23 09:56:14Z 14s, 3 calls (Bash 2, Agent 1): Check what the copy wrote for the skill writer and what went public; Agent general-purpose opus: Skill changes of 12-23, part A; See what runs on the machine and note the workers
+§ notice a0a5f572-1ff3-4805 2026-12-23 10:01:38Z Agent "Plan climb batch 43, known fixes" finished
+§ report 8c91fff7-d078-4a23 2026-12-23 10:01:38Z from a1a922aaa333f8942: Climb batch 43b, the disk caches, is ready to launch on the curator's word. The record, the patches and the spliced script are pushed; main has since gained onl
+§ work 1e09aef1-d361-414f 2026-12-23 10:01:45Z 4s, 2 calls (Bash 2): Read what run 2 changes, for the question of the launch; Read what the second repair does
+§ coordinator 87ad072e-6e88-4ce9 2026-12-23 10:01:54Z after notice
+Batch 43's run 2 is ready to launch, and nothing in it is waiting for a decision. It's one rung, both repairs of the disk caches:
+
+- **Each cache entry says what it was made from.** Today an old program can still run after you edit something it depends on, because the cache only compares dates. With the repair, an entry whose sources changed is made again. That closes nine known defects.
+- **A numeral compiles to the same code whatever the cache holds.** Today the class files can depend on what was compiled before.
+
+**What it costs a user:** compiling takes the same work or less, and no program that runs today is refused. That comes from the probe, not from a full gate yet.
+
+**The run:** about 4.5 hours, so it would land around 14:45 UTC (15:45 your time), and roughly 2 to 3M tokens. The probe and the review can go on beside it.
+
+**The waiting function:** run 2 would go without the one that refuses a second wait, because you want no workflow changes before our talk. The risk is another lost context of about 700K tokens, as in run 1. If you want it in, say so with your go.
+
+I recommend launching it now. The machine is the limit today, and it's free enough.
+
+Shall I launch batch 43's run 2, the disk caches?
+§ notice 85fda3bc-ad61-48ee 2026-12-23 10:10:20Z check-in
+§ work 01a27064-803f-4580 2026-12-23 10:10:21Z 1m03s, 5 calls (Bash 4, ReadNotifications 1): ReadNotifications; Check the workers, the machine and the backup; Look at the failed push of the backup and run it by hand; Push the backup and see why it fails; Run the backup again and look at how it pushes
+§ notice d5df31c8-92e7-457d 2026-12-23 10:12:02Z Agent "Review of climb batch 43's run 1" finished
+§ report fc8fd8be-e588-4744 2026-12-23 10:12:02Z from a927924671cc43cf6: The review is committed and pushed (`85bb8bd0c6`): `/home/user/fortress/explorations/reviews/batch-43-review.md`, with its INDEX line. Its first page can go to 
+§ work d75766a8-9de9-4b8a 2026-12-23 10:12:05Z 11s, 2 calls (Bash 1, Agent 1): Read the review's first page and the row of the wrong print; Agent general-purpose opus: Record: what the batch 43 review left
+§ coordinator e57eca92-034e-4902 2026-12-23 10:12:19Z after notice
+The review of run 1 is back: all six rungs are sound, and nothing has to be taken back.
+
+It adds one more thing that got worse. Compiled, `println(<|(1, 2), (3, 4)|>[1])` now prints `4` instead of `(3,4)`, with no error. It's an older defect of pairs that numerals now reach, and the repair is known. It goes on the plan as work.
+
+`RationalTest`'s compile time is in the review too, but it can't say which rung made it faster. The probe will.
+
+Run 2 still waits for your go. Holding.
+§ notice f9b4b322-2ab9-49f6 2026-12-23 10:13:19Z Agent "Skill changes of 12-23, part A" finished
+§ report 41d94a08-ecc8-4b67 2026-12-23 10:13:19Z from a8bf234e4e7531192: Landed after a cold read, pushed: - `coordinator` (`71d04f3496`, `52431265f6`, `2449f33b68`): 1, 3, 4, 6–9. - `fortress-repo` (`d3a0174acf`, `f87aa9bdc7`): 9 (I
+§ work 9a159379-b1e7-4cec 2026-12-23 10:13:24Z 16s, 3 calls (Bash 3): Find the lines to correct after the skill changes; Correct the boot note and add the point on lanes to the workflow study; Push main and its two copies
+§ notice 117ad69f-c70f-43b3 2026-12-23 10:20:43Z Agent "Record: what the batch 43 review left" finished
+§ report dd27ce43-6fcf-438b 2026-12-23 10:20:43Z from ae1721840a5500b45: One commit, `f7f77db669`, pushed to the three refs. - **New row: R-1682.** I ran the program on the tree. The gap is wider than the review says: one functional 
+§ work 75db803b-0ef7-4749 2026-12-23 10:20:47Z 2s, 2 calls (SendMessage 1, Bash 1): SendMessage ae1721840a5500b45: Correct the three stale lines too; See how far the probe is
+§ report d3d67a02-ac8f-4470 2026-12-23 10:22:17Z from ae1721840a5500b45: All four points are done in one commit, `d45047655a`, pushed to the three refs. - **Item 715** is closed under "Answered by a decision of his"; 57 items stay op
+§ notice 8c0d73d8-874d-41b6 2026-12-23 10:22:18Z Agent "Record: what the batch 43 review left" finished
+§ notice 479cbb0f-91a4-46a2 2026-12-23 10:36:19Z Agent "Probe: why RationalTest compiles so slowly" finished
+§ report 96ae1735-c048-46ac 2026-12-23 10:36:19Z from a2b7e3d7a24431d1f: **The checker answers the same few questions again and again.** RationalTest asks 3,030 times which declaration a call runs; 71 of these differ. `/` between num
+§ work 98b55f25-1791-499a 2026-12-23 10:36:23Z 15s, 3 calls (Bash 2, Agent 1): Read the probe's half page for the curator; Agent general-purpose opus: Measure the gate's last step in queues; Read the probe's ways forward and note the state
+§ coordinator a9078765-6a83-4b1e 2026-12-23 10:36:48Z after notice
+The `RationalTest` analysis is back, and your joke was the diagnosis: the checker answers the same few questions again and again, because it doesn't keep the answers.
+
+**The numbers:** it asks 3,030 times which declaration a call should run, and only 71 of those questions differ. About 26 of the 34 seconds are the checker.
+
+**Where the time goes:**
+
+1. **Converting numerals, 44%.** `/` has 13 declarations. For `1/2` the checker converts the 1 and the 2 for each of them, 26 times, and does it all again at the next `1/2`.
+2. **Finding a numeral's default type, 22%.** The rule says a lone `2` is a `ZZ32`. The checker first tries all twelve number types and then picks the one called `ZZ32`.
+3. **Working out whether each declaration fits, 18%,** again at every line.
+
+**Your suspects:** the numerals' conversions, yes, two thirds of the time. The 82 `=`, no. This test never brings an `=` to the checker, because they're all worked out earlier.
+
+**Growth is linear,** not exponential. The 8- and 16-bit integer types doubled the cost on 20 December, and batch 43 then took most of it away.
+
+**Can it get under a second?** The probe thinks so, by estimate, but only with several changes:
+
+- **Small and clearly right:** look the default type up by its name, up to 20% off.
+- **The big one:** answer each question once, up to 80% off. The code that makes the choice, one method of about 400 lines, first has to be cut free so that its answer can be kept. The architecture review asks for that step anyway.
+- **Three more** for the rest.
+
+**Next, as you ordered:** optimization, once you've read this. I'd have the probe build the small one, and design and try out the big one. That's your rung, probably two. The report opens with half a page for you: https://github.com/palimondo/fortress/blob/probe/rational-compile/explorations/perf-probes/rational-compile/REPORT.md
+
+Also running: the gate's last step with one, two and three programs at a time. Run 2 still waits for your go. Holding.
+§ notice 893fbc5f-34be-4a67 2026-12-23 10:55:38Z check-in
+§ work 27ea986f-5cd3-4d9a 2026-12-23 10:55:40Z 3s, 3 calls (ReadNotifications 1, send_later 1, Bash 1): ReadNotifications; send_later 45; Check the measurement, the backup and the tree
+
+§ curator 71af5be4-8ad5-8dd4 2026-12-23 10:59:02Z typed
+> 19 unused source files deleted
+
+What were these? Do we have replacements for them? Were they conceptual placeholders for something we would have to recreate and hook up? Do we have it planned?
+§ work 625384e2-71d9-4ea1 2026-12-23 10:59:06Z 46s, 6 calls (Bash 6): List the deleted files and why each was judged dead; Read what each deleted file was, its author and its own comment; Check what replaced each file, and whether the linker's one was a start on a specified feature; See whether the parked plan knows the two files that were starts on specified features; Point the parked plan item to the two deleted starts; Push main and its two copies
+§ coordinator 09f31b41-a635-47d5 2026-12-23 10:59:58Z
+They were leftovers that nothing called. Most were replaced by the team itself, but two were starts on something the specification describes. Both of those belong to work you parked.
+
+**The two starts:**
+
+- **`HygienicRenamer`,** Eric Allen, August 2009, "Implemented hygienic renaming for component linking". It renames the parts of several components so that they can be merged into one, the specification's compound components.
+- **`JavaDBRepository`,** also his, June 2009. It was to keep compiled components in a database instead of files.
+
+You parked that whole chapter on 16 November ("from their alternate universe that I cannot muster any enthusiasm for at the moment"). The plan holds the item, but it didn't mention these two files. I've just added where they stand in git, so whoever takes it up starts from them.
+
+**Replaced by a class that's in use today:**
+
+- **For the code generator:** the old parallelism analyzer, the old base class of the generator, and the old wrapper for Java helpers
+- **For the checker:** the old overloading checker and return-type checker
+- **For desugaring:** the old assignment rewriter
+
+**Experiments and helpers with no job left, as far as I can see:**
+
+- two small classes from January 2012, by Christine Flood, for the compiled transactions, which now work another way
+- a rewriter of method calls, an environment for getters, and a tree walker for the checker
+- six tiny helpers, such as two that print arguments
+
+I looked these up only now, from the files' own comments and first commits. The batch had checked that nothing calls them, but not why they were made, which is your rule from yesterday. I'm adding that to the list for the next deletion.
+
+Holding.
+§ notice 8dfed0da-5353-4363 2026-12-23 11:01:16Z Agent "Measure the gate's last step in queues" finished
+§ report fa97093a-b755-45bc 2026-12-23 11:01:16Z from a68fc94d21907bf9f: All four runs ended, on 46 programs: 42 by one in twelve, and the four slow ones. | | one queue | three | two | one again | |---|---|---|---|---| | start to end
+§ work 4238760b-9552-4d1b 2026-12-23 11:01:23Z 14s, 3 calls (Bash 3): Read the measurement and find what it corrects in the study; Put the measurement into the workflow study; Push main and its two copies
+§ coordinator 0ec2bc7b-1190-47f6 2026-12-23 11:01:41Z after notice
+The gate's last step is measured, and running several programs at once helps much less than I told you:
+
+- **one at a time:** 52 minutes for the whole step
+- **two:** 38
+- **three:** 36
+
+**Why so little:** one program alone keeps 2.7 of the four processors busy, not the 1.7 I gave you. "A little more than twice as fast" was wrong too. It's about a third off.
+
+**It would also blur your 120-second check.** With three at once, slow compiles take 1.6 to 1.9 times as long, so the limit would measure the neighbours as well as the compiler.
+
+**The better lead is the start-up.** The step starts Java afresh for every program, 500 times, and even an empty program takes 1.9 seconds to compile. Two ideas for our talk, neither tried on this step yet:
+
+- start Java from a saved cache, which halved the empty program's compile in one trial
+- compile many programs in one Java process, as testFast does
+
+It's in the workflow study, section 10. Holding.
+§ notice 39afcfed-0eb8-44d9 2026-12-23 11:41:47Z check-in
+§ work 88408167-cca2-4452 2026-12-23 11:41:50Z 24s, 4 calls (Bash 2, ReadNotifications 1, send_later 1): ReadNotifications; Check the machine, the backup and the tree; send_later 45; Run the backup after the restart and check that nothing was rolled back
+§ notice 0637e6d3-e642-49ef 2026-12-23 12:27:23Z check-in
+§ work 62bf5e1e-143b-44f6 2026-12-23 12:27:26Z 20s, 5 calls (Bash 2, ReadNotifications 1, send_later 1, PushNotification 1): ReadNotifications; Check the machine, the backup and the tree; send_later 45; Run the backup after the restart; PushNotification Batch 43's run 2 (the disk caches) waits for your go; the machine is idle. The R
+§ notice 9e4e7b38-0946-44fe 2026-12-23 13:13:24Z check-in
+§ work b5263a44-4895-4f98 2026-12-23 13:13:27Z 14s, 3 calls (ReadNotifications 1, Bash 1, send_later 1): ReadNotifications; Check the machine and the backup, and run it if the machine restarted; send_later 55
+
+§ curator feb8cc62-6c4e-83ea 2026-12-23 13:15:34Z typed
+Before I give you the go for launch, I want the process for running the workflows to be improved. I was AFK. I don't know what happened in the meantime since my last reports. I haven't read your replies and reactions to agents reporting back from probes. I am worried that since the landing of 42nd batch run 2, we open many topics and I need to be sure things didn't get lost along the way. Could you please have a worker go through the visible chat transcript between you and me and try to compress it to topics and decisions open, decision closed, challenges, corrections, etc., so that we have an inventory of what we worked on and what is still open. Like have this done by the full inventory, just text for Sonnet, and then create a compressed timeline with you need to have define a structure that allows you to comb through it through topics, themes, and drill down when needed. Have it maybe have connection to probes that ran and the reports that came back so that you can drill down. I don't know how to organize this work myself, and I don't want to be too prescriptive. Reflect back whether you understand the job, and then you have a freedom to define the best way to achieve this.
+§ work debf6cf7-2c82-4aec 2026-12-23 13:16:00Z 1m05s, 13 calls (Agent 9, Bash 4): Extract the visible chat since that landing, with the workers' reports [failed]; Correct the extraction and run it again; Write the form for the readers of the chat; Agent general-purpose sonnet: Chat inventory, slice 1 (12-19 to 12-20); Agent general-purpose sonnet: Chat inventory, slice 2 (12-21); Agent general-purpose sonnet: Chat inventory, slice 3 (12-22 morning); Agent general-purpose sonnet: Chat inventory, slice 4 (12-22 midday); Agent general-purpose sonnet: Chat inventory, slice 5 (12-22 afternoon); Agent general-purpose sonnet: Chat inventory, slice 6 (12-22 evening); Agent general-purpose sonnet: Chat inventory, slice 7 (12-23 03 to 04); Agent general-purpose sonnet: Chat inventory, slice 8 (12-23 04 to 07); Agent general-purpose sonnet: Chat inventory, slice 9 (12-23 07 to 13); Write the order into the boot note and push
+§ coordinator 90f9b9b7-a374-44b3 2026-12-23 13:17:13Z
+Understood: run 2 waits until we've improved the workflow.
+
+**The job, as I read it:** since run 2 of batch 42 landed on 19 December, we've opened more topics than either of us can hold. You want to see what we worked on, what you decided, what was corrected or challenged, what I promised, and above all what is still open or got lost. You want the overview first, then to open one topic and go down to the probe and its report.
+
+**How I'm doing it:**
+
+1. **Collect.** A script has taken out our visible chat: 176 messages of yours, mine, and what the workers reported. Nine Sonnet readers now each turn one part into short entries: questions, decisions, corrections, promises, ideas. Every message of yours has to end up in at least one.
+2. **Join and check.** One Opus worker sorts the entries by topic and follows each topic through the days. It checks every open point against the repository, because some were settled without either of us saying so, and some promises may stand nowhere.
+3. **Show.** You get a page with three levels:
+   - what's open, sorted by who it waits for
+   - each topic with its short timeline and decisions
+   - below that, the probes and reports with links, and your own words where they carry the point
+
+   The same data stays in the repository, so I can search it too.
+
+It's running now. It only reads text, so it needs no build.
+
+**You don't have to read what I wrote while you were away.** The inventory will hold it. The short version: run 1 landed, the `RationalTest` analysis is in, and the spiral study is done.
+
+If I've misread the job, tell me. Otherwise I'll come back with the page.
+§ notice c1a73b7c-6edb-45b7 2026-12-23 13:18:03Z Agent "Chat inventory, slice 6 (12-22 evening)" finished
+§ report 88581ab5-ac60-4bae 2026-12-23 13:18:03Z from a467dc4db62be294f: Wrote /tmp/claude-0/s/942566632896/scratchpad/inventory/entries/06.jsonl: 62 entries, all parse. Findings 20, promises 8, questions 7, orders 7, asks 6, own-cor
+§ report 733d9b2b-89a1-4f2e 2026-12-23 13:18:04Z from a85ffd0d870a54214: /tmp/claude-0/s/942566632896/scratchpad/inventory/entries/07.jsonl: 61 entries, all parse, all curator messages covered. Finding 12, promise 11, order 9, questi
+§ notice ee286d86-0dc0-4748 2026-12-23 13:18:04Z Agent "Chat inventory, slice 7 (12-23 03 to 04)" finished
+§ work 494b2cc1-f833-4a88 2026-12-23 13:18:06Z 0s, 1 call (Bash 1): Count his messages in each part against the entries so far
+§ report 0a03190a-f0e6-436b 2026-12-23 13:18:09Z from a2899a042acd103c2: 66 entries in /tmp/claude-0/s/942566632896/scratchpad/inventory/entries/04.jsonl; all parse. Kinds: finding 23, question 9, order 7, ask 7, correction 6, promis
+§ notice a57083dd-a51a-4a88 2026-12-23 13:18:10Z Agent "Chat inventory, slice 4 (12-22 midday)" finished
+§ notice 1feb2e29-bb4b-441e 2026-12-23 13:18:13Z Agent "Chat inventory, slice 3 (12-22 morning)" finished
+§ report 83a31665-fd6f-442a 2026-12-23 13:18:13Z from a6387123e0d568c96: 85 entries in /tmp/claude-0/s/942566632896/scratchpad/inventory/entries/03.jsonl, all parsing; all 24 curator messages covered. Finding 23, ask 13, promise 10, 
+§ report cb7ca9a8-b04c-4760 2026-12-23 13:18:13Z from a8f8533588c7c868b: /tmp/claude-0/s/942566632896/scratchpad/inventory/entries/08.jsonl: 65 entries, all parse. finding 23, promise 9, own-correction 8, order 6, ask 4, correction 4
+§ notice 1e0305e3-d2d1-43b8 2026-12-23 13:18:13Z Agent "Chat inventory, slice 8 (12-23 04 to 07)" finished
+§ report 4e7371c2-89ca-4aab 2026-12-23 13:18:14Z from a048864a477cd898a: /tmp/claude-0/s/942566632896/scratchpad/inventory/entries/05.jsonl: 65 entries, all lines parse; all 21 curator messages covered, none unplaced. By kind: findin
+§ notice c7fecaa5-f4b2-403f 2026-12-23 13:18:14Z Agent "Chat inventory, slice 5 (12-22 afternoon)" finished
+§ work f1e8f12d-0919-4372 2026-12-23 13:18:19Z 14s, 3 calls (Bash 3): See whether his comments on pages stand in the transcript; Look at the one voice call in this time; Wait for the last part and count the entries
+§ report 215ace61-7f50-4533 2026-12-23 13:18:26Z from a4d8b2041907a39fc: /tmp/claude-0/s/942566632896/scratchpad/inventory/entries/01.jsonl: 70 entries, all parse. Findings 28, events 13, promises 6, decisions 6, asks 5, orders 4, qu
+§ notice e5403118-8fe6-4603 2026-12-23 13:18:26Z Agent "Chat inventory, slice 1 (12-19 to 12-20)" finished
+
+§ curator e7440cba-d036-4bb0 2026-12-23 13:18:29Z queued
+I'm disappointed in the deletion of those 19 unused source files. I want them to be brought back. They hurt nothing. They show the original team's way. Clearing them achieved what? We lost their legacy. That was misguided policy. Decision by you.
+§ report 9beb5d43-d2ae-44c5 2026-12-23 13:18:30Z from ac288d0adc9f614ac: 85 entries, all lines parse, every curator message covered: 20 question, 12 promise, 10 ask, 9 decision, 8 correction, 7 order, 5 finding, 4 idea, 4 concern, 3 
+§ notice 412d7982-7a8f-4c2c 2026-12-23 13:18:30Z Agent "Chat inventory, slice 2 (12-21)" finished
+§ notice 665ea696-ac82-4d4a 2026-12-23 13:18:49Z Background command "Wait for the last part and count the entries" completed (exit code 0)
+§ work cea5689e-72dd-4c62 2026-12-23 13:18:51Z 59s, 5 calls (Bash 3, Agent 2): See what else is planned to be deleted, in run 2 and in the plan; Agent general-purpose opus: Bring the 19 files of the team back; Check that every part of the chat has its entries; Agent general-purpose opus: Join the chat inventory into topics and a page; Note the orders and the workers
+§ report 99e82c94-6dba-44f4 2026-12-23 13:18:53Z from a6f0c9a6704d79f30: 104 entries, all lines parse: finding 22, question 16, promise 15, order 13, ask 9, own-correction 7, event 7, correction 5, idea 5, decision 3, concern 2. Open
+§ notice 1b236d80-6467-414e 2026-12-23 13:18:53Z Agent "Chat inventory, slice 9 (12-23 07 to 13)" finished
+§ coordinator f8e59dbe-63c7-48da 2026-12-23 13:19:54Z
+You're right, and they're coming back. A worker is undoing that whole commit now, so each file returns exactly as the team left it.
+
+**What did clearing them achieve?** Almost nothing: 1,800 fewer lines to search and to compile. My reason was only that nothing called them. I put them on the batch as an "obvious fix", and never asked what they were or what they'd mean to you. That was my mistake.
+
+**Your rule goes into your positions now:** a file of the team's isn't deleted just because nothing calls it. The other deletions of that kind come off the plan too, about 1,100 more lines of unused classes among them. What you decided by name, such as deleting the old compiler library at the switch-over, stays as it is.
+
+**One more place it touches:** run 2 of batch 43 would delete four more Java files in the disk cache code, because the new code replaces them. The worker is finding out who wrote them, and whether they can stay without harm. I'll bring you that before any launch.
+
+**The inventory:** all nine readers are done, with 661 points and every message of yours covered. One worker now joins them into topics and checks the open ones against the repository.
+
+§ curator 1bb85f68-c80b-8c97 2026-12-23 13:25:15Z typed
+The principle here is that how we are doing the switchover. From the compiled library, we are harvesting the best ideas and bringing them over to one library. I want us to do the same with this cache code. If you say you have superior ideas that replace theirs, perfect. Let's discuss what they are. Let me judge them. And we can replace their solutions with better ones. But for example, just discarding their way of doing where is it? I cannot find it in the chat. So the hygienic renamer or JavaDB repository, like these seem like the things that we need to do. Was you are saying here's the compiled components in the database instead of files. Isn't this something we should go for? Don't we need the hygienic renamer finished rather than deleted? Or here you are saying there were 2 small classes from January 2012 by Christian Flood for the compiled transactions, which now work another way. So I'd like to know how they are working another way, why we chose it. Or was that original Steam another way, or did we invent another way? Like, recall the basic premise of our repository. We are the custodians of their legacy. You do not go to a museum with a broom and swipe the pieces of a vase into a garbage. You carefully scan them, you reconstruct them into the original shape of a vase, show the pieces and show the reconstructed vase to preserve the legacy. Does this make sense? Is an analogy of our role?
+§ work 44d44756-b233-4d52 2026-12-23 13:25:25Z 34s, 5 calls (Bash 2, Agent 2, SendMessage 1): See who wrote today's compiled transactions and the two small classes; See what the revival changed in the transactions and how far the database repository went; SendMessage ab3a8141a3c2b46ad: The curator's principle behind the order; Agent general-purpose opus: Harvest: the caches, the database, the linker; Agent general-purpose opus: Harvest: transactions and the other small files
+§ coordinator 668052bd-8159-4d67 2026-12-23 13:26:07Z
+Yes, it makes sense, and it's our role. A museum with a broom is what I did. Your words go into your positions as the ground rule: the team's pieces are studied and put back together. One of their solutions is replaced only after you've seen both and judged ours better.
+
+**Christine Flood's transactions:** the other way is hers, not ours. The two small classes are her first draft, from 31 January 2012. On 9 April she committed a new version, "Top Level Transactions", and in May she made nested ones work. The compiled path still runs on that version, and the revival has extended it three times. You'll get what each step changed and why, on a small `atomic` example.
+
+**`JavaDBRepository`:** you're probably right about this one. I've now read more than its class name. Eric Allen's comments in it speak of "the resident fortress", creating it if it doesn't exist yet. That looks like the specification's own idea: a store of components on your machine that you install into, link in and upgrade. So this may be a piece of your vase, and `HygienicRenamer` another.
+
+**Two workers are on it now, reading only:**
+
+1. **The store of components:** what the team wanted it to be, who built which piece, how far each got, and what's missing. Beside it, run 2's new cache code against theirs, point by point: what ours does better, where it's only different, and what it would lose. It also says what finishing `HygienicRenamer` and the database would take.
+2. **The other seventeen files:** what idea each one carries, and what became of it.
+
+You judge from those, like the harvest of the compiled library. Until then, run 2's cache code doesn't replace anything. That's one more reason it waits, beside the workflow.
+
+You parked that whole chapter on 16 November. After the first report you can decide whether it stays parked.
+§ notice 92fcc5cd-803f-4e63 2026-12-23 13:29:24Z Agent "Bring the 19 files of the team back" finished
+§ report 2323627e-9f37-4ad6 2026-12-23 13:29:24Z from ab3a8141a3c2b46ad: All 24 paths are back, byte for byte as at `a45ec22ded`, and pushed: `54323c51ee` (code), `271317b461` (record). **Ran:** - `ant compileAll`: successful; librar
+
+§ curator 4afafc84-adb0-487e 2026-12-23 13:29:30Z queued, read 13:29:38Z
+I think November 16th was before we got the thing compiling, right? So we had a different short-term goal at that moment. And now we are at a different stage of the project where that goal changes. If the Christine's flat later idea replaced her early sketch, then that part can be safely deleted. I'm fine with that. That is not vandalism. Her historical repo carries her original if her superseded idea is still in place, improved upon, that's fine. Then those two small classes can go away. I'm not saying that the Java DB repository must be done now. This is not a reason now to postpone our design, maybe just to review it with deadlines in place for comparison, you know?
+§ work 23eb3664-a833-4172 2026-12-23 13:29:31Z 27s, 5 calls (Bash 3, SendMessage 2): Read the new entry and the two rules that it meets; Read the curator's words of 17 December on what a consolidation deletes; SendMessage ab3a8141a3c2b46ad: The curator narrows the rule: P-210 and PLAN; SendMessage afab2c50973ab7eac: What the comparison is for, by the curator; Write the skill writer's task on the custodian's rule
+§ coordinator e83468af-d256-4007 2026-12-23 13:30:03Z
+Yes, you remember right. You parked it on 16 November, and microGPT first compiled on 12 December. That parking belonged to the goal we had then, so I'm changing the plan: the store of components is open again, not for now, with no date.
+
+**The rule gets your finer version:** a piece may go when its idea lives on, improved, in what replaced it, and git keeps the draft. What the rule protects is an idea that would be lost with its piece.
+
+**All 19 files are back,** each byte for byte the team's, and the build and the checks passed. Christine Flood's two early classes can go again under your rule. I'm leaving them until the worker has checked that nothing of the draft is missing from her later code.
+
+**The disk caches:** then the database is no reason to hold up run 2. You'll get our design beside theirs, for you to compare. (You wrote "with deadlines in place". I read that as "with theirs in place".) I've asked the worker to do that part first, so you can judge it before the rest of the report is done.
+
+So run 2 waits for two things: the workflow talk and your look at that comparison.
+§ notice 74edb6ba-1630-4195 2026-12-23 13:31:28Z Agent "Bring the 19 files of the team back" finished
+§ report 3ee7ad9f-444f-4fd4 2026-12-23 13:31:28Z from ab3a8141a3c2b46ad: P-210 and PLAN's line on the fortress operations (296) are narrowed as you asked, in one pushed commit, `90fbf80631`. No code changed. **P-210** (`POSITIONS.md:
+§ coordinator c8ca93fe-99e6-4354 2026-12-23 13:31:29Z interim, after notice
+Now the skill's rules can follow the entry.
+§ work 79b42a54-9612-4587 2026-12-23 13:31:34Z 0s, 1 call (Agent 1): Agent general-purpose opus: Skill change: the custodian's rule
+
+§ curator 5fec3b43-705d-8a7a 2026-12-23 13:35:22Z typed
+> The better lead is the start-up. The step starts Java afresh for every program, 500 times, and even an empty program takes 1.9 seconds to compile. 
+> […]
+> It's in the workflow study, section 10.
+
+Without having read the section 10 of the workflow study yet, I just want to understand whether we cannot compile in parallel in Ant and then run in sequence, because those sequential programs are probably running using the fork join mechanics of Fortress, so that's why they are keeping multiple cores busy. But I assume that the compilation is a single process job and can be done safely in parallel. And by the way, like, I don't understand that when we are saying compiling, is this compiling the library every time, or the library compilation is stored in the cache and we are compiling only the new program? And then are we linking those, or is this running in walk or in run? I am still totally confused by that part.
+§ work defb98f4-7ea3-4318 2026-12-23 13:35:34Z 14s, 2 calls (Bash 1, SendMessage 1): Compare one compile in a fresh Java with one in testFast's long-running one; SendMessage a68fc94d21907bf9f: Next trial: many programs in one Java
+§ coordinator 5fe526e7-8701-4d37 2026-12-23 13:35:54Z
+Your idea points the right way. One part is the other way round, though: the time goes into compiling, not running.
+
+**What the step does for each of the 500 programs:**
+
+1. `fortress compile P.fss` turns the program into a jar
+2. `fortress run P` runs that jar
+
+There's no walk in it. They're the interpreter's test programs, but they run on the compiled path.
+
+**The library** is compiled once, at the start of the step, about four minutes this morning. After that each program compiles only its own file and reads the finished library.
+
+**Linking** isn't a step of its own here. Java loads the program's jar and the library's jars when the program starts. Only if a run fails because a helper file has no jar yet does the script call `fortress link`, which compiles the helpers too.
+
+**Where this morning's time went:** 39 minutes of compiling and 8 of running.
+
+**Why compiling keeps more than two cores busy:** our compiler works through one program on one thread, as you assumed. But Java translates our compiler to machine code while it runs, on threads beside it. Each program starts a fresh Java, so that work is thrown away and done again 500 times. The runs aren't Fortress's fork/join either: this step runs them with one Fortress thread.
+
+**That's why your idea is good.** testFast already compiles many small programs in one long-running Java, and there a compile takes 0.17 seconds in the middle case. In this step it takes 4. They aren't the same programs, so the comparison isn't fair yet.
+
+I've started the fair one: the same 46 programs compiled together first, then run. It also checks that every program gets exactly the same class files and results, because sharing one Java is where a mistake could creep in.
+
+§ curator cd193339-5e07-8d7d 2026-12-23 13:37:50Z typed
+Hey, wait, this sounds like the resident compiler from Scala. We've been discussing this early on in the project some time back in August. Grab those words for additional context. Is this it? We've been saying that would be useful and we would bring it up if necessary.
+§ work 9d9abd03-12bb-4b25 2026-12-23 13:38:00Z 49s, 2 calls (Bash 2): Find the curator's words on a resident compiler, from August on; Read how the decision against a resident compiler came about

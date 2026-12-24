@@ -1,0 +1,216 @@
+§ curator 9c0c0162-9b11-4d79 2026-09-17 10:45:25Z typed, read 10:47:34Z
+Extra brief status report of the ladder-workflow progress?
+§ context 08e2fa90-19c9-4673 2026-09-17 10:47:33Z of session bdff267d, opened by a compaction by the curator
+§ work 0a25239e-414e-4322 2026-09-17 10:47:39Z 7s, 2 calls (Bash 2): Check git log, workflow journal, and running processes; Show what each rung commit changed and the rung 5 draft
+§ coordinator bd4199ec-ef19-41d7 2026-09-17 10:47:53Z
+Four rungs landed and pushed, main fast-forwarded. Rung 5 is being verified now.
+
+| Rung | Name | Edit | Commit |
+|---|---|---|---|
+| 1 | `Equality` | CompilerAlgebra in both prelude lists, checker fix, MaybeTest9 | 1bd8d3ad1 |
+| 2 | `HasRank` | trait in CompilerLibrary | cee79d3f1 |
+| 3 | mutable top-level var | CodeGen + VarCodeGen | 4d419c9e8 |
+| 4 | comparing `assert`/`deny` | eight declarations in CompilerLibrary | b52a32ac2 |
+| 5 | `//` on String | CompilerBuiltin, in skeptic step | uncommitted |
+
+Ladder pass count went from 59 to 75. Gate green after every rung. No design fork hit yet.
+
+**One thing to watch.** Rung 5's own report says it clears the name for four files but moves none to a run. The remaining ranking is now dominated by names behind the array fork (`ImmutableArray` 26, `Array1`, `Array`) and by `LexicographicOrder` 20 and nat checking. The next rungs after 5 will likely hit the fork and stop, which is the designed behavior. Then the decision on array representation comes to you.
+§ coordinator 02ea737e-7396-44fe 2026-09-17 10:47:57Z after notice
+The uncommitted changes belong to the running workflow's rung 5, which is in its verify step and will commit or revert them itself. Committing them from here would race the worker and could snapshot an ungated sealed-tree edit, which the standing rule forbids. I am leaving them to the workflow.
+
+§ curator 8af295f4-85e7-410f 2026-09-17 11:07:31Z typed
+Is the hook still committing the transcripts? Last commit visible from the outside on Github is 3 days old `2cdfee6`. Launch worker to investigate and fix/push?
+§ work faa277d0-b7bf-4ef6 2026-09-17 11:07:39Z 58s, 5 calls (Bash 5): Check remote state and where commit 2cdfee6 sits; Find the mechanism that makes transcript snapshot commits; Read the transcript backup script and the transcripts worktree state [failed]; Inspect the transcripts branch contents, its backup script, and commit dates; Check for worktree removal in the transcript and try pushing the transcripts branch [refused]
+§ coordinator d1ee39fc-f0e7-4368 2026-09-17 11:08:44Z interim
+Checking whether the transcripts worktree was removed and why its pushes stopped.
+§ work 0393306b-eac4-4b6c 2026-09-17 11:08:47Z 3m55s, 6 calls (Bash 6): Look for the worktree removal in the session transcript and compare local vs remote transcripts refs; Compare the blinded transcripts branch locally and on origin; check hook settings and home directory; Re-create the transcripts worktree, run the backup hook once, and check whether its push reached origin; Check interim output and what the backup script is doing; Check the new snapshot commit, how long the push has hung, and the proxy status; Estimate the size of the unpushed transcript data and check push progress
+§ coordinator e400d344-e8d3-4f2e 2026-09-17 11:12:50Z interim
+Waiting on the transcript push. Measuring how much it has to upload.
+§ work 67f81274-66e6-4f2d 2026-09-17 11:12:53Z 4m04s, 6 calls (Bash 6): Measure the unpushed transcript payload and confirm the push is still active; Find the largest unpushed transcript blobs and the push's child processes; Confirm the blob crossed 100 MB at the first failed push, stop the hung push, and read the snapshot script [failed]; Confirm the hung push is gone and read the snapshot script and README; Reset local transcripts branch to the pushed state (old commits kept under a backup ref) and add part-splitting to the snapshot script; Test the splitter, document the parts layout, take a snapshot, and commit the script change
+§ notice 8abd6862-08c6-443d 2026-09-17 11:13:55Z Background command "Re-create the transcripts worktree, run the backup hook once, and check whether its push reached origin" faile
+§ coordinator d2c69f06-c9d7-4308 2026-09-17 11:17:00Z interim
+Script committed. Now running the hook once to snapshot and push.
+§ work 2bb16678-76ed-498e 2026-09-17 11:17:02Z 39s, 1 call (Bash 1): Run the transcript backup hook and verify the push reached origin
+§ coordinator 217af106-36a3-41d4 2026-09-17 11:17:47Z
+Push is running in the background. I will report once it lands.
+§ work 38109ec2-a02f-4cfd 2026-09-17 11:17:51Z 0s, 1 call (Bash 1): Identify the untracked files and check the push progress
+§ coordinator 56aec839-247c-4b83 2026-09-17 11:17:54Z after notice
+The untracked files are rung 6 of the running workflow, which commits or reverts them itself at the end of its rung. I am not committing them from here, since a snapshot of an ungated sealed-tree edit is forbidden and would race the worker. The transcript push is still uploading in the background.
+§ notice 83c22f2b-05fa-4d3b 2026-09-17 11:18:06Z Background command "Run the transcript backup hook and verify the push reached origin" completed (exit code 0)
+§ work 9b20bec8-6137-41a3 2026-09-17 11:18:09Z 0s, 1 call (Bash 1): Read the backup run result
+§ coordinator 91f5f1d5-1ce8-47aa 2026-09-17 11:18:20Z after notice
+Fixed and pushed. The `transcripts` branch on GitHub is now at the snapshot of 11:17 today, with nothing unpushed.
+
+**What was wrong.** The hook kept committing locally but every push since 2026-09-14 20:20 was refused by GitHub. This session's transcript file crossed GitHub's 100 MiB blob limit right then: the last pushed snapshot carried it at 104.8 MB, the next at 104.9 MB. The hook script hides push errors and always exits 0, so nothing showed. Sixty snapshots piled up locally. On top of that the worktree directory the hook runs from was gone from this container, so the hook could not run at all today.
+
+**What I did.**
+- Recreated the worktree at the path the user-level hook expects.
+- Changed the snapshot script to write a transcript over 64 MiB as `<session>.jsonl.parts/000.jsonl`, `001.jsonl` and so on, cut at line boundaries so earlier parts stay byte-identical as the file grows. Documented the layout in the branch README. Commit 6d2796d70 on `transcripts`.
+- Reset the local branch to the last pushed state and took one fresh snapshot, which carries everything the failed snapshots had, because transcripts only grow by appends. The sixty unpushable commits are parked on a local ref named `transcripts-oversize`. Delete it when you like, nothing references it.
+
+**Two things for you.**
+- The project-level `.claude/settings.json` still registers the blinded run's hook at a path that does not exist in this container, so it fails silently every stop. I cannot edit that file. Either drop that entry or leave it, it is harmless.
+- The blinded branch on GitHub also stopped on 2026-09-14. That was the other container's hook and likely the same size cause. Its script needs the same fix if that run is still alive.
+
+The ladder workflow is unaffected and is on rung 6, `IntLiteral`. A FACTS line about the transcript fix will go in with the next commit on the work branch once the workflow is done, to avoid racing its workers on the same file.
+§ event d8917368-49df-4cd8 2026-09-17 11:18:36Z You're out of usage credits. Switch to another model, or manage usage credits at claude.ai/settings/usage?from=cc_cli_limit_message, to continue.
+§ event b41f3b59-4642-401b 2026-09-17 11:51:02Z /model
+
+§ curator ef7cbc62-50c2-4f24 2026-09-17 11:51:02Z typed
+Switching temporary to Opus, while Fable climate credits renew tomorrow. Is the ladder climb still progressing or did it stall due to usage credits depletion of Fable? Resume if that’s the case.
+§ work c245beb1-357d-4d83 2026-09-17 11:51:10Z 27s, 4 calls (Bash 4): Check ladder workflow progress, running processes, and journal state; Read the rung 6 skeptic verdict in full; Read the rest of the skeptic verdict; Confirm the repair agent is actively working
+§ coordinator b1b27678-95da-455a 2026-09-17 11:51:47Z
+Still climbing. Nothing stalled: the workflow's agents are Opus, so the Fable limit never touched them. The repair agent for rung 6 wrote to its transcript one second before I checked.
+
+**Where it stands.** Rungs 1 to 5 are committed and pushed, main fast-forwarded, branch and main both at b45ac2982. Rung 6 is `IntLiteral` comparisons, ledger row 80: the six comparison operators plus `MIN` and `MAX` in the compiler world's `IntLiteral` were stubs that threw at run time, now given bodies over `asZZ64`. The gate is green on it and three of four blocked files moved up.
+
+**Why it is in repair.** The skeptic refused the commit, and its reason is worth your attention. The edit turns a loud failure into a silent wrong answer in one window. A positive integer literal with bit length exactly 64 wraps negative in the code generator, which has carried a "this might not work" comment since 2012, and the new comparisons then compare the wrapped value. The skeptic ran it both ways:
+
+```
+a = 18446744073709551615
+b = 5
+println (a < b)     walk: false     compiled: true
+```
+
+Before this rung that program threw instead. This is the class the ledger calls the most dangerous, a compiled answer that disagrees with the interpreter without saying so. The skeptic demands a new ledger row naming the code generator as the cause, a correction to a false claim in the rung report about which getter is widest, and one inconsistent sentence in the handover fixed. It endorses the eight bodies themselves. The repair agent is doing that now, and the rung commits only if the second verdict passes.
+
+Two rungs remain before the cap of eight. I will report when it finishes.
+§ coordinator 5e4f62fa-327a-4a64 2026-09-17 11:52:05Z after notice
+The uncommitted files are rung 6's work in progress, held by the repair agent. It commits or reverts them itself once the second verdict comes in. Committing them from here would race that agent and would snapshot a sealed-tree edit the gate has not cleared, which the standing rule forbids.
+
+§ curator 860aba44-2928-41de 2026-09-17 11:55:46Z typed
+For my better understanding, I'm not making any decision that should influence the workers. Let's see how their process handles the situation. But isn't this overflow like a moment where we should trap? I don't know whether this is something that is workable in JVM bytecode, but I know that in Swift, the types, numeric types did not uh, overflow silently, rather they stopped abruptly. So this would be in my mind, equivalent behavior. I don't know whether this is achievable in the bytecode assembly in JVM and how the Java usually behaves in these cases. So just educate me and let's see what the workers will do with that.
+§ work d345f951-159f-4c65 2026-09-17 11:56:21Z 17s, 4 calls (Bash 4): Look at the literal codegen and how compiled ZZ32 addition is implemented; Find which addition the libraries bind and what the spec says about overflow; Find which native add the ZZ32 plus operator binds and locate spec text on overflow; Check the spec for overflow exception and wrapping operators
+§ coordinator 0bc9ee1b-0a06-4b3c 2026-09-17 11:57:35Z
+Short answer: trapping is achievable, it is cheap, and Fortress already does it for arithmetic. The bug the skeptic found is not an arithmetic overflow, which is why the existing trap did not catch it.
+
+**What the JVM gives you.** Java's integer arithmetic wraps silently and the language specification requires it. The bytecode has no trapping add. There is no way to read the hardware overflow flag from bytecode either. This is a real difference from .NET, whose bytecode does have trapping opcodes such as `add.ovf`. On the JVM you write the check yourself as a compare and a branch, or you call `Math.addExact`, which HotSpot recognizes and compiles down to an add plus a jump-on-overflow on the hardware flag. Since Java 8 the JDK ships that whole family, including `BigInteger.longValueExact`.
+
+**What Fortress already does.** The compiler world binds the plain operator to the trapping helper and gives wrapping its own operator.
+
+```
+opr +(self, other:ZZ32): ZZ32 = jIntOverflowingAdd(self,other)
+opr ⊞(self, other:ZZ32): ZZ32 = jIntWrappingAdd(self,other)
+
+public static int intOverflowingAdd(int a, int b) {
+    int c = a + b;
+    if (((c ^ a) & (c ^ b)) < 0) throw ...IntegerOverflow...;
+    return c;
+}
+```
+
+That is the Swift split, trap by default with an explicit wrapping operator, and Fortress had it two years before Swift was announced. There is a saturating family as well, which Swift does not have. The spec carries ⊞ as a ring operator on ℤ, so it is design intent and not an implementation whim. One difference from Swift: Fortress throws a catchable exception, where Swift's trap is a hard stop. For a numerical language the catchable one is the more useful choice.
+
+**What it costs.** A not-taken branch, so nothing measurable by itself. The real cost is that the branch is a side exit from the loop body, which weakens vectorization. That is worth measuring on microGPT's kernels later, and the wrapping operators exist for the places where it matters.
+
+**Why this bug is different.** No operator ran. The literal itself was destroyed at compile time, before the program started. The code generator picks a representation by bit length, and for a positive value the test it uses admits one bit too many, so a value just under two to the sixty-fourth takes the signed-long path and wraps. The exact path already exists right below it: past that width the generator passes the decimal string and builds an arbitrary-precision literal. So the value was recoverable and was thrown away. A run-time trap cannot help, because by then the class file holds the wrong number.
+
+I am leaving the remedy to the repair agent and will report what it does.
+
+§ curator 460b2f3f-b410-4c7d 2026-09-17 11:57:50Z typed, read 11:58:15Z
+Also, did you understand Fable's explanation about the transcripts? I'm a bit like worried that something remained uncommitted to the transcripts branch. What was that part about? Transcripts oversize. It, it said the 60 unpublishable commits are parked on local ref. Can that be pushed or split and pushed? Or was that like what it did? that it did split it and commit it to transcripts and the original two long files are in the branch. But okay, it doesn't matter if, if they are in this local repo, if, if they cannot be pushed outside of here. Deleting it would just free space here in, in this container or something. I don't think we are that desperate yet.
+§ work a09415b4-4892-49c1 2026-09-17 11:57:55Z 1s, 1 call (Bash 1): Check whether the repair agent is still active before deciding on the uncommitted files
+§ coordinator 921b1e9c-d478-461b 2026-09-17 11:57:59Z after notice
+The repair agent wrote to its transcript three seconds ago and has added a probe file for the overflow case the skeptic demanded. Those files are its working state, and it commits or reverts them itself. I am not touching them.
+§ coordinator c9913044-1bb7-48ee 2026-09-17 11:58:24Z interim
+Let me verify rather than assume: check whether anything in the parked commits is missing from what was pushed.
+§ work ac5f4313-4f99-48d3 2026-09-17 11:58:30Z 40s, 3 calls (Bash 3): Compare the parked snapshots against what is on GitHub, accounting for the part split; Verify every parked file's bytes are a prefix of what was pushed; Measure disk held by the parked transcript commits
+§ coordinator 863ae068-9f58-4080 2026-09-17 11:59:34Z
+Verified rather than assumed. Nothing was lost.
+
+I compared the tip of the parked ref against what is now on GitHub, file by file, and then byte by byte. All 323 transcript files are present in both, none is smaller on GitHub, and for every one of them the parked bytes are an exact prefix of the pushed bytes. That is the whole content of those 60 commits.
+
+**What the parked ref actually holds.** History, not content. Each of those 60 commits was one snapshot boundary, a moment in time with the transcript as it stood. Since transcripts only ever grow by appends, the newest snapshot contains every older one. What the parked ref preserves that GitHub now lacks is only the list of when each snapshot was taken, and the transcripts carry their own timestamps inside, so that information is not lost either.
+
+**Could it be pushed.** Yes, by rewriting those 60 commits into the new split layout and pushing the rewritten chain. I would rather not. It buys back only the snapshot boundaries, it rewrites history on a branch that already has a clean successor, and it means uploading several gigabytes through the proxy for that.
+
+**Space.** Deleting the ref would help here and nowhere else, and the bigger number is elsewhere.
+
+| what | on disk |
+|---|---|
+| objects only reachable from the parked ref | 4.7 GB |
+| all loose objects in this clone | 21.1 GB |
+| free on the container | 3.2 GB |
+
+The 21 GB is the thing to look at. Every transcript snapshot ever made sits in this clone as a loose object, uncompressed and undeltaed, including the ones that did push. A plain repack would delta the near-identical appends against each other and should reclaim most of it without deleting anything reachable. I am not running it now, because it takes a repository lock and the climb's workers are committing. I will run it once the workflow finishes.
+
+The free space is drifting down, 3.7 GB an hour ago and 3.2 GB now, and the climb needs room for its caches. If it gets tight before the workflow ends I will sweep the test caches first, which is the cheap and safe move, and tell you.
+§ work c8e68efc-4d94-4d9f 2026-09-17 11:59:54Z 1s, 1 call (Bash 1): Confirm the repair agent is still active and check disk
+§ coordinator cb6c35b3-c4c7-4586 2026-09-17 11:59:57Z after notice
+The repair agent wrote two seconds ago and still holds rung 6's files. Same answer as before: they are its working state, gated but not yet verified, and it commits or reverts them itself. Disk is steady at 3.2 GB free.
+
+§ curator 2c67edc3-79cf-4a20 2026-09-17 12:01:34Z typed
+Can you note somewhere in, in, like, I don't know where we keep performance related notes that thing with the checks that prevent vectorization? Like, can you note that somewhere that we make sure to do good there? I mean, did we remember to do the best we can?
+§ work 16bfbb33-ffa8-40d2 2026-09-17 12:01:41Z 12s, 4 calls (Bash 4): Find where performance notes are kept; Look inside perf-probes for an existing notes file; Read the performance roadmap head and its last commit; Read the rest of the performance roadmap
+§ coordinator bb9ae80f-8731-4026 2026-09-17 12:02:37Z interim
+Found the right home: `explorations/performance-roadmap.md`, untouched by the workflow. Its step A5 currently claims SIMD comes free from HotSpot, which this finding qualifies.
+§ work 9ee40d0a-87a0-4a63 2026-09-17 12:02:49Z 21s, 3 calls (Bash 3): Add the vectorization note to the performance roadmap; Commit the roadmap note; Push the branch and fast-forward main
+§ coordinator 18e1a40b-3b3a-4ce6 2026-09-17 12:03:20Z
+Noted and pushed as 679d62af3, in `explorations/performance-roadmap.md`, which is where the performance thinking lives and which the workflow is not touching.
+
+Two changes there. Step A5 claimed that bounds-check elimination and SIMD come free from HotSpot once loops are lowered to counted form. That is now qualified in place: true for floating point, not for integers. The corrections section carries the full note.
+
+**On whether we did the best we can, the honest answer is that the language did.** The compiler world's `+` on `ZZ32` traps, `⊞` is the explicit wrapping operator next to it, and there is a saturating family besides. That is Swift's split, with a catchable exception instead of a hard stop and an extra family Swift never added, and the spec carries the wrapping operator as a ring operator, so it is design intent. Fortress had this two years before Swift shipped.
+
+**What we have not done is measure the price.** The note records the mechanism, that HotSpot's vectorizer takes only counted loops with no control flow in the body, so the trap's branch keeps integer loops scalar. It records the scope honestly: microGPT's hot arithmetic is floating point and does not trap, so the driver program is unaffected; what pays is integer work, meaning indices, counters and the address arithmetic the specialized arrays will introduce. It lists four ways out in order of cost, from letting the JIT fold the check away, through switching the hand-written sign test to the JDK's exact-arithmetic call that the JIT can reason about, to using the wrapping operator where the algebra proves the range. And it says plainly that none of this is measured on this tree, only read off HotSpot's documented restrictions, and that the benchmark harness in phase 0.2 is where it gets settled.
+
+One thing I deliberately left out. This also deserves a line in the facts file, but the repair agent has that file open right now, so I will add it once the climb finishes rather than race it.
+§ work 12200f45-ec89-422a 2026-09-17 12:03:40Z 7s, 2 calls (Bash 2): Recheck workflow activity and working tree; Check for a running build under the repair agent
+§ coordinator 1aa2ab2f-6ebf-4005 2026-09-17 12:03:50Z after notice
+The repair agent is running a build right now, started at 12:01, one JVM at 85% CPU. Rung 6's files stay with it until its gate finishes and the second verdict decides commit or revert.
+
+§ curator a28f5245-4edd-448c 2026-09-17 14:03:51Z typed
+What’s new in the ladder climb since we last checked?
+§ work 32e00565-d85f-4f35 2026-09-17 14:03:59Z 17s, 3 calls (Bash 3): Check ladder progress since last check; Read the rung 6 and rung 7 commit messages; Check the ledger commit and read the rung 8 plan
+§ coordinator 270a20c0-97c9-4a8b 2026-09-17 14:04:29Z
+Three rungs since we last looked, and the climb is on its last one.
+
+| Rung | Name | What it took | Commit |
+|---|---|---|---|
+| 6 | `IntLiteral` comparisons | eight stub bodies in the compiler prelude | 54861b62a |
+| 7 | `IntLiteral` arithmetic | a new native helper plus one mapping in the name czar | 2027f519b |
+| 8 | `BIG ⅀` | four lines of prelude, running now | in flight |
+
+Ladder pass count moved from 75 to 81. The gate was green on both landed rungs, counted from the output rather than read off the build's success line.
+
+**The skeptic's refusal worked.** The repair agent did all three things it demanded. It opened ledger row 317 for the overflow, it corrected the false claim about which getter was widest, and it fixed the handover sentence that disagreed with the report. The rung 6 commit message now states plainly that the wider getter was available and gives the real reason for not taking it, which is that the arbitrary-precision path is untested here.
+
+**Rung 7 then found the same bug is worse than thought.** The comparison case was only half of it. With arithmetic bodies in place, this program answers 4294967296 under the interpreter and 0 compiled:
+
+```
+a = 4294967295
+b = 1
+println (a + b)
+```
+
+The literal was already wrapped before the addition ran. The worker widened row 317 with that probe and opened row 318, and said explicitly that the repair belongs in the code generator and is a rung of its own. That is the right call and it is the fix I described to you earlier.
+
+**Rung 7 is also the first rung to touch Java and the linker.** It added a native helper for building integer literals and had to map one descriptor in the name czar. The worker recorded why it could not take the obvious route, which would have changed the descriptor of every literal-typed slot in the generated world.
+
+Rung 8 is the cap. When it finishes, the workflow does a full ladder re-run and writes the climb record, and I will report the totals and what stopped it. Disk is at 3.1 GB free, down a tenth of a gigabyte in two hours, so it will hold.
+§ coordinator 652e1ae5-b88a-4ff0 2026-09-17 14:04:48Z after notice
+Those are rung 8's files, held by the implement agent that started twenty minutes ago. It commits or reverts them itself once its gate and the skeptic decide. Same reason as before: committing from here would race it and would snapshot an unverified sealed-tree edit.
+
+§ curator 02109598-56c1-4298 2026-09-17 14:06:18Z typed
+Last time we discussed the um, the agent was rejecting something and we were waiting for how it decides on the repair. Can you focus on that story and tell me what happened there? We had some follow-up discussions here about the topic, but I didn't want to influence the worker, right?
+§ work 9fdfc6a9-5c00-4f1b 2026-09-17 14:06:27Z 9s, 2 calls (Bash 2): Read the rung 6 repair agent result and phase order; Read the second skeptic verdict on rung 6
+§ coordinator 8a266ef5-7a37-4fb4 2026-09-17 14:07:01Z
+Here is that story, start to finish. Neither agent saw our conversation.
+
+**The refusal.** The skeptic ran all five of its checks and every one passed. The diff was minimal, the new test passed, both suites were green counted from the logs, the ladder subset moved three files up and none down, and the records were present. It refused anyway, and it was explicit about why: it endorsed the eight bodies and refused the record. Its complaint was that the edit had opened a verified, unrecorded window where the compiled path silently disagrees with the interpreter, and that the run's own rule says a fact established by the work goes into the ledger in the same commit. It also caught a false sentence in the rung report, which claimed the getter chosen was the widest available, and one handover sentence that contradicted the report.
+
+**The repair.** The repair agent changed no source at all. It kept the eight bodies untouched, re-derived the defect itself rather than trusting the skeptic, and found it wider in two ways.
+
+The wrap window is not only the 64-bit one. The code generator splits on bit length at both widths, and a bit length of exactly 32 wraps the same way, so `4294967295` is stored as minus one just as the larger literal is.
+
+And declaring the type is not a workaround. Writing `a: ZZ64 = 4294967295` still gives the wrong answer, because the coercion from literal to `ZZ64` reads the value that was already wrecked. That half of the bug predates rung 6 entirely and has always been silently wrong. Rung 6 only opened the other half, the undeclared one, by replacing a throw with a body.
+
+It opened ledger row 317 with both halves, kept the probes, corrected the false claim by saying plainly that the wider getter was available and that the narrower one was taken because the arbitrary-precision path is exercised by nothing in this tree, and fixed the handover sentence.
+
+**The second verdict approved,** and still listed five things it was unhappy about, including a miscount in the report of twenty three assertions where the test has twenty two, and stale totals in the ledger header. It approved with them recorded rather than silently.
+
+**On convergence.** The agent reached the same conclusion I gave you: the repair belongs in the code generator, and no library edit fixes it because the wrap happens before any getter runs. Its finding was wider than mine. I described the 64-bit window; it found both windows and proved the declared-binding case, which I had assumed would be safe. Rung 7 then widened the row again with the arithmetic case.
+§ work d3ba59ac-112b-4ec9 2026-09-17 14:07:22Z 1s, 1 call (Bash 1): Recheck the tree and workflow activity
+§ coordinator 3ae286b2-e2e8-4c7e 2026-09-17 14:07:26Z after notice
+Rung 8 just moved from implement to its skeptic, ten seconds ago. The files in the tree are that rung's, and the skeptic decides commit or revert. Nothing for me to commit.

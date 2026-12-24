@@ -1,0 +1,453 @@
+§ context dd08a4ff-0278-437c 2026-10-24 04:37:06Z of session fe616d40, opened by an automatic compaction
+§ work 591b8192-661b-44b9 2026-10-24 04:37:14Z 14s, 5 calls (Bash 3, Skill 2): Check the serving model and the clock; Skill fortress-repo; Skill coordinator; Size the boot files and run the index check; Show the index check's sections
+§ coordinator 047f4442-fdd2-41da 2026-10-24 04:37:35Z interim, after notice
+Batch 22 has landed. I'm finishing the boot reads, then sending you the landing notice.
+§ work 94014f27-e751-4691 2026-10-24 04:37:37Z 20s, 6 calls (Read 3, Bash 1, ToolSearch 1, PushNotification 1): Check that the three branches carry the landing; ToolSearch select:PushNotification; PushNotification Batch 22 landed at 04:34 UTC: gate green, distance 5 to 0, checker count 3 to 0,; Read coordinator/FACTS.md [53K result]; Read coordinator/FACTS.md [62K result]; Read coordinator/FACTS.md [55K result]
+§ coordinator 231dd606-17a5-40b6 2026-10-24 04:38:00Z interim, after notice
+Still on the boot reads (FACTS, then POSITIONS and INDEX). Batch 22's landing steps follow.
+§ work ed769bf7-df3a-4647 2026-10-24 04:38:01Z 26s, 11 calls (Read 10, Bash 1): Read coordinator/FACTS.md [67K result]; Read coordinator/POSITIONS.md [66K result]; Read coordinator/POSITIONS.md; Read coordinator/INDEX.md [53K result]; Read coordinator/INDEX.md [63K result]; Read coordinator/INDEX.md [failed] x2; Read coordinator/INDEX.md [36K result]; Read coordinator/INDEX.md [53K result]; Read coordinator/INDEX.md [49K result]; Read PLAN's first section and the held list [22K result]
+§ coordinator 41bc54c3-d0a0-46ab 2026-10-24 04:38:41Z interim, after notice
+Boot done. Batch 22 landed green. I'm starting its landing steps: task sweep, the FACTS check, then the review and the orientation update.
+§ work a914d095-f379-4216 2026-10-24 04:38:43Z 45s, 7 calls (Bash 7): Sweep the batch's tasks and list the FACTS changes since the base; Trace which commit wrote F-53's present text; List batch 22's record files and the gate's times; Read the first part of batch 22's record; Read the record's points, items and leftovers [22K result]; Read the gate's distance seconds and record.py's usage; Check the per-site list holds batch 22's sites
+§ coordinator fa7789f9-4e1e-4cc8 2026-10-24 04:39:31Z interim, after notice
+Fixing F-53, which the commit stage folded by a word swap. Then the review and the orientation update.
+§ work f9292be7-f810-41bc 2026-10-24 04:39:38Z 48s, 6 calls (Bash 6): Rewrite F-53 for the zero and check the record; Commit F-53's rewrite and push to the three branches; Find the 21b post-batch review's launch prompt in the transcript; List the last agent and workflow launches with their descriptions; Extract the 21b review and orientation launch inputs; Show the word changes in the line-moved FACTS entries
+§ coordinator f43e3b0c-96d8-46be 2026-10-24 04:40:40Z interim, after notice
+Launching the post-batch review and the orientation update now.
+§ work 1e17de37-25b8-4557 2026-10-24 04:40:52Z 44s, 7 calls (Bash 5, Agent 1, Workflow 1): Agent general-purpose opus: Post-batch review of climb batch 22; Workflow explorations/coordinator/tools/orientation/orientation.js; Read the clock and list the worktrees with their sizes; Remove the batch's gather worktree; Read the gate's suite lines and PLAN's phase 4; List PLAN's headings and the gate summary's head; Read PLAN's phase 4 and the suite counts
+§ coordinator eac3f007-bf64-4611 2026-10-24 04:41:41Z interim, after notice
+Writing the boot note while the review and the orientation update run.
+§ work cd388afa-3a6e-4aff 2026-10-24 04:41:42Z 51s, 4 calls (Bash 3, Write 1): Read the clock; Write coordinator/BOOT.md; Commit the boot note and push to the three branches; Read the curator profile before drafting asks
+§ coordinator 267f0358-f718-4c4d 2026-10-24 04:42:42Z after notice
+Batch 22 landed at 04:34 UTC (06:34 your time).
+
+- **Gate:** green. The distance went from 5 to 0 and the checker count from 3 to 0, with no crash.
+- **microGPT:** the walk check passed 7 of 7 on both programs.
+- **Pushed:** all three branches have it.
+
+So the distance to the switch-over is at zero, which is phase 3's goal.
+
+**One fix:** the commit stage changed the numbers in F-53 by plain word swap. That left the five old errors listed as "its 0". I rewrote the entry for the zero and pushed it.
+
+**Running now:** the Opus review of the batch, and the update of the worker skill's section on the revival's changes. I'll commit and route both when they finish.
+
+**Phase 4:** the switch-over doesn't fall under the standing go for phase 3. Its first batch, the natives, needs your go. I'll ask for it this morning, together with the other open questions, one per message.
+§ notice 8d387577-9071-40bb 2026-10-24 04:47:05Z Dynamic workflow "The fortress-repo skill's orientation (its revival part): consolidate it whole, or update it from a landing's FA
+§ work ce862b11-3513-414a 2026-10-24 04:47:10Z 12s, 2 calls (Bash 2): List the orientation run's output and the tree's status; Commit the orientation admission and push to the three branches
+§ coordinator 7e5b3055-6e83-4279 2026-10-24 04:47:28Z after notice
+The orientation update is done. It changes none of the skill's sections on the revival's changes, so there's nothing to install from it. I've committed its report.
+
+It found two skill sentences the batch made false. Both go to the skill writer with the review's findings:
+
+- **The cache entry example** at `SKILL.md:100`: its span should now read `12:1~158:2`, not `12:1~156:2`.
+- **The rule in `library.md:39`** that every `abstract` member in an api is declared in the component too: seven of `String`'s members are an exception under the default answer to question 1 (row 816). Whether the skill names that exception waits on your answer.
+§ notice 305faf71-b9c5-45dc 2026-10-24 05:07:15Z Agent "Post-batch review of climb batch 22" finished
+§ report 40401a6b-41fb-4237 2026-10-24 05:07:15Z from a7f212f23417a54b2: Output too large (72.7KB). Full output saved to: /root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/toolu_01G4e3NYCzqM
+§ work 3e7c3632-5124-46e4 2026-10-24 05:07:20Z 1m04s, 10 calls (Read 5, Bash 4, Agent 1): Check the review file's form and its end; Copy the review into the tree and list its headings; Read reviews/batch-22-review.md x5; Commit the review with its INDEX line, then print 21b's routing prompt; Agent general-purpose opus: Route batch 22's post-batch review; Read the skill writer script's usage and 21b's task files
+§ coordinator 483f4774-b2dd-45f5 2026-10-24 05:08:29Z interim, after notice
+Routing worker is running. Next I'm writing the skill writer's task for the false skill sentences.
+§ work 3aac1d14-1eaf-44bf 2026-10-24 05:08:40Z 1m37s, 7 calls (Bash 4, Write 2, Agent 1): Write batch22/task-b22-install.md; Start the skill writer on batch 22's skill fixes; Read the clock and question 1 in batch 22's record; Write batch22/ask1-row816.md; Show ledger row 816; Agent general-purpose opus: Probe: api abstract members in compiled code; Read the natives plan's section 3
+§ coordinator 8eb7d482-d8ad-4221 2026-10-24 05:10:22Z interim, after notice
+Drafting this morning's asks while three workers run: the routing, the skill writer, and a probe for question 1.
+§ work d9788f19-b955-44db 2026-10-24 05:10:32Z 0s, 1 call (Write 1): Write batch22/askA-phase4-go.md
+§ coordinator 411409a2-2e05-413b 2026-10-24 05:10:39Z after notice
+Three workers are running, and I've drafted the first two asks for this morning:
+
+- **The routing worker:** brings PLAN, the review queue, the FACTS entries the landing left false (F-240, F-281, F-34, F-245, F-61) and two ledger notes up to batch 22.
+- **The skill writer:** fixes five skill sentences the batch made false.
+  - The cache entry example at `SKILL.md:100`.
+  - The count stage's time and glossary in `compiler.md`.
+  - The sentence on when the switch-over comes, at `SKILL.md:79`.
+  - The api header rule in `library.md:38`.
+- **A probe for question 1 (row 816):** it checks whether the code generator can stop the run-time failure itself. That would give a third option beside the two in the batch record.
+
+The first ask asks for your go on phase 4's first batch, the natives' mechanism. The second, question 1, waits for the probe's result.
+§ notice c958898e-c2da-4f60 2026-10-24 05:10:56Z Background command "Start the skill writer on batch 22's skill fixes" completed (exit code 0)
+§ work c142f559-a993-4808 2026-10-24 05:11:00Z 23s, 3 calls (Bash 2, Agent 1): Read the skill writer's report and the recent commits; Push the writer's commit and print 21b's cold-read prompt; Agent general-purpose opus: Cold read of 22's skill fixes
+§ coordinator 9f49087a-12f6-4220 2026-10-24 05:11:27Z after notice
+The skill writer fixed the five sentences in one commit, which is now pushed, and its lint check found nothing. A cold reader, given only the skill, is now reading the changed parts. The routing worker and the question-1 probe are still running.
+§ notice 96da2c13-b544-4442 2026-10-24 05:16:12Z check-in
+§ work 4b0f7d3a-6c81-464c 2026-10-24 05:16:15Z 0s, 1 call (ReadNotifications 1): ReadNotifications
+§ notice c261c17f-1110-4619 2026-10-24 05:17:21Z Agent "Cold read of 22's skill fixes" finished
+§ report d3818cff-8ffe-4841 2026-10-24 05:17:21Z from ab4ac33c6fc36ebf4: Cold read of `fortress-repo` at 3ba95468d (base 4d131544b). I read the parts `SKILL.md`, `references/compiler.md` and `references/library.md`. I left out `refer
+§ work b1cf07f8-ed26-4585 2026-10-24 05:17:35Z 24s, 4 calls (Bash 3, Write 1): Save the cold read for the writer and check two of its points; Extract the cold read's report from its transcript; Write batch22/task-b22-fixes.md; Resume the skill writer on the cold read's flags
+§ coordinator 2d0db607-9876-416c 2026-10-24 05:18:03Z after notice
+The cold reader raised 18 flags on the skill writer's change, four of them high. I've sent them back to the writer with my rulings on the ones that need a call. Two I ruled to leave as they are, since nothing on record backs them: giving a new native a compiled binding, and running the count stage after a library edit. The routing worker and the question-1 probe are still running.
+§ notice ee2cd65f-4f74-4c17 2026-10-24 05:20:00Z Background command "Resume the skill writer on the cold read's flags" completed (exit code 0)
+§ work 9aabda22-58b4-46dd 2026-10-24 05:20:05Z 16s, 2 calls (Bash 2): Read the writer's fixes report and the recent commits; Push the writer's fixes to the three branches
+§ coordinator 27749e88-6a25-47c2 2026-10-24 05:20:25Z after notice
+The skill writer fixed all 18 of the cold reader's flags in one commit, which is now pushed. Its lint check found nothing.
+
+- **Left open:** half of one flag, which header a member written `abstract` takes when the api's and the component's headers differ. That waits on your answer on row 816.
+- **One correction of its own:** the reader's draft said a count of 0 shows the checker accepts the whole library. The count stage checks only the `FortressLibrary` component and the apis it imports, so the writer worded the sentence to say that.
+
+The routing worker and the question-1 probe are still running.
+§ notice cc517a7e-6315-403f 2026-10-24 05:24:29Z Agent "Route batch 22's post-batch review" finished
+§ report 0515de7b-c575-4e67 2026-10-24 05:24:29Z from a74d0efe7481f1fae: I routed climb batch 22 into the plan and the record in one commit on `main`, `e0ec620a9` (base `4d131544b`), not pushed. All three checks print nothing new: `r
+§ work 49701843-27d5-41b3 2026-10-24 05:24:34Z 1m08s, 5 calls (Bash 4, Agent 1): Check the tree, push the routing commit and read the clock; Print batch 22's planner launch prompt; Look at how batch 22's base build was made; Make a base worktree at main's tip and start its build in the background; Agent general-purpose opus: Plan phase 4's first batch, the natives
+§ coordinator dbfc4666-0e6a-4a85 2026-10-24 05:25:46Z interim, after notice
+Landing steps are done. The phase 4 planner and the question-1 probe are running. I'm updating the boot note.
+§ work 43939830-a074-474c 2026-10-24 05:26:04Z 23s, 3 calls (Bash 3): Rewrite the boot note's state, running and next sections, then commit and push; Read the clock; Correct the boot note's time and push
+§ coordinator 41b934ff-f67d-4784 2026-10-24 05:26:33Z after notice
+Batch 22's landing steps are all done and pushed:
+
+- **The review:** committed at `explorations/reviews/batch-22-review.md`.
+- **The routing:** PLAN, the review queue, five FACTS entries the landing left false, and two ledger rows are brought up to the landing.
+- **The skill fixes:** the skill writer's five fixes, then the cold reader's 18 flags fixed.
+
+PLAN now says phase 3 is at its exit by the words of P-33, and that whether it is done is your call.
+
+Two workers are running:
+
+- **The phase 4 planner:** drafting climb batch 23, the natives' mechanism (N0), on a new base build at `main`'s tip. It launches only on your go, after a Fable review.
+- **The question-1 probe** (row 816): I'll rewrite that ask with its result before I send it.
+§ notice ef08e440-c9e4-49f9 2026-10-24 05:38:01Z Agent "Probe: api abstract members in compiled code" finished
+§ report 7cfb53a9-372e-4499 2026-10-24 05:38:01Z from a15be35bbe1e1a653: # Row 816's third way: the export check's reading (1), with the code generator closing the failure ## In short - **Row 816's program dies even when `O` defines 
+§ work 357413a9-a56d-4707 2026-10-24 05:38:11Z 37s, 5 calls (Bash 5): Extract the probe's report into its folder; Save the probe's shadow patch and read the ledger note command's usage; Add the probe's note to row 816 and check the ledger; Read the ledger rewrite command's usage; Rewrite row 816 with the probe's finding inside the length limits
+§ coordinator 8eb025d9-badd-45fb 2026-10-24 05:38:53Z interim, after notice
+Committing the row 816 probe's report and rewriting question 1 with its result.
+§ work 7bb31aba-eb82-4329 2026-10-24 05:38:59Z 59s, 4 calls (Bash 3, Write 1): Commit the probe report, patch, row 816 and INDEX line, and push; Remove the probe and old base worktrees, and check the new base build; Write batch22/ask1-row816.md; Update the ask and the boot note for the probe's result, then commit and push
+§ coordinator e145faef-fb8e-4a1d 2026-10-24 05:40:05Z after notice
+The question-1 probe (row 816) is in, committed and pushed.
+
+- **What it found:** under the reading as landed, a compiled call of an `abstract` member that only the api declares dies with `NoSuchMethodError`, even where every object defines the member. Of the library's 12 such members, 9 would fail this way once programs compile against it. The other 3 work because a parent trait declares them.
+- **A third way it tried:** the code generator copies the api's `abstract` members onto the trait's compiled interface. It fixes 8 of the 9 (`String`'s 7 and `Range`'s `isEmpty`), but `ReadableArray`'s range subscript, functional methods and an object that lacks the member each need another rung. That's up to 4 rungs.
+- **The ask:** rewritten with three options. I recommend option 2: the component declares the members, for a checker rung and a library rung in one batch.
+
+The probe's finding is now in row 816, and its worktree and the old base's are removed. The phase 4 planner is still running.
+§ notice ce054305-94c4-472b 2026-10-24 06:00:24Z check-in
+§ work aaa6628d-3d6d-4114 2026-10-24 06:00:53Z 0s, 1 call (ReadNotifications 1): ReadNotifications
+§ notice f7b22a81-f80a-46aa 2026-10-24 06:51:55Z Agent "Plan phase 4's first batch, the natives" finished
+§ report 59406d35-1029-4142 2026-10-24 06:51:55Z from a9eb30a4c5f2d8531: **Commit `a6b6e9d06` on `main`, not pushed.** It sits on top of `3e6270dc1`; since `e0ec620a9` main has changed no code. The commit names its paths: `exploratio
+§ work f5fb212a-dc94-44c3 2026-10-24 06:52:14Z 48s, 5 calls (Bash 4, Agent 1): Push the planner's commit and print batch 22's Fable review prompt; Agent general-purpose fable: Fable review of climb batch 23's record; Find the scenario checker's drop scenarios and any landsOnlyWith use; Read the scenarios and how the workflow reads landsOnlyWith; Read the scenario checker's header and setup
+§ coordinator 06e5704a-9943-431f 2026-10-24 06:53:09Z interim, after notice
+Fixing the scenario checker's drop scenarios while the Fable review reads batch 23's record.
+§ work dc000a1b-4e44-441e 2026-10-24 06:53:10Z 1m41s, 12 calls (Bash 11, Edit 1): Read the scenario checker's run and comparison code; See how the manifest writes landsOnlyWith and how the script withholds; Edit coordinator/tools/workflow-scenarios.js; Check the edited scenario checker on today's script and look at check23's options; Read where check23 writes the spliced copy; Splice batch 23 into a scratch copy and run the scenario checker on it; Show check23's error; Generate batch 23's block, splice a scratch copy, and run the scenario checker on it; Find the spliced copy and run the scenario checker on it; Note the change in the checker's header, rerun both checks, commit and push; Read the clock and the head of the phase 4 ask; Read batch 23's estimate and its two questions
+§ coordinator 8d9df5ce-f8de-4f8f 2026-10-24 06:55:00Z after notice
+I fixed the workflow's scenario checker, as the planner flagged. When a scenario drops a rung, it now expects the rungs that land only with that rung to be held back. On the batch 23 splice it reports no problem.
+
+The batch 23 record is drafted and committed: two rungs, the compiled half and walk's half of the natives' mechanism, about 2.4M tokens. A Fable review is reading it now. I'm holding the ask for your go on phase 4 until that review is in, so you get the reviewed record.
+§ notice beb72d77-1453-4b80 2026-10-24 07:14:24Z Agent "Fable review of climb batch 23's record" finished
+§ report 273e3d3c-d30b-48c2 2026-10-24 07:14:24Z from a4644a15391d45aee: Review of climb batch 23's record done and committed: `3108ab29b` on `main` (not pushed), three paths: `explorations/coordinator/CLIMB-BATCH-23.md` (14 lines ch
+§ work 15430ef8-2a25-45a1 2026-10-24 07:15:16Z 1m10s, 8 calls (Bash 8): Check the review and record for walk timings; Look for walk check seconds in the review; Show the review's sentence with the walk seconds; Drop the walk seconds from the review, commit, push both commits and read the clock; Show the exact characters around the walk seconds; Find the other place with the walk seconds; Show line 49's text around the walk seconds; Drop the second walk timing, commit and push
+§ coordinator 77d1e86e-8429-40ac 2026-10-24 07:16:47Z after notice
+A Fable review checked climb batch 23's record and fixed it in place: ready to launch on your go. It had written microGPT's walk-check seconds into its review in two places. I took both out, per your ruling.
+
+**Question.** May climb batch 23, phase 4's first batch, launch, with its two questions at their defaults?
+
+**Context.**
+- Batch 22 landed at 04:34 UTC (06:34 your time). The distance and the checker count are both 0, which is phase 3's goal by the words of P-33.
+- That zero rests on three readings, each on your review list:
+  - how the export check reads an api member written `abstract` (row 816, my next ask);
+  - the checker's gap with unwritten reduction arguments, which the library now avoids by writing them (row 731);
+  - the export check's skip of top-level symbolic operators (row 782).
+
+  Default: phase 3 is done, with those three named beside it.
+- The standing go covers phase 3's batches only, so phase 4 needs yours.
+- **What a native is:** a library body `builtinPrimitive("…")` whose string names one of walk's Java glue classes, such as `"com.sun.fortress.interpreter.glue.prim.FlatString$Size"`. The compiled path can't use those classes. By your decision (P-58), each string will instead name a static Java method in `nativeHelpers/`, which both paths call.
+- **Batch 23, two rungs:**
+  - **C, the compiled path:** a `builtinPrimitive` body whose string names a helper becomes a direct Java call when the file is parsed. A string that names no helper is a static error.
+  - **W, walk:** walk loads a helper named that way, beside its glue classes. W also moves the first 21 bindings onto helpers: 19 of `ZZ32`'s operators, and `Int`'s `asString` and `asExprString`. W lands only with C.
+- **What it changes:** under walk, one value moves. `ZZ32`'s `DIV` by zero now raises `DivisionByZero`, where today the run ends. That is the specification's rule. On the planner's runs the distance and the count stay 0, and walk's suite (688 tests), the specification's 130 examples and the compiled tracks (2,107 tests) pass.
+- **Cost:** about 2.4M tokens written, about 2 h 40 min.
+- **The record's two questions, both consequential:**
+  - **Q1, the distance in phase 4's gates.** P-39 measures the distance only in batches that drive it down. The default keeps it in every gate, report-only, until the switch-over, for about 4 minutes a gate. Without it, the gate doesn't check a moved binding that sits outside the `FortressLibrary` component: 268 of the 393 bindings in the twelve components.
+  - **Q2, the first family in this batch.** PLAN splits the mechanism (N0) from the first bindings moved (N1). The default folds the first family into W, because no program of ours can reach walk's helper paths for methods: only the library's own bindings exercise them.
+
+**Options.**
+1. **Launch now, with both defaults.**
+2. **Launch, with the mechanism alone.** W lands with three top-level tests, and the family moves in the next batch.
+3. **Launch, with the checker count only in the gate,** P-39's present rule.
+
+**How they weigh.**
+- Option 1 tests walk's helper paths on real library bindings at once, and the gate checks every moved binding.
+- Option 2 keeps PLAN's split, but walk's method paths then go untested until the next batch.
+- Option 3 saves about 4 minutes a gate, and leaves most moved bindings unchecked by any gate until the switch-over.
+
+**Recommendation:** 1.
+
+The record: https://github.com/palimondo/fortress/blob/main/explorations/coordinator/CLIMB-BATCH-23.md
+
+§ curator 05841e34-2cfd-4e5e 2026-10-24 11:36:23Z typed
+I need to better understand how we are transitioning between the phase 2, 3, and 4. My understanding is that phase 3 was about driving the checker to the state where we can now type check the full interpreter's library. Our distance is now at 0. So first, is a correct number? Or did we do any choices where we've deliberately did not count some checker errors? Or where we have compromised the library implementation so that we drove the number artificially down? Can we trust this number? And should we move to phase 4? Or should we review the checkers count one more time and make sure we are not dragging some technical debt to the next phase? I think we spoke previously that there are some, there are a lot of questions in the review queue. But maybe before we switch the phase, maybe we should check that review queue for important things. I'm not sure. Then what I worry about next is that we made decisions that are stored as my positions that bends the library or the repo against the original intentions by the designer, like designers, original designers of the language. So before we go to next phase, maybe it would make sense to reevaluate again and maybe correct some decisions that I did. I don't know whether, like, I think you said before that now would be, it would be cheaper to do now than if we do it after we get into the next phase. So I think that has a higher priority than starting the climb of batch 23. To answer the open question from the batch 23, like, let me restate my understanding of the points you were saying, and you should correct me where I'm wrong. So you are saying here that the zero rests on 3 readings each on my review list. So this is probably related to what I was now talking about, that it's zero only if we take these defaults. But maybe we should reevaluate whether these are correct choices and then the count is not zero, or you are, for example, in the third point saying that the exports check skip of top level symbolic operators. So if we didn't skip them, then the count would not be zero. Same with the unwritten reduction arguments, not sure what that is. And the export check, which you would raise as the next question. So I assume this means we can stay here for a moment and do a better cleanup. About the natives, so those are the first phases of the, or I mean first rungs of the phase 4. And if I understand correctly, the plan there is, I recall vaguely what you told me before. I think we did some probe about this, where you told me that the walk is using strings to determine what to call. And it is using some part of its runtime. And that we will now, like, combine the native helpers and extend it so that it covers everything that walk is using by taking, like, bodies of those methods, putting them to the same native helpers component, and so the walk will end up calling the same static Java methods that we will be compiling in the compiler path. Is this the correct understanding? So, from a description of what it changes, I gotta know how this should influence my decision. You're saying that there are two consequential questions. First is about how we will be measuring the distance in phase 4 gates. I don't know what P39 was. We're saying that it measures only in batches that drive it down. So probably I need like more context to make an informed decision. We're saying that without something, the gate doesn't check a moved binding that sits outside of Fortress library. See here, I don't understand what this means. Are you saying that the gate is our test suite that we are running at the end of the batch? So are you saying that our test coverage does not cover the full Fortress library? Or what does it mean that 268 of the 393 bindings in 12 components would not be checked? So does this mean that we should probably start expanding our test suite so that we have fully covered library? Or what is the implication? I'm not sure I understand what this is about. The second question, again, I'm not sure what this is about. It says something like that the plan has N0 mechanism and first bindings moved N1. So I assume this N is about the natives. And we are saying how we will get them from the walks helper library to the shared library, which is used by compiled path, and we will be like switching over that the walk uses the same static Java methods. Is that correct understanding? I don't know what that question is actually. So do you give me launch with both, like with both what? With both questions, consequential questions or what? Yeah, probably that's what you are asking, because then you are saying, oh no, you are probably asking about mechanism N0 and moved bindings N1, because the second option is to just the mechanism, that would be probably just the N0. So your recommendation is option 1. Test walk helper methods path on real library endings at once. And the gate jets every move binding. Yes, that makes sense to me. What is the option 2? You're saying that the plan was originally estimate, like the original plan said it should be done in 2 different rungs or in 2 different batches. Don't understand the consequences between these 2. Oh, okay. I need you now to switch like to the executive assistant mode and help me decide what are the next best steps for the project. I think we do not need to rush to the next phase. We should measure twice at once. So I want to reevaluate the decisions I took. You said we did some reevaluation, like we ran some probe back in September. Now you did something already during the consolidation of the record in Perl. I think we did some re-evaluation. So I think before we start the next batch, we need to reassess. Another thing, after all these batch landings, I want you to update the, we have an artifact called revival so far. So if you can launch the worker to update it to the current state, that would be helpful. And I think we said we should consolidate the plan. That was open thing we should do. Like we did the text positions. And I think this was the last part of the record which we didn't re-evaluate and reassess. So maybe before we rush into the next phase, we should re-evaluate the plan where we stand. So I don't know how to call this phase between phases. Like we should reassess our plan and not rush into the next phase yet, I think. So I said many things, help me organize what is there to do and what are the best choices for the project forward.
+§ work 4a865fd6-80b4-4288 2026-10-24 11:37:49Z 3m06s, 7 calls (Bash 4, Artifact 2, Agent 1): Read the review queue's head and its sections; Artifact read [49K result]; Artifact read; Agent general-purpose opus: Update the Revival So Far page; Record the hold of batch 23 in the boot note and push; Find his message's time in the transcript; Correct the hold's time and push
+§ coordinator 331c3fac-d0d6-4b51 2026-10-24 11:41:16Z
+I'm holding batch 23, as you asked. The worker that updates the "Revival So Far" page is running. Your questions in order, then the steps I propose.
+
+## Can we trust the zero?
+
+**As a measurement, yes.** The distance stage runs the compiled checker over the library's 12 core apis and their 12 components. It runs every check of each, whatever an earlier check found. No error is filtered or counted out by hand.
+
+**But it's "zero errors the checker can see".** Four things limit what it sees:
+- **Scope.** The 12 components are 12 of the library's 53. microGPT also imports `System`, `File`, `FileSupport` and `FortressAst`. A check of those four this morning found 31 errors (24 in `FileSupport`).
+- **The checker's own blind spots.** The three readings, below, and other known holes in the gap ledger where the checker accepts too much. For example, at a top-level call it doesn't check a written static argument against its bound (row 470).
+- **Library edits made to satisfy the checker.** Most use the team's own devices: a written static argument, `cast`, an `excludes` clause. Some removed api promises the component never built; batch 22 dropped six subscripts and four getters. Some are readings of ours. Nobody has yet sorted them all against the designers' intent.
+- **Code generation.** The checker says nothing about it. The code generator refuses 50 declarations the checker passes (F-34).
+
+So your instinct is right: the zero is real, but there's debt beside it that nobody has tallied.
+
+## Your restatement of the three readings
+
+- **Row 816, `abstract` api members:** you have it right. Under the other reading the distance is 1 until 12 lines are written. This morning's probe also showed that, as landed, 9 library calls would die at run time once compiled.
+- **Row 731, unwritten reduction arguments:** this one isn't a skipped count. The checker can't work out the element type of `BIG MIN[i <- r] f(i)` unless the type is written, as `BIG MIN[\ZZ32\][i <- r] f(i)`. Your decision P-78 says to write it, and the library now does. So the library's zero is honest. A user program that leaves the type out is still refused.
+- **Row 782, top-level symbolic operators:** right. The export check doesn't compare `+` and its kin between an api and its component. When a probe turned that on, it reported 165 entries. Those look like a fault in the check itself: it reports names spelled alike as missing. So the true number there is unknown until the check is fixed.
+
+## Natives
+
+Your understanding is correct. Walk's library bodies name Java classes by strings. We move each to a static helper in `nativeHelpers/`, which both walk and the compiled path call. Of the 449 bindings:
+- 154 already have a compiled helper with the same signature, so only the string changes;
+- 59 have a helper under another name;
+- 158 need a new helper, written from walk's Java body;
+- 78 wait, for example `NativeArray`, `Thread` and the I/O objects.
+
+## The two questions, more simply
+
+- **Q1, the distance stage in phase 4's gates.**
+  - The gate is the full check before a batch lands: the build, the test suites, and two stages that run the checker over the library. It isn't about test coverage.
+  - Once a binding moves to a helper, the checker compares the binding's declared types with the helper's Java types. The count stage reads only the `FortressLibrary` component. The distance stage reads all 12.
+  - Your decision P-39 runs the slower distance stage only in batches meant to lower it. Keeping it costs about 4 minutes a gate.
+  - I'd keep it.
+- **Q2, the first family.**
+  - N0 is the machinery that lets a string name a helper. N1 is changing the library's strings to use it.
+  - Option 1 changes 21 strings in the same batch, because some of the machinery's paths, the methods with `self`, only run on real library bindings. Option 2 lands the machinery tested only on small functions.
+  - The only difference is when a fault in those paths would show: in this batch or the next.
+  - "Both defaults" meant Q1's and Q2's.
+
+## What I propose: a review between the phases
+
+Call it **the phase 3 exit review**. In order:
+
+1. **An audit of the zero** (Opus, reads and runs small checks). It covers:
+   - what the stages don't see: scope, blind spots, settings;
+   - every library and api change made to clear a checker error, sorted into: the team's own device, restores the team's text, a reading of ours, or a giveaway;
+   - the debt carried into phase 4, each item with its cost now and after the switch-over.
+2. **Your decisions against the designers' intent.** The review of 09-29 covered every decision up to then. The one of 10-23 covered the type decisions; your answers to it rewrote P-157. Not judged since: the entries made after 10-23, the defaults batches 21 to 22 landed, and the non-type decisions after 09-29. An Opus evidence map, then a Fable judgement, with a section for you.
+3. **The review queue, inside step 2.** It holds 256 items, 76 of them consequential. The judgement takes the ones that bear on the designers' intent or the switch-over, about 13 of them first. Not all 256.
+4. **PLAN's consolidation**, after steps 1 to 3: closed items moved out, and phases 4 to 6 rewritten from what the review finds.
+5. **The revival page:** running now. I'll publish it to its link when it's done.
+6. **Then the next batch, on your go:** batch 23 as drafted, or a repair batch first if steps 1 and 2 find something.
+
+**Why now is cheaper.** Today a library change reaches only walk and the checker. After the switch-over, the compiled tests, the code generator and microGPT's compiled build all read the library, so a design change has to be checked on more paths.
+
+**Cost, my estimate:**
+- step 1: about 1.5M to 2.5M;
+- step 2: about 2M to 3M;
+- step 4: about 1M.
+
+Steps 1 and 2 can run at once. The asks I had queued for this morning (row 816, the code-generation question, and the type-decisions items) fold into them, so they won't come to you one by one.
+
+Shall I launch steps 1 and 2?
+§ notice 30d65dc6-96bc-4df1 2026-10-24 11:59:58Z Agent "Update the Revival So Far page" finished
+§ report 8fcdae06-75a8-48a3 2026-10-24 11:59:58Z from a76aae2936ed3bd47: I updated "The revival so far" to the record as it stands on 10-24 and wrote both files. The Markdown is committed as `e62489ef4` on `main`, by its path only. I
+§ work 815aaf3e-0e8a-4dfa 2026-10-24 12:00:19Z 47s, 5 calls (Bash 3, Read 1, Artifact 1): Push the page's Markdown commit and size the new HTML; Read revivalpage/index-new.html [57K result]; Strip the wrapper from the new page and fix the stale switch-over gloss; The Fortress revival from 2026-08-19 to 2026-10-24, told in plain words for its curator.; Bring the story's gloss and the boot note's page line up to date, then commit and push
+§ coordinator 604871bd-aeec-41da 2026-10-24 12:01:13Z after notice
+The "Revival So Far" page is updated and published at its link: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5
+
+What's new on it:
+- **Batches 19 to 22:** each with what it built, its checker count and distance, and the tokens it wrote.
+- **Phase 3's end:** the zero, and the three readings it rests on.
+- **The decisions since 10-19,** in plain words: P-152 to P-157.
+- **The two reviews:** the record's post-mortem of 10-20 to 22, and the type-decisions review of 10-23.
+- **What changed in Fortress since then.**
+- **Phase 4's first batch:** drafted, and waiting for your go.
+
+I fixed one stale line before publishing. The glossary still said the switch-over comes when the checker accepts the library. It now says the checker accepts it, and the switch-over also waits for the library's Java bindings to run on the compiled path.
+
+The page leaves out the walk-check seconds and adds no new walk timing. Its history still has the 10.9 s training step of the first port, from 08-23, as before.
+
+The page's writer noticed one loose end: the type-decisions review advised withdrawing P-75, but P-75 is still in POSITIONS. It goes into step 2, the review of your decisions.
+
+Batch 23 stays held. Shall I launch steps 1 and 2 of the phase 3 exit review, the audit of the zero and the review of your decisions?
+
+§ curator de42d4b5-6fab-4e3b 2026-10-24 13:46:37Z typed
+The revival so far has not updated the chart.
+§ work bc18942d-2f99-4486 2026-10-24 13:47:07Z 1m52s, 5 calls (Bash 5): List the record-growth scripts and how to run them; Read the landings table's form, the chart's use of it, and the later landing commits; See how the scripts use the landings table, and check matplotlib; Find each later batch run's first agent timestamp; Find each later run's earliest agent timestamp, recursively
+§ coordinator 391d5418-702c-4543 2026-10-24 13:49:07Z interim
+Regenerating the record chart to today: adding batches 14 to 22 to its landings table, then rerunning its two scripts.
+§ work c0878748-5764-46da 2026-10-24 13:49:14Z 2m56s, 11 calls (Bash 6, Read 5): Add batches 14 to 22 to the landings table, widen the label band, and rerun both scripts; Read coordinator/process-engineering/record-growth/record-growth.png; Read the chart script's panels and annotations; Move the chart's labels clear of the panel titles and each other, fix the consolidation's end value, and redraw; Read coordinator/process-engineering/record-growth/record-growth.png; Move three annotations off the lines and title, give the end labels room, and redraw; Read coordinator/process-engineering/record-growth/record-growth.png; Move the last two annotations to open space and redraw; Read coordinator/process-engineering/record-growth/record-growth.png; Put the consolidation's note in the empty space at the bottom and redraw; Read coordinator/process-engineering/record-growth/record-growth.png
+§ coordinator b44978cf-b607-41e1 2026-10-24 13:52:16Z interim
+Nearly there; one note still covers the 10-13 drop. Moving it left.
+§ work f3874e23-3e86-481b 2026-10-24 13:52:17Z 38s, 6 calls (Bash 3, Artifact 2, Read 1): Shift the consolidation's note left and redraw; Read coordinator/process-engineering/record-growth/record-growth.png; Find the chart's stale dates in the page, the story and the README; Bring the chart's dates in the page, the story and the README up to 10-24; Artifact revivalpage/page.html [failed]; Artifact read
+§ coordinator 7d663022-9518-4a42 2026-10-24 13:52:59Z interim
+Publishing the redrawn chart to the page now.
+§ work eb819fb1-33f2-4637 2026-10-24 13:53:02Z 15s, 2 calls (Artifact 1, Bash 1): Artifact revivalpage/page.html; Commit the regenerated chart and its data, and push
+§ coordinator 556e06f2-1209-4439 2026-10-24 13:53:23Z
+You're right: the page update left the chart out. I redrew it through today and republished the page with it: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5
+
+- **Added:** batches 14 to 22 now have their landing lines. All three panels run to 10-24: the ledger at 686K characters and 825 rows, FACTS at 236K, POSITIONS at 78K and INDEX at 255K.
+- **Fixed:**
+  - The rows panel's top was raised, so its end value (825) shows again.
+  - The notes on the lines were moved clear of the panel titles and of each other.
+  - The note on the 10-13 consolidation now reads 361K to 124K. It had been showing today's total as the end value.
+- **The chart's scripts:** the landings table, the chart script and its data are committed and pushed with the image.
+
+Batch 23 stays held. Shall I launch steps 1 and 2 of the phase 3 exit review, the audit of the zero and the review of your decisions?
+
+§ curator 20c5ffe3-40d4-4199 2026-10-24 13:56:43Z typed
+Yes.
+§ work f7ec347a-8203-42e9 2026-10-24 13:57:24Z 1m02s, 5 calls (Bash 3, Agent 2): Agent general-purpose opus: Phase 3 exit: audit of the zero; Agent general-purpose opus: Phase 3 exit: decisions evidence map; Record the running review in the boot note and push; Check the process's start, correct the launch times and push; Record the process restart and the next stop in the boot note, then push
+§ coordinator 1b02c981-f9c6-4ca0 2026-10-24 13:58:32Z
+I've launched steps 1 and 2 of the phase 3 exit review. Both workers run on Opus and only read.
+
+1. **The audit of the zero.** It covers:
+   - what the two measuring stages see and miss, with small checks where a check can settle a doubt;
+   - every library change made to clear a checker error, sorted into four kinds:
+     - the team's own device;
+     - a restoration of the team's text;
+     - a reading of ours;
+     - a giveaway (a promise dropped, a `cast` or a `fail` body).
+   - the debt going into phase 4, each item with its cost now and after the switch-over.
+2. **Your decisions against the designers' intent.** It updates the reviews of 09-29 and 10-23 rather than redoing them. Most weight goes to:
+   - the decisions since 10-23;
+   - the non-type decisions not judged since 09-29;
+   - the defaults that landed in your stead;
+   - the review queue's consequential items.
+
+   Your yes covers the Fable judgement that rules on this map once it's done.
+
+When both are in, I'll do PLAN's consolidation, then put the results to you with the next step. Batch 23 stays held until then.
+
+The session's process restarted at 13:45 UTC (15:45 your time), and the workflows survived it. The next stop is due around 02:45 UTC.
+§ notice 669bb451-b493-4c25 2026-10-24 14:22:36Z Agent "Phase 3 exit: decisions evidence map" finished
+§ report 9414db34-ee0b-49f6 2026-10-24 14:22:37Z from aabd96c52e9973d91: Output too large (64.2KB). Full output saved to: /root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/toolu_013bbgQPETam
+§ work 394a8400-5279-4529 2026-10-24 14:22:44Z 22s, 3 calls (Bash 3): Copy the evidence map into the tree, list its sections and read the clock; Read the evidence map's counts; Commit the evidence map with its INDEX line and push
+§ coordinator f0721fca-ea7f-4ea0 2026-10-24 14:23:12Z after notice
+The decisions evidence map is in, committed and pushed. It maps 72 of the 83 POSITIONS entries; the 11 it leaves out are about how the work is run. Two things stand out so far:
+
+- **Earlier advice not acted on:**
+  - 09-29 review: 8 of its 11 items were acted on, 2 in part. The one left undone, the 10-23 review later reversed.
+  - 10-23 review: 4 of its 8 changes were not acted on, P-75's withdrawal among them.
+- **What else it maps:**
+  - the defaults landed in your stead since 10-23;
+  - 10 consequential review-queue items needed before the switch-over;
+  - 15 new tensions between decisions.
+
+It holds evidence only; the verdicts come from the Fable judge. I'm waiting for the audit of the zero before launching the judge. The audit sorts every library change made for the checker, so the judge can see which decisions led to giveaways. The audit is still running.
+§ notice ff9b5a87-96c4-40f7 2026-10-24 14:52:18Z Agent "Phase 3 exit: audit of the zero" finished
+§ report cc2dd560-804a-4ec7 2026-10-24 14:52:18Z from a9cb82c502cd9758e: # Phase 3's zero, audited ## In short - **The number is correct for what it measures.** I re-ran the gate's distance stage on `main`'s code and got `#total 0`, 
+§ work 24fbac75-0f29-48f3 2026-10-24 14:52:28Z 17s, 2 calls (Bash 2): Extract the audit's report into the tree; Commit the audit with its INDEX line, push, and read the clock
+§ coordinator 468353b5-e3e4-41db 2026-10-24 14:52:54Z interim, after notice
+Both inputs are in. Launching the Fable judgement now.
+§ work 86878218-fa85-4c1b 2026-10-24 14:53:06Z 15s, 2 calls (Agent 1, Bash 1): Agent general-purpose fable: Fable judgement: phase 3 exit review; Record the review's progress in the boot note and push
+§ coordinator 6c1ac77a-e4a7-4fb6 2026-10-24 14:53:34Z after notice
+Both steps are in and pushed. The Fable judgement on them is running now.
+
+**What the audit of the zero found.**
+
+**The number is correct for what it measures.** Rerun on today's code, the distance stage gives 0 errors and no crash, with nothing filtered out. A different order of the library's files also gives 0. A blind spot we feared does hide nothing: the unchecked static argument at a top-level call (row 470), measured at all 491 such calls.
+
+**But it isn't yet a zero for the switch-over.** Six things lie outside it:
+1. **The compiled path's own setting.** The stage checks with the implicit bound `Any`, as your decision P-42 promises. `fortress compile` still uses `Object`, and under that setting the same library gives 685 errors. No PLAN step names the flip.
+2. **Top-level symbolic operators (row 782).** The api and the component differ on 9 of them, among them `#` and `:`, which build every range loop. Once compiled, each such call dies at run time. The export check missed them because of a fault of its own: it files each operator twice, once under a key that no component can match. The fix is 10 library lines plus that check.
+3. **Two of `List`'s imports are never checked.** `CovariantCollection` has 12 errors and 2 crashes; `OneShotFlag` has 1.
+4. **Code generation.** It refuses 52 declarations of the twelve components. Four of row 701's five refusals there are lines the revival added to clear checker errors.
+5. **The natives.** None of the 449 is checked until batch 23's rung C.
+6. **Row 816's 12 members,** as in question 1.
+
+Beyond the twelve: in the rest of the library, 30 of the other 40 components hold 624 errors.
+
+**Did we bend the library to reach the zero?** Every library change made for the checker since 09-16, sorted:
+- 14 groups use the team's own devices;
+- 8 restore the team's text;
+- 13 groups take one side where the team's texts split;
+- 22 are giveaways:
+  - 9 rest on your decisions: the flat number tower, ranges over `ZZ32`, `Index`, `fill`/`tabulate`, the list order, `(:)`'s `fail` bodies and the exclusion rule's two. Those are for the judgement.
+  - 9 lose nothing a program could use: mostly api promises of members the component never built.
+  - 4 cost something real:
+    - the `cast` in `String`'s `||` with any value;
+    - nine `Vector` and `Matrix` casts;
+    - the column and row casts;
+    - `Just`'s range subscript typed as a `Condition`.
+
+**The audit's three questions** go to the judge:
+- should the distance check `List`'s two imports;
+- when should row 782's 9 differences be fixed;
+- should P-42's flip be a named step of the switch-over.
+
+When the judgement is in, an Opus writer will turn its section for you into plain text. Then I'll put the decisions to you one at a time, with defaults. Then PLAN's consolidation.
+
+The full audit: https://github.com/palimondo/fortress/blob/main/explorations/reviews/phase3-exit/zero-audit.md
+§ notice 3a893232-b135-4130 2026-10-24 15:09:28Z Agent "Fable judgement: phase 3 exit review" finished
+§ report 2751222c-5c24-4642 2026-10-24 15:09:28Z from a124a8c22668987b7: # Phase 3's exit: the zero, the decisions, the defaults ## 0. How to read this - **The scale.** Each decision or default gets one of four verdicts. *Stands*: th
+§ work 3dbfb35f-0598-4f39 2026-10-24 15:09:51Z 39s, 4 calls (Bash 2, Agent 2): Commit the judgement with its INDEX line, push, and read the clock; Agent general-purpose opus: Probe: AnyIntegral's comprises where clause; Agent general-purpose opus: Route the zero audit's ledger and FACTS items; Check by blame the judge's claim about the team's export check
+§ coordinator b097363b-b0e9-4226 2026-10-24 15:10:51Z after notice
+The Fable judgement is in, committed and pushed: https://github.com/palimondo/fortress/blob/main/explorations/reviews/phase3-exit/judgement.md
+
+**Its verdict, in short:**
+- **The zero is true** for the twelve library parts it counts. It isn't yet the switch-over's zero.
+- **One default bends the designers' later word:** the reading of `abstract` api members (row 816). I checked the key fact myself, by `git blame`. The team's own export check, David Chase's code of 2012, counted every api member against the component. Our rung in batch 21b changed that line, on 10-23, to skip the abstract ones.
+- **None of your type decisions bends the designers' intent** beyond what the 10-23 review found and you already corrected.
+- **Some of your recorded texts carry wrong reasons:**
+  - P-156: it calls the tuple rule "the team's own fix", but the team asked for a conversion.
+  - P-146: it keeps two reasons that the 10-23 review found don't hold.
+  - P-154: the 10-23 correction of its reason was never made.
+  - P-75: the 10-23 review advised withdrawing it, and it still stands.
+  - P-68, P-79, P-155's second sentence and P-33's exit wording are out of date.
+
+  These are record edits; no code changes.
+- **Nothing has to land before batch 23 starts.** Before the compiler's library is deleted, these must land: the `abstract` turn, row 782's nine operators, `List`'s two imports, the code generator's `where` clauses (row 701), the printing overflow (row 321), the 52 declarations the code generator refuses, and the natives.
+
+**Already running, no decision needed:** a probe of the team's commented `AnyIntegral` clause, which may close the coverage proof's open hole (row 487), and the filing of the audit's new ledger rows and FACTS entries.
+
+**The decisions I'll bring, one per message, in this order:**
+1. row 816 (below);
+2. phase 3 done, with its exit restated;
+3. P-58, the natives' form: your yes again, before batch 23;
+4. P-155 read to cover the export check, which fixes row 782's nine operators;
+5. P-75 withdrawn;
+6. your texts to correct, shown as a page with the wording;
+7. two review-queue items without a default;
+8. the go for batch 23.
+
+Then PLAN's consolidation.
+
+---
+
+**Question 1.** When an api writes a member `abstract`, must the component's trait declare that member too?
+
+**Context.**
+- **What `abstract` means here.** An api lists what a component offers. `abstract` on an api member says the trait gives it no body, and each object below the trait gives one. As landed:
+
+      (* api *)        trait String ... abstract balanced(): String ... end
+      (* component *)  trait String ... end           (* no balanced *)
+      (* component *)  object FlatString ... balanced(): String = self end
+
+- **Walk runs this:** it finds `balanced` on the object.
+- **The compiled path doesn't.** A call `s.balanced()` names the JVM interface of the component's `String`, which lists only what the component's trait declares. So the call dies with `NoSuchMethodError`, even though every string object defines `balanced`.
+- **The library has 12 such members:** 7 in `String`, and 5 in `ReadableArray`, `ActualReduction`, `Range` and `AnyMaybe`. Once compiled, 9 would die. The other 3 work because a parent trait declares them.
+- **The team's word, in order:**
+  - The specification's text says both things, in two chapters.
+  - The team's library, written for walk only, left two `String` members out this way.
+  - The team's compiled export check, built against the code generator, refused a component that left a member out. It matched an abstract api member with a component member, abstract or concrete. That check is the later word, and your rule P-26 says the later word wins.
+- **How the zero moved here.** Our rung in batch 21b changed that check to skip abstract members. That change is what brought the distance from 1 to 0 at this point.
+
+**Options.**
+1. **As landed.** No change. The 9 calls die once programs compile against the library.
+2. **Back to the team's check.** The component declares the 12 members, with or without a body, and the checker refuses one that is missing. It is one rung: the checker's count restored, plus 12 bodyless lines, which walk reads as abstract. The distance reads 1 until that rung lands. Today's code generator then emits what the call needs.
+3. **Keep the landed check, and make the code generator copy the api's `abstract` members onto the trait's interface.** That fixes 8 of the 9. It leaves `ReadableArray`'s subscript, functional methods and an object that lacks the member, each needing a rung of its own. It takes up to 4 rungs, and the checker still accepts a missing member.
+
+**How they weigh.**
+- Option 1 costs nothing now and leaves 9 run-time failures for the switch-over.
+- Option 2 is the designers' own way, closes them all, and costs one rung now.
+- Option 3 keeps our reading at more rungs, for a weaker guarantee.
+
+**Recommendation:** 2, with the rung before the switch-over's names batch.
+§ notice d1a8d8f2-8f42-4e69 2026-10-24 15:33:42Z Agent "Route the zero audit's ledger and FACTS items" finished
+§ report 3cc3c021-1a60-4e00 2026-10-24 15:33:42Z from aa2ff123342e1d1dc: All the changes are in one commit on `main`, **`e21ab5389`**, not pushed. It touches only the four record files: `explorations/fortress-gap-ledger.md`, `explora
+§ work afe92247-66db-4213 2026-10-24 15:33:50Z 36s, 2 calls (Bash 2): Push the routing commit and find F-281's stale clause; Correct F-281's latent clause with record.py, check, commit and push
+§ coordinator 6a0ac40d-2863-4551 2026-10-24 15:34:32Z after notice
+The zero audit's findings are filed in the record and pushed.
+
+- **Row 782:** rewritten. I confirmed its cause in the team's code: the checker files every top-level operator twice, once under a key that no component can match.
+- **New rows:**
+  - row 827, the nine operators;
+  - rows 828 and 829, `List`'s two unchecked imports;
+  - row 830, `Avl.fss`.
+- **Closed:** rows 19, 308 and 399, each checked against the code first.
+- **Row 701:** it now names its four walls that the revival added.
+- **FACTS:** F-34 is at 52 declarations, and the new entries are F-287 to F-290. I corrected F-281, which still called row 782 latent.
+
+Two things wait on your answer to question 1 (row 816): F-282 still says the export check "finds no difference", and PLAN still says 58 declarations; that one goes into PLAN's consolidation.
+
+The `AnyIntegral` probe is still running. Question 1 above is the open ask.
+§ report 102f2809-7069-46f1 2026-10-24 16:21:31Z from a4a615758a1d86fba: # The team's `AnyIntegral` clause made live: a probe ## In short - **Neither path can take the team's clause as written, in either placement.** Before any type 

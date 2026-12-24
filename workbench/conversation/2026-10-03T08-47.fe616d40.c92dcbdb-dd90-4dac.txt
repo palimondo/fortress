@@ -1,0 +1,637 @@
+§ curator 9748942d-84f0-41f2 2026-10-03 08:45:30Z typed, read 08:47:03Z
+Boot up.
+§ context c92dcbdb-dd90-4dac 2026-10-03 08:47:02Z of session fe616d40, opened by a compaction by the curator
+§ work be976c4d-1baa-425a 2026-10-03 08:47:09Z 9s, 6 calls (Read 5, Bash 1): Read the clock and repository state; Read coordinator/README.md; Read coordinator/FACTS.md [40K result]; Read coordinator/FACTS.md [failed] x3
+§ coordinator 975f52fd-6639-4968 2026-10-03 08:47:20Z interim
+Booting after the compaction: reading FACTS in pages, then POSITIONS, INDEX, the handover and batch 10's journal.
+§ work 58bd4451-ba29-4a4d 2026-10-03 08:47:20Z 10s, 6 calls (Read 6): Read coordinator/FACTS.md [59K result]; Read coordinator/FACTS.md [29K result]; Read coordinator/FACTS.md; Read coordinator/FACTS.md [21K result]; Read coordinator/FACTS.md [25K result]; Read coordinator/FACTS.md [26K result]
+§ coordinator 9f9774d4-2e4f-45ea 2026-10-03 08:47:33Z interim
+Still booting: FACTS is nearly read, then POSITIONS, INDEX and batch 10's state.
+§ work b4ed28ab-44bb-4f67 2026-10-03 08:47:33Z 10s, 6 calls (Read 5, Bash 1): Read coordinator/FACTS.md [22K result]; Measure POSITIONS and INDEX sizes; Read coordinator/POSITIONS.md [29K result]; Read coordinator/POSITIONS.md [42K result]; Read coordinator/INDEX.md [43K result]; Read coordinator/INDEX.md [45K result]
+§ coordinator 03b358b7-fd74-48bf 2026-10-03 08:47:46Z interim
+Boot is about two thirds done: INDEX next, then the handover, the boot note and batch 10's journal.
+§ work 7100af22-c920-41da 2026-10-03 08:47:46Z 15s, 7 calls (Bash 4, Read 3): Read coordinator/INDEX.md [47K result]; Run the index check script; Show the head of the index check output; Find the handover's section boundaries; Read microgpt-run-c-handover.md [35K result]; Read coordinator/postmortem-2026-09-19/held-list.md; List batch 10 record sections
+§ coordinator d7a3794d-16ff-4dd1 2026-10-03 08:48:03Z interim
+Last boot step: batch 10's record sections and its journal.
+§ work 38c2c481-05ff-45f5 2026-10-03 08:48:04Z 0s, 2 calls (Read 2): Read coordinator/CLIMB-BATCH-10.md x2
+§ coordinator 2b540ae6-52cf-4a58 2026-10-03 08:48:06Z interim
+Now the journal and the agents' last activity.
+§ work 09d25937-8b21-4629 2026-10-03 08:48:09Z 10s, 2 calls (Bash 1, list_triggers 1): Read batch 10 journal and agent last timestamps; list_triggers
+§ coordinator 62099088-72a1-4d57 2026-10-03 08:48:28Z
+Boot is done.
+
+- **Batch 10** is running normally, 3 h 20 min in. All four workers have finished, and the skeptics and one judge are working now.
+- **Check-ins** are set for 09:12, 09:57, 10:42 and 11:27 UTC. One more is at 12:40 UTC, after the platform restarts the session at about 12:33 UTC (14:33 your time).
+- **Cost of compacting now:** that restart may bring back the context from before this compaction. If it does, the automatic compaction fires and I boot again, which writes about 0.2M more. Nothing is lost.
+
+Nothing is waiting on you.
+§ event 55c51f0d-2a86-411f 2026-10-03 08:48:29Z /context
+
+§ curator 91093412-be19-4887 2026-10-03 08:50:18Z typed
+You were just compacted and booted up. Why are you talking about cost of compacting now again?
+§ coordinator 4465025f-35f3-49b6 2026-10-03 08:50:25Z
+You're right, I shouldn't have raised it. You had already compacted, and nothing about it needs deciding.
+
+The one fact behind it: the 12:33 UTC restart can sometimes bring back the context from before a manual compaction. If that happens, I boot again on my own. You don't need to do anything.
+
+§ curator a953e3be-fa78-46b7 2026-10-03 08:50:54Z typed
+That is not true. There was a misattribution of the model. If this is something from your facts that bothers you, please strike it from the record.
+§ work 00347efe-b7f3-463f 2026-10-03 08:51:08Z 33s, 6 calls (Bash 6): Find every record line claiming a restart undoes a compaction; Search Pavol's messages for his earlier word on the misattribution; Find Pavol's earlier words on the context jump after a restart; Read the FACTS history's last section format; Read a short rewritten-entry section of the history; Strike the claim from FACTS, keep it in history, update the boot note
+§ coordinator 6507f57d-f271-4e3d 2026-10-03 08:51:45Z interim
+Struck from FACTS; checking that history holds it verbatim, then committing.
+§ work 93fdaec0-34a3-4d12 2026-10-03 08:51:46Z 12s, 2 calls (Bash 2): Fix the boot note time and verify history holds the old text; Commit and push the struck fact
+§ coordinator 7d7142f4-2fe7-4b81 2026-10-03 08:52:00Z
+I've struck it from FACTS (`f628d8263`). FACTS had stated it as established fact, but the review it came from only inferred it. The old text stays word for word in FACTS-history, as the history file requires. I also took the compaction advice out of the boot note.
+§ notice e3d32cc2-8edf-4ace 2026-10-03 09:13:03Z check-in
+§ work cf701bf1-d99f-46a1 2026-10-03 09:13:04Z 4s, 2 calls (ReadNotifications 1, Bash 1): ReadNotifications; Read batch 10 journal tail and agents' last activity
+§ notice 521cb4b1-37bf-4ccd 2026-10-03 09:57:58Z check-in
+§ work 6381d89f-06b5-467a 2026-10-03 09:58:01Z 6s, 2 calls (ReadNotifications 1, Bash 1): ReadNotifications; Read batch 10 journal tail and agents' last activity
+§ notice 03b4f6d3-62a9-4f79 2026-10-03 10:42:55Z check-in
+§ work 2a1007e3-ee8c-4cb4 2026-10-03 10:42:57Z 5s, 2 calls (ReadNotifications 1, Bash 1): ReadNotifications; Read batch 10 journal tail and agents' last activity
+
+§ curator 78a02b35-cda0-45f0 2026-10-03 10:43:05Z typed
+Okay, I have a question. I am almost done reading the... What is the name of this? The batch 10 blind designs. And there are a lot of estimates. I'd like to understand whether these estimates were provided by the worker that prepared the batches. So was that part of their instructions to estimate them? Or did you estimate them yourself based just on what what they prepared? Like, what are these numbers? Based on like, who, who's doing the guesses, because like, the problem with with all of this is we don't know how good these estimates are. They might be precise or off by a factor of 10. We, I have no idea how to precisely judge that. So, just the first question: Who do, who did the guessing, and what what impact? If if the agents were briefed to provide the guesses, then this is probably a bit different than what you described the workflow skill tells them with ultra code to do not take into account the cost and just design it. As they see fit. So now giving them brief to think about estimates probably changes how they work. It's again just a question. And I'm off to reading the final part decisions put to you because. In an ideal world, I think we would now try and run all of these and see how they turn out in different branches so that we get real numbers and see how those workflows continue. I think the non-blind could be combined into, like, because the non-blind designs basically try to improve upon our existing process. We, we could try to merge best best of both ideas from table and opus, prepare one and run that as a third. Like the, the best version of our pipeline. But what I am not sure is how representative is pipeline, not pipeline, the, the batch 10 that we were estimating on its workload. Like, did we have all kinds of work? Did we have something that touches specification, implementation, in, in compiler? So, I mean, checker and interpreter or, or library. Like, we, we had those hard cases. And maybe now we are optimizing for, like, our pipeline. I think was optimized to cover all of the different cases that we've encountered until that point. And the blind workers were specifically asked to, to optimize this particular run, which is good. Maybe the best strategy is just to pick, like you did with the Sonnet worker when you prepared the briefing for the worker, the blind workers that then we gather the inputs for. The next batch, and then let it be custom designed for the for the shape of that particular run. And is is this like the same process like we are using when we do the preparation for the batch, and we are running Opus, and then a table review, and then we start the batch, like. That is one extra cost that we have in our five existing process, and we are running post batch review anyway. So, if if we ever ran this real measured experiment with with those, we would have to compare what the results were. What. They discovered, like, I don't know, where where do our workers get the instructions to continue growing the ledger of gaps when they encounter issues? But are, are these brief? Are all workers briefed to do this? Or, or I mean, would we get the same behavior from what the blind batches workflows? would produce. And next thing, like we have optimized how each worker gets a briefing from, from our facts, I believe. Like we, we have some, please correct me if I'm wrong here, my assumption. Is that we Look, like previously, we were putting all the facts and positions to each worker in our early letters because we wanted to force them to think globally. Now, I think we do this in a preparation phase that we pick the specific facts and positions that they should be briefed on and that we provide some tooling for them with parameters that they should execute at the beginning and they, it, it should fill their context with the relevant information so that they act with global knowledge and not, not just myopically. Is this correct? And w did the blind workers, w were they aware of this? Did they use it? Have they prepared something with facts and positions? Or I don't know whether these are in plot.md or whether these are in coordinator, whether these are mentioned only in coordinator protocol and they didn't make use of this. So these are my wide ranging questions. And I'm off to reading the, the final chapter and I will probably have more, more questions at the end.
+§ work 446cf650-df3c-445c 2026-10-03 10:43:18Z 1m04s, 6 calls (Bash 6): Check whether the design briefs asked for estimates; Read the leaky brief's deliverable list and find the blind prompt; Find the blind designers' prompts and their wording on estimates; Read the held list's structure; Read the held-while-he-reads section; Write the held points to the scratchpad while the main tree is busy
+§ coordinator f9eda3cb-3e6e-415e 2026-10-03 10:44:30Z
+**Your first question: who did the guessing?** The designers made every estimate themselves. They were asked to:
+- **The brief required it.** Item 4 asked for "the estimate: agents, tokens written by role, wall time, and the assumptions behind each number". It also asked them to say "where checking is worth its cost and where not".
+- **They had a price sheet.** It gave the machine's prices: an agent's starting cost of about 45K, the cache's 5-minute life for workers, build and suite times, and the rule that tokens count as writes only.
+- **So they designed with cost in mind.** You're right that this differs from what the workflow guide tells a designer in ultracode mode, where cost is no constraint. These are cost-aware designs, not ultracode designs.
+- **I did not compute or adjust any number.** The page copies theirs.
+- **Nothing has checked them yet.** No estimate has been compared with a measured run. Batch 10's real cost will be the first number to set them against.
+- **One likely cause of the spread** (3.3M against 7.1M for the blind pair): the first two designers saw batch 9's actual costs, while the blind ones had only the price sheet.
+
+I'm holding your other points until you've read the last section: running the designs for real numbers, a merged non-blind third, whether batch 10 is representative, a blind design for each batch, the ledger instruction, and how the facts briefing works. They're saved in a scratch file for now. The main tree is busy with batch 10's gate, so they go into the held list after the batch lands.
+
+§ curator d62dfbbd-c5d2-404d 2026-10-03 10:59:37Z typed
+Okay, I was listening to the decisions put to you. I had it read on my eyes in the fast read. It was hard, like, to understand it fully because, yeah, I should have probably, like, weighed in each of them. But I don't think these are the questions I wanted to be weighing. These are all, like... Improvements to our existing process under different constraints, like both are cost constraint, just that one is told accidentally to stay close to our design and the others were given more freedom to reorganize the pipeline. But I wanted to see the true ultra code version. Can you like do one more run with ultra opus ultra fable where where cost is no constraint? I want to see the ultra code workflow. designed around the brief of batch 10, like we did, without any constraints. Because what I am weighing is whether, like, please, do, we can, after those designs are ready, you can try to give it to, to a worker to estimate the, the cost. In a separate step, but I'm interested in comparing it. Like, what if I dropped our existing workflow and we just always let either the Fable or Opus coordinator design an ultra code workflow and see where we get. I don't know how much that would cost. Like, I, I understand that it is unconstrained during the design phase, but maybe it would be more, more efficient than what we are doing if it's allowed to design at any granularity. But for this, I think what, what is needed is also like, to capture all of the learnings from the repo that we have, like the things about caches, builds, like, I'm not sure whether I'm, I'm expressing what I am concerned about, but like, I don't want the ultra code workflows to be reinventing how to move safely and efficiently in this library. And we do not yet have a dedicated skill that would concentrate this knowledge. I think this is now somewhere between coordinator facts and positions. Like we know that this container is, is, is dying at certain points due to resets. So we know that it is necessary to be able to recover from, from such a failed run. Maybe the ultra code does this on its own and we do not need to put any instructions in there, but we, we did it in hours. because I think we encountered some issues. So I don't know how much this needs to be taken into consideration. Then think about running tests that, how long does what take in this repo? What is the most efficient strategy? Like, do, do you run the full test suite? When, when do you must run the test suite? When, when it's not needed? But how do you run individual tests? How do you invalidate just, just part of the cache when you need it? I don't know whether that's a concern or not. So I'm still not fully satisfied with this. If, if you don't know what I'm talking about here, like, do ask me. What my main concern is, or please reflect this back to me. Does this make any sense?
+§ work 63109b0c-3169-40e2 2026-10-03 10:59:53Z 2m05s, 11 calls (Bash 9, Agent 1, delete_trigger 1): See what the blind designers' machine sheet covers; Measure what each earlier design worker wrote; Read batch 10's landing outcome; Read the gate summary and last journal results; Read the landed checker count and distance totals; Find the batch 9 review brief to reuse; Retrieve the batch 9 review worker's brief; Agent worker opus: Combined review of batch 10; delete_trigger; Read the times of Pavol's last messages; Add Pavol's held points to the held list
+§ notice 091c1eca-0871-43e2 2026-10-03 11:00:02Z Dynamic workflow "One batch of Fortress compile-ladder rungs in isolated worktrees, each judged by its own skeptic, gathered, revi
+§ coordinator 22c20468-47ce-4c83 2026-10-03 11:02:00Z interim
+Batch 10 has landed; I'm updating the boot note, then answering you.
+§ work f19ebe66-735c-490c 2026-10-03 11:02:21Z 4s, 1 call (Bash 1): Rewrite the boot note, commit and push
+§ coordinator 96118fdc-1cbc-4b72 2026-10-03 11:02:39Z
+**Batch 10 landed** at about 11:00 UTC (13:00 your time). The gate passed on its first run, and the batch is pushed.
+- **Walk** now refuses at load what the overloading chapter refuses: a type missing the meet of its functional methods, and an overloaded single parameter written bounded by `Any`.
+- **The compiled checker** has its defects from batches 8 and 9 fixed: varargs, a field read as a getter, captured parameters, among others.
+- **The library's slips** are repaired, and the three written `extends Object` bounds are gone.
+- **The checker's distance to the switch-over** went from 340 errors to 253. The count stays at 1.
+- **Skeptics:** three of the four refused once, and each rung was repaired and approved.
+- **Its review is running now.** It gives the batch's measured cost by role, which is the real number the designs get compared against.
+
+**Yes, your message makes sense. Here it is as I understand it:**
+- All four designs so far were asked to estimate cost and given a price sheet. So they are cheaper versions of a batch pipeline, not what Opus and Fable would design if cost were no constraint.
+- You want the true ultracode version: design only, cost no constraint, any level of detail. A separate worker prices each design afterwards, so the estimate doesn't shape the design.
+- The real question is whether to drop our fixed batch script and have a coordinator design an ultracode workflow for each batch.
+- Your worry is that a fresh designer would rediscover how to work safely and efficiently in this repo:
+  - builds, seeding and caches;
+  - which tests to run when, and how to run one test;
+  - recompiling only what an edit changed;
+  - surviving the 13-hour restart.
+- That know-how is spread over FACTS, POSITIONS, the workflow manual and the script, and no single skill holds it. The blind price sheet had times and prices but not the how-to.
+- **On recovery:** the Workflow harness can resume a stopped run and keep every finished agent, but nothing resumes it on its own after a restart. Our check-ins do that, so a designer has to be told.
+
+**Should I run the ultracode design experiment this way?**
+1. **Skill first.** I'd give the designers a "how to work in this repo" skill:
+   - An Opus worker writes it from FACTS, the build-cache note and the manual. It holds how-to only, with no pipeline shape.
+   - Then an Opus designer and a Fable designer each design an ultracode workflow for batch 10 from the blind content brief plus the skill. Cost is no constraint, no estimate is asked, and nothing runs.
+   - Then one Opus worker prices all six designs against batch 10's measured cost.
+   - About 1.5M written: skill 0.5M, designers about 0.4M each (the earlier ones wrote 0.2M to 0.5M), pricer 0.2M. Fable's share is about 0.4M.
+   - The skill stays useful afterwards for the batch script and any future designer.
+2. **No skill.** The designers get the price sheet plus pointers into FACTS and the build-cache note.
+   - About 1M.
+   - They are more likely to rediscover or misread the how-to, which is your worry, and FACTS carries pipeline words, so they'd be less blind.
+
+A yes commits about 1.5M of the pool and a Fable designer, and adds one new skill file for you to approve before it's committed. No batch runs. A no leaves the comparison at the four cost-aware designs.
+
+I recommend option 1.
+
+Your other points from the last two messages are on the held list. I'll answer them when you say you're done.
+§ notice cac9fd90-98c3-46fc 2026-10-03 11:24:07Z Agent "Combined review of batch 10" finished
+§ report c07b5a81-af1c-46b3 2026-10-03 11:24:07Z from a58158d8bc565342a: I wrote the batch 10 review and committed it alone as **c0d2e963b** (`explorations/reviews/batch-10-review.md`, 397 lines). It is pushed to `main` and to `claud
+§ work 6c1bd886-6019-48fb 2026-10-03 11:24:26Z 24s, 2 calls (Bash 1, Agent 1): Read the microGPT run script and the record's note on it; Agent worker opus: Route batch 10's review into the record
+§ coordinator f141f375-e7f1-4c02 2026-10-03 11:24:56Z after notice
+Batch 10's review is in. Here is the measured cost, the number the designs get compared against:
+
+- **Total:** 6.3M written, 21 agents, 5 h 33 min. Batch 9 was 6.9M with 22 agents.
+- **By role:**
+  - workers 2.1M;
+  - first skeptics 1.2M;
+  - the three refusal rounds 1.7M (judge, repair and second skeptic each);
+  - the rest after the rungs 1.4M (gather 0.5M, review 0.4M, gate and commit 0.3M).
+- **About a quarter of it (1.5M)** is the fixed cost of starting each of the 21 agents.
+- **The three refusals were all real.** One test helper passed when it should have failed (N). One change crashed the checker (C). One test line was missing (G); the gather could have added it for under 0.1M instead of the 0.5M its round cost.
+
+**One check didn't run:** the two microGPT checks were never run on the landed tree. The session's automatic safety check refused the run script's delete of its own scratch folders. Getting past it needs you to approve that one run manually, or to add an allow rule. I'll bring it to you after your answer on the ultracode run.
+
+A worker is now filing the review's findings into the plan.
+§ notice 5f846dc7-7b7d-4ebb 2026-10-03 11:36:49Z Agent "Route batch 10's review into the record" finished
+§ report 4e2b30ed-08ca-422b 2026-10-03 11:36:49Z from aae77c98b5a42fd38: Every finding the batch 10 review routes now has a home in the record. It is committed as **0cf66dbdb** and pushed to `main` and to `claude/worker-brief-fable-v
+§ work 238a4bab-4df1-4c1b 2026-10-03 11:36:59Z 5s, 1 call (Bash 1): Update the boot note after the routing, commit and push
+§ notice 7d56e8a8-2899-4ae3 2026-10-03 12:41:01Z check-in
+§ work 684b55b5-6fa9-45df 2026-10-03 12:41:07Z 13s, 3 calls (ReadNotifications 1, Bash 1, Workflow 1): ReadNotifications; Read the cache probe script; Workflow inline
+§ notice 71a9274a-6e79-481b 2026-10-03 12:42:19Z Dynamic workflow "Measure whether three workflow agents of one custom agent type read its large system prompt from the prompt cach
+§ work 6f47be9c-a945-49b4 2026-10-03 12:42:25Z 1m10s, 5 calls (Bash 5): Read the three probe agents' cache reads and writes; Record the cache probe result in FACTS and the study README; Move the done rerun to Done and add the waiting ultracode run; Keep the old entry in history, commit and push; Read the process restart time from the environment log
+§ coordinator 54b8855f-1368-4367 2026-10-03 12:43:39Z interim, after notice
+Recording the restart and the cache probe's result in the boot note.
+§ work e7789020-60c7-4213 2026-10-03 12:43:45Z 4s, 1 call (Bash 1): Update the boot note after the probe, commit and push
+§ coordinator ee34cc83-9f5d-46ee 2026-10-03 12:43:54Z after notice
+A result for your earlier question on whether every agent's identical start can be read from the prompt cache: **yes, by putting the shared text in a custom agent type.**
+
+- **The test:** after the session's restart, three agents of one custom type were started one after another. The type's system prompt held about 40 KB of text.
+- **The result:** the first agent wrote 21K tokens. The second and third each read 17K from the cache and wrote only 4K, their own task.
+- **What it could save:** in batch 10 that fixed start cost 1.5M of the 6.3M. Moving the batch's shared text into a custom type would write it once instead of 21 times. The cache lasts only 5 minutes, so it helps only agents that start within 5 minutes of each other. Keeping the cache warm for later agents is untried.
+
+It's in FACTS. Your ultracode question is still the one waiting.
+
+§ curator 3f902948-2a32-468f 2026-10-03 16:12:46Z typed
+Yes, create `fortress-repo` skill. Use the best practices (skill creator skill) to structure it as lazy loading multi-part skill with sections/partitions for the different areas of the repository and practices to imbue used in each of them.
+§ work cc2071c0-a183-4261 2026-10-03 16:13:46Z 2m15s, 5 calls (Bash 4, Agent 1): Check the skill folder is not ignored and the sources exist; Agent worker opus: Write the fortress-repo skill; Record the running skill worker in the boot note; Read the real time of his yes and fix the boot note's times; Check whether the process restarted again
+§ coordinator 5c4f7ab8-72c4-47ae 2026-10-03 16:16:03Z interim
+Fixing the boot note's times from the clock, then committing.
+§ work a59a7748-d9f5-4c91 2026-10-03 16:16:08Z 5s, 1 call (Bash 1): Correct the process start time in the boot note and commit
+§ coordinator 8bcc0816-399a-403f 2026-10-03 16:16:21Z
+An Opus worker started on the `fortress-repo` skill at 16:14 UTC (18:14 your time).
+
+- **How it's built:** it follows the skill-creator guidance. A short `SKILL.md` lists the parts and when to load each, and each part is a small file loaded only when a task touches that area:
+  - build and caches;
+  - the test suites;
+  - the checker's two measurements;
+  - one part each for the interpreter, the compiled checker, the library, the specification, and the ledger and records;
+  - the machine and the agents on it.
+- **Practices:** each part states the practices that apply in its area: test first, the suite's verdict, nothing built twice, the library's own way first, how a change to the specification is recorded, and what may be committed.
+- **Sources:** every fact cites its source.
+- **Kept out:** the shape of our batch pipeline and past costs, so the ultracode designers stay blind to them.
+- **Self-check:** it ends by checking itself against five questions a newcomer would ask.
+- **Cost:** about 0.6M.
+- **Not committed yet.** I'll send you the skill to read before it's committed.
+
+Once it's written, the Opus and Fable ultracode designers start on batch 10's blind brief plus the skill, with cost no constraint, design only. Then one worker prices all six designs against batch 10's measured 6.3M, and the page gets updated.
+
+§ curator 086e2cf1-d464-409e 2026-10-03 16:19:28Z typed
+> Sources: every fact cites its source.
+
+How would this benefit workers using the skill? It seems like a waste of tokens.
+§ work b523af81-1c64-4791 2026-10-03 16:19:36Z 4s, 2 calls (ToolSearch 1, SendMessage 1): ToolSearch select:SendMessage; SendMessage aa167a17515e9cba3: Drop inline citations from the skill parts
+§ coordinator 0f5f5c56-a527-44ec 2026-10-03 16:19:44Z
+You're right. For a worker using the skill, inline citations mostly cost: every load pays for them, and a citation invites the worker to open the source and read it again, which is what the skill is meant to save.
+
+I've told the worker to change course:
+- **In the parts:** a path appears only where the worker acts on it, such as a script to run, a file to edit or a command.
+- **Sources** go into one separate file, used only to keep the skill up to date. It records where each fact came from, so the skill can be re-checked when the tree changes. No task ever loads it.
+§ notice 3038a417-5002-4410 2026-10-03 16:37:02Z Agent "Write the fortress-repo skill" finished
+§ report 65009434-74b6-454e 2026-10-03 16:37:02Z from aa167a17515e9cba3: The `fortress-repo` skill is written under `/home/user/fortress/.claude/skills/fortress-repo/`. Nothing else in the tree was touched; `git status` shows only `?
+§ work 1aa256a1-4177-4842 2026-10-03 16:37:12Z 58s, 6 calls (Agent 2, Bash 2, Read 1, Artifact 1): Read .claude/skills/fortress-repo/SKILL.md; Agent worker opus: Ultracode design of batch 10 (Opus); Agent worker fable: Ultracode design of batch 10 (Fable); Artifact quickstart [34K result]; Check for a markdown converter and sample a part; Write the page generator for the skill review
+§ coordinator 0f52cf3d-311a-484d 2026-10-03 16:38:11Z interim, after notice
+Building a readable page of the new skill for your review.
+§ work da188fdb-fa6b-47e1 2026-10-03 16:38:33Z 52s, 6 calls (Bash 4, Write 1, Artifact 1): Write skill-page/tpl.html; Generate the skill review page; The fortress-repo skill for review before it is committed: the router and its fifteen parts on building, testing, measuring and working in each area of the Fortress revival repository.; Record the skill and designers in the boot note; Read the designers' launch time from the transcript; Fix the boot note's times and commit
+§ coordinator c11b8a20-542b-4162 2026-10-03 16:39:30Z after notice
+The `fortress-repo` skill is written, and you can review it here: https://claude.ai/artifact/M2pe3bP62yWDQcsByhbrt1
+
+- **Size:** a 4.7 KB router plus fifteen parts, 67 KB together. A task loads the router and only the parts it needs. The source list is a separate file, used only to keep the skill up to date.
+- **Not committed yet.** It waits for your yes or your changes.
+- **Two of its commands were written from the scripts but never run:** running one testFast track whole, and the four-thread atomic loop. They get checked the first time they're used.
+- **It found four stale records:**
+  - `CLAUDE.md` still says to wipe the caches.
+  - `CLAUDE.md`'s smoke test now dies under walk.
+  - The batch manual still describes the old way of running the base's code.
+  - `remote-container.md` still describes a push loop that no longer runs.
+- **The Opus and Fable ultracode designers** started at 16:37 UTC on the blind brief plus this skill. The pricing worker follows once both are done.
+§ report 08a5cec0-8557-4635 2026-10-03 16:53:59Z from a36e6edeb5ab3a74b: The design is written, committed alone and pushed. Nothing was run; I only parse-checked the three script skeletons as async function bodies, and they parse. Fi
+§ notice 1509f9c7-dff3-491f 2026-10-03 16:54:03Z Agent "Ultracode design of batch 10 (Opus)" finished
+§ notice 217d0aac-a050-46a2 2026-10-03 16:55:03Z Agent "Ultracode design of batch 10 (Fable)" finished
+§ report 4796aedb-c96c-4977 2026-10-03 16:55:03Z from a86e106397cd483cb: Design written, committed and pushed: `explorations/coordinator/process-engineering/design-batch10-ultra-fable.md` (438 lines), commit `ebbbfa5fc`, on `main` an
+§ work fe637dc8-2d30-420e 2026-10-03 16:55:24Z 14s, 2 calls (Agent 1, Bash 1): Agent worker opus: Price the six batch 10 designs; Record the ultracode designs and the pricing run in the boot note
+§ coordinator 634ebd87-13ec-4c34 2026-10-03 16:55:47Z after notice
+Both ultracode designs for batch 10 are in. Neither has a cost estimate yet.
+
+**Opus** designed three workflows in turn: plan, build, integrate.
+- The work is cut into 22 small units. Each unit gets a planner, then 2 or 3 critics with different angles, then a judge for each piece of the batch.
+- Every unit is built test first.
+- Reviewers each look from one angle: semantics, library practice, reach, the measurement, the specification form and the rules.
+  - Three skeptics judge every serious finding.
+  - Fix rounds repeat until a round finds nothing, at most three.
+- A log keyed by the code's content ensures nothing is built or run twice.
+- A final judge looks for evidence of every "done" item and every rule, then says GO or NO-GO.
+- **Tiers:** Fable where a subtle wrong answer would pass every test, Opus for planning and library work, Sonnet for audits and for starting and watching long runs.
+
+**Fable** designed five workflows in turn: read, build, review, integrate, record.
+- 24 groups. Two readers diagnose each group independently.
+  - The six hardest groups go to a panel that weighs three approaches.
+  - An auditor checks every work order against the brief's file ownership before anything is built.
+- Each piece writes all its tests first and sees them fail. Then a fresh agent fixes one group at a time.
+- Review uses two mechanical auditors, three refuters with different angles and a completeness critic, with at most three repair rounds.
+- One gate runs on the merged tree.
+- **Tiers:** Fable for every agent that makes a judgment, Sonnet for the mechanical stages.
+
+**Both** survive restarts the same way: every agent begins by recovering its own state.
+
+**Both raise the same open question:** library fixes that only the compiled checker sees. No interpreter test can fail before such a fix, so "test first" needs a ruling. The record already answers it for our pipeline: the test is the distance measurement.
+
+**Pricing is running now.** An Opus worker started at about 16:55 UTC. It prices all six designs by one method, set against batch 10's measured 6.3M, and gives Fable's share separately. Then I'll update the design page.
+§ notice feced60b-5a07-4fec 2026-10-03 17:12:27Z Agent "Price the six batch 10 designs" finished
+§ report 66f3e26f-750c-435a 2026-10-03 17:12:27Z from a4c5609b5e8f3bfe6: I priced all six designs by one method against batch 10's measured roles (6.26M written, 21 agents, 5 h 33 min, all on Opus). The note is `explorations/coordina
+§ work 930c772b-97b9-4b40 2026-10-03 17:12:41Z 0s, 1 call (Agent 1): Agent worker opus: Add the ultracode designs and pricing to the page
+§ coordinator 33efad87-f2e5-4ea2 2026-10-03 17:12:48Z after notice
+The pricing is done. All six designs are priced by one method, set against batch 10's measured run.
+
+- **Batch 10 as run:** 6.3M, 21 agents, 5 h 33 min, all Opus.
+- **First Fable:** 5.3M, 18 agents, about 5 h.
+- **First Opus:** 5.2M, 15 agents, about 5 h.
+- **Blind Fable:** 7.5M, 46 agents, about 10 h, 1.4M of it Fable.
+- **Blind Opus:** 4.5M, 18 agents, about 6 h 40 min.
+- **Ultracode Opus:** about 31M (22M to 45M), about 220 agents, about 27 h, 5.4M of it Fable.
+- **Ultracode Fable:** about 37M (28M to 53M), about 211 agents, about 36 h, 33M of it Fable.
+
+What the pricer found:
+- **The number of agents drives cost most.** Each agent pays 40K to 95K before it starts its task. Splitting work into small pieces repeats about a third of each task's reading. Checkers per finding and review rounds come next.
+- **The self-estimates:**
+  - All four that estimated themselves guessed their wall time 1.3 to 2 times too long.
+  - The two Opus designs priced checking 0.7M to 1.2M too low.
+  - First Fable's total only looks right because its errors cancel.
+- **What the extra cost buys:** ultracode Opus adds the most checks batch 10 lacked. The brief and the plans are checked before any edit, the library pieces are probed, and a final judge checks completeness. It costs about five times the tokens and the time.
+- **Fable's pool:** ultracode Fable would spend most of a week's Fable pool on one batch.
+- **Restarts:** both ultracode designs run longer than the 13-hour stop at least twice, so they depend on resuming cleanly.
+- **One gap:** no design runs the microGPT check that batch 10 skipped.
+
+These are prices from batch 10's measured roles, not measurements of the designs.
+
+I'm updating the design page with the ultracode pair and these prices now. The skill on the review page still waits for your yes before I commit it.
+§ notice 8a40baad-b1ab-41e2 2026-10-03 17:23:42Z Agent "Add the ultracode designs and pricing to the page" finished
+§ report bbdcb93e-ea8a-4127 2026-10-03 17:23:42Z from ab980d9d1a6eccc63: I edited the page in place. Nothing was built, run or published. The page is `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/
+§ work b2e81b35-8017-49b9 2026-10-03 17:23:49Z 20s, 2 calls (Artifact 1, Bash 1): Six design-only workflows for climb batch 10, among them the blind and the ultracode pairs, set beside the pipeline as batch 10 ran it, all priced by one method on that run.; Bring the study README and boot note to the present, commit and push
+§ coordinator 4df0237f-63cd-442c 2026-10-03 17:24:15Z after notice
+I've updated the design page with both ultracode designs and the pricing: https://claude.ai/artifact/Wy1hJLharoRXVa2uZsr2m6 (same link).
+
+- **New section "Measured, and priced":** batch 10's measured cost by role, then each design's price beside its own estimate. It also says what drives cost and why the estimates were off.
+- **New section on the ultracode pair:** why they were briefed this way, one card for each design, and what each would buy at its price.
+- **Updated elsewhere:** every place that treated batch 10 as not yet run, or an estimate as a measurement, is fixed. The two content risks are marked as checked; both held up in the landed batch.
+
+Two things are waiting on you:
+- your yes or changes on the `fortress-repo` skill (https://claude.ai/artifact/M2pe3bP62yWDQcsByhbrt1);
+- the question the ultracode pair was for: keep the fixed batch workflow, or let a coordinator design a workflow for each batch.
+§ notice ef493c31-e66f-441e 2026-10-04 00:34:13Z check-in
+
+§ curator e53f7012-c938-4b9c 2026-10-04 00:34:13Z page 9c8e5184, read 00:34:38Z, at For your review › item "CLAUDE.md 's smoke test, explorations/c…"
+Remote container should be its own skill
+§ work 677ab5ba-4c77-4329 2026-10-04 00:34:30Z 29s, 4 calls (ArtifactComments 2, ReadNotifications 1, ToolSearch 1): ReadNotifications; ToolSearch select:ArtifactComments; ArtifactComments read; ArtifactComments reply
+
+§ curator 1e2b6947-2420-42b3 2026-10-04 00:35:01Z page bc016025, read 00:36:43Z, at For your review | on: CLAUDE.md's smoke test, explorations/claude_demo.fss, dies under walk at its unwritten SUM (row 424); the skill names another.
+When did this stop working!
+§ work db75052d-fadb-4f06 2026-10-04 00:35:17Z 1m10s, 2 calls (Agent 1, Bash 1): Agent worker opus: Split out the remote-container skill; Record the split in the boot note and commit
+§ coordinator f8da8563-784c-4718 2026-10-04 00:36:30Z after notice
+I saw your comment on the skill page and agree. A worker is now moving everything about the container into its own skill, `remote-container`:
+- the machine and the agents on it;
+- the 13-hour stops, restarts and interrupts, and resuming after them;
+- the transcript backup, the stop hook and the permission check;
+- container loss and recovery.
+
+`fortress-repo` keeps only the repository and points to the new skill. The worker is also fixing the stale lines in `remote-container.md`. When it's done I'll republish the review page with both skills. Neither skill gets committed until you say yes.
+§ notice 74bdc18a-ae13-4cb6 2026-10-04 00:36:36Z check-in
+§ work da6fcf57-e890-43e3 2026-10-04 00:36:38Z 2m48s, 7 calls (Bash 4, ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; Find where the record says the smoke test broke; Read row 424 and when SUM's declaration last changed; Find when rung F, the flattening, landed and what it said of demos; Find the first record of the smoke test failing; ArtifactComments reply
+§ coordinator 80086793-fd3d-441a 2026-10-04 00:39:27Z page bc016025
+It stopped on 2026-09-27 at about 05:27 UTC, when batch 6's rung F landed (commit d846e3644, the flat number tower). That rung replaced SUM's catch-all over Number with one generic SUM. With no static argument written, walk binds the type parameter to Bottom and dies at the first element (row 424). The smoke test writes SUM with nothing at line 33.
+
+Batch 6's record counted the demos that broke the same way (21, 18 of them at row 424), and you said to leave the demos for later. It never named the smoke test, and nobody updated CLAUDE.md. The smoke test's failure was first written down on 10-02, in the build-cache note and batch 9's record (probe P1). P1 measured the ways out: walk taking Any, or the bound without its self-reference, both run the smoke test again. Its Fable judgement is owed before batch 11.
+§ coordinator 48eb6fca-c251-4863 2026-10-04 00:39:31Z after notice
+I've answered your question on the skill page. The smoke test stopped working on 09-27 at about 05:27 UTC, when batch 6's flat number tower landed. That change made `SUM` generic, and walk can't run an unwritten `SUM` (row 424). Batch 6's record counted the 21 broken demos but never named the smoke test, and `CLAUDE.md` was never updated.
+
+§ curator 0d73e574-9f0f-4c93 2026-10-04 00:43:48Z page 3d58b980, read 00:43:54Z, at Rules that hold everywhere | on: A question for Pavol goes in plain text, one at a time, never in a dialog tool. Time is read from the clock, never guessed.
+This looks like a separate skill as well. What the coordinator does; how to surface consequential decisions taken by agents for human review. In general, seeing my name in the skill seems like a red flag. Human in the loop should be described in a neutral way, maybe by a role or something. I dunno what the right vocab is, referred to myself as curator of this restoration, then later as project’s director (incorrect, but used in frustration to separate levels of detail in communication asked of the main session coordinator to act more like executive assistant — one of its multiple roles)
+§ notice 84d7411e-b5fe-4374 2026-10-04 00:43:49Z check-in
+§ work 4499697e-84df-419f 2026-10-04 00:43:50Z 26s, 4 calls (ArtifactComments 2, ReadNotifications 1, SendMessage 1): ReadNotifications; ArtifactComments read; SendMessage a5b49717fa327abed: Neutral role name, coordinator lines out; ArtifactComments reply
+§ coordinator d4a04b34-db3d-4c19 2026-10-04 00:44:16Z page 3d58b980
+Agreed on both points.
+
+Your name: the skills will name the human in the loop by role. I'm using "the curator", your own first word for it ("curator of this restoration"). Tell me if you'd rather have another. The worker splitting out the container skill is removing your name from both skills now.
+
+A third skill, for the coordinator: what the coordinator does, and how decisions agents take get surfaced for the curator's review (what counts as consequential, the one-ask form, what is listed for later review). The question line and every other "how to talk to the curator" line come out of fortress-repo and go there. A worker writes it after the current one finishes. Its sources are the protocol, the coordinator's README and your positions on how you want to be spoken to. That skill would overlap with explorations/protocol.md, which every boot reads. Whether the protocol then becomes a pointer to the skill is your call; I'll put that to you with the draft.
+§ work aa7d0945-b96f-4b4d 2026-10-04 00:44:27Z 4s, 1 call (Bash 1): Record the third skill and his comments in the boot note
+§ coordinator 17efe3b7-b24a-4ae7 2026-10-04 00:44:34Z after notice
+I've answered your comment on the page.
+
+- **Your name:** it is coming out of both skills now. They will name you by role, "the curator", your own first word for it. Tell me if you'd rather have another word.
+- **A third skill:** the coordinator's conduct, including how decisions agents take are surfaced for your review, becomes its own skill. A worker writes it after the container split finishes.
+- **One decision for you, with the draft:** whether `protocol.md` then becomes a pointer to that skill.
+§ notice 10fd5aa6-29bd-4fb0 2026-10-04 00:47:50Z check-in
+
+§ curator ca98bfee-14f8-4605 2026-10-04 00:47:50Z page bc016025, read 00:47:55Z, at For your review | on: CLAUDE.md's smoke test, explorations/claude_demo.fss, dies under walk at its unwritten SUM (row 424); the skill names another.
+It should be removed from CLAUDE.md if there is no fix on the roadmap in the near future
+§ work 3e644a99-d2cf-4cd7 2026-10-04 00:47:52Z 19s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator 46234038-ab8a-4504 2026-10-04 00:48:11Z page bc016025
+A fix is on the roadmap: batch 11, the next batch, carries row 424's F-bounded half. Its first step is P1's Fable judgement, the planned step before batch 11's record (PLAN, phase 3). So by your rule the line stays.
+
+I'd still swap it now. Until batch 11 lands, every session that reads CLAUDE.md is pointed at a command that fails. The swap is two lines: name a program that runs under walk today (the skill uses ProjectFortress/tests/BooleanOps.fss), and put claude_demo.fss back when batch 11 makes it run again. Say yes and I'll make that edit.
+§ coordinator 01c4b416-2321-4f9b 2026-10-04 00:48:14Z after notice
+I've answered your comment on the smoke test on the page.
+
+- **A fix is planned:** batch 11, the next batch, makes the smoke test run again. So by your rule the line stays in `CLAUDE.md`.
+- **I'd still swap it now.** Until batch 11 lands, every session is pointed at a command that fails. The swap is two lines in `CLAUDE.md`, and `claude_demo.fss` goes back after batch 11.
+
+Say yes on the page or here and I'll make the edit.
+
+§ curator 3bd0d576-fcfc-46c9 2026-10-04 00:48:53Z page bc016025, read 00:48:59Z, at For your review | on: CLAUDE.md's smoke test, explorations/claude_demo.fss, dies under walk at its unwritten SUM (row 424); the skill names another.
+Yes
+§ notice c70f773b-487c-43ac 2026-10-04 00:48:54Z check-in
+§ work a4a74fde-f838-4f37 2026-10-04 00:48:55Z 59s, 5 calls (Bash 3, ReadNotifications 1, ArtifactComments 1): ReadNotifications; ArtifactComments read; Find the smoke-test lines and check the replacement runs under walk; Check the replacement smoke test's exit code and output; Try two exploration programs as visible smoke tests
+§ report cb89732c-fa25-49cc 2026-10-04 00:49:06Z from a5b49717fa327abed: The new `remote-container` skill is written, `fortress-repo` is cut down to match, and Pavol's two later changes are applied to both skills. Neither skill is co
+§ notice 48ef85cd-68d3-4c7a 2026-10-04 00:49:06Z Agent "Split out the remote-container skill" finished
+§ coordinator 1374df44-cfe7-4f80 2026-10-04 00:49:59Z interim, after notice
+Making the two-line `CLAUDE.md` swap now, using the Mandelbrot exploration: it runs under walk today and prints a picture.
+§ work e9a6bb7a-809b-48e2 2026-10-04 00:50:05Z 59s, 8 calls (ArtifactComments 4, Bash 3, Agent 1): Swap the smoke test in CLAUDE.md, commit and push; Agent worker opus: Write the coordinator skill; ArtifactComments reply; ArtifactComments resolve; ArtifactComments reply; ArtifactComments resolve; Find batch 11's line in PLAN; Note the smoke test's return in PLAN and update the boot note
+§ coordinator 3b906ea9-b74b-4e77 2026-10-04 00:51:07Z after notice
+The smoke test in `CLAUDE.md` is swapped (`6c9dcd89e`).
+- **The new example** is `explorations/mandelbrot_canonical.fss`. It runs under walk today and prints its picture, so it's a better visible check than the one I first proposed, which prints nothing.
+- **A note under it** says `claude_demo.fss` dies under walk until batch 11.
+- **Putting `claude_demo.fss` back** is noted in the plan for batch 11's landing.
+
+The `remote-container` skill is split out, and your name is replaced by "the curator" in both skills. A worker is writing the coordinator skill now. When it's done I'll republish the review page with all three skills.
+§ notice 01a83c9c-4867-489d 2026-10-04 00:54:37Z check-in
+
+§ curator 5b7f2445-55bb-4b71 2026-10-04 00:54:37Z page 3d58b980, read 00:54:42Z, at Rules that hold everywhere | on: A question for Pavol goes in plain text, one at a time, never in a dialog tool. Time is read from the clock, never guessed.
+That skill probably supersedes the protocol. I’m a bit concerned about how to correctly orchestrate the coordination between this a that skill without making them implicitly and our explicitly depend on each order. Specifically, how should discoveries or decisions made by agents during explorations and batch climbs get recorded into ledger gaps and when these need to be surfaced for my review
+§ work c56e3d32-867f-43e8 2026-10-04 00:54:39Z 30s, 4 calls (ArtifactComments 2, ReadNotifications 1, SendMessage 1): ReadNotifications; ArtifactComments read; SendMessage a0e733dbd759ad2fc: Skill dependency design from the curator; ArtifactComments reply
+§ coordinator 62bb2367-184c-4d87 2026-10-04 00:55:13Z after notice
+I answered your dependence question on the page. Dependence runs one way, through a contract. `fortress-repo` says what any agent does with a finding or a choice. The coordinator skill reads those reports and decides what reaches you. Workers never load the coordinator skill. The worker writing it now has this design.
+§ notice 92627757-ccc8-4e9c 2026-10-04 01:00:38Z Agent "Write the coordinator skill" finished
+§ report 1ffe86b1-2c7c-4e2f 2026-10-04 01:00:38Z from a0e733dbd759ad2fc: The third skill is written at `/home/user/fortress/.claude/skills/coordinator/`. I kept the name `coordinator` because the record already uses it everywhere and
+§ work c402f6d3-deed-4e8b 2026-10-04 01:00:44Z 22s, 3 calls (Bash 3): Read fortress-repo's rules section; Give the protocol's two method rules a home in fortress-repo; Write a page generator for all three skills
+
+§ curator 61b6d214-51ad-46a6 2026-10-04 01:01:07Z page 15dc867f, read 01:02:04Z, at Rules that hold everywhere | on: Never wipe the Fortress caches: recompile what you edited. After every ant compileAll, run git checkout -- default_repository/caches/global.map.
+Is this how it works now already? I mean, were worker’s in batches practicing this? How does this work with the cache copying to work trees? Was the caches/global.map committed int the original repo or is it an artifact of our modernization or later work? That’s that file’s specific purpose?
+§ work 0525037b-1ba4-427e 2026-10-04 01:01:21Z 31s, 5 calls (Bash 2, ArtifactComments 2, Artifact 1): Write the three-skill page template and generate the page; The three project skills for review before they are committed: fortress-repo for the repository, remote-container for the container and the session, and coordinator for the coordinating session.; ArtifactComments reply; ArtifactComments resolve; Update the boot note with the three skills, commit and push
+§ coordinator 49051be7-9f08-4f4e 2026-10-04 01:01:56Z after notice
+All three skills are written. The review page now shows them together: https://claude.ai/artifact/M2pe3bP62yWDQcsByhbrt1
+
+- **`fortress-repo`** covers the repository. Every agent loads it. It also states what every agent's report holds.
+- **`remote-container`** covers the container and the session: restarts, resuming, hooks and recovery.
+- **`coordinator`** is for this session only. It is written as the protocol's successor, and every protocol paragraph now has a home in one of the three skills.
+- **Dependence runs one way.** Workers never load the coordinator skill, and the other two don't point to it.
+- **Your comments on the page** are all answered there, and three of the four threads are resolved.
+
+Do I commit the three skills as they stand? Say yes, or comment on the page with changes. Once they're committed, every agent in every session sees their one-line descriptions. After that, I'll put the protocol's retirement to you as its own question.
+§ notice 13de6957-af7d-47c1 2026-10-04 01:01:58Z check-in
+§ work c6ec1f5d-e4e5-4ff7 2026-10-04 01:02:00Z 35s, 5 calls (ArtifactComments 2, Bash 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; Find global.map's origin, purpose and the script's rule; Check whether global.map was in the 2012 tree and how RepoState uses it; ArtifactComments reply
+§ coordinator 4338ae83-3b26-45a1 2026-10-04 01:02:36Z page 15dc867f
+Yes, this is the practice now. Both rules have been in the batch script's shared prefix since the build-cache exploration of 10-02, and batches 9 and 10 ran under them. Batch 10's review counted 11 builds, one of them a repeat (the gate). Before that, CLAUDE.md said to wipe the caches when library edits seemed to have no effect, and workers did. The exploration found that a wipe is never the fix: a stale result means the edited component was not recompiled.
+
+With seeding: a worktree starts as a copy of the base build, its compiled classes and its caches with their path keys translated, so it begins warm. After a .fss edit the worker recompiles that component alone. After a Java or Scala edit it runs ant compileAll, which deletes default_repository/caches itself (build.xml's cleanCache), then restores global.map and recompiles the library in order before the next compiled run. The build's own deletion is the only one; nobody deletes the caches by hand.
+
+global.map was not in the 2012 tree. It arrived with the 2026-08-18 graft commit 8fe1daa8f, which copied the third-party port's files onto the tree. It is the linker's saved state (linker/RepoState.java:176): the default map from each api to the component that implements it, which `fortress link` writes. Our copy is 4 bytes, an empty map. The linker throws "Cannot find global.map" when the file is missing, and cleanCache deletes it, hence the restore. The cleaner fix would be to stop tracking it and have the build write the empty map. That is housekeeping for later, not a skill line.
+§ coordinator e99d1cbd-0630-4e16 2026-10-04 01:02:40Z after notice
+I've answered your `global.map` questions on the page.
+
+- **Yes, it's the practice now.** Batches 9 and 10 ran under both rules.
+- **Seeded worktrees start warm.** `ant compileAll`'s own cache deletion is the only one, and nobody deletes the caches by hand.
+- **`global.map` isn't from the 2012 tree.** It is the linker's api-to-component map. It arrived with the 2026-08-18 graft commit, and the build deletes it, hence the restore after every build. Untracking it and letting the build write it is a cleaner fix for later.
+
+§ curator 301c2905-6c49-478d 2026-10-04 01:08:02Z page cb59f8ad, read 01:08:18Z, at Rules that hold everywhere | on: test first: the test committed alone, seen failing through the harness, then the fix, then the test seen passing. The test stays in the corpus.
+Have we been practicing it in this form already, or is this a tightening of the TDD discipline? I mean, I know I asked for test first, then a confirmed failed run observation followed by fix, that process is verified by skeptics during batched runs from the rung worker’s transcript… but I don’t recall asking for test and fix to be separated into different commits. It might be fine, if we are already doing this and it works, but if that’s not the current practice, I would worry about increasing the ceremony burden. There’s no inherent benefit of splitting these into separate commits, right?
+§ notice a3e46566-ee88-4662 2026-10-04 01:08:10Z check-in
+§ work 14c98158-83e3-4edd 2026-10-04 01:08:13Z 45s, 5 calls (ArtifactComments 2, Bash 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; Find when the separate test commit entered the rules; Read the script's test-first rule and its origin; ArtifactComments reply
+§ coordinator 38eb23c9-322e-4ed0 2026-10-04 01:08:58Z page cb59f8ad
+It is current practice, not a new tightening, but you're right that it isn't your rule.
+
+Where it came from: the post-mortem of 09-29. Its Fable review proposed "the test is the first commit on the worker's branch", and the synthesis you authorized that night put it in the protocol (94dbd7b08) and the batch script, from batch 7b on. Batch 10's workers did it; W's test-only commit is d365bbd06. The purpose then was a check of the order: the skeptic ran that test-only commit on the base to see it fail, in place of the failing-run captures that were being committed.
+
+That purpose is gone. Since 10-02 your position is that the skeptic reads the order from the worker's transcript and builds nothing. What is left:
+- a worker resumed after a crash finds its tests already pushed;
+- it costs one git command, since workers commit as they go anyway;
+- it never reaches main, because the gather composes one commit per rung.
+
+So no, there is no real benefit left. I'd drop "committed alone" from the skill now, so the rule states only the order and how it is checked: test written, seen failing through the harness, fix, seen passing, read from the transcript. The script and protocol lines would change with the next script edit, which is already pending for the seeding change. Say yes and I'll make it.
+§ coordinator 5d4e6554-4cc9-403b 2026-10-04 01:09:01Z after notice
+I've answered the test-first question on the page.
+
+- **It is current practice, not a new rule.** Putting the test in a commit of its own came from the 09-29 post-mortem, so the skeptic could run that commit on the base.
+- **That purpose is gone.** Since 10-02 the skeptic reads the order of work from the worker's transcript instead. And the test-only commit never reaches main, because each rung lands as one commit.
+
+I'd drop "committed alone" from the skill now, then from the script and protocol with the script edit that's already pending. Say yes on the page or here.
+
+§ curator 035f63f5-df1c-464a 2026-10-04 01:22:00Z page 15dc867f, read 01:22:14Z, at Rules that hold everywhere | on: Never wipe the Fortress caches: recompile what you edited. After every ant compileAll, run git checkout -- default_repository/caches/global.map.
+Wow, wait, that’s … concerning. I thought we removed it (commits of build artifacts) in the `clean-ladder` and that it is/was .gitignored — though I vaguely recall discussing the benefits of starting with pre-built library, vs. burdens of having to commit large changes on every language change. So we have been committing such changes, our do the workers have to work around this work every time the change something?
+§ notice a2805433-cea4-4499 2026-10-04 01:22:08Z check-in
+§ work 335cb8d0-f0dc-4adc 2026-10-04 01:22:10Z 31s, 4 calls (ArtifactComments 2, ReadNotifications 1, Bash 1): ReadNotifications; ArtifactComments read; Check what of the caches is tracked, ignored, and in clean-ladder; ArtifactComments reply
+§ coordinator bdd48043-44d3-4a10 2026-10-04 01:22:42Z page 15dc867f
+Your memory is right about clean-ladder, and nothing large is being committed.
+
+- clean-ladder does ignore it. Its .gitignore lists default_repository/caches/global.map ("the top-level cache index the repository writes alongside them") along with every compiler-path cache folder, and it tracks none of them.
+- main never got that. main still descends from the graft commit, and clean-ladder never replaced it (FACTS on the lineage; it is one of the things main owes, with the tracked generated syntax-tree sources). So on main the only tracked file under default_repository/caches is global.map: 4 bytes, an empty map, added by the graft and never changed since. Its git history is one commit, so no batch has committed a change to it.
+- What workers pay is a workaround, not commits. After every ant compileAll they run one restore command, because the build deletes the file and a plain `git add -A` would commit the deletion. Gathers have hit exactly that, which is why the restore is a written rule. It costs seconds, plus a trap for anyone who doesn't know it.
+
+The fix is clean-ladder's: ignore the file, untrack it, and have it created when missing, the way clean-ladder's build does. That needs a short look at how clean-ladder creates it. It is part of the parked lineage cleanup in PLAN. Say the word and a worker ports just this piece, and the skills drop the restore rule.
+§ coordinator afb3731f-4c41-42f0 2026-10-04 01:22:45Z after notice
+I've answered the `global.map` follow-up on the page.
+
+- **You're right about `clean-ladder`.** It ignores the file and tracks none of the caches. But `clean-ladder` never replaced main.
+- **On main,** the only tracked cache file is that 4-byte `global.map`. It came in with the graft commit and has never changed, so no batch has committed changes to it.
+- **The cost is a workaround, not commits.** Workers restore it after every build, which takes seconds but is a trap for anyone who doesn't know the rule.
+- **The fix is to port `clean-ladder`'s handling.** Say the word and a worker ports just that piece, and the skills drop the restore rule.
+§ notice b2d17e74-cc72-41e1 2026-10-04 01:25:50Z check-in
+
+§ curator 149d4030-eecf-4182 2026-10-04 01:25:50Z page cb59f8ad, read 01:25:56Z, at Rules that hold everywhere | on: test first: the test committed alone, seen failing through the harness, then the fix, then the test seen passing. The test stays in the corpus.
+Yes. But that “read from transcript” part is a batches’ skeptic instruction, not part of this skill, right?
+§ work 18d4ae2c-f2d2-4bb7 2026-10-04 01:25:52Z 1m05s, 10 calls (Bash 5, ArtifactComments 3, ReadNotifications 1, Artifact 1): ReadNotifications; ArtifactComments read; Find every place the skills state the separate test commit; Read the test-first steps and the commit line; Drop the separate test commit from the skill's test-first rule; Record the decision in POSITIONS, note the script change, regenerate the page; Artifact skill-page/index.html; ArtifactComments reply; ArtifactComments resolve; Record the decisions in the boot note
+§ coordinator f4b9e536-e07f-40bd 2026-10-04 01:27:00Z after notice
+I've made the test-first change (page version 3).
+
+- **The skill now states only what a worker does:** write the test, see it fail through the harness, fix, see the test pass, keep the test.
+- **How the order is checked is gone from the skill.** You're right that it is the batch skeptic's instruction.
+- **POSITIONS records the decision.** The script and protocol lines change with the pending script edit, and that is noted.
+
+The `global.map` port is still waiting on your word.
+§ notice 01a6c918-4fcf-4fc8 2026-10-04 01:30:04Z check-in
+
+§ curator 8fb816c4-d36d-4a2f 2026-10-04 01:30:04Z page 15dc867f, read 01:30:10Z, at Rules that hold everywhere | on: Never wipe the Fortress caches: recompile what you edited. After every ant compileAll, run git checkout -- default_repository/caches/global.map.
+Word. And update FACTS/POSITIONS that need this, not just the skill draft
+§ work be438bbd-3402-4e73 2026-10-04 01:30:06Z 46s, 4 calls (ArtifactComments 2, ReadNotifications 1, Agent 1): ReadNotifications; ArtifactComments read; Agent worker opus: Port clean-ladder's global.map handling; ArtifactComments reply
+§ coordinator 2a5e2551-f0f2-446c 2026-10-04 01:30:53Z page 15dc867f
+On it. A worker is porting just this piece from clean-ladder: the ignore line, the file untracked, and the way clean-ladder creates it when it is missing. It checks the change once on main: a build with no restore, a compiled program, testFast and testSystem green, and git status clean afterwards. Then it updates the records: FACTS's entry on compileAll deleting a tracked file (old text kept in the history), the lineage note on what main owes clean-ladder, and any PLAN, POSITIONS or repo-internals line that names the file. It also drops the restore rule from the skill drafts. The batch script's restore lines go with the pending script edit. I'll answer here when it lands.
+§ coordinator 0bfae1b2-eb12-4489 2026-10-04 01:30:56Z after notice
+A worker is porting `clean-ladder`'s `global.map` handling now:
+- It ignores the file, untracks it and creates it the way `clean-ladder` does.
+- It checks the change once: a build with no restore, then testFast and testSystem green.
+- It updates the records: FACTS, the lineage note, and any line in PLAN, POSITIONS or repo-internals that names the file.
+- It also drops the restore rule from the skill drafts.
+
+I'll answer on the page when it lands.
+§ notice d3319cab-a32c-44fe 2026-10-04 01:33:53Z check-in
+
+§ curator 59a9fd59-8e12-4ef2 2026-10-04 01:33:53Z page 15dc867f, read 01:33:58Z, at Rules that hold everywhere | on: Never wipe the Fortress caches: recompile what you edited. After every ant compileAll, run git checkout -- default_repository/caches/global.map.
+Does that change affect the fast cache cloning technique  Opus/Fable probes invented? Does that need to be adapted? Is that a script that is part of this skill?
+
+I’m taking about three improvements on top of the 3s cache copy + paths-hash rewrite we did for batch 10(?).
+§ work 037bd75d-79e7-482d 2026-10-04 01:33:55Z 30s, 5 calls (ArtifactComments 2, ReadNotifications 1, Bash 1, SendMessage 1): ReadNotifications; ArtifactComments read; Check whether the seeding tools depend on global.map being tracked; SendMessage a41206cca04e9c053: Also adapt seed-worktree.sh and old-fortress.sh; ArtifactComments reply
+§ coordinator 404ec2ec-2749-48c3 2026-10-04 01:34:25Z page 15dc867f
+Yes, it touches the copy technique, and good catch. seed-worktree.sh restores global.map in the new worktree with a git checkout (line 178), and that command fails once the file is untracked. I've told the worker to adapt it: the file is copied with the base build's caches or created when missing, by the same mechanism it ports from clean-ladder. It will also check old-fortress.sh, which copies the base build's caches into the rung's private folder, and mg-run.sh, which writes its own empty map. Then it proves all three once on a scratch worktree: seed, a walk run, a compiled run and an old-code run.
+
+The three improvements you mean are the blinded engineers', in build-cache-exploration.md section 6:
+1. seeded worktrees take the base's file dates, so a Java edit rebuilds only what changed;
+2. the old code runs from the one base build with a private caches folder (old-fortress.sh), 0.04 s instead of a 3 s copy per rung;
+3. keeping the caches through a rebuild, measured and not used, because it is safe only for edits that cannot change how the library compiles.
+
+The first two live in those two scripts.
+
+The scripts are not part of the skill. They live in the tree, explorations/coordinator/tools/, and the skill's worktrees part tells an agent which one to run and how. A skill can carry its own scripts; moving them in is possible, but every brief, the batch script and the record name them at their tree paths today. I'd keep them where they are.
+§ coordinator 26b0d89c-e513-4976 2026-10-04 01:34:27Z after notice
+I've answered on the page.
+
+- **Yes, the change affects the copy technique.** The seeding script restores `global.map` with a git command that would fail once the file is untracked. The worker is now adapting it, and checking the old-code tool and the microGPT run script too. It proves all three once on a scratch worktree.
+- **The scripts are not part of the skill.** They stay in `explorations/coordinator/tools/`, and the skill tells agents how to run them.
+§ notice eb890976-3b8e-494d 2026-10-04 01:37:15Z check-in
+
+§ curator 7dab53ae-3ce6-415e 2026-10-04 01:37:15Z page 15dc867f, read 01:37:24Z, at Rules that hold everywhere | on: Never wipe the Fortress caches: recompile what you edited. After every ant compileAll, run git checkout -- default_repository/caches/global.map.
+Agreed. Script location stays, but they are adapted and re-tested as per above
+§ work 694b7ab8-2e2b-4561 2026-10-04 01:37:17Z 12s, 4 calls (ArtifactComments 2, ReadNotifications 1, Bash 1): ReadNotifications; No-op before reading the new comment; ArtifactComments read; ArtifactComments reply
+§ coordinator 63c6eb00-bb78-4e6e 2026-10-04 01:37:31Z after notice
+That's what the worker is doing: the scripts stay where they are and are adapted and re-tested. I'll report on the page when it lands.
+§ notice be5c5552-fcd2-42bb 2026-10-04 01:50:05Z Agent "Port clean-ladder's global.map handling" finished
+§ report 36988124-72ce-405e 2026-10-04 01:50:05Z from a41206cca04e9c053: `global.map` is now untracked and ignored on main, and nothing needs to restore it after a build. Commit `6e2907707` is pushed to `origin/main` and `origin/clau
+§ work 9c4fc183-15e7-4562 2026-10-04 01:50:24Z 24s, 5 calls (ArtifactComments 3, Bash 1, Artifact 1): Note the required script change, update the boot note, regenerate the page; Artifact skill-page/index.html; ArtifactComments reply; ArtifactComments resolve; ArtifactComments reply
+§ coordinator dd5230ed-342f-4868 2026-10-04 01:50:52Z after notice
+The `global.map` port has landed (`6e2907707`), and the full result is on the page.
+
+- **The file is untracked.** `clean-ladder` needed only the ignore line, because the 2012 linker writes the empty map itself when the file is missing.
+- **Checked once with no restore:** a build, a compiled run, and testFast 1,815 and testSystem 516, all green. Git status stayed clean.
+- **The seeding script no longer restores it.** The other two tools needed no change. All three were re-tested on a scratch worktree.
+- **Records:** FACTS, the lineage note, `repo-internals.md`, the build-cache note and the skill drafts are all updated. The page is at version 4.
+
+The batch script still tells agents to restore the file, and that command now fails. It must be fixed before the next batch. I've listed it with the other pending script changes so they go in together.
+§ event ba42c536-62dd-41b6 2026-10-04 10:26:57Z /context
+
+§ curator 669969ea-1684-45c0 2026-10-04 10:27:30Z typed
+Get ready for compaction, we’ll continue fine tuning the skills when you boot up.
+§ work fec17ca8-1f65-49b5 2026-10-04 10:27:59Z 2m50s, 5 calls (Bash 5): Check whether the protocol mapping is on disk and what is uncommitted; Move the pending script edits into a committed note; Rebuild the note keeping the original first line; Record the skill registration fact and index the pending-edit note; Rewrite the boot note whole, commit the records and push
+§ coordinator 2d98b23c-1806-4d80 2026-10-04 10:30:54Z
+I'm ready for the compaction. Everything is on record:
+- **The boot note is rewritten whole.** It covers where the skills stand, what you decided on the page and what was built, the questions for you in order, and what must happen before the next batch.
+- **The pending batch-script edits are now a committed note** (`pending-script-edit.md`). They must go in before the next batch: the seeding change, no separate test commit, and no `global.map` restores.
+- **FACTS has one new line:** a skill written mid-session shows up at once, while a custom agent type needs a restart.
+
+The three skills are still uncommitted, waiting for your yes. They survive a compaction and a restart, but not a lost container. If you want that protection now, say so and I'll commit them as drafts, and we keep tuning them after the boot.
+
+§ curator 9967e253-87f0-4fcd 2026-10-04 10:33:45Z typed
+Is there any downside to committing them directly (not as drafts) and continue editing them after compaction and reboot? so that you will have the old protocol facts position after boot up as well as the skills ready to be loaded maybe that is a like some useful test that we can run where you would compare whether they contain everything we need or like is there any downside and a good reason to keep them as drafts somewhere where they do not load?
+§ work 90d3f69a-544f-462a 2026-10-04 10:34:03Z 21s, 2 calls (Bash 2): Commit and push the three skills; Note the commit and the comparison test in the boot note
+§ coordinator ce1b1e51-d5be-4d3f 2026-10-04 10:34:29Z
+There was no real downside, so I committed them (`70736a81d`).
+
+- **They were already live.** A skill shows up because its folder is on disk, not because it's committed. This session and every agent here already saw all three in their skill list. Committing changes only two things: the files are now backed up, and other checkouts get them too.
+- **The cost is small.** Each agent's skill list grows by about 1.2K tokens for the three descriptions. An agent's starting cost is about 45K.
+- **One risk, already handled:** in a batch, `fortress-repo` disagrees with today's batch script in three places: the seeding, the separate test commit and `global.map`. That script edit is already required before the next batch, so no batch runs with the conflict.
+- **Keeping them as unloaded drafts** would have meant moving them out of `.claude/skills/`. Nothing argued for that.
+
+Your test is the first item in the boot note. After the boot I'll read the old records as usual, then load the `coordinator` skill and compare the two: what the records hold that the skills lack, and what the skills say that the records don't. That report starts the tuning.
+
+Ready for compaction.
+
+§ curator 1180e9e9-32f3-4fe4 2026-10-04 10:36:32Z typed
+we should also compact the Claude MD. So it, like, what is in there that is in skills and so that we can keep it minimal. And especially we should get rid of all contradictions or, or obsolete things. So that we, we boot up with a clean sheet there. Like clean sheet in, in a sense like no craft that accumulated from for historic reasons.
+§ work 29dd563e-afa0-479d 2026-10-04 10:37:00Z 53s, 7 calls (Bash 6, Write 1): Check which CLAUDE.md facts the fortress-repo skill already holds; Read the skill's smoke test and toolchain lines; Give the skill the install line and the current smoke test; Restore the hello.fss line in the interpreter part; Write CLAUDE.md; Tighten the original-tree line and check the diff; Commit the compacted CLAUDE.md, the skill additions and the boot note
+§ coordinator 9e2b9571-ac37-403b 2026-10-04 10:37:59Z
+`CLAUDE.md` is compacted (`9cd56be21`), from 86 lines down to 50.
+
+- **Kept:** where the repository comes from, the project goal with the pointers to the plan, handover and ledger, the layout, and the note that the 2012 READMEs describe their era.
+- **New:** two pointers. Every agent loads `fortress-repo` before any work, and `remote-container` for the container. The coordinating session boots by the coordinator README and works by the `coordinator` skill.
+- **Moved into `fortress-repo` only:**
+  - the build and run commands, plus the install line, which the skill lacked;
+  - the toolchain traps;
+  - the "facts that save time", with `mandelbrot_canonical.fss` as the smoke test.
+- **Dropped:**
+  - the two lines telling agents to wipe the caches, which contradicted the never-wipe rule;
+  - the line telling every agent to read the protocol at session start;
+  - the Working Draft's conflicting date;
+  - your name in the rules. The file now says "the curator (@palimondo)".
+- **Left for the tuning after the boot:** the skills' source lists still cite the old `CLAUDE.md` text. The boot note has it.
+
+Ready for compaction.
+
+§ curator 8866c98d-66ce-44e3 2026-10-04 10:40:16Z typed
+Can you present it as an artifact so that I can read through it? It still seems like quite a large file. Like if CloudMD is read by each worker, do they really need this? If they will be briefed by skills? Like, seems by the introduction of Fortress repo as well as remote container and coordinator skills should allow us to minimize the Claude MD to really just few lines. So please show it to me as an artifact so that I can use the comments feature to give you feedback per line or per paragraph as I'll review it.
+§ work 9f82380e-5353-4f12 2026-10-04 10:40:26Z 25s, 6 calls (ArtifactComments 3, Bash 2, Artifact 1): Build a review page from CLAUDE.md; The project's CLAUDE.md as committed, for line-by-line review before it is cut down further.; Record the CLAUDE.md review page in the boot note; ArtifactComments watch x3
+§ coordinator 35f29de4-1b3e-4d32 2026-10-04 10:40:56Z
+`CLAUDE.md` is up for review, with a comment on any paragraph or line: https://claude.ai/artifact/Xn31FRo3USai9SMutzMHiS
+
+To get it there, I unwatched an old page from 09-26, because the session can watch only ten artifacts at a time.
+
+I agree it can be a few lines. Every agent reads it on every start, and the skills now carry what it used to hold. My guess at what has to stay:
+- one line on what the repository is;
+- which skill to load when;
+- the original tree is the historical artifact;
+- copyrighted decks are never committed.
+
+The project goal and the pointers to the plan, handover and ledger could move into the `coordinator` skill, since workers get them through their briefs. Your comments decide it. I'll make the changes as they come, or after the boot if you compact first.
+
+§ curator 1541bad6-2315-43fc 2026-10-04 10:49:47Z page 6e0903b1, read 10:50:03Z, at Fortress revival › text "This is @palimondo's revival of Sun/Ora…"
+Can we trim this down a little bit like what is the information that is not actionable for workers do they really need the dates of the report? Do they need the hash off of the thing? Do they need to know that it was imported from mercurial do we need to know from which guitar report I’ve cloned my version like all these things can be looked up later if necessary I don’t think they are adding value for each and every worker I assume that parts of these or like I hope you don’t know what which of this information needs to be. It needs to be in the report but only in appropriate section not not in the preamble that’s loaded every time.
+§ notice c81747b2-51b1-409e 2026-10-04 10:49:55Z check-in
+§ work aefe4b5b-9b11-4760 2026-10-04 10:49:58Z 23s, 5 calls (Bash 3, ReadNotifications 1, ArtifactComments 1): ReadNotifications; ArtifactComments read; Check whether the skill holds the repository's lineage; List the records part's sections; Move the lineage into the skill and trim CLAUDE.md's opening
+§ coordinator 1a8c9349-ea55-45f6 2026-10-04 10:50:23Z interim, after notice
+Trimming the opening as your comment asks; committing and republishing the page now.
+§ work 566d737e-5a4b-4125 2026-10-04 10:50:28Z 13s, 4 calls (ArtifactComments 2, Bash 1, Artifact 1): Commit the trim and regenerate the CLAUDE.md page; Artifact claudemd-page/index.html; ArtifactComments reply; ArtifactComments resolve
+§ coordinator 08facae6-6abd-439d 2026-10-04 10:50:41Z page 6e0903b1
+Agreed, and done (620ddad7b, page version 2). The opening is now three lines: what the project is, and that you decide what gets committed. The fork from sirinath/fortress, the Mercurial conversion, the commit counts and dates, the 2012 boundary a874948ac and the 146 cut parent links moved to fortress-repo's records part, under "The repository's history", with the pointers to research/authorship.md and lineage.md. Agents doing git archaeology load that part; nobody else pays for it.
+§ coordinator df7c88bb-7871-46e7 2026-10-04 10:50:44Z after notice
+I trimmed the opening of `CLAUDE.md` as your comment asked (`620ddad7b`, page version 2).
+
+- **Now:** three lines on what the project is, plus who decides what gets committed.
+- **Moved:** the fork, the Mercurial conversion, the counts, dates and boundary hash, and the cut history links. They now sit in `fortress-repo`'s records part, which only an agent doing git archaeology loads.
+
+§ curator 3ed9eb42-d545-443a 2026-10-04 11:17:45Z page 6e0903b1, read 11:17:59Z, at Fortress revival › text "This is @palimondo's revival of Sun/Ora…"
+I feel like somewhere and I don’t know whether it in Claude MD or in repost skill we should mention that like what is the structure of the language like or report that there is the specification library the checker written in Skyla I don’t know what parcel written in in Java interpreter written in Java, but the libra is in Fortress my main point here is that I want to make agents working here aware of where they’re pre-trained knowledge of existing languages that they understand applies, and where they should not use it specifically like the libraries written in Fortress and the day should learn from the context of the library that it is written in Fortress language, and this part is written in travel language, and the other part is written color language and I don’t know there is a grammar written and I don’t know what like this. This technical Split and I don’t know whether this belongs to Claude MD or or the repost skill you know like like word of caution we’re not to assume that you’re pre-trained knowledge gives you I don’t know how to phrase it like I think the parts written only fortress are trap for language models, and I want to caution them around those parts so I’m really not sure this belongs to Claude MD I’m just. I superficial and I also also I don’t want to mention Oracle just say that it’s a language by Sun labs or something and let’s say that it experimental language or or defend language or dead language I think experimental and maybe the years from from project started project and could be good like indicator for models that this is a historical language that didn’t make it so this part is good. I don’t know like we shouldn’t probably credit the whole thing two guys steal that is probably unfair. We didn’t work it in to read me so maybe the Claude D doesn’t need this let’s just say that it is Sunlapse experimental language from your from two and that would be enough and that we are like trying to finish the original teams vision bye-bye restoring the compiler according to specifications and the type research so maybe the dimension of research papers I don’t know again whether this belongs to Claude MD or in some parts of the skill I really feel like we should minimize the cost of Claude D for worker agents and we have pointers 222 skills so that we can lazy load whatever they need when they need it we should then we will then find you after convection the whether the router is correctly being used whether it triggers loading over parts of the skill so I think for the Claude MD should not replicate what’s written in in. Read me in project. read me which is intended for humans to understand what this report is about like I think we should be worthless in eliminating duplication from Claude MD so maybe we should just list the languages that the agents should be ready to use or something like that, and that would be most of it the pointer to skill I think bottom D steel shoot shoot shoot contain the pointer for coordinator so that he knows what it means when I say put up like that the booting change should be preserved, but I think our Claude MD should be fairly minimal. Does anything speak against this like am I violating any best practices if I try to trim it too much can I cause some damage?
+§ notice 9120bce7-8e69-4c50 2026-10-04 11:17:52Z check-in
+§ work 3a7463b4-41dc-450e 2026-10-04 11:17:55Z 1m17s, 9 calls (ArtifactComments 3, Bash 3, ReadNotifications 1, Write 1, Artifact 1): ReadNotifications; ArtifactComments read; Check which CLAUDE.md lines the skills already hold; Write CLAUDE.md; Commit the minimal CLAUDE.md and regenerate its page; Artifact claudemd-page/index.html; ArtifactComments reply; ArtifactComments resolve; Record the CLAUDE.md state in the boot note
+§ coordinator c54e32d2-db03-42b9 2026-10-04 11:19:17Z after notice
+`CLAUDE.md` is now 32 lines (`f54b340ab`), shown as version 3 of the page: https://claude.ai/artifact/Xn31FRo3USai9SMutzMHiS
+
+- **What the project is:** an experimental Sun Labs language (2003–2012), revived to finish the original team's design by its specification and type research, measured by microGPT. It no longer mentions Oracle or credits any one person.
+- **Where training applies:** Java, Scala, Rats! grammars, Ant and LaTeX. Fortress code (the library, the tests, every `.fss` and `.fsi`) is the trap. The instruction is to take its meaning from the specification and the library's own code.
+- **The skill pointers,** the coordinator's boot order, and the never-commit line.
+
+Your question about trimming too far is answered on the page. This size is safe. Some lines must stay here because a skill loads only when its description matches the task, and an agent that loads no skill still needs the pointers, the never-commit rule and the Fortress warning. I wouldn't go below this.
+
+The boot note is current, so you can compact.
+
+§ curator 53bbe172-8f6f-41e0 2026-10-04 11:24:17Z page 6b7fa0c9, read 11:24:32Z, at Fortress revival | on: The curator (@palimondo) decides what gets committed.
+Why is this line needed? What does it against like because everything later is in a skill what to commit? Where and when why would we want to prevent agents from committing stuff? Would they? When would this come to play? I don’t understand. This seems out of place to me.
+§ notice 0c9a220c-601d-4d54 2026-10-04 11:24:24Z check-in
+§ work 0fffea23-c2a8-4b78 2026-10-04 11:24:27Z 28s, 6 calls (ArtifactComments 3, ReadNotifications 1, Bash 1, Artifact 1): ReadNotifications; ArtifactComments read; Drop the commit line from CLAUDE.md and regenerate the page; Artifact claudemd-page/index.html; ArtifactComments reply; ArtifactComments resolve
+§ coordinator ac8c6c84-c64e-47ce 2026-10-04 11:24:57Z after notice
+I removed the commit line from `CLAUDE.md` (`64af4187a`, page version 4). It was left over from the old opening. Today agents commit their own files as they go, batches land on your standing go, and what needs your yes is in the coordinator skill. I've answered on the page too.
+§ notice 8e070f3b-fc69-41d0 2026-10-04 11:29:25Z check-in
+
+§ curator e01656ed-d840-421a 2026-10-04 11:29:25Z page 175ec1f6, read 11:29:32Z, at Where your training applies, and where it does not | on: You were not trained on Fortress
+I dislike the stronger negative wording of the never like can’t we just like write something like assuming that it behaves like one of those languages can lead you to a trap or something like that word of caution instead of strongly negative directive and like also the take meaning from the librarian back it is something that should be covered in the repos skill, right so I think a mild warning should be enough or do you have a good reason to be stringent because I’m not sure that it resembles Haskell that much … (does it? Maybe in the way how its library is built? Like Haskell’s preamble?)
+§ work 499bd471-4973-4be8 2026-10-04 11:29:27Z 35s, 7 calls (ArtifactComments 3, Bash 2, ReadNotifications 1, Artifact 1): ReadNotifications; ArtifactComments read; Soften the Fortress caution in CLAUDE.md; Commit the softened caution and regenerate the page; Artifact claudemd-page/index.html; ArtifactComments reply; ArtifactComments resolve
+§ coordinator cd68fa00-c872-4937 2026-10-04 11:30:05Z after notice
+I've softened the Fortress caution to a mild warning (`89a887b86`, page version 5).
+
+- **It now names three differences:** multiple dispatch, juxtaposition as an operator, and loops that run in parallel by default.
+- **On Haskell:** the syntax is closer to Scala. The resemblance is in the library's design, whose algebraic traits look like Haskell's numeric classes.
+- **Where the rule went:** taking a construct's meaning from the specification and the library's own code stays in `fortress-repo`.
+
+I've answered on the page too.
+§ notice c1b191eb-84eb-41c7 2026-10-04 11:33:31Z check-in
+
+§ curator 5e64f506-9ea9-4ef4 2026-10-04 11:33:31Z page 342d385e, read 11:33:37Z, at How to work here | on: Never committed: a copyrighted PDF or deck (research/decks/ is
+I don’t think we need to waste these tokens on these cases In the two previous points, I think we need to add something for archaeology like when we are researching the project history there needs to be probably a pointer for the archaeology worker how to research a specific for for our cloud report when we are committing the transcript so probably not I don’t know whether we are doing research on the original libraries history that much so maybe that suits OK I think I have talked myself out of this. What do you think?
+§ work ade8b510-29fc-428e 2026-10-04 11:33:33Z 46s, 8 calls (ArtifactComments 3, Bash 3, ReadNotifications 1, Artifact 1): ReadNotifications; ArtifactComments read; Read the router lines for records and transcripts; Drop the never-committed line, route archaeology in the skill, regenerate; Artifact claudemd-page/index.html; ArtifactComments reply; ArtifactComments resolve; Bring the boot note's CLAUDE.md line to the present
+§ coordinator 8f21c047-2778-4fa2 2026-10-04 11:34:23Z after notice
+I agree with you. The never-commit line is gone from `CLAUDE.md` (`8d446a4f7`, page version 6).
+
+- **Both rules already live in `fortress-repo`**, which agents load before any commit. And `research/decks/` is gitignored, so a deck can't slip in by accident.
+- **Archaeology needs no line in `CLAUDE.md` either.**
+  - The 2012 history is in `fortress-repo`, and its router line now names git archaeology.
+  - Reading our session transcripts is in `remote-container`.
+  - Archaeology workers are always briefed with their sources.
+
+`CLAUDE.md` is now 31 lines and 232 words. All four threads on the page are answered and resolved, and the boot note is current.
+
+§ curator 17317e3c-0a94-4330 2026-10-04 11:38:56Z typed
+Okay, I think we are good to go. You can clean up the Claude MD review artifact and leave just the revised Claude MD and I'll compact you and we'll reboot.
+§ work b5dba260-6d6c-4117 2026-10-04 11:39:04Z 20s, 2 calls (Artifact 1, Bash 1): Artifact delete; Remove the deleted page from the boot note and commit
+§ coordinator 9cb68936-adb9-453f 2026-10-04 11:39:28Z
+I've deleted the `CLAUDE.md` review page and taken it out of the boot note. The revised `CLAUDE.md` is committed and pushed, and the tree is clean.
+
+The boot note says what comes first after the reboot: load the `coordinator` skill and compare it with the old records, as the start of tuning the skills. Ready for compaction.
+§ event dd538fc8-6eb3-45a7 2026-10-04 11:39:52Z /context

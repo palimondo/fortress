@@ -1,0 +1,1153 @@
+§ curator f68db491-7017-84c7 2026-12-18 00:43:58Z typed, read 00:45:48Z
+🥾🆙
+§ context 55ea0639-459b-44e0 2026-12-18 00:45:00Z of session fe616d40, opened by a compaction by the curator
+§ notice 9dad4577-7491-4afe 2026-12-18 00:45:00Z Background command "Find which transcript holds his "OPtIoN 6!" message" completed (exit code 0)
+§ work 98df723f-bf6c-41ef 2026-12-18 00:45:02Z 5s, 6 calls (Bash 2, Skill 2, Read 2): Check which model serves this turn; Skill fortress-repo; Skill coordinator; Check the transcript backup's last line and machine start; Read .claude/skills/coordinator/references/record.md [22K result]; Read .claude/skills/fortress-repo/references/records.md
+§ coordinator d213ec5d-767c-48c2 2026-12-18 00:45:08Z interim, after notice
+Booting after the compaction: the model check and the backup check are done, and I'm reading the record now.
+§ work 80ccd536-5f68-4ee6 2026-12-18 00:45:09Z 7s, 6 calls (Bash 6): Print the facts' openings, slice 1 [28K result]; Print the facts' openings, slice 2 [28K result]; Print the facts' openings, slice 3 [27K result]; Print the facts' openings, slice 4 [28K result]; Print the facts' openings, slice 5 [28K result]; Print the facts' openings, slice 6 [28K result]
+§ coordinator d813744c-e0f2-45de 2026-12-18 00:45:17Z interim, after notice
+Still booting: I've read six of the seven parts of the facts' openings. Next come the last part, then POSITIONS, the plan, the boot note and the held list.
+§ work a4eb39bb-7c4d-49b2 2026-12-18 00:45:18Z 6s, 6 calls (Read 4, Bash 2): Print the facts' openings, slice 7; Read coordinator/POSITIONS.md [127K result]; Read coordinator/POSITIONS.md [25K result]; Print PLAN's first section; Read coordinator/BOOT.md; Read coordinator/HELD.md [60K result]
+§ coordinator ff691789-6fe5-41ed 2026-12-18 00:45:26Z interim, after notice
+Almost done booting: I've read the facts, POSITIONS, the plan, the boot note and the held list. Next: the git log, the delegation part and the index check.
+§ work bef73c1f-f3c0-4ec8 2026-12-18 00:45:27Z 6s, 4 calls (Bash 3, Read 1): Show recent commits and working tree state; Read .claude/skills/coordinator/references/delegating.md; List notes that lack an INDEX line; Read the current time
+§ coordinator e7f5d8ab-d772-4db6 2026-12-18 00:45:47Z after notice
+I've finished the boot. I read only what the boot names:
+
+- the model check, which shows Opus;
+- the transcript backup, whose last push was at 00:43 UTC and succeeded;
+- the two record parts of the skills;
+- all seven parts of the facts' openings, then POSITIONS whole;
+- PLAN's first section, the boot note, the held list and the git log;
+- the part on running workers, and the index check, which found no missing lines.
+
+I'll read your profile when I first explain something to you, so it stays out of your measurement.
+
+**My picture of the project:**
+- **History:** the compiled checker finds no errors in the interpreter's library. Since climb batch 41 (12 December), microGPT's three programs compile against the one library and run compiled. A training step takes about 90 to 96 times as long as the pure-Java step.
+- **Goal now:** make microGPT fast through general structure built to the team's whole design, not shortcuts for microGPT. First comes the representation work: one table that decides how each value is stored, so numbers and arrays are held without boxes.
+- **Where it stands:** batch 42 is planned but not launched. It has 18 rungs (tasks) in one run. Tonight you made two decisions, both now part of rung F:
+  - every class the compiler writes uses JDK 25's class-file version, 69;
+  - the class writer works out the types it needs from one lookup table, instead of loading the classes.
+- Nothing is running. The weekly quota is at 97% and resets at 10:00 UTC (11:00 CET) today.
+- **Next moves:**
+  - your context number;
+  - then the question of how later boots should run;
+  - then the low-bits question;
+  - after the reset: the planner's update, the skills update and the Fable 5.1 read of the final plan, which will weigh your worry about 18 rungs in one run;
+  - the launch only at your go.
+
+It's 00:45 UTC (01:45 CET). I'll wait for your number.
+§ coordinator 8a5b3bec-2979-4eec 2026-12-18 00:45:57Z
+The boot already ran: I took every step when the session came back, and my last message has the report and my picture of the project. Nothing else has run since, so the context you see now is the boot alone.
+
+The next question is how later boots should run, and your measurement feeds it. I'll wait for your number before I put it.
+
+§ curator d6cb5e6e-874f-86dc 2026-12-18 00:46:43Z typed
+Usage
+Heads up. At this pace you'll run out this morning, before the 11:00 AM reset.
+Weekly limits
+All models
+Resets at 11:00
+97% used v
+Fable only
+Resets at 11:00
+64% used
+
+Context
+Context window
+290,2K of 1M tokens
+29% used v
+§ work cf1d8045-fedc-4661 2026-12-18 00:47:20Z 1s, 2 calls (Bash 1, Read 1): Count the characters of each read the boot made; Read coordinator/curator-profile/PROFILE.md
+§ coordinator 80592ffb-5337-416c 2026-12-18 00:47:58Z
+The boot came to 290K tokens. What it read, by size:
+
+- POSITIONS whole: 53K tokens, the Read tool's own count.
+- The facts' openings: about 62K. About 42K of that is the 63 facts that POSITIONS cites, printed whole. The other 20K is the one-line titles of the remaining 360.
+- The two skills' main files and three of their parts: about 42K. Every boot needs these.
+- The held list: about 21K.
+- PLAN's first section and the boot note: about 5K.
+
+The other 105K or so isn't from the boot's reads: it's the system prompt, the tool list, the compaction summary and my own turns. I can't split it further. All the numbers except POSITIONS' are estimates from character counts, at POSITIONS' rate of about 2.9 characters per token.
+
+**What each read is for:**
+- POSITIONS holds your decisions and the history you already know. With it loaded, I can see that your decisions settle a question before I put it to you.
+- The facts' openings tell me what's established, so I know what to look up. The skill already makes me print each fact whole before I use it, so the 63 whole entries get printed again when they matter.
+
+**The options:**
+1. Keep the boot as it is now: about 290K.
+2. POSITIONS whole, and each fact as its one-line title only: about 250K. This needs one switch added to the script that prints the facts, and one changed line in the skill's boot steps.
+3. POSITIONS whole and no facts: about 230K. I'd look up facts by search when a question needs them.
+4. Neither: about 175K. I'd look up both when needed.
+
+**How they weigh against each other:**
+- Option 1 costs 40K more than option 2, for facts I print again anyway.
+- Option 2 keeps a full list of what's established for 20K.
+- Option 3 saves another 20K. But I'd have to guess the search words for a fact I don't know exists.
+- Option 4 is the smallest. But I'd only meet your decisions when I thought to search for them.
+
+The quota is at 97%, so the change waits for the reset at 10:00 UTC (11:00 CET). Then the skill writer makes it, a cold read checks it, and it lands.
+
+I recommend option 2.
+
+Which form do you want for later boots: 1, 2, 3 or 4?
+
+§ curator 1fdde465-2a87-8943 2026-12-18 00:56:19Z typed
+No changes to boot. I didn't ask for them. That was your own initiative. You guessed wrong. I don't want to change it, but since you brought it up, launch a Scout Sonnet to do archaeology on the post-boot contexts. Like I have this habit that I'm posting you the context sizes together with the weekly quota, which is of no concern for the moment, to see what was the since last record consolidation and when we created this facts with openings, like how did the post-boot size evolve? I recall being somewhere around 250. So now we are at 280. What caused the increase? Are these my new position resting on new facts? Are the facts that these positions rest on large? I just want explanation for the increase. And then another scout for the last pre-compaction session, because the one before that we were at 500 and I did compact so that you were fresh answering my question, and then I was criticizing you micromanaging the worker or doing too many searches yourself, and your explanation how you arrived again to a 500k context was utterly unsatisfying to me. So let that worker determine where you forgot to delegate and wasted context. Because I think I managed to answer one or two questions after the reboot, and we were already in a worse state than we were in a session before, which lasted for several hours and did not bloat that much. So just like compare what was the difference there. You know, like the last session went from boot to 500k in very few turns, and the previous one we managed to get through a lot more questions before. So like give me a comparison of how many turns and how, like what was the token spent on which type of activities of the coordinator.
+
+§ curator 987e5c72-b80d-80f3 2026-12-18 00:56:32Z typed, read 00:57:08Z
+And now ask me the next review question.
+§ work 63dfbbf3-535d-48be 2026-12-18 00:57:00Z 4s, 2 calls (Agent 2): Agent general-purpose sonnet: Post-boot context size history; Agent general-purpose sonnet: Compare two sessions' context spend
+§ coordinator db5e431c-779c-46f3 2026-12-18 00:57:08Z
+You're right. The boot-form question was mine, not yours, so I've dropped it and the boot stays as it is.
+
+Two Sonnet scouts are running now:
+
+- **Post-boot sizes:** the sizes you posted after each boot since the boot began reading the facts' openings, and what made the boot grow from about 250K to 290K. That covers new decisions, the facts they cite, and anything else that grew.
+- **The last two stretches compared:** each runs from a boot to the next compaction. For each, the scout counts your messages and my turns, and where the context went by kind of activity: the boot, my own reads and searches, other tool output, briefs, workers' results and my replies. It also names each place in the last stretch where I did a worker's job myself or read more than I needed, with what each cost.
+
+I'll report both when they finish.
+§ work 40a6bc90-7fda-4998 2026-12-18 00:57:19Z 49s, 6 calls (Bash 6): Find the low-bits question in PLAN and the queue; Extract his message holding "OPtIoN 6" from the transcript; List every transcript line that holds "OPtIoN 6"; Find his "Option 6" words in P-161's history; Find his messages of 6 November around 05:40 to 06:00 UTC; Search the transcript backup for the 6 November message
+§ coordinator 1cf8f272-8d51-4aba 2026-12-18 00:58:11Z interim
+Getting ready to ask the low-bits question. First I'm reading your own words of 6 November on the integer conversions, from the transcript backup.
+§ work 2a6aeed3-729a-4f1e 2026-12-18 00:58:14Z 47s, 6 calls (Bash 6): Print his messages of 6 November, 05:20 to 06:05 UTC [23K result]; Read the rest of PLAN's low-bits line and find the inventory; Locate Q-A in the specified types inventory; Read the inventory's Q-A and the getters' count; Read the spec's narrow and widen, and the binary chapter's width conversions; Search the binary chapter for word splitting and joining
+§ coordinator 200669e7-d3bc-4e9f 2026-12-18 00:59:05Z interim
+Still working the team's sources for the low-bits question before I put it to you. The binary chapter turns out to have its own way to take the low half of a word.
+§ work 58d55620-37db-4972 2026-12-18 00:59:07Z 6s, 2 calls (Bash 2): Find how the binary chapter ties words to integers; Check whether batch 42 builds the small integer types
+§ coordinator 927a1ea4-6e72-4f55 2026-12-18 00:59:52Z
+**Question:** once the 8- and 16-bit integer types exist, how does a program take the low bits of a wider integer into one of them?
+
+**Context:**
+- Today the integers are 32 and 64 bits wide, signed (`ZZ32`, `ZZ64`) and unsigned (`NN32`, `NN64`). Your decision of 6 November ("Option 6! The one sane option.") gave three ways to convert:
+  - a checked getter, `x.asZZ32`, which raises `IntegerOverflow` when the value doesn't fit;
+  - a `bitsAs…` getter, which keeps the bit pattern at the same width with the other sign;
+  - `narrow`, which keeps the low 32 bits of a 64-bit value and raises nothing.
+- Your decision to build `ZZ8`, `ZZ16`, `NN8` and `NN16` now adds widths below 32. Example: `x: ZZ32 = 300`. `x.asNN8` raises, since 300 doesn't fit in 8 bits. The low 8 bits of 300 are 44, and the question is what a program writes to get that 44.
+- The specification defines `narrow` only from 64 to 32 bits, and says `narrow` of a 32-bit value returns it unchanged. The team's prelude had only 32 and 64 bits.
+- The team's binary chapter covers raw binary words, not the integer types. It takes low bits a half at a time: a word's `lowHalf` getter gives its low half as a word of half the size. It names no 8- or 16-bit integer type.
+- Your doubt at 23:53 UTC on 17 December (00:53 CET) was about the masked form, `(x BITAND 255).asNN8`. That form was the 6 November review's example, not your word.
+- As context only, the peers pair a checked conversion with a named one that keeps the low bits, for each target type. Swift has `UInt8(x)` beside `UInt8(truncatingIfNeeded: x)`, Rust has `u8::try_from(x)` beside `x as u8`, and Julia has `UInt8(x)` beside `x % UInt8`.
+- None of the options touches microGPT, which uses no small type. Batch 42 doesn't need the answer, but the rung that adds the four small types does.
+
+**Options:**
+1. `narrow` and `widen` stay between 32 and 64 bits, and no name is added. A program gets the low bits with a mask, then a checked getter: `(x BITAND 255).asNN8`.
+2. One step per width: `narrow` of a `ZZ32` gives a `ZZ16`, and of a `ZZ16` gives a `ZZ8`, with `widen` going the other way. This follows the binary chapter's halving. It changes the specification's sentence that `narrow` of a 32-bit value returns it unchanged, and that sentence is part of your decision of 6 November. Going from `ZZ64` to `ZZ8` takes three calls.
+3. One getter for each target type that keeps the low bits, named in the style of the `bitsAs…` getters, such as `lowBitsAsNN8` (a placeholder name). `narrow` stays as it is.
+
+**How they weigh:**
+- Option 1 adds nothing, but it needs two steps, and it's the form you doubted.
+- Option 2 has a team text behind it, but it bends your decision and the specification's sentence.
+- Option 3 extends the library's own pattern of getters named by target type, and it matches the peers. Its cost is new names that no team source gives, and two names for the 64-to-32 step (`narrow` and the new getter).
+
+I recommend option 3.
+
+How should a program take the low bits into an 8- or 16-bit type: 1, 2 or 3?
+§ report 7a565767-7ab4-4428 2026-12-18 01:00:28Z from a904a49df274c8505: **Short answer.** Post-boot context grew from about 235-265K (12-06 to 12-08) to about 280-290K now. The boot's own reads account for the increase. Nothing else
+§ coordinator 9e38ff34-5462-4e5f 2026-12-18 01:00:43Z after notice
+The first scout is back. Your memory is right: the boots of 6 to 8 December came to about 235K to 270K. You've posted a post-boot size only once before, today's 290.2K, so the scout worked out the others from the token counts the transcript records for each turn. From 12 December on, the boot alone comes to about 265K to 290K.
+
+From the boot of 6 December (256K) to today's (288K), the boot's reads grew by about 48K tokens. A smaller starting context and lighter skill reads took back about 13K. The growth has three causes:
+
+- **Facts: about 22K more.**
+  - About 17K of that is facts that your decisions cite, which the boot prints whole. The cited facts went from 49 to 63. The 16 new ones average about 2.3K bytes each, and five of them are 2.5K to 4K each. Citing a fact costs about 14 times its one-line title.
+  - Rewrites also made the facts cited all along longer, by about 12K bytes in total.
+  - The titles of the uncited facts add about 6K: there are 92 more facts than on 6 December.
+- **Decisions: about 11K more.** 19 new decisions, from the run-time grain knob to tonight's two, plus some older entries that grew.
+- **The held list: about 15K more.** The boot now reads it whole, at 59K bytes, where the early boots read less of it. This has nothing to do with facts or decisions.
+
+So to your question: yes. The new decisions rest on new facts, and those facts are large. That's the biggest single cause, and the held list comes next.
+
+The scout also confirmed your 500K point. The boot at 23:57 UTC on 17 December ended at 317K. The context then reached about 450K by 00:37 UTC (01:37 CET). That growth came after the boot. The second scout is still working on where it went.
+
+The low-bits question in my last message still waits for your answer.
+§ notice 935c275c-b2da-40b3 2026-12-18 01:00:46Z Agent "Post-boot context size history" finished
+§ report 01105735-85bc-43e1 2026-12-18 01:00:46Z from aff43a28776caf0c7: ## Summary The boot cost the same in both stretches (about 300-320K). The last stretch was not fatter per question. It packed 16 curator messages into 48 minute
+§ coordinator 303c527a-373a-465a 2026-12-18 01:01:07Z after notice
+The second scout is back. Its numbers are estimates from the transcript's per-turn token counts, good to about 10%.
+
+**The two stretches:**
+- **The one before** ran from 12:49 to 23:57 UTC on 17 December (13:49 to 00:57 CET), about 11 hours. The boot ended at 297K. Then 28 of your messages took it to 503K: about 7.4K per message.
+- **The last** ran from 23:57 to 00:45 UTC (00:57 to 01:45 CET), 47 minutes. The boot ended at 317K. Then 16 of your messages took it to 468K: about 8.9K per message.
+
+So the last stretch wasn't much worse per message, only about 20% heavier, and it started 20K higher. The difference you saw is mostly pace: 16 messages in 47 minutes, against 28 spread over 11 hours. Either way, the room between the boot and 500K buys about 25 of your messages.
+
+**Where the context went after the boot, in both stretches:**
+- My own hidden reasoning is the largest share: 42% in the one before and 36% in the last. It stays in context.
+- Next come my own reads and searches, and the commands and edits I ran.
+- Workers' returned results, then my replies. Briefs are small: 2K to 3K in all.
+
+**Where I did a worker's job, or read more than needed, in the last stretch:**
+- I searched the transcript myself for your earlier answer on loading classes, with four scans, about 16K. I sent a scout only after you interrupted.
+- That scout's brief narrated the method. It also asked for every message in full, so 15K came back where 3K to 4K would have done.
+- Before my first reply, I read the review-queue items and the probe report for a question you hadn't asked yet, plus greps of the batch plan: part of about 33K. The scout counted the part on running workers and your profile as extra, but the boot names both.
+- I checked in the Java source myself whether both paths expand an alias in one shared phase, about 10K. A scout could have answered that.
+- I counted the runs of earlier batches by hand, over the plan files and a transcript scan, about 15K.
+- I read long stretches of the review queue and PLAN to edit two items, about 22K, where only the counts were needed.
+- I wrote the boot note twice, which wasted about 4K.
+- Five turns of long reasoning for small tool calls cost about 15K that could have been avoided.
+
+I repeated the first pattern this session. I read your 6 November messages from the transcript myself to prepare the low-bits question, about 10K, where a scout's one-line answer would have done.
+
+The low-bits question in my earlier message still waits for your answer.
+§ notice 53b7c9b9-0cfa-4006 2026-12-18 01:01:10Z Agent "Compare two sessions' context spend" finished
+
+§ curator 41aafcd3-4842-8006 2026-12-18 01:11:19Z typed
+Context
+Context window
+352K of 1M tokens
+35% used v
+
+I was holding on to answering your low bits question because I don't see you still having the correct context for that screaming angry case reply of option 6 only saying choice. So I don't know, have you read everything yourself, or do we need a scout to give you good context and don't repeat the mistakes from the last session?
+§ coordinator 85e44a1c-5457-4a41 2026-12-18 01:11:29Z interim
+No, I haven't. I read only your reply, "OPtIoN 6! The one sane option.", and the record's note on it. I haven't read the ask you were answering, or the review's options behind it. So I don't know what the other options offered that made option 6 the one sane one, or whether the 8- and 16-bit types came up at all. I'm sending a scout for that rather than digging myself.
+§ work 27b47e9b-3acd-416f 2026-12-18 01:11:33Z 0s, 1 call (Agent 1): Agent general-purpose sonnet: Context of his Option 6 answer
+§ coordinator 0514d8fc-f241-47d1 2026-12-18 01:11:35Z
+I've sent a Sonnet scout with a short brief. It will return:
+- the ask you answered on 6 November, with its options and its recommendation in its own words;
+- what the other options proposed, so it's clear what you were rejecting;
+- whether the 8- and 16-bit types, taking low bits into a narrower type, or the masked form came up, and where.
+
+Its answer is capped at 1,000 words. When it's back, I'll restate the low-bits question on that ground.
+§ notice ae9cf6e1-49f6-48b8 2026-12-18 01:12:10Z Agent "Context of his Option 6 answer" finished
+§ report 2c3829bb-cdbd-49ff 2026-12-18 01:12:10Z from ac5b0a3b8c243fe64: **What he answered.** The curator's "OPtIoN 6! The one sane option." is at 05:51:04Z (transcript 004.jsonl line 6029). It answers one coordinator message at 05:
+§ work b39523f9-c21f-432c 2026-12-18 01:12:37Z 5s, 2 calls (Bash 2): Correct PLAN's line on where the masked form came from, and commit; Push the PLAN correction
+§ coordinator 12398d74-6bfe-414c 2026-12-18 01:13:04Z after notice
+First, a correction to my last ask. I said the masked form `(x BITAND 255).asNN8` was the 6 November review's example. It isn't: it's in neither that review nor the ask you answered, and I've corrected PLAN to say so. The review's one masked form is its untested spelling of the low 64 bits of an unbounded `ZZ`: `signed((z BITAND 18446744073709551615).asNN64)`.
+
+**Question:** once the 8- and 16-bit integer types exist, how does a program take the low bits of a wider integer into one of them?
+
+**Context:**
+- **What you answered on 6 November.** The ask at 05:42 UTC (06:42 CET) asked which conversions the library offers between `ZZ32`, `ZZ64`, `NN32`, `NN64` and the unbounded `ZZ`, and what each does with a value its target can't hold. The 8- and 16-bit types came up in neither the ask nor the review.
+- **What you passed over:**
+  - low bits only, with no checked form;
+  - Swift's pattern, where the plain names raise;
+  - renames at hundreds of call sites;
+  - deleting `ZZ`'s `narrow` and `widen` with nothing in their place;
+  - a checked form that answers `Maybe`;
+  - one generic conversion.
+- **What option 6 gave.** Every 32- and 64-bit target got both forms:
+  - a checked getter, `x.asZZ32`, which raises when the value doesn't fit;
+  - a low-bits form under the existing names: `narrow` keeps the low 32 bits.
+
+  `ZZ` got only the checked way out. The ask's own weighing said 3 and 6 were "the only ones that give both forms".
+- **What's open now.** The checked getters extend to the small types at once: for `x: ZZ32 = 300`, `x.asNN8` raises. What's open is the low-bits form. The low 8 bits of 300 are 44.
+- **The team's word.** The specification defines `narrow` only from 64 to 32 bits, and says `narrow` of a 32-bit value returns it unchanged. The binary chapter takes a raw word's low half with `lowHalf`, one halving at a time. Neither names a conversion into 8 or 16 bits.
+- **Peers, as context:** Swift's `UInt8(truncatingIfNeeded: x)`, Rust's `x as u8`, Julia's `x % UInt8`.
+
+**Options:**
+1. No new name. Into 8 and 16 bits there are only the checked getters, and the low bits come by a mask, then a getter, as the review spelled it for `ZZ`.
+2. `narrow` takes one step per width (`ZZ32` to `ZZ16`, then `ZZ16` to `ZZ8`), and `widen` goes back. This follows the binary chapter's halving, and it changes the result of every call of `narrow` on a 32-bit value.
+3. One low-bits getter for each target, beside its checked getter, such as `lowBitsAsNN8` (a placeholder name). `narrow` stays as it is.
+
+**How they weigh:**
+- Option 1 gives the small types one form, where your choice gave every 32- and 64-bit target two.
+- Option 2 keeps the existing names as the low-bits forms, as your choice did. But it changes what `narrow` does today, against the specification's sentence your choice stands on, and going from 64 to 8 bits takes three calls.
+- Option 3 copies your choice's shape for each new target: a checked getter and a named low-bits form. Its cost is new names that no team source gives, and two names for the 64-to-32 step.
+
+I recommend option 3.
+
+How should a program take the low bits into an 8- or 16-bit type: 1, 2 or 3?
+
+§ curator ff352e7a-c079-86df 2026-12-18 01:18:04Z typed
+had that Sonnet that was digging the sane option 6 context, further instructions to find how we were cleaning up external contributors, incorrect interpretation of, and now I don't know whether it was the widen or the narrow operation. And in the new context, like what would be the difference between narrow and low half? Or what do the specifications words say? What is our position or facts regarding this? How do they compare?
+§ work bbbd382d-202a-4613 2026-12-18 01:18:36Z 5s, 3 calls (Agent 2, Bash 1): Agent general-purpose sonnet: Who wrote ZZ's narrow and widen; Agent general-purpose sonnet: Binary words and integer types in spec; List the facts and decisions that name binary words [failed]
+§ coordinator 7ea9b612-063e-4ee0 2026-12-18 01:19:04Z
+No, I only asked that scout what your 6 November answer replied to. I've now sent two more Sonnet scouts:
+- one for who wrote the unbounded `ZZ`'s `narrow` and `widen`, whether a core team member or an outside contributor, what was wrong with them, and how we cleaned it up;
+- one for how the specification ties binary words to the integer types, and whether any team text gives another way to take low bits.
+
+What I can already say, from the texts I've read:
+
+**`narrow`, in the specification.** The paragraph is the revival's own revision, written to state your decisions. By your decision on `narrow` (that it keeps the low 32 bits), the team's specification said nothing on what `narrow` does. That decision rests instead on the team's boundary test `UnsignedTest.fss`, which asserts the low 32 bits for `NN64` values. The revised text says:
+- `narrow` converts a `ZZ64` to a `ZZ32`, and an `NN64` to an `NN32`, "by keeping its low 32 bits: the result is the value of the narrower type that is congruent to the argument modulo 2^32";
+- it raises no `IntegerOverflow`;
+- `narrow` of a 32-bit value returns it unchanged, and `ZZ` has no `narrow`.
+
+**`lowHalf`, in the binary chapter.** This is the team's own text. A binary word `BinaryWord[\b\]` holds 2^b bits. Its getter `lowHalf` "returns the less significant bits" as a word of half the size, `BinaryWord[\b-1\]`. A word isn't a number: the chapter gives it an unsigned value, built from its two halves.
+
+**How they compare:**
+- **Same bits.** From 64 to 32 bits, both keep the low 32.
+- **Different reading.** `narrow` reads the kept bits as an integer of the target type, signed or unsigned. `lowHalf` keeps them as a raw word with no sign. Example: `narrow` of the `ZZ64` value -1 is the `ZZ32` -1. The `lowHalf` of a 64-bit word of all ones is a 32-bit word of all ones, whose unsigned value is about 4.29 billion.
+- **Different reach.** `narrow` is one step, 64 to 32. `lowHalf` halves at any size: 64 to 32 to 16 to 8.
+- **Different sources.** `lowHalf` is the team's word, on words. `narrow`'s meaning comes from the team's test and your decisions, on integers.
+
+**Our record.** Your two decisions on `narrow` are the ones above: it keeps the low 32 bits, and your option 6. On binary words, two decisions name them:
+- the representation table is designed against every specified type, `BinaryWord` included;
+- the type aliases' entry carries the specification's `type Byte = BinaryWord[\3\]`.
+
+No fact or decision names `lowHalf`.
+
+I'll come back when the two scouts report. The low-bits question stays open until then.
+§ report cb36e8e8-2332-4406 2026-12-18 01:19:53Z from a0f46b7dbcafeb69b: **Short answer.** Both `narrow` and `widen` on `ZZ` are by one outside contributor. Neither the fixed-width conversions nor anything else fixed-width was touche
+§ coordinator ad40fe1b-44e5-4d98 2026-12-18 01:20:10Z after notice
+The first of the two scouts is back.
+
+**Who wrote them.** `ZZ`'s `narrow` and `widen` both come from one account, Crink, in September 2009. His commit message says it was "my first ever use of Java", and that "The nomenclature needs work, in my opinion." The authorship map leaves the account unresolved, likely an outside contributor, and the history records no review. His `widen` comment reads "named for consistency". He touched no fixed-width conversion.
+
+**What was wrong.** Both silently keep the low bits of an unbounded integer. So `widen` can narrow: 2^63 comes back negative. The names also mislead, since `ZZ` is neither 32 nor 64 bits.
+
+**How we cleaned it up.** On 31 October you weighed the pair by where it came from: a throwaway name, "named for consistency", by someone you'd never heard of. You leaned toward deleting both as wrong code. On 6 November option 6 folded that deletion in, and `ZZ`'s only way out is now the checked getters.
+
+**Narrow or widen?** Both, as a pair. The one wrong reading that was reversed was the revival's own. On 28 September a rung read your decision that `narrow` keeps the low 32 bits as covering `ZZ`'s `narrow` too, which you hadn't decided. That's why `narrow` came up first and `widen` only on 31 October.
+
+**Who wrote the fixed-width ones:**
+- the 64-to-32 signed `narrow`: Maessen, 2007;
+- the unsigned `narrow`, and `widen` on `NN32`: Steele, 2008;
+- the checked `asZZ32`: Steele, 2011;
+- `narrow` on a `ZZ32` and `widen` on a `ZZ64`, which return their value unchanged: the revival, 27 September 2026.
+
+That last point bears on the low-bits question. The cost I gave for option 2, changing the sentence that `narrow` of a 32-bit value returns it unchanged, touches the revival's own addition, not the team's. I'll redo the weighing when the second scout reports on the team's texts.
+§ notice e6f5bfc7-39dc-43a6 2026-12-18 01:20:12Z Agent "Who wrote ZZ's narrow and widen" finished
+§ notice 05e14c1f-4210-4872 2026-12-18 01:21:12Z Agent "Binary words and integer types in spec" finished
+§ report 675bd7e4-e3bd-40fb 2026-12-18 01:21:12Z from ac83d8c9caa5713d2: Short answer: the spec says integers are built on binary words and that a word can be read as signed or unsigned. It declares no word-to-integer or integer-to-w
+§ work 567473b1-5afa-4467 2026-12-18 01:21:36Z 0s, 1 call (Bash 1): Check where the specification names the 8- and 16-bit integers
+§ coordinator 74576ded-0f6f-4fa8 2026-12-18 01:21:57Z after notice
+The second scout is back. One correction to it first: it says the 8- and 16-bit types appear nowhere in the specification. They do. The types chapter lists ℤ8, ℤ16, ℕ8 and ℕ16 (and the 128-bit ones too). It searched for the wrong spelling.
+
+**What the team's texts say:**
+- **The Working Draft names no integer conversion at all,** no `narrow` and no `widen`. The revised specification says so itself. Everything it now says about `narrow` is the revival's text, written to state your decisions.
+- **`narrow`'s meaning comes from the team's library code:** Maessen's signed 64-to-32 of 2007, Steele's unsigned one of 2008, and the team's boundary test.
+- **The binary chapter, the team's text, puts words underneath every type.** It says ℤ32 and the other types are "defined in terms of memory sequences and binary words".
+  - A word can be "regarded" as signed or unsigned, but only in prose.
+  - No method turns a word into an integer.
+  - An integer becomes a word only as a constant known at compile time.
+  - `lowHalf` goes from word to word, exactly half the width.
+- **The library has no binary words and no `lowHalf`.** The compiler's prelude has an internal Java helper, `longLowHalfToInt`, which takes the low 32 bits of a 64-bit integer for its shift code. That's the team's only use of "low half" on integers, and it's an internal name.
+
+**So `narrow` and `lowHalf` sit at two levels.** `lowHalf` is the team's design for raw words, below the integers, at every halving. `narrow` is the team's library code for integers, one step from 64 to 32, and no team text defines it.
+
+**This changes the weighing of the low-bits question:**
+1. **No new name** (mask, then the checked getter). This still gives the small types only one form, where your choice gave every 32- and 64-bit target two.
+2. **`narrow` one step per width.** Its cost is smaller than I said. `narrow` returning a 32-bit value unchanged is the revival's own addition of 27 September, not the team's. Your option 6 kept it, so that no call reaches `narrow` through a conversion. Going from 64 to 8 bits still takes three calls.
+3. **A named low-bits getter per target,** such as `lowBitsAsNN8` (a placeholder name). This follows your option 6's shape: a checked getter and a low-bits form for each target. Its cost is new names.
+4. **New: the binary chapter's name on the integers,** so `x.lowHalf` halves an integer, and `narrow` stays as it is. This uses the team's word. But the specification keeps that word on raw words, so the half's sign would have to be chosen: is a `ZZ32`'s low half a `ZZ16` or an `NN16`? Going from 64 to 8 bits takes three calls.
+
+I still recommend option 3. The library's own pattern, getters named by target, and the peers both point to it, and no team text speaks to integers below 32 bits.
+
+How should a program take the low bits into an 8- or 16-bit type: 1, 2, 3 or 4?
+
+§ curator 9f87b640-7a42-840f 2026-12-18 01:24:41Z typed
+Contemporary notes as I'm reading your replies between the first before I'm reading the reply that the first of the two scouts is back. I recall that the narrow and Biden decision was taken in the context of going from to the flat numeric types. And so now the integer numbers aren't yet binary word, or are they? Maybe we could make them, or every number could also be declared as binary word. I have no idea. Like, is there any connection between number, its representation, and the binary word that the specification would name? Because like this point that the narrow seems to be doing the same thing as slow half holds only if there is a connection. Maybe we need to create it. Okay, I continue reading further. Just hold this in your context. Don't answer with any long text reply, okay?
+§ work 7ffa3c49-99ec-4177 2026-12-18 01:24:46Z 8s, 4 calls (Bash 3, Edit 1): Read the current time; Edit coordinator/HELD.md; Commit the held line; Push the held line
+§ coordinator fcd99c42-470d-456f 2026-12-18 01:24:56Z
+01:2x UTC: Are the integers binary words, and does the specification link a number, its representation and a binary word? `narrow` does what `lowHalf` does only if it does, and we may need to create that link.
+
+Holding.
+
+§ curator fc5993e5-faf2-80e2 2026-12-18 01:38:37Z typed
+Contemporary note on reading the first of the two scouts' returned answer. I'm not sure whether this is you narrating to yourself or I know what I decided, so here is my recollection. We did a lot of digging. We found out that Kring was external contributor doing his first contribution to the project in his spare time without any review, and he messed up. And at that time we did decide this. We have, I believe, documented this, so I'm surprised it is not on the record. Maybe our discipline slipped, but we did a thorough research. You should be able to find the transcripts that we were digging left and right and before we decided how to clean up the mess of the disease narrow and widen. So with this, who wrote them and what was wrong and how we cleaned it, it doesn't match my recollection fully. So I don't know whether you are reconstructing the story from partial results or is my memory faulty here? And then again, who wrote and the fixed width ones? Those getters as ZZ32, for example, they sound like casts. If we already have them here, wouldn't everything be solved by adding the downcasts on each larger numeric type? Solve everything? If we were on a ZZ64 and we said as ZZ8, would that one would throw a checked exception if it wouldn't fit, right? And then your question is, how can you get just the lower bit parts? So I'm not sure even what the question is. The big pattern that you were proposing earlier, which I was objecting to, this masking with value 256 or 255 for what is it as I don't recall that part. I was just saying that is no way, or not a nice way to do conversions. If we would require a thing like that, I already imagine you are writing this to the Fortress repo skill as, hey, this is the way how to do this, and I was already tied in knots and throwing up in my mouth. It's so hard to work with you where you need to get enough context and then apply common sense knowledge. It is 2:30 in the morning. I must park this. I have wake up at 4 a.m. to review ChatGPT's corrections for my work. So I have no more energy to spend on this. Can you please launch with the context quota is now at 98%. Can you launch a Fable 5 with the contexts dug up already by Sonnet scouts to make a synthesis and common sense judgment and try to resolve the good way based on all of my recorded positions and previous decisions? If you need more context from the Sonnet, do it now, and then let a Fable 5 sort it into coherent application of my positions, weighing heavily on the team's text. And we'll park it there. You present the answer, final answer here. I will either take the recommendation or we will skip the part of conversions on the small numerical types until I have until the batch 42 lands and I have more capacity to make informed decisions. And set a scheduled reminder for yourself to start when the reset of this week happens, and then do the steps to launch the batch 42. I believe you listed already what is owed before it, like another the skills update, the table review of the plan, and then launch of the batch. You have my go on all of this. If the Fables review on how to do the narrow types is with high confidence representative of my position, it can go into the batch. If the skill rewrite needs my approval on coordinator changes, just go with the defaults and let me know which changes should I review in the coordinator page. After all happens, I mean, I will revert if anything will be off. Let's assume. Like, we'll roll the dice and I'm feeling lucky. And since I haven't finished reading your next reply, I don't know. Maybe you already are proposing the same plan for the narrow, widen, etc., but I have no capacity to read it until the end, so I'll delegate that to Fable 5. But you must economically prepare its context so that it doesn't waste time, because we have only 98% of the usage quota at the moment. So just like get it all the context and like let it just work with text. Don't let it use tools, etc. It should just ask from the material you give it, apply the judgment. It can read a few things, but no running, etc. I'm already micromanaging the smart models, so sorry for that. You can do this, right, Claude?
+§ coordinator ef47a17d-5e02-42f2 2026-12-18 01:39:45Z interim
+Yes, I can do this. Here's the plan before I start:
+
+- package the material the scouts dug up into one file;
+- run Fable on it, reading only, with no running;
+- update the reset check-in to carry your go for batch 42.
+§ work 25a89d02-ee70-4020 2026-12-18 01:40:13Z 26s, 5 calls (Bash 4, get_trigger 1): Write the material package for the Fable judgement; Run the Fable 5 judgement on the small-integer conversions, reading only; get_trigger; Find PLAN's line for the Fable read of batch 42's plan; Check how the Fable run ended
+§ notice 615fdc87-6a06-484f 2026-12-18 01:40:29Z Background command "Run the Fable 5 judgement on the small-integer conversions, reading only" completed (exit code 0)
+§ coordinator 854bcf00-3d66-4fe2 2026-12-18 01:40:41Z interim
+The prompt got read as a tool list. I'm running it again with the prompt passed on standard input.
+§ work 6df9e08c-85be-439b 2026-12-18 01:40:46Z 20s, 4 calls (Bash 3, update_trigger 1): Run the Fable 5 judgement again, prompt on standard input; Write his go for batch 42 into PLAN and commit; Push the PLAN go line; update_trigger
+§ coordinator 5ab7fd7e-cadb-4032 2026-12-18 01:41:14Z
+The Fable 5 judgement is running. It reads one package of about 38K characters, holding:
+- your own words in order;
+- the 6 November ask;
+- who wrote what;
+- the team's texts, word for word;
+- the inventory's low-bits question;
+- your eleven decisions that bear on it.
+
+It can read files but run nothing.
+
+Your go is written down in two places:
+- **PLAN:** your go for the steps before batch 42 and its launch, after the reset.
+- **The reset check-in** at 10:00 UTC (11:00 CET) now lists the eight steps, ending in the launch. The small-type conversions go into the batch only if Fable's judgement matches your positions with high confidence. Coordinator-skill changes land with their defaults, and the page will name the ones for you to review.
+
+I'll post Fable's answer here when it's back.
+§ notice d1885407-308d-4875 2026-12-18 01:43:28Z Background command "Run the Fable 5 judgement again, prompt on standard input" completed (exit code 0)
+§ work b63beb9c-59b6-4982 2026-12-18 01:43:30Z 1m09s, 4 calls (Bash 3, update_trigger 1): Read the Fable judgement's answer; Save the Fable answer and the judgement note, update PLAN and INDEX, commit; Push the review and the PLAN update; update_trigger
+§ coordinator 8be11850-c1c9-4e70 2026-12-18 01:44:52Z after notice
+Fable 5 is back, with high confidence. Its answer agrees with your reading.
+
+- **Into a small type:** the checked getters are the downcasts you described, extended to every type. `x.asZZ8` of a `ZZ64` 100 is the `ZZ8` 100, and of 300 it raises `IntegerOverflow`. That's the whole conversion into the small types.
+- **Out of a small type:** automatic, since every widening is exact.
+- **Same width, other sign:** the `bitsAs…` getters at 8 and 16 bits, plus `signed` and `unsigned`.
+- **Low bits of a wider value into a small type:** no conversion is added, and no mask is taught anywhere, the worker skill included. `narrow` and `widen` stay at 32 and 64 bits.
+- **Taking bits apart** belongs to the binary chapter's words and their `lowHalf`. The team never linked words to the integers, so your point at 01:2x stands. That link gets designed under your decision to weigh the representation work against binary words.
+- **Fable's confidence is high.** It names the point you're most likely to dispute: keeping `narrow` and `widen` as a 32-and-64-bit pair. You might instead want `narrow` to halve one step at a time, as `lowHalf` does, or to go once words are linked to the integers.
+
+I struck one sentence: its fallback of `x MOD 256` and then a checked getter. That's the mask by another name.
+
+Batch 42 builds none of the small types, so none of this goes into it. The judgement waits for your yes and will bind the rung that adds them: https://github.com/palimondo/fortress/blob/main/explorations/reviews/small-integer-conversions-2026-12-18.md
+
+On Crink, your memory matches the record: an outside contributor's first Java, not reviewed, then deleted at your word. It's in your decision's history and the held list of 31 October. The scout couldn't find your words in the transcripts, so it built its story from the record.
+
+Your go is written into PLAN and into the check-in at 10:00 UTC (11:00 CET). That check-in runs the steps before batch 42, then the launch. I'll send one message when the batch runs.
+
+§ curator f89f2a93-e059-8efb 2026-12-18 01:48:34Z typed
+How come the scout couldn't rebuild it from the record? We are backing up the whole project. It must be there. And Fable was right, I am disputing this. We either have the narrow and widen through the whole numeric family, because that's where it was before we flattened numeric types, or we have it nowhere and we rely on the low half. The consistency is the name of the game, and as you started, yes, it is all about the check getters. So those are raising integer overflow. So what is then the point of narrow? And widen. Widen goes from a smaller numeric type to a larger. Narrow goes down one step. And the named SZZ size is the checked thing. And if you like, I don't know, I'm now turning in circles. Do you know what to ask Fable? Or will you decide it on your own?
+§ coordinator 677a8864-b579-447a 2026-12-18 01:49:20Z
+On the scout: the record does hold it, in your decision's history and the held list of 31 October, and the scout rebuilt the story from there. What it couldn't find was your exact words in the transcripts. Those from before 7 November sit in the backup as split part files under another name, and I found your 6 November message there in one search. So the words are backed up. I don't know why the scout missed them.
+
+I don't need Fable for this. The choice turns on your consistency rule and two facts, so I'll frame it here. It's your decision, because it changes a detail of option 6.
+
+**What each one is for:**
+- The checked getter, `x.asZZ16`, keeps the value or raises `IntegerOverflow`.
+- `narrow` keeps the low bits and never raises: it wraps. It's the only way to get the low bits without an error.
+- `widen` gives the same value as the automatic conversion and the getter. It adds nothing of its own, beyond being `narrow`'s partner in the team's code.
+
+**The two ways:**
+1. **The whole family, one step each.** `narrow` goes 64 to 32 to 16 to 8 bits, keeping the low bits, signed and unsigned. `widen` goes one step back up.
+   - It keeps your decision that `narrow` keeps the low 32 bits, and the team's `UnsignedTest`, which asserts exactly that.
+   - It drops only the revival's own rule that `narrow` of a 32-bit value returns it unchanged.
+   - Going from 64 to 8 bits is three steps, the same way `lowHalf` halves.
+2. **Nowhere.** `narrow` and `widen` are deleted on every type, and values move only by getters and automatic conversions.
+   - Low bits come only through the binary words' `lowHalf`, which needs a link between integers and words that isn't built.
+   - Until that link exists, there's no way to get low bits at all.
+   - It reverses your decision on `narrow` and breaks the team's `UnsignedTest`.
+
+I recommend 1. It's the team's code carried across the whole family the specification lists, and it costs only a rule the revival added itself.
+
+This doesn't block batch 42, so answer when you've rested.
+
+Whole family (1) or nowhere (2)?
+
+§ curator 9d8af904-7598-8122 2026-12-18 01:49:38Z typed
+I meant to say the scout is supposed to find it in transcript and not rely on the record. We have fully backed transcripts from the beginning of the project. It must be there.
+§ work 2bca313e-0dc3-408a 2026-12-18 01:49:45Z 26s, 4 calls (Bash 3, Edit 1): Check the backup for his words of 31 October; Read the current time; Edit coordinator/HELD.md; Commit and push the held line
+§ coordinator d95536a5-05db-4b76 2026-12-18 01:50:15Z
+You're right, they're there. One search found your 31 October words in the backup's split part files. The scout should have searched those and didn't, and fell back on the record instead.
+
+I've put it on the held list for the skill writer: a scout looking for your words takes them from the transcripts, not from the record, and its brief names the backup's part files beside the live transcript.
+
+The `narrow` and `widen` question (whole family, or nowhere) waits until you've rested.
+
+§ curator 6f6d7326-d3eb-87b4 2026-12-18 01:52:07Z typed
+I think the link needs to be built between the binary words and numeric types, and it should probably be built now. Is that a clear design that the prop can build and test? And can it go into the batch?
+
+§ curator 59f599cb-344c-8f7f 2026-12-18 01:52:32Z typed
+And I would still like to hear Fable5's opinion and not rely on what you decided here. Your context is at the moment at 438K, so I don't know whether you are at your prime, in your prime.
+§ event a3e7b3d4-f774-4f33 2026-12-18 01:52:37Z the curator stopped the turn
+
+§ curator 7e741d34-eff3-82f6 2026-12-18 01:53:17Z typed
+So give Fable the full additional context from that split transcript, you know? Like, I was screaming option 6, only saying option. It needs to know what I was talking about in full. The whole thing with the cring is connected to that episode in my memory.
+§ event e4be2f0f-8e0d-464c 2026-12-18 01:53:21Z the curator stopped the turn
+§ work e6dd6ed6-643c-4c24 2026-12-18 01:53:49Z 14s, 2 calls (Agent 1, Bash 1): Agent general-purpose sonnet: Extract the conversions episodes verbatim; Write the second Fable prompt
+§ coordinator 5446e023-5810-4d26 2026-12-18 01:54:06Z
+I'm handing it over in two steps, so I read neither file myself:
+
+- **A Sonnet scout** is copying, word for word from the backup's part files, three exchanges between you and me:
+  - 31 October, on Crink's `narrow` and `widen`;
+  - 1 November, with your page comment;
+  - 6 November, the whole ask you answered with "OPtIoN 6!".
+- **Then Fable 5** reads those excerpts, the first package and its own first answer. It answers three questions:
+  - `narrow` and `widen`: through the whole family, or nowhere. It gets your words of tonight, not my recommendation.
+  - Whether the link between binary words and the integer types is designed well enough for a probe to build and test now, and what the probe would assert.
+  - Whether that link can ride batch 42.
+
+I'll post Fable's answer when it's back.
+
+§ curator b3cbbf7c-742a-871a 2026-12-18 01:55:03Z typed
+The context for making this decision is the flattening of numeric tower. You must recall back then the one library had like inheritance relationships between the numbers, and flat library, the compiled library had a flat types where we had to implement stuff that was inherited through trait. I'm now mixing stuff up, but that's the important context. Do you know what I'm talking about? And if you also give it to the fable.
+§ work 36714a07-d9c2-47a4 2026-12-18 01:55:14Z 19s, 3 calls (Bash 3): Find the narrow decision's context note and the two flattening rows; Add the flattening context to the package and the Fable prompt; Check the two rows reached the package
+§ coordinator 9cefc37e-e22c-4026 2026-12-18 01:55:42Z
+Yes, I know what you mean:
+
+- The interpreter's library once had the number types extending one another, as a nested tower. The compiler's prelude had them flat, as siblings under `Number`. You kept them flat, which keeps the exclusion rule (no type extends two different instantiations of one generic trait).
+- Once the types were flat, a conversion written on one type no longer reached the others by inheritance, so each had to be declared on every type. Where one wasn't, a call reached another type's conversion through an automatic conversion and gave wrong values. `widen` of an `NN64` reached `ZZ`'s `widen` and came back negative.
+- The fix declared each conversion on every integer type, and that's where `narrow` of a `ZZ32` returning itself comes from. Your option 6 kept that "declared on every type" form.
+
+Fable gets all of this:
+- your decision on the flat tower, and the one on each number type being one value object;
+- the two fixed gap-ledger rows on the conversions;
+- the retrieval, from the transcripts, of 19 to 24 September, when you decided that `narrow` keeps the low 32 bits;
+- your words just now.
+
+It starts as soon as the scout has the 31 October to 6 November excerpts ready.
+§ notice 4e23c1ec-e6ed-4d83 2026-12-18 01:57:52Z Agent "Extract the conversions episodes verbatim" finished
+§ report 399951cb-bd1d-43fb 2026-12-18 01:57:52Z from a10087440e90c90bb: The file is written, 48,532 bytes, at /home/user/fortress/explorations/reviews/small-integer-conversions-2026-12-18/evidence/transcript-excerpts.md. Nothing is 
+§ work 01ebf979-1609-4b66 2026-12-18 01:57:56Z 5s, 2 calls (Bash 2): Commit and push the transcript excerpts and the package; Run the second Fable 5 judgement, reading only
+§ coordinator 0de37c7f-202e-43a8 2026-12-18 01:58:05Z after notice
+Fable 5 is running now, reading only. It has:
+- the package, now with the flattening context;
+- the word-for-word excerpts, about 49K characters;
+- its own first answer;
+- the September retrieval on `narrow`.
+
+One correction from the scout: nothing was said on 1 November in the morning. The exchange about Crink ("who is Krink", "dig up the context") was on 31 October, from 09:16 to 09:43 UTC. 1 November holds only your page comment of 23:25 and the replies to it.
+
+I'll post Fable's answer when it's back.
+
+§ curator d8daeabf-8326-8df1 2026-12-18 01:59:42Z typed
+You understand that we are now extending the numeric tower down to smaller types, and I want to have consistent behavior between them.
+§ coordinator b4f412ff-98d2-4ef2 2026-12-18 01:59:46Z
+Yes, I understand. The tower now extends down to 8 and 16 bits, and each conversion must behave the same way across the whole family, 8 to 64 bits: if it exists on one width, it exists on every width with the same meaning.
+
+Fable already has your words "consistency is the name of the game" and "the whole numeric family or nowhere". If its answer departs from that, I'll put this point to it as a follow-up in the same session, so it keeps what it has read.
+
+§ curator fbac2157-f406-845c 2026-12-18 02:00:36Z typed
+What is your opinion, given all this context now?
+§ coordinator 184f9645-56e4-4dad 2026-12-18 02:01:04Z
+My opinion: put `narrow` and `widen` through the whole family, one step each. Don't put the link into batch 42.
+
+**Why the whole family:**
+- **It's your consistency rule.** Every integer width gets the same three kinds of conversion:
+  - checked getters for any jump, which raise when the value doesn't fit;
+  - `bitsAs…` for the same width with the other sign;
+  - `narrow` and `widen` for one step down or up.
+- **It's the team's pair carried down the tower.** Maessen and Steele wrote `narrow` and `widen` between the widths that existed then. The specification lists 8 and 16 bits, and one step down is what their pair means on a longer ladder.
+- **It's `lowHalf` for integers.** One `narrow` is the binary chapter's halving, read as the target integer type. So `narrow` stops being a stray name and becomes the integer face of the team's word design.
+- **It keeps what's decided:** your decision that `narrow` keeps the low 32 bits, and the team's `UnsignedTest`.
+- **`narrow` has real users:** it's the only way to get the low bits without an error. The PRNG benchmark in phase 6 (SplitMix64 and LXM) takes the low 32 bits of a 64-bit state, as Java's own `nextInt` does. Byte input and output will need 8 bits.
+- **`widen` is the weak half:** it gives the same value as the automatic conversion. It stays only so the pair matches.
+- **The cost:** `narrow` of a `ZZ32` gives a `ZZ16`, not the value unchanged. That do-nothing form was the revival's patch after the flattening, so that no call reached another type's conversion. At the two ends, `narrow` of an 8-bit value and `widen` of a 64-bit value would keep that do-nothing form for the same reason.
+
+**Why "nowhere" is worse:** there'd be no low-bits conversion at all until integers are linked to words. That makes a working, decided operation wait on a design nobody has made yet.
+
+**Why the link stays out of batch 42:**
+- The team's text leaves it mostly undesigned. A word "may be regarded" as signed or unsigned in prose, an integer becomes a word only as a compile-time constant, and nothing turns a word back into an integer.
+- Whether a `ZZ32` is a `BinaryWord[\5\]` is a real design question. Flat number types could each extend one word type without breaking the exclusion rule, but that needs a probe first.
+- Batch 42 builds none of the small types, can't build one rung on another's work, and already carries 18 rungs.
+
+So the link belongs in a probe after batch 42, beside the rung that adds the small types. Your decision on weighing the representation work against binary words already covers it.
+
+Fable's answer is still pending, and it doesn't know my view.
+§ notice 1e97f359-49b4-4b3d 2026-12-18 02:01:09Z Background command "Run the second Fable 5 judgement, reading only" completed (exit code 0)
+§ work cdecce2e-a2e7-4034 2026-12-18 02:01:11Z 1m07s, 5 calls (Bash 4, update_trigger 1): Read the second Fable answer; Check whether the compiler's prelude declares narrow and widen; Check the prelude's narrow and widen at the team's last commit; Save the second Fable answer, add it to the review note and PLAN, commit and push; update_trigger
+§ coordinator 2e2b4ae4-bab1-45d4 2026-12-18 02:02:27Z after notice
+Fable 5's second answer disagrees with my opinion, and after checking one fact I think it's right.
+
+**`narrow` and `widen`: nowhere (high confidence).**
+- `widen` repeats the exact widening that already happens automatically.
+- `narrow`'s only use is taking low bits, and that's bit work, which the team's binary chapter gives to binary words and their `lowHalf`.
+- The Working Draft names neither conversion, and the team's later prelude has neither. So the pair is an early idea of the interpreter's library, and it goes by your own rule from the `asRR64` decision: an early idea of that library goes where the specification doesn't ground it and the later prelude dropped it.
+- "The whole family" is always ragged at the top, because `ZZ` has no step down.
+- **The cost:** it retires your decision that `narrow` keeps the low 32 bits, and option 6's keeping of the existing names. Their callers, the team's `UnsignedTest` among them, move to the word view with the same values.
+
+**The link between words and integers: clear enough for a probe now (high confidence).**
+- The specification fixes the meaning: a word's signed and unsigned readings, the halving law, constants into words, and two word-to-integer getters that raise.
+- Left to design: the getter from an integer to its word, the readings back, and how words are stored on the JVM.
+- The probe would build binary words from 8 to 64 bits. Its tests: the halving law; round trips from an integer to its word and back; boundary values that come out exactly as `narrow`'s do today; and `<` on a `ZZ64` running through the word's comparison at no extra cost.
+
+**Batch 42: no (medium confidence).** Probe first, beside the batch's run. Build the link and the small types in the next batch.
+
+**Where Fable thinks you may disagree:**
+- You may want `narrow` kept as a short name defined by `lowHalf`.
+- You may want the probe folded into the representation weighing.
+
+**My check.** I confirmed that at the team's last commit the prelude declares neither `narrow` nor `widen`. The revival added them on 20 September 2026. My case for "the whole family" rested on treating the pair as the team's later word, so I withdraw it.
+
+The order this implies:
+1. You decide.
+2. The link probe runs after the reset. I've added it to the 10:00 UTC check-in as a probe, not a rung, because you want the link built now.
+3. The link and the small types are built in the batch after 42.
+4. `narrow` and `widen` are deleted in the rung that lands the word view, so no caller is left without a way to get low bits.
+
+Both judgements: https://github.com/palimondo/fortress/blob/main/explorations/reviews/small-integer-conversions-2026-12-18.md
+
+Nowhere, with the word view (Fable's), or the whole family?
+
+§ curator fda1e00a-025e-82aa 2026-12-18 02:08:23Z typed
+So let me recap if I understood correctly. You are so captivating. It's 3 a.m. I have to wake up in an hour and I haven't slept a moment. This was a deep sigh. So the narrow and widen are not written in the specification anywhere. They existed in the interpreter on the number type? Or where was it defined? Because like our issues stem from flattening to the standard library, compiler library. So if we connect it to the binary word, like can that will solve it. So that probe, can it fit in the 2% we have now? I have nothing better for you to do in the meantime, so maybe run the design now. If we run out of the quota, nothing happens.
+§ coordinator 4eec905d-fb01-454b 2026-12-18 02:08:43Z interim
+Your recap is right. `narrow` and `widen` appear nowhere in the team's specification. They lived only in the interpreter's library, on its integer types:
+- Maessen wrote the signed `narrow` from 64 to 32 bits in 2007, and back then it raised an error;
+- Steele wrote the unsigned `narrow` and `NN32`'s `widen` in 2008;
+- Crink wrote `ZZ`'s pair in 2009.
+
+The team's later compiler prelude had neither, only Steele's checked getters and `bitsAs…`. The revival added `narrow` and `widen` to the prelude, and to every type, on 20 September 2026, after the flattening.
+
+So yes, linking integers to binary words solves it. The words give low bits by one law at every width, and `narrow` and `widen` can go.
+
+I'm launching the design now as a design only, with no builds or runs, so it costs as little as possible.
+§ work bef0bf60-e644-4c36 2026-12-18 02:08:49Z 9s, 2 calls (Agent 1, update_trigger 1): Agent general-purpose opus: Design the binary-word link; update_trigger
+§ coordinator dd90a565-8811-41b1 2026-12-18 02:09:02Z
+The design is running now, as an Opus worker that writes only. A design fits better than a probe in the last 2%: a probe that builds Fortress and runs the suites would cost several times as much.
+
+**What the design covers:**
+- what the library declares, and at which types;
+- what the specification's text needs;
+- how the JVM holds a word, by the representation design;
+- what a probe would build and test;
+- each point the team left open, with the design's own choice marked.
+
+**If the quota runs out**, the worker stops, and nothing else is lost. The 10:00 UTC check-in (11:00 CET) then:
+- checks for the design note on main, and relaunches the design if it isn't there;
+- once the design is on main, starts the probe that builds and tests it, beside batch 42's run.
+
+The answer on `narrow` and `widen` waits for you. Get some rest.
+
+§ curator 0b168506-d955-8756 2026-12-18 02:10:20Z typed
+you say that the compiled library steals bits S. Is this a reinterpretation of the specification, or does the chapter on binary words have those?
+§ work bf6d7328-6adc-489c 2026-12-18 02:10:26Z 25s, 4 calls (Bash 2, ToolSearch 1, SendMessage 1): Check where the bitsAs getters come from; Check who added the bitsAs getters to the prelude; ToolSearch select:SendMessage; SendMessage a0c0e0c57aa9fba57: Add bitsAs getters to the link design
+§ coordinator 7ffe3e00-e3bf-44d6 2026-12-18 02:10:56Z
+It's the compiled library's own idea, not the specification's. I take "steals bits S" to be dictation of `bitsAs…`, the getters that keep the bit pattern at the same width with the other sign, such as `bitsAsNN32` of a `ZZ32`.
+
+- **Not in the team's specification.** I checked: `bitsAs…` appears nowhere in the Working Draft or in the team's 2012 restart.
+- **Where they come from.** The team's compiler prelude, in 2012 by the record's account. The revised specification's sentence on them is the revival's own, written to state your option 6, with an entry in the appendix of changes.
+- **What the binary chapter has instead:**
+  - a word has two readings, signed and unsigned, but only in prose;
+  - two methods, `signedIndex()` and `unsignedIndex()`, turn a word into an integer and raise `IntegerOverflow` when it doesn't fit.
+
+  That's from word to integer, checked. It's not a reinterpretation from one integer type to another.
+
+So `bitsAs…`, `signed` and `unsigned` are the same kind of bit work as `narrow`, and they too could become readings through the word view. I've just sent that point to the design worker that's running. Its design will now say whether these move to the word view beside `narrow` and `widen`, or stay, and why, so that the whole family behaves one way.
+
+§ curator 415e0219-4d79-8685 2026-12-18 02:14:58Z typed
+I'm confused by your explanation. Can you try again? Like, what I'm trying to understand is when Steele designed bits S, did he just fulfill an implementation need for the compiler's library? But did he, like, does the specification offer something in its binary section that already has design for what he implemented here? I'm not sure I'm making sense anymore.
+§ coordinator f15690b8-f4e1-4d4a 2026-12-18 02:15:10Z
+Let me try again with one example.
+
+**What Steele's getter does.** It takes the same 32 bits and reads them with the other sign. The `ZZ32` value -1 is 32 one-bits. `bitsAsNN32` reads those same bits as an unsigned number, 4,294,967,295. No bit changes; only the reading does.
+
+**Does the binary chapter already design this? Yes, in idea, but not as an operation.**
+- The chapter says one binary word can be "regarded" as an unsigned integer or as a signed integer, two's complement. That's exactly what Steele's getter does: one set of bits, two readings.
+- But the chapter says it only in prose. It gives no operation that takes an integer to its word while a program runs, only constants written in the source. Going back from a word, it gives only two methods that produce an index number and raise if the value doesn't fit.
+
+So the chapter has the design (bits underneath, two readings on top), but not the working path from one integer type to another.
+
+**Was it an implementation need?** The compiler's library had no binary words at all. So a direct getter from integer to integer was the only way it could offer that reading. Whether Steele had the binary chapter in mind when he wrote it, no source we've read says.
+
+In short: his getter is a direct shortcut for something the chapter designs one level down, through words. If integers are linked to words, his getter becomes "take the word, read it the other way", the same answer by the team's own design. The design worker is now weighing exactly that.
+
+§ curator 6247c2ae-8eb5-8e69 2026-12-18 02:17:10Z typed
+But could his implementation be read as the code that implements the specification words?
+§ work d85b6cd0-81a6-45f3 2026-12-18 02:17:23Z 0s, 1 call (SendMessage 1): SendMessage a0c0e0c57aa9fba57: Weigh integer names as faces of word operations
+§ coordinator dec8aabd-b6e4-4edc 2026-12-18 02:17:27Z
+Yes, it can be read that way, within limits.
+
+**Why the reading holds.** The chapter says the integer types are "defined in terms of" binary words, and that one word can be regarded as signed or as unsigned. On that design, a `ZZ32` and an `NN32` are the same 32-bit word read two ways. Steele's `bitsAsNN32` gives exactly that answer: the same bits, read the other way. It skips the word step only because his library had no words.
+
+**The limits.**
+- No source we've read records Steele's own reason, so this is our reading of his code, not his stated intent.
+- The chapter doesn't use his names.
+- His getter covers only the same-width reading. The halving, `lowHalf`, he never built on integers, apart from an internal helper in his shift code.
+
+**What follows.** If `bitsAs…` is the integer face of the chapter's two readings, then a one-step `narrow` can be the integer face of `lowHalf` in the same way. Both would stay as names on the integers, each defined by its word operation, across the whole family from 8 to 64 bits. That's a third way beside "whole family" and "nowhere". It's also the one Fable guessed you might prefer.
+
+I've sent this reading to the design worker as a way to weigh, not as your decision. Its design will now weigh this way against deleting the names, and say which one the team's text and your decisions support.
+
+§ curator e476f903-4e4b-8929 2026-12-18 02:19:01Z typed
+So this third reading, does it mean that the narrow is returning numeric types and low half is returning binary word with a different size?
+§ coordinator 8ee84565-6f5d-43bb 2026-12-18 02:19:09Z
+Yes, exactly.
+
+- **`lowHalf` stays on words.** It takes a 32-bit word and returns a 16-bit word. The result has no sign: it's just bits.
+- **`narrow` stays on numbers.** It takes a `ZZ32` and returns a `ZZ16`, or takes an `NN32` and returns an `NN16`. Its meaning is fixed by the word: take the number's word, take its `lowHalf`, and read the half with the target type's sign.
+
+Examples:
+- the `ZZ32` 300: the low 16 bits hold 300, so `narrow` gives the `ZZ16` 300;
+- the `ZZ32` 70,000: the low 16 bits hold 4,464, so `narrow` gives the `ZZ16` 4,464 (no error, it wraps);
+- the `ZZ32` -1: the low 16 bits are all ones, so read signed it's the `ZZ16` -1, and read unsigned it would be 65,535.
+
+`bitsAs…` works the same way: take the number's word, and read it with the other sign.
+
+So each name on numbers is a shortcut whose answer is defined by the operation on words. The compiler can still compute it directly, with no word made at run time.
+
+§ curator 441ea8c1-a3b1-8be0 2026-12-18 02:21:11Z typed
+quota still at 98%, maybe ask Fable to prepare a coherent design of the reading, like we didn't run the probe, we just ran the design for how to connect the binary words to numbers, so there will probably be constructors that convert between them, like how do we get coherent story through this? I think since you are writing the plan with low effort Opus or lower, are you running it on extra high effort? I hope so. So give the result to Fable and Reddit review it. I think it will come up with something more coherent overall.
+§ coordinator c6ac842c-4170-4501 2026-12-18 02:21:20Z
+Yes, the design worker runs on Opus at extra-high effort. I set that when I launched it.
+
+When its design is on main, I'll hand it to Fable 5, reading only, with the same evidence as before:
+- the package;
+- the word-for-word excerpts;
+- both earlier Fable answers;
+- the binary chapter.
+
+Fable will review the design and write one coherent account across the whole family, 8 to 64 bits:
+- how a number becomes a word and a word becomes a number, including any constructors;
+- the two readings;
+- `bitsAs…`, `narrow` and `widen` as faces of the word operations, or deleted;
+- where the design is incoherent, and the fix.
+
+Its answer is advice, so I'll keep it as evidence and post it here. After the reset, an Opus writer folds its corrections into the design note.
+
+§ curator 964f7444-f255-85fe 2026-12-18 02:25:58Z typed
+I think the important lens for judging all of this is what the specification and why the specification had the, what was it, numeric tower, and now we have a flat numeric. I don't have the right words to express it at 3:24 in the morning. Like, there is this tension that in Java, when you are writing, you must always be aware of the representation and be explicit, and you also have access on primitive types to the bits, and you can cast them basically any way you want. And in Fable, we are trying to express this somehow without exposing all the low-level machinery. Have it been packaged more in mathematical way. So when we went from the I don't know what the original form was, but we went to the flat design. We are trying like to recreate something that the earlier form had, and to get it, preserve it, try to reflect back to me this tension, contradiction, design direction. I don't know what I'm talking about. Back to me.
+§ coordinator af2bcf1d-5c7b-44a6 2026-12-18 02:26:20Z
+Here's the tension as I understand it:
+
+**Two ways to treat numbers.**
+- **Java's way:** a number is its representation. Every type is a machine width, and casts move freely between widths. `(byte) x` silently keeps the low bits. You always see the machinery and can always reach the bits.
+- **Fortress's way:** a number is its value, written like mathematics. A type says which values it holds, overflow raises an error, a conversion that loses information is written out, and the representation is the compiler's business.
+
+**The specification's answer was two layers.**
+- On top, the numbers, mathematical. The early design nested them as a tower, so a ℤ32 *was* a ℤ64. Widening needed no name, and an operation written once reached every width below.
+- Underneath, the binary words: raw bits with no arithmetic meaning, only two readings, signed and unsigned. The chapter calls them "the substrate" that the numbers are built from.
+
+So bit work belongs to words, value work belongs to numbers, and the two are joined by the readings.
+
+**What the flattening did.** To dispatch fast and keep the exclusion rule, the team made each width its own sibling type: the later prelude, and your decision that the tower is flat. That broke the tower's free relations between widths. The team and then the revival rebuilt them by hand:
+- automatic exact conversions upward, so a `ZZ32` still behaves like a `ZZ64`, without being one;
+- checked getters downward, which keep the value or raise;
+- the word layer was never built. So the bit operations that had no home landed on the numbers: `narrow`, `widen` and `bitsAs…`. That's Java's cast smuggled back in, a bit operation wearing a number's clothes.
+
+**The direction this points to.** Finish the two layers that the flattening left half-done:
+- numbers stay mathematical: values, checked conversions, and exact widening that happens by itself;
+- words carry the bits: halves, bitwise operations, the two readings;
+- one declared bridge joins them, a number's word and a word's reading.
+
+Then the names on numbers, like `narrow` and `bitsAs…`, are either deleted or kept as shortcuts whose meaning the word layer defines. Either way, bits never leak into the number layer by accident, the way they do in Java.
+
+What this recreates from the tower is the coherence, not the subtyping: one story across every width, with the representation still invisible unless a program asks for bits through words.
+§ notice 256726de-24c1-4143 2026-12-18 02:28:21Z Agent "Design the binary-word link" finished
+§ report a5735e98-cf95-4477 2026-12-18 02:28:21Z from a0c0e0c57aa9fba57: The design is written, committed and pushed: `/home/user/fortress/explorations/reviews/binary-word-link-design-2026-12-18.md` (commit `933979092d` on `main`, it
+§ work 59e4d22e-a70b-4a15 2026-12-18 02:28:41Z 0s, 1 call (Bash 1): Run the Fable 5 review of the binary-word link design, reading only
+§ coordinator cbf632b1-08f0-4bbb 2026-12-18 02:28:47Z after notice
+The Opus design is on main, and Fable 5 is reviewing it now, with your lens of 03:2x in its own words.
+
+**The design in brief:**
+- **The bridge** has three steps:
+  - a number gives its word with a new getter, `x.bits`;
+  - a word changes width with the chapter's `lowHalf`, `highHalf` and joining (`||`);
+  - a word becomes a number with a getter named for the target, such as `w.asNN8`. The target's sign picks the reading, and the getter raises if the value doesn't fit.
+- **Examples:** the low byte of a `ZZ32` as an `NN8` is `x.bits.lowHalf.lowHalf.asNN8`. Today's `narrow` of a `ZZ64` is exactly `y.bits.lowHalf.asZZ32`.
+- **Names on numbers:**
+  - it keeps `bitsAs…` as a shortcut defined by the word, `x.bits.asNN32`, and extends it to 8 and 16 bits;
+  - it deletes `narrow`, `widen`, `signed`, `unsigned` and `big`. Deleting the last three goes beyond what the judgement covered.
+- **What it found:**
+  - none of the library's live `narrow` calls needs bits that wrap;
+  - the binary chapter contradicts itself on which constants a word accepts;
+  - `IndexInt` is never defined.
+
+Fable will:
+- say whether this is one coherent account across 8 to 128 bits;
+- say what the tower gave that the flat design lost, and what to recreate;
+- name where the design goes wrong.
+
+I'll post its answer when it's back: https://github.com/palimondo/fortress/blob/main/explorations/reviews/binary-word-link-design-2026-12-18.md
+
+§ curator b9d01796-0603-8a3c 2026-12-18 02:30:48Z typed
+Okay, I think you captured the direction, the two ways to treat the numbers, specifications, answer was 2 layers. I think you are now capturing the essence of the tension, and we are like pointing to the right direction of how to resolve it. But if you recall, we had implemented the net parameters in types for the arrays, and I think that was one of the blockers why the bit words were not written. So now we have the machinery to express that, and this is the clear escape hatch out of we have the abstract mathematical layer, and then there is a clear way to go to the bits explicitly when you need it. So reflect that back to me, and also I hope Fable has all this context.
+§ coordinator c66273dc-639d-4b5a 2026-12-18 02:31:09Z
+Here's your point reflected back:
+
+**The escape hatch has a type.** In the team's design, a binary word carries its width in its type, `BinaryWord[\b\]`, the same way an array carries its length: `Vector[\RR64, 16\]`. So going to the bits isn't a cast like Java's. It's an explicit step whose result type says exactly how wide it is:
+- `x.bits` of a `ZZ32` is a `BinaryWord[\5\]`, 32 bits;
+- `lowHalf` gives a `BinaryWord[\4\]`, and the type follows the arithmetic, `b-1`;
+- joining two words of size `b` gives one of size `b+1`.
+
+The checker knows every width, so a program can't mix widths by accident.
+
+**Why the team may never have built it.** The chapter's declarations need exactly the machinery the revival has since built:
+- `nat` sizes checked in types;
+- arithmetic in a size, `b-1` and `2^b`;
+- conditions on sizes, like `where { b > 0 }`;
+- a size carried at run time.
+
+When the team wrote the chapter, neither path did these. No source says that's why the words stayed unbuilt, but your reading fits the facts. Now the tool exists, because we built it for the arrays.
+
+**So the shape is:**
+- numbers stay mathematical by default: values, checked conversions, and exact widening that happens by itself;
+- when a program needs bits, it steps down explicitly into words, typed by width, with every width change checked;
+- the representation stays the compiler's business except at that one declared door.
+
+That's the two layers the specification wanted, made possible by the size machinery.
+
+**Fable doesn't have this point yet.** Its prompt has your lens and your consistency rule, but not the size machinery as the enabler. When its answer is back, I'll put this point to it as a follow-up in the same session, so it keeps everything it has read. I'll add your decisions on sizes: that sizes are checked, that a size travels at run time, and that a size may hold arithmetic.
+§ notice fb5bec6a-2ef6-4872 2026-12-18 02:34:31Z Background command "Run the Fable 5 review of the binary-word link design, reading only" completed (exit code 0)
+
+§ curator 14d83ca6-2729-4220 2026-12-18 02:34:31Z queued
+Wait, like, I think there is a different story here. I haven't finished reading your last response when you were reflecting back the escape hatch. I think you have it backwards, like binary word is a substrate that the numbers are built on top of. It is like when we have array, which then becomes vector when it gets mathematical operation on top of it. Or you go from array of vectors into matrix, and it goes back, like the matrix is in the end array, but you are losing stuff. Like this same property, the same pattern should be visible through the numbers and their connection to binary words. You get my point? Please send that to the fable.
+§ work f16ae8c1-4c02-418b 2026-12-18 02:34:34Z 34s, 3 calls (Bash 3): Read Fable's review of the link design; Put his two points to the same Fable session as a follow-up; Save Fable's third answer as evidence, commit and push
+§ coordinator eea48fb1-dcb9-405c 2026-12-18 02:35:16Z
+Yes, I get it, and I had it backwards. I described the word as a door that numbers open downward. In your picture the word is the ground floor, and a number is a word with arithmetic on top:
+- an array becomes a `Vector` when it gets algebra;
+- a `Matrix` is in the end still an array underneath;
+- going down keeps the data and loses the mathematics, and going up adds it back.
+
+The same pattern should hold between binary words and integers.
+
+I've sent this to Fable as a follow-up in the same session, so it keeps everything it has read. It now also has your point that sizes in types, which we built for the arrays, are the machinery that may have blocked the words. I asked it to:
+- read how the library relates its arrays to `Vector` and `Matrix`, in both directions;
+- say whether integers can stand on words the same way: by extending the word as `Vector` extends an array, by holding it as the arrays hold their store, or both;
+- say how that fits the flat number types and each number being one value object;
+- say which of the chapter's declarations the size machinery now lets the library write.
+
+Its answer from before your correction is saved as evidence. It treated the word as a door, so this follow-up will replace it. I'll post the revised answer when it's back.
+
+§ curator c13629e1-a014-888a 2026-12-18 02:40:25Z typed
+Like, I never understood this when Steele was saying that Fortress is a small language, because it seems pretty huge. But if you take this lens that it is all built from the bottom up, from these binary words, and you add the semantics through types, and you have the sizes in the semantics, like, then it slowly starts to click, and it could be seen as a very elegant way to define stuff, like layering from bits up. And the strong type system there gives you something. And we are projecting this language to the JVM for the runtime, or we would sometime in a native code to LLVM. But like, maybe that's the spark, and it is important for our representation story that we get this right. It seems or feels like something that, you know, all the optimizations could be built on, and the code generator stuff. And I don't know, now I'm in a fugue state. It's 3:40 in the morning and I haven't slept, and everything is dreamy and suddenly makes sense, and I'm making the galaxy brain connections. And in the morning I'll wake up and then decide this was all bullshit.
+§ work bdbfcbfd-7e97-4013 2026-12-18 02:40:38Z 4s, 2 calls (Edit 1, Bash 1): Edit coordinator/HELD.md; Commit and push the principle candidate
+§ coordinator 711aba50-adda-446c 2026-12-18 02:40:49Z
+It isn't bullshit, at least not by the sources. The team says it in so many words, at the top of the binary chapter:
+
+> "These are the lowest-level data structures in Fortress, upon which all others are built. Even such conceptually 'primitive' data types as Z and Z32 and R64 are defined in terms of memory sequences and binary words."
+
+That's Steele's "small language": the language gives words and memory, and the library builds the numbers and arrays in Fortress itself. We already see it in loops and `SUM`, which are library code, not compiler built-ins.
+
+For the representation story, it gives the table a ground floor. If every number is a word plus a meaning, the table's base rows are the word widths. Every type's layout then follows from its words by one rule, the same rule a program's own value objects already follow.
+
+I've put it on the held list as a principle candidate, in your words, beside the team's sentence, for when you've slept and can judge it. Fable's revised answer will be here in the morning.
+§ notice f4d7aa4b-f97d-4649 2026-12-18 02:41:37Z Background command "Put his two points to the same Fable session as a follow-up" completed (exit code 0)
+§ work 88f94b1f-31d0-4b68 2026-12-18 02:41:39Z 19s, 2 calls (Bash 2): Read Fable's revised account; Save the fourth Fable answer, summarize it in the review note, commit and push
+§ coordinator 490c9f0f-eead-439d 2026-12-18 02:42:05Z after notice
+Fable's revised answer is back, and it takes your picture: high confidence on the direction, medium on the exact form.
+
+**The library already does it this way.** `Vector` extends `Array1` and adds the algebra, and the concrete vector object holds a store underneath. Going down is free and loses only the operations; going up builds the richer thing.
+
+**The same for words and numbers:**
+- `BinaryWord[\b\]` stays the chapter's trait. `ZZ64` and `NN64` each extend `BinaryWord[\6\]`, so a number *is* a word with arithmetic on top. It inherits `lowHalf`, `highHalf`, joining and the bit comparisons, with no getter needed.
+- A plain leaf type, `Word[\b\]`, holds bits that aren't a number yet. That's what `lowHalf` and joining return.
+- **The one bend from the arrays:** one word has two numbers above it, signed and unsigned. So going up must name its target, `w.asNN8`, checked. Those readings live only on the plain leaf. On the trait they'd clash with the numbers' own checked getters, and `ZZ64` and `NN64` could compare equal by their bits.
+- `narrow(y)` becomes `y.lowHalf.asZZ32`, now on the number itself. `bitsAs…` stays as a shortcut.
+
+**Your size machinery is the enabler:**
+- Now writable: `lowHalf(): BinaryWord[\b-1\]`, joining to `[\b+1\]`, and one generic word for every width. The team couldn't write these; the revival can.
+- Still not possible: a checked size condition like `where { b > 0 }`, and the chapter's equations between sizes.
+
+**What it leaves open for you:**
+- the readings on the trait ("bits are bits") or on the leaf;
+- the name `word` or `bits`;
+- whether a variable typed by the word trait costs a box. That belongs to the representation weighing.
+
+All four Fable answers and the design are in the review: https://github.com/palimondo/fortress/blob/main/explorations/reviews/small-integer-conversions-2026-12-18.md
+
+§ curator 8ed68009-c623-8aff 2026-12-18 02:42:17Z typed
+Yeah, see, this is why I can feel so clever, because I never read the specification and can reinvent this on my own.
+§ coordinator e735cde4-ea68-4e29 2026-12-18 02:42:21Z
+You reached it from the problem side, from the tension between Java's bits and Fortress's mathematics. The team reached it from the design side. Arriving at the same two layers independently is decent evidence the design is right, and it's why you could tell my "escape hatch" was backwards.
+
+Now sleep. It all waits for the morning.
+
+§ curator 7511eaa7-f0f8-8909 2026-12-18 02:45:26Z typed
+> Still not possible: a checked size condition like where { b > 0 }, and the chapter's equations between sizes.
+
+Hey, so are we now running into some forcing function that we should extend the checker to support this so that we can express the binary words correctly? If so, we should make this more specific, design it, and find the right place in the plan. Like what it buys, when it is needed.
+§ work 21415ca5-641c-443d 2026-12-18 02:45:50Z 7s, 2 calls (Agent 1, Bash 1): Agent general-purpose opus: Design size conditions in the checker; Note the size-conditions design in PLAN, commit and push
+§ coordinator 60b5f595-bcbe-4a47 2026-12-18 02:46:05Z
+Possibly. I've launched an Opus design worker at extra-high effort to find out. It will say:
+- what the team's texts specify for conditions and equations on sizes;
+- what the tree already checks of that kind. One example is the numeral coercions' `where { v < 256 }`, which already guards a size-like number;
+- what checking buys over a run-time error inside the body, with a Fortress example;
+- what it costs, including whether it needs a solver for sizes;
+- when it's needed (before the words, beside them, or later) and where it belongs in the plan.
+
+**My own reading, before the worker reports.** There are two parts of different weight:
+- **A simple condition,** like `where { b > 0 }` on `lowHalf`: it refuses the half of a 1-bit word when compiling instead of at run time. Where `b` is a known number, the checker just computes it, which looks cheap.
+- **An equation between sizes,** like the chapter's `2^b = n DOT 2^b'`: the checker would have to reason about sizes beyond their written form, which it doesn't do today. That's the expensive part.
+
+So the words might land first with run-time checks, and the checker catch up after. But that's for the design to show.
+
+PLAN now names this design and says to relaunch it if the quota kills it. The link probe follows it after the reset.
+§ notice e8018e2c-4b32-49d5 2026-12-18 03:04:07Z Agent "Design size conditions in the checker" finished
+§ report a5f80aef-2d62-414f 2026-12-18 03:04:07Z from a0b6f098ed96796c6: ## Report: size conditions and equations for the binary words (design only) The design note is at `/home/user/fortress/explorations/reviews/size-conditions-desi
+§ work fb7b90ed-5769-4c5c 2026-12-18 03:04:13Z 12s, 2 calls (Bash 2): Find PLAN's parked section heading; Place the size-conditions design in PLAN, commit and push
+§ coordinator 7eb19e4b-b4c7-453d 2026-12-18 03:04:33Z after notice
+The design is back. **Yes, the words force one step of the checker, and that step needs no solver.**
+
+**Step 1, forced.** Wherever a size condition's sizes are known numbers, both paths compute it exactly. Both already do this for a numeral coercion's `where { v < 256 }`; the step extends it to:
+- a numeral given to a word, so `w: BinaryWord[\3\] = 256` is refused;
+- a method's condition at a call, so `lowHalf` of a 1-bit word is refused, because `0 > 0` is false;
+- a type's own condition where the type is named, so `BinaryWord[\9\]` is refused;
+- every coercion's condition, including the chapter's equations between sizes, once the sizes are numbers.
+
+**Why it's forced.** Without it:
+- a word numeral out of range passes, against your decision on numerals;
+- `BinaryWord[\9\]` names a type that has no representation;
+- `lowHalf` of a 1-bit word forms a size of -1, which walk refuses and the compiled path makes silently.
+
+A check inside each body can't stop the type being formed.
+
+**The cost and the place.** One rung of about 400 lines, in the batch after 42, beside the word rung and the small types. Part of it may have to go before the word rung, if the link probe shows trouble with a 1-bit word.
+
+**Parked, not forced:**
+- proving one condition from the others;
+- sizes equal by arithmetic: `b - 1 + 1` as `b`, which would change your decision that sizes compare by their written form;
+- conditions in dispatch;
+- the equations where the sizes aren't known numbers.
+
+**The team's word.** The team declined to reason arithmetically about sizes, and built no `where` on sizes. So computing at known sizes is all their text supports.
+
+**Found by reading the code:**
+- today `w: BinaryWord[\3\] = 256`-style bounds are never checked;
+- the parser accepts only a number or a name as an exponent in a size, so the chapter's own `2^(b-1)` doesn't parse.
+
+PLAN now places Step 1 and parks the rest. The link probe will also record five open outcomes. Its five defaults wait for your word, with no hurry: https://github.com/palimondo/fortress/blob/main/explorations/reviews/size-conditions-design-2026-12-18.md
+
+§ curator daf56523-b6f0-8f99 2026-12-18 03:55:22Z typed
+I'm confused by what are you referring to in your previous response when you are saying that something is step 1 is forced? Like, okay, you are answering my question. Yes, the words force one step of the checker. And that step needs no solver. And then you are telling me that it already works. So what is force? I am confused by your language. Maybe it's because it's 4:55 a.m.
+§ coordinator 68560145-b963-44ba 2026-12-18 03:55:29Z
+Sorry, I said that badly. Here it is plainly.
+
+**What "forced" means.** If we build the binary words, this checker work must come with them; it's not optional. Without it, wrong programs pass silently. For example, a 1-bit word's `lowHalf` would produce a word of -1 bits.
+
+**What already works.** Only one narrow case. A numeral's own conversion can carry a condition on the numeral's digits, like "the value is below 256", and both paths check it.
+
+**What's missing.** Every other kind of size condition is read and then ignored:
+- a condition on a method, like `lowHalf` requiring `b > 0`;
+- a condition on a type, like a word's size being at most 6;
+- a numeral condition that names the type's own size instead of the numeral's digits.
+
+**So Step 1 is:** take the check that already works for that one case, and apply it to all of these, wherever the sizes are known numbers. No new reasoning is needed, only plain arithmetic on known numbers, which is why it needs no solver.
+
+§ curator 5f78fe7f-afbe-8bca 2026-12-18 03:57:23Z typed
+So you are saying that we need the other comparison operator and then equality between two net variables? Again, if you could be more specific, what works and what doesn't. Like, I am confused by you saying we need no arithmetic. So do we like need the just comparison operators, or? You're still losing me.
+§ coordinator 64ef8e3b-ede3-4591 2026-12-18 03:57:35Z
+Here it is concretely.
+
+**What exists today, in one place only.** A numeral's conversion can carry a condition, for example:
+
+`coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { v < 256 }`
+
+When a program writes the numeral `300`, both paths plug in `v = 300`, compute `300 < 256`, get false, and refuse it. That evaluator already has the comparisons (`<`, `≤`, `=` and the rest) and the arithmetic (`+`, `-`, times, `^`). So nothing new is needed there.
+
+**What doesn't work.** That evaluator runs only there, and only on the numeral's own four numbers. The same kind of condition written anywhere else is read and then ignored:
+- on a method: `lowHalf` declared `where { b > 0 }`;
+- on a type: a word whose size must be at most 6;
+- naming the type's own size instead of the numeral's numbers.
+
+**Step 1 is:** run that same evaluator in those other places, with the sizes filled in from the program. Examples:
+- `w.lowHalf` with `w: BinaryWord[\3\]`: fill in `b = 3`, compute `3 > 0`, true, so it's accepted;
+- with `w: BinaryWord[\0\]`, a 1-bit word: `0 > 0` is false, so it's refused;
+- the chapter's equation `2^b = n DOT 2^b'`: with known numbers, compute both sides and compare.
+
+**What's not needed now.** Reasoning about a size that isn't a known number yet. Example: inside a function written for any size `b`, proving that `b > 0` holds because of some other condition. That's the solver part, and it's parked.
+
+So: no new operators, and no new kind of arithmetic. The existing computation just runs in more places.
+
+§ curator 36524cac-9c8e-806f 2026-12-18 03:59:27Z typed
+Again, maybe I'm slow. So are you saying that when we implemented the where clause on net static type, when we were implementing the numeric coercions, that it was created as a special case for handling the coercion only and not as a generic code for where clauses on static types? And we just move this logic to the generic handling of where clauses on static types?
+§ coordinator f7e165c6-daa9-407a 2026-12-18 03:59:35Z
+Yes, exactly that.
+
+When the revival built the numeral conversions, it wrote the size-condition evaluator inside the conversion code, once for each path:
+- the checker's in `CoercionOracle.scala`, lines 263 to 297;
+- walk's in `Numerals.java`, lines 725 to 745.
+
+It evaluates a conversion's `where` clause over the numeral's own four numbers, and nothing else calls it.
+
+The general handling of `where` clauses on static parameters reads only type conditions, such as `T extends Number`. Your earlier decision built only the `where` forms the team wrote down. Conditions on sizes weren't among them, so they're parsed and ignored.
+
+Step 1 lifts that evaluator out of the conversion code into the general handling, on both paths, so it runs wherever a size condition is written, at calls, at types and at conversions. It comes with two small pieces:
+- the parser accepting an exponent like `2^(b-1)` in a size;
+- the class loader refusing to make a size below zero.
+
+§ curator d5be2ccc-e8ba-80ba 2026-12-18 04:01:27Z typed
+Okay, and this was already prototyped in this probe in this generic way. If not, then let's do it. You are still at 99% of the quota. Let's wing it. You can make it.
+§ work 28508f98-d2e4-42e2 2026-12-18 04:01:48Z 39s, 4 calls (Bash 3, Agent 1): Read the current time; Agent general-purpose opus: Probe the generic size-condition check; Correct the slipped times, note the probe in PLAN, commit and push; Add the probe line to PLAN, commit and push
+§ coordinator 28f1ce16-5e88-498d 2026-12-18 04:02:31Z
+No, it hasn't been prototyped. Both tonight's workers wrote designs only, and built nothing.
+
+So I've launched it now: an Opus probe at extra-high effort, on a scratch tree. It lifts the size-condition evaluator out of the numeral conversions into the general `where` handling, on both paths. It tests the evaluator on a small program shaped like the binary words: a `lowHalf` with `where { b > 0 }`, and a numeral bound that names the type's size. It reports:
+- what passes and what fails;
+- the lines added and removed;
+- what it costs, the checker's time included.
+
+It pushes as it goes. If the quota stops it, PLAN says to resume it from its pushed work after the reset.
+
+**A correction.** I'd stamped three of your messages an hour late: I read your clock as UTC. "3:24" and "3:40" are 02:24 and 02:40 UTC. I've fixed the times in the held list, the review and PLAN.
+§ notice 481ff686-429d-4b8d 2026-12-18 04:43:24Z Agent "Probe the generic size-condition check" finished
+§ report b7d4de0b-c56a-44e2 2026-12-18 04:43:24Z from a92b259b8936ee093: ## Size conditions probe, Step 1: the evaluator works as one shared piece, on both paths I built Step 1 as a prototype in a scratch worktree, `/home/user/fortre
+§ work 006e0b15-3d94-44e8 2026-12-18 04:43:54Z 2s, 1 call (Bash 1): Record the probe's result and the open question in PLAN, commit and push
+§ coordinator 444c0c5f-48fd-425c 2026-12-18 04:44:06Z after notice
+The probe worked: one shared size-condition evaluator now serves both paths.
+
+**What it built:**
+- One evaluator of 233 lines. The two numeral-conversion checks now call it, and so do conditions at calls, on types and on every conversion.
+- 442 lines added and 84 removed in all, across the checker, walk and the parser.
+- An exponent like `2^(2^b)` now parses, and so do `<=` and `>=` in a `where` clause.
+
+**What it shows:**
+- The program shaped like the binary words passes on both paths. Seven wrong programs are refused on both, with messages like "its where clause requires 0 > 0".
+- The full system suite and the quick suites pass with no failure.
+- The checker's count is unchanged, and its time is within noise, since the library declares no size conditions yet.
+
+**One finding sets the order.** Walk can't make a 1-bit word at all today. As it makes the object, it builds `lowHalf`'s type, a word of size -1, and stops. Walk also stops at load on any size condition written on a type. So those two walk fixes must land before the rung that builds the words, in an earlier run, not beside it.
+
+**Three defects** its runs showed are owed to the gap ledger as rows:
+- `<=` and `>=` don't parse in a `where` clause, though the specification writes `b <= maxBinaryWordBitLog`;
+- walk stops at load on a size condition of a type;
+- walk builds a member's types too early.
+
+The report: https://github.com/palimondo/fortress/blob/main/explorations/compile-ladder/plan-43/probes/size-conditions/REPORT.md
+
+**The question.** Batch 42 can't build the words. But if Step 1 rides batch 42, with its tests, the parse fix and walk's two fixes, the next batch can build the words and the small types right away. The cost is a 19th rung in the run you already worry about. The Fable read of the final plan would weigh that. If you don't answer before the reset, the planner's update takes "rides 42" as the default.
+
+Should Step 1 ride batch 42 as a rung, or wait for a run of its own before the word rung?
+
+§ curator c4ecef4d-68a6-8d8e 2026-12-18 04:59:59Z typed
+I don't understand the language. Writes 42? I guess we should build this. If it needs to be split, then let the preparatory work be done here and the remaining in the next climb batch. If the Fable planner decides to split the climb batch 42 into several runs with dependent steps separated, the dependent rungs separated in different runs, we'll shove it in. Does it make sense, or did I make a boo-boo?
+§ work 9d443d0f-0bbc-4995 2026-12-18 05:00:11Z 12s, 2 calls (Bash 1, update_trigger 1): Record his word on Step 1 and batch 42 in PLAN, commit and push; update_trigger
+§ coordinator d688b483-ebb2-4fac 2026-12-18 05:00:27Z
+It makes sense, and it's not a mistake. "Rides 42" was my jargon for "goes into batch 42 as one of its rungs". Sorry.
+
+What you said, and what I've written down:
+- **In batch 42:** the preparatory work, as one rung. That's the shared size-condition evaluator with its tests, the `<=` and `>=` fix, and walk's two fixes, so walk can make a small word and load a size condition on a type.
+- **In the next batch:** the binary words themselves and the 8- and 16-bit types, which depend on that rung.
+- **If the planner splits batch 42 into runs,** with dependent rungs in later runs, the words and the small types can go into a later run of 42 instead.
+
+It's in PLAN and in the 10:00 UTC check-in (11:00 CET), whose planner step now includes the new rung.
+
+§ curator dcf37190-5522-8c6e 2026-12-18 05:01:08Z typed
+Should we, like we did with the other probes, let it follow up with the open things it left and try to fix those as well? So that it is not left to the worker in the client batch, but that the rung has basically pre-made patch to apply only. And also give me inventory of all the rungs that have this configuration where we did an extensive probing and basically walks client batches worker will apply the patch
+§ work b9e5870d-9848-45f5 2026-12-18 05:01:19Z 4s, 2 calls (SendMessage 1, Agent 1): SendMessage a92b259b8936ee093: Finish the size-conditions probe's open items; Agent general-purpose sonnet: Inventory batch 42's pre-made patches
+§ coordinator a6b23c59-65c2-4999 2026-12-18 05:01:27Z
+Yes, and it's running now. I've resumed the same probe worker, so it keeps everything it learned, to finish its open items in its scratch tree:
+1. the gated tests, seen failing first, on both paths;
+2. the class loader's refusal of a size below zero, with the code-generator change it needs to tell `nat` from `int`;
+3. an open condition at a conversion refused, the design's default;
+4. a very large exponent at numerals decided as the design says;
+5. the three defects its runs showed, each confirmed fixed in the patch with its test.
+
+Conditions on `bool` parameters stay waiting on their ledger row. Afterwards, the batch 42 rung mostly applies its patch.
+
+For the inventory, a Sonnet scout is reading batch 42's plan and the probes. For each rung, it reports:
+- whether a probe holds a tested patch;
+- what that probe showed;
+- what's left for the worker;
+- whether the worker mostly applies the patch, adapts it, or builds from a design.
+
+The new size-conditions rung is included.
+
+Both may stop at the quota's end. PLAN says to resume them after the reset. I'll post the inventory when it's back.
+§ report 5510a6ad-e164-42c5 2026-12-18 05:02:29Z from addc697011d30ecf2: Inventory of climb batch 42's rungs against probes (read only; sources: CLIMB-BATCH-42.md section 1 and the rung sections, PLAN's "Work that can start now", the
+§ coordinator 1b277d0b-a566-46af 2026-12-18 05:02:46Z after notice
+The inventory is back. One correction to it first: it read batch 42's plan as it stands, before tonight's planner update, so it has rung F at the old class-file version. By your decisions of tonight, F grows by the version-69 raise and the no-load registry.
+
+**Rungs with a tested patch, where the worker mostly applies it:**
+- **F, the frames fix.** A 78-line patch: the seven verifier fall-backs go to zero, and the one-library suite passes 243 of 243.
+  - The raise to version 69 has its own tested patch: every track passes, along with the atomic runs and microGPT's three checks.
+  - The no-load registry is only a scratch prototype so far.
+  - Left: the failing test first, and the byte check against the base build.
+- **A, the type aliases.** A 236-line patch; seven programs pass on all three paths.
+  - Left: the tests first, the checker crash fixed on its own, the aliases in an api's export check, and the double-struck number aliases. The whole suites haven't run.
+- **C, the getter path (the getter probe's prototype).** A 1,830-line patch that removes more than it adds. All five programs give the specification's answer, the checker's count and time are unchanged, and 389 getter reads were audited with no change.
+  - Left: the tests first and the whole suites. Two cases no test reaches yet.
+- **The size conditions' Step 1.** Its probe is finishing its open items right now.
+
+**Rungs the worker adapts from probe scripts:** M1 and M2, the test moves. Their probe lists which tests pass under the one library, but holds no patch.
+
+**Rungs built from a design or reproducer programs, with no patch:**
+- B, the saturating operators;
+- H, E, T, L, G and D, from the name-collision review's verified reproducers;
+- U, W1 and W2, from the dispatch edge-case design;
+- S, a small rename;
+- K1, a consolidation proved by the byte check;
+- Q's other half, a function value at a generic arrow type.
+
+So four rungs carry pre-made patches. A, C and F could get the same finish-up as Step 1 before the launch: tests written first, open items fixed, whole suites run, so their workers only apply. Each is a probe-sized run after the reset. The launch then waits until they're done.
+
+Should A, C and F get that finish-up before batch 42 launches?
+§ notice ee064807-d08b-4cb6 2026-12-18 05:02:46Z Agent "Inventory batch 42's pre-made patches" finished
+
+§ curator c7d5c24d-7b71-8362 2026-12-18 05:03:16Z typed
+I was under the impression that the 8 and 16-bit types are in the run 42. You are now making them conditional on this where clauses. Did we establish that as their condition? I was under the impression that only restating the numeric types as something built on top of the binary words is blocked by this, and this whole thing with restating the numbers and as built on top of binary words, I think there was just preparation for the next batch after 42. Am I now mixing our plan, or are you?
+§ work fb0762f4-c441-46bb 2026-12-18 05:03:25Z 27s, 3 calls (Bash 2, update_trigger 1): Check where the plans place the 8- and 16-bit types; Correct PLAN: the small types are independent of the size conditions; update_trigger
+§ coordinator bca27ca5-130c-40c1 2026-12-18 05:04:01Z
+We both mixed a little, but mostly it was me.
+
+**What the plans say.** Batch 42's plan doesn't mention the 8- and 16-bit types at all; I've just checked. Your decision builds them "now, with the representation program", with the design weighed against every specified type before the representation-table rung. So they were never in 42.
+
+**Where I mixed.** I bundled the small types with the binary words and made them wait on the size-condition work. They don't depend on it. They can be declared now, as flat types with their checked getters, conversions and numerals. Only restating the integers as built on words depends on Step 1.
+
+**Where you're right.** Restating the numbers on words is preparation for the batch after 42.
+
+**One link remains.** The small types' low-bits conversion waits for your answer on `narrow` and `widen`, not on the words.
+
+I've corrected PLAN and the 10:00 UTC check-in to say all this. If you want the small types added to batch 42 as a rung, say so. Otherwise they stay with the representation program, as your decision has them.
+
+The question before this one still stands: should A, C and F get the same finish-up as Step 1 before the launch?
+
+§ curator da7dfc18-f85b-808d 2026-12-18 05:09:38Z typed
+> Should A, C and F get that finish-up before batch 42 launches?
+
+Yes. Let's frugally spend our remaining budget (less than 1%), in turn for each of these. Liquors runs out, after reset, these could finish alongside the skills update and before batch plan review?
+§ work f6bd85e9-2cee-4ae8 2026-12-18 05:09:52Z 18s, 3 calls (Agent 1, Bash 1, update_trigger 1): Agent general-purpose opus: Finish rung C's getter patch; Record the finish-ups of C, A and F in PLAN, commit and push; update_trigger
+§ coordinator 4f81ccba-dd19-4219 2026-12-18 05:10:14Z
+Yes, that works, and it's written into PLAN and the 10:00 UTC check-in (11:00 CET).
+
+- **Running now:** C's finish-up, the getter patch. It writes the tests first, runs the whole suites, and covers the two cases no test reaches. The size-conditions finish-up is still running beside it, so two workers run at once for now.
+- **Next, one at a time:** A, the type aliases, then F, the frames fix together with the version-69 raise and the no-load registry.
+- **If the quota stops them:** after the reset, each resumes from its pushed work, and any not yet started runs then. They run beside the skills update and finish before the Fable read of the final plan.
+- **The planner's update** then briefs each of these rungs to apply its finished patch.
+
+§ curator f6a13426-a0ea-886d 2026-12-18 05:10:56Z typed
+> Where I mixed. I bundled the small types with the binary words and made them wait on the size-condition work. They don't depend on it. They can be declared now, as flat types with their checked getters, conversions and numerals. Only restating the integers as built on words depends on Step 1.
+
+This was already agreed on! Archeology scout to confirm my word!
+§ work f521123d-ad1c-4ddb 2026-12-18 05:11:05Z 0s, 1 call (Agent 1): Agent general-purpose sonnet: Find his word on the small types' place
+§ coordinator bd6d6f7b-32f4-428e 2026-12-18 05:11:07Z
+I've sent a Sonnet scout to find your own words on where and when the 8- and 16-bit types are built: in batch 42, or now as flat types on their own. It searches 16 to 18 December in the live transcript and the backup's part files, and quotes only from the transcripts, never from the record.
+
+If it confirms you agreed they go into 42, I'll correct PLAN and the check-in to match your word.
+§ report 0506a6e0-eebc-4fd9 2026-12-18 05:11:52Z from a92ed5ac38d1d7cf2: Answer: The curator never agreed that the four types go into climb batch 42. He agreed twice that they are built now, as types of their own. The timing question
+§ coordinator 7931f486-afff-4dce 2026-12-18 05:12:05Z after notice
+Your word is confirmed. On 17 December at 07:39 UTC you wrote:
+
+> "If the specification already names ZZ8 and ZZ16, NN8 and NN16, these seem to be primitively mapped to Java bytes short. We should build them now."
+
+> "...I believe like the small numerics should be trivial. I mean the 8 and 16 sizes for NN and ZZ. The bits will be trickier..."
+
+That answered my question of 07:38, and you rejected my recommendation of "not now". So you had already separated the two: the small types are trivial and built now, and the bits are the harder, separate part. My "correction" only restated what you'd said then. The plan had drifted from it, and I bundled them.
+
+What the transcript doesn't show is you putting them in batch 42. At 23:13 UTC on 17 December I wrote that they "come after batch 42", and you didn't reply to that. So your "now" never reached the batch plan.
+
+Given your "now", I'd add them to batch 42 as one small rung, independent of the size conditions and the words:
+- the four types declared like `NN32`;
+- their checked getters, exact conversions, `bitsAs…` and numerals;
+- no `narrow` or `widen` on them until you answer that question.
+
+The cost is one more rung in a run you already worry about. The Fable read of the final plan would weigh it.
+
+Should the 8- and 16-bit types go into batch 42 as a rung?
+§ notice 9f3cd9c8-37f4-4ef7 2026-12-18 05:12:05Z Agent "Find his word on the small types' place" finished
+
+§ curator e0019086-9c21-862f 2026-12-18 05:14:05Z typed
+fuck yes!
+§ work 82ba2a8e-0cbb-403e 2026-12-18 05:14:15Z 11s, 2 calls (Bash 1, update_trigger 1): Record the small types' rung in batch 42 in PLAN, commit and push; update_trigger
+§ coordinator c6834e1c-fb14-48bb 2026-12-18 05:14:29Z
+Done. The 8- and 16-bit types are now a rung of batch 42, in PLAN and in the 10:00 UTC check-in (11:00 CET), with your words of 17 December as the ground. The rung:
+- declares `ZZ8`, `ZZ16`, `NN8` and `NN16` the way `NN32` is declared;
+- gives them their checked getters, exact conversions, `bitsAs…` and numerals;
+- adds no `narrow` or `widen` until you answer that question.
+
+The planner's update writes the rung, and the Fable read of the final plan weighs the batch's size.
+
+§ curator 6b9883b0-889f-804c 2026-12-18 05:14:45Z typed
+You piss me off again. Probable cause:
+
+Context
+Context window
+577,4K of 1M tokens
+§ work 3802dbec-0141-425e 2026-12-18 05:15:26Z 5s, 2 calls (Write 1, Bash 1): Write coordinator/BOOT.md; Commit and push the boot note
+§ coordinator 3651fbc4-3de3-4ab2 2026-12-18 05:15:35Z
+I agree, and I'm sorry. Tonight's errors are the kind a 577K context makes:
+- I bundled the small types with the words;
+- I missed your 17 December word until a scout found it;
+- I stamped your times an hour late;
+- I used jargon like "rides 42".
+
+I've rewritten the boot note whole and pushed it, and the working tree is clean. It holds:
+- your go and each of tonight's decisions;
+- the two workers running now (the size-conditions finish-up and C's), and the A and F finish-ups that follow;
+- the questions waiting on you, starting with `narrow` and `widen`;
+- what's owed to the record.
+
+PLAN and the 10:00 UTC check-in (11:00 CET) carry the same. The running workers survive a compaction, and their reports will arrive after it.
+
+I'm ready to compact.
+
+§ curator 651e9868-5226-8b7c 2026-12-18 05:21:07Z typed
+Like everything we've been discussing and planning, unless we explicitly said that it must wait, belongs to the batch 42 under our goal to pack it to the brim. Like we are cleaning house to get ready for the optimization work. For example, what is parked for later is designing the benchmarking suite. But everything else, and I explicitly said so, and everything else we've been discussing here is prep work to clean up and get to the best shape for doing the optimization work, which starts with the representation. And before that, we must do the consolidation. That is the order that should be apparent from the record and our plan. So if now there's some confusion, maybe the first step after the reset is to review the work of the past week from the lens where some worker just gathers your and my words, no two calls, and compares like that we are aligned, whether you dropped something from your promises, and then correct the record and consolidate it into a coherent plan. And I probably will not compact you now, because that will eat more budget than if these workers finish, I would rather clear before next session. Maybe we just wait for the two running tasks, pause the queue we had before, and then I'll clear, and you will be woken up by the reset scheduler. You already scheduled it, right? Okay, I don't know whether you can squeeze in the cleanups with the rest of the budget, and then the cost of the new start would be cold run from 587K long context, which is your current state.
+§ work 6e63ce86-5b05-4db2 2026-12-18 05:21:30Z 13s, 2 calls (Bash 1, update_trigger 1): Write his rule and the review step into PLAN and the boot note, commit and push; update_trigger
+§ coordinator c776fedd-2a6e-4e6c 2026-12-18 05:21:47Z
+Yes, it's scheduled. The check-in fires at 10:00 UTC (11:00 CET) into this session, and after a clear it boots first from the boot note.
+
+Your rule is now written into PLAN, the boot note and the check-in: everything discussed belongs to batch 42 unless you said it waits, and only the benchmark suite's design is parked. Batch 42 is the house-cleaning, consolidation first, then the representation.
+
+The check-in's first step is now the past week's review:
+- a worker gathers only your messages and mine, with no tool calls or their output;
+- it checks them against the record and PLAN for alignment, and for promises I dropped;
+- then the record is corrected and PLAN consolidated into one coherent order under your rule, before the planner's update.
+
+A's and F's finish-ups are paused until after the reset. I'll leave the record cleanups to that review, since the budget is nearly gone.
+
+Two workers are still running: the size-conditions finish-up and C's finish-up. I'll post one line when each ends, and then you can clear.
+§ report 22b5e705-1a8c-492e 2026-12-18 05:53:18Z from a3539754d500f7885: The getter probe's patch is finished. Rung C now only has to apply it, build, and land it through the gate. Everything is committed and pushed to main and its t
+§ coordinator 027f4e7a-a5c9-4ce2 2026-12-18 05:53:22Z after notice
+C's finish-up is done: the getter patch now carries its tests, written first. The fast suites and the full system suite pass with no failure. It also found and fixed one more defect, a setter refused on an object receiver, which is owed a ledger row. The size-conditions finish-up is still running.
+§ notice 6301efa6-980d-4cdd 2026-12-18 05:53:23Z Agent "Finish rung C's getter patch" finished
+§ notice 91d1ff8f-5f99-4fec 2026-12-18 05:59:21Z Agent "Probe the generic size-condition check" failed: Agent terminated early due to an API error: You've hit your weekly limit · 
+§ event 878604a1-fce9-4fea 2026-12-18 05:59:21Z You've hit your weekly limit · resets 10am (UTC) · out of usage credits

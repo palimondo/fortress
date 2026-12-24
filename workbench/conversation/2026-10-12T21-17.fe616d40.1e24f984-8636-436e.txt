@@ -1,0 +1,1028 @@
+§ context 1e24f984-8636-436e 2026-10-12 21:17:52Z of session fe616d40, opened by a compaction by the curator
+§ event f2ffab98-d1df-4d60 2026-10-12 21:19:18Z /model
+
+§ curator 7e55e5cc-be6b-44d9 2026-10-12 21:19:18Z typed
+boot up. Tell me where we stand and what’s next step
+§ coordinator 3e38c89f-b27e-44a1 2026-10-12 21:19:25Z interim
+Booting by the README's order: protocol, FACTS whole, POSITIONS, INDEX with its check, PLAN's first section, the boot note, the held list.
+§ work c2fb1c67-951b-4de2 2026-10-12 21:19:25Z 19s, 12 calls (Read 10, Bash 2): Read the clock; Size the boot files and check the tree; Read protocol.md; Read coordinator/FACTS.md x2; Read coordinator/FACTS.md [20K result]; Read coordinator/FACTS.md [23K result]; Read coordinator/FACTS.md [42K result]; Read coordinator/FACTS.md x2; Read coordinator/FACTS.md [22K result]; Read coordinator/FACTS.md
+§ coordinator 57f1b5fd-3def-42f4 2026-10-12 21:19:46Z interim
+Still booting: about half of FACTS read, then POSITIONS, INDEX, PLAN's first section, the boot note and the held list.
+§ work 02f0c036-08d1-452e 2026-10-12 21:19:47Z 13s, 12 calls (Read 12): Read coordinator/FACTS.md x2; Read coordinator/FACTS.md [25K result]; Read coordinator/FACTS.md x2; Read coordinator/FACTS.md [22K result]; Read coordinator/FACTS.md; Read coordinator/POSITIONS.md; Read coordinator/POSITIONS.md [27K result]; Read coordinator/POSITIONS.md; Read coordinator/POSITIONS.md [21K result]; Read coordinator/POSITIONS.md [31K result]
+§ coordinator e76b592e-e239-4210 2026-10-12 21:20:02Z interim
+FACTS and POSITIONS read. Now INDEX with its check, then PLAN's first section, the boot note and the held list.
+§ work 0a10d9a7-a2aa-44f2 2026-10-12 21:20:04Z 21s, 11 calls (Read 8, Bash 3): Run the INDEX completeness check; Read coordinator/BOOT.md; Read coordinator/HELD.md; Show the INDEX check's full report and PLAN's section heads; Read coordinator/PLAN.md; Read coordinator/INDEX.md [33K result]; Read coordinator/INDEX.md [40K result]; Read coordinator/INDEX.md [34K result]; Read coordinator/INDEX.md [33K result]; Read coordinator/INDEX.md [51K result]; Read the last process start and the clock
+§ coordinator bb825d0d-cb0a-4168 2026-10-12 21:21:28Z interim
+Boot read done. Checking the tree against origin after the 21:11 UTC restart, and finding when the model switch happened so the boot note can say it.
+§ work e511f5a5-bf3a-44bf 2026-10-12 21:21:29Z 35s, 4 calls (Bash 4): Compare local main with origin after the restart [failed]; Find the times of the compaction, model switch and boot request; Recheck origin sync and find the switch and boot request times; Measure entry sizes in FACTS' checker section
+§ coordinator 66d12ad8-b159-4dd6 2026-10-12 21:22:24Z interim
+Tree is in sync with origin. Updating the boot note for the switch to Opus and the ask I'm about to put, then replying.
+§ work 4f854dda-bb44-42e0 2026-10-12 21:22:24Z 23s, 4 calls (Bash 2, Edit 2): Read the clock; Edit coordinator/BOOT.md x2; Commit the boot note and push to the three branches
+§ coordinator 6703adb7-72f2-4f16 2026-10-12 21:23:05Z
+Boot done. I'm on Opus now. Nothing is running and everything is pushed.
+
+Where we stand:
+- **Fortress work is paused after batch 13b.** The checker count is 1 and the distance is 85. There's no batch 14 until the coordinator and cloud-container skills are rewritten.
+- **The groundwork for the coordinator skill is done.** That covers both models' baseline interviews, the two rule sorts and the archaeology of the duplicated rules.
+- **Today's record moves are in.** The boot note and the held list have their own files, and the handover's first section now lives in PLAN.
+- **One thing is left before the skill writer starts: cleaning up FACTS and POSITIONS.** FACTS is 300K, and a fifth to a quarter of it is history. That means how a fact was found, numbers from old trees, and titles that now say "does not hold".
+
+The plan:
+1. One Opus worker cleans up a first slice of FACTS. You read it before and after on a page.
+2. If it reads right, the rest of FACTS and POSITIONS gets the same treatment, two workers at a time.
+3. I write the skill writer's brief and show it to you before it runs.
+4. The writer drafts the skill and a cold reader checks it. Then you read it.
+5. cloud-container gets the same treatment, then batch 14.
+
+I've settled two things myself:
+- **The principle doesn't need a separate yes.** It's the lens you asked for this afternoon. POSITIONS already says an entry is the fact, its source and its test in a few lines. You'll judge it on the slice's page.
+- **I've dropped the lint.** You weren't convinced, and the verbatim check already proves nothing is lost.
+
+The ask: go on step 1?
+- **What it does:** the worker rewrites 25 entries of FACTS, about 55K of the 300K. They run from the natives entry to the distance entry, which is the longest one. Each entry keeps only what changes a decision: how the thing behaves on each path, the number a decision rests on now, the test that gates it, and a pointer to the report. Everything else moves word for word into the history file.
+- **Dead titles:** an entry whose title no longer holds gets a new title that says what holds now. The old title stays findable in the history.
+- **What you get:** a page with each entry before and after, with Select buttons for Speak.
+- **What it touches:** FACTS, its history file, and any citation of a renamed title in POSITIONS and PLAN.
+- **Cost:** about 0.5M written, in under an hour.
+- **A yes** commits you to reading that page. If it reads right, the rest is about ten slices and 4M to 5M in all.
+- **A no** means the skill writer works from the record as it is now.
+
+I recommend yes.
+
+§ curator 6531ed75-cfa2-4231 2026-10-12 21:27:17Z typed
+Ryu replied to our email with following request:
+
+Dear Pavol Vaskovic,
+
+Thank you for your interest in our work.
+
+Could you please briefly introduce yourself and let us know where and how you plan to maintain the Fortress language work? Thank you.
+
+Best,
+Sukyoung
+
+***
+
+Help me draft the brief reply.
+§ coordinator 166061c2-0be6-4b17 2026-10-12 21:27:26Z interim
+Looking up the email we sent her and what the record says about the project's home, so the draft matches.
+§ work 3f09f467-223f-4b23 2026-10-12 21:27:27Z 1m05s, 6 calls (Bash 3, Grep 2, Edit 1): Grep (?i)email to Sukyoung|Dear (Professor|Prof\.?) Ryu|Dear Sukyoung|proofs email; Grep (?i)sukyoung.*(email|mail|write|letter)|(email|mail|letter).*sukyoung; Read the record's lines on the email to Sukyoung Ryu; Find the email to Sukyoung Ryu in the transcript; Edit coordinator/BOOT.md; Commit the boot note line and push to the three branches
+§ coordinator b4fd771a-f0f1-46c1 2026-10-12 21:28:37Z
+Here's a draft. The only thing I can't write from the record is who you are, so that sentence is left in brackets for you.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm [one or two lines about you: your work and background]. I forked the Fortress repository in 2018, and this year I started reviving the language as a personal open-source project.
+>
+> The work lives in a public GitHub repository, https://github.com/palimondo/fortress. It keeps the project's full history from Sun Labs and builds on the team's last source tree. The aim is to finish the original team's design, not to redesign the language. Every change is judged against the specification and the type group's papers, and it comes with a test in the suite. Each change is also recorded in the specification, with the original text quoted beside it. The concrete goal is one program, Andrej Karpathy's microGPT, compiled to JVM bytecode and running fast. I do the work with AI coding agents under my direction, and all of it is public.
+>
+> Your paper matters to us directly. We adopted its rule for a type parameter that the arguments don't fix, in both the type checker and the specification. The extended report would let us check that we've read the proofs correctly.
+>
+> Best regards,
+> Pavol Vaskovic
+
+The line about AI agents is the only one you might want to drop. I'd keep it, because the repository makes it obvious anyway, and it's better that she hears it from you.
+
+§ curator 2548933c-4507-499a 2026-10-12 21:31:47Z typed
+Wrong emphasis. Can’t you write something about me from my public GitHub record? Also, do you know what Ryu’s history with Fortress is? Do you think the draft is appropriateas it is?
+§ coordinator 79421a06-ad37-41d0 2026-10-12 21:32:13Z interim
+Checking three things before redrafting: your public GitHub profile, what the record holds on Ryu's part in Fortress, and how the repository presents the project.
+§ work fe7e982c-2f4c-491a 2026-10-12 21:32:14Z 48s, 10 calls (Bash 3, WebFetch 3, WebSearch 2, ToolSearch 1, get_me 1): ToolSearch select:WebFetch,mcp__github__get_me,WebSearch; Count Ryu's commits and read the record's lines on her; Read how the root README presents the project and its license; get_me; WebFetch https://github.com/palimondo; Read the license head and the README's lines on the revival; WebSearch Pavol Vaskovic palimondo Swift benchmark; WebFetch https://pali.sk; WebFetch https://lists.swift.org/pipermail/swift-dev/attachments/20170511/302312d1/attach; WebSearch palimondo forums.swift.org benchmark suite Benchmark_Driver
+§ coordinator abda4516-729d-40c9 2026-10-12 21:33:46Z
+No, the first draft wasn't appropriate. It wrote to her as the author of one paper, and she's one of the people who built Fortress.
+
+**Ryu's history with Fortress, from the record:**
+- She was a core member of the Sun Labs team and co-authored the language specification.
+- She's the most prolific committer in the repository, with about 1.5K commits from 2007 to 2011. She wrote most of the parser grammars and the syntax tree definition, and she worked on the extensible-syntax design in "Growing a Syntax" (FOOL 2009).
+- She co-authored the type group's papers on dispatch and type checking. After moving to KAIST she kept working with Steele, and the POPL 2019 paper is the latest of that work.
+- She wrote the 2009 specification sentence that overloads may not differ in static parameters. We dropped that sentence. She may notice, so the reply shouldn't hide that we revise the text.
+
+**What was wrong with the first draft:**
+- It was missing who you are, which was her first question.
+- It led with our process and the AI agents. She asked where the work lives and how it'll be looked after, and it answered neither plainly.
+- It didn't say it's a personal fork that doesn't speak for her team. Someone with her stake would want to hear that.
+
+**About you, from GitHub:**
+- You're Pavol Vaskovic, in Košice, Slovakia, with an account since 2011. Your repositories are Swift work, among them MandelbrotSwifty and BookMinder.
+- Your merged pull requests to the Swift project's benchmark suite are confirmed for 2017 and 2019. I couldn't confirm your job, and pali.sk didn't load, so the draft doesn't name one.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a programmer from Košice, Slovakia. I've worked mostly with Swift and contributed to the Swift project's benchmark suite. I forked the Fortress repository in 2018, and this year I started reviving the language as a personal open-source project.
+>
+> The work is public at https://github.com/palimondo/fortress. It keeps the project's full history, more than 1,500 commits of it yours, and the original BSD license. It's not an official continuation and doesn't speak for the Fortress team.
+>
+> My aim is to finish the design the team left, not to change the language. I follow the specification and your group's papers, the POPL 2019 paper last among them. Where I've had to revise the specification, the original text stays beside the change with the reason. The work is done by AI coding agents under my direction. The test I've set is one program, Karpathy's microGPT, compiled to the JVM and running fast.
+>
+> The extended report would let me check my reading of the paper's proofs. I'd keep it for my own use and wouldn't share it without your permission.
+>
+> Best regards,
+> Pavol Vaskovic
+
+Please check the first paragraph before sending. It's the part I put together from your public record.
+
+Sources:
+- [Your message on swift-dev, 2017, on SR-4659 and PR #8978](https://lists.swift.org/pipermail/swift-dev/attachments/20170511/302312d1/attachment.html)
+- [swiftlang/swift PR #26303, benchmark driver features](https://github.com/swiftlang/swift/pull/26303)
+
+§ curator 3fca4849-bcc0-4ade 2026-10-12 21:38:58Z typed
+Give me prompt for Claude, to ask about me, from its memory and my public records. I’ll bring the result back to you here. Give the correct of the request
+§ coordinator 387f8229-2ea0-40cc 2026-10-12 21:39:12Z
+Here's a prompt to paste into Claude. It gives the context of Ryu's request and asks for facts with sources, so I can check them when you bring the answer back.
+
+```
+I need a short, accurate introduction of myself for an email to Prof. Sukyoung Ryu (KAIST). She was a core member of Sun Labs' Fortress team: she co-authored the language specification, wrote most of its parser, and co-authored the POPL 2019 paper "Polymorphic Symmetric Multiple Dispatch with Variance". I wrote to her asking for the paper's extended report with the full proofs. She replied:
+
+"Could you please briefly introduce yourself and let us know where and how you plan to maintain the Fortress language work?"
+
+The Fortress work is my public repository https://github.com/palimondo/fortress, a revival of the language from the team's last source tree.
+
+Please tell me what you know about me, Pavol Vaskovic (GitHub: palimondo, website: pali.sk, Košice, Slovakia), from two sources:
+1. Your memory of our past conversations.
+2. My public records on the web: GitHub, my website, the Swift forums and Swift's GitHub (I contributed to the Swift benchmark suite), and anything else you can find.
+
+What I want back:
+- A list of facts about me that matter to this reader: my work and profession, my programming background, my open-source contributions, and my interest in programming languages. Mark each fact with its source (memory or a URL) and how sure you are.
+- Anything you're unsure of, said plainly as unsure. Don't guess or fill gaps.
+- Then a self-introduction of two or three sentences, in the first person, plain and modest, built only from the facts you marked as sure. It's for a programming-language researcher who is one of the language's original authors.
+```
+
+§ curator 00fbe4b6-c6e7-4fe3 2026-10-12 21:49:21Z typed
+From Claude chat:
+
+I'll pull together what's in memory and what's publicly on the web, then draft the intro.
+
+**Sure**
+
+*Work*
+- Product owner and technical contractor at <anonymized:  LD>, building software for German trade unions. Source: memory. Sure.
+- 20+ years in software engineering. Source: memory. Sure. Košice is also on your GitHub profile, which links to pali.sk.
+- You built Iconic Weather. The site describes an iPhone weather app with a TestFlight beta, © 2015 Pavol Vaskovic. Sure it's yours.
+- pali.sk calls you an aspiring software craftsman and designer, online since 1994. Sure, but the page is about a decade old (it links App.net).
+
+*Swift, 2017–2020*
+- At Ben Cohen's suggestion you began with Sequence benchmarks and GYB support for the benchmark suite. You filed SR-4600 in April 2017 and rewrote compare_perf_test.py as an OOP module with full unit-test coverage. Sure.
+- In March 2018 you posted "Towards Robust Performance Measurement" with a multi-page interactive report. Replies came from Michael Gottesman, John McCall, Graydon Hoare and Erik Eckstein. Sure.
+- Merged follow-up work included:
+  - a Benchmark_Driver/argument-parser rework (July 2018)
+  - `legacyFactor`, to lower workloads without breaking long-term tracking
+  - a benchmark naming convention
+  - the workload cleanup series, merged February 2019
+  - Python 3 support and run_smoke_bench changes into March 2020
+
+  Sure.
+
+*Programming languages*
+- The Fortress revival: the repo carries the surviving history from January 2007 to August 2012 and keeps it building on today's Java. You did it with Claude (memory; CLAUDE.md is visible in the repo). Sure.
+- She'll see her name there: the README credits Sukyoung Ryu with the front end from parser to type checker, and links research/authorship.md. Sure.
+- Smaller items: an APL port of microgpt and a wyhash PRNG port to Swift (memory), and MandelbrotSwifty (GitHub). Sure, but peripheral.
+
+**Unsure or missing**
+- **Fork origin.** palimondo/fortress is a fork of sirinath/fortress, not of pluckyporcupine as my notes expected. Its repo ID suggests the fork dates to around 2018, but that's an inference. Don't claim interest "since 2018" without checking.
+- **BookMinder.** Memory says it's a Python CLI; GitHub labels it Swift.
+- **Not found:** education, earlier employers, Swift commit counts (GitHub blocked automated access), and any Swift Evolution proposal by you (only the fork exists).
+- **Couldn't check:** the LinkedIn profile linked from pali.sk and your Swift forums profile (blocked).
+
+**Draft**
+
+> I'm a software engineer in Košice, Slovakia, with over twenty years in the field; I currently work as a product owner and technical contractor building software for German trade unions. I'm not a language researcher — my closest prior involvement was contributing to the Swift project between 2017 and 2020, mostly on its benchmark suite and performance-measurement tooling. The Fortress repository is my own effort, done with the help of AI coding tools, to bring the team's last source tree back to a state where it builds and runs on current Java.
+
+This doesn't answer the second half of her question, where and how you'll maintain it. The goals I have on file are from August, before your September reassessment.
+
+Sources:
+- [GitHub – palimondo](https://github.com/palimondo)
+- [palimondo/fortress](https://github.com/palimondo/fortress)
+- [pali.sk](http://pali.sk)
+- [Iconic Weather](http://iconicweather.com/)
+- [Towards Robust Performance Measurement](https://forums.swift.org/t/towards-robust-performance-measurement/11490)
+- Swift PRs: [#8641](https://github.com/swiftlang/swift/pull/8641), [#18124](https://github.com/swiftlang/swift/pull/18124), [#20212](https://github.com/swiftlang/swift/pull/20212), [#20334](https://github.com/swiftlang/swift/pull/20334), [#22296](https://github.com/swiftlang/swift/pull/22296), [#26462](https://github.com/swiftlang/swift/pull/26462)
+§ work 7c44ffc7-c2a3-4922 2026-10-12 21:49:43Z 2s, 2 calls (Bash 2): Check how the README credits Ryu; Read the README's credit paragraph
+§ coordinator ba0b5b2b-f84f-4aa7 2026-10-12 21:49:53Z
+Here's the reply, built from that Claude's sourced facts and the record. I checked the README's credit line myself. It names her for the front end, from the parser to the type checker.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with over twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project from 2017 to 2020, mostly on its benchmark suite and how it measures performance.
+>
+> The Fortress work is public at https://github.com/palimondo/fortress. It keeps the project's surviving history from 2007 to 2012 under the original BSD license. Its README credits the team, you among them for the front end. It's a personal project, not an official continuation, and it doesn't speak for the Fortress team.
+>
+> My aim is to finish the design the team left, not to change the language. I follow the specification and your group's papers, the POPL 2019 paper last among them. Where I've had to revise the specification, the original text stays beside the change with the reason. I do the work with AI coding agents under my direction, and all of it is in the open. The measure I've set is one program, Karpathy's microGPT, compiled to the JVM and running fast.
+>
+> The extended report would let me check my reading of the paper's proofs. I'd keep it for my own use and wouldn't share it without your permission.
+>
+> Best regards,
+> Pavol Vaskovic
+
+How this differs from what the other Claude gave you:
+- **Its draft states an old goal.** Getting the tree to build and run on current Java was the August goal. The work now aims to finish the design and compile microGPT.
+- **Its draft didn't say where or how you'll maintain the work.** That was the second half of her question, and the middle two paragraphs above answer it.
+- **I left out your employer.** You anonymized it in what you pasted. Add one line about your current work if you want her to have it.
+- **I dropped the 2018 fork date,** as that Claude advised. The date is only inferred.
+
+§ curator 201d81d6-be3a-4d6e 2026-10-12 22:01:03Z typed
+I’d like to emphasize that this is my hobby project and that the main goal is to try to get the compiler running so that I can get that microGPT running. Maybe we could briefly mention that I because aware of the language through Steele’s Talks he did in 2016 and that I wanted to see whether the mathematical syntax/presentation can help me learn how about LLMs. And that this is only possible to do for me to do with Claude in my spare time as personal learning exercise equal parts about Fortress as a language  and agentic coding.
+
+I would like to make the proofs we’re asking her for to be made public is possible, so that I can use them in the repo, which is fully public. 
+
+Also the register should not be royal we. Me and Claude doesn’t make us we… I think?
+§ coordinator cf6f1245-a660-49f9 2026-10-12 22:01:33Z
+You're right about "we". In a letter from you, "we" suggests a team or an institution behind the work. The draft below uses "I" throughout and names Claude where Claude does the work.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with over twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project from 2017 to 2020, mostly on its benchmark suite and performance measurement.
+>
+> I learned about Fortress from Guy Steele's talks in 2016. This year I wanted to see whether its mathematical notation could help me understand how large language models work, so I set out to write Karpathy's microGPT in Fortress. That became a hobby project with one main goal: getting the compiler working so that microGPT runs compiled. It's a personal learning exercise in my spare time, equal parts about Fortress as a language and about agentic coding. It's only possible for me because I do it with Claude.
+>
+> The work is public at https://github.com/palimondo/fortress. It keeps the project's surviving history from 2007 to 2012 under the original BSD license, and its README credits the team, you among them for the front end. It isn't an official continuation and doesn't speak for the Fortress team. I try to stay true to the team's design. Where I've had to revise the specification, the original text stays beside the change with the reason.
+>
+> Your POPL 2019 paper is the latest word I build on for the type system, and the extended report would let me check my reading of its proofs. Would it be possible to make the report public? Everything in my repository is public, and I'd like to cite and use the proofs there. If that isn't possible, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+The draft doesn't name Steele's talks, so nothing in it can name the wrong one. Add a title if you remember it.
+
+§ curator b7510988-e849-463b 2026-10-12 22:09:42Z typed
+Check revival so far report/artifact. A brief summary of what we did in order to get the compiler running wild be helpful in establishing why we’re reached for there POPL2019 paper and why the proofs/extended report it mentions but are no longer accessible publicly from their Google Drive link (cite it along with page that references it). Sonnet archeology for when we found it and why we wanted to consult it. Don’t draft further, focus on establishing the context from our record here first.
+§ coordinator 4643ca3b-1daa-4a22 2026-10-12 22:10:19Z interim
+I'll put two workers on this in parallel: a Sonnet archaeology of the paper and the report from the transcripts, and an Opus reader of the revival story for the brief summary. First, a quick check of where the transcripts live and what the "version 15" ask on the revival page was.
+§ work 9e944038-6b3b-421f 2026-10-12 22:10:22Z 1m14s, 6 calls (Bash 3, Agent 2, Edit 1): Locate transcripts, the revival page ask and the report citation; Agent general-purpose sonnet: Archaeology of POPL 2019 paper use; Agent general-purpose opus: Summarize compiler path to POPL 2019; Read the clock; Edit coordinator/BOOT.md; Commit the boot note and push to the three branches
+§ coordinator 1d383d0f-ef44-4395 2026-10-12 22:11:42Z
+Both workers are running, and I'm holding the draft until they're back.
+
+- **Sonnet archaeology.** It's searching the transcripts and the record for when the revival first found the POPL 2019 paper, who found it, and what question it was found for. It also covers each later time we consulted the paper and which decision it fed, and why we wanted the proofs, in your words where you gave any. For the extended report, it's getting the paper's reference entry with its page and the exact Google Drive URL with the page that links to it. It'll also record every attempt to get the report, including one fresh try now. The evidence goes into a note in the repository.
+- **Opus reader.** It's reading the revival story and the current state in PLAN. It'll give you a summary of about 200 words: how the work started, why the compiler couldn't take microGPT, what was built to bring it there, and where the POPL 2019 paper came in. It'll also list anything in the revival story that's now stale.
+
+Together they should cost about 0.5M written. I'll bring you both results together when they're back.
+
+§ curator 1e2b8f63-4d73-4d1a 2026-10-12 22:14:00Z typed
+No need to try fetch it now. It’s established it’s not accessible, which I’d want we wrote to prof. Ryu
+§ work 7b53289e-c389-44c0 2026-10-12 22:14:05Z 3s, 2 calls (ToolSearch 1, SendMessage 1): ToolSearch select:SendMessage; SendMessage a80dc296a630b4562: Drop the fresh fetch attempt
+§ coordinator a8be3551-df57-4640 2026-10-12 22:14:11Z
+I've told the archaeology worker to skip the fresh attempt. It'll record only what the transcripts and the record say about the earlier tries. Both workers are still running, and I'll bring you their results together.
+§ report dac328ba-1f3c-4ab5 2026-10-12 22:15:43Z from a211cc5766c0936da: I read all the sources you named and wrote nothing to the repository. To settle two claims I also checked the git log for the batch dates and one other FACTS en
+§ coordinator d72aeb47-ae31-4a43 2026-10-12 22:15:48Z after notice
+The Opus summary is back, and the archaeology is still running. I'll bring you both together once the archaeology finishes.
+§ notice 8f6a79d5-72de-4c9b 2026-10-12 22:15:50Z Agent "Summarize compiler path to POPL 2019" finished
+
+§ curator 8c7fcdab-097a-4ae2 2026-10-12 22:17:45Z typed
+I think our success in writing APL DSL could interest her, if I understood what parts of the project prof. Ryu had most of the commits, right?
+§ coordinator 5e1c5fc6-b054-403f 2026-10-12 22:17:56Z interim
+Checking the record on two points: what Ryu's commits cover, and whether the APL work used the syntax-extension mechanism she built.
+§ work 04220daa-133a-4c0b 2026-10-12 22:17:57Z 9s, 2 calls (Bash 2): Read Ryu's authorship lines and find the APL grammar files; Read the opening of the APL side quest's README
+§ coordinator 7ee89302-ae17-4b71 2026-10-12 22:18:23Z
+Yes, you've got that right. Her biggest areas are the parser and the syntax-extension mechanism, and the APL work used that mechanism directly.
+
+**What her commits cover, from `research/authorship.md`:**
+- She has about 1.6K commits under three usernames, from 2007 to 2011, the most of anyone on the team.
+- She wrote almost all of the parser and most of the syntax tree definition.
+- She was one of the four authors of the syntax-extension mechanism, the "Growing a Syntax" design that lets a library add new syntax to the language.
+- She also has the largest share of commits in the interpreter and in the compiled type checker.
+
+**What the APL work did with her mechanism:**
+- APL was added as a sublanguage through that mechanism. Code written inside `apl⦇ … ⦈` becomes ordinary Fortress, not an interpreter running inside the interpreter.
+- The final grammar has 73 rules. 19 of the 25 lines of the flat-style microGPT program are written as APL inside it, and they run.
+- The climb also recorded where the mechanism gives out, and those findings are rows in the gap ledger.
+
+**One limit to know before you mention it:**
+- It all runs under the interpreter only. A reading of the compiled type checker, with nothing run, found three places where it breaks on this syntax. So it's an interpreter result, not yet a compiled one.
+
+**A fact for the letter, flagged by the Opus reader:** she added the exclusions to the compiler's number library herself, in October 2009. Our POSITIONS file wrongly credits Steele with flattening that library in 2011. So don't repeat that attribution to her.
+
+The archaeology is still running, and I'll bring its result with the full Opus summary.
+
+§ curator 0dbdcb7f-c788-492d 2026-10-12 22:20:54Z typed
+fix the Steele attribution in POSITIONS and reports
+§ coordinator 1965f54c-5fd7-4267 2026-10-12 22:21:06Z interim
+Sizing the job first: finding every place that credits Steele with flattening the compiler's library in 2011.
+§ work 6338516d-a218-4dfc 2026-10-12 22:21:07Z 1m16s, 5 calls (Bash 3, Agent 1, Edit 1): Find every file attributing the flat tower to Steele; Agent general-purpose opus: Fix Steele flat-tower attribution; Read the clock; Edit coordinator/BOOT.md; Commit the boot note and push to the three branches
+§ coordinator ab547484-bf87-4091 2026-10-12 22:22:30Z
+An Opus worker is fixing the attribution now. It's working from the history the record already holds: David Chase cut the subtyping in the compiler's number library in August 2009, Ryu added the exclusions in October 2009, and Steele built the operators on top later.
+
+- **It checks each site against git first.** It changes only claims that Steele flattened the number types or added their exclusions or conversions. True statements about Steele's 2011 work stay, such as the comparison clauses he commented out and the operators he added.
+- **POSITIONS:** it fixes the two entries that carry the error. Your quoted words stay word for word, and the old text goes into the history file.
+- **FACTS and the reports:** it also fixes about ten reports, plus the line in FACTS that says POSITIONS still has the old attribution.
+- **What it leaves alone:** the history files, the transcripts and the specification. It'll list any wrong line it finds in the specification or the skills.
+- **Cost:** about 0.3M written. It commits, and I review and push.
+
+The archaeology on the POPL paper is still running. I'll bring you all the results together.
+§ notice e46a5881-3b43-4302 2026-10-12 22:31:43Z Agent "Fix Steele flat-tower attribution" finished
+§ report 9b733f8f-8230-4822 2026-10-12 22:31:43Z from aed9b6da58f3ff6ae: I fixed the Steele attribution in POSITIONS, FACTS and 11 reports, and committed it as `e2c9551e2`. It is not pushed. Both `check-verbatim.py` runs (POSITIONS, 
+§ coordinator 0ce65a4f-2943-4730 2026-10-12 22:31:46Z interim, after notice
+Reviewing the worker's commit before pushing: the diff size, the POSITIONS changes, and a spot check of the commits it cites.
+§ work ab65f568-2d85-470b 2026-10-12 22:31:48Z 33s, 6 calls (Bash 5, Edit 1): Show the fix commit's files and spot-check the cited commits; Show the changed POSITIONS sentences; Read the one remaining loose sentence; Fix the last loose sentence, commit, and push all three branches; Edit coordinator/BOOT.md; Commit the boot note and push to the three branches
+§ coordinator fd7832d0-d395-48c1 2026-10-12 22:32:27Z after notice
+The attribution is fixed and pushed. POSITIONS, FACTS and 13 reports now give the history that git shows. The specification and the skills didn't carry the error.
+
+**What git shows for the compiler's number library:**
+- Christine Flood declared the number types as siblings in March 2009.
+- Jan-Willem Maessen made them a tower later that month.
+- David Chase cut the tower back to siblings in August 2009.
+- Ryu added the first exclusion, between ZZ32 and ZZ64, in October 2009. Maessen and Eric Allen added the conversions and the rest of the exclusions over the next three months.
+- Steele built on that flat library in 2011. He added the algebra traits, the comparisons and the integer operators.
+
+**What changed:**
+- **POSITIONS:** two entries now credit Chase, Ryu, Maessen and Allen in 2009 and 2010. None of your quoted words carried the error, so no quote changed. The old text is in the history file.
+- **FACTS:** the flattening entry now has the exact history.
+- **Reports:** true statements about Steele's 2011 work stayed as they were. I fixed one more sentence myself. It said the compiler side was flat "from the start", but Maessen's tower stood from March to August 2009.
+
+The archaeology on the POPL paper is still running. I'll bring you its result with the full Opus summary.
+§ notice e60d4ba9-1191-4d7e 2026-10-12 22:40:33Z Agent "Archaeology of POPL 2019 paper use" finished
+§ report f90c2872-d91a-48fc 2026-10-12 22:40:33Z from a80dc296a630b4562: Commit d1a5d19f8ad9cc66f487187ae614c5566dc8c6b8 (not pushed). File: explorations/reviews/popl2019-provenance.md. No fetch of the page or Drive URL was made, per
+§ coordinator 3310549a-9a26-4f5a 2026-10-12 22:40:36Z interim, after notice
+Both workers are back. Pushing the provenance note with its INDEX line, then I'll bring you everything together.
+§ work fa839202-4c87-415d 2026-10-12 22:40:37Z 22s, 4 calls (Bash 3, Edit 1): Check the provenance commit and its header; Add the provenance note's INDEX line and run the check; Edit coordinator/BOOT.md; Commit INDEX and boot note, push to the three branches
+§ coordinator 96bbc1f4-f2eb-4550 2026-10-12 22:41:18Z after notice
+Both results are back. Together they establish the context for the letter: why we needed the paper, when we found it, and why the report matters.
+
+**How the compiler work led to the paper**, in the Opus reader's summary:
+
+In August 2026 the Sun team's 2012 code built again. microGPT, Karpathy's small GPT in Python, was ported to Fortress. It ran under the interpreter, which skips static types. In the first port a training step took 10.9 seconds, against Python's 22 milliseconds.
+
+The compiler couldn't take microGPT. Its type checker, which checks types before a run, refused the interpreter's library. One obstacle was a team rule: no type may extend two versions of one generic trait. The interpreter's nested number types broke that rule.
+
+You chose one library, the interpreter's, and you kept the rule. The number types went side by side, as in the compiler's own small library, converting when a call needs it. A six-phase plan ends with microGPT compiled, then fast. Two phases are done, and the third, getting the checker to zero errors, is under way.
+
+**When and why we used the paper**, from the archaeology:
+- **22 August:** it was first named, in our authorship notes.
+- **23 September:** a literature search found it. You had asked what the field did with that exclusion rule after 2012. It's the type group's last word on dispatch, and it keeps the rule.
+- **24 September:** you cited it, then chose to keep the rule and flatten the numbers.
+- **29 September:** you uploaded the full text, and your decisions were rechecked against it. It confirmed the large ones and corrected one. A type parameter that nothing fixes takes its bound, never the empty type. You took that on the team's authority, and the checker and the interpreter now do it.
+- **10 October:** we checked the array decisions against it, transcribed Park's talk, and sorted its worked examples into candidate tests.
+
+**The extended report:**
+- **The citation:** the paper cites "Polymorphic Symmetric Multiple Dispatch with Variance (Extended Report)", 2018, in its references on page 11:28. It points to the report on five other pages for the formal rules and proofs.
+- **The link:** the lab's publications page, https://plrg.kaist.ac.kr/research/publications, carries a Google Drive link to it: https://drive.google.com/uc?export=download&id=19Fzopb-1bU-kYgX8ir9UGYdJO3BHvv7a
+- **The caveat:** the label "Extended Technical Report" on that link rests on one page summary. No transcript shows any link there returning a file.
+- **Access:** on 10 October, the fetch from here got a sign-in page, and your own browser got a 403.
+- **Why we want it:** the paper gives only proof sketches. Your words on 10 October were "some kind of proof supposed to be delivered along with this paper". The record names no specific question the proofs would settle. The Opus reader adds one, as its own inference: the record says the paper's soundness proof doesn't cover library functions like SUM. The proofs would show how far its guarantee reaches.
+
+**One gap:** the email you actually sent isn't recorded. The record only has the draft from 10 October.
+
+**The revival story page is stale in six places.** It says phase 3 paused after batch 10, and it gives the old distance of 253 and the old last error. Its "next" lines are out of date too. It also overstates what the instance rule changed at run time. And it credits the 2012 Types chapter where POPL 2019 is the later word.
+
+The full evidence is at https://github.com/palimondo/fortress/blob/main/explorations/reviews/popl2019-provenance.md.
+
+§ curator 985730ae-4bf4-4057 2026-10-12 22:53:48Z typed
+We should update the revival so far. Last update revision by Sonnet was reverted, brace it didn’t do synthesis, but only copied last batches results, breaking the tone of the document. This should be in our record, with goal to finish the update. Then we should use it as one of references in our email to Ryu. Given that by number of commits, Fortress was mostly her work, I’d like to demonstrate how we approached the repo curation and how we approached the revival. I want to make it clear the respect we have for the team’s work, we are not kidnapping her baby, we’re trying to finish what they didn’t get time and resources to do, now that it’s became possible with frontier agentic coding systems. Does this make sense?
+§ coordinator b4dc7d9e-a090-44d6 2026-10-12 22:54:17Z interim
+Checking what the record already holds on the reverted revision, so I record it in the right place.
+§ work 653c052a-aa25-4dc5 2026-10-12 22:54:19Z 34s, 5 calls (Bash 3, Edit 2): Show the revival story's commit history and record mentions of the page; Read PLAN's line on the page and the history note on the revert; Edit coordinator/PLAN.md; Edit coordinator/BOOT.md; Commit PLAN and boot note, push to the three branches
+§ coordinator 58137309-f719-4a20 2026-10-12 22:55:07Z
+Yes, it makes sense, and the record already supports that message. Updating the story and pointing her to it is a better answer to "how" than anything we could fit in an email.
+
+**On the record:** PLAN already had this update parked, with the reason the Sonnet revision was reverted. I've marked it as wanted now, as a reference for your reply to Ryu, with the stale points the Opus reader found.
+
+**What changes when Ryu is a reader:**
+- **Accuracy matters more than tone.** She knows this code and its history better than anyone, so one wrong attribution would undo the respect. The Steele line we just fixed is the kind of error to catch. So the update should get a separate check against git and the record before it goes to her.
+- **Show the respect rather than claim it.** The record already holds the evidence. We kept the full history and reconstructed who wrote what. Our first principle is that we're custodians of their language, not its authors. Every change to the specification keeps the original text beside it, with the reason. Where the team's later work and the early text disagree, the later work wins, and that's how her POPL rule came in.
+- **Say plainly what we changed in her work.** We dropped her 2009 specification sentence on overloading, in favour of the team's 2011 model. She should read that from us with the reason, not find it herself.
+- **She needs a public link.** The page is a private claude.ai artifact. The committed file on GitHub is public and lasting, so that's the link for the email.
+
+The ask: go on the update?
+- **What it does:** an Opus writer brings the story up to date through the latest batch, in the page's own tone, synthesizing rather than copying reports. It fixes the six stale points and adds a short part on how the revival treats the team's work. Then a second Opus reader checks every claim about the team and its history against git and the record.
+- **What you get:** a new version of the same page, and the updated file on GitHub to link in the email.
+- **Cost:** about 1M written in all. With your reading, that's about a day before the reply goes out.
+- **A yes** commits you to reading the new version before she sees it.
+
+I recommend yes.
+
+§ curator ab6371ce-10d1-4ef1 2026-10-12 22:58:50Z typed
+Yes
+§ coordinator cef7c71c-982d-445a 2026-10-12 22:59:00Z interim
+Launching now. First I'm fetching the page's current published version, so the writer works from version 15 and not from the old repository copy.
+§ work fc4fe49c-d74b-4bc2 2026-10-12 22:59:02Z 1s, 2 calls (Bash 1, Artifact 1): Look for the page's scratchpad source; Artifact read [50K result]
+§ coordinator 43dc3001-c046-415f 2026-10-12 22:59:24Z interim
+The live page covers batches 11 to 13, so it may still be the Sonnet revision. Checking the scratchpad copy to see which version is which.
+§ work 0c82c6e1-c7d7-4f2f 2026-10-12 22:59:27Z 0s, 1 call (Bash 1): Compare the scratchpad page copies with the live page
+
+§ curator 1348e6a0-aca0-49db 2026-10-12 23:00:16Z typed, read 23:00:49Z
+So the artifact wasn’t published on GitHub yet? But when we’re done with this updates revision, we’ll push it there as well. Correct?
+§ work e87eadfc-d4e4-4168 2026-10-12 23:00:18Z 24s, 5 calls (Bash 2, Agent 1, Edit 1, send_later 1): Agent general-purpose opus: Update the revival story page; Read the clock; Edit coordinator/BOOT.md; Commit the boot note and push to the three branches; send_later 45
+§ coordinator b5f811a4-b19f-4835 2026-10-12 23:00:47Z
+The Opus writer is running. It starts from version 15 of the page, the version just before the Sonnet revision. The live page still shows the Sonnet text, and the new version will replace it.
+
+- **It brings the story up to date** through the latest batch and the process work since, and fixes the six stale points.
+- **It adds an early part on how the revival treats the team's work.** That part is built only from what the record shows: the custodian principle, the full history and the map of who wrote what, test first, and every specification change kept beside its original text with the reason. It also covers the team's later word counting over early text, and your own reason for doing this, in your words.
+- **It says plainly where we changed the team's text,** her 2009 overloading sentence included, with the reason.
+- **It checks every name and date about the team against git.**
+
+When it's back, a second Opus reader checks every claim about the team and its history. Then I publish the page and give you its link and the GitHub link for the email. I've armed a check-in for 23:46 UTC, 01:46 your time, as a fallback in case the writer runs long.
+§ coordinator da256864-2544-4f2a 2026-10-12 23:00:57Z
+Correct, with one detail. The story's text is already on GitHub, as the 2026-10-08 version, at https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md
+
+- **The page is a rendering of that file.** It adds the Select buttons and the layout for your phone. The Sonnet revision of 10-10 only ever went to the page and was never committed.
+- **When this update is done,** the writer commits the new text to that same file. I push it after the fact-check, and the link above then shows the new version. That's the link for Ryu, since GitHub renders it for any reader.
+- **The page itself stays on claude.ai.** GitHub shows a Markdown file well but not an HTML page, so the file is the right form for her.
+
+§ curator 538a820d-88cc-4368 2026-10-12 23:04:05Z typed
+Let’s finish drafting the email content. You now have full context to add color where needed. We’ll iterate a few round to file in the tone/LOD.
+§ coordinator 8596ea1c-2bd7-471c 2026-10-12 23:04:42Z
+Here's a full draft. The third paragraph and the APL line are where the color went, so they're the first places to cut if it reads too long.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with over twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project from 2017 to 2020, mostly on its benchmark suite and how it measures performance.
+>
+> I learned about Fortress from Guy Steele's talks in 2016. This summer I wanted to see whether its mathematical notation could help me understand how large language models work, so I set out to write Karpathy's microGPT in Fortress. That became a hobby project with one main goal: getting the compiler working so that microGPT runs compiled. It's a personal learning exercise in my spare time, equal parts about Fortress as a language and about agentic coding. It's only possible for me because I do it with Claude.
+>
+> I know that much of the code I'm working in is yours: the parser, the syntax tree, and large parts of the interpreter and the type checker. I'm not trying to take Fortress somewhere new. I'm trying to finish what the team didn't have the time and resources to finish. Where the specification and the type group's later work disagree, I follow the later work. That's how your POPL 2019 paper came in. I was looking for what became of the exclusion rule after 2012, and the paper's rule for a type parameter that the arguments don't fix is now in the type checker and the specification. Where I've had to revise the specification, including passages you wrote, the original text stays beside the change with the reason.
+>
+> The work is public at https://github.com/palimondo/fortress. It keeps the project's surviving history from 2007 to 2012 under the original BSD license. Its README credits the team, you among them for the front end. It isn't an official continuation and doesn't speak for the team. A longer account of what was done and how is here: [link to the revival story]. One part you might enjoy: most of microGPT's model, written as APL inside Fortress through the syntax-extension mechanism you worked on, runs under the interpreter.
+>
+> The extended report would let me check my reading of the paper's proofs. Would it be possible to make it public? Everything in my repository is public, and I'd like to cite and use the proofs there. If that isn't possible, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+Notes for the next round:
+- **Length:** it's about 380 words, against her "briefly". If you want it shorter, cut the APL line first, then the POPL sentences.
+- **The link** goes in once the updated story is checked and pushed.
+- **Progress:** it gives no number. One line could say the type checker has gone from about 1.7K errors on the interpreter's library to 85, and that microGPT doesn't compile yet. I left it out to keep the letter about the work rather than the scoreboard.
+- **Steele's talks:** they're still unnamed. Add a title if you remember it.
+
+§ curator 0ad9b467-3ac1-43f0 2026-10-12 23:15:30Z typed
+> Where I've had to revise the specification, including passages you wrote, the original text stays beside the change with the reason.
+
+This comes across quite arrogant. Who are we to change the spec?!? We miss explain our modus operandi, that we are reconciling the contradictions and when later work in compiler or type papers contradict the original spec, we updated it to match the current state of the implementation in the revival. 
+
+> It keeps the project's surviving history from 2007 to 2012 under the original BSD license. Its README credits the team, you among them for the front end. 
+
+She knows what they open sourced and under what license. We should say what the modernization was, what the current README  does; link, how we documented authorship (so we know she was the most prolific contributor — link to author. )
+
+The above two points should probably be reordered in chronological order for better narrative
+§ coordinator 11c3d20c-b55e-43c8 2026-10-12 23:15:41Z interim
+Checking three facts for the new paragraph: which Java and Scala versions the tree builds on now, what the README covers, and what the authorship map says about itself.
+§ work de2ad536-c5a5-40bb 2026-10-12 23:15:43Z 6s, 2 calls (Bash 2): Read the README's build lines and headings and the authorship map's opening; Read the README's history and license paragraphs and the toolchain versions
+§ coordinator edde7a40-a774-4a69 2026-10-12 23:16:12Z
+Here's the revision. The repository work now comes first, since it came first in August. The specification sentence now says what we actually do: reconcile the team's own sources, with the later work leading.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with over twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project from 2017 to 2020, mostly on its benchmark suite and how it measures performance.
+>
+> I learned about Fortress from Guy Steele's talks in 2016. This summer I wanted to see whether its mathematical notation could help me understand how large language models work, so I set out to write Karpathy's microGPT in Fortress. That became a hobby project with one main goal: getting the compiler working so that microGPT runs compiled. It's a personal learning exercise in my spare time, equal parts about Fortress as a language and about agentic coding. It's only possible for me because I do it with Claude.
+>
+> The work is public at https://github.com/palimondo/fortress. I started by making the team's last source tree build and run again on today's Java and Scala, with the team's test suites passing and nothing changed that a Fortress programmer would see. I rewrote the README to introduce the language and the team's work. The git conversion kept only usernames, so I reconstructed who wrote what from the history, the specification's acknowledgments and the papers: https://github.com/palimondo/fortress/blob/main/research/authorship.md. That's how I know that much of the code I'm working in is yours: almost all of the parser, most of the syntax tree, and the largest share of the interpreter and the type checker. The repository isn't an official continuation and doesn't speak for the team.
+>
+> I'm not trying to take Fortress somewhere new. I'm trying to finish what the team didn't have the time and resources to finish. Most of that work is reconciling contradictions between the specification, the interpreter, the compiler and the type papers. Where the team's later work, in the compiler or in the papers, departs from the original specification, I follow the later work. The specification is then updated to match what the revival implements, with the original text kept beside each change and the reason given in an appendix. That's how your POPL 2019 paper came in. I was looking for what became of the exclusion rule after 2012, and the paper's rule for a type parameter that the arguments don't fix is now in the type checker and the specification.
+>
+> A longer account of what was done and how is here: [link to the revival story]. One part you might enjoy: most of microGPT's model, written as APL inside Fortress through the syntax-extension mechanism you worked on, runs under the interpreter.
+>
+> The extended report would let me check my reading of the paper's proofs. Would it be possible to make it public? Everything in my repository is public, and I'd like to cite and use the proofs there. If that isn't possible, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+Notes:
+- **Length:** it's now about 450 words. The authorship paragraph earns its place, so if you want it shorter, the APL line is still the first cut.
+- **"I rewrote the README":** Claude wrote it with you, and the letter already says you do the work with Claude. Say "we" there only if you'd rather name that again.
+- **The link** to the story goes in once the update is checked and pushed.
+
+§ curator 2647b866-b4b0-40ef 2026-10-12 23:16:24Z typed
+Re, Steele’s talks I was referring to are on record! See extracts. Though not sure we need to mention them.
+§ work f7b1450f-e244-45e5 2026-10-12 23:16:29Z 0s, 1 call (Bash 1): Find Steele's 2015 and 2016 talks in the extracts
+§ coordinator 5b3b89b3-399c-493b 2026-10-12 23:16:37Z
+You're right, they're on record in `research/extracts/`. There are two:
+- **"Fortress Features and Lessons Learned"**, Steele's JuliaCon 2016 keynote. We recovered its 49-slide deck.
+- **"Four Solutions to a Trivial Problem"**, a Google Tech Talk recorded on 1 December 2015.
+
+I'd keep one clause and name the keynote. It tells her honestly how you found Fortress, and a talk titled "Lessons Learned" sits well beside a letter about finishing the work. The sentence would read:
+
+> I learned about Fortress from Guy Steele's talks, above all his JuliaCon 2016 keynote, "Fortress Features and Lessons Learned".
+
+If you'd rather keep the letter shorter, this is an easy line to drop. The motivation sentence after it stands on its own.
+
+§ curator 87e5687f-671a-46ba 2026-10-12 23:21:37Z typed
+> understand how large language models work
+
+…in a programming language they were not heavily pertained on 
+
+*** 
+
+Hold changes, more feedback incoming
+§ coordinator a6040245-3b29-4638 2026-10-12 23:21:41Z
+Holding. Noted: the motivation sentence gains that the models weren't heavily pretrained on Fortress.
+
+§ curator 3ed031e9-d779-4648 2026-10-12 23:26:20Z typed
+Link to README where we mention it, inline, not raw URL. Magna l make authorship limits inline as well. Add link till APL exploration, with final Hsu’s style. Or is there another report that would be better?
+§ coordinator 8dd1e489-180a-4ec4 2026-10-12 23:26:28Z
+Holding. Noted, three points:
+- The README gets an inline link where the letter mentions it, not a raw URL.
+- The authorship map gets an inline link too.
+- The APL line gets a link to the final Hsu-style program. Your question on which report is best I'll answer when you're done.
+
+§ curator 6d8d532e-d2fa-40be 2026-10-12 23:28:00Z typed
+[image]
+Something’s missing here. SVG? Where did ET loose it? Please restore. Full draft now
+§ coordinator 128f8196-9004-4a1f 2026-10-12 23:28:07Z interim
+Checking the README's image first: whether the SVG files still exist and, if not, which commit removed them.
+§ work a481da98-7f65-4a4a 2026-10-12 23:28:08Z 0s, 1 call (Bash 1): Check the README's SVGs and their history
+§ coordinator 6297c3ba-b18c-4a07 2026-10-12 23:28:12Z interim
+The cleaning pass of 30 September deleted the whole `explorations/fortify/` folder, and the README still points at two SVGs from it. Checking what else still references that folder before restoring.
+§ work 105f6bce-795c-4d67 2026-10-12 23:28:14Z 32s, 3 calls (Bash 3): List live references into the deleted fortify folder; Restore the README's two SVGs, commit and push; List the final APL programs and read their report openings
+§ coordinator f658d5e4-57cf-4ecb 2026-10-12 23:29:16Z
+The README's image is back. A cleaning pass on 30 September removed the whole `explorations/fortify/` folder as scratch, and that took the two SVGs the README shows. I restored just those two files and pushed them, so the figure renders again on GitHub.
+
+Here's the full draft:
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with over twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project from 2017 to 2020, mostly on its benchmark suite and how it measures performance.
+>
+> I learned about Fortress from Guy Steele's talks, above all his JuliaCon 2016 keynote, "Fortress Features and Lessons Learned". This summer I wanted to see two things: whether Fortress's mathematical notation could help me understand how large language models work, and how well those models can work in a programming language they were not heavily pretrained on. So I set out to write Karpathy's microGPT in Fortress. That became a hobby project with one main goal: getting the compiler working so that microGPT runs compiled. It's a personal learning exercise in my spare time, equal parts about Fortress as a language and about agentic coding. It's only possible for me because I do it with Claude.
+>
+> The work is public at https://github.com/palimondo/fortress. I started by making the team's last source tree build and run again on today's Java and Scala, with the team's test suites passing and nothing changed that a Fortress programmer would see. I rewrote the [README](https://github.com/palimondo/fortress/blob/main/README.md) to introduce the language and the team's work. The git conversion kept only usernames, so I reconstructed [who wrote what](https://github.com/palimondo/fortress/blob/main/research/authorship.md) from the history, the specification's acknowledgments and the papers. That's how I know that much of the code I'm working in is yours: almost all of the parser, most of the syntax tree, and the largest share of the interpreter and the type checker. The repository isn't an official continuation and doesn't speak for the team.
+>
+> I'm not trying to take Fortress somewhere new. I'm trying to finish what the team didn't have the time and resources to finish. Most of that work is reconciling contradictions between the specification, the interpreter, the compiler and the type papers. Where the team's later work, in the compiler or in the papers, departs from the original specification, I follow the later work. The specification is then updated to match what the revival implements, with the original text kept beside each change and the reason given in an appendix. That's how your POPL 2019 paper came in. I was looking for what became of the exclusion rule after 2012, and the paper's rule for a type parameter that the arguments don't fix is now in the type checker and the specification.
+>
+> A longer account of what was done and how is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md). One part you might enjoy is an [exploration](https://github.com/palimondo/fortress/blob/main/explorations/apl/README.md) of how far the syntax-extension mechanism you worked on can carry APL. It ended with [microGPT in Aaron Hsu's flat array style](https://github.com/palimondo/fortress/blob/main/explorations/apl/mg/MicroGptApl.fss), written as APL inside Fortress, and it runs under the interpreter.
+>
+> The extended report would let me check my reading of the paper's proofs. Would it be possible to make it public? Everything in my repository is public, and I'd like to cite and use the proofs there. If that isn't possible, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+Notes:
+- **Your pretraining point** is in as a second thing you wanted to see: how well the models work in a language they weren't heavily pretrained on. That's my reading of your addition, so check it says what you meant.
+- **The APL links:** I chose two. The exploration's README states the question in terms she'd care about, how far the specification's syntax-extension mechanism carries before something gives. The second link is the final program, from the last step, which was built for microGPT alone. The other reports on that work are worker notes, too detailed for her.
+- **The story link** points at the right file, but it still shows the 8 October text. Send the letter only after the checked update is pushed. The writer is still running.
+
+§ curator 6bcabb6e-47a0-4e2e 2026-10-12 23:29:43Z typed
+What?!? Why? We should restore it. What else was deleted at that time? Don’t we need to restore more things?
+§ coordinator 32b0dcfc-c77d-4698 2026-10-12 23:29:56Z interim
+You're right, and I'll restore the whole folder now, not just the two images. First, the list of everything those cleaning passes removed.
+§ work 9f30dd70-7b9c-40da 2026-10-12 23:29:56Z 1m19s, 5 calls (Bash 5): List the cleaning commits of late September; Restore the whole fortify folder, commit and push; List the cleaned files and find images that kept documents still mention; Find removed programs and notes outside probe folders; Resolve every image link in kept documents against the removed files
+§ report 414691b9-6131-4f84 2026-10-12 23:31:14Z from ada5153592ec18cff: Commit: 526a8b10c (only explorations/coordinator/process-engineering/revival-story.md; not pushed). Page: scratchpad/revival-page/page.html (old one saved as pa
+§ notice fbca2b82-01f6-441e 2026-10-12 23:31:14Z Agent "Update the revival story page" finished
+§ coordinator 9c15d5dd-4c31-40cc 2026-10-12 23:31:28Z interim
+The writer is back. Checking whether its commit already went out with my last push, since it committed while I was restoring the fortify folder.
+§ work 57c226b0-908c-4e31 2026-10-12 23:31:29Z 1s, 1 call (Bash 1): Check whether the story commit is already pushed
+§ coordinator 691836e0-07ef-4995 2026-10-12 23:31:38Z interim
+Not pushed, good. Launching the fact-checker on the new story now, then finishing the image restore.
+§ work b42a3a1f-c645-4ff1 2026-10-12 23:31:51Z 23s, 2 calls (Agent 1, Bash 1): Agent general-purpose opus: Fact-check the updated revival story; Find removed images that kept documents mention by path
+
+§ curator d2f7385e-cb68-4cc4 2026-10-12 23:32:09Z typed, read 23:33:32Z
+MicroGPT link to gist/blog article?
+§ work a0c30baf-1b58-43d5 2026-10-12 23:32:25Z 46s, 8 calls (Bash 7, Edit 1): Restore each mentioned image from its deleting commit's parent; Commit the restored images without pushing yet; Read the flagged skill line and the skill writer's usage; Read the context of the flagged skill line; Have the skill writer correct the flattening year in the skill; Read the clock; Edit coordinator/BOOT.md; Commit the boot note without pushing
+§ coordinator a2380ce5-7ecf-4197 2026-10-12 23:33:26Z
+I restored the `explorations/fortify` folder whole, plus 104 more pictures that our reports still show. Nothing is pushed yet. I'm holding the push until the fact-checker finishes the revival story, because the story's unchecked commit sits underneath these.
+
+**Why it happened:**
+- The post-mortem of 29 September found that the batches had committed thousands of scratch files. Your rule was that only the reports and the changes to the repository stay.
+- The cleaning went folder by folder and removed everything that wasn't a report or Fortress code. That took the figures the reports display too, and the Fortify renders the README shows.
+- Nobody checked the kept documents for broken images afterwards. That was the mistake.
+
+**What was removed:** about 14K files in 18 commits.
+- About 8K captures and logs.
+- About 2.8K probe programs.
+- About 850 scripts.
+- About 600 images and renders.
+- No note or report, and no run's main program.
+
+**What I restored:**
+- The Fortify folder, 72 files: its sources and renders, the README's figure among them.
+- The 104 images that kept documents still show or name by path. Most are the figures of the run B and B2 articles, which the run comparison review is built on. The rest are Astra's article figures and the notation discussion's figures.
+
+**What stays removed:** the probes, captures, logs and scripts. That's your rule. Where a report cites one of them, git history still has it. One thing I haven't checked is whether a removed script is one a kept report names as the way to rerun a result.
+
+**The revival story:**
+- The writer is back. The story now opens with a part on how the revival treats the team's work. It says only what the history shows about the 2009 overloading sentence: it first appears in her re-import of the specification sources in November 2009. It doesn't claim she wrote it.
+- The fact-checker is running now.
+- The writer also found one skill line that still dates the flattening to 2011. The skill writer is fixing it.
+§ work 400d6b6c-d3aa-4b78 2026-10-12 23:33:38Z 0s, 1 call (Bash 1): Find the record's links to Karpathy's microGPT
+§ coordinator 7af5757e-7356-43f7 2026-10-12 23:33:42Z
+The record has both links. I'd link the blog post. It explains the program and links the gist itself, so she gets the context in one click.
+- Blog post: https://karpathy.github.io/2026/02/12/microgpt/
+- Gist: https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95
+
+In the letter the sentence would read:
+
+> So I set out to write Karpathy's [microGPT](https://karpathy.github.io/2026/02/12/microgpt/) in Fortress.
+§ notice 91508a3b-f8bb-4e70 2026-10-12 23:33:47Z Background command "Have the skill writer correct the flattening year in the skill" completed (exit code 0)
+§ work 1dd845a4-df84-4f66 2026-10-12 23:33:50Z 0s, 1 call (Bash 1): Read the skill writer's report and the corrected lines
+§ coordinator 0589124c-5715-43dd 2026-10-12 23:33:53Z after notice
+The skill line is fixed. It now dates the flattening to 2009 and 2010, and its introduction says the type group worked from 2009 to 2012 to match. The fact-checker is still running, and the push waits for it.
+
+§ curator d6dacd6f-abb6-4efd 2026-10-12 23:46:26Z typed
+Link to my swift Towards page in the intro
+§ coordinator fa5c6e39-a24b-4848 2026-10-12 23:46:31Z
+Here's the intro paragraph with the link on "how it measures performance". The URL is the forum post the other Claude found, "Towards Robust Performance Measurement" from March 2018.
+
+> I'm a software engineer from Košice, Slovakia, with over twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project from 2017 to 2020, mostly on its benchmark suite and [how it measures performance](https://forums.swift.org/t/towards-robust-performance-measurement/11490).
+§ notice d81257d5-9e80-4c72 2026-10-12 23:46:48Z check-in
+§ work dc0a36e8-cc47-4201 2026-10-12 23:46:49Z 4s, 2 calls (ReadNotifications 1, send_later 1): ReadNotifications; send_later 45
+§ notice 8df90756-fb75-4eca 2026-10-12 23:50:58Z Agent "Fact-check the updated revival story" finished
+§ report d658f511-5dd6-4c58 2026-10-12 23:50:58Z from a03eef07bd803f132: I committed the corrected account as **eba3f336c**. It isn't pushed. The same fixes are in page.html, whose text now matches the markdown word for word; a backu
+§ coordinator c32c2b52-a48c-43b2 2026-10-12 23:51:07Z interim, after notice
+The fact-checker is done and judges the story fit to send. Reviewing its commit, then pushing everything held and publishing the page.
+§ work 4dbba93c-b7b2-453e 2026-10-12 23:51:10Z 6s, 2 calls (Bash 2): Review the fact-check commit and sanity-check the page file; Show the page's script and its section headings
+§ coordinator dc40786c-571e-4eb5 2026-10-12 23:51:18Z interim, after notice
+Reading the page through before I publish it, part 1 first, since that's the part written for Ryu.
+§ work cf2235c5-6ef5-49a8 2026-10-12 23:51:20Z 27s, 6 calls (Read 3, Bash 3): Read revival-page/page.html; Check how many Appendix I entries name the alternative not taken; Check the patent mention's context and the entry count; Read how Appendix I describes its entries and where the patent rule sits; Read revival-page/page.html [23K result]; Read revival-page/page.html
+§ coordinator 88d16522-6a3e-4bad 2026-10-12 23:51:50Z interim, after notice
+Still reading the page before publishing. Two parts left.
+§ work 6782e4c6-764e-4bbe 2026-10-12 23:51:52Z 6s, 2 calls (Read 1, Bash 1): Read revival-page/page.html [24K result]; Find the microGPT walk check's results in the latest batch records
+§ coordinator 0f2b475d-cdaa-477f 2026-10-12 23:52:04Z interim, after notice
+The page is right and PLAN is stale. The quick check passed at every landing from batch 11 to 13b. Batch 10's ran by hand. Fixing PLAN's line, then pushing everything and publishing the page.
+§ work a6677730-e0ed-443b 2026-10-12 23:52:06Z 11s, 3 calls (Edit 1, Bash 1, delete_trigger 1): Edit coordinator/PLAN.md; Commit the PLAN fix and push everything to the three branches; delete_trigger
+§ coordinator 237f2c3d-01ff-46fb 2026-10-12 23:52:19Z interim, after notice
+Everything is pushed. Publishing the page to its existing link now.
+§ work aa253bab-10b2-4302 2026-10-12 23:52:22Z 1s, 1 call (Artifact 1): The Fortress revival from 2026-08-19 to 10-12, how it treats the original team's work, and what it changed, in plain words.
+§ coordinator 0c421ef6-5a29-4a6b 2026-10-12 23:52:26Z interim, after notice
+Published as version 17 on the same link. Next, the two skill errors the fact-checker found go to the skill writer, and the boot note gets updated.
+§ work 3472d097-9049-424d 2026-10-12 23:52:32Z 20s, 4 calls (Bash 4): Have the skill writer fix the two revival-changes errors; Read the clock; Locate the boot note paragraphs to replace; Rewrite the boot note's state paragraph, commit and push
+§ notice 0874fcb2-1d02-4eb4 2026-10-12 23:53:05Z Background command "Have the skill writer fix the two revival-changes errors" completed (exit code 0)
+§ coordinator 302ac706-1b50-42ad 2026-10-12 23:53:09Z after notice
+The story is updated, fact-checked, published and pushed. Its GitHub copy is now the version for Ryu. The fact-checker verified every attribution, commit and date about the team, fixed about twenty smaller claims, and judged it fit to send.
+- **Page for you:** https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 (version 17). It's private unless you share it from its Share menu.
+- **GitHub copy for Ryu:** https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md
+
+Reading the page before publishing, I found one stale line in our own plan. It said microGPT's quick walk check had been owed since batch 10. In fact the check passed at every landing from batch 11 on, so I corrected the plan. The skill writer is also fixing two small errors the fact-checker found in one skill file.
+
+Here's the letter with every change so far:
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with over twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project from 2017 to 2020, mostly on its benchmark suite and [how it measures performance](https://forums.swift.org/t/towards-robust-performance-measurement/11490).
+>
+> I learned about Fortress from Guy Steele's talks, above all his JuliaCon 2016 keynote, "Fortress Features and Lessons Learned". This summer I wanted to see two things: whether Fortress's mathematical notation could help me understand how large language models work, and how well those models can work in a programming language they were not heavily pretrained on. So I set out to write Karpathy's [microGPT](https://karpathy.github.io/2026/02/12/microgpt/) in Fortress. That became a hobby project with one main goal: getting the compiler working so that microGPT runs compiled. It's a personal learning exercise in my spare time, equal parts about Fortress as a language and about agentic coding. It's only possible for me because I do it with Claude.
+>
+> The work is public at https://github.com/palimondo/fortress. I started by making the team's last source tree build and run again on today's Java and Scala, with the team's test suites passing and nothing changed that a Fortress programmer would see. I rewrote the [README](https://github.com/palimondo/fortress/blob/main/README.md) to introduce the language and the team's work. The git conversion kept only usernames, so I reconstructed [who wrote what](https://github.com/palimondo/fortress/blob/main/research/authorship.md) from the history, the specification's acknowledgments and the papers. That's how I know that much of the code I'm working in is yours: almost all of the parser, most of the syntax tree, and the largest share of the interpreter and the type checker. The repository isn't an official continuation and doesn't speak for the team.
+>
+> I'm not trying to take Fortress somewhere new. I'm trying to finish what the team didn't have the time and resources to finish. Most of that work is reconciling contradictions between the specification, the interpreter, the compiler and the type papers. Where the team's later work, in the compiler or in the papers, departs from the original specification, I follow the later work. The specification is then updated to match what the revival implements, with the original text kept beside each change and the reason given in an appendix. That's how your POPL 2019 paper came in. I was looking for what became of the exclusion rule after 2012, and the paper's rule for a type parameter that the arguments don't fix is now in the type checker and the specification.
+>
+> A longer account of what was done and how is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md). One part you might enjoy is an [exploration](https://github.com/palimondo/fortress/blob/main/explorations/apl/README.md) of how far the syntax-extension mechanism you worked on can carry APL. It ended with [microGPT in Aaron Hsu's flat array style](https://github.com/palimondo/fortress/blob/main/explorations/apl/mg/MicroGptApl.fss), written as APL inside Fortress, and it runs under the interpreter.
+>
+> The extended report would let me check my reading of the paper's proofs. Would it be possible to make it public? Everything in my repository is public, and I'd like to cite and use the proofs there. If that isn't possible, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+Two things to know before you send it:
+- **The story's first part quotes you.** It uses two lines from your messages here: "finish what they didn't get time and resources to do" and "a personal learning exercise equal parts about Fortress as a language and agentic coding". Check you're happy with them in public.
+- **On the 2009 overloading sentence,** the story says only what git shows: it first appears in her November 2009 re-import of the specification sources. It doesn't say she wrote it.
+§ work 0feff535-c7a5-443a 2026-10-12 23:53:15Z 8s, 2 calls (Bash 2): Show the unpushed commit; Review the skill writer's diff and push
+§ coordinator 4d8f4f9c-1a24-4f62 2026-10-12 23:53:26Z after notice
+The skill writer fixed both lines in `fortress-repo`, and everything is pushed:
+- **The section pointer** now sends readers to "Weighing the sources" in `exploring.md`, where that section actually is.
+- **The overloading entry** no longer pairs the 2009 sentence with the note "This restriction will be relaxed", which belongs to another paragraph. It now says the team's 2012 restart of the specification drops the sentence.
+
+§ curator f317e053-617c-4131 2026-10-12 23:54:24Z typed
+Don’t we have some rendered report for the APL in SVG that shows how Fortify prints is? That MicroGptApl.fss looks messy in source code?
+§ work 882eb074-c9a8-4740 2026-10-12 23:54:31Z 11s, 2 calls (Bash 2): Look for rendered APL figures, kept or removed; Check for Fortify renders of the APL work and the report's correspondence table
+§ coordinator 6e834989-b2ff-486d 2026-10-12 23:54:52Z
+No rendering of the APL program exists. Fortify typesets Fortress's ASCII source as mathematics. The APL lines are already glyphs, so it never had anything to typeset there.
+
+There's a better link than the source file, though. The report of the final step has a table with one row per line of the original Dyalog APL program. Each row gives the APL line, the same line as written inside Fortress, and the Fortress calls the grammar expands it into. That shows her syntax-extension mechanism at work, which the source file doesn't. The table is also fully readable on GitHub.
+
+The paragraph would read:
+
+> A longer account of what was done and how is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md). One part you might enjoy is an [exploration](https://github.com/palimondo/fortress/blob/main/explorations/apl/README.md) of how far the syntax-extension mechanism you worked on can carry APL. It ended with microGPT in Aaron Hsu's flat array style, written as APL inside Fortress, and it runs under the interpreter. [This table](https://github.com/palimondo/fortress/blob/main/explorations/apl/mg/REPORT.md#correspondence-one-row-per-dyalog-line) shows each line of the APL program beside the Fortress the grammar expands it into.
+
+§ curator efc982f8-a398-477f 2026-10-12 23:58:21Z typed
+I read that report, but it’s even messier. So we should just mention it in passing and not go in to too much detail (Hsu reference)
+§ coordinator 3b621469-77ad-4bad 2026-10-12 23:58:27Z
+Here's the paragraph with the APL work in passing: one link, no Hsu, no table.
+
+> A longer account of what was done and how is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md). One side exploration you might enjoy tested how far the syntax-extension mechanism you worked on can [carry APL](https://github.com/palimondo/fortress/blob/main/explorations/apl/README.md), as far as writing microGPT's model in APL inside Fortress.
+§ notice 7f238d0f-9203-487f 2026-10-13 00:00:49Z check-in
+
+§ curator 832b4881-3a4b-4b11 2026-10-13 00:00:49Z page 6e6b8b1c, read 00:00:57Z, at Nine parts | on: curatorPavol Vaskovic. He directs the revival and decides what is committed.
+Can’t we stay by original anonymous wording? No need to wipe my name in here
+§ work b042e7fa-711a-4bd7 2026-10-13 00:00:51Z 0s, 1 call (ReadNotifications 1): ReadNotifications
+§ coordinator 0a824801-bfa1-4ea6 2026-10-13 00:00:53Z interim, after notice
+A comment arrived on the revival page. Reading it.
+§ work 561da2f5-58d4-4a38 2026-10-13 00:00:53Z 3s, 2 calls (ToolSearch 1, ArtifactComments 1): ToolSearch select:ArtifactComments; ArtifactComments read
+§ coordinator 8a8ff06a-b9ae-486e 2026-10-13 00:01:08Z interim, after notice
+He asks to drop his name and go back to the original anonymous wording, "the curator". Finding every place the new version names him, in both the page and the GitHub file.
+§ work d4e73e2b-8018-48de 2026-10-13 00:01:10Z 16s, 3 calls (Bash 3): Find every mention of his name in the page and the story file; Find the glossary entry, standfirst and header that name readers; Remove his name from the page and the story file
+
+§ curator 33504530-a0b8-4e92 2026-10-13 00:01:29Z page 61f937d2, read 00:01:57Z, at The revival so far | on: Updated 2026-10-12 for the curator, Pavol Vaskovic, and for Prof. Sukyoung Ryu.
+Do we need the names here? Why?
+§ work d4f4c796-6d07-4187 2026-10-13 00:01:30Z 15s, 3 calls (Bash 1, Artifact 1, ArtifactComments 1): Commit the unnamed story and push to the three branches; Artifact revival-page/page.html; ArtifactComments reply
+§ coordinator 6aae9906-79a5-4d5b 2026-10-13 00:01:46Z page 6e6b8b1c
+Done in version 18 and on GitHub. Your name is gone from all four places it appeared. The glossary defines "curator" as the person who directs the revival and decides what is committed. Part 1 says "The curator took the work up in 2026". The standfirst is back to the original "Written 2026-10-08, updated 2026-10-12, for the curator", which also drops Prof. Ryu's name as a named reader. The sources line no longer cites PLAN's section by your name.
+§ coordinator 7cfd4b47-637d-4a3e 2026-10-13 00:01:49Z after notice
+Done in version 18 of the page and in the GitHub file. Your name no longer appears anywhere in the story:
+- **The glossary** defines "curator" as the person who directs the revival and decides what is committed.
+- **Part 1** says "The curator took the work up in 2026".
+- **The standfirst** is back to the original form: "Written 2026-10-08, updated 2026-10-12, for the curator". That also drops Ryu's name as a named reader, which seemed right for a public page.
+- **One sources line** cited a PLAN section titled with your name. It now cites that section without the name.
+
+I replied on your comment thread and left it open.
+§ notice ef6ff02a-07f8-4901 2026-10-13 00:01:51Z check-in
+§ work 4de737cc-5cc9-48bd 2026-10-13 00:01:53Z 8s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator 10d4720a-6961-40db 2026-10-13 00:02:04Z after notice
+That comment was on the version before, and version 18 already fixed it. The names weren't needed. The writer added them because my brief said the story had two readers, you and Ryu. The standfirst now reads "Written 2026-10-08, updated 2026-10-12, for the curator." I replied on that thread too and left it open.
+§ notice 7ecb5dd6-093e-4a65 2026-10-13 00:03:00Z check-in
+
+§ curator 2a0458e2-ed26-4467 2026-10-13 00:03:00Z page 3b682115, read 00:03:06Z, at Nine parts | on: agentClaude session given one task. The coordinating session plans the work and launches the agents.
+This definition is starting the obvious. No special local meaning. drop it.
+§ work 330d3d9f-345f-4455 2026-10-13 00:03:02Z 18s, 4 calls (ArtifactComments 2, ReadNotifications 1, Bash 1): ReadNotifications; ArtifactComments read; Drop the agent glossary entry from both files; ArtifactComments reply
+§ coordinator 147f3383-6859-44ad 2026-10-13 00:03:22Z after notice
+I've dropped the "agent" entry from the glossary. I'll collect your page comments and publish them together as one version when you say you're done, so the page doesn't reload while you read.
+§ work 1bddc66d-7ad3-4252 2026-10-13 00:03:32Z 6s, 1 call (Bash 1): Commit the glossary change and push to the three branches
+
+§ curator 6af0730a-8b9b-468c 2026-10-13 00:04:27Z page 6e6b8b1c, read 00:04:33Z, at Nine parts | on: curatorPavol Vaskovic. He directs the revival and decides what is committed.
+Is “directs” too pompous?
+§ notice 16bb1b01-cdcf-4214 2026-10-13 00:04:28Z check-in
+§ work 29fc04a2-a3ab-4a7b 2026-10-13 00:04:29Z 23s, 5 calls (ArtifactComments 2, Bash 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; Replace "directs" with "runs" in the curator's gloss; ArtifactComments reply; Commit the wording change and push to the three branches
+§ coordinator 918c9f0e-21e4-4238 2026-10-13 00:04:47Z page 6e6b8b1c
+A little, for a hobby project. I've changed it to the plainer "Person who runs the revival and decides what is committed." It was the only "directs" on the page. It goes live with the next version; say if you'd rather keep "directs".
+§ coordinator 302796a8-345b-4b95 2026-10-13 00:04:55Z after notice
+Yes, a little, for a hobby project. I've changed it to "Person who runs the revival and decides what is committed." It was the only "directs" on the page. It goes live with the next version, unless you'd rather keep "directs".
+
+§ curator bb481fa5-5f60-4a68 2026-10-13 00:06:31Z page 6e6b8b1c, read 00:06:37Z, at Nine parts | on: curatorPavol Vaskovic. He directs the revival and decides what is committed.
+Decides what gets committed isn’t correct. I’m not reading all the code and reviewing each commit!
+§ notice a97752b7-a903-49e4 2026-10-13 00:06:32Z check-in
+§ work 004e529e-72d3-415a 2026-10-13 00:06:33Z 25s, 4 calls (ArtifactComments 2, ReadNotifications 1, Bash 1): ReadNotifications; ArtifactComments read; Check other wording of his role and rewrite the curator's gloss; ArtifactComments reply
+
+§ curator 83aab66d-ea23-40f9 2026-10-13 00:06:53Z page 6e6b8b1c, read 00:07:14Z, at Nine parts | on: curatorPavol Vaskovic. He directs the revival and decides what is committed.
+Runs is imprecise. Can we do better?
+§ work 453af756-88b0-4b95 2026-10-13 00:06:57Z 6s, 1 call (Bash 1): Hold the protocol point, commit and push
+§ coordinator 57d9b340-2c5d-46b2 2026-10-13 00:06:59Z page 6e6b8b1c
+Right, that overstates it. The gloss now reads: "Person who runs the revival. He sets its goals and decides the design questions put to him." Nothing else on the page describes your role that way. The wording came from the protocol's first hard rule, "Pavol decides what gets committed", which says the same wrong thing. I've noted it for the coordinator rewrite, which retires the protocol.
+§ coordinator 98ff26f7-d788-488c 2026-10-13 00:07:06Z after notice
+You're right, that overstated your role. The gloss now reads: "Person who runs the revival. He sets its goals and decides the design questions put to him."
+
+The old wording came from the protocol's first hard rule, "Pavol decides what gets committed", which makes the same mistake. I've put it on the held list for the coordinator rewrite, which retires the protocol.
+§ notice f8c55780-8ecf-45af 2026-10-13 00:07:08Z check-in
+§ work da36c234-a7fd-4d4f 2026-10-13 00:07:10Z 29s, 5 calls (ArtifactComments 3, ReadNotifications 1, Bash 1): ReadNotifications; ArtifactComments read; Rewrite the curator's gloss without "runs", commit and push; ArtifactComments reply x2
+§ coordinator 20995b65-600f-4651 2026-10-13 00:07:40Z page 6e6b8b1c
+On "runs": agreed. The gloss now says what you do, with no verb for the role: "Person who started the revival. He sets its goals and decides the questions of design and method that the agents put to him."
+§ coordinator 775bf683-bbc1-4667 2026-10-13 00:07:42Z after notice
+I agree that "runs" is imprecise. The gloss now says what you do, with no verb for the role: "Person who started the revival. He sets its goals and decides the questions of design and method that the agents put to him."
+§ notice 6e050e55-3422-42f1 2026-10-13 00:08:35Z check-in
+
+§ curator 7a15324c-373d-4c4b 2026-10-13 00:08:35Z page 6e6b8b1c, read 00:08:40Z, at Nine parts | on: curatorPavol Vaskovic. He directs the revival and decides what is committed.
+That’s also not faithful description. :-(
+§ work ebcad7d6-5ccd-4f73 2026-10-13 00:08:37Z 3s, 2 calls (ReadNotifications 1, ArtifactComments 1): ReadNotifications; ArtifactComments read
+§ coordinator 7e428acc-ac2a-4670 2026-10-13 00:08:45Z interim, after notice
+I'm guessing at his role. The original page had no gloss for "curator" at all, which is what his first comment asked to return to. Dropping the entry.
+§ work 78de966b-a554-42e2 2026-10-13 00:08:49Z 10s, 2 calls (Bash 1, ArtifactComments 1): Drop the curator gloss, commit and push; ArtifactComments reply
+§ coordinator 7a763a50-1354-47f4 2026-10-13 00:09:01Z after notice
+Sorry, I kept guessing. The original page had no gloss for "curator", which is what your first comment asked for. So I've dropped the entry, and the word now stands on its own. If you want a definition there, tell me in your own words what you do and I'll use them as they are.
+
+§ curator 38ba7355-2351-469b 2026-10-13 00:22:34Z page b37c5028, read 00:22:48Z, at 1How the revival treats the team's work › text "Why now. The team's work stopped
+This probably didn’t needed to be reworded as for Ryu only. This will be referenced from email which already uses this language. We should go back to previous versions framing, or halfway back. Rewrite should have just updated the revision to reflect what landed in recent batches. Not reframe the document in the emails framing!
+§ notice 95821dda-f8d5-48bf 2026-10-13 00:22:41Z check-in
+§ work b3a2eed9-afd0-4d08 2026-10-13 00:22:44Z 33s, 4 calls (ArtifactComments 2, ReadNotifications 1, Bash 1): ReadNotifications; ArtifactComments read; ArtifactComments reply; Hold the reframing point, commit and push
+§ coordinator ea30bde0-688c-4642 2026-10-13 00:23:21Z after notice
+You're right, and my brief caused it. I told the writer the story had two readers and asked for an opening part on how the revival treats the team's work. So it reframed the whole document in the email's terms, when it should only have brought the story up to date.
+
+Here's my proposal, halfway back:
+- **Framing:** version 15's framing and order, written for you, opening with the exploring era as before.
+- **Kept:** the updates for batches 11 to 13b, the stale points fixed, and the fact-checker's corrections.
+- **Cut:** the "Why now" paragraph and your quotes. The email carries those.
+- **Moved:** the facts about how the work treats the team's code become a short section later on, next to what the revival changed. That covers the history kept, the authorship rebuilt, test first and Appendix I, in the story's own plain voice.
+
+I'm holding this until you're done commenting. Then an Opus writer applies it together with your other comments in one pass.
+§ notice 8dd70287-b16c-451d 2026-10-13 00:24:29Z check-in
+
+§ curator 9084f319-8f20-44c4 2026-10-13 00:24:29Z page 287e515a, read 00:24:34Z, at Custodians, not authors › text "The first principle of the protocol the…"
+This part’s good.  It’s new wording, right? We should keep this
+§ work f481bead-74a6-4a71 2026-10-13 00:24:30Z 9s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator 8ef90cf2-f720-4452 2026-10-13 00:24:42Z after notice
+Yes, it's new in this version. The quoted principle is the protocol's own first line. Holding: it'll be kept word for word, in the later section on how the work treats the team's code.
+§ notice 71f07520-86d5-48fd 2026-10-13 00:25:56Z check-in
+
+§ curator fa5ef462-59fe-4c96 2026-10-13 00:25:56Z page 6c1dc1da, read 00:26:01Z, at The history, kept whole
+If this wasn’t in v15, we should drop it, it’s too much deal and tedious to read
+§ work 859ee857-49ce-44c8 2026-10-13 00:25:58Z 8s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator ce20afac-c11c-4dea 2026-10-13 00:26:07Z after notice
+Noted: "The history, kept whole" is new, not from version 15, so it goes. Holding.
+
+§ curator 001913ca-2f37-4133 2026-10-13 00:27:30Z page c2357ac6, read 00:27:36Z, at Where the editing began | on: Before the tag, 28 commits touched the team's code, library or specification. 21 of them only moved the tree onto current Java and Scala: the build, its tools, and the JDK's own fork/join pool in place of the old copy. The other 7 correct t
+This describes modernization. I don’t travel the v15 details, but I guess we had that much more concise.
+§ notice 650f4506-c25c-46fe 2026-10-13 00:27:31Z check-in
+§ work be4255d5-e5ec-4aea 2026-10-13 00:27:32Z 9s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator 48f3a190-52c5-4b6e 2026-10-13 00:27:44Z after notice
+Noted. Version 15 said it in one line in the exploring era, and that line is still in part 2: the build moved to current Java and Scala, and those 21 commits change nothing a Fortress programmer sees. This paragraph repeats it at length, so it goes. Holding.
+
+§ curator 6c42b6db-24e7-4f21 2026-10-13 00:28:54Z typed
+I’m not reading it further. It needs the rewrite halfway back. Can you point to the strongest additions that are worth keeping given my desired framing?
+§ coordinator 4415d5c5-09b9-4fa8 2026-10-13 00:29:31Z interim
+Here are the additions worth keeping in your framing, strongest first. The rest goes back to version 15 or is cut.
+- **The update itself.** The new part on batches 11 to 13b covers what changed, what it moved, the new workflow measured, and what's left. The new part after it covers the process study's close and the coordinator rewrite. This is exactly "what landed".
+- **The fact-checker's corrections throughout.** The compiler library's flat number types are now credited from git. The 2009 overloading sentence is dated exactly. Numbers that were stale or wrong are fixed.
+- **"Custodians, not authors"**, word for word as you marked it. With it goes one short paragraph on how the specification is changed: the team's sources are reconciled, the later work leads, the specification follows what's built, and Appendix I keeps each original with its reason. It also adds that no team test or demo was deleted, and that 43 were edited, each with a reason. All of this becomes one short section next to what the revival changed, not the opening.
+- **The "three sources that disagree" opening of the resolutions part,** with the number-types example and its git-checked history.
+- **One new bullet in the record-growth part:** since the rewrite, the ledger grows less per batch, FACTS grows back, and PLAN never got the new form.
+
+Cut: the "Why now" paragraph and your quotes, "The history, kept whole", "Where the editing began", the long test-first section, and the separate "Where the revival changed the team's own text" section, whose one useful line is folded in above.
+
+I'm launching the Opus writer on this now, since you've asked for the rewrite. It starts from version 15 and keeps your earlier fixes, the curator unnamed and no "agent" entry. I'll publish when it's back and you can read it in the morning.
+§ work 2077c6a6-e3c6-45cd 2026-10-13 00:29:48Z 20s, 4 calls (Bash 2, Agent 1, send_later 1): Agent general-purpose opus: Rewrite revival story halfway back; Read the clock; Update the boot note's state paragraph, commit and push; send_later 45
+§ coordinator 0334ffba-fbda-4293 2026-10-13 00:30:11Z
+The Opus writer is running on the halfway-back revision with that keep-list. I'll check it, push and publish it to the same page, and reply on your open threads. A check-in is armed for 01:15 UTC, 03:15 your time, in case the writer runs long.
+
+§ curator 61cac9a4-6224-4d67 2026-10-13 00:31:13Z typed
+> process study's close and the coordinator rewrite.
+
+This wasn’t in v15, because it has nothing to do with Fortress as a language. Nothing about improving the agentic coding has place here!
+§ work 7cdc9885-39bf-487c 2026-10-13 00:31:24Z 14s, 2 calls (SendMessage 1, Bash 1): SendMessage a982ffd842acac7f9: Drop the process-study and coordinator part; Record the scope change in the boot note, commit and push
+§ coordinator 70bfa5b9-8ed4-4b67 2026-10-13 00:31:42Z
+You're right. I've told the writer, mid-run, to drop the whole part on the process study's close and the coordinator rewrite. The batches part loses its workflow measures, and the new record-growth bullet goes too. The batches part keeps only what changed in Fortress, what it moved and what's left.
+
+One thing to decide: version 15 itself has two process parts, on how the record grew and on the skills and the process from 4 to 8 October. I've told the writer to keep them as version 15 had them, with only stale facts corrected. Should they go too, by the same rule?
+
+§ curator 61dee98a-33dd-4915 2026-10-13 00:33:07Z typed
+Remove them as well. Focus on Fortress revival as the title says.
+§ work e38a1525-987b-442d 2026-10-13 00:33:19Z 11s, 2 calls (SendMessage 1, Bash 1): SendMessage a982ffd842acac7f9: Remove all process parts, Fortress only; Record the narrowed scope in the boot note, commit and push
+§ coordinator 1993b2e3-d67f-400f 2026-10-13 00:33:33Z
+Done. I've told the writer to remove both parts, and the record-growth chart goes with them. Under the same rule, the token spend and the September post-mortem on committed records go from the batches part too. "How a batch works" shrinks to a sentence or two: the work landed in numbered batches, each only after the team's suites passed. What stays is the language, the library, the specification, the tests, the microGPT ports and the gap ledger.
+
+§ curator e5066f45-0a4d-4c4f 2026-10-13 00:33:57Z typed
+Main problem with the lasted version was expansion in didn’t ask for, resulting in TL;DR slop.
+§ work 60d3f4bc-d1ba-443a 2026-10-13 00:34:07Z 10s, 2 calls (SendMessage 1, Bash 1): SendMessage a982ffd842acac7f9: Length cap: no expansion beyond version 15; Hold the expansion lesson, commit and push
+§ coordinator b937f658-48ec-4329 2026-10-13 00:34:20Z
+Understood. That was my brief again: it asked for additions and set no length. I've sent the writer a hard cap:
+- **Parts kept from version 15** stay no longer than they were. Stale facts are corrected in place, without adding sentences.
+- **The batches 11 to 13b part** gets about ten bullets at most. Each one is a change a Fortress programmer would notice, or a number that moved.
+- **The section on the team's code** is "Custodians, not authors" plus at most three sentences.
+- **The whole page** must come out clearly shorter than version 15.
+
+I've also put the lesson on the held list for the coordinator rewrite: a brief for an update caps its length against the version before.
+
+§ curator ea27187c-92cb-40b5 2026-10-13 00:34:57Z typed
+W8. Let me check v15 first … I am confusing myself
+§ coordinator 71652f1e-0c9a-4763 2026-10-13 00:35:05Z
+Take your time. The writer keeps working, but nothing it produces gets published or pushed until you say so.
+
+Version 15 is in the page's version history, at the same link: https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5. Its six parts were:
+1. The start and the exploring era.
+2. The unsealed tree and the batches.
+3. How the record grew.
+4. Since 10-04: the skills, the process and the climb.
+5. What the revival changed in Fortress itself.
+6. The original Fortress and the revival's resolutions.
+
+§ curator ed4e9b0e-9c02-4252 2026-10-13 00:37:15Z typed
+Keep v 15 scope and content with update up to batch 13, plus corrections and approved additions. No mention of coordinator skill required.
+§ work 0f4e43d5-bfba-4548 2026-10-13 00:37:31Z 13s, 2 calls (SendMessage 1, Bash 1): SendMessage a982ffd842acac7f9: Final scope: v15's six parts, updated; Record the final scope in the boot note, commit and push
+§ coordinator f102d1e0-cc0c-45cb 2026-10-13 00:37:47Z
+Clear, and I've sent the writer that as its final scope:
+- **Kept:** version 15's six parts, its scope and content, including the record-growth and the skills-and-process parts.
+- **Updated:** everything is brought up to batch 13, inside those parts, with no new part.
+- **Corrected:** the fact-checker's corrections are applied wherever the same fact appears.
+- **Added:** "Custodians, not authors" with at most three sentences, plus the resolutions part's three-sources opening and the number-types example.
+- **Left out:** nothing on the process study's close or the coordinator skill.
+- **Length:** no part longer than in version 15.
+
+I'll check the length against version 15 before I publish.
+
+§ curator 53b52c36-e035-460d 2026-10-13 00:39:37Z typed
+In the meantime, let’s try tightening the email draft
+§ coordinator 93e1d24a-ac59-432f 2026-10-13 00:39:58Z
+Here's a tighter version, about 330 words against about 470. It keeps every point and link, but says each once.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project's benchmark suite and [how it measures performance](https://forums.swift.org/t/towards-robust-performance-measurement/11490), from 2017 to 2020.
+>
+> I learned about Fortress from Guy Steele's JuliaCon 2016 keynote, "Fortress Features and Lessons Learned". This summer I wanted to see whether its mathematical notation could help me understand how large language models work, and how well those models work in a language they were not heavily pretrained on. So I set out to write Karpathy's [microGPT](https://karpathy.github.io/2026/02/12/microgpt/) in Fortress. It's a hobby and a learning exercise, equal parts about Fortress and agentic coding, done in my spare time with Claude. Its one goal is a working compiler, so that microGPT runs compiled.
+>
+> The work is public at https://github.com/palimondo/fortress. The team's last source tree builds and runs again on today's Java, with the team's suites passing. The [README](https://github.com/palimondo/fortress/blob/main/README.md) introduces the language and the team. I reconstructed [who wrote what](https://github.com/palimondo/fortress/blob/main/research/authorship.md) from the history, which is how I know that much of the code I'm working in is yours. The repository isn't an official continuation and doesn't speak for the team.
+>
+> I try to be a custodian of the team's language, not its author. Most of the work is reconciling the specification, the interpreter, the compiler and the type papers where they disagree. Where the team's later work departs from the original specification, I follow the later work. The specification is then updated to match, with the original text and the reason kept in an appendix. That's how your POPL 2019 paper came in: its rule for a type parameter that the arguments don't fix is now in the type checker and the specification. A longer account is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md). On the side, I also [tested](https://github.com/palimondo/fortress/blob/main/explorations/apl/README.md) how far the syntax-extension mechanism you worked on can carry APL, as far as writing microGPT's model in APL inside Fortress.
+>
+> The extended report would let me check my reading of the paper's proofs. Could it be made public? Everything in the repository is public, and I'd like to cite and use the proofs there. If not, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+What I cut:
+- The list of which parts of the code are hers. "Much of the code I'm working in is yours" plus the authorship link carries it.
+- The exclusion-rule backstory for how the POPL paper came in.
+- A few repeated phrases.
+
+What I added: "custodian of the team's language, not its author", from the principle you marked to keep on the page. It says in one line what the paragraph argues.
+
+§ curator 3b2cc534-2683-4c82 2026-10-13 00:41:43Z typed
+Drop the APL sentence, keep the rest, of it is mentioned at least badly within the artifact
+§ coordinator 60fb7e42-55ee-4f0c 2026-10-13 00:41:50Z
+The story does mention it. The exploring-era part has the APL side quest in one line: APL notation turned into Fortress code by a grammar extension, then microGPT written in it. That line came from version 15 and stays in the revision. So the sentence comes out of the letter, and the custodian paragraph now ends with the link to the story:
+
+> I try to be a custodian of the team's language, not its author. Most of the work is reconciling the specification, the interpreter, the compiler and the type papers where they disagree. Where the team's later work departs from the original specification, I follow the later work. The specification is then updated to match, with the original text and the reason kept in an appendix. That's how your POPL 2019 paper came in: its rule for a type parameter that the arguments don't fix is now in the type checker and the specification. A longer account is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md).
+
+The rest of the letter is unchanged.
+
+§ curator 58d2c3d9-6015-42fe 2026-10-13 00:44:05Z typed
+> So I set out to write Karpathy's microGPT in Fortress. 
+
+I dislike this language, I wrote nothing Claude did. I can’t claim credit for writing.
+§ coordinator 64e7927a-190c-4cca 2026-10-13 00:44:24Z
+You're right. I've rewritten every sentence that claimed the work as yours. It now says once that Claude does the writing, and the rest describes what the revival does.
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project's benchmark suite and [how it measures performance](https://forums.swift.org/t/towards-robust-performance-measurement/11490), from 2017 to 2020.
+>
+> I learned about Fortress from Guy Steele's JuliaCon 2016 keynote, "Fortress Features and Lessons Learned". This summer I wanted to see whether its mathematical notation could help me understand how large language models work, and how well those models work in a language they were not heavily pretrained on. So I asked Claude to port Karpathy's [microGPT](https://karpathy.github.io/2026/02/12/microgpt/) to Fortress. It grew into a hobby and a learning exercise in my spare time, equal parts about Fortress and agentic coding. Claude writes all of the code and the documents. The one goal is a working compiler, so that microGPT runs compiled.
+>
+> The work is public at https://github.com/palimondo/fortress. The team's last source tree builds and runs again on today's Java, with the team's suites passing. The [README](https://github.com/palimondo/fortress/blob/main/README.md) introduces the language and the team. [Who wrote what](https://github.com/palimondo/fortress/blob/main/research/authorship.md) was reconstructed from the history, which is how I know that much of the code the revival works in is yours. The repository isn't an official continuation and doesn't speak for the team.
+>
+> The revival's first principle is to be a custodian of the team's language, not its author. Most of the work is reconciling the specification, the interpreter, the compiler and the type papers where they disagree. Where the team's later work departs from the original specification, the revival follows the later work. The specification is then updated to match, with the original text and the reason kept in an appendix. That's how your POPL 2019 paper came in: its rule for a type parameter that the arguments don't fix is now in the type checker and the specification. A longer account is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md).
+>
+> The extended report would let me check my reading of the paper's proofs. Could it be made public? Everything in the repository is public, and I'd like to cite and use the proofs there. If not, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+The sentences that changed:
+- "So I set out to write microGPT" became "So I asked Claude to port microGPT".
+- "Claude writes all of the code and the documents" is new.
+- "I reconstructed who wrote what" became passive.
+- "I follow the later work" became "the revival follows".
+- "I try to be a custodian" became the revival's first principle, which is what the protocol states.
+
+§ curator 170f2ec2-9581-4705 2026-10-13 00:46:41Z typed
+> I learned about Fortress from Guy Steele's JuliaCon 2016 keynote, "Fortress Features and Lessons Learned". 
+
+Actually the more memorable for me was the Four solutions talk. But let’s tighten this, using our earliest wording, just talks, no specifics
+§ coordinator b63b1f70-1784-4510 2026-10-13 00:46:45Z
+The sentence goes back to the earliest wording, with no titles:
+
+> I learned about Fortress from Guy Steele's talks in 2016.
+
+One date check: the record has "Four Solutions to a Trivial Problem" as a Google Tech Talk recorded on 1 December 2015. If that's the one you remember best, "in 2016" would be off. "From Guy Steele's talks", with no year, is safe either way.
+
+§ curator e1f37555-16be-4242 2026-10-13 00:49:22Z typed
+> The team's last source tree builds and runs again on today's Java, with the team's suites passing. 
+
+Clumsy. Duplication. Suits => test suites!
+§ coordinator d4d2772c-78c5-422a 2026-10-13 00:49:26Z
+The sentence now reads:
+
+> The team's last source tree builds and runs again on current Java, and its test suites pass.
+
+§ curator a993597d-7d5d-4d36 2026-10-13 00:49:58Z typed
+You stopped Scala mention. Bring it back.
+§ coordinator 6c3fb318-106f-443a 2026-10-13 00:50:02Z
+With Scala back in:
+
+> The team's last source tree builds and runs again on current Java and Scala, and its test suites pass.
+§ notice eb3a5799-1824-4397 2026-10-13 00:51:23Z Agent "Rewrite revival story halfway back" finished
+§ report cbce6135-f1a5-4c74 2026-10-13 00:51:23Z from a982ffd842acac7f9: The revision is written and committed as `57fa12360`; not pushed or published. It follows the curator's final scope (your last message) and comes to 43.4K of HT
+§ coordinator 4ccb4bb2-b27d-492c 2026-10-13 00:51:27Z interim, after notice
+The writer's back. Its revision is 43.4K, against version 15's 43.5K. Checking it before I publish: the scope rules first, then a full read.
+§ work 16816b50-1c75-422f 2026-10-13 00:51:31Z 47s, 12 calls (ArtifactComments 5, Read 3, Bash 2, Artifact 1, delete_trigger 1): Check the revision's size and scope rules; Read revival-page/page.html x3; Push the revision to the three branches; The Fortress revival from 2026-08-19 to 10-10 in plain words: the exploring era, the batches, the record, and what the revival changed in Fortress.; delete_trigger; ArtifactComments reply x5
+§ coordinator da555c49-0e51-4a57 2026-10-13 00:52:21Z interim, after notice
+Version 19 is published and pushed. One closing reply on your main thread, then the boot note.
+§ work 47999cda-3089-431f 2026-10-13 00:52:23Z 13s, 2 calls (ArtifactComments 1, Bash 1): ArtifactComments reply; Update the boot note, commit and push
+
+§ curator a5dd38b3-7d27-4184 2026-10-13 00:52:44Z typed, read 00:52:50Z
+> Most of the work is reconciling the specification, the interpreter, the compiler and the type papers where they disagree. 
+
+Library is missing from this list. 
+
+Is the decision to drop compiler’s library and interpreter’s in the storage or should we mention it here?
+§ coordinator 3a1727e2-41ab-4bf7 2026-10-13 00:52:46Z after notice
+Version 19 of the revival story is published and pushed. Its GitHub file, the one the letter links to, now has the same text.
+- **Shape:** version 15's six parts, scope and voice, brought up to batch 13 and its follow-up, 13b, inside those parts. It's 43.4K against version 15's 43.5K.
+- **Your comments:** all applied. Your name, the opening part, "Why now" and the coordinator material are all gone. "Custodians, not authors" now opens the resolutions part.
+- **Kept from the rejected update:** the fact-checker's corrections, including the git-checked history of the number types.
+
+The letter with all of tonight's edits:
+
+> Dear Prof. Ryu,
+>
+> Thank you for your reply.
+>
+> I'm a software engineer from Košice, Slovakia, with twenty years in the field. I'm not a language researcher. My closest earlier work was on the Swift project's benchmark suite and [how it measures performance](https://forums.swift.org/t/towards-robust-performance-measurement/11490), from 2017 to 2020.
+>
+> I learned about Fortress from Guy Steele's talks. This summer I wanted to see whether its mathematical notation could help me understand how large language models work, and how well those models work in a language they were not heavily pretrained on. So I asked Claude to port Karpathy's [microGPT](https://karpathy.github.io/2026/02/12/microgpt/) to Fortress. It grew into a hobby and a learning exercise in my spare time, equal parts about Fortress and agentic coding. Claude writes all of the code and the documents. The one goal is a working compiler, so that microGPT runs compiled.
+>
+> The work is public at https://github.com/palimondo/fortress. The team's last source tree builds and runs again on current Java and Scala, and its test suites pass. The [README](https://github.com/palimondo/fortress/blob/main/README.md) introduces the language and the team. [Who wrote what](https://github.com/palimondo/fortress/blob/main/research/authorship.md) was reconstructed from the history, which is how I know that much of the code the revival works in is yours. The repository isn't an official continuation and doesn't speak for the team.
+>
+> The revival's first principle is to be a custodian of the team's language, not its author. Most of the work is reconciling the specification, the interpreter, the compiler and the type papers where they disagree. Where the team's later work departs from the original specification, the revival follows the later work. The specification is then updated to match, with the original text and the reason kept in an appendix. That's how your POPL 2019 paper came in: its rule for a type parameter that the arguments don't fix is now in the type checker and the specification. A longer account is [here](https://github.com/palimondo/fortress/blob/main/explorations/coordinator/process-engineering/revival-story.md).
+>
+> The extended report would let me check my reading of the paper's proofs. Could it be made public? Everything in the repository is public, and I'd like to cite and use the proofs there. If not, I'd keep the copy for my own use.
+>
+> Best regards,
+> Pavol Vaskovic
+
+The two lessons from the story are on the held list for the coordinator rewrite. An update brief must not reframe the document, and it must cap length against the version before.
+§ work 606e088d-f8e3-4140 2026-10-13 00:53:04Z 3s, 2 calls (Bash 2): Find the team's comment on the split and the story's line on one library; Read the team's comment on the compiler's separate library

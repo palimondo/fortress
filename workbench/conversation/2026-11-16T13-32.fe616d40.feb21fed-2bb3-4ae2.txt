@@ -1,0 +1,382 @@
+§ curator 8fab5034-01dc-4001 2026-11-16 13:30:26Z typed, read 13:32:06Z
+Boot light
+§ context feb21fed-2bb3-4ae2 2026-11-16 13:32:06Z of session fe616d40, opened by a compaction by the curator
+§ work 40c8df5f-4c80-4829 2026-11-16 13:32:12Z 21s, 8 calls (Bash 3, Read 3, Skill 2): Check the serving model, the clock, and the tree's state; Skill fortress-repo; Skill coordinator; Check the transcript backup and find the sections of PLAN and the held list; Read coordinator/BOOT.md [25K result]; Read .claude/skills/coordinator/references/delegating.md; Read PLAN's first section and list the held list's newest headings; Read coordinator/HELD.md [25K result]
+
+§ curator 276c9297-0365-4055 2026-11-16 13:32:34Z typed, read 13:34:20Z
+Analysis runs on Fable.
+§ work 4ade66c0-03b9-41a7 2026-11-16 13:33:03Z 8s, 3 calls (Bash 2, Read 1): Measure the context after the light boot, and check the machine's start and the push state; Read coordinator/curator-profile/PROFILE.md; Find the times of his last three chat messages in the transcript
+§ coordinator 272e24aa-29b9-42a8 2026-11-16 13:33:15Z interim
+Light boot is done; I'm writing your last three messages into the held list and the boot note, then I'll report.
+§ work e73ac852-7f4e-4412 2026-11-16 13:33:23Z 40s, 6 calls (Edit 4, Bash 2): Edit coordinator/HELD.md; Edit coordinator/BOOT.md x3; Commit the held list and the boot note by name and push to the three refs; Correct three time marks in the boot note, commit and push
+§ coordinator 63594c8b-94c2-468d 2026-11-16 13:34:16Z
+The light boot is done. The context is at 179K. It was 130K after the compaction, so this boot cost about 50K, against about 430K for the full one.
+
+My picture, for you to correct:
+
+- **Goal:** microGPT compiled to JVM bytecode and fast. Your immediate goal, in your words of today, is a jar that runs on the JVM.
+- **Where the work stands:** climb batch 32 landed today with a green gate. What remains is the switch-over, the move of the compiled path onto the interpreter's library. Before it, the five number types merge with their objects, as you decided today. No batch holds that merge yet.
+- **Your condition:** no batch starts before the post-mortem of 16 November is dealt with as an update of the `coordinator` skill.
+- **Running now:** one worker brings the revival's specification in line with the tree: chapter 2, the preface and the nine faults. When it ends, I check its work and send you the page's link.
+- **The answers page:** your reading is closed and all threads are resolved. I keep it as the one page for your specification notes unless you say "delete".
+
+One question is still open from before the compaction: which model runs the post-mortem's analysis?
+
+1. Opus 5.5. It is independent of the model under review, and it spends from the all-models quota.
+2. Fable 5.2, by your budget rule. It then judges itself.
+
+I recommend 1.
+§ work 951018a8-c297-462e 2026-11-16 13:34:30Z 1m03s, 4 calls (Read 2, Bash 1, Write 1): Size the analysis part and the post-mortem's work order, and read the clock; Read .claude/skills/coordinator/references/analysis.md; Read coordinator/postmortem-2026-11-16-light-boot/README.md; Write batch32/postmortem-analysis-brief.md
+§ coordinator e690e3a5-c88a-4fbb 2026-11-16 13:35:36Z interim
+Brief written; launching the analysis worker on Fable now.
+§ work 91c0c3b6-3bf1-4ae8 2026-11-16 13:35:39Z 32s, 6 calls (Edit 3, Bash 2, Agent 1): Agent general-purpose fable: Worker: post-mortem analysis of 2026-11-16; Read the clock; Edit coordinator/BOOT.md x2; Edit coordinator/HELD.md; Commit the held list and the boot note by name and push
+§ coordinator 9fbcf996-3afe-4f72 2026-11-16 13:36:18Z
+The analysis worker runs on Fable, in the background.
+
+It answers seven questions from the transcripts:
+
+- **Parts loaded:** was a skill part in context when its work began? Counted for each model that coordinated: Opus 5.5, Fable 5.1 and Fable 5.2.
+- **Record searched:** how often a search came before a claim, after a light boot and after a full boot.
+- **Your corrections:** how many per 100 of your messages, by model and by kind. This tests your judgement that Fable 5.2 feels like a regression.
+- **Why a rule in context was not followed:** what the compaction's summary and the boot note said that night.
+- **Your question on briefs:** whether a brief that names skill parts stops a worker from loading the parts that its task needs.
+- **What has worked:** whether the reminder hook of 10 November made its kind of error rarer, and which failures a check at the moment of the act could catch.
+- **The boot's cost:** by step, with the options for its default.
+
+Two limits I set, since Fable 5.2 judges itself here:
+
+- It commits the script behind every count, so that another model or you can run it again.
+- It gives no recommendation on which model coordinates. It sets out what the counts show and how far they carry.
+
+It writes no skill text. When it hands back, I check its main counts and send you the findings with the report's link.
+
+The specification worker still runs.
+§ notice 0fdfe25a-6928-4a2f 2026-11-16 13:43:41Z Agent "Worker: the specification in line with the tree" finished
+§ report bf6f731f-f906-4e56 2026-11-16 13:43:41Z from a549baafdd7c2cf6e: 1. **The nine faults, now.** (1–3) `run` and `args` in 2.1, 2.2 and the two typed examples: gone; `run(): ()` takes no parameter everywhere. (4) One component o
+§ work fb82942b-6c8c-43ba 2026-11-16 13:43:51Z 31s, 4 calls (Bash 4): Check the worker's commits: which paths changed, that no Working Draft page changed, and row 1034; Print the revised chapter 2 page as plain text, bounded; Check that the published pages hold the new chapter 2 and the repaired preface sentence; Rewrite the boot note's paragraph on the specification worker, commit and push
+§ coordinator 3c334591-a3b8-432e 2026-11-16 13:44:32Z after notice
+The specification worker is done. The revival's edition now describes the tree as it is.
+
+Read it here: https://palimondo.github.io/fortress/specification/revival/overview.html
+
+**Chapter 2, sections 2.1 to 2.3, is rewritten.** The worker made a fresh checkout, followed only the chapter's text, and pasted each output from that run. The steps, in order:
+
+- Build: three `export` lines and `ant compileAll`, 50 seconds.
+- Run under the interpreter: `fortress HelloWorld.fss` prints "Hello, world!".
+- Compile the library once: five `fortress compile` commands, about two minutes.
+- Compile and run: `fortress compile HelloWorld.fss`, then `fortress run HelloWorld`.
+- A program in two files: an api `Zeepf`, a component `Zeepf` and a component `Blargh` that imports it, then `fortress link Blargh.fss` and `fortress run Blargh`.
+- Generate an api from a component: `fortress api Zeepf.fss`.
+
+**The other faults:**
+
+- `run` takes no `args` anywhere.
+- The chapter says "file extension", not "suffix". It states once that one file holds one component of the file's name, with the message that the tree prints when they differ.
+- `upgrade`, `remove` and the other commands that the tree lacks are out.
+- The preface's broken sentence is repaired. In its list of features not yet supported, each item that works in part now names the part that doesn't.
+- Section 1.1 now says that variable-size argument lists work under the interpreter only, and that keyword parameters aren't built.
+- The components chapter keeps the team's text word for word. One short note at its head says which operations are built.
+
+The Working Draft's original text of the three sections is kept whole in Appendix I, with the `link` line that the team's splice had lost.
+
+**What I checked:** no page of the Working Draft's edition changed, so your notes stay on their paragraphs. The published pages hold the new text. I read the new chapter 2 once, and it is plain and short.
+
+One defect is new in the gap ledger: `fortress api` prints the api and writes a file only with `-out`, where the team's text says that it writes the file.
+
+The post-mortem's analysis worker still runs.
+§ notice e3bde177-3685-4229 2026-11-16 14:17:33Z Agent "Worker: post-mortem analysis of 2026-11-16" finished
+§ report 24d48272-248a-4a0d 2026-11-16 14:17:33Z from ac6fc9597d5a1fc46: REPORT (the post-mortem analysis of 2026-11-16) 1. Q1, loading the parts: no model loaded a part reliably when its work began. Part in context at the first act 
+§ work a58b68ba-dbb1-4953 2026-11-16 14:17:50Z 48s, 4 calls (Bash 4): Extract the analysis text from the worker's hand-back into its file without printing it, and list its scripts; Run the analysis's scripts for the parts loaded and his corrections, output bounded; Run the boot-cost, hook and search scripts, bounded, and check the boot note's line that the analysis cites; Size the record part and list its rules on INDEX
+§ coordinator 44bb5245-c91b-4834 2026-11-16 14:18:41Z interim, after notice
+The analysis is back and its main counts match its scripts; I'm filing the report now, then I'll send you the findings.
+§ work 3e0a38da-5ea7-4485 2026-11-16 14:18:42Z 1m00s, 3 calls (Bash 2, Read 1): Read .claude/skills/coordinator/references/record.md; Add the INDEX line, check INDEX, commit the analysis by name and push; Rewrite three paragraphs of the boot note for the analysis's end, commit and push
+§ coordinator 6f3d05db-2fb7-4559 2026-11-16 14:19:59Z after notice
+The analysis is done. Report, with a summary for you at its head: https://github.com/palimondo/fortress/blob/main/explorations/coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+
+Every count has its script committed. I ran five of them and found the report's main counts in their output. One limit stands: Fable 5.2 counted itself, and it also read and sorted your corrections.
+
+**What it found**
+
+- **Loading the parts.** A part is a skill file for one kind of work, such as the one on the record. No model loaded parts reliably when the work began. In context at the first act after a compaction: Opus 5.5 in 33 of 192 cases, Fable 5.1 in 24 of 101, Fable 5.2 in 15 of 46. Fable 5.2 did not stop loading them. All three load them rarely.
+- **What does get loaded** is what a fixed step names. The boot has named the delegating part since 2 November: before that it was loaded in 12 of 28 cases, since then in 22 of 25. The hook at a compaction asks for both skills: 41 of 41 boots.
+- **Why that night.** The rule was in context. But my boot note listed what the light boot reads and named two parts. I read those two and stopped. My own guess about the summary was wrong.
+- **Searching the record.** Fable 5.2 searched in 33 of 100 exchanges, Opus 5.5 in 31, Fable 5.1 in 16. That night I had searched in 4 of the 7 cases, in the wrong place or not far enough.
+- **Your corrections of conduct,** per 100 of your messages: Fable 5.1 12, Opus 5.5 18, Fable 5.2 18. Of Fable 5.2's 23, 19 fell on 16 November. Before that day it had the lowest rate. The samples of Opus 5.5 and Fable 5.2 are thin.
+- **The light boot has a price.** Corrections that a search would have settled came 4.8 times per 100 of your messages when FACTS and POSITIONS were unread, and 1.0 times when they were read.
+- **Your question on briefs:** your suspicion holds in part. A brief that names parts holds the worker to them. A worker left alone reads under half of what it needs.
+- **The reminder hook of 10 November** fired 116 times in six days and shows no effect. It asks for a judgement at every write.
+- **Stricter wording:** the evidence is against it. The rule has stood unchanged since 13 October under three models, with the same result.
+
+**Your decisions follow from it, one per message. The first: do I build the mechanisms that the evidence supports?**
+
+1. All four, with no rule reworded:
+   - a hook that names the part to load at the first act of its kind after a compaction;
+   - the reminder hook cut down to the held list and POSITIONS, with one act named: your decision goes into POSITIONS in the next commit;
+   - a hook at a batch launch that shows the chat message that the tool relays to every agent;
+   - a hook at a push that prints the commits it carries.
+2. Only the first one, which addresses that night.
+
+None of the four prints anything to you. My own check on the first hook: under Fable 5.2 it would have fired once in 9 boots for record edits, launches and batch steps, and about three times a boot for commits, check-ins and queries.
+
+I've already changed my boot note: it no longer lists what a boot reads, and it names the parts for the work in flight.
+
+I recommend 1. After it come the boot's default, then the model, which is yours.
+
+§ curator 091734cc-fc8a-4aa8 2026-11-16 15:30:33Z typed
+On the rewrite of the Chapter 2 of specification, I don't know what the writer was thinking, but you went too far. You spilled out all the guts on the floor, and it's an ugly scene. There shouldn't be mentions of running Ant and building the library from source. This is still the language specification that should describe running Fortress, not compiling the project in the repo. Also, whose idea was it to have APIs named Zeep and Blarg? Like, was that original specification? Like, I haven't read it before, and it looks again ugly as hell. Like, what the actual fuck were you thinking?
+§ work f9d2b84b-3e57-493b 2026-11-16 15:31:03Z 46s, 3 calls (Bash 3): Check where the example names come from, what the team's chapter says of installing, and what the README holds; Find when the example names first appear, and what the README says on building and the library's compile; List where the specification's other chapters use the example names
+§ coordinator cd142f50-b23e-491e 2026-11-16 15:31:55Z interim
+I checked where the names come from; now I'm briefing a worker to cut the build steps out of chapter 2.
+§ work 64de9e65-fe25-4232 2026-11-16 15:32:13Z 2s, 2 calls (Write 1, Agent 1): Write batch32/spec-ch2-cut-brief.md; Agent general-purpose fable: Worker: chapter 2 without the build
+§ coordinator d19dfb0e-9952-4b4c 2026-11-16 15:32:19Z interim
+Now the record: held list and boot note.
+§ work 9414708e-70a5-4c00 2026-11-16 15:32:31Z 3s, 1 call (Bash 1): Write his words on chapter 2 to the held list and the worker to the boot note, commit and push
+§ coordinator f5d2b4ea-d219-4fe7 2026-11-16 15:32:48Z
+That was my error, not the writer's. My brief told it to put the build and the library's compile into the chapter. I read your "if I download this, it should work out of the box" as "starting from a clone". A language specification describes running Fortress, and the build belongs in the repository's README, which already has it.
+
+**What I'm doing now.** A worker takes out of chapter 2:
+
+- the section on building the implementation, with Java, Ant and the `export` lines;
+- the five commands that compile the library;
+- the section on the caches and their folders.
+
+At most one sentence stays in their place: the chapter assumes an installed implementation, and the README says how to build one. What stays is how to run a program: under the interpreter, compiled, linked with an api, and the api command. I'll send the link when it's done.
+
+**The names are the team's.** `Zeepf` and `Blargh`, with `Ralph` and `Gary`, are in the Working Draft's chapter 2, and they were already there in the alpha edition of 2006. The rewrite kept the first two and dropped the other two. I can't say who coined them. They occur in no other chapter.
+
+**One question: do the names change in the revised edition?**
+
+1. Plain names: the api and its component become `Messages`, the program becomes `Main`. The team's names stay in Appendix I, in the original text.
+2. The team's names stay, as in the Working Draft.
+
+I recommend 1. These sections are already rewritten, and the names are used nowhere else.
+
+Your answer on the post-mortem's mechanisms is still open. It can wait for this.
+
+§ curator f0fc16dd-4fba-4f39 2026-11-16 15:35:12Z typed
+Try again presenting the results of the analysis. Go to register of ASD-STE100.
+§ coordinator b57b31b8-2abe-4513 2026-11-16 15:36:00Z
+**The analysis of the night of 16 November**
+
+A worker counted events in the transcripts of this session. The worker ran on Fable 5.2. Each count has a script in the repository. I ran five of the scripts, and their output agrees with the report.
+
+The report: https://github.com/palimondo/fortress/blob/main/explorations/coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md
+
+**Three terms**
+
+- A part is one file of a skill. Each part gives the rules for one type of work. For example, one part gives the rules for the record.
+- A boot is the reading that the coordinator does after a compaction.
+- A hook is a script that Claude Code runs automatically at a set event.
+
+**Result 1. No model loads the parts reliably.**
+
+The skill tells the coordinator to load a part before it starts that type of work. The worker found the first time that each type of work occurred after each compaction. It counted how many times the correct part was loaded at that moment.
+
+- Opus 5.5: 33 times in 192.
+- Fable 5.1: 24 times in 101.
+- Fable 5.2: 15 times in 46.
+
+Fable 5.2 did not stop loading the parts. All three models load them in less than half of the cases.
+
+**Result 2. A fixed step works. A general rule does not.**
+
+- On 2 November the boot got a step that names one part, the part about workers. Before that step, the coordinator loaded the part 12 times in 28. After it, 22 times in 25.
+- A hook tells the coordinator to load the two skills after each compaction. The coordinator did this 41 times in 41.
+- The general rule "load a part when you start its work" has not changed since 13 October. The result was the same with three models.
+
+**Result 3. The cause on that night.**
+
+The general rule was in the context. The boot note also contained a list of the files to read after the compaction. That list named two parts. The coordinator read those two parts and stopped. The specific list won against the general rule.
+
+**Result 4. Fable 5.2 does not search the record less.**
+
+The worker counted the replies to your messages that contain a search of FACTS, POSITIONS or INDEX.
+
+- Fable 5.2: 33 replies in 100.
+- Opus 5.5: 31 in 100.
+- Fable 5.1: 16 in 100.
+
+On that night you corrected seven statements that a search could prevent. In four of them the coordinator did search, but in the wrong file or not far enough. The fault was the quality of the search, not the number of searches.
+
+**Result 5. Your corrections.**
+
+The worker read your messages from 28 October to 16 November. It counted the messages that correct the conduct of the coordinator.
+
+- Fable 5.1: 12 corrections in each 100 of your messages (49 in 404).
+- Opus 5.5: 18 in each 100 (13 in 74).
+- Fable 5.2: 18 in each 100 (23 in 127).
+
+19 of the 23 corrections of Fable 5.2 occurred on 16 November. Before that day its rate was 5 in each 100, the lowest of the three. The samples for Opus 5.5 and Fable 5.2 are small.
+
+Two limits apply. Fable 5.2 decided which messages are corrections. The count gives a small error and a grave error the same weight.
+
+**Result 6. The light boot causes one type of error.**
+
+The type is a statement that a search of the record could prevent, and that you then correct.
+
+- When FACTS and POSITIONS were not read after the compaction: 19 such corrections in 398 of your messages.
+- When they were read: 2 in 202.
+
+The full boot now costs approximately 430K tokens. Its files are 2.7 times larger than on 14 October. POSITIONS alone costs 41K tokens.
+
+**Result 7. Your question about briefs.**
+
+You asked if a brief that names parts stops a worker from loading other necessary parts. The answer is yes, partially.
+
+- A worker reads a part that the brief names in 68 cases of 100.
+- When the brief names some parts, the worker reads a necessary part that is not named in 21 cases of 100.
+- When the brief names no parts, the worker reads a necessary part in 30 cases of 100.
+
+A worker without such instructions also reads less than half of the necessary parts.
+
+**Result 8. The reminder hook of 10 November has no measured effect.**
+
+This hook operates when the coordinator writes to the held list, the boot note or POSITIONS. It tells the coordinator to read your words again. It operated 116 times in six days, 77 of them for the boot note alone. The errors that it must prevent occurred 4 times before it and 3 times after it. On that night it operated four times in 14 minutes. Immediately after that, the coordinator gave your position back to you as its own proposal.
+
+**Result 9. A defect of the batch tool.**
+
+The tool that starts a batch sends your last chat message to each agent of the batch. It tells the agent that this message has priority over its task. 594 agents received such a message. The 20 agents of climb batch 28 received "Boot light."
+
+**What the evidence supports**
+
+- A hook that names the correct part at the moment when a type of work starts.
+- A boot note that contains no list of files to read. I made this change already.
+- A light boot that also reads POSITIONS.
+
+**What the evidence does not support**
+
+- Stricter words for the same rule.
+- A reminder at each write.
+- A check of the statements at the end of each turn. The worker tested it on 600 past replies. It found 3 of your 21 corrections.
+
+**About the model**
+
+The counts do not show that Fable 5.2 loads parts less, or searches less, than the other two models. Its correction rate is equal to that of Opus 5.5 and higher than that of Fable 5.1. One day causes most of that rate.
+
+The counts cannot show these things:
+
+- if Fable 5.2 makes more incorrect statements;
+- how grave each error is;
+- how well each model plans and writes. The worker did not measure this.
+
+Three decisions follow from these results: the hooks, the boot, and the model. I will ask them one at a time. The first is the question about the hooks from my earlier message. Its options were: 1, all four hooks; 2, only the hook that names the part.
+§ notice 7d7a4be1-0cdb-422b 2026-11-16 15:37:02Z Agent "Worker: chapter 2 without the build" finished
+§ report f29df931-a656-4fed 2026-11-16 15:37:02Z from a3d04bff7fec6f913: 1. Left the chapter (`/home/user/fortress/Specification/preliminaries/overview.tex`): section 2.1.1 "Building the Implementation" whole (JDK, Ant, the `export` 
+§ work e208ef75-4a95-4057 2026-11-16 15:37:08Z 13s, 2 calls (Bash 2): Check the worker's commit and print the new section 2.1 from the built page; Update the boot note, commit, push, and check the published page
+§ coordinator ebc43ae6-781c-40ee 2026-11-16 15:37:28Z after notice
+Chapter 2 is corrected. The build, the commands that compile the library, and the section about the caches are gone.
+
+The page: https://palimondo.github.io/fortress/specification/revival/overview.html
+
+One sentence replaces them: "The commands of this chapter assume an installed implementation, with the command `fortress` on the shell's path; the file `README.md` of the repository says how to build one."
+
+Sections 2.1 to 2.3 now contain only these subjects:
+
+- how to write a program;
+- how to run it with the interpreter: `fortress HelloWorld.fss`;
+- how to compile it and run it: `fortress compile HelloWorld.fss`, then `fortress run HelloWorld`;
+- a program in two files with an api: `fortress link Blargh.fss`, then `fortress run Blargh`;
+- how to generate an api from a component: `fortress api Zeepf.fss`.
+
+The worker ran each command again, and each output agrees with the text. I read the new section 2.1 on the built page. No page of the Working Draft changed, so your notes stay in their positions.
+
+The names `Zeepf` and `Blargh` are still there. They wait for your answer: 1, plain names (`Messages` and `Main`); 2, the names of the team stay.
+
+§ curator 72779ec0-0730-499b 2026-11-16 15:38:01Z typed
+Regarding the specification opening chapters, you should stick as close as possible to the original wording and just cut everything that is not true and update it so that it is true. You do not have a free license to come up with your poetic. You simply do not have poetic license. Keep the original spec and just fix it. Are you sure that the original version of the spec that I was reading had the Zipf, Blarg, Ralph, and Gary?
+§ work 592a958e-8a9b-49c5 2026-11-16 15:38:26Z 39s, 5 calls (Bash 5): Search his decisions on how the specification's text is changed, and count the example names on the Working Draft page that he read; Read the two decisions on changes of the specification, the record tool's usage, and the last decision number; List the sections of the decisions file and the rest of the record tool's usage; Add his decision on the specification's opening chapters to the decisions file with the record tool; Cut one clause that he did not state from the new entry, and run the record's check
+§ coordinator a4c7065f-ebeb-41fa 2026-11-16 15:39:09Z interim
+Your rule is in the record now; I'm briefing a worker to redo the three sections from the team's original text.
+§ work e280db9b-c989-4f4d 2026-11-16 15:39:31Z 45s, 5 calls (Bash 3, Write 1, Agent 1): Write batch32/spec-ch2-original-brief.md; Agent general-purpose fable: Worker: chapter 2 from the team's text; Write his decision to the held list and the boot note, commit them with the new entry, and push; Take the times of his last messages from the transcript and find the wrong time marks; Correct the time marks, note the correction in the entry's history, commit and push
+§ coordinator 789680c1-73d8-4dad 2026-11-16 15:40:24Z
+Yes, I am sure. I examined the page of the Working Draft that you read. It contains the four names:
+
+- `Zeepf`: 20 times.
+- `Ralph`: 16 times.
+- `Gary`: 15 times.
+- `Blargh`: 11 times.
+
+Two sentences from that page:
+
+- "All references to API Zeepf in Gary are resolved to the declarations provided in Ralph."
+- "Note that forming the compound component Gary has no effect on the components Ralph and Blargh."
+
+They are in section 2.2: https://palimondo.github.io/fortress/specification/overview.html
+
+**Your rule is now a decision in the record.** The opening chapters keep the wording of the team. A sentence that is true stays word for word. A sentence that is not true is cut, or changed only as much as is necessary. The revival adds no text of its own.
+
+**The error was mine.** My two briefs told the workers to write new text. That was not your instruction.
+
+**What I do now.** A worker starts again from the original text of sections 2.1 to 2.3. It examines each sentence and each command:
+
+- A true sentence stays.
+- An incorrect sentence is cut or corrected with the smallest change.
+- Each command that stays is run, and the text shows the real output.
+- Nothing about the build stays.
+- The worker must list each sentence that it adds, with the reason.
+
+The worker also examines the preface and section 1.1 by the same rule.
+
+By your rule, the names of the team stay. Thus I withdraw my question about new names. Tell me if you want a different result.
+
+I will send the link when the worker completes the work.
+
+§ curator 7ec77786-6a0b-4076 2026-11-16 15:56:17Z typed
+The rewritten sections 2.1-2.3 of the specification do not consistently use the source code rendering component. Fix!
+§ work b48d7e69-f75a-4edf 2026-11-16 15:56:24Z 32s, 4 calls (Bash 2, ToolSearch 1, SendMessage 1): ToolSearch select:SendMessage; Count how the current sections 2.1 to 2.3 set their code, against the Working Draft's sections; SendMessage acfaea41d5217d5b1: Add: all code in 2.1-2.3 uses the code rendering; Record his order in the held list and the boot note, commit and push
+§ coordinator 5f6b28b9-eb80-48f8 2026-11-16 15:57:02Z
+I sent your order to the worker that is redoing the three sections from the team's text. It is still running.
+
+The worker must now do these things:
+
+- Set each piece of Fortress code as the team's text sets it, and as the other chapters do. This applies to whole examples and to names in sentences.
+- Use no plain typewriter text for Fortress code.
+- Make the rendered form of a changed example with the specification's own tools, not by hand.
+- Examine the built page and confirm that each code block of sections 2.1 to 2.3 shows the same rendering as the blocks of section 2.4.
+- Name each block that it cannot render, with the reason. A shell session is one possible example.
+
+The page that you read was the version in new prose. That version showed some examples as plain text. The new version starts from the team's text, which reads its examples as rendered files.
+
+I will look at the code blocks on the built page before I send you the link.
+§ notice ed2fff9f-6f91-48dc 2026-11-16 16:01:21Z Agent "Worker: chapter 2 from the team's text" finished
+§ report 35822c02-8eff-4e53 2026-11-16 16:01:21Z from acfaea41d5217d5b1: Sections 2.1 to 2.3 are the team's text again (commit `73213e4be4`, pushed to the three refs). After your later message I also changed `SpecData/examples/` (one
+§ work 8ebba493-2c26-4733 2026-11-16 16:01:30Z 1m02s, 5 calls (Bash 4, SendMessage 1): Check the worker's commit and compare the kinds of code blocks in sections 2.1 to 2.3 with the later sections on the built page; List the headings and each code block's kind in sections 2.1 to 2.4 of the built page; Print sections 2.1 to 2.3 of the built page as plain text, bounded; SendMessage acfaea41d5217d5b1: File the ledger row for the compiled Blargh failure; Check the published page, update the boot note, commit and push
+§ coordinator ea3ff140-e865-475a 2026-11-16 16:02:43Z after notice
+Sections 2.1 to 2.3 are the text of the team again. The page is published: https://palimondo.github.io/fortress/specification/revival/overview.html
+
+**The numbers.** The original has 123 sentences in these sections.
+
+- 66 sentences stay word for word.
+- 25 sentences are changed, each in the words that were not true.
+- 32 sentences are cut.
+- 1 sentence is added.
+
+**What is changed**
+
+- "suffix" is now "file extension".
+- `run` takes no parameter.
+- The command to execute a file is `fortress walk`, with `fortress` as its short form. `fortress run` takes the name of a component.
+- The command for an api is `fortress api -out Zeepf.fsi Zeepf.fss`. If the file exists, the command replaces it.
+- The component `Ralph` has the name `Zeepf` in its four sentences. The implementation finds a component for an api only by the name of the api.
+
+**What is cut**
+
+- `Gary` and the compound components. The implementation does not make them.
+- `upgrade`, `upgradeAll`, `remove` and `removeApi`.
+- `run` with a variable number of arguments.
+- More than one component in one file.
+
+**The added sentence.** "The reference implementation resolves an API only to a component of the same name." Without it, the text tells the reader that a component of any name can implement an api.
+
+**The code rendering.** I examined the built page. All 11 blocks of Fortress code in the three sections use the code rendering, the same as section 2.4. One block is plain text: it is the output of a program, "I didn't expect that!".
+
+**The other chapters.** The preface has the team's words "widening coercion" again. Section 1.1 now has one corrected sentence: "Variable size argument lists are also supported under the interpreter."
+
+**The checks.** The worker ran each command that stays, and each output agrees with the text. No page of the Working Draft changed.
+
+**One inconsistency of the team stays.** The text says that the example imports "a single name: foo". The example shows `import Zeepf.{...}`, which imports all names. The Working Draft has the same fault. I did not change it, because two different corrections are possible. It goes to the review list.
+
+**One defect is new.** The team's original form of the api, `foo: String -> ()`, compiles, and then the compiled program fails when it runs. The interpreter runs it correctly. The worker now writes this defect into the gap ledger with a test.
+§ notice b7343e48-c5ae-48bb 2026-11-16 16:03:48Z Agent "Worker: chapter 2 from the team's text" finished
+§ report 486a3c77-672f-4f97 2026-11-16 16:03:48Z from acfaea41d5217d5b1: 1. New row 1035, in section "3. Traits, objects and components" (sibling of 320); no existing row held the defect. 2. Claim: a function that an api declares in 
+§ work 44015cb7-b314-49dc 2026-11-16 16:03:58Z 4s, 1 call (Bash 1): Check row 1035 and its commit, update the boot note, commit and push

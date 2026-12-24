@@ -1,0 +1,118 @@
+§ curator 757a8a88-37c2-4b20.1 2026-11-16 20:32:24Z typed, read 20:34:02Z
+Boot light
+
+§ curator 757a8a88-37c2-4b20.2 2026-11-16 20:33:19Z typed, read 20:34:02Z
+Usage
+Context
+Context window
+321,5K of 1M tokens
+32% used v
+On track. You should reach Friday's reset with room to spare.
+Weekly limits
+All models
+Resets Fri 11:00
+23% used ^
+Fable only
+Resets Fri 11:00
+45% used
+Limit resets
+Fable reset O
+Expires 9 Mar
+Reset for free
+Weekly reset
+Expires 10 Dec
+Reset for free
+§ context 3ef417cf-84ad-4717 2026-11-16 20:34:00Z of session fe616d40, opened by a compaction by the curator
+§ work 9df241a6-fd4a-421b 2026-11-16 20:34:10Z 41s, 8 calls (Bash 3, Read 3, Skill 2): Check the serving model, the clock and the tree's state; Skill fortress-repo; Skill coordinator; Check the transcript backup, recent commits and file sizes for the boot; Read coordinator/BOOT.md [31K result]; Run the transcript backup by hand, check the tree against the remote after the restart, and print PLAN's first section; Read .claude/skills/coordinator/references/delegating.md; Read .claude/skills/cloud-container/references/stops.md
+
+§ curator 99acbd4a-f7b8-4c8a 2026-11-16 20:34:36Z typed, read 20:36:24Z
+Usage
+Context
+Context window
+153,5K of 1M tokens
+§ work b4616cfd-a64c-4b14 2026-11-16 20:34:57Z 6s, 2 calls (Read 2): Read coordinator/HELD.md [58K result]; Read coordinator/HELD.md [52K result]
+§ coordinator 3f4953a4-7e3b-4d5f 2026-11-16 20:35:09Z interim
+Still booting light: the model, the backup and the tree are checked, and I'm reading the rest of the held list.
+§ work 0312e0dd-45d7-4970 2026-11-16 20:35:10Z 58s, 6 calls (Bash 3, Read 2, Edit 1): Read coordinator/HELD.md [32K result]; Find the times of his recent messages in the transcript and the machine's stop lines; Edit coordinator/HELD.md; Rewrite the boot note's state paragraph, budget line and machine line; Read .claude/skills/fortress-repo/references/committing.md; Commit the boot note and held list by named paths and push
+§ coordinator dc584881-c3c3-4e75 2026-11-16 20:36:22Z
+The light boot is done. The model is Fable 5.2. FACTS, POSITIONS and INDEX are unread, so I search the record before each claim.
+
+**The machine.** It started again at 20:28 UTC (21:28 your time). The tree was pushed and is whole. The transcript backup is sound. No worker runs.
+
+**My picture, for your correction:**
+
+- **History.** Phases 1 to 3 are closed. Phase 4 is the switch-over, the move of the compiled path onto the interpreter's library. Climb batch 32 landed this morning and built the model's notation.
+- **Goals.** microGPT compiles to bytecode and runs fast. You want to learn how the language is built, and to design the arrays.
+- **Today's work.** Sections 2.1 to 2.3 of the revised specification are the team's text again, changed only where it was not true of the tree. The analysis of the post-mortem is filed.
+- **Your condition.** No batch starts before the post-mortem becomes an update of the `coordinator` skill.
+
+**Recorded.** Your order "Go to register of ASD-STE100" is on the held list and in the boot note (commit `0c1f0a3f3d`). I apply it to every message until you say otherwise.
+
+**The work waits on one answer from you.** The analysis supports four hooks. A hook is a command that the harness runs at a set event.
+
+1. I build all four:
+   - a hook that names the skill part to load at the first act of its kind after a compaction;
+   - the reminder hook of 10 November, cut down to the held list and POSITIONS;
+   - a hook at a batch launch that shows the chat message that the tool relays to every agent;
+   - a hook at a push that prints the commits that the push carries.
+2. I build only the first hook.
+
+I recommend 1. No rule is reworded in either case.
+§ work 64ea9def-c3d2-4874 2026-11-16 20:36:37Z 16s, 2 calls (Bash 2): Read the context size at the first and the last turn since the compaction from the transcript; Correct the light boot's measured cost in the boot note, commit and push
+§ coordinator 0f3e30b1-15e1-493a 2026-11-16 20:36:58Z
+Your panel shows 153.5K, but the transcript's own count is higher now.
+
+- The context was 132K at the first turn after the compaction.
+- It was 236K at the end of the boot.
+- So this light boot cost about 104K tokens. My earlier figure of 50K to 90K was too low.
+- The held list is the largest part, at about 45K. The two skill cores, the boot note and three skill parts make up the rest.
+
+I think that your panel was read while the boot still ran. That is my guess; I did not check it.
+
+I corrected the figure in the boot note (commit `0d6802ee44`).
+
+The work still waits on your answer to the question on the four hooks: 1 or 2.
+
+§ curator 806253a9-ca86-49ce 2026-11-16 20:41:22Z typed
+Yeah, everything here is growing, and we are unable to cut down those lists. Health list is big. Skills are growing. Ledger is growing. I don't like the idea with hooks for everything. I don't see how it could work. We have hooks for after the boot. That is good enough. You must use the router from the skill and load whatever it tells you to load. What is wrong with you?
+§ work 85a4c2f0-2d1b-4d64 2026-11-16 20:42:00Z 50s, 2 calls (Bash 2): Find what was asked about the held list's trim on 10 November in the transcript; Read the clock, the time of his message, and check the boot note's strings to replace
+§ coordinator 191372b3-088a-4c56 2026-11-16 20:42:54Z interim
+I'm recording your answer (no new hooks), then I start a worker that sorts the held list so that it can be cut.
+§ work 9ce8cfa9-62a9-48fe 2026-11-16 20:43:04Z 16s, 3 calls (Write 1, Bash 1, Agent 1): Write batch32/held-trim-brief.md; Record his answer in the held list and the boot note, commit and push; Agent general-purpose fable: Sort the held list
+§ coordinator a85cc7cc-8c2e-4c1f 2026-11-16 20:43:34Z
+Recorded: no new hooks (commit `57376f5b8a`). I use the router. At each change of work I read the skill's list of parts, and I load the part before the first act.
+
+**What is wrong with me.** After a compaction, the summary says that I loaded a part. The text of the part is gone, but I act as if I still had it. I start the work and I do not check the list. The analysis counted this:
+
+- Fable 5.2 loaded the part before the first act in 15 of 46 cases.
+- Opus 5.5 did so in 33 of 192 cases.
+- Fable 5.1 did so in 24 of 101 cases.
+
+The fault is in all three models. It is not new with this one.
+
+**Where I do not agree with you.** The instruction alone failed in two of three cases. I cannot promise that it holds now. One thing held without a new hook: a step that the boot names. In this boot, the boot note named the kinds of work in flight, and I loaded each of their parts before I wrote or committed anything. I keep that sentence in the boot note. It adds no hook and no skill text.
+
+**The growth.** The held list is 141K characters. It was almost half of this boot's cost. A worker now sorts its lines into three kinds:
+
+- done: the skill or the record holds the point;
+- still owed;
+- cannot tell.
+
+When it ends, I check a sample, cut the done lines and tell you the two sizes. Git keeps every line.
+§ notice 0f8a65ab-6ccf-4e26 2026-11-16 20:51:38Z Agent "Sort the held list" finished
+§ report e09871cb-6163-4e0e 2026-11-16 20:51:38Z from a63562aeda760fda3: Both files are written in `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/held-trim/`: `HELD.proposed.md` and `sort.md` (the 
+§ work d6d97680-5cdf-427e 2026-11-16 20:51:47Z 54s, 5 calls (Bash 5): Look at the sort file's form and a sample of its done lines; Check sampled done lines at their homes and that the proposed list keeps lines word for word; Find the weak done calls in the sort file; Cut the done lines from the held list, keeping four weak calls; Update the boot note with the cut, commit and push
+§ coordinator 148f86d0-c6b3-4401 2026-11-16 20:52:47Z after notice
+The held list is cut.
+
+- Before: 143K characters, 257 lines.
+- Now: 63K characters, 87 lines.
+- 174 lines left the list. The point of each one is now in a skill, in POSITIONS or in a commit, or its event is over.
+- Each line that stays is word for word.
+- Git keeps each line that left.
+
+A worker sorted the lines. I checked a sample of its results at their sources, and the sample held. I kept four lines that the worker was not sure of.
+
+The next light boot costs about 25K tokens less.
+
+Of the 87 lines that stay, 34 are from today. 11 older lines wait for the skill writer, and 3 for a record writer. The commit is `1732c36710`.

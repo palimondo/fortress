@@ -1,0 +1,221 @@
+§ notice f3f88bac-d75c-4a18 2026-12-14 21:49:21Z Agent "Frames probe: getCommonSuperClass fix" finished
+§ context 5945d0d3-cd7e-4546 2026-12-14 21:49:21Z of session fe616d40, opened by an automatic compaction
+§ work 96b46bb5-c03f-4214 2026-12-14 21:49:29Z 0s, 1 call (Bash 1): Check serving model
+§ coordinator 22e4c22b-4717-4f68 2026-12-14 21:49:32Z interim, after notice
+Model is Fable 5. Loading the skills fresh, then booting.
+§ work 493aaa15-414c-4d4b 2026-12-14 21:49:32Z 2s, 2 calls (Skill 2): Skill fortress-repo; Skill coordinator
+§ coordinator 9bb0d769-ed36-4609 2026-12-14 21:49:40Z interim, after notice
+Boot steps. Checking the transcript backup and loading the record terms.
+§ work 6fce9d87-6cda-4c26 2026-12-14 21:49:42Z 0s, 2 calls (Bash 1, Read 1): Check transcript backup log and branch; Read .claude/skills/coordinator/references/record.md [22K result]
+§ coordinator d4a629f1-20f0-4b8d 2026-12-14 21:49:45Z interim, after notice
+Backup push failed. Re-running by hand.
+§ work ce79d6f1-bb3e-4771 2026-12-14 21:49:46Z 1m23s, 20 calls (Bash 13, Read 7): Re-run transcript backup and check result; Read .claude/skills/fortress-repo/references/records.md; Print FACTS boot slice 1 [28K result]; Print FACTS boot slice 2 [28K result]; Print FACTS boot slice 3 [27K result]; Print FACTS boot slice 4 [28K result]; Print FACTS boot slice 5 [28K result]; Print FACTS boot slice 6 [28K result]; Print FACTS boot slice 7; Read coordinator/POSITIONS.md [139K result]; Read coordinator/POSITIONS.md; Read PLAN first section; Read coordinator/BOOT.md [21K result]; Read coordinator/HELD.md [45K result]; Check for worker commits newer than boot note; Read .claude/skills/coordinator/references/delegating.md; Check INDEX for missing notes; Read .claude/skills/coordinator/references/skill-rewrite.md; List skill writer output and show its commit; Read skill writer's final report
+§ coordinator d66d165e-0866-4d7f 2026-12-14 21:51:20Z interim, after notice
+Twelve items landed in one unpushed commit, item 13 is draft-only as asked. Next: the cold read. Reading the cold-read brief, and sizing the frames probe's report for the record pass.
+§ work 01f51173-0b82-4c04 2026-12-14 21:51:21Z 1s, 2 calls (Read 1, Bash 1): Read coordinator/skill-cold-read-brief.md; Size frames report and list its sections
+§ coordinator 006d3bf7-cd3c-4cd4 2026-12-14 21:51:33Z interim, after notice
+Launching the cold read (Opus), then running the record pass on the frames probe myself while it runs.
+§ work b986b909-76fd-4bdd 2026-12-14 21:51:41Z 1s, 2 calls (Agent 1, Bash 1): Agent general-purpose opus: Cold read of skill changes; Read frames report: defects through questions
+§ coordinator 1f49e32e-37a4-411a 2026-12-14 21:52:15Z interim, after notice
+The cold read runs. Now the pass over the frames probe's hand-overs. Reading the report's sections 7, 3.4 and 3.6 for the row and the entries' grounding.
+§ work da393bcf-f759-4a1d 2026-12-14 21:52:17Z 0s, 1 call (Bash 1): Read report sections 7 and 3.4-3.6
+§ coordinator cba4d7fe-1ea7-41bb 2026-12-14 21:52:31Z interim, after notice
+The pass: first the ledger row from section 7, then the entries. Checking the ledger sections and printing F-354 whole.
+§ work 6f3d31e8-b590-4a0d 2026-12-14 21:52:32Z 0s, 1 call (Bash 1): List ledger sections and print F-354
+§ coordinator 6d11b549-ba25-4195 2026-12-14 21:52:54Z interim, after notice
+F-354's reproducibility claim now has a measured exception. Adding the row, then rewriting F-354 and adding the new entries.
+§ work 6e97cddd-8332-4b8c 2026-12-14 21:52:58Z 1m31s, 7 calls (Bash 7): Add ledger row for RangeInternals nondeterminism; Read record.py usage header; Add FACTS entry for the frames fix; Add FACTS entry for the no-load registry; Rewrite F-354 with the reproducibility exception; Check record and ledger integrity; Commit the record pass's edits
+§ coordinator c9c1ff43-5bab-4758 2026-12-14 21:54:48Z interim, after notice
+The push waits on the cold read. Meanwhile: the probe corrected one sentence of the rung table (the byte oracle can check F1477a). Checking that row.
+§ work 8d642670-a393-4db9 2026-12-14 21:54:49Z 0s, 1 call (Bash 1): Find F1477 rows in rung table
+§ coordinator 43bb2704-8263-445a 2026-12-14 21:55:04Z interim, after notice
+The table's line 33 and the F1477 row predate the probe. Correcting them to the measured facts, without predeciding the curator's questions.
+§ work 9730f3a5-138e-4050 2026-12-14 21:55:08Z 27s, 4 calls (Edit 2, Bash 2): Edit representation-design/00-rungs.md x2; Commit rung table update; Read the clock
+§ report 8b065a10-439a-4c8a 2026-12-14 21:55:34Z from a54be7ea43e4c7411: Cold read of dd2603e332 (base d047110d43). I edited no file and made no commit. HEAD is 70d6769c1d, which touches no skill file, so the diff is the writer's cha
+§ notice 66ec01bd-2cc7-4f88 2026-12-14 21:55:34Z Agent "Cold read of skill changes" finished
+
+§ curator 758ec2fd-a591-4a3b 2026-12-14 21:55:55Z queued, read 21:57:19Z
+> Compacted using a summary written while you were away · turn off with "idleCompaction": false in settings.json
+
+WTF? Turn it off
+§ work 9632fb17-3cb7-4e17 2026-12-14 21:57:19Z 24s, 5 calls (Bash 2, Skill 1, Read 1, Edit 1): Write the writer's flag-fix task file; Skill update-config; Read .claude/settings.json; Edit .claude/settings.json; Validate and commit settings change
+§ coordinator cf1a2e99-43b5-4268 2026-12-14 21:58:00Z interim
+Setting committed. Launching the flag-fix writer in the background, and reading the curator profile before the calibration check.
+§ work e9467cd5-1540-45f2 2026-12-14 21:58:02Z 0s, 2 calls (Bash 1, Read 1): Launch skill writer on flag fixes; Read coordinator/curator-profile/PROFILE.md
+§ coordinator 28347013-97e1-45d7 2026-12-14 21:58:39Z
+Done — idle compaction is off. `"idleCompaction": false` is in the repository's `.claude/settings.json`, committed, so it holds for this session and every later one here. That compaction was the harness acting on its own while you were AFK; I rebooted by the skill and the work carried on.
+
+Where things stand since you left:
+
+- **Landed and pushed earlier:** the record task (the Valhalla probe's and dossier's facts) and the rung-table gates, as I reported before you left.
+- **The frames probe finished.** Answer to (a): yes — telling the class writer only which class it is building removes all seven verifier fall-backs, in a 78-line patch, and with the version raised to 51 the one-library tests and the compiler's own test tracks all pass. The registry that loads nothing (b) also works but costs a second pass and more stamped classes; it stays optional. I wrote the facts into the record (F-536, F-537) and sized rung F1477: one rung for the fix, one more for the raise. The byte oracle can check the fix after all — exactly 8 classes change. One defect found beside the question: compiling the one library twice can give two different forms of one dispatch method in four range classes, varying with the JVM's identity-hash sequence (new row R-1484). The probe's three questions — how wide to raise, whether the frames code may load classes, and the byte oracle around the defect — fold into the verifier discussion.
+- **The skill writer finished** the queued batch: 12 items in one commit, item 13 (the principles pipeline) draft-only for the page as planned. The cold read flagged 40 passages; I kept most, declined the ones that would add a timing rule against your strike or duplicate POSITIONS, and a writer is fixing the kept flags now. I push everything in one go when those fixes land.
+- **Owed report from 12-13:** the page of fortress-repo changes is at version 29 — change 283 updated, changes 285 to 291 added: https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P. No POSITIONS entry changed this session.
+
+Waiting on you, in order: the verifier discussion (the dossier's three questions, now grounded by the frames probe, plus the compact-headers flag choice), your pre-launch review of the held principle candidates, and the batch planner at your word.
+§ notice cabcb4fe-6584-4aff 2026-12-14 21:58:44Z Background command "Launch skill writer on flag fixes" completed (exit code 0)
+§ work 6bef4cfc-d403-4582 2026-12-14 21:58:50Z 1s, 1 call (Bash 1): Confirm the flag-fix writer is running
+§ coordinator 66f369f0-428e-41bb 2026-12-14 21:59:01Z interim, after notice
+Writer is running. Updating the boot note so the current state and the promises it carries survive any stop.
+§ work c83ec7e8-2ae4-4278 2026-12-14 21:59:11Z 17s, 3 calls (Edit 2, Bash 1): Edit coordinator/BOOT.md x2; Commit boot note update
+§ coordinator 6ffc2f7e-61c8-4ad1 2026-12-14 21:59:35Z after notice
+The flag-fix writer is running (its first fixes are already landing in the skill files). When it commits, I push everything — the skill batch, the frames probe, the record pass, the settings change — in one atomic push, and then have the page worker update the two skill pages.
+
+§ curator 17546984-ae51-4457 2026-12-14 22:55:22Z typed
+Why was the probe for frame fix named F1477? Ah, because it issue is recorded in gap ledger as R-1477?
+§ coordinator 37e10581-6f19-4ed1 2026-12-14 22:55:27Z
+Yes, exactly. The rung table names each rung by a short code, and this one is F for the frames fix plus 1477, the number of its ledger row: R-1477, the row that records the seven number classes loading only through the old verifier's fall-back. The probe took the rung's name because its job was to size that rung.
+
+§ curator 6b297f82-fd3d-4af6 2026-12-14 22:56:31Z typed
+Can you update the record and we'll continue in the morning in a clean session with parts that need me? I assume you've now finish all that could have been done in my absence?
+§ work 38bd6007-c8e0-460f 2026-12-14 22:56:42Z 4s, 2 calls (Bash 2): Check flag-fix writer status and recent commits; Read flag-fix writer's report
+§ coordinator e7a5a420-562b-4bfb 2026-12-14 22:56:51Z interim
+All flags fixed and lint-clean. Pushing everything now.
+§ work 2e84b232-6836-4dad 2026-12-14 22:56:52Z 4s, 1 call (Bash 1): Push all commits to the three branches
+§ coordinator e6533323-0579-4aa3 2026-12-14 22:57:27Z interim
+Now the page worker for the two skill pages, and the boot-note rewrite for the morning session.
+§ work c5243bf3-a2f6-462d 2026-12-14 22:57:55Z 2m14s, 7 calls (Bash 3, Write 2, Agent 1, Read 1): Agent general-purpose opus: Update the two skill pages; Read the clock; Write coordinator/BOOT.md [failed]; Touch boot note length; Read coordinator/BOOT.md; Write coordinator/BOOT.md; Commit and push the boot note
+§ coordinator 3dd6a78a-15ec-4f85 2026-12-14 23:00:17Z
+Done. The record is updated and everything is pushed.
+
+- All the work that did not need you is finished: the record task, the rung-table gates, the frames probe with its facts in the record, and the full skill batch with its cold-read fixes — all landed and pushed through commit 611e372391.
+- The boot note is rewritten whole as the morning session's brief. It carries the three parts that need you, in order: the verifier discussion (the dossier's questions plus the frames probe's three and the compact-headers choice), your review of the held principle candidates, and the batch planner at your word, with the quota arithmetic.
+- One worker still runs: it is putting the landed skill changes and the principles-pipeline draft on the two skill pages. The boot note tells the morning session to report the pages' new versions to you.
+
+Good night.
+§ notice dcfde3d7-2b54-4c50 2026-12-14 23:03:21Z Agent "Update the two skill pages" finished
+§ report 3d4e280c-77db-48ec 2026-12-14 23:03:21Z from a3cba2fcfb398f4f5: I updated and published both pages by their URLs. I changed no record files and no skills, and committed nothing. **A. Page of skill drafts**, https://claude.ai
+§ work dfd0fdf0-706c-4a62 2026-12-14 23:03:40Z 11s, 2 calls (Edit 1, Bash 1): Edit coordinator/BOOT.md; Commit and push boot note update
+§ coordinator f59c81fc-c90c-472e 2026-12-14 23:03:56Z after notice
+The pages are done: the page of skill drafts is at version 68 (the three new coordinator rules as landed items 157 to 159, and the principles-pipeline rule as draft 160 under "Proposed changes", waiting for your yes) and the page of fortress-repo changes is at version 30 (items 292 to 295, with the model-program and numbers changes folded into their existing items). Everything is pushed; the boot note carries it all for the morning.
+
+§ curator 43b82e74-3e91-4989 2026-12-14 23:04:43Z typed
+Does it make sense to redo a Raisin Fortress page now? Has anything on it changed? Can you let it review by worker? Because I think it was updated so many times that it is no longer consistent with itself.
+§ coordinator a2e064c6-e174-4b55 2026-12-14 23:05:08Z interim
+Yes — that page is the right thing to doubt. It is at version 11 and predates the whole representation program: since it was last rewritten, P-192 and P-193 landed, array decisions A and B were answered, the four design documents and the rung table went in, and the measurements it cites were superseded by the newer ones (the store speeds, the boxes C2 leaves, the eleven representation places). It was also patched many times, so your worry about self-consistency is plausible. I'm launching an Opus reviewer now; its report will be ready for the morning.
+
+§ curator d478cbff-b0cf-48eb 2026-12-14 23:05:12Z queued, read 23:05:25Z
+"Arrays in Fortress" page
+§ work 73f921c7-dd28-4d3a 2026-12-14 23:05:25Z 0s, 1 call (Agent 1): Agent general-purpose opus: Review Arrays in Fortress page
+§ coordinator edcc7796-ca7a-46b5 2026-12-14 23:05:29Z interim
+That's how I read it — the reviewer is on the "Arrays in Fortress" page. Writing the run into the boot note.
+§ work 1e8ae015-299e-4d29 2026-12-14 23:05:35Z 10s, 2 calls (Edit 1, Bash 1): Edit coordinator/BOOT.md; Commit and push boot note update
+§ coordinator b817f6f2-bb5d-4578 2026-12-14 23:05:49Z
+The reviewer is running on the "Arrays in Fortress" page. It checks two things: whether the page contradicts itself after all the patches, and which of its claims the record has since overtaken (the open array decisions it still describes are now answered, and the representation program's design landed after its last rewrite). Its report and a rewrite-or-patch recommendation will be in the morning brief; redoing the page waits for your go on that recommendation.
+§ notice 61992a1f-239e-4f69 2026-12-14 23:17:31Z Agent "Review Arrays in Fortress page" finished
+§ report 4059a920-9e7b-4344 2026-12-14 23:17:31Z from a0755bdf7dac805f2: The page "Arrays in Fortress" (version 11) contradicts itself in 19 places, and 19 of its claims are now superseded by the record or the design documents. Toget
+§ work c5286e98-35c3-4677 2026-12-14 23:17:49Z 1m16s, 7 calls (Bash 6, Edit 1): Push review commit and print F-500 whole; Check F-500 figures and A4 naming at sources; Find the four-thread N percentages in the probe reports; Correct F-500's figures and stale decision-B sentence; Check, commit and push F-500 correction; Edit coordinator/BOOT.md; Commit and push boot note
+§ coordinator 3abe96fd-115d-4bc1 2026-12-14 23:19:15Z after notice
+The review is in, and your suspicion was right. The reviewer found 19 places where the page contradicts itself and 19 claims the record has since overtaken, touching 22 of its 31 sections. The worst of each kind:
+
+- Half the page still presents the eight array forks as open questions for you, though every one was decided by 13 December; one section even recommends the witness-typecase way that your one-table decision explicitly rules out.
+- Early sections say the model's sized types are an open decision and quote the old unsized code, while a later section quotes the sized form that already landed.
+- Two different naming schemes for the same options (A1 to A5 in one section, 1a to 1h in another) are never mapped onto each other, so the closing recommendation names options that the earlier section cannot find.
+
+Its recommendation: rewrite the page whole, not patch it — about half the text is a memo for decisions already made, and the new material (the one table, the design documents, the CC64 stress tests) has no section to live in. Eight sections of grounding survive and get reused. The report, with a 24-section outline for the new page, is pushed: https://github.com/palimondo/fortress/blob/main/explorations/reviews/arrays-page-review-2026-12-14.md
+
+I also fixed two record faults the review surfaced: one entry's four-thread figures now match its source's table, and its stale line calling decision B open now says the decision is answered.
+
+Want the rewrite now, overnight, so the new page is ready with the morning brief? The rewrite follows the report's outline; the published page keeps its URL and your comment threads.
+
+§ curator cb479ce3-f368-46ea 2026-12-14 23:55:05Z typed, read 23:55:11Z
+Go, rewrite it overnight
+§ work 7aae6f00-2385-4e1c 2026-12-14 23:55:59Z 26s, 6 calls (send_later 3, Agent 1, Edit 1, Bash 1): Agent general-purpose opus: Rewrite Arrays in Fortress page; send_later 45; send_later 90; send_later 135; Edit coordinator/BOOT.md; Commit and push boot note
+§ coordinator 4040aa09-a158-41a4 2026-12-14 23:56:29Z
+The rewrite is running. The worker follows the review's 24-section outline, grounds every claim in the record as it stands, re-runs the reused sections' example programs to confirm they still behave as shown (correctness runs only, no timings), and publishes to the same URL, so your comment threads survive. Check-ins are armed 45 minutes apart to see it through the night, and the boot note tells the morning session to push its commit and give you the link if I'm stopped before it finishes.
+§ notice 79bf17f5-9f4f-4aaf 2026-12-15 00:07:54Z check-in
+
+§ curator 6490ab0e-4bc4-4045 2026-12-15 00:07:54Z page 5bcbc3a4, read 00:08:17Z, at Change 293 · compiler.md, “Running”Reading a jar that the compile writes
+Read from 285 to here. 
+This seems wrong …What?!?
+§ work 45a9cf1e-29b9-4d41 2026-12-15 00:07:56Z 20s, 5 calls (ArtifactComments 3, ReadNotifications 1, ToolSearch 1): ReadNotifications; ToolSearch select:ArtifactComments; ArtifactComments read [failed] x2; ArtifactComments read
+§ coordinator b0a8d305-8eff-46d7 2026-12-15 00:08:38Z interim, after notice
+The curator commented on the fortress-repo page: he read changes 285 to 293 and flags 293 (the unzip claim) as seeming wrong. Verifying the claim at the source before answering.
+§ work 1e64d12b-b6ad-4a4d 2026-12-15 00:08:41Z 24s, 5 calls (Bash 5): Try plain unzip of a library jar and measure name lengths; Find a bytecode cache with jars; Locate library jars; Find any FortressLibrary jar on disk; Measure jar entry names and try plain unzip
+§ coordinator 74b4d404-16bb-4b3f 2026-12-15 00:09:34Z interim, after notice
+The claim checks out, with its mechanism now verified by a run: the jar's entry names run to 699 bytes against the filesystem's 255-byte cap. Answering on his thread.
+§ work 98fa2bdf-5b01-46f6 2026-12-15 00:09:40Z 2s, 1 call (ArtifactComments 1): ArtifactComments reply
+§ coordinator 6d92b75e-8aac-4045 2026-12-15 00:09:42Z page 5bcbc3a4
+I re-ran it just now on the one library's jar (fortress.FortressLibrary.jar, 2,539 entries) to check. Plain unzip really does fail, and the cause is the names: the compiled classes' mangled names run up to 699 bytes, Linux caps one file name at 255 bytes, and unzip stops on each long entry with "File name too long" — only the short-named entries extract (289 of the jar's classes). unzip also warns that the names' backslashes look like path separators, so even what extracts lands at mangled paths. So the rule stands: list a jar with `unzip -Z1`, read one class with `javap -cp`, and do not extract. One nuance the sentence hides: the extraction fails entry by entry, not as a whole-jar refusal. If that is what read wrong, I will have the skill's sentence sharpened to say so. If you meant something else by "this seems wrong", tell me what caught your eye.
+§ work e53aa211-4dcf-414d 2026-12-15 00:09:49Z 7s, 2 calls (Edit 1, Bash 1): Edit coordinator/BOOT.md; Commit and push boot note
+
+§ curator 3293b9f0-3810-4f93 2026-12-15 00:11:26Z page 5bcbc3a4, read 00:11:34Z, at Change 293 · compiler.md, “Running”Reading a jar that the compile writes
+Mangled name of 699 bytes?!? 
+Doesn’t that indicate a bug?!?
+§ notice 902606bf-b520-4339 2026-12-15 00:11:27Z check-in
+§ work decb02df-b9a7-43c0 2026-12-15 00:11:29Z 47s, 4 calls (ArtifactComments 2, ReadNotifications 1, Bash 1): ReadNotifications; ArtifactComments read; Search record for mangled-name length issues; ArtifactComments reply
+§ coordinator 8fc037ec-1dfb-449e 2026-12-15 00:12:17Z page 5bcbc3a4
+No bug — it is the team's specialization design. The compiled path specializes generics by name: a template class's name carries its whole generic signature, and the class loader finds the template and stamps an instantiation by that name alone (the 699-byte one encodes a library generator function's full arrow type, every type parameter spelled out). The JVM takes such names — its own cap is about 64K bytes, so 699 is nowhere near it — and the compiled classes live only inside the caches' jars, never as files on disk, so the filesystem's 255-byte cap is never met in a build or a run. It bites only a person who extracts the jar by hand, which is why the skill says list and read in place, don't extract. The backslashes are part of the same scheme: the mangling escapes the characters that the JVM reserves in names. The ledger has no row on name length, and no run on record fails because of one. The cost is real but cosmetic: debugging tools and shell commands get unwieldy names. If the names ever hit a real limit, the fix would be the compiler architecture review's consolidation ground — name mangling is one of the decision kinds its rung C1 family consolidates — but nothing today asks for it.
+§ notice e096aa3b-1b50-4c6a 2026-12-15 00:15:39Z check-in
+
+§ curator 222509b6-458b-498b 2026-12-15 00:15:39Z page 5bcbc3a4, read 00:15:46Z, at Change 293 · compiler.md, “Running”Reading a jar that the compile writes
+It sounds like there isn’t much mangling going on … my Swift experience tells me that mangling ours an compressed encoding scheme, which seems yo contradicts what you’re described as Fortress’s current scheme
+§ work bc97da4b-906a-4a15 2026-12-15 00:15:41Z 32s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator fa734564-8afb-4c51 2026-12-15 00:16:14Z page 5bcbc3a4
+You're right, and that is the precise difference. Swift's mangler compresses: short codes for known types, a substitution table so a repeated type is spelled once and back-referenced after. Fortress's scheme does no compression at all. It transliterates: each type in the signature is written out in full, with symbol characters standing for the pieces the JVM reserves (the ⟦ ⟧ brackets for static arguments, ✚ and ✉ for parts of the form, backslash escapes for slashes). You can see the cost in the 699-byte name itself: the same spelled-out type, the library's ActualReduction at R and L1, appears twice in one name, because nothing back-references the first occurrence. So "mangled" oversold it; "encoded, uncompressed" is the honest description, and the length is the direct price of that simplicity. It still breaks nothing — the names only ever live inside jars and the JVM — but if they ever hit a real limit or cost measurable time in loading, a Swift-style substitution scheme would be the fix, and it would slot into the same consolidation ground as the rest of the naming decisions. Nothing today needs it; I'll make sure the rewrite of any text that says "mangled" doesn't imply compression.
+§ notice 50053336-962c-4e5c 2026-12-15 00:18:01Z check-in
+
+§ curator 389d37a3-1558-45f7 2026-12-15 00:18:01Z page 5bcbc3a4, read 00:18:08Z, at Change 293 · compiler.md, “Running”Reading a jar that the compile writes
+It’s hard to believe its cost is negligible… really?
+§ work 478d3f8e-a385-4a3a 2026-12-15 00:18:03Z 4s, 2 calls (ReadNotifications 1, ArtifactComments 1): ReadNotifications; ArtifactComments read
+§ coordinator c1f6b5d3-54cd-40c7 2026-12-15 00:18:33Z interim, after notice
+He doubts the cost is negligible. Fair — I claimed it without a number. The footprint half is statically countable right now: how many of the jar's bytes are name strings.
+§ work 4d30e3c2-bcc0-4288 2026-12-15 00:18:41Z 0s, 1 call (Bash 1): Count name-string bytes in the library jar's constant pools
+§ coordinator 3db41775-5364-48af 2026-12-15 00:19:02Z interim, after notice
+The count: 48 % of the compiled library's class-file bytes are type-name strings. He was right to push. Answering with the number.
+§ work 1aad9943-fded-4f1f 2026-12-15 00:19:09Z 1s, 1 call (ArtifactComments 1): ArtifactComments reply
+§ coordinator 0f6369c0-18fa-4691 2026-12-15 00:19:11Z page 5bcbc3a4
+You were right to push — I counted it just now, statically, no timing. In the one library's compiled jar, 48 % of the class files' bytes are Fortress type-name strings: 1.76 MB of 3.63 MB over 1,575 classes (Utf8 constants of every kind are 72 %). The reason it multiplies: every class that references a long-named class carries that full name again in its own constant pool, with no sharing between class files. So the uncompressed naming roughly doubles the compiled library's footprint. Where that costs time: the jar's parse at load, and the class loader's stamping, which rewrites those name strings in every template it instantiates — both startup costs, paid once per class. Where it costs nothing, by mechanism: the hot loops, which run on resolved classes and never touch a name, so microGPT's steady step is untouched. So my "negligible" was half right and half unmeasured: the footprint cost is large and now has a number; the load-time share is real and unmeasured — measuring it is a timing, so its method would come to you first, per your rule. I'm putting the 48 % count into the record now, as ground for any later decision on a compact naming scheme.
+§ work 6ca88e1f-f1de-49b5 2026-12-15 00:19:26Z 11s, 2 calls (Bash 2): Add FACTS entry for the naming scheme's footprint; Check, commit and push F-538
+§ notice b23ecf3b-94b8-4d3c 2026-12-15 00:20:50Z Agent "Rewrite Arrays in Fortress page" finished
+§ report 30be1224-cf12-4ea2 2026-12-15 00:20:50Z from a1805610c6f40fe05: The Arrays page is rewritten whole and published as version 12, by its URL, so it kept its comment threads. Commit 1d188e1619 is on main and holds only explorat
+
+§ curator 0d691d7e-162a-4468 2026-12-15 00:20:57Z page 5bcbc3a4, read 00:22:42Z, at Change 293 · compiler.md, “Running”Reading a jar that the compile writes
+What do JVM peers do?
+§ coordinator 6e794393-ad48-41c0 2026-12-15 00:21:05Z interim, after notice
+The rewrite is done and published as version 12. Pushing its commit, checking the F-333 line numbers it flagged, and standing down the overnight check-ins.
+§ work 21929153-02e0-46db 2026-12-15 00:21:09Z 24s, 4 calls (Bash 4): Push page commit and check F-333 line numbers; Find array1's declaration lines; Read array1's declaration for its last arm; Find the mem field lines
+§ coordinator aec32e5e-b60e-4536 2026-12-15 00:21:43Z interim, after notice
+The line numbers in F-333 are all still exact — only the pairing is swapped: 3043 is Array2's `mem` line and 3250 is Matrix's, while the prose lists Matrix before Array2. Fixing the pairing.
+§ work 78d377c3-4576-4dd1 2026-12-15 00:21:50Z 32s, 6 calls (delete_trigger 3, Bash 2, Edit 1): Fix F-333's citation pairing, commit, push; delete_trigger x3; Edit coordinator/BOOT.md; Commit and push boot note
+§ coordinator 7a62e5d7-ad5d-456a 2026-12-15 00:22:33Z after notice
+The Arrays page is rewritten whole and published as version 12, at the same link, with your comment threads kept: https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q
+
+What the rewrite did:
+
+- It follows the review's 24-section outline: the short answers first, then the language's arrays under walk, then the compiled path as it stands, then the settled design — the one table, the loader's pass, the store — and last what still waits on your word. One naming for the array decisions' options throughout, with one section mapping the old names.
+- Every measurement is cited from the record at its current value; no timing was taken.
+- The worker re-ran the kept sections' example programs on the current tree. Two behaviours changed since version 11, and the page now shows them: a whole-list array literal with written static arguments runs and checks (the old page showed refusals), and a compiled vector now prints (the fix landed on 11 December).
+- Two claims of the old page that nothing in the record grounds were dropped rather than kept.
+
+The record got two small corrections on the way: the entry whose line citations the worker flagged had its numbers paired to the wrong types (the lines themselves were still exact), and the four-thread figures of one measurement entry now match their source's table. Everything is pushed, and the overnight check-ins are stood down since the work finished early.
+§ notice 0a221ae0-67a0-46b2 2026-12-15 00:22:36Z check-in
+§ work 8ae65f13-e752-4867 2026-12-15 00:22:38Z 38s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator 0755a1c6-7145-4a7f 2026-12-15 00:23:16Z page 5bcbc3a4
+From what the peers do (my knowledge of them, not measured here), three camps. Most JVM languages never meet the problem: Java, Kotlin and plain Scala erase generics, so one class serves every instantiation and names stay short — the full generic signature is still stored as text in the class file for reflection, but once per declaration, never in a class name. Scala's opt-in specialization is the compressing peer: it emits variants with a compact code in the name, Function1$mcII$sp for Int to Int — one letter per primitive type, feasible because it specializes over about nine primitives, where Fortress instantiates over every type expressible. The third camp keys specialization on data instead of names: the CLR (the model Fortress's record cites for stamping, C# style) identifies a generic instantiation by type handles the runtime carries, and the JVM's own future, Valhalla's species, does the same — the name stays generic and the type arguments travel beside it. Fortress is boxed in by one JVM fact: its loader stamps a class the first time something asks for it by name, and the loadClass protocol hands the loader only a name string, so the name must encode the whole instantiation. That rules out the CLR's way without deeper changes, but not compression: a Swift-style substitution scheme would still be a single string and still decode uniquely. So the peers say: what Fortress does is the unusual corner — name-keyed AND uncompressed — and the cheap move, if one is ever needed, is Scala's and Swift's, compress the encoding and keep the name-keyed loader.
+
+§ curator 731c804b-4e8a-4ed7 2026-12-15 00:27:20Z page 5bcbc3a4, read 00:27:30Z, at Change 293 · compiler.md, “Running”Reading a jar that the compile writes
+You said Swift compression scheme would be a drop in mechanism? Really?! Should were measure what it buys?
+§ notice 0afedbb9-bd91-4d30 2026-12-15 00:27:21Z check-in
+§ work 586cd50c-4eac-45ad 2026-12-15 00:27:24Z 33s, 3 calls (ArtifactComments 2, ReadNotifications 1): ReadNotifications; ArtifactComments read; ArtifactComments reply
+§ coordinator 092ff601-867b-4d01 2026-12-15 00:27:57Z page 5bcbc3a4
+No — "drop-in" overstated it, and I take it back. The names are not only written, they are parsed: the class loader reads the ⟦ ⟧ brackets out of a requested name to learn which template to stamp and with what arguments, the run time builds such names for its type descriptors, and the frames code joins names by string. The architecture review counted name mangling among the decisions written in several places today. A compressed scheme changes every one of those readers and writers at once, so before the naming consolidation lands it is anything but drop-in; after it, when one function owns the encoding and one owns the decoding, swapping the encoding becomes the small change I was describing. I conflated the two states. On measuring: I'd hold off, by your own November rule — does it move microGPT compiled and fast? It does not: the steady step never touches a name, so compression buys footprint and load time only. What it could buy in bytes we already know for free, statically: at most the 1.76 MB of name strings, realistically some fraction of it. What it buys in seconds would need a timing, with a method you approve first. My recommendation: no measurement now; the 48 % count is in the record as F-538 with the consolidation path named, and the question comes back if load time ever shows up as a measured cost or a name hits a real limit.
+§ notice 8236761d-1887-450e 2026-12-15 00:30:49Z check-in
+
+§ curator 3f28d25e-b8b2-48b4 2026-12-15 00:30:49Z page 5bcbc3a4, read 00:30:56Z, at Change 293 · compiler.md, “Running”Reading a jar that the compile writes
+But realistically, how much it could save and how much would we have to adapt their mechanism?
+§ work 93a97255-e7d6-48b5 2026-12-15 00:30:52Z 4s, 2 calls (ReadNotifications 1, ArtifactComments 1): ReadNotifications; ArtifactComments read
+§ coordinator 20a0f084-c305-45a3 2026-12-15 00:31:17Z interim, after notice
+His question has a measurable half — a static simulation of what compression reaches on the real names costs nothing. Running it.
+§ work cfcfb0f5-275c-4c86 2026-12-15 00:31:27Z 38s, 3 calls (Bash 2, ArtifactComments 1): Simulate compressed naming on the real name strings; ArtifactComments reply; Add the simulation to F-538, commit, push
+§ notice 6b91e56e-3867-4a19 2026-12-15 00:35:27Z check-in
+
+§ curator d85739d8-5cbd-4388 2026-12-15 00:35:27Z page 5bcbc3a4, read 00:35:38Z
+It should be one rung in the plan. It’s egregiously wasteful. We are not that filthy rich that we can afford this.
+§ work 064898da-78ce-45c6 2026-12-15 00:35:31Z 7s, 2 calls (ReadNotifications 1, ArtifactComments 1): ReadNotifications; ArtifactComments read
+§ coordinator c1249816-d13c-4d87 2026-12-15 00:35:54Z interim, after notice
+His word decides it: the compact naming scheme becomes a rung in the plan. Checking the rung table for the naming consolidation it builds on, then recording the decision.
+§ work 69d1b15d-7548-47bb 2026-12-15 00:35:55Z 25s, 2 calls (Bash 2): Find the naming consolidation rung in the table; Read rung table batch sections
+§ coordinator 496e7280-005f-446c 2026-12-15 00:37:00Z interim, after notice
+His word decides it. Recording the decision, adding the rung, and updating F-538.
+§ work cd95f190-a1a4-4323 2026-12-15 00:37:05Z 2m16s, 10 calls (Bash 5, Edit 3, ArtifactComments 2): Add POSITIONS entry for the compact naming decision; Point F-538 at P-194; Edit representation-design/00-rungs.md x3; Commit and push P-194, F-538 and the NC rung; ArtifactComments reply; ArtifactComments resolve; Check backup and git after the VM change; Update boot note, commit, push
