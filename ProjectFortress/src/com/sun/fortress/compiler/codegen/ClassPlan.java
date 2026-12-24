@@ -592,8 +592,9 @@ final class ClassPlan {
     }
 
     /** Whether a component that imports the type of m, as exported declares it, knows of m. */
-    private static boolean known(Map<String, TraitIndex> exported, Member m) {
-        if (m.owner.getName().getApiName().isSome()) return true;
+    private boolean known(Map<String, TraitIndex> exported, Member m) {
+        Option<APIName> from = m.owner.getName().getApiName();
+        if (from.isSome() && !from.unwrap().equals(api)) return true;
         TraitIndex t = exported.get(m.owner.getName().getText());
         return t == null || declares(t, m);
     }

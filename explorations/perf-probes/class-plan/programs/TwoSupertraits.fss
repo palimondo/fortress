@@ -1,0 +1,69 @@
+(* An object of two traits that each narrow some methods of a third: each call through the third runs the most specific body. Prints six lines of what ran. *)
+component TwoSupertraits
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+object Ci extends Shape end
+
+trait A[\T\]
+    getter g(): Object = "A.g"
+    m(x: Object): Object = "A.m"
+    gen[\U extends Object\](x: U): Object = "A.gen"
+    opr ODOT(self, x: T): Object = "A.odot"
+    opr ODOT(self, x: T, y: Shape): Object = "A.odot2"
+    q(x: T): Object = "A.q"
+end
+trait B[\T\] extends A[\T\]
+    m(x: String): String = "B.m"
+    gen[\U extends Shape\](x: U): String = "B.gen"
+    opr ODOT(self, x: T): String = "B.odot"
+end
+trait C[\T\] extends A[\T\]
+    getter g(): String = "C.g"
+    m(x: ZZ32): String = "C.m"
+    q(x: T): String = "C.q"
+end
+object O[\T\] extends { C[\T\], B[\T\] }
+    m(x: Sq): String = "O.m"
+    opr ODOT(self, x: T, y: Sq): String = "O.odot2"
+end
+object P[\T\] extends { B[\T\], C[\T\] } end
+object Pt extends { B[\(ZZ32, ZZ32)\], C[\(ZZ32, ZZ32)\] }
+    q(x: ZZ32, y: ZZ32): String = "Pt.q"
+end
+
+str(o: Object): String = typecase o of
+        s: String => s
+        else => "?"
+    end
+
+all[\T\](a: A[\T\], x: T): () = do
+    s: Object = "s"
+    q: Object = Sq
+    c: Object = 7
+    sq: Shape = Sq
+    ci: Shape = Ci
+    print(str(a.m(a)) || " ")
+    print(str(a.m(s)) || " ")
+    print(str(a.m(q)) || " ")
+    print(str(a.m(c)) || " ")
+    print(str(a.gen[\Object\](s)) || " ")
+    print(str(a.gen(q)) || " ")
+    print(str(a.gen[\Shape\](sq)) || " ")
+    print(str(a ODOT x) || " ")
+    print(str(a.q(x)) || " ")
+    print(str(a.g) || " ")
+    println("")
+end
+
+run(): () = do
+    all[\ZZ32\](O[\ZZ32\], 1)
+    all[\Object\](O[\Object\], "x")
+    all[\ZZ32\](P[\ZZ32\], 1)
+    all[\Object\](P[\Object\], "x")
+    all[\(ZZ32, ZZ32)\](P[\(ZZ32, ZZ32)\], (1, 2))
+    all[\(ZZ32, ZZ32)\](Pt, (1, 2))
+end
+
+end
