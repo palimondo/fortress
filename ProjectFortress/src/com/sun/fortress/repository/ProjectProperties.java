@@ -18,6 +18,7 @@ import com.sun.fortress.useful.Useful;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.List;
 
 public class ProjectProperties {
 
@@ -225,16 +226,52 @@ public class ProjectProperties {
     }
 
     /**
+     * The switches of the compiler and of walk that can change what the store of components keeps (Fingerprint).  The name of
+     * an entry holds each of them that is set (switchesSet).
+     */
+    private static final List<String> SWITCHES_OF_AN_ENTRY = List.of(
+        "fortress.analyzer.answers.cache", "fortress.analyzer.clauses.cache", "fortress.analyzer.excludes.cache",
+        "fortress.analyzer.exclusion.cache", "fortress.analyzer.ground.cache", "fortress.analyzer.normalize.Other.cache",
+        "fortress.analyzer.normalize.arrow.cache", "fortress.analyzer.normalize.trait.cache",
+        "fortress.analyzer.normalize.tuple.cache", "fortress.analyzer.normalize.var.cache", "fortress.analyzer.overload.cache",
+        "fortress.analyzer.reduce.cache", "fortress.analyzer.subtype.cache", "fortress.analyzer.typecons.cache",
+        "fortress.astio.astgenserialization", "fortress.astio.fieldlabels", "fortress.astio.indent",
+        "fortress.compile.desugar.assignment", "fortress.compile.desugar.chainexpr", "fortress.compile.desugar.coercion",
+        "fortress.compile.desugar.getset", "fortress.compile.desugar.objexpr", "fortress.compile.macro",
+        "fortress.compile.predesugar.assignment", "fortress.compile.predesugar.extendsobject", "fortress.compile.testcoercion",
+        "fortress.compile.typecheck", "fortress.compile.usescala",
+        "fortress.disable.contravariance", "fortress.schema.subtype.cache");
+
+    /** The switches that change nothing that is kept: they print or verify beside the work, or are read by a run or a test. */
+    private static final List<String> OTHER_SWITCHES = List.of(
+        "fortress.bytecode.list", "fortress.bytecode.verify", "fortress.debug.analyzer.subtype", "fortress.debug.method.tagging",
+        "fortress.debug.overloaded.methods", "fortress.junit.reset", "fortress.junit.verbose", "fortress.log.classloads",
+        "fortress.test.compiled.environments", "fortress.test.leaks", "fortress.unittests.noopt");
+
+    /** The switches that can change an entry of the store, those that are set, each with its value. */
+    public static String switchesSet() {
+        StringBuilder set = new StringBuilder();
+        for (String s : SWITCHES_OF_AN_ENTRY)
+            if (allProps.get(s) != null) set.append(" ").append(s).append("=").append(getBoolean(s, true));
+        return set.toString();
+    }
+
+    /**
      * Get a boolean property or environment variable.
      * Use property.naming.conventions, these are automatically
      * translated to ENVIRONMENT_NAMING_CONVENTIONS for environment
      * variables and fields of ProjectProperties itself.
+     * The property stands in one of the two lists above, so that a new one
+     * is not left out of the names of the store's entries by oversight.
      *
      * @param s
      * @param ifMissing
      * @return
      */
     static final public boolean getBoolean(String s, boolean ifMissing) {
+        if (!SWITCHES_OF_AN_ENTRY.contains(s) && !OTHER_SWITCHES.contains(s))
+            throw new Error("The switch " + s + " stands in no list of ProjectProperties: it goes into SWITCHES_OF_AN_ENTRY if it" +
+                            " can change what a compile or walk keeps, else into OTHER_SWITCHES");
         String result = allProps.get(s);
         if (result != null) result = Useful.substituteVarsCompletely(result, allProps, 1000);
         if (result == null) return ifMissing;
