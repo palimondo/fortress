@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "f2ad96bbd42f"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T15:44Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "c0d49d3d8423"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T15:45Z"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": null, "how": "program"}
 {"id": "f7f68d4c-588d", "timestamp": "2026-12-24T15:24:42.134Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "loaded"}
@@ -68,3 +68,5 @@
 {"id": "30192a72-3369", "timestamp": "2026-12-24T15:43:50.951Z", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/TRIAL.md", "tree": "fortress-reading", "how": "read", "part": "1-15000 bytes"}
 {"id": "30192a72-3369", "timestamp": "2026-12-24T15:43:50.951Z", "file": null, "how": "program"}
 {"id": "20b5691b-5cbc", "timestamp": "2026-12-24T15:44:17.456Z", "file": null, "how": "program"}
+{"id": "7f0a8a22-7672", "timestamp": "2026-12-24T15:44:40.875Z", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "c8f1c81892aa", "at": "origin/probe/session", "how": "read", "part": "part"}
+{"id": "7f0a8a22-7672", "timestamp": "2026-12-24T15:44:40.875Z", "file": null, "how": "program"}
