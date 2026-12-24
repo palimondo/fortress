@@ -1,6 +1,7 @@
 (* < where no type takes both sides: the note beside this folder, section 4. On the landed library the third line stops, 'Failed to find any matching overload'. Tried on a copy with patch 8:
      opr <[\T extends Number\](a:T, b:T):Boolean      the library does not load (the Meet Rule, beside StandardPartialOrder's <)
-     opr <(a:RR64, b:QQ):Boolean, and (a:QQ, b:RR64)  the third and fourth lines are right, the second stops, 'Ambiguous coercion' *)
+     opr <(a:RR64, b:QQ):Boolean, and (a:QQ, b:RR64)  the third and fourth lines are right, the second stops, 'Ambiguous coercion'
+     QQ takes RR64 and RR32 by a coercion              all four lines are right; n CMP x still stops *)
 component OrderBesideEquals
 export Executable
 run(): () = do
