@@ -56,7 +56,11 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     private final TypeNameEnv _env;
     private final Set<IdOrOpOrAnonymousName> _onDemandImports;
     private final List<StaticError> _errors;
-    /** The type and dimension declarations that reach the whole unit, by the name of each there (declareTypes). */
+    /**
+     * The declarations of the type namespace that reach here, by the name of each here: the type and dimension
+     * declarations that reach the whole unit (declareTypes), and the variables of the where clauses around
+     * (declareWhereVariables).
+     */
     private final Map<String, ASTNode> _declared;
 
     public TypeDisambiguator(TypeNameEnv env, Set<IdOrOpOrAnonymousName> onDemandImports, List<StaticError> errors) {
@@ -83,20 +87,24 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
         List<IdOrOp> names = new ArrayList<IdOrOp>();
         for (StaticParam p : typeVars) names.add(p.getName());
         refuseDeclaredInReach(names);
-        TypeNameEnv newEnv = new LocalStaticParamEnv(_env, typeVars);
-        return new TypeDisambiguator(newEnv, _onDemandImports, _errors, _declared);
+        return withParams(typeVars);
+    }
+
+    /** Return a TypeDisambiguator whose environment also holds the given type variables. */
+    private TypeDisambiguator withParams(List<StaticParam> typeVars) {
+        return new TypeDisambiguator(new LocalStaticParamEnv(_env, typeVars), _onDemandImports, _errors, _declared);
     }
 
     /**
      * Refuses each of the given names of one declaration's static parameters, its
-     * where clause's type variables or its where clause's type aliases, that a type
-     * declaration of overlapping reach declares: one that reaches the unit
-     * (declareTypes), or a static parameter or a where clause's alias around the
-     * declaration.  Two declarations of one name in one namespace whose reaches
-     * overlap are a static error unless one shadows the other, and no type
-     * declaration shadows another (declarations.tex, "Reach and Scope of
-     * Declarations"); every static-variable declaration declares its name in the
-     * type namespace (ibid., "Namespaces").
+     * where clause's variables or its where clause's type aliases, that a
+     * declaration of overlapping reach declares in the type namespace: one that
+     * reaches the unit (declareTypes), or a static parameter or a where clause's
+     * variable or alias around the declaration.  Two declarations of one name in
+     * one namespace whose reaches overlap are a static error unless one shadows
+     * the other, and no type declaration shadows another (declarations.tex,
+     * "Reach and Scope of Declarations"); every static-variable declaration
+     * declares its name in the type namespace (ibid., "Namespaces").
      */
     private void refuseDeclaredInReach(List<? extends IdOrOp> names) {
         for (IdOrOp name : names)
@@ -159,6 +167,24 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     }
 
     /**
+     * Return a TypeDisambiguator for the reach of the variables that the given
+     * where clause binds, of every kind: refuses each that is declared there
+     * already, and holds their names against the declarations inside.  It puts
+     * none in the environment, in which a name stands for a type.
+     */
+    private TypeDisambiguator declareWhereVariables(Option<WhereClause> where) {
+        if (where.isNone() || where.unwrap().getBindings().isEmpty()) return this;
+        List<IdOrOp> names = new ArrayList<IdOrOp>();
+        Map<String, ASTNode> declared = new HashMap<String, ASTNode>(_declared);
+        for (WhereBinding b : where.unwrap().getBindings()) {
+            names.add(b.getName());
+            declared.put(b.getName().getText(), b);
+        }
+        refuseDeclaredInReach(names);
+        return new TypeDisambiguator(_env, _onDemandImports, _errors, declared);
+    }
+
+    /**
      * Return a TypeDisambiguator whose environment also holds the type aliases
      * that the given where clause declares, which name types where the clause's
      * declaration is (declarations.tex, "type aliases in where clauses"); the
@@ -196,7 +222,8 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
                                                                 b.getSupers(), Option.<Type>none(), false));
         // So are the type aliases that it declares, which also name the where
         // clause's type variables.
-        TypeDisambiguator vw = (whereTypeVars.isEmpty() ? v : v.extend(whereTypeVars)).extendWhereAliases(traitWhere);
+        TypeDisambiguator vw = v.declareWhereVariables(traitWhere).withParams(whereTypeVars)
+                                .extendWhereAliases(traitWhere);
         List<TraitTypeWhere> before = NodeUtil.getExtendsClause(that);
         List<TraitTypeWhere> after = v.recurOnListOfTraitTypeWhere(before);
 // 	System.out.print(">>>  [ ");
@@ -231,7 +258,8 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
         TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that));
         // The type aliases that its where clause declares are in scope in the
         // object, but for its extends clause, as a trait's are.
-        TypeDisambiguator vw = v.extendWhereAliases(NodeUtil.getWhereClause(that));
+        TypeDisambiguator vw = v.declareWhereVariables(NodeUtil.getWhereClause(that))
+                                .extendWhereAliases(NodeUtil.getWhereClause(that));
         TraitTypeHeader header =
                 (TraitTypeHeader) forTraitTypeHeaderOnly(that.getHeader(),
                                                          v.recurOnListOfStaticParam(NodeUtil.getStaticParams(that)),
@@ -271,6 +299,7 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     public Node forFnDecl(final FnDecl that) {
         // The type aliases that its where clause declares are in scope in it.
         TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that))
+                                  .declareWhereVariables(NodeUtil.getWhereClause(that))
                                   .extendWhereAliases(NodeUtil.getWhereClause(that));
 
         FnHeader header = (FnHeader) forFnHeaderOnly(that.getHeader(),
