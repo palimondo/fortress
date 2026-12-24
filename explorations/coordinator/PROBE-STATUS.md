@@ -8,10 +8,10 @@ States: waiting, running, ready to merge.
 
 | branch | pieces | state | brings | leaves open |
 |---|---|---|---|---|
-| `probe/entry` | probe 1; 2, 3, design of 9 | waiting for the base build | | |
-| `probe/class-plan` | probe 2; design of 10 | waiting for the base build | | |
-| `probe/native-node` | probe 5; 7, design of 16 | waiting for the base build | | |
-| `probe/tree-check` | probe 6; the check that counts, the causes for 13 | waiting for the base build | | |
+| `probe/entry` | probe 1; 2, 3, design of 9 | running since 13:50 UTC | | |
+| `probe/class-plan` | probe 2; design of 10 | running since 13:50 UTC | | |
+| `probe/native-node` | probe 5; 7, design of 16 | running since 13:50 UTC | | |
+| `probe/tree-check` | probe 6; the check that counts, the causes for 13 | running since 13:50 UTC | | |
 | `probe/place-and-form` | probe 4; design of 14 | waiting for `probe/entry` | | |
 | `probe/one-evaluator` | 4 | waiting for a lane | | |
 | `probe/runtime-alone` | 5 | waiting for a lane | | |
