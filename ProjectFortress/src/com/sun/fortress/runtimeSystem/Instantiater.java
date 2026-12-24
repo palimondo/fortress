@@ -174,7 +174,7 @@ public class Instantiater extends ClassVisitor {
         		    altMv.visitEnd();   
         		}
         }
-        return new MethodInstantiater(mv, types, icl);
+        return new MethodInstantiater(mv, types, oprs, icl);
     }
 
     @Override

@@ -27,6 +27,7 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
 
 import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.Naming;
@@ -175,11 +176,12 @@ public class ManglingClassWriter extends ClassVisitor {
      * (an arrow, a tuple, a union), and a name of no class.
      */
     private static Header stampedHeader(String name) {
-        if (name.indexOf(Naming.LEFT_OXFORD_CHAR) < 0 || name.contains(Naming.ENVELOPE) || name.contains(Naming.GEAR))
+        CompiledName instance = CompiledName.ofClass(name);
+        if (instance.kind() != CompiledName.Kind.INSTANCE || instance.atOperators())
             return null;
-        String dename = Naming.demangleFortressIdentifier(name);
-        ArrayList<String> sargs = new ArrayList<String>();
-        String template = InstantiatingClassloader.genericTemplateName(dename, Naming.LEFT_OXFORD_CHAR, Naming.RIGHT_OXFORD_CHAR, sargs);
+        String dename = instance.text();
+        List<String> sargs = instance.argumentTexts();
+        String template = InstantiatingClassloader.templateName(instance);
         byte[] xb = classFile(template, "xlation");
         byte[] tb = xb == null ? null : classFile(template, "class");
         if (tb == null) return null;

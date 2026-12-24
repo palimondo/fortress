@@ -1,0 +1,3 @@
+# The program of an object at an operator argument that holds slashes compiles and links.
+tests=XXXSlashesInOprArgument
+link

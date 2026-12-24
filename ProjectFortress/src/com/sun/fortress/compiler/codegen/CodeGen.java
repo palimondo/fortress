@@ -169,6 +169,7 @@ import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.BAlongTree;
 import com.sun.fortress.runtimeSystem.InitializedInstanceField;
 import com.sun.fortress.runtimeSystem.InitializedStaticField;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
@@ -1062,7 +1063,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
         String returned = Naming.sigRet(thisSig);
         if (!returned.equals(Naming.sigRet(fwdSig)) ||
-            returned.startsWith(Naming.TUPLE_OX) || returned.startsWith(Naming.ARROW_OX))
+            InstantiatingClassloader.isTupleOrArrow(returned))
             InstantiatingClassloader.generalizedCastTo(bmv, returned);
         bmv.visitInsn(ARETURN);
         bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -4895,8 +4896,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         
         // This will need to generalize for covariant types, I expect
-        if (ret_type.startsWith(Naming.TUPLE_OX) ||
-                ret_type.startsWith(Naming.ARROW_OX) ) {
+        if (InstantiatingClassloader.isTupleOrArrow(ret_type)) {
             InstantiatingClassloader.generalizedCastTo(mv, ret_type);
         }
         mv.visitInsn(ARETURN);
@@ -5068,11 +5068,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         names.PCN = stem;
         names.PCNOuter = stem;
         if (fvts != null && fvts.size() > 0) {
-            names.PCN += Useful.listInDelimiters(Naming.LEFT_OXFORD, fvts, Naming.RIGHT_OXFORD);
-            names.PCNOuter += Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD;
             names.xldata = xlationData(Naming.FUNCTION_GENERIC_TAG);
             for (VarType v : fvts)
                 names.xldata.addKindAndNameToStaticParams(Naming.XL_TYPE, v.getName().getText());
+            names.PCN = CompiledName.spell(stem, names.xldata.staticParameterNames());
+            names.PCNOuter = stem + CompiledName.TEMPLATE_ARGUMENTS;
         }
         return names;
     }
@@ -8295,8 +8295,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                             "<clinit>", Naming.voidToVoid, null, null);
         pushValue.run();
         // Might condition cast-to on inequality of static types
-        if (tyName.startsWith(Naming.TUPLE_OX) ||
-                tyName.startsWith(Naming.ARROW_OX)   ) {
+        if (InstantiatingClassloader.isTupleOrArrow(tyName)) {
             InstantiatingClassloader.generalizedCastTo(mv, tyName);
         }
         if (isMutable) {
@@ -8463,7 +8462,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // used as a value is a ZZ32.
             addLineNumberInfo(v);
             String loadNat = Naming.opForString(Naming.natMethod,
-                    Naming.LEFT_OXFORD + id.getText() + Naming.RIGHT_OXFORD);
+                    CompiledName.spell("", Collections.singletonList(id.getText())));
             mv.visitMethodInsn(INVOKESTATIC, Naming.magicInterpClass, loadNat,
                     "()" + NamingCzar.descFortressZZ32);
             return;
@@ -10262,7 +10261,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         openedSizeTable();
         Pair<String, String> calleeInfo = functionalRefToPackageClassAndMethod(fn);
         mv.visitLdcInsn(genericTemplate(fn, calleeInfo.first(), calleeInfo.second(),
-                Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, null, arrow).first());
+                CompiledName.TEMPLATE_ARGUMENTS, null, arrow).first());
         /* Six descriptors at most as arguments of their own, more in an array, as
            RTHelpers.loadClosureClass takes them. */
         boolean inArray = sargs.size() > 6;

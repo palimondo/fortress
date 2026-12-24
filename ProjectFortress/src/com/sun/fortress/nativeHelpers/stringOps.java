@@ -14,8 +14,8 @@ package com.sun.fortress.nativeHelpers;
 import java.util.List;
 
 import com.sun.fortress.compiler.runtimeValues.FValue;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Naming;
-import com.sun.fortress.runtimeSystem.RTHelpers;
 import com.sun.fortress.useful.Useful;
 
 public class stringOps {
@@ -95,7 +95,7 @@ public class stringOps {
 
     /* The Fortress type name of a value, static arguments included: Box[\ZZ32\]. */
     public static String typeName(fortress.AnyType.Any a) {
-        return fortressTypeName(Naming.demangleFortressIdentifier(Naming.dotToSep(a.getClass().getName())));
+        return fortressTypeName(CompiledName.ofClass(a.getClass().getName()));
     }
 
     /* The one library's objects that hold the values of a trait of the language, by the name of
@@ -110,27 +110,35 @@ public class stringOps {
         LANGUAGE_TRAITS.put("fortress/FortressLibrary$Ratio", "QQ");
     }
 
-    private static String fortressTypeName(String s) {
-        if (s.equals(Naming.SNOWMAN)) return "()";
-        String trait = LANGUAGE_TRAITS.get(s);
+    private static String fortressTypeName(CompiledName type) {
+        if (type.kind() == CompiledName.Kind.VOID) return "()";
+        String trait = LANGUAGE_TRAITS.get(type.text());
         if (trait != null) return trait;
-        int left = s.indexOf(Naming.LEFT_OXFORD_CHAR);
-        String stem = left == -1 ? s : s.substring(0, left);
+        List<CompiledName> args = type.arguments();
+        switch (type.kind()) {
+        case ARROW:
+        case ABSTRACT_ARROW: {
+            int last = args.size() - 1;
+            String inner = typeNames(args.subList(0, last));
+            return (last == 1 ? inner : "(" + inner + ")") + "->" + fortressTypeName(args.get(last));
+        }
+        case TUPLE:
+        case CONCRETE_TUPLE:
+            return "(" + typeNames(args) + ")";
+        }
+        String stem = type.stem();
         String name = stem.substring(Math.max(stem.lastIndexOf('/'), stem.lastIndexOf('$')) + 1);
         if (stem.startsWith(Naming.RT_VALUES_PKG)) name = name.substring(1); // FZZ32 is ZZ32
-        if (left == -1) return name;
-        List<String> args = RTHelpers.extractStringParameters(s);
-        boolean arrow = stem.equals(Naming.ARROW_TAG) || stem.equals(Naming.ABSTRACT_ARROW);
-        int last = arrow ? args.size() - 1 : args.size();
+        return type.hasBrackets() ? name + "[\\" + typeNames(args) + "\\]" : name;
+    }
+
+    private static String typeNames(List<CompiledName> types) {
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < last; i++)
-            sb.append(i == 0 ? "" : ",").append(fortressTypeName(args.get(i)));
-        String inner = sb.toString();
-        if (arrow)
-            return (last == 1 ? inner : "(" + inner + ")") + "->" + fortressTypeName(args.get(last));
-        if (stem.equals(Naming.TUPLE_TAG) || stem.equals(Naming.CONCRETE_TUPLE))
-            return "(" + inner + ")";
-        return name + "[\\" + inner + "\\]";
+        for (CompiledName t : types) {
+            if (sb.length() > 0) sb.append(",");
+            sb.append(fortressTypeName(t));
+        }
+        return sb.toString();
     }
 
     /* The compiled default asString: the Java rendering a value's class has of its own, else its Fortress type name. */
