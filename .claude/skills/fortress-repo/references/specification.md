@@ -16,10 +16,12 @@ To weigh the specification against the team's later texts, or to find the design
 
 ## Changing the text: the revision form
 
-Every change of the text has the four parts below, so that no disagreement between the text and an implementation stays hidden.
+The text says what the language is. It lasts, while a defect is repaired and its ledger row closes. Write no defect of walk or the compiled path into the text, and name neither a ledger row nor the ledger there. The row cites the passage instead (`records.md`, "The gap ledger"). Only a decision of the curator puts a limit of an implementation into the text.
+
+Every change of the text has the four parts below, so that a reader sees what the revival changed, and why.
 
 1. An entry in the revival section of Appendix I: a `\subsection` with a `\seclabel`. The entry gives:
-   - the affected sections, the change, its rationale and its effect. The effect names each departure: each way in which walk or the compiled path does not do what the new text says, with its ledger row.
+   - the affected sections, the change, its rationale and its effect on the language: which programs become valid, stop being valid or answer otherwise;
    - the original text, quoted with its path and line in `Specification-1.0-frozen/`;
    - what a reversal to the alternative not taken would need;
    - the decision of the curator that it follows (its POSITIONS entry), or the reason that your brief gives.
@@ -56,7 +58,6 @@ To check your LaTeX, build the specification in a built tree, after the setup li
 
 - If a decision of the curator says which side is correct, the other side is wrong. If the wrong side is in your area, change it to agree. If not, record the departure as `tests-writing.md`, "How a defect is recorded", says.
 - If no decision says so, the disagreement is a conflict. Switch to exploring (`exploring.md`).
-- If the passage has an Appendix I entry, name the departure or the conflict in the entry's effect, with its ledger row. Then the text claims no more than holds.
 
 ## Citing it
 
