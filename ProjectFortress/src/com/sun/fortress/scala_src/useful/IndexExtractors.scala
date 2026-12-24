@@ -69,20 +69,20 @@ object SFunctionalMethod {
 object SDeclaredMethod {
   def unapply(method:DeclaredMethod) =
     Some((method.ast, method.declaringTrait))
-  def apply(fndecl:FnDecl, tdecl:TraitObjectDecl) =
-    new DeclaredMethod(fndecl, tdecl)
+  def apply(fndecl:FnDecl, tdecl:TraitObjectDecl, api:JOption[APIName]) =
+    new DeclaredMethod(fndecl, tdecl, api)
 }
 
 object SFieldGetterMethod {
   def unapply(method:FieldGetterMethod) =
     Some((method.ast, method.declaringTrait))
-  def apply(binding:Binding, tdecl:TraitObjectDecl) =
-    new FieldGetterMethod(binding, tdecl)
+  def apply(binding:Binding, tdecl:TraitObjectDecl, api:JOption[APIName]) =
+    new FieldGetterMethod(binding, tdecl, api)
 }
 
 object SFieldSetterMethod {
   def unapply(method:FieldSetterMethod) =
     Some((method.ast, method.declaringTrait))
-  def apply(binding:Binding, tdecl:TraitObjectDecl) =
-    new FieldSetterMethod(binding, tdecl)
+  def apply(binding:Binding, tdecl:TraitObjectDecl, api:JOption[APIName]) =
+    new FieldSetterMethod(binding, tdecl, api)
 }

@@ -121,6 +121,7 @@ import com.sun.fortress.nodes.ObjectDecl;
 import com.sun.fortress.nodes.Op;
 import com.sun.fortress.nodes.OpArg;
 import com.sun.fortress.nodes.OpExpr;
+import com.sun.fortress.nodes.Overloading;
 import com.sun.fortress.nodes.OpRef;
 import com.sun.fortress.nodes.Param;
 import com.sun.fortress.nodes.Pattern;
@@ -8863,24 +8864,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
               " method = ", x.getMethod(),
               " static args = ", x.getStaticArgs(),
               " args = ", x.getArg(),
-              " overloading type = " + x.getOverloadingType());
+              " overloading = " + x.getOverloading());
         IdOrOp method = x.getMethod();
         Expr obj = x.getObj();
         List<StaticArg> method_sargs = x.getStaticArgs();
         Expr arg = x.getArg();
 
-        Option<Type> mt = x.getOverloadingType();
+        Option<Overloading> chosen = x.getOverloading();
         Type domain_type;
         Type range_type;
-        if ((mt.isSome())) {
-            ArrowType sigtype = (ArrowType) mt.unwrap();
+        if (chosen.isSome()) {
+            ArrowType sigtype = chosen.unwrap().getType().unwrap();
             domain_type = sigtype.getDomain();
             range_type = sigtype.getRange();
         } else {
-            // A call without the checker's arrow, which no getter's or setter's
+            // A call without the checker's choice, which no getter's or setter's
             // call is: the desugarer rewrites a compound assignment to a field
             // before the checker (PreTypeCheckDesugarer.desugarComponent), so its
-            // read is a field read with its getter's arrow.  Typed by the
+            // read is a field read with its getter.  Typed by the
             // argument's and the call's own static types.
             domain_type = exprType(arg);
             range_type = exprType(x);
@@ -8892,13 +8893,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
            method's owner among the conjuncts, and the receiver is cast to it. */
         TraitType receiverCast = null;
         if (receiverType instanceof IntersectionType) {
-            receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, mt);
+            receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, chosen);
             receiverType = receiverCast;
         }
         /* A type variable: the call goes to the method's owner among the variable's
            bounds, and the receiver is cast to it. */
         if (receiverType instanceof VarType) {
-            receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt);
+            receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, chosen);
             receiverType = receiverCast;
         }
 //        if (!(receiverType instanceof TraitType)) {
@@ -8954,7 +8955,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 String string_sargs = NamingCzar.instantiatedGenericDecoration(prepended_method_sargs, thisApi());
                               
                 // assumption -- Schema had better be here.
-                Type overloading_schema = x.getOverloadingSchema().unwrap();
+                Type overloading_schema = x.getOverloading().unwrap().getSchema().unwrap();
                 
                 TraitType rt_tt = ((TraitType)receiverType);
                 List<StaticArg> rt_args = rt_tt.getArgs();
@@ -9157,12 +9158,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * class runs its own: the first is taken.
      */
     private TraitType intersectionMethodOwner(ASTNode x, IntersectionType it, IdOrOp method,
-                                              Option<Type> overloadingType) {
+                                              Option<Overloading> chosen) {
         List<TraitType> conjuncts = new ArrayList<TraitType>();
         traitConjuncts(it, conjuncts);
         Id declaring = null;
-        if (overloadingType.isSome() && overloadingType.unwrap() instanceof ArrowType) {
-            Option<MethodInfo> omi = ((ArrowType) overloadingType.unwrap()).getMethodInfo();
+        if (chosen.isSome()) {
+            Option<MethodInfo> omi = chosen.unwrap().getType().unwrap().getMethodInfo();
             if (omi.isSome()) {
                 Type self = omi.unwrap().getSelfType();
                 if (self instanceof TraitSelfType) self = ((TraitSelfType) self).getNamed();
@@ -9196,7 +9197,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * checker finds no method through one (Common.traitTypesCallable).
      */
     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
-                                              Option<Type> overloadingType) {
+                                              Option<Overloading> chosen) {
         scala.Option<StaticParam> sp = typeAnalyzer.env().staticParam(v.getName());
         List<TraitType> bounds = new ArrayList<TraitType>();
         if (sp.isDefined())
@@ -9205,7 +9206,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
         return intersectionMethodOwner(x, NodeFactory.makeIntersectionType(NodeUtil.getSpan(v),
                                                                            new ArrayList<Type>(bounds)),
-                                       method, overloadingType);
+                                       method, chosen);
     }
 
     /* The trait types among the conjuncts of t, nested intersections opened, in their order. */
