@@ -9475,6 +9475,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 arg.accept(this);
                 int l = arg_tts.size();
                 String owner = NamingCzar.jvmTypeDesc(arg_tt, thisApi(), Flatten.Role.CLASS);
+                // each element goes to the parameter that takes it
+                List<Type> takers = NamingCzar.spreadsTuple(domain_type, Flatten.Role.PARAMETERS) ?
+                    ((TupleType) domain_type).getElements() : arg_tts;
 
                 for (int i = 0; i < l; i++) {
                     Type t = arg_tts.get(i);
@@ -9485,10 +9488,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         mv.visitInsn(DUP);
                         mv.visitMethodInsn(INVOKEINTERFACE, owner, m, "()"+sig);
                         conditionallyCastParameter((Expr)null, t); // can't quite figure out what the type is here.
+                        castTupleElement(t, takers.get(i));
                         mv.visitInsn(SWAP);
                     } else {
                         mv.visitMethodInsn(INVOKEINTERFACE, owner, m, "()"+sig);
                         conditionallyCastParameter((Expr)null, t); // can't quite figure out what the type is here.
+                        castTupleElement(t, takers.get(i));
                     }
                 }
                
@@ -9580,9 +9585,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
-    /* Casts an element of a tuple binding's right side, on the stack at the type from, to the
-       type of the name that takes it, where that is another arrow or tuple type: a function and
-       a tuple implement the interface of their own type alone. */
+    /* Casts an element of a tuple, on the stack at the type from, to the type of the name of a
+       tuple binding or the parameter that takes it, where that is another arrow or tuple type:
+       a function and a tuple implement the interface of their own type alone. */
     private void castTupleElement(Type from, Type to) {
         if ((to instanceof ArrowType || to instanceof TupleType) && 0 != NodeComparator.compare(from, to))
             conditionallyCastParameter(Wrapper.make(from), to);
