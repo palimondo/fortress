@@ -116,7 +116,7 @@ It ran on the build of `3e09c34f8f`, the last commit that touches the compiler.
 
 **Step 1.** I found three differences, and none that a program shows.
 
-- A coercion's own parameter with the name of its type's: `whereHolds` read the type's size when it decided, and the coercion's own when it looked for a stated condition; `unmetCondition` always read the inner one. The front end refuses such a program: 'Type n is already declared.', for `value object Word[\nat n\]` with `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { n <= 1 }`, and the same for a method of a generic trait. The inner one now counts, in both.
+- A coercion's own parameter with the name of its type's: `whereHolds` read the type's size when it decided, and the coercion's own when it looked for a stated condition; `unmetCondition` always read the inner one. The front end refuses such a program: 'Type n is already declared.', for `value object Word[\nat n\]` with `coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) where { n <= 1 }`, and the same for a method of a generic trait and for a variable of a coercion's own `where` clause. Both now read the inner one where it is a numeral; where it is open, `Sizes` still decides by the outer one's numeral, as `unmetCondition` did.
 - Static arguments that are not as many as the parameters: `whereHolds` let the coercion apply, `unmetCondition` read the condition as open. The arguments come from the inference over the same declaration, one for each parameter, so this does not occur.
 - At a constructor `unmetCondition` did not look at the conditions around. It still leaves an open condition to the instance; it only looks first.
 
