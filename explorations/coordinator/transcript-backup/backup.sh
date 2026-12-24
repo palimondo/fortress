@@ -8,9 +8,9 @@
 #                    always with status 0.
 #   backup.sh --run  (the runner) makes one pass per request until none is
 #                    left: backup_transcripts.py, commit, push, gc, then the
-#                    workbench's step (below). Silent; one line per pass in
-#                    .backup.log. Run by hand, it waits for any runner at
-#                    work, then makes a pass.
+#                    workbench's step, then the look at new talk (below).
+#                    Silent; one line per pass in .backup.log. Run by hand, it
+#                    waits for any runner at work, then makes a pass.
 #
 # Layout assumption: this script lives in <worktree>/scripts/ where
 # <worktree> is a git worktree checked out to the orphan branch
@@ -24,6 +24,7 @@
 #   .backup.state    backup_transcripts.py's record of what it last read/wrote
 #   .backup.workbench      workbench.py's mark of its last run
 #   .backup.workbench.log  one line per step of the workbench
+#   .backup.new-talk/      the working files of new_talk.py
 #   .backup.log      one line per pass, after one for each old snapshot that
 #                    the pass kept beside the new one; the last 200 are kept
 #
@@ -50,7 +51,12 @@ PENDING="$WT/.backup.pending"
 LOG="$WT/.backup.log"
 exec </dev/null >/dev/null 2>&1
 
+# A headless session (claude -p) was started from another session's shell, so its
+# process has CLAUDECODE in the environment that it started with.
 if [ "${1:-}" != --run ]; then
+  if [ -n "${FORTRESS_HEADLESS:-}" ] || grep -qz '^CLAUDECODE=' "/proc/${CLAUDE_PID:-none}/environ"; then
+    export BACKUP_HEADLESS=1
+  fi
   touch "$PENDING"
   exec 9>>"$LOCK" || exit 0
   flock -n 9            # if one is at work, the new runner waits for it
@@ -183,6 +189,18 @@ if [ "${1:-}" = --run ] && [ "${2:-}" = --workbench ]; then
   exit 0
 fi
 
+# The step behind that one: has the newest talk marked by readers once enough
+# of it has gathered (new_talk.py, whose settings hold the switch). It is only
+# started here. It runs by itself, for minutes, without the lock, and takes the
+# lock for a moment when it stores. Two never run at once: it has a lock of its
+# own. The runner of a headless session doesn't start it, and neither does one
+# whose session is over, since its readers need the session's proxy.
+NEW_TALK="${NEW_TALK_SCRIPT:-/home/user/fortress/.claude/skills/coordinator/scripts/annotate/new_talk.py}"
+new_talk() {
+  [ -z "${BACKUP_HEADLESS:-}" ] && ! proxy_gone || return
+  setsid nohup nice -n 10 python3 "$NEW_TALK" --start 9>&- &
+}
+
 # Hold the lock: inherited from the hook that started this runner, or, run
 # by hand, taken here once any runner at work has finished.
 if ! [ /proc/$$/fd/9 -ef "$LOCK" ]; then
@@ -196,6 +214,7 @@ while :; do
     pass 9>&-
     [ "$push" != left ] || { touch "$PENDING"; exit 0; }
     [ -e "$PENDING" ] || timeout -k 5 90 "$WT/scripts/backup.sh" --run --workbench 9>&- || :
+    [ -e "$PENDING" ] || new_talk
   done
   flock -u 9
   # A hook that found the lock held left its request for this runner.

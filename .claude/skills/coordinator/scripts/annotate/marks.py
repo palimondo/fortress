@@ -27,6 +27,8 @@ coordinator says of a line, that it is done or answered, stands beside it with i
   marks.py TAG --unanswered                the coordinator's offers, questions and suggestions that they never reacted to
   marks.py TAG --back ID                   from a point to where its matter began
   marks.py --figures 'conversation|transcript'          each number with a unit in a sentence that fits, in order of time; it needs no marks
+  The last line of an answer says which talk no reader has marked yet, with the command that prints it: the newest, up to a stretch, is always
+  among it (new_talk.py).
   Behind the words of a point stands "(gloss: ...)", the sentence of the reader that marked it, where the words say too little by
   themselves ("Can you cost it?") or are cut.
   Where: --in ID..ID or FROM [TO]; --who curator; --json gives a line for each point, with its words; --all shows the bare
@@ -1085,6 +1087,20 @@ def show_context(M, S, fits, length, inside=lambda t: True):
     print('\n\n'.join(out + [end] * bool(end)))
 
 
+UNMARKED = 'Not in this answer, since no reader has marked it yet: '
+
+
+def unmarked(M, inside):
+    """A line on the talk that the answer can't know, as far as it lies where was asked; '' if there is none."""
+    L = [(part, some) for part, rows, *_ in A.unread(A.name_of(M.tag)) for some in [[r for r in rows if inside(M.text[B.bare(r['id'])])]] if any(r['kind'] == 'curator' for r in some)] if A.name_of(M.tag) is not None else []
+    new = [x for x in L if W.seconds(L[-1][0].end) - W.seconds(x[0].end) < 3 * 86400]
+    said = ['the talk of %s to %s, %d messages of the curator\'s: workbench.py %s..%s --who both' % (max(some[0]['ts'], part.start)[:16].replace('T', ' '), some[-1]['ts'][:16].replace('T', ' '), sum(r['kind'] == 'curator' for r in some), some[0]['id'], some[-1]['id']) for part, some in new]
+    old = [some for x, some in L if not any(x is y for y, _ in new)]
+    if old:
+        said.append('%d older parts, %s to %s' % (len(old), old[0][0]['ts'][:10], old[-1][-1]['ts'][:10]))
+    return UNMARKED + '; '.join(said) if said else ''
+
+
 def main(*what):
     o, name, tag = collections.defaultdict(list), None, None
     for x in what:
@@ -1141,6 +1157,8 @@ def main(*what):
                     print(json.dumps(dict(p, who=M.who(p['id']), ts=M.ts(p), words=M.words(p)), ensure_ascii=False))
                 else:
                     S.show(p)
+    if not any(x in o for x in ('json', 'topics', 'back')) and unmarked(M, inside):
+        print('\n' + unmarked(M, inside))
 
 
 if __name__ == '__main__':

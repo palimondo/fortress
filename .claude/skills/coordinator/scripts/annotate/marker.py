@@ -65,20 +65,23 @@ GARBLED = re.search(r'mend what dictation garbled \((.*?)\)', R.TASK)[1]       #
 
 # ---- the pieces ----
 
-def pieces(share, size):
-    """A stretch, cut before messages of the curator's: "stretch", "turn", or pieces of about size characters."""
+def pieces(share, size, start=0):
+    """A stretch, cut before messages of the curator's: "stretch", "turn", or pieces of about size characters. start: the row from which on
+    it is cut. Text that comes later moves no cut: a piece ends where the next exchange would make it too long. So a part that still goes on
+    has the same pieces as in the end, but for the last one."""
     if size == 'stretch':
         return share.pieces()
     cuts = [n for n, r in enumerate(share.rows) if n and r['kind'] == 'curator' and any(x['kind'] == 'coordinator' for x in share.rows[max([m for m in range(n) if share.rows[m]['kind'] == 'curator'], default=0):n])]
+    cuts = [n for n in cuts if n > start]
     if size != 'turn':
-        taken, last = [], 0
+        taken, last = [], start
         for n, after in zip(cuts, cuts[1:] + [None]):
             if (share.at[after] if after else len(share.text)) - share.at[last] > size:
                 taken.append(n)
                 last = n
         cuts = taken
     out = []
-    for a, b in zip([0] + cuts, cuts + [len(share.rows)]):
+    for a, b in zip([start] + cuts, cuts + [len(share.rows)]):
         lead, texts = a, 0
         while lead and texts < BEFORE and share.at[a] - share.at[lead - 1] <= R.LEAD:
             lead -= 1
@@ -308,11 +311,18 @@ def write(read, tag, by):
     held = collections.defaultdict(list)            # the points of each record, numbered
     for i, L in was.items():
         held[i] = [p for p in L if '.' in p['id']]
+    seen = collections.defaultdict(list)            # the ranges that were read now: messages that reached the coordinator in one record can lie in two pieces
+    for share, _ in read:
+        for r in share.own:
+            if r['kind'] != 'work':
+                a = share.records[B.bare(r['id'])].shift[r['id']]
+                seen[B.bare(r['id'])].append([a, a + max(1, len(r['text']))])
     for i in mine:
         gone = {p['id']: p for p in held[i]}
+        other = {p['id'] for p in held[i] if p.get('at') and i in seen and not any(B.over(p.get('whole', p['at']), x) for x in seen[i])}
         # what the go "cut" had made of a point is one again here: the whole keeps its number, and the pieces keep theirs for the next cut
         L = R.numbered(i, new.get(i, []), [dict(p, at=[-1, -1] if p.get('cut') else p.get('whole', p['at']), says=p.get('says', ''), subject=p.get('subject', '')) for p in held[i] if p.get('at')])
-        held[i] = [dict(id=p['id'], at=gone[p['id']]['at'], act='gone', says=p['says'], subject=p['subject'], made=gone[p['id']].get('made', ''), cut=gone[p['id']].get('cut', '')) if p['kinds'] == ['gone'] else p for p in L]
+        held[i] = [dict(id=p['id'], at=gone[p['id']]['at'], act='gone', says=p['says'], subject=p['subject'], made=gone[p['id']].get('made', ''), cut=gone[p['id']].get('cut', '')) if p['kinds'] == ['gone'] else p for p in L if p['id'] not in other or p.get('share')] + [gone[x] for x in other]
     fresh = [p for i in mine for p in held[i] if p.get('share')]
     fresh.sort(key=lambda p: (R.records()[B.bare(p['id'])].ts, p['at']))
     passages(fresh, held)
@@ -456,6 +466,8 @@ class Run:
                 with open(what['passages'].replace('OUT', self.a['out'])) as f:
                     picks = json.load(f)
                 yield [Passages(picks[k:k + 20], 'passages-%d' % (k // 20 + 1)) for k in range(0, len(picks), 20)]
+            elif isinstance(what, R.Share):             # a piece that somebody has cut (new_talk.py)
+                yield [what]
             else:
                 yield pieces(R.Share(what), self.r['cut'])
 
@@ -523,8 +535,9 @@ class Whole:
 
 # ---- the later goes ----
 
-def over(a, go, tag, reader, effort, only=None):
-    """A question over points. only: the IDs to ask about. Gives the number of sessions that brought no answer; the same call goes on."""
+def over(a, go, tag, reader, effort, only=None, older=None):
+    """A question over points. only: the IDs to ask about; older: for "again", what gives the points before them (again()). Gives the number of
+    sessions that brought no answer; the same call goes on."""
     import marks
     tags = tag.split('+')
     M = marks.Marks(tags[0])
@@ -539,7 +552,7 @@ def over(a, go, tag, reader, effort, only=None):
     if go == 'cut':
         return cuts(S, role, tag, only, says)
     if go == 'again':
-        return again(S, role, by, M, tag, name, only, says=says)
+        return again(S, role, by, M, tag, name, only, says=says, older=older)
     fits = {'extras': lambda p: True, 'claims': lambda p: p['act'] in ('inform', 'answer') and I.DONE not in p['more'], 'asked': lambda p: p['act'] in ('promise', 'accept', 'decide') or I.DONE in p['more']}[go]
     P = [p for i, p in M.points.items() if (not only or i in only) and not p.get('made') and fits(p) and (go == 'extras' or M.who(i) == 'coordinator')]
     names_of = {'extras': I.MEANT + I.ACROSS, 'claims': I.CLAIMS, 'asked': I.ASKED}[go]
@@ -735,13 +748,23 @@ def cuts(S, role, tag, only=None, says='always'):
     return sum(x is None for x in answers)
 
 
-def again(S, role, by, M, tag, name, only=None, own=150, before=100, says='always'):
-    """Which points say an earlier one again, or take its place: asked over the sentences of a part's points, or their words, in order."""
+def again(S, role, by, M, tag, name, only=None, own=150, before=100, says='always', older=None):
+    """Which points say an earlier one again, or take its place: asked over the sentences of a part's points, or their words, in order.
+    older(points, n): what stands before these points in other parts, n of them at least; without it a part's first points have none before."""
     parts = collections.defaultdict(list)
     for i, p in M.points.items():
-        if not p.get('made') and (not only or i in only):
+        if not p.get('made'):
             parts[M.text[B.bare(i)].part].append(p)
-    groups = [(L[max(0, k - before):k + own], min(k, before)) for L in parts.values() for k in range(0, len(L), own)]
+    groups = []
+    for L in parts.values():
+        mine = [k for k, p in enumerate(L) if not only or p['id'] in only]
+        while mine:
+            k = mine[0]
+            some = [L[m] for m in mine if m < k + own]          # they stand side by side, since a part is read from its start on
+            mine = mine[len(some):]
+            ahead = L[max(0, k - before):k]
+            ahead = (older(some, before - len(ahead)) if older else []) + ahead
+            groups.append((ahead + some, len(ahead)))
 
     def checker(some, first):
         def check(text):

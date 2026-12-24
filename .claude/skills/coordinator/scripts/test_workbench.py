@@ -567,9 +567,14 @@ def workers_in_steps(root):
     store(folder + CLEARED + '/subagents/agent-a3.jsonl', [told(60, at(190), 'The brief.'), side(answer(61, at(191), [text('Seen.')], 'u1'))])
     quiet(grow.write, root)
     first = os.listdir(base + '/workers')
+    under = lambda of, lens='glosses': '%s/%s/%s.clear-%s.jsonl' % (base, lens, of, uid(30)[:13])
+    os.makedirs(base + '/glosses')          # a lens of readers, for the part as far as it is read
+    store(under(CLEARED), [dict(lens='glosses', of=CLEARED, part='clear-' + uid(30)[:13], on=dict(conversation='open'), until=uid(131)[:13]), dict(id=uid(130)[:13], glosses={'1': 'x'})])
     later += clear + [said(133, at(195), 'And?')]
     store(folder + CLOUD + '.jsonl', later)
     quiet(grow.write, root)
+    check('the marks of the readers go with their part, when the session takes in the records of a /clear', (os.path.exists(under(CLEARED)), lenses.lines(under(CLOUD))), (False, [dict(lens='glosses', of=CLOUD, part='clear-' + uid(30)[:13], on=dict(conversation='open'), until=uid(131)[:13]), dict(id=uid(130)[:13], glosses={'1': 'x'})]))
+    shutil.rmtree(base + '/glosses')
     check('a worker\'s line goes with its part, when the session takes in the records of a /clear', (sorted(first), sorted(os.listdir(base + '/workers')), bare(base) == anew(root + '-anew', root + '/projects')), (
         [CLOUD + '.start.jsonl', '%s.clear-%s.jsonl' % (CLEARED, uid(30)[:13])], ['%s.clear-%s.jsonl' % (CLOUD, uid(30)[:13]), CLOUD + '.start.jsonl'], True))
     for lens in ('workers', 'files', 'commits', 'conversation'):
