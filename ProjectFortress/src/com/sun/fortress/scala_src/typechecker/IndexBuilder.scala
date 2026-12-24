@@ -94,7 +94,9 @@ object IndexBuilder {
     def components() = _components
   }
 
-  /** Convert the given ASTs to ApiIndices. */
+  /** Convert the given ASTs to ApiIndices.  A constituent of a compound API can be
+   * one that an earlier run made and only env holds.
+   */
   def buildApis(asts: JavaIterable[Api], env: GlobalEnvironment,
                 modifiedDate: Long): ApiResult =
     buildApis(asts, new JavaHashMap[APIName, ApiIndex](), env,
@@ -105,7 +107,7 @@ object IndexBuilder {
                         errors: JavaList[StaticError]): ApiResult = {
     var apisAdded = false
     for (ast <- asts) {
-        apisAdded = apisAdded || buildApi(ast, apis, env, modifiedDate, errors)
+        apisAdded = apisAdded || buildApi(ast, asts, apis, env, modifiedDate, errors)
     }
     if (apisAdded)
       buildApis(asts, apis, env, modifiedDate, new LinkedList[StaticError]())
@@ -122,17 +124,21 @@ object IndexBuilder {
   }
 
   /** Create an ApiIndex and add it to the given map. */
-  private def buildApi(ast: Api, apis: JavaMap[APIName, ApiIndex],
+  private def buildApi(ast: Api, asts: JavaIterable[Api], apis: JavaMap[APIName, ApiIndex],
                        env: GlobalEnvironment, modifiedDate: Long,
                        errors: JavaList[StaticError]) = {
     if (apis.containsKey(ast.getName)) false
     else {
-      val _errors = new CompoundApiChecker(apis, env).check(ast)
+      val earlier = toListFromImmutable(ast.getComprises).
+        filter(c => ! asts.exists(a => a.getName == c) && env.definesApi(c))
+      val known = if (earlier.isEmpty) apis else new JavaHashMap[APIName, ApiIndex](apis)
+      for (c <- earlier) known.put(c, env.api(c))
+      val _errors = new CompoundApiChecker(known, env).check(ast)
       if (! _errors.isEmpty) {
         errors.addAll(_errors); false
       } else {
         // If <code>ast</code> is a compound API, link it into a single API.
-        val new_ast = new ApiLinker(apis, env).link(ast)
+        val new_ast = new ApiLinker(known, env).link(ast)
         apis.put(new_ast.getName,
                  buildCompilationUnitIndex(new_ast, modifiedDate,
                                            errors, true).asInstanceOf[ApiIndex])
