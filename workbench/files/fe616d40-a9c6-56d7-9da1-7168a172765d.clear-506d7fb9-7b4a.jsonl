@@ -1,0 +1,12 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "clear-506d7fb9-7b4a", "on": {"conversation": "e54d1d74bdce"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "35b19445-2de1", "ts": "2026-09-14T02:00:38.409Z", "file": "experiment/RUN_C_BRIEF.md", "version": "55aa77a86f32", "how": "read"}
+{"id": "f4e005ec-e992", "ts": "2026-09-14T02:00:48.241Z", "file": "experiment/setup.sh", "version": "d92dd8e0db9b", "how": "read"}
+{"id": "f4e005ec-e992", "ts": "2026-09-14T02:00:48.241Z", "file": "experiment/env.sh", "version": "0219b250910f", "how": "read"}
+{"id": "f4e005ec-e992", "ts": "2026-09-14T02:00:48.241Z", "file": "experiment/setup.stdout", "how": "read"}
+{"id": "1eb1f716-5aa7", "ts": "2026-09-14T02:00:53.253Z", "file": "experiment/.gitignore", "version": "885f308423d8", "how": "read"}
+{"id": "3d22cbba-7ccb", "ts": "2026-09-14T02:00:56.620Z", "file": "experiment/setup.stdout", "how": "given"}
+{"id": "7d7c0ba2-abd0", "ts": "2026-09-14T02:01:56.980Z", "file": "experiment/setup.stdout", "how": "read"}
+{"id": "a3945f89-2222", "ts": "2026-09-14T02:02:00.320Z", "file": "experiment/setup.log", "how": "read", "part": "last 40"}
+{"id": "303d7c0c-3508", "ts": "2026-09-14T02:04:27.474Z", "file": null, "how": "program"}
+{"id": "303d7c0c-3508", "ts": "2026-09-14T02:04:27.474Z", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "read"}
+{"id": "c27f8737-75c4", "ts": "2026-09-14T02:04:32.510Z", "file": "README.md", "tree": "fortress-transcripts-blinded", "how": "read"}

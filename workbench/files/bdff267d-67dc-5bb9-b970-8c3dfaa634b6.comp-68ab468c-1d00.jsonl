@@ -1,0 +1,17 @@
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-68ab468c-1d00", "on": {"conversation": "588d684db60a"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "795d2254-f252", "ts": "2026-09-16T20:00:27.893Z", "file": "explorations/reviews/template-checking-plan.md", "version": "a9015f5aae5a", "how": "searched", "part": "8-8 50-50 97-97 136-136 150-150 159-159 178-178", "cut": true, "words": "^## \\|^### "}
+{"id": "795d2254-f252", "ts": "2026-09-16T20:00:27.893Z", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "searched", "part": "112-112", "cut": true, "words": "^| 28[0-9]\\|^| 29[0-9]\\|^## 1[0-9]", "entries": ["R-283"]}
+{"id": "795d2254-f252", "ts": "2026-09-16T20:00:27.893Z", "file": "explorations/gap-ledger-probes/apl-merge/MERGE.md", "version": "d69ad231c49b", "how": "read", "part": "1-30", "cut": true}
+{"id": "8e70d934-d935", "ts": "2026-09-16T20:00:57.809Z", "file": "reviews/template-checking-plan.md", "how": "read", "part": "97-177"}
+{"id": "8e70d934-d935", "ts": "2026-09-16T20:00:57.809Z", "file": "fortress-gap-ledger.md", "how": "read", "part": "last 3, filtered"}
+{"id": "8e70d934-d935", "ts": "2026-09-16T20:00:57.809Z", "file": "fortress-gap-ledger.md", "how": "searched", "part": "8-13 346-346 356-356 434-434 440-440 459-459 545-545", "words": "^## "}
+{"id": "adccc185-82b5", "ts": "2026-09-16T20:25:21.534Z", "file": "explorations/coordinator/FACTS.md", "version": "159b5484c39b", "how": "searched", "part": "13-13 37-37 79-79, filtered", "words": "286 rows\\|1–287\\|1-287\\|42 items\\|Candidate rows 288\\|Boxing is not the ceiling"}
+{"id": "4a7851e0-9915", "ts": "2026-09-16T20:25:33.185Z", "file": null, "how": "program"}
+{"id": "4a7851e0-9915", "ts": "2026-09-16T20:25:33.185Z", "file": "explorations/gap-ledger-probes/probes-merge/MERGE.md", "how": "read", "part": "1-25, filtered"}
+{"id": "eb16bf6b-645e", "ts": "2026-09-16T20:25:38.176Z", "file": "explorations/microgpt-run-c-handover.md", "version": "d9803e6f2ad8", "how": "searched", "part": "37-37", "words": "286 rows\\|1–287\\|1-287\\|unmerged\\|candidate rows"}
+{"id": "2366769a-c6cd", "ts": "2026-09-16T20:25:52.821Z", "file": null, "how": "program"}
+{"id": "9f36fef3-2f2e", "ts": "2026-09-16T20:36:15.916Z", "file": ".gitignore", "version": "d9051adee45a", "how": "read", "part": "part"}
+{"id": "3f066c90-9a16", "ts": "2026-09-16T20:47:47.844Z", "file": "explorations/perf-probes/template-check/diffs/*NodeReflection*", "how": "read", "part": "part"}
+{"id": "285987a7-9478", "ts": "2026-09-16T20:47:53.987Z", "file": "explorations/coordinator/FACTS.md", "version": "dc249a47e3ac", "how": "searched", "part": "5-5 19-19 25-25 33-33 37-37 39-39 46-46 57-57 65-65 72-72 77-77, filtered", "words": "^## "}
+{"id": "285987a7-9478", "ts": "2026-09-16T20:47:53.987Z", "file": "explorations/coordinator/FACTS.md", "version": "dc249a47e3ac", "how": "searched", "part": "5-5 19-19 25-25 33-33 37-37 39-39 46-46 57-57 65-65 72-72 77-77, filtered", "words": "Behind that wall the type checker does not know templates"}
+{"id": "a2918c07-fa84", "ts": "2026-09-16T20:48:16.184Z", "file": null, "how": "program"}

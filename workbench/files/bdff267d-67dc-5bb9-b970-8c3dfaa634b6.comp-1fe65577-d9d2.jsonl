@@ -1,0 +1,27 @@
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-1fe65577-d9d2", "on": {"conversation": "b43852df317c"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "b984996b-ccbe", "ts": "2026-08-22T11:53:27.901Z", "file": "README.md", "version": "d5e07ac000a0", "how": "read", "part": "235-320"}
+{"id": "76199baa-f7fb", "ts": "2026-08-22T11:53:32.392Z", "file": null, "how": "program"}
+{"id": "76199baa-f7fb", "ts": "2026-08-22T11:53:32.392Z", "file": "README.md", "version": "d5e07ac000a0", "how": "read", "part": "249-290"}
+{"id": "76199baa-f7fb", "ts": "2026-08-22T11:53:32.392Z", "file": "README.md", "version": "d5e07ac000a0", "how": "read", "part": "last 5"}
+{"id": "143f2cb9-cc24", "ts": "2026-08-22T12:33:58.139Z", "file": "Fortify/fortify-doc.txt", "version": "fa33a94c2a02", "how": "read", "part": "1-120"}
+{"id": "2defff95-be7f", "ts": "2026-08-22T12:33:58.515Z", "file": "Fortify/build.xml", "version": "6946374d6e7e", "how": "read"}
+{"id": "bd6167d0-b875", "ts": "2026-08-22T12:34:04.944Z", "file": "Fortify/example/README", "version": "a69681199247", "how": "read"}
+{"id": "7e39f3d0-3b7a", "ts": "2026-08-22T12:34:27.056Z", "file": "ProjectFortress/demos/buffons.fss", "version": "aa4d60531ac1", "how": "read", "part": "25-45"}
+{"id": "087e5bb6-c936", "ts": "2026-08-22T12:34:35.153Z", "file": "Fortify/example/buffons_doc.tex", "version": "bb4bd3f232e9", "how": "read", "part": "1-30"}
+{"id": "087e5bb6-c936", "ts": "2026-08-22T12:34:35.153Z", "file": "Fortify/example/example.tic", "version": "f03a3d94737b", "how": "read"}
+{"id": "d4bf0ea9-5bf1", "ts": "2026-08-22T12:34:43.050Z", "file": "README.md", "version": "d5e07ac000a0", "how": "searched", "part": "25-25 32-32 44-44, filtered", "words": "buffons"}
+{"id": "40dacc94-5ab7", "ts": "2026-08-22T12:35:14.365Z", "file": null, "how": "program"}
+{"id": "40dacc94-5ab7", "ts": "2026-08-22T12:35:14.365Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortify-render/excerpt.tex", "how": "read"}
+{"id": "06e5e447-f696", "ts": "2026-08-22T12:35:38.640Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortify-render/excerpt.pdf", "how": "read"}
+{"id": "e1e468d3-4b0a", "ts": "2026-08-22T12:35:47.884Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortify-render/preview.png", "how": "read"}
+{"id": "629ab788-6ab3", "ts": "2026-08-22T12:36:24.950Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortify-render/excerpt-light.svg", "how": "read", "part": "1-400 bytes"}
+{"id": "e7b0846d-3f89", "ts": "2026-08-22T12:36:49.007Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortify-render/excerpt-light.svg", "how": "read", "part": "part"}
+{"id": "17190f9d-adef", "ts": "2026-08-22T12:37:00.788Z", "file": "/tmp/hdr.txt", "how": "read"}
+{"id": "17190f9d-adef", "ts": "2026-08-22T12:37:00.788Z", "file": "explorations/fortify/buffons-excerpt.tic", "how": "read"}
+{"id": "17190f9d-adef", "ts": "2026-08-22T12:37:00.788Z", "file": "explorations/fortify/buffons-excerpt.tic", "how": "read", "part": "1-8"}
+{"id": "a6feee9a-0634", "ts": "2026-08-22T12:37:10.286Z", "file": "README.md", "how": "read", "tree": "fortress", "part": "20-55"}
+{"id": "cede4e68-4b7e", "ts": "2026-08-22T15:26:43.189Z", "file": "README.md", "version": "d5e07ac000a0", "how": "searched", "part": "4-4", "words": "Steele\\|Eric Allen"}
+{"id": "a4922caa-0518", "ts": "2026-08-22T15:27:35.182Z", "file": null, "how": "program"}
+{"id": "11f7b17c-3036", "ts": "2026-08-22T15:27:53.062Z", "file": null, "how": "program"}
+{"id": "75b74ee8-b936", "ts": "2026-08-22T16:12:18.965Z", "file": "README.md", "version": "d5e07ac000a0", "how": "read", "part": "110-135"}
+{"id": "a416dfeb-67e7", "ts": "2026-08-22T16:23:34.967Z", "file": "README.md", "version": "d5e07ac000a0", "how": "read", "part": "1-8 68-75 90-100"}

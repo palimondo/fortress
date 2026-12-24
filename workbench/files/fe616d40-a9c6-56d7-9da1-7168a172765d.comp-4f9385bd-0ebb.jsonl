@@ -1,0 +1,24 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-4f9385bd-0ebb", "on": {"conversation": "e155fb354c98"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "b5744443-25eb", "ts": "2026-12-15T23:07:03.745Z", "file": null, "how": "program"}
+{"id": "b5744443-25eb", "ts": "2026-12-15T23:07:03.745Z", "file": "/root/.claude/settings.json", "how": "read", "part": "part"}
+{"id": "66e25a7e-d31e", "ts": "2026-12-15T23:07:24.256Z", "file": null, "how": "program"}
+{"id": "66e25a7e-d31e", "ts": "2026-12-15T23:07:24.256Z", "file": "/opt/node22/lib/node_modules/@anthropic-ai/claude-code/cli.js", "how": "searched", "part": "2026-2026", "words": "fable-5-2\\|opus-5-5"}
+{"id": "66e25a7e-d31e", "ts": "2026-12-15T23:07:24.256Z", "file": "/opt/node22/lib/node_modules/@anthropic-ai/claude-code/cli.js", "how": "searched", "part": "2026-2026", "words": "claude-fable-5-2[^\"]*"}
+{"id": "66e25a7e-d31e", "ts": "2026-12-15T23:07:24.256Z", "file": "/opt/node22/lib/node_modules/@anthropic-ai/claude-code/cli.js", "how": "searched", "part": "2026-2026", "words": "claude-opus-5-5[^\"]*"}
+{"id": "1091dce7-9eb6", "ts": "2026-12-15T23:07:30.698Z", "file": null, "how": "program"}
+{"id": "74aeab56-e913", "ts": "2026-12-15T23:07:43.856Z", "file": "/root/.claude/.last-cleanup", "how": "read"}
+{"id": "4de0dc25-67c0", "ts": "2026-12-15T23:07:51.821Z", "file": null, "how": "program"}
+{"id": "70c82661-516d", "ts": "2026-12-15T23:07:58.531Z", "file": null, "how": "program"}
+{"id": "ec9f8184-057c", "ts": "2026-12-15T23:08:06.389Z", "file": null, "how": "program"}
+{"id": "dbab6bf0-962c", "ts": "2026-12-15T23:08:50.436Z", "file": null, "how": "program"}
+{"id": "dbab6bf0-962c", "ts": "2026-12-15T23:08:50.436Z", "file": "/opt/claude-code/bin/claude.hot", "how": "read", "part": "1-600 bytes"}
+{"id": "1829087f-f67f", "ts": "2026-12-15T23:10:13.300Z", "file": null, "how": "program"}
+{"id": "14fbf53f-74cf", "ts": "2026-12-15T23:15:16.051Z", "file": null, "how": "program"}
+{"id": "499940ac-be71", "ts": "2026-12-15T23:17:02.698Z", "file": ".claude/skills/cloud-container/SKILL.md", "version": "fe4e777f82d0", "how": "loaded"}
+{"id": "bf71cb9f-cf3b", "ts": "2026-12-15T23:17:02.710Z", "file": ".claude/skills/cloud-container/SKILL.md", "version": "fe4e777f82d0", "how": "given", "part": "part"}
+{"id": "9bc1a33e-7773", "ts": "2026-12-15T23:17:03.697Z", "file": ".claude/skills/cloud-container/references/stops.md", "version": "369a2f6b3e12", "how": "loaded"}
+{"id": "bdb1ef70-9c12", "ts": "2026-12-15T23:17:04.325Z", "file": ".claude/skills/cloud-container/references/container-loss.md", "version": "111acc62fcbf", "how": "loaded"}
+{"id": "f5ab7577-246e", "ts": "2026-12-15T23:17:09.543Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "f5ab7577-246e", "ts": "2026-12-15T23:17:09.543Z", "file": "/tmp/env-manager.log", "how": "searched", "part": "2026-2026", "words": "Received signal|context cancellation|Set session mode"}
+{"id": "f5ab7577-246e", "ts": "2026-12-15T23:17:09.543Z", "file": "/tmp/env-manager.log", "how": "searched", "part": "2026-2026", "words": "version|upgrade|cc_version"}
+{"id": "a2311489-1620", "ts": "2026-12-15T23:17:19.718Z", "file": "/tmp/env-manager.log", "how": "read", "part": "1-1, filtered"}

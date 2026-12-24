@@ -1,0 +1,36 @@
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-9b24ec69-c323", "on": {"conversation": "8b57a33cde0f"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "13676b33-2896", "ts": "2026-08-19T05:12:29.045Z", "file": "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java", "version": "2277000f3188", "how": "read"}
+{"id": "8eba8215-680f", "ts": "2026-08-19T05:12:29.056Z", "file": "ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressForeignAdapter.java", "version": "b81e16c66d03", "how": "read"}
+{"id": "bc349b83-45a0", "ts": "2026-08-19T05:13:03.393Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/$j-9.10.1.jar.sha1.expected", "how": "read"}
+{"id": "4ce64123-8978", "ts": "2026-08-19T05:13:11.791Z", "file": "ProjectFortress/third_party/asm/THIRDPARTYLICENSEREADME.txt", "version": "3db8d1ed3387", "how": "read"}
+{"id": "993e525d-c590", "ts": "2026-08-19T05:13:32.404Z", "file": "build.xml", "version": "919c61ac485c", "how": "searched", "part": "54-54 176-176", "words": "asm-all-3.1\\|asm-src-3.1\\|third_party/asm"}
+{"id": "993e525d-c590", "ts": "2026-08-19T05:13:32.404Z", "file": "bin/fortress.bat", "version": "6c298270d07e", "how": "searched", "part": "15-15", "words": "asm-all-3.1\\|asm-src-3.1\\|third_party/asm"}
+{"id": "993e525d-c590", "ts": "2026-08-19T05:13:32.404Z", "file": "DOT_idea/libraries/asm.xml", "version": "3e0662f6d0ff", "how": "searched", "part": "4-5", "words": "asm-all-3.1\\|asm-src-3.1\\|third_party/asm"}
+{"id": "b100ef24-ad9b", "ts": "2026-08-19T05:13:37.895Z", "file": "build.xml", "version": "919c61ac485c", "how": "read", "part": "165-194"}
+{"id": "dc736e2b-16c2", "ts": "2026-08-19T05:14:06.825Z", "file": "DOT_idea/libraries/asm.xml", "version": "3e0662f6d0ff", "how": "read"}
+{"id": "ad43e409-326a", "ts": "2026-08-19T05:14:20.416Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-build.log", "how": "read", "part": "last 30"}
+{"id": "58e096f9-dcc6", "ts": "2026-08-19T05:14:53.400Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-build.log", "how": "searched", "part": "447-447 450-450 453-453 456-456 461-461 464-464 467-467 470-470 477-477 484-484 487-487 492-492 497-497 502-502 507-507 512-512 523-523", "words": "error:"}
+{"id": "69b7c7c7-acba", "ts": "2026-08-19T05:14:58.830Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-build.log", "how": "read", "part": "440-540"}
+{"id": "3d17c7be-d500", "ts": "2026-08-19T05:15:16.545Z", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java", "version": "b4f151027a01", "how": "searched", "part": "682-682 723-723 728-728 734-734 739-739 771-771", "words": "forwardingMethod"}
+{"id": "3d17c7be-d500", "ts": "2026-08-19T05:15:16.545Z", "file": "ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java", "version": "65ecbddd586d", "how": "searched", "part": "3196-3196 3222-3222 4060-4060", "words": "functionalForwardingMethod"}
+{"id": "3d17c7be-d500", "ts": "2026-08-19T05:15:16.545Z", "file": "ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java", "version": "da2012807374", "how": "searched", "part": "19-19 451-451 463-463 502-502 513-513", "words": "ClassWriter"}
+{"id": "3d17c7be-d500", "ts": "2026-08-19T05:15:16.545Z", "file": "ProjectFortress/src/com/sun/fortress/compiler/asmbytecodeoptimizer/MethodInsn.java", "version": "4f04e5344fd2", "how": "searched", "part": "13-15", "words": "import\\|Opcodes\\."}
+{"id": "2080608d-2bf9", "ts": "2026-08-19T05:15:28.516Z", "file": "com/sun/fortress/runtimeSystem/InstantiatingClassloader.java", "how": "read", "part": "715-800"}
+{"id": "2080608d-2bf9", "ts": "2026-08-19T05:15:28.516Z", "file": "com/sun/fortress/compiler/codegen/CodeGen.java", "how": "read", "part": "3218-3240"}
+{"id": "a7daf942-d7cd", "ts": "2026-08-19T05:15:39.364Z", "file": "com/sun/fortress/compiler/codegen/VarCodeGen.java", "how": "read", "part": "440-540"}
+{"id": "a7daf942-d7cd", "ts": "2026-08-19T05:15:39.364Z", "file": "com/sun/fortress/compiler/codegen/VarCodeGen.java", "how": "searched", "part": "458-458 467-467 507-507 517-517", "words": "cw\\."}
+{"id": "a7daf942-d7cd", "ts": "2026-08-19T05:15:39.364Z", "file": "com/sun/fortress/runtimeSystem/InstantiatingClassloader.java", "how": "read", "part": "800-830"}
+{"id": "ece6d011-a4cf", "ts": "2026-08-19T05:16:00.392Z", "file": "com/sun/fortress/runtimeSystem/InstantiatingClassloader.java", "how": "read", "part": "20-35"}
+{"id": "ece6d011-a4cf", "ts": "2026-08-19T05:16:00.392Z", "file": "com/sun/fortress/compiler/codegen/CodeGen.java", "how": "searched", "part": "29-32", "words": "^import org.objectweb"}
+{"id": "ece6d011-a4cf", "ts": "2026-08-19T05:16:00.392Z", "file": "com/sun/fortress/compiler/asmbytecodeoptimizer/*.java", "how": "searched", "part": "29-32", "words": "super(Opcodes.ASM9)"}
+{"id": "61a6e766-c3d0", "ts": "2026-08-19T05:16:23.916Z", "file": null, "how": "program"}
+{"id": "81131c99-462d", "ts": "2026-08-19T05:16:31.700Z", "file": "com/sun/fortress/compiler/codegen/CodeGen.java", "how": "searched", "part": "29-29 219-219 226-227 405-405 2229-2229 2285-2285 3104-3104 3223-3223 3365-3365", "words": "ClassWriter\\|ClassVisitor"}
+{"id": "81131c99-462d", "ts": "2026-08-19T05:16:31.700Z", "file": "com/sun/fortress/compiler/codegen/VarCodeGen.java", "how": "searched", "part": "29-29 219-219 226-227 405-405 2229-2229 2285-2285 3104-3104 3223-3223 3365-3365", "words": "ClassWriter"}
+{"id": "e0606780-fc6f", "ts": "2026-08-19T05:16:45.404Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-build2.log", "how": "read", "part": "last 5"}
+{"id": "c2f78b46-91e3", "ts": "2026-08-19T05:20:21.782Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-clean-build.log", "how": "read", "part": "last 3"}
+{"id": "dc7b33cd-02c6", "ts": "2026-08-19T05:21:18.546Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-testSystem.log", "how": "read", "part": "last 20"}
+{"id": "39904cef-5bc8", "ts": "2026-08-19T05:23:39.819Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-testFast.log", "how": "read", "part": "last 5"}
+{"id": "7f21b369-dcff", "ts": "2026-08-19T05:23:47.435Z", "file": "explorations/modernization-plan.md", "version": "9658e1c11fee", "how": "searched", "part": "37-37 76-77 101-101", "words": "Rung 7\\|ASM"}
+{"id": "8c61b02b-88f8", "ts": "2026-08-19T05:23:51.249Z", "file": "explorations/modernization-plan.md", "version": "9658e1c11fee", "how": "read"}
+{"id": "618816dd-fc9f", "ts": "2026-08-19T05:24:29.002Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bvh4vcoiw.output", "how": "read", "part": "last 1500 bytes"}
+{"id": "618816dd-fc9f", "ts": "2026-08-19T05:24:29.002Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/asm9-testFast.log", "how": "read", "part": "last 800 bytes"}

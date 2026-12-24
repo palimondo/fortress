@@ -1,0 +1,20 @@
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-5f8e2bb4-c0fc", "on": {"conversation": "fbc5c2148d45"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "ed78560e-7020", "ts": "2026-08-21T19:39:25.556Z", "file": "bin/run_classpath", "version": "c6fedcf7f6a7", "how": "read"}
+{"id": "44702c7b-06e1", "ts": "2026-08-21T19:39:26.271Z", "file": "bin/runOpt", "version": "e809053aceb9", "how": "read"}
+{"id": "2fa63f73-2f71", "ts": "2026-08-21T19:39:26.689Z", "file": "bin/BytecodeOptimizeEverything.sh", "version": "1d97d1a157c0", "how": "read"}
+{"id": "b096a310-3f36", "ts": "2026-08-21T19:39:26.695Z", "file": "bin/fortress_classpath", "version": "6b861e17535c", "how": "read"}
+{"id": "47ce7985-e4ca", "ts": "2026-08-21T19:39:43.774Z", "file": "ProjectFortress/src/com/sun/fortress/Shell.java", "version": "2ffcd1552239", "how": "read", "part": "100-134"}
+{"id": "d9604ca1-fd2a", "ts": "2026-08-21T19:39:44.228Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "df42bb48c1d7", "how": "read", "part": "750-889"}
+{"id": "eb59fdc3-a144", "ts": "2026-08-21T19:39:47.353Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "df42bb48c1d7", "how": "read", "part": "1-60, filtered"}
+{"id": "0fe824d0-fae1", "ts": "2026-08-21T19:40:00.361Z", "file": "build.xml", "version": "c0c806b3b104", "how": "read", "part": "900-974"}
+{"id": "e5e52173-46ef", "ts": "2026-08-21T19:40:00.876Z", "file": "build.xml", "version": "c0c806b3b104", "how": "read", "part": "1120-1164"}
+{"id": "cccaa825-3e4b", "ts": "2026-08-21T19:40:04.531Z", "file": "build.xml", "version": "c0c806b3b104", "how": "searched", "part": "33-33 39-39 42-42 45-45 125-125 128-128", "words": "property name=\"test.results\"\\|property name=\"cache0\"\\|property name=\"PF\"\\|property name=\"bigStack\"\\|property name=\"junitMem\"\\|property name=\"build\""}
+{"id": "b359333b-f2ec", "ts": "2026-08-21T19:41:27.797Z", "file": ".gitignore", "version": "22b23a5a2ed6", "how": "searched", "part": "26-27", "words": "test-tmp\\|TEST-RESULTS"}
+{"id": "fcc52b4e-be77", "ts": "2026-08-21T19:41:40.469Z", "file": null, "how": "program"}
+{"id": "9b34bd95-61a4", "ts": "2026-08-21T19:50:11.265Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/b8090gdr8.output", "how": "read"}
+{"id": "d832801f-532c", "ts": "2026-08-21T19:51:15.152Z", "file": "build.xml", "version": "c0c806b3b104", "how": "searched", "part": "353-356 359-361 364-365 536-536 538-539", "words": "target name=\"compileAll\"\\|target name=\"cleanCache\""}
+{"id": "d832801f-532c", "ts": "2026-08-21T19:51:15.152Z", "file": "build.xml", "version": "c0c806b3b104", "how": "read", "part": "12-12"}
+{"id": "d832801f-532c", "ts": "2026-08-21T19:51:15.152Z", "file": "build.xml", "version": "c0c806b3b104", "how": "read", "part": "3-3"}
+{"id": "1873807f-6db9", "ts": "2026-08-21T19:51:24.443Z", "file": "build.xml", "version": "c0c806b3b104", "how": "searched", "part": "513-513 712-713", "words": "target name=\"compileCommon\"\\|target name=\"clean\""}
+{"id": "1873807f-6db9", "ts": "2026-08-21T19:51:24.443Z", "file": "build.xml", "version": "c0c806b3b104", "how": "read", "part": "2-2"}
+{"id": "d3953820-8ec1", "ts": "2026-08-21T19:51:32.311Z", "file": "explorations/test-suite-speedup.md", "version": "d41f044c372c", "how": "read"}

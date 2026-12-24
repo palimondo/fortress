@@ -1,0 +1,118 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-da0ac69c-3c56", "on": {"conversation": "586b9680a77d"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "bab4c804-7a75", "ts": "2026-11-30T19:07:13.181Z", "file": ".claude/skills/fortress-repo/references/committing.md", "version": "137e2b25f223", "how": "given"}
+{"id": "bb23b86b-07dd", "ts": "2026-11-30T19:07:15.165Z", "file": null, "how": "program"}
+{"id": "1035d4b9-5709", "ts": "2026-11-30T19:07:17.376Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "faf641a19eec", "how": "loaded"}
+{"id": "9cec813f-aef3", "ts": "2026-11-30T19:07:17.486Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "faf641a19eec", "how": "given"}
+{"id": "39eca77a-707a", "ts": "2026-11-30T19:07:19.323Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "637d5c12cf6a", "how": "loaded"}
+{"id": "558f8ab2-9778", "ts": "2026-11-30T19:07:19.343Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "637d5c12cf6a", "how": "given"}
+{"id": "3e00ed54-a6f9", "ts": "2026-11-30T19:07:22.462Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "ccdf71b7-2412", "ts": "2026-11-30T19:07:23.164Z", "file": "explorations/coordinator/FACTS.md", "version": "6d9728ddc711", "how": "read", "part": "part 1", "entries": ["F-9", "F-11", "F-18", "F-26", "F-32", "F-39", "F-46", "F-53", "F-60", "F-66", "F-67", "F-74", "F-75", "F-76", "F-87", "F-114", "F-129"]}
+{"id": "02f67a29-f6fd", "ts": "2026-11-30T19:07:26.438Z", "file": "explorations/coordinator/FACTS.md", "version": "6d9728ddc711", "how": "read", "part": "--part 2", "entries": ["F-132", "F-140", "F-146", "F-163", "F-165", "F-166", "F-181", "F-225", "F-234", "F-242", "F-283", "F-290", "F-293", "F-294", "F-299", "F-301", "F-302", "F-313"]}
+{"id": "1df4123c-3e07", "ts": "2026-11-30T19:07:27.141Z", "file": "explorations/coordinator/FACTS.md", "version": "6d9728ddc711", "how": "read", "part": "--part 3", "entries": ["F-318", "F-319", "F-321", "F-324", "F-326", "F-330", "F-332", "F-333", "F-335", "F-337", "F-350", "F-352", "F-364", "F-381"]}
+{"id": "130b2491-f9b0", "ts": "2026-11-30T19:07:30.690Z", "file": "explorations/coordinator/POSITIONS.md", "version": "a43547b2fea1", "how": "read", "part": "1-69"}
+{"id": "e3d2fcfd-6fa1", "ts": "2026-11-30T19:07:32.129Z", "file": "explorations/coordinator/POSITIONS.md", "version": "a43547b2fea1", "how": "read", "part": "70-137"}
+{"id": "c379520d-f6bf", "ts": "2026-11-30T19:07:34.032Z", "file": "explorations/coordinator/PLAN.md", "version": "4c8ceba5cfda", "how": "read", "part": "part, filtered"}
+{"id": "b835ea88-637a", "ts": "2026-11-30T19:07:34.483Z", "file": "explorations/coordinator/BOOT.md", "version": "25e5cc2fc7e3", "how": "read"}
+{"id": "42727c03-c437", "ts": "2026-11-30T19:07:34.883Z", "file": "explorations/coordinator/HELD.md", "version": "2bc4380dfcd8", "how": "read"}
+{"id": "8dc0b78b-4a0e", "ts": "2026-11-30T19:07:37.836Z", "file": "explorations/coordinator/PLAN.md", "version": "4c8ceba5cfda", "how": "read", "part": "part, filtered"}
+{"id": "05c628c8-d021", "ts": "2026-11-30T19:07:41.471Z", "file": ".claude/skills/fortress-repo/references/records.md", "version": "2cc76c2dacc6", "how": "loaded"}
+{"id": "100973fa-52b4", "ts": "2026-11-30T19:07:42.715Z", "file": ".claude/skills/coordinator/references/record.md", "version": "6a5ebdda174a", "how": "loaded"}
+{"id": "00e1a025-73f8", "ts": "2026-11-30T19:07:43.113Z", "file": ".claude/skills/coordinator/references/delegating.md", "version": "f2d7bf252c46", "how": "loaded"}
+{"id": "f8125d14-d1ca", "ts": "2026-11-30T19:07:44.985Z", "file": null, "how": "program"}
+{"id": "9a779c83-021e", "ts": "2026-11-30T19:07:45.991Z", "file": "explorations/coordinator/experiment-2026-11-30-unskilled-fable/RESULTS.md", "version": "43620aa761b1", "how": "searched", "part": "1-1 5-5 9-9 13-13 17-17 21-21 26-26 33-33 42-42 49-49 56-56 60-60 66-66 81-81 89-89 95-95 121-121", "words": "^#"}
+{"id": "cb83ed13-1fbc", "ts": "2026-11-30T19:07:52.017Z", "file": "explorations/coordinator/experiment-2026-11-30-unskilled-fable/RESULTS.md", "version": "43620aa761b1", "how": "read"}
+{"id": "726451d0-bf2f", "ts": "2026-11-30T19:07:52.519Z", "file": "explorations/coordinator/experiment-2026-11-30-unskilled-fable/README.md", "version": "a517d2929ed3", "how": "read"}
+{"id": "0de0a1b4-76b6", "ts": "2026-11-30T19:07:52.921Z", "file": "explorations/coordinator/curator-profile/PROFILE.md", "version": "0beedb9ddc26", "how": "read"}
+{"id": "5f7798a5-4190", "ts": "2026-11-30T19:08:27.775Z", "file": "explorations/fortress-gap-ledger.md", "version": "417d186311a7", "how": "searched", "part": "33-34 122-122 888-888", "words": "ledger:307", "entries": ["R-307", "R-1173"]}
+{"id": "5f7798a5-4190", "ts": "2026-11-30T19:08:27.775Z", "file": "explorations/fortress-gap-ledger.md", "version": "417d186311a7", "how": "searched", "part": "33-34 122-122 888-888", "words": "ledger:1173"}
+{"id": "28953170-724b", "ts": "2026-11-30T19:35:38.553Z", "file": null, "how": "program"}
+{"id": "71b888ef-e904", "ts": "2026-11-30T19:44:36.535Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md", "version": "709daa54974e", "how": "read"}
+{"id": "f14dce83-d87e", "ts": "2026-11-30T19:44:37.035Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/RESTATEMENT.md", "version": "6a66a9599bcb", "how": "read"}
+{"id": "08812e4a-f101", "ts": "2026-11-30T19:44:40.235Z", "file": "explorations/coordinator/experiment-2026-11-30-unskilled-fable/9-what-facts-entries-are-made-of.md", "version": "36612baff853", "how": "read"}
+{"id": "08812e4a-f101", "ts": "2026-11-30T19:44:40.235Z", "file": "explorations/coordinator/experiment-2026-11-30-unskilled-fable/8-is-600-the-wrong-number.md", "version": "d126b4645533", "how": "read"}
+{"id": "1f3a2941-1e97", "ts": "2026-11-30T19:44:45.616Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/ADJUSTMENTS.md", "version": "01067bb14dab", "how": "searched", "part": "3-3 5-5 40-40 42-42 56-56 123-123 149-149 175-175 187-187 230-230 254-254 290-290 304-304 328-328 411-411 458-458 543-543 545-545 567-567 601-601 619-619 626-626 642-642", "words": "^#"}
+{"id": "bf4b11c1-8e30", "ts": "2026-11-30T19:45:00.884Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/f-index.md", "version": "bfabf0a860e1", "how": "read"}
+{"id": "bf4b11c1-8e30", "ts": "2026-11-30T19:45:00.884Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/e-review.md", "version": "bd442e51d002", "how": "read"}
+{"id": "bf4b11c1-8e30", "ts": "2026-11-30T19:45:00.884Z", "file": "explorations/coordinator/FACTS.md", "version": "6d9728ddc711", "how": "read", "part": "part", "entries_cut": ["F-43", "F-98", "F-111", "F-114", "F-157", "F-240", "F-279", "F-374"]}
+{"id": "088943f6-1c34", "ts": "2026-11-30T19:45:10.612Z", "file": null, "how": "program"}
+{"id": "4626b1f6-c088", "ts": "2026-11-30T19:45:15.339Z", "file": null, "how": "program"}
+{"id": "90fd9b4f-f3e4", "ts": "2026-11-30T19:45:23.332Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/d-use.md", "version": "56da6e9b04ec", "how": "read", "part": "1-40, filtered"}
+{"id": "90fd9b4f-f3e4", "ts": "2026-11-30T19:45:23.332Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-review/c-defects.md", "version": "26a7ce68557b", "how": "searched", "part": "7-19", "words": "^## .*\\(summary\\|answer\\|short\\|finding\\)"}
+{"id": "213150de-028c", "ts": "2026-11-30T19:46:02.068Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/stale-claims.md", "version": "7ffeef1c0178", "how": "read", "part": "1-12, filtered"}
+{"id": "213150de-028c", "ts": "2026-11-30T19:46:02.068Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/sorting-by-topic.md", "version": "f5667270be2e", "how": "read", "part": "1-6, filtered"}
+{"id": "83052571-4448", "ts": "2026-11-30T19:47:09.383Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "977086b495b5", "how": "searched", "part": "53-54 70-70, filtered", "words": "model: *'fable'|'fable'|fable"}
+{"id": "83052571-4448", "ts": "2026-11-30T19:47:09.383Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "dfe42cc00e54", "how": "searched", "part": "33-33", "words": "model: *'fable'|'fable'|fable"}
+{"id": "83052571-4448", "ts": "2026-11-30T19:47:09.383Z", "file": "explorations/coordinator/tools/tier-mode.sh", "version": "1d94c0113b67", "how": "searched", "part": "5-5 11-11 27-27 31-31 51-51 53-53", "words": "model: *'fable'|'fable'|fable"}
+{"id": "83052571-4448", "ts": "2026-11-30T19:47:09.383Z", "file": "explorations/coordinator/tools/orientation/orientation.js", "version": "e186c8edea76", "how": "searched", "part": "18-19", "words": "model: *'fable'|'fable'|fable"}
+{"id": "83052571-4448", "ts": "2026-11-30T19:47:09.383Z", "file": "explorations/coordinator/tools/record-landing/record-landing.js", "version": "c79cb15827f6", "how": "searched", "part": "24-25 137-137 142-142 270-270, filtered", "words": "model: *'fable'|'fable'|fable"}
+{"id": "ae3d3301-3fff", "ts": "2026-11-30T19:54:43.775Z", "file": "explorations/coordinator/tools/orientation/README.md", "version": "173f616da610", "how": "read", "part": "1-12, filtered"}
+{"id": "cf1fb9a5-987f", "ts": "2026-11-30T19:58:00.592Z", "file": ".claude/skills/workflow-authoring/SKILL.md", "how": "loaded"}
+{"id": "d8af0140-ad08", "ts": "2026-11-30T20:07:25.814Z", "file": "explorations/reviews/revival-record-synthesis.md", "version": "a9d4f75c4301", "how": "read", "part": "113-160"}
+{"id": "1066b61b-09df", "ts": "2026-11-30T20:07:29.682Z", "file": "explorations/reviews/revival-record-synthesis.md", "version": "a9d4f75c4301", "how": "searched", "part": "9-9 142-142 155-155 214-214 216-216 235-235 252-252 254-254 272-272 295-295", "words": "admission\\|understand differently\\|compete\\|budget\\|wrong default\\|mistake it prevents"}
+{"id": "1066b61b-09df", "ts": "2026-11-30T20:07:29.682Z", "file": "explorations/coordinator/tools/orientation/admission.md", "version": "a78c6f4eb3be", "how": "read"}
+{"id": "1066b61b-09df", "ts": "2026-11-30T20:07:29.682Z", "file": "explorations/coordinator/tools/orientation/write.md", "version": "3466636b14c6", "how": "read"}
+{"id": "1066b61b-09df", "ts": "2026-11-30T20:07:29.682Z", "file": "explorations/coordinator/tools/orientation/judge.md", "version": "beeebba1ad66", "how": "read"}
+{"id": "1066b61b-09df", "ts": "2026-11-30T20:07:29.682Z", "file": "explorations/coordinator/tools/orientation/orientation.js", "version": "e186c8edea76", "how": "searched", "part": "55-55", "words": "budget\\|12000\\|12K\\|length\\|chars\\|wc"}
+{"id": "ef8ba93a-4e95", "ts": "2026-11-30T20:07:38.482Z", "file": "write.md", "how": "searched", "part": "7-7 11-11", "words": "12\\|budget\\|size"}
+{"id": "ef8ba93a-4e95", "ts": "2026-11-30T20:07:38.482Z", "file": "outline.md", "how": "searched", "part": "1-1 10-10", "words": "12\\|budget\\|size"}
+{"id": "ef8ba93a-4e95", "ts": "2026-11-30T20:07:38.482Z", "file": "judge.md", "how": "searched", "part": "9-9", "words": "12\\|budget\\|size"}
+{"id": "ef8ba93a-4e95", "ts": "2026-11-30T20:07:38.482Z", "file": "orientation.js", "how": "searched", "part": "77-77", "words": "12\\|budget\\|size"}
+{"id": "f4632292-5832", "ts": "2026-11-30T20:11:58.156Z", "file": "explorations/coordinator/tools/tier-mode.sh", "version": "1d94c0113b67", "how": "read", "part": "1-60"}
+{"id": "61a0196a-8a43", "ts": "2026-11-30T20:12:04.847Z", "file": "climb-batch-workflow.js", "how": "read", "part": "50-55"}
+{"id": "61a0196a-8a43", "ts": "2026-11-30T20:12:04.847Z", "file": "tools/record-landing/record-landing.js", "how": "read", "part": "22-26"}
+{"id": "61a0196a-8a43", "ts": "2026-11-30T20:12:04.847Z", "file": "tools/orientation/orientation.js", "how": "read", "part": "16-20"}
+{"id": "61a0196a-8a43", "ts": "2026-11-30T20:12:04.847Z", "file": "tools/tiers.sh", "how": "read"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": null, "how": "program"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": "climb-batch-workflow.js", "how": "searched", "part": "53-55 71-71", "words": "fable'"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": "tools/record-landing/record-landing.js", "how": "searched", "part": "24-26", "words": "fable'"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": "tools/orientation/orientation.js", "how": "searched", "part": "18-20", "words": "fable'"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": "climb-batch-workflow.js", "how": "searched", "part": "53-55 71-71", "words": "FABLE_MODEL\\|claude-fable"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": "tools/record-landing/record-landing.js", "how": "searched", "part": "24-26", "words": "FABLE_MODEL\\|claude-fable"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": "tools/orientation/orientation.js", "how": "searched", "part": "18-20", "words": "FABLE_MODEL\\|claude-fable"}
+{"id": "ffd7a45f-b36c", "ts": "2026-11-30T20:12:14.729Z", "file": "tools/tier-mode.sh", "how": "searched", "part": "51-51", "words": "FABLE_MODEL\\|claude-fable"}
+{"id": "f37afeef-767e", "ts": "2026-11-30T20:12:27.384Z", "file": null, "how": "program"}
+{"id": "8f47cf73-0023", "ts": "2026-11-30T20:12:51.709Z", "file": "explorations/coordinator/tools/workflow-scenarios.js", "version": "d94c41632951", "how": "searched", "part": "243-243", "words": "'fable'"}
+{"id": "1540b242-0a29", "ts": "2026-11-30T20:12:53.939Z", "file": null, "how": "program"}
+{"id": "99f587b7-fcf8", "ts": "2026-11-30T20:20:28.834Z", "file": "explorations/coordinator/POSITIONS.md", "version": "a43547b2fea1", "how": "read", "part": "history:P-180", "entries_cut": ["P-180"]}
+{"id": "79c5adc3-3cba", "ts": "2026-11-30T20:20:32.534Z", "file": "explorations/coordinator/CLIMB-BATCH-34.md", "version": "2fa4a8134ede", "how": "read", "part": "1-3, filtered"}
+{"id": "79c5adc3-3cba", "ts": "2026-11-30T20:20:32.534Z", "file": "explorations/coordinator/CLIMB-BATCH-35.md", "version": "735dab8f49cd", "how": "read", "part": "1-3, filtered"}
+{"id": "79c5adc3-3cba", "ts": "2026-11-30T20:20:32.534Z", "file": "explorations/coordinator/CLIMB-BATCH-36.md", "version": "8e8f561340a3", "how": "read", "part": "1-3, filtered"}
+{"id": "79c5adc3-3cba", "ts": "2026-11-30T20:20:32.534Z", "file": "explorations/coordinator/CLIMB-BATCH-37.md", "version": "39347732243f", "how": "read", "part": "1-3, filtered"}
+{"id": "be6e04c1-960b", "ts": "2026-11-30T20:20:37.716Z", "file": "explorations/coordinator/CLIMB-BATCH-35.md", "version": "735dab8f49cd", "how": "searched", "part": "1-1 6-6 248-248 257-257 425-425 450-450 691-691 815-815, filtered", "words": "inventory"}
+{"id": "954ef934-2185", "ts": "2026-11-30T20:20:52.639Z", "file": "explorations/compile-ladder/plan-35/probes/skill-workarounds.md", "version": "2d35244d3244", "how": "read", "part": "1-3, filtered"}
+{"id": "954ef934-2185", "ts": "2026-11-30T20:20:52.639Z", "file": "explorations/compile-ladder/plan-35/probes/skill-workarounds.md", "version": "2d35244d3244", "how": "searched", "part": "1-1 3-3", "words": "revival-changes"}
+{"id": "19c7e7ae-254d", "ts": "2026-11-30T20:24:03.289Z", "file": ".", "how": "searched", "part": "1-18", "words": "experiment-2026-11-30-unskilled-fable"}
+{"id": "ebeb9d06-884b", "ts": "2026-11-30T20:24:50.384Z", "file": null, "how": "program"}
+{"id": "ebeb9d06-884b", "ts": "2026-11-30T20:24:50.384Z", "file": "REPORT.md", "how": "read", "part": "1-8, filtered"}
+{"id": "ebeb9d06-884b", "ts": "2026-11-30T20:24:50.384Z", "file": "evidence/README.md", "how": "searched", "part": "6-6 11-11 21-21", "words": "REPORT\\|probes"}
+{"id": "af54bc48-6661", "ts": "2026-11-30T20:24:53.877Z", "file": "explorations/coordinator/INDEX.md", "version": "d6a12c9d586a", "how": "searched", "part": "716-718, filtered", "words": "postmortem-2026-11-30-row-932\\|experiment-2026"}
+{"id": "af54bc48-6661", "ts": "2026-11-30T20:24:53.877Z", "file": "explorations/coordinator/INDEX.md", "version": "d6a12c9d586a", "how": "read", "part": "last 3, filtered"}
+{"id": "11e86ccd-251a", "ts": "2026-11-30T20:24:57.551Z", "file": null, "how": "program"}
+{"id": "57cf60d8-7ac7", "ts": "2026-11-30T20:25:24.438Z", "file": "explorations/coordinator/postmortem-2026-11-30-row-932/REPORT.md", "version": "194173d234c0", "how": "searched", "part": "3-3 11-11 13-18 20-20 22-22 24-24 34-34 46-46 66-66 80-80 89-89 99-99 117-117 134-134 147-147 154-154 180-180", "words": "^#"}
+{"id": "57cf60d8-7ac7", "ts": "2026-11-30T20:25:24.438Z", "file": "explorations/coordinator/postmortem-2026-11-30-row-932/REPORT.md", "version": "194173d234c0", "how": "read", "part": "part, filtered"}
+{"id": "c38accf3-d372", "ts": "2026-11-30T20:25:27.426Z", "file": "REPORT.md", "how": "read", "part": "part, filtered"}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/fortress-gap-ledger.md", "version": "417d186311a7", "how": "searched", "part": "93-93", "words": "ledger:1006", "entries": ["R-1006"]}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/CLIMB-BATCH-N.md", "version": "56285cfe45aa", "how": "searched", "part": "116-116 587-587, filtered", "words": "ledger:1006"}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/FACTS-history.md", "version": "ad45a2e18d81", "how": "searched", "part": "5597-5597, filtered", "words": "ledger:1006"}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/FACTS.md", "version": "6d9728ddc711", "how": "searched", "part": "328-328, filtered", "words": "ledger:1006", "entries_cut": ["F-156", "F-317"]}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/INDEX.md", "version": "34a16b8ab7cd", "how": "searched", "part": "638-638, filtered", "words": "ledger:1006"}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/CLIMB-BATCH-N.md", "version": "56285cfe45aa", "how": "searched", "part": "116-116 587-587, filtered", "words": "team's own code, written on purpose\\|team's intent"}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/FACTS-history.md", "version": "ad45a2e18d81", "how": "searched", "part": "5597-5597, filtered", "words": "team's own code, written on purpose\\|team's intent"}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/FACTS.md", "version": "6d9728ddc711", "how": "searched", "part": "328-328, filtered", "words": "team's own code, written on purpose\\|team's intent"}
+{"id": "66a3f02c-e82e", "ts": "2026-11-30T20:25:31.436Z", "file": "explorations/coordinator/INDEX.md", "version": "34a16b8ab7cd", "how": "searched", "part": "638-638, filtered", "words": "team's own code, written on purpose\\|team's intent"}
+{"id": "6959846f-294a", "ts": "2026-11-30T20:25:47.537Z", "file": "explorations/coordinator/review-queue.md", "version": "0c0ffa2bcf31", "how": "searched", "part": "941-941, filtered", "words": "1006", "entries_cut": ["Q-536"]}
+{"id": "2546af5d-4679", "ts": "2026-11-30T20:39:30.747Z", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "version": "dcf3cbd58bdd", "how": "searched", "part": "93-93 112-112 116-116, filtered", "words": "asFloat"}
+{"id": "46f13f63-f56a", "ts": "2026-11-30T20:40:48.549Z", "file": "explorations/coordinator/process-engineering/ledger-pass-design-2026-11-06.md", "version": "dde075bca2d0", "how": "read", "part": "1-3, filtered"}
+{"id": "46f13f63-f56a", "ts": "2026-11-30T20:40:48.549Z", "file": "explorations/coordinator/process-engineering/ledger-pass-design-2026-11-06.md", "version": "dde075bca2d0", "how": "searched", "part": "1-1 3-3, filtered", "words": "split\\|one defect\\|two defects\\|several\\|multiple"}
+{"id": "298ae2d7-94e3", "ts": "2026-11-30T20:40:56.594Z", "file": "explorations/coordinator/tools/ledger-pass/writer.md", "version": "0c500d0b3f80", "how": "searched", "part": "1-1 12-12 26-26 31-31 41-41, filtered", "words": "new row\\|add\\b\\|disposition"}
+{"id": "93f29fa7-5de4", "ts": "2026-11-30T20:41:55.173Z", "file": "explorations/compile-ladder/plan-38/probes/ladder.md", "version": "cf36651cdb25", "how": "searched", "part": "39-39 118-118", "words": "1098"}
+{"id": "93f29fa7-5de4", "ts": "2026-11-30T20:41:55.173Z", "file": "explorations/compile-ladder/plan-38/probes/ladder.sh", "version": "8de4949f788b", "how": "read", "part": "1-12, filtered"}
+{"id": "efe46a4c-9da9", "ts": "2026-11-30T20:42:01.568Z", "file": "explorations/coordinator/review-queue.md", "version": "0c0ffa2bcf31", "how": "searched", "part": "16-16", "words": "^- \\*\\*616", "entries_cut": ["Q-616"]}
+{"id": "4a0f47d8-7aba", "ts": "2026-11-30T20:43:53.545Z", "file": "explorations/coordinator/review-queue.md", "version": "0c0ffa2bcf31", "how": "read", "part": "941-941, filtered", "entries": ["Q-536"]}
+{"id": "782be3d9-bd81", "ts": "2026-11-30T21:16:34.446Z", "file": "explorations/fortress-gap-ledger.md", "version": "0777f5559888", "how": "searched", "part": "466-466", "words": "ledger:923", "entries": ["R-923"]}
+{"id": "782be3d9-bd81", "ts": "2026-11-30T21:16:34.446Z", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "version": "dcf3cbd58bdd", "how": "read", "part": "85-85, filtered"}
+{"id": "bf5bf76b-f63b", "ts": "2026-12-01T05:14:53.663Z", "file": null, "how": "program"}
+{"id": "bf5bf76b-f63b", "ts": "2026-12-01T05:14:53.663Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "c4f67ca5-d0de", "ts": "2026-12-01T05:15:00.746Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "ac042fea-38ba", "ts": "2026-12-01T05:15:42.006Z", "file": "explorations/coordinator/postmortem-2026-11-24-record-regrowth/evidence/pilot-index/test/grade/grades.md", "version": "ef11b3bce879", "how": "read", "part": "1-25, filtered"}
+{"id": "acb3c812-3064", "ts": "2026-12-01T05:17:15.149Z", "file": null, "how": "program"}

@@ -1,0 +1,4 @@
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-25e7a387-61dd", "on": {"conversation": "90e260caef53"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "6d8bbebd-082f", "run": "wf_41b156a4-056", "kind": "batch", "name": "climb batch 40"}
+{"id": "31772e1c-736c", "run": "wf_5fc78829-f56", "kind": "landing", "name": "the record landing after climb batch 40"}
+{"id": "21ae796b-da83", "run": "wf_5fc78829-f56", "kind": "landing", "name": "the record landing after climb batch 40"}

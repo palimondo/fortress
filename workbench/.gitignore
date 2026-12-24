@@ -1,0 +1,8 @@
+# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.
+/*
+!/.gitignore
+!/conversation/
+!/files/
+!/commits/
+!/runs/
+!/workers/

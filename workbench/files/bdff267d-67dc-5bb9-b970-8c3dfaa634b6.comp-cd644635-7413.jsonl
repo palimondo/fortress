@@ -1,0 +1,22 @@
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-cd644635-7413", "on": {"conversation": "13033b679d05"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "b16f837e-7838", "ts": "2026-08-23T06:22:58.152Z", "file": "explorations/rebuild-plan.md", "version": "61a67eeddd93", "how": "read"}
+{"id": "e827bc08-930d", "ts": "2026-08-23T06:23:25.594Z", "file": "README.md", "tree": "fortress-clean", "how": "read"}
+{"id": "e827bc08-930d", "ts": "2026-08-23T06:23:25.594Z", "file": "explorations/fortify/buffons-excerpt-light.svg", "tree": "fortress-clean", "how": "read"}
+{"id": "e827bc08-930d", "ts": "2026-08-23T06:23:25.594Z", "file": "explorations/fortify/buffons-excerpt-dark.svg", "tree": "fortress-clean", "how": "read"}
+{"id": "e827bc08-930d", "ts": "2026-08-23T06:23:25.594Z", "file": "explorations/fortify/buffons-excerpt.tic", "tree": "fortress-clean", "how": "read"}
+{"id": "b56ed95f-62d3", "ts": "2026-08-23T06:23:36.850Z", "file": "README.md", "tree": "fortress-clean", "how": "searched", "part": "203-204", "words": "modern JDK\\|Apache Ant\\|needs only"}
+{"id": "ab8fe51a-ff24", "ts": "2026-08-23T06:23:41.131Z", "file": "README.md", "tree": "fortress-clean", "how": "read", "part": "196-210"}
+{"id": "d459a710-b991", "ts": "2026-08-23T06:23:56.831Z", "file": "README.md", "tree": "fortress-clean", "how": "read", "part": "1-60"}
+{"id": "5bff957b-b27e", "ts": "2026-08-23T06:25:00.293Z", "file": ".gitignore", "tree": "fortress-clean", "how": "read"}
+{"id": "e1bb7348-135f", "ts": "2026-08-23T06:25:35.060Z", "file": "research/authorship.md", "tree": "fortress-clean", "how": "read"}
+{"id": "e1bb7348-135f", "ts": "2026-08-23T06:25:35.060Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/authorship.md", "how": "read", "part": "1-20"}
+{"id": "784e13e8-fae1", "ts": "2026-08-23T06:25:42.733Z", "file": "research/authorship.md", "tree": "fortress-clean", "how": "read"}
+{"id": "8131a732-268b", "ts": "2026-08-23T06:25:54.367Z", "file": "explorations/claude_demo.fss", "tree": "fortress-clean", "how": "read"}
+{"id": "8131a732-268b", "ts": "2026-08-23T06:25:54.367Z", "file": "explorations/complex_ring.fss", "tree": "fortress-clean", "how": "read"}
+{"id": "8131a732-268b", "ts": "2026-08-23T06:25:54.367Z", "file": "explorations/mandelbrot_canonical.fss", "tree": "fortress-clean", "how": "read"}
+{"id": "8131a732-268b", "ts": "2026-08-23T06:25:54.367Z", "file": "explorations/mandelbrot_swifty.fss", "tree": "fortress-clean", "how": "read"}
+{"id": "46475cb4-906d", "ts": "2026-08-23T06:28:40.001Z", "file": "explorations/rebuild-plan.md", "version": "952b02a9af60", "how": "searched", "part": "475-475", "words": "\\[.\\] B1"}
+{"id": "19387ab4-582f", "ts": "2026-08-23T06:31:46.040Z", "file": "explorations/rebuild-plan.md", "version": "694deea3e0cb", "how": "searched", "part": "475-475", "words": "\\[x\\] B1"}
+{"id": "75f96284-1f1a", "ts": "2026-08-23T06:35:02.662Z", "file": "explorations/rebuild-plan.md", "version": "bac211cbc872", "how": "searched", "part": "476-476", "words": "\\[x\\] B2"}
+{"id": "0ca7b07d-dc7c", "ts": "2026-08-23T06:57:05.308Z", "file": ".gitignore", "tree": "fortress-clean", "how": "searched", "part": "3-9 18-18", "words": "caches"}
+{"id": "46d25344-703e", "ts": "2026-08-23T06:57:11.324Z", "file": ".gitignore", "tree": "fortress-clean", "how": "read", "part": "1-30"}

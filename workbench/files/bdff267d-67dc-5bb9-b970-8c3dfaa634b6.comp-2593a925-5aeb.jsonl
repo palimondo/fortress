@@ -1,0 +1,14 @@
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-2593a925-5aeb", "on": {"conversation": "f80486c74b1f"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "fe9979db-b8bb", "ts": "2026-08-22T18:23:10.252Z", "file": "README.md", "how": "read", "tree": "fortress", "part": "130-149"}
+{"id": "ce9480dc-2595", "ts": "2026-08-22T18:24:15.620Z", "file": "README.md", "how": "read", "tree": "fortress", "part": "100-169"}
+{"id": "13884829-d150", "ts": "2026-08-22T18:24:24.807Z", "file": "research/README.md", "version": "4e1180bda9bf", "how": "searched", "part": "55-55", "words": "POPL 2019\\|Variance\\|Units of Measurement\\|Growing a Syntax\\|foldl\\|Chase\\|JVM Language Summit"}
+{"id": "9da34cd1-f679", "ts": "2026-08-22T18:34:18.462Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6.jsonl", "how": "searched", "part": "7977-7977 7984-7984 8007-8007 8298-8298 9475-9475 9493-9493 9662-9662 9665-9665 9684-9684", "words": ""}
+{"id": "9da34cd1-f679", "ts": "2026-08-22T18:34:18.462Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6.jsonl", "how": "searched", "part": "7977-7977 7984-7984 8007-8007 8298-8298 9475-9475 9493-9493 9662-9662 9665-9665 9684-9684", "words": "legal implications\\|patent.\\{0,80\\}open.source\\|open.source.\\{0,80\\}patent"}
+{"id": "27d71934-2b82", "ts": "2026-08-22T18:34:31.831Z", "file": null, "how": "program"}
+{"id": "27d71934-2b82", "ts": "2026-08-22T18:34:31.831Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6.jsonl", "how": "read", "part": "7977-8010, filtered"}
+{"id": "0c4ff9b3-09df", "ts": "2026-08-22T18:39:50.952Z", "file": "README.md", "how": "read", "tree": "fortress", "part": "150-189"}
+{"id": "7e917bd6-fdb8", "ts": "2026-08-22T18:45:27.547Z", "file": "README.md", "how": "read", "tree": "fortress", "part": "186-220"}
+{"id": "f37cc162-0fdf", "ts": "2026-08-22T19:00:52.686Z", "file": "explorations/modernization-plan.md", "version": "2ef4d9a3f34d", "how": "searched", "part": "12-13 26-26 33-33 152-152 175-175 180-180 230-230 232-232 256-256 273-273 278-278 304-304 320-321", "words": "clean"}
+{"id": "2231e720-fa06", "ts": "2026-08-22T19:00:55.787Z", "file": "explorations/modernization-plan.md", "version": "2ef4d9a3f34d", "how": "read", "part": "230-337"}
+{"id": "18fa39e4-de39", "ts": "2026-08-22T19:13:51.625Z", "file": "README.md", "version": "ca789f57d5c0", "how": "read", "part": "1-100"}
+{"id": "0426d2b6-a168", "ts": "2026-08-22T19:13:54.264Z", "file": "README.md", "how": "read", "tree": "fortress", "part": "190-233"}

@@ -1,0 +1,13 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-91c2d0d3-d72f", "on": {"conversation": "c2cc6cf6f53b"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "848b8849-03cf", "ts": "2026-09-25T22:47:40.256Z", "file": "explorations/coordinator/README.md", "version": "d593f5bea78d", "how": "given"}
+{"id": "fb1dd658-1c5a", "ts": "2026-09-25T22:47:49.491Z", "file": "explorations/protocol.md", "version": "f7b9288e5ea0", "how": "read"}
+{"id": "cf543276-c5e5", "ts": "2026-09-25T22:47:52.038Z", "file": null, "how": "program"}
+{"id": "c4ed31c7-cd3c", "ts": "2026-09-25T22:48:05.866Z", "file": "explorations/coordinator/FACTS.md", "version": "423acc0bb8a3", "how": "read", "part": "1-45"}
+{"id": "7524008b-1197", "ts": "2026-09-25T22:48:06.719Z", "file": "explorations/coordinator/FACTS.md", "version": "423acc0bb8a3", "how": "read", "part": "46-123"}
+{"id": "2a374ad0-20ba", "ts": "2026-09-25T22:48:07.386Z", "file": "explorations/coordinator/POSITIONS.md", "version": "7b321a4f678e", "how": "read"}
+{"id": "4e5844a5-f3e0", "ts": "2026-09-25T22:48:08.028Z", "file": "explorations/coordinator/INDEX.md", "version": "7e2583c3a4fe", "how": "read"}
+{"id": "f1d6eedb-8863", "ts": "2026-09-25T22:48:11.012Z", "file": null, "how": "program"}
+{"id": "f1d6eedb-8863", "ts": "2026-09-25T22:48:11.012Z", "file": "explorations/microgpt-run-c-handover.md", "version": "3008aed7f707", "how": "read", "part": "part, filtered"}
+{"id": "f1d6eedb-8863", "ts": "2026-09-25T22:48:11.012Z", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "315ee6fa5a2c", "how": "read", "part": "7-7, filtered"}
+{"id": "96a407eb-422d", "ts": "2026-09-25T22:48:22.731Z", "file": "explorations/microgpt-run-c-handover.md", "version": "3008aed7f707", "how": "read", "part": "part, filtered"}
+{"id": "391a2004-e22a", "ts": "2026-09-25T23:00:19.787Z", "file": null, "how": "program"}

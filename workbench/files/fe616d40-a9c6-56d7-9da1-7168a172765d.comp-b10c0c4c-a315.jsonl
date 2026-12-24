@@ -1,0 +1,59 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-b10c0c4c-a315", "on": {"conversation": "8868c59c0f39"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "8fa50894-2c4c", "ts": "2026-09-23T05:24:52.587Z", "file": "explorations/protocol.md", "version": "5937c93b3413", "how": "given"}
+{"id": "fd73299f-778a", "ts": "2026-09-23T05:24:52.587Z", "file": "explorations/coordinator/README.md", "version": "cc06b710b35d", "how": "given"}
+{"id": "efd3b1b2-c0e8", "ts": "2026-09-23T05:25:24.539Z", "file": "explorations/coordinator/FACTS.md", "version": "4d5b00e1ab3e", "how": "read", "part": "1-73"}
+{"id": "591303e7-f104", "ts": "2026-09-23T05:25:25.012Z", "file": "explorations/coordinator/POSITIONS.md", "version": "e79e82ba9e6f", "how": "read"}
+{"id": "a8953629-458e", "ts": "2026-09-23T05:25:29.670Z", "file": "explorations/coordinator/FACTS.md", "version": "4d5b00e1ab3e", "how": "read", "part": "74-117"}
+{"id": "d4147720-70eb", "ts": "2026-09-23T05:25:32.235Z", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "9f7c9864fb2f", "how": "searched", "part": "7-7", "words": "2026-09-23"}
+{"id": "eead1568-e0b3", "ts": "2026-09-23T05:25:33.223Z", "file": "explorations/microgpt-run-c-handover.md", "version": "21d8ef4c7c0d", "how": "read", "part": "1-60"}
+{"id": "59b96386-36c2", "ts": "2026-09-23T05:25:41.912Z", "file": "explorations/microgpt-run-c-handover.md", "version": "21d8ef4c7c0d", "how": "read", "part": "60-120, filtered"}
+{"id": "19bb2080-b649", "ts": "2026-09-23T05:31:47.344Z", "file": "explorations/protocol.md", "version": "5937c93b3413", "how": "searched", "part": "25-25 104-104", "words": "date"}
+{"id": "19bb2080-b649", "ts": "2026-09-23T05:31:47.344Z", "file": "explorations/coordinator/POSITIONS.md", "version": "e79e82ba9e6f", "how": "searched", "part": "63-63, filtered", "words": "clock"}
+{"id": "3cca4593-82b0", "ts": "2026-09-23T05:34:32.141Z", "file": "explorations/coordinator/POSITIONS.md", "version": "4c4bd654e381", "how": "searched", "part": "78-78, filtered", "words": "this morning"}
+{"id": "3cca4593-82b0", "ts": "2026-09-23T05:34:32.141Z", "file": "explorations/coordinator/postmortem-2026-09-19/_prior/boots.md", "version": "6c05130f9675", "how": "searched", "part": "9-9, filtered", "words": "this morning"}
+{"id": "3cca4593-82b0", "ts": "2026-09-23T05:34:32.141Z", "file": "explorations/coordinator/postmortem-2026-09-19/decision-lists.md", "version": "c23b3825aed4", "how": "searched", "part": "294-294, filtered", "words": "this morning"}
+{"id": "3cca4593-82b0", "ts": "2026-09-23T05:34:32.141Z", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "9f7c9864fb2f", "how": "searched", "part": "21-21 39-39 47-47, filtered", "words": "this morning"}
+{"id": "3cca4593-82b0", "ts": "2026-09-23T05:34:32.141Z", "file": "explorations/coordinator/postmortem-2026-09-19/model-names.md", "version": "c42b780874f7", "how": "searched", "part": "87-87", "words": "this morning"}
+{"id": "3cca4593-82b0", "ts": "2026-09-23T05:34:32.141Z", "file": "explorations/coordinator/postmortem-2026-09-19/positions-checker-gate.md", "version": "d9d74b4b7bd7", "how": "searched", "part": "45-45, filtered", "words": "this morning"}
+{"id": "3cca4593-82b0", "ts": "2026-09-23T05:34:32.141Z", "file": "explorations/coordinator/postmortem-2026-09-19/script-vs-tactics.md", "version": "f2c6d6ce80f5", "how": "searched", "part": "89-89, filtered", "words": "this morning"}
+{"id": "fd5e3293-cec8", "ts": "2026-09-23T05:34:36.162Z", "file": "explorations/coordinator/postmortem-2026-09-19/_prior/boots.md", "version": "6c05130f9675", "how": "read", "part": "1-20, filtered"}
+{"id": "0c813c81-4ea9", "ts": "2026-09-23T05:36:08.068Z", "file": null, "how": "program"}
+{"id": "0f3cb16b-05c5", "ts": "2026-09-23T05:37:17.434Z", "file": "CLAUDE.md", "version": "40afaab579e5", "how": "searched", "part": "6-6 48-48 107-107", "words": "pluckyporcupine"}
+{"id": "0f3cb16b-05c5", "ts": "2026-09-23T05:37:17.434Z", "file": "README.md", "version": "d7b49738cd24", "how": "read", "part": "225-232, filtered"}
+{"id": "8d35573e-859a", "ts": "2026-09-23T05:37:24.530Z", "file": null, "how": "program"}
+{"id": "906c8906-f322", "ts": "2026-09-23T05:37:40.500Z", "file": "explorations/coordinator/INDEX.md", "version": "5044c59b2f49", "how": "read", "part": "1-6, filtered"}
+{"id": "906c8906-f322", "ts": "2026-09-23T05:37:40.500Z", "file": "explorations/coordinator/INDEX.md", "version": "5044c59b2f49", "how": "searched", "part": "1-1 3-3 5-6 106-106 124-124, filtered", "words": "checker-gate-review\\|oracle-headers"}
+{"id": "148b80ab-6c75", "ts": "2026-09-23T05:38:24.861Z", "file": null, "how": "program"}
+{"id": "2f1752b0-a7e8", "ts": "2026-09-23T05:38:32.653Z", "file": null, "how": "program"}
+{"id": "a31d9d2e-5e45", "ts": "2026-09-23T05:39:33.107Z", "file": null, "how": "program"}
+{"id": "b6d5fbb2-ab54", "ts": "2026-09-23T05:50:21.489Z", "file": "explorations/fortress-gap-ledger.md", "version": "39919cd1dd5a", "how": "searched", "part": "359-359 363-364 385-388, filtered", "words": "^\\| ?37[4-7] ", "entries_cut": ["R-348", "R-352", "R-353", "R-374", "R-375", "R-376", "R-377"]}
+{"id": "b6d5fbb2-ab54", "ts": "2026-09-23T05:50:21.489Z", "file": "explorations/fortress-gap-ledger.md", "version": "39919cd1dd5a", "how": "searched", "part": "359-359 363-364 385-388, filtered", "words": "home (1|2|3)[^0-9]"}
+{"id": "b6d5fbb2-ab54", "ts": "2026-09-23T05:50:21.489Z", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "d41a7638f6b7", "how": "searched", "part": "18-18 28-28, filtered", "words": "homes"}
+{"id": "93ecf8ff-ad48", "ts": "2026-09-23T05:50:25.469Z", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "d41a7638f6b7", "how": "read", "part": "18-24, filtered"}
+{"id": "93ecf8ff-ad48", "ts": "2026-09-23T05:50:25.469Z", "file": "explorations/coordinator/climb-batch-3-redesign.md", "version": "b7eff4a3d835", "how": "searched", "part": "5-5 13-13 19-19 35-35 48-48 57-57 101-101", "words": "^#{2,3} |^[0-9]\\. \\*\\*|^- \\*\\*Option|^\\*\\*[0-9]"}
+{"id": "4d532d8d-9e80", "ts": "2026-09-23T05:50:30.266Z", "file": "explorations/coordinator/climb-batch-3-redesign.md", "version": "b7eff4a3d835", "how": "read", "part": "57-120, filtered"}
+{"id": "0821289d-22ce", "ts": "2026-09-23T06:07:56.544Z", "file": null, "how": "program"}
+{"id": "0a80512f-3c96", "ts": "2026-09-23T06:11:02.484Z", "file": "explorations/coordinator/postmortem-2026-09-19/wall-of-text-spiral.md", "version": "307151229445", "how": "searched", "part": "71-71 86-86 88-105 107-107", "words": "^## "}
+{"id": "0a80512f-3c96", "ts": "2026-09-23T06:11:02.484Z", "file": "explorations/coordinator/postmortem-2026-09-19/wall-of-text-spiral.md", "version": "307151229445", "how": "read", "part": "part, filtered"}
+{"id": "b92ba2d0-cad6", "ts": "2026-09-23T06:11:05.469Z", "file": "explorations/coordinator/postmortem-2026-09-19/wall-of-text-spiral.md", "version": "307151229445", "how": "read", "part": "107-125"}
+{"id": "f947a548-8a2e", "ts": "2026-09-23T06:11:18.054Z", "file": null, "how": "program"}
+{"id": "4f568e0b-32a0", "ts": "2026-09-23T06:14:00.079Z", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "9f7c9864fb2f", "how": "read", "part": "1-12, filtered"}
+{"id": "b750791d-e5f8", "ts": "2026-09-23T06:14:04.362Z", "file": "explorations/reviews/multiple-instantiation-exclusion.md", "version": "be3876e7a54e", "how": "read"}
+{"id": "27f7f704-6c74", "ts": "2026-09-23T06:14:05.364Z", "file": "explorations/reviews/mie-probes/dispatch-and-route-c.md", "version": "9cae1c45a81d", "how": "read"}
+{"id": "7ad17990-9eab", "ts": "2026-09-23T06:14:06.240Z", "file": "explorations/compile-ladder/rung-exclusion-relax/REPORT.md", "version": "ceb038526000", "how": "read"}
+{"id": "3270b9f6-bb0a", "ts": "2026-09-23T06:14:14.493Z", "file": null, "how": "program"}
+{"id": "8bbe02db-bec8", "ts": "2026-09-23T06:19:03.628Z", "file": null, "how": "program"}
+{"id": "63ac616b-98d8", "ts": "2026-09-23T06:22:05.857Z", "file": "explorations/coordinator/postmortem-2026-09-19/restate-and-hold.md", "version": "13dd0247738c", "how": "read", "part": "part, filtered"}
+{"id": "f6b5de2b-1bd0", "ts": "2026-09-23T06:22:15.302Z", "file": null, "how": "program"}
+{"id": "44c24781-0bdc", "ts": "2026-09-23T06:30:51.468Z", "file": ".gitignore", "version": "f9615f2f7583", "how": "searched", "part": "35-35 50-50 61-61", "words": "nodes\\|astgen\\|generated"}
+{"id": "cfe2b4ae-56e1", "ts": "2026-09-23T06:37:10.662Z", "file": null, "how": "program"}
+{"id": "5f2c006d-a12b", "ts": "2026-09-23T06:57:51.639Z", "file": "explorations/coordinator/postmortem-2026-09-19/open-at-compaction-2026-09-23.md", "version": "f856d5a655c4", "how": "searched", "part": "69-69", "words": "never replied\\|unanswered"}
+{"id": "445abd62-98f2", "ts": "2026-09-23T06:57:54.844Z", "file": "explorations/coordinator/postmortem-2026-09-19/open-at-compaction-2026-09-23.md", "version": "f856d5a655c4", "how": "searched", "part": "28-28 43-43 76-76", "words": "22:28"}
+{"id": "70061e66-8e5c", "ts": "2026-09-23T06:58:07.008Z", "file": null, "how": "program"}
+{"id": "3c600e05-ba9e", "ts": "2026-09-23T06:58:19.357Z", "file": null, "how": "program"}
+{"id": "f1049e26-f48a", "ts": "2026-09-23T07:28:29.592Z", "file": "explorations/coordinator/tools/checker-count/run.sh", "version": "887828e58464", "how": "searched", "part": "9-9", "words": "only fall\\|may only\\|must not rise\\|may not rise"}
+{"id": "6084dfc5-4f70", "ts": "2026-09-23T07:28:34.109Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "01c3ee97c13e", "how": "searched", "part": "77-77 244-244 247-247 533-533, filtered", "words": "expectedCheckerCount"}
+{"id": "5434f0d0-8845", "ts": "2026-09-23T07:28:38.036Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "01c3ee97c13e", "how": "read", "part": "76-80, filtered"}
+{"id": "9bbcc129-78ce", "ts": "2026-09-23T07:28:45.427Z", "file": null, "how": "program"}
+{"id": "4a70a3fd-2fc3", "ts": "2026-09-23T09:09:21.348Z", "file": null, "how": "program"}
+{"id": "c69d9d80-35ee", "ts": "2026-09-24T00:06:43.225Z", "file": null, "how": "program"}

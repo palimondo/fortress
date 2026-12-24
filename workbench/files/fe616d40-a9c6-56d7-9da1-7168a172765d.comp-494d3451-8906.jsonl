@@ -1,0 +1,83 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-494d3451-8906", "on": {"conversation": "663a7553a35c"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "644a1416-7168", "ts": "2026-09-19T17:06:49.384Z", "file": "explorations/coordinator/README.md", "version": "27bd8c50229d", "how": "read"}
+{"id": "ae1476fa-8a79", "ts": "2026-09-19T17:06:50.974Z", "file": "explorations/protocol.md", "version": "6eb2ce61fd0b", "how": "read"}
+{"id": "361f9b75-a39b", "ts": "2026-09-19T17:06:51.860Z", "file": "explorations/coordinator/FACTS.md", "version": "7e4b5028b090", "how": "read", "cut": true}
+{"id": "72e52e54-f2d2", "ts": "2026-09-19T17:06:52.528Z", "file": "explorations/coordinator/POSITIONS.md", "version": "5a356c3c8ed0", "how": "read"}
+{"id": "fcafb939-4481", "ts": "2026-09-19T17:06:53.406Z", "file": "explorations/coordinator/INDEX.md", "version": "af27a65b9b24", "how": "read"}
+{"id": "74947761-9483", "ts": "2026-09-19T17:06:54.216Z", "file": "explorations/microgpt-run-c-handover.md", "version": "9dc00b2cd0f3", "how": "read", "part": "1-80"}
+{"id": "d7ec73be-1973", "ts": "2026-09-19T17:07:10.774Z", "file": "explorations/coordinator/FACTS.md", "version": "681725fee3f0", "how": "read", "part": "1-55"}
+{"id": "201db521-9424", "ts": "2026-09-19T17:07:11.638Z", "file": "explorations/coordinator/FACTS.md", "version": "681725fee3f0", "how": "read", "part": "56-110", "cut": true}
+{"id": "36e06dcc-536e", "ts": "2026-09-19T17:07:12.563Z", "file": "explorations/coordinator/FACTS.md", "version": "681725fee3f0", "how": "read", "part": "111-170"}
+{"id": "4bafd1ed-508d", "ts": "2026-09-19T17:07:21.120Z", "file": null, "how": "program"}
+{"id": "4bafd1ed-508d", "ts": "2026-09-19T17:07:21.120Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/a051ee14afa3e3bfe.output", "how": "read", "part": "last 3000 bytes, filtered"}
+{"id": "4bafd1ed-508d", "ts": "2026-09-19T17:07:21.120Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/a5b0605ab27dc556b.output", "how": "read", "part": "last 3000 bytes, filtered"}
+{"id": "23ed5389-09bd", "ts": "2026-09-19T17:07:32.670Z", "file": "explorations/coordinator/FACTS.md", "version": "681725fee3f0", "how": "read", "part": "56-73"}
+{"id": "820c9fc5-8501", "ts": "2026-09-19T17:07:33.358Z", "file": "explorations/coordinator/FACTS.md", "version": "681725fee3f0", "how": "read", "part": "74-92"}
+{"id": "a5e00ce9-4c67", "ts": "2026-09-19T17:07:34.041Z", "file": "explorations/coordinator/FACTS.md", "version": "681725fee3f0", "how": "read", "part": "93-110"}
+{"id": "2d7501fc-7109", "ts": "2026-09-19T17:11:31.880Z", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "292c343927ce", "how": "read"}
+{"id": "847c5fab-445c", "ts": "2026-09-19T17:11:53.267Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/facts-draft.md", "how": "searched", "part": "2-2", "words": "Setting environment"}
+{"id": "847c5fab-445c", "ts": "2026-09-19T17:11:53.267Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/wiprobe/WiProbe.fss", "how": "read"}
+{"id": "847c5fab-445c", "ts": "2026-09-19T17:11:53.267Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/wiprobe/WiProbe.test", "how": "read"}
+{"id": "847c5fab-445c", "ts": "2026-09-19T17:11:53.267Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/wiprobe/WiProbeRunner.java", "how": "read"}
+{"id": "847c5fab-445c", "ts": "2026-09-19T17:11:53.267Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/wiprobe/run-negative.txt", "how": "read"}
+{"id": "b97b3a3f-5559", "ts": "2026-09-19T17:11:55.242Z", "file": "explorations/microgpt-run-c-handover.md", "version": "9dc00b2cd0f3", "how": "searched", "part": "62-62", "words": "In flight on the afternoon of 2026-09-19"}
+{"id": "b97b3a3f-5559", "ts": "2026-09-19T17:11:55.242Z", "file": "explorations/coordinator/FACTS.md", "version": "681725fee3f0", "how": "searched", "part": "120-120, filtered", "words": "testFast. is green at the shell"}
+{"id": "f3127231-d6c7", "ts": "2026-09-19T17:12:09.782Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/gate/pin-proof.txt", "how": "searched", "part": "1-1 1219-1222 1224-1225 1231-1232 1372-1373 1409-1410 1444-1445 1481-1482 1522-1523 1563-1564 1601-1602 1637-1638 1672-1673 1721-1722 1756-1757 1791-1792 1834-1835 1869-1870 1904-1905 1939-1940 1975-1976 2010-2011 2045-2046 2080-2081 2115-2116 2162-2163 2198-2199 2233-2234 2281-2282 2324-2325 2360-2361 2395-2396 2431-2432 2470-2471 2509-2510 2552-2553 2599-2600 2642-2643 2685-2686 2722-2723 2770-2771 2810-2811 2853-2854 2889-2890 2932-2933 2968-2969 3009-3010", "words": "FORTRESS_THREADS|FORTRESS_CACHES"}
+{"id": "f3127231-d6c7", "ts": "2026-09-19T17:12:09.782Z", "file": "explorations/compile-ladder/gate-baseline/pin-proof.txt", "how": "read"}
+{"id": "e46fe668-ffb6", "ts": "2026-09-19T17:12:25.416Z", "file": null, "how": "program"}
+{"id": "42452398-678a", "ts": "2026-09-19T17:12:36.453Z", "file": "explorations/compile-ladder/gate-baseline/pin-proof.txt", "how": "read", "part": "1-1, filtered"}
+{"id": "42452398-678a", "ts": "2026-09-19T17:12:36.453Z", "file": "explorations/compile-ladder/gate-baseline/pin-proof.txt", "how": "read", "part": "3-16"}
+{"id": "42452398-678a", "ts": "2026-09-19T17:12:36.453Z", "file": "explorations/compile-ladder/gate-baseline/pin-proof.txt", "how": "read"}
+{"id": "3f1a01ac-3b0d", "ts": "2026-09-19T17:17:17.663Z", "file": null, "how": "program"}
+{"id": "f3c277a8-29dd", "ts": "2026-09-19T17:17:24.113Z", "file": "explorations/protocol.md", "version": "2823af4e3d7a", "how": "given", "part": "part"}
+{"id": "85c32317-081b", "ts": "2026-09-19T17:28:46.880Z", "file": "explorations/coordinator/batch-2-open-decisions.md", "how": "read"}
+{"id": "a7273e76-6af9", "ts": "2026-09-19T17:29:27.881Z", "file": null, "how": "program"}
+{"id": "6331f36c-0dc1", "ts": "2026-09-19T17:33:34.787Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/flatarrays-review/review.md", "how": "searched", "part": "1-1 5-5 11-11 42-42 67-67 108-108 140-140 146-146 161-161 169-169 179-179", "words": "^#"}
+{"id": "6331f36c-0dc1", "ts": "2026-09-19T17:33:34.787Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/flatarrays-review/review.md", "how": "read", "part": "last 40"}
+{"id": "801c732c-40af", "ts": "2026-09-19T17:34:05.317Z", "file": null, "how": "program"}
+{"id": "5d59483c-1d30", "ts": "2026-09-19T17:34:16.537Z", "file": "explorations/fortress-gap-ledger.md", "version": "31863b2f6df5", "how": "searched", "part": "57-58 113-113 196-196 352-353, filtered", "words": "^| 341 ", "entries_cut": ["R-296", "R-341", "R-342"]}
+{"id": "5d59483c-1d30", "ts": "2026-09-19T17:34:16.537Z", "file": "explorations/fortress-gap-ledger.md", "version": "31863b2f6df5", "how": "searched", "part": "57-58 113-113 196-196 352-353, filtered", "words": "^| 341 \\|^| 342 \\|^| 296 "}
+{"id": "5d59483c-1d30", "ts": "2026-09-19T17:34:16.537Z", "file": "explorations/fortress-gap-ledger.md", "version": "31863b2f6df5", "how": "searched", "part": "57-58 113-113 196-196 352-353, filtered", "words": "^| # \\|^| row \\|^|---"}
+{"id": "5d59483c-1d30", "ts": "2026-09-19T17:34:16.537Z", "file": "explorations/fortress-gap-ledger.md", "version": "31863b2f6df5", "how": "read", "part": "part, filtered"}
+{"id": "15ba4740-b16e", "ts": "2026-09-19T17:34:35.049Z", "file": null, "how": "program"}
+{"id": "f0ff2fdb-c0f6", "ts": "2026-09-19T17:34:58.420Z", "file": null, "how": "program"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/coordinator/batched-climb-plan.md", "version": "f43a4c9835bd", "how": "searched", "part": "29-29, filtered", "words": "claude-[a-z]+-[0-9]"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/01-microgpt-port.md", "version": "2c4cecdbdbec", "how": "searched", "part": "8-8", "words": "claude-[a-z]+-[0-9]"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/02-microgpt-native.md", "version": "f3c0e6f40d99", "how": "searched", "part": "14-14, filtered", "words": "claude-[a-z]+-[0-9]"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/03-microgpt-paper.md", "version": "973a1a5f6255", "how": "searched", "part": "8-8 57-59, filtered", "words": "claude-[a-z]+-[0-9]"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/04-microgpt2.md", "version": "142f21830780", "how": "searched", "part": "14-15 83-85, filtered", "words": "claude-[a-z]+-[0-9]"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/coordinator/batched-climb-plan.md", "version": "f43a4c9835bd", "how": "searched", "part": "29-29, filtered", "words": "model identifiers"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/01-microgpt-port.md", "version": "2c4cecdbdbec", "how": "searched", "part": "8-8", "words": "model identifiers"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/02-microgpt-native.md", "version": "f3c0e6f40d99", "how": "searched", "part": "14-14, filtered", "words": "model identifiers"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/03-microgpt-paper.md", "version": "973a1a5f6255", "how": "searched", "part": "8-8 57-59, filtered", "words": "model identifiers"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/04-microgpt2.md", "version": "142f21830780", "how": "searched", "part": "14-15 83-85, filtered", "words": "model identifiers"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/protocol.md", "version": "2823af4e3d7a", "how": "searched", "part": "82-82", "words": "model identifiers"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/coordinator/batched-climb-plan.md", "version": "f43a4c9835bd", "how": "searched", "part": "29-29, filtered", "words": "-Smodel identifiers in any"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/01-microgpt-port.md", "version": "2c4cecdbdbec", "how": "searched", "part": "8-8", "words": "-Smodel identifiers in any"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/02-microgpt-native.md", "version": "f3c0e6f40d99", "how": "searched", "part": "14-14, filtered", "words": "-Smodel identifiers in any"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/03-microgpt-paper.md", "version": "973a1a5f6255", "how": "searched", "part": "8-8 57-59, filtered", "words": "-Smodel identifiers in any"}
+{"id": "329cda47-075e", "ts": "2026-09-19T17:57:36.316Z", "file": "explorations/process-records/04-microgpt2.md", "version": "142f21830780", "how": "searched", "part": "14-15 83-85, filtered", "words": "-Smodel identifiers in any"}
+{"id": "ca316f14-d294", "ts": "2026-09-19T18:02:35.559Z", "file": "explorations/fortress-gap-ledger.md", "version": "c194e24518cd", "how": "searched", "part": "331-331, filtered", "words": "^| 320 ", "entries_cut": ["R-320"]}
+{"id": "15fad3d0-f292", "ts": "2026-09-19T18:02:38.008Z", "file": "explorations/run-c4/src/FlatArrays.fsi", "version": "de088501bf7b", "how": "read", "part": "part"}
+{"id": "15fad3d0-f292", "ts": "2026-09-19T18:02:38.008Z", "file": "explorations/run-c4/cold-cache/max-shapes/H3/FlatArrays.fsi", "version": "5594dc316e29", "how": "read", "part": "part"}
+{"id": "15fad3d0-f292", "ts": "2026-09-19T18:02:38.008Z", "file": "explorations/run-c4/src/FlatArrays.fss", "version": "bbbc1f762f28", "how": "read", "part": "part"}
+{"id": "15fad3d0-f292", "ts": "2026-09-19T18:02:38.008Z", "file": "explorations/run-c4/cold-cache/max-shapes/H3/FlatArrays.fss", "version": "b10aa3912d59", "how": "read", "part": "part"}
+{"id": "15fad3d0-f292", "ts": "2026-09-19T18:02:38.008Z", "file": "explorations/run-c4/src/MicroGptFlat.fss", "version": "08ee002b0777", "how": "read", "part": "part"}
+{"id": "15fad3d0-f292", "ts": "2026-09-19T18:02:38.008Z", "file": "explorations/run-c4/cold-cache/max-shapes/H3/MicroGptFlat.fss", "version": "b1ed0ecd0690", "how": "read", "part": "part"}
+{"id": "dde96a7c-753c", "ts": "2026-09-19T18:14:18.248Z", "file": "explorations/run-c4/src/MicroGptFlat.fss", "version": "08ee002b0777", "how": "searched", "part": "29-29 59-59", "words": "mask"}
+{"id": "90af55d7-7c25", "ts": "2026-09-19T18:23:57.651Z", "file": "explorations/coordinator/array-design.md", "how": "searched", "part": "3-3 5-5 21-21 35-35 51-51 61-61 63-63 71-71 85-85 97-97 111-111 136-136", "words": "^#"}
+{"id": "90af55d7-7c25", "ts": "2026-09-19T18:23:57.651Z", "file": "explorations/coordinator/array-design.md", "how": "searched", "part": "3-3 5-5 21-21 35-35 51-51 61-61 63-63 71-71 85-85 97-97 111-111 136-136", "words": "claude-[a-z]+-[0-9]|opus|sonnet"}
+{"id": "9f4d1082-3818", "ts": "2026-09-19T18:24:07.282Z", "file": null, "how": "program"}
+{"id": "29a1ab55-2c5b", "ts": "2026-09-19T18:24:57.349Z", "file": "explorations/coordinator/CLIMB-BATCH-2.md", "how": "read", "part": "1-12, filtered"}
+{"id": "5a01f3fe-c836", "ts": "2026-09-19T18:25:09.433Z", "file": null, "how": "program"}
+{"id": "de0db053-b73a", "ts": "2026-09-19T19:04:00.671Z", "file": null, "how": "program"}
+{"id": "1d1f32a1-55d4", "ts": "2026-09-19T19:05:05.730Z", "file": null, "how": "program"}
+{"id": "698a4ef6-3659", "ts": "2026-09-20T03:45:43.774Z", "file": "~/.claude/settings.json", "how": "searched", "part": "3-6", "words": "\"Stop\""}
+{"id": "ad66c9d4-05b8", "ts": "2026-09-20T05:25:02.717Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "80c1f5b867fe", "how": "searched", "part": "19-19 39-40", "words": "worktree add|args\\.|BASE_COMMIT|args\\b"}
+{"id": "ad66c9d4-05b8", "ts": "2026-09-20T05:25:02.717Z", "file": "explorations/coordinator/CLIMB-BATCH-2.md", "version": "011b0173af3c", "how": "searched", "part": "1-1 27-27 75-75", "words": "launch|worktree|base commit"}
+{"id": "b2b0edf5-07f8", "ts": "2026-09-20T05:25:13.110Z", "file": "explorations/coordinator/remote-container.md", "version": "2a078cbe068f", "how": "searched", "part": "96-110", "words": "Setting up a batch's worktrees"}
+{"id": "b2b0edf5-07f8", "ts": "2026-09-20T05:25:13.110Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "80c1f5b867fe", "how": "searched", "part": "97-97 101-101 588-588 611-611, filtered", "words": "^\\s*(path|branch|slug|id):"}
+{"id": "10ec1e43-5c01", "ts": "2026-09-20T05:25:16.438Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "80c1f5b867fe", "how": "read", "part": "part, filtered"}
+{"id": "d77be36b-f3d0", "ts": "2026-09-20T05:25:38.819Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "80c1f5b867fe", "how": "searched", "part": "4-6 45-46 139-139 142-142 145-145 150-150 153-153 156-156 232-233 237-237 239-239 242-242 245-245 248-248 657-657", "words": "BATCH: [0-9]|BATCH_1_EXAMPLE|MANIFEST|LEDGER_FROM: |id: '[A-Z]'"}
+{"id": "b4895e08-b987", "ts": "2026-09-20T05:25:49.917Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "80c1f5b867fe", "how": "searched", "part": "72-72", "words": "^\\s*(const )?BATCH\\s*[:=]\\s*2|BATCH_RECORD: 'explorations/coordinator/CLIMB-BATCH-2"}
+{"id": "64d9fc58-cdb6", "ts": "2026-09-20T05:29:59.739Z", "file": null, "how": "program"}

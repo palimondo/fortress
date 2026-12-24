@@ -1,0 +1,3 @@
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-3cc11f8e-f5b2", "on": {"conversation": "3cdf56ab6a21"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "56dc4581-f351", "run": "wf_2da3e152-2d5", "kind": "batch", "name": "climb batch 6b"}
+{"id": "30cb6284-ae57", "run": "wf_08949b8a-a21", "kind": "batch", "name": "climb batch 6b"}

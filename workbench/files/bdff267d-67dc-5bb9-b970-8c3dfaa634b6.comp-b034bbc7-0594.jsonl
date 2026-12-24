@@ -1,0 +1,13 @@
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-b034bbc7-0594", "on": {"conversation": "06fad32fb51f"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "90e5ac93-7d05", "ts": "2026-08-22T08:42:20.081Z", "file": null, "how": "program"}
+{"id": "6db5e686-0422", "ts": "2026-08-22T08:42:29.026Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/review-raw.md", "how": "read"}
+{"id": "dc9bf2c9-e1f2", "ts": "2026-08-22T08:44:54.727Z", "file": "research/extracts/SteeleJuliaCon2016-extract.md", "version": "1e06df5e72c0", "how": "searched", "part": "181-187", "words": "euphemism|grand vision"}
+{"id": "773d3651-f51f", "ts": "2026-08-22T08:44:57.324Z", "file": "research/extracts/SteeleJuliaCon2016-extract.md", "version": "1e06df5e72c0", "how": "read", "part": "180-191"}
+{"id": "fb227a30-e16b", "ts": "2026-08-22T09:03:20.106Z", "file": null, "how": "program"}
+{"id": "4411dfa8-297c", "ts": "2026-08-22T09:03:30.655Z", "file": null, "how": "program"}
+{"id": "bd1271b9-3e2b", "ts": "2026-08-22T09:03:43.602Z", "file": null, "how": "program"}
+{"id": "bd1271b9-3e2b", "ts": "2026-08-22T09:03:43.602Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/steele-google-talk.en-qlPKC2UN_YU.vtt", "how": "read", "part": "1-20"}
+{"id": "c8507eb0-8e74", "ts": "2026-08-22T09:12:05.409Z", "file": "/home/user/matthiasn/talk-transcripts/Steele_Guy/ParallelProg.md", "how": "read", "part": "1-20"}
+{"id": "3fc5617b-9bbd", "ts": "2026-08-22T09:12:14.639Z", "file": "/home/user/matthiasn/talk-transcripts/Steele_Guy/ParallelProg.md", "how": "searched", "part": "353-353 371-371 421-421 429-429 487-487", "words": "fortress"}
+{"id": "3fc5617b-9bbd", "ts": "2026-08-22T09:12:14.639Z", "file": "/home/user/matthiasn/talk-transcripts/Hickey_Rich/*.md", "how": "searched", "part": "353-353 371-371 421-421 429-429 487-487", "words": "steele"}
+{"id": "086d52f4-af0a", "ts": "2026-08-22T09:18:16.562Z", "file": "research/extracts/SteeleGoogleTechTalk2015-extract.md", "how": "read"}

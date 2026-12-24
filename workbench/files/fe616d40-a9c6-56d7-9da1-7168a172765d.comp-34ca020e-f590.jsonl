@@ -1,0 +1,207 @@
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-34ca020e-f590", "on": {"conversation": "2c8a36c611ad"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
+{"id": "be86ae10-b931", "ts": "2026-12-15T23:21:45.714Z", "file": ".claude/skills/cloud-container/SKILL.md", "version": "fe4e777f82d0", "how": "given", "part": "part"}
+{"id": "22c93c89-fcf4", "ts": "2026-12-15T23:21:47.551Z", "file": null, "how": "program"}
+{"id": "aa8caa03-fce1", "ts": "2026-12-15T23:21:48.463Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "709196788981", "how": "loaded"}
+{"id": "3548d0d5-9baa", "ts": "2026-12-15T23:21:48.540Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "709196788981", "how": "given", "part": "part"}
+{"id": "028df719-b418", "ts": "2026-12-15T23:21:49.318Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "005a575582fc", "how": "loaded"}
+{"id": "e577d25a-dbe6", "ts": "2026-12-15T23:21:49.328Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "005a575582fc", "how": "given"}
+{"id": "87bd8c1d-3266", "ts": "2026-12-15T23:21:51.645Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1"}
+{"id": "94b5efdb-16cc", "ts": "2026-12-15T23:21:52.115Z", "file": ".claude/skills/coordinator/references/record.md", "version": "c5a51a830cc3", "how": "loaded"}
+{"id": "f06c1a92-9499", "ts": "2026-12-15T23:21:52.465Z", "file": ".claude/skills/fortress-repo/references/records.md", "version": "5da2e73076c2", "how": "loaded"}
+{"id": "2ce55c1f-1c17", "ts": "2026-12-15T23:21:54.503Z", "file": "explorations/coordinator/FACTS.md", "version": "4ef2a354a4bd", "how": "read", "part": "--boot", "entries": ["F-7", "F-9", "F-11", "F-26", "F-301", "F-302", "F-350", "F-356", "F-489", "F-497"], "entries_cut": ["F-12", "F-17", "F-18", "F-19", "F-20", "F-21", "F-22", "F-23", "F-24", "F-25", "F-27", "F-28", "F-29", "F-269", "F-291", "F-348", "F-351", "F-355", "F-357", "F-358", "F-395", "F-418", "F-449", "F-460", "F-466", "F-467", "F-480", "F-488"]}
+{"id": "cf404f6d-2e4a", "ts": "2026-12-15T23:21:56.758Z", "file": "explorations/coordinator/FACTS.md", "version": "4ef2a354a4bd", "how": "read", "part": "--boot --part 2", "cut": true, "entries": ["F-498"], "entries_cut": ["F-499"]}
+{"id": "cf404f6d-2e4a", "ts": "2026-12-15T23:21:56.758Z", "file": "explorations/coordinator/FACTS.md", "version": "4ef2a354a4bd", "how": "read", "part": "--boot --part 3", "cut": true}
+{"id": "c84bc48d-a904", "ts": "2026-12-15T23:21:58.260Z", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tool-results/bfh1dev45.txt", "how": "read"}
+{"id": "1e0231ff-4513", "ts": "2026-12-15T23:22:00.348Z", "file": "explorations/coordinator/FACTS.md", "version": "4ef2a354a4bd", "how": "read", "part": "--boot --part 4"}
+{"id": "1e0231ff-4513", "ts": "2026-12-15T23:22:00.348Z", "file": "explorations/coordinator/FACTS.md", "version": "4ef2a354a4bd", "how": "read", "part": "--boot --part 5"}
+{"id": "b5fbeefe-1cc4", "ts": "2026-12-15T23:22:01.410Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/boot45.txt", "how": "read"}
+{"id": "b5e2aa03-4d20", "ts": "2026-12-15T23:22:03.143Z", "file": "explorations/coordinator/FACTS.md", "version": "4ef2a354a4bd", "how": "read", "part": "--boot --part 6"}
+{"id": "b5e2aa03-4d20", "ts": "2026-12-15T23:22:03.143Z", "file": "explorations/coordinator/FACTS.md", "version": "4ef2a354a4bd", "how": "read", "part": "--boot --part 7"}
+{"id": "9f1d5eea-2d55", "ts": "2026-12-15T23:22:04.490Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/boot67.txt", "how": "read"}
+{"id": "235f02c6-3b37", "ts": "2026-12-15T23:22:08.462Z", "file": "explorations/coordinator/POSITIONS.md", "version": "3a4930137371", "how": "read", "part": "1-50"}
+{"id": "6117ab27-250b", "ts": "2026-12-15T23:22:09.163Z", "file": "explorations/coordinator/POSITIONS.md", "version": "3a4930137371", "how": "read", "part": "50-99"}
+{"id": "2b772ff3-8880", "ts": "2026-12-15T23:22:09.813Z", "file": "explorations/coordinator/POSITIONS.md", "version": "3a4930137371", "how": "read", "part": "100-149"}
+{"id": "66d74ce5-6bad", "ts": "2026-12-15T23:22:12.788Z", "file": "explorations/coordinator/PLAN.md", "version": "6aeef1a7e559", "how": "read", "part": "part, filtered"}
+{"id": "d1b5445d-4370", "ts": "2026-12-15T23:22:13.189Z", "file": "explorations/coordinator/BOOT.md", "version": "e32229cde256", "how": "read"}
+{"id": "17703cdf-5ed6", "ts": "2026-12-15T23:22:13.540Z", "file": "explorations/coordinator/HELD.md", "version": "0db3c79396c5", "how": "read"}
+{"id": "02c2f631-7cb5", "ts": "2026-12-15T23:22:15.388Z", "file": ".claude/skills/coordinator/references/delegating.md", "version": "08e6b0fa3c9f", "how": "loaded"}
+{"id": "56dc23b5-70ce", "ts": "2026-12-15T23:22:16.191Z", "file": null, "how": "program"}
+{"id": "1b3c88e1-82a2", "ts": "2026-12-15T23:22:19.861Z", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "2d5862e86ab4", "how": "read", "part": "1-600 bytes"}
+{"id": "1b3c88e1-82a2", "ts": "2026-12-15T23:22:19.861Z", "file": "explorations/coordinator/climb-batch-42-review.md", "version": "edbc764a9ba5", "how": "read", "part": "1-600 bytes"}
+{"id": "1b3c88e1-82a2", "ts": "2026-12-15T23:22:19.861Z", "file": "explorations/coordinator/process-engineering/boot-gap-2026-12-15.md", "version": "a3135769d5f2", "how": "read", "part": "1-600 bytes"}
+{"id": "1b3c88e1-82a2", "ts": "2026-12-15T23:22:19.861Z", "file": "explorations/coordinator/process-engineering/gate-sum-fix-2026-12-15.md", "version": "7494d059fc34", "how": "read", "part": "1-600 bytes"}
+{"id": "1b3c88e1-82a2", "ts": "2026-12-15T23:22:19.861Z", "file": "explorations/coordinator/process-engineering/housekeeping-2026-12-15.md", "version": "02db815b3f5a", "how": "read", "part": "1-600 bytes"}
+{"id": "1b3c88e1-82a2", "ts": "2026-12-15T23:22:19.861Z", "file": "explorations/coordinator/process-engineering/pre-launch-inventory-2026-12-15.md", "version": "475203f761c2", "how": "read", "part": "1-600 bytes"}
+{"id": "1b3c88e1-82a2", "ts": "2026-12-15T23:22:19.861Z", "file": "explorations/coordinator/INDEX.md", "version": "7ec99af09b6b", "how": "searched", "part": "454-454 657-657 695-695 733-733", "words": "CLIMB-BATCH-41.md\\|climb-batch-41-review.md\\|process-engineering/fresh-jvm"}
+{"id": "17c38775-597c", "ts": "2026-12-15T23:22:28.512Z", "file": null, "how": "program"}
+{"id": "6487c419-0a09", "ts": "2026-12-15T23:22:41.783Z", "file": "explorations/coordinator/curator-profile/PROFILE.md", "version": "f5a5fed21df7", "how": "read"}
+{"id": "4b65d660-878d", "ts": "2026-12-15T23:42:41.494Z", "file": "explorations/coordinator/process-engineering/housekeeping-2026-12-15.md", "version": "02db815b3f5a", "how": "searched", "part": "10-10", "words": "MethodClosure.java.orig"}
+{"id": "877c9eff-3c08", "ts": "2026-12-15T23:42:43.791Z", "file": "explorations/coordinator/process-engineering/housekeeping-2026-12-15.md", "version": "02db815b3f5a", "how": "searched", "part": "8-14", "words": "MethodClosure"}
+{"id": "d01fddc9-53af", "ts": "2026-12-15T23:42:49.515Z", "file": null, "how": "program"}
+{"id": "d01fddc9-53af", "ts": "2026-12-15T23:42:49.515Z", "file": "<(", "how": "read", "part": "part"}
+{"id": "d01fddc9-53af", "ts": "2026-12-15T23:42:49.515Z", "file": "git", "how": "read", "part": "part"}
+{"id": "d01fddc9-53af", "ts": "2026-12-15T23:42:49.515Z", "file": "show", "how": "read", "part": "part"}
+{"id": "d01fddc9-53af", "ts": "2026-12-15T23:42:49.515Z", "file": "HEAD:$_", "how": "read", "part": "part"}
+{"id": "d01fddc9-53af", "ts": "2026-12-15T23:42:49.515Z", "file": "$_", "at": "$c", "how": "read"}
+{"id": "bb03bae2-33b7", "ts": "2026-12-16T00:01:35.187Z", "file": "explorations/coordinator/HELD.md", "version": "0db3c79396c5", "how": "read", "part": "5-6"}
+{"id": "ae262381-432d", "ts": "2026-12-16T00:01:42.675Z", "file": null, "how": "program"}
+{"id": "fec6615e-806d", "ts": "2026-12-16T00:05:10.273Z", "file": "explorations/fortress-gap-ledger.md", "version": "29ca9e50627c", "how": "read", "part": "R-1484", "entries": ["R-1484"]}
+{"id": "fec6615e-806d", "ts": "2026-12-16T00:05:10.273Z", "file": "explorations/coordinator/review-queue.md", "version": "1d7215410020", "how": "searched", "part": "24-24 345-345 946-946", "words": "672", "entries": ["Q-672"]}
+{"id": "f127ff55-5839", "ts": "2026-12-16T00:14:13.321Z", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "2d5862e86ab4", "how": "searched", "part": "303-303 307-307 317-317 319-320 683-684 746-746", "words": "cost|quota|tokens written|percent|%"}
+{"id": "e2476291-e2a3", "ts": "2026-12-16T00:14:15.511Z", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "2d5862e86ab4", "how": "read", "part": "303-330, filtered"}
+{"id": "568fc935-efcc", "ts": "2026-12-16T00:17:42.046Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/JvmFlagsJUTest.java", "version": "1cd52218c06c", "how": "searched", "part": "23-23 25-25 46-47 50-51 54-55 58-59 62-63", "words": "assert|void test|@Test"}
+{"id": "bdeda377-4fb8", "ts": "2026-12-16T00:22:40.663Z", "file": ".claude/skills/cloud-container/references/stops.md", "version": "369a2f6b3e12", "how": "searched", "part": "1-1 8-8 20-20 50-50 57-57 59-59 61-61 63-64 66-66", "words": "idle|check-in"}
+{"id": "1dc0b942-bc49", "ts": "2026-12-16T00:23:20.048Z", "file": null, "how": "program"}
+{"id": "8c49b0c4-a156", "ts": "2026-12-16T00:23:29.799Z", "file": "explorations/coordinator/BOOT.md", "version": "89aa93cbf748", "how": "given", "part": "part"}
+{"id": "d0f3733d-6451", "ts": "2026-12-16T00:27:30.947Z", "file": null, "how": "program"}
+{"id": "3ced0b5e-73ca", "ts": "2026-12-16T00:33:10.332Z", "file": null, "how": "program"}
+{"id": "7c2f405a-4b06", "ts": "2026-12-16T00:34:41.919Z", "file": null, "how": "program"}
+{"id": "6d7c20bd-fbd2", "ts": "2026-12-16T00:38:27.178Z", "file": "explorations/representation-design/00-rungs.md", "version": "5fe3311072bb", "how": "searched", "part": "26-27 32-33 41-42 45-46, filtered", "words": "oracle"}
+{"id": "6d7c20bd-fbd2", "ts": "2026-12-16T00:38:27.178Z", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "2d5862e86ab4", "how": "searched", "part": "39-39 45-45 56-56 58-58 60-60 76-76, filtered", "words": "oracle"}
+{"id": "d21bb12d-6f88", "ts": "2026-12-16T00:47:57.056Z", "file": null, "how": "program"}
+{"id": "254de35b-cf8c", "ts": "2026-12-16T00:48:09.844Z", "file": null, "how": "program"}
+{"id": "254de35b-cf8c", "ts": "2026-12-16T00:48:09.844Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-prompt.md", "how": "read"}
+{"id": "254de35b-cf8c", "ts": "2026-12-16T00:48:09.844Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-err.txt", "how": "read", "part": "last 3"}
+{"id": "e8a68399-c065", "ts": "2026-12-16T00:50:40.658Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/bzjh24a6b.output", "how": "read"}
+{"id": "e8a68399-c065", "ts": "2026-12-16T00:50:40.658Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-answer.md", "how": "read"}
+{"id": "ef6f87eb-a37a", "ts": "2026-12-16T00:59:48.846Z", "file": null, "how": "program"}
+{"id": "5551c9d6-de9c", "ts": "2026-12-16T01:05:13.207Z", "file": "explorations/coordinator/BOOT.md", "version": "0d2f2276636c", "how": "given", "part": "part"}
+{"id": "1bc501f6-8362", "ts": "2026-12-16T01:05:16.012Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "82fbc5cc-59bb", "ts": "2026-12-16T01:06:14.237Z", "file": null, "how": "program"}
+{"id": "a14e4023-ed05", "ts": "2026-12-16T01:06:29.971Z", "file": null, "how": "program"}
+{"id": "b957e57c-4574", "ts": "2026-12-16T01:09:45.784Z", "file": null, "how": "program"}
+{"id": "a0dfc063-85de", "ts": "2026-12-16T01:15:11.526Z", "file": null, "how": "program"}
+{"id": "1df3f5b7-e138", "ts": "2026-12-16T01:15:52.096Z", "file": null, "how": "program"}
+{"id": "460de970-3982", "ts": "2026-12-16T01:16:02.915Z", "file": null, "how": "program"}
+{"id": "ad33156d-c4d7", "ts": "2026-12-16T01:16:29.102Z", "file": null, "how": "program"}
+{"id": "ad33156d-c4d7", "ts": "2026-12-16T01:16:29.102Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-prompt2.md", "how": "read"}
+{"id": "abb837a9-d2e0", "ts": "2026-12-16T01:16:34.324Z", "file": null, "how": "program"}
+{"id": "1e58bb5d-563b", "ts": "2026-12-16T01:18:05.572Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-answer2.md", "how": "read"}
+{"id": "fb005c5d-00ae", "ts": "2026-12-16T01:24:19.777Z", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "2d5862e86ab4", "how": "searched", "part": "76-76 129-130 245-245 247-247 251-251 370-370 395-395 401-401 407-407 410-410 442-442 492-492 588-588 591-591, filtered", "words": "junit first|test first|seen fail|written first"}
+{"id": "fb005c5d-00ae", "ts": "2026-12-16T01:24:19.777Z", "file": "explorations/representation-design/00-rungs.md", "version": "5fe3311072bb", "how": "searched", "part": "32-32 41-41 45-47 50-50, filtered", "words": "junit first|written first"}
+{"id": "749ca315-0c96", "ts": "2026-12-16T01:24:41.410Z", "file": null, "how": "program"}
+{"id": "50a0532a-98d9", "ts": "2026-12-16T01:30:38.593Z", "file": null, "how": "program"}
+{"id": "fee14fbf-ffb9", "ts": "2026-12-16T01:30:53.034Z", "file": null, "how": "program"}
+{"id": "fee14fbf-ffb9", "ts": "2026-12-16T01:30:53.034Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-review-prompt.md", "how": "read"}
+{"id": "bf47c35e-5648", "ts": "2026-12-16T01:34:27.380Z", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "8d2ac02afdbf", "how": "searched", "part": "129-129 139-139 142-142 250-250 264-264 269-269 292-292 355-355 361-361 385-385 492-492 505-505, filtered", "words": "R-348\\|respell"}
+{"id": "bf47c35e-5648", "ts": "2026-12-16T01:34:27.380Z", "file": "explorations/fortress-gap-ledger.md", "version": "29ca9e50627c", "how": "read", "part": "R-348"}
+{"id": "4fa55583-6601", "ts": "2026-12-16T01:34:34.632Z", "file": null, "how": "program"}
+{"id": "33b0bd42-9c66", "ts": "2026-12-16T01:36:22.272Z", "file": "explorations/coordinator/POSITIONS.md", "version": "3a4930137371", "how": "read", "part": "history:P-38", "entries": ["P-38"]}
+{"id": "a2a72ec2-ec6c", "ts": "2026-12-16T01:43:16.820Z", "file": null, "how": "program"}
+{"id": "16765136-703d", "ts": "2026-12-16T01:43:36.835Z", "file": "explorations/coordinator/HELD.md", "version": "d70221d126a3", "how": "searched", "part": "5-5 24-24 31-31 48-48 66-66 72-72 78-78 83-83 87-87 94-94 98-98 117-117 123-123 127-127 131-131 137-137 143-143 149-149 153-153 157-157 161-161 165-165 169-169 174-174 178-178 186-186", "words": "^- "}
+{"id": "16765136-703d", "ts": "2026-12-16T01:43:36.835Z", "file": "explorations/coordinator/HELD.md", "version": "d70221d126a3", "how": "searched", "part": "5-5 24-24 31-31 48-48 66-66 72-72 78-78 83-83 87-87 94-94 98-98 117-117 123-123 127-127 131-131 137-137 143-143 149-149 153-153 157-157 161-161 165-165 169-169 174-174 178-178 186-186", "words": "^## "}
+{"id": "6c5be7af-95ed", "ts": "2026-12-16T01:43:38.524Z", "file": "explorations/coordinator/HELD.md", "version": "d70221d126a3", "how": "read", "part": "5-24, filtered"}
+{"id": "6c5be7af-95ed", "ts": "2026-12-16T01:43:38.524Z", "file": "explorations/coordinator/HELD.md", "version": "d70221d126a3", "how": "read", "part": "24-31, filtered"}
+{"id": "d20cbd99-b664", "ts": "2026-12-16T01:44:28.878Z", "file": null, "how": "program"}
+{"id": "4aff60b0-339b", "ts": "2026-12-16T01:49:57.506Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/bikuyw2kd.output", "how": "read", "part": "last 2"}
+{"id": "4aff60b0-339b", "ts": "2026-12-16T01:49:57.506Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-review.md", "how": "read"}
+{"id": "4aff60b0-339b", "ts": "2026-12-16T01:49:57.506Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-review-final.md", "how": "read"}
+{"id": "e65943d2-b459", "ts": "2026-12-16T01:50:12.800Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-review-final.md", "how": "read", "part": "part"}
+{"id": "e61886e2-da62", "ts": "2026-12-16T02:00:34.141Z", "file": null, "how": "program"}
+{"id": "28c1746e-5dc1", "ts": "2026-12-16T02:00:45.124Z", "file": null, "how": "program"}
+{"id": "28c1746e-5dc1", "ts": "2026-12-16T02:00:45.124Z", "file": "explorations/coordinator/HELD.md", "version": "d70221d126a3", "how": "searched", "part": "7-8 70-70", "words": "^- 0[0-2]:[0-5]x"}
+{"id": "a9bd65de-b7d1", "ts": "2026-12-16T02:00:53.259Z", "file": null, "how": "program"}
+{"id": "10fd270f-43ed", "ts": "2026-12-16T02:12:32.577Z", "file": "explorations/coordinator/FACTS.md", "version": "a2e95c94f91a", "how": "searched", "part": "274-274, filtered", "words": "^- F-354 ", "entries_cut": ["F-354"]}
+{"id": "10fd270f-43ed", "ts": "2026-12-16T02:12:32.577Z", "file": "explorations/coordinator/FACTS.md", "version": "a2e95c94f91a", "how": "searched", "part": "274-274, filtered", "words": "Two exceptions are measured, both outside the code generator[^.]*\\."}
+{"id": "10fd270f-43ed", "ts": "2026-12-16T02:12:32.577Z", "file": "explorations/coordinator/tools/record.py", "version": "9118f4b2d589", "how": "read", "part": "1-40, filtered"}
+{"id": "be3fd4b8-51b4", "ts": "2026-12-16T02:12:43.672Z", "file": "explorations/coordinator/FACTS.md", "version": "9ca843ac16b0", "how": "searched", "part": "274-274, filtered", "words": "^- F-354 ", "entries_cut": ["F-354"]}
+{"id": "be3fd4b8-51b4", "ts": "2026-12-16T02:12:43.672Z", "file": "explorations/coordinator/FACTS.md", "version": "9ca843ac16b0", "how": "searched", "part": "274-274, filtered", "words": "one in the checker"}
+{"id": "14e5fa23-3eba", "ts": "2026-12-16T03:46:55.688Z", "file": "explorations/compile-ladder/fix-deterministic-compile/CHECKER-SKEPTIC.md", "version": "b04f05bcdbc9", "how": "searched", "part": "120-132", "words": "^## .*Defects\\|^### .*Defects"}
+{"id": "8a87258f-e9d3", "ts": "2026-12-16T03:46:59.096Z", "file": "explorations/compile-ladder/fix-deterministic-compile/CHECKER-SKEPTIC.md", "version": "b04f05bcdbc9", "how": "read", "part": "124-124, filtered"}
+{"id": "1d9df356-0f24", "ts": "2026-12-16T23:05:01.461Z", "file": "explorations/coordinator/BOOT.md", "version": "c1d3c0593727", "how": "given", "part": "part"}
+{"id": "94dd0ca9-2191", "ts": "2026-12-16T23:05:09.138Z", "file": "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi", "version": "528b61ad4d91", "how": "searched", "part": "129-130 173-174 236-237", "words": "BOXCROSS\\|DOTCROSS"}
+{"id": "94dd0ca9-2191", "ts": "2026-12-16T23:05:09.138Z", "file": "Specification-1.0-frozen/basic-lib/basic-integers.tex", "version": "b09ede945147", "how": "searched", "part": "92-93 104-105 110-111 128-129", "words": "BOXCROSS\\|DOTCROSS"}
+{"id": "94dd0ca9-2191", "ts": "2026-12-16T23:05:09.138Z", "file": "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi", "version": "528b61ad4d91", "how": "searched", "part": "129-130 173-174 236-237", "words": "-SBOXCROSS"}
+{"id": "94dd0ca9-2191", "ts": "2026-12-16T23:05:09.138Z", "file": "Specification-1.0-frozen/basic-lib/basic-integers.tex", "version": "b09ede945147", "how": "searched", "part": "92-93 104-105 110-111 128-129", "words": "-SBOXCROSS"}
+{"id": "94dd0ca9-2191", "ts": "2026-12-16T23:05:09.138Z", "file": "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi", "version": "528b61ad4d91", "how": "searched", "part": "129-130 173-174 236-237", "words": "BOXCROSS\\|DOTCROSS\\|BOXTIMES\\|DOTTIMES"}
+{"id": "94dd0ca9-2191", "ts": "2026-12-16T23:05:09.138Z", "file": "Specification-1.0-frozen/basic-lib/basic-integers.tex", "version": "b09ede945147", "how": "searched", "part": "92-93 104-105 110-111 128-129", "words": "BOXCROSS\\|DOTCROSS\\|BOXTIMES\\|DOTTIMES"}
+{"id": "3d339543-a460", "ts": "2026-12-16T23:08:08.203Z", "file": "Specification-1.0-frozen/appendices/operators.tex", "version": "33a2291bf3a7", "how": "searched", "part": "153-153 160-160 223-223 270-270", "words": "BOXCROSS\\|DOTCROSS"}
+{"id": "3d339543-a460", "ts": "2026-12-16T23:08:08.203Z", "file": "Specification-1.0-frozen/appendices/operators.tex", "version": "33a2291bf3a7", "how": "searched", "part": "153-153 160-160 223-223 270-270", "words": "BOXTIMES\\|DOTTIMES"}
+{"id": "3d339543-a460", "ts": "2026-12-16T23:08:08.203Z", "file": "Specification-1.0-frozen/appendices/operators.tex", "version": "33a2291bf3a7", "how": "searched", "part": "153-153 160-160 223-223 270-270", "words": "BOXCROSS"}
+{"id": "26862040-c9e5", "ts": "2026-12-16T23:08:24.292Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "377367be189e", "how": "searched", "part": "258-258", "words": "BOXTIMES"}
+{"id": "26862040-c9e5", "ts": "2026-12-16T23:08:24.292Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "377367be189e", "how": "searched", "part": "258-258", "words": "\"BOXTIMES\"\\|BOXTIMES"}
+{"id": "26862040-c9e5", "ts": "2026-12-16T23:08:24.292Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "377367be189e", "how": "searched", "part": "258-258", "words": "BOXTIMES\\|BOXCROSS"}
+{"id": "c9234b12-fb37", "ts": "2026-12-16T23:08:30.806Z", "file": "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi", "version": "528b61ad4d91", "how": "searched", "part": "114-115 129-130 158-159 173-174 220-221 236-237", "words": "BOXCROSS\\|DOTCROSS\\|BOXPLUS\\|DOTPLUS"}
+{"id": "c9234b12-fb37", "ts": "2026-12-16T23:08:30.806Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "377367be189e", "how": "searched", "part": "261-261", "words": "CROSS"}
+{"id": "f784352e-f37c", "ts": "2026-12-16T23:08:34.745Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/by3qcpe0y.output", "how": "read"}
+{"id": "3d4242b8-62c4", "ts": "2026-12-16T23:10:21.749Z", "file": "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi", "version": "528b61ad4d91", "how": "read", "part": "215-240"}
+{"id": "3d4242b8-62c4", "ts": "2026-12-16T23:10:21.749Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "377367be189e", "how": "searched", "part": "253-253 259-259 262-262 415-415", "words": "\"TIMES\"\\|\"DOT\"\\|\"BOXDOT\"\\|\"DOTTIMES\""}
+{"id": "abae5b0e-f6c9", "ts": "2026-12-16T23:10:27.919Z", "file": "Library/FortressLibrary.fsi", "version": "58d537cebb99", "how": "searched", "part": "281-281 285-285 341-342 436-436", "words": "opr CROSS\\|opr TIMES\\|opr DOT("}
+{"id": "abae5b0e-f6c9", "ts": "2026-12-16T23:10:27.919Z", "file": "Library/FortressLibrary.fsi", "version": "58d537cebb99", "how": "searched", "part": "281-281 285-285 341-342 436-436", "words": "opr CROSS"}
+{"id": "abae5b0e-f6c9", "ts": "2026-12-16T23:10:27.919Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/by3qcpe0y.output", "how": "read"}
+{"id": "08942ac7-c7d1", "ts": "2026-12-16T23:10:31.071Z", "file": "Specification-1.0-frozen/appendices/ascii-to-unicode.tex", "version": "66eae2f88117", "how": "searched", "part": "232-232", "words": "CROSS\\b\\|\\\\CROSS\\|U+2A2F\\|U+00D7"}
+{"id": "08942ac7-c7d1", "ts": "2026-12-16T23:10:31.071Z", "file": "Specification-1.0-frozen/appendices/operators.tex", "version": "33a2291bf3a7", "how": "searched", "part": "147-147 159-159 206-206 211-211", "words": "CROSS\\b\\|\\\\CROSS\\|U+2A2F\\|U+00D7"}
+{"id": "08942ac7-c7d1", "ts": "2026-12-16T23:10:31.071Z", "file": "Specification-1.0-frozen/preliminaries/overview.tex", "version": "eff56e6923bd", "how": "searched", "part": "535-535", "words": "CROSS\\b\\|\\\\CROSS\\|U+2A2F\\|U+00D7"}
+{"id": "08942ac7-c7d1", "ts": "2026-12-16T23:10:31.071Z", "file": "Specification-1.0-frozen/basic/expressions/operator-app.tex", "version": "c2b386df03bf", "how": "searched", "part": "76-76", "words": "CROSS\\b\\|\\\\CROSS\\|U+2A2F\\|U+00D7"}
+{"id": "583233bf-b947", "ts": "2026-12-16T23:30:00.140Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/collide-brief.md", "how": "read", "part": "part"}
+{"id": "def8fac8-0dc0", "ts": "2026-12-16T23:34:29.607Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "searched", "part": "14-16 30-30 37-37 41-41 44-44 91-91 128-128 157-157 188-188 221-221 583-583 654-654 700-700 720-720 771-771 778-778 795-795 799-799", "words": "skeptic"}
+{"id": "d6b2b433-80c1", "ts": "2026-12-16T23:34:31.518Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "searched", "part": "799-799 838-838 855-856 858-860 864-864 867-867 876-876 883-883 906-906 908-908 910-910 912-912 936-936 939-939 953-954 957-957 961-961 971-971 980-981 1001-1002 1010-1010 1015-1015 1023-1023 1039-1040 1048-1048 1054-1054 1092-1092 1112-1113 1121-1121 1124-1126 1130-1130, filtered", "words": "skeptic"}
+{"id": "ced2fa86-6269", "ts": "2026-12-16T23:34:33.799Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "read", "part": "940-960, filtered"}
+{"id": "ced2fa86-6269", "ts": "2026-12-16T23:34:33.799Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "searched", "part": "260-260 267-267 759-759 799-799 940-944 946-946 948-948 950-950 952-957 959-959 2093-2093, filtered", "words": "slow\\|speed\\|time the checker\\|smallest\\|over-engineer\\|minimal"}
+{"id": "2f1efb55-7d8a", "ts": "2026-12-16T23:40:07.116Z", "file": "Documentation/Specification/Prose/Language/Operators/precedence.tick", "version": "97a2b58641fa", "how": "searched", "part": "107-107 113-113", "words": "BOXPLUS\\|saturat\\|wrapping"}
+{"id": "2f1efb55-7d8a", "ts": "2026-12-16T23:40:07.116Z", "file": "Documentation/Specification/Prose/Language/Operators/operator-overview.tick", "version": "1b72d5eee526", "how": "searched", "part": "38-38 174-174 207-208 215-215", "words": "BOXPLUS\\|saturat\\|wrapping"}
+{"id": "2f1efb55-7d8a", "ts": "2026-12-16T23:40:07.116Z", "file": "Documentation/Specification/Prose/Language/Operators/precedence.tick", "version": "97a2b58641fa", "how": "searched", "part": "107-107 113-113", "words": "saturat\\|wrap"}
+{"id": "2f1efb55-7d8a", "ts": "2026-12-16T23:40:07.116Z", "file": "Documentation/Specification/Prose/Language/Operators/operator-overview.tick", "version": "1b72d5eee526", "how": "searched", "part": "38-38 174-174 207-208 215-215", "words": "saturat\\|wrap"}
+{"id": "2f1efb55-7d8a", "ts": "2026-12-16T23:40:07.116Z", "file": "Specification-1.0-frozen/basic-lib/basic-integers.tex", "version": "b09ede945147", "how": "searched", "part": "369-370 400-401", "words": "saturat\\|wrap"}
+{"id": "2f1efb55-7d8a", "ts": "2026-12-16T23:40:07.116Z", "file": "ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss", "version": "3655e79c2cbc", "at": "9ce7d8189b", "how": "read", "part": "part"}
+{"id": "bc8627a3-9795", "ts": "2026-12-16T23:40:10.711Z", "file": "Documentation/Specification/Prose/Language/Operators/operator-overview.tick", "version": "1b72d5eee526", "how": "read", "part": "168-216"}
+{"id": "907ed7de-90fc", "ts": "2026-12-16T23:40:35.373Z", "file": null, "how": "program"}
+{"id": "f2f1c1cb-9187", "ts": "2026-12-17T00:05:41.614Z", "file": null, "how": "program"}
+{"id": "bf35bef0-81a0", "ts": "2026-12-17T00:08:55.809Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "searched", "part": "799-799 944-944 953-953, filtered", "words": "3. The test, first, as the skill"}
+{"id": "bf35bef0-81a0", "ts": "2026-12-17T00:08:55.809Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "searched", "part": "799-799 944-944 953-953, filtered", "words": "a test not seen failing first"}
+{"id": "bf35bef0-81a0", "ts": "2026-12-17T00:08:55.809Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "searched", "part": "799-799 944-944 953-953, filtered", "words": "'11. The failure-mode question"}
+{"id": "bf35bef0-81a0", "ts": "2026-12-17T00:08:55.809Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "searched", "part": "799-799 944-944 953-953, filtered", "words": "A rung that edits only prose has no test; its text is checked against the tree and the decisions on record."}
+{"id": "f8189e95-12d4", "ts": "2026-12-17T00:09:02.826Z", "file": null, "how": "program"}
+{"id": "f8189e95-12d4", "ts": "2026-12-17T00:09:02.826Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "1f25e3bd843f", "how": "read", "part": "1-1, filtered"}
+{"id": "b5d30ecb-a86d", "ts": "2026-12-17T00:10:37.670Z", "file": "ProjectFortress/../Documentation/Specification/Prose/Language/Components/*.tick", "how": "searched", "part": "174-174 178-178 182-182 187-187 226-226", "words": "\\brun()\\|main("}
+{"id": "b5d30ecb-a86d", "ts": "2026-12-17T00:10:37.670Z", "file": "ProjectFortress/../Specification/basic/components/basic.tex", "how": "searched", "part": "174-174 178-178 182-182 187-187 226-226", "words": "executable\\|run()"}
+{"id": "1a5939d1-1cff", "ts": "2026-12-17T00:10:40.215Z", "file": "Specification/basic/components/basic.tex", "version": "f0b21a6c21be", "how": "read", "part": "176-192"}
+{"id": "1a5939d1-1cff", "ts": "2026-12-17T00:10:40.215Z", "file": "Library/Executable.fsi", "version": "d56c72d5c031", "how": "searched", "part": "15-15", "words": "Executable"}
+{"id": "1a5939d1-1cff", "ts": "2026-12-17T00:10:40.215Z", "file": "Library/Executable.fsi", "version": "d56c72d5c031", "how": "searched", "part": "15-15", "words": "getDeclaredMethod(\"main\"\\|\"run\""}
+{"id": "1a5939d1-1cff", "ts": "2026-12-17T00:10:40.215Z", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MainWrapper.java", "version": "869356949faf", "how": "searched", "part": "96-96", "words": "getDeclaredMethod(\"main\"\\|\"run\""}
+{"id": "81a1182e-09c3", "ts": "2026-12-17T00:10:42.373Z", "file": "Library/Executable.fsi", "version": "d56c72d5c031", "how": "read", "part": "part"}
+{"id": "df4521ec-b7f6", "ts": "2026-12-17T00:47:21.577Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "ca1824b7-6619", "ts": "2026-12-17T00:47:26.016Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "2babbbab-87c2", "ts": "2026-12-17T00:49:14.287Z", "file": null, "how": "program"}
+{"id": "b2854f28-fc28", "ts": "2026-12-17T00:57:05.262Z", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "f6df79583c6d", "how": "searched", "part": "135-136 156-156 518-518 521-521, filtered", "words": "BOXDOT"}
+{"id": "d48dd61a-3525", "ts": "2026-12-17T00:57:09.968Z", "file": null, "how": "program"}
+{"id": "c8833c7e-4461", "ts": "2026-12-17T01:07:04.502Z", "file": null, "how": "program"}
+{"id": "b55ee408-a62c", "ts": "2026-12-17T01:07:15.829Z", "file": null, "how": "program"}
+{"id": "b68edffd-e1d2", "ts": "2026-12-17T02:27:59.417Z", "file": "explorations/fortress-gap-ledger.md", "version": "b6f5bd522bf2", "how": "read", "part": "R-1310", "entries_cut": ["R-1310"]}
+{"id": "b68edffd-e1d2", "ts": "2026-12-17T02:27:59.417Z", "file": "explorations/coordinator/FACTS.md", "version": "78905e96a0c9", "how": "read", "part": "F-185", "entries": ["F-185"]}
+{"id": "196d63ea-46f7", "ts": "2026-12-17T02:30:43.243Z", "file": "explorations/coordinator/PLAN.md", "version": "cedf7a800a1c", "how": "searched", "part": "7-7 15-15 21-21 28-28 32-32 36-36 40-40 46-46 107-107 123-123 149-149 172-172 200-200 218-218 238-238 245-245 251-251 258-258 266-266 277-277", "words": "^## \\|^### "}
+{"id": "2cf794a5-e73e", "ts": "2026-12-17T02:30:45.098Z", "file": "explorations/coordinator/PLAN.md", "version": "cedf7a800a1c", "how": "read", "part": "172-176, filtered"}
+{"id": "093ecdc2-30ec", "ts": "2026-12-17T02:30:50.395Z", "file": null, "how": "program"}
+{"id": "1c9893aa-8262", "ts": "2026-12-17T02:38:20.367Z", "file": null, "how": "program"}
+{"id": "ee2ef333-ad30", "ts": "2026-12-17T02:39:22.246Z", "file": null, "how": "program"}
+{"id": "8bd43262-12ea", "ts": "2026-12-17T06:01:48.620Z", "file": null, "how": "program"}
+{"id": "80a63c51-61a8", "ts": "2026-12-17T06:19:47.940Z", "file": null, "how": "program"}
+{"id": "9a0f83e0-67c7", "ts": "2026-12-17T06:30:33.872Z", "file": "Specification-1.0-frozen", "how": "searched", "part": "216-216", "words": "$t"}
+{"id": "9a0f83e0-67c7", "ts": "2026-12-17T06:30:33.872Z", "file": "explorations/coordinator/PLAN.md", "version": "28af408bf1a9", "how": "searched", "part": "216-216, filtered", "words": "bf16"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "Specification-1.0-frozen/advanced-lib/binary.tex", "version": "48dd6d00ffdd", "how": "searched", "part": "546-546 550-550 553-553", "words": "Byte\\|ZZ128"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "Specification-1.0-frozen/basic/conversions-coercions.tex", "version": "573b8790eb9c", "how": "searched", "part": "543-543", "words": "Byte\\|ZZ128"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "explorations/coordinator/PLAN.md", "version": "28af408bf1a9", "how": "searched", "part": "216-216, filtered", "words": "Byte\\|ZZ128"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "explorations/representation-design/01-table-and-codegen.md", "version": "a6d444393f4a", "how": "searched", "part": "76-76, filtered", "words": "Byte\\|ZZ128"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "Specification-1.0-frozen/advanced-lib/binary.tex", "version": "48dd6d00ffdd", "how": "searched", "part": "546-546 550-550 553-553", "words": "bf16\\|bfloat"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "Specification-1.0-frozen/basic/conversions-coercions.tex", "version": "573b8790eb9c", "how": "searched", "part": "543-543", "words": "bf16\\|bfloat"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "explorations/coordinator/PLAN.md", "version": "28af408bf1a9", "how": "searched", "part": "216-216, filtered", "words": "bf16\\|bfloat"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "explorations/representation-design/01-table-and-codegen.md", "version": "a6d444393f4a", "how": "searched", "part": "76-76, filtered", "words": "bf16\\|bfloat"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "Specification-1.0-frozen/advanced-lib/binary.tex", "version": "48dd6d00ffdd", "how": "searched", "part": "546-546 550-550 553-553", "words": "8-bit\\|ZZ8\\|byte"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "Specification-1.0-frozen/basic/conversions-coercions.tex", "version": "573b8790eb9c", "how": "searched", "part": "543-543", "words": "8-bit\\|ZZ8\\|byte"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "explorations/coordinator/PLAN.md", "version": "28af408bf1a9", "how": "searched", "part": "216-216, filtered", "words": "8-bit\\|ZZ8\\|byte"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "explorations/representation-design/01-table-and-codegen.md", "version": "a6d444393f4a", "how": "searched", "part": "76-76, filtered", "words": "8-bit\\|ZZ8\\|byte"}
+{"id": "a3a75c40-d342", "ts": "2026-12-17T06:30:37.127Z", "file": "explorations/coordinator/FACTS.md", "version": "78905e96a0c9", "how": "searched", "part": "9-12 26-26, filtered", "words": "8-bit\\|ZZ8\\|byte", "entries_cut": ["F-11", "F-12", "F-17", "F-18", "F-301"]}
+{"id": "e34e1cea-7273", "ts": "2026-12-17T06:30:39.442Z", "file": "explorations/representation-design/01-table-and-codegen.md", "version": "a6d444393f4a", "how": "read", "part": "76-76, filtered"}
+{"id": "e34e1cea-7273", "ts": "2026-12-17T06:30:39.442Z", "file": "Specification-1.0-frozen/advanced-lib/binary.tex", "version": "48dd6d00ffdd", "how": "read", "part": "540-556"}
+{"id": "c2daf93f-7c69", "ts": "2026-12-17T06:41:49.136Z", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "e80160476f62", "how": "searched", "part": "43-43 47-47 51-51 115-115 135-135 145-145 214-214, filtered", "words": "part{\\|\\\\part\\b\\|Part [IV]"}
+{"id": "c2daf93f-7c69", "ts": "2026-12-17T06:41:49.136Z", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "version": "89e4f4d9fd1e", "how": "searched", "part": "82-82 88-88 92-92 94-94 96-96 100-100, filtered", "words": "part{\\|\\\\part\\b\\|Part [IV]"}
+{"id": "c2daf93f-7c69", "ts": "2026-12-17T06:41:49.136Z", "file": ".claude/skills/fortress-repo/references/library.md", "version": "3d98477d900e", "how": "searched", "part": "26-27, filtered", "words": "part{\\|\\\\part\\b\\|Part [IV]"}
+{"id": "c2daf93f-7c69", "ts": "2026-12-17T06:41:49.136Z", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "e80160476f62", "how": "searched", "part": "43-43 47-47 51-51 115-115 135-135 145-145 214-214, filtered", "words": "byte\\b\\|bfloat\\|float16\\|BF16\\|RR32\\|saturat\\|DOTPLUS\\|BOXPLUS\\|rounding"}
+{"id": "c2daf93f-7c69", "ts": "2026-12-17T06:41:49.136Z", "file": ".claude/skills/fortress-repo/references/revival-changes.md", "version": "89e4f4d9fd1e", "how": "searched", "part": "82-82 88-88 92-92 94-94 96-96 100-100, filtered", "words": "byte\\b\\|bfloat\\|float16\\|BF16\\|RR32\\|saturat\\|DOTPLUS\\|BOXPLUS\\|rounding"}
+{"id": "c2daf93f-7c69", "ts": "2026-12-17T06:41:49.136Z", "file": ".claude/skills/fortress-repo/references/library.md", "version": "3d98477d900e", "how": "searched", "part": "26-27, filtered", "words": "byte\\b\\|bfloat\\|float16\\|BF16\\|RR32\\|saturat\\|DOTPLUS\\|BOXPLUS\\|rounding"}
+{"id": "e7f3fa91-1112", "ts": "2026-12-17T06:41:53.445Z", "file": "Specification-1.0-frozen", "how": "searched", "part": "12-12", "words": "Library Writers\\|Application Programmers"}
+{"id": "e7f3fa91-1112", "ts": "2026-12-17T06:41:53.445Z", "file": "Specification-1.0-frozen", "how": "searched", "part": "12-12", "words": "Library Writers\\|Application Programmers\\|Library APIs"}
+{"id": "e4df424a-d115", "ts": "2026-12-17T07:08:04.712Z", "file": null, "how": "program"}
+{"id": "1ab6ac49-a139", "ts": "2026-12-17T07:09:52.345Z", "file": null, "how": "program"}
+{"id": "825d9e37-16fe", "ts": "2026-12-17T07:34:36.958Z", "file": "explorations/coordinator/review-queue.md", "version": "4283f9326ebe", "how": "read", "part": "part, filtered"}
+{"id": "41dc5e9b-95f9", "ts": "2026-12-17T07:34:38.711Z", "file": "explorations/reviews/value-types-overview-2026-12-17.md", "version": "052fdfa418d9", "how": "searched", "part": "134-134 333-333 495-495, filtered", "words": "623"}
