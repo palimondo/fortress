@@ -1,0 +1,3 @@
+{"type":"launched","inputSha256":"b2f619f8d3466922b6a2c345dbec1f5e421daf2a026c911ff7e658debdf7ef53"}
+{"type":"started","key":"v2:6d3331973ecddf78ad4761dfd7cd3cef5182f98f324f39b8719db4339742c918","agentId":"aeab27202165881f1","label":"mends the reader and the scripts","phase":"Mend"}
+{"type":"started","key":"v2:4828ddc0875d7cf49d6f9333f1878f51f8aae38632d8d59a404bdb47611ff83c","agentId":"ae8de6272d1b34544","label":"the page: the questions and the marks","phase":"Mend"}
