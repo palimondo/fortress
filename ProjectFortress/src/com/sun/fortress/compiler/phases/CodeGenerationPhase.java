@@ -14,6 +14,7 @@ package com.sun.fortress.compiler.phases;
 import com.sun.fortress.compiler.AnalyzeResult;
 import com.sun.fortress.compiler.GlobalEnvironment;
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.OverloadSet;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.FreeVarTypes;
@@ -30,6 +31,9 @@ import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.Component;
 import com.sun.fortress.nodes.IdOrOpOrAnonymousName;
+import com.sun.fortress.nodes.NativeHelper;
+import com.sun.fortress.nodes.NativeOperation;
+import com.sun.fortress.nodes.NodeDepthFirstVisitor_void;
 import com.sun.fortress.repository.ComponentCode;
 import com.sun.fortress.repository.ForeignJava;
 import com.sun.fortress.repository.FortressRepository;
@@ -48,6 +52,7 @@ import edu.rice.cs.plt.iter.IterUtil;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.Iterator;
@@ -82,9 +87,27 @@ public class CodeGenerationPhase extends Phase {
         GlobalEnvironment apiEnv = new GlobalEnvironment.FromMap(CollectUtil.union(env.apis(), previous.apis()));
 
 
-        for (APIName api : previous.apis().keySet()) {
+        // The apis of Java packages: those that the units import from, and that of the helpers that the components'
+        // native operations call.
+        final Map<APIName, ApiIndex> foreign = new HashMap<APIName, ApiIndex>(previous.apis());
+        for (Component component : previous.componentIterator())
+            component.accept(new NodeDepthFirstVisitor_void() {
+                @Override
+                public void forNativeOperationOnly(NativeOperation x) {
+                    NativeHelper helper = x.getHelper().unwrap();
+                    importHelper(helper);
+                    for (int i = 0; i < x.getArgs().size(); i++) importHelper(NativeTypes.argumentTransfer(helper, i));
+                    importHelper(NativeTypes.resultTransfer(helper));
+                }
+
+                private void importHelper(NativeHelper helper) {
+                    if (helper != null) foreign.put(ForeignJava.only.importHelper(helper), null);
+                }
+            });
+
+        for (APIName api : foreign.keySet()) {
+            ApiIndex ai = foreign.get(api) == null ? ForeignJava.only.fakeApi(api) : foreign.get(api);
             if (ForeignJava.only.foreignApiNeedingCompilation(api)) {
-                ApiIndex ai = previous.apis().get(api);
                 TypeAnalyzer ta = newTypeAnalyzer(new TraitTable(ai, apiEnv));
 
                 Relation<IdOrOpOrAnonymousName, Function> fns = ai.functions();

@@ -1,6 +1,7 @@
 package com.sun.fortress.interpreter.glue;
 
 import static com.sun.fortress.exceptions.ProgramError.error;
+import com.sun.fortress.compiler.NativeTypes;
 import com.sun.fortress.compiler.runtimeValues.FortressBufferedReader;
 import com.sun.fortress.compiler.runtimeValues.FortressBufferedWriter;
 import com.sun.fortress.compiler.runtimeValues.FortressImplementationError;
@@ -19,7 +20,6 @@ import edu.rice.cs.plt.tuple.Option;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
@@ -38,50 +38,11 @@ import java.util.regex.Pattern;
  * library's own exception object <Name>, as ZZ32.overflow() raises IntegerOverflow.
  */
 public class StaticNativeApp extends NativeMeth {
-    public static final String HELPERS = "com.sun.fortress.nativeHelpers.";
-
-    /** Does s name a helper (a static method of nativeHelpers), not a glue class? */
-    public static boolean isHelperString(String s) {
-        return s.startsWith(HELPERS);
-    }
-
     private final Method m;
     private final Class<?>[] ps;
     private final String result;     // the declared result type's name
     private final int selfAt;        // index of self among the declared parameters, or -1
     private int arity;
-
-    /**
-     * The Java type that carries a value of the named Fortress type, or null.  FortressLibrary's traits
-     * JavaBufferedWriter and JavaBufferedReader, names that no program can give its own types, are
-     * carried by their names in the compiled run time's FortressBufferedWriter and FortressBufferedReader,
-     * which walk's values JavaBufferedWriterObject.Value and JavaBufferedReaderObject.Value hold.
-     */
-    static Class<?> javaFor(String t) {
-        if (t == null) return null;
-        if (t.equals("ZZ32") || t.equals("NN32") || t.equals("Char")) return int.class;
-        if (t.equals("ZZ8") || t.equals("ZZ16") || t.equals("NN8") || t.equals("NN16")) return int.class;
-        if (t.equals("ZZ64") || t.equals("NN64")) return long.class;
-        if (t.equals("RR64")) return double.class;
-        if (t.equals("RR32")) return float.class;
-        if (t.equals("Boolean")) return boolean.class;
-        if (t.equals("String") || t.equals("FlatString") || t.equals("JavaString")) return String.class;
-        if (t.equals("ZZ")) return BigInteger.class;
-        if (t.equals("()")) return void.class;
-        if (t.equals("JavaBufferedWriter")) return FortressBufferedWriter.class;
-        if (t.equals("JavaBufferedReader")) return FortressBufferedReader.class;
-        return null;
-    }
-
-    /**
-     * The Java type that carries an argument of the named declared parameter type, or null: as javaFor,
-     * except that no Java type carries a parameter declared String, whose value can be a string that is
-     * not flat, whose characters the loader cannot take.  A result declared String is carried, as a
-     * flat string.
-     */
-    static Class<?> javaForParameter(String t) {
-        return "String".equals(t) ? null : javaFor(t);
-    }
 
     static String typeName(TypeOrPattern t) {
         if (t instanceof TupleType && ((TupleType) t).getElements().isEmpty()) return "()";
@@ -99,40 +60,24 @@ public class StaticNativeApp extends NativeMeth {
         return hasResultType(defn) ? typeName(NodeUtil.getReturnType(defn).unwrap()) : null;
     }
 
+    /** The Java types whose values walk makes of its own and takes back (unbox and box). */
     static boolean carried(Class<?> c) {
         return c == int.class || c == long.class || c == double.class || c == float.class
             || c == boolean.class || c == String.class || c == BigInteger.class
             || c == FortressBufferedWriter.class || c == FortressBufferedReader.class;
     }
 
-    /**
-     * The Java type that carries self, a value of the declaring type named t, or null: a type of
-     * FortressLibrary or FortressBuiltin, whose names no program can give its own types, that javaFor
-     * names, JavaBufferedWriter among them.  Read by its name alone,
-     * FlatString or JavaString, a name that a program can give its own type, carries no self; the
-     * loader reads the declaring type through javaForSelf(FType), which carries the library's own
-     * FlatString, told by the component that declares it.
-     */
-    static Class<?> javaForSelf(String t) {
-        if (t == null || t.equals("FlatString") || t.equals("JavaString")) return null;
-        Class<?> c = javaFor(t);
-        return c == void.class ? null : c;
-    }
-
     /** The component whose own FlatString declares the library's String values. */
     static final String FLAT_STRING_COMPONENT = "FlatString";
 
     /**
-     * The Java type that carries self, a value of the declaring type t: by t's name, as
-     * javaForSelf(String), except that the library's own FlatString, the object FlatString that the
-     * component FlatString declares at its top level, carries self in String.  A program's own type
-     * named FlatString or JavaString carries none.
+     * The name at which a value of the declaring type t, a method's self, is read, or null: t's own name,
+     * which no program can give its own type where the table has it, except FlatString; that is the library's
+     * own only where the component FlatString declares it at its top level.
      */
-    static Class<?> javaForSelf(FType t) {
+    static String selfName(FType t) {
         String n = t.getName();
-        if (n != null && n.equals("FlatString"))
-            return FLAT_STRING_COMPONENT.equals(declaringComponent(t)) ? String.class : null;
-        return javaForSelf(n);
+        return "FlatString".equals(n) && !FLAT_STRING_COMPONENT.equals(declaringComponent(t)) ? null : n;
     }
 
     /**
@@ -155,69 +100,45 @@ public class StaticNativeApp extends NativeMeth {
     }
 
     /**
-     * The helper that the string s names for the declaration defn, or an error message.  Among the
-     * class's public static methods of that name, it takes the one whose parameters are the
-     * declaration's, self first where the declaration has one (a functional method), or one more
-     * in front for a dotted method's self, at the Java types that carry the declared types.
+     * The helper of the operation that is the body of defn, by the table's one rule (NativeTypes.choose), at
+     * the declared types' names.  declarer is the type of self, where it is known; where it is not, any Java
+     * type that walk holds takes self.  A declaration without a result type is refused by NativeApp.init.
      */
-    static Object find(String s, Applicable defn) {
-        return find(s, defn, null);
+    static NativeTypes.Choice choose(NativeOperation op, final Applicable defn, final FType declarer) {
+        final List<String> names = new ArrayList<String>(), types = new ArrayList<String>();
+        for (Expr e : op.getArgs()) {
+            String name = ((VarRef) e).getVarId().getText(), type = null;
+            if (name.equals("self")) type = declarer == null ? ANY_SELF : selfName(declarer);
+            else
+                for (Param p : NodeUtil.getParams(defn))
+                    if (p.getName().getText().equals(name) && p.getIdType().isSome()) type = typeName(p.getIdType().unwrap());
+            names.add(name);
+            types.add(type);
+        }
+        return NativeTypes.choose(op.getText(), new NativeTypes.Declaration() {
+            public List<String> arguments() { return names; }
+
+            public boolean takes(int i, NativeTypes.Row r) {
+                return carried(r.java) && (r.name().equals(types.get(i)) || ANY_SELF.equals(types.get(i)));
+            }
+
+            public boolean gives(NativeTypes.Row r) {
+                return (r.java == void.class || carried(r.java))
+                    && (!hasResultType(defn) || r.name().equals(declaredResult(defn)));
+            }
+
+            public String types() {
+                List<String> shown = new ArrayList<String>(types);
+                if (!names.isEmpty() && names.get(0).equals("self")) shown.set(0, self());
+                return (shown.size() == 1 ? shown.get(0) : "(" + String.join(", ", shown) + ")") + "->" + declaredResult(defn);
+            }
+
+            public String self() { return declarer == null ? "self" : declarer.getName(); }
+        });
     }
 
-    /**
-     * As find(s, defn), where the declaration is a method of the type declarer, whose value
-     * is self: it refuses a declarer that no Java type carries, and takes only an overload whose
-     * first Java parameter is the declarer's carrier.
-     */
-    static Object find(String s, Applicable defn, FType declarer) {
-        int dot = s.lastIndexOf('.');
-        String cls = s.substring(0, dot), name = s.substring(dot + 1);
-        Class<?> c;
-        try { c = Class.forName(cls); }
-        catch (ClassNotFoundException e) { return "Native helper class " + cls + " not found."; }
-        List<Method> named = new ArrayList<Method>();
-        for (Method x : c.getMethods())
-            if (x.getName().equals(name) && Modifier.isStatic(x.getModifiers())) named.add(x);
-        if (named.isEmpty()) return "Native helper " + s + " names no static method of " + cls + ".";
-        List<Class<?>> want = new ArrayList<Class<?>>();
-        boolean hasSelf = false;
-        for (Param p : NodeUtil.getParams(defn)) {
-            String pn = p.getName().getText();
-            if (pn.equals("self")) { hasSelf = true; continue; }
-            Class<?> j = javaForParameter(p.getIdType().isSome() ? typeName(p.getIdType().unwrap()) : null);
-            if (j == null || j == void.class)
-                return "Native helper " + s + ": no Java type carries the declared type of parameter " + pn + ".";
-            want.add(j);
-        }
-        Class<?> res = null;    // a declaration without a result type is refused by NativeApp.init
-        if (hasResultType(defn)) {
-            res = javaFor(declaredResult(defn));
-            if (res == null) return "Native helper " + s + ": no Java type carries the declared result type.";
-        }
-        Class<?> selfJava = null;
-        if (declarer != null) {
-            selfJava = javaForSelf(declarer);
-            if (selfJava == null)
-                return "Native helper " + s + ": no Java type carries " + declarer.getName() + ", the type of self.";
-        }
-        List<Method> fits = new ArrayList<Method>();
-        for (Method x : named) {
-            Class<?>[] xs = x.getParameterTypes();
-            int off = xs.length - want.size();          // 1: self first
-            if (off < 0 || off > 1 || ((hasSelf || selfJava != null) && off != 1)) continue;
-            boolean ok = (res == null || x.getReturnType() == res)
-                         && (x.getReturnType() == void.class || carried(x.getReturnType()));
-            for (int i = 0; ok && i < xs.length; i++) {
-                if (!carried(xs[i])) ok = false;
-                else if (i >= off && xs[i] != want.get(i - off)) ok = false;
-            }
-            if (ok && selfJava != null && xs[0] != selfJava) ok = false;
-            if (ok) fits.add(x);
-        }
-        if (fits.size() == 1) return fits.get(0);
-        if (fits.isEmpty()) return "Native helper " + s + " has no overload that fits the declaration's types.";
-        return "Native helper " + s + " has " + fits.size() + " overloads that fit the declaration's types.";
-    }
+    /** The name of a self whose type is not known. */
+    private static final String ANY_SELF = "self";
 
     StaticNativeApp(Method m, Applicable defn) {
         this.m = m;

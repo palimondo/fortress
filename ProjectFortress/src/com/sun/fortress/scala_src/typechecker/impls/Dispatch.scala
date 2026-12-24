@@ -45,6 +45,9 @@ trait Dispatch { self: STypeChecker =>
   def checkOperators(node: Node): Node
   def checkExprOperators(expr: Expr, expected: Option[Type]): Expr
 
+  // Natives group
+  def checkExprNatives(expr: Expr, expected: Option[Type]): Expr
+
   // Misc group
   def checkMisc(node: Node): Node
   def checkExprMisc(expr: Expr, expected: Option[Type]): Expr
@@ -94,6 +97,8 @@ trait Dispatch { self: STypeChecker =>
     case e:ChainExpr => checkExprOperators(e, expected)
     case e:Juxt => checkExprOperators(e, expected)
     case e:MathPrimary => checkExprOperators(e, expected)
+
+    case e:NativeOperation => checkExprNatives(e, expected)
 
     case _ => checkExprMisc(expr, expected)
   }

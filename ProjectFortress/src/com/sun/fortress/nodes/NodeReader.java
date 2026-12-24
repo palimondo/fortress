@@ -101,6 +101,7 @@ public class NodeReader {
         if (name.equals("_RewriteObjectExprRef:")) return read_RewriteObjectExprRefBody();
         if (name.equals("Juxt:")) return readJuxtBody();
         if (name.equals("_RewriteFnApp:")) return read_RewriteFnAppBody();
+        if (name.equals("NativeOperation:")) return readNativeOperationBody();
         if (name.equals("OpExpr:")) return readOpExprBody();
         if (name.equals("AmbiguousMultifixOpExpr:")) return readAmbiguousMultifixOpExprBody();
         if (name.equals("ChainExpr:")) return readChainExprBody();
@@ -192,6 +193,7 @@ public class NodeReader {
         if (name.equals("ExponentiationMI:")) return readExponentiationMIBody();
         if (name.equals("SubscriptingMI:")) return readSubscriptingMIBody();
         if (name.equals("Overloading:")) return readOverloadingBody();
+        if (name.equals("NativeHelper:")) return readNativeHelperBody();
         if (name.equals("NonterminalHeader:")) return readNonterminalHeaderBody();
         if (name.equals("NonterminalParameter:")) return readNonterminalParameterBody();
         if (name.equals("SyntaxDef:")) return readSyntaxDefBody();
@@ -334,6 +336,7 @@ public class NodeReader {
         if (name.equals("_SyntaxTransformation_RewriteObjectExprRef:")) return read_SyntaxTransformation_RewriteObjectExprRefBody();
         if (name.equals("_SyntaxTransformationJuxt:")) return read_SyntaxTransformationJuxtBody();
         if (name.equals("_SyntaxTransformation_RewriteFnApp:")) return read_SyntaxTransformation_RewriteFnAppBody();
+        if (name.equals("_SyntaxTransformationNativeOperation:")) return read_SyntaxTransformationNativeOperationBody();
         if (name.equals("_SyntaxTransformationOpExpr:")) return read_SyntaxTransformationOpExprBody();
         if (name.equals("_SyntaxTransformationAmbiguousMultifixOpExpr:")) return read_SyntaxTransformationAmbiguousMultifixOpExprBody();
         if (name.equals("_SyntaxTransformationChainExpr:")) return read_SyntaxTransformationChainExprBody();
@@ -450,6 +453,7 @@ public class NodeReader {
         if (name.equals("_SyntaxTransformationExponentiationMI:")) return read_SyntaxTransformationExponentiationMIBody();
         if (name.equals("_SyntaxTransformationSubscriptingMI:")) return read_SyntaxTransformationSubscriptingMIBody();
         if (name.equals("_SyntaxTransformationOverloading:")) return read_SyntaxTransformationOverloadingBody();
+        if (name.equals("_SyntaxTransformationNativeHelper:")) return read_SyntaxTransformationNativeHelperBody();
         if (name.equals("_SyntaxTransformationNonterminalHeader:")) return read_SyntaxTransformationNonterminalHeaderBody();
         if (name.equals("_SyntaxTransformationNonterminalParameter:")) return read_SyntaxTransformationNonterminalParameterBody();
         if (name.equals("_SyntaxTransformationSyntaxDecl:")) return read_SyntaxTransformationSyntaxDeclBody();
@@ -575,6 +579,7 @@ public class NodeReader {
         if (name.equals("_Ellipses_RewriteObjectExprRef:")) return read_Ellipses_RewriteObjectExprRefBody();
         if (name.equals("_EllipsesJuxt:")) return read_EllipsesJuxtBody();
         if (name.equals("_Ellipses_RewriteFnApp:")) return read_Ellipses_RewriteFnAppBody();
+        if (name.equals("_EllipsesNativeOperation:")) return read_EllipsesNativeOperationBody();
         if (name.equals("_EllipsesOpExpr:")) return read_EllipsesOpExprBody();
         if (name.equals("_EllipsesAmbiguousMultifixOpExpr:")) return read_EllipsesAmbiguousMultifixOpExprBody();
         if (name.equals("_EllipsesChainExpr:")) return read_EllipsesChainExprBody();
@@ -691,6 +696,7 @@ public class NodeReader {
         if (name.equals("_EllipsesExponentiationMI:")) return read_EllipsesExponentiationMIBody();
         if (name.equals("_EllipsesSubscriptingMI:")) return read_EllipsesSubscriptingMIBody();
         if (name.equals("_EllipsesOverloading:")) return read_EllipsesOverloadingBody();
+        if (name.equals("_EllipsesNativeHelper:")) return read_EllipsesNativeHelperBody();
         if (name.equals("_EllipsesNonterminalHeader:")) return read_EllipsesNonterminalHeaderBody();
         if (name.equals("_EllipsesNonterminalParameter:")) return read_EllipsesNonterminalParameterBody();
         if (name.equals("_EllipsesSyntaxDecl:")) return read_EllipsesSyntaxDeclBody();
@@ -816,6 +822,7 @@ public class NodeReader {
         if (name.equals("TemplateGap_RewriteObjectExprRef:")) return readTemplateGap_RewriteObjectExprRefBody();
         if (name.equals("TemplateGapJuxt:")) return readTemplateGapJuxtBody();
         if (name.equals("TemplateGap_RewriteFnApp:")) return readTemplateGap_RewriteFnAppBody();
+        if (name.equals("TemplateGapNativeOperation:")) return readTemplateGapNativeOperationBody();
         if (name.equals("TemplateGapOpExpr:")) return readTemplateGapOpExprBody();
         if (name.equals("TemplateGapAmbiguousMultifixOpExpr:")) return readTemplateGapAmbiguousMultifixOpExprBody();
         if (name.equals("TemplateGapChainExpr:")) return readTemplateGapChainExprBody();
@@ -932,6 +939,7 @@ public class NodeReader {
         if (name.equals("TemplateGapExponentiationMI:")) return readTemplateGapExponentiationMIBody();
         if (name.equals("TemplateGapSubscriptingMI:")) return readTemplateGapSubscriptingMIBody();
         if (name.equals("TemplateGapOverloading:")) return readTemplateGapOverloadingBody();
+        if (name.equals("TemplateGapNativeHelper:")) return readTemplateGapNativeHelperBody();
         if (name.equals("TemplateGapNonterminalHeader:")) return readTemplateGapNonterminalHeaderBody();
         if (name.equals("TemplateGapNonterminalParameter:")) return readTemplateGapNonterminalParameterBody();
         if (name.equals("TemplateGapSyntaxDecl:")) return readTemplateGapSyntaxDeclBody();
@@ -1741,6 +1749,18 @@ public class NodeReader {
         readFieldDelim("argument = ");
         Expr read_argument = (Expr) readNode();
         return new _RewriteFnApp(read_info, read_function, read_argument);
+    }
+
+    private NativeOperation readNativeOperationBody() throws java.io.IOException {
+        readFieldDelim("info = ");
+        ExprInfo read_info = (ExprInfo) readNode();
+        readFieldDelim("text = ");
+        String read_text = readString();
+        readFieldDelim("args = ");
+        List<Expr> read_args = readListOfExpr();
+        readFieldDelim("helper = ");
+        Option<NativeHelper> read_helper = readOptionOfNativeHelper();
+        return new NativeOperation(read_info, read_text, read_args, read_helper);
     }
 
     private OpExpr readOpExprBody() throws java.io.IOException {
@@ -2727,6 +2747,22 @@ public class NodeReader {
         readFieldDelim("schema = ");
         Option<ArrowType> read_schema = readOptionOfArrowType();
         return new Overloading(read_info, read_unambiguousName, read_originalName, read_type, read_schema);
+    }
+
+    private NativeHelper readNativeHelperBody() throws java.io.IOException {
+        readFieldDelim("info = ");
+        ASTNodeInfo read_info = (ASTNodeInfo) readNode();
+        readFieldDelim("javaClass = ");
+        String read_javaClass = readString();
+        readFieldDelim("method = ");
+        String read_method = readString();
+        readFieldDelim("descriptor = ");
+        String read_descriptor = readString();
+        readFieldDelim("domain = ");
+        List<Type> read_domain = readListOfType();
+        readFieldDelim("range = ");
+        Type read_range = (Type) readNode();
+        return new NativeHelper(read_info, read_javaClass, read_method, read_descriptor, read_domain, read_range);
     }
 
     private NonterminalHeader readNonterminalHeaderBody() throws java.io.IOException {
@@ -4641,6 +4677,24 @@ public class NodeReader {
         return new _SyntaxTransformation_RewriteFnApp(read_function, read_argument, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
     }
 
+    private _SyntaxTransformationNativeOperation read_SyntaxTransformationNativeOperationBody() throws java.io.IOException {
+        readFieldDelim("text = ");
+        String read_text = readString();
+        readFieldDelim("args = ");
+        List<Expr> read_args = readListOfExpr();
+        readFieldDelim("helper = ");
+        Option<NativeHelper> read_helper = readOptionOfNativeHelper();
+        readFieldDelim("info = ");
+        ExprInfo read_info = (ExprInfo) readNode();
+        readFieldDelim("variables = ");
+        @SuppressWarnings("unchecked") java.util.Map<String, Level> read_variables = (java.util.Map<String, Level>) readUnknownObject();
+        readFieldDelim("syntaxParameters = ");
+        java.util.List<String> read_syntaxParameters = read_java_util_ListOfString();
+        readFieldDelim("syntaxTransformer = ");
+        String read_syntaxTransformer = readString();
+        return new _SyntaxTransformationNativeOperation(read_text, read_args, read_helper, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
+    }
+
     private _SyntaxTransformationOpExpr read_SyntaxTransformationOpExprBody() throws java.io.IOException {
         readFieldDelim("op = ");
         FunctionalRef read_op = (FunctionalRef) readNode();
@@ -6519,6 +6573,28 @@ public class NodeReader {
         return new _SyntaxTransformationOverloading(read_unambiguousName, read_originalName, read_type, read_schema, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
     }
 
+    private _SyntaxTransformationNativeHelper read_SyntaxTransformationNativeHelperBody() throws java.io.IOException {
+        readFieldDelim("javaClass = ");
+        String read_javaClass = readString();
+        readFieldDelim("method = ");
+        String read_method = readString();
+        readFieldDelim("descriptor = ");
+        String read_descriptor = readString();
+        readFieldDelim("domain = ");
+        List<Type> read_domain = readListOfType();
+        readFieldDelim("range = ");
+        Type read_range = (Type) readNode();
+        readFieldDelim("info = ");
+        ASTNodeInfo read_info = (ASTNodeInfo) readNode();
+        readFieldDelim("variables = ");
+        @SuppressWarnings("unchecked") java.util.Map<String, Level> read_variables = (java.util.Map<String, Level>) readUnknownObject();
+        readFieldDelim("syntaxParameters = ");
+        java.util.List<String> read_syntaxParameters = read_java_util_ListOfString();
+        readFieldDelim("syntaxTransformer = ");
+        String read_syntaxTransformer = readString();
+        return new _SyntaxTransformationNativeHelper(read_javaClass, read_method, read_descriptor, read_domain, read_range, read_info, read_variables, read_syntaxParameters, read_syntaxTransformer);
+    }
+
     private _SyntaxTransformationNonterminalHeader read_SyntaxTransformationNonterminalHeaderBody() throws java.io.IOException {
         readFieldDelim("mods = ");
         Modifiers read_mods = (Modifiers) readUnknownObject();
@@ -7435,6 +7511,10 @@ public class NodeReader {
         return new _Ellipses_RewriteFnApp();
     }
 
+    private _EllipsesNativeOperation read_EllipsesNativeOperationBody() throws java.io.IOException {
+        return new _EllipsesNativeOperation();
+    }
+
     private _EllipsesOpExpr read_EllipsesOpExprBody() throws java.io.IOException {
         return new _EllipsesOpExpr();
     }
@@ -7897,6 +7977,10 @@ public class NodeReader {
 
     private _EllipsesOverloading read_EllipsesOverloadingBody() throws java.io.IOException {
         return new _EllipsesOverloading();
+    }
+
+    private _EllipsesNativeHelper read_EllipsesNativeHelperBody() throws java.io.IOException {
+        return new _EllipsesNativeHelper();
     }
 
     private _EllipsesNonterminalHeader read_EllipsesNonterminalHeaderBody() throws java.io.IOException {
@@ -8907,6 +8991,16 @@ public class NodeReader {
         readFieldDelim("templateParams = ");
         List<Id> read_templateParams = readListOfId();
         return new TemplateGap_RewriteFnApp(read_info, read_gapId, read_templateParams);
+    }
+
+    private TemplateGapNativeOperation readTemplateGapNativeOperationBody() throws java.io.IOException {
+        readFieldDelim("info = ");
+        ExprInfo read_info = (ExprInfo) readNode();
+        readFieldDelim("gapId = ");
+        Id read_gapId = (Id) readNode();
+        readFieldDelim("templateParams = ");
+        List<Id> read_templateParams = readListOfId();
+        return new TemplateGapNativeOperation(read_info, read_gapId, read_templateParams);
     }
 
     private TemplateGapOpExpr readTemplateGapOpExprBody() throws java.io.IOException {
@@ -10069,6 +10163,16 @@ public class NodeReader {
         return new TemplateGapOverloading(read_info, read_gapId, read_templateParams);
     }
 
+    private TemplateGapNativeHelper readTemplateGapNativeHelperBody() throws java.io.IOException {
+        readFieldDelim("info = ");
+        ASTNodeInfo read_info = (ASTNodeInfo) readNode();
+        readFieldDelim("gapId = ");
+        Id read_gapId = (Id) readNode();
+        readFieldDelim("templateParams = ");
+        List<Id> read_templateParams = readListOfId();
+        return new TemplateGapNativeHelper(read_info, read_gapId, read_templateParams);
+    }
+
     private TemplateGapNonterminalHeader readTemplateGapNonterminalHeaderBody() throws java.io.IOException {
         readFieldDelim("info = ");
         ASTNodeInfo read_info = (ASTNodeInfo) readNode();
@@ -10873,6 +10977,15 @@ public class NodeReader {
             accum.add((Overloading) readNode());
         }
         return accum;
+    }
+
+    private Option<NativeHelper> readOptionOfNativeHelper() throws java.io.IOException {
+        if (readOptionHeader()) {
+            NativeHelper elt_result = (NativeHelper) readNode();
+            readExpected(")");
+            return Option.<NativeHelper>some(elt_result);
+        }
+        else { return Option.<NativeHelper>none(); }
     }
 
     private List<Link> readListOfLink() throws java.io.IOException {

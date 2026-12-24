@@ -387,6 +387,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return forPrimaryOnly(that);
     }
 
+    public RetType forNativeOperationOnly(NativeOperation that, List<RetType> args_result, Option<RetType> helper_result) {
+        return forPrimaryOnly(that);
+    }
+
     public RetType forOpExprOnly(OpExpr that, RetType op_result, List<RetType> args_result) {
         return forPrimaryOnly(that);
     }
@@ -848,6 +852,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
     }
 
     public RetType forOverloadingOnly(Overloading that, RetType unambiguousName_result, RetType originalName_result, Option<RetType> type_result, Option<RetType> schema_result) {
+        return forAbstractNodeOnly(that);
+    }
+
+    public RetType forNativeHelperOnly(NativeHelper that, List<RetType> domain_result, RetType range_result) {
         return forAbstractNodeOnly(that);
     }
 
@@ -1351,6 +1359,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return for_RewriteFnAppOnly(that, function_result, argument_result);
     }
 
+    public RetType for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<RetType> args_result, Option<RetType> helper_result) {
+        return forNativeOperationOnly(that, args_result, helper_result);
+    }
+
     public RetType for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, RetType op_result, List<RetType> args_result) {
         return forOpExprOnly(that, op_result, args_result);
     }
@@ -1813,6 +1825,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
 
     public RetType for_SyntaxTransformationOverloadingOnly(_SyntaxTransformationOverloading that, RetType unambiguousName_result, RetType originalName_result, Option<RetType> type_result, Option<RetType> schema_result) {
         return forOverloadingOnly(that, unambiguousName_result, originalName_result, type_result, schema_result);
+    }
+
+    public RetType for_SyntaxTransformationNativeHelperOnly(_SyntaxTransformationNativeHelper that, List<RetType> domain_result, RetType range_result) {
+        return forNativeHelperOnly(that, domain_result, range_result);
     }
 
     public RetType for_SyntaxTransformationNonterminalHeaderOnly(_SyntaxTransformationNonterminalHeader that, RetType name_result, List<RetType> params_result, List<RetType> staticParams_result, Option<RetType> paramType_result, Option<RetType> whereClause_result) {
@@ -2381,6 +2397,12 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return for_RewriteFnAppOnly(that, function_result, argument_result);
     }
 
+    public RetType forNativeOperation(NativeOperation that) {
+        List<RetType> args_result = recurOnListOfExpr(that.getArgs());
+        Option<RetType> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        return forNativeOperationOnly(that, args_result, helper_result);
+    }
+
     public RetType forOpExpr(OpExpr that) {
         RetType op_result = recur(that.getOp());
         List<RetType> args_result = recurOnListOfExpr(that.getArgs());
@@ -2916,6 +2938,12 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         Option<RetType> type_result = recurOnOptionOfArrowType(that.getType());
         Option<RetType> schema_result = recurOnOptionOfArrowType(that.getSchema());
         return forOverloadingOnly(that, unambiguousName_result, originalName_result, type_result, schema_result);
+    }
+
+    public RetType forNativeHelper(NativeHelper that) {
+        List<RetType> domain_result = recurOnListOfType(that.getDomain());
+        RetType range_result = recur(that.getRange());
+        return forNativeHelperOnly(that, domain_result, range_result);
     }
 
     public RetType forNonterminalHeader(NonterminalHeader that) {
@@ -3593,6 +3621,12 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return for_SyntaxTransformation_RewriteFnAppOnly(that, function_result, argument_result);
     }
 
+    public RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        List<RetType> args_result = recurOnListOfExpr(that.getArgs());
+        Option<RetType> helper_result = recurOnOptionOfNativeHelper(that.getHelper());
+        return for_SyntaxTransformationNativeOperationOnly(that, args_result, helper_result);
+    }
+
     public RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
         RetType op_result = recur(that.getOp());
         List<RetType> args_result = recurOnListOfExpr(that.getArgs());
@@ -4243,6 +4277,12 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return for_SyntaxTransformationOverloadingOnly(that, unambiguousName_result, originalName_result, type_result, schema_result);
     }
 
+    public RetType for_SyntaxTransformationNativeHelper(_SyntaxTransformationNativeHelper that) {
+        List<RetType> domain_result = recurOnListOfType(that.getDomain());
+        RetType range_result = recur(that.getRange());
+        return for_SyntaxTransformationNativeHelperOnly(that, domain_result, range_result);
+    }
+
     public RetType for_SyntaxTransformationNonterminalHeader(_SyntaxTransformationNonterminalHeader that) {
         RetType name_result = recur(that.getName());
         List<RetType> params_result = recurOnListOfNonterminalParameter(that.getParams());
@@ -4777,6 +4817,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return defaultEllipsesNode(that);
     }
 
+    public RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return defaultEllipsesNode(that);
+    }
+
     public RetType for_EllipsesOpExpr(_EllipsesOpExpr that) {
         return defaultEllipsesNode(that);
     }
@@ -5238,6 +5282,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
     }
 
     public RetType for_EllipsesOverloading(_EllipsesOverloading that) {
+        return defaultEllipsesNode(that);
+    }
+
+    public RetType for_EllipsesNativeHelper(_EllipsesNativeHelper that) {
         return defaultEllipsesNode(that);
     }
 
@@ -5741,6 +5789,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return defaultTemplateGap(that);
     }
 
+    public RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        return defaultTemplateGap(that);
+    }
+
     public RetType forTemplateGapOpExpr(TemplateGapOpExpr that) {
         return defaultTemplateGap(that);
     }
@@ -6205,6 +6257,10 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
         return defaultTemplateGap(that);
     }
 
+    public RetType forTemplateGapNativeHelper(TemplateGapNativeHelper that) {
+        return defaultTemplateGap(that);
+    }
+
     public RetType forTemplateGapNonterminalHeader(TemplateGapNonterminalHeader that) {
         return defaultTemplateGap(that);
     }
@@ -6653,6 +6709,11 @@ public abstract class AbstractNodeDepthFirstVisitor<RetType> extends AbstractNod
             accum.add(recur(elt));
         }
         return accum;
+    }
+
+    public Option<RetType> recurOnOptionOfNativeHelper(Option<NativeHelper> that) {
+        if (that.isNone()) return Option.<RetType>none();
+        else return Option.<RetType>some(recur(that.unwrap()));
     }
 
     public List<RetType> recurOnListOfLink(List<Link> that) {

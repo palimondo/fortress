@@ -238,6 +238,10 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
         return forPrimaryOnly(that);
     }
 
+    public RetType forNativeOperationOnly(NativeOperation that, List<RetType> args_result) {
+        return forPrimaryOnly(that);
+    }
+
     public RetType forOpExprOnly(OpExpr that, RetType op_result, List<RetType> args_result) {
         return forPrimaryOnly(that);
     }
@@ -492,6 +496,10 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
 
     public RetType for_SyntaxTransformation_RewriteFnAppOnly(_SyntaxTransformation_RewriteFnApp that, RetType function_result, RetType argument_result) {
         return for_RewriteFnAppOnly(that, function_result, argument_result);
+    }
+
+    public RetType for_SyntaxTransformationNativeOperationOnly(_SyntaxTransformationNativeOperation that, List<RetType> args_result) {
+        return forNativeOperationOnly(that, args_result);
     }
 
     public RetType for_SyntaxTransformationOpExprOnly(_SyntaxTransformationOpExpr that, RetType op_result, List<RetType> args_result) {
@@ -750,6 +758,10 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
         return defaultEllipsesNodeCase(that);
     }
 
+    public RetType for_EllipsesNativeOperationOnly(_EllipsesNativeOperation that) {
+        return defaultEllipsesNodeCase(that);
+    }
+
     public RetType for_EllipsesOpExprOnly(_EllipsesOpExpr that) {
         return defaultEllipsesNodeCase(that);
     }
@@ -1003,6 +1015,10 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
     }
 
     public RetType forTemplateGap_RewriteFnAppOnly(TemplateGap_RewriteFnApp that) {
+        return defaultTemplateGapCase(that);
+    }
+
+    public RetType forTemplateGapNativeOperationOnly(TemplateGapNativeOperation that) {
         return defaultTemplateGapCase(that);
     }
 
@@ -1263,6 +1279,11 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
         RetType function_result = recur(that.getFunction());
         RetType argument_result = recur(that.getArgument());
         return for_RewriteFnAppOnly(that, function_result, argument_result);
+    }
+
+    public RetType forNativeOperation(NativeOperation that) {
+        List<RetType> args_result = recurOnListOfExpr(that.getArgs());
+        return forNativeOperationOnly(that, args_result);
     }
 
     public RetType forOpExpr(OpExpr that) {
@@ -1579,6 +1600,11 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
         return for_SyntaxTransformation_RewriteFnAppOnly(that, function_result, argument_result);
     }
 
+    public RetType for_SyntaxTransformationNativeOperation(_SyntaxTransformationNativeOperation that) {
+        List<RetType> args_result = recurOnListOfExpr(that.getArgs());
+        return for_SyntaxTransformationNativeOperationOnly(that, args_result);
+    }
+
     public RetType for_SyntaxTransformationOpExpr(_SyntaxTransformationOpExpr that) {
         RetType op_result = recur(that.getOp());
         List<RetType> args_result = recurOnListOfExpr(that.getArgs());
@@ -1859,6 +1885,10 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
         return for_Ellipses_RewriteFnAppOnly(that);
     }
 
+    public RetType for_EllipsesNativeOperation(_EllipsesNativeOperation that) {
+        return for_EllipsesNativeOperationOnly(that);
+    }
+
     public RetType for_EllipsesOpExpr(_EllipsesOpExpr that) {
         return for_EllipsesOpExprOnly(that);
     }
@@ -2113,6 +2143,10 @@ public abstract class TemplateExprDepthFirstVisitor<RetType> extends ExprVisitor
 
     public RetType forTemplateGap_RewriteFnApp(TemplateGap_RewriteFnApp that) {
         return forTemplateGap_RewriteFnAppOnly(that);
+    }
+
+    public RetType forTemplateGapNativeOperation(TemplateGapNativeOperation that) {
+        return forTemplateGapNativeOperationOnly(that);
     }
 
     public RetType forTemplateGapOpExpr(TemplateGapOpExpr that) {

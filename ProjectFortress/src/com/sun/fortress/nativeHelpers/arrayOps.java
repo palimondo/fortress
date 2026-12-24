@@ -6,7 +6,7 @@ import com.sun.fortress.compiler.runtimeValues.FortressRR64ArrayStore;
 /**
  * The helpers of FortressLibrary's array stores: JavaArrayStore, over a FortressArrayStore, and
  * JavaRR64ArrayStore, over a FortressRR64ArrayStore.  The checker reads the two classes as the two
- * traits (NamingCzar's table of the one library's foreign types).  Walk answers each of these names with
+ * traits (compiler/NativeTypes.java, the one library's rows).  Walk answers each of these names with
  * the operation of the same name of its own store, an AtomicArray or a double[]
  * (interpreter/glue/NativeApp.java, interpreter/glue/prim/ArrayOps.java), and never calls them.
  */
