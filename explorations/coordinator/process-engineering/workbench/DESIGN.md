@@ -96,10 +96,10 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 
   `how` is read, loaded (a skill), given (by the harness) or searched (the hits brought lines). `part` holds the lines that came. `entries` are the entries of the record that came back whole, `entries_cut` those that did not. `version` is git's hash of the text that `main` held at that moment. Of 1,665 reads by the Read tool, 1,635 gave exactly that text (m): the lens checks this by the number of lines and characters. Where it does not fit, `tree` says `fortress` in place of a version: the text of the main tree was not on `main` yet. For a shell command it can't be checked. A file in another worktree has no version, and `tree` names the worktree. With `at`, a branch leads to where it stands when the line is written.
 
-  The time of a call and its description stand in the conversation under the same ID, so the line does not repeat them. Only 1,354 of 23,319 lines have a `timestamp`, those whose record the conversation does not hold: a skill's text and a worker's report (m). A call that ran a program, whose files its command hides, has no line. `--hand` finds these calls in the raw transcript, 60 in the part 27561e72, and names each by its description.
+  The time of a call and its description stand in the conversation under the same ID, so the line does not repeat them. Only 1,357 of 23,328 lines have a `timestamp`, those whose record the conversation does not hold: a skill's text and a worker's report (m). A call that ran a program, whose files its command hides, has no line. `--hand` finds these calls in the raw transcript, 60 in the part 27561e72, and names each by its description.
 - **`commits`:** each hash that a message or a call's description names, with the full one, if git knows it as a commit (19). Of 1,838 hashes, git knows 1,572; 266 it does not, and none is ambiguous (m).
 - **`runs`:** which Workflow run was which climb batch. The batch's name stands in the script as it was launched. For the runs until 23 December, a study's table settles it, since the first scripts did not hold it.
-- **`workers`:** the sums of each worker, with the call that launched it (20). A headless session's call is not known. The line is written when the worker ends: by its report, by a last answer, when you stop it, or by three hours without a word. A worker that ended can be sent on. Then a second line says what it spent since the first, so no line ever changes, and `--workers` and `--sum` add the lines of one worker up. 5,715 workers have 6,844 lines (m).
+- **`workers`:** the sums of each worker, with the call that launched it (20). A headless session's call is not known. The line is written when the worker ends: by its report, by a last answer, when you stop it, or by three hours without a word. A worker that ended can be sent on. Then a second line says what it spent since the first, so no line ever changes, and `--workers` and `--sum` add the lines of one worker up. 5,866 workers have 7,001 lines (m).
 
 **A study's lens, from its making to its end:**
 
@@ -136,7 +136,7 @@ A trial with three readers makes three lenses, such as `reading-sonnet-medium`. 
 - An answer goes on after its last line was written: then its tokens move to a later line.
 - The file's date is not that of its last line, or the last line is not whole: somebody changed or cut the file. A checkout does the same to the dates.
 - The last ID stands nowhere in the transcript.
-- The harness wrote older records again, as after a restart in September and October.
+- The harness wrote older records again, as after each restart until October.
 - A container was rebuilt, and an older copy of the transcript was kept aside. Then the session is read from its start.
 
 If the file then only lacks its end, the rest is appended. The pass looks at the last part of each session. A file of an older part that somebody changed shows in `--stale`, and a file of the conversation that is gone comes back.

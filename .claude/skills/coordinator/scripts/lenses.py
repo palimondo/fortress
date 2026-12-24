@@ -33,8 +33,8 @@ lens has its lines in the order in which they could first be known, and what is 
   workers  the sums of a worker each time that it ended: by its report, or by three hours without a word. A worker that got
            another message then goes on, so it has a line for each time, with what it spent since the line before; joined()
            adds them up. They stand under the part in which the worker, or the first agent of its run, started. id (of the
-           call that launched it, null where that is not known), agentId, or sessionId of a headless session; on its first
-           line alone the folder of the session, runId, and from the harness's notes agentType ("fork" is a clone of the
+           call that launched it, null where that is not known), agentId, or sessionId of a headless session with its
+           folder; on the first line alone runId, and from the harness's notes agentType ("fork" is a clone of the
            coordinator), description, workflowPhase; model and effort of its last answer; usage, the four numbers of all its
            answers together; start, end, answers, calls; first and last (the size of the context at its first and last
            answer), spent_first and spent_most (new input of the first answer and of the largest), output_last
@@ -660,15 +660,22 @@ ENDS = ('end_turn', 'stop_sequence', 'refusal')
 REPORTS = ('SubagentHandback', 'StructuredOutput')
 INTERRUPTED = re.compile(rb'"(?:text|content)":"\[Request interrupted by user')
 MARKS = [b'"stop_reason":"%s"' % x.encode() for x in ENDS] + [b'"name":"%s"' % x.encode() for x in REPORTS] + [b'[Request interrupted by user']
-ONCE = ('folder', 'runId', 'agentType', 'description', 'workflowPhase')        # on a worker's first line
+ONCE = ('runId', 'agentType', 'description', 'workflowPhase')        # on a worker's first line
 USAGE = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
 full = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:3])       # how full the context was
 spent = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:2])
-who = lambda r: r.get('agentId') or r.get('sessionId')
+who = lambda r: (r.get('folder', ''), r.get('agentId') or r.get('sessionId'))      # sessions in two folders can share a name
+
+
+def opened(path):
+    """The time of the first record of a transcript."""
+    with open(path, 'rb') as f:
+        return next((m.group(1).decode() for m in map(STAMP.search, f) if m), '')
 
 
 def worker_files(root):
-    """The transcripts of the agents and the headless sessions under root, by worker: (folder, or "" of an agent; its name)."""
+    """The transcripts of the agents and the headless sessions under root, by worker: (folder, or "" of an agent; its name). One
+    that went on after a restart can have several, in two sessions' folders or beside an older copy: the first comes first."""
     out = collections.defaultdict(list)
     for folder, _, files in os.walk(root):
         at = folder[len(root):].strip('/').split('/')
@@ -676,7 +683,7 @@ def worker_files(root):
         for name in files if agents or pieces or len(at) == 1 else ():
             if name.endswith('.jsonl') and (not agents or name.startswith('agent-')):
                 out['' if agents else at[0], re.match(r'(?:agent-)?([\w-]+)', (at[1] if pieces else name).split('.')[0]).group(1)].append('%s/%s' % (folder, name))
-    return {w: sorted(files, key=lambda p: ('.until-' not in p, p)) for w, files in out.items()}
+    return {w: sorted(files, key=lambda p: (opened(p), '.until-' not in p, p)) if len(files) > 1 else files for w, files in out.items()}
 
 
 def run_of(files):

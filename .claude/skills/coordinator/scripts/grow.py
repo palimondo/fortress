@@ -334,9 +334,10 @@ def grow_lens(base, lens, part, source, until):
             if not part.open and stored[0]['on'].get('conversation') == lenses.hash_of(part.path):
                 return None
             stored = None
+    same = lambda r: {x: y for x, y in r.items() if x not in ('version', 'tree', 'entries', 'entries_cut')}      # git can know another version by now
     for one in (stored[-1]['id'], None) if stored and len(stored) > 1 else ():
         some = getattr(source, lens)(one)
-        at = next((n for n in range(len(some) - 1, -1, -1) if some[n] == stored[-1]), None)
+        at = next((n for n in range(len(some) - 1, -1, -1) if same(some[n]) == same(stored[-1])), None)
         if at is not None:
             found = some[at + 1:]
             break
@@ -354,7 +355,7 @@ def grow_lens(base, lens, part, source, until):
 
 # ---- the workers ----
 
-ROW = re.compile(rb'^\{"id": [^,]+, "(?:agentId|sessionId)": "([\w-]+)"(?:, "folder": "[^"]*")?(?:, "runId": "([\w-]+)")?.*?"end": "([^"]+)"', re.M)
+ROW = re.compile(rb'^\{"id": [^,]+, "(?:agentId|sessionId)": "([\w-]+)"(?:, "folder": "([^"]*)")?(?:, "runId": "([\w-]+)")?.*?"end": "([^"]+)"', re.M)
 
 
 def launch_of(raw, name, use):
@@ -376,12 +377,6 @@ def launch_of(raw, name, use):
         if r.get('type') == 'assistant' and any(b.get('id') == call and b.get('name') in ('Agent', 'Task', 'Workflow') for b in r['message']['content']):
             return short_id(r['uuid'])
     return None
-
-
-def opened(path):
-    """The time of the first record of a transcript."""
-    with open(path, 'rb') as f:
-        return next((m.group(1).decode() for m in map(STAMP.search, f) if m), '')
 
 
 def may_have_ended(files, ended, now):
@@ -414,37 +409,39 @@ def grow_workers(base, projects, parts, since, launched):
             redo.add(name)
             os.remove(path)
             continue
-        for worker, run, end in ROW.findall(data):
-            ended[worker.decode()] = max(end.decode(), ended.get(worker.decode(), ''))
-            home.update({x.decode(): name for x in (worker, run) if x})
+        for worker, folder, run, end in ROW.findall(data):
+            one = folder.decode(), worker.decode()
+            ended[one] = max(end.decode(), ended.get(one, ''))
+            home.update({x: name for x in (one, run.decode()) if x})
     everyone, runs, out, own = lenses.worker_files(projects), {}, collections.defaultdict(list), {p.of for p in parts}
     whole = Raw([], [x for guid, files in transcripts(projects).items() if guid in own for x in files])
 
-    def part_for(name, files):
+    def part_for(one, files):
         run = lenses.run_of(files)
-        if name not in home and run and run not in home:
+        if one not in home and run and run not in home:
             if not runs:
                 for those in everyone.values():
                     runs.setdefault(lenses.run_of(those), []).append(those[0])
-            home[run] = part_at(min(filter(None, map(opened, runs[run])), default=''))
-        return home.get(name) or home.get(run) or part_at(opened(files[0]))
+            home[run] = part_at(min(filter(None, map(lenses.opened, runs[run])), default=''))
+        return home.get(one) or home.get(run) or part_at(lenses.opened(files[0]))
 
     def part_at(ts):
         return max([p for p in parts if p.start <= ts] or parts[:1], key=lambda p: p.start).name
-    for (folder, name), files in everyone.items():
+    for one, files in everyone.items():
+        folder, name = one
         at = max(map(os.path.getmtime, files))
-        if since and at < since and not since - 3600 < at + QUIET < clock() + 3600 and not (redo and name not in ended and part_for(name, files) in redo):
+        if since and at < since and not since - 3600 < at + QUIET < clock() + 3600 and not (redo and one not in ended and part_for(one, files) in redo):
             continue
-        if folder == lenses.PROJECT and is_ours(name, files, own) or ended and not may_have_ended(files, ended.get(name, ''), now):
+        if folder == lenses.PROJECT and is_ours(name, files, own) or ended and not may_have_ended(files, ended.get(one, ''), now):
             continue
         for known, r in lenses.worker_lines(folder, name, files, now):
-            if r['end'] > ended.get(name, ''):
+            if r['end'] > ended.get(one, ''):
                 run = lenses.run_of(files)
                 key = None if folder else run or name
                 if key and key not in launched:
                     launched[key] = launch_of(whole, key, None if run else lenses.notes(files).get('toolUseId')) if ended else None
                 r['id'] = launched.get(key)
-                out[part_for(name, files)].append((known, name, r))
+                out[part_for(one, files)].append((known, name, r))
     for p in parts:
         if p.name in out:
             path, lines = lens_file(base, 'workers', p.name), [r for *_, r in sorted(out[p.name], key=lambda x: x[:2])]

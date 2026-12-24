@@ -409,7 +409,8 @@ def steps(root):
         store_bytes(base + '/' + name, f(data))
         store(path, every + [queue(at(80), 'dequeue')] * spoil.n)
         spoil.n += 1
-        did, why = quiet(grow.write, root)
+        with contextlib.redirect_stderr(io.StringIO()):
+            did, why = quiet(grow.write, root)
         return [x.partition(': ')[2] for x in why], [x.partition(': ')[2] for x in did if x.startswith(name.split('/')[0])], bare(base) == right
     spoil.n = 1
     check('a changed word is found by the file\'s date, and the part made anew', spoil('conversation/' + last, lambda x: x.replace(b'Yes', b'No!')), (['its date is not that of its last line'], ['made anew'], True))
@@ -425,13 +426,13 @@ def steps(root):
         quiet(grow.write, root)
         check('a file that was deleted comes back: ' + x.replace(CLOUD, ''), bare(base) == right, True)
     # a script's lens that no line in .gitignore names
-    commits = {x: y for x, y in tree(base).items() if x.startswith('commits/')}
+    commits = {x: y for x, y in bare(base).items() if x.startswith('commits/')}
     shutil.rmtree(base + '/commits')
     store_bytes(base + '/.gitignore', grow.PERMANENT.replace('!/commits/\n', '').encode())
     for n in (0, 1):
         store(path, every + [queue(at(80), 'dequeue')] * (spoil.n + n))
         quiet(grow.write, root)
-        got = {x: y for x, y in tree(base).items() if x.startswith('commits/')}
+        got = {x: y for x, y in bare(base).items() if x.startswith('commits/')}
         os.makedirs(base + '/commits', exist_ok=True)
         check('a script\'s lens on trial is made once somebody has made its folder' if n else 'and not before', got == (commits if n else {}), True)
     store_bytes(base + '/.gitignore', grow.PERMANENT.encode())
