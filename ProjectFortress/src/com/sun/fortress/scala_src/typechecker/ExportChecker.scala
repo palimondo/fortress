@@ -97,9 +97,6 @@ object ExportChecker {
     val overloadingChecker = new OverloadingChecker(component, globalEnv)
     val errors = new ArrayList[StaticError]()
     val componentName = component.ast.getName
-    var missingDecls  = List[ASTNode]()
-    var multipleDecls = List[(String,String)]()
-    var wrongDecls  = List[(ASTNode,String)]()
     /* The declarations of the exported APIs that each definition of the component
      * satisfies: a function, of which several can have one name, by itself; any other
      * definition by its kind and name.  A declaration is known by its place, and stands
@@ -129,6 +126,9 @@ object ExportChecker {
       // API in the globalEnv
       val api = globalEnv.api(e)
       val apiName = api.ast.getName
+      var missingDecls  = List[ASTNode]()
+      var multipleDecls = List[(String,String)]()
+      var wrongDecls  = List[(ASTNode,String)]()
 
       /* The component's definition satisfies here, this API's declaration of name.  From
        * the team's note in the spec (components/intro.tex, "Declaration exported by multiple
