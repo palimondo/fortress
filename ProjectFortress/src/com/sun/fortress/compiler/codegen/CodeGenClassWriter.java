@@ -110,18 +110,16 @@ public class CodeGenClassWriter extends ManglingClassWriter {
     }
 
     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
-        name = Naming.mangleMemberName(name);
-        signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleMethodSignature(desc);
-
-        return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
-                                        visitNoMangleMethod(access, name, desc, signature, exceptions));
+        return visitCGMethod(access, name, desc, signature, exceptions);
     }
 
     public CodeGenMethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
-        name = Naming.mangleMemberName(name);
+        /* The JVM knows a union's or an intersection's value as an Object, and the method's name
+           keeps the type, as a call names the method (ManglingMethodVisitor). */
+        StringBuilder erased = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleMethodSignature(desc);
+        desc = Naming.mangleMethodSignature(desc, erased, true);
+        name = Naming.mangleMemberName(Naming.pointyDelimitedInitMethod(name) ? name : name + erased);
 
         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
                                         visitNoMangleMethod(access, name, desc, signature, exceptions));

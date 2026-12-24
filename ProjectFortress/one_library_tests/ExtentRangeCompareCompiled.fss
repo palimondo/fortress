@@ -1,0 +1,12 @@
+(* CMP of two ranges that are given by their extents compares the extents, compiled (advanced-library ranges; expressions/if.tex, section "If Expressions"). *)
+component ExtentRangeCompareCompiled
+export Executable
+
+run(): () = do
+    assert(((#3) CMP (#4)).asString, "LessThan", "(#3) CMP (#4)")
+    assert(((#4) CMP (#3)).asString, "GreaterThan", "(#4) CMP (#3)")
+    assert(((#3) CMP (#3)).asString, "EqualTo", "(#3) CMP (#3)")
+    println("PASS")
+  end
+
+end

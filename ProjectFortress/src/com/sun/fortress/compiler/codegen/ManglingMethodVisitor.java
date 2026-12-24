@@ -124,7 +124,7 @@ public class ManglingMethodVisitor extends MethodVisitor {
         
         if (opcode == Opcodes.INSTANCEOF && type.startsWith(Naming.UNION_OX)) {
             InstantiatingClassloader.generalizedInstanceOf(this, type);
-        } else if (opcode == Opcodes.CHECKCAST && type.startsWith(Naming.UNION_OX)) {
+        } else if (opcode == Opcodes.CHECKCAST && (type.startsWith(Naming.UNION_OX) || type.startsWith(Naming.INTERSECTION_OX))) {
             InstantiatingClassloader.generalizedCastTo(this, type);
         } else {
             type = Naming.mangleFortressIdentifier(type);

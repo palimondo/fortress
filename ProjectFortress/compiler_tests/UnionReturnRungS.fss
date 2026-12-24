@@ -1,0 +1,36 @@
+(* A function, a method, a function expression and a local function without a declared result type whose body is an if of two object types return the value of either; functions.tex, section "Function Declarations", if.tex, section "If Expressions". *)
+component UnionReturnRungS
+export Executable
+
+object Box(n: ZZ32) end
+value object Pt(x: ZZ32) end
+
+pick(b: Boolean) = if b then Box(1) else Pt(2) end
+
+object Chooser(b: Boolean)
+    pick() = if b then Box(1) else Pt(2) end
+  end
+
+which(x: Box): ZZ32 = 1
+which(x: Pt): ZZ32 = 2
+which(x: Any): ZZ32 = 3
+
+run(): () = do
+    println("REACHED")
+    x: Object = pick(true)
+    y: Object = pick(false)
+    assert(x.asString, "Box", "a function")
+    assert(y.asString, "Pt", "a function")
+    assert(which(pick(true)) + 10 which(pick(false)), 21, "each value as an argument")
+    assert(which(Chooser(false).pick()), 2, "a method")
+    g = fn (b: Boolean) => if b then Box(1) else Pt(2) end
+    assert(which(g(true)) + 10 which(g(false)), 21, "a function expression")
+    h(b: Boolean) = if b then Box(1) else Pt(2) end
+    assert(which(h(true)) + 10 which(h(false)), 21, "a local function")
+    u = pick(false)
+    c = fn (n: ZZ32): ZZ32 => n + which(u)
+    assert(c(5), 7, "a captured variable of the union type")
+    println("PASS")
+  end
+
+end
