@@ -34,8 +34,10 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
   from the backup in DIR/projects, as the backup does after each push.
 
 A TIME is UTC: a day, 2026-12-22T14:05, with seconds, or "now". TO counts whole: a day to its end, a minute to its last
-second. Without TO, the span is the day or the minute that FROM names; without FROM, the whole conversation. An ID has
-sixteen digits, and its first eight are enough here. Options for the text:
+second. Without TO, the span is the day or the minute that FROM names; without FROM, the whole conversation. An ID is the
+first twelve digits, with their dash, of the uuid that the transcript itself gives to the record, as 631d76d4-0faf. So a
+search for it finds the same record in the raw transcript, in the base and in a study's marks. To ask, its first eight
+digits are enough; write all twelve into a file. Options for the text:
 
   --who curator|coordinator, --grep REGEX    only messages: of one, or those that hold REGEX in any letter case
   --final                  without the coordinator's texts between two calls, which the phone folds away
@@ -68,9 +70,11 @@ gets a space before it.) So "grep -v '^§ work'" drops the work.
 Hooks, summaries, the reply "." and the prompts of headless sessions are left out.
 
 THE BASE holds what was measured; what follows from it is computed when it is asked. It lies in workbench/ on the backup
-branch. Each row is one JSON object with id, kind, context and ts. An id is the start of the uuid of the raw record, or of
-a page's comment, the same in every copy of a transcript; ".2" is the second message in that record. A context has the id
-of the record that opened it. An answer, a call and a block can share an id, so name the kind too.
+branch. Each row is one JSON object with id, kind, context and ts. The id is that of the raw record, or of a page's
+comment, the same in every copy of a transcript; ".2" is the second message in that record. A context has the id of the
+record that opened it. An answer, a call and a block can come from one record and share its id, so name the kind too. If two
+records of the base ever share twelve digits, the script says so and stops. A session is named by its first twelve digits
+too, a worker by the harness's own ID.
 
   conversation/<start>.<session>.<id>.jsonl    a context: from a session's start, a /clear or a compaction to the next one.
       The first row says what opened it, and counts its records: read, unparsed, left out by kind. summary: the id of a
@@ -242,6 +246,22 @@ def squash(text):
     return ' '.join(text.split())
 
 
+def short_id(uuid):
+    """The ID of a record in the base: the first twelve digits of its uuid. Random uuids share at most ten, over the 1.68
+    million of the transcripts on 2026-12-24."""
+    return uuid[:13]
+
+
+WHOLE = {}      # each ID of the base with the uuid behind it
+
+
+def only_one(uuid):
+    """The ID of a record that gives a row. Stops if another record has the same."""
+    if WHOLE.setdefault(short_id(uuid), uuid) != uuid:
+        raise SystemExit('workbench.py: two records share the ID %s: %s and %s; it needs more digits' % (short_id(uuid), WHOLE[short_id(uuid)], uuid))
+    return short_id(uuid)
+
+
 ROW = re.compile(r'^  \[(.+?) — (\d{4}-\d\d-\d\dT\d\d:\d\d)[^\]\n]*\]\n((?:      [0-9a-f]{8}\| ?.*\n?)*)', re.M)
 
 
@@ -259,7 +279,7 @@ def page_comments(text, more):
             if c:
                 known.remove(c)
             if body:
-                yield c and c['id'][:18], part[7:15], place, own, c['created_at'] if c else m.group(2) + ':00Z', body
+                yield c and only_one(c['id']), short_id(part[7:43]), place, own, c['created_at'] if c else m.group(2) + ':00Z', body
 
 
 def chars(content):
@@ -336,9 +356,12 @@ class Reader:
                 r.get('origin') or r.get('isMeta')):
             self.foreign.add(r['uuid'])
             return
-        self.clock, self.id = max(self.clock, ts), (r.get('uuid') or '')[:18]
+        self.clock, self.id = max(self.clock, ts), short_id(r.get('uuid') or '')
         before = len(self.events)
-        if getattr(self, kind.split('-')[0])(r, ts) != 'used' and len(self.events) == before and r.get('uuid'):
+        used = getattr(self, kind.split('-')[0])(r, ts) == 'used' or len(self.events) > before
+        if used and r.get('uuid'):
+            only_one(r['uuid'])
+        elif r.get('uuid'):
             what = (r.get('attachment') or {}).get('type') or r.get('subtype') or (
                 'summary' if r.get('isCompactSummary') else 'from the harness' if r.get('isMeta') or kind == 'assistant' else 'other')
             self.count['left', '%s: %s' % (kind, what)] += 1
@@ -530,7 +553,7 @@ def read_files(files, rows=()):
 
 # ---- the base ----
 
-ID = r'[0-9a-f]{8}(-[0-9a-f]{4}){2}(\.\d+)?'
+ID = r'[0-9a-f]{8}-[0-9a-f]{4}(\.\d+)?'
 ROWS = ('answer', 'call', 'given')       # the kinds that stand in calls/, the others in conversation/
 
 
@@ -553,7 +576,7 @@ def contexts(events, session, whole=True):
             continue
         name = next((e['id'] for e in part if e['id']), '')
         opened = part[0] if part[0]['kind'] == 'context' else {}
-        rows = [dict(id=name, kind='context', context=name, ts=part[0]['read'], session=session[:8], summary=opened.get('summary'), **(counts[n] if n < len(counts) else {}),
+        rows = [dict(id=name, kind='context', context=name, ts=part[0]['read'], session=short_id(session), summary=opened.get('summary'), **(counts[n] if n < len(counts) else {}),
                      text=opened.get('text') or ('a new session' if whole or n else 'an earlier record, which was not read'))]
         rows[0] = {x: y for x, y in rows[0].items() if y is not None}
         block = None
@@ -622,7 +645,7 @@ def load(a, b=None, session='', base=None, before=False):
         name = os.path.basename(p).split('.')
         ended = p != last[name[1]]
         following = next((os.path.basename(x) for x in files[files.index(p) + 1:] if os.path.basename(x).split('.')[1] == name[1]), '9')
-        if (ended or base) and name[1].startswith(session[:8]) and name[0] <= b[:16].replace(':', '-') and following[:16] >= a[:16].replace(':', '-'):
+        if (ended or base) and name[1].startswith(short_id(session)) and name[0] <= b[:16].replace(':', '-') and following[:16] >= a[:16].replace(':', '-'):
             found.append(read_context(p))
     if not base:
         start = max((os.path.basename(p)[:16] for p in last.values()), default='')
@@ -641,8 +664,9 @@ def locate(what, base=None):
     """The context and the row of an ID, or of the first digits of one, eight or more. A page's comment, a joined message
     and a call have their own."""
     if not is_id(what):
-        raise SystemExit('workbench.py: an ID is eight digits or more, such as 1a2b3c4d or 1a2b3c4d-5e6f-7a8b, not ' + what)
+        raise SystemExit('workbench.py: an ID is eight digits or more, such as 1a2b3c4d or 1a2b3c4d-5e6f, not ' + what)
     head_, _, n = what.partition('.')
+    head_ = short_id(head_)     # a whole uuid is welcome too
     here = os.path.join(BACKUP, 'workbench') if base is None else base
     found = []
     for p in stored(here) if here else []:
@@ -1147,7 +1171,7 @@ def overview(found):
         '  %d texts of the coordinator\'s    --who coordinator; --final for those that ended a turn' % count['coordinator'],
         '  %d blocks of work, %d calls       --calls "Bash(git commit*)"' % (count['work'], count['call']),
         '  %d reports, %d notices, %d events' % (count['report'], count['notice'], count['event']),
-        'The current context: %s, since %s     workbench.py %s, or --at now' % (c[0]['id'], stamp(c[0]['ts']), c[0]['id'][:8]),
+        'The current context: %s, since %s     workbench.py %s, or --at now' % (c[0]['id'], stamp(c[0]['ts']), c[0]['id']),
         'Its last messages     --last 5', '--help shows every call.']) + '\n'
 
 
@@ -1232,7 +1256,7 @@ def check(paths, base=None):
 def records_from(one):
     """The raw record of an ID and those after it in its file: (the file, the line's number, the record)."""
     if not is_id(one):
-        raise SystemExit('workbench.py: an ID is eight digits or more, such as 1a2b3c4d or 1a2b3c4d-5e6f-7a8b, not ' + one)
+        raise SystemExit('workbench.py: an ID is eight digits or more, such as 1a2b3c4d or 1a2b3c4d-5e6f, not ' + one)
     start = one.partition('.')[0]
     for s in sorted(all_sources(), key=lambda s: -s.changed):
         found = False
@@ -1296,6 +1320,17 @@ def put(path, rows):
     return True
 
 
+@functools.lru_cache(None)
+def ids_in(out, name):
+    """The IDs of a stored context's rows."""
+    found = set()
+    for path in ('%s/%s/%s.jsonl' % (out, x, name) for x in ('conversation', 'calls')):
+        if os.path.exists(path):
+            with open(path) as f:
+                found.update(re.findall(r'^\{"id": "([0-9a-f-]+)', f.read(), re.M))
+    return found
+
+
 def sessions_list(files, out):
     """The coordinating sessions with their transcripts, and what was left out of them. A transcript's type is read once."""
     path = out + '/sessions.json'
@@ -1323,10 +1358,10 @@ def write(root, projects=None):
     files = folder(os.path.join(projects, PROJECT))
     changed = {s.id for s in files if s.changed >= since}
     newest = seconds(max(minute.values()) + ':00Z') if old else 0
-    files = coordinating([s for s in files if s.cloud or s.changed >= newest]) + ([] if 'bdff267d' in last else branch(FIRST))
+    files = coordinating([s for s in files if s.cloud or s.changed >= newest]) + ([] if any(x.startswith('bdff267d') for x in last) else branch(FIRST))
     own = {s.id for s in files}
     wanted = {s.session for s in files if s.id in changed or not s.path}
-    files = [s for s in files if s.session in wanted and s.last >= minute.get(s.session[:8], '')]
+    files = [s for s in files if s.session in wanted and s.last >= minute.get(short_id(s.session), '')]
     seen = set()
     for name in old if files else ():       # a comment stands in the context that read it first
         if name not in last.values():
@@ -1335,13 +1370,17 @@ def write(root, projects=None):
                          for r in map(json.loads, (x for x in f if '"via": "page"' in x))}
     wrote = []
     for session, events in read_files(files, seen).items():
-        parts, go_on = contexts(events, session), last.get(session[:8])
+        parts, go_on = contexts(events, session), last.get(short_id(session))
         while go_on and parts and parts[0][0]['id'] != go_on.split('.')[2]:
             parts.pop(0)
         if go_on and not parts:
             raise SystemExit('workbench: the context %s is no longer in the transcripts; nothing written' % go_on)
         for c in parts:
-            name = '%s.%s.%s.jsonl' % (c[0]['ts'][:16].replace(':', '-'), session[:8], c[0]['id'])
+            name = '%s.%s.%s.jsonl' % (c[0]['ts'][:16].replace(':', '-'), short_id(session), c[0]['id'])
+            for other in old:       # a finished context is not read again, but its rows stand there
+                same = {r['id'].partition('.')[0] for r in c} & ids_in(out, other) if other + '.jsonl' != name else ()
+                if same:
+                    raise SystemExit('workbench.py: two records share an ID, in %s and %s: %s; nothing written' % (other, name, ', '.join(sorted(same)[:5])))
             for path, rows in (('conversation/' + name, [r for r in c if r['kind'] not in ROWS]), ('calls/' + name, [r for r in c if r['kind'] in ROWS]),
                                ('conversation/' + name[:-1 - len('jsonl')] + '.md', page(c))):
                 if put(os.path.join(out, path), rows):

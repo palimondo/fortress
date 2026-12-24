@@ -32,6 +32,6 @@ Process engineering measures what the work costs and how long it takes, and test
 - If agents must read many messages to answer a question, start from `explorations/coordinator/process-engineering/workbench/README.md`. Before you brief the agents, read `DESIGN.md` beside it. It says what such a brief holds, and in what form the agents write what they find.
 - If the script's output is short, run it yourself. Send archaeology to Sonnet scouts, with the script's path in their brief (`references/delegating.md`).
 - `explorations/coordinator/tools/journal-text.py` copies a field of an agent's result from a Workflow journal.
-- In a post-mortem, cite a message by the ID that the script prints before it. Never restate the transcript.
+- In a post-mortem, cite a message by the ID that the script prints before it, as `631d76d4-0faf`. The record's own uuid begins with it, so a search for it finds the record in the raw transcript too. Write it whole into a file: its first eight digits are only for a question to the script. Never restate the transcript.
 - After you change the script, or when a number looks wrong, run `python3 .claude/skills/coordinator/scripts/test_workbench.py /home/user/fortress-transcripts-blinded/workbench`. If a test fails, repair the script before you use its numbers. Claude Code changes the form of its transcripts without notice. The script can then miss messages and print no error.
 - Build the profile of what the curator knows as a task of its own, by archaeology, in a file of its own.

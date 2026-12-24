@@ -5,6 +5,7 @@
   python3 test_workbench.py BASE     also the numbers of earlier studies, made again from the base in the folder BASE:
                                      run it at each change of the script, since the harness changes its form without a word
 """
+import glob
 import json
 import os
 import re
@@ -79,7 +80,7 @@ Thread 99999999-9999-4999-8999-999999999999
 === END ARTIFACT COMMENTS 0a0b0c0d ==='''
 THREADS = {'threads': [{'id': '99999999-9999-4999-8999-999999999999', 'comments': [
     {'id': '77777777-aaaa-4bbb-8ccc-000000000001', 'created_at': '2021-01-02T10:40:17Z', 'text': ''},
-    {'id': '77777777-aaaa-4bbb-8ccc-000000000002', 'created_at': '2021-01-02T10:41:05Z', 'text': '', 'role': 'assistant'}]}]}
+    {'id': '88888888-aaaa-4bbb-8ccc-000000000002', 'created_at': '2021-01-02T10:41:05Z', 'text': '', 'role': 'assistant'}]}]}
 
 FIRST_CONTEXT = [
     said(1, at(0), 'Good morning.'),
@@ -144,8 +145,8 @@ def main():
             ('Good morning.', '10:00:00', '10:00:00'), ('One more thing.', '10:01:00', '10:03:02'), ('And another.', '10:02:00', '10:03:02'),
             ('Stop that.', '10:04:01', '10:04:30'), ('Sent before it was read.', '10:08:20', '10:09:00'), ('Is this the old name?', '10:40:17', '10:50:00')])
         check('two that came in one record have its id and their place in it', [r['id'] for r in talk if r['text'] in ('One more thing.', 'And another.')],
-              [uid(5)[:18] + '.1', uid(5)[:18] + '.2'])
-        check('a comment on a page has the harness\'s own id', [r['id'] for r in talk if r.get('via') == 'page'], ['77777777-aaaa-4bbb'] * 2)
+              [uid(5)[:13] + '.1', uid(5)[:13] + '.2'])
+        check('a comment on a page has the harness\'s own id', [(r['id'], r['thread']) for r in talk if r.get('via') == 'page'], [(x, '99999999-9999') for x in ('77777777-aaaa', '88888888-aaaa')])
         check('nobody else\'s words pass as a message', [r['text'] for r in talk if 'headless' in r['text'] or 'An answer to it' in r['text'] or 'notification' in r['text']], [])
         check('a turn that a notice started says so', [r['text'] for r in talk if r.get('after') == 'notice'], ['The probe is done.'])
         calls = [r for c in found for r in c if r['kind'] == 'call']
@@ -164,9 +165,9 @@ def main():
         w.write(root)
         base = root + '/workbench'
         names = sorted(os.listdir(base + '/conversation'))
-        check('a file is named by its start, its session and the record that opened it', names, ['2021-01-02T10-00.11111111.%s%s' % (uid(1)[:18], x) for x in ('.jsonl', '.md')])
+        check('a file is named by its start, its session and the record that opened it', names, ['2021-01-02T10-00.11111111-1111.%s%s' % (uid(1)[:13], x) for x in ('.jsonl', '.md')])
         check('the page for GitHub: a link reaches each message, a line stays a line, the work is folded, no fence stays open', [x in open(base + '/conversation/' + names[1]).read() for x in (
-            '### <a id="%s"></a>curator 10:00:00Z' % uid(1)[:18], '\n\nGood morning.  \n\n', '<details><summary><a id=')] + [w.marked('a <b> `<c>`\n```\n<d>')], [True] * 3 + ['a &lt;b> `<c>`\n```\n<d>\n```'])
+            '### <a id="%s"></a>curator 10:00:00Z' % uid(1)[:13], '\n\nGood morning.  \n\n', '<details><summary><a id=')] + [w.marked('a <b> `<c>`\n```\n<d>')], [True] * 3 + ['a &lt;b> `<c>`\n```\n<d>\n```'])
         frozen = [open(base + '/conversation/' + n).read() for n in names]
         # the session goes on: a compaction, then a /clear in a transcript of its own, which the cloud session's then takes in
         store(one + '.parts/001.jsonl', FIRST_CONTEXT[9:] + SECOND_CONTEXT)
@@ -181,25 +182,43 @@ def main():
         stored = [json.dumps(w.between(w.load('2021-01-02', base=base), '2021-01-02')[n]) for n in (0, -1)]
         check('the base gives the rows that the transcripts give', stored, [json.dumps(w.between(w.load('2021-01-02', base=False), '2021-01-02')[n]) for n in (0, -1)])
         opening = w.load('2021-01-02', base=base)[1][0]
-        check('a compaction keeps the id of its summary, not the words', (opening['summary'], 'A summary' in json.dumps(opening)), (uid(21)[:18], False))
+        check('a compaction keeps the id of its summary, not the words', (opening['summary'], 'A summary' in json.dumps(opening)), (uid(21)[:13], False))
         check('the sessions are listed with their transcripts', json.load(open(base + '/sessions.json'))['sessions'], {CLOUD: sorted([CLOUD, CLEARED])})
 
+        check('every ID in the files of the base is twelve digits of a uuid in the transcript', sorted(
+            x for f in glob.glob(base + '/*/*.jsonl') for r in map(json.loads, open(f)) for x in (r['id'], r['context'], r.get('block') or r['id'], r.get('answer') or r['id'], r.get('summary') or r['id'])
+            if not re.fullmatch(w.ID, x) or x.partition('.')[0].encode() not in b''.join(open(t, 'rb').read() for t in glob.glob(project + '/**/*.jsonl', recursive=True))), [])
+        check('eight digits, all twelve and the whole uuid find the same row', len({json.dumps(w.locate(x, base)[1]) for x in (uid(1)[:8], uid(1)[:13], uid(1))}), 1)
         shared, told = w.share(uid(1)[:8])
         check('a share counts its times from the context\'s opening', [x for x in shared.split('\n') if x.startswith('§ curator')][:2],
-              ['§ curator %s +0s typed' % uid(1)[:18], '§ curator %s.1 +1m00s typed' % uid(5)[:18]])
+              ['§ curator %s +0s typed' % uid(1)[:13], '§ curator %s.1 +1m00s typed' % uid(5)[:13]])
         check('and shows no date', '2021' in shared, False)
         try:
-            w.share(uid(30)[:18])
+            w.share(uid(30)[:13])
             check('a context that has not ended is not shared', 'shared', 'refused')
         except SystemExit as e:
             check('a context that has not ended is not shared', 'has not ended' in str(e), True)
 
         marks = root + '/marks.jsonl'
-        good = dict(id='t.1', kind='case', made='2021-01-03T10:00Z', at=[dict(ref=uid(1)[:18], ts='2021-01-02T10:00:00Z', words='morning')], by='a reader', brief='none')
-        store(marks, [good, dict(good, id='t.2', at=[dict(ref=uid(1)[:18], words='evening')], over='t.1'), dict(good, id='t.3', at=[dict(ref=uid(99)[:18])]),
+        good = dict(id='t.1', kind='case', made='2021-01-03T10:00Z', at=[dict(ref=uid(1)[:13], ts='2021-01-02T10:00:00Z', words='morning')], by='a reader', brief='none')
+        store(marks, [good, dict(good, id='t.2', at=[dict(ref=uid(1)[:13], words='evening')], over='t.1'), dict(good, id='t.3', at=[dict(ref=uid(99)[:13])]),
                       {x: y for x, y in dict(good, id='t.4').items() if x != 'made'}, dict(good, id='t.1')])
         n, faults = w.check([marks], base)
         check('the marks\' check finds each fault', (n, len(faults), [any(x in f for f in faults) for x in ('do not stand', 'does not resolve', 'no made', 'twice')]), (5, 5, [True] * 4))
+
+        class Forgets(dict):        # as in a run that no longer reads the finished context
+            def setdefault(self, key, value):
+                return value
+        for name, seen in (('read together', {}), ('one of them in a finished context', Forgets())):
+            store(one + '.parts/002.jsonl', [dict(said(70, at(85), 'A twin of another record.'), uuid=uid(2)[:13] + '-4ddd-8ccc-000000000000')])
+            w.WHOLE = seen
+            try:
+                w.write(root)
+                check('two records with one ID stop the script, ' + name, 'went on', 'stopped')
+            except SystemExit as e:
+                check('two records with one ID stop the script, ' + name, 'share' in str(e), True)
+        os.remove(one + '.parts/002.jsonl')
+        w.WHOLE = {}
 
         store(one + '.parts/001.jsonl', [dict(r, type='speech') if r.get('uuid') == uid(12) else r for r in FIRST_CONTEXT[9:]])
         with open(one + '.parts/001.jsonl', 'a') as f:
