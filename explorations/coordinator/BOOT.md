@@ -12,13 +12,13 @@ The curator is here this evening, writing between other things. They read turn b
 
 **What it is for, in his words:** "when we annotate the conversations, then we should be able to build tools, mechanical scripts, that extract relevant parts from the transcript to always build new contexts for reasoning for agents". Scripts cut, an agent only thinks. The nineteen questions and the values are on the page [Questions and annotations](https://claude.ai/artifact/DtYzewari4VccQuUNozwxb); his word on it at 20:51: "It looks very good."
 
-**The form, agreed with him point by point tonight; it is final:**
+**The form, talked through with him tonight. That it is final is the coordinator's judgement, which he asked for ("do you think we are done here?"):**
 - One annotation file for each part of the conversation (compaction to compaction), beside the conversation; one line for a message, its ID once, its points in an array.
 - A point: `n` (its number, given by a script, unique in the message, never given again; points can be added later, so no place as number), `at` (the range of characters; the words are not stored), `act`, further values, `to` and the other pointers as `message.n`, `subject`, `topic` in words ("Those numbers, that's going too far", on topics as numbers). Empty fields are left out.
 - `says`, the reader's sentence, is a **gloss**: in a small file of its own, a line for a message, `[n, "sentence"]`. A script fetches it only where the words alone say too little.
 - The model quotes the words and names the line; the script finds the range, refuses words that don't stand there, and gives ID and `n`.
 - The passes: read (middle model, stretches of 38,000 characters with up to 12,000 before them to read only), cut, extras, claims, again (repetitions, over the points, within one part), topics. Changes of the form are made by script; nothing that is annotated is read again unless the reader's instruction changes.
-- **His rule for what is owed:** "A line stays open until a commit or your own word closes it." The coordinator's "done" closes nothing. A commit closes with a line `Closes: ID.n`.
+- **His rule for what is owed:** "A line stays open until a commit or your own word closes it." The coordinator's "done" closes nothing. How a commit names it, a line `Closes: ID.n`, is a worker's choice.
 
 **What runs, by itself:**
 1. **The older talk is being annotated,** back to August, parts 8 to 17, until about 00:30 UTC. Background Bash `biwu91qlh`, two-hour limit: it is killed at about 00:01 UTC and goes on with the same command: `cd /home/user/fortress-reading/explorations/coordinator/process-engineering/workbench/reading-blocks && python3 newest.py <scratchpad>/older.json >> <scratchpad>/newest-third/run.log 2>&1` (in the background, timeout 7200000). The newest third (15 November to 24 December) is done.
@@ -29,7 +29,7 @@ No pilot, prototype or trial is running any more.
 
 **Then, in this order:**
 1. When the older talk is read: the join over all of it (`annotations.py --join`, in the worker's PILOT.md), stored in the backup; `wip/reading` fast-forwards to `wip/index-scripts`.
-2. **A pass that joins points across compactions, by topic:** all points of one topic from August to now, in order: this repeats that, this replaced that, this broke what we had agreed, this episode carries on that one. Try it on one topic first. (His question of 21:47; told him that it isn't built.)
+2. **A pass that joins points across compactions, by topic:** all points of one topic from August to now, in order: this repeats that, this replaced that, this broke what we had agreed, this episode carries on that one. Try it on one topic first. The coordinator's proposal. (His question of 21:47; told him that it isn't built.)
 3. **The studies on top.** Tried at 20:55 on 15 to 24 December, scripts' cuts only, each judged: the mistakes, 56 of 67 known and 88 new; what we agreed and what became of it, 13 of 24 and 11 new; how he works, eight of nine moves, no episode whole. Texts, contexts and scripts: `<scratchpad>/studies-trial/`. Nearly all misses were the scripts': no one-line cuts of evidence, admissions whole, the coordinator's promises and decisions count as agreements, a no to a question is kept, faults joined by message. First mend that, then run each study over the whole conversation.
 4. Annotating each new turn in the background by a cheap model (his idea): a proposal, not decided.
 
