@@ -1,6 +1,6 @@
 # Rung E: the export check, two apis satisfied by one definition, one api's errors in another's, and where clauses
 
-All four steps are in, each a commit of its own; the code is `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala` alone. No component of the library, no test of the team's and no program of microGPT is refused by any of them.
+All four steps are in, each a commit of its own; the code is `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala` alone, at `cb1150508b`, which the lines below cite. `SKEPTIC.md` has what came after: three repairs, one of them in `IndexBuilder.scala`. No component of the library, no test of the team's and no program of microGPT is refused by any of them.
 
 | step | row | commit |
 |---|---|---|
@@ -111,7 +111,7 @@ Machine: 4 processors, Intel Xeon at 2.10 GHz, family 6, model 207, up since 202
 
 - NEW-E-1: a type alias in the where clause of a method or of an extends entry is not compared. No gated test can hold a refusal that is missing; the probe is in the row.
 - NEW-E-2: a header whose extends, excludes or comprises clause lists its types in another order is refused, which the footnote at `source-code.tex:394-399` allows. Test: `compiler_tests/XXXExportHeaderOrder.test`.
-- NEW-E-3: `fortress api` writes the definitions that another exported api declares, as `run`, into the api. Step 1 now refuses such a component, which compiled before. The Working Draft's text left them out: "that are not declared in other APIs exported by C" (`Specification-1.0-frozen/preliminaries/overview.tex:449-452`). The revised text describes the tool as it was. The tool is what is wrong; its repair is in `ApiMaker.java`, with the sentence of `Specification/preliminaries/overview.tex`, "Automatic Generation of APIs", and the entry `revival-environment` of Appendix I.
+- R-1227, a row since 2 December (first written here as a new row, NEW-E-3): `fortress api` writes the definitions that another exported api declares, as `run`, into the api. Step 1 now refuses such a component, which compiled before. The Working Draft's text left them out: "that are not declared in other APIs exported by C" (`Specification-1.0-frozen/preliminaries/overview.tex:449-452`). The revised text describes the tool as it was. The tool is what is wrong; its repair is in `ApiMaker.java`, with the sentence of `Specification/preliminaries/overview.tex`, "Automatic Generation of APIs", and the entry `revival-environment` of Appendix I.
 
 ## Sentences of the specification made false
 
