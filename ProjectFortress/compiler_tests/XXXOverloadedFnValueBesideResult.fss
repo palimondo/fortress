@@ -1,0 +1,14 @@
+(* An overloaded function value beside an argument at the type of its result: the call fits at two instances. *)
+component XXXOverloadedFnValueBesideResult
+export Executable
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: ZZ64): Boolean = true
+
+give[\T, U\](f: T -> U, y: U): U = y
+
+call(): Any = give(hh, true)
+
+run(): () = println("compiled")
+
+end

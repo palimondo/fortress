@@ -3,6 +3,7 @@
 The gate's step 7, by the curator's decision P-103, "The suite's verdict is the check.": the gate runs the interpreter's suite on the compiled path, each program that compiles there runs, and its own asserts give the verdict; the list grows as more programs compile, and at the switch-over every program of the suite runs on both paths, except those that need walk's reflection. Nothing compares what a test prints with an earlier run.
 
 - `run.sh` runs the step; its header gives its usage and what it needs. A batch's gate calls it (`../../batch-roles/gate.md`, step 7), and a rung on the compiled path runs it on a list of its own (`rung-new.md` there, point 5).
+- `CompileSuite.java` compiles the programs of one library, all in one JVM ("The compiles in one JVM", below). `run.sh` starts it from its source.
 - `judge.py` judges each program; its header gives the rules, read from the walk harness (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java`, `SourceFileTest.testFile` and `refusalVerdict`).
 - `test_judge.py` checks the judge on made-up results and runs no Fortress: `python3 -B explorations/coordinator/tools/suite-compiled/test_judge.py` prints one line a check and "0 problem(s)".
 - The list is `explorations/compile-ladder/gate/suite-compiled.tsv`. Its header says where its first form came from.
@@ -15,11 +16,35 @@ A listed program that fails turns the gate red, unless a rung's manifest entry d
 
 The list grows in two ways. The gate tries the batch's new and changed programs of `tests/`, and each program whose `.test` alone the batch added or changed, so a new test that passes compiled joins at its landing, and so does a refusal program whose key a rung widened to the compiled checker's words. A rung whose change is on the compiled path runs, after its edit, the programs that its change can make pass, and adds to the list those that pass; this is the way an old program joins when a fix of the compiled path reaches it.
 
+## The compiles in one JVM
+
+Until 2026-12-23 each program was compiled in a JVM of its own, by `fortress compile`, and run, before the next one was compiled: 48 minutes for the 501 programs of climb batch 43's second gate. Most of a small program's compile was the JVM's start, the reading of the library and cold code. So `run.sh` now compiles all programs of a library first, one after another in one JVM, and then runs them, two at a time, each in a JVM of its own as before. On a quiet machine the 501 programs then took 4 minutes to compile and 8 to run, so the step takes about 15 with the one library's build. The compiling JVM needs up to 1.8 GB, and the prelude's few programs beside it 0.4. The measurements are in `../../../reviews/workflow-redesign-2026-12-23/evidence/09-queues/one-jvm/`.
+
+- **A program's result does not depend on the programs before it.** Nothing is cleared in the JVM between two programs, and no program is compiled twice. What the compiler keeps from one compile to the next was looked through, and what a later compile could see of an earlier one was repaired in the compiler. `NeighbourCompilesJUTest` tests the repairs. A program that still passes here and fails alone, or the other way round, shows a defect of the compiler.
+- **The files are another matter.** After each program its new files are moved out of the caches folder, as the driver deleted them before, since they can decide the next program's verdict (ledger R-1130). They go to the program's own folder, from where its run takes them.
+- **The limit stays 120 s for a program.** A JVM cannot stop one of its threads, so at the limit the program gets exit code 124, the JVM ends, and a new one goes on with the rest. The same happens after an overflow of the stack, a full heap, and any other death of the JVM: the program that was compiling fails, and a `JVM-ENDED` line names it. If the system killed the JVM for memory, the program gets no verdict but `MISSING`, as a run that it kills does.
+- **A program past half the limit** gets a `SLOW` line. The seconds are now the compiler's own, without the JVM's start.
+- **A link still has a JVM of its own.** A program whose run fails for want of a component is linked and run again, as before (`run.sh`'s header). That took about a fifth of the run stage's work, for twelve programs.
+
+The step's log begins with these lines, then the judge's:
+
+    COMPILES	<library>	<n> programs in <s> s, <j> JVM(s), at most <m> MiB
+    SLOW	<library>	<program>	compiled in <s> s, past half of the limit of 120
+    JVM-ENDED	<library>	<program>	<why>
+    NOT-STARTED	<library>	<log>        the library's first program did not print PASS
+    COMPILER-JVM-FAILED	<library>	<why>	<log>
+
+The first three are not red by themselves: the judge's `FAIL` or `MISSING` line follows for the program where it is listed. After either of the last two the programs without a result are `MISSING`, which is red.
+
+`SUITE_JAVA_FLAGS` adds options to the compiling JVM, as `-Dsuite.limit=10` for a limit of 10 s, and `SUITE_KEEP=1` keeps each program's jar and trees in `<work-dir>/<library>/compiled/files/`.
+
 ## The microGPT compile
 
 The ladder regression also compiled the eighteen components of microGPT's two programs, never linked or run, and compared each one's phase with its baseline. The step drops it. They are no program of the suite, they give no verdict of their own when only compiled, and the comparison with a baseline is the kind P-103 rules out. The measure could not move before the switch-over either: it compiled against the prelude, which lacks the names that microGPT uses, and all 18 stopped at disambiguate from 2026-09-19 to climb batch 35b's gate (`compile-ladder/climb-batch-35b/gate/ladder/microgpt-phase.md`; `process-engineering/output-comparisons-2026-11-23.md`, section 3.1). The model program keeps its check under walk at the commit stage (`../mg-run.sh`), whose verdict comes from the asserts inside its two quick programs.
 
 ## The gate's minutes
+
+These are the numbers of 2026-11-24, when each compile had a JVM of its own; "The compiles in one JVM", above, has today's.
 
 The ladder regression took about 235 s: 200 s for its 85 programs and 35 s for microGPT's eighteen components (the `fortress-repo` skill's `gate.md`, "The ladder regression"). This step took 8 min 19 s in its first whole run below, the two libraries side by side: the prelude's 136 programs in 6 min 28 s, about 2.9 s each; the one library's fourteen components in 167 s, then its 91 programs in 5 min 32 s, about 3.6 s each. So it adds about 4 minutes to the gate. The ways weighed, each against the gate's minutes:
 
@@ -29,7 +54,7 @@ The ladder regression took about 235 s: 200 s for its 85 programs and 35 s for m
 - The one library's jars copied from `testFast`'s onelibrary track before `testSystem` deletes them, which saves the 167 s: the copy must come between the two suites, and that folder also holds the track's own programs. Not taken.
 - No tried programs, the list grown by rungs alone: about 1 minute less, at batch 35b's size of 15 tried programs, and a new test that passes would wait for a rung to add it.
 
-Each program is compiled from the pristine caches, the driver's prune run after every file, not every tenth: it costs a `find` over the caches folder a file, and no second at the gate's scale.
+Each program is compiled from the pristine caches, its files taken out after it, and not after every tenth, as the ladder's driver does.
 
 ## The first run
 

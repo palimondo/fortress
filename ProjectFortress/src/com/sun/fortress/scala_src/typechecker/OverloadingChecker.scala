@@ -118,6 +118,10 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         toFunctionArrows(fndeclsfiltered, false)
     }    
     
+    // The lists that the checks read hold the declarations in the order of their places, by which
+    // a refusal names its pair where more than one would do: a set's own order is by identity
+    // hashes, which depend on all that the JVM did.
+
     // in a component (onlyConcrete), the functions with a body and every functional method,
     // abstract ones included, as the Meet Rule for functions judges one beside a function;
     // but an abstract one implemented by a declaration of a subtype with the same parameter
@@ -126,7 +130,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
       val arrows = set.filter(s => isFunction(s) &&
                       (!onlyConcrete || isFunctionalMethod(s) || s.asInstanceOf[JavaFunctional].body.isSome))
-         .toList.map(f => (selfTyped(NF.makeArrowType(f.getSpan,
+         .toList.sortWith(declaredBefore).map(f => (selfTyped(NF.makeArrowType(f.getSpan,
 				     paramsToType(f.parameters, f.getSpan),
 				     f.getReturnType.unwrap,
 				     boundedStaticParameters(f, true)), f,
@@ -171,7 +175,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                          oracle: OverloadingOracle):
         List[(ArrowType,Option[Int],Option[JavaFunctional])] = {
       val arrows = set.filter(p => p match { case (f, _, _) => isFunctionalMethod(f)})
-         .toList.map(p => p match { case (f, replacer, tt) =>
+         .toList.sortWith(providedBefore).map(p => p match { case (f, replacer, tt) =>
               //TODO: Figure out whether I should get the lifted parameters or not. The original code DID.  I think the answer is NO. 2/21/2012
               val (sparams, apart) = ownStaticParamsApart(f)
               ((selfTyped(NF.makeArrowType(f.getSpan,
@@ -283,7 +287,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private val declaredArrows = new java.util.IdentityHashMap[ArrowType, (ArrowType,Option[Int],Option[JavaFunctional])]()
     private def toMethodArrowsWithReceivers(set: Set[(JavaFunctional, StaticTypeReplacer, TraitType)])
                                            : List[(ArrowType,Option[Int],Option[JavaFunctional])] =
-      set.toList.flatMap(d => toMethodArrows(Set(d)).headOption.map { m =>
+      set.toList.sortWith(providedBefore).flatMap(d => toMethodArrows(Set(d)).headOption.map { m =>
         declaredArrows.put(m._1, withDeclaredReceiver(m, d))
         m })
     private def lowerByReceiver(a: ArrowType, b: ArrowType, oracle: OverloadingOracle): Boolean = {

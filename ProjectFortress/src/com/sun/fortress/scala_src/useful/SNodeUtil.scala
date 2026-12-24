@@ -342,8 +342,9 @@ object SNodeUtil {
     makeFreshNameHelper(tempId, y => !env.contains(y))
   }
   
-  /** Counter used for generating fresh names. */
+  /** Counter used for generating fresh names. A message can show one, so a unit's check starts at the first. */
   private var freshNameCounter = 1
+  def startFreshNames(): Unit = freshNameCounter = 1
   
   /**
    * Helper for the companion method that takes in an arbitrary predicate

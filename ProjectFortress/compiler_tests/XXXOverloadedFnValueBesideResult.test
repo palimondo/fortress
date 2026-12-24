@@ -1,0 +1,4 @@
+# The compile refuses the call that it takes where hh(x: ZZ64) stands first (OverloadedFnValueBesideResult).
+tests=XXXOverloadedFnValueBesideResult
+compile
+compile_err_contains=fits the call's arguments at more than one instance

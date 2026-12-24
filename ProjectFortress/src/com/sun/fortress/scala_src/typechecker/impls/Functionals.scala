@@ -2792,13 +2792,12 @@ trait Functionals { self: STypeChecker with Common =>
       // val intersectionType = analyzer.meet(overloadingTypes)
       
       // A reference to a generic function takes its static arguments from the
-      // arrow type that receives it. Any other reference keeps its overloadings
-      // in their order, which calls read, and takes its overloading type and
-      // schema, which name a reference with written static arguments in the
-      // code, in the order of declarations.
+      // arrow type that receives it. Any other reference takes its overloadings,
+      // which calls read, and its overloading type and schema, which name a
+      // reference with written static arguments in the code, in the order of
+      // declarations.
       instantiatedReference(fn, checkedOverloadings, expected).getOrElse(
-        addType(addOverloadings(addOverloadings(fn, byPlace, false), checkedOverloadings, true),
-                intersectionType))
+        addType(addOverloadings(fn, byPlace, false), intersectionType))
     }
 
     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {

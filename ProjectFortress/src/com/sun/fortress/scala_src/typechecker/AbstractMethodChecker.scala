@@ -91,10 +91,12 @@ class AbstractMethodChecker(component: ComponentIndex,
       case (meth, str, _) => makeArrowWithoutSelfFromFunctional(meth).map(_ => str.replaceIn(domainApart(meth))) })
     // traceObjectDeclMethods(od, methods)
     val tsa = new TypeSchemaAnalyzer()(typeAnalyzer)
-    val concreteMethods = methods.secondSet.filter(x => x match { case (meth, _, tt) => 
-      !isAbstractMethod(meth, tt)}).toList
+    // In the order of their declarations, as the errors and the notes below give them.
+    val byPlace = methods.secondSet.toList.sortWith(providedBefore)
+    val concreteMethods = byPlace.filter(x => x match { case (meth, _, tt) => 
+      !isAbstractMethod(meth, tt)})
     // For each abstract method, check to see whether it is covered by one or more concrete definitions.
-    for ((meth, str, tt) <- methods.secondSet) {
+    for ((meth, str, tt) <- byPlace) {
       if (isAbstractMethod(meth, tt)) {
         val thisDomain = str.replaceIn(domainApart(meth))
 	val relevantConcreteMethods = concreteMethods.filter(x => x match { case (meth2, _, _) =>
@@ -105,12 +107,13 @@ class AbstractMethodChecker(component: ComponentIndex,
         val domainList = moreSpecificConcreteMethodsAndDomains.map(x => x match { case (concMeth, domain) => domain }).toList
         val domainUnion = domainList.fold(BOTTOM)(tsa.joinED)
         if (!tsa.subtypeED(thisDomain, domainUnion) && !coveredByParts(thisDomain, domainList)) {
-	  println("\nThis domain: " + thisDomain)
-	  println("Concrete methods and domains: " + concreteMethodsAndDomains)
-	  println("More specific concrete methods and domains: " + moreSpecificConcreteMethodsAndDomains)
-	  println("Domain union of " + domainList + " is " + domainUnion)
+	  // Not Scala's println, which keeps the stream that System.out was at its first use in the JVM.
+	  System.out.println("\nThis domain: " + thisDomain)
+	  System.out.println("Concrete methods and domains: " + concreteMethodsAndDomains)
+	  System.out.println("More specific concrete methods and domains: " + moreSpecificConcreteMethodsAndDomains)
+	  System.out.println("Domain union of " + domainList + " is " + domainUnion)
 	  // GLS 5/30/12 The following println produces a lousy message because the bounds of any method type parameters are not printed, and that matters.
-  	  println("Domain " + thisDomain + " is not a subtype of " + domainUnion)
+  	  System.out.println("Domain " + thisDomain + " is not a subtype of " + domainUnion)
 	  error(NU.getSpan(od),
 		"The inherited abstract method " + meth.asInstanceOf[HasSelfType].ast + " from the trait " + tt +
 		"\n    has no concrete implementation in the object " + tth.getName +
