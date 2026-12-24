@@ -6,17 +6,17 @@ Process engineering is the work of improving how the revival works. The workbenc
 
 It exists because each study so far took its material out of the raw transcripts with scripts of its own. 59 such scripts stand in the tree.
 
-**State, 2026-12-24:** the design is checked. The script and the base are being built on the branch `wip/transcript-tool`. No study has run on it yet.
+**State, 2026-12-24:** the design is checked and reviewed. The script and the base are being built on the branch `wip/transcript-tool`. No study has run on it yet.
 
 ## The layers, and where each lies
 
 | Layer | Holds | Lies |
 |---|---|---|
 | Raw transcripts | Everything that was recorded. Never changed | `~/.claude/projects/`; the branches `transcripts-blinded` and `transcripts` |
-| Base | The conversation, one file for each context; a row for each answer of the model, each call and each worker. Only what was measured | `workbench/` on the backup branch `transcripts-blinded` |
-| Marks | What readers found, each tied to its place by a permanent id. Only added to | The same folder, one file for each round of a study |
+| Base | The conversation, one file for each context, as rows and as text; a row for each answer of the model, each call and each worker. Only what was measured | `workbench/` on the backup branch `transcripts-blinded` |
+| Marks | What readers found, each tied to its place by a permanent id. Only added to | The study's folder, here |
 | Scripts | Make the base, print text, state and sums | `.claude/skills/coordinator/scripts/` |
-| Studies | Reports | A folder for each study, here |
+| Studies | A report, its marks, and the script that counts from them | A folder for each study, here |
 
 The base can be thrown away and made again. Marks can't.
 
@@ -24,13 +24,13 @@ The base can be thrown away and made again. Marks can't.
 
 1. Write the question in one line. Look in `STUDIES.md` for one like it.
 2. Print the stretch, the state at a moment, or the sums with `workbench.py`. Its header gives the calls.
-3. If you need what the base lacks, such as what a call printed or a worker's brief, go from the id to the raw record. `DESIGN.md`, section 3, lists what the base lacks.
-4. If readers judge, read `DESIGN.md`, section 9, first. Write the key for one stretch, try the readers on it, then start the long run.
-5. Keep judgements as marks, in the form of `DESIGN.md`, section 6.
-6. Leave `<study>/REPORT.md` here, with the script that counts from the marks, and one line in INDEX.
+3. If you need what the base lacks, such as what a call printed or a worker's brief, go from the id to the raw record. `DESIGN.md`, section 2, lists what the base lacks.
+4. If readers judge, read `DESIGN.md`, section 11, first. Give them the blind share and no other text. Write the key for one stretch, try the readers on it, then start the long run.
+5. Keep judgements as marks, in the form of `DESIGN.md`, section 5.
+6. Leave `<study>/REPORT.md` here, with the marks, the script that counts from them, and one line in INDEX.
 
 ## The files
 
-- `REQUIREMENTS.md`: what the workbench must do, with the cases behind it. It comes from the branch `wip/workbench-requirements`.
-- `DESIGN.md`: the design, checked against the earlier studies; the form of a mark; what can't be changed later; the practices.
+- `REQUIREMENTS.md`: what the workbench must do, with the cases behind it, and what was decided on the review.
+- `DESIGN.md`: the design; the form of a mark; the first version; what can't be changed later; the practices.
 - `STUDIES.md`: the earlier studies, and what each needed.

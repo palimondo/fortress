@@ -1,190 +1,155 @@
-<!-- The design of the workbench for process engineering, checked on 2026-12-24 against the earlier studies and against REQUIREMENTS.md: what the base covers, what it misses, what nobody needs, three studies tried on it with a number of each made again, the form of a mark, what must be right from the first day, what can wait, and how a study is done. -->
+<!-- The design of the workbench for process engineering, 2026-12-24, checked against the earlier studies, REQUIREMENTS.md and Fable's review: the layers and where each lies, what the base covers and lacks, three studies tried on it with a number of each made again, how near a piece of knowledge was, the form of a mark, the blind share, the step behind the backup, the first version, what can't be changed later, what can wait, and how a study is done. -->
 
-# The workbench: the design, checked against the earlier studies
+# The workbench: the design
 
-`REQUIREMENTS.md` holds the requirements, W-1 to W-33. `STUDIES.md` lists the earlier studies and what each needed. `README.md` says how to start one. Numbers marked (m) were measured for this check on 2026-12-24.
+`REQUIREMENTS.md` holds the requirements (W-1 and on). `STUDIES.md` lists the earlier studies and what each needed. `README.md` says how to start one. `evidence/fable-review.md` is the review that this text has taken in. Numbers marked (m) were measured on 2026-12-24.
 
-## 1. The answer
+## 1. The layers
 
-It fits. The base gives the studies of the conversation nearly all that they took out by hand, and the studies of the batches their totals. Six changes make it whole:
+1. **Raw transcripts.** Live under `~/.claude/projects/`, backed up on the branches `transcripts-blinded` and `transcripts`. 165 of the 406 sessions lie in folders of other worktrees and scratch (m).
+2. **The base**, in `workbench/` on the backup branch. The coordinator skill's `scripts/workbench.py` makes it from the backup, never from the live files. It holds:
+   - the conversation, one file for each context, as rows and as readable text;
+   - a row for each answer of the model, each tool call, and each thing that the harness put in;
+   - a row for each worker with its sums;
+   - `sessions.json`, below.
+3. **Marks**, in each study's own folder on `main`. They are originals. A script makes the base again; nothing makes a reader's judgement again (W-11).
 
-1. **Marks are originals, not a layer to throw away.** A script makes the conversation and the rows again. Nothing makes a reader's judgement again. Marks are only added to, and kept like a source (W-11).
-2. **A mark must point at more than a message** (W-12): at a part of one, a stretch, a call, a worker, a commit, an entry of the record, a file at a commit, or another mark.
-3. **Tokens stand on the model's answer, not on the tool call** (W-8). One answer can make several calls, or none.
-4. **Topics and connections are marks**, with kinds of their own. They need no fourth layer and no database (W-26, W-32).
-5. **A worker's brief and report need a direct way** (W-18).
-6. **A call must say what it brought into the context**, and so must the harness (W-33): section 5.
+Topics and connections are marks. They need no fourth layer.
 
-## 2. The layers
+**No derived number is stored** (W-8). A script works out how full the context was, what a stretch cost, how many turns until something. The stored text is a print of the rows. It shows no model, effort or size of the context.
 
-1. **Raw transcripts.** Live under `~/.claude/projects/`, backed up on the branches `transcripts-blinded` and `transcripts`. Not only the folder `-home-user-fortress`: 165 of the 406 sessions lie in folders of other worktrees and scratch (m).
-2. **The base**, made by the coordinator skill's `scripts/workbench.py`. It holds what was measured, and nothing derived:
-   - the conversation, one file for each context;
-   - a row for each answer of the model, and one for each tool call;
-   - a row for each worker.
-3. **Marks**, one file for each round of a study.
+**A context is named by the id of the record that opened it** (W-1). The file's name puts the time in front, for the order. A mark names the id, never the file.
 
-The base and the marks lie in `workbench/` on the backup branch. A script works out the rest: how full the context was, what a stretch cost, how many turns until something, and the readable text.
+**Which sessions are coordinating** (W-3). The script decides, by a person's typed messages. It writes `sessions.json`: each coordinating session with the transcripts that belong to it, and each session with typed messages that it left out, with the reason. A list kept by hand would miss the next `/clear`, which starts a transcript of its own.
 
-## 3. What the studies need, against the design
+**Nothing is missing in silence** (W-4). The row that opens a context counts its records: read, not parsed, left out by kind.
+
+## 2. What the studies need, against the base
 
 The letters are those of `STUDIES.md`.
 
 | Need | Covered? |
 |---|---|
-| **C** the words, with speaker and time | Yes. Each message that waited stands alone, with the time of sending and of reading |
-| **P** comments on pages | Yes, 497 of them (m). Earlier studies collected them by hand or went without |
-| **T** context and tokens of a moment | Yes, computed from the answers' rows |
-| **K** the coordinator's calls | Yes: tool, description, documents named, sizes, seconds, failure, what it launched. The command's text is missing: section 5 |
-| **W** a worker's totals and times | Yes, 5,620 workers, headless sessions among them (m) |
-| **B** briefs and reports | Only the first words of a report. **Missing: `--brief WORKER` and `--report WORKER`**, which print them from the raw transcript |
-| **w** calls inside a worker (W-18) | Not in the base, and rightly: the studies needed them for a few runs. **Missing: the same rows made on demand**, for a worker or a run |
-| **J** a run's journal | In part, by the worker's title and run. **Missing: which run is which batch** (W-20), still kept by hand |
-| **G** a skill or the record at a moment (W-19) | From git, by time. **Missing: `--file-at PATH TIME`**. It can't see uncommitted edits, or a worker's older base |
-| **G** who made a commit (W-20) | **Missing.** The commits don't name the agent. A script can join them, by the time and the subject in the command |
-| **M** judgements | The idea is there. **The form was missing**: section 6 |
+| **C** the words of both sides | Yes. Each message that waited stands alone, with the times of sending and reading |
+| **P** comments on pages | Yes. All 404 reads of comments since October carry the harness's own id and the second for each comment (m): use both |
+| **T** context and tokens of a moment | Yes, computed |
+| **K** the coordinator's calls | Yes, with the command as sent |
+| **W** a worker's totals and times | Yes: 5,620 rows, 2.4 MB. A normal pass takes 1.4 seconds with them, by the builder's measure |
+| **B** briefs and reports | Later: `--brief` and `--report`, from the raw transcript |
+| **w** calls inside a worker (W-18) | Later: the same rows made on demand, for a worker or a run |
+| **J** which run is which batch (W-20) | Now, as the first file of marks |
+| **G** a skill or the record at a moment (W-19) | Later: `--file-at PATH TIME`, from git. It can't see uncommitted edits |
+| **G** who made a commit (W-20) | Later: joined by the time and the subject in the command |
+| **M** judgements | Section 5 |
 
-**Tokens and sizes from the first day?**
+**Tokens stand on the answer, not on the call.** In the live session (m), 1,980 of 8,372 answers made no call and 839 made several. Summed over calls, 32.6M written tokens become 41.9M. Each call names its answer. The answer's row says why it stopped: without that, the output count is only a snapshot.
 
-- **For the conversation, yes.** The state of a moment is computed from them, and at least six studies needed them.
-- **For the workers, only the sums.** One row each: launch, tier, effort, times, calls, token sums, first and last context. Studies of waits, reading and waste need each call, and get it on demand.
+**A study still fetches from the raw transcripts** what a call printed, what an edit wrote, the text of a brief, a report or a summary, and the calls inside a worker. The model's reasoning stands nowhere.
 
-**The row for each call.** The decision of this morning puts the four token numbers on a call's row. That would go wrong. In the live session (m), 1,980 of 8,372 answers made no call, and 839 made several. Those without a call wrote 5.5M of 32.6M tokens. A sum over call rows gives 41.9M. So the numbers belong in a row for each answer, and each call names its answer. The builder's version of 09:30 does this. Keep also why the answer stopped: without that field the output count is only a snapshot, as in 62 of 63 answers of one worker of climb batch 8 (m).
+## 3. Three studies tried on it
 
-**What a study still fetches from the raw transcripts:**
+- **The light boot of 16 November** (messages and judgements). Take the messages of its span, count them by the model that answered before each, sort those with a mark of blame, and set beside them the documents loaded since the boot. *Made again:* 605 messages (m), the study's own number. The base splits messages that arrived joined, and so shows 618. A study must say which it counts.
+- **Where a batch's tokens go** (`labor.md`, workers only). Take the workers of the two runs and sum by the first word of the title, the role. *Made again:* 7,720,668 and 6,883,532 tokens, the study's 7.72M and 6.88M; rung workers 36.7%, as there (m). The kinds of work inside a worker were not tried.
+- **How FACTS regrew** (the record). Take the sizes from git, then the commits, the briefs and the curator's words. *Made again:* 90,179 and 427,301 characters, the study's 90K and 427K (m). Git is the source here, and the base adds only the words.
 
-- what a call printed, and what an edit wrote;
-- the text of a brief, a report or a compaction's summary;
-- everything inside a worker, call by call.
+**These numbers are the base's test** (W-4), run at each change of the script. The harness changes its form without a word: a new order of fields made an older reader skip 466 of 499 messages.
 
-The model's reasoning stands nowhere.
+## 4. How near a piece of knowledge was (W-33)
 
-**What nobody needs:**
+Most reading goes through the shell. In the live session (m), 365 calls used Read, but 3,143 of 5,231 shell commands named a file of the record or a skill, 974 of them several.
 
-- a stored table of facts or a stored readable text;
-- a number for each context: a month missing from the backup came back on 23 December, and would have moved every number after it;
-- a database: the largest study read 283,429 calls with a script;
-- topics as a layer of their own.
+**The base stores what this needs:**
 
-## 4. Three studies tried on it
+- **The command as sent**, up to 2,000 characters. What it read, searched, wrote or committed is a reading of it, made when asked, so a better rule needs no new base. Don't cut this for size.
+- **What came back:** the result's size as the model saw it, whether it was cut, and the path where the harness saved the rest. The numbers of the entries that lead a printed line (`F-87`, `R-307`) are stored too.
+- **What the harness put in:** a skill attached again after a compaction, a file, an instruction, a hook's text, with its size.
 
-**A. The light boot of 16 November** (conversation and judgements).
-1. Take the messages from 28 October 05:56 to 16 November 13:36.
-2. Count them by the model that answered before each.
-3. Find those with a mark of blame by a pattern, and sort them into kinds: marks.
-4. Take the documents loaded since the boot from the calls' rows, and what each held then from git.
-5. For the question on briefs, print the workers' briefs and make their rows on demand.
+**The saved results matter.** Above 30,000 characters the model sees about 2,000 and a path. That happened 48 times in the live session, 36 of them on the record (m). At the boot of 06:36 today, three commands that should print the decisions showed only their beginnings, and the coordinator then read them with Read. Without the cut, the base would say that they were in the context. A later call that names the saved path belongs to the first one.
 
-*Made again:* 605 messages (m), the study's own number; by model 403, 127 and 75 against 404, 127 and 74. The base splits messages that arrived joined, and so shows 618. A study must say which it counts.
-
-**B. Where a batch's tokens go** (`labor.md`, workers only).
-1. Take the workers of runs `wf_603242ca-111` and `wf_f747fd3e-9e4`.
-2. Sum by the first word of the title, which is the role.
-3. For the kinds of work, make the rows on demand, and sort the commands by the study's own script.
-
-*Made again:* 21 agents with 7,720,668 tokens and 22 with 6,883,532, the study's 7.72M and 6.88M. Rung workers 36.7% of both, as there (m). The totals come from the builder's trial base, the shares from the raw files. Step 3 was not tried.
-
-**C. How FACTS regrew** (the record).
-1. Take the sizes at each commit from git.
-2. Find who brought the text: commits, then briefs.
-3. Search the conversation for the curator's words on it, and mark each rule.
-
-*Made again:* 90,179 and 427,301 characters, the study's 90K and 427K (m). The base gives nothing for step 1, and should not: git is the source. Steps 2 and 3 were not tried.
-
-**Smaller checks (m):** 46 copies in the span of the copy study; 683 records on Haiku in October, which are 325 answers.
-
-**Keep these numbers as the base's test** (W-4), run at each change of the script. The harness changes its form without a word: a new order of fields made an older reader skip 466 of 499 messages.
-
-## 5. How near a piece of knowledge was (W-33)
-
-Did it know, or could it have known? Most of the answer goes through the shell. In the live session (m), 365 calls used Read, but 3,143 of 5,231 shell commands named a file of the record or a skill, 974 of them several.
-
-**The base stores three things for it**, all taken by script when it is made:
-
-- **The command, as it was sent**, up to 2,000 characters. That is 2.5M characters for the live session (m). Which file a command read, searched, wrote or committed, and with which words, is a reading of it. So a script does that when asked, and a better rule needs no new base.
-- **What came back**, on the call's row: the numbers that lead a printed line (`F-87`, `P-48`, `R-307`, items), and whether the result was cut. 510 queries of the record printed 16,700 such numbers (m).
-- **A row for each thing that the harness put in**: a skill attached again after a compaction, a file, an instruction, a hook's text, with its size. No call shows these, and a skill comes back cut at 20,000 characters.
-
-**A script works out the rest**, for a piece named by an entry's number, or by a file and words:
+**A script then works out**, for a piece named by an entry's number, or by a file and words:
 
 | How near | From |
 |---|---|
 | Not there yet, or only in the conversation | The first message, and the first commit, that hold it |
-| In a file | Git: the file's text at the moment |
-| Reachable by a list or a query | INDEX and the search tool, run on the commit of that moment |
+| In a file | The file's text at the moment, from git |
+| Reachable by a list or a query | INDEX and the search tool, run on that commit |
 | In the context, since when, whole or cut | The rows since the context opened |
-| Gone with a compaction | The same rows of the contexts before, and the summary |
+| Gone with a compaction | The rows of the contexts before, and the summary |
 
-It can't see uncommitted edits, or that a text was read and not used. If the words differed, a reader must find the place, and that is a mark. None of this was tried yet.
+That a text was read and not used, it can't see. If the words differed, a reader must find the place, and that is a mark.
 
-## 6. The form of a mark
+## 5. The form of a mark (W-12)
 
-One JSON object on a line (W-12):
+One JSON object on a line:
 
-    {"id": "failures.r1.17", "kind": "case",
-     "at": [{"ref": "9498cfd2-ab10-4c1e", "ts": "2026-12-23T19:28:38Z", "words": "the first words"}],
+    {"id": "failures.r1.17", "kind": "case", "made": "2026-12-27T10:02Z",
+     "at": [{"ref": "9498cfd2-ab10-4c1e", "ts": "2026-12-23T19:28:38Z", "words": "the first words", "nth": 2}],
      "to": [{"ref": "P-48"}], "values": {"cost": "two messages"},
      "by": "Sonnet, high, reader 3", "brief": "PATH@COMMIT", "over": null}
 
-- **`at`** is what the mark is about, and **`to`** what it connects it with. A `ref` is an id of the base, `A..B` for a stretch, `worker:`, `run:`, `commit:`, `mark:`, `file:PATH@COMMIT#HEADING`, or an entry's number.
-- **`words`** are copied exactly. For a part of a message they say which part: 634 messages held 1,001 points. A script checks them, so that a wrong pointer shows, and one that moved can be tied again.
-- **`by` and `brief`** say who judged, on which tier and effort, by which text. In the light boot's study, the model under review had sorted the cases.
-- **`over`** names the mark that this one replaces. No mark is changed or deleted.
-- **`kind` and `values`** are the study's own. Shared kinds: `answers` (a message and the text that it answers), `topic`, `name` (run `wf_…` is run 2 of climb batch 44), and `pasted` (words in a message that are not the curator's).
+- **`at`** is what the mark is about, **`to`** what it is tied to, and **`kind`** the one relation between them. Two relations are two marks.
+- **A `ref`** is an id of the base with sixteen digits, and `.2` where a record holds several messages; `A..B` for a stretch; or `call:`, `answer:`, `worker:`, `run:`, `commit:`, `mark:`, `file:PATH@COMMIT#HEADING`, or an entry's number. A worker is named by its agent id, a headless one by its session's id.
+- **A stretch lies inside one context,** in the base's order. An episode over a compaction is a list of stretches in `at`.
+- **`words`** are copied exactly, only from a message. They say which part, and let a script see that a pointer is wrong. `nth` counts, if the words occur more than once. A block of work is named by its id alone, since its line is the script's text.
+- **`ts`** is the time of sending for the curator's messages, and the record's time for all else.
+- **`over`** names the mark that this one replaces. No mark is changed or deleted, also a wrong one: it shows what that reader found.
+- **Shared kinds:** `answers`, `topic`, `name`, `pasted`. More are only added. A `topic` holds a term and its list, `"terms": "PATH@COMMIT"` (W-34).
 
-**Pasted text (W-3).** Lines after ">" are quotes, and a script finds them. Nothing in the transcript tells any other pasted text: none of the 945 typed messages of the live session has a tag for it (m). So it is a mark, made where a study meets it.
+**Pasted text (W-3).** Lines after ">" are quotes, and a script finds them. Nothing else marks a pasted text, so where a study meets one, it is a mark.
 
-**A blind share (W-13).** One command writes a stretch as text with ids and words alone: no time, model, effort, state or `/model` event, nothing after its end. The reader's marks carry the ids, and a script adds the rest afterwards. A text that names a model or a date still tells it. Search for such words first.
+## 6. The blind share (W-13)
 
-## 7. Right from the first day
+One command writes a stretch or a context for a reader: the ids, the words, the work, and the time since the context opened. It shows no date, model, effort or size, and no `/model` event. It warns of words that tell a date or a model. It refuses a context that has not ended. A study gives its readers this text and no other. The plain print also reads the conversation that still goes on (W-34).
 
-The first four can't be changed later without breaking marks:
+## 7. The step behind the backup (W-16)
 
-1. **The id (W-1).** Sixteen digits of the raw record's `uuid`, in place of the twelve of the trial base. Over 1.67M records, eight digits are shared 617 times and sixteen never. Twelve are shared twice, by reminders of the harness, which section 5 may give a row (m). The id names a raw record, so a call, its answer and its block of work can share one: a mark on one of them names the kind too, `call:9498cfd2-ab10-4c1e`. The script refuses two rows of one kind with one id.
-2. **No mark names a file, a line or a number of a context.** Several studies pointed by line, and a resume repeats old lines further down.
-3. **The rule that splits joined messages** (`.2`) and numbers a page's comments. If it changes, 118 messages and 497 comments change their ids. `words` is the safety line.
-4. **The form of a mark**, above all `at`, `to` and `over`.
-5. **The command, the numbers that came back and the harness's rows** (section 5). They can be added later from the raw transcripts, but the failure study needs them at its start.
-6. **The raw backup stays whole.** Everything rests on it. One worker's transcript of October is in no copy, and its study's scripts are lost with it.
+The step runs as a process of its own, after the backup's push, with a limit of time. It commits only `workbench/`. The backup ignores how it ends. Both run under the backup's lock, one after the other, since two writers at one git index block each other. It writes each file beside its place and then renames it. Test: break the step on purpose, and see the next backup pushed.
 
-## 8. What can wait
+## 8. The first version
 
-- **Rows inside workers, on demand (W-18).** All 12.8 GB took 204 seconds at the lowest priority (m), so one run is quick.
-- **Episodes, topics, connections (W-26 to W-30).** An episode is a mark on a stretch, with a title, a few sentences and its topic. A memory, a boot from episodes, and related places shown without a search read those marks.
-- **The marks that exist:** 798 ties of message to text, the light boot's labels, 45 topics with 377 points, 107 findings, 75 runs with their batches. They point by line or time.
-- **A second coordinating session (W-31).** Its files carry its own name, so two bases join without conflict. The script must then take a list of branches.
-- **The base without the raw transcripts (W-23).** A clone of the backup branch without file contents took 0.6 seconds and 548 KB, and one small file came in 0.35 seconds (m). The base can be fetched the same way.
+1. The base of section 1, with sixteen digits.
+2. The commands: print, `--raw`, `--at`, the sums, the blind share, and `--check MARKS`.
+3. `--check` refuses a `ref` that does not resolve, `words` that do not stand there, two marks with one id, and a missing `made`, `by` or `brief`.
+4. The numbers of section 3 as a test.
+5. The step of section 7.
+6. The first file of marks, `batches/marks.jsonl` in this folder: kind `name`, 75 runs of batches and 38 landings, by script from `reviews/workflow-redesign-2026-12-23/evidence/05/batches.tsv` and `08/runs-added.tsv`.
+7. The skills' pointers to the script: `coordinator` in `references/analysis.md`, "Finding out what happened", and `references/delegating.md`, its lines on scouts and transcripts; `cloud-container` in `references/container-loss.md`, "Reading another session's transcript". The skill writer changes them.
 
-## 9. The practices (W-22)
+## 9. What can't be changed later
 
-Each comes from a study.
+- **The id.** Over 1.67M records, eight digits are shared 617 times, twelve twice, sixteen never (m). An answer, its call and its block can come from one record, so a mark on one names the kind too.
+- **The rule that splits joined messages** (`.2`).
+- **The form of a mark**, its shared kinds, and which time it takes.
+- **The folder of the base**, once a text cites it.
+- **The raw backup stays whole.** One worker's transcript of October is in no copy, and its study's scripts are lost with it.
+
+## 10. What can wait
+
+- The commands marked "later" in section 2, and the script of section 4. All 12.8 GB took 204 seconds (m), so one run is quick.
+- Episodes and topics, after the first two studies. The questions of `QUESTIONS.md` test them.
+- The marks that exist: 798 ties of message to text, the light boot's labels, 45 topics, 107 findings.
+- A second coordinating session (W-31): its files carry its own name, and the script takes a list of branches.
+- Fetching the base alone (W-23): a clone of the branch without file contents took 0.6 seconds (m).
+
+## 11. The practices (W-22)
 
 **Brief a reader**
-- Give the question, the words themselves and a glossary, never the expected answer. Two attempts to recover a lost design failed on the coordinator's paraphrase.
-- Give a form with one line for each item, and "?" where the text does not show it (`text-spirals-2026-12-23/evidence/FORM.md`).
-- Let the reader describe, and name no kind. The kinds are formed from all the descriptions, and other workers sort.
+- Give the question, the words themselves and a glossary, never the expected answer or the coordinator's paraphrase. Two attempts to recover a lost design failed on that paraphrase.
+- Give a form with one line for each item, and "?" where the text does not show it.
+- Let the reader describe, and name no kind. Other workers sort.
 - Take nothing that the coordinator says about its own conduct as evidence.
-- Quote nothing of health, home or others.
 
 **Tune before the long run (W-21)**
-- Have one stretch read with care, and write down what is really there: the key. The test of three readers had 19 real problems; they found 17, 11 and 8.
-- Try tiers and efforts on that stretch. Then start the run.
+- Write the key of one stretch, what is really there, and keep it from the readers. Of 19 real problems, three readers found 17, 11 and 8.
+- Try tiers and efforts on it.
 
 **Check the marks**
-- By script: every quoted word stands in the text (`positions-audit/tools/hischeck.py`; 759 of 759 passages in the spirals' study).
-- By a second sorting, blind to the first: 55 of 66 agreed on the kind.
+- By `--check`.
+- By a second sorting, blind to the first: 55 of 66 agreed.
 - By a sample of what was *not* marked: 4 of 60 were corrections after all.
 
-**Sort and grade blind**
-- The material hides the model, the effort and the origin.
-- Two graders that are not under test, and a key kept apart (`tools/record-test/`, `model-regression-test/`).
+**Grade blind:** two graders that are not under test, and a key kept apart (`tools/record-test/`).
 
-**Count honestly**
-- Say what is counted: records or answers, tokens written or the last context. The harness's "tokens" of a run is the last context.
-- Give the size of the sample, and the result without its worst day.
+**Count honestly:** say what is counted, records or answers, tokens written or the last context. Give the sample's size, and the result without its worst day.
 
-**Leave behind**
-- a folder with `REPORT.md`: the question, the answer, the limits;
-- the marks, and the script that counts from them, so that each number can be made again;
-- a script that a second study would need, in the skill's `scripts/`. Four studies left theirs in scratch;
-- one line in INDEX for the study.
+**Leave behind:** `REPORT.md`, the marks and the script that counts from them, in the study's folder; a script that a second study would need, in the skill's `scripts/`; one line in INDEX. Quote little, and nothing of health, home or others.
