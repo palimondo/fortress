@@ -1,7 +1,7 @@
 component GetterNamedNakedRefusedWalk
 export Executable
 
-(* A getter or a setter that a trait, an object or an object expression declares or inherits, an inherited abstract field's too, shadows in the body a name of an enclosing scope: a top-level variable or function, with written static arguments too, a size parameter of the type, or a local variable around an object expression. It is named through a receiver only, so a naked reference there is refused, also where nothing else has the name (basic/declarations.tex, section "Reach and Scope of Declarations"; basic/traits.tex, section "Method Declarations"). *)
+(* A getter or a setter that a trait, an object or an object expression declares or inherits, an inherited abstract field's too, shadows in the body a name of an enclosing scope: a top-level variable or function, with written static arguments too, or a local variable around an object expression. It is named through a receiver only, so a naked reference there is refused, also where nothing else has the name (basic/declarations.tex, section "Reach and Scope of Declarations"; basic/traits.tex, section "Method Declarations"). *)
 
 v: ZZ32 = 7
 f(x: ZZ32): ZZ32 = x + 100
@@ -30,10 +30,6 @@ object O
   inObjectExpression(): Object = object
       inner(): ZZ32 = v
     end
-end
-
-object Sized[\nat n\]
-  getter n(): ZZ32 = n
 end
 
 aroundObjectExpression(): Object = do

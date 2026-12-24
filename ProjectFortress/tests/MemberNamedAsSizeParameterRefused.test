@@ -1,0 +1,1 @@
+load_exception_matches=(?s)(?=(.*Member [a-eg] is already declared at [^\\n]*SizeParameterRefused\\.fss:\\d+:\\d+(-\\d+)?, as a static parameter of its type\\.){6})(?=.*Refused\\.fss:5:32[-:0-9]*\\s+Member a is already declared at [^\\n]*Refused\\.fss:5:28,)(?=.*Member b is)(?=.*Member c is)(?=.*Member d is)(?=.*Member e is).*Member g is.*

@@ -196,6 +196,7 @@ tests/MappedArrayReverseWalk.fss	one
 tests/MatrixProductLeafWalk.fss	one
 tests/MaybeIsNothingWalk.fss	one
 tests/MeetRuleOverlapRefused.fss	one
+tests/MemberNamedAsSizeParameterRefused.fss	one
 tests/MethodStaticArgCases.fss	one
 tests/MethodStaticArgDeclaredDomain.fss	one
 tests/MethodStaticArgInference.fss	one
