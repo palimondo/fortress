@@ -1,0 +1,7 @@
+{"type":"launched","inputSha256":"392c60430c40cbcb47b9e4f8c6c888e8b796f58183a93e88c18cf868bbe26c59"}
+{"type":"started","key":"v2:a01e86c3b70580a9d9594c1ab5943fdf0a6b0e5fc9b9e1912db1ce76bbec7ded","agentId":"ac18a956b6b8d9d7f","label":"cuts: the mistakes","phase":"Cut"}
+{"type":"started","key":"v2:9ea7cb1d9d020d2bc59e1386f96c30e02caa900e2b36d82b9fa8d29c3e44adce","agentId":"ae4095a4d1fa49ba7","label":"known answer: the mistakes","phase":"Cut"}
+{"type":"started","key":"v2:66f1136700a8993f9302eab5315ce2a4935bc6da5a71de8bfe8eb10ce86859ee","agentId":"af57356cf7ecd4345","label":"cuts: what we agreed and what became of it","phase":"Cut"}
+{"type":"started","key":"v2:576bb3e0a182f08e2121dadafe6a89b5d1c01625086e6f20d52c79bf5c770962","agentId":"a34fdc452fb37f906","label":"known answer: what we agreed and what became of it","phase":"Cut"}
+{"type":"started","key":"v2:74c2ca22f8cd7a1e524c370759d0896d3a56120ca2558942c393956863e21efc","agentId":"a46eab97d115835d1","label":"cuts: how the curator works","phase":"Cut"}
+{"type":"started","key":"v2:32d6b4a692131487d0f5542ea5ed7a859f50ecf2ece5045c59563dc6096a17ac","agentId":"abab569b6532bddd6","label":"known answer: how the curator works","phase":"Cut"}
