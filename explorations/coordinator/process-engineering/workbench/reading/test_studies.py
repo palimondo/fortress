@@ -13,7 +13,7 @@ def quiet(f,*a,**k):
 class Made:
     """In place of Sessions: an answer for each label, held against the job's own check."""
     def __init__(self,answer): self.answer,self.seen=answer,[]
-    def ask(self,jobs):
+    def ask(self,jobs,row=None):
         out=[]
         for j in jobs:
             self.seen.append(j); v,e=j.check(json.dumps(self.answer(j)))
@@ -79,6 +79,7 @@ class Studies(unittest.TestCase):
                 step=j.label.split(':')[0]
                 if step.startswith('grade') or step=='revise': continue
                 told=[i for i,w in back.items() if w+':' in j.prompt and not (step.startswith('guess') and own[i] not in j.prompt)]; self.assertFalse(told,j.label+' is given a word that was kept back')
+                mine=[x['context'] for k in 'AB' for x in cut[k] if own[x['id']] in j.prompt] if step.startswith('guess') else []; self.assertEqual(len(mine),len(set(mine)),j.label+' holds two moments of one context')
             self.assertEqual({c for k in 'AB' for x in cut[k] for c in [x['context']]}&{x['context'] for x in cut['open']},set(),'a context goes whole to one side')
             # ---- the key of a trial
             c=L[0]['id']; H=T.his(T.ctx(out,c)); k=lambda n,kind,*m,**w:{'n':n,'context':c,'kind':kind,'messages':[H[i]['id'] for i in m],'at':[],'find':'f','strength':'A','ground':'record','source':'s','shown':True,**w}; open(d+'/key','w').write('\n'.join(map(json.dumps,[k('M1','mistake',0,4),k('M2','mistake',0),k('M3','mistake',7),k('M4','mistake',5,shown=False),k('D1','decision',6),{'kind':'context','context':c},{'kind':'context','context':L[1]['id']}])))

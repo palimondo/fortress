@@ -12,7 +12,7 @@ Every call is a line of OUT/log.tsv. "python3 -I sessions.py OUT" prints the tok
 """
 import collections,concurrent.futures,datetime,hashlib,json,os,re,signal,subprocess,sys,threading,time,uuid
 Job=collections.namedtuple('Job','label role prompt check')
-COLUMNS=('time','label','model','effort','session','new','cached','output','seconds','state')
+COLUMNS=('time','label','model','effort','session','new','cached','output','seconds','state','dollars')
 def object_in(text):
     """The JSON object or list of an answer, also inside a fence or between a few words."""
     m=re.search(r'[{\[]',text)
@@ -47,7 +47,7 @@ class Sessions:
         try: r=json.loads(said); r=r[-1] if isinstance(r,list) else r
         except ValueError: r={'is_error':True,'result':(said+err)[-500:]}
         u=r.get('usage') or {}; good=not r.get('is_error') and p.returncode==0 and bool(str(r.get('result') or '').strip()); row=(datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),label,role[0],role[1],session,
-            (u.get('input_tokens') or 0)+(u.get('cache_creation_input_tokens') or 0),u.get('cache_read_input_tokens') or 0,u.get('output_tokens') or 0,round(time.time()-began),'asked again' if again and good else 'answered' if good else 'failed: '+' '.join(str(r.get('result') or err)[:160].split()))
+            (u.get('input_tokens') or 0)+(u.get('cache_creation_input_tokens') or 0),u.get('cache_read_input_tokens') or 0,u.get('output_tokens') or 0,round(time.time()-began),'asked again' if again and good else 'answered' if good else 'failed: '+' '.join(str(r.get('result') or err)[:160].split()),round(r.get('total_cost_usd') or 0,4))
         with self.lock:
             with open(self.out+'/log.tsv','a') as f: f.write('\t'.join(map(str,row))+'\n')
         return str(r.get('result') or ''),good
@@ -74,13 +74,18 @@ class Sessions:
         with open(path+'.tmp','w') as f: json.dump(state,f,ensure_ascii=False)
         os.replace(path+'.tmp',path); print('%s: %s'%(job.label,'; '.join(faults[:3]) if faults else 'done'),file=sys.stderr)
         return None if faults else value
-    def ask(self,jobs):
-        with concurrent.futures.ThreadPoolExecutor(self.lanes) as pool: got=list(pool.map(self.one,jobs))
+    def ask(self,jobs,row=None):
+        """row(job): jobs with the same value go one after the other. Two efforts of one model that get the same text do so, and the
+        second reads the text from the cache."""
+        rows=collections.OrderedDict()
+        for n,j in enumerate(jobs): rows.setdefault(row(j) if row else n,[]).append(n)
+        with concurrent.futures.ThreadPoolExecutor(self.lanes) as pool: got=dict(x for g in pool.map(lambda L:[(n,self.one(jobs[n])) for n in L],rows.values()) for x in g)
+        got=[got[n] for n in range(len(jobs))]
         if self.lost>=3: print('three sessions in a row gave no answer, so no new one was started; the same command goes on from here',file=sys.stderr)
         return got
 def spent(out):
     T=collections.OrderedDict()
     for l in open(out+'/log.tsv'):
-        r=dict(zip(COLUMNS,l.rstrip('\n').split('\t'))); t=T.setdefault((r['label'].split(':')[0],r['model'],r['effort']),collections.Counter()); t.update(calls=1,again=r['state']=='asked again',failed=r['state'].startswith('failed'),new=int(r['new']),cached=int(r['cached']),output=int(r['output']))
-    for (step,m,e),t in list(T.items())+[(('all','',''),sum(T.values(),collections.Counter()))]: print('%-12s %-7s %-7s %4d calls, %d of them asked again, %d failed; %9d new, %8d output, together %9d; %d from the cache'%(step,m,e,t['calls'],t['again'],t['failed'],t['new'],t['output'],t['new']+t['output'],t['cached']))
+        r=dict(zip(COLUMNS,l.rstrip('\n').split('\t'))); t=T.setdefault((r['label'].split(':')[0],r['model'],r['effort']),collections.Counter()); t.update(calls=1,again=r['state']=='asked again',failed=r['state'].startswith('failed'),new=int(r['new']),cached=int(r['cached']),output=int(r['output']),cents=round(100*float(r.get('dollars') or 0),2))
+    for (step,m,e),t in list(T.items())+[(('all','',''),sum(T.values(),collections.Counter()))]: print('%-12s %-7s %-7s %4d calls, %d of them asked again, %d failed; %9d new, %8d output, together %9d; %d from the cache; $%.2f'%(step,m,e,t['calls'],t['again'],t['failed'],t['new'],t['output'],t['new']+t['output'],t['cached'],t['cents']/100))
 if __name__=='__main__': spent(sys.argv[1]) if len(sys.argv)==2 else print(__doc__)

@@ -17,7 +17,7 @@ lenses.py beside it says what a lens is. OUT is a run's own folder, outside the 
   count OUT [REMEDIES]         the rates of each kind by the state in which the coordinator answered, and how near the missing
                                knowledge was; before and after each remedy (a .json or a folder of them), and whether its rule was in hand
   held OUT                     the lines "For analysis" of the held list, one a line, with a number
-  episodes OUT A B OPEN        cuts questions.json into passages and keeps whole contexts back for the tests A and B
+  episodes OUT A B OPEN        cuts questions.json into passages and keeps whole contexts back for the tests A and B, one message a moment
   settle OUT                   causes.json with the verdicts of attacks/<KIND>.words.json and .numbers.json, and what both left
   put OUT STAGE BY [again]     what a finished stage found, as lenses in the base of the run:
                                  read    reading-<model>-<effort> of each reader; failures and questions, what the checker kept
@@ -80,6 +80,9 @@ def part(c,rows,blind=False,mine=(3000,800),rest=(1300,500)):
 
 # ---- the reading ----
 OK={'strength':('A','B'),'who':('coordinator','curator','garbled words','platform')}
+def short(x):
+    """A quote of more than 30 words is cut by the script: to ask a reader again for it cost 23,000 tokens in the pilot."""
+    w=str(x.get('quote','')).split(); x['quote']=' '.join(w[:30]); return x['quote']
 def fields(c,d,only=None):
     """The entries of a reader's file with their ids made whole, and what is wrong with them."""
     e=[]
@@ -89,9 +92,8 @@ def fields(c,d,only=None):
             if not m: e.append('%s: no message %s of the curator in this context'%(t,x.get('id'))); continue
             x['id']=m['id']
             if name=='turns': continue
-            q=str(x.get('quote',''))
+            q=short(x)
             if not exact(m['text'],q): e.append('%s, %s: the quote is not word for word in the message'%(t,m['id']))
-            elif len(q.split())>30: e.append('%s, %s: a quote has at most 30 words'%(t,m['id']))
             if name=='questions': continue
             for k in OK:
                 if x.get(k) not in OK[k]: e.append('%s: %s is one of %s'%(t,k,OK[k]))
@@ -284,7 +286,8 @@ def episodes(out,a,b,o):
         if l and l['context']==q['context'] and W.seconds(q['ts'])-W.seconds(l['end'])<=2400 and len(l['messages'])<4: l['messages'].append(q['message']); l['end']=q['ts']
         else: E.append({'id':'e%03d'%(len(E)+1),'context':q['context'],'messages':[q['message']],'end':q['ts']})
     group={x:('open','A','open','B')[i%4] for i,x in enumerate(dict.fromkeys(e['context'] for e in E))}; res={'open':[],'A':[],'B':[]}; left={}
-    for e in E: res[group[e['context']]].append(e)
+    for e in E:         # for a test, each message is a moment of its own: what followed it answers words that a guesser has not seen
+        k=group[e['context']]; res[k]+=[e] if k=='open' else [dict(e,id=e['id']+'abcd'[n],messages=[m]) for n,m in enumerate(e['messages'])]
     for k,cap in (('A',int(a)),('B',int(b)),('open',int(o))):
         L=sorted(res[k],key=lambda e:H(e['messages'][0])); left[k]=max(0,len(L)-cap); res[k]=sorted(L[:cap],key=lambda e:e['id'])
         for e in res[k]:
@@ -293,7 +296,8 @@ def episodes(out,a,b,o):
             if k=='open': open(f"{out}/open/{e['id']}.txt",'w').write(part(c,turn_rows(c,M[max(0,s-2)],e['messages'][-1]),True,rest=(1600,600)))
             else:
                 z=next(n for n,r in enumerate(S) if r['id']==M[s] and r['kind']=='curator'); y=next(n for n,r in enumerate(S) if r['id']==M[max(0,s-3)] and r['kind']=='curator') if s else 0
-                open(f"{out}/situations/{e['id']}.txt",'w').write(part(c,S[y:z],True,rest=(1600,600))); open(f"{out}/kept-back/{e['id']}.txt",'w').write('\n'.join('%s\n'%cut(r['text'],3000,800) for r in his(c) if r['id'] in e['messages']))
+                q=re.match(r'\s*((?:>.*(?:\n|$))+)',S[z]['text'])          # the lines that they answer; without them, one would have to hit the passage first
+                open(f"{out}/situations/{e['id']}.txt",'w').write(part(c,S[y:z],True,rest=(1600,600))+("\nTHE CURATOR NOW QUOTES THESE LINES OF THE COORDINATOR'S, AND THEN WRITES:\n"+cut(q[1],1500,500) if q else '')); open(f"{out}/kept-back/{e['id']}.txt",'w').write('\n'.join('%s\n'%cut(r['text'],3000,800) for r in his(c) if r['id'] in e['messages']))
     jd(res,out+'/episodes.json'); print(json.dumps({**{k:[e['id'] for e in v] for k,v in res.items()},'left_out':left}))
 def where(out,x):
     """The message of an entry of Understudy, by its id, in whichever context it stands."""
@@ -306,8 +310,7 @@ def quote_faults(out,L):
         r=where(out,x.get('id'))[1] if isinstance(x,dict) else None
         if not r: e.append('entry %d: no message %s of the curator'%(n,x.get('id') if isinstance(x,dict) else x)); continue
         x['id']=r['id']
-        if not exact(r['text'],str(x.get('quote',''))): e.append('entry %d, %s: the quote is not word for word in the message'%(n,x['id']))
-        elif len(x['quote'].split())>30: e.append('entry %d: a quote has at most 30 words'%n)
+        if not exact(r['text'],short(x)): e.append('entry %d, %s: the quote is not word for word in the message'%(n,x['id']))
         if not str(x.get('asks','')).strip(): e.append('entry %d: asks is empty'%n)
     return e
 
