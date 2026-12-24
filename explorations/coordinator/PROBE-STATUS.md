@@ -10,10 +10,10 @@ The curator, 2026-12-24: send a push notification (the PushNotification tool) wh
 
 | branch | pieces | state | brings | leaves open |
 |---|---|---|---|---|
-| `probe/entry` | probe 1; 2, 3, design of 9 | running since 13:50 UTC; piece 2 committed and pushed 14:32 | | |
-| `probe/class-plan` | probe 2; design of 10 | running since 13:50 UTC; the comparing patch committed and pushed 14:54 | | |
-| `probe/native-node` | probe 5; 7, design of 16 | running since 13:50 UTC | | |
-| `probe/tree-check` | probe 6; the check that counts, the causes for 13 | running since 13:50 UTC | | |
+| `probe/entry` | probe 1; 2, 3, design of 9 | running since 13:50 UTC; pieces 2 and 3 committed and pushed (14:32, 15:44), the design of 9 is open | | |
+| `probe/class-plan` | probe 2; design of 10 | running since 13:50 UTC; the comparing patch pushed, main merged; the design is open | | |
+| `probe/native-node` | probe 5; 7, design of 16 | running since 13:50 UTC; piece 7 committed 15:23, main merged, its proof runs | | |
+| `probe/tree-check` | probe 6; the check that counts, the causes for 13 | running since 13:50 UTC; piece 6 committed 15:42, main merged, the final count runs | | |
 | `probe/place-and-form` | probe 4; design of 14 | waiting for `probe/entry` | | |
 | `probe/one-evaluator` | 4 | waiting for a lane | | |
 | `probe/runtime-alone` | 5 | waiting for a lane | | |
