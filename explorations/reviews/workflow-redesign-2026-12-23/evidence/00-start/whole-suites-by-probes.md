@@ -55,4 +55,4 @@ O5.6 | 9 | 1 | 2 | 4 | 2
 - 12-23 04:04:55: "Briefs written by Opus 5.6! A regression in model behavior nonetheless. Not a workers fault, of their own initiative. Yours as coordinator."
 Found no other message of theirs on probes and suites.
 
-Defect seen: curator-profile/show.py misses typed lines serialized `[{"text":…,"type":"text"}]` (its `_skip`), e.g. 12-22 13:49:11.
+Defect seen: curator-profile/show.py misses typed lines serialized `[{"text":…,"type":"text"}]` (its `_skip`), e.g. 12-22 13:49:11. [Remark, 2026-12-24: repaired.]

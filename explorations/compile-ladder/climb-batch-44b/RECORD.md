@@ -32,6 +32,8 @@ The record's commits: `35f1b16e1f` (new rows), `6bd036efc4` (rows rewritten), `0
 
 **The repair for the review,** ruled by `JUDGE-review.md`, after the gate's first run: `f54c946765`, the code generator reads a type's members, and the declarations among which its class dispatches, with the bounds of the type's own clauses; and `6a6a4717b7`, two expected failures with their rows. `REPAIR-review.md` says what was done and why. The code that the second gate tests is `6a6a4717b7`'s.
 
+**The repair for the gate,** ruled by `JUDGE-gate.md`, after the second gate, whose one red line was `tests/XXXWhereVariableObjectWalk.fss` compiled: `7f970db527`, a dotted call on a value of a type variable whose bound names a `where`-clause variable goes to the bound's nearest supertype that a class has, else to the variable's own class; and `1a0e96e513`, two rows with the second one's expected failure. `REPAIR-gate.md` says what was done, and where a run on the base departs from the ruling. The code that the third gate tests is `1a0e96e513`'s.
+
 ## What ran on the merged tree
 
 By the gather, on `f69391cc7b`, built with both libraries; nothing of it was run again. The commit after it adds one test only.
@@ -102,6 +104,8 @@ On `23f5436ec4`'s code, against the prelude, in a private caches folder copied f
 M's record gave the last one as a note to R-878. It is another gap than walk's, with a cause of its own, so it is a row. NEW-M-1 was mended by M's skeptic, and NEW-E-3 is R-1227: neither has a row of its own.
 
 By the repair for the review, both in section 5, on the code generator's line, both without an error and on the base too: R-1740, an object runs a method that its later supertrait has replaced, inherited through its conditional parent; and R-1741, a closed trait's dotted method runs in place of the overload of the generic type that its clause lists.
+
+By the repair for the gate, both in section 12, on the code generator's line, and both dead on the base too: R-1742, a generic method that only a trait at a `where`-clause variable declares, called on a value of a type variable, now refused by the code generator; and R-1743, a call whose static argument is a variable of the type's own `where` clause. R-1238 has a note.
 
 **Closed,** by the rung's commit: P, R-917, R-1080, R-1166, R-1459, R-1679. A, R-340, R-1604, R-1608, R-1609, R-1620. F, R-1638, R-1640, R-1641. Z, R-1631, R-1632, and R-1633, which needs `f69391cc7b` too. G, R-1067, R-1070, R-1602, R-1603, R-1637, R-1645, R-1678, R-1686. W, R-1514, R-1648, R-1650, R-1651, R-1652. M, R-1495, R-1592. E, R-1605, R-1606, R-1656, R-1657. B, R-1654, R-1676, R-1677, R-1681. K, R-1468. And R-1570, which climb batch 42d's `d71d781371` had fixed: M's test holds it now.
 
@@ -248,6 +252,8 @@ explorations/coordinator/review-queue.md:734:value of an atomic expression, wait
 
 **By the repair for the review:** F-255, F-392, retitled, and F-490 in their text, and the cited lines of F-354, F-444, F-456, F-492, F-502, F-503, F-558, F-561, F-563 and F-603.
 
+**By the repair for the gate:** F-392 in its text, and the cited line of F-456.
+
 **POSITIONS:** P-165 and P-173 take the answers to review-queue items 714 and 713, in the words that `CLIMB-BATCH-44.md`, section B, gives the record's writer, and lose what the tree no longer does (R-1661, R-1628, R-1017, closed by climb batch 43). P-209 says that `=` between two of the library's numbers is no part of its exception.
 
 **Sentences of my own, and the question that keeps each** (would a worker act otherwise without it, or misread another; or is it the evidence):
@@ -259,6 +265,7 @@ explorations/coordinator/review-queue.md:734:value of an atomic expression, wait
 | F-138 | "as for every operation of two arguments" | the example, `DIVREM`, is no longer refused |
 | F-378 | A pointer to F-636 | the rule of the call stands there |
 | F-392 | Where it finds no bound with the method, it refuses the call and does not guess | a worker would add a fallback, where the refusal shows a bound that is missing |
+| F-392 | A bound that names a `where`-clause variable is a type that no class has, and where the call goes then | a worker would cast to the bound, as rung G did, and the program would die |
 | F-490 | Every comparison of the declarations that one type holds reads its parameters at the bounds in scope | by the plain oracle such a program compiles and never ends |
 | F-421 | `QQ` declares its own `CMP` too | the same fault in another trait |
 | F-435 | Unless a method whose receiver is below both holds their overlap | without it the refusal reads as one of every such pair |
