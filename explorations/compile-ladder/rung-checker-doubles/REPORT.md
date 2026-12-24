@@ -120,7 +120,7 @@ It ran on the build of `3e09c34f8f`, the last commit that touches the compiler.
 - Static arguments that are not as many as the parameters: `whereHolds` let the coercion apply, `unmetCondition` read the condition as open. The arguments come from the inference over the same declaration, one for each parameter, so this does not occur.
 - At a constructor `unmetCondition` did not look at the conditions around. It still leaves an open condition to the instance; it only looks first.
 
-A third difference is before the two functions, in what they are given: a call binds the variables of its declaration's `where` clause, and a coercion does not. Section 6 has it.
+One more difference lies before the two functions, in what they are given: a call binds the variables of its declaration's `where` clause, and a coercion does not. Section 6 has it.
 
 **Step 2.** None: the audit above. The index asks whether the method's name is that of any static parameter, and the text test asked for an `opr` one; but a type or size parameter cannot have an operator's name, 'ADD is not a valid static prameter name.' (`trait Tr[\nat ADD\]`).
 
@@ -136,7 +136,7 @@ The same holds for a program of my own with two `opr` parameters at one type, an
 
 ## 6. Defects met on the way
 
-Both are about a coercion's `where` clause, stood on the base, and are not repaired here: each needs the arrow of a coercion to carry the clause as a function's does (`STypesUtil.makeArrowFromFunctional`, whose `declWhere` has no case for a `Coercion`), which is more than a double.
+Both are about a coercion's `where` clause. Both stood on the base, and neither is repaired here: each needs the arrow of a coercion to carry the clause as a function's does (`STypesUtil.makeArrowFromFunctional`, whose `declWhere` has no case for a `Coercion`), which is more than a double.
 
 - **A constraint `U extends Shape` in a coercion's `where` clause is not read.** `v: Word = Tag[\Octet\](5)` compiles for `coerce[\U\](x: Tag[\U\]) where { U extends Shape }` and prints 5, though `Octet` is no `Shape`; written as a bound, `coerce[\U extends Shape\]`, it is refused. `NEW-D-1`; the program is `programs/CoercionWhereBound.fss` beside this report.
 - **A coercion whose size condition names a variable of its own `where` clause never applies.** `coerce[\U\](x: Tag[\U\]) where [\nat n\] { U extends {X[\n\]}, n >= 1 }` is refused at `n = 1`, where a function under the same clause is accepted. `NEW-D-2`; `compiler_tests/XXXCoercionWhereVariableCondition.test`.
