@@ -2445,7 +2445,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes, St
         generalizedCastTo(mv, cast_to, true);
     }
     public static void generalizedCastTo(MethodVisitor mv, String cast_to, boolean from_object) {
-        if (cast_to.startsWith(Naming.UNION_OX)) {
+        if (cast_to.startsWith(Naming.UNION_OX) || cast_to.startsWith(Naming.INTERSECTION_OX)) {
             // do nothing, it will be erased!
         } else if (cast_to.startsWith(Naming.TUPLE_OX)) {
             List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
