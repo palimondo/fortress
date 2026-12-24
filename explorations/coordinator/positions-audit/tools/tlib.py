@@ -48,7 +48,7 @@ REPO = '/home/user/fortress'
 SHOW_DIR = REPO + '/explorations/coordinator/curator-profile'
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, 'cache')
-INDEX_VERSION = 1
+INDEX_VERSION = 2       # 2: show.py's test of a line no longer rests on the order of a record's keys
 
 sys.dont_write_bytecode = True          # import show.py without writing into the repository
 sys.path.insert(0, SHOW_DIR)

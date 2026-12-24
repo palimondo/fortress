@@ -33,6 +33,8 @@ Sessions created from `blinded-fable` back up to `transcripts-blinded`. `transcr
 
 ## Reading another session's transcript
 
+For what the curator and a coordinating session said and did, run the `coordinator` skill's `scripts/workbench.py`. It joins the live transcripts, both branches and the split files, and leaves out all that the curator did not write. Its header gives the calls. For anything else, such as what a tool printed, read the raw transcript as follows.
+
 Any session reads another's from the backup branches, with no switch or clone. `<b>` is `transcripts` or `transcripts-blinded`:
 
     git fetch origin transcripts transcripts-blinded

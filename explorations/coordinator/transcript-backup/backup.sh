@@ -7,9 +7,10 @@
 #                    already at work, starts one in the background; returns at
 #                    once, always with status 0.
 #   backup.sh --run  (the runner) makes one pass per request until none is
-#                    left: backup_transcripts.py, commit, push, gc. Silent;
-#                    one line per pass in .backup.log. Run by hand, it waits
-#                    for any runner at work, then makes a pass.
+#                    left: backup_transcripts.py, commit, push, gc, then the
+#                    workbench's step (below). Silent; one line per pass in
+#                    .backup.log. Run by hand, it waits for any runner at
+#                    work, then makes a pass.
 #
 # Layout assumption: this script lives in <worktree>/scripts/ where
 # <worktree> is a git worktree checked out to the orphan branch
@@ -21,6 +22,8 @@
 #   .backup.lock     flock(1) lock, held by the runner for as long as it runs
 #   .backup.pending  a request that no pass has taken up yet
 #   .backup.state    backup_transcripts.py's record of what it last read/wrote
+#   .backup.workbench      workbench.py's mark of its last run
+#   .backup.workbench.log  one line per step of the workbench
 #   .backup.log      one line per pass, after one for each old snapshot that
 #                    the pass kept beside the new one; the last 200 are kept
 #
@@ -133,6 +136,29 @@ pass() {
     "copier_rc=$rc commit=$commit ahead=$ahead push=$push"
 }
 
+# The step behind the backup: brings workbench/, the base that the studies of
+# the conversation read, up to date from the snapshot that was just pushed, and
+# pushes it in a commit of its own. It runs as a process of its own, under the
+# runner's lock, since two writers at one index block each other. Nothing here
+# reads how it ends: it stops after 90 s, and what it did shows in a log of its
+# own, .backup.workbench.log, so that the last line of .backup.log stays the
+# backup's. Its script is the coordinator skill's, in the main checkout.
+WORKBENCH="${WORKBENCH_SCRIPT:-/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py}"
+if [ "${1:-}" = --run ] && [ "${2:-}" = --workbench ]; then
+  t0=$(now_ms)
+  said=$(nice -n 10 python3 "$WORKBENCH" --write "$WT" 2>&1 | tail -n 1)
+  commit=none push=none
+  git add -A workbench/ && ! git diff --cached --quiet -- workbench/ && {
+    commit=failed
+    git commit -q -m "Workbench $(date -u +%Y-%m-%dT%H:%M:%SZ)" -- workbench/ && commit=$(git rev-parse --short HEAD)
+    push=failed
+    git push origin HEAD && push=ok
+  }
+  LOG="$WT/.backup.workbench.log"
+  log "ms=$(($(now_ms) - t0)) commit=$commit push=$push ${said:0:300}"
+  exit 0
+fi
+
 # Hold the lock: inherited from the hook that started this runner, or, run
 # by hand, taken here once any runner at work has finished.
 if ! [ /proc/$$/fd/9 -ef "$LOCK" ]; then
@@ -144,6 +170,7 @@ while :; do
   while [ -e "$PENDING" ]; do
     rm -f "$PENDING"
     pass 9>&-
+    [ -e "$PENDING" ] || timeout -k 5 90 "$WT/scripts/backup.sh" --run --workbench 9>&- || :
   done
   flock -u 9
   # A hook that found the lock held left its request for this runner.
