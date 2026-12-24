@@ -25,9 +25,9 @@
 <p id="p-03201e20" class="nb">Our tandem release of a specification and matching interpreter was a major milestone for the project. Our reference implementation has been evolving gradually, in parallel with the evolution of the language specification and the development of the core libraries. In order to synchronize the specification with the implementation, it was necessary both to add features to the implementation and to drop features from the specification. All Fortress source code appearing in the specification has been tested by executing it with the open source Fortress implementation. Moreover, all code has been rendered automatically with the tool <em>Fortify</em>, also included with the standard Fortress distribution. Fortify is an open source tool for converting Fortress source code to LaTeX.</p>
 <p id="p-c808bd49" class="nb">Since the release, we have incrementally added back features taken out of the specification as they have been implemented. In particular, we have been building a Fortress compiler with a static type checker and various static constraints checker. We also made considerable amount of modification and evolution of the language design.</p>
 <p id="p-ef3315fa" class="nb">This specification is a working draft; it is meant to include all language features included in the Fortress Language Specification, Version 1.0<span class="m">β</span> (perhaps with additional modification and evolution of their design) and any language changes since then. This version of the specification is not yet for a release; it may include wild ideas that require additional research before they can be implemented reliably. This specification includes descriptions of unimplemented features in boxes at the beginning of sections, and informal comments and notes in boxes in the margin.</p>
-<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-supported">Section I.1.53</a><!--nc--></span></p>
+<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-supported">Section I.1.58</a><!--nc--></span></p>
 <p id="p-8e32e2d3" class="nb">The first sentence of this paragraph had lost words after “perhaps with additional”. They are restored from the preface of the Fortress Language Specification, Version 1.0.</p></aside>
-<p id="p-033235cb" class="nb rv">In 2026 the Fortress revival revised this working draft where a decision taken for the implementation it is completing would otherwise leave the text and the implementation in disagreement. The first such revision states the type group’s rule that no type is a subtype of two different instantiations of one parameterized trait, which the compiled type checker enforces for type arguments and numerals, with the exceptions <a class="xref" href="spec-changes.html">Appendix I</a><!--nc--> names, and this draft had not stated, and rewrites the examples that the rule refuses. Each revised passage carries a box headed “Revised by the 2026 revival”; <a class="xref" href="spec-changes.html">Appendix I</a><!--nc--> lists every change with its reason, the original text, and the alternative not taken.</p></div>
+<p id="p-033235cb" class="nb rv">In 2026 the Fortress revival revised this working draft where a decision taken for the implementation it is completing would otherwise leave the text and the implementation in disagreement. The first such revision states the type group’s rule that no type is a subtype of two different instantiations of one parameterized trait, which their compiled type checker enforces and this draft had not stated, and rewrites the examples that the rule refuses. Each revised passage carries a box headed “Revised by the 2026 revival”; <a class="xref" href="spec-changes.html">Appendix I</a><!--nc--> lists every change with its reason, the original text, and the alternative not taken.</p></div>
 <div class="fig"><p id="p-7520c395" class="nb">The not-yet-supported features include:</p>
 <ul>
 <li><p id="p-f85a28b6" class="nb">widening coercion</p></li>
@@ -37,7 +37,7 @@
 <li><p id="p-d771cca4" class="nb">definite assignment check</p></li>
 <li><p id="p-117eba6d" class="nb">keyword parameters; varargs parameters in compiled code and in the parameters of an object</p></li>
 <li><p id="p-286263e0" class="nb">varargs expressions</p></li>
-<li><p id="p-1dd7bb53" class="nb">some modifiers (<span class="m"><span class="kw">override</span></span> in compiled code, <span class="m"><span class="kw">io</span></span>, <span class="m"><span class="kw">atomic</span></span> on a function, ...)</p></li>
+<li><p id="p-30dfff4e" class="nb">some modifiers (<span class="m"><span class="kw">override</span></span> in compiled code where a static parameter is involved, <span class="m"><span class="kw">io</span></span>, <span class="m"><span class="kw">atomic</span></span> on a function, ...)</p></li>
 <li><p id="p-eee6390e" class="nb">qualified names</p></li>
 <li><p id="p-9e38f2ec" class="nb">identifiers in which a digit follows an underscore</p></li>
 <li><p id="p-d8952bed" class="nb">ASCII conversion other than of names</p></li>
@@ -50,13 +50,12 @@
 <li><p id="p-74808af9" class="nb">thread fairness guarantee</p></li>
 <li><p id="p-0f438878" class="nb">distributions</p></li>
 <li><p id="p-69a8da93" class="nb">matrix unpasting</p></li>
-<li><p id="p-01e01f26" class="nb"><span class="m"><span class="kw">bool</span></span>, <span class="m"><span class="kw">dim</span></span> and <span class="m"><span class="kw">unit</span></span> static parameters; <span class="m"><span class="kw">opr</span></span> static parameters in compiled code</p></li>
+<li><p id="p-6ac55f04" class="nb"><span class="m"><span class="kw">bool</span></span>, <span class="m"><span class="kw">dim</span></span> and <span class="m"><span class="kw">unit</span></span> static parameters; under the interpreter, an <span class="m"><span class="kw">opr</span></span> static parameter that names an operator method of its own object</p></li>
 <li><p id="p-916aebbe" class="nb">dimensions and units</p></li>
 <li><p id="p-9dd3503b" class="nb">tests with generators, and properties</p></li>
-<li><p id="p-11643d2e" class="nb">type aliases</p></li>
-<li><p id="p-b88ada5c" class="nb"><span class="m"><span class="kw">where</span></span> clauses other than conditional extension, a condition on static parameters and a type variable in a <span class="m"><span class="kw">comprises</span></span> clause; the check of a condition when a program runs</p></li>
+<li><p id="p-f8acb0aa" class="nb"><span class="m"><span class="kw">where</span></span> clauses other than conditional extension, a condition on static parameters and a type variable in a <span class="m"><span class="kw">comprises</span></span> clause; the check of a condition other than a size condition when a program runs</p></li>
 <li><p id="p-1b0a5ff6" class="nb">abstract function declarations at the top level</p></li>
-<li><p id="p-ae1019af" class="nb">checked exceptions, deferred exceptions, and chained exceptions</p></li>
+<li><p id="p-44d88d8c" class="nb">checked exceptions and chained exceptions; in compiled code, deferred exceptions</p></li>
 <li><p id="p-711d8b79" class="nb">contract checking, other than of a function’s contract under the interpreter</p></li>
 <li><p id="p-3618187d" class="nb">static expressions beyond the folding of numerals and of string literals, static range types, and some range operations</p></li>
 <li><p id="p-21dd2794" class="nb">some types (<span class="m"><span class="ty">HeapSequence</span></span>, <span class="m"><span class="ty">LinearSequence</span></span>, <span class="m">ℕ</span>, and in compiled code <span class="m">ℚ</span>, ...)</p></li>
@@ -67,8 +66,8 @@
 <li><p id="p-06ca74dc" class="nb">import API names</p></li>
 <li><p id="p-5653c17f" class="nb">components linking, other than the joining of a compiled component with the components that implement the APIs that it imports</p></li>
 </ul>
-<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-supported">Section I.1.53</a><!--nc--></span></p>
-<p id="p-abd7f0fe" class="nb">The list is brought in line with the implementation in the revival’s repository. An item that works in part now names the part that does not, and an item that does not work stands as it was. The Working Draft’s list is in <a class="xref" href="spec-changes.html#sec-revival-supported">Section I.1.53</a><!--nc-->.</p></aside></div>
+<aside class="revision"><p class="label">Revised by the 2026 revival <span class="see">see <a class="xref" href="spec-changes.html#sec-revival-supported">Section I.1.58</a><!--nc--></span></p>
+<p id="p-83bf58b9" class="nb">The list is brought in line with the implementation in the revival’s repository. An item that works in part now names the part that does not, and an item that does not work stands as it was. The Working Draft’s list is in <a class="xref" href="spec-changes.html#sec-revival-supported">Section I.1.58</a><!--nc-->.</p></aside></div>
 </section>
 <nav class="pager" aria-label="Chapters"><span></span><a class="next" href="intro.html"><span>Next</span> 1. Introduction</a></nav>
 <footer class="colophon">Converted from <code>Specification/fortress/preamble.tex</code> of the revival’s repository. The text is the working draft of the specification as the revival revises it. <a href="../editions.html">The editions</a>.</footer>
