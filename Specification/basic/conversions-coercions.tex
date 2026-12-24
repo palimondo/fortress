@@ -143,9 +143,23 @@ into the type of its parameter there.
 So of \EXP{f(a\COLON\mathbb{Z}64, b\COLON\mathbb{Z}64)} and
 \EXP{f(a\COLON\mathbb{Z}64, b\COLON\mathbb{Z}32)}, the call \EXP{f(n, 7)} for an
 \VAR{n} of type \EXP{\mathbb{Z}64} invokes the first.
-Where no such value stands beside the numeral, or where the parameter type of
-both is wider than the value's type, as \TYP{Any} is, the numeral is read as
-follows.
+Where the declaration takes the two at a type wider than the value's, as
+\TYP{Any}, the numeral has the value's type there too, unless its own coercion
+reaches a more specific declaration, by the rule that follows.
+So \EXP{n \sequiv 7}, whose one declaration takes two values of type
+\TYP{Any}, compares two values of type \EXP{\mathbb{Z}64}; but of
+\EXP{h(a\COLON\TYP{Any}, b\COLON\TYP{Any})} and
+\EXP{h(a\COLON\mathbb{Z}64, b\COLON\mathbb{Z}32)}, the call \EXP{h(n, 7)}
+invokes the second.
+The arguments that a varargs parameter of such a wider type takes stand each by
+itself: \EXP{\VAR{print}(x, 7)}, for
+\EXP{\VAR{print}(\VAR{xs}\COLON\TYP{Any}\ldots)} and an \VAR{x} of type
+\EXP{\mathbb{R}64}, prints the integer 7.
+\revision{revival-numeral-beside}{Until 24~December 2026 a numeral that the
+declaration takes at a wider type than the value's was read as with no value
+beside it, so that \EXP{n \sequiv 7} compared an \EXP{\mathbb{Z}64} with an
+\EXP{\mathbb{Z}32} and was \VAR{false}.}
+Where no such value stands beside the numeral, the numeral is read as follows.
 \revision{revival-numeral-beside}{Until 22~December 2026 this section read a
 numeral at a call alike whether or not a value stood beside it: the most
 specific declaration that takes it, by its default or its own coercion.}

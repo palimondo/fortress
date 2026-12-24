@@ -7822,8 +7822,11 @@ The nearest such value on the numeral's left decides, and only where none stands
 there the nearest on its right.
 The numeral is converted once, from its exact value, into the type of its
 parameter.
-Where no value decides, and where the type of both parameters is wider than the
-value's, as \TYP{Any} is, a numeral at a call is read as before.
+Where the type of both parameters is wider than the value's, as \TYP{Any} is, the
+numeral has the value's type too, unless its own coercion reaches a more specific
+declaration; and the arguments of a varargs parameter of such a type stand each
+by itself.
+Where no value decides, a numeral at a call is read as before.
 \secref{resolving-coercion} says that such a numeral counts as an argument of
 the value's type, without a coercion, in the order of the declarations and in
 the two sets of its definition.
@@ -7860,6 +7863,18 @@ exponent: \EXP{10^{n}} for an \VAR{n} of type \EXP{\mathbb{Z}64} is then a
 A reversal to that reading would drop the sentence on one type and its two
 examples from \secref{coercion}, and the test of it from both implementations; a
 reversal of the whole change would restore the passages below.
+Until 24~December 2026 the text left out a declaration that takes both at a type
+wider than the value's, as \EXP{\sequiv} does: its numeral had its default, and
+\EXP{n \sequiv 7} was \VAR{false} for an \VAR{n} of type \EXP{\mathbb{Z}64} and of
+value 7.
+The rule of 22~December has no such exception, so the revival took it out.
+Two limits stay.
+A numeral still goes to a more specific declaration that its own coercion
+reaches, which that rule names.
+And a varargs parameter of a wider type relates no two of its arguments: read to
+the letter there, the rule makes the 7 of
+\EXP{\VAR{format}(\hbox{\rm``\STR{loss~\%f~after~\%d~steps}''}, x, 7)} a 7.0
+beside an \VAR{x} of type \EXP{\mathbb{R}64}, which that conversion refuses.
 \item[Effect] Both implementations read a numeral at a call as the text says
 (\nolinkurl{ProjectFortress/tests/NumeralEqualsNumberWalk.fss},
 \nolinkurl{NumeralMostSpecificWalk.fss}, \nolinkurl{NumeralMeetingRuleWalk.fss}
@@ -7867,10 +7882,11 @@ and \nolinkurl{SmallIntegerTypes.fss}, which the revival's gate runs on both
 paths, and
 \nolinkurl{ProjectFortress/compiler_tests/NumeralMostSpecificCompiled.fss}, on
 the compiled path's own library).
-\EXP{n \sequiv 7} is \VAR{false} for an \VAR{n} of type \EXP{\mathbb{Z}64} and
-of value 7: its one declaration takes both at \TYP{Any}, so the 7 has its
-default, and values of two types are never strictly equivalent
-(\secref{equivalence}).
+\EXP{n \sequiv 7} is \VAR{true} for an \VAR{n} of type \EXP{\mathbb{Z}64} and
+of value 7: its one declaration takes both at \TYP{Any}, so the 7 is an
+\EXP{\mathbb{Z}64} too.
+So a program's own function of two parameters of type \TYP{Any} that prints the
+numeral beside an \EXP{\mathbb{R}64} prints 7.0 for the 7.
 Departures: the interpreter, which has no static types, takes the type of the
 value that an argument typed \TYP{Any}, \TYP{Number} or a type parameter holds
 (row~1016 of the revival's gap ledger); the compiled type checker refuses as an ambiguous
