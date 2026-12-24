@@ -63,7 +63,7 @@ So the checker passed all seven, and the code generator stopped at the object ex
 
 **Wrong.** `g(): ZZ32 = v` in a trait with a field `v` was accepted on both paths, and died where it was read (R-1640).
 
-**The text.** `Specification/basic/traits.tex:433-435`, the team's note of 8 November 2008: "Accessing a field by a "naked" identifier reference within trait declarations are not allowed. We require a dotted field access by a "self." prefix."
+**The text.** `Specification/basic/traits.tex:433-435`, the team's note of 11 August 2008 (it writes 08/11/08, and the team's dates give the month first: 07/28/08 in `Specification-1.0-frozen/appendices/FAQ.tex:164`): "Accessing a field by a "naked" identifier reference within trait declarations are not allowed. We require a dotted field access by a "self." prefix."
 
 **The change, and why not the section's.** The section names the line of `ExprDisambiguator` that puts a trait's fields in scope, and a trial took it out. With it gone, name binding refuses a naked `v` only where nothing else has the name. Beside a top-level variable, function or object `v`, and beside a parameter or a local variable `v`, it accepts the program, and the program dies at the reference on both paths as before (run on the base's code without the line: the table's last column). The desugarer still writes every `v` of the body as the field, `$v`. The text refuses all of these: a field declared in a trait shadows a declaration whose reach contains the trait (`declarations.tex`, "Reach and Scope of Declarations", the first condition of shadowing), and "No other shadowing is permitted", so a parameter `v` beside a field `v` is a second declaration, 'already declared', as both paths say today. So the fields stay in scope, and a reference that binds to one is the error: 'Variable v is not defined here: a trait's body names a field of the trait only through a receiver, as self.v.' The field is told from another binding of its name by the identity of its declaration (`traitFields`), so an object expression's own field of the name is read as before.
 
@@ -72,6 +72,9 @@ So the checker passed all seven, and the code generator stopped at the object ex
 | `g(): ZZ32 = v` | dies where read | refused | refused |
 | the same beside a top-level variable, function or object `v` | dies where read | refused | accepted, dies: 'undefined variable [$v]', and for the function a bug report; compiled `NoClassDefFoundError`, `NoSuchMethodError` |
 | a parameter or a local `v` beside the field | 'already declared' | 'already declared' | accepted, dies at the parameter's own use |
+| a local `v` declared without a value beside the field | dies at its first use | 'already declared', by `551fd5cd00` | not run |
+| `f[\ZZ32\](3)` beside a field `f` and a top-level generic `f`, in a trait or an object | dies at the call | refused, by `551fd5cd00` | not run |
+| `v()` in an object expression with a dotted method `v`, its own or inherited | dies at the call | the method, by `8b130073b4`; refused before it | not run |
 | `v := 5`, `v(3)`, `v.size` | dies | refused | not run |
 | `v` in an object expression with a field `v` of its own | its own | its own | not run |
 
@@ -121,7 +124,7 @@ The count stage, one run each, one after the other, on 4 processors (Intel Xeon 
 
 ## Sentences of the specification that the change makes false
 
-- `Specification/basic/objects.tex:376-378`: "Unlike within trait declarations, such a reference does not invoke the getter or setter method of that name." It implies that a naked reference within a trait declaration invokes the getter. Such a reference is refused now. What would be true: "Within a trait declaration, such a reference is not allowed (\secref{methods}). In an object, it does not invoke ...". The rule itself stands only in a `\note` of `traits.tex:433-435`, which a release build hides.
+- `Specification-1.0-frozen/basic/objects.tex:340-342`: "Unlike within trait declarations, such a reference does not invoke the getter or setter method of that name." It implied that a naked reference within a trait declaration invokes the getter. The text now states the refusal (`Specification/basic/objects.tex:381-383`; Appendix I, "A reference to a field of a trait"; `decision-record.md`, 4).
 - `grep -rn '~1641\|~1640\|~1639\|~1638' Specification --include=*.tex` prints nothing.
 
 ## Defects
