@@ -16,15 +16,17 @@ To weigh the specification against the team's later texts, or to find the design
 
 ## Changing the text: the revision form
 
-Every change of the text has the four parts below, so that no disagreement between the text and an implementation stays hidden.
+The specification says what the language is. It stays, but a defect is repaired and its ledger row closes. In `Specification/`, Appendix I included, report no defect of walk or the compiled path, and name neither a ledger row nor the ledger. Record the defect as `tests-writing.md` says. If it gets a row, the row cites the passage. Say in the text what an implementation lacks only if a decision of the curator asks for it.
+
+For each change of the text, write the four parts below, so that a reader sees what the revival changed, and why.
 
 1. An entry in the revival section of Appendix I: a `\subsection` with a `\seclabel`. The entry gives:
-   - the affected sections, the change, its rationale and its effect. The effect names each departure: each way in which walk or the compiled path does not do what the new text says, with its ledger row.
+   - the affected sections, the change, its rationale and its effect on the language: which programs become valid, stop being valid or give another result;
    - the original text, quoted with its path and line in `Specification-1.0-frozen/`;
    - what a reversal to the alternative not taken would need;
    - the decision of the curator that it follows (its POSITIONS entry), or the reason that your brief gives.
 
-   For the form, print one entry: `$T 'doc:Specification/appendices/changes.tex#choice of a coercion'`.
+   For the form, print one entry: `$T 'doc:Specification/appendices/changes.tex#implicit bound of a type parameter'`.
 
 2. At each changed passage, a callout that prints in every build, unlike a `\note`:
 
@@ -50,13 +52,13 @@ To check your LaTeX, build the specification in a built tree, after the setup li
 - If `pdflatex` is missing, install the packages of the `PKGS` line of `explorations/experiment/setup.sh` with `apt-get update -qq && apt-get install -y`.
 - The build leaves only ignored files, its log among them, which can reach 400 MB. Remove them afterwards: `git clean -fXq -- Specification`.
 - In the main tree, commit the edit, then run `explorations/coordinator/tools/spec-pdf.sh <base build> <out.pdf>` instead, detached. The build above writes files under `SpecData/` and `Library/` that a gate there reads. The script builds the committed text in a tree of its own, and prints each wrong reference. `worktrees.md` says how to find a base build.
+- The web pages of the revised specification, `docs/specification/revival/`, are made from this LaTeX. To check that they can show your change, run `python3 explorations/coordinator/tools/spec-html/spec2html.py --try <chapter>`. It takes about 15 s, needs no build of the specification, and writes nothing under `docs/`. `--list` prints the chapters' names. If it names a construct of your change that it did not convert, say so in your report. Make the published pages again only if your brief asks for it: run the script without options, in the background (`session.md`). That takes about 3 minutes. Its `README.md` says how to check the pages.
 - Update `Specification/fortress.pdf` only if your brief asks for it: copy the PDF that you built over it.
 
 ## When the text and an implementation disagree
 
 - If a decision of the curator says which side is correct, the other side is wrong. If the wrong side is in your area, change it to agree. If not, record the departure as `tests-writing.md`, "How a defect is recorded", says.
 - If no decision says so, the disagreement is a conflict. Switch to exploring (`exploring.md`).
-- If the passage has an Appendix I entry, name the departure or the conflict in the entry's effect, with its ledger row. Then the text claims no more than holds.
 
 ## Citing it
 

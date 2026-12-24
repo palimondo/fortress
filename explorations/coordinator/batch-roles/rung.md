@@ -29,7 +29,7 @@ In `explorations/compile-ladder/$SLUG/`, on your branch. Your skeptic and the ga
 - the passage of the specification that governs the change, quoted with its file and line, or the search that shows that there is none;
 - the test's failing run and its passing run, each with its command and the lines that show it; or, where no program can show the goal, what does;
 - your decisions, each with the ways that you did not take;
-- the sentences of the specification that your change makes false, with file and line. The record's writer corrects those that your section does not give you. For each ledger row that you close, look at what `grep -rn '~<row>' Specification --include=*.tex` prints;
+- the sentences of the specification that your change makes false, with file and line. The record's writer corrects those that your section does not give you;
 - each point to report that you reached, and each defect that you found, with its test or row.
 
 **`record.md`,** the lines that go into the project's record. You do not edit FACTS, the ledger, PLAN, POSITIONS or INDEX yourself, nor `explorations/coordinator/tools/` or `.claude/`, since every rung would collide there.
