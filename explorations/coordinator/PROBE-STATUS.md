@@ -10,7 +10,7 @@ The curator, 2026-12-24: send a push notification (the PushNotification tool) wh
 
 | branch | pieces | state | brings | leaves open |
 |---|---|---|---|---|
-| `probe/entry` | probe 1; 2, 3, design of 9 | running since 13:50 UTC | | |
+| `probe/entry` | probe 1; 2, 3, design of 9 | running since 13:50 UTC; piece 2 committed and pushed 14:32 | | |
 | `probe/class-plan` | probe 2; design of 10 | running since 13:50 UTC | | |
 | `probe/native-node` | probe 5; 7, design of 16 | running since 13:50 UTC | | |
 | `probe/tree-check` | probe 6; the check that counts, the causes for 13 | running since 13:50 UTC | | |
