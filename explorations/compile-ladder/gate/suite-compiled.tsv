@@ -308,6 +308,7 @@ tests/SplitMixLxmJdkOutputs.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StrictEquivalenceRuleWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one
+tests/StringAvFlat.fss	one
 tests/StringConcatenationFamiliesWalk.fss	one
 tests/StringIlkWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
