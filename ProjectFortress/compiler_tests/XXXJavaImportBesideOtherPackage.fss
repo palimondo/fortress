@@ -1,4 +1,4 @@
-(* An import of a Java method over int is accepted, though another public method of its class takes a class of another Java package that no Fortress type stands for. *)
+(* An import of a Java method over int is refused where another public method of its class takes a class of another Java package that no Fortress type stands for. *)
 component XXXJavaImportBesideOtherPackage
 import java com.sun.fortress.nativeHelpers.{otherPackageHelperOps.twice => jTwice}
 export Executable
