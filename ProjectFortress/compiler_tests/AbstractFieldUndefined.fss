@@ -1,4 +1,4 @@
-(* An abstract field declares an abstract getter, and a settable one a setter too, so an object that inherits the field and defines neither it nor a getter of its name is refused; a hidden field declares no getter, and an immutable field no setter (basic/traits.tex, section "Abstract Field Declarations"). *)
+(* An abstract field declares an abstract getter, and a settable one a setter too, so an object that inherits the field and defines neither it nor a getter of its name is refused; a hidden field declares no getter, an immutable field no setter, and a field of a narrower type a setter that does not take every value (basic/traits.tex, section "Abstract Field Declarations"). *)
 component AbstractFieldUndefined
 export Executable
 
@@ -14,6 +14,11 @@ trait W
   settable z: ZZ32
 end
 object Immutable(z: ZZ32) extends W end
+
+trait V
+  settable w: Object
+end
+object Narrower(var w: String) extends V end
 
 run(): () = do
     r: R = I
