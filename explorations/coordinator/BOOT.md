@@ -6,7 +6,23 @@
 
 `<scratchpad>` below is `/tmp/claude-0/s/942566632896/scratchpad`.
 
-**First after the boot: the brainstorm on the budget** (the section below), and the two copies' answers as they come ("What runs", 3). His words, about 05:40 UTC: "We need to find useful spending target. We have a day to reset and more than half the capacity. I don't want it to go to waste. Compact now and brainstorm how to take advantage of the budget next?"
+**The brainstorm on the budget** goes on (the section below, and "The open threads"); the two copies' answers of "What runs", 3 are given. His words, about 05:40 UTC: "We need to find useful spending target. We have a day to reset and more than half the capacity. I don't want it to go to waste. Compact now and brainstorm how to take advantage of the budget next?"
+
+## The open threads
+
+His words, 06:5x UTC on 12-24, on what this session does while the batch runs: "we are now spinning many ideas, and I just don't want to fire and forget about everything, so we need to keep organizing ourselves. This will be the main job of the session while the climb batch runs. … The goal here is not to lose the ball." So this list is kept current, each thread with what it waits for, and shown to him when something moves. From the gather's start to the push it is kept in `<scratchpad>/threads.md`.
+
+1. **Climb batch 44, run 2:** runs ("What runs", 1).
+2. **The specification without mentions of the ledger** (his go): worker `ae22f501565e33b6b`, branch `wip/spec-no-ledger`; it lands after run 2, when I tell it (`batch44/after-run2.md`, 6). Then its proposed words go to the skill writer.
+3. **The project's memory on one page, and the map of the outstanding work:** the session's main thread. A copy writes the history of the earlier efforts and 20 to 30 test questions (`explorations/reviews/project-memory-2026-12-24/`, branch `wip/project-memory`). Then: the problem on one page for him; then designs by Opus workers who have not seen our system; then the test on the questions; then he chooses.
+4. **A second cloud session:** the plan for its transcripts is with him since 06:55 (one backup branch for each container; two tests before real work). Waits for his go.
+5. **The clean-up batch:** 18 rungs proposed; the probe of names runs, the others wait for processors. Waits for the probes, then for his go.
+6. **The unboxing design against today's code:** an Opus reader, not Fable (his word). Not started.
+7. **The skills down to principles, with a small comparison:** waits for what he finds on prompting Opus 5.6.
+8. **Opus at a lower effort:** a trial on a text job that can be checked. Not started; may ride on thread 3 or 7.
+9. **A tool or ad hoc scripts for looking things up in the transcripts:** a small test with known answers. Not started.
+10. **The architecture:** one document of today's, the migration to the new one. After the map.
+11. **The rule of copies:** its review is done and told (`reviews/copy-practice-2026-12-24.md`); the points are on the held list for the skill writer.
 
 ## What runs
 
