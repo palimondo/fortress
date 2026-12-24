@@ -230,6 +230,22 @@ public final class ClassPlan {
             return NodeUtil.getParamType(ps, NodeUtil.getSpan(functional.name()));
         }
 
+        boolean varargs() {
+            List<Param> ps = functional.parameters();
+            return !ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1));
+        }
+
+        /** The type of its parameters without self at the instance, a varargs one taken for one argument. */
+        private Type expanded() {
+            Span span = NodeUtil.getSpan(functional.name());
+            List<Param> ps = new ArrayList<Param>(functional.parameters());
+            if (functional instanceof FunctionalMethod) ps.remove(self);
+            List<Type> types = new ArrayList<Type>();
+            for (Param p : ps)
+                types.add(NodeUtil.isVarargsParam(p) ? p.getVarargsType().unwrap() : NodeUtil.getParamType(Useful.list(p), span));
+            return instance.replaceIn(types.size() == 1 ? types.get(0) : NodeFactory.makeTupleType(span, types));
+        }
+
         /* The names and descriptors of its slots: where a declaration's code stands, and by
          * which method a caller reaches it.  The methods from here to staticDesc are the one
          * place at which the plan asks that. */
@@ -536,6 +552,22 @@ public final class ClassPlan {
 
     boolean provided(Member m) {
         return providedFor(m, at(m)) == m;
+    }
+
+    /**
+     * A varargs declaration that the type provides beside another of its name with as many
+     * parameters, where some arguments can fit both, which no dispatch chooses among yet; or
+     * null where it has none but among those of checked.
+     */
+    Member varargsBesideAnother(Set<Functional> checked) {
+        for (Member v : members) {
+            if (!v.varargs() || !provided(v)) continue;
+            for (Member o : byName.get(v.overloadName))
+                if (o != v && o.functional.parameters().size() == v.functional.parameters().size() && provided(o) &&
+                    !(checked.contains(v.functional) && checked.contains(o.functional)) &&
+                    (v.generic() || o.generic() || !analyzer.definitelyExcludes(v.expanded(), o.expanded()))) return v;
+        }
+        return null;
     }
 
     /**
