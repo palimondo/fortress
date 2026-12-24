@@ -1,18 +1,18 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-4d613348-cd28", "on": {"conversation": "85b95a6ba503"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "4088559d-0f51", "timestamp": "2026-08-21T15:32:40.111Z", "file": "explorations/modernization-plan.md", "version": "df22fd3b50e4", "how": "read"}
-{"id": "0a789007-0e17", "timestamp": "2026-08-21T15:33:04.115Z", "file": "CLAUDE.md", "version": "a4b93715db6e", "how": "read", "part": "1-30"}
-{"id": "5433a0b1-d6e8", "timestamp": "2026-08-21T15:34:32.412Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/TemplateGapClass.java", "version": "14d7fcc6065f", "how": "read"}
-{"id": "71bfa854-1400", "timestamp": "2026-08-21T15:34:36.844Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/EllipsesNode.java", "version": "2ae5c2471e98", "how": "read", "part": "1-75"}
-{"id": "ef49f385-ad2a", "timestamp": "2026-08-21T15:34:37.485Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/TransformationNode.java", "version": "a3493f00f939", "how": "read", "part": "1-75"}
-{"id": "4f2b59c9-2235", "timestamp": "2026-08-21T15:34:56.153Z", "file": "build.xml", "version": "638287e6e0cc", "how": "read", "part": "470-514"}
-{"id": "dce5f997-92c6", "timestamp": "2026-08-21T15:34:56.734Z", "file": "build.xml", "version": "638287e6e0cc", "how": "read", "part": "1325-1374"}
-{"id": "1ce7c244-1e46", "timestamp": "2026-08-21T15:35:34.108Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-build1.log", "how": "read", "part": "last 3"}
-{"id": "4fb53836-76a7", "timestamp": "2026-08-21T15:36:36.002Z", "file": "ProjectFortress/src/com/sun/fortress/nodes/AbstractNode.java", "version": "a8eb1229ebe8", "how": "read", "part": "1-6"}
-{"id": "4fb53836-76a7", "timestamp": "2026-08-21T15:36:36.002Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Fortress.java", "version": "b9101e445281", "how": "searched", "part": "42-42", "words": "^// on \\|timestamp"}
-{"id": "4fb53836-76a7", "timestamp": "2026-08-21T15:36:36.002Z", "file": "ProjectFortress/src/com/sun/fortress/nodes/", "how": "searched", "part": "5-5", "words": " at .*20[0-9][0-9]$"}
-{"id": "3f6e6f7a-1771", "timestamp": "2026-08-21T15:37:41.045Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-manifest1.txt", "how": "read", "part": "part"}
-{"id": "3f6e6f7a-1771", "timestamp": "2026-08-21T15:37:41.045Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-manifest2.txt", "how": "read", "part": "part"}
-{"id": "b4b116ac-bc56", "timestamp": "2026-08-21T15:41:00.231Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/b3b6y94rr.output", "how": "read", "part": "last 5"}
-{"id": "8e46b199-891d", "timestamp": "2026-08-21T15:41:48.590Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-gate.log", "how": "read", "part": "last 4"}
-{"id": "2aabf985-e71f", "timestamp": "2026-08-21T15:54:10.470Z", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "133-133 320-320 431-432 524-525 573-574 592-592 697-698 725-726 747-748 771-771 1418-1418 1424-1427 1438-1439", "words": "javaSourceVersion\\|source=\\|target=\\|1\\.8\\|-release"}
-{"id": "e52c1441-fc55", "timestamp": "2026-08-21T15:54:15.913Z", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "198-198 202-202 204-204 206-206 561-568 574-574", "words": "nsc.Main"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-4d613348-cd28", "on": {"conversation": "85b95a6ba503"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "4088559d-0f51", "file": "explorations/modernization-plan.md", "version": "df22fd3b50e4", "how": "read"}
+{"id": "0a789007-0e17", "file": "CLAUDE.md", "version": "a4b93715db6e", "how": "read", "part": "1-30"}
+{"id": "5433a0b1-d6e8", "file": "ProjectFortress/src/com/sun/fortress/astgen/TemplateGapClass.java", "version": "14d7fcc6065f", "how": "read"}
+{"id": "71bfa854-1400", "file": "ProjectFortress/src/com/sun/fortress/astgen/EllipsesNode.java", "version": "2ae5c2471e98", "how": "read", "part": "1-75"}
+{"id": "ef49f385-ad2a", "file": "ProjectFortress/src/com/sun/fortress/astgen/TransformationNode.java", "version": "a3493f00f939", "how": "read", "part": "1-75"}
+{"id": "4f2b59c9-2235", "file": "build.xml", "version": "638287e6e0cc", "how": "read", "part": "470-514"}
+{"id": "dce5f997-92c6", "file": "build.xml", "version": "638287e6e0cc", "how": "read", "part": "1325-1374"}
+{"id": "1ce7c244-1e46", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-build1.log", "how": "read", "part": "last 3"}
+{"id": "4fb53836-76a7", "file": "ProjectFortress/src/com/sun/fortress/nodes/AbstractNode.java", "version": "a8eb1229ebe8", "how": "read", "part": "1-6"}
+{"id": "4fb53836-76a7", "file": "ProjectFortress/src/com/sun/fortress/parser/Fortress.java", "version": "b9101e445281", "how": "searched", "part": "42-42", "words": "^// on \\|timestamp"}
+{"id": "4fb53836-76a7", "file": "ProjectFortress/src/com/sun/fortress/nodes/", "how": "searched", "part": "5-5", "words": " at .*20[0-9][0-9]$"}
+{"id": "3f6e6f7a-1771", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-manifest1.txt", "how": "read", "part": "part"}
+{"id": "3f6e6f7a-1771", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-manifest2.txt", "how": "read", "part": "part"}
+{"id": "b4b116ac-bc56", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/b3b6y94rr.output", "how": "read", "part": "last 5"}
+{"id": "8e46b199-891d", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/tsnorm-gate.log", "how": "read", "part": "last 4"}
+{"id": "2aabf985-e71f", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "133-133 320-320 431-432 524-525 573-574 592-592 697-698 725-726 747-748 771-771 1418-1418 1424-1427 1438-1439", "words": "javaSourceVersion\\|source=\\|target=\\|1\\.8\\|-release"}
+{"id": "e52c1441-fc55", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "198-198 202-202 204-204 206-206 561-568 574-574", "words": "nsc.Main"}

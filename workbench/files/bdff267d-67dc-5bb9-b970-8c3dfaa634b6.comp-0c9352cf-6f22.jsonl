@@ -1,16 +1,14 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-0c9352cf-6f22", "on": {"conversation": "4f881bd625d5"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "7df765fc-3cb2", "timestamp": "2026-08-23T08:47:31.672Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a9c4230e514de217c.output", "how": "read", "part": "1-4"}
-{"id": "83371988-cc7a", "timestamp": "2026-08-23T08:47:37.552Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a9c4230e514de217c.output", "how": "read", "part": "last 1, filtered"}
-{"id": "83371988-cc7a", "timestamp": "2026-08-23T08:47:37.552Z", "file": null, "how": "program"}
-{"id": "7e92a9e6-ed60", "timestamp": "2026-08-23T08:47:49.730Z", "file": null, "how": "program"}
-{"id": "82e3171a-2c8a", "timestamp": "2026-08-23T08:48:36.244Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b8-commit-msg.txt", "how": "read"}
-{"id": "79b22802-b576", "timestamp": "2026-08-23T08:49:23.589Z", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "searched", "part": "482-485", "words": "B8"}
-{"id": "36ff1bf8-b4b5", "timestamp": "2026-08-23T08:49:48.714Z", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "searched", "part": "168-168 399-399 401-402 404-410 412-414 483-483", "words": "R1"}
-{"id": "36ff1bf8-b4b5", "timestamp": "2026-08-23T08:49:48.714Z", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "read", "part": "398-414"}
-{"id": "ad286d0b-b669", "timestamp": "2026-08-23T09:00:41.604Z", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "searched", "part": "486-486", "words": "C2"}
-{"id": "66b9fc47-674a", "timestamp": "2026-08-23T09:00:48.003Z", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "read", "part": "480-494"}
-{"id": "f8bf2e80-3ce2", "timestamp": "2026-08-23T09:02:23.978Z", "file": ".hgignore", "tree": "fortress-clean", "how": "read", "part": "part"}
-{"id": "c426d276-d330", "timestamp": "2026-08-23T09:07:51.458Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b4drop-gitignore-block.txt", "how": "read"}
-{"id": "5e74bb74-fc65", "timestamp": "2026-08-23T09:08:18.311Z", "file": ".gitignore", "tree": "fortress-clean", "how": "read", "part": "last 18"}
-{"id": "6f626fe4-6159", "timestamp": "2026-08-23T09:23:19.665Z", "file": "explorations/rebuild-plan.md", "version": "986c52543b1d", "how": "searched", "part": "470-488 490-490", "words": "Note.*rewrite\\|rewrites\\|- \\[x\\] B\\|- \\[x\\] R1\\|- \\[ \\] R1\\|presquash\\|pre-b1squash"}
-{"id": "6f626fe4-6159", "timestamp": "2026-08-23T09:23:19.665Z", "file": "explorations/rebuild-plan.md", "version": "986c52543b1d", "how": "read", "part": "470-490"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-0c9352cf-6f22", "on": {"conversation": "4f881bd625d5"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "7df765fc-3cb2", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a9c4230e514de217c.output", "how": "read", "part": "1-4"}
+{"id": "83371988-cc7a", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a9c4230e514de217c.output", "how": "read", "part": "last 1, filtered"}
+{"id": "82e3171a-2c8a", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b8-commit-msg.txt", "how": "read"}
+{"id": "79b22802-b576", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "searched", "part": "482-485", "words": "B8"}
+{"id": "36ff1bf8-b4b5", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "searched", "part": "168-168 399-399 401-402 404-410 412-414 483-483", "words": "R1"}
+{"id": "36ff1bf8-b4b5", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "read", "part": "398-414"}
+{"id": "ad286d0b-b669", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "searched", "part": "486-486", "words": "C2"}
+{"id": "66b9fc47-674a", "file": "explorations/rebuild-plan.md", "version": "98bcefad44d7", "how": "read", "part": "480-494"}
+{"id": "f8bf2e80-3ce2", "file": ".hgignore", "tree": "fortress-clean", "how": "read", "part": "part"}
+{"id": "c426d276-d330", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b4drop-gitignore-block.txt", "how": "read"}
+{"id": "5e74bb74-fc65", "file": ".gitignore", "tree": "fortress-clean", "how": "read", "part": "last 18"}
+{"id": "6f626fe4-6159", "file": "explorations/rebuild-plan.md", "version": "986c52543b1d", "how": "searched", "part": "470-488 490-490", "words": "Note.*rewrite\\|rewrites\\|- \\[x\\] B\\|- \\[x\\] R1\\|- \\[ \\] R1\\|presquash\\|pre-b1squash"}
+{"id": "6f626fe4-6159", "file": "explorations/rebuild-plan.md", "version": "986c52543b1d", "how": "read", "part": "470-490"}

@@ -1,16 +1,13 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-46f4e949-0723", "on": {"conversation": "eb8b91b7a91f"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "88dc5386-7ef5", "timestamp": "2026-08-22T17:43:12.627Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex2.log", "how": "read", "part": "last 2"}
-{"id": "dc5c39ae-e957", "timestamp": "2026-08-22T17:44:06.832Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex2.log", "how": "read", "part": "last 3"}
-{"id": "dc5c39ae-e957", "timestamp": "2026-08-22T17:44:06.832Z", "file": null, "how": "program"}
-{"id": "2c1eb61c-46b4", "timestamp": "2026-08-22T17:44:11.929Z", "file": null, "how": "program"}
-{"id": "f4594b26-a5b7", "timestamp": "2026-08-22T18:03:46.748Z", "file": "Specification/preliminaries/overview.tex", "version": "eff56e6923bd", "how": "searched", "part": "682-682", "words": "How can we tell this from the example"}
-{"id": "27d65373-07dd", "timestamp": "2026-08-22T18:03:47.292Z", "file": "Specification/preliminaries/intro/nutshell.tex", "version": "11e7dd7220b4", "how": "searched", "part": "43-43", "words": "The terminology I'm trying to adopt here"}
-{"id": "53a145c6-b542", "timestamp": "2026-08-22T18:03:50.605Z", "file": "Specification/preliminaries/intro/nutshell.tex", "version": "11e7dd7220b4", "how": "read", "part": "38-48"}
-{"id": "90fccb9b-a0ad", "timestamp": "2026-08-22T18:07:18.892Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex4.log", "how": "read", "part": "last 2"}
-{"id": "43507382-31f2", "timestamp": "2026-08-22T18:07:57.248Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex4.log", "how": "read", "part": "last 2"}
-{"id": "43507382-31f2", "timestamp": "2026-08-22T18:07:57.248Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-full.txt", "how": "searched", "part": "1599-1599", "words": "How can we tell this from the example"}
-{"id": "43507382-31f2", "timestamp": "2026-08-22T18:07:57.248Z", "file": null, "how": "program"}
-{"id": "f15b2e71-ab92", "timestamp": "2026-08-22T18:08:11.362Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/note-check-029.png", "how": "read"}
-{"id": "bc573792-9700", "timestamp": "2026-08-22T18:08:11.412Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/note-check2-019.png", "how": "read"}
-{"id": "08818225-e3d3", "timestamp": "2026-08-22T18:12:47.644Z", "file": "README.md", "version": "d5e07ac000a0", "how": "searched", "part": "62-62 66-66 68-68 87-87 146-146, filtered", "words": "31 August|August 2012|same day"}
-{"id": "036eeaa6-0691", "timestamp": "2026-08-22T18:19:35.526Z", "file": "README.md", "version": "d5e07ac000a0", "how": "searched", "part": "136-136 146-146", "words": "written record of"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-46f4e949-0723", "on": {"conversation": "eb8b91b7a91f"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "88dc5386-7ef5", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex2.log", "how": "read", "part": "last 2"}
+{"id": "dc5c39ae-e957", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex2.log", "how": "read", "part": "last 3"}
+{"id": "f4594b26-a5b7", "file": "Specification/preliminaries/overview.tex", "version": "eff56e6923bd", "how": "searched", "part": "682-682", "words": "How can we tell this from the example"}
+{"id": "27d65373-07dd", "file": "Specification/preliminaries/intro/nutshell.tex", "version": "11e7dd7220b4", "how": "searched", "part": "43-43", "words": "The terminology I'm trying to adopt here"}
+{"id": "53a145c6-b542", "file": "Specification/preliminaries/intro/nutshell.tex", "version": "11e7dd7220b4", "how": "read", "part": "38-48"}
+{"id": "90fccb9b-a0ad", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex4.log", "how": "read", "part": "last 2"}
+{"id": "43507382-31f2", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/pdflatex4.log", "how": "read", "part": "last 2"}
+{"id": "43507382-31f2", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-full.txt", "how": "searched", "part": "1599-1599", "words": "How can we tell this from the example"}
+{"id": "f15b2e71-ab92", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/note-check-029.png", "how": "read"}
+{"id": "bc573792-9700", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/note-check2-019.png", "how": "read"}
+{"id": "08818225-e3d3", "file": "README.md", "version": "d5e07ac000a0", "how": "searched", "part": "62-62 66-66 68-68 87-87 146-146, filtered", "words": "31 August|August 2012|same day"}
+{"id": "036eeaa6-0691", "file": "README.md", "version": "d5e07ac000a0", "how": "searched", "part": "136-136 146-146", "words": "written record of"}

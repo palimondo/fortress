@@ -1,29 +1,29 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-444fec3d-e4fd", "on": {"conversation": "4933300644f7"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "a70e4008-df70", "timestamp": "2026-08-23T14:09:26.241Z", "file": ".hgignore", "version": "26a0b11a49ab", "how": "read"}
-{"id": "fc262e7f-08cc", "timestamp": "2026-08-23T14:09:27.293Z", "file": ".gitignore", "version": "d9051adee45a", "how": "read"}
-{"id": "22c995bb-f197", "timestamp": "2026-08-23T14:10:31.662Z", "file": "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java", "version": "72ed6e23e16c", "how": "searched", "part": "319-319 323-323", "words": "tfi\\|tfs"}
-{"id": "be0f8bad-ac1d", "timestamp": "2026-08-23T14:11:40.257Z", "file": "explorations/c2-proposal.md", "version": "bbfb333b8aba", "how": "searched", "part": "142-148", "words": "pluckyporcupine's 2018 migration"}
-{"id": "be0f8bad-ac1d", "timestamp": "2026-08-23T14:11:40.257Z", "file": "explorations/readme-plan.md", "version": "b2fa5d335eb8", "how": "searched", "part": "6-12", "words": "pluckyporcupine's 2018 migration"}
-{"id": "61f7ba34-75a1", "timestamp": "2026-08-23T14:11:46.933Z", "file": "explorations/c2-proposal.md", "version": "bbfb333b8aba", "how": "read", "part": "110-179"}
-{"id": "a9f342f6-7e17", "timestamp": "2026-08-23T14:12:01.138Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "226-230", "words": "credited here"}
-{"id": "5c93ab37-5fe1", "timestamp": "2026-08-23T14:12:42.436Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "244-248", "words": "Oracle's notice permits"}
-{"id": "3c43d5d0-6fa4", "timestamp": "2026-08-23T14:13:26.992Z", "file": ".gitignore", "tree": "fortress-clean", "how": "read"}
-{"id": "edc3fe71-ebdc", "timestamp": "2026-08-23T14:18:14.541Z", "file": "explorations/c2-proposal.md", "version": "d19689ef7a28", "how": "searched", "part": "51-51 145-145", "words": "porcupine"}
-{"id": "7644577d-a3ac", "timestamp": "2026-08-23T14:18:35.732Z", "file": "explorations/c2-proposal.md", "version": "d19689ef7a28", "how": "read", "part": "30-79"}
-{"id": "64117d53-9152", "timestamp": "2026-08-23T14:18:51.172Z", "file": "explorations/c2-proposal.md", "version": "d19689ef7a28", "how": "searched", "part": "4-10 75-81 173-179 778-784", "words": "byte-identical|no re-gate"}
-{"id": "48c48952-80fd", "timestamp": "2026-08-23T14:20:04.870Z", "file": "research/authorship.md", "tree": "fortress-clean", "how": "searched", "part": "209-209", "words": "porcupine\\|2018 migration"}
-{"id": "48c48952-80fd", "timestamp": "2026-08-23T14:20:04.870Z", "file": "research/authorship.md", "version": "42bfff7de823", "how": "searched", "part": "209-209", "words": "porcupine\\|2018 migration"}
-{"id": "9f0103d4-9ebd", "timestamp": "2026-08-23T14:20:09.572Z", "file": "200", "tree": "fortress-clean", "how": "read", "part": "200-220"}
-{"id": "9f0103d4-9ebd", "timestamp": "2026-08-23T14:20:09.572Z", "file": "research/authorship.md", "tree": "fortress-clean", "how": "read", "part": "200-220"}
-{"id": "2a575669-bff3", "timestamp": "2026-08-23T14:20:28.805Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "84-84 88-90 147-148 173-173 178-178 228-228 704-704", "words": "byte-identical replay\\|pluckyporcupine\\|Upgrade-session narratives\\|B1 .ffca9f7ec\\|Trees are untouched\\|Attribution content\\|decisions\\|Decision"}
-{"id": "73a2d9a9-3d9f", "timestamp": "2026-08-23T14:20:35.356Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "read", "part": "140-229"}
-{"id": "a67d58a9-cca3", "timestamp": "2026-08-23T14:21:01.585Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "186-186 259-259", "words": "Trees are untouched\\|byte-identical"}
-{"id": "13cc4981-a887", "timestamp": "2026-08-23T14:21:05.527Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "124-125 128-128 165-165 759-759 761-761 763-763", "words": "Replay clean-ladder\\|seq"}
-{"id": "13cc4981-a887", "timestamp": "2026-08-23T14:21:05.527Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "read", "part": "part, filtered"}
-{"id": "fcad4678-0a2f", "timestamp": "2026-08-23T14:21:22.930Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "324-324 326-326", "words": "porcupine\\|2018 migration"}
-{"id": "990c0a3d-e78f", "timestamp": "2026-08-23T14:21:25.694Z", "file": "explorations/c2-proposal.md", "how": "read", "tree": "fortress", "part": "240-314"}
-{"id": "8d8f8071-32fe", "timestamp": "2026-08-23T14:21:34.438Z", "file": "explorations/c2-proposal.md", "how": "read", "tree": "fortress", "part": "222-239"}
-{"id": "5f0f55ff-cc63", "timestamp": "2026-08-23T14:21:45.761Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "read", "part": "300-335"}
-{"id": "559a7ffd-809b", "timestamp": "2026-08-23T14:21:55.328Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "288-288", "words": "seven known failures included"}
-{"id": "7c3dffeb-863d", "timestamp": "2026-08-23T14:22:03.682Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "175-175 221-221 288-288", "words": "porcupine\\|2018.migration\\|2018 GitHub"}
-{"id": "f1a6e674-f457", "timestamp": "2026-08-23T14:24:41.193Z", "file": "research/authorship.md", "tree": "fortress-clean", "how": "searched", "part": "17-17 112-112 208-209 212-213", "words": "GitHub mirror\\|pluckyporcupine\\|chmfy"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-444fec3d-e4fd", "on": {"conversation": "4933300644f7"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "a70e4008-df70", "file": ".hgignore", "version": "26a0b11a49ab", "how": "read"}
+{"id": "fc262e7f-08cc", "file": ".gitignore", "version": "d9051adee45a", "how": "read"}
+{"id": "22c995bb-f197", "file": "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java", "version": "72ed6e23e16c", "how": "searched", "part": "319-319 323-323", "words": "tfi\\|tfs"}
+{"id": "be0f8bad-ac1d", "file": "explorations/c2-proposal.md", "version": "bbfb333b8aba", "how": "searched", "part": "142-148", "words": "pluckyporcupine's 2018 migration"}
+{"id": "be0f8bad-ac1d", "file": "explorations/readme-plan.md", "version": "b2fa5d335eb8", "how": "searched", "part": "6-12", "words": "pluckyporcupine's 2018 migration"}
+{"id": "61f7ba34-75a1", "file": "explorations/c2-proposal.md", "version": "bbfb333b8aba", "how": "read", "part": "110-179"}
+{"id": "a9f342f6-7e17", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "226-230", "words": "credited here"}
+{"id": "5c93ab37-5fe1", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "244-248", "words": "Oracle's notice permits"}
+{"id": "3c43d5d0-6fa4", "file": ".gitignore", "tree": "fortress-clean", "how": "read"}
+{"id": "edc3fe71-ebdc", "file": "explorations/c2-proposal.md", "version": "d19689ef7a28", "how": "searched", "part": "51-51 145-145", "words": "porcupine"}
+{"id": "7644577d-a3ac", "file": "explorations/c2-proposal.md", "version": "d19689ef7a28", "how": "read", "part": "30-79"}
+{"id": "64117d53-9152", "file": "explorations/c2-proposal.md", "version": "d19689ef7a28", "how": "searched", "part": "4-10 75-81 173-179 778-784", "words": "byte-identical|no re-gate"}
+{"id": "48c48952-80fd", "file": "research/authorship.md", "tree": "fortress-clean", "how": "searched", "part": "209-209", "words": "porcupine\\|2018 migration"}
+{"id": "48c48952-80fd", "file": "research/authorship.md", "version": "42bfff7de823", "how": "searched", "part": "209-209", "words": "porcupine\\|2018 migration"}
+{"id": "9f0103d4-9ebd", "file": "200", "tree": "fortress-clean", "how": "read", "part": "200-220"}
+{"id": "9f0103d4-9ebd", "file": "research/authorship.md", "tree": "fortress-clean", "how": "read", "part": "200-220"}
+{"id": "2a575669-bff3", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "84-84 88-90 147-148 173-173 178-178 228-228 704-704", "words": "byte-identical replay\\|pluckyporcupine\\|Upgrade-session narratives\\|B1 .ffca9f7ec\\|Trees are untouched\\|Attribution content\\|decisions\\|Decision"}
+{"id": "73a2d9a9-3d9f", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "read", "part": "140-229"}
+{"id": "a67d58a9-cca3", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "186-186 259-259", "words": "Trees are untouched\\|byte-identical"}
+{"id": "13cc4981-a887", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "124-125 128-128 165-165 759-759 761-761 763-763", "words": "Replay clean-ladder\\|seq"}
+{"id": "13cc4981-a887", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "read", "part": "part, filtered"}
+{"id": "fcad4678-0a2f", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "324-324 326-326", "words": "porcupine\\|2018 migration"}
+{"id": "990c0a3d-e78f", "file": "explorations/c2-proposal.md", "how": "read", "tree": "fortress", "part": "240-314"}
+{"id": "8d8f8071-32fe", "file": "explorations/c2-proposal.md", "how": "read", "tree": "fortress", "part": "222-239"}
+{"id": "5f0f55ff-cc63", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "read", "part": "300-335"}
+{"id": "559a7ffd-809b", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "288-288", "words": "seven known failures included"}
+{"id": "7c3dffeb-863d", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-proposal.html", "how": "searched", "part": "175-175 221-221 288-288", "words": "porcupine\\|2018.migration\\|2018 GitHub"}
+{"id": "f1a6e674-f457", "file": "research/authorship.md", "tree": "fortress-clean", "how": "searched", "part": "17-17 112-112 208-209 212-213", "words": "GitHub mirror\\|pluckyporcupine\\|chmfy"}

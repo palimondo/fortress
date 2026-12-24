@@ -1,113 +1,91 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-e9d20ab0-4933", "on": {"conversation": "b7573e774f52"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-e9d20ab0-4933", "on": {"conversation": "b7573e774f52"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
 {"id": "43522fcc-4c93", "timestamp": "2026-09-14T19:14:02.587Z", "file": "explorations/microgpt-run-c-handover.md", "version": "4f165e576ac8", "how": "given"}
 {"id": "bdf0d1ca-6590", "timestamp": "2026-09-14T19:14:02.587Z", "file": "explorations/run-c3/README.md", "version": "5ffc5fb1d816", "how": "given"}
 {"id": "a09c4459-8614", "timestamp": "2026-09-14T19:14:02.589Z", "file": ".claude/skills/artifact-design/SKILL.md", "how": "given"}
 {"id": "a09c4459-8614", "timestamp": "2026-09-14T19:14:02.589Z", "file": ".claude/skills/update-config/SKILL.md", "how": "given"}
-{"id": "c241fec6-69be", "timestamp": "2026-09-14T19:14:23.325Z", "file": "explorations/run-c/src/MicroGptFlat.fss", "version": "8b5ef5a5536c", "how": "read"}
-{"id": "0a049803-391c", "timestamp": "2026-09-14T19:14:23.977Z", "file": "explorations/run-c/src/FlatArrays.fss", "version": "3c25d73361c2", "how": "read"}
-{"id": "dd00df89-6a32", "timestamp": "2026-09-14T19:14:25.301Z", "file": "explorations/run-c/src/FlatArrays.fsi", "version": "0bfa266e8058", "how": "read"}
-{"id": "dd00df89-6a32", "timestamp": "2026-09-14T19:14:25.301Z", "file": "explorations/run-c/src/FlatData.fsi", "version": "7504c7ebb22c", "how": "read"}
-{"id": "dd00df89-6a32", "timestamp": "2026-09-14T19:14:25.301Z", "file": "explorations/run-c/src/MicroGptFlat.fsi", "version": "7ef0a3affda5", "how": "read"}
-{"id": "8a859ae0-aba1", "timestamp": "2026-09-14T19:14:25.979Z", "file": "explorations/run-c3/src/MicroGptFlat.fss", "version": "824d1d059f95", "how": "read"}
-{"id": "5d384ebe-ad10", "timestamp": "2026-09-14T19:14:26.802Z", "file": "explorations/run-c3/src/FlatArrays.fss", "version": "51195fefeb84", "how": "read"}
-{"id": "e4791c96-90ab", "timestamp": "2026-09-14T19:14:27.919Z", "file": "explorations/run-c3/src/FlatArrays.fsi", "version": "6e278cc080ef", "how": "read"}
-{"id": "e4791c96-90ab", "timestamp": "2026-09-14T19:14:27.919Z", "file": "explorations/run-c3/src/FlatData.fsi", "version": "4f54a91dc481", "how": "read"}
-{"id": "e4791c96-90ab", "timestamp": "2026-09-14T19:14:27.919Z", "file": "explorations/run-c3/src/MicroGptFlat.fsi", "version": "dc680225524f", "how": "read"}
-{"id": "1157b3af-fd6a", "timestamp": "2026-09-14T19:14:28.740Z", "file": "explorations/run-c3/src/FlatData.fss", "version": "6c7a1c28bb30", "how": "read"}
-{"id": "84ed07b8-1ca7", "timestamp": "2026-09-14T19:14:29.732Z", "file": "explorations/reviews/run-c2-vs-run-c3.md", "version": "6c041ff2dd69", "how": "read", "part": "part"}
-{"id": "5d38332e-fa70", "timestamp": "2026-09-14T19:14:31.027Z", "file": "explorations/run-c3/src/MicroGptFlatCheck.fss", "version": "5f854fa98444", "how": "read"}
-{"id": "4c2df69c-8318", "timestamp": "2026-09-14T19:15:22.382Z", "file": "explorations/apl/reference/hsu-flat/microgpt_concise.dyalog", "version": "f6fe0b4f678b", "how": "read"}
-{"id": "4c2df69c-8318", "timestamp": "2026-09-14T19:15:22.382Z", "file": "<(", "how": "read", "part": "part"}
-{"id": "4c2df69c-8318", "timestamp": "2026-09-14T19:15:22.382Z", "file": "grep", "how": "read", "part": "part"}
-{"id": "4c2df69c-8318", "timestamp": "2026-09-14T19:15:22.382Z", "file": "report(\"[^\"]*\"", "how": "read", "part": "part"}
-{"id": "4c2df69c-8318", "timestamp": "2026-09-14T19:15:22.382Z", "file": "explorations/run-c/src/MicroGptFlatCheck.fss", "version": "0a26979d9809", "how": "read", "part": "part"}
-{"id": "4c2df69c-8318", "timestamp": "2026-09-14T19:15:22.382Z", "file": "explorations/run-c/tour/mktour.py", "version": "25a7f925fd61", "how": "read", "part": "1-60"}
-{"id": "4c2df69c-8318", "timestamp": "2026-09-14T19:15:22.382Z", "file": "explorations/run-c/tour/render.sh", "version": "f1b37c9aa21f", "how": "read"}
-{"id": "efdda75c-f976", "timestamp": "2026-09-14T19:15:23.985Z", "file": "explorations/run-c/tour.md", "version": "9db87ef0000a", "how": "read", "part": "1-40"}
-{"id": "efdda75c-f976", "timestamp": "2026-09-14T19:15:23.985Z", "file": "explorations/run-c3/tour.md", "version": "0c22d46ebcb2", "how": "read", "part": "1-30"}
-{"id": "efdda75c-f976", "timestamp": "2026-09-14T19:15:23.985Z", "file": "experiment/env.sh", "version": "0219b250910f", "how": "read"}
-{"id": "efdda75c-f976", "timestamp": "2026-09-14T19:15:23.985Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-10", "R-11", "R-12", "R-13", "R-14", "R-15", "R-16", "R-18", "R-27"], "entries_cut": ["R-17", "R-19", "R-20", "R-21", "R-22", "R-23", "R-24", "R-25", "R-26"]}
-{"id": "aad15f09-6e65", "timestamp": "2026-09-14T19:15:31.275Z", "file": "explorations/run-c/tour/mktour.py", "version": "25a7f925fd61", "how": "read", "part": "60-252"}
-{"id": "37fc2e8e-c54a", "timestamp": "2026-09-14T19:15:32.977Z", "file": "explorations/run-c/src/MicroGptFlatCheck.fss", "version": "0a26979d9809", "how": "read", "part": "55-80"}
-{"id": "37fc2e8e-c54a", "timestamp": "2026-09-14T19:15:32.977Z", "file": "explorations/run-c/goldens/batch4.txt", "version": "2c9fdef15da8", "how": "read"}
-{"id": "37fc2e8e-c54a", "timestamp": "2026-09-14T19:15:32.977Z", "file": "explorations/run-c/README.md", "version": "8e12c723b400", "how": "read", "part": "part"}
-{"id": "38d49dad-2f8a", "timestamp": "2026-09-14T19:17:36.867Z", "file": "explorations/run-c/src/FlatArrays.fss", "version": "3c25d73361c2", "how": "searched", "part": "64-64 72-72 93-93 99-99 197-198", "words": "Block\\|Ravel\\|valid"}
-{"id": "3c929caf-7d4b", "timestamp": "2026-09-14T19:17:53.262Z", "file": "explorations/run-c4/src/FlatArrays.fss", "how": "searched", "part": "10-10 14-17 24-32 34-37 40-42 49-50 54-54 60-60 62-62 66-66 72-73 79-79 83-83 90-90 92-92 96-96 103-103 105-105 110-110 116-117 126-126 134-134 141-141 147-147 153-153 159-159 168-168 173-173 176-176 179-179", "words": "^view\\|^gather\\|^row\\|^plane\\|^heads\\|^unheads\\|^opr\\|^exp\\|^log\\|^diag\\|^transpose\\|^flat\\|^onehot\\|^pick\\|^vec\\|^zeros\\|^keys\\|^mat\\|^object"}
-{"id": "3c929caf-7d4b", "timestamp": "2026-09-14T19:17:53.262Z", "file": null, "how": "program"}
-{"id": "abce5dcd-121e", "timestamp": "2026-09-14T19:18:06.553Z", "file": null, "how": "program"}
-{"id": "cfbb0843-3f87", "timestamp": "2026-09-14T19:20:51.317Z", "file": "explorations/run-c4/tour/../tour.md", "how": "read", "part": "1-12, filtered"}
-{"id": "cfbb0843-3f87", "timestamp": "2026-09-14T19:20:51.317Z", "file": null, "how": "program"}
-{"id": "df806bd7-1530", "timestamp": "2026-09-14T19:21:23.016Z", "file": "explorations/run-c3/design.md", "version": "5858440e1ed7", "how": "searched", "part": "13-13 21-21 48-48 50-50, filtered", "words": "code lines\\|non-blank\\|counted"}
-{"id": "df806bd7-1530", "timestamp": "2026-09-14T19:21:23.016Z", "file": "explorations/reviews/run-c2-vs-run-c3.md", "version": "6c041ff2dd69", "how": "searched", "part": "47-59", "words": "^## C"}
-{"id": "df806bd7-1530", "timestamp": "2026-09-14T19:21:23.016Z", "file": null, "how": "program"}
-{"id": "cc648acf-e81b", "timestamp": "2026-09-14T19:21:34.806Z", "file": "reviews/run-c2-vs-run-c3.md", "how": "searched", "part": "69-69 88-88 131-131 137-137", "words": "1.45\\|1\\.4×\\|faster"}
-{"id": "cc648acf-e81b", "timestamp": "2026-09-14T19:21:34.806Z", "file": "run-c/checks/round2_threads1.txt", "how": "searched", "part": "7-12 42-42", "words": "total \\|ms)"}
-{"id": "cc648acf-e81b", "timestamp": "2026-09-14T19:21:34.806Z", "file": "run-c3/checks/threads1.txt", "how": "searched", "part": "7-12 38-38", "words": "total \\|ms)"}
-{"id": "cc648acf-e81b", "timestamp": "2026-09-14T19:21:34.806Z", "file": null, "how": "program"}
-{"id": "80c8cb0c-c720", "timestamp": "2026-09-14T19:22:54.711Z", "file": "explorations/reviews/run-c2-vs-run-c3.md", "version": "6c041ff2dd69", "how": "read", "part": "part, filtered"}
-{"id": "3feed6c1-366f", "timestamp": "2026-09-14T19:25:08.962Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "bea1a86d1bc5", "how": "read", "part": "last 3"}
-{"id": "2f187929-269b", "timestamp": "2026-09-14T19:25:59.359Z", "file": null, "how": "program"}
-{"id": "1f8bdde7-d521", "timestamp": "2026-09-14T19:26:08.612Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/crop.png", "how": "read"}
-{"id": "edc59c63-5c2b", "timestamp": "2026-09-14T19:30:24.911Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "last 3"}
-{"id": "edc59c63-5c2b", "timestamp": "2026-09-14T19:30:24.911Z", "file": "explorations/run-c4/checks/threads4.txt", "how": "read", "part": "last 2"}
-{"id": "67e81dee-68c7", "timestamp": "2026-09-14T19:30:41.261Z", "file": "explorations/run-c4/src/../checks/threads1.txt", "how": "read", "part": "last 2"}
-{"id": "67e81dee-68c7", "timestamp": "2026-09-14T19:30:41.261Z", "file": "explorations/run-c4/src/../checks/threads4.txt", "how": "read", "part": "last 2"}
-{"id": "75d75ebf-3a8b", "timestamp": "2026-09-14T19:31:34.895Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "1-3"}
-{"id": "b952b5a1-b1c4", "timestamp": "2026-09-14T19:32:40.651Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "1-300 bytes"}
-{"id": "b32bf671-a74d", "timestamp": "2026-09-14T19:33:25.499Z", "file": null, "how": "program"}
-{"id": "cbc71e53-aaa9", "timestamp": "2026-09-14T19:34:09.898Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "last 1, filtered"}
-{"id": "5b1e4b61-9325", "timestamp": "2026-09-14T19:42:01.446Z", "file": "run-c3/probes/tour/build_tour.py", "how": "read"}
-{"id": "5b1e4b61-9325", "timestamp": "2026-09-14T19:42:01.446Z", "file": "run-c4/tour/row15.svg", "how": "read", "part": "1-1200 bytes"}
-{"id": "c8b6fd56-9a36", "timestamp": "2026-09-14T19:42:18.725Z", "file": "run-c4/checks/threads1.txt", "how": "read", "part": "last 1, filtered"}
-{"id": "c8b6fd56-9a36", "timestamp": "2026-09-14T19:42:18.725Z", "file": null, "how": "program"}
-{"id": "aff0f45b-56dd", "timestamp": "2026-09-14T19:42:47.713Z", "file": null, "how": "program"}
-{"id": "5fce095e-3480", "timestamp": "2026-09-14T19:43:23.188Z", "file": null, "how": "program"}
-{"id": "9bbb521d-4f0c", "timestamp": "2026-09-14T19:43:33.786Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "d32f17158152", "how": "read", "part": "last 1, filtered"}
-{"id": "96821ef7-f525", "timestamp": "2026-09-14T19:43:40.023Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c4_dark.png", "how": "read"}
-{"id": "0ef7531a-a84c", "timestamp": "2026-09-14T19:43:40.837Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c4_light.png", "how": "read"}
-{"id": "640b9bdf-5462", "timestamp": "2026-09-14T19:43:41.573Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c3_dark.png", "how": "read"}
-{"id": "9cb9c617-4576", "timestamp": "2026-09-14T19:43:59.473Z", "file": null, "how": "program"}
-{"id": "ace49fea-75a0", "timestamp": "2026-09-14T19:44:25.241Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "ffd860ada9ed", "how": "read", "part": "last 1, filtered"}
-{"id": "db2c5228-b9ca", "timestamp": "2026-09-14T19:44:44.813Z", "file": null, "how": "program"}
-{"id": "695de286-47aa", "timestamp": "2026-09-14T19:46:38.329Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "134d14ccef89", "how": "read", "part": "last 1, filtered"}
-{"id": "695de286-47aa", "timestamp": "2026-09-14T19:46:38.329Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-11", "R-21", "R-28", "R-47", "R-49", "R-59", "R-80", "R-104", "R-106", "R-131", "R-152", "R-153", "R-164", "R-171"]}
-{"id": "24431eca-bb7c", "timestamp": "2026-09-14T19:48:12.388Z", "file": "explorations/reviews/run-c2-phase1.md", "version": "7b3ae071aec5", "how": "searched", "part": "66-66 75-75 77-77 94-95 123-124 144-144 282-282 285-285 398-398", "words": "s at\\|total\\| s)"}
-{"id": "24431eca-bb7c", "timestamp": "2026-09-14T19:48:12.388Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "b3d55d1b2289", "how": "searched", "part": "7-12 17-17, filtered", "words": "batch 1 step\\|batch 4 loss\\|^total"}
-{"id": "1063e805-9a57", "timestamp": "2026-09-14T19:48:22.237Z", "file": "reviews/run-c2-phase1.md", "how": "read", "part": "90-96"}
-{"id": "1317a16a-4aab", "timestamp": "2026-09-14T19:50:57.592Z", "file": null, "how": "program"}
-{"id": "ffe72a8c-7aaa", "timestamp": "2026-09-14T19:51:10.595Z", "file": "explorations/run-c4/checks/threads4.txt", "version": "d52722e8d335", "how": "read", "part": "last 1, filtered"}
-{"id": "7e94ee8d-a4f7", "timestamp": "2026-09-14T19:55:12.240Z", "file": "explorations/run-c4/checks/threads4.txt", "version": "150b6589524a", "how": "searched", "part": "7-12, filtered", "words": "PASS"}
-{"id": "7e94ee8d-a4f7", "timestamp": "2026-09-14T19:55:12.240Z", "file": "explorations/run-c4/checks/threads4.txt", "version": "150b6589524a", "how": "searched", "part": "7-12, filtered", "words": "FAIL"}
-{"id": "7e94ee8d-a4f7", "timestamp": "2026-09-14T19:55:12.240Z", "file": "explorations/run-c4/checks/<(", "how": "read", "part": "part"}
-{"id": "7e94ee8d-a4f7", "timestamp": "2026-09-14T19:55:12.240Z", "file": "explorations/run-c4/checks/sed", "how": "read", "part": "part"}
-{"id": "7e94ee8d-a4f7", "timestamp": "2026-09-14T19:55:12.240Z", "file": "explorations/run-c4/checks/s/\\([0-9]+ ms\\)//; /^total/d", "how": "read", "part": "part"}
-{"id": "7e94ee8d-a4f7", "timestamp": "2026-09-14T19:55:12.240Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "b3d55d1b2289", "how": "read", "part": "part"}
-{"id": "7e94ee8d-a4f7", "timestamp": "2026-09-14T19:55:12.240Z", "file": "explorations/run-c4/checks/threads4.txt", "version": "150b6589524a", "how": "searched", "part": "7-12, filtered", "words": "batch 1 step\\|batch 4 loss .*golden\\|^total"}
-{"id": "64be248b-0198", "timestamp": "2026-09-14T19:55:44.958Z", "file": null, "how": "program"}
-{"id": "1997b598-f95a", "timestamp": "2026-09-14T19:56:17.014Z", "file": "process-records/11-run-c3.md", "how": "read", "part": "1-40, filtered"}
-{"id": "19d6e972-9e91", "timestamp": "2026-09-14T19:56:25.860Z", "file": null, "how": "program"}
-{"id": "9b4b9739-d464", "timestamp": "2026-09-14T19:56:35.181Z", "file": "explorations/process-records/FORMAT.md", "version": "1e9ce5e3f74b", "how": "read", "part": "part"}
-{"id": "9b4b9739-d464", "timestamp": "2026-09-14T19:56:35.181Z", "file": "explorations/process-records/11-run-c3.md", "version": "917c1ad432ad", "how": "read", "part": "part, filtered"}
-{"id": "e9cc0ee6-c15a", "timestamp": "2026-09-14T19:58:05.744Z", "file": "explorations/process-records/12-run-c4.md", "version": "7e78a47fce65", "how": "searched", "part": "47-47", "words": "c9d"}
-{"id": "6eef316c-7db2", "timestamp": "2026-09-14T20:02:25.507Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-27", "R-32", "R-53", "R-56", "R-90", "R-92", "R-120", "R-142", "R-147", "R-152", "R-161", "R-172"]}
-{"id": "63c356d0-2e4f", "timestamp": "2026-09-14T20:03:10.098Z", "file": null, "how": "program"}
-{"id": "44027d9f-eaac", "timestamp": "2026-09-14T20:03:53.201Z", "file": null, "how": "program"}
-{"id": "0446cfb9-a1a4", "timestamp": "2026-09-14T20:08:43.137Z", "file": "explorations/run-c4/probes/types/REPORT.md", "how": "searched", "part": "21-21 47-47 49-49", "words": "arrow\\|overload\\|171\\|164"}
-{"id": "8d73b1be-6337", "timestamp": "2026-09-14T20:09:12.361Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "aaec14bfab2f", "how": "read", "part": "last 1, filtered"}
-{"id": "8d73b1be-6337", "timestamp": "2026-09-14T20:09:12.361Z", "file": null, "how": "program"}
-{"id": "674b3f86-ed3d", "timestamp": "2026-09-14T20:10:51.539Z", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "searched", "part": "11-19, filtered", "words": "^| *[0-9]\\|^## \\|rung 7\\|rung 8\\|Rung 7\\|Rung 8"}
-{"id": "d620f4f3-449c", "timestamp": "2026-09-14T20:11:38.242Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "56adbdca5a83", "how": "read", "part": "last 1, filtered"}
-{"id": "f231cd38-7ef7", "timestamp": "2026-09-14T20:12:54.339Z", "file": "explorations/run-c4/tour/../checks/threads1.txt", "how": "read", "part": "last 1, filtered"}
-{"id": "f231cd38-7ef7", "timestamp": "2026-09-14T20:12:54.339Z", "file": null, "how": "program"}
-{"id": "e72c745c-dc4e", "timestamp": "2026-09-14T20:13:15.106Z", "file": null, "how": "program"}
-{"id": "44a5dba8-0ee5", "timestamp": "2026-09-14T20:19:45.833Z", "file": "Library/FortressLibrary.fss", "version": "13f0fd5877b2", "how": "searched", "part": "602-602", "words": "epsilon\\|ulp\\|machineEps"}
-{"id": "44a5dba8-0ee5", "timestamp": "2026-09-14T20:19:45.833Z", "file": "explorations/microgpt-port.md", "version": "bffbe28530eb", "how": "searched", "part": "23-23 124-124 143-143 160-160 190-190", "words": "eps\\|1e-5\\|1e-8"}
-{"id": "44a5dba8-0ee5", "timestamp": "2026-09-14T20:19:45.833Z", "file": "explorations/apl/reference/hsu-flat/microgpt_flat.py", "version": "d7b325db1d82", "how": "searched", "part": "12-13 20-20 25-25", "words": "1e-5\\|1e-8\\|eps"}
-{"id": "9bbd8d30-e2f0", "timestamp": "2026-09-14T20:21:56.700Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "90c93ee665c8", "how": "searched", "part": "43-43", "words": "^total\\|VERDICT\\|^exit"}
-{"id": "9bbd8d30-e2f0", "timestamp": "2026-09-14T20:21:56.700Z", "file": null, "how": "program"}
-{"id": "6e250b6f-2376", "timestamp": "2026-09-14T20:43:57.133Z", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "read", "part": "1-60, filtered"}
-{"id": "b1a2986f-1725", "timestamp": "2026-09-14T20:44:29.488Z", "file": "rung-6/DESIGN.md", "how": "read", "part": "part"}
-{"id": "39c2efb4-c99f", "timestamp": "2026-09-14T20:44:30.719Z", "file": "rung-6/Rung6.fss", "how": "read", "part": "1-80, filtered"}
-{"id": "d1653e20-a8d9", "timestamp": "2026-09-14T20:44:38.798Z", "file": "rung-4/DESIGN.md", "how": "read", "part": "part"}
-{"id": "1597d7fe-82c4", "timestamp": "2026-09-14T20:44:39.740Z", "file": "rung-5/DESIGN.md", "how": "read", "part": "part"}
-{"id": "54c7c87d-dd06", "timestamp": "2026-09-14T20:45:26.401Z", "file": null, "how": "program"}
+{"id": "c241fec6-69be", "file": "explorations/run-c/src/MicroGptFlat.fss", "version": "8b5ef5a5536c", "how": "read"}
+{"id": "0a049803-391c", "file": "explorations/run-c/src/FlatArrays.fss", "version": "3c25d73361c2", "how": "read"}
+{"id": "dd00df89-6a32", "file": "explorations/run-c/src/FlatArrays.fsi", "version": "0bfa266e8058", "how": "read"}
+{"id": "dd00df89-6a32", "file": "explorations/run-c/src/FlatData.fsi", "version": "7504c7ebb22c", "how": "read"}
+{"id": "dd00df89-6a32", "file": "explorations/run-c/src/MicroGptFlat.fsi", "version": "7ef0a3affda5", "how": "read"}
+{"id": "8a859ae0-aba1", "file": "explorations/run-c3/src/MicroGptFlat.fss", "version": "824d1d059f95", "how": "read"}
+{"id": "5d384ebe-ad10", "file": "explorations/run-c3/src/FlatArrays.fss", "version": "51195fefeb84", "how": "read"}
+{"id": "e4791c96-90ab", "file": "explorations/run-c3/src/FlatArrays.fsi", "version": "6e278cc080ef", "how": "read"}
+{"id": "e4791c96-90ab", "file": "explorations/run-c3/src/FlatData.fsi", "version": "4f54a91dc481", "how": "read"}
+{"id": "e4791c96-90ab", "file": "explorations/run-c3/src/MicroGptFlat.fsi", "version": "dc680225524f", "how": "read"}
+{"id": "1157b3af-fd6a", "file": "explorations/run-c3/src/FlatData.fss", "version": "6c7a1c28bb30", "how": "read"}
+{"id": "84ed07b8-1ca7", "file": "explorations/reviews/run-c2-vs-run-c3.md", "version": "6c041ff2dd69", "how": "read", "part": "part"}
+{"id": "5d38332e-fa70", "file": "explorations/run-c3/src/MicroGptFlatCheck.fss", "version": "5f854fa98444", "how": "read"}
+{"id": "4c2df69c-8318", "file": "explorations/apl/reference/hsu-flat/microgpt_concise.dyalog", "version": "f6fe0b4f678b", "how": "read"}
+{"id": "4c2df69c-8318", "file": "<(", "how": "read", "part": "part"}
+{"id": "4c2df69c-8318", "file": "grep", "how": "read", "part": "part"}
+{"id": "4c2df69c-8318", "file": "report(\"[^\"]*\"", "how": "read", "part": "part"}
+{"id": "4c2df69c-8318", "file": "explorations/run-c/src/MicroGptFlatCheck.fss", "version": "0a26979d9809", "how": "read", "part": "part"}
+{"id": "4c2df69c-8318", "file": "explorations/run-c/tour/mktour.py", "version": "25a7f925fd61", "how": "read", "part": "1-60"}
+{"id": "4c2df69c-8318", "file": "explorations/run-c/tour/render.sh", "version": "f1b37c9aa21f", "how": "read"}
+{"id": "efdda75c-f976", "file": "explorations/run-c/tour.md", "version": "9db87ef0000a", "how": "read", "part": "1-40"}
+{"id": "efdda75c-f976", "file": "explorations/run-c3/tour.md", "version": "0c22d46ebcb2", "how": "read", "part": "1-30"}
+{"id": "efdda75c-f976", "file": "experiment/env.sh", "version": "0219b250910f", "how": "read"}
+{"id": "efdda75c-f976", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-10", "R-11", "R-12", "R-13", "R-14", "R-15", "R-16", "R-18", "R-27"], "entries_cut": ["R-17", "R-19", "R-20", "R-21", "R-22", "R-23", "R-24", "R-25", "R-26"]}
+{"id": "aad15f09-6e65", "file": "explorations/run-c/tour/mktour.py", "version": "25a7f925fd61", "how": "read", "part": "60-252"}
+{"id": "37fc2e8e-c54a", "file": "explorations/run-c/src/MicroGptFlatCheck.fss", "version": "0a26979d9809", "how": "read", "part": "55-80"}
+{"id": "37fc2e8e-c54a", "file": "explorations/run-c/goldens/batch4.txt", "version": "2c9fdef15da8", "how": "read"}
+{"id": "37fc2e8e-c54a", "file": "explorations/run-c/README.md", "version": "8e12c723b400", "how": "read", "part": "part"}
+{"id": "38d49dad-2f8a", "file": "explorations/run-c/src/FlatArrays.fss", "version": "3c25d73361c2", "how": "searched", "part": "64-64 72-72 93-93 99-99 197-198", "words": "Block\\|Ravel\\|valid"}
+{"id": "3c929caf-7d4b", "file": "explorations/run-c4/src/FlatArrays.fss", "how": "searched", "part": "10-10 14-17 24-32 34-37 40-42 49-50 54-54 60-60 62-62 66-66 72-73 79-79 83-83 90-90 92-92 96-96 103-103 105-105 110-110 116-117 126-126 134-134 141-141 147-147 153-153 159-159 168-168 173-173 176-176 179-179", "words": "^view\\|^gather\\|^row\\|^plane\\|^heads\\|^unheads\\|^opr\\|^exp\\|^log\\|^diag\\|^transpose\\|^flat\\|^onehot\\|^pick\\|^vec\\|^zeros\\|^keys\\|^mat\\|^object"}
+{"id": "cfbb0843-3f87", "file": "explorations/run-c4/tour/../tour.md", "how": "read", "part": "1-12, filtered"}
+{"id": "df806bd7-1530", "file": "explorations/run-c3/design.md", "version": "5858440e1ed7", "how": "searched", "part": "13-13 21-21 48-48 50-50, filtered", "words": "code lines\\|non-blank\\|counted"}
+{"id": "df806bd7-1530", "file": "explorations/reviews/run-c2-vs-run-c3.md", "version": "6c041ff2dd69", "how": "searched", "part": "47-59", "words": "^## C"}
+{"id": "cc648acf-e81b", "file": "reviews/run-c2-vs-run-c3.md", "how": "searched", "part": "69-69 88-88 131-131 137-137", "words": "1.45\\|1\\.4×\\|faster"}
+{"id": "cc648acf-e81b", "file": "run-c/checks/round2_threads1.txt", "how": "searched", "part": "7-12 42-42", "words": "total \\|ms)"}
+{"id": "cc648acf-e81b", "file": "run-c3/checks/threads1.txt", "how": "searched", "part": "7-12 38-38", "words": "total \\|ms)"}
+{"id": "80c8cb0c-c720", "file": "explorations/reviews/run-c2-vs-run-c3.md", "version": "6c041ff2dd69", "how": "read", "part": "part, filtered"}
+{"id": "3feed6c1-366f", "file": "explorations/run-c4/checks/threads1.txt", "version": "bea1a86d1bc5", "how": "read", "part": "last 3"}
+{"id": "1f8bdde7-d521", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/crop.png", "how": "read"}
+{"id": "edc59c63-5c2b", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "last 3"}
+{"id": "edc59c63-5c2b", "file": "explorations/run-c4/checks/threads4.txt", "how": "read", "part": "last 2"}
+{"id": "67e81dee-68c7", "file": "explorations/run-c4/src/../checks/threads1.txt", "how": "read", "part": "last 2"}
+{"id": "67e81dee-68c7", "file": "explorations/run-c4/src/../checks/threads4.txt", "how": "read", "part": "last 2"}
+{"id": "75d75ebf-3a8b", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "1-3"}
+{"id": "b952b5a1-b1c4", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "1-300 bytes"}
+{"id": "cbc71e53-aaa9", "file": "explorations/run-c4/checks/threads1.txt", "version": "fa9fe8124c98", "how": "read", "part": "last 1, filtered"}
+{"id": "5b1e4b61-9325", "file": "run-c3/probes/tour/build_tour.py", "how": "read"}
+{"id": "5b1e4b61-9325", "file": "run-c4/tour/row15.svg", "how": "read", "part": "1-1200 bytes"}
+{"id": "c8b6fd56-9a36", "file": "run-c4/checks/threads1.txt", "how": "read", "part": "last 1, filtered"}
+{"id": "9bbb521d-4f0c", "file": "explorations/run-c4/checks/threads1.txt", "version": "d32f17158152", "how": "read", "part": "last 1, filtered"}
+{"id": "96821ef7-f525", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c4_dark.png", "how": "read"}
+{"id": "0ef7531a-a84c", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c4_light.png", "how": "read"}
+{"id": "640b9bdf-5462", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c3_dark.png", "how": "read"}
+{"id": "ace49fea-75a0", "file": "explorations/run-c4/checks/threads1.txt", "version": "ffd860ada9ed", "how": "read", "part": "last 1, filtered"}
+{"id": "695de286-47aa", "file": "explorations/run-c4/checks/threads1.txt", "version": "134d14ccef89", "how": "read", "part": "last 1, filtered"}
+{"id": "695de286-47aa", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-11", "R-21", "R-28", "R-47", "R-49", "R-59", "R-80", "R-104", "R-106", "R-131", "R-152", "R-153", "R-164", "R-171"]}
+{"id": "24431eca-bb7c", "file": "explorations/reviews/run-c2-phase1.md", "version": "7b3ae071aec5", "how": "searched", "part": "66-66 75-75 77-77 94-95 123-124 144-144 282-282 285-285 398-398", "words": "s at\\|total\\| s)"}
+{"id": "24431eca-bb7c", "file": "explorations/run-c4/checks/threads1.txt", "version": "b3d55d1b2289", "how": "searched", "part": "7-12 17-17, filtered", "words": "batch 1 step\\|batch 4 loss\\|^total"}
+{"id": "1063e805-9a57", "file": "reviews/run-c2-phase1.md", "how": "read", "part": "90-96"}
+{"id": "ffe72a8c-7aaa", "file": "explorations/run-c4/checks/threads4.txt", "version": "d52722e8d335", "how": "read", "part": "last 1, filtered"}
+{"id": "7e94ee8d-a4f7", "file": "explorations/run-c4/checks/threads4.txt", "version": "150b6589524a", "how": "searched", "part": "7-12, filtered", "words": "PASS"}
+{"id": "7e94ee8d-a4f7", "file": "explorations/run-c4/checks/threads4.txt", "version": "150b6589524a", "how": "searched", "part": "7-12, filtered", "words": "FAIL"}
+{"id": "7e94ee8d-a4f7", "file": "explorations/run-c4/checks/<(", "how": "read", "part": "part"}
+{"id": "7e94ee8d-a4f7", "file": "explorations/run-c4/checks/sed", "how": "read", "part": "part"}
+{"id": "7e94ee8d-a4f7", "file": "explorations/run-c4/checks/s/\\([0-9]+ ms\\)//; /^total/d", "how": "read", "part": "part"}
+{"id": "7e94ee8d-a4f7", "file": "explorations/run-c4/checks/threads1.txt", "version": "b3d55d1b2289", "how": "read", "part": "part"}
+{"id": "7e94ee8d-a4f7", "file": "explorations/run-c4/checks/threads4.txt", "version": "150b6589524a", "how": "searched", "part": "7-12, filtered", "words": "batch 1 step\\|batch 4 loss .*golden\\|^total"}
+{"id": "1997b598-f95a", "file": "process-records/11-run-c3.md", "how": "read", "part": "1-40, filtered"}
+{"id": "9b4b9739-d464", "file": "explorations/process-records/FORMAT.md", "version": "1e9ce5e3f74b", "how": "read", "part": "part"}
+{"id": "9b4b9739-d464", "file": "explorations/process-records/11-run-c3.md", "version": "917c1ad432ad", "how": "read", "part": "part, filtered"}
+{"id": "e9cc0ee6-c15a", "file": "explorations/process-records/12-run-c4.md", "version": "7e78a47fce65", "how": "searched", "part": "47-47", "words": "c9d"}
+{"id": "6eef316c-7db2", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-27", "R-32", "R-53", "R-56", "R-90", "R-92", "R-120", "R-142", "R-147", "R-152", "R-161", "R-172"]}
+{"id": "0446cfb9-a1a4", "file": "explorations/run-c4/probes/types/REPORT.md", "how": "searched", "part": "21-21 47-47 49-49", "words": "arrow\\|overload\\|171\\|164"}
+{"id": "8d73b1be-6337", "file": "explorations/run-c4/checks/threads1.txt", "version": "aaec14bfab2f", "how": "read", "part": "last 1, filtered"}
+{"id": "674b3f86-ed3d", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "searched", "part": "11-19, filtered", "words": "^| *[0-9]\\|^## \\|rung 7\\|rung 8\\|Rung 7\\|Rung 8"}
+{"id": "d620f4f3-449c", "file": "explorations/run-c4/checks/threads1.txt", "version": "56adbdca5a83", "how": "read", "part": "last 1, filtered"}
+{"id": "f231cd38-7ef7", "file": "explorations/run-c4/tour/../checks/threads1.txt", "how": "read", "part": "last 1, filtered"}
+{"id": "44a5dba8-0ee5", "file": "Library/FortressLibrary.fss", "version": "13f0fd5877b2", "how": "searched", "part": "602-602", "words": "epsilon\\|ulp\\|machineEps"}
+{"id": "44a5dba8-0ee5", "file": "explorations/microgpt-port.md", "version": "bffbe28530eb", "how": "searched", "part": "23-23 124-124 143-143 160-160 190-190", "words": "eps\\|1e-5\\|1e-8"}
+{"id": "44a5dba8-0ee5", "file": "explorations/apl/reference/hsu-flat/microgpt_flat.py", "version": "d7b325db1d82", "how": "searched", "part": "12-13 20-20 25-25", "words": "1e-5\\|1e-8\\|eps"}
+{"id": "9bbd8d30-e2f0", "file": "explorations/run-c4/checks/threads1.txt", "version": "90c93ee665c8", "how": "searched", "part": "43-43", "words": "^total\\|VERDICT\\|^exit"}
+{"id": "6e250b6f-2376", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "read", "part": "1-60, filtered"}
+{"id": "b1a2986f-1725", "file": "rung-6/DESIGN.md", "how": "read", "part": "part"}
+{"id": "39c2efb4-c99f", "file": "rung-6/Rung6.fss", "how": "read", "part": "1-80, filtered"}
+{"id": "d1653e20-a8d9", "file": "rung-4/DESIGN.md", "how": "read", "part": "part"}
+{"id": "1597d7fe-82c4", "file": "rung-5/DESIGN.md", "how": "read", "part": "part"}

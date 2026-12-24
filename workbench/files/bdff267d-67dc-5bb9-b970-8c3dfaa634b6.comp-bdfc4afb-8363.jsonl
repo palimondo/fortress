@@ -1,12 +1,12 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-bdfc4afb-8363", "on": {"conversation": "dc3564772994"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "0fef0226-d9a7", "timestamp": "2026-08-23T10:51:40.824Z", "file": "explorations/rebuild-plan.md", "version": "de18019cd32e", "how": "read", "part": "434-468"}
-{"id": "74b16680-e73c", "timestamp": "2026-08-23T11:37:38.502Z", "file": "README.md", "version": "d7b49738cd24", "how": "searched", "part": "201-201", "words": "JDK and Apache Ant\\|Building"}
-{"id": "f8b30dee-c0e3", "timestamp": "2026-08-23T11:37:42.583Z", "file": "README.md", "tree": "fortress-clean", "how": "read", "part": "195-214"}
-{"id": "98cd4971-f678", "timestamp": "2026-08-23T11:38:01.876Z", "file": "explorations/rebuild-plan.md", "version": "1fafa92c21b5", "how": "read", "part": "480-494"}
-{"id": "3101f80d-9523", "timestamp": "2026-08-23T11:43:40.644Z", "file": "explorations/rebuild-plan.md", "version": "a9619d6fbfc2", "how": "searched", "part": "88-88", "words": "tag"}
-{"id": "3101f80d-9523", "timestamp": "2026-08-23T11:43:40.644Z", "file": "explorations/modernization-plan.md", "version": "2ef4d9a3f34d", "how": "searched", "part": "214-214 274-274", "words": "tag"}
-{"id": "02511481-117b", "timestamp": "2026-08-23T11:43:43.386Z", "file": "explorations/modernization-plan.md", "version": "2ef4d9a3f34d", "how": "read", "part": "200-229"}
-{"id": "6bf7fa33-66f2", "timestamp": "2026-08-23T11:43:57.397Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/bqm6r3hav.txt", "how": "searched", "part": "1-3", "words": "push --tags\\|tag namespace\\|namespace of tags\\|minimal.*JDK.*tag\\|tag.*rung\\|rung.*tag\\|tags.*rung"}
-{"id": "6bf7fa33-66f2", "timestamp": "2026-08-23T11:43:57.397Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/bqm6r3hav.txt", "how": "searched", "part": "1-3", "words": "push --tags"}
-{"id": "6df84242-b55d", "timestamp": "2026-08-23T11:44:33.460Z", "file": "explorations/readme-plan.md", "version": "b2fa5d335eb8", "how": "searched", "part": "24-25 27-27", "words": "ladder/"}
-{"id": "5f523a27-44ce", "timestamp": "2026-08-23T11:44:45.084Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-current-messages.txt", "how": "read"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-bdfc4afb-8363", "on": {"conversation": "dc3564772994"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "0fef0226-d9a7", "file": "explorations/rebuild-plan.md", "version": "de18019cd32e", "how": "read", "part": "434-468"}
+{"id": "74b16680-e73c", "file": "README.md", "version": "d7b49738cd24", "how": "searched", "part": "201-201", "words": "JDK and Apache Ant\\|Building"}
+{"id": "f8b30dee-c0e3", "file": "README.md", "tree": "fortress-clean", "how": "read", "part": "195-214"}
+{"id": "98cd4971-f678", "file": "explorations/rebuild-plan.md", "version": "1fafa92c21b5", "how": "read", "part": "480-494"}
+{"id": "3101f80d-9523", "file": "explorations/rebuild-plan.md", "version": "a9619d6fbfc2", "how": "searched", "part": "88-88", "words": "tag"}
+{"id": "3101f80d-9523", "file": "explorations/modernization-plan.md", "version": "2ef4d9a3f34d", "how": "searched", "part": "214-214 274-274", "words": "tag"}
+{"id": "02511481-117b", "file": "explorations/modernization-plan.md", "version": "2ef4d9a3f34d", "how": "read", "part": "200-229"}
+{"id": "6bf7fa33-66f2", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/bqm6r3hav.txt", "how": "searched", "part": "1-3", "words": "push --tags\\|tag namespace\\|namespace of tags\\|minimal.*JDK.*tag\\|tag.*rung\\|rung.*tag\\|tags.*rung"}
+{"id": "6bf7fa33-66f2", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/bqm6r3hav.txt", "how": "searched", "part": "1-3", "words": "push --tags"}
+{"id": "6df84242-b55d", "file": "explorations/readme-plan.md", "version": "b2fa5d335eb8", "how": "searched", "part": "24-25 27-27", "words": "ladder/"}
+{"id": "5f523a27-44ce", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-current-messages.txt", "how": "read"}

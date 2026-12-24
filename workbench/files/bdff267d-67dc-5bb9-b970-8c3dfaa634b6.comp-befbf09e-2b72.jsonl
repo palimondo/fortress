@@ -1,7 +1,7 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-befbf09e-2b72", "on": {"conversation": "1d0996b0f971"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "333ab1c8-bbfc", "timestamp": "2026-08-22T11:43:13.047Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortress-readme.md", "how": "read"}
-{"id": "cd7b8e35-9655", "timestamp": "2026-08-22T11:43:34.806Z", "file": "research/extracts/SteeleJuliaCon2016-extract.md", "version": "1e06df5e72c0", "how": "searched", "part": "8-8 37-37", "words": "youtube|watch\\?v="}
-{"id": "a6061f67-e38e", "timestamp": "2026-08-22T11:43:38.877Z", "file": "research/extracts/SteeleJuliaCon2016-extract.md", "version": "1e06df5e72c0", "how": "searched", "part": "181-191", "words": "euphemism|grand vision|pull it off"}
-{"id": "97905fcf-a2b9", "timestamp": "2026-08-22T11:45:50.470Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/artifact-73a3f32f-1787387681-e758.html", "how": "read"}
-{"id": "2652d9c6-808a", "timestamp": "2026-08-22T11:47:48.132Z", "file": "research/authorship.md", "how": "read"}
-{"id": "3d34e533-3afb", "timestamp": "2026-08-22T11:48:30.354Z", "file": "README.md", "version": "d5e07ac000a0", "how": "read", "part": "1-20"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-befbf09e-2b72", "on": {"conversation": "1d0996b0f971"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "333ab1c8-bbfc", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortress-readme.md", "how": "read"}
+{"id": "cd7b8e35-9655", "file": "research/extracts/SteeleJuliaCon2016-extract.md", "version": "1e06df5e72c0", "how": "searched", "part": "8-8 37-37", "words": "youtube|watch\\?v="}
+{"id": "a6061f67-e38e", "file": "research/extracts/SteeleJuliaCon2016-extract.md", "version": "1e06df5e72c0", "how": "searched", "part": "181-191", "words": "euphemism|grand vision|pull it off"}
+{"id": "97905fcf-a2b9", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/artifact-73a3f32f-1787387681-e758.html", "how": "read"}
+{"id": "2652d9c6-808a", "file": "research/authorship.md", "how": "read"}
+{"id": "3d34e533-3afb", "file": "README.md", "version": "d5e07ac000a0", "how": "read", "part": "1-20"}

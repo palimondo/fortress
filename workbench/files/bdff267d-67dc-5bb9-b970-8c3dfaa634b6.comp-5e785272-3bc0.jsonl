@@ -1,6 +1,6 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-5e785272-3bc0", "on": {"conversation": "1a26b6afff5d"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "4f3c07d4-c91c", "timestamp": "2026-08-23T05:38:40.565Z", "file": "explorations/rebuild-plan.md", "version": "6f923784d0c5", "how": "searched", "part": "24-25 37-37 52-52 111-112 156-157 167-168 170-170 204-204 208-208 214-214 253-253 421-421 432-432 448-448", "words": "3595f511|README"}
-{"id": "99ea9401-bbda", "timestamp": "2026-08-23T05:48:44.009Z", "file": "explorations/rebuild-plan.md", "version": "6f923784d0c5", "how": "read"}
-{"id": "6a1718d3-a1e6", "timestamp": "2026-08-23T05:50:21.357Z", "file": "README.md", "version": "d7b49738cd24", "at": "eb7e91859", "how": "read", "part": "part"}
-{"id": "100e1927-18d7", "timestamp": "2026-08-23T06:05:44.148Z", "file": "explorations/rebuild-plan.md", "version": "37ad5daf0c77", "how": "searched", "part": "1-1 9-9 37-37 72-72 124-124 146-146 156-156 158-158 224-224 367-367 424-424 434-434 456-456", "words": "^#\\|^## \\|^### "}
-{"id": "ebf8f75c-4e81", "timestamp": "2026-08-23T06:05:47.271Z", "file": "explorations/rebuild-plan.md", "version": "37ad5daf0c77", "how": "read", "part": "124-158"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-5e785272-3bc0", "on": {"conversation": "1a26b6afff5d"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "4f3c07d4-c91c", "file": "explorations/rebuild-plan.md", "version": "6f923784d0c5", "how": "searched", "part": "24-25 37-37 52-52 111-112 156-157 167-168 170-170 204-204 208-208 214-214 253-253 421-421 432-432 448-448", "words": "3595f511|README"}
+{"id": "99ea9401-bbda", "file": "explorations/rebuild-plan.md", "version": "6f923784d0c5", "how": "read"}
+{"id": "6a1718d3-a1e6", "file": "README.md", "version": "d7b49738cd24", "at": "eb7e91859", "how": "read", "part": "part"}
+{"id": "100e1927-18d7", "file": "explorations/rebuild-plan.md", "version": "37ad5daf0c77", "how": "searched", "part": "1-1 9-9 37-37 72-72 124-124 146-146 156-156 158-158 224-224 367-367 424-424 434-434 456-456", "words": "^#\\|^## \\|^### "}
+{"id": "ebf8f75c-4e81", "file": "explorations/rebuild-plan.md", "version": "37ad5daf0c77", "how": "read", "part": "124-158"}

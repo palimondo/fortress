@@ -1,4 +1,4 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-37d4a318-9c0f", "on": {"conversation": "c791fa45c4b9"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "c8b62a2d-a007", "timestamp": "2026-08-23T11:47:04.992Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-current-messages.txt", "how": "read"}
-{"id": "4400fe88-bbfd", "timestamp": "2026-08-23T11:47:05.000Z", "file": "explorations/readme-plan.md", "version": "b2fa5d335eb8", "how": "read"}
-{"id": "21daa2c3-0485", "timestamp": "2026-08-23T11:49:22.900Z", "file": "explorations/rebuild-plan.md", "version": "a9619d6fbfc2", "how": "read", "part": "470-495"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-37d4a318-9c0f", "on": {"conversation": "c791fa45c4b9"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "4400fe88-bbfd", "file": "explorations/readme-plan.md", "version": "b2fa5d335eb8", "how": "read"}
+{"id": "c8b62a2d-a007", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/c2-current-messages.txt", "how": "read"}
+{"id": "21daa2c3-0485", "file": "explorations/rebuild-plan.md", "version": "a9619d6fbfc2", "how": "read", "part": "470-495"}

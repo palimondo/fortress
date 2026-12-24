@@ -1,30 +1,30 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-a85aa77d-e33a", "on": {"conversation": "44fc2bf02642"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "a4106903-4790", "timestamp": "2026-08-21T18:15:14.868Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/TemplateGapClass.java", "version": "cba06aadc3c3", "how": "searched", "part": "70-70", "words": "Deterministic provenance"}
-{"id": "a4106903-4790", "timestamp": "2026-08-21T18:15:14.868Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/EllipsesNode.java", "version": "4bc1c17773c1", "how": "searched", "part": "55-55", "words": "Deterministic provenance"}
-{"id": "a4106903-4790", "timestamp": "2026-08-21T18:15:14.868Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/TransformationNode.java", "version": "7d113e5c0d33", "how": "searched", "part": "57-57", "words": "Deterministic provenance"}
-{"id": "902779b7-43f5", "timestamp": "2026-08-21T18:15:36.175Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/EllipsesNode.java", "version": "4bc1c17773c1", "how": "read", "part": "50-61"}
-{"id": "cce64f44-f02e", "timestamp": "2026-08-21T18:51:53.589Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/NightlyCompilerJUTest.java", "version": "4f11c4649c18", "how": "searched", "part": "28-28", "words": "resetRepository"}
-{"id": "cce64f44-f02e", "timestamp": "2026-08-21T18:51:53.589Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/CompilerJUTest.java", "version": "8207d114f684", "how": "searched", "part": "31-31", "words": "resetRepository"}
-{"id": "cce64f44-f02e", "timestamp": "2026-08-21T18:51:53.589Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/LibraryJUTest.java", "version": "9ec50b1e9fe5", "how": "searched", "part": "31-31", "words": "resetRepository"}
-{"id": "cce64f44-f02e", "timestamp": "2026-08-21T18:51:53.589Z", "file": "ProjectFortress/src/com/sun/fortress/Shell.java", "version": "2ffcd1552239", "how": "searched", "part": "115-115", "words": "resetRepository"}
-{"id": "cec0d00c-9984", "timestamp": "2026-08-21T18:52:00.674Z", "file": "ProjectFortress/src/com/sun/fortress/Shell.java", "version": "2ffcd1552239", "how": "read", "part": "100-135"}
-{"id": "608241f3-2b80", "timestamp": "2026-08-21T18:52:02.084Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/CompilerJUTest.java", "version": "8207d114f684", "how": "read", "part": "1-45"}
-{"id": "608241f3-2b80", "timestamp": "2026-08-21T18:52:02.084Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/LibraryJUTest.java", "version": "9ec50b1e9fe5", "how": "read", "part": "1-45"}
-{"id": "f9a36921-399c", "timestamp": "2026-08-21T18:52:08.407Z", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "56-56 128-129 181-181 215-215 218-218 230-230 306-306 323-323 432-432 525-525 574-574 698-698 778-778 783-783 806-806 811-811 819-819 824-824 832-833 836-836 841-841 845-845 850-850 858-858 861-861 870-870 875-875 883-883 886-886 895-895 900-900 908-910 913-913 918-918 922-922 927-927 942-942 944-944 951-951 961-961 966-966 980-980 988-988 997-997 1002-1002 1008-1008", "words": "testFast\\|junit\\|CompilerJUTest\\|LibraryJUTest\\|OtherCompiler\\|SystemJUTest"}
-{"id": "24e12e09-1485", "timestamp": "2026-08-21T18:52:15.218Z", "file": "build.xml", "version": "dc0c17a4de7a", "how": "read", "part": "300-330 918-955"}
-{"id": "00027fac-2d34", "timestamp": "2026-08-21T18:52:39.462Z", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "204-224 309-316", "words": "cleanCache"}
-{"id": "00027fac-2d34", "timestamp": "2026-08-21T18:52:39.462Z", "file": "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java", "version": "72ed6e23e16c", "how": "searched", "part": "206-206 211-211 222-222 237-237 313-313 325-325 328-328 331-331, filtered", "words": "getBoolean"}
-{"id": "886d15b0-5cf7", "timestamp": "2026-08-21T18:52:42.667Z", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "353-368", "words": "<target name=\"cleanCache\""}
-{"id": "886d15b0-5cf7", "timestamp": "2026-08-21T18:52:42.667Z", "file": "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java", "version": "72ed6e23e16c", "how": "read", "part": "225-265"}
-{"id": "04002650-1295", "timestamp": "2026-08-21T18:52:46.411Z", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "42-43 125-125", "words": "name=\"cache0\"\\|name=\"cache1\"\\|name=\"test.results\""}
-{"id": "1f91c3ed-bfad", "timestamp": "2026-08-21T19:14:22.624Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/by3rvp66w.output", "how": "read"}
-{"id": "1f91c3ed-bfad", "timestamp": "2026-08-21T19:14:22.624Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-compile.time", "how": "read"}
-{"id": "1f91c3ed-bfad", "timestamp": "2026-08-21T19:14:22.624Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-testFast-1.time", "how": "read"}
-{"id": "1f91c3ed-bfad", "timestamp": "2026-08-21T19:14:22.624Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-testFast-2.time", "how": "read"}
-{"id": "1f91c3ed-bfad", "timestamp": "2026-08-21T19:14:22.624Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-testSystem.time", "how": "read"}
-{"id": "1f91c3ed-bfad", "timestamp": "2026-08-21T19:14:22.624Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-gitstatus-after1.txt", "how": "read"}
-{"id": "87b81471-8a2f", "timestamp": "2026-08-21T19:17:53.135Z", "file": "JAVA_HOME", "version": "449052f60257", "how": "read"}
-{"id": "87b81471-8a2f", "timestamp": "2026-08-21T19:17:53.135Z", "file": "build_fortress.sh", "version": "a10e10b801bb", "how": "read", "part": "1-15"}
-{"id": "87b81471-8a2f", "timestamp": "2026-08-21T19:17:53.135Z", "file": "help.tex", "version": "9cf6a541da72", "how": "read", "part": "1-8"}
-{"id": "c96d5f07-dfb6", "timestamp": "2026-08-21T19:18:21.730Z", "file": "research/README.md", "version": "af602a8ed7a1", "how": "read", "part": "1-60"}
-{"id": "906fda1a-35d2", "timestamp": "2026-08-21T19:18:25.761Z", "file": "research/README.md", "version": "af602a8ed7a1", "how": "read", "part": "60-200"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-a85aa77d-e33a", "on": {"conversation": "44fc2bf02642"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "a4106903-4790", "file": "ProjectFortress/src/com/sun/fortress/astgen/TemplateGapClass.java", "version": "cba06aadc3c3", "how": "searched", "part": "70-70", "words": "Deterministic provenance"}
+{"id": "a4106903-4790", "file": "ProjectFortress/src/com/sun/fortress/astgen/EllipsesNode.java", "version": "4bc1c17773c1", "how": "searched", "part": "55-55", "words": "Deterministic provenance"}
+{"id": "a4106903-4790", "file": "ProjectFortress/src/com/sun/fortress/astgen/TransformationNode.java", "version": "7d113e5c0d33", "how": "searched", "part": "57-57", "words": "Deterministic provenance"}
+{"id": "902779b7-43f5", "file": "ProjectFortress/src/com/sun/fortress/astgen/EllipsesNode.java", "version": "4bc1c17773c1", "how": "read", "part": "50-61"}
+{"id": "cce64f44-f02e", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/NightlyCompilerJUTest.java", "version": "4f11c4649c18", "how": "searched", "part": "28-28", "words": "resetRepository"}
+{"id": "cce64f44-f02e", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/CompilerJUTest.java", "version": "8207d114f684", "how": "searched", "part": "31-31", "words": "resetRepository"}
+{"id": "cce64f44-f02e", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/LibraryJUTest.java", "version": "9ec50b1e9fe5", "how": "searched", "part": "31-31", "words": "resetRepository"}
+{"id": "cce64f44-f02e", "file": "ProjectFortress/src/com/sun/fortress/Shell.java", "version": "2ffcd1552239", "how": "searched", "part": "115-115", "words": "resetRepository"}
+{"id": "cec0d00c-9984", "file": "ProjectFortress/src/com/sun/fortress/Shell.java", "version": "2ffcd1552239", "how": "read", "part": "100-135"}
+{"id": "608241f3-2b80", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/CompilerJUTest.java", "version": "8207d114f684", "how": "read", "part": "1-45"}
+{"id": "608241f3-2b80", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/LibraryJUTest.java", "version": "9ec50b1e9fe5", "how": "read", "part": "1-45"}
+{"id": "f9a36921-399c", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "56-56 128-129 181-181 215-215 218-218 230-230 306-306 323-323 432-432 525-525 574-574 698-698 778-778 783-783 806-806 811-811 819-819 824-824 832-833 836-836 841-841 845-845 850-850 858-858 861-861 870-870 875-875 883-883 886-886 895-895 900-900 908-910 913-913 918-918 922-922 927-927 942-942 944-944 951-951 961-961 966-966 980-980 988-988 997-997 1002-1002 1008-1008", "words": "testFast\\|junit\\|CompilerJUTest\\|LibraryJUTest\\|OtherCompiler\\|SystemJUTest"}
+{"id": "24e12e09-1485", "file": "build.xml", "version": "dc0c17a4de7a", "how": "read", "part": "300-330 918-955"}
+{"id": "00027fac-2d34", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "204-224 309-316", "words": "cleanCache"}
+{"id": "00027fac-2d34", "file": "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java", "version": "72ed6e23e16c", "how": "searched", "part": "206-206 211-211 222-222 237-237 313-313 325-325 328-328 331-331, filtered", "words": "getBoolean"}
+{"id": "886d15b0-5cf7", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "353-368", "words": "<target name=\"cleanCache\""}
+{"id": "886d15b0-5cf7", "file": "ProjectFortress/src/com/sun/fortress/repository/ProjectProperties.java", "version": "72ed6e23e16c", "how": "read", "part": "225-265"}
+{"id": "04002650-1295", "file": "build.xml", "version": "dc0c17a4de7a", "how": "searched", "part": "42-43 125-125", "words": "name=\"cache0\"\\|name=\"cache1\"\\|name=\"test.results\""}
+{"id": "1f91c3ed-bfad", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/by3rvp66w.output", "how": "read"}
+{"id": "1f91c3ed-bfad", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-compile.time", "how": "read"}
+{"id": "1f91c3ed-bfad", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-testFast-1.time", "how": "read"}
+{"id": "1f91c3ed-bfad", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-testFast-2.time", "how": "read"}
+{"id": "1f91c3ed-bfad", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-testSystem.time", "how": "read"}
+{"id": "1f91c3ed-bfad", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/speedup-gitstatus-after1.txt", "how": "read"}
+{"id": "87b81471-8a2f", "file": "JAVA_HOME", "version": "449052f60257", "how": "read"}
+{"id": "87b81471-8a2f", "file": "build_fortress.sh", "version": "a10e10b801bb", "how": "read", "part": "1-15"}
+{"id": "87b81471-8a2f", "file": "help.tex", "version": "9cf6a541da72", "how": "read", "part": "1-8"}
+{"id": "c96d5f07-dfb6", "file": "research/README.md", "version": "af602a8ed7a1", "how": "read", "part": "1-60"}
+{"id": "906fda1a-35d2", "file": "research/README.md", "version": "af602a8ed7a1", "how": "read", "part": "60-200"}

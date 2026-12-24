@@ -1,5 +1,5 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-32024f0a-f009", "on": {"conversation": "d501098af80f"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "a4b470c8-e181", "timestamp": "2026-08-21T21:11:51.007Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a2b4793eb3cf4df61.output", "how": "read", "part": "last 2000 bytes"}
-{"id": "cd95f955-ebab", "timestamp": "2026-08-21T21:13:23.356Z", "file": "explorations/repo-internals.md", "version": "b16fb39ab41d", "how": "read"}
-{"id": "f0f06f81-8b31", "timestamp": "2026-08-21T21:14:36.633Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortress-readme.md", "how": "read"}
-{"id": "5744697c-5032", "timestamp": "2026-08-21T21:15:47.125Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/artifact-73a3f32f-1787341389-bdd2.html", "how": "read"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-32024f0a-f009", "on": {"conversation": "d501098af80f"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "a4b470c8-e181", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a2b4793eb3cf4df61.output", "how": "read", "part": "last 2000 bytes"}
+{"id": "cd95f955-ebab", "file": "explorations/repo-internals.md", "version": "b16fb39ab41d", "how": "read"}
+{"id": "f0f06f81-8b31", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fortress-readme.md", "how": "read"}
+{"id": "5744697c-5032", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tool-results/artifact-73a3f32f-1787341389-bdd2.html", "how": "read"}

@@ -1,36 +1,34 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-58a00297-eb01", "on": {"conversation": "2e629ce4caf1"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "46592a06-bf1a", "timestamp": "2026-08-19T07:08:43.644Z", "file": "/root/.claude/settings.json", "how": "read"}
-{"id": "24df8ba9-a4ae", "timestamp": "2026-08-19T07:08:53.211Z", "file": "/root/.claude/launcher-settings.json", "how": "read"}
-{"id": "f1790f4e-74ae", "timestamp": "2026-08-19T07:09:06.177Z", "file": null, "how": "program"}
-{"id": "5d9f3e37-a9d0", "timestamp": "2026-08-19T09:05:34.531Z", "file": "README.md", "version": "54fcf673910b", "how": "searched", "part": "27-27", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
-{"id": "5d9f3e37-a9d0", "timestamp": "2026-08-19T09:05:34.531Z", "file": "CLAUDE.md", "version": "a4b93715db6e", "how": "searched", "part": "6-6", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
-{"id": "5d9f3e37-a9d0", "timestamp": "2026-08-19T09:05:34.531Z", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "5-5", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
-{"id": "5d9f3e37-a9d0", "timestamp": "2026-08-19T09:05:34.531Z", "file": "explorations/modernization-plan.md", "version": "3a7a285b20d9", "how": "searched", "part": "30-30 122-122 153-153", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
-{"id": "5d9f3e37-a9d0", "timestamp": "2026-08-19T09:05:34.531Z", "file": "ProjectFortress/third_party/scala/THIRDPARTYLICENSEREADME.txt", "version": "dccd2ce6cfa4", "how": "searched", "part": "7-7", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
-{"id": "b730eaff-1f6c", "timestamp": "2026-08-19T09:05:47.849Z", "file": "bin/fortress_leaks", "version": "5ba864563831", "how": "read", "part": "1-40"}
-{"id": "a2a0dbb0-91ea", "timestamp": "2026-08-19T09:05:58.188Z", "file": "build.xml", "version": "638287e6e0cc", "how": "searched", "part": "46-46 66-68 70-77 84-84 86-86 146-151", "words": "scala"}
-{"id": "a2a0dbb0-91ea", "timestamp": "2026-08-19T09:05:58.188Z", "file": "bin/fortress_classpath", "version": "6b861e17535c", "how": "searched", "part": "28-28", "words": "scala"}
-{"id": "a2a0dbb0-91ea", "timestamp": "2026-08-19T09:05:58.188Z", "file": "bin/fortress-old", "version": "ade4bb6d8348", "how": "searched", "part": "76-76", "words": "scala"}
-{"id": "a2a0dbb0-91ea", "timestamp": "2026-08-19T09:05:58.188Z", "file": "bin/fortress.bat", "version": "e1d7ee554c56", "how": "searched", "part": "15-15", "words": "scala"}
-{"id": "a2a0dbb0-91ea", "timestamp": "2026-08-19T09:05:58.188Z", "file": "DOT_idea/libraries/scala.xml", "version": "6cb003be3907", "how": "searched", "part": "2-2 4-7", "words": "scala"}
-{"id": "6ce795b7-47f6", "timestamp": "2026-08-19T09:06:04.813Z", "file": "bin/fortress.bat", "version": "e1d7ee554c56", "how": "searched", "part": "12-12", "words": "SV=\\|set SV"}
-{"id": "6ce795b7-47f6", "timestamp": "2026-08-19T09:06:04.813Z", "file": "bin/fortress.bat", "version": "e1d7ee554c56", "how": "searched", "part": "12-12", "words": "fileset\\|include.*scala"}
-{"id": "f3600bb0-2439", "timestamp": "2026-08-19T09:06:26.923Z", "file": "ProjectFortress/third_party/scala/THIRDPARTYLICENSEREADME.txt", "version": "dccd2ce6cfa4", "how": "read"}
-{"id": "fa033091-8772", "timestamp": "2026-08-19T09:06:27.911Z", "file": "explorations/modernization-plan.md", "version": "3a7a285b20d9", "how": "read", "part": "118-126"}
-{"id": "dbe32ceb-795d", "timestamp": "2026-08-21T14:39:12.005Z", "file": "explorations/modernization-plan.md", "version": "9b2eb6e1c22d", "how": "searched", "part": "23-24 62-62", "words": "generated\\|churn\\|revert"}
-{"id": "92fdd261-2505", "timestamp": "2026-08-21T14:39:26.464Z", "file": "explorations/modernization-plan.md", "version": "9b2eb6e1c22d", "how": "read", "part": "10-35"}
-{"id": "1363c8bd-039f", "timestamp": "2026-08-21T14:39:27.931Z", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6.jsonl", "how": "searched", "part": "1315-1315", "cut": true, "words": "churn"}
-{"id": "19bf529d-206f", "timestamp": "2026-08-21T14:39:34.535Z", "file": null, "how": "program"}
-{"id": "76930f27-22f3", "timestamp": "2026-08-21T14:39:50.575Z", "file": "ProjectFortress/src/org/apache/bcel/Const.java", "version": "980039404722", "how": "searched", "part": "2299-2299", "words": "$�"}
-{"id": "76930f27-22f3", "timestamp": "2026-08-21T14:39:50.575Z", "file": "ProjectFortress/src/org/apache/bcel/generic/ObjectType.java", "version": "bcee3dafc80c", "how": "searched", "part": "152-152", "words": "$�"}
-{"id": "76930f27-22f3", "timestamp": "2026-08-21T14:39:50.575Z", "file": "ProjectFortress/src/org/apache/bcel/verifier/statics/Pass2Verifier.java", "version": "f98e348d7b81", "how": "searched", "part": "1456-1456, filtered", "words": "$�"}
-{"id": "5ee60cf1-23cc", "timestamp": "2026-08-21T14:40:12.835Z", "file": "ProjectFortress/src/org/apache/bcel", "how": "searched", "part": "39-40", "words": "$�"}
-{"id": "5ee60cf1-23cc", "timestamp": "2026-08-21T14:40:12.835Z", "file": "ProjectFortress/src/org/apache/bcel/Const.java", "version": "980039404722", "at": "8fe1daa8f", "how": "read", "part": "part"}
-{"id": "0cf97d15-e47c", "timestamp": "2026-08-21T14:40:25.546Z", "file": "ProjectFortress/src/org/apache/bcel/verifier/GraphicalVerifier.java", "version": "7e8d9a43a178", "how": "read", "part": "38-42"}
-{"id": "0cf97d15-e47c", "timestamp": "2026-08-21T14:40:25.546Z", "file": "ProjectFortress/src/org/apache/bcel/Const.java", "version": "980039404722", "how": "searched", "part": "26-26 89-89 94-94", "words": "version.*6\\.\\|@version"}
-{"id": "988967ce-f057", "timestamp": "2026-08-21T15:01:35.747Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bjxvd4vmt.output", "how": "read"}
-{"id": "817af439-b462", "timestamp": "2026-08-21T15:01:41.851Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/jdk25-gate.log", "how": "searched", "part": "21-21 33-33 50-50 53-53", "words": "FAILED\\|Exception\\|Error\\|error"}
-{"id": "817af439-b462", "timestamp": "2026-08-21T15:01:41.851Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/jdk25-gate.log", "how": "read", "part": "part, filtered"}
-{"id": "296ed5c3-c72c", "timestamp": "2026-08-21T15:02:13.350Z", "file": "ProjectFortress/build.xml", "version": "f88dc6b7e020", "how": "read", "part": "925-950"}
-{"id": "8c1f297a-e49a", "timestamp": "2026-08-21T15:02:16.101Z", "file": "build.xml", "version": "638287e6e0cc", "how": "read", "part": "938-952"}
-{"id": "8c1f297a-e49a", "timestamp": "2026-08-21T15:02:16.101Z", "file": "build.xml", "version": "638287e6e0cc", "how": "searched", "part": "351-351 769-769 796-798 801-801 831-831 856-856 881-881 908-908 912-912 939-941 946-946 949-951 983-983 1019-1019 1023-1023 1060-1060 1110-1110 1139-1139 1164-1164 1187-1187 1213-1213 1239-1239", "words": "expected to pass"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-58a00297-eb01", "on": {"conversation": "2e629ce4caf1"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "46592a06-bf1a", "file": "/root/.claude/settings.json", "how": "read"}
+{"id": "24df8ba9-a4ae", "file": "/root/.claude/launcher-settings.json", "how": "read"}
+{"id": "5d9f3e37-a9d0", "file": "README.md", "version": "54fcf673910b", "how": "searched", "part": "27-27", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
+{"id": "5d9f3e37-a9d0", "file": "CLAUDE.md", "version": "a4b93715db6e", "how": "searched", "part": "6-6", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
+{"id": "5d9f3e37-a9d0", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "5-5", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
+{"id": "5d9f3e37-a9d0", "file": "explorations/modernization-plan.md", "version": "3a7a285b20d9", "how": "searched", "part": "30-30 122-122 153-153", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
+{"id": "5d9f3e37-a9d0", "file": "ProjectFortress/third_party/scala/THIRDPARTYLICENSEREADME.txt", "version": "dccd2ce6cfa4", "how": "searched", "part": "7-7", "words": "2\\.9\\.0|2\\.10\\.7|2\\.12\\.5|scalap|parser-combinators_2\\.12"}
+{"id": "b730eaff-1f6c", "file": "bin/fortress_leaks", "version": "5ba864563831", "how": "read", "part": "1-40"}
+{"id": "a2a0dbb0-91ea", "file": "build.xml", "version": "638287e6e0cc", "how": "searched", "part": "46-46 66-68 70-77 84-84 86-86 146-151", "words": "scala"}
+{"id": "a2a0dbb0-91ea", "file": "bin/fortress_classpath", "version": "6b861e17535c", "how": "searched", "part": "28-28", "words": "scala"}
+{"id": "a2a0dbb0-91ea", "file": "bin/fortress-old", "version": "ade4bb6d8348", "how": "searched", "part": "76-76", "words": "scala"}
+{"id": "a2a0dbb0-91ea", "file": "bin/fortress.bat", "version": "e1d7ee554c56", "how": "searched", "part": "15-15", "words": "scala"}
+{"id": "a2a0dbb0-91ea", "file": "DOT_idea/libraries/scala.xml", "version": "6cb003be3907", "how": "searched", "part": "2-2 4-7", "words": "scala"}
+{"id": "6ce795b7-47f6", "file": "bin/fortress.bat", "version": "e1d7ee554c56", "how": "searched", "part": "12-12", "words": "SV=\\|set SV"}
+{"id": "6ce795b7-47f6", "file": "bin/fortress.bat", "version": "e1d7ee554c56", "how": "searched", "part": "12-12", "words": "fileset\\|include.*scala"}
+{"id": "f3600bb0-2439", "file": "ProjectFortress/third_party/scala/THIRDPARTYLICENSEREADME.txt", "version": "dccd2ce6cfa4", "how": "read"}
+{"id": "fa033091-8772", "file": "explorations/modernization-plan.md", "version": "3a7a285b20d9", "how": "read", "part": "118-126"}
+{"id": "dbe32ceb-795d", "file": "explorations/modernization-plan.md", "version": "9b2eb6e1c22d", "how": "searched", "part": "23-24 62-62", "words": "generated\\|churn\\|revert"}
+{"id": "92fdd261-2505", "file": "explorations/modernization-plan.md", "version": "9b2eb6e1c22d", "how": "read", "part": "10-35"}
+{"id": "1363c8bd-039f", "file": "/root/.claude/projects/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6.jsonl", "how": "searched", "part": "1315-1315", "cut": true, "words": "churn"}
+{"id": "76930f27-22f3", "file": "ProjectFortress/src/org/apache/bcel/Const.java", "version": "980039404722", "how": "searched", "part": "2299-2299", "words": "$�"}
+{"id": "76930f27-22f3", "file": "ProjectFortress/src/org/apache/bcel/generic/ObjectType.java", "version": "bcee3dafc80c", "how": "searched", "part": "152-152", "words": "$�"}
+{"id": "76930f27-22f3", "file": "ProjectFortress/src/org/apache/bcel/verifier/statics/Pass2Verifier.java", "version": "f98e348d7b81", "how": "searched", "part": "1456-1456, filtered", "words": "$�"}
+{"id": "5ee60cf1-23cc", "file": "ProjectFortress/src/org/apache/bcel", "how": "searched", "part": "39-40", "words": "$�"}
+{"id": "5ee60cf1-23cc", "file": "ProjectFortress/src/org/apache/bcel/Const.java", "version": "980039404722", "at": "8fe1daa8f", "how": "read", "part": "part"}
+{"id": "0cf97d15-e47c", "file": "ProjectFortress/src/org/apache/bcel/verifier/GraphicalVerifier.java", "version": "7e8d9a43a178", "how": "read", "part": "38-42"}
+{"id": "0cf97d15-e47c", "file": "ProjectFortress/src/org/apache/bcel/Const.java", "version": "980039404722", "how": "searched", "part": "26-26 89-89 94-94", "words": "version.*6\\.\\|@version"}
+{"id": "988967ce-f057", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bjxvd4vmt.output", "how": "read"}
+{"id": "817af439-b462", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/jdk25-gate.log", "how": "searched", "part": "21-21 33-33 50-50 53-53", "words": "FAILED\\|Exception\\|Error\\|error"}
+{"id": "817af439-b462", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/jdk25-gate.log", "how": "read", "part": "part, filtered"}
+{"id": "296ed5c3-c72c", "file": "ProjectFortress/build.xml", "version": "f88dc6b7e020", "how": "read", "part": "925-950"}
+{"id": "8c1f297a-e49a", "file": "build.xml", "version": "638287e6e0cc", "how": "read", "part": "938-952"}
+{"id": "8c1f297a-e49a", "file": "build.xml", "version": "638287e6e0cc", "how": "searched", "part": "351-351 769-769 796-798 801-801 831-831 856-856 881-881 908-908 912-912 939-941 946-946 949-951 983-983 1019-1019 1023-1023 1060-1060 1110-1110 1139-1139 1164-1164 1187-1187 1213-1213 1239-1239", "words": "expected to pass"}

@@ -1,23 +1,23 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-94252819-8ad8", "on": {"conversation": "79c9fe13de42"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "78a39277-798c", "timestamp": "2026-08-21T15:58:50.244Z", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "63-63 187-187", "words": "bcel"}
-{"id": "099931e2-b6f6", "timestamp": "2026-08-21T15:58:52.582Z", "file": "ProjectFortress/third_party/bcel/bcel.jar", "at": "8fe1daa8f^", "how": "read"}
-{"id": "e34f151e-d85c", "timestamp": "2026-08-21T15:59:18.570Z", "file": "ProjectFortress/src", "how": "searched", "part": "207-208 210-210", "words": "org\\.apache\\.bcel"}
-{"id": "e34f151e-d85c", "timestamp": "2026-08-21T15:59:18.570Z", "file": "compile_errors.txt", "version": "425d05d60152", "how": "searched", "part": "207-208 210-210", "words": "bcel"}
-{"id": "c0954b21-c37b", "timestamp": "2026-08-21T15:59:28.135Z", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "335316b2d818", "how": "searched", "part": "13-14 16-22 24-26 210-210 252-252 255-255", "words": "bcel\\|INVOKEINTERFACE"}
-{"id": "c0954b21-c37b", "timestamp": "2026-08-21T15:59:28.135Z", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "50c3c44b8661", "at": "8fe1daa8f^", "how": "read", "part": "part"}
-{"id": "50dba11c-eb4e", "timestamp": "2026-08-21T15:59:37.612Z", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "5efff0bd8d52", "at": "8fe1daa8f", "how": "read", "part": "part"}
-{"id": "dd78d280-5591", "timestamp": "2026-08-21T15:59:50.159Z", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "50c3c44b8661", "at": "8fe1daa8f^", "how": "read", "part": "part"}
-{"id": "ea431161-63f6", "timestamp": "2026-08-21T16:32:27.637Z", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "63-63 187-187", "words": "bcel"}
-{"id": "f28fcfec-8a59", "timestamp": "2026-08-21T16:33:00.858Z", "file": "ProjectFortress/src/com/sun/fortress/useful/MagicNumbers.java", "version": "50d5327e7773", "how": "searched", "part": "234-234 304-304", "words": "bcel"}
-{"id": "f28fcfec-8a59", "timestamp": "2026-08-21T16:33:00.858Z", "file": "ProjectFortress/.dependencies/dependencies.txt", "how": "searched", "part": "10-14 232-234 273-273 275-275 278-278 280-280 283-285 288-289", "words": "bcel"}
-{"id": "41e75e7b-1178", "timestamp": "2026-08-21T16:33:09.552Z", "file": "LICENSE", "version": "c2ea316d9e8e", "at": "8fe1daa8f^", "how": "read", "part": "part"}
-{"id": "41e75e7b-1178", "timestamp": "2026-08-21T16:33:09.552Z", "file": "ProjectFortress/.dependencies/dependencies.txt", "how": "read", "part": "1-5"}
-{"id": "0ca53ffb-a07f", "timestamp": "2026-08-21T16:33:21.703Z", "file": "build.xml", "version": "c2d56c9589c7", "how": "read", "part": "60-66 184-190"}
-{"id": "d180a8b9-821e", "timestamp": "2026-08-21T16:35:12.196Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-build.log", "how": "read", "part": "last 3"}
-{"id": "d180a8b9-821e", "timestamp": "2026-08-21T16:35:12.196Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-testsystem.log", "how": "read", "part": "last 2"}
-{"id": "d180a8b9-821e", "timestamp": "2026-08-21T16:35:12.196Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/blu1yksgr.output", "how": "read", "part": "last 1"}
-{"id": "efccbc99-a16c", "timestamp": "2026-08-21T16:39:44.018Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-testfast.log", "how": "read", "part": "last 2"}
-{"id": "ce6ee45f-4009", "timestamp": "2026-08-21T16:39:54.837Z", "file": "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeArrayList.java", "version": "cba7248c25f1", "how": "read"}
-{"id": "ce6ee45f-4009", "timestamp": "2026-08-21T16:39:54.837Z", "file": "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeTuple.java", "version": "6ade3face377", "how": "searched", "part": "203-203 242-242", "words": "FTypeArrayList"}
-{"id": "0ba57db4-ee13", "timestamp": "2026-08-21T16:40:01.543Z", "file": "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeTuple.java", "version": "6ade3face377", "how": "read", "part": "190-260"}
-{"id": "e2d8ee17-d550", "timestamp": "2026-08-21T16:40:24.499Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-testfast.log", "how": "read", "part": "last 4"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-94252819-8ad8", "on": {"conversation": "79c9fe13de42"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "78a39277-798c", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "63-63 187-187", "words": "bcel"}
+{"id": "099931e2-b6f6", "file": "ProjectFortress/third_party/bcel/bcel.jar", "at": "8fe1daa8f^", "how": "read"}
+{"id": "e34f151e-d85c", "file": "ProjectFortress/src", "how": "searched", "part": "207-208 210-210", "words": "org\\.apache\\.bcel"}
+{"id": "e34f151e-d85c", "file": "compile_errors.txt", "version": "425d05d60152", "how": "searched", "part": "207-208 210-210", "words": "bcel"}
+{"id": "c0954b21-c37b", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "335316b2d818", "how": "searched", "part": "13-14 16-22 24-26 210-210 252-252 255-255", "words": "bcel\\|INVOKEINTERFACE"}
+{"id": "c0954b21-c37b", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "50c3c44b8661", "at": "8fe1daa8f^", "how": "read", "part": "part"}
+{"id": "50dba11c-eb4e", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "5efff0bd8d52", "at": "8fe1daa8f", "how": "read", "part": "part"}
+{"id": "dd78d280-5591", "file": "ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java", "version": "50c3c44b8661", "at": "8fe1daa8f^", "how": "read", "part": "part"}
+{"id": "ea431161-63f6", "file": "build.xml", "version": "c2d56c9589c7", "how": "searched", "part": "63-63 187-187", "words": "bcel"}
+{"id": "f28fcfec-8a59", "file": "ProjectFortress/src/com/sun/fortress/useful/MagicNumbers.java", "version": "50d5327e7773", "how": "searched", "part": "234-234 304-304", "words": "bcel"}
+{"id": "f28fcfec-8a59", "file": "ProjectFortress/.dependencies/dependencies.txt", "how": "searched", "part": "10-14 232-234 273-273 275-275 278-278 280-280 283-285 288-289", "words": "bcel"}
+{"id": "41e75e7b-1178", "file": "LICENSE", "version": "c2ea316d9e8e", "at": "8fe1daa8f^", "how": "read", "part": "part"}
+{"id": "41e75e7b-1178", "file": "ProjectFortress/.dependencies/dependencies.txt", "how": "read", "part": "1-5"}
+{"id": "0ca53ffb-a07f", "file": "build.xml", "version": "c2d56c9589c7", "how": "read", "part": "60-66 184-190"}
+{"id": "d180a8b9-821e", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-build.log", "how": "read", "part": "last 3"}
+{"id": "d180a8b9-821e", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-testsystem.log", "how": "read", "part": "last 2"}
+{"id": "d180a8b9-821e", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/blu1yksgr.output", "how": "read", "part": "last 1"}
+{"id": "efccbc99-a16c", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-testfast.log", "how": "read", "part": "last 2"}
+{"id": "ce6ee45f-4009", "file": "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeArrayList.java", "version": "cba7248c25f1", "how": "read"}
+{"id": "ce6ee45f-4009", "file": "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeTuple.java", "version": "6ade3face377", "how": "searched", "part": "203-203 242-242", "words": "FTypeArrayList"}
+{"id": "0ba57db4-ee13", "file": "ProjectFortress/src/com/sun/fortress/interpreter/evaluator/types/FTypeTuple.java", "version": "6ade3face377", "how": "read", "part": "190-260"}
+{"id": "e2d8ee17-d550", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/bcel-rm-testfast.log", "how": "read", "part": "last 4"}

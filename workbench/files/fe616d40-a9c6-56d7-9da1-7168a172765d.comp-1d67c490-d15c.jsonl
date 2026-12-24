@@ -1,73 +1,56 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-1d67c490-d15c", "on": {"conversation": "9d8fcfbe1b6d"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "9627424e-692a", "timestamp": "2026-11-10T17:56:07.575Z", "file": null, "how": "program"}
-{"id": "b7ddccfa-49ab", "timestamp": "2026-11-10T17:56:07.832Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "ffeeca3ce1a8", "how": "loaded"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-1d67c490-d15c", "on": {"conversation": "9d8fcfbe1b6d"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:51Z"}
+{"id": "b7ddccfa-49ab", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "ffeeca3ce1a8", "how": "loaded"}
 {"id": "3014daaa-fe83", "timestamp": "2026-11-10T17:56:08.988Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "ffeeca3ce1a8", "how": "given"}
 {"id": "a5fb78f6-59c1", "timestamp": "2026-11-10T17:56:08.987Z", "file": "Library/FlatString.fss", "version": "9761cf65d374", "how": "given"}
-{"id": "5e897074-fc1f", "timestamp": "2026-11-10T17:56:14.002Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "3eb7dd559eed", "how": "loaded"}
+{"id": "5e897074-fc1f", "file": ".claude/skills/coordinator/SKILL.md", "version": "3eb7dd559eed", "how": "loaded"}
 {"id": "072f6215-cfcf", "timestamp": "2026-11-10T17:56:14.017Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "3eb7dd559eed", "how": "given"}
-{"id": "31a63d88-9bc7", "timestamp": "2026-11-10T17:56:15.372Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "4005d3bf0b0a", "how": "searched", "part": "81-82 117-136", "words": "writtenBack"}
-{"id": "31a63d88-9bc7", "timestamp": "2026-11-10T17:56:15.372Z", "file": "ProjectFortress/compiler_tests/NumeralStaticDesignCompiled.fss", "version": "5eae9aecf823", "how": "searched", "part": "63-64 101-120", "words": "writtenBack"}
-{"id": "d44d569c-edc9", "timestamp": "2026-11-10T17:56:30.394Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "4005d3bf0b0a", "how": "read", "part": "112-116"}
-{"id": "d44d569c-edc9", "timestamp": "2026-11-10T17:56:30.394Z", "file": "explorations/compile-ladder/rung-inference-walk/harness-one.sh", "version": "e96a66d472a4", "how": "read", "part": "2-12, filtered"}
-{"id": "6d9c91dd-2c2a", "timestamp": "2026-11-10T17:56:43.327Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "4005d3bf0b0a", "how": "read", "part": "131-137"}
-{"id": "6d9c91dd-2c2a", "timestamp": "2026-11-10T17:56:43.327Z", "file": "ProjectFortress/compiler_tests/NumeralStaticDesignCompiled.fss", "version": "5eae9aecf823", "how": "read", "part": "115-121"}
-{"id": "8b8e3c02-fffb", "timestamp": "2026-11-10T17:57:24.242Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
-{"id": "25caa8f9-18ed", "timestamp": "2026-11-10T17:57:32.759Z", "file": "explorations/coordinator/BOOT.md", "version": "963b76f83b23", "how": "read"}
-{"id": "b5b88dc4-30c8", "timestamp": "2026-11-10T17:58:02.613Z", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "searched", "part": "5-5 19-19 21-22 35-35 46-46 65-65 77-77 86-86 103-103, filtered", "words": "Held in chat (2026-11-10)"}
-{"id": "b5b88dc4-30c8", "timestamp": "2026-11-10T17:58:02.613Z", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "searched", "part": "5-5 19-19 21-22 35-35 46-46 65-65 77-77 86-86 103-103, filtered", "words": "^## \\|^### "}
-{"id": "b5b88dc4-30c8", "timestamp": "2026-11-10T17:58:02.613Z", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "read", "part": "part, filtered"}
-{"id": "e85126c2-5946", "timestamp": "2026-11-10T17:58:11.170Z", "file": null, "how": "program"}
-{"id": "2c218f8b-43ee", "timestamp": "2026-11-10T17:58:24.556Z", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "read", "part": "19-23, filtered"}
-{"id": "2c218f8b-43ee", "timestamp": "2026-11-10T17:58:24.556Z", "file": null, "how": "program"}
-{"id": "51262cde-ca9c", "timestamp": "2026-11-10T17:58:40.394Z", "file": null, "how": "program"}
-{"id": "ee710d04-bafd", "timestamp": "2026-11-10T18:05:17.655Z", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "1120-1122 1125-1137 1142-1142 1146-1149 1152-1154 1156-1157 1159-1159 1162-1162", "words": "both uppercase and lowercase"}
-{"id": "ee710d04-bafd", "timestamp": "2026-11-10T18:05:17.655Z", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "read", "part": "part, filtered"}
-{"id": "ee710d04-bafd", "timestamp": "2026-11-10T18:05:17.655Z", "file": "ProjectFortress/tests/NumeralTest.fss", "version": "9d68627d4b66", "how": "searched", "part": "18-18 20-22 25-27 37-37 42-42 44-46 48-48", "words": "XE_12\\|SIXTEEN\\|DEAD\\|_12\\|_2\\b"}
-{"id": "35a68dfb-9cf7", "timestamp": "2026-11-10T18:05:27.464Z", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "21-21 680-680 1102-1102 1104-1104 1109-1109 1112-1113 1115-1115 1118-1119", "words": "both uppercase and lowercase"}
-{"id": "35a68dfb-9cf7", "timestamp": "2026-11-10T18:05:27.464Z", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "read", "part": "part, filtered"}
-{"id": "35a68dfb-9cf7", "timestamp": "2026-11-10T18:05:27.464Z", "file": "ProjectFortress/tests/NumeralTest.fss", "version": "9d68627d4b66", "how": "read", "part": "12-26"}
-{"id": "05cce901-f6bb", "timestamp": "2026-11-10T18:06:05.186Z", "file": ".claude/skills/fortress-repo/references/tests-writing.md", "version": "e94e0ba29db1", "how": "searched", "part": "12-12 44-44 49-49 70-70 72-73 75-77 83-84 101-101 103-103 105-106 108-111 113-113 118-118 120-120 122-122 126-126 130-130, filtered", "words": "XXX\\|_err_out\\|exception_contains\\|Syntax Error\\|parser_tests"}
-{"id": "05cce901-f6bb", "timestamp": "2026-11-10T18:06:05.186Z", "file": "ProjectFortress/parser_tests/XXXnumeralEndingWithApostrophe.fss", "version": "4b81abb3a5bf", "how": "read", "part": "part"}
-{"id": "149a5f22-790d", "timestamp": "2026-11-10T18:06:51.084Z", "file": "explorations/compile-ladder/rung-inference-walk/harness-one.sh", "version": "e96a66d472a4", "how": "searched", "part": "38-38", "words": "\\.test"}
-{"id": "149a5f22-790d", "timestamp": "2026-11-10T18:06:51.084Z", "file": "tmp/numrej.log", "how": "searched", "part": "35-41", "words": "^1) "}
-{"id": "5cb63564-5291", "timestamp": "2026-11-10T18:06:56.759Z", "file": "tmp/numrej.log", "how": "read", "part": "35-35, filtered"}
-{"id": "5cb63564-5291", "timestamp": "2026-11-10T18:06:56.759Z", "file": "explorations/compile-ladder/rung-inference-walk/harness-one.sh", "version": "e96a66d472a4", "how": "read", "part": "18-36, filtered"}
-{"id": "5abdc945-f3f0", "timestamp": "2026-11-10T18:07:17.444Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "d4315fd7cd39", "how": "searched", "part": "509-509", "words": "Failed after load\\|load_exception\\|loadException\\|afterLoad\\|loaded *="}
-{"id": "a4a0d392-22a5", "timestamp": "2026-11-10T18:07:21.868Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "d4315fd7cd39", "how": "read", "part": "440-512, filtered"}
-{"id": "ef3b83d0-668a", "timestamp": "2026-11-10T18:07:27.359Z", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "d4315fd7cd39", "how": "searched", "part": "874-889", "words": "protected boolean thrownAtLoad"}
-{"id": "5f11ee52-ec23", "timestamp": "2026-11-10T18:07:41.447Z", "file": "ProjectFortress/compiler_tests/XXXAbstractMethodCoverUnsettled.test", "version": "d7799b01302e", "how": "read"}
-{"id": "5f11ee52-ec23", "timestamp": "2026-11-10T18:07:41.447Z", "file": "explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh", "version": "10c2a57ba751", "how": "read", "part": "1-30, filtered"}
-{"id": "6109478e-83fe", "timestamp": "2026-11-10T18:08:16.055Z", "file": null, "how": "program"}
-{"id": "bd316cb0-704b", "timestamp": "2026-11-10T18:11:14.246Z", "file": "ProjectFortress/tests/NumeralTest.fss", "version": "9d68627d4b66", "how": "read", "part": "27-58, filtered"}
-{"id": "bcbf074c-e2fa", "timestamp": "2026-11-10T18:16:08.900Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "read", "part": "1-12, filtered"}
-{"id": "bcbf074c-e2fa", "timestamp": "2026-11-10T18:16:08.900Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "searched", "part": "2-3", "words": "^import\\|^export"}
-{"id": "bcbf074c-e2fa", "timestamp": "2026-11-10T18:16:08.900Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/numerr/imp.txt", "how": "read"}
-{"id": "5954dbc3-8376", "timestamp": "2026-11-10T18:16:23.411Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "read", "part": "1-30, filtered"}
-{"id": "5954dbc3-8376", "timestamp": "2026-11-10T18:16:23.411Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "read", "part": "76-82, filtered"}
-{"id": "36b3fad2-0313", "timestamp": "2026-11-10T18:16:30.512Z", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "searched", "part": "53-80", "words": "^digitsOf\\|^digitChar\\|^suffix"}
-{"id": "c8c4b7ea-5175", "timestamp": "2026-11-10T18:16:52.208Z", "file": null, "how": "program"}
-{"id": "7d3fbd94-b29b", "timestamp": "2026-11-10T18:17:15.869Z", "file": null, "how": "program"}
-{"id": "1396eef9-ad54", "timestamp": "2026-11-10T18:17:53.312Z", "file": null, "how": "program"}
-{"id": "97d64ffb-39b6", "timestamp": "2026-11-10T18:18:09.840Z", "file": null, "how": "program"}
-{"id": "44b07fbf-e93d", "timestamp": "2026-11-10T18:25:35.365Z", "file": "explorations/coordinator/tools/spec-html/spec2html.py", "version": "1531d62ac7b0", "how": "searched", "part": "103-103 105-105 672-672 675-675 872-872 875-875 1130-1131 1294-1294", "words": "‘\\|\\`\\`\\|quote"}
-{"id": "b674777f-345d", "timestamp": "2026-11-10T18:25:47.915Z", "file": "explorations/coordinator/tools/spec-html/curator-notes.md", "version": "08faf349bca6", "how": "read", "part": "last 5, filtered"}
-{"id": "eeff8fb8-ae89", "timestamp": "2026-11-10T18:25:53.468Z", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "866-866 1146-1146", "words": "FBAB"}
-{"id": "eeff8fb8-ae89", "timestamp": "2026-11-10T18:25:53.468Z", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "866-866 1146-1146", "words": "does not contain a"}
-{"id": "83c1ec63-babf", "timestamp": "2026-11-10T18:32:18.326Z", "file": "docs/specification/reader.css", "version": "7ff8abef0508", "how": "read", "part": "1-5, filtered"}
-{"id": "83c1ec63-babf", "timestamp": "2026-11-10T18:32:18.326Z", "file": "docs/specification/reader.css", "version": "7ff8abef0508", "how": "searched", "part": "1-3 5-5 8-10 23-23", "words": "--mono\\|--body\\|--math"}
-{"id": "83c1ec63-babf", "timestamp": "2026-11-10T18:32:18.326Z", "file": "docs/specification/lexical-structure.html", "version": "fd6a8a7d1a42", "how": "searched", "part": "7-7", "words": "may be immediately followed by a.\\{420\\}"}
-{"id": "83c1ec63-babf", "timestamp": "2026-11-10T18:32:18.326Z", "file": "docs/specification/lexical-structure.html", "version": "fd6a8a7d1a42", "how": "searched", "part": "7-7", "words": "<link[^>]*>"}
-{"id": "65055a59-027d", "timestamp": "2026-11-10T18:32:37.094Z", "file": "explorations/coordinator/tools/spec-html/spec2html.py", "version": "1531d62ac7b0", "how": "searched", "part": "1856-1856 2060-2060", "words": "reader.css"}
-{"id": "03fbb4d2-6aee", "timestamp": "2026-11-10T18:32:56.837Z", "file": null, "how": "program"}
-{"id": "647a9fd0-74ef", "timestamp": "2026-11-10T18:33:02.268Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/enclosers-after.png", "how": "read"}
-{"id": "177e2192-791b", "timestamp": "2026-11-10T18:34:02.080Z", "file": null, "how": "program"}
-{"id": "ea104417-f99f", "timestamp": "2026-11-10T18:34:07.403Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/enclosers-after2.png", "how": "read"}
-{"id": "4b8e0b7a-bb7d", "timestamp": "2026-11-10T18:34:17.477Z", "file": null, "how": "program"}
-{"id": "49ce953c-8586", "timestamp": "2026-11-10T18:44:22.714Z", "file": "explorations", "how": "searched", "part": "235-235", "words": "DontCompileHugeMethods\\|HugeMethodLimit\\|huge method"}
-{"id": "2fc8bc56-4c6a", "timestamp": "2026-11-10T18:44:36.068Z", "file": "explorations/perf-probes/checker-speed-2/REPORT.md", "version": "9a92afe8cd50", "how": "searched", "part": "20-28 87-95 256-264 442-446", "words": "HugeMethod\\|huge method"}
-{"id": "1f38be6d-c92d", "timestamp": "2026-11-10T18:44:51.010Z", "file": null, "how": "program"}
-{"id": "63906ab7-59ab", "timestamp": "2026-11-10T18:45:05.327Z", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/hugemethods.py", "how": "read", "part": "part"}
-{"id": "63906ab7-59ab", "timestamp": "2026-11-10T18:45:05.327Z", "file": null, "how": "program"}
-{"id": "4efb5b58-17ca", "timestamp": "2026-11-10T18:45:23.408Z", "file": null, "how": "program"}
-{"id": "f672df00-1da0", "timestamp": "2026-11-10T18:53:37.173Z", "file": null, "how": "program"}
-{"id": "f02d3321-1154", "timestamp": "2026-11-10T18:53:53.135Z", "file": null, "how": "program"}
+{"id": "31a63d88-9bc7", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "4005d3bf0b0a", "how": "searched", "part": "81-82 117-136", "words": "writtenBack"}
+{"id": "31a63d88-9bc7", "file": "ProjectFortress/compiler_tests/NumeralStaticDesignCompiled.fss", "version": "5eae9aecf823", "how": "searched", "part": "63-64 101-120", "words": "writtenBack"}
+{"id": "d44d569c-edc9", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "4005d3bf0b0a", "how": "read", "part": "112-116"}
+{"id": "d44d569c-edc9", "file": "explorations/compile-ladder/rung-inference-walk/harness-one.sh", "version": "e96a66d472a4", "how": "read", "part": "2-12, filtered"}
+{"id": "6d9c91dd-2c2a", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "4005d3bf0b0a", "how": "read", "part": "131-137"}
+{"id": "6d9c91dd-2c2a", "file": "ProjectFortress/compiler_tests/NumeralStaticDesignCompiled.fss", "version": "5eae9aecf823", "how": "read", "part": "115-121"}
+{"id": "8b8e3c02-fffb", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "25caa8f9-18ed", "file": "explorations/coordinator/BOOT.md", "version": "963b76f83b23", "how": "read"}
+{"id": "b5b88dc4-30c8", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "searched", "part": "5-5 19-19 21-22 35-35 46-46 65-65 77-77 86-86 103-103, filtered", "words": "Held in chat (2026-11-10)"}
+{"id": "b5b88dc4-30c8", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "searched", "part": "5-5 19-19 21-22 35-35 46-46 65-65 77-77 86-86 103-103, filtered", "words": "^## \\|^### "}
+{"id": "b5b88dc4-30c8", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "read", "part": "part, filtered"}
+{"id": "2c218f8b-43ee", "file": "explorations/coordinator/HELD.md", "version": "1f500d925f01", "how": "read", "part": "19-23, filtered"}
+{"id": "ee710d04-bafd", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "1120-1122 1125-1137 1142-1142 1146-1149 1152-1154 1156-1157 1159-1159 1162-1162", "words": "both uppercase and lowercase"}
+{"id": "ee710d04-bafd", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "read", "part": "part, filtered"}
+{"id": "ee710d04-bafd", "file": "ProjectFortress/tests/NumeralTest.fss", "version": "9d68627d4b66", "how": "searched", "part": "18-18 20-22 25-27 37-37 42-42 44-46 48-48", "words": "XE_12\\|SIXTEEN\\|DEAD\\|_12\\|_2\\b"}
+{"id": "35a68dfb-9cf7", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "21-21 680-680 1102-1102 1104-1104 1109-1109 1112-1113 1115-1115 1118-1119", "words": "both uppercase and lowercase"}
+{"id": "35a68dfb-9cf7", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "read", "part": "part, filtered"}
+{"id": "35a68dfb-9cf7", "file": "ProjectFortress/tests/NumeralTest.fss", "version": "9d68627d4b66", "how": "read", "part": "12-26"}
+{"id": "05cce901-f6bb", "file": ".claude/skills/fortress-repo/references/tests-writing.md", "version": "e94e0ba29db1", "how": "searched", "part": "12-12 44-44 49-49 70-70 72-73 75-77 83-84 101-101 103-103 105-106 108-111 113-113 118-118 120-120 122-122 126-126 130-130, filtered", "words": "XXX\\|_err_out\\|exception_contains\\|Syntax Error\\|parser_tests"}
+{"id": "05cce901-f6bb", "file": "ProjectFortress/parser_tests/XXXnumeralEndingWithApostrophe.fss", "version": "4b81abb3a5bf", "how": "read", "part": "part"}
+{"id": "149a5f22-790d", "file": "explorations/compile-ladder/rung-inference-walk/harness-one.sh", "version": "e96a66d472a4", "how": "searched", "part": "38-38", "words": "\\.test"}
+{"id": "149a5f22-790d", "file": "tmp/numrej.log", "how": "searched", "part": "35-41", "words": "^1) "}
+{"id": "5cb63564-5291", "file": "tmp/numrej.log", "how": "read", "part": "35-35, filtered"}
+{"id": "5cb63564-5291", "file": "explorations/compile-ladder/rung-inference-walk/harness-one.sh", "version": "e96a66d472a4", "how": "read", "part": "18-36, filtered"}
+{"id": "5abdc945-f3f0", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "d4315fd7cd39", "how": "searched", "part": "509-509", "words": "Failed after load\\|load_exception\\|loadException\\|afterLoad\\|loaded *="}
+{"id": "a4a0d392-22a5", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "d4315fd7cd39", "how": "read", "part": "440-512, filtered"}
+{"id": "ef3b83d0-668a", "file": "ProjectFortress/src/com/sun/fortress/tests/unit_tests/FileTests.java", "version": "d4315fd7cd39", "how": "searched", "part": "874-889", "words": "protected boolean thrownAtLoad"}
+{"id": "5f11ee52-ec23", "file": "ProjectFortress/compiler_tests/XXXAbstractMethodCoverUnsettled.test", "version": "d7799b01302e", "how": "read"}
+{"id": "5f11ee52-ec23", "file": "explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh", "version": "10c2a57ba751", "how": "read", "part": "1-30, filtered"}
+{"id": "bd316cb0-704b", "file": "ProjectFortress/tests/NumeralTest.fss", "version": "9d68627d4b66", "how": "read", "part": "27-58, filtered"}
+{"id": "bcbf074c-e2fa", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "read", "part": "1-12, filtered"}
+{"id": "bcbf074c-e2fa", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "searched", "part": "2-3", "words": "^import\\|^export"}
+{"id": "bcbf074c-e2fa", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/numerr/imp.txt", "how": "read"}
+{"id": "5954dbc3-8376", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "read", "part": "1-30, filtered"}
+{"id": "5954dbc3-8376", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "read", "part": "76-82, filtered"}
+{"id": "36b3fad2-0313", "file": "ProjectFortress/tests/NumeralOwnTypeWalk.fss", "version": "8fc4788b7269", "how": "searched", "part": "53-80", "words": "^digitsOf\\|^digitChar\\|^suffix"}
+{"id": "44b07fbf-e93d", "file": "explorations/coordinator/tools/spec-html/spec2html.py", "version": "1531d62ac7b0", "how": "searched", "part": "103-103 105-105 672-672 675-675 872-872 875-875 1130-1131 1294-1294", "words": "‘\\|\\`\\`\\|quote"}
+{"id": "b674777f-345d", "file": "explorations/coordinator/tools/spec-html/curator-notes.md", "version": "08faf349bca6", "how": "read", "part": "last 5, filtered"}
+{"id": "eeff8fb8-ae89", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "866-866 1146-1146", "words": "FBAB"}
+{"id": "eeff8fb8-ae89", "file": "Specification/basic/lexical-structure.tex", "version": "ce83e2e7c6c8", "how": "searched", "part": "866-866 1146-1146", "words": "does not contain a"}
+{"id": "83c1ec63-babf", "file": "docs/specification/reader.css", "version": "7ff8abef0508", "how": "read", "part": "1-5, filtered"}
+{"id": "83c1ec63-babf", "file": "docs/specification/reader.css", "version": "7ff8abef0508", "how": "searched", "part": "1-3 5-5 8-10 23-23", "words": "--mono\\|--body\\|--math"}
+{"id": "83c1ec63-babf", "file": "docs/specification/lexical-structure.html", "version": "fd6a8a7d1a42", "how": "searched", "part": "7-7", "words": "may be immediately followed by a.\\{420\\}"}
+{"id": "83c1ec63-babf", "file": "docs/specification/lexical-structure.html", "version": "fd6a8a7d1a42", "how": "searched", "part": "7-7", "words": "<link[^>]*>"}
+{"id": "65055a59-027d", "file": "explorations/coordinator/tools/spec-html/spec2html.py", "version": "1531d62ac7b0", "how": "searched", "part": "1856-1856 2060-2060", "words": "reader.css"}
+{"id": "647a9fd0-74ef", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/enclosers-after.png", "how": "read"}
+{"id": "ea104417-f99f", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/enclosers-after2.png", "how": "read"}
+{"id": "49ce953c-8586", "file": "explorations", "how": "searched", "part": "235-235", "words": "DontCompileHugeMethods\\|HugeMethodLimit\\|huge method"}
+{"id": "2fc8bc56-4c6a", "file": "explorations/perf-probes/checker-speed-2/REPORT.md", "version": "9a92afe8cd50", "how": "searched", "part": "20-28 87-95 256-264 442-446", "words": "HugeMethod\\|huge method"}
+{"id": "63906ab7-59ab", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad/hugemethods.py", "how": "read", "part": "part"}

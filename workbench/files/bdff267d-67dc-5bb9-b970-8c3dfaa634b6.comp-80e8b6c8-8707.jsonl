@@ -1,349 +1,309 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-80e8b6c8-8707", "on": {"conversation": "a2ebdcf86efe"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-80e8b6c8-8707", "on": {"conversation": "a2ebdcf86efe"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
 {"id": "df1e90cf-c8cb", "timestamp": "2026-09-14T20:49:30.259Z", "file": ".claude/skills/artifact-design/SKILL.md", "how": "given"}
 {"id": "df1e90cf-c8cb", "timestamp": "2026-09-14T20:49:30.259Z", "file": ".claude/skills/update-config/SKILL.md", "how": "given"}
-{"id": "5e7b4012-f054", "timestamp": "2026-09-14T20:49:34.649Z", "file": "explorations/microgpt-run-c-handover.md", "version": "a38191ff06e0", "how": "read"}
-{"id": "25035c3c-5eab", "timestamp": "2026-09-14T20:49:43.623Z", "file": null, "how": "program"}
-{"id": "2b0471c7-09ca", "timestamp": "2026-09-14T20:50:05.187Z", "file": "explorations/apl/reference/hsu-flat/microgpt_concise.dyalog", "version": "f6fe0b4f678b", "how": "read"}
-{"id": "66283e42-dce5", "timestamp": "2026-09-14T20:50:06.311Z", "file": "run-c4/design.md", "how": "read", "part": "part"}
-{"id": "634ed898-9999", "timestamp": "2026-09-14T20:50:07.736Z", "file": "apl/README.md", "how": "read", "part": "1-80"}
-{"id": "6c3e764b-aff6", "timestamp": "2026-09-14T20:50:15.058Z", "file": "apl/rung-6/DESIGN.md", "how": "read"}
-{"id": "6c3e764b-aff6", "timestamp": "2026-09-14T20:50:15.058Z", "file": "apl/rung-6/Rung6.fss", "how": "searched", "part": "80-81 94-94 176-176 185-188 190-192 195-196 198-200 202-202 206-207 209-210 221-222 232-232 237-237 240-240", "words": "beyond\\|Qh\\|ids\\|onehot\\|one-hot\\|MK\\|mask\\|⍤0 1\\|⌷"}
-{"id": "4a72d821-ef75", "timestamp": "2026-09-14T20:50:16.627Z", "file": "apl/base/AplSyntax.fsi", "how": "searched", "part": "6-6 12-12 37-37 39-40 42-42 49-49 63-63 84-84 99-99 105-105 112-112 125-125 132-132 139-139 144-144 153-153 157-157 213-213 451-451 476-476 514-514 544-544 552-553 556-556 565-565 569-569 579-579 604-605 616-616 623-623 650-651 656-656 675-675 742-743 747-747", "words": "^ *[A-Za-z][A-Za-z0-9]* *:\\|^ *grammar\\|^ *import\\|^ *api\\|extends"}
-{"id": "9336f730-35fd", "timestamp": "2026-09-14T20:50:17.677Z", "file": "apl/rung-6/Rung6.fss", "how": "read", "part": "1-60"}
-{"id": "af5a70f7-00ae", "timestamp": "2026-09-14T20:50:24.232Z", "file": "apl/base/AplSyntax.fsi", "how": "read", "part": "37-160"}
-{"id": "577b54d6-68e6", "timestamp": "2026-09-14T20:50:25.416Z", "file": "apl/base/AplSyntax.fsi", "how": "read", "part": "540-752"}
-{"id": "6c846a2a-4e40", "timestamp": "2026-09-14T20:50:27.045Z", "file": "apl/rung-6/Rung6.fss", "how": "read", "part": "176-232"}
-{"id": "6c846a2a-4e40", "timestamp": "2026-09-14T20:50:27.045Z", "file": "apl/gaps.md", "how": "searched", "part": "112-118 124-133 139-144 150-152", "words": "^| 8[0-9]\\|^| 6[0-9]\\|^| 7[0-9]"}
-{"id": "6c846a2a-4e40", "timestamp": "2026-09-14T20:50:27.045Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-60", "R-61", "R-62", "R-63", "R-64", "R-65", "R-67", "R-68", "R-69", "R-70", "R-71", "R-72", "R-73", "R-74", "R-75", "R-76", "R-77", "R-78", "R-79", "R-80", "R-81", "R-82"], "entries_cut": ["R-66", "R-83", "R-84", "R-85"]}
-{"id": "01f03e20-5f15", "timestamp": "2026-09-14T20:52:25.331Z", "file": "apl/rung-4/Rung4.fss", "how": "searched", "part": "41-41 134-135 143-143 150-150 157-157 237-240 249-249 257-257 269-270 272-275 277-279", "words": "softmax\\|rmsnorm\\|^h \\|^u \\| h =\\| u =\\|h ←\\|u ←"}
-{"id": "01f03e20-5f15", "timestamp": "2026-09-14T20:52:25.331Z", "file": "apl/base/AplSyntax.fsi", "how": "searched", "part": "41-41 134-135 143-143 150-150 157-157 237-240 249-249 257-257 269-270 272-275 277-279", "words": "⍤\\|¨"}
-{"id": "a5ab75c2-373d", "timestamp": "2026-09-14T20:52:27.884Z", "file": "apl/base/AplCore.fsi", "how": "searched", "part": "38-38 45-50 125-127 157-157 196-197 213-213 215-218 295-300 436-441 465-465 475-476 501-503 505-505 507-507 509-509 511-511 600-600 606-616 618-618 620-621 623-623 625-626 637-637 639-639 648-659 663-664 674-674 735-736 747-747 753-754 756-794 797-800 814-814 824-826 828-828", "words": "aplEach\\|aplRank\\|aplAsm\\|aplMatMul\\|aplCall\\|aplOuter\\|aplSquad\\|aplRavel\\|aplReshape\\|aplTranspose\\|aplIxCol\\|aplPow\\|aplExp\\|aplLog\\|aplMaxRed\\|aplSumRed\\|aplTally\\|aplIota\\|aplResidue"}
-{"id": "69dea249-f995", "timestamp": "2026-09-14T20:52:29.272Z", "file": "run-c4/src/MicroGptFlat.fss", "how": "searched", "part": "2-14 17-19 22-24 27-34 37-45 48-48 51-72 75-82 85-98", "words": ""}
-{"id": "39031ff8-be76", "timestamp": "2026-09-14T20:54:03.094Z", "file": "run-c4/src/FlatData.fsi", "how": "read", "part": "part"}
-{"id": "39031ff8-be76", "timestamp": "2026-09-14T20:54:03.094Z", "file": "apl/base/AplCore.fss", "how": "searched", "part": "1-3 8-9 26-26 28-28 31-33 35-35 37-41 51-51 53-53 55-55 57-57 67-67 69-71 82-91 103-103 106-106 110-110 113-114 119-120 391-391", "words": "narrow\\|truncate\\|floor\\|toZZ\\|aplInt\\|aplIdx"}
-{"id": "39031ff8-be76", "timestamp": "2026-09-14T20:54:03.094Z", "file": "apl/base/AplSyntax.fsi", "how": "read", "part": "200-290, filtered"}
-{"id": "719653f9-137a", "timestamp": "2026-09-14T21:01:13.142Z", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "read", "cut": true}
-{"id": "8f24ee13-b22a", "timestamp": "2026-09-14T21:01:15.572Z", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "read", "part": "part, filtered"}
-{"id": "c559ad8f-315f", "timestamp": "2026-09-14T21:01:16.646Z", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "read", "part": "part, filtered"}
-{"id": "79473034-344c", "timestamp": "2026-09-14T21:01:18.782Z", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "searched", "part": "20-20 22-22 25-25 27-27 31-31 43-43 45-45 47-47 58-61 63-65 68-74 78-78", "words": "⍴\\|\\*\\` power\\|⍟\\|⌈\\` \\|\\`,\\` \\|⊢\\|underscore\\|_\\|digit"}
-{"id": "79473034-344c", "timestamp": "2026-09-14T21:01:18.782Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-10", "R-14", "R-28", "R-42", "R-43", "R-46", "R-48", "R-51", "R-55", "R-61"], "entries_cut": ["R-26", "R-30", "R-41", "R-44", "R-47", "R-52", "R-53", "R-54", "R-56", "R-57"]}
-{"id": "3345b4ae-7da9", "timestamp": "2026-09-14T21:02:03.640Z", "file": null, "how": "program"}
-{"id": "021da75b-bd7b", "timestamp": "2026-09-14T21:10:50.725Z", "file": "experiment/env.sh", "version": "0219b250910f", "how": "read", "part": "part"}
-{"id": "021da75b-bd7b", "timestamp": "2026-09-14T21:10:50.725Z", "file": "explorations/apl/rung-6/REPORT.md", "version": "d95fd5e9e1f5", "how": "read", "part": "45-60"}
-{"id": "e7d0de6e-9872", "timestamp": "2026-09-14T21:11:35.396Z", "file": "explorations/run-c4/src/MicroGptFlatCheck.fss", "version": "80ddd96913c5", "how": "read", "part": "1-40, filtered"}
-{"id": "e7d0de6e-9872", "timestamp": "2026-09-14T21:11:35.396Z", "file": "explorations/run-c4/src/MicroGptFlatCheck.fss", "version": "80ddd96913c5", "how": "searched", "part": "1-13 15-18 20-25 27-27 30-38 40-40 42-42", "words": "goldens\\|\\.\\./"}
-{"id": "d7cf49d3-a055", "timestamp": "2026-09-14T21:11:37.567Z", "file": "gap-cross-run.md", "how": "read", "part": "1-12, filtered"}
-{"id": "d7cf49d3-a055", "timestamp": "2026-09-14T21:11:37.567Z", "file": "microgpt-run-c-handover.md", "how": "searched", "part": "41-41", "words": "merge worker"}
-{"id": "d7cf49d3-a055", "timestamp": "2026-09-14T21:11:37.567Z", "file": "fortress-gap-ledger.md", "how": "read", "part": "last 5, filtered"}
-{"id": "8516fb5d-67e6", "timestamp": "2026-09-14T21:11:42.516Z", "file": "fortress-gap-ledger.md", "how": "searched", "part": "31-32 79-79 87-87 127-127 133-134 180-180 270-270", "words": "^| *# \\|^|---"}
-{"id": "8516fb5d-67e6", "timestamp": "2026-09-14T21:11:42.516Z", "file": "fortress-gap-ledger.md", "how": "searched", "part": "31-32 79-79 87-87 127-127 133-134 180-180 270-270", "words": "^| 17[0-9] "}
-{"id": "8516fb5d-67e6", "timestamp": "2026-09-14T21:11:42.516Z", "file": "process-records/11-run-c3.md", "how": "searched", "part": "31-32 79-79 87-87 127-127 133-134 180-180 270-270", "words": "merge"}
-{"id": "8516fb5d-67e6", "timestamp": "2026-09-14T21:11:42.516Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-170", "R-171", "R-172", "R-173", "R-174"]}
-{"id": "c51c43c5-8cc7", "timestamp": "2026-09-14T21:11:43.964Z", "file": "gap-cross-run.md", "how": "read", "part": "12-30, filtered"}
-{"id": "c51c43c5-8cc7", "timestamp": "2026-09-14T21:11:43.964Z", "file": "apl/gaps.md", "how": "read", "part": "1-20, filtered"}
-{"id": "2ed2796b-26ae", "timestamp": "2026-09-14T21:46:10.837Z", "file": "explorations/apl/microgpt/probes/PROBES.md", "how": "read", "part": "1-60, filtered"}
-{"id": "9f74e28e-dbcd", "timestamp": "2026-09-14T21:47:16.882Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "1-30, filtered"}
-{"id": "7df08045-9e84", "timestamp": "2026-09-14T21:47:18.537Z", "file": "gap-cross-run.md", "how": "searched", "part": "11-11 30-30 43-43 61-61 88-88 104-104 120-120 135-135 142-144 146-146 150-152", "words": "run-c4\\|175\\|176\\|177\\|178"}
-{"id": "7df08045-9e84", "timestamp": "2026-09-14T21:47:18.537Z", "file": "run-c4/gaps.md", "how": "read", "part": "part"}
-{"id": "7df08045-9e84", "timestamp": "2026-09-14T21:47:18.537Z", "file": "apl/gaps.md", "how": "searched", "part": "11-11 30-30 43-43 61-61 88-88 104-104 120-120 135-135 142-144 146-146 150-152", "words": "^## \\|^| 8[0-9] "}
-{"id": "7df08045-9e84", "timestamp": "2026-09-14T21:47:18.537Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-175", "R-176", "R-177", "R-178"], "entries_cut": ["R-80", "R-81", "R-82", "R-83", "R-84", "R-85"]}
-{"id": "56289b52-e38d", "timestamp": "2026-09-14T21:48:14.766Z", "file": null, "how": "program"}
-{"id": "801b6723-5750", "timestamp": "2026-09-14T22:09:41.821Z", "file": "explorations/apl/microgpt/MicroGptApl.fss", "how": "searched", "part": "1-96", "words": "^ *(\\*\\|^ *$\\|^ *[a-zA-Z(].*\\*) *$"}
-{"id": "50b43989-2b68", "timestamp": "2026-09-14T22:10:00.257Z", "file": "explorations/apl/microgpt/NOTES-worker.md", "how": "read", "part": "part"}
-{"id": "909d7148-bf20", "timestamp": "2026-09-14T22:10:03.262Z", "file": "explorations/run-c4/design.md", "version": "6fbfbdf3dc88", "how": "read", "part": "part, filtered"}
-{"id": "909d7148-bf20", "timestamp": "2026-09-14T22:10:03.262Z", "file": "explorations/apl/gaps.md", "version": "15a33cc79ee1", "how": "searched", "part": "14-14 150-152, filtered", "words": "^| *#\\|^| 8[0-9] \\|^| 1[0-9] "}
-{"id": "909d7148-bf20", "timestamp": "2026-09-14T22:10:03.262Z", "file": "explorations/process-records/12-run-c4.md", "version": "d0408fecb566", "how": "read", "part": "1-30, filtered"}
-{"id": "909d7148-bf20", "timestamp": "2026-09-14T22:10:03.262Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-83", "R-84", "R-85"]}
-{"id": "5f1bdf57-4303", "timestamp": "2026-09-14T22:10:32.840Z", "file": "explorations/apl/microgpt/probes/PROBES.md", "version": "cc1c7e8c3235", "how": "searched", "part": "66-66 73-73 114-114 136-136 139-140 156-156 197-197 202-203 205-205 214-214 238-238 248-248 329-329", "words": "x04_gram.out\\|x03_lib.out\\|x02_host.out\\|x01_names.out\\|bisect\\|eight\\|wrapped\\|rs\\[k\\]\\|args = ()"}
-{"id": "5f1bdf57-4303", "timestamp": "2026-09-14T22:10:32.840Z", "file": "explorations/apl/microgpt/../../fortress-gap-ledger.md", "how": "searched", "part": "33-33 66-66 73-73 114-114 136-136 139-140 156-156 197-197 202-203 205-206 214-214 238-238 248-248 329-329", "words": "^| 1 \\|^| 29 \\|^| 67 "}
-{"id": "5f1bdf57-4303", "timestamp": "2026-09-14T22:10:32.840Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-29", "R-67"]}
-{"id": "010936ab-81bb", "timestamp": "2026-09-14T22:10:37.384Z", "file": "probes/PROBES.md", "how": "read", "part": "236-256, filtered"}
-{"id": "010936ab-81bb", "timestamp": "2026-09-14T22:10:37.384Z", "file": "probes/PROBES.md", "how": "read", "part": "136-150, filtered"}
-{"id": "543586bb-3a30", "timestamp": "2026-09-14T22:10:44.922Z", "file": "MicroGptApl.fss", "how": "searched", "part": "21-22 27-31 36-36 44-44 56-58 68-68 73-88 95-95 104-104 106-106 109-109", "words": "^(Ne\\|^(Eps\\|^rmsn \\|^sm \\|^Mk\\|^rmsn_b\\|^sm_b\\|^matName\\|^view\\|^corpus\\|^Tokm\\|^Len\\|^step\\|^    apl⦇ B\\|^      wte\\|^      X←\\|^      Q K\\|^      A←\\|^      X2\\|^      Pr\\|^      dL\\|^      gF2\\|^      dX2\\|^      dVh\\|^      dQh\\|^      gWQ\\|^      dXp\\|^      gWTE\\|^      gr←\\|^adam\\|^learningR"}
-{"id": "cb1b0389-0f72", "timestamp": "2026-09-14T22:11:44.464Z", "file": "explorations/apl/gaps.md", "version": "15a33cc79ee1", "how": "read", "part": "146-152, filtered"}
-{"id": "cb1b0389-0f72", "timestamp": "2026-09-14T22:11:44.464Z", "file": "explorations/apl/gaps.md", "version": "15a33cc79ee1", "how": "read", "part": "last 600 bytes"}
-{"id": "cb1b0389-0f72", "timestamp": "2026-09-14T22:11:44.464Z", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-83", "R-84", "R-85"]}
-{"id": "8fba4a4a-f34c", "timestamp": "2026-09-14T22:12:47.770Z", "file": "explorations/process-records/11-run-c3.md", "version": "917c1ad432ad", "how": "searched", "part": "5-5 7-7 12-12 17-19 21-21 39-39 41-41 52-52 79-79, filtered", "words": "script\\|python"}
-{"id": "8fba4a4a-f34c", "timestamp": "2026-09-14T22:12:47.770Z", "file": "explorations/process-records/12-run-c4.md", "version": "d0408fecb566", "how": "searched", "part": "5-5 7-7 21-21 41-41 53-53 62-62 66-66 70-70 77-77", "words": "^## \\|^| field"}
-{"id": "88999a19-36a5", "timestamp": "2026-09-14T22:12:50.412Z", "file": "process-records/11-run-c3.md", "how": "searched", "part": "14-14", "words": "per message\\|per record\\|tokens, main"}
-{"id": "88999a19-36a5", "timestamp": "2026-09-14T22:12:50.412Z", "file": "process-records/FORMAT.md", "how": "read", "part": "part"}
-{"id": "7d812c2c-9d0e", "timestamp": "2026-09-14T22:12:56.893Z", "file": null, "how": "program"}
-{"id": "484661c0-080c", "timestamp": "2026-09-14T22:25:08.995Z", "file": "explorations/apl/gaps.md", "version": "2527bd916efd", "how": "read", "part": "1-3, filtered"}
-{"id": "484661c0-080c", "timestamp": "2026-09-14T22:25:08.995Z", "file": "explorations/fortress-gap-ledger.md", "version": "ba40ea93954d", "how": "searched", "part": "577-581", "words": "^## 16\\|^| 25[0-6] ", "entries_cut": ["R-250", "R-251", "R-252", "R-253", "R-254", "R-255", "R-256"]}
-{"id": "484661c0-080c", "timestamp": "2026-09-14T22:25:08.995Z", "file": "explorations/fortress-gap-ledger.md", "version": "ba40ea93954d", "how": "read", "part": "last 400 bytes"}
-{"id": "484661c0-080c", "timestamp": "2026-09-14T22:25:08.995Z", "file": "explorations/gap-cross-run.md", "version": "fb34890480f0", "how": "searched", "part": "38-38 40-40 294-294 542-550, filtered", "words": "^| row \\|^| 1 \\|^| 256 "}
-{"id": "484661c0-080c", "timestamp": "2026-09-14T22:25:08.995Z", "file": "explorations/gap-cross-run.md", "version": "fb34890480f0", "how": "read", "part": "last 700 bytes"}
-{"id": "a5726015-027e", "timestamp": "2026-09-14T22:25:24.735Z", "file": "fortress-gap-ledger.md", "how": "read", "part": "1-16, filtered"}
-{"id": "cd5fa7fd-7d27", "timestamp": "2026-09-14T22:25:31.763Z", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "searched", "part": "11-14 16-18 39-39 43-43 63-63 91-91 101-101 106-106 130-130 171-171 192-192 224-224 234-234 244-244 256-256 277-277 288-288 301-301 319-319 332-332 342-342 399-399 405-405 424-424 453-453, filtered", "words": "^## ", "entries_cut": ["R-91", "R-174"]}
-{"id": "cd5fa7fd-7d27", "timestamp": "2026-09-14T22:25:31.763Z", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "searched", "part": "11-14 16-18 39-39 43-43 63-63 91-91 101-101 106-106 130-130 171-171 192-192 224-224 234-234 244-244 256-256 277-277 288-288 301-301 319-319 332-332 342-342 399-399 405-405 424-424 453-453, filtered", "words": "^| 1 \\|^| 91 \\|^| 174 "}
-{"id": "cd5fa7fd-7d27", "timestamp": "2026-09-14T22:25:31.763Z", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "1-18, filtered"}
-{"id": "a0f2293d-40d5", "timestamp": "2026-09-14T22:25:34.472Z", "file": "gap-cross-run.md", "how": "searched", "part": "13-13 28-28 34-34 288-294 337-337 537-537", "words": "^| 25[0-6] "}
-{"id": "a0f2293d-40d5", "timestamp": "2026-09-14T22:25:34.472Z", "file": "gap-cross-run.md", "how": "searched", "part": "13-13 28-28 34-34 288-294 337-337 537-537", "words": "255\\|256\\|82 new\\|10 port\\|94 hits\\|columns"}
-{"id": "a0f2293d-40d5", "timestamp": "2026-09-14T22:25:34.472Z", "file": "apl/gaps.md", "how": "read", "part": "1-12, filtered"}
-{"id": "a0f2293d-40d5", "timestamp": "2026-09-14T22:25:34.472Z", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "part", "entries_cut": ["R-250", "R-251", "R-252", "R-253", "R-254", "R-255", "R-256"]}
-{"id": "ccddc71b-b0bf", "timestamp": "2026-09-14T22:25:41.074Z", "file": "fortress-gap-ledger.md", "how": "read", "part": "397-398 453-470, filtered"}
-{"id": "ccddc71b-b0bf", "timestamp": "2026-09-14T22:25:41.074Z", "file": "gap-cross-run.md", "how": "read", "part": "10-16 30-36 535-545, filtered"}
-{"id": "ccddc71b-b0bf", "timestamp": "2026-09-14T22:25:41.074Z", "file": "apl/gaps.md", "how": "read", "part": "12-20, filtered"}
-{"id": "ccddc71b-b0bf", "timestamp": "2026-09-14T22:25:41.074Z", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "part", "entries_cut": ["R-253"]}
-{"id": "eee53f43-ddc6", "timestamp": "2026-09-14T22:26:04.400Z", "file": "apl/gaps.md", "how": "read", "part": "20-24, filtered"}
-{"id": "eee53f43-ddc6", "timestamp": "2026-09-14T22:26:04.400Z", "file": "gap-cross-run.md", "how": "read", "part": "40-40, filtered"}
-{"id": "eee53f43-ddc6", "timestamp": "2026-09-14T22:26:04.400Z", "file": "fortress-gap-ledger.md", "how": "read", "part": "part"}
-{"id": "78329763-a46b", "timestamp": "2026-09-14T22:28:16.305Z", "file": null, "how": "program"}
-{"id": "71986541-bf91", "timestamp": "2026-09-14T22:28:46.526Z", "file": "fortress-gap-ledger.md", "how": "searched", "part": "77-78 172-172 194-194 402-405", "words": "^| "}
-{"id": "71986541-bf91", "timestamp": "2026-09-14T22:28:46.526Z", "file": "fortress-gap-ledger.md", "how": "searched", "part": "77-78 172-172 194-194 402-405", "words": "^| 26[0-4] \\|^| 25[7-9] "}
-{"id": "71986541-bf91", "timestamp": "2026-09-14T22:28:46.526Z", "file": "gap-cross-run.md", "how": "searched", "part": "295-302", "words": "^| 26[0-4] \\|^| 25[7-9] "}
-{"id": "71986541-bf91", "timestamp": "2026-09-14T22:28:46.526Z", "file": null, "how": "program"}
-{"id": "71986541-bf91", "timestamp": "2026-09-14T22:28:46.526Z", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "part", "entries": ["R-257", "R-258", "R-259", "R-260", "R-261", "R-262", "R-263", "R-264"]}
-{"id": "440503dd-c498", "timestamp": "2026-09-14T22:28:56.527Z", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "f3c0dd4ef6da", "how": "read", "part": "last 2, filtered"}
-{"id": "348b09dc-1170", "timestamp": "2026-09-14T22:34:14.261Z", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "f3c0dd4ef6da", "how": "read", "part": "last 3, filtered"}
-{"id": "90ab2c31-a542", "timestamp": "2026-09-14T22:34:38.808Z", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "b0767720d8b5", "how": "searched", "part": "1-1 7-12 42-42", "words": "ms)\\|step.*s)\\|total\\|threads"}
-{"id": "90ab2c31-a542", "timestamp": "2026-09-14T22:34:38.808Z", "file": "explorations/run-c4/checks/threads1.txt", "version": "b3d55d1b2289", "how": "searched", "part": "7-12 42-42", "words": "ms)\\|total"}
-{"id": "90ab2c31-a542", "timestamp": "2026-09-14T22:34:38.808Z", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "searched", "part": "17-19, filtered", "words": "^| 6 \\|^| 7 \\|^| 8 "}
-{"id": "a2f35e6f-c091", "timestamp": "2026-09-14T22:35:07.675Z", "file": null, "how": "program"}
-{"id": "905212ea-c7bd", "timestamp": "2026-09-14T22:40:50.427Z", "file": "explorations/apl/microgpt/checks/threads4.txt", "how": "read", "part": "1-12, filtered"}
-{"id": "905212ea-c7bd", "timestamp": "2026-09-14T22:40:50.427Z", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "searched", "part": "458-459 462-463 465-465 474-475 483-484 486-486 513-513 518-518 525-525 531-531 536-536 542-542 552-553 565-565 576-576 934-935 944-945 962-962 973-973 1063-1063 1081-1081 1123-1123 1129-1129", "words": "1024\\|frame\\|aplPush\\|aplPop\\|Stack\\|:= *0\\|depth"}
-{"id": "de25115f-008a", "timestamp": "2026-09-14T22:40:53.815Z", "file": "apl/base/AplCore.fss", "how": "read", "part": "1115-1180, filtered"}
-{"id": "de25115f-008a", "timestamp": "2026-09-14T22:40:53.815Z", "file": "apl/microgpt/checks/threads4.txt", "how": "searched", "part": "12-24", "words": "Caused by\\|Index -1"}
-{"id": "de25115f-008a", "timestamp": "2026-09-14T22:40:53.815Z", "file": "apl/microgpt/checks/threads4.txt", "how": "searched", "part": "12-24", "words": "at com.sun.fortress"}
-{"id": "483cb96e-f78c", "timestamp": "2026-09-14T22:41:30.394Z", "file": "explorations/apl/microgpt/MicroGptAplCheck.fss", "version": "ee9f1f5e89d7", "how": "searched", "part": "1-1 28-28 37-37 39-39 48-48 57-57 68-68 73-73 80-80", "words": "for \\|BIG MAX\\[\\|SUM\\["}
-{"id": "4c5f5e39-ceb8", "timestamp": "2026-09-14T22:41:33.593Z", "file": "checks/model_run_threads4.out", "how": "read", "part": "1-8, filtered"}
-{"id": "2f9bb8f7-75ca", "timestamp": "2026-09-14T22:42:19.463Z", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "read", "part": "1160-1185, filtered"}
-{"id": "2f9bb8f7-75ca", "timestamp": "2026-09-14T22:42:19.463Z", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "searched", "part": "1160-1162 1164-1169 1172-1176 1178-1185", "words": "aplCall"}
-{"id": "2f9bb8f7-75ca", "timestamp": "2026-09-14T22:42:19.463Z", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "read", "part": "part, filtered"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "AplCore.fss", "how": "searched", "part": "1818-1819", "words": "^aplEachT3"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "Specification/basic/expressions/operator-app.tex", "version": "c2b386df03bf", "how": "searched", "part": "59-59", "words": "^aplEachT3"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "Specification/basic/expressions/tuple-expr.tex", "version": "1a6ce89d2a73", "how": "searched", "part": "23-24", "words": "^aplEachT3"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "AplCore.fss", "how": "searched", "part": "1818-1819", "words": "aplEachT2\\|aplEachT3"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "Specification/basic/expressions/operator-app.tex", "version": "c2b386df03bf", "how": "searched", "part": "59-59", "words": "aplEachT2\\|aplEachT3"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "Specification/basic/expressions/tuple-expr.tex", "version": "1a6ce89d2a73", "how": "searched", "part": "23-24", "words": "aplEachT2\\|aplEachT3"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "AplCore.fss", "how": "read", "part": "part, filtered"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "Specification/basic/expressions/operator-app.tex", "version": "c2b386df03bf", "how": "searched", "part": "59-59", "words": "parallel\\|in parallel"}
-{"id": "83e660c7-d2ac", "timestamp": "2026-09-14T22:42:45.449Z", "file": "Specification/basic/expressions/tuple-expr.tex", "version": "1a6ce89d2a73", "how": "searched", "part": "23-24", "words": "parallel\\|in parallel"}
-{"id": "7401e57f-cf8b", "timestamp": "2026-09-14T22:43:08.809Z", "file": "../microgpt/checks/model_run_threads4.out", "how": "read", "part": "1-8, filtered"}
-{"id": "7401e57f-cf8b", "timestamp": "2026-09-14T22:43:08.809Z", "file": null, "how": "program"}
-{"id": "f4fd0d2e-7859", "timestamp": "2026-09-14T22:43:10.062Z", "file": "explorations/fortress-gap-ledger.md", "version": "409adddab0f5", "how": "searched", "part": "343-343, filtered", "words": "frame stack\\|FRAME STACK", "entries_cut": ["R-245"]}
-{"id": "c4163bd3-c5d4", "timestamp": "2026-09-14T22:44:34.518Z", "file": "explorations/apl/rung-4/rung-5/rung-6/<(", "how": "read", "part": "part"}
-{"id": "c4163bd3-c5d4", "timestamp": "2026-09-14T22:44:34.518Z", "file": "explorations/apl/rung-4/rung-5/rung-6/grep", "how": "read", "part": "part"}
-{"id": "c4163bd3-c5d4", "timestamp": "2026-09-14T22:44:34.518Z", "file": "explorations/apl/rung-4/rung-5/rung-6/^Rats\\|banner\\|Generating\\|Parsing", "how": "read", "part": "part"}
-{"id": "c4163bd3-c5d4", "timestamp": "2026-09-14T22:44:34.518Z", "file": "explorations/apl/rung-4/rung-5/rung-6/Rung4.out", "how": "read", "part": "part"}
-{"id": "c4163bd3-c5d4", "timestamp": "2026-09-14T22:44:34.518Z", "file": "explorations/apl/rung-4/rung-5/rung-6/Rung5.out", "how": "read", "part": "part"}
-{"id": "c4163bd3-c5d4", "timestamp": "2026-09-14T22:44:34.518Z", "file": "explorations/apl/rung-4/rung-5/rung-6/Rung6.out", "how": "read", "part": "part"}
-{"id": "ff9a6117-3f16", "timestamp": "2026-09-14T22:45:45.230Z", "file": null, "how": "program"}
-{"id": "fc545ddd-d226", "timestamp": "2026-09-14T22:51:59.392Z", "file": "explorations/apl/microgpt/checks/threads4.txt", "how": "read", "part": "last 2, filtered"}
-{"id": "fc545ddd-d226", "timestamp": "2026-09-14T22:51:59.392Z", "file": "explorations/apl/microgpt/checks/threads4.txt", "how": "searched", "part": "22-22", "words": "PASS"}
-{"id": "fb3a9e49-a2cd", "timestamp": "2026-09-14T23:00:11.187Z", "file": "<(", "how": "read", "part": "part"}
-{"id": "fb3a9e49-a2cd", "timestamp": "2026-09-14T23:00:11.187Z", "file": "grep", "how": "read", "part": "part"}
-{"id": "fb3a9e49-a2cd", "timestamp": "2026-09-14T23:00:11.187Z", "file": "ms)\\|total\\|threads", "how": "read", "part": "part"}
-{"id": "fb3a9e49-a2cd", "timestamp": "2026-09-14T23:00:11.187Z", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "b0767720d8b5", "how": "read", "part": "part"}
-{"id": "f234c472-1090", "timestamp": "2026-09-14T23:00:27.917Z", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "read", "part": "17-19, filtered"}
-{"id": "f234c472-1090", "timestamp": "2026-09-14T23:00:27.917Z", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "searched", "part": "17-19 21-21 23-23, filtered", "words": "^Later chapters\\|^Layout:"}
-{"id": "f234c472-1090", "timestamp": "2026-09-14T23:00:27.917Z", "file": "explorations/run-c4/design.md", "version": "6fbfbdf3dc88", "how": "searched", "part": "65-65", "words": "What C4 settles for the APL round"}
-{"id": "423e3eb2-480b", "timestamp": "2026-09-14T23:00:55.460Z", "file": null, "how": "program"}
-{"id": "59883b02-4ce3", "timestamp": "2026-09-14T23:10:25.908Z", "file": "explorations/apl/microgpt/checks/threads1_quiet.txt", "how": "read", "part": "7-12, filtered"}
-{"id": "59883b02-4ce3", "timestamp": "2026-09-14T23:10:25.908Z", "file": "explorations/apl/microgpt/checks/threads4.txt", "version": "157bf65de650", "how": "read", "part": "7-12, filtered"}
-{"id": "59883b02-4ce3", "timestamp": "2026-09-14T23:10:25.908Z", "file": "/proc/cpuinfo", "how": "read", "part": "part"}
-{"id": "9cfa3097-1202", "timestamp": "2026-09-14T23:21:26.658Z", "file": "explorations/run-c4/checks/rerun-post-restart/threads1.txt", "version": "e4a3ef21f1b6", "how": "read", "part": "7-12, filtered"}
-{"id": "9cfa3097-1202", "timestamp": "2026-09-14T23:21:26.658Z", "file": "explorations/run-c4/checks/rerun-post-restart/threads1.txt", "version": "e4a3ef21f1b6", "how": "searched", "part": "7-12, filtered", "words": "total"}
-{"id": "d2b66260-a822", "timestamp": "2026-09-14T23:21:43.206Z", "file": null, "how": "program"}
-{"id": "31603ca3-0346", "timestamp": "2026-09-14T23:26:37.476Z", "file": "explorations/run-c4/checks/rerun-post-restart/threads4.txt", "version": "2e9fe74e71c2", "how": "searched", "part": "8-8", "words": "total"}
-{"id": "31603ca3-0346", "timestamp": "2026-09-14T23:26:37.476Z", "file": "explorations/run-c4/checks/rerun-post-restart/threads4.txt", "version": "2e9fe74e71c2", "how": "read", "part": "8-8, filtered"}
-{"id": "d1f6a841-1d33", "timestamp": "2026-09-14T23:27:21.970Z", "file": null, "how": "program"}
-{"id": "624a0e47-401b", "timestamp": "2026-09-15T06:46:23.396Z", "file": "explorations/apl/rung-4/DESIGN.md", "version": "15034e4cdaad", "how": "read", "part": "part"}
-{"id": "624a0e47-401b", "timestamp": "2026-09-15T06:46:23.396Z", "file": "explorations/apl/rung-4/REPORT.md", "version": "1e47bb1eda65", "how": "searched", "part": "5-5 37-41 68-68 100-101 118-118 140-140 142-142 185-185 194-194 200-201", "words": "frame\\|u01\\|u02\\|u03\\|u04\\|already declared\\|zero-parameter\\|nest"}
-{"id": "fd72b489-e525", "timestamp": "2026-09-15T06:46:28.629Z", "file": "PROBES.md", "how": "read", "part": "part, filtered"}
-{"id": "ff139387-5bdb", "timestamp": "2026-09-15T06:46:30.428Z", "file": "REPORT.md", "how": "read", "part": "96-122 180-190, filtered"}
-{"id": "ff139387-5bdb", "timestamp": "2026-09-15T06:46:30.428Z", "file": "u01_name.out.0", "how": "read", "part": "part"}
-{"id": "3c9e7a01-45ef", "timestamp": "2026-09-15T06:54:19.695Z", "file": null, "how": "program"}
-{"id": "dd52f9ed-45dc", "timestamp": "2026-09-15T07:08:17.509Z", "file": "explorations/apl-probes/REPORT.md", "version": "04dd79b78df8", "how": "read", "part": "1-25, filtered"}
-{"id": "94373885-4d08", "timestamp": "2026-09-15T07:09:30.884Z", "file": "explorations/apl/README.md", "version": "6edbe0f56c40", "how": "searched", "part": "5-5 14-14 20-20 24-24, filtered", "words": "microgpt\\|micro gpt"}
-{"id": "94373885-4d08", "timestamp": "2026-09-15T07:09:30.884Z", "file": "explorations/apl/rung-3/DESIGN.md", "version": "e95c681be1c4", "how": "searched", "part": "5-5, filtered", "words": "microgpt\\|micro gpt"}
-{"id": "94373885-4d08", "timestamp": "2026-09-15T07:09:30.884Z", "file": null, "how": "program"}
-{"id": "5dba1f84-6f11", "timestamp": "2026-09-15T07:09:47.800Z", "file": null, "how": "program"}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 204 |", "entries": ["R-23", "R-24"], "entries_cut": ["R-182", "R-186", "R-194", "R-201", "R-204", "R-270"]}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 201 |"}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 194 |"}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 270 |"}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 182 |"}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 186 |"}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 23 |"}
-{"id": "c1c4979f-0035", "timestamp": "2026-09-15T07:36:08.348Z", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 24 |"}
-{"id": "cbf71992-0afe", "timestamp": "2026-09-15T07:40:22.365Z", "file": null, "how": "program"}
-{"id": "cdd2d5a9-4f97", "timestamp": "2026-09-15T07:51:09.324Z", "file": null, "how": "program"}
-{"id": "2a891653-96a6", "timestamp": "2026-09-15T07:51:25.235Z", "file": null, "how": "program"}
-{"id": "b40e73c9-f16e", "timestamp": "2026-09-15T07:51:35.516Z", "file": "explorations/fortress-gap-ledger.md", "version": "7063e0e6b192", "how": "searched", "part": "47-47 73-73 134-134 220-220 223-223 256-256, filtered", "words": "carry both marks\\|whose$\\|, whose", "entries_cut": ["R-66", "R-106", "R-109", "R-158", "R-240"]}
-{"id": "253fc9f6-db7c", "timestamp": "2026-09-15T07:51:39.989Z", "file": "fortress-gap-ledger.md", "how": "read", "part": "488-500, filtered"}
-{"id": "dd90d75c-529e", "timestamp": "2026-09-15T07:51:45.079Z", "file": null, "how": "program"}
-{"id": "f12d1dd0-1db0", "timestamp": "2026-09-15T08:03:48.246Z", "file": "basic/expressions/function.tex", "how": "read", "part": "1-80, filtered"}
-{"id": "9e1e7238-fd91", "timestamp": "2026-09-15T08:40:27.445Z", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "searched", "part": "1078-1078 1435-1435 1460-1460 1537-1537 1578-1578 1652-1652", "words": "^trait Vector\\|^trait Matrix\\|^trait Rank3\\|^trait Array1\\|^trait Array2\\|^trait Array3\\|^  *trait Vector\\|^  *trait Matrix"}
-{"id": "9e1e7238-fd91", "timestamp": "2026-09-15T08:40:27.445Z", "file": "Specification/basic/trait-parameters.tex", "version": "a9857a499298", "how": "searched", "part": "69-69 72-72 77-79", "words": "nat"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/components/type-inference.tex", "version": "949a5e3de175", "how": "searched", "part": "16-16", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/reduction.tex", "version": "be20f6c23d92", "how": "searched", "part": "126-126", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/completion.tex", "version": "5a6fab98300c", "how": "searched", "part": "46-46", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/parallelism.tex", "version": "4f37896035af", "how": "searched", "part": "84-84 96-96", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/also.tex", "version": "a67372cbb86a", "how": "searched", "part": "21-21", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/intro.tex", "version": "afbcb228d69d", "how": "searched", "part": "28-28", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/blocks.tex", "version": "1730806d0bc9", "how": "searched", "part": "48-48 53-53 56-56", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/memory-model.tex", "version": "0e536718393a", "how": "searched", "part": "324-324 351-351", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/primitives-distributions.tex", "version": "b39633793d3e", "how": "searched", "part": "25-25", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/arrays-distributed.tex", "version": "94b1a5d4a227", "how": "searched", "part": "69-69", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/regions-threads.tex", "version": "6bf9f7cb1207", "how": "searched", "part": "88-88", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/generators.tex", "version": "afad7f740d60", "how": "searched", "part": "34-34", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Identifier.rats", "version": "0b04522f59f5", "how": "searched", "part": "62-62 65-65", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "060d6f8593d4", "how": "searched", "part": "71-71 79-79 179-179 449-449 487-487", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/components/type-inference.tex", "version": "949a5e3de175", "how": "searched", "part": "16-16", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/reduction.tex", "version": "be20f6c23d92", "how": "searched", "part": "126-126", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/completion.tex", "version": "5a6fab98300c", "how": "searched", "part": "46-46", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/parallelism.tex", "version": "4f37896035af", "how": "searched", "part": "84-84 96-96", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/also.tex", "version": "a67372cbb86a", "how": "searched", "part": "21-21", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/intro.tex", "version": "afbcb228d69d", "how": "searched", "part": "28-28", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/blocks.tex", "version": "1730806d0bc9", "how": "searched", "part": "48-48 53-53 56-56", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/memory-model.tex", "version": "0e536718393a", "how": "searched", "part": "324-324 351-351", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/primitives-distributions.tex", "version": "b39633793d3e", "how": "searched", "part": "25-25", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/arrays-distributed.tex", "version": "94b1a5d4a227", "how": "searched", "part": "69-69", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/regions-threads.tex", "version": "6bf9f7cb1207", "how": "searched", "part": "88-88", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/generators.tex", "version": "afad7f740d60", "how": "searched", "part": "34-34", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Identifier.rats", "version": "0b04522f59f5", "how": "searched", "part": "62-62 65-65", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "060d6f8593d4", "how": "searched", "part": "71-71 79-79 179-179 449-449 487-487", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/components/type-inference.tex", "version": "949a5e3de175", "how": "searched", "part": "16-16", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/reduction.tex", "version": "be20f6c23d92", "how": "searched", "part": "126-126", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/completion.tex", "version": "5a6fab98300c", "how": "searched", "part": "46-46", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/evaluation/parallelism.tex", "version": "4f37896035af", "how": "searched", "part": "84-84 96-96", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/also.tex", "version": "a67372cbb86a", "how": "searched", "part": "21-21", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/intro.tex", "version": "afbcb228d69d", "how": "searched", "part": "28-28", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/blocks.tex", "version": "1730806d0bc9", "how": "searched", "part": "48-48 53-53 56-56", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/memory-model.tex", "version": "0e536718393a", "how": "searched", "part": "324-324 351-351", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/primitives-distributions.tex", "version": "b39633793d3e", "how": "searched", "part": "25-25", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/arrays-distributed.tex", "version": "94b1a5d4a227", "how": "searched", "part": "69-69", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/advanced/parallelism-locality/regions-threads.tex", "version": "6bf9f7cb1207", "how": "searched", "part": "88-88", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "Specification/basic/expressions/generators.tex", "version": "afad7f740d60", "how": "searched", "part": "34-34", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Identifier.rats", "version": "0b04522f59f5", "how": "searched", "part": "62-62 65-65", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b89870a6-4b25", "timestamp": "2026-09-15T08:53:44.413Z", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "060d6f8593d4", "how": "searched", "part": "71-71 79-79 179-179 449-449 487-487", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
-{"id": "b3c7de7c-dc8e", "timestamp": "2026-09-15T09:00:58.488Z", "file": "explorations/run-c4/probes/vocabulary/REPORT.md", "version": "d95c621b030e", "how": "searched", "part": "9-9 15-15 27-27 66-66 74-74 93-93 97-97", "words": "^## \\|^### "}
-{"id": "b3c7de7c-dc8e", "timestamp": "2026-09-15T09:00:58.488Z", "file": "explorations/run-c4/probes/vocabulary/FlatArrays2.fsi", "version": "f95731ae59a3", "how": "searched", "part": "2-13 16-17 19-24 26-27 29-32 35-36 39-45 48-49 52-54 57-60", "words": "^ *(\\*\\|^ *$"}
-{"id": "ba40fdfe-d18a", "timestamp": "2026-09-15T09:07:19.263Z", "file": "explorations/run-c4/src/FlatArrays.fss", "version": "bbbc1f762f28", "how": "searched", "part": "40-48 66-74 83-91 96-104 110-119, filtered", "words": "object RowView\\|object HeadsView\\|object PlaneView\\|object Diag\\|object UnheadsView\\|object Transposed3"}
-{"id": "ba40fdfe-d18a", "timestamp": "2026-09-15T09:07:19.263Z", "file": "Specification/basic/trait-parameters.tex", "version": "a9857a499298", "how": "read", "part": "69-110, filtered"}
-{"id": "24c28dfe-3872", "timestamp": "2026-09-15T09:11:55.979Z", "file": "explorations/apl/mg/checks/check_smoke_threads1.out", "version": "b2bf377e2711", "how": "read", "part": "last 2, filtered"}
-{"id": "4e6c50c5-8451", "timestamp": "2026-09-15T09:12:09.071Z", "file": "explorations/apl/mg/NOTES-worker.md", "how": "read", "part": "part"}
-{"id": "4e6c50c5-8451", "timestamp": "2026-09-15T09:12:09.071Z", "file": "explorations/apl/mg/checks/check_smoke_threads1_complete_40of40.out", "how": "read", "part": "last 3, filtered"}
-{"id": "4e6c50c5-8451", "timestamp": "2026-09-15T09:12:09.071Z", "file": "explorations/apl/mg/checks/model_run.out", "version": "54066fbe7449", "how": "read", "part": "1-8, filtered"}
-{"id": "1f794acc-4ea7", "timestamp": "2026-09-15T09:12:29.484Z", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "3-20 33-50 73-89 96-101", "words": "apl⦇"}
-{"id": "4b61ad13-6dde", "timestamp": "2026-09-15T09:13:10.142Z", "file": null, "how": "program"}
-{"id": "80fad6bb-144c", "timestamp": "2026-09-15T09:20:11.475Z", "file": "explorations/apl/mg/checks/threads1.txt", "version": "d85a24c30cd8", "how": "read", "part": "7-12, filtered"}
-{"id": "d0f320fa-3996", "timestamp": "2026-09-15T09:20:33.692Z", "file": "explorations/apl/mg/REPORT.md", "version": "409d302cbf25", "how": "searched", "part": "1-1 38-38 84-84 140-140 156-156 164-164 166-166 178-178 180-180 182-182, filtered", "words": "^## \\|^### \\|PENDING\\|coordinator"}
-{"id": "442a4c60-cdb1", "timestamp": "2026-09-15T09:27:34.340Z", "file": "<(", "how": "read", "part": "part"}
-{"id": "442a4c60-cdb1", "timestamp": "2026-09-15T09:27:34.340Z", "file": "grep", "how": "read", "part": "part"}
-{"id": "442a4c60-cdb1", "timestamp": "2026-09-15T09:27:34.340Z", "file": "ms)\\|total\\|threads", "how": "read", "part": "part"}
-{"id": "442a4c60-cdb1", "timestamp": "2026-09-15T09:27:34.340Z", "file": "explorations/apl/mg/checks/threads1.txt", "version": "d85a24c30cd8", "how": "read", "part": "part"}
-{"id": "442a4c60-cdb1", "timestamp": "2026-09-15T09:27:34.340Z", "file": "explorations/apl/mg/checks/threads4.txt", "how": "read", "part": "8-8, filtered"}
-{"id": "78bf1379-a752", "timestamp": "2026-09-15T09:28:17.528Z", "file": null, "how": "program"}
-{"id": "be4b22e3-eac5", "timestamp": "2026-09-15T09:28:33.733Z", "file": null, "how": "program"}
-{"id": "69b0fbfc-e37d", "timestamp": "2026-09-15T09:36:56.710Z", "file": null, "how": "program"}
-{"id": "73344087-713a", "timestamp": "2026-09-15T09:43:20.882Z", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "searched", "part": "268-268 293-293 295-295 301-301 306-306 391-391 393-393 414-414 416-416 441-441 443-443 476-477 514-514 516-516 1467-1467 1505-1505 1508-1508 1511-1511 1514-1514", "words": "opr juxtaposition\\|opr DOT\\|pmul\\|opr ×"}
-{"id": "73344087-713a", "timestamp": "2026-09-15T09:43:20.882Z", "file": "explorations/run-c4/src/FlatArrays.fsi", "version": "de088501bf7b", "how": "searched", "part": "15-16 31-31 48-49 52-55, filtered", "words": "opr juxtaposition\\|^rows\\|opr +\\["}
-{"id": "e5a732e5-3268", "timestamp": "2026-09-15T09:43:23.412Z", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "read", "part": "1503-1518, filtered"}
-{"id": "9ab5e731-2448", "timestamp": "2026-09-15T09:50:32.218Z", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "searched", "part": "252-252 260-260 264-264 1770-1770", "words": "^trait AdditiveGroup\\|^trait Ring\\|^trait Field\\|^trait MultiplicativeRing\\|^trait CommutativeRing\\|^trait Group\\|^trait Monoid\\|^trait AnyMultiplicativeRing"}
-{"id": "9ab5e731-2448", "timestamp": "2026-09-15T09:50:32.218Z", "file": "Specification/basic/library/algebraic-constraints.tex", "how": "searched", "part": "43-43 54-54 73-73 88-88 91-91 93-93 100-101 103-103 125-125 127-127 149-149 154-154 252-252 260-260 264-264 1770-1770", "words": "Ring\\|Field"}
-{"id": "9ab5e731-2448", "timestamp": "2026-09-15T09:50:32.218Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "43-43 54-54 93-93 125-125 127-127, filtered", "words": "typecheck\\|type check"}
-{"id": "9ab5e731-2448", "timestamp": "2026-09-15T09:50:32.218Z", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "73-73 88-88 91-91 100-101 103-103 149-149 154-154", "words": "payoff\\|×\\|x faster\\|prelude"}
-{"id": "ca6513e9-5f21", "timestamp": "2026-09-15T09:50:45.040Z", "file": "Specification/advanced-lib/algebraic-constraints.tex", "version": "4dc71e75fd69", "how": "searched", "part": "1541-1541 1761-1761, filtered", "words": "MultiplicativeRing\\|AdditiveGroup\\|\\bField\\b"}
-{"id": "ca6513e9-5f21", "timestamp": "2026-09-15T09:50:45.040Z", "file": "Specification/advanced-lib/algebraic-constraints.tex", "version": "4dc71e75fd69", "how": "searched", "part": "1541-1541 1761-1761, filtered", "words": "trait Ring\\|Ring\\\\\\[\\|trait Field\\|Field\\\\\\["}
-{"id": "ca6513e9-5f21", "timestamp": "2026-09-15T09:50:45.040Z", "file": "Specification/advanced-lib/algebraic-constraints.tex", "version": "4dc71e75fd69", "how": "searched", "part": "1541-1541 1761-1761, filtered", "words": "type\\|overload\\|dispatch\\|checker"}
-{"id": "ca6513e9-5f21", "timestamp": "2026-09-15T09:50:45.040Z", "file": "research/README.md", "version": "7e21e847009a", "how": "searched", "part": "29-29 48-48, filtered", "words": "type\\|overload\\|dispatch\\|checker"}
-{"id": "ca6513e9-5f21", "timestamp": "2026-09-15T09:50:45.040Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "read", "part": "125-130, filtered"}
-{"id": "c4ada454-d116", "timestamp": "2026-09-15T10:04:40.891Z", "file": "explorations/reviews/fortress-characterized.md", "how": "searched", "part": "3-3 12-12 39-39 43-43 60-60 77-77 94-94 110-110 123-123 136-136 149-149 166-166 179-179 208-208 260-260", "words": "^#"}
-{"id": "c4ada454-d116", "timestamp": "2026-09-15T10:04:40.891Z", "file": "explorations/reviews/fortress-characterized.md", "how": "read", "part": "part, filtered"}
-{"id": "468f984b-5b0e", "timestamp": "2026-09-15T10:04:49.403Z", "file": "fortress-characterized.md", "how": "read", "part": "part, filtered"}
-{"id": "468f984b-5b0e", "timestamp": "2026-09-15T10:04:49.403Z", "file": null, "how": "program"}
-{"id": "307404c4-6d5f", "timestamp": "2026-09-15T10:05:19.446Z", "file": null, "how": "program"}
-{"id": "48830cb6-8f50", "timestamp": "2026-09-15T10:05:46.622Z", "file": null, "how": "program"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": "^import\\|FlatArrays"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": "^import\\|FlatArrays"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": "^import\\|FlatArrays"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": "^import\\|FlatArrays"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": "^import\\|FlatArrays"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": "^import\\|FlatArrays"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": ""}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": ""}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": ""}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": ""}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": ""}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": ""}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": "^## 4\\|^### "}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": "^## 4\\|^### "}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": "^## 4\\|^### "}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": "^## 4\\|^### "}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": "^## 4\\|^### "}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": "^## 4\\|^### "}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/reviews/fortress-characterized.md", "version": "3eb54acbd50d", "how": "searched", "part": "208-208", "words": "^## 4\\|^### "}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": "Revival worklist"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": "Revival worklist"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": "Revival worklist"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": "Revival worklist"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": "Revival worklist"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": "Revival worklist"}
-{"id": "ceaf9a1e-429b", "timestamp": "2026-09-15T10:14:16.094Z", "file": "explorations/fortress-gap-ledger.md", "version": "49d666803b7b", "how": "searched", "part": "459-459", "words": "Revival worklist"}
-{"id": "b47457e4-2f61", "timestamp": "2026-09-15T10:25:10.286Z", "file": null, "how": "program"}
-{"id": "28d5fbca-8d65", "timestamp": "2026-09-15T10:25:32.163Z", "file": null, "how": "program"}
-{"id": "ef9a7f02-43e4", "timestamp": "2026-09-15T10:42:34.149Z", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "searched", "part": "120-120 123-123 127-127 186-186 264-264, filtered", "words": "typecheck\\|type checker\\|static checker", "entries_cut": ["R-19", "R-22", "R-26", "R-39", "R-69", "R-284", "R-285", "R-287"]}
-{"id": "ef9a7f02-43e4", "timestamp": "2026-09-15T10:42:34.149Z", "file": "explorations/run-c4/probes/vocabulary/REPORT.md", "version": "d95c621b030e", "how": "searched", "part": "11-11 17-17 37-38 80-81 83-83 99-99, filtered", "words": "v04\\|AdditiveGroup"}
-{"id": "1ae619b8-bffe", "timestamp": "2026-09-15T10:42:51.475Z", "file": "fortress-gap-ledger.md", "how": "searched", "part": "11-11 17-17 37-37", "words": "^| 287 |"}
-{"id": "1ae619b8-bffe", "timestamp": "2026-09-15T10:42:51.475Z", "file": "repo-internals.md", "how": "read", "part": "129-131, filtered"}
-{"id": "1ae619b8-bffe", "timestamp": "2026-09-15T10:42:51.475Z", "file": "run-c4/probes/vocabulary/REPORT.md", "how": "searched", "part": "11-11 17-17 37-37", "words": "v04"}
-{"id": "1ae619b8-bffe", "timestamp": "2026-09-15T10:42:51.475Z", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "read", "part": "part", "entries": ["R-287"]}
-{"id": "fed26b07-c7f3", "timestamp": "2026-09-15T10:44:11.383Z", "file": null, "how": "program"}
-{"id": "0e704169-0da4", "timestamp": "2026-09-15T10:44:35.370Z", "file": "CLAUDE.md", "version": "043263551b79", "how": "searched", "part": "12-12", "words": "protocol.md"}
-{"id": "0e704169-0da4", "timestamp": "2026-09-15T10:44:35.370Z", "file": null, "how": "program"}
-{"id": "2a624874-073f", "timestamp": "2026-09-15T11:01:59.300Z", "file": "explorations/<(", "how": "read", "part": "part"}
-{"id": "2a624874-073f", "timestamp": "2026-09-15T11:01:59.300Z", "file": "explorations/grep", "how": "read", "part": "part"}
-{"id": "2a624874-073f", "timestamp": "2026-09-15T11:01:59.300Z", "file": "explorations/ms)\\|total\\|threads", "how": "read", "part": "part"}
-{"id": "2a624874-073f", "timestamp": "2026-09-15T11:01:59.300Z", "file": "explorations/apl/mg/checks/threads1_flatarrays2.txt", "version": "f9cd53b6b143", "how": "read", "part": "part"}
-{"id": "2a624874-073f", "timestamp": "2026-09-15T11:01:59.300Z", "file": null, "how": "program"}
-{"id": "72776aeb-f35e", "timestamp": "2026-09-15T21:35:40.919Z", "file": null, "how": "program"}
-{"id": "d86abb0f-a3da", "timestamp": "2026-09-15T21:42:05.410Z", "file": null, "how": "program"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/aliases-units-report.md", "version": "4b8da464da46", "how": "searched", "part": "199-199 300-300 497-497, filtered", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/backend-options.md", "version": "2664fd121c27", "how": "searched", "part": "10-10 14-14 16-16, filtered", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/expressiveness-review.md", "version": "6c3ea9ca76f5", "how": "searched", "part": "199-199", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "searched", "part": "229-229, filtered", "words": "boxing\\|boxed\\|unbox", "entries_cut": ["R-199"]}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/performance-roadmap.md", "version": "d180f70cef3d", "how": "searched", "part": "20-20 22-22 32-32 38-38, filtered", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/ParserMaker.java", "version": "a317ada4f095", "how": "searched", "part": "233-233", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/FortressRatsGrammar.java", "version": "9dbdffc06108", "how": "searched", "part": "35-35", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java", "version": "4c32e2afb415", "how": "searched", "part": "86-86 140-140 143-143, filtered", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/parser_util/instrumentation/Util.java", "version": "2adaec4a55dc", "how": "searched", "part": "37-37", "words": "boxing\\|boxed\\|unbox"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/aliases-units-report.md", "version": "4b8da464da46", "how": "searched", "part": "199-199 300-300 497-497, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/backend-options.md", "version": "2664fd121c27", "how": "searched", "part": "10-10 14-14 16-16, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/expressiveness-review.md", "version": "6c3ea9ca76f5", "how": "searched", "part": "199-199", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "searched", "part": "229-229, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "explorations/performance-roadmap.md", "version": "d180f70cef3d", "how": "searched", "part": "20-20 22-22 32-32 38-38, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/ParserMaker.java", "version": "a317ada4f095", "how": "searched", "part": "233-233", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/FortressRatsGrammar.java", "version": "9dbdffc06108", "how": "searched", "part": "35-35", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java", "version": "4c32e2afb415", "how": "searched", "part": "86-86 140-140 143-143, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "36ffe25b-d865", "timestamp": "2026-09-15T22:35:21.740Z", "file": "ProjectFortress/src/com/sun/fortress/parser_util/instrumentation/Util.java", "version": "2adaec4a55dc", "how": "searched", "part": "37-37", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
-{"id": "d1a99aa5-46ae", "timestamp": "2026-09-15T22:35:30.151Z", "file": "explorations/performance-roadmap.md", "version": "d180f70cef3d", "how": "read", "part": "1-45, filtered"}
-{"id": "d1a99aa5-46ae", "timestamp": "2026-09-15T22:35:30.151Z", "file": "explorations/backend-options.md", "version": "2664fd121c27", "how": "read", "part": "1-12, filtered"}
-{"id": "d1a99aa5-46ae", "timestamp": "2026-09-15T22:35:30.151Z", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java", "version": "4c32e2afb415", "how": "read", "part": "132-146"}
-{"id": "d63ad358-e9d4", "timestamp": "2026-09-15T22:36:10.570Z", "file": null, "how": "program"}
-{"id": "b8afa374-bc48", "timestamp": "2026-09-15T23:04:35.340Z", "file": null, "how": "program"}
-{"id": "1ce4432f-9da9", "timestamp": "2026-09-15T23:21:30.748Z", "file": "Library/CompilerLibrary.fsi", "version": "c1bdc972a79b", "how": "searched", "part": "46-46 48-48 50-50 52-52 54-54 56-56 58-58 60-60 62-62 64-64 67-67 69-69 72-72 75-75 77-77 79-79 81-81 83-83 89-89 102-102 121-121 126-126 131-131 136-136 141-141 146-146 230-230", "words": "^trait\\|^object\\|^value object"}
-{"id": "1ce4432f-9da9", "timestamp": "2026-09-15T23:21:30.748Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "read", "part": "110-125, filtered"}
-{"id": "8ff89dc4-1645", "timestamp": "2026-09-15T23:46:40.778Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "50-50 102-102 125-125 129-129, filtered", "words": "code generator\\|codegen\\|2010\\|compiler.*push\\|first compiler\\|earlier compiler"}
-{"id": "171139de-0d33", "timestamp": "2026-09-15T23:52:12.219Z", "file": "Library/FortressLibrary.fss", "version": "13f0fd5877b2", "how": "searched", "part": "650-650 652-652 655-655", "words": "builtinPrimitive"}
-{"id": "171139de-0d33", "timestamp": "2026-09-15T23:52:12.219Z", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "149-149 164-164", "words": "builtinPrimitive"}
-{"id": "171139de-0d33", "timestamp": "2026-09-15T23:52:12.219Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "112-112", "words": "builtinPrimitive"}
-{"id": "171139de-0d33", "timestamp": "2026-09-15T23:52:12.219Z", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "149-149 164-164", "words": "import java"}
-{"id": "171139de-0d33", "timestamp": "2026-09-15T23:52:12.219Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "112-112", "words": "import java"}
-{"id": "171139de-0d33", "timestamp": "2026-09-15T23:52:12.219Z", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "149-149 164-164", "words": "FortressLibrary.*compile\\|compile.*FortressLibrary\\|interpreter prelude\\|one source for both"}
-{"id": "171139de-0d33", "timestamp": "2026-09-15T23:52:12.219Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "112-112", "words": "FortressLibrary.*compile\\|compile.*FortressLibrary\\|interpreter prelude\\|one source for both"}
-{"id": "9394fba6-3f92", "timestamp": "2026-09-16T00:12:44.026Z", "file": null, "how": "program"}
-{"id": "7575985e-421d", "timestamp": "2026-09-16T05:08:45.958Z", "file": null, "how": "program"}
-{"id": "1ce1e59a-d048", "timestamp": "2026-09-16T10:31:18.608Z", "file": "research/README.md", "version": "7e21e847009a", "how": "searched", "part": "60-61 63-63", "words": "Growing a Syntax\\|FOOL"}
-{"id": "088ac543-a08a", "timestamp": "2026-09-16T10:35:12.768Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "61-61 145-145 159-159, filtered", "words": "cache anatomy\\|analysis cache\\|syntax_cache\\|GraphRepository\\|\\.tfs\\|serializ"}
-{"id": "263667d2-5c9f", "timestamp": "2026-09-16T10:35:15.161Z", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "read", "part": "145-175, filtered"}
-{"id": "aa2c4c62-40fc", "timestamp": "2026-09-16T17:37:25.806Z", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "searched", "part": "25-25", "words": ""}
-{"id": "aa2c4c62-40fc", "timestamp": "2026-09-16T17:37:25.806Z", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "searched", "part": "25-25", "words": "^## "}
-{"id": "84940f63-acde", "timestamp": "2026-09-16T17:38:05.493Z", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "read", "part": "1-24, filtered"}
-{"id": "84940f63-acde", "timestamp": "2026-09-16T17:38:05.493Z", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "read", "part": "505-564, filtered"}
-{"id": "cfa944c5-1a0c", "timestamp": "2026-09-16T17:38:26.190Z", "file": "explorations/reviews/nat-checking-plan.md", "version": "d18df26bf400", "how": "read", "part": "25-60, filtered"}
-{"id": "cfa944c5-1a0c", "timestamp": "2026-09-16T17:38:26.190Z", "file": "explorations/reviews/nat-checking-plan.md", "version": "d18df26bf400", "how": "read", "part": "349-380, filtered"}
-{"id": "717ef710-f5ae", "timestamp": "2026-09-16T17:38:33.273Z", "file": null, "how": "program"}
-{"id": "4cbe5b0a-ced3", "timestamp": "2026-09-16T17:39:56.538Z", "file": null, "how": "program"}
-{"id": "e72b147b-0955", "timestamp": "2026-09-16T17:40:15.080Z", "file": null, "how": "program"}
+{"id": "5e7b4012-f054", "file": "explorations/microgpt-run-c-handover.md", "version": "a38191ff06e0", "how": "read"}
+{"id": "2b0471c7-09ca", "file": "explorations/apl/reference/hsu-flat/microgpt_concise.dyalog", "version": "f6fe0b4f678b", "how": "read"}
+{"id": "66283e42-dce5", "file": "run-c4/design.md", "how": "read", "part": "part"}
+{"id": "634ed898-9999", "file": "apl/README.md", "how": "read", "part": "1-80"}
+{"id": "6c3e764b-aff6", "file": "apl/rung-6/DESIGN.md", "how": "read"}
+{"id": "6c3e764b-aff6", "file": "apl/rung-6/Rung6.fss", "how": "searched", "part": "80-81 94-94 176-176 185-188 190-192 195-196 198-200 202-202 206-207 209-210 221-222 232-232 237-237 240-240", "words": "beyond\\|Qh\\|ids\\|onehot\\|one-hot\\|MK\\|mask\\|⍤0 1\\|⌷"}
+{"id": "4a72d821-ef75", "file": "apl/base/AplSyntax.fsi", "how": "searched", "part": "6-6 12-12 37-37 39-40 42-42 49-49 63-63 84-84 99-99 105-105 112-112 125-125 132-132 139-139 144-144 153-153 157-157 213-213 451-451 476-476 514-514 544-544 552-553 556-556 565-565 569-569 579-579 604-605 616-616 623-623 650-651 656-656 675-675 742-743 747-747", "words": "^ *[A-Za-z][A-Za-z0-9]* *:\\|^ *grammar\\|^ *import\\|^ *api\\|extends"}
+{"id": "9336f730-35fd", "file": "apl/rung-6/Rung6.fss", "how": "read", "part": "1-60"}
+{"id": "af5a70f7-00ae", "file": "apl/base/AplSyntax.fsi", "how": "read", "part": "37-160"}
+{"id": "577b54d6-68e6", "file": "apl/base/AplSyntax.fsi", "how": "read", "part": "540-752"}
+{"id": "6c846a2a-4e40", "file": "apl/rung-6/Rung6.fss", "how": "read", "part": "176-232"}
+{"id": "6c846a2a-4e40", "file": "apl/gaps.md", "how": "searched", "part": "112-118 124-133 139-144 150-152", "words": "^| 8[0-9]\\|^| 6[0-9]\\|^| 7[0-9]"}
+{"id": "6c846a2a-4e40", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-60", "R-61", "R-62", "R-63", "R-64", "R-65", "R-67", "R-68", "R-69", "R-70", "R-71", "R-72", "R-73", "R-74", "R-75", "R-76", "R-77", "R-78", "R-79", "R-80", "R-81", "R-82"], "entries_cut": ["R-66", "R-83", "R-84", "R-85"]}
+{"id": "01f03e20-5f15", "file": "apl/rung-4/Rung4.fss", "how": "searched", "part": "41-41 134-135 143-143 150-150 157-157 237-240 249-249 257-257 269-270 272-275 277-279", "words": "softmax\\|rmsnorm\\|^h \\|^u \\| h =\\| u =\\|h ←\\|u ←"}
+{"id": "01f03e20-5f15", "file": "apl/base/AplSyntax.fsi", "how": "searched", "part": "41-41 134-135 143-143 150-150 157-157 237-240 249-249 257-257 269-270 272-275 277-279", "words": "⍤\\|¨"}
+{"id": "a5ab75c2-373d", "file": "apl/base/AplCore.fsi", "how": "searched", "part": "38-38 45-50 125-127 157-157 196-197 213-213 215-218 295-300 436-441 465-465 475-476 501-503 505-505 507-507 509-509 511-511 600-600 606-616 618-618 620-621 623-623 625-626 637-637 639-639 648-659 663-664 674-674 735-736 747-747 753-754 756-794 797-800 814-814 824-826 828-828", "words": "aplEach\\|aplRank\\|aplAsm\\|aplMatMul\\|aplCall\\|aplOuter\\|aplSquad\\|aplRavel\\|aplReshape\\|aplTranspose\\|aplIxCol\\|aplPow\\|aplExp\\|aplLog\\|aplMaxRed\\|aplSumRed\\|aplTally\\|aplIota\\|aplResidue"}
+{"id": "69dea249-f995", "file": "run-c4/src/MicroGptFlat.fss", "how": "searched", "part": "2-14 17-19 22-24 27-34 37-45 48-48 51-72 75-82 85-98", "words": ""}
+{"id": "39031ff8-be76", "file": "run-c4/src/FlatData.fsi", "how": "read", "part": "part"}
+{"id": "39031ff8-be76", "file": "apl/base/AplCore.fss", "how": "searched", "part": "1-3 8-9 26-26 28-28 31-33 35-35 37-41 51-51 53-53 55-55 57-57 67-67 69-71 82-91 103-103 106-106 110-110 113-114 119-120 391-391", "words": "narrow\\|truncate\\|floor\\|toZZ\\|aplInt\\|aplIdx"}
+{"id": "39031ff8-be76", "file": "apl/base/AplSyntax.fsi", "how": "read", "part": "200-290, filtered"}
+{"id": "719653f9-137a", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "read", "cut": true}
+{"id": "8f24ee13-b22a", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "read", "part": "part, filtered"}
+{"id": "c559ad8f-315f", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "read", "part": "part, filtered"}
+{"id": "79473034-344c", "file": "explorations/apl/microgpt/INVENTORY.md", "how": "searched", "part": "20-20 22-22 25-25 27-27 31-31 43-43 45-45 47-47 58-61 63-65 68-74 78-78", "words": "⍴\\|\\*\\` power\\|⍟\\|⌈\\` \\|\\`,\\` \\|⊢\\|underscore\\|_\\|digit"}
+{"id": "79473034-344c", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-10", "R-14", "R-28", "R-42", "R-43", "R-46", "R-48", "R-51", "R-55", "R-61"], "entries_cut": ["R-26", "R-30", "R-41", "R-44", "R-47", "R-52", "R-53", "R-54", "R-56", "R-57"]}
+{"id": "021da75b-bd7b", "file": "experiment/env.sh", "version": "0219b250910f", "how": "read", "part": "part"}
+{"id": "021da75b-bd7b", "file": "explorations/apl/rung-6/REPORT.md", "version": "d95fd5e9e1f5", "how": "read", "part": "45-60"}
+{"id": "e7d0de6e-9872", "file": "explorations/run-c4/src/MicroGptFlatCheck.fss", "version": "80ddd96913c5", "how": "read", "part": "1-40, filtered"}
+{"id": "e7d0de6e-9872", "file": "explorations/run-c4/src/MicroGptFlatCheck.fss", "version": "80ddd96913c5", "how": "searched", "part": "1-13 15-18 20-25 27-27 30-38 40-40 42-42", "words": "goldens\\|\\.\\./"}
+{"id": "d7cf49d3-a055", "file": "gap-cross-run.md", "how": "read", "part": "1-12, filtered"}
+{"id": "d7cf49d3-a055", "file": "microgpt-run-c-handover.md", "how": "searched", "part": "41-41", "words": "merge worker"}
+{"id": "d7cf49d3-a055", "file": "fortress-gap-ledger.md", "how": "read", "part": "last 5, filtered"}
+{"id": "8516fb5d-67e6", "file": "fortress-gap-ledger.md", "how": "searched", "part": "31-32 79-79 87-87 127-127 133-134 180-180 270-270", "words": "^| *# \\|^|---"}
+{"id": "8516fb5d-67e6", "file": "fortress-gap-ledger.md", "how": "searched", "part": "31-32 79-79 87-87 127-127 133-134 180-180 270-270", "words": "^| 17[0-9] "}
+{"id": "8516fb5d-67e6", "file": "process-records/11-run-c3.md", "how": "searched", "part": "31-32 79-79 87-87 127-127 133-134 180-180 270-270", "words": "merge"}
+{"id": "8516fb5d-67e6", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-170", "R-171", "R-172", "R-173", "R-174"]}
+{"id": "c51c43c5-8cc7", "file": "gap-cross-run.md", "how": "read", "part": "12-30, filtered"}
+{"id": "c51c43c5-8cc7", "file": "apl/gaps.md", "how": "read", "part": "1-20, filtered"}
+{"id": "2ed2796b-26ae", "file": "explorations/apl/microgpt/probes/PROBES.md", "how": "read", "part": "1-60, filtered"}
+{"id": "9f74e28e-dbcd", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "1-30, filtered"}
+{"id": "7df08045-9e84", "file": "gap-cross-run.md", "how": "searched", "part": "11-11 30-30 43-43 61-61 88-88 104-104 120-120 135-135 142-144 146-146 150-152", "words": "run-c4\\|175\\|176\\|177\\|178"}
+{"id": "7df08045-9e84", "file": "run-c4/gaps.md", "how": "read", "part": "part"}
+{"id": "7df08045-9e84", "file": "apl/gaps.md", "how": "searched", "part": "11-11 30-30 43-43 61-61 88-88 104-104 120-120 135-135 142-144 146-146 150-152", "words": "^## \\|^| 8[0-9] "}
+{"id": "7df08045-9e84", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries": ["R-175", "R-176", "R-177", "R-178"], "entries_cut": ["R-80", "R-81", "R-82", "R-83", "R-84", "R-85"]}
+{"id": "801b6723-5750", "file": "explorations/apl/microgpt/MicroGptApl.fss", "how": "searched", "part": "1-96", "words": "^ *(\\*\\|^ *$\\|^ *[a-zA-Z(].*\\*) *$"}
+{"id": "50b43989-2b68", "file": "explorations/apl/microgpt/NOTES-worker.md", "how": "read", "part": "part"}
+{"id": "909d7148-bf20", "file": "explorations/run-c4/design.md", "version": "6fbfbdf3dc88", "how": "read", "part": "part, filtered"}
+{"id": "909d7148-bf20", "file": "explorations/apl/gaps.md", "version": "15a33cc79ee1", "how": "searched", "part": "14-14 150-152, filtered", "words": "^| *#\\|^| 8[0-9] \\|^| 1[0-9] "}
+{"id": "909d7148-bf20", "file": "explorations/process-records/12-run-c4.md", "version": "d0408fecb566", "how": "read", "part": "1-30, filtered"}
+{"id": "909d7148-bf20", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-83", "R-84", "R-85"]}
+{"id": "5f1bdf57-4303", "file": "explorations/apl/microgpt/probes/PROBES.md", "version": "cc1c7e8c3235", "how": "searched", "part": "66-66 73-73 114-114 136-136 139-140 156-156 197-197 202-203 205-205 214-214 238-238 248-248 329-329", "words": "x04_gram.out\\|x03_lib.out\\|x02_host.out\\|x01_names.out\\|bisect\\|eight\\|wrapped\\|rs\\[k\\]\\|args = ()"}
+{"id": "5f1bdf57-4303", "file": "explorations/apl/microgpt/../../fortress-gap-ledger.md", "how": "searched", "part": "33-33 66-66 73-73 114-114 136-136 139-140 156-156 197-197 202-203 205-206 214-214 238-238 248-248 329-329", "words": "^| 1 \\|^| 29 \\|^| 67 "}
+{"id": "5f1bdf57-4303", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-29", "R-67"]}
+{"id": "010936ab-81bb", "file": "probes/PROBES.md", "how": "read", "part": "236-256, filtered"}
+{"id": "010936ab-81bb", "file": "probes/PROBES.md", "how": "read", "part": "136-150, filtered"}
+{"id": "543586bb-3a30", "file": "MicroGptApl.fss", "how": "searched", "part": "21-22 27-31 36-36 44-44 56-58 68-68 73-88 95-95 104-104 106-106 109-109", "words": "^(Ne\\|^(Eps\\|^rmsn \\|^sm \\|^Mk\\|^rmsn_b\\|^sm_b\\|^matName\\|^view\\|^corpus\\|^Tokm\\|^Len\\|^step\\|^    apl⦇ B\\|^      wte\\|^      X←\\|^      Q K\\|^      A←\\|^      X2\\|^      Pr\\|^      dL\\|^      gF2\\|^      dX2\\|^      dVh\\|^      dQh\\|^      gWQ\\|^      dXp\\|^      gWTE\\|^      gr←\\|^adam\\|^learningR"}
+{"id": "cb1b0389-0f72", "file": "explorations/apl/gaps.md", "version": "15a33cc79ee1", "how": "read", "part": "146-152, filtered"}
+{"id": "cb1b0389-0f72", "file": "explorations/apl/gaps.md", "version": "15a33cc79ee1", "how": "read", "part": "last 600 bytes"}
+{"id": "cb1b0389-0f72", "file": "explorations/fortress-gap-ledger.md", "version": "5105ca44767d", "how": "read", "part": "part", "entries_cut": ["R-83", "R-84", "R-85"]}
+{"id": "8fba4a4a-f34c", "file": "explorations/process-records/11-run-c3.md", "version": "917c1ad432ad", "how": "searched", "part": "5-5 7-7 12-12 17-19 21-21 39-39 41-41 52-52 79-79, filtered", "words": "script\\|python"}
+{"id": "8fba4a4a-f34c", "file": "explorations/process-records/12-run-c4.md", "version": "d0408fecb566", "how": "searched", "part": "5-5 7-7 21-21 41-41 53-53 62-62 66-66 70-70 77-77", "words": "^## \\|^| field"}
+{"id": "88999a19-36a5", "file": "process-records/11-run-c3.md", "how": "searched", "part": "14-14", "words": "per message\\|per record\\|tokens, main"}
+{"id": "88999a19-36a5", "file": "process-records/FORMAT.md", "how": "read", "part": "part"}
+{"id": "484661c0-080c", "file": "explorations/apl/gaps.md", "version": "2527bd916efd", "how": "read", "part": "1-3, filtered"}
+{"id": "484661c0-080c", "file": "explorations/fortress-gap-ledger.md", "version": "ba40ea93954d", "how": "searched", "part": "577-581", "words": "^## 16\\|^| 25[0-6] ", "entries_cut": ["R-250", "R-251", "R-252", "R-253", "R-254", "R-255", "R-256"]}
+{"id": "484661c0-080c", "file": "explorations/fortress-gap-ledger.md", "version": "ba40ea93954d", "how": "read", "part": "last 400 bytes"}
+{"id": "484661c0-080c", "file": "explorations/gap-cross-run.md", "version": "fb34890480f0", "how": "searched", "part": "38-38 40-40 294-294 542-550, filtered", "words": "^| row \\|^| 1 \\|^| 256 "}
+{"id": "484661c0-080c", "file": "explorations/gap-cross-run.md", "version": "fb34890480f0", "how": "read", "part": "last 700 bytes"}
+{"id": "a5726015-027e", "file": "fortress-gap-ledger.md", "how": "read", "part": "1-16, filtered"}
+{"id": "cd5fa7fd-7d27", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "searched", "part": "11-14 16-18 39-39 43-43 63-63 91-91 101-101 106-106 130-130 171-171 192-192 224-224 234-234 244-244 256-256 277-277 288-288 301-301 319-319 332-332 342-342 399-399 405-405 424-424 453-453, filtered", "words": "^## ", "entries_cut": ["R-91", "R-174"]}
+{"id": "cd5fa7fd-7d27", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "searched", "part": "11-14 16-18 39-39 43-43 63-63 91-91 101-101 106-106 130-130 171-171 192-192 224-224 234-234 244-244 256-256 277-277 288-288 301-301 319-319 332-332 342-342 399-399 405-405 424-424 453-453, filtered", "words": "^| 1 \\|^| 91 \\|^| 174 "}
+{"id": "cd5fa7fd-7d27", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "1-18, filtered"}
+{"id": "a0f2293d-40d5", "file": "gap-cross-run.md", "how": "searched", "part": "13-13 28-28 34-34 288-294 337-337 537-537", "words": "^| 25[0-6] "}
+{"id": "a0f2293d-40d5", "file": "gap-cross-run.md", "how": "searched", "part": "13-13 28-28 34-34 288-294 337-337 537-537", "words": "255\\|256\\|82 new\\|10 port\\|94 hits\\|columns"}
+{"id": "a0f2293d-40d5", "file": "apl/gaps.md", "how": "read", "part": "1-12, filtered"}
+{"id": "a0f2293d-40d5", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "part", "entries_cut": ["R-250", "R-251", "R-252", "R-253", "R-254", "R-255", "R-256"]}
+{"id": "ccddc71b-b0bf", "file": "fortress-gap-ledger.md", "how": "read", "part": "397-398 453-470, filtered"}
+{"id": "ccddc71b-b0bf", "file": "gap-cross-run.md", "how": "read", "part": "10-16 30-36 535-545, filtered"}
+{"id": "ccddc71b-b0bf", "file": "apl/gaps.md", "how": "read", "part": "12-20, filtered"}
+{"id": "ccddc71b-b0bf", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "part", "entries_cut": ["R-253"]}
+{"id": "eee53f43-ddc6", "file": "apl/gaps.md", "how": "read", "part": "20-24, filtered"}
+{"id": "eee53f43-ddc6", "file": "gap-cross-run.md", "how": "read", "part": "40-40, filtered"}
+{"id": "eee53f43-ddc6", "file": "fortress-gap-ledger.md", "how": "read", "part": "part"}
+{"id": "71986541-bf91", "file": "fortress-gap-ledger.md", "how": "searched", "part": "77-78 172-172 194-194 402-405", "words": "^| "}
+{"id": "71986541-bf91", "file": "fortress-gap-ledger.md", "how": "searched", "part": "77-78 172-172 194-194 402-405", "words": "^| 26[0-4] \\|^| 25[7-9] "}
+{"id": "71986541-bf91", "file": "gap-cross-run.md", "how": "searched", "part": "295-302", "words": "^| 26[0-4] \\|^| 25[7-9] "}
+{"id": "71986541-bf91", "file": "explorations/fortress-gap-ledger.md", "version": "02fad04ee488", "how": "read", "part": "part", "entries": ["R-257", "R-258", "R-259", "R-260", "R-261", "R-262", "R-263", "R-264"]}
+{"id": "440503dd-c498", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "f3c0dd4ef6da", "how": "read", "part": "last 2, filtered"}
+{"id": "348b09dc-1170", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "f3c0dd4ef6da", "how": "read", "part": "last 3, filtered"}
+{"id": "90ab2c31-a542", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "b0767720d8b5", "how": "searched", "part": "1-1 7-12 42-42", "words": "ms)\\|step.*s)\\|total\\|threads"}
+{"id": "90ab2c31-a542", "file": "explorations/run-c4/checks/threads1.txt", "version": "b3d55d1b2289", "how": "searched", "part": "7-12 42-42", "words": "ms)\\|total"}
+{"id": "90ab2c31-a542", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "searched", "part": "17-19, filtered", "words": "^| 6 \\|^| 7 \\|^| 8 "}
+{"id": "905212ea-c7bd", "file": "explorations/apl/microgpt/checks/threads4.txt", "how": "read", "part": "1-12, filtered"}
+{"id": "905212ea-c7bd", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "searched", "part": "458-459 462-463 465-465 474-475 483-484 486-486 513-513 518-518 525-525 531-531 536-536 542-542 552-553 565-565 576-576 934-935 944-945 962-962 973-973 1063-1063 1081-1081 1123-1123 1129-1129", "words": "1024\\|frame\\|aplPush\\|aplPop\\|Stack\\|:= *0\\|depth"}
+{"id": "de25115f-008a", "file": "apl/base/AplCore.fss", "how": "read", "part": "1115-1180, filtered"}
+{"id": "de25115f-008a", "file": "apl/microgpt/checks/threads4.txt", "how": "searched", "part": "12-24", "words": "Caused by\\|Index -1"}
+{"id": "de25115f-008a", "file": "apl/microgpt/checks/threads4.txt", "how": "searched", "part": "12-24", "words": "at com.sun.fortress"}
+{"id": "483cb96e-f78c", "file": "explorations/apl/microgpt/MicroGptAplCheck.fss", "version": "ee9f1f5e89d7", "how": "searched", "part": "1-1 28-28 37-37 39-39 48-48 57-57 68-68 73-73 80-80", "words": "for \\|BIG MAX\\[\\|SUM\\["}
+{"id": "4c5f5e39-ceb8", "file": "checks/model_run_threads4.out", "how": "read", "part": "1-8, filtered"}
+{"id": "2f9bb8f7-75ca", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "read", "part": "1160-1185, filtered"}
+{"id": "2f9bb8f7-75ca", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "searched", "part": "1160-1162 1164-1169 1172-1176 1178-1185", "words": "aplCall"}
+{"id": "2f9bb8f7-75ca", "file": "explorations/apl/base/AplCore.fss", "version": "860288d037a8", "how": "read", "part": "part, filtered"}
+{"id": "83e660c7-d2ac", "file": "AplCore.fss", "how": "searched", "part": "1818-1819", "words": "^aplEachT3"}
+{"id": "83e660c7-d2ac", "file": "Specification/basic/expressions/operator-app.tex", "version": "c2b386df03bf", "how": "searched", "part": "59-59", "words": "^aplEachT3"}
+{"id": "83e660c7-d2ac", "file": "Specification/basic/expressions/tuple-expr.tex", "version": "1a6ce89d2a73", "how": "searched", "part": "23-24", "words": "^aplEachT3"}
+{"id": "83e660c7-d2ac", "file": "AplCore.fss", "how": "searched", "part": "1818-1819", "words": "aplEachT2\\|aplEachT3"}
+{"id": "83e660c7-d2ac", "file": "Specification/basic/expressions/operator-app.tex", "version": "c2b386df03bf", "how": "searched", "part": "59-59", "words": "aplEachT2\\|aplEachT3"}
+{"id": "83e660c7-d2ac", "file": "Specification/basic/expressions/tuple-expr.tex", "version": "1a6ce89d2a73", "how": "searched", "part": "23-24", "words": "aplEachT2\\|aplEachT3"}
+{"id": "83e660c7-d2ac", "file": "AplCore.fss", "how": "read", "part": "part, filtered"}
+{"id": "83e660c7-d2ac", "file": "Specification/basic/expressions/operator-app.tex", "version": "c2b386df03bf", "how": "searched", "part": "59-59", "words": "parallel\\|in parallel"}
+{"id": "83e660c7-d2ac", "file": "Specification/basic/expressions/tuple-expr.tex", "version": "1a6ce89d2a73", "how": "searched", "part": "23-24", "words": "parallel\\|in parallel"}
+{"id": "7401e57f-cf8b", "file": "../microgpt/checks/model_run_threads4.out", "how": "read", "part": "1-8, filtered"}
+{"id": "f4fd0d2e-7859", "file": "explorations/fortress-gap-ledger.md", "version": "409adddab0f5", "how": "searched", "part": "343-343, filtered", "words": "frame stack\\|FRAME STACK", "entries_cut": ["R-245"]}
+{"id": "c4163bd3-c5d4", "file": "explorations/apl/rung-4/rung-5/rung-6/<(", "how": "read", "part": "part"}
+{"id": "c4163bd3-c5d4", "file": "explorations/apl/rung-4/rung-5/rung-6/grep", "how": "read", "part": "part"}
+{"id": "c4163bd3-c5d4", "file": "explorations/apl/rung-4/rung-5/rung-6/^Rats\\|banner\\|Generating\\|Parsing", "how": "read", "part": "part"}
+{"id": "c4163bd3-c5d4", "file": "explorations/apl/rung-4/rung-5/rung-6/Rung4.out", "how": "read", "part": "part"}
+{"id": "c4163bd3-c5d4", "file": "explorations/apl/rung-4/rung-5/rung-6/Rung5.out", "how": "read", "part": "part"}
+{"id": "c4163bd3-c5d4", "file": "explorations/apl/rung-4/rung-5/rung-6/Rung6.out", "how": "read", "part": "part"}
+{"id": "fc545ddd-d226", "file": "explorations/apl/microgpt/checks/threads4.txt", "how": "read", "part": "last 2, filtered"}
+{"id": "fc545ddd-d226", "file": "explorations/apl/microgpt/checks/threads4.txt", "how": "searched", "part": "22-22", "words": "PASS"}
+{"id": "fb3a9e49-a2cd", "file": "<(", "how": "read", "part": "part"}
+{"id": "fb3a9e49-a2cd", "file": "grep", "how": "read", "part": "part"}
+{"id": "fb3a9e49-a2cd", "file": "ms)\\|total\\|threads", "how": "read", "part": "part"}
+{"id": "fb3a9e49-a2cd", "file": "explorations/apl/microgpt/checks/threads1.txt", "version": "b0767720d8b5", "how": "read", "part": "part"}
+{"id": "f234c472-1090", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "read", "part": "17-19, filtered"}
+{"id": "f234c472-1090", "file": "explorations/apl/README.md", "version": "32aff34113ba", "how": "searched", "part": "17-19 21-21 23-23, filtered", "words": "^Later chapters\\|^Layout:"}
+{"id": "f234c472-1090", "file": "explorations/run-c4/design.md", "version": "6fbfbdf3dc88", "how": "searched", "part": "65-65", "words": "What C4 settles for the APL round"}
+{"id": "59883b02-4ce3", "file": "explorations/apl/microgpt/checks/threads1_quiet.txt", "how": "read", "part": "7-12, filtered"}
+{"id": "59883b02-4ce3", "file": "explorations/apl/microgpt/checks/threads4.txt", "version": "157bf65de650", "how": "read", "part": "7-12, filtered"}
+{"id": "59883b02-4ce3", "file": "/proc/cpuinfo", "how": "read", "part": "part"}
+{"id": "9cfa3097-1202", "file": "explorations/run-c4/checks/rerun-post-restart/threads1.txt", "version": "e4a3ef21f1b6", "how": "read", "part": "7-12, filtered"}
+{"id": "9cfa3097-1202", "file": "explorations/run-c4/checks/rerun-post-restart/threads1.txt", "version": "e4a3ef21f1b6", "how": "searched", "part": "7-12, filtered", "words": "total"}
+{"id": "31603ca3-0346", "file": "explorations/run-c4/checks/rerun-post-restart/threads4.txt", "version": "2e9fe74e71c2", "how": "searched", "part": "8-8", "words": "total"}
+{"id": "31603ca3-0346", "file": "explorations/run-c4/checks/rerun-post-restart/threads4.txt", "version": "2e9fe74e71c2", "how": "read", "part": "8-8, filtered"}
+{"id": "624a0e47-401b", "file": "explorations/apl/rung-4/DESIGN.md", "version": "15034e4cdaad", "how": "read", "part": "part"}
+{"id": "624a0e47-401b", "file": "explorations/apl/rung-4/REPORT.md", "version": "1e47bb1eda65", "how": "searched", "part": "5-5 37-41 68-68 100-101 118-118 140-140 142-142 185-185 194-194 200-201", "words": "frame\\|u01\\|u02\\|u03\\|u04\\|already declared\\|zero-parameter\\|nest"}
+{"id": "fd72b489-e525", "file": "PROBES.md", "how": "read", "part": "part, filtered"}
+{"id": "ff139387-5bdb", "file": "REPORT.md", "how": "read", "part": "96-122 180-190, filtered"}
+{"id": "ff139387-5bdb", "file": "u01_name.out.0", "how": "read", "part": "part"}
+{"id": "dd52f9ed-45dc", "file": "explorations/apl-probes/REPORT.md", "version": "04dd79b78df8", "how": "read", "part": "1-25, filtered"}
+{"id": "94373885-4d08", "file": "explorations/apl/README.md", "version": "6edbe0f56c40", "how": "searched", "part": "5-5 14-14 20-20 24-24, filtered", "words": "microgpt\\|micro gpt"}
+{"id": "94373885-4d08", "file": "explorations/apl/rung-3/DESIGN.md", "version": "e95c681be1c4", "how": "searched", "part": "5-5, filtered", "words": "microgpt\\|micro gpt"}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 204 |", "entries": ["R-23", "R-24"], "entries_cut": ["R-182", "R-186", "R-194", "R-201", "R-204", "R-270"]}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 201 |"}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 194 |"}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 270 |"}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 182 |"}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 186 |"}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 23 |"}
+{"id": "c1c4979f-0035", "file": "explorations/fortress-gap-ledger.md", "version": "43673738a27d", "how": "searched", "part": "124-125 373-373 375-375 377-377 382-382 385-385 420-420, filtered", "words": "^| 24 |"}
+{"id": "b40e73c9-f16e", "file": "explorations/fortress-gap-ledger.md", "version": "7063e0e6b192", "how": "searched", "part": "47-47 73-73 134-134 220-220 223-223 256-256, filtered", "words": "carry both marks\\|whose$\\|, whose", "entries_cut": ["R-66", "R-106", "R-109", "R-158", "R-240"]}
+{"id": "253fc9f6-db7c", "file": "fortress-gap-ledger.md", "how": "read", "part": "488-500, filtered"}
+{"id": "f12d1dd0-1db0", "file": "basic/expressions/function.tex", "how": "read", "part": "1-80, filtered"}
+{"id": "9e1e7238-fd91", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "searched", "part": "1078-1078 1435-1435 1460-1460 1537-1537 1578-1578 1652-1652", "words": "^trait Vector\\|^trait Matrix\\|^trait Rank3\\|^trait Array1\\|^trait Array2\\|^trait Array3\\|^  *trait Vector\\|^  *trait Matrix"}
+{"id": "9e1e7238-fd91", "file": "Specification/basic/trait-parameters.tex", "version": "a9857a499298", "how": "searched", "part": "69-69 72-72 77-79", "words": "nat"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/components/type-inference.tex", "version": "949a5e3de175", "how": "searched", "part": "16-16", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/reduction.tex", "version": "be20f6c23d92", "how": "searched", "part": "126-126", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/completion.tex", "version": "5a6fab98300c", "how": "searched", "part": "46-46", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/parallelism.tex", "version": "4f37896035af", "how": "searched", "part": "84-84 96-96", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/also.tex", "version": "a67372cbb86a", "how": "searched", "part": "21-21", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/intro.tex", "version": "afbcb228d69d", "how": "searched", "part": "28-28", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/blocks.tex", "version": "1730806d0bc9", "how": "searched", "part": "48-48 53-53 56-56", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/memory-model.tex", "version": "0e536718393a", "how": "searched", "part": "324-324 351-351", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/primitives-distributions.tex", "version": "b39633793d3e", "how": "searched", "part": "25-25", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/arrays-distributed.tex", "version": "94b1a5d4a227", "how": "searched", "part": "69-69", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/regions-threads.tex", "version": "6bf9f7cb1207", "how": "searched", "part": "88-88", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/generators.tex", "version": "afad7f740d60", "how": "searched", "part": "34-34", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "ProjectFortress/src/com/sun/fortress/parser/Identifier.rats", "version": "0b04522f59f5", "how": "searched", "part": "62-62 65-65", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "060d6f8593d4", "how": "searched", "part": "71-71 79-79 179-179 449-449 487-487", "words": "partial application\\|partially appl\\|curry\\|currying\\|point-free\\|pointfree\\|tacit\\|combinator\\|eta-\\|section of an operator\\|operator section\\|placeholder\\|hole"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/components/type-inference.tex", "version": "949a5e3de175", "how": "searched", "part": "16-16", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/reduction.tex", "version": "be20f6c23d92", "how": "searched", "part": "126-126", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/completion.tex", "version": "5a6fab98300c", "how": "searched", "part": "46-46", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/parallelism.tex", "version": "4f37896035af", "how": "searched", "part": "84-84 96-96", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/also.tex", "version": "a67372cbb86a", "how": "searched", "part": "21-21", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/intro.tex", "version": "afbcb228d69d", "how": "searched", "part": "28-28", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/blocks.tex", "version": "1730806d0bc9", "how": "searched", "part": "48-48 53-53 56-56", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/memory-model.tex", "version": "0e536718393a", "how": "searched", "part": "324-324 351-351", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/primitives-distributions.tex", "version": "b39633793d3e", "how": "searched", "part": "25-25", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/arrays-distributed.tex", "version": "94b1a5d4a227", "how": "searched", "part": "69-69", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/regions-threads.tex", "version": "6bf9f7cb1207", "how": "searched", "part": "88-88", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/generators.tex", "version": "afad7f740d60", "how": "searched", "part": "34-34", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "ProjectFortress/src/com/sun/fortress/parser/Identifier.rats", "version": "0b04522f59f5", "how": "searched", "part": "62-62 65-65", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "060d6f8593d4", "how": "searched", "part": "71-71 79-79 179-179 449-449 487-487", "words": "\\\\_\\b\\|\\\\underscore\\|\\\\VAR{\\\\_}"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/components/type-inference.tex", "version": "949a5e3de175", "how": "searched", "part": "16-16", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/reduction.tex", "version": "be20f6c23d92", "how": "searched", "part": "126-126", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/completion.tex", "version": "5a6fab98300c", "how": "searched", "part": "46-46", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/evaluation/parallelism.tex", "version": "4f37896035af", "how": "searched", "part": "84-84 96-96", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/also.tex", "version": "a67372cbb86a", "how": "searched", "part": "21-21", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/intro.tex", "version": "afbcb228d69d", "how": "searched", "part": "28-28", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/blocks.tex", "version": "1730806d0bc9", "how": "searched", "part": "48-48 53-53 56-56", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/memory-model.tex", "version": "0e536718393a", "how": "searched", "part": "324-324 351-351", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/primitives-distributions.tex", "version": "b39633793d3e", "how": "searched", "part": "25-25", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/arrays-distributed.tex", "version": "94b1a5d4a227", "how": "searched", "part": "69-69", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/advanced/parallelism-locality/regions-threads.tex", "version": "6bf9f7cb1207", "how": "searched", "part": "88-88", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "Specification/basic/expressions/generators.tex", "version": "afad7f740d60", "how": "searched", "part": "34-34", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "ProjectFortress/src/com/sun/fortress/parser/Identifier.rats", "version": "0b04522f59f5", "how": "searched", "part": "62-62 65-65", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b89870a6-4b25", "file": "ProjectFortress/src/com/sun/fortress/parser/Literal.rats", "version": "060d6f8593d4", "how": "searched", "part": "71-71 79-79 179-179 449-449 487-487", "words": "Wildcard\\|_ \\|\"_\"\\|Underscore\\|Hole\\|Placeholder\\|Blank"}
+{"id": "b3c7de7c-dc8e", "file": "explorations/run-c4/probes/vocabulary/REPORT.md", "version": "d95c621b030e", "how": "searched", "part": "9-9 15-15 27-27 66-66 74-74 93-93 97-97", "words": "^## \\|^### "}
+{"id": "b3c7de7c-dc8e", "file": "explorations/run-c4/probes/vocabulary/FlatArrays2.fsi", "version": "f95731ae59a3", "how": "searched", "part": "2-13 16-17 19-24 26-27 29-32 35-36 39-45 48-49 52-54 57-60", "words": "^ *(\\*\\|^ *$"}
+{"id": "ba40fdfe-d18a", "file": "explorations/run-c4/src/FlatArrays.fss", "version": "bbbc1f762f28", "how": "searched", "part": "40-48 66-74 83-91 96-104 110-119, filtered", "words": "object RowView\\|object HeadsView\\|object PlaneView\\|object Diag\\|object UnheadsView\\|object Transposed3"}
+{"id": "ba40fdfe-d18a", "file": "Specification/basic/trait-parameters.tex", "version": "a9857a499298", "how": "read", "part": "69-110, filtered"}
+{"id": "24c28dfe-3872", "file": "explorations/apl/mg/checks/check_smoke_threads1.out", "version": "b2bf377e2711", "how": "read", "part": "last 2, filtered"}
+{"id": "4e6c50c5-8451", "file": "explorations/apl/mg/NOTES-worker.md", "how": "read", "part": "part"}
+{"id": "4e6c50c5-8451", "file": "explorations/apl/mg/checks/check_smoke_threads1_complete_40of40.out", "how": "read", "part": "last 3, filtered"}
+{"id": "4e6c50c5-8451", "file": "explorations/apl/mg/checks/model_run.out", "version": "54066fbe7449", "how": "read", "part": "1-8, filtered"}
+{"id": "1f794acc-4ea7", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "3-20 33-50 73-89 96-101", "words": "apl⦇"}
+{"id": "80fad6bb-144c", "file": "explorations/apl/mg/checks/threads1.txt", "version": "d85a24c30cd8", "how": "read", "part": "7-12, filtered"}
+{"id": "d0f320fa-3996", "file": "explorations/apl/mg/REPORT.md", "version": "409d302cbf25", "how": "searched", "part": "1-1 38-38 84-84 140-140 156-156 164-164 166-166 178-178 180-180 182-182, filtered", "words": "^## \\|^### \\|PENDING\\|coordinator"}
+{"id": "442a4c60-cdb1", "file": "<(", "how": "read", "part": "part"}
+{"id": "442a4c60-cdb1", "file": "grep", "how": "read", "part": "part"}
+{"id": "442a4c60-cdb1", "file": "ms)\\|total\\|threads", "how": "read", "part": "part"}
+{"id": "442a4c60-cdb1", "file": "explorations/apl/mg/checks/threads1.txt", "version": "d85a24c30cd8", "how": "read", "part": "part"}
+{"id": "442a4c60-cdb1", "file": "explorations/apl/mg/checks/threads4.txt", "how": "read", "part": "8-8, filtered"}
+{"id": "73344087-713a", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "searched", "part": "268-268 293-293 295-295 301-301 306-306 391-391 393-393 414-414 416-416 441-441 443-443 476-477 514-514 516-516 1467-1467 1505-1505 1508-1508 1511-1511 1514-1514", "words": "opr juxtaposition\\|opr DOT\\|pmul\\|opr ×"}
+{"id": "73344087-713a", "file": "explorations/run-c4/src/FlatArrays.fsi", "version": "de088501bf7b", "how": "searched", "part": "15-16 31-31 48-49 52-55, filtered", "words": "opr juxtaposition\\|^rows\\|opr +\\["}
+{"id": "e5a732e5-3268", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "read", "part": "1503-1518, filtered"}
+{"id": "9ab5e731-2448", "file": "Library/FortressLibrary.fsi", "version": "9512e82b3d11", "how": "searched", "part": "252-252 260-260 264-264 1770-1770", "words": "^trait AdditiveGroup\\|^trait Ring\\|^trait Field\\|^trait MultiplicativeRing\\|^trait CommutativeRing\\|^trait Group\\|^trait Monoid\\|^trait AnyMultiplicativeRing"}
+{"id": "9ab5e731-2448", "file": "Specification/basic/library/algebraic-constraints.tex", "how": "searched", "part": "43-43 54-54 73-73 88-88 91-91 93-93 100-101 103-103 125-125 127-127 149-149 154-154 252-252 260-260 264-264 1770-1770", "words": "Ring\\|Field"}
+{"id": "9ab5e731-2448", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "43-43 54-54 93-93 125-125 127-127, filtered", "words": "typecheck\\|type check"}
+{"id": "9ab5e731-2448", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "73-73 88-88 91-91 100-101 103-103 149-149 154-154", "words": "payoff\\|×\\|x faster\\|prelude"}
+{"id": "ca6513e9-5f21", "file": "Specification/advanced-lib/algebraic-constraints.tex", "version": "4dc71e75fd69", "how": "searched", "part": "1541-1541 1761-1761, filtered", "words": "MultiplicativeRing\\|AdditiveGroup\\|\\bField\\b"}
+{"id": "ca6513e9-5f21", "file": "Specification/advanced-lib/algebraic-constraints.tex", "version": "4dc71e75fd69", "how": "searched", "part": "1541-1541 1761-1761, filtered", "words": "trait Ring\\|Ring\\\\\\[\\|trait Field\\|Field\\\\\\["}
+{"id": "ca6513e9-5f21", "file": "Specification/advanced-lib/algebraic-constraints.tex", "version": "4dc71e75fd69", "how": "searched", "part": "1541-1541 1761-1761, filtered", "words": "type\\|overload\\|dispatch\\|checker"}
+{"id": "ca6513e9-5f21", "file": "research/README.md", "version": "7e21e847009a", "how": "searched", "part": "29-29 48-48, filtered", "words": "type\\|overload\\|dispatch\\|checker"}
+{"id": "ca6513e9-5f21", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "read", "part": "125-130, filtered"}
+{"id": "c4ada454-d116", "file": "explorations/reviews/fortress-characterized.md", "how": "searched", "part": "3-3 12-12 39-39 43-43 60-60 77-77 94-94 110-110 123-123 136-136 149-149 166-166 179-179 208-208 260-260", "words": "^#"}
+{"id": "c4ada454-d116", "file": "explorations/reviews/fortress-characterized.md", "how": "read", "part": "part, filtered"}
+{"id": "468f984b-5b0e", "file": "fortress-characterized.md", "how": "read", "part": "part, filtered"}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": "^import\\|FlatArrays"}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": "^import\\|FlatArrays"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": "^import\\|FlatArrays"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": "^import\\|FlatArrays"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": "^import\\|FlatArrays"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": "^import\\|FlatArrays"}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": ""}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": ""}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": ""}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": ""}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": ""}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": ""}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": "^## 4\\|^### "}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": "^## 4\\|^### "}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": "^## 4\\|^### "}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": "^## 4\\|^### "}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": "^## 4\\|^### "}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": "^## 4\\|^### "}
+{"id": "ceaf9a1e-429b", "file": "explorations/reviews/fortress-characterized.md", "version": "3eb54acbd50d", "how": "searched", "part": "208-208", "words": "^## 4\\|^### "}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fss", "version": "6b88e6c45ca7", "how": "searched", "part": "10-11", "words": "Revival worklist"}
+{"id": "ceaf9a1e-429b", "file": "explorations/run-c4/src/FlatData.fsi", "version": "629660b641e5", "how": "searched", "part": "3-3", "words": "Revival worklist"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fss", "version": "26d2b552edcd", "how": "searched", "part": "6-6", "words": "Revival worklist"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/AplMg.fsi", "version": "c058c590893b", "how": "searched", "part": "2-3 16-16 24-25", "words": "Revival worklist"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptApl.fss", "version": "cbc0f7c2bd8c", "how": "searched", "part": "7-7 13-17", "words": "Revival worklist"}
+{"id": "ceaf9a1e-429b", "file": "explorations/apl/mg/MicroGptAplCheck.fss", "version": "881c9bc0ea45", "how": "searched", "part": "12-15", "words": "Revival worklist"}
+{"id": "ceaf9a1e-429b", "file": "explorations/fortress-gap-ledger.md", "version": "49d666803b7b", "how": "searched", "part": "459-459", "words": "Revival worklist"}
+{"id": "ef9a7f02-43e4", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "searched", "part": "120-120 123-123 127-127 186-186 264-264, filtered", "words": "typecheck\\|type checker\\|static checker", "entries_cut": ["R-19", "R-22", "R-26", "R-39", "R-69", "R-284", "R-285", "R-287"]}
+{"id": "ef9a7f02-43e4", "file": "explorations/run-c4/probes/vocabulary/REPORT.md", "version": "d95c621b030e", "how": "searched", "part": "11-11 17-17 37-38 80-81 83-83 99-99, filtered", "words": "v04\\|AdditiveGroup"}
+{"id": "1ae619b8-bffe", "file": "fortress-gap-ledger.md", "how": "searched", "part": "11-11 17-17 37-37", "words": "^| 287 |"}
+{"id": "1ae619b8-bffe", "file": "repo-internals.md", "how": "read", "part": "129-131, filtered"}
+{"id": "1ae619b8-bffe", "file": "run-c4/probes/vocabulary/REPORT.md", "how": "searched", "part": "11-11 17-17 37-37", "words": "v04"}
+{"id": "1ae619b8-bffe", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "read", "part": "part", "entries": ["R-287"]}
+{"id": "0e704169-0da4", "file": "CLAUDE.md", "version": "043263551b79", "how": "searched", "part": "12-12", "words": "protocol.md"}
+{"id": "2a624874-073f", "file": "explorations/<(", "how": "read", "part": "part"}
+{"id": "2a624874-073f", "file": "explorations/grep", "how": "read", "part": "part"}
+{"id": "2a624874-073f", "file": "explorations/ms)\\|total\\|threads", "how": "read", "part": "part"}
+{"id": "2a624874-073f", "file": "explorations/apl/mg/checks/threads1_flatarrays2.txt", "version": "f9cd53b6b143", "how": "read", "part": "part"}
+{"id": "36ffe25b-d865", "file": "explorations/aliases-units-report.md", "version": "4b8da464da46", "how": "searched", "part": "199-199 300-300 497-497, filtered", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "explorations/backend-options.md", "version": "2664fd121c27", "how": "searched", "part": "10-10 14-14 16-16, filtered", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "explorations/expressiveness-review.md", "version": "6c3ea9ca76f5", "how": "searched", "part": "199-199", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "searched", "part": "229-229, filtered", "words": "boxing\\|boxed\\|unbox", "entries_cut": ["R-199"]}
+{"id": "36ffe25b-d865", "file": "explorations/performance-roadmap.md", "version": "d180f70cef3d", "how": "searched", "part": "20-20 22-22 32-32 38-38, filtered", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/ParserMaker.java", "version": "a317ada4f095", "how": "searched", "part": "233-233", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/FortressRatsGrammar.java", "version": "9dbdffc06108", "how": "searched", "part": "35-35", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java", "version": "4c32e2afb415", "how": "searched", "part": "86-86 140-140 143-143, filtered", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/parser_util/instrumentation/Util.java", "version": "2adaec4a55dc", "how": "searched", "part": "37-37", "words": "boxing\\|boxed\\|unbox"}
+{"id": "36ffe25b-d865", "file": "explorations/aliases-units-report.md", "version": "4b8da464da46", "how": "searched", "part": "199-199 300-300 497-497, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "explorations/backend-options.md", "version": "2664fd121c27", "how": "searched", "part": "10-10 14-14 16-16, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "explorations/expressiveness-review.md", "version": "6c3ea9ca76f5", "how": "searched", "part": "199-199", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "explorations/fortress-gap-ledger.md", "version": "cf02c7732ef8", "how": "searched", "part": "229-229, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "explorations/performance-roadmap.md", "version": "d180f70cef3d", "how": "searched", "part": "20-20 22-22 32-32 38-38, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/ParserMaker.java", "version": "a317ada4f095", "how": "searched", "part": "233-233", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/FortressRatsGrammar.java", "version": "9dbdffc06108", "how": "searched", "part": "35-35", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java", "version": "4c32e2afb415", "how": "searched", "part": "86-86 140-140 143-143, filtered", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "36ffe25b-d865", "file": "ProjectFortress/src/com/sun/fortress/parser_util/instrumentation/Util.java", "version": "2adaec4a55dc", "how": "searched", "part": "37-37", "words": "createTempFile\\|createTempDirectory\\|java.io.tmpdir\\|\"rats\"\\|rats\")"}
+{"id": "d1a99aa5-46ae", "file": "explorations/performance-roadmap.md", "version": "d180f70cef3d", "how": "read", "part": "1-45, filtered"}
+{"id": "d1a99aa5-46ae", "file": "explorations/backend-options.md", "version": "2664fd121c27", "how": "read", "part": "1-12, filtered"}
+{"id": "d1a99aa5-46ae", "file": "ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java", "version": "4c32e2afb415", "how": "read", "part": "132-146"}
+{"id": "1ce4432f-9da9", "file": "Library/CompilerLibrary.fsi", "version": "c1bdc972a79b", "how": "searched", "part": "46-46 48-48 50-50 52-52 54-54 56-56 58-58 60-60 62-62 64-64 67-67 69-69 72-72 75-75 77-77 79-79 81-81 83-83 89-89 102-102 121-121 126-126 131-131 136-136 141-141 146-146 230-230", "words": "^trait\\|^object\\|^value object"}
+{"id": "1ce4432f-9da9", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "read", "part": "110-125, filtered"}
+{"id": "8ff89dc4-1645", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "50-50 102-102 125-125 129-129, filtered", "words": "code generator\\|codegen\\|2010\\|compiler.*push\\|first compiler\\|earlier compiler"}
+{"id": "171139de-0d33", "file": "Library/FortressLibrary.fss", "version": "13f0fd5877b2", "how": "searched", "part": "650-650 652-652 655-655", "words": "builtinPrimitive"}
+{"id": "171139de-0d33", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "149-149 164-164", "words": "builtinPrimitive"}
+{"id": "171139de-0d33", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "112-112", "words": "builtinPrimitive"}
+{"id": "171139de-0d33", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "149-149 164-164", "words": "import java"}
+{"id": "171139de-0d33", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "112-112", "words": "import java"}
+{"id": "171139de-0d33", "file": "explorations/compiled-path-gaps.md", "version": "49f9950bed41", "how": "searched", "part": "149-149 164-164", "words": "FortressLibrary.*compile\\|compile.*FortressLibrary\\|interpreter prelude\\|one source for both"}
+{"id": "171139de-0d33", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "112-112", "words": "FortressLibrary.*compile\\|compile.*FortressLibrary\\|interpreter prelude\\|one source for both"}
+{"id": "1ce1e59a-d048", "file": "research/README.md", "version": "7e21e847009a", "how": "searched", "part": "60-61 63-63", "words": "Growing a Syntax\\|FOOL"}
+{"id": "088ac543-a08a", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "searched", "part": "61-61 145-145 159-159, filtered", "words": "cache anatomy\\|analysis cache\\|syntax_cache\\|GraphRepository\\|\\.tfs\\|serializ"}
+{"id": "263667d2-5c9f", "file": "explorations/repo-internals.md", "version": "e814d42e3206", "how": "read", "part": "145-175, filtered"}
+{"id": "aa2c4c62-40fc", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "searched", "part": "25-25", "words": ""}
+{"id": "aa2c4c62-40fc", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "searched", "part": "25-25", "words": "^## "}
+{"id": "84940f63-acde", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "read", "part": "1-24, filtered"}
+{"id": "84940f63-acde", "file": "explorations/reviews/nat-checking-plan.md", "version": "69a0312cf85a", "how": "read", "part": "505-564, filtered"}
+{"id": "cfa944c5-1a0c", "file": "explorations/reviews/nat-checking-plan.md", "version": "d18df26bf400", "how": "read", "part": "25-60, filtered"}
+{"id": "cfa944c5-1a0c", "file": "explorations/reviews/nat-checking-plan.md", "version": "d18df26bf400", "how": "read", "part": "349-380, filtered"}

@@ -1,13 +1,13 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-fa5a2bdb-4151", "on": {"conversation": "4a99c3156c44"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "01ed2944-7040", "timestamp": "2026-08-23T09:25:59.930Z", "file": "explorations/rebuild-plan.md", "version": "986c52543b1d", "how": "read", "part": "460-506"}
-{"id": "db6b4a0b-3fd5", "timestamp": "2026-08-23T10:02:15.588Z", "file": "explorations/rebuild-plan.md", "version": "8f368fa7f1c3", "how": "read", "part": "part, filtered"}
-{"id": "73303bb2-e3c4", "timestamp": "2026-08-23T10:02:20.628Z", "file": "explorations/rebuild-plan.md", "version": "8f368fa7f1c3", "how": "searched", "part": "430-440", "words": "R4\\. \\*\\*JDK 17"}
-{"id": "003b1c98-837b", "timestamp": "2026-08-23T10:08:36.289Z", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "20-36 86-95", "words": "shadow"}
-{"id": "260912a9-e6df", "timestamp": "2026-08-23T10:10:01.204Z", "file": "build.xml", "version": "6fbdfdf613d1", "how": "searched", "part": "350-350 532-532 777-777 779-780 782-788 807-808 811-811 814-815 818-819 822-822 956-956 996-996 1033-1033 1069-1069 1110-1110 1135-1135 1197-1197 1212-1212 1237-1237 1260-1260 1286-1286 1312-1314 1317-1318 1321-1324 1327-1330", "words": "<target name=\"test"}
-{"id": "260912a9-e6df", "timestamp": "2026-08-23T10:10:01.204Z", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "810-830 1305-1330"}
-{"id": "d4ec3e4d-5b25", "timestamp": "2026-08-23T10:10:06.786Z", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "956-996"}
-{"id": "d4ec3e4d-5b25", "timestamp": "2026-08-23T10:10:06.786Z", "file": "build.xml", "version": "6fbdfdf613d1", "how": "searched", "part": "224-224 350-350 779-780 811-811 814-814 869-869 956-957 960-968 970-971 973-978 980-989 991-991 996-996 1110-1110 1286-1286 1313-1313 1317-1317 1323-1323", "words": "testLibrary\\|testNotPassing\\|testDemos"}
-{"id": "d4ec3e4d-5b25", "timestamp": "2026-08-23T10:10:06.786Z", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "6-6 12-13", "words": "testFast\\|testSystem\\|testLibrary\\|testAll\\|gate"}
-{"id": "abb46571-e6d9", "timestamp": "2026-08-23T10:10:17.132Z", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "869-905"}
-{"id": "abb46571-e6d9", "timestamp": "2026-08-23T10:10:17.132Z", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "1286-1312"}
-{"id": "abb46571-e6d9", "timestamp": "2026-08-23T10:10:17.132Z", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "1069-1110, filtered"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-fa5a2bdb-4151", "on": {"conversation": "4a99c3156c44"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "01ed2944-7040", "file": "explorations/rebuild-plan.md", "version": "986c52543b1d", "how": "read", "part": "460-506"}
+{"id": "db6b4a0b-3fd5", "file": "explorations/rebuild-plan.md", "version": "8f368fa7f1c3", "how": "read", "part": "part, filtered"}
+{"id": "73303bb2-e3c4", "file": "explorations/rebuild-plan.md", "version": "8f368fa7f1c3", "how": "searched", "part": "430-440", "words": "R4\\. \\*\\*JDK 17"}
+{"id": "003b1c98-837b", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "20-36 86-95", "words": "shadow"}
+{"id": "260912a9-e6df", "file": "build.xml", "version": "6fbdfdf613d1", "how": "searched", "part": "350-350 532-532 777-777 779-780 782-788 807-808 811-811 814-815 818-819 822-822 956-956 996-996 1033-1033 1069-1069 1110-1110 1135-1135 1197-1197 1212-1212 1237-1237 1260-1260 1286-1286 1312-1314 1317-1318 1321-1324 1327-1330", "words": "<target name=\"test"}
+{"id": "260912a9-e6df", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "810-830 1305-1330"}
+{"id": "d4ec3e4d-5b25", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "956-996"}
+{"id": "d4ec3e4d-5b25", "file": "build.xml", "version": "6fbdfdf613d1", "how": "searched", "part": "224-224 350-350 779-780 811-811 814-814 869-869 956-957 960-968 970-971 973-978 980-989 991-991 996-996 1110-1110 1286-1286 1313-1313 1317-1317 1323-1323", "words": "testLibrary\\|testNotPassing\\|testDemos"}
+{"id": "d4ec3e4d-5b25", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "6-6 12-13", "words": "testFast\\|testSystem\\|testLibrary\\|testAll\\|gate"}
+{"id": "abb46571-e6d9", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "869-905"}
+{"id": "abb46571-e6d9", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "1286-1312"}
+{"id": "abb46571-e6d9", "file": "build.xml", "version": "6fbdfdf613d1", "how": "read", "part": "1069-1110, filtered"}

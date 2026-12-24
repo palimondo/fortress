@@ -1,65 +1,49 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-caec62fc-b045", "on": {"conversation": "2b6de478d588"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "976a0483-2cb5", "timestamp": "2026-09-26T18:59:42.703Z", "file": "explorations/protocol.md", "version": "8880de5b0507", "how": "read"}
-{"id": "f710699c-3080", "timestamp": "2026-09-26T18:59:42.949Z", "file": "explorations/coordinator/README.md", "version": "d593f5bea78d", "how": "read"}
-{"id": "c3e8e362-fa9e", "timestamp": "2026-09-26T18:59:44.126Z", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "1-36"}
-{"id": "01455324-d0f8", "timestamp": "2026-09-26T18:59:45.859Z", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "37-76"}
-{"id": "dc778f61-f486", "timestamp": "2026-09-26T18:59:47.400Z", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "77-116"}
-{"id": "8991f379-8b40", "timestamp": "2026-09-26T18:59:50.044Z", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "117-151"}
-{"id": "53ea6d17-760c", "timestamp": "2026-09-26T18:59:52.795Z", "file": "explorations/coordinator/POSITIONS.md", "version": "ceec2d65aa0c", "how": "searched", "part": "106-111 131-133 145-152 157-169, filtered", "words": "2026-09-26"}
-{"id": "2bbb6a8d-44a7", "timestamp": "2026-09-26T18:59:56.210Z", "file": "explorations/coordinator/POSITIONS.md", "version": "ceec2d65aa0c", "how": "read", "part": "157-169, filtered"}
-{"id": "2bbb6a8d-44a7", "timestamp": "2026-09-26T18:59:56.210Z", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "4e51fe69de7b", "how": "read", "part": "7-7, filtered"}
-{"id": "2bbb6a8d-44a7", "timestamp": "2026-09-26T18:59:56.210Z", "file": null, "how": "program"}
-{"id": "e2eaca15-6478", "timestamp": "2026-09-26T19:00:01.556Z", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "4e51fe69de7b", "how": "read", "part": "7-7, filtered"}
-{"id": "e2eaca15-6478", "timestamp": "2026-09-26T19:00:01.556Z", "file": "explorations/microgpt-run-c-handover.md", "version": "9fd5dcb17607", "how": "read", "part": "1-12, filtered"}
-{"id": "9c2b3e02-c503", "timestamp": "2026-09-26T19:00:07.853Z", "file": "explorations/compile-ladder/rung-spec-route-a/decision-record.md", "version": "4eb5a0964cd7", "how": "searched", "part": "1-1 5-5 50-50 61-61 65-65 128-128 169-169 209-209 251-251 298-298 380-380 442-442 452-452 472-472 485-485 487-487 491-491 501-501 507-507 511-511 524-524", "words": "^#"}
-{"id": "3d3a2d81-5922", "timestamp": "2026-09-26T19:00:10.443Z", "file": "explorations/compile-ladder/rung-spec-route-a/decision-record.md", "version": "4eb5a0964cd7", "how": "read", "part": "452-500"}
-{"id": "8a1cc02a-3076", "timestamp": "2026-09-26T19:00:25.281Z", "file": null, "how": "program"}
-{"id": "c0659952-c4a3", "timestamp": "2026-09-26T19:01:39.575Z", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "searched", "part": "3-3 7-7 15-15 21-21 23-23 31-31 51-51 59-59 66-66 72-72 77-77 106-106 115-115 129-129 145-145 155-155 161-161", "words": "^#"}
-{"id": "c0659952-c4a3", "timestamp": "2026-09-26T19:01:39.575Z", "file": "explorations/coordinator/CLIMB-BATCH-5.md", "version": "9912c6210bff", "how": "read", "part": "1-5, filtered"}
-{"id": "08bf35a2-a7e9", "timestamp": "2026-09-26T19:01:41.999Z", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "read", "part": "31-50 77-114"}
-{"id": "224b0dd5-7b1f", "timestamp": "2026-09-26T19:02:35.504Z", "file": null, "how": "program"}
-{"id": "bd56d066-fe1e", "timestamp": "2026-09-26T19:06:03.779Z", "file": "explorations/compile-ladder/climb-batch-5/RECORD.md", "version": "05b4759d3302", "how": "searched", "part": "1-1 3-3 9-9 21-21 32-32 51-51 55-55 68-68 83-83 85-85 87-87 92-93 98-98 100-100 106-106 110-110 121-121 127-127 151-151 156-156 161-161 229-229 250-250 257-257 265-266 273-273 278-278 284-284, filtered", "words": "^#"}
-{"id": "bd56d066-fe1e", "timestamp": "2026-09-26T19:06:03.779Z", "file": "explorations/compile-ladder/climb-batch-5/RECORD.md", "version": "05b4759d3302", "how": "searched", "part": "1-1 3-3 9-9 21-21 32-32 51-51 55-55 68-68 83-83 85-85 87-87 92-93 98-98 100-100 106-106 110-110 121-121 127-127 151-151 156-156 161-161 229-229 250-250 257-257 265-266 273-273 278-278 284-284, filtered", "words": "for pavol\\|pavol's\\|not settled\\|open for\\|owed"}
-{"id": "3f437fd1-d824", "timestamp": "2026-09-26T19:06:04.493Z", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "read", "part": "7-14 51-76"}
-{"id": "f238be6d-a9fc", "timestamp": "2026-09-26T19:06:18.902Z", "file": "explorations/compile-ladder/rung-spec-route-a/decision-record.md", "version": "4eb5a0964cd7", "how": "read", "part": "511-523, filtered"}
-{"id": "21689779-4528", "timestamp": "2026-09-26T19:16:22.996Z", "file": "explorations/compile-ladder/climb-batch-5/followup-calculi/NOTE.md", "version": "9ea0018a22c9", "how": "searched", "part": "27-27 80-80, filtered", "words": "A.3\\|overloading calculus"}
-{"id": "087d7734-417e", "timestamp": "2026-09-26T19:16:26.286Z", "file": "explorations/microgpt-run-c-handover.md", "version": "9fd5dcb17607", "how": "read", "part": "19-19, filtered"}
-{"id": "087d7734-417e", "timestamp": "2026-09-26T19:16:26.286Z", "file": "explorations/compile-ladder/climb-batch-5/RECORD.md", "version": "fdca4ad1dbdc", "how": "read", "part": "7-7"}
-{"id": "7b8dc331-7555", "timestamp": "2026-09-26T19:16:29.067Z", "file": "explorations/microgpt-run-c-handover.md", "version": "9fd5dcb17607", "how": "read", "part": "19-19, filtered"}
-{"id": "1e9bce2f-26b2", "timestamp": "2026-09-26T19:16:41.991Z", "file": null, "how": "program"}
-{"id": "afd0ba1a-4288", "timestamp": "2026-09-26T19:17:34.955Z", "file": "explorations/reviews/sum-replacement-verdict.md", "version": "0f21afaf802f", "at": "FETCH_HEAD", "how": "read", "part": "part"}
-{"id": "9ca41a67-f87b", "timestamp": "2026-09-26T19:17:40.794Z", "file": "explorations/reviews/sum-replacement-verdict.md", "version": "0f21afaf802f", "at": "FETCH_HEAD", "how": "read"}
-{"id": "eb39c525-9347", "timestamp": "2026-09-26T19:17:57.862Z", "file": "explorations/reviews/sum-replacement-judgement.md", "version": "1cd0f0da077f", "how": "searched", "part": "2-2 18-18 20-20 26-26 35-35 51-51 70-70 80-80 120-120 122-122 125-125 145-145 153-153 162-162 169-169 213-213 215-215 221-221 225-225 231-231 234-234 240-240 245-245 253-253 264-264 266-266 268-269 306-306 308-308 327-329 335-335 350-350 357-357 371-371 390-390 395-395 398-399 408-408 413-413", "words": "^#"}
-{"id": "eb39c525-9347", "timestamp": "2026-09-26T19:17:57.862Z", "file": "explorations/reviews/sum-replacement-judgement.md", "version": "1cd0f0da077f", "how": "searched", "part": "2-2 18-18 20-20 26-26 35-35 51-51 70-70 80-80 120-120 122-122 125-125 145-145 153-153 162-162 169-169 213-213 215-215 221-221 225-225 231-231 234-234 240-240 245-245 253-253 264-264 266-266 268-269 306-306 308-308 327-329 335-335 350-350 357-357 371-371 390-390 395-395 398-399 408-408 413-413", "words": "WitnessComp2\\|FloatLiteral\\|PROD\\b\\|empty product\\|dot\\b\\|cast\\["}
-{"id": "ca82fc55-8b24", "timestamp": "2026-09-26T19:18:00.606Z", "file": "explorations/reviews/sum-replacement-judgement.md", "version": "1cd0f0da077f", "how": "read", "part": "350-412"}
-{"id": "04ddb501-958c", "timestamp": "2026-09-26T19:18:25.186Z", "file": "explorations/coordinator/INDEX.md", "version": "73cd1bebc3dd", "how": "searched", "part": "97-97, filtered", "words": "sum-replacement-judgement"}
-{"id": "d632675f-e0e8", "timestamp": "2026-09-26T19:18:32.683Z", "file": null, "how": "program"}
-{"id": "5b2d3dd1-8bcd", "timestamp": "2026-09-26T19:18:40.692Z", "file": null, "how": "program"}
-{"id": "29864a4d-f8f8", "timestamp": "2026-09-26T19:22:37.925Z", "file": null, "how": "program"}
-{"id": "6f91f21e-dc32", "timestamp": "2026-09-26T19:26:29.366Z", "file": null, "how": "program"}
-{"id": "5ed1475e-ff53", "timestamp": "2026-09-26T19:26:40.783Z", "file": null, "how": "program"}
-{"id": "ddb4655c-ed3f", "timestamp": "2026-09-26T19:28:41.347Z", "file": null, "how": "program"}
-{"id": "fcceb05a-944f", "timestamp": "2026-09-26T19:29:45.920Z", "file": null, "how": "program"}
-{"id": "399b38b1-08b9", "timestamp": "2026-09-26T19:35:33.458Z", "file": "explorations/coordinator/POSITIONS.md", "version": "75d30fe5f8ee", "how": "read", "part": "150-150, filtered"}
-{"id": "399b38b1-08b9", "timestamp": "2026-09-26T19:35:33.458Z", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "ca83d9321fb2", "how": "searched", "part": "5-5 39-39 56-56 60-60 118-118 151-151 181-181 211-211 233-233 256-256 290-290 572-572", "words": "^## \\|^### "}
-{"id": "3b2d7620-3db5", "timestamp": "2026-09-26T19:35:38.183Z", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "ca83d9321fb2", "how": "read", "part": "1-38"}
-{"id": "79b6e600-ab7f", "timestamp": "2026-09-26T19:36:19.246Z", "file": null, "how": "program"}
-{"id": "0da29bd3-599c", "timestamp": "2026-09-26T19:59:02.143Z", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "13406fb1e0f2", "how": "read", "part": "part, filtered"}
-{"id": "71d343bf-2998", "timestamp": "2026-09-26T19:59:39.533Z", "file": null, "how": "program"}
-{"id": "0a859245-aa1b", "timestamp": "2026-09-26T20:12:31.406Z", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "read", "part": "19-19"}
-{"id": "0a859245-aa1b", "timestamp": "2026-09-26T20:12:31.406Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "463-467, filtered"}
-{"id": "0e829f25-7bfa", "timestamp": "2026-09-26T20:12:38.715Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "1-12, filtered"}
-{"id": "a7fbc5ee-248d", "timestamp": "2026-09-26T20:12:50.649Z", "file": null, "how": "program"}
-{"id": "4342a1ba-ed67", "timestamp": "2026-09-26T23:14:10.118Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "searched", "part": "74-74 101-101 120-120 131-131 135-135 144-144 302-302 308-308 312-312, filtered", "words": "Q1"}
-{"id": "4342a1ba-ed67", "timestamp": "2026-09-26T23:14:10.118Z", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "0a1b94aeb3d9", "how": "searched", "part": "11-11 23-23 37-37 62-62 81-81 92-92 96-96 105-105 214-214 239-239, filtered", "words": "Q1"}
-{"id": "66ba2268-e201", "timestamp": "2026-09-26T23:14:15.356Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "70-80, filtered"}
-{"id": "66ba2268-e201", "timestamp": "2026-09-26T23:14:15.356Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "101-101, filtered"}
-{"id": "66ba2268-e201", "timestamp": "2026-09-26T23:14:15.356Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "300-304, filtered"}
-{"id": "66ba2268-e201", "timestamp": "2026-09-26T23:14:15.356Z", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "738d8f4ed994", "how": "searched", "part": "70-70, filtered", "words": "worktree"}
-{"id": "5639aa98-0b2b", "timestamp": "2026-09-26T23:14:21.814Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "searched", "part": "50-50 78-78 86-87 89-89 91-91 246-246 276-276 280-280 284-284 288-288 319-319 424-424 427-427 430-430 433-433 564-564 573-573 580-580 807-807 833-833 899-899 917-917 1112-1112 1272-1273 1324-1324, filtered", "words": "path: \\|branch: \\|slug: \\|const BATCH\\b\\|BATCH = \\|LEDGER_FROM =\\|O_BESIDE_F =\\|FOLLOWUP ="}
-{"id": "5639aa98-0b2b", "timestamp": "2026-09-26T23:14:21.814Z", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "searched", "part": "50-50 78-78 86-87 89-89 91-91 246-246 276-276 280-280 284-284 288-288 319-319 424-424 427-427 430-430 433-433 564-564 573-573 580-580 807-807 833-833 899-899 917-917 1112-1112 1272-1273 1324-1324, filtered", "words": "cut\\b\\|git worktree add"}
-{"id": "14adbdaf-13be", "timestamp": "2026-09-26T23:14:34.858Z", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "738d8f4ed994", "how": "searched", "part": "78-78, filtered", "words": "launch"}
-{"id": "c574cf09-8d62", "timestamp": "2026-09-26T23:15:11.161Z", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "0a1b94aeb3d9", "how": "read", "part": "part, filtered"}
-{"id": "7e14952b-4532", "timestamp": "2026-09-26T23:15:19.422Z", "file": "explorations/coordinator/remote-container.md", "version": "7c1d50cff3a5", "how": "read", "part": "96-115"}
-{"id": "4fece978-0ad6", "timestamp": "2026-09-26T23:15:27.897Z", "file": null, "how": "program"}
-{"id": "eb754348-d97c", "timestamp": "2026-09-26T23:17:10.621Z", "file": null, "how": "program"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-caec62fc-b045", "on": {"conversation": "2b6de478d588"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:50Z"}
+{"id": "976a0483-2cb5", "file": "explorations/protocol.md", "version": "8880de5b0507", "how": "read"}
+{"id": "f710699c-3080", "file": "explorations/coordinator/README.md", "version": "d593f5bea78d", "how": "read"}
+{"id": "c3e8e362-fa9e", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "1-36"}
+{"id": "01455324-d0f8", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "37-76"}
+{"id": "dc778f61-f486", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "77-116"}
+{"id": "8991f379-8b40", "file": "explorations/coordinator/FACTS.md", "version": "b5581b8d62ac", "how": "read", "part": "117-151"}
+{"id": "53ea6d17-760c", "file": "explorations/coordinator/POSITIONS.md", "version": "ceec2d65aa0c", "how": "searched", "part": "106-111 131-133 145-152 157-169, filtered", "words": "2026-09-26"}
+{"id": "2bbb6a8d-44a7", "file": "explorations/coordinator/POSITIONS.md", "version": "ceec2d65aa0c", "how": "read", "part": "157-169, filtered"}
+{"id": "2bbb6a8d-44a7", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "4e51fe69de7b", "how": "read", "part": "7-7, filtered"}
+{"id": "e2eaca15-6478", "file": "explorations/coordinator/postmortem-2026-09-19/held-list.md", "version": "4e51fe69de7b", "how": "read", "part": "7-7, filtered"}
+{"id": "e2eaca15-6478", "file": "explorations/microgpt-run-c-handover.md", "version": "9fd5dcb17607", "how": "read", "part": "1-12, filtered"}
+{"id": "9c2b3e02-c503", "file": "explorations/compile-ladder/rung-spec-route-a/decision-record.md", "version": "4eb5a0964cd7", "how": "searched", "part": "1-1 5-5 50-50 61-61 65-65 128-128 169-169 209-209 251-251 298-298 380-380 442-442 452-452 472-472 485-485 487-487 491-491 501-501 507-507 511-511 524-524", "words": "^#"}
+{"id": "3d3a2d81-5922", "file": "explorations/compile-ladder/rung-spec-route-a/decision-record.md", "version": "4eb5a0964cd7", "how": "read", "part": "452-500"}
+{"id": "c0659952-c4a3", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "searched", "part": "3-3 7-7 15-15 21-21 23-23 31-31 51-51 59-59 66-66 72-72 77-77 106-106 115-115 129-129 145-145 155-155 161-161", "words": "^#"}
+{"id": "c0659952-c4a3", "file": "explorations/coordinator/CLIMB-BATCH-5.md", "version": "9912c6210bff", "how": "read", "part": "1-5, filtered"}
+{"id": "08bf35a2-a7e9", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "read", "part": "31-50 77-114"}
+{"id": "bd56d066-fe1e", "file": "explorations/compile-ladder/climb-batch-5/RECORD.md", "version": "05b4759d3302", "how": "searched", "part": "1-1 3-3 9-9 21-21 32-32 51-51 55-55 68-68 83-83 85-85 87-87 92-93 98-98 100-100 106-106 110-110 121-121 127-127 151-151 156-156 161-161 229-229 250-250 257-257 265-266 273-273 278-278 284-284, filtered", "words": "^#"}
+{"id": "bd56d066-fe1e", "file": "explorations/compile-ladder/climb-batch-5/RECORD.md", "version": "05b4759d3302", "how": "searched", "part": "1-1 3-3 9-9 21-21 32-32 51-51 55-55 68-68 83-83 85-85 87-87 92-93 98-98 100-100 106-106 110-110 121-121 127-127 151-151 156-156 161-161 229-229 250-250 257-257 265-266 273-273 278-278 284-284, filtered", "words": "for pavol\\|pavol's\\|not settled\\|open for\\|owed"}
+{"id": "3f437fd1-d824", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "read", "part": "7-14 51-76"}
+{"id": "f238be6d-a9fc", "file": "explorations/compile-ladder/rung-spec-route-a/decision-record.md", "version": "4eb5a0964cd7", "how": "read", "part": "511-523, filtered"}
+{"id": "21689779-4528", "file": "explorations/compile-ladder/climb-batch-5/followup-calculi/NOTE.md", "version": "9ea0018a22c9", "how": "searched", "part": "27-27 80-80, filtered", "words": "A.3\\|overloading calculus"}
+{"id": "087d7734-417e", "file": "explorations/microgpt-run-c-handover.md", "version": "9fd5dcb17607", "how": "read", "part": "19-19, filtered"}
+{"id": "087d7734-417e", "file": "explorations/compile-ladder/climb-batch-5/RECORD.md", "version": "fdca4ad1dbdc", "how": "read", "part": "7-7"}
+{"id": "7b8dc331-7555", "file": "explorations/microgpt-run-c-handover.md", "version": "9fd5dcb17607", "how": "read", "part": "19-19, filtered"}
+{"id": "afd0ba1a-4288", "file": "explorations/reviews/sum-replacement-verdict.md", "version": "0f21afaf802f", "at": "FETCH_HEAD", "how": "read", "part": "part"}
+{"id": "9ca41a67-f87b", "file": "explorations/reviews/sum-replacement-verdict.md", "version": "0f21afaf802f", "at": "FETCH_HEAD", "how": "read"}
+{"id": "eb39c525-9347", "file": "explorations/reviews/sum-replacement-judgement.md", "version": "1cd0f0da077f", "how": "searched", "part": "2-2 18-18 20-20 26-26 35-35 51-51 70-70 80-80 120-120 122-122 125-125 145-145 153-153 162-162 169-169 213-213 215-215 221-221 225-225 231-231 234-234 240-240 245-245 253-253 264-264 266-266 268-269 306-306 308-308 327-329 335-335 350-350 357-357 371-371 390-390 395-395 398-399 408-408 413-413", "words": "^#"}
+{"id": "eb39c525-9347", "file": "explorations/reviews/sum-replacement-judgement.md", "version": "1cd0f0da077f", "how": "searched", "part": "2-2 18-18 20-20 26-26 35-35 51-51 70-70 80-80 120-120 122-122 125-125 145-145 153-153 162-162 169-169 213-213 215-215 221-221 225-225 231-231 234-234 240-240 245-245 253-253 264-264 266-266 268-269 306-306 308-308 327-329 335-335 350-350 357-357 371-371 390-390 395-395 398-399 408-408 413-413", "words": "WitnessComp2\\|FloatLiteral\\|PROD\\b\\|empty product\\|dot\\b\\|cast\\["}
+{"id": "ca82fc55-8b24", "file": "explorations/reviews/sum-replacement-judgement.md", "version": "1cd0f0da077f", "how": "read", "part": "350-412"}
+{"id": "04ddb501-958c", "file": "explorations/coordinator/INDEX.md", "version": "73cd1bebc3dd", "how": "searched", "part": "97-97, filtered", "words": "sum-replacement-judgement"}
+{"id": "399b38b1-08b9", "file": "explorations/coordinator/POSITIONS.md", "version": "75d30fe5f8ee", "how": "read", "part": "150-150, filtered"}
+{"id": "399b38b1-08b9", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "ca83d9321fb2", "how": "searched", "part": "5-5 39-39 56-56 60-60 118-118 151-151 181-181 211-211 233-233 256-256 290-290 572-572", "words": "^## \\|^### "}
+{"id": "3b2d7620-3db5", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "ca83d9321fb2", "how": "read", "part": "1-38"}
+{"id": "0da29bd3-599c", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "13406fb1e0f2", "how": "read", "part": "part, filtered"}
+{"id": "0a859245-aa1b", "file": "explorations/coordinator/PLAN.md", "version": "e1565ea31601", "how": "read", "part": "19-19"}
+{"id": "0a859245-aa1b", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "463-467, filtered"}
+{"id": "0e829f25-7bfa", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "1-12, filtered"}
+{"id": "4342a1ba-ed67", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "searched", "part": "74-74 101-101 120-120 131-131 135-135 144-144 302-302 308-308 312-312, filtered", "words": "Q1"}
+{"id": "4342a1ba-ed67", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "0a1b94aeb3d9", "how": "searched", "part": "11-11 23-23 37-37 62-62 81-81 92-92 96-96 105-105 214-214 239-239, filtered", "words": "Q1"}
+{"id": "66ba2268-e201", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "70-80, filtered"}
+{"id": "66ba2268-e201", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "101-101, filtered"}
+{"id": "66ba2268-e201", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "read", "part": "300-304, filtered"}
+{"id": "66ba2268-e201", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "738d8f4ed994", "how": "searched", "part": "70-70, filtered", "words": "worktree"}
+{"id": "5639aa98-0b2b", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "searched", "part": "50-50 78-78 86-87 89-89 91-91 246-246 276-276 280-280 284-284 288-288 319-319 424-424 427-427 430-430 433-433 564-564 573-573 580-580 807-807 833-833 899-899 917-917 1112-1112 1272-1273 1324-1324, filtered", "words": "path: \\|branch: \\|slug: \\|const BATCH\\b\\|BATCH = \\|LEDGER_FROM =\\|O_BESIDE_F =\\|FOLLOWUP ="}
+{"id": "5639aa98-0b2b", "file": "explorations/coordinator/climb-batch-workflow.js", "version": "2a490cb46d89", "how": "searched", "part": "50-50 78-78 86-87 89-89 91-91 246-246 276-276 280-280 284-284 288-288 319-319 424-424 427-427 430-430 433-433 564-564 573-573 580-580 807-807 833-833 899-899 917-917 1112-1112 1272-1273 1324-1324, filtered", "words": "cut\\b\\|git worktree add"}
+{"id": "14adbdaf-13be", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "738d8f4ed994", "how": "searched", "part": "78-78, filtered", "words": "launch"}
+{"id": "c574cf09-8d62", "file": "explorations/coordinator/CLIMB-BATCH-6.md", "version": "0a1b94aeb3d9", "how": "read", "part": "part, filtered"}
+{"id": "7e14952b-4532", "file": "explorations/coordinator/remote-container.md", "version": "7c1d50cff3a5", "how": "read", "part": "96-115"}

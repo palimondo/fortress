@@ -1,27 +1,24 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-e5edf4da-23c7", "on": {"conversation": "fead961fd069"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
-{"id": "5f9153e5-71d9", "timestamp": "2026-08-22T21:03:29.379Z", "file": "build.xml", "tree": "fortress-spike", "how": "searched", "part": "1106-1106", "words": "FAIL"}
-{"id": "fe15ef70-1785", "timestamp": "2026-08-22T21:03:37.865Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spike-testsystem.log", "how": "searched", "part": "63-70 120-127 203-210 251-256 792-800", "words": "Testcase|junit\\.framework|AssertionFailed|caused an ERROR|caused a FAILURE"}
-{"id": "fe15ef70-1785", "timestamp": "2026-08-22T21:03:37.865Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spike-testsystem.log", "how": "searched", "part": "63-70 120-127 203-210 251-256 792-800", "words": "FAIL: a Float"}
-{"id": "86e36fd6-bd79", "timestamp": "2026-08-22T21:03:45.210Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spike-testsystem.log", "how": "read", "part": "part"}
-{"id": "df73b2db-b15b", "timestamp": "2026-08-22T21:04:00.447Z", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "20-21 30-30 35-35 86-86 89-89 95-95", "words": "ParamRef|FileConversion|setMakerTest0|WordCountSmall|CovCollTest|realArith|LongStringTests|System.shadow|e-constant|shadowing"}
-{"id": "47c7dc0e-4507", "timestamp": "2026-08-23T04:34:28.448Z", "file": "Specification/preliminaries/overview.tex", "version": "eff56e6923bd", "how": "read", "part": "1-40"}
-{"id": "56c78cf7-b50a", "timestamp": "2026-08-23T04:34:33.194Z", "file": "Specification/fortress/fortress.tex", "version": "154650ff58ff", "how": "searched", "part": "36-36 44-44", "words": "newcommand\\{?\\\\note|def\\\\note"}
-{"id": "3709f4e5-afe1", "timestamp": "2026-08-23T04:34:40.169Z", "file": "Specification/fortress/fortress.tex", "version": "154650ff58ff", "how": "read", "part": "20-60"}
-{"id": "1ee64013-ab98", "timestamp": "2026-08-23T04:35:25.275Z", "file": "Specification/fortress/README", "version": "3848bcf69c2c", "how": "read", "part": "part"}
-{"id": "1ee64013-ab98", "timestamp": "2026-08-23T04:35:25.275Z", "file": "Specification/fortress/build.xml", "version": "027942725444", "how": "searched", "part": "60-60 64-64 71-71 75-75 82-82 86-86 93-93 101-101", "words": "pdflatex\\|latex"}
-{"id": "90d330d7-19c6", "timestamp": "2026-08-23T04:35:58.521Z", "file": "Specification/fortress/fortress.tex", "version": "154650ff58ff", "how": "read", "part": "1-70"}
-{"id": "134f684d-80e0", "timestamp": "2026-08-23T04:36:57.897Z", "file": null, "how": "program"}
-{"id": "a11d978b-f4ea", "timestamp": "2026-08-23T04:37:09.668Z", "file": null, "how": "program"}
-{"id": "dcf9ff83-7670", "timestamp": "2026-08-23T04:37:51.416Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-note-page-021.png", "how": "read"}
-{"id": "cdbaa3a9-f44d", "timestamp": "2026-08-23T04:38:27.620Z", "file": null, "how": "program"}
-{"id": "e353355b-9326", "timestamp": "2026-08-23T04:39:05.371Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-marginnote-page-118.png", "how": "read"}
-{"id": "3b995f23-8886", "timestamp": "2026-08-23T04:40:37.702Z", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "searched", "part": "1-1 7-7 9-9 24-25 28-28 38-39 50-50 63-63 65-65 85-85 87-87 109-109 112-112 131-131 141-141 143-143 146-146 162-162 165-165 169-169 177-177 181-181 183-183 192-192 196-196 213-214 217-217 225-226 228-229 231-231 236-236 243-243 247-248 253-253 255-255 276-276 287-287 303-303 310-311 317-317 319-319 325-326 329-329 335-335 341-341 343-344 348-348 351-351 355-355 360-360 363-363", "words": "^#|^##|[0-9a-f]{9}|reference"}
-{"id": "30b2caa8-bbf6", "timestamp": "2026-08-23T04:41:51.675Z", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "236-300"}
-{"id": "cee7976c-80c3", "timestamp": "2026-08-23T04:42:08.164Z", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "63-108 335-365"}
-{"id": "bb09c9b2-8a8a", "timestamp": "2026-08-23T04:42:38.401Z", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "1-62"}
-{"id": "ce6fa5f7-595c", "timestamp": "2026-08-23T04:43:37.026Z", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "searched", "part": "204-204 206-206, filtered", "words": "delete BCEL"}
-{"id": "ca57c9f6-d518", "timestamp": "2026-08-23T04:44:47.500Z", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "searched", "part": "11-11", "words": "porcupine\\|attribut\\|iconv"}
-{"id": "938bf5ca-5e5b", "timestamp": "2026-08-23T04:45:04.953Z", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "part"}
-{"id": "938bf5ca-5e5b", "timestamp": "2026-08-23T04:45:04.953Z", "file": "research/authorship.md", "version": "42bfff7de823", "how": "searched", "part": "209-209", "words": "porcupine\\|reviv"}
-{"id": "467639b5-47db", "timestamp": "2026-08-23T04:45:15.206Z", "file": "research/authorship.md", "version": "42bfff7de823", "how": "read", "part": "200-220"}
-{"id": "3c312d0f-60ef", "timestamp": "2026-08-23T04:45:20.390Z", "file": "research/authorship.md", "version": "42bfff7de823", "how": "searched", "part": "16-16 43-43 209-210", "words": "2018\\|migration\\|graft\\|overlay"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-e5edf4da-23c7", "on": {"conversation": "fead961fd069"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"id": "5f9153e5-71d9", "file": "build.xml", "tree": "fortress-spike", "how": "searched", "part": "1106-1106", "words": "FAIL"}
+{"id": "fe15ef70-1785", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spike-testsystem.log", "how": "searched", "part": "63-70 120-127 203-210 251-256 792-800", "words": "Testcase|junit\\.framework|AssertionFailed|caused an ERROR|caused a FAILURE"}
+{"id": "fe15ef70-1785", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spike-testsystem.log", "how": "searched", "part": "63-70 120-127 203-210 251-256 792-800", "words": "FAIL: a Float"}
+{"id": "86e36fd6-bd79", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spike-testsystem.log", "how": "read", "part": "part"}
+{"id": "df73b2db-b15b", "file": "explorations/test-baseline-jdk8.md", "version": "07cadd0394cd", "how": "searched", "part": "20-21 30-30 35-35 86-86 89-89 95-95", "words": "ParamRef|FileConversion|setMakerTest0|WordCountSmall|CovCollTest|realArith|LongStringTests|System.shadow|e-constant|shadowing"}
+{"id": "47c7dc0e-4507", "file": "Specification/preliminaries/overview.tex", "version": "eff56e6923bd", "how": "read", "part": "1-40"}
+{"id": "56c78cf7-b50a", "file": "Specification/fortress/fortress.tex", "version": "154650ff58ff", "how": "searched", "part": "36-36 44-44", "words": "newcommand\\{?\\\\note|def\\\\note"}
+{"id": "3709f4e5-afe1", "file": "Specification/fortress/fortress.tex", "version": "154650ff58ff", "how": "read", "part": "20-60"}
+{"id": "1ee64013-ab98", "file": "Specification/fortress/README", "version": "3848bcf69c2c", "how": "read", "part": "part"}
+{"id": "1ee64013-ab98", "file": "Specification/fortress/build.xml", "version": "027942725444", "how": "searched", "part": "60-60 64-64 71-71 75-75 82-82 86-86 93-93 101-101", "words": "pdflatex\\|latex"}
+{"id": "90d330d7-19c6", "file": "Specification/fortress/fortress.tex", "version": "154650ff58ff", "how": "read", "part": "1-70"}
+{"id": "dcf9ff83-7670", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-note-page-021.png", "how": "read"}
+{"id": "e353355b-9326", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-marginnote-page-118.png", "how": "read"}
+{"id": "3b995f23-8886", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "searched", "part": "1-1 7-7 9-9 24-25 28-28 38-39 50-50 63-63 65-65 85-85 87-87 109-109 112-112 131-131 141-141 143-143 146-146 162-162 165-165 169-169 177-177 181-181 183-183 192-192 196-196 213-214 217-217 225-226 228-229 231-231 236-236 243-243 247-248 253-253 255-255 276-276 287-287 303-303 310-311 317-317 319-319 325-326 329-329 335-335 341-341 343-344 348-348 351-351 355-355 360-360 363-363", "words": "^#|^##|[0-9a-f]{9}|reference"}
+{"id": "30b2caa8-bbf6", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "236-300"}
+{"id": "cee7976c-80c3", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "63-108 335-365"}
+{"id": "bb09c9b2-8a8a", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "1-62"}
+{"id": "ce6fa5f7-595c", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "searched", "part": "204-204 206-206, filtered", "words": "delete BCEL"}
+{"id": "ca57c9f6-d518", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "searched", "part": "11-11", "words": "porcupine\\|attribut\\|iconv"}
+{"id": "938bf5ca-5e5b", "file": "explorations/rebuild-plan.md", "version": "de8ce09cb7d5", "how": "read", "part": "part"}
+{"id": "938bf5ca-5e5b", "file": "research/authorship.md", "version": "42bfff7de823", "how": "searched", "part": "209-209", "words": "porcupine\\|reviv"}
+{"id": "467639b5-47db", "file": "research/authorship.md", "version": "42bfff7de823", "how": "read", "part": "200-220"}
+{"id": "3c312d0f-60ef", "file": "research/authorship.md", "version": "42bfff7de823", "how": "searched", "part": "16-16 43-43 209-210", "words": "2018\\|migration\\|graft\\|overlay"}
