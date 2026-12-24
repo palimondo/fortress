@@ -1,4 +1,4 @@
-(* A pair-valued argument, a call's or a variable's, reaches a parameter of type Any as one value, compiled, at a function, a function value and a dotted method; a declaration of two parameters still takes the pair's elements (types-vals-vars.tex, section "Tuple Types"; overloading.tex, section "Applicability to Named Functional Calls"). *)
+(* A pair-valued argument, a call's or a variable's, reaches a parameter of type Any as one value, compiled, at a function, a function value, a dotted method and an object's value parameter; a declaration of two parameters still takes the pair's elements (types-vals-vars.tex, section "Tuple Types"; overloading.tex, section "Applicability to Named Functional Calls"). *)
 component PairCallAtAnyCompiled
 export Executable
 
@@ -23,6 +23,8 @@ object Plain extends Shower
   own(x: Any): String = show(x)
 end
 
+object Holder(x: Any) end
+
 run(): () = do
   k: ZZ32 = 1
   p = pairOf(3)
@@ -33,6 +35,7 @@ run(): () = do
   s: Shower = Plain
   assert(s.tell(p), "the pair of 3 and 4", "a variable at a trait's method")
   assert(Plain.own(p), "the pair of 3 and 4", "a variable at an object's method")
+  assert(show(Holder(p).x), "the pair of 3 and 4", "a variable at an object's value parameter")
   assert(either(p), "two numbers", "a variable beside a declaration of two parameters")
   assert(either("s"), "one value", "a string beside a declaration of two parameters")
   println("PASS")
