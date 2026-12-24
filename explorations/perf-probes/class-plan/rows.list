@@ -38,3 +38,4 @@ explorations/perf-probes/class-plan/programs/NarrowAtAny.fss
 explorations/perf-probes/class-plan/programs/OverrideAtInstance.fss             # R-1106, more shapes
 explorations/perf-probes/class-plan/programs/OverridePlainByGeneric.fss         # R-1230, more shapes
 explorations/perf-probes/class-plan/programs/TypeParameterNotInArm.fss
+explorations/perf-probes/class-plan/programs/TwoSupertraits.fss                 # R-1464 and R-1697, as wrong bodies in silence
