@@ -1,19 +1,42 @@
-<!-- The specification freed of the gap ledger, 2026-12-24, on the curator's words of 1 December ("Like no bug mentions in specs"): what was cut from `Specification/` and where each fact stands now, the cases in doubt, how the practice of naming ledger rows in the specification began, the proposed words for the skill and the batch roles, the edits of the ledger and of FACTS that wait, and the steps after climb batch 44's run 2 has landed. -->
+<!-- The specification freed of the gap ledger, 2026-12-24, on the curator's words of 1 December ("Like no bug mentions in specs"): what was cut from `Specification/` and where each fact stands now, the cases in doubt, how the practice of naming ledger rows in the specification began, the proposed words for the skill and the batch roles, the edits of the ledger and of FACTS, and what landed after climb batch 44's run 2. -->
 
 # The specification without the gap ledger
 
-Branch `wip/spec-no-ledger`, cut from `main` at `758d644e2b`. Nothing is landed. The edits of the ledger and of FACTS below wait for run 2 of climb batch 44, because its record writer edits the same files.
+Branch `wip/spec-no-ledger`, cut from `main` at `758d644e2b`, merged with run 2 of climb batch 44 (`d6d6314006`) and landed on 24 December 2026. The section "What landed" says what the merge changed. The sections between describe the work as it stood before the merge.
 
-## What is true now
+## What landed
+
+- **The guard.** `ledger.py landing-check d6d6314006` said 305 findings on `main`, all of them lines of `Specification/`. It says "no finding" now.
+- **Run 2's mentions.** Nine entries of Appendix I that run 2 had added or changed named rows. Each fact stands in its row, so I cut the mention and kept the rule for the language:
+
+| Appendix I entry | Rows cut |
+|---|---|
+| `revival-numerals` | R-387, R-528, R-956, R-1016, R-1059, R-1408 |
+| `revival-numeral-results` | R-559, R-1075, R-1317, R-1608, R-1701 |
+| `revival-export-one-definition` | R-841, R-1227 |
+| `revival-size-conditions` | R-1587 |
+| `revival-mutable-field-setter` | R-1702 |
+| `revival-trait-field-receiver` | R-1703 |
+| `revival-opr-parameter-reach` | R-342, R-1520, R-1569, R-1571, R-1642, R-1643, R-1644 |
+| `revival-numeral-beside` | R-1016, R-1277, R-1449, and two expected failures without a number, which are R-1736 and R-1737 |
+| `revival-generic-equals` | R-1016 |
+
+- **Two sentences on both implementations** lost their departures, and would have claimed too much without them. So `revival-numeral-beside` now says that five named programs read a numeral as the text says, and `revival-trait-field-receiver` that the reference is refused.
+- **The record.** The 17 edits of the script are in. R-1744 holds the abstract function at the top level, and R-1745 the modifier `io`. Both programs ran again with the main tree's build of run 2, and gave the output of the draft rows. R-1241 is closed by `e790ac08d6`.
+- **Citations by line.** 92 had moved. Those of the record, PLAN, the review queue and the maps are corrected, but for two of the queue (`changes.tex:3441-3444` and `reductions.tex:37-41`), which tell a past state. The 18 of the skill's `references/sources.md` are as they were, since I edit no skill. `spec-citations.py d6d6314006 <the landing>`, without `--apply`, prints them.
+- **PLAN.** The step that asked for R-699 and R-706 in `revival-dispatch` is cut, and so is the one on R-1241. The question on "a gap of the type checker" is marked done.
+- **The PDF** is built from the landed text: 753 pages, before 771, with no wrong reference. No line of it names a row or the ledger; 291 did.
+- **The web edition** is made again, both editions. No page names the ledger. `check.js` passes on both. The revival's paragraph of the preface keeps its id, because a note of the curator hangs on it. `spec2html.py` holds that id now.
+
+## What was true before the merge
 
 - No line of `Specification/` names a ledger row, the ledger or the worklist. 118 lines did, and they named 205 rows. The check: `grep -rnE 'R-[0-9]{2,}|[Ll]edger|\brows?[~ ][0-9]{2,}|worklist' Specification --include=*.tex` prints nothing.
 - No sentence that I know of reports a bug of this implementation. The boxes that described walk's inference and its reductions are gone whole. The sentences "until 9 October it refused ..." are gone too: they told repairs of bugs.
 - Each effect in Appendix I now says what the change means for programs: what is valid, what is refused, what a call answers.
 - 20 files changed, 435 lines in and 1,985 out. The two commits are `e790ac08d6` (Appendix I) and `f1377e6f4f` (the chapters).
 - `Specification-1.0-frozen/` is not touched, and no sentence of the team's is changed.
-- `Specification/fortress.pdf` still prints the 118 lines, and so does the web edition, on 61 lines under `docs/specification/revival/`. Both are made from the text after the merge.
 
-A script checked the LaTeX of the changed files: braces, environments and labels fit. The specification itself has not been built since the change. That run comes once, after the merge.
+A script checked the LaTeX of the changed files: braces, environments and labels fit.
 
 ## What was cut, and where each fact stands
 
@@ -160,7 +183,7 @@ The entry count grew with it: 8 lines of Appendix I named a row on 27 September,
 
 ## The proposed words
 
-These live texts tell a worker to write a row or a departure into the specification, or to look for one there. I edited none of them.
+These live texts told a worker to write a row or a departure into the specification, or to look for one there. I edited none of them. The coordinator landed its own words for the skill and the roles, and the guard, in `09d9dfa079`, before this landing.
 
 **1. `.claude/skills/fortress-repo/references/specification.md:19`,** "Changing the text":
 
@@ -220,7 +243,7 @@ No text under `explorations/coordinator/tools/` tells a worker to write a row in
 
 ## The edits of the ledger and of FACTS
 
-`explorations/reviews/evidence/specification-without-ledger-2026-12-24/record-edits.py` holds them word for word and writes them with `ledger.py rewrite` and `record.py set`. With `--check` it says whether the words still stand.
+`explorations/reviews/evidence/specification-without-ledger-2026-12-24/record-edits.py` held them word for word and wrote them with `ledger.py rewrite` and `record.py set`.
 
 | Entry | Edit |
 |---|---|
@@ -231,29 +254,20 @@ No text under `explorations/coordinator/tools/` tells a worker to write a row in
 | F-171, F-174, F-273, F-294, F-345 | "Appendix I names" and "the callout says" go; the rows stay |
 | F-173 | walk's departures are named by their rows, since the boxes are gone |
 
-**R-1241** is about a stale sentence of Appendix I. The cut repairs it. After the landing: `ledger.py close 1241 --commit <the landing's commit> --test none --note "the sentence is cut"`.
+**R-1241** is about a stale sentence of Appendix I. The cut repaired it, and the row is closed.
 
 **Citations.** Every row that is not closed and that the text named has a specification cell with a passage, but for these, which say `silent`: R-407, R-498, R-528, R-663, R-752, R-756, R-846, R-864, R-923, R-928. I read their claims, and the text settles none of them, so I prepare no citation.
 
-**Two draft rows.** Both were run on 2026-12-24 with the code of `04d3f8648b`, by `old-fortress.sh`, under walk and compiled against the prelude:
+**Two draft rows, now R-1744 and R-1745.** Both were run on 2026-12-24 with the code of `04d3f8648b`, by `old-fortress.sh`, under walk and compiled against the prelude:
 
     | ? | an abstract function declaration at the top level runs on neither path: `area(s: Shape): ZZ32` beside `area(s: Circle): ZZ32 = 3` and `area(s: Square): ZZ32 = 4`, for `trait Shape comprises { Circle, Square }`, stops walk and the code generator | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/functions.tex`, "Abstract Function Declarations" | none | the cleaning of the specification | Walk: '** bug! Function definition should have a body expression.' `bin/fortress compile`: 'Abstract function declarations are only supported in traits. node = area(s:Shape):ZZ32'. In a trait an abstract declaration works on both paths. Workaround: leave the abstract declaration out. |
     | ? | neither path checks the modifier `io`: a function without it calls one that has it, `plain(): () = say("x")` for `io say(s: String): () = println(s)`, and the program runs under walk and compiled, where the specification forbids the call | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/functions.tex`, "Function Declarations" | none | the cleaning of the specification | Both paths print the line. `println` itself carries no `io` in the library's api (`Library/FortressLibrary.fsi:2857`), so a check would refuse most programs until the library declares it. |
 
-**Citations by line.** `spec-citations.py`, beside the other script, maps each citation of a line of `Specification/` in the skills, the record, PLAN, the queue, the maps and the tests to its new line. On this branch it finds 95 that moved, 17 of them at a line that the change rewrote. `--apply` writes the ones that only moved, but never FACTS, POSITIONS or the ledger. For those three it prints the list: 6, 3 and 3 lines.
-
-## The steps that wait for run 2's landing
-
-1. **Merge `main` into the branch.** Conflicts will come where run 2's rung on `=` changed passages that I cut: the effects of `revival-asfloat`, `revival-numerals`, `revival-numeral-beside` and `revival-generic-equals`. Its new rules for the language stay, and its departures go.
-2. **Clean what run 2 brought.** On its branches today: `revival-numeral-results` (R-1075, R-1608, R-559, R-1317 and a new row), `revival-mutable-field-setter` (a new row), and the passages of step 1 (R-1016, R-1541). First see that each new row holds the fact. Then run the grep of text 10.
-3. **The record:** `record-edits.py --check`, then without `--check`; the two draft rows, each run again first; the close of R-1241; `spec-citations.py <main before the landing>`, with `--apply` for the maps and PLAN. The coordinator decides who changes `sources.md`.
-4. **The run that the change needs:** the specification's build, by `spec-pdf.sh`, once. No example file changed, so `ant testSpecData` has nothing new to check, unless the merge brings one.
-5. **The PDF and the web edition.** The PDF goes to `Specification/fortress.pdf`, since the old one prints the rows. The web edition is made by `explorations/coordinator/tools/spec-html/spec2html.py`. The coordinator says whether this landing makes it.
-6. **Land.** The proposed words should land with it or before the next batch starts, or the next rung writes new rows by the old rule.
+**Citations by line.** `spec-citations.py`, beside the other script, maps each citation of a line of `Specification/` in the skills, the record, PLAN, the queue, the maps and the tests to its new line. Before the merge it found 95 that moved, 17 of them at a line that the change rewrote. `--apply` writes the ones that only moved, but never FACTS, POSITIONS or the ledger. For those three it prints the list: 6, 3 and 3 lines.
 
 ## Other points
 
 - **Sentences of the specification made false:** none.
-- **For FACTS:** no new entry. The six entries above change.
+- **For FACTS:** no new entry. The six entries above changed, and seven entries of FACTS and POSITIONS have new line numbers.
 - **A defect in the record:** R-387 holds two gaps (above).
 - **Questions for the curator:** none that stops the work. Case 7 is the one that he may want otherwise: the sentences that say that an implementation follows the text.
