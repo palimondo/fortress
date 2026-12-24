@@ -28,7 +28,7 @@ Process engineering measures what the work costs and how long it takes, and test
     $W --workers 2026-12-22                   a line for each worker: its ID, tokens, tool calls, start and end
     $W --inside a18717b01acbdde99 --short     what one worker, by its ID, or one run (wf_...) did
 
-- If you need a number that the script does not print, compute it from the script's data. `--rows` prints the messages and tool calls of a span, and `--workers` the workers, as JSON, one object a line. If a second study needs the same number, add it to the script, with a test in `test_workbench.py` beside it.
+- If you need a number that the script does not print, compute it from the script's data. `--rows` prints the lines of a span, in the transcript's own fields, for `jq`, and `--workers` the workers, one object a line. If a second study needs the same number, add it to the script, with a test in `test_workbench.py` beside it.
 - If agents must read many messages to answer a question, start from `explorations/coordinator/process-engineering/workbench/README.md`. Before you brief the agents, read `DESIGN.md` beside it. It says what such a brief holds, and in what form the agents write what they find.
 - If the script's output is short, run it yourself. Send archaeology to Sonnet scouts, with the script's path in their brief (`references/delegating.md`).
 - `explorations/coordinator/tools/journal-text.py` copies a field of an agent's result from a Workflow journal.

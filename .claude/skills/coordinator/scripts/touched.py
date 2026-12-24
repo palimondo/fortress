@@ -1,16 +1,13 @@
-"""touched.py: what a tool call of the base touched, and how (for workbench.py).
+"""touched.py: what a tool call touched, and how. The lens "files" is made with it (lenses.py), from the raw records.
 
-The base keeps of a call what was measured: its input without the texts that it carries (kept), and of its result
+brought(result, more) gives what a result showed by its text:
 
   entries   the entries of the record that lead a line of it, each with the characters of that line: "F-87=1240"
             (F- a fact, P- a position, R- a row of the gap ledger, Q- an item of the review queue)
-  cites     the entries that it only mentions
-  commits   the commits that it reports as made
   lines     of a file read with the Read tool: the first line, how many, and the file's length
   cut       true if the harness showed only a part of it
-  saved     the file into which the harness then wrote the whole result: a later call can read it there
 
-touches(call) reads the rest from these when it is asked: a list of what the call touched, each with how:
+touches(call), for a call with its tool, its input and these, gives a list of what it touched, each with how:
 
   read       path; range where it is a part ("5-20", "part", and "filtered" where a pipe cut it further); at (a commit)
              where it is an older text
@@ -18,7 +15,7 @@ touches(call) reads the rest from these when it is asked: a list of what the cal
   listed     path: only names or counts came back
   searched   words, and the places
   written    path
-  committed  hash, where the result shows it; paths
+  committed  paths
   ran        path: a script whose reading or writing its command does not show
   named      path: named inside a program that the command holds, read or written
 
@@ -37,8 +34,7 @@ column xargs seq case break continue try top nproc strings dmesg strip split lso
 done fi esac else then do in while until if ! { } ( )'''.split())
 FILTERS = set('head tail cut grep sed awk rg jq python3 python uniq wc'.split())
 VALUED = {'head': 'nc', 'tail': 'nc', 'grep': 'emABCf', 'rg': 'egmABCt', 'sed': 'ef', 'awk': 'vF', 'cat': '', 'wc': '', 'ls': 'I', 'find': '', 'diff': 'U'}
-ENTRY = re.compile(r'^(?:[\w./-]+[:-])?(?:\d+[:-])?(?:[+ -])?(?:- (?:\*\*)?([FP]-\d+)(?:\.?\*\*)? |\| (\d{2,4}) \| |(?:- \*\*)?(\d{3})\.(?:\*\*)? )')
-CITED = re.compile(r'(?<![\w-])([FPR]-\d+)\b')
+ENTRY = re.compile(r'^(?:[\w./-]+[:-])?(?:\d+[:-])?(?:[+ -])?(?:- (?:\*\*)?([FP]-\d+)(?:\.?\*\*)? |\| (\d{2,4}) \| |(?:- \*\*)?(\d{3})(?:\.|(?<=\*\*...),)(?:\*\*)? )')
 
 
 def relative(path, here=''):
@@ -48,16 +44,14 @@ def relative(path, here=''):
 
 
 def records(text):
-    """The record's entries in a result: those that came back themselves, and those only mentioned."""
-    whole, cited = {}, set()
+    """The record's entries that lead a line of a result, with the characters of that line."""
+    whole = {}
     for line in text.split('\n'):
         m = ENTRY.match(line)
         if m and (m.group(1) or '**' in line[:60] or m.group(2)):
             name = m.group(1) or ('R-' + m.group(2) if m.group(2) else 'Q-' + m.group(3))
             whole[name] = max(whole.get(name, 0), len(line))
-        cited.update(CITED.findall(line))
-    order = lambda x: (x[0], int(x[2:]))
-    return ' '.join('%s=%d' % (x, whole[x]) for x in sorted(whole, key=order)), ' '.join(sorted(cited - set(whole), key=order))
+    return ' '.join('%s=%d' % (x, whole[x]) for x in sorted(whole, key=lambda x: (x[0], int(x[2:]))))
 
 
 # ---- the shell ----
@@ -360,8 +354,6 @@ def touches(call):
     for x in out:
         if x['how'] == 'read' and x['path'].startswith('.claude/skills/') and 'range' not in x:
             x['how'] = 'loaded'
-        if x['how'] == 'committed' and call.get('commits'):
-            x['hash'] = call['commits'][0]
         key = json.dumps(x, sort_keys=True)
         if key not in seen and (x.get('path') or x['how'] in ('searched', 'committed')):
             seen.add(key)
@@ -369,28 +361,11 @@ def touches(call):
     return unique, sorted(set(unread))
 
 
-# ---- what the base keeps of a call ----
+# ---- what a result showed ----
 
-def kept(name, i):
-    """The input of a call without the texts that it carries: a command up to 2,000 characters, the bodies of its
-    heredocs cut first."""
-    if name == 'Bash':
-        command = i.get('command') or ''
-        if len(command) > 2000:
-            for body in sorted(heredocs(command)[1], key=len, reverse=True):
-                if len(command) > 2000 and len(body) > 400:
-                    command = command.replace(body, body[:400] + '…', 1)
-        return dict(command=command[:2000] + ('…' if len(command) > 2000 else ''))
-    return {x: y if not isinstance(y, str) or len(y) <= 300 else y[:300] + '…' for x, y in i.items()
-            if x not in ('content', 'new_string', 'old_string', 'prompt', 'script', 'description') and (isinstance(y, (str, int, float)))}
-
-
-def brought(name, result, more):
-    """What the result shows by its text: entries, mentions, new commits, the lines of a file, and whether it was cut."""
-    entries, cites = records(result)
+def brought(result, more):
+    """What a result shows by its text: the entries, the lines of a file, and whether it was cut."""
     f = more.get('file') if isinstance(more, dict) and isinstance(more.get('file'), dict) else {}
-    commits = re.findall(r'^\[\S+(?: \([^)]*\))? ([0-9a-f]{7,12})\]', result, re.M) if name == 'Bash' else []
     lines = [f['startLine'], f['numLines'], f['totalLines']] if all(isinstance(f.get(x), int) for x in ('startLine', 'numLines', 'totalLines')) else None
     cut = bool(f.get('truncatedByTokenCap')) or '<persisted-output>' in result[:200] or bool(re.search(r'\[\d+ characters truncated\]', result))
-    m = re.search(r'(?:saved to|full output): (/\S+?)[\]\s]', result[:600] + ' ') if cut or 'full output: /' in result[:200] else None
-    return {x: y for x, y in dict(entries=entries, cites=cites, commits=commits, lines=lines, cut=cut or bool(m), saved=m and m.group(1)).items() if y}
+    return {x: y for x, y in dict(entries=records(result), lines=lines, cut=cut).items() if y}
