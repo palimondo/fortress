@@ -1,4 +1,4 @@
-<!-- The skeptic's record of rung P, climb batch 44b: about 45 programs against the compiled call of a tuple or () at Any; the worker's change holds, three faults of the same kind that it left are mended (an operator at (), an argument whose type is a union or an intersection at a tuple's elements, a null for () in the wrapper of a function over Any), three defects of the base are recorded. Approved. -->
+<!-- The skeptic's record of rung P, climb batch 44b: some 50 programs against the compiled call of a tuple or () at Any; the worker's change holds, three faults of the same kind that it left are mended (an operator at (), an argument whose type is a union or an intersection at a tuple's elements, a null for () in the wrapper of a function over Any), three defects of the base are recorded. Approved. -->
 
 # Rung P: what was attacked, what was mended
 
@@ -48,7 +48,7 @@ Each case was seen to fail on the worker's code through `junit.sh`: 'Tests run: 
 
 After the last edit of code, one build and both libraries:
 
-- 107 files of `compiler_tests/`, the worker's 47, those on arrows, closures, operators and local functions, and the new ones: 'Tests run: 160,  Failures: 1', the one being `XXXTupleClauseSpreadRungG`, which passed as a program. Promoted, it and the others of this change ran again: 'OK (8 tests)'.
+- 90 files of `compiler_tests/`, the worker's 47, those on arrows, closures, operators and local functions, and the new ones: 'Tests run: 160,  Failures: 1', the one being `XXXTupleClauseSpreadRungG`, which passed as a program. Promoted, it and the others of this change ran again: 'OK (8 tests)'.
 - The worker's 28 files of `one_library_tests/`: 'OK (71 tests)'.
 - The libraries' class files, against the worker's build: 0 of 5 jars of the prelude and 0 of 14 of the one library differ (`jarcmp.py`). So the point to report, a tuple newly made in a loop of the library, is still not reached.
 - The three plain tests under walk: `PASS`.
