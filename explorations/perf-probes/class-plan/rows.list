@@ -29,6 +29,7 @@ explorations/perf-probes/class-plan/programs/MeetAtInstance.fss                 
 explorations/perf-probes/class-plan/programs/UnexportedShape.fss
 explorations/perf-probes/class-plan/programs/UnexportedColour.fss
 explorations/perf-probes/class-plan/programs/UnexportedSameName.fss             # draft 2
+explorations/perf-probes/class-plan/programs/UnexportedOwnName.fss              # draft 2
 explorations/perf-probes/class-plan/programs/UnexportedOverrideLib.fss
 explorations/perf-probes/class-plan/programs/UnexportedOverride.fss             # R-1264, a second shape
 explorations/perf-probes/class-plan/programs/UnexportedChoiceLib.fss
