@@ -1,0 +1,7 @@
+{
+ "out": "/tmp/claude-0/s/942566632896/scratchpad/reading-trial/runs/haiku",
+ "stretches": ["12d9825a..e1d4011f"],
+ "lanes": 1, "most": 10000, "limit": 30000,
+ "readers": [{"tag": "haiku", "model": "haiku", "effort": "low", "passes": ["his mine episodes"]}],
+ "compare": ["sonnet-try"]
+}

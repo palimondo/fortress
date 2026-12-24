@@ -1,0 +1,12 @@
+{
+ "out": "/tmp/claude-0/s/942566632896/scratchpad/reading-trial/runs/trial",
+ "stretches": ["7c04c386-d766", "465a56bf-6e09", "e78661dc..29e56c0f"],
+ "lanes": 3, "most": 48000, "limit": 500000,
+ "known": "/tmp/claude-0/s/942566632896/scratchpad/studies-key/known.jsonl",
+ "checked": "/tmp/claude-0/s/942566632896/scratchpad/inventory-workbench.md",
+ "readers": [
+  {"tag": "one", "model": "sonnet", "effort": "medium", "passes": ["his mine episodes"]},
+  {"tag": "split", "model": "sonnet", "effort": "medium", "passes": ["his", "mine episodes"], "stretches": ["7c04c386-d766", "465a56bf-6e09"]},
+  {"tag": "opus", "model": "opus", "effort": "low", "passes": ["his mine episodes"], "stretches": ["7c04c386-d766"]}
+ ]
+}
