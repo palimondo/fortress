@@ -523,6 +523,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             staticParamsInScope = toListFromImmutable(traitOrObject.staticParameters)
             val oracle = new OverloadingOracle()(typeAnalyzer)
             checkSetters(traitOrObject)
+            checkFieldAccessors(traitOrObject)
 
             val tt = STypesUtil.declToTraitType(traitOrObject.ast)
 	        // the methods the trait or object provides, by the traits chapter's inheritance
@@ -540,6 +541,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             staticParamsInScope = sparams
             val oi = IndexBuilder.buildObjectExprIndex(oe)
             checkSetters(oi)
+            checkFieldAccessors(oi)
             val tt = STypesUtil.declToTraitType(oi.ast)
             objectExprChecked = Some(tt)
             checkProvider("object expression", tt, allMethodsOfObjectExpr(oi, typeAnalyzer), Some(oi),
@@ -560,22 +562,48 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * the same as the return type of a getter with the same name, if any.
      */
     private def checkSetters(ti: TraitIndex): Unit =
-            for ( f <- toSet(ti.setters.keySet) ) {
-                if ( ti.getters.keySet.contains(f) ) {
-                    val getter = ti.getters.get(f)
-                    // Setter declarations are guaranteed to have a single parameter.
-                    val param = ti.setters.get(f).parameters.get(0)
-                    val span = getter.getSpan
-                    if ( param.getIdType.isSome ) {
-                        if (! isTrue(typeAnalyzer.equivalent(NU.optTypeOrPatternToType(param.getIdType).unwrap,
-                                                      getter.getReturnType.unwrap))(typeAnalyzer) )
-                            error(span,
-                                  "The parameter type of a setter must be " +
-                                  "the same as\n    the return type of a getter " +
-                                  "with the same name, if any.")
-                    }
-                }
+            for ( f <- toSet(ti.setters.keySet) ; if ! setterFitsGetter(ti, f) )
+                error(ti.getters.get(f).getSpan,
+                      "The parameter type of a setter must be " +
+                      "the same as\n    the return type of a getter " +
+                      "with the same name, if any.")
+
+    private def setterFitsGetter(ti: TraitIndex, f: Id): Boolean =
+            ! ti.getters.keySet.contains(f) ||
+            setterParameterType(ti, f).forall(t =>
+                isTrue(typeAnalyzer.equivalent(t, ti.getters.get(f).getReturnType.unwrap))(typeAnalyzer))
+
+    // Setter declarations are guaranteed to have a single parameter.
+    private def setterParameterType(ti: TraitIndex, f: Id): Option[Type] =
+            toOption(NU.optTypeOrPatternToType(ti.setters.get(f).parameters.get(0).getIdType))
+
+    /* The type of a field that the trait, object or object expression ti declares must be a
+     * subtype of the return type of an explicit getter of its name and a supertype of the
+     * parameter type of an explicit setter (declarations.tex, "Reach and Scope of
+     * Declarations"); an implicit one has the field's type. A setter that its getter's type
+     * refuses is reported by checkSetters alone.
+     */
+    private def checkFieldAccessors(ti: TraitIndex): Unit = {
+            val decl = ti.ast.asInstanceOf[TraitObjectDecl]
+            val fields: List[Binding] =
+              toOption(NU.getParams(decl)).map(toListFromImmutable(_)).getOrElse(Nil) ++
+              toListFromImmutable(NU.getDecls(decl)).flatMap {
+                case SVarDecl(_, lhs, _) => lhs
+                case _ => Nil }
+            for ( f <- fields ; fieldType <- toOption(NU.optTypeOrPatternToType(f.getIdType)) ) {
+                val name = f.getName
+                def mustBe(what: String) =
+                  "The type of the field " + name + ", " + fieldType + ", must be " + what + " with the same name, "
+                for ( getter <- Option(ti.getters.get(name)) ; if getter.fnDecl.isSome ;
+                      returnType <- toOption(getter.getReturnType) ; if ! typeAnalyzer.lteq(fieldType, returnType) )
+                    error(getter.getSpan,
+                          mustBe("a subtype of\n    the return type of a getter") + returnType + ".")
+                for ( setter <- Option(ti.setters.get(name)) ; if setter.fnDecl.isSome && setterFitsGetter(ti, name) ;
+                      paramType <- setterParameterType(ti, name) ; if ! typeAnalyzer.lteq(paramType, fieldType) )
+                    error(setter.getSpan,
+                          mustBe("a supertype of\n    the parameter type of a setter") + paramType + ".")
             }
+    }
 
     /* The overloading, return type and override checks of the methods that the trait or
      * object tt provides, of the gathered methods; self, tt's index where the trait table does
