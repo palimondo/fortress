@@ -2,7 +2,7 @@
 
 # Six kinds of valid programs that die compiled
 
-Seven commits, `ca99aac901` to `ce65c29385`, and `git log` of the branch for the tests after them. Line numbers are those of `ce65c29385`; `CodeGen.java` is `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`.
+Seven commits, `ca99aac901` to `ce65c29385`, and `git log` of the branch for the tests after them. The skeptic's repairs of steps 4 and 5 are written into sections 3, 4, 6 and 7; `SKEPTIC.md` has their evidence. Line numbers are those of `ce65c29385`; `CodeGen.java` is `ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java`.
 
 ## 1. The outcome
 
@@ -11,8 +11,8 @@ Seven commits, `ca99aac901` to `ce65c29385`, and `git log` of the branch for the
 | 1, a number's getter on a type variable | R-1602, R-1678 | NoSuchMethodError | runs | `ca99aac901` |
 | 2, a sized method of a later supertrait | R-1603 | AbstractMethodError | runs | `c6bd5d7801` |
 | 3, a method's own operator parameter | R-1686, the first half of R-764 | the checker crashed | runs | `f5a0574927` |
-| 4, a `typecase` name above its selector | R-1067 | VerifyError | runs | `3ead019691` |
-| 5, a function of a strict subtype assigned | R-1637 | ClassCastException | runs | `274a125d65`, `437ceeb656` |
+| 4, a `typecase` name above its selector | R-1067, R-1070 | VerifyError | runs | `3ead019691`, `7342f1e4b1` |
+| 5, a function of a strict subtype assigned | R-1637 | ClassCastException | runs | `274a125d65`, `437ceeb656`, `c298a9f6af` |
 | 6, an imported trait's operator | R-1645 | NullPointerException in the code generator | runs | `ce65c29385` |
 
 No step needed a judgement, and none refuses a program of the library, a test, a demo or microGPT. The one new refusal is the one that the section names (R-818; `perf-probes/dying-programs/programs/ReceiverAssumedArgument.fss`).
@@ -31,19 +31,17 @@ The spelling changed by patch 1, `tests/ArrayElementAlgebra.fss:6`, a test of th
 
 **Cause.** The checker gives the name that intersection. The code generator held the name in a JVM local of the clause's type. For `a: Sq` and `x: Shape` the local was a `Shape`, and the call on `x` asks for a `Sq`. The JVM's verifier refuses it.
 
-**The change.** `CodeGen.clauseNameType` (`:3571`) says at which type the name is held, and `forTypecase` hands it to the two methods that bind names (`:3539`, `:3541`). They are unchanged, and a `catch` clause, which has no selector, does not go through it. The rule:
+**The change.** `CodeGen.clauseNameType` says at which type the name is held, and `forTypecase` hands it to the two methods that bind names. They are unchanged, and a `catch` clause, which has no selector, does not go through it. The name is held at the selector's type where that lies below the clause's, else at the clause's, as before; for a tuple, element by element, also in a nested pattern. A selector's type that names a size opened at a call keeps the clause's type, since no class has such a name (`namesOpenedSize`).
 
-- the selector's type, where it lies below the clause's;
-- the selector's type too, where it is a type variable and the clause's is a trait beside it: `x: Marked => x` over `a: T`, returned at `T`. The verifier takes any class at a trait's interface, so the variable is the type that must be kept. The base died there with 'Bad return type', which R-1294's notes give to R-1067;
-- else the clause's type, as before;
-- for a tuple, element by element, also in a nested pattern.
+**Where neither type lies below the other,** as at `n: ZZ32 => n` over `a: T`, returned at `T`, no one type fits every use. There the name is held at the clause's type and cast where it stands at another type of its intersection. `castToTypeBelow` does this, the function that already casts `self` where the checker reads it as a listed type, and it stands at every such use: an argument, a result, a binding, an arm of a conditional. The base died there with 'Bad return type', which R-1294's notes give to R-1067. Three things come with it:
 
-A selector's type that names a size opened at a call keeps the clause's type, since no class has such a name (`namesOpenedSize`).
+- a `typecase` with such a name, or `self`, in one arm alone is cast too, which closes R-1070;
+- the block and the clauses of a `try` are cast, as a conditional's arms are;
+- a method is called on such a name over a union, as `x: Shape => x.nm()` over `if b then Sq else Ci end`, through the clause's trait, where the code generator crashed.
 
-**The ways left.**
+In the first form of this step (`3ead019691`), a name whose clause was a trait beside a type variable was held at the variable. `Boolean`, `Character` and `JavaString` are traits of the prelude whose values have a class written by hand, so `b: Boolean => if b then ...` over `a: T`, which ran on the base, failed its verification.
 
-- A cast at each use of the name. There are many kinds of use, and the name would still be held at a type that it has not.
-- The checker writes the narrower of the two types where one lies below the other. It would not be enough alone, since the code generator reads the clause's type from the clause. It is the cure of a neighbour, section 6.
+**The way left.** The checker writes the narrower of the two types where one lies below the other. It would not be enough alone, since the code generator reads the clause's type from the clause. It is the cure of a neighbour, section 6.
 
 ## 4. Step 5: a function assigned to a variable
 
@@ -55,6 +53,7 @@ A selector's type that names a size opened at a call keeps the clause's type, si
 
 - `forAssignment` casts the value where the variable has an arrow type (`:2971`), by the same function as a declaration (`conditionallyCastParameter`).
 - **A second place had the same fault: a tuple binding whose right side is no written tuple.** `var (k: ZZ32 -> ZZ32, n: ZZ32) = wides()` died so too, a plain local and a field of an object with 'IncompatibleClassChangeError', and an element that is itself a tuple likewise. `castTupleElement` (`:9586`) casts the element at both places (`:386`, `:6097`), only where the two types differ. `TupleBindingFields` is now made by the constructor's code generator (`initCodeGen.new`), into whose method the cast must go.
+- **A third place: a call whose one argument is a tuple's value.** `f(wides())` for `f(a: ZZ32 -> ZZ32, n: ZZ32)` handed each element on at the argument's own type, and died with 'IncompatibleClassChangeError'. `evalArg` casts each element by `castTupleElement` too.
 - **The casts after a cell's read are now one** (`437ceeb656`). Whatever writes a cell has cast the function, so a top-level variable and a `var` field are read by `VarCodeGen.castCellValue`, as a local is. Their classes no longer carry the name of the type that only this cast used.
 
 **Decision: at an assignment, only a function is cast.** The declaration's function casts also where the two types merely differ, as an object assigned to a variable of its trait. That cast does nothing, since the read casts. With it, `__replayLeft` and `__replayRight` of the library, which walk a reduction in a loop, got one more cast at each step (seen by comparing the jars). A tuple needs none either: its read already rewraps it.
@@ -79,6 +78,8 @@ The first three were seen on the base's code too, by `old-fortress.sh` or by the
 2. **NEW-G-2, a function's result is not cast** to its declared arrow or tuple type: `narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f`. R-1422 has one case, an overloaded name. Test: `compiler_tests/XXXResultAtSubtypeArrowReturned` with its link.
 3. **NEW-G-3, `immutableArray1[\ZZ32,2\]().fill(7)`** dies compiled at the constructor of a function's class. `tests/VectorMatrixCastsWalk`, which died at R-1602, now dies there. Test: `one_library_tests/XXXOneLibraryRunImmutableArrayFill` with its link.
 4. **NEW-G-4, the interpreter** cannot apply a function that a field of an object's body holds. Test: `tests/XXXBodyFieldOfArrowTypeAppliedWalk`.
+
+5. **R-1486, two forms more.** Two objects that take one `opr`-parameterised trait's operator at one instance stop the code generator, and an object that takes it through a trait below stops the component's class load, on the base too. Tests: `compiler_tests/XXXOprParamTwoObjectsOneInstance`, and `XXXOprParamThroughSubtrait` with its link.
 
 R-1689, R-1688 and R-1687 are left, as the section says.
 
@@ -120,6 +121,14 @@ The one failure of the first line is `XXXBoolStaticArgRun`, whose link file my l
 
 Under the interpreter the programs of steps 2 to 4 pass. `ArrowVariableAssignedSubtype` stops there at its field of a body, NEW-G-4.
 
+**After the skeptic's repairs**, on their code, built with both libraries:
+
+    ONE_JVM=1 .../junit.sh sknear2 ProjectFortress/compiler_tests <187 files>     OK (305 tests)
+    FORTRESS_LIBRARY=one ONE_JVM=1 .../junit.sh sk1l2 ProjectFortress/one_library_tests <108 files>     OK (265 tests)
+    .../suite-compiled/run.sh <list of 99> -     LISTED 99  PASS 99  FAIL 0
+
+The 187 are the 107 with the tests of `self` at a listed type, of intersections and unions, and of `try`; the 99 are step 7's programs that hold a `typecase` or a `try`, with the four above.
+
 **The count stage** (P-148), once each, one after the other: base 127 s, this tree 118 s, `#total 0` and `#locations 0`, the two tables and the two `run.txt` files equal.
 
 ## 8. What else changes
@@ -142,6 +151,6 @@ No other `.tex` file names a row of this rung.
 
 ## 11. For the gather
 
-- `methodCall`: `gather/methodCall-g-m.txt` fits as it is. No step adds a call of `fortressTypeIsSpecial` or `payloadObjectClass`, whose parameters M changes.
-- `castTupleElement` stands after `conditionallyCastParameter`, below what P edits in `evalArg`.
+- `methodCall`: `gather/methodCall-g-m.txt` fits as it is. No step adds a call of `fortressTypeIsSpecial` or `payloadObjectClass`, whose parameters M changes: `isInterface` asks `typeIsFortressSpecialType`, which M leaves.
+- `castTupleElement` stands after `conditionallyCastParameter`, and its call in `evalArg` below what P edits there. `git merge-tree` with each other rung's head stops at `methodCall` alone.
 - With A's sixth step in, NEW-G-1's repair is one line of its `met`.

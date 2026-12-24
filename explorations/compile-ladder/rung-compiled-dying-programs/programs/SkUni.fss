@@ -1,0 +1,31 @@
+component SkUni
+export Executable
+trait Shape
+  nm(): String
+  two[\T extends Object\](x: T): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+  two[\T extends Object\](x: T): String = "sq2"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+  two[\T extends Object\](x: T): String = "ci2"
+end
+takeSh(s: Shape): String = s.nm()
+one(b: Boolean): String =
+  typecase (if b then Sq else Ci end) of
+    x: Shape => x.nm() || takeSh(x)
+    else => "else"
+  end
+pr(b: Boolean, k: Any): String =
+  typecase ((if b then Sq else Ci end), k) of
+    (x: Shape, n: ZZ32) => x.nm() || n.asString
+    else => "else"
+  end
+run(): () = do
+  println(one(true) || one(false))
+  println(pr(true, 1) || pr(false, 2))
+  println("PASS")
+end
+end
