@@ -64,6 +64,7 @@ His words: "Note for after the compaction, we need to write a hook that stops yo
 
 ## Machine, pages, push
 
+- **The effort:** he may run this session at `medium` after the compaction (`/effort medium`; `ultrathink` in a message raises one turn). A copy always runs at the session's level; hard work then goes to fresh workers at `high` or `xhigh`. If it is `medium`, that is his choice, no fault to report.
 - Disk 16 GB free. Backup `push=ok` at 10:28; `push=failed` right after a headless session's end is the known fault, the next turn pushes. Model Opus 5.6, effort `xhigh`.
 - Pages: skill drafts, version 83, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, version 51, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm ; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; inventory https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k ; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q , to be published again for its moved links.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
