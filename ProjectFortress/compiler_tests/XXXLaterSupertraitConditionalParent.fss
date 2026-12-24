@@ -1,0 +1,34 @@
+(* An object whose later supertrait declares a method again at the parameter type of its conditional parent's runs the supertrait's, called through the parent and on the object. *)
+component XXXLaterSupertraitConditionalParent
+export Executable
+
+trait Shape
+  area(): ZZ32
+end
+object Sq(n: ZZ32) extends Shape
+  area(): ZZ32 = n n
+end
+trait Named
+  name(): String = "named"
+end
+trait Par[\T\]
+  same(o: T): String = "Par.same"
+end
+trait Seq[\E extends Object\] extends { Par[\Seq[\E\]\] where { E extends Shape } }
+  hd(): E
+  same(o: Seq[\E\]): String = "Seq.same"
+end
+object One[\E extends Object\](h: E) extends { Named, Seq[\E\] }
+  hd(): E = h
+end
+
+viaPar[\T extends Par[\T\]\](x: T, y: T): String = x.same(y)
+
+run(): () = do
+    println("REACHED")
+    assert(viaPar[\Seq[\Sq\]\](One[\Sq\](Sq(1)), One[\Sq\](Sq(2))), "Seq.same", "through the conditional parent")
+    assert(One[\Sq\](Sq(1)).same(One[\Sq\](Sq(2))), "Seq.same", "on the object")
+    println("PASS")
+  end
+
+end
