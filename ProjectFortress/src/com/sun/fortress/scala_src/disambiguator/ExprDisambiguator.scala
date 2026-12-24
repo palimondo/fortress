@@ -158,6 +158,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val params = paramFields(old_params)
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
+        checkMembersBesideStatics(sparams, params ++ vars ++ gettersAndSetters, fns)
         val inheritedMs = inheritedMethods(extendsClause)
         val provided = exprProvidedMembers(extendsClause, env)
         checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
@@ -253,6 +254,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val params = paramFields(old_params)
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
+        checkMembersBesideStatics(sparams, params ++ vars ++ gettersAndSetters, fns)
         val inheritedMs = inheritedMethods(extendsClause)
         val provided = exprProvidedMembers(extendsClause, env)
         checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
@@ -1014,6 +1016,20 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    *  the type parameters (declarations.tex, "Namespaces"). */
   private def valueStaticVars(sparams: List[StaticParam]): List[Id] =
     extractStaticExprVars(sparams.filter(!NU.isTypeParam(_))).toList
+
+  /**
+   * Check that no field, getter, setter (fields) or dotted method (fns) that a trait or object
+   * declaration declares has the name of one of its static parameters that the value namespace
+   * holds. The reach of both is that declaration, and a member shadows only what a wider reach
+   * declares (declarations.tex, "Reach and Scope of Declarations").
+   */
+  private def checkMembersBesideStatics(sparams: List[StaticParam], fields: Set[Id],
+                                        fns: Set[FnDecl]) = {
+    val members = fields ++ extractDefinedFnNames(fns).collect { case id: Id => id }
+    for (p <- valueStaticVars(sparams); m <- members.find(_.getText == p.getText))
+      error("Member " + m + " is already declared at " + NU.getSpan(p) +
+            ", as a static parameter of its type.", m)
+  }
 
   /** The names of a trait's or object's value parameters, each the name of a field. */
   private def paramFields(params: Option[List[Param]]): Set[Id] = {
