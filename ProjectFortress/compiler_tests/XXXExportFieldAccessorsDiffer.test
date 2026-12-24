@@ -1,0 +1,3 @@
+tests=ExportFieldAccessorsDiffer
+compile
+compile_err_matches=(?s)(?=.*ObjectDecl NoSetter at [^,]*,\\s+due to different field x)(?=.*ObjectDecl NoGetter at [^,]*,\\s+due to different field x)(?=.*ObjectDecl HiddenNoSetter at [^,]*,\\s+due to different field x)(?=.*ObjectDecl MoreSetter at [^,]*,\\s+due to different field x)(?=.*ObjectDecl MoreGetter at [^,]*,\\s+due to different field x)(?=.*ObjectDecl NotPublic at [^,]*,\\s+due to different field x)(?=.*ObjectDecl OtherType at [^,]*,\\s+due to different field x)(?!.*ObjectDecl Match).*

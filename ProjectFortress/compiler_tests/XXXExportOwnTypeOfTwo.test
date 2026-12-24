@@ -1,0 +1,3 @@
+tests=ExportOwnTypeOfTwo
+compile
+compile_err_matches=(?s).*Missing declarations: \\{other\\(x:ExportOwnTypeOfTwo\\.Held\\):ZZ32 at [^,]*\\}.*

@@ -1,0 +1,46 @@
+(* The types of an extends, an excludes and a comprises clause can stand in another order in a component than in its api (source-code.tex, subsection "Export Statements", its footnote on a trait's or object's header), and so can the bounds of a static parameter and of a where clause, which are extends clauses too. *)
+component ExportHeaderOrder
+export ExportHeaderOrder
+
+trait A
+    abstract a(): ZZ32
+end
+trait B
+    abstract b(): ZZ32
+end
+
+trait Below extends { B, A } end
+
+trait Apart excludes { B, A } end
+
+trait Whole comprises { Q, P } end
+object P extends Whole end
+object Q extends Whole end
+
+trait Cond[\E\] extends { B where { E extends Below }, A } end
+
+trait Twice extends { A, A, B } end
+
+trait Holds[\T extends { B, A }\]
+    abstract held(): T
+end
+
+object Leaf(x: ZZ32) extends { B, A }
+    a(): ZZ32 = x
+    b(): ZZ32 = 10 x
+end
+
+sum[\T extends { B, A }\](x: T): ZZ32 = x.a() + x.b()
+
+both[\T, U\](x: T, y: U): ZZ32 where { T extends { B, A }, U extends { B, A } } = 7
+
+object Low(x: ZZ32) extends Below
+    a(): ZZ32 = x
+    b(): ZZ32 = 100 x
+end
+
+below(x: ZZ32): Below = Low(x)
+
+whole(first: Boolean): Whole = if first then P else Q end
+
+end

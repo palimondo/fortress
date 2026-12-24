@@ -1,8 +1,9 @@
-(* One trait and one function satisfy the declarations of an api and of the api that contains it: accepted, since each satisfies one declaration (components/intro.tex, "Declaration exported by multiple APIs"). *)
+(* One trait and the functions satisfy the declarations of an api and of the api that contains it: accepted, since each satisfies one declaration (components/intro.tex, "Declaration exported by multiple APIs"). *)
 component ExportWholeAndPart
 export { ExportTwoWholesA, ExportTwoWholesPart }
 
 trait Held end
 half(x: ZZ32): ZZ32 = x
+same(x: Held): Held = x
 
 end

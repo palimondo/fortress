@@ -1,0 +1,14 @@
+(* A field declares an implicit getter, and a mutable one of an object an implicit setter (objects.tex, section "Field Declarations"; traits.tex, section "Abstract Field Declarations"), and an api's method is satisfied by the component's methods (source-code.tex, subsection "Export Statements"), so a field satisfies its api's getter and setter. *)
+component XXXExportAccessorsByField
+export XXXExportAccessorsByField
+
+object O
+    var x: ZZ32 = 1
+    other: ZZ32 = 2
+end
+
+object G
+    x: ZZ32 = 3
+end
+
+end

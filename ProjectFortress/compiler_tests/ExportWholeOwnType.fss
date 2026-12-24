@@ -1,0 +1,28 @@
+(* A component exports an api that comprises another, whose headers and signatures name its types: the one trait of the component satisfies the one declaration that both apis hold, so the names denote one type (components/intro.tex, "Proposal: Compound APIs"; components/source-code.tex, subsection "Export Statements"). *)
+component ExportWholeOwnType
+export ExportWholeOwnType
+
+trait Held
+    num(): ZZ32 = 1
+    abstract next(): Held
+end
+object Hold(x: ZZ32) extends Held
+    num(): ZZ32 = x
+    next(): Held = Hold(x + 1)
+end
+trait Either comprises { Third, Free } end
+object Free extends { Held, Either }
+    num(): ZZ32 = 0
+    next(): Held = Free
+end
+object Third extends Either end
+object Box[\T extends Held\](kept: T) end
+
+held(x: ZZ32): Held = Hold(x)
+boxed(x: Hold): Box[\Hold\] = Box[\Hold\](x)
+apply(f: Held -> ZZ32, x: Held): ZZ32 = f(x)
+pair(x: Hold): (Held, ZZ32) = do h: Held = x; (h, x.num()) end
+bounded[\T extends Held\](x: T): ZZ32 = x.num()
+start: Held = Free
+
+end
