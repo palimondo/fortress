@@ -1,0 +1,3 @@
+tests=XXXOprParamTwoObjectsOneInstance
+compile
+compile_exception_contains=Two arms of a dispatch method that their order cannot tell apart
