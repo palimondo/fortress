@@ -1,0 +1,5 @@
+# A program whose own trait is named Boolean, with the library's left out of its import, runs, and its last line is "no".
+tests=OwnTraitBoolean
+link
+run
+run_out_matches=(?s).*\\bno\\s*

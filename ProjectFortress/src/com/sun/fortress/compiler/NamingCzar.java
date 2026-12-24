@@ -578,7 +578,19 @@ public class NamingCzar {
 
     private static void b(APIName api, String str, String cl) {
         b(NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, api, str)), cl);
-        b(NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, /* api, */ str)), cl);
+    }
+
+    /*
+     * The trait type t under the name by which the tables of special types hold it, that of the
+     * api that declares it: a type whose name gives no api is one of the component ifNone that
+     * is compiled, and a program's own type of a special type's name is not that type.
+     */
+    private static com.sun.fortress.nodes.Type byDeclaringApi(com.sun.fortress.nodes.Type t, APIName ifNone) {
+        if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
+        if (!(t instanceof TraitType) || ifNone == null) return t;
+        Id id = ((TraitType) t).getName();
+        return id.getApiName().isSome() ? t :
+            NodeFactory.makeTraitType(span, false, NodeFactory.makeId(span, ifNone, id.getText()));
     }
 
     private static void b(com.sun.fortress.nodes.Type t, String cl) {
@@ -608,7 +620,7 @@ public class NamingCzar {
         bl(NodeFactory.makeVoidType(span), "FVoid");
         /*
          * The one library's types that a run-time class of the second set carries, entered only
-         * where the one library is selected, since each row also enters the type's bare name.
+         * where the one library is selected.
          * FortressBuiltin's Boolean, NN32 and RR32 are fortLib's rows above.
          */
         if (WellKnownNames.compiledPathUsesOneLibrary) {
@@ -674,13 +686,12 @@ public class NamingCzar {
     }
 
     /**
-     * The row of the payload object name declared by api, or null; with api null, a bare name,
-     * the row of the library that this compile reads.  A row of the other library is never
-     * the answer.
+     * The row of the payload object name declared by api, or null.  A row of a library that
+     * this compile does not read is never the answer.
      */
     private static String[] payloadObjectRow(String api, String name) {
         for (String[] e : payloadObjects)
-            if (e[1].equals(name) && inSelectedLibrary(e[0]) && (api == null || e[0].equals(api)))
+            if (e[1].equals(name) && inSelectedLibrary(e[0]) && e[0].equals(api))
                 return e;
         return null;
     }
@@ -707,15 +718,15 @@ public class NamingCzar {
 
     /**
      * The class that the code generator writes for the payload object t, which holds the
-     * object's methods, or null if t is no payload object's type.
+     * object's methods, or null if t is no payload object's type.  A type whose name gives no
+     * api is one of ifNone, the component or api that is compiled.
      */
-    public static String payloadObjectClass(com.sun.fortress.nodes.Type t) {
+    public static String payloadObjectClass(com.sun.fortress.nodes.Type t, APIName ifNone) {
         if (!(t instanceof com.sun.fortress.nodes.TraitType)) return null;
         com.sun.fortress.nodes.TraitType tt = (com.sun.fortress.nodes.TraitType) t;
         if (tt.getArgs().size() > 0) return null;
         Id id = tt.getName();
-        String[] e = payloadObjectRow(id.getApiName().isSome() ? id.getApiName().unwrap().getText() : null,
-                                      id.getText());
+        String[] e = payloadObjectRow(id.getApiName().unwrap(ifNone).getText(), id.getText());
         return e == null ? null : javaPackageClassForApi(e[0], "/") + "$" + e[1];
     }
 
@@ -727,8 +738,8 @@ public class NamingCzar {
      * invocation should be invoke interface or invoke virtual, and
      * arguably that is a bug in how these are defined.
      */
-    public static boolean fortressTypeIsSpecial(com.sun.fortress.nodes.Type t) {
-        return specialFortressDescriptors.containsKey(t);
+    public static boolean fortressTypeIsSpecial(com.sun.fortress.nodes.Type t, APIName ifNone) {
+        return specialFortressDescriptors.containsKey(byDeclaringApi(t, ifNone));
     }
 
     public static boolean typeIsFortressSpecialType(String t) {
@@ -1655,7 +1666,7 @@ public class NamingCzar {
                 // - DRC 2009-08-10
                 String result = specialFortressAsInterfaces ? null :
                     (withLSemi ? specialFortressDescriptors :
-                        specialFortressTypes).get(t);
+                        specialFortressTypes).get(byDeclaringApi(t, ifNone));
                 if (result != null) {
                     Debug.debug(Debug.Type.CODEGEN, 1, "forTrait Type ", t ,
                                 " builtin ", result);

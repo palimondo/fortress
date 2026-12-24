@@ -20,6 +20,7 @@ import edu.rice.cs.plt.tuple.{Pair => JavaPair}
 import edu.rice.cs.plt.collect.Relation
 import edu.rice.cs.plt.collect.IndexedRelation
 import com.sun.fortress.compiler.GlobalEnvironment
+import com.sun.fortress.compiler.NamingCzar
 import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.CompilationUnitIndex
@@ -344,9 +345,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* Whether the on-demand import i of the api index imports a functional or variable
      * whose name has the text name: once for the api, though several of its names have
      * that text, as a prefix and an infix operator do; and not where i's except clause
-     * lists the name (source-code.tex, "Import Statements"). */
+     * lists the name, or the type whose lifted coercion has it (source-code.tex, "Import
+     * Statements"). */
     private def importsOnDemand(index: CompilationUnitIndex, i: ImportStar, name: String): Boolean =
-      !toListFromImmutable(i.getExceptNames).exists(m => m.asInstanceOf[IdOrOp].getText.equals(name)) &&
+      !toListFromImmutable(i.getExceptNames).map(_.asInstanceOf[IdOrOp].getText).
+        exists(m => name == m || name == NamingCzar.LIFTED_COERCION_PREFIX + m) &&
       (toSet(index.functions.firstSet).exists(n => n.asInstanceOf[IdOrOp].getText.equals(name)) ||
        toSet(index.variables.keySet).exists(n => n.asInstanceOf[IdOrOp].getText.equals(name)))
 

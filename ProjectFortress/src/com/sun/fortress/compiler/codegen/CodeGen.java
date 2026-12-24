@@ -693,14 +693,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String sig) {
         int opcode;
         if (typeAnalyzer.typeCons(receiverType.getName()).ast() instanceof TraitDecl &&
-                !NamingCzar.fortressTypeIsSpecial(receiverType)) {
+                !NamingCzar.fortressTypeIsSpecial(receiverType, thisApi())) {
             opcode = INVOKEINTERFACE;
         } else {
             opcode = INVOKEVIRTUAL;
         }
         /* A payload object's methods are its class's, which descriptors do not name:
            they name its payload class.  The receiver was cast to it (castReceiver). */
-        String methodClass = NamingCzar.payloadObjectClass(receiverType);
+        String methodClass = NamingCzar.payloadObjectClass(receiverType, thisApi());
         if (methodClass == null)
             methodClass = NamingCzar.jvmTypeDesc(receiverType, thisApi(), Flatten.Role.CLASS);
         mv.visitMethodInsn(opcode, methodClass, methodName, sig);
@@ -8426,7 +8426,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             ty = typeAnalyzer.normalize(ty);
             /* A built-in number object is no singleton (forObjectDeclPrePass): its class has
                no field that holds a sole value, so its name is not compiled as a value. */
-            if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty) != null &&
+            if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty, thisApi()) != null &&
                 ((TraitType) ty).getName().getText().equals(id.getText()))
                 throw sayWhat(v, "Can't compile the number type " + id.getText() + " as a value yet");
             /* TODO if ty is an intersection type,
@@ -9175,7 +9175,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
        a payload object's class, where receiverType, the owner that intersectionMethodOwner
        found or the receiver's own type, is a payload object's; else that owner, if any. */
     private void castReceiver(TraitType owner, Type receiverType) {
-        String payloadObject = NamingCzar.payloadObjectClass(receiverType);
+        String payloadObject = NamingCzar.payloadObjectClass(receiverType, thisApi());
         if (payloadObject != null)
             mv.visitTypeInsn(CHECKCAST, payloadObject);
         else if (owner != null)
@@ -9939,7 +9939,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Option<Type> et = v.getInfo().getExprType();
         if (et.isNone()) return;
         Type t = withoutSelfType(et.unwrap());
-        if (!(t instanceof TraitType) || NamingCzar.payloadObjectClass(t) == null) return;
+        if (!(t instanceof TraitType) || NamingCzar.payloadObjectClass(t, thisApi()) == null) return;
         String[] conversion = NUMBER_CONVERSIONS.get(((TraitType) t).getName().getText());
         if (conversion == null) return;
         String payload = conversion[1];
