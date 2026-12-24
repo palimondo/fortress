@@ -36,3 +36,8 @@
 {"id": "5fc1ea23-391d", "file": "explorations/coordinator/HELD.md", "version": "012b2534cf52", "how": "read", "part": "from 57001 bytes"}
 {"id": "4f064bf5-7c53", "file": "explorations/coordinator/HELD.md", "version": "012b2534cf52", "how": "read", "part": "from 29001 bytes, filtered"}
 {"id": "f781677e-29ed", "file": "explorations/coordinator/climb-batch-workflow.md", "version": "4fd229bf0def", "how": "searched", "part": "12-12 109-109", "words": "disk"}
+{"id": "01ae036c-afa0", "file": "/tmp/claude-0/s/942566632896/scratchpad/two-studies-on-blocks.md", "how": "searched", "part": "17-17 25-25", "words": "20M\\|20 million\\|20,000,000\\|20000000"}
+{"id": "01ae036c-afa0", "file": "/tmp/claude-0/s/942566632896/scratchpad/one-reading-parallel-2.js", "how": "searched", "part": "3-3 101-101 119-119 139-139", "words": "20M\\|20 million\\|20,000,000\\|20000000"}
+{"id": "01ae036c-afa0", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/workflows/scripts/the-pilot-of-the-index-wf_0eeb95db-937.js", "how": "searched", "part": "8-8", "words": "two-studies-on-blocks"}
+{"id": "733ecc29-79d8", "file": "/tmp/claude-0/s/942566632896/scratchpad/two-studies-on-blocks.md", "how": "read", "part": "1-1500 bytes"}
+{"id": "733ecc29-79d8", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/workflows/scripts/the-pilot-of-the-index-wf_0eeb95db-937.js", "how": "searched", "part": "3-4 7-7 33-35 45-46", "words": "fable"}
