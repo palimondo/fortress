@@ -1627,13 +1627,13 @@ members.get(0) + "\n" +
             // skip parameters -- no 'this' for ordinary functions
 
             Type domain = oa.getDomainType(eff);
-            if (parameters.size() == 1 && NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS)
-                    && dispatchArgCount == 1) {
-                /* The member's one parameter is a tuple.  Its own method takes the
-                 * tuple's elements, one JVM parameter each, but this dispatch
-                 * method takes the tuple as one value: the arm tests that value as
-                 * the tuple, and the call below passes its elements
-                 * (CodeGen.pushTupleElements). */
+            if (parameters.size() == 1 && dispatchArgCount == 1 &&
+                    (NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS) || NodeUtil.isVoidType(domain))) {
+                /* The member's one parameter is a tuple, or ().  Its own method takes
+                 * the tuple's elements, one JVM parameter each, and none for (), but
+                 * this dispatch method takes one value: the arm tests that value as
+                 * the tuple, or as (), and the call below passes its elements
+                 * (CodeGen.pushTupleElements), or nothing. */
                 TupleType tt = (TupleType) domain;
                 if (atT != null) tt = (TupleType) atT.replaceIn(tt);
                 tuple_arms[i] = tt;
@@ -1642,7 +1642,8 @@ members.get(0) + "\n" +
             } else if (parameters.size() == 1 && domain instanceof TupleType) {
                 /* This dispatch method takes the tuple's elements: the arm tests
                  * each at its argument's local, as the call below loads it.  A lone
-                 * () or varargs parameter, which no role spreads, comes here too. */
+                 * varargs parameter, which no role spreads, comes here too, and a lone
+                 * () where this dispatch method takes no argument. */
                 element_arms[i] = true;
                 TupleType tt = (TupleType) oa.getDomainType(eff);
                 List<Type> tl = tt.getElements();
@@ -2058,7 +2059,8 @@ members.get(0) + "\n" +
                 loadThisForMethods(mv);
     
                 int loaded = f.tagF instanceof VarargsExpansion ?
-                    ((VarargsExpansion) f.tagF).plainCount() : f_type_structures.length;
+                    ((VarargsExpansion) f.tagF).plainCount() :
+                    tuple_arms[i] != null && tuple_arms[i].getElements().isEmpty() ? 0 : f_type_structures.length;
                 for (int j = 0; j < loaded; j++) {
                     // Load actual parameter
                     if (j != selfIndex()) {
