@@ -1,4 +1,4 @@
-(* The ways in which an object defines the abstract fields that it inherits: a value parameter, a field, a getter, a getter of a trait between, a field of a narrower type, a static argument, a settable field, a var field, a getter and a setter (basic/traits.tex, section "Abstract Field Declarations"). *)
+(* The ways in which an object defines the abstract fields that it inherits: a value parameter, a field, a getter, a getter of a trait between, a field of a narrower type, a static argument, a settable field, a var field, a field initialized with :=, a getter and a setter (basic/traits.tex, section "Abstract Field Declarations"). *)
 component AbstractFieldDefined
 export Executable
 
@@ -31,6 +31,9 @@ object Narrow(n: String, y: ZZ32) extends Mid end
 object AtInstance(v: ZZ32) extends G[\ZZ32\] end
 object Settable(settable z: ZZ32) extends W end
 object ByVar(var z: ZZ32) extends W end
+object ByInitializer extends W
+    z: ZZ32 := 9
+end
 object ByPair extends W
     var held: ZZ32 = 9
     getter z(): ZZ32 = held
@@ -56,6 +59,9 @@ run(): () = do
     v: W = ByVar(1)
     v.z := 8
     assert(v.z, 8, "a var field")
+    i: W = ByInitializer
+    i.z := 10
+    assert(i.z, 10, "a field initialized with :=")
     p: W = ByPair
     p.z := 11
     assert(p.z, 11, "a getter and a setter")

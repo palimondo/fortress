@@ -303,6 +303,14 @@ declaration, a singleton declaration, or an object expression
 A field declaration in an object declaration is syntactically identical to
 a top-level variable declaration (described in \secref{top-var-decls}),
 with the same meanings attached to the form of variable declarations.
+A field that is declared with the modifier \KWD{var} or initialized with
+`\EXP{\ASSIGN}' is mutable, and has an implicit setter method, as a field with
+the modifier \KWD{settable} does (\secref{abstract-fields}), also where it is
+\KWD{hidden}, unless there is an explicit setter declared in the enclosing
+object.
+\revision{revival-mutable-field-setter}{This sentence is new: by the team's rule
+of August 2008, a mutable field of an object is assigned through its setter
+from outside the object, as \EXP{\VAR{expr}.\VAR{id} \ASSIGN \VAR{value}}.}
 Additional modifiers apply to fields, as described in \secref{abstract-fields}.  Unlike with an abstract field in a trait declaration, an object declaration may declare a \KWD{hidden} field which is not \KWD{settable}.
 
 Each field declaration includes an \emph{initial-value} expression,

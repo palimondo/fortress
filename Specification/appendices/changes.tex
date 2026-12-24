@@ -7708,6 +7708,63 @@ if $\Ps_0 \strictsubtype \Qs_0$ and $\Ps \strictsubtype \Qs$.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The setter of a mutable field}
+\seclabel{revival-mutable-field-setter}
+
+\begin{description}
+\item[Affected sections] \secref{abstract-fields}; \secref{fields}.
+\item[Change] A field of an object that is declared with the modifier \KWD{var}
+or initialized with `\EXP{\ASSIGN}' has an implicit setter method, as a field
+with the modifier \KWD{settable} does, whether or not it is \KWD{hidden}, unless
+the object declares an explicit one.
+\secref{fields} states the rule, and \secref{abstract-fields} names it beside
+the modifier \KWD{settable}.
+The sentence that \KWD{var} without \KWD{settable} only affects implementations
+now speaks of an API, whose field declarations do not include \KWD{var}: an API
+declares the setter of such a field with the modifier \KWD{settable}.
+Each passage gains a box.
+\item[Rationale] This change does not follow from route~A.
+It follows the revival's rule that the team's later decision wins over its
+earlier one.
+The team gave a field initialized with `\EXP{\ASSIGN}', and one declared
+\KWD{var}, a setter in two commits of 18~August 2008, ``Fixed a bug recognizing
+settable fields without modifiers'' and ``Removed the atomic/var modifier from
+the generated getter/setter declarations'' (commits \texttt{3a9752908} and
+\texttt{56afbe7a1}), each with an assignment from outside the object added to
+\nolinkurl{ProjectFortress/tests/setterTest.fss}.
+The text came into the repository with the rest of the specification on
+6~November 2009 (commit \texttt{0f49d8698}), before the technical decisions made
+since the 1.0 release were written into it, as that commit's message says.
+A reversal to the original sentence would let only the object's own methods assign
+a field without \KWD{settable}; it would take the setter from such a field in both
+implementations, and give the modifier to each field that code outside its object
+assigns, in \library\ and in programs.
+\item[Effect] None on the implementations, which both follow the rule:
+\nolinkurl{ProjectFortress/tests/setterTest.fss} assigns both kinds of field
+from outside the object under the interpreter, and
+\nolinkurl{ProjectFortress/compiler_tests/AbstractFieldDefined.fss} on the
+compiled path.
+Departure: the compiled export check refuses an object whose field is declared
+\KWD{var} or initialized with `\EXP{\ASSIGN}' where its \apiN\ declares the field
+\KWD{settable}, though the field's implicit setter satisfies that declaration
+(\secref{export-statements}; row~NEW-F-1 of the revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/traits.tex},
+lines 598--600 and 611--613:
+\begin{quote}
+A field declaration with the modifier \KWD{settable} has an implicit
+setter method unless there is an explicit setter declared in the enclosing
+trait.
+\end{quote}
+\begin{quote}
+Because the \KWD{settable} modifier implies \KWD{var}, and
+the \KWD{var} modifier without \KWD{settable} only affects implementations,
+abstract field declarations do not include the \KWD{var} modifier.
+\end{quote}
+\nolinkurl{Specification-1.0-frozen/basic/objects.tex}, lines 275--278, whose two
+sentences are unchanged and enclose the new one.
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{The reach of the rule for an operator parameter's method}
 \seclabel{revival-opr-parameter-reach}
 
