@@ -753,3 +753,11 @@ The curator in chat, 2026-12-24, 10:40 UTC: "Note for after the compaction, we n
 ## The word clone, 2026-12-24
 
 - `SKILL.md`, the glossary and "The standing goal"; `references/delegating.md`, "Which tier runs what"; the text of `after-compaction.sh`; the hook, now `clone-question.sh`, and `clone-hook-stops.py`: the practice is called a clone, no longer a copy, and the prompt opens "You are a clone." The curator, 2026-12-24, about 12:28 UTC: "I think that would be a good nomenclature to stay with, unless there is a really big conflict with something in our project." There is none: no glossary defines the word, and a git clone is called so. "Copy" had been chosen on 2026-12-22 only in place of "fork", which the glossary has for a design question. The wording that the curator took at 12:1x UTC is otherwise unchanged. No cold read: one word.
+
+## The part on the workbench, 2026-12-24
+
+- `references/workbench.md`, a new part, with its line in `SKILL.md`, "The parts", and the pointer in `references/analysis.md`, "Finding out what happened". The curator, 2026-12-24, 13:15 UTC: "the workbench needs to have its own section … in the coordinator skill. Once we are done with it, but also this work in progress should go in, so that when we now do a clean, we are fine."
+- The three stages, about 12:42 UTC: "a mechanical scripted transformation, a filtered lens on top of the transcript file. And we are just caching it on disk", and "tools that are post-processing it and saving their results in structured files we call lenses. And then we are building scripts tooling that connect those together to useful outputs".
+- The folders and names, about 12:22 UTC; the twelve digits, 11:42; the transcript's own fields and the relevant subset, about 12:36 and 12:51; trial and permanent, and scripts in the hook, models not, about 12:30. That a model's lens is decided on soon is the coordinator's.
+- "A study": the pilot on known places and tuned efforts, 09:21; cheap readers side by side, 08:47 and 08:51. That a study ends in a change is the coordinator's reading of 08:39 and 08:45.
+- "Where it stands" is state, against the rule that state stands in the boot note, at the curator's word above. It goes when the work is done.

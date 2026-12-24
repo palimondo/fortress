@@ -311,4 +311,5 @@ To read FACTS whole is to read every entry's opening, as step 1 does. Never read
 - `references/record.md`: before you edit FACTS, POSITIONS, INDEX, `FACTS-history.md` or `POSITIONS-history.md`.
 - `references/skill-rewrite.md`: when a skill is to change.
 - `references/analysis.md`: to measure the work, or find out what happened.
+- `references/workbench.md`: before you plan a study of how you work, build or change a lens over the conversation, or work on the project's memory.
 - `references/sources.md`: each rule's source, for maintenance only.
