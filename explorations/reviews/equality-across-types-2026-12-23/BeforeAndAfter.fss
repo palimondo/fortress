@@ -1,0 +1,26 @@
+(* What was right before 7 November or before 23 December 2026: the note beside this folder, section 3, says what each library answers. *)
+component BeforeAndAfter
+import List.{...}
+export Executable
+euclid[\I extends Integral[\I\]\](a: I, b: I): I = if b = 0 then a else euclid(b, a REM b) end
+seven[\T\](a: T): Boolean = a = 7
+tenth[\T\](a: T): Boolean = a = 0.1
+which[\I extends Integral[\I\]\](b: I): String =
+    case b of
+        0 => "zero"
+        else => "other"
+    end
+count(xs: List[\Any\], k: Any): ZZ32 = |<|[\Any\] x | x <- xs, x = k |>|
+run(): () = do
+    n: ZZ64 = 3; x: RR64 = 3.0; i: ZZ32 = 3; f: RR32 = 0.1; z: ZZ64 = 0
+    n12: ZZ64 = 12; n18: ZZ64 = 18; i12: ZZ32 = 12; i18: ZZ32 = 18
+    q: QQ = 1/0; r: QQ = -1/0; inf: RR64 = 1.0/0.0; u: QQ = 0/0; nan: RR64 = 0.0/0.0
+    third: QQ = 1/3; e: QQ = 1/256; d: RR64 = 0.00390625
+    println("1 pairs: n = x " (n = x) ", 1/256 = its RR64 " (e = d) ", 1/3 = 1/3.asRR64 " (third = third.asRR64))
+    println("2 euclid " euclid[\ZZ64\](n12, n18) " " euclid[\ZZ32\](i12, i18) ", case b of 0: " which[\ZZ64\](z))
+    println("3 infinities: 1/0 = inf " (q = inf) ", inf = 1/0 " (inf = q) ", -1/0 = -inf " (r = -inf) ", written " (q.asRR64 = inf) "; 0/0 = NaN " (u = nan))
+    println("4 0.1: f = 0.1 " (f = 0.1) ", by a type parameter " tenth(f))
+    m: List[\Any\] = <|[\Any\] n, x, "3", i |>
+    println("5 count " count(m, i) " " count(m, n) " " count(m, x))
+end
+end
