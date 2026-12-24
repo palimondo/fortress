@@ -950,8 +950,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * other's parameter types, where one holds them, its parameter's type
      * being a type parameter that a tuple type may instantiate; where none
      * does, the two domains do not meet.  Two top-level functions without
-     * static parameters of different numbers of parameters are read across
-     * their lengths (acrossLengths).
+     * static parameters of different numbers of parameters, neither a varargs
+     * one, are read across their lengths (acrossLengths).
      * The reading names the rule that refuses the pair, or says that the
      * pair is not read on its declared domains.
      */
@@ -965,7 +965,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         }
         if (topLevelFunction(o1) && topLevelFunction(o2) && !(f1 instanceof GenericFunctionOrMethod)
             && !(f2 instanceof GenericFunctionOrMethod) && o1.getParams().size() != o2.getParams().size()) {
-            return acrossLengths(o1, o2, all, false);
+            List<FType> d1 = f1.getNormalizedDomain();
+            List<FType> d2 = f2.getNormalizedDomain();
+            return hasRest(d1) || hasRest(d2) ? DomainReading.NOT_READ : acrossLengths(o1, d1, o2, d2, all, false);
         }
         if (ownGeneric(f1) && traitMethod(f2)) return traitMethodPairValid(o1, o2, all, false);
         if (ownGeneric(f2) && traitMethod(f1)) return traitMethodPairValid(o2, o1, all, true);
@@ -1390,9 +1392,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * both holds their overlap (genericMeetCovered, methodOverlapCovered),
      * and otherwise refused (the Meet Rule).  Two dotted methods without
      * static parameters of different numbers of parameters are read across
-     * their lengths (acrossLengths).  A generic method beside one without
-     * static parameters, two generic methods' instances of different numbers
-     * of parameters, and a pair with a varargs parameter, are not read.
+     * their lengths (acrossLengths), but where one has no parameters.  A
+     * generic method beside one without static parameters, two generic
+     * methods' instances of different numbers of parameters, and a pair with
+     * a varargs parameter (refuseExpansionsAcrossLengths), are not read here.
      */
     static private DomainReading methodPairValid(Overload o1, Overload o2, Collection<Overload> all) {
         SingleFcn f = o1.getFn();
@@ -1403,7 +1406,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         boolean generic = DottedMethodApplication.isSymbolicInstance(f);
         if (generic != DottedMethodApplication.isSymbolicInstance(g)) return DomainReading.NOT_READ;
         if (!generic && !(plainDottedMethod(f) && plainDottedMethod(g))) return DomainReading.NOT_READ;
-        if (d1.size() != d2.size()) return generic ? DomainReading.NOT_READ : acrossLengths(o1, o2, all, true);
+        if (d1.size() != d2.size()) {
+            /* The desugarer makes a field's getter val() and setter val(x: T) methods, which walk cannot tell
+               from two others: a method of no parameters is not read beside one of one parameter. */
+            return generic || d1.isEmpty() || d2.isEmpty() ? DomainReading.NOT_READ
+                   : acrossLengths(o1, d1, o2, d2, all, true);
+        }
         try {
             FType r1 = Overload.MethodOverload.receiver((MethodClosure) f);
             FType r2 = Overload.MethodOverload.receiver((MethodClosure) g);
@@ -1429,27 +1437,25 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
-     * Two declarations without static parameters f and g, neither with a
-     * varargs parameter, one of one parameter and the other of more, read as
-     * a call reads them (atCall), with their receivers where receivers: the
-     * one parameter takes a call's arguments as one tuple, so the other's
-     * declared domain lies inside its own where the tuple of the other's
-     * parameter types lies below its parameter type, and the Return Type
-     * Rule then reads the pair.  Where neither lies inside the other, two
-     * dotted methods meet where the one parameter's type may hold a tuple
+     * Two declarations without static parameters, o1 of the parameter types
+     * d1 and o2 of d2, a varargs declaration's its expansion to some number
+     * of arguments (expandedTo), one of one parameter and the other of none
+     * or of more, read as a call reads them (atCall), with their receivers
+     * where receivers: the one parameter takes a call's arguments as one
+     * tuple, () where there are none, so the other's declared domain lies
+     * inside its own where the tuple of the other's parameter types lies
+     * below its parameter type, and the Return Type Rule then reads the
+     * pair.  Where neither lies inside the other, two dotted methods meet where the one parameter's type may hold a tuple
      * (mayHoldTuples), as Any or a static parameter bounded by Any read over
      * every instance does, and the pair is refused by the Meet Rule, but
      * where the type is Any and methods of all hold the overlap, the other's
      * parameter types (methodOverlapCovered); any other such pair is not read.
      */
-    static private DomainReading acrossLengths(Overload o1, Overload o2, Collection<Overload> all, boolean receivers) {
+    static private DomainReading acrossLengths(Overload o1, List<FType> d1, Overload o2, List<FType> d2,
+                                               Collection<Overload> all, boolean receivers) {
+        if (d1.size() == d2.size() || d1.size() != 1 && d2.size() != 1) return DomainReading.NOT_READ;
         SingleFcn f = o1.getFn();
         SingleFcn g = o2.getFn();
-        List<FType> d1 = f.getNormalizedDomain();
-        List<FType> d2 = g.getNormalizedDomain();
-        if (hasRest(d1) || hasRest(d2) || d1.size() == d2.size() || Math.min(d1.size(), d2.size()) != 1) {
-            return DomainReading.NOT_READ;
-        }
         try {
             FType t1 = FTypeTuple.make(atCall(f, f, d1.size(), receivers));
             FType t2 = FTypeTuple.make(atCall(g, g, d2.size(), receivers));
@@ -1461,8 +1467,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
             FType single = (d1.size() == 1 ? d1 : d2).get(0);
             if (!receivers || !mayHoldTuples(single)) return DomainReading.NOT_READ;
-            List<FType> several = d1.size() == 1 ? d2 : d1;
-            return single == FTypeTop.ONLY && methodOverlapCovered(o1, several, o2, several, all) ? DomainReading.VALID
+            List<FType> other = d1.size() == 1 ? d2 : d1;
+            return single == FTypeTop.ONLY && methodOverlapCovered(o1, other, o2, other, all) ? DomainReading.VALID
                    : DomainReading.MEET;
         }
         catch (FortressException ex) {
