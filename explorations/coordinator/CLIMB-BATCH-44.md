@@ -23,7 +23,7 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 - **The interpreter's check at load** accepts one valid program that it refuses today, and refuses two that it accepts. `override` with a parameter of type `Any` works on both paths.
 - **Your own type may be named `Character`, `FlatString` or `Boolean`.** Today such a program dies compiled.
 - **The check of what a file promises to others** finds three mistakes that it misses today, and its error names only what is missing. A file whose two interfaces share a part is no longer refused.
-- **The library** divides a `ZZ32` by a `ZZ64` with `DIVREM`, and compares a `ZZ32` with a fraction in both orders.
+- **The library** divides a `ZZ32` by a `ZZ64` with `DIVREM`, compares a `ZZ32` with a fraction in both orders, and finds two numbers equal when their values are (item 4 below).
 - **Small ones.** The first array of a new length makes fewer classes. A class that fails to load gives its own error at the second request too. A second program that uses a grammar compiles.
 
 **Decided without you.** Each stands as written unless you turn it round. One word is enough, also after the landing.
@@ -31,7 +31,7 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 1. **The caches take the team's design,** the store. It gains the two things that our own repair had and the store lacked: a class file that was written over is noticed, and the result of a `typecheck` is kept. All else of our repair is in the store already. That follows your word of 17:15 UTC on 23 December: "continue the Teams work".
 2. **A program that was linked keeps the library that it was linked with,** until it is linked or compiled again. The team wrote it so for a linked component: "not corrupted by actions on other components". After a plain `compile`, `run` takes the newest library, as today.
 3. **`n SEQV 7` is `true`** for a `ZZ64` 7, by your rule that a number written beside a value takes the value's type. It has one ugly side: your own function of two `Any` parameters that prints, called as `show(x, 7)` with an `RR64` `x`, now prints `7.0` and not `7`. No program that we have does this. `print` and `format` stay as they are, by an exception to the letter of your rule: at a parameter that takes any number of values, as `format`'s `Any...`, each value stands by itself, so a number written there keeps its default type. Without the exception `format("loss %f after %d steps", x, 7)` stops, since its 7 becomes `7.0`.
-4. **`=` between two numbers that no type can hold together is not in this batch,** unless you say so before the second run starts. I had chosen to compare their exact values, and you opened the question again at 23:00 UTC on 23 December. Until you decide, the `ZZ64` 3 and the `RR64` 3.0 stay unequal, with no warning.
+4. **`=` between two numbers that no type can hold together says whether they are the same number, exactly:** the `ZZ64` 3 equals the `RR64` 3.0, where today the answer is `false`, and 2^53 + 1 does not equal the float 2^53. This is what the second Fable review recommends, and you asked me to take its answer as the default. `n < x` and `n + x` stay errors, as today, until you write the conversion.
 5. **A program that the specification calls wrong is refused from now on,** also where it happens to run today. Section 2 lists 15 kinds, one of them a limit of our compiler and no fault of the program. If such a refusal hits the library, a team test or a demo, the program is respelled only where its right form is plain. Else the step stays out, and you read about it. No line of microGPT is changed for it.
 6. **Two interfaces may both declare an `area`,** if two functions of the component serve them. One function that serves both is refused. The team wrote into the specification's notes in November 2009: "A definition in a component must not match more than one declaration in exported APIs." It built that check, and the check works for types alone. I apply its word, the definition, to functions too.
 7. **The checker's target of one second is reached where one process compiles many programs, and not in a fresh one.** There a check of `RationalTest` takes 0.9 seconds; in a fresh process it takes 3 to 4, and about 2.5 of them are Java warming up. What is there lands, and the rest is planned later. It does not wait for the benchmark suite.
@@ -48,6 +48,7 @@ One batch in two runs. The first lands four finished pieces. The second lands te
 
 - `=` on tuples of any length, which you want designed first. Tuples of four and more stay as they are.
 - Whether a program may use a name that the library also has, such as a local `even` or a function named as an imported constant. That needs your judgement.
+- `<`, `>` and their kin between two such numbers. They should answer exactly too, and need a small design first.
 - Your own whole-number type as a shift count or an exponent, `x^k`. It needs a judgement first: what the library's closed trait of whole numbers, `AnyIntegral`, should promise (your P-44).
 - A check, when a program runs, that its parts still fit the library. Until it is there, the build goes on emptying the caches' folders.
 - A sum over a number type of your own; operators as parameters in the interpreter; the interpreter's half of a getter's type.
@@ -80,7 +81,7 @@ Each stops at an open place and at a report that is not on `main`. With `--open`
 | 2 | W | `rung-walk-load-check-override-any` | Walk's load check over expansions, no parameters and varargs, and override at Any on both paths | 4 | 150 |
 | 2 | M | `rung-own-type-beside-runtime-class` | A program's own type named as a run-time class, and a size named twice | 4 | 110 |
 | 2 | E | `rung-export-check-two-apis-where` | The export check: two apis satisfied by one function, one api's errors in another's, and where clauses | 4 | 100 |
-| 2 | B | `rung-library-integers-order-of-operands` | The library's integers and fractions in either order, a numeral beside a value at Any, and owed tests | 4 | 140 |
+| 2 | B | `rung-library-integers-order-of-operands` | The library's integers and fractions in either order, a numeral beside a value at Any, equality by value, and owed tests | 4 | 140 |
 | 2 | K | `rung-loader-first-error-array-witness` | A failed class's first error, the array factories' witness without a length, and a grammar's cached parentheses | 6 | 100 |
 
 The other fields: C, J and D say `finishedPatch: true`, and J `landsOnlyWith: ['C']`. No rung writes state, brings a step into the gate, declares a checker count or a crash, or has the stage as its test. No program is known to leave the list of the gate's step 7. A section's paragraph "Points to report" becomes the list of that name, one point for each sentence.
@@ -140,7 +141,7 @@ This run is climb batch 44, run 2 of the record CLIMB-BATCH-44.md: ten repairs o
 **For the gather.** The record's section "How the rungs meet" says who edits what in each shared file. Among the finished patches git stops at one place, `CodeGen.methodCall`, between G and M: explorations/coordinator/evidence/climb-batch-44-run-2-patches/gather/methodCall-g-m.txt has the lines that take the place of both sides. On the merged tree run these programs, each where two or more rungs meet. Their folders are explorations/coordinator/evidence/climb-batch-44-run-2-patches/programs/ and explorations/perf-probes/batch-44-trials/programs/.
 
 - On both paths, compiled against the one library: `MeetTuplesAndNumerals` (A, B), `MeetReceiverAndNumerals` (G, B), `MeetOneCallTwice` (B on run 1's checker), `MeetOverrideAndReceiver` (G, W), `MeetOwnTypesAndRest` (M, W, G, B, K, A). The last two have run compiled alone so far, since they need the interpreter's half of W.
-- Compiled against the one library: `OwnNameAndZero` (M, G).
+- Compiled against the one library: `MeetEqualityByValue` (B, A, G, K); `OwnNameAndZero` (M, G).
 - On both paths: `OverrideAnyOwnType` (P, W), a call at the object's own type that hands a written pair to a parameter of type `Any`. Neither rung alone can run it compiled.
 - Compiled, and still to be written: `v.m((1, 2))` for a `v` of a type parameter whose bound declares `m(x: Any)` (P, G).
 
@@ -157,12 +158,12 @@ Where they meet without a conflict, which only runs can show, is the rehearsal's
 - `DeclarationChoice.scala`, `Numerals.java`, `NonPrimitive.java`: B alone. `OverloadedFunction.java`: B at the choice of a numeral's type at a call; W at the load check.
 - `OverloadingChecker.scala`: F beside `checkSetters`; W in the loop of `checkOverloading`. `ExprDisambiguator.scala`: F at the scope of a trait's body; M at `checkForShadowingType`. `AbstractMethodChecker.scala`: F alone. `ExportChecker.scala`: E alone.
 - `Naming.java`: Z. `NamingCzar.java`: M. `InstantiatingClassloader.java`, `NodeReflection.java`, `CodeGenMethodVisitor.java`, `FException.java`: K.
-- `FortressLibrary.fss`: B at the integer types and at `QQ`; K at `array1` and `array2`.
+- `FortressLibrary.fss`: B at the integer types, at `QQ` and at the general `=` with its helpers; K at `array1` and `array2`.
 - `Library/String.fsi`: B. `Specification/appendices/changes.tex`: A, F and B, each at entries of its own. `Specification/basic/inference.tex`: A; `conversions-coercions.tex` and `expressions/literals.tex` beside it: B.
 
 What run 1 has moved under them: the choice of a call's declaration is in `DeclarationChoice.scala` after D, and `Functionals.scala` is some 560 lines shorter; `tupleJoin`, the case of a reference, `outOfRangeAt`, `isAbstractMethod` and the case of two instances in `TypeAnalyzer` stand as they were. J has emptied the variance checker's errors (R-1607), mended a folder's name in a class (R-1668), and given the lists that the overloading checks read the order of the declarations, so none of this is in run 2.
 
-**The finished patches of run 2 ran together on 23 December,** all on one tree above run 1's, with both libraries built: nothing that one does hurts another (explorations/coordinator/evidence/climb-batch-44-run-2-patches/README.md, "What they do to each other" and "What ran"). Late that day each rung's patches applied alone, in the order that its section gives, on the merged heads of run 1's three rungs, C at `2c9f936ae8`, J at `aeb4e6904c` and D at `64e4ebcee1`; all together they stop at the one place above.
+**The finished patches of run 2 ran together on 23 December,** all on one tree above run 1's, with both libraries built: nothing that one does hurts another (explorations/coordinator/evidence/climb-batch-44-run-2-patches/README.md, "What they do to each other" and "What ran"). On 24 December each rung's patches, with B's `infinities.patch` last among its three, applied alone on the tree that run 1's gather had committed (`a753eff0a0`), in the order that its section gives; all together they stop at the one place above.
 
 The gather's paragraph in the run's intro, above, has the programs that it runs on the merged tree, each where two or more rungs' changes stand in one call or one expression.
 
@@ -178,6 +179,7 @@ The draft called a repair known where a run shows its cause and the place is nam
 | K3, the array factories' witness | a finished patch, tried on both paths, and again on run 1's tree | none |
 | A6, the type of a `typecase` clause's variable | a finished pair of patches, made and tried on run 1's tree | none |
 | B3, a numeral beside a value at `Any` | a finished patch, fitted to run 1's tree and tried there | none |
+| B4, `=` by the exact value | two finished patches, tried on run 1's tree on both paths; with the second, the infinities, only `FortressLibrary` of the fourteen components was compiled again | none; the suites, the count and microGPT are the gate's |
 | K5, a grammar's cached parentheses | tried by climb batch 41 | none |
 | all others, W4 under the interpreter among them | read, each a few lines at a place that a run points to | none: the rung's own test is the trial |
 
@@ -206,17 +208,13 @@ On 23 December at 21:30 UTC, at `5f8704a944`, after the rehearsal and the Fable 
 ### Between the two runs
 
 1. Run 1 landed and pushed. Its record landing need not have ended.
-2. This record's sections of run 2 were read late on 23 December against the heads of run 1's three rungs, with their reports, and their line numbers are of those heads merged. No report sends anything to a rung of run 2: what the three left goes to new rows, for the next planning. Read once more only what the skeptics, the judges and the gather of run 1 changed after them, and what its review routes to one of these rungs.
+2. This record's sections of run 2 were read against the reports of run 1's three rungs and their skeptics, and against the tree that its gather had committed (`a753eff0a0`); their line numbers are of that tree. No report sends anything to a rung of run 2: what the three left goes to new rows, for the next planning. Read once more only what the judges, the gate's repairs and the review of run 1 change after it, and what the review routes to one of these rungs.
 3. The skill's sentences that run 1 makes false, before any worker of run 2 reads them. The `record.md` of the rungs C and J lists each with its place and what holds now ("For the skill", "Rules for the skills").
 4. The finished patches of run 2 tried on the landed tree: `bash explorations/compile-ladder/plan-44/manifest/try-patches.sh`, a few seconds. Each rung's have to apply alone; together they stop at the one place that the gather knows.
 5. A new base build on the landed tree, and the generator's block for run 2.
 6. The disk. The script asks for 19 GB free for ten rungs. The worktrees of what has landed by then go first: those of the caches, of the checker's probe, of the last step, of the rehearsal and of climb batch 43.
 
-**Rung B's fourth step,** `=` by the exact value, is in this run only at the curator's word: they opened the question again at 23:00 UTC on 23 December (review-queue item 714). The record stands without it. One command brings in every place that names it, here and in `lists44.py`; then the generator runs again:
-
-    git apply explorations/compile-ladder/plan-44/manifest/equals-by-value.patch
-
-Without a word when run 1 has landed, run 2 starts without the step, and the step goes on PLAN's list for the next planning. No other step needs it.
+**Rung B's fourth step,** `=` by the exact value, is in this run by the curator's word of about 00:30 UTC on 24 December, to take the default of the second Fable review ("take its new default"; `HELD.md`; review-queue item 714). It is commits of its own, so it can be taken back alone.
 
 ### The gate, and what it should show
 
@@ -226,20 +224,20 @@ Without a word when run 1 has landed, run 2 starts without the step, and the ste
 - Step 7 runs by J's driver, about 15 minutes. A line `SLOW` is new: it names a compile of more than 60 seconds. None is expected: `RationalTest`, which stood at 34, compiled in 7 on the rehearsal's tree.
 - The incremental library equals the one from nothing.
 
-**Run 2** against run 1's. The tests grow. An expected failure that is promoted under a compiled folder may take its companion `...Link.test` with it, so a class can count one test less than before; the rung's report names the test that holds the assertion now, and the gate's judge reads it there. Step 7's list gains the programs that the rungs add, `tests/ArrayElementAlgebra.fss` among them. No program leaves it. `compiler_tests/XXXTupleClauseSpreadRungG` becomes a plain test by A. A new row of the checker's count is most likely F's or A's refusal at a declaration of the library, and then that step should not have been on the branch.
+**Run 2** against run 1's. The tests grow. An expected failure that is promoted under a compiled folder may take its companion `...Link.test` with it, so a class can count one test less than before; the rung's report names the test that holds the assertion now, and the gate's judge reads it there. Step 7's list gains the programs that the rungs add, `tests/ArrayElementAlgebra.fss` among them. No program leaves it. `compiler_tests/XXXTupleClauseSpreadRungG` becomes a plain test by A. B's fourth step gives the library's general `=` a longer body, and nobody has timed it: compare the seconds of microGPT's quick checks with run 1's. A new row of the checker's count is most likely F's or A's refusal at a declaration of the library, and then that step should not have been on the branch.
 
 ### After the landings
 
 - `rungs.csv`: the phases of the table above.
 - The class check, `explorations/coordinator/tools/link-check/`, is on `main` since 23 December (`1b3822fadd`). The coordinator runs it over the jars that run 1's gate kept, by its README, "What a batch's gate keeps", and adds it to the gate's steps, report only. After run 2 it runs again, and the lines of its `known.tsv` for R-1603 and R-1495 go: what they covered has to be gone.
 - P-150 takes its exception: one step of the gate keeps one JVM for its compiles (the curator, 16:4x UTC on 23 December).
-- Rows, FACTS and POSITIONS as each rung's `record.md` says. Review-queue item 713 closes. PLAN loses the batch's two lines under phase 6, and its list for the next planning what landed, each entry that names climb batch 44 or 44b: "A pair or `()` at a parameter of type `Any`", R-1495, the first half of "The disk caches" and of "The checker's speed", and items 1, 2, 4, 5 and 14 of climb batch 43's list.
-- The skill's `references/revival-changes.md` takes B's answer to `n SEQV 7`.
+- Rows, FACTS and POSITIONS as each rung's `record.md` says. Review-queue items 713 and 714 close. PLAN loses the batch's two lines under phase 6, and its list for the next planning what landed, each entry that names climb batch 44 or 44b: "A pair or `()` at a parameter of type `Any`", R-1495, the first half of "The disk caches" and of "The checker's speed", and items 1, 2, 4, 5, 13 and 14 of climb batch 43's list.
+- The skill's `references/revival-changes.md` takes B's two answers: the point on `n SEQV 7`, and the paragraph on each number type's own `=`.
 - The places that still empty a caches folder go one by one, now that the store tells a stale entry (P-211), but for the build's own: those wait for the check at `run` (PLAN's list for the next planning). The list is in `reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md`, section 6.
 
 ## 3. The rungs
 
-Run 1 holds C, J and D, run 2 the ten from P to K. The paths of Java and Scala files are under `ProjectFortress/src/com/sun/fortress/`. Line numbers in run 2's sections are of the merged heads of run 1's three rungs, read late on 23 December; where the landed tree differs, find the place by the name that the section gives. Each defect of run 2 was looked for again on 23 December on main's code before run 1: by a run of its program, by its expected failure in the last landed gate, or in the code, where a section says that something is read.
+Run 1 holds C, J and D, run 2 the ten from P to K. The paths of Java and Scala files are under `ProjectFortress/src/com/sun/fortress/`. Line numbers in run 2's sections are of the tree that run 1's gather had committed, `a753eff0a0`; where the landed tree differs, find the place by the name that the section gives. Each defect of run 2 was looked for again on 23 December on main's code before run 1: by a run of its program, by its expected failure in the last landed gate, or in the code, where a section says that something is read.
 
 ### C. The disk caches as the team's store of components, by nine patches
 
@@ -504,23 +502,26 @@ The sentences. `Specification/basic/components/intro.tex:41`: "A definition in a
 
 **Rows.** Closes 1605, 1606, 1656 and 1657.
 
-### B. The library's integers and fractions in either order, a numeral beside a value at Any, and owed tests
+### B. The library's integers and fractions in either order, a numeral beside a value at Any, equality by value, and owed tests
 
 **Wrong today.**
 
 1. `i DIVREM n` for `i: ZZ32` and `n: ZZ64` is refused on both paths, and so are `DIVMOD` and `DIVIDES`, where `n DIVREM i` and `i DIV n` answer (R-1681).
 2. `z CMP q` for a `ZZ32` and a `QQ` is refused, where `q CMP z` and `z < q` answer (R-1654).
 3. `n SEQV 7` is `false` for a `ZZ64` 7, since the 7 is read as a `ZZ32`.
+4. `n = x` for the `ZZ64` 3 and the `RR64` 3.0 is `false` with no warning, on both paths, and so for each of the ten pairs of number types that no type holds. No conversion fits, so the library's general `=` answers, and it says `a SEQV b`. Compiled, a number whose static type hides it meets the same answer: `b = 0` for a zero `ZZ64` or `ZZ32` in code over `I extends Integral[\I\]`, so that a generic Euclid divides by zero, and `a = 7` for a `ZZ64` 7 held at `Any`, `Number` or a type parameter. The interpreter is right there. The change of 23 December took these compiled answers away (`82a6177fb4`; explorations/reviews/equality-across-types-2026-12-23.md, section 3).
 
-**Right after.** 1 and 2 answer by value, in either order. In 3 the 7 is a `ZZ64`, and the answer is `true`.
+**Right after.** 1 and 2 answer by value, in either order. In 3 the 7 is a `ZZ64`, and the answer is `true`. In 4 two numbers of the library's types are equal when their exact values are, whatever their types and however they are held: the `ZZ64` 3 equals the `RR64` 3.0, and the `ZZ64` 2^53 + 1 does not equal the `RR64` 2^53. An infinity of `QQ` equals the float's infinity of its sign, and a NaN equals nothing. Any other two values compare by `SEQV`, as before, unless their type declares an `=`; so does a program's own number type beside another type. No conversion is added: `n + x` and `n < x` stay refused.
 
-**What settles them.** 1: the specification's `ZZ` declares `opr DIVREM(self, other: ZZ)` for itself (`Specification/basic-lib/basic-integers.tex:306`), and every integer type but one converts into a wider one (P-74). 2: the specification's `QQ` declares `opr CMP(self, other: QQ): Comparison` (`Specification/basic-lib/numbers.tex:417`). 3: the curator's rule, "when numerals are being operated in pairs with known types, they must always take the left side's type" (11:54 UTC on 22 December; P-173); the coordinator told them on 23 December at 02:51 UTC that it makes `n SEQV 7` `true`, with no exception.
+**What settles them.** 1: the specification's `ZZ` declares `opr DIVREM(self, other: ZZ)` for itself (`Specification/basic-lib/basic-integers.tex:306`), and every integer type but one converts into a wider one (P-74). 2: the specification's `QQ` declares `opr CMP(self, other: QQ): Comparison` (`Specification/basic-lib/numbers.tex:417`). 3: the curator's rule, "when numerals are being operated in pairs with known types, they must always take the left side's type" (11:54 UTC on 22 December; P-173); the coordinator told them on 23 December at 02:51 UTC that it makes `n SEQV 7` `true`, with no exception. 4: the curator took the default of the second Fable review at about 00:30 UTC on 24 December (review-queue item 714). `=` on numbers always asked whether they are the same number, in the specification's number chapters and in the interpreter's library; `false` was never decided, it followed from the change of 7 November. Every implicit conversion is exact (P-74), so the comparison is. And both paths must give one answer (P-209). The study: explorations/reviews/equality-across-types-2026-12-23.md, sections 1, 3 and 9; the review: explorations/reviews/equality-across-types-2026-12-23/evidence/fable-review-2.md. To refuse such a comparison is another question, and nothing here prevents it.
 
 **What is known.** 1: the three stand once, in `Integral` (`Library/FortressLibrary.fss:799-805`), whose `self` is the trait, into which no integer converts. Each integer type declares `MINNUM` and `floorAverage` at its own type for the same reason, the way that climb batch 42d's judge chose. 2: `QQ` inherits the `CMP` of a trait, with the same fault; its own has the trait's body.
 
 3: a finished patch, fitted to run 1's tree and tried there: explorations/coordinator/evidence/climb-batch-44-run-2-patches/B/7-any-is-one-type.patch. Its reasons and its two limits are in explorations/perf-probes/generic-equals/REPORT.md, section 15.1. One limit departs from the letter of the curator's rule, and the first page tells them: the arguments of a varargs parameter, as `format`'s `Any...`, each stand by themselves. Its hunks for the checker stand in `DeclarationChoice.scala`, where run 1 has moved `atOneType` and its caller. What the new clause reads, the value's type, the parameter's type and whether that is a varargs one, is in the key of a kept answer already, so the key does not change. The specification: the first two passages of the report's section 15.5, and the sentence of `Specification/appendices/changes.tex:7870` that says `false` for this very case, which that section does not list.
 
-**The tests.** Promoted: `tests/XXXDivRemNarrowerIntegerFirstWalk`, `tests/XXXRationalCmpIntegerFirst`, both compiled by the gate's last step too. 3: the patch holds its own; put its test files on first, alone, for the failing run (`git apply --include`). Then the tests that climb batch 43 owes, each of which holds an answer that no gated test holds today:
+4: two finished patches, after 3: explorations/coordinator/evidence/climb-batch-44-run-2-patches/B/8-equals-by-value.patch, the body of the general `=` with three private helpers, and `debugText` made private; then explorations/reviews/equality-across-types-2026-12-23/infinities.patch, which gives an infinity its value in `QQ`, 1/0 or -1/0. Both ran on both paths. `tests/XXXNumeralBesideAnyWalk.fss` then holds what stays of the accepted difference between the paths (the end of section 15.2 of the report). The specification: the last two passages of section 15.5, which stand at `changes.tex:3137-3140` and `:5941-5945` today. In the first, "A NaN or an infinity equals no number of an exact type" is false with the second patch: it becomes that a NaN equals nothing, and an infinity only the infinity of its sign. The sentence before the second, on `a = 0`, becomes false with it, and changes too.
+
+**The tests.** Promoted: `tests/XXXDivRemNarrowerIntegerFirstWalk`, `tests/XXXRationalCmpIntegerFirst`, both compiled by the gate's last step too. 3 and 4: each patch holds its own; put its test files on first, alone, for the failing run (`git apply --include`). 4 gets two groups of assertions more, in `tests/NumberMixedEqualityWalk.fss`, which the interpreter's suite runs and the gate's last step runs compiled: the generic Euclid at `ZZ`, `ZZ64` and `ZZ32`, which answers 6 at each (explorations/reviews/equality-across-types-2026-12-23/EuclidAnyInteger.fss, which prints and asserts nothing); and numbers held at a type parameter, unbounded, under `Number` and under `Integral`, beside a numeral and beside a `ZZ32`, in both orders, at equal and at other values, with `=/=` (explorations/reviews/equality-across-types-2026-12-23/HiddenNumbers.fss, the same; the patch has `Any` and `Number` already). See both fail compiled on the old code. Then the tests that climb batch 43 owes, each of which holds an answer that no gated test holds today:
 
 - A compiled test of `m(1, 2)` for `m[\U\](x: U): String` beside `m(a: ZZ32, b: ZZ32): String`, which prints the second's answer (R-1547), and of `3037000500 + j`.
 - `tests/InferCoercionRungK.fss:21`: `T extends { Number, AdditiveGroup[\T\] }`, so that it compiles (R-1676). `Library/String.fsi` declares the getter `avFlat(): RR32` of `StringStats`, which its component has and the team's test reads; `one_library_tests/XXXOneLibraryStringStatsAvFlat` is promoted (R-1677).
@@ -529,13 +530,13 @@ The sentences. `Specification/basic/components/intro.tex:41`: "A definition in a
 - The three shifts of an `NN64` by a written numeral that stop `tests/NativeHelperShiftPowerWalk.fss` and `tests/WrapOperatorsRungD.fss` compiled (R-1277) go into a program of their own, so that the two files join the gate's last step.
 - The team's `tests/XXXtypeParamShadowing.fss` is refused since climb batch 42d, as its text asks. It loses the `XXX` and gets a `.test` with the refusal's words.
 
-**Not in this rung.** `=` on tuples of more than three (R-923). The curator wants it for any length, which needs a design. And `=` between two numbers that no type can hold, as the `ZZ64` 3 and the `RR64` 3.0, which the curator has in hand (review-queue item 714): it stays as it is.
+**Not in this rung.** `=` on tuples of more than three (R-923). The curator wants it for any length, which needs a design. `<` and its kin between two numbers that no type holds, and the compiled `case` that needs the general `=` (R-1690): both are on PLAN's list for the next planning. R-1541, which 4 hides at a `ZZ32` in generic code and does not repair.
 
-**Points to report.** Each program of the library, the tests, the demos or microGPT whose printed line changes with 3: a function of two parameters of type `Any` that prints a numeral beside an `RR64` now prints `7.0`; the probe found none.
+**Points to report.** Each program of the library, the tests, the demos or microGPT whose printed line changes with 3: a function of two parameters of type `Any` that prints a numeral beside an `RR64` now prints `7.0`; the probe found none. Each comparison there whose answer changes with 4; the probe's marker found none that is not a wrong `false` today.
 
-**Rows.** Closes 1681, 1654, 1676 and 1677.
+**Rows.** Closes 1681, 1654, 1676 and 1677. Row 1016 is written again: the compiled path now finds a number typed `Any`, `Number` or a type parameter equal by its value, and what stays of the row is the end of section 15.2.
 
-For the record's writer: the sentences of P-173 and F-599 on `n SEQV 7` say `true`.
+For the record's writer. P-165: its general `=` compares two numbers by their exact values and any other two values by `SEQV`; and its sentence "Where no type takes both ..." becomes "Where no type takes both, as an `RR64` and a `ZZ64`, they compare by their exact values; the written conversion, `x.asRR64 = y`, rounds first, and the unwritten `=` does not." Its sentence that the tree departs by 82 declarations is no longer true. F-324's sentence on the ten pairs with no common type says the same as P-165. The study's section 12 has three facts for FACTS. And the sentences of P-173 and F-599 on `n SEQV 7` say `true`.
 
 ### K. A failed class's first error, the array factories' witness without a length, and a grammar's cached parentheses
 

@@ -168,10 +168,11 @@ R['E'] = dict(
             (SPEC + 'basic/components/source-code.tex#Export Statements', 'What satisfies an exported declaration.', CHECK),
             (SCALA + 'typechecker/ExportChecker.scala#  def checkExports(component: ComponentIndex,', 'The six blocks and the three lists.', CHECK)])
 R['B'] = dict(
-  blurb="the library answers in one order of the operands only: DIVREM, DIVMOD and DIVIDES of two integer types (R-1681), CMP of an integer with a QQ (R-1654); n SEQV 7 is false for a ZZ64 7; and tests that climb batch 43 owes.",
+  blurb="the library answers in one order of the operands only: DIVREM, DIVMOD and DIVIDES of two integer types (R-1681), CMP of an integer with a QQ (R-1654); n SEQV 7 is false for a ZZ64 7; = between two numbers that no type holds is false at equal values, so that a generic Euclid dies compiled; and tests that climb batch 43 owes.",
   briefing=[SPEED,
             ('ledger:1681', 'The three operators, which closes.', CHECK),
             ('ledger:1654', 'The CMP that QQ lacks, which closes.', CHECK),
+            ('ledger:1016', 'What stays of the difference between the paths, which is written again.', CHECK),
             ('ledger:1676', 'A test that the static rules refuse, which closes.'),
             ('ledger:1677', 'The getter that an interface leaves out, which closes.'),
             ('P-209', 'Both paths give the same answer.', CHECK),
@@ -182,7 +183,11 @@ R['B'] = dict(
             ('doc:explorations/compile-ladder/rung-library-small-integers-rr64-ranges/JUDGE.md', 'The ruling on a body in Integral against one on each type.', CHECK),
             (TOGETHER + 'Which patch for which rung', 'The fitted patches, and what a kept answer reads.', CHECK),
             (EQUALS + '15.1', 'n SEQV 7: the reading, its two limits and its harm.', CHECK),
-            (EQUALS + '15.5', 'The new words of each passage.', CHECK)])
+            (EQUALS + '15.2', 'The = by the exact value: why it stands so, and what stays of the exception.', CHECK),
+            (EQUALS + '15.5', 'The new words of each passage.', CHECK),
+            (REVIEW + 'equality-across-types-2026-12-23.md#3. How the revival came', 'What the changes of 7 November and 23 December took, and what gives it back.', CHECK),
+            (REVIEW + 'equality-across-types-2026-12-23.md#9. What is ready', 'The patches, the test that is owed, and the words.', CHECK),
+            (REVIEW + 'equality-across-types-2026-12-23/evidence/fable-review-2.md#3. Right for this library now', 'The grounds of the exact value, and its cost.', CHECK)])
 R['K'] = dict(
   blurb="a class that failed to load forgets its first error, every raised exception is kept for ever, the first array of each new length makes 83 classes, the code generator builds a text for nobody at each instruction, and a grammar read back from the caches loses its template's parentheses (R-1468).",
   briefing=[('P-210', "The team's lines that stop running stay readable.", CHECK),
