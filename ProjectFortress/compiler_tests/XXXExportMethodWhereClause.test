@@ -1,0 +1,3 @@
+tests=ExportMethodWhereClause
+compile
+compile_err_matches=(?s)(?=.*Missing declarations: \\{loose[^,}]* at [^,]*,\\s+wider[^,}]* at [^,}]*\\})(?=.*TraitDecl Picks at [^,]*,\\s+due to different method pick)(?=.*TraitDecl Takes at [^,]*,\\s+due to different method grip)(?=.*TraitDecl ByField at [^,]*,\\s+due to different method span)(?=.*TraitDecl ByGetter at [^,]*,\\s+due to different field span)(?=.*TraitDecl BySetter at [^,]*,\\s+due to different field span)(?!.*TraitDecl Kept).*

@@ -1,0 +1,14 @@
+(* One function, one function beside a wider one of its name, one variable, one function that is a variable of an arrow type in one api, and one type alias satisfy the declarations of two exported apis, neither of which contains the other: refused (components/intro.tex, "Declaration exported by multiple APIs"). The function of the third api has the name of the first and a definition of its own. *)
+component ExportOneDefinitionTwice
+export { ExportOneDefinitionTwiceA, ExportOneDefinitionTwiceB, ExportOneDefinitionTwiceC }
+
+type Num = ZZ32
+half(x: ZZ32): ZZ32 = x
+half(x: String): ZZ32 = 0
+var level: ZZ32 = 3
+third(x: String): ZZ32 = 1
+kept(x: ZZ32): ZZ32 = x
+over(x: Object): ZZ32 = 1
+over(x: ZZ32): ZZ32 = x
+
+end

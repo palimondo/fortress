@@ -1,0 +1,3 @@
+tests=ExportWholeOfTwo
+compile
+compile_err_matches=(?s).*Multiple declarations: \\{\\(ExportWholeOfTwoA\\.Held,ExportWholeOfTwoB\\.Held\\),\\s+\\(ExportWholeOfTwoA\\.half,ExportWholeOfTwoB\\.half\\),\\s+\\(ExportWholeOfTwoA\\.level,ExportWholeOfTwoB\\.level\\)\\}\\s+File ExportWholeOfTwo\\.fss has 1 error\\..*

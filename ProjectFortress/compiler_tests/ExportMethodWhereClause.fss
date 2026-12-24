@@ -1,0 +1,37 @@
+(* A method or a function whose where clause is not the api's does not satisfy the api's: Kept has the api's own and equal the same conditions in another order, and each of the others leaves the clause out, adds one, or changes its condition. A field stands for no getter with a where clause, nor such a getter or setter for a field (components/source-code.tex, subsection "Export Statements"). *)
+component ExportMethodWhereClause
+export ExportMethodWhereClause
+
+trait Mw end
+
+trait Picks
+    abstract pick[\U\](x: U): U
+end
+
+trait Takes
+    grip[\U\](x: U): ZZ32 where { U extends Mw } = 1
+end
+
+trait Kept
+    abstract pick[\U\](x: U): U where { U extends Mw }
+    grip[\U\](x: U): ZZ32 where { U extends Mw } = 1
+end
+
+trait ByField[\E\]
+    span: ZZ32
+end
+
+trait ByGetter[\E\]
+    getter span(): ZZ32 where { E extends Mw } = 1
+end
+
+trait BySetter[\E\]
+    getter span(): ZZ32 = 1
+    setter span(v: ZZ32): () where { E extends Mw } = ()
+end
+
+loose[\U\](x: U): ZZ32 = 1
+wider[\nat n\](): ZZ32 where { n > 2 } = n
+equal[\U, nat n\](x: U): ZZ32 where { n > 1, U extends Mw } = n
+
+end

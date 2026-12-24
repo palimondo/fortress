@@ -1,0 +1,11 @@
+(* The types of an extends, an excludes and a comprises clause can stand in another order in a component's trait than in its api's (components/source-code.tex, subsection "Export Statements", its footnote on a trait's or object's header). *)
+component XXXExportHeaderOrder
+export XXXExportHeaderOrder
+trait A end
+trait B end
+trait Below extends { B, A } end
+trait Apart excludes { B, A } end
+trait Whole comprises { Q, P } end
+object P extends Whole end
+object Q extends Whole end
+end
