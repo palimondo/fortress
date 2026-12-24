@@ -383,6 +383,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitMethodInsn(INVOKEINTERFACE, tuple_desc,
                                    InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
                                    "()" + Naming.internalToDesc(element_descs[i]));
+                castTupleElement(type.getElements().get(i), fields.get(i).fortressType);
                 fields.get(i).assignValue(mv);
             }
             mv.visitInsn(POP);
@@ -2966,8 +2967,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id var = vr.getVarId();
         VarCodeGen r = getLocalVarOrNull(var);
 
-        if (r != null)
+        if (r != null) {
+            // A function to the variable's type, as a declaration casts its first value.
+            if (r.fortressType instanceof ArrowType)
+                conditionallyCastParameter(rhs, r.fortressType);
             r.assignValue(this.mv);
+        }
         // All statements need to leave a value on the stack.
         pushVoid();
     }
@@ -6088,7 +6093,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitInsn(SWAP);
                 // extract i'th member from tuple.
                 mv.visitMethodInsn(INVOKEINTERFACE, rhs_type_desc, InstantiatingClassloader.TUPLE_TYPED_ELT_PFX+(Naming.TUPLE_ORIGIN+i), "()" + Naming.internalToDesc(rhs_element_type_descs[i]));
-                
+                castTupleElement(rhs_type.getElements().get(i), vcg.fortressType);
                 vcg.assignValue(mv);
             }
             // discard tuple from TOS
@@ -6545,7 +6550,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 }
                if (tupleFields != null)
                    initCodeGen.instanceFields.put(
-                       new TupleBindingFields(tupleFields, (TupleType) wholeInit.getInfo().getExprType().unwrap()),
+                       initCodeGen.new TupleBindingFields(tupleFields, (TupleType) wholeInit.getInfo().getExprType().unwrap()),
                        wholeInit);
             }
          }
@@ -9576,6 +9581,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String cast_to = NamingCzar.jvmTypeDesc(domain_type, thisApi(), Flatten.Role.CAST_TARGET);
             InstantiatingClassloader.generalizedCastTo(mv, cast_to);
         }
+    }
+
+    /* Casts an element of a tuple binding's right side, on the stack at the type from, to the
+       type of the name that takes it, where that is another arrow or tuple type: a function and
+       a tuple implement the interface of their own type alone. */
+    private void castTupleElement(Type from, Type to) {
+        if ((to instanceof ArrowType || to instanceof TupleType) && 0 != NodeComparator.compare(from, to))
+            conditionallyCastParameter(Wrapper.make(from), to);
     }
 
     private void generateHigherOrderCall(Type t) {
