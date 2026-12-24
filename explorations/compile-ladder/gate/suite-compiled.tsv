@@ -158,6 +158,7 @@ tests/GetterInheritedBesideOwnMethod.fss	one
 tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
 tests/HiddenFieldBesideFunctionalMethod.fss	one
+tests/ImmutableArrayRangeSubscript.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferCoercionRungK.fss	one
 tests/InferContravariantWalk.fss	one
@@ -374,6 +375,7 @@ tests/VarargsExpansionsMeetEmptyRefused.fss	one
 tests/VarargsExpansionsMeetFunctionalMethodRefused.fss	one
 tests/VarargsExpansionsMeetPastThirdRefused.fss	one
 tests/Variable.VarWTypes.fss	one
+tests/VectorMatrixCastsWalk.fss	one
 tests/VectorNormElementTypesWalk.fss	one
 tests/VectorOwnNumberScalarWalk.fss	one
 tests/WhereBoundCoercionWalk.fss	one
@@ -495,6 +497,7 @@ tests/matchingStringMarks.fss	one
 tests/mixedTypeAnnotation.fss	one
 tests/multiGenFor.fss	one
 tests/natInference0.fss	one
+tests/nativeImmutableArrayTest.fss	one
 tests/neOperator.fss	one
 tests/nestedInst.fss	one
 tests/nestedTransactions1.fss	one
@@ -529,6 +532,7 @@ tests/simpleBig.fss	one
 tests/simpleExp.fss	one
 tests/simpleSum.fss	one
 tests/simplify1.fss	one
+tests/singleArgInference.fss	one
 tests/taskTrace2.fss	one
 tests/taskTrace3.fss	one
 tests/testCharLiteral.fss	one
