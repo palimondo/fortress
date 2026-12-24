@@ -1,0 +1,5 @@
+# An object's own narrower method of two parameters runs beside an override of one parameter that takes the pair.
+tests=OverrideAnyBesideOwnNarrower
+link
+run
+run_out_contains=PASS

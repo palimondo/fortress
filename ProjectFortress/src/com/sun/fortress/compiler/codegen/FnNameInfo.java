@@ -134,6 +134,13 @@ public class FnNameInfo {
              x instanceof HasSelfType && ((HasSelfType) x).declarerIsObject(), ifNone);
     }
 
+    /** A method in an index, of the trait or object declarer, as ifNone names it. */
+    public FnNameInfo(Functional x, Id declarer, APIName ifNone) {
+        this(x, ((HasSelfType) x).traitStaticParameters(),
+             NodeFactory.makeTraitType(declarer, STypesUtil.staticParamsToArgs(((HasSelfType) x).traitStaticParameters())),
+             ((HasSelfType) x).declarerIsObject(), ifNone);
+    }
+
     private static Id declaringTrait(HasSelfType x) {
         Id trait = x.declaringTrait();
         return x instanceof Method && trait.getApiName().isNone() ? NodeFactory.makeId(((Method) x).declaringApi(), trait) : trait;

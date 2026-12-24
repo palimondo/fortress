@@ -1,0 +1,18 @@
+(* The component UnexportedOverrideLib is to be refused; accepted, it answers the two objects by two methods. *)
+component UnexportedOverride
+import UnexportedOverrideLib.{...}
+export Executable
+
+trait Other end
+
+object First extends { T, Other } end
+object Second extends { Other, T } end
+
+run(): () = do
+    println(through(First))
+    println(through(Second))
+    assert(through(First), through(Second), "the order of the extends clause changes nothing")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,34 @@
+(* Under the one library's selection, a varargs method beside another method of its name with as many parameters, where no arguments fit both, compiles, and each call runs the one that takes its arguments: both in one trait, and one inherited by an object that declares the other (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OneLibraryVarargsMethodOverloaded
+export Executable
+
+trait Tagger
+    tag(x: String, rest: ZZ32...): ZZ32 = |rest|
+    tag(x: String, y: String): ZZ32 = 9
+end
+
+object T extends Tagger end
+
+trait Numbered
+    m(xs: ZZ32...): String = "numbers"
+end
+
+object Named extends Numbered
+    m(x: String): String = "string"
+end
+
+run(): () = do
+    z: ZZ32 = 1
+    assert(T.tag("a"), 0, "no varargs argument")
+    assert(T.tag("b", z), 1, "one varargs argument")
+    assert(T.tag("c", z, z), 2, "two varargs arguments")
+    assert(T.tag("d", "e"), 9, "the other method")
+    n: Numbered = Named
+    assert(Named.m("a"), "string", "the object's own method")
+    assert(Named.m(z), "numbers", "the inherited varargs method, one argument")
+    assert(Named.m(z, z), "numbers", "and two")
+    assert(n.m(z), "numbers", "and through its trait")
+    println("PASS")
+end
+
+end

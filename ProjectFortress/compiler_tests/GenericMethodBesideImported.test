@@ -1,0 +1,5 @@
+# An object's generic dotted method beside one that it inherits from a trait of another component: each runs where it applies.
+tests=GenericMethodBesideImported
+link
+run
+run_out_contains=PASS

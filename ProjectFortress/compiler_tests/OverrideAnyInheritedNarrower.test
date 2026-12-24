@@ -1,0 +1,5 @@
+# An override of one parameter that takes a pair, inherited, beside narrower methods of two parameters.
+tests=OverrideAnyInheritedNarrower
+link
+run
+run_out_contains=PASS

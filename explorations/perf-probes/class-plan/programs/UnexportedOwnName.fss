@@ -1,0 +1,17 @@
+(* An object declares a method of the name of one that the trait of another component does not export: the two do not interact (Papers/Dispatch/body.tex, section "Conclusions and Future Work"). *)
+component UnexportedOwnName
+import UnexportedShape.{...}
+export Executable
+
+object Mine extends Shape
+    secret(): String = "mine"
+end
+
+run(): () = do
+    println(describeShape(Mine))
+    assert(Mine.secret(), "mine", "the object's own")
+    assert(describeShape(Mine), "a shape", "the trait's own, called by its component")
+    println("PASS")
+end
+
+end
