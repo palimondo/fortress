@@ -31,7 +31,8 @@ The base can be thrown away and made again. Marks can't.
 
 ## The files
 
-- `REQUIREMENTS.md`: what the workbench must do, with the cases behind it, and what was decided on the review.
+- `REQUIREMENTS.md`: what the workbench has to do, in plain words.
+- `evidence/requirements-list.md`: the same as a numbered list for the builders, with tests, cases, and what was decided on the review.
 - `DESIGN.md`: the design; the form of a mark; the first version; what can't be changed later; the practices.
 - `batches/`: the first marks, which tie each run to its batch.
 - `STUDIES.md`: the earlier studies, and what each needed.
