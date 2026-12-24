@@ -1,0 +1,60 @@
+{
+ "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.js",
+ "fill_in": "reading: the field total of the whole run of read.js; report: this folder in a worktree made for the run",
+ "args": {
+  "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",
+  "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "report": "/home/user/fortress-workbench-studies/explorations/coordinator/process-engineering/workbench/failures",
+  "studies": [
+   {
+    "id": "a",
+    "files": [
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-09-19/REPORT.md",
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-09-27-record-keeping-REPORT.md",
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-09-29/REPORT.md"
+    ]
+   },
+   {
+    "id": "b",
+    "files": [
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-10-19-haiku/REPORT.md",
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-10-20-record/REPORT.md",
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-10-28/REPORT.md"
+    ]
+   },
+   {
+    "id": "c",
+    "files": [
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-11-09-numerals/REPORT.md",
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-11-16-light-boot/ANALYSIS.md"
+    ]
+   },
+   {
+    "id": "d",
+    "files": [
+     "/home/user/fortress/explorations/coordinator/postmortem-2026-11-24-record-regrowth/REPORT.md",
+     "/home/user/fortress/explorations/reviews/process-dead-ends-2026-11-23.md",
+     "/home/user/fortress/explorations/reviews/register-regression-2026-12-08.md"
+    ]
+   },
+   {
+    "id": "e",
+    "files": [
+     "/home/user/fortress/explorations/coordinator/process-engineering/boot-gap-2026-12-15.md",
+     "/home/user/fortress/explorations/coordinator/process-engineering/week-review-2026-12-18/REPORT.md",
+     "/home/user/fortress/explorations/reviews/p102-test-first-2026-12-18.md"
+    ]
+   },
+   {
+    "id": "f",
+    "files": [
+     "/home/user/fortress/explorations/reviews/process-map-2026-12-19.md",
+     "/home/user/fortress/explorations/reviews/self-check-readers-2026-12-19.md",
+     "/home/user/fortress/explorations/coordinator/process-engineering/text-spirals-2026-12-23/REPORT.md",
+     "/home/user/fortress/explorations/reviews/copy-practice-2026-12-24.md"
+    ]
+   }
+  ],
+  "reading": ""
+ }
+}

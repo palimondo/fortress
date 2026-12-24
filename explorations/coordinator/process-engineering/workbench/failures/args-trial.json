@@ -1,0 +1,12 @@
+{
+ "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.js",
+ "fill_in": "reading: the field total of the trial of read.js",
+ "args": {
+  "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
+  "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "report": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/report-failures",
+  "studies": [],
+  "history": false,
+  "reading": ""
+ }
+}

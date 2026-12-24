@@ -1,0 +1,17 @@
+{
+ "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/understudy.js",
+ "fill_in": "nothing",
+ "args": {
+  "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
+  "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "report": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/report-understudy",
+  "today": [
+   "/home/user/fortress/explorations/coordinator/curator-profile/PROFILE.md",
+   "/home/user/fortress/.claude/skills/coordinator/SKILL.md (its section \"The curator's role and decisions\" and \"An ask\")",
+   "/home/user/fortress/.claude/skills/coordinator/references/road.md"
+  ],
+  "a": 10,
+  "b": 10,
+  "open": 20
+ }
+}

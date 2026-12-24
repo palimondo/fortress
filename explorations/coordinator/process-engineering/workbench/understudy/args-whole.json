@@ -1,0 +1,17 @@
+{
+ "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/understudy.js",
+ "fill_in": "report: this folder in a worktree made for the run",
+ "args": {
+  "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",
+  "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "report": "/home/user/fortress-workbench-studies/explorations/coordinator/process-engineering/workbench/understudy",
+  "today": [
+   "/home/user/fortress/explorations/coordinator/curator-profile/PROFILE.md",
+   "/home/user/fortress/.claude/skills/coordinator/SKILL.md (its section \"The curator's role and decisions\" and \"An ask\")",
+   "/home/user/fortress/.claude/skills/coordinator/references/road.md"
+  ],
+  "a": 30,
+  "b": 30,
+  "open": 100
+ }
+}

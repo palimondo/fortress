@@ -1,0 +1,9 @@
+{
+ "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/read.js",
+ "fill_in": "periods: the list that study.py slim prints",
+ "args": {
+  "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",
+  "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "periods": []
+ }
+}
