@@ -112,6 +112,7 @@ import com.sun.fortress.nodes.Lhs;
 import com.sun.fortress.nodes.LValue;
 import com.sun.fortress.nodes.LetFn;
 import com.sun.fortress.nodes.Link;
+import com.sun.fortress.nodes.LetExpr;
 import com.sun.fortress.nodes.LocalVarDecl;
 import com.sun.fortress.nodes.MethodInfo;
 import com.sun.fortress.nodes.MethodInvocation;
@@ -2764,10 +2765,39 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     private void castFor(Expr expr, Type taken) {
         if (NodeUtil.isVoidType(taken)) return;
-        if (taken instanceof ArrowType || taken instanceof TupleType)
-            conditionallyCastParameter(expr, taken);
-        else
+        if (!(taken instanceof ArrowType || taken instanceof TupleType))
             castToTypeBelow(expr, taken);
+        else if (!makesTupleOf(expr, taken))
+            conditionallyCastParameter(expr, taken);
+    }
+
+    /*
+     * Whether expr's value is a tuple that a tuple expression in it makes at the type taken
+     * itself: the expression, a block's last one, or that of each block of an if.  The type
+     * of another expression does not say at which type its value was made: an if over two
+     * functions has the arrow type above both.
+     */
+    private boolean makesTupleOf(Expr expr, Type taken) {
+        if (expr instanceof TupleExpr)
+            return NamingCzar.jvmTypeDesc(exprType(expr), thisApi(), Flatten.Role.CLASS)
+                .equals(NamingCzar.jvmTypeDesc(taken, thisApi(), Flatten.Role.CLASS));
+        if (expr instanceof Do) {
+            List<Block> fronts = ((Do) expr).getFronts();
+            return fronts.size() == 1 && makesTupleOf(fronts.get(0), taken);
+        }
+        if (expr instanceof Block) {
+            List<Expr> es = ((Block) expr).getExprs();
+            return !es.isEmpty() && makesTupleOf(es.get(es.size() - 1), taken);
+        }
+        if (expr instanceof LetExpr)
+            return makesTupleOf(((LetExpr) expr).getBody(), taken);
+        if (expr instanceof If) {
+            for (IfClause c : ((If) expr).getClauses())
+                if (!makesTupleOf(c.getBody(), taken)) return false;
+            Option<Block> last = ((If) expr).getElseClause();
+            return last.isSome() && makesTupleOf(last.unwrap(), taken);
+        }
+        return false;
     }
 
     /*
