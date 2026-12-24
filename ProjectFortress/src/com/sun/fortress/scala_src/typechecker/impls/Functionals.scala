@@ -2119,7 +2119,7 @@ trait Functionals { self: STypeChecker with Common =>
    * decides (unmetCondition), so that its refusal says why each is not
    * applicable.
    */
-  private def checkApplicand(fn: Expr): Expr = fn match {
+  protected def checkApplicand(fn: Expr): Expr = fn match {
     case f: FunctionalRef => checkFunctional(f, None, true)
     case _ => checkExpr(fn)
   }

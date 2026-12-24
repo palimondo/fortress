@@ -1,4 +1,4 @@
-(* A call or a reference whose static arguments are written is not applicable where its size condition fails at them: a function, a dotted method, a functional method, a function that shares an object's name, a function passed as a value, also where another declaration of its name meets its own at them. *)
+(* A call or a reference whose static arguments are written is not applicable where its size condition fails at them: a function, a dotted method, a functional method, a function that shares an object's name, also in a loose juxtaposition, a function passed as a value, also where another declaration of its name meets its own at them. *)
 component SizeConditionWrittenCallRefusedCompiled
 export Executable
 
@@ -28,6 +28,7 @@ run(): () = do
   println(app(g[\0\]))
   println(app(pick[\0\]))
   println(Tag[\6\]())
+  println(Tag[\7\] ())
 end
 
 end
