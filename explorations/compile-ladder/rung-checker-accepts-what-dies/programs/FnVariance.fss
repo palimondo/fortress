@@ -4,5 +4,8 @@ idy[\covariant T\](x: T): T = x
 object O
   m[\contravariant U\](x: U): U = x
 end
-run(): () = do println(idy[\ZZ32\](3)); println(O.m[\ZZ32\](4)) end
+object Box[\T\](x: T) end
+type Alias[\covariant T\] = Box[\T\]
+held(b: Alias[\ZZ32\]): ZZ32 = b.x
+run(): () = do println(idy[\ZZ32\](3)); println(O.m[\ZZ32\](4)); println(held(Box[\ZZ32\](5))) end
 end
