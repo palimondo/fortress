@@ -84,7 +84,9 @@ def set_source(source, work):
 ARCHIVE = 'https://web.archive.org/web/2008/'
 # What the 2026 revival added to the text, apart from its \revision callouts: paragraphs by the
 # chapter and their first words, sections by their label. They get the tint of the revival's additions.
-REVIVAL_PARAGRAPHS = {'preface': ['In 2026 the Fortress revival revised this working draft']}
+# The id beside the first words is the paragraph's id of the first sample, which a note of the curator hangs on:
+# the paragraph keeps it although its words, whose hash it was, changed on 2026-12-24.
+REVIVAL_PARAGRAPHS = {'preface': [('In 2026 the Fortress revival revised this working draft', 'p-033235cb')]}
 REVIVAL_SECTIONS = {'sec:revival-changes'}
 LEGEND = ('<span class="rv">Text on a tinted ground, like this,</span> is the 2026 revival’s: a paragraph that it '
           'added, its note on a passage that it revised, its link to an archived copy of a page that is gone. '
@@ -2220,8 +2222,8 @@ class Converter:
             body = re.sub(r'<!--API (.*?)-->', r'<p class="edline">This edition: the listing below is made from '
                           r'<code>\1</code> of the team’s tree at the commit of this draft (<code>%s</code>), as the '
                           r'specification’s build makes it.</p>' % DRAFT_COMMIT, body)
-        for words in REVIVAL_PARAGRAPHS.get(ch['slug'], []) if REVISED else []:
-            body, n = re.subn(r'(<p id="[^"]+" class="nb)(">%s)' % re.escape(words), r'\1 rv\2', body)
+        for words, pid in REVIVAL_PARAGRAPHS.get(ch['slug'], []) if REVISED else []:
+            body, n = re.subn(r'<p id="[^"]+" class="nb(">%s)' % re.escape(words), r'<p id="%s" class="nb rv\1' % pid, body)
             if not n:
                 self.warn('the revival\'s paragraph "%s" was not found' % words)
         if self.footnotes:
