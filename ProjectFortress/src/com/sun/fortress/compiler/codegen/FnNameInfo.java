@@ -15,23 +15,25 @@ import java.util.Collections;
 import java.util.List;
 
 import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.index.Constructor;
 import com.sun.fortress.compiler.index.Functional;
+import com.sun.fortress.compiler.index.HasSelfType;
 import com.sun.fortress.compiler.index.HasTraitStaticParameters;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.ArrowType;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.FnDecl;
-import com.sun.fortress.nodes.FnHeader;
-import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.KindType;
+import com.sun.fortress.nodes.ObjectDecl;
 import com.sun.fortress.nodes.Param;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.StaticParam;
+import com.sun.fortress.nodes.TraitObjectDecl;
+import com.sun.fortress.nodes.TraitType;
 import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
-import com.sun.fortress.nodes.TypeArg;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
@@ -45,6 +47,11 @@ import com.sun.fortress.useful.Useful;
 
 import edu.rice.cs.plt.tuple.Option;
 
+/**
+ * What an entry (Entry) reads of a declaration, taken out of the tree or out of an index: its
+ * name, its parameters and result, the place of self, its own static parameters and those of the
+ * type that declares it, that type, and the api or component whose names its types use.
+ */
 public class FnNameInfo {
     final List<StaticParam> static_params;
     private final List<StaticParam> trait_static_params;
@@ -53,71 +60,128 @@ public class FnNameInfo {
     final APIName ifNone;
     private final IdOrOp name;
     final Span span;
-    
-    public FnNameInfo(List<StaticParam> static_params,
-            List<StaticParam> trait_static_params, Type returnType,
-            Type paramType, APIName ifNone, IdOrOp name, Span span) {
-        
-        super();
+    /** The place of self among the parameters, or Naming.NO_SELF. */
+    final int self;
+    /** The number of parameters: paramType is one type for all of them. */
+    final int parameterCount;
+    /** The type that declares it, at its own static parameters; null at the top level. */
+    final TraitType type;
+    final boolean typeIsObject;
+
+    private FnNameInfo(List<StaticParam> static_params, List<StaticParam> trait_static_params,
+                       Type returnType, Type paramType, int parameterCount, int self,
+                       TraitType type, boolean typeIsObject, APIName ifNone, IdOrOp name, Span span) {
         this.static_params = static_params;
         this.trait_static_params = trait_static_params;
         this.returnType = returnType;
         this.paramType = paramType;
+        this.parameterCount = parameterCount;
+        this.self = self;
+        this.type = type;
+        this.typeIsObject = typeIsObject;
         this.ifNone = ifNone;
         this.name = name;
         this.span = span;
     }
-    
-    public FnNameInfo convertGenericMethodToClosureDecl(int self_index,
-            List<StaticParam> to_static_params) {
-        Id sp_name = NodeFactory.makeId(span, Naming.UP_INDEX);
-        Id p_name = NamingCzar.selfName(span);
-        StaticParam new_sp = NodeFactory.makeTypeParam(span, Naming.UP_INDEX);
-        Type inserted_param_type = NodeFactory.makeVarType(span, sp_name);
-        // convert paramType to list of types, remove self, add inserted_param_type at zero.
-        List<Type> param_types = paramType instanceof TupleType ?
-                ((TupleType) paramType).getElements() : Useful.list(paramType);
-        if (self_index != Naming.NO_SELF)
-            param_types = new DeletedList<Type>(param_types, self_index);
-        param_types = new InsertedList<Type>(param_types, 0, inserted_param_type);
-        Type new_param_type = param_types.size() == 1 ?
-                param_types.get(0) :
-                    NodeFactory.makeTupleType(span, param_types);
-        // edit static params -- new_sp, method_sp, trait_sp
-        List<StaticParam> new_sparams =
-            new ConcatenatedList<StaticParam>(
-                    new InsertedList<StaticParam>(static_params, 0, new_sp),
-                to_static_params);
-        // This use of trait_static_params is perhaps a little dubious; we'll see.
-        return new FnNameInfo(new_sparams, trait_static_params, returnType, new_param_type,ifNone, getName(), span);
+
+    public FnNameInfo(List<StaticParam> static_params,
+            List<StaticParam> trait_static_params, Type returnType,
+            Type paramType, APIName ifNone, IdOrOp name, Span span) {
+        this(static_params, trait_static_params, returnType, paramType,
+             paramType instanceof TupleType ? ((TupleType) paramType).getElements().size() : 1,
+             Naming.NO_SELF, null, false, ifNone, name, span);
     }
 
-    public FnNameInfo(FnDecl x, List<StaticParam> trait_static_params, APIName ifNone) {
-        FnHeader header = x.getHeader();
-
-        static_params = x.getHeader().getStaticParams();
-        this.trait_static_params = trait_static_params;
-        returnType = header.getReturnType().unwrap();
-        paramType = NodeUtil.getParamType(x);
-        this.ifNone = ifNone;
-        span = NodeUtil.getSpan(x);
-        name = (IdOrOp) (x.getHeader().getName());
+    /** A function expression or a local function. */
+    public FnNameInfo(List<Param> params, Type returnType, APIName ifNone, Span span) {
+        this(Collections.<StaticParam>emptyList(), Collections.<StaticParam>emptyList(), returnType,
+             NodeUtil.getParamType(params, span), params.size(), Naming.NO_SELF, null, false, ifNone, null, span);
     }
-    
+
+    /** A declaration in the tree: of the type declarer, or at the top level, where declarer is null. */
+    public FnNameInfo(FnDecl x, TraitObjectDecl declarer, APIName ifNone) {
+        this(x.getHeader().getStaticParams(), staticParamsOf(declarer), x.getHeader().getReturnType().unwrap(),
+             NodeUtil.getParamType(x), x.getHeader().getParams().size(),
+             NodeUtil.selfParameterIndex(x.getHeader().getParams()),
+             declarer == null ? null : STypesUtil.declToTraitType(declarer), declarer instanceof ObjectDecl,
+             ifNone, (IdOrOp) x.getHeader().getName(), NodeUtil.getSpan(x));
+    }
+
+    /** The function that makes an object: a constructor's parameters, and the object's type as the result. */
+    public FnNameInfo(ObjectDecl x, APIName ifNone) {
+        this(x, NodeUtil.getParams(x).unwrap(Collections.<Param>emptyList()), STypesUtil.declToTraitType(x), ifNone);
+    }
+
+    private FnNameInfo(ObjectDecl x, List<Param> params, TraitType made, APIName ifNone) {
+        this(Collections.<StaticParam>emptyList(), x.getHeader().getStaticParams(), made,
+             NodeUtil.getParamType(params, NodeUtil.getSpan(x)), params.size(), Naming.NO_SELF, made, true,
+             ifNone, (IdOrOp) x.getHeader().getName(), NodeUtil.getSpan(x));
+    }
+
+    /** A declaration in an index. */
     public FnNameInfo(Functional x, APIName ifNone) {
-        HasTraitStaticParameters htsp = (HasTraitStaticParameters) x;
-        trait_static_params =  x instanceof HasTraitStaticParameters ?
-            ((HasTraitStaticParameters)x).traitStaticParameters():
-                Collections.<StaticParam>emptyList();
-        static_params = x.staticParameters();
-        ArrowType at = fndeclToType(x, Naming.NO_SELF);
-        returnType = at.getRange();
-        paramType = at.getDomain();
-        this.ifNone = ifNone;
-        span =x.getSpan();
-        name = x.name();
+        this(x, x instanceof HasTraitStaticParameters ? ((HasTraitStaticParameters) x).traitStaticParameters()
+                 : Collections.<StaticParam>emptyList(),
+             x instanceof HasSelfType ? NodeFactory.makeTraitType(((HasSelfType) x).declaringTrait(),
+                     STypesUtil.staticParamsToArgs(((HasSelfType) x).traitStaticParameters())) : null,
+             x instanceof HasSelfType && ((HasSelfType) x).declarerIsObject(), ifNone);
     }
-    
+
+    /** A declaration in an index, as a method of the type in, which declares or inherits it. */
+    public FnNameInfo(Functional x, TraitObjectDecl in, APIName ifNone) {
+        this(x, staticParamsOf(in), STypesUtil.declToTraitType(in), in instanceof ObjectDecl, ifNone);
+    }
+
+    private FnNameInfo(Functional x, List<StaticParam> trait_static_params, TraitType type, boolean typeIsObject,
+                       APIName ifNone) {
+        this(x instanceof Constructor ? Collections.<StaticParam>emptyList() : x.staticParameters(),
+             x instanceof Constructor ? x.staticParameters() : trait_static_params,
+             x.getReturnType().unwrap(), fndeclToType(x, Naming.NO_SELF).getDomain(), x.parameters().size(),
+             x instanceof HasSelfType ? ((HasSelfType) x).selfPosition() : Naming.NO_SELF,
+             type, typeIsObject, ifNone, x.name(), x.getSpan());
+    }
+
+    private static List<StaticParam> staticParamsOf(TraitObjectDecl d) {
+        return d == null ? Collections.<StaticParam>emptyList() : d.getHeader().getStaticParams();
+    }
+
+    /**
+     * The static parameters of the entry at the place, in the order in which its class or its
+     * type lists them: a method's closure's begin with the type of the receiver at the call.
+     */
+    public List<StaticParam> statics(Entry.Place place) {
+        switch (place) {
+        case FUNCTION:
+            return Useful.concat(trait_static_params, static_params);
+        case BODY:
+            return static_params.isEmpty() ? trait_static_params : closureStaticParams();
+        default:
+            return trait_static_params;
+        }
+    }
+
+    private List<StaticParam> closureStaticParams() {
+        return new ConcatenatedList<StaticParam>(
+            new InsertedList<StaticParam>(static_params, 0, NodeFactory.makeTypeParam(span, Naming.UP_INDEX)),
+            trait_static_params);
+    }
+
+    /**
+     * The function that a method with static parameters is the closure of: self is its first
+     * parameter, at the type that the call gives it, its first static parameter.
+     */
+    FnNameInfo convertGenericMethodToClosureDecl() {
+        List<Type> param_types = parameterCount == 1 ? Useful.list(paramType)
+            : NodeUtil.isVoidType(paramType) ? Collections.<Type>emptyList() : ((TupleType) paramType).getElements();
+        if (self != Naming.NO_SELF)
+            param_types = new DeletedList<Type>(param_types, self);
+        param_types = new InsertedList<Type>(param_types, 0,
+                NodeFactory.makeVarType(span, NodeFactory.makeId(span, Naming.UP_INDEX)));
+        Type new_param_type = param_types.size() == 1 ? param_types.get(0) : NodeFactory.makeTupleType(span, param_types);
+        return new FnNameInfo(closureStaticParams(), Collections.<StaticParam>emptyList(), returnType, new_param_type,
+                              param_types.size(), Naming.NO_SELF, null, false, ifNone, name, span);
+    }
+
     /**
      * Returns the ArrowType of a method where the self parameter (if any)
      * has been removed from the domain.  This is used to create signatures
@@ -238,6 +302,14 @@ public class FnNameInfo {
 
     public ArrowType functionArrowType() {
         return methodArrowType(this, Naming.NO_SELF);
+    }
+
+    Type returnType() {
+        return returnType;
+    }
+
+    Type paramType() {
+        return paramType;
     }
 
     public IdOrOp getName() {
