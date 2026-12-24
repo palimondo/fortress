@@ -189,7 +189,7 @@ rung('K', 'reserve', "four answers of the checker on references and operator par
   ('F-594', 'What the checker holds of operator parameters, and where it departs.', CHECK),
   (SPEC + 'basic/trait-parameters.tex#Operator Parameters', 'The rules that steps 3 and 4 carry out.', CHECK),
   (SPEC + 'basic/inference.tex#The Static Arguments of a Call', 'What a reference beside an argument fixes.', CHECK)])
-rung('F', 'reserve', "fortress api writes run into the api of a component that exports Executable, which the compiler then refuses (R-1227); a refused Java import does not name the method (R-1250); and a mended dispatch and six compiled programs are held by no gated test.", [
+rung('F', 'now', "fortress api writes run into the api of a component that exports Executable, which the compiler then refuses (R-1227); a refused Java import does not name the method (R-1250); and a mended dispatch and six compiled programs are held by no gated test.", [
   ('ledger:1227', 'The api tool, which closes.', CHECK),
   ('ledger:1250', 'The refusal, which closes.', CHECK),
   ('ledger:368', 'The refusal of the whole import.', CHECK),

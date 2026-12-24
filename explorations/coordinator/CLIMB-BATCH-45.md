@@ -1,12 +1,12 @@
-<!-- The record of climb batch 45: two runs, planned on 2026-12-24 right after climb batch 44's run 2 landed, on the curator's standing go. Run 1 is for the night; run 2 brings the probe session's finished patches after run 1's landing. Pieces of the clean-up of the compiled path whose design is known, with run 2's settled fixes as filler. Run 1 has twelve rungs. Three more, of run 2, bring a finished patch of the probe session. Two stand in reserve. What the batch gives, decides and leaves out; how it is run; and each rung's section, which is its worker's brief word for word. A place that waits for a probe's report stands between two @@ signs, and the generator refuses a section that still holds one. -->
+<!-- The record of climb batch 45: two runs, planned on 2026-12-24 right after climb batch 44's run 2 landed, on the curator's standing go. Run 1 is for the night; run 2 brings the probe session's finished patches after run 1's landing. Pieces of the clean-up of the compiled path whose design is known, with run 2's settled fixes as filler. Run 1 has thirteen rungs. Three more, of run 2, bring a finished patch of the probe session. One stands in reserve. What the batch gives, decides and leaves out; how it is run; and each rung's section, which is its worker's brief word for word. A place that waits for a probe's report stands between two @@ signs, and the generator refuses a section that still holds one. -->
 
 # Climb batch 45
 
 ## 1. For the curator
 
-One batch in two runs, run 1 for tonight. It cleans up places of the compiler where one thing is decided several times, and it repairs small defects that the last batch found and whose answer is known. Run 1 has twelve pieces of work (rungs), which can all start at once. Its list is fixed at the launch.
+One batch in two runs, run 1 for tonight. It cleans up places of the compiler where one thing is decided several times, and it repairs small defects that the last batch found and whose answer is known. Run 1 has thirteen pieces of work (rungs), which can all start at once. Its list is fixed at the launch.
 
-**Run 2 follows run 1's landing, and nothing of the probe session's work is lost.** It takes the three pieces that the probe session builds as finished patches, once they are ready: the checker keeps the declaration that a call chose, native operations become a node of their own, and a check of the checked tree counts what breaks its rules. None was ready at run 1's launch, and run 1 does not wait for them. The piece on native operations waits for your word as well (point 6 below). The two pieces in reserve fill run 2's lanes.
+**Run 2 follows run 1's landing, and nothing of the probe session's work is lost.** It takes the three pieces that the probe session builds as finished patches, once they are ready: the checker keeps the declaration that a call chose, native operations become a node of their own, and a check of the checked tree counts what breaks its rules. None was ready at run 1's launch, and run 1 does not wait for them. The piece on native operations waits for your word as well (point 6 below). The piece in reserve helps to fill run 2's lanes.
 
 **What the clean-up gives**
 
@@ -21,6 +21,7 @@ One batch in two runs, run 1 for tonight. It cleans up places of the compiler wh
 
 - **Programs that die compiled run:** a parameter of type `()`, an object that holds one pair, a `throw` inside a tuple, a function whose result has a narrower type than it declares, a `typecase` whose branches give two number types.
 - **Fewer valid programs are refused:** `(a, b) = if c then (1, 2) else (3000000000, 4) end`; a file whose `extends` clause has another order than its interface.
+- **`fortress api` writes an interface that the compiler takes again,** also for a program that can be run. Since the last batch the compiler refuses what the command writes there.
 - **Wrong programs are refused:** section 2 has the four kinds.
 - **The interpreter** no longer hangs without a word at `import PlusOf.{Foo, opr +}`.
 
@@ -40,23 +41,23 @@ One batch in two runs, run 1 for tonight. It cleans up places of the compiler wh
 
 | | rungs side by side | then merge, gate, landing | tokens |
 |---|---|---|---|
-| run 1, twelve rungs | 7 h | 2 h 30 min | about 15M |
+| run 1, thirteen rungs | 7 h 30 min | 2 h 30 min | about 16M |
 | run 2, the three patches | 2 h 20 min to 5 h | 2 h 15 min | about 5M to 6M |
 | each round of repair, two last night | | 1 h to 1 h 50 min | about 1M |
 
-A gate after a repair runs only what the repair can change, which shortens such a round. A launch of run 1 at 17:00 UTC so ends between 02:30 and 08:30 UTC.
+A gate after a repair runs only what the repair can change, which shortens such a round. A launch of run 1 at 17:00 UTC so ends between 03:00 and 09:00 UTC.
 
 ## 2. How it is run
 
 ### The manifest
 
-Climb batch 45, run 1 of 2: the rungs marked "now", N, B, D, O, C, H, V, U, T, X, Q and L. Run 2 takes E, J and P after run 1's landing, P only at the curator's word on P-58, and K and F as filler; its block is made again from this record by the same three commands, whose flags then name its rungs. `explorations/compile-ladder/plan-45/manifest/` makes the script's block from this table, the run's intro below, section 4 and `lists45.py`, which holds each rung's one line and its briefing:
+Climb batch 45, run 1 of 2: the rungs marked "now", N, B, D, O, C, H, V, U, T, X, Q, L and F. Run 2 takes E, J and P after run 1's landing, P only at the curator's word on P-58, and K as filler; its block is made again from this record by the same three commands, whose flags then name its rungs. `explorations/compile-ladder/plan-45/manifest/` makes the script's block from this table, the run's intro below, section 4 and `lists45.py`, which holds each rung's one line and its briefing:
 
     python3 -B lists45.py [--with E,J] [--without H]    every key is one place on this checkout
     python3 -B gen45.py   [--with E,J] [--without H]    writes tmp/manifest45.js
     node check45.js       [--with E,J] [--without H] [--write]
 
-Without a flag the run holds the rungs marked "now". `--with` adds a patch's rung or one in reserve, `--without` takes one out. Use the same flags for all three. The minutes only order the start.
+Without a flag the run holds the rungs marked "now". `--with` adds a patch's rung or the one in reserve, `--without` takes one out. Use the same flags for all three. The minutes only order the start.
 
 | when | rung | slug | title | phase | minutes |
 |---|---|---|---|---|---|
@@ -76,7 +77,7 @@ Without a flag the run holds the rungs marked "now". `--with` adds a patch's run
 | patch | P | `rung-native-operation-node` | A native operation is a node of its own, by the probe's patches | 6 | 60 |
 | patch | J | `rung-check-of-checked-tree` | A check of the checked tree that counts, by the probe's patches | 6 | 50 |
 | reserve | K | `rung-operator-parameters-and-references` | Four answers of the checker on references and operator parameters | 4 | 105 |
-| reserve | F | `rung-owed-tests-and-api-tool` | The api tool, a refusal that names its method, and tests that are owed | 4 | 60 |
+| now | F | `rung-owed-tests-and-api-tool` | The api tool, a refusal that names its method, and tests that are owed | 4 | 60 |
 
 N, E, P and J say `finishedPatch: true`. No rung writes state, brings a step into the gate, lands only with another, or declares a checker count or a crash. No program is known to leave the list of the gate's step 7.
 
@@ -91,7 +92,7 @@ At the launch, `git show origin/probe/session:explorations/coordinator/PROBE-STA
 - `probe/class-check-gate`, if it is there before the base build, is no rung: it is a tool, and the coordinator merges it as work between batches. It would then guard this batch.
 - The probe session's other branches wait for a lane there and will not be ready tonight. After run 1's landing each merges `main` again before it is called ready, those of run 2 first.
 
-**What can move in if a rung leaves the run before its start:** K, then F. Both are written, build on nothing here and change no method of a rung of the run; F's second step does, beside P.
+**What can move in if a rung leaves run 1 before its start:** K. It is written, builds on nothing here and changes no method of a rung of the run.
 
 ### What is refused from now on
 
@@ -124,6 +125,8 @@ This run is climb batch 45, run 1 of 2, of the record CLIMB-BATCH-45.md: pieces 
 
 **No whole suite and no demo.** Your own tests, and the tests that name the thing that you changed. The gate runs the rest once.
 
+**The programs that hold the construct.** When a step changes what the compiler or walk writes, accepts or refuses at a construct, search the gated programs for that construct before the step is called done, and run those that hold it: compiler_tests/, one_library_tests/, library_tests/, tests/ and the list of the gate's last step, explorations/compile-ladder/gate/suite-compiled.tsv. Do so also where you apply a finished patch, and choose by the construct, not by the case in hand. The last batch's two red lines were two of 32 programs with a where clause that nobody had run: two minutes of work, which cost three and a half hours. If a search gives more than some sixty programs, take those that use the construct in the way that you changed, and say in your report which you left.
+
 **The specification** names no gap of an implementation any more, since its cleaning of 24 December. So a step that mends a gap changes no sentence there, unless its section names one. A sentence that states a rule, and that your change makes false, is still yours to report.
 
 **An expected failure** that a section promotes stood red in the last landed gate, so its defect was there on this very code. A promoted test loses its XXX, and its companion ...Link.test goes where the plain test holds its assertion; your report names the test that holds it now.
@@ -153,6 +156,7 @@ No two rungs edit one method.
 | `ExprDisambiguator.scala`, `TypeDisambiguator.java`, `VarianceChecker.scala` | Q |
 | `CoercionDesugarer.scala` | U |
 | `NodeComparator.java` | V |
+| `ApiMaker.java`, `FortressMethodAdapter.java` (`toImplFFFF`) | F |
 | walk: `Driver`, `DesugarerVisitor`, `DottedMethodApplication`, `SingleFcn`, `OverloadedFunction` | L |
 
 ### How far each step has been tried
@@ -162,7 +166,7 @@ No two rungs edit one method.
 | N | finished patches, built and run by the probe; the first fitted to the landed tree at the one place that run 2 had moved, and all four applied there in a scratch index on 24 December; not built there |
 | E, P, J | finished patches, once their branches say so |
 | B step 1, H | a design on record (`evidence/runtime.md`, T6 and T8); not built |
-| the others | read at the place that the row names; the rung's own test is the trial |
+| the others, F among them | read at the place that the row names; the rung's own test is the trial |
 
 Each defect of V, U, T, X, Q and L but four has an expected failure that stood in the gate of `1a0e96e513`, so it was there on the landed code. The four: R-1712, whose program the record of climb batch 44b ran on that batch's merged code; R-1692, which hangs and can have none; R-1658 and R-1542, whose probes ran on older code.
 
@@ -173,7 +177,7 @@ Each defect of V, U, T, X, Q and L but four has an expected failure that stood i
 3. This branch, `wip/plan-45`, merged, with the Fable review's changes.
 4. For run 2: the patches of the probe session that are ready ("Which patches come in").
 5. The record landing of climb batch 44b changes rows and PLAN, and no code. The batch can start beside it, but the gather needs the main tree alone.
-6. **The disk.** The script asks for 1.5 GB for each rung and 4 GB for the main tree: 22 GB for twelve rungs, 26.5 GB for fifteen. `df` showed 21 GB free at 15:20 UTC. Worktrees of finished work that could go, once somebody has looked that their branches are pushed: `fortress-sizeprobe`, `fortress-geq`, `fortress-wordprobe`, `fortress-harvest`, `fortress-cacheprobe`, `fortress-checkerprobe`, 3.7 GB together, and `fortress-base44b`, 0.5 GB, once the new base build stands. In the scratchpad `wbgrow`, `wtime` and `scout` hold 2.2 GB.
+6. **The disk.** The script asks for 1.5 GB for each rung and 4 GB for the main tree: 23.5 GB for run 1's thirteen rungs. `df` showed 24.7 GB free at 16:05 UTC on 24 December, after a look through old scratch. Worktrees of finished work that could go, once somebody has looked that their branches are pushed: `fortress-sizeprobe`, `fortress-geq`, `fortress-wordprobe`, `fortress-harvest`, `fortress-cacheprobe`, `fortress-checkerprobe`, 3.7 GB together, and `fortress-base44b`, 0.5 GB, once the new base build stands. In the scratchpad `wbgrow`, `wtime` and `scout` hold 2.2 GB.
 7. The base build `/home/user/fortress-base45`, the lists, the block, the scenarios, the launch commit: the manual, "Before the launch", with the three commands above.
 
 **If run 1's launch comes late:** after 22:00 UTC leave out H and L. Then the gate still ends in the morning.
@@ -606,7 +610,7 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 
 **What settles it.** 1: the Working Draft, `Specification-1.0-frozen/preliminaries/overview.tex:449-452`: the api declares what is "not declared in other APIs exported by C". 2 to 4: the rows, and explorations/compile-ladder/climb-batch-44b/RECORD.md, "Left for the coordinator".
 
-**What is known.** 1: `nodes_util/ApiMaker.java`, `forComponent`, reads no exported api. The sentence of `Specification/preliminaries/overview.tex`, "Automatic Generation of APIs", and the entry revival-environment of Appendix I state the tool's behaviour as it is: look what the cleaning left of them, and bring both to the new behaviour. 2: `compiler/nativeInterface/FortressMethodAdapter.java`, `toImplFFFF`, is given the method's name and throws with the type alone; the row has the fix as it once passed. Not beside rung P, which rewrites that file: if P is in the run, leave this step. 3: explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeVarargsBesideGenericOne.fss asserts nothing: make it assert. 4: explorations/compile-ladder/gate/suite-compiled.tsv.
+**What is known.** 1: `nodes_util/ApiMaker.java`, `forComponent`, reads no exported api. The sentence of `Specification/preliminaries/overview.tex`, "Automatic Generation of APIs", and the entry revival-environment of Appendix I state the tool's behaviour as it is: look what the cleaning left of them, and bring both to the new behaviour. 2: `compiler/nativeInterface/FortressMethodAdapter.java`, `toImplFFFF`, is given the method's name and throws with the type alone; the row has the fix as it once passed. Another session's patch rewrites that file and is not in this run: change the one method and its caller's words, no more. 3: explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeVarargsBesideGenericOne.fss asserts nothing: make it assert. 4: explorations/compile-ladder/gate/suite-compiled.tsv.
 
 **The tests.** 1: a JUnit test of the tool, or a program and its written api compared. 2: an expected refusal with the method's name, and one of R-368's words, in `compiler_tests/`.
 
