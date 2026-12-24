@@ -1,0 +1,796 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java
+index b3d00d54f1..f56c28e914 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/OverloadRewriteVisitor.java
+@@ -170,7 +170,7 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
+                              Option<Type> type_result, Option<Type> schema_result) {
+         List<IdOrOp> members = Useful.applyToAll(the_overloads, overloadingToIdOrOp);
+         if (the_overloads.size() > 1) {
+-            String overloadingName = setName(originalName, members, hasGenericMember(the_overloads));
++            String overloadingName = setName(originalName, members);
+             sets.put(the_overloads, new TypedIdOrOpList(NodeUtil.getSpan(that), overloadingName, members,
+                                                         that.getInfo().getExprType()));
+             IdOrOp overloadingName_ = that instanceof OpRef
+@@ -191,45 +191,21 @@ public class OverloadRewriteVisitor extends NodeUpdateVisitor {
+     /*
+      * The name of a call's overload set: the call's name, then its members' names.  The name
+      * is a function of the members alone, since one declaration is made for each list of
+-     * members (OverloadRewriter.rewriteComponent), and walk binds the set by its name.  Where
+-     * a member is generic (hasGenericMember), the set is written as a template class
+-     * (OverloadSet, generateAnOverloadDefinition), whose name the class loader reads: there
+-     * the members are parted by a middle dot, and a dot of a member's name is a character
+-     * that no api's name holds, since the loader reads a comma as the static arguments'
+-     * separator and a dot as a package's, and a low line would give the members of A.B and
+-     * A_B one name.  Each member's name leaves out the folders of its source file
+-     * (Naming.withoutFolders) first.
++     * members (OverloadRewriter.rewriteComponent), and walk binds the set by its name.  Each
++     * member's name leaves out the folders of its source file (Naming.withoutFolders) first.
+      */
+-    private static String setName(IdOrOp originalName, List<IdOrOp> members, boolean template) {
++    private static String setName(IdOrOp originalName, List<IdOrOp> members) {
+         StringBuilder buffer = new StringBuilder();
+         buffer.append(NodeUtil.nameString(originalName));
+         buffer.append('{');
+         for (int i = 0; i < members.size(); i++) {
+-            String m = Naming.withoutFolders(NodeUtil.nameString(members.get(i)));
+-            buffer.append(template ? m.replace('.', '\u2726') : m);
+-            if (i < (members.size() - 1)) {
+-                buffer.append(template ? '\u00b7' : ',');
+-            }
++            if (i > 0) buffer.append(',');
++            buffer.append(Naming.withoutFolders(NodeUtil.nameString(members.get(i))));
+         }
+         buffer.append('}');
+         return Naming.withoutFolders(buffer.toString());
+     }
+ 
+-    /*
+-     * Whether a member of a call's overload set has static parameters in its schema: where
+-     * the set's principal member, less specific than each other member, is such a one, the
+-     * set's template is written at its schema (OverloadSet.templateSchema).
+-     */
+-    private static boolean hasGenericMember(List<Overloading> set) {
+-        for (Overloading o : set) {
+-            Option<ArrowType> s = o.getSchema();
+-            if (s.isSome() && !s.unwrap().getInfo().getStaticParams().isEmpty() && o.getType().isSome())
+-                return true;
+-        }
+-        return false;
+-    }
+-
+-
+     public Map<List<? extends Overloading>, TypedIdOrOpList> getOverloadedFunctions() {
+         return overloadedFunctions;
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+index 68e9294692..762860ea3f 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGenClassWriter.java
+@@ -111,7 +111,6 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+ 
+     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+         name = Naming.mangleMemberName(name);
+-        signature = Naming.mangleFortressIdentifier(signature);
+         desc = Naming.mangleMethodSignature(desc);
+ 
+         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
+@@ -120,7 +119,6 @@ public class CodeGenClassWriter extends ManglingClassWriter {
+ 
+     public CodeGenMethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
+         name = Naming.mangleMemberName(name);
+-        signature = Naming.mangleFortressIdentifier(signature);
+         desc = Naming.mangleMethodSignature(desc);
+ 
+         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+index c33ab2cd7a..e87a2659dd 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+@@ -320,7 +320,6 @@ public class ManglingClassWriter extends ClassVisitor {
+      */
+     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+         StringBuilder erasedContent = new StringBuilder();
+-        signature = Naming.mangleFortressIdentifier(signature);
+         desc = Naming.mangleMethodSignature(desc, erasedContent, true);
+         boolean is_not_special = ! Naming.pointyDelimitedInitMethod(name);
+         name = Naming.mangleMemberName(TWEAK_ERASED_UNIONS && is_not_special ? name + erasedContent: name); // Need to mangle somehow if NOT ERASED
+@@ -330,7 +329,6 @@ public class ManglingClassWriter extends ClassVisitor {
+ 
+     public MethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
+         name = Naming.mangleMemberName(name);
+-        signature = Naming.mangleFortressIdentifier(signature);
+         desc = Naming.mangleMethodSignature(desc);
+ 
+         return visitNoMangleMethod(access, name, desc, signature, exceptions);
+@@ -354,7 +352,6 @@ public class ManglingClassWriter extends ClassVisitor {
+     @Override
+     public void visit(int version, int access, String name, String signature,
+             String superName, String[] interfaces) {
+-        signature = Naming.mangleFortressIdentifier(signature);
+         name = Naming.mangleFortressIdentifier(name);
+         superName = Naming.mangleFortressIdentifier(superName);
+ 
+@@ -377,7 +374,6 @@ public class ManglingClassWriter extends ClassVisitor {
+     public FieldVisitor visitField(int access, String name, String desc,
+             String signature, Object value) {
+         StringBuilder erasedContent = new StringBuilder();
+-        signature = Naming.mangleFortressIdentifier(signature);
+         desc = Naming.mangleFortressDescriptor(desc, erasedContent, true);
+         name = Naming.mangleMemberName(TWEAK_ERASED_UNIONS ? name + erasedContent: name); // Need to mangle somehow if NOT ERASED
+         if (TRACE_METHODS) {
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
+index 279e2ea56a..b57de4e551 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
+@@ -82,7 +82,6 @@ public class ManglingMethodVisitor extends MethodVisitor {
+ 
+         checkForUIdesc(desc);
+         
+-        signature = Naming.mangleFortressIdentifier(signature);
+         _name = Naming.mangleMemberName(_name);
+         desc = Naming.mangleFortressDescriptor(desc);
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompactSpelling.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompactSpelling.java
+new file mode 100644
+index 0000000000..6c8e1bfa7c
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompactSpelling.java
+@@ -0,0 +1,294 @@
++/*******************************************************************************
++    Copyright 2009,2012, Oracle and/or its affiliates.
++    All rights reserved.
++
++
++    Use is subject to license terms.
++
++    This distribution may include materials developed by third parties.
++
++ ******************************************************************************/
++package com.sun.fortress.runtimeSystem;
++
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++/**
++ * The spelling of a compiled name in a class file, for the names that the code generator and the
++ * class loader compute with (CompiledName).  encode writes it and decode reads it; Naming's
++ * mangle... and demangle... call them, and nothing else does.
++ *
++ * What stands outside the static arguments and the schema of a name is spelled as it is, with the
++ * characters that the JVM keeps for itself escaped (Naming.mangleIdentifier).  Static arguments
++ * stand between braces.  Each of them, and the type after the mark of a schema or of a function
++ * as a value, is a type, and is spelled so:
++ *
++ *   type      = code | code '{' type,... '}' literal | literal | literal '{' type,... '}' literal
++ *   code      = a character of the table below, which stands for a whole type, for the stem of a
++ *               tuple or an arrow type, or for the beginning of a type's name, whose rest follows
++ *   literal   = the name itself, its dangerous characters but '$' escaped, and each backslash; one
++ *               that begins with a character of the table has \= before it
++ *
++ * A member's name that begins with a beginning of the table is spelled with that code too.
++ *
++ * So cross☝✖Arrow⟦fortress/FortressLibrary$Generator⟦G⟧,☃⟧ is cross☝✖~{!Generator{G},*}.  A type has
++ * one spelling wherever it stands, and a spelling one name.
++ *
++ * The table holds the types and the beginnings that the most names hold.  A row can be added; the
++ * class files of every cache are then of an older build and are made again.
++ */
++final class CompactSpelling {
++    private CompactSpelling() {}
++
++    private static final String LIBRARY = "fortress/FortressLibrary$";
++    private static final String VALUES = Naming.RT_VALUES_PKG + "F";
++
++    /* The codes of types without static arguments, by their names. */
++    private static final Map<String, Character> TYPES = new HashMap<String, Character>();
++    /* The codes of stems, before static arguments. */
++    private static final Map<String, Character> STEMS = new HashMap<String, Character>();
++    /* The codes of the beginnings of types' names. */
++    private static final Map<String, Character> BEGINNINGS = new HashMap<String, Character>();
++    /* What each code stands for. */
++    private static final Map<Character, String> MEANING = new HashMap<Character, String>();
++
++    private static void row(Map<String, Character> table, char code, String text) {
++        table.put(text, code);
++        MEANING.put(code, text);
++    }
++
++    static {
++        row(BEGINNINGS, '!', LIBRARY);
++        row(BEGINNINGS, '%', VALUES);
++        row(STEMS, '~', Naming.ARROW_TAG);
++        row(STEMS, '&', Naming.TUPLE_TAG);
++        row(TYPES, '*', Naming.SNOWMAN);
++        row(TYPES, '^', Naming.UP_INDEX);
++        row(TYPES, '@', Naming.ANY_TYPE_CLASS);
++        row(TYPES, '?', Naming.javaObject);
++        row(TYPES, ':', "fortress/FortressBuiltin$Object");
++        row(TYPES, '#', VALUES + "ZZ32");
++        row(TYPES, '=', VALUES + "Boolean");
++        row(TYPES, '+', VALUES + "RR64");
++        row(TYPES, '|', LIBRARY + "String");
++    }
++
++    private static final char OPEN = '{', CLOSE = '}';
++
++    // ------------------------------------------------------------------ writing
++
++    /** The spelling of the class named so. */
++    static String encodeClass(String name) {
++        return encode(name, false);
++    }
++
++    /** The spelling of the field or method named so. */
++    static String encodeMember(String name) {
++        return encode(name, true);
++    }
++
++    private static String encode(String name, boolean member) {
++        StringBuilder b = new StringBuilder(name.length());
++        CompiledName n = CompiledName.read(name);
++        String s = n.stem();
++        if (member) {
++            String beginning = beginningOf(s);
++            if (beginning != null) {
++                b.append(BEGINNINGS.get(beginning).charValue());
++                n = n.withStem(s.substring(beginning.length()));
++            }
++        }
++        int coded = b.length();
++        for (; n != null; n = n.rest()) {
++            int type = n.hasBrackets() ? typeAfterMark(n.stem()) : 0;
++            plain(n.stem().substring(0, type), b, member);
++            if (type > 0) type(n.withStem(n.stem().substring(type)).withoutRest(), b);
++            else {
++                plain(n.stem(), b, member);
++                if (n.hasBrackets()) arguments(n, b);
++            }
++        }
++        if (coded == 0 && beginsWithBeginning(b.toString())) b.insert(0, "\\=");
++        return b.toString();
++    }
++
++    /* Whether the class file's spelling s begins with the code of a beginning, and more follows. */
++    private static boolean beginsWithBeginning(String s) {
++        return s.length() > 1 && BEGINNINGS.containsKey(MEANING.get(s.charAt(0)));
++    }
++
++    /* Where the type begins in stem that follows the mark of a schema or of a function as a value, or 0. */
++    private static int typeAfterMark(String stem) {
++        int at = Math.max(stem.lastIndexOf(Naming.HEAVY_X_CHAR), stem.lastIndexOf(Naming.HEAVY_CROSS_CHAR)) + 1;
++        if (at == 0 && stem.contains(VALUE_MARK)) at = stem.lastIndexOf(VALUE_MARK) + VALUE_MARK.length();
++        return at < stem.length() ? at : 0;
++    }
++
++    /* A text outside the static arguments; a class's packages and components stay parted as the JVM parts them. */
++    private static void plain(String s, StringBuilder b, boolean member) {
++        int start = 0;
++        for (int i = 0; i <= s.length(); i++) {
++            if (i < s.length() && (member || "$/".indexOf(s.charAt(i)) < 0)) continue;
++            if (i > start) {
++                String m = Naming.mangleIdentifier(s.substring(start, i));
++                // A backslash at the end would escape what follows it.
++                b.append(!m.endsWith("\\") ? m : m.startsWith("\\") ? m + "-" : "\\=" + m + "-");
++            }
++            if (i < s.length()) b.append(s.charAt(i));
++            start = i + 1;
++        }
++    }
++
++    private static void arguments(CompiledName n, StringBuilder b) {
++        b.append(n.atOperators() ? Naming.LEFT_HEAVY_ANGLE_CHAR : OPEN);
++        List<CompiledName> arguments = n.arguments();
++        for (int i = 0; i < arguments.size(); i++) {
++            if (i > 0) b.append(Naming.GENERIC_SEPARATOR_CHAR);
++            type(arguments.get(i), b);
++        }
++        b.append(n.atOperators() ? Naming.RIGHT_HEAVY_ANGLE_CHAR : CLOSE);
++    }
++
++    private static void type(CompiledName n, StringBuilder b) {
++        String s = n.stem(), beginning = beginningOf(s);
++        Character code = (n.hasBrackets() ? STEMS : TYPES).get(s);
++        if (code != null) {
++            b.append(code.charValue());
++        } else if (beginning != null) {
++            b.append(BEGINNINGS.get(beginning).charValue());
++            literal(s.substring(beginning.length()), b);
++        } else {
++            if (s.isEmpty() || MEANING.containsKey(s.charAt(0))) b.append("\\=");
++            literal(s, b);
++        }
++        if (!n.hasBrackets()) return;
++        arguments(n, b);
++        if (n.rest().hasBrackets()) throw new Error("A static argument with two lists of static arguments: " + n);
++        literal(n.rest().stem(), b);
++    }
++
++    private static String beginningOf(String s) {
++        for (String beginning : BEGINNINGS.keySet())
++            if (s.startsWith(beginning) && s.length() > beginning.length()) return beginning;
++        return null;
++    }
++
++    private static void literal(String s, StringBuilder b) {
++        for (int i = 0; i < s.length(); i++) {
++            char c = s.charAt(i);
++            int e = c == '$' ? -1 : Naming.SF_TRANSLATES.indexOf(c);
++            if (e < 0) b.append(c);
++            else b.append('\\').append(Naming.SF_ESCAPES.charAt(e));
++        }
++    }
++
++    // ------------------------------------------------------------------ reading
++
++    /** The name of the class, field or method that a class file spells so. */
++    static String decode(String spelled) {
++        return new Reader(spelled).name();
++    }
++
++    /* The mark of a function as a value, before its type: an envelope's dollar sign. */
++    private static final String VALUE_MARK = Naming.ENVELOPE + "$";
++    /* What ends a literal, beside an escape. */
++    private static final String ENDS = "" + OPEN + CLOSE + Naming.GENERIC_SEPARATOR_CHAR
++        + Naming.LEFT_HEAVY_ANGLE_CHAR + Naming.RIGHT_HEAVY_ANGLE_CHAR
++        + Naming.HEAVY_X_CHAR + Naming.HEAVY_CROSS_CHAR + Naming.ENVELOPE;
++
++    private static final class Reader {
++        private final String s;
++        private final StringBuilder b = new StringBuilder();
++        private int at = 0;
++
++        Reader(String s) {
++            this.s = s;
++        }
++
++        private boolean before(char... these) {
++            for (char c : these) if (at < s.length() && s.charAt(at) == c) return true;
++            return false;
++        }
++
++        String name() {
++            if (beginsWithBeginning(s)) b.append(MEANING.get(s.charAt(at++)));
++            int start = at;
++            while (at < s.length()) {
++                if (before('\\')) {
++                    at += 2;
++                } else if (before(OPEN, Naming.LEFT_HEAVY_ANGLE_CHAR)) {
++                    start = plain(start);
++                    arguments();
++                    start = at;
++                } else {
++                    at++;
++                    if (afterMark() && typeAhead()) {
++                        plain(start);
++                        type(false);
++                        start = at;
++                    }
++                }
++            }
++            plain(start);
++            return b.toString();
++        }
++
++        private int plain(int start) {
++            b.append(Naming.demanglePlain(s.substring(start, Math.min(at, s.length()))));
++            return at;
++        }
++
++        private boolean afterMark() {
++            char c = s.charAt(at - 1);
++            return c == Naming.HEAVY_X_CHAR || c == Naming.HEAVY_CROSS_CHAR || s.startsWith(VALUE_MARK, at - VALUE_MARK.length());
++        }
++
++        /* Whether brackets follow before another mark: a table's finder has a mark and no type after it. */
++        private boolean typeAhead() {
++            for (int i = at; i < s.length(); i++) {
++                char c = s.charAt(i);
++                if (c == '\\') i++;
++                else if (c == OPEN) return true;
++                else if (c == Naming.HEAVY_X_CHAR || c == Naming.HEAVY_CROSS_CHAR) return false;
++            }
++            return false;
++        }
++
++        private void arguments() {
++            boolean operators = s.charAt(at++) != OPEN;
++            char close = operators ? Naming.RIGHT_HEAVY_ANGLE_CHAR : CLOSE;
++            b.append(operators ? Naming.LEFT_HEAVY_ANGLE_CHAR : Naming.LEFT_OXFORD_CHAR);
++            while (!before(close)) {
++                if (before(Naming.GENERIC_SEPARATOR_CHAR)) b.append(s.charAt(at++));
++                type(true);
++                if (!before(close, Naming.GENERIC_SEPARATOR_CHAR))
++                    throw new Error("The static arguments of the class file's name " + s + " do not end, at " + at);
++            }
++            at++;
++            b.append(operators ? Naming.RIGHT_HEAVY_ANGLE_CHAR : Naming.RIGHT_OXFORD_CHAR);
++        }
++
++        /* A static argument, or the type after a mark, whose rest is the name's. */
++        private void type(boolean argument) {
++            String meaning = at < s.length() ? MEANING.get(s.charAt(at)) : null;
++            if (meaning != null) {
++                b.append(meaning);
++                at++;
++            } else if (s.startsWith("\\=", at)) {
++                at += 2;
++            }
++            if (meaning == null || BEGINNINGS.containsKey(meaning)) literal();
++            if (!before(OPEN, Naming.LEFT_HEAVY_ANGLE_CHAR)) return;
++            arguments();
++            if (argument) literal();
++        }
++
++        private void literal() {
++            for (; at < s.length() && ENDS.indexOf(s.charAt(at)) < 0; at++) {
++                if (!before('\\')) b.append(s.charAt(at));
++                else b.append(Naming.SF_TRANSLATES.charAt(Naming.SF_ESCAPES.indexOf(s.charAt(++at))));
++            }
++        }
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompactSpellingJUTest.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompactSpellingJUTest.java
+new file mode 100644
+index 0000000000..a6d2395916
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompactSpellingJUTest.java
+@@ -0,0 +1,113 @@
++/*******************************************************************************
++    Copyright 2009,2012, Oracle and/or its affiliates.
++    All rights reserved.
++
++
++    Use is subject to license terms.
++
++    This distribution may include materials developed by third parties.
++
++ ******************************************************************************/
++package com.sun.fortress.runtimeSystem;
++
++import java.util.HashMap;
++import java.util.Map;
++import java.util.Random;
++
++import com.sun.fortress.useful.TestCaseWrapper;
++
++/** Each form of a name has its spelling in a class file, which the JVM allows, reads back as the name, and is no other name's. */
++public class CompactSpellingJUTest extends TestCaseWrapper {
++
++    private static final String LIB = "fortress/FortressLibrary$", VALUES = "com/sun/fortress/compiler/runtimeValues/F";
++
++    /* A class's name, and its spelling. */
++    private static final String[][] CLASSES = {
++        { "java/lang/Object", "java/lang/Object" },
++        { LIB + "Maybe", LIB + "Maybe" },
++        { LIB + "Maybe\u27e6\u27e7", LIB + "Maybe{}" },
++        { LIB + "Maybe\u27e6T\u27e7$DefaultTraitMethods", LIB + "Maybe{T}$DefaultTraitMethods" },
++        { "C$X\u27e6" + LIB + "Maybe\u27e6" + LIB + "Boolean\u27e7," + VALUES + "ZZ64,17,-3\u27e7", "C$X{!Maybe{!Boolean},%ZZ64,17,-3}" },
++        { "C$X\u27e6" + VALUES + "ZZ32," + VALUES + "Boolean," + VALUES + "RR64," + LIB + "String\u27e7", "C$X{#,=,+,|}" },
++        { "C$X\u27e6\u2603,\u261d,fortress/AnyType$Any,java/lang/Object,fortress/FortressBuiltin$Object\u27e7", "C$X{*,^,@,?,:}" },
++        { "Arrow\u27e6Tuple\u27e6A,D$B\u27e7,\u2603\u27e7", "Arrow{&{A,D$B},*}" },
++        { "C$X\u27e6Arrow\u27e6Tuple\u27e6A,B\u27e7,Union\u27e6A,B\u27e7\u27e7\u27e7", "C$X{~{&{A,B},Union{A,B}}}" },
++        { "C$X\u27e6Arrow,Tuple\u27e7", "C$X{Arrow,Tuple}" },
++        { "C$Op\u276e+,~x,\u2229\u276f$RTTIc", "C$Op\u276e\\=+,\\=~x,\u2229\u276f$RTTIc" },
++        { "C$X\u27e6a/b.c:d{e}\\f\u27e7", "C$X{a\\|b\\,c\\!d\\(e\\)\\-f}" },
++        { "C$X\u27e6D$E\u27e6T\u27e7$RTTIc\u27e7", "C$X{D$E{T}$RTTIc}" },
++        { "C\u2699$f\u27e6C$X,T\u27e7\u2709$\u271aArrow\u27e6T,C$X\u27e7", "C\u2699$f{C$X,T}\u2709$\u271a~{T,C$X}" },
++        { "C$f\u2709$Arrow\u27e6\u2603,T\u27e7", "C$f\u2709$~{*,T}" },
++        { "C$fn@208:13-47\u27e6E\u27e7", "C$\\=fn@208\\!13-47{E}" },
++        { "C$\\\u27e6E\u27e7", "C$\\-{E}" },
++        { "C\u2699$pick{a_C.fss:3:1-20,b_D.fsi:7:1-9}\u27e6T\u27e7\u2709$\u271aArrow\u27e6T,T\u27e7",
++          "C\u2699$\\=pick\\(a_C\\,fss\\!3\\!1-20,b_D\\,fsi\\!7\\!1-9\\){T}\u2709$\u271a~{T,T}" },
++    };
++
++    /* A member's name, and its spelling. */
++    private static final String[][] MEMBERS = {
++        { "apply", "apply" },
++        { "a.b/c$d", "\\=a\\,b\\|c\\%d" },
++        { "!", "!" },
++        { "!!", "\\=!!" },
++        { "~", "~" },
++        { "m\u261d\u2716Arrow\u27e6T,R\u27e7", "m\u261d\u2716~{T,R}" },
++        { LIB + "Sum\u261dm\u261d\u2716Arrow\u27e6" + LIB + "Sum\u27e6T\u27e7,R\u27e7", "!Sum\u261dm\u261d\u2716~{!Sum{T},R}" },
++        { "pick\u2716table", "pick\u2716table" },
++    };
++
++    public void testEachFormHasItsSpelling() {
++        for (String[] c : CLASSES) {
++            assertEquals(c[1], Naming.mangleFortressIdentifier(c[0]));
++            assertEquals(c[0], Naming.demangleFortressIdentifier(c[1]));
++        }
++        for (String[] m : MEMBERS) {
++            assertEquals(m[1], Naming.mangleMemberName(m[0]));
++            assertEquals(m[0], Naming.demangleFortressIdentifier(m[1]));
++        }
++    }
++
++    public void testADescriptorHoldsTheSpellings() {
++        String desc = "(ILC$X\u27e6" + VALUES + "ZZ32\u27e7;[LTuple\u27e6T,R\u27e7;)LArrow\u27e6T,R\u27e7;", spelled = "(ILC$X{#};[LTuple{T,R};)LArrow{T,R};";
++        assertEquals(spelled, Naming.mangleMethodSignature(desc));
++        assertEquals(desc, Naming.demangleMethodSignature(spelled));
++    }
++
++    /* Names put together at random from the parts that a name may have, the same ones at each run. */
++    public void testNoTwoNamesHaveOneSpelling() {
++        Random r = new Random(17);
++        Map<String, String> classes = new HashMap<String, String>(), members = new HashMap<String, String>();
++        for (int i = 0; i < 20000; i++) {
++            String name = r.nextInt(3) == 0 ? type(r, 0) : word(r) + "$" + word(r) + arguments(r, 0) + (r.nextBoolean() ? "" : "$RTTIc");
++            check(name, Naming.mangleFortressIdentifier(name), ".;[", classes);
++            name = word(r) + "\u261d\u2716" + (r.nextInt(5) == 0 ? "table" : "Arrow" + arguments(r, 0));
++            check(name, Naming.mangleMemberName(name), ".;[/<>", members);
++        }
++    }
++
++    private static void check(String name, String spelled, String forbidden, Map<String, String> names) {
++        assertEquals(name, Naming.demangleFortressIdentifier(spelled));
++        for (int i = 0; i < forbidden.length(); i++)
++            assertTrue("the JVM refuses " + spelled, spelled.indexOf(forbidden.charAt(i)) < 0);
++        String other = names.put(spelled, name);
++        assertTrue(name + " and " + other + " are both " + spelled, other == null || other.equals(name));
++    }
++
++    private static final String[] WORDS = { "a", "T", "!", "%x", "~", "&", "*", "^", "@", "?", ":", "#", "=", "+", "|", "'", "\\", "\\=", "\\|", "{", "}", "a{b,c}",
++        "||", "//", "<", "-", "3", "\u2603", "\u261d", LIB + "Maybe", LIB, VALUES + "ZZ32", "java/lang/Object", "Arrow", "C$Tuple", "a.b" };
++
++    private static String word(Random r) {
++        String w = WORDS[r.nextInt(WORDS.length)].replace(",", "");
++        return r.nextInt(3) == 0 ? w + WORDS[r.nextInt(WORDS.length)].replace(",", "") : w;
++    }
++
++    private static String type(Random r, int depth) {
++        return depth > 3 || r.nextInt(3) == 0 ? word(r) : (r.nextBoolean() ? word(r) : r.nextBoolean() ? "Arrow" : "Tuple") + arguments(r, depth);
++    }
++
++    private static String arguments(Random r, int depth) {
++        StringBuilder b = new StringBuilder("\u27e6");
++        for (int i = r.nextInt(4); i >= 0; i--) b.append(type(r, depth + 1)).append(i > 0 ? "," : "");
++        return b.append("\u27e7").toString();
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java
+index 51caaf0bc0..3cfb6b9fc3 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java
+@@ -36,8 +36,8 @@ import com.sun.fortress.useful.F;
+  * replaced where the class loader stamps a class.
+  *
+  * This is the spelling that the code generator and the class loader compute with.  A class file
+- * holds it with the characters that the JVM keeps for itself escaped (Naming.mangle... and
+- * demangle...); ofClass reads a name from there.
++ * holds a shorter one (CompactSpelling, which Naming.mangle... and demangle... call); ofClass
++ * reads a name from there.
+  */
+ public final class CompiledName {
+ 
+@@ -184,6 +184,11 @@ public final class CompiledName {
+         return new CompiledName(stem, open, others, rest);
+     }
+ 
++    /** This name with another stem. */
++    CompiledName withStem(String other) {
++        return new CompiledName(other, open, arguments, rest);
++    }
++
+     /** This name's spelling. */
+     public String text() {
+         return open == 0 ? stem : textWith(null);
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java
+index 036119defe..a05c93ac8a 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java
+@@ -16,60 +16,54 @@ public class CompiledNameJUTest extends TestCaseWrapper {
+     private static final String ZZ32 = "com/sun/fortress/compiler/runtimeValues/FZZ32";
+     private static final String LIB = "fortress/FortressLibrary";
+ 
+-    /* Each form: its kind, its spelling, its spelling in a class file, its static arguments. */
++    /* Each form: its kind, its spelling, its static arguments. */
+     private static final Object[][] FORMS = {
+-        { Kind.CLASS, "java/lang/Object", "java/lang/Object" },
+-        { Kind.CLASS, ZZ32, ZZ32 },
+-        { Kind.CLASS, LIB + "$String", LIB + "$String" },
+-        { Kind.CLASS, LIB, LIB },
+-        { Kind.CLASS, LIB + "$String$RTTIc", LIB + "$String$RTTIc" },
+-        { Kind.CLASS, "List$fn@208:13-47", "List$\\=fn@208\\!13-47" },
+-        { Kind.WORD, "MicroGpt", "MicroGpt" },
+-        { Kind.WORD, "T", "T" },
+-        { Kind.WORD, "\u261d", "\u261d" },
+-        { Kind.WORD, "+", "+" },
+-        { Kind.WORD, "-", "-" },
+-        { Kind.VOID, "\u2603", "\u2603" },
+-        { Kind.SIZE, "17", "17" },
+-        { Kind.SIZE, "-3", "-3" },
+-        { Kind.OPEN_SIZE, "s0\u23861\u2386+", "s0\u23861\u2386+" },
+-        { Kind.INSTANCE, LIB + "$Maybe\u27e6T\u27e7", LIB + "$Maybe\u27e6T\u27e7", "T" },
+-        { Kind.INSTANCE, LIB + "$Array2\u27e6" + ZZ32 + ",0,s0\u23861\u2386+\u27e7",
+-          LIB + "$\\=Array2\u27e6com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,0,s0\u23861\u2386+\u27e7",
+-          ZZ32, "0", "s0\u23861\u2386+" },
+-        { Kind.INSTANCE, LIB + "$Maybe\u27e6\u27e7", LIB + "$Maybe\u27e6\u27e7" },
+-        { Kind.INSTANCE, LIB + "$Maybe\u27e6T\u27e7$DefaultTraitMethods", LIB + "$Maybe\u27e6T\u27e7$DefaultTraitMethods", "T" },
+-        { Kind.INSTANCE, "C$Op\u276e+,\u2229\u276f$RTTIc", "C$Op\u276e+,\u2229\u276f$RTTIc", "+", "\u2229" },
+-        { Kind.INSTANCE, "C$fn@3:1-9\u27e6E,F\u27e7", "C$\\=fn@3\\!1-9\u27e6E,F\u27e7", "E", "F" },
+-        { Kind.TUPLE, "Tuple\u27e6T,Tuple\u27e6E,R\u27e7\u27e7", "Tuple\u27e6T,Tuple\u27e6E,R\u27e7\u27e7", "T", "Tuple\u27e6E,R\u27e7" },
+-        { Kind.ARROW, "Arrow\u27e6\u2603,C$X\u27e7", "\\=Arrow\u27e6\u2603,C\\%X\u27e7", "\u2603", "C$X" },
+-        { Kind.UNION, "Union\u27e6A,B\u27e7", "Union\u27e6A,B\u27e7", "A", "B" },
+-        { Kind.INTERSECTION, "Intersection\u27e6A,B\u27e7", "Intersection\u27e6A,B\u27e7", "A", "B" },
+-        { Kind.CONCRETE_TUPLE, "ConcreteTuple\u27e6T,T\u27e7", "ConcreteTuple\u27e6T,T\u27e7", "T", "T" },
+-        { Kind.ANY_TUPLE, "AnyTuple\u27e63\u27e7", "AnyTuple\u27e63\u27e7", "3" },
+-        { Kind.ANY_CONCRETE_TUPLE, "AnyConcreteTuple\u27e63\u27e7", "AnyConcreteTuple\u27e63\u27e7", "3" },
+-        { Kind.ABSTRACT_ARROW, "AbstractArrow\u27e6T,R\u27e7$RTTIc", "AbstractArrow\u27e6T,R\u27e7$RTTIc", "T", "R" },
+-        { Kind.WRAPPED_ARROW, "WrappedArrow\u27e6T,R\u27e7", "WrappedArrow\u27e6T,R\u27e7", "T", "R" },
+-        { Kind.TUPLE_DESCRIPTOR, "Tuple*2$RTTIc", "Tuple*2$RTTIc" },
+-        { Kind.ARROW_DESCRIPTOR, "Arrow*2$RTTIc", "Arrow*2$RTTIc" },
+-        { Kind.GENERIC_FUNCTION, "C\u2699$f\u27e6C$X,T\u27e7\u2709$\u271aArrow\u27e6T,C$X\u27e7",
+-          "C\u2699$\\=f\u27e6C\\%X,T\u27e7\u2709$\\=\u271aArrow\u27e6T,C\\%X\u27e7", "C$X", "T" },
+-        { Kind.GENERIC_FUNCTION, LIB + "\u2699$" + LIB + "$Sum\u261dm\u27e6\u261d,T\u27e7\u2709$\u271aArrow\u27e6\u261d,T\u27e7",
+-          LIB + "\u2699$" + LIB + "$Sum\u261dm\u27e6\u261d,T\u27e7\u2709$\u271aArrow\u27e6\u261d,T\u27e7", "\u261d", "T" },
+-        { Kind.GENERIC_FUNCTION, "C\u2699$||_||\u27e6k\u27e7\u2709$\u271aArrow\u27e6k,T\u27e7",
+-          "C\u2699$||_||\u27e6k\u27e7\u2709$\u271aArrow\u27e6k,T\u27e7", "k" },
+-        { Kind.CLOSURE, "C$f\u2709$Arrow\u27e6\u2603,T\u27e7", "C$f\u2709$Arrow\u27e6\u2603,T\u27e7", "\u2603", "T" },
++        { Kind.CLASS, "java/lang/Object" },
++        { Kind.CLASS, ZZ32 },
++        { Kind.CLASS, LIB + "$String" },
++        { Kind.CLASS, LIB },
++        { Kind.CLASS, LIB + "$String$RTTIc" },
++        { Kind.CLASS, "List$fn@208:13-47" },
++        { Kind.WORD, "MicroGpt" },
++        { Kind.WORD, "T" },
++        { Kind.WORD, "\u261d" },
++        { Kind.WORD, "+" },
++        { Kind.WORD, "-" },
++        { Kind.VOID, "\u2603" },
++        { Kind.SIZE, "17" },
++        { Kind.SIZE, "-3" },
++        { Kind.OPEN_SIZE, "s0\u23861\u2386+" },
++        { Kind.INSTANCE, LIB + "$Maybe\u27e6T\u27e7", "T" },
++        { Kind.INSTANCE, LIB + "$Array2\u27e6" + ZZ32 + ",0,s0\u23861\u2386+\u27e7", ZZ32, "0", "s0\u23861\u2386+" },
++        { Kind.INSTANCE, LIB + "$Maybe\u27e6\u27e7" },
++        { Kind.INSTANCE, LIB + "$Maybe\u27e6T\u27e7$DefaultTraitMethods", "T" },
++        { Kind.INSTANCE, "C$Op\u276e+,\u2229\u276f$RTTIc", "+", "\u2229" },
++        { Kind.INSTANCE, "C$fn@3:1-9\u27e6E,F\u27e7", "E", "F" },
++        { Kind.TUPLE, "Tuple\u27e6T,Tuple\u27e6E,R\u27e7\u27e7", "T", "Tuple\u27e6E,R\u27e7" },
++        { Kind.ARROW, "Arrow\u27e6\u2603,C$X\u27e7", "\u2603", "C$X" },
++        { Kind.UNION, "Union\u27e6A,B\u27e7", "A", "B" },
++        { Kind.INTERSECTION, "Intersection\u27e6A,B\u27e7", "A", "B" },
++        { Kind.CONCRETE_TUPLE, "ConcreteTuple\u27e6T,T\u27e7", "T", "T" },
++        { Kind.ANY_TUPLE, "AnyTuple\u27e63\u27e7", "3" },
++        { Kind.ANY_CONCRETE_TUPLE, "AnyConcreteTuple\u27e63\u27e7", "3" },
++        { Kind.ABSTRACT_ARROW, "AbstractArrow\u27e6T,R\u27e7$RTTIc", "T", "R" },
++        { Kind.WRAPPED_ARROW, "WrappedArrow\u27e6T,R\u27e7", "T", "R" },
++        { Kind.TUPLE_DESCRIPTOR, "Tuple*2$RTTIc" },
++        { Kind.ARROW_DESCRIPTOR, "Arrow*2$RTTIc" },
++        { Kind.GENERIC_FUNCTION, "C\u2699$f\u27e6C$X,T\u27e7\u2709$\u271aArrow\u27e6T,C$X\u27e7", "C$X", "T" },
++        { Kind.GENERIC_FUNCTION, LIB + "\u2699$" + LIB + "$Sum\u261dm\u27e6\u261d,T\u27e7\u2709$\u271aArrow\u27e6\u261d,T\u27e7", "\u261d", "T" },
++        { Kind.GENERIC_FUNCTION, "C\u2699$||_||\u27e6k\u27e7\u2709$\u271aArrow\u27e6k,T\u27e7", "k" },
++        { Kind.CLOSURE, "C$f\u2709$Arrow\u27e6\u2603,T\u27e7", "\u2603", "T" },
+     };
+ 
+     public void testEachFormReadsAndComesBack() {
+         for (Object[] f : FORMS) {
+-            String spelled = (String) f[1], inClassFile = (String) f[2];
++            String spelled = (String) f[1];
+             CompiledName n = CompiledName.read(spelled);
+             assertEquals("the kind of " + spelled, f[0], n.kind());
+-            assertEquals("the static arguments of " + spelled, Arrays.asList(f).subList(3, f.length), n.argumentTexts());
++            assertEquals("the static arguments of " + spelled, Arrays.asList(f).subList(2, f.length), n.argumentTexts());
+             assertEquals("read and spelled again", spelled, n.text());
+-            assertEquals("in a class file", inClassFile, Naming.mangleFortressIdentifier(spelled));
+-            assertEquals("from the JVM's name", spelled, CompiledName.ofClass(inClassFile.replace('/', '.')).text());
++            assertEquals("from the JVM's name", spelled, CompiledName.ofClass(Naming.mangleFortressIdentifier(spelled).replace('/', '.')).text());
+             assertEquals("a descriptor's class: " + spelled, spelled.endsWith("$RTTIc"), n.isDescriptorClass());
+         }
+     }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+index d24a6d640c..f1963dbe60 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+@@ -403,11 +403,12 @@ public class Naming {
+      * Note note \ by itself is not escaped unless it is followed by
+      * one of the escape characters.
+      */
+-    private static final String    SF_ESCAPES = "|,?%^_}{!-";
++    static final String    SF_ESCAPES = "|,?%^_}{!-()";
+     /**
+      * (Symbolic Freedom) Translations of escapes, in corresponding order.
++     * Braces are not dangerous to the JVM: they part the static arguments (CompactSpelling).
+      */
+-    private static final String SF_TRANSLATES = "/.;$<>][:\\";
++    static final String SF_TRANSLATES = "/.;$<>][:\\{}";
+ 
+     private static final String SF_FIRST_ESCAPES = SF_ESCAPES + "=";
+ 
+@@ -778,7 +779,7 @@ public class Naming {
+         // Special case of <init> and <clinit>
+         if (pointyDelimitedInitMethod(s))
+             return s;
+-        return mangleIdentifier(s);
++        return CompactSpelling.encodeMember(s);
+     }
+ 
+     public static String demangleFortressIdentifier(String s) {
+@@ -805,47 +806,25 @@ public class Naming {
+ 
+ 
+     private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot) {
+-        return mangleOrNotFortressIdentifier(s, mangleOrNot, "$/;");
++        return mangleOrNot ? CompactSpelling.encodeClass(s) : CompactSpelling.decode(s);
+     }
+ 
+     /**
+-     * Mangles, or demangles, the chunks of a fortress identifier, where the
+-     * chunks are delimited by the characters of specials that appear outside
+-     * of Oxford brackets, as far as the first semicolon among them.
++     * Demangles the chunks of a name without static arguments, where the
++     * chunks are delimited by a slash or a dollar sign.
+      */
+-    private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot, String specials) {
++    static String demanglePlain(String s) {
+         StringBuilder sb = new StringBuilder();
+-        int l = s.length();
+-        int nesting = 0;
+         int start = 0;
+-
+-        for (int i = 0; i < l; i++) {
+-            char ch = s.charAt(i);
+-            if (ch == LEFT_OXFORD_CHAR) {
+-                nesting++;
+-            } else if (ch == RIGHT_OXFORD_CHAR) {
+-                nesting--;
+-            } else if (nesting == 0 && (-1 != specials.indexOf(ch))) {
+-                appendNonEmptyMangledSubstring(sb, s, start, i, mangleOrNot);
+-                sb.append(ch);
+-                if (ch == ';')
+-                    return sb.toString();
+-                start = i+1;
+-            }
++        for (int i = 0; i <= s.length(); i++) {
++            if (i < s.length() && "$/".indexOf(s.charAt(i)) < 0) continue;
++            sb.append(deMangle(s.substring(start, i)));
++            if (i < s.length()) sb.append(s.charAt(i));
++            start = i + 1;
+         }
+-        appendNonEmptyMangledSubstring(sb, s, start, l, mangleOrNot);
+         return sb.toString();
+     }
+ 
+-    private static void appendNonEmptyMangledSubstring(StringBuilder sb,
+-            String s, int start, int i, boolean mangleOrNot) {
+-        if (i > start) {
+-            s = s.substring(start, i);
+-            sb.append(mangleOrNot ? mangleIdentifier(s) : deMangle(s));
+-        }
+-    }
+-
+-
+     /**
+          * Convert a string identifier into something that will be legal in a
+          * JVM.
+@@ -913,6 +892,8 @@ public class Naming {
+             mangledString = mangledString.replace("$", "\\%");
+             mangledString = mangledString.replace("<", "\\^");
+             mangledString = mangledString.replace(">", "\\_");
++            mangledString = mangledString.replace("{", "\\(");
++            mangledString = mangledString.replace("}", "\\)");
+             mangledString = mangledString.replace("[", "\\{");
+             mangledString = mangledString.replace("]", "\\}");
+             mangledString = mangledString.replace(":", "\\!");
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/NamingJUTest.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/NamingJUTest.java
+index 8f2194c8d2..597ba0d4bd 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/NamingJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/NamingJUTest.java
+@@ -73,10 +73,10 @@ public class NamingJUTest extends TestCaseWrapper {
+             String abc = "a\u27e6b$c\u27e7";
+             String ab_ab = "(La\u27e6b$c\u27e7;Lc\u27e6d$e\u27e7;)Lx\u27e6y;z\u27e7;";
+             
+-            assertEquals("\\=a\u27e6\\,\u27e7", Naming.mangleFortressIdentifier(a));
+-            assertEquals("\\=a\\,\u27e6b\u27e7", Naming.mangleFortressIdentifier(ab));
+-            assertEquals("\\=a\u27e6b\\%c\u27e7", Naming.mangleFortressIdentifier(abc));
+-            assertEquals("(L\\=a\u27e6b\\%c\u27e7;L\\=c\u27e6d\\%e\u27e7;)L\\=x\u27e6y\\?z\u27e7;", Naming.mangleMethodSignature(ab_ab));
++            assertEquals("a{\\,}", Naming.mangleFortressIdentifier(a));
++            assertEquals("\\=a\\,{b}", Naming.mangleFortressIdentifier(ab));
++            assertEquals("a{b$c}", Naming.mangleFortressIdentifier(abc));
++            assertEquals("(La{b$c};Lc{d$e};)Lx{y\\?z};", Naming.mangleMethodSignature(ab_ab));
+            
+         }
+       

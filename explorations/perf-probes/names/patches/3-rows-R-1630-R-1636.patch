@@ -1,6 +1,6 @@
 diff --git a/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.fss b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.fss
 new file mode 100644
-index 0000000..82ce657
+index 0000000000..82ce657fd4
 --- /dev/null
 +++ b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.fss
 @@ -0,0 +1,16 @@
@@ -22,7 +22,7 @@ index 0000000..82ce657
 +end
 diff --git a/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.test b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.test
 new file mode 100644
-index 0000000..237d92d
+index 0000000000..237d92d415
 --- /dev/null
 +++ b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.test
 @@ -0,0 +1,5 @@
@@ -31,25 +31,23 @@ index 0000000..237d92d
 +link
 +run
 +run_out_contains=PASS
-diff --git a/ProjectFortress/compiler_tests/GenericOperatorSlash.fss b/ProjectFortress/compiler_tests/GenericOperatorSlash.fss
-new file mode 100644
-index 0000000..adf9392
---- /dev/null
+diff --git a/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.fss b/ProjectFortress/compiler_tests/GenericOperatorSlash.fss
+similarity index 89%
+rename from ProjectFortress/compiler_tests/XXXGenericOperatorSlash.fss
+rename to ProjectFortress/compiler_tests/GenericOperatorSlash.fss
+index 43f14b17c5..adf9392f86 100644
+--- a/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.fss
 +++ b/ProjectFortress/compiler_tests/GenericOperatorSlash.fss
-@@ -0,0 +1,10 @@
-+(* A call of a generic operator whose name holds slashes runs it (operator-app.tex, section "Operator Names"). *)
+@@ -1,5 +1,5 @@
+ (* A call of a generic operator whose name holds slashes runs it (operator-app.tex, section "Operator Names"). *)
+-component XXXGenericOperatorSlash
 +component GenericOperatorSlash
-+export Executable
-+opr ///[\X extends Object\](a: X, b: X): String = "generic"
-+run(): () = do
-+  println("REACHED")
-+  assert(3 /// 4, "generic", "3 /// 4")
-+  println("PASS")
-+end
-+end
+ export Executable
+ opr ///[\X extends Object\](a: X, b: X): String = "generic"
+ run(): () = do
 diff --git a/ProjectFortress/compiler_tests/GenericOperatorSlash.test b/ProjectFortress/compiler_tests/GenericOperatorSlash.test
 new file mode 100644
-index 0000000..e873279
+index 0000000000..e873279ffd
 --- /dev/null
 +++ b/ProjectFortress/compiler_tests/GenericOperatorSlash.test
 @@ -0,0 +1,5 @@
@@ -59,7 +57,7 @@ index 0000000..e873279
 +run
 +run_out_contains=PASS
 diff --git a/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test b/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test
-index 3ee5878..136f3e8 100644
+index 3ee5878857..136f3e8f7a 100644
 --- a/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test
 +++ b/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test
 @@ -1,3 +1,3 @@
@@ -69,7 +67,7 @@ index 3ee5878..136f3e8 100644
  link
 diff --git a/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test b/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test
 deleted file mode 100644
-index 3e49dfc..0000000
+index 3e49dfce90..0000000000
 --- a/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test
 +++ /dev/null
 @@ -1,4 +0,0 @@
@@ -78,7 +76,7 @@ index 3e49dfc..0000000
 -run
 -run_out_does_not_contain=REACHED
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
-index 9cdb2a1..23c68c9 100644
+index 9cdb2a1c59..23c68c9bcb 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
 @@ -50,7 +50,7 @@ abstract public class InitializedStaticField implements Opcodes {
@@ -100,7 +98,7 @@ index 9cdb2a1..23c68c9 100644
          	init_mv.visitFieldInsn(PUTSTATIC, final_name, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
          }
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java
-index c62ff7c..92c45d4 100644
+index c62ff7c01c..92c45d4e64 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java
 @@ -174,7 +174,7 @@ public class Instantiater extends ClassVisitor {
@@ -113,7 +111,7 @@ index c62ff7c..92c45d4 100644
  
      @Override
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
-index ec736e2..48d4a16 100644
+index ec736e2139..48d4a16848 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
 @@ -29,11 +29,14 @@ import com.sun.fortress.useful.Useful;
@@ -142,7 +140,7 @@ index ec736e2..48d4a16 100644
              if (descSplice != null)
                  desc = "(" + descSplice + desc.substring(1);
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
-index 6d096a7..d24a6d6 100644
+index 6d096a7a47..d24a6d640c 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
 @@ -994,6 +994,10 @@ public class Naming {

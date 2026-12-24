@@ -1,5 +1,5 @@
-/* Sizes <jar> ...: with the spelling of the Naming class on the class path, reads every name of the jars' class files,
- * whose spelling is today's, spells it again, reads it back, and counts the bytes.  Usage in tools/sizes.sh. */
+/* Sizes <the old build and its ASM, as a class path> [-show] <jar> ...: with the spelling of the Naming class on the class path,
+ * reads every name of the jars' class files, whose spelling is today's, spells it again, reads it back, and counts the bytes. */
 import java.io.*;
 import java.util.*;
 import java.util.jar.*;
@@ -39,11 +39,12 @@ public class Sizes {
     }
     public static void main(String[] a) throws Exception {
         System.setOut(new PrintStream(System.out, true, "UTF-8"));
-        java.net.URL[] u = { new File(a[0]).toURI().toURL(), new File(a[1]).toURI().toURL() };
-        old = Class.forName("com.sun.fortress.runtimeSystem.Naming", true, new java.net.URLClassLoader(u, ClassLoader.getPlatformClassLoader()));
+        List<java.net.URL> u = new ArrayList<java.net.URL>();
+        for (String p : a[0].split(":")) u.add(new File(p).toURI().toURL());
+        old = Class.forName("com.sun.fortress.runtimeSystem.Naming", true, new java.net.URLClassLoader(u.toArray(new java.net.URL[0]), ClassLoader.getPlatformClassLoader()));
         oldDemangle = old.getMethod("demangleFortressIdentifier", String.class); oldDemangleSig = old.getMethod("demangleMethodSignature", String.class);
         boolean show = false;
-        for (int i = 2; i < a.length; i++) {
+        for (int i = 1; i < a.length; i++) {
             if (a[i].equals("-show")) { show = true; continue; }
             JarFile jf = new JarFile(a[i]);
             for (Enumeration<JarEntry> es = jf.entries(); es.hasMoreElements(); ) {

@@ -1,5 +1,5 @@
-/* Respell [-Dslash=true] [-Dsets=true] <old Naming's class path, two entries> <a folder of old jars> <the same folder of the new build>:
- * takes each jar of a bytecode_cache and each expanded.jar of the first folder, at any depth, spells each name in its class
+/* Respell [-Dslash=true] [-Dsets=true] <the old build and its ASM, as a class path> <a folder of old jars> <the same folder of
+ * the new build>: takes each jar of a bytecode_cache and each expanded.jar of the first folder, at any depth, spells each name in its class
  * files as the Naming class on the class path does, entry by entry, and compares the result, byte by byte, with the class
  * files of the new build.  Equal bytes show that the change of the spelling changed nothing else.  A text that is no name
  * stays, but for the two rewritings that a property switches on (rewritten). */
@@ -26,17 +26,18 @@ public class Respell {
 
     public static void main(String[] a) throws Exception {
         System.setOut(new PrintStream(System.out, true, "UTF-8"));
-        java.net.URL[] u = { new File(a[0]).toURI().toURL(), new File(a[1]).toURI().toURL() };
-        Class<?> old = Class.forName("com.sun.fortress.runtimeSystem.Naming", true, new java.net.URLClassLoader(u, ClassLoader.getPlatformClassLoader()));
+        List<java.net.URL> u = new ArrayList<java.net.URL>();
+        for (String p : a[0].split(":")) u.add(new File(p).toURI().toURL());
+        Class<?> old = Class.forName("com.sun.fortress.runtimeSystem.Naming", true, new java.net.URLClassLoader(u.toArray(new java.net.URL[0]), ClassLoader.getPlatformClassLoader()));
         oldDemangle = old.getMethod("demangleFortressIdentifier", String.class); oldDemangleSig = old.getMethod("demangleMethodSignature", String.class);
         int jars = 0, classes = 0, differ = 0, only = 0;
         List<String> fs = new ArrayList<String>();
-        java.nio.file.Path top = new File(a[2]).toPath();
+        java.nio.file.Path top = new File(a[1]).toPath();
         try (java.util.stream.Stream<java.nio.file.Path> all = java.nio.file.Files.walk(top)) {
             all.map(p -> top.relativize(p).toString()).filter(p -> p.endsWith("expanded.jar") || p.matches("(.*/)?bytecode_cache/[^/]*\\.jar")).sorted().forEach(fs::add);
         }
         for (String path : fs) {
-            File f = new File(a[2], path), g = new File(a[3], path);
+            File f = new File(a[1], path), g = new File(a[2], path);
             if (!g.exists()) { System.out.println("NO JAR " + g); differ++; continue; }
             jars++;
             JarFile x = new JarFile(f), y = new JarFile(g);
