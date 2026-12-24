@@ -1,0 +1,13 @@
+(* A function that an import statement gives an alias is named by the alias alone, so the component's own function of its name is another (components/source-code.tex, section "Import Statements"). *)
+component XXXImportAliasBesideOwnFunctionWalk
+import LibraryNamesOwnApi.{ Lone, said => told }
+export Executable
+
+said(a: Lone): String = "own"
+
+run(): () = do
+    assert(said(Lone), "own", "the component's own function")
+    assert(told(Lone), "lone", "the imported one, by its alias")
+end
+
+end

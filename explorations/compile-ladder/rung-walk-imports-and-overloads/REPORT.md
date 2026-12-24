@@ -42,7 +42,7 @@ The desugarer turns `g(3)` for a member `g` into the method call `self.g(3)`, un
 - The same, `:219`: "In this case, the alias (unqualified) must be used instead of the name declared by the actual imported declaration"; `:235`: the except clause "lists names that are *not* permitted to be used unqualified by that import-unqualified statement".
 - `Specification/basic/declarations.tex:437-449`: a dotted method's "reach is the declaration of T and any trait or object declarations or object expressions that extend T".
 - `Specification/basic/operators/juxtameaning.tex:21-26`: "if the left-hand-side expression is a function, juxtaposition performs function application; otherwise, juxtaposition performs the juxtaposition operator application."
-- `Specification/basic/overloading.tex:185-190`: a functional method is "with the parameter self in the i-th position of the parameter type P"; `:202`: a declaration "is applicable to a call f(C) if ... C is a subtype of P". `:25`: "the most specific applicable declaration is chosen, if any".
+- `Specification/basic/overloading.tex:185-190`: a functional method is "with the parameter self in the i-th position of the parameter type P"; `:199`: a declaration "is applicable to a call f(C) if ... C is a subtype of P". `:25`: "the most specific applicable declaration is chosen, if any".
 
 ## 3. The tests, failing and passing
 
@@ -107,7 +107,7 @@ Programs of one kind are newly refused under walk: an object that defines an inh
 - NEW-L-3: both paths refuse a type by its alias where the library has the type's own name (`tests/XXXImportAliasBesideLibrarysTypeWalk.fss`).
 - NEW-L-4: both paths refuse a type imported by name beside another api, imported on demand, that has one of its name (`tests/XXXImportedTypeByNameHidesOnDemandWalk.fss`).
 - R-1181 is narrower than it says: aliases of types and objects bind, those of variables and operators do not (`tests/XXXImportAliasOperatorWalk.fss`).
-- `tests/XXXImportLocalCollision.fss` and `tests/XXXImportImportCollision2.fss`, two of the team's, test nothing: each names its component without the `XXX`, so it fails with 'Component/API names must match their enclosing file names', before and after. What they mean to show, a component's own `U` beside an imported one, is R-1659 and NEW-L-4. Not changed.
+- `tests/XXXImportLocalCollision.fss` and `tests/XXXImportImportCollision2.fss`, two of the team's, tested nothing: each named its component without the `XXX`, so it failed with 'Component/API names must match their enclosing file names'. The first has its file's name now (`component ImportLocalCollision` became `component XXXImportLocalCollision`) and fails as R-1659 says, a component's own `U` beside an imported one. The second is as it was: its `import TestImports2.T` is no import of a name.
 
 NEW-L-1 to NEW-L-4 lie in name binding, the checker and the code generator, outside this rung.
 

@@ -1,0 +1,19 @@
+(* Two declarations whose pair parameters overlap are valid beside a third at the overlap, also where the pair stands beside another parameter (advanced/overloading.tex, section "Meet Rule"). *)
+component XXXPairParameterOverlapCoveredWalk
+export Executable
+
+trait Aa end
+trait Bb end
+object Cc extends { Aa, Bb } end
+object Dd extends Aa end
+
+m(n: ZZ32, p: (Aa, Any)): String = "left"
+m(n: ZZ32, p: (Any, Bb)): String = "right"
+m(n: ZZ32, p: (Aa, Bb)): String = "both"
+
+run(): () = do
+    assert(m(1, (Dd, Dd)), "left", "a pair that the first takes")
+    assert(m(1, (Cc, Cc)), "both", "a pair at the overlap")
+end
+
+end
