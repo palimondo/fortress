@@ -27,12 +27,19 @@ object Q extends G[\(ZZ32, ZZ32)\]
   h(self, x: (ZZ32, ZZ32)): String = "Q pair"
 end
 
+object V extends G[\()\]
+  h(self): String = "V none"
+end
+
 run(): () = do
     n: ZZ32 = 3
+    s: ZZ8 = 3
     p = (n, n)
     t = (O, n, n)
     assert(m(O, p), "O pair", "a pair beside self")
     assert(m(O, n, n), "T two", "two arguments beside self")
+    assert(m(O, s, s), "T two", "two arguments beside self that convert")
+    assert(m(O, (s, s)), "O pair", "a pair beside self whose elements convert")
     assert(m(t), "T two", "self and two arguments as one tuple")
     assert(j(p, O), "O before", "a pair before self")
     assert(j(n, O, n), "T around", "an argument on each side of self")
@@ -41,6 +48,8 @@ run(): () = do
     assert(h(P, p), "G one", "a pair to a trait's type parameter")
     assert(h(P, n, n), "P two", "two arguments beside that parameter")
     assert(h(Q, p), "Q pair", "a pair to the method that overrides it")
+    assert(h(V, ()), "G one", "() beside self")
+    assert(h(V), "V none", "self alone")
   end
 
 end

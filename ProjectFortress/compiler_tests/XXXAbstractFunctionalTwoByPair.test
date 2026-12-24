@@ -1,0 +1,4 @@
+# The checker accepts the object, which the specification refuses, and the call dies at run time, AbstractMethodError.
+tests=XXXAbstractFunctionalTwoByPair
+run
+run_out_contains=REACHED
