@@ -453,33 +453,43 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
       }
     }
 
-  // The answers of a judgement on two types that is built on this analyzer's questions alone, as
-  // the no-less-specific order of coercions is, by the judgement's name and the two types: an
-  // answer is kept as dExc's is, marked if its computation read the context, shared through the
-  // trait table if it read none, and not kept if the computation opened a size.
+  // The answers of a question that is built on this analyzer's questions alone, by the question,
+  // which holds everything else that the answer reads: an answer is kept as dExc's is, marked if its
+  // computation read the context, shared through the trait table if it read none, and not kept if the
+  // computation opened a size, or where `keeps` refuses it. So an answer ends with the check of the
+  // unit whose trait table this is.
   private final val cacheAnswers = ProjectProperties.getBoolean("fortress.analyzer.answers.cache", true)
-  private val answersMemo = new scala.collection.mutable.HashMap[(String, Type, Type), (Boolean, Boolean)]()
+  private val answersMemo = new scala.collection.mutable.HashMap[AnyRef, (AnyRef, Boolean)]()
 
-  def answered(judgement: String, x: Type, y: Type)(compute: => Boolean): Boolean =
+  def kept[A <: AnyRef](question: AnyRef, keeps: A => Boolean)(compute: => A): A =
     if (!cacheAnswers) compute
-    else {
-      val question = (judgement, x, y)
-      answersMemo.get(question) match {
-        case Some((v, contextual)) => if (contextual) traits.readContext(); v
-        case None => traits.sharedAnswer(question) match {
-          case null =>
-            val before = traits.contextReads
-            val opened = openedSizeCount
-            val result = compute
-            if (openedSizeCount == opened) {
-              if (traits.contextReads != before) answersMemo += (question -> (result, true))
-              else traits.shareAnswer(question, result)
-            }
-            result
-          case shared => shared.booleanValue
-        }
+    else answersMemo.get(question) match {
+      case Some((v, contextual)) => if (contextual) traits.readContext(); v.asInstanceOf[A]
+      case None => traits.sharedAnswer(question) match {
+        case null =>
+          val before = traits.contextReads
+          val opened = openedSizeCount
+          val result = compute
+          if (openedSizeCount == opened && keeps(result)) {
+            if (traits.contextReads != before) answersMemo += (question -> (result, true))
+            else traits.shareAnswer(question, result)
+          }
+          result
+        case shared => shared.asInstanceOf[A]
       }
     }
+
+  /**
+   * Whether an answer's types, references and static arguments are well-formed in this scope, for a
+   * question's `keeps`: no answer is kept that holds an ill-formed one, since TypeWellFormedChecker
+   * refuses each call that made such a type, and tells the calls apart by the type's node.
+   */
+  def wellFormed(parts: List[Any]): Boolean =
+    new TypeWellFormedChecker(traits.current, traits.globalEnv, this).accepts(parts)
+
+  /** The answer of a judgement on two types, as the no-less-specific order of coercions is, kept by its name and the types. */
+  def answered(judgement: String, x: Type, y: Type)(compute: => Boolean): Boolean =
+    kept[_root_.java.lang.Boolean]((judgement, x, y), _ => true)(compute).booleanValue
 
   /*
    * Given two types x and y this method computes the constraints

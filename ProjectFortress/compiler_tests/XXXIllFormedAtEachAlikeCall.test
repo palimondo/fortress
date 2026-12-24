@@ -1,0 +1,4 @@
+# Each of two alike calls that make an ill-formed type is refused at its own place.
+tests=IllFormedAtEachAlikeCall
+compile
+compile_err_matches=(?s).*fss:15:.*fss:16:.*fss:17:.*fss:18:.*fss:19:.*fss:20:.*has 6 errors\\..*

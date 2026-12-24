@@ -150,6 +150,17 @@ object SExprUtil {
       
   }
 
+  /** The reference with the overloadings of another of its name, their overloading type and their schema. */
+  def withOverloadingsOf(fnRef: FunctionalRef, other: FunctionalRef): FunctionalRef = {
+    val overs = toListFromImmutable(other.getNewOverloadings)
+    val (typ, schema) = (toOption(other.getOverloadingType), toOption(other.getOverloadingSchema))
+    fnRef match {
+      case SFnRef(a, b, c, d, e, f, _, _, _) => SFnRef(a, b, c, d, e, f, overs, typ, schema)
+      case SOpRef(a, b, c, d, e, f, _, _, _) => SOpRef(a, b, c, d, e, f, overs, typ, schema)
+      case _ => NI.nyi()
+    }
+  }
+
   /**
    * Replaces the static args in a FunctionalRef with the given ones, but only
    * if the FunctionalRef didn't already have any.

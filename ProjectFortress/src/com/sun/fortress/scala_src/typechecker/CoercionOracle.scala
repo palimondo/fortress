@@ -78,7 +78,37 @@ class CoercionOracle(traits: TraitTable,
 
   /** The `moreSpecific` relation; no less specific and unequal. */
   def moreSpecific(t: Type, u: Type): Boolean =
-    analyzer.answered("moreSpecific", t, u)(noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u)))
+    analyzer.answered("moreSpecific", t, u)(byElement(t, u) match {
+      case Some(es) => noLessSpecific(es) && !es.forall { case (a, b) => isTrue(analyzer.equivalent(a, b)) }
+      case None => noLessSpecific(t, u) && !isTrue(analyzer.equivalent(t, u))
+    })
+
+  /**
+   * The elements of two tuples of one size, pair by pair, where each is a trait's type or self at
+   * one. Subtyping, exclusion and coercion of the tuples are then those of their elements, and a
+   * program asks of many tuples of parameter types made of a few types.
+   */
+  private def byElement(t: Type, u: Type): Option[List[(Type, Type)]] = {
+    // no such type is Bottom, below which a tuple is where one of its elements is
+    def ofTrait(e: Type) = e match {
+      case _: TraitType => true
+      case s: TraitSelfType => s.getNamed.isInstanceOf[TraitType]
+      case _ => false
+    }
+    (t, u) match {
+      case (STupleType(_, ts, None, Nil), STupleType(_, us, None, Nil))
+          if ts.size == us.size && ts.forall(ofTrait) && us.forall(ofTrait) => Some(ts.zip(us))
+      case _ => None
+    }
+  }
+
+  // The elements' answers make the tuples': a tuple is a subtype where each element is, two exclude
+  // each other where two elements do, one coerces to the other where it is no subtype and each
+  // element is substitutable (checkCoercionTuple), and no coercion is declared into a tuple to reject.
+  private def noLessSpecific(es: List[(Type, Type)]): Boolean =
+    es.forall { case (a, b) => substitutableFor(a, b) } &&
+      (es.forall { case (a, b) => isTrue(analyzer.subtype(a, b)) } ||
+       es.exists { case (a, b) => analyzer.definitelyExcludes(a, b) })
 
   /**
    * The `moreSpecific` relation on two declarations' arrows, compared on their
@@ -91,9 +121,9 @@ class CoercionOracle(traits: TraitTable,
   }
 
   /** The `noLessSpecific` relation. */
-  def noLessSpecific(t: Type, u: Type): Boolean =
+  def noLessSpecific(t: Type, u: Type): Boolean = byElement(t, u).map(noLessSpecific(_)).getOrElse(
     isTrue(analyzer.subtype(t, u)) ||
-      (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u))
+      (analyzer.definitelyExcludes(t, u) && coercesTo(t, u) && rejects(t, u)))
 
   /**
    * Determines if T rejects U. A numeral coercion's domain, a numeral type,
@@ -149,15 +179,33 @@ class CoercionOracle(traits: TraitTable,
    * `getCoercionsTo` goes from the target.
    */
   def getCoercionTargetsFrom(t: Type): List[TraitType] =
+    analyzer.kept[List[TraitType]](("targets", t), _ => true)(coercionTargets(t, _ => true))
+
+  /**
+   * The type of the given name that T is, extends or can be coerced to. The
+   * default type of a numeral is known by its name, so that no other type is
+   * asked whether the numeral converts into it.
+   */
+  def typeReachedFrom(t: TraitType, name: String): Option[TraitType] = {
+    def named(u: TraitType) = u.getName.getText == name
+    analyzer.kept[Option[TraitType]](("reached", t, name), _ => true) {
+      analyzer.ancestors(t).toList.collect { case u: TraitType if named(u) => u }.headOption.
+        orElse(coercionTargets(t, named).headOption)
+    }
+  }
+
+  /** The types that T can be coerced to among those wanted; no other type is tested. */
+  private def coercionTargets(t: Type, wanted: TraitType => Boolean): List[TraitType] =
     traits.coercingTraits.filter(_.staticParameters.isEmpty).flatMap { ti =>
-      val arrows = toSet(ti.coercions).toList.flatMap(c => makeArrowFromFunctional(c))
-      val sources = arrows.filter(a => !hasStaticParams(a)).map(_.getDomain)
-      // A numeral's type reaches a coercion generic over its four numbers.
-      def generic = Types.isNumeralType(t) &&
-        arrows.exists(a => hasStaticParams(a) && Types.isNumeralType(a.getDomain) &&
-                           inferStaticParams(a, t, None).isDefined)
-      if (sources.exists(s => isTrue(analyzer.subtype(t, s))) || generic) toOption(ti.typeOfSelf).flatMap(getTraitType)
-      else None
+      toOption(ti.typeOfSelf).flatMap(getTraitType).filter(wanted).filter { _ =>
+        val arrows = toSet(ti.coercions).toList.flatMap(c => makeArrowFromFunctional(c))
+        val sources = arrows.filter(a => !hasStaticParams(a)).map(_.getDomain)
+        // A numeral's type reaches a coercion generic over its four numbers.
+        def generic = Types.isNumeralType(t) &&
+          arrows.exists(a => hasStaticParams(a) && Types.isNumeralType(a.getDomain) &&
+                             inferStaticParams(a, t, None).isDefined)
+        sources.exists(s => isTrue(analyzer.subtype(t, s))) || generic
+      }
     }
 
   /**
@@ -341,24 +389,52 @@ class CoercionOracle(traits: TraitTable,
                                  : Option[Option[TraitCoercionInvocation]] = {
     // Most arguments that a call offers a parameter do not coerce: that answer is asked once.
     if (maybeArg.isDefined && !coercesTo(t, u)) return None
+    maybeArg match {
+      case None => coercionFunction(t, u, None, _ => ()).map(_ => None)
+      case Some(arg) =>
+        // The function that the coercion calls depends on the two types alone, but for the place of
+        // its reference, and is found once; where the coercions tie, each argument signals the tie.
+        var tied = false
+        val fn = analyzer.kept[FnRef](("coercion", t, u), fn => !tied && analyzer.wellFormed(List(fn))) {
+          coercionFunction(t, u, maybeArg, tie => { tied = true; errors.signal(tie, arg) }).get.get
+        }
+        val span = NU.getSpan(arg)
+        Some(Some(STraitCoercionInvocation(SExprInfo(span, false, Some(u)), arg, u, setSpan(fn, span).asInstanceOf[FnRef])))
+    }
+  }
 
+  /**
+   * The function of the trait type U that converts a value of type T, where one does: the reference
+   * to it where the coercion is built for an argument, at the argument's place; `onTie` gets the
+   * message where the coercions into U tie.
+   */
+  private def coercionFunction(t: Type,
+                               u: TraitType,
+                               maybeArg: Option[Expr],
+                               onTie: String => scala.Unit)
+                               : Option[Option[FnRef]] = {
     // Get a list of all the (coercion, arrow, inferred args, original arrow)
     // tuples that worked. The inferred args returned are only the unlifted
     // ones, as the lifted args are given in U.
     // The coercions are taken in the order of their declarations' places,
     // file then line then column, not in that of a hashed set (P-181).
+    // They are found once for the two types, for the question whether T
+    // coerces to U and for the coercion that is built then.
     val liftedSargs = toListFromImmutable(u.getArgs)
     def place(c: Coercion) = {
       val s = NU.getSpan(c.ast)
       (s.getFileName, s.getBegin.getLine, s.getBegin.column)
     }
-    val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
-    val coercionsAndArgs = allLiftedCoercions flatMap { liftedCoercion =>
-      inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
-        (liftedCoercion._1,
-         arrowAndSargs._1,
-         liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
-         liftedCoercion._3)
+    lazy val allLiftedCoercions = getCoercionsTo(u).toList.sortBy(lc => place(lc._1))
+    val coercionsAndArgs = analyzer.kept[List[(Coercion, ArrowType, List[StaticArg], ArrowType)]](("coercions", t, u),
+        cs => analyzer.wellFormed(cs.flatMap(_._3))) {
+      allLiftedCoercions flatMap { liftedCoercion =>
+        inferStaticParams(liftedCoercion._2, t, None).filter(a => whereHolds(liftedCoercion._1, a._2, liftedSargs)) map { arrowAndSargs =>
+          (liftedCoercion._1,
+           arrowAndSargs._1,
+           liftedSargs ++ arrowAndSargs._2, // Prepend the lifted static args.
+           liftedCoercion._3)
+        }
       }
     }
     if (coercionsAndArgs.isEmpty) return None
@@ -402,9 +478,9 @@ class CoercionOracle(traits: TraitTable,
         oracle.coversOverlap(fa, ga, allLiftedCoercions.collect {
           case (h, ha, _) if !(h eq f) && !(h eq g) && oracle.lteq(ha, fa) && oracle.lteq(ha, ga) => ha })
       if (!tied.forall(f => tied.forall(g => (f._1 eq g._1) || covered(f._1, f._2, g._1, g._2))))
-        errors.signal(("Ambiguous coercion in coercion to %s: of the declarations applicable to an argument of type %s " +
-                       "only by coercion, none is more specific than every other: %s.").
-                      format(u, t, tied.map(_._2.toString).mkString("; ")), arg)
+        onTie(("Ambiguous coercion in coercion to %s: of the declarations applicable to an argument of type %s " +
+               "only by coercion, none is more specific than every other: %s.").
+              format(u, t, tied.map(_._2.toString).mkString("; ")))
     }
     val AppCandidate(bestArrow, bestSargs, _, bestOverload, bestFnl) = candidates.head
     val coercionId = makeCoercionId(u)
@@ -436,10 +512,7 @@ class CoercionOracle(traits: TraitTable,
                              bestOverload.get.getSchema)
 
     // Rewrite the FnRef so that it filters out dynamically unapplicable arrows.
-    val newFnRef = rewriteApplicand(fnRef, candidates, true).asInstanceOf[FnRef]
-
-    // Make the coercion invocation!
-    Some(Some(STraitCoercionInvocation(SExprInfo(argSpan, false, Some(u)), arg, u, newFnRef)))
+    Some(Some(rewriteApplicand(fnRef, candidates, true).asInstanceOf[FnRef]))
   }
 
   private def checkCoercionTuple(t: TupleType,

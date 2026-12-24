@@ -1,0 +1,25 @@
+(* The same ambiguous coercion at four places, two of them arguments of the same call: each place is refused, also after the first. *)
+component CoercionTieEachTime
+export Executable
+
+trait S end
+trait T end
+trait M extends { S, T } end
+object Mo extends M end
+
+object K(tag: String)
+  coerce(s: S) = K("coercion from S")
+  coerce(t: T) = K("coercion from T")
+end
+
+show(k: K): String = k.tag
+
+run(): () = do
+  m: M = Mo
+  println(show(m))
+  println(show(m))
+  k: K = m
+  j: K = m
+end
+
+end

@@ -513,6 +513,13 @@ object STypesUtil {
     case _ => false
   }
 
+  /** The object types that a reference uses: those that its constructors make, at their static arguments. */
+  def constructedTypes(fn: FunctionalRef)(implicit analyzer: TypeAnalyzer): List[Type] =
+    toListFromImmutable(fn.getNewOverloadings).flatMap(o => toOption(o.getType) match {
+      case Some(a: ArrowType) if getStaticParams(a).isEmpty && isConstructor(o) => Some(a.getRange)
+      case _ => None
+    })
+
   /**
    * Return an identical type but with the given static params removed from it,
    * and its where clause dropped. With keepConditions, its where clause keeps
@@ -1334,12 +1341,13 @@ object STypesUtil {
 
     val sparams = getStaticParams(fnType).filter(_.isLifted)
     if (sparams.isEmpty || fnType.getMethodInfo.isNone) return Some((fnType, Nil))
+    val receiver = getTypeAt(argType, fnType.getMethodInfo.unwrap.getSelfPosition)
 
     // Builds a constraint given the arrow with inference variables.
     def makeConstraint(infArrow: ArrowType, map: Map[Op, Op]): CFormula = {
       // Get the type of the `self` arg and form selfArg <:? selfType
-      val SMethodInfo(selfType, selfPosition) = infArrow.getMethodInfo.unwrap
-      val tConstraint = getTypeAt(argType, selfPosition) match {
+      val SMethodInfo(selfType, _) = infArrow.getMethodInfo.unwrap
+      val tConstraint = receiver match {
         case Some(selfArgType) => checkSubtype(selfArgType, selfType)
         case None => False
       }
@@ -1352,8 +1360,11 @@ object STypesUtil {
     }
 
     // Do the inference, the method's own static params renamed apart from the
-    // receiver's static args.
-    inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
+    // receiver's static args: once for the calls whose receivers have one type.
+    analyzer.kept[Option[(ArrowType, List[StaticArg])]](("lifted", fnType, receiver, mOps),
+        _.forall { case (arrow, sargs) => analyzer.wellFormed(arrow :: sargs) }) {
+      inferStaticParamsHelper(fnType, makeConstraint, true, false, true, renameApart = true)
+    }
   }
 
   /**
@@ -1559,8 +1570,7 @@ object STypesUtil {
         // Get the dynamically applicable overloadings. Any time this method is
         // called, the candidates would have been created with corresponding
         // Overloading nodes; so use those instead of the ones on fn.
-        val pruned = pruneMethodCandidates(candidates, sma)
-        val applicable = if (skipOverloads)  Nil else pruned.flatMap { c =>
+        def applicable = if (skipOverloads) Nil else pruneMethodCandidates(candidates, sma).flatMap { c =>
           c.overloading.flatMap { o =>
             isDynamicallyApplicable(o, bestArrow, unliftedSargs, liftedSargs)
           }
@@ -1569,18 +1579,22 @@ object STypesUtil {
         // overloadings: it dispatches at the assumed type.  A call whose chosen
         // declaration takes static arguments reaches the plain declarations below
         // it, as any other call does.
-        val overloadings =
-          if (skipOverloads || sma.args.exists(assumesType)) applicable
-          else reachedOverloadings(fn, applicable, bestArrow)
+        val assumed = sma.args.exists(assumesType)
+        def filtered = addOverloadings(fn, if (skipOverloads || assumed) applicable
+                                           else reachedOverloadings(fn, applicable, bestArrow), skipOverloads)
+
+        // They depend on the reference's declarations and on the candidates'
+        // instances alone, so they are found once for the calls that are alike.
+        val overloaded =
+          if (skipOverloads) filtered
+          else withOverloadingsOf(fn, analyzer.kept[FunctionalRef](
+                 ("applicand", toListFromImmutable(fn.getNewOverloadings),
+                  candidates.map(c => (c.arrow, c.sargs, c.overloading)), assumed),
+                 ref => analyzer.wellFormed(constructedTypes(ref)))(filtered))
 
         // Add in the filtered overloadings, the inferred static args,
         // and the statically most applicable arrow to the fn.
-
-        addType(
-          addStaticArgs(
-            addOverloadings(fn, overloadings, skipOverloads),
-            unliftedSargs),
-          bestArrow)
+        addType(addStaticArgs(overloaded, unliftedSargs), bestArrow)
 
       case _ if !bestSargs.isEmpty =>
         NI.nyi("No place to put inferred static args in application.")
@@ -2760,10 +2774,14 @@ object STypesUtil {
    */
   def assertAfterTypeChecking(ast: Node): Boolean = {
     var result = false
+    // A type or an overloading that many nodes share, as a declaration's in each reference to its name, is
+    // looked through once.
+    val seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap[Any, java.lang.Boolean])
     object outFinder extends Walker {
       override def walk(node: Any) =
         if (node.isInstanceOf[OutAfterTypeChecking])
           result = true
+        else if ((node.isInstanceOf[Type] || node.isInstanceOf[Overloading]) && !seen.add(node)) node
         // a grammar's templates are checked where they expand
         else if (node.isInstanceOf[GrammarDecl]) node
         else super.walk(node)

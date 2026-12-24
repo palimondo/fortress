@@ -1,0 +1,4 @@
+# An ambiguous coercion is refused at each place that asks for it, not at the first alone.
+tests=CoercionTieEachTime
+compile
+compile_err_contains=File CoercionTieEachTime.fss has 4 errors.

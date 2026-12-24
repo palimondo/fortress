@@ -26,7 +26,6 @@ import com.sun.fortress.nodes_util.SizeConditions
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
-import com.sun.fortress.scala_src.useful.PartialOrder
 import com.sun.fortress.scala_src.useful.SExprUtil._
 import com.sun.fortress.scala_src.useful.SNodeUtil._
 import com.sun.fortress.scala_src.useful.STypesUtil._
@@ -258,6 +257,7 @@ trait Functionals { self: STypeChecker with Common =>
             case _ if atConstructor => None
             case _ =>
               val here = SizeConditions.substitute(c, exprs)
+              analyzer.traits.readContext() // the conditions are the kind environment's
               if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
               else Some(SizeConditions.show(here, vals) + ", which nothing here states")
           }
@@ -705,8 +705,7 @@ trait Functionals { self: STypeChecker with Common =>
     // The numeral types now carry each numeral's four numbers, so the targets
     // are found from one numeral's own type.
     val from = es.flatMap(e => getType(e).filter(Types.isNumeralType)).collect { case t: TraitType => t }.headOption.getOrElse(return None)
-    (analyzer.ancestors(from).toList.collect { case t: TraitType => t } ++
-     coercions.getCoercionTargetsFrom(from)).find(_.getName.getText == name)
+    coercions.typeReachedFrom(from, name)
   }
 
   /**
@@ -1130,709 +1129,156 @@ trait Functionals { self: STypeChecker with Common =>
     // A numeral coercion's number is a ZZ, its default, at a call that a
     // declaration takes so; it converts where it stands only at a call that
     // none takes so (P-174).
+    val question = CallQuestion(preCandidates, args, context, mOpName, fallBackWithoutContext)
     if (!NumeralConversion.numbersAsZZ.value && args.exists(_.left.toOption.exists(coercions.isNumber))) {
       val asZZ = NumeralConversion.numbersAsZZ.withValue(true) {
-        try {
-          STypeCheckerFactory.makeTryChecker(this).typedApplicationOfChecked(preCandidates, iargs, args, context,
-                                                                             mOpName, fallBackWithoutContext, true)
-        } catch { case _: StaticError => None }
+        STypeCheckerFactory.makeNotingChecker(this).choiceIfAny(question, iargs)
       }
-      if (asZZ.isDefined)
-        return NumeralConversion.numbersAsZZ.withValue(true) {
-          typedApplicationOfChecked(preCandidates, iargs, args, context, mOpName, fallBackWithoutContext, true)
+      if (asZZ.isDefined) return asZZ.map(c => (c.candidates, c.callType))
+    }
+    typedByChoice(question, iargs)
+  }
+
+  /**
+   * The call typed by the declaration that DeclarationChoice gives it, or its
+   * refusal signalled where that gives none.
+   */
+  private def typedByChoice(question: CallQuestion, iargs: List[Expr])
+                           (implicit errorFactory: ApplicationErrorFactory)
+                            : Option[(List[AppCandidate], Type)] = {
+    keptChoice(question, iargs) match {
+      case Chosen(candidates, callType) => return Some((candidates, callType))
+      // No candidate: each declaration's refusal, and each numeral outside
+      // the range of a parameter type that would take it.
+      case NoneApplies(reasons) =>
+        errors.signal(errorFactory.makeApplicationError(reasons))
+        signalNumeralRanges(question.declarations, question.args)
+      case Unfixed(reasons) => errors.signal(errorFactory.makeApplicationError(reasons))
+      case Tied(declarations, byCoercion, ofUnit) => signalAmbiguity(declarations, question.args, byCoercion, ofUnit)
+    }
+    None
+  }
+
+  /**
+   * The choice among the question's declarations, made once for the questions of
+   * one shape (QuestionShape) in this check of the unit, those whose answer reads
+   * the static parameters or conditions in scope in that scope alone. The choice
+   * is made each time where it signals a tie among a type's coercions, reads an
+   * argument as it is written, or makes an ill-formed type (TypeAnalyzer.wellFormed),
+   * and where an argument has no shape (shapeOf).
+   */
+  private def keptChoice(question: CallQuestion, iargs: List[Expr])
+                        (implicit errorFactory: ApplicationErrorFactory): Choice = {
+    lazy val quiet = STypeCheckerFactory.makeNotingChecker(this)
+    // The choice, and whether it read nothing but the question's shape.
+    def made: (Choice, Boolean) =
+      try { quiet.choice(question, iargs) } finally { quiet.noted.foreach(errors.signal(_)) }
+    KeptChoice.shapeOf(question, shapeOf) match {
+      case None => made._1
+      case Some(shape) =>
+        var first: Option[Choice] = None
+        def answer = analyzer.kept[KeptChoice](shape, _ ne NotKept) {
+          val (choice, ofShape) = made
+          first = Some(choice)
+          if (ofShape && analyzer.wellFormed(KeptChoice.madeBy(choice))) KeptChoice.of(question, choice) else NotKept
         }
-    }
-    typedApplicationOfChecked(preCandidates, iargs, args, context, mOpName, fallBackWithoutContext, true)
-  }
-
-  /**
-   * typedApplication over its args checked without an expected type. A
-   * numeral that stands beside a value has the value's type
-   * (besideValues), so the call is resolved as the call with a value of that
-   * type in its place. The value counts only where the declaration so chosen
-   * takes both at one type (atOneType): the 10 of 10^n does not stand at the
-   * type of an n that the power takes at AnyIntegral. Where it does not
-   * count, and in a call that no declaration takes with the numeral at its
-   * type, the next nearest value decides. Where none does, or where that one
-   * type is wider than the value's, as Any, the numeral goes to the most
-   * specific declaration that its own conversion reaches, or else stays at
-   * its default, as with no value beside it.
-   */
-  def typedApplicationOfChecked(preCandidates: List[PreAppCandidate],
-                                iargs: List[Expr],
-                                args: List[Either[Expr, FnExpr]],
-                                context: Option[Type],
-                                mOpName: Option[Op],
-                                fallBackWithoutContext: Boolean,
-                                retry: Boolean)
-                               (implicit errorFactory: ApplicationErrorFactory)
-                                : Option[(List[AppCandidate], Type)] = {
-    // The call with the numerals at the types of the values given.
-    type Places = List[Option[Beside]]
-    def resolvedWith(checker: Functionals, places: Places) = {
-      val placed = places.map(_.map(_.numeral))
-      checker.resolvedApplication(preCandidates, iargs,
-                                  args.zip(placed).map { case (a, p) => p.map(Left(_)).getOrElse(a) },
-                                  args.zip(placed).map { case (a, p) => p.flatMap(_ => a.left.toOption) },
-                                  context, mOpName, fallBackWithoutContext, retry)
-    }
-    val results = scala.collection.mutable.Map[List[Option[Type]], Option[(List[AppCandidate], Type)]]()
-    def tried(places: Places) = results.getOrElseUpdate(places.map(_.map(_.valueType)),
-      try { resolvedWith(STypeCheckerFactory.makeTryChecker(this), places) } catch { case _: StaticError => None })
-    def sameDeclaration(a: AppCandidate, b: AppCandidate) =
-      a.overloading.isDefined && a.overloading.map(_.getUnambiguousName) == b.overloading.map(_.getUnambiguousName)
-    // The call decided with each numeral at the first of the values left to it.
-    @scala.annotation.tailrec
-    def decided(left: List[List[Beside]]): Option[(List[AppCandidate], Type)] = {
-      val places = left.map(_.headOption)
-      val none = places.forall(_.isEmpty)
-      (if (none) None else tried(places)) match {
-        case Some(atValues@(chosen :: _, _)) =>
-          val apart = places.zipWithIndex.map { case (p, i) => p.exists(v => !atOneType(chosen, args, i, v.at)) }
-          if (apart.contains(true))
-            decided(left.zip(apart).map { case (vs, a) => if (a) vs.tail else vs })
-          else {
-            val params = zipWithDomain(args, chosen.arrow.getDomain).map(_._2)
-            val rest = places.zipWithIndex.map { case (p, i) =>
-              p.filterNot(v => params.lift(i).exists(u => isSubtype(v.valueType, u) && !isSubtype(u, v.valueType))) }
-            if (rest == places) Some(atValues)
-            else tried(rest) match {
-              case r@Some((own :: _, _))
-                   if sameDeclaration(own, chosen) || coercions.moreSpecificDeclared(schema(own), schema(chosen)) => r
-              case _ => Some(atValues)
-            }
+        val given = shape.withoutNumerals match {
+          case None => answer
+          case Some(s) => analyzer.kept[KeptChoice](s, _ ne NotKept) {
+            val a = answer
+            if (first.isEmpty || quiet.numeralsRead) ByNumerals else a
+          } match {
+            case ByNumerals if first.isEmpty => answer
+            case a => a
           }
-        case _ if left.exists(_.size > 1) => decided(left.map(vs => if (vs.size > 1) vs.tail else vs))
-        case _ => resolvedWith(this, args.map(_ => None))
-      }
-    }
-    decided(besideValues(args))
-  }
-
-  /**
-   * Whether the candidate takes the args at positions i and j at one type: at
-   * two parameters of one type, a type parameter of the declaration's own
-   * being the same type only as itself, or at self and at a parameter whose
-   * type lies below the trait that declares the method, as at
-   * =(self, other: T) in Equality[\T\].
-   */
-  private def atOneType(c: AppCandidate, args: List[Either[Expr, FnExpr]], i: Int, j: Int): Boolean = {
-    def paramsOf(domain: Type) = zipWithDomain(args, domain).map(_._2).lift
-    val own = ownParams(schema(c))
-    def ownAt(k: Int) = paramsOf(schema(c).getDomain)(k).collect { case v: VarType if own(v.getName) => v.getName }
-    def below(t: Type, u: Type) = u match {
-      case s: TraitSelfType => isSubtype(t, s.getNamed)
-      case _ => false
-    }
-    if (ownAt(i).isDefined || ownAt(j).isDefined) ownAt(i) == ownAt(j)
-    else (paramsOf(c.arrow.getDomain)(i), paramsOf(c.arrow.getDomain)(j)) match {
-      case (Some(t), Some(u)) => isSubtype(t, u) && isSubtype(u, t) || below(t, u) || below(u, t)
-      case _ => true
-    }
-  }
-
-  /** A value beside a numeral in a call: its position, the type of it that takes the numeral, and the numeral so converted. */
-  private case class Beside(at: Int, valueType: Type, numeral: Expr)
-
-  /**
-   * For each argument that is a numeral, the values beside it whose types
-   * take it: those on its left first, then those on its right, the nearest
-   * first. A value's
-   * type is its own, or, where that declares no coercion from a numeral, the
-   * one narrowest above it that does. A value of a type that takes no
-   * numeral, as Any, Number or a type parameter, fixes none. A constant that
-   * the fold wrote, and a join whose every result is a numeral, stand as a
-   * numeral does.
-   */
-  private def besideValues(args: List[Either[Expr, FnExpr]]): List[List[Beside]] = {
-    def isNumeral(a: Either[Expr, FnExpr]) = a match {
-      case Left(e) => foldedConstant(e) || resultLeaves(e).forall(NumeralConversion.isNumeral)
-      case _ => false
-    }
-    def into(e: Expr, t: Type): Option[Expr] =
-      if (foldedConstant(e)) (if (getType(e).exists(isSubtype(_, t))) Some(e) else placedAt(e, t))
-      else numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t))
-    def takes(v: Expr, e: Expr): Option[(Type, Expr)] = getType(v).map(normalize).flatMap {
-      case s: TraitSelfType => Some(s.getNamed)
-      case t => Some(t)
-    }.flatMap { t =>
-      into(e, t).map((t, _)).orElse(t match {
-        case tt: TraitType if !coercions.getCoercionsTo(tt).exists(c => isNumeralType(c._2.getDomain)) =>
-          val above = analyzer.ancestors(tt).toList.flatMap(a => into(e, a).map((a: Type, _)))
-          above.find(a => above.forall(b => isSubtype(a._1, b._1)))
-        case _ => None
-      })
-    }
-    val numerals = args.map(isNumeral)
-    if (!numerals.contains(true) || !numerals.contains(false)) return args.map(_ => Nil)
-    args.zipWithIndex.map {
-      case (Left(e), i) if numerals(i) =>
-        ((i - 1 to 0 by -1) ++ (i + 1 until args.size)).toList.filterNot(numerals(_)).
-          flatMap(j => args(j).left.toOption.flatMap(takes(_, e)).map { case (t, c) => Beside(j, t, c) })
-      case _ => Nil
+        }
+        first.getOrElse(given.at(question, getStaticArgsFromApp(errorFactory.app).getOrElse(Nil)))
     }
   }
 
   /**
-   * typedApplicationOfChecked for args whose numerals beside a value already
-   * stand at the value's type, each of them in `written` as the program
-   * writes it, from which it converts, exactly, into a parameter type that
-   * is not that type. With `retry`, a call that no attempt keeps is tried by
-   * the argument retry before the attempts' fallback.
+   * What a choice reads of a checked argument; None for one of which it may read
+   * more: a numeral coercion's number, an array literal, and an expression whose
+   * numerals convert where they stand, as a tuple or an if.
    */
-  private def resolvedApplication(preCandidates: List[PreAppCandidate],
-                                  iargs: List[Expr],
-                                  args: List[Either[Expr, FnExpr]],
-                                  written: List[Option[Expr]],
-                                  context: Option[Type],
-                                  mOpName: Option[Op],
-                                  fallBackWithoutContext: Boolean,
-                                  retry: Boolean)
-                                 (implicit errorFactory: ApplicationErrorFactory)
-                                  : Option[(List[AppCandidate], Type)] = {
-
-    // A candidate, with its declaration's arrow when it is compared on its
-    // declared domain, and whether the promotion instantiated it.
-    type Ranked = (AppCandidate, Option[ArrowType], Boolean)
-    type Attempt = List[(Either[AppCandidate, OverloadingError], Option[ArrowType], Boolean)]
-    def isUnion(sarg: StaticArg) = sarg match {
-      case STypeArg(_, false, _: UnionType) => true
-      case _ => false
-    }
-    def generic(pc: PreAppCandidate) = getStaticParams(pc.arrow).exists(!_.isLifted)
-
-    // Filter the overloadings that are applicable, by subtyping or with
-    // coercion. A candidate without static parameters is checked alike in
-    // every attempt, so it is checked once.
-    val plain = scala.collection.mutable.Map[Int, (Either[AppCandidate, OverloadingError], Option[ArrowType], Boolean)]()
-    def check(pc: PreAppCandidate, ctx: Option[Type], coerce: Boolean, promote: Option[List[StaticArg]] = None) =
-      checkApplicable(pc, ctx, args, mOpName, coerce, promote) match {
-        case Left(c) if written.exists(_.isDefined) => fromWritten(c) match {
-          case Some(w) => Left(w)
-          case None => Right(errorFactory.makeNotApplicableError(pc.arrow, args))
-        }
-        case e => e
-      }
-    // The candidate with each numeral that stands at a value's type and that
-    // the candidate converts further converted instead as the program writes
-    // it: one conversion, from its exact value. None where the parameter type
-    // takes no such numeral, since coercions do not chain (P-174).
-    def fromWritten(c: AppCandidate): Option[AppCandidate] = {
-      val ps = zipWithDomain(c.args, c.arrow.getDomain).map(_._2)
-      if (c.args.size != args.size || ps.size != args.size) return Some(c)
-      val as = c.args.zip(args).zip(written).zip(ps).map {
-        case (((a, Left(e)), Some(w)), p) if !(a eq e) =>
-          numeralJoinInto(w, p).orElse(coercions.buildCoercion(w, p)).orElse(placedAt(w, p)).getOrElse(return None)
-        case (((a, _), _), _) => a
-      }
-      Some(AppCandidate(c.arrow, c.sargs, as, c.overloading, c.fnl))
-    }
-    def applicable(ctx: Option[Type], coerce: Boolean): Attempt = preCandidates.zipWithIndex.map { case (pc, i) =>
-      if (getStaticParams(pc.arrow).isEmpty)
-        plain.getOrElseUpdate(i, (check(pc, ctx, coerce), None, false))
-      else check(pc, ctx, coerce) match {
-        case Left(c) if !coerce && c.sargs.exists(isUnion) =>
-          check(pc, ctx, false, Some(c.sargs.filter(!_.isLifted))) match {
-            case Left(promoted) => (Left(promoted), Some(pc.arrow), true)
-            case _ => (Left(c), None, false)
-          }
-        case Left(c) if coerce && generic(pc) => (Left(c), Some(pc.arrow), false)
-        case e => (e, None, false)
-      }
-    }
-    // The span of a candidate's declaration: its index entry's, or that of
-    // its overloading's unambiguous name, which the declaration's span makes.
-    // A candidate with neither, as an arrow of a variable's type, has none.
-    def declarationSpan(c: Ranked): Option[Span] =
-      c._1.fnl.flatMap(f => Option(f.getSpan)).orElse(c._1.overloading.map(o => NU.getSpan(o.getUnambiguousName)))
-    // A candidate's place: its declaration's file, then its position there;
-    // one without a declaration comes first. The candidates of an attempt are
-    // in this order, which the sort keeps among those that neither precedes,
-    // so that a tie's head is the program's, not the order of a hashed set of
-    // declarations.
-    def place(c: Ranked): (String, Int, Int) = declarationSpan(c) match {
-      case Some(s) => (s.getFileName, s.getBegin.getLine, s.getBegin.column)
-      case None => ("", 0, 0)
-    }
-    def candidatesOf(es: Attempt): List[Ranked] =
-      es.collect { case (Left(c), d, p) => (c, d, p) }.sortBy(place)
-    // A coercion the call needs, not one the promotion introduced, nor the
-    // one that gave an arg of the call its type, a numeral beside a value.
-    def converted(c: Ranked): List[(Expr, Option[Expr])] = {
-      val as = c._1.args
-      if (as.size == args.size) as.zip(args).map { case (a, e) => (a, e.left.toOption) }
-      else as.map((_, None))
-    }.filter { case (a, e) => !e.exists(_ eq a) && NumeralConversion.counts(a) }
-    def counted(c: Ranked) = !c._3 && converted(c).nonEmpty
-    // By the instances at the call, but not against the order of the declared
-    // domains: a declaration with static parameters whose instance is the more
-    // specific, as =/=[\T\](a: T, b: T) at ZZ32 beside Equality[\ZZ32\]'s
-    // =/=(self, other: ZZ32), stays the less specific where its declared
-    // domain holds the other's (P-45), as walk orders the two.
-    def moreSpecific(a: Ranked, b: Ranked) = {
-      def byInstance(a: Ranked, b: Ranked) =
-        moreSpecificCandidate(a._1, b._1, a._2, b._2, !counted(a), !counted(b))
-      def against(a: Ranked, b: Ranked) =
-        !counted(a) && !counted(b) && ownParams(declaredOf(a)).nonEmpty && above(b, a)
-      if (byInstance(a, b)) !against(a, b) else byInstance(b, a) && against(b, a)
-    }
-    // An attempt by subtyping holds the candidates that fit the call without a
-    // coercion it needs; an attempt with coercion holds all it finds.
-    def holds(es: Attempt, coerce: Boolean) =
-      if (coerce) candidatesOf(es).nonEmpty else candidatesOf(es).exists(!counted(_))
-    def paramTypes(c: Ranked) = zipWithDomain(c._1.args, c._1.arrow.getDomain).map(_._2)
-    def sameTypes(a: List[Type], b: List[Type]) =
-      a.size == b.size && a.zip(b).forall(p => Formula.isTrue(analyzer.equivalent(p._1, p._2)))
-    // The candidates no other candidate is more specific than.
-    def minimal(cs: List[Ranked]) = new PartialOrder[Ranked](cs, moreSpecific).minimal
-    // The declaration that a candidate comes from, as it is declared: its
-    // arrow before any static argument is inferred, a dotted method's with
-    // the static parameters of the trait that declares it, and self at its
-    // trait's type, as a functional method's self parameter has it in the
-    // signature (FunctionalMethod.parameters).
-    object atTrait extends Walker {
-      override def walk(node: Any): Any = node match {
-        case t: TraitSelfType if !t.getComprised.isEmpty =>
-          new TraitSelfType(t.getInfo, t.getNamed, java.util.Collections.emptyList[NamedType]())
-        case _ => super.walk(node)
-      }
-    }
-    def declaredOf(c: Ranked): ArrowType = {
-      val schema = c._1.overloading.flatMap(o => toOption(o.getSchema)).orElse(c._2).getOrElse(c._1.arrow)
-      atTrait(c._1.fnl match {
-        // a dotted member, getters and setters among them, at its declaration with its
-        // trait's static parameters lifted, so that they are bound where it is compared
-        case Some(m: Method) => makeArrowFromFunctional(m.originalMethod, true).getOrElse(schema)
-        case _ => schema
-      }).asInstanceOf[ArrowType]
-    }
-    def schemaOf(pc: PreAppCandidate): ArrowType =
-      pc.overloading.flatMap(o => toOption(o.getSchema)).getOrElse(pc.arrow)
-    // Whether a declaration with static parameters may run at the call: no
-    // argument's type excludes its parameter type there, read with its static
-    // parameters in scope.
-    def mayRun(d: ArrowType): Boolean = {
-      val within = analyzer.extend(getStaticParams(d), None)
-      !zipWithDomain(args.map(_.left.toOption.flatMap(getType).getOrElse(Types.ANY)), d.getDomain).exists {
-        case (t, p) => within.definitelyExcludes(t, p) }
-    }
-    // The type of a tie among declarations without static parameters that fit
-    // the call as it is, where no declaration more specific than one of them
-    // that the call may run has static parameters: the intersection of their
-    // return types (P-60). A tie of two declarations whose parameter types
-    // exclude each other is at a type that holds no value, which no comprises
-    // clause covers: it is no P-60 tie (P-181). Nor is a tie among dotted
-    // methods: two of them are compared by their receivers and their parameter
-    // types both (overloading.tex, "Overloading Resolution"), and the
-    // overloading check accepts a dotted method's set by the Meet Rule alone,
-    // never by coverage (OverloadingChecker.coverageRule), so no declarations
-    // are known to hold every value of the tied ones' overlap.
-    def dotted(c: Ranked) = c._1.fnl.exists(_.isInstanceOf[Method])
-    def tieType(top: List[Ranked]): Option[Type] =
-      if (top.size > 1 && !top.exists(counted) && !top.exists(dotted) &&
-          top.forall(c => c._2.isEmpty && !c._3 && c._1.sargs.isEmpty && getStaticParams(declaredOf(c)).isEmpty) &&
-          !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))) &&
-          !top.exists(c => top.exists(d => !(d eq c) && paramTypes(c).size == paramTypes(d).size &&
-            paramTypes(c).zip(paramTypes(d)).exists(p => analyzer.definitelyExcludes(p._1, p._2)))) &&
-          !preCandidates.exists { pc =>
-            val d = schemaOf(pc)
-            getStaticParams(d).nonEmpty &&
-            top.exists(c => coercions.moreSpecificDeclared(d, declaredOf(c))) && mayRun(d)
-          })
-        Some(analyzer.meet(top.map(_._1.arrow.getRange)))
-      else None
-    // Of the most specific candidates, one declaration met twice, as through
-    // an api and an import, counts once.
-    def sameDeclaration(a: Ranked, b: Ranked) = (declarationSpan(a), declarationSpan(b)) match {
-      case (Some(f), Some(g)) => f == g
-      case _ => false
-    }
-    def distinctOf(top: List[Ranked]) =
-      top.foldLeft(List[Ranked]())((ds, c) => if (ds.exists(sameDeclaration(_, c))) ds else ds :+ c)
-    // The one that the rules order above every other: by its declaration's
-    // parameter types as declared, self at its trait's type and a dotted
-    // method's receiver among them, a declaration with static parameters on
-    // its declared domain, with no static argument inferred
-    // (overloading.tex, "Overloading Resolution"; P-45).
-    def above(a: Ranked, b: Ranked) = coercions.moreSpecificDeclared(declaredOf(a), declaredOf(b))
-    def decide(distinct: List[Ranked]): Option[Ranked] =
-      if (distinct.size == 1) distinct.headOption
-      else if (distinct.exists(counted)) None
-      else distinct.find(c => distinct.forall(d => (d eq c) || above(c, d)))
-    // Whether the trait or object named n extends the one named m, at any
-    // depth.
-    def inherits(n: Id, m: Id): Boolean = {
-      var seen = Set[String]()
-      var work = List(n)
-      while (work.nonEmpty) {
-        val t = work.head
-        work = work.tail
-        toOption(traits.typeCons(t)) match {
-          case Some(ti: TraitIndex) =>
-            val ps = toListFromImmutable(ti.extendsTypes).map(_.getBaseType).collect { case tt: TraitType => tt.getName }
-            if (ps.exists(p => NU.nameString(p) == NU.nameString(m))) return true
-            ps.foreach { p => if (!seen(NU.nameString(p))) { seen += NU.nameString(p); work = p :: work } }
-          case _ =>
-        }
-      }
-      false
-    }
-    // Whether a's declaration, with the modifier override, overrides b's: a
-    // method or functional method of a type below b's declaring type, with
-    // self at the same position. A call that both take has a receiver of a's
-    // type, which does not inherit b's (traits.tex, "Method Declarations").
-    def overrides(a: Ranked, b: Ranked): Boolean = (selfDeclaration(a), selfDeclaration(b)) match {
-      case (Some((f, ft, fp)), Some((g, gt, gp))) =>
-        f.mods.isOverride && fp == gp && f.isInstanceOf[FunctionalMethod] == g.isInstanceOf[FunctionalMethod] &&
-        inherits(ft, gt)
-      case _ => false
-    }
-    // A candidate's declaration as a method or functional method, with its
-    // declaring trait and self's position: its index entry, or, for a call of
-    // a functional method, the entry of the trait that its arrow's self type
-    // names whose span is the candidate's declaration's.
-    def selfDeclaration(c: Ranked): Option[(Functional, Id, Int)] = c._1.fnl match {
-      case Some(f: HasSelfType) => Some((f.asInstanceOf[Functional], f.declaringTrait, f.selfPosition))
-      case _ =>
-        val span = declarationSpan(c)
-        toOption(c._1.arrow.getMethodInfo).flatMap { mi =>
-          (mi.getSelfType match {
-            case t: TraitSelfType => t.getNamed
-            case t => t
-          }) match {
-            case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
-              case Some(ti: TraitIndex) =>
-                com.sun.fortress.scala_src.useful.Sets.toSet(ti.functionalMethods.secondSet).find(m => span.exists(_ == m.getSpan)).
-                  map(m => (m.asInstanceOf[Functional], m.declaringTrait, m.selfPosition))
-              case _ => None
-            }
-            case _ => None
-          }
-        }
-    }
-    // A tie that the rules leave, which an override decides: of the tied
-    // declarations without the ones that another of them overrides, the one
-    // that the rules order above every other.
-    def decideByOverride(distinct: List[Ranked]): Option[Ranked] = {
-      val unhidden = distinct.filterNot(d => distinct.exists(c => !(c eq d) && overrides(c, d)))
-      if (unhidden.size < distinct.size) decide(unhidden) else None
-    }
-    // The type of the call that the candidates resolve to: the decided
-    // declaration's, else P-60's tie's, else the one an override decides,
-    // else the first candidate no other is more specific than, or the first
-    // where each has one more specific.
-    def callType(cs: List[Ranked]): Type = {
-      val top = minimal(cs)
-      val distinct = distinctOf(top)
-      decide(distinct).map(_._1.arrow.getRange).orElse(tieType(top)).
-        orElse(decideByOverride(distinct).map(_._1.arrow.getRange)).
-        getOrElse(top.headOption.getOrElse(cs.head)._1.arrow.getRange)
-    }
-    def kept(es: Attempt, coerce: Boolean) = holds(es, coerce) && context.forall(c =>
-      coercions.substitutableFor(callType(candidatesOf(es)), c))
-    // Each attempt: whether it is given the context, whether it coerces, and
-    // the attempt itself.
-    val attempts: List[(Boolean, Boolean, () => Attempt)] =
-      if (context.isDefined)
-        List((false, false, () => applicable(None, false)), (true, false, () => applicable(context, false)),
-             (true, true, () => applicable(context, true)), (false, true, () => applicable(None, true)))
-      else List((true, false, () => applicable(None, false)), (true, true, () => applicable(None, true)))
-    val tried = attempts.to(LazyList).map { case (withContext, coerce, a) => (withContext, coerce, a()) }
-    val keptAttempt = tried.find { case (_, coerce, a) => kept(a, coerce) }
-    if (keptAttempt.isEmpty && retry)
-      retypedApplication(preCandidates, iargs, args, context, mOpName, fallBackWithoutContext).
-        foreach(r => return Some(r))
-    val es = keptAttempt.map(_._3).getOrElse {
-      // No attempt is kept: of the attempts with the context, or for a call
-      // written f(x) of those without it, the first that holds a candidate,
-      // whatever its result, else the first that finds more than one
-      // instance (ambiguousInstances), and otherwise the first.
-      val from = tried.filter(_._1 != (fallBackWithoutContext && context.isDefined))
-      from.find { case (_, coerce, a) => holds(a, coerce) }.
-        orElse(from.find(_._3.exists { case (Right(_: AmbiguousInstanceError), _, _) => true; case _ => false })).
-        getOrElse(from.head)._3
-    }
-
-    // A call with a numeral argument, whose attempt by subtyping is kept: the
-    // candidates that only the numerals' own coercions reach, each strictly
-    // below, on its declared parameter types and by subtyping, every most
-    // specific candidate of the attempt by subtyping. They are sought only
-    // where such a candidate has a numeral at a parameter whose type is not
-    // the numeral's default type: at its default type no other declaration
-    // lies below by a numeral's coercion. A type parameter of the
-    // declaration's own is no such type, though the call's instance has the
-    // default there: g(5) runs g(x: NN32) beside g[\T\](x: T).
-    val numeralAt = args.zipWithIndex.collect { case (Left(e), i) if NumeralConversion.isNumeral(e) => (i, e) }
-    def atDefaultType(e: Expr, t: Type) = t match {
-      case tt: TraitType => tt.getArgs.isEmpty && NumeralConversion.defaultName(e).exists(_ == tt.getName.getText)
-      case _ => false
-    }
-    def onlyNumerals(c: Ranked) =
-      c._1.args.size == args.size && converted(c).forall(_._2.forall(NumeralConversion.isNumeral))
-    def declared(c: Ranked) = c._2.getOrElse {
-      val d = declaredOf(c)
-      if (ownParams(d).isEmpty) c._1.arrow else d
-    }
-    def numeralAttempt: Option[Attempt] = keptAttempt match {
-      case Some((withContext, false, a)) if numeralAt.nonEmpty =>
-        val heads = minimal(candidatesOf(a).filter(!counted(_)))
-        def open(h: Ranked) = {
-          val ps = paramTypes(h)
-          val own = ownParams(declaredOf(h))
-          val written = if (own.isEmpty) ps else zipWithDomain(args, declaredOf(h).getDomain).map(_._2)
-          def isOwn(i: Int) = written.lift(i) match {
-            case Some(v: VarType) => own(v.getName)
-            case _ => false
-          }
-          ps.size == args.size && numeralAt.exists { case (i, e) => !atDefaultType(e, ps(i)) || isOwn(i) }
-        }
-        if (!heads.exists(open)) None
-        else {
-          val below = applicable(if (withContext) context else None, true).filter {
-            case (Left(c), d, p) =>
-              val r = (c, d, p)
-              counted(r) && onlyNumerals(r) &&
-              heads.forall(h => coercions.moreSpecificDeclared(declared(r), declared(h)))
-            case _ => false
-          }
-          if (below.isEmpty ||
-              !context.forall(t => coercions.substitutableFor(callType(candidatesOf(below)), t))) None
-          else Some(below)
-        }
+  private def shapeOf(e: Expr): Option[ArgumentShape] = {
+    def value(t: Type) = ValueShape(t, retypable(e), NumeralConversion.counts(e))
+    def numeral(n: Expr): Option[NumeralShape] = getType(n).flatMap(t => n match {
+      case SIntLiteralExpr(SExprInfo(_, paren, _), text, v) => Some(NumeralShape(text, List(v), paren, t))
+      case SFloatLiteralExpr(SExprInfo(_, paren, _), text, i, n, b, p) =>
+        def big(k: Int) = _root_.java.math.BigInteger.valueOf(k)
+        Some(NumeralShape(text, List(i, n, big(b), big(p)), paren, t))
       case _ => None
-    }
-
-    // The call's candidates from an attempt, the most specific at the head.
-    // With `quiet`, an attempt that does not resolve to one candidate signals
-    // nothing and gives none.
-    def resolved(es: Attempt, quiet: Boolean): Option[(List[AppCandidate], Type)] = {
-    val candidates = candidatesOf(es)
-    val overloadingErrors = es.collect { case (Right(e), _, _) => e }
-
-    // If there were no candidates, report errors, and each numeral outside
-    // the range of a parameter type that would take it.
-    if (candidates.isEmpty) {
-      if (quiet) return None
-      errors.signal(errorFactory.makeApplicationError(overloadingErrors))
-      signalNumeralRanges(preCandidates, args)
-      return None
-    }
-
-    // Sort the arrows and instantiations to find the statically most
-    // applicable. Then update each candidate's Overloading node. The sort and
-    // the minimal candidates below read one order.
-    val order = new PartialOrder[Ranked](candidates, moreSpecific)
-    val sorted = order.linear
-
-    // An overloading more specific than every candidate, whose size the call
-    // does not fix, or whose instance no rule chooses, compared on its
-    // declared domain, makes the call an error.
-    val unfixed = overloadingErrors.filter {
-      case NoContextError(_, _, Some(u)) => candidates.forall(c => moreSpecificCandidate(u, c._1, None, c._2, false, c._3))
-      case AmbiguousInstanceError(d, _, u) => candidates.forall(c => moreSpecificCandidate(u, c._1, Some(d), c._2, false, c._3))
-      case _ => false
-    }
-    if (!unfixed.isEmpty) {
-      if (quiet) return None
-      errors.signal(errorFactory.makeApplicationError(unfixed))
-      return None
-    }
-
-    // Ensure that the head is the most specific: the one candidate no other
-    // is more specific than.
-    val top = order.minimal
-
-    // A tie of a call with a numeral argument, whether the tied candidates
-    // differ only where the argument is a numeral or elsewhere too:
-    // each numeral is read as its default, ZZ32 (ZZ64 or ZZ by magnitude) or
-    // RR64 with a radix point, and each constant that the fold wrote, n / d
-    // or -(0.5), as its own default, the type its check gave it, QQ for a
-    // quotient and RR64 with a radix point; the call
-    // resolves as an argument of that type would, over every candidate: of
-    // those the readings fit, the ones they fit without coercion first. At a
-    // position whose declared type is a bare type parameter, a reading fits a
-    // candidate compared on its declared arrow by that parameter's bound.
-    def numeralTie(): Option[Ranked] = {
-      val exprs = args.map(_.left.toOption)
-      val n = exprs.size
-      if (top.exists(c => paramTypes(c).size != n)) return None
-      def read(e: Expr) = isNumeral(e) || foldedConstant(e)
-      if (!exprs.exists(_.exists(read))) return None
-      val readings = (0 until n).toList.flatMap(i => exprs(i).filter(read).map(e =>
-        (i, if (isNumeral(e)) numeralReading(List(e)) else getType(e))))
-      if (readings.exists(_._2.isEmpty)) return None
-      // The types a reading must fit at position i of a candidate.
-      def targets(c: Ranked, i: Int, r: Type): List[Type] = {
-        val bare = c._2.flatMap { d =>
-          val sps = getStaticParams(d).filter(sp => !sp.isLifted && sp.getKind.isInstanceOf[KindType])
-          zipWithDomain(args, d.getDomain).lift(i).map(_._2) match {
-            case Some(v: VarType) => sps.find(_.getName == v.getName).map { sp =>
-              object subst extends Walker {
-                override def walk(node: Any): Any = node match {
-                  case w: VarType if w.getName == v.getName => r
-                  case _ => super.walk(node)
-                }
-              }
-              toListFromImmutable(sp.getExtendsClause).map(b => subst(b).asInstanceOf[Type])
-            }
-            case _ => None
-          }
-        }
-        bare.getOrElse(List(paramTypes(c)(i)))
-      }
-      def fitsBy(c: Ranked, rel: (Type, Type) => Boolean) = readings.forall { case (i, r) =>
-        targets(c, i, r.get).forall(t => rel(r.get, t)) }
-      val fits = candidates.filter(fitsBy(_, coercions.substitutableFor))
-      val unconverted = fits.filter(fitsBy(_, (r, t) => isSubtype(r, t)))
-      val among = if (unconverted.nonEmpty) unconverted else fits
-      among.filter(c => !among.exists(d => !(d eq c) && moreSpecific(d, c))) match {
-        case List(c) => Some(c)
-        case _ => None
-      }
-    }
-
-    val distinct = distinctOf(top)
-    val decided: Option[Ranked] = decide(distinct)
-    // A candidate declared in the unit being checked.
-    val unitFile = NU.getSpan(current.ast).getFileName
-    def ofThisUnit(c: Ranked) = declarationSpan(c).exists(_.getFileName == unitFile)
-    // A tie among declarations whose declared domains are equivalent, which
-    // the No Duplicates Rule refuses: the overloading check judges it, and its
-    // refusal is the one reported, since StaticChecker reports the errors of
-    // the first stage that finds any.
-    def duplicates(cs: List[Ranked]) = {
-      val oracle = new com.sun.fortress.scala_src.overloading.OverloadingOracle()(analyzer)
-      cs.forall(c => oracle.equiv(declaredOf(c), declaredOf(cs.head)))
-    }
-
-    val head: Option[Ranked] =
-      if (top.size == 1) top.headOption
-      else if (decided.isDefined) decided
-      // A tie with coercions, whose candidates differ in their parameter
-      // types, is the numeral's or an ambiguity.
-      else if (top.nonEmpty && top.exists(counted) &&
-               !top.forall(c => sameTypes(paramTypes(c), paramTypes(top.head))))
-        numeralTie().orElse {
-          if (!quiet) signalAmbiguity(top.map(c => c._2.getOrElse(c._1.arrow)), args)
-          return None
-        }
-      // P-60's tie, typed by the intersection of its candidates' return
-      // types, keeps the first in the order of place; so does a tie among
-      // arrows that no declaration gives, as an intersection type's, and one
-      // among duplicates.
-      else if (top.isEmpty || tieType(top).isDefined || top.exists(declarationSpan(_).isEmpty) ||
-               duplicates(distinct))
-        sorted.headOption
-      // A tie that an override decides; any other tie that the rules leave
-      // is a static error, among the unit's own declarations as among
-      // imported ones (P-181). Among the unit's own declarations, its error
-      // is held: it waits for the overloading check, whose refusal of the
-      // set, where it refuses one, is reported in its place (fork K1).
-      else decideByOverride(distinct).orElse {
-        if (!quiet) signalAmbiguity(distinct.map(declaredOf), args, top.exists(counted), top.forall(ofThisUnit))
-        return None
-      }
-    Some((head.toList.map(_._1) ++ sorted.filterNot(c => head.exists(_ eq c)).map(_._1),
-          (if (decided.isDefined) None else tieType(top)).getOrElse(head.getOrElse(sorted.head)._1.arrow.getRange)))
-    }
-
-    // The call's args, once they are converted into the type at which it
-    // instantiates a declaration with static parameters, reach the most
-    // specific declaration that takes them so, as a call of them does: n = i
-    // for a ZZ64 and a ZZ32 runs ZZ64's own = and not =[\T\](a: T, b: T) at
-    // ZZ64 (walk, OverloadedFunction.convertedCall).
-    def asConverted(r: (List[AppCandidate], Type)): (List[AppCandidate], Type) = r match {
-      case (c :: _, _) if c.args.size == args.size && ownParams(schema(c)).nonEmpty &&
-                          converted((c, None, false)).nonEmpty =>
-        val quiet: Functionals = STypeCheckerFactory.makeTryChecker(this)
-        val reached = try {
-          quiet.resolvedApplication(preCandidates, iargs, c.args.map(Left(_)), c.args.map(_ => None), context,
-                                    mOpName, fallBackWithoutContext, false)
-        } catch { case _: StaticError => None }
-        reached match {
-          case Some(s@(d :: _, _)) if coercions.moreSpecificDeclared(schema(d), schema(c)) => s
-          case _ => r
-        }
-      case _ => r
-    }
-    numeralAttempt.flatMap(resolved(_, true)).orElse(resolved(es, false)).map(asConverted)
+    })
+    getType(e).flatMap(t => e match {
+      case _ if NumeralConversion.isNumeral(e) => numeral(e)
+      case SOpExpr(SExprInfo(_, paren, _), op, args) if foldedConstant(e) =>
+        val numerals = args.map(a => numeral(a match {
+          case c: CoercionInvocation => c.getArg
+          case _ => a
+        }).getOrElse(return None))
+        val read = ConstantNumerals(numerals, toListFromImmutable(op.getNewOverloadings).map(_.getUnambiguousName),
+                                    toListFromImmutable(op.getStaticArgs), paren)
+        Some(ConstantShape(op.getOriginalName.getText, Some(read), value(t)))
+      case _ if mayDefault(e) || e.isInstanceOf[ArrayElements] || coercions.isNumber(e) => None
+      case _ => Some(value(t))
+    })
   }
 
-  /** The static parameters of the declaration's own, not those of the trait that declares it. */
-  private def ownParams(d: ArrowType): Set[IdOrOp] =
-    getStaticParams(d).filter(!_.isLifted).map(_.getName).toSet[IdOrOp]
-
-  /** The arrow of the candidate's declaration, as it is declared. */
-  private def schema(c: AppCandidate): ArrowType =
-    c.overloading.flatMap(o => toOption(o.getSchema)).getOrElse(c.arrow)
+  /** The errors that this checker's log holds, in the order in which they came. */
+  private[typechecker] def noted: List[StaticError] = errors.errors.reverse
 
   /**
-   * The argument retry, for a call that no attempt keeps, an argument of
-   * which is itself a call whose static args it inferred with no expected
-   * type. Each candidate in turn: each such argument is checked again with
-   * the candidate's parameter type at its position as its expected type, that
-   * type instantiated, where the candidate has static parameters, by the other
-   * arguments (writesStaticArgs) and the call's expected type alone; the call is then checked
-   * against that candidate alone, and the candidate counts when the call's
-   * type converts to the expected type. Where no candidate counts so, the
-   * generic candidates are tried again, each parameter type instantiated also
-   * by the types of the arguments checked again that are calls, as checked the
-   * first time, so that a reference to a generic function beside such a call
-   * takes its static arguments from the call's type. Of the candidates that
-   * count, the one more specific on its declared parameter types than every
-   * other is kept, with its arguments. Otherwise the call is refused as it was.
+   * The choice among the question's declarations, by this checker's rules, and
+   * whether it read nothing but the question's shape; `iargs` are the arguments
+   * as they are written. A checker made for it, whose log only notes, meets the
+   * ties among a type's coercions.
    */
-  private def retypedApplication(preCandidates: List[PreAppCandidate],
-                                 iargs: List[Expr],
-                                 args: List[Either[Expr, FnExpr]],
-                                 context: Option[Type],
-                                 mOpName: Option[Op],
-                                 fallBackWithoutContext: Boolean)
-                                (implicit errorFactory: ApplicationErrorFactory)
-                                 : Option[(List[AppCandidate], Type)] = {
-    val positions = args.zipWithIndex.collect { case (Left(c), i) if retypable(c) => i }.toSet
-    if (positions.isEmpty || iargs.size != args.size) return None
-    val tryChecker = STypeCheckerFactory.makeTryChecker(this)
-    def same(a: Expr, b: Expr) = Formula.isTrue(analyzer.equivalent(getType(a).get, getType(b).get))
-    def counted(byRetyped: Boolean) = preCandidates.flatMap { pc =>
-      val domain =
-        if (!hasStaticParams(pc.arrow)) { if (byRetyped) None else Some(pc.arrow.getDomain) }
-        else {
-          val tys = args.zipWithIndex.map {
-            case (Left(e), i) if !positions(i) || writesStaticArgs(iargs(i)) => Some(getType(e).get)
-            case (Left(e), i) if byRetyped && !e.isInstanceOf[FunctionalRef] => Some(getType(e).get)
-            case _ => None
-          }
-          def constraint(inf: ArrowType, ops: Map[Op, Op]): CFormula =
-            Formula.and(context.map(c => analyzer.subtype(inf.getRange, c)).toList ++
-                        zipWithDomain(tys, inf.getDomain).collect { case (Some(t), d) => analyzer.subtype(t, d) })
-          inferStaticParamsHelper(pc.arrow, constraint, false, true, true).map(_._1.getDomain)
-        }
-      domain.toList.flatMap { dom =>
-        val params = zipWithDomain(args, dom).map(_._2)
-        val newArgs = args.zipWithIndex.map {
-          case (Left(c), i) if positions(i) && i < params.size && !hasInferenceVars(params(i)) =>
-            Left(tryChecker.tryCheckExpr(iargs(i), Some(params(i))).filter(!same(_, c)).getOrElse(c))
-          case (a, _) => a
-        }
-        if (newArgs.zip(args).forall { case (n, o) => n eq o }) Nil
-        else (try {
-          tryChecker.typedApplicationOfChecked(List(pc), iargs, newArgs, context, mOpName,
-                                               fallBackWithoutContext, false)
-        } catch { case _: StaticError => None }).
-          filter(r => context.forall(coercions.substitutableFor(r._2, _))).toList.map(r => (pc, r))
-      }
+  private[typechecker] def choice(question: CallQuestion, iargs: List[Expr])
+                                 (implicit errorFactory: ApplicationErrorFactory): (Choice, Boolean) = {
+    val rules = new CheckerRules(question, iargs)
+    val choice = declarationChoice(rules).choose(question)
+    (choice, !rules.readAsWritten && noted.isEmpty)
+  }
+
+  /** The same choice only tried: None where it is no declaration, or a tie among coercions was met on the way. */
+  private[typechecker] def choiceIfAny(question: CallQuestion, iargs: List[Expr])
+                                      (implicit errorFactory: ApplicationErrorFactory): Option[Chosen] = {
+    val dc = declarationChoice(new CheckerRules(question, iargs))
+    dc.trying(dc.choose(question))
+  }
+
+  private def declarationChoice(rules: CallRules): DeclarationChoice =
+    new DeclarationChoice(rules, traits, errors, NU.getSpan(current.ast).getFileName)(analyzer, coercions)
+
+  /** What this checker answers to a choice about the question's declarations and arguments. */
+  private class CheckerRules(question: CallQuestion, iargs: List[Expr])
+                            (implicit errorFactory: ApplicationErrorFactory) extends CallRules {
+    private lazy val tryChecker = STypeCheckerFactory.makeTryChecker(Functionals.this)
+
+    /**
+     * Whether the choice came to an argument to check again: it then reads that argument as it is
+     * written, first whether it writes its static arguments.
+     */
+    var readAsWritten = false
+
+    def applicable(pc: PreAppCandidate, expected: Option[Type], args: List[Either[Expr, FnExpr]],
+                   operator: Option[Op], coerce: Boolean, promote: Option[List[StaticArg]]) =
+      checkApplicable(pc, expected, args, operator, coerce, promote)
+    def notApplicable(arrow: ArrowType, args: List[Either[Expr, FnExpr]]) = errorFactory.makeNotApplicableError(arrow, args)
+    def converted(e: Expr, t: Type) = numeralJoinInto(e, t).orElse(coercions.buildCoercion(e, t))
+    def placed(e: Expr, t: Type) = placedAt(e, t)
+    def isFoldedConstant(e: Expr) = foldedConstant(e)
+    def results(e: Expr) = resultLeaves(e)
+    def isNumeral(e: Expr) = Functionals.this.isNumeral(e)
+    def reading(es: List[Expr]) = numeralReading(es)
+    def isRetypable(i: Int) = {
+      val again = iargs.size == question.args.size && question.args(i).left.toOption.exists(retypable)
+      if (again) readAsWritten = true
+      again
     }
-    val found = counted(false) match {
-      case Nil => counted(true)
-      case some => some
-    }
-    def better(a: (PreAppCandidate, (List[AppCandidate], Type)), b: (PreAppCandidate, (List[AppCandidate], Type))) =
-      (a eq b) || moreSpecificCandidate(a._2._1.head, b._2._1.head, Some(a._1.arrow), Some(b._1.arrow))
-    found.filter(a => found.forall(better(a, _))) match {
-      case List(best) => Some((best._2._1 ++ found.filterNot(_ eq best).map(_._2._1.head), best._2._2))
-      case _ => None
-    }
+    def writesStaticArgs(i: Int) = Functionals.this.writesStaticArgs(iargs(i))
+    def retyped(i: Int, expected: Type) = tryChecker.tryCheckExpr(iargs(i), Some(expected))
   }
 
   /**
@@ -1934,8 +1380,7 @@ trait Functionals { self: STypeChecker with Common =>
   def numeralDefault(es: List[Expr]): Option[Type] =
     if (es.exists(_.isInstanceOf[FloatLiteralExpr])) {
       val from = es.collect { case f: FloatLiteralExpr => f }.flatMap(getType(_)).collect { case t: TraitType => t }.headOption
-      from.flatMap(f => (analyzer.ancestors(f).toList.collect { case t: TraitType => t } ++
-                         coercions.getCoercionTargetsFrom(f)).find(_.getName.getText == "RR64"))
+      from.flatMap(coercions.typeReachedFrom(_, "RR64"))
     }
     else numeralReading(es)
 
@@ -2784,20 +2229,23 @@ trait Functionals { self: STypeChecker with Common =>
         }
       }
 
-      // Make the intersection type of all the overloadings, its arrows in the
-      // order of their declarations (declaredBefore).
-      val byPlace = checkedOverloadings.sortWith(declaredBefore)
-      val overloadingTypes = byPlace.map(_.getType.unwrap)
-      val intersectionType = NF.makeMaybeIntersectionType(toJavaList(overloadingTypes))
-      // val intersectionType = analyzer.meet(overloadingTypes)
-      
       // A reference to a generic function takes its static arguments from the
       // arrow type that receives it. Any other reference takes its overloadings,
       // which calls read, and its overloading type and schema, which name a
       // reference with written static arguments in the code, in the order of
-      // declarations.
-      instantiatedReference(fn, checkedOverloadings, expected).getOrElse(
-        addType(addOverloadings(fn, byPlace, false), intersectionType))
+      // declarations. These, and its type, the intersection of the overloadings'
+      // arrows in the same order (declaredBefore), are made once for the
+      // references to the same declarations.
+      instantiatedReference(fn, checkedOverloadings, expected).getOrElse {
+        // Written static arguments make types, which are refused at each reference that makes them.
+        def formed = sargs.isEmpty || analyzer.wellFormed(checkedOverloadings.map(_.getType.unwrap))
+        val typed = analyzer.kept[FunctionalRef](("reference", checkedOverloadings), _ => formed) {
+          val byPlace = checkedOverloadings.sortWith(declaredBefore)
+          addType(addOverloadings(fn, byPlace, false),
+                  NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
+        }
+        addType(withOverloadingsOf(fn, typed), getType(typed).get)
+      }
     }
 
     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {

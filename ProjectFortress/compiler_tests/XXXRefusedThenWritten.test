@@ -1,0 +1,4 @@
+# A call is refused, and a later one with arguments of the same types is not, where it writes the static argument that the first leaves open.
+tests=RefusedThenWritten
+compile
+compile_err_matches=(?s).*fss:20:.*Could not check call to function meet.*has 1 error\\..*

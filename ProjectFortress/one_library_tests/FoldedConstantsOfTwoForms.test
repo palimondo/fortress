@@ -1,0 +1,5 @@
+# A folded negative constant runs the declaration at QQ, whether a folded quotient of the same type stands in the call before it or after it.
+tests=FoldedConstantsOfTwoForms
+link
+run
+run_out_contains=PASS

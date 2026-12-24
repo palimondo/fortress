@@ -1,0 +1,14 @@
+(* A quotient with a radix point that the numeral fold writes converts from its exact value at QQ, a number type of the library, as 1.0/4.0 does (literals.tex, section "Literals"). *)
+component XXXFoldedRadixQuotientAtQQ
+export Executable
+
+g(x: QQ): QQ = x
+
+run():() = do
+  q: QQ = 1.0/3.0
+  assert(q = 1/3, "1.0/3.0 bound at QQ")
+  assert(g(1.0/3.0) = 1/3, "1.0/3.0 as an argument at QQ")
+  println("PASS")
+end
+
+end

@@ -33,6 +33,7 @@ import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeAnalyzerUtil._
 import com.sun.fortress.scala_src.useful.Errors._
+import com.sun.fortress.scala_src.useful.ExpressionWalker
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SNodeUtil
@@ -73,7 +74,7 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
   private def checkObjectExprComprises(ast: Node,
                                        errors: JavaList[StaticError],
                                        analyzer: TypeAnalyzer): Unit = {
-    object finder extends Walker {
+    object finder extends ExpressionWalker {
       var scope = analyzer
       private def within(sparams: JavaList[StaticParam], node: Any): Any = {
         val outer = scope
@@ -137,7 +138,7 @@ class TypeHierarchyChecker(compilation_unit: CompilationUnitIndex,
   private def checkObjectExprSelfParams(ast: Node,
                                         errors: JavaList[StaticError],
                                         analyzer: TypeAnalyzer): Unit = {
-    object finder extends Walker {
+    object finder extends ExpressionWalker {
       var scope = analyzer
       private def within(sparams: JavaList[StaticParam], node: Any): Any = {
         val outer = scope

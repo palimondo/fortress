@@ -1,0 +1,23 @@
+For the gather: the end of the case of a reference, `checkExprFunctionals` in
+ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala, with C, J and D on one tree and with the skeptic's repair of D.
+These lines take the place of both sides of the one conflict. They are those of
+explorations/coordinator/evidence/climb-batch-44-rehearsal/functionals-c-j-d.txt with `formed`: without it, compiler_tests/XXXIllFormedAtEachAlikeCall.test
+is red, since line 20 of its program is not refused. Nobody has built them.
+
+      // A reference to a generic function takes its static arguments from the
+      // arrow type that receives it. Any other reference takes its overloadings,
+      // which calls read, and its overloading type and schema, which name a
+      // reference with written static arguments in the code, in the order of
+      // declarations. These, and its type, the intersection of the overloadings'
+      // arrows in the same order (declaredBefore), are made once for the
+      // references to the same declarations.
+      instantiatedReference(fn, checkedOverloadings, expected).getOrElse {
+        // Written static arguments make types, which are refused at each reference that makes them.
+        def formed = sargs.isEmpty || analyzer.wellFormed(checkedOverloadings.map(_.getType.unwrap))
+        val typed = analyzer.kept[FunctionalRef](("reference", checkedOverloadings), _ => formed) {
+          val byPlace = checkedOverloadings.sortWith(declaredBefore)
+          addType(addOverloadings(fn, byPlace, false),
+                  NF.makeMaybeIntersectionType(toJavaList(byPlace.map(_.getType.unwrap)))).asInstanceOf[FunctionalRef]
+        }
+        addType(withOverloadingsOf(fn, typed), getType(typed).get)
+      }

@@ -41,6 +41,7 @@ import com.sun.fortress.scala_src.typechecker.Formula._
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer
 import com.sun.fortress.scala_src.types.TypeAnalyzerUtil
+import com.sun.fortress.scala_src.useful.ExpressionWalker
 import com.sun.fortress.scala_src.useful.Iterators._
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
@@ -54,7 +55,7 @@ import com.sun.fortress.scala_src.useful.STypesUtil._
  */
 class AbstractMethodChecker(component: ComponentIndex,
                             globalEnv: GlobalEnvironment)
-    extends Walker {
+    extends ExpressionWalker {
   implicit var typeAnalyzer = TypeAnalyzer.make(new TraitTable(component, globalEnv))
   var errors = List[StaticError]()
   val componentName = component.ast.getName
