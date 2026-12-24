@@ -1,0 +1,70 @@
+(* A typecase, a label block or a try whose results have two types, of which some convert into the declared type, converts the value that it gives, as the branches of an if do; also an argument whose union of tuple types converts element by element (typecase.tex, section "Typecase Expressions"; conversions-coercions.tex, section "Coercion Invocations"). *)
+component TypecaseClauseCoercedCompiled
+export Executable
+
+trait Shape
+  area(): ZZ32
+end
+object Square(n: ZZ32) extends Shape
+  area(): ZZ32 = n n
+end
+object Dot extends Shape
+  area(): ZZ32 = 0
+end
+
+wide(x: Any, k: ZZ32, w: ZZ64): ZZ64 = typecase x of
+    s: String => k
+    else => w
+  end
+
+three(x: Any, k: ZZ32, w: ZZ64): ZZ64 = typecase x of
+    s: String => k
+    b: Boolean => 7
+    else => w
+  end
+
+left(c: Boolean, k: ZZ32, w: ZZ64): ZZ64 = label out
+    if c then exit out with k end
+    w
+  end out
+
+caught(c: Boolean, k: ZZ32, w: ZZ64): ZZ64 =
+  try
+    if c then throw FailCalled("wide") else k end
+  catch e
+    Exception => w
+  end
+
+measure(p: (ZZ64, Shape)): ZZ64 = do
+    (a, s) = p
+    a + widen(s.area())
+  end
+
+run(): () = do
+    println("REACHED")
+    w: ZZ64 = 3000000000
+    a: ZZ64 = wide("s", 5, w)
+    assert(a = widen(5), "a clause's ZZ32 at a declared ZZ64")
+    assert(wide(1, 5, w) = w, "the else clause's ZZ64")
+    assert(three("s", 5, w) = widen(5), "a ZZ32 beside a numeral")
+    assert(three(true, 5, w) = widen(7), "a numeral beside a ZZ32")
+    assert(three(1, 5, w) = w, "a ZZ64 beside a numeral")
+    assert(left(true, 5, w) = widen(5), "an exit's ZZ32")
+    assert(left(false, 5, w) = w, "a label block's ZZ64")
+    assert(caught(false, 5, w) = widen(5), "a try body's ZZ32")
+    assert(caught(true, 5, w) = w, "a catch clause's ZZ64")
+    k: ZZ32 = 8
+    s: Shape = Square(2)
+    assert(measure(if wide(1, 5, w) = w then (k, Square(2)) else (k, Dot) end) = widen(12), "a pair of a ZZ32 and a Square")
+    assert(measure(if wide(1, 5, w) = w then (w, Dot) else (k, Square(2)) end) = w, "a pair of a ZZ64 and a Dot")
+    assert(measure(if a = w then (w, Dot) else (k, Square(2)) end) = widen(12), "a pair whose elements both convert or widen")
+    assert(measure(if k = 8 then (1, Square(2)) else (3, Dot) end) = widen(5), "a numeral in a pair, beside an unlike pair")
+    assert(measure(if k = 9 then (1, Square(2)) else (3, Dot) end) = widen(3), "the numeral of the else clause's pair")
+    assert(measure(typecase s of
+                       d: Dot => (1, d)
+                       else => (k, s)
+                     end) = widen(12), "a ZZ32 in a pair beside a numeral in one")
+    println("PASS")
+end
+
+end

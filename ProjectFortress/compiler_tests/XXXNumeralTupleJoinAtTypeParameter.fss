@@ -8,6 +8,8 @@ run(): () = do
     k: ZZ32 = 1
     x: ZZ32 = first(if k = 1 then (1, 2) else (3, 4) end)
     assert(x, 1, "a pair of numerals out of an if at a pair of two type parameters")
+    y: ZZ32 = first(if k = 2 then (1, 2) else (3, 4) end)
+    assert(y, 3, "the pair of the if's else clause")
     println("PASS")
 end
 

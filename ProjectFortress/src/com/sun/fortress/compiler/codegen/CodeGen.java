@@ -3498,17 +3498,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Wanted each = ofArm(x, wanted);
         Left left = Left.NEVER;
 
+        // Without an else clause (CoercionDesugarer.desugarUnionCoercion), the clauses cover the
+        // selector's type: the last one takes every value that comes to it.
+        List<TypecaseClause> clauses = x.getClauses();
+        TypecaseClause untested = x.getElseClause().isNone() ? clauses.get(clauses.size() - 1) : null;
+
         Label done = new Label();
-        for (TypecaseClause c : x.getClauses()) {
+        for (TypecaseClause c : clauses) {
             Label next = new Label();
             Label end = new Label();
             TypeOrPattern match = c.getMatchType();
             Type typ = getType(match);
-            mv.visitInsn(DUP);
-            InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmTypeDesc(typ, thisApi(), Flatten.Role.CAST_TARGET));
-            mv.visitJumpInsn(IFNE, next);
-            mv.visitJumpInsn(GOTO, end);
-            mv.visitLabel(next);
+            if (c != untested) {
+                mv.visitInsn(DUP);
+                InstantiatingClassloader.generalizedInstanceOf(mv, NamingCzar.jvmTypeDesc(typ, thisApi(), Flatten.Role.CAST_TARGET));
+                mv.visitJumpInsn(IFNE, next);
+                mv.visitJumpInsn(GOTO, end);
+                mv.visitLabel(next);
+            }
             Left arm;
             if (c.getName().isSome()) {
                 arm = bindAndGenerateClauseBody(matched, c.getName().unwrap(), clauseNameType(typ, selector), c.getBody(), each);
@@ -3519,16 +3526,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 arm = compile(c.getBody(), each);
             }
             if (arm != Left.NEVER) left = arm;
-            mv.visitJumpInsn(GOTO, done);
-            mv.visitLabel(end);
-         }
+            if (c != untested) {
+                mv.visitJumpInsn(GOTO, done);
+                mv.visitLabel(end);
+            }
+        }
 
-        // TypecaseExprDesugarer gives a typecase without an else clause one that throws MatchFailure.
-        if (x.getElseClause().isNone())
-            throw sayWhat(x, "Undesugared typecase expression without an else clause.");
-        mv.visitInsn(POP);
-        Left arm = compile(x.getElseClause().unwrap(), each);
-        if (arm != Left.NEVER) left = arm;
+        if (x.getElseClause().isSome()) {
+            mv.visitInsn(POP);
+            Left arm = compile(x.getElseClause().unwrap(), each);
+            if (arm != Left.NEVER) left = arm;
+        }
 
         mv.visitLabel(done);
         return left;

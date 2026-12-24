@@ -1538,11 +1538,11 @@ trait Functionals { self: STypeChecker with Common =>
   /**
    * Whether some result position of the join is a numeral, or one of a
    * numeral coercion's four numbers, which converts where it stands as a
-   * numeral does.
+   * numeral does; or a tuple with such an element.
    */
-  def numeralResult(e: Expr): Boolean = e match {
+  def numeralResult(e: Expr): Boolean = resultLeaves(e).exists {
     case STupleExpr(_, es, None, Nil, _) => es.exists(numeralResult)
-    case _ => resultLeaves(e).exists(n => NumeralConversion.isNumeral(n) || coercions.isNumber(n))
+    case n => NumeralConversion.isNumeral(n) || coercions.isNumber(n)
   }
 
   /**
