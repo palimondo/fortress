@@ -94,7 +94,7 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 
       {"id": "dff5e8ad-a03e", "file": "explorations/coordinator/POSITIONS.md", "version": "9e6d109e5dac", "how": "read", "part": "1-122"}
 
-  `how` is read, loaded (a skill), given (by the harness) or searched (the hits brought lines). `part` holds the lines that came. `entries` are the entries of the record that came back whole, `entries_cut` those that did not. `version` is git's hash of the text that `main` held at that moment. Of 1,665 reads by the Read tool, 1,635 gave exactly that text (m): the lens checks this by the number of lines and characters. Where it does not fit, `tree` says `fortress` in place of a version: the text of the main tree was not on `main` yet. For a shell command it can't be checked. A file in another worktree has no version, and `tree` names the worktree. With `at`, a branch leads to where it stands when the line is written.
+  `how` is read, loaded (a skill), given (by the harness) or searched (the hits brought lines). `part` holds the lines that came. `entries` are the entries of the record that came back whole, `entries_cut` those that did not. `version` is git's hash of the text that `main` held at that moment. Of 1,665 reads by the Read tool, 1,635 gave exactly that text (m): the lens checks this by the number of lines and characters. Where it does not fit, `tree` says `fortress` in place of a version: the text of the main tree was not on `main` yet. For a shell command it can't be checked. A file in another worktree has no version, and `tree` names the worktree. `at` is the commit that the command named. `HEAD` and `main` mean what `main` held at that moment; another branch leads to where it stands when the line is written.
 
   The time of a call and its description stand in the conversation under the same ID, so the line does not repeat them. Only 1,357 of 23,328 lines have a `timestamp`, those whose record the conversation does not hold: a skill's text and a worker's report (m). A call that ran a program, whose files its command hides, has no line. `--hand` finds these calls in the raw transcript, 60 in the part 27561e72, and names each by its description.
 - **`commits`:** each hash that a message or a call's description names, with the full one, if git knows it as a commit (19). Of 1,838 hashes, git knows 1,572; 266 it does not, and none is ambiguous (m).
@@ -143,7 +143,13 @@ If the file then only lacks its end, the rest is appended. The pass looks at the
 
 **What git knew then stays.** A line of `files` names the text that `main` held when the line was written. If `main` later takes in a commit with an older date, or a branch moves on, a base that is made anew can name another version there. In everything else the two are the same.
 
-**The proof** (m). NUMBERS
+**The proof** (m). `test_workbench.py` lets an invented transcript grow line by line and in larger steps, and after each step holds the files against what one pass over all gives. It also changes, cuts and deletes files, and writes old records again. Then the main session grew over its whole history, with its three rebuilds of the container:
+
+- **Turn by turn,** as the hook does it, in 8,896 passes: no line that was written had to change.
+- **At random moments,** in the middle of a turn, as when a worker's session ends meanwhile: in 217 of 2,642 passes an answer was not finished yet, and its part was made anew.
+- In the end all files were the same, byte for byte, as those of one pass. `workers` was tested on its own, with 518 transcripts of two days, in 166 passes: 573 lines, the same as from one pass, and none ever changed.
+
+**The time** (m): a pass after a turn takes 0.6 s. It took 2.1 to 2.7 s when it wrote the open part anew, with its page and three lenses.
 
 ## 6. Stage 3: the outputs
 
