@@ -447,15 +447,25 @@ public final class Numerals {
      * there, as a type parameter that numerals alone fix takes the
      * narrowest default of them all (inference.tex, "A Numeral Whose
      * Conversions Tie"); a place that fixes a type still converts it from
-     * its exact value.  A result that is neither literal is a quotient of
-     * integer numerals that the fold left, whose default is QQ.  v itself
-     * where results is null or v is not a numeral.
+     * its exact value.  Where the results are tuples, v's elements so, each
+     * with the results at its position.  A result that is no literal is a
+     * quotient of integer numerals that the fold left, whose default is QQ.
+     * v itself where results is null, or some result is a tuple and another
+     * is not.
      */
-    public static FValue atJoin(FValue v, List<? extends com.sun.fortress.nodes.Expr> results) {
-        if (results == null || !(v instanceof Numeral)) return v;
+    public static FValue atJoin(FValue v, List<com.sun.fortress.nodes.Expr> results) {
+        if (results == null || !hasNumeral(v)) return v;
+        if (v instanceof FTuple) {
+            List<FValue> es = ((FTuple) v).getVals(), at = new ArrayList<FValue>(es.size());
+            for (int i = 0; i < es.size(); i++)
+                at.add(atJoin(es.get(i), Evaluator.numeralResultsAt(results, i, es.size())));
+            return FTuple.make(at);
+        }
+        if (!(v instanceof Numeral)) return v;
         int own = defaultRank((Numeral) v), widest = own;
         Numeral wide = null;
         for (com.sun.fortress.nodes.Expr r : results) {
+            if (r instanceof com.sun.fortress.nodes.TupleExpr) return v;
             FValue n = r instanceof IntLiteralExpr ? integer((IntLiteralExpr) r)
                        : r instanceof FloatLiteralExpr ? radixPoint((FloatLiteralExpr) r) : null;
             int k = n instanceof Numeral ? defaultRank((Numeral) n) : QUOTIENT_RANK;
