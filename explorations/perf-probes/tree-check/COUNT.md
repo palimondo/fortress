@@ -16,38 +16,38 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | GONE | AsIfExpr | 50 | 50 | 60 | 60 |
 | GONE | Assignment | 370 | 368 | 418 | 430 |
 | GONE | AtomicExpr | 8 | 8 | 2 | 2 |
-| GONE | Block | 4651 | 4714 | 8907 | 8961 |
+| GONE | Block | 4655 | 4718 | 8907 | 8961 |
 | GONE | BooleanLiteralExpr | 243 | 243 | 1429 | 1429 |
 | GONE | CaseExpr | 12 |  | 6 |  |
 | GONE | CharLiteralExpr | 154 | 154 | 661 | 661 |
-| GONE | Do | 1118 | 1123 | 1868 | 1882 |
+| GONE | Do | 1119 | 1124 | 1868 | 1882 |
 | GONE | DummyExpr | 10 |  | 18 |  |
 | GONE | Exit | 40 | 40 | 26 | 26 |
 | GONE | FieldRef | 1102 |  | 3936 |  |
 | GONE | FloatLiteralExpr | 271 | 271 | 813 | 813 |
 | GONE | FnExpr | 455 | 459 | 1453 | 1454 |
-| GONE | FnRef | 19259 | 18898 | 28033 | 27087 |
+| GONE | FnRef | 19263 | 18902 | 28033 | 27087 |
 | GONE | If | 318 | 336 | 703 | 713 |
-| GONE | IntLiteralExpr | 5446 | 5436 | 9749 | 9749 |
+| GONE | IntLiteralExpr | 5448 | 5438 | 9749 | 9749 |
 | GONE | Label | 37 | 37 | 22 | 22 |
 | GONE | LetFn | 18 | 18 | 63 | 63 |
 | GONE | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | GONE | ObjectExpr | 9 | 9 | 1 | 1 |
 | GONE | OpExpr | 6051 | 6049 | 12893 | 12893 |
 | GONE | OpRef | 6097 | 6069 | 12915 | 12903 |
-| GONE | StringLiteralExpr | 8027 | 8027 | 12623 | 12623 |
-| GONE | Throw | 60 | 63 | 98 | 98 |
-| GONE | TraitCoercionInvocation | 5827 |  | 11217 |  |
+| GONE | StringLiteralExpr | 8028 | 8028 | 12623 | 12623 |
+| GONE | Throw | 61 | 64 | 98 | 98 |
+| GONE | TraitCoercionInvocation | 5829 |  | 11217 |  |
 | GONE | Try | 107 | 107 | 74 | 74 |
 | GONE | TryAtomicExpr | 2 | 2 | 2 | 2 |
 | GONE | TupleCoercionInvocation | 5 |  | 14 |  |
-| GONE | TupleExpr | 7097 | 7118 | 10374 | 10398 |
-| GONE | Typecase | 127 | 128 | 242 | 242 |
+| GONE | TupleExpr | 7099 | 7120 | 10374 | 10398 |
+| GONE | Typecase | 128 | 129 | 242 | 242 |
 | GONE | UnionCoercionInvocation | 2 |  |  |  |
-| GONE | VarRef | 14695 | 15196 | 26352 | 27107 |
+| GONE | VarRef | 14700 | 15201 | 26352 | 27107 |
 | GONE | VoidLiteralExpr | 808 | 1883 | 1249 | 5170 |
 | GONE | While | 17 | 17 | 55 | 55 |
-| GONE | _RewriteFnApp | 13583 | 19073 | 17122 | 27404 |
+| GONE | _RewriteFnApp | 13585 | 19077 | 17122 | 27404 |
 | TYPED | ArrayElement |  |  | 65 | 65 |
 | TYPED | ArrayElements |  |  | 28 | 28 |
 | TYPED | ArrowCoercionInvocation | 4 |  | 1 |  |
@@ -55,42 +55,42 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | TYPED | AsIfExpr | 50 | 50 | 60 | 60 |
 | TYPED | Assignment | 370 | 368 | 418 | 430 |
 | TYPED | AtomicExpr | 8 | 8 | 2 | 2 |
-| TYPED | Block | 4651 / **2046** | 4714 / **2064** | 8907 / **4264** | 8961 / **4284** |
+| TYPED | Block | 4655 / **2047** | 4718 / **2065** | 8907 / **4264** | 8961 / **4284** |
 | TYPED | BooleanLiteralExpr | 243 | 243 | 1429 | 1429 |
 | TYPED | CaseExpr | 12 |  | 6 |  |
 | TYPED | CharLiteralExpr | 154 | 154 | 661 | 661 |
-| TYPED | Do | 1118 | 1123 | 1868 | 1882 |
+| TYPED | Do | 1119 | 1124 | 1868 | 1882 |
 | TYPED | DummyExpr | 10 |  | 18 |  |
 | TYPED | Exit | 40 | 40 | 26 | 26 |
 | TYPED | FieldRef | 1102 |  | 3936 |  |
 | TYPED | FloatLiteralExpr | 271 | 271 | 813 | 813 |
-| TYPED | FnDecl.result | 4447 | 4907 | 6711 | 7398 |
+| TYPED | FnDecl.result | 4448 | 4908 | 6711 | 7398 |
 | TYPED | FnExpr | 455 | 459 | 1453 | 1454 |
-| TYPED | FnRef | 19259 | 18898 | 28033 | 27087 |
+| TYPED | FnRef | 19263 | 18902 | 28033 | 27087 |
 | TYPED | If | 318 | 336 | 703 | 713 |
-| TYPED | IntLiteralExpr | 5446 | 5436 | 9749 | 9749 |
-| TYPED | LValue | 2540 | 2543 | 5228 | 5264 |
+| TYPED | IntLiteralExpr | 5448 | 5438 | 9749 | 9749 |
+| TYPED | LValue | 2542 | 2545 | 5228 | 5264 |
 | TYPED | Label | 37 | 37 | 22 | 22 |
 | TYPED | LetFn | 18 | 18 | 63 | 63 |
-| TYPED | LocalVarDecl | 2036 | 2053 | 4202 | 4222 |
+| TYPED | LocalVarDecl | 2037 | 2054 | 4202 | 4222 |
 | TYPED | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | TYPED | ObjectExpr | 9 | 9 | 1 | 1 |
 | TYPED | OpExpr | 6051 | 6049 | 12893 | 12893 |
 | TYPED | OpRef | 6097 | 6069 | 12915 | 12903 |
-| TYPED | Param | 4977 | 5009 | 8528 | 8556 |
-| TYPED | StringLiteralExpr | 8027 | 8027 | 12623 | 12623 |
-| TYPED | Throw | 60 | 63 | 98 | 98 |
-| TYPED | TraitCoercionInvocation | 5827 |  | 11217 |  |
+| TYPED | Param | 4978 | 5010 | 8528 | 8556 |
+| TYPED | StringLiteralExpr | 8028 | 8028 | 12623 | 12623 |
+| TYPED | Throw | 61 | 64 | 98 | 98 |
+| TYPED | TraitCoercionInvocation | 5829 |  | 11217 |  |
 | TYPED | Try | 107 | 107 | 74 | 74 |
 | TYPED | TryAtomicExpr | 2 | 2 | 2 | 2 |
 | TYPED | TupleCoercionInvocation | 5 |  | 14 |  |
-| TYPED | TupleExpr | 7097 / **40** | 7118 / **41** | 10374 / **89** | 10398 / **89** |
-| TYPED | Typecase | 127 | 128 | 242 | 242 |
+| TYPED | TupleExpr | 7099 / **40** | 7120 / **41** | 10374 / **89** | 10398 / **89** |
+| TYPED | Typecase | 128 | 129 | 242 | 242 |
 | TYPED | UnionCoercionInvocation | 2 |  |  |  |
-| TYPED | VarRef | 14695 | 15196 / **416** | 26352 | 27107 / **660** |
+| TYPED | VarRef | 14700 | 15201 / **416** | 26352 | 27107 / **660** |
 | TYPED | VoidLiteralExpr | 808 | 1883 | 1249 | 5170 |
 | TYPED | While | 17 | 17 | 55 | 55 |
-| TYPED | _RewriteFnApp | 13583 | 19073 / **1** | 17122 | 27404 |
+| TYPED | _RewriteFnApp | 13585 | 19077 / **1** | 17122 | 27404 |
 | SOLVED | ArrayElement |  |  | 65 | 65 |
 | SOLVED | ArrayElements |  |  | 28 | 28 |
 | SOLVED | ArrayElements.argument |  |  | 9 | 9 |
@@ -99,36 +99,36 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | SOLVED | AsIfExpr | 100 | 100 | 120 | 120 |
 | SOLVED | Assignment | 370 | 368 | 418 | 430 |
 | SOLVED | AtomicExpr | 8 | 8 | 2 | 2 |
-| SOLVED | Block | 2605 | 2650 | 4643 | 4677 |
+| SOLVED | Block | 2608 | 2653 | 4643 | 4677 |
 | SOLVED | BooleanLiteralExpr | 243 | 243 | 1429 | 1429 |
 | SOLVED | CaseExpr | 12 |  | 6 |  |
 | SOLVED | CatchClause | 137 | 137 | 74 | 74 |
 | SOLVED | CharLiteralExpr | 154 | 154 | 661 | 661 |
-| SOLVED | Do | 1118 | 1123 | 1868 | 1882 |
+| SOLVED | Do | 1119 | 1124 | 1868 | 1882 |
 | SOLVED | DummyExpr | 10 |  | 18 |  |
 | SOLVED | Exit | 40 | 40 | 26 | 26 |
 | SOLVED | FieldRef | 1102 |  | 3936 |  |
 | SOLVED | FieldRef.choice | 1102 |  | 3936 |  |
 | SOLVED | FloatLiteralExpr | 271 | 271 | 813 | 813 |
-| SOLVED | FnDecl | 4462 | 4922 | 6714 | 7401 |
+| SOLVED | FnDecl | 4463 | 4923 | 6714 | 7401 |
 | SOLVED | FnExpr | 910 | 918 | 2906 | 2908 |
-| SOLVED | FnRef | 19259 | 18898 | 28033 | 27087 |
-| SOLVED | FnRef.argument | 18210 | 17118 | 41772 | 38828 |
-| SOLVED | FnRef.candidate | 19299 | 18938 | 28082 | 27136 |
-| SOLVED | FnRef.choice | 19259 | 18898 | 28033 | 27087 |
-| SOLVED | FnRef.schema | 19259 | 18898 | 28033 | 27087 |
+| SOLVED | FnRef | 19263 | 18902 | 28033 | 27087 |
+| SOLVED | FnRef.argument | 18216 | 17124 | 41772 | 38828 |
+| SOLVED | FnRef.candidate | 19303 | 18942 | 28082 | 27136 |
+| SOLVED | FnRef.choice | 19263 | 18902 | 28033 | 27087 |
+| SOLVED | FnRef.schema | 19263 | 18902 | 28033 | 27087 |
 | SOLVED | If | 318 | 336 | 703 | 713 |
 | SOLVED | IntConstraint | 42 | 42 | 32 | 32 |
-| SOLVED | IntLiteralExpr | 5446 | 5436 | 9749 | 9749 |
-| SOLVED | LValue | 2540 | 2543 | 5228 | 5264 |
+| SOLVED | IntLiteralExpr | 5448 | 5438 | 9749 | 9749 |
+| SOLVED | LValue | 2542 | 2545 | 5228 | 5264 |
 | SOLVED | Label | 37 | 37 | 22 | 22 |
 | SOLVED | LetFn | 18 | 18 | 63 | 63 |
-| SOLVED | LocalVarDecl | 2036 | 2053 | 4202 | 4222 |
+| SOLVED | LocalVarDecl | 2037 | 2054 | 4202 | 4222 |
 | SOLVED | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | SOLVED | MethodInvocation.argument | 141 | 141 | 549 | 549 |
 | SOLVED | MethodInvocation.choice | 867 | 1969 | 2732 | 6668 |
 | SOLVED | MethodInvocation.schema | 867 | 867 | 2732 | 2732 |
-| SOLVED | ObjectDecl | 877 | 877 | 1000 | 1000 |
+| SOLVED | ObjectDecl | 878 | 878 | 1000 | 1000 |
 | SOLVED | ObjectExpr | 18 | 18 | 2 | 2 |
 | SOLVED | OpExpr | 6051 | 6049 | 12893 | 12893 |
 | SOLVED | OpRef | 6097 | 6069 | 12915 | 12903 |
@@ -136,32 +136,32 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | SOLVED | OpRef.candidate | 6250 | 6081 | 13444 | 13165 |
 | SOLVED | OpRef.choice | 6097 | 6069 | 12915 | 12903 |
 | SOLVED | OpRef.schema | 6097 | 6069 | 12915 | 12903 |
-| SOLVED | Param | 4977 | 5009 | 8528 | 8556 |
+| SOLVED | Param | 4978 | 5010 | 8528 | 8556 |
 | SOLVED | Pattern | 1 | 1 |  |  |
 | SOLVED | PlainPattern | 31 | 35 | 45 | 45 |
 | SOLVED | StaticParam | 432 | 432 | 587 | 587 |
-| SOLVED | StringLiteralExpr | 8027 | 8027 | 12623 | 12623 |
-| SOLVED | Throw | 60 | 63 | 98 | 98 |
-| SOLVED | TraitCoercionInvocation | 11654 |  | 22434 |  |
+| SOLVED | StringLiteralExpr | 8028 | 8028 | 12623 | 12623 |
+| SOLVED | Throw | 61 | 64 | 98 | 98 |
+| SOLVED | TraitCoercionInvocation | 11658 |  | 22434 |  |
 | SOLVED | TraitDecl | 974 | 974 | 1047 | 1047 |
-| SOLVED | TraitTypeWhere | 1714 | 1714 | 2008 | 2008 |
+| SOLVED | TraitTypeWhere | 1715 | 1715 | 2008 | 2008 |
 | SOLVED | Try | 116 | 116 | 85 | 85 |
 | SOLVED | TryAtomicExpr | 2 | 2 | 2 | 2 |
 | SOLVED | TupleCoercionInvocation | 10 |  | 28 |  |
-| SOLVED | TupleExpr | 7057 | 7077 | 10285 | 10309 |
+| SOLVED | TupleExpr | 7059 | 7079 | 10285 | 10309 |
 | SOLVED | TypeAlias |  |  | 2 | 2 |
 | SOLVED | TypePattern | 7 | 7 | 5 | 5 |
-| SOLVED | Typecase | 127 | 128 | 242 | 242 |
-| SOLVED | TypecaseClause | 172 | 171 | 604 | 604 |
+| SOLVED | Typecase | 128 | 129 | 242 | 242 |
+| SOLVED | TypecaseClause | 173 | 172 | 604 | 604 |
 | SOLVED | UnionCoercionInvocation | 8 |  |  |  |
-| SOLVED | VarRef | 14695 | 14780 | 26352 | 26447 |
+| SOLVED | VarRef | 14700 | 14785 | 26352 | 26447 |
 | SOLVED | VarRef.argument | 84 | 84 | 276 | 276 |
 | SOLVED | VoidLiteralExpr | 808 | 1883 | 1249 | 5170 |
 | SOLVED | WhereBinding |  |  | 2 | 2 |
 | SOLVED | WhereCoerces | 2 | 2 |  |  |
 | SOLVED | WhereExtends | 41 | 41 | 25 | 25 |
 | SOLVED | While | 17 | 17 | 55 | 55 |
-| SOLVED | _RewriteFnApp | 13583 | 19072 | 17122 | 27404 |
+| SOLVED | _RewriteFnApp | 13585 | 19076 | 17122 | 27404 |
 | BOUND | ArrayElement |  |  | 65 | 65 |
 | BOUND | ArrayElements |  |  | 28 | 28 |
 | BOUND | ArrayElements.argument |  |  | 9 | 9 |
@@ -170,35 +170,35 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | BOUND | AsIfExpr | 100 | 100 | 120 | 120 |
 | BOUND | Assignment | 370 | 368 | 418 | 430 |
 | BOUND | AtomicExpr | 8 | 8 | 2 | 2 |
-| BOUND | Block | 2605 | 2650 | 4643 | 4677 |
+| BOUND | Block | 2608 | 2653 | 4643 | 4677 |
 | BOUND | BooleanLiteralExpr | 243 | 243 | 1429 | 1429 |
 | BOUND | CaseExpr | 12 |  | 6 |  |
 | BOUND | CatchClause | 137 | 137 | 74 | 74 |
 | BOUND | CharLiteralExpr | 154 | 154 | 661 | 661 |
-| BOUND | Do | 1118 | 1123 | 1868 | 1882 |
+| BOUND | Do | 1119 | 1124 | 1868 | 1882 |
 | BOUND | DummyExpr | 10 |  | 18 |  |
 | BOUND | Exit | 40 | 40 | 26 | 26 |
 | BOUND | FieldRef | 1102 |  | 3936 |  |
 | BOUND | FieldRef.choice | 1102 |  | 3936 |  |
 | BOUND | FloatLiteralExpr | 271 | 271 | 813 | 813 |
-| BOUND | FnDecl | 4462 | 4922 | 6714 | 7401 |
+| BOUND | FnDecl | 4463 | 4923 | 6714 | 7401 |
 | BOUND | FnExpr | 910 | 918 | 2906 | 2908 |
-| BOUND | FnRef | 19259 | 18898 | 28033 | 27087 |
-| BOUND | FnRef.argument | 18210 | 17118 | 41772 | 38828 |
-| BOUND | FnRef.candidate | 19299 | 18938 | 28082 | 27136 |
-| BOUND | FnRef.choice | 19259 | 18898 | 28033 | 27087 |
-| BOUND | FnRef.schema | 19259 | 18898 | 28033 | 27087 |
+| BOUND | FnRef | 19263 | 18902 | 28033 | 27087 |
+| BOUND | FnRef.argument | 18216 | 17124 | 41772 | 38828 |
+| BOUND | FnRef.candidate | 19303 | 18942 | 28082 | 27136 |
+| BOUND | FnRef.choice | 19263 | 18902 | 28033 | 27087 |
+| BOUND | FnRef.schema | 19263 | 18902 | 28033 | 27087 |
 | BOUND | If | 318 | 336 | 703 | 713 |
 | BOUND | IntConstraint | 42 | 42 | 32 | 32 |
-| BOUND | IntLiteralExpr | 5446 | 5436 | 9749 | 9749 |
-| BOUND | LValue | 2540 | 2543 | 5228 | 5264 |
+| BOUND | IntLiteralExpr | 5448 | 5438 | 9749 | 9749 |
+| BOUND | LValue | 2542 | 2545 | 5228 | 5264 |
 | BOUND | Label | 37 | 37 | 22 | 22 |
 | BOUND | LetFn | 18 | 18 | 63 | 63 |
-| BOUND | LocalVarDecl | 2036 | 2053 | 4202 | 4222 |
+| BOUND | LocalVarDecl | 2037 | 2054 | 4202 | 4222 |
 | BOUND | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | BOUND | MethodInvocation.argument | 141 | 141 | 549 | 549 |
 | BOUND | MethodInvocation.choice | 867 | 1969 | 2732 | 6668 |
-| BOUND | ObjectDecl | 877 | 877 | 1000 | 1000 |
+| BOUND | ObjectDecl | 878 | 878 | 1000 | 1000 |
 | BOUND | ObjectExpr | 18 | 18 | 2 | 2 |
 | BOUND | OpExpr | 6051 | 6049 | 12893 | 12893 |
 | BOUND | OpRef | 6097 | 6069 | 12915 | 12903 |
@@ -206,32 +206,32 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | BOUND | OpRef.candidate | 6250 | 6081 | 13444 | 13165 |
 | BOUND | OpRef.choice | 6097 | 6069 | 12915 | 12903 |
 | BOUND | OpRef.schema | 6097 | 6069 | 12915 | 12903 |
-| BOUND | Param | 4977 | 5009 | 8528 | 8556 |
+| BOUND | Param | 4978 | 5010 | 8528 | 8556 |
 | BOUND | Pattern | 1 | 1 |  |  |
 | BOUND | PlainPattern | 31 | 35 | 45 | 45 |
 | BOUND | StaticParam | 432 | 432 | 587 | 587 |
-| BOUND | StringLiteralExpr | 8027 | 8027 | 12623 | 12623 |
-| BOUND | Throw | 60 | 63 | 98 | 98 |
-| BOUND | TraitCoercionInvocation | 11654 |  | 22434 |  |
+| BOUND | StringLiteralExpr | 8028 | 8028 | 12623 | 12623 |
+| BOUND | Throw | 61 | 64 | 98 | 98 |
+| BOUND | TraitCoercionInvocation | 11658 |  | 22434 |  |
 | BOUND | TraitDecl | 974 | 974 | 1047 | 1047 |
-| BOUND | TraitTypeWhere | 1714 | 1714 | 2008 | 2008 |
+| BOUND | TraitTypeWhere | 1715 | 1715 | 2008 | 2008 |
 | BOUND | Try | 116 | 116 | 85 | 85 |
 | BOUND | TryAtomicExpr | 2 | 2 | 2 | 2 |
 | BOUND | TupleCoercionInvocation | 10 |  | 28 |  |
-| BOUND | TupleExpr | 7057 | 7077 | 10285 | 10309 |
+| BOUND | TupleExpr | 7059 | 7079 | 10285 | 10309 |
 | BOUND | TypeAlias |  |  | 2 | 2 |
 | BOUND | TypePattern | 7 | 7 | 5 | 5 |
-| BOUND | Typecase | 127 | 128 | 242 | 242 |
-| BOUND | TypecaseClause | 172 | 171 | 604 | 604 |
+| BOUND | Typecase | 128 | 129 | 242 | 242 |
+| BOUND | TypecaseClause | 173 | 172 | 604 | 604 |
 | BOUND | UnionCoercionInvocation | 8 |  |  |  |
-| BOUND | VarRef | 14695 | 14780 | 26352 | 26447 |
+| BOUND | VarRef | 14700 | 14785 | 26352 | 26447 |
 | BOUND | VarRef.argument | 84 | 84 | 276 | 276 |
 | BOUND | VoidLiteralExpr | 808 | 1883 | 1249 | 5170 |
 | BOUND | WhereBinding |  |  | 2 | 2 |
 | BOUND | WhereCoerces | 2 | 2 |  |  |
 | BOUND | WhereExtends | 41 | 41 | 25 | 25 |
 | BOUND | While | 17 | 17 | 55 | 55 |
-| BOUND | _RewriteFnApp | 13583 | 19072 | 17122 | 27404 |
+| BOUND | _RewriteFnApp | 13585 | 19076 | 17122 | 27404 |
 | NORMAL | ArrayElement |  |  | 65 | 65 |
 | NORMAL | ArrayElements |  |  | 28 | 28 |
 | NORMAL | ArrayElements.argument |  |  | 3 | 3 |
@@ -240,61 +240,61 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | NORMAL | AsIfExpr | 100 | 100 | 120 | 120 |
 | NORMAL | Assignment | 370 | 368 | 418 | 430 |
 | NORMAL | AtomicExpr | 8 | 8 | 2 | 2 |
-| NORMAL | Block | 2605 / **2** | 2650 / **2** | 4643 | 4677 |
+| NORMAL | Block | 2608 / **2** | 2653 / **2** | 4643 | 4677 |
 | NORMAL | BooleanLiteralExpr | 243 | 243 | 1429 | 1429 |
 | NORMAL | CaseExpr | 12 |  | 6 |  |
 | NORMAL | CatchClause | 137 | 137 | 74 | 74 |
 | NORMAL | CharLiteralExpr | 154 | 154 | 661 | 661 |
-| NORMAL | Do | 1118 | 1123 | 1868 | 1882 |
+| NORMAL | Do | 1119 | 1124 | 1868 | 1882 |
 | NORMAL | DummyExpr | 10 |  | 18 |  |
 | NORMAL | Exit | 40 | 40 | 26 | 26 |
 | NORMAL | FieldRef | 1102 |  | 3936 |  |
 | NORMAL | FieldRef.choice | 1102 |  | 3936 |  |
 | NORMAL | FloatLiteralExpr | 271 | 271 | 813 | 813 |
-| NORMAL | FnDecl | 4462 | 4922 | 6714 | 7401 |
+| NORMAL | FnDecl | 4463 | 4923 | 6714 | 7401 |
 | NORMAL | FnExpr | 910 | 918 | 2906 | 2908 |
-| NORMAL | FnRef | 19259 | 18898 | 28033 | 27087 |
+| NORMAL | FnRef | 19263 | 18902 | 28033 | 27087 |
 | NORMAL | FnRef.argument | 652 | 648 | 7834 | 7834 |
 | NORMAL | If | 318 | 336 | 703 | 713 |
-| NORMAL | IntLiteralExpr | 5446 | 5436 | 9749 | 9749 |
-| NORMAL | LValue | 2540 | 2543 | 5228 | 5264 |
+| NORMAL | IntLiteralExpr | 5448 | 5438 | 9749 | 9749 |
+| NORMAL | LValue | 2542 | 2545 | 5228 | 5264 |
 | NORMAL | Label | 37 | 37 | 22 | 22 |
 | NORMAL | LetFn | 18 | 18 | 63 | 63 |
-| NORMAL | LocalVarDecl | 2036 | 2053 | 4202 | 4222 |
+| NORMAL | LocalVarDecl | 2037 | 2054 | 4202 | 4222 |
 | NORMAL | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | NORMAL | MethodInvocation.argument | 131 | 131 | 351 | 351 |
 | NORMAL | MethodInvocation.choice | 867 | 1969 | 2732 | 6668 |
-| NORMAL | ObjectDecl | 877 | 877 | 1000 | 1000 |
+| NORMAL | ObjectDecl | 878 | 878 | 1000 | 1000 |
 | NORMAL | ObjectExpr | 18 | 18 | 2 | 2 |
 | NORMAL | OpExpr | 6051 | 6049 | 12893 | 12893 |
 | NORMAL | OpRef | 6097 | 6069 | 12915 | 12903 |
 | NORMAL | OpRef.argument | 18 | 18 | 727 | 727 |
-| NORMAL | Param | 4977 | 5009 | 8528 | 8556 |
+| NORMAL | Param | 4978 | 5010 | 8528 | 8556 |
 | NORMAL | Pattern | 1 | 1 |  |  |
 | NORMAL | PlainPattern | 31 | 35 | 45 | 45 |
 | NORMAL | StaticParam | 432 | 432 | 587 | 587 |
-| NORMAL | StringLiteralExpr | 8027 | 8027 | 12623 | 12623 |
-| NORMAL | Throw | 60 | 63 | 98 | 98 |
-| NORMAL | TraitCoercionInvocation | 11654 |  | 22434 |  |
+| NORMAL | StringLiteralExpr | 8028 | 8028 | 12623 | 12623 |
+| NORMAL | Throw | 61 | 64 | 98 | 98 |
+| NORMAL | TraitCoercionInvocation | 11658 |  | 22434 |  |
 | NORMAL | TraitDecl | 974 | 974 | 1047 | 1047 |
-| NORMAL | TraitTypeWhere | 1714 | 1714 | 2008 | 2008 |
+| NORMAL | TraitTypeWhere | 1715 | 1715 | 2008 | 2008 |
 | NORMAL | Try | 116 | 116 | 85 | 85 |
 | NORMAL | TryAtomicExpr | 2 | 2 | 2 | 2 |
 | NORMAL | TupleCoercionInvocation | 10 |  | 28 |  |
-| NORMAL | TupleExpr | 7057 / **1** | 7077 / **1** | 10285 | 10309 |
+| NORMAL | TupleExpr | 7059 / **1** | 7079 / **1** | 10285 | 10309 |
 | NORMAL | TypeAlias |  |  | 2 | 2 |
 | NORMAL | TypePattern | 7 | 7 | 5 | 5 |
-| NORMAL | Typecase | 127 | 128 | 242 | 242 |
-| NORMAL | TypecaseClause | 172 | 171 | 604 | 604 |
+| NORMAL | Typecase | 128 | 129 | 242 | 242 |
+| NORMAL | TypecaseClause | 173 | 172 | 604 | 604 |
 | NORMAL | UnionCoercionInvocation | 8 |  |  |  |
-| NORMAL | VarRef | 14695 / **2** | 14780 / **2** | 26352 | 26447 |
+| NORMAL | VarRef | 14700 / **2** | 14785 / **2** | 26352 | 26447 |
 | NORMAL | VarRef.argument | 77 | 77 | 226 | 226 |
 | NORMAL | VoidLiteralExpr | 808 | 1883 | 1249 | 5170 |
 | NORMAL | WhereBinding |  |  | 2 | 2 |
 | NORMAL | WhereCoerces | 2 | 2 |  |  |
 | NORMAL | WhereExtends | 41 | 41 | 25 | 25 |
 | NORMAL | While | 17 | 17 | 55 | 55 |
-| NORMAL | _RewriteFnApp | 13583 | 19072 | 17122 | 27404 |
+| NORMAL | _RewriteFnApp | 13585 | 19076 | 17122 | 27404 |
 | INSTANCE | ArrayElement |  |  | 65 | 65 |
 | INSTANCE | ArrayElements |  |  | 28 | 28 |
 | INSTANCE | ArrowCoercionInvocation | 4 |  | 1 |  |
@@ -302,51 +302,51 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | INSTANCE | AsIfExpr | 50 | 50 | 60 | 60 |
 | INSTANCE | Assignment | 370 | 368 | 418 | 430 |
 | INSTANCE | AtomicExpr | 8 | 8 | 2 | 2 |
-| INSTANCE | Block | 2605 | 2650 | 4643 | 4677 |
+| INSTANCE | Block | 2608 | 2653 | 4643 | 4677 |
 | INSTANCE | BooleanLiteralExpr | 243 | 243 | 1429 | 1429 |
 | INSTANCE | CaseExpr | 12 |  | 6 |  |
 | INSTANCE | CharLiteralExpr | 154 | 154 | 661 | 661 |
-| INSTANCE | Do | 1118 | 1123 | 1868 | 1882 |
+| INSTANCE | Do | 1119 | 1124 | 1868 | 1882 |
 | INSTANCE | DummyExpr | 10 |  | 18 |  |
 | INSTANCE | Exit | 40 | 40 | 26 | 26 |
 | INSTANCE | FieldRef | 1102 |  | 3936 |  |
 | INSTANCE | FieldRef.choice | 1102 |  | 3936 |  |
 | INSTANCE | FloatLiteralExpr | 271 | 271 | 813 | 813 |
 | INSTANCE | FnExpr | 455 | 459 | 1453 | 1454 |
-| INSTANCE | FnRef | 19259 / **1** | 18898 / **1** | 28033 / **3** | 27087 / **3** |
+| INSTANCE | FnRef | 19263 / **1** | 18902 / **1** | 28033 / **3** | 27087 / **3** |
 | INSTANCE | If | 318 | 336 | 703 | 713 |
-| INSTANCE | IntLiteralExpr | 5446 | 5436 | 9749 | 9749 |
+| INSTANCE | IntLiteralExpr | 5448 | 5438 | 9749 | 9749 |
 | INSTANCE | Label | 37 | 37 | 22 | 22 |
 | INSTANCE | LetFn | 18 | 18 | 63 | 63 |
-| INSTANCE | LocalVarDecl | 2036 | 2053 | 4202 | 4222 |
+| INSTANCE | LocalVarDecl | 2037 | 2054 | 4202 | 4222 |
 | INSTANCE | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | INSTANCE | MethodInvocation.choice | 867 | 1969 | 2732 | 6668 |
 | INSTANCE | ObjectExpr | 9 | 9 | 1 | 1 |
 | INSTANCE | OpExpr | 6051 | 6049 | 12893 | 12893 |
 | INSTANCE | OpRef | 6097 / **14** | 6069 / **1** | 12915 / **12** | 12903 |
-| INSTANCE | StringLiteralExpr | 8027 | 8027 | 12623 | 12623 |
-| INSTANCE | Throw | 60 | 63 | 98 | 98 |
-| INSTANCE | TraitCoercionInvocation | 5827 |  | 11217 |  |
+| INSTANCE | StringLiteralExpr | 8028 | 8028 | 12623 | 12623 |
+| INSTANCE | Throw | 61 | 64 | 98 | 98 |
+| INSTANCE | TraitCoercionInvocation | 5829 |  | 11217 |  |
 | INSTANCE | Try | 107 | 107 | 74 | 74 |
 | INSTANCE | TryAtomicExpr | 2 | 2 | 2 | 2 |
 | INSTANCE | TupleCoercionInvocation | 5 |  | 14 |  |
-| INSTANCE | TupleExpr | 7057 | 7077 | 10285 | 10309 |
-| INSTANCE | Typecase | 127 | 128 | 242 | 242 |
+| INSTANCE | TupleExpr | 7059 | 7079 | 10285 | 10309 |
+| INSTANCE | Typecase | 128 | 129 | 242 | 242 |
 | INSTANCE | UnionCoercionInvocation | 2 |  |  |  |
-| INSTANCE | VarRef | 14695 | 14780 | 26352 | 26447 |
+| INSTANCE | VarRef | 14700 | 14785 | 26352 | 26447 |
 | INSTANCE | VoidLiteralExpr | 808 | 1883 | 1249 | 5170 |
 | INSTANCE | While | 17 | 17 | 55 | 55 |
-| INSTANCE | _RewriteFnApp | 13583 | 19072 | 17122 | 27404 |
-| ARGUED | FnRef | 5716 | 22 | 10629 | 73 |
+| INSTANCE | _RewriteFnApp | 13585 | 19076 | 17122 | 27404 |
+| ARGUED | FnRef | 5718 | 22 | 10629 | 73 |
 | CLOSED | ArrayElements.argument |  |  | 3 | 3 |
 | CLOSED | FnRef.argument | 652 / **3** | 648 / **3** | 7834 / **5** | 7834 / **5** |
 | CLOSED | MethodInvocation.argument | 131 | 131 | 351 | 351 |
 | CLOSED | OpRef.argument | 18 | 18 | 727 | 727 |
 | CLOSED | VarRef.argument | 77 | 77 | 226 | 226 |
 | CHOSEN | FieldRef | 1102 |  | 3936 |  |
-| CHOSEN | FnRef | 19259 | 18898 | 28033 | 27087 |
-| CHOSEN | FnRef.declaration | 19259 / **5827** | 18898 / **5468** | 28033 / **11217** | 27087 / **10271** |
-| CHOSEN | FnRef.schema | 6450 | 6089 | 17991 | 17045 |
+| CHOSEN | FnRef | 19263 | 18902 | 28033 | 27087 |
+| CHOSEN | FnRef.declaration | 19263 / **5829** | 18902 / **5470** | 28033 / **11217** | 27087 / **10271** |
+| CHOSEN | FnRef.schema | 6452 | 6091 | 17991 | 17045 |
 | CHOSEN | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | CHOSEN | MethodInvocation.schema | 133 | 133 | 410 | 410 |
 | CHOSEN | OpRef | 6097 | 6069 | 12915 | 12903 |
@@ -359,17 +359,17 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | FITS | Assignment | 370 | 368 | 418 | 430 |
 | FITS | Assignment.value | 370 | 368 | 418 | 430 |
 | FITS | AtomicExpr | 8 | 8 | 2 | 2 |
-| FITS | Block | 2402 / **2** | 2441 / **2** | 4528 | 4562 / **3** |
+| FITS | Block | 2404 / **2** | 2443 / **2** | 4528 | 4562 / **3** |
 | FITS | BooleanLiteralExpr | 243 | 243 | 1429 | 1429 |
 | FITS | CaseExpr.arm | 29 |  | 16 |  |
-| FITS | Do | 1095 | 1100 | 1848 | 1862 |
+| FITS | Do | 1096 | 1101 | 1848 | 1862 |
 | FITS | Do.arm | 52 | 52 | 48 | 48 |
 | FITS | Exit.value | 40 | 40 | 26 | 26 |
 | FITS | FieldRef | 1075 |  | 3921 |  |
 | FITS | FieldRef.argument | 1075 |  | 3921 |  |
 | FITS | FieldRef.function | 1075 |  | 3921 |  |
 | FITS | FieldRef.setter | 54 |  | 30 |  |
-| FITS | FnDecl.body | 4104 | 4129 | 6266 | 6293 |
+| FITS | FnDecl.body | 4105 | 4130 | 6266 | 6293 |
 | FITS | FnExpr | 455 | 459 | 1453 | 1454 |
 | FITS | FnExpr.body | 455 | 459 | 1453 | 1454 |
 | FITS | FnExpr.parameters | 455 | 459 | 1453 | 1454 |
@@ -379,7 +379,7 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | FITS | Label.arm | 37 | 37 | 22 | 22 |
 | FITS | LetFn | 2 | 2 |  |  |
 | FITS | LocalVarDecl | 6 | 5 | 1 | 1 |
-| FITS | LocalVarDecl.value | 1971 | 1988 | 4113 | 4133 |
+| FITS | LocalVarDecl.value | 1972 | 1989 | 4113 | 4133 |
 | FITS | MethodInvocation | 867 | 1969 | 2732 | 6668 |
 | FITS | MethodInvocation.argument | 867 | 1969 | 2732 | 6668 |
 | FITS | MethodInvocation.function | 867 | 1969 | 2732 | 6668 |
@@ -388,22 +388,22 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | FITS | OpExpr.function | 6051 | 6049 | 12893 | 12893 |
 | FITS | Try.arm | 244 | 244 | 148 | 148 |
 | FITS | TryAtomicExpr | 2 | 2 | 2 | 2 |
-| FITS | TupleExpr | 7057 | 7077 | 10285 | 10309 |
-| FITS | Typecase.arm | 318 | 320 | 870 | 870 |
+| FITS | TupleExpr | 7059 | 7079 | 10285 | 10309 |
+| FITS | Typecase.arm | 320 | 322 | 870 | 870 |
 | FITS | VarDecl.value | 293 | 293 | 350 | 350 |
-| FITS | VarRef.binding | 13296 | 13378 | 23202 | 23297 |
+| FITS | VarRef.binding | 13299 | 13381 | 23202 | 23297 |
 | FITS | VoidLiteralExpr | 808 | 1883 | 1249 | 5170 |
 | FITS | While | 17 | 17 | 55 | 55 |
 | FITS | While.test | 17 | 17 | 55 | 55 |
-| FITS | _RewriteFnApp | 13583 | 19072 | 17122 | 27404 |
-| FITS | _RewriteFnApp.argument | 13575 | 19064 | 17101 | 27383 |
-| FITS | _RewriteFnApp.function | 13583 | 19073 / **1** | 17122 | 27404 |
-| FITS | _RewriteFnApp.operator | 13583 | 19073 / **20** | 17122 | 27404 / **10** |
+| FITS | _RewriteFnApp | 13585 | 19076 | 17122 | 27404 |
+| FITS | _RewriteFnApp.argument | 13577 | 19068 | 17101 | 27383 |
+| FITS | _RewriteFnApp.function | 13585 | 19077 / **1** | 17122 | 27404 |
+| FITS | _RewriteFnApp.operator | 13585 | 19077 / **20** | 17122 | 27404 / **10** |
 
 | rule | kind | written by | prelude, checked | prelude, desugared | one, checked | one, desugared | first example |
 |---|---|---|---|---|---|---|---|
 | GONE | AsExpr | Misc.checkExprMisc:761 |  | 3 |  |  | `ProjectFortress/compiler_tests/Compiled9.t.fss:24:16-26: AsExpr at ProjectFortress/compiler_tests/Compiled9.t.fss:24.16` |
-| TYPED | Block | Decls.checkLetBody:72 | 2046 | 2047 | 4264 | 4236 | `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:439:9-36: Block at ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:439.9` |
+| TYPED | Block | Decls.checkLetBody:72 | 2047 | 2048 | 4264 | 4236 | `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:439:9-36: Block at ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:439.9` |
 | TYPED | Block | Misc.checkExprMisc:486 |  | 12 |  | 34 | `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:555:10-24: Block at ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:555.10` |
 | TYPED | Block | TempVarDecl.makeLocalVarDecl:41 |  | 5 |  | 14 | `ProjectFortress/compiler_tests/BlockEndsInTupleOfNumeralCompiled.fss:14:30-17:4: Block at ProjectFortress/compiler_tests/BlockEndsInTupleOfNumeralComp...` |
 | TYPED | TupleExpr | Decls.checkExprDecls:398 | 40 | 38 | 89 | 89 | `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:555:10-24: TupleExpr at ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:555.10` |
@@ -420,7 +420,7 @@ A cell holds how many nodes were asked and, after a stroke, how many of them bre
 | INSTANCE | OpRef | STypesUtil.rewriteApplicand:1648 |  | 1 |  |  | `ProjectFortress/compiler_tests/Compiled9.ai.fss:15:7-20:4: AND((CompilerAlgebra.Equality[\T\], T)->Boolean,(String, String)->Boolean,(ZZ, ZZ)->Boolean...` |
 | CLOSED | FnRef.argument | STypesUtil.rewriteApplicand:1648 | 3 | 3 | 5 | 5 | `ProjectFortress/compiler_tests/OpenTypeChecker.fss:14:17-19: E#3` |
 | CHOSEN | FnRef.declaration | STypesUtil.rewriteApplicand:1648 | 2810 | 2687 | 4234 | 3942 | `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:406:60: CompilerBuiltin.coerce✎ZZ32` |
-| CHOSEN | FnRef.declaration | a copy | 3017 | 2781 | 6983 | 6329 | `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:425:66: CompilerBuiltin.coerce✎ZZ32` |
+| CHOSEN | FnRef.declaration | a copy | 3019 | 2783 | 6983 | 6329 | `ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:425:66: CompilerBuiltin.coerce✎ZZ32` |
 | FITS | Block | Functionals.joinInto:1600 | 2 | 2 |  |  | `ProjectFortress/compiler_tests/TypecaseSelectorNumeralBesideValue.fss:8:39: OR(String,ZZ32) is not String` |
 | FITS | Block | Misc.checkExprMisc:486 |  |  |  | 3 | `Library/FortressLibrary.fss:814:46-63: AnyIntegral is not ZZ32` |
 | FITS | _RewriteFnApp.function | CaseExprDesugarer.forCaseClauses:65 |  | 1 |  |  | `ProjectFortress/compiler_tests/Compiled9.ai.fss:15:7-Desugarer generated.:0:0: AND((CompilerAlgebra.Equality[\T\], T)->Boolean,(String, String)->Boole...` |
