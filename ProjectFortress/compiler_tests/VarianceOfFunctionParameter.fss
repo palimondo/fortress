@@ -1,4 +1,4 @@
-(* The covariant and contravariant modifiers are a trait parameter's alone, so they are refused on a static parameter of a function, a method, a functional method, a local function, a type alias and an object (Documentation/Specification/Prose/Language/types.tick, on a covariant parameter of a trait declaration; Papers/Variance/lang.tex, "Syntax"). *)
+(* The covariant and contravariant modifiers are a trait parameter's alone, so they are refused on a static parameter of a function, a method, a functional method, a local function, a method of an object expression and a type alias (Documentation/Specification/Prose/Language/types.tick, on a covariant parameter of a trait declaration; Papers/Variance/lang.tex, "Syntax"). *)
 component VarianceOfFunctionParameter
 export Executable
 
@@ -14,6 +14,14 @@ object O
 end
 object Box[\T\](x: T) end
 type Alias[\covariant G\] = Box[\G\]
+
+local(): ZZ32 = do
+    inBlock[\covariant H\](x: H): H = x
+    inBlock[\ZZ32\](4)
+end
+expression(): Object = object
+    inExpression[\covariant I\](x: I): I = x
+end
 
 run(): () = do
     println(idy[\ZZ32\](3))
