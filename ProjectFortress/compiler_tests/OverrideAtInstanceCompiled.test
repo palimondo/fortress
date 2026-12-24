@@ -1,0 +1,5 @@
+# Overrides in a generic object at the instances where the overridden parameter type equals the override's and where it does not.
+tests=OverrideAtInstanceCompiled
+link
+run
+run_out_contains=PASS

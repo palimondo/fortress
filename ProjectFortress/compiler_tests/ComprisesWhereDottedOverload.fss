@@ -1,5 +1,5 @@
 (* A dotted method called through a closed trait whose clause lists a generic type at a where-clause variable runs the narrower declaration of the listed type where the argument has that type. *)
-component XXXComprisesWhereDottedOverload
+component ComprisesWhereDottedOverload
 export Executable
 
 trait AnyBox comprises { Box[\E\] } where [\E\]

@@ -1,5 +1,5 @@
 (* Object O's own m(a: Ci, b: Ci) is more specific than its override m(x: Any), so a call through the trait at two Ci values runs it, whatever the static types of the arguments (basic/overloading.tex, sections "Applicability to Dotted Method Calls" and "Overloading Resolution"). *)
-component XXXOverrideAnyBesideOwnNarrower
+component OverrideAnyBesideOwnNarrower
 export Executable
 
 trait Sh end

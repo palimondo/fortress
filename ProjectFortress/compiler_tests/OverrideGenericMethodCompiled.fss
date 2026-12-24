@@ -1,5 +1,5 @@
 (* An object's generic method with the modifier override overrides the inherited declaration at a narrower parameter type, so the program compiles and both calls run the override (traits.tex, section "Method Declarations"). *)
-component XXXOverrideGenericMethodCompiled
+component OverrideGenericMethodCompiled
 export Executable
 
 trait A

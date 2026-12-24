@@ -1,5 +1,5 @@
 (* An object's own method beside a generic method that it inherits runs the inherited declaration where only it applies (overloading.tex, section "Applicability to Dotted Method Calls"). *)
-component XXXInheritedGenericBesidePlainMethod
+component InheritedGenericBesidePlainMethod
 export Executable
 
 trait Pair[\L\] getter tag(): String end

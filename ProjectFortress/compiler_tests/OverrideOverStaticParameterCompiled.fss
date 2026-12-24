@@ -1,5 +1,5 @@
 (* A generic object's method with the modifier override over a declaration whose parameter type is the object's static parameter overrides it, so the program compiles and the call runs the override (traits.tex, section "Method Declarations"). *)
-component XXXOverrideOverStaticParameterCompiled
+component OverrideOverStaticParameterCompiled
 export Executable
 
 trait A[\T\]

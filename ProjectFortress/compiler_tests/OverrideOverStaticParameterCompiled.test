@@ -1,0 +1,5 @@
+# An override in a generic object, over a declaration whose parameter type is the object's static parameter, compiles and runs.
+tests=OverrideOverStaticParameterCompiled
+link
+run
+run_out_contains=PASS

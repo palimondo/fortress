@@ -1,5 +1,5 @@
 (* A compiled call that reaches an object at a trait whose m takes any Object runs the m that a generic trait or object below it declares at its own static parameter, where the argument has that parameter's type (overloading.tex, section "Overloading Resolution"). *)
-component XXXMethodNarrowedAtTraitParameter
+component MethodNarrowedAtTraitParameter
 export Executable
 trait P
   m(x: Object): String = "P"

@@ -1,0 +1,5 @@
+# A generic object's generic method narrows an inherited one whose static parameter has the name of the object's.
+tests=GenericMethodNarrowedSameParameterName
+link
+run
+run_out_contains=PASS

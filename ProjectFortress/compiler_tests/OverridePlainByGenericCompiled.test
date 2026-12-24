@@ -1,0 +1,5 @@
+# A generic override over a plain method, in an object and in a trait listed first and second.
+tests=OverridePlainByGenericCompiled
+link
+run
+run_out_contains=PASS

@@ -1,4 +1,4 @@
-component XXXGenericFunctionalMethodBesidePlain
+component GenericFunctionalMethodBesidePlain
 export Executable
 
 (* An object overloads a functional method with a static parameter of its own beside a plain one of the same name whose parameter type excludes it, a valid overloading, so the program compiles and runs (overloading.tex, section "Declarations with Static Parameters"). *)

@@ -1,5 +1,5 @@
 (* An object whose later supertrait declares a method again at the parameter type of its conditional parent's runs the supertrait's, called through the parent and on the object. *)
-component XXXLaterSupertraitConditionalParent
+component LaterSupertraitConditionalParent
 export Executable
 
 trait Shape
