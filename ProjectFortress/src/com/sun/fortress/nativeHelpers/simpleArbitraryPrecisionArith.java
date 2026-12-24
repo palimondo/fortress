@@ -172,9 +172,9 @@ public class simpleArbitraryPrecisionArith {
     }
 
     // Each call keeps its state in its own locals, so calls can run in parallel.
-    // Where k < 0, or n >= 0 and k > n, it answers 0, as the fixed widths do.
+    // Where k < 0 or k > n, so at every negative n, it answers 0, as the fixed widths do.
     public static BigInteger choose(BigInteger n, BigInteger k) {
-        if (k.signum() < 0 || (n.signum() >= 0 && k.compareTo(n) > 0)) {
+        if (k.signum() < 0 || k.compareTo(n) > 0) {
             return BigInteger.ZERO;
         }
         BigInteger nmk = n.subtract(k);
