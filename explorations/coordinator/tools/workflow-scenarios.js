@@ -10,7 +10,8 @@
 // the first rung of the manifest, S0 the first in the scatter's order.
 //
 // Before the runs: node --check, and the harness's own parse, which refuses more; no backtick and no non-ASCII character;
-// the gate's shell functions parsed and all there.
+// the gate's shell functions parsed and all there; and, where a batch stands
+// in the script, its name and its line for the curator in the script's meta: that batch's and that run's, no other's.
 //
 // Each line of SCEN is a case: what an agent answers (over), and what has to follow: the agents after the scatter in the
 // order of their start (after), whether the batch lands (landed) and the push is held (held), the state of each rung
@@ -72,6 +73,13 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
   say(!err, 'the harness\'s parse: ' + (err ? 'refused, ' + err.message : 'accepted as an async function body, its export made const'))
   const ticks = given.match(/\x60/g) || []
   say(!ticks.length && !/[^\x00-\x7f]/.test(given), 'the script holds ' + ticks.length + ' backtick(s) and ' + ((given.match(/[^\x00-\x7f]/g) || []).length) + ' non-ASCII character(s)')
+  // The app titles a run's card by the script's file name, so meta.description is where the curator sees which batch runs.
+  const id = (given.match(/^const BATCH = '([0-9]+)([a-z]?)'/m) || []), name = (given.match(/^  name: '([^']*)',$/m) || [])[1], line = (given.match(/^  description: '([^']*)',$/m) || [])[1] || ''
+  if (id[1] && !/^const RUNGS = \[\]$/m.test(given)) {
+    const nth = id[2] ? id[2].charCodeAt(0) - 96 : 1, told = line.match(/^Climb batch ([0-9]+)(?:, run ([0-9]+) of [0-9]+)?: \S.{9,}$/) || []
+    say(name === 'climb-batch-' + id[1] + id[2] && told[1] === id[1] && Number(told[2] || 1) === nth && line.length <= 110,
+      'the card of batch ' + id[1] + id[2] + ', in the script\'s meta: ' + name + ', "' + line + '"' + (told[1] ? '' : '; the line has to read "Climb batch ' + id[1] + ', run ' + nth + ' of <runs>: <what the run brings>", in 110 characters'))
+  }
   const GATE_FNS = ['gate_summary', 'gate_compare', 'last_landed_summary', 'last_landed_checker_count', 'last_landed_distance', 'checker_compare']
   const fnFile = path.join(ROOT, 'explorations/coordinator/tools/gate-functions.sh')
   const g = cp.spawnSync('bash', ['-c', 'source "$1" && declare -F ' + GATE_FNS.join(' ') + ' && declare -f gate_summary', 'x', fnFile], { encoding: 'utf8' })

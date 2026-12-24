@@ -27,7 +27,7 @@
 
 export const meta = {
   name: 'climb-batch-44b',
-  description: 'One run of a climb batch: its rungs side by side, then the merged tree, its gate and its landing',
+  description: 'Climb batch 44, run 2 of 2: ten repairs, among them pairs, sizes, fields and = by exact value',
   phases: [
     { title: 'Disk', detail: 'df -P /home/user read before the scatter; under the floor of 1.5 G a rung and 4 G for the main tree, the run stops before any rung starts' },
     { title: 'Rung', detail: 'the rung done from its goal, test first where a program can observe it, in its own seeded worktree, committed and pushed to its wip/ branch as it goes' },
