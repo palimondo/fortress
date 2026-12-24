@@ -1257,6 +1257,8 @@ def write(root, projects=None):
     """Bring root/workbench up to date from the backup in root/projects."""
     out, mark, projects = os.path.join(root, 'workbench'), os.path.join(root, '.backup.workbench'), projects or os.path.join(root, 'projects')
     began, talk = datetime.datetime.now().timestamp(), os.path.join(out, 'conversation')
+    for p in glob.glob(out + '/*/*.tmp') + glob.glob(out + '/*.tmp'):       # of a run that was stopped
+        os.remove(p)
     old = sorted(os.path.basename(p)[:-6] for p in glob.glob(talk + '/*.jsonl'))
     since = os.path.getmtime(mark) if old and os.path.exists(mark) else 0
     last = {name.split('.')[1]: name for name in old}       # each session's last context: only it can still change
