@@ -1490,7 +1490,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 Functional df = d._1();
                 boolean generic = !df.staticParameters().isEmpty();
                 String dTypes = parameterTypesAtInstance(df, d._2());
-                if (dTypes == null) continue;
                 List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> below =
                     new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
                 for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
@@ -1625,10 +1624,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * which f's own static parameters are named by their places, so that two declarations of
      * one method compare equal whatever they name their static parameters, followed by the
      * bounds of those static parameters, Any left out, so that two declarations whose static
-     * parameters have other bounds, which overload each other (P-45), compare unequal; null
-     * where f has a static parameter that is an operator.  The kinds of the static parameters
-     * need no place in it: the checker refuses a declaration that replaces another with a
-     * static parameter of another kind (OverloadingOracle.satisfiesPositionalRule).
+     * parameters have other bounds, which overload each other (P-45), compare unequal.  The
+     * kinds of the static parameters need no place in it: the checker refuses a declaration
+     * that replaces another with a static parameter of another kind
+     * (OverloadingOracle.satisfiesPositionalRule).
      */
     private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {
         Span span = NodeUtil.getSpan(f.name());
@@ -1639,9 +1638,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             List<StaticArg> places = new ArrayList<StaticArg>();
             for (int i = 0; i < sps.size(); i++) {
                 StaticParam sp = sps.get(i);
-                if (!(sp.getName() instanceof Id)) return null;
-                places.add(STypesUtil.staticParamToArg(NodeFactory.makeStaticParam(sp,
-                    NodeFactory.makeId(span, Naming.UP_INDEX + "place" + i), sp.getExtendsClause())));
+                String place = Naming.UP_INDEX + "place" + i;
+                places.add(sp.getName() instanceof Op
+                           ? NodeFactory.makeOpArg(span, NodeFactory.makeOp(span, place))
+                           : STypesUtil.staticParamToArg(NodeFactory.makeStaticParam(sp,
+                                 NodeFactory.makeId(span, place), sp.getExtendsClause())));
             }
             StaticTypeReplacer byPlace = new StaticTypeReplacer(sps, places);
             t = byPlace.replaceIn(t);
