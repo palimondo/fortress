@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""differences.py PLAN-FILE...: the differences between the classes and their plans, each under its row of known.tsv, or as new.
+"""differences.py [-v] PLAN-FILE...: the differences between the classes and their plans, each under its row of known.tsv, or as new.
 
 A plan file has one line for each type compared, SAME or DIFFER, the type's place, its class, the number of its slots, of
 those that the class of its first supertrait answers, of its differences, and the counts of what differs without effect:
@@ -17,6 +17,7 @@ each call in other words.  Under it stands each difference:
                       declarations at a wider descriptor; -FINDER, a trait's static one with an arm without a body; -OWN,
                       the finder of a generic method's own body: no code calls these three
 
+It prints 12 of a row, cut; with -v each, whole and with the class file's names, as evidence/Callers.java reads them.
 It ends with 1 where a difference is new."""
 import re, sys
 from pathlib import Path
@@ -28,6 +29,8 @@ SHORT = [('fortress/FortressLibrary$', 'FL.'), ('fortress\\|FortressLibrary\\%',
          ('fortress/AnyType$', 'AT.'), ('fortress\\|AnyType\\%', 'AT.'), ('com/sun/fortress/compiler/runtimeValues/', ''),
          ('com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|', ''), ('(JLjava/lang/String;)Ljava/lang/Object;', '(FINDER)')]
 
+VERBOSE = '-v' in sys.argv
+if VERBOSE: SHORT = [(a, b) for a, b in SHORT if 'runtimeValues/' in a]
 def short(s):
     for a, b in SHORT: s = s.replace(a, b)
     return s
@@ -37,7 +40,7 @@ slots = inherited = 0
 harmless = {}
 found = {}
 new = []
-for name in sys.argv[1:]:
+for name in (a for a in sys.argv[1:] if a != '-v'):
     cls, block = '', None
     for line in Path(name).read_text('utf-8').splitlines():
         m = re.match(r'(SAME|DIFFER) (.*:\S+) (\S+) slots (\d+) inherited (\d+) differences \d+ harmless \{(.*)\}$', line)
@@ -57,8 +60,8 @@ print(f"types {sum(types.values())}, slots {slots}, of them answered by the clas
 print("without effect: " + ', '.join(f'{k} {n}' for k, n in sorted(harmless.items())))
 for row in sorted(found):
     print(f"{row}: {len(found[row])}")
-    for h in sorted(set(found[row]))[:(1000 if '-v' in sys.argv else 12)]: print('    ' + h[:220])
-    if len(set(found[row])) > 12: print(f'    ... {len(set(found[row])) - 12} more')
+    for h in sorted(set(found[row]))[:None if VERBOSE else 12]: print('    ' + (h if VERBOSE else h[:220]))
+    if len(set(found[row])) > 12 and not VERBOSE: print(f'    ... {len(set(found[row])) - 12} more')
 print(f"NEW: {len(new)}")
 for b in new: print('\n'.join(b))
 sys.exit(1 if new else 0)
