@@ -69,7 +69,8 @@ Before you write or check the first entries of a consolidation, read the five wo
 ## Reading and writing
 
 - `git log -S'F-87' --oneline -- explorations/coordinator/FACTS.md` lists the commits that touched an entry.
-- To find where a POSITIONS entry comes from, run `python3 -I explorations/coordinator/positions-audit/tools/leads.py 190`, with the entry's number. It takes up to a minute. It prints each text that the entry had, with its commit, its reason and the curator's messages before it. Then it prints the curator's later messages that may bear on the entry, and each line of the record that names it. `quote.py "WORDS" 2026-12-22T12:23` beside it checks whether the curator's message of that minute holds the words.
+- To find where one POSITIONS entry comes from, have a Sonnet scout run `python3 -I explorations/coordinator/positions-audit/tools/leads.py 190`, with the entry's number, and read what it prints. It takes up to a minute. It prints each text that the entry had, with the commit that wrote it, the reason on record, and the curator's messages before that commit. Then it prints the curator's later messages that may bear on the entry, and each line of the record that names it. For many entries, use the mining workflow (below).
+- To check that a message of the curator's holds certain words, run `python3 -I explorations/coordinator/positions-audit/tools/quote.py "WORDS" 2026-12-22T12:23`, with the minute of the message in UTC.
 - To read a history in depth, or a report's passage, send a Sonnet scout. The provenance lines tell it where to dig.
 - `record.py`'s header gives its usage. `add`, `set`, `merge`, `split`, `remove` and `apply` write; each needs `--from PATH#HEADING` or `--note WHY`. The tool stamps the time and copies the earlier line to the history.
 - Before every commit, run `record.py check --base <the commit before your edits>`. It shows that nothing was lost. Its list of entries over 600 characters is a measure, and asks for no action.
@@ -136,9 +137,9 @@ Pick the tool by the job:
 - Give each new note under `explorations/` one line in INDEX, from its header comment. The comment says what the note answers and what it found, in the words that a reader would search for.
 - Put a run's working files in an `evidence/` folder beside its results file: its briefs, chunks and checks, and the worker reports that the results draw on. Have the worker that writes the results file move them there with `git mv`. Only the results file gets an INDEX line. `check-index.sh` skips evidence folders. Do not add a folder's name to its list to let the folder pass.
 - The gap ledger keeps its rows in topic sections. A row keeps its number for good. `explorations/coordinator/tools/ledger.py` is the only way to write it, and its `split` divides a row (`fortress-repo`'s records part). Other views, such as `explorations/apl/lessons.md`, are derived from it.
-- Three scripts in `explorations/coordinator/ledger-health-2026-10-22/scripts/` show the state of the ledger, each run with `python3 -I`. The first two print leads: read the row before you act on one.
-  - `signals.py` lists the rows that may be out of date, such as a row whose cited file is gone, or whose commit says that the defect is fixed. It takes about a minute.
-  - `unpinned.py` lists the rows of open defects that cite a line of the tree and give no commit for it.
-  - `sizes.py <commit>` measures the rows against the limits of `ledger.py`, and what was added since the commit.
+- Before you have the ledger's rows corrected or shortened, find the rows that need it with the scripts in `explorations/coordinator/ledger-health-2026-10-22/scripts/`. Run each with `python3 -I`:
+  - `signals.py` lists the rows that may be out of date. Such a row cites a file that is gone, for example, or a commit message says that its defect is fixed. It takes about a minute. Have each listed row read before it is changed.
+  - `unpinned.py` lists the rows of open defects that cite a line of the tree and give no commit for it. A reader can't tell whether such a line has moved.
+  - `sizes.py <commit>` counts the rows that are near the length that `ledger.py` allows, and says how much the ledger grew since the commit.
 - Split a rewrite of the ledger among small workers, each with a slice of rows that it can hold. Run a duplicate search first, as its own step.
 - Ask the curator before you regroup the ledger's rows or derive its views again.

@@ -2455,5 +2455,5 @@ The ground of these changes is `explorations/reviews/specification-without-ledge
 
 The curator, 2026-12-24, 08:53 UTC: "these scripts weren't documented, they need to go to skills, as a script part of the skill". Which tools, and where: settled by the coordinator. Each was run once before it was named.
 
-- `compiler.md`, "Testing an edit here": `library-same.py`, `link-check.sh` and `huge-methods.py`, from their headers and `explorations/coordinator/tools/link-check/README.md`.
+- `compiler.md`, "Testing an edit here": `link-check.sh`, from `explorations/coordinator/tools/link-check/README.md`. Two others were left out after the cold read: `jarcmp.py` already answers what `library-same.py` does, and `MethodSizeJUTest` what `huge-methods.py` does.
 - `specification.md`, "Building it": `spec2html.py`, from `explorations/coordinator/tools/spec-html/README.md`, "Running it".
