@@ -1,0 +1,4 @@
+tests=ExportHeaderOrderUse
+link
+run
+run_out_contains=PASS

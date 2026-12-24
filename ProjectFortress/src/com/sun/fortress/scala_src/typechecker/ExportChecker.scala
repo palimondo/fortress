@@ -319,8 +319,8 @@ object ExportChecker {
             if (!declInAPI.isInstanceOf[TraitDecl]) {
               cause = addMessage(cause, "non-trait in api, but trait in component")
             } else {
-              if (! equalListTypes(toListFromImmutable(NodeUtil.getExcludesClause(declInAPI)),
-                                   toListFromImmutable(NodeUtil.getExcludesClause(declInComp)))) {
+              if (! equalClauseTypes(toListFromImmutable(NodeUtil.getExcludesClause(declInAPI)),
+                                     toListFromImmutable(NodeUtil.getExcludesClause(declInComp)))) {
                 cause = addMessage(cause, "different excludes clauses for traits")
               }
               if (! equalComprises(declInAPI, declInComp)) {
@@ -713,6 +713,26 @@ object ExportChecker {
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalTypes(l,r))
 
+  /* Returns true if two lists have the same entries, in any order: each entry of
+   * the one is the same as an entry of the other, each used once.
+   */
+  private def equalInAnyOrder[T](left: List[T], right: List[T])(same: (T, T) => Boolean): Boolean =
+    left match {
+      case Nil => right.isEmpty
+      case l :: ls => right.indexWhere(same(l, _)) match {
+        case -1 => false
+        case i => equalInAnyOrder(ls, right.patch(i, Nil, 1))(same)
+      }
+    }
+
+  /* Returns true if two extends, excludes or comprises clauses list the same
+   * types, or two static parameters or where-clause variables have the same
+   * bounds.  From the spec (source-code.tex, "Export Statements"): "The order of
+   * ... the types in the extends, excludes and comprises clauses may differ."
+   */
+  private def equalClauseTypes(left: List[Type], right: List[Type]): Boolean =
+    equalInAnyOrder(left, right)((l, r) => equalTypes(l, r))
+
   /* Returns true if two optional lists of types are same. */
   private def equalOptListTypes(left: Option[List[Type]],
                                 right: Option[List[Type]]): Boolean =
@@ -942,8 +962,8 @@ object ExportChecker {
     (left, right) match {
       case (SStaticParam(_, varianceL, nameL, extendsL, dominatesL, dimL, absorbsL, kindL, _),
             SStaticParam(_, varianceR, nameR, extendsR, dominatesR, dimR, absorbsR, kindR, _)) =>
-        equalIdOrOps(nameL, nameR) && varianceL == varianceR && equalListTypes(extendsL, extendsR) &&
-        equalListTypes(dominatesL, dominatesR) &&
+        equalIdOrOps(nameL, nameR) && varianceL == varianceR && equalClauseTypes(extendsL, extendsR) &&
+        equalClauseTypes(dominatesL, dominatesR) &&
         equalOptTypes(dimL, dimR) && 
         absorbsL == absorbsR && kindL == kindR
     }
@@ -1084,7 +1104,7 @@ object ExportChecker {
   private def equalWhereBindings(left: WhereBinding, right: WhereBinding): Boolean =
     (left, right) match {
       case (SWhereBinding(_, nameL, supersL, kindL), SWhereBinding(_, nameR, supersR, kindR)) =>
-        equalIds(nameL, nameR) && equalListTypes(supersL, supersR) &&
+        equalIds(nameL, nameR) && equalClauseTypes(supersL, supersR) &&
         kindL.getClass == kindR.getClass
     }
 
@@ -1092,7 +1112,7 @@ object ExportChecker {
   private def equalWhereConstraints(left: WhereConstraint, right: WhereConstraint): Boolean =
     (left, right) match {
       case (SWhereExtends(_, nameL, supersL), SWhereExtends(_, nameR, supersR)) =>
-        equalIds(nameL, nameR) && equalListTypes(supersL, supersR)
+        equalIds(nameL, nameR) && equalClauseTypes(supersL, supersR)
       case (SWhereTypeAlias(_, aliasL), SWhereTypeAlias(_, aliasR)) =>
         equalTypeAliases(aliasL, aliasR)
       case (SWhereCoerces(_, fromL, toL, coercesL, widensL), SWhereCoerces(_, fromR, toR, coercesR, widensR)) =>
@@ -1108,11 +1128,10 @@ object ExportChecker {
       case _ => false
     }
 
-   /* Returns true if two lists of TraitTypeWheres are same. */
+   /* Returns true if two extends clauses have the same entries, in any order. */
   private def equalListTraitTypeWheres(inAPI:  List[TraitTypeWhere],
                                        inComp: List[TraitTypeWhere]): Boolean =
-    inAPI.length == inComp.length &&
-    (inAPI, inComp).zipped.forall((l,r) => equalTraitTypeWheres(l,r))
+    equalInAnyOrder(inAPI, inComp)((l, r) => equalTraitTypeWheres(l, r))
 
   /* Returns true if two TraitTypeWheres are same. */
   private def equalTraitTypeWheres(inAPI:  TraitTypeWhere,
@@ -1131,13 +1150,15 @@ object ExportChecker {
     if ( NodeUtil.isComprisesEllipses(declInAPI) )
       (comprisesInAPI, comprisesInComp) match {
         case (Some(tysInAPI), Some(tysInComp)) =>
-          for ( t <- tysInAPI )
-            if ( ! tysInComp.contains(t) ) return false
-          true
+          tysInAPI.forall(t => tysInComp.exists(equalTypes(t, _)))
         case (Some(tysInAPI), None) => false
         case _ => true
       }
-    else equalOptListTypes(comprisesInAPI, comprisesInComp)
+    else (comprisesInAPI, comprisesInComp) match {
+      case (None, None) => true
+      case (Some(tysInAPI), Some(tysInComp)) => equalClauseTypes(tysInAPI, tysInComp)
+      case _ => false
+    }
   }
 
   /* Returns true if declInAPI has simply {...} as a comprises clause. */
