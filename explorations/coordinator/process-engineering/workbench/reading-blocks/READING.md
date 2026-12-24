@@ -17,7 +17,7 @@ Its parts, in the order in which they are made:
 
 A reader is a session without tools. It gets one part of the conversation and answers in lines. It quotes the first and the last words of a passage. A script turns these into places and refuses what does not fit.
 
-**Three marks are agreed and not in here yet.** On 24 December at 15:55 the curator wanted these marked in the same pass too, "and probably more": whether a message was understood, what a statement of the coordinator's rests on, and where a name was explained. First the requirements are written, from the questions that the index has to answer. So the whole is not read with this prompt before that is settled. It would be paid twice.
+**Three marks are agreed and not in here yet.** On 24 December at 15:55 the curator wanted these marked in the same pass too, "and probably more": whether a message was understood, what a statement of the coordinator's rests on, and where a name was explained. First the requirements are written, from the questions that the index has to answer. So the whole is not read with this prompt before that is settled. It would be paid twice. Since the evening of 24 December SCHEME.md has these marks, made from the queries, and PILOT-PLAN.md says how they are tried.
 
 ## A pointer in place of a copy
 
@@ -237,6 +237,16 @@ These are for whoever takes the lenses over; nothing of it is changed here.
 - `workers` gives a scout a start that lies before its launch, the time of a message that it was given (03:39 for a launch at 04:02 on 23 December).
 
 ## The files here
+
+**The marks of SCHEME.md take the place of the nine kinds and the six ties,** once the pilot of PILOT-PLAN.md has shown that they hold. Until then both forms stand here side by side. The new one:
+
+- `instruction.py`: what a reader is told, for the first go over the talk and the later goes over the points.
+- `marker.py`: asks the readers, checks their answers and writes the lenses `marks`, `names`, `episodes`, `extras`, `claims`, `closings`. It uses the ground, the check of quotes and the sessions of `reader.py`.
+- `marks.py`: the queries: what is owed, what a yes covered, the way back, figures.
+- `pilot.py`, `pilot.json`: the pilot, step by step.
+- `test_marks.py`: all of these on an invented conversation, without a model.
+
+The form of the trial:
 
 - `blocks.py`: the texts, the ranges, the files of the lenses.
 - `quotes.py`: the lens of quotes.

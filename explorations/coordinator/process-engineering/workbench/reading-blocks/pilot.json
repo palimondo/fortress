@@ -1,0 +1,25 @@
+{
+ "out": "/tmp/claude-0/s/942566632896/scratchpad/scheme-pilot/run",
+ "name": "p", "lanes": 8, "most": 48000, "cap": 17, "whole": 14500000,
+ "stretches": ["0bd4e965-5f75..2862f9be-6d4c", "c452eb28-c406..b523fbc6-0428", "62f9fa54-60e8..936b5efb-d6ee"],
+ "by_hand": "/tmp/claude-0/s/942566632896/scratchpad/scheme-by-hand/marks.txt",
+ "second judge": ["middle", "medium"],
+ "readings": {
+  "1": {"reader": "middle", "effort": "medium", "cut": "stretch", "plan": 1.35, "limit": 340000,
+        "stretches": ["0bd4e965-5f75..2862f9be-6d4c", "c452eb28-c406..b523fbc6-0428", "62f9fa54-60e8..936b5efb-d6ee", {"passages": "OUT/passages.json"}]},
+  "2": {"reader": "large", "effort": "low", "cut": "stretch", "plan": 1.9, "limit": 280000,
+        "stretches": ["0bd4e965-5f75..2862f9be-6d4c", "c452eb28-c406..b523fbc6-0428", "62f9fa54-60e8..936b5efb-d6ee", {"passages": "OUT/passages.json"}]},
+  "judge": {"reader": "large", "effort": "medium", "cut": "stretch", "checks": "pool", "plan": 1.7, "limit": 260000,
+        "stretches": ["0bd4e965-5f75..2862f9be-6d4c", "c452eb28-c406..b523fbc6-0428", "62f9fa54-60e8..936b5efb-d6ee", {"passages": "OUT/passages.json"}]},
+  "3": {"reader": "middle", "effort": "medium", "cut": "stretch", "all": true, "plan": 1.1, "limit": 260000},
+  "4": {"reader": "middle", "effort": "medium", "cut": "stretch", "plan": 0.9, "limit": 240000},
+  "5": {"reader": "middle", "effort": "low", "cut": "turn", "plan": 1.55, "limit": 540000},
+  "6": {"reader": "middle", "effort": "medium", "cut": 8000, "plan": 1.4, "limit": 400000},
+  "7": {"reader": "small", "effort": "medium", "cut": "turn", "to": false, "plan": 0.2, "limit": 900000},
+  "8": {"reader": "middle", "effort": "medium", "cut": "stretch", "checks": "7", "plan": 1.0, "limit": 270000}
+ },
+ "proof": ["0c51bcf0-ca19..9cef2852-f944", "27561e72-11c7", "e78661dc-91fa..f9683570-78c3", "3ef51275-4631..8cad7ffe-593d", "75fbf4fe-ecee..68bdedcf-9fee", "6df94785-06c0..948a51a3-ef4c"],
+ "proof_plan": 4.9, "proof_limit": 700000, "extras by": "middle",
+ "meet": [["fa9a99ed", "5603c546"]],
+ "tried": ["da91ddf2-4c53", "09922b64-507c", "b688e18f-2d09", "789bfd03-0e11", "912826f9-6c9b", "cd272d8d-d916", "08f1565f-ff4b", "3924362c-d7d8", "0e5f7f4a-0cea"]
+}

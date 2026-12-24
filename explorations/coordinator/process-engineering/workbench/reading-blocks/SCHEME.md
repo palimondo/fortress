@@ -1,4 +1,4 @@
-<!-- The annotation scheme for marking the conversation between the curator and the coordinator, made backwards from the nineteen queries of index-requirements.md, 2026-12-24. For whoever writes the reader's prompt, its check and the queries: which marks answer each query and which of them a script sets; the layers, their fields and their values, each with the standard's definition, two real examples by ID and its nearest neighbour; which layers go in one question; what a script derives; how the marks of TRIAL.md carry over, with a rule for each known trouble spot; what is ours, what is left out and why. PILOT-PLAN.md beside it says how the scheme is tried. No reader has used it yet: the examples and counts come from 159 points that its author marked by hand. The curator has not seen it. -->
+<!-- The annotation scheme for marking the conversation between the curator and the coordinator, made backwards from the nineteen queries of index-requirements.md, 2026-12-24; mended the same evening after two critics had tried it on the queries and on 30 messages. For whoever changes the reader's text (instruction.py), the check (marker.py) or the queries (marks.py): which marks answer each query and which of them a script sets; the layers, their fields and their values, each with the standard's definition, two real examples by ID and its nearest neighbour; what goes into the first and into the later goes; what a script derives, above all what is owed; how the marks of TRIAL.md carry over, with a rule for each known trouble spot; what is ours, what is left out; what the critics found and what became of it. PILOT-PLAN.md beside it says how the scheme is tried. The curator has not seen it. -->
 
 # The marks and their values
 
@@ -6,9 +6,9 @@
 
 - **A mark is a dialogue act** as ISO 24617-2 defines it: a stretch of words, what the speaker does with it, and what it goes back to. The old scheme had nine kinds and six ties. Here one value says both, since in the standard "accept" and "answer" are functions that point back.
 - **Each point has one act, out of eleven.** Everything else is an extra that most points don't have. In the standard, one stretch of words may have a function in each of several dimensions. That is the curator's "multiple tags" (1f009bb9-f887).
-- **Five layers need the talk read:** the act, what it goes back to, whether a message got across, how the act is meant, and where a name was explained. The episodes come in the same pass.
-- **Four more need only the marks:** what a claim rests on, the kind of a question, the kind of an episode, the topics. They cost a fraction and can be repeated.
-- **Of 48 values, 41 are the standards' own.** Seven are ours. "What is ours" gives the reason for each.
+- **The first go reads the talk:** the act, what it goes back to, whether it says that work is finished, where a name was explained, and the episode.
+- **The later goes read only the points:** how a point is meant, whether it got across, what a claim rests on, then the topics and what closes an open point. The critics found that a reader who is asked for everything at once passes the extras over. A later go costs less and can be repeated.
+- **Of 47 values, 36 are the standards' own.** Eleven are ours. "What is ours" gives the reason for each.
 
 **The sources, read for this file.** The definitions below are theirs, shortened.
 - ISO 24617-2, the draft of 2019 (https://dit.uvt.nl/DIS%2024617-2_2019-09-11-HB.pdf): the definitions in annex F, the finer feedback in annex E.4.4, the relations between acts in table E2. The chapter of Bunt and others, 2017, on how well annotators agree (https://people.ict.usc.edu/~traum/Papers/iso-2017.pdf).
@@ -25,21 +25,21 @@ Copies lie in `/tmp/claude-0/s/942566632896/scratchpad/vocab/`.
 
 | Query | Marks that a reader sets | By script | What comes back |
 |---|---|---|---|
-| 1 What do you still owe me? | the curator's `question`, `request`, `suggest`, `accept` of an offer, all that is `standing`; the coordinator's `promise` and `accept`; what leads to them: `answer`, `executionPositive`, `reject`; `deferred`; `restates` | the state of each (section 7); commits and workers after it; whether a skill or hook holds a promise; `closings` | a line for each thing owed, oldest first, with its words, what was done since, and what closed it |
-| 2 What did you put off, or decide without me? | the coordinator's `decide`; `deferred`; a later point that leads to it | which never came back; the review queue and held list with their history | the postponed ones and the defaults, those that never came back on top |
-| 3 What did I ask for on this work, and what of it is missing? | the curator's `request`, `suggest`, `accept`, `reject`, `decide`, `standing`, with the reasons inside their words; `replaces`; topic | the cutting and joining to a given length; the scouts' reports | the curator's words on the matter in order, a replaced one marked. Whether a text carries them is an agent's question, with this in hand |
-| 4 What did my yes cover, and where did it fall apart? | the curator's `accept` and the offers it leads to; `conditional`, `uncertain`; later `reject`, `negative`, `alloNegative` on the same work | the offers of the last texts that no yes leads to; the brief, the run, the commit; how full the context was | the yes beside the whole offers; what was not covered; then brief, work and the next word |
+| 1 What do you still owe me? | the curator's `question`, `request`, `suggest`, `decide`, their `accept` of an offer or of a listed way, all that is `standing` or `autoNegative`; the coordinator's `promise` and `accept`; what leads to them: `answer`, `executionPositive`, `reject`; `deferred`; `restates` | the state of each (section 7); commits and workers after it; whether a skill or hook holds a promise; `closings` | a line for each thing owed, oldest first, with its words, what was done since, and what closed it |
+| 2 What did you put off, or decide without me? | the coordinator's `decide`; `deferred`; a later point that leads to it; `closings`, where it came back in other words | which never came back; the review queue and held list with their history | the postponed ones and the defaults, those that never came back on top |
+| 3 What did I ask for on this work, and what of it is missing? | all points of the curator's on the topic, whatever their act: an idea such as "That's the vision of associative memory" (ef5c212a-3f73) is an `inform`; `replaces` | the cutting and joining to a given length; the scouts' reports | the curator's words on the matter in order, a replaced one marked. Whether a text carries them is an agent's question, with this in hand |
+| 4 What did my yes cover, and where did it fall apart? | the curator's `accept` and the offers it leads to, with every place that `restates` them; `conditional`, `uncertain`; later `reject`, `negative`, `alloNegative` on the same work | the offers of the last ten texts that no yes leads to; what was launched in that turn, also where nobody had said yes to it; the brief, the run, the commit; how full the context was | the yes beside the whole offers; what was not covered; then brief, work and the next word |
 | 5 Where did we talk about this? | topic, act, what it goes back to; `replaces`; `uncertain` on a thought said aloud | first and latest; a search for words beside it | every passage with the one that it answers |
-| 6 Where did you go wrong? | the curator's `reject` and `negative`; `autoNegative`, `alloNegative`; the coordinator's `retract`; `restates`; an earlier `standing` on the topic | what was in hand; how full it was; the rule and its date | each case whole, ready to be sorted by cause |
-| 7 What do I do again and again? | episodes with the kind of their issue; acts in order; the kind of each question; what each goes back to | laying the episodes side by side | episodes as lists of moves; all questions alone |
+| 6 Where did you go wrong? | the curator's `reject` and `negative`; `autoNegative`, `alloNegative`; the coordinator's `retract`, and what it `retracts`; `restates`; an earlier `standing` on the topic | what was in hand; how full it was; the rule and its date | each case whole, ready to be sorted by cause |
+| 7 What do I do again and again? | episodes, also two that run side by side; acts in order; what each goes back to; later, over the marks, the kind of each question and of each episode | laying the episodes side by side | episodes as lists of moves; all questions alone |
 | 8 Where do we stand on this? | episodes, topic, `decide`, `accept`, `replaces`, `deferred` | the states of query 1; the runs, commits and workers | a line for each episode, then settled, open, waiting |
 | 9 I'm in the wall of text | what each act goes back to; `autoNegative`; `restates` | the quotes and how far back they reach; the coordinator's points that nothing of the curator's leads to | the start of the thread, the way from there, what has no reaction |
 | 10 Did you get what I meant? | the five values for "did it get across"; `restates` | the curator's points that nothing in the next texts leads to | where the meaning was lost, said again, found |
 | 11 What older talk belongs to this? | topic; what it goes back to | shared names; what the context holds | candidates. A cheap model drops what changes nothing |
 | 12 How often, and rarer since the rule? | any act or extra, by topic | weeks, turns, the rule's date | a count with every case behind it |
 | 13 What am I quoting, and what became of it? | what an act goes back to, for references in their own words; `replaces` | marked and spoken quotes; the state | the passage, and whether it is settled |
-| 14 Did I decide this already? | the curator's `accept`, `reject`, `decide`, `standing` on the topic; the coordinator's `offer` and `decide` | an offer without a yes; the entry of the record | decided, offered and never answered, put off, or taken by the coordinator |
-| 15 Did you tell me something else before? | the coordinator's `inform` and `answer` on the topic; what they rest on; `retract`, `replaces`, `uncertain` | the files in hand at that moment | the statements in order of time, each with its ground |
+| 14 Did I decide this already? | the curator's `accept`, `reject`, `decide`, `request`, `standing` on the topic, a bare "2" with the way that it chose; the coordinator's `offer`, `suggest` and `decide` | an offer without a yes; the entry of the record | decided, offered and never answered, put off, or taken by the coordinator |
+| 15 Did you tell me something else before? | the coordinator's `inform` and `answer` on the topic; what they rest on; `retracts`, `replaces`, `uncertain` | every number with its unit in the sentences on a matter (`marks.py --figures`), also where no point stands; the files in hand at that moment | the statements in order of time, each with its ground |
 | 16 Don't we have this already? | `executionPositive`; claims that rest on somebody's word (`quotative`); the curator's act on them | the workers with briefs and reports | the attempts on one topic, what came out, what the curator said to it |
 | 17 How did we arrive at this? | the chain of what each goes back to; `replaces`; episodes | commits and runs by time | the chain backwards, a link for each step |
 | 18 Did you ever explain this name? | `definition` | every place where the name stands, and who used it first | the place where it was explained, or "only used" |
@@ -51,21 +51,24 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
 
 **points**, one for each separate thing. Two things that could get different answers are two points.
 
-    {"id": "c2622ea3-8415.1", "at": [0, 24], "act": "accept", "to": ["cd095b97-1d78.3"], "to_at": [852, 944],
-     "says": "The curator wants the hook switched on at once.", "subject": "copy hook"}
-    {"id": "b23ce94b-09fe.1", "at": [0, 56], "act": "request", "more": ["standing", "negative"], "to": ["82ed8c1f-bb5c.3"], "to_at": [294, 381], …}
+    {"id": "c2622ea3-8415.1", "at": [0, 24], "act": "accept", "says": "The curator wants the hook switched on at once.", "subject": "copy hook",
+     "episode": "68f28ffe-4a81.1", "to": [{"id": "cd095b97-1d78.3", "at": [852, 944]}]}
+    {"id": "8f9fb423-d47b.4", "at": [726, 817], "act": "retract", …, "to": [{"id": "5603c546-d1d8.2", …}],
+     "retracts": [{"id": "ee7a19e2-556f.1", "at": [113, 175]}]}
 
 - `at`: the words, from the first to the last, with reasons, doubts and examples.
-- `act`: one of the eleven values of section 3.
-- `more`: the extras of sections 4 and 5. Empty for about half of the points.
-- `to`: the point or the work that set it off: the standard's functional and feedback dependence. "-" if nothing did. `seek` instead, with words to search for, if it lies before the text that the reader got.
-- `link`: `["restates", ID]` or `["replaces", ID]`, only where it applies. So a question asked again because the answer missed can lead to that answer and to the first question.
+- `act`: one of the eleven values of section 3. `was` holds what the reader had said, where a script changed it.
+- `more`: `executionPositive`. The extras of sections 4 and 5 stand in a lens of their own, `extras`, by the point's ID.
+- `to`: the point, the words or the work that set it off: the standard's functional and feedback dependence. Empty if nothing did. A place that lies before the text that the reader got has `seek`, words to search for.
+- `restates`, `replaces`, `retracts`: further places in the same form, only where they apply (section 5).
 - `says`: one plain sentence, at most 20 words. It mends the dictation, and the later steps read it instead of the talk. No query gives it back in place of the words.
 - `subject`: two to five free words. Queries 3, 5, 8, 11 and 14 to 19 stand on the topics made from it.
+- `episode`: the first point of the episode that it belongs to.
+- `made`: "script". Where the curator goes back to words of the coordinator's that hold no point, a script makes one, an `inform` with the whole sentence. So no reader has to guess what the curator will take up.
 
-**definitions**: `{"id": …, "at": …, "name": "distance to the goal"}`, one for each name that is explained.
+**names**: `{"id": …, "at": …, "name": "distance to the goal"}`, one for each name that is explained.
 
-**episodes**: where it begins, `subject`, `wanted`, `came`. The field `done` is struck: the points with `executionPositive` say it.
+**episodes**: the first point, `subject`, `wanted`, `came`. Two may run side by side, since each point names its own. On 24 December the length of the gate was talked about at 15:09, 15:17 and 15:44, with the workflows in between (5b2da8a0-eca6).
 
 Who speaks and when is in the record. Whether a point is open is worked out each time anew.
 
@@ -74,46 +77,49 @@ Who speaks and when is in the record. Whether a point is open is worked out each
 From the standard's general-purpose functions, in the dimension Task. **The reader goes down this list and takes the first that fits:**
 
 1. Takes back or admits something of their own: `retract`
-2. Says yes to what the other put forward: `accept`. Says no, or only that it's wrong: `reject`
-3. Gives what a question asked: `answer`
-4. Wants something: to know, `question`; to have it done or be so, `request`; to have it considered, `suggest`
-5. Binds themselves: if the other agrees, `offer`; anyway, `promise`
-6. Settles what nobody put to them: `decide`
-7. None of these: `inform`
+2. Says yes to what the other put forward, takes it on, or chooses among ways that were listed: `accept`
+3. Gives the words that a question asked for: `answer`
+4. Wants something: words, `question`; to have it done or be so, `request`; to have it considered, `suggest`
+5. Says no, or that it's wrong, and not how it shall be instead: `reject`
+6. Binds themselves: if the other agrees, `offer`; anyway, `promise`
+7. Settles what nobody put to them: `decide`
+8. None of these: `inform`
 
-**An order stays a `request`,** also when it replies to a question or finds fault. "JSONL" (0dbff12e-a9d5) replied to "What's still missing or wrong?". It is a request, since it is owed from then on.
+**An order stays a `request`,** also when it replies to a question or finds fault. "JSONL" (0dbff12e-a9d5) replied to "What's still missing or wrong?". It is a request, since it is owed from then on. For the same reason `reject` stands behind the wishes: "The ones should sit next to the conversation, not in it" says no in passing, and what counts is the wish.
 
-**question** (ISO Question): the speaker wants the information, assumes that the other has it, and presses for it.
-- "What is the gather doing that it takes 50 minutes to merge patches from 7 workers?" (bc3f35a3-9d0d). The coordinator: "Which of the six is wrong, or what's behind your words that I still don't see?" (07a97c77-18e6)
+**question** (ISO Question): the speaker wants words: to know something, to hear a view, to have a thing explained or said back. In any form, since the standard goes by the function: "tell me", "explain", "Can you reflect back to me?" (fb5d5dd9-c9df).
+- "What is the gather doing that it takes 50 minutes to merge patches from 7 workers?" (bc3f35a3-9d0d). The coordinator: "What's still missing or wrong?" (82ed8c1f-bb5c)
+- "I don't know what this means." (40623277-b896) is one too, whatever its form: an explanation is owed.
+- A question with a reproach in it stays a question if any answer could be given: "How can it be misconstrued as that?!" (15735804-0b65). An outcry that no fact could answer is a `reject`.
 - Neighbour `suggest`: a question wants to know how it is. "Can't we do it so?" puts a way forward. A rhetorical question is none.
 
-**request** (ISO Request, with Instruct): the speaker wants the other to do something, in the manner or as often as stated.
-- "Read the conversation from the past session and then fix it." (8450ee64-a40c). The coordinator: "Before you compact, tell me" (83b1307f-8986)
-- Neighbour `suggest`: after a request the thing is owed. After a suggestion an answer is owed.
+**request** (ISO Request, with Instruct): the speaker wants the other to do something, in the manner or as often as stated. Whatever the curator wants of the coordinator is one, in any grammar: "I'd like", "we need to", "it must".
+- "Read the conversation from the past session and then fix it." (8450ee64-a40c). The coordinator: "Please wait with the clear until run 2 has landed" (c90466ea-1c46)
+- Neighbour `suggest`: after a request the thing is owed. After a suggestion an answer is owed. Neighbour `decide`: nothing is left for the other to do.
 
-**suggest** (ISO Suggest; a position in IBIS, an option in QOC): the speaker wants the other to consider a way.
+**suggest** (ISO Suggest; a position in IBIS, an option in QOC): the speaker wants the other to consider a way. If the coordinator lists ways to choose from, each is a point of its own, so that a bare "2" (5844cbeb-4ec4) leads to the way that was chosen.
 - "Can't we speed up tail end of climb batch workflow by parallelizing independent parts?" (8ab0b1c3-9b55). The coordinator: "What I'd take: the 2K limit." (b088c242-61a5)
 - Neighbour `offer`: an offer waits for a yes, and then the speaker acts.
 
 **offer** (ISO Offer): the speaker will do it on condition that the other agrees.
 - "Shall I shorten the IDs from 16 to 12 digits in the workbench?" (40af3ebc-973f), "May I start the two pilots now, for about 5M tokens?" (d4ca84af-0fc5)
-- Neighbour `question`: here a yes sets work going. An ask for two things is two offers.
+- Neighbour `question`: here a yes sets work going, also after "Do I have your go to launch climb batch 43" (b3bedd21-3a58). An ask for two things is two offers.
 
 **promise** (ISO Promise): the speaker binds themselves to do it, without waiting for a yes.
 - "I'll commit the repository's version when run 2 lands." (00df1f9c-d0b2), "When you are back I give you the timeline in plain English" (ab4bfd4f-e80e)
 - Neighbour `accept`: if the other had asked for just this, "I'll do it" accepts. Query 1 treats both alike.
 
-**accept** (ISO Accept Offer, Accept Suggest, Accept Request, Agreement): the speaker says yes to it, will do it, or has begun.
-- "Of course, switch it on." (c2622ea3-8415). The coordinator: "I'm rewriting it now." (b16d334b-2cfe)
-- Neighbour `answer`: a yes to somebody who wanted to know is an answer. Work that is finished is `inform` with `executionPositive`.
+**accept** (ISO Accept Offer, Accept Suggest, Accept Request, Agreement): the speaker says yes to it, chooses it, will do it, or has begun.
+- "Of course, switch it on." (c2622ea3-8415), "1" (a434c1ab-e084), which leads to the first of two listed ways. The coordinator: "I'm rewriting it now." (b16d334b-2cfe)
+- Neighbour `answer`: a yes to somebody who wanted to know is an answer. Readers took the one for the other in 3 of 12 cases, so a script has the last word: whatever says yes and leads to an offer or a listed way accepts. Work that is finished is `inform` with `executionPositive`.
 
-**reject** (ISO Decline Offer, Decline Suggest, Decline Request, Disagreement): the speaker says no to it, or holds what the other said or did to be wrong.
+**reject** (ISO Decline Offer, Decline Suggest, Decline Request, Disagreement): the speaker says no to it, or holds what the other said or did to be wrong, and doesn't say how it shall be instead.
 - "Welcome to the performance cargo cult. Hell, no!" (c67e9844-c87d). The coordinator: "That is not a small prototype." (a97589dc-3c8d)
-- Neighbour `request`: if the words say how it shall be instead, that counts, with `negative`.
+- Neighbour `request`: if the words say how it shall be instead, that counts. "This is still bullshit. Read the conversation from the past session and then fix it" (8450ee64-a40c) is two points, one of each.
 
 **answer** (ISO Answer, with Confirm and Disconfirm): the speaker gives the information that the other asked for.
 - "Merging the patches took only about three minutes, and there were ten of them, not seven." (78b09f65-1ce5), "Nothing is dangling." (36c9422f-e9d4)
-- Neighbour `promise`: "I'll look" answers nothing. Only a question can be answered. A finished work closes a request by `executionPositive`.
+- Neighbour `promise`: "I'll look" answers nothing. Finished work ends a request by `executionPositive`. If only words come back to a request, the script says "answered" and keeps it on the list.
 
 **inform** (ISO Inform): the speaker makes information available, and none of the others fits.
 - "So now I have reached the moment of your last compaction" (9d342a9f-2286). The coordinator: "220 of them share their time with another one" (bc72c45f-4a45)
@@ -121,30 +127,31 @@ From the standard's general-purpose functions, in the dimension Task. **The read
 
 **retract** (ISO Retraction, widened by us): the speaker takes back something of their own, said or done, or admits it as a mistake.
 - "I should have waited for a clear yes" (dc7657a4-c4f8), "You asked about that this morning, and I left it out." (0812b0b7-ae5d)
+- It goes back "to" what made the speaker see it, mostly the curator's message. Which words or which work were wrong stands in `retracts` (section 5).
 - Neighbour `accept`: "You're right" alone accepts. As soon as the speaker's own fault is named, it's a retraction, also inside an answer. A script counts it as an answer too.
 
 **decide** (ours): the speaker settles something, or takes it as settled, and nobody had put it to them.
 - "I've told the builder to drop them unless it finds a real need." (f58b80b9-c1c2). The curator: "I decided that uh, maintaining compiler library and interpreter library is wrong." (b093c6c6-0377)
-- Neighbour `accept`: a yes or a choice among things offered isn't `decide`. The test: could one point to the words that asked for it?
+- Neighbour `accept`: a yes or a choice among things offered isn't `decide`, nor is work that was set going because the curator asked for it. The test: could one point to the words that asked for it?
 
 **The standard's full name comes from a script,** by what the point leads to. `accept` that leads to an offer is acceptOffer, to a suggestion acceptSuggest, to a request acceptRequest, to anything else agreement. In the same way `reject` becomes declineOffer, declineSuggest, declineRequest or disagreement. So the reader has two words for these eight. The standard's notes name just these two, Accept and Reject, as the terms of an older scheme for the same functions.
 
-**What the reader takes from the coordinator's long texts:** offers, suggestions, promises, what it settled, finished work, admissions, the answer to each question, and a passage that the curator later answers or doubts. New for query 15: a number, a cause or a finding on which an offer, a suggestion or a decision of the same text rests. Its other explanations have no point.
+**What the reader takes from the coordinator's long texts:** what it asks, offers and suggests, each listed way; what it promises, puts off and settles; finished work; admissions; the answer to each question; the curator's meaning as it said it back; and a number, a cause or a finding on which an offer, a suggestion or a decision of the same text rests (query 15). Its other explanations have no point. If a reader gives some all the same, no list shows them.
 
 ## 4. Did it get across?
 
-The standard's dimensions Auto-Feedback (the speaker's own understanding) and Allo-Feedback (the other's). At most one for each point, beside its act, and only where the words say it. By annex A.1.4, understanding that merely follows from a fitting answer isn't marked.
+A later go sets these values and those of section 5, over the points. They are the standard's dimensions Auto-Feedback (the speaker's own understanding) and Allo-Feedback (the other's). At most one for each point, beside its act, and only where the words say it. By annex A.1.4, understanding that merely follows from a fitting answer isn't marked.
 
-**autoNegative**: the speaker says that they couldn't process what was said: not understood, lost, too much at once.
+**autoNegative**: the speaker says that they couldn't process what was said: not understood, lost, too much at once. The standard's value also covers what somebody couldn't judge or act on. We take only the understanding. Of the curator's, such a point always waits for an answer.
 - "I don't know what this means." (40623277-b896), "I'm not sure I understand what you're proposing." (648a1f75-adf4)
 - Neighbour: a plain `question`, whose asker has understood the text and wants to know more.
 
 **autoPositive**: the speaker shows how they understood it, by saying it back in other words, also as a question.
-- "What you're after is the family of files around each transcript" (3d1984a3-2fb2). The curator: "is this correct understanding of the problem?" (3d439130-1603)
+- "What you're after is the family of files around each transcript", and "Is this the structure you mean" (both 3d1984a3-2fb2). The curator: "is this correct understanding of the problem?" (3d439130-1603)
 - Neighbour: `accept`, a yes that says nothing back.
 
 **alloPositive**: the speaker says that the other understood rightly.
-- "I'm confirming this is the correct understanding." (468829d7-df35). The coordinator: "Your understanding is right, with one nuance." (ab4bfd4f-e80e)
+- "I'm confirming this is the correct understanding." (468829d7-df35), "We are aligned" (f1b3d478-24d7). The coordinator: "Your understanding is right, with one nuance." (ab4bfd4f-e80e)
 - Neighbour: `accept` alone is a yes to the plan. This is a yes to the reading of it. Both can hold.
 
 **alloNegative**: the speaker says that the other did not understand, or misread.
@@ -152,30 +159,30 @@ The standard's dimensions Auto-Feedback (the speaker's own understanding) and Al
 - Neighbour: `reject` alone, where the meaning had arrived and the thing is wrong.
 
 **feedbackElicitation**: the speaker wants to know whether the other understood.
-- "Do you understand the task?" (34a56dea-7037). The coordinator: "Is this the structure you mean" (3d1984a3-2fb2)
-- Neighbour: "Did I understand it correctly?" is about the speaker's own understanding, so `autoPositive`.
+- "Do you understand the task?" (34a56dea-7037). The coordinator: "Are we aligned" (cd272d8d-d916)
+- Neighbour: every "Did I get you right?" is about the speaker's own understanding, so `autoPositive`.
 
 Of the coordinator's four words, "understood", "not understood" and "misread" are here. "Too much at once" is not a value of its own: no query asks for it apart from "not understood".
 
-**executionPositive** (a finer level of the same dimension, annex E.4.4): the speaker has carried out what was asked, accepted or promised, and it is finished. It has a layer of its own, because query 1 closes things with it.
+**executionPositive** (ours, with a name from annex E.4.4): the speaker has carried out what was asked, accepted or promised, and it is finished. The annex takes the name over from an older scheme, where it says only "has acted on what was said". The standard itself leaves such levels out, since annotators can't tell them apart reliably. Ours asks something easier: is it finished? The first go sets it, because query 1 closes things with it.
 - "The gentler hook is on now." (b88d0dc8-768f), "The four explainers are committed" (150f8897-71b4)
 - Neighbour `accept`: "running", "started" and "sent a worker" accept. The test: is anything of it still to come?
 
 ## 5. How the act is meant
 
-Extras to any act. The first two are the standard's qualifiers with its default: without a mark the act is certain and unconditional. The third is its sentiment qualifier.
+Extras to any act, set by the later go. The first two are the standard's qualifiers with its default: without a mark the act is certain and unconditional. The third is its sentiment qualifier.
 
-**conditional**: the speaker will do it, wants it or agrees only if something holds.
-- "unless there is a really big conflict with something in our project" (09cf4026-ccfe). The coordinator: "If it stays green, you are right that it is a silent failure" (1fb54ae4-fab3)
-- Neighbour: a time. "When run 2 lands" is no condition.
+**conditional**: the speaker will do it, wants it or agrees only if something holds. As in the standard it stands only with acts about something to be done, not with an `inform`.
+- "unless there is a really big conflict with something in our project" (09cf4026-ccfe). The coordinator: "If it stays green, … the worker replaces the print with an assertion in both tests" (1fb54ae4-fab3)
+- Neighbour: a time. "When run 2 lands" is no condition. Nor is "if you want": every offer waits for a yes.
 
-**uncertain**: the speaker says that they aren't sure that it is right, or that they want it.
+**uncertain**: the speaker says that they aren't sure that it is right, or that they want it. The standard has it for information and for promises. We take it for wishes too, since the curator doubts those most.
 - "I guess, yes, and probably more." (103e2b24-299f). The coordinator: "By my estimate, it would have saved about 35K of the 112K" (da489415-dcf0)
 - Neighbour: politeness. "I think" and "like" alone are no doubt.
 
 **negative**: the words also say that something was done or said wrongly, needlessly or too slowly.
 - "Why are you doing this work yourself instead of delegating to worker?" (51f34bad-9fd1), "why did you have to call it 3 times?" (1127997e-367a)
-- Neighbour: `reject`, whose words do nothing else. Anger alone is no fault. The standard means any displeasure with the content; we take only a fault that is named.
+- Neighbour: `reject` and `retract`, which say it already and don't get it. Anger alone is no fault. The standard means any displeasure with the content; we take only a fault that is named.
 
 **standing** (ours): it is to hold beyond this one time: a rule, a requirement, a measure to judge by.
 - "The ones should sit next to the conversation, not in it." (b23ce94b-09fe), "But not compromise integrity." (8687bc2f-0712)
@@ -185,15 +192,19 @@ Extras to any act. The first two are the standard's qualifiers with its default:
 - "we should discuss first, but later, hold for now" (7ecbfcdb-e87a). The coordinator: "That comes back to you as a plan after the trace lands" (447d92ba-0258)
 - Neighbour: a `promise` with a date, where the work goes on. The test: could it have been settled now?
 
-**Two links,** each to an earlier point of either speaker:
+**Three further places** beside `to`, each an earlier point, words or work. The first go sets them, since they need the talk.
 
-**restates** (Restatement, ISO 24617-8, table E2): the same speaker says or asks the same thing again.
+**restates** (ours): the same speaker says or asks the same thing again. Table E2 of the standard has a relation Restatement, but for one situation seen "from different perspectives", not for saying it again.
 - "I was asking you earlier if everything we discussed before is already in. Did you reflect?" (16aa0675-1f08). The coordinator: "What's missing is your answer from the last message: launch it with three workers at once?" (37759c85-92b5)
 - Neighbour: a further point on the same matter, which brings something new.
 
-**replaces** (a link of IBIS, by the text of 1988): from now on this holds instead of the earlier one, whoever said that.
+**replaces** (ours): from now on this holds instead of the earlier one, whoever said that. The text of 1988 on IBIS names such a link in a chart and doesn't define it.
 - "it changes item 14's default." (5e972848-106b), "The old 16-digit form goes completely" (b508899c-34d7)
-- Neighbour: `retract` says that the old one was wrong. `replaces` says that a new one stands in its place. Both can hold.
+- Neighbour: `retracts` says that the old one was wrong. `replaces` says that a new one stands in its place. Both can hold.
+
+**retracts** (ours), only with the act `retract`: the speaker's own words or work that were wrong.
+- "I told you the demos run one after another. That was wrong" (8f9fb423-d47b) goes back to the curator's question (5603c546-d1d8) and retracts a sentence of nine minutes before (ee7a19e2-556f).
+- Neighbour: something left out, where no words were wrong. Then only `to` stands.
 
 ### Where a name was explained
 
@@ -219,7 +230,7 @@ For each `inform` and `answer` of the coordinator's that states a fact, by its o
 
 ### What a question is after
 
-For each `question`, one value out of the categories of Graesser and Person. Their rule for two that fit: the more special one goes before *verification*, and one that wants a long answer before one that wants a short one.
+Later, since only query 7 needs it and the points are enough for it. One value for each `question`, out of the categories of Graesser and Person. Their rule for two that fit: the more special one goes before *verification*, and one that wants a long answer before one that wants a short one. In a critic's try two readers gave 19 of 25 questions the same value.
 
 - **verification**: is it true, did it happen? Three finer values are ours, since 35 of the 112 questions of the trial fall here:
   - *state*: how far is it? "Does it work?" (68f28ffe-4a81), "Did it land?" (e42ad6ad-76f0). Neighbour: *coverage*, answered by holding two lists together, not by a stage of work.
@@ -236,55 +247,65 @@ For each `question`, one value out of the categories of Graesser and Person. The
 - **causal consequence**: what follows from it? "how does that reflect on microGPT running fast?" (099dbbd1-01b5), "What does it mean for me?" (95487b84-0523). Neighbour: *judgmental*, which asks for its worth.
 - **judgmental**: what do you think of it, how much does it matter? "How important was it for us to sort by date?" (e408740f-42f1), "Am I taking it too far?" (1f009bb9-f887). Neighbour: *verification*, which a fact can settle.
 
-Beside it two yes-or-no fields. **check** (ISO Check Question): the asker believes that it's so and wants it confirmed, as in "You delegated this to worker and you'll review the diff, right?" (29abccd8-f64b) and "It starts working and you commit it later, right?" (c2622ea3-8415). And whether the question is about our way of working or about the work itself (query 7).
+Beside it one yes-or-no field: whether the question is about our way of working or about the work itself.
 
 ### What an episode is about
 
-One value out of the four types of issue that IBIS names. Query 7 finds design and troubleshooting by it.
+Later too, for query 7: it finds design and troubleshooting by it. One value, out of the types of issue that IBIS names.
 
-- **instrumental**, "Is X the appropriate means to accomplish Y in this situation?": how to do it. The files of the lenses (from b23ce94b-09fe), the filter of the conversation (from fb5d5dd9-c9df)
-- **deontic**, "Shall X become the case?": whether to have it. Whether the monitor stays (from 9ea9c86c-4a50), whether one library serves both paths (from 1e9c357c-9a08). Neighbour: *instrumental*, once it's wanted. For query 7 both are design.
+- **deontic**, "Shall X become the case?": what shall be, and how it's to be done. This is design. Whether the monitor stays (from 9ea9c86c-4a50), the files of the lenses (from b23ce94b-09fe). IBIS has a type of its own for the how, *instrumental*. No query needs the two apart.
 - **explanatory**, "Is X the reason for Y?": why it came about; troubleshooting and post-mortems. The test suites that ran for one letter (from 02b8669a-091e), the step that ran twice (from d1fe9426-84bb). Neighbour: *factual*, where nothing has to be explained.
 - **factual**, "Is X the case?": where things stand. The landing and the pilots (from 2d38e0f9-dfe3), the hook and the check (from e78661dc-91fa). No value for a boot or a clear.
 
-### Topics, closings, links over the borders of parts
+### Topics and closings
 
-As READING.md describes them, with the new names. **Topics** are grouped once from all subjects. **closings** has a line for each open point that a cheap session finds settled by a later point or a commit. **replaces** and **to** over the border of a part are found among the points of the same topic.
+**Topics** are grouped once from all subjects, in two levels, as READING.md describes them.
+
+**closings** has a line for each open point that a later point on the same topic, or a commit, settles, though nothing leads to it. It takes what the coordinator put off or settled alone too, and says whether that came back: "You don't have to decide anything on this until the building blocks are back" (062e0e01-c3ce) came back at f7a12a5b-25fa in other words. In every doubt it says "none". A word of the coordinator's that settles a thing only makes it "said to be done". Closed it is by a commit or a word of the curator's.
 
 ## 7. What a script makes of the marks
 
-**What is owed.** What can wait: the curator's `question`, `request`, `suggest`, the `accept` of an offer, and all that is `standing`; the coordinator's `promise`, and its `accept` of a request. Its state:
+**What is owed** (`marks.py --owed`). What can wait:
+- of the curator's: `question`, `request`, `suggest`, `decide`; `accept`, unless it says yes to finished work or to a mere sentence; a `reject` of anything but an offer; all that is `standing` or `autoNegative`
+- of the coordinator's: `promise`, and its `accept` of what the curator wanted
 
+The last word on it gives its state:
 - *open*: nothing leads to it but questions, or its own `restates`
-- *taken on*: the coordinator's `accept` leads to it
+- *taken on*: the coordinator's `accept` or `promise` leads to it
 - *put off*: `deferred`
-- *said to be done*: an `answer` or `retract` leads to the question; `executionPositive` leads to the rest
+- *answered*: an `answer` leads to it, or words of another act to a question. A request that got only words is still owed
+- *said to be done*: `executionPositive` leads to it
 - *refused*: the coordinator's `reject` leads to it
+- *open again*: the curator rejects what said that it was done, or finds fault with it. "Can you do something about it?" (c452eb28-c406) was said to be done at 54f46a98-5570, and 8450ee64-a40c called that "still bullshit". From then on it has the state of what the curator asked for in that same message
 - *closed*: the curator's `accept` or `alloPositive` leads to what said it was done, or a commit is found for it
+- *replaced* or *taken back*, by a word of the curator's
+
+**What finishes a request finishes the promises and accepts on it,** if it came after them, for the finishing text mostly leads to the request alone. Words finish only a promise to answer a question. Something put off doesn't end that way.
 
 Silence closes nothing. So three marks can close a thing wrongly: `answer`, `executionPositive` and the curator's `accept`, each with a wrong `to`. PILOT-PLAN.md sets their bar highest.
 
-**An example for query 4.** The curator's "Definitely, yes." (3bad5e5c-a7c5) leads to two offers that they quoted (10646962-2024, 32b2baa6-11b2). A third offer stood in a text between (27a99000-8b1e), and no `accept` leads to it. The script shows it as "not covered by this yes". Nine minutes later the curator asked just that: "Was this included in the test" (7bc86223-4c9a).
+**An example for query 4.** The curator's "Definitely, yes." (3bad5e5c-a7c5) leads to two offers that they quoted (10646962-2024, 32b2baa6-11b2). A third offer stood in a text between (27a99000-8b1e), and no `accept` leads to it. The script shows it as "not covered by a yes". Nine minutes later the curator asked just that: "Was this included in the test" (7bc86223-4c9a). An offer that the coordinator had put again in other texts counts once: the yes of 68bdedcf-9fee quotes 0f211e1a-79b3, and covers the same two offers in the three texts after it. Beside each yes stands what was launched in its turn. A launch without any yes shows there too, as after "This is the substrate" (a6be0257-6c18).
 
 **An example for query 1.** The coordinator's offer to shorten the IDs (40af3ebc-973f), the curator's `accept` (806c0bd8-ab6a), "It's decided and underway" (b508899c-34d7, `accept`: taken on), "The IDs are now 12 digits" (e7f22f3d-60f9, `executionPositive`: said to be done). The commit 6553ef9ff7 of 11:47 closes it.
 
 ## 8. What goes into one question
 
-**Two groups for the readers of the talk:**
-- **A, who does what:** points with act and `to`, `executionPositive`, `standing`, `deferred`, `conditional`, `uncertain`, `negative`, the two links, the episodes. Queries 1 to 4 rest on it.
-- **B, how it got across:** the five values of section 4 and the definitions. It needs both sides' texts, but few of its lines have to do with A.
+**The first go, over the talk** (`marker.py`): points with act and `to`, `executionPositive`, the three further places, the episodes, the explained names. Queries 1 to 4 rest on it.
 
-A reader of large pieces gets A and B in one question, or in two. The pilot compares that. The trial's one question held 15 values that every point needed. A has 11 of these, and eight extras for some points.
+**The later goes, over the points alone:**
+- how a point is meant and whether it got across: ten values. The reader gets each point's words and the words that it goes back to, and gives a line for each point, also if none holds
+- what a claim rests on
+- topics, then closings
 
-**A question of its own, over the marks:** section 6. Each is one small choice about a short passage. That should be work for the smallest reader, and the pilot tries it so.
+**Why not all at once.** A critic asked for everything in one question, message by message, and got `deferred` on 1 of 8 clear cases and `alloPositive` on 1 of 6. In a try over 44 points, three readers of different size, asked later and point by point, each found `deferred` four to six times, and all of them the same `conditional`, `autoPositive` and nearly the same `uncertain`. Asked in the first question, the extras came out well there too, for less than half the price of a later go by the same reader. On the next exchanges, though, that way found `deferred` once and the later go four times. The smallest reader's later go cost a tenth of that. So the pilot compares the three (readings 1, 3 and the later goes).
 
-**Turn by turn,** right after something was said, A and B fit without change, as every value can be set from the message and the texts before it. Only `to` is a question of its own there: the reader gets the list of open points. The smallest reader isn't safe for it. In the test of 24 December it made 40 wrong ties beside 40 right ones.
+**Turn by turn,** right after something was said, the first go fits without change. The reader gets the last six texts, a list of the points that still wait and of the episodes so far, and marks the message with its answers. The smallest reader isn't safe for `to`. In the test of 24 December it made 40 wrong ties beside 40 right ones. So where it marks, it leaves `to` out.
 
 ## 9. From the marks of the trial to these
 
 | Before | Now |
 |---|---|
-| question | `question`; "Do you understand?" gets `feedbackElicitation` |
+| question | `question`; "Do you understand?" gets `feedbackElicitation` in the later go |
 | request | `request` |
 | proposal | `offer` if the coordinator waits for a yes, else `suggest` |
 | decision | `accept` or `reject` by its tie; else `decide`, or `request` for a go that nobody had asked for |
@@ -304,10 +325,10 @@ A script gives 654 of the 797 points of one reading their new act without doubt.
 
 1. **Opens against takes up** (15 of 319 of the curator's). "Opens" is no value any more. The reader gives the line that a stranger would have to read first to see why this was said, "before" if it isn't in the text, or "-". Where two readers differ, the line counts, not the "-".
 2. **Rejects against takes up** (18 and 19 of 319). Few of these are plain refusals. Most are wishes, rules and questions that set something aside in passing, such as "The ones should sit next to the conversation, not in it." The wish now gives the act, and it leads to the same line for both readers. Whether a fault is named with it is left to `negative`. So part of the doubt stays, but there it costs query 6 a case and closes nothing.
-3. **Accepts against answers, and answers against takes up** (20 to 29, and 19 to 27, of 457 of the coordinator's). What was asked decides. After a question: `answer`. After a request: `accept` while something is still to come, `executionPositive` at the end. A script can check this.
+3. **Accepts against answers, and answers against takes up** (20 to 29, and 19 to 27, of 457 of the coordinator's). What was asked decides. After a question: `answer`. After a request: `accept` while something is still to come, `executionPositive` at the end. After an offer or a listed way a script turns `answer` into `accept`.
 4. **Argument** (two readers agreed on 56 of 100). No value. The reason lies inside the words of its point and comes back with them. A reason said apart is an `inform` that leads to the thing. Whether it supports or objects (the words of IBIS) is asked in the study of deciding, over the points of an episode.
 5. **Criterion** (64 of 100). It is no act but a property of one, so now an extra with a test. The trial called it QOC's word, and that was only half true: there, criteria are the reasons that argue for or against an option. A rule such as "ask me first" isn't one.
-6. **Reproaches put as questions.** Always `question` with `negative`, if any answer could be given: "How can it be misconstrued as that?!" (15735804-0b65). An outcry that no fact could answer is a `reject`.
+6. **Reproaches put as questions.** Now in the definition of `question`; the reproach itself is the extra `negative`.
 7. **Decisions made by a question.** Five of 16 known decisions had neither the kind nor the tie. The standard says: judge by the function, not by the form. "Can't we" is `suggest`, "How about you review" is `request`. A query for decisions asks for `accept`, `reject`, `decide`, `request`, `suggest` and `standing`, not for one kind.
 8. **Several questions in one mark.** Each question is a point, unless it only says another again. A script lists every point with two question marks in its words, for one look.
 9. **Words that no mark holds** (3 to 6 of 100 of the curator's). A script lists each run of 15 words or more, and the reader is asked for these once.
@@ -319,21 +340,41 @@ A script gives 654 of the 797 points of one reading their new act without doubt.
 
 ## 10. What is ours, and what is left out
 
-**Ours, seven values:**
+**Ours, eleven values:**
 - `decide`: the standard has only answers to somebody's offer. Queries 2 and 14 ask for what was settled without one.
+- `executionPositive`, "it is finished": query 1. The name is the standard's annex's, the narrower meaning ours.
 - `standing`: the standard's Request covers "how often", without a mark for it. Queries 1, 3, 12, 14 and 19 have to tell a rule from an errand.
 - `deferred`: queries 1, 2 and 8. The standard has "Not now" only as a decline.
+- `restates`: queries 1, 4, 6, 9 and 10. A thing said twice was not heard the first time, and an offer put twice is one offer.
+- `replaces`: queries 3, 5, 14, 15 and 19.
+- `retracts`: queries 6 and 15 ask which words were wrong, and `to` leads elsewhere.
 - `memory`: query 15. The atlas has no value for a speaker with nothing in hand.
 - *state*, *coverage*, *grounds*: query 7. *Verification* holds a third of all questions and tells the coordinator nothing about what to look up.
 
-**The standard's, used more widely than there:** `retract` (there only within one turn), `autoPositive` (also when it's put as a question), `negative` (only a named fault). `definition` is a category of questions, used here for the text that answers one.
+**The standard's, used otherwise than there:**
+- wider: `retract` (there only within one turn), `autoPositive` (also when it's put as a question), `uncertain` (also of wishes)
+- narrower: `negative` (only a named fault), `autoNegative` (only what wasn't understood)
+- `definition` is a category of questions, used here for the text that answers one
 
-**Left out of the standard:** the dimensions of turn taking, time, contact, slips of the tongue and courtesy, since no query needs them. Setting apart yes-or-no, who-or-what and choice questions: the categories of section 6 say more. Instruct, Confirm, Disconfirm and Correction, each a finer case of a value we have. Of the 18 categories of questions: disjunctive, feature specification, example, interpretation and enablement, which go to their neighbours, and assertion and request, which are acts here.
+**Left out of the standard:** the dimensions of turn taking, time, contact, slips of the tongue and courtesy, since no query needs them. Setting apart yes-or-no, who-or-what, choice and check questions: the categories of section 6 say more. Instruct, Confirm, Disconfirm and Correction, each a finer case of a value we have. Of the 18 categories of questions: disjunctive, feature specification, example, interpretation and enablement, which go to their neighbours, and assertion and request, which are acts here.
 
 **Left out of the queries:**
 - *Whether the next text misread them, or took only a part* (10). For each reply a reader would have to weigh two texts against each other, which costs nearly a second reading. The marks give what was dropped, and where somebody said that it was misread. The study asks the rest, over those cases.
 - *For and against* (7, 8, 17) as a mark: see trouble spot 4.
-- *Whether an answer held* (13): a later `reject` or `retract` shows it.
+- *Whether an answer held* (13): a later `reject` or `retracts` shows it.
 - *Where a fact was told, apart from a name* (18). Most of the coordinator's explanations have no point. A search for words finds them.
 - *What was called for and not done* (12), who was at fault, how strong the words were. An agent's judgement over cases.
 - *How firm a yes was,* in degrees. `uncertain` and `conditional` say it in two steps each. The standard's study found that this is enough to hold what people express.
+
+## 11. What the critics found, and what became of it
+
+One tried ten of the queries on two cases each. The other marked 30 messages and had two readers do the same. Nearly all of it is taken in above. What I did otherwise:
+
+- **"Every `accept` of theirs can wait."** Not a yes to finished work, which closes it, nor one to a mere sentence, which asks for nothing.
+- **"Let `answer` close requests."** It doesn't. An ask for words is now a `question`, which an answer ends. A request that got only words stays on the list as "answered". Otherwise "I'll need a day for that" would take a wish off the list.
+- **"A script drops the coordinator's plain `inform`."** It keeps them and shows them in no list, since a later go or a later part may need one. The reader is asked for fewer, and a script makes a point where the curator goes back to words without one.
+- **"Topics are unpiloted."** Not quite: the trial grouped 329 subjects, and two readers' words for a point landed in one topic in 91 of 100. But the plan had no step for them. It has one now, with the critic's pair of messages as a test.
+- **"A choice is `accept`" and nothing more.** A choice against the recommended way isn't a value of its own. The text with its recommendation comes back beside the chosen way.
+- **Wishes as requests** make a hope such as "I'd like us to be faster" an open point as well. That lengthens the list, but it loses nothing.
+
+**What is still weak:** `standing` and `decide`. Readers agreed on them least, in the critic's try and in mine. The rule for `decide` is sharper since then. The pilot mends each once more, or they go.

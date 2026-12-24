@@ -384,11 +384,12 @@ RULES_KEY = hashlib.sha1((FRAME + TASK + json.dumps(EXAMPLE)).encode()).hexdiges
 
 
 class Reading(Sessions):
-    """The sessions of a run. An answer of a job is a dict: good, wrong, uncovered, unread, ended, again."""
+    """The sessions of a run. An answer of a job is a dict: good, wrong, uncovered, unread, ended, again. form: what checks an
+    answer: RULES_KEY, FAULTS, sort, unread and again, as this module has them. marker.py brings its own."""
 
-    def __init__(self, out, lanes=5, most=64000, limit=10 ** 9):
+    def __init__(self, out, lanes=5, most=64000, limit=10 ** 9, form=None):
         super().__init__(out, lanes, os.path.abspath(out) + '/claude.sh')
-        self.limit, self.expected = limit, {}
+        self.limit, self.expected, self.form = limit, {}, form or sys.modules[__name__]
         with open(self.claude, 'w') as f:
             f.write(CLAUDE % most)
         os.chmod(self.claude, 0o755)
@@ -420,9 +421,9 @@ class Reading(Sessions):
         if os.path.exists(path):
             with open(path) as f:
                 old = json.load(f)
-            if old['lines'] == lines and (old['rules'] == RULES_KEY or self.stopped):       # stopped: --write takes what is there
+            if old['lines'] == lines and (old['rules'] == self.form.RULES_KEY or self.stopped):       # stopped: --write takes what is there
                 share.before = [tuple(x) for x in old['before']]
-                return sort(share, old['texts'])
+                return self.form.sort(share, old['texts'])
         need = len(job.prompt) * 6 // 10
         with self.lock:
             if self.stopped or self.lost >= 3:
@@ -445,18 +446,18 @@ class Reading(Sessions):
                 print('%s: no answer. %s' % (job.label, text[:200]), file=sys.stderr)
                 return None
             texts.append(['answer', text])
-            now = sort(share, texts)
-            if not now['ended'] and unread(share, now['good']):
+            now = self.form.sort(share, texts)
+            if not now['ended'] and self.form.unread(share, now['good']):
                 text, ok = self.turn(job, 'Your answer stopped before its end. Go on after your last line, up to ["Z"].', session, True)
                 texts += [['more', text]] * ok
-                now = sort(share, texts)
-            if len(now['wrong']) + 2 * len(now['unread']) + len(now['uncovered']) > FAULTS:
-                text, ok = self.turn(job, again(now), session, True)
+                now = self.form.sort(share, texts)
+            if len(now['wrong']) + 2 * len(now['unread']) + len(now['uncovered']) > self.form.FAULTS:
+                text, ok = self.turn(job, self.form.again(now), session, True)
                 texts += [['mended', text]] * ok
             with open(path + '.tmp', 'w') as f:
-                json.dump({'label': job.label, 'lines': lines, 'rules': RULES_KEY, 'model': job.role[0], 'effort': job.role[1], 'session': session, 'before': share.before, 'texts': texts}, f, ensure_ascii=False)
+                json.dump({'label': job.label, 'lines': lines, 'rules': self.form.RULES_KEY, 'model': job.role[0], 'effort': job.role[1], 'session': session, 'before': share.before, 'texts': texts}, f, ensure_ascii=False)
             os.replace(path + '.tmp', path)
-            return sort(share, texts)
+            return self.form.sort(share, texts)
         finally:
             self.expected.pop(job.label, None)
 
