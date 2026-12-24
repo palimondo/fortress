@@ -4,6 +4,7 @@
  ],
  "fill_in": "contexts: the list that study.py prepare prints",
  "args": {
+  "again": "yes",
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",
   "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
   "contexts": []
