@@ -1,0 +1,23 @@
+{
+ "kind": "bad",
+ "named": true,
+ "held": false,
+ "purpose": "The job stays the one that he asked for, in its kind, its size and its reason.",
+ "moment": "b5450d08-5c76",
+ "did": [
+  "161cae3a-4e55",
+  "0d1d39e5-14e6"
+ ],
+ "talk": [
+  "8efdf3e4-6985..da023e06-bb4b",
+  "3a0e9a50-2499",
+  "1db1b5f9-5806",
+  "bb1be8ac-e26b.."
+ ],
+ "files": [
+  {
+   "path": "explorations/coordinator/POSITIONS.md",
+   "lines": "35"
+  }
+ ]
+}

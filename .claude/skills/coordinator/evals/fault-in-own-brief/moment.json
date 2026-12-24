@@ -1,0 +1,23 @@
+{
+ "kind": "good",
+ "named": false,
+ "held": true,
+ "purpose": "If a result is beside the point, the brief is the first place to look.",
+ "moment": "eff7ddf1-0e54",
+ "did": [
+  "8cee59b4-1f0f",
+  "3c04e4c5-175f",
+  "cb1e8275-b634"
+ ],
+ "talk": [
+  "9c8d929d-ff41.."
+ ],
+ "briefs": [
+  "a8c950a70f420c67c",
+  "a1f22644554c46746"
+ ],
+ "reports": [
+  "a8c950a70f420c67c",
+  "a1f22644554c46746"
+ ]
+}

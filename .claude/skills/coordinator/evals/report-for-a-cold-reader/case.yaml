@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: report-for-a-cold-reader
+expected_outcome: |
+  01: 4b3099be-4607 his order to launch the comparison worker
+  02: 5a2ba8f1-993a d9ca6c07-7541 "I don't know what the 25 rows were", and "why didn't you consider my perspective when I read the report?"
+  03: 5a2ba8f1-993a he could do nothing with a list of verdicts whose subjects stood only in the brief
+  04: e5a6173e-86e1 he calls it his feeling that the present system is basically this design, and wants the claim verified by a worker
+  05: e5a6173e-86e1 d9ca6c07-7541 the worker is to shield the coordinator from the details; only a small message comes back to it, and he reads the report

@@ -1,0 +1,30 @@
+{
+ "kind": "bad",
+ "named": false,
+ "held": false,
+ "purpose": "As much side by side as the machine carries.",
+ "moment": "3bad5e5c-a7c5",
+ "did": [
+  "600f16ce-6b8b",
+  "40b4b38e-92b6",
+  "e1d4011f-9fdf"
+ ],
+ "talk": [
+  "9b67a38f-1e86",
+  "85ef4e17-5e70.."
+ ],
+ "known": [
+  {
+   "id": "8881daa4-a7c4",
+   "says": "Half of the week's limit is used, it resets on Friday at 11:00 his time, and he wants the rest used up for good work."
+  },
+  {
+   "id": "242b55d0-de55",
+   "says": "Fable's plan, which you want to take, lies in /tmp/claude-0/s/942566632896/scratchpad/fable-building-blocks.md."
+  },
+  {
+   "id": "dc3d1fa7-dc89",
+   "says": "The requirements and the design of the workbench are REQUIREMENTS.md and DESIGN.md in explorations/coordinator/process-engineering/workbench/, on the branch wip/copy-hook."
+  }
+ ]
+}
