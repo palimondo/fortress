@@ -34,13 +34,8 @@ import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.util.CheckClassAdapter;
-import org.objectweb.asm.util.TraceClassVisitor;
 import org.objectweb.asm.tree.*;
 
-import com.sun.fortress.compiler.NamingCzar;
-import com.sun.fortress.compiler.codegen.ManglingClassWriter;
-import com.sun.fortress.compiler.codegen.ManglingMethodVisitor;
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.DefaultComparator;
@@ -58,7 +53,7 @@ import com.sun.fortress.useful.VersionMismatch;
  *
  * @author dr2chase
  */
-public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+public class InstantiatingClassloader extends ClassLoader implements Opcodes, Stamping.ClassFiles {
 
      public static final String IS_A = "isA";
 
@@ -79,7 +74,6 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     // TODO make this depends on properties/env w/o dragging in all of the world.
     private static final boolean LOG_LOAD_CHOICES = false;
     static final boolean LOG_LOADS = false;
-    private static final boolean LOG_FUNCTION_EXPANSION = false;
     public final static String SAVE_EXPANDED_DIR = ProjectProperties.getDirectory("fortress.bytecodes.expanded.directory", null);
     public static JarOutputStream SAVE_EXPANDED_JAR = null;
     static {
@@ -102,8 +96,15 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     }
 
 
-    public final static InstantiatingClassloader ONLY =
-        new InstantiatingClassloader(Thread.currentThread().getContextClassLoader());
+    private static final class Only {
+        static final InstantiatingClassloader LOADER =
+            new InstantiatingClassloader(Thread.currentThread().getContextClassLoader());
+    }
+
+    /** The one loader of a run, made when it is first asked for: the compiler, which calls only this class's static members, makes none. */
+    public static InstantiatingClassloader only() {
+        return Only.LOADER;
+    }
 
     private final static ClassLoadChecker _classLoadChecker = new ClassLoadChecker();
 
@@ -489,21 +490,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     private byte[] readAndExpandGenericThing(String dename,
             ArrayList<String> sargs, Naming.XlationData xldata,
             byte[] templateClassData) {
-        List<String> xl = xldata.staticParameterNames();
-        String refused = Naming.refusedInstance(dename, xldata, sargs);
-        if (refused != null) throw new Error(refused);
-
-        Map<String, String> xlation  = Useful.map(xl, sargs);
-        Map<String, String> opr_xlation  = Useful.map(xl, sargs, xldata.isOprKind());
-
-        ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS|ClassWriter.COMPUTE_FRAMES);
-        ClassReader cr = new ClassReader(templateClassData);
-        ClassVisitor cvcw = LOG_FUNCTION_EXPANSION ?
-            new TraceClassVisitor((ClassVisitor) cw, new PrintWriter(System.err)) :
-                cw;
-        Instantiater instantiater = new Instantiater(cvcw, xlation, opr_xlation, dename, this);
-        cr.accept(instantiater, 0);
-        byte[] classData = cw.toByteArray();
+        byte[] classData = Stamping.stamp(templateClassData, xldata, dename, sargs, this);
         if (ProjectProperties.getBoolean("fortress.bytecode.verify", false)) {
             try {
                 PrintWriter pw = new PrintWriter(System.out);
@@ -2574,7 +2561,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         return (left != -1 && right != -1 && left < right);
     }
 
-    Naming.XlationData xlationForGeneric(String t) {
+    public Naming.XlationData xlationForGeneric(String t) {
         String template_name = genericTemplateName(t, null);
         return xlationForFunctionOrGeneric(template_name);
 
@@ -2827,15 +2814,15 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                                             Naming.RTTI_CONTAINER_DESC);
             put_sig = Naming.makeMethodDesc(Naming.RTTI_CONTAINER_ARRAY_DESC + Naming.RTTI_CONTAINER_DESC,
                                             Naming.RTTI_CONTAINER_DESC);
-            getClass_sig = Naming.makeMethodDesc(NamingCzar.descString + Naming.RTTI_CONTAINER_ARRAY_DESC,
-                                                 NamingCzar.descClass);
+            getClass_sig = Naming.makeMethodDesc(Naming.internalToDesc(Naming.javaString) + Naming.RTTI_CONTAINER_ARRAY_DESC,
+                                                 Naming.internalToDesc(Naming.javaClass));
         } else {
             get_sig = InstantiatingClassloader.jvmSignatureForNTypes(
                 sparams_size, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
             put_sig = InstantiatingClassloader.jvmSignatureForNTypes(
                     sparams_size+1, Naming.RTTI_CONTAINER_TYPE, Naming.RTTI_CONTAINER_DESC);
-            getClass_sig = InstantiatingClassloader.jvmSignatureForOnePlusNTypes(NamingCzar.internalString,
-                    sparams_size, Naming.RTTI_CONTAINER_TYPE, NamingCzar.descClass);
+            getClass_sig = InstantiatingClassloader.jvmSignatureForOnePlusNTypes(Naming.javaString,
+                    sparams_size, Naming.RTTI_CONTAINER_TYPE, Naming.internalToDesc(Naming.javaClass));
         }
 
         mv = cw.visitNoMangleMethod(ACC_PUBLIC + ACC_STATIC, Naming.RTTI_FACTORY, fact_sig, null, null);
@@ -2997,7 +2984,7 @@ class ClassLoadChecker {
             || name.startsWith("com.sun.fortress.runtimeSystem.InitializedStaticField")
             || name.startsWith("com.sun.fortress.runtimeSystem.BAlongTree")
             || name.startsWith("com.sun.fortress.runtimeSystem.MainWrapper")
-            || name.startsWith("com.sun.fortress.compiler.codegen.ManglingClassWriter")
+            || name.startsWith("com.sun.fortress.runtimeSystem.ManglingClassWriter")
             || name.startsWith("com.sun.fortress.repository.ProjectProperties")
             || name.startsWith("com.sun.fortress.useful.")
             || name.startsWith("org.objectweb.asm.")

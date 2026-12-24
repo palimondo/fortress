@@ -21,6 +21,7 @@ import edu.rice.cs.plt.tuple.Wrapper;
 
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.useful.Pair;
+import com.sun.fortress.useful.Useful;
 
 
 public class Printer extends NodeReflection {
@@ -113,7 +114,7 @@ public class Printer extends NodeReflection {
             String s = (String) o;
             // Always quote on output.
             w.append('"');
-            w.append(Unprinter.enQuote(s));
+            w.append(Useful.enQuote(s));
             w.append('"');
         } else if (o instanceof Pair) {
             Pair p = (Pair) o;

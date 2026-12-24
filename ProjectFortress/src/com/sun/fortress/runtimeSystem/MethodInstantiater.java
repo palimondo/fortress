@@ -29,9 +29,9 @@ import com.sun.fortress.useful.Useful;
 public class MethodInstantiater extends MethodVisitor {
 
     InstantiationMap xlation;
-    InstantiatingClassloader icl;
+    Stamping.ClassFiles icl;
 
-    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiatingClassloader icl) {
+    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, Stamping.ClassFiles icl) {
         super(Opcodes.ASM9, mv);
         this.xlation = xlation;
         this.icl = icl;
@@ -274,7 +274,9 @@ public class MethodInstantiater extends MethodVisitor {
                     if (is_interface != null) {
                         if (!is_interface) opcode = Opcodes.INVOKEVIRTUAL;
                     } else try {
-                        Class cl = Class.forName(new_owner_class_name, true, icl);
+                        try { new java.io.FileOutputStream(System.getProperty("TRIAL.log", "/dev/null"), true).write(("FALLBACK " + owner + " | " + new_owner + "\n").getBytes("UTF-8")); } catch (Exception trial) {}
+                        Class cl = Class.forName(new_owner_class_name, true, (ClassLoader) icl);
+                        try { new java.io.FileOutputStream(System.getProperty("TRIAL.log", "/dev/null"), true).write(("   IS " + cl.isInterface() + "\n").getBytes("UTF-8")); } catch (Exception trial) {}
                         if (cl.isInterface()) {
                             // Do nothing
                         } else {

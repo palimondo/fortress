@@ -46,7 +46,7 @@ public class stringOps {
 
     /* The string quoted and escaped as walk's FString.toString renders it: FlatString's asExprString. */
     public static String asExprString(String s) {
-        return "\"" + com.sun.fortress.nodes_util.Unprinter.enQuote(s) + "\"";
+        return "\"" + Useful.enQuote(s) + "\"";
     }
 
     public static int compareToIgnoreCase(String s, String t) {
