@@ -54,3 +54,4 @@
 {"id": "0e05dea0-8027", "file": "explorations/reviews/process-map-2026-12-19.md", "version": "5d6ca0ebb6ec", "how": "searched", "part": "1-1 8-8 27-27 29-29 145-145 147-147 150-150 237-237 242-242 244-244 246-248 250-251 256-256 258-258 261-261 270-270 277-277, filtered", "words": "principle|45 %|shrink"}
 {"id": "aefc7fd7-9248", "file": "explorations/reviews/process-map-2026-12-19.md", "version": "5d6ca0ebb6ec", "how": "read", "part": "253-285, filtered"}
 {"id": "aefc7fd7-9248", "file": "explorations/coordinator/review-queue.md", "version": "de2114605027", "how": "searched", "part": "127-127 558-558", "words": "^704\\.\\|^- \\*\\*704", "entries": ["Q-704"]}
+{"id": "25eb7ac8-ce21", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-big-run-review.md", "how": "read", "part": "part"}
