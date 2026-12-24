@@ -1,0 +1,5 @@
+# Compiled, the dispatch of an overloaded name reads no size condition.
+tests=XXXSizeConditionDispatchCompiled
+run
+run_out_contains=REACHED
+run_out_does_not_contain=PASS

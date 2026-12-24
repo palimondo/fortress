@@ -363,6 +363,7 @@ tests/VarargsExpansionsMeetFunctionalMethodRefused.fss	one
 tests/Variable.VarWTypes.fss	one
 tests/VectorNormElementTypesWalk.fss	one
 tests/VectorOwnNumberScalarWalk.fss	one
+tests/WhereBoundCoercionWalk.fss	one
 tests/WhereBoundOverloadWalk.fss	one
 tests/WrapOperatorsRungD.fss	one
 tests/XXXAbstractMethodGenericBodyWalk.fss	one

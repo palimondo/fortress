@@ -1,0 +1,22 @@
+(* A declaration whose size condition is false at a call's static arguments does not apply to the call, so another declaration of the name runs, also where a reference with written static arguments is passed as a value (trait-parameters.tex, section "Where Clauses"). *)
+component XXXSizeConditionDispatchCompiled
+export Executable
+
+object Vec[\nat n\](v: ZZ32) end
+
+pk[\nat n\](x: Vec[\n\]): ZZ32 where { n > 5 } = 1
+pk(x: Any): ZZ32 = 2
+
+wr[\nat n\](x: ZZ32): ZZ32 where { n > 5 } = 1
+wr[\nat n\](x: Object): ZZ32 = 2
+via(f: Object -> ZZ32, x: Object): ZZ32 = f(x)
+
+run(): () = do
+  println("REACHED")
+  assert(via(wr[\3\], 0), 2, "a reference with written static arguments, passed as a value")
+  assert(wr[\3\](0), 2, "a call with written static arguments")
+  assert(pk(Vec[\3\](0)), 2, "a call with inferred static arguments")
+  println("PASS")
+end
+
+end

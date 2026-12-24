@@ -350,12 +350,12 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
           walk(tw); analyzer = inDecl }
         walk(decls); walk(self)
         analyzer = oldAnalyzer
-      case SFnDecl(_,
+      case f@SFnDecl(_,
               SFnHeader(sparams, _, _, where,
                   throwsC, contract, params, returnType),
                   _, body, _) =>
         val oldAnalyzer = analyzer
-        analyzer = analyzer.extend(sparams, where)
+        analyzer = analyzer.extend(sparams, STypesUtil.whereInside(f)(analyzer))
         walk(sparams); walk(where); walk(throwsC); walk(contract); walk(params)
         walk(returnType); walk(body)
         analyzer = oldAnalyzer

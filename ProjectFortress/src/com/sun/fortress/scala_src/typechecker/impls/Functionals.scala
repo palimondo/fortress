@@ -2091,8 +2091,24 @@ trait Functionals { self: STypeChecker with Common =>
   // ---------------------------------------------------------------------------
   // CHECKEXPR IMPLEMENTATION --------------------------------------------------
 
-  def checkExprFunctionals(expr: Expr,
-                           expected: Option[Type]): Expr = expr match {
+  def checkExprFunctionals(expr: Expr, expected: Option[Type]): Expr =
+    checkFunctional(expr, expected, false)
+
+  /**
+   * An applicand, checked: a reference with written static arguments keeps
+   * each declaration that they fit, whose size conditions the application
+   * decides (unmetCondition), so that its refusal says why each is not
+   * applicable.
+   */
+  protected def checkApplicand(fn: Expr): Expr = fn match {
+    case f: FunctionalRef => checkFunctional(f, None, true)
+    case _ => checkExpr(fn)
+  }
+
+  /** checkExprFunctionals; applied says that the expression is an applicand (checkApplicand). */
+  private def checkFunctional(expr: Expr,
+                              expected: Option[Type],
+                              applied: Boolean): Expr = expr match {
 
     case SSubscriptExpr(SExprInfo(span, paren, _), obj, subs, Some(op), sargs) => {
       val checkedObj = checkExpr(obj)
@@ -2175,11 +2191,11 @@ trait Functionals { self: STypeChecker with Common =>
       //def checkOverloading(o: Overloading): Overloading = check(o).asInstanceOf[Overloading]
 
       val justcheckedOverloadings = overloadings.flatMap(checkOverloading)
-      val checkedOverloadings = justcheckedOverloadings.flatMap(rewriteOverloading)
+      val fittingOverloadings = justcheckedOverloadings.flatMap(rewriteOverloading)
 
       // If there are no overloadings, we cannot continue type checking. If any
       // of the overloadings failed to get a type
-      if (checkedOverloadings.isEmpty) {
+      if (fittingOverloadings.isEmpty) {
         if (!hadNoType) {
           // A written static argument that breaks its parameter's bound is
           // named with the bound, as in an ill-formed type.
@@ -2200,15 +2216,19 @@ trait Functionals { self: STypeChecker with Common =>
 
       // A reference whose static arguments are written decides its
       // declarations' size conditions at them where it is made, also where it
-      // is passed as a value: one at which no declaration meets its conditions
-      // is refused.
-      if (!sargs.isEmpty) {
-        val unmet = checkedOverloadings.map(unmetAtReference(_, sargs))
-        if (unmet.forall(_.isDefined)) {
-          signalUnmetReference(fn, unmet.head.get)
-          return expr
+      // is passed as a value: it is to the declarations that meet their
+      // conditions, and one at which none does is refused.
+      val checkedOverloadings =
+        if (sargs.isEmpty) fittingOverloadings
+        else {
+          val unmet = fittingOverloadings.map(unmetAtReference(_, sargs))
+          if (unmet.forall(_.isDefined)) {
+            signalUnmetReference(fn, unmet.head.get)
+            return expr
+          }
+          if (applied) fittingOverloadings
+          else fittingOverloadings.zip(unmet).collect { case (o, None) => o }
         }
-      }
 
       // A reference to a generic function takes its static arguments from the
       // arrow type that receives it. Any other reference takes its overloadings,
@@ -2231,7 +2251,7 @@ trait Functionals { self: STypeChecker with Common =>
 
     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
       val fn = typedWhereItStands(fn0, arg).getOrElse(fn0)
-      val checkedFn = checkExpr(fn)
+      val checkedFn = checkApplicand(fn)
       val preCandidates = getCandidatesForFunction(checkedFn, expr).getOrElse(return expr)
       implicit val errorFactory =
         new ApplicationErrorFactory(expr,
@@ -2308,7 +2328,7 @@ trait Functionals { self: STypeChecker with Common =>
     }
 
     case app @ SOpExpr(SExprInfo(span, paren, _), op, args) => {
-      val checkedOp = checkExpr(op).asInstanceOf[FunctionalRef]
+      val checkedOp = checkApplicand(op).asInstanceOf[FunctionalRef]
       val preCandidates = getCandidatesForFunction(checkedOp, expr).getOrElse(return expr)
       val opName = checkedOp.getOriginalName.asInstanceOf[Op]
       implicit val errorFactory = new ApplicationErrorFactory(expr, None, preCandidates.length > 1)
