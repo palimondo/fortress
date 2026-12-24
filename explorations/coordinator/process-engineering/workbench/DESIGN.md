@@ -83,12 +83,12 @@ That a text was read and not used, it can't see. If the words differed, a reader
 One JSON object on a line:
 
     {"id": "failures.r1.17", "kind": "case", "made": "2026-12-27T10:02Z",
-     "at": [{"ref": "9498cfd2-ab10-4c1e", "ts": "2026-12-23T19:28:38Z", "words": "the first words", "nth": 2}],
+     "at": [{"ref": "9498cfd2-ab10", "ts": "2026-12-23T19:28:38Z", "words": "the first words", "nth": 2}],
      "to": [{"ref": "P-48"}], "values": {"cost": "two messages"},
      "by": "Sonnet, high, reader 3", "brief": "PATH@COMMIT", "over": null}
 
 - **`at`** is what the mark is about, **`to`** what it is tied to, and **`kind`** the one relation between them. Two relations are two marks.
-- **A `ref`** is an id of the base with sixteen digits, and `.2` where a record holds several messages; `A..B` for a stretch; or `call:`, `answer:`, `worker:`, `run:`, `commit:`, `mark:`, `file:PATH@COMMIT#HEADING`, or an entry's number. A worker is named by its agent id, a headless one by its session's id.
+- **A `ref`** is an id of the base with all its twelve digits, and `.2` where a record holds several messages; `A..B` for a stretch; or `call:`, `answer:`, `worker:`, `run:`, `commit:`, `mark:`, `file:PATH@COMMIT#HEADING`, or an entry's number. A worker is named by its agent id, a headless one by its session's id.
 - **A stretch lies inside one context,** in the base's order. An episode over a compaction is a list of stretches in `at`.
 - **`words`** are copied exactly, only from a message. They say which part, and let a script see that a pointer is wrong. `nth` counts, if the words occur more than once. A block of work is named by its id alone, since its line is the script's text.
 - **`ts`** is the time of sending for the curator's messages, and the record's time for all else.
@@ -109,7 +109,7 @@ The step runs as a process of its own, after the backup's push, with a limit of 
 
 Built on the branch `wip/transcript-tool`. Only the step of section 7 is not armed.
 
-1. The base of section 1, with sixteen digits.
+1. The base of section 1, with ids of twelve digits.
 2. The commands: print, `--raw`, `--at`, the sums, the blind share, and `--check MARKS`.
 3. `--check` refuses a `ref` that does not resolve, `words` that do not stand there, two marks with one id, and a missing `made`, `by` or `brief`.
 4. The numbers of section 3 as a test.
@@ -119,7 +119,7 @@ Built on the branch `wip/transcript-tool`. Only the step of section 7 is not arm
 
 ## 9. What can't be changed later
 
-- **The id.** Over 1.67M records, eight digits are shared 617 times, twelve twice, sixteen never (m). An answer, its call and its block can come from one record, so a mark on one names the kind too.
+- **The id:** the first twelve digits of the record's own uuid, with its dash, as `631d76d4-0faf`. It is an exact prefix of the uuid, so one search finds the record in the raw transcript, in the base and in the marks. The curator chose it (`806c0bd8-ab6a`). Random uuids share at most ten digits over 1,677,033 records (m). Only the platform's notices about GitHub share more, up to thirteen, and none of them is a row. The curator's messages have had uuids of version 8 since 15 December. In the base, no two records share more than eight digits (m). If two ever share twelve, the script stops. A session is named by twelve digits too. The first eight are only for a question to the script, never for a file. An answer, its call and its block can come from one record, so a mark on one names the kind too.
 - **The rule that splits joined messages** (`.2`).
 - **The form of a mark**, its shared kinds, and which time it takes.
 - **The folder of the base**, once a text cites it.
