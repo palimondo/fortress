@@ -19,9 +19,15 @@ A line of the lens, one for each stretch of a message that comes from one passag
   nearly             the share of the words, in runs of four, that stands there, where it is not all of them
   back               how many texts of the coordinator's lie between the two
   cuts               how many parts of the conversation opened between the two: 0 is the same part, 1 lies before one compaction
+  kept               only with cuts above 0: true if the compaction that opened the message's part left the source whole in the
+                     context, as the raw transcript says (compactMetadata.preservedMessages)
+  in_summary         only with cuts above 0: the range in that compaction's summary where the same words stand, or null. With a
+                     null and without "kept" the coordinator could know the words only by looking them up. Both fields are left
+                     out where the raw transcript has no such compaction, as after a /clear
 """
 import bisect
 import collections
+import json
 import random
 import re
 import sys
@@ -31,10 +37,34 @@ import blocks as B
 N = 4           # words in a run
 FEW = 3         # so many earlier texts at most hold a run that counts without a mark
 LONG = 12       # a run of so many words counts from any distance, a shorter one up to one compaction back
-MARKED = re.compile(r'^[ \t]*>.*$', re.M)
+MARKED = B.MARKED
 MARKS = re.compile(r'(?<!@)"([^"\n]{8,300})"|\u201c([^\u201d\n]{8,300})\u201d')
 PATH = re.compile(r'https?://\S+|[\w.~-]*(?:/[\w.#@~-]+){2,}|\w+(?:[-_/.]\w+){3,}')       # a name, not a passage
 GAP = re.compile(r'\[?(?:\.\.\.+|\u2026)\]?')
+
+
+def summaries(parts):
+    """What each compaction left in the context: {the uuid that opens the part: (the words of its summary, the IDs it kept whole)}."""
+    root, wanted, out = B.W.BACKUP + '/projects', {p.uuid for p in parts if p.part.startswith('comp')}, {}
+    have, live = B.lenses.transcripts(root), B.lenses.transcripts(B.W.LIVE)
+    for of in {p.of for p in parts}:
+        for source in ([open(f, 'rb') for f in have.get(of, [])], [open(f, 'rb') for f in live.get(of, [])], [B.lenses.first_lines()] if of not in have else []):
+            if not wanted - set(out):
+                break
+            for lines in source:
+                now, left = None, 0
+                for x in lines:
+                    if b'"subtype":"compact_boundary"' in x[:2000]:
+                        r = json.loads(x)
+                        now, left = (r['uuid'], r.get('compactMetadata') or {}), 40
+                    elif left:
+                        left -= 1
+                        if b'"isCompactSummary":true' in x and now[0] in wanted:
+                            kept = now[1].get('preservedMessages') or {}
+                            out[now[0]] = (B.words_of(B.text_of(json.loads(x)['message']['content']).strip()), {B.W.short_id(u) for u in kept.get('allUuids') or kept.get('uuids') or ()})
+                            left = 0
+                getattr(lines, 'close', lambda: None)()
+    return out
 
 
 def runs(words):
@@ -107,6 +137,8 @@ class Finder:
                 if r in want:
                     self.at[r].append((n, m))
         self.mine = [n for n, t in enumerate(self.texts) if t.who == 'coordinator']
+        self.parts = B.W.everything()[0]
+        self.summaries = summaries(self.parts)
 
     def line(self, n, how, a, b, source=None, x=0, y=0, share=1.0):
         """A line of the lens: characters a to b of text n are words x to y of a source."""
@@ -118,7 +150,18 @@ class Finder:
             if share < 0.995:
                 out['nearly'] = round(share, 2)
             out.update(back=bisect.bisect_left(self.mine, n) - bisect.bisect_right(self.mine, source), cuts=self.cuts(n, source))
+            opened = self.summaries.get(self.parts[t.part].uuid) if out['cuts'] else None
+            if opened:
+                said, kept = opened
+                hit = next((h for text, (c, d) in ((t, out['at']), (self.texts[source], out['about_at'])) for found in [pieces(re.sub(r'(?m)^[ \t]*>', lambda m: ' ' * len(m.group()), text.text[c:d]), c)]
+                            for h in [found and exact(said, found)] if h), None)
+                out.update(kept=self.texts[source].id in kept, in_summary=[said[hit[0]][1], said[hit[1] - 1][2]] if hit else None)
         return out
+
+    def passed_on(self, m, x, y):
+        """Do these words of a text stand in a line that the curator had quoted there himself?"""
+        t = self.texts[m]
+        return t.who == 'curator' and any(a <= self.words[m][x][1] < b for a, b in (q.span() for q in MARKED.finditer(t.text)))
 
     def cuts(self, n, source):
         """The parts that opened between two texts; two sessions side by side count as none."""
@@ -137,12 +180,17 @@ class Finder:
         if not count:
             return None
         whole = [m for m, c in count.items() if c == len(set(grams))]
+        second = None
         for m in ([near] if near in whole else []) + sorted(whole, reverse=True):
             hit = exact(self.words[m], found)
-            if hit:
+            if hit and not self.passed_on(m, *hit):
                 return (m, *hit, 1.0)
+            second = second or hit and (m, *hit, 1.0)       # a quote of a quote leads to its author, if a text has the words
+        if second:
+            return second
         most = max(count.values())
-        m = max(m for m, c in count.items() if c >= 0.95 * most)
+        best = [m for m, c in count.items() if c >= 0.95 * most]
+        m = max([m for m in best if self.texts[m].who == 'coordinator'] or best)
         places = sorted(p for r in set(grams) for s, p in self.at[r] if s == m)
         size = sum(map(len, found))                          # the densest stretch of the quote's own length and a half
         best = max(((bisect.bisect_right(places, p + size * 1.5) - k, -p, k) for k, p in enumerate(places)))
@@ -235,6 +283,11 @@ def main(*what):
             L = [q for q in lines if q['how'] == how]
             hit = [q for q in L if q['about']]
             who = collections.Counter(next(t.who for t in T if t.id == q['about'][0]) for q in hit) if how == 'marked' else ''
+            if how == 'marked':
+                past = [q for q in lines if q.get('cuts')]
+                told = [q for q in past if 'kept' in q]
+                print('from before a compaction: %d quotes in %d messages; of %d the raw transcript tells what was left: %d kept whole, %d more in the summary, %d in neither (%d messages)' % (len(past), len({q['id'] for q in past}), len(told),
+                      sum(q['kept'] for q in told), sum(not q['kept'] and bool(q['in_summary']) for q in told), sum(not q['kept'] and not q['in_summary'] for q in told), len({q['id'] for q in told if not q['kept'] and not q['in_summary']})))
             print('%s: %d in %d messages; with a source %d, nearly the words %d; the same part %d, before one cut %d, further back %d; back 0: %d, 1 to 3: %d, more: %d %s' % (
                 how, len(L), len({q['id'] for q in L}), len(hit), sum('nearly' in q for q in hit), sum(q['cuts'] == 0 for q in hit), sum(q['cuts'] == 1 for q in hit), sum(q['cuts'] > 1 for q in hit),
                 sum(q['back'] == 0 for q in hit), sum(1 <= q['back'] <= 3 for q in hit), sum(q['back'] > 3 for q in hit), dict(who or {})))

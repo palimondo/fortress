@@ -75,8 +75,9 @@ def place(text, quote):
     said = [w for w, _, _ in have]
     ends, at = [], 0
     pieces = [p for p in ([w for w, _, _ in words_of(x)] for x in re.split(r'\.\.\.+|\u2026', quote)) if p]
-    if not pieces:
-        return None
+    if not pieces:              # a sign made of pictures, which holds no word
+        at = text.find(quote.strip()) if quote.strip() else -1
+        return None if at < 0 else [at, at + len(quote.strip())]
 
     def find(piece, start):
         return next((n for n in range(start, len(said) - len(piece) + 1) if said[n:n + len(piece)] == piece), None)
@@ -103,11 +104,25 @@ def place(text, quote):
     return [a, b]
 
 
-def is_open(part):
-    return part.open
+MARKED = re.compile(r'^[ \t]*>.*$', re.M)
 
 
-def store(lens, part, lines, by, on, base=TRIAL, again=True):
+def own(text):
+    """A message without its lines after ">", which are blanked: every other character stays at its place."""
+    return MARKED.sub(lambda m: ' ' * len(m.group()), text)
+
+
+def kinds(p):
+    """The kinds of a point. The lenses of the first trial have one, under "kind"."""
+    return p.get('kinds') or [p['kind']]
+
+
+def over(a, b):
+    """How many characters two ranges share."""
+    return max(0, min(a[1], b[1]) - max(a[0], b[0]))
+
+
+def store(lens, part, lines, by, on, base=TRIAL):
     """A lens's file for a part, as lenses.py writes it."""
     return lenses.write_lens(base, lens, part, lines, by, on)
 
