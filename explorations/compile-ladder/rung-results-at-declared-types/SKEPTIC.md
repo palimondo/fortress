@@ -4,8 +4,9 @@ Judged: `9b6d850453`. Verdict: **approved**, with three repairs, one new row and
 
 ## What I attacked
 
-38 programs of my own under walk, compiled on the prelude, and the most of them on the one library, on the rung's build and on
-the old code (`old-fortress.sh`). What each asks, and what it gave on the worker's commit:
+Some forty programs of my own, each under walk and compiled on the prelude, on the rung's build and on the old code
+(`old-fortress.sh`), and 24 of them on the one library too. What each asks, and what it gave on the worker's commit; SkInherit,
+SkMore1, SkApi and SkSize first ran after the repairs:
 
 | construct | programs | worker's commit | old code |
 |---|---|---|---|
@@ -21,14 +22,15 @@ the old code (`old-fortress.sh`). What each asks, and what it gave on the worker
 | an arm that throws beside a pair or a function | SkBot3 | pass | dies |
 | calls of such functions in arguments that fork | SkFork2 | pass | stops |
 | a variable and a field of a tuple type assigned a narrower one | SkTupleAssign | pass | pass |
-| the coercion of a union at an argument, an assignment, a field, a method's argument, a function expression; from a user's traits, a tuple, a type parameter, numerals, a size | SkUnionPlaces, SkUserCoerce, SkUnionTuple, SkNumeralUnion, SkSize | pass | stops |
+| the coercion of a union at an argument, an assignment, a field, a method's argument, a function expression; from a user's traits, a tuple, a type parameter, numerals, a size | SkUnionPlaces, SkUserCoerce, SkUnionTuple, SkNumeralUnion, SkSize | pass | stops; SkSize not run |
 | the same, a `typecase` in a clause of another, and in a tuple | SkNest | **the compile stops** | the same |
 | the same, beside a clause that throws or exits | SkThrArm, SkThrArm2, SkThrArm3, SkUnionB | **the compile stops** | stops, another way |
 | an `if` of pairs with one numeral | SkNumTup1, 2, 3 | **dies** | runs in one place, dies in the others |
 | a throw of a type parameter's value, a `typecase`, a `label` | SkThr1, SkThr2, SkThr3 | pass, pass, **VerifyError** | VerifyError, pass, VerifyError |
 | a throw in a tuple; a clause's name of an intersection type in a tuple | SkBot1; SkInt1 to 4, SkIntArm | dies | the same: R-1707 (rung V's), R-559 |
 
-Where both paths ran, they printed the same lines, but for R-387: walk does not convert a user's type at a declared result.
+Where both paths ran, they printed the same lines. Walk stops at four: SkUserCoerce, SkUnionTuple and SkUnionB do not run to their end there, since it does not
+convert a user's type at a declared result (R-387), and it refuses SkOverGeneric at load (NEW-U-3, below).
 
 ## The repairs
 
