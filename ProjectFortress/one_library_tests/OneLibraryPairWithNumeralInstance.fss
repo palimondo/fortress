@@ -3,6 +3,7 @@ component OneLibraryPairWithNumeralInstance
 export Executable
 
 object Cell[\T\](x: T) end
+object Counted[\T\](x: T, n: ZZ64) end
 
 object Maker
   make[\T\](x: T): Cell[\T\] = Cell[\T\](x)
@@ -16,6 +17,7 @@ kind(c: Any): String =
     Cell[\(ZZ32, ZZ32)\] => "ZZ32, ZZ32"
     Cell[\(ZZ64, RR64)\] => "ZZ64, RR64"
     Cell[\((ZZ32, ZZ64), String)\] => "(ZZ32, ZZ64), String"
+    Counted[\(String, ZZ32)\] => "counted String, ZZ32"
     else => "another instance"
   end
 
@@ -30,6 +32,7 @@ run(): () = do
     assert(kind(cell((s, 7))), "String, ZZ32", "a function's type parameter")
     assert(kind(Maker.make((s, 7))), "String, ZZ32", "a method's type parameter")
     assert(kind(Cell(if one = 7 then (1, 2) else (3, 4) end)), "ZZ32, ZZ32", "an if of two pairs of numerals")
+    assert(kind(Counted((s, 7), 1)), "counted String, ZZ32", "a string and a numeral beside a numeral that converts")
     println("PASS")
   end
 

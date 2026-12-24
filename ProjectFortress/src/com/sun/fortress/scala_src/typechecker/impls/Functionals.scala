@@ -528,28 +528,29 @@ trait Functionals { self: STypeChecker with Common =>
     // A tuple argument at a parameter type that is a tuple of its size stands
     // element by element, so that a type parameter that is the whole type of
     // its elements, as T of (T, T), takes the narrowest type into which the
-    // elements convert, as at parameters of type T.
-    def flatten(a: Type, d: Type, e: Expr): List[(Type, Type, Expr)] = (a, d) match {
-      case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil)) if ts.size == ds.size =>
-        val es = e match {
-          case STupleExpr(_, xs, None, Nil, _) if xs.size == ts.size => xs
-          case _ => ts.map(_ => e)
-        }
-        ts.zip(ds).zip(es).flatMap { case ((t, x), y) => flatten(t, x, y) }
-      case _ => List((a, d, e))
-    }
-    def flattenLike(a: Type, d: Type, x: Type): List[Type] = (a, d, x) match {
+    // elements convert, as at parameters of type T. A join with a numeral among
+    // its results stands result by result, so that its numerals count as
+    // numerals. x is the parameter type d with other types for its static
+    // parameters, taken apart alike.
+    def flatten(a: Type, d: Type, e: Expr, x: Type): List[(Type, Type, Expr, Type)] = (a, d, x) match {
+      case _ if mayDefault(e) && numeralResult(e) && !resultLeaves(e).exists(_ eq e) =>
+        valuesOf(e).flatMap(v => flatten(normalize(getType(v).get), d, v, x))
       case (STupleType(_, ts, None, Nil), STupleType(_, ds, None, Nil), STupleType(_, xs, None, Nil))
           if ts.size == ds.size && xs.size == ds.size =>
-        ts.zip(ds).zip(xs).flatMap { case ((t, dd), xx) => flattenLike(t, dd, xx) }
-      case _ => List(x)
+        val es = e match {
+          case STupleExpr(_, ys, None, Nil, _) if ys.size == ts.size => ys
+          case _ => ts.map(_ => e)
+        }
+        ts.zip(es).zip(ds.zip(xs)).flatMap { case ((t, y), (dd, xx)) => flatten(t, dd, y, xx) }
+      case _ => List((a, d, e, x))
     }
     val declared = zipWithDomain(argTypes, arrow.getDomain)
-    val flat = declared.zip(checked).flatMap { case ((a, d), e) => flatten(a, d, e) }
+    def flatIn(dom: Type): List[(Type, Type, Expr, Type)] =
+      declared.zip(checked).zip(zipWithDomain(checked, dom)).flatMap { case (((a, d), e), (_, x)) => flatten(a, d, e, x) }
+    val flat = flatIn(arrow.getDomain)
     val positions = flat.map(p => (p._1, p._2))
     val flatChecked = flat.map(_._3)
-    def flatDomain(dom: Type): List[Type] =
-      declared.zip(zipWithDomain(checked, dom).map(_._2)).flatMap { case ((a, d), x) => flattenLike(a, d, x) }
+    def flatDomain(dom: Type): List[Type] = flatIn(dom).map(_._4)
     val numerals = zipWithDomain(checked, arrow.getDomain).map(p => isNumeral(p._1))
     val fixedElsewhere = positions.filter(p => bare(p._2).isEmpty).flatMap(p => mentioned(p._2)).toSet
     val chosen = positions.flatMap(p => bare(p._2)).distinct.filterNot(fixedElsewhere)
@@ -571,9 +572,11 @@ trait Functionals { self: STypeChecker with Common =>
       if (own(n).exists(p => NumeralConversion.isNumeral(p._2))) all.filterNot(isNumeralType) else all
     }
     // A parameter that numerals alone fix, with no expected type, takes the
-    // narrowest default that holds them all; where no candidate is found so,
-    // it is chosen as any other parameter.
-    def numeralsAlone(n: IdOrOp) = own(n).nonEmpty && own(n).forall(p => NumeralConversion.isNumeral(p._2))
+    // narrowest default that holds them all, and one that written tuples with
+    // numerals fix the type at which they meet position by position; where no
+    // candidate is found so, it is chosen as any other parameter.
+    def numeralsAlone(n: IdOrOp) = own(n).nonEmpty && (own(n).forall(p => NumeralConversion.isNumeral(p._2)) ||
+      own(n).forall(p => givesTuple(p._2)) && own(n).exists(p => numeralResult(p._2)))
     // The expected type fixes a type parameter only where the declared return
     // type mentions it other than as its whole type (inference.tex, "The
     // Static Arguments of a Call"), so idg(0.5) for idg[\T\](x: T): T takes
@@ -592,7 +595,7 @@ trait Functionals { self: STypeChecker with Common =>
           case Some(_: UnionType) => None :: named(n).map(Some(_))
           case v => List(v)
         }
-        case None if useDefault && byDefaultAt(n) => numeralDefault(own(n).map(_._2)).toList.map(Some(_))
+        case None if useDefault && byDefaultAt(n) => meetingByPosition(own(n).map(_._2)).toList.map(Some(_))
         case None => None :: named(n).map(Some(_))
       }
     }

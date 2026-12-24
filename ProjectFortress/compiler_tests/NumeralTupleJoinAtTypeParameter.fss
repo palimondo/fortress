@@ -21,6 +21,9 @@ object Chooser
 end
 
 second[\S extends Any, T extends Any\](x: S, p: (S, T)): T = do (a, b) = p; b end
+besideDeclared[\S extends Any\](p: (S, ZZ64)): S = do (a, b) = p; a end
+besideArgument[\S extends Any\](x: S, p: (S, String)): S = do (a, b) = p; a end
+besideConverted[\S extends Any\](x: S, y: ZZ64): S = x
 
 firstOfTypecase(x: Any): String =
     tn(first(typecase x of
@@ -58,6 +61,13 @@ run(): () = do
     assert(Chooser.m(1, 2) || Chooser.m(1, 0.5), "twoone", "the same beside a method of two parameters")
     n: ZZ64 = 5
     assert(tn(first(if k = 1 then (n, 7) else (7, n) end)), "ZZ64 5", "a value and a numeral at one type parameter")
+    assert(tn(besideDeclared(if k = 1 then (1, 2) else (3000000000, 4) end)), "ZZ64 1", "an if of two pairs at a type parameter and a declared type that the other numerals convert into")
+    assert(tn(besideArgument(1, if k = 1 then (2, "a") else (0.5, "b") end)), "RR64 2.0", "a numeral and an if of two pairs at one type parameter")
+    assert(tn(besideConverted(if k = 1 then 1 else 3000000000 end, 2)), "ZZ64 1", "an if of two numerals beside a numeral that converts")
+    (m, p) = besideConverted((1, 3000000000), 2)
+    assert(tn(m) || " " || tn(p), "ZZ32 1 ZZ64 3000000000", "a pair taken whole beside a numeral that converts")
+    (q, r) = besideConverted(if k = 1 then (1, 2) else (3000000000, 4) end, 2)
+    assert(tn(q) || " " || tn(r), "ZZ64 1 ZZ32 2", "an if of two pairs taken whole beside a numeral that converts")
     assert(taken(if k = 1 then (1, 7) else (3, 0.5) end), "ZZ64 1 RR64 7.0", "an if of two pairs at a declared pair")
     println("PASS")
 end
