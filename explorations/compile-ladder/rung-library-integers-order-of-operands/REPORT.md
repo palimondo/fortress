@@ -61,6 +61,7 @@ The first run of `DivRemNarrowerIntegerFirstWalk` and `RationalCmpIntegerFirst` 
 - After 3: walk 11 of 12, the twelfth waiting for 4; the six tests that hand two arguments to a declaration over `Any` or `Number`, 'OK (6 tests)'. Compiled: 'LISTED 12 PASS 12 FAIL 0'.
 - After 4: walk 'OK (12 tests)'. Compiled: 'LISTED 13 PASS 13 FAIL 0'.
 - `one_library_tests`, the 36 `.test` files that compare values or take them at `Any` or `Number`, with this rung's three, `FORTRESS_LIBRARY=one ONE_JVM=1 junit.sh`: 'OK (87 tests)'. `compiler_tests`, on the prelude, the 86 files that name a numeral or `SEQV`: 'OK (122 tests)'.
+- The unit tests that name the choice of a declaration, `ant testOnly -DtestPattern=ChoiceJUTest`: `DeclarationChoiceJUTest` 4 tests and `KeptChoiceJUTest` 7, no failure; and `MethodSizeJUTest` 2, `OverloadJUTest` 2, no failure.
 - `programs/EqEdges.fss`, on the edges of the exact value, a subnormal float, 2^1023, 2^64 - 1, a negative one, tuples, a count in a `List[\Any\]`, values that are no numbers, prints the same on both paths but for one: a program's own number type typed `Any` beside a `ZZ64`, `true` under walk, which is R-1016.
 - The programs of `explorations/reviews/equality-across-types-2026-12-23/` print the same on both paths: `EuclidAnyInteger` 6 at `ZZ`, `ZZ64` and `ZZ32`; `HiddenNumbers`, `Infinities`, `TenPairsBothOrders` and `LawsOfEquals` as the study says. So does `MeetOneCallTwice` of the run's patches, also with `-Dfortress.analyzer.answers.cache=false`.
 
