@@ -10,6 +10,9 @@ end
 object O extends T
   override setter v(x: Any): () = println("O's setter of v")
 end
+object P extends T
+  override setter v(x: Any) = println("P's setter of v, its return type left out")
+end
 
 run(): () = do
     t: T = O
@@ -18,6 +21,8 @@ run(): () = do
     O.v := 5
     t.v := 5
     assert(O.v, 8, "and after the setter ran")
+    P.v := 5
+    assert(P.v, 8, "beside a setter that leaves out its return type")
   end
 
 end

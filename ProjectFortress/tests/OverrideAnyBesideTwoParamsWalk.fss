@@ -6,6 +6,7 @@ trait T
   m(a: ZZ32, b: ZZ32): String = "T"
   three(a: ZZ32, b: String, c: ZZ32): String
   none(): String = "T"
+  bare(): String = "T"
   many(a: ZZ32, xs: ZZ32...): String = "T"
   any(xs: ZZ32...): String = "T"
   each(a: ZZ32, b: ZZ32): String = "T"
@@ -25,6 +26,7 @@ object O extends T
   override m(x: Any): String = "O " shown(x)
   override three(x: Any): String = "O " shown(x)
   override none(x: Any): String = "O " shown(x)
+  override bare(x: Any) = "O " shown(x)
   override many(x: Any): String = "O " shown(x)
   override any(x: Any) = "O " shown(x)
   override each(xs: Any...): String = "O"
@@ -51,6 +53,7 @@ run(): () = do
     assert(t.m(n, n), "O two", "through the trait")
     assert(O.three(n, "s", n), "O three", "at three, over an abstract method")
     assert(O.none(), "O none", "at none")
+    assert(t.bare(), "O none", "at none, by a method that leaves out its return type")
     assert(O.many(n), "O one", "over a varargs method at one argument")
     assert(O.many(n, n, n), "O three", "and at three")
     assert(O.any(), "O none", "over a varargs method at no argument, by a method that leaves out its return type")

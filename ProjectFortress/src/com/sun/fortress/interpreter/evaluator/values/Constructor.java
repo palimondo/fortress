@@ -1008,15 +1008,15 @@ public class Constructor extends NonPrimitive {
      * o, of one parameter, no varargs one, may be a setter and m, of none,
      * the getter of its name, which a setter does not override and a field
      * access runs.  The desugarer makes both methods, so walk tells them by
-     * what they answer: a setter (), and a getter the field's value
-     * (Specification/basic/traits.tex, section "Method Declarations").  An o
-     * that writes no return type may be one.
+     * what they answer: a setter (), which the desugarer writes where the
+     * setter does not (DesugaringVisitor.forFnDecl), and a getter the field's
+     * value (Specification/basic/traits.tex, section "Method Declarations").
+     * An m that writes no return type may be a getter.
      */
     static boolean setterBesideGetter(MethodClosure o, MethodClosure m) {
         List<FType> d = o.getNormalizedDomain();
         return m.getNormalizedDomain().isEmpty() && d.size() == 1 && !OverloadedFunction.hasRest(d) &&
-               (o.getRange() == FTypeVoid.ONLY || !OverloadedFunction.writesReturnType(o)) &&
-               m.getRange() != FTypeVoid.ONLY;
+               o.getRange() == FTypeVoid.ONLY && m.getRange() != FTypeVoid.ONLY;
     }
 
     /**

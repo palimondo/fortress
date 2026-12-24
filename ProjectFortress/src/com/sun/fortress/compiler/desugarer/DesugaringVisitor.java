@@ -588,6 +588,10 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
         Option<Contract> contract_result = recurOnOptionOfContract(header.getContract());
         List<Param> params_result = recurOnListOfParam(header.getParams());
         Option<Type> returnType_result = recurOnOptionOfType(header.getReturnType());
+        // A setter returns () (Specification/basic/traits.tex, section "Method Declarations"), also
+        // where it does not say so. The method made of it does, since nothing else tells it from others.
+        if (returnType_result.isNone() && NodeUtil.isSetter(that))
+            returnType_result = Option.<Type>some(NodeFactory.makeVoidType(NodeUtil.getSpan(that)));
         IdOrOp unambiguousName_result = (IdOrOp) recur(that.getUnambiguousName());
         Option<Expr> body_result = recurOnOptionOfExpr(that.getBody());
         Option<IdOrOp> implementsUnambiguousName_result = recurOnOptionOfIdOrOp(that.getImplementsUnambiguousName());
