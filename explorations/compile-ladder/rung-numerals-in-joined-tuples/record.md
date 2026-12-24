@@ -12,7 +12,7 @@ And its tests gain `compiler_tests/NumeralTupleUnlikeDefaults`. Detail to add: `
 
 **F-73,** after "The rule reaches the elements of a tuple argument at a tuple parameter type (the order on pairs of numerals: F-92)," a new sentence:
 
-- It reaches those of each tuple among the results of a join, and the numerals of a tuple that one type parameter takes whole, each at its default, several such tuples position by position: against the one library `Cell((s, 7))` for `object Cell[\T\](x: T)` and a `String` `s` is a `Cell[\(String, ZZ32)\]`, and `pick((1, 2), (3000000000, 4))` for `pick[\T\](a: T, b: T): T` is a `(ZZ64, ZZ32)`, as under walk. The choice a later worker would get wrong: to read `zipWithDomain`'s shorter list as a declaration that does not fit. `f((s, 7))` is `f(s, 7)`, whose two arguments a declaration with the one parameter `x: T` takes as one tuple.
+- It reaches those of each tuple among the results of a join, and the numerals of a tuple that one type parameter takes whole, each at its default, several such tuples position by position: against the one library `Cell((s, 7))` for `object Cell[\T\](x: T)` and a `String` `s` is a `Cell[\(String, ZZ32)\]`, and `pick((1, 2), (3000000000, 4))` for `pick[\T\](a: T, b: T): T` is a `(ZZ64, ZZ32)`, as under walk; also where another argument of the call has to convert, as in `Counted((s, 7), 1)` for a second parameter of type `ZZ64` (`checkApplicableWithCoercion`). The choice a later worker would get wrong: to read `zipWithDomain`'s shorter list as a declaration that does not fit. `f((s, 7))` is `f(s, 7)`, whose two arguments a declaration with the one parameter `x: T` takes as one tuple.
 
 And its tests gain `compiler_tests/NumeralTupleJoinAtTypeParameter` and `one_library_tests/OneLibraryPairWithNumeralInstance`. Detail: the same section.
 
@@ -35,9 +35,17 @@ Closed:
 - 1735, commit 594289af8d, test `ProjectFortress/one_library_tests/OneLibraryPairWithNumeralInstance.test`.
 - 1718, commit 4a124759ff, test `ProjectFortress/compiler_tests/TypecaseTupleNameOverUnion.test`.
 
-A new row, section "12. The compiled path: constructs, crashes and the switch-over":
+Three new rows. In section "12. The compiled path: constructs, crashes and the switch-over":
 
-| NEW-T-1 | the compiled checker refuses to take apart a `typecase` clause's name bound at a tuple type where an element has two traits, the clause's and one beside it: `(s, n) = q` in `q: (Solid, ZZ32) =>` over `(a, 3)` for `a: Named`, 'Right-hand side has type AND((Solid, ZZ32),(Named, ZZ32))' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseTupleNameTwoTraits.test` | climb batch 45 rung T | siblings: R-1718, R-559, R-1067, R-1713. So it does over a pair with a conditional of two objects that share a second trait. The element's type is the intersection of the two, for which the run time has no class in a tuple (R-559); with the tuple of the elements' intersections the program compiles and dies, 'IncompatibleClassChangeError'. So `Misc.lower` finds no one type, and `Misc.met` keeps the intersection of the two tuple types, at which a call at either trait runs. Walk runs the test. Workaround: name the elements, `(s: Solid, n: ZZ32) =>`. |
+| NEW-T-1 | the compiled checker refuses to take apart a `typecase` clause's name bound at a tuple type where an element has two traits, the clause's and one beside it: `(s, n) = q` in `q: (Solid, ZZ32) =>` over `(a, 3)` for `a: Named`, 'Right-hand side has type AND((Solid, ZZ32),(Named, ZZ32))' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseTupleNameTwoTraits.test` | climb batch 45 rung T | siblings: R-1718, R-559, R-1067, R-1713. So over a conditional of two objects that share a second trait. The element's type is the intersection, for which the run time has no class in a tuple (R-559). So also where the clause's type lies above the one trait that the objects share, as `(Object, ZZ32)`: with that trait the checker accepts, and the program dies, 'IncompatibleClassChangeError', since `CodeGen.clauseNameType` holds the name at the clause's type. `Misc.met` keeps the intersection of the two tuple types, at which a call at either trait runs. Walk runs the test. Workaround: name the elements, `(s: Solid, n: ZZ32) =>`. |
+
+In section "7. Numerals, floats and comparisons":
+
+| NEW-T-2 | the compiled checker refuses a call of an overloaded function whose argument is an `if` of numerals, or of tuples of them: `one(if k = 1 then 1 else 3 end)` for `one(x: ZZ32)` beside `one(x: RR64)`, 'Ambiguous call to function one'; walk runs the `ZZ32` one, as for `one(1)` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/compiler_tests/XXXNumeralJoinAtOverloadedFunction.test` | climb batch 45 rung T's skeptic | siblings: R-1705, R-1714. Where the conversions of a numeral tie, it reads as its default; `DeclarationChoice` settles such a tie for an argument that is a numeral, not for one whose results are. So on 4b11603bae. A typed binding, a type parameter and one declaration alone take the same `if`. Workaround: bind the argument first. |
+
+In section "2. Types: generics, static parameters, inference and coercion":
+
+| NEW-T-3 | under walk, no element of a pair in a pair converts at the parameter of a generic function: `nested(((k, k), "a"))` for `nested[\S\](p: ((S, ZZ64), String))` and `k: ZZ32`, 'Cannot unify ((ZZ32,ZZ32),String) with ((S, ZZ64), String)'; the compiled path runs it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercions for Tuple and Arrow Types" | `ProjectFortress/tests/XXXGenericNestedPairConvertsWalk.fss` | climb batch 45 rung T's skeptic | siblings: R-395. At a pair that is not nested, `p: (S, ZZ64)`, and at declared types alone, `p: ((ZZ64, ZZ64), String)`, walk converts. A numeral in the inner pair fails alike. So on 4b11603bae. Workaround: convert the element first. |
 
 Two changed rows, each its whole new line: the sixth route of 559 is narrower, and 322 is wider.
 
@@ -48,6 +56,14 @@ A note for 1317:
 
 - So with an element of a tuple: `(a, b) = if c then ("one", r) else ("two", 0) end` for `r: RR64` binds the `ZZ32` 0.
 
+A note for 1452:
+
+- So in tuples: `(1, 2)` beside `(1/3, 4)`.
+
+A note for 1472:
+
+- So does, under either library, a tuple that holds a conditional of three objects: `(if … Sq elif … Ci else El end, k)`.
+
 Walk's half of 1701 has no row: it is mended (commit 24c9e55177, `tests/NumeralJoinNarrowestWalk.fss`).
 
 ## The specification
@@ -57,7 +73,7 @@ Walk's half of 1701 has no row: it is mended (commit 24c9e55177, `tests/NumeralJ
 ## For the gather
 
 - `explorations/compile-ladder/gate/suite-compiled.tsv` does not change.
-- `NEW-T-1` is named in this file and in REPORT.md alone; no test names it.
+- `NEW-T-1`, `NEW-T-2` and `NEW-T-3` are named in this file, in REPORT.md and in SKEPTIC.md alone; no test names them.
 - Test files that are gone: `compiler_tests/XXXNumeralTupleUnlikeDefaults`, `XXXNumeralTupleJoinAtTypeParameter`, `XXXTypecaseTupleNameOverUnion` and `one_library_tests/XXXOneLibraryPairWithNumeralInstance`, each now without its `XXX`, and `one_library_tests/OneLibraryPairWithNumeralInstanceLink.test`, whose link `OneLibraryPairWithNumeralInstance.test` holds.
 
 ## Revival change
