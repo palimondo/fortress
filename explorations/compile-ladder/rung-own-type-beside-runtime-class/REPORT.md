@@ -71,7 +71,7 @@ Each form, in a program of its own, prints its value on the base, under walk and
 
 **The specification.** `Specification/basic/declarations.tex:426-431`: "It is also a static error for multiple declarations with overlapping reaches to declare the same name in the same namespace unless the declarations are \emph{overloaded} or one declaration \emph{shadows} the other". `:320-322`: "Static-parameter declarations and hidden-type-variable declarations are also collectively called \emph{static-variable declarations}." `:373-374`: "all the static-variable declarations declare names in the type namespace". `Specification/basic/trait-parameters.tex:381-384`: "A \KWD{where} clause may introduce new static variables, i.e., identifiers for types and other static entities that may not be static parameters."
 
-**Changed.** `TypeDisambiguator.declareWhereVariables` (`compiler/disambiguator/TypeDisambiguator.java:175`) reads the variables of a `where` clause, of every kind, of a trait, an object and a function or method. It refuses each that is declared in its reach, by `refuseDeclaredInReach`, and holds their names in `_declared` against the declarations inside. `extend` is split, so that a trait's type variables still enter the type environment as before (`withParams`).
+**Changed.** `TypeDisambiguator.declareWhereVariables` (`compiler/disambiguator/TypeDisambiguator.java:177`) reads the variables of a `where` clause, of every kind, of a trait, an object and a function or method. It refuses each that is declared in its reach, by `refuseDeclaredInReach`, and holds their names in `_declared` against the declarations inside. `extend` is split, so that a trait's type variables still enter the type environment as before (`withParams`).
 
 **The test, first on the old code.**
 
@@ -97,7 +97,7 @@ The section moves the refusal of two traits or objects of one name from `ExprDis
     File Compiled9.d.fsi has 1 error.           (the test pins 3)
     Tests run: 3,  Failures: 3,  Errors: 0
 
-To keep the behaviour, the type pass would hand a second list of errors to its caller, which would add it to the expression pass's errors, for components and for apis: more code than the seven lines that it replaces. So the check stays where the team put it, and the comment of `declareTypes` says why (`TypeDisambiguator.java:126-129`).
+To keep the behaviour, the type pass would hand a second list of errors to its caller, which would add it to the expression pass's errors, for components and for apis: more code than the seven lines that it replaces. So the check stays where the team put it, and the comment of `declareTypes` says why (`TypeDisambiguator.java:129-132`).
 
 ## Tests of the mechanism, on the final build
 
@@ -124,7 +124,7 @@ The tables are equal, and the two `run.txt` files are equal after each tree's pa
 
 ## Defects found
 
-- **NEW-M-1:** the checker refuses a program's own type that has the name of a library's type, left out of the import, where both declare a coercion from one type. `compiler_tests/XXXOwnTypeCoercionBesideLibrarys`. Its first run: 'Saw expected failure'; with a coercion from `Boolean` in its place, one run, the program compiles and the test is red, 'Saw wrong failure. compile'. It is the first `XXX` test of this rung.
+- **NEW-M-1:** the checker refuses a program's own type that has the name of a library's type, left out of the import, where both declare a coercion from one type. `compiler_tests/XXXOwnTypeCoercionBesideLibrarys`. Its first run: 'Saw expected failure'; with a coercion from `Boolean` in its place, one run, the program compiles and the test is red, 'Saw wrong failure. compile'. It is the first `XXX` test of this rung. Mended since (`SKEPTIC.md`, "Finding 2"): the test is now the plain `compiler_tests/OwnTypeCoercionBesideLibrarys`.
 - **NEW-M-2:** a size parameter written where a type stands is accepted, or stops the compiler with a ClassCastException. `tests/XXXSizeParameterAsTypeRefused`, 'Saw expected failure: loaded and ran, not refused at load'.
 
 ## Points to report
