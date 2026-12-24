@@ -93,7 +93,60 @@ here(): Region = Global
 * Equality and ordering
 ************************************************************)
 
-opr =[\T\](a:T, b:T):Boolean = a SEQV b
+(** Two values with no %=% of a type of their own: two numbers are equal if
+    their values are, exactly, and any other two if they are strictly equivalent. *)
+opr =[\T\](a:T, b:T):Boolean =
+    typecase (a, b) of
+        (x:Number, y:Number) => equalNumbers(x, y)
+        else => a SEQV b
+    end
+
+(* No type takes both a ZZ64 and an RR64, so neither converts: each has a
+   rational value, an infinity 1/0 or -1/0, unless it is a NaN, which equals
+   nothing. A number type of a program's own has no such value. *)
+private equalNumbers(a:Number, b:Number):Boolean =
+    typecase (a, b) of
+        (x:RR64, y:RR64) => (x = y)
+        (x:RR64, y:RR32) => (x = y.asRR64)
+        (x:RR32, y:RR64) => (x.asRR64 = y)
+        (x:RR32, y:RR32) => (x = y)
+        else => do
+            (v, w) = (exactValue(a), exactValue(b))
+            if v.holds AND: w.holds then (v.get = w.get) else a SEQV b end
+        end
+    end
+
+private exactValue(a:Number):Maybe[\QQ\] =
+    typecase a of
+        x:RR64 =>
+            if x.isNaN then Nothing[\QQ\]
+            elif x.isFinite then Just[\QQ\](exactRR64(x))
+            else Just[\QQ\](if x > 0.0 then 1/0 else -1/0 end)
+            end
+        x:RR32 => exactValue(x.asRR64)
+        x:QQ => if x.isNaN then Nothing[\QQ\] else Just[\QQ\](x) end
+        x:ZZ => Just[\QQ\](x)
+        x:ZZ64 => Just[\QQ\](x)
+        x:ZZ32 => Just[\QQ\](x)
+        x:ZZ16 => Just[\QQ\](x)
+        x:ZZ8 => Just[\QQ\](x)
+        x:NN64 => Just[\QQ\](x)
+        x:NN32 => Just[\QQ\](x)
+        x:NN16 => Just[\QQ\](x)
+        x:NN8 => Just[\QQ\](x)
+        else => Nothing[\QQ\]
+    end
+
+(* A finite float: its 53-bit significand, times a power of two. *)
+private exactRR64(x:RR64):QQ = do
+    bits = x.rawBits
+    biased = narrow((bits RSHIFT 52) BITAND 2047)
+    fraction = big(bits BITAND 4503599627370495)
+    significand = if biased = 0 then fraction else fraction + big(4503599627370496) end
+    scale = (if biased = 0 then 1 else biased end) - 1075
+    size:QQ = if scale >= 0 then significand LSHIFT scale else significand / (big(1) LSHIFT (-scale)) end
+    if bits < 0 then -size else size end
+end
 
 opr =/=[\T\](a:T, b:T):Boolean = NOT (a=b)
 
@@ -317,7 +370,7 @@ assert[\T\](x:T, y:T, failMsg: Any, failMore: Any...): () =
     end
 
 (** How a failed assertion shows a value *)
-debugText(x: Any): String =
+private debugText(x: Any): String =
     typecase x of
         x':Object => x'.asDebugString
         else => "" x
