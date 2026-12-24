@@ -1,6 +1,6 @@
 # Rung W (climb batch 44b): walk's load check over expansions, no parameters and varargs, and override at Any on both paths
 
-Four steps of the batch's section W, and what they uncovered. Rows closed: R-1514, R-1648, R-1650, R-1651, R-1652. New rows: NEW-W-1 to NEW-W-5 (`record.md`).
+Four steps of the batch's section W, and what they uncovered. Rows closed: R-1514, R-1648, R-1650, R-1651, R-1652. New rows: NEW-W-1 to NEW-W-8 (`record.md`), the last three from the skeptic (`SKEPTIC.md`).
 
 ## 1. What changed and why
 
@@ -20,7 +20,7 @@ Four steps of the batch's section W, and what they uncovered. Rows closed: R-151
 
 ## 2. The specification
 
-- `Specification/basic/overloading.tex:263-265`: "A declaration with a varargs parameter corresponds to an infinite number of declarations, one for every number of arguments that may be passed to the varargs parameter."
+- `Specification/basic/overloading.tex:266-268`: "A declaration with a varargs parameter corresponds to an infinite number of declarations, one for every number of arguments that may be passed to the varargs parameter."
 - `Specification/advanced/overloading.tex:112-115`: "Valid overloadings for declarations that contain keyword or varargs parameters are determined by analyzing the expansion of these declarations".
 - `Specification/advanced/overloading.tex:193-194`: "The Subtype Rule also requires a relationship between the return types of the two declarations." And `:200-201`, "If $\Ps \strictsubtype \Qs$ and $\Us \Ovrsubtype \Vs$ then $\f(\Ps)$ and $\f(\Qs)$ are a valid overloading."
 - `Specification/basic/traits.tex:673-677`: an override overrides an inherited declaration "whose parameter type, not counting the type of the self parameter, is a strict subtype of the overriding declaration's parameter type."
@@ -87,7 +87,7 @@ The programs for the gather, under walk: `MeetOverrideAndReceiver`, `OverrideAny
 2. **`k`, two varargs functions with a third, has a walk test of its own** (`VarargsExpansionsMeetThirdWalk`), since the compiled call of three arguments runs the less specific one, on the base too (NEW-W-5).
 3. **Beside a generic declaration a varargs one is still no third** (NEW-W-1). Accepting the set would load it and leave the call ambiguous, since walk's choice reads a varargs declaration beside a generic by its declared length (R-1505). The way not taken, to mend that choice, is R-1505's repair.
 4. **An override between a varargs method and one without its varargs parameter is refused by the code generator,** not left as it was. The ways not taken: leave the base's silent wrong value for one form; build the bridge, whose tuple's length is known only at run time.
-5. **A setter beside a getter is told by what it answers.** The way not taken: keep the modifiers `getter` and `setter` past the desugarer, which would also settle R-1647 and is a change of the phases that both paths share. An override of one parameter that writes no return type leaves an inherited method of none alone under walk, since it may be a setter; walk then refuses it with 'does not override any inherited declaration', and writing the return type cures it.
+5. **A setter beside a getter is told by what it answers.** The way not taken: keep the modifiers `getter` and `setter` past the desugarer, which would also settle R-1647 and is a change of the phases that both paths share. A setter that writes no return type gets `()` from the desugarer, so an override of one parameter that writes none overrides an inherited method of none under walk as compiled. Where the inherited method of none writes no return type and the override answers `()`, walk still refuses the program (NEW-W-6).
 6. **The lone parameter of a type parameter's type is read beside a varargs method too,** as the checker reads it beside a plain one (F-483): `LoneTypeParameterBesideVarargsRefused`.
 
 ## 5. Points to report
@@ -101,6 +101,7 @@ A declaration of the library, a test of the team's or a demo that the interprete
 - NEW-W-3, compiled, an own `m(x: ZZ32)` beside an inherited `m(xs: ZZ32...)`: `one_library_tests/XXXOneLibraryOwnMethodBesideVarargs.test`.
 - NEW-W-4, compiled, an override of or by a varargs method: `one_library_tests/XXXOneLibraryVarargsOverridden.test`.
 - NEW-W-5, compiled, the choice between two varargs functions: `one_library_tests/XXXOneLibraryVarargsPairChoice.test`.
+- NEW-W-6, NEW-W-7 (walk) and NEW-W-8 (compiled): `SKEPTIC.md`.
 - Repaired: the getter's and the setter's, section 1: `tests/OverrideSetterBesideGetter`, `OverrideSetterOverGetterRefused`.
 - R-936 has one more form, `f(a: S, b: Any)` beside `f(a: Any, b: S)`: a note in `record.md`.
 
