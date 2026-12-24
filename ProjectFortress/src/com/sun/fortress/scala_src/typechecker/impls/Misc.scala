@@ -742,16 +742,16 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         checkedClauses.map(c => getType(c.getBody).getOrElse(return expr))
       val checkedElse = elseClause.map(checkExpr(_, expected).asInstanceOf[Block])
 
-      // Build a union type of all clauses and else.
+      // The type is the join of the types of all clauses and else.
       val allTypes = checkedElse.map(getType(_).getOrElse(return expr)) match {
         case Some(t) => Set(clauseTypes:_*) + t
         case _ => Set(clauseTypes:_*)
       }
-      val unionType = NF.makeUnionType(toJavaSet(allTypes))
+      val typecaseType = normalize(analyzer.join(allTypes))
 
       // TODO: A nonexhaustive typecase is an error.
 
-      STypecase(SExprInfo(span, paren, Some(unionType)),
+      STypecase(SExprInfo(span, paren, Some(typecaseType)),
                 checkedExpr,
                 checkedClauses,
                 checkedElse)

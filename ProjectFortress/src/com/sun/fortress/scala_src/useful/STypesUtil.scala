@@ -2833,10 +2833,8 @@ object STypesUtil {
   })
 
   /**
-   * Does the given ast contain any AST nodes
-   * that should be removed after type checking?
-   *
-   * After type checking, the following nodes should be removed:
+   * Refuses the given ast, with the place of each, where it holds AST nodes
+   * that should be removed after type checking (TreeCheck):
    *     AmbiguousMultifixOpExpr
    *     ArrayType
    *     Juxt
@@ -2846,21 +2844,8 @@ object STypesUtil {
    *     _InferenceVarType
    */
   def assertAfterTypeChecking(ast: Node): Boolean = {
-    var result = false
-    // A type or an overloading that many nodes share, as a declaration's in each reference to its name, is
-    // looked through once.
-    val seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap[Any, java.lang.Boolean])
-    object outFinder extends Walker {
-      override def walk(node: Any) =
-        if (node.isInstanceOf[OutAfterTypeChecking])
-          result = true
-        else if ((node.isInstanceOf[Type] || node.isInstanceOf[Overloading]) && !seen.add(node)) node
-        // a grammar's templates are checked where they expand
-        else if (node.isInstanceOf[GrammarDecl]) node
-        else super.walk(node)
-    }
-    outFinder(ast)
-    result
+    com.sun.fortress.compiler.TreeCheck.refuseLeftNodes(ast)
+    false
   }
 
   val leftOxfordBracket = "[\\"

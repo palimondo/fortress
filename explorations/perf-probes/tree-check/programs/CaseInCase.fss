@@ -1,0 +1,14 @@
+(* A case in the arm of a case, and one as the condition of a case. *)
+component CaseInCase
+export Executable
+
+f(x: ZZ32): ZZ32 =
+  case x of
+    1 => case x + 1 of 2 => 10; else => 11 end
+    2 => 2
+    else => case (case x of 3 => 4; else => 5 end) of 4 => 12; else => 13 end
+  end
+
+run(): () = println(f(1) + 100 f(2) + 1000 f(3) + 10000 f(4))
+
+end
