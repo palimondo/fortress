@@ -1,0 +1,5 @@
+# A program whose own types have the names of run-time classes, compiled under the one library's selection, runs and passes its checks.
+tests=OneLibraryRunOwnTypeNames
+link
+run
+run_out_contains=PASS
