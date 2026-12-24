@@ -64,3 +64,15 @@
 {"id": "66cd0efe-aaa4", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/readers.json", "how": "read", "part": "part"}
 {"id": "08816ba3-460a", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/newest.py", "tree": "fortress-reading", "how": "read", "part": "300-306"}
 {"id": "904512c8-4059", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "read", "part": "last 4, filtered"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "041640365cc8", "how": "searched", "part": "68-68, filtered", "words": "annotation"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/coordinator/SKILL.md", "version": "02919127af00", "how": "searched", "part": "98-98 247-247 258-258 283-283 294-294 296-296 318-318, filtered", "words": "annotation"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5300dfc46bf7", "how": "searched", "part": "136-136 148-148, filtered", "words": "annotation"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "041640365cc8", "how": "searched", "part": "68-68, filtered", "words": "index"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/coordinator/SKILL.md", "version": "02919127af00", "how": "searched", "part": "98-98 247-247 258-258 283-283 294-294 296-296 318-318, filtered", "words": "index"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5300dfc46bf7", "how": "searched", "part": "136-136 148-148, filtered", "words": "index"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "041640365cc8", "how": "searched", "part": "68-68, filtered", "words": ".\\{60\\}\\bindex\\b.\\{50\\}"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/coordinator/SKILL.md", "version": "02919127af00", "how": "searched", "part": "98-98 247-247 258-258 283-283 294-294 296-296 318-318, filtered", "words": ".\\{60\\}\\bindex\\b.\\{50\\}"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5300dfc46bf7", "how": "searched", "part": "136-136 148-148, filtered", "words": ".\\{60\\}\\bindex\\b.\\{50\\}"}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/references/compiler.md", "version": "041640365cc8", "how": "searched", "part": "68-68, filtered", "words": "."}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/coordinator/SKILL.md", "version": "02919127af00", "how": "searched", "part": "98-98 247-247 258-258 283-283 294-294 296-296 318-318, filtered", "words": "."}
+{"id": "629e32a6-a1e4", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "5300dfc46bf7", "how": "searched", "part": "136-136 148-148, filtered", "words": "."}
