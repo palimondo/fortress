@@ -13,6 +13,11 @@ public class Respell {
     static java.lang.reflect.Method oldDemangle, oldDemangleSig;
     static String cls(String s) throws Exception { return s.startsWith("[") ? s : Naming.mangleFortressIdentifier(rewritten((String) oldDemangle.invoke(null, s))); }
     static String mem(String s) throws Exception { return s.startsWith("<") ? s : Naming.mangleMemberName(rewritten((String) oldDemangle.invoke(null, s))); }
+    /* The class loader spells a local variable's name once more when it stamps a class (MethodInstantiater.visitLocalVariable). */
+    static String local(String s) throws Exception {
+        String t = (String) oldDemangle.invoke(null, s);
+        return t.startsWith("\\") ? Naming.mangleMemberName(mem(t)) : mem(s);
+    }
     static String desc(String s) throws Exception { return Naming.mangleMethodSignature(rewritten((String) oldDemangleSig.invoke(null, s))); }
     /* -Dslash=true: the name of a generic function that holds a slash is escaped in memory (R-1636), C\u2699$\\=a\\|b\u27e6T\u27e7...
      * -Dsets=true: a set with a generic member no longer parts its members by a middle dot, nor writes a dot in them as a
@@ -103,7 +108,7 @@ public class Respell {
                     for (int c = in.readUnsignedShort(); c > 0; c--) {
                         String cn = (String) cp[in.readUnsignedShort()]; int cl = in.readInt();
                         if (!cn.equals("LocalVariableTable")) { in.skipBytes(cl); continue; }
-                        for (int r = in.readUnsignedShort(); r > 0; r--) { in.readUnsignedShort(); in.readUnsignedShort(); int v = in.readUnsignedShort(); if (use[v] == 0) use[v] = 3; use[in.readUnsignedShort()] = 2; in.readUnsignedShort(); }
+                        for (int r = in.readUnsignedShort(); r > 0; r--) { in.readUnsignedShort(); in.readUnsignedShort(); int v = in.readUnsignedShort(); if (use[v] == 0) use[v] = 4; use[in.readUnsignedShort()] = 2; in.readUnsignedShort(); }
                     }
                 }
             }
@@ -117,7 +122,7 @@ public class Respell {
             if (tag[k] != 1) { out.write(b, at[k], next - at[k]); continue; }
             String s = (String) cp[k];
             out.writeByte(1);
-            out.writeUTF(use[k] == 1 ? cls(s) : use[k] == 2 ? desc(s) : use[k] == 3 ? mem(s) : rewritten(s));
+            out.writeUTF(use[k] == 1 ? cls(s) : use[k] == 2 ? desc(s) : use[k] == 3 ? mem(s) : use[k] == 4 ? local(s) : rewritten(s));
         }
         out.write(b, end, b.length - end);
         return o.toByteArray();

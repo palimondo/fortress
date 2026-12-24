@@ -119,7 +119,7 @@ index c33ab2cd7a..e87a2659dd 100644
          name = Naming.mangleMemberName(TWEAK_ERASED_UNIONS ? name + erasedContent: name); // Need to mangle somehow if NOT ERASED
          if (TRACE_METHODS) {
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
-index 279e2ea56a..b57de4e551 100644
+index 3ab30507d9..faefa21b31 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
 @@ -82,7 +82,6 @@ public class ManglingMethodVisitor extends MethodVisitor {
@@ -681,8 +681,28 @@ index 036119defe..a05c93ac8a 100644
              assertEquals("a descriptor's class: " + spelled, spelled.endsWith("$RTTIc"), n.isDescriptorClass());
          }
      }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 7ed8aab9d9..d4a139aa4b 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -587,7 +587,6 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         FieldVisitor fv;
+         MethodVisitor mv;
+         String superClass = ABSTRACT_+ft; // ft is assumed to begin with "Arrow"
+-        name = api.replace(".", "/") + '$' + suffix;
+         final String final_name = name;
+ 
+         //String desc = Naming.internalToDesc(name);
+@@ -630,7 +629,6 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         // What if staticClass is compiler builtin?  How do we know?
+         if (staticClass == null)
+             staticClass = api;
+-        staticClass = staticClass.replace(".","/");
+ 
+         if (LOG_LOADS)
+             System.err.println(name + ".apply" + sig + " concrete\nparams = " + sp);
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
-index d24a6d640c..f1963dbe60 100644
+index d24a6d640c..122f7af927 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
 @@ -403,11 +403,12 @@ public class Naming {
@@ -700,7 +720,19 @@ index d24a6d640c..f1963dbe60 100644
  
      private static final String SF_FIRST_ESCAPES = SF_ESCAPES + "=";
  
-@@ -778,7 +779,7 @@ public class Naming {
+@@ -735,7 +736,10 @@ public class Naming {
+     public static String mangleFortressFileName(String s) {
+         if (s == null)
+             return null;
+-        return mangleOrNotFortressIdentifier(s, true, "$/;.");
++        // The extension stays.
++        int dot = s.lastIndexOf('.');
++        return dot <= s.lastIndexOf(RIGHT_OXFORD_CHAR) ? CompactSpelling.encodeClass(s)
++            : CompactSpelling.encodeClass(s.substring(0, dot)) + s.substring(dot);
+     }
+ 
+     /**
+@@ -778,7 +782,7 @@ public class Naming {
          // Special case of <init> and <clinit>
          if (pointyDelimitedInitMethod(s))
              return s;
@@ -709,7 +741,7 @@ index d24a6d640c..f1963dbe60 100644
      }
  
      public static String demangleFortressIdentifier(String s) {
-@@ -805,47 +806,25 @@ public class Naming {
+@@ -805,47 +809,25 @@ public class Naming {
  
  
      private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot) {
@@ -766,7 +798,7 @@ index d24a6d640c..f1963dbe60 100644
      /**
           * Convert a string identifier into something that will be legal in a
           * JVM.
-@@ -913,6 +892,8 @@ public class Naming {
+@@ -913,6 +895,8 @@ public class Naming {
              mangledString = mangledString.replace("$", "\\%");
              mangledString = mangledString.replace("<", "\\^");
              mangledString = mangledString.replace(">", "\\_");
@@ -794,3 +826,48 @@ index 8f2194c8d2..597ba0d4bd 100644
             
          }
        
+diff --git a/explorations/coordinator/tools/link-check/HandMade.java b/explorations/coordinator/tools/link-check/HandMade.java
+index 044677c2bf..ed19cd56c8 100644
+--- a/explorations/coordinator/tools/link-check/HandMade.java
++++ b/explorations/coordinator/tools/link-check/HandMade.java
+@@ -41,7 +41,7 @@ public class HandMade implements Opcodes {
+         jar = new ZipOutputStream(new FileOutputStream(new File(folder, "T.jar")));
+         final int INSTANCE = ACC_PUBLIC, STATIC = ACC_PUBLIC | ACC_STATIC, ABSTRACT = ACC_PUBLIC | ACC_ABSTRACT;
+ 
+-        // T$Helper, whose method and field T uses; T$Shape, an interface; T$Box⟦⟧, a template in one static parameter X.
++        // T$Helper, whose method and field T uses; T$Shape, an interface; T$Box{}, a template in one static parameter X.
+         ClassWriter h = open(ACC_PUBLIC, "T$Helper", "java/lang/Object");
+         if (mended || !fault.equals("NO METHOD"))
+             method(h, fault.equals("NOT ALLOWED") && !mended ? ACC_PRIVATE | ACC_STATIC : fault.equals("WRONG CALL") && !mended ? INSTANCE : STATIC, "help", "()V", m -> m.visitInsn(RETURN));
+@@ -55,13 +55,13 @@ public class HandMade implements Opcodes {
+         ClassWriter s = open(ACC_PUBLIC, "T$Square", "java/lang/Object", "T$Shape");
+         if (mended || !fault.equals("NO BODY")) method(s, INSTANCE, "area", "()I", m -> { m.visitInsn(ICONST_1); m.visitInsn(IRETURN); });
+         close(s, "T$Square");
+-        ClassWriter b = open(ACC_PUBLIC, "T$Box\u27e6X\u27e7", "java/lang/Object");
++        ClassWriter b = open(ACC_PUBLIC, "T$Box{X}", "java/lang/Object");
+         method(b, STATIC, "of", "(LX;)LX;", m -> {
+             m.visitVarInsn(ALOAD, 0);
+             m.visitTypeInsn(CHECKCAST, "X");                                // the parameter, no class
+             m.visitInsn(ARETURN);
+         });
+-        close(b, "T$Box\u27e6\u27e7");
++        close(b, "T$Box{}");
+ 
+         ClassWriter t = open(ACC_PUBLIC, "T", "java/lang/Object");
+         method(t, STATIC, "run", "()V", m -> {
+@@ -70,13 +70,13 @@ public class HandMade implements Opcodes {
+             m.visitInsn(POP);
+             // an instance that the class loader would make: not checked, and no finding
+             m.visitInsn(ACONST_NULL);
+-            m.visitTypeInsn(CHECKCAST, "T$Box\u27e6T\u27e7");
++            m.visitTypeInsn(CHECKCAST, "T$Box{T}");
+             m.visitInsn(POP);
+             if (fault.equals("NO CLASS") && !mended) {
+                 m.visitTypeInsn(NEW, "T$Gone");
+                 m.visitInsn(POP);
+                 m.visitInsn(ACONST_NULL);
+-                m.visitTypeInsn(CHECKCAST, "T$Crate\u27e6T\u27e7");         // an instance of a template that is not there
++                m.visitTypeInsn(CHECKCAST, "T$Crate{T}");         // an instance of a template that is not there
+                 m.visitInsn(POP);
+             }
+             if (fault.equals("PAWN") && !mended) {                          // the abstract method with the pawn, called

@@ -65,6 +65,43 @@ index 3ee5878857..136f3e8f7a 100644
 -tests=XXXGenericOperatorSlash
 +tests=GenericOperatorSlash
  link
+diff --git a/ProjectFortress/compiler_tests/OprInstancesApart.fss b/ProjectFortress/compiler_tests/OprInstancesApart.fss
+new file mode 100644
+index 0000000000..b1442fb45b
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/OprInstancesApart.fss
+@@ -0,0 +1,20 @@
++(* Two instances of an object at different operators are different types at run time: a generic declaration that takes a box and a value of the box's type runs at the box's own instance alone (trait-parameters.tex, section "Operator Parameters"; overloading.tex, section "Overloading Resolution"). *)
++component OprInstancesApart
++export Executable
++
++object Op[\opr ODOT\]() end
++object Box[\T extends Object\](v: T) end
++
++pick[\T extends Object\](b: Box[\T\], x: T): String = "its own"
++pick(b: Object, x: Object): String = "other"
++
++run(): () = do
++  b: Object = Box[\Op[\+\]\](Op[\+\]())
++  same: Object = Op[\+\]()
++  apart: Object = Op[\-\]()
++  println("REACHED")
++  assert(pick(b, same), "its own", "a box at Op[\\+\\] beside an Op[\\+\\]")
++  assert(pick(b, apart), "other", "a box at Op[\\+\\] beside an Op[\\-\\]")
++  println("PASS")
++end
++end
+diff --git a/ProjectFortress/compiler_tests/OprInstancesApart.test b/ProjectFortress/compiler_tests/OprInstancesApart.test
+new file mode 100644
+index 0000000000..ed84828cf8
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/OprInstancesApart.test
+@@ -0,0 +1,5 @@
++# A generic declaration dispatched at an object's instance at an operator, whose run-time type descriptor names the instance's class.
++tests=OprInstancesApart
++link
++run
++run_out_contains=PASS
 diff --git a/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test b/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test
 deleted file mode 100644
 index 3e49dfce90..0000000000
@@ -75,6 +112,23 @@ index 3e49dfce90..0000000000
 -tests=XXXGenericOperatorSlash
 -run
 -run_out_does_not_contain=REACHED
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
+index 279e2ea56a..3ab30507d9 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingMethodVisitor.java
+@@ -149,11 +149,7 @@ public class ManglingMethodVisitor extends MethodVisitor {
+     @Override
+     public void visitLdcInsn(Object cst) {
+         if (cst instanceof Type) {
+-            Type type = (Type) cst;
+-            String desc = type.getDescriptor();
+-            // this fails because Asm Type.getType fails for generic types
+-            // desc = Naming.mangleFortressDescriptor(desc);
+-            cst = Type.getType(desc);
++            cst = Type.getType(Naming.mangleFortressDescriptor(((Type) cst).getDescriptor()));
+         }
+         super.visitLdcInsn(cst);
+     }
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
 index 9cdb2a1c59..23c68c9bcb 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
@@ -111,7 +165,7 @@ index c62ff7c01c..92c45d4e64 100644
  
      @Override
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
-index ec736e2139..48d4a16848 100644
+index ec736e2139..9fd45a9ac0 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
 @@ -29,11 +29,14 @@ import com.sun.fortress.useful.Useful;
@@ -130,7 +184,15 @@ index ec736e2139..48d4a16848 100644
          this.icl = icl;
      }
  
-@@ -294,7 +297,7 @@ public class MethodInstantiater extends MethodVisitor {
+@@ -182,6 +185,7 @@ public class MethodInstantiater extends MethodVisitor {
+     }
+ 
+     public void visitLdcInsn(Object cst) {
++        if (cst instanceof Type) cst = Type.getType(xlation.getFieldDesc(((Type) cst).getDescriptor()));
+         mv.visitLdcInsn(cst);
+     }
+ 
+@@ -294,7 +298,7 @@ public class MethodInstantiater extends MethodVisitor {
                      }
                  }
              }
