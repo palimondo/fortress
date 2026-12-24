@@ -265,6 +265,8 @@ tests/OverloadZZ32BesideUserTraitWalk.fss	one
 tests/OverloadedGenericValueBoundWalk.fss	one
 tests/OverrideAfterWhereBoundWalk.fss	one
 tests/OverrideInTraitWalk.fss	one
+tests/OverrideReturnTypeGenericRefused.fss	one
+tests/OverrideReturnTypeRefused.fss	one
 tests/OverrideSetterBesideGetter.fss	one
 tests/OverrideSetterOverGetterRefused.fss	one
 tests/OwnFunctionNamedLikeCoercionIsNoCoercionWalk.fss	one

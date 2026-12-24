@@ -879,7 +879,9 @@ public class Constructor extends NonPrimitive {
      * counted, that is a strict subtype of its own, a subtype
      * (overriddenBy) and not equal (sameParameterTypes): "It is a
      * static error if a declaration with the modifier override does not
-     * override any inherited declaration."  A generic declaration of own is
+     * override any inherited declaration."  Refuses one whose return type is
+     * no subtype of that of a declaration it overrides too
+     * (checkOverridingReturnType).  A generic declaration of own is
      * not checked, nor is one that an inheritable declaration of its name and
      * self parameter position, generic or with parameter types walk cannot
      * read, may be overridden by.  When owner is an instance of a declaration
@@ -900,12 +902,11 @@ public class Constructor extends NonPrimitive {
             boolean overrides = false;
             for (MethodClosure m : inheritable) {
                 if (m.selfParameterIndex != o.selfParameterIndex || !m.asMethodName().equals(o.asMethodName())) continue;
-                if (m instanceof GenericMethod || unreadable(m) || unreadable(o) ||
-                    overriddenBy(m, Collections.singletonList(o)) && (instance || !sameParameterTypes(m, o)) ||
-                    boundsUnread && symbolicDomain(m) && !sameParameterTypes(m, o)) {
+                if (m instanceof GenericMethod || unreadable(m) || unreadable(o)) overrides = true;
+                else if (overriddenBy(m, Collections.singletonList(o)) && (instance || !sameParameterTypes(m, o))) {
                     overrides = true;
-                    break;
-                }
+                    checkOverridingReturnType(owner, o, m, boundsUnread);
+                } else if (boundsUnread && symbolicDomain(m) && !sameParameterTypes(m, o)) overrides = true;
             }
             if (!overrides) error(o.getAt(), errorMsg("Invalid override of ",
                                                       o.asMethodName(),
@@ -915,6 +916,30 @@ public class Constructor extends NonPrimitive {
                                                       o,
                                                       " has the modifier override and does not override any inherited declaration"));
         }
+    }
+
+    /**
+     * Refuses the declaration o of owner, which overrides m, where its return
+     * type is no subtype of m's: "The return type of the overriding
+     * declaration must be subtype of that of the overridden declaration to
+     * preserve type safety."  Not read where either writes no return type, its
+     * body having no type here, nor where one mentions a static parameter of
+     * owner and owner's may have bounds that walk does not read (boundsUnread).
+     */
+    private static void checkOverridingReturnType(FTraitOrObject owner, MethodClosure o, MethodClosure m,
+                                                  boolean boundsUnread) {
+        if (!OverloadedFunction.writesReturnType(o) || !OverloadedFunction.writesReturnType(m)) return;
+        FType ro = o.getRange();
+        FType rm = m.getRange();
+        if (ro.subtypeOf(rm) || boundsUnread && (ro.isSymbolic() || rm.isSymbolic())) return;
+        error(o.getAt(), errorMsg("Invalid override of ",
+                                  o.asMethodName(),
+                                  " in ",
+                                  owner.getName(),
+                                  ": the return type of the overriding declaration ",
+                                  o,
+                                  " should be a subtype of the return type of the declaration it overrides ",
+                                  m));
     }
 
     /**

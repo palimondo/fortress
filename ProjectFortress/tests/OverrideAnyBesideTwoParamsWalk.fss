@@ -37,6 +37,13 @@ trait Mid extends T
 end
 object Later extends Mid end
 
+trait Pairing[\X extends Object\]
+  first(a: X, b: X): X = a
+end
+object Kept[\Y extends Object\](y: Y) extends Pairing[\Y\]
+  override first(x: Any): Y = y
+end
+
 run(): () = do
     n: ZZ32 = 3
     t: T = O
@@ -52,6 +59,8 @@ run(): () = do
     assert(O.pair(n, n), "O", "an override of one pair parameter over two parameters")
     assert(Later.m(n, n), "Mid", "an override that the object inherits")
     assert(Later.three(n, "s", n), "Mid", "an inherited override defines the abstract method")
+    k: Pairing[\ZZ32\] = Kept[\ZZ32\](4)
+    assert(k.first(n, n), 4, "a generic object's override, whose return type is the overridden method's static parameter")
   end
 
 end
