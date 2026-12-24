@@ -9397,50 +9397,51 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /**
-     * @param arg
+     * Puts the argument arg of the call x on the stack in the form that the callee's domain
+     * domain_type gives it (NamingCzar.jvmSignatureFor): nothing at the domain (), the tuple's
+     * elements at a tuple type, and one value at any other type, also a tuple or () at Any.
      */
     private void evalArg(ASTNode x, Type domain_type, Expr arg) {
         if (domain_type instanceof TupleType && ((TupleType) domain_type).getVarargs().isSome()) {
             evalVarargsArgs(x, (TupleType) domain_type, arg, callArgList(arg));
             return;
         }
-        if (arg instanceof VoidLiteralExpr) {
-            paramCount = 0;
-        } else if (arg instanceof TupleExpr) {
-            TupleExpr targ = (TupleExpr) arg;
-            Type arg_t = domain_type; // arg.getInfo().getExprType().unwrap();
-            if (NamingCzar.spreadsTuple(arg_t, Flatten.Role.PARAMETERS)) {
-                TupleType arg_tt = (TupleType) arg_t;
-                List<Type> arg_tts = arg_tt.getElements();
-                List<Expr> exprs = targ.getExprs();
-                int l = arg_tts.size();
-                
-                if (l > 1 && l == exprs.size() && pa.worthParallelizing(targ)) {
-                    // The arguments run as a tuple's elements do, each after
-                    // the first in a task, where the analyzer judges the
-                    // argument tuple worth it.
-                    forExprsParallel(exprs, arg_tt, null);
-                } else {
-                    for (int i = 0; i < l; i++) {
-                        Expr expr = exprs.get(i);
-                        Type t = arg_tts.get(i);
-                        receiveAt(expr, t);
-                        expr.accept(this);
-
-                        conditionallyCastParameter(expr, t);
-                    }
-                }
-                
-                paramCount = l;
-            } else {
-                // Passed to Any, probably.
+        if (NodeUtil.isVoidType(domain_type)) {
+            if (!(arg instanceof VoidLiteralExpr)) {
+                arg.accept(this);
+                mv.visitInsn(POP);
             }
+            paramCount = 0;
+        } else if (arg instanceof TupleExpr && NamingCzar.spreadsTuple(domain_type, Flatten.Role.PARAMETERS)) {
+            TupleExpr targ = (TupleExpr) arg;
+            TupleType arg_tt = (TupleType) domain_type;
+            List<Type> arg_tts = arg_tt.getElements();
+            List<Expr> exprs = targ.getExprs();
+            int l = arg_tts.size();
+            
+            if (l > 1 && l == exprs.size() && pa.worthParallelizing(targ)) {
+                // The arguments run as a tuple's elements do, each after
+                // the first in a task, where the analyzer judges the
+                // argument tuple worth it.
+                forExprsParallel(exprs, arg_tt, null);
+            } else {
+                for (int i = 0; i < l; i++) {
+                    Expr expr = exprs.get(i);
+                    Type t = arg_tts.get(i);
+                    receiveAt(expr, t);
+                    expr.accept(this);
+
+                    conditionallyCastParameter(expr, t);
+                }
+            }
+            
+            paramCount = l;
         } else {
             paramCount = 1; // for now; need to dissect tuple and do more.
-            // Type arg_t = domain_type;
             // Has to be the expr type so that we extract the pieces using the right methods.
             Type arg_t = arg.getInfo().getExprType().unwrap();
-            if (NamingCzar.spreadsTuple(arg_t, Flatten.Role.PARAMETERS)) {
+            if (NamingCzar.spreadsTuple(domain_type, Flatten.Role.PARAMETERS) &&
+                NamingCzar.spreadsTuple(arg_t, Flatten.Role.PARAMETERS)) {
                 TupleType arg_tt = (TupleType) arg_t;
                 List<Type> arg_tts = arg_tt.getElements();
                 // First eval the tuple-typed expr.

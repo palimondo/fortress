@@ -1,0 +1,13 @@
+(* Under the one library's selection, println, whose parameter has the type Any, prints a pair out of a list, a pair in a variable and a pair written as its argument. *)
+component OneLibraryPrintPairArgument
+import List.{...}
+export Executable
+
+run(): () = do
+  println(<|(1, 2), (3, 4)|>[1])
+  p = (5, 6)
+  println(p)
+  println((7, 8))
+end
+
+end
