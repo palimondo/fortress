@@ -12,10 +12,10 @@ The curator, 2026-12-24: send a push notification (the PushNotification tool) wh
 |---|---|---|---|---|
 | `probe/entry` | probe 1; 2, 3, design of 9 | running since 13:50 UTC; pieces 2 and 3 committed and pushed (14:32, 15:44), the design of 9 is open | | |
 | `probe/class-plan` | probe 2; design of 10 | running since 13:50 UTC; the comparing patch pushed, main merged; the design is open | | |
-| `probe/native-node` | probe 5; 7, design of 16 | running since 13:50 UTC; piece 7 committed 15:23, main merged, its proof runs | | |
+| `probe/native-node` | probe 5; 7, design of 16 | **ready to merge**, 17:50 UTC, at `29218222d`, holds main's `edd573470` | Piece 7 whole: a native operation is a tree node, one table and one rule for its types, `BuiltinPrimitiveRewriter` and the copies gone; class files unchanged. Closes R-865, R-884, R-885, R-886, R-849, R-883, half of R-877. Piece 16 as a design, its core tried in a scratch build. Its report: section 2 for the rung, 8 for the record | One sentence of P-58 is out of date (the inner step): tell the curator. One draft row (`import java` with a boxed Java class). For piece 16: a program's own binding at `Char` to a helper that gives any int is no longer range-checked; the curator should see that before the rung lands |
 | `probe/tree-check` | probe 6; the check that counts, the causes for 13 | running since 13:50 UTC; piece 6 committed 15:42, main merged, the final count runs | | |
 | `probe/place-and-form` | probe 4; design of 14 | waiting for `probe/entry` | | |
-| `probe/one-evaluator` | 4 | waiting for a lane | | |
+| `probe/one-evaluator` | 4 | running since 17:52 UTC, cut from `edd573470` |  |  |
 | `probe/runtime-alone` | 5 | waiting for a lane | | |
 | `probe/all-errors` | 1 | waiting for a lane | | |
 | `probe/class-check-gate` | the class check in the gate | waiting for a lane | | |
