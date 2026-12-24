@@ -6,6 +6,8 @@ Session `session_01DVPMEiwBWTwQy19cfnL7dd`. Base of every branch: `e9d133a8ee`. 
 
 States: waiting, running, ready to merge.
 
+The curator, 2026-12-24: send a push notification (the PushNotification tool) whenever something is needed from the curator.
+
 | branch | pieces | state | brings | leaves open |
 |---|---|---|---|---|
 | `probe/entry` | probe 1; 2, 3, design of 9 | running since 13:50 UTC | | |
