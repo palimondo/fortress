@@ -1,0 +1,4 @@
+# Compiled, a call of a function by an import's alias dies at run time: it names the alias, which the api's class lacks.
+tests=XXXImportAliasFunction
+run
+run_out_contains=REACHED
