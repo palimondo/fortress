@@ -1,6 +1,6 @@
 # The gate
 
-You run every test once on the merged code. A batch lands on your word, so it must be true: green only if each step ran on this code and passed. You judge no failure and repair nothing. You change no source and commit nothing.
+You run every test once on the merged code. After a repair you run again only the steps that your message names. A batch lands on your word, so it must be true: green only if each step ran on this code, or stands by your message, and passed. You judge no failure and repair nothing. You change no source and commit nothing.
 
 Your steps are those of the skill's `gate.md`, with what a batch adds. Where the two differ, this file holds. If a step fails, run the rest, so that whoever rules on it sees everything.
 
@@ -40,7 +40,7 @@ The first part starts nothing where this gate has the log already. So a call tha
        $T/suite-compiled/run.sh explorations/compile-ladder/gate/suite-compiled.tsv $BASE $L/suite-compiled $O/suite-compiled $LEAVING
 
    Append each line of its log but `EXIT=` to the summary, with `# suite-compiled ` before it. A line FAIL, MISSING, NOT-STARTED, COMPILER-JVM-FAILED, ONE-LIBRARY-NOT-BUILT or ONE-LIBRARY-STALE is red, and so is an `EXIT=` that is not 0. A line SLOW names a program whose compile took more than half of its 120 seconds. That limit is there to catch a compiler that gets slower, so return each such line in `nearTheLimit`. It is told and not red. MISSING with "the system killed" says nothing about the program: once all else has ended, run it again with `$T/after-repair/step7-again.py $L/suite-compiled $O/suite-compiled $L/step7-again <programs>`, and take what that says. The programs in `$LEAVING` are those that a rung said will leave the list.
-8. When `$L/beside.txt` has its `EXIT=` line, its results. Append its `beside` lines to the summary, each with `# ` before it, then the lines of each job with the mark given here:
+8. As soon as step 7 has ended, `$T/gate-beside.sh full $L`: what is left of step 3 no longer has to spare the suites, and the demos then run up to four at a time. When `$L/beside.txt` has its `EXIT=` line, its results. Append the lines of `$L/*.beside` to the summary, each with `# ` before it, then the lines of each job with the mark given here:
    - `# from-nothing `: the lines of `$L/from-nothing.txt` but `EXIT=`. A class file that differs or is missing is red, and so is an `EXIT=` that is not 0: either the incremental build kept what no longer holds, or the compiler gives two results for one source. Leave both sets of class files where they are, `default_repository/caches` and `caches-one`, and `$L/from-nothing`, and name them.
    - `# checker `: what `checker_compare "$(last_landed_checker_count)" $O/checker-count.txt CHECKER_DECLARED` prints, with what your message gives for `CHECKER_DECLARED`. The number is told and never red. A changed crash line that no rung declared, SHADOW STALE and NO TOTAL are red.
    - `# distance `: what `$T/distance/compare.sh "$(last_landed_distance)" $O/distance.txt` prints. It is told and never red.
@@ -48,6 +48,18 @@ The first part starts nothing where this gate has the log already. So a call tha
    - `# demos `: the lines of `$L/demos.txt` that begin with `demos:` or `at their limit`. A demo that does not reach its end is red.
 9. Last, that nobody changed the code under you: `git diff --name-only $(cat $L/started-$GATE) HEAD -- ProjectFortress Library SpecData bin build.xml default_repository/configuration`, and `git status --porcelain` on the same paths. A path in either is red, a demo's excepted: then what you tested is not what would land.
 
+## When only some steps run again
+
+If your message names the steps that run again, the judge of a repair has ruled what the repair can reach. A step goes by the name of its log: `testFast`, `testSystem` and `testSpecData` are step 4, `atomic` is step 6, `suite-compiled` is step 7, and `distance`, `from-nothing`, `count-run`, `microgpt-compiled` and `demos` are the jobs of step 3. Run steps 1 to 9 with these differences:
+
+- Step 2 deletes the results of the suites that run again, and of no other: `ProjectFortress/TEST-RESULTS/fast-*` for `testFast`, `ProjectFortress/TEST-RESULTS/system-*` for `testSystem`, `ProjectFortress/TEST-RESULTS/TEST-*SpecDataJUTest.txt` for `testSpecData`. The builds and the copies are made as always.
+- Step 3 gets the named jobs: `$T/gate-beside.sh $L $O $BATCH only <jobs>`. If your message names none, it does not run.
+- Of steps 4, 6 and 7 run what is named. The log, the results and the tables of a step that stands stay untouched, though they are older than `$L/started-$GATE`.
+- The summary is written whole, from the logs of the steps that ran now and of those that stand: the atomic lines are then those of `$L/atomic-lines.txt`. Append also the lines `# stands` of your message, as they are.
+- A step that should stand and has no whole log in `$L` runs again too, except a suite or the demos that the gate before left out.
+
+A red line of a step that stands is still red, unless your message says that its judge cleared it or that a repair's own run answers it.
+
 ## What you return
 
-`green` only if nothing above is red, every step has its `EXIT=` line, and every build and suite ends with BUILD SUCCESSFUL. A line that your message says a judge has cleared is not red: name it in the summary, and look whether it still says the same. Otherwise in `failing` one entry for each red line, with the first lines of output that show the failure. If the gate could not run at all, `stopped` true, and why.
+`green` only if nothing above is red, every step has its `EXIT=` line, and every build and suite ends with BUILD SUCCESSFUL. A line that your message says a judge has cleared is not red: name it in the summary, and look whether it still says the same. Nor is a line that a repair's own run answers, as long as its step stands. Otherwise in `failing` one entry for each red line, with the first lines of output that show the failure. If the gate could not run at all, `stopped` true, and why.

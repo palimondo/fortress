@@ -313,6 +313,8 @@ explorations/coordinator/review-queue.md:734:value of an atomic expression, wait
 
 ## Left for the coordinator
 
+**This landing's work on the record covers three runs.** Climb batches 43 (`c6a052e766`) and 44 had none of their own. Beside this record, what they left stands in `climb-batch-43/RECORD.md` and `climb-batch-44/RECORD.md`, each in its sections "The items for the curator" and "Left for the coordinator", and in `reviews/batch-43-review.md` and `reviews/batch-44-review.md`, with the skills' false sentences that these name. The base of the three is `a45ec22ded`.
+
 From `coordinator/CLIMB-BATCH-44.md`, "After the landings", what no stage of this run does:
 
 - `process-engineering/record-growth/rungs.csv`: the phases of the ten rungs.
