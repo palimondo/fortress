@@ -111,19 +111,21 @@ public class CodeGenClassWriter extends ManglingClassWriter {
         super.visit(version, access, name, signature, superName, interfaces);
     }
 
-    public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
-        name = Naming.mangleMemberName(name);
-        signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleMethodSignature(desc);
+    /* A template keeps the type, which can name a static parameter: stamping erases it, with the static arguments in it. */
+    @Override
+    protected boolean erases() {
+        return className == null || !className.contains(Naming.LEFT_OXFORD);
+    }
 
-        return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
-                                        visitNoMangleMethod(access, name, desc, signature, exceptions));
+    public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+        return visitCGMethod(access, name, desc, signature, exceptions);
     }
 
     public CodeGenMethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
-        name = Naming.mangleMemberName(name);
+        StringBuilder erased = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleMethodSignature(desc);
+        desc = Naming.mangleMethodSignature(desc, erased, erases());
+        name = Naming.mangleMemberName(Naming.pointyDelimitedInitMethod(name) ? name : name + erased);
 
         return new CodeGenMethodVisitor(access, name, desc, signature, exceptions,
                                         visitNoMangleMethod(access, name, desc, signature, exceptions));
@@ -143,7 +145,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
             MethodNode bridge = new MethodNode(Opcodes.ASM9, access, name, desc, signature, exceptions);
             bridges.add(bridge);
             return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(bridge, new Textifier()) : bridge,
-                                             access, name, desc);
+                                             access, name, desc, erases());
         }
         written.add(name + desc);
         return super.visitNoMangleMethod(access, name, desc, signature, exceptions);

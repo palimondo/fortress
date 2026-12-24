@@ -1,0 +1,25 @@
+(* An overloaded function's name bound to a variable that a function expression or a local function captures, or to a top-level variable, is the overloaded function: a call runs its most specific applicable declaration. *)
+component OverloadedFnValueCaptured
+export Executable
+
+hh(x: ZZ32): ZZ32 = 1
+hh(x: Any): ZZ32 = 2
+
+topH = hh
+
+run(): () = do
+    z: ZZ32 = 5
+    f = hh
+    println("REACHED")
+    c = fn (y: ZZ32): ZZ32 => f(y)
+    assert(c(z), 1, "a closure that captures f, applied to a ZZ32")
+    d = fn (y: ZZ32): ZZ32 => f("s") + y
+    assert(d(z), 7, "a closure that captures f and applies it to a String")
+    local(y: ZZ32): ZZ32 = f(y)
+    assert(local(z), 1, "a local function that captures f")
+    assert(topH(z), 1, "a top-level variable, applied to a ZZ32")
+    assert(topH("s"), 2, "a top-level variable, applied to a String")
+    println("PASS")
+  end
+
+end

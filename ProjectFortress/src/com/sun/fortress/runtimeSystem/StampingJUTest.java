@@ -44,6 +44,9 @@ public class StampingJUTest extends TestCase implements Opcodes {
     /* The static parameters of the template: a type T, a size n and an operator OP. */
     private static final String BOX = at("Shelf$Box", "T", "n", "OP");
 
+    /* A union of two types, one of them the static parameter. */
+    private static final String EITHER = at(Naming.UNION, "T", READER);
+
     private static Naming.XlationData parameters(String tag) {
         Naming.XlationData data = new Naming.XlationData(tag);
         data.addKindAndNameToStaticParams(Naming.XL_TYPE, "T");
@@ -64,9 +67,13 @@ public class StampingJUTest extends TestCase implements Opcodes {
         mv.visitEnd();
     }
 
-    /* The template's class file, as the code generator writes one: names with their static parameters, mangled. */
+    /* The template's class file, as the code generator writes one: names with their static parameters, mangled, and unions as they are. */
     private static byte[] template() {
-        ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
+        ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES) {
+            @Override protected boolean erases() {
+                return false;
+            }
+        };
         cw.visit(V25, ACC_PUBLIC + ACC_SUPER, BOX, null, OBJECT, new String[] { at("Shelf$Holder", "T") });
         cw.visitField(ACC_PUBLIC, "held", desc("T"), null, null).visitEnd();
 
@@ -83,6 +90,12 @@ public class StampingJUTest extends TestCase implements Opcodes {
         call(mv, INVOKEINTERFACE, atOperator("OP") + Naming.RTTI_INTERFACE_SUFFIX, "at", "()" + desc(OBJECT));
         call(mv, INVOKEINTERFACE, atOperator("OP") + Naming.RTTI_CLASS_SUFFIX, "at", "()" + desc(OBJECT));
         end(mv, RETURN);
+
+        mv = cw.visitMethod(ACC_PUBLIC, "either", "()" + desc(EITHER), null, null);
+        mv.visitCode();
+        mv.visitVarInsn(ALOAD, 0);
+        mv.visitMethodInsn(INVOKEVIRTUAL, BOX, "either", "()" + desc(EITHER), false);
+        end(mv, ARETURN);
 
         mv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, "size", "()" + desc(OBJECT), null, null);
         mv.visitCode();
@@ -175,6 +188,14 @@ public class StampingJUTest extends TestCase implements Opcodes {
                                    "virtual " + atOperator("+") + Naming.RTTI_CLASS_SUFFIX + ".at"),
                      code(stamped(BOOK, "3", "+"), "calls"));
         assertEquals("interface " + READER + ".title", code(stamped(READER, "3", "+"), "calls").get(2));
+    }
+
+    public void testAUnionIsErasedAtItsArguments() {
+        ClassNode c = stamped(BOOK, "3", "+");
+        String either = "either" + at(Naming.UNION, BOOK, READER);
+        assertEquals("()" + desc(OBJECT), method(c, either).desc);
+        assertEquals("the call names the method as its declaration does",
+                     Arrays.asList("virtual " + at("Shelf$Box", BOOK, "3", "+") + "." + method(c, either).name), code(c, either));
     }
 
     public void testTheSizeAndTheDescriptor() {

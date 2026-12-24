@@ -919,7 +919,7 @@ public class Naming {
             String s, int start, int i, boolean mangleOrNot, StringBuilder erasedContent, boolean erase_UI) {
         if (i - start > 0) {
             s = s.substring(start, i);
-            if (erase_UI && s.startsWith(UNION_OX)) {
+            if (erase_UI && (s.startsWith(UNION_OX) || s.startsWith(INTERSECTION_OX))) {
                     erasedContent.append(s);
                     s = ERASED_UNION_TYPE;
                     sb.append(s);
