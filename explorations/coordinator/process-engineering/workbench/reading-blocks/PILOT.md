@@ -6,7 +6,7 @@
 
 - **The reader for the whole:** the middle one at medium effort, a stretch of 30,000 to 45,000 characters at a time, one question about the talk. What needs only the points comes after it, in small questions of their own.
 - **The price for the whole:** 95 to 105 dollars for that reading and about 45 for the later questions, so some 145 at list price. With eight sessions at once it takes about four hours, with 24 about one and a half. 24 were never tried.
-- **The proof has not passed.** By the plan the wide reading doesn't start. Query 3 passed. Query 1 found 11 of 19 gaps where 17 were asked. Query 4 got two of its three cases.
+- **The proof has not passed.** By the plan the wide reading doesn't start. Query 1 found 11 of 19 gaps where 17 were asked. Query 4 got two of its three cases. For query 3 the script brought five of the six things; the agent that should name them was not run.
 - **None of the misses came from the reading of the talk.** Each lay in a step over the marks, which costs little and can be repeated: a rule of the script, the question about repetitions, the topics, the closings.
 - **The cap was passed:** 17.32 dollars instead of 17. The closings cost 1.21 where I had reckoned 0.40. I stopped there. 0.45 of the sum are my estimate for sessions that I had stopped before they told their price.
 
@@ -95,7 +95,7 @@ The middle reader marked six stretches, 275,000 characters, 1,067 points.
 - *24 December:* 17 of the 22 points without a right place. Two of the other five were proposals and offers without an answer, one was a matter of the record alone. One of the 17 shows as done and isn't: the page with "the few questions only you can answer" that was never made.
 - The list is long: 271 lines for that morning, 105 of them unfinished.
 
-**Query 3, a worker's context: passed as far as it was tried.** The script gives 91 points of the curator's on the workbench until 11:20, in 12,000 characters. They hold five of the six things that the second version lacked: the layers, what was in hand, the topic map, the memory, the open work. The spiral stands under another topic. Whether an agent then names them wasn't tried, since the cap was reached.
+**Query 3, a worker's context: only half tried.** The script gives 91 points of the curator's on the workbench until 11:20, in 12,000 characters. They hold five of the six things that the second version lacked: the layers, what was in hand, the topic map, the memory, the open work. The spiral stands under another topic. Whether an agent then names them wasn't tried, since the cap was reached.
 
 **Query 4, what a yes covered: two of three.**
 - The yes of 14:35 has its two offers. The third showed as covered, because the question about repetitions took it for the second one said again. The reading of the talk had it right, and the curator's "Was this included?" leads to it. The script now lists such an offer apart: "covers, if it is the same offer".
