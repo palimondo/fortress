@@ -74,10 +74,11 @@ import com.sun.fortress.useful.HasAt
  *     DimArg
  *     UnitArg
  *
- * A trait's or object's own where clause is compared, its type aliases by
- * their text as every alias is; the where clauses of a function's or a
- * method's header and of an extends clause's entry, contracts, and default
- * expressions are ignored for now.
+ * The where clause of a trait's or object's header, of a function's and of a
+ * method's is compared.  A type alias that a trait's or object's own declares
+ * is compared by its text, as every alias is; one that any other declares is
+ * not, since TypeAliasExpander has dropped it.  The where clause of an extends
+ * clause's entry, contracts, and default expressions are ignored for now.
  */
 
 /* From the spec:
@@ -880,7 +881,12 @@ object ExportChecker {
       case _ => false
     }
 
-  /* Returns true if two FnHeaders are same. */
+  /* Returns true if two FnHeaders are same.  The constraints of a where clause
+   * can stand in another order, but for an abstract method of an API, which
+   * asks for the same header: from the spec (source-code.tex, "Export
+   * Statements"), any other function or method is satisfied by its parameter
+   * types, which the constraints limit alike in any order.
+   */
   private def equalFnHeaders(left: FnHeader, right: FnHeader,
                              ignoreAbstract: Boolean): Boolean = (left, right) match {
       case (SFnHeader(sparamsL, modsL, nameL, whereL, throwsL, contractL,
@@ -892,6 +898,7 @@ object ExportChecker {
           ( if (ignoreAbstract)
               modsL.remove(Modifiers.Abstract).equals(modsR.remove(Modifiers.Abstract))
             else modsL.equals(modsR) ) &&
+        equalOptWhereClauses(whereL, whereR, modsL.isAbstract) &&
         equalOptListTypes(throwsL, throwsR) &&
         equalListParams(paramsL, paramsR) && equalOptTypes(retTyL, retTyR))
   }
@@ -1006,7 +1013,7 @@ object ExportChecker {
           cause = addMessage(cause, "different modifiers")
         if ( ! equalOptListTypes(throwsL, throwsR) )
           cause = addMessage(cause, "different throws clauses")
-        if ( ! equalOptWhereClauses(whereL, whereR) )
+        if ( ! equalOptWhereClauses(whereL, whereR, true) )
           cause = addMessage(cause, "different where clauses")
         if ( ! equalListTraitTypeWheres(extendsL, extendsR) )
           cause = addMessage(cause, "different extends clauses")
@@ -1021,12 +1028,14 @@ object ExportChecker {
         (cause.equals(""), cause)
     }
 
-  /* Returns true if two optional where clauses are same: their bindings and their
-   * constraints, in order, each compared as the rest of a header is, and a type
-   * alias of the clause as every type alias is, by its scanned text.
+  /* Returns true if two optional where clauses are same: their bindings, in order,
+   * and their constraints, in order where ordered says so, each compared as the rest
+   * of a header is, and a type alias of the clause as every type alias is, by its
+   * scanned text.
    */
   private def equalOptWhereClauses(left: Option[WhereClause],
-                                   right: Option[WhereClause]): Boolean =
+                                   right: Option[WhereClause],
+                                   ordered: Boolean): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(SWhereClause(_, bindingsL, constraintsL)),
@@ -1034,7 +1043,10 @@ object ExportChecker {
         bindingsL.length == bindingsR.length &&
         (bindingsL, bindingsR).zipped.forall((l, r) => equalWhereBindings(l, r)) &&
         constraintsL.length == constraintsR.length &&
-        (constraintsL, constraintsR).zipped.forall((l, r) => equalWhereConstraints(l, r))
+        ( if (ordered)
+            (constraintsL, constraintsR).zipped.forall((l, r) => equalWhereConstraints(l, r))
+          else constraintsL.forall(l => constraintsR.exists(r => equalWhereConstraints(l, r))) &&
+               constraintsR.forall(r => constraintsL.exists(l => equalWhereConstraints(l, r))) )
       case _ => false
     }
 
@@ -1179,7 +1191,8 @@ object ExportChecker {
   /* Returns true if a member declared abstract in the API has the header of a
    * member of the component, the abstract modifier aside.  An abstract getter
    * is also declared by a field of its name and type that is neither hidden
-   * nor private: from the spec (traits.tex, "Abstract Field Declarations"),
+   * nor private, where the getter has no where clause, which no field states:
+   * from the spec (traits.tex, "Abstract Field Declarations"),
    * "Traits may also include abstract field declarations that are implicit
    *  declarations of abstract getter methods."
    */
@@ -1187,7 +1200,7 @@ object ExportChecker {
     (inAPI, inComp) match {
       case (SFnDecl(_,headerL,_,_,_), SFnDecl(_,headerR,_,_,_)) =>
         equalFnHeaders(headerL, headerR, true)
-      case (SFnDecl(_, SFnHeader(sparamsL, modsL, nameL, _, throwsL, _,
+      case (SFnDecl(_, SFnHeader(sparamsL, modsL, nameL, None, throwsL, _,
                                  paramsL, Some(retTyL@SType(_))), _, _, _),
             SVarDecl(_, List(SLValue(_, nameR, modsR, Some(tyR@SType(_)), _)), _)) =>
         modsL.remove(Modifiers.Abstract).equals(Modifiers.Getter) &&
@@ -1228,12 +1241,12 @@ object ExportChecker {
     lv.getMods.isSettable || lv.getMods.isVar
 
   /* Returns true if a member is a getter of the field's name and type, with
-   * no static or value parameters.
+   * no static or value parameters and no where clause.
    */
   private def isGetterFor(lv: LValue, inComp: Decl): Boolean =
     (lv, inComp) match {
       case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
-            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, _, throwsR, _,
+            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, None, throwsR, _,
                                  paramsR, Some(retTyR@SType(_))), _, _, _)) =>
         modsR.remove(Modifiers.Abstract).equals(Modifiers.Getter) &&
         sparamsR.isEmpty && paramsR.isEmpty && throwsR.forall(_.isEmpty) &&
@@ -1242,12 +1255,12 @@ object ExportChecker {
     }
 
   /* Returns true if a member is a setter of the field's name, with no static
-   * parameters and one value parameter of the field's type.
+   * parameters, no where clause and one value parameter of the field's type.
    */
   private def isSetterFor(lv: LValue, inComp: Decl): Boolean =
     (lv, inComp) match {
       case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
-            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, _, throwsR, _,
+            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, None, throwsR, _,
                                  List(SParam(_, _, _, Some(tyR@SType(_)), None, None)),
                                  retTyR), _, _, _)) =>
         modsR.remove(Modifiers.Abstract).equals(Modifiers.Setter) &&
