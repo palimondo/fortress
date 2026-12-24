@@ -46,7 +46,7 @@ All of it lies in the worktree of the backup, `/home/user/fortress-transcripts-b
 - A line of the conversation is the transcript's own record with fields left out. Never write the same information again under another field's name: every tool for transcripts then works on it.
 - Name a record by the first twelve digits of its `uuid`, `631d76d4-0faf`. One search for them finds it in the raw transcript and in each lens. The time is no reference, since several records can share it.
 - **A new lens is on trial.** Git ignores each folder that `workbench/.gitignore` does not name, so the lens is on this machine only. The curator decides whether it is useful enough to be permanent. Then add the line `!/NAME/` to that file, and the backup holds the lens from then on, beside the transcripts. Ask as soon as a model's lens is finished and checked, since its tokens are lost with the machine.
-- **The backup's hook keeps it current.** After each turn the hook saves the transcripts. Then that step (`grow.py`) looks at the last line of each file, finds its record in the transcript, and appends what came since, to the conversation and to the four script lenses. A part that has ended is left alone. A file that somebody changed, or whose last record stands nowhere, is made anew, and the step's log, `.backup.workbench.log` in the backup's worktree, says so. So do not edit these files by hand. A fault in the step does not touch the backup of the transcripts.
+- **The backup's hook keeps it current.** After each turn the hook saves the transcripts. Then that step (`grow.py`) looks at the last line of each file, and finds its record in the transcript. It appends what came since to the conversation and to each script lens that has a folder. A part that has ended is left alone. A file that somebody changed, or whose last record stands nowhere, is made anew, and the step's log, `.backup.workbench.log` in the backup's worktree, says so. So do not edit these files by hand. A fault in the step does not touch the backup of the transcripts.
 
 ## The lenses
 
@@ -61,7 +61,7 @@ Six lenses are permanent. A script makes four of them:
 
 A script makes a fifth one, which is on trial:
 
-- `entries`: each place at which one of you names an entry of the record, with its range of characters and the entry in today's form. "row 307" counts as R-307, "P86" as P-86, "review-queue item 326" as Q-326. It also holds PLAN's items and phases, climb batches, and rungs that are named with their batch. Where the words do not tell which list a number belongs to, the line says so. `workbench.py --named P-58` prints all that you two said about an entry, in order, and the calls that give its text of that time and its history.
+- `entries`: each place at which the curator or the coordinator names an entry of the record. The line gives its range of characters and the entry in today's form. "row 307" counts as R-307, "P86" as P-86, "review-queue item 326" as Q-326. It also holds PLAN's items and phases, climb batches, and rungs that are named with their batch. Where the words do not tell which list a number belongs to, the line says so. `workbench.py --named P-58` prints all that the curator or the coordinator said about an entry, in order. It also gives the commands that print its text of that time and its history.
 
 Readers made the other two permanent ones. These cover only the talk that readers have read, and the step after the backup adds nothing to them:
 
@@ -74,9 +74,11 @@ Their programs are in `annotate/`, beside `workbench.py`. `marks.py` asks both l
 - `--yes`: each yes of the curator, the text that it answers, and what became of each offer.
 - `--context 'WORDS'`: what a worker has to know from the talk on a matter.
 
-Only a commit or the curator's own word closes a line of `--owed`. Your own "done" does not. When a commit settles a line, give its message a line `Closes: ID.n`, with the point's ID as the list prints it. The list reads `origin/main`, so the line closes after the push.
+The answers leave out all talk that no reader has marked, the newest included. For that talk, search the conversation.
 
-`annotate.py ARGS.json` has readers mark more of the talk, and stores each part of its plan once it is read. With `--store`, it only stores what a run has read. You can repeat that safely.
+Only a commit or the curator's own word closes a line of `--owed`. Your own "done" does not. What you answered in chat stays on the list, marked as answered, until the curator says that it will do. When a commit settles a line, put the line `Closes: ID.n` into the commit message, with the point's ID as the list prints it. A later commit can name a point that an earlier one settled. The list reads `origin/main`, so the line closes after the push.
+
+`annotate.py ARGS.json` has readers mark more of the talk, and stores each part of its plan once it is read. Its head describes `ARGS.json`. A run spends a model's tokens, so it waits for the curator's go, as a study's long run does. With `--store`, it only stores what a run has read. You can repeat that safely.
 
 To add a script lens, follow the four steps in `DESIGN.md`, "Stage 2: the lenses". It starts on trial like any other: once its folder is there, the backup's step appends to it after each turn, and git ignores it until its line stands in `.gitignore`. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
 
@@ -91,8 +93,8 @@ To add a script lens, follow the four steps in `DESIGN.md`, "Stage 2: the lenses
 
 This section holds what is still open. Cut each line when it is done.
 
-- Readers are still marking the older talk. The boot note says how far that is. How new talk gets its annotations is not decided.
+- Readers are still marking the older talk. The boot note says how far that is. New talk gets no annotations by itself.
 - The pilots of the two studies are done: `failures/PILOT.md` and `understudy/PILOT.md` in the workbench's folder. Neither study gets its own full reading: both use the annotations.
 - The topic map exists only as the topics of the points.
-- `marks.py --context` is a first form of the conversation files for workers. `evidence/worker-requirements.md`, beside the requirements, says what an extension to workers would need. That extension is not decided.
-- Not begun: the way back into the context, and the dense memory.
+- `marks.py --context` is a first form of the conversation files for workers. `evidence/worker-requirements.md`, beside the requirements, says what an extension to workers would need.
+- Not begun: the way back into the context, and the dense memory. `DESIGN.md`, section 8, "The levels above, not built", explains the topic map and the way back. `REQUIREMENTS.md`, 23, explains the dense memory.
