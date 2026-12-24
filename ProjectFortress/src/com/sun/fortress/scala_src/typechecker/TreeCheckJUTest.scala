@@ -58,6 +58,17 @@ class TreeCheckJUTest extends TestCase {
     assertTrue("its place is said, in: " + said, said.contains("TreeCheckTest.fss:7:1-9: " + says.takeWhile(_ != ' ')))
   }
 
+  /* What a listener is told of the tree that breaks a rule, each as stage, rule and kind. */
+  def told(stage: Stage, result: Type, body: Expr): List[String] = {
+    var broken = List[String]()
+    TreeCheck.setListener(new TreeCheck.Listener {
+      def answer(stage: Stage, rule: Rule, kind: String, node: Node, holds: Boolean, detail: String) =
+        if (!holds) broken :+= stage + " " + rule + " " + kind
+    })
+    try check(stage, result, body) finally TreeCheck.setListener(null)
+    broken
+  }
+
   def testATreeThatHoldsEveryRulePasses() = {
     val arrow = schema("Aa -> Aa")
     check(Stage.CHECKED, typ("Aa"), block(Some(typ("Aa")), x(Some(typ("Aa")))))
@@ -88,6 +99,11 @@ class TreeCheckJUTest extends TestCase {
   def testATypeThatIsNotInNormalForm() =
     refused(Stage.CHECKED, "Typecase holds a type that is not in normal form", typ("Aa"), typecase(typ("||{Aa, Bb}"), typ("Aa"), typ("Bb")))
 
+  def testAnOverloadedFunctionAsAValueHasTheTypesOfAllItsDeclarations() = {
+    check(Stage.CHECKED, typ("ANY"), value(typ("&&{Aa -> Aa, Bb -> Aa}")))
+    refused(Stage.CHECKED, "DummyExpr holds a type that is not in normal form", typ("ANY"), value(typ("&&{Aa -> Aa, Bb -> ||{Aa, Bb}}")))
+  }
+
   def testAValueOfAGenericType() =
     refused(Stage.CHECKED, "DummyExpr has a type whose static arguments are not given", typ("ANY"), value(schema("[T] T -> T")))
 
@@ -96,8 +112,8 @@ class TreeCheckJUTest extends TestCase {
 
   def testAFunctionNamedWithStaticArgumentsOfSeveralDeclarations() = {
     val arrow = schema("Aa -> Aa")
-    refused(Stage.CHECKED, "FnRef has static arguments that are no one declaration's", typ("ANY"),
-            g(arrow, Some(arrow), Some(arrow), typeArg(typ("Aa"))))
+    assertEquals(List("CHECKED CHOSEN FnRef.declaration", "CHECKED ARGUED FnRef"),
+                 told(Stage.CHECKED, typ("ANY"), g(arrow, Some(arrow), Some(arrow), typeArg(typ("Aa")))))
   }
 
   def testAStaticArgumentThatTheCheckerOpened() =
@@ -118,16 +134,8 @@ class TreeCheckJUTest extends TestCase {
   def testAnOpenKindIsToldAndNotRefused() = {
     val open = block(None, x(Some(typ("Aa"))))
     check(Stage.CHECKED, typ("Aa"), open)
-    var told = List[String]()
-    TreeCheck.setListener(new TreeCheck.Listener {
-      def answer(stage: Stage, rule: Rule, kind: String, node: Node, holds: Boolean, detail: String) =
-        if (!holds) told ::= stage + " " + rule + " " + kind
-    })
-    try {
-      check(Stage.CHECKED, typ("Aa"), open)
-      check(Stage.CHECKED, typ("Aa"), x(None))
-    } finally TreeCheck.setListener(null)
-    assertEquals(List("CHECKED TYPED VarRef", "CHECKED TYPED Block"), told)
+    assertEquals(List("CHECKED TYPED Block"), told(Stage.CHECKED, typ("Aa"), open))
     assertTrue(TreeCheck.open.contains("CHECKED TYPED Block"))
+    assertEquals(List("CHECKED TYPED VarRef"), told(Stage.CHECKED, typ("Aa"), x(None)))
   }
 }
