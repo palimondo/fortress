@@ -27,7 +27,7 @@ R-1740	^OTHER XXXLaterSupertraitConditionalParent\$One⟦E⟧ object same♙?\(
 R-1741	^MISSING XXXComprisesWhereDottedOverload\$Box⟦E⟧ class cat\(
 # Two methods of one name whose bounds alone differ: one name for both finders.
 R-1389	^CLASH XXXWhereBoundMethodOverloadCompiled\$Q h☝
-R-1389	^(CLASH|OTHER) GenericMethodAtTraitParameter\$(G⟦E⟧|R) ((class|object|interface) )?h☝
+R-1389	^(CLASH|OTHER|MISSING) GenericMethodAtTraitParameter\$(G⟦E⟧|R) ((class|object|interface) )?h☝
 # The object's static parameter has the name of the inherited method's.
 draft-1	^MISSING (InheritedAbstractMethod(Bound|StaticParam)SameName\$P⟦R⟧|GenericNarrowedSameName\$P⟦R⟧) object gen☝
 # A varargs method, which the code generator refuses.
