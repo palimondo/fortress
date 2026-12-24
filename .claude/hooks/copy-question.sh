@@ -9,6 +9,12 @@
 #   PreToolUse     counts the calls of the turn, by the prompt_id in the hook's input. It counts only the tools
 #                  that the matcher in settings.json names, those whose work a copy can do. So the launch of a
 #                  copy, a skill's loading, a check-in's arming and the like pass and do not count.
+#                  Of the named tools, these calls pass and do not count either ("free" below): our own tools
+#                  under explorations/coordinator/tools/, facts-extract.sh and turn-spend.py among them; the sums
+#                  of workbench.py; the Read or Grep of a file of the record; git add, commit and push; and each
+#                  call that writes, or whose command is long, since to make it again costs its whole text.
+#                  Replayed on 300 turns of 22 to 24 December, that leaves 70 stops of 171. A stop before 3K
+#                  tokens or more of further results stays in 16 of 33 turns.
 #   PostToolBatch  ends the message whose call was stopped. The later calls of that message are stopped with it,
 #                  so that no commit runs after an edit that did not. After it every call of the turn passes.
 #   SessionStart   after a compaction, a /clear or a new start: the turn that boots is not asked.
@@ -20,7 +26,13 @@
 # lapses after 30 seconds, so that a missed PostToolBatch cannot hold the session.
 # Test: test-copy-question.sh, beside this file.
 
-IFS='|' read -r agent session prompt event < <(jq -r '[.agent_id // .agent_type, .session_id, .prompt_id, .hook_event_name] | map(. // "") | join("|")' 2>/dev/null)
+IFS='|' read -r agent session prompt event free < <(jq -r '
+  def free: (.tool_name // "") as $tool | (.tool_input // {}) as $in
+    | if $tool | test("^(Write|Edit|NotebookEdit|Artifact)$") then true
+      elif $tool == "Bash" then ($in.command // "") | length > 1000
+        or test("coordinator/tools/|batch[0-9]+[a-z]?/check\\.sh|workbench\\.py (--at|--sum)|\\bgit (-C \\S+ )?(add|commit|push)\\b|<<-?\\s*[\"\u0027]?\\w")
+      else ($in.file_path // $in.path // "") | test("/explorations/coordinator/") end;
+  [.agent_id // .agent_type, .session_id, .prompt_id, .hook_event_name, (free | tostring)] | map(. // "") | join("|")' 2>/dev/null)
 [[ -n $agent || -z $session || -n ${FORTRESS_HEADLESS:-} ]] && exit 0
 grep -qz '^CLAUDECODE=' "/proc/${CLAUDE_PID:-none}/environ" 2>/dev/null && exit 0
 
@@ -39,6 +51,7 @@ case $event in
   PostToolBatch) [[ $stage == asking ]] && put "$p" asked ;;
   PreToolUse)
     if [[ $p == - ]]; then put "$prompt" boot; exit 0; fi
+    [[ $free == true && ! ($p == "$prompt" && $stage == asking) ]] && exit 0
     if [[ $p != "$prompt" ]]; then put "$prompt" looked; exit 0; fi
     case $stage in
       looked) put "$prompt" asking
