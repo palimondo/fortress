@@ -66,6 +66,7 @@ After the last edit of code:
 - `harness-one.sh` over 87 programs of `tests/`: "OK (87 tests)".
 - 58 programs of the gate's last step, each with a tuple binding, a tuple of numerals or a numeral in its name (`tools/suite-compiled/run.sh` on a list of my own): "PASS 58". `NumeralJoinNarrowestWalk` is one, so its new cases hold on both paths. Of 20 programs outside the gate's list that hold the construct, none passes, before or after. No new line for the list.
 - `fortress typecheck` under the one library of `MicroGptFlat`, `MicroGptApl` and `MicroGpt`: exit 0 each.
+- `TypecaseTupleNameOverUnion` once more after a case was added, a clause below the selector at one element and above it at the other, which the base refused too: "OK (2 tests)".
 - `ant testOnly` of `MethodSizeJUTest`, `KeptChoiceJUTest`, `DeclarationChoiceJUTest`: 2, 7 and 4 tests, no failure.
 
 The promoted tests: `NumeralTupleUnlikeDefaults`, `NumeralTupleJoinAtTypeParameter`, `TypecaseTupleNameOverUnion` in `compiler_tests/`, and `OneLibraryPairWithNumeralInstance` in `one_library_tests/`. `OneLibraryPairWithNumeralInstanceLink.test` is gone: the plain test's own link holds it.

@@ -7,6 +7,7 @@ trait Shape
 end
 object Sq extends Shape
   nm(): String = "sq"
+  own(): String = "own"
 end
 object Ci extends Shape
   nm(): String = "ci"
@@ -67,12 +68,22 @@ atAnotherTrait(b: Boolean): String =
     else => "else"
   end
 
+lowerOfEach(a: Shape, b: Sq): String =
+  typecase (a, b) of
+    q: (Sq, Shape) => do
+      (s, t) = q
+      s.own() || t.own()
+    end
+    else => "else"
+  end
+
 run(): () = do
   assert(apart(true) || apart(false), "sq3ci3", "the first element of a clause's name over a pair with a conditional of two objects")
   assert(passed(true) || passed(false), "sqci", "the name passed to a function of a pair of two type parameters")
   assert(nested(true) || nested(false), "xsq3xci3", "the name of an element of a tuple pattern")
   assert(inPair(true) || inPair(false), "sq4ci4", "a clause's name over a conditional of two objects, in a pair")
   assert(atAnotherTrait(true) || atAnotherTrait(false), "cube5ball5", "the name passed at a trait beside the clause's that both objects extend")
+  assert(lowerOfEach(Sq, Sq) || lowerOfEach(Ci, Sq), "ownownelse", "each element at the lower of the clause's type and the selector's")
   println("PASS")
 end
 
