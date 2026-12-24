@@ -382,6 +382,7 @@ tests/WrapOperatorsRungD.fss	one
 tests/XXXAbstractMethodGenericBodyWalk.fss	one
 tests/XXXArrowCoercionFnArgument.fss	one
 tests/XXXAsIfBoundWalk.fss	one
+tests/XXXBodyFieldOfArrowTypeAppliedWalk.fss	one
 tests/XXXBooleanTypeAsValueWalk.fss	one
 tests/XXXCoercionOwnStaticRungK.fss	one
 tests/XXXCoercionReturnRungC.fss	one
@@ -394,7 +395,9 @@ tests/XXXExpectedTypeFieldSetterWalk.fss	one
 tests/XXXExpectedTypeSupertypeWalk.fss	one
 tests/XXXExpectedTypeThroughIfWalk.fss	one
 tests/XXXExpectedTypeTupleElementWalk.fss	one
+tests/XXXFieldAssignedVoidWalk.fss	one
 tests/XXXFoldedNegativeConstantAtRR32Walk.fss	one
+tests/XXXFunctionalPairBesideTwoParamsWalk.fss	one
 tests/XXXGenericMethodBesidePlainAtTraitWalk.fss	one
 tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
@@ -405,6 +408,7 @@ tests/XXXGenericObjectFunctionalMethodStaticArgOverloadedWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	one
 tests/XXXGetterCalledWithParensRefusedWalk.fss	one
 tests/XXXImportedCoverExportedWalk.fss	one
+tests/XXXImportedTypeNamedAsLibrarysWalk.fss	one
 tests/XXXInferAboveBoundMentionsParamWalk.fss	one
 tests/XXXInferCallArgumentWalk.fss	one
 tests/XXXInferThroughBoundWalk.fss	one
@@ -417,6 +421,7 @@ tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXNumeralTypeParameterWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
 tests/XXXOverloadExistentialMeetWalk.fss	one
+tests/XXXOverrideAnyOverUntypedNullaryWalk.fss	one
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	one
 tests/XXXTraitBoundGenericMethod.fss	one

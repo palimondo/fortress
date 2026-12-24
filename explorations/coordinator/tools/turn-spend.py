@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# turn-spend.py [--since T] [--until T] [transcript.jsonl]: what each turn of the coordinating session adds to the session's own context, by source.
+# turn-spend.py [--short] [--since T] [--until T] [transcript.jsonl]: what each turn of the coordinating session adds to the session's own context, by source.
 # A turn runs from one prompt to the next. Each message the curator typed starts one, also one typed while a turn ran, which the harness
 # queues into that turn (tagged "queued"). A check-in (a scheduled task's stored prompt), a subagent's hand-back or a task notification
 # starts a turn of its own only when it wakes the idle session; one that arrives while a turn runs belongs to that turn, and one that wakes
@@ -15,6 +15,7 @@
 # call's turn, so a turn's sources sum to what it added, and the turns' to the span's growth.
 # Per turn also: the context at its first and last model call and the growth; cache written; output; cache read; model calls; tool calls;
 # the three tool results that added the most.
+# --short: one line a turn, the largest growth first, and one total: about 40 tokens a turn, where the full form takes 150. It needs no tail.
 # T: HH:MM (today, UTC), an ISO date-time (UTC), or "boot": the first turn after the last compaction or /clear, the default.
 # The total covers the listed turns, then the turns since boot. Default transcript: the coordinating session's, by CLAUDE_CODE_SESSION_ID
 # (fe616d40 if unset); its subagents' transcripts are separate files and are not read.
@@ -279,6 +280,7 @@ def summary(ts, title):
 
 def main():
     a = sys.argv[1:]; opt = {}
+    short = '--short' in a; a = [x for x in a if x != '--short']
     while a and a[0] in ('--since', '--until'): opt[a[0]] = a[1]; a = a[2:]
     sid = os.environ.get('CLAUDE_CODE_SESSION_ID') or 'fe616d40-a9c6-56d7-9da1-7168a172765d'
     path = a[0] if a else f"/root/.claude/projects/-home-user-fortress/{sid}.jsonl"
@@ -289,6 +291,12 @@ def main():
     shown = [t for t in turns if ts_of(t['ts']) >= since and (until is None or ts_of(t['ts']) < until)]
     print(f"Turns of {os.path.basename(path)[:8]} from {since:%Y-%m-%d %H:%M:%S} UTC" + (f" to {until:%H:%M}" if until else '') +
           ". Context = input + cache read + cache write at a model call; sizes in tokens; ~ = estimated from characters.\n")
+    if short:
+        for t in sorted(shown, key=lambda t: -sum(t['src'].values())):
+            top = max(t['results'], key=lambda r: r.get('tok', r['w'] / 3), default=None)
+            print(f"{t['ts'][5:16].replace('T', ' ')} {sk(sum(t['src'].values())):>8}  own {k(t['src'].get('own output', 0)):>6}  {label(t)}: {t['text'][:50]!r}"
+                  + (f"; largest result {k(top.get('tok', top['w'] / 3))} {top['name']}" if top else ''))
+        summary(shown, "Total of the turns listed"); return
     day = None
     for t in shown:
         d = t['ts'][:10]; stamp = t['ts'][11:19] if d == day else f"{d} {t['ts'][11:19]}"; day = d

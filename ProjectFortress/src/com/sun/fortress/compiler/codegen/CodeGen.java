@@ -8914,10 +8914,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             receiverType = receiverCast;
         }
         /* A type variable: the call goes to the method's owner among the variable's
-           bounds, and the receiver is cast to it. */
+           bounds, and the receiver is cast to it.  Where only a trait that names a
+           where-clause variable has the method, no class has the owner's name: the call goes
+           to the variable's own class, which inherits the method, and nothing is cast. */
+        VarType receiverVariable = null;
         if (receiverType instanceof VarType) {
-            receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt);
-            receiverType = receiverCast;
+            TraitType owner = typeVariableMethodOwner(x, (VarType) receiverType, method, mt);
+            if (namesWhereVariable(owner))
+                receiverVariable = (VarType) receiverType;
+            else
+                receiverCast = owner;
+            receiverType = owner;
         }
 //        if (!(receiverType instanceof TraitType)) {
 //            throw sayWhat(x, "receiver type "+receiverType+" is not TraitType in " + x);
@@ -8929,6 +8936,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (method_sargs.size() > 0) {
                 if (obj instanceof AsIfExpr && assumedTrait((AsIfExpr) obj) != null)
                     throw sayWhat(x, ASSUMPTION_GENERIC_METHOD);
+                /* The closure's arrow names the trait that has the method. */
+                if (receiverVariable != null)
+                    throw sayWhat(x, "Can't compile a call of a generic method that only a trait at a where-clause variable declares yet");
                 /* Have to emit some interesting code.
                  * 
                  * Want to call object.methodnameSCHEMA
@@ -9021,7 +9031,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     throw sayWhat(x, ASSUMPTION_PARTIAL_CALL); // the receiver dispatches too
                 // put object on stack
                 obj.accept(this);
-                castReceiver(receiverCast, receiverType);
+                if (receiverVariable == null) castReceiver(receiverCast, receiverType);
                 // put args on stack
                 if (receiverType instanceof TraitType &&
                     callTakesTupleBoxed((TraitType) receiverType, method, domain_type)) {
@@ -9030,7 +9040,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     domain_type = NodeFactory.makeTupleType(NodeUtil.getSpan(domain_type), Useful.list(domain_type));
                 } else
                     evalArg(x, domain_type, arg);
-                methodCall(method, (TraitType)receiverType, domain_type, range_type);
+                if (receiverVariable == null)
+                    methodCall(method, (TraitType)receiverType, domain_type, range_type);
+                else
+                    /* The class loader puts the static argument in the variable's place, and
+                       turns the instruction where that is an object (MethodInstantiater). */
+                    mv.visitMethodInsn(INVOKEINTERFACE,
+                            NamingCzar.jvmTypeDesc(receiverVariable, thisApi(), Flatten.Role.CLASS),
+                            method.getText(), NamingCzar.jvmSignatureFor(domain_type, range_type, thisApi()));
             }
         } finally {
             paramCount = savedParamCount;
@@ -9178,6 +9195,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                               Option<Type> overloadingType) {
         List<TraitType> conjuncts = new ArrayList<TraitType>();
         traitConjuncts(it, conjuncts);
+        TraitType owner = methodOwner(conjuncts, method, overloadingType);
+        if (owner == null)
+            throw sayWhat(x, "Can't find the owner of " + method.getText() + " among the conjuncts of " + it);
+        return owner;
+    }
+
+    /* The one of the types conjuncts that intersectionMethodOwner takes; null where none has the method. */
+    private TraitType methodOwner(List<TraitType> conjuncts, IdOrOp method, Option<Type> overloadingType) {
         Id declaring = null;
         if (overloadingType.isSome() && overloadingType.unwrap() instanceof ArrowType) {
             Option<MethodInfo> omi = ((ArrowType) overloadingType.unwrap()).getMethodInfo();
@@ -9194,8 +9219,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     owners.add(c);
                     break;
                 }
-        if (owners.isEmpty())
-            throw sayWhat(x, "Can't find the owner of " + method.getText() + " among the conjuncts of " + it);
+        if (owners.isEmpty()) return null;
         for (TraitType c : owners) {
             boolean below = true;
             for (TraitType d : owners)
@@ -9211,7 +9235,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * specific where several do, chosen as intersectionMethodOwner chooses among the
      * conjuncts of an intersection.  The bounds are those of the kind environment, a where
      * clause's among them; a bound that is not a trait type is not a candidate, as the
-     * checker finds no method through one (Common.traitTypesCallable).
+     * checker finds no method through one (Common.traitTypesCallable).  A bound that names a
+     * where-clause variable, as X[\n\] in where [\nat n\]{U extends {X[\n\]}}, gives way to
+     * its nearest supertypes that name none: a template is instantiated at the declaration's
+     * own static parameters alone, so no class has the bound's name.  Where they lack the
+     * method, the bound itself is the answer, whose name the caller must not write.
      */
     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
                                               Option<Type> overloadingType) {
@@ -9221,6 +9249,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (BaseType b : sp.get().getExtendsClause()) traitConjuncts(b, bounds);
         if (bounds.isEmpty())
             throw sayWhat(x, "Can't find a trait among the bounds of " + v + " that has " + method.getText());
+        List<TraitType> named = new ArrayList<TraitType>();
+        for (TraitType b : bounds)
+            for (TraitType t : nearestSupertypesNot(b, u -> namesWhereVariable(u)))
+                if (!named.contains(t)) named.add(t);
+        TraitType owner = methodOwner(named, method, overloadingType);
+        if (owner != null) return owner;
         return intersectionMethodOwner(x, NodeFactory.makeIntersectionType(NodeUtil.getSpan(v),
                                                                            new ArrayList<Type>(bounds)),
                                        method, overloadingType);
@@ -10426,15 +10460,46 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return found[0];
     }
 
+    /* Whether the type t names a where-clause variable of the declarations around, which no
+       template of the compiled code has a place for. */
+    private boolean namesWhereVariable(Type t) {
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            private void see(Id name) { if (typeAnalyzer.env().isWhereVariable(name)) found[0] = true; }
+            @Override public void forVarType(VarType v) { see(v.getName()); }
+            @Override public void forIntRef(IntRef r) { see(r.getName()); }
+            @Override public void forBoolRef(com.sun.fortress.nodes.BoolRef r) { see(r.getName()); }
+        });
+        return found[0];
+    }
+
     /*
-     * The type t where it names no opened size; else its nearest supertypes that name none,
-     * found breadth-first along the extends clauses without going above one, and of those the
-     * ones that no other lies below, and of those the one with the most static arguments,
-     * which keeps the most of t, the first found among equals: so Array1[\E,0,n#1\] is
-     * written as Array[\E,ZZ32\], not as Rank1.  Null where none is found.
+     * The type t where it names no opened size; else, of its nearest supertypes that name
+     * none, the ones that no other lies below, and of those the one with the most static
+     * arguments, which keeps the most of t, the first found among equals: so
+     * Array1[\E,0,n#1\] is written as Array[\E,ZZ32\], not as Rank1.  Null where none is found.
      */
     private Type supertypeNamingNoOpenedSize(Type t) {
         if (!namesOpenedSize(t)) return t;
+        List<TraitType> found = nearestSupertypesNot(t, u -> namesOpenedSize(u));
+        TraitType best = null;
+        for (TraitType c : found) {
+            boolean minimal = true;
+            for (TraitType o : found)
+                if (o != c && below(o, c)) { minimal = false; break; }
+            if (minimal && (best == null || c.getArgs().size() > best.getArgs().size()))
+                best = c;
+        }
+        return best;
+    }
+
+    /*
+     * The type t where classless does not hold of it; else its nearest supertypes of which it
+     * does not hold, found breadth-first along the extends clauses, the static arguments put
+     * in, without going above one.  classless holds of a trait type that no class has, since
+     * it names an opened size or a where-clause variable.
+     */
+    private List<TraitType> nearestSupertypesNot(Type t, java.util.function.Predicate<TraitType> classless) {
         List<TraitType> found = new ArrayList<TraitType>();
         java.util.LinkedList<Type> queue = new java.util.LinkedList<Type>();
         queue.add(t);
@@ -10443,7 +10508,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Type u = queue.removeFirst();
             if (!(u instanceof TraitType)) continue;
             TraitType tt = (TraitType) u;
-            if (!namesOpenedSize(tt)) {
+            if (!classless.test(tt)) {
                 if (!found.contains(tt)) found.add(tt);
                 continue;
             }
@@ -10455,15 +10520,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (TraitTypeWhere ttw : ti.extendsTypes())
                 queue.add(r.replaceIn(ttw.getBaseType()));
         }
-        TraitType best = null;
-        for (TraitType c : found) {
-            boolean minimal = true;
-            for (TraitType o : found)
-                if (o != c && below(o, c)) { minimal = false; break; }
-            if (minimal && (best == null || c.getArgs().size() > best.getArgs().size()))
-                best = c;
-        }
-        return best;
+        return found;
     }
 
     /* Whether s is a strict subtype of t, false where the type analyzer cannot tell. */
