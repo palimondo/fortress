@@ -234,8 +234,11 @@ abstract public class NodeReflection {
             }
         }
         else {
+            // The fields that a gap or an ellipsis inherits from the class of the node that it stands for are empty,
+            // but its info is its own, as the parentheses that a template writes around a gap.
             fields = cl.getDeclaredFields();
             handleFields(fields, fal);
+            handleFields(new Field[] { AbstractNode.class.getDeclaredField("_info") }, fal);
         }
         Field[] ifields = new Field[fal.size()];
         ifields = fal.toArray(ifields);
