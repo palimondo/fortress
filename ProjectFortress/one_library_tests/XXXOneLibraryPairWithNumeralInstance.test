@@ -1,4 +1,0 @@
-# The numeral keeps its own type in the instance, which the interpreter makes at the default ZZ32.
-tests=XXXOneLibraryPairWithNumeralInstance
-run
-run_out_contains=REACHED

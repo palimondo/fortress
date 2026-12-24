@@ -1,0 +1,5 @@
+# A numeral in a pair that a type parameter takes whole: the instance is the one at the numeral's default, compiled and run under the one library.
+tests=OneLibraryPairWithNumeralInstance
+link
+run
+run_out_contains=PASS
