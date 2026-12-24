@@ -6,7 +6,7 @@
 
 ## 1. The answer
 
-The base fits. It gives the studies of the conversation nearly all that they took out by hand, and the studies of the batches their totals. Six changes make it whole:
+It fits. The base gives the studies of the conversation nearly all that they took out by hand, and the studies of the batches their totals. Six changes make it whole:
 
 1. **Marks are originals, not a layer to throw away.** A script makes the conversation and the rows again. Nothing makes a reader's judgement again. Marks are only added to, and kept like a source (W-11).
 2. **A mark must point at more than a message** (W-12): at a part of one, a stretch, a call, a worker, a commit, an entry of the record, a file at a commit, or another mark.
@@ -47,7 +47,7 @@ The letters are those of `STUDIES.md`.
 **Tokens and sizes from the first day?**
 
 - **For the conversation, yes.** The state of a moment is computed from them, and at least six studies needed them.
-- **For the workers, only the sums.** One row each: launch, tier, effort, times, calls, four token sums, first and last context. Studies of waits, reading and waste need each call, and get it on demand.
+- **For the workers, only the sums.** One row each: launch, tier, effort, times, calls, token sums, first and last context. Studies of waits, reading and waste need each call, and get it on demand.
 
 **The row for each call.** The decision of this morning puts the four token numbers on a call's row. That would go wrong. In the live session (m), 1,980 of 8,372 answers made no call, and 839 made several. Those without a call wrote 5.5M of 32.6M tokens. A sum over call rows gives 41.9M. So the numbers belong in a row for each answer, and each call names its answer. The builder's version of 09:30 does this. Keep also why the answer stopped: without that field the output count is only a snapshot, as in 62 of 63 answers of one worker of climb batch 8 (m).
 
@@ -168,7 +168,7 @@ Each comes from a study.
 
 **Tune before the long run (W-21)**
 - Have one stretch read with care, and write down what is really there: the key. The test of three readers had 19 real problems; they found 17, 11 and 8.
-- Try tiers and efforts on that stretch. Then start the long run.
+- Try tiers and efforts on that stretch. Then start the run.
 
 **Check the marks**
 - By script: every quoted word stands in the text (`positions-audit/tools/hischeck.py`; 759 of 759 passages in the spirals' study).
