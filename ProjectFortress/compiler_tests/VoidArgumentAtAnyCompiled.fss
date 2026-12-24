@@ -1,4 +1,4 @@
-(* The void value as the argument at a parameter of type Any reaches the callee, compiled, at a function, a generic function, a function value and a dotted method; a declaration without parameters still takes the call, and a parameter of type (), a function's or an operator's, takes the value of a variable (types-vals-vars.tex, section "Special Types"). *)
+(* The void value as the argument at a parameter of type Any reaches the callee, compiled, at a function, a generic function, a function value and a dotted method, and through a function of no parameters' type; a declaration without parameters still takes the call, and a parameter of type (), a function's or an operator's, takes the value of a variable (types-vals-vars.tex, sections "Special Types" and "Arrow Types"). *)
 component VoidArgumentAtAnyCompiled
 export Executable
 
@@ -15,6 +15,8 @@ unitAt[\T\](): T = cast[\T\](())
 
 takesVoid(x: ()): String = "taken"
 opr VOIDLY(x: ()): String = "taken"
+
+thunk(f: () -> String): String = f()
 
 trait Shower
   tell(x: Any): String
@@ -38,6 +40,7 @@ run(): () = do
   u: () = ()
   assert("" || takesVoid(u), "taken", "a variable at a parameter of type (), the call an operand")
   assert("" || (VOIDLY u), "taken", "a variable at an operator's parameter of type ()")
+  assert(thunk(show), "the void value", "a function over Any at the type of a function without parameters")
   println("PASS")
 end
 
