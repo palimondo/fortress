@@ -5,7 +5,7 @@ The batch workflow is `explorations/coordinator/climb-batch-workflow.js`, with i
 1. The rungs, side by side: worker, then skeptic, then a judge and a repair where needed.
 2. The gather.
 3. The gate. At the same time the record's writer works, and then the merged-diff review.
-4. Where needed, the judges and the repair round.
+4. Where needed, the judges and the repairs, round after round until the gate is green.
 5. The landing stage.
 
 Read a section of the manual when your work reaches it: `facts-extract.sh 'doc:explorations/coordinator/climb-batch-workflow.md#<heading>'`.
@@ -95,7 +95,7 @@ Until the switch-over lands, the gate of every batch reports the checker count a
 
 - A point to report that can be undone does not stop the batch, which lands with the point's default (`SKILL.md`, "Landed, then asked"). Its push can still be held ("The landing"). A point that is no decision becomes a ledger row, such as an output that a rung cannot explain or that the base already varies from run to run.
 - A fault in the code that the merged-diff review found and the repair round left does not stop a batch whose gate is green. Give it to the post-batch reviewer, for the list that the next planner reads. The merged-diff review happens once in each run.
-- If the gate is still red after its repair, the batch does not land, unless its judge rules that every red line shows no fault. Put a batch that does not land to the curator at once, as a hold.
+- Everything broken gets repaired: a red gate goes to a judge and a repair, and then to the next gate, until it is green. A batch ends without landing only where a judge rules that the curator has to decide, or drops a rung, or after eight rounds. Put such a batch to the curator at once, as a hold. If a role's file or the script stopped it, and no question of the curator's, mend that and resume the run (the manual, "A resume").
 
 ## While it runs
 
