@@ -199,3 +199,18 @@
 {"id": "4775e3c3-0e85", "file": "disk", "tree": "fortress-plan45", "how": "read", "part": "1-6"}
 {"id": "4775e3c3-0e85", "file": "before", "tree": "fortress-plan45", "how": "read", "part": "1-6"}
 {"id": "4775e3c3-0e85", "file": "gate", "tree": "fortress-plan45", "how": "read", "part": "1-6"}
+{"id": "8f3f7ac1-a339", "file": "/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/tasks/bu98yd0pd.output", "how": "read", "part": "part"}
+{"id": "349d9631-9dad", "file": "explorations/coordinator/process-engineering/skill-principles/cases.py", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "#", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "no-clone:", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "the", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "tool", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "that", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "my", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "second", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "script", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "349d9631-9dad", "file": "calls", "tree": "fortress-principles", "how": "read", "part": "1-120"}
+{"id": "fae34bff-0a2b", "file": "explorations/coordinator/process-engineering/skill-principles/cases.py", "tree": "fortress-principles", "how": "searched", "part": "64-64 104-104 109-109 119-119 131-131 141-141 153-153 159-159 174-174 185-185 222-222 245-245 255-255 260-260 267-267 275-275 317-317 333-333 340-340 345-345 355-355 386-386 400-400 411-411 436-436 459-459 469-469 481-481 491-491 502-502 508-508 521-521 535-535 542-542 548-548 553-553 565-565 580-580 591-591 599-599 604-604 675-675 689-689 695-695 703-703 716-716 720-720 742-742 755-755 770-770 775-775 783-783 788-788 816-816 839-839 845-845 852-852 881-881 891-891 913-913 942-942 946-946 980-980 982-982", "words": "def \\|FRAME\\|argparse\\|add_parser"}
+{"id": "fae34bff-0a2b", "file": "explorations/coordinator/process-engineering/skill-principles/cases.py", "tree": "fortress-principles", "how": "read", "part": "part, filtered"}
+{"id": "fae34bff-0a2b", "file": "explorations/coordinator/process-engineering/workbench/reading/sessions.py", "version": "0e604ff3725a", "how": "read", "part": "1-60, filtered"}
+{"id": "37583c26-12d1", "file": "explorations/coordinator/process-engineering/skill-principles/cases.py", "tree": "fortress-principles", "how": "searched", "part": "23-23 982-982 984-985 987-990", "words": "add_argument\\|usage"}
