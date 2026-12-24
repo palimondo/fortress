@@ -9,15 +9,16 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
   workbench.py --grep 'nine questions' --short --last 10
   workbench.py 2026-12-22 --calls 'Bash(git commit*),Edit(*.md)'         calls, by the patterns of Claude Code's permissions
 
-  workbench.py --at 16e74bff now             how full the context was, the tokens spent since it opened (its input: new and
-                                             written), the messages and the turns since then, the model and the effort
+  workbench.py --at 16e74bff now             the state at each: how full the context was, the model and the effort, and since
+                                             the context opened: the tokens spent (input and written), messages, turns
   workbench.py --sum 2026-12-22 --by tool    sums: also --by model, context, day or worker, or none of them. Tokens: input,
                                              written, cached, output. Of calls: the characters of their results, the tokens
                                              that these added to the context (measured for each answer, shared out by
                                              length), and their time
-  workbench.py --hand 16e74bff --grep POSITIONS          what stood in the context then: read, loaded, searched, given
+  workbench.py --hand 16e74bff --grep POSITIONS          what stood in that context by then: read, loaded, searched, given
   workbench.py --rows 2026-12-22T08:01       the rows of the base, one JSON object a line, for a query of your own
-  workbench.py --workers 2026-12-22          a row for each worker that ran then, with the call that launched it
+  workbench.py --workers 2026-12-22          a row for each worker that ran then, whenever it started, with the
+                                             call that launched it: over 100 rows for a busy day
   workbench.py --inside a18717b01acbdde99 --short        a worker or a run (wf_...) in the same form
   workbench.py --brief a18717b01acbdde99     what a worker was told; --report: what it gave back
   workbench.py --file-at explorations/coordinator/PLAN.md 2026-12-22T08:01        a file as main held it then
@@ -1377,6 +1378,7 @@ FILTERS = ('who', 'grep', 'calls', 'final')
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage='workbench.py [COMMAND] [TIME [TIME] | ID | ID..ID | FILE] [OPTIONS]')
+    p.format_help = lambda: __doc__     # argparse's own list of the options would name them without a word on them
     p.add_argument('what', nargs='*')
     for name in TAKES:
         p.add_argument('--' + name.replace('_', '-'), action='store_true')
