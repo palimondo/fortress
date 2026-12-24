@@ -50,7 +50,7 @@ abstract public class InitializedStaticField implements Opcodes {
     
         @Override
         public void forClinit(MethodVisitor mv) {
-        	MethodInstantiater mi = new MethodInstantiater(mv, null, icl);
+        	MethodInstantiater mi = new MethodInstantiater(mv, null, null, icl);
         	mi.rttiReference(classname + Naming.RTTI_CLASS_SUFFIX);	
             mv.visitFieldInsn(PUTSTATIC, classname, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
         }
@@ -106,7 +106,7 @@ abstract public class InitializedStaticField implements Opcodes {
     
         @Override
         public void forClinit(MethodVisitor init_mv) {
-        	MethodInstantiater mi = new MethodInstantiater(init_mv, null, icl);
+        	MethodInstantiater mi = new MethodInstantiater(init_mv, null, null, icl);
         	mi.rttiReference(final_name + Naming.RTTI_CLASS_SUFFIX);
         	init_mv.visitFieldInsn(PUTSTATIC, final_name, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
         }

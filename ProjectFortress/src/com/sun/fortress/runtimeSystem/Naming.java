@@ -994,6 +994,10 @@ public class Naming {
      */
     public static String genericFunctionPkgClass(String component_pkg_class, String simple_name,
             String static_parameters, String generic_arrow_schema) {
+        // A slash within a class's name would part a package from the rest: an operator's is escaped.
+        int fn = simple_name.indexOf(UP_INDEX) + 1;
+        if (simple_name.indexOf('/', fn) >= 0)
+            simple_name = simple_name.substring(0, fn) + mangleIdentifier(simple_name.substring(fn));
         return component_pkg_class + GEAR +"$" +
         simple_name + static_parameters + ENVELOPE + "$" + HEAVY_CROSS + generic_arrow_schema;
     }

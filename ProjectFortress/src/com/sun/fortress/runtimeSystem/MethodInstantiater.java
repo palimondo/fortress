@@ -29,11 +29,14 @@ import com.sun.fortress.useful.Useful;
 public class MethodInstantiater extends MethodVisitor {
 
     InstantiationMap xlation;
+    /* Of the static parameters, only an opr parameter names a method, as Instantiater.visitMethod writes it. */
+    InstantiationMap oprs;
     InstantiatingClassloader icl;
 
-    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiatingClassloader icl) {
+    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiationMap oprs, InstantiatingClassloader icl) {
         super(Opcodes.ASM9, mv);
         this.xlation = xlation;
+        this.oprs = oprs;
         this.icl = icl;
     }
 
@@ -182,6 +185,7 @@ public class MethodInstantiater extends MethodVisitor {
     }
 
     public void visitLdcInsn(Object cst) {
+        if (cst instanceof Type) cst = Type.getType(xlation.getFieldDesc(((Type) cst).getDescriptor()));
         mv.visitLdcInsn(cst);
     }
 
@@ -286,7 +290,7 @@ public class MethodInstantiater extends MethodVisitor {
                     }
                 }
             }
-            name = xlation.getMethodName(name);
+            name = oprs.getMethodName(name);
             desc = xlation.getMethodDesc(desc);
             if (descSplice != null)
                 desc = "(" + descSplice + desc.substring(1);
