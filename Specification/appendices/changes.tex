@@ -7765,6 +7765,47 @@ sentences are unchanged and enclose the new one.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{A reference to a field of a trait}
+\seclabel{revival-trait-field-receiver}
+
+\begin{description}
+\item[Affected section] \secref{fields}.
+\item[Change] A ``naked'' identifier reference to a field of a trait, within the
+declaration of the trait, is a static error: the trait's body names the field by
+dotted field access, as \EXP{\mathord{\KWD{self}}.\VAR{id}}.
+The Working Draft implied that such a reference invokes the getter of the field.
+The passage gains a box.
+An object declaration or object expression still names its own fields by
+``naked'' references.
+\item[Rationale] This change does not follow from route~A.
+A note of the team in \secref{methods}, of 11~August 2008, says that such a
+reference is not allowed, ``We require a dotted field access by a `self.'
+prefix'', and a release build hides it.
+The team's name resolution states the same rule in a comment of 14~August 2008
+(commit \texttt{3de10c33e}): ``References to all three must have an explicit
+receiver'', of the fields, getters and setters of a trait.
+No implementation ran the other reading: both accepted the reference and stopped
+where it was evaluated.
+A reversal would make the reference a call of the getter, or of the setter where
+it is assigned, in the name resolution that both implementations share.
+\item[Effect] Both implementations refuse the reference
+(\nolinkurl{ProjectFortress/tests/NakedTraitFieldRefusedWalk.fss}).
+Departure: they do not refuse a ``naked'' reference to a getter, or to a field
+that the trait inherits, where a top-level variable or function has its name
+(row~NEW-F-2 of the revival's gap ledger).
+\item[Original text] \nolinkurl{Specification-1.0-frozen/basic/objects.tex},
+lines 337--345:
+\begin{quote}
+Within an object declaration or object expression, a field can be accessed by a
+``naked'' identifier reference.
+Unlike within trait declarations, such a reference does \emph{not} invoke the
+getter or setter method of that name.
+To invoke a getter or setter of that name, it is necessary to use dotted field
+access.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{The reach of the rule for an operator parameter's method}
 \seclabel{revival-opr-parameter-reach}
 

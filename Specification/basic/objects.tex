@@ -373,12 +373,19 @@ What about:
 Within an object declaration or object expression,
 a field can be accessed by a ``naked'' identifier reference
 (see \secref{idn-ref}).
-Unlike within trait declarations,
-such a reference does \emph{not}
+Such a reference does \emph{not}
 invoke the getter or setter method of that name.
 To invoke a getter or setter of that name,
 it is necessary to use dotted field access
 (see \secref{field-access}).
+Within a trait declaration, a ``naked'' reference to a field of the trait is a
+static error: the trait's body names the field by dotted field access, as
+\EXP{\mathord{\KWD{self}}.\VAR{id}}.
+\revision{revival-trait-field-receiver}{The Working Draft of February 2011 said
+here ``Unlike within trait declarations, such a reference does not invoke the
+getter or setter method of that name'', as if a ``naked'' reference within a
+trait declaration invoked it. The team's note in \secref{methods}, which a
+release build hides, does not allow that reference.}
 
 \section{Value Objects}
 \seclabel{value-objects}
