@@ -1,0 +1,13 @@
+(* The type of the call shows the instance that the checker takes: OR(ZZ32,Boolean). *)
+component GiveOneTyped
+export Executable
+
+one(x: ZZ32): ZZ32 = 1
+
+give[\T, U\](f: T -> U, y: U): U = y
+
+call(): String = give(one, true)
+
+run(): () = println("compiled")
+
+end
