@@ -2931,11 +2931,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Label handler = new Label();
         Label done = new Label();
 
+        Option<Type> labelType = x.getInfo().getExprType();
+        if (labelType.isNone())
+            throw sayWhat(x, "Missing type information for a label block");
+
         // The label's name is in scope in the body only.
         CodeGen cg = new CodeGen(this);
         cg.addLocalVar(target);
         mv.visitLabel(start);
         x.getBody().accept(cg);
+        castResult(x.getBody(), labelType.unwrap());
         mv.visitLabel(end);
         target.pushValue(mv);
         mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "completed", "(Ljava/lang/Object;)V");
@@ -2951,9 +2956,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         target.pushValue(mv);
         mv.visitMethodInsn(INVOKESTATIC, LABEL_EXIT, "leave",
                            "(Ljava/lang/Throwable;Ljava/lang/Object;)Ljava/lang/Object;");
-        Option<Type> labelType = x.getInfo().getExprType();
-        if (labelType.isNone())
-            throw sayWhat(x, "Missing type information for a label block");
         if (!(labelType.unwrap() instanceof BottomType))
             InstantiatingClassloader.generalizedCastTo(mv,
                 NamingCzar.jvmTypeDesc(labelType.unwrap(), thisApi(), Flatten.Role.CAST_TARGET));
@@ -3404,7 +3406,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
          mv.visitLabel(l0);
          body.accept(this);
-         castToTypeBelow(body, joined);
+         castResult(body, joined);
          mv.visitLabel(l1);
          if (!handles && finallyClause.isNone()) return;
          mv.visitJumpInsn(GOTO, normal);
@@ -3436,7 +3438,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
                                         "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
                      bindAndGenerateClauseBody(name, match, clause.getBody());
-                     castToTypeBelow(clause.getBody(), joined);
+                     castResult(clause.getBody(), joined);
                      mv.visitJumpInsn(GOTO, normal);
                      mv.visitLabel(end);
                  }
@@ -4419,7 +4421,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Compile the body in the parameter environment
 
         body.accept(this);
-        castToTypeBelow(body, declaredResult);
+        castResult(body, declaredResult);
         try {
             exitMethodScope(selfIndex, selfVar, paramsGen);
         } catch (Throwable t) {
@@ -5132,7 +5134,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.addParams(params, Naming.NO_SELF);
         
         body.accept(cg);
-        cg.castToTypeBelow(body, rt);
+        cg.castResult(body, rt);
 
         cg.methodReturnAndFinish();
         cg.cw.dumpClass(names.PCNOuter, names.xldata);
@@ -5278,7 +5280,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.addParams(params, Naming.NO_SELF);
 
         body.accept(cg);
-        cg.castToTypeBelow(body, rt);
+        cg.castResult(body, rt);
 
         cg.methodReturnAndFinish();
         cg.cw.dumpClass(names.PCNOuter, names.xldata);
@@ -5889,7 +5891,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
             // emit code for condition true
             ifclause.getBody().accept(this);
-            castToTypeBelow(ifclause.getBody(), joined);
+            castResult(ifclause.getBody(), joined);
             mv.visitJumpInsn(GOTO, done);
 
             // control goes to following label if condition false (and we continue tests)
@@ -5899,7 +5901,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Option<Block> maybe_else = x.getElseClause();
         if (maybe_else.isSome()) {
             maybe_else.unwrap().accept(this);
-            castToTypeBelow(maybe_else.unwrap(), joined);
+            castResult(maybe_else.unwrap(), joined);
         } else {
             pushVoid();
         }
@@ -9701,12 +9703,33 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
+    /* Casts the value of the body of a function or a label, or of an arm of a conditional or a
+       try, on the stack at the type of e, to the type declared for it, or of the whole expression. */
+    private void castResult(Expr e, Type declared) {
+        castToTypeBelow(e, declared);
+        Option<Type> t = e.getInfo().getExprType();
+        if (t.isSome()) castTupleElement(t.unwrap(), declared);
+    }
+
     /* Casts an element of a tuple, on the stack at the type from, to the type of the name of a
-       tuple binding or the parameter that takes it, where that is another arrow or tuple type:
-       a function and a tuple implement the interface of their own type alone. */
+       tuple binding or the parameter that takes it, where that is another arrow or tuple type. */
     private void castTupleElement(Type from, Type to) {
-        if ((to instanceof ArrowType || to instanceof TupleType) && 0 != NodeComparator.compare(from, to))
+        if (needsCastTo(to, thisApi(), from, thisApi()))
             conditionallyCastParameter(Wrapper.make(from), to);
+    }
+
+    /*
+     * Whether a value of the type from has to be cast to stand where the type to is declared,
+     * since that is an arrow or a tuple type of another class: a function and a tuple implement
+     * the interface of their own type alone.  Each type is read in its own component or api.
+     */
+    public static boolean needsCastTo(Type to, APIName toApi, Type from, APIName fromApi) {
+        if (!(to instanceof ArrowType || to instanceof TupleType) || NodeUtil.isVoidType(to) ||
+            from instanceof BottomType)
+            return false;
+        return !(from instanceof ArrowType || from instanceof TupleType) ||
+            !NamingCzar.jvmTypeDesc(to, toApi, Flatten.Role.CAST_TARGET).equals(
+                 NamingCzar.jvmTypeDesc(from, fromApi, Flatten.Role.CAST_TARGET));
     }
 
     private void generateHigherOrderCall(Type t) {

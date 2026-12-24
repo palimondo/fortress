@@ -1,0 +1,4 @@
+tests=ResultAtSubtypeArrowReturned
+link
+run
+run_out_contains=PASS

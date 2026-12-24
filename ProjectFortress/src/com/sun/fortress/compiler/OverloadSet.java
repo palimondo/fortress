@@ -2247,7 +2247,9 @@ members.get(0) + "\n" +
      * arm f declares another return type, or where f's declared return type names f's
      * own static parameters or, for a functional method, those of its trait, which no
      * class of this dispatcher names, casts the arm's
-     * result to the range.  The Return Type Rule makes the result a value of the range
+     * result to the range.  So it does where the range is an arrow or a tuple type and the
+     * arm declares another: a function and a tuple implement the interface of their own
+     * type alone.  The Return Type Rule makes the result a value of the range
      * at every instance at which the arm is reached; the JVM's verifier, which reads
      * the arm's declared return type, is told so.
      */
@@ -2263,7 +2265,8 @@ members.get(0) + "\n" +
         Type f_return = f.getReturnType();
         if (f_return instanceof BottomType) return false;
         if (!(range instanceof VarType))
-            return namesStaticParameter(f_return, armStaticParameters(f.getF()));
+            return CodeGen.needsCastTo(range, principalMember.tagA, f_return, f.tagA) ||
+                   namesStaticParameter(f_return, armStaticParameters(f.getF()));
         return !(f_return instanceof VarType
                  && ((VarType) f_return).getName().getText().equals(((VarType) range).getName().getText()));
     }

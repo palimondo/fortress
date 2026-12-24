@@ -1,0 +1,29 @@
+(* A typecase whose clauses are pairs of which one element type lies below the other's is a pair of the wider type, and its elements can be bound to two names, as an if's can (typecase.tex, section "Typecase Expressions": its type is the union of the types of its clauses). *)
+component XXXTypecaseTupleClauseTakenApart
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+pick(x: Any, s: Shape, k: ZZ32): String = do
+    (a, n) = typecase x of
+        t: String => (Disc, k)
+        else => (s, k)
+      end
+    a.nm()
+  end
+
+run(): () = do
+    assert(pick(2, Sq, 1), "sq", "the pair of the wider element type")
+    assert(pick("s", Sq, 1), "disc", "the pair of the narrower element type")
+    println("PASS")
+end
+
+end
