@@ -169,6 +169,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         traitFields = joinFields(params, vars).toList
         extendWithFields(traitFields.toSet)
         extendWithAccessors(span, gettersAndSetters, provided, traitFields.toSet)
+        selfMembers = traitFields ::: selfMembers
         extendWithMethods(inheritedMs ++ fns, traitFields.toSet)
         val result = STraitDecl(info,
                                 STraitTypeHeader(sparams, mods, name, where, throwsC,
@@ -351,6 +352,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         checkAccessorsBesideInherited(params, decls, fns, provided, oe)
         checkDottedBesideFunctional(params, decls, provided, oe, "The object expression")
         val old_env = env
+        val old_selfMembers = selfMembers
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
         extendWithAccessors(span, gettersAndSetters, provided, vars)
@@ -365,6 +367,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                                                   new_decls),
                                  self)
         env = old_env
+        selfMembers = old_selfMembers
         result
 
       /**
@@ -444,13 +447,13 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           if (!result.isDefined) { // api.isDefined must be false
             if (namesAccessor(name)) {
               error("Variable " + name + " is not defined here: a getter or a setter is named " +
-                    "only through a receiver, as self." + name + ".", name)
+                    "only through a receiver, " + receiverForm(name) + ".", name)
               return vref
             }
             if (traitFields.exists(f => f.getText == name.getText &&
                                         toSet(env.explicitVariableNames(name)).exists(_ eq f))) {
               error("Variable " + name + " is not defined here: a trait's body names a field " +
-                    "of the trait only through a receiver, as self." + name + ".", name)
+                    "of the trait only through a receiver, " + receiverForm(name) + ".", name)
               return vref
             }
             (env.explicitVariableNames(name),
@@ -808,12 +811,22 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                                   ownFields: Set[Id]): Unit = {
     val names = own.map(_.getText) ++ provided.flatten.collect { case m if m.accessor => m.name } --
                 ownFields.map(_.getText)
-    if (!names.isEmpty) {
-      val ids = names.map(NF.makeId(span, _))
+    val ids = names.map(NF.makeId(span, _))
+    selfMembers = ids.toList
+    if (!ids.isEmpty) {
       ids.foreach(accessors.put(_, env))
       extendWithVarsNoCheck(ids)
     }
   }
+
+  /* The members of the innermost type or object expression being walked that a reference must
+   * name through a receiver, by identity, and how a refusal writes that receiver: self, but
+   * within an object expression self has no member of an enclosing type. */
+  private var selfMembers = List[Id]()
+  private def receiverForm(name: Id): String =
+    if (toSet(env.explicitVariableNames(name)).exists(v => selfMembers.exists(_ eq v)))
+      "as self." + name
+    else "as o." + name + " with o = self bound outside the object expression"
 
   /* The names that extendWithAccessors put into the environment, by identity, each with the
    * environment that it was put into. */
