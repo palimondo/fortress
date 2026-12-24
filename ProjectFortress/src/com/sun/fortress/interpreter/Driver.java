@@ -326,12 +326,12 @@ public class Driver {
                                                                                 new HashSet<String>());
 
                     for (String s : api_cw.getTopLevelRewriteNames()) {
-                        if (!except_names.contains(s) && !cw.isOwnName(s) && !cw.excludedImportNames.contains(s)) {
+                        if (!except_names.contains(s) && !cw.isOwnName(s)) {
                             change |= cw.injectAtTopLevel(s, s, api_cw, cw.excludedImportNames);
                         }
                     }
                     for (String s : api_cw.getFunctionals()) {
-                        if (!except_names.contains(s) && !cw.excludedImportNames.contains(s)) {
+                        if (!except_names.contains(s)) {
                             change |= cw.injectAtTopLevel(s, s, api_cw, cw.excludedImportNames);
                         }
                     }
