@@ -1,8 +1,8 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 16:33 UTC on 2026-12-24, before the compaction that the curator ordered as he left for Christmas evening. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. written whole by the coordinator at 16:31 UTC on 2026-12-24, before the compaction that the curator ordered as he left for Christmas evening. -->
 
 # Boot note
 
-**State at 16:33 UTC on 2026-12-24** (17:33 his time), context 615K. `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`.
+**State at 16:31 UTC on 2026-12-24** (17:31 his time), context 615K. `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`.
 
 ## He is away, with his family, and trusts the session to go on
 
@@ -27,7 +27,7 @@ Everything is in `<scratchpad>/two-studies-on-blocks.md`, his words with each st
 
 **The order of the steps,** each by workers, none by the coordinator itself:
 1. **Requirements: done,** 18 queries, `<scratchpad>/index-requirements.md` (copy beside the plan's); the text for him to hear is the result of run `wf_9c1e911a-38e`. He was told that he sees them before anybody makes the vocabulary, and left before. So it waits for his return, with its one question: by "the requirements for the job", did he mean what he wants to be able to ask, or what each reader has to find and mark, and how reliably?
-   **Steps 1 and 2 go on by themselves since 16:35 UTC:** workflow `the-vocabulary-of-the-index`: Fable 5.1 holds the queries against his words in his place, an Opus worker makes SCHEME.md and PILOT-PLAN.md on `wip/reading`, two critics attack them, one worker mends. Its run ID: `<scratchpad>/batch45/checkins.txt`.
+   **Steps 1 and 2 go on by themselves since 16:31 UTC:** workflow `the-vocabulary-of-the-index`: Fable 5.1 holds the queries against his words in his place, an Opus worker makes SCHEME.md and PILOT-PLAN.md on `wip/reading`, two critics attack them, one worker mends. Its run ID: `<scratchpad>/batch45/checkins.txt`.
 2. **The scheme:** one Opus worker, from the queries back. A field stays only if a query needs it. Names and definitions from the standards' own texts in `<scratchpad>/vocab/` (ISO 24617-2, chapter and draft of 2019; Graesser and Person 1994; IBIS; questions-options-criteria), our own names only where none has one, marked as ours. Several functions for one passage, one in each dimension ("multiple tags"). It starts from the mended reader on `wip/reading` (`c1d7c5e6a2`: READING.md, TRIAL.md, reader.py). Beside that, the marks need: one question for each mark; the range holds the whole wording; a rule for "about the way of working".
 3. **The pilot,** on one and the same text for all, compared **by list price, not raw tokens** (his rule): big pieces against one turn at a time and sizes between; Haiku medium, Sonnet low and medium, Opus low; the same question asked twice of one model; Haiku with a checker; every layer; two different readers for the agreement on each new label. A part of September too. Known so far, by price with Sonnet medium on big pieces as 1 (83 % of the known points): Opus low 2 (93 %), Sonnet with two questions 2.3 (91 %); one turn at a time, on other points: Haiku medium 0.2 (93 %, half the turns), Sonnet low 1.9 (95 %), Opus low 3.8 (99 %). Ties need Sonnet at least: Haiku closed open points (40 to 187 wrong ties against 2).
 4. **Fable 5.1 reviews the whole** (requirements, scheme, pilot, the run's script and cost) from his words: is it the right job? As a Workflow agent, `claude-fable-5-1`.
