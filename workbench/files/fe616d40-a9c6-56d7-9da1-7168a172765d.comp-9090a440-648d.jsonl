@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "1d6138b48a7c"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T16:02Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "dd33f842c50e"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T16:06Z"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": null, "how": "program"}
 {"id": "f7f68d4c-588d", "timestamp": "2026-12-24T15:24:42.134Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "loaded"}
@@ -103,3 +103,10 @@
 {"id": "aef3feec-cd9d", "timestamp": "2026-12-24T16:01:22.209Z", "file": null, "how": "program"}
 {"id": "08a76482-741f", "timestamp": "2026-12-24T16:01:31.521Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/notes.md", "how": "read", "part": "last 40"}
 {"id": "08a76482-741f", "timestamp": "2026-12-24T16:01:31.521Z", "file": null, "how": "program"}
+{"id": "660c4e9f-2fd7", "timestamp": "2026-12-24T16:05:27.897Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/vocab/webfetch-1798128294925-4gyelh.txt", "how": "searched", "part": "55-55 207-207", "words": "check question\\|propositional question\\|set question\\|choice question"}
+{"id": "660c4e9f-2fd7", "timestamp": "2026-12-24T16:05:27.897Z", "file": null, "how": "program"}
+{"id": "84801d30-71c8", "timestamp": "2026-12-24T16:05:32.603Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/vocab/iso-chapter-2017.txt", "how": "read", "part": "195-262"}
+{"id": "84801d30-71c8", "timestamp": "2026-12-24T16:05:32.603Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/vocab/graesser-person-1994.txt", "how": "read", "part": "262-345"}
+{"id": "3246c063-eb7e", "timestamp": "2026-12-24T16:05:34.568Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/vocab/iso-chapter-2017.txt", "how": "searched", "part": "13-14 72-72 103-103 172-173 175-175 321-321 335-335 341-341 618-618 633-633 642-642 644-644 1701-1706 1788-1793 2760-2766 3251-3257 5120-5125 5675-5680 5707-5712", "words": "certainty\\|sentiment\\|conditionality"}
+{"id": "3246c063-eb7e", "timestamp": "2026-12-24T16:05:34.568Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/vocab/iso-24617-2-draft-2019.txt", "how": "searched", "part": "13-14 72-72 103-103 172-173 175-175 321-321 335-335 341-341 618-618 633-633 642-642 644-644 1701-1706 1788-1793 2760-2766 3251-3257 5120-5125 5675-5680 5707-5712", "words": "autoNegative\\|auto-negative\\|alloNegative\\|feedback elicitation"}
+{"id": "3246c063-eb7e", "timestamp": "2026-12-24T16:05:34.568Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/vocab/iso-24617-2-draft-2019.txt", "how": "searched", "part": "13-14 72-72 103-103 172-173 175-175 321-321 335-335 341-341 618-618 633-633 642-642 644-644 1701-1706 1788-1793 2760-2766 3251-3257 5120-5125 5675-5680 5707-5712", "words": "^ *checkQuestion\\|check question *$"}
