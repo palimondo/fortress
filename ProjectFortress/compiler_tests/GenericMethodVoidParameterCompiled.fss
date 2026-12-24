@@ -1,0 +1,39 @@
+(* A dotted method with a static parameter of its own whose one parameter has the type () takes the void value, compiled (expressions/method-invocation.tex, section "Dotted Method Invocations"; types-vals-vars.tex, section "Special Types"). *)
+component GenericMethodVoidParameterCompiled
+export Executable
+
+isVoid(x: Any): Boolean =
+  typecase x of
+    () => true
+    else => false
+  end
+
+nothing(): () = ()
+
+trait Speaker
+  say[\T\](v: ()): String
+  bare[\T\](): String
+end
+
+object Teller extends Speaker
+  name[\T\](v: ()): String = "a teller"
+  say[\T\](v: ()): String = "said"
+  bare[\T\](): String = "bare"
+end
+
+object Keeper[\S\]
+  keep[\T\](v: S): Any = v
+end
+
+say(s: Speaker): String = s.say[\ZZ32\](())
+
+run(): () = do
+  assert(Teller.name[\ZZ32\](()), "a teller", "the void value at a generic method")
+  assert(Teller.name[\ZZ32\](nothing()), "a teller", "a call's void value at a generic method")
+  assert(say(Teller), "said", "the void value at a generic method of a trait")
+  assert(Teller.bare[\ZZ32\](), "bare", "a generic method without parameters")
+  assert(isVoid(Keeper[\()\].keep[\ZZ32\](())), "the void value at a generic method whose parameter has its object's type parameter")
+  println("PASS")
+end
+
+end

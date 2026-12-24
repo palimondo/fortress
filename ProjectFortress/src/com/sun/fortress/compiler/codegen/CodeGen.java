@@ -9064,12 +9064,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * Whether the generic method that a dotted call names, with nsargs static arguments, at the
      * tuple domain_type, declares one parameter: a generic declaration of the name that the
      * receiver's type holds with nsargs static parameters declares one, and none declares a
-     * parameter for each of the tuple's elements.  A declaration of another number of
-     * parameters cannot take the call.
+     * parameter for each of the tuple's elements, which is no parameter where domain_type is
+     * ().  A declaration of another number of parameters cannot take the call.
      */
     private boolean genericMethodTakesOneParameter(Type receiverType, IdOrOp method, int nsargs,
                                                    Type domain_type) {
-        if (!(domain_type instanceof TupleType) || NodeUtil.isVoidType(domain_type)) return false;
+        if (!(domain_type instanceof TupleType)) return false;
         if (!(receiverType instanceof TraitType)) return false;
         int n = ((TupleType) domain_type).getElements().size();
         boolean one = false;
