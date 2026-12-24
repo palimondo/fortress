@@ -136,10 +136,11 @@ The same holds for a program of my own with two `opr` parameters at one type, an
 
 ## 6. Defects met on the way
 
-Both are about a coercion's `where` clause. Both stood on the base, and neither is repaired here: each needs the arrow of a coercion to carry the clause as a function's does (`STypesUtil.makeArrowFromFunctional`, whose `declWhere` has no case for a `Coercion`), which is more than a double.
+Two are about a coercion's `where` clause. Both stood on the base, and neither is repaired here: each needs the arrow of a coercion to carry the clause as a function's does (`STypesUtil.makeArrowFromFunctional`, whose `declWhere` has no case for a `Coercion`), which is more than a double. The skeptic met the third; it too stood on the base.
 
-- **A constraint `U extends Shape` in a coercion's `where` clause is not read.** `v: Word = Tag[\Octet\](5)` compiles for `coerce[\U\](x: Tag[\U\]) where { U extends Shape }` and prints 5, though `Octet` is no `Shape`; written as a bound, `coerce[\U extends Shape\]`, it is refused. `NEW-D-1`; the program is `programs/CoercionWhereBound.fss` beside this report.
-- **A coercion whose size condition names a variable of its own `where` clause never applies.** `coerce[\U\](x: Tag[\U\]) where [\nat n\] { U extends {X[\n\]}, n >= 1 }` is refused at `n = 1`, where a function under the same clause is accepted. `NEW-D-2`; `compiler_tests/XXXCoercionWhereVariableCondition.test`.
+- **A constraint `U extends Shape` in a coercion's `where` clause is not read.** `v: Word = Tag[\Octet\](5)` compiles for `coerce[\U\](x: Tag[\U\]) where { U extends Shape }` and prints 5, though `Octet` is no `Shape`; written as a bound, `coerce[\U extends Shape\]`, it is refused. `NEW-D-1`; the program is `programs/CoercionWhereBound.fss` beside this report. The gated test is `compiler_tests/XXXCoercionWhereBoundCondition.test`: a valid program, in which `Tag[\Octet\]` converts to one of two types alone, is refused, 'Ambiguous coercion in call to function take'; with the bound in the header it prints PASS.
+- **A coercion whose size condition names a variable of its own `where` clause never applies.** `coerce[\U\](x: U) where [\nat n\] { U extends {X[\n\]}, n >= 1 }` is refused at `n = 1`, where a function of the same parameter type under the same clause is accepted. `NEW-D-2`; `compiler_tests/XXXCoercionWhereVariableCondition.test`. The skeptic respelled the test: the coercion took a `Tag[\U\]`, where a function under the same clause is refused too, by `NEW-D-4`.
+- **A size that only a type parameter's bound names is not found where an argument fixes that parameter inside a type.** `sizeOf[\nat n, U extends X[\n\]\](x: Tag[\U\])` is refused at a `Tag[\O\]`, `O` an `X[\1\]`; at `x: U` it is accepted, and walk answers 1 at both. The same with `n` a `where`-clause variable. `NEW-D-4`; `compiler_tests/XXXSizeFixedThroughBound.test`.
 
 The expected failure, through the harness:
 
@@ -147,12 +148,12 @@ The expected failure, through the harness:
      Saw expected failure
     OK (1 test)
 
-and with the clause taken out for one run, then put back:
+and with the clause taken out for one run, then put back (the coercion's parameter was a `Tag[\U\]` in both runs; with `x: U` and no clause the program prints PASS):
 
     Expected failure: with the where clause removed the program compiles, and the harness reports the test red, 'Saw wrong failure'
     1) compiler_tests/XXXCoercionWhereVariableCondition(…)… AssertionFailedError: Saw wrong failure. compile
 
-Walk refuses both programs for another reason, 'RHS expression type Tag[\Sq\] is not assignable to LHS type Word': it applies no coercion with static parameters of its own except a numeral's, with a `where` clause or without. R-513 records that for a generic type's coercion; the note in `record.md` adds a plain type's.
+Walk refuses both coercions' programs for another reason, as 'RHS expression type Tag[\Sq\] is not assignable to LHS type Word': it applies no coercion with static parameters of its own except a numeral's, with a `where` clause or without. R-513 records that for a generic type's coercion; the note in `record.md` adds a plain type's.
 
 ## 7. Decisions
 
