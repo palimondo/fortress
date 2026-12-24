@@ -1,0 +1,17 @@
+(* An object with a var field of type () loads, and the field is read and assigned, compiled (objects.tex, section "Field Declarations"; types-vals-vars.tex, section "Special Types"). *)
+component XXXVoidVarFieldCompiled
+export Executable
+
+object Cell(var v: (), n: ZZ32)
+  clear(): () = v := ()
+end
+
+run(): () = do
+  println("REACHED")
+  c = Cell((), 3)
+  c.clear()
+  assert(c.n, 3, "the field beside a var field of type ()")
+  println("PASS")
+end
+
+end

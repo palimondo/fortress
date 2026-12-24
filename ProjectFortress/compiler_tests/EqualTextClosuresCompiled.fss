@@ -1,0 +1,49 @@
+(* Two function expressions, or two tasks, of one text at two places each name the static parameters of their own place's types, compiled (expressions/function.tex, section "Function Expressions"). *)
+component EqualTextClosuresCompiled
+export Executable
+
+trait Held[\T\]
+  held(): T
+  tally(): ZZ32
+end
+
+trait Two[\T, nat m, nat n\] extends Held[\T\] end
+trait One[\T, nat n\] extends Held[\T\] end
+
+object MakeTwo[\T, nat m, nat n\](v: T) extends Two[\T,m,n\]
+  held(): T = v
+  tally(): ZZ32 = m + n
+end
+
+object MakeOne[\T, nat n\](v: T) extends One[\T,n\]
+  held(): T = v
+  tally(): ZZ32 = n
+end
+
+before[\T, nat m, nat n\](b: Two[\T,m,n\]): () -> T = fn () => b.held()
+before'[\T, nat n\](b: One[\T,n\]): () -> T = fn () => b.held()
+
+after[\T, nat n\](a: One[\T,n\]): () -> T = fn () => a.held()
+after'[\T, nat m, nat n\](a: Two[\T,m,n\]): () -> T = fn () => a.held()
+
+work(k: ZZ32): ZZ32 = do
+  s: ZZ32 := 0
+  i: ZZ32 := 0
+  while i < k do i := i + 1; s := s + i end
+  s
+end
+
+sum[\T, nat m, nat n\](b: Two[\T,m,n\]): ZZ32 = work(b.tally()) + work(b.tally())
+sum'[\T, nat n\](b: One[\T,n\]): ZZ32 = work(b.tally()) + work(b.tally())
+
+run(): () = do
+  assert((before'[\ZZ32,3\](MakeOne[\ZZ32,3\](6)))(), 6, "a closure over one size, after one of its text over two sizes")
+  assert((after'[\ZZ32,3,4\](MakeTwo[\ZZ32,3,4\](8)))(), 8, "a closure over two sizes, after one of its text over one size")
+  assert(sum'[\ZZ32,2\](MakeOne[\ZZ32,2\](5)), 6, "a task over one size, after one of its text over two sizes")
+  assert((before[\ZZ32,3,4\](MakeTwo[\ZZ32,3,4\](5)))(), 5, "a closure over two sizes, before one of its text over one size")
+  assert((after[\ZZ32,3\](MakeOne[\ZZ32,3\](7)))(), 7, "a closure over one size, before one of its text over two sizes")
+  assert(sum[\ZZ32,1,2\](MakeTwo[\ZZ32,1,2\](5)), 12, "a task over two sizes, before one of its text over one size")
+  println("PASS")
+end
+
+end

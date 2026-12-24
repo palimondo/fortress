@@ -4439,21 +4439,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
            type, which PARAMETERS spreads into the tuple's elements (Flatten). */
         TypeOrPattern lone = params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() ?
             params.get(0).getIdType().unwrap() : null;
-        if (lone instanceof Type && NodeUtil.isVoidType((Type) lone))
-            return paramsGen;
-        if (lone instanceof Type && NamingCzar.spreadsTuple((Type) lone, Flatten.Role.PARAMETERS)) {
+        if (lone instanceof Type && NodeUtil.isVoidType((Type) lone)) {
+            // A local holds the void value, for a body that reads the parameter.
+            VarCodeGen v = new VarCodeGen.LocalVar(params.get(0).getName(), (Type) lone, this);
+            addLocalVar(v);
+            paramsGen.add(v);
+            pushVoid();
+            v.assignValue(mv);
+        } else if (lone instanceof Type && NamingCzar.spreadsTuple((Type) lone, Flatten.Role.PARAMETERS)) {
             Param p0 = params.get(0);
             TupleType tuple_type = (TupleType) lone;
-            List<Type> tuple_types = tuple_type.getElements();
             Id tuple_name = p0.getName();
-            String tuple_name_string = tuple_name.getText();
                         
+            /* The elements' names, as x1 for the first of x, are the class file's alone: a
+               body's own x1 is another variable, so none is added to the scope. */
             index = Naming.TUPLE_ORIGIN;
-            for (Type t : tuple_types) {
-                Id id = NodeFactory.makeId(tuple_name, tuple_name_string + index);
-                Param p = NodeFactory.makeParam(id, t);
-                VarCodeGen v = addParam(p);
-                paramsGen.add(v);
+            for (Type t : tuple_type.getElements()) {
+                Id id = NodeFactory.makeId(tuple_name, tuple_name.getText() + index);
+                paramsGen.add(new VarCodeGen.ParamVar(id, t, this));
                 index++;
             }
             
@@ -4469,19 +4472,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             VarCodeGen vcg = new VarCodeGen.LocalVar(tuple_name, tuple_type, this);
             
             addLocalVar(vcg);
-            paramsGen.add(vcg);
             
-            index = Naming.TUPLE_ORIGIN;
-            for (Type t : tuple_types) {
-                Id id = NodeFactory.makeId(tuple_name, tuple_name_string + index);
-                VarCodeGen vcge = getLocalVarOrNull(id);
-                vcge.pushValue(mv);
-                index++;
-            }
+            for (VarCodeGen v : paramsGen)
+                v.pushValue(mv);
             
             makeTupleOfSpecifiedType(tuple_type);
             
             vcg.assignValue(mv);
+            paramsGen.add(vcg);
             
         } else {
             for (Param p : params) {
@@ -6497,8 +6495,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // for each parameter
         // 1) add field to the class
         // 2) add field along with initializer to list of instance fields to put in the constructor
-        // 3) add parameter to local scope of init method
-        // 4) add field to scope for use in methods
+        // 3) add field to scope for use in methods
+        // The init method's own scope holds the parameters already (initializeInitMethod).
         for (int i = 0; i < params.size(); i++) {
         	Param p = params.get(i);
         	
@@ -6527,10 +6525,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    		   	//2) add field with initializer as a refernce to the parameter
    		   	initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : vcg, ExprFactory.makeVarRef(id));
    		   	
-   		   	//3) add param to scope for init method only
-   		   	initCodeGen.addStaticVar(new VarCodeGen.ParamVar(id, paramType, initCodeGen));
-   		   	
-   		   	//4) add field to scope for method codegen
+   		   	//3) add field to scope for method codegen
    		   	addStaticVar(vcg);
         }   
         
@@ -6760,10 +6755,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    /**
     * sets up a CodeGen in which to create a initialization method for an object
     * 
-    * @param params - input parameters to init function.  If empty, don't need to
-    * 					add a self parameter either (might not be able to if not for an object/trait)
-    * 					Note that this is needed to put stack parameters into the method scope
-    * 					for the inputs.
+    * @param params - input parameters to init function, which stand in its scope.  Slot 0 is the
+    * 					object's own: self is in no initializer's scope.
     * @return
     */
    private CodeGen initializeInitMethod(List<Param> params) {
@@ -6775,7 +6768,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 	                            init_sig,
 	                            null,
 	                            null);
-	   if (params.size() > 0 ) initCodeGen.addSelf();
+	   initCodeGen.mv.visitCode();
+	   initCodeGen.mv.reserveSlot0();
+	   initCodeGen.addParams(params, Naming.NO_SELF);
 	   return initCodeGen;
    }
    
@@ -6790,7 +6785,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     */
   private void instanceInitForObject(String superClass) {
   
-      mv.visitCode();
       mv.visitVarInsn(ALOAD, 0);
       mv.visitMethodInsn(INVOKESPECIAL, superClass, "<init>", Naming.voidToVoid);
        
@@ -9052,12 +9046,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * Whether the generic method that a dotted call names, with nsargs static arguments, at the
      * tuple domain_type, declares one parameter: a generic declaration of the name that the
      * receiver's type holds with nsargs static parameters declares one, and none declares a
-     * parameter for each of the tuple's elements.  A declaration of another number of
-     * parameters cannot take the call.
+     * parameter for each of the tuple's elements, which is no parameter where domain_type is
+     * ().  A declaration of another number of parameters cannot take the call.
      */
     private boolean genericMethodTakesOneParameter(Type receiverType, IdOrOp method, int nsargs,
                                                    Type domain_type) {
-        if (!(domain_type instanceof TupleType) || NodeUtil.isVoidType(domain_type)) return false;
+        if (!(domain_type instanceof TupleType)) return false;
         if (!(receiverType instanceof TraitType)) return false;
         int n = ((TupleType) domain_type).getElements().size();
         boolean one = false;
