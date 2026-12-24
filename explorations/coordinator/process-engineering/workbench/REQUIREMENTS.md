@@ -144,7 +144,7 @@ A worker built the base from all sessions (`wip/transcript-tool`, its findings o
 - The failure study's scripts match 74 quoted usage panels with a median difference of 0 (W-9).
 - In the live session 1,980 of 8,372 requests to the model made no call, and 839 made several (W-8).
 - The design's worker has made main numbers of five earlier studies again, among them case 10's 46 copies and case 3's tokens.
-- **Not shown yet:** a mark of any kind, a blind share, the step inside the running backup, anything of W-19, W-20 and W-33.
+- **Not shown yet:** marks made by a reader, a study on a blind share, the step behind the running backup, and most of W-33.
 
 ## 7. Decided on the review
 
@@ -152,7 +152,7 @@ Fable reviewed this text and the design (`evidence/fable-review.md`). The coordi
 
 - **Memory is a use that rests on the workbench and must stay possible,** not its purpose now. "This substrate goes in the direction of what I think is missing" (09:25).
 - **Episodes and topics come after the first two studies.** "Later, another idea that I have" (09:21).
-- **The readable text is stored** beside the rows, for the phone and for plain search.
+- **The readable text is stored** beside the rows, as a page for the phone and for plain search.
 - **Marks lie in the study's own folder on `main`,** with its report and its review.
 - **A blind reader sees relative times** inside a context, and nothing else of time.
 - **The first file of marks** ties each run to its batch.
