@@ -15,10 +15,16 @@ import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
+import com.sun.fortress.nodes.APIName;
+import com.sun.fortress.nodes.Id;
+import com.sun.fortress.nodes.Node;
+import com.sun.fortress.nodes.NodeUpdateVisitor;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.StaticParam;
+import com.sun.fortress.nodes.TraitType;
 import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
+import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
@@ -167,7 +173,8 @@ public final class Entry {
     /**
      * The entry of the declaration d at the place, at the static arguments at.  They stand in
      * the order of d.statics(place); null stands for the static parameters themselves, the
-     * instance at which the declaration's own code is written.
+     * instance at which the declaration's own code is written.  A plain type name in at is one
+     * of d's api or component, as in d's own types (writtenIn).
      */
     public static Entry of(FnNameInfo d, Place place, List<StaticArg> at) {
         List<StaticParam> statics = d.statics(place);
@@ -205,6 +212,23 @@ public final class Entry {
         throw new AssertionError(place);
     }
 
+    /**
+     * The static arguments args, written in the component c, for a declaration of any api: each
+     * plain type name, which is one of c's own types, with c's name before it.
+     */
+    public static List<StaticArg> writtenIn(final APIName c, List<StaticArg> args) {
+        return new NodeUpdateVisitor() {
+            @Override
+            public Node forTraitType(TraitType that) {
+                TraitType t = (TraitType) super.forTraitType(that);
+                Id id = t.getName();
+                return id.getApiName().isSome() ? t
+                    : new TraitType(t.getInfo(), NodeFactory.makeId(NodeUtil.getSpan(id), c, id.getText()),
+                                    t.getArgs(), t.getTraitStaticParams());
+            }
+        }.recurOnListOfStaticArg(args);
+    }
+
     /** The entry of a function expression or a local function: the method of its closure's class className. */
     public static Entry ofClosure(FnNameInfo d, String className) {
         return new Entry(className, Naming.APPLY_METHOD, Call.CLASS, parameters(d, null, false), result(d, null), null);
@@ -221,7 +245,7 @@ public final class Entry {
                 ? new Passed(d.self, Naming.internalToDesc(typeClass(d, inst)), Form.BOX)
                 : new Passed(d.self != Naming.NO_SELF && place >= d.self ? place + 1 : place, p.desc, p.form));
         }
-        return ofTemplate(new Template(NamingCzar.javaPackageClassForApi(d.ifNone),
+        return ofTemplate(new Template(NamingCzar.javaPackageClassForApi(d.type.getName().getApiName().unwrap(d.ifNone)),
                                        d.type.getName().getText() + Naming.UP_INDEX + d.getName().getText(),
                                        schema(closure), statics),
                           decoration(statics, at, d), parameters, result(d, inst), null);

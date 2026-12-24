@@ -25,6 +25,7 @@ import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.ArrowType;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.FnDecl;
+import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.ObjectDecl;
@@ -119,14 +120,23 @@ public class FnNameInfo {
              ifNone, (IdOrOp) x.getHeader().getName(), NodeUtil.getSpan(x));
     }
 
-    /** A declaration in an index; a method in an api's index stands in that api, whichever component asks. */
+    /**
+     * A declaration in an index.  A method in an api's index stands in that api, whichever
+     * component ifNone asks: its type has the api's name.  The plain names in its parameters
+     * and its result are ifNone's all the same: a type that ifNone declares can take the place
+     * of a static parameter of the trait from which the method is inherited.
+     */
     public FnNameInfo(Functional x, APIName ifNone) {
         this(x, x instanceof HasTraitStaticParameters ? ((HasTraitStaticParameters) x).traitStaticParameters()
                  : Collections.<StaticParam>emptyList(),
-             x instanceof HasSelfType ? NodeFactory.makeTraitType(((HasSelfType) x).declaringTrait(),
+             x instanceof HasSelfType ? NodeFactory.makeTraitType(declaringTrait((HasSelfType) x),
                      STypesUtil.staticParamsToArgs(((HasSelfType) x).traitStaticParameters())) : null,
-             x instanceof HasSelfType && ((HasSelfType) x).declarerIsObject(),
-             x instanceof Method ? ((Method) x).declaringApi().unwrap(ifNone) : ifNone);
+             x instanceof HasSelfType && ((HasSelfType) x).declarerIsObject(), ifNone);
+    }
+
+    private static Id declaringTrait(HasSelfType x) {
+        Id trait = x.declaringTrait();
+        return x instanceof Method && trait.getApiName().isNone() ? NodeFactory.makeId(((Method) x).declaringApi(), trait) : trait;
     }
 
     /** A declaration in an index, as a method of the type in, which declares or inherits it. */
