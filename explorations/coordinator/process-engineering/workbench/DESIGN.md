@@ -176,7 +176,9 @@ Whether a text that was read was also used, only a reader can say.
 | 5 | The pilots, once the inventory of the curator's points is clean (37) | |
 | Later | The workers' files; `episodes` on the contexts that the pilots have read, tested against the 28 questions; then `topics`; then the way back into the context | |
 
-Step 4 is switched on by copying `explorations/coordinator/transcript-backup/backup.sh` over `scripts/backup.sh` in the backup's worktree.
+Step 4 is switched on by this line, once the scripts stand on `main`. `install` puts a new file in the place of the old one, so a pass that runs is not disturbed. Then commit `scripts/` on the backup's branch by hand, since the backup commits only its own folders.
+
+    cd /home/user/fortress-transcripts-blinded && flock .backup.lock install -m 755 /home/user/fortress/explorations/coordinator/transcript-backup/backup.sh scripts/backup.sh
 
 ## 10. What can wait
 
