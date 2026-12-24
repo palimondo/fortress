@@ -10,6 +10,8 @@ I repaired, the runs and the checks.
 - **Two inputs of the choice were missing in the kept question.** Each let an answer be given to a call whose answer is another. On `main` both
   programs are right. With the patches alone, one ran the wrong declaration with no message, and the other refused a valid call. Both are
   repaired in `81ed400f52`, each with a gated test that was red.
+- **A third defect, found by the skeptic:** a kept answer gave one type node to all the calls that share it, and of alike calls that make an ill-formed
+  type only the first was refused. Repaired in `6c9e9bc5d6`, with a gated test that was red: `SKEPTIC.md`, section 2.
 - Every other check agrees with the probe: the patches' tests pass, and the two programs that are refused each time give the base's text.
 
 ## 2. What was wrong, what changed, and which way was followed
@@ -136,7 +138,7 @@ call's own arguments (`Functionals.typedByChoice`). It holds.
 
 **The last change of patch 0007** (`CoercionOracle.byElement`, `noLessSpecific`). For two tuples of one size of trait types, or of self at one, the old formula
 is: subtype, or exclusion with coercion and rejection. Each part is defined by the elements: subtype where each is (`TypeAnalyzer.scala:332-333`;
-its other branch needs an element equal to `Bottom`, which no trait type is); exclusion where two elements exclude each other (`:600-601`); coercion
+its other branch needs an element equal to `Bottom`, which no trait type is); exclusion where two elements exclude each other (`:608-609`); coercion
 where the tuple is no subtype and each element is substitutable (`CoercionOracle.checkCoercionTuple`); rejection always, since no coercion is declared
 into a tuple (`getCoercionsTo`). Together: each element substitutable, and each a subtype or two that exclude each other. That is what the patch
 writes, and `moreSpecific`'s inequality is that not all elements are equivalent. It holds.
@@ -161,7 +163,8 @@ source files as patch 0008 left them:
 | `d2,e2,k2,o2,w2` | 2 | the same, 1,930 errors | 170 calls, 0 differ |
 
 An earlier form of the same tool gave the same for the rest, on `81ed400f52`: `f1,f2,g1,h1,u1,v1,t3` in two orders, 449 errors and 404 calls each; `a2,d2`, `e2,k2` and `o2,w2`, 2,353
-errors and 167 calls; and `+`, `=`, `<`, `/`, 809 errors and 871 calls. No text and no tree differs. So the control finds both holes, and I found no third.
+errors and 167 calls; and `+`, `=`, `<`, `/`, 809 errors and 871 calls. No text and no tree differs. So the control finds both holes, and I found no third. None of these calls makes an ill-formed
+type, so none shows the skeptic's (section 1).
 
 One difference is no answer's: an `Overloading` node that comes from a kept answer has the first reference's mark of parentheses in its info, as it has its
 place (the probe's 8.8). No code reads either: `NodeUtil.isParenthesized` takes an expression or a type, and an `Overloading` is neither.
@@ -176,7 +179,7 @@ place (the probe's 8.8). No code reads either: `NodeUtil.isParenthesized` takes 
 - C records what a component's code asks of other components in the code generator (`GraphRepository`'s `asked`), after the check. So an answer that D
   gives again hides no question from C's store. Read in C's 0005.
 - My repair touches `KeptChoice.scala` and the class `CheckerRules` of `Functionals.scala`. Neither J nor C changes those lines, so the gather's one conflict stays
-  the one of `functionals-c-j-d.txt`.
+  the one of `functionals-c-j-d.txt`. The skeptic's repair adds two lines there: the text for the gather is `evidence/functionals-c-j-d-mended.txt`.
 
 ## 8. Decisions
 
@@ -193,12 +196,13 @@ place (the probe's 8.8). No code reads either: `NodeUtil.isParenthesized` takes 
 
 ## 10. Defects, false sentences, facts
 
-- Defects of the patches: the two of section 3, both repaired. None was on `main`, so no ledger row.
+- Defects of the patches: the two of section 3 and the skeptic's (section 1), all repaired. None was on `main`, so no ledger row.
 - **A defect of `main`, on both paths, not repaired:** a folded quotient with a radix point is refused at `QQ`. `q: QQ = 1.0/3.0` gives 'Right-hand side has type RR64,
   but declared type is QQ.', and under walk 'RHS expression type RR64 is not assignable to LHS type QQ', while `1.0/4.0`, which the fold writes as one numeral, converts to `1/4`.
   `literals.tex:340-345` settles it. Recorded as the row `NEW-D-1` with two gated expected failures, `one_library_tests/XXXFoldedRadixQuotientAtQQ` and
   `tests/XXXFoldedRadixQuotientAtQQWalk`. With `1.0/4.0` in its place the first is red, as it has to be. I did not repair it: this rung keeps every verdict.
-- Sentences of the specification that the change makes false: none. No accepted program and no message changes.
+- Sentences of the specification that the change makes false: none. No accepted program changes, and of the messages only a second one for a fault that is
+  still reported inside its place (`SKEPTIC.md`, section 3).
 - Ledger rows closed: none.
 - For FACTS: `record.md`.
 - Rules for the skills: `fortress.analyzer.answers.cache=false` turns off every answer that `TypeAnalyzer.kept` keeps, so a program checked with and without it shows what a

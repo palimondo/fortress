@@ -2,7 +2,7 @@
 # made names numbered anew in each, and without an Overloading's own info, which is its first reference's.
 import re, sys
 def load(f):
-    t = re.sub(r' @(?:"[^"]*")?[0-9:~.]*', '', open(f, errors='replace').read())
+    t = re.sub(r' @(?:"[^"]*"|[0-9:~.])*', '', open(f, errors='replace').read())
     t = re.sub(r'\(Overloading\s+_info=\(ExprInfo(\s+_parenthesized=true)?\)', '(Overloading _info', t)
     d = {}
     for p in re.split(r'(?=\n[ ]*\(FnDecl)', t):
