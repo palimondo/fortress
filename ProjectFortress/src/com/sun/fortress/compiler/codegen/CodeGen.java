@@ -5685,7 +5685,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (sarg instanceof OpArg) {
                     OpArg op_sarg = (OpArg) sarg;
                     if (op_sarg.getId().getText().equals(theFunction)) {
-                        TypeConsIndex tst_tci = ci.typeConses().get(trait_self_t.getName());
+                        // this component's trait, or an imported api's
+                        TypeConsIndex tst_tci = typeAnalyzer.typeCons(trait_self_t.getName());
                         List<StaticParam> tst_tci_sp = tst_tci.staticParameters();
                         StaticParam sps = tst_tci_sp.get(arg_index);
                         theFunction = sps.getName().getText();

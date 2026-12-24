@@ -10,4 +10,8 @@ trait Q2[\opr OPA, opr OPB\]
     opr OPB(self, o: ZZ32): String
 end
 
+trait TypeAndOpr[\T extends Object, opr OP\]
+    opr OP(self, y: T): T
+end
+
 end

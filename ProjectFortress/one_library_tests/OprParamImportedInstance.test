@@ -1,3 +1,6 @@
-# A component that instantiates an imported trait with an operator parameter at OCIRC compiles against the one library.
+# A component that instantiates imported traits with operator parameters at OCIRC compiles, links and runs their methods against the one library.
 tests=OprParamImportedInstance
 compile
+link
+run
+run_out_contains=PASS
