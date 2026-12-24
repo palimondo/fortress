@@ -1,0 +1,49 @@
+component SkLit
+export Executable
+ps(k: ZZ32): (String, ZZ32) = ("call", k)
+pb(k: ZZ32): (Boolean, RR64) = (k > 3, 2.5)
+pv(k: ZZ32): (ZZ32, ZZ32, String) = (k, k, "v")
+s1(v: Any): String = do
+    (a, n) = typecase v of
+        t: String => ("lit", 1)
+        else => ps(2)
+      end
+    a || n
+  end
+s2(v: Any): String = do
+    (a, n) = typecase v of
+        t: String => (t, 1)
+        else => ps(2)
+      end
+    a || n
+  end
+b1(v: Any): String = do
+    (a, n) = typecase v of
+        t: String => (true, 1.5)
+        else => pb(2)
+      end
+    "" || a || n
+  end
+nested(v: Any): String = do
+    (a, n) = typecase v of
+        t: String => (pv(3), 1)
+        else => ((4, 5, "w"), 2)
+      end
+    (c, d, e) = a
+    "" || c || d || e || n
+  end
+varOf(v: Any): ZZ32 = do
+    p: (ZZ32, ZZ32) = (8, 9)
+    (a, b) = typecase v of
+        t: String => p
+        else => (1, 2)
+      end
+    10 a + b
+  end
+run(): () = do
+    println(s1("x")); println(s1(1)); println(s2("x")); println(s2(1))
+    println(b1("x")); println(b1(1))
+    println(nested("x")); println(nested(1))
+    println(varOf("x")); println(varOf(1))
+end
+end

@@ -1,0 +1,97 @@
+component SkClauseVarA
+export Executable
+trait Shape
+  nm(): String
+end
+trait Round extends Shape end
+object Disc extends Round
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+trait Box[\T\]
+  get(): T
+end
+object Full[\T\](x: T) extends Box[\T\]
+  get(): T = x
+end
+trait Closed comprises { Ca, Cb }
+  pick(): ZZ32 = typecase self of
+      a: Ca => do (p, q) = (a, 5); q + a.tag() end
+      b: Cb => do (p, q) = (b, 6); q + b.tag() end
+    end
+end
+object Ca extends Closed
+  tag(): ZZ32 = 10
+end
+object Cb extends Closed
+  tag(): ZZ32 = 20
+end
+
+same(s: Shape): String = typecase s of
+    r: Round => do p = (r, r); (a, b) = p; a.nm() || b.nm() end
+    t: Shape => do p = (t, 1); (a, b) = p; a.nm() end
+  end
+
+boxed(b: Box[\ZZ32\]): ZZ32 = typecase b of
+    f: Full[\ZZ32\] => do (g, k) = (f, 1); g.get() + g.x + k end
+    c: Box[\ZZ32\] => do (g, k) = (c, 2); g.get() + k end
+  end
+
+gen[\T extends Shape\](x: T, y: T): String = typecase x of
+    t: T => do (g, h) = (t, y); g.nm() || h.nm() end
+    else => "none"
+  end
+
+tup(v: (ZZ32, String)): ZZ32 = typecase v of
+    (n: ZZ32, s: String) => do (g, h) = (n, s); g + 1 end
+    else => 0
+  end
+
+anyTup(v: Any): ZZ32 = typecase v of
+    (n: ZZ32, m: ZZ32) => do (g, h) = (m, n); 10 g + h end
+    n: ZZ32 => do (g, h) = (n, n); 10 g + h end
+    else => 0
+  end
+
+wideOf(v: ZZ32): ZZ64 = typecase v of
+    n: ZZ32 => do w: ZZ64 = n; w + 3000000000 end
+    else => 0
+  end
+
+arrow(f: ZZ32 -> ZZ32): ZZ32 = typecase f of
+    g: (ZZ32 -> ZZ32) => do (h, k) = (g, 3); h(k) end
+    else => 0
+  end
+
+listArg[\T extends Object\](a: T, b: T): T = b
+
+passes(v: ZZ32): ZZ32 = typecase v of
+    n: ZZ32 => listArg(n, n) + 1
+    else => 0
+  end
+
+both(i: ZZ32): ZZ32 = do
+    (e, f) = typecase i of
+        m: ZZ32 => (m, 2)
+        else => (i, 3)
+      end
+    10 e + f
+  end
+
+pairVal(v: (ZZ32, ZZ32)): ZZ32 = typecase v of
+    p: (ZZ32, ZZ32) => do (a, b) = p; q = (p, 1); (r, e) = q; (c, d) = r; 100 c + 10 d + e end
+    else => 0
+  end
+
+run(): () = do
+    println("same " same(Disc) " " same(Sq))
+    println("boxed " boxed(Full[\ZZ32\](5)))
+    println("gen " gen[\Shape\](Disc, Sq) " " gen[\Sq\](Sq, Sq))
+    println("wideOf " wideOf(2))
+    println("passes " passes(7))
+    println("both " both(4))
+    println("closed " (Ca.pick()) " " (Cb.pick()))
+end
+end

@@ -1,0 +1,10 @@
+component SkOwnCrate
+import SkCrateApi.{FullCrate, takesInt, show}
+export Executable
+trait Crate end
+object Mine extends Crate end
+run(): () = do
+    println(takesInt(FullCrate[\ZZ32\]()))
+    println(takesInt(FullCrate[\String\]()))
+end
+end
