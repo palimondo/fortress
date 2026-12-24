@@ -100,13 +100,15 @@ public final class Flatten {
     }
 
     /**
-     * The number of JVM parameters of the method descriptor desc, mangled or not: a class's
-     * name between L and ; may hold a static argument's descriptor within oxford brackets.
+     * The descriptors of the JVM parameters of the method descriptor desc, mangled or not, in
+     * order: a class's name between L and ; may hold a static argument's descriptor within
+     * oxford brackets.
      */
-    public static int parameterCount(String desc) {
+    public static List<String> parameters(String desc) {
+        List<String> result = new ArrayList<String>();
         int i = desc.indexOf('(') + 1;
-        int n = 0;
         while (desc.charAt(i) != ')') {
+            int start = i;
             char ch = desc.charAt(i);
             while (ch == '[') ch = desc.charAt(++i);
             if (ch == 'L') {
@@ -118,8 +120,13 @@ public final class Flatten {
                 }
             }
             i++;
-            n++;
+            result.add(desc.substring(start, i));
         }
-        return n;
+        return result;
+    }
+
+    /** The number of JVM parameters of the method descriptor desc, mangled or not. */
+    public static int parameterCount(String desc) {
+        return parameters(desc).size();
     }
 }

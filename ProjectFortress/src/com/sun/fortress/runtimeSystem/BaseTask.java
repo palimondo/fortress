@@ -226,20 +226,20 @@ public abstract class BaseTask extends FortressExecutable {
     /* The pedigree's value (gamma) of an arm that will run in line, taken from the current task
      * where its task would have been made, at the group's start, so that the current task's
      * children are numbered in the same order whether or not the arms are made as tasks.
-     * The code generator keeps it in two int locals until the arm's join (enterArmInLine). */
+     * The code generator keeps it in a local until the arm's join (enterArmInLine). */
     public static long childGamma() {
         FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
         return ftr.task().makeNewChild();
     }
 
     /* Makes the stand-in of an arm that runs in line the current task, with the pedigree's
-     * value that childGamma took for it (its high and low 32 bits) and the name of the arm's
-     * task class, and answers the task that was current, for leaveArmInLine. */
-    public static BaseTask enterArmInLine(int gammaHigh, int gammaLow, String taskClass) {
+     * value that childGamma took for it and the name of the arm's task class, and answers the
+     * task that was current, for leaveArmInLine. */
+    public static BaseTask enterArmInLine(long gamma, String taskClass) {
         FortressTaskRunner ftr = (FortressTaskRunner) Thread.currentThread();
         BaseTask current = ftr.task();
         ArmInLine arm = ftr.pushArmInLine();
-        arm.takeFrom(current, ((long) gammaHigh << 32) | (gammaLow & 0xffffffffL), taskClass);
+        arm.takeFrom(current, gamma, taskClass);
         ftr.setTask(arm);
         return current;
     }

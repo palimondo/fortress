@@ -18,9 +18,8 @@ import java.util.List;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-import org.objectweb.asm.Opcodes;
 
-public class SignatureParser implements Opcodes {
+public class SignatureParser {
     /**
      * Tokenization of input signature into its single Java type elements.
      */
@@ -198,36 +197,4 @@ public class SignatureParser implements Opcodes {
     
     static void error(String s) {throw new RuntimeException("Bad Signature " + s);}
 
-    public static int width(String oneParam) {
-        char ch = oneParam.charAt(0);
-        if (ch == 'D' || ch == 'J')
-            return 2;
-        return 1;
-    }
-    
-    public static int asm_loadop(String oneParam) {
-        char ch = oneParam.charAt(0);
-        switch (ch) {
-        case 'J' :
-            return LLOAD;
-            
-        case 'F' :
-            return FLOAD;
-
-        case 'L' :
-            return ALOAD;
-       
-        case 'D' :
-            return DLOAD;
-           
-        default:
-            return ILOAD;
-        }
-        
-    }
-
-    public int paramCount() {
-        return arguments.size();
-    }
-    
 }

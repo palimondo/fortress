@@ -40,7 +40,6 @@ import org.objectweb.asm.tree.*;
 import com.sun.fortress.compiler.NamingCzar;
 import com.sun.fortress.compiler.codegen.ManglingClassWriter;
 import com.sun.fortress.compiler.codegen.ManglingMethodVisitor;
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.BATree;
 import com.sun.fortress.useful.DefaultComparator;
@@ -700,8 +699,6 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 sig = arrowParamsToJVMsig(flat_params_and_ret);
         }
 
-        SignatureParser sp = new SignatureParser(sig);
-
 
         /*
          * Recipe:
@@ -762,7 +759,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         staticClass = staticClass.replace(".","/");
 
         if (LOG_LOADS)
-            System.err.println(name + ".apply" + sig + " concrete\nparams = " + sp);
+            System.err.println(name + ".apply" + sig + " concrete\nparams = " + Flatten.parameters(sig));
 
         // KBN 06/2011 handled above now
         // Monkey business to deal with case of "void" args.
@@ -780,7 +777,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         // different class.
         forwardingMethod(cw, Naming.APPLY_METHOD, ACC_PUBLIC, 0,
                 staticClass, fn, INVOKESTATIC,
-                sig, sig, sp.paramCount()+1, false, forceCastParam0);
+                sig, sig, false, forceCastParam0);
 
         return fn;
 
@@ -803,7 +800,6 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
      * @param fwdOp          the appropriate INVOKE opcode for the forward
      * @param maximalSig     the signature of the generated (forwarding) method
      * @param selfCastSig    a full signature containing self at selfIndex
-     * @param nparamsIncludingSelf number of parameters, including self (if any)
      * @param pushSelf       if true, push self first, using selfIndex to find it
      * @param forceCastParam0 cast param 0, even if it is not self.  This is for
      *                        implementation of generic methods.  It may need
@@ -823,10 +819,10 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
             String thisName, int thisModifiers, int selfIndex,
             String fwdClass, String fwdName, int fwdOp,
             String maximalSig, String selfCastSig,
-            int nparamsIncludingSelf, boolean pushSelf, String forceCastParam0) {
+            boolean pushSelf, String forceCastParam0) {
         forwardingMethod(cw, thisName, thisModifiers, selfIndex,
                 fwdClass, fwdName, fwdOp, maximalSig, maximalSig, selfCastSig,
-                nparamsIncludingSelf, pushSelf, forceCastParam0
+                pushSelf, forceCastParam0
                 );
     }
 
@@ -834,10 +830,10 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
             String thisName, int thisModifiers, int selfIndex,
             String fwdClass, String fwdName, int fwdOp,
             String thisSig, String fwdSig, String selfCastSig,
-            int nparamsIncludingSelf, boolean pushSelf, String forceCastParam0) {
+            boolean pushSelf, String forceCastParam0) {
         forwardingMethod(cw, thisName, thisModifiers, selfIndex,
                 fwdClass, fwdName, fwdOp, thisSig, fwdSig, selfCastSig,
-                nparamsIncludingSelf, pushSelf, forceCastParam0, false
+                pushSelf, forceCastParam0, false
                 );
     }
 
@@ -859,7 +855,6 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
      * @param thisSig        the signature of the generated (forwarding) method
      * @param fwdSig         the signature of the target (called) method
      * @param selfCastSig    a full signature containing self at selfIndex
-     * @param nparamsIncludingSelf number of parameters, including self (if any)
      * @param pushSelf       if true, push self first, using selfIndex to find it
      * @param forceCastParam0 cast param 0, even if it is not self.  This is for
      *                        implementation of generic methods.  It may need
@@ -871,8 +866,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                                         String thisName, int thisModifiers, int selfIndex,
                                         String fwdClass, String fwdName, int fwdOp,
                                         String thisSig, String fwdSig, String selfCastSig,
-                                        int nparamsIncludingSelf, boolean pushSelf,
-                                        String forceCastParam0, boolean castReturn) {
+                                        boolean pushSelf, String forceCastParam0, boolean castReturn) {
         String selfSig = null;
         if (pushSelf) {
             if (selfCastSig != null) {
@@ -897,25 +891,25 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         }
 
         // System.err.println("Forwarding "+thisName+":"+thisSig+
-        //                    " arity "+nparamsIncludingSelf+"\n"+
+        //                    "\n"+
         //                    "  to       "+fwdClass+"."+fwdName+":"+fwdSig);
         MethodVisitor mv = cw.visitMethod(thisModifiers, thisName, thisSig, null, null);
         mv.visitCode();
 
-        SignatureParser sp = new SignatureParser(fwdSig);
-
-        int parsed_arg_cursor = 0;
+        Slots in = (thisModifiers & ACC_STATIC) != 0 ? Slots.ofStatic(thisSig) : Slots.ofInstance(thisSig);
 
         if (pushSelf) {
-            mv.visitVarInsn(ALOAD, selfIndex);
+            in.load(mv, selfIndex);
             if (selfSig != null)
                 mv.visitTypeInsn(CHECKCAST, selfSig);
-            if (fwdOp == INVOKESTATIC)
-                parsed_arg_cursor++;
         }
 
-        pushParamsNotSelf(selfIndex, nparamsIncludingSelf, forceCastParam0, mv,
-                sp, parsed_arg_cursor);
+        for (int i = 0; i < in.count(); i++) {
+            if (i == selfIndex) continue;
+            in.load(mv, i);
+            if (i == 1 && forceCastParam0 != null)
+                mv.visitTypeInsn(CHECKCAST, forceCastParam0);
+        }
 
         mv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
         // optional CAST here for tuple and arrow
@@ -931,33 +925,6 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
         mv.visitMaxs(2, 3);
         mv.visitEnd();
-    }
-
-    /**
-     * @param selfIndex
-     * @param nparamsIncludingSelf
-     * @param forceCastParam0
-     * @param mv
-     * @param sp
-     * @param parsed_arg_cursor
-     */
-    public static void pushParamsNotSelf(int selfIndex,
-            int nparamsIncludingSelf, String forceCastParam0, MethodVisitor mv,
-            SignatureParser sp, int parsed_arg_cursor) {
-        List<String> parsed_args = sp.getJVMArguments();
-        int i_bump = 0;
-        for (int i = 0; i < nparamsIncludingSelf; i++) {
-            if (i==selfIndex) continue;
-            String one_param = parsed_args.get(parsed_arg_cursor++);
-            int load_op = SignatureParser.asm_loadop(one_param);
-            mv.visitVarInsn(load_op, i + i_bump);
-            // TODO Need to get counting right here.  P0 is "really" P1
-            if (i == 1 && forceCastParam0 != null) {
-                mv.visitTypeInsn(CHECKCAST, forceCastParam0);
-            }
-            // if one_param is long or double, increment i_bump to account for the extra slot.
-            i_bump += SignatureParser.width(one_param) - 1;
-        }
     }
 
     public static void eep(MethodVisitor mv, String s) {

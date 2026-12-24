@@ -28,6 +28,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.runtimeSystem.Slots;
 
 /**
  * The JVM method in which a declaration's code stands, at an instance of its static parameters:
@@ -314,6 +315,11 @@ public final class Entry {
     /** The method's JVM signature. */
     public String signature() {
         return signature;
+    }
+
+    /** Where the method's code finds its parameters, the receiver first where the method has one. */
+    public Slots slots() {
+        return call == Call.STATIC ? Slots.ofStatic(signature) : Slots.ofInstance(signature);
     }
 
     /**

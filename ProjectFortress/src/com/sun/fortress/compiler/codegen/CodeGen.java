@@ -60,7 +60,6 @@ import com.sun.fortress.compiler.index.ParametricOperator;
 import com.sun.fortress.compiler.index.TraitIndex;
 import com.sun.fortress.compiler.index.TypeConsIndex;
 import com.sun.fortress.compiler.index.Variable;
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer;
 import com.sun.fortress.compiler.typechecker.TypeNormalizer;
 import com.sun.fortress.exceptions.CompilerError;
@@ -179,6 +178,7 @@ import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.runtimeSystem.Slots;
 import com.sun.fortress.runtimeSystem.RTHelpers;
 import com.sun.fortress.scala_src.overloading.MemberOracle;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
@@ -246,17 +246,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private String springBoardClass; // set to name of trait default methods class, if we are emitting it.
     /* The payload class of the built-in number object whose class is being written, else null. */
     private String payloadObjectSuper;
-
-    /* The opcode that loads a local of the JVM type jvmType, a payload's type. */
-    private static int payloadLoadOpcode(String jvmType) {
-        switch (jvmType.charAt(0)) {
-            case 'J': return LLOAD;
-            case 'D': return DLOAD;
-            case 'F': return FLOAD;
-            case 'L': return ALOAD;
-            default: return ILOAD;
-        }
-    }
 
     // traitsAndObjects appears to be dead code.
     // private final Map<String, ClassWriter> traitsAndObjects =
@@ -893,7 +882,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         int selfIndex = st.selfPosition();
         List<Param> from_params = from_fnl.parameters();
         List<Param> to_params = to_fnl.parameters();
-        int arity = from_params.size();
         
         
         String receiverClass = NamingCzar.jvmTypeDesc(toTrait, component.getName(), Flatten.Role.INTERFACE) +
@@ -915,13 +903,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // TODO must check this name for the narrowing case
             mname = genericMethodName(from_fnl, selfIndex);
             String sig = genericMethodClosureFinderSig;
-            arity = 3; // Magic number
             // TODO This could be bogus, but for now, let's try it.
             String from_name = NamingCzar.ownName(mname, forward_to_non_overload);
             InstantiatingClassloader.forwardingMethod(cw, from_name, ACC_PUBLIC,
 						      0,   // ZERO is also a magic number
                     receiverClass, mname + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT, INVOKESTATIC,
-                    sig, sig, arity, false, null);
+                    sig, sig, false, null);
         } else {
             Type fromReturnType = (from_fnl.getReturnType().unwrap());
             Type toReturnType =   (to_fnl.getReturnType().unwrap());
@@ -959,10 +946,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mname = Naming.fmDottedName(singleName(name), selfIndex);
             } else {
                 mname = singleName(name); // What about static params?
-                /* Each JVM parameter of from_sig, with self, which where not narrowing
-                 * it holds first: a method whose one parameter is a tuple takes its
-                 * elements, one JVM parameter each. */
-                arity = new SignatureParser(from_sig).getJVMArguments().size() + (narrowing ? 1 : 0);
             }
             String from_name = NamingCzar.ownName(mname, forward_to_non_overload);
             /* The signature of the instance method: where not narrowing, from_sig is the
@@ -993,7 +976,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             else
                 InstantiatingClassloader.forwardingMethod(cw, from_name, ACC_PUBLIC, 0,
                     receiverClass, mname, narrowing ? (isObject ? INVOKEVIRTUAL : INVOKEINTERFACE ): INVOKESTATIC,
-                            from_sig, to_sig, narrowing ? null : from_sig, arity, true, null,
+                            from_sig, to_sig, narrowing ? null : from_sig, true, null,
                                     toReturnType instanceof BottomType);
 
         }
@@ -1059,8 +1042,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                      String fwdClass, String fwdName, int fwdOp, String fwdSig) {
         MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, thisName, thisSig, null, null);
         bmv.visitCode();
-        bmv.visitVarInsn(ALOAD, 0);
-        bmv.visitVarInsn(ALOAD, 1);
+        Slots.ofInstance(thisSig).loadFrom(bmv, 0);
         pushTupleElements(bmv, NamingCzar.jvmTypeDesc(tuple, thisApi(), Flatten.Role.CLASS));
         bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
         String returned = Naming.sigRet(thisSig);
@@ -1082,12 +1064,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                    String fwdClass, String fwdName, int fwdOp, String fwdSig) {
         MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, thisName, thisSig, null, null);
         bmv.visitCode();
-        bmv.visitVarInsn(ALOAD, 0);
+        Slots in = Slots.ofInstance(thisSig);
+        in.load(bmv, 0);
         if (NodeUtil.isVoidType(tuple))
             pushVoid(bmv);
         else {
-            for (int i = 1; i <= Flatten.parameterCount(thisSig); i++)
-                bmv.visitVarInsn(ALOAD, i);
+            in.loadFrom(bmv, 1);
             makeTupleOfSpecifiedType(bmv, tuple);
         }
         bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
@@ -1718,9 +1700,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String receiverClass = NamingCzar.jvmTypeDesc(tt, component.getName(), Flatten.Role.INTERFACE);
         MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, from_name, genericMethodClosureFinderSig, null, null);
         mv.visitCode();
-        mv.visitVarInsn(ALOAD, 0);
-        mv.visitVarInsn(LLOAD, 1);
-        mv.visitVarInsn(ALOAD, 3);
+        Slots.ofInstance(genericMethodClosureFinderSig).loadFrom(mv, 0);
         mv.visitMethodInsn(inATrait ? INVOKEINTERFACE : INVOKEVIRTUAL, receiverClass, to_name, genericMethodClosureFinderSig);
         mv.visitInsn(ARETURN);
         mv.visitMaxs(1,1);
@@ -2671,7 +2651,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * covers, so that a handler inside an arm comes first.
      */
     private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars,
-                                int[] gammaHigh, int[] gammaLow) {
+                                int[] gammas) {
         final int n = tasks.length;
         Label groupEnd = new Label();
         Label handler = new Label();
@@ -2714,8 +2694,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // Most recently created first.
         for (int i = 1; i < n; i++) {
-            mv.disposeCompilerLocal(gammaLow[i]);
-            mv.disposeCompilerLocal(gammaHigh[i]);
+            mv.disposeCompilerLocal(gammas[i]);
             mv.disposeCompilerLocal(taskVars[i]);
         }
     }
@@ -2724,20 +2703,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * An arm of a group, after the first, that no task was made for (BaseTask.armInLine): it
      * runs here, at its join, as arm 0 runs, under a stand-in for its task that takes the
      * pedigree and transaction that the task would have taken (BaseTask.enterArmInLine), its
-     * pedigree's value taken at the group's start (BaseTask.childGamma, in gammaHigh and
-     * gammaLow, two int locals), and the name of its task class for the task trace; the
+     * pedigree's value taken at the group's start (BaseTask.childGamma, in the local gamma),
+     * and the name of its task class for the task trace; the
      * task that was current is current again by any way out of the arm, as joinOrRun restores
      * it.  The handler's entry is written after the code that it covers, so that a handler
      * inside the arm comes first.
      */
-    private void runArmInLine(Expr arm, Type taken, int gammaHigh, int gammaLow, String task) {
+    private void runArmInLine(Expr arm, Type taken, int gamma, String task) {
         final String baseTaskDesc = NamingCzar.descFortressBaseTask;
         int saved = mv.createCompilerLocal("armInLine$saved", baseTaskDesc);
-        mv.visitVarInsn(ILOAD, gammaHigh);
-        mv.visitVarInsn(ILOAD, gammaLow);
+        mv.visitVarInsn(LLOAD, gamma);
         mv.visitFieldInsn(GETSTATIC, task, TASK_TRACE_NAME, NamingCzar.descString);
         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "enterArmInLine",
-                           "(II" + NamingCzar.descString + ")" + baseTaskDesc);
+                           "(J" + NamingCzar.descString + ")" + baseTaskDesc);
         mv.visitVarInsn(ASTORE, saved);
         Label start = new Label();
         Label end = new Label();
@@ -2796,8 +2774,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String [] tasks = new String[n];
         String [] results = new String[n];
         int [] taskVars = new int[n];
-        int [] gammaHigh = new int[n];
-        int [] gammaLow = new int[n];
+        int [] gammas = new int[n];
 
         // Push arg tasks from right to left, so
         // that local evaluation of args will proceed left to right.
@@ -2830,27 +2807,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                in line at its join (runArmInLine), as joinOrRun would run it, with the
                pedigree's value that the task's constructor would have taken here. */
             Label made = new Label();
-            gammaHigh[i] = mv.createCompilerLocal("armInLine$gammaHigh", "I");
-            gammaLow[i] = mv.createCompilerLocal("armInLine$gammaLow", "I");
+            gammas[i] = mv.createCompilerLocal("armInLine$gamma", "J");
             Label make = new Label();
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "armInLine", "()Z");
             mv.visitJumpInsn(IFEQ, make);
             mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "childGamma", "()J");
-            mv.visitInsn(DUP2);
-            mv.visitInsn(L2I);
-            mv.visitVarInsn(ISTORE, gammaLow[i]);
-            mv.visitIntInsn(BIPUSH, 32);
-            mv.visitInsn(LUSHR);
-            mv.visitInsn(L2I);
-            mv.visitVarInsn(ISTORE, gammaHigh[i]);
+            mv.visitVarInsn(LSTORE, gammas[i]);
             mv.visitInsn(ACONST_NULL);
             mv.visitVarInsn(ASTORE, taskVar);
             mv.visitJumpInsn(GOTO, made);
             mv.visitLabel(make);
-            mv.visitInsn(ICONST_0);           // a made task's arm reads neither
-            mv.visitVarInsn(ISTORE, gammaLow[i]);
-            mv.visitInsn(ICONST_0);
-            mv.visitVarInsn(ISTORE, gammaHigh[i]);
+            mv.visitInsn(LCONST_0);           // a made task's arm does not read it
+            mv.visitVarInsn(LSTORE, gammas[i]);
             constructWithFreeVars(task, freeVars, init);
 
             mv.visitInsn(DUP);
@@ -2882,12 +2850,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitJumpInsn(GOTO, joined);
             mv.visitLabel(inLineArm);
             mv.visitInsn(POP);
-            runArmInLine(exprs.get(i), taken.get(i), gammaHigh[i], gammaLow[i], task);
+            runArmInLine(exprs.get(i), taken.get(i), gammas[i], task);
             mv.visitLabel(joined);
             handOver(i, Left.at(taken.get(i)), then);
         }
 
-        joinForkedArms(groupStart, tasks, taskVars, gammaHigh, gammaLow);
+        joinForkedArms(groupStart, tasks, taskVars, gammas);
     }
 
     /*
@@ -3985,9 +3953,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
         });
         
-        int hashOff = savedInATrait ? 0 : 1;
-        int stringOff = hashOff + 2;
-        int tmpOff = stringOff + 1;
+        Slots in = savedInATrait ? Slots.ofStatic(genericMethodClosureFinderSig) : Slots.ofInstance(genericMethodClosureFinderSig);
+        int hash = savedInATrait ? 0 : 1, string = hash + 1; // the finder's two parameters
+        int tmpOff = in.end();
         
         int access = savedInATrait ? ACC_PUBLIC + ACC_STATIC : ACC_PUBLIC;
         if (savedInATrait)
@@ -4001,8 +3969,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitLabel(l0);
         //mv.visitLineNumber(1331, l0);
         mv.visitFieldInsn(GETSTATIC, class_file, table_name, Naming.internalToDesc(Naming.CACHE_TABLE_TYPE));
-        mv.visitVarInsn(LLOAD, hashOff);
-        mv.visitVarInsn(ALOAD, stringOff);
+        in.load(mv, hash);
+        in.load(mv, string);
         mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "cachedGenericMethodClosure",
                 "(" + Naming.CACHE_TABLE_DESC + "JLjava/lang/String;)Ljava/lang/Object;");
         mv.visitVarInsn(ASTORE, tmpOff);
@@ -4015,10 +3983,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Label l3 = new Label();
         mv.visitLabel(l3);
         //mv.visitLineNumber(1333, l3);
-        mv.visitVarInsn(LLOAD, hashOff);
+        in.load(mv, hash);
         mv.visitFieldInsn(GETSTATIC, class_file, table_name,Naming.internalToDesc(Naming.CACHE_TABLE_TYPE));
         mv.visitLdcInsn(template_class_name);
-        mv.visitVarInsn(ALOAD, stringOff);
+        in.load(mv, string);
         // if in a generic trait/object, need to call different method and include one more parameter.
         if (to_sparams.size() == 0) {
             mv.visitMethodInsn(INVOKESTATIC, Naming.RT_HELPERS, "findGenericMethodClosure", "(JLcom/sun/fortress/runtimeSystem/BAlongTree;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;");
@@ -4041,8 +4009,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (!savedInATrait)
             mv.visitLocalVariable("this", Naming.internalToDesc(class_file), null, l0, l4, 0);
         
-        mv.visitLocalVariable("hashcode", "J", null, l0, l4, hashOff);
-        mv.visitLocalVariable("signature", "Ljava/lang/String;", null, l0, l4, stringOff);
+        mv.visitLocalVariable("hashcode", "J", null, l0, l4, in.local(hash));
+        mv.visitLocalVariable("signature", "Ljava/lang/String;", null, l0, l4, in.local(string));
         mv.visitLocalVariable("o", "Ljava/lang/Object;", null, l1, l4, tmpOff);
         // 6,6 if in a generic trait.
         //        mv.visitMaxs(5, 5);
@@ -4110,7 +4078,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (! typeLevelOverloadedNamesAndSigs.takes(called.nameAtInstance()))
                 InstantiatingClassloader.forwardingMethod(cg.cw, called.name, ACC_PUBLIC, 0,
                         traitOrObjectName, entry.name, entry.call.opcode,
-                        entry.signature(), entry.signature(), null, entry.parameters.size()+1, true, null);
+                        entry.signature(), entry.signature(), null, true, null);
         } else {
             entry = entry.own(topLevelOverloadedNamesAndSigs);
             // trait default OR top level.
@@ -4153,13 +4121,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // Modifiers should tell us how to do the call, maybe?
         // Invokestatic, for now.
 
-        int i = 0;
-
-        for (Param p : params) {
-            // Type ty = p.getIdType().unwrap();
-            mv.visitVarInsn(ALOAD, i);
-            i++;
-        }
+        Slots.ofStatic(sig).loadFrom(mv, 0);
 
         mv.visitMethodInsn(INVOKESTATIC, packageAndClassName, mname, sig);
 
@@ -4487,7 +4449,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String string_sargs = NamingCzar.genericDecoration(self_type, d.static_params, null, thisApi());
             
             // Obtain self
-            cg.mv.visitVarInsn(ALOAD, d.self);
+            Slots in = Slots.ofStatic(function.signature());
+            in.load(cg.mv, d.self);
 
             Type paramType = d.paramType();
             Type prepended_domain = null;
@@ -4508,13 +4471,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // generic method closure (gmc) signature
             String gmc_sig = Entry.of(d, Entry.Place.BODY, null).signature();
             
-            SignatureParser sp = new SignatureParser(gmc_sig);
-
-            int parsed_arg_cursor = 1;
-            
             // Push params
-            InstantiatingClassloader.pushParamsNotSelf(d.self, params.size(), null, cg.mv,
-                    sp, parsed_arg_cursor);
+            in.loadAllBut(cg.mv, d.self);
             
             // invoke closure
             cg.emitInvokeGenericMethodClosure(gmc_sig,
@@ -4529,10 +4487,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             cg.cw.dumpClass(function.templateClass(), function.templateData());
         } else if (function.isTemplate()) {
-            functionalMethodOfGenericTraitObjectWrapper(function, method, d.self, params.size());
+            functionalMethodOfGenericTraitObjectWrapper(function, method, d.self);
         } else {
             functionalForwardingMethod(cw, function.name, function.signature(), traitOrObjectName,
-                    method.name, d.self, params.size(), method.call == Entry.Call.INTERFACE);
+                    method.name, d.self, method.call == Entry.Call.INTERFACE);
         }
         }
 
@@ -4545,7 +4503,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * @param invoked_method_trait_object
      * @param invoked_method_name
      * @param self_index
-     * @param n_params_including_self
      * @param is_a_trait
      */
     static void functionalForwardingMethod(
@@ -4555,7 +4512,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String invoked_method_trait_object,
             String invoked_method_name,
             int self_index,
-            int n_params_including_self,
             boolean is_a_trait
             ) {
         String invoked_method_sig = Naming.removeNthSigParameter(generated_method_sig, self_index);
@@ -4566,17 +4522,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         MethodVisitor mv = cw.visitMethod(ACC_STATIC + ACC_PUBLIC, generated_method_name, generated_method_sig, null, null);
         mv.visitCode();
-        mv.visitVarInsn(ALOAD, self_index);
+        Slots in = Slots.ofStatic(generated_method_sig);
+        in.load(mv, self_index);
         // If the self_sig does not match the type that we are about to invoke,
         // cast it.
         if (! self_sig.equals(invoked_method_trait_object)) {
             InstantiatingClassloader.generalizedCastTo(mv, invoked_method_trait_object);
         }
         // push parameters, except for self
-        for (int i = 0; i < n_params_including_self; i++)
-            if (i != self_index) {
-                mv.visitVarInsn(ALOAD, i);
-            }
+        in.loadAllBut(mv, self_index);
         
         // invoke
         mv.visitMethodInsn(is_a_trait ? INVOKEINTERFACE : INVOKEVIRTUAL, invoked_method_trait_object, invoked_method_name, invoked_method_sig);
@@ -4596,7 +4550,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /* The function's class, a template over the static parameters of the method's type, which
        forwards to the method. */
-    private void functionalMethodOfGenericTraitObjectWrapper(Entry function, Entry method, int selfIndex, int n_params) {
+    private void functionalMethodOfGenericTraitObjectWrapper(Entry function, Entry method, int selfIndex) {
         CodeGen cg = new CodeGen(this);
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         
@@ -4610,7 +4564,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 selfIndex,
                 traitOrObjectName,
                 method.name, method.call.opcode, function.signature(), function.signature(),
-                n_params, true, null);
+                true, null);
 
         InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
         
@@ -5147,8 +5101,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 arrows.toArray(new String[0]));
         MethodVisitor m = c.visitCGMethod(ACC_PUBLIC, "<init>", init, null, null);
         m.visitCode();
-        m.visitVarInsn(ALOAD, 0);
-        m.visitVarInsn(ALOAD, 1);
+        Slots.ofInstance(init).loadFrom(m, 0);
         m.visitMethodInsn(INVOKESPECIAL, superClass, "<init>", init);
         m.visitInsn(RETURN);
         m.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -5169,7 +5122,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             m.visitCode();
             if (numbers.get(k) == 0 && functions.containsKey(1)) {
                 org.objectweb.asm.Label one = new org.objectweb.asm.Label();
-                m.visitVarInsn(ALOAD, 1);
+                Slots.ofInstance(sig).load(m, 1);
                 m.visitTypeInsn(INSTANCEOF, Naming.runtimeValues + "FVoid");
                 m.visitJumpInsn(IFEQ, one);
                 applyClosure(m, superClass, closures, k++, n, sig);
@@ -5195,12 +5148,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     private static void applyClosure(MethodVisitor m, String owner, String closures, int k, int n, String sig) {
-        m.visitVarInsn(ALOAD, 0);
+        Slots in = Slots.ofInstance(sig);
+        in.load(m, 0);
         m.visitFieldInsn(GETFIELD, owner, "closures", closures);
         m.visitLdcInsn(k);
         m.visitInsn(AALOAD);
         m.visitTypeInsn(CHECKCAST, objectArrow(n));
-        for (int i = 1; i <= n; i++) m.visitVarInsn(ALOAD, i);
+        in.loadFrom(m, 1);
         m.visitMethodInsn(INVOKEINTERFACE, objectArrow(n), Naming.APPLY_METHOD, sig);
         m.visitInsn(ARETURN);
     }
@@ -5946,14 +5900,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitTypeInsn(NEW, cnb.className);
             mv.visitInsn(DUP);
 
-            // iterate, pushing parameters, beginning at zero.
-           // TODO actually handle N>0 parameters.
-
-            for (int stack_offset = 0; stack_offset < factory.parameters.size(); stack_offset++) {
-                // when we unbox, this will be type-dependent
-                mv.visitVarInsn(ALOAD, stack_offset);
-            }
-
+            factory.slots().loadFrom(mv, 0);
             Entry.of(d, Entry.Place.INIT, null).call(mv);
             mv.visitInsn(ARETURN);
             mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -5999,16 +5946,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             fmv.visitCode();
             fmv.visitTypeInsn(NEW, cnb.className);
             fmv.visitInsn(DUP);
-            fmv.visitVarInsn(payloadLoadOpcode(payload[1]), 0);
-            fmv.visitMethodInsn(INVOKESPECIAL, cnb.className, "<init>", "(" + payload[1] + ")V");
+            String init = "(" + payload[1] + ")V";
+            Slots.ofStatic(init).loadFrom(fmv, 0);
+            fmv.visitMethodInsn(INVOKESPECIAL, cnb.className, "<init>", init);
             fmv.visitInsn(ARETURN);
             fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
             fmv.visitEnd();
-            CodeGenMethodVisitor imv = cw.visitCGMethod(ACC_PUBLIC, "<init>", "(" + payload[1] + ")V", null, null);
+            CodeGenMethodVisitor imv = cw.visitCGMethod(ACC_PUBLIC, "<init>", init, null, null);
             imv.visitCode();
-            imv.visitVarInsn(ALOAD, 0);
-            imv.visitVarInsn(payloadLoadOpcode(payload[1]), 1);
-            imv.visitMethodInsn(INVOKESPECIAL, payload[0], "<init>", "(" + payload[1] + ")V");
+            Slots.ofInstance(init).loadFrom(imv, 0);
+            imv.visitMethodInsn(INVOKESPECIAL, payload[0], "<init>", init);
             imv.visitInsn(RETURN);
             imv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
             imv.visitEnd();
@@ -6488,10 +6435,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // VarCodeGen objects from the parent context, we must look
         // these up again in the child context or we'll get incorrect
         // code (or more usually the compiler will complain).
-        int varIndex = 1;
+        Slots in = Slots.ofInstance(initDesc);
+        int parameter = 1;
         for (VarCodeGen v0 : freeVars) {
             VarCodeGen v = lexEnv.get(v0.getName());
-            mv.visitVarInsn(ALOAD, varIndex++);
+            in.load(mv, parameter++);
             v.assignHandle(mv);
         }
 
@@ -6515,10 +6463,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // VarCodeGen objects from the parent context, we must look
         // these up again in the child context or we'll get incorrect
         // code (or more usually the compiler will complain).
-        int varIndex = 1;
+        Slots in = Slots.ofInstance(initDesc);
+        int parameter = 1;
         for (VarCodeGen v0 : freeVars) {
             VarCodeGen v = lexEnv.get(v0.getName());
-            mv.visitVarInsn(ALOAD, varIndex++);
+            in.load(mv, parameter++);
             v.assignHandle(mv);
         }
 
@@ -9937,8 +9886,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (!rewrittenOverloadsWritten.add(nm + sig)) return;
         MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, sig, null, null);
         fmv.visitCode();
-        for (int k = 0; k < args.size(); k++)
-            fmv.visitVarInsn(ALOAD, k);
+        Slots.ofStatic(sig).loadFrom(fmv, 0);
         callAbove(fmv, calledEntry(f, Collections.<StaticArg>emptyList()), sig, f.getReturnType(), f.getA());
         fmv.visitInsn(ARETURN);
         fmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -9973,8 +9921,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         rewrittenOverloadsWritten.add(nm + callSig);
         MethodVisitor fmv = cw.visitMethod(ACC_PUBLIC + ACC_STATIC, nm, callSig, null, null);
         fmv.visitCode();
-        for (int k = 0; k < callArgs.size(); k++)
-            fmv.visitVarInsn(ALOAD, k);
+        Slots.ofStatic(callSig).loadFrom(fmv, 0);
         fmv.visitMethodInsn(INVOKESTATIC, packageAndClassName, nm, principalSig);
         if (!callSig.substring(callSig.indexOf(')')).equals(principalSig.substring(principalSig.indexOf(')'))))
             InstantiatingClassloader.generalizedCastTo(fmv, NamingCzar.jvmTypeDesc(ty.getRange(), thisApi(), Flatten.Role.CAST_TARGET));
