@@ -15,6 +15,11 @@ object Maker
   m[\U extends Any\](x: U): U = x
 end
 
+object Chooser
+  m[\U\](x: U): String = "one"
+  m(a: ZZ32, b: ZZ32): String = "two"
+end
+
 second[\S extends Any, T extends Any\](x: S, p: (S, T)): T = do (a, b) = p; b end
 
 firstOfTypecase(x: Any): String =
@@ -50,6 +55,7 @@ run(): () = do
     assert(tn(i) || " " || tn(j), "ZZ64 1 ZZ32 2", "two pairs at one type parameter")
     (l, o) = Maker.m(1, 0.5)
     assert(tn(l) || " " || tn(o), "ZZ32 1 RR64 0.5", "a method whose one parameter takes two numerals")
+    assert(Chooser.m(1, 2) || Chooser.m(1, 0.5), "twoone", "the same beside a method of two parameters")
     n: ZZ64 = 5
     assert(tn(first(if k = 1 then (n, 7) else (7, n) end)), "ZZ64 5", "a value and a numeral at one type parameter")
     assert(taken(if k = 1 then (1, 7) else (3, 0.5) end), "ZZ64 1 RR64 7.0", "an if of two pairs at a declared pair")
