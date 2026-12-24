@@ -54,6 +54,25 @@ OWED = [('user', 'One use for the index is my letters. Can it find a name? Build
         ('assistant', 'A hook is on the shelf.'),
         ('user', 'Not that hook, thank you.')]
 TALK += OWED
+# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 30. "between" is a text between two calls
+LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. Put the paint on the shopping list. Always lock the shed.'),
+         ('assistant', "The gate is on the list for Saturday. The paint is on the list. I've recorded the rule about the shed."),
+         ('user', 'I said it before: order the seeds. And is the shed dry or not?'),
+         ('assistant', 'The seeds are ordered. The shed is dry. The roof of it comes back to you once the rain stops.'),
+         ('between', "I'm looking for the ladder now. I'll bring you the bill when it comes."),
+         ('assistant', 'CALL Look for the ladder'),
+         ('assistant', 'The hedge has three ways:\n1. **Cut it low,** which it may not outlive\n2. **Cut one side,** and the other in autumn, for 40 crowns\n3. Leave it\n\nRecommendation: 2.\n\nThe fence is rotten as well, and the nails are here. Shall I paint the fence?\n\nThe wall is yours to decide.'),
+         ('user', 'It sounds reasonable to go with 2. But I want to see the neighbours first, are they back at all?'),
+         ('assistant', 'They come back on Sunday. The hedge goes into batch 7, with the birds left in peace: that is my own narrowing. The roots wait for item 12. Batch 7 waits for your go.'),
+         ('user', 'About the fence and the nails, fine by me.'),
+         ('assistant', 'May I burn the leaves? Shall I sweep the yard?'),
+         ('user', 'Burn them. EXACTLY what I meant about the wall.'),
+         ('assistant', 'The leaves are burnt. May I sweep the yard now? The broom could go to the shed.'),
+         ('user', 'There is ash all over the path! Why did it take so long? And the yard, not today. The dog needs a new house, a red one. The cat too. A bowl as well.'),
+         ('assistant', 'It took long since the leaves were wet. The dog gets its house: I start on Monday.'),
+         ('user', 'Wet is no reason. The birds are what I care about in the hedge.'),
+         ('assistant', 'Dog, day one: the boards are here. Shall I open the hedge batch? The hedge is not begun.'),
+         ('assistant', 'The first wall of the house stands.')]
 said = lambda *L: '\n'.join(json.dumps(x) for x in L)
 
 
@@ -115,12 +134,12 @@ def owed(B, K, Q):
     assert state(with_(17, 1, more=['conditional']))[i(9, 3)] == state(with_(17, 1, more=['uncertain']))[i(9, 3)] == ('said to be done', i(16, 1))
     assert state(with_(16, 1, act='answer', more=[]))[i(9, 3)] == ('words only', i(16, 1))
     assert state(with_(19, 1, to=[dict(id=i(16, 1))]))[i(9, 3)] == ('open again', i(19, 1))
-    # a yes that reaches a point only over a repetition closes nothing, nor does a point that takes another's place
+    # what is said of a point that a later go took for the same is a hint: the wish stays as it is, and each keeps its own state
     again = state(with_(9, 2, act='request', restates=[]))
     assert again[i(9, 2)][0] == 'words only'
     K.keep('marks-hand', [dict(p, restates=[dict(id=i(9, 2))]) if p['id'] == i(9, 3) else dict(p, act='request') if p['id'] == i(9, 2) else p for p in L], 'by hand', 'conversation')
     M = Q.Marks('hand')
-    assert state(M)[i(9, 2)] == ('said to be done', i(16, 1)) and i(9, 3) not in state(M), state(M)
+    assert state(M)[i(9, 2)] == ('words only', i(10, 1)) and state(M)[i(9, 3)] == ('closed', i(17, 1)), state(M)
     M = with_(19, 1, replaces=[dict(id=i(9, 2))])
     assert state(M)[i(9, 2)][0] == 'answered' and ('perhaps replaced', i(19, 1)) in M.hints(M.points[i(9, 2)])
     # a tie to words that no point holds leads to none, also where the message has one point alone
@@ -132,7 +151,8 @@ def owed(B, K, Q):
     K.keep('marks-hand', [p for p in L if p['id'] != i(13, 2)], 'by hand', 'conversation', [ident(13)])
     M = Q.Marks('hand')
     assert [(i_, text[i_].text[slice(*at)]) for i_, at in M.loose()] == [(ident(13), 'The letters wait until I am back')], M.loose()
-    assert '"The letters wait until I am back' in shown(Q, 'hand', '--context', 'letters') and '"The letters wait until I am back' in shown(Q, 'hand', '--owed')
+    assert '"The letters wait until I am back' in shown(Q, 'hand', '--context', 'letters') and '"The letters wait until I am back' in shown(Q, 'hand', '--owed', '--loose')
+    assert '1 pieces of your words' in shown(Q, 'hand', '--owed') and '"The letters wait' not in shown(Q, 'hand', '--owed')
     # so are sentences of the coordinator's that sound like a promise, in the texts that were read
     assert [(i_, text[i_].text[slice(*at)]) for i_, at in M.unheld()] == [], M.unheld()
     K.keep('marks-hand', [p for p in L if B.bare(p['id']) != ident(10)], 'by hand', 'conversation', [ident(10)])
@@ -151,19 +171,125 @@ def owed(B, K, Q):
     fate = {q['id']: (f, by) for f, by, q in others}
     assert [q['id'] for q in covered] == [i(12, 2)] and fate[i(12, 1)] == ('put off', i(13, 2)) and fate[i(12, 3)] == ('refused', i(13, 3)) and fate[i(12, 4)] == ('untouched', ''), fate
     fate = {q['id']: (f, by) for f, by, q in M.yes(M.points[i(15, 1)])[1]}
-    assert fate[i(14, 2)] == ('put off, if it is the same offer as ' + i(12, 1), i(13, 2)) and fate[i(12, 2)][0] == 'covered', fate
+    assert fate[i(14, 2)] == ('put again after it was put off, if it is the same offer as ' + i(12, 1), i(13, 2)) and fate[i(12, 2)][0] == 'covered', fate
     out = shown(Q, 'hand', '--yes', ident(13))
     assert 'covers: %s' % i(12, 2) in out and '"Shall I mend the printer?"' in out and 'beside it, untouched: %s' % i(12, 4) in out and 'the reader says so' not in out, out
+    assert text[ident(13)].text in out and '   | ' + text[ident(12)].text in out, out           # the message and what it answers, whole
     # what a worker gets: the curator's own words, a yes with what it answers, and nothing told in other words
     out = shown(Q, 'hand', '--context', 'letters|printer')
     assert '"One use for the index is my letters."' in out and '.1 accept to %s: "Shall I mend the printer?"' % i(12, 2) in out and 'the reader says so' not in out and 'Shall I paint' not in out, out
     assert '%s 01-01 10:09' % ident(9) in out and len(shown(Q, 'hand', '--context', 'e', '--length', '700')) < 900
     out = shown(Q, 'hand', '--owed')
-    assert out.index('Nobody has said') < out.index('"you get one page with') < out.index('The coordinator says that') < out.index(' "First I write down') and 'by %s 01-01 10:11, "What you want is written down."' % i(11, 1) in out and i(9, 3) + ' ' not in out.split('== It waits')[0].replace('closed', ''), out
-    assert 'closed | ' + i(9, 3) in shown(Q, 'hand', '--owed', '--closed')
+    assert out.index('You found fault') < out.index('It still jams.') < out.index('nobody says that it is done (') < out.index('"you get one page with') < out.index('nobody says where that went') < out.index('I never said that the letters') < out.index('It waits for you'), out
+    assert '"First I write down' not in out and '1 the coordinator says are done: --said' in out and '1 it answered: --answered' in out and '1 are closed, by a commit or your own word: --closed' in out, out
+    assert '\n%s 01-01 10:10 the coordinator, promise, said to be done: "First I write down what you want"' % i(10, 2) in shown(Q, 'hand', '--owed', '--said') and 'said to be done by %s 01-01 10:11, "What you want is written down."' % i(11, 1) in shown(Q, 'hand', '--owed', '--said')
+    assert i(9, 3) + ' 01-01 10:09 you, request, closed: ' in shown(Q, 'hand', '--owed', '--closed') and 'Left out here' not in shown(Q, 'hand', '--owed', '--all')
     # the way back goes on over words from before, by a search
     chain, end = M.back(M.points[i(21, 1)])
     assert [p['id'] for p in chain] == [i(21, 1), i(9, 2)] and chain[1]['searched'] == 'can it find a name', chain
+
+
+def lists():
+    """What comes first, what hangs on another line, and what is left out with its count: the third talk, with its marks set by hand."""
+    import blocks as B
+    import instruction as I
+    import marker as K
+    import marks as Q
+    n, text, L, done = __import__('collections').Counter(), {t.id: t for t in B.texts()}, [], [I.DONE]
+    i = lambda k, m: '%s.%d' % (ident(k), m)
+
+    def point(k, act, words, *to, **more):
+        n[k] += 1
+        a = text[ident(k)].text.index(words)
+        L.append(dict(id=i(k, n[k]), at=[a, a + len(words)], act=act, more=more.pop('more', []), says='x', subject=more.pop('subject', 'x'), to=[t if isinstance(t, dict) else dict(id=t) for t in to], **more))
+    point(1, 'request', 'Order the seeds for spring.')
+    point(1, 'question', 'Is the shed dry?')
+    point(1, 'request', 'Mend the gate.')
+    point(1, 'request', 'Put the paint on the shopping list.')
+    point(1, 'request', 'Always lock the shed.', more=['standing'])
+    point(2, 'inform', 'The gate is on the list for Saturday.', i(1, 3), more=done)
+    point(2, 'inform', 'The paint is on the list.', i(1, 4), more=done)
+    point(2, 'inform', "I've recorded the rule about the shed.", i(1, 5), more=done)
+    point(3, 'request', 'order the seeds.', restates=[dict(id=i(1, 1))])
+    point(3, 'question', 'is the shed dry or not?', restates=[dict(id=i(1, 2))])
+    point(4, 'inform', 'The seeds are ordered.', i(3, 1), more=done)
+    point(4, 'answer', 'The shed is dry.', i(3, 2))
+    point(4, 'promise', 'The roof of it comes back to you once the rain stops.', i(3, 2), more=['deferred'])
+    point(5, 'promise', "I'm looking for the ladder now.")
+    point(5, 'promise', "I'll bring you the bill when it comes.")
+    point(7, 'suggest', '1. **Cut it low,** which it may not outlive', subject='hedge')
+    point(7, 'suggest', 'Recommendation: 2.', subject='hedge')
+    point(7, 'offer', 'Shall I paint the fence?', subject='fence')
+    point(7, 'inform', 'The fence is rotten as well, and the nails are here.', made='script', subject='fence')
+    point(7, 'inform', 'The wall is yours to decide.', made='script', subject='wall')
+    point(8, 'accept', 'It sounds reasonable to go with 2.', i(7, 2), subject='hedge')
+    point(8, 'question', 'are they back at all?', i(7, 2), subject='neighbours')
+    point(9, 'answer', 'They come back on Sunday.', i(8, 2), subject='neighbours')
+    point(9, 'decide', 'with the birds left in peace: that is my own narrowing.', i(8, 1), subject='birds')
+    point(9, 'promise', 'The hedge goes into batch 7', i(8, 1), subject='hedge')
+    point(9, 'promise', 'The roots wait for item 12.', i(8, 1), more=['deferred'], subject='roots')
+    point(9, 'offer', 'Batch 7 waits for your go.', subject='batch')
+    point(10, 'accept', 'About the fence and the nails, fine by me.', i(7, 4), subject='fence')
+    point(11, 'offer', 'May I burn the leaves?', subject='leaves')
+    point(11, 'offer', 'Shall I sweep the yard?', subject='yard')
+    point(12, 'accept', 'Burn them.', i(11, 1), subject='leaves')
+    point(12, 'accept', 'EXACTLY what I meant about the wall.', i(7, 5), more=['alloPositive'], subject='wall')
+    point(13, 'inform', 'The leaves are burnt.', i(12, 1), more=done, subject='leaves')
+    point(13, 'offer', 'May I sweep the yard now?', restates=[dict(id=i(11, 2))], subject='yard')
+    point(13, 'suggest', 'The broom could go to the shed.', subject='broom')
+    point(14, 'reject', 'There is ash all over the path!', i(13, 1), subject='leaves')
+    point(14, 'question', 'Why did it take so long?', i(13, 1), subject='leaves')
+    point(14, 'reject', 'And the yard, not today.', i(13, 2), more=['deferred'], subject='yard')
+    point(14, 'request', 'The dog needs a new house, a red one.', subject='dog')
+    point(14, 'request', 'The cat too.', subject='cat')
+    point(14, 'request', 'A bowl as well.', subject='bowl')
+    point(15, 'answer', 'It took long since the leaves were wet.', i(14, 2), subject='leaves')
+    point(15, 'promise', 'The dog gets its house: I start on Monday.', i(14, 4), subject='dog')
+    point(16, 'reject', 'Wet is no reason.', i(15, 1), subject='leaves')
+    point(16, 'accept', 'The birds are what I care about in the hedge.', dict(how='page'), subject='birds')
+    point(17, 'inform', 'Dog, day one: the boards are here.', i(15, 2), more=done, subject='dog')
+    point(17, 'offer', 'Shall I open the hedge batch?', restates=[dict(id=i(9, 5))], subject='hedge')
+    K.keep('marks-hand', L, 'by hand', 'conversation')
+    M = Q.Marks('hand')
+    of = {i_: (s, by) for s, by, p, again in M.owed() for i_ in (p['id'], *again)}
+    E = {x[2]['id']: (g, [y[2]['id'] for y in below]) for g, x, below in M.entries()}
+    # that a repetition is done says nothing of the first; a question is answered with its repetition
+    assert of[i(1, 1)] == ('open', '') and of[i(3, 1)][0] == 'said to be done' and ('said to be done, if %s says the same' % i(3, 1), i(4, 1)) in M.hints(M.points[i(1, 1)]), of
+    assert of[i(1, 2)] == of[i(3, 2)] == ('answered', i(4, 2)) and E[i(1, 1)][0] == 'asked' and E[i(3, 1)][0] == 'said', (of, E)
+    # on a list is not done, unless a list or a rule was all that they wanted
+    assert of[i(1, 3)] == ('written down', i(2, 1)) and of[i(1, 4)][0] == of[i(1, 5)][0] == 'said to be done' and E[i(1, 3)][0] == 'promised', of
+    # an answered question stays in front while a promise on it is open; here all that is left is put off
+    assert E[i(3, 2)] == ('later', [i(4, 3)]) and E[i(8, 1)] == ('promised', [i(9, 3), i(9, 4)]), E
+    # a step between two calls is counted; a promise there that reaches further is shown
+    assert E[i(5, 1)][0] == 'steps' and E[i(5, 2)][0] == 'promised', E
+    # a fault opens finished work again and stands with it; an answer that they find wrong stays an answer, and the fault waits by itself
+    assert E[i(12, 1)][0] == 'again' and i(14, 1) not in E and of[i(14, 2)][0] == 'answered' and E[i(16, 1)][0] == 'record', E
+    # when all that was promised on a wish is said to be done, the wish isn't
+    assert E[i(14, 4)] == ('perhaps', [i(15, 2)]), E
+    # a yes to how they were understood asks for nothing, and one on a page is counted
+    assert i(12, 2) not in of and E[i(16, 2)][0] == 'pages', E
+    # offers: a yes to other words of the text, and an ask that was put again
+    assert M.fate(M.points[i(7, 3)]) == ('perhaps covered, the yes leads to other words of this text', i(10, 1)), M.fate(M.points[i(7, 3)])
+    waits = {p['id']: (kind, again) for kind, p, again in M.asks()}
+    assert waits[i(17, 2)] == ('offered', [i(9, 5)]) and i(9, 5) not in waits and waits[i(9, 2)][0] == 'settled alone' and waits[i(13, 3)][0] == 'passed over' and i(7, 1) not in waits, waits
+    # the way that a yes names by its number, whole
+    at = M.way(M.points[i(8, 1)])
+    assert at[0] == ident(7) and text[at[0]].text[slice(*at[1])] == '2. **Cut one side,** and the other in autumn, for 40 crowns', at
+    out = shown(Q, 'hand', '--yes', ident(8))
+    assert 'for 40 crowns"' in out and '  ' + text[ident(8)].text in out and '   | The wall is yours to decide.' in out, out
+    # the list: several things of one message below its line, with what became of the rest
+    out = shown(Q, 'hand', '--owed')
+    assert '%s 01-01 10:14 you, 2 things; of the others in this message: ' % ident(14) in out and '\n  .5 request: "The cat too."\n  .6 request: "A bowl as well."' in out, out
+    assert "I'm looking for the ladder" not in out and '1 small steps, said between two calls: --steps' in out and "I'm looking for the ladder" in shown(Q, 'hand', '--owed', '--steps') and 'The leaves are burnt' in out, out
+    J = [json.loads(x) for x in shown(Q, 'hand', '--owed', '--json').split('\n') if x]
+    assert {x['group'] for x in J if x['id'] == i(9, 3)} == {'promised'} and [x['under'] for x in J if x['id'] == i(9, 3)] == [i(8, 1)]
+    # a worker's context: both sides, each named, and what waits for the curator and holds the matter up
+    out = shown(Q, 'hand', '--context', 'hedge')
+    assert '.1 accept names this way, %s: "2. **Cut one side,**' % ident(7) in out and ".2 settled it alone: " in out and "(no word of the curator's on it)" in out and '.4 put off: "The roots wait for item 12."' in out and '%s 01-01 10:09, the coordinator, its own words and not the curator\'s' % ident(9) in out, out
+    assert '"It sounds reasonable to go with 2. But I want to see the neighbours first, are they back at all?"' in out, out           # the doubt beside the yes
+    assert 'It waits for the curator' in out and out.index('It waits for the curator') < out.index('"Shall I open the hedge batch?"') and 'Burn them' not in out, out
+    assert len(shown(Q, 'hand', '--context', 'hedge', '--length', '900')) < 1100
+    print('the lists are well')
 
 
 def newest(K, Q, R):
@@ -345,19 +471,29 @@ def inside():
     print('all well')
 
 
+def talk_of(d, talk):
+    """A base with one invented conversation: its folders, and the environment that points the scripts to it."""
+    guid, raw = 'aaaaaaaa-0000-4000-8000-000000000000', d + '/projects/-home-user-fortress'
+    os.makedirs(d + '/workbench/conversation')
+    os.makedirs(raw)
+    lines = [record(n, 'assistant' if kind == 'between' else kind, text, n) for n, (kind, text) in enumerate(talk, 1)]
+    for x, (kind, _) in zip(lines, talk):
+        if kind == 'between':           # the call after it belongs to the same answer
+            del x['message']['usage']
+    for path in (d + '/workbench/conversation/%s.start.jsonl' % guid, '%s/%s.jsonl' % (raw, guid)):
+        with open(path, 'w') as f:
+            f.writelines(json.dumps(x, separators=(',', ':')) + '\n' for x in lines)
+    return dict(os.environ, READING_TEST=d, READING_BASE=d + '/workbench')
+
+
 if __name__ == '__main__':
-    if sys.argv[1:] == ['inside']:
+    if sys.argv[1:] in (['inside'], ['lists']):
         sys.path.insert(0, HERE)
         import blocks
         blocks.W.BACKUP, blocks.W.LIVE = os.environ['READING_TEST'], os.environ['READING_TEST'] + '/none'
-        inside()
+        inside() if sys.argv[1] == 'inside' else lists()
     else:
-        with tempfile.TemporaryDirectory() as d:
-            guid, raw = 'aaaaaaaa-0000-4000-8000-000000000000', d + '/projects/-home-user-fortress'
-            os.makedirs(d + '/workbench/conversation')
-            os.makedirs(raw)
-            lines = [record(n, kind, text, n) for n, (kind, text) in enumerate(TALK, 1)]
-            for path in (d + '/workbench/conversation/%s.start.jsonl' % guid, '%s/%s.jsonl' % (raw, guid)):
-                with open(path, 'w') as f:
-                    f.writelines(json.dumps(x, separators=(',', ':')) + '\n' for x in lines)
-            sys.exit(subprocess.run([sys.executable, __file__, 'inside'], env=dict(os.environ, READING_TEST=d, READING_BASE=d + '/workbench')).returncode)
+        for name, talk in (('lists', LISTS), ('inside', TALK)):
+            with tempfile.TemporaryDirectory() as d:
+                if subprocess.run([sys.executable, __file__, name], env=talk_of(d, talk)).returncode:
+                    sys.exit(1)
