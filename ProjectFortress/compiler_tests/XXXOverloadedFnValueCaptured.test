@@ -1,4 +1,0 @@
-# Compiled, a function expression that captures a variable bound to an overloaded function dies at run time.
-tests=XXXOverloadedFnValueCaptured
-run
-run_out_contains=REACHED

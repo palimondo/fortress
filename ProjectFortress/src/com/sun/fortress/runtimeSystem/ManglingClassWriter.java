@@ -311,12 +311,20 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /**
+     * Whether the class is written with each union and intersection type in a descriptor erased to Object, its
+     * text joined to the member's name.  A declaration and each use of it follow the same rule.
+     */
+    protected boolean erases() {
+        return true;
+    }
+
+    /**
      * Mangles name/desc/sig before handing off.
      */
     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
         StringBuilder erasedContent = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleMethodSignature(desc, erasedContent, true);
+        desc = Naming.mangleMethodSignature(desc, erasedContent, erases());
         boolean is_not_special = ! Naming.pointyDelimitedInitMethod(name);
         name = Naming.mangleMemberName(TWEAK_ERASED_UNIONS && is_not_special ? name + erasedContent: name); // Need to mangle somehow if NOT ERASED
 
@@ -343,7 +351,7 @@ public class ManglingClassWriter extends ClassVisitor {
      */
     public ManglingMethodVisitor visitNoMangleMethod(int access, String name, String desc, String signature, String[] exceptions) {
         MethodVisitor mv = super.visitMethod(access, name, desc, signature, exceptions);
-        return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(mv, new Textifier()) : mv, access, name, desc);
+        return new ManglingMethodVisitor(TRACE_METHODS ? new TraceMethodVisitor(mv, new Textifier()) : mv, access, name, desc, erases());
     }
 
     @Override
@@ -373,7 +381,7 @@ public class ManglingClassWriter extends ClassVisitor {
             String signature, Object value) {
         StringBuilder erasedContent = new StringBuilder();
         signature = Naming.mangleFortressIdentifier(signature);
-        desc = Naming.mangleFortressDescriptor(desc, erasedContent, true);
+        desc = Naming.mangleFortressDescriptor(desc, erasedContent, erases());
         name = Naming.mangleMemberName(TWEAK_ERASED_UNIONS ? name + erasedContent: name); // Need to mangle somehow if NOT ERASED
         if (TRACE_METHODS) {
                 System.out.println(desc + " " + name);

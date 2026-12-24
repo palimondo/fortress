@@ -1,0 +1,66 @@
+(* A value whose static type is a union of two types keeps its own type for dispatch, wherever the union comes from an if without a declared type: in a variable that a closure captures, in a tuple, and as the result of a closure, a method, an operator, an overloaded function, a generic function and a generic object's method. *)
+component UnionTypeValue
+export Executable
+
+object Box(n: ZZ32) end
+value object Pt(x: ZZ32) end
+
+name(x: Box): String = "Box"
+name(x: Pt): String = "Pt"
+name(x: ZZ32): String = "ZZ32"
+name(x: String): String = "String"
+name(x: Any): String = "Any"
+
+trait Maker
+  make(b: Boolean) = if b then Box(1) else Pt(2) end
+  made(b: Boolean): String = name(self.make(b))
+end
+object Plain extends Maker end
+object Narrow extends Maker
+  make(b: Boolean): Pt = Pt(4)
+end
+
+opr BOXED(x: ZZ32, y: ZZ32) = if x = y then Box(x) else Pt(y) end
+
+over(x: ZZ32) = if x = 0 then Box(1) else Pt(2) end
+over(x: String) = if x = "a" then Box(1) else Pt(2) end
+
+both(b: Boolean) = (if b then Box(1) else Pt(2) end, 3)
+
+orNone[\T extends Any\](x: T, b: Boolean) = if b then x else "none" end
+
+object Pair[\S extends Any, T extends Any\](s: S, t: T)
+  one(b: Boolean) = if b then s else t end
+  captured(b: Boolean): String = do
+    u = if b then s else t end
+    c = fn (n: ZZ32): String => name(u)
+    c(1)
+  end
+end
+
+run(): () = do
+    println("REACHED")
+    b = true
+    u = if b then Box(1) else Pt(2) end
+    c = fn (n: ZZ32): String => name(u)
+    assert(c(1), "Box", "captured by a function expression")
+    local(n: ZZ32): String = name(u)
+    assert(local(1), "Box", "captured by a local function")
+    f = fn (b: Boolean) => if b then Box(1) else Pt(2) end
+    assert(name(f(false)), "Pt", "a closure's result")
+    (p, q) = both(false)
+    assert(name(p), "Pt", "a tuple's element")
+    assert(Plain.made(true) Plain.made(false), "Box Pt", "a method")
+    assert(Narrow.made(true), "Pt", "a method that narrows it")
+    assert(name(1 BOXED 1) name(1 BOXED 2), "Box Pt", "an operator")
+    assert(name(over(0)) name(over("b")), "Box Pt", "an overloaded function")
+    assert(name(orNone[\ZZ32\](7, true)) name(orNone[\ZZ32\](7, false)), "ZZ32 String", "a generic function")
+    r = Pair[\ZZ32, String\](7, "s")
+    assert(name(r.one(true)) name(r.one(false)), "ZZ32 String", "a generic object's method")
+    s = Pair[\String, ZZ32\]("s", 7)
+    assert(name(s.one(true)) name(s.one(false)), "String ZZ32", "the same with the arguments exchanged")
+    assert(r.captured(false), "String", "captured in a generic object's method")
+    println("PASS")
+  end
+
+end
