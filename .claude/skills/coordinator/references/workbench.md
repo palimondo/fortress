@@ -58,7 +58,7 @@ Four exist, each made by a script and permanent:
 - `runs`: which Workflow run was which climb batch.
 - `workers`: one line for each worker, with the call that launched it, its model, its effort and its tokens.
 
-To add a script lens, write it into `lenses.py` beside these, with a test in `test_workbench.py`. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
+To add a script lens, write it into `lenses.py` beside these, with a test in `test_workbench.py`. It starts on trial like any other. Once its line stands in `.gitignore`, the backup's step makes it after each turn with the others. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
 
 ## A study
 
