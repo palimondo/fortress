@@ -596,7 +596,7 @@ public final class Shell {
         }
         Component c = (Component) Parser.parseFileConvertExn(new File(file));
         String logFile = file + ".api.log";
-        Option<Node> result = c.accept( new ApiMaker(logFile) );
+        Option<Node> result = c.accept( new ApiMaker(logFile, c, sourcePath(file, c.getName())) );
         File log = new File( logFile );
         if ( log.length() != 0 ) {
             System.err.println("To generate an API, the following types are required:");
