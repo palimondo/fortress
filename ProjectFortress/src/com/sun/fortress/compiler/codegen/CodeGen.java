@@ -1382,10 +1382,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * own, as a generic method is compiled to a closure finder; where either has a varargs
      * parameter, one JVM parameter that holds the array of its arguments, and the other not
      * the same (sameVarargs), since the bridge hands each JVM parameter on as it is; or where
-     * the current trait or
-     * object has static parameters and the parameter types of p or o name a static parameter,
-     * since at an instance that makes the two parameter types equal the class would hold the
-     * bridge and the override under one signature.
+     * the current trait or object has static parameters and the parameter types of p or o
+     * name a static parameter, since at an instance that makes the two parameter types equal
+     * the class would hold the bridge and the override under one signature.
      */
     private void checkOverrideCompilable(Functional p, StaticTypeReplacer inst, Functional o,
                                          OverloadingOracle oa) {
