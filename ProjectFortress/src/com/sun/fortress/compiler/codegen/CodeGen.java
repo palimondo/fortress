@@ -1355,7 +1355,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /* STypesUtil.overriddenNotProvided's list by the places of the declarations kept from being
      * inherited, then by those of the overrides (PLACE_ORDER). */
-    private static List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hiddenByPlace(
+    static List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hiddenByPlace(
             List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden) {
         List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = new ArrayList<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>(hidden);
         Collections.sort(byPlaceHidden, new Comparator<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>() {
@@ -1449,7 +1449,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * candidates: so that where two candidates tie, the bridge that a compile writes follows
      * the source, and no identity hash of the JVM, which orders the set that holds them.
      */
-    private static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
+    static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
         List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> out = new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) out.add(d);
         Collections.sort(out, PLACE_ORDER);
@@ -4117,7 +4117,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return name + Naming.UP_INDEX + Naming.HEAVY_CROSS + generic_arrow_type;
     }
     
-    private final static String genericMethodClosureFinderSig = "(JLjava/lang/String;)Ljava/lang/Object;";
+    final static String genericMethodClosureFinderSig = "(JLjava/lang/String;)Ljava/lang/Object;";
     
     /**
      * Generates the method that is called to find the closure for a generic method.
@@ -6663,6 +6663,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else {
             cw.dumpClass( cnb.className );
         }
+        if (ClassPlan.COMPARE_INTO != null)
+            ClassPlanComparison.compare(x, cnb, typeAnalyzer, typeAnalyzer, payloadObjectSuper, thisApi());
         cw = prev;
         initializedInstanceFields_O = null;
         initializedStaticFields_TO = null;
@@ -7432,6 +7434,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else {
             newcg.cw.dumpClass( springBoardClassOuter );
         }
+        if (ClassPlan.COMPARE_INTO != null)
+            ClassPlanComparison.compare(x, cnb, newcg.typeAnalyzer, typeAnalyzer, null, thisApi());
         
         // Now lets dump out the functional methods at top level.
         cw = prev;
