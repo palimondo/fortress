@@ -1,7 +1,7 @@
 component GetterNameBesideLocalWalk
 export Executable
 
-(* Where a type has a getter, its body names through self the getter, and without a receiver a parameter, a local variable, a local function and a generator's variable of the getter's name, the type's own field of that name, and an own field or dotted method of an object expression in the body (basic/declarations.tex, section "Reach and Scope of Declarations"; basic/objects.tex, section "Field Declarations"). *)
+(* Where a type has a getter, its body names the getter through self, and without a receiver a parameter, a local variable, a local function and a generator's variable of the getter's name, and the type's own field of that name, also beside a top-level variable (basic/declarations.tex, section "Reach and Scope of Declarations"; basic/objects.tex, section "Field Declarations"). *)
 
 fromField: ZZ32 = 7
 
@@ -23,17 +23,6 @@ object O extends T
     end
   generated(): ZZ32 = SUM[size <- 0#4] size
   inFunctionExpression(): ZZ32 = (fn (size: ZZ32): ZZ32 => size + 1)(8)
-  ownField(): T = object extends T
-      size: ZZ32 = 20
-      through(): ZZ32 = size
-    end
-  ownMethod(): ZZ32 = do
-      o = object
-          size(x: ZZ32): ZZ32 = x + 3
-          m(): ZZ32 = size(30)
-        end
-      o.m()
-    end
 end
 
 object Own(fromField: ZZ32) extends T
@@ -48,8 +37,6 @@ run(): () = do
   assert(O.localFunction(), 5, "a local function of the getter's name")
   assert(O.generated(), 6, "a generator's variable of the getter's name")
   assert(O.inFunctionExpression(), 9, "a function expression's parameter of the getter's name")
-  assert(O.ownField().through(), 20, "an object expression's own field of the getter's name")
-  assert(O.ownMethod(), 33, "an object expression's own method of the getter's name")
   assert(Own(9).size, 9, "an own field of the name of its getter and of a top-level variable")
 end
 

@@ -1,7 +1,7 @@
 component UnderscoreParametersWalk
 export Executable
 
-(* The name _ declares nothing, so it can stand for several parameters of one declaration, and a type parameter and a value parameter can have one name, since they are declared in two namespaces (basic/declarations.tex, section "Namespaces"). *)
+(* The ignored identifier _ can stand for several parameters of one declaration (basic/functions.tex, section "Function Declarations"), and a type parameter and a value parameter can have one name, since they are declared in two namespaces (basic/declarations.tex, section "Namespaces"). *)
 
 last(_: ZZ32, _: ZZ32, x: ZZ32): ZZ32 = x
 
