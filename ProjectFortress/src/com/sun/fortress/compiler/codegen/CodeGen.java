@@ -6268,7 +6268,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             }
         });
         for (FunctionalMethod ofm : orphans) {
-            System.err.println("Orphaned functional method, trait " + for_class_id + ", fmethod " + ofm);
+            if (refusals.isEmpty()) System.err.println("Orphaned functional method, trait " + for_class_id + ", fmethod " + ofm);
             FnDecl x = ofm.ast();
             int selfIndex = ofm.selfPosition();
             List<StaticParam> sparams = ofm.staticParameters(); // what about trait static parameters??
@@ -10663,6 +10663,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private RewrittenSet rewrittenSet(_RewriteFnOverloadDecl x) {
         RewrittenSet named = rewrittenSets.get(x.getName().getText());
         if (named != null) return named;
+        if (refusals.isUnprepared(x)) throw sayWhat(x, "an overload set that is refused");
         named = new RewrittenSet();
         for (IdOrOp fn : x.getFns()) {
             Option<APIName> fnapi = fn.getApiName();

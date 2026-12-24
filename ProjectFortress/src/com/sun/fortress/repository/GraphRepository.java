@@ -19,6 +19,7 @@ import static com.sun.fortress.compiler.WellKnownNames.defaultLibrary;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.CompilationUnitIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
+import com.sun.fortress.exceptions.CompilerError;
 import com.sun.fortress.exceptions.MultipleStaticError;
 import com.sun.fortress.exceptions.ProgramError;
 import com.sun.fortress.exceptions.StaticError;
@@ -445,9 +446,12 @@ public class GraphRepository extends StubRepository implements FortressRepositor
             if (refusals.size() == 1) throw refusals.get(0);
             if (!refusals.isEmpty()) {
                 List<StaticError> all = new ArrayList<StaticError>();
-                for (RuntimeException refusal : refusals)
+                boolean ofCode = true;
+                for (RuntimeException refusal : refusals) {
                     for (StaticError error : errorsOf(refusal)) all.add(error);
-                throw new MultipleStaticError(all);
+                    ofCode &= refusal instanceof CompilerError;
+                }
+                throw ofCode ? new CompilerError(all) : new MultipleStaticError(all);
             }
         }
         return result;
@@ -457,6 +461,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
     private static Iterable<? extends StaticError> errorsOf(Throwable e) {
         if (e instanceof MultipleStaticError) return (MultipleStaticError) e;
         if (e instanceof StaticError) return Collections.singletonList((StaticError) e);
+        if (e instanceof CompilerError) return ((CompilerError) e).errors();
         return e instanceof ProgramError ? ((ProgramError) e).getStaticErrors() : null;
     }
 
