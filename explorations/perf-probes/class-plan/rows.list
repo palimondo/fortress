@@ -25,3 +25,15 @@ explorations/perf-probes/class-plan/programs/GenericNarrowedSameName.fss        
 explorations/perf-probes/class-plan/programs/TableOwnerAtInstance.fss           # R-1354, a second shape
 explorations/perf-probes/class-plan/programs/OverrideAnyInherited.fss           # R-1729, a second shape
 explorations/perf-probes/class-plan/programs/NarrowedThroughSubtrait.fss
+explorations/perf-probes/class-plan/programs/MeetAtInstance.fss                 # R-1244
+explorations/perf-probes/class-plan/programs/UnexportedShape.fss
+explorations/perf-probes/class-plan/programs/UnexportedColour.fss
+explorations/perf-probes/class-plan/programs/UnexportedSameName.fss             # draft 2
+explorations/perf-probes/class-plan/programs/UnexportedOverrideLib.fss
+explorations/perf-probes/class-plan/programs/UnexportedOverride.fss             # R-1264, a second shape
+explorations/perf-probes/class-plan/programs/UnexportedChoiceLib.fss
+explorations/perf-probes/class-plan/programs/UnexportedChoice.fss               # R-1695, overloaded, generic and operator methods
+explorations/perf-probes/class-plan/programs/NarrowAtAny.fss
+explorations/perf-probes/class-plan/programs/OverrideAtInstance.fss             # R-1106, more shapes
+explorations/perf-probes/class-plan/programs/OverridePlainByGeneric.fss         # R-1230, more shapes
+explorations/perf-probes/class-plan/programs/TypeParameterNotInArm.fss

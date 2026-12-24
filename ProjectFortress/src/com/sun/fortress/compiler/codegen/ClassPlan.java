@@ -79,29 +79,59 @@ final class ClassPlan {
         final String name;
         final String desc;
         final Kind kind;
-        /** BRIDGE: the slot called.  FORWARD: the static method called. */
-        final String target;
+        /** BRIDGE: the slot called, toClass null.  FORWARD: the static method called, and its class. */
+        final String toClass, toName, toDesc;
         /** The declaration that answers, and those more specific than it, which DISPATCH chooses among. */
         final Answer answer;
         /** DISPATCH: how each arm calls its declaration. */
         final List<String> arms;
         /** Whether the class of the first supertrait answers so already, and this class writes nothing. */
         boolean inherited;
+        /** BRIDGE: the tuple that one of the two methods takes as one value and the other as its elements; takesTuple: whether this one takes it as one. */
+        TupleType tuple;
+        boolean takesTuple;
         /** The declaration for which the slot is asked first. */
         final Member asked;
 
-        Entry(String name, String desc, Kind kind, String target, List<String> arms, Answer answer, Member asked) {
+        Entry(String name, String desc, Kind kind, String toClass, String toName, String toDesc, List<String> arms, Answer answer, Member asked) {
             this.name = name;
             this.desc = desc;
             this.kind = kind;
-            this.target = target;
+            this.toClass = toClass;
+            this.toName = toName;
+            this.toDesc = toDesc;
             this.arms = arms;
             this.answer = answer;
             this.asked = asked;
         }
 
+        Entry(String name, String desc, Kind kind, List<String> arms, Answer answer, Member asked) {
+            this(name, desc, kind, null, null, null, arms, answer, asked);
+        }
+
+        /** The declarations that DISPATCH chooses among: those more specific than the answer, and the one that has the slot. */
+        List<Member> among() {
+            List<Member> among = new ArrayList<Member>(answer.below);
+            among.add(answer.top.slot().equals(name + desc) || answer.top.generic() || apart() ? answer.top : asked);
+            return among;
+        }
+
+        /**
+         * Whether DISPATCH stands at the slot of a declaration that is not among them, a generic one
+         * where they answer it with a plain one, or the other way: no call of one name reaches the
+         * other, so the choice is written here, also among one alone.
+         */
+        boolean apart() {
+            return kind == Kind.DISPATCH && asked.generic() != answer.top.generic();
+        }
+
         String key() {
             return name + desc;
+        }
+
+        /** The method called, its class before it where it is another's. */
+        String target() {
+            return toClass == null ? toName + toDesc : toClass + "." + toName + toDesc;
         }
 
         /** What stands here, as ClassPlanComparison reads it from a class file. */
@@ -109,8 +139,8 @@ final class ClassPlan {
             switch (kind) {
             case BODY: return "body";
             case ABSTRACT: return "abstract";
-            case FORWARD: return "forward " + target;
-            case BRIDGE: return "bridge " + target;
+            case FORWARD: return "forward " + target();
+            case BRIDGE: return "bridge " + target();
             default:
                 List<String> sorted = new ArrayList<String>(arms);
                 Collections.sort(sorted);
@@ -548,15 +578,15 @@ final class ClassPlan {
                     continue;
                 }
                 Answer a = new Answer(m, Collections.<Member>emptyList());
-                put(out, new Entry(m.methodName(), m.desc(), Kind.ABSTRACT, null, null, a, m));
+                put(out, new Entry(m.methodName(), m.desc(), Kind.ABSTRACT, null, a, m));
                 if (!m.generic())
-                    put(out, new Entry(NamingCzar.ownName(m.methodName(), true), m.desc(), Kind.ABSTRACT, null, null, a, m));
+                    put(out, new Entry(NamingCzar.ownName(m.methodName(), true), m.desc(), Kind.ABSTRACT, null, a, m));
             }
         }
         for (Member m : members) {
             String elements = elementsDesc(m);
             if (elements != null && !out.containsKey(m.methodName() + elements) && !takenAtElements(m, elements))
-                put(out, new Entry(m.methodName(), elements, Kind.ABSTRACT, null, null, answer(m), m));
+                put(out, new Entry(m.methodName(), elements, Kind.ABSTRACT, null, answer(m), m));
         }
         return out;
     }
@@ -631,7 +661,7 @@ final class ClassPlan {
         for (Member m : members) {
             if (m.own && m.hasBody && isTrait)
                 put(out, new Entry(m.generic() && dispatches(m) ? NamingCzar.ownName(m.methodName(), true) + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT
-                                   : m.staticName(), m.staticDesc(), Kind.BODY, null, null, new Answer(m, Collections.<Member>emptyList()), m));
+                                   : m.staticName(), m.staticDesc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m));
         }
         /* A provided declaration's own slots before those of the ones that it answers for. */
         for (int pass = 0; pass < 2; pass++)
@@ -641,7 +671,7 @@ final class ClassPlan {
     }
 
     private boolean dispatches(Member m) {
-        return !answer(m).below.isEmpty();
+        return !answer(m).below.isEmpty() && !(isTrait && m.generic() && !withBodies(answer(m)));
     }
 
     private void slots(Member m, ClassPlan first, Map<String, Entry> out) {
@@ -649,28 +679,37 @@ final class ClassPlan {
         Member top = a.top;
         Entry e = null;
         /* The slot of the declaration that answers chooses among those more specific than it that have as many parameters. */
-        if (!top.slot().equals(m.slot()) && (a.below.isEmpty() || m.functional.parameters().size() == top.functional.parameters().size()))
-            e = new Entry(m.methodName(), m.desc(), Kind.BRIDGE, top.slot(), null, a, m);
-        else if (!a.below.isEmpty()) {
+        boolean apart = m.generic() != top.generic();
+        if (!top.slot().equals(m.slot()) && !apart && (a.below.isEmpty() || m.functional.parameters().size() == top.functional.parameters().size()))
+            e = joined(new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null, a, m), top);
+        else if (apart || !a.below.isEmpty()) {
             List<String> arms = new ArrayList<String>();
-            arms.add(top.slot().equals(m.slot()) ? arm(top) : top.slot());
+            if (apart || top.slot().equals(m.slot())) arms.add(arm(top));
+            else {
+                /* The answer has another number of parameters than those more specific than it that
+                 * a call of m can reach: the choice among them ends at m's own name, which calls it. */
+                String own = NamingCzar.ownName(m.methodName(), true);
+                arms.add(own + m.desc());
+                put(out, joined(new Entry(own, m.desc(), Kind.BRIDGE, null, top.methodName(), top.desc(), null,
+                                          new Answer(top, Collections.<Member>emptyList()), m), top));
+            }
             for (Member o : a.below) arms.add(arm(o));
-            if (isTrait && top.generic()) {
+            if (isTrait && m.generic()) {
                 /* A trait's finder is a static method, and the slot's instance method calls it.
                  * An object that has the trait provides a body for each arm that has none here,
                  * and so answers otherwise. */
                 if (!withBodies(a)) return;
-                Entry s = new Entry(m.staticName(), m.desc(), Kind.DISPATCH, null, arms, a, m);
+                Entry s = new Entry(m.staticName(), m.desc(), Kind.DISPATCH, arms, a, m);
                 s.inherited = answeredBy(first, m, a);
                 put(out, s);
-                e = new Entry(m.methodName(), m.desc(), Kind.FORWARD, codeClass + "." + m.staticName() + m.desc(), null, a, m);
+                e = new Entry(m.methodName(), m.desc(), Kind.FORWARD, codeClass, m.staticName(), m.desc(), null, a, m);
             } else
-                e = new Entry(m.methodName(), m.desc(), Kind.DISPATCH, null, arms, a, m);
+                e = new Entry(m.methodName(), m.desc(), Kind.DISPATCH, arms, a, m);
         } else if (top.hasBody) {
             e = !top.own || isTrait
-                ? new Entry(m.methodName(), m.desc(), Kind.FORWARD, top.codeClass() + "." + top.staticName() + top.staticDesc(), null, a, m)
-                : top.generic() ? new Entry(m.methodName(), m.desc(), Kind.BODY, null, null, a, m)
-                : new Entry(m.methodName(), m.desc(), Kind.BRIDGE, NamingCzar.ownName(m.methodName(), true) + m.desc(), null, a, m);
+                ? new Entry(m.methodName(), m.desc(), Kind.FORWARD, top.codeClass(), top.staticName(), top.staticDesc(), null, a, m)
+                : top.generic() ? new Entry(m.methodName(), m.desc(), Kind.BODY, null, a, m)
+                : new Entry(m.methodName(), m.desc(), Kind.BRIDGE, null, NamingCzar.ownName(m.methodName(), true), m.desc(), null, a, m);
         }
         if (e != null) {
             e.inherited = answeredBy(first, m, a);
@@ -680,8 +719,8 @@ final class ClassPlan {
         if (m == top && m.hasBody && !m.generic()) {
             String own = NamingCzar.ownName(m.methodName(), true);
             Entry o = m.own && !isTrait
-                ? new Entry(own, m.desc(), Kind.BODY, null, null, new Answer(m, Collections.<Member>emptyList()), m)
-                : new Entry(own, m.desc(), Kind.FORWARD, m.codeClass() + "." + m.staticName() + m.staticDesc(), null,
+                ? new Entry(own, m.desc(), Kind.BODY, null, new Answer(m, Collections.<Member>emptyList()), m)
+                : new Entry(own, m.desc(), Kind.FORWARD, m.codeClass(), m.staticName(), m.staticDesc(), null,
                             new Answer(m, Collections.<Member>emptyList()), m);
             Member there = first == null ? null : first.member(m.functional);
             o.inherited = there != null && first.provided(there);
@@ -689,10 +728,20 @@ final class ClassPlan {
         }
         String elements = elementsDesc(m);
         if (elements != null && !takenAtElements(m, elements)) {
-            Entry t = new Entry(m.methodName(), elements, Kind.BRIDGE, m.slot(), null, a, m);
+            Entry t = new Entry(m.methodName(), elements, Kind.BRIDGE, null, m.methodName(), m.desc(), null, a, m);
             t.inherited = first != null && first.member(m.functional) != null;
+            t.tuple = m.boxedTuple();
             put(out, t);
         }
+    }
+
+    /** The bridge e to the slot of to, with the tuple that one of the two takes as one value where the other takes its elements. */
+    private Entry joined(Entry e, Member to) {
+        if (e.asked.generic() || to.generic() || Flatten.parameterCount(e.desc) == Flatten.parameterCount(e.toDesc) &&
+            (e.asked.boxedTuple() == null) == (to.boxedTuple() == null)) return e;
+        e.takesTuple = e.asked.boxedTuple() != null;
+        e.tuple = e.takesTuple ? e.asked.boxedTuple() : (TupleType) e.asked.parameterType();
+        return e;
     }
 
     /** What runs at the slot of the answer a: by the parameters of each declaration of a, its code. */
@@ -779,7 +828,11 @@ final class ClassPlan {
     /** The plan of the first supertrait of the type, as the extends clause names it. */
     static ClassPlan ofFirstSupertrait(List<TraitTypeWhere> extendsClause, TypeAnalyzer analyzer, APIName api) {
         if (extendsClause.isEmpty() || !(extendsClause.get(0).getBaseType() instanceof TraitType)) return null;
-        Id name = ((TraitType) extendsClause.get(0).getBaseType()).getName();
+        return ofTrait(((TraitType) extendsClause.get(0).getBaseType()).getName(), analyzer, api);
+    }
+
+    /** The plan of the class beside the interface of the trait name, or null where the name is no trait's. */
+    static ClassPlan ofTrait(Id name, TypeAnalyzer analyzer, APIName api) {
         Option<TypeConsIndex> index = analyzer.traits().typeCons(name);
         if (index.isNone() || !(index.unwrap() instanceof TraitIndex)) return null;
         TraitIndex ti = (TraitIndex) index.unwrap();

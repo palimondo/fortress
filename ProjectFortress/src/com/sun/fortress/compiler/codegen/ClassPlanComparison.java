@@ -281,11 +281,8 @@ final class ClassPlanComparison {
 
     private static String mangled(ClassPlan.Entry e) {
         switch (e.kind) {
-        case BRIDGE: return "bridge " + mangledCall(e.target);
-        case FORWARD: {
-            int dot = e.target.indexOf(NamingCzar.springBoard + ".") + NamingCzar.springBoard.length();
-            return "forward " + Naming.mangleFortressIdentifier(e.target.substring(0, dot)) + "." + mangledCall(e.target.substring(dot + 1));
-        }
+        case BRIDGE: return "bridge " + mangledCall(e.toName + e.toDesc);
+        case FORWARD: return "forward " + Naming.mangleFortressIdentifier(e.toClass) + "." + mangledCall(e.toName + e.toDesc);
         case DISPATCH: {
             List<String> arms = new ArrayList<String>();
             for (String a : e.arms)
