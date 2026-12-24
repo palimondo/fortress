@@ -42,3 +42,8 @@
 {"id": "733ecc29-79d8", "file": "/tmp/claude-0/s/942566632896/scratchpad/two-studies-on-blocks.md", "how": "read", "part": "1-1500 bytes"}
 {"id": "733ecc29-79d8", "file": "/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/workflows/scripts/the-pilot-of-the-index-wf_0eeb95db-937.js", "how": "searched", "part": "3-4 7-7 33-35 45-46", "words": "fable"}
 {"id": "ed043cd2-7fb2", "file": "explorations/coordinator/PLAN.md", "version": "bee7665b7a9b", "how": "searched", "part": "215-215 262-262 290-290 509-509, filtered", "words": "role file\\|roles. files\\|batch-roles"}
+{"id": "77f83c8a-da7d", "file": "explorations/coordinator/review-queue.md", "version": "de2114605027", "how": "searched", "part": "31-31 461-461 1263-1263 1318-1318", "words": "719", "entries": ["Q-533", "Q-719"]}
+{"id": "77f83c8a-da7d", "file": "explorations/perf-probes/native-node/REPORT.md", "version": "fada14fb0008", "at": "origin/probe/native-node", "how": "read"}
+{"id": "77f83c8a-da7d", "file": "/tmp/claude-0/s/942566632896/scratchpad/nn.md", "how": "searched", "part": "1-1 7-7 15-15 31-31 43-43 62-62 70-70 74-74 76-76 89-89 106-106 122-122 141-141 147-147 461-461 1263-1263 1318-1318", "words": "^#"}
+{"id": "77f83c8a-da7d", "file": "/tmp/claude-0/s/942566632896/scratchpad/nn.md", "how": "read", "part": "1-7000 bytes"}
+{"id": "77f83c8a-da7d", "file": "/tmp/claude-0/s/942566632896/scratchpad/nn.md", "how": "searched", "part": "1-1 7-7 15-15 31-31 43-43 62-62 70-70 74-74 76-76 89-89 106-106 122-122 141-141 147-147 461-461 1263-1263 1318-1318", "words": "P-58\\|int is no longer\\|range-check"}
