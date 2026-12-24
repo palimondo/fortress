@@ -88,7 +88,7 @@ The suites do not check these:
 - the bytecode optimizer, which nothing in the compiler calls;
 - DSL grammars, except one program whose phases the misc track runs: `syntax_abstraction_tests/ForUse.fss`;
 - `fortress unparse`;
-- the round trip of the `.tfi` and `.tfs` caches;
+- the round trip of the `.tfi` and `.tfs` caches, but for the apis that `TreeReadBackJUTest` reads back;
 - a behaviour above one thread that one run of each suite at four threads does not hit.
 
 If your edit is in one of these, your own tests are its only check. Say so in your report.
@@ -129,7 +129,7 @@ Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and 
 
 - `<label>` is any word. It marks the run's lines in the output. The script writes to standard output only, so redirect it to your `tmp/`.
 - With `ONE_JVM=1`, the whole list runs in one `fortress junit` run, in one JVM. The compile and link tests run before the run tests, as in the suite. Without `ONE_JVM=1`, each file gets its own JVM.
-- It removes from the caches the entries of the test programs that it runs, never the library's, before the whole list and after it. So a link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
+- It removes from the caches the entries of the test programs that it runs, never the library's, before the whole list and after it. A link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
 - It runs the classes in `ProjectFortress/build/` and builds nothing, as `harness-one.sh` does.
 - It removes the Java stack frames, and cuts each line at 240 characters.
 - Its JVMs keep their temporary files in the tree's `tmp/`, and run at `FORTRESS_THREADS=4`.

@@ -44,7 +44,7 @@ Not for a task: an agent doing work never loads this file. It says where each fa
 - Only build file: `explorations/repo-internals.md:21-22`.
 - compileAll times: brief-machine:14 (57 s, 82 s fresh, 25-40 s small edit); exploration § 1 (82 s), § 2 (25.8 s); gate summary (48 s); the old `CLAUDE.md` (~80 s).
 - compileAll deletes caches and global.map, which is untracked and ignored and which the linker writes afresh, so nothing restores it: FACTS "`ant compileAll` deletes a tracked file"; `build.xml:539, :715, :356-360`; `.gitignore` (the `global.map` line, `clean-ladder`'s); `ProjectFortress/src/com/sun/fortress/linker/RepoState.java:366-385`.
-- After compileAll the library order before compiled runs; failed compileAll: exploration § 2 "The rules for a worker"; FACTS F-17, "The library order's five compiles can all report exit 0 and leave the bytecode cache with no jar".
+- After compileAll the library order before compiled runs; failed compileAll: exploration § 2 "The rules for a worker"; FACTS F-589, a compile that leaves no jar.
 - Test targets do not compile: `explorations/coordinator/map/test-coverage.md` D.1; map README § 6. Stated in `tests-running.md` only.
 - Cache anatomy: `explorations/repo-internals.md:147-157`; path keys: exploration § 1; staleness by date and api dependence: exploration § 2, `GraphRepository.java:243-244, :282-283, :614`. `default_repository/caches` at the tree's root: `build.xml:42` (`cache0`, a location relative to the root build file). The api, a component's interface in its `.fsi`: `explorations/repo-internals.md` ("The two worlds"); the specification's components and apis chapter.
 - The five components the library order builds, AnyType shared by both libraries (the cold read, finding 1.6): `compiler/WellKnownNames.java:113-138` (both default-library lists end in `anyTypeLibrary()`); `explorations/coordinator/two-libraries.md:21` ("`AnyType.fss` (17 lines) is shared"); map README § 7, row `LibraryBuiltin/AnyType.fss` ("both"). CompilerSystem as the compiled path's `System`: `explorations/repo-internals.md:106`; `Library/CompilerSystem.fsi`.
@@ -55,7 +55,7 @@ Not for a task: an agent doing work never loads this file. It says where each fa
 - Interpreter-library edit needs nothing; compiled path does not link it: exploration § 2 (walk); map README § 7 row "Library/FortressLibrary.fss".
 - nativewrapper stale class, unchanged-source compile writes nothing: the script `:945` (rung 7's traps).
 - Library order commands and times: `explorations/repo-internals.md:175-182`; exploration § 1 (17, 63, 27, 2, 2).
-- Symptoms: `explorations/repo-internals.md:160-173`; exploration § 2; FACTS F-17, "The library order's five compiles can all report exit 0 and leave the bytecode cache with no jar", and R-1242 (`explorations/perf-probes/boxing/REPORT.md:46-51`, which records no cause; the check of the five jars after the library order follows from it).
+- Symptoms: `explorations/repo-internals.md:160-173`; exploration § 2; FACTS F-589, a compile that leaves no jar, and R-1242 (`explorations/perf-probes/boxing/REPORT.md:46-51`, which records no cause; the check of the five jars after the library order follows from it).
 - Keeping caches flag: exploration § 6 "Keeping the caches through a rebuild". `cache0` and `cache1` named: `build.xml:42`, `:46` and `cleanCache` (`:356-360`).
 - The safe list for kept caches (the cold read, finding 1.7): the exploration's safe list says "code that no compile or run uses (the test harness, `Shell`'s options)"; map README § 7, row "`Shell.java` flags and phase orders" (both paths; which desugarings and checks run per path) and row `compiler/` phases 1-4 (which desugarers run is a `Shell` switch, `Shell.java:268-286`, `:371-386`). So `Shell.java` moved to the plain build, the test harness named by its package, and every path the list does not name, `interpreter/env/` among them, takes the plain build.
 - Name resolution: `explorations/repo-internals.md:133-145, :24-28, :118-123, :61`.
@@ -1690,7 +1690,7 @@ The cold read of these changes, 2026-11-24, its flags settled by the writer.
 
 - `records.md`, "What every report holds", "For FACTS" and "Rules for the skills": a rule of how to do a task is no fact, and goes under its own item; "a fact" also covers a measurement of the tree. The curator in chat, 2026-12-04, 21:3x UTC (`git show 65400b920:explorations/coordinator/HELD.md`, "Held in chat (2026-12-04)").
 - `records.md`, "Writing to the record": a row only for a gap that a run shows; a gap known only by reading gets a test or a probe first, or goes to "Defects" with no row. The curator in chat, 2026-12-04, 21:4x UTC (the same file and section).
-- This file's two lines on the library order (its rules and its symptoms): F-17's two former titles replaced by its present title, and by R-1242 in the symptoms. `explorations/coordinator/process-engineering/facts-rules-of-work-2026-12-04.md`, "For the skill writer, beside the above"; settled by the coordinator, 2026-12-04.
+- This file's two lines on the library order (its rules and its symptoms): the two former titles of F-17, now part of F-589, replaced, and R-1242 named in the symptoms. `explorations/coordinator/process-engineering/facts-rules-of-work-2026-12-04.md`, "For the skill writer, beside the above"; settled by the coordinator, 2026-12-04.
 - The cold read of `2bd2a75b5`, 2026-12-04, fixed in `records.md`: a fact of the language or of the original tree with its build and test harness, by the coordinator's ruling on the coordinator skill's cold read; "Rules for the skills" as a report item, and a property that implies a rule handed over apart from it; a defect read in the code under "Defects" and in the hand-over by its file:line; a measurement's commit and machine in the hand-over; a run that the brief cites, and a row written into a report, under the row rule; a command whose output shows a gap that no program can observe counts as a run, by the coordinator's ruling on that cold read.
 
 ## Climb batch 36b's landing, 2026-12-05
@@ -2115,7 +2115,7 @@ The other parts, from the landing's list of the skill's sentences that it made f
 - `compiler.md`, "Traps of the compiled path", the dispatch bullet: "does not dispatch every overload" for "dispatches no overload". F-490.
 - `compiler.md`, "Traps of the compiled path", the fork bullet: a compiled parallel `for` runs at once only over a range longer than the grain knob, and on the prelude longer than the knob plus one. F-506; `Library/CompilerLibrary.fss:358-359`; `compiler_tests/RuntimeOwnOperationsCompiled.fss:41` respelled to `0#40`.
 - `compiler.md`, "The checker's gaps", the `where` bullet: the top-level call's gap narrowed to a bound that names a static parameter that the call writes no argument for. F-70; ledger R-470 `FIXED`, R-1465.
-- `compiler.md`, "The checker's gaps", "Inference": a DSL grammar's expansion accepted, but where a later JVM reads the api back from the analyzed cache. F-493; ledger R-1441 `FIXED`, R-1468.
+- `compiler.md`, "The checker's gaps", "Inference": a DSL grammar's expansion accepted. F-493; ledger R-1441 `FIXED`.
 - `tests-writing.md`, "Names, comments, citations", the parallel range: the grain knob on both paths. F-506; `Library/RangeInternals.fss:21-23`, `:1389`.
 - `interpreter.md`, "The model program": the gate's steps do not run microGPT; the walk check named as such; the compiled check by `mg-compiled.sh`. F-491; `explorations/coordinator/tools/mg-compiled.sh`'s header; `climb-batch-41/gate/summary.txt:169-181`.
 - `gate.md`, "What it writes": the `# microgpt-compiled` lines. `climb-batch-41/gate/summary.txt:175-181`; the orientation admission's "Outside the orientation", item 7.
@@ -2126,7 +2126,6 @@ The cold read of these changes, 2026-12-12, its flags settled by the writer (`ex
 - `compiler.md`, the dispatch trap: the three kinds named by pointer, with no error. F-490; R-1464.
 - `compiler.md` and `tests-writing.md`, the parallel `for`: `FORTRESS_LOOP_CHUNK` named as the environment variable it is; 17 elements on the one library, 18 on the prelude. `runtimeSystem/LoopChunk.java:7`, `:19`; `Library/RangeInternals.fss:1389`; `Library/CompilerLibrary.fss:357-366`.
 - `compiler.md`, the `where` gap: R-1465's example from its row.
-- `compiler.md`, "Inference": the later compile in a new process; the first compile passes and the next fails. F-493; R-1468.
 - `interpreter.md`, "The model program": the compiled check moved after the walk check's bullets; asked for by the brief; no `full`; its own `<work-dir>`; the jars reused and never compiled again. `mg-compiled.sh:11-15`, `:27`, `:53-54`, `:108-119`.
 - `gate.md`, "What it writes": the two prefixes, each with its script. `climb-batch-41/gate/summary.txt:169-181`.
 
@@ -2481,3 +2480,22 @@ The orientation workflow's text after the landings of climb batches 43, 44 and 4
 - "Numbers", a numeral with no value beside it: the defect cut. F-366; R-1017, fixed at `82a6177fb`.
 - "Numbers", `=` between two number types: by exact values where no type takes both, also at `Any`, `Number` or a type parameter; the written conversion rounds. P-165; F-622; F-324; R-1661, fixed at `82a6177fb`; `Library/FortressLibrary.fss:98-138`; `ProjectFortress/tests/NumberMixedEqualityWalk.fss:215-219`, `:234-241`.
 - "Reductions and comprehensions": the static argument to write. R-1008, its workaround; the judge's probe.
+
+## Climb batch 44b's landing, the other parts, 2026-12-24
+
+From the record landing's list of the sentences that the landings of climb batches 43, 44 and 44b made false (`explorations/compile-ladder/climb-batch-44b/record-landing/owed.md`, C266 to C283 and C292 to C297), by the skill writer:
+
+- `SKILL.md`, "Fortress as a language": `x = 0.1` is `true` at an `RR32`. F-599; R-1628, fixed by `82a6177fb`.
+- `compiler.md`, "What the two paths share": the declarations that a compiled call chooses among. F-444; F-603; R-1307, fixed by `75f4ac8e2`. Visible is what the calling component imports, by F-444.
+- `compiler.md`, "What the compiled path cannot compile yet": an assumed argument at a receiver of a type variable. R-818, its note.
+- `compiler.md`, "Running": `-debug checker`. `STypeChecker.scala:572-576`; `climb-batch-44b/RECORD.md`, rung A.
+- `compiler.md`, "The runtime": an instance at a size that cannot be computed. F-140; R-1631, fixed by `9f69d006f`.
+- `compiler.md`, "Traps of the compiled path": `c = 0` at an `RR32` compiles. R-528. The bullet on a `typecase` clause's name above the selector's type, cut: F-639; R-1067, fixed by `211f87a30`. The bullet on a tuple at a parameter of type `Any`, cut: F-636; R-1080, fixed by `ff6e63686`. Supersedes, above, the lines on R-1067 and R-1080, and those that name R-1070 as the one shape left, fixed by `211f87a30`.
+- `compiler.md`, "The checker's gaps", "Inference": the failure of a later compile over a DSL grammar, cut, with its two sources above. R-1468, fixed by `f915db8ac`; F-590.
+- `compiler.md`, "The checker's time": the count stage's time beside the suites. F-240, 502 s; `explorations/reviews/batch-44-review.md`, section 8, 756 s.
+- `interpreter.md`, "How walk evaluates a program": a numeral beside a value typed `Any`, by `SEQV` in place of `=`, with the row's workaround. R-1016; F-622. Supersedes, above, the lines on `a = 0`.
+- `interpreter.md`, "What walk checks": a function of one parameter beside one of none, F-27; a varargs method beside two inherited ones, `tests/DottedVarargsMethodChoiceWalk.fss`; a varargs declaration read at its expansions, F-641, `OverloadedFunction.java:1485-1503`; the return type of an `override`, F-147. R-1514 and R-1651, fixed by `c6cb96b66`.
+- `interpreter.md`, "The model program": what the `link` makes again. F-589; F-449; `mg-compiled.sh`, its layouts.
+- `library.md`, "Designing a change": the `where` clauses in the export check, F-612. An operation whose only body stands in a trait, a new rule: F-421; the orientation admission's "Outside the orientation", item 4.
+- `tests-writing.md`, "A test program": `assert` of two of the library's numbers. F-622; F-280.
+- `tests-running.md`: the round trip of the caches, F-590; why a link test and its run test pass in one call, cut, F-589.
