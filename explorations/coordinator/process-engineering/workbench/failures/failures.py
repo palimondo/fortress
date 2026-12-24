@@ -6,7 +6,7 @@ reading/sessions.py. The steps between them need tools and are the two parts of 
   3. failures.py ARGS causes      the causes of each kind, and the attack with the words
   4. failures.js, page            the attack with the numbers, and the page
 
-ARGS: {"args": {"out", "sample"?, "roles"?, "lanes"?}}; reading/read.py has filled out. The same command goes on where
+ARGS: {"args": {"out", "sample"?, "roles"?, "lanes"?, "again"?}}; reading/read.py has filled out. The same command goes on where
 a stopped run stood.
 """
 import json,os,sys
@@ -78,7 +78,7 @@ def main(file,step,S=None):
         for i,g in enumerate(got,1): T.jd(g,'%s/sort/%d.json'%(out,i))
         alike=json.loads(T.printed(T.compare,out)); one=S.ask([Job('join:kinds',role(R['join']),join_prompt(B,got,alike,set(T.jl(out+'/sort/apart.json'))),kinds_of(ids,True))])[0]
         if not one: sys.exit('no set of kinds; the same command asks again')
-        T.jd(one,out+'/kinds.json'); T.kinds(out); open(out+'/counts.md','w').write(T.printed(T.count,out)); T.put(out,'sort',json.dumps({'join':name(R['join'])+', after two sorters'}))
+        T.jd(one,out+'/kinds.json'); T.kinds(out); open(out+'/counts.md','w').write(T.printed(T.count,out)); T.put(out,'sort',json.dumps({'join':name(R['join'])+', after two sorters'}),a.get('again',''))
         n={k['key']:sum(v==k['key'] for v in one['of'].values()) for k in one['kinds']}; print('the two sorters agreed on %d %% of the cases'%round(100*alike['sorted_alike'])); print('for args.kinds of failures.js: '+json.dumps([{'key':k['key'],'name':k['name'],'definition':k['definition'],'knowledge':k['knowledge'],'cases':n[k['key']]} for k in one['kinds']],ensure_ascii=False))
     elif step=='causes':
         N=a.get('sample',12); K=T.jl(out+'/kinds.json'); n={k['key']:sum(v==k['key'] for v in K['of'].values()) for k in K['kinds']}; big=sorted((k for k in K['kinds'] if n[k['key']]>=5),key=lambda k:-n[k['key']]); counts=T.printed(T.count,out)

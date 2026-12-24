@@ -1,0 +1,73 @@
+(* A variable of an arrow type takes a function of a strict subtype of that type and applies it, compiled: a mutable local, one that a closure reads, one that a closure assigns, a top-level variable, read in a closure too, and a var field, each by assignment; a local and a field that a tuple's element binds, a tuple among the elements too; and a parameter that an element of one argument, a tuple, reaches (types-vals-vars.tex, section "Arrow Types"; bindings.tex, section "Assignments"). *)
+component ArrowVariableAssignedSubtype
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+wide(x: Any): ZZ32 = 8
+wides(): (Any -> ZZ32, ZZ32) = (wide, 1)
+nested(): ((Sq, ZZ32), ZZ32) = ((Sq, 1), 2)
+
+applied(f: ZZ32 -> ZZ32, n: ZZ32): ZZ32 = f(1) + n
+named(p: (Shape, ZZ32), n: ZZ32): String = do
+  (s, k) = p
+  s.nm() || (k + n).asString
+end
+
+var top: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => 1
+
+object Holder(var f: ZZ32 -> ZZ32)
+  (g: ZZ32 -> ZZ32, n: ZZ32) = wides()
+  put(): () = do f := fn (x: Any): ZZ32 => 8 end
+  call(): ZZ32 = f(3)
+  bound(): ZZ32 = g(3) + n
+  taken(b: ZZ32 -> ZZ32, k: ZZ32): ZZ32 = b(3) + k
+end
+
+run(): () = do
+  var f: ZZ32 -> ZZ32 := fn (x: ZZ32): ZZ32 => 1
+  f := fn (x: Any): ZZ32 => 8
+  assert(f(1), 8, "a local, the function's parameter wider")
+
+  var r: ZZ32 -> Shape := fn (x: ZZ32): Shape => Sq
+  r := fn (x: ZZ32): Sq => Sq
+  assert(r(1).nm(), "sq", "a local, the function's result narrower")
+
+  var g: ZZ32 -> ZZ32 := fn (x: ZZ32): ZZ32 => 1
+  readG = fn (): ZZ32 => g(1)
+  g := fn (x: Any): ZZ32 => 8
+  assert(readG(), 8, "a local that a closure reads")
+
+  var h: ZZ32 -> ZZ32 := fn (x: ZZ32): ZZ32 => 1
+  setH = fn (): () => do h := fn (x: Any): ZZ32 => 8 end
+  setH()
+  assert(h(1), 8, "a local that a closure assigns")
+
+  top := fn (x: Any): ZZ32 => 8
+  readTop = fn (): ZZ32 => top(1)
+  assert(top(1) + readTop(), 16, "a top-level variable, here and in a closure")
+
+  o = Holder(fn (x: ZZ32): ZZ32 => 1)
+  o.put()
+  assert(o.call(), 8, "a var field")
+
+  var (k: ZZ32 -> ZZ32, n: ZZ32) = wides()
+  assert(k(1) + n, 9, "a mutable local bound to a tuple's element")
+  (l: ZZ32 -> ZZ32, m: ZZ32) = wides()
+  assert(l(1) + m, 9, "a local bound to a tuple's element")
+  assert(o.bound(), 9, "a field bound to a tuple's element")
+  (p: (Shape, ZZ32), q: ZZ32) = nested()
+  (s, t) = p
+  assert(s.nm() || (t + q).asString, "sq3", "a local bound to a tuple's element that is a tuple")
+  assert(applied(wides()), 9, "a function's parameter, from a tuple's element")
+  assert(o.taken(wides()), 9, "a method's parameter, from a tuple's element")
+  assert(named(nested()), "sq3", "a parameter of a tuple type, from a tuple's element that is a tuple")
+  println("PASS")
+end
+
+end

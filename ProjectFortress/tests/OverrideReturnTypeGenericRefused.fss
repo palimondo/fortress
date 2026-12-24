@@ -1,0 +1,16 @@
+component OverrideReturnTypeGenericRefused
+export Executable
+
+(* In object G[\Y\], the override m(x: Any): String overrides the inherited m(a: Y, b: Y): Y, and String is no subtype of Y at every instance, so the program is refused, though none is made (basic/traits.tex, section "Method Declarations", modifier override). *)
+
+trait T[\X extends Object\]
+  m(a: X, b: X): X = a
+end
+
+object G[\Y extends Object\] extends T[\Y\]
+  override m(x: Any): String = "any"
+end
+
+run(): () = println("refused at load")
+
+end

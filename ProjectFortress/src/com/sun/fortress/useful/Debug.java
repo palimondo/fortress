@@ -27,7 +27,7 @@ public final class Debug {
 
     /* A list of possible debugging type. */
     public enum Type {
-        FORTRESS("fortress"), ASTGEN("astgen"), CODEGEN("codegen"),
+        FORTRESS("fortress"), ASTGEN("astgen"), CHECKER("checker"), CODEGEN("codegen"),
         ENVGEN("envgen"), COMPILER("compiler"), INTERPRETER("interpreter"),
         PARSER("parser"), REPOSITORY("repository"), STACKTRACE("stacktrace"), SYNTAX("syntax");
 

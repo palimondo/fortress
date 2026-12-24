@@ -1,0 +1,47 @@
+(* A typecase with self in one arm and a value of the listed type in the other, returned at the type that the comprises clause of self's trait lists, runs compiled, and so does a clause's name over self passed at that type, alone or out of a pair, also in a self-typed trait (traits.tex, section "Trait Declarations"; typecase.tex, section "Typecase Expressions"). *)
+component ComprisesValueAtTypecaseArmRun
+export Executable
+
+trait Q comprises { R }
+    chosen(x: Any): R = typecase x of
+        s: String => self
+        else => R(0, 0)
+      end
+    named(): ZZ32 = typecase self of
+        x: Q => den(x)
+      end
+    paired(): ZZ32 = typecase (self, 5) of
+        p: (Q, ZZ32) => do
+            (x, n) = p
+            den(x) + n
+          end
+        else => 0
+      end
+end
+
+value object R(n: ZZ32, d: ZZ32) extends Q end
+
+den(r: R): ZZ32 = r.d
+
+trait Ring[\X extends Ring[\X\]\]
+    take(y: X): String
+    given(): String = typecase self of
+        x: Ring[\X\] => take(x)
+        else => "else"
+      end
+end
+object Zed extends Ring[\Zed\]
+    take(y: Zed): String = "zed"
+end
+
+run(): () = do
+    q: Q = R(1, 2)
+    assert(q.chosen("s").d, 2, "the arm that is self")
+    assert(q.chosen(3).d, 0, "the arm at the listed type")
+    assert(q.named(), 2, "a clause's name over self, passed at the listed type")
+    assert(q.paired(), 7, "a clause's name over a pair that holds self, taken apart, its element passed at the listed type")
+    assert(Zed.given(), "zed", "a clause's name over self in a self-typed trait, passed at the trait's parameter")
+    println("PASS")
+  end
+
+end

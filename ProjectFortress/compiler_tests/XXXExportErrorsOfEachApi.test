@@ -1,0 +1,3 @@
+tests=ExportErrorsOfEachApi
+compile
+compile_err_matches=(?s)(?=.*all declarations in ExportErrorsOfEachApiA\\.\\s+Missing declarations: \\{firstOnly[^,}]*\\})(?=.*declarations in API ExportErrorsOfEachApiA are not matched)(?=.*all declarations in ExportErrorsOfEachApiB\\.\\s+Missing declarations: \\{secondOnly[^,}]*\\})(?=.*Multiple declarations: \\{\\(ExportErrorsOfEachApiA\\.Held,ExportErrorsOfEachApiB\\.Held\\)\\})(?=.* has 4 errors\\.).*

@@ -1,0 +1,26 @@
+(* The class loader refuses a class with one message, also where a program asks for it again: the typecase in the finally clause needs the class Small[\5\] that the try block's error named, under b < 5. *)
+component SizeLoaderConditionTwiceCompiled
+export Executable
+
+value object Small[\nat b\](bits: ZZ32) where { b < 5 } end
+
+grow[\nat k\](): Any = Small[\k + 1\](0)
+
+look[\nat k\](x: Any): ZZ32 =
+  typecase x of
+    s: Small[\k + 1\] => s.bits
+    else => 0
+  end
+
+run(): () =
+  try
+    println("FIRST")
+    g = grow[\4\]()
+    println("PASS: the class at b = 5 under b < 5 was made")
+  finally
+    println("SECOND")
+    n = look[\4\]("a")
+    println("PASS: the class at b = 5 under b < 5 was made at the second request")
+  end
+
+end

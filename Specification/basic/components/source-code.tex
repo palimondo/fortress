@@ -319,6 +319,13 @@ that do not participate in satisfying any exported declaration
 no declaration modified by \KWD{private}
 participates in satisfying any exported declaration.
 Such declarations are not visible from outside the component.
+One definition must not participate in satisfying
+declarations of two exported \apisN.
+\revision{revival-export-one-definition}{The Working Draft of February 2011
+said this only in a draft note, which a release build hides: ``A definition in a
+component must not match more than one declaration in exported APIs.''
+Within one \apiN, a function may still satisfy several overloaded declarations, as
+the paragraph on top-level function declarations below states.}
 
 Type aliases and dimension, unit, test and property declarations
 are satisfied only by declarations that are the same.\footnote{The

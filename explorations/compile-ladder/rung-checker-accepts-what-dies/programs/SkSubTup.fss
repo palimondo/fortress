@@ -1,0 +1,33 @@
+component SkSubTup
+export Executable
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+pd(k: ZZ32): (Disc, ZZ32) = (Disc, k)
+ps(k: ZZ32, s: Shape): (Shape, ZZ32) = (s, k)
+direct(k: ZZ32, s: Shape): String = do
+    (a, n) = if k = 1 then (Disc, k) else (s, k) end
+    a.nm() || n
+  end
+called(k: ZZ32, s: Shape): String = do
+    (a, n) = if k = 1 then pd(k) else ps(k, s) end
+    a.nm() || n
+  end
+widened(): String = do
+    p: (Disc, ZZ32) = pd(4)
+    q: (Shape, ZZ32) = p
+    (a, n) = q
+    a.nm() || n
+  end
+run(): () = do
+    println(widened())
+    println(direct(1, Sq)); println(direct(2, Sq))
+    println(called(1, Sq)); println(called(2, Sq))
+end
+end

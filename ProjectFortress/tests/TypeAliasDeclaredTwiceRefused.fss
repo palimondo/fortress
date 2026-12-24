@@ -1,4 +1,4 @@
-(* Two type declarations of one name whose reaches overlap are refused, as no type declaration shadows another (declarations.tex, sections "Kinds of Declarations" and "Reach and Scope of Declarations"; components/source-code.tex, section "Import Statements"): a type alias beside another alias, a trait or an object of its component or an imported trait, a static parameter beside a trait, a where clause's alias beside a trait, and two imported traits. *)
+(* Two type declarations of one name whose reaches overlap are refused, as no type declaration shadows another (declarations.tex, sections "Kinds of Declarations" and "Reach and Scope of Declarations"; components/source-code.tex, section "Import Statements"): a type alias beside another alias, a trait or an object of its component or an imported trait, a static parameter beside a trait, a where clause's alias beside a trait, two imported traits, a method's size parameter beside a size variable of its trait's where clause, a where clause's variable beside a static parameter of its own trait, object or function, two static parameters of one list, two variables or two aliases of one where clause, and a method's operator parameter beside its object's. *)
 component TypeAliasDeclaredTwiceRefused
 import TypeAliasApi.{ Shape }
 import TypeAliasApi.{ Square => Both }
@@ -17,6 +17,22 @@ trait Hue end
 type Tint = Hue
 painted(x: Tint): String where { type Hue = ZZ32 } = "painted"
 type Shape = ZZ32
+object Bytes[\nat k\](n: ZZ32) end
+trait AnyWord comprises { Word[\bits\] } where [\nat bits\]
+  count[\nat bits\](x: Bytes[\bits\]): ZZ32 = x.n
+end
+object Word[\nat b\](w: ZZ32) extends AnyWord end
+trait Sized[\nat width\] comprises { Cell[\width\] } where [\nat width\] end
+object Cell[\nat b\] extends Sized[\b\] end
+object Held[\nat depth\](n: ZZ32) where [\nat depth\] end
+counted[\nat height\](x: Bytes[\height\]): ZZ32 where [\nat height\] = x.n
+same[\Item\](x: Item): Item where [\Item\] = x
+twin[\Twin, Twin\](x: Twin): Twin = x
+halved(x: ZZ32): ZZ32 where [\nat half, nat half\] = x
+named(x: ZZ32): ZZ32 where { type Alias = ZZ32, type Alias = String } = x
+object Applied[\opr ODOT\](v: ZZ32)
+  got[\opr ODOT\](x: ZZ32): ZZ32 = x
+end
 
 run(): () = println("TypeAliasDeclaredTwiceRefused accepted")
 

@@ -1,0 +1,10 @@
+(* The component of OwnBooleanApi. *)
+component OwnBooleanApi
+import FortressBuiltin.{...} except { Boolean }
+export OwnBooleanApi
+
+trait Boolean
+    abstract word(): String
+end
+
+end

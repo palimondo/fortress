@@ -1,0 +1,56 @@
+component SkNest
+export Executable
+trait Shape
+  nm(): String
+end
+trait Marked
+  mk(): String
+end
+trait Other end
+object Ms extends { Marked, Shape, Other }
+  nm(): String = "ms"
+  mk(): String = "mk"
+end
+takeS(s: Shape): String = s.nm()
+takeM(s: Marked): String = s.mk()
+(* the selector is itself a clause's name, whose type is an intersection *)
+two[\T extends Shape\](a: T, b: T): T =
+  typecase a of
+    x: Marked =>
+      typecase x of
+        y: Shape => y
+        else => b
+      end
+    else => b
+  end
+three[\T extends Shape\](a: T, b: T): T =
+  typecase a of
+    x: Marked =>
+      typecase x of
+        y: Other => y
+        else => b
+      end
+    else => b
+  end
+calls[\T extends Shape\](a: T): String =
+  typecase a of
+    x: Marked => x.mk() || takeM(x) || takeS(x)
+    else => "else"
+  end
+flat(a: Shape): String =
+  typecase a of
+    x: Marked =>
+      typecase x of
+        y: Shape => y.nm() || takeM(y)
+        else => "else"
+      end
+    else => "else2"
+  end
+run(): () = do
+  println(calls[\Ms\](Ms))
+  println(flat(Ms))
+  println(two[\Ms\](Ms, Ms).nm())
+  println(three[\Ms\](Ms, Ms).nm())
+  println("PASS")
+end
+end

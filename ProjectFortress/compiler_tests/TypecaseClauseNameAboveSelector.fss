@@ -1,0 +1,119 @@
+(* A typecase clause's name, alone or in a tuple pattern, stands where the selector may stand and where its clause's type may, compiled: at a type that the selector's lies below, at a type beside a type variable's, and over another clause's name or a conditional of two objects, it takes a method call, is passed and is returned (typecase.tex, section "Typecase Expressions": its static type is the intersection of the two). *)
+component TypecaseClauseNameAboveSelector
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+trait Marked end
+object Ms extends { Marked, Shape }
+  nm(): String = "ms"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+
+object Probe
+  viaOne(a: Sq): String =
+    typecase a of
+      x: Shape => x.nm()
+      else => "else"
+    end
+  viaPair(a: Sq, b: Any): String =
+    typecase (a, b) of
+      (x: Shape, n: ZZ32) => x.nm() || n.asString
+      else => "else"
+    end
+  viaNested(a: Sq, b: Any): String =
+    typecase ((a, 1), b) of
+      (q: (x: Shape, m: ZZ32), n: ZZ32) => x.nm() || m.asString || n.asString
+      else => "else"
+    end
+end
+
+plus(a: ZZ32, b: ZZ32): ZZ32 = a + b
+passed(a: ZZ32): ZZ32 =
+  typecase a of
+    x: Any => plus(x, 1)
+  end
+
+same[\T extends Shape\](a: T): T =
+  typecase a of
+    x: Shape => x
+    else => a
+  end
+
+marked[\T extends Shape\](a: T, b: T): T =
+  typecase a of
+    x: Marked => x
+    else => b
+  end
+
+kept[\T\](a: T): T =
+  typecase a of
+    n: ZZ32 => n
+    else => a
+  end
+
+second[\T\](k: ZZ32, a: T): T = a
+handed[\T\](a: T, b: T): T =
+  typecase a of
+    n: ZZ32 => second[\T\](n, if n > 0 then n else b end)
+    else => b
+  end
+
+tried[\T\](a: T, b: T): T =
+  typecase a of
+    n: ZZ32 => try n catch e
+        Exception => b
+      end
+    else => b
+  end
+
+truth[\T\](a: T): String =
+  typecase a of
+    b: Boolean => if b then "true" else "false" end
+    c: Character => "" || c
+    else => "else"
+  end
+
+inner[\T extends Shape\](a: T, b: T): T =
+  typecase a of
+    x: Marked =>
+      typecase x of
+        y: Shape => y
+        else => b
+      end
+    else => b
+  end
+
+ofTwo(b: Boolean): String =
+  typecase (if b then Sq else Ci end) of
+    x: Shape => x.nm()
+    else => "else"
+  end
+
+run(): () = do
+  assert(Probe.viaOne(Sq), "sq", "a clause's name at a trait above the selector's object type")
+  assert(Probe.viaPair(Sq, 1), "sq1", "a tuple pattern's name at a trait above its element's object type")
+  assert(Probe.viaNested(Sq, 2), "sq12", "a nested tuple pattern's name at a trait above its element's object type")
+  assert(passed(3), 4, "a clause's name at Any passed at the selector's type ZZ32")
+  assert(same[\Sq\](Sq).nm(), "sq", "a clause's name at a trait above the selector's type variable, returned at the variable")
+  assert(marked[\Ms\](Ms, Ms).nm(), "ms", "a clause's name at a trait beside the selector's type variable, returned at the variable")
+  assert(kept[\ZZ32\](3), 3, "a clause's name at an object type, returned at the selector's type variable")
+  assert(kept[\Sq\](Sq).nm(), "sq", "the same clause, at an instance of the variable that it does not take")
+  assert(handed[\ZZ32\](3, 4), 3, "a clause's name at an object type, passed at the selector's type variable")
+  assert(handed[\Sq\](Sq, Sq).nm(), "sq", "the same clause, at an instance of the variable that it does not take")
+  assert(tried[\ZZ32\](3, 4), 3, "a clause's name at an object type, the value of a try, returned at the selector's type variable")
+  assert(tried[\Sq\](Sq, Sq).nm(), "sq", "the same clause, at an instance of the variable that it does not take")
+  assert(truth[\Any\](true) || truth[\Sq\](Sq) || truth[\ZZ32\](3), "trueelseelse", "a clause's name at Boolean over a type variable, as a condition")
+  assert(truth[\Object\]('c') || truth[\Boolean\](false), "cfalse", "a clause's name at Character over a type variable")
+  assert(inner[\Ms\](Ms, Ms).nm(), "ms", "a clause's name over another clause's name, returned at the type variable")
+  assert(ofTwo(true) || ofTwo(false), "sqci", "a clause's name at a trait above the two objects of a conditional")
+  println("PASS")
+end
+
+end

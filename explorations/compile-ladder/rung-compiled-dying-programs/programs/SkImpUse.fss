@@ -1,0 +1,35 @@
+component SkImpUse
+import SkImpT.{...}
+export Executable
+object Qa extends Baz[\OCIRC\] end
+object Qb extends Mid[\ODOT\] end
+object Qc extends Pre[\OSLASH\] end
+object Qd extends Rev[\OMINUS\] end
+object Qe extends Szd[\7, BOXPLUS\] end
+object Qf(k: ZZ32) extends Baz[\BOXDOT\]
+  opr BOXDOT(self, y: ZZ32): ZZ32 = k + y
+end
+object Qi extends Slf[\Qi, BOXMINUS\] end
+
+object Qj extends Baz[\BOXTIMES\] end
+opr OCIRC(a: ZZ32, b: ZZ32): String = "own"
+gen[\T extends Baz[\OCIRC\]\](t: T): ZZ32 = t OCIRC 6
+clo(t: Baz[\OCIRC\]): ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => t OCIRC x
+run(): () = do
+  println("a " || (Qa OCIRC 5))
+  println("b " || (Qb ODOT 5))
+  println("d " || (4 OMINUS Qd))
+  println("e " || (Qe BOXPLUS 5))
+  println("f " || (Qf(1) BOXDOT 5))
+  println("i " || (Qi BOXMINUS Qi))
+  println("j " || (Qj BOXTIMES 8))
+  println("k " || (3 OCIRC 5))
+  println("m " || (gen(Qa)))
+  println("n " || ((clo(Qa))(4)))
+  println("o " || (SUM[i <- 0#20] (Qa OCIRC i)))
+  println("r " || (Go[\BOXSLASH\](3) BOXSLASH 4))
+  println("p " || (Made OTIMES 9))
+  println("q " || (Gn[\ZZ32\](1) OPLUS 9))
+  println("PASS")
+end
+end

@@ -173,7 +173,7 @@ Whether a text that was read was also used, only a reader can say.
 | 2 | `files`, `commits`, `runs`; the cases in `--hand` | done. The case of the equals sign is sorted |
 | 3 | `--take`, `--put`, `--stale`; the two studies store lenses | done. A made-up lens was put, joined, found stale and removed, and nothing else had changed |
 | 4 | The step after each backup, for the conversation and the permanent lenses of a script | ready, and off until the scripts stand on `main`. Broken on purpose, and hanging, it did not keep the next backup from its push |
-| 5 | The pilots, once the inventory of the curator's points is clean (37) | |
+| 5 | The pilots, once the inventory of the curator's points is clean (37) | run on 24 December but for the steps with tools: `failures/PILOT.md`, `understudy/PILOT.md` |
 | Later | The workers' files; `episodes` on the contexts that the pilots have read, tested against the 28 questions; then `topics`; then the way back into the context | |
 
 Step 4 is switched on by this line, once the scripts stand on `main`. `install` puts a new file in the place of the old one, so a pass that runs is not disturbed. Then commit `scripts/` on the backup's branch by hand, since the backup commits only its own folders.

@@ -1,0 +1,22 @@
+(* A numeral in a pair that a type parameter takes whole has its default there: Cell((s, 7)) is a Cell[\(String, ZZ32)\]; literals.tex, section "Literals", and conversions-coercions.tex, section "Principles of Coercion". *)
+component XXXOneLibraryPairWithNumeralInstance
+export Executable
+
+object Cell[\T\](x: T) end
+
+kind(c: Any): String =
+  typecase c of
+    Cell[\(String, ZZ32)\] => "String, ZZ32"
+    else => "another instance"
+  end
+
+run(): () = do
+    s: String = "a"
+    one: ZZ32 = 7
+    assert(kind(Cell((s, one))), "String, ZZ32", "a string and a ZZ32")
+    println("REACHED")
+    assert(kind(Cell((s, 7))), "String, ZZ32", "a string and a numeral")
+    println("PASS")
+  end
+
+end

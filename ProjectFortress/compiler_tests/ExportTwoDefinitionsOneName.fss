@@ -1,0 +1,18 @@
+(* Two exported apis declare a function of one name, at types that exclude each other and at two of which one lies below the other, and a trait whose opr parameter has one name, and the component has a function and a trait for each: accepted, since each definition satisfies one declaration (components/intro.tex, "Declaration exported by multiple APIs"). *)
+component ExportTwoDefinitionsOneName
+export { ExportTwoDefinitionsOneNameA, ExportTwoDefinitionsOneNameB }
+
+trait Square extends Object excludes Cube end
+trait Cube extends Object end
+area(s: Square): ZZ32 = 1
+area(c: Cube): ZZ32 = 2
+size(x: Object): ZZ32 = 1
+size(x: ZZ32): ZZ32 = 2
+trait Fst[\opr OP\]
+  opr OP(self, y: Fst[\OP\]): ZZ32 = 1
+end
+trait Snd[\opr OP\]
+  opr OP(self, y: Snd[\OP\]): ZZ32 = 2
+end
+
+end

@@ -1,4 +1,4 @@
-(* An explicit getter stands in place of a field's own, so a read of a field through a dot has the explicit getter's return type, which may lie above the field's: a field of an object's body, a constructor's parameter and a trait's abstract field (basic/traits.tex, section "Abstract Field Declarations"; basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+(* An explicit getter stands in place of a field's own, so a read of a field through a dot has the explicit getter's return type, which may lie above the field's: a field of an object's body, a constructor's parameter, one of a type parameter's type, and a trait's abstract field. An explicit setter's parameter type may lie below the field's (basic/traits.tex, section "Abstract Field Declarations"; basic/declarations.tex, section "Reach and Scope of Declarations"). *)
 component ExplicitGetterOfField
 export Executable
 
@@ -9,6 +9,16 @@ end
 
 object P(y: ZZ32)
   getter y(): Any = y + 1
+end
+
+object Generic[\E extends Object\](e: E)
+  getter e(): Object = e
+end
+
+object Set
+  hidden var held: Any = 1
+  setter held(x: ZZ32): () = do held := x end
+  now(): Any = held
 end
 
 trait T
@@ -27,6 +37,9 @@ number(a: Any): ZZ32 = typecase a of
 run(): () = do
   assert(number(O.x), 6, "a field of an object's body")
   assert(number(P(3).y), 4, "a constructor's parameter")
+  assert(number(Generic[\ZZ32\](8).e), 8, "a constructor's parameter of a type parameter's type")
+  Set.held := 9
+  assert(number(Set.now()), 9, "a setter of a type below the field's")
   t: T = Q
   assert(number(t.z), 7, "a trait's abstract field")
   println("PASS")

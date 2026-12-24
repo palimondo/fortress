@@ -1,0 +1,1 @@
+load_exception_matches=(?s)(?=(.*Variable [vwfsn] is not defined here: a trait's body names a field of the trait only through a receiver){6})(?=.*Variable w is)(?=(.*Function k is not defined here: a field has its name){2})(?=.*Variable v is already declared).*Variable f is.*

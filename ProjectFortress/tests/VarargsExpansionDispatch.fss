@@ -1,10 +1,47 @@
-(* A call at a ZZ32 runs f(x: ZZ32), more specific than f(xs: Object...) expanded at one argument (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+(* A varargs declaration is read as its expansions, one for each number of arguments: a call at a ZZ32 runs f(x: ZZ32), more specific than f(xs: Object...) expanded at one, and a varargs declaration whose expansion lies below both of two others that overlap makes the set valid, and a call where they overlap runs it (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, sections "Principles of Overloading" and "Meet Rule"). *)
 component VarargsExpansionDispatch
 export Executable
+
 f(xs: Object...): String = "varargs"
 f(x: ZZ32): String = "ZZ32"
+
+g(a: ZZ32, b: Any): String = "ZZ32, Any"
+g(a: Any, b: ZZ32): String = "Any, ZZ32"
+g(xs: ZZ32...): String = "ZZ32..."
+
+(*) the first is itself a varargs declaration, read at three arguments
+h(a: ZZ32, xs: Any...): String = "ZZ32, Any..."
+h(a: Any, b: ZZ32, c: ZZ32): String = "Any, ZZ32, ZZ32"
+h(a: ZZ32, b: ZZ32, c: ZZ32, xs: ZZ32...): String = "ZZ32, ZZ32, ZZ32, ZZ32..."
+
+(*) the overlap of two closed traits
+trait Aa comprises { Both, OnlyAa } end
+trait Bb comprises { Both, OnlyBb } end
+object Both extends { Aa, Bb } end
+object OnlyAa extends Aa end
+object OnlyBb extends Bb end
+p(x: Aa): String = "Aa"
+p(x: Bb): String = "Bb"
+p(xs: Both...): String = "Both..."
+
 run(): () = do
-  n: ZZ32 = 3
-  assert(f(n), "ZZ32", "f(n: ZZ32 = 3)")
-end
+    n: ZZ32 = 3
+    s = "s"
+    assert(f(n), "ZZ32", "f(n: ZZ32 = 3)")
+
+    assert(g(n, n), "ZZ32...", "g(n, n)")
+    assert(g(n, s), "ZZ32, Any", "g(n, s)")
+    assert(g(s, n), "Any, ZZ32", "g(s, n)")
+    assert(g(n), "ZZ32...", "g(n)")
+
+    assert(h(n, n, n), "ZZ32, ZZ32, ZZ32, ZZ32...", "h(n, n, n)")
+    assert(h(n, n, n, n), "ZZ32, ZZ32, ZZ32, ZZ32...", "h(n, n, n, n)")
+    assert(h(n, s, n), "ZZ32, Any...", "h(n, s, n)")
+    assert(h(s, n, n), "Any, ZZ32, ZZ32", "h(s, n, n)")
+
+    assert(p(Both), "Both...", "p(Both)")
+    assert(p(OnlyAa), "Aa", "p(OnlyAa)")
+    assert(p(OnlyBb), "Bb", "p(OnlyBb)")
+  end
+
 end

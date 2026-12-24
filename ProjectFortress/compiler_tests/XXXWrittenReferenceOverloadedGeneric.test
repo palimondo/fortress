@@ -1,0 +1,5 @@
+# Compiled, a written reference to a name of several generic declarations dies where it is passed at a parameter of an arrow type.
+tests=XXXWrittenReferenceOverloadedGeneric
+run
+run_out_contains=REACHED
+run_out_does_not_contain=PASS

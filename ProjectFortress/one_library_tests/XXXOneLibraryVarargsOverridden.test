@@ -1,0 +1,4 @@
+# The code generator refuses an override of a varargs method by a method without its varargs parameter; the bridge between the two is not built.
+tests=XXXOneLibraryVarargsOverridden
+compile
+compile_exception_contains=Can't compile an override of or by a varargs method yet

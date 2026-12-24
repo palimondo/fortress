@@ -324,8 +324,8 @@ public class StaticChecker {
             
             //System.out.println("Variance\n");
             // Hack: don't run the variance checker if running the interpreter
-            if (!isApi && Shell.getCompiledExprDesugaring()) { 
-                errors.addAll(VarianceChecker.run((Component) result.ast()));            	
+            if (Shell.getCompiledExprDesugaring()) { 
+                errors.addAll(VarianceChecker.run((CompilationUnit) result.ast()));            	
                 result = addErrors(errors, result);
             }
             //System.out.println("Done\n");

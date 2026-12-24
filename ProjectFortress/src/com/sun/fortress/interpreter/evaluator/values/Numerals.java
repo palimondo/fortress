@@ -897,7 +897,7 @@ public final class Numerals {
     }
 
     /** The type of the value v that takes the numeral n, or null; none where v is a numeral. */
-    private static FType taking(FValue v, FValue n, boolean[] ownCoercion) {
+    static FType taking(FValue v, FValue n, boolean[] ownCoercion) {
         if (isNumeral(v)) return null;
         FType own = LanguageTypes.traitOf(v.type());
         if (takes(own, n, ownCoercion)) return own;

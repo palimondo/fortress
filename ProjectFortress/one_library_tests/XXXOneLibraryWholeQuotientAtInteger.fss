@@ -1,0 +1,12 @@
+(* A quotient of integer numerals whose value is whole converts at an integer type from its exact value, at a declared type and beside a value; constant.tex, "Static Expressions". *)
+component XXXOneLibraryWholeQuotientAtInteger
+export Executable
+
+run(): () = do
+    n: ZZ64 = 14/2
+    assert(n, 7, "14/2 at a variable of type ZZ64")
+    assert(n SEQV 14/2, "a ZZ64 7 and 14/2 are strictly equivalent")
+    println("PASS")
+  end
+
+end

@@ -71,6 +71,6 @@ To add a script lens, write it into `lenses.py` beside these, with a test in `te
 
 The filter, the four lenses and the outputs are built, and the curator accepted them as the substrate on 2026-12-24. This section holds what is still open. Cut each line when it is done.
 
-- The step after the backup is switched off until the scripts stand on `main`. Whoever lands them switches it on, by the command in `DESIGN.md`, section 9. Until then, `workbench.py` reads the live transcript for what is new, and `flock .backup.lock python3 PATH/workbench.py --write .`, run in the backup's worktree, brings the files up to date by hand.
-- Two studies are prepared: the coordinator's mistakes, and Understudy, how the curator questions and weighs. One pilot for both costs about 5M tokens. The boot note says whether it runs.
+- The step after the backup is switched on. It logs one line for each pass in `.backup.workbench.log`, in the backup's worktree.
+- The pilots of the two studies are done: `failures/PILOT.md` and `understudy/PILOT.md` in the workbench's folder. Neither study runs in full on a reading of its own. One reading is to leave general blocks for every use: points, ties and episodes. The boot note says how far that is.
 - Not begun: the episodes, the topic map, the way back into the context, the dense memory, the list of open work, and conversation files for workers. What an extension to workers would need is written down in `evidence/worker-requirements.md` beside the requirements, thought about and not decided.

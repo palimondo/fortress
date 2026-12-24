@@ -25,8 +25,7 @@ import com.sun.fortress.nodes.FnDecl;
 import com.sun.fortress.nodes.FnHeader;
 import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.IdOrOp;
-import com.sun.fortress.nodes.KindInt;
-import com.sun.fortress.nodes.KindNat;
+import com.sun.fortress.nodes.KindType;
 import com.sun.fortress.nodes.Param;
 import com.sun.fortress.nodes.StaticArg;
 import com.sun.fortress.nodes.StaticParam;
@@ -166,8 +165,8 @@ public class FnNameInfo {
     }
     
     public StaticArg boundsFor(StaticParam sp) {
-        // A size has no bound to erase to; it stands for itself.
-        if (sp.getKind() instanceof KindNat || sp.getKind() instanceof KindInt) {
+        // A size, a boolean and an operator have no bound to erase to; each stands for itself.
+        if (!(sp.getKind() instanceof KindType)) {
             return STypesUtil.staticParamToArg(sp);
         }
         List<BaseType> tl = sp.getExtendsClause();

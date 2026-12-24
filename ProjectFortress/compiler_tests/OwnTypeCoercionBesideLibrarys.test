@@ -1,0 +1,5 @@
+# A program's own type of a library's type's name, which the import leaves out, converts by its own coercions.
+tests=OwnTypeCoercionBesideLibrarys
+link
+run
+run_out_contains=PASS

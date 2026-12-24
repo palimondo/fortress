@@ -1,0 +1,16 @@
+(* A size that is a power at a negative exponent is no value of an int parameter, so the class loader refuses an object's instance at it, though nothing reads the size as a value (trait-parameters.tex, section "Nat and Int Parameters"; constant.tex, section "Static Expressions"). *)
+component IntPowerUncomputedInstanceRun
+export Executable
+
+object IBox[\int k\](v: ZZ32) end
+
+mk[\int e\](): Any = IBox[\2^e\](0)
+
+run(): () = do
+  x = mk[\3\]()
+  println("REACHED")
+  y = mk[\0 - 1\]()
+  println("PASS: the instance at 2^-1 was made")
+end
+
+end

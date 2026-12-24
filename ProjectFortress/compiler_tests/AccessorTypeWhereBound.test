@@ -1,0 +1,3 @@
+# A getter of a type that a where clause puts above its field's type is accepted.
+tests=AccessorTypeWhereBound
+typecheck

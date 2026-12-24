@@ -1,0 +1,5 @@
+# An override of one parameter of type Any over an inherited method of two parameters, of three or of none compiles, and a call through the trait runs it.
+tests=OverrideAnyBesideTwoParamsCompiled
+link
+run
+run_out_contains=PASS

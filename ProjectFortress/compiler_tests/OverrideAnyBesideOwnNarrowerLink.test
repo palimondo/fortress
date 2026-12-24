@@ -1,0 +1,3 @@
+# The program of XXXOverrideAnyBesideOwnNarrower links clean, though its call at two Ci values runs the less specific method.
+tests=XXXOverrideAnyBesideOwnNarrower
+link

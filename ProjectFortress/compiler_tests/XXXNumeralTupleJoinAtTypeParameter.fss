@@ -1,0 +1,14 @@
+(* The numerals of the tuples among the results of an argument take their defaults where a type parameter that nothing else fixes takes the argument, as those of a tuple written there do (inference.tex, "A Numeral Whose Conversions Tie"). *)
+component XXXNumeralTupleJoinAtTypeParameter
+export Executable
+
+first[\S extends Any, T extends Any\](p: (S, T)): S = do (a, b) = p; a end
+
+run(): () = do
+    k: ZZ32 = 1
+    x: ZZ32 = first(if k = 1 then (1, 2) else (3, 4) end)
+    assert(x, 1, "a pair of numerals out of an if at a pair of two type parameters")
+    println("PASS")
+end
+
+end

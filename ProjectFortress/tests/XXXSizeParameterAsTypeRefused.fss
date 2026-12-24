@@ -1,0 +1,9 @@
+(* A size parameter written where a type stands is refused, as it names a size: it may instantiate another size parameter, or stand where a variable can (trait-parameters.tex, section "Nat and Int Parameters"). *)
+component XXXSizeParameterAsTypeRefused
+export Executable
+
+object Held[\nat q\](x: q) end
+
+run(): () = println("a size parameter as a type accepted")
+
+end

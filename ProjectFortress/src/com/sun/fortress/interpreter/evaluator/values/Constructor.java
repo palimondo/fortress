@@ -45,6 +45,13 @@ public class Constructor extends NonPrimitive {
         return at;
     }
 
+    @Override
+    String ownTypeParameterAt(int i) {
+        return at instanceof ObjectConstructor && params.isSome() ?
+               ownTypeParameterAt(params.unwrap(), ((ObjectConstructor) at).getHeader().getStaticParams(), i) :
+               null;
+    }
+
     public String stringName() {
         return "Constructor for " + selfType;
     }
@@ -876,10 +883,12 @@ public class Constructor extends NonPrimitive {
      * modifier override that overrides none of inheritable, the declarations
      * that owner's immediate supertraits provide: none of its name and self
      * parameter position has a parameter type, the self parameter's not
-     * counted, that is a strict subtype of its own, each parameter type a
-     * subtype (overriddenBy) and not all equal (sameParameterTypes): "It is a
+     * counted, that is a strict subtype of its own, a subtype
+     * (overriddenBy) and not equal (sameParameterTypes): "It is a
      * static error if a declaration with the modifier override does not
-     * override any inherited declaration."  A generic declaration of own is
+     * override any inherited declaration."  Refuses one whose return type is
+     * no subtype of that of a declaration it overrides too
+     * (checkOverridingReturnType).  A generic declaration of own is
      * not checked, nor is one that an inheritable declaration of its name and
      * self parameter position, generic or with parameter types walk cannot
      * read, may be overridden by.  When owner is an instance of a declaration
@@ -900,12 +909,11 @@ public class Constructor extends NonPrimitive {
             boolean overrides = false;
             for (MethodClosure m : inheritable) {
                 if (m.selfParameterIndex != o.selfParameterIndex || !m.asMethodName().equals(o.asMethodName())) continue;
-                if (m instanceof GenericMethod || unreadable(m) || unreadable(o) ||
-                    overriddenBy(m, Collections.singletonList(o)) && (instance || !sameParameterTypes(m, o)) ||
-                    boundsUnread && symbolicDomain(m) && !sameParameterTypes(m, o)) {
+                if (m instanceof GenericMethod || unreadable(m) || unreadable(o)) overrides = true;
+                else if (overriddenBy(m, Collections.singletonList(o)) && (instance || !sameParameterTypes(m, o))) {
                     overrides = true;
-                    break;
-                }
+                    checkOverridingReturnType(owner, o, m, boundsUnread);
+                } else if (boundsUnread && symbolicDomain(m) && !sameParameterTypes(m, o)) overrides = true;
             }
             if (!overrides) error(o.getAt(), errorMsg("Invalid override of ",
                                                       o.asMethodName(),
@@ -918,22 +926,104 @@ public class Constructor extends NonPrimitive {
     }
 
     /**
+     * Refuses the declaration o of owner, which overrides m, where its return
+     * type is no subtype of m's: "The return type of the overriding
+     * declaration must be subtype of that of the overridden declaration to
+     * preserve type safety."  Not read where either writes no return type, its
+     * body having no type here, nor where one mentions a static parameter of
+     * owner and owner's may have bounds that walk does not read (boundsUnread).
+     */
+    private static void checkOverridingReturnType(FTraitOrObject owner, MethodClosure o, MethodClosure m,
+                                                  boolean boundsUnread) {
+        if (!OverloadedFunction.writesReturnType(o) || !OverloadedFunction.writesReturnType(m)) return;
+        FType ro = o.getRange();
+        FType rm = m.getRange();
+        if (ro.subtypeOf(rm) || boundsUnread && (ro.isSymbolic() || rm.isSymbolic())) return;
+        error(o.getAt(), errorMsg("Invalid override of ",
+                                  o.asMethodName(),
+                                  " in ",
+                                  owner.getName(),
+                                  ": the return type of the overriding declaration ",
+                                  o,
+                                  " should be a subtype of the return type of the declaration it overrides ",
+                                  m));
+    }
+
+    /**
      * The parameter types of m and o, the self parameter's not counted, are
-     * equal: each is a subtype of the other's.
+     * equal at each number of arguments that m takes: each is a subtype of
+     * the other's (parameterTypes, expandedTo).
      */
     private static boolean sameParameterTypes(MethodClosure m, MethodClosure o) {
         try {
-            List<FType> dm = m.getDomain();
-            List<FType> dov = o.getDomain();
-            if (dm.size() != dov.size()) return false;
-            for (int k = 0; k < dm.size(); k++) {
-                if (!dm.get(k).subtypeOf(dov.get(k)) || !dov.get(k).subtypeOf(dm.get(k))) return false;
+            List<FType> dm = parameterTypes(m);
+            List<FType> dov = parameterTypes(o);
+            for (int n = fewest(dm); n <= dm.size(); n++) {
+                List<FType> at = OverloadedFunction.expandedTo(dov, n);
+                if (at == null || !sameTypes(OverloadedFunction.expandedTo(dm, n), at)) return false;
             }
             return true;
         }
         catch (FortressException ex) {
             return false;
         }
+    }
+
+    /**
+     * The parameter types of m, the self parameter's not counted, as a call
+     * of it passes them: a dotted call passes its arguments as one tuple, so
+     * a dotted method's one tuple parameter is read as its elements
+     * (Specification/basic/overloading.tex, section "Applicability to Dotted
+     * Method Calls").
+     */
+    private static List<FType> parameterTypes(MethodClosure m) {
+        return Overload.MethodOverload.dotted(m) ? m.getNormalizedDomain() : m.getDomain();
+    }
+
+    /**
+     * The fewest arguments that a declaration of the parameter types d takes.
+     * A varargs one is read at these and at one more, its expansion there
+     * (OverloadedFunction.expandedTo) standing for every larger number.
+     */
+    private static int fewest(List<FType> d) {
+        return OverloadedFunction.hasRest(d) ? d.size() - 1 : d.size();
+    }
+
+    /**
+     * At each number of arguments that m takes, its parameter types, the self
+     * parameter's not counted, lie below o's: each below o's there, or, for
+     * two dotted methods, the tuple of them, () where there are none, below
+     * the type of o's one parameter, as (ZZ32, ZZ32) lies below Any.
+     */
+    private static boolean parameterTypesBelow(MethodClosure m, MethodClosure o) {
+        List<FType> dm = parameterTypes(m);
+        List<FType> dov = parameterTypes(o);
+        for (int n = fewest(dm); n <= dm.size(); n++) {
+            List<FType> below = OverloadedFunction.expandedTo(dm, n);
+            List<FType> at = OverloadedFunction.expandedTo(dov, n);
+            boolean holds = at != null;
+            for (int k = 0; holds && k < n; k++) holds = below.get(k).subtypeOf(at.get(k));
+            if (holds) continue;
+            if (at != null || !Overload.MethodOverload.dotted(m) || dov.size() != 1 ||
+                setterBesideGetter(o, m) ||
+                !FTypeTuple.make(below).subtypeOf(dov.get(0))) return false;
+        }
+        return true;
+    }
+
+    /**
+     * o, of one parameter, no varargs one, may be a setter and m, of none,
+     * the getter of its name, which a setter does not override and a field
+     * access runs.  The desugarer makes both methods, so walk tells them by
+     * what they answer: a setter (), which the desugarer writes where the
+     * setter does not (DesugaringVisitor.forFnDecl), and a getter the field's
+     * value (Specification/basic/traits.tex, section "Method Declarations").
+     * An m that writes no return type may be a getter.
+     */
+    static boolean setterBesideGetter(MethodClosure o, MethodClosure m) {
+        List<FType> d = o.getNormalizedDomain();
+        return m.getNormalizedDomain().isEmpty() && d.size() == 1 && !OverloadedFunction.hasRest(d) &&
+               o.getRange() == FTypeVoid.ONLY && m.getRange() != FTypeVoid.ONLY;
     }
 
     /**
@@ -1004,25 +1094,21 @@ public class Constructor extends NonPrimitive {
     /**
      * m is overridden by a declaration of own with the modifier override: one
      * of the same name and self parameter position whose parameter types, the
-     * self parameter's not counted, are each a supertype of m's; for one with
-     * static parameters of its own, whose declared domain holds m's parameter
-     * types: an instance of it does (OverloadedFunction.instanceHolding).
+     * self parameter's not counted, hold m's (parameterTypesBelow); for one
+     * with static parameters of its own, whose declared domain holds m's
+     * parameter types: an instance of it does
+     * (OverloadedFunction.instanceHolding).
      */
     private static boolean overriddenBy(MethodClosure m, List<MethodClosure> own) {
         for (MethodClosure o : own) {
             if (!o.isOverride() || o.selfParameterIndex != m.selfParameterIndex ||
                 !o.asMethodName().equals(m.asMethodName())) continue;
             try {
-                List<FType> dm = m.getDomain();
                 if (o instanceof GenericMethod) {
-                    if (OverloadedFunction.instanceHolding(o, dm, false) != null) return true;
+                    if (OverloadedFunction.instanceHolding(o, m.getDomain(), false) != null) return true;
                     continue;
                 }
-                List<FType> dov = o.getDomain();
-                if (dm.size() != dov.size()) continue;
-                boolean below = true;
-                for (int k = 0; below && k < dm.size(); k++) below = dm.get(k).subtypeOf(dov.get(k));
-                if (below) return true;
+                if (parameterTypesBelow(m, o)) return true;
             }
             catch (FortressException ex) {
                 // not known to be overridden

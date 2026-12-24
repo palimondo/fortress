@@ -1,0 +1,64 @@
+component SkOne
+export Executable
+trait Shape
+  getter nm(): String
+end
+object Sq extends Shape
+  getter nm(): String = "sq"
+end
+kept[\T\](a: T): T =
+  typecase a of
+    n: ZZ32 => n
+    q: QQ => q
+    b: Boolean => b
+    c: Char => c
+    s: String => s
+    m: Maybe[\ZZ32\] => m
+    p: (ZZ32, String) => p
+    else => a
+  end
+what[\T\](a: T): String =
+  typecase a of
+    b: Boolean => if b then "true" else "false" end
+    c: Char => "c" || c
+    s: String => "s" || |s|
+    q: QQ => "q" || (q + 1/2)
+    r: RR64 => "r" || (r + 1.0)
+    m: Maybe[\ZZ32\] => "m" || m.isEmpty
+    n: Number => "n" || n
+    (x: ZZ32, y: String) => y || x
+    x: Any => "any"
+  end
+inc[\T extends { Number, AdditiveGroup[\T\], MultiplicativeRing[\T\] }\](a: T): T =
+  typecase a of
+    n: Number => a + a.one
+  end
+object Cell[\T\](var v: T)
+  set(w: T): () = v := w
+  read(): T = v
+end
+run(): () = do
+  assert(kept(3), 3, "ZZ32")
+  assert(kept(1/2), 1/2, "QQ")
+  assert(kept(true), true, "Boolean")
+  assert(kept('c'), 'c', "Char")
+  assert(kept("s"), "s", "String")
+  assert(kept(2.5), 2.5, "RR64")
+  assert(kept(Sq).nm, "sq", "Sq")
+  assert(kept[\Maybe[\ZZ32\]\](Just[\ZZ32\](4)).get, 4, "Maybe")
+  k1: ZZ32 = 1
+  (u, v) = kept((k1, "z"))
+  assert(u, 1, "pair")
+  println(what(true) || what('c') || what("abc") || what(1/2) || what(2.5) || what(Just[\ZZ32\](4)) || what(7) || what((k1, "p")) || what(Sq) || what[\Any\](false))
+  assert(inc(3), 4, "inc")
+  assert(inc(2.5), 3.5, "inc")
+  c = Cell[\(ZZ32, String)\]((1, "a"))
+  c.set((2, "b"))
+  (xx, yy) = c.read()
+  assert(yy || xx, "b2", "a cell at a tuple")
+  d = Cell[\ZZ32 -> ZZ32\](fn (x: Any): ZZ32 => 8)
+  d.set(fn (x: Any): ZZ32 => 9)
+  assert((d.read())(1), 9, "a cell at an arrow")
+  println("PASS")
+end
+end

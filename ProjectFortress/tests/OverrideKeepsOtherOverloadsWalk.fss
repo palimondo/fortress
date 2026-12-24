@@ -38,6 +38,15 @@ trait N extends D
 end
 object G extends N end
 
+trait M
+  m(self): String = "M"
+  m(self, x: ZZ32): String = "M over ZZ32"
+  m(self, x: ZZ32, y: ZZ32): String = "M over two"
+end
+object L extends M
+  override m(self, x: Any): String = "L"
+end
+
 run(): () = do
     n: ZZ32 = 3
     assert(f(B, n), "B", "f(B, n) runs the override")
@@ -49,6 +58,9 @@ run(): () = do
     assert(G.k(n), "N", "G.k(n) runs N's generic override, which overrides D's k over ZZ32")
     assert(E.k(n), "E", "E.k(n) runs E's generic override, whose declared domain holds ZZ32")
     assert(E.k("s"), "D over String", "E.k(s) runs D's k over String, which E's generic override does not override")
+    assert(m(L, n), "L", "m(L, n) runs the override")
+    assert(m(L), "M", "m(L) runs M's m, whose parameter type has another number of elements, self counted")
+    assert(m(L, n, n), "M over two", "m(L, n, n) runs M's m over two, likewise")
   end
 
 end

@@ -1,0 +1,21 @@
+component VarargsExpansionsMeetThirdWalk
+export Executable
+
+(* Two varargs functions that overlap at every number of arguments from two are a valid overloading beside a third whose expansions lie below both at each, and a call where they overlap runs the third, whatever the number of its arguments (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+
+k(a: ZZ32, b: Any, xs: Any...): String = "ZZ32, Any, Any..."
+k(a: Any, b: ZZ32, xs: ZZ32...): String = "Any, ZZ32, ZZ32..."
+k(xs: ZZ32...): String = "ZZ32..."
+
+run(): () = do
+    n: ZZ32 = 3
+    s = "s"
+    assert(k(n), "ZZ32...", "k(n)")
+    assert(k(n, n), "ZZ32...", "k(n, n)")
+    assert(k(n, n, n), "ZZ32...", "k(n, n, n)")
+    assert(k(n, n, n, n), "ZZ32...", "k(n, n, n, n)")
+    assert(k(n, s, n), "ZZ32, Any, Any...", "k(n, s, n)")
+    assert(k(s, n, n), "Any, ZZ32, ZZ32...", "k(s, n, n)")
+  end
+
+end

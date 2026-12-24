@@ -20,6 +20,7 @@ import edu.rice.cs.plt.tuple.{Pair => JavaPair}
 import edu.rice.cs.plt.collect.Relation
 import edu.rice.cs.plt.collect.IndexedRelation
 import com.sun.fortress.compiler.GlobalEnvironment
+import com.sun.fortress.compiler.NamingCzar
 import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.CompilationUnitIndex
@@ -51,6 +52,7 @@ import com.sun.fortress.parser_util.IdentifierUtil
 import com.sun.fortress.repository.ProjectProperties
 import com.sun.fortress.scala_src.overloading.OverloadingOracle
 import com.sun.fortress.scala_src.typechecker.Formula._
+import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 import com.sun.fortress.scala_src.types.TypeAnalyzer
 import com.sun.fortress.scala_src.useful._
 import com.sun.fortress.scala_src.useful.Lists._
@@ -344,9 +346,11 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     /* Whether the on-demand import i of the api index imports a functional or variable
      * whose name has the text name: once for the api, though several of its names have
      * that text, as a prefix and an infix operator do; and not where i's except clause
-     * lists the name (source-code.tex, "Import Statements"). */
+     * lists the name, or the type whose lifted coercion has it (source-code.tex, "Import
+     * Statements"). */
     private def importsOnDemand(index: CompilationUnitIndex, i: ImportStar, name: String): Boolean =
-      !toListFromImmutable(i.getExceptNames).exists(m => m.asInstanceOf[IdOrOp].getText.equals(name)) &&
+      !toListFromImmutable(i.getExceptNames).map(_.asInstanceOf[IdOrOp].getText).
+        exists(m => name == m || name == NamingCzar.LIFTED_COERCION_PREFIX + m) &&
       (toSet(index.functions.firstSet).exists(n => n.asInstanceOf[IdOrOp].getText.equals(name)) ||
        toSet(index.variables.keySet).exists(n => n.asInstanceOf[IdOrOp].getText.equals(name)))
 
@@ -523,6 +527,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             staticParamsInScope = toListFromImmutable(traitOrObject.staticParameters)
             val oracle = new OverloadingOracle()(typeAnalyzer)
             checkSetters(traitOrObject)
+            checkFieldAccessors(traitOrObject, Nil)
 
             val tt = STypesUtil.declToTraitType(traitOrObject.ast)
 	        // the methods the trait or object provides, by the traits chapter's inheritance
@@ -534,12 +539,13 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         // Each object expression of a component provides methods as a named object does, read
         // at the static parameters of the declarations that enclose it.
         if ( compilation_unit.isInstanceOf[ComponentIndex] )
-          for ((oe, sparams) <- objectExpressions(compilation_unit.ast)) {
+          for ((oe, sparams, wheres) <- objectExpressions(compilation_unit.ast)) {
             val oldTypeAnalyzer = typeAnalyzer
             typeAnalyzer = typeAnalyzer.extend(sparams, None)
             staticParamsInScope = sparams
             val oi = IndexBuilder.buildObjectExprIndex(oe)
             checkSetters(oi)
+            checkFieldAccessors(oi, wheres)
             val tt = STypesUtil.declToTraitType(oi.ast)
             objectExprChecked = Some(tt)
             checkProvider("object expression", tt, allMethodsOfObjectExpr(oi, typeAnalyzer), Some(oi),
@@ -560,22 +566,51 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * the same as the return type of a getter with the same name, if any.
      */
     private def checkSetters(ti: TraitIndex): Unit =
-            for ( f <- toSet(ti.setters.keySet) ) {
-                if ( ti.getters.keySet.contains(f) ) {
-                    val getter = ti.getters.get(f)
-                    // Setter declarations are guaranteed to have a single parameter.
-                    val param = ti.setters.get(f).parameters.get(0)
-                    val span = getter.getSpan
-                    if ( param.getIdType.isSome ) {
-                        if (! isTrue(typeAnalyzer.equivalent(NU.optTypeOrPatternToType(param.getIdType).unwrap,
-                                                      getter.getReturnType.unwrap))(typeAnalyzer) )
-                            error(span,
-                                  "The parameter type of a setter must be " +
-                                  "the same as\n    the return type of a getter " +
-                                  "with the same name, if any.")
-                    }
-                }
+            for ( f <- toSet(ti.setters.keySet) ; if ! setterFitsGetter(ti, f) )
+                error(ti.getters.get(f).getSpan,
+                      "The parameter type of a setter must be " +
+                      "the same as\n    the return type of a getter " +
+                      "with the same name, if any.")
+
+    private def setterFitsGetter(ti: TraitIndex, f: Id): Boolean =
+            ! ti.getters.keySet.contains(f) ||
+            setterParameterType(ti, f).forall(t =>
+                isTrue(typeAnalyzer.equivalent(t, ti.getters.get(f).getReturnType.unwrap))(typeAnalyzer))
+
+    // Setter declarations are guaranteed to have a single parameter.
+    private def setterParameterType(ti: TraitIndex, f: Id): Option[Type] =
+            toOption(NU.optTypeOrPatternToType(ti.setters.get(f).parameters.get(0).getIdType))
+
+    /* The type of a field that the trait, object or object expression ti declares must be a
+     * subtype of the return type of an explicit getter of its name and a supertype of the
+     * parameter type of an explicit setter (declarations.tex, "Reach and Scope of
+     * Declarations"); an implicit one has the field's type. A setter that its getter's type
+     * refuses is reported by checkSetters alone. The types are read as ti's members are
+     * checked, under its where clause and those around it (wheres, the outermost first).
+     */
+    private def checkFieldAccessors(ti: TraitIndex, wheres: List[WhereClause]): Unit = {
+            val decl = ti.ast.asInstanceOf[TraitObjectDecl]
+            lazy val analyzer = (wheres ++ memberWhere(decl)).foldLeft(typeAnalyzer)((a, w) =>
+                                  a.extend(Nil, Some(w)))
+            val fields: List[Binding] =
+              toOption(NU.getParams(decl)).map(toListFromImmutable(_)).getOrElse(Nil) ++
+              toListFromImmutable(NU.getDecls(decl)).flatMap {
+                case SVarDecl(_, lhs, _) => lhs
+                case _ => Nil }
+            for ( f <- fields ; fieldType <- toOption(NU.optTypeOrPatternToType(f.getIdType)) ) {
+                val name = f.getName
+                def mustBe(what: String) =
+                  "The type of the field " + name + ", " + fieldType + ", must be " + what + " with the same name, "
+                for ( getter <- Option(ti.getters.get(name)) ; if getter.fnDecl.isSome ;
+                      returnType <- toOption(getter.getReturnType) ; if ! analyzer.lteq(fieldType, returnType) )
+                    error(getter.getSpan,
+                          mustBe("a subtype of\n    the return type of a getter") + returnType + ".")
+                for ( setter <- Option(ti.setters.get(name)) ; if setter.fnDecl.isSome && setterFitsGetter(ti, name) ;
+                      paramType <- setterParameterType(ti, name) ; if ! analyzer.lteq(paramType, fieldType) )
+                    error(setter.getSpan,
+                          mustBe("a supertype of\n    the parameter type of a setter") + paramType + ".")
             }
+    }
 
     /* The overloading, return type and override checks of the methods that the trait or
      * object tt provides, of the gathered methods; self, tt's index where the trait table does
@@ -594,7 +629,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 	        // it does, a condition named by its text; a condition on a type variable that the
 	        // analyzer does not bind is not held, as providedAndOverridden leaves it.
 	        import com.sun.fortress.scala_src.types.TypeAnalyzerUtil.substitute
-	        import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv
 	        val condOf = scala.collection.mutable.Map[String, (Id, BaseType)]()
 	        val reached = scala.collection.mutable.Map[String, Set[Set[String]]]()
 	        def reach(t: TraitType, conds: Set[String]): Unit = {
@@ -670,23 +704,32 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
 	        checkOverridesSomething(kindAndName, tt, methods, overridden, oracle)
     }
 
+    /* The where clause under which the members of a trait or object are checked. */
+    private def memberWhere(d: TraitObjectDecl): Option[WhereClause] =
+      KindEnv.withExtendsConditions(toOption(NU.getWhereClause(d)),
+                                    toListFromImmutable(NU.getExtendsClause(d)))
+
     /* The object expressions of the unit, each with the static parameters of the trait, object
-     * and function declarations that enclose it, as TypeHierarchyChecker's finders read them. */
-    private def objectExpressions(ast: Node): List[(ObjectExpr, List[StaticParam])] = {
-      var found = List[(ObjectExpr, List[StaticParam])]()
+     * and function declarations that enclose it, as TypeHierarchyChecker's finders read them,
+     * and with their where clauses, the outermost first. */
+    private def objectExpressions(ast: Node): List[(ObjectExpr, List[StaticParam], List[WhereClause])] = {
+      var found = List[(ObjectExpr, List[StaticParam], List[WhereClause])]()
       object finder extends ExpressionWalker {
         var scope = List[StaticParam]()
-        private def within(sparams: JavaList[StaticParam], node: Any): Any = {
-          val outer = scope
+        var wheres = List[WhereClause]()
+        private def within(sparams: JavaList[StaticParam], where: Option[WhereClause], node: Any): Any = {
+          val outer = (scope, wheres)
           scope = scope ++ toListFromImmutable(sparams)
+          wheres = wheres ++ where
           super.walk(node)
-          scope = outer
+          scope = outer._1
+          wheres = outer._2
           node
         }
         override def walk(node: Any): Any = node match {
-          case d: TraitObjectDecl => within(NU.getStaticParams(d), node)
-          case f: FnDecl => within(NU.getStaticParams(f), node)
-          case o: ObjectExpr => found = (o, scope) :: found ; super.walk(node)
+          case d: TraitObjectDecl => within(NU.getStaticParams(d), memberWhere(d), node)
+          case f: FnDecl => within(NU.getStaticParams(f), toOption(f.getHeader.getWhereClause), node)
+          case o: ObjectExpr => found = (o, scope, wheres) :: found ; super.walk(node)
           case _ => super.walk(node)
         }
       }
@@ -922,7 +965,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            var index = 1
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
-                                       val (f1, s1, thirds, returnAtOne) = atOneParameter(first, second, signatures, isMethod)
+                                       val (f1, s1, thirds, returnAtOne) =
+                                         if (varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second, signatures, false)
+                                         else atOneParameter(first, second, signatures, isMethod)
                                        val a1 = validOverloading(f1, s1, thirds, isMethod, oracle)
                                       /* if (false) {
                                            val a2 = validOverloading(first, second, signatures, isMethod, oracle)
@@ -994,6 +1039,27 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                returnTypeCheck(name, ga, fa, oracle)
                              }
                            }
+                           // A dotted method whose one parameter takes a call's arguments as one
+                           // tuple (takesOneTuple) meets a varargs one at every number of arguments
+                           // that the varargs one takes, so the pair is read at each of those numbers
+                           // but one, which the loop above reads, its expansion there as one tuple
+                           // (atOneParameter). The first number that refuses the pair reports it.
+                           if (isMethod)
+                             for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
+                                  da = varargsArity(a, isMethod); db = varargsArity(b, isMethod); if (da > 0) != (db > 0);
+                                  (v, d, p) = if (da > 0) (a, da, b) else (b, db, a);
+                                  if p._2.isEmpty && takesOneTuple(p))
+                               (d - 1 to past).filter(_ != arityOf(p._1)).flatMap(readAt(v, d, _)).exists(va => {
+                                 val before = errors
+                                 val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
+                                 if (!validOverloading(f1, s1, thirds, isMethod, oracle))
+                                   invalidOverloadingError(containingKindAndName, name, va._1, p._1)
+                                 else if (returnAtOne) {
+                                   returnTypeCheck(name, f1, s1, oracle)
+                                   returnTypeCheck(name, s1, f1, oracle)
+                                 }
+                                 !(errors eq before)
+                               })
     }
 
     /* The number of elements of a signature's domain: of a tuple, its elements; of any other
@@ -1103,8 +1169,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * beside a type parameter's type it reads the written pair. The third element is what the
      * Meet Rule offers for the pair: where the pair is grouped, the declarations at the other's
      * number of parameters (declarationsAt), grouped as it is, so that one that declares the
-     * meet is found; else the signatures. A varargs declaration is read at its expansions
-     * instead (the loop over them in checkOverloading). */
+     * meet is found; else the signatures. Neither is a varargs declaration's signature: such a
+     * declaration is given at an expansion of it (the last loop of checkOverloading). */
     private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),
                                second: (ArrowType,Option[Int],Option[JavaFunctional]),
                                signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
@@ -1113,11 +1179,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                  (ArrowType,Option[Int],Option[JavaFunctional]),
                                  List[(ArrowType,Option[Int],Option[JavaFunctional])],
                                  Boolean) = {
-      def lone(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
-        case STupleType(_, List(_, _: VarType), None, Nil) => true
-        case STupleType(_, List(_, _: AnyType), None, Nil) => true
-        case _ => false
-      }
       def loneAny(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
         case STupleType(_, List(_, _: AnyType), None, Nil) => true
         case _ => false
@@ -1144,11 +1205,18 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def thirdsFor(other: (ArrowType,Option[Int],Option[JavaFunctional])) =
         if (grouped(other._1).isEmpty) signatures
         else declarationsAt(signatures, arityOf(other._1), isMethod).map(atOne)
-      if (!isMethod || first._2.isDefined || second._2.isDefined ||
-          varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second, signatures, false)
-      else if (lone(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
-      else if (lone(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
+      if (!isMethod || first._2.isDefined || second._2.isDefined) (first, second, signatures, false)
+      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
+      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
       else (first, second, signatures, false)
+    }
+
+    /* A dotted method, its receiver the first element of its domain, whose one parameter's type,
+     * a type parameter or Any, may be or holds the tuple that a dotted call passes. */
+    private def takesOneTuple(s: (ArrowType,Option[Int],Option[JavaFunctional])): Boolean = s._1.getDomain match {
+      case STupleType(_, List(_, _: VarType), None, Nil) => true
+      case STupleType(_, List(_, _: AnyType), None, Nil) => true
+      case _ => false
     }
 
     /* A pair's validity depends on its two signatures as instantiated where it is checked,

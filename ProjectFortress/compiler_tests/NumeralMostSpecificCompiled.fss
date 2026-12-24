@@ -14,6 +14,12 @@ gg(x: Any, y: Any): String = "any"
 width(x: RR32): String = "rr32"
 width(x: RR64): String = "rr64"
 
+m[\U\](x: U): String = "generic"
+m(a: ZZ32, b: ZZ32): String = "pair"
+
+wide(x: ZZ32): String = "zz32"
+wide(x: ZZ64): String = "zz64"
+
 run(): () = do
     u: NN32 = 0
     a: Any = u
@@ -34,6 +40,11 @@ run(): () = do
     assert(x^3 = x^e, "the numeral exponent beside an RR64 is an RR64")
     assert(x^three = x (x x), "the integer power of an RR64 multiplies")
     assert(NOT (x^3 = x^three), "the RR64 exponent's power rounds otherwise")
+    assert(m(1, 2), "pair", "two numerals at their defaults fit a declaration of two ZZ32, more specific than one of a type parameter that takes the pair")
+    j: ZZ32 = 1
+    limit: ZZ64 = 3037000501
+    assert(3037000500 + j = limit, "a numeral that the ZZ32 beside it cannot hold, plus the ZZ32")
+    assert(wide(3037000500 + j), "zz64", "and their sum is a ZZ64")
     println("PASS")
   end
 

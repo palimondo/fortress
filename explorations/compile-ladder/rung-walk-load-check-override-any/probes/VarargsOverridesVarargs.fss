@@ -1,0 +1,16 @@
+component VarargsOverridesVarargs
+export Executable
+trait T
+  k(xs: ZZ32...): String = "T"
+  j(a: ZZ32, xs: ZZ32...): String = "T"
+end
+object O extends T
+  override k(xs: Any...): String = kind(xs[0]) || |xs|
+  override j(xs: Any...): String = kind(xs[0]) || |xs|
+end
+kind(x: Any): String = typecase x of
+    ZZ32 => "z"
+    else => "no"
+  end
+run(): () = do n: ZZ32 = 3; t: T = O; println("REACHED"); println(t.k(n, n)); println(t.j(n, n)) end
+end

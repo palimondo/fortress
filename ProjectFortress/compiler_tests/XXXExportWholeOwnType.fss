@@ -1,0 +1,9 @@
+(* A component exports an api that comprises another, whose header and function name a trait of it: the one trait of the component satisfies the one declaration, so the names denote one type (components/intro.tex, "Proposal: Compound APIs"; components/source-code.tex, subsection "Export Statements"). *)
+component XXXExportWholeOwnType
+export XXXExportWholeOwnType
+
+trait Held end
+object Hold(x: ZZ32) extends Held end
+held(x: ZZ32): Held = Hold(x)
+
+end

@@ -1,0 +1,7 @@
+component SkVarAlias
+export Executable
+object Box[\T\](x: T) end
+type Alias[\covariant T\] = Box[\T\]
+get(b: Alias[\ZZ32\]): ZZ32 = b.x
+run(): () = println(get(Box[\ZZ32\](4)))
+end

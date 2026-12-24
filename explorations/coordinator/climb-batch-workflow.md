@@ -121,8 +121,10 @@ After a stop, in this order:
 
 1. `df -P /home/user`: 4 GB free at least. The first agent's reading comes back from the journal, so nobody else looks before the gather or the gate starts.
 2. Leave the main tree as it is. What lies there is the work of the agent that was cut. Do not clean it by a stash.
-3. If the launch's script has changed since, take the one of the launch: `git show <launch commit>:explorations/coordinator/climb-batch-workflow.js`.
+3. If the launch's script has changed since, run `node explorations/coordinator/tools/workflow-replay.js <run ID>`. It renders every message of the launch's script and of the present one with the journal's results, starts nobody, and names each finished agent that would work again. If it names one that you want to keep, take the script of the launch: `git show <launch commit>:explorations/coordinator/climb-batch-workflow.js`.
 4. `Workflow` with `resumeFromRunId`, that script, and the launch's `base` and `baseBuild` to the letter.
+
+A batch that ended without landing, such as one that a judge stopped, goes on in the same way once the script or a role's file is mended: every agent before the change comes back from the journal.
 
 **What may differ from the launch, and what may not.** The tool knows a finished agent by its message, its model and effort, and the calls before it. One changed word in the first message makes every finished agent work again (the trial of 23 December, in the study's `evidence/10-build/NOTES.md`, section 9). So change nothing that a message holds, and do not switch `tier-mode.sh` while a run is open. `args.lanes` and `args.holdSkeptics` stand in no message, and they change the order only between rungs, which no key takes in: these two may differ. The same notes have the trial: launched on 3 lanes and resumed on 1, every finished agent came back. The files of `batch-roles/` may be corrected, since a message holds only their names.
 
@@ -136,7 +138,7 @@ After a stop, in this order:
 
 **The gate** runs the suites, the atomic runs and step 7 one after another. Beside them `tools/gate-beside.sh` runs one job at a time at the lowest share of the processors: the distance, the two libraries compiled from nothing, the checker count, the compiled check of microGPT, and the 52 demos where a rung can have changed them. Everything in the gate runs on the incremental build of the libraries (`tools/library-build.sh`). The build from nothing is there to be compared with it, class file by class file, and a difference is red (P-211).
 
-**A red line** goes to a judge, who looks what is really the case. A line that the judge can show to be no fault is cleared, with the proof, and needs no change and no new run. If all are cleared, the batch lands. Else one repair follows. A second red gate stops the batch, unless its judge clears every line.
+**A red line** goes to a judge, who looks what is really the case. A line that the judge can show to be no fault is cleared, with the proof, and needs no change and no new run. If all are cleared, the batch lands. Else what is broken is repaired, and what the repair can change runs again. If the gate is then red, the next round begins: a judge, a repair, a gate, until it is green (the curator, 2026-12-24: "Everything broken needs to be repaired"). A batch stops only where a judge rules that the curator has to decide, or drops a rung, or after eight rounds, which are there for a repair that goes round in circles. A repair that the review ordered takes on the gate's red lines too. Before that day one repair was all, and climb batch 44b stopped at a line that its first gate had shown and that no judge had been asked about.
 
 **After a repair** only what it can change runs again, and the script decides that by the changed paths (`runsAgain`). Test files alone: these tests and those that import one of them, by `tools/after-repair/tests-reached.py`, which the repair runs itself. The tools of step 7, of the count or of the distance: that stage. A demo: that demo. The record and the specification's text: nothing. Anything else, or an answer that is missing: the whole gate.
 
@@ -174,5 +176,7 @@ The run stops, and decides nothing, if an agent meets a usage limit, if a worker
 ## How the script is checked
 
 Nothing is launched to check it. `node explorations/coordinator/tools/workflow-scenarios.js` runs the script as the harness runs it, with stand-ins for the agents, on a manifest of its own and once on the batch's. Its header says what it looks at. `--sizes RUN_DIR` compares the briefs with a real run's, and `--dump DIR` writes every brief for reading, with its files, and beside it the message alone.
+
+`tools/workflow-replay.js` says before a resume what comes back ("A resume").
 
 The tools beside it have tests of their own: `test_wait.sh`, `test_gate_beside.py`, `test_library_build.py`, `after-repair/test_*.py`, `suite-compiled/test_*.py`, `checker-count/test_run.py`, `test_spec_pdf.sh`.

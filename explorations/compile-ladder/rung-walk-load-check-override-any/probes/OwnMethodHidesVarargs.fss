@@ -1,0 +1,18 @@
+(* Object O inherits m(x: Any) and m(xs: ZZ32...), and its own m() and m(x: ZZ32) lie below both at no argument and at one alone, so the Meet Rule refuses the two at O.m(n, n). *)
+component OwnMethodHidesVarargs
+export Executable
+
+trait AtAny
+  m(x: Any): String = "AtAny"
+end
+trait AtEachCount
+  m(xs: ZZ32...): String = "AtEachCount"
+end
+object O extends { AtAny, AtEachCount }
+  m(): String = "O.m()"
+  m(x: ZZ32): String = "O.m(x)"
+end
+
+run(): () = println(O.m(3))
+
+end

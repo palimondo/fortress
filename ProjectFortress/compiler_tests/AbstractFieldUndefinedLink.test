@@ -1,3 +1,0 @@
-# The program of XXXAbstractFieldUndefined links clean, though its object leaves an inherited abstract field undefined.
-tests=XXXAbstractFieldUndefined
-link

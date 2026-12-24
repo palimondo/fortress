@@ -171,6 +171,11 @@ public class FunctionClosure extends NonPrimitive implements Scope {
         return def;
     }
 
+    @Override
+    String ownTypeParameterAt(int i) {
+        return ownTypeParameterAt(NodeUtil.getParams(def), NodeUtil.getStaticParams(def), i);
+    }
+
     /**
      * @return Returns the closure_body.
      */

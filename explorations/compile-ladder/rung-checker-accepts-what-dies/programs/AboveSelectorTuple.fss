@@ -1,0 +1,14 @@
+component AboveSelectorTuple
+export Executable
+trait Shape
+  nm(): ZZ32
+end
+object Sq extends Shape
+  nm(): ZZ32 = 3
+end
+f(a: Sq): ZZ32 = typecase a of
+    x: Shape => do p = (x, 4); (q, n) = p; n end
+    else => 0
+  end
+run(): () = println(f(Sq))
+end

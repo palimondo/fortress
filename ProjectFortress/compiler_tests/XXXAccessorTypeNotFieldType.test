@@ -1,0 +1,4 @@
+# A getter or a setter whose type its field's type does not fit is refused, one error for each.
+tests=AccessorTypeNotFieldType
+compile
+compile_err_matches=(?s)(?=.*The type of the field a, ZZ32, must be a subtype of)(?=.*field b, ZZ32, must be a subtype of)(?=.*field c, T, must be a subtype of)(?=.*field d, ZZ32, must be a subtype of)(?=.*field e, ZZ32, must be a subtype of)(?=.*field g, ZZ32, must be a supertype of)(?=.*field h, ZZ32, must be a supertype of).*File AccessorTypeNotFieldType\\.fss has 7 errors\\..*

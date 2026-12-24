@@ -1,0 +1,23 @@
+(* A program's own type that has the name of a library's type, with that type left out of the import, declares its own coercions, also from types that the library's type converts from: a type that an except clause leaves out leaves out its coercions (conversions-coercions.tex, section "Coercion Declarations"; components/source-code.tex, section "Import Statements"). *)
+component OwnTypeCoercionBesideLibrarys
+import CompilerBuiltin.{...} except { ZZ64 }
+export Executable
+
+object ZZ64(n: ZZ32)
+    coerce(x: ZZ32) = ZZ64(x)
+    coerce(x: String) = ZZ64(7)
+    coerce[\nat d, nat r, nat v\](x: NaturalNumeral[\d, r, v\]) = ZZ64(v)
+    twice(): ZZ32 = 2 n
+end
+
+doubled(z: ZZ64): ZZ32 = z.twice()
+
+run(): () = do
+    k: ZZ32 = 3
+    assert(doubled(k), 6, "the coercion of the program's ZZ64 from a ZZ32")
+    assert(doubled("a"), 14, "its coercion from a String")
+    assert(doubled(4), 8, "its coercion from a numeral")
+    println("PASS")
+end
+
+end

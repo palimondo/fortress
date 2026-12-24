@@ -702,7 +702,7 @@ public class NodeUtil {
     /* Which fields declare an implicit getter or setter, the one rule that the desugarer, the
      * index and name binding read: a field declares a getter unless it is hidden, and a setter
      * where it is settable (traits.tex, "Abstract Field Declarations") or mutable, declared var
-     * or initialized by :=, for which that section gives none; a varargs parameter declares
+     * or initialized by := (objects.tex, "Field Declarations"); a varargs parameter declares
      * neither. Whether an explicit getter or setter of its name stands in its place is the
      * reader's question. */
     public static boolean declaresGetter(Binding field) {

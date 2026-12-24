@@ -1,0 +1,17 @@
+(* A program's component that has the name of the library's component FlatString, with an
+   object of that name as a static argument.  Compiled against the prelude its class fails
+   the JVM's verification: the class loader knows the class of a value by the component's name
+   and the type's, and holds the one library's names under the prelude too. *)
+component FlatString
+export Executable
+
+object FlatString end
+object Box[\T extends Object\](x: T) end
+
+held[\T extends Object\](b: Box[\T\]): T = b.x
+
+run(): () = do
+    s: FlatString = held[\FlatString\](Box[\FlatString\](FlatString))
+    println("PASS")
+  end
+end

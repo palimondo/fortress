@@ -507,3 +507,14 @@ class OverloadingOracle(implicit ta: TypeAnalyzer) extends PartialOrdering[Funct
   
 }
 
+/**
+ * The oracle by which the code generator compares the declarations of a name that a trait
+ * or object holds, its own and those that it inherits. Each carries the type's static
+ * parameters at their header's bounds. Inside the type, where its class dispatches among
+ * them, its clauses add bounds (STypesUtil.analyzerInside), and it is read at these.
+ */
+class MemberOracle(implicit ta: TypeAnalyzer) extends OverloadingOracle()(ta) {
+  override val sa: TypeSchemaAnalyzer = new TypeSchemaAnalyzer()(ta) {
+    override def subtypeED(x: Type, y: Type): Boolean = super.subtypeED(atBoundsInScope(x)(ta), atBoundsInScope(y)(ta))
+  }
+}

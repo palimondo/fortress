@@ -1,0 +1,15 @@
+(* The parameter type of the functional method m(self, a: ZZ32, b: ZZ32) has three elements, self among them, and that of the override m(self, x: Any) two, so the override overrides nothing, a static error (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, section "Applicability to Named Functional Calls"). *)
+component XXXOverrideFunctionalAnyNothing
+export Executable
+
+trait T
+  m(self, a: ZZ32, b: ZZ32): String = "T"
+end
+
+object O extends T
+  override m(self, x: Any): String = "O"
+end
+
+run(): () = println(m(O, 3))
+
+end

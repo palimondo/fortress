@@ -1,0 +1,32 @@
+(* An object's where clause bounds its type parameter in its coercions, as in its methods: a coercion writes the object's type, calls a method of the bound, and passes the parameter where the bound is asked (trait-parameters.tex, section "Where Clauses"; conversions-coercions.tex, section "Coercion Declarations"). *)
+component WhereBoundCoercionWalk
+export Executable
+
+trait Shape
+  area(): ZZ32
+end
+object Sq(s: ZZ32) extends Shape
+  area(): ZZ32 = s s
+end
+
+object Holder[\T extends Object\](v: T) end
+object Two[\T extends Object\](v: T, w: T) end
+
+areaOf[\S extends Shape\](x: S): ZZ32 = x.area()
+
+object BoxS[\T extends Object\](a: ZZ32) where { T extends Shape }
+  coerce(y: Holder[\T\]) = BoxS[\T\](y.v.area())
+  coerce(y: Two[\T\]) = do
+    b: BoxS[\T\] = BoxS[\T\](areaOf[\T\](y.v) + areaOf(y.w))
+    b
+  end
+end
+
+run(): () = do
+  b: BoxS[\Sq\] = Holder[\Sq\](Sq(3))
+  assert(b.a, 9, "a coercion that writes its object's type and calls a method of the bound")
+  c: BoxS[\Sq\] = Two[\Sq\](Sq(3), Sq(4))
+  assert(c.a, 25, "a coercion that declares a variable of its object's type and passes the parameter where the bound is asked")
+end
+
+end

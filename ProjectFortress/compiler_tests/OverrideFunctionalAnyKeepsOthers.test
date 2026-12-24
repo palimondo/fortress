@@ -1,0 +1,5 @@
+# A functional method's override at one parameter of type Any beside self leaves the inherited methods of another number of parameters.
+tests=OverrideFunctionalAnyKeepsOthers
+link
+run
+run_out_contains=PASS

@@ -1,0 +1,10 @@
+(* A field of an object that is declared var or initialized with := has an implicit setter (objects.tex, section "Field Declarations"), and an api's settable field is satisfied by an implicit getter and setter (source-code.tex, subsection "Export Statements"), so the component matches its api. *)
+component XXXExportSettableFieldByMutableField
+export XXXExportSettableFieldByMutableField
+
+object O
+    var x: ZZ32 = 1
+    y: ZZ32 := 2
+end
+
+end

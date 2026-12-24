@@ -264,6 +264,26 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     }
   }
 
+  // The type that a clause gives a value of the selector's type: the lower of
+  // the two where one lies below the other, else their intersection.  self is
+  // read with the types that its trait's comprises clause lists.
+  private def met(clause: Type, selector: Type): Type =
+    normalize(if (isSubtype(clause, analyzer.removeSelf(selector))) clause
+              else if (heldBelow(selector, clause)) selector
+              else NF.makeIntersectionType(clause, selector))
+
+  // Whether the selector's type lies below the clause's and is one at which
+  // the code generator holds the clause's name (CodeGen.clauseNameType): that
+  // of a trait, an object, a type variable or self, the clause's own, or a
+  // tuple of them.  No method is called on a union, so a conditional's keeps
+  // the intersection, which has the clause's methods.
+  private def heldBelow(selector: Type, clause: Type): Boolean = (selector, clause) match {
+    case (STupleType(_, ss, None, _), STupleType(_, cs, None, _)) =>
+      ss.length > 1 && ss.length == cs.length && ss.zip(cs).forall { case (s, c) => heldBelow(s, c) }
+    case (_: TraitType | _: VarType | _: TraitSelfType, _) => isSubtype(selector, clause)
+    case _ => isSubtype(selector, clause) && isSubtype(clause, selector)
+  }
+
   def getBoundIdWithType(p : (PatternBinding, Type)): (Type, List[(Id, Type)]) = {
     val (pb, typ) = p
     pb match {
@@ -278,7 +298,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
         if (self.analyzer.excludes (tt, typ)==True) 
           signal (typ, "This typecase clause is unreachable: " + tt + " excludes the type of a field of the selector.")
-        (normalize(NF.makeIntersectionType(tt, typ)), List())
+        (met(tt, typ), List())
       case SNestedPattern(_, _, _, pat) => 
         val (t, idty_list) = getTypeAndIdTyList(pat, typ)
         // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
@@ -304,7 +324,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           }
           /* get types of all fields of the type "ty" corresponding to each pattern."*/
           val collected = ps.zipWithIndex.map(pbToPbTy(_, ty)).map(getBoundIdWithType)
-          (normalize(NF.makeIntersectionType(ty, expr_type)),
+          (met(ty, expr_type),
            collected.foldRight(List[(Id,Type)]()){ (pair, idty_list) => pair._2 ::: idty_list})
 
         case None => // tuple pattern
@@ -326,7 +346,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       }
     } else {
         val ty = tp.asInstanceOf[Type]
-        (normalize(NF.makeIntersectionType(ty, expr_type)), List())
+        (met(ty, expr_type), List())
       }
   }
 
@@ -679,7 +699,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         // its name denotes no value (objects.tex, "Object Declarations").
         case STraitType(_, name, Nil, _)
           if sargs.isEmpty && name.getText == id.getText &&
-             com.sun.fortress.compiler.NamingCzar.payloadObjectClass(ty) != null =>
+             com.sun.fortress.compiler.NamingCzar.payloadObjectClass(ty, current.ast.getName) != null =>
           signal(v, id.getText + " is a type of many values, not a value.")
           return expr
         case _ =>

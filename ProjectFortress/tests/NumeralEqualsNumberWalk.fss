@@ -3,6 +3,8 @@
 component NumeralEqualsNumberWalk
 export Executable
 
+strictly(a: Any, b: Any): Boolean = a SEQV b
+
 run(): () = do
     u0: NN32 = 0
     w0: NN64 = 0
@@ -31,6 +33,16 @@ run(): () = do
     c8: NN8 = 44
     assert(NOT (c8 = 300), "an NN8 and a numeral beyond it whose low bits it holds")
     assert(NOT (300 = c8), "a numeral beyond an NN8 and the NN8 of its low bits")
+    n7: ZZ64 = 7
+    assert(n7 SEQV 7, "a ZZ64 and a numeral are strictly equivalent")
+    assert(7 SEQV n7, "a numeral and a ZZ64 are strictly equivalent")
+    assert(f1 SEQV 0.1, "an RR32 and a numeral are strictly equivalent")
+    assert(strictly(n7, 7), "a ZZ64 and a numeral at a program's function over Any")
+    i7: ZZ32 = 7
+    k7: AnyIntegral = i7
+    assert(k7 SEQV 7, "a ZZ32 typed AnyIntegral and a numeral are strictly equivalent")
+    m7: AnyIntegral = 7
+    assert(m7 SEQV i7, "a numeral at AnyIntegral has its default ZZ32")
     println "PASS"
   end
 

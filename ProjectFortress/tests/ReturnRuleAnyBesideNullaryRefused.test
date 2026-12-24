@@ -1,0 +1,2 @@
+# A top-level function of no parameters beside one of one parameter of type Any is refused at load by the Return Type Rule, by walk and by the checker.
+load_exception_matches=(?s).*(Overloading of f.*fails the Return Type Rule|For f,\\s+the return type of .*should be a subtype of the\\s+return type of).*
