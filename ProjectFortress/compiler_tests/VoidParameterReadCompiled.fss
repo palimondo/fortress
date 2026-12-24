@@ -1,0 +1,35 @@
+(* A parameter of type () read in the body has the void value, compiled (types-vals-vars.tex, section "Special Types"). *)
+component VoidParameterReadCompiled
+export Executable
+
+isVoid(x: Any): Boolean =
+  typecase x of
+    () => true
+    else => false
+  end
+
+same(x: ()): Any = x
+
+later(x: ()): () -> Any = fn (): Any => x
+
+generic[\T\](x: ()): Any = x
+
+object Teller
+  same(x: ()): Any = x
+  generic[\T\](x: ()): Any = x
+end
+
+run(): () = do
+  assert(isVoid(same(())), "a function that answers its parameter of type ()")
+  assert(isVoid((later(()))()), "a parameter of type () that a function expression captures")
+  assert(isVoid(generic[\ZZ32\](())), "a generic function that answers its parameter of type ()")
+  assert(isVoid(Teller.same(())), "a dotted method that answers its parameter of type ()")
+  assert(isVoid(Teller.generic[\ZZ32\](())), "a generic dotted method that answers its parameter of type ()")
+  f = fn (x: ()): Any => x
+  assert(isVoid(f(())), "a function expression that answers its parameter of type ()")
+  local(x: ()): Any = x
+  assert(isVoid(local(())), "a local function that answers its parameter of type ()")
+  println("PASS")
+end
+
+end

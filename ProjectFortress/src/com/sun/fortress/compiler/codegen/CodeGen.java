@@ -4444,9 +4444,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
            type, which PARAMETERS spreads into the tuple's elements (Flatten). */
         TypeOrPattern lone = params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() ?
             params.get(0).getIdType().unwrap() : null;
-        if (lone instanceof Type && NodeUtil.isVoidType((Type) lone))
-            return paramsGen;
-        if (lone instanceof Type && NamingCzar.spreadsTuple((Type) lone, Flatten.Role.PARAMETERS)) {
+        if (lone instanceof Type && NodeUtil.isVoidType((Type) lone)) {
+            // A local holds the void value, for a body that reads the parameter.
+            VarCodeGen v = new VarCodeGen.LocalVar(params.get(0).getName(), (Type) lone, this);
+            addLocalVar(v);
+            paramsGen.add(v);
+            pushVoid();
+            v.assignValue(mv);
+        } else if (lone instanceof Type && NamingCzar.spreadsTuple((Type) lone, Flatten.Role.PARAMETERS)) {
             Param p0 = params.get(0);
             TupleType tuple_type = (TupleType) lone;
             List<Type> tuple_types = tuple_type.getElements();
