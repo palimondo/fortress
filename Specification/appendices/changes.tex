@@ -7897,7 +7897,14 @@ So a program's own function of two parameters of type \TYP{Any} that prints the
 numeral beside an \EXP{\mathbb{R}64} prints 7.0 for the 7.
 Departures: the interpreter, which has no static types, takes the type of the
 value that an argument typed \TYP{Any}, \TYP{Number} or a type parameter holds
-(row~1016 of the revival's gap ledger); the compiled type checker refuses as an ambiguous
+(row~1016 of the revival's gap ledger), and reads the numeral of a call of a
+function value by the parameter types of the function that the value holds, not
+by those of the arrow type that it is called at (the expected failure
+\nolinkurl{ProjectFortress/tests/XXXNumeralAtFunctionValueWalk.fss}); the compiled
+type checker refuses at an integer type a quotient of numerals whose value is
+whole, as \EXP{14/2}, and reads it beside an integer at its default (the expected
+failure \nolinkurl{XXXOneLibraryWholeQuotientAtInteger} of
+\nolinkurl{ProjectFortress/one_library_tests}); it refuses as an ambiguous
 coercion a call whose numeral stands beside a value that does not give it its
 type, where one declaration takes the numeral at \TYP{AnyIntegral} and another
 takes the call only by a coercion of the value (row~1277); and it refuses a

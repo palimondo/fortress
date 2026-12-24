@@ -1,0 +1,4 @@
+# Under the one library, a whole quotient of integer numerals is refused at an integer type, which the interpreter converts it into.
+tests=XXXOneLibraryWholeQuotientAtInteger
+compile
+compile_err_contains=Right-hand side has type QQ, but declared type is ZZ64.

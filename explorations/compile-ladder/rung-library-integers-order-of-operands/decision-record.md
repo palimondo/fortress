@@ -312,22 +312,55 @@ sign; and so does a number of \library\ whose static type is \TYP{Any},
 \TYP{Number} or a type parameter, beside another number of \library.
 ```
 
-### 2.11 `revival-generic-equals`, the effect: R-1541
+### 2.11 `revival-generic-equals`, the effect: a departure that is gone
 
 `Specification/appendices/changes.tex`
 
-Before, line 7984:
+Before, line 7979:
 
 ```tex
+Departures: at an operand whose static type is \TYP{Any}, \TYP{Number} or a type
+parameter the interpreter converts by the type of the value that it holds, where the compiled
+path, as the text says, converts nothing (row~1016 of the revival's gap ledger);
+and beside an operand of type \TYP{AnyIntegral}, or of a type parameter below
+\TYP{Integral}, the compiled path makes the 7 of \EXP{a = 7} a \EXP{\mathbb{Z}},
 where the coercion of \TYP{AnyIntegral} gives a \EXP{\mathbb{Z}32}, so that the
 answer is \VAR{false} for a \EXP{\mathbb{Z}32} of value 7 (row~1541).
 ```
 
-After, line 8023:
+After, line 8025:
 
 ```tex
-where the coercion of \TYP{AnyIntegral} gives a \EXP{\mathbb{Z}32} (row~1541),
-which \EXP{=} no longer shows, since it compares the two by value.
+Departure: at an operand whose static type is \TYP{Any}, \TYP{Number} or a type
+parameter the interpreter converts by the type of the value that it holds, where the compiled
+path, as the text says, converts nothing (row~1016 of the revival's gap ledger).
+```
+
+The coercion of `AnyIntegral` from a numeral now writes the type of its blocks, so the 7 is a `ZZ32` compiled too.
+
+### 2.12 `revival-numeral-beside`, the effect: two departures more
+
+`Specification/appendices/changes.tex`
+
+Before, line 7876, among the departures:
+
+```tex
+(row~1016 of the revival's gap ledger); the compiled type checker refuses as an ambiguous
+coercion a call whose numeral stands beside a value that does not give it its
+```
+
+After, line 7900:
+
+```tex
+(row~1016 of the revival's gap ledger), and reads the numeral of a call of a
+function value by the parameter types of the function that the value holds, not
+by those of the arrow type that it is called at (the expected failure
+\nolinkurl{ProjectFortress/tests/XXXNumeralAtFunctionValueWalk.fss}); the compiled
+type checker refuses at an integer type a quotient of numerals whose value is
+whole, as \EXP{14/2}, and reads it beside an integer at its default (the expected
+failure \nolinkurl{XXXOneLibraryWholeQuotientAtInteger} of
+\nolinkurl{ProjectFortress/one_library_tests}); it refuses as an ambiguous
+coercion a call whose numeral stands beside a value that does not give it its
 ```
 
 ## 3. The way back

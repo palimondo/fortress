@@ -391,6 +391,7 @@ tests/XXXInferUntypedLambdaResultWalk.fss	one
 tests/XXXInitializerCallReadsLaterMutableWalk.fss	one
 tests/XXXListMapPairFunctionWalk.fss	one
 tests/XXXNatSizeExclusionWalk.fss	one
+tests/XXXNumeralAtFunctionValueWalk.fss	one
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXNumeralTypeParameterWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one

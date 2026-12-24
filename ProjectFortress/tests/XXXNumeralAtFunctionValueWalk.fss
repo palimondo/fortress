@@ -1,0 +1,27 @@
+(* A numeral at a call of a function value converts by the parameter types of the arrow type that the value is called at, not by those of the function that it holds; conversions-coercions.tex, section "Principles of Coercion". *)
+component XXXNumeralAtFunctionValueWalk
+export Executable
+
+kind(x: Any): String =
+  typecase x of
+    ZZ32 => "zz32"
+    ZZ64 => "zz64"
+    else => "other"
+  end
+second(a: Any, b: Any): String = kind(b)
+parted[\A, B\](a: A, b: B): String = kind(b)
+
+atDeclared(f: (ZZ64, ZZ32) -> String, n: ZZ64): String = f(n, 7)
+atAny(f: (ZZ64, Any) -> String, n: ZZ64): String = f(n, 7)
+atOneType(f: (Any, Any) -> String, n: ZZ64): String = f(n, 7)
+
+run(): () = do
+    n: ZZ64 = 7
+    assert(atOneType(second, n), "zz64", "two parameters of type Any are of one type")
+    assert(atDeclared(second, n), "zz32", "a parameter of type ZZ32")
+    assert(atAny(second, n), "zz32", "a parameter of type Any beside one of type ZZ64")
+    assert(atOneType(parted[\Any, Any\], n), "zz64", "an instance of a generic function at an arrow type of two parameters of type Any")
+    println("PASS")
+  end
+
+end
