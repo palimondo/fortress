@@ -6509,8 +6509,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // for each parameter
         // 1) add field to the class
         // 2) add field along with initializer to list of instance fields to put in the constructor
-        // 3) add parameter to local scope of init method
-        // 4) add field to scope for use in methods
+        // 3) add field to scope for use in methods
+        // The init method's own scope holds the parameters already (initializeInitMethod).
         for (int i = 0; i < params.size(); i++) {
         	Param p = params.get(i);
         	
@@ -6539,10 +6539,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    		   	//2) add field with initializer as a refernce to the parameter
    		   	initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : vcg, ExprFactory.makeVarRef(id));
    		   	
-   		   	//3) add param to scope for init method only
-   		   	initCodeGen.addStaticVar(new VarCodeGen.ParamVar(id, paramType, initCodeGen));
-   		   	
-   		   	//4) add field to scope for method codegen
+   		   	//3) add field to scope for method codegen
    		   	addStaticVar(vcg);
         }   
         
@@ -6787,7 +6784,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 	                            init_sig,
 	                            null,
 	                            null);
-	   if (params.size() > 0 ) initCodeGen.addSelf();
+	   initCodeGen.mv.visitCode();
+	   if (params.size() > 0 ) {
+		   initCodeGen.addSelf();
+		   initCodeGen.addParams(params, Naming.NO_SELF);
+	   }
 	   return initCodeGen;
    }
    
@@ -6802,7 +6803,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     */
   private void instanceInitForObject(String superClass) {
   
-      mv.visitCode();
       mv.visitVarInsn(ALOAD, 0);
       mv.visitMethodInsn(INVOKESPECIAL, superClass, "<init>", Naming.voidToVoid);
        
