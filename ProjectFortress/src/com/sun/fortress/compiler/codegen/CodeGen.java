@@ -1626,7 +1626,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * one method compare equal whatever they name their static parameters, followed by the
      * bounds of those static parameters, Any left out, so that two declarations whose static
      * parameters have other bounds, which overload each other (P-45), compare unequal; null
-     * where f has a static parameter that is not a type.
+     * where f has a static parameter that is an operator.  The kinds of the static parameters
+     * need no place in it: the checker refuses a declaration that replaces another with a
+     * static parameter of another kind (OverloadingOracle.satisfiesPositionalRule).
      */
     private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {
         Span span = NodeUtil.getSpan(f.name());
@@ -1636,8 +1638,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (!sps.isEmpty()) {
             List<StaticArg> places = new ArrayList<StaticArg>();
             for (int i = 0; i < sps.size(); i++) {
-                if (!(sps.get(i).getKind() instanceof com.sun.fortress.nodes.KindType)) return null;
-                places.add(NodeFactory.makeTypeArg(NodeFactory.makeVarType(span, Naming.UP_INDEX + "place" + i)));
+                StaticParam sp = sps.get(i);
+                if (!(sp.getName() instanceof Id)) return null;
+                places.add(STypesUtil.staticParamToArg(NodeFactory.makeStaticParam(sp,
+                    NodeFactory.makeId(span, Naming.UP_INDEX + "place" + i), sp.getExtendsClause())));
             }
             StaticTypeReplacer byPlace = new StaticTypeReplacer(sps, places);
             t = byPlace.replaceIn(t);
