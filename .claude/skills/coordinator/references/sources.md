@@ -34,6 +34,7 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 ## references/delegating.md
 
+- "Which tier runs what", the scout or copy that fetches the curator's words takes `workbench.py`, in place of the transcripts' places, 2026-12-24. Settled by the coordinator.
 - Tiers and Fable: P-117, P-119; protocol 130-141; F-212. A line "Weigh a Fable review's ideas critically ... An Opus worker is enough for a check", written on 2026-10-13 from HELD 7 (17:16), generalized the curator's note on the record consolidation; on 2026-10-14 it moved to `record.md` (below).
 - A brief: P-108, P-110; protocol 79-83 and 141-149. Entries quoted under their numbers: `record-rule-draft.md`, Part 2, item 34; P-134; HELD 37. Length cap for an update: HELD 54 (decision 14). No second reader: HELD 55. No spend cap in a brief: P-105. The page's house style: HELD 46. The wait cap: F-204. `fortress-repo` loaded by itself: F-206.
 - Watching a run: P-105; `p1-cost.md`; check-ins: P-127, F-207. Headless sessions: F-205.
@@ -44,6 +45,7 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 ## references/batch.md
 
 - "While it runs", the first bullet, `run-status.sh`, 2026-12-24: the script existed, and no part named it. The curator, 08:53 UTC ("references/analysis.md", below).
+- "The landing", step 3, `batch-measures.py`, 2026-12-24: the same. Settled by the coordinator.
 - The standing go: P-121. The workflow in scope: P-135. The yardstick: P-122. Weighing each rule: P-114.
 - The base built once and seeded worktrees: P-104. The mission briefing: P-109. The skeptic: P-104, P-102's clause. The judge: P-118. No comparison and no baseline: P-103's clause.
 - The checker count and the distance: P-39 (cited), P-110, F-53's clause, F-111's clause, P-134. Masked differences and respelled lines: P-123's clause.
@@ -57,6 +59,7 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 ## references/record.md
 
+- "Reading and writing", `leads.py` and `quote.py`, and "INDEX and the gap ledger", the three scripts of `ledger-health-2026-10-22/`, 2026-12-24: tools that no part named ("references/analysis.md", below). Settled by the coordinator.
 - The form of an entry, the questions, the size and the curator's words: `record-rule-draft.md`, Part 2, "What an entry is" and items 5 to 32. The pass: items 43 to 52. Who reads which stage: items 33 to 38.
 - The tool, the reads and the checks: `record.py`'s header; `facts-extract.sh --help`; `record-store-review.md`, sections 2 and 3, which answer HELD 13 to 19 (2026-10-13 16:46 to 17:08).
 - A consolidation: `record-store-review.md`, section 4; HELD 23 (16:16), 45 (09:22), 47 (10:14), 48 (10:20).

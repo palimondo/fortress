@@ -52,6 +52,7 @@ To check your LaTeX, build the specification in a built tree, after the setup li
 - If `pdflatex` is missing, install the packages of the `PKGS` line of `explorations/experiment/setup.sh` with `apt-get update -qq && apt-get install -y`.
 - The build leaves only ignored files, its log among them, which can reach 400 MB. Remove them afterwards: `git clean -fXq -- Specification`.
 - In the main tree, commit the edit, then run `explorations/coordinator/tools/spec-pdf.sh <base build> <out.pdf>` instead, detached. The build above writes files under `SpecData/` and `Library/` that a gate there reads. The script builds the committed text in a tree of its own, and prints each wrong reference. `worktrees.md` says how to find a base build.
+- The web pages of the revised specification, `docs/specification/revival/`, are made from this LaTeX. To check that they can show your change, run `python3 explorations/coordinator/tools/spec-html/spec2html.py --try <chapter>`. It takes about 15 s, prints what it could not convert, and writes nothing under `docs/`. `--list` prints the chapters' names. Make the published pages again only if your brief asks for it: run the script without options, in the background, for about 3 minutes. Its `README.md` says how to check the pages.
 - Update `Specification/fortress.pdf` only if your brief asks for it: copy the PDF that you built over it.
 
 ## When the text and an implementation disagree

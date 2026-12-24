@@ -2450,3 +2450,10 @@ The ground of these changes is `explorations/reviews/specification-without-ledge
 - `records.md`, "Sentences of the specification made false": the places that still hold such sentences, by the same report, "The cases in doubt", items 1 to 7.
 - `records.md`, the bullet on `landing-check`: `ledger.py`, `specification_names`.
 - After the cold read of the same day, settled by the skill writer, in the passages above: Appendix I named, a defect recorded by `tests-writing.md` before its row is spoken of, the front matter under one name, the problems of `landing-check` as a list.
+
+## Tools that no part named, 2026-12-24
+
+The curator, 2026-12-24, 08:53 UTC: "these scripts weren't documented, they need to go to skills, as a script part of the skill". Which tools, and where: settled by the coordinator. Each was run once before it was named.
+
+- `compiler.md`, "Testing an edit here": `library-same.py`, `link-check.sh` and `huge-methods.py`, from their headers and `explorations/coordinator/tools/link-check/README.md`.
+- `specification.md`, "Building it": `spec2html.py`, from `explorations/coordinator/tools/spec-html/README.md`, "Running it".

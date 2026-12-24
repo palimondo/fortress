@@ -126,6 +126,8 @@ The review's commit goes with that push. Then run step 4.
 
    Have the reviewer count a span as `spend.py` from its start less `spend.py` from its end, over the same folders. A transcript then counts in the span where it last changed.
 
+   To measure the run alone, have the reviewer run `python3 explorations/coordinator/tools/batch-measures.py <run folder>...`. A run's folder is in the session's `subagents/workflows/`. Add the folders of earlier batches' runs to compare. The script prints the tokens written by role, each worker's builds, and the tokens that lapsed prompt caches and refused rungs cost.
+
    Have the reviewer report each decision site that a rung added for a thing that code elsewhere already decides. The reviewer puts each in its list for the batch after. Each is work that moves the decision into the place that already makes it. The compiled path then keeps one place for each decision, not special cases. A decision site is code that chooses one of these:
 
    - a value's representation, or a boxing;

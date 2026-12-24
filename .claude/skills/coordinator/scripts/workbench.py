@@ -16,7 +16,9 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
                                              written, cached, output. Of calls: the characters of their results, the tokens
                                              that these added to the context (measured for each answer, shared out by
                                              length), and the time that the calls took
-  workbench.py --hand 16e74bff --grep POSITIONS          what stood in that context by then: read, loaded, searched, given
+  workbench.py --hand 16e74bff --grep POSITIONS          what stood in that context by then: read, loaded, searched, given.
+                                             It can't see a file that a program opened by itself, so what it does not
+                                             list can still have been read
   workbench.py --rows 2026-12-22T08:01       the rows of the base, one JSON object a line, for a query of your own
   workbench.py --workers 2026-12-22          a row for each worker that ran then, whenever it started, with the
                                              call that launched it: over 100 rows for a busy day
