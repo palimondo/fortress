@@ -1,0 +1,33 @@
+(* A throw expression as an element of a tuple throws, compiled: its type BottomType is a subtype of every type (types-vals-vars.tex, section "Special Types"). *)
+component ThrowInTupleCompiled
+export Executable
+
+object Stop extends UncheckedException end
+
+caught(x: Any): Boolean = typecase x of
+    s: String => true
+    else => false
+  end
+
+pairFirst(p: (ZZ32, ZZ32), n: ZZ32): ZZ32 = n
+opr <| x: Any |>: ZZ32 = 5
+
+run(): () = do
+  k: ZZ32 = 2
+  s: Any = try (throw Stop, k) catch e Stop => "caught" end
+  assert(caught(s), "the first element")
+  t: Any = try (k, (k, throw Stop)) catch e Stop => "caught" end
+  assert(caught(t), "an element of a tuple in a tuple")
+  n: ZZ32 = try
+      p: (ZZ32, (ZZ32, ZZ32)) = (k, (throw Stop, k))
+      1
+    catch e Stop => 0 end
+  assert(n, 0, "a variable's value")
+  a: ZZ32 = try pairFirst(do (); ((throw Stop, k), k) end) catch e Stop => 0 end
+  assert(a, 0, "an argument that the call takes apart")
+  o: ZZ32 = try <| throw Stop, k |> catch e Stop => 0 end
+  assert(o, 0, "an operand")
+  println("PASS")
+end
+
+end
