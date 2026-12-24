@@ -1555,6 +1555,7 @@ public class Evaluator extends EvaluatorBase<FValue> {
             Expr obj = fld_sel.getObj();
             Id fld = fld_sel.getField();
             FValue fobj = receiver(obj);
+            if (holdsNoFunction(fobj, fld)) return forJuxtCommon(x);
             return juxtMemberSelection(x, fobj, fld, exprs);
 
         } else if (fcnExpr instanceof _RewriteFnRef) {
@@ -1598,6 +1599,13 @@ public class Evaluator extends EvaluatorBase<FValue> {
             // Less of a hack now.  -- David
             return forJuxtCommon(x);
         }
+    }
+
+    /** Whether fld is a field of fobj that holds a value other than a function. */
+    private static boolean holdsNoFunction(FValue fobj, Id fld) {
+        if (!(fobj instanceof FObject)) return false;
+        FValue held = ((FObject) fobj).getSelfEnv().getLeafValueNull(NodeUtil.nameString(fld));
+        return held != null && !(held instanceof Fcn);
     }
 
     /**

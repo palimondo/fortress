@@ -1,0 +1,25 @@
+(* A field that holds a function is applied in the methods of an object expression, its own field and one of the object around it (function-calls.tex, section "Function Calls"). *)
+component ObjectExpressionFieldAppliedWalk
+export Executable
+
+trait Mth
+  m(): ZZ32
+end
+
+object Holder
+  g: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 1
+  inner(): Mth = object extends Mth
+      m(): ZZ32 = g(5)
+    end
+end
+
+run(): () = do
+  o: Mth = object extends Mth
+      g: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 10
+      m(): ZZ32 = g(5)
+    end
+  assert(o.m(), 15, "a field of the object expression")
+  assert(Holder.inner().m(), 6, "a field of the object around it")
+end
+
+end

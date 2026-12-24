@@ -238,7 +238,8 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
     }
 
     /**
-     * Things that are arrow-typed (used to avoid method-invoking self fields)
+     * Things that are applied as they stand: functions, and fields whatever
+     * they hold (used to avoid method-invoking self fields)
      */
     private BASet<String> arrows;
 
@@ -1345,7 +1346,7 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
         for (Decl dd : defs) {
 
             if (dd instanceof VarDecl) {
-                //visited.add(tdod);
+                for (String s : NodeUtil.stringNames(dd)) arrows.add(s);
             } else {
                 String sdd = dd.stringName();
                 ArrowOrFunctional aof = dd.accept(IsAnArrowName.isAnArrowName);
@@ -1376,15 +1377,7 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
         if (params.isSome()) for (Param d : params.unwrap()) {
             String s = d.getName().getText();
             var_rewrites_put(s, new Member());
-            ArrowOrFunctional aof = d.accept(IsAnArrowName.isAnArrowName);
-            if (aof != ArrowOrFunctional.NEITHER) {
-                arrows.add(s);
-                if (aof == ArrowOrFunctional.FUNCTIONAL) {
-                    functionals.add(s);
-                    throw new Error("Don't think this can happen");
-
-                }
-            } else arrows.remove(s);
+            arrows.add(s);
         }
     }
 
