@@ -986,6 +986,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 tupleElementsBridge(from_name, from_sig,
                         (TupleType) ((TupleType) fromParamType).getElements().get(0),
                         receiverClass, mname, isObject ? INVOKEVIRTUAL : INVOKEINTERFACE, to_sig);
+            else if (narrowing && selfIndex == Naming.NO_SELF && to_params.size() == 1 &&
+                     fromParamType instanceof TupleType && !takesTupleBoxed(fromParamType) &&
+                     !(toParamType instanceof TupleType))
+                /* An override whose one parameter's type, as Any, holds the tuple of the
+                 * overridden method's parameters: the body takes that tuple as one value. */
+                tupleMakingBridge(from_name, from_sig, (TupleType) fromParamType,
+                        receiverClass, mname, isObject ? INVOKEVIRTUAL : INVOKEINTERFACE, to_sig);
             else
                 InstantiatingClassloader.forwardingMethod(cw, from_name, ACC_PUBLIC, 0,
                     receiverClass, mname, narrowing ? (isObject ? INVOKEVIRTUAL : INVOKEINTERFACE ): INVOKESTATIC,
@@ -1062,6 +1069,33 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String returned = Naming.sigRet(thisSig);
         if (!returned.equals(Naming.sigRet(fwdSig)) ||
             returned.startsWith(Naming.TUPLE_OX) || returned.startsWith(Naming.ARROW_OX))
+            InstantiatingClassloader.generalizedCastTo(bmv, returned);
+        bmv.visitInsn(ARETURN);
+        bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+        bmv.visitEnd();
+    }
+
+    /*
+     * The other way: an instance method thisName, of the signature thisSig whose parameters are
+     * the elements of a tuple of the type tuple, or none where tuple is the void type, that
+     * makes the tuple, calls fwdName of fwdClass on self with it as one value, and answers its
+     * result.
+     */
+    private void tupleMakingBridge(String thisName, String thisSig, TupleType tuple,
+                                   String fwdClass, String fwdName, int fwdOp, String fwdSig) {
+        MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, thisName, thisSig, null, null);
+        bmv.visitCode();
+        bmv.visitVarInsn(ALOAD, 0);
+        if (NodeUtil.isVoidType(tuple))
+            pushVoid(bmv);
+        else {
+            for (int i = 1; i <= Flatten.parameterCount(thisSig); i++)
+                bmv.visitVarInsn(ALOAD, i);
+            makeTupleOfSpecifiedType(bmv, tuple);
+        }
+        bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
+        String returned = Naming.sigRet(thisSig);
+        if (!returned.equals(Naming.sigRet(fwdSig)))
             InstantiatingClassloader.generalizedCastTo(bmv, returned);
         bmv.visitInsn(ARETURN);
         bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -1613,16 +1647,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     abstractMethod(elementsSig, mname);
                     continue;
                 }
-                MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, mname, elementsSig, null, null);
-                bmv.visitCode();
-                bmv.visitVarInsn(ALOAD, 0);
-                for (int i = 1; i <= Flatten.parameterCount(elementsSig); i++)
-                    bmv.visitVarInsn(ALOAD, i);
-                makeTupleOfSpecifiedType(bmv, tuple);
-                bmv.visitMethodInsn(op, receiverClass, mname, boxedSig);
-                bmv.visitInsn(ARETURN);
-                bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
-                bmv.visitEnd();
+                tupleMakingBridge(mname, elementsSig, tuple, receiverClass, mname, op, boxedSig);
             }
         }
         cw.endBridges();
@@ -8431,7 +8456,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     private void pushVoid() {
-        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressVoid, NamingCzar.make,
+        pushVoid(mv);
+    }
+
+    /* The same, in the method that m writes. */
+    private static void pushVoid(MethodVisitor m) {
+        m.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressVoid, NamingCzar.make,
                            Naming.makeMethodDesc("", NamingCzar.descFortressVoid));
     }
 
