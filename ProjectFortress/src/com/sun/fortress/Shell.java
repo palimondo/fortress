@@ -94,18 +94,9 @@ public final class Shell {
         return finalPhaseOrder;
     }
 
-    /** The switches of the analysis that are on. */
+    /** The switches of the analysis that are on for this command, and those that are set for this JVM. */
     public static String settings() {
-        CompileProperties p = compileProperties;
-        return on(p.macro, "macro") + on(getTypeChecking(), "check") + on(p.use_scala, "scala") + on(p.test_coercion, "testcoercion") +
-               on(p.objExpr_desugar, "objexpr") + on(p.getter_setter_desugar, "getset") +
-               on(getAssignmentDesugaring(), "assignment") + on(p.assignment_pre_desugar, "preassignment") +
-               on(p.extendsObject_pre_desugar, "extendsobject") + on(getCoercionDesugaring(), "coercion") +
-               on(getChainExprDesugaring(), "chainexpr") + on(p.compiled_expr_desugarer, "compiledexpr");
-    }
-
-    private static String on(boolean on, String name) {
-        return on ? " " + name : "";
+        return compileProperties.on() + ProjectProperties.switchesSet();
     }
 
     /**
@@ -1331,6 +1322,18 @@ public final class Shell {
         boolean coercion_desugar = ProjectProperties.getBoolean("fortress.compile.desugar.coercion",true); // run coercion desugaring or not
         boolean chainexpr_desugar = ProjectProperties.getBoolean("fortress.compile.desugar.chainexpr",true); // run chain expr desugaring or not
         boolean compiled_expr_desugarer = true;
+
+        /** The names of the switches that are on. */
+        String on() {
+            TreeSet<String> on = new TreeSet<String>();
+            try {
+                for (java.lang.reflect.Field f : CompileProperties.class.getDeclaredFields())
+                    if (f.getBoolean(this)) on.add(f.getName());
+            } catch (IllegalAccessException e) {
+                throw new Error(e);
+            }
+            return " " + String.join(" ", on);
+        }
     }
 
 }
