@@ -166,7 +166,7 @@ public abstract class BaseTask extends FortressExecutable {
      * so that joinOrRun would only run it in line: the same test, asked before the task is
      * made.  Where it holds, the code generator makes no task for the arm, and runs the arm
      * in line at its join, under a stand-in for its task (enterArmInLine), as joinOrRun runs
-     * an arm that was not forked (CodeGen.genParallelExprs).  The task is still made, and
+     * an arm that was not forked (CodeGen.forkBeside).  The task is still made, and
      * offered to forkIfProfitable, wherever a fork can pay, as the header says. */
     public static boolean armInLine() {
         return ForkJoinTask.inForkJoinPool() && !unsafeWorthSpawning() &&
