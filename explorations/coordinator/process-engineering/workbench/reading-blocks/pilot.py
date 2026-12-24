@@ -316,6 +316,12 @@ def rekey(a, x='1m', y='2m'):
         if i[0] == '+' and yes.get(i):
             top[B.bare(p['id'])] += 1
             out.append(dict(p, id='%s.%d' % (B.bare(p['id']), top[B.bare(p['id'])])))
+            for q in P:             # what answers a point answers the pieces that it was cut into; else each piece would seem open
+                if B.bare(q['id']) == B.bare(p['id']) and B.over(q['at'], p['at']) >= 0.8 * (p['at'][1] - p['at'][0]):
+                    for o in out:
+                        for link in I.LINKS:
+                            if any(t.get('id') == q['id'] for t in o.get(link, ())):
+                                o[link] = o[link] + [{'id': out[-1]['id']}]
     K.keep('marks-' + tag(a, 'keym'), [{k: v for k, v in p.items() if k not in ('closed_by', 'closed_how', 'ground')} for p in out], 'pilot.py, the key by the mended rules', 'conversation', ids)
     print('the mended key: %d points, before %d; decided again were %d acts, %d places, %d points' % (len(out), len(P), len(acts), len(tos), len(points)))
 
@@ -375,10 +381,10 @@ def later(a, go, x, y, key='key'):
     return '\n'.join(out)
 
 
-def score(a, n):
+def score(a, n, on=None):
     """A reading held against the key, on the stretches that it has read; what was read after the mending, against the mended key."""
     key = 'keym' if n not in ('1', '2') and there(a, 'keym') else 'key'
-    ids = records(dict(a, stretches=[x for x in a['readings'].get(n, {}).get('stretches', a['stretches']) if isinstance(x, str)]))
+    ids = on or records(dict(a, stretches=[x for x in a['readings'].get(n, {}).get('stretches', a['stretches']) if isinstance(x, str)]))
     X, T = Q.Marks(tag(a, n)), Q.Marks(tag(a, key))
     P, O = ([p for i, p in Z.points.items() if B.bare(i) in ids and not p.get('made')] for Z in (X, T))
     both = pairs(P, O)
@@ -414,6 +420,36 @@ def score(a, n):
     return '\n'.join(lines)
 
 
+def queries(a, n, on=None):
+    """What some queries give from a reading's marks and from the key's: found, missed, too many. The extras come from the key for both,
+    so that only the first go is measured."""
+    key = 'keym' if n not in ('1', '2') and there(a, 'keym') else 'key'
+    ids = on or records(dict(a, stretches=[x for x in a['readings'].get(n, {}).get('stretches', a['stretches']) if isinstance(x, str)]))
+    T = Q.Marks('%s+extras-%s.settled' % (tag(a, key), tag(a, key)))
+    X = Q.Marks(tag(a, n))
+    mine = lambda M: [p for i, p in M.points.items() if B.bare(i) in ids and not p.get('made')]
+    partner = {p['id']: o['id'] for p, o in pairs(mine(X), mine(T))}
+    for i, j in partner.items():
+        X.points[i]['more'] = [v for v in X.points[i]['more'] if v == I.DONE] + [v for v in T.points[j]['more'] if v != I.DONE]
+    ends = lambda M, p: {B.bare(t['id']) for t in p.get('to', ()) if t.get('id')}
+    of = lambda who, *acts: lambda M: {p['id'] for p in mine(M) if M.who(p['id']) == who and p['act'] in acts}
+    asks = {'1 open or put off': lambda M: {p['id'] for s, _, p, _ in M.owed() if B.bare(p['id']) in ids and s not in Q.FINISHED},
+            '1 all that can wait': lambda M: {p['id'] for s, _, p, _ in M.owed() if B.bare(p['id']) in ids},
+            '2 settled alone': of('coordinator', 'decide'),
+            '4 a yes with its offers': lambda M: {(p['id'], j) for p in mine(M) if M.who(p['id']) == 'curator' and p['act'] == 'accept' for j in {q['id'] for q in M.leads(p) if q['act'] in ('offer', 'suggest', 'question') and not q.get('made')}},
+            '6 found wrong by the curator': of('curator', 'reject'), '6 admitted': of('coordinator', 'retract'),
+            '9 offers and questions without a word of theirs': lambda M: {p['id'] for p in M.unanswered() if B.bare(p['id']) in ids},
+            '14 what the curator settled or wanted': of('curator', 'accept', 'reject', 'decide', 'request')}
+    out = []
+    for name, ask in asks.items():
+        if not any('to' in p for p in mine(X)) and name[0] in '149' and name[:2] != '14' and name != '1 all that can wait':
+            continue
+        have = {tuple(partner.get(i, i) for i in x) if isinstance(x, tuple) else partner.get(x, x) for x in ask(X)}
+        want = ask(T)
+        out.append('   %-48s in the key %3d, found %3d, missed %3d, too many %3d' % (name, len(want), len(have & want), len(want - have), len(have - want)))
+    return '\n'.join(out)
+
+
 def price(a):
     size = lambda n: sum(len(R.Share(what).text) for what in a['readings'][n].get('stretches', a['stretches']) if isinstance(what, str))
     out = []
@@ -428,6 +464,19 @@ def price(a):
             line += '; the whole conversation $%.0f' % (sum(float(x[10]) for x in on) * a['whole'] / size(n))
         out.append(line)
     return '\n'.join(out + ['together $%.2f of $%.2f, %d tokens' % (used(a), a['cap'], used(a, 5))])
+
+
+def again(a, key='keym', *readers):
+    """Two readers of the go "again" over the same points: the finds that they share, and those of one alone."""
+    M, out = Q.Marks(tag(a, key)), []
+    said = {r: {(x['id'], v, j) for p in W.everything()[0] for x in B.stored('again-%s.%s' % (tag(a, key), r), p) or () for v in ('restates', 'replaces') for j in x[v] if x['id'] in M.points and j in M.points} for r in readers}
+    for v in ('restates', 'replaces'):
+        for x, y in [(x, y) for n, x in enumerate(readers) for y in readers[n + 1:]]:
+            A, B_ = ({(i, j) for i, w, j in said[r] if w == v} for r in (x, y))
+            out.append('  %-10s %s %d, %s %d: the same point and place %d, %s; the same point %s' % (v, x, len(A), y, len(B_), len(A & B_), dice(len(A & B_), len(A) + len(B_)), dice(len({i for i, _ in A} & {i for i, _ in B_}), len({i for i, _ in A}) + len({i for i, _ in B_}))))
+        for i, j in sorted({(i, j) for r in readers for i, w, j in said[r] if w == v}):
+            out.append('      %s | %s %s: %s | %s %s: %s' % ('+'.join(r for r in readers if (i, v, j) in said[r]), i, M.points[i]['act'], M.points[i]['says'][:110], j, M.points[j]['act'], M.points[j]['says'][:110]))
+    return '\n'.join(out)
 
 
 def join(a, x, y, name):
@@ -475,9 +524,15 @@ def report(a):
             out.append('  %s: %s' % (what[:8], agree(a, '1m', '2m', {B.bare(r['id']) for r in W.stretch(what)[1]}).split('\n')[0]))
     if there(a, 'key'):
         out.append('\nAGAINST THE KEY')
-        for n in [*a['readings'], '1mand4', '7and9']:
-            if n not in ('judge', 'proof') and there(a, n):
+        for n in ('1', '2', '1m', '2m'):
+            if there(a, n):
                 out.append(score(a, n))
+        if there(a, 'keym') and there(a, '7'):
+            on = records(dict(a, stretches=a['readings']['7']['stretches']))
+            out.append('\nALL READINGS BY THE MENDED TEXT, on the two stretches that each has read')
+            for n in [*a['readings'], '1mand4', '7and9']:
+                if n not in ('1', '2', 'judge', 'proof') and there(a, n):
+                    out += [score(a, n, on), queries(a, n, on)]
         out.append('\nTHE LATER GOES')
         for key in ('key', 'keym'):
             for go in ('extras', 'claims', 'asked'):

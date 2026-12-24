@@ -45,6 +45,7 @@ class Marks:
                 for x in B.stored(lens, p) or ():
                     if x['id'] in self.points:
                         self.points[x['id']]['more'] += [y for y in x.get('more', ()) if y not in self.points[x['id']]['more']]
+                        self.points[x['id']].update({k: [{'id': i} for i in x[k]] for k in ('restates', 'replaces') if k in x})
                         self.points[x['id']].update({k: x[j] for j, k in (('ground', 'ground'), ('asked', 'asked'), ('by', 'closed_by'), ('how', 'closed_how')) if j in x})
         when = lambda x: (self.text[B.bare(x['id'])].ts, x.get('at') or [0])
         self.points = {p['id']: p for p in sorted(self.points.values(), key=when)}

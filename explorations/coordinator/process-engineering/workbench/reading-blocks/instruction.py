@@ -78,9 +78,7 @@ TO = '''
 - "-", if nothing did. That is rare: what stands in a reply goes back to the message that it replies to, and a further point of a message to the same line as its first, unless its words lead elsewhere.
 passage: the words there that the point goes back to, copied exactly, at most ten; where a point stands there, words of that point. For work, a few words of what was done. With "before", a few words to search for it. "" with "-" or if no words fit.
 **Further places,** each a list behind the passage: [name, line, passage]. Most points have none, but ask it of each:
-- ["to", ...]: a second thing that set it off, such as one yes to two offers, or finished work that was asked for and also promised.
-- ["restates", ...]: the place where the same speaker had already asked, wanted, offered or said just this, in whatever words. A question asked again because the answer missed it goes back "to" the answer and "restates" the first question.
-- ["replaces", ...]: the place of what no longer holds because of this, whoever had said, planned or ordered it: an old form, another order, a plan that is called off.
+- ["to", ...]: a second thing that set it off, such as one yes to two offers, finished work that was asked for and also promised, or a question that is asked again because the answer missed it, which goes back to that answer first.
 - ["retracts", ...], with every "retract" and with no other act: the speaker's own words or work that were wrong, for work its line, or "before". "to" is then what made them see it. It falls away only where something was left out and nothing was wrong.
 '''
 EPISODES = '''
@@ -92,7 +90,7 @@ KNOWN = '''The episodes so far keep their numbers; a new matter gets the next on
 '''
 EXTRAS = '''**How it is meant.** Any number of them, and only what the words say:
 - "conditional": the speaker does it, wants it or agrees only if something holds: "yes, unless it breaks the build". Only of something to be done. A time is no condition ("when the run ends"), and neither is "if you want, I can", since every offer waits for a yes.
-- "uncertain": the speaker isn't sure that it is right, or that they want it: "I guess", "by my estimate", "maybe". "I think" and "like" alone are no doubt.
+- "uncertain": the speaker says that they aren't sure of this very thing, that it is right or that they want it: "I guess", "by my estimate", "maybe", "I'm not really sure". "I think" and "like" alone are no doubt. A question isn't uncertain because its asker doesn't know the answer, and that something is still open, unsettled or not measured yet is a finding, no doubt.
 - "negative", only of the curator's: beside what the point does, its words say that the coordinator or a worker did or said something wrongly, needlessly or too slowly: "Why did you have to ask three times?" Anger that names no fault is none, and neither is a fault of a program. A reject says it already and doesn't get it.
 - "standing": it is to hold beyond this one time: a rule, a requirement, a measure to judge by: "ask me before you touch a second file", "the notes belong beside the text, not in it". Test: would a later change still have to obey it?
 - "deferred": the matter is put off, not now, later, it will come back: "hold that for now", "two questions will come to you", "that waits until the plan is there". Test: could it have been settled now, and is left for later instead? Work that is under way or stands next in a plan is not put off, nor is "I'll tell you when it's done".
@@ -145,11 +143,18 @@ Answer with one line for each number and nothing else, a JSON list: [number, nam
 4. "direct": the speaker looked, ran, read or counted. The words say so ("I've measured it", "all 24 cases passed"), or they give what only a look gives: a time, a count, a name in a file, what a run printed.
 5. "-": none of these.
 Answer with one line for each number and nothing else, a JSON list: [number, name].''',
-    'asked': '''Each point is something that the coordinator did, is doing or settled. "to" gives the words that set it off. Had the curator asked for this?
-- "asked": they had wanted it, agreed to it or chosen it, or it is simply how to do what they wanted.
-- "own": they had not. It comes from the coordinator alone, or goes beyond what they wanted, or settles something that they had not been shown.
-- "-": these words don't tell.
+    'asked': '''Each point is something that the coordinator did, is doing or settled. "to" gives the words that set it off, shortened. Could somebody point to words of the curator's that wanted, allowed or chose this?
+- "asked": yes. It is what they wanted, the plain way to do it, or its result.
+- "own": no. They had wanted something else, had only asked how something is, or had found a fault, and the coordinator added, launched, changed, put off or settled this by itself. A form, a name, a number or a rule that it chose where they had left that open is its own too.
 Answer with one line for each number and nothing else, a JSON list: [number, name].'''}
+AGAIN = '''Below stand points of a conversation between two people who revive a programming language, in the order in which they were said. ''' + WHO + ''' Each has a number, who speaks, what they do with it, and one sentence that says it.
+
+%s
+
+Find the points, from number %d on, that say again what was said before, or put something in its place. Go through them one by one and look back over the whole list, not only at the last few.
+- "restates": an earlier point of the same speaker is the same question, wish, order, complaint, offer or rule, in whatever words. Test: whoever has answered or done the one has answered or done the other. A point that goes on with the matter, asks for one more thing, or says how far it has come is none.
+- "replaces": an earlier point, of either speaker, no longer holds because of this one: another form, number, order, rule or plan stands in its place now, or it is called off. Test: whoever went by the earlier one would now do it wrongly. Work that carries the earlier one out or finishes it replaces nothing, nor does an admission that it was wrong.
+Take the latest earlier point that fits. Most points have neither. Answer with one line for each find and nothing else, a JSON list: [number, "restates" or "replaces", earlier number], and ["Z"] as the last line.'''
 TOPICS = '''Below stand subjects from the index of a long conversation about reviving a programming language, one a line: its number, the words, and in brackets what was said under it, once.
 
 %s

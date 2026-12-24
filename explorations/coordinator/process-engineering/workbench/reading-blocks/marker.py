@@ -10,7 +10,7 @@ got across, what a claim rests on, topics, and what closes an open point. The te
   marker.py ARGS.json --write READING...    the lenses again, from the answers that are there; no session is started
   marker.py ARGS.json --prompt READING [N]  the Nth prompt as the reader gets it, without a session
   marker.py ARGS.json --over GO TAG READER EFFORT       a later go over the points of the lens marks-TAG, by one reader:
-                                            extras, claims, asked, topics (of all TAGs joined by "+"), closings (needs topics)
+                                            extras, claims, asked, again, topics (of all TAGs joined by "+"), closings (needs topics)
 
 ARGS: {"out": the run's folder, outside the repository, "lanes": 8, "stretches": [ID..ID, ...], "readings": {"1": {"reader": "middle",
        "effort": "medium", "cut": "stretch", "limit": 160000}, ...}}
@@ -32,7 +32,8 @@ The lenses, a line for each:
                  {"id": message, "act": "none"} for a message of the curator's without a point, "unread" where the reader gave no line
   names-TAG      {"id", "at", "name"}
   episodes-TAG   {"id": its first point, "subject", "wanted", "came"}
-  extras-TAG.READER, claims-..., asked-..., closings-...: {"id": point, "more": [...]}, {"id", "ground"}, {"id", "asked"}, {"id", "how", "by"}
+  extras-TAG.READER, claims-..., asked-..., closings-...: {"id": point, "more": [...]}, {"id", "ground"}, {"id", "asked"}, {"id", "how", "by"},
+                 again-...: {"id", "restates": [points], "replaces": [points]}, in place of what the first go had set
 """
 import collections
 import concurrent.futures
@@ -502,6 +503,8 @@ def over(a, go, tag, reader, effort, only=None):
         return topics(a, S, role, [marks.Marks(t) for t in tags], tags, name)
     if go == 'closings':
         return closings(a, S, role, by, M, tag, name)
+    if go == 'again':
+        return again(S, role, by, M, tag, name)
     fits = {'extras': lambda p: True, 'claims': lambda p: p['act'] in ('inform', 'answer') and I.DONE not in p['more'], 'asked': lambda p: p['act'] in ('promise', 'accept', 'decide') or I.DONE in p['more']}[go]
     P = [p for i, p in M.points.items() if (not only or i in only) and not p.get('made') and fits(p) and (go == 'extras' or M.who(i) == 'coordinator')]
     names_of = {'extras': I.MEANT + I.ACROSS, 'claims': I.CLAIMS, 'asked': I.ASKED}[go]
@@ -588,6 +591,34 @@ def topics(a, S, role, readings, tags, name):
         with open(a['out'] + '/topics.json', 'w') as f:
             json.dump(got, f, ensure_ascii=False, indent=0)
         print('%d subjects in %d narrow topics under %d wide ones' % (len(L), len({tuple(x) for x in got.values()}), len({x[0] for x in got.values()})))
+
+
+def again(S, role, by, M, tag, name, own=150, before=100):
+    """Which points say an earlier one again, or take its place: asked over the sentences of a part's points, in order."""
+    parts = collections.defaultdict(list)
+    for i, p in M.points.items():
+        if not p.get('made') and p.get('says'):
+            parts[M.text[B.bare(i)].part].append(p)
+    groups = [(L[max(0, k - before):k + own], min(k, before)) for L in parts.values() for k in range(0, len(L), own)]
+
+    def checker(some, first):
+        def check(text):
+            got, bad = [], []
+            for x in lines_any(text):
+                if x == ['Z']:
+                    continue
+                n, m = (R.number(x[0]), R.number(x[2])) if len(x) == 3 else (None, None)
+                if not n or not m or not first < n <= len(some) or m >= n or x[1] not in ('restates', 'replaces'):
+                    bad.append('no line of the form [number, "restates" or "replaces", earlier number]: ' + json.dumps(x))
+                elif x[1] == 'replaces' or M.who(some[n - 1]['id']) == M.who(some[m - 1]['id']):          # what the other says is not said again
+                    got.append((n, x[1], m))
+            return got, bad + ['the last line ["Z"] is missing'] * ('"Z"' not in text)
+        return check
+    show = lambda n, p: '%d. %s, %s: %s' % (n, M.who(p['id']), '+'.join([p['act'], *[x for x in p['more'] if x == I.DONE]]), p['says'])
+    got = S.ask([Job('again:%d' % k, role, I.AGAIN % ('\n'.join(show(n, p) for n, p in enumerate(g, 1)), first + 1), checker(g, first)) for k, (g, first) in enumerate(groups)])
+    lines = [{'id': p['id'], **{v: [g[m - 1]['id'] for n, w, m in x if g[n - 1] is p and w == v] for v in ('restates', 'replaces')}} for (g, first), x in zip(groups, got) if x is not None for p in g[first:]]
+    keep(name, lines, by, 'marks-' + tag)
+    print('%s: %d points, %d say one again, %d take the place of one' % (name, len(lines), sum(bool(x['restates']) for x in lines), sum(bool(x['replaces']) for x in lines)))
 
 
 def closings(a, S, role, by, M, tag, name):
