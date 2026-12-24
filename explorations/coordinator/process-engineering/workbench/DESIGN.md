@@ -8,7 +8,7 @@
 
 1. **Raw transcripts.** Live under `~/.claude/projects/`, backed up on the branches `transcripts-blinded` and `transcripts`. 165 of the 406 sessions lie in folders of other worktrees and scratch (m).
 2. **The base**, in `workbench/` on the backup branch. The coordinator skill's `scripts/workbench.py` makes it from the backup, never from the live files. It holds:
-   - the conversation, one file for each context, as rows and as readable text;
+   - the conversation, one file for each context, as rows and as a page for a person;
    - a row for each answer of the model, each tool call, and each thing that the harness put in;
    - a row for each worker with its sums;
    - `sessions.json`, below.
@@ -16,7 +16,7 @@
 
 Topics and connections are marks. They need no fourth layer.
 
-**No derived number is stored** (W-8). A script works out how full the context was, what a stretch cost, how many turns until something. The stored text is a print of the rows. It shows no model, effort or size of the context.
+**No derived number is stored** (W-8). A script works out how full the context was, what a stretch cost, how many turns until something. The page is a print of the rows, in Markdown, since GitHub does not wrap plain text on a phone. A link to `<page>.md#ID` opens at one message (W-24). It shows no model, effort or size of the context.
 
 **A context is named by the id of the record that opened it** (W-1). The file's name puts the time in front, for the order. A mark names the id, never the file.
 
@@ -35,10 +35,10 @@ The letters are those of `STUDIES.md`.
 | **T** context and tokens of a moment | Yes, computed |
 | **K** the coordinator's calls | Yes, with the command as sent |
 | **W** a worker's totals and times | Yes: 5,620 rows, 2.4 MB. A normal pass takes 1.4 seconds with them, by the builder's measure |
-| **B** briefs and reports | Later: `--brief` and `--report`, from the raw transcript |
-| **w** calls inside a worker (W-18) | Later: the same rows made on demand, for a worker or a run |
-| **J** which run is which batch (W-20) | Now, as the first file of marks |
-| **G** a skill or the record at a moment (W-19) | Later: `--file-at PATH TIME`, from git. It can't see uncommitted edits |
+| **B** briefs and reports | Yes: `--brief` and `--report`, from the raw transcript |
+| **w** calls inside a worker (W-18) | Yes, on demand: `--inside`, for a worker or a run |
+| **J** which run is which batch (W-20) | Yes, as marks: `batches/marks.jsonl` |
+| **G** a skill or the record at a moment (W-19) | Yes: `--file-at PATH TIME`, from git. It can't see uncommitted edits |
 | **G** who made a commit (W-20) | Later: joined by the time and the subject in the command |
 | **M** judgements | Section 5 |
 
@@ -66,7 +66,7 @@ Most reading goes through the shell. In the live session (m), 365 calls used Rea
 
 **The saved results matter.** Above 30,000 characters the model sees about 2,000 and a path. That happened 48 times in the live session, 36 of them on the record (m). At the boot of 06:36 today, three commands that should print the decisions showed only their beginnings, and the coordinator then read them with Read. Without the cut, the base would say that they were in the context. A later call that names the saved path belongs to the first one.
 
-**A script then works out**, for a piece named by an entry's number, or by a file and words:
+`--hand ID` lists what stood in the context by then. **The rest of the table is still to be built**, for a piece named by an entry's number, or by a file and words:
 
 | How near | From |
 |---|---|
@@ -107,13 +107,15 @@ The step runs as a process of its own, after the backup's push, with a limit of 
 
 ## 8. The first version
 
+Built on the branch `wip/transcript-tool`. Only the step of section 7 is not armed.
+
 1. The base of section 1, with sixteen digits.
 2. The commands: print, `--raw`, `--at`, the sums, the blind share, and `--check MARKS`.
 3. `--check` refuses a `ref` that does not resolve, `words` that do not stand there, two marks with one id, and a missing `made`, `by` or `brief`.
 4. The numbers of section 3 as a test.
 5. The step of section 7.
-6. The first file of marks, `batches/marks.jsonl` in this folder: kind `name`, 75 runs of batches and 38 landings, by script from `reviews/workflow-redesign-2026-12-23/evidence/05/batches.tsv` and `08/runs-added.tsv`.
-7. The skills' pointers to the script: `coordinator` in `references/analysis.md`, "Finding out what happened", and `references/delegating.md`, its lines on scouts and transcripts; `cloud-container` in `references/container-loss.md`, "Reading another session's transcript". The skill writer changes them.
+6. The first file of marks, `batches/marks.jsonl` in this folder: kind `name`, 75 runs of batches and 38 landings, by `make.py` beside it. The two runs of climb batch 44 are not in its sources, and have no mark yet.
+7. The skills' pointers to the script: `coordinator` in `references/analysis.md`, "Finding out what happened", and `references/delegating.md`, its lines on scouts and transcripts; `cloud-container` in `references/container-loss.md`, "Reading another session's transcript".
 
 ## 9. What can't be changed later
 
@@ -125,7 +127,7 @@ The step runs as a process of its own, after the backup's push, with a limit of 
 
 ## 10. What can wait
 
-- The commands marked "later" in section 2, and the script of section 4. All 12.8 GB took 204 seconds (m), so one run is quick.
+- The table of section 4, and who made a commit.
 - Episodes and topics, after the first two studies. The questions of `QUESTIONS.md` test them.
 - The marks that exist: 798 ties of message to text, the light boot's labels, 45 topics, 107 findings.
 - A second coordinating session (W-31): its files carry its own name, and the script takes a list of branches.
