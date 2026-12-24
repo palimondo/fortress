@@ -19,9 +19,9 @@ The worker ran them in the other order; the suite shuffles its files by the cloc
 
 **4. A second row for one gap.** NEW-E-3, that `fortress api` writes `run`, is R-1227. The row is out, and R-1227 has its whole new line in `record.md`, with the refusal that step 1 adds.
 
-**5. A defect found, older than the batch:** a component cannot export a compound api, or an api and its constituent, where a signature or a header names a type of the api: `held(x: ZZ32): Held` is 'missing' in one of the two, since the check compares the names of the apis. So of the section's valid case "one contains the other", only such programs compile as name none of the api's types; the worker's three tests are of that kind. Row NEW-E-4, test `XXXExportWholeOwnType.test`, an expected failure; with the type taken out of the signature for one run it was red, 'Saw wrong failure'. Its repair is a change of its own: every comparison of a name in the check would need to know the exported apis.
+**5. A defect found, older than the batch:** a component cannot export a compound api, or an api and its constituent, where a signature or a header names a type of the api: `held(x: ZZ32): Held` is 'missing' in one of the two, since the check compares the names of the apis. So of the section's valid case "one contains the other", only such programs compile as name none of the api's types; the worker's three tests are of that kind. Row R-1734, test `XXXExportWholeOwnType.test`, an expected failure; with the type taken out of the signature for one run it was red, 'Saw wrong failure'. Its repair is a change of its own: every comparison of a name in the check would need to know the exported apis.
 
-**6. The order of bounds.** Step 3 leaves the constraints of a function's clause in any order, but not the types within one: `where { T extends { M2, M1 } }` for `{ M1, M2 }` compiled on the base and is refused now. A static parameter's own bounds have always been compared so. It is the list compared by place of NEW-E-2, and that row now says so.
+**6. The order of bounds.** Step 3 leaves the constraints of a function's clause in any order, but not the types within one: `where { T extends { M2, M1 } }` for `{ M1, M2 }` compiled on the base and is refused now. A static parameter's own bounds have always been compared so. It is the list compared by place of R-1733, and that row now says so.
 
 The failing run of the three tests, on the worker's build, before my edit was built:
 
@@ -76,4 +76,4 @@ Walk makes no such check (R-841), so there is nothing to compare but finding 1.
 
 ## Left open
 
-The worker's four settled fixes stand as he gives them, the first of them as R-1227's: the api tool; the order of the types in a header (NEW-E-2); an alias in the clause of a method or of an extends entry (NEW-E-1); the rule on one definition, which only a draft note states. A fifth is NEW-E-4.
+The worker's four settled fixes stand as he gives them, the first of them as R-1227's: the api tool; the order of the types in a header (R-1733); an alias in the clause of a method or of an extends entry (R-1732); the rule on one definition, which only a draft note states. A fifth is R-1734.

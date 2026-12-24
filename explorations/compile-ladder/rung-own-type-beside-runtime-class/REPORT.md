@@ -119,13 +119,13 @@ The tables are equal, and the two `run.txt` files are equal after each tree's pa
 
 1. **A type without an api in its name is one of the compiled component.** Not taken: an own type marked where it is made, and a list of names; the first is a second record of what the api says, the second is against P-190.
 2. **The refusal reaches every variable of a `where` clause,** of traits, objects and functions. Not taken: the size variables of a trait's clause alone, which leaves `f[\nat n\](...) where [\nat n\]` accepted against the same sentences.
-3. **The names go into `_declared`, not into the type environment.** In the environment, a size variable written as a type, `m(x: q)`, would be answered as a type variable, and the clear refusal of today, 'q is undefined.', would be lost: that is what a size parameter gets (NEW-M-2).
+3. **The names go into `_declared`, not into the type environment.** In the environment, a size variable written as a type, `m(x: q)`, would be answered as a type variable, and the clear refusal of today, 'q is undefined.', would be lost: that is what a size parameter gets (R-1730).
 4. **The move of `checkForShadowingType` is not made** (above).
 
 ## Defects found
 
 - **NEW-M-1:** the checker refuses a program's own type that has the name of a library's type, left out of the import, where both declare a coercion from one type. `compiler_tests/XXXOwnTypeCoercionBesideLibrarys`. Its first run: 'Saw expected failure'; with a coercion from `Boolean` in its place, one run, the program compiles and the test is red, 'Saw wrong failure. compile'. It is the first `XXX` test of this rung. Mended since (`SKEPTIC.md`, "Finding 2"): the test is now the plain `compiler_tests/OwnTypeCoercionBesideLibrarys`.
-- **NEW-M-2:** a size parameter written where a type stands is accepted, or stops the compiler with a ClassCastException. `tests/XXXSizeParameterAsTypeRefused`, 'Saw expected failure: loaded and ran, not refused at load'.
+- **R-1730:** a size parameter written where a type stands is accepted, or stops the compiler with a ClassCastException. `tests/XXXSizeParameterAsTypeRefused`, 'Saw expected failure: loaded and ran, not refused at load'.
 
 ## Points to report
 

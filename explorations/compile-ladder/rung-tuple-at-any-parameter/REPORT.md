@@ -110,21 +110,21 @@ No whole suite and no demo ran, and neither the count nor the distance: the chan
 
 1. **The parameter's type decides the form, at the one place where a call puts its argument on the stack.** Not taken: a case for `Any` beside the spreading by the argument's type, which leaves `Index` wrong; and `pushTupleBoxed` at each caller, as `callTakesTupleBoxed` does for a type parameter, which would ask the question in five places. What decided it: the callee's descriptor is made from that type.
 2. **The value of type `()` at a parameter of type `()` is dropped in the same change.** It is the same fault in the same lines, though the section does not name it. Not taken: a row and an expected failure for it.
-3. **A parameter of type `()` that the body reads (NEW-P-3) is recorded and not mended.** It lies in the callee, `addParams`, and its repair changes the class of every function of a lone `()`. The section does not ask for it.
+3. **A parameter of type `()` that the body reads (R-1706) is recorded and not mended.** It lies in the callee, `addParams`, and its repair changes the class of every function of a lone `()`. The section does not ask for it.
 4. **R-1310 stays.** `either(q)` for `q: (Any, Any)` beside `either(a: ZZ32, b: ZZ32)` got the pair's last element on the base; it now runs the declaration at `Any` with the whole pair, where walk runs the one of two numbers. That is R-1310's gap, a call that never reaches a declaration of another number of parameters.
-5. **R-1558 stays walk's row, and the checker's half gets a row of its own,** NEW-P-2, as R-1509 and R-1510 divide the same rule for varargs. The code generator's stop had hidden it.
+5. **R-1558 stays walk's row, and the checker's half gets a row of its own,** R-1705, as R-1509 and R-1510 divide the same rule for varargs. The code generator's stop had hidden it.
 
 ## Defects found
 
 | defect | home |
 |---|---|
-| under walk, `c.x := ()` from outside the object leaves the field as it was | NEW-P-1, `tests/XXXFieldAssignedVoidWalk.fss` |
-| the compiled checker does not let two numerals reach a pair, or two parameters, of `NN32` beside a parameter of type `Any` | NEW-P-2, `compiler_tests/XXXNumeralPairBesideAnyCompiled.test` |
-| compiled, a parameter of type `()` read in the body dies, 'NoClassDefFoundError' | NEW-P-3, `compiler_tests/XXXVoidParameterReadCompiled.test` |
-| a `throw` as a tuple's element stops the compile | NEW-P-4, `compiler_tests/XXXThrowInTupleCompiled.test` |
-| compiled, a function over `Any` dies where it is passed at the type of a function of two parameters or of a pair | NEW-P-5, `compiler_tests/XXXFunctionOverAnyAtPairArrowCompiled.test` |
-| compiled, an object whose one value parameter has the type `()` dies when it is constructed | NEW-P-6, `compiler_tests/XXXObjectVoidValueParameterCompiled.test` |
-| compiled, a method with static parameters of its own and one parameter `()` dies at the call | NEW-P-7, `compiler_tests/XXXGenericMethodVoidParameterCompiled.test` |
+| under walk, `c.x := ()` from outside the object leaves the field as it was | R-1704, `tests/XXXFieldAssignedVoidWalk.fss` |
+| the compiled checker does not let two numerals reach a pair, or two parameters, of `NN32` beside a parameter of type `Any` | R-1705, `compiler_tests/XXXNumeralPairBesideAnyCompiled.test` |
+| compiled, a parameter of type `()` read in the body dies, 'NoClassDefFoundError' | R-1706, `compiler_tests/XXXVoidParameterReadCompiled.test` |
+| a `throw` as a tuple's element stops the compile | R-1707, `compiler_tests/XXXThrowInTupleCompiled.test` |
+| compiled, a function over `Any` dies where it is passed at the type of a function of two parameters or of a pair | R-1708, `compiler_tests/XXXFunctionOverAnyAtPairArrowCompiled.test` |
+| compiled, an object whose one value parameter has the type `()` dies when it is constructed | R-1709, `compiler_tests/XXXObjectVoidValueParameterCompiled.test` |
+| compiled, a method with static parameters of its own and one parameter `()` dies at the call | R-1710, `compiler_tests/XXXGenericMethodVoidParameterCompiled.test` |
 
 `XXXFieldAssignedVoidWalk` was shown to work through `harness-one.sh`: as it is, 'OK Saw expected exception'; with the assignment moved into a method of the object, for one run, 'Missing expected failure'.
 

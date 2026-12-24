@@ -115,7 +115,7 @@ No program can see it. With the level on, `fortress compile -debug codegen 2 Rai
 
 ## Defects found
 
-- **NEW-K-1:** walk refuses `mk[\()\]()` for `mk[\T\]()` beside `mk[\T\](x: T)`, and so the library's `array1[\(), 2\]()`. The compiled path runs it on both libraries. It is as old as the base. Test: `tests/XXXGenericNullaryBesideOneAtVoid.fss`. Shown through `harness-one.sh`: as it is, 'OK Saw expected exception'; with the failing call taken out, 'Missing expected failure', red. It runs compiled, so it stands in step 7's list.
+- **R-1738:** walk refuses `mk[\()\]()` for `mk[\T\]()` beside `mk[\T\](x: T)`, and so the library's `array1[\(), 2\]()`. The compiled path runs it on both libraries. It is as old as the base. Test: `tests/XXXGenericNullaryBesideOneAtVoid.fss`. Shown through `harness-one.sh`: as it is, 'OK Saw expected exception'; with the failing call taken out, 'Missing expected failure', red. It runs compiled, so it stands in step 7's list.
 - Read, and no run shows it: `RTHelpers.getRTTIclass` and `RTHelpers.loadClosureClass` print a `ClassNotFoundException` and then throw an error of their own without it as the cause (`runtimeSystem/RTHelpers.java:49-54`, `:161-177`). The first error is on the error output, so nothing is lost there.
 
 ## Sentences of the specification made false

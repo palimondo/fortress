@@ -8,7 +8,7 @@ All four steps are in, each a commit of its own; the code is `ProjectFortress/sr
 | 2, one api's errors in another's | R-1606 | `cb2a5ca938` |
 | 3, a method's where clause | R-1656 | `f260cc272e` |
 | 4, an extends entry's where clause | R-1657 | `cb1150508b` |
-| a defect found, its expected failure | NEW-E-2 | `32d172669a` |
+| a defect found, its expected failure | R-1733 | `32d172669a` |
 
 ## Step 1: one definition that satisfies two declarations
 
@@ -105,12 +105,12 @@ Machine: 4 processors, Intel Xeon at 2.10 GHz, family 6, model 207, up since 202
 - **The nested constituents are added in the check.** Not taken: `ExportExpander` adds them for every phase, which would change what a component is taken to export; no such need was seen.
 - **A function's where clause is compared like a method's.** Not taken: the method's alone, in the row's words. The text's parameter type decides.
 - **The constraints of a function or a concrete method in any order.** Not taken: the trait's strict order for all, which would refuse valid programs that compile today; and no order for the trait, which would change what 42d decided for the header.
-- **A type alias in a method's clause is not compared** (NEW-E-1). Not taken: keeping the alias in the tree, as 42d does for a trait's own clause. More than twenty places read a function's clause, and a conditional extension is known by a clause that holds only `extends` constraints (`staticenv/KindEnv.scala:256`), so it is a change of its own.
+- **A type alias in a method's clause is not compared** (R-1732). Not taken: keeping the alias in the tree, as 42d does for a trait's own clause. More than twenty places read a function's clause, and a conditional extension is known by a clause that holds only `extends` constraints (`staticenv/KindEnv.scala:256`), so it is a change of its own.
 
 ## Defects found
 
-- NEW-E-1: a type alias in the where clause of a method or of an extends entry is not compared. No gated test can hold a refusal that is missing; the probe is in the row.
-- NEW-E-2: a header whose extends, excludes or comprises clause lists its types in another order is refused, which the footnote at `source-code.tex:394-399` allows. Test: `compiler_tests/XXXExportHeaderOrder.test`.
+- R-1732: a type alias in the where clause of a method or of an extends entry is not compared. No gated test can hold a refusal that is missing; the probe is in the row.
+- R-1733: a header whose extends, excludes or comprises clause lists its types in another order is refused, which the footnote at `source-code.tex:394-399` allows. Test: `compiler_tests/XXXExportHeaderOrder.test`.
 - R-1227, a row since 2 December (first written here as a new row, NEW-E-3): `fortress api` writes the definitions that another exported api declares, as `run`, into the api. Step 1 now refuses such a component, which compiled before. The Working Draft's text left them out: "that are not declared in other APIs exported by C" (`Specification-1.0-frozen/preliminaries/overview.tex:449-452`). The revised text describes the tool as it was. The tool is what is wrong; its repair is in `ApiMaker.java`, with the sentence of `Specification/preliminaries/overview.tex`, "Automatic Generation of APIs", and the entry `revival-environment` of Appendix I.
 
 ## Sentences of the specification made false
@@ -119,4 +119,4 @@ None. `grep -rn '1605\|1606\|1656\|1657' Specification --include=*.tex` prints n
 
 ## For FACTS, the ledger, the revival's changes
 
-In `record.md` beside this file, the new rows in `new-rows.md`.
+F-612 and the entry on one definition for two apis in FACTS; the rows R-1732, R-1733 and R-1734.

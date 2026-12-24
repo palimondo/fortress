@@ -61,9 +61,9 @@ After the last edit of code, the same tests with the three new expected failures
 
 **What step 5 changes in the messages: the number in a made-up name, and nothing else.** All 563 `XXX` tests of the prelude's four folders that compile or type check, and the 20 of `one_library_tests/`, were run on one build with the repeat (`junit -debug checker`) and without, and the texts compared test by test. One differs: `XXXOpenTypeEscapeChecker` says `Box[\E#7\]`, where the repeat made it `Box[\E#15\]`. No message is signalled by the repeat. The same tests on the base's code give the same texts as the change, but for that one, the two new lines of `NumeralJoinBeyondRange`, and the order of two files in `Compiled7.e`, which goes by the tree's path.
 
-**The refusal of `(n, 7)` beside `(7, n)` for a `ZZ64` n breaks no sentence.** The sentence on branches speaks of numerals: "numerals there take the narrowest default that holds them all" (`Specification/basic/inference.tex:389-391` on the base). By it each 7 is a `ZZ32`, so the branches are a `(ZZ64, ZZ32)` and a `(ZZ32, ZZ64)`. The type of an `if` is the union of the two (`Specification/basic/expressions/if.tex:66-67`), and no sentence says how two names bind to a union of tuple types. Two typed pairs of those types are refused in the same way, with no numeral in sight (`programs/TypedTuplesUnlike.fss`). That the single `if c then n else 7 end` is a `ZZ64` is the checker's rule for a join, which no sentence states either. The interpreter runs both, so the difference between the paths is recorded as NEW-A-4, contested.
+**The refusal of `(n, 7)` beside `(7, n)` for a `ZZ64` n breaks no sentence.** The sentence on branches speaks of numerals: "numerals there take the narrowest default that holds them all" (`Specification/basic/inference.tex:389-391` on the base). By it each 7 is a `ZZ32`, so the branches are a `(ZZ64, ZZ32)` and a `(ZZ32, ZZ64)`. The type of an `if` is the union of the two (`Specification/basic/expressions/if.tex:66-67`), and no sentence says how two names bind to a union of tuple types. Two typed pairs of those types are refused in the same way, with no numeral in sight (`programs/TypedTuplesUnlike.fss`). That the single `if c then n else 7 end` is a `ZZ64` is the checker's rule for a join, which no sentence states either. The interpreter runs both, so the difference between the paths is recorded as R-1713, contested.
 
-**But the refusal of `(1, 2)` beside `(3000000000, 4)` breaks that sentence:** all four are numerals. It is new, NEW-A-1, with `XXXNumeralTupleUnlikeDefaults.test`.
+**But the refusal of `(1, 2)` beside `(3000000000, 4)` breaks that sentence:** all four are numerals. It is new, R-1701, with `XXXNumeralTupleUnlikeDefaults.test`.
 
 ## 4. The specification
 
@@ -74,26 +74,26 @@ Sentences that the change makes false: none. `grep` of the closed rows in `Speci
 ## 5. Decisions
 
 1. **Step 2 takes a tuple that is a call's value beside a tuple of numerals.** Not taken: the patch as filed, which asks that every result be written as a tuple. Decided by the sentence that this rung writes: the numerals of `(1, 2)` are at their defaults, so both results are a `(ZZ32, ZZ32)`.
-2. **Step 2 does not let unlike defaults meet position by position.** Not taken: `numeralDefault` for each position. The section keeps `(n, 7)` out, and a general meeting would let a pair with an `RR64` and a numeral through, which dies (R-1694). NEW-A-1 records what stays.
+2. **Step 2 does not let unlike defaults meet position by position.** Not taken: `numeralDefault` for each position. The section keeps `(n, 7)` out, and a general meeting would let a pair with an `RR64` and a numeral through, which dies (R-1694). R-1701 records what stays.
 3. **Step 4 refuses the mark in an api too.** Not taken: the component alone, which leaves a client to compile until the component of the api is compiled.
-4. **Step 4 leaves a function's and a method's own parameter alone.** The mark does nothing there. NEW-A-3 records it.
+4. **Step 4 leaves a function's and a method's own parameter alone.** The mark does nothing there. R-1712 records it.
 5. **Step 6 leaves the intersection where the clause's type lies above the selector's.** By the same property the variable's type is the selector's there. Rung G works on that clause's name (R-1067) from the type that the checker gives today, and the record says that this step does not change it. R-559 says what is left.
-6. **R-340 closes, and its one shape that still crashes becomes NEW-A-2.** I ran the shapes that the row names and nobody had run since: an `if` at an overloaded method's parameter, a size in a clause at `ZZ32`, and a `ZZ32` function's `try` with a numeral in its `catch` run. A size in a clause at a declared `ZZ64` crashes. The cause is another one, the coercion of a union, and it takes a new clause form with an `else` in the desugarer: not this rung's.
+6. **R-340 closes, and its one shape that still crashes becomes R-1711.** I ran the shapes that the row names and nobody had run since: an `if` at an overloaded method's parameter, a size in a clause at `ZZ32`, and a `ZZ32` function's `try` with a numeral in its `catch` run. A size in a clause at a declared `ZZ64` crashes. The cause is another one, the coercion of a union, and it takes a new clause form with an `else` in the desugarer: not this rung's.
 
 ## 6. For the gather and the gate
 
 - The count stage's tool keeps a copy of `StaticChecker.java`, and this rung changes the tracked file: the table's last line says `#shadow STALE`. The count itself is right, since the copy compiles and checks as before. To refresh it: in `explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java:327-328` write `if (Shell.getCompiledExprDesugaring()) {` and `VarianceChecker.run((CompilationUnit) result.ast())`, and set `STOCK_SHA` of `run.sh:79` to the merged file's.
 - Test files that are gone: `compiler_tests/XXXTupleClauseSpreadRungG.fss` and `.test`; `TupleClauseSpreadRungG.test` holds their assertion.
 - `explorations/compile-ladder/gate/suite-compiled.tsv` gains four programs of `ProjectFortress/tests/`: `MethodStaticArgCases`, `StringMembersPromisedWalk`, `TypecaseUndefinedArmWalk`, `TypecaseUndefinedNameInArmTypeWalk`. I tried the 58 unlisted programs with a `typecase` or a `label` under the one library. These four pass, and they pass on the base too, so no change of this rung is behind them.
-- The numbers NEW-A-1 to NEW-A-6: `Specification/appendices/changes.tex` cites NEW-A-1 in the entry `revival-numeral-results`, NEW-A-4's row cites NEW-A-1 and NEW-A-2, and NEW-A-6's row cites NEW-A-4. No test names one.
+- The numbers R-1701 and R-1711, R-1712, R-1713, R-1714, R-1715: `Specification/appendices/changes.tex` cites R-1701 in the entry `revival-numeral-results`, R-1713's row cites R-1701 and R-1711, and R-1715's row cites R-1713. No test names one.
 
 ## 7. Defects found
 
-- NEW-A-1, `XXXNumeralTupleUnlikeDefaults.test`.
-- NEW-A-2, `XXXTypecaseClauseCoercedCompiled.test`.
-- NEW-A-3, `programs/FnVariance.fss`, which holds the modifier on a type alias's parameter too. The design of variance has this refusal in its piece V1 (`explorations/representation-design/05-variance.md`, section 6).
-- NEW-A-4, `programs/TypedTuplesUnlike.fss`.
-- NEW-A-5, `XXXNumeralTupleJoinAtTypeParameter.test`, and NEW-A-6, `XXXTupleBranchesWiderElement.test` with `TupleBranchesWiderElementLink.test`: both the skeptic's, both the same on the base.
+- R-1701, `XXXNumeralTupleUnlikeDefaults.test`.
+- R-1711, `XXXTypecaseClauseCoercedCompiled.test`.
+- R-1712, `programs/FnVariance.fss`, which holds the modifier on a type alias's parameter too. The design of variance has this refusal in its piece V1 (`explorations/representation-design/05-variance.md`, section 6).
+- R-1713, `programs/TypedTuplesUnlike.fss`.
+- R-1714, `XXXNumeralTupleJoinAtTypeParameter.test`, and R-1715, `XXXTupleBranchesWiderElement.test` with `TupleBranchesWiderElementLink.test`: both the skeptic's, both the same on the base.
 - The rest of R-559's sixth route: `XXXTypecaseNameTupleIntersection.test` with `TypecaseNameTupleIntersectionLink.test`, and `programs/AboveSelectorTuple.fss` for a clause above the selector's type.
 
 The first of the new expected failures was shown to work: as it is, "Saw expected failure"; with the names' types declared for one run, red, "Saw wrong failure. compile".

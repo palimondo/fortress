@@ -113,7 +113,7 @@ In `tests/XXXNumeralBesideAnyWalk.fss` four assertions that two numbers of one v
 
 ## 6. Defects
 
-- **New, not repaired:** compiled, a numeral in a tuple that a type parameter takes whole keeps its numeral type in the instance: `Cell((s, 7))` is no `Cell[\(String, ZZ32)\]`. The base does the same. Row `NEW-B-1`, with the expected failure `one_library_tests/XXXOneLibraryPairWithNumeralInstance.test` and its `OneLibraryPairWithNumeralInstanceLink.test`. Seen red once with the numeral bound first: 'Did not see expected failure'.
+- **New, not repaired:** compiled, a numeral in a tuple that a type parameter takes whole keeps its numeral type in the instance: `Cell((s, 7))` is no `Cell[\(String, ZZ32)\]`. The base does the same. Row `R-1735`, with the expected failure `one_library_tests/XXXOneLibraryPairWithNumeralInstance.test` and its `OneLibraryPairWithNumeralInstanceLink.test`. Seen red once with the numeral bound first: 'Did not see expected failure'.
 - **On record:** `tests/DivRemDivModWalk.fss` compiles and dies, 'VerifyError: Inconsistent stackmap frames', at `ignore(f())` of a pair in a `try`, on the base too. That is R-1166, which rung P repairs, so step 7 can gain the program after the merge.
 - **Not looked into:** `tests/IntegerOrderNumerals.fss` and `tests/NumberOrderListDeclarations.fss`, which are not on step 7's list, are refused compiled, the first at `Library/Shuffle.fss:23`, the second at `even(4)`, `odd(3)` and a closure's type. None of it is at a line of this rung.
 

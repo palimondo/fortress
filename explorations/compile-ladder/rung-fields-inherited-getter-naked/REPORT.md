@@ -129,7 +129,7 @@ The count stage, one run each, one after the other, on 4 processors (Intel Xeon 
 
 ## Defects
 
-- **NEW-F-1**, new: the export check refuses a component's `var x: ZZ32 = 1`, or `x: ZZ32 := 1`, for its api's `settable x: ZZ32`, though the field has a setter. `compiler_tests/XXXExportSettableFieldByMutableField`, seen green as an expected failure and red for one run with both fields written `settable`.
+- **R-1702**, new: the export check refuses a component's `var x: ZZ32 = 1`, or `x: ZZ32 := 1`, for its api's `settable x: ZZ32`, though the field has a setter. `compiler_tests/XXXExportSettableFieldByMutableField`, seen green as an expected failure and red for one run with both fields written `settable`.
 - R-1693, a trait's field of an imported api, stays open, as the section says.
 
 ## Points to report
@@ -146,4 +146,4 @@ The count stage, one run each, one after the other, on 4 processors (Intel Xeon 
 
 ## For FACTS
 
-`record.md` has the lines: F-606 as a whole, and two new entries. Rules for the skills: none.
+F-606 and F-582 as wholes, and two new entries. Rules for the skills: none.

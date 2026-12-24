@@ -21,7 +21,7 @@ Climb batch 44, run 2, rung F. The lines are at this branch's head. The Working 
 
 ## 3. Appendix I
 
-`Specification/appendices/changes.tex`, "The setter of a mutable field" (`\seclabel{revival-mutable-field-setter}`), before "The reach of the rule for an operator parameter's method". Its effect names one departure, NEW-F-1. The front matter's paragraph on the revision (`Specification/fortress/preamble.tex:60-70`) stays true.
+`Specification/appendices/changes.tex`, "The setter of a mutable field" (`\seclabel{revival-mutable-field-setter}`), before "The reach of the rule for an operator parameter's method". Its effect names one departure, R-1702. The front matter's paragraph on the revision (`Specification/fortress/preamble.tex:60-70`) stays true.
 
 ## 4. "Field Declarations", a reference within a trait declaration
 

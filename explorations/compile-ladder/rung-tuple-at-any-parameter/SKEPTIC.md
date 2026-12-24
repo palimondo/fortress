@@ -55,13 +55,13 @@ After the last edit of code, one build and both libraries:
 
 ## Defects of the base, recorded
 
-Each is on 04d3f8648b too, under both libraries, and walk runs each. Each has a gated expected failure and a row in `record.md`.
+Each is on 04d3f8648b too, under both libraries, and walk runs each. Each has a gated expected failure and a row.
 
-- NEW-P-5: a function over `Any` dies where it is passed at the type of a function of two parameters or of a pair, `ClassCastException`. Its repair needs a new kind of wrapper in the class loader, one that makes the pair, so it is not made here.
-- NEW-P-6: an object whose one value parameter has the type `()` dies when it is constructed, `VerifyError`. The pair's twin is R-1055.
-- NEW-P-7: a generic dotted method whose one parameter has the type `()` dies at the call, `ClassCastException`.
+- R-1708: a function over `Any` dies where it is passed at the type of a function of two parameters or of a pair, `ClassCastException`. Its repair needs a new kind of wrapper in the class loader, one that makes the pair, so it is not made here.
+- R-1709: an object whose one value parameter has the type `()` dies when it is constructed, `VerifyError`. The pair's twin is R-1055.
+- R-1710: a generic dotted method whose one parameter has the type `()` dies at the call, `ClassCastException`.
 
-Met and already recorded: numerals in the branches of such an `if`, as `(Round, 1)` beside `(Square, 2)`, still stop the compile. The checker converts the union as one value, and the desugarer's `typecase` for it cannot be compiled: rung A's NEW-A-2 (`CoercionDesugarer.desugarUnionCoercion`). Its expected failures and those of its other rows fail in the same way on this tree.
+Met and already recorded: numerals in the branches of such an `if`, as `(Round, 1)` beside `(Square, 2)`, still stop the compile. The checker converts the union as one value, and the desugarer's `typecase` for it cannot be compiled: rung A's R-1711 (`CoercionDesugarer.desugarUnionCoercion`). Its expected failures and those of its other rows fail in the same way on this tree.
 
 ## The other questions
 

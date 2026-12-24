@@ -65,7 +65,7 @@ The crash of the first file's link hides its other cases; `SkBool`, `SkNest` and
 
 **3. Two forms of R-1486,** met while attacking step 6, on the base too. Commit `32fd7d644f`, tests only. Two objects that take one trait's operator at one instance stop the code generator; an object that takes it through a trait below stops the component's class load. `XXXOprParamTwoObjectsOneInstance` is green as it is, and red, 'Saw wrong failure. compile', with the second object at another operator. R-1486's row in `record.md` has both.
 
-**4. The record.** The rows on R-1067, R-1294 and NEW-G-1, the two new entries for FACTS and the change of F-377 say what holds now. NEW-G-1's 'VerifyError' at `typecase self of x: Q => take(x)` is repaired. A clause with a name before a tuple pattern, `p: (n: ZZ32, s: String) =>`, binds `p` alone compiled, as under the interpreter; the text's grammar has no such clause, and F-417 gets the sentence.
+**4. The record.** The rows on R-1067, R-1294 and R-1718, the two new entries for FACTS and the change of F-377 say what holds now. R-1718's 'VerifyError' at `typecase self of x: Q => take(x)` is repaired. A clause with a name before a tuple pattern, `p: (n: ZZ32, s: String) =>`, binds `p` alone compiled, as under the interpreter; the text's grammar has no such clause, and F-417 gets the sentence.
 
 ## The runs on the final code
 
@@ -76,6 +76,6 @@ The crash of the first file's link hides its other cases; `SkBool`, `SkNest` and
 
 ## Left as they are
 
-- NEW-G-2, a function's result left uncast. It is a neighbour with its row and its expected failure. Its repair would add a cast to every function that answers a tuple or a function at a wider type, the library's among them, and needs its own look at the hot loops.
+- R-1719, a function's result left uncast. It is a neighbour with its row and its expected failure. Its repair would add a cast to every function that answers a tuple or a function at a wider type, the library's among them, and needs its own look at the hot loops.
 - At an instance whose type argument is a pair with a numeral in it, as `keep((1, "z"))`, the checker leaves the numeral's type in the argument, and the program dies on the base and here (R-1546). The new casts can stop such a program one step earlier.
 - `git merge-tree` with the head of each other rung stops at one place, `CodeGen.methodCall` with M's, for which the gather has its lines.

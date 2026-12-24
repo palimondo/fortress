@@ -49,11 +49,11 @@ Tests: `VarianceSizeParameter`, which runs, and `XXXVarianceSizeParameterDiffers
     ONE_JVM=1 explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh sizes ProjectFortress/compiler_tests VarianceSizeParameter.test XXXVarianceSizeParameterDiffers.test XXXObjectParameterVariance.test
     Tests run: 4,  Failures: 3,  Errors: 0
 
-**3. A sibling of step 2 that stays, the same on the base (NEW-A-5).** An argument whose results are tuples of numerals, at a type parameter, keeps the numerals' own types: `first(if k = 1 then (1, 2) else (3, 4) end)` for `first[\S, T\](p: (S, T)): S` stops the code generator, 'Error trying to close method scope'. The place is `Functionals.preDefault`, not the join. Row and `XXXNumeralTupleJoinAtTypeParameter.test` (de4ad2782f).
+**3. A sibling of step 2 that stays, the same on the base (R-1714).** An argument whose results are tuples of numerals, at a type parameter, keeps the numerals' own types: `first(if k = 1 then (1, 2) else (3, 4) end)` for `first[\S, T\](p: (S, T)): S` stops the code generator, 'Error trying to close method scope'. The place is `Functionals.preDefault`, not the join. Row and `XXXNumeralTupleJoinAtTypeParameter.test` (de4ad2782f).
 
-**4. A defect met beside step 2, the same on the base (NEW-A-6).** `(a, n) = if k = 1 then (Disc, k) else (s, k) end` for `s: Shape` compiles and dies, 'IncompatibleClassChangeError': a `ConcreteTuple⟦Disc,…⟧` is no `Tuple⟦Shape,…⟧` at run time. With numerals in the place of `k` the checker refuses the binding, on the base too, and that stays: with one of the pairs a call's, it would die alike. Row, `XXXTupleBranchesWiderElement.test` and its link test (de4ad2782f).
+**4. A defect met beside step 2, the same on the base (R-1715).** `(a, n) = if k = 1 then (Disc, k) else (s, k) end` for `s: Shape` compiles and dies, 'IncompatibleClassChangeError': a `ConcreteTuple⟦Disc,…⟧` is no `Tuple⟦Shape,…⟧` at run time. With numerals in the place of `k` the checker refuses the binding, on the base too, and that stays: with one of the pairs a call's, it would die alike. Row, `XXXTupleBranchesWiderElement.test` and its link test (de4ad2782f).
 
-**5. Corrections of the record** (de4ad2782f, 8ec1f935a4). NEW-A-3: the checker takes the modifier on a type alias's parameter too, and `FnVariance.fss` holds it. The line of R-559 and the text on F-380 say what finding 1 changes. The promoted test `TupleClauseSpreadRungG` pointed to a record and to a row; it now says what it checks.
+**5. Corrections of the record** (de4ad2782f, 8ec1f935a4). R-1712: the checker takes the modifier on a type alias's parameter too, and `FnVariance.fss` holds it. The line of R-559 and the text on F-380 say what finding 1 changes. The promoted test `TupleClauseSpreadRungG` pointed to a record and to a row; it now says what it checks.
 
 ## The questions
 
@@ -63,14 +63,14 @@ Tests: `VarianceSizeParameter`, which runs, and `XXXVarianceSizeParameterDiffers
 - **Is it where it belongs, and complete?** Step 1's lookup by bare text had no other caller; the other comparisons by text in `TypeAnalyzer.scala` (`:308`, `:918`, `:955`) decide no subtype test wrongly by my reading; no run shows one. Step 3's function is the only one that read a try with its finally. Step 4 left a crash at an object's or a trait's size parameter with the modifier: finding 2. An `opr` parameter with it is a syntax error.
 - **Is it the smallest change, and is it fast?** `tupleJoin` lost fifty lines. It converts a tuple twice at each level of tuples nested in joins, so 14 levels double the work 14 times: about two seconds, measured with a program of that depth. No real program has it; left.
 - **Has a loud failure become a quiet value?** No. One became a later and worse one: finding 1.
-- **Is the record true?** The cited lines of the specification, of `Papers/Variance/lang.tex` and of `types.tick` say what the report says. NEW-A-4 is rightly contested.
+- **Is the record true?** The cited lines of the specification, of `Papers/Variance/lang.tex` and of `types.tick` say what the report says. R-1713 is rightly contested.
 - **The count stage,** base then the worker's commit, one after the other: 163.1 s and 165.3 s of CPU, total 0 on both, the tables equal but for `#shadow`, the two outputs equal but for the trees' paths. The tables are those of the worker's commit; after my repairs I ran it no more. Both libraries were compiled again with repair 1 (`library-build.sh`), and `fortress typecheck` of `MicroGptFlat`, `MicroGptApl`, `MicroGpt` and `MicroGptData` exits 0 under the one library.
 
 After repair 1: every test of `compiler_tests/` with Tuple, Typecase, Numeral, Label, Untyped, Variance or Namesake in its name, "OK (231 tests)"; of `one_library_tests/` with Tuple, Typecase, Numeral, Label, Branch or Pair, "OK (123 tests)". After repair 2, with both libraries compiled once more: every test of `compiler_tests/` with Varian, Generic, Covari, Size, Nat, Namesake or StaticParam in its name, with a dozen of the first list, 341 tests; the one failure was a run test that I had listed without its link test, and the two together pass, "OK (12 tests)" with ten others. The specification builds, with 0 wrong references.
 
 ## For the gather
 
-**One line of `Misc.met`, once rungs A and G stand on one tree.** Rung G's report asks for it too (its NEW-G-1). A clause above the selector's type gives its name the selector's type, by the same property as step 6 ("If S <: T then S & T = S"). Rung G stores the name at that type; without G's `clauseNameType` the class fails verification, so the line can stand on neither branch alone:
+**One line of `Misc.met`, once rungs A and G stand on one tree.** Rung G's report asks for it too (its R-1718). A clause above the selector's type gives its name the selector's type, by the same property as step 6 ("If S <: T then S & T = S"). Rung G stores the name at that type; without G's `clauseNameType` the class fails verification, so the line can stand on neither branch alone:
 
     private def met(clause: Type, selector: Type): Type =
       normalize(if (isSubtype(clause, selector)) clause
@@ -78,6 +78,6 @@ After repair 1: every test of `compiler_tests/` with Tuple, Typecase, Numeral, L
                 else NF.makeIntersectionType(clause, selector))
 
 Tried: this line and G's commit 3ead019691 compiled into a scratch folder before this tree's build. `SkAbove` prints 3, `AboveSelectorTuple` 4, `XXXTypecaseNameAboveTupleBranches` and G's `XXXTypecaseTupleNameAboveSelector` PASS, and of the 168 tests of `compiler_tests/` whose program has a `typecase`, only two change: `XXXTypecaseNameAboveTupleBranches` and `XXXTypecaseClauseNameAboveSelector`, both because the program now runs. A selector of a union type under a clause above it crashes with the line and without it (R-367, 'not yet implemented', and a ClassCastException in the code generator).
-With the line, `XXXTypecaseNameAboveTupleBranches` and `XXXTypecaseTupleNameAboveSelector` lose their `XXX` and get `link`, `run` and `run_out_contains=PASS`; NEW-G-1 closes in its first half; and R-559's sixth route is left at a clause beside the selector's type.
+With the line, `XXXTypecaseNameAboveTupleBranches` and `XXXTypecaseTupleNameAboveSelector` lose their `XXX` and get `link`, `run` and `run_out_contains=PASS`; R-1718 closes in its first half; and R-559's sixth route is left at a clause beside the selector's type.
 
-**The other points of REPORT.md, section 6, stand:** the count stage's copy of `StaticChecker.java`, and the numbers of the new rows, now NEW-A-1 to NEW-A-6.
+**The other points of REPORT.md, section 6, stand:** the count stage's copy of `StaticChecker.java`, and the numbers of the new rows, now R-1701 and R-1711, R-1712, R-1713, R-1714, R-1715.

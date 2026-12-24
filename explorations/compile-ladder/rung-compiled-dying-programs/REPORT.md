@@ -72,12 +72,12 @@ The interpreter stops at such a call by R-1519, as the section says.
 
 ## 6. Defects met
 
-The first three were seen on the base's code too, by `old-fortress.sh` or by the base's classes. The fourth is the interpreter's, whose code this rung does not touch. The draft rows are in `record.md`.
+The first three were seen on the base's code too, by `old-fortress.sh` or by the base's classes. The fourth is the interpreter's, whose code this rung does not touch. Each has its row.
 
-1. **NEW-G-1, the checker: a `typecase` name at a tuple type.** `q: (Shape, Any) => do (s, r) = q ...` over `p: (Sq, Any)` is refused: 'Right-hand side has type AND((Shape, Any),(Sq, Any)), but left-hand side is a tuple of 2 variables.' The checker leaves the intersection as it is where one type lies below the other. Test: `compiler_tests/XXXTypecaseTupleNameAboveSelector`, shown green as it is and red with the clause `(s: Shape, r: Any) =>`. **The repair is one line after rung A's sixth step:** its function `met` in `Misc.scala` gives the clause's type where that lies below the selector's; it should also give the selector's where that lies below the clause's. I did not write it here, since rung A edits those three places.
-2. **NEW-G-2, a function's result is not cast** to its declared arrow or tuple type: `narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f`. R-1422 has one case, an overloaded name. Test: `compiler_tests/XXXResultAtSubtypeArrowReturned` with its link.
-3. **NEW-G-3, `immutableArray1[\ZZ32,2\]().fill(7)`** dies compiled at the constructor of a function's class. `tests/VectorMatrixCastsWalk`, which died at R-1602, now dies there. Test: `one_library_tests/XXXOneLibraryRunImmutableArrayFill` with its link.
-4. **NEW-G-4, the interpreter** cannot apply a function that a field of an object's body holds. Test: `tests/XXXBodyFieldOfArrowTypeAppliedWalk`.
+1. **R-1718, the checker: a `typecase` name at a tuple type.** `q: (Shape, Any) => do (s, r) = q ...` over `p: (Sq, Any)` is refused: 'Right-hand side has type AND((Shape, Any),(Sq, Any)), but left-hand side is a tuple of 2 variables.' The checker leaves the intersection as it is where one type lies below the other. Test: `compiler_tests/XXXTypecaseTupleNameAboveSelector`, shown green as it is and red with the clause `(s: Shape, r: Any) =>`. **The repair is one line after rung A's sixth step:** its function `met` in `Misc.scala` gives the clause's type where that lies below the selector's; it should also give the selector's where that lies below the clause's. I did not write it here, since rung A edits those three places.
+2. **R-1719, a function's result is not cast** to its declared arrow or tuple type: `narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f`. R-1422 has one case, an overloaded name. Test: `compiler_tests/XXXResultAtSubtypeArrowReturned` with its link.
+3. **R-1720, `immutableArray1[\ZZ32,2\]().fill(7)`** dies compiled at the constructor of a function's class. `tests/VectorMatrixCastsWalk`, which died at R-1602, now dies there. Test: `one_library_tests/XXXOneLibraryRunImmutableArrayFill` with its link.
+4. **R-1721, the interpreter** cannot apply a function that a field of an object's body holds. Test: `tests/XXXBodyFieldOfArrowTypeAppliedWalk`.
 
 5. **R-1486, two forms more.** Two objects that take one `opr`-parameterised trait's operator at one instance stop the code generator, and an object that takes it through a trait below stops the component's class load, on the base too. Tests: `compiler_tests/XXXOprParamTwoObjectsOneInstance`, and `XXXOprParamThroughSubtrait` with its link.
 
@@ -107,7 +107,7 @@ Through `junit.sh` in one JVM, on the base's build in this tree, before any edit
     Expected failure: GenericNarrowThroughLaterSupertrait's link stops at g.by, ClassCastException TraitType to IdOrOp; BoolStaticArgMethodWrittenLink's link stops, ClassCastException TraitType to BoolExpr
     java.lang.ClassCastException: class com.sun.fortress.nodes.TraitType cannot be cast to class com.sun.fortress.nodes.IdOrOp
 
-The first form of `TypecaseClauseNameAboveSelector` failed another way in the first run, at its link: it held the case of NEW-G-1. That case went into its own expected failure, and the second run above is the test as it stands. `ArrowVariableAssignedSubtype` got its cases of tuple bindings after its first failing run; each failed alone on the base's code (`ArTupVar` ClassCastException, `ArTupLet`, `ArFieldTupLet` and `ArNestTup` IncompatibleClassChangeError, probes of mine, not kept).
+The first form of `TypecaseClauseNameAboveSelector` failed another way in the first run, at its link: it held the case of R-1718. That case went into its own expected failure, and the second run above is the test as it stands. `ArrowVariableAssignedSubtype` got its cases of tuple bindings after its first failing run; each failed alone on the base's code (`ArTupVar` ClassCastException, `ArTupLet`, `ArFieldTupLet` and `ArNestTup` IncompatibleClassChangeError, probes of mine, not kept).
 
 On the final code, built once more, with both libraries made by it:
 
@@ -119,7 +119,7 @@ On the final code, built once more, with both libraries made by it:
 
 The one failure of the first line is `XXXBoolStaticArgRun`, whose link file my list lacked; the second line has the pair. The 107 are the tests whose program names a value in a `typecase` clause, binds a tuple, holds a `var` beside an arrow type or has an operator parameter, with those of assumptions, narrowed methods and functions as values. The list of 4 is `ArrayElementAlgebra`, `ArrayScalarExtension`, `ZZOneGetterWalk` and `GenericFunctionAssignedWalk`. 48 unlisted programs of `tests/` that use what changed were compiled and run once: these two join, and the others stop at defects of their own.
 
-Under the interpreter the programs of steps 2 to 4 pass. `ArrowVariableAssignedSubtype` stops there at its field of a body, NEW-G-4.
+Under the interpreter the programs of steps 2 to 4 pass. `ArrowVariableAssignedSubtype` stops there at its field of a body, R-1721.
 
 **After the skeptic's repairs**, on their code, built with both libraries:
 
@@ -145,7 +145,7 @@ The 187 are the 107 with the tests of `self` at a listed type, of intersections 
 
 - `Specification/appendices/changes.tex:7791-7792`: "and the code generator crashes on a call of the operator that an instance of an imported API's trait passes (row~1645)". The clause goes, and the "and" moves before "crashes on a method whose own operator parameter has the name of its type's (row~1570)".
 - `.claude/skills/fortress-repo/references/compiler.md`, "Traps of the compiled path", the point 'Where a `typecase` clause types its binder at a trait above the selector's object type, a method call on the binder fails the JVM's verification' (R-1067).
-- FACTS: `record.md` has the new sentences for F-36, F-57, F-117, F-134, F-417, F-575 and F-614.
+- FACTS: new sentences in F-36, F-57, F-117, F-134, F-417, F-575 and F-614.
 
 No other `.tex` file names a row of this rung.
 
@@ -153,4 +153,4 @@ No other `.tex` file names a row of this rung.
 
 - `methodCall`: `gather/methodCall-g-m.txt` fits as it is. No step adds a call of `fortressTypeIsSpecial` or `payloadObjectClass`, whose parameters M changes: `isInterface` asks `typeIsFortressSpecialType`, which M leaves.
 - `castTupleElement` stands after `conditionallyCastParameter`, and its call in `evalArg` below what P edits there. `git merge-tree` with each other rung's head stops at `methodCall` alone.
-- With A's sixth step in, NEW-G-1's repair is one line of its `met`.
+- With A's sixth step in, R-1718's repair is one line of its `met`.

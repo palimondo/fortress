@@ -1,6 +1,6 @@
 # Rung W (climb batch 44b): walk's load check over expansions, no parameters and varargs, and override at Any on both paths
 
-Four steps of the batch's section W, and what they uncovered. Rows closed: R-1514, R-1648, R-1650, R-1651, R-1652. New rows: NEW-W-1 to NEW-W-8 (`record.md`), the last three from the skeptic (`SKEPTIC.md`).
+Four steps of the batch's section W, and what they uncovered. Rows closed: R-1514, R-1648, R-1650, R-1651, R-1652. New rows: R-1722, R-1723, R-1724, R-1725, R-1726, R-1727, R-1728, R-1729, the last three from the skeptic (`SKEPTIC.md`).
 
 ## 1. What changed and why
 
@@ -14,7 +14,7 @@ Four steps of the batch's section W, and what they uncovered. Rows closed: R-151
 
 **Step 4 compiled, R-1652 (`2d6836c5d8`).** The finished patches W5-1 and W5-2 of `explorations/perf-probes/batch-44-trials/`, as they are.
 
-**What the patch W5-2 broke, mended (`82c7858f91`).** An override of one parameter over a varargs method got the tuple bridge as well, though a varargs parameter is one JVM parameter that holds an array. `override any(x: Any)` over `any(xs: ZZ32...)` ran on the base with the array as `x`, a silent wrong value (`probes/OverrideAnyOverVarargs.fss` prints `other` twice where walk prints `one`, `two`), and with the patch died at run time, 'Unable to read serialized data for Concretefortress/FortressLibrary$ImmutableArray'. The reverse, a varargs override over a plain method, stopped the compile on both ('Index 1 out of bounds for length 1') or died ('ClassCastException', `probes/VarargsOverridesPlain.fss`). `CodeGen.checkOverrideCompilable`, where the team's wall for overrides stands, now refuses both with a message, unless both sides have the same varargs parameter. A bridge that takes an array apart into a tuple of its length is a design of its own (NEW-W-4). No program of the tree has such an override (`git grep -nE "override.*\.\.\."` finds this rung's tests alone).
+**What the patch W5-2 broke, mended (`82c7858f91`).** An override of one parameter over a varargs method got the tuple bridge as well, though a varargs parameter is one JVM parameter that holds an array. `override any(x: Any)` over `any(xs: ZZ32...)` ran on the base with the array as `x`, a silent wrong value (`probes/OverrideAnyOverVarargs.fss` prints `other` twice where walk prints `one`, `two`), and with the patch died at run time, 'Unable to read serialized data for Concretefortress/FortressLibrary$ImmutableArray'. The reverse, a varargs override over a plain method, stopped the compile on both ('Index 1 out of bounds for length 1') or died ('ClassCastException', `probes/VarargsOverridesPlain.fss`). `CodeGen.checkOverrideCompilable`, where the team's wall for overrides stands, now refuses both with a message, unless both sides have the same varargs parameter. A bridge that takes an array apart into a tuple of its length is a design of its own (R-1725). No program of the tree has such an override (`git grep -nE "override.*\.\.\."` finds this rung's tests alone).
 
 **A setter beside a getter (`3b68cc808b`).** The argument `()` of a getter lies below `Any`, so step 4 made `override setter v(x: Any)` an override of the inherited getter `v()`. The checker did so before this rung, and refused a valid program by the getter's return type; with W5-2's bridge at no arguments, a program that the checker accepts, an `override setter` over a getter alone, would have answered a field access by the setter. Now a setter overrides no getter on either path. After the desugarer both are methods, so what they answer tells them apart: a setter `()`, a getter not (`Constructor.setterBesideGetter`, and the same rule in `STypesUtil.providedAndOverridden`, which the checker and the code generator both ask). On the base walk also ran either of the two at a field access, from call to call; `moreSpecificDeclaration` now takes the getter there.
 
@@ -84,10 +84,10 @@ The programs for the gather, under walk: `MeetOverrideAndReceiver`, `OverrideAny
 ## 4. Decisions
 
 1. **The dotted set of three traits is asserted in `DottedVarargsMethodChoiceWalk`, not in `VarargsExpansionDispatch`,** where the section puts it. `VarargsExpansionDispatch` is on the gate's step 7 list, and the checker refuses the dotted call at two arguments (R-1553). R-1553's own notes keep its walk half in the first file, off the list, for that reason.
-2. **`k`, two varargs functions with a third, has a walk test of its own** (`VarargsExpansionsMeetThirdWalk`), since the compiled call of three arguments runs the less specific one, on the base too (NEW-W-5).
-3. **Beside a generic declaration a varargs one is still no third** (NEW-W-1). Accepting the set would load it and leave the call ambiguous, since walk's choice reads a varargs declaration beside a generic by its declared length (R-1505). The way not taken, to mend that choice, is R-1505's repair.
+2. **`k`, two varargs functions with a third, has a walk test of its own** (`VarargsExpansionsMeetThirdWalk`), since the compiled call of three arguments runs the less specific one, on the base too (R-1726).
+3. **Beside a generic declaration a varargs one is still no third** (R-1722). Accepting the set would load it and leave the call ambiguous, since walk's choice reads a varargs declaration beside a generic by its declared length (R-1505). The way not taken, to mend that choice, is R-1505's repair.
 4. **An override between a varargs method and one without its varargs parameter is refused by the code generator,** not left as it was. The ways not taken: leave the base's silent wrong value for one form; build the bridge, whose tuple's length is known only at run time.
-5. **A setter beside a getter is told by what it answers.** The way not taken: keep the modifiers `getter` and `setter` past the desugarer, which would also settle R-1647 and is a change of the phases that both paths share. A setter that writes no return type gets `()` from the desugarer, so an override of one parameter that writes none overrides an inherited method of none under walk as compiled. Where the inherited method of none writes no return type and the override answers `()`, walk still refuses the program (NEW-W-6).
+5. **A setter beside a getter is told by what it answers.** The way not taken: keep the modifiers `getter` and `setter` past the desugarer, which would also settle R-1647 and is a change of the phases that both paths share. A setter that writes no return type gets `()` from the desugarer, so an override of one parameter that writes none overrides an inherited method of none under walk as compiled. Where the inherited method of none writes no return type and the override answers `()`, walk still refuses the program (R-1727).
 6. **The lone parameter of a type parameter's type is read beside a varargs method too,** as the checker reads it beside a plain one (F-483): `LoneTypeParameterBesideVarargsRefused`.
 
 ## 5. Points to report
@@ -96,13 +96,13 @@ A declaration of the library, a test of the team's or a demo that the interprete
 
 ## 6. Defects met
 
-- NEW-W-1, on both paths, a varargs third beside a generic: `tests/XXXVarargsMeetBesideGenericWalk.fss`.
-- NEW-W-2, on both paths, `f("a", "b")` for `f(x: Any, ys: ZZ32...)`: `tests/XXXVarargsExpansionTakesPair.fss`.
-- NEW-W-3, compiled, an own `m(x: ZZ32)` beside an inherited `m(xs: ZZ32...)`: `one_library_tests/XXXOneLibraryOwnMethodBesideVarargs.test`.
-- NEW-W-4, compiled, an override of or by a varargs method: `one_library_tests/XXXOneLibraryVarargsOverridden.test`.
-- NEW-W-5, compiled, the choice between two varargs functions: `one_library_tests/XXXOneLibraryVarargsPairChoice.test`.
-- NEW-W-6, NEW-W-7 (walk) and NEW-W-8 (compiled): `SKEPTIC.md`.
+- R-1722, on both paths, a varargs third beside a generic: `tests/XXXVarargsMeetBesideGenericWalk.fss`.
+- R-1723, on both paths, `f("a", "b")` for `f(x: Any, ys: ZZ32...)`: `tests/XXXVarargsExpansionTakesPair.fss`.
+- R-1724, compiled, an own `m(x: ZZ32)` beside an inherited `m(xs: ZZ32...)`: `one_library_tests/XXXOneLibraryOwnMethodBesideVarargs.test`.
+- R-1725, compiled, an override of or by a varargs method: `one_library_tests/XXXOneLibraryVarargsOverridden.test`.
+- R-1726, compiled, the choice between two varargs functions: `one_library_tests/XXXOneLibraryVarargsPairChoice.test`.
+- R-1727, R-1728 (walk) and R-1729 (compiled): `SKEPTIC.md`.
 - Repaired: the getter's and the setter's, section 1: `tests/OverrideSetterBesideGetter`, `OverrideSetterOverGetterRefused`.
-- R-936 has one more form, `f(a: S, b: Any)` beside `f(a: Any, b: S)`: a note in `record.md`.
+- R-936 has one more form, `f(a: S, b: Any)` beside `f(a: Any, b: S)`: a note of the row.
 
 The first `XXX` test, `XXXVarargsMeetBesideGenericWalk`, was seen both ways: green as it is, and red, 'Missing expected failure', with its generic made plain.

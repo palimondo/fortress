@@ -33,7 +33,7 @@ After it: `OK (2 tests)`. The same on the one library (`SH1`, below), and with t
 
 ## Finding 3: walk takes an imported type for the library's
 
-An own `trait Boolean` in an api of the program, with the library's left out of the import: walk stops at load, 'Attempt to extend object type Boolean, saw Local@0/0', on the base too, and an import of the trait by name never starts, as R-1692's operator. Compiled, both run on this tree. The rung does not touch walk. Recorded as NEW-M-3 with `tests/XXXImportedTypeNamedAsLibrarysWalk` (`b730ccba49`; 'OK Saw expected exception'; with the trait under a free name the program runs clean).
+An own `trait Boolean` in an api of the program, with the library's left out of the import: walk stops at load, 'Attempt to extend object type Boolean, saw Local@0/0', on the base too, and an import of the trait by name never starts, as R-1692's operator. Compiled, both run on this tree. The rung does not touch walk. Recorded as R-1731 with `tests/XXXImportedTypeNamedAsLibrarysWalk` (`b730ccba49`; 'OK Saw expected exception'; with the trait under a free name the program runs clean).
 
 ## Finding 4: sentences of the record
 
