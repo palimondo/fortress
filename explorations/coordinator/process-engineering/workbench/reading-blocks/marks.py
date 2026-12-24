@@ -26,8 +26,10 @@ coordinator says of a line, that it is done or answered, stands beside it with i
   marks.py TAG --unanswered                the coordinator's offers, questions and suggestions that they never reacted to
   marks.py TAG --back ID                   from a point to where its matter began
   marks.py --figures 'conversation|transcript'          each number with a unit in a sentence that fits, in order of time; it needs no marks
+  Behind the words of a point stands "(gloss: ...)", the sentence of the reader that marked it, where the words say too little by
+  themselves ("Can you cost it?") or are cut.
   Where: --in ID..ID or FROM [TO]; --who curator; --json gives a line for each point, with its words; --all shows the bare
-         explanations too that a reader had marked against its instruction; --says the reader's sentence in place of the words
+         explanations too that a reader had marked against its instruction; --gloss the reader's sentences in place of the words
   TAG: annotations-NAME, the stored form that annotations.py makes of a reading; annotations-talk if none is given. While the steps of a
        reading still run, their own files: talk+extras-talk.READER+again-talk.READER+topics-talk.READER
 """
@@ -68,6 +70,10 @@ LISTED = re.compile(r"\b(?:on|to|onto|in|into) (?:the|my|our|your|its) (?:\w+[ -
 TO_WRITE = re.compile(r'\b(?:record|write|note|list|file|add|put|log|queue|remember|keep|document|entry|rule|skill)\b', re.I)
 LAUNCHED = re.compile(r"\b(?:launched|started|resumed|sent (?:a|the|out)|armed|(?:is|are) (?:now )?running)\b", re.I)
 BACK = re.compile(r"\W*(?:it|its|that|this|they|their|these|those|both|he|his|she|then|the (?:first|second|third|other|latter|rest)|one|two|each)\b(?! of you)", re.I)
+EMPTY = set("""that this with what when where which while have your will would could should there here then than them they these those some about just into from
+    does done doing going make made need want like also very much more most such only been being were their well okay yeah sure please think know same other thing
+    things right good gets getting give let's don't can't won't it's that's i'm i'll we're you're didn't isn't doesn't what's there's really already still again""".split())
+POINTS = re.compile(r"\b(?:it|its|that|this|they|them|their|those|these|there|he|him|his|one|ones|both|same|so)\b", re.I)
 OBJECT = re.compile(r"\b(?:say|tell me|shout) (?:so )?if\b|\bunless you\b|\bif you (?:object|disagree|read it|see it|mind|['’]d rather|would rather)\b", re.I)
 GO = re.compile(r'\b(?:go|yes|launch\w*|start\w*)\b', re.I)
 THING = re.compile(r'\b(?:batch|item|run|phase|rung|stage|step|part|wave)\s\d+[A-Za-z]?\b|\b[RPF]-\d+\b', re.I)
@@ -80,6 +86,11 @@ NOT_FIRM = {'conditional', 'uncertain', 'deferred', 'negative', 'alloNegative'}
 def cut(text, n):
     text = ' '.join(text.split())
     return text if len(text) <= n else text[:n * 2 // 3] + ' [...] ' + text[-n // 3:]
+
+
+def telling(text):
+    """The words of a text that name something: "Do you want them there?" has none."""
+    return {w for w in re.findall(r"[a-z0-9][\w'.-]*[a-z0-9]|\d", text.lower().replace('’', "'")) if (len(w) > 3 or w[0].isdigit()) and w not in EMPTY}
 
 
 def rare(text):
@@ -117,6 +128,7 @@ class Marks:
 
     def __init__(self, tag, parts=None):
         self.text, self.points, self.episodes, self.names, self.read, self.parts = {t.id: t for t in B.texts()}, {}, {}, [], {}, parts or W.everything()[0]
+        self.tag, self.said = tag, {}
         for part in self.parts:
             points, episodes, names, read = A.load(tag[len(A.lens('')):], part) if tag.startswith(A.lens('')) else A.steps(tag, part)
             self.points.update(points)
@@ -173,6 +185,23 @@ class Marks:
             return self.words(p)
         start = max([m.end() for m in re.finditer(r'[.?!:]["*)”]*\s+|\n+(?:[-•*]|\d+\.)?\s*', head[:-1])], default=0)
         return '[%s] %s' % (cut(head[start:], 140), self.words(p))
+
+    def gloss(self, p):
+        """The reader's sentence on a point, out of the file that holds the glosses alone, or "" where they aren't kept."""
+        if 'says' in p:
+            return p['says']
+        part = self.text[B.bare(p['id'])].part
+        if part not in self.said:
+            self.said[part] = A.glosses(self.tag[len(A.lens('')):], W.everything()[0][part]) if self.tag.startswith(A.lens('')) else {}
+        return self.said[part].get(p['id'], '')
+
+    def meant(self, p, n=10 ** 6):
+        """The gloss in brackets, where the words of a point say too little by themselves or don't fit into n characters; else nothing.
+        In a worker's context the room is short, and a line that is cut there gives more of its own words instead."""
+        words = ' '.join(self.clear(p).split())
+        known = len(telling(words))
+        gloss = self.gloss(p) if len(words) > n or known < 2 or known < 3 and POINTS.search(words) else ''
+        return ' (gloss: %s)' % gloss if gloss else ''
 
     def leads(self, p, link='to'):
         """The points that a point leads to."""
@@ -672,20 +701,21 @@ def launches(i):
 
 def near(M, p, until):
     """The commits between a point and a moment, or three days, that share two rare words with it: to look at, no proof."""
-    mine, end = rare(' '.join([M.words(p), p.get('says', ''), p['subject']])), until or W.lenses.iso(W.seconds(M.ts(p)) + 3 * 86400)
+    mine, end = rare(' '.join([M.words(p), M.gloss(p), p['subject']])), until or W.lenses.iso(W.seconds(M.ts(p)) + 3 * 86400)
     found = [(len(rare(text.split('\n')[0]) & mine), h, t, text.split('\n')[0]) for h, t, text in commits() if M.ts(p) < t < end]
     return [x[1:] for x in sorted(found, key=lambda x: -x[0]) if x[0] > 1][:2]
 
 
 class Print:
-    def __init__(self, M, n=300, says=False):
-        self.M, self.n, self.by_says = M, n, says
+    def __init__(self, M, n=300, gloss=False):
+        self.M, self.n, self.by_gloss = M, n, gloss
 
     def stamp(self, p):
         return self.M.ts(p)[5:16].replace('T', ' ')
 
     def words(self, p, n=None):
-        return p.get('says') or cut(self.M.words(p), n or self.n) if self.by_says else '"%s"' % cut(self.M.clear(p), n or self.n)
+        n = n or self.n
+        return self.M.gloss(p) or cut(self.M.words(p), n) if self.by_gloss else '"%s"%s' % (cut(self.M.clear(p), n), self.M.meant(p, n))
 
     def line(self, p, n=None):
         return '%s %s %s, %s: %s' % (p['id'], self.stamp(p), self.M.who(p['id']), '+'.join([p['act'], *p['more']]), self.words(p, n))
@@ -979,6 +1009,7 @@ def show_context(M, S, fits, length, inside=lambda t: True):
                 runs.append([a, b])
         out = ['%s %s, the curator' % (i, S.stamp(L[0])), '  "%s"' % ' [...] '.join(cut(text[a:b], n) for a, b in runs)]
         for p in L:
+            out += ['  %s%s' % (number(p['id']), x) for x in [M.meant(p)] if x]
             name = p['id'].partition('.')[2] and '%s %s' % (number(p['id']), '+'.join([p['act'], *(x for x in p['more'] if x in NOT_FIRM | {'standing'})]))
             out += ['  %s%s' % (name, x.strip().replace('to ', ' to ', 1)) for x in S.answers(p, m)]
             way = M.way(p) if p['act'] == 'accept' else None
@@ -998,7 +1029,7 @@ def show_context(M, S, fits, length, inside=lambda t: True):
         out = ['%s %s, the coordinator, its own words and not the curator\'s' % (i, S.stamp(L[0]))]
         for k, some in lines.items():
             what = '; '.join(does(p) for p in some)
-            out.append('  "%s" %s' % (cut(text[slice(*k)], 10 ** 6) if isinstance(k, tuple) else cut(M.clear(some[0]), c[weight(some[0])]), what))
+            out.append('  "%s" %s' % (cut(text[slice(*k)], 10 ** 6) if isinstance(k, tuple) else cut(M.clear(some[0]), c[weight(some[0])]), what) + ('' if isinstance(k, tuple) else M.meant(some[0])))
         return '\n'.join(out)
 
     def does(p):
@@ -1077,15 +1108,15 @@ def main(*what):
     M = Marks(tag)
     if not M.points:
         sys.exit('no marks by the name ' + tag)
-    S = Print(M, says='says' in o)
+    S = Print(M, gloss='gloss' in o)
     about = o.get('about') or [x for x in o.get('context', ()) if x]
-    fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not about or re.search(about[0], ' '.join([p.get('says', ''), p['subject'], M.words(p), *p.get('topic', ())]), re.I)) and (not o.get('matter') or (p.get('episode') or '').startswith(o['matter'][0])) and (not o.get('topic') or re.search(o['topic'][0], ' / '.join(p.get('topic', ())), re.I)) and (
+    fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not about or re.search(about[0], ' '.join([M.gloss(p), p['subject'], M.words(p), *p.get('topic', ())]), re.I)) and (not o.get('matter') or (p.get('episode') or '').startswith(o['matter'][0])) and (not o.get('topic') or re.search(o['topic'][0], ' / '.join(p.get('topic', ())), re.I)) and (
         not o.get('kind') or {p['act'], *p['more']} & set(o['kind'][0].split(',')))
     if 'topics' in o:
         for (wide, narrow), n in sorted(collections.Counter(tuple(p['topic']) for p in M.points.values() if p.get('topic') and fits(p)).items()):
             print('%3d  %s / %s' % (n, wide, narrow))
     elif 'owed' in o:
-        show_owed(M, Print(M, int((o.get('words') or ['220'])[0]), 'says' in o), fits, o)
+        show_owed(M, Print(M, int((o.get('words') or ['220'])[0]), 'gloss' in o), fits, o)
     elif 'unanswered' in o:
         for p in filter(fits, M.unanswered()):
             print(S.line(p))

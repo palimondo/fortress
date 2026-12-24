@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
 """annotations.py: the stored form of the marks. The steps of a reading each write a file of their own while they run (marks-, extras-,
 claims-, again-, topics-, episodes-, names-); at the end of a context this joins them into one lens, annotations-NAME, which marks.py reads.
-SCHEME.md, section 2, describes it for whoever reads it.
+The reader's sentence on each point, its gloss, goes into a second one, glosses-NAME. SCHEME.md, section 2, describes both for whoever reads them.
 
   annotations.py --join STEPS NAME            joins what the steps have left, a file for each context; STEPS is the tag of the steps, as
                                               marks.py takes it: talk+extras-talk.small+topics-talk.large
-                                              --drop says leaves a field out of the points; --out DIR writes to another base
+                                              --drop glosses leaves these out, --drop subject,topic,opens a field of the points;
+                                              --out DIR writes to another base
   annotations.py --check NAME                 whether every number stands once in its message, and every pointer leads to a point
   annotations.py --size NAME                  how large it is beside the talk that it is about, field by field
+  annotations.py --gloss NAME ID...           the gloss of a point, or those of a message
 
 The first line of a file says what it is, as in every lens; then comes a line for each message or text that holds marks:
 
   {"id":"c2622ea3-8415","episode":"68f28ffe-4a81.1","subject":"copy hook","topic":"copies of the coordinator",
-   "points":[{"n":1,"at":[0,24],"act":"accept","to":["cd095b97-1d78.3"],"says":"..."},{"n":3,"at":[25,61],"act":"request+standing","to":["?hook size"]}]}
+   "points":[{"n":1,"at":[0,24],"act":"accept","to":["cd095b97-1d78.3"]},{"n":3,"at":[25,61],"act":"request+standing","to":["?hook size"]}]}
 
 The points stand in the order of the text. "n" is a point's number in its message, and "c2622ea3-8415.3" points to it: the number, not the
 place in the array. It never changes, and once a point has fallen away its number is not given again; "gone" beside the ID lists these. A
 field beside the ID holds for every point that hasn't its own; null says that the point has none. A place is a string: "ID.n" a point,
 "ID[a:b]" words that no point holds, "ID" a message or work, "?words" words from before that a script has to look for, "page" the passage of
 a page. topics.json in the same folder has the wide topics, each with its narrow ones.
+
+A line of glosses-NAME, by the same numbers: {"id":"c2622ea3-8415","glosses":{"1":"The curator wants the hook switched on at once."}}
+A script fetches a gloss where the words of a point say too little by themselves, or are cut, and looks for a word in it too.
 """
 import collections
 import json
@@ -31,13 +36,17 @@ import instruction as I
 
 W = B.W
 SHARED = ('episode', 'subject', 'topic')                # what stands beside the ID, if points agree on it
-OPTIONAL = ('says', 'subject', 'topic', 'opens')        # what can be left out, each with less in the answers that use it
+OPTIONAL = ('glosses', 'subject', 'topic', 'opens')        # what can be left out, each with less in the answers that use it
 PLACE = re.compile(r'(\w{8}-\w{4}(?:\.\d+)?)(?:\[(\d+):(\d+)\])?$')
 number = lambda i: int(i.partition('.')[2] or 0)
 
 
 def lens(name):
     return 'annotations-' + name
+
+
+def beside(name):
+    return 'glosses-' + name
 
 
 def table(name, base=B.TRIAL):
@@ -107,7 +116,7 @@ def pack(points, episodes, names, read, gone=None, drop=()):
             x = dict(n=number(p['id']), at=p['at'], act='+'.join([p['act'], *p['more'], *([p['ground']] if p.get('ground') in I.HELD else [])]))
             x.update({k: [place(t) for t in p[k]] for k in I.LINKS if p.get(k)})
             x.update({k: f.get(k) for k in SHARED if k in line and f.get(k) != line[k]})
-            x.update({k: p[k] for k in ('made', 'says') if k in p and k not in drop})
+            x.update({k: p[k] for k in ('made',) if k in p})
             if p['id'] in episodes and 'opens' not in drop:
                 x['opens'] = {k: v for k, v in episodes[p['id']].items() if k != 'id' and v}
             line['points'].append(x)
@@ -117,6 +126,19 @@ def pack(points, episodes, names, read, gone=None, drop=()):
             line['names'] = said[i]
         out.append(line)
     return out
+
+
+def explained(lines, points):
+    """The glosses of a context, a line for each message of its stored form."""
+    for line in lines:
+        said = {str(x['n']): points[i]['says'] for x in line['points'] for i in ['%s.%d' % (line['id'], x['n'])] if points[i].get('says')}
+        if said:
+            yield dict(id=line['id'], glosses=said)
+
+
+def glosses(name, part, base=B.TRIAL):
+    """{point: its gloss}, as far as they are kept."""
+    return {'%s.%s' % (x['id'], n): text for x in B.stored(beside(name), part, base) or () for n, text in x['glosses'].items()}
 
 
 def unpack(lines, wide):
@@ -191,11 +213,15 @@ def write(tag, name, part, drop=(), base=B.TRIAL):
     if wrong:
         return False, wrong
     topics(name, base, {p['topic'][1]: p['topic'][0] for p in points.values() if p.get('topic')})
-    path, on = W.lenses.lens_file(base, lens(name), part.name), lambda x: W.lenses.lens_file(B.TRIAL, x, part.name)
+    on = lambda x: W.lenses.lens_file(B.TRIAL, x, part.name)
     heads = {x: W.lenses.lines(on(x))[0] for x in ['marks-' + tag.split('+')[0], *tag.split('+')[1:]] if os.path.exists(on(x))}
-    head = dict(lens=lens(name), of=part.of, part=part.part, on=dict(conversation=W.lenses.hash_of(on('conversation'))), by={x: h['by'] for x, h in heads.items()}, made=max(h['made'] for h in heads.values()))
-    text = ''.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '\n' for x in [head] + pack(points, episodes, names, read, gone, drop))
-    return W.lenses.conversation.save(path, text.encode('utf-8', 'replace'), part.start, part.end), []
+    head = dict(of=part.of, part=part.part, on=dict(conversation=W.lenses.hash_of(on('conversation'))), by={x: h['by'] for x, h in heads.items()}, made=max(h['made'] for h in heads.values()))
+    lines, new = pack(points, episodes, names, read, gone, drop), []
+    for x, L in (lens(name), lines), (beside(name), list(explained(lines, points)) if 'glosses' not in drop else []):
+        if L:
+            text = ''.join(json.dumps(y, ensure_ascii=False, separators=(',', ':')) + '\n' for y in [dict(lens=x, **head), *L])
+            new.append(W.lenses.conversation.save(W.lenses.lens_file(base, x, part.name), text.encode('utf-8', 'replace'), part.start, part.end))
+    return any(new), []
 
 
 def join(tag, name, drop=(), base=B.TRIAL):
@@ -224,7 +250,7 @@ def check(name, base=B.TRIAL):
 
 
 def size(name, base=B.TRIAL):
-    talk, n, marks, fields = 0, 0, 0, collections.Counter()
+    talk, n, marks, extra, fields = 0, 0, 0, 0, collections.Counter()
     for part in W.everything()[0]:
         path = W.lenses.lens_file(base, lens(name), part.name)
         if os.path.exists(path):
@@ -232,12 +258,15 @@ def size(name, base=B.TRIAL):
             talk += sum(len(r['text']) for r in W.rows(part) if r['kind'] in ('curator', 'coordinator'))
             with open(path) as f:
                 marks += len(f.read())
+            if B.stored(beside(name), part, base):
+                with open(W.lenses.lens_file(base, beside(name), part.name)) as f:
+                    extra += len(f.read())
             for line in B.stored(lens(name), part, base):
                 for p in [{k: v for k, v in line.items() if k != 'points'}, *line['points']]:
                     fields.update({k: len(json.dumps(v, ensure_ascii=False)) + len(k) + 4 for k, v in p.items()})
                 fields['number of points'] += len(line['points'])
     points = fields.pop('number of points', 0)
-    print('%d contexts, %d points: %d characters beside %d of talk, %.2f to 1' % (n, points, marks, talk, marks / max(1, talk)))
+    print('%d contexts, %d points: %d characters beside %d of talk, %.2f to 1; the glosses beside them %d, %.2f to 1' % (n, points, marks, talk, marks / max(1, talk), extra, extra / max(1, talk)))
     print('; '.join('%s %d' % x for x in fields.most_common()))
 
 
@@ -257,6 +286,11 @@ def main(*what):
         print('%d contexts joined, %d of them new or changed' % join(rest[1], rest[2], drop, base))
     elif rest[0] == '--check':
         print('\n'.join(check(rest[1], base)) or 'every number stands once, and every pointer leads to a point')
+    elif rest[0] == '--gloss':
+        for part in W.everything()[0]:
+            for i, text in glosses(rest[1], part, base).items():
+                if any(i == x or B.bare(i).startswith(x) for x in rest[2:]):
+                    print(i, text)
     elif rest[0] == '--size':
         size(rest[1], base)
     else:

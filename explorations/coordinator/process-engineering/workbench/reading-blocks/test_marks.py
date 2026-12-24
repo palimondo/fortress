@@ -195,11 +195,11 @@ def owed(B, K, Q):
     fate = {q['id']: (f, by) for f, by, q in M.yes(M.points[i(15, 1)])[1]}
     assert fate[i(14, 2)] == ('put again after it was put off, if it is the same offer as ' + i(12, 1), i(13, 2)) and fate[i(12, 2)][0] == 'covered', fate
     out = shown(Q, 'hand', '--yes', ident(13))
-    assert 'covers: %s' % i(12, 2) in out and '"Shall I mend the printer?"' in out and 'beside it, untouched: %s' % i(12, 4) in out and 'the reader says so' not in out, out
+    assert 'covers: %s' % i(12, 2) in out and '"Shall I mend the printer?"' in out and 'beside it, untouched: %s' % i(12, 4) in out and 'the reader says so' not in out.replace('(gloss: the reader says so)', ''), out
     assert text[ident(13)].text in out and '   | ' + text[ident(12)].text in out, out           # the message and what it answers, whole
     # what a worker gets: the curator's own words, a yes with what it answers, and nothing told in other words
     out = shown(Q, 'hand', '--context', 'letters|printer')
-    assert '"One use for the register is my letters."' in out and '.1 accept to %s: "Shall I mend the printer?"' % i(12, 2) in out and 'the reader says so' not in out and 'Shall I paint' not in out, out
+    assert '"One use for the register is my letters."' in out and '.1 accept to %s: "Shall I mend the printer?"' % i(12, 2) in out and 'the reader says so' not in out.replace('(gloss: the reader says so)', '') and 'Shall I paint' not in out, out
     assert '%s 01-01 10:09' % ident(9) in out and len(shown(Q, 'hand', '--context', 'e', '--length', '700')) < 900
     out = shown(Q, 'hand', '--owed')
     assert out.index('You found fault') < out.index('It still jams.') < out.index('nobody says that it is done (') < out.index('"you get one page with') < out.index('nobody says where that went') < out.index('I never said that the letters') < out.index('It waits for you'), out
@@ -223,10 +223,10 @@ def lists():
     def point(k, act, words, *to, **more):
         n[k] += 1
         a = text[ident(k)].text.index(words)
-        L.append(dict(id=i(k, n[k]), at=[a, a + len(words)], act=act, more=more.pop('more', []), says='x', subject=more.pop('subject', 'x'), to=[t if isinstance(t, dict) else dict(id=t) for t in to], **more))
+        L.append(dict(id=i(k, n[k]), at=[a, a + len(words)], act=act, more=more.pop('more', []), says=more.pop('says', ''), subject=more.pop('subject', 'x'), to=[t if isinstance(t, dict) else dict(id=t) for t in to], **more))
     point(1, 'request', 'Order the seeds for spring.')
     point(1, 'question', 'Is the shed dry?')
-    point(1, 'request', 'Mend the gate.')
+    point(1, 'request', 'Mend the gate.', says='The curator wants the garden gate mended.')
     point(1, 'request', 'Put the paint on the shopping list.')
     point(1, 'request', 'Always lock the shed.', more=['standing'])
     point(2, 'inform', 'The gate is on the list for Saturday.', i(1, 3), more=done)
@@ -254,7 +254,7 @@ def lists():
     point(10, 'accept', 'About the fence and the nails, fine by me.', i(7, 4), subject='fence')
     point(11, 'offer', 'May I burn the leaves?', subject='leaves')
     point(11, 'offer', 'Shall I sweep the yard?', subject='yard')
-    point(12, 'accept', 'Burn them.', i(11, 1), subject='leaves')
+    point(12, 'accept', 'Burn them.', i(11, 1), subject='leaves', says='The curator wants the leaves burnt.')
     point(12, 'accept', 'EXACTLY what I meant about the wall.', i(7, 5), more=['alloPositive'], subject='wall')
     point(13, 'inform', 'The leaves are burnt.', i(12, 1), more=done, subject='leaves')
     point(13, 'offer', 'May I sweep the yard now?', restates=[dict(id=i(11, 2))], subject='yard')
@@ -395,6 +395,10 @@ def lists():
     Q.LONG = was
     J = [json.loads(x) for x in shown(Q, 'hand', '--owed', '--json').split('\n') if x]
     assert {x['group'] for x in J if x['id'] == i(9, 3)} == {'promised'} and [x['under'] for x in J if x['id'] == i(9, 3)] == [i(8, 1)]
+    # a gloss stands behind words that say too little alone, or that are cut, and nowhere else
+    out = shown(Q, 'hand', '--owed', '--whole')
+    assert '"Burn them." (gloss: The curator wants the leaves burnt.)\n' in out and '"Mend the gate."\n' in out and out.count('The curator wants') == 1, out
+    assert '"Mend t [...] te." (gloss: The curator wants the garden gate mended.)' in shown(Q, 'hand', '--owed', '--whole', '--words', '9')
     # a worker's context: both sides, each named, and what waits for the curator and holds the matter up
     out = shown(Q, 'hand', '--context', 'hedge')
     assert '.1 accept names this way, %s: "2. **Cut one side,**' % ident(7) in out and ".2 settled it alone (no word of the curator's on it)" in out and '.4 put off (nobody says that it is done)' in out and 'The roots wait for item 12.' in out and '%s 01-01 10:09, the coordinator, its own words and not the curator\'s' % ident(9) in out, out
@@ -405,7 +409,7 @@ def lists():
     import annotations as A
     part = B.W.everything()[0][0]
     line = lambda k: [x for x in B.stored('annotations-hand', part) if x['id'] == ident(k)][0]
-    assert line(23)['points'][1] == dict(n=2, at=[20, 46], act='accept', to=[i(22, 2), i(22, 3)], subject='kitchen', says='x') and line(23)['subject'] == 'lamp rule', line(23)
+    assert line(23)['points'][1] == dict(n=2, at=[20, 46], act='accept', to=[i(22, 2), i(22, 3)], subject='kitchen') and line(23)['subject'] == 'lamp rule', line(23)
     assert [x['n'] for x in line(7)['points']] == [1, 2, 4, 3, 5]              # the order of the text; a number is a name and no place
     # a point that falls away takes its number with it; a number that is given again, or to other words, or that leads nowhere is told
     keep = lambda some: K.keep('marks-hand', some, 'by hand', 'conversation', [ident(k) for k in range(1, 41)])
@@ -484,12 +488,14 @@ def joined(Q, tag, name, *asks):
     for x in asks:
         one, two = shown(Q, tag, *x), shown(Q, A.lens(name), *x)
         assert one == two and one, (x, [y for y in zip(one.split('\n'), two.split('\n')) if y[0] != y[1]][:3])
+    assert '"says"' not in open(A.W.lenses.lens_file(A.B.TRIAL, A.lens(name), part.name)).read() and set(A.glosses(name, part)) == {i for i, p in A.steps(tag, part)[0].items() if p.get('says')} != set()
     assert [x[0] for x in (A.steps(tag, part), A.load(name, part))][0].keys() == A.load(name, part)[0].keys()
     assert A.write(tag, name, part) == (False, []) and A.check(name) == []                 # a second time it changes nothing
     size = lambda x: os.path.getsize(A.W.lenses.lens_file(A.B.TRIAL, x, part.name))
     assert size(A.lens(name)) < sum(size(x) for x in ['marks-' + tag.split('+')[0], *tag.split('+')[1:]]), size(A.lens(name))
-    A.main('--join', tag, name + '-short', '--drop', 'says')
-    assert shown(Q, tag, '--owed', '--whole', '--all') == shown(Q, A.lens(name + '-short'), '--owed', '--whole', '--all') and 'says' not in open(A.W.lenses.lens_file(A.B.TRIAL, A.lens(name + '-short'), part.name)).read()
+    A.main('--join', tag, name + '-short', '--drop', 'glosses')
+    bare = lambda x: re.sub(r' \(gloss: [^)]*\)', '', x)
+    assert bare(shown(Q, tag, '--owed', '--whole', '--all')) == bare(shown(Q, A.lens(name + '-short'), '--owed', '--whole', '--all')) and not A.glosses(name + '-short', part)
 
 
 def shown(Q, *what):
@@ -591,7 +597,7 @@ def inside():
         assert len(asked) == 3 and ('one plain sentence' in asked[0]) == (says == 'needed'), asked
         assert '1. curator, question: (search) "Can it find a name?"\n' in asked[1] and ('accept: (printer) "Yes, mend the printer."' + ' = The curator says yes.' * (says == 'needed') + '\n') in asked[1], asked[1]
         assert '4. curator, request: (printer) "The letters wait until I am back."\n' in asked[1] and '1. search (Can it find a name?)' in asked[2], asked[1:]
-        assert ('The curator says yes.' if says == 'needed' else 'accept: Yes, mend the printer.') in shown(Q, says, '--kind', 'accept', '--says')
+        assert ('The curator says yes.' if says == 'needed' else 'accept: Yes, mend the printer.') in shown(Q, says, '--kind', 'accept', '--gloss')
     K.Sessions.call = first
 
     # a turn at a time: the ground and the points that wait are shown, and nothing before the turn may be marked
@@ -637,7 +643,7 @@ def inside():
     newest(K, Q, R)
 
     # the stored form: the steps of one reading in one file, with the wide topics in a table
-    joined(Q, 't+extras-t.large+topics-t.large', 't', ['--owed', '--whole', '--all'], ['--topics'], ['--all'], ['--all', '--says'], ['--kind', 'standing'], ['--topic', 'time limit'])
+    joined(Q, 't+extras-t.large+topics-t.large', 't', ['--owed', '--whole', '--all'], ['--topics'], ['--all'], ['--all', '--gloss'], ['--kind', 'standing'], ['--topic', 'time limit'])
     J, t = Q.Marks('annotations-t'), json.load(open(os.environ['READING_BASE'] + '/annotations-t/topics.json'))
     assert t == {'the work': ['tests', 'the time limit']} and J.points[i(3, 3)]['topic'] == ['the work', 'the time limit'] and [n['name'] for n in J.names] == ['dry run'] and len(J.episodes) == 4, (t, J.names, J.episodes)
     none = lambda M: {k: v == 'none' for k, v in M.read.items() if M.who(k) == 'curator'}

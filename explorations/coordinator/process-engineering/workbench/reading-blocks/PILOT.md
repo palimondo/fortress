@@ -10,7 +10,7 @@
 - **The misses came from the reading too,** not only from the steps over the marks. Two judges showed it: an order counted as done because of a sentence that came 13 seconds later, five promised steps stood in one point, and an idea beside a question had no point. "What the judges found" has the cases.
 - **What the chosen reader finds,** by the repeat that the key had never seen: 95 of 100 of the curator's points, 84 with a line of their own. Not the 99 and 94 of its first reading, which the key was fitted to.
 - **Since then the reader's text and the scripts are mended:** 92 to 94 with a line of their own, and nothing closes a line but a commit or the curator's own word. See "The mending".
-- **Then the queries were mended too,** in `marks.py` alone, after a proof on 8 December had failed two of its three parts. On four further days all 29 things that were owed stand on the list, one of them only among what is counted. One line was closed wrongly, and the rule behind it is changed. See "The queries, mended".
+- **Then the queries were mended too,** in `marks.py` alone, after a proof on 8 December had failed two of its three parts. On four further days all 29 things that were owed stand on the list, one of them only among what is counted. One line was closed wrongly, and the rule behind it is changed. The marks have a stored form now, a line for a message, smaller than the talk. See "The queries, mended".
 - **The cap was passed:** 17.32 dollars instead of 17. The closings cost 1.21 where I had reckoned 0.40. I stopped there. 0.45 of the sum are my estimate for sessions that I had stopped before they told their price.
 
 "Middle", "small" and "large" are the readers by size, as in PILOT-PLAN.md. A token of the small one costs a twentieth of the middle one's, a token of the large one twice as much.
@@ -194,14 +194,14 @@ The proof on the morning of 8 December, by somebody who had mended nothing, pass
 - **The known lines of the 19th and the 24th** (`known.json`): 27 of 30 on the list and none closed wrongly, the same as before.
 - **A long list is a map.** The morning of 24 December had 314 things on 685 lines. It has 132 entries on 23 matters now, and the first answer is those 23 lines. All that is marked by now, from 1 December on, has 467 matters.
 
-**The stored form.** On 58 contexts with 18,177 points and 3.47 million characters of talk, the steps' files have 8.65 million characters, 2.5 to 1. Joined, one line for a message, they have 4.16, 1.20 to 1, and without `says` 2.67, 0.77 to 1. All nineteen queries that I held against each other, over the 58 contexts, give the same answers from the steps' files and from the stored form. SCHEME.md, section 2, describes the form.
+**The stored form.** On 58 contexts with 18,177 points and 3.47 million characters of talk, the steps' files have 8.65 million characters, 2.5 to 1. Joined, one line for a message, the marks have 2.67, 0.77 to 1. The glosses, a reader's sentence on each point, lie in a file of their own with 1.61, 0.46 to 1. All nineteen queries that I held against each other, over the 58 contexts, give the same answers from the steps' files and from the stored form. SCHEME.md, section 2, describes the form.
 
 **How the marks can be kept.** They lie only in the scratchpad so far. A line holds IDs, numbers, ranges and values, and words of two kinds:
 
-- **Words of the reader's:** `says`, a sentence; `subject` and the topic, one to eleven words each; the `subject`, `wanted` and `came` of an episode.
+- **Words of the reader's:** `subject` and the topic, one to eleven words each; the `subject`, `wanted` and `came` of an episode; and in the other file the glosses.
 - **Words of the talk:** a few after "?" where a place lay before the text, and the explained names.
 
-So a form without words of the conversation leaves out `says`, `wanted`, `came` and the names, and puts the place that a script finds in place of the words after "?". The topics and subjects stay: they are labels in words, and somebody has to look over them once, since a label too can give something away. The words themselves come from the conversation, by ID and range.
+So a form without words of the conversation leaves out the file of the glosses, `wanted`, `came` and the names, and puts the place that a script finds in place of the words after "?". The topics and subjects stay: they are labels in words, and somebody has to look over them once, since a label too can give something away. The words themselves come from the conversation, by ID and range.
 
 Keys, outputs and the session: `/tmp/claude-0/s/942566632896/scratchpad/annotations-proof/`.
 
