@@ -1,8 +1,8 @@
 #!/bin/bash
-# Tests copy-question.sh on made-up hook inputs, in a home folder of its own. Prints one line for each case and
+# Tests clone-question.sh on made-up hook inputs, in a home folder of its own. Prints one line for each case and
 # exits 1 if one fails.
 
-hook=$(cd "$(dirname "$0")" && pwd)/copy-question.sh
+hook=$(cd "$(dirname "$0")" && pwd)/clone-question.sh
 export HOME=$(mktemp -d); mkdir "$HOME/.claude"; trap 'rm -rf "$HOME"' EXIT
 unset FORTRESS_HEADLESS CLAUDE_PID
 bad=0
@@ -15,7 +15,7 @@ try() {
 
 try pass "the first call of a turn" PreToolUse p1
 try stop "the second call" PreToolUse p1
-grep -q 'You are a copy. Finish the ask and inform the main coordinator.' "$HOME/said" || { echo "FAIL  the question gives the copy's prompt"; bad=1; }
+grep -q 'You are a clone. Finish the ask and inform the main coordinator.' "$HOME/said" || { echo "FAIL  the question gives the clone's prompt"; bad=1; }
 try stop "the third call of the same message" PreToolUse p1
 try pass "the message ends" PostToolBatch p1
 try pass "the call made again" PreToolUse p1
@@ -23,9 +23,9 @@ try pass "the message ends" PostToolBatch p1
 try pass "a later call of the turn" PreToolUse p1
 try pass "the next turn's first call" PreToolUse p2
 try pass "the message ends" PostToolBatch p2
-try pass "a copy's call" PreToolUse p2 '{"agent_id":"a1","agent_type":"fork"}'
+try pass "a clone's call" PreToolUse p2 '{"agent_id":"a1","agent_type":"fork"}'
 try stop "the next turn's second call, in a message of its own" PreToolUse p2
-sed -i -E 's/[0-9]+$/1/' "$HOME/.claude/copy-question.s"
+sed -i -E 's/[0-9]+$/1/' "$HOME/.claude/clone-question.s"
 try pass "a call long after the question, with no end of the message seen" PreToolUse p2
 bash() { jq -nc --arg c "$1" '{tool_name: "Bash", tool_input: {command: $c}}'; }
 try pass "the first call that counts" PreToolUse f1 "$(bash 'cat a.txt')"

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Stops the coordinating session's second tool call of a turn once, and asks whether a copy of itself can
+# Stops the coordinating session's second tool call of a turn once, and asks whether a clone of itself can
 # finish the work. Run from .claude/settings.json.
 #
 # The curator, 2026-12-24, 10:40 UTC: "we need to write a hook that stops your second consequent tool call to
@@ -12,8 +12,8 @@
 #
 # It runs on three events:
 #   PreToolUse     counts the calls of the turn, by the prompt_id in the hook's input. It counts only the tools
-#                  that the matcher in settings.json names, those whose work a copy can do. So the launch of a
-#                  copy, a skill's loading, a check-in's arming and the like pass and do not count.
+#                  that the matcher in settings.json names, those whose work a clone can do. So the launch of a
+#                  clone, a skill's loading, a check-in's arming and the like pass and do not count.
 #                  Of the named tools, these calls pass and do not count either ("free" below):
 #                  - reading the record, at any size: "Record is essential knowledge. You deprive yourself of the
 #                    context to make reasonable decisions. That's why reading record is exempted." (the curator,
@@ -25,19 +25,19 @@
 #                    costs its whole text.
 #                  A shell command that holds "no-clone: " and a reason, in a comment or an echo, passes knowingly:
 #                  the coordinator has asked itself, and the rest of the turn is not asked ("own" below). The
-#                  reason stands in the transcript, where copy-hook-stops.py lists it. The curator, 12:3x: "some kind
+#                  reason stands in the transcript, where clone-hook-stops.py lists it. The curator, 12:3x: "some kind
 #                  of override keyword that you echo or somehow use in a shell script if you want to bypass it
 #                  knowingly".
 #   PostToolBatch  ends the message whose call was stopped. The later calls of that message are stopped with it,
 #                  so that no commit runs after an edit that did not. After it every call of the turn passes.
 #   SessionStart   after a compaction, a /clear or a new start: the turn that boots is not asked.
 #
-# A subagent, a copy among them, has an agent_id. A headless session is started from another session's shell, so
+# A subagent, a clone among them, has an agent_id. A headless session is started from another session's shell, so
 # its process has CLAUDECODE in the environment that it started with. Both are left alone.
 #
-# The state is one line in ~/.claude/copy-question.<session>: the prompt, the stage and the time. The question
+# The state is one line in ~/.claude/clone-question.<session>: the prompt, the stage and the time. The question
 # lapses after 30 seconds, so that a missed PostToolBatch cannot hold the session.
-# Test: test-copy-question.sh, beside this file.
+# Test: test-clone-question.sh, beside this file.
 
 IFS='|' read -r agent session prompt event free own < <(jq -r '
   def record: test("(^|[\\s\u0027\"=:/])(explorations/(coordinator/|\\S*\\.md\\b)|\\.claude/skills/)")
@@ -52,7 +52,7 @@ IFS='|' read -r agent session prompt event free own < <(jq -r '
 [[ -n $agent || -z $session || -n ${FORTRESS_HEADLESS:-} ]] && exit 0
 grep -qz '^CLAUDECODE=' "/proc/${CLAUDE_PID:-none}/environ" 2>/dev/null && exit 0
 
-state=~/.claude/copy-question.$session
+state=~/.claude/clone-question.$session
 exec 9>>"$state" && flock -w 5 9
 read -r p stage at < "$state"
 now=$(date +%s)
@@ -72,7 +72,7 @@ case $event in
     if [[ $p != "$prompt" ]]; then put "$prompt" looked; exit 0; fi
     case $stage in
       looked) put "$prompt" asking
-        stop 'This is your second tool call in this turn, stopped once, as the curator ordered. Is the answer all that you need from this work? Then a copy of yourself can finish it: launch it with the Agent tool, subagent_type "fork", and this prompt: "You are a copy. Finish the ask and inform the main coordinator." It knows everything that you know, so retell nothing, and only its answer settles in your context. If the work must stay with you, or if this call finishes it, make the same call again: it passes, and you are not asked again in this turn. When you know it beforehand, end the first command with a comment, # no-clone: and why; then you are not stopped at all. The curator knows of this stop, so your answer needs no word on it.' ;;
+        stop 'This is your second tool call in this turn, stopped once, as the curator ordered. Is the answer all that you need from this work? Then a clone of yourself can finish it: launch it with the Agent tool, subagent_type "fork", and this prompt: "You are a clone. Finish the ask and inform the main coordinator." It knows everything that you know, so retell nothing, and only its answer settles in your context. If the work must stay with you, or if this call finishes it, make the same call again: it passes, and you are not asked again in this turn. When you know it beforehand, end the first command with a comment, # no-clone: and why; then you are not stopped at all. The curator knows of this stop, so your answer needs no word on it.' ;;
       asking) ((now - at > 30)) || stop 'Stopped with the call before it in this message.' ;;
     esac ;;
 esac

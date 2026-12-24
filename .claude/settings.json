@@ -59,7 +59,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/user/fortress/.claude/hooks/copy-question.sh",
+            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
             "timeout": 10
           }
         ]
@@ -71,7 +71,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/user/fortress/.claude/hooks/copy-question.sh",
+            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
             "timeout": 10
           }
         ]
@@ -82,7 +82,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/home/user/fortress/.claude/hooks/copy-question.sh",
+            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
             "timeout": 10
           }
         ]
