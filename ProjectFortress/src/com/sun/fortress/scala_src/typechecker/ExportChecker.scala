@@ -122,7 +122,12 @@ object ExportChecker {
       toSet(component.exports).flatMap(withConstituents).toList.
         sortWith((a1,a2) => (a1.getText compareTo a2.getText) < 0).
         partition(e => ! globalEnv.api(e).comprises.isEmpty)
-    for ( e <- simple ::: whole ) {
+    val exported = simple ::: whole
+    /* The component's functions of a name that can satisfy an exported declaration. */
+    def candidates(name: IdOrOpOrAnonymousName): Set[FnDecl] =
+      satisfyingFunctions(overloadingChecker, toSet(component.functions.matchFirst(name)),
+                          exported.flatMap(e => declaredFunctions(toSet(globalEnv.api(e).functions.matchFirst(name)))))
+    for ( e <- exported ) {
       // We are assured at this point that all exported API names refer to an
       // API in the globalEnv
       val api = globalEnv.api(e)
@@ -201,8 +206,7 @@ object ExportChecker {
               if ( lvalue.getIdType.unwrap.isInstanceOf[ArrowType] &&
                    component.functions.firstSet.contains(v) ) {
                 // no overloading for abstract function declarations for now
-                val overloadingInComp =
-                  overloadingChecker.coverOverloading(toSet(component.functions.matchFirst(v)))
+                val overloadingInComp = candidates(v)
                 matching(lvalue, overloadingInComp) match {
                   case Some(f) => satisfies(f, v, lvalue)
                   case None =>
@@ -234,8 +238,7 @@ object ExportChecker {
           val overloadingInAPI =
             uncoveredDeclarations(overloadingChecker, toSet(fnsInAPI.matchFirst(f)))
           val compFns = toSet(fnsInComp.matchFirst(f))
-          val overloadingInComp =
-            uncoveredDeclarations(overloadingChecker, compFns)
+          val overloadingInComp = candidates(f)
 // 	  if (f.isInstanceOf[IdOrOp] && f.asInstanceOf[IdOrOp].getText.contains("println")) {
 // 	        System.out.println("API overloadingInAPI:\n" + overloadingInAPI)
 // 		System.out.println("Component overloading:\n" + overloadingInComp)
@@ -792,7 +795,28 @@ object ExportChecker {
    */
   private def uncoveredDeclarations(checker: OverloadingChecker,
                                     fns: Set[JavaFunction]): Set[FnDecl] =
-    uncoveredIn(checker.globalOracle, checker.typeAnalyzer, fns).collect { case SDeclaredFunction(fd) => fd }
+    declaredFunctions(uncoveredIn(checker.globalOracle, checker.typeAnalyzer, fns))
+
+  private def declaredFunctions(fns: Set[JavaFunction]): Set[FnDecl] =
+    fns.collect { case SDeclaredFunction(fd) => fd }
+
+  /* The declared functions of fns, the component's of one name, that can satisfy a
+   * declaration of exported, the exported APIs' of that name: all but those that a
+   * function covers which no exported API declares, since from the spec
+   * (source-code.tex, "Export Statements"), "Given a set of overloaded declarations,
+   * it is not permitted to export some of them and not others."
+   */
+  private def satisfyingFunctions(checker: OverloadingChecker, fns: Set[JavaFunction],
+                                  exported: List[FnDecl]): Set[FnDecl] = {
+    val unexported = fns.filter {
+      case SDeclaredFunction(fd) => ! exported.exists(g => equalFnHeaders(g.getHeader, fd.getHeader, false))
+      case _ => true
+    }
+    fns.collect {
+      case f@SDeclaredFunction(fd)
+        if ! unexported.exists(g => f != g && coveredBy(checker.globalOracle, checker.typeAnalyzer, f, g)) => fd
+    }
+  }
 
   /* The cover: g, another function of f's name, covers f where g's parameter
    * type is strictly wider than f's and g's return type lies below f's, as
