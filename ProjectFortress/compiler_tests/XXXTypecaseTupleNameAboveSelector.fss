@@ -1,0 +1,26 @@
+(* A typecase clause's name bound at a tuple type above its selector's is a tuple of the selector's element types: it is taken apart, and its elements take method calls (typecase.tex, section "Typecase Expressions": its static type is the intersection of the two). *)
+component XXXTypecaseTupleNameAboveSelector
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+apart(p: (Sq, Any)): String =
+  typecase p of
+    q: (Shape, Any) => do
+      (s, r) = q
+      s.nm()
+    end
+    else => "else"
+  end
+
+run(): () = do
+  assert(apart((Sq, 1)), "sq", "the first element of a clause's name at a tuple type above the selector's")
+  println("PASS")
+end
+
+end

@@ -3516,6 +3516,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     public void forTypecase(Typecase x) {
         Expr expr = x.getBindExpr();
+        Type selector = exprType(expr);
         expr.accept(this);
         
         Label done = new Label();
@@ -3530,9 +3531,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitJumpInsn(GOTO, end);
             mv.visitLabel(next);
             if (c.getName().isSome()) {
-                bindAndGenerateClauseBody(c.getName().unwrap(), typ, c.getBody());
+                bindAndGenerateClauseBody(c.getName().unwrap(), clauseNameType(typ, selector), c.getBody());
             } else if (namesTupleElements(match)) {
-                bindElementsAndGenerateClauseBody((Pattern) match, (TupleType) typ, c.getBody());
+                bindElementsAndGenerateClauseBody((Pattern) match, (TupleType) clauseNameType(typ, selector), c.getBody());
             } else {
                 mv.visitInsn(POP);
                 c.getBody().accept(this);
@@ -3554,6 +3555,31 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          mv.visitLabel(done);
 
 
+    }
+
+    /* The type at which a typecase clause's name is stored, for a clause of type clause over
+     * a selector of type selector.  The checker gives the name the intersection of the two
+     * (typecase.tex, section "Typecase Expressions"), of which the JVM holds one: the
+     * selector's, where the clause's lies above it, or is a trait beside a type variable,
+     * since the JVM's verifier takes a value of any class at a trait's interface and an
+     * object's only at its own class; else the clause's.  A tuple's, element by element. */
+    private Type clauseNameType(Type clause, Type selector) {
+        if (selector instanceof TraitSelfType) selector = ((TraitSelfType) selector).getNamed();
+        if (clause instanceof TupleType && selector instanceof TupleType) {
+            TupleType ct = (TupleType) clause, st = (TupleType) selector;
+            int n = ct.getElements().size();
+            if (n < 2 || n != st.getElements().size() || ct.getVarargs().isSome() || st.getVarargs().isSome())
+                return clause;
+            List<Type> elements = new ArrayList<Type>(n);
+            for (int i = 0; i < n; i++)
+                elements.add(clauseNameType(ct.getElements().get(i), st.getElements().get(i)));
+            return NodeFactory.makeTupleType(NodeUtil.getSpan(ct), elements);
+        }
+        boolean variable = selector instanceof VarType;
+        if (!(variable || selector instanceof TraitType) || namesOpenedSize(selector)) return clause;
+        if (typeAnalyzer.lteq(selector, clause)) return selector;
+        return variable && clause instanceof TraitType &&
+            typeAnalyzer.typeCons(((TraitType) clause).getName()).ast() instanceof TraitDecl ? selector : clause;
     }
 
     private void bindAndGenerateClauseBody(Id name, Type typ, Block body) {
