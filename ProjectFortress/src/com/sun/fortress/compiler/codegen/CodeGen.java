@@ -668,6 +668,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
 
+    /** The traits that the apis which the component exports declare, by their names. */
+    private Map<String, TraitIndex> exportedTraits() {
+        Map<String, TraitIndex> out = new HashMap<String, TraitIndex>();
+        for (APIName a : component.getExports())
+            for (Map.Entry<Id, TypeConsIndex> t : env.api(a).typeConses().entrySet())
+                if (t.getValue() instanceof TraitIndex) out.put(t.getKey().getText(), (TraitIndex) t.getValue());
+        return out;
+    }
+
     // We need to expose this because nobody else helping CodeGen can
     // understand unqualified names (esp types) without it!
     public APIName thisApi() {
@@ -1355,7 +1364,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /* STypesUtil.overriddenNotProvided's list by the places of the declarations kept from being
      * inherited, then by those of the overrides (PLACE_ORDER). */
-    private static List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hiddenByPlace(
+    static List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hiddenByPlace(
             List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden) {
         List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = new ArrayList<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>(hidden);
         Collections.sort(byPlaceHidden, new Comparator<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>>() {
@@ -1449,7 +1458,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * candidates: so that where two candidates tie, the bridge that a compile writes follows
      * the source, and no identity hash of the JVM, which orders the set that holds them.
      */
-    private static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
+    static List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byPlace(Iterable<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls) {
         List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> out = new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) out.add(d);
         Collections.sort(out, PLACE_ORDER);
@@ -3200,6 +3209,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             }
         }
 
+        if (ClassPlan.SHOW)
+            for (Decl d : x.getDecls())
+                if (d instanceof TraitObjectDecl)
+                    ClassPlanComparison.show((TraitObjectDecl) d, typeAnalyzer, exportedTraits(), thisApi());
+
         for (Decl d : x.getDecls()) {
             if (d instanceof ObjectDecl) {
                 ObjectDecl od = (ObjectDecl) d;
@@ -4117,7 +4131,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return name + Naming.UP_INDEX + Naming.HEAVY_CROSS + generic_arrow_type;
     }
     
-    private final static String genericMethodClosureFinderSig = "(JLjava/lang/String;)Ljava/lang/Object;";
+    final static String genericMethodClosureFinderSig = "(JLjava/lang/String;)Ljava/lang/Object;";
     
     /**
      * Generates the method that is called to find the closure for a generic method.
@@ -6663,6 +6677,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else {
             cw.dumpClass( cnb.className );
         }
+        if (ClassPlan.COMPARE_INTO != null)
+            ClassPlanComparison.compare(x, cnb, typeAnalyzer, typeAnalyzer, payloadObjectSuper, exportedTraits(), thisApi());
         cw = prev;
         initializedInstanceFields_O = null;
         initializedStaticFields_TO = null;
@@ -7432,6 +7448,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else {
             newcg.cw.dumpClass( springBoardClassOuter );
         }
+        if (ClassPlan.COMPARE_INTO != null)
+            ClassPlanComparison.compare(x, cnb, newcg.typeAnalyzer, typeAnalyzer, null, exportedTraits(), thisApi());
         
         // Now lets dump out the functional methods at top level.
         cw = prev;
