@@ -1,0 +1,8 @@
+[
+ {"source": "Five mistakes of 27 and 28 September out of the lens \"failures\"."},
+ {"case": "k0090", "title": "Announced the numerics planning as a sequence, with Fable's blinded plan first.", "ts": "2026-09-27T15:48", "places": [{"role": "fault", "id": "987a14c6-5864", "words": "let's not serialize things that can be parallel"}, {"role": "wrong", "id": "b984f03d-28d5"}]},
+ {"case": "k0091", "title": "Said no new batch or worker would start until the curator reported the usage reset.", "ts": "2026-09-27T20:28", "places": [{"role": "fault", "id": "4d3a8f04-7d2c", "words": "No need to complicate our runs with synchronization"}, {"role": "wrong", "id": "e7f569c7-b3c7"}]},
+ {"case": "k0092", "title": "Reported batch 7 still working while the curator's app showed nothing running.", "ts": "2026-09-28T00:08", "places": [{"role": "fault", "id": "d1d4acbd-eae9", "words": "I don’t see anything in the UI"}, {"role": "wrong", "id": "cf7cabc0-dab6"}]},
+ {"case": "k0093", "title": "Passed the AnyIntegral clause to the curator for decision without running the nine steps.", "ts": "2026-09-28T04:31", "places": [{"role": "fault", "id": "0d32fe8f-b05c", "words": "Nine steps"}, {"role": "wrong", "id": "cc8143fe-da55"}]},
+ {"case": "k0094", "title": "Answered that 6b had already landed and that 6.5 was shelved to fill gaps.", "ts": "2026-09-28T04:44", "places": [{"role": "fault", "id": "50ef794f-2f4c", "words": "Sorry I meant 6.5 filing gaps. When? When best"}, {"role": "wrong", "id": "c50b93e9-40b5"}]}
+]

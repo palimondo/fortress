@@ -1,23 +1,14 @@
-# Context for a study: how the curator works
+# How the curator works: %(matters)d matters of design or troubleshooting, %(a)s to %(z)s UTC (share %(n)d of %(of)d)
 
-**The question.** How does the curator go about designing or troubleshooting something: not single questions, but the pattern of moves over a whole episode, in what order they come, what sets each off, and which move the coordinator could have made first? Write the answer so that the coordinator could reproduce the pattern on a new subject without the curator.
+**Who speaks.** The curator directs the revival of Fortress, a programming language. They decide; they often dictate, so some words are misheard. The coordinator is an AI session that does the work, sends workers and reports back.
 
-**Who speaks.** The curator directs the revival of Fortress, a programming language. They decide; they often dictate, so some words are misheard. The coordinator is an AI session that does the work, sends workers and reports back. All times are UTC. The talk runs from 15 December, 23:02, to 24 December, 15:24.
+**How this was made.** Models had marked the talk point by point: what each point does, what it goes back to, which episode it belongs to. A script cut the passages below by those marks. Nobody has read and picked them.
 
-**What this is.** Models had marked the talk point by point: what each point does, what it goes back to, which episode it belongs to. A script cut the passages below by those marks. Nobody has read and picked them, and nobody has judged them. No search is needed; everything here is in hand.
+**How to read a matter.** It is one or more episodes that the marks join; now and then something else stands among them. "Tied to matter 7": the marks lead from one to the other, so one may carry on the other, perhaps in another share.
+- **CURATOR**: the time and the ID of their message, how long after their last one in this matter, and what the coordinator did between, also for other work.
+- **set off by**: the words of the coordinator's, or the work, that the message goes back to. "In short" and "the marking reader's words" are a model's and not the talk's.
+- Then the curator's message, whole and in quotation marks. In brackets what the marks say that it does; where they and the words differ, the words count.
+- **coordinator**: what it answered, each point in the marking model's words. "Admits" is a fault that it names as its own.
+- The last lines say what each stretch wanted and what came of it, in the marking model's words. They can be wrong on what was settled for good: a later matter may show more.
 
-## How to read it
-
-- A *matter* is one or more episodes that the marks tie together. Section 1 has {TAKEN} matters whole, {MSGS} messages of the curator's. Section 2 counts over all episodes. Section 3 has {MID} more matters, one line for each message. Section 4 has {LOW} more, only the order of the moves.
-- In section 1 the curator's words stand whole, point by point, and the coordinator's points are cut: "[...]" is the cut. A line of the curator's without a number is a sentence that no mark holds. "[here words on another matter]" stands where the same message goes on about something else.
-- The number in brackets names a point within its matter. After the words come the marks, then what the point goes back to: "on [6]". Words quoted there are what it answers, where they aren't a numbered point. So what set a move off is what stands after "on", and what followed is every later point that says "on" its number.
-- *says again*: the same speaker had said or asked this before. *takes back*: these earlier words or this work were wrong, with the minutes that lay between. *in place of*: it holds from now on instead of the earlier one.
-- *finds fault*: the words name something that the coordinator or a worker did wrongly. *not understood*: the speaker says that they couldn't follow. *to hold from now on*: a rule or a measure, not an errand. *asks why* was set by a search for words, since no reader has yet marked what a question is after.
-- "between: 9 calls, launched, commits" is all the coordinator's work since the curator's last message in the matter, also work for other matters.
-- The marks come from models and are not all right: two readers gave a point the same act in 90 of 100 cases, and led it back to the same text in 86. Where a mark and the words differ, the words count.
-
-**What is left out.** {SMALL} matters with fewer than three messages of the curator's. In sections 3 and 4, most words. Points about the study of how the curator decides, by their topic, so that no earlier answer stands here. Everything after 24 December, 15:24. Matters went into section 1 by turns: the one with the most designing marks (suggests, settles, a rule, says back), then the one with the most fault found and causes asked for, each time from another wide topic, none longer than an eighth, up to {LENGTH} characters.
-
-**Words of the project that the talk takes as known.** Without a date from its own glossary; with a date in the coordinator's words from the talk:
-
-{NAMES}
+**What is left out.** %(left)d matters: those with fewer than four messages of the curator's or with fewer than two marks of designing, of a fault or of a cause, and those for which there was no room. %(all)d matters stand in all shares together. The coordinator's answers stand only in short.
