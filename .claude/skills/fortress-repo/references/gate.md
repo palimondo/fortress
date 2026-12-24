@@ -48,7 +48,7 @@ Run these steps from the tree's root. Keep the logs of steps 2 to 4 in `tmp/gate
    Each line that the comparison prints is red, except a `COUNT SUMMED` line. For that line, check that each changed count comes from a test that your change moved, added or deleted.
 6. The atomic runs: run `explorations/coordinator/tools/atomic-runs.sh tmp/gate/out/summary.txt`, detached. It runs programs that test `atomic` blocks at four threads, and adds a line for each run. They need the library's jars in the tree's caches (`build-and-caches.md`). Every line that is not PASS is red. Outside a gate, name a file under your `tmp/`.
 7. Run the interpreter's suite on the compiled path (below).
-8. When `tmp/gate/beside.txt` has its `EXIT=` line, add step 3's results to the summary. `explorations/coordinator/batch-roles/gate.md`, step 8, says which lines go in and which are red. There, `$L` is `tmp/gate`, `$O` is `tmp/gate/out` and `$T` is `explorations/coordinator/tools`.
+8. When step 7 has ended, run `explorations/coordinator/tools/gate-beside.sh full tmp/gate`. It starts no job. It raises what is left of step 3 from the lowest share of the processors, which spared the suites, to the usual share. When `tmp/gate/beside.txt` has its `EXIT=` line, add step 3's results to the summary. `explorations/coordinator/batch-roles/gate.md`, step 8, says which lines go in and which are red. There, `$L` is `tmp/gate`, `$O` is `tmp/gate/out` and `$T` is `explorations/coordinator/tools`.
 
 ## The suite on the compiled path
 

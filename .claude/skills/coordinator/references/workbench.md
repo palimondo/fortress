@@ -26,7 +26,7 @@ The curator's requirements are in `explorations/coordinator/process-engineering/
 
 1. **Filter.** `conversation.py` makes the conversation. It is mechanical: it judges nothing, and the same transcripts give the same lines. The conversation is only a cache: it can be deleted and made again.
 2. **Lenses.** `lenses.py` makes the lenses that a script can make. A model makes the others, in a separate run, never in a hook.
-3. **Outputs.** `workbench.py` joins the two. An output is not stored, unless it is a report or the page of a part for the phone.
+3. **Outputs.** `workbench.py` joins the two. An output is not stored, unless it is a report. The page of a part, to read on a phone, is made when somebody asks for it (`--page`).
 
 Each stage reads the raw transcripts and what the stages before it wrote, and changes nothing there. If you need more than the conversation holds, look the record up in the raw transcript by its ID (`workbench.py --raw ID`). If a study needs it for many records, make a script lens that takes it from there. Do not add it to the conversation, which keeps only the relevant subset.
 
@@ -37,7 +37,7 @@ All of it lies in the worktree of the backup, `/home/user/fortress-transcripts-b
     projects/                 the raw transcripts
     workbench/
       .gitignore              names what is backed up: the conversation and the permanent lenses
-      conversation/           stage 1, with a page of each part to read on a phone
+      conversation/           stage 1
       files/ commits/ runs/ workers/     lenses that a script makes
       <name>/                 a lens that a study adds
 
@@ -45,20 +45,20 @@ All of it lies in the worktree of the backup, `/home/user/fortress-transcripts-b
 - A line of the conversation is the transcript's own record with fields left out. Never write the same information again under another field's name: every tool for transcripts then works on it.
 - Name a record by the first twelve digits of its `uuid`, `631d76d4-0faf`. One search for them finds it in the raw transcript and in each lens. The time is no reference, since several records can share it.
 - **A new lens is on trial.** Git ignores each folder that `workbench/.gitignore` does not name, so the lens is on this machine only. The curator decides whether it is useful enough to be permanent. Then add the line `!/NAME/` to that file, and the backup holds the lens from then on, beside the transcripts. Ask as soon as a model's lens is finished and checked, since its tokens are lost with the machine.
-- **The backup's hook keeps it current,** once its last step is switched on ("Where it stands"). After each turn the hook saves the transcripts. Then that step adds the turn to the conversation and makes the four script lenses again. A fault in it does not touch the backup of the transcripts.
+- **The backup's hook keeps it current.** After each turn the hook saves the transcripts. Then that step (`grow.py`) looks at the last line of each file, finds its record in the transcript, and appends what came since, to the conversation and to the four script lenses. A part that has ended is left alone. A file that somebody changed, or whose last record stands nowhere, is made anew, and the step's log says so. So do not edit these files by hand. A fault in the step does not touch the backup of the transcripts.
 
 ## The lenses
 
-The first line of a lens's file names the files that it is built on, with git's hash of each. It also names the script or model that made it. `workbench.py --stale` lists the files whose ground has changed since. The step above makes a stale script lens again. A model's lens is made again only on purpose, since that costs its tokens and never gives the same lines. Every other line starts with the `id` of the record that it is about.
+The first line of a lens's file names the files that it is built on, with git's hash of each, or `open` while the part still grows. It also names the script or model that made it. `workbench.py --stale` lists the files whose ground has changed since. To make a script's lens again, empty its folder, and run `flock .backup.lock python3 PATH/workbench.py --write .` in the backup's worktree, since the step stops after 90 seconds. A model's lens is made again only on purpose, since that costs its tokens and never gives the same lines. Every other line starts with the `id` of the record that it is about.
 
 Four exist, each made by a script and permanent:
 
-- `files`: which file's text came into the context, when, in which version, which lines or entries, and how. It says what the coordinator had in hand at a moment, and which parts ever held a file. Where a program opened files by itself, the line says only that, and the call's description says what it was for.
+- `files`: which file's text came into the context, in which version, which lines or entries, and how. It says what the coordinator had in hand at a moment, and which parts ever held a file. The time of a call stands in the conversation, under the same ID. A program that opened files by itself has no line, since its command does not name them: `workbench.py --hand` lists these calls with their descriptions.
 - `commits`: each commit that a message or a call's description names, with its full hash. It leads from a commit to the talk about it.
 - `runs`: which Workflow run was which climb batch.
-- `workers`: one line for each worker, with the call that launched it, its model, its effort and its tokens.
+- `workers`: a line for each worker when it ends, with the call that launched it, its model, its effort and its tokens. A worker that was sent on afterwards has one more line for each time, with what it spent since. `workbench.py --workers` and `--sum --by worker` add them up. A worker that runs has no line yet, and one that was killed gets it after three hours.
 
-To add a script lens, write it into `lenses.py` beside these, with a test in `test_workbench.py`. It starts on trial like any other. Once its line stands in `.gitignore`, the backup's step makes it after each turn with the others. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
+To add a script lens, follow the four steps in `DESIGN.md`, "Stage 2: the lenses". It starts on trial like any other: once its folder is there, the backup's step appends to it after each turn, and git ignores it until its line stands in `.gitignore`. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
 
 ## A study
 

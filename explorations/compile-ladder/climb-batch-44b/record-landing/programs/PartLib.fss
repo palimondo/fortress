@@ -1,0 +1,6 @@
+component PartLib
+export PartLib
+
+part(x: ZZ32): ZZ32 = x + 1
+
+end

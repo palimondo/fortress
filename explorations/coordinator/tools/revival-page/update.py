@@ -16,7 +16,8 @@ page's link that it holds).  --pages writes only that copy.  With --check it rea
 and prints the block and the state file it would write, and changes no file.  With
 --running N --rungs K, before a launch, it writes only the field "running" of the state file and
 of its Pages copy: that climb batch N is in progress, with K rungs, since now.  A landing's run
-sets that field to null, and --running none does it for a run that is given up.  It never
+sets that field to null, unless it names a later batch that is in progress already, and --running none
+does it for a run that is given up.  It never
 publishes: it prints the commit and the republish that the coordinator then runs.
 
 Where a source's form is not the one this script parses, it says so and stops; the one
@@ -67,6 +68,7 @@ PLAN_FIRST = 'batch 5'
 PHASE_TABLE = {'1': ['batch 5'], '2': ['batch 6', 'batch 6b'], '2b': ['batch 6.5', 'batch 6.5b']}
 PHASE_3_RANGE = ('batch 7', 'batch 22c')   # every per-batch.csv row from the first to the second, but those above
 RUNGS_HEADER = ['batch', 'landing_commit', 'landing_utc', 'rung', 'phase', 'label']
+RUNGS_TABLE = '| Rung | Slug | Branch head | Commit on `main` |'      # the header of a landing record's table of its rungs' commits
 YARDSTICKS = os.path.join(RG, 'yardsticks.csv')                     # the cross-implementation step times; may be missing
 YARDSTICKS_HEADER = ['program', 'step_ms', 'positions', 'measured_utc', 'report']
 RUNG_PHASES = {'0', '1', '2', '2b', '3', '4', '5', '6', 'process'}   # 0: a rung that predates the plan of 2026-09-26
@@ -424,6 +426,13 @@ def phase_counts(v, rrows):
     return counts, n_before, sum(len(by_batch[b]) for b, _, ph in batches if ph is None)
 
 
+def still_running(v):
+    """The state file's field "running" as it stands, where it names a batch that no landed line records: the next
+    batch can start before the page is brought to the landing before it.  Else null: a landing ends its own run."""
+    now = json.load(open(STATE, encoding='utf-8')).get('running') if os.path.exists(STATE) else None
+    return now if now and now['batch'] not in v['landed'] else None
+
+
 def state(v):
     """The state file: the schema of the widget session's handover, Proposal A (fortress-widget-handover-2026-12-15.md),
     with "rungs" beside each phase's "batches", "rungs_before_plan", and the array "rungs": every row of rungs.csv, in
@@ -453,7 +462,7 @@ def state(v):
         'tests': v['tests'],
         'step_ms': v['step_ms'],
         'next': v['next']['batch'] if v['next'] else None,
-        'running': None,                                            # a landing ends the run; mark_running sets it
+        'running': still_running(v),                                # a landing ends its own run; mark_running sets it
         'rungs': [{k: r[k] for k in ('batch', 'rung', 'phase', 'label')} for r in rrows or []],
     }
     if yard is not None:
@@ -638,10 +647,12 @@ def landing_row(batch, commit, run_start, earlier=False):
         stop('commit %s, PLAN.md\'s landing of climb batch %s, does not record %s, so it is not the gate\'s tables commit' % (commit, batch, summary_rel))
     rec = os.path.join(EXP, 'compile-ladder', 'climb-batch-%s' % batch, 'RECORD.md')
     text = open(rec, encoding='utf-8').read()
-    tab = section(text, r'The landed commits', 2)
-    commits = re.findall(r'^\|[^\n]*\| `([0-9a-f]{7,40})` \|$', tab, re.M)
-    if not commits:
-        stop('%s, "The landed commits": no commit column read' % rel(rec))
+    # The table is found by its header, which every record since climb batch 36 has once: no brief names the heading over
+    # it, which was "The landed commits" to climb batch 44 and is "The commits, in their order" in climb batch 44b's.
+    tab = one(r'^%s\n\|[-|]+\|\n((?:\|.*\|\n)+)' % re.escape(RUNGS_TABLE), text, rel(rec) + ', the table of the rungs and their commits', re.M).group(1)
+    commits = re.findall(r'^\|.*\| `([0-9a-f]{7,40})` \|$', tab, re.M)
+    if len(commits) != tab.count('\n'):
+        stop('%s: %d of the %d rows of the rungs\' table end in a commit' % (rel(rec), len(commits), tab.count('\n')))
     note = ('landing = the gate\'s tables commit; run start = %s; rungs\' commits from compile-ladder/climb-batch-%s/RECORD.md')
     if run_start is None:
         stop('landings.csv has no row for %s; its run start is its first agent\'s first line in the run\'s transcripts, which '
@@ -828,8 +839,9 @@ def main():
     m = alt_match(open(PAGE_HTML, encoding='utf-8').read())
     print('%s: the chart\'s alt text runs to %s; %s ends at %s' % (rel(PAGE_HTML), m.group(2), os.path.basename(DATA[0]), data_last_day()))
     # the rows that landings.csv lacks: PLAN's earlier landings first, in its order, then this landing's
-    add = [] if a.check else [r for r in [landing_row(b, c, a.run_start, earlier=True) for b, c in v['earlier']] +
-                               [landing_row(v['batch'], v['commit'], a.run_start)] if r]
+    # (--check reads them too, so that a record whose form changed shows before the run; without --run-start, at the base)
+    start = a.run_start or ('base' if a.check else None)
+    add = [r for r in [landing_row(b, c, start, earlier=True) for b, c in v['earlier']] + [landing_row(v['batch'], v['commit'], start)] if r]
     if a.check:
         st = state_text(state(v))
         print()
@@ -838,12 +850,10 @@ def main():
             have = open(path, encoding='utf-8').read() if os.path.exists(path) else None
             print('%s: %s' % (rel(path), 'is missing; the run writes it' if have is None else
                               'is the same, byte for byte' if have == st else 'differs and would be rewritten'))
-        names = {r['batch'] for r in csv.DictReader(open(LANDINGS, encoding='utf-8'))}
-        for b, _ in v['earlier']:
-            if 'batch %s' % b not in names:
-                print('%s: has no row for batch %s, which PLAN.md lands before this landing; the run adds it (--run-start base)' % (rel(LANDINGS), b))
-        rows = 'batch %s' % v['batch'] in names
-        print('%s: %s' % (rel(LANDINGS), 'has the row for batch %s' % v['batch'] if rows else 'has no row for batch %s; the run adds it (--run-start)' % v['batch']))
+        for row in add:
+            print('%s: has no row for %s; the run adds it, at --run-start base: %s' % (rel(LANDINGS), row[0], ','.join(row)))
+        if not add:
+            print('%s: has the row of batch %s and of each landing before it' % (rel(LANDINGS), v['batch']))
         print('--check: no file changed.')
         return
 

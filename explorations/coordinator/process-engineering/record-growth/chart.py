@@ -63,7 +63,7 @@ plt.rcParams.update({'font.family': ['Inter', 'DejaVu Sans', 'sans-serif'], 'fon
                      'figure.facecolor': SURFACE, 'axes.facecolor': SURFACE, 'savefig.facecolor': SURFACE})
 fig, axes = plt.subplots(3, 1, sharex=True, figsize=(6.0, 8.8), gridspec_kw={'height_ratios': [1, 0.85, 1.15], 'hspace': 0.42})
 ax1, ax2, ax3 = axes
-fig.subplots_adjust(left=0.135, right=0.735, top=0.825, bottom=0.14)
+fig.subplots_adjust(left=0.135, right=0.72, top=0.825, bottom=0.14)
 
 
 def step(ax, y, color, wash=False):
@@ -178,7 +178,8 @@ for ax in axes:
     ax.tick_params(length=0, pad=5)
     for tm in land:
         ax.axvline(tm, color=LANDING, lw=0.8, zorder=2)
-ax3.xaxis.set_major_locator(md.WeekdayLocator(byweekday=md.MO, interval=2))
+# the days on the axis: at most five, every second Monday or, as the range grows, every third and so on
+ax3.xaxis.set_major_locator(md.WeekdayLocator(byweekday=md.MO, interval=max(2, -(-(X1 - X0).days // 35))))
 ax3.xaxis.set_major_formatter(md.DateFormatter('%m-%d'))
 ax3.set_xlabel('Date in 2026, UTC', fontsize=FS, color=INK2, labelpad=8)
 

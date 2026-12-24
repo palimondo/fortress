@@ -1,0 +1,6 @@
+component VarFieldApi
+export VarFieldApi
+trait Cell[\covariant T\]
+  settable x: T
+end
+end

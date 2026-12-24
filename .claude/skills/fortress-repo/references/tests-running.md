@@ -60,7 +60,7 @@ Put a `-D` switch on the `java` line of a run by hand; the `java` line in `harne
 - `ant testNotPassing` runs the interpreter programs of `ProjectFortress/not_passing_yet/`, which are expected to fail. It fails if one of them passes.
 - No suite runs the team demos, the programs of `ProjectFortress/demos/`. Keep each of the 52 demos that `DemoTests` lists reaching its end (P-79). Check them with the demo driver, `explorations/compile-ladder/rung-team-demos/run-demos.sh`, not with `ant testDemos`, whose test of the output is weaker:
   - If your change can alter what walk does, run the driver once, after your last edit of code. If you run the gate, give it `demos` instead (`gate.md`, step 3). In a climb batch, run only a demo that you edit or pick to check your change.
-  - From the tree's root, after you set up the call, run `<driver> tmp/demos` in the background with a log (`session.md`, "Long commands"). It runs the 52 demos under walk, two at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
+  - From the tree's root, after you set up the call, run `<driver> tmp/demos` in the background with a log (`session.md`, "Long commands"). It runs the 52 demos under walk, two to four at a time. To run single demos, give another folder and then their names: `<driver> tmp/some trips mg`. The folder gets each demo's output, `<demo>.txt`, and `summary.tsv`, one line for each demo.
   - The driver's last line of output, before the log's `EXIT=` line, must read 'demos: 52 run, 52 reached their end'. For single demos, both numbers are theirs. A demo reaches its end if it exits 0 and its output holds no "fail" in upper or lower case.
   - If your change breaks a demo and you know how to repair the demo, repair it in the commit of your change. Otherwise, report the demo, its output and the ledger row that holds the missing feature, as a defect that your change makes or uncovers.
 - Nothing runs these folders: `not_working_compiler_tests/`, `not_working_library_tests/`, `not_working_static_tests/`, `obsolete_interpreter_tests/`, `long_term_not_working/`, `linker_tests/`, `compiler_regressions/`. Put every new test in a gated test folder. A test of a defect that fails today is an `XXX` test there (`tests-writing.md`).
@@ -88,7 +88,7 @@ The suites do not check these:
 - the bytecode optimizer, which nothing in the compiler calls;
 - DSL grammars, except one program whose phases the misc track runs: `syntax_abstraction_tests/ForUse.fss`;
 - `fortress unparse`;
-- the round trip of the `.tfi` and `.tfs` caches;
+- that a tree read back from a `.tfi` or `.tfs` entry is the tree that was written. `TreeReadBackJUTest` checks it only for `syntax_abstraction_tests/For.fsi` and the apis that it depends on;
 - a behaviour above one thread that one run of each suite at four threads does not hit.
 
 If your edit is in one of these, your own tests are its only check. Say so in your report.
@@ -129,7 +129,7 @@ Compiled tests are the `.test` files in `compiler_tests/`, `library_tests/` and 
 
 - `<label>` is any word. It marks the run's lines in the output. The script writes to standard output only, so redirect it to your `tmp/`.
 - With `ONE_JVM=1`, the whole list runs in one `fortress junit` run, in one JVM. The compile and link tests run before the run tests, as in the suite. Without `ONE_JVM=1`, each file gets its own JVM.
-- It removes from the caches the entries of the test programs that it runs, never the library's, before the whole list and after it. So a link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
+- It removes from the caches the entries of the test programs that it runs, never the library's, before the whole list and after it. A link test and the run test that uses its jar pass in one call, with or without `ONE_JVM=1`.
 - It runs the classes in `ProjectFortress/build/` and builds nothing, as `harness-one.sh` does.
 - It removes the Java stack frames, and cuts each line at 240 characters.
 - Its JVMs keep their temporary files in the tree's `tmp/`, and run at `FORTRESS_THREADS=4`.

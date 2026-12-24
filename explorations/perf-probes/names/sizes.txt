@@ -1,0 +1,80 @@
+=== [] the one library
+  class         1397220 ->    767424   54.9%
+  descriptor    2188152 ->   1440028   65.8%
+  member         678457 ->    345696   51.0%
+  string          74952 ->     74952  100.0%
+  names 4338781 (70.1% of the class bytes) -> 2628100, 60.6%; class bytes 6186633 -> 4475952, 72.3%
+  2319 entries: names 181501 -> 120089 bytes; the longest 698 -> 288; over 255 bytes 42 -> 3
+  70868 names read back, 0 wrong
+=== [] stamped
+  class          750925 ->    305614   40.7%
+  descriptor    1424568 ->    717848   50.4%
+  member         372317 ->    149517   40.2%
+  string          35926 ->     35926  100.0%
+  names 2583736 (81.3% of the class bytes) -> 1208905, 46.8%; class bytes 3177185 -> 1802354, 56.7%
+  894 entries: names 155679 -> 48028 bytes; the longest 808 -> 167; over 255 bytes 168 -> 0
+  31613 names read back, 0 wrong
+=== [-Dnames.nowhole=true] the one library
+  class         1397220 ->    795832   57.0%
+  descriptor    2188152 ->   1483463   67.8%
+  member         678457 ->    347220   51.2%
+  string          74952 ->     74952  100.0%
+  names 4338781 (70.1% of the class bytes) -> 2701467, 62.3%; class bytes 6186633 -> 4549319, 73.5%
+  2319 entries: names 181501 -> 121437 bytes; the longest 698 -> 300; over 255 bytes 42 -> 3
+  70868 names read back, 0 wrong
+=== [-Dnames.nowhole=true] stamped
+  class          750925 ->    331092   44.1%
+  descriptor    1424568 ->    763051   53.6%
+  member         372317 ->    150165   40.3%
+  string          35926 ->     35926  100.0%
+  names 2583736 (81.3% of the class bytes) -> 1280234, 49.5%; class bytes 3177185 -> 1873683, 59.0%
+  894 entries: names 155679 -> 53960 bytes; the longest 808 -> 179; over 255 bytes 168 -> 0
+  31613 names read back, 0 wrong
+=== [-Dnames.backrefs=true] the one library
+  class         1397220 ->    748597   53.6%
+  descriptor    2188152 ->   1425680   65.2%
+  member         678457 ->    341285   50.3%
+  string          74952 ->     74952  100.0%
+  names 4338781 (70.1% of the class bytes) -> 2590514, 59.7%; class bytes 6186633 -> 4438366, 71.7%
+  2319 entries: names 181501 -> 118164 bytes; the longest 698 -> 288; over 255 bytes 42 -> 1
+  70868 names read back, 0 wrong
+=== [-Dnames.backrefs=true] stamped
+  class          750925 ->    299923   39.9%
+  descriptor    1424568 ->    712627   50.0%
+  member         372317 ->    147939   39.7%
+  string          35926 ->     35926  100.0%
+  names 2583736 (81.3% of the class bytes) -> 1196415, 46.3%; class bytes 3177185 -> 1789864, 56.3%
+  894 entries: names 155679 -> 46793 bytes; the longest 808 -> 146; over 255 bytes 168 -> 0
+  31613 names read back, 0 wrong
+=== [-Dnames.heads=true] the one library
+  class         1397220 ->    608102   43.5%
+  descriptor    2188152 ->   1196794   54.7%
+  member         678457 ->    345696   51.0%
+  string          74952 ->     74952  100.0%
+  names 4338781 (70.1% of the class bytes) -> 2225544, 51.3%; class bytes 6186633 -> 4073396, 65.8%
+  2319 entries: names 181501 -> 101777 bytes; the longest 698 -> 288; over 255 bytes 42 -> 3
+  70868 names read back, 0 wrong
+=== [-Dnames.heads=true] stamped
+  class          750925 ->    231408   30.8%
+  descriptor    1424568 ->    584320   41.0%
+  member         372317 ->    149517   40.2%
+  string          35926 ->     35926  100.0%
+  names 2583736 (81.3% of the class bytes) -> 1001171, 38.7%; class bytes 3177185 -> 1594620, 50.2%
+  894 entries: names 155679 -> 33720 bytes; the longest 808 -> 167; over 255 bytes 168 -> 0
+  31613 names read back, 0 wrong
+=== [-Dnames.heads=true -Dnames.backrefs=true] the one library
+  class         1397220 ->    589275   42.2%
+  descriptor    2188152 ->   1182446   54.0%
+  member         678457 ->    341285   50.3%
+  string          74952 ->     74952  100.0%
+  names 4338781 (70.1% of the class bytes) -> 2187958, 50.4%; class bytes 6186633 -> 4035810, 65.2%
+  2319 entries: names 181501 -> 99852 bytes; the longest 698 -> 288; over 255 bytes 42 -> 1
+  70868 names read back, 0 wrong
+=== [-Dnames.heads=true -Dnames.backrefs=true] stamped
+  class          750925 ->    225717   30.1%
+  descriptor    1424568 ->    579099   40.7%
+  member         372317 ->    147939   39.7%
+  string          35926 ->     35926  100.0%
+  names 2583736 (81.3% of the class bytes) -> 988681, 38.3%; class bytes 3177185 -> 1582130, 49.8%
+  894 entries: names 155679 -> 32485 bytes; the longest 808 -> 146; over 255 bytes 168 -> 0
+  31613 names read back, 0 wrong

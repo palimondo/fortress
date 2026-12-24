@@ -1,0 +1,13 @@
+(* A function value beside an argument that its result type does not take. *)
+component GiveOneUnion
+export Executable
+
+one(x: ZZ32): ZZ32 = 1
+
+give[\T, U\](f: T -> U, y: U): U = y
+
+call(): Any = give(one, true)
+
+run(): () = println("compiled")
+
+end

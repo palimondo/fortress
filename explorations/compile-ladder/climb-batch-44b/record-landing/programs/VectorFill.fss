@@ -1,0 +1,14 @@
+(* Compiled against the one library, Vector and Matrix fill and tabulate at a static size: 2.5, 2.0, 1.5. *)
+component VectorFill
+export Executable
+
+run(): () = do
+    v = vector[\RR64, 3\]().fill(2.5)
+    println(v[1])
+    w = vector[\RR64, 3\]().tabulate(fn (i: ZZ32): RR64 => i.asRR64)
+    println(w[2])
+    m = matrix[\RR64, 2, 2\]().fill(1.5)
+    println(m[1, 1])
+  end
+
+end

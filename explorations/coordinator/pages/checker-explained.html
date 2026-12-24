@@ -182,6 +182,7 @@ end</code></pre>
 </section>
 <section id="s3" class="part">
 <h2><span class="num">3</span>What one use of <code>=</code> asks</h2>
+<p>This section shows the checker and the library of 22 December 2026: since the next day the library has no <code>=</code> between two different number types, and at <code>n = 7</code> the 7 takes the type of <code>n</code>, <code>ZZ64</code> (F-599).</p>
 <p>Against the library that the compiled path is moving to, <code>=</code> has 109 declarations that this program can reach. Here are five of them, as the library writes them. The last four stand inside the type <code>ZZ64</code>, so <code>self</code> is a <code>ZZ64</code>:</p>
 <pre><code>opr =(a: Any, b: Any): Boolean
 opr =(self, b: ZZ64): Boolean
