@@ -350,8 +350,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, info_result, varId_result, combine(staticArgs_result));
     }
 
-    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result) {
-        return combine(that, info_result, obj_result, field_result, combine(overloadingType_result));
+    public RetType forFieldRefOnly(FieldRef that, RetType info_result, RetType obj_result, RetType field_result, Option<RetType> overloading_result) {
+        return combine(that, info_result, obj_result, field_result, combine(overloading_result));
     }
 
     public RetType forFunctionalRefOnly(FunctionalRef that, RetType info_result, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
@@ -414,8 +414,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, info_result, toType_result, arg_result, combine(fromTypes_result), combineListOption(fromCoercions_result));
     }
 
-    public RetType forMethodInvocationOnly(MethodInvocation that, RetType info_result, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result) {
-        return combine(that, info_result, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloadingType_result), combine(overloadingSchema_result));
+    public RetType forMethodInvocationOnly(MethodInvocation that, RetType info_result, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloading_result) {
+        return combine(that, info_result, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloading_result));
     }
 
     public RetType forMathPrimaryOnly(MathPrimary that, RetType info_result, RetType multiJuxt_result, RetType infixJuxt_result, RetType front_result, List<RetType> rest_result) {
@@ -1482,8 +1482,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, varId_result, combine(staticArgs_result), info_result);
     }
 
-    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloadingType_result, RetType info_result) {
-        return combine(that, obj_result, field_result, combine(overloadingType_result), info_result);
+    public RetType for_SyntaxTransformationFieldRefOnly(_SyntaxTransformationFieldRef that, RetType obj_result, RetType field_result, Option<RetType> overloading_result, RetType info_result) {
+        return combine(that, obj_result, field_result, combine(overloading_result), info_result);
     }
 
     public RetType for_SyntaxTransformationFunctionalRefOnly(_SyntaxTransformationFunctionalRef that, List<RetType> staticArgs_result, RetType originalName_result, List<RetType> names_result, List<RetType> interpOverloadings_result, List<RetType> newOverloadings_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {
@@ -1546,8 +1546,8 @@ public abstract class NodeCollectingVisitor<RetType> extends NodeDepthFirstVisit
         return combine(that, toType_result, arg_result, combine(fromTypes_result), combineListOption(fromCoercions_result), info_result);
     }
 
-    public RetType for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloadingType_result, Option<RetType> overloadingSchema_result, RetType info_result) {
-        return combine(that, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloadingType_result), combine(overloadingSchema_result), info_result);
+    public RetType for_SyntaxTransformationMethodInvocationOnly(_SyntaxTransformationMethodInvocation that, RetType obj_result, RetType method_result, List<RetType> staticArgs_result, RetType arg_result, Option<RetType> overloading_result, RetType info_result) {
+        return combine(that, obj_result, method_result, combine(staticArgs_result), arg_result, combine(overloading_result), info_result);
     }
 
     public RetType for_SyntaxTransformationMathPrimaryOnly(_SyntaxTransformationMathPrimary that, RetType multiJuxt_result, RetType infixJuxt_result, RetType front_result, List<RetType> rest_result, RetType info_result) {
