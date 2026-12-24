@@ -43,6 +43,15 @@ object R extends { AtSome, AtThree }
   k(xs: ZZ32...): String = "R.k(xs...)"
 end
 
+trait AnyCount
+  m(xs: ZZ32...): String = "AnyCount.m(xs...)"
+end
+object W extends { AtAny, AnyCount }
+  m(): String = "W.m()"
+  m(x: ZZ32): String = "W.m(x)"
+  m(a: ZZ32, b: ZZ32, xs: ZZ32...): String = "W.m(a, b, xs...)"
+end
+
 run(): () = do
     x: U = O
     n: ZZ32 = 3
@@ -60,6 +69,11 @@ run(): () = do
     assert(R.k(n, n, n), "R.k(xs...)", "R.k(n, n, n)")
     assert(R.k(n, "s", n), "AtSome.k(a, xs...)", "R.k of a string between two numbers")
     assert(R.k("s", n, n), "AtThree.k(a, b, c)", "R.k of a string and two numbers")
+    assert(W.m(), "W.m()", "W.m(), where each of three methods covers a number of arguments")
+    assert(W.m(n), "W.m(x)", "W.m(n)")
+    assert(W.m(n, n), "W.m(a, b, xs...)", "W.m(n, n)")
+    assert(W.m(n, n, n), "W.m(a, b, xs...)", "W.m(n, n, n)")
+    assert(W.m("s", n), "AtAny.m(x)", "W.m of a string and a number")
   end
 
 end

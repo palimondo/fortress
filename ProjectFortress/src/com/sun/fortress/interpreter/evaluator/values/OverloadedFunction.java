@@ -400,6 +400,9 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                 reset();
             }
             compare(o1, o2, new_overloads, within);
+            if (hasRest(o1.getParams()) != hasRest(o2.getParams())) {
+                refuseExpansionsAcrossLengths(o1, o2, new_overloads, within);
+            }
         }
 
         private void compare(Overload o1,
@@ -643,18 +646,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
 
         /**
          * Refuses o1 beside o2 where their reading on declared domains
-         * (validOnDeclaredDomains) names a rule that they break.  The Return
-         * Type Rule is not read for a more specific declaration that writes no
-         * return type, whose body has no type here.
+         * (validOnDeclaredDomains) names a rule that they break.
          */
         private void refuseOnDeclaredDomains(Overload o1, Overload o2, Collection<Overload> all, Environment within) {
-            DomainReading read = validOnDeclaredDomains(o1, o2, all);
-            boolean noReturnType = read == DomainReading.FIRST_RETURN_TYPE && !writesReturnType(o1.getFn())
-                                   || read == DomainReading.SECOND_RETURN_TYPE && !writesReturnType(o2.getFn());
-            if (read != DomainReading.VALID && read != DomainReading.NOT_READ && !noReturnType) {
-                exclDumpSkip();
-                error(o1, o2, within, ruleFailure(read, o1, o2));
-            }
+            refuseRead(validOnDeclaredDomains(o1, o2, all), o1, o2, within);
         }
 
         /**
@@ -1477,6 +1472,51 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /**
+     * One of o1 and o2 is a varargs declaration and the other is not.  Where
+     * the other has one parameter, and the two are functions or dotted
+     * methods, neither with static parameters, refuses them if they break a
+     * rule at some number of arguments that the varargs one takes, its
+     * expansion there read beside the one parameter, which takes the
+     * arguments as one tuple (acrossLengths).  The comparison of the two
+     * parameter lists reads them at one argument (OverloadComparisonResult).
+     * One number past the longest parameter list of the set stands for every
+     * larger one (pastLongest).
+     */
+    static private void refuseExpansionsAcrossLengths(Overload o1, Overload o2, Collection<Overload> all,
+                                                      Environment within) {
+        SingleFcn f1 = o1.getFn();
+        SingleFcn f2 = o2.getFn();
+        boolean methods = o1 instanceof Overload.MethodOverload && o2 instanceof Overload.MethodOverload;
+        if (methods ? !plainDottedMethod(f1) || !plainDottedMethod(f2)
+                    : !topLevelFunction(o1) || !topLevelFunction(o2) || f1 instanceof GenericFunctionOrMethod
+                      || f2 instanceof GenericFunctionOrMethod) return;
+        List<FType> d1 = f1.getNormalizedDomain();
+        List<FType> d2 = f2.getNormalizedDomain();
+        List<FType> varargs = hasRest(d1) ? d1 : d2;
+        if ((varargs == d1 ? d2 : d1).size() != 1) return;
+        for (int n = varargs.size() - 1; n <= pastLongest(all); n++) {
+            if (n == 1) continue;
+            List<FType> at = expandedTo(varargs, n);
+            refuseRead(varargs == d1 ? acrossLengths(o1, at, o2, d2, all, methods)
+                                     : acrossLengths(o1, d1, o2, at, all, methods), o1, o2, within);
+        }
+    }
+
+    /**
+     * Refuses o1 beside o2 where read names a rule that they break.  The
+     * Return Type Rule is not read for a more specific declaration that
+     * writes no return type, whose body has no type here.
+     */
+    static private void refuseRead(DomainReading read, Overload o1, Overload o2, Environment within) {
+        boolean noReturnType = read == DomainReading.FIRST_RETURN_TYPE && !writesReturnType(o1.getFn())
+                               || read == DomainReading.SECOND_RETURN_TYPE && !writesReturnType(o2.getFn());
+        if (read != DomainReading.VALID && read != DomainReading.NOT_READ && !noReturnType) {
+            exclDumpSkip();
+            error(o1, o2, within, ruleFailure(read, o1, o2));
+        }
+    }
+
+    /**
      * A tuple may be a value of the type t: t is Any, or a static parameter
      * read symbolically whose every bound is Any, which a tuple type may
      * instantiate.
@@ -1521,6 +1561,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
                     exclDumpSkip();
                     error(o1, o2, within, ruleFailure(read, o1, o2));
                 }
+                if (hasRest(d1) != hasRest(d2)) refuseExpansionsAcrossLengths(o1, o2, all, within);
             }
         }
     }
