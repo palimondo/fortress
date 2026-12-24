@@ -1,0 +1,21 @@
+(* A varargs declaration beside a generic one of one parameter of an unbounded type runs at each number of arguments that it takes, since its expansion there is the more specific (overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component VarargsBesideGenericOneParameter
+export Executable
+
+f[\T\](x: T): String = "generic"
+f(xs: ZZ32...): String = "varargs"
+
+run(): () = do
+    a: ZZ32 = 3
+    s: String = "s"
+    assert(f(a), "varargs", "f(a)")
+    assert(f(a, a), "varargs", "f(a, a)")
+    assert(f(), "varargs", "f()")
+    assert(f(s), "generic", "f(s)")
+    assert(f(a, s), "generic", "f(a, s)")
+    x: Any = a
+    assert(f(x), "varargs", "f(x), x an Any that holds a ZZ32")
+    println("PASS")
+  end
+
+end
