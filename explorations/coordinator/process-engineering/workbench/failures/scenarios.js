@@ -25,7 +25,7 @@ const by = x => { const c = {}; for (const y of x.calls) { const k = y.o.phase +
   const src = fs.readFileSync(at('failures.js'), 'utf8'); let e = null; try { new AF('args', 'agent', src.replace(/^export const meta/m, 'const meta')) } catch (x) { e = x }
   say(!e && !/[^\x00-\x7f]/.test(src) && !/Date\.now|Math\.random|new Date\(\)/.test(src), 'failures.js parses as an async function body' + (e ? ': ' + e.message : ''))
   const kinds = Array.from({ length: 10 }, (_, i) => ({ key: 'a' + i, name: 'kind ' + i, definition: 'd', knowledge: i % 2 === 0, cases: i === 9 ? 3 : 140 - i })), studies = Array.from({ length: 6 }, (_, i) => ({ id: 's' + i, files: ['f' + i] }))
-  const base = { out: '/o', tool: '/o/study.py', report: '/r', home: '/h', run: 'r1', kinds, studies }
+  const base = { out: '/o', tool: '/o/study.py', report: '/r', kinds, studies }
   const answer = l => /^(needs|numbers)/.test(l) ? { ok: true, note: '' } : /^history/.test(l) ? { ok: true, remedies: 2, note: '' } : l === 'held lines' ? { lines: 31, found: 25, missed: ['3: x'], note: '' } : l === 'check the page' ? { wrong: ['x'], missing: [] } : { page: 'P', note: '' }
   let x = await run('failures.js', { ...base, part: 'knowledge' }, answer); say(x.calls.length === 5 + 6 + 1 && !x.r.hand.lost.length && /hand '/.test(x.r.then), 'knowledge: ' + by(x))
   say(x.calls.filter(c => /^needs/.test(c.o.label)).every(c => !/postmortem|HELD\.md|\/history|f0/.test(c.prompt.split('\nRead only what is named here')[0])), 'knowledge: whoever names the missing knowledge is not pointed to the earlier studies')

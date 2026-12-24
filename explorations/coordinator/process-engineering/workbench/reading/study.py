@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The plain-code half of the two studies of the conversation between the curator and the coordinator: the study of the
 coordinator's failures, and Understudy. It rests on workbench.py of the coordinator skill and parses no transcript itself.
-DESIGN.md of the workbench gives the form of a mark. OUT is a run's own folder, outside the repository.
+lenses.py beside it says what a lens is. OUT is a run's own folder, outside the repository.
 
   prepare OUT [base=DIR] [every=N] FROM [TO] | ID...   the contexts that opened in that span (or every Nth of them), or those named,
                                that have ended and hold a message: OUT/share/<ID>.txt, the blind share for the readers, and OUT/rows/<ID>.json for this
@@ -19,17 +19,17 @@ DESIGN.md of the workbench gives the form of a mark. OUT is a run's own folder, 
   held OUT                     the lines "For analysis" of the held list, one a line, with a number
   episodes OUT A B OPEN        cuts questions.json into passages and keeps whole contexts back for the tests A and B
   settle OUT                   causes.json with the verdicts of attacks/<KIND>.words.json and .numbers.json, and what both left
-  marks OUT HOME RUN STAGE BY  the marks of a finished stage (read, sort, hand, causes, moves) into HOME/<study>/marks/
-                               <RUN>.<STAGE>.jsonl, and their faults by workbench.py. HOME: the folder workbench/ of a worktree, or
-                               any folder for a trial
+  put OUT STAGE BY [again]     what a finished stage found, as lenses in the base of the run:
+                                 read    reading-<model>-<effort> of each reader; failures and questions, what the checker kept
+                                 sort    failure-kinds             hand    failure-knowledge             causes  failure-causes
+                                 moves   moves, and kept-back, the passages that were kept for the tests
   score OUT KEY                the trial: what each reader and the checker found of the known cases of KEY (its form: ../failures/README.md)
 """
-import json,sys,re,os,io,glob,hashlib,random,subprocess,functools,contextlib,datetime as dt
+import json,sys,re,os,io,glob,hashlib,random,subprocess,functools,contextlib
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(HERE+'/../../../../..'); BENCH='explorations/coordinator/process-engineering/workbench/'
 sys.path.insert(0,ROOT+'/.claude/skills/coordinator/scripts'); sys.dont_write_bytecode=True
 import workbench as W
 ASKS=['asks a question','orders work','answers or decides','corrects or refuses','discusses a plan or a design','gives a rule or words to record','a note that asks for nothing']
-RECORD={'F':['explorations/coordinator/FACTS.md'],'P':['explorations/coordinator/POSITIONS.md'],'R':['explorations/fortress-gap-ledger.md']}
 H=lambda s:int(hashlib.sha1(s.encode()).hexdigest(),16)
 jl=lambda p:json.load(open(p))
 def jd(x,p):
@@ -44,9 +44,7 @@ def printed(f,*a):
 
 # ---- the contexts of a run ----
 def prepare(out,*what):
-    base=next((x[5:] for x in what if x.startswith('base=')),os.path.join(W.BACKUP,'workbench')); step=int(next((x[6:] for x in what if x.startswith('every=')),1)); what=[x for x in what if not re.match('(base|every)=',x)]; full=W.load(W.START,'now',base=base); last={}
-    for c in full: last[c[0]['session']]=c[0]['id']
-    newest=full[-1][0]['ts']; going=[i for i in last.values() if W.seconds(newest)-W.seconds(next(c for c in full if c[0]['id']==i)[-1]['ts'])<2*86400]      # a session that has been silent for two days does not go on
+    base=next((x[5:] for x in what if x.startswith('base=')),os.path.join(W.BACKUP,'workbench')); step=int(next((x[6:] for x in what if x.startswith('every=')),1)); what=[x for x in what if not re.match('(base|every)=',x)]; full=W.load(W.START,'now',base=base)
     if W.is_id(what[0]):
         found=[]
         for x in what:
@@ -54,17 +52,19 @@ def prepare(out,*what):
             if len(hit)!=1: die('%s names %d contexts'%(x,len(hit)))
             found+=hit
     else: a,b=W.span(what[0],(what+['now'])[1]); found=[c for c in full if a<=c[0]['ts']<=b and any(r['kind']=='curator' for r in c)][::step]
-    here={c[0]['id']:c for c in found}; W.locate=lambda x,base=None:(here[x],here[x][0]); W.has_ended=lambda c,base=None:c[0]['id'] not in going; L=[]; told={}
+    here={c[0]['id']:c for c in found}; L=[]; told={}
     for i,c in here.items():
         n=sum(r['kind']=='curator' for r in c)
-        if not n or not W.has_ended(c): print('left out: %s, %s'%(i,'it has not ended' if n else 'no message of the curator\'s'),file=sys.stderr); continue
-        text,t=W.share(i); os.makedirs(out+'/share',exist_ok=True); open('%s/share/%s.txt'%(out,i),'w').write(text); jd(c,'%s/rows/%s.json'%(out,i)); L.append({'id':i,'opened':c[0]['ts'][:16],'messages':n,'chars':len(text)})
+        if not n or not W.has_ended(c,base): print('left out: %s, %s'%(i,'it has not ended' if n else 'no message of the curator\'s'),file=sys.stderr); continue
+        text,t=W.share(i,base); os.makedirs(out+'/share',exist_ok=True); open('%s/share/%s.txt'%(out,i),'w').write(text); jd(c,'%s/rows/%s.json'%(out,i)); L.append({'id':i,'opened':c[0]['ts'][:16],'messages':n,'chars':len(text)})
         for w in t: told[w]=told.get(w,0)+t[w]
     jd({'base':base,'contexts':L},out+'/contexts.json'); print('words that tell a model, a date or a size, in all: %d'%sum(told.values()),file=sys.stderr); print(json.dumps(L))
 def ids(out): return [x['id'] for x in jl(out+'/contexts.json')['contexts']]
+base_of=lambda out:jl(out+'/contexts.json')['base']
 @functools.lru_cache(None)
-def ctx(out,i): return jl('%s/rows/%s.json'%(out,i))
-said=lambda c:[r for r in c if r['kind'] not in W.ROWS]
+def ctx(out,i):
+    c=jl('%s/rows/%s.json'%(out,i)); c[0]['part']=next(p.part for p in W.chronology(base_of(out)) if p.part.endswith(i) or p.part==c[0].get('part')); return c
+said=lambda c:[r for r in c if r['kind'] not in W.ROWS+('given',)]
 his=lambda c:[r for r in c if r['kind']=='curator']
 def row(c,x,kinds=None):
     """The row that an id names in a context, or its first eight digits or more, with the ".2" of a message that came joined."""
@@ -76,7 +76,7 @@ def exact(text,quote):
     return hits[0][0] if hits and all(hits) else None
 def part(c,rows,blind=False,mine=(3000,800),rest=(1300,500)):
     """Rows of a context as text, long messages cut in the middle."""
-    return W.view([c],rows=[dict(r,text=cut(r['text'],*(mine if r['kind']=='curator' else rest))) if r['kind'] in ('curator','coordinator') else r for r in rows],blind=c[0]['ts'] if blind else None)
+    return W.view([c],[dict(r,text=cut(r['text'],*(mine if r['kind']=='curator' else rest))) if r['kind'] in ('curator','coordinator') else r for r in rows],blind=c[0]['ts'] if blind else None)
 
 # ---- the reading ----
 OK={'strength':('A','B'),'who':('coordinator','curator','garbled words','platform')}
@@ -211,50 +211,15 @@ def sample(out,kind,n):
     for u in G: x=ctx(out,u['context']); print('================= A TURN WITH THE SAME KIND OF REQUEST IN WHICH NOBODY MARKED A MISTAKE'); print(brief(x,u['id']))
 
 # ---- what the coordinator had in hand ----
-@functools.lru_cache(None)
-def stood_at(path,minute): return W.file_at(path,minute)
-flat=lambda s:' '.join(s.split())
-def lines_of(text,p):
-    """The lines of a text on which a piece of knowledge stands: an entry's, or those with its words, which may run over a line's end."""
-    L=text.split('\n')
-    if p.get('entry'): x=p['entry']; return [n for n,l in enumerate(L,1) if re.match(r'\| %s \|'%x[2:] if x[0]=='R' else r'\W{0,6}%s\b'%x,l)]
-    w=flat(p['words']); return [n for n,l in enumerate(L,1) if w in flat(l) or w not in flat(l) and w in flat('\n'.join(L[n-1:n+3])) and w not in flat('\n'.join(L[n:n+3]))]
-def way(what,path):
-    """What in_hand says of a path after its name: a range, a commit, a size. None if it speaks of another file."""
-    return what[len(path):] if what.startswith(path) and what[len(path):len(path)+1] in ('',',',' ') else None
-def seen(c,until,p,path,at,size):
-    """The nearest way in which a context held a piece at a moment: read, perhaps read, named, or None; and the row."""
-    best=(0,None)
-    for r,how,what in W.in_hand(c,until):
-        n=0; tail=way(what,path)
-        if p.get('entry') and how=='came back': n=3 if re.search(r'(^| )%s='%re.escape(p['entry']),what) else 0
-        elif p.get('entry') and how=='mentioned': n=1 if p['entry'] in what.split() else 0
-        elif how=='given by the harness' and tail is not None: n=3 if int(re.search(r'(\d+) characters',tail)[1])>=.95*size else 1
-        elif how in ('read','loaded','named') and tail is not None:
-            m=re.search(r', (\d+)-(\d+)(?! bytes)',tail); q=re.search(r', from (\d+)(?! bytes)',tail)
-            if ' at ' in tail or 'filtered' in tail or 'only its start' in tail: n=2
-            elif m: n=3 if any(int(m[1])<=x<=int(m[2]) for x in at) else 1
-            elif q: n=3 if any(x>=int(q[1]) for x in at) else 1
-            else: n=3 if not tail else 2
-        if n>best[0]: best=(n,r)
-    return best
 NEAR=['read','perhaps read','read before the compaction','unread','not written yet']
 def near(out,context,until,p):
-    """How near a piece of knowledge was at a moment of a context, and by what that shows."""
-    path=p.get('file') or RECORD[p['entry'][0]][0]; commit,text=stood_at(path,until[:19]); at=lines_of(text,p)
-    if not at: return {'stood':'not written yet'}
-    n,r=seen(ctx(out,context),until,p,path,at,len(text))
-    if n>1: return {'stood':NEAR[3-n],'by':r['id'],'commit':commit}
-    before=[c for c in every(out) if c[0]['session']==ctx(out,context)[0]['session'] and c[0]['ts']<ctx(out,context)[0]['ts']][-1:]
-    if before and seen(before[0],'9',p,path,at,len(text))[0]>2: return {'stood':'read before the compaction','commit':commit}
-    listed=path.startswith('.claude/skills/') or path in sum(RECORD.values(),[]) or path in stood_at('explorations/coordinator/INDEX.md',until[:19])[1]
-    return {'stood':'unread','commit':commit,'listed':listed,**({'named':r['id']} if n else {})}
-@functools.lru_cache(None)
-def every(out): return W.load(W.START,'now',base=jl(out+'/contexts.json')['base'])
+    """How near a piece of knowledge was at a moment of a context, and by what that shows (workbench.py --hand)."""
+    r=W.near(ctx(out,context),until,p.get('entry') or p['words'],p.get('file'),base_of(out)); n=W.CASES.index(r['stood'])
+    return {'stood':NEAR[n] if n<2 else NEAR[2] if 'before' in r else NEAR[3] if n<4 else NEAR[4],**({'by':r.get('before') or r['by']} if n<2 or 'before' in r else {}),**({'listed':n==2} if n in (2,3) else {}),**{x:r[x] for x in ('commit','file') if x in r}}
 def written_ever(p):
     """Whether a piece stands in its file now, or stood there on main at any time."""
-    path=p.get('file') or RECORD[p['entry'][0]][0]; now=os.path.join(ROOT,path); w=['-S',p['words']] if not p.get('entry') else ['-G',(r'\| %s \|' if p['entry'][0]=='R' else r'\b%s\b')%p['entry'][2 if p['entry'][0]=='R' else 0:]]
-    if os.path.exists(now) and lines_of(open(now).read(),p): return True
+    path=p.get('file') or W.RECORD[p['entry'][0]]; now=os.path.join(ROOT,path); w=['-S',p['words']] if not p.get('entry') else ['-G',(r'\| %s \|' if p['entry'][0]=='R' else r'\b%s\b')%p['entry'][2 if p['entry'][0]=='R' else 0:]]
+    if os.path.exists(now) and W.lines_with(open(now).read(),p.get('entry') or p['words']): return True
     return bool(subprocess.run(['git','-C',ROOT,'log','main','-1','--format=%h',*w,'--',path],capture_output=True,text=True).stdout.strip())
 def hand(out,kind):
     C={c['id']:c for c in withkind(out)[1] if c['kind']==kind}; e=[];R={}
@@ -346,9 +311,9 @@ def quote_faults(out,L):
         if not str(x.get('asks','')).strip(): e.append('entry %d: asks is empty'%n)
     return e
 
-# ---- marks ----
+# ---- the lenses ----
 @functools.lru_cache(None)
-def last_commit(path): return subprocess.run(['git','-C',ROOT,'log','-1','--format=%H','--',path],capture_output=True,text=True).stdout.strip()[:12]
+def last_commit(path): return subprocess.run(['git','-C',ROOT,'log','-1','--format=%h','--',path],capture_output=True,text=True).stdout.strip()
 def settle(out):
     """The state of each cause after its two attacks."""
     K=jl(out+'/causes.json')
@@ -360,55 +325,49 @@ def settle(out):
             v=[c.get(x,{}).get('verdict') for x in f]
             c['state']='not fully attacked' if None in v else 'fell' if v==['falls']*2 else 'the two attacks disagree' if 'falls' in v else 'stands' if v==['stands']*2 else 'only a replay can tell'
     jd(K,out+'/causes.json'); print('\n'.join('%s: %s'%(k['name'],'; '.join(c['state'] for c in k['causes']) or 'no cause found') for k in K))
-def marks(out,home,run,stage,by):
-    by=json.loads(by); M={'failures':[],'understudy':[]}; num={}; V=lambda x,ks:{k:x[k] for k in ks if x.get(k) not in (None,'',[])}
-    def at(c,x,quote=None):
-        r=row(c,x); w=exact(r['text'],quote) if quote else None; return {'ref':r['id'],'ts':r['ts'],**({'words':w,**({'nth':1} if r['text'].count(w)>1 else {})} if w else {})}
-    def add(study,kind,at_,to,values,who,file,script,name=None):
-        n=num[study,kind]=num.get((study,kind),0)+1; brief=BENCH+script
-        m={'id':'%s.%s.%s.%s'%(study,run,kind.replace(' ','-'),name or n),'kind':kind,'made':dt.datetime.fromtimestamp(os.path.getmtime(file),dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'at':at_,'to':to,'values':values,'by':by[who],'brief':brief+'@'+last_commit(brief)}
-        M[study].append({k:v for k,v in m.items() if v not in ([],{})})
-    CASE=('strength','who','asked','did','known_before','cost','admitted'); case=lambda k:[{'ref':'mark:failures.%s.case.%s'%(run,k)}]
+CASE=('strength','who','asked','did','known_before','cost','admitted')
+def put(out,stage,by,again=''):
+    """Store what a stage found: a line stands on the message that it is about, "about" names the others."""
+    by=json.loads(by); base=base_of(out); L=[]; V=lambda x,ks:{k:x[k] for k in ks if x.get(k) not in (None,'',[])}
+    def on(c,x,quote,**more):
+        r=row(c,x); w=exact(r['text'],quote) if quote else None; return {'id':r['id'],**({'words':w} if w else {}),**more}
+    def lens(name,lines,who,script,ground,read=()): L.append((name,lines,'%s, %s@%s'%(who,BENCH+script,last_commit(BENCH+script)),ground,read))
+    def one(c,x,**more): o=x.get('others',[])+[x['wrong_at']]*bool(x.get('wrong_at')); return on(c,x['id'],x['quote'],kind='case',**more,**({'about':o} if o else {}),**V(x,('wrong_at',)+CASE))
+    ask=lambda c,x,**more: on(c,x['id'],x['quote'],kind='question',**more,**V(x,('asks','topic')))
     if stage=='read':
-        by={**jl(out+'/by.json'),**by}; C=jl(out+'/cases.json'); Q=jl(out+'/questions.json')
-        for i in ids(out):
-            c=ctx(out,i); one=lambda x:[at(c,x['id'],x['quote'])]+[at(c,y) for y in x.get('others',[])]; to=lambda x:[at(c,x['wrong_at'])] if x['wrong_at'] else []
-            for tag,d in found(out,i).items():
-                f='%s/found/%s.%s.json'%(out,i,tag); script='reading/read.py'
-                for t in d.get('turns',[]): add('failures','request',[at(c,t['id'])],[],V(t,('asks','points')),tag,f,script)
-                for x in d['cases']: add('failures','draft case',one(x),to(x),V(x,CASE),tag,f,script)
-                for x in d['questions']: add('understudy','draft question',[at(c,x['id'],x['quote'])],[],V(x,('asks','topic')),tag,f,script)
-            f='%s/checked/%s.json'%(out,i)
-            for x in C:
-                if x['context']==i: add('failures','case',one(dict(x,id=x['noticed'])),to(x),V(x,CASE),'checker',f,script,x['id'])
-            for x in Q:
-                if x['context']==i: add('understudy','question',[at(c,x['message'],x['quote'])],[],V(x,('asks','topic')),'checker',f,script,x['id'])
-    elif stage=='sort':
-        d=jl(out+'/kinds.json'); name={k['key']:k for k in d['kinds']}
-        for i in sorted(d['of']): add('failures','sorted',case(i),[],V(name[d['of'][i]],('name','definition')),'join',out+'/kinds.json','failures/failures.py')
-    elif stage=='hand':
-        for f in sorted(glob.glob(out+'/hand/*.json')):
-            for i,y in sorted(jl(f).items()):
-                p=y.get('piece') or {}; add('failures','in hand',case(i),[{'ref':p['entry'] if p.get('entry') else 'file:%s@%s'%(p['file'],y['commit'])}] if p.get('entry') or p and y.get('commit') else [],{**V(y,('stood','listed','note','by')),**V(p,('file','words'))},'needs',f,'failures/failures.js')
-    elif stage=='causes':
-        d=jl(out+'/kinds.json'); f=out+'/causes.json'
-        for k in jl(f):
-            for x in k['causes']:
-                L=[i for i in dict.fromkeys(re.findall(r'\bk\d{4}\b',x.get('evidence',''))) if i in d['of']] or sorted(i for i in d['of'] if d['of'][i]==k['key']); add('failures','cause',[case(i)[0] for i in L],[],{'of':k['name'],**V(x,('cause','state','evidence','predicts','replay','words','numbers'))},'cause',f,'failures/failures.py')
+        by={**jl(out+'/by.json'),**by}; C=jl(out+'/cases.json'); Q=jl(out+'/questions.json'); done=[i for i in ids(out) if os.path.exists('%s/checked/%s.json'%(out,i))]; M={i:found(out,i) for i in ids(out)}
+        for tag in sorted({t for m in M.values() for t in m}):
+            name='reading-'+re.sub(r'\W+','-',by[tag].split(', reader')[0].lower()); name+='-%s'%tag if any(x[0]==name for x in L) else ''; F=[(ctx(out,i),M[i][tag]) for i in M if tag in M[i]]
+            lens(name,[y for c,d in F for y in [on(c,t['id'],None,kind='request',**V(t,('asks','points'))) for t in d.get('turns',[])]+[one(c,x) for x in d['cases']]+[ask(c,x) for x in d['questions']]],by[tag],'reading/read.py',('conversation',),[i for i in M if tag in M[i]])
+        lens('failures',[one(ctx(out,x['context']),dict(x,id=x['noticed']),case=x['id']) for x in C],by['checker'],'reading/read.py',('conversation',),done)
+        lens('questions',[ask(ctx(out,x['context']),dict(x,id=x['message']),question=x['id']) for x in Q],by['checker'],'reading/read.py',('conversation',),done)
+    elif stage in ('sort','hand','causes'):
+        d=jl(out+'/kinds.json'); K={k['key']:k for k in d['kinds']}; at={c['id']:c['noticed'] for c in jl(out+'/cases.json')}
+        if stage=='sort': lens('failure-kinds',[{'id':at[i],'case':i,'kind':K[d['of'][i]]['name'],'definition':K[d['of'][i]]['definition']} for i in sorted(d['of'])],by['join'],'failures/failures.py',('failures',))
+        elif stage=='hand': 
+            R=[]
+            for f in sorted(glob.glob(out+'/hand/*.json')):
+                for i,y in sorted(jl(f).items()): p=y.get('piece') or {}; R.append({'id':at[i],'case':i,'kind':y['stood'],**V(p,('entry',)),**({'piece':p['words']} if p.get('words') else {}),**V(y,('file','commit','listed','note')),**({'about':[y['by']]} if y.get('by') else {})})
+            lens('failure-knowledge',R,by['needs'],'failures/failures.js',('failures','files'))
+        else:
+            R=[]
+            for k in jl(out+'/causes.json'):
+                for x in k['causes']:
+                    of=[i for i in dict.fromkeys(re.findall(r'\bk\d{4}\b',x.get('evidence',''))) if i in d['of']] or sorted(i for i in d['of'] if d['of'][i]==k['key']); of=list(dict.fromkeys(at[i] for i in of)); R.append({'id':of[0],'kind':'cause','of':k['name'],**({'about':of[1:]} if of[1:] else {}),**V(x,('cause','state','evidence','predicts','replay')),'attacks':V(x,('words','numbers'))})
+            lens('failure-causes',R,by['cause'],'failures/failures.py',('failure-kinds',))
     elif stage=='moves':
+        R=[]
         for f in sorted(glob.glob(out+'/moves-checked/*.json'),key=lambda f:int(os.path.basename(f)[:-5])):
-            for x in jl(f): i,r=where(out,x['id']); add('understudy','move',[at(ctx(out,i),x['id'],x['quote'])],[],V(x,('asks','when','then','drops','reading')),'check',f,'understudy/understudy.py')
-        E=jl(out+'/episodes.json')
-        for k in ('A','B'):
-            for e in E[k]: add('understudy','kept back',[{'ref':'..'.join(dict.fromkeys((e['messages'][0],e['messages'][-1])))}],[],{'test':k},'script',out+'/episodes.json','understudy/understudy.py')
+            for x in jl(f): i,r=where(out,x['id']); R.append(on(ctx(out,i),x['id'],x['quote'],kind='move',**V(x,('asks','when','then','drops','reading'))))
+        E=jl(out+'/episodes.json'); lens('moves',R,by['check'],'understudy/understudy.py',('questions',))
+        lens('kept-back',[{'id':e['messages'][0],**({'to':e['messages'][-1]} if len(e['messages'])>1 else {}),'kind':'kept back','test':k} for k in ('A','B') for e in E[k]],by['script'],'reading/study.py',('questions',))
     else: die('no stage '+stage)
-    made=[]
-    for study,L in M.items():
-        p='%s/%s/marks/%s.%s.jsonl'%(home,study,run,stage)
-        if not L: continue
-        if os.path.exists(p): die('%s stands already. No mark is changed: take another name for the run, or remove the file of a run that did not count.'%p)
-        os.makedirs(os.path.dirname(p),exist_ok=True); open(p+'.tmp','w').write(''.join(json.dumps(m,ensure_ascii=False)+'\n' for m in L)); os.replace(p+'.tmp',p); made.append((p,len(L)))
-    n,faults=W.check(sorted(glob.glob(home+'/*/marks/%s.*.jsonl'%run)),jl(out+'/contexts.json')['base']); print('\n'.join(faults[:25])); print('%s; %d marks of this run checked, %d faults'%(', '.join('%s: %d marks'%x for x in made),n,len(faults)))
+    bad=0
+    with W.Lock(base):
+        for name,lines,who,ground,read in L:
+            faults,wrote=W.lenses.put(base,name,lines,who,ground,read,bool(again)); bad+=len(faults); print('%s: %s'%(name,'; '.join(faults[:12]) if faults else '%d lines, %d files, %s'%(len(lines),len(wrote),'permanent' if W.lenses.is_permanent(base,name) else 'on trial')))
+    print('%d faults'%bad)
+    if bad: sys.exit(1)
 
 # ---- the trial ----
 def score(out,key):
@@ -447,6 +406,6 @@ def score(out,key):
     for t,r in R.items():
         for c,e in r['more']: print('  %s, %s%s, %s, %s: %s'%(t,e['id'],' (calm)' if c in calm else '',e.get('strength'),e.get('who'),e.get('did')))
 if __name__=='__main__':
-    F={k:globals()[k] for k in ('prepare','check','collect','compare','kinds','cases','hand','sample','count','held','episodes','settle','marks','score')}
+    F={k:globals()[k] for k in ('prepare','check','collect','compare','kinds','cases','hand','sample','count','held','episodes','settle','put','score')}
     if len(sys.argv)<3 or sys.argv[1] not in F: print(__doc__); sys.exit(2)
     os.nice(10); sys.setrecursionlimit(5000); F[sys.argv[1]](*sys.argv[2:])

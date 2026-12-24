@@ -16,7 +16,8 @@
 - `failures.py`: the steps of this study that need no tool.
 - `failures.js`: the steps that do, a Workflow script in two parts. `node scenarios.js` checks it with stand-in agents; its last line has to be `0 problems`.
 - `args-trial.json` and `args-whole.json` in each of the three folders: what a run is given. `steps` lists its commands in order.
-- `marks/<run>.<stage>.jsonl`, once a run has made them: the results as marks.
+
+What a run finds goes into the workbench's base as lenses, not into this folder.
 
 ## Sessions without tools
 
@@ -33,9 +34,9 @@ These steps need tools, and stay with agents:
 
 The reading, `read.py`:
 
-1. **Read.** One session reads one context: what lies between two starts, clears or compactions. The text is the blind share of `workbench.py`: the words, the work and the time since the context opened, with no date, model, effort or size. The reader marks where the curator corrects the coordinator, and which questions the curator asks. Every fifth context goes to a second reader too.
+1. **Read.** One session reads one context: one part of the base, what lies between two starts, clears or compactions. The text is the blind share of `workbench.py`: the words, the work and the time since the context opened, with no date, model, effort or size. The reader marks where the curator corrects the coordinator, and which questions the curator asks. Every fifth context goes to a second reader too.
 2. **Check.** One checker for each context holds every mark against the words, and looks at every message that nobody marked. It gets each message of the curator with the texts around it, and under a marked one the lines that the readers hold for wrong.
-3. **Collect.** `study.py` puts the contexts together, counts what each reader found, and writes the marks.
+3. **Collect.** `study.py` puts the contexts together, counts what each reader found, and stores the lenses.
 
 This study, `failures.py` and `failures.js` in turn:
 
@@ -72,13 +73,16 @@ What the system card says is in `explorations/reviews/opus-5-6-system-card-2026-
 
 This departs from `references/delegating.md` of the `coordinator` skill in one point: there every Opus worker runs at `xhigh`.
 
-## The marks
+## The lenses
 
-`study.py marks` turns each finished stage into marks, in the form of `DESIGN.md`, section 5, and has `workbench.py` check them. A mark points from one permanent id to another. A file of marks is never written over.
+`study.py put` stores what each finished stage found as lenses in the base (`../DESIGN.md`, "Lenses"). `lenses.py` first checks every line: does its message exist, and do its words stand there? One bad line, and nothing is written. The names start on trial: git ignores them until the curator makes a lens permanent. A second run of a stage needs the word `again` to replace what the first one stored.
 
-- From the reading, here: `case`, from the message that notices a mistake to the line in which the coordinator went wrong; `draft case`, the same as a reader left it before the check; `request`, what each message of the curator asks.
-- From the reading, in `../understudy/marks/`: `question` and `draft question`.
-- From this study: `sorted`, a case and its kind; `in hand`, a case and the piece of knowledge, with how near it was; `cause`, with its cases and what the attacks left of it.
+- `reading-sonnet-medium` and one more for each other reader: what that reader marked, before the check.
+- `failures`: the cases that the checker kept. A line stands on the message that notices the mistake, and names the line in which the coordinator went wrong.
+- `questions`: the messages in which the curator questions or weighs, after the check. Understudy goes on from it.
+- `failure-kinds`: the kind of each case.
+- `failure-knowledge`: for a case, the piece of knowledge that was missing, and how near it was.
+- `failure-causes`: each cause, with its cases and what the attacks left of it.
 
 ## The trial, for both studies
 
@@ -151,12 +155,12 @@ For the kinds, their rates and their causes, every third context should do, by m
 
 The commands stand in `steps` of each args file. The coordinator's session starts the Workflow parts, since a worker can start no agent. The sessions without tools can be started from any shell; start them in the background with a log.
 
-1. For the whole run, make a worktree. Its folder `workbench/` is `home`, and this folder in it is `report`.
-2. `python3 -I ../reading/study.py prepare <out> 2026-09-08` fills `out` and prints the list for `contexts`. With `every=3` before the date it takes every third context. `out` is a folder for the run's files. It holds conversation text, so it stays outside the repository. The trial's five contexts stand in its args file: `prepare <out>` with their ids.
+1. For the whole run, make a worktree. This folder in it is `report`. The lenses need no path: they go into the base that `prepare` read.
+2. `python3 -I ../reading/study.py prepare <out> 2026-09-08` fills `out` and prints the list for `contexts`. With `every=3` before the date it takes every third context. `out` is a folder for the run's files. It holds conversation text, so it stays outside the repository. The trial's five contexts stand in its args file: `prepare <out>` with their ids. Each context is one part of the base: `workbench.py --parts` lists them.
 3. `read.py`, with the args file of `../reading/`.
-4. `failures.py sort`. It prints the list for `kinds`.
-5. `failures.js` with `part: knowledge`; then the marks, by the command in the field `then` of its result.
+4. `failures.py sort`. It prints the list for `kinds`, and stores its lens.
+5. `failures.js` with `part: knowledge`; then its lens, by the command in the field `then` of its result.
 6. `failures.py causes`.
-7. `failures.js` with `part: page`; then the marks, as before.
+7. `failures.js` with `part: page`; then its lens, as before.
 
 `understudy.py` can run at any time after step 3. `python3 -I ../reading/sessions.py <out>` prints what each step has cost so far.

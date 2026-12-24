@@ -38,13 +38,13 @@ The grounds are those of `../failures/README.md`. The table `ROLES` in the scrip
 
 The whole takes 56 sessions and 4.2M to 4.4M tokens after the reading. `../failures/README.md`, "What it costs", gives the grounds.
 
-## The marks
+## The lenses
 
-They stand in `marks/<run>.<stage>.jsonl` here, in the form of `DESIGN.md` of the workbench, section 5:
+They stand in the workbench's base, on trial until the curator makes one permanent (`../DESIGN.md`, "Lenses"):
 
-- `question` and `draft question`, from the shared reading: a message in which the curator questions or weighs, after the check and before it.
-- `move`: what a message asks or chooses, what set it off, what followed, and which way fell.
-- `kept back`: a passage, and the test that it was kept back for.
+- `questions`, from the shared reading: the messages in which the curator questions or weighs, after the check. What each reader marked before it stands in that reader's own lens.
+- `moves`: what a message asks or chooses, what set it off, what followed, and which way fell.
+- `kept-back`: a passage, and the test that it was kept back for.
 
 ## The trial
 
@@ -54,5 +54,5 @@ After it, `args-trial.json` runs this script on what the trial's checker kept: a
 
 ## How to launch it
 
-1. For the whole run, make a worktree. Its folder `workbench/` is `home`, and this folder in it is `report`.
+1. For the whole run, make a worktree. This folder in it is `report`.
 2. After the reading, run `python3 -I understudy.py ARGS.json` in the background with a log. A run that was stopped goes on with the same command.

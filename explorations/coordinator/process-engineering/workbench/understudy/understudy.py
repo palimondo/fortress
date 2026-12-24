@@ -1,7 +1,7 @@
 """understudy.py ARGS.json: Understudy, whole, in sessions without tools (reading/sessions.py). It draws from the curator's own
 messages how they question and weigh, writes that down for the coordinator, and tests it on messages that were kept back.
 
-ARGS: {"args": {"out", "home", "run", "report", "today": ["PATH" or "PATH#HEADING", ...], "a", "b", "open", "batch"?, "roles"?,
+ARGS: {"args": {"out", "report", "today": ["PATH" or "PATH#HEADING", ...], "a", "b", "open", "batch"?, "roles"?,
 "lanes"?}}; reading/read.py has filled out. today: what the coordinator has now, the curator's profile and the parts of its skill on
 their role. a, b, open: how many passages of each at most; a context goes whole to the readers or to one of the two tests. The
 same command goes on where a stopped run stood.
@@ -116,6 +116,6 @@ def main(file,S=None):
         'Write two texts. `report` is the full record, so that it can be done again: %s; its first line is a comment <!-- ... --> that says what it answers and what it found. `page` is for the curator, who reads on a phone, often read aloud: at most 350 words, lists and no tables; if it does not fit, leave a small point to the report and do not squeeze the sentences. It says which questions they ask most, in their order, each with one real example (day and time in UTC); what makes a way fall; how well the text foresaw them, against without it; and what it cannot foresee. Both will be public.'%('%d passages read by %s and checked by %s; three drafts and three judges; %d and %d moments kept back for the two tests'%(len(cuts['open']),R['read']['model'],R['check']['model'],len(cuts['A']),len(cuts['B']))),HONEST+' '+PLAIN,JSON_END%'object'+'{"report", "page"}, both in Markdown.',tag('text',final['text']),tag('entries_and_tests',j(T.jl(out+'/understudy.json')['entries'])+'\n'+j(res)),tag('moves',lines({**m,'time':when.get(m['id'],'')} for m in M))]),as_json(page_ok))])[0],'no page')
     os.makedirs(a['report'],exist_ok=True)
     for f,x in (('MODEL.md',final['text']),('REPORT.md',p['report']),('PAGE.md',p['page'])): open(os.path.join(a['report'],f),'w').write(x.rstrip('\n')+'\n')
-    name=lambda r:'%s, %s'%(R[r]['model'].capitalize(),R[r]['effort']); T.marks(out,a['home'],a['run'],'moves',j({'check':name('check')+', checker','script':'study.py'})); print('MODEL.md, REPORT.md and PAGE.md stand in '+a['report'])
+    name=lambda r:'%s, %s'%(R[r]['model'].capitalize(),R[r]['effort']); T.put(out,'moves',j({'check':name('check')+', checker','script':'study.py'})); print('MODEL.md, REPORT.md and PAGE.md stand in '+a['report'])
     if hasattr(S,'claude'): spent(out)
 if __name__=='__main__': main(*sys.argv[1:]) if len(sys.argv)==2 and sys.argv[1][:1]!='-' else print(__doc__)

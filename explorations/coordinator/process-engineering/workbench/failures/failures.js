@@ -7,11 +7,11 @@ export const meta = {
     { title: 'Page', detail: 'written, checked against the numbers, corrected' },
   ],
 }
-// args: { part, out, tool, report, home, run, kinds: [{key, name, definition, knowledge, cases}], studies: [{id, files}], needs?, roles?, history?, reading? }
+// args: { part, out, tool, report, kinds: [{key, name, definition, knowledge, cases}], studies: [{id, files}], needs?, roles?, history?, reading? }
 //   part        'knowledge' after "failures.py sort", 'page' after "failures.py causes"
 //   out, tool   the run's folder, and the path of study.py
 //   kinds       what "failures.py sort" printed
-//   report      the folder for REPORT.md and KINDS.md; home, run: the folder workbench/ and the run's name, for the marks
+//   report      the folder for REPORT.md and KINDS.md
 //   needs       for how many cases of a kind a worker names the knowledge that was missing (30)
 //   studies     the earlier studies, a few files for each reader; no one opens them before the kinds stand
 //   history     false leaves the earlier studies out (the trial)
@@ -28,7 +28,7 @@ const ROLE = Object.assign({
   write: { model: 'opus', effort: 'medium' },         // "knowledge work", at the default
   proof: { model: 'sonnet', effort: 'high' },         // another model than the writer; its lead shows in long lists of findings (card, p. 267)
 }, (args && args.roles) || {})
-if (!args || !['knowledge', 'page'].includes(args.part) || !args.out || !args.tool || !args.report || !args.home || !args.run || !Array.isArray(args.kinds) || !args.kinds.length) throw new Error('args needs part, out, tool, report, home, run and kinds')
+if (!args || !['knowledge', 'page'].includes(args.part) || !args.out || !args.tool || !args.report || !Array.isArray(args.kinds) || !args.kinds.length) throw new Error('args needs part, out, tool, report and kinds')
 const OUT = args.out, PY = 'python3 -I ' + args.tool, NEEDS = args.needs || 30, STUDIES = args.history === false ? [] : (args.studies || [])
 
 const WHO = 'The curator directs the revival of the Fortress language. The coordinator is the Claude session that talks to them, plans the work and briefs the workers. This study asks which mistakes the coordinator makes, how often, and why. Say "they" of the curator.'
@@ -64,7 +64,7 @@ if (args.part === 'knowledge') {
   const lost = known.filter((k, i) => !(hands || [])[i] || !hands[i].ok).map(k => k.name)
   if (lost.length) log('what was in hand is not known for: ' + lost.join('; '))
   return { hand: { asked: known.map(k => k.name), lost, notes: (hands || []).filter(Boolean).map(h => h.note).filter(Boolean) }, history: STUDIES.map((s, i) => s.id + ': ' + (history && history[i] ? (history[i].ok ? history[i].remedies + ' remedies' : 'not whole') + (history[i].note ? ', ' + history[i].note : '') : 'no answer')),
-    held: held || 'not checked', then: 'failures.py ARGS causes; and the marks: ' + PY + ' marks ' + OUT + ' ' + args.home + ' ' + args.run + " hand '" + JSON.stringify({ needs: name(ROLE.needs) }) + "'" }
+    held: held || 'not checked', then: 'failures.py ARGS causes; and the lens: ' + PY + ' put ' + OUT + " hand '" + JSON.stringify({ needs: name(ROLE.needs) }) + "'" }
 }
 
 // ---- After the causes: the attack with the numbers, then the page.
@@ -89,4 +89,4 @@ if (!first) return { stopped: 'no page', lost }
 const flags = await agent(WHO + '\n\nCheck two texts against their material before the curator reads them: ' + args.report + '/KINDS.md and REPORT.md. ' + material + '\n\nTake every sentence that states a number, an example, a cause or how sure it is, and look it up in the files; run a script where a number needs one. `wrong`: what the files do not bear out, or bear out less firmly than the text says, or a time or an example that belongs to another case. `missing`: what the curator would have to know to judge the result and is not told, such as a context that was not read, a kind that is too small, a difference that chance would explain, a cause that nobody attacked. Report everything that you find, also what seems small.', opt('proof', 'check the page', 'Page', FLAGS))
 const last = flags && (flags.wrong.length || flags.missing.length) ? await agent(writePrompt(flags), opt('write', 'correct the page', 'Page', PAGE)) : first
 return { page: (last || first).page, note: (last || first).note, report: args.report, lost, checker: flags ? flags.wrong.length + ' wrong, ' + flags.missing.length + ' missing' : 'the page was not checked',
-  then: 'the marks: ' + PY + ' marks ' + OUT + ' ' + args.home + ' ' + args.run + " causes '" + JSON.stringify({ cause: 'Opus, medium, after an attack by Sonnet, high, and one by ' + name(ROLE.numbers) }) + "'" }
+  then: 'the lens: ' + PY + ' put ' + OUT + " causes '" + JSON.stringify({ cause: 'Opus, medium, after an attack by Sonnet, high, and one by ' + name(ROLE.numbers) }) + "'" }

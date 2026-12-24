@@ -2,12 +2,10 @@
  "steps": [
   "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/understudy.py <this file, filled in>"
  ],
- "fill_in": "report and home: this folder, and the folder workbench/, in a worktree made for the run",
+ "fill_in": "report: this folder, in a worktree made for the run",
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",
   "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
-  "home": "/home/user/fortress-workbench-studies/explorations/coordinator/process-engineering/workbench",
-  "run": "r1",
   "report": "/home/user/fortress-workbench-studies/explorations/coordinator/process-engineering/workbench/understudy",
   "today": [
    "explorations/coordinator/curator-profile/PROFILE.md",

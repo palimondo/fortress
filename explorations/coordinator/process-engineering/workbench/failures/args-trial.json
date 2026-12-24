@@ -9,8 +9,6 @@
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
   "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
-  "home": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/marks",
-  "run": "trial",
   "report": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/report-failures",
   "kinds": [],
   "studies": [],

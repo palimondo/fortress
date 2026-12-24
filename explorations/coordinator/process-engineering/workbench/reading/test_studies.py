@@ -20,23 +20,23 @@ class Made:
             if e: raise AssertionError('%s: %s'%(j.label,e[:4]))
             out.append(v)
         return out
+GUID='feed0001-0000-5000-8000-000000000001'
 def base(root,contexts=6,messages=8):
-    """A base of one session: each context with messages, answers and calls, in the form of workbench.py."""
-    os.makedirs(root+'/conversation'); os.makedirs(root+'/calls'); n=0
+    """A base of one session: each context with messages, answers and calls, as conversation.py writes them, and the lens "files"."""
+    os.makedirs(root+'/conversation'); os.makedirs(root+'/files'); n=0
     for c in range(contexts+1):
-        day='2026-12-%02d'%(c+1); hx=lambda k:'%08x-%04x'%(c*4096+k+1,c); top=hx(0); talk=[dict(id=top,kind='context',context=top,ts=day+'T08:00:00.000Z',session='feed0001-0000',records=9,unparsed=0,text='a compaction')]; calls=[]
+        day='2026-12-%02d'%(c+1); hx=lambda k:'%08x-%04x-4000-8000-000000000000'%(c*4096+k+1,c); L=[dict(type='system',subtype='compact_boundary',uuid=hx(0),timestamp=day+'T08:00:00.000Z',compactMetadata=dict(trigger='manual'))]; F=[]
         for m in range(messages):
-            n+=1; k=10*m+1; t=lambda s:'%sT%02d:%02d:%02d.000Z'%(day,9+m//2,30*(m%2),s)
-            talk+=[dict(id=hx(k),kind='curator',context=top,ts=t(0),read=t(1),via='typed',text='Message number %d of the curator: "why, then?" said they.'%n),dict(id=hx(k+1),kind='coordinator',context=top,ts=t(5),text='Answer number %d.'%n,final=False,after='curator'),dict(id=hx(k+2),kind='work',context=top,ts=t(6)),dict(id=hx(k+3),kind='coordinator',context=top,ts=t(20),text='Done, number %d.'%n,final=True,after='curator')]
-            for i,stop in ((k+1,'tool_use'),(k+3,'end_turn')): calls.append(dict(id=hx(i),kind='answer',context=top,ts=t(5 if stop=='tool_use' else 20),input=2,written=1000,cached=20000*(m+1),output=100,chars=50,stop=stop,model='opus-5-6' if c%2 else 'opus-5-5',effort='xhigh'))
-            calls.append(dict(id=hx(k+2),kind='call',context=top,ts=t(6),block=hx(k+2),answer=hx(k+1),tool='Bash',text='Look',input=dict(command='cat .claude/skills/coordinator/SKILL.md' if m==3 else 'ls'),asked=9,size=10,took=1))
-        name='%s.feed0001-0000.%s.jsonl'%(day+'T08-00',top)
-        for d,L in (('conversation',talk),('calls',calls)): open('%s/%s/%s'%(root,d,name),'w').write(''.join(json.dumps(r)+'\n' for r in sorted(L,key=lambda r:r['ts'])))
+            n+=1; k=10*m+1; t=lambda s:'%sT%02d:%02d:%02d.000Z'%(day,9+m//2,30*(m%2),s); end=dict(model='claude-opus-5-6' if c%2 else 'claude-opus-5-5',usage=dict(input_tokens=2,cache_creation_input_tokens=1000,cache_read_input_tokens=20000*(m+1),output_tokens=100)); text=lambda x:dict(type='text',text=x)
+            L+=[dict(type='user',uuid=hx(k),timestamp=t(1),message=dict(content='Message number %d of the curator: "why, then?" said they.'%n)),dict(type='assistant',uuid=hx(k+1),timestamp=t(5),message=dict(content=[text('Answer number %d.'%n)])),
+                dict(type='assistant',uuid=hx(k+2),timestamp=t(6),message=dict(content=[dict(type='tool_use',name='Bash',input=dict(description='Look'))],**end),effort='xhigh'),dict(type='assistant',uuid=hx(k+3),timestamp=t(20),message=dict(content=[text('Done, number %d.'%n)],**end),effort='xhigh')]
+            if m==3: F.append(dict(id=hx(k+2)[:13],timestamp=t(6),file='.claude/skills/coordinator/SKILL.md',how='loaded'))
+        for d,x in (('conversation',L),('files',[dict(lens='files')]+F)): open('%s/%s/%s.comp-%s.jsonl'%(root,d,GUID,hx(0)[:13]),'w').write(''.join(json.dumps(r,separators=(',',':') if d=='conversation' else None)+'\n' for r in x))
 class Studies(unittest.TestCase):
     def test_whole(self):
         with tempfile.TemporaryDirectory() as d:
             base(d+'/base'); out=d+'/out'; args=d+'/args.json'; _,said=quiet(T.prepare,out,'base='+d+'/base','2026-12-01'); L=T.jl(out+'/contexts.json')['contexts']; self.assertEqual([len(L),L[0]['messages']],[6,8],'the last context goes on, so it is left out: '+said)
-            T.every.cache_clear(); T.ctx.cache_clear(); a={'out':out,'home':d+'/bench','run':'t','contexts':L,'report':d+'/report','sample':3,'a':4,'b':4,'open':9,'batch':2,'today':['explorations/coordinator/curator-profile/PROFILE.md','.claude/skills/coordinator/SKILL.md#The curator\'s role and decisions']}; json.dump({'args':a},open(args,'w'))
+            T.ctx.cache_clear(); a={'out':out,'contexts':L,'report':d+'/report','sample':3,'a':4,'b':4,'open':9,'batch':2,'today':['explorations/coordinator/curator-profile/PROFILE.md','.claude/skills/coordinator/SKILL.md#The curator\'s role and decisions']}; json.dump({'args':a},open(args,'w'))
             # ---- the reading
             def reader(j):
                 i=j.label.split(':')[1]; c=T.ctx(out,next(x['id'] for x in L if x['id'].startswith(i))); H=T.his(c); w=[r for r in T.said(c) if r['kind']=='work']; case=lambda n:{'id':H[n]['id'],'others':[],'wrong_at':w[n-1]['id'] if n else '','strength':'A','who':'coordinator','asked':'x','did':'did a thing','quote':'said they','known_before':'yes: a rule','cost':'-','admitted':'no'}
@@ -45,18 +45,20 @@ class Studies(unittest.TestCase):
             S=Made(reader); _,said=quiet(lambda:self.run_read(args,S)); self.assertEqual([sum(j.label.startswith(x) for j in S.seen) for x in ('read:','check:')],[6+2,6]); self.assertIn('0 faults',said)
             for j in S.seen: self.assertFalse(re.search(r'2026-|opus-|xhigh',j.prompt),j.label+' tells a date, a model or an effort')
             self.assertIn('MARKED',S.seen[-1].prompt); self.assertIn('THE LINES THAT THE READERS HOLD FOR WRONG',S.seen[-1].prompt); C=T.jl(out+'/cases.json'); self.assertEqual(len(C),18); U_=T.jl(out+'/turns.json'); self.assertEqual([U_[0]['state'][x] for x in ('ctx','nboot','model')],[21002,0,'opus-5-5'])
-            # ---- a second run writes no mark over
-            with self.assertRaises(SystemExit): quiet(T.marks,out,d+'/bench','t','read','{}')
+            # ---- what the readers found stands as lenses, and other lines go over them only on purpose
+            made={x:len([r for f in os.listdir('%s/base/%s'%(d,x)) for r in open('%s/base/%s/%s'%(d,x,f))][0:]) for x in os.listdir(d+'/base') if x not in ('conversation','files')}; self.assertEqual(made,{'reading-sonnet-medium':6*15,'reading-sonnet-high':2*15,'failures':6*4,'questions':6*4})
+            line=[json.loads(x) for x in open('%s/base/failures/%s'%(d,sorted(os.listdir(d+'/base/failures'))[0]))]; self.assertEqual([line[0]['lens'],line[0]['on'].keys()==dict(conversation=0).keys(),line[2]['words'],line[2]['about'],line[2]['wrong_at'],line[2]['did']],['failures',True,'said they',[line[2]['wrong_at']],line[2]['wrong_at'],'did a thing'])
+            quiet(T.put,out,'read','{}'); was=T.jl(out+'/cases.json'); T.jd(was[1:],out+'/cases.json'); self.assertRaises(SystemExit,quiet,T.put,out,'read','{}'); T.jd(was,out+'/cases.json')
             # ---- the kinds
             B=[b['id'] for b in T.jl(out+'/blind.json')]; K=[{'key':k,'name':'kind '+k,'definition':'d','knowledge':k!='z'} for k in 'xyz']; of={i:'x' if n<9 else 'y' if n<15 else 'z' for n,i in enumerate(B)}; S1=Made(lambda j:{'kinds':K,'of':of}); _,said=quiet(F.main,args,'sort',S1); self.assertIn('for args.kinds',said); self.assertIn('0 faults',said); self.assertEqual([j.role[0] for j in S1.seen],['opus','sonnet','opus'])
             # ---- what was in hand: a rule read in the fourth turn of each context, an entry never read, and nothing
             X_=[c for c in C if of[c['id']]=='x']; T.jd([{'id':c['id'],'pieces':[{'file':'.claude/skills/coordinator/SKILL.md','words':'Put decisions one at a time'}] if c['wrong_at'] else [],'note':'' if c['wrong_at'] else 'nothing was missing'} for c in X_],out+'/needs/x.json'); _,said=quiet(T.hand,out,'x'); self.assertIn('OK',said)
             for c in X_: self.assertEqual(T.jl(out+'/hand/x.json')[c['id']]['stood'],'nowhere written' if not c['wrong_at'] else 'read',c)
-            T.jd([{'id':next(c['id'] for c in C if of[c['id']]=='y'),'pieces':[{'file':'CLAUDE.md','words':'words that never stood there'}]}],out+'/needs/y.json'); self.assertRaises(SystemExit,quiet,T.hand,out,'y'); os.remove(out+'/needs/y.json'); quiet(T.marks,out,d+'/bench','t','hand','{"needs":"Sonnet"}')
+            T.jd([{'id':next(c['id'] for c in C if of[c['id']]=='y'),'pieces':[{'file':'CLAUDE.md','words':'words that never stood there'}]}],out+'/needs/y.json'); self.assertRaises(SystemExit,quiet,T.hand,out,'y'); os.remove(out+'/needs/y.json'); _,said=quiet(T.put,out,'hand','{"needs":"Sonnet"}'); self.assertIn('0 faults',said)
             # ---- the causes and their two attacks
             S2=Made(lambda j:{'causes':[{'cause':'c%d'%n,'evidence':'k0001','predicts':'p','replay':'r'} for n in (1,2)]} if j.label.startswith('cause') else {'verdicts':[{'n':1,'verdict':'stands','why':'w'},{'n':2,'verdict':'falls','why':'w'}]}); quiet(F.main,args,'causes',S2); self.assertEqual([j.label for j in S2.seen],['cause:x','cause:y','words:x','words:y'])
             for j in S1.seen+S2.seen: self.assertFalse(re.search('postmortem|HELD|held list',j.prompt),j.label+' hears of the earlier studies')
-            self.assertIn('missing_knowledge',S2.seen[0].prompt); self.assertIn('kind x',S2.seen[0].prompt.split('<counts>')[1]); T.jd({'verdicts':[{'n':1,'verdict':'stands','why':'w'},{'n':2,'verdict':'stands','why':'w'}]},out+'/attacks/x.numbers.json'); _,said=quiet(T.settle,out); self.assertIn('kind x: stands; the two attacks disagree\nkind y: not fully attacked; not fully attacked',said); _,said=quiet(T.marks,out,d+'/bench','t','causes','{"cause":"Opus"}'); self.assertIn('0 faults',said)
+            self.assertIn('missing_knowledge',S2.seen[0].prompt); self.assertIn('kind x',S2.seen[0].prompt.split('<counts>')[1]); T.jd({'verdicts':[{'n':1,'verdict':'stands','why':'w'},{'n':2,'verdict':'stands','why':'w'}]},out+'/attacks/x.numbers.json'); _,said=quiet(T.settle,out); self.assertIn('kind x: stands; the two attacks disagree\nkind y: not fully attacked; not fully attacked',said); _,said=quiet(T.put,out,'causes','{"cause":"Opus"}'); self.assertIn('0 faults',said)
             # ---- Understudy
             E={}
             def under(j):

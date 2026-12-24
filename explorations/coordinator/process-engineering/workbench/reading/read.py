@@ -1,8 +1,8 @@
 """read.py ARGS.json: the reading that the study of the failures and Understudy share. One session without tools for each context
-and reader, then a checker for each context, then plain code: study.py collects what stands and writes the marks.
+and reader, then a checker for each context, then plain code: study.py collects what stands and stores it as lenses.
 
-ARGS: {"args": {"out", "home", "run", "contexts": [{"id", ...}], "roles"?, "lanes"?}}. out is filled by "study.py prepare"; home is
-the folder workbench/ that gets the marks. The same command goes on where a stopped run stood. "read.py ARGS.json --prompt ID TAG"
+ARGS: {"args": {"out", "contexts": [{"id", ...}], "roles"?, "lanes"?}}. out is filled by "study.py prepare", which also notes the base
+that the lenses go into. The same command goes on where a stopped run stood. "read.py ARGS.json --prompt ID TAG"
 prints what one reader would be told, or, with the tag "check", the checker.
 """
 import json,os,sys
@@ -60,7 +60,7 @@ def main(file,*more):
     got=S.ask([Job('read:%s:%s'%(c,r['tag']),role(r),read_prompt(out,c),checked_by(out,c,True,'%s/found/%s.%s.json'%(out,c,r['tag']))) for c,r in J]); read=[c for c in C if any(g is not None for (x,_),g in zip(J,got) if x==c)]
     done=S.ask([Job('check:'+c,role(R['check']),check_prompt(out,c),checked_by(out,c,False,'%s/checked/%s.json'%(out,c))) for c in read])
     lost=[c for c in C if c not in read]+[c for c,g in zip(read,done) if g is None]; spent(out)
-    if lost: print('without a checked file: '+', '.join(lost)+'\nThe same command asks them again. No marks were written.'); return sys.exit(1)
+    if lost: print('without a checked file: '+', '.join(lost)+'\nThe same command asks them again. No lens was written.'); return sys.exit(1)
     name=lambda r:'%s, %s'%(r['model'].capitalize(),r['effort'])
-    T.collect(out,json.dumps({**{r['tag']:name(r)+', reader '+r['tag'] for r in R['readers']},'checker':name(R['check'])+', checker'})); T.marks(out,a['home'],a['run'],'read','{}')
+    T.collect(out,json.dumps({**{r['tag']:name(r)+', reader '+r['tag'] for r in R['readers']},'checker':name(R['check'])+', checker'})); T.put(out,'read','{}')
 if __name__=='__main__': main(*sys.argv[1:]) if len(sys.argv)>1 and sys.argv[1][:1]!='-' else print(__doc__)
