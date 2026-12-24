@@ -168,7 +168,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         extendWithVars(Set(NF.makeId(span, "self")))
         traitFields = joinFields(params, vars).toList
         extendWithFields(traitFields.toSet)
-        extendWithMethods(inheritedMs ++ fns)
+        extendWithMethods(inheritedMs ++ fns, traitFields.toSet)
         val result = STraitDecl(info,
                                 STraitTypeHeader(sparams, mods, name, where, throwsC,
                                                  contract, extendsClause,
@@ -259,8 +259,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
         extendWithVars(Set(NF.makeId(span, "self")))
-        extendWithFields(joinFields(params, vars))
-        extendWithMethods(inheritedMs ++ fns)
+        val ownFields = joinFields(params, vars)
+        extendWithFields(ownFields)
+        extendWithMethods(inheritedMs ++ fns, ownFields)
         val result = SObjectDecl(info,
                                  STraitTypeHeader(sparams, mods, name, where, throwsC,
                                                   walk(contract).asInstanceOf[Option[Contract]],
@@ -349,7 +350,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val old_env = env
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
-        extendWithMethods(inheritedMs ++ fns)
+        extendWithMethods(inheritedMs ++ fns, vars)
         val old_inTraitOrObject = inTraitOrObject
         inTraitOrObject = true
         val new_decls = walkFieldsInOrder(decls)
@@ -729,15 +730,18 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
   /**
    * The dotted methods that a trait or object declaration or object expression declares or
    * inherits, in scope in its body. Each one named by an identifier shadows there every
-   * other declaration of its name: a top-level function, and a functional method that
-   * another type provides (declarations.tex, "Reach and Scope of Declarations";
-   * overloading.tex, "Principles of Overloading"). So a call of that name in the body is a
-   * call of those dotted methods alone, and one that none of them takes is a static error.
+   * other declaration of its name: a top-level function, a functional method that another
+   * type provides, and a variable, parameter or field of an enclosing scope, all but a field
+   * of ownFields, which that type declares and which shadows an inherited one
+   * (declarations.tex, "Reach and Scope of Declarations"; overloading.tex, "Principles of
+   * Overloading"). So a call of that name in the body is a call of those dotted methods
+   * alone, and one that none of them takes is a static error.
    */
-  private def extendWithMethods(definedDecls: Set[FnDecl]): Unit = {
-    checkForShadowingFunctions(extractDefinedFnNames(definedDecls),
-                               extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
-                               .map(_.asInstanceOf[IdOrOp].getText))
+  private def extendWithMethods(definedDecls: Set[FnDecl], ownFields: Set[Id]): Unit = {
+    val dotted = extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
+                 .map(_.asInstanceOf[IdOrOp].getText)
+    val hiding = dotted -- ownFields.map(_.getText)
+    checkForShadowingFunctions(extractDefinedFnNames(definedDecls), dotted)
     def named(d: FnDecl, text: String) = NU.getName(d) match {
       case n: Id => n.getText == text
       case _ => false
@@ -748,6 +752,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           toJavaSet(definedDecls.filter(named(_, id.getText)).map(_.getUnambiguousName: IdOrOp))
         case _ => super.unambiguousFunctionNames(name)
       }
+      override def explicitVariableNames(name: Id): JSet[Id] =
+        if (name.getApiName.isNone && hiding(name.getText)) toJavaSet(Set[Id]())
+        else super.explicitVariableNames(name)
     }
   }
 
