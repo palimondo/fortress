@@ -37,7 +37,20 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 
 ## The lenses
 
-**9. What is known about the conversation lies over it as a lens.** A lens is JSONL too, one line for each mark. It never changes the text. Several can lie on each other, and one can be removed or made again. Scripts make some, studies make others.
+**9. A lens is a step that runs over the transcript or the conversation and stores what it found, tied by ID, in a file of its own.** The file lies beside the conversation, never in it. All that belongs to one transcript forms a family of files with one name, the transcript's own. Only the ending differs, and it says which layer the file is:
+
+- `SESSION.jsonl`: the raw transcript, named by its GUID.
+- `SESSION.contexts.jsonl`: its contexts, one line each. A compaction starts no new transcript, so one holds many.
+- `SESSION.CONTEXT.conversation.jsonl`: the clean conversation of one context. CONTEXT is the ID of the cut that opened it. A compaction writes two records, the cut and the summary; the summary's ID stands in the list.
+- `SESSION.CONTEXT.calls.jsonl` and `.tokens.jsonl`: each call, and what each answer cost.
+- `SESSION.CONTEXT.files.jsonl`: which files came into the context.
+- `SESSION.CONTEXT.episodes.jsonl`, `.topics.jsonl`, `.failures.jsonl`: and so on, one ending for each lens.
+
+A worker's transcript has the same family under its own name, `agent-ID`.
+
+- **They join by name and by ID.** The name says which files belong together. In each line, the ID of the record says which place it is about.
+- **A lens says what it is built on,** in its first line: which layers, in which state, and by which script or model it was made. So one knows when it must be made again.
+- **A study adds a file and changes none.** It takes the layers that it needs, and the next study can build on its lens. This is what makes the workbench a base: whatever is found joins the same family.
 
 **10. The link from files to contexts is a lens.** One line says which file, in which version, whole or in part, came into which context, at which place, and how: read, loaded as a skill, found by a search, or given. It works from a moment to all that was in hand, and from a file to every context that held it.
 
@@ -86,13 +99,14 @@ About 40 earlier studies are the cases that the design is judged by. Two are wai
 
 **24. On the skills that we have.** The script is part of the coordinator skill and is described there, so that you don't have to remind anybody of it.
 
-**25. Kept beside the transcripts,** and public as they are. It is a cache: a script could make it again, but a search is faster, and a new container has it at once. It follows each turn by itself.
+**25. Kept beside the transcripts,** all lenses too, and public as they are. It is a cache: a script could make it again, but a search is faster, and a new container has it at once. It follows each turn by itself.
 
 **26. No route is closed.** It is files now, and a database can be filled from them. A second session writes to a branch of its own, and the two can be searched together or apart.
 
 ## What stands today
 
-- **Built:** the clean conversation with the work in it (1 to 4, without the split where the work changes), the names that lead to the raw transcript, the form of a lens, the numbers (12, 13), and the shares for readers (20). Point 25 is built too, but the step that follows each turn is not switched on.
+- **Built:** the clean conversation with the work in it (1 to 4, without the split where the work changes), the IDs that lead to the raw transcript, the numbers (12, 13), and the shares for readers (20). Point 25 is built too, but the step that follows each turn is not switched on.
+- **Built otherwise than asked:** the files (9). They lie in three folders, under names of their own that start with a time. The marks of a study were planned to lie in the study's folder on `main`. Workers have no conversation file.
 - **Built in part:** 10 and 11. The calls hold which file was read where, and a script works out what was in hand at a moment. The lens itself is not made.
 - **Not built:** the episodes, the topic map and the memory (5 to 7), the way back into the context (15), and all that is for you while we talk (16 to 19).
 - **Not tried:** no study has run on it. Two readers have tried one short part.
