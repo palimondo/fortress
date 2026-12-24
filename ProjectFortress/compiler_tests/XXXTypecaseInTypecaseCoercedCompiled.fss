@@ -1,0 +1,20 @@
+(* A typecase whose clause gives the value of another typecase converts that value into the declared type, as one whose clauses give the same types without the inner one does (typecase.tex, section "Typecase Expressions"; conversions-coercions.tex, section "Coercion Invocations"). *)
+component XXXTypecaseInTypecaseCoercedCompiled
+export Executable
+
+wide(x: Any, k: ZZ32, w: ZZ64): ZZ64 = typecase x of
+    s: String => (typecase (do a: Any = s; a end) of
+                    b: Boolean => w
+                    else => k
+                  end)
+    else => w
+  end
+
+run(): () = do
+    w: ZZ64 = 3000000000
+    assert(wide("s", 5, w) = widen(5), "the inner typecase's ZZ32 at a declared ZZ64")
+    assert(wide(1, 5, w) = w, "the outer else clause's ZZ64")
+    println("PASS")
+end
+
+end
