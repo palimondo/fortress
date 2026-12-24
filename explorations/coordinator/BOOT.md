@@ -2,25 +2,39 @@
 
 # Boot note
 
-**State at 15:20 UTC on 2026-12-24** (16:20 his time). `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`; after a clear the session may name another one, and this folder stays.
+**State at 15:35 UTC on 2026-12-24** (16:35 his time), before a compaction that he ordered at 768K. `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. The sections after "What to do first" are of 15:17 and hold; where they differ from this one, this one counts.
 
-**Climb batch 44 has landed, both runs** (run 2 at 15:12, `8e093244db`). The skill with the clones, the hook, the workbench and this note stand on `main`. So he can clear the session, to see whether the skill and the hook work without his reminders; but no Workflow of the session should run then, since a new session may not be able to resume it. After a clear or a compaction: boot, a calibration of two or three lines, one subject in a message, plain words. He listens to texts read aloud.
+## What to do first after the compaction
 
-**Asked at 15:14; read his answer first:** (1) may the whole conversation be read tonight, once the trial holds, for up to 20M tokens; (2) may the next batch start tonight without him, only with pieces that have a finished patch, once its plan has been reviewed, for about 10M. **He wants heavy, parallel, model-heavy work beside the batches and the probes, to use the week's budget for good work,** and called `one-reading-for-all` rightly a serial prototype. Promised him: once its first worker (the design) is done, that workflow is stopped and a parallel one takes its place: all test days and readers at once with several critics beside them; then all 257 parts split among many cheap sessions side by side; checkers side by side; then the mistakes, topics, open points, scouts and quotes in parallel.
+1. **Boot, then give him in a few plain sentences what he asked for: a reflection of the goals of the two studies,** and how they are rebuilt on the workbench so that each leaves something useful behind. His words: "I still don't understand whether you have redesigned them around the workbench substrate that they leave behind useful work. So there, I would prefer a Fable review of those plans before they start. From my words, of course. And what I would like to hear back is a reflection of what those goals are, but this is after compaction." The coordinator's plan is `<scratchpad>/two-studies-on-blocks.md`; Fable 5.1's review of it runs as the workflow `fable-reviews-the-studies`: read its result (`<scratchpad>/fable-studies-review.md`, else the run's journal) and give both.
+2. **The studies and the reading of the whole conversation wait for that talk.** The trial of the reading goes on.
+3. **He prefers a clear** to the compaction, for the new skills without the old text; when it can be is to be settled with him: nothing of this session may run then, since a cleared session may not be able to resume it.
+
+## His standing goes, 15:3x UTC
+
+- **Batch 45 and its runs: yes, a standing go,** without him: "you have a standing go for the batch run after proper planning. Make sure you don't waste the probe's work included, and you can run like you have already. You were saying that it is split into multiple runs, so you know what to do there." So: plan, Fable review, rehearsal if pieces may interact, launch, further runs of the plan. About 10M named for the first.
+- **The studies: a go that waits** for the talk and the Fable review (above). Up to 20M named for the reading of the whole.
+- The budget: 54 % at 15:10; resets Friday 12-25, 10:00 UTC. He wants it used well, with model-heavy jobs heavily in parallel, beside one machine-heavy batch.
+
+## What runs
+
+1. **The reading,** run `wf_a0de8ab4-4d7`, resumed at 15:3x UTC in the parallel form, without `whole`, by `Workflow({scriptPath: '/tmp/claude-0/s/942566632896/scratchpad/one-reading-parallel.js', resumeFromRunId: 'wf_a0de8ab4-4d7'})`. It runs three critics and the trial side by side, then the mending, and stops. After the talk with him, the same call with `args: {whole: true}` reads all.
+2. **The planner of climb batch 45,** Opus worker `ac2d1b546fa1e3c59`, branch `wip/plan-45`. Then: the Fable review of the record, the launch by `references/batch.md`.
+3. **The gate after a repair,** clone `aecc10950350b88ec`: the judge names what the repair can change, and only that runs; the demos already run two at a time, so nothing to do there. It lands before batch 45 starts. His word: "make the judge use common sense and run only what changed after such repair in a gate."
+4. **The specification without the ledger,** worker `ae22f501565e33b6b`, lands on `main`; `ledger.py landing-check` (305 findings) must be green before batch 45's gate.
+5. **The workbench's builder** `a95360e1c0ceba300`, on `wip/copy-hook`: append only, three cuts; needs a merge when it is done.
+6. **The probe session** (`PROBE-STATUS.md` on `origin/probe/session`): four probes; it can't be reached by SendMessage, it reads `main` itself. Its finished patches go into batch 45.
+7. Check-in 15:50 UTC `trig_01RSoiAGACLZJQer3twYsfN8`; arm the next ones 45 minutes apart. The process stop comes at about 16:00 UTC.
+
+## Told him, and owed
+
+- The longest group of `testFast`, 927 tests against the one library in one queue, 18 minutes: splitting it is the next gain; nobody has planned it. `after-run2.md`, item 27.
+- After batch 44: tasks swept, one Opus review of run 2, one record landing for both runs and climb batch 43's run 1, both skill pages, the names (`probe/names`), the skill writer's task (items 16 and 26).
+- The lens for the scouts: asked, no answer; it stands in the plan of the reading's last stage.
 
 ## The one idea to have in mind: clones
 
 His words: "Nothing saves the extra work. It is your nature of how you split yourself and work. […] Working yourself, doing the work and getting you back the answer, just this sedimentation pattern is the benefit" (12-22). It isn't about spending less, and not about how much is read. When the answer is all that you need, a clone does the work, and only the answer settles here. The record is the exception: "Record is essential knowledge. You deprive yourself of the context to make reasonable decisions." The prompt is one sentence: "You are a clone. Finish the ask and inform the main coordinator." The hook stops the second tool call of a turn once; `# no-clone: REASON` in the shell command itself (not in its description) passes it knowingly. Count its stops in the new session: `explorations/coordinator/tools/clone-hook-stops.py`.
-
-## What runs
-
-1. **No batch runs.** Climb batch 44 is landed; what follows it is below.
-2. **`one-reading-for-all`,** run `wf_a0de8ab4-4d7`, task `wt16rbtnz`, his "Definitely, yes" of 14:4x: the one reading that leaves building blocks. Four Opus workers in turn: design, attack, trial (readers at most 600K tokens), use. Named to him at about 1M. Worktree `/home/user/fortress-reading`, branch `wip/reading`; lenses on trial in `<scratchpad>/reading-trial/`. Its last text is for him.
-3. The answers on the archaeology scouts are both with him since 15:0x. Open: his yes to the lens `scouts` (`after-run2.md`, item 26).
-4. **The builder** `a95360e1c0ceba300`, on `wip/copy-hook` in `/home/user/fortress-copyhook`: the step in the hook only appends what is new (his word of 14:08), and three cuts (no stored pages, no time and no lines without a file in `files`). It works on a copy of the base; its report gives the command that brings the real base over.
-5. **The probe session,** his second cloud session ("Fortress Revival 🔙🆙", `session_01DVPMEiwBWTwQy19cfnL7dd`, Opus 5.6 at high), started by him at 14:43 his time. Four probes run since 13:50 UTC, seven pieces wait. State: `git fetch origin probe/session && git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md`. Its transcripts arrive on `transcripts-probes`. It pushes only `probe/…`; this session merges what is finished and writes the record. It was told at 15:2x that run 2 has landed.
-
-**Check-ins armed:** 15:50 `trig_01RSoiAGACLZJQer3twYsfN8`; arm the next ones 45 minutes apart. The process stop comes at about 16:00 UTC: after it, look at each of the above; an Agent worker goes on by SendMessage, a Workflow by `resumeFromRunId`.
 
 ## After climb batch 44, still to do
 
