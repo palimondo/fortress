@@ -79,3 +79,13 @@
 {"id": "e0d6d015-43f3", "file": "explorations/coordinator/process-engineering/workbench/STUDIES.md", "version": "45387f874b96", "how": "read", "part": "1-900 bytes"}
 {"id": "a85b1079-dfae", "file": "explorations/coordinator/CLIMB-BATCH-45.md", "version": "9c5171f5c6d8", "how": "read", "part": "5-49, filtered"}
 {"id": "a85b1079-dfae", "file": "explorations/coordinator/INDEX.md", "version": "2e0aac6ac6c0", "how": "searched", "part": "739-740 742-744 755-761, filtered", "words": "process-engineering/"}
+{"id": "bcf153ce-1844", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/store.log", "how": "read", "part": "last 3, filtered"}
+{"id": "4f42df21-ce11", "file": ".claude/skills/coordinator/scripts/annotate/README.md", "version": "12547ed2e7ea", "how": "loaded"}
+{"id": "0e9a14d1-d5cf", "file": "/tmp/claude-0/s/942566632896/scratchpad/briefs-2240/new-talk.md", "how": "read", "part": "last 4, filtered"}
+{"id": "0e9a14d1-d5cf", "file": "/tmp/claude-0/s/942566632896/scratchpad/briefs-2240/study-scripts.md", "how": "searched", "part": "13-13", "words": "failures"}
+{"id": "0e9a14d1-d5cf", "file": "/tmp/claude-0/s/942566632896/scratchpad/briefs-2240/common.md", "how": "read", "part": "1-6, filtered"}
+{"id": "10a76894-d277", "file": "#", "how": "read", "part": "1-1"}
+{"id": "10a76894-d277", "file": "no-clone:", "how": "read", "part": "1-1"}
+{"id": "10a76894-d277", "file": "note", "how": "read", "part": "1-1"}
+{"id": "10a76894-d277", "file": "the", "how": "read", "part": "1-1"}
+{"id": "10a76894-d277", "file": "launches", "how": "read", "part": "1-1"}
