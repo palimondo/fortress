@@ -8,6 +8,7 @@ MEANT = ('conditional', 'uncertain', 'negative', 'standing', 'deferred')
 ACROSS = ('autoNegative', 'autoPositive', 'alloPositive', 'alloNegative', 'feedbackElicitation')
 LINKS = ('to', 'restates', 'replaces', 'retracts')
 CLAIMS = ('direct', 'quotative', 'inferential', 'memory')
+ASKED = ('asked', 'own')
 
 WHO = '''The curator directs the work and dictates on a phone, so words can be garbled. The coordinator is the AI session that plans, talks to the curator and briefs other agents, the workers.'''
 ABOUT = '''%s a stretch of the conversation between two people who revive a programming language, Fortress. ''' + WHO + '''
@@ -17,10 +18,10 @@ A line that starts with "§" was written by a script: the number of the line, wh
 TASK = '''Mark this conversation for an index. Scripts will answer questions such as "what do you still owe me?" from your lines alone, so what you leave out is lost. You answer with lines, each a JSON list, and with nothing else.
 %(lead)s
 **What gets a line.** A point is one separate thing that somebody does with their words. Two things that could get different answers are two points, also in one sentence.
-- **The curator's: all of them.** Take every message in turn: what they ask, want, settle, find wrong, suggest or tell, their ideas too. A short message is one point; a long dictated one often holds three to eight. Each question is a point, unless it only says another one again. Reasons, doubts and examples lie inside the words of their point, so that nearly every word of a long message stands in some point. A message without any (thanks, a bare sign, a picture alone) gets ["N", line]. No message may be missing.
+- **The curator's: all of them.** Take every message in turn: what they ask, want, settle, find wrong, suggest or tell, their ideas too. A short message is one point; a long dictated one often holds three to eight. Go through it sentence by sentence: what could get an answer of its own gets a line of its own. A fault that is found, a question and a wish are three points, however short they are: "What? Why does that take an hour? Stop it." Each question is a point, unless it only says another one again. Reasons, doubts and examples lie inside the words of their point, so that nearly every word of a long message stands in some point. A message without any (thanks, a bare sign, a picture alone) gets ["N", line]. No message may be missing.
 - **The coordinator's: only what the curator could hold it to, or was waiting for.** Its texts are long and mostly explanation, which gets no line. Take
   - what it asks, offers or suggests; if it lists ways to choose from, each way is a point;
-  - what it promises, and what it puts off ("that comes back to you"), also in half a sentence;
+  - what it promises or has begun, and what it puts off ("that comes back to you"), also in half a sentence;
   - what it did or settled without being asked, or takes as settled unless the curator objects;
   - work that it says is finished, one point for a whole piece of work;
   - what it takes back, or admits as its mistake;
@@ -38,21 +39,21 @@ TASK = '''Mark this conversation for an index. Scripts will answer questions suc
 %(fields)s
 **The act.** The names are those of the standard for dialogue acts, ISO 24617-2. Judge by what the words do, not by their form. Go down this list and take the first that fits:
 1. "retract": takes back something of their own, said or done, or admits it as a mistake. "You're right" alone accepts; as soon as the speaker's own fault is named, it retracts.
-2. "accept": says yes to what the other put forward, takes a task on, or has begun it. A yes to "shall I ...?" and to "if you want, I can" accepts, never answers. A choice among listed ways accepts the chosen one, also as a bare "2".
-3. "answer": gives the words that the other asked for. "I'll look" answers nothing. Yes to somebody who only wanted to know is an answer.
+2. "accept": says yes to what the other put forward, or chooses among it. A yes to "shall I ...?" and to "if you want, I can" accepts, never answers. A choice among listed ways accepts the chosen one, also as a bare "2". Of the coordinator's only the bare yes ("Agreed", "You're right"): work that it takes on is a promise.
+3. "answer": gives the words that the other asked for. "I'll look" answers nothing. Yes to somebody who only wanted to know is an answer. But where the curator, asked what is missing or how it shall be, says what shall be, that is a request.
 4. What the speaker wants from the other:
    "question": wants words: to know something, to hear a view, to have a thing explained or said back. In any form: "tell me", "explain", "reflect that back to me", and also "I don't understand how we got here". With a reproach in it, it stays a question if any answer could be given: "Why did you start that?!"
-   "request": wants something done, changed or stopped, or that it be so. In any form: "I'd like", "we need to", "it must", "can you". It stays a request when it replies to a question or finds fault: the words say how it shall be instead.
-   "suggest": wants the other to consider a way: "can't we ...?", "maybe we should". The coordinator's: each way that it lists, and what it recommends.
+   "request": wants something done, changed or stopped, or that it be so. In any form: "I'd like", "we need to", "it must", "can you", "let's", "then we'll". It stays a request when it replies to a question or finds fault: the words say how it shall be instead.
+   "suggest": puts a way forward and leaves it to the other whether it is a good one: "can't we ...?", "could a script do that?", "maybe we should". The coordinator's: each way that it lists, and what it recommends.
 5. "reject": says no, or that something said or done is wrong, and does not say what shall be instead. An outcry that no fact could answer is a reject. "No. Take the other one." is two points, a reject and a request.
 6. The speaker binds themselves:
-   "offer": will do it if the other agrees, and waits for the yes: "Shall I ...?", "May I ...?", "Do I have your go for ...?", "If you want, I can". Never a question, since a yes sets work going. An ask for two things is two offers; the same ask twice in one text is one.
-   "promise": will do it, without waiting for a yes. If the other had asked for just this, it is an accept.
-7. "decide": settles something that nobody had put to them; of the coordinator's, what it does or takes as settled without asking. Work that it has set going because the curator asked for it is an accept, work that it announces is a promise, also where a worker will do it. What the curator wants from the coordinator is a request.
+   "offer": will do it if the other agrees, and waits for the yes: "Shall I ...?", "May I ...?", "Do I have your go for ...?", "If you want, I can". Also without a question mark: "the launch waits for your go", "I could change it now". Never a question, since a yes sets work going; "is this the form that you mean?" is one, since a yes only tells. An ask for two things is two offers; the same ask twice in one text is one.
+   "promise": will do it, is doing it, or has set a worker to it, whether it was asked for or not: "I'm rewriting it now", "a worker is counting them", "it's on the list", "I'll wait". All work that is not finished is a promise, never a decide.
+7. "decide": settles how something shall be, or that it shall not be, and nobody had put it to them: a name, a form, a rule, an order, what is left out, what is stopped: "the old form goes", "no launch before noon", "I've told the builder to leave the pictures out". What the curator wants from the coordinator is a request.
 8. "inform": tells how something is, and none of the others fits.
-**Finished work** gets "+executionPositive" behind its act: what was asked, accepted or promised is done, and nothing of it is still to come. Mostly "inform+executionPositive"; "answer+executionPositive" where a question asked for it. "Running", "started" and "a worker is on it" accept.
+**Finished work** gets "+executionPositive" behind "inform", or behind "answer" where a question asked for it: a piece of work that was asked for, promised or begun is done, and nothing of it is still to come. "Running", "started" and "a worker is on it" are promises. How the work was done, how long it took and what came out of it is no finished work but an answer or an inform.
 %(more)s%(to)s%(episodes)s
-**Names.** Where the coordinator says in plain words what a name, a code or a figure stands for, so that somebody who meets it there for the first time knows afterwards what it is: ["D", line, name, words]. words as above. A name that is only used gets no line.
+**Names.** Where the coordinator says in plain words what a name, a code or a figure stands for, so that somebody who meets it there for the first time knows afterwards what it is: ["D", line, name, words]. words as above. A name that is only used gets no line, nor does the number or the heading of an item in a list of this same text.
 
 **Rules**
 - Mark nothing about health, home, politics or other people, and don't name it in a sentence. A message that holds only that gets ["N", line].
@@ -76,11 +77,11 @@ TO = '''
 - "before", if the words go on from something that you don't see here ("again", "still", "that idea");
 - "-", if nothing did. That is rare: what stands in a reply goes back to the message that it replies to, and a further point of a message to the same line as its first, unless its words lead elsewhere.
 passage: the words there that the point goes back to, copied exactly, at most ten; where a point stands there, words of that point. For work, a few words of what was done. With "before", a few words to search for it. "" with "-" or if no words fit.
-**Further places,** only where they apply, each a list behind the passage: [name, line, passage]
+**Further places,** each a list behind the passage: [name, line, passage]. Most points have none, but ask it of each:
 - ["to", ...]: a second thing that set it off, such as one yes to two offers, or finished work that was asked for and also promised.
-- ["restates", ...]: the same speaker says or asks here again what they said or asked there. A question asked again because the answer missed it goes back "to" the answer and "restates" the first question.
-- ["replaces", ...]: from now on this holds instead of what was said there, whoever said it.
-- ["retracts", ...], only with the act "retract": the speaker's own words or work that were wrong. "to" is then what made them see it.
+- ["restates", ...]: the place where the same speaker had already asked, wanted, offered or said just this, in whatever words. A question asked again because the answer missed it goes back "to" the answer and "restates" the first question.
+- ["replaces", ...]: the place of what no longer holds because of this, whoever had said, planned or ordered it: an old form, another order, a plan that is called off.
+- ["retracts", ...], with every "retract" and with no other act: the speaker's own words or work that were wrong, for work its line, or "before". "to" is then what made them see it. It falls away only where something was left out and nothing was wrong.
 '''
 EPISODES = '''
 **The episodes.** An episode is what the talk and the work are about for a while: one matter, from what set it off to how it ended. Number them from 1 as they come, and give each point the number of its own. Two may run side by side: when the talk comes back to an earlier matter, its number comes back. A short question, such as how a run is doing, belongs to the matter that it asks about. An episode is seldom shorter than four messages of the curator's.
@@ -92,12 +93,12 @@ KNOWN = '''The episodes so far keep their numbers; a new matter gets the next on
 EXTRAS = '''**How it is meant.** Any number of them, and only what the words say:
 - "conditional": the speaker does it, wants it or agrees only if something holds: "yes, unless it breaks the build". Only of something to be done. A time is no condition ("when the run ends"), and neither is "if you want, I can", since every offer waits for a yes.
 - "uncertain": the speaker isn't sure that it is right, or that they want it: "I guess", "by my estimate", "maybe". "I think" and "like" alone are no doubt.
-- "negative": beside what the point does, its words say that something was done or said wrongly, needlessly or too slowly: "Why did you have to ask three times?" Anger that names no fault is none. A reject and a retract say it already and don't get it.
+- "negative", only of the curator's: beside what the point does, its words say that the coordinator or a worker did or said something wrongly, needlessly or too slowly: "Why did you have to ask three times?" Anger that names no fault is none, and neither is a fault of a program. A reject says it already and doesn't get it.
 - "standing": it is to hold beyond this one time: a rule, a requirement, a measure to judge by: "ask me before you touch a second file", "the notes belong beside the text, not in it". Test: would a later change still have to obey it?
-- "deferred": the matter is put off, not now, later, it will come back: "hold that for now", "two questions will come to you", "that waits until the plan is there". Test: could it have been settled now?
+- "deferred": the matter is put off, not now, later, it will come back: "hold that for now", "two questions will come to you", "that waits until the plan is there". Test: could it have been settled now, and is left for later instead? Work that is under way or stands next in a plan is not put off, nor is "I'll tell you when it's done".
 **Did it get across?** At most one of these, and only where the words say it:
 - "autoNegative": the speaker could not follow: not understood, lost, too much at once: "I don't know what this means", "I don't understand how we got here". Not a question of somebody who has understood the text and wants to know more.
-- "autoPositive": the speaker says back in their own words how they understood the other, also as a question: "So what you want is ...", "Did I get that right?", "Is this the form that you mean?"
+- "autoPositive": the speaker says back in their own words what the other meant, also as a question: "So what you want is ...", "Are you saying that it fails?", "Is this the form that you mean?" If a text says it back in several points, each of them has it, also those that only go on with the list. A yes alone says nothing back, and neither does a report of what was done with it.
 - "alloPositive": the speaker says that the other understood rightly: "That's it", "You have it right", "We are aligned". It stands beside the yes or the answer.
 - "alloNegative": the speaker says that the other did not understand, or misread: "That's not what I meant".
 - "feedbackElicitation": the speaker wants to know whether the other understood: "Do you see what I'm after?", "Are we aligned?"
@@ -137,12 +138,17 @@ ASKS = {
 
 ''' + EXTRAS + '''
 Answer with one line for each number and nothing else, a JSON list: [number, name, ...], or [number] if none holds.''',
-    'claims': '''Each point states something as a fact. Say what it rests on by its own words, not by what you believe:
-- "direct": the speaker looked, ran, read or counted it: "I've measured it", "all 24 cases passed". Something else that a worker counted is quotative.
-- "quotative": somebody else said it: a worker, a report, a document: "the reviewer found", "the brief says". A source that the speaker opened for just this is direct.
-- "inferential": concluded from something in hand: "so most of the time went there", "that is why it felt different".
-- "memory": recalled or guessed, nothing looked at: "from memory", "that's my guess, I didn't check it".
-- "-": the words don't say. That is frequent.
+    'claims': '''Each point states something as a fact. Say what it rests on by its own words, not by what you believe. Go down this list and take the first that fits:
+1. "memory": recalled or guessed, and the speaker says that nothing was looked at: "from memory", "that's my guess, I didn't check it".
+2. "quotative": somebody else said it, a worker, a report, a document: "the reviewer found", "the brief says", "by a worker's count". A source that the speaker opened for just this is direct.
+3. "inferential": concluded from something in hand, for it can't be seen: a cause, a forecast, an estimate, a judgement of what something means or is worth: "so most of the time went there", "it should drop to 20 minutes", "that is why it felt different".
+4. "direct": the speaker looked, ran, read or counted. The words say so ("I've measured it", "all 24 cases passed"), or they give what only a look gives: a time, a count, a name in a file, what a run printed.
+5. "-": none of these.
+Answer with one line for each number and nothing else, a JSON list: [number, name].''',
+    'asked': '''Each point is something that the coordinator did, is doing or settled. "to" gives the words that set it off. Had the curator asked for this?
+- "asked": they had wanted it, agreed to it or chosen it, or it is simply how to do what they wanted.
+- "own": they had not. It comes from the coordinator alone, or goes beyond what they wanted, or settles something that they had not been shown.
+- "-": these words don't tell.
 Answer with one line for each number and nothing else, a JSON list: [number, name].'''}
 TOPICS = '''Below stand subjects from the index of a long conversation about reviving a programming language, one a line: its number, the words, and in brackets what was said under it, once.
 

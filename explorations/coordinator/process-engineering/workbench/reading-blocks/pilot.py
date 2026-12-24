@@ -2,10 +2,10 @@
 """pilot.py: the pilot of PILOT-PLAN.md, step by step. marker.py reads, this file picks the sample, makes the key and counts.
 
   pilot.py ARGS.json --step 1       the sample; readings 1 and 2; the key; the later goes over it, by two readers; the report
-  pilot.py ARGS.json --step 2       after a mending of instruction.py by hand: readings 1 and 2 again on the last two stretches, held
-                                    against each other and the key; the extras and claims anew where their text has changed
-  pilot.py ARGS.json --step 3       readings 3, 5 and 7 side by side, then 8, then 4, as far as the cap allows with the proof still to
-                                    come; with numbers, such as 6, those
+  pilot.py ARGS.json --step 2       after a mending of instruction.py by hand: readings 1m and 2m, by the readers of 1 and 2 with the
+                                    mended text; the key brought to it, as marks-NAMEkeym; the later goes over that
+  pilot.py ARGS.json --step 3       the other readings side by side, then 8, as far as the cap allows with the proof still to come;
+                                    with numbers, such as 6, those
   pilot.py ARGS.json --step 4 N     the reader of reading N marks the stretches of the proof; topics and closings over them; the
                                     queries are then marks.py's
   Each step goes on where a stopped one stood.
@@ -48,7 +48,7 @@ SAMPLE = {      # words that a rare value tends to hold; four passages for each,
 CHOICE = re.compile(r'\W*((?:option )?(?:\d|[a-d])\b[^\n]{0,40})', re.I)       # five answers by a bare number; the listed ways stand before them, and are marked too
 FAMILY = ({'question', 'request', 'suggest'}, {'promise', 'accept'}, {'offer', 'suggest'})        # the queries take these for one another
 CLOSING = ('answer', I.DONE, 'accept')
-BARS = {**{x: (.85, .95) for x in CLOSING}, 'to': (.80, .90), **{x: (.80, .85) for x in I.ACTS if x not in CLOSING}, **{x: (.70, .80) for x in (*I.MEANT, *I.ACROSS, *I.LINKS[1:], 'name')}, **{x: (.80, .85) for x in I.CLAIMS}}
+BARS = {**{x: (.85, .95) for x in CLOSING}, 'to': (.80, .90), **{x: (.80, .85) for x in I.ACTS if x not in CLOSING}, **{x: (.70, .80) for x in (*I.MEANT, *I.ACROSS, *I.LINKS[1:], 'name')}, **{x: (.80, .85) for x in I.CLAIMS + I.ASKED}}
 
 
 def tag(a, n):
@@ -170,12 +170,14 @@ def rules(which):
     if which == 'act':
         a = I.TASK.index('**The act.**')
         return I.TASK[a:I.TASK.index('%(more)s')]
+    if which in ('claims', 'asked'):
+        return I.ASKS[which].rpartition('\n')[0]
     return I.TO.replace('%', '%%') if which == 'to' else I.EXTRAS if which == 'extras' else I.TASK[I.TASK.index('**What gets a line.**'):I.TASK.index('**The line of a point:**')]
 
 
-def disputes(a, which, items, role):
-    """items: [(key, point, said a, said b)]. Another reader takes a or b. {key: True for a}"""
-    S = Sessions('%s/disputes-%s' % (a['out'], which), a.get('lanes', 8), os.path.abspath(a['out']) + '/disputes-%s/claude.sh' % which)
+def disputes(a, which, items, role, run=''):
+    """items: [(key, point, said a, said b)]. Another reader takes a or b. {key: True for a}. run: the second time has a folder of its own"""
+    S = Sessions('%s/disputes-%s%s' % (a['out'], which, run), a.get('lanes', 8), os.path.abspath(a['out']) + '/disputes-%s%s/claude.sh' % (which, run))
     K.wrapped(S, 16000, 'You decide between two readings, exactly in the form that is asked for.')
 
     def show(n, p, x, y):
@@ -246,19 +248,76 @@ def key(a):
     print('the key: %d points; in dispute were %d acts, %d places, %d points' % (len(out), len(acts), len(tos), len(new) + len(left_out)))
 
 
-def settled(a, go, one, two, judge):
+FIELD = {'extras': 'more', 'claims': 'ground', 'asked': 'asked'}
+
+
+def said_by(a, go, key, r):
+    """What a reader said in a later go: {point: [values]}. What the script would strike is left out."""
+    M, out = Q.Marks(tag(a, key)), {}
+    for p in W.everything()[0]:
+        for x in B.stored('%s-%s.%s' % (go, tag(a, key), r), p) or ():
+            if x['id'] in M.points:
+                L = x.get(FIELD[go])
+                out[x['id']] = [v for v in (L if isinstance(L, list) else [L]) if not (v == 'negative' and (M.who(x['id']) == 'coordinator' or M.points[x['id']]['act'] == 'reject'))]
+    return out
+
+
+def settled(a, go, one, two, judge, key='key'):
     """The key's extras or claims: what two readers both say, and where they differ, what a third says of each value."""
-    name = lambda r: '%s-%s.%s' % (go, tag(a, 'key'), r)
-    said = {r: {x['id']: x.get('more', [x.get('ground')]) for p in W.everything()[0] for x in B.stored(name(r), p) or ()} for r in (one, two)}
-    M = Q.Marks(tag(a, 'key'))
+    name = lambda r: '%s-%s.%s' % (go, tag(a, key), r)
+    said = {r: said_by(a, go, key, r) for r in (one, two)}
+    M = Q.Marks(tag(a, key))
     items = [((i, v), M.points[i], '"%s" holds of it.' % v, 'It does not.') for i in said[one] if i in said[two] and i in M.points for v in {*said[one][i]} ^ {*said[two][i]} if v != '-']
-    yes = disputes(a, 'extras' if go == 'extras' else 'claims', items, judge)
+    yes = disputes(a, go, items, judge, '' if key == 'key' else 'm')
     lines = []
     for i in said[one]:
         if i in said[two] and i in M.points:
             L = [v for v in said[one][i] if v in said[two][i] and v != '-'] + [v for (j, v), x in yes.items() if j == i and x]
-            lines.append(dict(id=i, more=L) if go == 'extras' else dict(id=i, ground=(L or ['-'])[0]))
-    K.keep(name('settled'), lines, 'pilot.py, two readers and a judge', 'marks-' + tag(a, 'key'))
+            lines.append({'id': i, FIELD[go]: L if go == 'extras' else (L or ['-'])[0]})
+    K.keep(name('settled'), lines, 'pilot.py, two readers and a judge', 'marks-' + tag(a, key))
+
+
+def rekey(a, x='1m', y='2m'):
+    """The key after a mending: what two readings by the mended text say otherwise than the key, or than each other, is decided again by
+    the mended rules. Points that both have and the key lacks, or that only the key has, are put to the same reader."""
+    T, new, ids = Q.Marks(tag(a, 'key')), [Q.Marks(tag(a, n)) for n in (x, y)], records(a)
+    mine = lambda M: [dict(p) for i, p in M.points.items() if B.bare(i) in ids and not p.get('made')]
+    P, role = mine(T), a.get('second judge', ['middle', 'medium'])
+    L = [mine(M) for M in new]
+    at = [{o['id']: p for p, o in pairs(l, P)} for l in L]
+    act = lambda p: '+'.join([p['act'], *[v for v in p['more'] if v == I.DONE]])
+    place = lambda p: {B.bare(t['id']) for t in p.get('to', ()) if t.get('id')}
+    words = lambda p, M: '; '.join('"%s" (%s, %s)' % (K.cut(M.text[B.bare(t['id'])].text[slice(*(t.get('at') or [0, 200]))], 200), M.who(t['id']), t['id'][:8]) if t.get('id') and B.bare(t['id']) in M.text else 'something done' if t.get('id') else 'something from before' for t in p['to']) or 'nothing before it'
+    acts, tos, points = [], [], []
+    for p in P:
+        q = [r[p['id']] for r in at if p['id'] in r]
+        said = [act(o) for o in q]
+        if not q:
+            points.append((p['id'], p, 'It is a point.', 'It is none.'))
+        elif len({act(p), *said}) > 1:
+            one, two = (p, q[0]) if len(set(said)) == 1 else q
+            acts.append((p['id'], p, act(one), act(two), one, two) if side(p, 'y') else (p['id'], p, act(two), act(one), two, one))
+        if len(q) == 2 and all('to' in o for o in q) and 'to' in p and place(q[0]) & place(q[1]) and not place(p) & place(q[0]):
+            one, two = (p, T), (q[0], new[0])
+            tos.append((p['id'], p, words(*one), words(*two), p, q[0]) if side(p, 'z') else (p['id'], p, words(*two), words(*one), q[0], p))
+    known = {id(p) for p, _ in pairs(L[0], P)}
+    points += [('+' + p['id'], p, 'It is a point: ' + p['says'], 'It is none.') for p, _ in pairs(*L) if id(p) not in known]
+    by = {p['id']: p for p in P}
+    for which, items in (('act', acts), ('to', tos)):
+        for i, first in disputes(a, which, [z[:4] for z in items], role, 'm').items():
+            won = next(z[4 if first else 5] for z in items if z[0] == i)
+            by[i].update({'act': won['act'], 'more': [v for v in won['more'] if v == I.DONE]} if which == 'act' else {'to': won['to']})
+    yes = disputes(a, 'points', points, role, 'm')
+    top = collections.Counter()
+    for p in P:
+        top[B.bare(p['id'])] = max(top[B.bare(p['id'])], int(p['id'].partition('.')[2]))
+    out = [p for p in P if yes.get(p['id'], True)]
+    for i, p, *_ in points:
+        if i[0] == '+' and yes.get(i):
+            top[B.bare(p['id'])] += 1
+            out.append(dict(p, id='%s.%d' % (B.bare(p['id']), top[B.bare(p['id'])])))
+    K.keep('marks-' + tag(a, 'keym'), [{k: v for k, v in p.items() if k not in ('closed_by', 'closed_how', 'ground')} for p in out], 'pilot.py, the key by the mended rules', 'conversation', ids)
+    print('the mended key: %d points, before %d; decided again were %d acts, %d places, %d points' % (len(out), len(P), len(acts), len(tos), len(points)))
 
 
 # ---- the numbers ----
@@ -286,6 +345,13 @@ def agree(a, x, y, ids=None, cases=None):
         out.append('to: the same text %.2f; the same point or no point there %.2f' % (sum(hit) / len(hit), sum(bool({partner.get(i, i) for i in s} & t) or not s and not t for *_, s, t in places) / len(hit)))
     has = lambda p, v: p['act'] == v or v in p['more'] or v in I.LINKS[1:] and bool(p.get(v))
     rows = []
+    for w in ('curator', 'coordinator'):            # to accept is another thing for each: theirs closes, the coordinator's bare yes closes nothing
+        m, n, k = [sum(f(p, o) for p, o in both if M.who(p['id']) == w) for f in (lambda p, o: has(p, 'accept'), lambda p, o: has(o, 'accept'), lambda p, o: has(p, 'accept') and has(o, 'accept'))]
+        rows.append('  %-20s %3d and %3d, both %3d: %s' % ('accept, ' + w, m, n, k, dice(k, m + n)))
+    for v in I.LINKS[1:]:
+        L = [(p, o) for p, o in both if p.get(v) and o.get(v)]
+        if L:
+            rows.append('  %-20s where both set it, the same text for %d of %d' % (v, sum(bool({B.bare(t['id']) if t.get('id') else '?' for t in p[v]} & {B.bare(t['id']) if t.get('id') else '?' for t in o[v]}) for p, o in L), len(L)))
     for v in (*I.ACTS, I.DONE, *I.LINKS[1:], *I.MEANT, *I.ACROSS):
         m, n, k = sum(has(p, v) for p, _ in both), sum(has(o, v) for _, o in both), sum(has(p, v) and has(o, v) for p, o in both)
         if m + n:
@@ -298,11 +364,11 @@ def agree(a, x, y, ids=None, cases=None):
     return '\n'.join(out + rows)
 
 
-def later(a, go, x, y):
+def later(a, go, x, y, key='key'):
     """Two readers of a later go over the same points."""
-    said = [{l['id']: l.get('more', [l.get('ground')]) for p in W.everything()[0] for l in B.stored('%s-%s.%s' % (go, tag(a, 'key'), r), p) or ()} for r in (x, y)]
+    said = [said_by(a, go, key, r) for r in (x, y)]
     both, out = [i for i in said[0] if i in said[1]], ['%s by %s and %s, over %d points' % (go, x, y, len(set(said[0]) & set(said[1])))]
-    for v in (I.MEANT + I.ACROSS if go == 'extras' else I.CLAIMS):
+    for v in {'extras': I.MEANT + I.ACROSS, 'claims': I.CLAIMS, 'asked': I.ASKED}[go]:
         m, n, k = sum(v in said[0][i] for i in both), sum(v in said[1][i] for i in both), sum(v in said[0][i] and v in said[1][i] for i in both)
         bar = '' if m + n == 0 or y == 'settled' and 2 * k >= BARS[v][1] * (m + n) or y != 'settled' and 2 * k >= BARS[v][0] * (m + n) else '  under its bar'
         out.append('  %-20s %3d and %3d, both %3d: %s%s%s' % (v, m, n, k, dice(k, m + n), bar, '  too few to judge' if m + n < 20 else ''))
@@ -310,9 +376,10 @@ def later(a, go, x, y):
 
 
 def score(a, n):
-    """A reading held against the key, on the three stretches."""
-    ids = records(a)
-    X, T = Q.Marks(tag(a, n)), Q.Marks(tag(a, 'key'))
+    """A reading held against the key, on the stretches that it has read; what was read after the mending, against the mended key."""
+    key = 'keym' if n not in ('1', '2') and there(a, 'keym') else 'key'
+    ids = records(dict(a, stretches=[x for x in a['readings'].get(n, {}).get('stretches', a['stretches']) if isinstance(x, str)]))
+    X, T = Q.Marks(tag(a, n)), Q.Marks(tag(a, key))
     P, O = ([p for i, p in Z.points.items() if B.bare(i) in ids and not p.get('made')] for Z in (X, T))
     both = pairs(P, O)
     to_key, held = {p['id']: o for p, o in both}, collections.defaultdict(list)
@@ -330,16 +397,17 @@ def score(a, n):
     finished = lambda s: s in Q.FINISHED
     wrong = [p for p in waits if 'to' in p and X.waits(p) and finished(X.state(p)[0]) and not finished(state[to_key[p['id']]['id']])] if any('to' in p for p in P) else []
     lost = [o for o in O if o['id'] in state and not found(o)]
-    lines = ['%s: %s of the curator\'s points found, %s of the coordinator\'s; %d points that are none' % (n, *[share(sum(map(found, mine(w))), len(mine(w))) for w in ('curator', 'coordinator')], len(spare)),
+    own = {o['id'] for o in to_key.values()}
+    lines = ['%s: %s of the curator\'s points found, %s of the coordinator\'s; as a point of its own %s and %s; %d points that are none' % (n, *[share(sum(map(found, mine(w))), len(mine(w))) for w in ('curator', 'coordinator')], *[share(sum(o['id'] in own for o in mine(w)), len(mine(w))) for w in ('curator', 'coordinator')], len(spare)),
              '   act right %s; leads to the right text %s' % (share(sum(act(p) == act(o) for p, o in both), len(both)), share(sum(bool(same(p, o)) for p, o in places), len(places))),
-             '   of %d things that wait: %d not found, ' % (len(state), len(lost)) + ('%d closed wrongly (%.1f in 100)%s' % (len(wrong), 100 * len(wrong) / max(1, len(waits)), ': ' + ', '.join(p['id'] for p in wrong[:8]) if wrong else '') if places else 'nothing says what closes them')]
+             '   of %d things that wait: %d not found, %d without a point of their own, ' % (len(state), len(lost), sum(i not in own for i in state)) + ('%d closed wrongly (%.1f in 100)%s' % (len(wrong), 100 * len(wrong) / max(1, len(waits)), ': ' + ', '.join(p['id'] for p in wrong[:8]) if wrong else '') if places else 'nothing says what closes them')]
     for v in (*I.ACTS, I.DONE):
         has = lambda p: p['act'] == v or v in p['more']
         m, k = sum(map(has, (p for p, _ in both))), sum(has(p) and has(o) for p, o in both)
         if m and k < BARS[v][1] * m:
             lines.append('   %s: right %s, its bar is %.2f' % (v, share(k, m), BARS[v][1]))
     if a['readings'].get(n, {}).get('all'):         # the extras in the same question, against those of a go of their own
-        E = Q.Marks('%s+extras-%s.settled' % (tag(a, 'key'), tag(a, 'key'))).points
+        E = Q.Marks('%s+extras-%s.settled' % (tag(a, key), tag(a, key))).points
         for v in I.MEANT + I.ACROSS:
             m, t, k = sum(v in p['more'] for p, _ in both), sum(v in E[o['id']]['more'] for _, o in both), sum(v in p['more'] and v in E[o['id']]['more'] for p, o in both)
             lines.append('   %-20s %3d, in the key %3d, both %3d: %s' % (v, m, t, k, dice(k, m + t)))
@@ -347,7 +415,7 @@ def score(a, n):
 
 
 def price(a):
-    size = sum(len(R.Share(what).text) for what in a['stretches'])
+    size = lambda n: sum(len(R.Share(what).text) for what in a['readings'][n].get('stretches', a['stretches']) if isinstance(what, str))
     out = []
     for path in sorted(glob.glob(a['out'] + '/*/log.tsv')):
         n = path.split('/')[-2]
@@ -357,7 +425,7 @@ def price(a):
         line = '%-24s %3d calls, %7d tokens, $%.2f' % (n, len(L), tokens, dollars)
         if n in a['readings'] and n not in ('judge', 'proof'):
             on = [x for x in L if ':passages-' not in x[1]]
-            line += '; the whole conversation $%.0f' % (sum(float(x[10]) for x in on) * a['whole'] / size)
+            line += '; the whole conversation $%.0f' % (sum(float(x[10]) for x in on) * a['whole'] / size(n))
         out.append(line)
     return '\n'.join(out + ['together $%.2f of $%.2f, %d tokens' % (used(a), a['cap'], used(a, 5))])
 
@@ -401,16 +469,21 @@ def report(a):
         for what in a['stretches']:
             ids = {B.bare(r['id']) for r in W.stretch(what)[1]}
             out.append('  %s: %s' % (what[:8], agree(a, '1', '2', ids).split('\n')[0]))
+    if there(a, '1m') and there(a, '2m'):
+        out += ['\nREADINGS 1 AND 2 BY THE MENDED TEXT', agree(a, '1m', '2m', records(a))]
+        for what in a['stretches']:
+            out.append('  %s: %s' % (what[:8], agree(a, '1m', '2m', {B.bare(r['id']) for r in W.stretch(what)[1]}).split('\n')[0]))
     if there(a, 'key'):
         out.append('\nAGAINST THE KEY')
-        for n in [*a['readings'], '1and4', '7and9']:
+        for n in [*a['readings'], '1mand4', '7and9']:
             if n not in ('judge', 'proof') and there(a, n):
                 out.append(score(a, n))
         out.append('\nTHE LATER GOES')
-        for go in ('extras', 'claims'):
-            for x, y in (('small', 'middle'), ('middle', 'settled'), ('small', 'settled')):
-                if all(any(B.stored('%s-%s.%s' % (go, tag(a, 'key'), r), p) for p in W.everything()[0]) for r in (x, y)):
-                    out.append(later(a, go, x, y))
+        for key in ('key', 'keym'):
+            for go in ('extras', 'claims', 'asked'):
+                for x, y in (('small', 'middle'), ('middle', 'settled'), ('small', 'settled')):
+                    if all(any(B.stored('%s-%s.%s' % (go, tag(a, key), r), p) for p in W.everything()[0]) for r in (x, y)):
+                        out.append('after the mending, ' * (key == 'keym') + later(a, go, x, y, key))
     text = '\n'.join(out + ['\nPRICE', price(a)])
     with open(a['out'] + '/report.txt', 'w') as f:
         f.write(text + '\n')
@@ -432,19 +505,16 @@ def step(a, n, *more):
             K.over(a, go, key_tag, 'small', 'medium')
             settled(a, go, 'middle', 'small', ['large', 'medium'])
     elif n == '2':
-        b = dict(a, stretches=a['stretches'][1:], file=a['out'] + '/mended.json', readings=dict(a['readings']))
-        for x in ('1', '2'):
-            b['readings'][x + 'm'] = dict(a['readings'][x], stretches=b['stretches'], plan=a['readings'][x]['plan'] / 2)
-        with open(b['file'], 'w') as f:
-            json.dump(b, f)
-        read(b, '1m', '2m')
-        for go in ('extras', 'claims'):         # asked anew only if their text has changed
-            for r in ('middle', 'small'):
-                K.over(a, go, key_tag, r, 'medium')
-        print(agree(b, '1m', '2m', records(b)), score(b, '1m'), score(b, '2m'), sep='\n')
+        read(a, '1m', '2m')
+        rekey(a)
+        for go in ('extras', 'claims', 'asked'):
+            for r in ('small', 'middle'):
+                room(a, 0.6 if go == 'extras' and r == 'middle' else 0.15)
+                K.over(a, go, tag(a, 'keym'), r, 'medium')
+            settled(a, go, 'middle', 'small', ['large', 'medium'], 'keym')
     elif n == '3':
         chosen = list(more)
-        for x in () if more else ('7', '8', '3', '5', '4'):         # by their worth; what the proof takes stays free
+        for x in () if more else ('7', '9', '8', '3', '4', '5', '6'):         # by their worth; what the proof takes stays free
             if fits(a, sum(a['readings'][y]['plan'] for y in (*chosen, x) if not there(a, y)), a['proof_plan']):
                 chosen.append(x)
             else:
@@ -454,8 +524,9 @@ def step(a, n, *more):
         for x in chosen:
             if x not in first:
                 read(a, x)
-        if '4' in chosen:
-            join(a, '1', '4', '1and4')
+        for x, y in (('1m', '4'), ('7', '9')):
+            if y in chosen:
+                join(a, x, y, x + 'and' + y)
     elif n == '4':
         r = a['readings'][more[0]]
         if r.get('checks'):

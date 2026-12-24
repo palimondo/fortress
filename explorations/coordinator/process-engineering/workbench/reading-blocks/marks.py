@@ -10,7 +10,7 @@
   marks.py --figures 'conversation|transcript'          each number with a unit in a sentence that fits, in order of time; it needs no marks
   Where: --in ID..ID or FROM [TO]; --who curator; --json gives a line for each point, with its words; --all shows the bare
          explanations too that a reader had marked against its instruction
-  With more: TAG+extras-TAG.READER+closings-TAG.READER joins the lenses of the later goes to the points
+  With more: TAG+extras-TAG.READER+asked-TAG.READER+closings-TAG.READER joins the lenses of the later goes to the points
 """
 import collections
 import json
@@ -45,7 +45,7 @@ class Marks:
                 for x in B.stored(lens, p) or ():
                     if x['id'] in self.points:
                         self.points[x['id']]['more'] += [y for y in x.get('more', ()) if y not in self.points[x['id']]['more']]
-                        self.points[x['id']].update({k: x[j] for j, k in (('ground', 'ground'), ('by', 'closed_by'), ('how', 'closed_how')) if j in x})
+                        self.points[x['id']].update({k: x[j] for j, k in (('ground', 'ground'), ('asked', 'asked'), ('by', 'closed_by'), ('how', 'closed_how')) if j in x})
         when = lambda x: (self.text[B.bare(x['id'])].ts, x.get('at') or [0])
         self.points = {p['id']: p for p in sorted(self.points.values(), key=when)}
         by = collections.defaultdict(list)
@@ -64,6 +64,17 @@ class Marks:
                     for i in dict.fromkeys(t['id'] for t in led if t.get('id')):
                         self.came[i].append((link, p))
         self.memo = {}
+        for p in self.points.values():
+            self.by_rule(p)
+
+    def by_rule(self, p):
+        """What the rules leave no choice in, a script says, since readers differ on it. The coordinator's finished work is an answer if a
+        question had set it off, else an inform. A fault is found only by the curator, and a reject says it already."""
+        mine = self.who(p['id']) == 'coordinator'
+        if mine and I.DONE in p['more'] and p['act'] in ('accept', 'promise', 'inform', 'answer'):
+            p['act'] = 'answer' if any(q['act'] == 'question' and self.who(q['id']) == 'curator' for q in self.leads(p)) else 'inform'
+        if 'negative' in p['more'] and (mine or p['act'] == 'reject'):
+            p['more'] = [x for x in p['more'] if x != 'negative']
 
     def who(self, i):
         return self.text[B.bare(i)].who if B.bare(i) in self.text else 'work'
@@ -97,7 +108,7 @@ class Marks:
         """Whether something is still owed once this was said."""
         act, more, to = p['act'], p['more'], self.leads(p)
         if self.who(p['id']) == 'coordinator':
-            return act == 'promise' or act == 'accept' and (not to or any(self.who(q['id']) == 'curator' for q in to))
+            return act == 'promise' or act == 'accept' and any(self.who(q['id']) == 'curator' and q['act'] in ('request', 'suggest', 'accept', 'decide') for q in to)
         if act in ('question', 'request', 'suggest', 'decide') or 'standing' in more or 'autoNegative' in more:
             return True
         theirs = [q for q in to if self.who(q['id']) == 'coordinator']
@@ -242,8 +253,8 @@ def main(*what):
             if s not in CLOSED:
                 print(json.dumps(dict(p, state=s, by=by, again=again, who=M.who(p['id']), ts=M.ts(p), words=M.words(p)), ensure_ascii=False) if 'json' in o else '%s%s%s | %s' % (s, ' by ' + by if by else '', ', said %d times' % (len(again) + 1) if again else '', line(p)))
         for p in M.points.values():
-            if fits(p) and M.who(p['id']) == 'coordinator' and (p['act'] == 'decide' or 'deferred' in p['more']) and not any(link == 'to' and M.who(q['id']) == 'curator' for link, q in M.came[p['id']]) and p.get('closed_how') is None and 'json' not in o:
-                print('%s, no word of theirs yet | %s' % ('settled alone' if p['act'] == 'decide' else 'put off', line(p)))
+            if fits(p) and M.who(p['id']) == 'coordinator' and (p.get('asked', 'own' if p['act'] == 'decide' else '') == 'own' or 'deferred' in p['more']) and not any(link == 'to' and M.who(q['id']) == 'curator' for link, q in M.came[p['id']]) and p.get('closed_how') is None and 'json' not in o:
+                print('%s, no word of theirs yet | %s' % ('put off' if 'deferred' in p['more'] else 'settled alone' if p['act'] == 'decide' else 'done alone', line(p)))
     elif 'unanswered' in o:
         for p in filter(fits, M.unanswered()):
             print(line(p))

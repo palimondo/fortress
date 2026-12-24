@@ -10,7 +10,7 @@ got across, what a claim rests on, topics, and what closes an open point. The te
   marker.py ARGS.json --write READING...    the lenses again, from the answers that are there; no session is started
   marker.py ARGS.json --prompt READING [N]  the Nth prompt as the reader gets it, without a session
   marker.py ARGS.json --over GO TAG READER EFFORT       a later go over the points of the lens marks-TAG, by one reader:
-                                            extras, claims, topics (of all TAGs joined by "+"), closings (needs topics)
+                                            extras, claims, asked, topics (of all TAGs joined by "+"), closings (needs topics)
 
 ARGS: {"out": the run's folder, outside the repository, "lanes": 8, "stretches": [ID..ID, ...], "readings": {"1": {"reader": "middle",
        "effort": "medium", "cut": "stretch", "limit": 160000}, ...}}
@@ -32,7 +32,7 @@ The lenses, a line for each:
                  {"id": message, "act": "none"} for a message of the curator's without a point, "unread" where the reader gave no line
   names-TAG      {"id", "at", "name"}
   episodes-TAG   {"id": its first point, "subject", "wanted", "came"}
-  extras-TAG.READER, claims-..., closings-...: {"id": point, "more": [...]}, {"id", "ground"}, {"id", "how", "by"}
+  extras-TAG.READER, claims-..., asked-..., closings-...: {"id": point, "more": [...]}, {"id", "ground"}, {"id", "asked"}, {"id", "how", "by"}
 """
 import collections
 import concurrent.futures
@@ -375,7 +375,8 @@ def passages(fresh, held):
 
 WRAP = '''#!/bin/sh
 # The reader sees its own text alone: no settings, no other system prompt. The cap ends a session that runs away.
-export CLAUDE_CODE_MAX_OUTPUT_TOKENS=%d
+# To write a text into the cache costs twice its price, and nobody reads these texts again.
+export CLAUDE_CODE_MAX_OUTPUT_TOKENS=%d DISABLE_PROMPT_CACHING=1
 exec claude --setting-sources '' --system-prompt "$(cat '%s')" "$@"
 '''
 
@@ -501,7 +502,9 @@ def over(a, go, tag, reader, effort, only=None):
         return topics(a, S, role, [marks.Marks(t) for t in tags], tags, name)
     if go == 'closings':
         return closings(a, S, role, by, M, tag, name)
-    P = [p for i, p in M.points.items() if (not only or i in only) and not p.get('made') and (go == 'extras' or M.who(i) == 'coordinator' and p['act'] in ('inform', 'answer') and I.DONE not in p.get('more', ()))]
+    fits = {'extras': lambda p: True, 'claims': lambda p: p['act'] in ('inform', 'answer') and I.DONE not in p['more'], 'asked': lambda p: p['act'] in ('promise', 'accept', 'decide') or I.DONE in p['more']}[go]
+    P = [p for i, p in M.points.items() if (not only or i in only) and not p.get('made') and fits(p) and (go == 'extras' or M.who(i) == 'coordinator')]
+    names_of = {'extras': I.MEANT + I.ACROSS, 'claims': I.CLAIMS, 'asked': I.ASKED}[go]
 
     def show(n, p):
         to = [M.words(M.points[t['id']]) if t['id'] in M.points else M.text[B.bare(t['id'])].text[slice(*t['at'])] if t.get('at') and B.bare(t['id']) in M.text else '' for t in p.get('to', ()) if t.get('id')]
@@ -517,7 +520,7 @@ def over(a, go, tag, reader, effort, only=None):
                     bad.append('no such number: ' + json.dumps(x))
                     continue
                 said = [str(y) for y in x[1:] if y != '-']
-                wrong = [y for y in said if y not in (I.MEANT + I.ACROSS if go == 'extras' else I.CLAIMS)] + (['one name'] if go == 'claims' and len(said) > 1 else []) + (['at most one of ' + ', '.join(I.ACROSS)] if sum(y in I.ACROSS for y in said) > 1 else [])
+                wrong = [y for y in said if y not in names_of] + (['one name'] if go != 'extras' and len(said) > 1 else []) + (['at most one of ' + ', '.join(I.ACROSS)] if sum(y in I.ACROSS for y in said) > 1 else [])
                 bad += ['number %d: %s' % (n, ', '.join(wrong))] * bool(wrong)
                 got[n] = said
             bad += ['no line for %s' % ', '.join(str(n) for n in range(1, len(some) + 1) if n not in got)] * (len(got) < len(some))
@@ -525,7 +528,7 @@ def over(a, go, tag, reader, effort, only=None):
         return check
     groups = [P[k:k + BATCH] for k in range(0, len(P), BATCH)]
     got = S.ask([Job('%s:%d' % (go, k), role, I.OVER % '\n'.join(show(n, p) for n, p in enumerate(g, 1)) + I.ASKS[go], checker(g)) for k, g in enumerate(groups)])
-    lines = [dict(id=p['id'], **({'more': x[n]} if go == 'extras' else {'ground': (x[n] or ['-'])[0]})) for g, x in zip(groups, got) if x for n, p in enumerate(g, 1)]
+    lines = [dict(id=p['id'], **({'more': x[n]} if go == 'extras' else {'ground' if go == 'claims' else 'asked': (x[n] or ['-'])[0]})) for g, x in zip(groups, got) if x for n, p in enumerate(g, 1)]
     keep(name, lines, by, 'marks-' + tag)
     print('%s: %d points' % (name, len(lines)))
 
