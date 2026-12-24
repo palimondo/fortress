@@ -1,0 +1,13 @@
+(* Two generic declarations of one name, of which the more specific returns a function type that names its type parameter, are a valid overloading: at each instance of the less specific, the more specific has one of the same return type (advanced/overloading.tex, section "Declarations with Static Parameters", the Return Type Rule). *)
+component XXXReturnRuleArrowOfParameterWalk
+export Executable
+
+given[\A extends Object\](x: A, y: Object): ZZ32 -> A = fn (z: ZZ32): A => x
+given[\B extends Object\](x: B, y: ZZ32): ZZ32 -> B = fn (z: ZZ32): B => x
+
+run(): () = do
+    assert((given("p", "q"))(1), "p", "the less specific declaration's function")
+    assert((given("p", 2))(1), "p", "the more specific declaration's function")
+  end
+
+end

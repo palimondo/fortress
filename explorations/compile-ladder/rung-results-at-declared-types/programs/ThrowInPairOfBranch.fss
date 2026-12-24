@@ -1,0 +1,19 @@
+component ThrowInPairOfBranch
+export Executable
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+pick(k: ZZ32, s: Shape): (Shape, ZZ32) = if k = 1 then (throw IntegerOverflow, 1) else (s, 2) end
+run(): () = do
+  (s, n) = pick(2, Sq)
+  println(s.nm())
+  println("PASS")
+end
+
+end

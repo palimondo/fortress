@@ -1,0 +1,25 @@
+component PairsOfNumeralsDeclared
+export Executable
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+show(p: (Shape, ZZ32)): String = do (a, n) = p; a.nm() || n.asString end
+nums(k: ZZ32): (ZZ32, ZZ32) = if k = 1 then (1, 2) else (3, 4) end
+wide(k: ZZ32): (ZZ32, ZZ64) = if k = 1 then (1, 2) else (3, 3000000000) end
+run(): () = do
+  k: ZZ32 = 1
+  println(show(if k = 1 then (Disc, 1) else (Sq, 1) end))
+  println(show(if k = 2 then (Disc, 1) else (Sq, 2) end))
+  (a, b) = nums(1); (c, d) = nums(2)
+  println(a.asString || b.asString || c.asString || d.asString)
+  (e, f) = wide(1); (g, h) = wide(2)
+  println(e.asString || f.asString || g.asString || h.asString)
+  println("PASS")
+end
+end

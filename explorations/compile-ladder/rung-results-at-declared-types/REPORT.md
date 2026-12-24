@@ -14,19 +14,24 @@ team's). Arguments, bindings and assignments did. Results did not.
    exit's value was cast already.
 3. **The coercion of a union** (R-1711). `CoercionDesugarer.desugarUnionCoercion` wrote a `typecase` whose clauses were
    patterns of one name and which had no `else`. It now writes `u = e; typecase u of x: A => ...; x: B => ...; else => x: C = (u asif C); ... end`,
-   the clause form that a program writes, with the last constituent as the `else`.
+   the clause form that a program writes, with the last constituent as the `else`. A union among the constituents, as of a
+   `typecase` that is a clause of another, gives its own constituents in its place, and Bottom, a clause that throws or
+   exits, is left out, since it gives no value; one constituent that is left has no `typecase`. A union's coercion stands
+   as an element of a tuple too (`SExprUtil.copyCoercion`).
 4. **`throw`** (R-1542). `forThrow` casts the value to `FValue`, which `FException`'s constructor takes, as the caught
-   value's way back has a cast.
+   value's way back has a cast. It evaluates the value before it makes the `FException`: a label, a `try` or an atomic
+   block there needs an empty operand stack.
 5. **An overloaded name's result,** met beside step 1. `hh(x: ZZ32): Any -> ZZ32` beside `hh(x: Any): ZZ32 -> ZZ32` died at
    `(hh(x))(1)` alike: the dispatch method answers at the type of the declaration that the checker chose, and the arm
    that runs declares a subtype. `OverloadSet.castArmResultToRange` is the place that casts an arm's result there; its
    test, `armResultIsCastToRange`, now says yes for such an arrow or tuple type.
 
-**The test for the cast** is one function, `CodeGen.needsCastTo` (`CodeGen.java:9726`), for `castTupleElement`, `castResult`
+**The test for the cast** is one function, `CodeGen.needsCastTo` (`CodeGen.java:9727`), for `castTupleElement`, `castResult`
 and the dispatch method. `castTupleElement` compared the two types as nodes. With that test, every `MINMAX` of the number
 types would have copied its pair, since `self` in `(self, other)` has the type of self, which is another node and the
 same class; the class files of the first build showed it. The JVM's names of the two types decide now. `()` and a value
-of type `BottomType` need no cast.
+of type `BottomType` need no cast. Nothing is cast to a type that names a numeral's own type, as `(Shape, NaturalNumeral[\1,10,1\])`,
+the type of an `if` of `(Disc, 1)` beside `(s, 1)`: no value has that class (`CodeGen.mentionsNumeralType`).
 
 **Whose way.** The cast after a value, by the static type of its place, is the team's `conditionallyCastParameter`; the
 typecase for a union is the team's, in a form that their code generator compiles.
@@ -48,17 +53,18 @@ No sentence of the specification became false.
 
 ## The tests
 
-All in `ProjectFortress/compiler_tests/`. Walk ran each program right before the change.
+All but the last in `ProjectFortress/compiler_tests/`. Walk ran each program right before the change.
 
 | test | was | holds |
 |---|---|---|
 | `ResultAtSubtypeArrowReturned` | expected failure | a function's result, a generic function's, a method's, a getter's, a functional method's, a trait's method's, a function expression's, a local function's; the arms of an `if`, a `label`, a `try`, a `typecase`, and an `atomic` expression as a result; tuples, a function in a tuple and a tuple in a tuple |
 | `OverloadedFnValueReturned` | expected failure | an overloaded name returned |
 | `OverloadedResultAtSubtype` | new | step 5: a function, a method, a functional method, a generic function |
-| `TupleBranchesWiderElement` | expected failure | pairs out of an `if`, a `label` and a `try`, bound to two names |
-| `TypecaseClauseCoercedCompiled` | expected failure | a `typecase`, a `label`, a `try`; three types with the one that needs no conversion first, in the middle and last; an `if` of two unlike pairs at declared types (`UnlikeDeclared.fss`) |
-| `ThrowTraitValue` | new, R-1542's program | a call of a declared trait, a parameter, an `if` of two exceptions |
-| `XXXTypecaseTupleClauseTakenApart`, `XXXTupleBranchesWiderBesideNumeral` | new, expected failures | the two defects below |
+| `TupleBranchesWiderElement` | expected failure | pairs out of an `if`, a `label` and a `try`, bound to two names; an `if` of pairs with one numeral, at a parameter of type `Any` |
+| `TypecaseClauseCoercedCompiled` | expected failure | a `typecase`, a `label`, a `try`; three types with the one that needs no conversion first, in the middle and last; a `typecase` as a clause of another and as an element of a tuple; a clause that throws, beside two types and beside one; an `if` of two unlike pairs at declared types (`UnlikeDeclared.fss`) |
+| `ThrowTraitValue` | new, R-1542's program | a call of a declared trait, a parameter, an `if` of two exceptions, a `label`, a `try`, an atomic expression |
+| `XXXTypecaseTupleClauseTakenApart`, `XXXTupleBranchesWiderBesideNumeral` | new, expected failures | the first two defects below |
+| `tests/XXXReturnRuleArrowOfParameterWalk` | new, expected failure of walk | the third |
 
 The companions `ResultAtSubtypeArrowReturnedLink.test`, `OverloadedFnValueReturnedLink.test` and
 `TupleBranchesWiderElementLink.test` are gone: the plain tests link.
@@ -81,6 +87,9 @@ its next run failed as expected.
 The six plain ones also compile and run against the one library, each printing PASS, and so do the four programs that the
 rows named (`LabelWide`, `TryWide`, `UnlikeDeclared`, `SkThrowTraitValue`) under either library.
 
+After the skeptic's repairs, `junit.sh s3` with the six, the two new expected failures and T's test: `Tests run: 15,  Failures: 1`,
+the one of T's test. How its cases failed before is in `SKEPTIC.md`.
+
 **The first of the new expected failures, shown at work.** As it is, `junit.sh` says 'Saw expected failure'; with the `typecase`
 replaced by one pair for one run, `Saw wrong failure. compile`, `Tests run: 1,  Failures: 1`. The two together: `OK (2 tests)`.
 
@@ -94,8 +103,10 @@ library components among them; and those whose name speaks of a throw, a try, a 
   throw, a try, a label or such a result: the 19 pass, and of the 52 `tests/tupleInfer.fss`. It passes on the base too, and
   joins `gate/suite-compiled.tsv`. Of the others, 50 do not compile, by the checker's refusal or at a wall, and
   `TopLevelTupleBindingOnceWalk` fails its assertion on the base alike.
-- Left to the gate: the rest of the programs with a `throw`, a `try`, a `label` or a `typecase` and no such result, whose
-  classes gain a cast to `FValue` before a throw at most.
+- After the skeptic's repair of `forThrow`, the tests whose program holds a `throw`, a `label` or an `exit`: `compiler_tests`
+  `OK (71 tests)`, `library_tests` `OK (18 tests)`, `one_library_tests` `OK (29 tests)`.
+- Left to the gate: the rest of the programs with a `try` or a `typecase` and no such result, and those of the gate's last
+  step that throw.
 - microGPT's three quick checks, compiled (`tools/mg-compiled.sh`): passed 3 of 3.
 - `tools/link-check/link-check.sh` on both libraries' caches: `new: none`.
 
@@ -124,7 +135,10 @@ here would only make a conflict. If T's step stays out of the batch, the test ne
 
 ## Points to report
 
-**Each function of the one library that gains a cast,** from the class files, base against this tree (the prelude: 8
+The tables are those of the worker's last commit of code, `e17ff3ab68`. The skeptic's repairs add no cast; every throw
+makes its `FException` after its value.
+
+**Each function of the one library that gains a cast,** from the class files, base against that tree (the prelude: 8
 functions, each before a throw). In the one library 76 functions differ.
 
 - Before a throw alone, a cast to `FValue`: 65 functions, such as `fail`, `cast`, `asNN32` of `ZZ32`, `get` of `Nothing`,
@@ -152,8 +166,11 @@ that stands for it.
 - **A `typecase` whose clauses are pairs of which one type lies below the other cannot be taken apart:** NEW-U-1,
   `XXXTypecaseTupleClauseTakenApart`. The checker gives a `typecase` the raw union of its clauses' types.
 - **An `if` of `(Disc, 1)` beside `(s, 2)` cannot be bound to two names:** NEW-U-2, `XXXTupleBranchesWiderBesideNumeral`. The row of
-  R-1715 held it in its notes, and that row closes. On rung T's branch, as it stood at `595df90684`, `Functionals.meetingByPosition`
-  asks for one type at each position too, so by reading T leaves it.
+  R-1715 held it in its notes, and that row closes. With one numeral in both, `(Disc, 1)` beside `(s, 1)`, the program compiles,
+  and dies where the pair is taken apart or a local holds it (`programs/PairSameNumeralHeld.fss`). Rung T's checker leaves
+  the refusal and the local. One line of it, on the merged tree, ends both: `SKEPTIC.md`, "For the gather".
+- **Walk refuses a valid pair of generic declarations whose results are function types that name the type parameter:**
+  NEW-U-3, `tests/XXXReturnRuleArrowOfParameterWalk`. The skeptic met it; walk's code is as on the base.
 - **For the patches of J, which write that type as the join:** then `CodeGen.forTypecase` has to call `castResult` after each
   clause and the `else`, as `forIf` does. Today a `typecase` as a function's result is cast because its raw union differs
   from the declared type. With the join and no cast, the cases "the value of a typecase's clause" of
