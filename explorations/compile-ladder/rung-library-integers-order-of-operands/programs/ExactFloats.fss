@@ -1,0 +1,34 @@
+component ExactFloats
+export Executable
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; ZZ => "zz"; RR64 => "rr64"; else => "other" end
+two(a: Any, b: Any): String = kind(a) " " kind(b)
+(*) the exact value of a float, found another way: doubled until whole
+exact(x: RR64): QQ = do
+  var y: RR64 = x
+  var k: ZZ32 = 0
+  while y =/= truncated(y) do y := y 2.0; k := k + 1 end
+  whole(y) / (big(2))^k
+end
+truncated(y: RR64): RR64 = if |y| >= 9007199254740992.0 then y else (truncate(y)).asRR64 end
+whole(y: RR64): ZZ = if |y| < 4611686018427387904.0 then big(truncate(y)) else 2 whole(y / 2.0) end
+run(): () = do
+  n: ZZ64 = 7
+  println("asif  " two(n asif Number, 7))
+  var x: RR64 = 0.1
+  var bad: ZZ32 = 0
+  var good: ZZ32 = 0
+  for i <- seq(0#120) do
+    q = exact(x)
+    z: ZZ = whole(if |x| > 4503599627370496.0 then x else 0.0 end)
+    if x = q AND: q = x AND: NOT (x.nextUp = q) AND: NOT (q = x.nextDown) then good := good + 1 else bad := bad + 1; println("bad " x " " q) end
+    if |x| > 4503599627370496.0 AND: NOT (x = z) then println("bad whole " x) end
+    x := -(x 3.7) + 0.0001
+  end
+  for i <- seq(0#60) do
+    q = exact(x)
+    if x = q AND: NOT (x.nextUp = q) then good := good + 1 else bad := bad + 1; println("bad " x " " q) end
+    x := -(x / 1234.567)
+  end
+  println("good " good " bad " bad " last " x)
+end
+end

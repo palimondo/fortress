@@ -45,6 +45,13 @@ public class Constructor extends NonPrimitive {
         return at;
     }
 
+    @Override
+    String ownTypeParameterAt(int i) {
+        return at instanceof ObjectConstructor && params.isSome() ?
+               ownTypeParameterAt(params.unwrap(), ((ObjectConstructor) at).getHeader().getStaticParams(), i) :
+               null;
+    }
+
     public String stringName() {
         return "Constructor for " + selfType;
     }

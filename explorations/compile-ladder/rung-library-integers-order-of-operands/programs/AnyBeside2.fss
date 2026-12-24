@@ -1,0 +1,40 @@
+component AnyBeside2
+export Executable
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; RR64 => "rr64"; RR32 => "rr32"; else => "other" end
+pairOf(p: (Any, Any)): String = do (a, b) = p; kind(a) " " kind(b) end
+pairOwn[\A, B\](p: (A, B)): String = do (a, b) = p; kind(a) " " kind(b) end
+tripleOf(p: (Any, Any, Any)): String = do (a, b, c) = p; kind(a) " " kind(b) " " kind(c) end
+nested(a: Any, p: (Any, Any)): String = do (b, c) = p; kind(a) " " kind(b) " " kind(c) end
+overT(p: (Any, Any)): String = do (a, b) = p; "any " kind(a) " " kind(b) end
+overT(s: String): String = "string"
+object Two[\A, B\](a: A, b: B)
+  show(): String = kind(a) " " kind(b)
+  own[\C, D\](c: C, d: D): String = kind(c) " " kind(d)
+end
+object Same[\A\](a: A, b: A)
+  show(): String = kind(a) " " kind(b)
+end
+object Holder(p: (Any, Any), i: ZZ32)
+  show(): String = do (a, b) = p; kind(a) " " kind(b) end
+end
+trait Ap[\A, B\]
+  g(x: A, y: B): String = kind(x) " " kind(y)
+end
+object ApI[\A, B\]() extends Ap[\A, B\] end
+opr OTIMES[\A, B\](a: A, b: B): String = kind(a) " " kind(b)
+run(): () = do
+  n: ZZ64 = 7
+  x: RR64 = 1.5
+  println("tuple     " pairOf((n, 7)) ", " pairOf(n, 7) ", " pairOf(7, n) ", " pairOf(x, 7))
+  println("tupleOwn  " pairOwn((n, 7)))
+  println("triple    " tripleOf(n, 7, x) ", " tripleOf(n, x, 7))
+  println("nested    " nested(n, (x, 7)) ", " nested(n, (7, 7)))
+  println("overT     " overT(n, 7) ", " overT((7, n)))
+  println("two       " (Two(n, 7)).show() ", " (Two[\Any, Any\](n, 7)).show())
+  println("same      " (Same(n, 7)).show() ", " (Same[\Any\](n, 7)).show())
+  println("own meth  " (Two(n, 7)).own(n, 7) ", " (Two(n, 7)).own[\Any, Any\](n, 7))
+  println("holder    " (Holder((n, 7), 1)).show())
+  println("trait     " (ApI[\Any, Any\]()).g(n, 7))
+  println("otimes    " (n OTIMES 7))
+end
+end

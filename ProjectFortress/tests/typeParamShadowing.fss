@@ -9,7 +9,7 @@
 
  ******************************************************************************)
 
-component XXXtypeParamShadowing
+component typeParamShadowing
 export Executable
 
 trait T end

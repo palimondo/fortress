@@ -81,6 +81,7 @@ tests/DispatchRenamedGenericArmWalk.fss	one
 tests/DispatchSwappedGenericArmWalk.fss	one
 tests/DispatchSymmetricSortedWalk.fss	one
 tests/DivPrecedence.fss	one
+tests/DivRemNarrowerIntegerFirstWalk.fss	one
 tests/DottedAndFunctionalOneNameRefused.fss	one
 tests/DottedMethodMeetGenericObjectBoxWalk.fss	one
 tests/DottedMethodMeetGenericObjectInstancesWalk.fss	one
@@ -156,6 +157,7 @@ tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
 tests/HiddenFieldBesideFunctionalMethod.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
+tests/InferCoercionRungK.fss	one
 tests/InferContravariantWalk.fss	one
 tests/InferExpectedTypeCall.fss	one
 tests/InferLoneBoundWalk.fss	one
@@ -195,6 +197,7 @@ tests/MethodTypesFromImplementedWalk.fss	one
 tests/NatOpenWalk.fss	one
 tests/NatPowerOutOfRangeWalk.fss	one
 tests/NatReflectTest.fss	one
+tests/NatValueZZ32Walk.fss	one
 tests/NativeHelperFamilyAsFloatWalk.fss	one
 tests/NativeHelperFamilyCharWalk.fss	one
 tests/NativeHelperFamilyFloatBitsWalk.fss	one
@@ -206,6 +209,7 @@ tests/NativeHelperFamilyZZ32Walk.fss	one
 tests/NativeHelperFloatCarriedWalk.fss	one
 tests/NativeHelperFloatMixedWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
+tests/NativeHelperShiftPowerWalk.fss	one
 tests/NativeHelperStringRopeWalk.fss	one
 tests/NativeStringsReadyAtLoadWalk.fss	one
 tests/NestedTryInnerCatchWalk.fss	one
@@ -281,6 +285,7 @@ tests/RangeSizeRungO.fss	one
 tests/RangeSubscriptPositions.fss	one
 tests/RangeTupleShiftWalk.fss	one
 tests/RatioReadAtQQWalk.fss	one
+tests/RationalCmpIntegerFirst.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
 tests/ReturnRuleAnyBesideTwoParamsRefused.fss	one
@@ -305,6 +310,7 @@ tests/SplitMixLxmJdkOutputs.fss	one
 tests/StrToFloatWalk.fss	one
 tests/StrictEquivalenceRuleWalk.fss	one
 tests/StridedRange3DShiftWalk.fss	one
+tests/StringAvFlat.fss	one
 tests/StringConcatenationFamiliesWalk.fss	one
 tests/StringIlkWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
@@ -354,6 +360,7 @@ tests/Variable.VarWTypes.fss	one
 tests/VectorNormElementTypesWalk.fss	one
 tests/VectorOwnNumberScalarWalk.fss	one
 tests/WhereBoundOverloadWalk.fss	one
+tests/WrapOperatorsRungD.fss	one
 tests/XXXAbstractMethodGenericBodyWalk.fss	one
 tests/XXXArrowCoercionFnArgument.fss	one
 tests/XXXAsIfBoundWalk.fss	one
@@ -386,6 +393,7 @@ tests/XXXInferUntypedLambdaResultWalk.fss	one
 tests/XXXInitializerCallReadsLaterMutableWalk.fss	one
 tests/XXXListMapPairFunctionWalk.fss	one
 tests/XXXNatSizeExclusionWalk.fss	one
+tests/XXXNumeralAtFunctionValueWalk.fss	one
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXNumeralTypeParameterWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
@@ -456,6 +464,7 @@ tests/infixBars.fss	one
 tests/initOrder.fss	one
 tests/instantiateNatParam.fss	one
 tests/intDivisionTest.fss	one
+tests/intPrim.fss	one
 tests/longPrim.fss	one
 tests/matchingCharacterMarks.fss	one
 tests/matchingStringMarks.fss	one
@@ -507,6 +516,7 @@ tests/tupleTest1.fss	one
 tests/tupleTest2.fss	one
 tests/tupleTypeParam.fss	one
 tests/tupleTypeParam2.fss	one
+tests/typeParamShadowing.fss	one
 tests/typecaseSelf.fss	one
 tests/unicodeTest.fss	one
 tests/varTest.fss	one

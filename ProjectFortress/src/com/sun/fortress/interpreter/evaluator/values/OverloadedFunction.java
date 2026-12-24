@@ -23,7 +23,6 @@ import com.sun.fortress.interpreter.evaluator.InstantiationLock;
 import com.sun.fortress.interpreter.evaluator.types.*;
 import com.sun.fortress.nodes.AbstractNode;
 import com.sun.fortress.nodes.AnyType;
-import com.sun.fortress.nodes.Applicable;
 import com.sun.fortress.nodes.BaseType;
 import com.sun.fortress.nodes.BoolRef;
 import com.sun.fortress.nodes.Decl;
@@ -3155,10 +3154,11 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * (atOneType): the 10 of 10^n does not stand at the type of an n that
      * the power takes at AnyIntegral.  Where it does not count, and where no
      * declaration takes the numeral at its type, the next nearest value
-     * decides.  Where none does, or where that one type is wider than the
-     * value's, as Any, the numeral goes to the most specific declaration
-     * that its own conversion reaches, or else stays at its default, as with
-     * no value beside it (bestMatchAtDefaults).
+     * decides.  Where none does, the numeral goes to the most specific
+     * declaration that its own conversion reaches, or else stays at its
+     * default, as with no value beside it (bestMatchAtDefaults); so it does
+     * where that one type is wider than the value's, as Any, and such a
+     * declaration is more specific than the one so chosen.
      */
     private SingleFcn bestMatchForNumerals(List<FValue> args, List<Overload> someOverloads, boolean[] ownCoercion) {
         List<List<Numerals.Beside>> left = Numerals.besideValues(args, ownCoercion);
@@ -3180,7 +3180,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             for (int i = 0; i < beside.length; i++) {
                 List<Numerals.Beside> values = left.get(i);
                 if (values.isEmpty()) continue;
-                if (atValues == null ? values.size() == 1 : atOneType(atValues, i, values.get(0).at, args.size())) continue;
+                if (atValues == null ? values.size() == 1 : atOneType(atValues, i, values.get(0), args.size())) continue;
                 values.remove(0);
                 settled = false;
             }
@@ -3197,38 +3197,38 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             }
             if (wider) {
                 SingleFcn own = bestMatchPlaced(args, rest, someOverloads, ownCoercion);
-                if (own != null && FTypeTuple.make(atCall(own, args.size())).subtypeOf(FTypeTuple.make(chosen))) return own;
+                if (own != null) {
+                    FType o = FTypeTuple.make(atCall(own, args.size()));
+                    FType c = FTypeTuple.make(chosen);
+                    if (o.subtypeOf(c) && !c.subtypeOf(o)) return own;
+                }
             }
         }
         return atValues;
     }
 
     /**
-     * Whether f takes the arguments at positions i and j of a call of n
-     * arguments at one type: at two parameters of one type, a type parameter
-     * of f's own being the same type only as itself, or at self and at a
-     * parameter whose type lies below the trait that declares f, as at
-     * =(self, other: T) in Equality[\T\].
+     * Whether f takes the numeral at position i of a call of n arguments and
+     * the value v beside it at one type: at two parameters of one type, a
+     * type parameter of f's own being the same type only as itself, or at
+     * self and at a parameter whose type lies below the trait that declares
+     * f, as at =(self, other: T) in Equality[\T\].  The arguments of a
+     * varargs parameter whose type is wider than the value's are taken each
+     * by itself: print(xs: Any...) relates no two of them.
      */
-    private static boolean atOneType(SingleFcn f, int i, int j, int n) {
+    private static boolean atOneType(SingleFcn f, int i, Numerals.Beside v, int n) {
+        int j = v.at;
         SingleFcn target = Coercions.CoercedCall.targetOf(f);
-        String pi = ownParameterAt(target, i), pj = ownParameterAt(target, j);
+        String pi = target instanceof NonPrimitive ? ((NonPrimitive) target).ownTypeParameterAt(i) : null;
+        String pj = target instanceof NonPrimitive ? ((NonPrimitive) target).ownTypeParameterAt(j) : null;
         if (pi != null || pj != null) return pi != null && pi.equals(pj);
         List<FType> domain = atCall(target, n);
         if (domain.size() != n) return true;
         FType t = domain.get(i), u = domain.get(j);
+        List<FType> declared = target.getNormalizedDomain();
+        if (hasRest(declared) && Math.max(i, j) >= declared.size() - 1 && v.type.subtypeOf(t) && !t.subtypeOf(v.type)) return false;
         int self = target instanceof FunctionalMethod ? ((FunctionalMethod) target).getSelfParameterIndex() : -1;
         return t.subtypeOf(u) && (u.subtypeOf(t) || self == j) || u.subtypeOf(t) && self == i;
-    }
-
-    /** The type parameter of f's own that is the declared type of its parameter at position i of a call, or null. */
-    private static String ownParameterAt(SingleFcn f, int i) {
-        if (!(f instanceof FunctionClosure)) return null;
-        Applicable def = ((FunctionClosure) f).getDef();
-        List<Param> params = NodeUtil.getParams(def);
-        if (i >= params.size()) return null;
-        TypeOrPattern t = params.get(i).getIdType().unwrap(null);
-        return t instanceof Type ? Numerals.wholeTypeParam((Type) t, NodeUtil.getStaticParams(def)) : null;
     }
 
     /**

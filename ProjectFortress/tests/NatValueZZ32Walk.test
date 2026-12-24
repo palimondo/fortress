@@ -1,1 +1,1 @@
-load_exception_contains=is not assignable to LHS type
+load_exception_matches=(?s).*(is not assignable to LHS type|Right-hand side has type ZZ32, but declared type is NN32).*
