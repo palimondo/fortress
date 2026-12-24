@@ -1,5 +1,5 @@
 (* An object whose one value parameter has a tuple type holds the tuple it is constructed with (objects.tex, section "Object Declarations"). *)
-component XXXObjectTupleValueParameterCompiled
+component ObjectTupleValueParameterCompiled
 export Executable
 
 object Holder(pr: (ZZ32, ZZ32)) end

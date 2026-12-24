@@ -1,2 +1,2 @@
-tests=XXXVoidParameterReadCompiled
+tests=VoidParameterReadCompiled
 link

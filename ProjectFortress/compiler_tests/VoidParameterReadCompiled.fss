@@ -1,5 +1,5 @@
 (* A parameter of type () read in the body has the void value, compiled (types-vals-vars.tex, section "Special Types"). *)
-component XXXVoidParameterReadCompiled
+component VoidParameterReadCompiled
 export Executable
 
 isVoid(x: Any): Boolean =

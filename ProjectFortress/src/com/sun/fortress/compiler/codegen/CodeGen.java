@@ -4244,12 +4244,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<VarCodeGen> paramsGen = new ArrayList<VarCodeGen>(params.size());
         int index = 0;
         
-        /* A declaration's one parameter (), which takes no JVM parameter, and one of a tuple
-           type, which PARAMETERS spreads into the tuple's elements (Flatten). */
+        /* A declaration's one parameter (), which takes no JVM parameter, is a local of the
+           value (), and one of a tuple type, which PARAMETERS spreads into the tuple's
+           elements (Flatten), a local of the tuple made of them. */
         TypeOrPattern lone = params.size() == 1 && selfIndex == Naming.NO_SELF && params.get(0).getIdType().isSome() ?
             params.get(0).getIdType().unwrap() : null;
-        if (lone instanceof Type && NodeUtil.isVoidType((Type) lone))
+        if (lone instanceof Type && NodeUtil.isVoidType((Type) lone)) {
+            VarCodeGen none = new VarCodeGen.LocalVar(params.get(0).getName(), (Type) lone, this);
+            addLocalVar(none);
+            paramsGen.add(none);
+            pushVoid();
+            none.assignValue(mv);
             return paramsGen;
+        }
         if (lone instanceof Type && NamingCzar.spreadsTuple((Type) lone, Flatten.Role.PARAMETERS)) {
             Param p0 = params.get(0);
             TupleType tuple_type = (TupleType) lone;
@@ -6107,8 +6114,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // for each parameter
         // 1) add field to the class
         // 2) add field along with initializer to list of instance fields to put in the constructor
-        // 3) add parameter to local scope of init method
-        // 4) add field to scope for use in methods
+        // 3) add field to scope for use in methods
+        // The init method binds the parameters themselves (instanceInitForObject).
         for (int i = 0; i < params.size(); i++) {
         	Param p = params.get(i);
         	
@@ -6137,10 +6144,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    		   	//2) add field with initializer as a refernce to the parameter
    		   	initCodeGen.instanceFields.put(inCell ? cellVcg.firstWrite() : vcg, ExprFactory.makeVarRef(id));
    		   	
-   		   	//3) add param to scope for init method only
-   		   	initCodeGen.addStaticVar(new VarCodeGen.ParamVar(id, paramType, initCodeGen));
-   		   	
-   		   	//4) add field to scope for method codegen
+   		   	//3) add field to scope for method codegen
    		   	addStaticVar(vcg);
         }   
         
@@ -6233,7 +6237,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         debug("End of processing declarations for ", x);
         
-        if (payload == null) initCodeGen.instanceInitForObject(abstractSuperclass);
+        if (payload == null) initCodeGen.instanceInitForObject(abstractSuperclass, params);
         
 	debug("Dump method chaining for ", x);
         dumpMethodChaining(superInterfaces, false);
@@ -6364,7 +6368,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     */
    private void basicInitMethod(String extendedJavaClass) {
 	   CodeGen initMethodCg = initializeInitMethod(Collections.<Param>emptyList(), Naming.voidToVoid);
-       initMethodCg.instanceInitForObject( extendedJavaClass );
+       initMethodCg.instanceInitForObject( extendedJavaClass, Collections.<Param>emptyList() );
    }
 
    /**
@@ -6394,15 +6398,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     * from instanceFields to find VarCodeGen for fields and associated
     * initialization expressions which it might run in parallel 
     * 
-    * @param classId
-    * @param cnb
-    * @param isSingletonObject
+    * @param superClass
+    * @param params the object's value parameters, which its fields take
     */
-  private void instanceInitForObject(String superClass) {
+  private void instanceInitForObject(String superClass, List<Param> params) {
   
       mv.visitCode();
       mv.visitVarInsn(ALOAD, 0);
       mv.visitMethodInsn(INVOKESPECIAL, superClass, "<init>", Naming.voidToVoid);
+      addParams(params, Naming.NO_SELF);
        
       	if (instanceFields != null && instanceFields.size() > 0) {
       		
@@ -8543,14 +8547,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /*
      * Whether the generic method that a dotted call names, with nsargs static arguments, at the
-     * tuple domain_type, declares one parameter: a generic declaration of the name that the
+     * tuple domain_type or at (), declares one parameter: a generic declaration of the name that the
      * receiver's type holds with nsargs static parameters declares one, and none declares a
      * parameter for each of the tuple's elements.  A declaration of another number of
      * parameters cannot take the call.
      */
     private boolean genericMethodTakesOneParameter(Type receiverType, IdOrOp method, int nsargs,
                                                    Type domain_type) {
-        if (!(domain_type instanceof TupleType) || NodeUtil.isVoidType(domain_type)) return false;
+        if (!(domain_type instanceof TupleType)) return false;
         if (!(receiverType instanceof TraitType)) return false;
         int n = ((TupleType) domain_type).getElements().size();
         boolean one = false;

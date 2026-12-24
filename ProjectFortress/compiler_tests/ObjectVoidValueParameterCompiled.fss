@@ -1,5 +1,5 @@
 (* An object whose one value parameter has the type () is constructed with the void value, compiled (objects.tex, section "Object Declarations"; types-vals-vars.tex, section "Special Types"). *)
-component XXXObjectVoidValueParameterCompiled
+component ObjectVoidValueParameterCompiled
 export Executable
 
 object Holder(v: ())

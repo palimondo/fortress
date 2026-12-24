@@ -1,5 +1,5 @@
 (* A function of no parameters whose arrow type coerces to its parameter's arrow type runs, wrapped by the arrow coercion, also where it is a conditional operator's thunk of a reduction (conversions-coercions.tex, section "Coercions for Tuple and Arrow Types"). *)
-component XXXArrowCoercionThunk
+component ArrowCoercionThunk
 export Executable
 
 callThunk(h: () -> ZZ64): ZZ64 = h()
