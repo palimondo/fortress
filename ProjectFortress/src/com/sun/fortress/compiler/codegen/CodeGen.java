@@ -3353,8 +3353,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          Option<Block> finallyClause = x.getFinallyClause();
          boolean handles = catchClauses.isSome() || !forbid.isEmpty();
 
+         // The expression's type, at which the block and each clause leave their value (forIf).
+         Type joined = x.getInfo().getExprType().unwrap(null);
+
          mv.visitLabel(l0);
          body.accept(this);
+         castToTypeBelow(body, joined);
          mv.visitLabel(l1);
          if (!handles && finallyClause.isNone()) return;
          mv.visitJumpInsn(GOTO, normal);
@@ -3386,6 +3390,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
                                         "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
                      bindAndGenerateClauseBody(name, match, clause.getBody());
+                     castToTypeBelow(clause.getBody(), joined);
                      mv.visitJumpInsn(GOTO, normal);
                      mv.visitLabel(end);
                  }
@@ -3563,11 +3568,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /* The type at which a typecase clause's name is stored, for a clause of type clause over
-     * a selector of type selector.  The checker gives the name the intersection of the two
-     * (typecase.tex, section "Typecase Expressions"), of which the JVM holds one: the
-     * selector's, where the clause's lies above it, or is a trait beside a type variable,
-     * since the JVM's verifier takes a value of any class at a trait's interface and an
-     * object's only at its own class; else the clause's.  A tuple's, element by element. */
+     * a selector of type selector: the selector's, where the clause's lies above it, else the
+     * clause's.  The checker gives the name the intersection of the two (typecase.tex, section
+     * "Typecase Expressions"), and where neither lies above the other, castToTypeBelow casts
+     * the name at a use that needs the selector's.  A tuple's, element by element. */
     private Type clauseNameType(Type clause, Type selector) {
         if (selector instanceof TraitSelfType) selector = ((TraitSelfType) selector).getNamed();
         if (clause instanceof TupleType && selector instanceof TupleType) {
@@ -3580,11 +3584,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 elements.add(clauseNameType(ct.getElements().get(i), st.getElements().get(i)));
             return NodeFactory.makeTupleType(NodeUtil.getSpan(ct), elements);
         }
-        boolean variable = selector instanceof VarType;
-        if (!(variable || selector instanceof TraitType) || namesOpenedSize(selector)) return clause;
-        if (typeAnalyzer.lteq(selector, clause)) return selector;
-        return variable && clause instanceof TraitType &&
-            typeAnalyzer.typeCons(((TraitType) clause).getName()).ast() instanceof TraitDecl ? selector : clause;
+        if (!(selector instanceof VarType || selector instanceof TraitType) || namesOpenedSize(selector))
+            return clause;
+        return typeAnalyzer.lteq(selector, clause) ? selector : clause;
     }
 
     private void bindAndGenerateClauseBody(Id name, Type typ, Block body) {
@@ -9081,6 +9083,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     }
                 
             }
+            // no method is called on a union: a conjunct above it has the method
+            if (at instanceof com.sun.fortress.nodes.UnionType) return receiverType;
             return at;
         }
         return receiverType;
@@ -9516,11 +9520,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * The checker reads self, in a trait whose comprises clause lists types
      * and in a trait with a self-type parameter, as also a value of those
      * types (traits.tex, section "Trait Declarations"), so self, or a value
-     * that has its type, may stand where such a type is declared.  The JVM's
-     * verifier knows only the trait's interface, so the value on the stack is
-     * cast where the declared type is a strict subtype of the trait.  A trait
-     * that lists a type at a where-clause variable gets no cast: there the
-     * checker's type names a variable of its own, which no class has.
+     * that has its type, may stand where such a type is declared.  So may a
+     * typecase clause's name at each of the types whose intersection it has
+     * (typecase.tex, section "Typecase Expressions").  The JVM's verifier knows
+     * only the one type at which the value is held, so the value on the stack is
+     * cast to the declared type.
      */
     private void castToTypeBelow(Expr expr, Type declared) {
         // A declaration's self parameter, at a listed type's own declaration
@@ -9529,26 +9533,46 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             declared = ((TraitSelfType) declared).getNamed();
         if (!(declared instanceof TraitType || declared instanceof VarType)) return;
         Option<Type> ot = expr.getInfo().getExprType();
-        if (ot.isNone()) return;
-        Type t = ot.unwrap();
-        if (t instanceof com.sun.fortress.nodes.UnionType) {
-            // A typecase has the union of its arms' types: self's type where each arm has it.
-            Type one = null;
-            for (Type e : ((com.sun.fortress.nodes.UnionType) t).getElements()) {
-                if (e instanceof BottomType) continue;
-                if (one != null && !one.equals(e)) return;
-                one = e;
-            }
-            t = one;
-        }
-        if (!(t instanceof TraitSelfType)) return;
-        TraitSelfType self_t = (TraitSelfType) t;
-        Type apparent = self_t.getNamed();
-        if (self_t.getComprised().isEmpty() || !(apparent instanceof TraitType)) return;
-        if (typeAnalyzer.opensSizes(apparent)) return;
-        if (typeAnalyzer.lteq(apparent, declared) || !typeAnalyzer.lteq(declared, apparent)) return;
+        if (ot.isNone() || !heldAboveDeclared(ot.unwrap(), declared)) return;
         String cast_to = NamingCzar.jvmTypeDesc(declared, thisApi(), Flatten.Role.CAST_TARGET);
         InstantiatingClassloader.generalizedCastTo(mv, cast_to);
+    }
+
+    /*
+     * Whether a value of the type t, which the checker found below declared, can be held at a
+     * type that the JVM's verifier does not take at declared: self, where declared is a strict
+     * subtype of self's trait; an intersection that holds self so, or of which no type lies
+     * below the others, where declared is no interface, at which alone the verifier takes any
+     * value; and a union, a typecase's, which has its arms' types, where one of them is so.
+     * A trait that lists a type at a where-clause variable gets no cast: there the checker's
+     * type names a variable of its own, which no class has.
+     */
+    private boolean heldAboveDeclared(Type t, Type declared) {
+        if (t instanceof com.sun.fortress.nodes.UnionType) {
+            for (Type e : ((com.sun.fortress.nodes.UnionType) t).getElements())
+                if (heldAboveDeclared(e, declared)) return true;
+            return false;
+        }
+        if (t instanceof IntersectionType) {
+            for (Type e : ((IntersectionType) t).getElements())
+                if (e instanceof TraitSelfType && heldAboveDeclared(e, declared)) return true;
+            return sanitizePossibleStupidIntersectionType(t) instanceof IntersectionType &&
+                !namesOpenedSize(declared) && !isInterface(declared);
+        }
+        if (!(t instanceof TraitSelfType)) return false;
+        TraitSelfType self_t = (TraitSelfType) t;
+        Type apparent = self_t.getNamed();
+        if (self_t.getComprised().isEmpty() || !(apparent instanceof TraitType)) return false;
+        if (typeAnalyzer.opensSizes(apparent)) return false;
+        return !typeAnalyzer.lteq(apparent, declared) && typeAnalyzer.lteq(declared, apparent);
+    }
+
+    /* Whether t is a trait that the JVM knows as an interface, not as a class written by hand. */
+    private boolean isInterface(Type t) {
+        return t instanceof TraitType &&
+            typeAnalyzer.typeCons(((TraitType) t).getName()).ast() instanceof TraitDecl &&
+            !NamingCzar.typeIsFortressSpecialType(
+                NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.CAST_TARGET));
     }
 
     private void conditionallyCastParameter(Expr expr, Type domain_type) {
