@@ -1,0 +1,28 @@
+(* The array factories give a plain array at Any, at a program's own type, and at a tuple and an arrow type, those of number types among them. *)
+component ArrayFactoryOtherTypes
+export Executable
+
+object Own(k: ZZ32) end
+
+run(): () = do
+    assert(instanceOf[\AnyVector\](array1[\Any,2\]()), false, "array1 at Any gives a plain array")
+    assert(instanceOf[\AnyVector\](array1[\Own,2\]()), false, "array1 at a program's own type gives a plain array")
+    assert(instanceOf[\AnyVector\](array1[\(ZZ32, ZZ32),2\]()), false, "array1 at a pair of ZZ32 gives a plain array")
+    assert(instanceOf[\AnyVector\](array1[\ZZ32 -> ZZ32,2\]()), false, "array1 at the type ZZ32 -> ZZ32 gives a plain array")
+
+    assert(instanceOf[\AnyMatrix\](array2[\Any,2,3\]()), false, "array2 at Any gives a plain array")
+    assert(instanceOf[\AnyMatrix\](array2[\Own,2,3\]()), false, "array2 at a program's own type gives a plain array")
+    assert(instanceOf[\AnyMatrix\](array2[\(ZZ32, ZZ32),2,3\]()), false, "array2 at a pair of ZZ32 gives a plain array")
+    assert(instanceOf[\AnyMatrix\](array2[\ZZ32 -> ZZ32,2,3\]()), false, "array2 at the type ZZ32 -> ZZ32 gives a plain array")
+
+    a = array[\Any\](3)
+    assert(instanceOf[\AnyVector\](a), false, "array at Any and a run-time size gives a plain array")
+    x: ZZ32 = 7
+    a[0] := x
+    a[1] := "s"
+    assert(a[0], 7, "a plain array at Any holds a ZZ32 element")
+    assert(a[1], "s", "a plain array at Any holds a String element")
+    println("PASS")
+  end
+
+end

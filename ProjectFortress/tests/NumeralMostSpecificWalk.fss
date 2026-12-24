@@ -75,6 +75,16 @@ after(a: ZZ64, n: AnyIntegral, c: ZZ64): String = "zz64"
 after(a: ZZ64, n: AnyIntegral, c: ZZ32): String = "zz32"
 parted[\A, B\](a: A, b: B): String = typecase b of ZZ32 => "zz32"; ZZ64 => "zz64"; else => "other" end
 
+(* Two parameters of type Any are of one type; the arguments of a varargs parameter of type Any stand each by itself *)
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; else => "other" end
+ofTwo(a: Any, b: Any): String = kind(b)
+ofMany(xs: Any...): String = kind(xs[1])
+ofBoth(a: Any, xs: Any...): String = kind(xs[0])
+ofPair(p: (Any, Any)): String = do (a, b) = p; kind(b) end
+object Parted[\A, B\](a: A, b: B)
+  second(): String = kind(b)
+end
+
 (* No declaration takes the numeral at the value's type but one over Any *)
 narrower(a: Any, b: Any): String = "any"
 narrower(a: ZZ64, b: ZZ32): String = "zz64 zz32"
@@ -133,6 +143,13 @@ run(): () = do
     assert(raised(10, w), "zz32", "a value taken at a wider type than its own gives the numeral none")
     assert(after(w, z, 7), "zz64", "nor does the nearest of two values, and the next one decides")
     assert(parted(w, 7), "zz32", "nor does a value at another type parameter than the numeral's")
+    assert(ofTwo(w, 7), "zz64", "a declaration that takes both at Any")
+    assert(ofTwo(7, w), "zz64", "the value there keeps its own type")
+    assert(ofMany(w, 7), "zz32", "two arguments of a varargs parameter of type Any")
+    assert(ofBoth(w, 7), "zz32", "an argument of a varargs parameter of type Any beside one of a parameter of type Any")
+    assert(ofPair(w, 7), "zz64", "a declaration whose one parameter is a pair takes the two as its elements")
+    assert(parted[\Any, Any\](w, 7), "zz32", "two type parameters are of no one type, also where both are Any")
+    assert((Parted[\Any, Any\](w, 7)).second(), "zz32", "nor are an object's")
     assert(narrower(w, 5), "zz64 zz32", "no declaration but one over Any takes the numeral at the value's type")
     assert(third(w, 7, 7), "zz64 zz64 any", "one numeral at the value's type, one at Any")
     println("PASS")

@@ -1,0 +1,69 @@
+(* An override whose one parameter has the type Any overrides an inherited method of two parameters, of three, of none or of any number, since a dotted call's argument type, as (ZZ32, ZZ32) or (), is a strict subtype of Any; so does an override whose parameters, a varargs one read at its expansions or the elements of one tuple parameter, are each wider than the inherited method's (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, sections "Applicability to Dotted Method Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OverrideAnyBesideTwoParamsWalk
+export Executable
+
+trait T
+  m(a: ZZ32, b: ZZ32): String = "T"
+  three(a: ZZ32, b: String, c: ZZ32): String
+  none(): String = "T"
+  bare(): String = "T"
+  many(a: ZZ32, xs: ZZ32...): String = "T"
+  any(xs: ZZ32...): String = "T"
+  each(a: ZZ32, b: ZZ32): String = "T"
+  pair(a: ZZ32, b: ZZ32): String = "T"
+end
+
+shown(x: Any): String = typecase x of
+    a: ZZ32 => "one"
+    p: (ZZ32, ZZ32) => "two"
+    p: (ZZ32, String, ZZ32) => "three"
+    p: (ZZ32, ZZ32, ZZ32) => "three"
+    v: () => "none"
+    else => "other"
+  end
+
+object O extends T
+  override m(x: Any): String = "O " shown(x)
+  override three(x: Any): String = "O " shown(x)
+  override none(x: Any): String = "O " shown(x)
+  override bare(x: Any) = "O " shown(x)
+  override many(x: Any): String = "O " shown(x)
+  override any(x: Any) = "O " shown(x)
+  override each(xs: Any...): String = "O"
+  override pair(p: (Any, Any)): String = "O"
+end
+
+trait Mid extends T
+  override m(x: Any): String = "Mid"
+  override three(x: Any): String = "Mid"
+end
+object Later extends Mid end
+
+trait Pairing[\X extends Object\]
+  first(a: X, b: X): X = a
+end
+object Kept[\Y extends Object\](y: Y) extends Pairing[\Y\]
+  override first(x: Any): Y = y
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    t: T = O
+    assert(O.m(n, n), "O two", "the overriding method runs at two arguments")
+    assert(t.m(n, n), "O two", "through the trait")
+    assert(O.three(n, "s", n), "O three", "at three, over an abstract method")
+    assert(O.none(), "O none", "at none")
+    assert(t.bare(), "O none", "at none, by a method that leaves out its return type")
+    assert(O.many(n), "O one", "over a varargs method at one argument")
+    assert(O.many(n, n, n), "O three", "and at three")
+    assert(O.any(), "O none", "over a varargs method at no argument, by a method that leaves out its return type")
+    assert(O.any(n, n), "O two", "and at two")
+    assert(O.each(n, n), "O", "a varargs override over two parameters")
+    assert(O.pair(n, n), "O", "an override of one pair parameter over two parameters")
+    assert(Later.m(n, n), "Mid", "an override that the object inherits")
+    assert(Later.three(n, "s", n), "Mid", "an inherited override defines the abstract method")
+    k: Pairing[\ZZ32\] = Kept[\ZZ32\](4)
+    assert(k.first(n, n), 4, "a generic object's override, whose return type is the overridden method's static parameter")
+  end
+
+end

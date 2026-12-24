@@ -107,7 +107,11 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
     private final static ClassLoadChecker _classLoadChecker = new ClassLoadChecker();
 
+    /** The names that this loader has begun to load itself. */
     private final Set<String> history = ConcurrentHashMap.newKeySet();
+
+    /** For each name of the history whose load failed, what its first request threw. */
+    private final Map<String, Throwable> failures = new ConcurrentHashMap<String, Throwable>();
 
     private final Hashtable<String,  Naming.XlationData>
        stemToXlation = new Hashtable<String, Naming.XlationData>();
@@ -250,7 +254,20 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     protected Class loadClass(String name, boolean resolve)
         throws ClassNotFoundException {
         synchronized (getClassLoadingLock(name)) {
-            return loadClassHoldingLock(name, resolve);
+            Throwable first = failures.get(name);
+            if (first instanceof ClassNotFoundException) throw (ClassNotFoundException) first;
+            if (first instanceof RuntimeException) throw (RuntimeException) first;
+            if (first instanceof Error) throw (Error) first;
+            try {
+                return loadClassHoldingLock(name, resolve);
+            } catch (VirtualMachineError e) {
+                // The stack or the memory was full, which says nothing of the class: the next request tries again.
+                if (findLoadedClass(name) == null) history.remove(name);
+                throw e;
+            } catch (ClassNotFoundException | RuntimeException | Error e) {
+                if (history.contains(name) && findLoadedClass(name) == null) failures.put(name, e);
+                throw e;
+            }
         }
     }
 
@@ -261,6 +278,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         if (history.contains(name)) {
             if (LOG_LOAD_CHOICES)
                 System.err.println("Cached load for " + name);
+            // null where the class is asked for in the midst of its own load, before it is defined
             Class c = this.findLoadedClass(name);
             return c;
         }
@@ -413,7 +431,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 // output error msg if this is a real problem
                 ioe.printStackTrace();
                 throw new ClassNotFoundException(
-                                                 "ClassFormatError in reading class file: ", ioe);
+                                                 "ClassFormatError in reading class file: " + name, ioe);
             } catch (IOException ioe) {
                 // this incl FileNotFoundException which is used by resource
                 // loader
@@ -424,7 +442,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 // ClassNotFoundException("IO Exception in reading class file: "
                 // + ioe);
                 throw new ClassNotFoundException(
-                                                 "IO Exception in reading class file: ", ioe);
+                                                 "IO Exception in reading class file: " + name, ioe);
             }
         }
 
@@ -1212,15 +1230,15 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 mv.visitVarInsn(ALOAD, i+1);
             } else {
                 /* we are calling the object-interface version of this,
-                 * we need something on the stack, or else it will fail.
+                 * we need something on the stack, or else it will fail:
+                 * the void value, which a wrapped function over Any takes.
                  *
                  * This is also a naming/refactoring FAIL; this information
                  * needs to come from somewhere else.
                 */
-                mv.visitInsn(Opcodes.ACONST_NULL);
-//                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-//                        Naming.runtimeValues + "FVoid", "make",
-//                        "()" + Naming.internalToDesc(Naming.runtimeValues + "FVoid"));
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
+                        Naming.runtimeValues + "FVoid", "make",
+                        "()" + Naming.internalToDesc(Naming.runtimeValues + "FVoid"));
             }
         }
 

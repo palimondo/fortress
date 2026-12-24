@@ -1,0 +1,2 @@
+# A generic object's override whose return type is no subtype of the return type of the method that it overrides, a static parameter, is refused at load, by walk and by the checker.
+load_exception_matches=(?s).*the return type of the overriding declaration.*should be a subtype of the\\s+return type of the declaration it overrides.*

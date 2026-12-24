@@ -161,6 +161,7 @@ shiftsNN64(): () = do
     n32: NN32 = unsigned(63)
     n64: NN64 = unsigned(widen(63))
     cz: ZZ = big(63)
+    one64: ZZ64 = widen(1)
     w64: ZZ64 = widen(64)
     p70: ZZ = 1180591620717411303424
     m70: ZZ = -1180591620717411303424
@@ -168,8 +169,8 @@ shiftsNN64(): () = do
     assert(shown(three LSHIFT n32), "9223372036854775808 : NN64", "NN64 3 LSHIFT an NN32 63")
     assert(shown(three LSHIFT n64), "9223372036854775808 : NN64", "NN64 3 LSHIFT an NN64 63")
     assert(shown(three LSHIFT cz), "9223372036854775808 : NN64", "NN64 3 LSHIFT a ZZ 63")
-    assert(shown(three RSHIFT 1), "1 : NN64", "NN64 3 RSHIFT 1")
-    assert((top64 RSHIFT 63).asString, "1", "NN64 2^63 RSHIFT 63 is logical")
+    assert(shown(three RSHIFT one64), "1 : NN64", "NN64 3 RSHIFT a ZZ64 1")
+    assert((top64 RSHIFT c32).asString, "1", "NN64 2^63 RSHIFT a ZZ32 63 is logical")
     assert((top64 LSHIFT (-1)).asString, "4611686018427387904", "NN64 2^63 LSHIFT -1 is logical")
     assert((three RSHIFT (-1)).asString, "6", "NN64 3 RSHIFT -1 shifts left")
     assert((three LSHIFT w64).asString, "0", "NN64 3 LSHIFT 64")

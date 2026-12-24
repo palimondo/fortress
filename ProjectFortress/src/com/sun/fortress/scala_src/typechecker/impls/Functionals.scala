@@ -1391,8 +1391,8 @@ trait Functionals { self: STypeChecker with Common =>
   /**
    * The expression with each numeral in its result positions converted into
    * its default: a numeral alone, each element of a tuple on its own, and the
-   * branches of an if or case expression, or of a block's last expression,
-   * all numerals, together, into the narrowest default that holds them all.
+   * results of a join (resultLeaves), as an if's branches, all numerals,
+   * together, into the narrowest default that holds them all.
    * Any other expression is returned as it is: the default applies to a
    * numeral, never to an expression of a numeral's type.
    */
@@ -1500,58 +1500,36 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
-   * A join whose every result is a tuple, each tuple's numerals at their
+   * A join with a tuple among its results, each tuple's numerals at their
    * defaults: numerals of different values have different types, so the
    * branches meet at one type only once their numerals take their defaults.
+   * A result of type Bottom, an exit or a throw, gives no value. None where
+   * the results are then not of one type, or of one that holds an
+   * intersection, as the name of a typecase clause beside the selector's type
+   * has: the run time has no class for a tuple of it.
    */
   private def tupleJoin(e: Expr): Option[Expr] = {
-    def block(b: Block): Option[Block] = tupleJoin(b).map(_.asInstanceOf[Block])
-    def same(ts: List[Type]): Option[Type] =
-      if (ts.nonEmpty && ts.forall(t => isSubtype(t, ts.head) && isSubtype(ts.head, t))) Some(ts.head) else None
-    def typed(x: Expr) = getType(x)
-    def all[A](rs: List[Option[A]]): Option[List[A]] =
-      if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None
-    e match {
-      case t: TupleExpr =>
-        val d = defaultNumeral(t)
-        if (d eq t) None else Some(d)
-      case SBlock(SExprInfo(sp, p, _), loc, at, wd, es) if es.nonEmpty =>
-        tupleJoin(es.last).flatMap(l => typed(l).map(ty => SBlock(SExprInfo(sp, p, Some(ty)), loc, at, wd, es.init :+ l)))
-      case SDo(SExprInfo(sp, p, _), List(front)) =>
-        block(front).flatMap(f => typed(f).map(ty => SDo(SExprInfo(sp, p, Some(ty)), List(f))))
-      case SAtomicExpr(SExprInfo(sp, p, _), body) =>
-        tupleJoin(body).flatMap(b => typed(b).map(ty => SAtomicExpr(SExprInfo(sp, p, Some(ty)), b)))
-      case STryAtomicExpr(SExprInfo(sp, p, _), body) =>
-        tupleJoin(body).flatMap(b => typed(b).map(ty => STryAtomicExpr(SExprInfo(sp, p, Some(ty)), b)))
-      // a block's last element after a local declaration is the declaration's body
-      case SLocalVarDecl(SExprInfo(sp, p, _), body, lhs, rhs) if !body.getExprs.isEmpty =>
-        block(body).flatMap(b => typed(b).map(ty => SLocalVarDecl(SExprInfo(sp, p, Some(ty)), b, lhs, rhs)))
-      case SLetFn(SExprInfo(sp, p, _), body, fns) if !body.getExprs.isEmpty =>
-        block(body).flatMap(b => typed(b).map(ty => SLetFn(SExprInfo(sp, p, Some(ty)), b, fns)))
-      case SIf(SExprInfo(sp, p, _), clauses, Some(els)) =>
-        for (ne <- block(els);
-             ncs <- { val rs = clauses.map { case SIfClause(i, t, b) => block(b).map(SIfClause(i, t, _)) }
-                      if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None };
-             ty <- same((ne :: ncs.map(_.getBody)).flatMap(typed(_))))
-          yield SIf(SExprInfo(sp, p, Some(ty)), ncs, Some(ne))
-      case SCaseExpr(SExprInfo(sp, p, _), param, cmp, eq, in, clauses, els) if clauses.nonEmpty =>
-        for (ne <- all(els.toList.map(block));
-             ncs <- all(clauses.map { case SCaseClause(i, m, b, o) => block(b).map(SCaseClause(i, m, _, o)) });
-             ty <- same((ne ++ ncs.map(_.getBody)).flatMap(typed(_))))
-          yield SCaseExpr(SExprInfo(sp, p, Some(ty)), param, cmp, eq, in, ncs, ne.headOption)
-      // a finally clause, of type (), gives the try no value
-      case STry(SExprInfo(sp, p, _), body, catchC, forbid, fin) =>
-        for (nb <- block(body);
-             nc <- catchC match {
-               case None => Some(None)
-               case Some(SCatch(i, name, cs)) =>
-                 all(cs.map { case SCatchClause(ci, t, b) => block(b).map(SCatchClause(ci, t, _)) })
-                   .map(ncs => Some(SCatch(i, name, ncs)))
-             };
-             ty <- same((nb :: nc.toList.flatMap { case SCatch(_, _, cs) => cs.map(_.getBody) }).flatMap(typed(_))))
-          yield STry(SExprInfo(sp, p, Some(ty)), nb, nc, forbid, fin)
-      case _ => None
+    val leaves = resultLeaves(e).filter(l => !getType(l).exists(_.isInstanceOf[BottomType]))
+    if (!leaves.exists(_.isInstanceOf[TupleExpr])) return None
+    val defaults = leaves.map(defaultNumeral)
+    val types = defaults.map(getType(_).getOrElse(return None))
+    if (defaults.zip(leaves).forall { case (d, l) => d eq l } || !types.forall(sameType(_, types.head)) ||
+        types.exists(holdsIntersection)) None
+    else joinInto(e, types.head)
+  }
+
+  private def sameType(s: Type, t: Type): Boolean = isSubtype(s, t) && isSubtype(t, s)
+
+  private def holdsIntersection(t: Type): Boolean = {
+    var found = false
+    object finder extends Walker {
+      override def walk(node: Any): Any = node match {
+        case _: IntersectionType => found = true; node
+        case _ => super.walk(node)
+      }
     }
+    finder(t)
+    found
   }
 
   def numeralJoinInto(e: Expr, t: Type): Option[Expr] =
@@ -1674,8 +1652,11 @@ trait Functionals { self: STypeChecker with Common =>
       // an exit or a throw gives the join no value
       case x if getType(x).exists(_.isInstanceOf[BottomType]) => Some(x)
       // a tuple converts element by element, each element where it stands
+      // or at its numerals' defaults, where those give it the type
       case t@STupleExpr(SExprInfo(sp, p, _), es, None, Nil, inApp) => d match {
         case STupleType(_, ds, None, Nil) if ds.size == es.size =>
+          val dt = defaultNumeral(t)
+          if (getType(dt).exists(sameType(_, d))) return Some(dt)
           val nes = es.zip(ds).map { case (x, xt) =>
             if (numeralResult(x)) joinInto(x, xt)
             else if (getType(x).exists(isSubtype(_, xt))) Some(x)
@@ -2110,8 +2091,24 @@ trait Functionals { self: STypeChecker with Common =>
   // ---------------------------------------------------------------------------
   // CHECKEXPR IMPLEMENTATION --------------------------------------------------
 
-  def checkExprFunctionals(expr: Expr,
-                           expected: Option[Type]): Expr = expr match {
+  def checkExprFunctionals(expr: Expr, expected: Option[Type]): Expr =
+    checkFunctional(expr, expected, false)
+
+  /**
+   * An applicand, checked: a reference with written static arguments keeps
+   * each declaration that they fit, whose size conditions the application
+   * decides (unmetCondition), so that its refusal says why each is not
+   * applicable.
+   */
+  protected def checkApplicand(fn: Expr): Expr = fn match {
+    case f: FunctionalRef => checkFunctional(f, None, true)
+    case _ => checkExpr(fn)
+  }
+
+  /** checkExprFunctionals; applied says that the expression is an applicand (checkApplicand). */
+  private def checkFunctional(expr: Expr,
+                              expected: Option[Type],
+                              applied: Boolean): Expr = expr match {
 
     case SSubscriptExpr(SExprInfo(span, paren, _), obj, subs, Some(op), sargs) => {
       val checkedObj = checkExpr(obj)
@@ -2194,11 +2191,11 @@ trait Functionals { self: STypeChecker with Common =>
       //def checkOverloading(o: Overloading): Overloading = check(o).asInstanceOf[Overloading]
 
       val justcheckedOverloadings = overloadings.flatMap(checkOverloading)
-      val checkedOverloadings = justcheckedOverloadings.flatMap(rewriteOverloading)
+      val fittingOverloadings = justcheckedOverloadings.flatMap(rewriteOverloading)
 
       // If there are no overloadings, we cannot continue type checking. If any
       // of the overloadings failed to get a type
-      if (checkedOverloadings.isEmpty) {
+      if (fittingOverloadings.isEmpty) {
         if (!hadNoType) {
           // A written static argument that breaks its parameter's bound is
           // named with the bound, as in an ill-formed type.
@@ -2219,15 +2216,19 @@ trait Functionals { self: STypeChecker with Common =>
 
       // A reference whose static arguments are written decides its
       // declarations' size conditions at them where it is made, also where it
-      // is passed as a value: one at which no declaration meets its conditions
-      // is refused.
-      if (!sargs.isEmpty) {
-        val unmet = checkedOverloadings.map(unmetAtReference(_, sargs))
-        if (unmet.forall(_.isDefined)) {
-          signalUnmetReference(fn, unmet.head.get)
-          return expr
+      // is passed as a value: it is to the declarations that meet their
+      // conditions, and one at which none does is refused.
+      val checkedOverloadings =
+        if (sargs.isEmpty) fittingOverloadings
+        else {
+          val unmet = fittingOverloadings.map(unmetAtReference(_, sargs))
+          if (unmet.forall(_.isDefined)) {
+            signalUnmetReference(fn, unmet.head.get)
+            return expr
+          }
+          if (applied) fittingOverloadings
+          else fittingOverloadings.zip(unmet).collect { case (o, None) => o }
         }
-      }
 
       // A reference to a generic function takes its static arguments from the
       // arrow type that receives it. Any other reference takes its overloadings,
@@ -2250,7 +2251,7 @@ trait Functionals { self: STypeChecker with Common =>
 
     case app @ S_RewriteFnApp(SExprInfo(span, paren, _), fn0, arg) => {
       val fn = typedWhereItStands(fn0, arg).getOrElse(fn0)
-      val checkedFn = checkExpr(fn)
+      val checkedFn = checkApplicand(fn)
       val preCandidates = getCandidatesForFunction(checkedFn, expr).getOrElse(return expr)
       implicit val errorFactory =
         new ApplicationErrorFactory(expr,
@@ -2327,7 +2328,7 @@ trait Functionals { self: STypeChecker with Common =>
     }
 
     case app @ SOpExpr(SExprInfo(span, paren, _), op, args) => {
-      val checkedOp = checkExpr(op).asInstanceOf[FunctionalRef]
+      val checkedOp = checkApplicand(op).asInstanceOf[FunctionalRef]
       val preCandidates = getCandidatesForFunction(checkedOp, expr).getOrElse(return expr)
       val opName = checkedOp.getOriginalName.asInstanceOf[Op]
       implicit val errorFactory = new ApplicationErrorFactory(expr, None, preCandidates.length > 1)

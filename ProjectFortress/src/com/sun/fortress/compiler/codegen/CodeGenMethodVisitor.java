@@ -111,7 +111,9 @@ public class CodeGenMethodVisitor extends MethodVisitor {
         return textifier.getText();
     }
 
+    /** The Java call stack, for the debug lines of the instructions; empty where these are not printed. */
     private String getStackTrace() {
+        if (!Debug.isOnFor(2, Debug.Type.CODEGEN)) return "";
         String result = "\n";
         StackTraceElement[] ste = Thread.currentThread().getStackTrace();
 
@@ -125,7 +127,7 @@ public class CodeGenMethodVisitor extends MethodVisitor {
 
     public void visitFieldInsn(int opcode, String owner, String name, String desc) 
     {
-        Debug.debug(Debug.Type.CODEGEN, 2, "visitFieldInsn: ", opc(opcode), " owner = " + owner, " name = ", name, " desc = ", desc, getStackTrace());
+        Debug.debug(Debug.Type.CODEGEN, 2, "visitFieldInsn: ", opc(opcode), " owner = ", owner, " name = ", name, " desc = ", desc, getStackTrace());
         super.visitFieldInsn(opcode, owner,name,desc);
     }
 

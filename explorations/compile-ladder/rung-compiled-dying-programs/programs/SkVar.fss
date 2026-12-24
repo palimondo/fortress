@@ -1,0 +1,82 @@
+component SkVar
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+trait Marked end
+object Ms extends { Marked, Shape }
+  nm(): String = "ms"
+end
+wide(x: Any): ZZ32 = 8
+widev(): Any -> ZZ32 = wide
+(* variables whose type is a type variable, a tuple of functions, a function of a function *)
+gen[\T\](a: T, b: T): T = do
+  var x: T := a
+  x := b
+  get = fn (): T => x
+  get()
+end
+object Cell[\T\](var v: T)
+  set(w: T): () = do v := w end
+  apply(): T = v
+end
+object FCell[\T\](var v: T -> ZZ32)
+  set(w: T -> ZZ32): () = do v := w end
+  setW(): () = do v := fn (x: Any): ZZ32 => 9 end
+  on(x: T): ZZ32 = v(x)
+end
+hof(k: (ZZ32 -> ZZ32) -> ZZ32): ZZ32 = k(fn (x: ZZ32): ZZ32 => x + 1)
+var topT: (ZZ32 -> ZZ32, ZZ32) = (wide, 1)
+var topS: Shape = Sq
+var topV: () -> Shape = fn (): Sq => Sq
+run(): () = do
+  g = gen[\ZZ32 -> ZZ32\](wide, wide)
+  println(g(1).asString)
+  c = Cell[\ZZ32 -> ZZ32\](wide)
+  c.set(wide)
+  println((c.apply())(1).asString)
+  d = FCell[\ZZ32\](wide)
+  d.set(wide)
+  println(d.on(1).asString)
+  d.setW()
+  println(d.on(1).asString)
+  topT := (wide, 2)
+  (a, b) = topT
+  println((a(1) + b).asString)
+  topS := Ms
+  println(topS.nm())
+  topV := fn (): Ms => Ms
+  println((topV()).nm())
+  var h: (ZZ32 -> ZZ32) -> ZZ32 := fn (f: ZZ32 -> ZZ32): ZZ32 => f(1)
+  h := fn (f: Any): ZZ32 => 77
+  println(hof(h).asString)
+  var c2: ZZ32 -> (ZZ32 -> ZZ32) := fn (x: ZZ32): (ZZ32 -> ZZ32) => (fn (y: ZZ32): ZZ32 => y)
+  c2 := fn (x: Any): (Any -> ZZ32) => wide
+  c3 = c2(1)
+  println(c3(1).asString)
+  var u: () -> () := fn (): () => println("a")
+  u := fn (): () => println("b")
+  u()
+  var two: (ZZ32, ZZ32) -> ZZ32 := fn (x: ZZ32, y: ZZ32): ZZ32 => x + y
+  two := fn (x: Any, y: Any): ZZ32 => 5
+  println(two(1, 2).asString)
+  two := fn (x: ZZ32, y: ZZ32): ZZ32 => x - y
+  println(two(1, 2).asString)
+  var i: ZZ32 := 0
+  while i < 3 do
+    two := two
+    i := i + 1
+  end
+  println(two(1, 2).asString)
+  var t: (ZZ32 -> ZZ32, Shape) := (wide, Sq)
+  t := (wide, Ms)
+  (t1, t2) = t
+  println(t1(3).asString || t2.nm())
+  atomic do h := fn (f: Any): ZZ32 => 78 end
+  println(hof(h).asString)
+  println("PASS")
+end
+end

@@ -1,0 +1,17 @@
+(* A field of an arrow type that an object declares in its body is applied in the object's methods, as one among its value parameters is (function-calls.tex, section "Function Calls"). *)
+component XXXBodyFieldOfArrowTypeAppliedWalk
+export Executable
+
+object Holder(f: ZZ32 -> ZZ32)
+  g: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 1
+  first(): ZZ32 = f(3)
+  second(): ZZ32 = g(3)
+end
+
+run(): () = do
+  h = Holder(fn (x: ZZ32): ZZ32 => x + 2)
+  assert(h.first(), 5, "f(3), f a value parameter")
+  assert(h.second(), 4, "g(3), g a field of the body")
+end
+
+end

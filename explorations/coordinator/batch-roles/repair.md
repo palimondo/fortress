@@ -21,7 +21,7 @@ Only what your commits can change runs again, and the script decides it from wha
 - **A demo:** respell it in a commit of its own (P-79), then run `explorations/compile-ladder/rung-team-demos/run-demos.sh tmp/repair-$KIND/demos <its name>`, returned as `demo`. If nobody knows its new spelling, a ledger row that names it answers the red line: return the row in `answered`.
 - **The specification's text and the record:** nothing runs. If the text changed: `explorations/coordinator/tools/spec-pdf.sh $BASE_BUILD tmp/repair-$KIND/fortress-batch-$BATCH.pdf`, once, detached, after your last commit.
 
-If your message holds the gate's red lines, name in `answered` each line, by its number, that a passing run of yours answers, or that named a test which the ruling had you take away. If the review sent you, take on no line that the ruling does not touch.
+If your message holds the gate's red lines, name in `answered` each line, by its number, that a passing run of yours answers, or that named a test which the ruling had you take away. If the review sent you, its judge ruled before the gate had ended and may not have seen these lines. Take on each one that the ruling does not touch as well: find its cause, by `judge-tree.md`, "If the gate sent you", and mend it in a commit of its own, its test first. If you cannot settle one, say in `REPAIR-review.md` what you found and leave it: the gate's judge rules on it next.
 
 ## The rest
 

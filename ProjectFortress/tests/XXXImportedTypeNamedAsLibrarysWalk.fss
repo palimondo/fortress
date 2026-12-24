@@ -1,0 +1,15 @@
+(* A trait imported from the program's own api, with the library's type of its name left out of the import, is the one that an object extends (components/source-code.tex, section "Import Statements"). *)
+component XXXImportedTypeNamedAsLibrarysWalk
+import FortressBuiltin.{...} except { Boolean }
+import OwnBooleanApi.{...}
+export Executable
+
+object Yes extends Boolean
+    word(): String = "yes"
+end
+
+said(b: Boolean): String = b.word()
+
+run(): () = assert(said(Yes), "yes", "an object below the imported Boolean")
+
+end

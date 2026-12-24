@@ -1,0 +1,10 @@
+component UnlikeDeclared
+export Executable
+f(n: ZZ64, k: ZZ32, c: Boolean): () = do
+    (a, b): (ZZ64, ZZ64) = if c then (n, k) else (k, n) end
+    (d, e): (ZZ64, ZZ64) = if c then (n, 7) else (7, n) end
+    println(a)
+    println(e)
+  end
+run(): () = f(widen(5), 3, true)
+end

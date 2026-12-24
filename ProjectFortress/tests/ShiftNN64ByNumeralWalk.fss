@@ -1,0 +1,21 @@
+(* An NN64 shifted by a written numeral keeps its type and shifts by the numeral's value. *)
+component ShiftNN64ByNumeralWalk
+export Executable
+
+shown(v: Any): String =
+  typecase v of
+    NN64 => v.asString || " : NN64"
+    else => "" || v || " : another type"
+  end
+
+run(): () = do
+    one: NN64 = 1
+    three: NN64 = 3
+    top: NN64 = 9223372036854775808
+    assert(shown(one LSHIFT 32), "4294967296 : NN64", "NN64 1 LSHIFT 32")
+    assert(shown(three RSHIFT 1), "1 : NN64", "NN64 3 RSHIFT 1")
+    assert(shown(top RSHIFT 63), "1 : NN64", "NN64 2^63 RSHIFT 63 is logical")
+    println("PASS")
+  end
+
+end

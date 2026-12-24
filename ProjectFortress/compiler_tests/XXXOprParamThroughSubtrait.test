@@ -1,0 +1,5 @@
+# The component class holds the inherited method once for the trait and once for the object: today it fails to load, before REACHED.
+tests=XXXOprParamThroughSubtrait
+run
+run_out_does_not_contain=REACHED
+run_err_contains=Duplicate method name

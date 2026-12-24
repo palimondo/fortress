@@ -1,0 +1,3 @@
+# Under the one library, the walk program that reads a string's avFlat compiles: the api String declares the getter of StringStats.
+tests=../tests/StringAvFlat
+compile

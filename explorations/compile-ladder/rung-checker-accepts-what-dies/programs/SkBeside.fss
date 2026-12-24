@@ -1,0 +1,29 @@
+component SkBeside
+export Executable
+trait Named end
+trait Marked end
+object Both extends {Named, Marked} end
+object Odd extends UncheckedException end
+four(a: Named, b: Named): ZZ32 = do
+    (q, n) = typecase a of
+        m: Marked => (m, 4)
+        else => typecase b of
+            k: Marked => (k, 5)
+            else => throw Odd
+          end
+      end
+    n
+  end
+three(a: Named): ZZ32 = do
+    (q, n) = typecase a of
+        m: Marked => (m, 4)
+        else => throw Odd
+      end
+    n
+  end
+run(): () = do
+    println("REACHED")
+    println(three(Both))
+    println(four(Both, Both))
+end
+end

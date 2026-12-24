@@ -172,6 +172,9 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     opr MOD(self,b:NN32):NN32
     opr GCD(self,b:NN32):NN32
     opr LCM(self,b:NN32):NN32
+    opr DIVIDES(self,b:NN32):Boolean
+    opr DIVREM(self,b:NN32):(NN32,NN32)
+    opr DIVMOD(self,b:NN32):(NN32,NN32)
     opr CHOOSE(self,b:NN32):NN32
     opr BITAND(self,b:NN32):NN32
     opr BITOR(self,b:NN32):NN32
@@ -242,6 +245,9 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
     opr MOD(self,b:ZZ8):ZZ8
     opr GCD(self,b:ZZ8):ZZ8
     opr LCM(self,b:ZZ8):ZZ8
+    opr DIVIDES(self,b:ZZ8):Boolean
+    opr DIVREM(self,b:ZZ8):(ZZ8,ZZ8)
+    opr DIVMOD(self,b:ZZ8):(ZZ8,ZZ8)
     opr CHOOSE(self,b:ZZ8):ZZ8
     opr BITAND(self,b:ZZ8):ZZ8
     opr BITOR(self,b:ZZ8):ZZ8
@@ -308,6 +314,9 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
     opr MOD(self,b:ZZ16):ZZ16
     opr GCD(self,b:ZZ16):ZZ16
     opr LCM(self,b:ZZ16):ZZ16
+    opr DIVIDES(self,b:ZZ16):Boolean
+    opr DIVREM(self,b:ZZ16):(ZZ16,ZZ16)
+    opr DIVMOD(self,b:ZZ16):(ZZ16,ZZ16)
     opr CHOOSE(self,b:ZZ16):ZZ16
     opr BITAND(self,b:ZZ16):ZZ16
     opr BITOR(self,b:ZZ16):ZZ16
@@ -372,6 +381,9 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
     opr MOD(self,b:NN8):NN8
     opr GCD(self,b:NN8):NN8
     opr LCM(self,b:NN8):NN8
+    opr DIVIDES(self,b:NN8):Boolean
+    opr DIVREM(self,b:NN8):(NN8,NN8)
+    opr DIVMOD(self,b:NN8):(NN8,NN8)
     opr CHOOSE(self,b:NN8):NN8
     opr BITAND(self,b:NN8):NN8
     opr BITOR(self,b:NN8):NN8
@@ -437,6 +449,9 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
     opr MOD(self,b:NN16):NN16
     opr GCD(self,b:NN16):NN16
     opr LCM(self,b:NN16):NN16
+    opr DIVIDES(self,b:NN16):Boolean
+    opr DIVREM(self,b:NN16):(NN16,NN16)
+    opr DIVMOD(self,b:NN16):(NN16,NN16)
     opr CHOOSE(self,b:NN16):NN16
     opr BITAND(self,b:NN16):NN16
     opr BITOR(self,b:NN16):NN16

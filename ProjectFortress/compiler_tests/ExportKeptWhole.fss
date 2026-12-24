@@ -1,0 +1,8 @@
+(* The component of an api that comprises an api which the compile before it has read and kept (components/intro.tex, "Proposal: Compound APIs"). *)
+component ExportKeptWhole
+export ExportKeptWhole
+
+trait Held end
+half(x: ZZ32): ZZ32 = x
+
+end

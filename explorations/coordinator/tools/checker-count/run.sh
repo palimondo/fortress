@@ -76,7 +76,7 @@
 # this exits 1. The out file is removed first, so that no table of an earlier run stands for this one's.
 set -u
 
-STOCK_SHA=c4f136c1d02310584355dee58daacd2d867df1c944af84eb297d2f1e8ce8e074   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-23
+STOCK_SHA=743554a1d96a81ff5286dbd181bb2dfc14c3fdcc2ffed88e9ee80d5d81590d3b   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-24
 
 OUT=${1:-}
 if [ -z "$OUT" ] ; then echo "usage: $0 <out-file> [scratch-dir]" >&2 ; exit 1 ; fi

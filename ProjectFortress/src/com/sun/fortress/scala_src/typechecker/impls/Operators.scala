@@ -102,7 +102,8 @@ trait Operators { self: STypeChecker with Common with Functionals =>
       // Check subexpressions
       //val checkedExprs = exprs.map(checkExprIfCheckable).map(_.fold(x=>x,x=>x))
       //if (!haveTypesOrUncheckable(checkedExprs)) { return expr }
-      val checkedExprs = exprs.map(checkExpr)
+      // Each function before the last element is applied to what follows it (below).
+      val checkedExprs = exprs.init.map(checkApplicand) :+ checkExpr(exprs.last)
       if(!haveTypes(checkedExprs)) {return expr}
       // Break the list of expressions into chunks.
       // First the loose juxtaposition is broken into nonempty chunks;

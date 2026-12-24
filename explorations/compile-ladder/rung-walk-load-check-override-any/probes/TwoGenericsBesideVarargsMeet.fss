@@ -1,0 +1,9 @@
+component TwoGenericsBesideVarargsMeet
+export Executable
+trait Sh end
+object Ci extends Sh end
+f[\T extends Sh\](a: T, b: Any): String = "1"
+f[\U extends Sh\](a: Any, b: U): String = "2"
+f(xs: Sh...): String = "3"
+run(): () = println(f(Ci, Ci) f(Ci, 1) f(1, Ci))
+end

@@ -12,7 +12,8 @@
 //
 // Each rung has a worker and then a skeptic, which mends what it finds. A judge rules only where the two cannot settle a
 // point. The gather brings the approved rungs onto main and builds. Then the gate runs, and beside it the record is written and
-// the review reads the whole. The landing puts the results in place and pushes. Every agent runs on Opus but a judge's second
+// the review reads the whole. A red gate goes to a judge, and what is broken is repaired, round after round, until the gate
+// is green. The landing puts the results in place and pushes. Every agent runs on Opus but a judge's second
 // ruling, which runs on Fable. No backticks and no non-ASCII character anywhere in this file. tools/workflow-scenarios.js checks it.
 //
 // A resume. The tool knows a finished agent by a key that takes in its message, its options (label, model, effort, schema)
@@ -23,7 +24,7 @@
 // starts, the number of lanes or anything else that a resume could change, and what a resume has to do anew is a step of the
 // coordinator's before it, or of an agent that starts after what is to be kept. args.lanes and args.holdSkeptics stand in no
 // message and change the order only between rungs, so they may differ at a resume (trials/trial-lanes.js there: 3 lanes,
-// then 1). args.base and args.baseBuild may not, and this file has to be the one of the launch. The files of batch-roles/ may be corrected, since only their names are in a message.
+// then 1). args.base and args.baseBuild may not. This file may differ from the launch's where it changes no message of an agent that is to be kept: tools/workflow-replay.js RUN_ID says so before the resume. The files of batch-roles/ may be corrected, since only their names are in a message.
 
 export const meta = {
   name: 'climb-batch-44b',
@@ -905,9 +906,12 @@ const JUDGE_CALLS = {
 }
 const judgeRungBrief = (kind, rung, worker, verdict) => brief('judge of rung ' + rung.id, ['judge-rung.md'], rungValues(rung), [
   ['Your question', JUDGE_CALLS[kind][0] + '\n\n' + json(JUDGE_CALLS[kind][1](worker, verdict))], briefingPart(rung, 'checks'), sectionPart(rung)])
-// kind: 'review', 'gate', or 'gate2' for the gate after a repair. red: the gate's red lines that the judge has to rule on, by their numbers.
-const judgeTreeBrief = (kind, extra, red) => brief('judge of the merged tree, for the ' + kind, ['main-tree.md', 'judge-tree.md'], { KIND: kind }, [
-  ['Your question', kind === 'review' ? 'The review sent you. It returned:' : 'The gate sent you' + (kind === 'gate2' ? ', the one after a repair' : '') + '. Its red lines:\n\n' + red.map(l => l.n + '. ' + l.text).join('\n') + '\n\nAll that it returned:'], ['The result', json(extra)]])
+// kind: 'review'; 'gate' for the first red gate of the batch, and 'gate2', 'gate3' for the one after each repair that such a
+// ruling ordered. red: the gate's red lines that the judge has to rule on, by their numbers. before: the repairs that ran on
+// the merged tree until now, by their labels.
+const judgeTreeBrief = (kind, extra, red, before) => brief('judge of the merged tree, for the ' + kind, ['main-tree.md', 'judge-tree.md'], { KIND: kind }, [
+  ['Your question', kind === 'review' ? 'The review sent you. It returned:' : 'The gate sent you' + (before && before.length ? ', the one after ' + before.length + ' repair(s)' : '') + '. Its red lines:\n\n' + red.map(l => l.n + '. ' + l.text).join('\n') + '\n\nAll that it returned:'], ['The result', json(extra)],
+  before && before.length > 0 && ['The repairs before this gate', json(before)]])
 
 // The pairs the gather's order puts first: each approved rung after the rungs it lands only with.
 const landsAfterText = (approved) => approved.map(r => RUNGS.find(m => m.id === r.rung))
@@ -994,11 +998,10 @@ const judgeSchema = (decisions, more) => OF(Object.assign({
 const JUDGE_SCHEMA = judgeSchema(['stands', 'repair', 'drop', 'stop'], { rulings: LIST_OF('on contested repairs, one for each', { commit: TEXT(), ruling: ENUM(['uphold', 'revert']), revertCommit: TEXT('empty if upheld'), why: TEXT() }, ['commit', 'ruling', 'why']) })
 const REVIEW_JUDGE_SCHEMA = judgeSchema(['repair', 'land', 'drop', 'stop'], {})
 // The gate's judge may show that a red line is no fault: then the batch lands with nothing changed and nothing run again
-// (the curator, 2026-12-23: "allow the judge to apply common sense reasoning"; the study, section 8.8). After a repair
-// there is no second one, so the judge of that gate can only clear its lines or stop.
+// (the curator, 2026-12-23: "allow the judge to apply common sense reasoning"; the study, section 8.8). What is a fault is
+// repaired, also after a repair (the curator, 2026-12-24: "Everything broken needs to be repaired").
 const CLEARED = { cleared: LIST_OF('each red line that you have shown to be no fault, by its number; empty if none', { line: { type: 'integer' }, proof: TEXT('what shows that nothing is wrong, with where it stands') }) }
 const GATE_JUDGE_SCHEMA = judgeSchema(['land', 'repair', 'drop', 'stop'], CLEARED)
-const GATE2_JUDGE_SCHEMA = judgeSchema(['land', 'stop'], CLEARED)
 
 const ROUTED = LIST_OF('one entry for each item for the curator that you placed or found placed', { id: TEXT('the item\'s id'),
   section: TEXT('where it is: the heading in PLAN.md, ' + PLAN_SECTIONS.map(x => '"' + x + '"').join(' or ') + ', or the phase whose line holds it, as "Phase 4"; or "settled by <entry>", "done in <commit>", "left for the coordinator"'), entry: TEXT('its opening words') })
@@ -1134,7 +1137,7 @@ function runsAgain(repair, others, red) {
 // merged tree, in order, is given the points that still hold and can be undone (cannotBeUndone
 // false), each by its id, and returns in holdsSettled whether it settled each, with the evidence: a
 // point a landed repair settled with evidence no longer holds. One that cannot be undone, or is not
-// marked false, is never dropped. A gate red after its repair stops the batch before this.
+// marked false, is never dropped.
 const holds = (s) => !(s && typeof s === 'object' && typeof s.holdsPush === 'boolean') || s.holdsPush
 const undoable = (s) => !!(s && typeof s === 'object' && s.cannotBeUndone === false)
 function holdState(landed, review, repairs) {
@@ -1171,9 +1174,10 @@ const holdsSettledBy = (landed, review, repairs) => holdState(landed, review, re
 const isHash = (h) => typeof h === 'string' && /^[0-9a-f]{7,40}$/.test(h.trim())
 // The first commit before the batch's own: the HEAD that the gather started from; the base only where it returned no hash.
 const batchFrom = (gather) => (gather && isHash(gather.headBefore)) ? gather.headBefore.trim() : BASE
+// repairs: each repair on the merged tree by what sent it, in their order: review, gate, gate2 and so on.
 // The closes that a landed repair on the merged tree owes: ledger.py close takes a commit that is already in HEAD, so a
 // repair cannot close in its own commit.
-const closesOwedOf = (repairs) => [].concat.apply([], ['review', 'gate'].map(k => {
+const closesOwedOf = (repairs) => [].concat.apply([], Object.keys(repairs).map(k => {
   const r = repairs[k]
   if (!r || r.landed !== true || r.stopped === true || !Array.isArray(r.rowsOwed)) return []
   const commit = isHash(r.headAfter) ? r.headAfter.trim() : '"$(git log -1 --format=%h -- ' + BATCH_DIR + '/REPAIR-' + k + '.md)"'
@@ -1181,7 +1185,7 @@ const closesOwedOf = (repairs) => [].concat.apply([], ['review', 'gate'].map(k =
     .map(o => 'python3 ' + LEDGER + ' close ' + o.row + ' --commit ' + commit + ' --test "' + o.test.trim() + '"')
 }))
 // The specification's PDFs that a stage kept, newest first, each with the commit whose text it shows.
-const keptPdfs = (record, repairs) => ['gate', 'review'].filter(k => repairs[k] && repairs[k].landed === true && repairs[k].stopped !== true && isHash(repairs[k].headAfter))
+const keptPdfs = (record, repairs) => Object.keys(repairs).reverse().filter(k => repairs[k] && repairs[k].landed === true && repairs[k].stopped !== true && isHash(repairs[k].headAfter))
   .map(k => 'tmp/repair-' + k + '/fortress-batch-' + BATCH + '.pdf, on the text of ' + repairs[k].headAfter.trim())
   .concat(record && isHash(record.headAfter) ? ['tmp/gather/fortress-batch-' + BATCH + '.pdf, on the text of ' + record.headAfter.trim()] : [])
 // after: what was done after the gate's run and stands beside its tables, { kind, commits, paths, runs, countChanges } each.
@@ -1658,40 +1662,47 @@ function clearBy(decision, lines) {
   noWord.push(...left.map(l => l.text))
   return []
 }
-if (red.length) {
-  log('Gate red on ' + red.length + ' line(s); the judge looks what is really the case')
-  const decision = await callAgent(judgeTreeBrief('gate', gate, red), Object.assign({ label: 'judge:gate', phase: 'Judge', schema: GATE_JUDGE_SCHEMA }, judgeTier(report.reviewJudge)), true)
-  report.gateJudge = decision
-  mergedItems.push(...numbered('judge-gate', decision.forCurator))
+// The rounds. A red gate goes to its judge, who clears the lines that are no fault, and the rest is repaired; then what the
+// repair can change runs again, or the whole gate, and if that is red the next round begins. So nothing that is broken lands,
+// and no batch stops because a repair was already spent: climb batch 44b's did, on a line that the first gate had shown and
+// that no judge had been asked about. Only a judge's stop or drop ends the rounds, or the last of GATE_ROUNDS, which is there
+// for a repair that goes round in circles.
+const GATE_ROUNDS = 8
+const treeRepairs = {}   // each repair on the merged tree that ran, by what sent it, in their order
+if (report.repairReview) treeRepairs.review = report.repairReview
+const byLabel = () => Object.keys(treeRepairs).reduce((o, k) => Object.assign(o, { ['repair:' + k]: treeRepairs[k] }), {})
+const repairsBefore = () => Object.keys(treeRepairs).map(k => { const x = treeRepairs[k] ; return { repair: k, landed: x.landed === true && x.stopped !== true, commits: commitsOf(x), stopReason: x.stopReason || '', summary: x.summary } })
+let ruled = report.reviewJudge
+for (let round = 1; red.length; round++) {
+  const kind = 'gate' + (round > 1 ? round : ''), next = 'gate' + (round + 1)
+  if (round > GATE_ROUNDS) return finish({ landed: false, reason: 'the gate is still red after ' + GATE_ROUNDS + ' rounds of repair' })
+  log('Gate red on ' + red.length + ' line(s)' + (round > 1 ? ' after ' + (round - 1) + ' round(s) of repair' : '') + '; the judge looks what is really the case')
+  const decision = await callAgent(judgeTreeBrief(kind, gate, red, repairsBefore()), Object.assign({ label: 'judge:' + kind, phase: 'Judge', schema: GATE_JUDGE_SCHEMA }, judgeTier(ruled)), true)
+  ruled = decision
+  report[kind + 'Judge'] = decision
+  mergedItems.push(...numbered('judge-' + kind, decision.forCurator))
   if (decision.decision !== 'repair' && decision.decision !== 'land') return finish({ landed: false, reason: 'gate red, and its judge ruled ' + decision.decision })
+  const before = cleared.length
   red = clearBy(decision, red)
-  if (cleared.length) log('The judge cleared ' + cleared.length + ' red line(s), with proof: ' + cleared.map(c => c.line).join('; '))
-  if (decision.decision === 'repair') {
-    const rg = await callAgent(repairBrief('gate', decision, red, settleable(approved, review, { 'repair:review': report.repairReview })), { label: 'repair:gate', phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
-    report.repairGate = rg
-    routers.push(rg)
-    const again = runsAgain(rg, [], red)
-    report.repairGateRerun = again
-    if (!again.whole) {
-      log('After the gate\'s repair nothing else runs again: it changed ' + again.why)
-      standBeside('gate', rg, again)
-    } else {
-      log('After the gate\'s repair the whole gate runs again: ' + again.why)
-      gate = await callAgent(gateBrief('gate2', expectedMoves, expectedChecker, specData, cleared), { label: 'gate2', phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
-      report.gate2 = gate
-      afterGate.length = 0
-      if (!gate || gate.stopped) return finish({ landed: false, reason: 'the gate after the repair could not run' })
-      red = redOf(gate)
-      if (red.length) {
-        log('The gate after the repair is red on ' + red.length + ' line(s): no second repair; the judge clears them or the batch stops')
-        const last = await callAgent(judgeTreeBrief('gate2', gate, red), Object.assign({ label: 'judge:gate2', phase: 'Judge', schema: GATE2_JUDGE_SCHEMA }, judgeTier(decision)), true)
-        report.gate2Judge = last
-        mergedItems.push(...numbered('judge-gate2', last.forCurator))
-        if (last.decision !== 'land') return finish({ landed: false, reason: 'gate red twice' })
-        clearBy(last, red)
-      }
-    }
+  if (cleared.length > before) log('The judge cleared ' + (cleared.length - before) + ' red line(s), with proof: ' + cleared.slice(before).map(c => c.line).join('; '))
+  if (decision.decision === 'land') break
+  const rg = await callAgent(repairBrief(kind, decision, red, settleable(approved, review, byLabel())), { label: 'repair:' + kind, phase: 'Gate', schema: MERGED_REPAIR_SCHEMA, model: OPUS })
+  report['repairG' + kind.slice(1)] = rg
+  if (rg) treeRepairs[kind] = rg
+  routers.push(rg)
+  const again = runsAgain(rg, [], red)
+  report['repairG' + kind.slice(1) + 'Rerun'] = again
+  if (!again.whole) {
+    log('After the gate\'s repair nothing else runs again: it changed ' + again.why)
+    standBeside(kind, rg, again)
+    break
   }
+  log('After the gate\'s repair the whole gate runs again: ' + again.why)
+  gate = await callAgent(gateBrief(next, expectedMoves, expectedChecker, specData, cleared), { label: next, phase: 'Gate', schema: GATE_SCHEMA, model: OPUS })
+  report[next] = gate
+  afterGate.length = 0
+  if (!gate || gate.stopped) return finish({ landed: false, reason: 'the gate after the repair could not run' })
+  red = redOf(gate)
 }
 if (cleared.length) report.cleared = cleared
 
@@ -1699,12 +1710,12 @@ const notInPlan = curatorStatus().filter(i => !i.inPlan)
 if (notInPlan.length) log('Items for the curator not in PLAN.md, for the coordinator: ' + notInPlan.map(i => i.id).join(', ')
     + ((Array.isArray(record.curatorUnrouted) && record.curatorUnrouted.length) ? '; the record\'s writer says why: ' + record.curatorUnrouted.map(u => u && (u.id + ': ' + u.why)).join('; ') : ''))
 
-const mergedRepairs = { 'repair:review': report.repairReview, 'repair:gate': report.repairGate }
+const mergedRepairs = byLabel()
 const heldBy = pushHeldBy(approved, review, mergedRepairs).concat(noWord.map(l => 'the gate was red on "' + l + '", and its judge let the batch land without a word on that line'))
 const holdsSettled = holdsSettledBy(approved, review, mergedRepairs)
 if (holdsSettled.length) log('Settled by a repair on the merged tree, so no longer holding the push: ' + holdsSettled.join('; '))
 if (heldBy.length) log('Push held: ' + heldBy.length + ' step(s) that cannot be undone or still act against a decision on record: ' + heldBy.join('; '))
-const commit = await callAgent(landingBrief(gather, record, gate, heldBy, afterGate, { review: report.repairReview, gate: report.repairGate }, cleared), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS })
+const commit = await callAgent(landingBrief(gather, record, gate, heldBy, afterGate, treeRepairs, cleared), { label: 'commit', phase: 'Commit', schema: COMMIT_SCHEMA, model: OPUS })
 report.commit = commit
 // A batch writes no skill text (skills-agenda-audit.md): a path under .claude/ that the batch's own
 // commits changed, from the gather's start to the commit stage's head, is listed for the coordinator,

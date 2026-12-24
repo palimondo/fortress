@@ -1,0 +1,13 @@
+(* A component that imports an api whose object has a covariant static parameter is refused at the api. *)
+component ObjectParameterVarianceImported
+import ObjectParameterVarianceApi.{...}
+export Executable
+
+read(t: Tag[\Animal\]): RR64 = t.x
+
+run(): () = do
+    d: Tag[\Dog\] = Tag[\Dog\](1.5)
+    println(read(d))
+end
+
+end

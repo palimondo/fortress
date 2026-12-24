@@ -1,0 +1,18 @@
+component EqAnyShapes
+export Executable
+eqAny(a: Any, b: Any): Boolean = a = b
+eqT[\T\](a: T, b: T): Boolean = a = b
+join(a: String, b: String): String = a || b
+run(): () = do
+  n: ZZ64 = 7; x: RR64 = 7.0; i: ZZ32 = 7
+  s = join("a", "b"); t = join("a", "b")
+  println("pair str  " eqAny((s, t), (t, s)) " " ((s, t) = (t, s)) " " eqT((s, t), (t, s)) " " eqT((s, i), (t, i)))
+  println("pair num  " eqAny((n, i), (i, n)) " " eqAny((n, x), (x, n)) " " eqT((n, i), (i, n)) " " ((n, x) = (x, n)))
+  println("triple    " eqAny((n, i, x), (x, i, n)) " " ((n, i, x) = (x, i, n)))
+  println("tup same  " eqAny((n, i), (n, i)) " " eqAny((x, i), (x, i)))
+  println("just      " (Just(n) = Just(n)) " " (Nothing[\ZZ32\] = Nothing[\ZZ32\]) " " eqAny(Just(7), Just(7)))
+  println("chars     " eqAny('a', 'a') eqAny('a', 97) " " eqAny(true, true) eqAny(true, 1))
+  m: ZZ = -(2^1023 + 2^1000)
+  println("neg big   " (m.asRR64 = m) " " (m.asRR64 = m + 1) " " ((big(2))^2000 = 1.0/0.0))
+end
+end

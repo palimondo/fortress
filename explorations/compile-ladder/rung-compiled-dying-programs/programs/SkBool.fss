@@ -1,0 +1,27 @@
+component SkBool
+export Executable
+neg(b: Boolean): Boolean = NOT b
+pt(c: Character): String = "" || c
+describe[\T\](x: T): String =
+  typecase x of
+    b: Boolean => (if b then "true" else "false" end) || (if neg(b) then "neg" else "pos" end)
+    c: Character => pt(c)
+    s: JavaString => "J" || s
+    else => "other"
+  end
+two[\T, U\](x: T, y: U): String =
+  typecase (x, y) of
+    (b: Boolean, c: Character) => (if neg(b) then "neg" else "pos" end) || pt(c)
+    else => "other"
+  end
+run(): () = do
+  println(describe[\Boolean\](true))
+  println(describe[\Object\](true))
+  println(describe[\Any\](false))
+  println(describe[\ZZ32\](1))
+  println(describe[\Character\]('a'))
+  println(describe[\String\]("abc"))
+  println(two[\Object, Any\](true, 'c'))
+  println("PASS")
+end
+end

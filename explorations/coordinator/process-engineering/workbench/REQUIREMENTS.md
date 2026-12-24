@@ -131,10 +131,10 @@ About 40 earlier studies are the cases that the design is judged by. Two are wai
 ## What stands today
 
 - **Built and tested:** the filter with all its points, the way that lenses are stored, put on trial and checked, the four lenses of a script (files, commits, runs, workers), the step that appends each turn, and the outputs from 24 to 27, with the shares for readers.
-- **Ready, but switched off:** the step in the hook. It has been broken on purpose, and the backup went on. It is switched on once the scripts stand on `main`.
+- **Switched on:** the step in the hook. It has been broken on purpose, and the backup went on.
 - **In part:** from a moment, the tool says how near a piece of knowledge was. When it was found, and when it got its line in the index, one still looks up in git.
 - **Not built:** the episodes, the topic map and the memory, the way back into the context, and all that is for you while we talk.
-- **Being tried:** the pilots of the first two studies run on it.
+- **Tried:** the pilots of two studies have run on it (`failures/PILOT.md`, `understudy/PILOT.md`). No whole study has.
 
 ## Not decided
 

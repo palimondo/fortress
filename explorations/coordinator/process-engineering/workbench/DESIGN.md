@@ -206,15 +206,15 @@ Whether a text that was read was also used, only a reader can say.
 | 1 | The filter, the names, the dates; the old folders go | done. `--at` and `--sum` give what they gave before; the texts are the same, without notices, reports and events |
 | 2 | `files`, `commits`, `runs`; the cases in `--hand` | done. The case of the equals sign is sorted |
 | 3 | `--take`, `--put`, `--stale`; the two studies store lenses | done. A made-up lens was put, joined, found stale and removed, and nothing else had changed |
-| 4 | The step after each backup, for the conversation and the permanent lenses of a script | ready, and off until the scripts stand on `main`. It appends what is new (section 5). Broken on purpose, and hanging, it did not keep the next backup from its push |
-| 5 | The pilots, once the inventory of the curator's points is clean (37) | running since 24 December |
+| 4 | The step after each backup, for the conversation and the permanent lenses of a script | switched on, 24 December. It appends what is new (section 5). Broken on purpose, and hanging, it did not keep the next backup from its push |
+| 5 | The pilots, once the inventory of the curator's points is clean (37) | run on 24 December but for the steps with tools: `failures/PILOT.md`, `understudy/PILOT.md` |
 | Later | The workers' files; `episodes` on the contexts that the pilots have read, tested against the 28 questions; then `topics`; then the way back into the context | |
 
-Two lines switch step 4 on, once the scripts stand on `main` and no study runs. The first one brings the base into the form that the step appends to: it makes the four lenses anew and drops the stored pages. It holds the backup's lock for about three minutes.
+The base got its first form on that day too, with stored pages and with lenses that each pass wrote again. This line brings it into the form that the step appends to, once `grow.py` stands on `main`. It makes the four lenses anew and drops the pages. The conversation and the lenses of the studies stay. It holds the backup's lock for about three minutes.
 
     cd /home/user/fortress-transcripts-blinded && flock .backup.lock bash -c 'rm -rf workbench/{files,commits,runs,workers} workbench/conversation/*.md .backup.workbench && python3 /home/user/fortress/.claude/skills/coordinator/scripts/workbench.py --write . && git add -A workbench/ && git commit -q -m "The workbench in the form that the step after the backup appends to" -m "$(printf "Co-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB")" -- workbench/ && git push -q origin HEAD'
 
-The second one puts the new `backup.sh` in the place of the old one. `install` makes a new file, so a pass that runs is not disturbed. Then commit `scripts/` on the backup's branch by hand, since the backup commits only its own folders.
+The step runs `scripts/backup.sh` of the backup's worktree, a copy of `explorations/coordinator/transcript-backup/backup.sh`. After a change there, this line puts it in place. `install` makes a new file, so a pass that runs is not disturbed. Then commit `scripts/` on the backup's branch by hand.
 
     cd /home/user/fortress-transcripts-blinded && flock .backup.lock install -m 755 /home/user/fortress/explorations/coordinator/transcript-backup/backup.sh scripts/backup.sh
 

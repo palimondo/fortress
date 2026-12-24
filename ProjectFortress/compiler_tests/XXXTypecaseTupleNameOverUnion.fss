@@ -1,0 +1,29 @@
+(* A typecase clause's name bound at a tuple type above a pair that holds a conditional of two objects can be taken apart, and its element takes a method call: its static type is the intersection of the two (typecase.tex, section "Typecase Expressions"). *)
+component XXXTypecaseTupleNameOverUnion
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+
+apart(b: Boolean): String =
+  typecase (if b then Sq else Ci end, 3) of
+    q: (Shape, ZZ32) => do
+      (s, n) = q
+      s.nm() || n
+    end
+    else => "else"
+  end
+
+run(): () = do
+  assert(apart(true) || apart(false), "sq3ci3", "the first element of a clause's name over a pair with a conditional of two objects")
+  println("PASS")
+end
+
+end

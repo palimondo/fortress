@@ -1,0 +1,32 @@
+component SkImpT
+export SkImpT
+trait Baz[\opr OP\]
+    opr OP(self, y: ZZ32): ZZ32 = y
+end
+trait Mid[\opr OQ\] extends Baz[\OQ\]
+    midd(): ZZ32 = 3
+end
+trait Pre[\opr OP\]
+    opr OP(self): String = "pre"
+end
+trait Rev[\opr OP\]
+    opr OP(y: ZZ32, self): String = "rev"
+end
+trait Szd[\nat n, opr OP\]
+    opr OP(self, y: ZZ32): ZZ32 = n + y
+end
+trait Two[\opr OPA, opr OPB\]
+    opr OPA(self, o: ZZ32): String = "OPA"
+    opr OPB(self, o: String): String = "OPB"
+end
+trait Slf[\S extends Slf[\S, OP\], opr OP\]
+    opr OP(self, y: S): String = "slf"
+end
+object Made extends Baz[\OTIMES\]
+end
+object Gn[\T extends Object\](t: T) extends Baz[\OPLUS\]
+end
+object Go[\opr OP\](k: ZZ32)
+    opr OP(self, y: ZZ32): String = "go"
+end
+end

@@ -1,0 +1,14 @@
+component OverrideAnyOverVarargs
+export Executable
+trait T
+  any(xs: ZZ32...): String = "T"
+end
+object O extends T
+  override any(x: Any): String = typecase x of
+      n: ZZ32 => "one"
+      p: (ZZ32, ZZ32) => "two"
+      else => "other"
+    end
+end
+run(): () = do n: ZZ32 = 3; t: T = O; println("REACHED"); println(t.any(n)); println(t.any(n, n)) end
+end

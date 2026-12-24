@@ -6,7 +6,7 @@ Process engineering is the work of improving how the revival works. The workbenc
 
 It exists because each study so far took its material out of the raw transcripts with scripts of its own. 59 such scripts stand in the tree.
 
-**State, 2026-12-24:** the three stages are built and tested, and the base is on the backup branch. The step that appends each turn is ready and switched off. The pilots of the first two studies run on it.
+**State, 2026-12-24:** the three stages are built and tested, and the base is on the backup branch. The step that appends each turn is switched on. The pilots of the first two studies have run on it: `failures/PILOT.md` and `understudy/PILOT.md`.
 
 ## The three stages
 

@@ -1,0 +1,15 @@
+(* An instance of a trait with a covariant size is no subtype of its instance at another size, in the trait's own type and below it. *)
+component VarianceSizeParameterDiffers
+export Executable
+
+trait Row[\covariant nat n\] end
+object Filled[\nat n\]() extends Row[\n\] end
+
+three(r: Row[\3\]): ZZ32 = 3
+
+run(): () = do
+    println(three(Filled[\3\]()))
+    println(three(Filled[\4\]()))
+end
+
+end

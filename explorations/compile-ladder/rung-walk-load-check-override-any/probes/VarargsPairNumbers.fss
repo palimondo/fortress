@@ -1,0 +1,13 @@
+component VarargsPairNumbers
+export Executable
+k(a: ZZ32, b: Any, xs: Any...): String = "1"
+k(a: Any, b: ZZ32, xs: ZZ32...): String = "2"
+k(xs: ZZ32...): String = "3"
+h(a: ZZ32, xs: Any...): String = "1"
+h(a: ZZ32, b: ZZ32, xs: ZZ32...): String = "2"
+run(): () = do
+    n: ZZ32 = 3
+    println("k " || k(n) || k(n, n) || k(n, n, n) || k(n, n, n, n) || k(n, n, n, n, n))
+    println("h " || h(n) || h(n, n) || h(n, n, n) || h(n, n, n, n) || h(n, n, n, n, n))
+  end
+end

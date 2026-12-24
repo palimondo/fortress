@@ -1,0 +1,34 @@
+component SkInst
+export Executable
+(* a type variable instantiated at a tuple, a function, (), a number, a string, and the clause's type above it *)
+id2[\T\](a: T): T =
+  typecase a of
+    x: Any => x
+  end
+marked[\T\](a: T, b: T): T =
+  typecase a of
+    x: Object => x
+    else => b
+  end
+pair[\T, U\](a: T, b: U): (T, U) =
+  typecase (a, b) of
+    (x: Any, y: Any) => (x, y)
+  end
+run(): () = do
+  println(id2[\ZZ32\](3).asString)
+  println(id2[\String\]("s"))
+  (p, q) = id2[\(ZZ32, String)\]((4, "t"))
+  println(p.asString || q)
+  f = id2[\ZZ32 -> ZZ32\](fn (x: ZZ32): ZZ32 => x + 1)
+  println(f(5).asString)
+  println(marked[\ZZ32\](6, 7).asString)
+  (p1, q1) = marked[\(ZZ32, String)\]((4, "t"), (5, "u"))
+  println(p1.asString || q1)
+  (p2, q2) = pair[\ZZ32, String\](8, "v")
+  println(p2.asString || q2)
+  (pq, g) = pair[\(ZZ32, String), ZZ32 -> ZZ32\]((9, "w"), fn (x: ZZ32): ZZ32 => x + 1)
+  (p3, q3) = pq
+  println(p3.asString || q3 || g(1).asString)
+  println("PASS")
+end
+end

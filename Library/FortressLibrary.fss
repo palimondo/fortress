@@ -93,7 +93,60 @@ here(): Region = Global
 * Equality and ordering
 ************************************************************)
 
-opr =[\T\](a:T, b:T):Boolean = a SEQV b
+(** Two values with no %=% of a type of their own: two numbers are equal if
+    their values are, exactly, and any other two if they are strictly equivalent. *)
+opr =[\T\](a:T, b:T):Boolean =
+    typecase (a, b) of
+        (x:Number, y:Number) => equalNumbers(x, y)
+        else => a SEQV b
+    end
+
+(* No type takes both a ZZ64 and an RR64, so neither converts: each has a
+   rational value, an infinity 1/0 or -1/0, unless it is a NaN, which equals
+   nothing. A number type of a program's own has no such value. *)
+private equalNumbers(a:Number, b:Number):Boolean =
+    typecase (a, b) of
+        (x:RR64, y:RR64) => (x = y)
+        (x:RR64, y:RR32) => (x = y.asRR64)
+        (x:RR32, y:RR64) => (x.asRR64 = y)
+        (x:RR32, y:RR32) => (x = y)
+        else => do
+            (v, w) = (exactValue(a), exactValue(b))
+            if v.holds AND: w.holds then (v.get = w.get) else a SEQV b end
+        end
+    end
+
+private exactValue(a:Number):Maybe[\QQ\] =
+    typecase a of
+        x:RR64 =>
+            if x.isNaN then Nothing[\QQ\]
+            elif x.isFinite then Just[\QQ\](exactRR64(x))
+            else Just[\QQ\](if x > 0.0 then 1/0 else -1/0 end)
+            end
+        x:RR32 => exactValue(x.asRR64)
+        x:QQ => if x.isNaN then Nothing[\QQ\] else Just[\QQ\](x) end
+        x:ZZ => Just[\QQ\](x)
+        x:ZZ64 => Just[\QQ\](x)
+        x:ZZ32 => Just[\QQ\](x)
+        x:ZZ16 => Just[\QQ\](x)
+        x:ZZ8 => Just[\QQ\](x)
+        x:NN64 => Just[\QQ\](x)
+        x:NN32 => Just[\QQ\](x)
+        x:NN16 => Just[\QQ\](x)
+        x:NN8 => Just[\QQ\](x)
+        else => Nothing[\QQ\]
+    end
+
+(* A finite float: its 53-bit significand, times a power of two. *)
+private exactRR64(x:RR64):QQ = do
+    bits = x.rawBits
+    biased = narrow((bits RSHIFT 52) BITAND 2047)
+    fraction = big(bits BITAND 4503599627370495)
+    significand = if biased = 0 then fraction else fraction + big(4503599627370496) end
+    scale = (if biased = 0 then 1 else biased end) - 1075
+    size:QQ = if scale >= 0 then significand LSHIFT scale else significand / (big(1) LSHIFT (-scale)) end
+    if bits < 0 then -size else size end
+end
 
 opr =/=[\T\](a:T, b:T):Boolean = NOT (a=b)
 
@@ -317,7 +370,7 @@ assert[\T\](x:T, y:T, failMsg: Any, failMore: Any...): () =
     end
 
 (** How a failed assertion shows a value *)
-debugText(x: Any): String =
+private debugText(x: Any): String =
     typecase x of
         x':Object => x'.asDebugString
         else => "" x
@@ -665,6 +718,12 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     opr <=(self, other:QQ):Boolean = (self < other) OR (self = other)
     opr >(self, other:QQ):Boolean = (other < self)
     opr >=(self, other:QQ):Boolean = (other <= self)
+    opr CMP(self, other:QQ):Comparison =
+        if self < other then LessThan
+        elif other < self then GreaterThan
+        elif self = other then EqualTo
+        else Unordered
+        end
     (** In case of 0/0, %MIN% and %MAX% return 0/0, otherwise it respects the
         total order. **)
     opr MIN(self, other:QQ):QQ =
@@ -751,9 +810,10 @@ trait RadixPointNumeral[\nat n, nat m, nat r, nat v\] extends AnyRadixPointNumer
 trait AnyIntegral extends { Number } comprises { ZZ, ZZ64, ZZ32, NN64, NN32, ZZ16, ZZ8, NN16, NN8 }
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
         z = v
-        if z <= big(2147483647) then z.asZZ32
-        elif z <= big(9223372036854775807) then z.asZZ64
-        else z end
+        (* the type written, so that no block converts into another's type *)
+        if z <= big(2147483647) then z.asZZ32 typed AnyIntegral
+        elif z <= big(9223372036854775807) then z.asZZ64 typed AnyIntegral
+        else z typed AnyIntegral end
       end
 end
         (** \vspace{-4ex} NOT YET: %comprises Integral[\I\] where [\I\]% *)
@@ -971,6 +1031,13 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intGcd")
     opr LCM(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLcm")
+    opr DIVIDES(self,b:ZZ32):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:ZZ32):(ZZ32,ZZ32) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:ZZ32):(ZZ32,ZZ32) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingChoose")
     opr BITAND(self,b:ZZ32):ZZ32 =
@@ -1106,6 +1173,13 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longGcd")
     opr LCM(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longLcm")
+    opr DIVIDES(self,b:ZZ64):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:ZZ64):(ZZ64,ZZ64) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:ZZ64):(ZZ64,ZZ64) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingChoose")
     opr BITAND(self,b:ZZ64):ZZ64 =
@@ -1236,6 +1310,9 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongGcd")
     opr LCM(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongLcm")
+    opr DIVIDES(self,b:NN64):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:NN64):(NN64,NN64) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:NN64):(NN64,NN64) = (self DIV b, self MOD b)
     opr CHOOSE(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingChoose")
     opr BITAND(self,b:NN64):NN64 =
@@ -1376,6 +1453,13 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.gcd")
     opr LCM(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.lcm")
+    opr DIVIDES(self, b: ZZ): Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self, b: ZZ): (ZZ,ZZ) = (self DIV b, self REM b)
+    opr DIVMOD(self, b: ZZ): (ZZ,ZZ) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.choose")
     opr BITAND(self, b: ZZ): ZZ =
@@ -3000,24 +3084,27 @@ __immutableFactory1[\T, nat b0, nat s0\]():ImmutableArray1[\T,b0,s0\] = do
   end
 
 __thrower[\T\](): T = throw ForbiddenException(CallerViolation)
+__same[\T\](x: T): T = x
 
-(* At each number type array1 gives a vector: a typecase over a witness of
-   its result type finds the type, as in additiveIdentity, and the vector
-   built at that type is returned through cast. *)
+(* At each number type array1 gives a vector.  A typecase over __same[\T\],
+   which is never called, finds the type: T -> T is a subtype of a clause's
+   arrow at T's own type alone.  No clause names the length s0, so one length
+   more makes no further instance of the clauses' types.  The vector built at
+   the type found is returned through cast. *)
 array1[\T, nat s0\]():Array1[\T,0,s0\] =
-    typecase __thrower[\Array1[\T,0,s0\]\] of
-        () -> Array1[\ZZ32,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ32,s0\]())
-        () -> Array1[\ZZ64,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ64,s0\]())
-        () -> Array1[\NN32,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN32,s0\]())
-        () -> Array1[\NN64,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN64,s0\]())
-        () -> Array1[\ZZ,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ,s0\]())
-        () -> Array1[\QQ,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\QQ,s0\]())
-        () -> Array1[\RR32,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR32,s0\]())
-        () -> Array1[\RR64,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\RR64,s0\]())
-        () -> Array1[\ZZ8,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ8,s0\]())
-        () -> Array1[\ZZ16,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\ZZ16,s0\]())
-        () -> Array1[\NN8,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN8,s0\]())
-        () -> Array1[\NN16,0,s0\] => cast[\Array1[\T,0,s0\]\](vector[\NN16,s0\]())
+    typecase __same[\T\] of
+        ZZ32 -> ZZ32 => cast[\Array1[\T,0,s0\]\](vector[\ZZ32,s0\]())
+        ZZ64 -> ZZ64 => cast[\Array1[\T,0,s0\]\](vector[\ZZ64,s0\]())
+        NN32 -> NN32 => cast[\Array1[\T,0,s0\]\](vector[\NN32,s0\]())
+        NN64 -> NN64 => cast[\Array1[\T,0,s0\]\](vector[\NN64,s0\]())
+        ZZ -> ZZ => cast[\Array1[\T,0,s0\]\](vector[\ZZ,s0\]())
+        QQ -> QQ => cast[\Array1[\T,0,s0\]\](vector[\QQ,s0\]())
+        RR32 -> RR32 => cast[\Array1[\T,0,s0\]\](vector[\RR32,s0\]())
+        RR64 -> RR64 => cast[\Array1[\T,0,s0\]\](vector[\RR64,s0\]())
+        ZZ8 -> ZZ8 => cast[\Array1[\T,0,s0\]\](vector[\ZZ8,s0\]())
+        ZZ16 -> ZZ16 => cast[\Array1[\T,0,s0\]\](vector[\ZZ16,s0\]())
+        NN8 -> NN8 => cast[\Array1[\T,0,s0\]\](vector[\NN8,s0\]())
+        NN16 -> NN16 => cast[\Array1[\T,0,s0\]\](vector[\NN16,s0\]())
         else => PrimitiveArray[\T,s0\]()
     end
 array1[\T, nat s0\](v:T):Array1[\T,0,s0\] = array1[\T,s0\]().fill(v)
@@ -3442,19 +3529,19 @@ __builtinFactory2[\T,nat b0,nat s0,nat b1,nat s1\]():Array2[\T,b0,s0,b1,s1\] =
 (* array2 is a factory for 0-based 2-D arrays. *)
 (* At each number type array2 gives a matrix, found as in array1. *)
 array2[\T, nat s0, nat s1\]():Array2[\T,0,s0,0,s1\] =
-    typecase __thrower[\Array2[\T,0,s0,0,s1\]\] of
-        () -> Array2[\ZZ32,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ32,s0,s1\]())
-        () -> Array2[\ZZ64,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ64,s0,s1\]())
-        () -> Array2[\NN32,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN32,s0,s1\]())
-        () -> Array2[\NN64,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN64,s0,s1\]())
-        () -> Array2[\ZZ,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ,s0,s1\]())
-        () -> Array2[\QQ,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\QQ,s0,s1\]())
-        () -> Array2[\RR32,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR32,s0,s1\]())
-        () -> Array2[\RR64,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR64,s0,s1\]())
-        () -> Array2[\ZZ8,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ8,s0,s1\]())
-        () -> Array2[\ZZ16,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ16,s0,s1\]())
-        () -> Array2[\NN8,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN8,s0,s1\]())
-        () -> Array2[\NN16,0,s0,0,s1\] => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN16,s0,s1\]())
+    typecase __same[\T\] of
+        ZZ32 -> ZZ32 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ32,s0,s1\]())
+        ZZ64 -> ZZ64 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ64,s0,s1\]())
+        NN32 -> NN32 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN32,s0,s1\]())
+        NN64 -> NN64 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN64,s0,s1\]())
+        ZZ -> ZZ => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ,s0,s1\]())
+        QQ -> QQ => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\QQ,s0,s1\]())
+        RR32 -> RR32 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR32,s0,s1\]())
+        RR64 -> RR64 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\RR64,s0,s1\]())
+        ZZ8 -> ZZ8 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ8,s0,s1\]())
+        ZZ16 -> ZZ16 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\ZZ16,s0,s1\]())
+        NN8 -> NN8 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN8,s0,s1\]())
+        NN16 -> NN16 => cast[\Array2[\T,0,s0,0,s1\]\](matrix[\NN16,s0,s1\]())
         else => __DefaultArray2[\T,0,s0,0,s1\]()
     end
 array2[\T, nat s0, nat s1\](v:T):Array2[\T,0,s0,0,s1\] =
@@ -3885,8 +3972,8 @@ trait DistributesOver[\E\] end
 
 (** The identity of + and of juxtaposition for the number type named by the
     static argument alone, with no element in hand: the typecase over a
-    %() -> T% witness, the witness of its result type, as %array1% takes
-    one of its own.  Each type is tested before its supertypes. **)
+    %() -> T% witness, the witness of its result type.  Each type is tested
+    before its supertypes. **)
 additiveIdentity[\T extends AdditiveGroup[\T\]\](): T =
     typecase __thrower[\T\] of
         () -> ZZ32 =>

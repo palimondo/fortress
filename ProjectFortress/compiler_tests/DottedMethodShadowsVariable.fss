@@ -1,0 +1,32 @@
+(* Inside a trait or object, a dotted method that it declares or inherits shadows a top-level variable of its name, and a field that the object declares shadows a dotted method that it inherits (basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+component DottedMethodShadowsVariable
+export Executable
+
+v: ZZ32 = 7
+f: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 100
+
+trait T
+  v(): ZZ32 = 1
+  f(x: ZZ32): ZZ32 = x + 1
+  inTrait(): ZZ32 = v() + f(3)
+end
+
+object Inherits extends T
+  inObject(): ZZ32 = v() + f(5)
+end
+
+object Hides extends T
+  hidden v: ZZ32 = 20
+  hidden f: ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x + 30
+  inObject(): ZZ32 = v + f(5)
+end
+
+run(): () = do
+    assert(Inherits.inTrait(), 5, "a trait's dotted methods beside top-level variables of their names")
+    assert(Inherits.inObject(), 7, "inherited dotted methods beside top-level variables of their names")
+    assert(Hides.inObject(), 55, "an object's hidden fields beside inherited dotted methods of their names")
+    assert(v + f(1), 108, "the top-level variables outside")
+    println("PASS")
+  end
+
+end

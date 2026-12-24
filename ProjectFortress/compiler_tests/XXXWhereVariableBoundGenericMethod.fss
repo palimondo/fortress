@@ -1,0 +1,18 @@
+(* A generic method that only the trait of a bound at a where-clause variable declares, called on a receiver typed by the bounded type variable, runs compiled. *)
+component XXXWhereVariableBoundGenericMethod
+export Executable
+
+trait X[\nat n\]
+  same[\A\](a: A): A = a
+end
+object O extends {X[\1\]} end
+object W[\U\](u: U) where [\nat n\]{U extends {X[\n\]}}
+  same(): String = u.same[\String\]("s")
+end
+
+run(): () = do
+  assert(W[\O\](O).same(), "s", "trait-parameters.tex, section \"Where Clauses\": an object's where clause introduces a where-clause variable")
+  println("PASS")
+end
+
+end

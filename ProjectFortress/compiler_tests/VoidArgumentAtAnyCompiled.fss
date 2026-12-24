@@ -1,0 +1,47 @@
+(* The void value as the argument at a parameter of type Any reaches the callee, compiled, at a function, a generic function, a function value and a dotted method, and through a function of no parameters' type; a declaration without parameters still takes the call, and a parameter of type (), a function's or an operator's, takes the value of a variable (types-vals-vars.tex, sections "Special Types" and "Arrow Types"). *)
+component VoidArgumentAtAnyCompiled
+export Executable
+
+show(x: Any): String =
+  typecase x of
+    () => "the void value"
+    else => "other"
+  end
+
+either(x: Any): String = "one value"
+either(): String = "no value"
+
+unitAt[\T\](): T = cast[\T\](())
+
+takesVoid(x: ()): String = "taken"
+opr VOIDLY(x: ()): String = "taken"
+
+thunk(f: () -> String): String = f()
+
+trait Shower
+  tell(x: Any): String
+end
+
+object Plain extends Shower
+  tell(x: Any): String = show(x)
+  own(x: Any): String = show(x)
+end
+
+run(): () = do
+  assert(show(()), "the void value", "at a function")
+  assert(show(), "the void value", "no argument at a function")
+  h: Any -> String = show
+  assert(h(()), "the void value", "at a function value")
+  s: Shower = Plain
+  assert(s.tell(()), "the void value", "at a trait's method")
+  assert(Plain.own(()), "the void value", "at an object's method")
+  assert(show(unitAt[\()\]()), "the void value", "at a generic function with a written static argument")
+  assert(either(()), "no value", "beside a declaration without parameters")
+  u: () = ()
+  assert("" || takesVoid(u), "taken", "a variable at a parameter of type (), the call an operand")
+  assert("" || (VOIDLY u), "taken", "a variable at an operator's parameter of type ()")
+  assert(thunk(show), "the void value", "a function over Any at the type of a function without parameters")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,42 @@
+(* A getter whose return type is not a supertype of its field's type is refused, at a field of an object's body, a hidden one too, at a constructor's parameter, a trait's abstract field and an object expression's field; so is a setter whose parameter type is not a subtype of its field's type, also where it is the return type of its getter (basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+component AccessorTypeNotFieldType
+export Executable
+
+object InBody
+  a: ZZ32 = 5
+  getter a(): String = "a"
+end
+
+object Hidden
+  hidden b: ZZ32 = 3
+  getter b(): String = "b"
+end
+
+object Parameter[\T extends Object\](c: T)
+  getter c(): String = "c"
+end
+
+trait Abstract
+  d: ZZ32
+  getter d(): String
+end
+
+inExpression(): Object = object
+    e: ZZ32 = 1
+    getter e(): String = "e"
+  end
+
+object SetterOnly
+  hidden var g: ZZ32 = 0
+  setter g(x: String): () = ()
+end
+
+object SetterOfGetterType
+  h: ZZ32 := 0
+  getter h(): Any = h
+  setter h(x: Any): () = ()
+end
+
+run(): () = println(InBody.a)
+
+end

@@ -1,4 +1,4 @@
-(* ZZ's zero and one getters answer ZZ values, whose bodies are expressions of numerals alone at the return type ZZ. *)
+(* ZZ's zero and one getters answer ZZ values, whose bodies are expressions of numerals alone at the return type ZZ; and a generic function reads both getters, and the getters of Object, on a value of its type parameter at a number type. *)
 component ZZOneGetterWalk
 export Executable
 
@@ -7,11 +7,24 @@ isZZ(x: Any): Boolean = typecase x of
     else => false
   end
 
+neutral[\T extends { Number, MultiplicativeRing[\T\] }\](v: T, name: String): () = do
+  assert(v.zero + v, v, name || ": v.zero + v in a generic body")
+  assert(v.one v, v, name || ": v.one v in a generic body")
+end
+kindName[\T extends Object\](v: T): String = v.ilkName
+
 run():() = do
   z = big(5)
   assert(isZZ(z.zero), "ZZ's zero is a ZZ")
   assert(isZZ(z.one), "ZZ's one is a ZZ")
   assert((z.one LSHIFT 40) = (big(1) LSHIFT 40), "ZZ's one shifted left by 40 is 2^40")
+  neutral(z, "ZZ")
+  i: ZZ32 = 5
+  neutral(i, "ZZ32")
+  neutral(2.5, "RR64")
+  q: QQ = 3/2
+  neutral(q, "QQ")
+  assert(kindName(i), "ZZ32", "v.ilkName in a generic body")
 end
 
 end

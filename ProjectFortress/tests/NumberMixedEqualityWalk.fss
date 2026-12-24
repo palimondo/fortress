@@ -1,7 +1,54 @@
 component NumberMixedEqualityWalk
 export Executable
 
-(*) Two numbers of different types compare by = at the narrowest type that both convert into, in either order, and where no type takes both by a written conversion into RR64.
+(*) Two numbers of different types compare by = at the narrowest type that both convert into, in either order, and where no type takes both by their exact values. A number typed Any, Number or a type parameter compares by its value too.
+
+isThree[\T\](a: T): Boolean = a = 3
+
+euclid[\I extends Integral[\I\]\](a: I, b: I): I = if b = 0 then a else euclid(b, a REM b) end
+
+(*) A number that a type parameter holds, = the numeral 7 and = a ZZ32, each in both orders, and =/=.
+free[\T\](a: T, i: ZZ32): String = "" (a = 7) " " (7 = a) " " (a = i) " " (i = a) " " (a =/= i)
+number[\T extends Number\](a: T, i: ZZ32): String = "" (a = 7) " " (7 = a) " " (a = i) " " (i = a) " " (a =/= i)
+integral[\I extends Integral[\I\]\](a: I, i: ZZ32): String = "" (a = 7) " " (7 = a) " " (a = i) " " (i = a) " " (a =/= i)
+
+genericEuclid(): () = do
+    g12: ZZ = 12; g18: ZZ = 18; g6: ZZ = 6
+    l12: ZZ64 = 12; l18: ZZ64 = 18; l6: ZZ64 = 6
+    i12: ZZ32 = 12; i18: ZZ32 = 18; i6: ZZ32 = 6
+    assert(euclid(g12, g18), g6, "the generic Euclid at ZZ")
+    assert(euclid(l12, l18), l6, "the generic Euclid at ZZ64")
+    assert(euclid(i12, i18), i6, "the generic Euclid at ZZ32")
+  end
+
+heldByTypeParameter(): () = do
+    i: ZZ32 = 7
+    same = "true true true true false"
+    other = "false false false false true"
+    l: ZZ64 = 7; g: ZZ = 7; q: QQ = 7; r: RR64 = 7.0; f: RR32 = 7.0; u: NN32 = 7; w: NN64 = 7; b: ZZ8 = 7
+    l8: ZZ64 = 8; g8: ZZ = 8; q8: QQ = 15/2; r8: RR64 = 7.5; f8: RR32 = 7.5; i8: ZZ32 = 8; u8: NN32 = 8
+    assert(free(l, i), same, "a ZZ64 typed by an unbounded parameter")
+    assert(free(g, i), same, "a ZZ typed by an unbounded parameter")
+    assert(free(q, i), same, "a QQ typed by an unbounded parameter")
+    assert(free(r, i), same, "an RR64 typed by an unbounded parameter")
+    assert(free(f, i), same, "an RR32 typed by an unbounded parameter")
+    assert(free(i, i), same, "a ZZ32 typed by an unbounded parameter")
+    assert(free(l8, i) free(g8, i) free(q8, i) free(r8, i) free(f8, i) free(i8, i), other other other other other other, "of other values, typed by an unbounded parameter")
+    assert(number(l, i), same, "a ZZ64 typed by a parameter under Number")
+    assert(number(g, i), same, "a ZZ typed by a parameter under Number")
+    assert(number(q, i), same, "a QQ typed by a parameter under Number")
+    assert(number(r, i), same, "an RR64 typed by a parameter under Number")
+    assert(number(f, i), same, "an RR32 typed by a parameter under Number")
+    assert(number(i, i), same, "a ZZ32 typed by a parameter under Number")
+    assert(number(l8, i) number(g8, i) number(q8, i) number(r8, i) number(f8, i) number(i8, i), other other other other other other, "of other values, typed by a parameter under Number")
+    assert(integral(l, i), same, "a ZZ64 typed by a parameter under Integral")
+    assert(integral(g, i), same, "a ZZ typed by a parameter under Integral")
+    assert(integral(u, i), same, "an NN32 typed by a parameter under Integral")
+    assert(integral(w, i), same, "an NN64 typed by a parameter under Integral")
+    assert(integral(i, i), same, "a ZZ32 typed by a parameter under Integral")
+    assert(integral(b, i), same, "a ZZ8 typed by a parameter under Integral")
+    assert(integral(l8, i) integral(g8, i) integral(u8, i) integral(i8, i), other other other other, "of other values, typed by a parameter under Integral")
+  end
 
 run(): () = do
     i0: ZZ32 = 0
@@ -144,7 +191,62 @@ run(): () = do
     deny(i3 = f4 OR f4 = i3 OR i3 =/= f3, "ZZ32 and RR32 of other values, and =/=")
     assert(l3 = w3 AND w3 = l3, "ZZ64 and NN64 of one value meet at ZZ")
     deny(l3 = w4 OR w4 = l3 OR l3 =/= w3, "ZZ64 and NN64 of other values, and =/=")
+    (*) no type takes both
+    assert(l3 = r3 AND r3 = l3, "ZZ64 and RR64 of one value")
+    deny(l3 = r4 OR r4 = l3 OR l3 =/= r3, "ZZ64 and RR64 of other values, and =/=")
+    assert(l3 = f3 AND f3 = l3, "ZZ64 and RR32 of one value")
+    deny(l3 = f4 OR f4 = l3 OR l3 =/= f3, "ZZ64 and RR32 of other values, and =/=")
+    assert(u3 = r3 AND r3 = u3, "NN32 and RR64 of one value")
+    deny(u3 = r4 OR r4 = u3 OR u3 =/= r3, "NN32 and RR64 of other values, and =/=")
+    assert(u3 = f3 AND f3 = u3, "NN32 and RR32 of one value")
+    deny(u3 = f4 OR f4 = u3 OR u3 =/= f3, "NN32 and RR32 of other values, and =/=")
+    assert(w3 = r3 AND r3 = w3, "NN64 and RR64 of one value")
+    deny(w3 = r4 OR r4 = w3 OR w3 =/= r3, "NN64 and RR64 of other values, and =/=")
+    assert(w3 = f3 AND f3 = w3, "NN64 and RR32 of one value")
+    deny(w3 = f4 OR f4 = w3 OR w3 =/= f3, "NN64 and RR32 of other values, and =/=")
+    assert(g3 = r3 AND r3 = g3, "ZZ and RR64 of one value")
+    deny(g3 = r4 OR r4 = g3 OR g3 =/= r3, "ZZ and RR64 of other values, and =/=")
+    assert(g3 = f3 AND f3 = g3, "ZZ and RR32 of one value")
+    deny(g3 = f4 OR f4 = g3 OR g3 =/= f3, "ZZ and RR32 of other values, and =/=")
+    assert(q3 = r3 AND r3 = q3, "QQ and RR64 of one value")
+    deny(q3 = r4 OR r4 = q3 OR q3 =/= r3, "QQ and RR64 of other values, and =/=")
+    assert(q3 = f3 AND f3 = q3, "QQ and RR32 of one value")
+    deny(q3 = f4 OR f4 = q3 OR q3 =/= f3, "QQ and RR32 of other values, and =/=")
+    beyond: ZZ64 = 9007199254740993
+    nearest: RR64 = 9007199254740992.0
+    deny(beyond = nearest, "a ZZ64 that no RR64 holds, and the RR64 nearest to it")
+    assert((beyond - 1) = nearest, "the ZZ64 that this RR64 holds")
+    assert(beyond.asRR64 = nearest, "the written conversion rounds")
+    tenth: QQ = 1/10
+    nearTenth: RR64 = 0.1
+    deny(tenth = nearTenth, "1/10 is no RR64")
+    infinite: RR64 = 1.0/0.0
+    zeroBelow: RR64 = -0.0
+    deny(l0 = nan OR g0 = nan OR l0 = infinite OR infinite = q0, "a NaN and an infinity equal no finite number of an exact type")
+    assert(l0 = zeroBelow, "the zero of either sign has the value 0")
+    above: QQ = 1/0
+    below: QQ = -5/0
+    assert(above = infinite AND infinite = above AND below = -infinite, "an infinity of QQ and the RR64 infinity of its sign")
+    deny(above = -infinite OR below = infinite OR above = nearTenth, "infinities of unlike signs, and an infinity beside a finite number")
+    undefined: QQ = 0/0
+    deny(undefined = nan OR nan = undefined, "0/0 and a NaN")
+    (*) a number whose static type gives it no conversion
+    anyL: Any = l3
+    anyR: Any = r3
+    numberU: Number = u3
+    assert(anyL = i3 AND i3 = anyL AND anyL = 3, "a ZZ64 typed Any and a ZZ32")
+    assert(anyL = r3 AND anyL = anyR AND anyR = 3.0, "a ZZ64 typed Any and an RR64")
+    assert(numberU = i3 AND numberU = l3 AND numberU = 3 AND numberU = f3, "an NN32 typed Number")
+    deny(anyL = i4 OR anyL = r4 OR anyL =/= i3 OR numberU = i4, "of other values, and =/=")
+    assert(isThree(l3) AND isThree(i3) AND isThree(r3), "a ZZ64, a ZZ32 and an RR64 typed by a type parameter, and a numeral")
+    deny(isThree(l4) OR isThree(r4), "of other values")
+    deny(anyL = "3", "a number and a string")
+    anyNan: Any = nan
+    deny(anyNan = anyNan, "a NaN typed Any")
+    genericEuclid()
+    heldByTypeParameter()
     (*) in tuples, and at the library's assert
+    assert((l3, i3) = (r3, i3), "a pair whose elements have no common type")
     assert((l3, i3) = (i3, l3), "pairs meet element by element")
     assert((l3, i3, r3) = (i3, r3, i3), "triples meet element by element")
     deny((l3, i3) =/= (i3, l3), "=/= of two pairs")

@@ -1,0 +1,17 @@
+(* Two objects that take the operator of one trait's operator parameter at one instance each answer it, compiled: each inherits the trait's method under the operator's name (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
+component XXXOprParamTwoObjectsOneInstance
+export Executable
+
+trait Baz[\opr OP\]
+  opr OP(self, y: ZZ32): ZZ32 = y
+end
+object One extends Baz[\OCIRC\] end
+object Two extends Baz[\OCIRC\] end
+
+run(): () = do
+  assert(One OCIRC 5, 5, "One OCIRC 5")
+  assert(Two OCIRC 6, 6, "Two OCIRC 6")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,4 @@
+# Compiled, the bridge from the overridden method of two parameters calls the override of one, and an object's own narrower method of two parameters is passed over after REACHED.
+tests=XXXOverrideAnyBesideOwnNarrower
+run
+run_out_contains=REACHED

@@ -1,0 +1,9 @@
+(* A component that lacks a declaration of each of two exported apis, declares a variable of the first at another type, and satisfies a trait of both by one: the errors on an api name its own declarations alone, and the third api, which the component satisfies, has none (components/source-code.tex, subsection "Export Statements"). *)
+component ExportErrorsOfEachApi
+export { ExportErrorsOfEachApiA, ExportErrorsOfEachApiB, ExportErrorsOfEachApiC }
+
+trait Held end
+level: String = "3"
+kept(x: ZZ32): ZZ32 = x
+
+end

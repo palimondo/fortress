@@ -1,0 +1,3 @@
+# Compiled against the one library, the instance of a type at a pair that holds a numeral beside a value: the program links.
+tests=XXXOneLibraryPairWithNumeralInstance
+link

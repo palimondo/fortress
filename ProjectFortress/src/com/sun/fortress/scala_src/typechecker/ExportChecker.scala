@@ -20,7 +20,6 @@ import edu.rice.cs.plt.tuple.{Option => JavaOption}
 import com.sun.fortress.compiler.GlobalEnvironment
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.ComponentIndex
-import com.sun.fortress.compiler.index.ParametricOperator
 import com.sun.fortress.compiler.index.{Constructor => JavaConstructor}
 import com.sun.fortress.compiler.index.{DeclaredFunction => JavaDeclaredFunction}
 import com.sun.fortress.compiler.index.{DeclaredMethod => JavaDeclaredMethod}
@@ -75,10 +74,11 @@ import com.sun.fortress.useful.HasAt
  *     DimArg
  *     UnitArg
  *
- * A trait's or object's own where clause is compared, its type aliases by
- * their text as every alias is; the where clauses of a function's or a
- * method's header and of an extends clause's entry, contracts, and default
- * expressions are ignored for now.
+ * The where clause of a trait's or object's header, of an entry of its extends
+ * clause, of a function's and of a method's is compared.  A type alias that a
+ * trait's or object's own declares is compared by its text, as every alias is;
+ * one that any other declares is not, since TypeAliasExpander has dropped it.
+ * Contracts and default expressions are ignored for now.
  */
 
 /* From the spec:
@@ -98,15 +98,13 @@ object ExportChecker {
     val overloadingChecker = new OverloadingChecker(component, globalEnv)
     val errors = new ArrayList[StaticError]()
     val componentName = component.ast.getName
-    var missingDecls  = List[ASTNode]()
-    var multipleDecls = List[(String,String)]()
-    var wrongDecls  = List[(ASTNode,String)]()
-    var declaredVariables           = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredFunctions           = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredParametricOperators = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredTypeConses          = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredDimensions          = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredUnits               = Map[IdOrOpOrAnonymousName,APIName]()
+    /* The declarations of the exported APIs that each definition of the component
+     * satisfies: a function, of which several can have one name, by itself; any other
+     * definition by its kind and name.  A declaration is known by its place, and stands
+     * with the API that it was first seen in: an API that comprises others holds theirs,
+     * so one declaration can be met in several exported APIs.
+     */
+    var satisfied = Map[Any,List[(APIName,Span)]]()
     /* From the spec:
      * "A component must provide a declaration, or a set of declarations,
      *  that satisfies every top-level declaration in any API
@@ -115,98 +113,54 @@ object ExportChecker {
      *  satisfying any exported declaration (i.e., a declaration of
      *  any exported API)."
      */
-    var exports = List[APIName]()
-    for ( e <- toSet(component.exports) ) exports = e :: exports
-    for ( e <- exports.sortWith((a1,a2) => (a1.getText compareTo a2.getText) < 0) ) {
+    // An API is exported with the APIs that it comprises (ExportExpander), and with
+    // theirs.  The APIs that comprise others come last, so that an error names the API
+    // that declares a declaration, and not one that holds it.
+    def withConstituents(e: APIName): Set[APIName] =
+      toSet(globalEnv.api(e).comprises).flatMap(withConstituents) + e
+    val (whole, simple) =
+      toSet(component.exports).flatMap(withConstituents).toList.
+        sortWith((a1,a2) => (a1.getText compareTo a2.getText) < 0).
+        partition(e => ! globalEnv.api(e).comprises.isEmpty)
+    val exported = simple ::: whole
+    /* The component's functions of a name that can satisfy an exported declaration. */
+    def candidates(name: IdOrOpOrAnonymousName): Set[FnDecl] =
+      satisfyingFunctions(overloadingChecker, toSet(component.functions.matchFirst(name)),
+                          exported.flatMap(e => declaredFunctions(toSet(globalEnv.api(e).functions.matchFirst(name)))))
+    for ( e <- exported ) {
       // We are assured at this point that all exported API names refer to an
       // API in the globalEnv
       val api = globalEnv.api(e)
       val apiName = api.ast.getName
+      var missingDecls  = List[ASTNode]()
+      var multipleDecls = List[(String,String)]()
+      var wrongDecls  = List[(ASTNode,String)]()
 
-      /* Multiple APIs exported by a single component cannot include
-       * declarations with the same name and kind.
+      /* The component's definition satisfies here, this API's declaration of name.  From
+       * the team's note in the spec (components/intro.tex, "Declaration exported by multiple
+       * APIs"): "A definition in a component must not match more than one declaration in
+       * exported APIs."
        */
-      val apiVariables = toSet(api.variables.keySet)
-      for ( v <- apiVariables ) {
-        if ( declaredVariables.keySet.contains(v) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredVariables.get(v).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredVariables.get(v).get))))
-            multipleDecls = (declaredVariables.get(v).get + "." + v,
-                             apiName + "." + v) :: multipleDecls
-          else {
-            val kv = (v, apiName)
-            declaredVariables = declaredVariables + kv
-          }
-      }
-      for ( f <- toSet(api.functions.firstSet) ) {
-        if ( declaredFunctions.keySet.contains(f) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredFunctions.get(f).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredFunctions.get(f).get))))
-            multipleDecls = (declaredFunctions.get(f).get + "." + f,
-                             apiName + "." + f) :: multipleDecls
-          else {
-            val kv = (f, apiName)
-            declaredFunctions = declaredFunctions + kv
-          }
-      }
-      for ( o <- toSet(api.parametricOperators) ) {
-        val name = o.name
-        if ( declaredParametricOperators.keySet.contains(name) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredParametricOperators.get(name).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredParametricOperators.get(name).get))))
-            multipleDecls = (declaredParametricOperators.get(name).get + "." +
-                             name, apiName + "." + name) :: multipleDecls
-          else {
-            val kv = (name, apiName)
-            declaredParametricOperators = declaredParametricOperators + kv
-          }
-      }
-      for ( t <- toSet(api.typeConses.keySet) ) {
-        if ( declaredTypeConses.keySet.contains(t) ) {
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredTypeConses.get(t).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredTypeConses.get(t).get))))
-            multipleDecls = (declaredTypeConses.get(t).get + "." + t,
-                             apiName + "." + t) :: multipleDecls
-          }
-        else {
-          val kv = (t, apiName)
-          declaredTypeConses = declaredTypeConses + kv
+      def satisfies(definition: Any, name: IdOrOpOrAnonymousName, here: ASTNode): Unit = {
+        val known = satisfied.getOrElse(definition, Nil)
+        val place = NodeUtil.getSpan(here)
+        if ( ! known.exists(_._2 == place) ) {
+          for ( (first, _) <- known.headOption )
+            multipleDecls = (first + "." + name, apiName + "." + name) :: multipleDecls
+          satisfied = satisfied + ((definition, known ::: List((apiName, place))))
         }
       }
-      for ( d <- toSet(api.dimensions.keySet) ) {
-        if ( declaredDimensions.keySet.contains(d) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredDimensions.get(d).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredDimensions.get(d).get))))
-            multipleDecls = (declaredDimensions.get(d).get + "." + d,
-                             apiName + "." + d) :: multipleDecls
-          else {
-            val kv = (d, apiName)
-            declaredDimensions = declaredDimensions + kv
-          }
-      }
-      for ( u <- toSet(api.units.keySet) ) {
-        if ( declaredUnits.keySet.contains(u) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredUnits.get(u).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredUnits.get(u).get))))
-            multipleDecls = (declaredUnits.get(u).get + "." + u,
-                             apiName + "." + u) :: multipleDecls
-          else {
-            val kv = (u, apiName)
-            declaredUnits = declaredUnits + kv
-          }
-      }
+
+      // A trait's or an object's opr parameters are its own, whatever their names.  The
+      // component's type aliases are dropped by now (TypeAliasExpander).
+      for ( t <- toSet(api.typeConses.keySet) ;
+            if component.typeConses.containsKey(t) ||
+               ! NodeUtil.isTraitOrObject(api.typeConses.get(t)) )
+        satisfies(("type", t), t, api.typeConses.get(t).ast.asInstanceOf[ASTNode])
+      for ( d <- toSet(api.dimensions.keySet) )
+        satisfies(("dimension", d), d, api.dimensions.get(d).ast)
+      for ( u <- toSet(api.units.keySet) )
+        satisfies(("unit", u), u, api.units.get(u).ast)
 
       /* From the spec:
        * "A top-level variable declaration declaring a single variable
@@ -220,12 +174,13 @@ object ExportChecker {
        *  the exported and satisfying declarations."
        */
       val vsInComp = component.variables.keySet
-      for ( v <- apiVariables ) {
+      for ( v <- toSet(api.variables.keySet) ) {
         // v should be in this component
         if ( vsInComp.contains(v) ) {
           (api.variables.get(v), component.variables.get(v)) match {
             case (SDeclaredVariable(lvalueInAPI),
                   SDeclaredVariable(lvalueInComp)) =>
+              satisfies(("variable", v), v, lvalueInAPI)
               val ltopt = NodeUtil.optTypeOrPatternToType(lvalueInAPI.getIdType)
               val rtopt = NodeUtil.optTypeOrPatternToType(lvalueInComp.getIdType)
               // should be with the same type and the same mutability
@@ -251,11 +206,12 @@ object ExportChecker {
               if ( lvalue.getIdType.unwrap.isInstanceOf[ArrowType] &&
                    component.functions.firstSet.contains(v) ) {
                 // no overloading for abstract function declarations for now
-                val overloadingInComp =
-                  overloadingChecker.coverOverloading(toSet(component.functions.matchFirst(v)))
-                if ( ! existsMatching(lvalue, overloadingInComp) ) {
-                  TypeError.b2(overloadingInComp, v);
-                  missingDecls = lvalue :: missingDecls
+                val overloadingInComp = candidates(v)
+                matching(lvalue, overloadingInComp) match {
+                  case Some(f) => satisfies(f, v, lvalue)
+                  case None =>
+                    TypeError.b2(overloadingInComp, v);
+                    missingDecls = lvalue :: missingDecls
                 }
               } else {
                 TypeError.b2(vsInComp, v);
@@ -282,16 +238,19 @@ object ExportChecker {
           val overloadingInAPI =
             uncoveredDeclarations(overloadingChecker, toSet(fnsInAPI.matchFirst(f)))
           val compFns = toSet(fnsInComp.matchFirst(f))
-          val overloadingInComp =
-            uncoveredDeclarations(overloadingChecker, compFns)
+          val overloadingInComp = candidates(f)
 // 	  if (f.isInstanceOf[IdOrOp] && f.asInstanceOf[IdOrOp].getText.contains("println")) {
 // 	        System.out.println("API overloadingInAPI:\n" + overloadingInAPI)
 // 		System.out.println("Component overloading:\n" + overloadingInComp)
 // 		System.out.println(fnsInComp.firstSet)
 // 		System.out.println(fnsInComp)
 //           }     
+          // A function satisfies its declaration also where a wider one of its name covers both.
+          for ( g <- declaredFunctions(toSet(fnsInAPI.matchFirst(f))) ;
+                d <- matching(g, declaredFunctions(compFns)) )
+            satisfies(d, f, g)
           for ( g <- overloadingInAPI ) {
-            if ( ! existsMatching(g, overloadingInComp) ) {
+            if ( matching(g, overloadingInComp).isEmpty ) {
               // This junk is all here because Scala does not play nice with
               // the Eclipse debugger.  Since the bug is a Heisenbug, the
               // offending code is repeated several times to give multiple
@@ -477,23 +436,17 @@ object ExportChecker {
     errors
   }
   
-  private def existsMatching(g: FnDecl, set: Set[FnDecl]): Boolean = {
-    for ( f <- set ) {
-      if ( equalFnHeaders(g.getHeader, f.getHeader, false) )
-        return true
-    }
-    false
-  }
+  /* The function of set that satisfies the function g of an API, if any. */
+  private def matching(g: FnDecl, set: Set[FnDecl]): Option[FnDecl] =
+    set.find(f => equalFnHeaders(g.getHeader, f.getHeader, false))
 
-  // Invariant: The first argument g has an arrow type.
-  private def existsMatching(g: LValue, set: Set[FnDecl]): Boolean = {
+  /* The function of set that satisfies the variable g of an API, if any.
+   * Invariant: The first argument g has an arrow type.
+   */
+  private def matching(g: LValue, set: Set[FnDecl]): Option[FnDecl] = {
     val arrow = g.getIdType.unwrap.asInstanceOf[ArrowType]
-    for ( f <- set ) {
-      if ( equalTypes(arrow.getDomain, NodeUtil.getParamType(f)) &&
-           equalTypes(arrow.getRange, f.getHeader.getReturnType.unwrap) )
-        return true
-    }
-    false
+    set.find(f => equalTypes(arrow.getDomain, NodeUtil.getParamType(f)) &&
+                  equalTypes(arrow.getRange, f.getHeader.getReturnType.unwrap))
   }
 
   private def getMessage(n: ASTNode) =
@@ -846,7 +799,28 @@ object ExportChecker {
    */
   private def uncoveredDeclarations(checker: OverloadingChecker,
                                     fns: Set[JavaFunction]): Set[FnDecl] =
-    uncoveredIn(checker.globalOracle, checker.typeAnalyzer, fns).collect { case SDeclaredFunction(fd) => fd }
+    declaredFunctions(uncoveredIn(checker.globalOracle, checker.typeAnalyzer, fns))
+
+  private def declaredFunctions(fns: Set[JavaFunction]): Set[FnDecl] =
+    fns.collect { case SDeclaredFunction(fd) => fd }
+
+  /* The declared functions of fns, the component's of one name, that can satisfy a
+   * declaration of exported, the exported APIs' of that name: all but those that a
+   * function covers which no exported API declares, since from the spec
+   * (source-code.tex, "Export Statements"), "Given a set of overloaded declarations,
+   * it is not permitted to export some of them and not others."
+   */
+  private def satisfyingFunctions(checker: OverloadingChecker, fns: Set[JavaFunction],
+                                  exported: List[FnDecl]): Set[FnDecl] = {
+    val unexported = fns.filter {
+      case SDeclaredFunction(fd) => ! exported.exists(g => equalFnHeaders(g.getHeader, fd.getHeader, false))
+      case _ => true
+    }
+    fns.collect {
+      case f@SDeclaredFunction(fd)
+        if ! unexported.exists(g => f != g && coveredBy(checker.globalOracle, checker.typeAnalyzer, f, g)) => fd
+    }
+  }
 
   /* The cover: g, another function of f's name, covers f where g's parameter
    * type is strictly wider than f's and g's return type lies below f's, as
@@ -935,7 +909,12 @@ object ExportChecker {
       case _ => false
     }
 
-  /* Returns true if two FnHeaders are same. */
+  /* Returns true if two FnHeaders are same.  The constraints of a where clause
+   * can stand in another order, but for an abstract method of an API, which
+   * asks for the same header: from the spec (source-code.tex, "Export
+   * Statements"), any other function or method is satisfied by its parameter
+   * types, which the constraints limit alike in any order.
+   */
   private def equalFnHeaders(left: FnHeader, right: FnHeader,
                              ignoreAbstract: Boolean): Boolean = (left, right) match {
       case (SFnHeader(sparamsL, modsL, nameL, whereL, throwsL, contractL,
@@ -947,6 +926,7 @@ object ExportChecker {
           ( if (ignoreAbstract)
               modsL.remove(Modifiers.Abstract).equals(modsR.remove(Modifiers.Abstract))
             else modsL.equals(modsR) ) &&
+        equalOptWhereClauses(whereL, whereR, modsL.isAbstract) &&
         equalOptListTypes(throwsL, throwsR) &&
         equalListParams(paramsL, paramsR) && equalOptTypes(retTyL, retTyR))
   }
@@ -1061,7 +1041,7 @@ object ExportChecker {
           cause = addMessage(cause, "different modifiers")
         if ( ! equalOptListTypes(throwsL, throwsR) )
           cause = addMessage(cause, "different throws clauses")
-        if ( ! equalOptWhereClauses(whereL, whereR) )
+        if ( ! equalOptWhereClauses(whereL, whereR, true) )
           cause = addMessage(cause, "different where clauses")
         if ( ! equalListTraitTypeWheres(extendsL, extendsR) )
           cause = addMessage(cause, "different extends clauses")
@@ -1076,12 +1056,14 @@ object ExportChecker {
         (cause.equals(""), cause)
     }
 
-  /* Returns true if two optional where clauses are same: their bindings and their
-   * constraints, in order, each compared as the rest of a header is, and a type
-   * alias of the clause as every type alias is, by its scanned text.
+  /* Returns true if two optional where clauses are same: their bindings, in order,
+   * and their constraints, in order where ordered says so, each compared as the rest
+   * of a header is, and a type alias of the clause as every type alias is, by its
+   * scanned text.
    */
   private def equalOptWhereClauses(left: Option[WhereClause],
-                                   right: Option[WhereClause]): Boolean =
+                                   right: Option[WhereClause],
+                                   ordered: Boolean): Boolean =
     (left, right) match {
       case (None, None) => true
       case (Some(SWhereClause(_, bindingsL, constraintsL)),
@@ -1089,7 +1071,10 @@ object ExportChecker {
         bindingsL.length == bindingsR.length &&
         (bindingsL, bindingsR).zipped.forall((l, r) => equalWhereBindings(l, r)) &&
         constraintsL.length == constraintsR.length &&
-        (constraintsL, constraintsR).zipped.forall((l, r) => equalWhereConstraints(l, r))
+        ( if (ordered)
+            (constraintsL, constraintsR).zipped.forall((l, r) => equalWhereConstraints(l, r))
+          else constraintsL.forall(l => constraintsR.exists(r => equalWhereConstraints(l, r))) &&
+               constraintsR.forall(r => constraintsL.exists(l => equalWhereConstraints(l, r))) )
       case _ => false
     }
 
@@ -1135,7 +1120,7 @@ object ExportChecker {
     (inAPI, inComp) match {
       case (STraitTypeWhere(_, typeL, whereL),
             STraitTypeWhere(_, typeR, whereR)) =>
-        equalTypes(typeL, typeR)
+        equalTypes(typeL, typeR) && equalOptWhereClauses(whereL, whereR, true)
     }
 
   /* Returns true if two comprises clauses are "same" in the presence of "..." */
@@ -1234,7 +1219,8 @@ object ExportChecker {
   /* Returns true if a member declared abstract in the API has the header of a
    * member of the component, the abstract modifier aside.  An abstract getter
    * is also declared by a field of its name and type that is neither hidden
-   * nor private: from the spec (traits.tex, "Abstract Field Declarations"),
+   * nor private, where the getter has no where clause, which no field states:
+   * from the spec (traits.tex, "Abstract Field Declarations"),
    * "Traits may also include abstract field declarations that are implicit
    *  declarations of abstract getter methods."
    */
@@ -1242,7 +1228,7 @@ object ExportChecker {
     (inAPI, inComp) match {
       case (SFnDecl(_,headerL,_,_,_), SFnDecl(_,headerR,_,_,_)) =>
         equalFnHeaders(headerL, headerR, true)
-      case (SFnDecl(_, SFnHeader(sparamsL, modsL, nameL, _, throwsL, _,
+      case (SFnDecl(_, SFnHeader(sparamsL, modsL, nameL, None, throwsL, _,
                                  paramsL, Some(retTyL@SType(_))), _, _, _),
             SVarDecl(_, List(SLValue(_, nameR, modsR, Some(tyR@SType(_)), _)), _)) =>
         modsL.remove(Modifiers.Abstract).equals(Modifiers.Getter) &&
@@ -1283,12 +1269,12 @@ object ExportChecker {
     lv.getMods.isSettable || lv.getMods.isVar
 
   /* Returns true if a member is a getter of the field's name and type, with
-   * no static or value parameters.
+   * no static or value parameters and no where clause.
    */
   private def isGetterFor(lv: LValue, inComp: Decl): Boolean =
     (lv, inComp) match {
       case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
-            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, _, throwsR, _,
+            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, None, throwsR, _,
                                  paramsR, Some(retTyR@SType(_))), _, _, _)) =>
         modsR.remove(Modifiers.Abstract).equals(Modifiers.Getter) &&
         sparamsR.isEmpty && paramsR.isEmpty && throwsR.forall(_.isEmpty) &&
@@ -1297,12 +1283,12 @@ object ExportChecker {
     }
 
   /* Returns true if a member is a setter of the field's name, with no static
-   * parameters and one value parameter of the field's type.
+   * parameters, no where clause and one value parameter of the field's type.
    */
   private def isSetterFor(lv: LValue, inComp: Decl): Boolean =
     (lv, inComp) match {
       case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
-            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, _, throwsR, _,
+            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, None, throwsR, _,
                                  List(SParam(_, _, _, Some(tyR@SType(_)), None, None)),
                                  retTyR), _, _, _)) =>
         modsR.remove(Modifiers.Abstract).equals(Modifiers.Setter) &&

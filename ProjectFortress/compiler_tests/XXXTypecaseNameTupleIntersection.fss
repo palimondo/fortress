@@ -1,0 +1,21 @@
+(* A tuple can hold the variable of a typecase clause whose type is not below the selector's, as a value of two traits at the one that the selector's type is not (typecase.tex, section "Typecase Expressions"). *)
+component XXXTypecaseNameTupleIntersection
+export Executable
+
+trait Named end
+trait Marked end
+object Both extends {Named, Marked} end
+
+four(a: Named): ZZ32 =
+  typecase a of
+    m: Marked => do p = (m, 4); (q, n) = p; n end
+    else => 0
+  end
+
+run(): () = do
+  println("REACHED")
+  assert(four(Both), 4, "a tuple of a clause's variable at a trait beside the selector's")
+  println("PASS")
+end
+
+end

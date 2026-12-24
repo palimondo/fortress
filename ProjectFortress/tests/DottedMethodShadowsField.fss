@@ -1,0 +1,52 @@
+component DottedMethodShadowsField
+export Executable
+
+(* Inside an object expression, a dotted method that it declares or inherits shadows a field of its name of the trait or object around it and a parameter of the function around it, and an object expression's own field shadows them all (basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+
+trait U
+  i(): ZZ32 = 43
+  h(): ZZ32
+end
+
+trait T
+  v: ZZ32
+  i: ZZ32
+  own(): U = object extends U
+      v(): ZZ32 = 42
+      h(): ZZ32 = v()
+    end
+  inherited(): U = object extends U
+      h(): ZZ32 = i()
+    end
+  field(): U = object extends U
+      hidden v: ZZ32 = 9
+      h(): ZZ32 = v + i()
+    end
+end
+
+object O(v: ZZ32, i: ZZ32) extends T
+  inObject(): U = object extends U
+      v(x: ZZ32): ZZ32 = x + 1
+      h(): ZZ32 = v(50) + i()
+    end
+  outer(): U = object extends U
+      h(): ZZ32 = v
+    end
+end
+
+inFunction(q: ZZ32): U = object extends U
+    q(): ZZ32 = 60
+    h(): ZZ32 = q()
+  end
+
+run(): () = do
+  o = O(1, 2)
+  assert(o.own().h(), 42, "a method of the object expression beside the trait's field")
+  assert(o.inherited().h(), 43, "an inherited method beside the trait's field")
+  assert(o.field().h(), 52, "a field of the object expression beside the trait's field")
+  assert(o.inObject().h(), 94, "methods beside the object's fields")
+  assert(o.outer().h(), 1, "the object's field, which no method shadows")
+  assert(inFunction(3).h(), 60, "a method beside the function's parameter")
+end
+
+end

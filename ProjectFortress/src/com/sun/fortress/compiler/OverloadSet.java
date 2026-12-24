@@ -83,6 +83,7 @@ import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
+import com.sun.fortress.scala_src.overloading.MemberOracle;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
@@ -2695,13 +2696,13 @@ members.get(0) + "\n" +
                 final APIName apiname, IdOrOpOrAnonymousName name,
                 TypeAnalyzer ta, Set<Functional> defs, OverloadSet parent, int n,
                 int self_index, ClassNameBundle cnb, int invoke_opcode, CodeGen cg) {
-            super(apiname, name, ta, Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
+            super(apiname, name, ta, new MemberOracle(ta), Useful.applyToAll(defs, new F<Functional, TaggedFunctionName>() {
 
                 @Override
                 public TaggedFunctionName apply(Functional f) {
                     return new TaggedFunctionName(apiname, f);
                 }
-            }), n);
+            }), null, n);
             
             selfIndex = self_index;
             this.cnb = cnb;
@@ -2716,7 +2717,7 @@ members.get(0) + "\n" +
                 OverloadSet parent, int paramCount,
                 boolean this_disambiguates_the_erasure,
                 int self_index, ClassNameBundle cnb, int invoke_opcode, CodeGen cg) {
-            super(ifNone, name, ta, childLSTSF, paramCount);
+            super(ifNone, name, ta, new MemberOracle(ta), childLSTSF, null, paramCount);
             selfIndex = self_index;
             this.cnb = cnb;
             this.invokeOpcode = invoke_opcode;

@@ -1,0 +1,78 @@
+component SkRecv
+export Executable
+trait A
+  getter ga(): ZZ32
+  setter sa(x: ZZ32): ()
+  m(x: ZZ32): String
+  m(x: String): String
+  p(x: (ZZ32, ZZ32)): ZZ32
+  q(f: ZZ32 -> ZZ32): ZZ32
+  me(): A
+  nothing(): ()
+end
+trait B
+  getter gb(): ZZ32
+  n(): String
+end
+trait AaB extends { A, B }
+  both(): String
+end
+object O(var v: ZZ32) extends AaB
+  getter ga(): ZZ32 = v
+  setter sa(x: ZZ32): () = v := x
+  getter gb(): ZZ32 = 2
+  m(x: ZZ32): String = "Z" || x.asString
+  m(x: String): String = "S" || x
+  p(x: (ZZ32, ZZ32)): ZZ32 = do (a, b) = x; a + b end
+  q(f: ZZ32 -> ZZ32): ZZ32 = f(v)
+  me(): O = self
+  nothing(): () = println("nothing")
+  n(): String = "n"
+  both(): String = "both"
+end
+wide(x: Any): ZZ32 = 8
+one[\T extends { A, B }\](t: T): String = do
+  t.sa := 5
+  t.nothing()
+  t.ga.asString || t.gb.asString || t.m(1) || t.m("x") || t.n() || t.p((1, 2)).asString || t.p(3, 4).asString || t.q(wide).asString || t.me().ga.asString
+end
+two[\T extends AaB\](t: T): String = t.ga.asString || t.n() || t.both() || t.m(2)
+three[\U extends AaB, T extends U\](t: T, u: U): String = u.both()
+four[\T extends B\](t: T): String where { T extends A } = t.n() || t.m(3)
+fork(n: ZZ32): ZZ32 = if n < 1 then 0 else fork(n - 1) + 1 end
+five[\T extends AaB\](t: T): String = do
+  (a, b) = (t.q(fn (x: ZZ32): ZZ32 => fork(20) + t.ga), t.q(fn (x: ZZ32): ZZ32 => fork(21) + t.gb))
+  a.asString || b.asString
+end
+object G[\T extends AaB\](t: T)
+  f: String = t.both()
+  go(): String = f || t.n() || t.m("g")
+end
+trait TtT[\T extends AaB\]
+  th(): T
+  go(): String = th().both() || th().m(1)
+end
+object TtO extends TtT[\O\]
+  th(): O = O(1)
+end
+trait Selfy[\S extends Selfy[\S\]\]
+  nm(): String
+  next(): S
+end
+object Se(k: ZZ32) extends Selfy[\Se\]
+  nm(): String = k.asString
+  next(): Se = Se((k + 1))
+end
+chain[\S extends Selfy[\S\]\](s: S): String = s.nm() || s.next().nm() || s.next().next().nm()
+run(): () = do
+  o = O(1)
+  println(one[\O\](o))
+  println(two[\O\](o))
+  println(two[\AaB\](o))
+  println(five[\O\](o))
+  println(G[\O\](o).go())
+  println(TtO.go())
+  println(chain[\Se\](Se(1)))
+  println("PASS")
+end
+end

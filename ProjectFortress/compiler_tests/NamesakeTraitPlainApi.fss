@@ -1,0 +1,5 @@
+component NamesakeTraitPlainApi
+export NamesakeTraitPlainApi
+trait Crate end
+plainCrate(): ZZ32 = 1
+end
