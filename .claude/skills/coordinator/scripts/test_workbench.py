@@ -204,7 +204,7 @@ def main():
               (7, 3, 1300, 1, len(FIRST_CONTEXT[3]['message']['content'][0]['content']) + len('no such thing') + len(COMMENTS), 2462.0))
         check('the page for GitHub: a link reaches each message, a line stays a line, the work is folded, no fence stays open', [x in open('%s/conversation/%s.md' % (base, name)).read() for x in (
             '### <a id="%s"></a>curator 10:00:00Z' % uid(1)[:13], '\n\nGood morning.  \n\n', '<details><summary><a id=')] + [w.marked('a <b> `<c>`\n```\n<d>')], [True] * 3 + ['a &lt;b> `<c>`\n```\n<d>\n```'])
-        check('files: what the call touched, and the entries that came back', [{x: y for x, y in r.items() if x != 'ts'} for r in lenses.lines('%s/files/%s.jsonl' % (base, name))[1:]],
+        check('files: what the call touched, and the entries that came back', [{x: y for x, y in r.items() if x != 'timestamp'} for r in lenses.lines('%s/files/%s.jsonl' % (base, name))[1:]],
               [dict(id=uid(2)[:13], file='docs/plan.md', how='read'), dict(id=uid(2)[:13], file=lenses.RECORD['F'], how='read', part='part', entries=['F-12'], **version(lenses.RECORD['F']))])
         check('commits: the hash that a message names, whole, and none that git does not know', lenses.lines('%s/commits/%s.jsonl' % (base, name))[1:], [dict(id=uid(4)[:13], hash=HEAD[:10], commit=HEAD)])
         check('from a commit to its place in the conversation', w.show_commit(HEAD[:12], base).split('\n')[-1][:46], '§ coordinator %s 2021-01-02 10:03:0' % uid(4)[:13])
@@ -234,6 +234,7 @@ def main():
         check('a part that crosses the border of two pieces is whole', [r['uuid'] for r in lines], [uid(20), uid(22), uid(23)])
         check('a compaction is an event, and its summary is not kept', (lines[0]['compactMetadata'], lines[0]['logicalParentUuid'], 'A summary' in json.dumps(lines)), (dict(trigger='manual', preTokens=9), uid(18), False))
         check('the parts are listed in their order', [x.split()[-1] for x in w.listing(lenses.chronology(base)).strip().split('\n')], [name, second, third])
+        check('each part leads to the one before it, by the transcript\'s word or by its place', [p.after for p in lenses.chronology(base)], ['', uid(18)[:13], '(%s)' % uid(23)[:13]])
         # the platform gives back a shortened transcript: the backup keeps the longer one aside, and the two overlap
         shutil.move(one + '.parts', '%s/%s.until-2021-01-02T11-05.jsonl.parts' % (project, CLOUD))
         store(one, SECOND_CONTEXT + THIRD_CONTEXT + [said(33, at(73), 'After the rebuild.')])
@@ -306,7 +307,7 @@ def main():
             dict(answer(42, at(62, 1), [text('More.')], 'w1', 'tool_use'), isSidechain=True), dict(answer(43, at(63), [text('The report.')], 'w2'), isSidechain=True)])
         quiet(lenses.write, root)
         row = w.workers('2021-01-02', base=base)[0]
-        check('a worker\'s sums', (row['id'], row['answers'], row['calls'], row['written'], row['output']), ('a1', 2, 1, 200, 100))
+        check('a worker\'s sums', (row['agentId'], row['answers'], row['calls'], row['usage']['cache_creation_input_tokens'], row['usage']['output_tokens']), ('a1', 2, 1, 200, 100))
         check('they stand under the part in which it started', os.listdir(base + '/workers'), [second + '.jsonl'])
         w.LIVE = projects
         check('its brief and its report', list(w.brief_and_report('a1')), [('a1', 'The brief.', 'The report.')])
@@ -386,14 +387,14 @@ def real(base):
     got = subprocess.run([sys.executable, HERE + '/workbench.py', '0393d7bb', '--base', base], capture_output=True, text=True)
     check('a message sent before the context that it was read in opened is found by its ID', got.stdout.startswith('§ curator 0393d7bb'), True)
     people = w.workers('2026-09-01', 'now', base)
-    spent = {run: [r for r in people if r.get('run') == run] for run in ('wf_603242ca-111', 'wf_f747fd3e-9e4')}
-    total = lambda found: sum(r['written'] + r['input'] for r in found)
+    spent = {run: [r for r in people if r.get('runId') == run] for run in ('wf_603242ca-111', 'wf_f747fd3e-9e4')}
+    total = lambda found: sum(r['usage']['cache_creation_input_tokens'] + r['usage']['input_tokens'] for r in found)
     check('process-engineering/labor.md: the tokens of the two runs', [total(x) for x in spent.values()], [7720668, 6883532])
-    rungs = [r for x in spent.values() for r in x if re.match(r'rung', r.get('title') or '', re.I)]
+    rungs = [r for x in spent.values() for r in x if re.match(r'rung', r.get('description') or '', re.I)]
     check('and the share of the rung workers', round(100 * total(rungs) / sum(map(total, spent.values())), 1), 36.7)
-    copies = [r for r in people if r['type'] == 'copy' and '2026-12-22T08:01' <= r['start'] < '2026-12-24T06:45']
-    check('reviews/copy-practice-2026-12-24.md: the copies, their answers, their work', (len(copies), sum(r['answers'] for r in copies),
-          round(sum(r['last'] + r['output_last'] - r['first'] for r in copies) / 1000)), (46, 329, 2171))
+    clones = [r for r in people if r.get('agentType') == 'fork' and '2026-12-22T08:01' <= r['start'] < '2026-12-24T06:45']
+    check('reviews/copy-practice-2026-12-24.md: the clones, their answers, their work', (len(clones), sum(r['answers'] for r in clones),
+          round(sum(r['last'] + r['output_last'] - r['first'] for r in clones) / 1000)), (46, 329, 2171))
     parts = lenses.chronology(base)
     case = w.load('2026-12-23T19:07', '2026-12-23T19:07', base=base)[0]
     check('the case of the equals sign, 23 December, 19:07: the rule, and that it had landed', [w.near(case, '2026-12-23T19:07:00.000Z', x, base=base)['stood'] for x in ('P-165', 'Q-715')], ['in the context', 'the index led to it'])
@@ -418,6 +419,9 @@ def real(base):
         check('the join breaks no chain of parents in %s' % guid[:13], len(joined), 0)
         ours = {r['uuid'] for p in parts if p.of == guid for r in lenses.lines(p.path) if 'uuid' in r}
         check('   every record of ours stands in the raw files, once', (len(ours - set(raw)), len(ours) == sum('uuid' in r for p in parts if p.of == guid for r in lenses.lines(p.path))), (0, True))
+        links = [(p, lenses.lines(p.path)[0]) for p in parts if p.of == guid and p.part != 'start']
+        lost = [p.part for p, r in links if ((r.get('workbench') or {}).get('after') or r.get('logicalParentUuid')) not in raw]
+        check('   each of the %d parts after the first leads to a record before it, %d as we found it' % (len(links), sum('after' in (r.get('workbench') or {}) for _, r in links)), lost, [])
         words = {r['uuid'] for r in kept.values() if r['type'] == 'user' and conversation.origin(r) == 'human' or r['type'] == 'assistant' and r['message'].get('model') != '<synthetic>' and any(
             b['type'] == 'tool_use' or b['type'] == 'text' and b['text'].strip() for b in r['message'].get('content') or [])}
         late = {r['uuid'] for r in order[-400:]}        # what came since the files were made

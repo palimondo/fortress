@@ -21,8 +21,10 @@ WHAT A LINE KEEPS, under the transcript's own names: type, uuid, timestamp, and
   assistant   the text blocks, whole; the tool_use blocks with name and the inputs that say what a call was for or what it
               touched (KEPT); on the last record of an answer its model, effort and the four numbers of usage
   system      compact_boundary: logicalParentUuid, and trigger and preTokens of compactMetadata
-One field is ours, workbench.sent, on a message that waited for a turn's end: when it was sent, and its characters, for
-each of the messages that then came joined in one record.
+One field is ours, workbench, and says what stands in no other: sent, on a message that waited for a turn's end: when it was
+sent, and its characters, for each of the messages that then came joined in one record; and after, on the opening of a part
+whose link to the part before the transcript lacks: the uuid of the last record before it. A /clear names none, and a few
+compactions name in logicalParentUuid a record that stands nowhere.
 """
 import datetime
 import json
@@ -79,7 +81,7 @@ class Filter:
     """What the lines of one session leave behind. seen: the uuids and the comments' ids that were read before."""
 
     def __init__(self, seen=None):
-        self.seen, self.foreign, self.waiting, self.answer = set() if seen is None else seen, set(), [], (None, None)
+        self.seen, self.foreign, self.waiting, self.answer, self.last = set() if seen is None else seen, set(), [], (None, None), [None, None]
 
     def once(self, lines):
         """The records that count: none twice, none of a worker's, none of a headless session that wrote in here."""
@@ -98,6 +100,7 @@ class Filter:
                 self.foreign.add(key)
             else:
                 yield r
+                self.last = [self.last[1], r['uuid']] if r.get('uuid') else self.last
 
     def parts(self, lines):
         """The parts of the session, each as its name and its lines."""
@@ -111,6 +114,9 @@ class Filter:
             kept = getattr(self, r['type'].split('-')[0], lambda r, out: None)(r, out)
             if kept or clear:
                 out.append(dict(some(r, 'type', 'subtype', 'uuid', 'timestamp'), **(kept or dict(message=some(r['message'], 'content')))))
+                before = self.last[0] if self.last[1] == r.get('parentUuid') else self.last[1]        # not the /clear's own caveat
+                if before and (clear or r.get('subtype') == 'compact_boundary' and r.get('logicalParentUuid') not in self.seen):
+                    out[-1]['workbench'] = dict(after=before)
         if out:
             yield name, out
 
