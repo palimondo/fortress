@@ -1,5 +1,7 @@
 {
- "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/understudy.js",
+ "steps": [
+  "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/understudy.py /home/user/fortress/explorations/coordinator/process-engineering/workbench/understudy/args-trial.json"
+ ],
  "fill_in": "nothing",
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
@@ -8,9 +10,10 @@
   "run": "trial",
   "report": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/report-understudy",
   "today": [
-   "/home/user/fortress/explorations/coordinator/curator-profile/PROFILE.md",
-   "/home/user/fortress/.claude/skills/coordinator/SKILL.md (its section \"The curator's role and decisions\" and \"An ask\")",
-   "/home/user/fortress/.claude/skills/coordinator/references/road.md"
+   "explorations/coordinator/curator-profile/PROFILE.md",
+   ".claude/skills/coordinator/SKILL.md#The curator's role and decisions",
+   ".claude/skills/coordinator/SKILL.md#Talking to the curator",
+   ".claude/skills/coordinator/references/road.md"
   ],
   "a": 10,
   "b": 10,

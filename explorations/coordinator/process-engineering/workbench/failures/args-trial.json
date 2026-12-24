@@ -1,12 +1,18 @@
 {
- "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.js",
- "fill_in": "reading: the field total of the trial of read.js",
+ "steps": [
+  "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.py /home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/args-trial.json sort",
+  "Workflow, /home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.js, part: knowledge",
+  "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.py /home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/args-trial.json causes",
+  "Workflow, /home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.js, part: page"
+ ],
+ "fill_in": "kinds: the line that \"failures.py sort\" prints; part: knowledge, then page; reading: the line of JSON that read.py printed",
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
   "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
   "home": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/marks",
   "run": "trial",
   "report": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial/report-failures",
+  "kinds": [],
   "studies": [],
   "history": false,
   "reading": ""

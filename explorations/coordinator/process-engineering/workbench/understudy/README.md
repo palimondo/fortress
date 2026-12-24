@@ -6,9 +6,11 @@
 
 The answer is a text for the coordinator, `MODEL.md`, a page for the curator, `PAGE.md`, and the full record, `REPORT.md`. They will stand in this folder.
 
-**State:** the script is written and checked with stand-in agents. No prompt has met a real agent. The run waits for the curator's go, first for the trial, then for the whole.
+**State, 24 December 2026:** the script passes its test with made-up answers. Of its prompts none has met a model; the reading that it rests on has been tried on one context. The run waits for the curator's go, first for the trial, then for the whole.
 
-**The files:** `understudy.js`, `args-trial.json` and `args-whole.json`. The reading, the plain code (`study.py`) and the check of the scripts (`scenarios.js`) are shared with the study of the failures, in `../reading/`. `../failures/README.md` describes them.
+**The files:** `understudy.py`, `args-trial.json` and `args-whole.json`. The reading, the runner of the sessions, the plain code and the test are shared with the study of the failures, in `../reading/`. `../failures/README.md` describes them.
+
+Every step runs in a session without tools: it gets its text with the question, and can open no file.
 
 ## The steps
 
@@ -24,18 +26,17 @@ The answer is a text for the coordinator, `MODEL.md`, a page for the curator, `P
 ## Why it runs apart from the failures
 
 - **It must not see the answers.** The study of the failures reads every message. Whoever knows the kept-back messages can not be tested on them. So the two share the reading and nothing after it.
-- **After it has run,** its folder of kept-back passages is searched for in the transcripts of its own workers. Only the graders and the reviser are told where it is. If another worker opened it, that test does not count.
+- **No session can look for them.** Only the graders and the reviser are given words that were kept back, and no session has a tool to open a file. The test checks this for every prompt.
 
 ## Models and efforts
 
-The grounds are those of `../failures/README.md`. The table `ROLE` in the script holds each role with its reason, and `args.roles` changes it for one run.
+The grounds are those of `../failures/README.md`. The table `ROLES` in the script holds each role with its reason, and `args.roles` changes it for one run.
 
-- Sonnet, low: the step that runs the cutting script.
 - Sonnet, medium: the readers, since each has one small task whose quotes a script checks; and the grader, of another model than the guessers.
 - Sonnet, high: the judges of the drafts, of another model than the writers.
 - Opus, medium: the checker of the readers, since words must not be put into the curator's mouth; the writers; the guessers, since Opus is the model that would use the text; the second grader; the page.
 
-The whole takes about 51 agents and 6M tokens after the reading, by an estimate. `../failures/README.md`, "What it costs", gives the grounds.
+The whole takes 56 sessions and 4.2M to 4.4M tokens after the reading. `../failures/README.md`, "What it costs", gives the grounds.
 
 ## The marks
 
@@ -53,7 +54,5 @@ After it, `args-trial.json` runs this script on what the trial's checker kept: a
 
 ## How to launch it
 
-A run starts from the coordinator's own session, after the reading has filled `out`.
-
-1. For the whole run, make a worktree, put its folder `workbench/` into `home`, and this folder in it into `report`.
-2. Launch with the Workflow tool: `scriptPath` and `args` from `args-trial.json`, after the go from `args-whole.json`. It can run beside `failures.js`.
+1. For the whole run, make a worktree. Its folder `workbench/` is `home`, and this folder in it is `report`.
+2. After the reading, run `python3 -I understudy.py ARGS.json` in the background with a log. A run that was stopped goes on with the same command.

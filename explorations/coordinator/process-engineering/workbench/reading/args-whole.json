@@ -1,5 +1,7 @@
 {
- "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/read.js",
+ "steps": [
+  "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/read.py <this file, filled in>"
+ ],
  "fill_in": "contexts: the list that study.py prepare prints; home: the folder workbench/ in a worktree made for the run",
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",

@@ -1,5 +1,7 @@
 {
- "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/read.js",
+ "steps": [
+  "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/read.py /home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/args-trial.json"
+ ],
  "fill_in": "nothing",
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
@@ -26,16 +28,16 @@
     "chars": 180117
    },
    {
-    "id": "3327139c-3b12-4da3",
-    "opened": "2026-09-27T15:37",
-    "messages": 23,
-    "chars": 68696
-   },
-   {
     "id": "465a56bf-6e09-444c",
     "opened": "2026-12-14T10:33",
     "messages": 76,
     "chars": 151006
+   },
+   {
+    "id": "3327139c-3b12-4da3",
+    "opened": "2026-09-27T15:37",
+    "messages": 23,
+    "chars": 68696
    }
   ],
   "roles": {

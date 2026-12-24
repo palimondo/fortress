@@ -6,8 +6,7 @@ DESIGN.md of the workbench gives the form of a mark. OUT is a run's own folder, 
   prepare OUT [base=DIR] [every=N] FROM [TO] | ID...   the contexts that opened in that span (or every Nth of them), or those named,
                                that have ended and hold a message: OUT/share/<ID>.txt, the blind share for the readers, and OUT/rows/<ID>.json for this
                                script. Prints the list for args.contexts
-  check OUT FILE               a reader's found/<ID>.<tag>.json or a checker's checked/<ID>.json: whole, and each quote word for word
-  passages OUT ID              every message of a context: the marked ones with what the readers wrote, the others in short
+  check OUT FILE               (read.py does this itself) a reader's found/<ID>.<tag>.json or a checker's checked/<ID>.json: whole, and each quote word for word
   collect OUT BY               cases.json, questions.json, turns.json, blind.json (no id, time, model or reader). BY: who read,
                                as {"a": "Sonnet, medium", "checker": "Opus, medium"}. Prints what each reader found
   compare OUT                  sort/1.json against sort/2.json: where the two sorters agree
@@ -19,13 +18,13 @@ DESIGN.md of the workbench gives the form of a mark. OUT is a run's own folder, 
                                knowledge was; before and after each remedy (a .json or a folder of them), and whether its rule was in hand
   held OUT                     the lines "For analysis" of the held list, one a line, with a number
   episodes OUT A B OPEN        cuts questions.json into passages and keeps whole contexts back for the tests A and B
-  quotes OUT FILE              the quotes of a file of Understudy, word for word or not
-  marks OUT HOME RUN STAGE BY [RESULT]    the marks of a finished stage (read, sort, causes, moves) into HOME/<study>/marks/
+  settle OUT                   causes.json with the verdicts of attacks/<KIND>.words.json and .numbers.json, and what both left
+  marks OUT HOME RUN STAGE BY  the marks of a finished stage (read, sort, hand, causes, moves) into HOME/<study>/marks/
                                <RUN>.<STAGE>.jsonl, and their faults by workbench.py. HOME: the folder workbench/ of a worktree, or
-                               any folder for a trial. RESULT: for causes, the JSON that the run gave back
+                               any folder for a trial
   score OUT KEY                the trial: what each reader and the checker found of the known cases of KEY (its form: ../failures/README.md)
 """
-import json,sys,re,os,glob,hashlib,random,subprocess,functools,datetime as dt
+import json,sys,re,os,io,glob,hashlib,random,subprocess,functools,contextlib,datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(HERE+'/../../../../..'); BENCH='explorations/coordinator/process-engineering/workbench/'
 sys.path.insert(0,ROOT+'/.claude/skills/coordinator/scripts'); sys.dont_write_bytecode=True
 import workbench as W
@@ -37,6 +36,11 @@ def jd(x,p):
     os.makedirs(os.path.dirname(p),exist_ok=True); json.dump(x,open(p,'w'),ensure_ascii=False,indent=0)
 def cut(t,a,b): return t if len(t)<=a+b+60 else t[:a]+' [... %d characters left out ...] '%(len(t)-a-b)+t[-b:]
 def die(m): print('NOT OK\n'+m); sys.exit(1)
+def printed(f,*a):
+    """What a command prints, as text."""
+    b=io.StringIO()
+    with contextlib.redirect_stdout(b): f(*a)
+    return b.getvalue()
 
 # ---- the contexts of a run ----
 def prepare(out,*what):
@@ -63,9 +67,9 @@ def ctx(out,i): return jl('%s/rows/%s.json'%(out,i))
 said=lambda c:[r for r in c if r['kind'] not in W.ROWS]
 his=lambda c:[r for r in c if r['kind']=='curator']
 def row(c,x,kinds=None):
-    """The row that an id, or its first eight digits or more, names in a context."""
-    hit=[r for r in said(c) if x and r['id'].startswith(str(x)) and (not kinds or r['kind'] in kinds)]
-    return next((r for r in hit if r['id']==x),hit[0] if len(hit)==1 and len(str(x))>=8 else None)
+    """The row that an id names in a context, or its first eight digits or more, with the ".2" of a message that came joined."""
+    m=re.fullmatch(r'([0-9a-f-]{8,})(\.\d+)?',str(x or '')); hit=[r for r in said(c) if m and r['id'].partition('.')[0].startswith(m[1]) and r['id'][len(r['id'].partition('.')[0]):]==(m[2] or '') and (not kinds or r['kind'] in kinds)]
+    return hit[0] if len({r['id'] for r in hit})==1 else None
 def exact(text,quote):
     """The words of a quote as they stand in a text, up to a "..." of the quote; None if they do not."""
     parts=[re.findall(r'\w+',x) for x in re.split(r'\.\.\.|\u2026',quote)]; hits=[re.search(r'\W+'.join(map(re.escape,p)),text,re.I) for p in parts if p]
@@ -101,21 +105,27 @@ def fields(c,d,only=None):
             elif w and w['ts']>W.clock(m): e.append('%s: wrong_at is later than the message that notices it'%t)
             x['wrong_at']=w['id'] if w else ''
     return e
-def check(out,f):
-    i=os.path.basename(f).split('.')[0]; c=ctx(out,i); d=jl(f); e=fields(c,d)
-    if 'turns' in d:
+def faults(out,i,d,turns=True):
+    """What is wrong with a reader's or a checker's entries for a context. Their ids are made whole."""
+    c=ctx(out,i)
+    if not isinstance(d,dict): return ['the answer is not one object']
+    e=['%s is missing'%k for k in ('cases','questions')+(('turns',) if turns else ()) if not isinstance(d.get(k),list)] or fields(c,d)
+    if turns and isinstance(d.get('turns'),list):
         got={t.get('id'):t for t in d['turns']}; miss=[r['id'] for r in his(c) if r['id'] not in got]; wrong=[t for t in got if got[t].get('asks') not in ASKS or not isinstance(got[t].get('points'),int)]
         if miss: e.append('turns: no line for '+', '.join(miss[:8])+(' and %d more'%(len(miss)-8) if len(miss)>8 else ''))
         if wrong: e.append('turns: asks is not one of the list, or points is no number: '+', '.join(map(str,wrong[:8])))
-    elif '/found/' in f: e.append('turns is missing')
+    return e
+def check(out,f):
+    d=jl(f); e=faults(out,os.path.basename(f).split('.')[0],d,'/found/' in f)
     if e: die('\n'.join(e[:25]))
-    print('OK: %d cases, %d questions'%(len(d.get('cases',[])),len(d.get('questions',[]))))
+    print('OK: %d cases, %d questions'%(len(d['cases']),len(d['questions'])))
 def found(out,i):
     R={}
     for f in sorted(glob.glob('%s/found/%s.*.json'%(out,i))): R[f.split('.')[-2]]=d=jl(f); fields(ctx(out,i),d)
     return R
 def passages(out,i):
-    c=ctx(out,i); S=said(c); by={}
+    """Every message of a context in turn: a marked one whole, with the texts around it, the lines that the readers hold for wrong, and their marks; any other in short."""
+    c=ctx(out,i); S=said(c); by={}; P=[]
     for d in found(out,i).values():
         for k in ('cases','questions'):
             for x in d.get(k,[]): by.setdefault(x['id'],[]).append({'marked_as':k[:-1],**{y:x[y] for y in x if y!='id'}})
@@ -123,8 +133,9 @@ def passages(out,i):
         if r['kind']!='curator': continue
         m=by.get(r['id']); before=[x for x in S[:n] if x['kind']=='coordinator'][-1:]; case=m and any(x['marked_as']=='case' for x in m)
         if m: random.Random(H(r['id'])).shuffle(m)
-        after=[x for x in S[n+1:] if x['kind']=='coordinator'][:2] if case else []
-        print('----- the text before:\n'+(part(c,before,True,rest=(800,500) if case else (100,150)) if before else 'none\n')+part(c,[r],True,mine=(2200,500) if m else (900,250))+part(c,after,True,rest=(260,90))+('MARKED: '+json.dumps(m,ensure_ascii=False)+'\n' if m else ''))
+        after=[x for x in S[n+1:] if x['kind']=='coordinator'][:2] if case else []; w=[row(c,x) for x in dict.fromkeys(x.get('wrong_at') for x in m or []) if x]; w=[x for x in w if x not in before]
+        P.append('----- the text before:\n'+(part(c,before,True,rest=(800,500) if case else (100,150)) if before else 'none\n')+part(c,[r],True,mine=(2200,500) if m else (900,250))+part(c,after,True,rest=(400,200))+('\nTHE LINES THAT THE READERS HOLD FOR WRONG:\n'+part(c,w,True,rest=(900,400)) if w else '')+('MARKED: '+json.dumps(m,ensure_ascii=False)+'\n' if m else ''))
+    return '\n'.join(P)
 def turns(c):
     """For each message of the curator's, the state in which the coordinator answered it."""
     T={};wait=[]
@@ -241,9 +252,10 @@ def near(out,context,until,p):
 @functools.lru_cache(None)
 def every(out): return W.load(W.START,'now',base=jl(out+'/contexts.json')['base'])
 def written_ever(p):
-    path=p.get('file') or RECORD[p['entry'][0]][0]; w=['-G',r'\b%s\b'%p['entry']] if p.get('entry') and p['entry'][0]!='R' else ['-G',r'\| %s \|'%p['entry'][2:]] if p.get('entry') else ['-S',p['words']]
-    if subprocess.run(['git','-C',ROOT,'log','main','-1','--format=%h',*w,'--',path],capture_output=True,text=True).stdout.strip(): return True
-    now=os.path.join(ROOT,path); return os.path.exists(now) and bool(lines_of(open(now).read(),p))
+    """Whether a piece stands in its file now, or stood there on main at any time."""
+    path=p.get('file') or RECORD[p['entry'][0]][0]; now=os.path.join(ROOT,path); w=['-S',p['words']] if not p.get('entry') else ['-G',(r'\| %s \|' if p['entry'][0]=='R' else r'\b%s\b')%p['entry'][2 if p['entry'][0]=='R' else 0:]]
+    if os.path.exists(now) and lines_of(open(now).read(),p): return True
+    return bool(subprocess.run(['git','-C',ROOT,'log','main','-1','--format=%h',*w,'--',path],capture_output=True,text=True).stdout.strip())
 def hand(out,kind):
     C={c['id']:c for c in withkind(out)[1] if c['kind']==kind}; e=[];R={}
     for x in jl('%s/needs/%s.json'%(out,kind)):
@@ -321,24 +333,40 @@ def episodes(out,a,b,o):
 def where(out,x):
     """The message of an entry of Understudy, by its id, in whichever context it stands."""
     return next(((i,r) for i in ids(out) for r in [row(ctx(out,i),x,('curator',))] if r),(None,None))
-def quotes(out,f):
+def quote_faults(out,L):
+    """What is wrong with entries of Understudy; their ids are made whole."""
     e=[]
-    for n,x in enumerate(jl(f)):
-        r=where(out,x.get('id'))[1]
-        if not r: e.append('line %d: no message %s of the curator'%(n,x.get('id')))
-        elif not exact(r['text'],str(x.get('quote',''))): e.append('line %d, %s: the quote is not word for word in the message'%(n,x['id']))
-        elif len(x['quote'].split())>30: e.append('line %d: a quote has at most 30 words'%n)
-    if e: die('\n'.join(e[:25]))
-    print('OK: %d lines'%len(jl(f)))
+    if not isinstance(L,list): return ['the answer is not one list']
+    for n,x in enumerate(L):
+        r=where(out,x.get('id'))[1] if isinstance(x,dict) else None
+        if not r: e.append('entry %d: no message %s of the curator'%(n,x.get('id') if isinstance(x,dict) else x)); continue
+        x['id']=r['id']
+        if not exact(r['text'],str(x.get('quote',''))): e.append('entry %d, %s: the quote is not word for word in the message'%(n,x['id'][:8]))
+        elif len(x['quote'].split())>30: e.append('entry %d: a quote has at most 30 words'%n)
+        if not str(x.get('asks','')).strip(): e.append('entry %d: asks is empty'%n)
+    return e
 
 # ---- marks ----
-def marks(out,home,run,stage,by,result=None):
+@functools.lru_cache(None)
+def last_commit(path): return subprocess.run(['git','-C',ROOT,'log','-1','--format=%H','--',path],capture_output=True,text=True).stdout.strip()[:12]
+def settle(out):
+    """The state of each cause after its two attacks."""
+    K=jl(out+'/causes.json')
+    for k in K:
+        f={x:'%s/attacks/%s.%s.json'%(out,k['key'],x) for x in ('words','numbers')}; N={x:{v['n']:v for v in jl(p)['verdicts']} for x,p in f.items() if os.path.exists(p)}
+        for n,c in enumerate(k['causes'],1):
+            for x in N:
+                if n in N[x]: c[x]=N[x][n]
+            v=[c.get(x,{}).get('verdict') for x in f]
+            c['state']='not fully attacked' if None in v else 'fell' if v==['falls']*2 else 'the two attacks disagree' if 'falls' in v else 'stands' if v==['stands']*2 else 'only a replay can tell'
+    jd(K,out+'/causes.json'); print('\n'.join('%s: %s'%(k['name'],'; '.join(c['state'] for c in k['causes']) or 'no cause found') for k in K))
+def marks(out,home,run,stage,by):
     by=json.loads(by); M={'failures':[],'understudy':[]}; num={}; V=lambda x,ks:{k:x[k] for k in ks if x.get(k) not in (None,'',[])}
     def at(c,x,quote=None):
         r=row(c,x); w=exact(r['text'],quote) if quote else None; return {'ref':r['id'],'ts':r['ts'],**({'words':w,**({'nth':1} if r['text'].count(w)>1 else {})} if w else {})}
     def add(study,kind,at_,to,values,who,file,script,name=None):
-        n=num[study,kind]=num.get((study,kind),0)+1; brief='%s%s'%(BENCH,script); commit=subprocess.run(['git','-C',ROOT,'log','-1','--format=%H','--',brief],capture_output=True,text=True).stdout.strip()[:12]
-        m={'id':'%s.%s.%s.%s'%(study,run,kind.replace(' ','-'),name or n),'kind':kind,'made':dt.datetime.fromtimestamp(os.path.getmtime(file),dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'at':at_,'to':to,'values':values,'by':by[who],'brief':brief+'@'+commit}
+        n=num[study,kind]=num.get((study,kind),0)+1; brief=BENCH+script
+        m={'id':'%s.%s.%s.%s'%(study,run,kind.replace(' ','-'),name or n),'kind':kind,'made':dt.datetime.fromtimestamp(os.path.getmtime(file),dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'at':at_,'to':to,'values':values,'by':by[who],'brief':brief+'@'+last_commit(brief)}
         M[study].append({k:v for k,v in m.items() if v not in ([],{})})
     CASE=('strength','who','asked','did','known_before','cost','admitted'); case=lambda k:[{'ref':'mark:failures.%s.case.%s'%(run,k)}]
     if stage=='read':
@@ -346,7 +374,7 @@ def marks(out,home,run,stage,by,result=None):
         for i in ids(out):
             c=ctx(out,i); one=lambda x:[at(c,x['id'],x['quote'])]+[at(c,y) for y in x.get('others',[])]; to=lambda x:[at(c,x['wrong_at'])] if x['wrong_at'] else []
             for tag,d in found(out,i).items():
-                f='%s/found/%s.%s.json'%(out,i,tag); script='reading/read.js'
+                f='%s/found/%s.%s.json'%(out,i,tag); script='reading/read.py'
                 for t in d.get('turns',[]): add('failures','request',[at(c,t['id'])],[],V(t,('asks','points')),tag,f,script)
                 for x in d['cases']: add('failures','draft case',one(x),to(x),V(x,CASE),tag,f,script)
                 for x in d['questions']: add('understudy','draft question',[at(c,x['id'],x['quote'])],[],V(x,('asks','topic')),tag,f,script)
@@ -357,20 +385,22 @@ def marks(out,home,run,stage,by,result=None):
                 if x['context']==i: add('understudy','question',[at(c,x['message'],x['quote'])],[],V(x,('asks','topic')),'checker',f,script,x['id'])
     elif stage=='sort':
         d=jl(out+'/kinds.json'); name={k['key']:k for k in d['kinds']}
-        for i in sorted(d['of']): add('failures','sorted',case(i),[],V(name[d['of'][i]],('name','definition')),'join',out+'/kinds.json','failures/failures.js')
+        for i in sorted(d['of']): add('failures','sorted',case(i),[],V(name[d['of'][i]],('name','definition')),'join',out+'/kinds.json','failures/failures.py')
+    elif stage=='hand':
         for f in sorted(glob.glob(out+'/hand/*.json')):
             for i,y in sorted(jl(f).items()):
                 p=y.get('piece') or {}; add('failures','in hand',case(i),[{'ref':p['entry'] if p.get('entry') else 'file:%s@%s'%(p['file'],y['commit'])}] if p.get('entry') or p and y.get('commit') else [],{**V(y,('stood','listed','note','by')),**V(p,('file','words'))},'needs',f,'failures/failures.js')
     elif stage=='causes':
-        d=jl(out+'/kinds.json'); keys={k['name']:k['key'] for k in d['kinds']}; r=jl(result); r=r.get('result',r); r=json.loads(r) if isinstance(r,str) else r
-        for x in r['causes']:
-            L=[i for i in dict.fromkeys(re.findall(r'\bk\d{4}\b',x.get('evidence',''))) if i in d['of']] or sorted(i for i in d['of'] if d['of'][i]==keys[x['kind']]); add('failures','cause',[case(i)[0] for i in L],[],{'of':x['kind'],**V(x,('cause','state','predicts','replay','attacks'))},'cause',result,'failures/failures.js')
+        d=jl(out+'/kinds.json'); f=out+'/causes.json'
+        for k in jl(f):
+            for x in k['causes']:
+                L=[i for i in dict.fromkeys(re.findall(r'\bk\d{4}\b',x.get('evidence',''))) if i in d['of']] or sorted(i for i in d['of'] if d['of'][i]==k['key']); add('failures','cause',[case(i)[0] for i in L],[],{'of':k['name'],**V(x,('cause','state','evidence','predicts','replay','words','numbers'))},'cause',f,'failures/failures.py')
     elif stage=='moves':
         for f in sorted(glob.glob(out+'/moves-checked/*.json'),key=lambda f:int(os.path.basename(f)[:-5])):
-            for x in jl(f): i,r=where(out,x['id']); add('understudy','move',[at(ctx(out,i),x['id'],x['quote'])],[],V(x,('asks','when','then','drops','reading')),'check',f,'understudy/understudy.js')
+            for x in jl(f): i,r=where(out,x['id']); add('understudy','move',[at(ctx(out,i),x['id'],x['quote'])],[],V(x,('asks','when','then','drops','reading')),'check',f,'understudy/understudy.py')
         E=jl(out+'/episodes.json')
         for k in ('A','B'):
-            for e in E[k]: add('understudy','kept back',[{'ref':'..'.join(dict.fromkeys((e['messages'][0],e['messages'][-1])))}],[],{'test':k},'script',out+'/episodes.json','understudy/understudy.js')
+            for e in E[k]: add('understudy','kept back',[{'ref':'..'.join(dict.fromkeys((e['messages'][0],e['messages'][-1])))}],[],{'test':k},'script',out+'/episodes.json','understudy/understudy.py')
     else: die('no stage '+stage)
     made=[]
     for study,L in M.items():
@@ -417,6 +447,6 @@ def score(out,key):
     for t,r in R.items():
         for c,e in r['more']: print('  %s, %s%s, %s, %s: %s'%(t,e['id'],' (calm)' if c in calm else '',e.get('strength'),e.get('who'),e.get('did')))
 if __name__=='__main__':
-    F={k:globals()[k] for k in ('prepare','check','passages','collect','compare','kinds','cases','hand','sample','count','held','episodes','quotes','marks','score')}
+    F={k:globals()[k] for k in ('prepare','check','collect','compare','kinds','cases','hand','sample','count','held','episodes','settle','marks','score')}
     if len(sys.argv)<3 or sys.argv[1] not in F: print(__doc__); sys.exit(2)
     os.nice(10); sys.setrecursionlimit(5000); F[sys.argv[1]](*sys.argv[2:])

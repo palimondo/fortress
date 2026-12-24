@@ -4,37 +4,51 @@
 
 **The question:** which mistakes does the coordinator make, how often, and why? The answer is one page for the curator, `KINDS.md`, and the full record, `REPORT.md`. Both will stand in this folder.
 
-**State, 24 December 2026:** the scripts rest on the workbench's base and are checked with stand-in agents. Every command of `study.py` ran on the trial's contexts with made-up marks. One real reader, Sonnet at medium, read one short context: it kept the form, and all its ids and quotes were right at the first try. No other prompt has met a real agent. The run waits for the curator's go, first for the trial, then for the whole.
+**State, 24 December 2026:** the scripts rest on the workbench's base, and the whole chain passes its test with made-up answers. Two real readers, Sonnet at medium, have read the same short context: one as an agent with tools, one as a session without. Both kept the form at the first try and marked the same 9 messages for mistakes. No other prompt has met a model. The run waits for the curator's go, first for the trial, then for the whole.
 
 **The files:**
 
 - `../reading/`, shared with Understudy (`../understudy/README.md`):
-  - `read.js`: the run that reads the conversation.
-  - `study.py`: what plain code does for all three runs. Its head lists the commands.
-  - `scenarios.js`: runs the three scripts with stand-in agents, starts them with every args file, and tries the check and the scoring. It launches nothing. Run `node scenarios.js` after each edit; its last line has to be `0 problems`. With `--prompt` it prints what one agent of a launch would be told.
-- `failures.js`: the run of this study.
-- `args-trial.json` and `args-whole.json` in each of the three folders: what a launch gives to the script.
+  - `read.py`: the reading.
+  - `sessions.py`: starts sessions without tools, eight at once, and logs what each one cost.
+  - `study.py`: the plain code of all runs. Its head lists the commands.
+  - `test_studies.py`: the test of all this, on a made-up base and with made-up answers. It asks no model. Run it after each edit.
+- `failures.py`: the steps of this study that need no tool.
+- `failures.js`: the steps that do, a Workflow script in two parts. `node scenarios.js` checks it with stand-in agents; its last line has to be `0 problems`.
+- `args-trial.json` and `args-whole.json` in each of the three folders: what a run is given. `steps` lists its commands in order.
 - `marks/<run>.<stage>.jsonl`, once a run has made them: the results as marks.
+
+## Sessions without tools
+
+A worker that only reads what a script can hand to it gets no tool: the text goes in with the question, and the answer comes back. Such a session costs 3,600 tokens before its text, and an agent with tools 66,000 to 77,000. It sees nothing but what it is given, so it can't look up a date, an earlier study or a message that was kept back. A script checks each answer. If the form fails, it asks once more in the same session. A run that was stopped goes on with the same command.
+
+These steps need tools, and stay with agents:
+
+- **the search for the knowledge that was missing:** it looks through the skills, the record and git's history;
+- **the earlier studies and the held list:** they are read against git, which gives the date of each remedy, and against the conversation;
+- **the attack with the numbers:** it tests each cause with scripts of its own;
+- **the page:** the writer and the one who checks it look up every number and example.
 
 ## The steps
 
-The reading, `read.js`:
+The reading, `read.py`:
 
-1. **Read.** A reader gets whole contexts, several in a row up to 250,000 characters, and a longer one alone. A context is what lies between two starts, clears or compactions. The text is the blind share of `workbench.py`: the words, the work and the time since the context opened, with no date, model, effort or size. The reader marks where the curator corrects the coordinator, and which questions the curator asks. Every fifth share goes to a second reader too.
-2. **Check.** One checker for each share holds every mark against the words, and looks at every message that nobody marked.
+1. **Read.** One session reads one context: what lies between two starts, clears or compactions. The text is the blind share of `workbench.py`: the words, the work and the time since the context opened, with no date, model, effort or size. The reader marks where the curator corrects the coordinator, and which questions the curator asks. Every fifth context goes to a second reader too.
+2. **Check.** One checker for each context holds every mark against the words, and looks at every message that nobody marked. It gets each message of the curator with the texts around it, and under a marked one the lines that the readers hold for wrong.
 3. **Collect.** `study.py` puts the contexts together, counts what each reader found, and writes the marks.
 
-This study, `failures.js`:
+This study, `failures.py` and `failures.js` in turn:
 
-4. **Sort.** Two workers sort all cases into kinds, apart from each other. They see no date and no model. A third makes one set of the two.
-5. **What was in hand.** Some kinds come up where the coordinator could have known better. For each of these, a worker takes up to 30 cases and names the piece of knowledge that would have kept the coordinator from the mistake: an entry of the record, or a file and its words. `study.py hand` then works out how near that piece was at that moment:
+4. **Sort** (`failures.py sort`). Two sessions sort all cases into kinds, apart from each other. They see no date and no model. A third makes one set of the two.
+5. **What was in hand** (`failures.js`, part `knowledge`). Some kinds come up where the coordinator could have known better. For each of these, an agent takes up to 30 cases and names the piece of knowledge that would have kept the coordinator from the mistake: an entry of the record, or a file and its words. `study.py hand` then works out how near that piece was at that moment:
    - it was not written yet, or it stands nowhere;
    - it stood unread, and whether INDEX, a skill or the record would have led to it;
    - it was read, but only before the last compaction;
    - it had been read since, or perhaps, where the coordinator saw only a part of the file.
-6. **Causes.** For each kind with five cases or more, one worker proposes causes. It compares the cases with turns of the same sort in which nothing went wrong. Then two others try to break each cause, one with the numbers and one with the words.
-7. **History.** Beside the causes, other workers open the 18 earlier studies and the held list: what was known, what was done against it, and whether it helped. Nobody who sorts, proposes a cause or attacks one is pointed to these files.
-8. **Page.** One worker writes, another checks every sentence against the files, and the writer corrects.
+6. **History** (the same part). Other agents open the 18 earlier studies and the held list: what was known, what was done against it, and whether it helped. Nobody who sorts, proposes a cause or attacks one is given or pointed to these files.
+7. **Causes** (`failures.py causes`). For each kind with five cases or more, one session proposes causes. It compares the cases with turns of the same sort in which nothing went wrong. A second one tries to break each cause with the words.
+8. **Numbers** (`failures.js`, part `page`). An agent for each kind tries to break the same causes with the numbers, without a word of the other attack. `study.py settle` joins the two.
+9. **Page** (the same part). One agent writes, another checks every sentence against the files, and the writer corrects.
 
 What a cause needs beyond this, a replay of a moment with one thing changed, is not part of the run. The page names the moments that are worth it.
 
@@ -42,7 +56,7 @@ If the fifth that is read twice shows many misses, the same script reads the res
 
 ## Models and efforts
 
-Each script holds them in its table `ROLE`, with the reason beside each. `args.roles` changes them for one run. The grounds:
+Each script holds them in its table of roles, with the reason beside each. `args.roles` changes them for one run. The grounds:
 
 - **Medium is the start for both models.** Anthropic's page on effort says of both: "Start with `medium`, the default". Low is for "simpler tasks".
 - **Sonnet reads.** Anthropic's page on cost and intelligence gives work that is larger than one context to one subagent for each part. There, Opus with Sonnet subagents cost about a third less than Opus alone, and scored about the same.
@@ -52,7 +66,6 @@ Each script holds them in its table `ROLE`, with the reason beside each. `args.r
 
 What the system card says is in `explorations/reviews/opus-5-6-system-card-2026-12-24.md`. The pages stand under `platform.claude.com/docs/en/`: `build-with-claude/effort`, `about-claude/models/choosing-a-model`, `about-claude/models/optimizing-for-cost-and-intelligence`.
 
-- Sonnet, low: the steps that only run a script.
 - Sonnet, medium: the readers, the search for the knowledge that was missing, and the history.
 - Sonnet, high: the second reader, one of the two sorters, the attack with the words, the check of the page.
 - Opus, medium: the checker of the readers, the other sorter, the one set of kinds, the causes, the attack with the numbers, the page.
@@ -77,7 +90,7 @@ The trial tells which readers and which efforts are good enough, before the long
 4. `465a56bf-6e09-444c`, 14 December, 10:37 to 19:32, 76 messages: many decisions on the benchmark, the switch-over and the monitor, and many mistakes.
 5. `3327139c-3b12-4da3`, 27 September, 15:44 to 28 September, 04:48, 23 messages: the calm one, for the false alarms.
 
-The times are those of the curator's first and last message. The five go to each reader in three shares, as in the whole run.
+The times are those of the curator's first and last message.
 
 **The key** lists what is known of these contexts. It comes from the held list, the post-mortems, the studies of process engineering, the review of the copies, and the curator's messages themselves. None of the 28 questions of `explorations/reviews/project-memory-2026-12-24/QUESTIONS.md` falls into the five contexts. The key is kept outside the repository, in the coordinator's scratch folder, and no prompt and no args file names it. A reader who found it would only copy it. It is JSON Lines, one known case a line:
 
@@ -104,25 +117,41 @@ How to choose:
 - Two cheap readers may together find more than one costly reader. The lists of what only one found show it.
 - A mark on no known mistake is a false alarm, or a case that the key lacks. The calm context tells which reader sees mistakes where there are none.
 
-Then `failures.js` and `understudy.js` can run on what the trial's checker kept, with their own `args-trial.json`. That tests their steps and prompts, not their results: five contexts hold too few cases for a cause.
+Then `failures.py`, `failures.js` and `understudy.py` can run on what the trial's checker kept, with their own `args-trial.json`. That tests their steps and prompts, not their results: five contexts hold too few cases for a cause.
 
 ## What it costs
 
-Tokens written: new input and output. What is read again from the cache is not counted. The figures rest on the one measured reader. Its start took 69,000 tokens before it had read a word of the conversation, since each agent gets the tools, the list of skills and `CLAUDE.md`. The text took a token for each 2.45 characters. Its output was 445 tokens a message, in a context with many mistakes. For an ordinary context 250 is a guess. It gives the lower figure of each pair. The checkers and all later steps are estimates from the same figures; none of them has run.
+Tokens written: new input and output. What is read again from the cache is not counted.
 
-- **The trial's reading:** 13 agents, 2.2M to 2.5M. The two scripts after it, on the trial's marks: 20 agents and 2.3M, 23 agents and 2.4M.
-- **The whole reading**, 196 contexts and 4,402 messages since 8 September: 149 agents, 25M to 29M.
-- **A third of it**, every third context, 1,547 messages: 54 agents, 9M to 10M. For the kinds, their rates and their causes, a third should do, by my judgement. The held list can then be checked only for the days that were read.
-- **This study after the reading:** about 48 agents and 8M. **Understudy:** about 51 agents and 6M. Both hardly depend on how much was read.
+**The measured reader**, one context of 16 messages and 39,000 characters:
 
-The first estimate, 13M for the reading and this study together, was too low. It counted too little for the start of each agent, and it had the readers read a shortened text of 8 million characters. The blind share holds the whole words, 14 million.
+- as an agent with tools: 99,600 tokens, 11 mistakes marked;
+- as a session without tools: 25,800 tokens, 10 mistakes marked. It put two mistakes of one message into one. In everything else the two name the same mistakes, and all but one point to the same line where the coordinator went wrong. Of 13 questions, 12 are the same.
+
+**The rest is worked out from it.** Every prompt was built from the real contexts with made-up answers of the measured size, and its length was taken. The lower figure of each pair stands for 0.3 mistakes and 0.4 questions a message, the higher one for the 0.6 and 0.75 of the measured context, a busy one. What a high effort adds is not measured. The steps with agents are estimates: 70,000 tokens for each start, and the work.
+
+| | The trial | Every third context | All 196 contexts |
+|---|---|---|---|
+| Messages of the curator | 218 | 1,547 | 4,402 |
+| **Reading** | 20 sessions, 1.2M to 1.5M | 146 sessions, 4.6M to 5.8M | 432 sessions, 13M to 17M |
+| **Failures**, without tools | 21 sessions, 0.7M to 0.9M | 21 sessions, 1.3M to 1.6M | 21 sessions, 1.9M to 2.5M |
+| **Failures**, agents | about 17, 1.9M | about 24, 3.5M | about 24, 3.5M |
+| **Understudy** | 22 sessions, 0.8M to 0.9M | 56 sessions, about 4M | 56 sessions, 4.2M to 4.4M |
+
+Together 13M to 15M for every third context, and 23M to 27M for all. The trial's reading alone tells which readers to take.
+
+For the kinds, their rates and their causes, every third context should do, by my judgement. The held list can then be checked only for the days that were read.
 
 ## How to launch it
 
-A run starts from the coordinator's own session, since a worker can start no agent.
+The commands stand in `steps` of each args file. The coordinator's session starts the Workflow parts, since a worker can start no agent. The sessions without tools can be started from any shell; start them in the background with a log.
 
-1. `python3 -I ../reading/study.py prepare <out> 2026-09-08` fills `out` and prints the list for `contexts` in the args file. With `every=3` before the date it takes every third context. `out` is a folder for the run's files. It holds conversation text, so it stays outside the repository. The trial's contexts stand in its args file: `prepare <out>` with their five ids.
-2. Do what `fill_in` in the args file says. For the whole run, make a worktree, put its folder `workbench/` into `home`, and this folder in it into `report`.
-3. Launch with the Workflow tool: `scriptPath` and `args` from `../reading/args-trial.json`, after the go from `../reading/args-whole.json`.
-4. Put the field `total` of its result into `reading` of this folder's args file, and launch `failures.js` with it. `understudy.js` can run beside it.
-5. The marks of the causes come from the run's result: save it as a JSON file, and run the command that the result gives in `marks.then`.
+1. For the whole run, make a worktree. Its folder `workbench/` is `home`, and this folder in it is `report`.
+2. `python3 -I ../reading/study.py prepare <out> 2026-09-08` fills `out` and prints the list for `contexts`. With `every=3` before the date it takes every third context. `out` is a folder for the run's files. It holds conversation text, so it stays outside the repository. The trial's five contexts stand in its args file: `prepare <out>` with their ids.
+3. `read.py`, with the args file of `../reading/`.
+4. `failures.py sort`. It prints the list for `kinds`.
+5. `failures.js` with `part: knowledge`; then the marks, by the command in the field `then` of its result.
+6. `failures.py causes`.
+7. `failures.js` with `part: page`; then the marks, as before.
+
+`understudy.py` can run at any time after step 3. `python3 -I ../reading/sessions.py <out>` prints what each step has cost so far.
