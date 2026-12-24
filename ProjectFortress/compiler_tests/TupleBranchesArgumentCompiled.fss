@@ -1,0 +1,47 @@
+(* An argument whose type is no one tuple type, as an if whose branches are tuples of different types, or a typecase clause's name in a generic function, passes the tuple's elements to a declaration that takes them, compiled, at a function of two parameters, a function and an operator of one pair, a function value and a dotted method (types-vals-vars.tex, section "Tuple Types"; expressions/if.tex, section "If Expressions"). *)
+component TupleBranchesArgumentCompiled
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Round extends Shape
+  nm(): String = "round"
+end
+object Square extends Shape
+  nm(): String = "square"
+end
+
+two(s: Shape, n: ZZ32): String = s.nm() || n
+one(p: (Shape, ZZ32)): String = do (s, n) = p; s.nm() || n end
+opr (p: (Shape, ZZ32))! : String = one(p)
+
+trait Teller
+  tell(s: Shape, n: ZZ32): String
+end
+object Plain extends Teller
+  tell(s: Shape, n: ZZ32): String = two(s, n)
+end
+
+sum(a: ZZ32, b: ZZ32): ZZ32 = a + b
+sumIn[\T\](x: T): ZZ32 =
+  typecase x of
+    p: (ZZ32, ZZ32) => sum(p)
+    else => 0
+  end
+
+run(): () = do
+  k: ZZ32 = 7
+  assert(two(if k > 1 then (Round, k) else (Square, k) end), "round7", "an if at a function of two parameters")
+  assert(two(if k > 9 then (Round, k) else (Square, k) end), "square7", "the if's other branch")
+  assert(one(if k > 1 then (Round, k) else (Square, k) end), "round7", "an if at a function of one pair")
+  assert((if k > 1 then (Round, k) else (Square, k) end)!, "round7", "an if at an operator of one pair")
+  h: (Shape, ZZ32) -> String = two
+  assert(h(if k > 1 then (Round, k) else (Square, k) end), "round7", "an if at a function value")
+  t: Teller = Plain
+  assert(t.tell(if k > 1 then (Round, k) else (Square, k) end), "round7", "an if at a dotted method")
+  assert(sumIn[\(ZZ32, ZZ32)\]((3, 4)), 7, "a typecase clause's name")
+  println("PASS")
+end
+
+end

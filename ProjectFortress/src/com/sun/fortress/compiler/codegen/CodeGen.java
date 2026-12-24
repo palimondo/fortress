@@ -9435,15 +9435,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             paramCount = 1; // for now; need to dissect tuple and do more.
             // Has to be the expr type so that we extract the pieces using the right methods.
             Type arg_t = arg.getInfo().getExprType().unwrap();
-            if (NamingCzar.spreadsTuple(domain_type, Flatten.Role.PARAMETERS) &&
-                NamingCzar.spreadsTuple(arg_t, Flatten.Role.PARAMETERS)) {
-                TupleType arg_tt = (TupleType) arg_t;
+            if (NamingCzar.spreadsTuple(domain_type, Flatten.Role.PARAMETERS)) {
+                // An argument of another type, as the union of two branches' tuple types, is
+                // cast to the parameters' tuple type.
+                boolean ofTupleType = NamingCzar.spreadsTuple(arg_t, Flatten.Role.PARAMETERS);
+                TupleType arg_tt = (TupleType) (ofTupleType ? arg_t : domain_type);
                 List<Type> arg_tts = arg_tt.getElements();
                 // First eval the tuple-typed expr.
                 // Then dup, extract one element, swap
                 // Repeat till last element,
                 // for it, do not dup or swap.
                 arg.accept(this);
+                if (!ofTupleType) conditionallyCastParameter(arg, arg_tt);
                 int l = arg_tts.size();
                 String owner = NamingCzar.jvmTypeDesc(arg_tt, thisApi(), Flatten.Role.CLASS);
 
