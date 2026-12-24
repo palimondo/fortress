@@ -17,6 +17,8 @@ object Ball extends {Solid, Named}
   called(): String = "ball"
 end
 
+nameOf(x: Named): String = x.called()
+
 besideSelector(a: Named): String =
   typecase (a, 3) of
     q: (Solid, ZZ32) => do
@@ -30,7 +32,7 @@ overUnion(b: Boolean): String =
   typecase (if b then Cube else Ball end, 3) of
     q: (Solid, ZZ32) => do
       (s, n) = q
-      s.called() || s.size() || n
+      nameOf(s) || s.size() || n
     end
     else => "else"
   end
