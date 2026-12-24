@@ -1457,7 +1457,7 @@ members.get(0) + "\n" +
                 // has to be a declared method
                 DeclaredMethod dm = (DeclaredMethod) eff;
                 if (dm.traitStaticParameters().size() > 0) {
-                    TraitType tt = NodeFactory.makeTraitTypeFromParams(dm.declaringTrait(), dm.traitStaticParameters());
+                    TraitType tt = NodeFactory.makeTraitTypeFromParams(declaringTrait(dm), dm.traitStaticParameters());
                     x = makeTypeStructure(tt, spmap,
                                           variance, storeAtIndex,
                                           staticParams,
@@ -1599,20 +1599,20 @@ members.get(0) + "\n" +
         return 0;
     }
 
+    /* The name of the type that declares the generic method whose closure f is, as this component names it. */
+    protected Id declaringTrait(DeclaredMethod f) {
+        return f.declaringTrait();
+    }
+
     /*
      * The function name from which the class of the generic member f is named: its own,
      * with the pawn where a dispatch of the scope takes its template class's name.
      */
     private String ownGenericFunctionName(TaggedFunctionName f) {
         String fname = functionName(f);
-        return NamingCzar.ownName(fname, takenByDispatch(f, Naming.genericFunctionPkgClass(
+        return NamingCzar.ownName(fname, overloadNames.takes(Naming.genericFunctionPkgClass(
                 NamingCzar.javaPackageClassForApi(f.tagA), fname,
                 Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, instanceArrowSchema(f))));
-    }
-
-    /* Whether a dispatch of the scope that declares the generic member f takes the name templateClass of f's template. */
-    protected boolean takenByDispatch(TaggedFunctionName f, String templateClass) {
-        return overloadNames.takes(templateClass);
     }
 
     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
@@ -2738,8 +2738,8 @@ members.get(0) + "\n" +
         final int invokeOpcode;
         final ClassNameBundle cnb;
         final CodeGen cg;
-        /* The inherited methods that generateCall calls as closures (getFunctionToCall). */
-        private final Map<Functional, ClassPlan.Member> arms = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
+        /* The declaring traits of the inherited methods that generateCall calls as closures (getFunctionToCall). */
+        private final Map<Functional, Id> declaringTraits = new java.util.IdentityHashMap<Functional, Id>();
         
         ForTraitOrObject(
                 final APIName apiname, IdOrOpOrAnonymousName name,
@@ -2996,10 +2996,9 @@ members.get(0) + "\n" +
             return 1;
         }
 
-        /* An inherited method's template is named by its own trait's scope. */
         @Override
-        protected boolean takenByDispatch(TaggedFunctionName f, String templateClass) {
-            return arms.containsKey(f.tagF) ? arms.get(f.tagF).dispatchedAtHome() : super.takenByDispatch(f, templateClass);
+        protected Id declaringTrait(DeclaredMethod f) {
+            return declaringTraits.containsKey(f) ? declaringTraits.get(f) : super.declaringTrait(f);
         }
 
         /**
@@ -3103,7 +3102,7 @@ members.get(0) + "\n" +
                 Functional closure = declared instanceof FunctionalMethod ? new DeclaredMethod(d, (FunctionalMethod) declared)
                                                                           : new DeclaredMethod(d, (DeclaredMethod) declared);
                 if (inherited == null) return new TaggedFunctionName(f.tagA, closure);
-                arms.put(closure, inherited);
+                declaringTraits.put(closure, inherited.declaringTrait());
                 return new TaggedFunctionName(inherited.declaringApi(), closure);
             } else
                 return f;

@@ -310,16 +310,14 @@ public final class ClassPlan {
             return functional;
         }
 
+        /** The type that declares it, with its api where another component declares it. */
+        public Id declaringTrait() {
+            return owner.getName();
+        }
+
         /** The api, or this component, whose class holds its code. */
         public APIName declaringApi() {
             return owner.getName().getApiName().unwrap(api);
-        }
-
-        /** Whether the class that holds its code chooses, where a caller reaches it, among it and more specific declarations. */
-        public boolean dispatchedAtHome() {
-            ClassPlan home = ofTrait(owner.getName(), analyzer, api);
-            Member there = home == null ? null : home.member(functional);
-            return there != null && home.dispatches(there);
         }
 
         /** Whether it answers the type of no value, at a descriptor of its own. */
