@@ -176,7 +176,7 @@ const COUNT_TOOLS = ['explorations/coordinator/tools/checker-count/shadow-src/co
 // The class check red on a defect that the base has too: the repair gives it a row and a line of known.tsv.
 const CLASS_NEW = 'class check: NEW NO METHOD: help of T$Helper, fast-compiler 1'
 const CLASS_KNOWN = ['explorations/coordinator/tools/link-check/known.tsv', 'explorations/fortress-gap-ledger.md', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
-const CLASS_RUN_OK = { how: 'stage', test: 'class check', verdict: 'pass', lines: '0 new; 0 new' }
+const CLASS_RUN_OK = { how: 'stage', test: 'class check', verdict: 'pass', lines: '0 new; 0 new; 0 new' }
 const COUNT_RUN_OK = { how: 'stage', test: 'checker count', verdict: 'pass', lines: 'COUNT SAME 0' }
 // A repair that withdraws the compiled test the gate was red on.
 const WITHDRAWN = [STUB_TEST, 'ProjectFortress/compiler_tests/XXXStub.fss', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
@@ -414,7 +414,7 @@ const SCEN = [
   { name: 'G4 as G3, the repair returns no run of the stage: the whole gate', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, []) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed the tools of checker count and returned no passing run of it' },
   { name: 'G5 the gate red on a finding of the class check that the base has too, the repair gives it its row and its line, and runs the stage: nothing else runs', over: { gate: red([CLASS_NEW]), 'judge:gate': gateRepair, 'repair:gate': repairStub(CLASS_KNOWN, [CLASS_RUN_OK], [{ line: 1, test: 'class check' }]) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'judge:gate': ['A line NEW of the class check'], 'repair:gate': ['two parts, `suites` and `models`'] } },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'judge:gate': ['A line NEW of the class check'], 'repair:gate': ['three parts, `suites`, `models` and `step7`'] } },
   { name: 'G6 as G5, the repair returns no run of the stage: the whole gate', over: { gate: red([CLASS_NEW]), 'judge:gate': gateRepair, 'repair:gate': repairStub(CLASS_KNOWN, []) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed the tools of class check and returned no passing run of it' },
   { name: 'B1 launched without args.baseBuild', over: {}, args: { base: 'BASE' }, agents: '', threwWith: 'args.baseBuild is required' },

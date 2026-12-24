@@ -118,8 +118,7 @@ for program, source in (('MicroGptFlatQuick', 'c4/w/src'), ('MicroGptAplQuick', 
 os.remove(at('args'))
 rc, out = step('models')
 check(rc == 0 and out.count('CHECKED\t') == 3 and out.count('\tknown R-1 1\texit 0, last line: total 5 s\n') == 3 and 'src -o' in args() and '-run MicroGptQuick ' in args(), 'the three model programs are run in their own folders, and read', rc, out, args())
-put(L + 'class-check/met-suites.txt', 'R-1\n')
-check(step('models')[1].count('NOT MET\t') == 1 and 'NOT MET\tR-2\t' in step('models')[1] and step('models')[0] == 0, 'a line of known.tsv that nothing met is told, not red')
+check('NOT MET' not in out, 'while a part has not ended, no word on what was not met', out)
 put(MG + 'MicroGptQuick.txt', 'rc=1 secs=48 MicroGptQuick link=1 | wall: x\n')
 os.remove(at('args'))
 rc, out = step('models')
@@ -130,6 +129,43 @@ check(rc == 1 and 'NOT CHECKED\tMicroGptAplQuick\tthe run that makes the classes
 shutil.rmtree(at(MG))
 rc, out = step('models')
 check(rc == 1 and out.count('NOT CHECKED\t') == 3, 'and so are programs that are not there', rc, out)
+
+S7 = L + 'suite-compiled/'
+def step7():
+    folder(S7 + 'one/root/pristine', ONE)
+    for lib, programs in (('one', ['A', 'B']), ('prelude', ['A'])):
+        put(S7 + lib + '/subset.txt', ''.join('tests\t%s.fss\n' % x for x in programs))
+        for x in programs:
+            put(S7 + '%s/compiled/files/tests/%s.fss/analyzed_cache/%s-12.jar' % (lib, x, x), 'jar of ' + x)
+            os.makedirs(at(S7 + '%s/compiled/files/tests/%s.fss/bytecode_cache' % (lib, x)))
+            os.symlink('../analyzed_cache/%s-12.jar' % x, at(S7 + '%s/compiled/files/tests/%s.fss/bytecode_cache/%s.jar' % (lib, x, x)))
+        os.symlink('../analyzed_cache/not-of-this-program.jar', at(S7 + '%s/compiled/files/tests/A.fss/bytecode_cache/%s.jar' % (lib, ONE if lib == 'one' else PRELUDE)))
+        put(S7 + '%s/compiled/files/tests/A.fss/nativewrapper_cache/native/java/lang/Math.class' % lib, 'a wrapper')
+    put(L + 'class-check/met-suites.txt', '') ; put(L + 'class-check/met-models.txt', 'R-1\n')
+step7()
+real = open(at(T + 'link-check/link-check.sh')).read()
+put(T + 'link-check/link-check.sh', real.replace('cp "$1/answer" "$table"', 'cat "$1/answer" 2>/dev/null > "$table" ; true'))
+rc, out = step('step7')
+K7 = at(L + 'class-check/step7-one')
+check(rc == 0 and out.count('CHECKED\t') == 2 and sorted(os.listdir(K7 + '/bytecode_cache')) == ['A.jar', 'B.jar', ONE + '.jar'] and open(K7 + '/bytecode_cache/B.jar').read() == 'jar of B'
+      and open(K7 + '/bytecode_cache/%s.jar' % ONE).read() == ONE and os.path.exists(K7 + '/nativewrapper_cache/native/java/lang/Math.class') and not os.path.exists(at(S7 + 'one/compiled/files')),
+      'the programs of step 7 stand with their library, one folder for each, and what else step 7 kept is gone', rc, out)
+check(out.count('NOT MET\t') == 1 and 'NOT MET\tR-2\t' in out, 'the part that ends last tells a line of known.tsv that nothing met, and is not red for it', out)
+put(L + 'class-check/step7-one/answer', GONE)
+rc, out = step('step7')
+check(rc == 1 and 'NEW\tNO METHOD: help of T$Helper\tstep7-one 1\t' in out, 'run again it reads what it kept, and a new finding is red', rc, out)
+step7()
+shutil.rmtree(at(S7 + 'prelude/compiled/files'))
+shutil.rmtree(at(L + 'class-check/step7-prelude'))
+rc, out = step('step7')
+check(rc == 1 and out.count('NOT CHECKED\t') == 1 and 'NOT CHECKED\tstep7-prelude\tstep 7 left no program' in out and '\nCHECKED\tstep7-one' in '\n' + out, 'red too: a library whose programs were not kept', rc, out)
+put(S7 + 'prelude/subset.txt', '')
+rc, out = step('step7')
+check(rc == 0 and out.count('CHECKED\t') == 1, 'but not one for which step 7 had no program', rc, out)
+folder(L + 'onelib-jars', ONE)
+tracks()
+step('suites')
+check(not os.path.exists(at(L + 'class-check/met-step7.txt')) and not os.path.exists(at(L + 'class-check/met-models.txt')), 'the first part of a second gate forgets what the parts of the first one met')
 
 # The tool itself, on a track with classes made by hand.
 if os.path.isdir(BUILT + '/ProjectFortress/build/com'):
