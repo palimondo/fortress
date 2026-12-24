@@ -1,6 +1,6 @@
 # Skeptic's report on rung L: walk's imports, a field that holds a function, a pair beside self, two generics at one domain
 
-Judged: d15173bb3c, on 4b11603bae. Verdict: **approved**, with two commits of mine: one repair of walk, and one that gives four gaps their tests and rows.
+Judged: d15173bb3c, on 4b11603bae. Verdict: **approved**, with three commits of mine: one repair of walk, and two that give the gaps beside the rung their tests and rows.
 
 The five steps are right. In some forty programs of my own the new walk answers what the compiled path answers, or refuses what it refuses, at every construct that the rung changed. The differences that I found stood on the base too.
 
@@ -13,13 +13,13 @@ Each program ran under walk on the rung's build and compiled on the one library 
     walk: 7 7 / 8 8 / 5 5 / true true / 77 77 / 2 2.0 / A A / B B / 3 3 / A hue A hue / meth meth     compiled: the same
     walk: own maybe (three times) / nothing nothing / just 3 just 3 / other other                     compiled: the same
 
-`D3` and `D4`, functions called by an alias, run under walk alone, as NEW-L-1 says.
+Two programs that call a function by an alias run under walk alone, as NEW-L-1 says, and one that also writes an array literal does not compile.
 
-**A field that holds a function.** A value parameter and a field of the body, written, unwritten, mutable and assigned in an `atomic` block, generic, over a pair, and one that holds a constructor; applied under a superscript, twice, three items in a row, by `self.h`, in a loose juxtaposition, in a function expression, a local function, a loop, a `typecase`, a `try` and a reduction; a string, a number, `n()` and `n(1, 2)` where the field holds a number; a field that defines an inherited abstract field or getter; a method of an object expression of the name of a field around it. Walk and the compiled path agree on each, the two refusals included. A field and a method of one name, which the new set `arrows` could confuse, is refused by the phase that both paths share ('Getter/setter declarations should not be overloaded with method declarations').
+**A field that holds a function.** A value parameter and a field of the body, written, unwritten, mutable and assigned in an `atomic` block, generic, over a pair, and one that holds a constructor; applied under a superscript, twice, three items in a row, by `self.h`, in a loose juxtaposition, in a function expression, a local function, a loop, a `typecase`, a `try` and a reduction; a string, a number, `n()` and `n(1, 2)` where the field holds a number; a field that defines an inherited abstract field or getter; a method of an object expression of the name of a field around it. Walk and the compiled path agree on each, the two refusals included, but for two programs that the compiled path does not take: the one with mutable fields in an `atomic` block, whose field `c = Box` for a generic object `Box` is a static error (R-1021), and the object expression (R-375). Walk's answers there are right by the text. A field and a method of one name, which the new set `arrows` could confuse, is refused by the phase that both paths share ('Getter/setter declarations should not be overloaded with method declarations').
 
-**A pair beside `self`.** Varargs parameters of numbers and of pairs, a method's own static parameters at a pair and at `()`, a trait's type parameter at a pair, operators with the pair on either side, `IN`, a type assumption, elements that convert, an `override` at `(Any, Any)`, two supertraits of which one declares the pair and one the two parameters, and one object that declares both with return types that fit only if the two are apart. The base refused that last program and a trait with both ('fails because their parameter lists have the same types'); the rung runs both as the compiled path does.
+**A pair beside `self`.** Varargs parameters of numbers and of pairs, a method's own static parameters at a pair and at `()`, a trait's type parameter at a pair, operators with the pair on either side, `IN`, a type assumption, elements that convert, an `override` at `(Any, Any)`, two supertraits of which one declares the pair and one the two parameters, and one object that declares both with return types that fit only if the two are apart. The base refused that last program and a trait with both ('fails because their parameter lists have the same types'); the rung runs both as the compiled path does. One line, an object made over `()`, dies compiled by R-1709, rung V's.
 
-**Two generics at the written static arguments.** Three declarations of a name, sizes, functional and dotted methods, an inherited method, a pair written as one value and as two arguments, `Any`: as compiled.
+**Two generics at the written static arguments.** Three declarations of a name, sizes, functional and dotted methods, an inherited method, a pair written as one value and as two arguments, `Any`: as compiled. The instance as a value, `k = mk[\()\]`, runs under walk and dies compiled (finding 5).
 
 **Programs of `compiler_tests/` and `one_library_tests/`.** The 82 that import by name or with `except`, or hold a field of an arrow type, ran under the new walk: 53 pass. The others are expected failures and refusals of the checker, need an api that has no component, or fail for a reason of walk's own (`Compiled9`, `NamesakeTraitInstance`, `EqualityTest9`, `Compiled5.bp`). Those four I ran on the old code: each fails there in the same way.
 
@@ -50,5 +50,7 @@ After it, `harness-one.sh` over the rung's tests, those of `tests/` that juxtapo
 **4. `tests/XXXImportLocalCollision.fss`, one of the team's, tested nothing**, as the worker saw: its component lacked the `XXX`. I gave it its file's name. It now fails as it was meant to, 'Type name may refer to', and R-1659, which had no reproducer, can name it.
 
 Findings 2 to 4 are in 939b4e3240, with the row texts in `record.md`.
+
+**5. Compiled, an overloaded generic function as a value at a written static argument dies** where two of its declarations take the argument, 'Unable to read serialized data'. Outside the rung, which changes no compiled path; row NEW-L-8 and `compiler_tests/XXXGenericOverloadedValueAtWritten.test`, whose run on the base's compiler ends 'Saw expected failure (Exit code != 0)', 'OK (2 tests)' with its link.
 
 Neither the checker count nor the distance was run: no change reaches the compiled path.
