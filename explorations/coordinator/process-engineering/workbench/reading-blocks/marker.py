@@ -123,7 +123,7 @@ class Form:
         self.LINE = (I.LINE if says != 'never' else I.LINE.replace(' says,', '')) % (', episode, to, passage' if to else '')
         example = [x if x[0] != 'P' or to else x[:6] for x in I.EXAMPLE if to or x[0] != 'E']
         self.about = I.ABOUT % ('You get' if turn else 'Below stands')
-        self.task = I.TASK % dict(lead='%s', line=self.LINE, says=I.SAYS[says] % dict(garbled=GARBLED) if I.SAYS[says] else '', done=I.DONE_SAYS[says], fields=I.FIELDS * to, more=I.MORE * all, to=I.TO * to, episodes=(I.EPISODES + I.KNOWN * turn) * to, 
+        self.task = I.TASK % dict(lead='%s', line=self.LINE, says=I.SAYS[says] % dict(garbled=GARBLED) if I.SAYS[says] else '', done=I.DONE_SAYS[says], fields=I.FIELDS * to, more=I.MORE * all, to=I.TO * to, episodes=(I.EPISODES + I.KNOWN * turn) * to,
                                   example='\n'.join(json.dumps(I.says_out(x, says), ensure_ascii=False) for x in example), last=', then the episodes' * to)
         self.RULES_KEY = hashlib.sha1((self.about + self.task + I.CHECKED * bool(checks)).encode()).hexdigest()
         self.system = self.about + '\n' + self.task % self.lead(None) if turn else 'You mark a conversation for an index, exactly in the form that is asked for.'

@@ -63,6 +63,21 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
 - `to`: the point, the words or the work that it goes back to: the standard's functional and feedback dependence. **An answer, a yes, a no and finished work lead to the very thing:** both passages name the same, and the one settles the whole of the other. That something was said right after it, or as a reply to it, is no tie. Every other point leads to what set it off. Empty if nothing did. A place that lies before the text that the reader got has `seek`, words to search for.
 - `retracts`: a further place in the same form, only where it applies (section 5). `restates` and `replaces` are the same, from a later go.
 - `says`: one plain sentence, at most 20 words. It mends the dictation, and the later steps read it instead of the talk. No query gives it back in place of the words.
+  - It can be left out: `"says": "never"` in the arguments of marker.py or newest.py, or `"needed"`, only where the words can't be understood alone. The later steps then read the subject and the words. Without the setting it is `"always"`.
+  - Tried on the evening of 24 December 2026, each form three times on the two known stretches and the one of October, the step `cut` made. "Always" has the older readings of these stretches too. In brackets the lowest and the highest reading:
+
+    | | always | never | needed |
+    |---|---|---|---|
+    | curator's points found, known stretches | 94 (91 to 95) | 92 (87 to 99) | 89 (86 to 94) |
+    | with a line of their own, known; October | 96; 92 | 96; 90 | 95; 91 |
+    | coordinator's points found, known | 82 (80 to 83) | 78 (71 to 85) | 80 (78 to 81) |
+    | the act right, known; October | 90; 87 | 91; 85 | 91; 82 |
+    | leads to the right text, known | 91 | 90 | 92 |
+    | cents for the three stretches: reading | 69.9 (67 to 74) | 66.2 (59 to 72) | 77.6 (75 to 83) |
+    | the same: the step `again` | 19.8 | 24.2 | 24.1 |
+
+  - The sentence doesn't help the reader to get the act right, and leaving it out saves nothing: the reader writes 10,000 tokens less for the three stretches and thinks 6,600 more, and the later steps have the longer words to read. By "needed" the readers still wrote it for 83 of 100 points.
+  - Over the same points of the key, `again` finds other things from the words than from the sentences: 55 to 60 of 100 alike, where two runs over the sentences have 70. Of the topics, 69 to 82 of 100 pairs of points stay together, where two runs have 91. The key's own repetitions were found from sentences, so this shows a difference and not which is better. Over the readings themselves both forms found about as many of the key's repetitions, 22 of 27 and 18 of 25.
 - `subject`: two to five free words. Queries 3, 5, 8, 11 and 14 to 19 stand on the topics made from it.
 - `episode`: the first point of the episode that it belongs to.
 - `made`: "script". Where the curator goes back to words of the coordinator's that hold no point, a script makes one, an `inform` with the whole sentence. So no reader has to guess what the curator will take up.
