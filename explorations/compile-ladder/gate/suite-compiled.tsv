@@ -21,6 +21,7 @@ tests/Array3SliceAtNonzeroBase.fss	one
 tests/ArrayElementAlgebra.fss	one
 tests/ArrayFactoryAbstractNumber.fss	one
 tests/ArrayFactoryNumberTypes.fss	one
+tests/ArrayFactoryOtherTypes.fss	one
 tests/ArrayInferredElementVectorWalk.fss	one
 tests/ArrayLiteralWholeStaticArgsSizeWalk.fss	one
 tests/ArrayScalarExtension.fss	one
@@ -397,6 +398,7 @@ tests/XXXGenericMethodBoundUnimportedApiWalk.fss	one
 tests/XXXGenericMethodReceiverEqualDomainWalk.fss	one
 tests/XXXGenericMethodSharedKeyMeetWalk.fss	one
 tests/XXXGenericMethodTraitWhereWalk.fss	one
+tests/XXXGenericNullaryBesideOneAtVoid.fss	one
 tests/XXXGenericObjectFunctionalMethodStaticArgOverloadedWalk.fss	one
 tests/XXXGenericPairWhereExcludesTogetherWalk.fss	one
 tests/XXXGetterCalledWithParensRefusedWalk.fss	one
