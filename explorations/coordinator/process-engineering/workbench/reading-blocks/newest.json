@@ -1,6 +1,6 @@
 {
  "out": "/tmp/claude-0/s/942566632896/scratchpad/newest-third",
- "name": "", "from": "2026-11-15", "part": 850000, "size": 38000, "lanes": 8, "most": 48000,
+ "name": "", "from": "2026-11-15", "part": 850000, "size": 38000, "lanes": 14, "most": 48000,
  "steps": [["read", "middle", "medium"], ["cut", "small", "medium"], ["extras", "small", "medium"], ["claims", "small", "medium"], ["again", "middle", "medium"], ["topics", "large", "low"]],
  "dollars": {"read": 8.8, "cut": 0.15, "extras": 0.75, "claims": 0.1, "again": 2.1, "topics": 1.0}, "minutes": 21,
  "known": "known.json"

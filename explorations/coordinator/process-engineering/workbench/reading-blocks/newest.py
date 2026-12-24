@@ -17,7 +17,7 @@ The steps, for each context: "read", the talk, in pieces of about "size" charact
 of the curator's that a reader has read in the talk. A step is done anew if its question has changed since, and with it all that follow.
 
 ARGS: "out": the run's folder; "name": the lenses are marks-NAMEtalk and so on; "from": the oldest day; "part": characters of a part;
-      "lanes": sessions at once, eight at most; "steps": [[step, reader, effort], ...]; "dollars": what a million characters cost in
+      "lanes": sessions at once, sixteen at most; "steps": [[step, reader, effort], ...]; "dollars": what a million characters cost in
       each step, "minutes": how long all steps take for them; "known": the file of the known days
 """
 import collections
@@ -300,8 +300,8 @@ def main(file, *what):
     if what[:1] == ('--with',):
         return K.names(a, what[1:]) and None
     N = Newest(a)
-    if a.get('lanes', 8) > 8:
-        sys.exit('the machine is shared: eight sessions at once are the most')
+    if a.get('lanes', 8) > 16:
+        sys.exit('the machine is shared: sixteen sessions at once are the most')
     if what[:1] == ('--plan',):
         return N.show_plan()
     if what[:1] == ('--state',):
