@@ -2068,7 +2068,7 @@ object STypesUtil {
     // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None
     def excludes(o: D, p: D, a: TypeSchemaAnalyzer): Option[Boolean] =
       if (o._1.isInstanceOf[FunctionalMethod] != p._1.isInstanceOf[FunctionalMethod] ||
-          selfAt(o._1) != selfAt(p._1)) None
+          selfAt(o._1) != selfAt(p._1) || !takesAsMany(o._1, p._1)) None
       else (paramsOf(o), paramsOf(p)) match {
         case (Some(od), Some(pd)) =>
           if (a.equivalentED(pd, od)) Some(true)
@@ -2134,6 +2134,20 @@ object STypesUtil {
   }
 
   /**
+   * Of two methods of one kind, o takes each number of arguments that p takes. A dotted call
+   * passes its arguments as one tuple, which one parameter of o may hold. A functional method's
+   * parameter type holds self in its place (overloading.tex, "Applicability to Named Functional
+   * Calls"), so the types without self compare only where the parameters are as many: x: Any
+   * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number.
+   */
+  private def takesAsMany(o: Functional, p: Functional): Boolean = {
+    def varargs(f: Functional) = !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
+    if (!o.isInstanceOf[FunctionalMethod]) true
+    else if (varargs(o)) p.parameters.size - (if (varargs(p)) 1 else 0) >= o.parameters.size - 1
+    else !varargs(p) && o.parameters.size == p.parameters.size
+  }
+
+  /**
    * The method declarations of the trait or object tt and of the types that it extends
    * (allMethods), without each declaration that another replaces: one of the same name
    * and kind, with self at the same position, declared by a type strictly below the
@@ -2158,7 +2172,7 @@ object STypesUtil {
     def replaces(o: D, p: D): Boolean =
       !(o._1 eq p._1) &&
       o._1.isInstanceOf[FunctionalMethod] == p._1.isInstanceOf[FunctionalMethod] &&
-      selfAt(o._1) == selfAt(p._1) &&
+      selfAt(o._1) == selfAt(p._1) && takesAsMany(o._1, p._1) &&
       analyzer.lteq(o._3, p._3) && !analyzer.lteq(p._3, o._3) &&
       ((paramsWithoutSelfApart(o._1, o._2, taken), paramsWithoutSelfApart(p._1, p._2, taken)) match {
         case (Some(od), Some(pd)) => tsa.equivalentED(pd, od)

@@ -1,0 +1,25 @@
+(* A functional method's parameter type holds the self parameter in its place, so an override m(self, x: Any) overrides the inherited m(self, a: ZZ32), and neither m(self) nor m(self, a: ZZ32, b: ZZ32), whose parameter types have another number of elements: a call of one or of three arguments still runs those (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, section "Applicability to Named Functional Calls"). *)
+component OverrideFunctionalAnyKeepsOthers
+export Executable
+
+trait T
+  m(self): String = "T none"
+  m(self, a: ZZ32): String = "T one"
+  m(self, a: ZZ32, b: ZZ32): String = "T two"
+end
+
+object O extends T
+  override m(self, x: Any): String = "O"
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    t: T = O
+    assert(m(O, n), "O", "m(O, n) runs the override")
+    assert(m(t, n), "O", "and through the trait")
+    assert(m(O), "T none", "m(O)")
+    assert(m(t, n, n), "T two", "m(t, n, n)")
+    println("PASS")
+  end
+
+end
