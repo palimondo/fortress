@@ -6762,10 +6762,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    /**
     * sets up a CodeGen in which to create a initialization method for an object
     * 
-    * @param params - input parameters to init function.  If empty, don't need to
-    * 					add a self parameter either (might not be able to if not for an object/trait)
-    * 					Note that this is needed to put stack parameters into the method scope
-    * 					for the inputs.
+    * @param params - input parameters to init function, which stand in its scope.  Slot 0 is the
+    * 					object's own: self is in no initializer's scope.
     * @return
     */
    private CodeGen initializeInitMethod(List<Param> params) {
@@ -6778,10 +6776,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 	                            null,
 	                            null);
 	   initCodeGen.mv.visitCode();
-	   if (params.size() > 0 ) {
-		   initCodeGen.addSelf();
-		   initCodeGen.addParams(params, Naming.NO_SELF);
-	   }
+	   initCodeGen.mv.reserveSlot0();
+	   initCodeGen.addParams(params, Naming.NO_SELF);
 	   return initCodeGen;
    }
    
