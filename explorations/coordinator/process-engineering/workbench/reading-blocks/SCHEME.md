@@ -74,10 +74,10 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
     | the act right, known; October | 90; 87 | 91; 85 | 91; 82 |
     | leads to the right text, known | 91 | 90 | 92 |
     | cents for the three stretches: reading | 69.9 (67 to 74) | 66.2 (59 to 72) | 77.6 (75 to 83) |
-    | the same: the step `again` | 19.8 | 24.2 | 24.1 |
+    | the same: the step `again` | 19.8 | 24.2 | 27.0 |
 
   - The sentence doesn't help the reader to get the act right, and leaving it out saves nothing: the reader writes 10,000 tokens less for the three stretches and thinks 6,600 more, and the later steps have the longer words to read. By "needed" the readers still wrote it for 83 of 100 points.
-  - Over the same points of the key, `again` finds other things from the words than from the sentences: 55 to 60 of 100 alike, where two runs over the sentences have 70. Of the topics, 69 to 82 of 100 pairs of points stay together, where two runs have 91. The key's own repetitions were found from sentences, so this shows a difference and not which is better. Over the readings themselves both forms found about as many of the key's repetitions, 22 of 27 and 18 of 25.
+  - Over the same points of the key, `again` finds other repetitions from the words than from the sentences: 55 to 57 of 100 alike, where two runs over the sentences have 70. Of the topics, 69 to 82 of 100 pairs of points stay together, where two runs have 91. The key's own repetitions were found from sentences, so this shows a difference and not which is better. Over the readings themselves both forms found about as many of the key's repetitions, 22 of 27 and 18 of 25.
 - `subject`: two to five free words. Queries 3, 5, 8, 11 and 14 to 19 stand on the topics made from it.
 - `episode`: the first point of the episode that it belongs to.
 - `made`: "script". Where the curator goes back to words of the coordinator's that hold no point, a script makes one, an `inform` with the whole sentence. So no reader has to guess what the curator will take up.
