@@ -1128,11 +1128,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     };
 
     /*
-     * Stops at an override that keeps a declaration from the trait or object tt and that cannot
-     * be compiled yet (checkOverrideCompilable): tt's own, or one that it inherits through
-     * another than its first supertrait, whose class has been checked.
+     * Stops at an override that keeps a declaration from the type of plan and that cannot be
+     * compiled yet (checkOverrideCompilable): the type's own, or one that it inherits through
+     * another than its first supertrait, whose class has been checked.  Stops too at a varargs
+     * method beside another between which the class would have to choose.
      */
-    private void checkOverridesCompilable(TraitType tt) {
+    private void checkCompilable(ClassPlan plan) {
         List<TraitTypeWhere> extendsClause = NodeUtil.getExtendsClause(currentTraitObjectDecl);
         Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
         if (payloadObjectSuper == null && !extendsClause.isEmpty() && extendsClause.get(0).getBaseType() instanceof TraitType)
@@ -1140,8 +1141,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      STypesUtil.allMethods((TraitType) extendsClause.get(0).getBaseType(), typeAnalyzer).secondSet())
                 viaFirst.add(f._1());
         for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
-                 hiddenByPlace(STypesUtil.overriddenNotProvided(tt, typeAnalyzer)))
+                 hiddenByPlace(STypesUtil.overriddenNotProvided(plan.type, typeAnalyzer)))
             if (!viaFirst.contains(h._4())) checkOverrideCompilable(h._1(), h._2(), h._4());
+        ClassPlan.Member varargs = plan.varargsBesideAnother(viaFirst);
+        if (varargs != null)
+            throw sayWhat((ASTNode) varargs.functional().name(), "Can't compile a varargs method beside another of its name with as many parameters yet, " +
+                          "where some arguments can fit both.");
     }
 
     /* The inherited declarations that stand in dispatches of the current trait or object, by their instances there. */
@@ -5525,7 +5530,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), false, typeAnalyzer, thisApi(), cnb.className);
         Map<String, ClassPlan.Entry> planned =
             plan.classEntries(payload != null ? null : ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()));
-        checkOverridesCompilable(plan.type);
+        checkCompilable(plan);
         cw.atInstance(plan.atInstance(planned));
         cw.startBridges();
         Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = dispatched(planned);
@@ -6324,7 +6329,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         /* The bridges from inherited declarations and the dispatch methods among them, each
          * where the trait's own methods leave its name and descriptor free (CodeGenClassWriter). */
         Map<String, ClassPlan.Entry> planned = plan.classEntries(ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()));
-        newcg.checkOverridesCompilable(plan.type);
+        newcg.checkCompilable(plan);
         newcg.cw.atInstance(plan.atInstance(planned));
         newcg.cw.startBridges();
         Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = newcg.dispatched(planned);
