@@ -1,5 +1,5 @@
 #!/bin/bash
-# run.sh <out-folder> <scratch> [prelude|one]...: counts what the tree check (compiler/TreeCheck.java) answers of the
+# run.sh <out-folder> <scratch> [prelude|one]... [P.fss]...: counts what the tree check (compiler/TreeCheck.java) answers of the
 # trees of every program that the compiled path is tested on, without stopping a compile. Run it in a built tree.
 #
 # The programs, each compiled once in one JVM for each library, with caches that start empty, so that each library's own
@@ -10,6 +10,7 @@
 #            mg-compiled.sh lays them out, and the programs that a .test file of one_library_tests names
 # To each come the programs of the interpreter's suite that the gate compiles against that library
 # (explorations/compile-ladder/gate/suite-compiled.tsv).
+# With files named, the library's components and those files alone, against the library named, or the prelude.
 # A program that the compiler refuses has no tree to look at: its refusal is in the log, and most are what their tests expect.
 #
 # Writes into <out-folder>, for each library L: L.tsv, one line for each stage, rule, kind and writer (TreeCount.java's
@@ -19,10 +20,12 @@
 # On a machine that three others share, about a quarter of an hour for the one library's programs, and less for the prelude's.
 set -u
 SELF=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$SELF/../../../.." && pwd)
-[ $# -ge 2 ] || { echo "usage: run.sh <out-folder> <scratch> [prelude|one]..." >&2; exit 2; }
+[ $# -ge 2 ] || { echo "usage: run.sh <out-folder> <scratch> [prelude|one]... [P.fss]..." >&2; exit 2; }
 mkdir -p "$1" "$2" || exit 2
 OUT=$(cd "$1" && pwd) W=$(cd "$2" && pwd); shift 2
-[ $# -gt 0 ] || set -- prelude one
+LIBRARIES=() FILES=()
+for a in "$@"; do case $a in *.fss) FILES+=("$(realpath "$a")") || exit 2 ;; *) LIBRARIES+=("$a") ;; esac; done
+[ ${#LIBRARIES[@]} -gt 0 ] || { [ ${#FILES[@]} -gt 0 ] && LIBRARIES=(prelude) || LIBRARIES=(prelude one); }
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64 PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH FORTRESS_HOME=$ROOT FORTRESS_THREADS=1
 unset JAVA_TOOL_OPTIONS FORTRESS_CACHES FORTRESS_LIBRARY FORTRESS_SOURCE_PATH JAVA_FLAGS
 P=$ROOT/ProjectFortress
@@ -58,15 +61,16 @@ models () {
   ls "$M"/c4/w/src/*.fss "$M"/apl/x/mg/*.fss "$M"/c5/w/src/*.fss
 }
 
-for L in "$@"; do
+for L in "${LIBRARIES[@]}"; do
   case $L in
     prelude) unset FORTRESS_LIBRARY
          { for c in LibraryBuiltin/AnyType LibraryBuiltin/CompilerBuiltin ../Library/CompilerLibrary ../Library/CompilerAlgebra ../Library/CompilerSystem; do realpath "$P/$c.fss"; done
-           programs "$P"/{compiler_tests,parser_tests,library_tests,other_compiler_tests}; suite "$L"; } > "$W/$L.list" ;;
+           [ ${#FILES[@]} -gt 0 ] && printf '%s\n' "${FILES[@]}" ||
+             { programs "$P"/{compiler_tests,parser_tests,library_tests,other_compiler_tests}; suite "$L"; }; } > "$W/$L.list" ;;
     one) export FORTRESS_LIBRARY=one
          { programs "$P/one_library_tests" | grep -xF -f <(sed -n 's/^tests=//p' "$P/one_library_tests/OneLibraryComponents.test" | tr ' ' '\n' | sed "s#^#$P/one_library_tests/#; s#\$#.fss#" | xargs realpath -m)
-           models
-           programs "$P/one_library_tests"; suite "$L"; } | awk '!seen[$0]++' > "$W/$L.list" ;;
+           [ ${#FILES[@]} -gt 0 ] && printf '%s\n' "${FILES[@]}" ||
+             { models; programs "$P/one_library_tests"; suite "$L"; }; } | awk '!seen[$0]++' > "$W/$L.list" ;;
     *) echo "run.sh: no library $L" >&2; exit 2 ;;
   esac
   CP=$("$ROOT/bin/fortress_classpath" | tail -1)
