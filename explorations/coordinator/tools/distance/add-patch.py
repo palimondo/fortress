@@ -193,14 +193,14 @@ rep("""            errors.addAll(new OverloadingChecker(index, env).checkOverloa
                 return result;
             }""")
 
-# export and variance (components)
+# export (components) and variance
 rep("""                errors.addAll(ExportChecker.checkExports((ComponentIndex)index, env));
                 result = addErrors(errors, result);""",
 """                try { errors.addAll(ExportChecker.checkExports((ComponentIndex)index, env)); } """ + CATCH % "export" + """
                 __mark = probeStage(__all, __unit, "export", errors, __mark);
                 result = addErrors(errors, result);""")
-rep("""                errors.addAll(VarianceChecker.run((Component) result.ast()));""",
-"""                try { errors.addAll(VarianceChecker.run((Component) result.ast())); } """ + CATCH % "variance" + """
+rep("""                errors.addAll(VarianceChecker.run((CompilationUnit) result.ast()));""",
+"""                try { errors.addAll(VarianceChecker.run((CompilationUnit) result.ast())); } """ + CATCH % "variance" + """
                 __mark = probeStage(__all, __unit, "variance", errors, __mark);""")
 
 io.open(p, "w", encoding="utf-8").write(t)
