@@ -24239,3 +24239,249 @@ rewritten
 rewritten
 
 | 1242 | the library order's five `fortress compile` commands can each report exit 0 and leave the bytecode cache with no jar, though the analysis caches fill, so a compiled run that follows finds no library | CONTESTED | implementation gap (tools) | silent | none | the boxing probe | siblings: R-757. Seen once, on 2026-09-15; no later run of it is recorded; the cause is not known. After `rm -rf default_repository/caches/*_cache default_repository/caches/logs`, the five compiles of `AnyType`, `CompilerBuiltin`, `CompilerLibrary`, `CompilerAlgebra` and `CompilerSystem` reported `exit=0`, and `bytecode_cache/` stayed empty (`explorations/perf-probes/boxing/REPORT.md`, section 1; `libcompile.out`). R-757 may share the cause; no source shows that. Workaround: run the same commands again, one at a time, and check the five jars before a compiled run (the `fortress-repo` skill's `build-and-caches.md`, "The library order"). |
+
+### Row 757
+
+closed by 7ab68ae34
+
+| 757 | `fortress compile` never looks at the jar: after `fortress typecheck` of the same file it writes none and exits 0, so with an older jar there, a program edited, type-checked, compiled and run prints what it printed before the edit, and with none, `fortress run` stops, 'Could not load P' | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | climb batch 17 rung A | siblings: 1242, 1612, 1613, 1614. The old program runs at e95e207f4e (the script's 2): `Step` compiled, edited, `typecheck`, `compile`, exit 0, `run`: the old text. No jar at 3aea3da53, also with the jars deleted and the analysis cached: five prelude compiles exit 0, no jar. `repository/GraphRepository.java:283` takes a component whose `analyzed_cache` entry is no older than its source as done, and `isStale` (`:614`) compares source dates and foreign classes, never the jar. Workaround: compile before any typecheck of the file; else `touch` it. |
+
+### Row 757
+
+rewritten
+
+| 757 | `fortress compile` never looks at the jar: after `fortress typecheck` of the same file it writes none and exits 0, so with an older jar there, a … | FIXED | implementation gap (tools) | silent | none | climb batch 17 rung A | fixed `7ab68ae34`; test method `testAnEditThatWasTypecheckedFirstIsCompiled`; full text: history, R-757 |
+
+### Row 1540
+
+closed by 7ab68ae34
+
+| 1540 | a library component's class files depend on what was compiled before it: the one library's `FortressBuiltin` writes 8 of its 49 classes otherwise after `FortressLibrary` than before it, and the prelude's `CompilerLibrary` 67 of its 213 otherwise after `CompilerBuiltin` than before it | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e12-link-builds-the-library.sh` | rung F's finish-up | siblings: 1576, whose cause it shares, and 1484. At e95e207f4e. The prelude, by the reproducer: `fortress link` from an empty folder compiles `CompilerLibrary` before `CompilerBuiltin`, the library order after it. The one library: `old-fortress.sh <base> <copy of caches-one without FortressBuiltin's jar and .tfs> compile LibraryBuiltin/FortressBuiltin.fss` with `FORTRESS_LIBRARY=one`, against the jar of `OneLibraryComponents.test` (`byte-oracle/jarcmp.py`): the cold jar holds 34 numerals at `ZZ32`, `ZZ64` and `RR64` as coercion places, the other none; with `FortressLibrary-*.tfs` removed from the copy too, no class differs. |
+
+### Row 1540
+
+rewritten
+
+| 1540 | a library component's class files depend on what was compiled before it: the one library's `FortressBuiltin` writes 8 of its 49 classes otherwise … | FIXED | implementation gap (codegen) | silent | none | rung F's finish-up | fixed `7ab68ae34`; test method `testTheCheckOfAnAskedComponentServesItsCompileAndChangesNoOther`; a link from an empty folder and the library order give the prelude's 581 class files alike (`explorations/compile-ladder/rung-store-of-components/REPORT.md`, "3. The tests"); full text: history, R-1540 |
+
+### Row 1576
+
+closed by 7ab68ae34
+
+| 1576 | on the compiled path one source compiled by one build gives two sets of class files: a numeral at a built-in number type is a constant only where `analyzed_cache` holds, no older than its source, the entry of the library component that declares the coercion, `CompilerBuiltin` or `FortressLibrary` | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/reviews/architecture-debt-2026-12-22/programs/NumeralPlaces.fss` | climb batch 42c rung K4 | siblings: 1540, 1610, 1611. At e95e207f4e, compiled into a copy of the base build's caches, `NumeralPlaces$total.<clinit>` reads `iconst_0; invokestatic FZZ32.make`; less `CompilerBuiltin-*.tfs`, or with it dated before its source, the field `numeral%coercion%0`, a null test and a call. With `FORTRESS_LIBRARY=one`, `FortressLibrary-*.tfs` decides. Of 404 programs of `compiler_tests/`, 290 differ so (`disk-caches-2026-12-22/scripts/e2-states.sh`). Cause: `NumeralCoercionFold.cached` (`:108-124`) answers null, with no error. Both forms run alike while the coercion's body stays as it was (1611). Compare jars only from caches in one state. |
+
+### Row 1576
+
+rewritten
+
+| 1576 | on the compiled path one source compiled by one build gives two sets of class files: a numeral at a built-in number type is a constant only where … | FIXED | implementation gap (codegen) | silent | none | climb batch 42c rung K4 | fixed `7ab68ae34`; test method `testANumeralIsTheConstantOfTheSourcesAsTheyStand`; full text: history, R-1576 |
+
+### Row 1611
+
+closed by 7ab68ae34
+
+| 1611 | a compiled program keeps the constant that its numeral was folded to when the library component whose coercion body gave it changes and is compiled again: `fortress compile` of the program writes nothing, and it runs with the old value beside a new program with the new one | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e10-coercion-body.sh` | probe disk-caches-2026-12-22 | siblings: 1576. At e95e207f4e, over a copy of the prelude: `x: RR64 = 7` in `Seven`, then `RR64`'s coercion edited to divide by the radix and `CompilerBuiltin` compiled: `Seven`, compiled again, prints 7.0, and `Later`, the same text, 0.7. `NumeralCoercionFold.cached` (`compiler/codegen/NumeralCoercionFold.java:108-124`) tells the repository nothing, and a component's staleness follows apis alone (`repository/GraphRepository.java:576-640`). Any fact read from another component's tree has the same fault. Repair, with a prototype: `explorations/perf-probes/component-summary/REPORT.md`. |
+
+### Row 1611
+
+rewritten
+
+| 1611 | a compiled program keeps the constant that its numeral was folded to when the library component whose coercion body gave it changes and is compiled … | FIXED | implementation gap (codegen) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testANumeralIsTheConstantOfTheSourcesAsTheyStand`; full text: history, R-1611 |
+
+### Row 1612
+
+closed by 7ab68ae34
+
+| 1612 | a compile of one of two programs of one name, in two folders, leaves the other's jar in place and exits 0, so `fortress run` runs the wrong program: `a/Twin`, `b/Twin`, then `a/Twin` compiled again, prints b's text | NEGATIVE-VERIFIED | implementation gap (tools) | `preliminaries/overview.tex`, "The Fortress Programming Environment" | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | probe disk-caches-2026-12-22 | siblings: 757. The chapter: the newly installed component "shadows the old one". An entry of `analyzed_cache` is named by the component and a hash of its source's path (`compiler/NamingCzar.java:263-265`), its jar by the component alone (`compiler/codegen/CodeGen.java:482`), and the repository never looks at the jar. Run at e95e207f4e (the script's 1, `programs/twin/`). Workaround: a caches folder for each program, as `mg-compiled.sh` does. |
+
+### Row 1612
+
+rewritten
+
+| 1612 | a compile of one of two programs of one name, in two folders, leaves the other's jar in place and exits 0, so `fortress run` runs the wrong program: … | FIXED | implementation gap (tools) | `preliminaries/overview.tex`, "The Fortress Programming Environment" | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testTheLastCompiledOfTwoProgramsOfOneNameIsThere`; full text: history, R-1612 |
+
+### Row 1613
+
+closed by 7ab68ae34
+
+| 1613 | a source replaced by a file with an older date is taken as unchanged: `fortress compile` writes nothing and exits 0, and `fortress run` runs the program that was there before | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e (the script's 3): `Step.fss` compiled and run, then replaced by `cp -p` of an older file, then compiled, exit 0, and run: it prints the replaced text. An entry holds nothing of its source but the path; the test is `youngest source > entry` by file dates (`repository/GraphRepository.java:614`), so `mv`, `cp -p` or an unpacked archive goes unseen, on both paths by reading. Workaround: `touch` the source. |
+
+### Row 1613
+
+rewritten
+
+| 1613 | a source replaced by a file with an older date is taken as unchanged: `fortress compile` writes nothing and exits 0, and `fortress run` runs the … | FIXED | implementation gap (tools) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testASourceReplacedByAnOlderFileIsCompiled`; full text: history, R-1613 |
+
+### Row 1614
+
+closed by 7ab68ae34
+
+| 1614 | `fortress compile` reads back an api's entry that an earlier phase left, as if it were finished: after `fortress disambiguate` of a component or an api whose api declares a type alias, a valid component is refused, "does not define all declarations", or the checker dies with a `MatchError` | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e (the script's 4, `programs/alias/`): without the `disambiguate`, `Lengths` and `UseLengths` compile and print 42. The commands `disambiguate`, `grammar`, `desugar` and `typecheck` write the same files of `analyzed_cache` as `compile` (`Shell.java:74-75`, `repository/CacheBasedRepository.java:104-141`), and no entry says which phase it reached; the alias is expanded in a later phase. Workaround: a caches folder of its own for each of these commands. |
+
+### Row 1614
+
+rewritten
+
+| 1614 | `fortress compile` reads back an api's entry that an earlier phase left, as if it were finished: after `fortress disambiguate` of a component or an … | FIXED | implementation gap (tools) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testAnEntryOfAnEarlierPhaseIsNotTakenAsFinished`; full text: history, R-1614 |
+
+### Row 1615
+
+closed by 7ab68ae34
+
+| 1615 | the entry of a root api of the library is never made again when an api that it imports changes: with `StandardTotalOrder` renamed in `CompilerAlgebra.fsi`, which `CompilerBuiltin.fsi` imports by its old name, a compile from a filled folder passes, and one from an empty folder reports 3 errors | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e5-roots.sh` | probe disk-caches-2026-12-22 | At e95e207f4e. The roots, which every unit depends on (`compiler/WellKnownNames.java:117-142`), are `CompilerLibrary`, `CompilerBuiltin`, `CompilerAlgebra` and `AnyType`, or `FortressLibrary`, `FortressBuiltin` and `AnyType`. Their nodes get no edge: the line is commented out (`repository/GraphRepository.java:155`) since the team's f86b10acf5 of 2009-07-14, with no reason. Under walk, an edit of `Stream.fsi` leaves `FortressLibrary`'s api entry. Workaround: `touch` the root apis after an edit of an api that they import. |
+
+### Row 1615
+
+rewritten
+
+| 1615 | the entry of a root api of the library is never made again when an api that it imports changes: with `StandardTotalOrder` renamed in … | FIXED | implementation gap (tools) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testAnApiThatARootApiImportsIsReadByIt`; full text: history, R-1615 |
+
+### Row 1616
+
+closed by 7ab68ae34
+
+| 1616 | a cache entry that its writer did not finish stops every later run that reads it, with a message that names no file, until it is deleted by hand: walk killed while it writes `FortressLibrary`'s api entry, then walk twice, "bug! Error reading node type FnHeader", exit 1 | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e8-torn.sh` | probe disk-caches-2026-12-22 | siblings: 1576. At e95e207f4e, one SIGKILL under walk, and entries cut in half: an api's or the program's own entry stops `compile` ("Error reading node type Param"), `FortressLibrary`'s two trees stop walk, and `CompilerBuiltin`'s tree makes the numeral fold print `EOFException` and compile other bytecode, exit 0. `ASTIO.writeJavaAst` writes in place (`nodes_util/ASTIO.java:115-120`), and the new date makes the entry valid. A second process that reads meanwhile can meet the same (no run). Workaround: delete the entry. |
+
+### Row 1616
+
+rewritten
+
+| 1616 | a cache entry that its writer did not finish stops every later run that reads it, with a message that names no file, until it is deleted by hand: walk … | FIXED | implementation gap (tools) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test methods `testAnEntryCutInHalfIsMadeAgain` and `testAnEntryOfWalkCutInHalfIsMadeAgain`; full text: history, R-1616 |
+
+### Row 1617
+
+closed by 7ab68ae34
+
+| 1617 | a helper's method renamed at the same signature is not seen as a change of the helper class: `fortress compile` of a program that binds it writes nothing and exits 0, and the run dies with `NoSuchMethodError`, where a compile without the program's entry refuses, "names no static helper" | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e11-helper.sh` | probe disk-caches-2026-12-22 | At e95e207f4e, with a helper class of the probe's own. `ForeignJava.subsetHash` (`repository/ForeignJava.java:419-436`) hashes the types of each public method, not its name. A changed result type is seen. `ant compileAll` hides it in the tree's own caches, which it empties when a helper changes; a private folder keeps it. Repair: hash the name too. |
+
+### Row 1617
+
+rewritten
+
+| 1617 | a helper's method renamed at the same signature is not seen as a change of the helper class: `fortress compile` of a program that binds it writes … | FIXED | implementation gap (tools) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testARenamedHelperIsRefusedAtTheCompile`; full text: history, R-1617 |
+
+### Row 1618
+
+closed by 7ab68ae34
+
+| 1618 | the caches folder is worked out twice, by Java and by two shell scripts, and they differ: with `JAVA_FLAGS="-Dfortress.caches=F"`, the form that `default_repository/configuration` prints as its example, a compile writes to F, and `fortress run` looks in the default folder, "Could not load Step" | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e1-names-and-states.sh` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e (the script's 5). `ProjectProperties.CACHES` (`repository/ProjectProperties.java:299-302`) reads the property, the variable, then the configuration files, `.fortress/` and `~/.fortress/` among them; `bin/fortress_classpath` and `bin/run_classpath` read only the variable. The same split holds for `-Dfortress.library=one`. Workaround: set `FORTRESS_CACHES` and `FORTRESS_LIBRARY`. |
+
+### Row 1618
+
+rewritten
+
+| 1618 | the caches folder is worked out twice, by Java and by two shell scripts, and they differ: with `JAVA_FLAGS="-Dfortress.caches=F"`, the form that … | FIXED | implementation gap (tools) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testTheScriptsAndTheCompilerNameOneFolder`; full text: history, R-1618 |
+
+### Row 1619
+
+closed by 7ab68ae34
+
+| 1619 | one private caches folder used with both libraries can keep a jar of the other library: a component compiled with the prelude, with `FORTRESS_LIBRARY=one`, then with the prelude again leaves the one library's jar, and the last compile writes nothing and exits 0 | NEGATIVE-VERIFIED | implementation gap (tools) | silent | `explorations/reviews/disk-caches-2026-12-22/scripts/e7-both-libraries.sh` | probe disk-caches-2026-12-22 | siblings: 757. At e95e207f4e: `Greeting.jar` has 552 bytes after the first compile, 536 after the second and the third. The two libraries' api entries lie side by side in the folder, so after one compile with each both look current, and no entry of a program says which library it was compiled with. The default folders are apart (`repository/ProjectProperties.java:299-302`), so only a folder named by `FORTRESS_CACHES` meets this. The switch-over ends it. Workaround: one folder for each library. |
+
+### Row 1619
+
+rewritten
+
+| 1619 | one private caches folder used with both libraries can keep a jar of the other library: a component compiled with the prelude, with … | FIXED | implementation gap (tools) | silent | none | probe disk-caches-2026-12-22 | fixed `7ab68ae34`; test method `testTheLastCompilesLibraryGivesTheJar`; full text: history, R-1619 |
+
+### Row 1667
+
+closed by 7ab68ae34
+
+| 1667 | a component's jar depends on what else its JVM checked, where a class name holds a type or size that the checker opened from a `comprises` clause: against the one library, `List.jar` names `E#160` and `E#161` compiled after seven other components, and `E#22` and `E#23` compiled alone | NEGATIVE-VERIFIED | implementation gap (checker) | silent | `explorations/perf-probes/component-summary/tools/opened-names.sh` | probe component-summary | siblings: 1488, 1430. At 386ad87512: one class differs, `List$AnyList$DefaultTraitMethods`, by the numbers alone; so do `OpenTypeChecker` and `OpenTypeWhereConstraintChecker` of `compiler_tests/`. `Formula.openedSizes` (`scala_src/typechecker/Formula.scala:148-149`) counts over the JVM. No run shows a program that behaves otherwise. Repair, tried: `patches/0002-opened-sizes-numbered-in-a-component.patch` beside the script starts the count at each component's check. Workaround: compare jars that were compiled in one order. |
+
+### Row 1667
+
+rewritten
+
+| 1667 | a component's jar depends on what else its JVM checked, where a class name holds a type or size that the checker opened from a `comprises` clause: … | FIXED | implementation gap (checker) | silent | none | probe component-summary | fixed `7ab68ae34`; test method `testTheNamesOfOpenedTypesFromOneCompileToTheNext`; full text: history, R-1667 |
+
+### Row 1684
+
+closed by 7ab68ae34
+
+| 1684 | a program linked through the linker's table (`tlink alink Greeter Ralph`) loses its link when it is edited and linked again: `fortress link` exits 0 and the run stops with `NoClassDefFoundError: Greeter` | NEGATIVE-VERIFIED | implementation gap (tools) | `basic/components/overview.tex`, "Overview" | `explorations/reviews/repository-harvest-2026-12-23/evidence/linker.sh` | repository harvest 2026-12-23 | siblings: R-320. At 54323c51ee (the script's 5), and the same with rung S's patches. `Linker.linkMyComponent` (`linker/Linker.java:236-246`) asks `global.map` what the api's name was rewritten to last time, 'Ralph', and looks for that in the jar, but a new compile has written 'Greeter' again. These notes on a jar are cleared neither when the jar is made again nor by `tlink reset` (`linker/RepoState.java:322-329`). Workaround: delete `global.map` in the caches folder, then `alink` again. |
+
+### Row 1684
+
+rewritten
+
+| 1684 | a program linked through the linker's table (`tlink alink Greeter Ralph`) loses its link when it is edited and linked again: `fortress link` exits 0 … | FIXED | implementation gap (tools) | `basic/components/overview.tex`, "Overview" | none | repository harvest 2026-12-23 | fixed `7ab68ae34`; test method `testAProgramLinkedToAnotherImplementationIsLinkedAgain`; full text: history, R-1684 |
+
+### Row 1607
+
+closed by 29a40812a
+
+| 1607 | the compiled checker refuses every component that it checks after one with a variance error in the same JVM, with the earlier component's error: `VarianceAfter`, 'VarianceRefused.fss:5:12: Type error: static parameter T is declared to be covariant but …' | NEGATIVE-VERIFIED | implementation gap (checker) | silent | `explorations/reviews/architecture-debt-2026-12-22/programs/VarianceAfter.test` | review architecture-debt-2026-12-22 | siblings: 404, 1299. At e95e207f4e, `fortress junit VarianceRefused.test VarianceAfter.test` fails both, 'File VarianceAfter.fss has 1 error.'; compiled in a JVM of its own, `VarianceAfter` has no error. `VarianceChecker` keeps its errors in a list of the singleton object, which nothing empties (`VarianceChecker.scala:48`). So a gated test that refuses a program by this check would fail each compiled test after it in its JVM; no suite has one (`compiler_tests/VarianceTest*` are accepted). |
+
+### Row 1607
+
+rewritten
+
+| 1607 | the compiled checker refuses every component that it checks after one with a variance error in the same JVM, with the earlier component's error: … | FIXED | implementation gap (checker) | silent | none | review architecture-debt-2026-12-22 | fixed `29a40812a`; test method `testARefusedVarianceAnnotation`; full text: history, R-1607 |
+
+### Row 1299
+
+closed by 29a40812a
+
+| 1299 | on the compiled path a compile whose Java import is refused leaves the refusal in its JVM: a later link in the same JVM, of a program that imports no Java, fails with the same errors, so a gated test of such a refusal fails every compiled test after it in its track | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 38b rung M | siblings: R-368, R-1250, R-882. At 9529a3f89, `fortress junit` of an `XXX` compile test binding a helper whose class has a public method over itself, then `PlainAfter.test`, in one JVM: the link fails, 'No Fortress type (yet) for foreign Java type descriptor ...'; alone, all pass. In `ant testQuick` at 235f21f48, 217 tests failed after one. Probe X measured it at b8fccfd90d, `FORTRESS_LIBRARY=one`: one trigger, `Compiled2`'s refused link on `CompilerSystem`'s `StringVector`, poisons 740 of 2,463 JUnit tests in a shared JVM; mechanism: `perf-probes/switchover-inventory/probe-x/REPORT.md`, "1.2 The cascade, found and removed". Workaround: no gated test of a refused Java import. |
+
+### Row 1299
+
+rewritten
+
+| 1299 | on the compiled path a compile whose Java import is refused leaves the refusal in its JVM: a later link in the same JVM, of a program that imports no … | FIXED | implementation gap (codegen) | silent | none | climb batch 38b rung M | fixed `29a40812a`; test method `testARefusedJavaImport`; full text: history, R-1299 |
+
+### Row 882
+
+closed by 29a40812a
+
+| 882 | the natives' rewrite is switched by one static flag that the JVM's newest repository sets, so `fortress parse` and `fortress api`, which make none, rewrite only after a compile in the same JVM: a misspelt helper string parses 'Ok' alone, and after a compile 'builtinPrimitive names no static helper' | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | climb batch 25 rung U | siblings: R-849, R-865. `BuiltinPrimitiveRewriter.setEnabled` (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:46-48`) is called by `Shell.specificRepository` for each repository (`ProjectFortress/src/com/sun/fortress/Shell.java:101-107`); `parse` and `api` parse with none (`Shell.java:561`, `:702`). `bin/fortress junit` of a `parse` and an `api` .test of `f(x: ZZ32): ZZ32` bound to `simpleIntArith.intNegg`: alone 'OK (2 tests)'; after a `compile` .test of a good binding, 'Tests run: 3,  Failures: 2'. A gated test's verdict would hang on the suite's shuffled order, so none pins it. |
+
+### Row 882
+
+rewritten
+
+| 882 | the natives' rewrite is switched by one static flag that the JVM's newest repository sets, so `fortress parse` and `fortress api`, which make none, … | FIXED | implementation gap (parser) | silent | none | climb batch 25 rung U | fixed `29a40812a`; test method `testTheParseAfterACompile`; full text: history, R-882 |
+
+### Row 1668
+
+closed by 29a40812a
+
+| 1668 | a compiled program's class file holds a part of its folder's name where the folder's path begins with the tree's own path text, as `/home/user/fortress-99mK` beside `/home/user/fortress`: the instance table of a generic function is named `_-99mKTupleStaticArgDispatchCompiled…table` | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | `explorations/perf-probes/component-summary/tools/sibling-folder.sh` | probe component-summary | siblings: 1488. At 386ad87512's code. `NodeFactory.terseSpan` (`nodes_util/NodeFactory.java:452-458`) writes `_` for the tree's path without asking for a `/` after it, so `Naming.withoutFolders` (`runtimeSystem/Naming.java:293-303`) does not know the rest for a folder. 54 of 405 programs of `compiler_tests/` got other jars from such a folder. No run shows a program that behaves otherwise. The project's worktrees have such names. Repair: ask for the separator. Workaround: compare jars whose sources lie in one folder. |
+
+### Row 1668
+
+rewritten
+
+| 1668 | a compiled program's class file holds a part of its folder's name where the folder's path begins with the tree's own path text, as … | FIXED | implementation gap (codegen) | silent | none | probe component-summary | fixed `29a40812a`; test method `testAFolderBesideTheTreeWithItsNameAtTheStart`; full text: history, R-1668 |
+
+### Row 354
+
+rewritten
+
+| 354 | the compiled checker refuses, in an api, every declared type that extends a trait whose `comprises` clause has `...`, listed or not, so the grammar's listed-plus-ellipsis form cannot be written in an api that declares the listed type | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/components/source-code.tex`, "Export Statements"; `Specification/basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXX3q.test` | climb batch 3 rung L | siblings: R-357. The refusal, 'Invalid comprises clause: a trait with a comprises ..., such as T, should not be extended', is a test of `isApi` and the ellipsis alone (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/TypeHierarchyChecker.scala:338-341` at c124c6b65). The team's `ProjectFortress/test_library/Compiled3.q.fsi:12-15` has the shape; `compiler_tests/XXX3q.test` and `XXX10p.test` pin the refusal. Workaround: declare the extender in the component. Repair: `explorations/compile-ladder/rung-library-defects/REPORT.md`. A red/green run must clear the component's `analyzed_cache` and `bytecode_cache` entries, or a stale cache shows the `XXX` test red. full text: history, R-354 |
+
+### Row 885
+
+rewritten
+
+| 885 | on the compiled path, a binding over `NN32`, `NN64` or `Char` to a helper with two methods of one name and arity gets no transfer, and the checker refuses it: `bazN(n: NN32): JavaString` on `simpleOverload.baz`, 'ZZ32->JavaString is not applicable to an argument of type NN32.', walk prints 'baz -1' | NEGATIVE-VERIFIED | implementation gap (parser) | silent | `ProjectFortress/compiler_tests/XXXNativeHelperOverloadedNN32Compiled.test` | climb batch 25 rung U | siblings: R-849. The transfers are composed only where `BuiltinPrimitiveRewriter.soleMethod` finds one method (`ProjectFortress/src/com/sun/fortress/compiler/BuiltinPrimitiveRewriter.java:135-145`, `:196-206`); `simpleOverload.baz` takes a `String` or an `int`. Walk takes the overload whose Java types carry the declared types. The same declaration over `ZZ32` compiles (`NativeHelperBindingCompiled`). An open limit of the rewrite beside R-882, R-883, R-884 and R-886. No library binding names an overloaded helper. |
+
+### Row 1250
+
+rewritten
+
+| 1250 | the native-wrapper generator's refusal of a Java method with an unmapped type names the type and not the method: 'No Fortress type (yet) for foreign Java type descriptor ...' | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S, repair round | siblings: R-368, the refusal of the whole import. `toImplFFFF` is given the method's name and throws with the type's descriptor alone (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:295-302`, at e0b8983db). Its fix, naming the method from `inputClassName` and `method_name` there, passed an `XXX` compile test of a helper whose class has a public method over the class itself, run alone; no such test can be gated (R-1299), so the fix was reverted (climb batch 38b rung M). |
+
+### Row 1131
+
+rewritten
+
+| 1131 | on the compiled path a numeral at a type of another component, whose numeral coercion converts one of its four numbers into a bounded number type that the number does not fit, is not refused statically: class initialization raises `IntegerOverflow`, or at `RR64` binds an infinity | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | XXXNumeralCoercionNumberRangeImported | climb batch 36 rung N | The checker's refusal (`NumeralConversion.numberRefusals`, `scala_src/typechecker/CoercionOracle.scala`, at 786aeae138) reads the lifted numeral coercions of the component it checks only; another component's checked body is in its analyzed cache only where that component was analyzed first and is on the source path, as `NumeralCoercionFold.components` reads it, so a refusal there would hang on the order of the compiles. The compiled method raises in `FZZ.numberAsZZ32`; `FZZ.numberAsRR64` rounds to `Infinity` with no error (`XXXNumeralCoercionNumberInfinityImported`). In the numeral's own component the checker refuses: `XXXNumeralCoercionNumberRangeCompiled`. Walk refuses on both. |
+
+### Row 368
+
+rewritten
+
+| 368 | the compiled path refuses a whole imported Java class if a public method has a parameter or result type that no Fortress type maps: the import where the type is of another Java package, as `java.lang.Class` or `java.util.List`, the native-wrapper generator where it is a class of the helper's package | NEGATIVE-VERIFIED | implementation gap (codegen) | silent | none | climb batch 3 rung S, repair round | siblings: R-895, R-874, R-1250. `FortressMethodAdapter.visitMethod` skips a private method (`ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/FortressMethodAdapter.java:257-275`), not a package-private one. A public method over the helper class itself fails the wrapper, 'No Fortress type (yet) for foreign Java type descriptor' (`toImplFFFF`, `:295-302`); one over `Class<?>`, `java.util.List<?>` or `java.io.File` fails the import first, 'Attempt to import an API not in the repository: java.lang' (`java.util`, `java.io`) (compiles at dc5a8bd2c and 2212ddf1f, climb batch 38b rung M and its skeptic). No gated test: R-1299. Workaround: give each public helper a mappable signature. |
