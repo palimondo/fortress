@@ -1,4 +1,4 @@
-(* An instance of a trait is no subtype of its instance at another type, also where another api that the program imports declares a trait of the same name without static parameters (types-vals-vars.tex, section "Relationships between Types"). *)
+(* An instance of a trait is no subtype of its instance at another type, also where another api that the program imports declares a trait of the same name without static parameters (trait-parameters.tex, section "Where Clauses"). *)
 component NamesakeTraitInstance
 import NamesakeTraitGenericApi.{Crate, FullCrate}
 import NamesakeTraitPlainApi.{plainCrate}
