@@ -1,0 +1,61 @@
+{
+ "steps": [
+  "python3 -I /home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/read.py /home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/args-trial.json"
+ ],
+ "fill_in": "nothing",
+ "args": {
+  "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/trial",
+  "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "contexts": [
+   {
+    "id": "7c04c386-d766",
+    "opened": "2026-12-23T03:19",
+    "messages": 40,
+    "chars": 101181
+   },
+   {
+    "id": "98a3548e-69fb",
+    "opened": "2026-12-19T07:36",
+    "messages": 24,
+    "chars": 89799
+   },
+   {
+    "id": "641893c5-415f",
+    "opened": "2026-11-08T12:56",
+    "messages": 55,
+    "chars": 179007
+   },
+   {
+    "id": "465a56bf-6e09",
+    "opened": "2026-12-14T10:33",
+    "messages": 76,
+    "chars": 149816
+   },
+   {
+    "id": "3327139c-3b12",
+    "opened": "2026-09-27T15:37",
+    "messages": 23,
+    "chars": 67731
+   }
+  ],
+  "roles": {
+   "readers": [
+    {
+     "tag": "a",
+     "model": "sonnet",
+     "effort": "medium"
+    },
+    {
+     "tag": "b",
+     "model": "sonnet",
+     "effort": "high"
+    },
+    {
+     "tag": "c",
+     "model": "opus",
+     "effort": "low"
+    }
+   ]
+  }
+ }
+}

@@ -183,21 +183,10 @@ The type of a varargs parameter
 \revision{revival-varargs}{No library declares \TYP{HeapSequence}, nor the
 immutable sequence that the team's draft note at the start of
 \secref{function-app} agreed on in its place.
-Both implementations give a varargs parameter the array type of \library\ that
+A varargs parameter has the array type of \library\ that
 the compiled type checker's authors named for it,
-\EXP{\TYP{ImmutableArray}\llbracket{}T, \mathbb{Z}32\rrbracket}: the
-interpreter binds the parameter to an immutable one-dimensional array of the
-arguments, and the compiled type checker types the parameter in the body at
-that type.
-The compiled path's own library declares no such type, so there the compiled
-type checker refuses every use of a varargs parameter, in a body, a contract
-or a function expression, naming the type, and the code generator refuses a
-function with a varargs parameter, naming it too.
-Against \library, the code generator passes the arguments that no plain
-binding takes as one such array, which the library's factory makes and the
-caller fills in order: at the call, or, where another declaration of the name
-takes as many arguments, in the dispatch method's branch for the varargs
-declaration.}
+\EXP{\TYP{ImmutableArray}\llbracket{}T, \mathbb{Z}32\rrbracket}: an immutable
+one-dimensional array of the arguments that no plain binding takes, in order.}
 Note that the type of a varargs parameter cannot be omitted.
 If a function does not have a varargs parameter
 then the number of arguments is fixed by the function's type.
@@ -443,11 +432,9 @@ Where a trait with static parameters stands unlisted between a trait with a
 \KWD{comprises} clause and its listed types, the immediate subtypes and the
 listed types differ; the type group's calculus Welterweight Fortress (2012) asks
 for definitions for all the types comprised.
-The compiled type checker checks, at each object declaration, that the
-object's concrete methods cover the abstract methods it inherits, and reads
-\KWD{comprises} clauses to do so: concrete methods over the types that a trait
-lists together cover an abstract method over that trait; top-level abstract
-function declarations run on neither implementation of the revival.}
+An object's concrete methods define an abstract method that it inherits in the
+same sense (\secref{methods}): concrete methods over the types that a trait
+lists together cover an abstract method over that trait.}
 
 \section{Function Contracts}
 \seclabel{contracts}

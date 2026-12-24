@@ -585,7 +585,7 @@ def main(argv):
     paths = []
     for a in files:
         if os.path.isdir(a):
-            paths += sorted(os.path.join(d, f) for d, _, fs in os.walk(a) for f in fs)
+            paths += sorted(os.path.join(d, f) for d, _, fs in os.walk(a) for f in fs if not f.endswith(".pyc"))
         else:
             paths.append(a)
     hits, total = [], []

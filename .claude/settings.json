@@ -53,6 +53,39 @@
             "command": "/home/user/fortress/.claude/hooks/after-compaction.sh"
           }
         ]
+      },
+      {
+        "matcher": "startup|compact|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Write|Edit|NotebookEdit|Glob|Grep|WebFetch|WebSearch|Artifact|ArtifactComments|ArtifactData",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/home/user/fortress/.claude/hooks/clone-question.sh",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PostToolUse": [
