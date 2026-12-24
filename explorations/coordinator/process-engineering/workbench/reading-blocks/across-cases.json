@@ -1,0 +1,24 @@
+{
+ "about": "Cases of something agreed in one part of the talk and shown in a later part as not kept. They are taken over from the known answer of a study (24 December 2026, 21:03 UTC, studies-trial/agreements/known.md), which was made without the marks, from the conversation, the briefs, the record and git. Its number stands in front. Left out are the cases that begin and end in one part. The pass was not changed after it had been held against these.",
+ "cases": [
+  {"case": "1 the lenses stand on the marks", "agreed": ["882b9a2e-7f1e", "1f009bb9-f887", "32b2baa6-11b2", "3bad5e5c-a7c5"], "shown": ["1e37b442-9959", "ef5c212a-3f73", "3336bec6-2a8e", "d52eb977-398a"]},
+  {"case": "2 a go covers all runs", "agreed": ["fc5993e5-faf2", "427c6612-896a", "da4896d1-a8bc"], "shown": ["ac255df2-8712", "73c28f12-3678", "512305b8-a7ae"]},
+  {"case": "4 structures by the team's whole design", "agreed": ["c2d1aa63-5b10", "b1f7bcf9-c506"], "shown": ["f7279e31-b1a6", "11378478-de25", "8219c71e-4853"]},
+  {"case": "5 parallel workflows that the curator can watch", "agreed": ["16e74bff-e921", "d3457589-7c6e"], "shown": ["85ef4e17-5e70", "dc7657a4-c4f8", "5b2da8a0-eca6", "0f211e1a-79b3"]},
+  {"case": "6 the workbench: requirements first, in the curator's words", "agreed": ["0d8252c0-b828", "f5e44607-a718", "90394fdb-996b"], "shown": ["c452eb28-c406", "8450ee64-a40c", "b23ce94b-09fe"]},
+  {"case": "9 a full batch, not one without an end", "agreed": ["283efe51-d583", "c4ecef4d-68a6", "651e9868-5226"], "shown": ["ea76899b-6391", "189d2968-f7fa", "8856d029-0b48"]},
+  {"case": "10 the small integer types now", "agreed": ["a248ee50-5587", "57d8c7d2-b188"], "shown": ["c7d5c24d-7b71", "f6a13426-a0ea", "bca27ca5-130c", "7931f486-afff"]},
+  {"case": "11 the probe of the binary words before the plan", "agreed": ["6f6d7326-d3eb", "fda1e00a-025e"], "shown": ["de9262cf-ce26", "c91ba1fd-5a0f", "66bc6ac4-b50f", "75f1663c-6aa6"]},
+  {"case": "13 no test first for clean-ups", "agreed": ["d13e8a8d-9583", "943382c8-f654"], "shown": ["b5a979b5-8df8"]},
+  {"case": "14 anchor the path by weights, no pinning", "agreed": ["9ce272ff-0348"], "shown": ["c2b31ab6-c06e", "babf8648-56b0"]},
+  {"case": "15 only a serious issue stops a batch", "agreed": ["73c28f12-3678"], "shown": ["af03ede0-60fc", "1d4253db-34b1"]},
+  {"case": "16 four workers at once", "agreed": ["a5263a64-468a", "f53cff6e-dc1e"], "shown": ["235201fd-a127", "c007e1be-01d0", "07dfa712-5a95"]},
+  {"case": "17 one generic equal sign with the same answer on both paths", "agreed": ["062f0345-fdfe", "cd272d8d-d916", "f1b3d478-24d7"], "shown": ["0cdb4774-4fdd", "82c24bae-51ae"]},
+  {"case": "18 whole suites only at the end", "agreed": ["e04ad373-3622", "08fbf0f3-0856", "93e533ba-a9bc"], "shown": ["02b8669a-091e", "65aa661e-3886", "2f2970ee-e0aa", "41fc515c-4dc7"]},
+  {"case": "19 a direction, no law", "agreed": ["45411327-df03", "fbabefb0-6ca7", "adef5921-7890"], "shown": ["ff40d4cb-07f5", "6a65a906-4d9b"]},
+  {"case": "21 only obvious repairs", "agreed": ["ee96fb5e-f278", "6f82d328-4cf4"], "shown": ["71af5be4-8ad5", "09f31b41-a635", "e7440cba-d036"]},
+  {"case": "23 each run's card says what the run is", "agreed": ["73e95c93-7b13", "98991b57-edc5", "ce6492fa-7c3c"], "shown": ["8155a505-3bfb", "8b475cf7-5178"]},
+  {"case": "24 the check of promises as a practice", "agreed": ["ac255df2-8712", "e43ff2fb-c802", "e8550a78-836e"], "shown": ["df7170e3-c758", "c695d03c-93d6"]},
+  {"case": "25 the agents' instructions out of the batch's script", "agreed": ["f3407786-bef9", "a2b63c5f-f15d"], "shown": ["95bddde2-18ce"]}
+ ]
+}
