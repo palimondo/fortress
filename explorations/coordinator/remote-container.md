@@ -21,8 +21,11 @@ transcript is pushed, and the branch the infrastructure clones is current.
 
 Two orphan branches exist because the blinded microGPT runs were a controlled
 experiment: neither run's container was to hold the other's transcripts.
-`transcripts` holds the coordinating sessions, `transcripts-blinded` the
-blinded-run container's. Keep them apart; join them at analysis time, which
+`transcripts` holds the coordinating sessions of the first container, and
+`transcripts-blinded` those of the second, which ran the blinded test and took
+over the main work when the first broke beyond repair. "Blinded" is only what
+is left of that container's name: the transcripts on the branch are neither
+blinded nor changed. Keep the branches apart; join them at analysis time, which
 costs nothing — see *Reading another session's transcript*.
 
 ## How the snapshot works
