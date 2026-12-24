@@ -1260,6 +1260,14 @@ public class Useful {
         return s;
     }
         
+    /**
+     * Whether what was running can go on with its next part after t ended this one: it cannot where the JVM lacks a
+     * resource, but a stack that ran over is free again.
+     */
+    public static boolean canGoOnAfter(Throwable t) {
+        return !(t instanceof VirtualMachineError) || t instanceof StackOverflowError;
+    }
+
     public static void use(Object o) {}
     public static void use(int i) {}
     public static void use(boolean b) {}

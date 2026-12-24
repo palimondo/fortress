@@ -1,0 +1,14 @@
+# Every declaration that the code generator refuses, in one compile, each with its place.
+tests=XXXRefusedDeclarationsAllReported
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_exception_equals=\
+com.sun.fortress.exceptions.CompilerError: \n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:7:21-41:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:7.21\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:13:9-45:\n\
+\    Can't compile a local function with static parameters of its own yet node = same[\\T extends Object\\](x:T):T\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:20:1-49:\n\
+\    Don't know how to compile this kind of FnDecl. node = halved(n:ZZ32):ZZ32\n\
+${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:22:15-35:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedDeclarationsAllReported.fss:22.15

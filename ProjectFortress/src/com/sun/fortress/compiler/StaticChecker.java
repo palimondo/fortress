@@ -15,11 +15,14 @@ import static com.sun.fortress.exceptions.InterpreterBug.bug;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 
 import com.sun.fortress.Shell;
 import com.sun.fortress.compiler.index.ApiIndex;
@@ -32,6 +35,7 @@ import com.sun.fortress.nodes.Api;
 import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.CompilationUnit;
 import com.sun.fortress.nodes.Component;
+import com.sun.fortress.nodes.Decl;
 import com.sun.fortress.nodes.Node;
 import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes_util.Nodes;
@@ -41,6 +45,7 @@ import com.sun.fortress.scala_src.linker.CompoundApiChecker;
 import com.sun.fortress.scala_src.typechecker.ApiTypeExtractor;
 import com.sun.fortress.scala_src.typechecker.CoercionTest;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
+import com.sun.fortress.scala_src.typechecker.FollowUps;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.scala_src.typechecker.TraitTable;
 import com.sun.fortress.scala_src.typechecker.Thunker;
@@ -58,6 +63,7 @@ import com.sun.fortress.scala_src.useful.ErrorLog;
 import com.sun.fortress.scala_src.useful.Lists;
 import com.sun.fortress.scala_src.useful.STypesUtil;
 import com.sun.fortress.useful.Debug;
+import com.sun.fortress.useful.Useful;
 import edu.rice.cs.plt.iter.IterUtil;
 import edu.rice.cs.plt.tuple.Option;
 import edu.rice.cs.plt.tuple.Pair;
@@ -112,6 +118,25 @@ public class StaticChecker {
     }
 
     /**
+     * What is told of a check as it goes: all that each stage finds, also the errors that the programmer is not shown
+     * (FollowUps), and what the check dies on. The program that counts the errors of a library by stage listens so:
+     * explorations/coordinator/tools/check-stages/CheckStages.java.
+     */
+    public interface Listener {
+        /** The stage came to its end, and found these errors. */
+        void found(CompilationUnit unit, String stage, List<StaticError> errors);
+        /** The stage died, on one declaration alone if one is given. */
+        void died(CompilationUnit unit, String stage, Option<Decl> on, Throwable t);
+        /** The unit's check ended, and the programmer is shown these errors. */
+        void checked(CompilationUnit unit, List<StaticError> shown);
+    }
+
+    private static Listener listener = null;
+
+    /** The listener to the checks from now on, or null for none. */
+    public static void setListener(Listener l) { listener = l; }
+
+    /**
      * Check the given apis. To support circular references, the apis should appear
      * in the given environment.
      */
@@ -120,13 +145,16 @@ public class StaticChecker {
         HashSet<Api> checkedApis = new HashSet<Api>();
         List<APIName> failedApis = new ArrayList<APIName>();
         Iterable<? extends StaticError> errors = new HashSet<StaticError>();
+        Throwable death = null;
 
         for (Map.Entry<APIName, ApiIndex> api : apis.entrySet()) {
             TypeCheckerResult checked = checkCompilationUnit(api.getValue(), env, true);
             checkedApis.add((Api)checked.ast());
             if (!checked.isSuccessful()) failedApis.add(api.getKey());
+            if (death == null) death = checked.death();
             errors = IterUtil.compose(checked.errors(), errors);
         }
+        if (IterUtil.isEmpty(errors)) rethrow(death);
         return new ApiResult
             (IndexBuilder.buildApis(checkedApis,
                                     env,
@@ -143,6 +171,7 @@ public class StaticChecker {
         List<APIName> failedComponents = new ArrayList<APIName>();
         Iterable<? extends StaticError> errors = new HashSet<StaticError>();
         Map<APIName,STypeChecker> typeCheckers = new HashMap<APIName,STypeChecker>();
+        Throwable death = null;
         
         for (Map.Entry<APIName, ComponentIndex> component : components.entrySet()) {
             com.sun.fortress.scala_src.typechecker.staticenv.KindEnv.startOpened();
@@ -151,8 +180,10 @@ public class StaticChecker {
             checkedComponents.add((Component)checked.ast());
             typeCheckers.put(component.getKey(), checked.typeChecker());
             if (!checked.isSuccessful()) failedComponents.add(component.getKey());
+            if (death == null) death = checked.death();
             errors = IterUtil.compose(checked.errors(), errors);
         }
+        if (IterUtil.isEmpty(errors)) rethrow(death);
         return new ComponentResult
             (IndexBuilder.buildComponents(checkedComponents,
                                           System.currentTimeMillis()).components(),
@@ -160,181 +191,240 @@ public class StaticChecker {
              errors,typeCheckers);
     }
 
+    /* Where the check found an error too, that can be what it died of, so that the error alone is reported. */
+    private static void rethrow(Throwable death) {
+        if (death instanceof Error) throw (Error) death;
+        if (death != null) throw (RuntimeException) death;
+    }
+
     public static TypeCheckerResult checkCompilationUnit(CompilationUnitIndex index,
                                                          GlobalEnvironment env,
                                                          boolean isApi) {
-        if (Shell.getTypeChecking() == true) {
-            CompilationUnit ast = index.ast();
-            List<StaticError> errors = new ArrayList<StaticError>();
+        if (Shell.getTypeChecking() == true) return new Check(index, env, isApi).run();
+        return new TypeCheckerResult(index.ast(), IterUtil.<StaticError>empty());
+    }
 
-            if (isApi) {
-                Api api_ast = (Api)ast;
-//                 Nodes.printNode((Api)api_ast, "api_ast.");
+    /**
+     * A stage of a unit's check. It runs once those that it needs have come to their end: the ones named in over whatever
+     * they found, the ones named in clean without an error.
+     */
+    private static final class Stage {
+        private final String name;
+        private final boolean ofApis;
+        private final boolean ofComponents;
+        private final List<String> clean;
+        private final List<String> over;
+        private final Consumer<Check> step;
 
-                // Check if this is a compound API, and, if so, link it into a single API.
-                // The AST associated with an ApiIndex is always an Api.
-                errors = new CompoundApiChecker(env.apis(), env).check(api_ast);
-                if (! errors.isEmpty()) {
-                    return new TypeCheckerResult(ast, errors);
-                }
-                ast = new ApiLinker(env.apis(), env).link(api_ast);
-//                 Nodes.printNode((Api)ast, "api_linked_ast.");
-                index = IndexBuilder.buildCompilationUnitIndex(api_ast,
-                                                               System.currentTimeMillis(),
-                                                               isApi);
+        private Stage(String name, String units, List<String> clean, List<String> over, Consumer<Check> step) {
+            this.name = name;
+            this.ofApis = !units.equals("component");
+            this.ofComponents = !units.equals("api");
+            this.clean = clean;
+            this.over = over;
+            this.step = step;
+        }
+    }
+
+    private static List<String> each(String... stages) {
+        return Arrays.asList(stages);
+    }
+
+    /* The stages in their order. All from normalize on climb the type hierarchy, which must have no cycle. The last three
+     * compare declarations, at the types that the type check found for them. */
+    private static final List<Stage> STAGES = Arrays.asList(
+        new Stage("linking",     "api",       each(),            each(),                       Check::link),
+        new Stage("hierarchy",   "both",      each("linking"),   each(),                       Check::hierarchy),
+        new Stage("apiextract",  "component", each("hierarchy"), each(),                       Check::typesOfApis),
+        new Stage("normalize",   "both",      each("hierarchy"), each("apiextract"),           Check::normalize),
+        new Stage("acyclic",     "both",      each(),            each("normalize"),            Check::acyclicHierarchy),
+        new Stage("wellformed1", "both",      each(),            each("normalize"),            Check::wellFormed),
+        new Stage("thunker",     "component", each(),            each("normalize"),            Check::thunks),
+        new Stage("typecheck",   "component", each(),            each("thunker"),              Check::types),
+        new Stage("leftover",    "both",      each("acyclic", "wellformed1", "typecheck"), each("normalize"), Check::noneOpen),
+        new Stage("wellformed2", "both",      each(),            each("normalize", "typecheck"), Check::wellFormed),
+        new Stage("overloading", "both",      each(),            each("acyclic", "typecheck"), Check::overloadings),
+        new Stage("export",      "component", each(),            each("acyclic", "typecheck"), Check::exports),
+        new Stage("variance",    "component", each(),            each("normalize", "typecheck"), Check::variances));
+
+    private static final List<String> COMPARING = each("overloading", "export", "variance");
+
+    /** The check of one unit. */
+    private static final class Check {
+        private final CompilationUnit unit;
+        private final GlobalEnvironment env;
+        private final boolean isApi;
+
+        /* The unit as the stages so far left it, and its index. */
+        private CompilationUnit ast;
+        private CompilationUnitIndex index;
+
+        private TypeHierarchyChecker typeHierarchyChecker;
+        private TraitTable traitTable;
+        private TypeAnalyzer typeAnalyzer;
+        private STypeEnv typeEnv;
+        private ErrorLog log;
+        private CyclicReferenceChecker cycleChecker;
+        private STypeChecker typeChecker;
+
+        /* The unit before its type check, and its declarations for which that found no type. */
+        private CompilationUnit written;
+        private List<Decl> open = Collections.emptyList();
+
+        /* What each stage that is over found, and what the first one that died threw. */
+        private final Map<String, List<StaticError>> found = new HashMap<String, List<StaticError>>();
+        private Throwable death = null;
+
+        /* The errors of the stage that runs. */
+        private List<StaticError> errors;
+
+        private Check(CompilationUnitIndex index, GlobalEnvironment env, boolean isApi) {
+            this.unit = index.ast();
+            this.ast = unit;
+            this.written = unit;
+            this.index = index;
+            this.env = env;
+            this.isApi = isApi;
+        }
+
+        private TypeCheckerResult run() {
+            List<StaticError> checked = new ArrayList<StaticError>();
+            List<StaticError> typed = new ArrayList<StaticError>();
+            List<StaticError> compared = new ArrayList<StaticError>();
+            for (Stage stage : STAGES) {
+                errors = new ArrayList<StaticError>();
+                if (!(isApi ? stage.ofApis : stage.ofComponents)) found.put(stage.name, errors);
+                else if (canRun(stage) && runs(stage))
+                    (COMPARING.contains(stage.name) ? compared : stage.name.equals("typecheck") ? typed : checked).addAll(errors);
             }
+            List<StaticError> shown = FollowUps.without(written, env, checked, typed, compared, open);
+            if (listener != null) listener.checked(unit, shown);
+            return new TypeCheckerResult(ast, shown, typeChecker, death);
+        }
 
-            // Check type hierarchy to ensure acyclicity.
-            TypeHierarchyChecker typeHierarchyChecker =
-                new TypeHierarchyChecker(index, env, isApi);
+        private boolean canRun(Stage stage) {
+            for (String s : stage.clean) if (!found.containsKey(s) || !found.get(s).isEmpty()) return false;
+            return found.keySet().containsAll(stage.over);
+        }
+
+        private boolean runs(Stage stage) {
+            try {
+                stage.step.accept(this);
+            } catch (RuntimeException | Error e) {
+                died(stage.name, Option.<Decl>none(), e);
+                return false;
+            }
+            found.put(stage.name, errors);
+            if (listener != null) listener.found(unit, stage.name, errors);
+            return true;
+        }
+
+        private void died(String stage, Option<Decl> on, Throwable e) {
+            if (!Useful.canGoOnAfter(e)) throw (Error) e;
+            if (death == null) death = e;
+            if (listener != null) listener.died(unit, stage, on, e);
+        }
+
+        /* A compound API is linked into a single API. The AST associated with an ApiIndex is always an Api. */
+        private void link() {
+            Api api_ast = (Api)ast;
+            errors.addAll(new CompoundApiChecker(env.apis(), env).check(api_ast));
+            if (!errors.isEmpty()) return;
+            ast = new ApiLinker(env.apis(), env).link(api_ast);
+            index = buildIndex(api_ast);
+        }
+
+        /* Check type hierarchy to ensure acyclicity. */
+        private void hierarchy() {
+            typeHierarchyChecker = new TypeHierarchyChecker(index, env, isApi);
             errors.addAll(typeHierarchyChecker.checkHierarchy());
-            if (! errors.isEmpty()) {
-                return new TypeCheckerResult(ast, errors);
-            }
+        }
 
-            if (!isApi) { // if component
-                ApiTypeExtractor typeExtractor =
-                    new ApiTypeExtractor((ComponentIndex)index, env);
-                ast = (Component)typeExtractor.check();
-                errors.addAll(typeExtractor.getErrors());
-                if(!errors.isEmpty())
-                    return new TypeCheckerResult(ast,errors);
-            }
+        private void typesOfApis() {
+            ApiTypeExtractor typeExtractor = new ApiTypeExtractor((ComponentIndex)index, env);
+            ast = (Component)typeExtractor.check();
+            errors.addAll(typeExtractor.getErrors());
+        }
 
-            // Pass 'false' argument to TypeNormalizer constructor to indicate that 
-            // additional bounds should not be added to naked type parameters that also 
-            // appear naked in the comprises clause. (That conversion is now done in
-            // PreDisambiguationDesugarPhase, in order to correct a bug in checking
-            // that static arguments satisfy the corresponding parameters' bounds.
-            // EricAllen 4/27/2011
+        // Pass 'false' argument to TypeNormalizer constructor to indicate that 
+        // additional bounds should not be added to naked type parameters that also 
+        // appear naked in the comprises clause. (That conversion is now done in
+        // PreDisambiguationDesugarPhase, in order to correct a bug in checking
+        // that static arguments satisfy the corresponding parameters' bounds.
+        // EricAllen 4/27/2011
+        private void normalize() {
             ast = (CompilationUnit)ast.accept(new TypeNormalizer());
-            index = buildIndex(ast, isApi);
+            index = buildIndex(ast);
+            traitTable = new TraitTable(index, env);
+            typeAnalyzer = com.sun.fortress.scala_src.types.TypeAnalyzer$.MODULE$.make(traitTable);
+        }
 
-            TraitTable traitTable = new TraitTable(index, env);
-            TypeAnalyzer typeAnalyzer = com.sun.fortress.scala_src.types.TypeAnalyzer$.MODULE$.make(traitTable);
-
+        private void acyclicHierarchy() {
             if (Shell.testCoercion())
                 errors.addAll(new CoercionTest(typeAnalyzer).run());
-
             errors.addAll(typeHierarchyChecker.checkAcyclicHierarchy(typeAnalyzer));
-            errors.addAll(new TypeWellFormedChecker(index, env, typeAnalyzer).check());
+        }
 
-            TypeCheckerResult result;
-            // The type check's held errors, kept aside for the overloading
-            // check: each is a call's tie among the component's own
-            // declarations, reported only where the check refuses nothing.
-            List<StaticError> heldErrors = new ArrayList<StaticError>();
-            if (isApi) {
-                result = new TypeCheckerResult(ast, errors);
-            } else {
-                ComponentIndex componentIndex = (ComponentIndex)index;
-                Component component_ast = (Component)ast;
-                if ( ! Shell.getScala() ) {
-                    throw new Error("The Java version of the type checker is gone now.");
-                } else {
-                    STypeEnv typeEnv = com.sun.fortress.scala_src.typechecker.staticenv.STypeEnv$.MODULE$.make(componentIndex);
-                    ErrorLog log = new ErrorLog();
-
-                    //Create thunks for when the user elides function return types
-                    CyclicReferenceChecker cycleChecker = new CyclicReferenceChecker(log);
-                    STypeChecker thunkChecker =
-                      STypeCheckerFactory.make(componentIndex, traitTable, typeEnv, typeAnalyzer, cycleChecker);
-                    Thunker thunker = new Thunker(thunkChecker,cycleChecker);
-                    thunker.walk(component_ast);
-                    //make sure to do toplevel functions after walking so functional methods and operators will already have thunks
-                    TryChecker tryChecker = STypeCheckerFactory.makeTryChecker(componentIndex,traitTable,typeEnv,typeAnalyzer, cycleChecker);
-                    com.sun.fortress.scala_src.typechecker.Thunker$.MODULE$.primeFunctionals(componentIndex.parametricOperators(), tryChecker, cycleChecker);
-                    com.sun.fortress.scala_src.typechecker.Thunker$.MODULE$.primeFunctionals(componentIndex.functions().secondSet(), tryChecker, cycleChecker);
-                    //Typecheck
-                    STypeChecker typeChecker =
-                        STypeCheckerFactory.make(componentIndex, traitTable, typeEnv, log, typeAnalyzer, cycleChecker);
-                    ast = (Component)typeChecker.typeCheck(component_ast);
-                    componentIndex = (ComponentIndex)buildIndex(ast, isApi);
-                    // Where the type check's errors are all held and no stage
-                    // before it found any, they wait for the overloading check,
-                    // whose refusal of a set is reported in their place (fork K1).
-                    List<StaticError> typeErrors = Lists.toJavaList(typeChecker.getErrors());
-                    if (errors.isEmpty() && !typeErrors.isEmpty() &&
-                        Lists.toJavaList(log.held()).containsAll(typeErrors))
-                        heldErrors.addAll(typeErrors);
-                    else
-                        errors.addAll(typeErrors);
-                    result = new TypeCheckerResult(ast, errors, typeChecker);
-                                        
-                                        
-                }
-                index = componentIndex;
-            }
-            // Pass 'false' argument to TypeNormalizer constructor to indicate that 
-            // additional bounds should not be added to naked type parameters that also 
-            // appear naked in the comprises clause. (That conversion is now done in
-            // PreDisambiguationDesugarPhase, in order to correct a bug in checking
-            // that static arguments satisfy the corresponding parameters' bounds.
-            // EricAllen 4/27/2011
-            result.setAst(result.ast().accept(new TypeNormalizer()));
-            // There should be no Inference vars left at this point, unless a
-            // held error left a call unresolved
-            if( errors.isEmpty() && heldErrors.isEmpty() &&
-                STypesUtil.assertAfterTypeChecking(result.ast()) )
-                bug("Result of typechecking still contains intermediate nodes.\n" +
-                    result.ast());
-            //System.out.println("WF");
+        private void wellFormed() {
             errors.addAll(new TypeWellFormedChecker(index, env, typeAnalyzer).check());
-            if ( ! errors.isEmpty() ) {
-                errors.addAll(heldErrors);
-                result = addErrors(errors, result);
-                return result;
+        }
+
+        /* Create thunks for when the user elides function return types. */
+        private void thunks() {
+            if (!Shell.getScala()) throw new Error("The Java version of the type checker is gone now.");
+            ComponentIndex componentIndex = (ComponentIndex)index;
+            typeEnv = com.sun.fortress.scala_src.typechecker.staticenv.STypeEnv$.MODULE$.make(componentIndex);
+            log = new ErrorLog();
+            cycleChecker = new CyclicReferenceChecker(log);
+            STypeChecker thunkChecker =
+                STypeCheckerFactory.make(componentIndex, traitTable, typeEnv, typeAnalyzer, cycleChecker);
+            new Thunker(thunkChecker, cycleChecker).walk(ast);
+            //make sure to do toplevel functions after walking so functional methods and operators will already have thunks
+            TryChecker tryChecker = STypeCheckerFactory.makeTryChecker(componentIndex, traitTable, typeEnv, typeAnalyzer, cycleChecker);
+            com.sun.fortress.scala_src.typechecker.Thunker$.MODULE$.primeFunctionals(componentIndex.parametricOperators(), tryChecker, cycleChecker);
+            com.sun.fortress.scala_src.typechecker.Thunker$.MODULE$.primeFunctionals(componentIndex.functions().secondSet(), tryChecker, cycleChecker);
+        }
+
+        private void types() {
+            written = ast;
+            typeChecker = STypeCheckerFactory.make((ComponentIndex)index, traitTable, typeEnv, log, typeAnalyzer, cycleChecker);
+            ast = (Component)typeChecker.typeCheck(ast);
+            errors.addAll(Lists.toJavaList(typeChecker.getErrors()));
+            for (scala.Tuple2<Decl, Throwable> d : Lists.toJavaList(typeChecker.died().reverse()))
+                died("typecheck", Option.some(d._1()), d._2());
+            if (!errors.isEmpty() || death != null) {
+                scala.Tuple2<Component, List<Decl>> closed = FollowUps.closed((Component)ast);
+                ast = closed._1();
+                open = closed._2();
             }
-            //System.out.println("Overloading\n");
-            // Check overloadings in this compilation unit.
+            index = buildIndex(ast);
+            ast = (CompilationUnit)ast.accept(new TypeNormalizer());
+        }
+
+        /* There should be no Inference vars left at this point. */
+        private void noneOpen() {
+            if (STypesUtil.assertAfterTypeChecking(ast))
+                bug("Result of typechecking still contains intermediate nodes.\n" + ast);
+        }
+
+        /* Check overloadings in this compilation unit. */
+        private void overloadings() {
             errors.addAll(new OverloadingChecker(index, env).checkOverloading());
-            // The check's refusal is reported in place of the held errors;
-            // where it refuses nothing, the held errors are reported.
-            if ( errors.isEmpty() )
-                errors.addAll(heldErrors);
-            if ( ! errors.isEmpty() ) {
-                result = addErrors(errors, result);
-                return result;
-            }
-            //System.out.println("Export\n");
-            if (!isApi) {
-                // Check the set of exported APIs in this component.
-                errors.addAll(ExportChecker.checkExports((ComponentIndex)index, env));
-                result = addErrors(errors, result);
-            }
-            
-            //System.out.println("Variance\n");
-            // Hack: don't run the variance checker if running the interpreter
-            if (Shell.getCompiledExprDesugaring()) { 
-                errors.addAll(VarianceChecker.run((CompilationUnit) result.ast()));            	
-                result = addErrors(errors, result);
-            }
-            //System.out.println("Done\n");
-            return result;
-        } else {
-            return new TypeCheckerResult(index.ast(), IterUtil.<StaticError>empty());
+        }
+
+        /* Check the set of exported APIs in this component. */
+        private void exports() {
+            errors.addAll(ExportChecker.checkExports((ComponentIndex)index, env));
+        }
+
+        // Hack: don't run the variance checker if running the interpreter
+        private void variances() {
+            if (Shell.getCompiledExprDesugaring())
+                errors.addAll(VarianceChecker.run((Component)ast));
+        }
+
+        private CompilationUnitIndex buildIndex(CompilationUnit ast) {
+            return IndexBuilder.buildCompilationUnitIndex(ast, System.currentTimeMillis(), isApi);
         }
     }
-
-    private static CompilationUnitIndex buildIndex(CompilationUnit ast, boolean isApi) {
-        if (isApi)
-            return IndexBuilder.buildCompilationUnitIndex(ast,
-                                                          System.currentTimeMillis(),
-                                                          isApi);
-        else
-            return IndexBuilder.buildCompilationUnitIndex(ast,
-                                                          System.currentTimeMillis(),
-                                                          isApi);
-    }
-
-    private static TypeCheckerResult addErrors(List<StaticError> errors,
-                                               TypeCheckerResult result) {
-        if ( ! errors.isEmpty() ) {
-            for ( StaticError error : errors ) {
-                result = TypeCheckerResult.addError(result, error);
-            }
-        }
-        return result;
-    }
-
 }

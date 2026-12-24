@@ -1,0 +1,28 @@
+(* Each declaration that the code generator refuses is reported at its place, and none of the declarations between them. *)
+component XXXRefusedDeclarationsAllReported
+export Executable
+
+trait Shape
+    area(self): ZZ32
+    twice(): ZZ32 = tryatomic do 2 + 2 end
+end
+
+object Square(side: ZZ32) extends Shape
+    area(self): ZZ32 = side side
+    grown(): ZZ32 = do
+        same[\T extends Object\](x: T): T = x
+        same[\ZZ32\](side) + 1
+    end
+end
+
+next(n: ZZ32): ZZ32 = n + 1
+
+halved(n: ZZ32): ZZ32 requires { n > 0 } = n - 1
+
+start: ZZ32 = tryatomic do 3 + 3 end
+
+after(s: Shape): ZZ32 = next(area(s)) + start
+
+run(): () = println(after(Square(3)))
+
+end

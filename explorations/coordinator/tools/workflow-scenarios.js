@@ -87,13 +87,6 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 }
 const body = orig.replace(/^export const meta/m, 'const meta')
 
-// The tool that says whether the gate's two counting stages still fit the tree's sources (their copy of StaticChecker.java
-// and the distance's text edits), which the gather and a repair run before their commit.
-{
-  const r = cp.spawnSync('bash', [path.join(ROOT, 'explorations/coordinator/tools/after-repair/stages-fit.sh'), ROOT], { encoding: 'utf8' })
-  say(r.status === 0 && /checker count: FITS\ndistance: FITS/.test(r.stdout), 'the two counting stages fit this tree: ' + r.stdout.trim().replace(/\n/g, '; '))
-}
-
 // Every section that the script cites by name, of a fortress-repo part ("the skill's tests-writing.md, "The
 // order"") or of the batch workflow's manual or the redesign's synthesis, is a heading of that file, its
 // backticks and any section number dropped, equal to the name or opening with it. The parts are read from
@@ -171,8 +164,8 @@ const gatherStub = (x) => () => Object.assign({ unresolved: false, built: true, 
 const recordStub = (x) => () => Object.assign({ summary: 'stub', headBefore: 'abc9999', headAfter: 'def9999', pathsOutsideExplorations: [], pointsFiled: [], curatorItems: [], curatorUnrouted: [] }, x || {})
 const gateRepair = () => ({ decision: 'repair', forCurator: [], instructions: ['1. fix'], ruling: 'r', kind: 'gate', summary: 's' })
 // The count stage red on its stale copy, and a repair of its tools alone (climb batch 38's gate repair).
-const COUNT_STALE = 'checker count (step 8): SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one'
-const COUNT_TOOLS = ['explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java', 'explorations/coordinator/tools/checker-count/run.sh', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
+const COUNT_RED = 'checker count (step 8): NO TOTAL   the table has no #total row'
+const COUNT_TOOLS = ['explorations/coordinator/tools/checker-count/run.sh', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
 const COUNT_RUN_OK = { how: 'stage', test: 'checker count', verdict: 'pass', lines: 'COUNT SAME 0' }
 // A repair that withdraws the compiled test the gate was red on.
 const WITHDRAWN = [STUB_TEST, 'ProjectFortress/compiler_tests/XXXStub.fss', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
@@ -315,7 +308,7 @@ const SCEN = [
   { name: 'R2 the review routes a tests-only finding, no judge', over: { review: review({ routed: ['XXXFoo owed'] }) }, after: 'gather, gate, record, review, commit', landed: true, items: ['review-routed.1'] },
   // climb batch 38's review, process finding 1: a judge's repair lists every respelled test line, not only the worker's
   { name: 'R5 a code finding, its repair changes a checker source: the gate runs again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]) }), after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true,
-    promptHas: { 'judge:review': ['name every such line of the batch', 'the review\'s `respelled`', 'tools/after-repair/stages-fit.sh'], 'repair:review': ['## What runs again after you'] } },
+    promptHas: { 'judge:review': ['name every such line of the batch', 'the review\'s `respelled`'], 'repair:review': ['## What runs again after you'] } },
   { name: 'A5 a red gate the judge cannot answer (stop)', over: { gate: red(), 'judge:gate': () => ({ decision: 'stop', forCurator: ['fork'], instructions: [], ruling: 'r', kind: 'gate', summary: 's' }) },
     after: 'gather, gate, record, review, judge:gate', landed: false, items: ['judge-gate.1'] },
   { name: 'A6 a red gate whose judge returns nothing three times: the run stops', over: { gate: red(), 'judge:gate': nul },
@@ -349,7 +342,7 @@ const SCEN = [
   { name: 'T1 a repair of one test: its own runs answer the red line, and nothing else runs', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { countChanges: [{ suite: 'system-2/SystemJUTest', by: 1, why: 'StubWalk is new' }] }) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'repair:gate': ['1. system-2/SystemJUTest: StubWalk', 'tools/after-repair/tests-reached.py'], commit: ['# after-gate', '# tests-after-gate', 'StubWalk is new'] } },
   { name: 'T2 a repair of the compiler: the whole gate runs again', over: { gate: red(['system-2/SystemJUTest: StubWalk']), 'judge:gate': gateRepair, 'repair:gate': repairStub(['ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }]) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed what the gate reads and is no test file: ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', promptHas: { 'repair:gate': ['tools/after-repair/stages-fit.sh'] } },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed what the gate reads and is no test file: ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java' },
   { name: 'T3 as T1, a test that imports the changed one was not run: the whole gate', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { reached: ['FILE\t' + ONE_TEST + '\tchanged\t3', 'walk\t' + ONE_TEST + '\tchanged', 'step7\t' + ONE_TEST + '\tchanged', 'walk\tProjectFortress/tests/Importer.fss\tuses StubWalk'] }) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'no passing run for walk ProjectFortress/tests/Importer.fss' },
   { name: 'T4 as T1, its compiled run fails: the whole gate, and that one red: the batch stops', over: { gate: red(), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], [ONE_TEST_RUNS[0], Object.assign({}, ONE_TEST_RUNS[1], { verdict: 'fail' })], [{ line: 1, test: ONE_TEST }]), gate2: red(['still']) },
@@ -405,9 +398,9 @@ const SCEN = [
     promptLacks: { commit: ['## Rows that a repair fixed', 'close 1285'] } },
   // A repair of one stage's own tools runs that stage, and nothing else runs (climb batch 38's gate repair changed only such
   // tools, and the whole gate ran again, 54 minutes).
-  { name: 'G3 the gate red on the count\'s stale copy, the repair refreshes it and runs the stage: nothing else runs', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, [COUNT_RUN_OK], [{ line: 1, test: 'checker count' }]) },
-    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'judge:gate': ['tools/after-repair/stages-fit.sh'] } },
-  { name: 'G4 as G3, the repair returns no run of the stage: the whole gate', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, []) },
+  { name: 'G3 the gate red on a fault of the count\'s tool, the repair mends it and runs the stage: nothing else runs', over: { gate: red([COUNT_RED]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, [COUNT_RUN_OK], [{ line: 1, test: 'checker count' }]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true },
+  { name: 'G4 as G3, the repair returns no run of the stage: the whole gate', over: { gate: red([COUNT_RED]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, []) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed the tools of checker count and returned no passing run of it' },
   { name: 'B1 launched without args.baseBuild', over: {}, args: { base: 'BASE' }, agents: '', threwWith: 'args.baseBuild is required' },
   { name: 'L1 the weekly limit as a null from the second rung\'s skeptic on', over: {}, limitAt: 'skeptic:S1', limitAs: 'null',

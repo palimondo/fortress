@@ -49,6 +49,7 @@ public class TypeCheckerResult extends StaticPhaseResult {
     private Node ast;
     private final Option<Type> type;
     private STypeChecker typeChecker;
+    private Throwable death;
     
     /**
      * Generally compose should be called instead of this method. This method is
@@ -117,6 +118,12 @@ public class TypeCheckerResult extends StaticPhaseResult {
         type = Option.none();
         typeChecker = _typeChecker;
     }
+
+    public TypeCheckerResult(Node _ast, Iterable<? extends StaticError> _errors,
+            STypeChecker _typeChecker, Throwable _death) {
+        this(_ast, _errors, _typeChecker);
+        death = _death;
+    }
     
     public TypeCheckerResult(Node _ast) {
         super();
@@ -151,6 +158,9 @@ public class TypeCheckerResult extends StaticPhaseResult {
     public Node ast() { return ast; }
     public Option<Type> type() { return type; }
     public STypeChecker typeChecker() { return typeChecker; }
+
+    /** What the check died of, or null where it came to its end. */
+    public Throwable death() { return death; }
     
     //Provide a setter so that we can Normalize the AST and keep all of the other state in TypeCheckerResult
     public void setAst(Node _ast){

@@ -55,6 +55,23 @@ import com.sun.fortress.nodes_util.Span
 import com.sun.fortress.parser_util.IdentifierUtil
 import com.sun.fortress.useful.HasAt
 
+/**
+ * Declarations of one exported API that the component does not satisfy, each
+ * with the text that the error gives it.
+ */
+class ExportError(component: APIName, before: String, entries: List[(ASTNode,String)],
+                  separator: String, after: String)
+  extends TypeError(before + entries.map(_._2).mkString(separator) + after, component) {
+
+  /** The error of the declarations that p does not hold for, if there are any. */
+  def without(p: ASTNode => Boolean): Option[ExportError] =
+    entries.filterNot(e => p(e._1)) match {
+      case Nil => None
+      case rest if rest.size == entries.size => Some(this)
+      case rest => Some(new ExportError(component, before, rest, separator, after))
+    }
+}
+
 /* Check the set of exported APIs in this component.
  * Implements the semantics of export statements described
  * in Section 20.2.2 "Export Statements"
@@ -133,7 +150,7 @@ object ExportChecker {
       val api = globalEnv.api(e)
       val apiName = api.ast.getName
       var missingDecls  = List[ASTNode]()
-      var multipleDecls = List[(String,String)]()
+      var multipleDecls = List[(ASTNode,(String,String))]()
       var wrongDecls  = List[(ASTNode,String)]()
 
       /* The component's definition satisfies here, this API's declaration of name.  From
@@ -146,7 +163,7 @@ object ExportChecker {
         val place = NodeUtil.getSpan(here)
         if ( ! known.exists(_._2 == place) ) {
           for ( (first, _) <- known.headOption )
-            multipleDecls = (first + "." + name, apiName + "." + name) :: multipleDecls
+            multipleDecls = (here, (first + "." + name, apiName + "." + name)) :: multipleDecls
           satisfied = satisfied + ((definition, known ::: List((apiName, place))))
         }
       }
@@ -349,42 +366,35 @@ object ExportChecker {
       // Collect the error messages for the missing declarations.
       if ( ! missingDecls.isEmpty ) {
         def comp(x:ASTNode,y:ASTNode) = toString(x) < toString(y)
-        missingDecls = missingDecls.sortWith(comp)
-        var message = "" + getMessage(missingDecls.head)
-        for ( f <- missingDecls.tail )
-          message += ",\n                           " + getMessage(f)
-        error(errors, componentName,
+        errors.add(new ExportError(componentName,
               "Component " + componentName + " exports API " + apiName +
               "\n    but does not define all declarations in " + apiName +
-              ".\n    Missing declarations: {" + message + "}")
+              ".\n    Missing declarations: {",
+              missingDecls.sortWith(comp).map(d => (d, getMessage(d))),
+              ",\n                           ", "}"))
       }
 
       // Collect the error messages for the multiple declarations.
       if ( ! multipleDecls.isEmpty ) {
-        def comp(x:(String,String),y:(String,String)) = x._1 < y._1
-        multipleDecls = multipleDecls.sortWith(comp)
-        var message = "" + multipleDecls.head
-        for ( f <- multipleDecls.tail )
-          message += ",\n                           " + f
-        error(errors, componentName,
+        def comp(x:(ASTNode,(String,String)),y:(ASTNode,(String,String))) = x._2._1 < y._2._1
+        errors.add(new ExportError(componentName,
               "Multiple exported API declarations must not be satisfied by a " +
               "single definition.\n" +
-              "    Multiple declarations: {" + message + "}")
+              "    Multiple declarations: {",
+              multipleDecls.sortWith(comp).map(d => (d._1, d._2.toString)),
+              ",\n                           ", "}"))
       }
 
       // Collect the error messages for the wrong declarations.
       if ( ! wrongDecls.isEmpty ) {
         def comp(x:(ASTNode,String), y:(ASTNode,String)) =
           toString(x._1) < toString(y._1)
-        wrongDecls = wrongDecls.sortWith(comp)
-        var message = "" + wrongDecls.head
-        for ( f <- wrongDecls.tail )
-          message += ",\n        " + f
-        error(errors, componentName,
+        errors.add(new ExportError(componentName,
               "The following declarations in API " + apiName +
               " are not matched\n    by the declarations in component " +
-              componentName + ".\n    Unmatched declarations: {\n        " +
-              message + "\n    }")
+              componentName + ".\n    Unmatched declarations: {\n        ",
+              wrongDecls.sortWith(comp).map(d => (d._1, d.toString)),
+              ",\n        ", "\n    }"))
       }
     }
     errors

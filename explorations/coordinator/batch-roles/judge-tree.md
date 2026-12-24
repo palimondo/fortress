@@ -39,7 +39,6 @@ Never order a change whose only use is to turn the gate green. A rule of form gi
 
 - Each is concrete enough to be done without your reasoning, and cites the line that it rests on.
 - After a repair only what it can change runs again: changed tests, with the tests that import them; the whole gate after a change of the compiler or the library. So choose the smallest repair that is right, not the one that avoids a run.
-- If the repair edits the compiler's Java, name `explorations/coordinator/tools/after-repair/stages-fit.sh`: it says in seconds whether the two counting stages still fit the sources, and what to refresh in the same commit.
 - If you keep or restore a test line that was rewritten so that the test kept its expected message, name every such line of the batch (`git diff $BASE...HEAD` of the test files, and the review's `respelled`).
 
 The specification is the standard, and the decisions on record bind. Say which claims of each side were right.
