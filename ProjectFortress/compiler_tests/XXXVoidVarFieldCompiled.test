@@ -1,0 +1,5 @@
+# Today the class load stops the run before REACHED: the getter and the setter of a field of type () have one JVM signature.
+tests=XXXVoidVarFieldCompiled
+run
+run_out_does_not_contain=REACHED
+run_err_contains=Duplicate method name

@@ -1,0 +1,4 @@
+tests=XXXOprParameterCapturedCompiled
+run
+run_out_contains=REACHED
+run_err_contains=java.lang.NoSuchMethodError
