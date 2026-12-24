@@ -376,7 +376,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             this.fields = fields;
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             throw new CompilerError("The fields of a tuple binding are read one at a time.");
         }
 
@@ -2621,39 +2621,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return answer;
     }
 
-    /*
-     * Makes of what an expression left what whoever asked for it wants: the one place that
-     * knows how a value goes from one form, or from one class of the JVM's, to another.  A value
-     * that never comes needs nothing.
-     */
     private Left convert(Left left, Wanted wanted) {
-        if (wanted == Wanted.ANY || left == Left.NEVER) return left;
-        if (wanted == Wanted.NOTHING) {
-            if (left != Left.NOTHING) mv.visitInsn(POP);
-        } else if (!holds(left.type, wanted.type))
-            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(wanted.type, thisApi(), Flatten.Role.CAST_TARGET));
-        return wanted.met();
-    }
-
-    /*
-     * Whether a value held at the type held stands as it is where the JVM wants one of the type at.
-     * A function and a tuple implement the interface of their own type alone, and a type variable
-     * can be instantiated at such a type, so these three take a value of the same type only.  The
-     * JVM's verifier takes any object where it knows the type as an interface or as Object, as Any,
-     * a union and an intersection, and a type that names an opened size has no class to name.
-     * At any other type, a class, the value must be known by a class below it: self in a trait
-     * whose comprises clause lists types (traits.tex, section "Trait Declarations"), a typecase
-     * clause's name at one of the types whose intersection it has (typecase.tex, section "Typecase
-     * Expressions") and the value of a union are held at a type above.
-     */
-    private boolean holds(Type held, Type at) {
-        held = withoutSelfType(held);
-        at = withoutSelfType(at);
-        if (held != null && 0 == NodeComparator.compare(held, at)) return true;
-        if (at instanceof AnyType || at instanceof BottomType || at instanceof com.sun.fortress.nodes.UnionType ||
-            at instanceof IntersectionType || namesOpenedSize(at) || isInterface(at))
-            return true;
-        return at instanceof TraitType && held instanceof TraitType && !isInterface(held) && lteqOrFalse(held, at);
+        return Conversion.convert(mv, typeAnalyzer, thisApi(), left, wanted);
     }
 
     /* What an arm of the expression x, whose value is the arm's, is asked for: what is wanted of
@@ -3356,7 +3325,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
        FValue: the class of every value, which the JVM does not know of one held at a trait. */
     private Left throwValue(Left value) {
         if (value == Left.NEVER) return value;
-        if (!(value.type instanceof TraitType) || isInterface(value.type))
+        if (!(value.type instanceof TraitType) || Conversion.isInterface(typeAnalyzer, thisApi(), value.type))
             mv.visitTypeInsn(CHECKCAST, "com/sun/fortress/compiler/runtimeValues/FValue");
         mv.visitTypeInsn(NEW, "com/sun/fortress/compiler/runtimeValues/FException");
         mv.visitInsn(DUP_X1);
@@ -4938,9 +4907,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             cw.visitField(ACC_PUBLIC, v.getName(), desc, null, null);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitVarInsn(ALOAD, mv.getThis());
             mv.visitFieldInsn(GETFIELD, closureClass, getName(), desc);
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -4957,8 +4927,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             super(v.getName(), v.fortressType);
         }
 
-        public void pushValue(CodeGenMethodVisitor mv) {
+        public Left pushValue(CodeGenMethodVisitor mv) {
             mv.visitVarInsn(ALOAD, mv.getThis());
+            return Left.at(fortressType);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -5034,14 +5005,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             for (Type e : ((IntersectionType) t).getElements()) arrowsOf(e, out);
     }
 
-    private boolean lteqOrFalse(Type s, Type t) {
-        try {
-            return typeAnalyzer.lteq(s, t);
-        } catch (RuntimeException e) {
-            return false;
-        }
-    }
-
     /*
      * The declaration of an overloaded name, one of the arrows of its type it, that a value
      * received at the arrow type received takes: the most specific declaration without
@@ -5058,12 +5021,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         arrowsOf(it, arrows);
         List<ArrowType> applicable = new ArrayList<ArrowType>();
         for (ArrowType a : arrows)
-            if (a.getInfo().getStaticParams().isEmpty() && lteqOrFalse(domain, a.getDomain()))
+            if (a.getInfo().getStaticParams().isEmpty() && Conversion.lteqOrFalse(typeAnalyzer, domain, a.getDomain()))
                 applicable.add(a);
         for (ArrowType a : applicable) {
             boolean least = true;
             for (ArrowType b : applicable)
-                if (b != a && !lteqOrFalse(a.getDomain(), b.getDomain())) { least = false; break; }
+                if (b != a && !Conversion.lteqOrFalse(typeAnalyzer, a.getDomain(), b.getDomain())) { least = false; break; }
             if (least) return a;
         }
         return null;
@@ -5263,8 +5226,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // A local function's name: its closure, bound in the block's lexical environment.
         VarCodeGen local = localFunctionOrNull(x);
         if (local != null) {
-            local.pushValue(mv);
-            return Left.at(local.fortressType);
+            return local.pushValue(mv);
         }
 
         // Not entirely sure about this next bit; how are function-valued parameters referenced?
@@ -5764,7 +5726,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             VarCodeGen vcg;
             if (v.isMutable()) {
                 boolean[] uses = mutableLocalUses(v.getName(), d.getBody());
-                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, thisApi(), uses[0], uses[1]);
+                vcg = new VarCodeGen.LocalMutableVar(v.getName(), ty, this, uses[0], uses[1]);
             } else {
                 vcg = new VarCodeGen.LocalVar(v.getName(), ty, this);
             }
@@ -6128,7 +6090,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    		   	String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
    		   	                         : NamingCzar.jvmTypeDesc(paramType, thisApi(), Flatten.Role.FIELD);
    		   	VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName, thisApi());
+   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName);
    		   	VarCodeGen vcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                paramType,
                cnb.className,
@@ -6179,7 +6141,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          		   String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
          		                            : NamingCzar.jvmTypeDesc(fieldType, thisApi(), Flatten.Role.FIELD);
          		   VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName, thisApi());
+         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName);
          		   VarCodeGen fieldVcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                          fieldType,
                          cnb.className,
@@ -6494,15 +6456,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (v.isAMutableLocalVar())
                 result.put(name, new VarCodeGen.MutableTaskVarCodeGen((VarCodeGen.LocalMutableVar) v,
                                                                       taskClass,
-                                                                      thisApi(), cw, mv));
+                                                                      cw, mv));
             else if (v.isAMutableTaskVar())
                 result.put(name, new VarCodeGen.MutableTaskVarCodeGen((VarCodeGen.MutableTaskVarCodeGen) v,
                                                                       taskClass,
-                                                                      thisApi(), cw, mv));
+                                                                      cw, mv));
             else if (v.isAMutableStaticBinding())
                 result.put(name, new VarCodeGen.MutableTaskVarCodeGen((VarCodeGen.MutableStaticBinding) v,
                                                                       taskClass,
-                                                                      thisApi(), cw, mv));
+                                                                      cw, mv));
             else result.put(name, new VarCodeGen.TaskVarCodeGen(v, taskClass, thisApi(), cw));
         }
         return result;
@@ -7939,7 +7901,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         addStaticVar(
             lv.isMutable()
                 ? new VarCodeGen.MutableStaticBinding(var, ty, classFile,
-                                                      NamingCzar.SINGLETON_FIELD_NAME, thisApi())
+                                                      NamingCzar.SINGLETON_FIELD_NAME)
                 : new VarCodeGen.StaticBinding(var, ty, classFile,
                                                NamingCzar.SINGLETON_FIELD_NAME,
                                                NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD)));
@@ -8009,7 +7971,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
             if (importedVarIsMutable(id)) {
                 vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
-                                                          NamingCzar.SINGLETON_FIELD_NAME, thisApi());
+                                                          NamingCzar.SINGLETON_FIELD_NAME);
             } else {
                 vcg = new VarCodeGen.StaticBinding(id, lsargs, ty,
                                                    className,
@@ -8022,8 +7984,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         addLineNumberInfo(v);
         debug("forVarRef ", v , " Value = ", vcg);
         String static_args = NamingCzar.instantiatedGenericDecoration(lsargs, thisApi());
-        vcg.pushValue(mv, static_args);
-        return convertNumber(v, vcg) ? own(v) : Left.at(vcg.fortressType);
+        Left value = vcg.pushValue(mv, static_args);
+        return convertNumber(v, vcg) ? own(v) : value;
     }
 
     private Left pushVoid() {
@@ -8502,8 +8464,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 methodIsOverloaded((TraitType) receiverType, method, Naming.NO_SELF))
                 throw sayWhat(x, ASSUMPTION_PARTIAL_CALL); // the receiver dispatches too
             // put object on stack
-            Left receiver = receiverVariable == null ? compileReceiver(obj, receiverType)
-                                                     : compile(obj, Wanted.ANY);
+            Left receiver = compileReceiver(obj, receiverVariable == null ? receiverType : receiverVariable);
             /* put args on stack: a method over a type parameter that the receiver's type
                makes a tuple type takes the tuple as one value (paramTypeAtInstance) */
             boolean whole = receiverType instanceof TraitType &&
@@ -9038,14 +8999,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
-    /* Whether t is a trait that the JVM knows as an interface, not as a class written by hand. */
-    private boolean isInterface(Type t) {
-        return t instanceof TraitType &&
-            typeAnalyzer.typeCons(((TraitType) t).getName()).ast() instanceof TraitDecl &&
-            !NamingCzar.typeIsFortressSpecialType(
-                NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.CAST_TARGET));
-    }
-
     private void generateHigherOrderCall(Type t) {
         if (!(t instanceof ArrowType)) {
             throw sayWhat(t,"Higher-order call to non-arrow type " + t);
@@ -9332,7 +9285,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return com.sun.fortress.scala_src.typechecker.staticenv.KindEnv$.MODULE$.exactValueType();
     }
 
-    private static Type withoutSelfType(Type t) {
+    static Type withoutSelfType(Type t) {
         return t instanceof TraitSelfType ? ((TraitSelfType) t).getNamed() : t;
     }
 
@@ -9703,7 +9656,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /* Whether the node n names a size that the checker opened (Formula.isOpenedSize). */
-    private static boolean namesOpenedSize(Node n) {
+    static boolean namesOpenedSize(Node n) {
         final boolean[] found = { false };
         n.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
             @Override public void forIntRef(IntRef r) {

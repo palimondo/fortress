@@ -15,13 +15,13 @@ import com.sun.fortress.nodes.Type;
 /**
  * What whoever has an expression compiled wants of its value (CodeGen.compile).
  */
-final class Wanted {
+public final class Wanted {
 
     /** Nothing: the value is dropped, as a statement's is. */
-    static final Wanted NOTHING = new Wanted(null);
+    public static final Wanted NOTHING = new Wanted(null);
 
     /** The value as the expression makes it: whoever asks reads the answer to know what it is. */
-    static final Wanted ANY = new Wanted(null);
+    public static final Wanted ANY = new Wanted(null);
 
     /** The type of the variable, the parameter, the field or the result that takes the value;
      *  null for the two above. */
@@ -33,7 +33,7 @@ final class Wanted {
 
     /** The value as a variable, a parameter, a field or a result of the type t takes it; any
      *  value where t is null. */
-    static Wanted at(Type t) {
+    public static Wanted at(Type t) {
         return t == null ? ANY : new Wanted(t);
     }
 

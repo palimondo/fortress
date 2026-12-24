@@ -15,14 +15,14 @@ import com.sun.fortress.nodes.Type;
 /**
  * What the code of an expression has left on the JVM's operand stack (CodeGen.compile).
  */
-final class Left {
+public final class Left {
 
     /** The code never comes to its end, as a throw's, an exit's, or a call's whose range is the
      *  empty type: no path reaches what is written after it, which finds no value. */
-    static final Left NEVER = new Left(null);
+    public static final Left NEVER = new Left(null);
 
     /** Nothing: whoever asked did not want the value. */
-    static final Left NOTHING = new Left(null);
+    public static final Left NOTHING = new Left(null);
 
     /** The type at which the value is held: the JVM's verifier knows it by the class of that
      *  type, and by java/lang/Object where that is an interface, and a function or a tuple
@@ -35,7 +35,7 @@ final class Left {
     }
 
     /** One value, a pointer to an object, held at the type t. */
-    static Left at(Type t) {
+    public static Left at(Type t) {
         return new Left(t);
     }
 
