@@ -1,0 +1,32 @@
+component EqEdges
+import List.{...}
+export Executable
+value object Wide(v: ZZ) extends { Number, Equality[\Wide\] }
+  coerce(x: ZZ64) = Wide(big(x))
+  opr =(self, other: Wide): Boolean = v = other.v
+end
+value object Bare(v: ZZ32) extends Number end
+eq[\T\](a: T, b: T): Boolean = a = b
+eqAny(a: Any, b: Any): Boolean = a = b
+count(x: Any, xs: List[\Any\]): ZZ32 = SUM[\ZZ32\][y <- xs] if x = y then 1 else 0 end
+run(): () = do
+  n: ZZ64 = 3; x: RR64 = 3.0; f: RR32 = 3.0; i: ZZ32 = 3; q: QQ = 3; w: NN64 = 3
+  println("subnormal  " eqAny(4.9 / 10.0^324, 0) " " eqAny(0.0, 0) " " eqAny(-0.0, 0) " " (n = x))
+  tiny: RR64 = 0.5^1074
+  println("tiny       " (tiny = q) " " (tiny = 1/(2^1074)) " " eqAny(tiny, 1/(2^1074)))
+  top: RR64 = 2.0^1023
+  z: ZZ = (big(2))^1023
+  println("top        " (top = z) " " (top = z + 1) " " (z = top))
+  h: RR64 = -0.375
+  println("neg        " (h = -3/8) " " eqAny(-3/8, h) " " eqAny(h, 3/8))
+  println("own        " (Wide(big(3)) = n) " " eqAny(Wide(big(3)), n) " " eqAny(Wide(big(3)), Wide(big(3))) " " (Wide(big(3)) = x))
+  println("bare       " eqAny(Bare(3), Bare(3)) " " (Bare(3) = Bare(3)) " " eqAny(Bare(3), i))
+  println("others     " eqAny("a", "a") " " eqAny('a', 'a') " " eqAny(true, true) " " eqAny((), ()) " " eqAny(3, "3") " " eqAny(true, 1))
+  println("pairs      " ((n, x) = (x, n)) " " ((n, x, q) = (x, q, f)))
+  l: List[\Any\] = <|[\Any\] n, x, i |>
+  println("count      " count(i, l) " " count(n, l) " " count(x, l))
+  nan: RR64 = 0.0/0.0
+  println("nan        " eqAny(nan, nan) " " eqAny(nan, n) " " (nan = q))
+  println("max        " (w = x) " " ((unsigned(widen(-1))) = 18446744073709551615.0) " " (18446744073709551616.0 = (big(2))^64))
+end
+end
