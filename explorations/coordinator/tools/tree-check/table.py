@@ -37,7 +37,7 @@ def cell(n, b):
 
 
 def code(text, width):
-    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"/\S*?/(?=(?:ProjectFortress|Library|explorations)/)", "", re.sub(r"\s+", " ", text))
     return "`" + (text if len(text) <= width else text[:width] + "...").replace("|", "\\|").replace("`", "'") + "`"
 
 

@@ -16,7 +16,7 @@
 # header gives the columns), and L.log, the end of each compile. table.py makes the report's tables from L.tsv.
 # The writer of a node is the place in the compiler that made it: shadow-uid.py adds it to a copy of UIDObject, which
 # comes before the tree's on the class path.
-# On a machine that three others share, about half an hour for the prelude's programs and as much for the one library's.
+# On a machine that three others share, about a quarter of an hour for the one library's programs, and less for the prelude's.
 set -u
 SELF=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$SELF/../../../.." && pwd)
 [ $# -ge 2 ] || { echo "usage: run.sh <out-folder> <scratch> [prelude|one]..." >&2; exit 2; }

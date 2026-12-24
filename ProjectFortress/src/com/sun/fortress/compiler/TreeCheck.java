@@ -663,8 +663,6 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         same("While", that, typeOf(that), VOID);
     }
 
-    @Override public void forForOnly(For that) { same("For", that, typeOf(that), VOID); }
-
     @Override
     public void forAssignment(Assignment that) {
         forAssignmentDoFirst(that);
@@ -673,8 +671,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         for (Lhs l : that.getLhs()) {
             if (l instanceof FieldRef) setter((FieldRef) l);
             else recur(l);
-            // A subscript's type is the assignment operator's result, not the element's.
-            places.add(l instanceof Expr && !(l instanceof SubscriptExpr) ? typeOf((Expr) l) : null);
+            places.add(l instanceof Expr ? typeOf((Expr) l) : null);
         }
         recurOnOptionOfFunctionalRef(that.getAssignOp());
         recur(that.getRhs());
