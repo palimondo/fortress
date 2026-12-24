@@ -263,10 +263,10 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
     case (STraitType(_,traitId_1,staticArgs_1,_),STraitType(_,traitId_2,staticArgs_2,_)) 
     	if (typeCons(traitId_1)==typeCons(traitId_2)) =>
 
-     // First, let's find the static parameters for trait traitId_1
+     // First, let's find the static parameters for trait traitId_1: those of the
+     // declaration that its name denotes, not of another api's type of that text
 	  
-     val idx = traits.declaredTypeCons(traitId_1.getText())
-     val staticParams = scalaify(idx.unwrap().staticParameters()).asInstanceOf[List[StaticParam]]
+     val staticParams = scalaify(typeCons(traitId_1).staticParameters()).asInstanceOf[List[StaticParam]]
 
      val args = staticParams.zip(staticArgs_1.zip(staticArgs_2))
      def cmp (param: StaticParam, args: (StaticArg,StaticArg)): CFormula = {

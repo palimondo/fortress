@@ -1,0 +1,14 @@
+(* An instance of a trait is no subtype of its instance at another type, also where another api that the program imports declares a trait of the same name without static parameters (types-vals-vars.tex, section "Relationships between Types"). *)
+component NamesakeTraitInstance
+import NamesakeTraitGenericApi.{Crate, FullCrate}
+import NamesakeTraitPlainApi.{plainCrate}
+export Executable
+
+takes(c: Crate[\ZZ32\]): ZZ32 = plainCrate()
+
+run(): () = do
+    println(takes(FullCrate[\ZZ32\]()))
+    println(takes(FullCrate[\String\]()))
+end
+
+end
