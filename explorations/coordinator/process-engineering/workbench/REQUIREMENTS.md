@@ -1,50 +1,82 @@
-<!-- What the workbench has to do, in plain words, for the curator to read or listen to: ten needs with the case behind each, what it does not do, what comes later, what works today, and the coordinator's own choices. The numbered list for the builders, W-1 to W-34, with its tests and sources, is evidence/requirements-list.md. -->
+<!-- What the workbench for process engineering has to do: the curator's requirements of the morning of 2026-12-24, written from their own messages, 06:50 to 10:27 UTC, in plain words to be read or listened to. For each: what it is for, how one sees that it is met, and at the end what is built and what is not decided. "You" is the curator. The numbered list for the builders, W-1 to W-34, with tests and sources, is evidence/requirements-list.md; the earlier studies are in STUDIES.md. -->
 
-# What the workbench has to do
+# The workbench: requirements
 
-Each time we study how we work, somebody digs through the raw transcripts with a new script. That has happened about forty times, and 59 such scripts lie around. The workbench ends this. The conversation is prepared once, and every study starts from it.
+The workbench is one base for every study of how we work. A study starts on it at once, and nobody writes the same scripts again. So far each study made its own: 59 scripts read the transcripts, and at least six of them make the same clean conversation.
 
-## The questions it answers
+It is built in layers. At the bottom are the raw transcripts, which never change. On them lies the clean conversation, made by a script. On that lie lenses: what a study found, and later which topic each part is about.
 
-1. **What did we say?** It holds the whole conversation as clean text, with the times. The curator's words stand unchanged, and nobody else's words pass as theirs.
-2. **Where did the context go?** It says how full the coordinator's context was at any moment, and what filled it. On 24 December the curator asked how it had come to 459 thousand tokens. The answer took one more script.
-3. **What was done between two messages?** It says which work, by which worker, how long, and at what cost. On 24 December the curator asked what a worker had done for an hour and a half.
-4. **Did the coordinator know?** It takes a decision and a moment. It says whether the decision was in front of the coordinator, could have been found, or did not exist yet. On 23 December the coordinator called a question about the equals sign open, hours after its answer had landed.
+## The clean conversation
 
-## What a study needs from it
+**1. It holds what was said, and what was done in between.** The output of tools is left out. Between two messages stands the work: how many calls, with which tools, how long, and what each was for, in the words written at that time.
+*Met when* somebody who reads only this can tell what was done.
 
-5. **A finding stays tied to the sentence that it rests on.** So the curator can open that sentence on the phone and check the finding.
-6. **Each study keeps its findings apart.** If a finding is wrong, it can go, and nothing else changes.
-7. **A reader sees nothing that would sway its judgement.** It gets the conversation without the date, the model, and what another reader found.
-8. **Nothing is missing in silence.** If the workbench left something out, it says so. One of the old scripts has skipped most of the curator's messages since 15 December, and nobody noticed.
+**2. It is split where context was lost.** One file goes from a start, a clear or a compaction to the next. Days don't matter. Of a compaction's summary only the identifier stays.
 
-## How it runs
+**3. From every place, one step leads to the raw transcript.** Each message and each stretch of work has its time and a name that never changes.
+*Met when* one command shows the raw record of any place you pick.
 
-9. **It stays up to date by itself,** after each turn. If it breaks, the backup of the transcripts goes on.
-10. **It holds only what the public backup holds already.**
+**4. It is kept, and not made anew each time.** It is a cache, as in your BookMinder. It lies beside the transcripts, public as they are, and follows each turn by itself. A new container or a second session has it at once.
 
-## What it does not do
+## The numbers
 
-- It does not judge. Whether something was a mistake is for a study to say.
-- It is no second record. Decisions and facts stay where they are.
+**5. Any number at any moment takes one call.** For example: how full the context was, how many tokens were written, how many turns since the compaction. What was measured is stored, and a script computes the rest.
 
-## Later, and kept possible
+**6. All spending is counted, also what workers of workers spend.** This morning the coordinator named just under one million tokens for three designers. They had started 24 workers of their own, and the true number was 6.8 million.
+*Met when* the data answer your questions about the copies in a few calls: did they save context, and where was one due?
 
-- Finding everything on a subject, also when other words were used.
-- A memory of the project that rests on the conversation.
-- Several sessions, searched together.
+## What the coordinator knew
 
-## What works today
+**7. For any moment, one can see what was in hand.** The work between the messages also says which skills, records and reports were read. Beside it stands the repository as it was then. So a study can tell four cases apart:
 
-- Questions 1 to 3 work. The workbench gave the same numbers as three earlier studies.
-- Question 4 works, and was tried on one case, the equals sign. Both decisions had been in the coordinator's context for 54 minutes. The landing stood one search away.
-- Points 5 to 8 are built. Two readers have tried them on one short stretch. The pilot is the real test.
-- Point 9 is built and not switched on.
+- The coordinator had the right text in its context and did not apply it.
+- The index would have led to it, and nobody searched the index.
+- It stood in the repository, and nothing led to it.
+- Nobody knew it yet.
 
-## Chosen by the coordinator
+*Met when* it sorts the case of 23 December, where the coordinator called the equals sign open hours after its answer had landed.
 
-The curator can overturn each of these:
+## The lenses
 
-- The memory comes later.
-- Subjects and episodes come after the first two studies.
-- A study's findings go into the repository, beside its report.
+**8. What a study finds lies over the conversation as a lens.** It marks places and never changes the text. Several lenses can lie on each other. One can be removed or made again, and the rest stays.
+
+**9. A topic map lies above that.** It says which topic a part is about, which earlier part it goes on from, and what it overturned. A cheap worker makes it, with one fixed vocabulary, so that a thing always has the same name. Then all places on a topic can be found by a look at the map, without guessing which words were used.
+*Met when* it finds the answers to 28 real questions of the past. For 25 of them the answer existed when the question was asked.
+
+## The memory
+
+**10. Older conversation comes to the current one.** The map gives the older parts on a topic. A cheap model sets them beside what we are talking about now and drops what does not matter. A copy of the coordinator thinks with that, and brings back a short message.
+
+**11. A dense memory of the project grows out of it.** Your example is the memory that the Claude app keeps on you: a few lines that put a new session into the right frame of mind.
+
+**12. Open work does not get lost.** Each point stands with its state, with what it depends on and what speaks for and against it, so that we can plan for the middle and the long term.
+
+## The studies that it must serve
+
+Every earlier study is a case that the design is judged by. There are about 40. These four ask the most of it:
+
+- **The coordinator's mistakes.** Why do they come back although a rule exists? This needs the moment before each mistake, what was in hand, and the good cases beside the bad ones.
+- **How you weigh things.** Which questions do you ask, and what makes a way fall? The coordinator should do that work before a thing reaches you. This needs moments that were kept back, to test whether the answer is right.
+- **Your wall of text spiral.** Where did a thread begin, how far back must you scroll, and which of your points never got an answer? This needs the passage that each of your messages answers, and when you read it.
+- **The copies.** Do they save context, and where was one due?
+
+**Each study runs a pilot first,** at places where we already know the mistakes or your decisions. The pilot sets the model and the effort before the long run.
+
+## How it is built
+
+- **On the skills that we have.** It can be searched in the same ways as a transcript. The script is part of the coordinator skill and is described there, so that you don't have to remind anybody of it.
+- **No route is closed.** It is files now. A database can be filled from them later.
+- **Two sessions fit in.** The main one and one for prototypes each write to a branch of their own.
+
+## What stands today
+
+- **Built:** 1 to 6 and 8. The step that follows each turn is not switched on yet. The first lens is made: which run belongs to which batch.
+- **Built in part:** 7. The script lists what had been read, and shows any file as it was at a moment. Whether the index would have led there is still looked up by hand.
+- **Not built:** 9 to 12, the map and the memory.
+- **Tried by readers:** one short part of the conversation, by two of them. No study has run on it yet.
+
+## Not decided
+
+- What comes first on the finished base: the two studies, or the topic map. The coordinator had put the map after the studies.
+- Whether the open work, point 12, belongs to the workbench or only uses it.
+- Whether the conversations of two sessions are searched together or apart.
