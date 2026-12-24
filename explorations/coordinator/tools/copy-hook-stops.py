@@ -21,7 +21,7 @@ for line in open(path):
         for b in results:
             text = b.get('content') if isinstance(b.get('content'), str) else json.dumps(b.get('content'))
             size[b['tool_use_id']] = len(text)
-            if b.get('is_error') and 'This is your second tool call in this turn, stopped once' in text: stopped.add(b['tool_use_id'])
+            if b.get('is_error') and re.search('[Ss]topped once, as the curator ordered', text): stopped.add(b['tool_use_id'])
     else:
         calls += [(turn, d['timestamp'], b) for b in blocks if b.get('type') == 'tool_use']
 count = {}
