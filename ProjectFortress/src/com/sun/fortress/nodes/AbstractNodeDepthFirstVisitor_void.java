@@ -6310,7 +6310,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
         recurOnExprInfo(that.getInfo());
         recur(that.getObj());
         recur(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         forFieldRefOnly(that);
     }
 
@@ -6443,8 +6443,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
         recur(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         forMethodInvocationOnly(that);
     }
 
@@ -7949,7 +7948,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
         for_SyntaxTransformationFieldRefDoFirst(that);
         recur(that.getObj());
         recur(that.getField());
-        recurOnOptionOfType(that.getOverloadingType());
+        recurOnOptionOfOverloading(that.getOverloading());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationFieldRefOnly(that);
     }
@@ -8103,8 +8102,7 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
         recur(that.getMethod());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        recurOnOptionOfType(that.getOverloadingType());
-        recurOnOptionOfType(that.getOverloadingSchema());
+        recurOnOptionOfOverloading(that.getOverloading());
         recurOnExprInfo(that.getInfo());
         for_SyntaxTransformationMethodInvocationOnly(that);
     }
@@ -11608,6 +11606,10 @@ public class AbstractNodeDepthFirstVisitor_void extends AbstractNodeVisitorRunna
     }
 
     public void recurOnOptionOfOp(Option<Op> that) {
+        if (!that.isNone()) recur(that.unwrap());
+    }
+
+    public void recurOnOptionOfOverloading(Option<Overloading> that) {
         if (!that.isNone()) recur(that.unwrap());
     }
 

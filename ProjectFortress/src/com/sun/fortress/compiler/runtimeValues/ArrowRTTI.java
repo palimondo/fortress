@@ -43,6 +43,8 @@ public abstract class ArrowRTTI extends RTTI {
 	 public boolean runtimeSupertypeOf(RTTI other) {
 		 if (super.runtimeSupertypeOf(other))
 			 return true;
+	     if (other instanceof Intersection)
+	    	 return ((Intersection) other).below(this);
 	     if (! (other instanceof ArrowRTTI))
 	    	 return false;
 	     RTTI[] otherInputsRTTI = ((ArrowRTTI) other).inputsRTTI;
@@ -76,5 +78,41 @@ public abstract class ArrowRTTI extends RTTI {
 	     ret.append(Naming.GENERIC_SEPARATOR + outputRTTI.className() + Naming.RIGHT_OXFORD);
 	     return ret.toString();
 	 }
-	 
+
+    /**
+     * The run-time type of an overloaded function as a value (OverloadedFunction): below each
+     * arrow type that one of its declarations' arrow types is below, and above what is below
+     * each of these.  It is a class within this one, so that the class loader that takes this
+     * class takes it too (ClassLoadChecker).
+     */
+    public static final class Intersection extends RTTI {
+        private final RTTI[] arrows;
+
+        public Intersection(Class javaRep, RTTI[] arrows) {
+            super(javaRep);
+            this.arrows = arrows;
+        }
+
+        boolean below(ArrowRTTI t) {
+            for (RTTI a : arrows)
+                if (t.runtimeSupertypeOf(a)) return true;
+            return false;
+        }
+
+        @Override
+        public boolean runtimeSupertypeOf(RTTI other) {
+            for (RTTI a : arrows)
+                if (!a.runtimeSupertypeOf(other)) return false;
+            return true;
+        }
+
+        /* As the code generator names the type (NamingCzar.makeBoxedIntersectionName). */
+        @Override
+        public String className() {
+            StringBuilder names = new StringBuilder(Naming.INTERSECTION + Naming.LEFT_OXFORD);
+            for (int i = 0; i < arrows.length; i++)
+                names.append((i == 0 ? "" : Naming.GENERIC_SEPARATOR) + arrows[i].className());
+            return names.append(Naming.RIGHT_OXFORD).toString();
+        }
+    }
 }

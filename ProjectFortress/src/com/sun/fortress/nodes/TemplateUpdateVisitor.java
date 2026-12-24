@@ -323,9 +323,9 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new VarRef(info_result, varId_result, staticArgs_result, that.getLexicalDepth());
     }
 
-    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Type> overloadingType_result) {
-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloadingType() == overloadingType_result) return that;
-        else return new FieldRef(info_result, obj_result, field_result, overloadingType_result);
+    public Node forFieldRefOnly(FieldRef that, ExprInfo info_result, Expr obj_result, Id field_result, Option<Overloading> overloading_result) {
+        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getField() == field_result && that.getOverloading() == overloading_result) return that;
+        else return new FieldRef(info_result, obj_result, field_result, overloading_result);
     }
 
     public Node forFnRefOnly(FnRef that, ExprInfo info_result, List<StaticArg> staticArgs_result, IdOrOp originalName_result, List<IdOrOp> names_result, List<Overloading> interpOverloadings_result, List<Overloading> newOverloadings_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
@@ -393,9 +393,9 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         else return new UnionCoercionInvocation(info_result, toType_result, arg_result, fromTypes_result, fromCoercions_result);
     }
 
-    public Node forMethodInvocationOnly(MethodInvocation that, ExprInfo info_result, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Type> overloadingType_result, Option<Type> overloadingSchema_result) {
-        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloadingType() == overloadingType_result && that.getOverloadingSchema() == overloadingSchema_result) return that;
-        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+    public Node forMethodInvocationOnly(MethodInvocation that, ExprInfo info_result, Expr obj_result, IdOrOp method_result, List<StaticArg> staticArgs_result, Expr arg_result, Option<Overloading> overloading_result) {
+        if (that.getInfo() == info_result && that.getObj() == obj_result && that.getMethod() == method_result && that.getStaticArgs() == staticArgs_result && that.getArg() == arg_result && that.getOverloading() == overloading_result) return that;
+        else return new MethodInvocation(info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
     public Node forMathPrimaryOnly(MathPrimary that, ExprInfo info_result, FunctionalRef multiJuxt_result, FunctionalRef infixJuxt_result, Expr front_result, List<MathItem> rest_result) {
@@ -4697,8 +4697,8 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         Expr obj_result = (Expr) recur(that.getObj());
         Id field_result = (Id) recur(that.getField());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        return forFieldRefOnly(that, info_result, obj_result, field_result, overloadingType_result);
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forFieldRefOnly(that, info_result, obj_result, field_result, overloading_result);
     }
 
 
@@ -4830,9 +4830,8 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         IdOrOp method_result = (IdOrOp) recur(that.getMethod());
         List<StaticArg> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         Expr arg_result = (Expr) recur(that.getArg());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<Type> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
-        return forMethodInvocationOnly(that, info_result, obj_result, method_result, staticArgs_result, arg_result, overloadingType_result, overloadingSchema_result);
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
+        return forMethodInvocationOnly(that, info_result, obj_result, method_result, staticArgs_result, arg_result, overloading_result);
     }
 
 
@@ -6473,7 +6472,7 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
     public Node for_SyntaxTransformationFieldRef(_SyntaxTransformationFieldRef that) {
         Expr obj_result = (Expr) recur(that.getObj());
         Id field_result = (Id) recur(that.getField());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         return for_SyntaxTransformationFieldRefOnly(that);
     }
@@ -6627,8 +6626,7 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
         IdOrOp method_result = (IdOrOp) recur(that.getMethod());
         List<StaticArg> staticArgs_result = recurOnListOfStaticArg(that.getStaticArgs());
         Expr arg_result = (Expr) recur(that.getArg());
-        Option<Type> overloadingType_result = recurOnOptionOfType(that.getOverloadingType());
-        Option<Type> overloadingSchema_result = recurOnOptionOfType(that.getOverloadingSchema());
+        Option<Overloading> overloading_result = recurOnOptionOfOverloading(that.getOverloading());
         ExprInfo info_result = (ExprInfo) recur(that.getInfo());
         return for_SyntaxTransformationMethodInvocationOnly(that);
     }
@@ -11296,6 +11294,15 @@ public abstract class TemplateUpdateVisitor extends NodeVisitorLambda<Node> {
             Op original = that.unwrap();
             Op updated = (Op) recur(original);
             return (original == updated) ? that : Option.<Op>some(updated);
+        }
+    }
+
+    public Option<Overloading> recurOnOptionOfOverloading(Option<Overloading> that) {
+        if (that.isNone()) { return that; }
+        else {
+            Overloading original = that.unwrap();
+            Overloading updated = (Overloading) recur(original);
+            return (original == updated) ? that : Option.<Overloading>some(updated);
         }
     }
 

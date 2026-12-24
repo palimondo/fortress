@@ -1,0 +1,5 @@
+# A generic declaration that takes a tuple is chosen by the run-time types of its elements.
+tests=GenericTupleElementDispatch
+link
+run
+run_out_contains=PASS

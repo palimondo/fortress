@@ -1921,9 +1921,10 @@ trait Functionals { self: STypeChecker with Common =>
             map(x => (x.asInstanceOf[ArrowType],a._2, a._3)))
     }
 
-    // Methods have no Overloading nodes.
-    Some(arrowsAndSchemataAndMethods.map(a => PreAppCandidate(a._1, 
-        Some(SOverloading(a._1.getInfo, name, name, Some(a._1), Some(a._2))), Some(a._3))))
+    // No reference holds the overloadings of a dotted name: they are made here, each under
+    // the name of its declaration, which the checked call then holds (chosenMethod).
+    Some(arrowsAndSchemataAndMethods.map(a => PreAppCandidate(a._1,
+        Some(SOverloading(a._1.getInfo, a._3.nameAtCalls, name, Some(a._1), Some(a._2))), Some(a._3))))
   }
 
   /**
@@ -2005,7 +2006,7 @@ trait Functionals { self: STypeChecker with Common =>
   private def subscriptAssignmentAtOneIndex(expr: Expr, expected: Option[Type]): Option[Expr] =
     expr match {
       case SMethodInvocation(info, obj, method: Op, sargs,
-                             arg@STupleExpr(tinfo, v :: subs, None, Nil, inApp), overloading, schema)
+                             arg@STupleExpr(tinfo, v :: subs, None, Nil, inApp), overloading)
           if subs.size > 1 && method.isEnclosing && method.getText.endsWith(":=") =>
         val tryChecker = STypeCheckerFactory.makeTryChecker(this)
         def checks(call: Expr) =
@@ -2016,7 +2017,7 @@ trait Functionals { self: STypeChecker with Common =>
           val index = EF.makeTupleExpr(NU.spanTwo(subs.head, subs.last), toJavaList(subs))
           val nested = SMethodInvocation(info, obj, method, sargs,
                                          STupleExpr(tinfo, List(v, index), None, Nil, inApp),
-                                         overloading, schema)
+                                         overloading)
           if (checks(nested)) Some(checkMethodInvocation(nested, expected)) else None
         }
       case _ => None
@@ -2062,9 +2063,28 @@ trait Functionals { self: STypeChecker with Common =>
     Some((checkedObj, candidates.head, callType))
   }
 
+  /**
+   * The declaration that a dotted call chose, as the checked call holds it, and with it the
+   * code generator: the name of the declaration of the getter, setter or method that the
+   * caller sees, its own component's, or the api's, qualified, where the api declares it
+   * (Method.nameAtCalls); its arrow at the call's static arguments; and, where given, its
+   * schema.
+   */
+  protected def chosenMethod(method: Method, name: IdOrOp, arrow: ArrowType,
+                             schema: Option[ArrowType]): Overloading =
+    SOverloading(SSpanInfo(NU.getSpan(name)), method.nameAtCalls, name, Some(arrow), schema)
+
+  /**
+   * The schema of a method with each static parameter, its trait's and its own, at its bound,
+   * by which a call of a generic method names the method that finds its instances.
+   */
+  private def schemaAtBounds(method: Functional, schema: Type): ArrowType =
+    // The api that the constructor takes is of no use to normalizedSchema.
+    new FnNameInfo(method, null).normalizedSchema(schema)
+
   /** Check a method invocation with its argument as written. */
   def checkMethodInvocation(expr: Expr, expected: Option[Type]): Expr = {
-    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _, _) = expr
+    val SMethodInvocation(SExprInfo(span, paren, _), obj, method, sargs, arg, _) = expr
     val (checkedObj, best, callType) =
       checkDottedCall(expr, obj, method, sargs, arg, expected, DottedKind.Method).getOrElse(return expr)
 
@@ -2073,10 +2093,7 @@ trait Functionals { self: STypeChecker with Common =>
     val AppCandidate(bestArrow, bestSargs, List(bestArg), Some(bestOver), bestFnl) = best
     val newSargs = if (sargs.isEmpty) bestSargs.filter(!_.isLifted) else sargs
 
-    if (bestFnl.isNone) {
-       signal(expr, errorMsg("Method Invocation best Fnl is none"))
-    }
-    val modifiedSchema = Some(new FnNameInfo(bestFnl.get.asInstanceOf[DeclaredMethod].originalMethod, null).normalizedSchema(bestOver.getSchema.get));
+    val chosen = bestFnl.get.asInstanceOf[DeclaredMethod].originalMethod
 
     // Rewrite the new expression with its type and checked args.
     SMethodInvocation(SExprInfo(span, paren, Some(callType)),
@@ -2084,8 +2101,8 @@ trait Functionals { self: STypeChecker with Common =>
                       method,
                       newSargs,
                       bestArg,
-                      Some(bestArrow),
-                      modifiedSchema)
+                      Some(chosenMethod(chosen, method, bestArrow,
+                                        Some(schemaAtBounds(chosen, bestOver.getSchema.get)))))
   }
 
   // ---------------------------------------------------------------------------
@@ -2139,7 +2156,7 @@ trait Functionals { self: STypeChecker with Common =>
                      newSargs)
     }
 
-    case SMethodInvocation(_, _, _, _, _, _, _) =>
+    case SMethodInvocation(_, _, _, _, _, _) =>
       subscriptAssignmentAtOneIndex(expr, expected).getOrElse(checkMethodInvocation(expr, expected))
 
     // A reference that this checker has typed, with the static arguments that it
@@ -2310,13 +2327,12 @@ trait Functionals { self: STypeChecker with Common =>
             signal(expr, "No overloading for for method invocation ");
         }
 
-        val declaredMethod = env.lookup(opt_overloading.get.getUnambiguousName()).get.fnIndices.head
-        // Not happy about passing null for defaultApi, but don't think it is necessary for schema normalization
-        val modifiedSchema = Some(new FnNameInfo(declaredMethod, null).normalizedSchema(overloadingSchema.get));
+        val declaredMethod = env.lookup(opt_overloading.get.getUnambiguousName()).get.fnIndices.head.asInstanceOf[Method]
         
         val res : MethodInvocation =
           SMethodInvocation(info, selfRef, origName, staticArgs, bestArg,
-                  overloadingType, modifiedSchema)
+                  Some(chosenMethod(declaredMethod, origName, bestArrow,
+                                    Some(schemaAtBounds(declaredMethod, opt_overloading.get.getSchema.get)))))
                   // System.err.println(span+": app of "+checkedFn+
                   //                    "\n  selfType="+selfType+
                   //                    "\n  self: "+getType(selfRef)+
