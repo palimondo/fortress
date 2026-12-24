@@ -2,11 +2,11 @@
 
 # Boot note
 
-**State at 05:45 UTC on 2026-12-24** (06:45 his time, CET). **Climb batch 44's run 2 runs since 03:09 UTC.** Load `references/batch.md`, "While it runs", before anything about it.
+**State at 06:35 UTC on 2026-12-24** (07:35 his time, CET). **Climb batch 44's run 2 runs since 03:09 UTC.** Load `references/batch.md`, "While it runs", before anything about it.
 
 `<scratchpad>` below is `/tmp/claude-0/s/942566632896/scratchpad`.
 
-**First after the boot: the brainstorm on the budget** (the section below). His words, about 05:40 UTC: "We need to find useful spending target. We have a day to reset and more than half the capacity. I don't want it to go to waste. Compact now and brainstorm how to take advantage of the budget next?"
+**First after the boot: the brainstorm on the budget** (the section below), and the two copies' answers as they come ("What runs", 3). His words, about 05:40 UTC: "We need to find useful spending target. We have a day to reset and more than half the capacity. I don't want it to go to waste. Compact now and brainstorm how to take advantage of the budget next?"
 
 ## What runs
 
@@ -14,6 +14,9 @@
    - Look at it with `<scratchpad>/batch44/check.sh wf_3cc86150-4f0`. From the gather's start until the push, nothing changes in the main tree, this note included.
    - If it stopped: the manual, `climb-batch-workflow.md`, "A resume": `resumeFromRunId`, the script of the launch commit, the same `base` and `baseBuild` to the letter.
 2. **`a31e29345c45f5b59`** (Agent tool, Opus): the probe of one encoder and one decoder of the compiled names, for the clean-up batch; branch `probe/names`, at `nice`, one JVM at a time.
+3. **Two copies of the coordinator, launched at 06:34 UTC at his ask, for answers that he waits for.** Each writes its answer into a file too; give it to him in chat when it is there, one message for each, in the copy's plain words:
+   - **`a855cb40326898482`: the name and the description of a climb batch.** His words: "practice for naming or giving a description to the climb batch has slipped again. Please identify how we did it last time when we were discussing this. It was, I believe, around the climb batch 24, or shortly before. And then write it into the coordinator skill so that it doesn't slip again. (Clone job)". It works in `/home/user/fortress-naming` on `wip/batch-naming`; if run 2's gather had started, that branch waits to be merged after the push. Answer: `<scratchpad>/batch44/answer-naming.md`. Then its page item (skill drafts).
+   - **`af68916e5cfba0c73`: what run 1's skeptics improved.** His words: "from run 1, what did the skeptic do after worker landed the prepared patch in ~21 minutes, for another hour and half. What improvements did it do?" Answer: `<scratchpad>/batch44/answer-skeptic.md`.
 
 Run 1 landed: `71839ed1d2`, 03:00 UTC; its review is `explorations/reviews/batch-44-review.md` (`f8106a74d7`). He was told in the message of 03:1x UTC.
 
