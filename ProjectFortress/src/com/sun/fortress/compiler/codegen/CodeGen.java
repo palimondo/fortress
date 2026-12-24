@@ -1379,7 +1379,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * Stops where the bridge from the declaration p, at its instance inst, to the declaration
      * o that overrides it cannot be compiled yet: where either has static parameters of its
-     * own, as a generic method is compiled to a closure finder; or where the current trait or
+     * own, as a generic method is compiled to a closure finder; where either has a varargs
+     * parameter, one JVM parameter that holds the array of its arguments, and the other not
+     * the same (sameVarargs), since the bridge hands each JVM parameter on as it is; or where
+     * the current trait or
      * object has static parameters and the parameter types of p or o name a static parameter,
      * since at an instance that makes the two parameter types equal the class would hold the
      * bridge and the override under one signature.
@@ -1388,11 +1391,29 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                          OverloadingOracle oa) {
         if (!p.staticParameters().isEmpty() || !o.staticParameters().isEmpty())
             throw sayWhat(o.name(), "Can't compile an override of or by a method with static parameters of its own yet.");
+        if (!sameVarargs(p, inst, o))
+            throw sayWhat(o.name(), "Can't compile an override of or by a varargs method yet, " +
+                          "where the two do not have the same varargs parameter.");
         if (!currentTraitObjectDecl.getHeader().getStaticParams().isEmpty() &&
             (mentionsTypeVariable(inst.replaceInEverything(oa.getNoSelfDomainType(p))) ||
              mentionsTypeVariable(oa.getNoSelfDomainType(o))))
             throw sayWhat(o.name(), "Can't compile an override in a trait or object with static parameters, " +
                           "where its parameter types or the overridden declaration's name a static parameter, yet.");
+    }
+
+    /*
+     * Neither p, at its instance inst, nor o has a varargs parameter, or both have as many
+     * parameters and their varargs parameters one type.
+     */
+    private boolean sameVarargs(Functional p, StaticTypeReplacer inst, Functional o) {
+        List<Param> ps = p.parameters();
+        List<Param> os = o.parameters();
+        boolean pv = !ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1));
+        boolean ov = !os.isEmpty() && NodeUtil.isVarargsParam(os.get(os.size() - 1));
+        if (!pv && !ov) return true;
+        return pv && ov && ps.size() == os.size() &&
+            typeAnalyzer.equiv(inst.replaceIn(ps.get(ps.size() - 1).getVarargsType().unwrap()),
+                               os.get(os.size() - 1).getVarargsType().unwrap());
     }
 
     /*
