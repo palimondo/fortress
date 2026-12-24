@@ -7424,6 +7424,60 @@ This type can be abbreviated as \EXP{T [n_{\mathrm{0}}, \cdots, n_{k-1}]}.
 \item[Route C] The same under route~C.
 \end{description}
 
+\subsection{The numerals among the results of an expression}
+\seclabel{revival-numeral-results}
+
+\begin{description}
+\item[Affected section] \secref{numeral-default}.
+\item[Change] The sentence that gives the numerals in the branches of an
+\KWD{if} or \KWD{case} expression, whose value is bound to a variable declared
+without a type, the narrowest default that holds them all names every
+expression that gives one of several results: a \KWD{typecase} expression, by
+its clauses; a \KWD{try} expression, by its block and its \KWD{catch} clauses;
+and a \KWD{label} expression, by its body and the \KWD{with} value of each
+\KWD{exit} from it.
+It says that the rule holds also where such an expression is the last of a
+block or the body of an \KWD{atomic} expression, and that a \KWD{throw} or an
+\KWD{exit} among the results gives no value.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it follows the
+revival's decision on numerals, that a numeral takes its default where nothing
+fixes a type (\secref{revival-numerals}).
+A variable has one type, so the numerals that it can hold take one default
+together, whichever expression chooses among them: the reason that the sentence
+has for an \KWD{if} expression holds for each of the others.
+Both implementations already read a numeral that is such a result so.
+A \KWD{throw} and an \KWD{exit} have the type \TYP{BottomType}, which adds
+nothing to the type of the expression.
+A reversal would restore the two forms, and then say what type the numerals in
+the others have.
+\item[Effect] Both implementations bind \VAR{y} as a \EXP{\mathbb{Z}64} where
+the results are 1 and 3000000000, in each of the forms.
+The compiled type checker reads the numerals of a tuple among the results so
+where the tuples then have one type: a \KWD{typecase} expression whose clauses
+end in \EXP{(1, 2)} and \EXP{(3, 4)} is a pair of \EXP{\mathbb{Z}32} values,
+where it refused to bind two variables to it (rows~1075 and~1608 of the revival's
+gap ledger).
+Departure: where the numerals at one position of the tuples have unlike
+defaults, as in \EXP{(1, 2)} and \EXP{(3000000000, 4)}, the compiled type
+checker refuses to bind two variables to the expression, and the interpreter
+gives each tuple its own numerals' defaults (row~NEW-A-1).
+The text does not speak of a numeral beside a result that is no numeral: beside
+a \EXP{\mathbb{Z}64} value the compiled type checker converts it into
+\EXP{\mathbb{Z}64}, and the interpreter gives it its own default (row~1317).
+\item[Original text] The Working Draft of February 2011 does not say how such a
+numeral is read.
+The passage that this change revises is the revival's own text;
+\nolinkurl{Specification/basic/inference.tex}, lines 389--391, said, before this
+revision:
+\begin{quote}
+The branches of an \KWD{if} or \KWD{case} expression whose value is bound to a
+variable declared without a type are read in the same way: numerals there take
+the narrowest default that holds them all.
+\end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
 \subsection{A method without a body that the API does not export}
 \seclabel{revival-export-unexported-abstract}
 

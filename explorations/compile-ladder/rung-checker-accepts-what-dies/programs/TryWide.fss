@@ -1,0 +1,5 @@
+component TryWide
+export Executable
+wide(k: ZZ32, w: ZZ64): ZZ64 = try k catch e Exception => w end
+run(): () = println(wide(5, widen(6)))
+end

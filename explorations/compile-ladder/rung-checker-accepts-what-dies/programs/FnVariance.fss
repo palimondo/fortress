@@ -1,0 +1,8 @@
+component FnVariance
+export Executable
+idy[\covariant T\](x: T): T = x
+object O
+  m[\contravariant U\](x: U): U = x
+end
+run(): () = do println(idy[\ZZ32\](3)); println(O.m[\ZZ32\](4)) end
+end
