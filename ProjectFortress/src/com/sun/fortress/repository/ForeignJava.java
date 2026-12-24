@@ -547,7 +547,7 @@ public class ForeignJava {
     }
 
     /**
-     * The helper classes that a component's text names in strings, each with its hash as it is now.  A compile of
+     * The helper classes that a component's text names anywhere, each with its hash as it is now.  A compile of
      * the component picks the methods that its native operations call, so that its results rest on these classes.
      */
     Map<Type, Long> helpersNamedIn(File source) throws IOException {
