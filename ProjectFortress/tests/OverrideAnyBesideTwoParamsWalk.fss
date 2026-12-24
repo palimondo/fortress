@@ -1,0 +1,44 @@
+(* An override whose one parameter has the type Any overrides an inherited method of two parameters, of three, of none or of any number, since a dotted call's argument type, as (ZZ32, ZZ32) or (), is a strict subtype of Any; so does an override whose parameters, a varargs one read at its expansions or the elements of one tuple parameter, are each wider than the inherited method's (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, sections "Applicability to Dotted Method Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component OverrideAnyBesideTwoParamsWalk
+export Executable
+
+trait T
+  m(a: ZZ32, b: ZZ32): String = "T"
+  three(a: ZZ32, b: String, c: ZZ32): String
+  none(): String = "T"
+  many(a: ZZ32, xs: ZZ32...): String = "T"
+  each(a: ZZ32, b: ZZ32): String = "T"
+  pair(a: ZZ32, b: ZZ32): String = "T"
+end
+
+object O extends T
+  override m(x: Any): String = "O"
+  override three(x: Any): String = "O"
+  override none(x: Any): String = "O"
+  override many(x: Any): String = "O"
+  override each(xs: Any...): String = "O"
+  override pair(p: (Any, Any)): String = "O"
+end
+
+trait Mid extends T
+  override m(x: Any): String = "Mid"
+  override three(x: Any): String = "Mid"
+end
+object Later extends Mid end
+
+run(): () = do
+    n: ZZ32 = 3
+    t: T = O
+    assert(O.m(n, n), "O", "the overriding method runs at two arguments")
+    assert(t.m(n, n), "O", "through the trait")
+    assert(O.three(n, "s", n), "O", "at three, over an abstract method")
+    assert(O.none(), "O", "at none")
+    assert(O.many(n), "O", "over a varargs method at one argument")
+    assert(O.many(n, n, n), "O", "and at three")
+    assert(O.each(n, n), "O", "a varargs override over two parameters")
+    assert(O.pair(n, n), "O", "an override of one pair parameter over two parameters")
+    assert(Later.m(n, n), "Mid", "an override that the object inherits")
+    assert(Later.three(n, "s", n), "Mid", "an inherited override defines the abstract method")
+  end
+
+end

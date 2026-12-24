@@ -1038,7 +1038,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
     }
 
     /** Whether the declaration of f writes a return type; a declaration that is not read is taken to. */
-    static private boolean writesReturnType(SingleFcn f) {
+    static boolean writesReturnType(SingleFcn f) {
         return !(f instanceof FunctionClosure) || NodeUtil.getReturnType(((FunctionClosure) f).getDef()).isSome();
     }
 
@@ -2408,7 +2408,7 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
         return false;
     }
 
-    static private boolean hasRest(List<FType> l) {
+    static boolean hasRest(List<FType> l) {
         return l.size() > 0 && l.get(l.size() - 1) instanceof FTypeRest;
     }
 
