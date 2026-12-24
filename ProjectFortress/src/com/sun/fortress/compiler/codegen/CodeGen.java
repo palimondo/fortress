@@ -6461,8 +6461,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    		   	String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
    		   	                         : NamingCzar.jvmTypeDesc(paramType, thisApi(), Flatten.Role.FIELD);
    		   	VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName,
-   		   	                                   NamingCzar.jvmTypeDesc(paramType, thisApi(), Flatten.Role.CAST_TARGET));
+   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName, thisApi());
    		   	VarCodeGen vcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                paramType,
                cnb.className,
@@ -6516,8 +6515,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          		   String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
          		                            : NamingCzar.jvmTypeDesc(fieldType, thisApi(), Flatten.Role.FIELD);
          		   VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName,
-         		                                      NamingCzar.jvmTypeDesc(fieldType, thisApi(), Flatten.Role.CAST_TARGET));
+         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName, thisApi());
          		   VarCodeGen fieldVcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                          fieldType,
                          cnb.className,
@@ -8369,8 +8367,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         addStaticVar(
             lv.isMutable()
                 ? new VarCodeGen.MutableStaticBinding(var, ty, classFile,
-                                                      NamingCzar.SINGLETON_FIELD_NAME,
-                                                      NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS))
+                                                      NamingCzar.SINGLETON_FIELD_NAME, thisApi())
                 : new VarCodeGen.StaticBinding(var, ty, classFile,
                                                NamingCzar.SINGLETON_FIELD_NAME,
                                                NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD)));
@@ -8440,8 +8437,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
             if (importedVarIsMutable(id)) {
                 vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
-                                                          NamingCzar.SINGLETON_FIELD_NAME,
-                                                          NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CAST_TARGET));
+                                                          NamingCzar.SINGLETON_FIELD_NAME, thisApi());
             } else {
                 vcg = new VarCodeGen.StaticBinding(id, lsargs, ty,
                                                    className,
