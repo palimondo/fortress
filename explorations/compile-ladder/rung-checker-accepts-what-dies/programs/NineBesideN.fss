@@ -1,0 +1,9 @@
+component NineBesideN
+export Executable
+f(n: ZZ64, c: Boolean): () = do
+    (a, b) = if c then (n, 7) else (7, n) end
+    println(a)
+    println(b)
+  end
+run(): () = do f(widen(5), true); f(widen(6), false) end
+end

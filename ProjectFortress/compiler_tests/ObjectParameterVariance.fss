@@ -1,0 +1,21 @@
+(* An object type cannot be extended, so the static parameters of an object are always invariant: the covariant and contravariant modifiers are a trait parameter's alone (types-vals-vars.tex, subsection "Object Trait Types"; Papers/Variance/lang.tex, "Syntax"). *)
+component ObjectParameterVariance
+export Executable
+
+trait Animal end
+object Dog extends Animal end
+
+trait Source[\covariant T\] end
+
+value object Tag[\covariant S extends Any\](x: RR64) end
+object Sink[\K, contravariant T\]() extends Source[\K\] end
+object Grid[\covariant nat n\]() end
+
+read(t: Tag[\Animal\]): RR64 = t.x
+
+run(): () = do
+    d: Tag[\Dog\] = Tag[\Dog\](1.5)
+    println(read(d))
+end
+
+end

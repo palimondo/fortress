@@ -766,7 +766,8 @@ object NumeralConversion {
     case (SIf(_, clauses, Some(els)), _) => (clauses.map(_.getBody) :+ els).flatMap(outOfRangeAt(_, u)).headOption
     case (SCaseExpr(_, _, _, _, _, clauses, els), _) =>
       (clauses.map(_.getBody) ++ els.toList).flatMap(outOfRangeAt(_, u)).headOption
-    case (STry(_, body, catchC, _, None), _) =>
+    // a finally clause, of type (), gives the try no value
+    case (STry(_, body, catchC, _, _), _) =>
       val clauses = catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } }
       (body :: clauses).flatMap(outOfRangeAt(_, u)).headOption
     case (SLetExpr(_, body), _) => outOfRangeAt(body, u)

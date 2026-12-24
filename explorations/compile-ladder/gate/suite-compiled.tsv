@@ -190,6 +190,7 @@ tests/MappedArrayReverseWalk.fss	one
 tests/MatrixProductLeafWalk.fss	one
 tests/MaybeIsNothingWalk.fss	one
 tests/MeetRuleOverlapRefused.fss	one
+tests/MethodStaticArgCases.fss	one
 tests/MethodStaticArgDeclaredDomain.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	one
@@ -314,6 +315,7 @@ tests/StringAvFlat.fss	one
 tests/StringConcatenationFamiliesWalk.fss	one
 tests/StringIlkWalk.fss	one
 tests/StringLiteralIdentityWalk.fss	one
+tests/StringMembersPromisedWalk.fss	one
 tests/StringPieces.fss	one
 tests/SubscriptAssignTupleIndexWalk.fss	one
 tests/SubscriptedExpr.fss	one
@@ -345,6 +347,8 @@ tests/TypecaseNoMatchUncheckedWalk.fss	one
 tests/TypecaseTupleArmUndefinedNameRefusedWalk.fss	one
 tests/TypecaseTypeOnlyElementWalk.fss	one
 tests/TypecaseTypeParamArmWalk.fss	one
+tests/TypecaseUndefinedArmWalk.fss	one
+tests/TypecaseUndefinedNameInArmTypeWalk.fss	one
 tests/UnderscoreId.fss	one
 tests/UnwrittenBigMinMaxWalk.fss	one
 tests/UnwrittenComprehensionDeclaredTypeWalk.fss	one

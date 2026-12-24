@@ -1,0 +1,50 @@
+component JoinFormsCompiled
+export Executable
+object Odd extends UncheckedException end
+nm(x: Any): String = typecase x of
+    a: ZZ32 => "ZZ32"
+    b: ZZ64 => "ZZ64"
+    c: RR64 => "RR64"
+    d: (ZZ32, ZZ32) => "(ZZ32,ZZ32)"
+    e: (ZZ64, ZZ32) => "(ZZ64,ZZ32)"
+    else => "other"
+  end
+lb(k: ZZ32): Any = do
+    x = label out
+        if k = 1 then exit out with 1 end
+        3000000000
+      end out
+    x
+  end
+bl(k: ZZ32): Any = do
+    x = do
+        j = k + 1
+        if j = 2 then 1 else 3000000000 end
+      end
+    x
+  end
+run(): () = do
+    k: ZZ32 = 1
+    w: Any = k
+    a = if k = 1 then 1 else 3000000000 end
+    println("if " nm(a))
+    b = case k of
+        1 => 1
+        else => 3000000000
+      end
+    println("case " nm(b))
+    c = typecase w of
+        n: ZZ32 => 1
+        else => 3000000000
+      end
+    println("typecase " nm(c))
+    d = try 1 catch e Odd => 3000000000 end
+    println("try " nm(d))
+    println("label " nm(lb(1)))
+    f = atomic if k = 1 then 1 else 3000000000 end
+    println("atomic " nm(f))
+    println("block " nm(bl(1)))
+    g = if k = 1 then 1 else throw Odd end
+    println("throw " nm(g))
+  end
+end

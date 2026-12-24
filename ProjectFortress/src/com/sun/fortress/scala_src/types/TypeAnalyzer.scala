@@ -263,19 +263,17 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
     case (STraitType(_,traitId_1,staticArgs_1,_),STraitType(_,traitId_2,staticArgs_2,_)) 
     	if (typeCons(traitId_1)==typeCons(traitId_2)) =>
 
-     // First, let's find the static parameters for trait traitId_1
+     // First, let's find the static parameters for trait traitId_1: those of the
+     // declaration that its name denotes, not of another api's type of that text
 	  
-     val idx = traits.declaredTypeCons(traitId_1.getText())
-     val staticParams = scalaify(idx.unwrap().staticParameters()).asInstanceOf[List[StaticParam]]
+     val staticParams = scalaify(typeCons(traitId_1).staticParameters()).asInstanceOf[List[StaticParam]]
 
      val args = staticParams.zip(staticArgs_1.zip(staticArgs_2))
-     def cmp (param: StaticParam, args: (StaticArg,StaticArg)): CFormula = {
-       if (param.getVariance() == 1)
-         pSub(args._1.asInstanceOf[TypeArg].getTypeArg(),args._2.asInstanceOf[TypeArg].getTypeArg())
-       else if (param.getVariance == -1)
-         pSub(args._2.asInstanceOf[TypeArg].getTypeArg(),args._1.asInstanceOf[TypeArg].getTypeArg())
-       else
-         pEqv(args._1,args._2)
+     def cmp (param: StaticParam, args: (StaticArg,StaticArg)): CFormula = (param.getVariance, args) match {
+       case (1, (STypeArg(_, _, s), STypeArg(_, _, t))) => pSub(s, t)
+       case (-1, (STypeArg(_, _, s), STypeArg(_, _, t))) => pSub(t, s)
+       // a size or a boolean has no subtype but itself, whatever its parameter's modifier
+       case _ => pEqv(args._1, args._2)
      }
      val formulas : List[CFormula] = args.map(e => cmp(e._1,e._2))
      pAnd(formulas)

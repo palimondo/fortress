@@ -264,6 +264,11 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     }
   }
 
+  // The type that a clause gives a value of the selector's type: the clause's
+  // own type where it lies below the selector's, else their intersection.
+  private def met(clause: Type, selector: Type): Type =
+    normalize(if (isSubtype(clause, selector)) clause else NF.makeIntersectionType(clause, selector))
+
   def getBoundIdWithType(p : (PatternBinding, Type)): (Type, List[(Id, Type)]) = {
     val (pb, typ) = p
     pb match {
@@ -278,7 +283,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
         // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
         if (self.analyzer.excludes (tt, typ)==True) 
           signal (typ, "This typecase clause is unreachable: " + tt + " excludes the type of a field of the selector.")
-        (normalize(NF.makeIntersectionType(tt, typ)), List())
+        (met(tt, typ), List())
       case SNestedPattern(_, _, _, pat) => 
         val (t, idty_list) = getTypeAndIdTyList(pat, typ)
         // Redundancy check : signals an error if a type in a type clause exclusives the type of the selector 
@@ -304,7 +309,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
           }
           /* get types of all fields of the type "ty" corresponding to each pattern."*/
           val collected = ps.zipWithIndex.map(pbToPbTy(_, ty)).map(getBoundIdWithType)
-          (normalize(NF.makeIntersectionType(ty, expr_type)),
+          (met(ty, expr_type),
            collected.foldRight(List[(Id,Type)]()){ (pair, idty_list) => pair._2 ::: idty_list})
 
         case None => // tuple pattern
@@ -326,7 +331,7 @@ trait Misc { self: STypeChecker with Common with Functionals =>
       }
     } else {
         val ty = tp.asInstanceOf[Type]
-        (normalize(NF.makeIntersectionType(ty, expr_type)), List())
+        (met(ty, expr_type), List())
       }
   }
 

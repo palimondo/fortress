@@ -1,0 +1,8 @@
+component TypecaseWideK
+export Executable
+wide(x: Any, k: ZZ32): ZZ64 = typecase x of
+    s: String => k
+    else => 0
+  end
+run(): () = println(wide("s", 5))
+end

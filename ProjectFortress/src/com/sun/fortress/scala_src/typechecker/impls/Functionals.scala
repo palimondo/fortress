@@ -1391,8 +1391,8 @@ trait Functionals { self: STypeChecker with Common =>
   /**
    * The expression with each numeral in its result positions converted into
    * its default: a numeral alone, each element of a tuple on its own, and the
-   * branches of an if or case expression, or of a block's last expression,
-   * all numerals, together, into the narrowest default that holds them all.
+   * results of a join (resultLeaves), as an if's branches, all numerals,
+   * together, into the narrowest default that holds them all.
    * Any other expression is returned as it is: the default applies to a
    * numeral, never to an expression of a numeral's type.
    */
@@ -1500,58 +1500,36 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
-   * A join whose every result is a tuple, each tuple's numerals at their
+   * A join with a tuple among its results, each tuple's numerals at their
    * defaults: numerals of different values have different types, so the
    * branches meet at one type only once their numerals take their defaults.
+   * A result of type Bottom, an exit or a throw, gives no value. None where
+   * the results are then not of one type, or of one that holds an
+   * intersection, as the name of a typecase clause beside the selector's type
+   * has: the run time has no class for a tuple of it.
    */
   private def tupleJoin(e: Expr): Option[Expr] = {
-    def block(b: Block): Option[Block] = tupleJoin(b).map(_.asInstanceOf[Block])
-    def same(ts: List[Type]): Option[Type] =
-      if (ts.nonEmpty && ts.forall(t => isSubtype(t, ts.head) && isSubtype(ts.head, t))) Some(ts.head) else None
-    def typed(x: Expr) = getType(x)
-    def all[A](rs: List[Option[A]]): Option[List[A]] =
-      if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None
-    e match {
-      case t: TupleExpr =>
-        val d = defaultNumeral(t)
-        if (d eq t) None else Some(d)
-      case SBlock(SExprInfo(sp, p, _), loc, at, wd, es) if es.nonEmpty =>
-        tupleJoin(es.last).flatMap(l => typed(l).map(ty => SBlock(SExprInfo(sp, p, Some(ty)), loc, at, wd, es.init :+ l)))
-      case SDo(SExprInfo(sp, p, _), List(front)) =>
-        block(front).flatMap(f => typed(f).map(ty => SDo(SExprInfo(sp, p, Some(ty)), List(f))))
-      case SAtomicExpr(SExprInfo(sp, p, _), body) =>
-        tupleJoin(body).flatMap(b => typed(b).map(ty => SAtomicExpr(SExprInfo(sp, p, Some(ty)), b)))
-      case STryAtomicExpr(SExprInfo(sp, p, _), body) =>
-        tupleJoin(body).flatMap(b => typed(b).map(ty => STryAtomicExpr(SExprInfo(sp, p, Some(ty)), b)))
-      // a block's last element after a local declaration is the declaration's body
-      case SLocalVarDecl(SExprInfo(sp, p, _), body, lhs, rhs) if !body.getExprs.isEmpty =>
-        block(body).flatMap(b => typed(b).map(ty => SLocalVarDecl(SExprInfo(sp, p, Some(ty)), b, lhs, rhs)))
-      case SLetFn(SExprInfo(sp, p, _), body, fns) if !body.getExprs.isEmpty =>
-        block(body).flatMap(b => typed(b).map(ty => SLetFn(SExprInfo(sp, p, Some(ty)), b, fns)))
-      case SIf(SExprInfo(sp, p, _), clauses, Some(els)) =>
-        for (ne <- block(els);
-             ncs <- { val rs = clauses.map { case SIfClause(i, t, b) => block(b).map(SIfClause(i, t, _)) }
-                      if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None };
-             ty <- same((ne :: ncs.map(_.getBody)).flatMap(typed(_))))
-          yield SIf(SExprInfo(sp, p, Some(ty)), ncs, Some(ne))
-      case SCaseExpr(SExprInfo(sp, p, _), param, cmp, eq, in, clauses, els) if clauses.nonEmpty =>
-        for (ne <- all(els.toList.map(block));
-             ncs <- all(clauses.map { case SCaseClause(i, m, b, o) => block(b).map(SCaseClause(i, m, _, o)) });
-             ty <- same((ne ++ ncs.map(_.getBody)).flatMap(typed(_))))
-          yield SCaseExpr(SExprInfo(sp, p, Some(ty)), param, cmp, eq, in, ncs, ne.headOption)
-      // a finally clause, of type (), gives the try no value
-      case STry(SExprInfo(sp, p, _), body, catchC, forbid, fin) =>
-        for (nb <- block(body);
-             nc <- catchC match {
-               case None => Some(None)
-               case Some(SCatch(i, name, cs)) =>
-                 all(cs.map { case SCatchClause(ci, t, b) => block(b).map(SCatchClause(ci, t, _)) })
-                   .map(ncs => Some(SCatch(i, name, ncs)))
-             };
-             ty <- same((nb :: nc.toList.flatMap { case SCatch(_, _, cs) => cs.map(_.getBody) }).flatMap(typed(_))))
-          yield STry(SExprInfo(sp, p, Some(ty)), nb, nc, forbid, fin)
-      case _ => None
+    val leaves = resultLeaves(e).filter(l => !getType(l).exists(_.isInstanceOf[BottomType]))
+    if (!leaves.exists(_.isInstanceOf[TupleExpr])) return None
+    val defaults = leaves.map(defaultNumeral)
+    val types = defaults.map(getType(_).getOrElse(return None))
+    if (defaults.zip(leaves).forall { case (d, l) => d eq l } || !types.forall(sameType(_, types.head)) ||
+        types.exists(holdsIntersection)) None
+    else joinInto(e, types.head)
+  }
+
+  private def sameType(s: Type, t: Type): Boolean = isSubtype(s, t) && isSubtype(t, s)
+
+  private def holdsIntersection(t: Type): Boolean = {
+    var found = false
+    object finder extends Walker {
+      override def walk(node: Any): Any = node match {
+        case _: IntersectionType => found = true; node
+        case _ => super.walk(node)
+      }
     }
+    finder(t)
+    found
   }
 
   def numeralJoinInto(e: Expr, t: Type): Option[Expr] =
@@ -1674,8 +1652,11 @@ trait Functionals { self: STypeChecker with Common =>
       // an exit or a throw gives the join no value
       case x if getType(x).exists(_.isInstanceOf[BottomType]) => Some(x)
       // a tuple converts element by element, each element where it stands
+      // or at its numerals' defaults, where those give it the type
       case t@STupleExpr(SExprInfo(sp, p, _), es, None, Nil, inApp) => d match {
         case STupleType(_, ds, None, Nil) if ds.size == es.size =>
+          val dt = defaultNumeral(t)
+          if (getType(dt).exists(sameType(_, d))) return Some(dt)
           val nes = es.zip(ds).map { case (x, xt) =>
             if (numeralResult(x)) joinInto(x, xt)
             else if (getType(x).exists(isSubtype(_, xt))) Some(x)

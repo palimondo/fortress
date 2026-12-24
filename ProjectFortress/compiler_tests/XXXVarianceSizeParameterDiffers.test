@@ -1,0 +1,3 @@
+tests=VarianceSizeParameterDiffers
+compile
+compile_err_WImatches=(?s).*VarianceSizeParameterDiffers\\.fss:12:[0-9:-]* Could not check call to function three - Row\\[\\\\3\\\\\\]->ZZ32 is not applicable to an argument of type Filled\\[\\\\4\\\\\\]\\. File VarianceSizeParameterDiffers\\.fss has 1 error\\..*

@@ -1,6 +1,26 @@
-(* A case, a try or an atomic expression whose branches are tuples of numerals, bound to names without declared types, takes the numerals' defaults (literals.tex, section "Literals"; case.tex, section "Case Expressions"; try.tex, section "Try Expressions"; atomic.tex, section "Atomic Expressions"). *)
+(* A case, a try, an atomic expression, a typecase or a label whose branches are tuples of numerals, one beside a throw or beside a pair of typed values too, bound to names without declared types, takes the numerals' defaults (literals.tex, section "Literals"; case.tex, section "Case Expressions"; try.tex, section "Try Expressions"; atomic.tex, section "Atomic Expressions"; inference.tex, "A Numeral Whose Conversions Tie"). *)
 component NumeralTupleBranchesUntypedCompiled
 export Executable
+
+object Odd extends UncheckedException end
+
+labelled(k: ZZ32): ZZ32 = do
+    (a, b) = label out
+        if k = 1 then exit out with (1, 2) end
+        if k = 2 then exit out with (3, 4) else (5, 6) end
+      end out
+    10 a + b
+  end
+
+pairOf(k: ZZ32): (ZZ32, ZZ32) = (k, 9)
+
+besideTyped(v: Any): ZZ32 = do
+    (a, b) = typecase v of
+        s: String => pairOf(7)
+        else => (1, 2)
+      end
+    10 a + b
+  end
 
 run(): () = do
     k: ZZ32 = 1
@@ -20,6 +40,23 @@ run(): () = do
     (p, q) = atomic if k > 0 then (9, 10) else (11, 12) end
     r: ZZ32 = p
     assert(r + q, 19, "an atomic expression of tuples of numerals at their defaults")
+    w: Any = k
+    (g, h) = typecase w of
+        s: String => (1, 2)
+        n: ZZ32 => (3, 4)
+        else => (5, 6)
+      end
+    t: ZZ32 = g
+    assert(t + h, 7, "a typecase of tuples of numerals at their defaults")
+    assert(labelled(1), 12, "an exit from a label with a tuple of numerals")
+    assert(labelled(2), 34, "an exit in a branch")
+    assert(labelled(3), 56, "the label's own tuple")
+    (u, v) = if k = 1 then (1, 2) else throw Odd end
+    assert(10 u + v, 12, "a tuple of numerals beside a throw")
+    (x, y) = if k = 1 then (k, 2) else (3, k) end
+    assert(10 x + y, 12, "tuples of a numeral and a typed value")
+    assert(besideTyped("s"), 79, "a call's pair beside a tuple of numerals")
+    assert(besideTyped(k), 12, "a tuple of numerals beside a call's pair")
     println("PASS")
 end
 

@@ -1,0 +1,37 @@
+component Nested10
+export Executable
+run(): () = do
+  x: ZZ32 = do
+    y1: ZZ32 = do
+    y2: ZZ32 = do
+    y3: ZZ32 = do
+    y4: ZZ32 = do
+    y5: ZZ32 = do
+    y6: ZZ32 = do
+    y7: ZZ32 = do
+    y8: ZZ32 = do
+    y9: ZZ32 = do
+    y10: ZZ32 = "s"
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+    "s"
+  end
+  println(x)
+end
+end

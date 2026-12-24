@@ -1,0 +1,9 @@
+component TypedTuplesUnlike
+export Executable
+f(n: ZZ64, k: ZZ32, c: Boolean): () = do
+    (a, b) = if c then (n, k) else (k, n) end
+    println(a)
+    println(b)
+  end
+run(): () = f(widen(5), 3, true)
+end
