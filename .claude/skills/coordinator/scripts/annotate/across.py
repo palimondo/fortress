@@ -6,24 +6,31 @@ was not kept, or finishes it.
 
   across.py ARGS.json --with small=NAME middle=NAME large=NAME      which models these are; once, it is kept in OUT
   across.py ARGS.json --matters                   puts the narrow topics together into matters, OUT/matters.json; one session
-  across.py ARGS.json --plan                      the matters with their points, and what the reading of each would cost
-  across.py ARGS.json --read READING [MATTER...]  reads these matters, by the reading's settings; stores the ties as the lens NAME
+  across.py ARGS.json --plan                      the matters, first those that hold most of the curator's complaints and rules, with their
+                                                  points, the price up to each, and how much of the complaints and rules they hold together
+  across.py ARGS.json --read READING [MATTER...]  reads these matters, by the reading's settings; a number takes so many from the top of the
+                                                  plan, "all" takes all. The ties go to OUT/ties-READING.json
   across.py ARGS.json --prompt READING MATTER     a question as the reader gets it, without a session
+  across.py ARGS.json --store READING DIR         the ties as the lens "across" in DIR, a folder like the workbench's, which holds the marks
   across.py ARGS.json --state                     what each reading has cost
   across.py ARGS.json --show READING MATTER       what a matter came to: each thing once, with every time that it was said again, what took
                                                   its place, where it was not kept, what finished it
 
 ARGS: {"out": the run's folder, outside the repository, "tag": the marks that are read, none for the lens of the workbench, "lanes": 6,
        "from": "2026-10-21T23:00", where nothing older is to be read,
-       "matters": {NAME: {"topics": [narrow topics]}} in place of OUT/matters.json,
+       "dollars": what 1,000 points cost, for the plan, "points": how many a matter may hold,
+       "matters": {NAME: {"topics": [narrow topics]} or {"joins": [matters]}} beside those of OUT/matters.json,
        "readings": {NAME: {"reader": "middle", "effort": "medium", "sees": "gloss" or "words" or "both", "own": points in one question or 0 for
        the whole matter, "all": true for the coordinator's bare statements too}}}
 
-An answer's line: [number, "restates" or "replaces" or "unkept" or "done", [earlier numbers]]; ["S", [numbers]], what holds at the end; ["Z"].
+An answer's line: [number, "restates" or "replaces" or "unkept" or "done", [earlier numbers]]; ["S", [numbers]], what holds at the end; ["O",
+[numbers]], what was agreed and never came to be; ["Z"].
 
-The lens across-READING has a line for each point that was read, in the form of the marks: {"id", "restates": [points], "replaces": [points],
-"to": [points]}. "to" holds two of the four: from finished work, the wish or promise of an earlier part that it finishes; from any other
-point, what was settled in an earlier part and was not kept. The act of the point tells them apart, so there is no new field.
+The lens across has a line for each message with a tie, in the form of the marks: {"id", "points": [{"n", "to": [points], "restates":
+[points], "replaces": [points]}]}. "to" holds two of the four, and the act of the point tells which (finds_fault), so there is no new field: a
+complaint or an admission leads to what was settled in an earlier part and was not kept, any other point to the wish or the promise that it
+finishes. The lens stands apart from the marks, since marks.py takes a "to" for more than this pass can prove: there a complaint that leads to
+a promise refuses it. across/matters.json has each matter with its topics, what holds, what never came to be, and the last point that was read.
 """
 import collections
 import functools
@@ -67,7 +74,9 @@ What was said in one part has never been held against what was said in another. 
 For "restates" and "replaces" take the latest earlier point that fits, and no second one unless it is another thing. Most points have no tie: coming back to a subject is none. But the curator comes back to the same wish more often than one expects, in other words each time, so look for the wish and not for the words.
 Answer with one line for each find and nothing else, a JSON list: [number, "restates" or "replaces" or "unkept" or "done", [earlier numbers]].%s The last line is ["Z"].'''
 STANDS = '''
-Then one line ["S", [numbers]]: what holds on this matter after the last point. As few points as say it all, at most fifteen: the rules, decisions, names and forms that are in force, each by the point that says it last and best, and each wish of the curator's that is agreed and still not carried out. Leave out what was replaced, what is finished and needs nothing more, and what was only told.'''
+Then two more lines, on the whole matter as it is after the last point:
+- ["S", [numbers]]: what holds. As few points as say it all, at most fifteen: the rules, decisions, names and forms that are in force, each by the point that says it last and best. Leave out what was replaced, what is finished and needs nothing more, and what was only told.
+- ["O", [numbers]]: what was agreed or promised and never came to be: no later point says that it was done, and nothing else took its place. At most ten, the weightiest first, each by the point that agreed to it or promised it. What is only a few hours old, or was wanted and never agreed, does not belong here.'''
 SEES = {'gloss': 'one sentence that says it.', 'words': 'their words.', 'both': 'their words; behind "=" one sentence of a reader that says it.'}
 
 
@@ -113,11 +122,14 @@ def topics(M):
 
 
 def matters(a, M):
-    path = a['out'] + '/matters.json'
-    if 'matters' in a:
-        return a['matters']
-    with open(path) as f:
-        return json.load(f)
+    """{name: {"topics": [narrow topics]}}: those that the large reader made, and those that ARGS names, by topics or by the matters that they join."""
+    path, out = a['out'] + '/matters.json', {}
+    if os.path.exists(path):
+        with open(path) as f:
+            out = json.load(f)
+    for m, x in a.get('matters', {}).items():
+        out[m] = {'topics': sorted({*x.get('topics', ()), *(t for k in x.get('joins', ()) for t in out[k]['topics'])})}
+    return out
 
 
 def make_matters(a, M):
@@ -192,6 +204,19 @@ def points_of(M, m, everything=False):
     return [p for i, p in M.points.items() if i in have or i in more]
 
 
+def in_order(a, M):
+    """[(matter, its points, the share of all faults and rules that it and those before it hold)]. First come those that add the most for their
+    length: the curator's complaints and rules, and the coordinator's admissions. So a reading can stop where the rest adds little."""
+    left = {m: points_of(M, x) for m, x in matters(a, M).items()}
+    weighs = {p['id'] for L in left.values() for p in L if p['act'] in ('reject', 'retract') or M.who(p['id']) == 'curator' and {'negative', 'alloNegative', 'standing'} & set(p['more'])}
+    out, got = [], set()
+    while left:
+        m = max(left, key=lambda m: len({p['id'] for p in left[m]} & weighs - got) / (20 + len(left[m]) ** .7))
+        got |= {p['id'] for p in left[m]} & weighs
+        out.append((m, left.pop(m), len(got) / max(1, len(weighs))))
+    return out
+
+
 def line(M, n, p, sees):
     gloss, words = M.gloss(p), cut(M.words(p), 400 if sees == 'words' else 260)
     text = gloss if sees == 'gloss' and gloss else '"%s"' % words + (' = ' + gloss if sees == 'both' and gloss else '')
@@ -224,12 +249,12 @@ def asked(M, P, first, r, last):
 
 def checker(M, P, first, last):
     def check(text):
-        got, bad, stands = [], [], []
+        got, bad, ends = [], [], {}
         for x in lines_any(text):
             if x == ['Z']:
                 continue
-            if len(x) == 2 and x[0] == 'S' and isinstance(x[1], list):
-                stands = [n for n in x[1] if R.number(n) and n <= len(P)]
+            if len(x) == 2 and x[0] in ('S', 'O') and isinstance(x[1], list):
+                ends[x[0]] = [P[n - 1]['id'] for n in map(R.number, x[1]) if n and n <= len(P)]
                 continue
             if len(x) == 3:
                 x = [R.number(x[0]), x[1], [R.number(n) for n in (x[2] if isinstance(x[2], list) else [x[2]])]]
@@ -241,8 +266,8 @@ def checker(M, P, first, last):
                     bad.append('%s: %s stands not before it' % (json.dumps(x)[:60], m))
                 elif part(M, P[m - 1]) != part(M, P[x[0] - 1]) and (x[1] != 'restates' or M.who(P[m - 1]['id']) == M.who(P[x[0] - 1]['id'])):
                     got.append([P[x[0] - 1]['id'], x[1], P[m - 1]['id']])          # a tie within one part, or a repetition of the other's words, falls away without a word
-        bad += ['the line ["S", [numbers]] is missing'] * (last and not stands) + ['the last line ["Z"] is missing'] * ('"Z"' not in text)
-        return {'ties': got, 'stands': [P[n - 1]['id'] for n in stands]}, bad
+        bad += ['the line ["%s", [numbers]] is missing' % x for x in ('S', 'O') if last and x not in ends] + ['the last line ["Z"] is missing'] * ('"Z"' not in text)
+        return {'ties': got, 'stands': ends.get('S', []), 'open': ends.get('O', [])}, bad
     return check
 
 
@@ -252,8 +277,10 @@ def slug(name):
 
 def read(a, M, name, only):
     r, A = a['readings'][name], matters(a, M)
+    if len(only) == 1 and (only[0] == 'all' or R.number(only[0])):
+        only = [m for m, _, _ in in_order(a, M)][:R.number(only[0])]
     S, jobs, about = sessions(a, 'read-' + name), [], []
-    for m in only or A:
+    for m in only:
         P = points_of(M, A[m], r.get('all'))
         if len({part(M, p) for p in P}) < 2:
             continue
@@ -264,12 +291,12 @@ def read(a, M, name, only):
             about.append(m)
     got, out = S.ask(jobs), {}
     for m, x in zip(about, got):
-        o = out.setdefault(m, {'ties': [], 'stands': [], 'lost': 0})
+        o = out.setdefault(m, {'ties': [], 'stands': [], 'open': [], 'lost': 0})
         if x is None:
             o['lost'] += 1
         else:
             o['ties'] += x['ties']
-            o['stands'] = x['stands'] or o['stands']
+            o.update({k: x[k] or o[k] for k in ('stands', 'open')})
     path = '%s/ties-%s.json' % (a['out'], name)
     old = json.load(open(path)) if os.path.exists(path) else {}
     old.update(out)
@@ -277,6 +304,134 @@ def read(a, M, name, only):
         json.dump(old, f, ensure_ascii=False, indent=0)
     for m, o in out.items():
         print('%s: %d ties, %s' % (m, len(o['ties']), dict(collections.Counter(t for _, t, _ in o['ties']))), '%d questions lost' % o['lost'] if o['lost'] else '')
+
+
+# ---- what comes out ----
+
+class Matter:
+    """The ties of a matter, ready to be asked. A thing that was said again is one thing with all its times."""
+
+    def __init__(self, a, M, name, m):
+        with open('%s/ties-%s.json' % (a['out'], name)) as f:
+            x = json.load(f)[m]
+        self.M, self.name, self.P, self.stands, self.open = M, m, points_of(M, matters(a, M)[m], a['readings'][name].get('all')), *([i for i in x.get(k, ()) if i in M.points] for k in ('stands', 'open'))
+        self.ties, up = [(p, t, q) for p, t, q in x['ties'] if p in M.points and q in M.points], {}
+
+        def top(i):
+            while up.setdefault(i, i) != i:
+                i = up[i]
+            return i
+        inside = {p['id'] for p in self.P}
+        for p in self.P:
+            for q in M.leads(p, 'restates'):
+                if q['id'] in inside:
+                    up[top(p['id'])] = top(q['id'])
+        for p, t, q in self.ties:
+            if t == 'restates':
+                up[top(p)] = top(q)
+        self.top, self.chain = top, collections.defaultdict(list)
+        for p in self.P:
+            self.chain[top(p['id'])].append(p)
+        self.of = collections.defaultdict(list)
+        for p, t, q in self.ties:
+            self.of[p, t].append(M.points[q])
+        for p in self.P:                    # what the reading of one part had found
+            for q in M.leads(p, 'replaces'):
+                self.of[p['id'], 'replaces'].append(q)
+
+    def times(self, p):
+        """The messages in which a thing was said, in order, each by its first point."""
+        out = {}
+        for q in self.chain[self.top(p['id'])]:
+            out.setdefault(B.bare(q['id']), q)
+        return list(out.values())
+
+    def told(self, p, n=0):
+        said = self.M.gloss(p) or self.M.words(p)
+        return '%s, %s: %s' % (self.stamp(p), self.M.who(p['id']), cut(said, n) if n else said)
+
+    def stamp(self, p):
+        d = self.M.ts(p)
+        return '%d %s %s `%s`' % (int(d[8:10]), 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(d[5:7]) - 1], d[11:16], p['id'])
+
+    def agreed(self, p, before):
+        """What had been agreed on a thing before the curator said it once more: what this point, or the coordinator's reply to it, shows as not kept;
+        else what the coordinator had taken on when it was said the time before."""
+        near = [q for x in [p] + [r for _, r in self.M.came[p['id']] if self.M.who(r['id']) == 'coordinator'] for q in self.of[x['id'], 'unkept']]
+        if near:
+            return max(near, key=self.M.ts)
+        took = [r for x, r in self.M.came[before['id']] if x == 'to' and self.M.who(r['id']) == 'coordinator' and (r['act'] in ('promise', 'accept', 'decide') or I.DONE in r['more'])]
+        return max(took, key=self.M.ts) if took else None
+
+    def again(self):
+        """[(the times that the curator said a thing)], the most frequent first, where they lie in more than one part."""
+        out = []
+        for i, L in self.chain.items():
+            T = self.times(L[0])
+            if self.M.who(L[0]['id']) == 'curator' and len({part(self.M, p) for p in T}) > 1:
+                out.append(T)
+        return sorted(out, key=lambda T: (-len(T), self.M.ts(T[0])))
+
+    def unkept(self):
+        """{an agreement: the points that show it as not kept}"""
+        out = collections.OrderedDict()
+        for p, t, q in sorted(self.ties, key=lambda x: self.M.ts(self.M.points[x[0]])):
+            if t == 'unkept':
+                out.setdefault(q, []).append(self.M.points[p])
+        return out
+
+
+def show(a, M, name, m):
+    X, out = Matter(a, M, name, m), []
+    P = X.P
+    out += ['## %s' % m, '', '%d points of %d parts, from %s to %s.' % (len(P), len({part(M, p) for p in P}), X.stamp(P[0]), X.stamp(P[-1])), '', '### What holds', '']
+    for i in sorted(X.stands, key=lambda i: M.ts(M.points[i])):
+        out.append('- ' + X.told(M.points[i]))
+        out += ['  - in place of ' + X.told(q) for q in X.of[i, 'replaces']]
+    out += ['', '### What was agreed or promised and never came to be', ''] + ['- ' + X.told(M.points[i]) for i in X.open]
+    out += ['', '### What the curator said again', '']
+    for T in X.again():
+        out.append('- **%d times from %s to %s:** %s' % (len(T), X.stamp(T[0]).split(' `')[0], X.stamp(T[-1]).split(' `')[0], M.gloss(T[0])))
+        for before, p in zip(T, T[1:]):
+            q = X.agreed(p, before)
+            out.append('  - ' + X.told(p) + (' *Agreed before it:* ' + X.told(q) if q else ''))
+    out += ['', '### What was agreed and not kept', '']
+    for q, L in X.unkept().items():
+        out.append('- ' + X.told(M.points[q]))
+        out += ['  - shown at ' + X.told(p) for p in L]
+    out += ['', '### What took the place of something', '']
+    for p in P:
+        out += ['- %s\n  - before: %s' % (X.told(p), X.told(q)) for q in X.of[p['id'], 'replaces']]
+    print('\n'.join(out))
+
+
+def finds_fault(M, p):
+    """Whether a point's act says that something went wrong. By that a script tells what was not kept from what was finished."""
+    return p['act'] in ('reject', 'retract') or bool({'negative', 'alloNegative'} & set(p['more'])) or M.who(p['id']) == 'curator' and p['act'] in ('question', 'request')
+
+
+def store(a, M, name, base):
+    """The ties of a reading as a lens beside the marks, a line for each message as they have it, and the matters with what holds and what never
+    came. A tie that was found in two matters stands once. One whose kind the act of its point doesn't show falls away, since a script would
+    take it for the other: 27 of 558 in the trial."""
+    with open('%s/ties-%s.json' % (a['out'], name)) as f:
+        R = json.load(f)
+    lost, by = 0, collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(set)))
+    for x in R.values():
+        for p, t, q in x['ties']:
+            if t in ('unkept', 'done') and finds_fault(M, M.points[p]) != (t == 'unkept'):
+                lost += 1
+                continue
+            by[B.bare(p)][int(p.partition('.')[2])][{'unkept': 'to', 'done': 'to'}.get(t, t)].add(q)
+    parts, r = collections.defaultdict(list), a['readings'][name]
+    for i in sorted(by, key=lambda i: M.text[i].ts):
+        parts[M.text[i].part].append({'id': i, 'points': [dict(n=n, **{t: sorted(by[i][n][t], key=lambda q: M.ts(M.points[q])) for t in ('to', 'restates', 'replaces') if t in by[i][n]}) for n in sorted(by[i])]})
+    for k, L in parts.items():
+        B.store('across', W.everything()[0][k], L, 'the %s reader at %s, %s' % (r['reader'], r['effort'], B.commit_of('across.py')), ('annotations', 'glosses'), base)
+    A = matters(a, M)
+    with open(base + '/across/matters.json', 'w') as f:
+        json.dump({m: dict(A[m], holds=x['stands'], open=x.get('open', []), until=points_of(M, A[m], r.get('all'))[-1]['id']) for m, x in R.items() if m in A}, f, ensure_ascii=False, indent=1)
+    print('%d messages of %d parts, %d matters; %d ties left out, since their act does not show what they are' % (len(by), len(parts), len(R), lost))
 
 
 def main(file, what, *more):
@@ -294,14 +449,19 @@ def main(file, what, *more):
         make_matters(a, M)
     elif what == '--read':
         read(a, M, more[0], more[1:])
+    elif what == '--show':
+        show(a, M, *more[:2])
+    elif what == '--store':
+        store(a, M, *more[:2])
     elif what == '--prompt':
         r, P = a['readings'][more[0]], points_of(M, matters(a, M)[more[1]], a['readings'][more[0]].get('all'))
         L, first = questions(M, P, r)[-1]
         print(asked(M, L, first, r, True))
     elif what == '--plan':
-        for m, x in matters(a, M).items():
-            P = points_of(M, x)
-            print('%5d points in %3d parts, %6d characters: %s' % (len(P), len({part(M, p) for p in P}), len(listed(M, P, 'gloss')), m))
+        n = 0
+        for k, (m, P, share) in enumerate(in_order(a, M), 1):
+            n += len(P)
+            print('%3d  %4d points in %3d parts, so far %6d points and $%.1f, %3d of 100 faults and rules: %s' % (k, len(P), len({part(M, p) for p in P}), n, n * a.get('dollars', .36) / 1000, 100 * share, m))
 
 
 if __name__ == '__main__':

@@ -18,7 +18,7 @@ from sessions import Job    # noqa: E402
 ASK = '''Below stand pairs of points out of a long conversation between two people who revive a programming language. ''' + I.WHO + ''' The two points of a pair were said in different parts of it, with days, weeks or months between them. Readers claim that the later one goes back to the earlier one in the way that is named. Say whether that is true.
 - "restates": the same speaker says the same thing again: the same question, wish, order, rule, complaint, idea or offer, in other words, also as a reminder, a question whether it is being done, or a reproach that it wasn't. Wrong if it only stays on the subject, or brings another thing.
 - "replaces": the earlier point no longer holds because of the later one; whoever went by the earlier one would now do it wrongly.
-- "unkept": the later one says or admits that what the earlier one had asked, promised, agreed or ruled was not kept, not done, forgotten or done otherwise.
+- "unkept": the later one says or admits that what the earlier one had asked, promised, agreed or ruled was not kept, not done, forgotten or done otherwise, or that it had been settled and was treated as open again.
 - "done": the later one says that the very thing of the earlier one is finished, and the whole of it.
 
 %s
