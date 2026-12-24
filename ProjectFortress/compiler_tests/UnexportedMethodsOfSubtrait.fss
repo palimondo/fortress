@@ -1,0 +1,27 @@
+(* A trait inherits methods that its api does not declare and brings more specific ones: on an object of another component, a call through the supertrait runs the most specific one. *)
+component UnexportedMethodsOfSubtrait
+import UnexportedMethodsOfSubtraitLib.{...}
+export Executable
+
+trait Other end
+object First extends { All, Other } end
+object Second extends { Other, All } end
+
+check(w: Wide, which: String): () = do
+    assert(choose(w, 1), "wide, wide, wide", which || ", a number")
+    assert(choose(w, "s"), "narrow, narrow, narrow", which || ", a string")
+    assert(typecase result(w) of
+               s: String => s
+               else => "no string"
+           end, "narrow", which || ", a narrower result")
+    assert(pair(w), "a pair, a pair", which || ", a pair for one parameter")
+end
+
+run(): () = do
+    println("REACHED")
+    check(First, "listed first")
+    check(Second, "listed second")
+    println("PASS")
+end
+
+end
