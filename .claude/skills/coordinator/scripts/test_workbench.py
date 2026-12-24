@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import conversation  # noqa: E402
+import grow  # noqa: E402
 import lenses  # noqa: E402
 import touched  # noqa: E402
 import workbench as w  # noqa: E402
@@ -139,7 +140,7 @@ def store(path, records):
 
 def raw_rows(project):
     """The rows of every session, from the raw transcripts through the filter."""
-    return sorted((c for c in (rows_of(lines, *name.split('.')) for name, lines in lenses.fresh_parts(None, project)) if c), key=lambda c: c[0]['ts'])
+    return sorted((c for c in (rows_of(lines, *name.split('.')) for name, lines, _ in grow.news(None, project)) if c), key=lambda c: c[0]['ts'])
 
 
 def tree(folder):
@@ -148,14 +149,15 @@ def tree(folder):
 
 def quiet(f, *a, **k):
     with contextlib.redirect_stdout(io.StringIO()) as out:
-        f(*a, **k)
+        got = f(*a, **k)
     for x in (w.everything, w.rows, w.raw_details):
         x.cache_clear()
-    return out.getvalue()
+    return got if f is grow.write else out.getvalue()
 
 
 def main():
-    first_files = lenses.first_files
+    first_files, history, log = lenses.first_files, lenses.History, lenses.History()
+    lenses.History = lambda since=None: log         # the invented times lie before main's first commit
     with tempfile.TemporaryDirectory() as root:
         projects, base = root + '/projects', root + '/workbench'
         project = os.path.join(projects, lenses.PROJECT)
@@ -190,9 +192,9 @@ def main():
         check('the same at a time', w.state_at(found, '2021-01-02T10:05:30')['full'], 2002)
 
         # ---- the pass after a backup
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         name = '%s.start' % CLOUD
-        check('a part is named by its transcript and by how it opened', sorted(os.listdir(base + '/conversation')), [name + '.jsonl', name + '.md'])
+        check('a part is named by its transcript and by how it opened', sorted(os.listdir(base + '/conversation')), [name + '.jsonl'])
         first, stat = lenses.lines('%s/conversation/%s.jsonl' % (base, name)), os.stat('%s/conversation/%s.jsonl' % (base, name))
         check('its first line is the record that opened it, its date the time of the last', (first[0]['uuid'], stat.st_mtime), (uid(1), conversation.seconds(at(51))))
         check('a line has the transcript\'s fields, and one of ours', sorted({x for r in first for x in r} - set(FIRST_CONTEXT[1]) - {'attachment', 'toolUseResult', 'parentUuid'}), ['workbench'])
@@ -202,34 +204,35 @@ def main():
         more = w.sums(w.load('2021-01-02', base=base), '2021-01-02', '2021-01-02', base=base)['all']
         check('the sums, with what only the raw records tell', (more['answers'], more['calls'], more['written'], more['failed'], more['characters'], more['seconds']),
               (7, 3, 1300, 1, len(FIRST_CONTEXT[3]['message']['content'][0]['content']) + len('no such thing') + len(COMMENTS), 2462.0))
-        check('the page for GitHub: a link reaches each message, a line stays a line, the work is folded, no fence stays open', [x in open('%s/conversation/%s.md' % (base, name)).read() for x in (
+        check('the page of a part, made when it is asked for: a link reaches each message, a line stays a line, the work is folded, no fence stays open', [x in w.page(w.locate(uid(1), base)[0]) for x in (
             '### <a id="%s"></a>curator 10:00:00Z' % uid(1)[:13], '\n\nGood morning.  \n\n', '<details><summary><a id=')] + [w.marked('a <b> `<c>`\n```\n<d>')], [True] * 3 + ['a &lt;b> `<c>`\n```\n<d>\n```'])
-        check('files: what the call touched, and the entries that came back', [{x: y for x, y in r.items() if x != 'timestamp'} for r in lenses.lines('%s/files/%s.jsonl' % (base, name))[1:]],
+        check('files: what the call touched, and the entries that came back', lenses.lines('%s/files/%s.jsonl' % (base, name))[1:],
               [dict(id=uid(2)[:13], file='docs/plan.md', how='read'), dict(id=uid(2)[:13], file=lenses.RECORD['F'], how='read', part='part', entries=['F-12'], **version(lenses.RECORD['F']))])
         check('commits: the hash that a message names, whole, and none that git does not know', lenses.lines('%s/commits/%s.jsonl' % (base, name))[1:], [dict(id=uid(4)[:13], hash=HEAD[:10], commit=HEAD)])
         check('from a commit to its place in the conversation', w.show_commit(HEAD[:12], base).split('\n')[-1][:46], '§ coordinator %s 2021-01-02 10:03:0' % uid(4)[:13])
         before = tree(base)
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         check('a second pass changes nothing', tree(base) == before, True)
         for p in glob.glob(base + '/conversation/*'):
             os.remove(p)
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         check('the conversation deleted comes back the same, byte for byte', tree(base) == before, True)
 
         # the session goes on: a compaction, then a /clear in a transcript of its own, which the cloud session's then takes in
         store(one + '.parts/001.jsonl', FIRST_CONTEXT[10:] + SECOND_CONTEXT[:3])
         store(one + '.parts/002.jsonl', SECOND_CONTEXT[3:])
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         store('%s/%s.jsonl' % (project, CLEARED), THIRD_CONTEXT)
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         names = sorted(x for x in os.listdir(base + '/conversation') if x.endswith('.jsonl'))
         second, third = '%s.comp-%s' % (CLOUD, uid(20)[:13]), '%s.clear-%s' % (CLOUD, uid(30)[:13])
         check('a /clear opens a part, first under its own transcript', names, sorted([name + '.jsonl', second + '.jsonl', third.replace(CLOUD, CLEARED) + '.jsonl']))
         store(one + '.parts/002.jsonl', SECOND_CONTEXT[3:] + [dict(reversed(list(r.items()))) for r in THIRD_CONTEXT])
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         names = sorted(x[:-6] for x in os.listdir(base + '/conversation') if x.endswith('.jsonl'))
         check('then under the session\'s, once', names, sorted([name, second, third]))
-        check('a part that has ended keeps its bytes', {x: y for x, y in tree(base).items() if name in x} == {x: y for x, y in before.items() if name in x}, True)
+        check('a part that has ended keeps its bytes, and its lenses get the hash of its file', {x: y for x, y in tree(base).items() if name in x} == {
+            x: y.replace(b'"on": {"conversation": "open"}', b'"on": {"conversation": "%s"}' % lenses.hash_of('%s/conversation/%s.jsonl' % (base, name)).encode()) for x, y in before.items() if name in x}, True)
         lines = lenses.lines('%s/conversation/%s.jsonl' % (base, second))
         check('a part that crosses the border of two pieces is whole', [r['uuid'] for r in lines], [uid(20), uid(22), uid(23)])
         check('a compaction is an event, and its summary is not kept', (lines[0]['compactMetadata'], lines[0]['logicalParentUuid'], 'A summary' in json.dumps(lines)), (dict(trigger='manual', preTokens=9), uid(18), False))
@@ -238,13 +241,13 @@ def main():
         # the platform gives back a shortened transcript: the backup keeps the longer one aside, and the two overlap
         shutil.move(one + '.parts', '%s/%s.until-2021-01-02T11-05.jsonl.parts' % (project, CLOUD))
         store(one, SECOND_CONTEXT + THIRD_CONTEXT + [said(33, at(73), 'After the rebuild.')])
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         lines = lenses.lines('%s/conversation/%s.jsonl' % (base, third))
         check('a part that crosses from a copy kept aside into the next is whole', [r['uuid'] for r in lines], [uid(30), uid(31), uid(32), uid(33)])
         after = tree(base)
         for p in glob.glob(base + '/conversation/*'):
             os.remove(p)
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         check('all at once gives the same bytes as step by step', [x for x in set(after) | set(tree(base)) if after.get(x) != tree(base).get(x)], [])
 
         same = lambda c: [{x: y for x, y in r.items()} for r in c]
@@ -301,11 +304,14 @@ def main():
         parts = [p.name for p in lenses.chronology(base)]
         check('after a checkout the dates come back, and the order', (sorted(parts, key=lambda x: os.stat('%s/files/%s.jsonl' % (base, x)).st_mtime), tree(base) == before), (parts, True))
 
+        steps(root + '/steps')
+        workers_in_steps(root + '/workers')
+
         # ---- a worker
         store('%s/%s/subagents/agent-a1.jsonl' % (project, CLOUD), [
             dict(said(40, at(61), 'The brief.'), isSidechain=True, origin=None), dict(answer(41, at(62), [use('Bash', {'command': 'ls'}, 'w1')], 'w1', 'tool_use'), isSidechain=True),
             dict(answer(42, at(62, 1), [text('More.')], 'w1', 'tool_use'), isSidechain=True), dict(answer(43, at(63), [text('The report.')], 'w2'), isSidechain=True)])
-        quiet(lenses.write, root)
+        quiet(grow.write, root)
         row = w.workers('2021-01-02', base=base)[0]
         check('a worker\'s sums', (row['agentId'], row['answers'], row['calls'], row['usage']['cache_creation_input_tokens'], row['usage']['output_tokens']), ('a1', 2, 1, 200, 100))
         check('they stand under the part in which it started', os.listdir(base + '/workers'), [second + '.jsonl'])
@@ -336,10 +342,163 @@ def main():
         got = subprocess.run([sys.executable, HERE + '/workbench.py'] + words, capture_output=True, text=True)
         check('options that cancel each other are refused: ' + ' '.join(words), (got.returncode, got.stdout), (2, ''))
     if len(sys.argv) > 1:
-        lenses.first_files = first_files
+        lenses.first_files, lenses.History = first_files, history
         real(sys.argv[1])
     print('%d failed' % len(failed) if failed else 'all passed')
     return bool(failed)
+
+
+def bare(folder):
+    """The files of a base without the names of their maker and its minute, each with its date."""
+    return {x: (re.sub(rb'"by": .*', b'', y), os.path.getmtime(folder + '/' + x)) for x, y in tree(folder).items() if x != '.gitignore'}
+
+
+def anew(root, projects):
+    """The same made at once, in a folder of its own."""
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(root)
+    os.symlink(projects, root + '/projects')
+    quiet(grow.write, root)
+    return bare(root + '/workbench')
+
+
+def line_by_line(root, every):
+    """Let a transcript grow by a line at a time, with a pass after each: why parts were read again, how often the files were
+    not what one pass over all gives, and whether what stood in them stayed."""
+    path, base = '%s/projects/%s/%s.jsonl' % (root, lenses.PROJECT, CLOUD), root + '/workbench'
+    changed, whole, grown = [], 0, True
+    for n in range(1, len(every) + 1):
+        old = tree(base)
+        inodes = {x: os.stat(base + '/' + x).st_ino for x in old}
+        store(path, every[:n])
+        did, why = quiet(grow.write, root)
+        now = tree(base)
+        closed = {x.split(': ')[0] for x in did if x.endswith((': closed', ': made anew'))}
+        grown = grown and all(now[x].startswith(old[x]) and os.stat(base + '/' + x).st_ino == inodes[x] for x in old if x[:-6] not in closed)
+        changed += [(n, x.partition(': ')[2]) for x in why]
+        whole += bare(base) != anew(root + '-anew', root + '/projects')
+    return changed, whole, grown
+
+
+def steps(root):
+    """The pass after each backup appends, and what stands in the end is what one pass over all of it gives."""
+    path, base = '%s/projects/%s/%s.jsonl' % (root, lenses.PROJECT, CLOUD), root + '/workbench'
+    launch = dict(answer(24, at(63), [use('Workflow', {'scriptPath': 'x/climb-batch-workflow.js', 'description': 'Launch it'}, 'c9')], 'm11', 'tool_use'), effort='high')
+    every = FIRST_CONTEXT + SECOND_CONTEXT + [
+        launch, result(25, at(63, 2), 'c9', 'It runs.', more={'runId': 'wf_1'}),
+        # two calls of one answer, whose results come in the other order
+        answer(26, at(64), [use('Bash', {'command': 'cat a.md', 'description': 'Read a'}, 'd1')], 'm12', 'tool_use'), answer(27, at(64, 1), [use('Bash', {'command': 'cat b.md; python3 x.py', 'description': 'Read b, run x'}, 'd2')], 'm12', 'tool_use'),
+        result(28, at(64, 2), 'd2', 'b'), result(29, at(64, 3), 'd1', 'a'), answer(34, at(65), [use('ArtifactComments', {'action': 'read'}, 'd3')], 'm13', 'tool_use'), result(35, at(65, 1), 'd3', COMMENTS, more=THREADS),
+        answer(36, at(66), [text('It landed as %s.' % HEAD[:12])], 'm14')] + THIRD_CONTEXT
+    changed, whole, grown = line_by_line(root, every)
+    check('a transcript that grows line by line: after each step the files are what one pass over all gives', whole, 0)
+    check('what stood in a file stays, and new lines are appended to it, but where a part is closed or made anew', grown, True)
+    check('only an answer that went on after its line was written makes a part anew', [(every[n - 1]['message']['id'], x) for n, x in changed], [('m1', 'a line that was written had to change'), ('m12', 'a line that was written had to change')])
+    check('a call that ran a program leaves no line in files, and is found in the raw transcript', ([r['id'] for r in lenses.lines('%s/files/%s.comp-%s.jsonl' % (base, CLOUD, uid(20)[:13]))[1:]], [
+        r['id'] for r in lenses.details(every) if r['kind'] == 'call' and lenses.hidden(r, lenses.History('2021-01-01'))]), ([uid(27)[:13], uid(26)[:13]], [uid(27)[:13]]))
+
+    late = [said(1, at(0), 'Go.'), queue(at(1), 'enqueue', 'Wait.'), answer(2, at(2), [text('Gone.')], 'm1'), said(3, at(2, 30), 'Wait.'), answer(4, at(3), [text('Yes.')], 'm2'), said(5, at(829), 'Still there?'), answer(6, at(830), [text('Yes.')], 'm3')]
+    check('a message that waited, and is read again half a day later', line_by_line(root + '-late', late), ([], 0, True))
+    # a file that somebody changed or cut
+    last, right = '%s.clear-%s.jsonl' % (CLOUD, uid(30)[:13]), bare(base)
+
+    def spoil(name, f):
+        """Change a file behind the back of the script, then let the transcript grow by a line that says nothing."""
+        with open(base + '/' + name, 'rb') as g:
+            data = g.read()
+        store_bytes(base + '/' + name, f(data))
+        store(path, every + [queue(at(80), 'dequeue')] * spoil.n)
+        spoil.n += 1
+        did, why = quiet(grow.write, root)
+        return [x.partition(': ')[2] for x in why], [x.partition(': ')[2] for x in did if x.startswith(name.split('/')[0])], bare(base) == right
+    spoil.n = 1
+    check('a changed word is found by the file\'s date, and the part made anew', spoil('conversation/' + last, lambda x: x.replace(b'Yes', b'No!')), (['its date is not that of its last line'], ['made anew'], True))
+    check('a file cut in the middle of its last line gets what it lacks', spoil('conversation/' + last, lambda x: x[:-9]), (['its last line is not whole'], ['1 lines'], True))
+    check('so does one that lost its last line', spoil('conversation/' + last, lambda x: x[:x[:-1].rfind(b'\n') + 1]), (['its date is not that of its last line'], ['1 lines'], True))
+    check('a last line whose ID stands nowhere', spoil('conversation/' + last, lambda x: x.replace(uid(32).encode(), uid(99).encode())), (['its last record stands nowhere in the present transcript'], ['made anew'], True))
+    check('a file whose first line is gone', spoil('conversation/' + last, lambda x: x[9:])[1:], (['new'], True))
+    check('a changed file of a lens', spoil('files/' + last, lambda x: x + b'{"id": "x"}\n'), ([], ['made anew'], True))
+    for x in ('conversation/' + last, 'conversation/%s.start.jsonl' % CLOUD, 'files/%s.start.jsonl' % CLOUD):
+        os.remove(base + '/' + x)
+        store(path, every + [queue(at(80), 'dequeue')] * spoil.n)
+        spoil.n += 1
+        quiet(grow.write, root)
+        check('a file that was deleted comes back: ' + x.replace(CLOUD, ''), bare(base) == right, True)
+    # a script's lens that no line in .gitignore names
+    commits = {x: y for x, y in tree(base).items() if x.startswith('commits/')}
+    shutil.rmtree(base + '/commits')
+    store_bytes(base + '/.gitignore', grow.PERMANENT.replace('!/commits/\n', '').encode())
+    for n in (0, 1):
+        store(path, every + [queue(at(80), 'dequeue')] * (spoil.n + n))
+        quiet(grow.write, root)
+        got = {x: y for x, y in tree(base).items() if x.startswith('commits/')}
+        os.makedirs(base + '/commits', exist_ok=True)
+        check('a script\'s lens on trial is made once somebody has made its folder' if n else 'and not before', got == (commits if n else {}), True)
+    store_bytes(base + '/.gitignore', grow.PERMANENT.encode())
+    # after a restart the harness writes the records since the compaction again, then goes on
+    store(path, every + THIRD_CONTEXT + [said(37, at(81), 'Still there?')])
+    did, why = quiet(grow.write, root)
+    check('older records that come again are passed over', ([x.partition(': ')[2] for x in did], [x.partition(': ')[2] for x in why], bare(base) == anew(root + '-anew', root + '/projects')), (['1 lines'], ['the harness wrote older records again'], True))
+    store(path, every + THIRD_CONTEXT + [said(37, at(81), 'Still there?')] + SECOND_CONTEXT + [said(38, at(82), 'Yes?')])
+    quiet(grow.write, root)
+    check('   also from before the opening of the part', bare(base) == anew(root + '-anew', root + '/projects'), True)
+
+
+def workers_in_steps(root):
+    """The lens "workers": a line each time that a worker ends, never before, and the lines of one worker added up."""
+    folder, base = '%s/projects/%s/' % (root, lenses.PROJECT), root + '/workbench'
+    main_ = [said(1, at(0), 'Go.'), answer(2, at(1), [use('Agent', {'description': 'Build it'}, 't1')], 'm1', 'tool_use'), result(3, at(1, 1), 't1', 'Started.', more={'agentId': 'a1'})]
+    side = lambda r: dict(r, isSidechain=True, origin=None)
+    told = lambda n, t, x: side(said(n, t, x))
+    work = [told(40, at(2), 'The brief.'), side(answer(41, at(3), [use('Bash', {'command': 'ls'}, 'w1')], 'w1', 'tool_use')), side(result(42, at(3, 1), 'w1', 'x')),
+            side(answer(43, at(4), [use('SubagentHandback', {'message': 'Done.'}, 'w2')], 'w2', 'tool_use')), side(result(44, at(4, 1), 'w2', 'Delivered.')),
+            told(45, at(10), 'One thing more.'), side(answer(46, at(11), [{'type': 'thinking', 'thinking': 'x'}], 'w3')), side(answer(47, at(11, 1), [text('Done too.')], 'w3')), side(result(48, at(11, 2), 'w9', 'late'))]
+    other = [told(50, at(3), 'The brief.'), side(answer(51, at(5), [use('Bash', {'command': 'ls'}, 'v1')], 'v1', 'tool_use'))]       # stopped, and never ends
+    seen, before, grown, clock = [], b'', True, grow.clock
+    grow.clock = lambda: conversation.seconds(at(13))
+    for n in range(1, len(work) + 1):
+        store(folder + CLOUD + '/subagents/agent-a1.jsonl', work[:n])
+        store(folder + CLOUD + '/subagents/agent-a2.jsonl', other)
+        store(folder + CLOUD + '.jsonl', main_ + [said(100 + m, at(12, m), 'And?') for m in range(n)])
+        quiet(grow.write, root)
+        now = b''.join(y for x, y in sorted(tree(base).items()) if x.startswith('workers/'))
+        grown, before = grown and now.startswith(before), now
+        seen.append(now.count(b'\n') - 1 if now else 0)
+    check('a worker gets a line when it ends, and one more when it ends again', (seen, grown), ([0, 0, 0, 0, 1, 1, 1, 2, 2], True))
+    rows = lenses.lines('%s/workers/%s.start.jsonl' % (base, CLOUD))[1:]
+    check('   each names the call that launched it, and tells what was spent since the line before', [(r['id'], r['answers'], r['usage']['output_tokens'], r['end'][11:19]) for r in rows], [(uid(2)[:13], 2, 100, '10:04:01'), (uid(2)[:13], 1, 50, '10:11:01')])
+    whole = w.workers('2021-01-02', base=base)
+    check('   the output adds them up', [(r['agentId'], r['answers'], r['calls'], r['usage']['output_tokens'], r['start'][11:19], r['end'][11:19]) for r in whole], [('a1', 3, 2, 150, '10:02:00', '10:11:01')])
+    later = main_ + [said(100 + m, at(12, m), 'And?') for m in range(len(work))] + [said(120, at(186), 'Back.')]
+    store(folder + CLOUD + '.jsonl', later)
+    grow.clock = lambda: conversation.seconds(at(196))
+    quiet(grow.write, root)
+    check('a worker that was stopped gets its line after three hours without a word', [r['agentId'] for r in lenses.lines('%s/workers/%s.start.jsonl' % (base, CLOUD))[1:]], ['a1', 'a1', 'a2'])
+    check('   and all of it is what one pass gives', bare(base) == anew(root + '-anew', root + '/projects'), True)
+    # a worker of a /clear, whose part stands under a transcript of its own at first
+    clear = [THIRD_CONTEXT[0], said(130, at(188), 'New.'), answer(131, at(189), [use('Agent', {'description': 'Look'}, 't2')], 'm2', 'tool_use'), result(132, at(189, 1), 't2', 'Started.', more={'agentId': 'a3'})]
+    clear[0] = dict(clear[0], timestamp=at(187))
+    store(folder + CLEARED + '.jsonl', clear + [said(133, at(195), 'And?')])
+    store(folder + CLEARED + '/subagents/agent-a3.jsonl', [told(60, at(190), 'The brief.'), side(answer(61, at(191), [text('Seen.')], 'u1'))])
+    quiet(grow.write, root)
+    first = os.listdir(base + '/workers')
+    later += clear + [said(133, at(195), 'And?')]
+    store(folder + CLOUD + '.jsonl', later)
+    quiet(grow.write, root)
+    check('a worker\'s line goes with its part, when the session takes in the records of a /clear', (sorted(first), sorted(os.listdir(base + '/workers')), bare(base) == anew(root + '-anew', root + '/projects')), (
+        [CLOUD + '.start.jsonl', '%s.clear-%s.jsonl' % (CLEARED, uid(30)[:13])], ['%s.clear-%s.jsonl' % (CLOUD, uid(30)[:13]), CLOUD + '.start.jsonl'], True))
+    for lens in ('workers', 'files', 'commits', 'conversation'):
+        right = bare(base)
+        shutil.rmtree(base + '/' + lens)
+        quiet(grow.write, root)
+        check('a folder that was deleted comes back the same: ' + lens, bare(base) == right, True)
+    os.makedirs(base + '/runs', exist_ok=True)
+    with open('%s/workers/%s.start.jsonl' % (base, CLOUD), 'ab') as f:
+        f.write(b'{"id": null}\n')
+    store(folder + CLOUD + '.jsonl', later + [queue(at(187), 'dequeue')])
+    quiet(grow.write, root)
+    check('   a changed file of it is made anew', bare(base) == anew(root + '-anew', root + '/projects'), True)
+    grow.clock = clock
 
 
 def version(path):
@@ -396,10 +555,13 @@ def real(base):
     check('reviews/copy-practice-2026-12-24.md: the clones, their answers, their work', (len(clones), sum(r['answers'] for r in clones),
           round(sum(r['last'] + r['output_last'] - r['first'] for r in clones) / 1000)), (46, 329, 2171))
     parts = lenses.chronology(base)
+    log = [lenses.History(), lenses.History(parts[-2].start)]
+    asked = [(x, ts) for x in list(log[0].of)[::40] for ts in (parts[-2].start, parts[-1].start, parts[-1].end)]
+    check('the log from a moment on gives the versions that the whole log gives, for %d questions' % len(asked), [h.at(*x) for h in log[:1] for x in asked] == [h.at(*x) for h in log[1:] for x in asked], True)
     case = w.load('2026-12-23T19:07', '2026-12-23T19:07', base=base)[0]
     check('the case of the equals sign, 23 December, 19:07: the rule, and that it had landed', [w.near(case, '2026-12-23T19:07:00.000Z', x, base=base)['stood'] for x in ('P-165', 'Q-715')], ['in the context', 'the index led to it'])
 
-    named = [x for p in parts for x in lenses.named_commits(rows_of(lenses.lines(p.path), p.of, p.part))]
+    named = [x for p in parts for x in lenses.named_commits(lenses.lines(p.path), p.part)]
     print('      commits: %d hashes in the messages and descriptions that git knows, %d that it does not, %d ambiguous' % tuple(sum(f(x[2]) for x in named) for f in (lambda y: len(y) == 40, lambda y: y == 'missing', lambda y: y == 'ambiguous')))
     projects = os.path.join(os.path.dirname(os.path.abspath(base)), 'projects')
     sessions = {guid: {re.sub(r'^.*?(?=\.(until|jsonl))', '', p): open(p, 'rb').read().split(b'\n') for p in files} for guid, files in lenses.transcripts(projects).items() if guid in {p.of for p in parts}}

@@ -6,14 +6,16 @@ Process engineering is the work of improving how the revival works. The workbenc
 
 It exists because each study so far took its material out of the raw transcripts with scripts of its own. 59 such scripts stand in the tree.
 
-**State, 2026-12-24:** the three stages are built and tested, and the base is on the backup branch. The step that follows each turn is ready and switched off. No study has run on it.
+**State, 2026-12-24:** the three stages are built and tested, and the base is on the backup branch. The step that appends each turn is ready and switched off. The pilots of the first two studies run on it.
 
 ## The three stages
 
 - **The raw transcript,** `GUID.jsonl`. Nothing changes it.
 - **The conversation,** `workbench/conversation/`: a filter over the transcript, one file for each part between two compactions. `conversation.py` makes it.
 - **The lenses,** a folder each beside it: `files`, `commits`, `runs` and `workers` by a script, and what each study adds. In every folder, the same part has the same file name, and the lines join by the records' own IDs. `lenses.py` keeps them.
-- **The outputs,** by `workbench.py`: a print, a number, a share for a reader, lenses joined. They are not stored.
+- **The outputs,** by `workbench.py`: a print, a number, a page for the phone, a share for a reader, lenses joined. They are not stored.
+
+After each backup, `grow.py` appends to the conversation and to the four lenses what came since.
 
 The scripts lie in `.claude/skills/coordinator/scripts/`. The conversation and the permanent lenses lie on the branch `transcripts-blinded`. A lens on trial lies on this machine only.
 
@@ -23,7 +25,7 @@ Each study has a folder here, with its plan, its prompts, the script that counts
 
 1. Write the question in one line. Look in `STUDIES.md` for one like it, and in `workbench/` for a lens that answers a part of it.
 2. Take the lenses that you need with `workbench.py --take`. `--help` gives every call. What they lack, `--raw` prints from the transcript.
-3. If readers judge, read `DESIGN.md`, section 11, first. Give them the blind share (`--share`) and no other text. Try them on contexts where the answer is known, then start the long run.
+3. If readers judge, read `DESIGN.md`, section 12, first. Give them the blind share (`--share`) and no other text. Try them on contexts where the answer is known, then start the long run.
 4. Store what was found as a lens of its own, with `--put`. It starts on trial. If it proves useful, a line in `workbench/.gitignore` makes it permanent.
 5. Leave `<study>/REPORT.md` here, with the script that counts, and one line in INDEX.
 

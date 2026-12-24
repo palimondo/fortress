@@ -1,9 +1,10 @@
 """lenses.py: stage 2 of the workbench. A lens is a folder beside conversation/, with a file of the same name for each part
-that it says something about. This file holds what all lenses share, and makes the four that a script makes. The commands
-are workbench.py's: --put, --check, --stale, --dates and --write.
+that it says something about. This file holds what all lenses share, and what the four that a script makes find. grow.py
+keeps the files up to date. The commands are workbench.py's: --put, --check, --stale, --dates and --write.
 
 The first line of a lens's file says what it is. "on" holds the lenses that it was built on, each with the first twelve
-digits of git's hash of its file for this part, so that a lens whose ground has changed can be found:
+digits of git's hash of its file for this part, so that a lens whose ground has changed can be found. While the part has
+not ended, "open" stands in place of the hash, since the file below still grows:
 
   {"lens": "files", "of": "fe616d40-…", "part": "comp-6359723c-6400", "on": {"conversation": "9c1f…"}, "by": "lenses.py@…",
    "made": "2026-12-24T12:40Z"}
@@ -13,26 +14,30 @@ stretch, both ends in it; "words" where it is about some words of a message, wit
 "about" with the IDs of other records, in any transcript.
 
 A lens is permanent if workbench/.gitignore names it, else on trial: on this machine only, out of the backup. A script's
-lens that is permanent is made anew after each backup; a model's never, and a part that has not ended gets none.
+lens that is permanent grows after each backup; a model's never, and a part that has not ended gets none. So a script's
+lens has its lines in the order in which they could first be known, and what is found later never changes a line.
 
   files    a line for each load: a moment at which a file's text came into the context, read off the calls in the raw
-           transcript. id, timestamp, file, version (git's hash of the text), at (a commit that was asked for), tree (the worktree,
-           where it lay in another one; "fortress" where the main tree's text was not yet on main), how (read; loaded, a
-           skill or a part of one; given, by the harness; searched, where the hits brought lines of the file), part (the
-           lines that came, if not all; "filtered" where a pipe cut them further), cut (the harness showed only the start
-           of what came back), words (those searched), entries (the entries of the record that came back whole) and
-           entries_cut (those that did not). A file that was only listed, named or written has no line. Of a call that
-           ran a script or an inline program, whose files its command does not show, the line has "file": null and
-           "how": "program": the call's description, in the conversation, says what it was to achieve
+           transcript, in the order of their results. id, whose time and description the conversation holds (timestamp only
+           where it does not have the record: a skill, a worker's report), file, version (git's hash of the text), at (a
+           commit that was asked for), tree (the worktree, where it lay in another one; "fortress" where the main tree's
+           text was not on main at that moment), how (read; loaded, a skill or a part of one; given, by the harness;
+           searched, where the hits brought lines of the file), part (the lines that came, if not all; "filtered" where a
+           pipe cut them further), cut (the harness showed only the start of what came back), words (those searched),
+           entries (the entries of the record that came back whole) and entries_cut (those that did not). A file that was
+           only listed, named or written has no line, nor has a call that ran a script or an inline program, whose files
+           its command does not show: hidden() finds those calls in the raw transcript
   commits  the commits that a message, or a call's description, names: id, hash (as it is written there), commit (all its
            forty digits). Git knows each of them; whether it is the team's or ours, and when it was made, git says too
   runs     which Workflow run was which climb batch: id (of the call that launched it), runId, kind (batch, landing), name
-  workers  the sums of each worker, under the part in which it, or the first agent of its run, started: id (of the call that
-           launched it, null where that is not known), agentId, or sessionId of a headless session with its folder; from the
-           harness's notes agentType ("fork" is a clone of the coordinator), description, workflowPhase, runId; model and
-           effort of its last answer; usage, the four numbers of all its answers together; start, end, answers, calls;
-           first and last (the size of the context at its first and last answer), spent_first and spent_most (new input of
-           the first answer and of the largest), output_last
+  workers  the sums of a worker each time that it ended: by its report, or by three hours without a word. A worker that got
+           another message then goes on, so it has a line for each time, with what it spent since the line before; joined()
+           adds them up. They stand under the part in which the worker, or the first agent of its run, started. id (of the
+           call that launched it, null where that is not known), agentId, or sessionId of a headless session; on its first
+           line alone the folder of the session, runId, and from the harness's notes agentType ("fork" is a clone of the
+           coordinator), description, workflowPhase; model and effort of its last answer; usage, the four numbers of all its
+           answers together; start, end, answers, calls; first and last (the size of the context at its first and last
+           answer), spent_first and spent_most (new input of the first answer and of the largest), output_last
 """
 import bisect
 import collections
@@ -52,7 +57,7 @@ import sys
 import conversation
 import touched
 from conversation import iso, origin, seconds, text_of
-from rows import rows_of, short_id
+from rows import found_in, rows_of, short_id
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = '-home-user-fortress'
@@ -64,6 +69,8 @@ RECORD = dict(F='explorations/coordinator/FACTS.md', P='explorations/coordinator
 SCRIPTS = ('conversation', 'files', 'commits', 'runs', 'workers')
 PROGRAM = re.compile(r'python[\d.]*|node|perl|jq|pdftotext|bash|sh|syntax')
 NO_TEXT = re.compile(r'[\w.-]*(?:test|gate|junit|harness|build|wait|backup|fortress|seed-worktree|setup|install|chrom|pip)[\w.-]*', re.I)      # these load no file's text
+OPEN = 'open'       # stands for the hash of a file that still grows
+SPACED = (', ', ': ')       # the form of a lens's line
 IMAGE = 3900        # characters that an image counts for: about its tokens
 PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS)
 
@@ -78,7 +85,7 @@ def say(text):
 
 # ---- the parts ----
 
-Part = collections.namedtuple('Part', 'name of part uuid start end opened full after path open')
+Part = collections.namedtuple('Part', 'name of part uuid start end opened full after path open until', defaults=[None])        # until: where it ended at the pass before
 
 
 def chronology(base):
@@ -87,11 +94,13 @@ def chronology(base):
     open: the last part of a session that was at work within two days of the newest."""
     out = []
     for path in glob.glob(base + '/conversation/*.jsonl'):
-        with open(path, 'rb') as f:
-            first = json.loads(f.readline())
-            f.seek(max(0, os.path.getsize(path) - (1 << 20)))
-            end = STAMP.findall(f.read())[-1].decode()
-        out.append(part_of(os.path.basename(path)[:-6], first, end, path))
+        try:
+            with open(path, 'rb') as f:
+                first = json.loads(f.readline())
+                last = last_line(f)
+            out.append(part_of(os.path.basename(path)[:-6], first, last['timestamp'] if last else first['timestamp'], path))
+        except (ValueError, KeyError):
+            say('%s does not start with a record; the next pass makes it anew' % path)
     out.sort(key=lambda p: p.start)
     newest, last = max((p.end for p in out), default=''), {p.of: p for p in out}
     return [p._replace(open=p is last[p.of] and seconds(newest) - seconds(p.end) < 2 * 86400) for p in out]
@@ -103,6 +112,20 @@ def part_of(name, first, end, path=None):
     return Part(name, of, part, first.get('uuid') or '', first['timestamp'], end, 'an automatic compaction' if cut.get('trigger') == 'auto' else 'a compaction by the curator' if cut else
                 'a /clear' if part.startswith('clear') else 'a new session', cut.get('preTokens'), '(%s)' % short_id(first['workbench']['after']) if (first.get('workbench') or {}).get('after') else
                 short_id(first.get('logicalParentUuid') or ''), path, path is None)
+
+
+def last_line(f):
+    """The last line of an open file, read from its end; None if it is not whole."""
+    size = f.seek(0, 2)
+    for much in (1 << 14, 1 << 20, size):
+        f.seek(max(0, size - much))
+        found = f.read()
+        if found[-1:] == b'\n' and (b'\n' in found[:-1] or much >= size):
+            try:
+                return json.loads(found[:-1].rpartition(b'\n')[2])
+            except ValueError:
+                break
+    return None
 
 
 def lines(path):
@@ -182,9 +205,10 @@ def chars(content):
 def details(found):
     """What the raw records of a part tell beyond the conversation, a dict each: of a call its whole input, the size and the
     time of its result, what that showed (touched.py), and the worker or run that it started; what the harness gave by
-    itself; the entries of the record in a report; and of an answer chars, the characters that were new to it."""
+    itself; the entries of the record in a report; and of an answer chars, the characters that were new to it. came: the
+    place, in the order in which the texts reached the context, of a call's its result's. A call without one has none."""
     out, calls, new, answer = [], {}, 0, {}
-    for r in found:
+    for came, r in enumerate(found):
         kind, more = r['type'], r.get('toolUseResult')
         if kind == 'user':
             content = r['message'].get('content')
@@ -195,23 +219,23 @@ def details(found):
                     text = text_of(b.get('content'))
                     if len(text) < 300000 and re.search(r'grep|\brg |facts-extract', call['tool'].lower() + str(call['input'].get('command') or '')):
                         call['text'] = text         # its hits are lines of files
-                    call.update(touched.brought(text, more), size=chars(b.get('content')), took=round(seconds(r['timestamp']) - seconds(call['ts']), 1), failed=bool(b.get('is_error')))
+                    call.update(touched.brought(text, more), came=came, size=chars(b.get('content')), took=round(seconds(r['timestamp']) - seconds(call['ts']), 1), failed=bool(b.get('is_error')))
                     call.update({y: more[x] for x, y in (('agentId', 'agent'), ('runId', 'run')) if isinstance(more, dict) and more.get(x) and call['tool'] in ('Agent', 'Task', 'Workflow')})
             text = text_of(content)
             skill = re.match(r'Base directory for this skill: \S*?(\.claude/skills/\S+)', text) if r.get('isMeta') else None
             if skill:
-                out.append(dict(id=short_id(r['uuid']), kind='given', ts=r['timestamp'], what='skill', paths=[skill.group(1) + '/SKILL.md'], sizes=[len(text)]))
+                out.append(dict(id=short_id(r['uuid']), kind='given', ts=r['timestamp'], what='skill', came=came, paths=[skill.group(1) + '/SKILL.md'], sizes=[len(text)]))
             elif origin(r) == 'peer':
-                out.append(dict(id=short_id(r['uuid']), kind='report', ts=r['timestamp'], tool='', entries=touched.records(text)))
+                out.append(dict(id=short_id(r['uuid']), kind='report', ts=r['timestamp'], came=came, tool='', entries=touched.records(text)))
         elif kind == 'attachment':
             a, size = r['attachment'], sum(chars(x.get('content')) for x in r.get('rendered') or [] if isinstance(x, dict))
             new += size
             skills = [x for x in a['skills'] if isinstance(x, dict)] if isinstance(a.get('skills'), list) else []
             if size and (skills or a.get('filename')):
-                out.append(dict(id=short_id(r['uuid']), kind='given', ts=r['timestamp'], what=a['type'], sizes=[len(x.get('content') or '') for x in skills] or [size],
+                out.append(dict(id=short_id(r['uuid']), kind='given', ts=r['timestamp'], came=came, what=a['type'], sizes=[len(x.get('content') or '') for x in skills] or [size],
                                 paths=['.claude/skills/%s/SKILL.md' % x.get('name') for x in skills] or [touched.relative(a['filename'])]))
             elif a.get('type') == 'queued_command' and origin(a) == 'peer':
-                out.append(dict(id=short_id(r['uuid']), kind='report', ts=r['timestamp'], tool='', entries=touched.records(text_of(a.get('prompt')))))
+                out.append(dict(id=short_id(r['uuid']), kind='report', ts=r['timestamp'], came=came, tool='', entries=touched.records(text_of(a.get('prompt')))))
         elif kind == 'assistant' and r['message'].get('model') != '<synthetic>':
             m = r['message']
             if answer.get('message') != m.get('id'):
@@ -252,15 +276,14 @@ def is_permanent(base, lens):
 def write_lens(base, lens, part, found, by, on=('conversation',)):
     """Write a lens's file for a part, if it says something else than the one that stands there. Says whether it did."""
     path = lens_file(base, lens, part.name)
-    head = dict(lens=lens, of=part.of, part=part.part, on={x: hash_of(lens_file(base, x, part.name)) for x in on}, by=by,
+    head = dict(lens=lens, of=part.of, part=part.part, on={x: OPEN if part.open else hash_of(lens_file(base, x, part.name)) for x in on}, by=by,
                 made=iso(datetime.datetime.now().timestamp())[:16] + 'Z')
     same = lambda h: {x: y for x, y in h.items() if x not in ('by', 'made')}
     if os.path.exists(path):
         old = lines(path)
         if same(old[0]) == same(head) and old[1:] == found:
             return False
-    data = ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in [head] + found).encode('utf-8', 'replace')
-    return conversation.save(path, data, part.start, part.end)
+    return conversation.save(path, conversation.encoded([head] + found, SPACED), part.start, part.end)
 
 
 @functools.lru_cache(None)
@@ -277,7 +300,7 @@ def stale(base):
         if lens != 'conversation':
             with open(path) as f:
                 for x, y in (json.loads(f.readline()).get('on') or {}).items():
-                    if now(x, name[:-6]) != y:
+                    if y != OPEN and now(x, name[:-6]) != y:
                         yield '%s/%s: %s %s' % (lens, name, x, 'has changed since' if now(x, name[:-6]) else 'is gone')
 
 
@@ -287,12 +310,12 @@ def set_dates(base):
     n, parts = 0, chronology(base)
     for folder in sorted(glob.glob(base + '/*/')):
         for part in parts:
-            for path in (folder + part.name + '.jsonl', folder + part.name + '.md'):
-                if os.path.exists(path):
-                    with open(path, 'rb') as f:
-                        data = f.read()
-                    os.remove(path)
-                    n += conversation.save(path, data, part.start, part.end)
+            path = folder + part.name + '.jsonl'
+            if os.path.exists(path):
+                with open(path, 'rb') as f:
+                    data = f.read()
+                os.remove(path)
+                n += conversation.save(path, data, part.start, part.end)
     return n
 
 
@@ -390,11 +413,13 @@ def put(base, lens, found, by, on=('conversation',), read=(), again=False):
 # ---- files: which file came into which context ----
 
 class History:
-    """The texts that main held: the version of each path at a time, and the texts themselves."""
+    """The texts that main held: the version of each path at a time, and the texts themselves. since: the first moment that
+    anybody will ask for; the log is read from there on, and what main held then is looked up path by path."""
 
-    def __init__(self):
+    def __init__(self, since=None):
+        self.base = git('rev-list', '-1', '--first-parent', '--before=' + since, 'main').stdout.decode().strip() if since else ''
         self.of, ct = collections.defaultdict(list), 0
-        for line in git('log', '--first-parent', '--raw', '--no-abbrev', '--no-renames', '--format=@%ct', 'main').stdout.decode('utf-8', 'replace').split('\n'):
+        for line in git('log', '--first-parent', '--raw', '--no-abbrev', '--no-renames', '--format=@%ct', self.base + '..main' if self.base else 'main').stdout.decode('utf-8', 'replace').split('\n'):
             if line[:1] == '@':
                 ct = int(line[1:])
             elif line[:1] == ':':
@@ -407,15 +432,22 @@ class History:
     def at(self, path, ts, later=0):
         """git's hash of a file's text on main at a time, or of the version after it; None if it was not there."""
         there = self.of.get(path) or []
-        n = bisect.bisect_right([x[0] for x in there], seconds(ts)) - 1 + later
-        return there[n][1] if 0 <= n < len(there) and there[n][1].strip('0') else None
+        n = bisect.bisect_right([x[0] for x in there], seconds(ts)) + later
+        if n == 0:
+            return (self.text('%s:%s' % (self.base, path)) or (None, None))[1] if self.base else None
+        return there[n - 1][1] if n <= len(there) and there[n - 1][1].strip('0') else None
+
+    @functools.cached_property
+    def paths(self):
+        """Every path that main held at some time since."""
+        return sorted({*self.of, *(git('ls-tree', '-r', '-z', '--name-only', '--full-tree', self.base).stdout.decode('utf-8', 'replace').split('\0')[:-1] if self.base else ())})
 
     def expand(self, path, ts):
         """The files that a path with "*" names; none for a path with a variable."""
         if not re.search(r'[$*?]', path):
             return [path]
         like = re.compile(re.escape(path).replace(r'\*', '[^/]*').replace(r'\?', '[^/]'))
-        return [] if '$' in path else [p for p in self.of if like.fullmatch(p) and self.at(p, ts)] or [path]
+        return [] if '$' in path else [p for p in self.paths if like.fullmatch(p) and self.at(p, ts)] or [path]
 
     def text(self, name):
         """The text of a hash, or of COMMIT:PATH, with its hash; None if git has none."""
@@ -457,9 +489,9 @@ def located(path, history, ts, at=None):
 
 
 def files_of(found, history):
-    """The lines of the lens "files", from the details of a part."""
+    """The lines of the lens "files", from the details of a part, in the order in which the texts came."""
     out = []
-    for r in found:
+    for r in sorted((r for r in found if 'came' in r), key=lambda r: r['came']):
         if r['kind'] == 'given' and r['what'] != 'compact_file_reference':      # "was read before …, but the contents are too large"
             for path, size in zip(r['paths'], r['sizes']):
                 x = located(path, history, r['ts'])
@@ -470,35 +502,45 @@ def files_of(found, history):
     return list({json.dumps(x, sort_keys=True): x for x in out}.values())
 
 
+def places_of(x, call, history):
+    """The files that a call read, for one thing that its command names; none for a variable that nothing resolves."""
+    if x['path'] in ('the record', 'FACTS or POSITIONS'):
+        return [RECORD[y] for y in sorted(set(re.findall(r'\b([FPR])-?\d+', x.get('range') or '')))]
+    return history.expand(x['path'], call['ts'])
+
+
+def brings(x):
+    return x['how'] in ('read', 'loaded') and not x['path'].startswith(('git ', 'commit '))
+
+
+def hidden(call, history):
+    """Whether a call ran a program whose files its command does not show."""
+    if not call['tool'] or 'came' not in call or call.get('failed'):
+        return False
+    things, unread = touched.touches(call)
+    return any(x['how'] == 'named' or x['how'] == 'ran' and not NO_TEXT.fullmatch(x['path'].split('/')[-1]) or brings(x) and not places_of(x, call, history) for x in things) or any(
+        PROGRAM.fullmatch(x) for x in unread)
+
+
 def loads(call, history):
     """The files whose text a call, or a worker's report, brought into the context."""
-    out, entries = [], collections.defaultdict(dict)
+    out, entries, own = [], collections.defaultdict(dict), dict(id=call['id'], **({} if call['tool'] else dict(timestamp=call['ts'])))
     for x in (call.get('entries') or '').split():
         entries[RECORD[x[0]]][x.partition('=')[0]] = int(x.partition('=')[2])
-    things, unread = touched.touches(call) if call['tool'] else ([], [])
-    dark = any(x['how'] == 'named' or x['how'] == 'ran' and not NO_TEXT.fullmatch(x['path'].split('/')[-1]) for x in things) or any(PROGRAM.fullmatch(x) for x in unread)
-    for x in things:
+    for x in touched.touches(call)[0] if call['tool'] else ():
         if x['how'] == 'searched':
             out += hits(call, x, history)
-        elif x['how'] in ('read', 'loaded') and not x['path'].startswith(('git ', 'commit ')):
-            asked = x.get('range') or ''
-            places = [RECORD[y] for y in sorted(set(re.findall(r'\b([FPR])-?\d+', asked)))] if x['path'] in ('the record', 'FACTS or POSITIONS') else history.expand(x['path'], call['ts'])
-            dark = dark or not places       # a variable that the command does not resolve
-            for place in places:
-                line = dict(id=call['id'], timestamp=call['ts'], **located(place, history, call['ts'], x.get('at')), how=x['how'])
-                if call['tool'] == 'Read' and call.get('lines') and 'version' in line:       # is it what main held?
-                    held = [y for y in (history.at(place, call['ts'], later) for later in (0, 1)) if y and is_text(call, history.text(y)[0])]
-                    line.update(dict(version=held[0][:12]) if held else dict(tree='fortress'))
-                    if not held:
-                        del line['version']
-                line.update({a: b for a, b in (('part', re.sub(r' of \d+$', '', asked)), ('cut', call.get('cut') and not call.get('lines'))) if b})
-                out.append(line)
-    if dark:
-        out.append(dict(id=call['id'], timestamp=call['ts'], file=None, how='program'))
+        for place in places_of(x, call, history) if brings(x) else ():
+            line = dict(own, **located(place, history, call['ts'], x.get('at')), how=x['how'])
+            if call['tool'] == 'Read' and call.get('lines') and 'version' in line and not is_text(call, history.text(line['version'])[0]):       # not what main held
+                del line['version']
+                line['tree'] = 'fortress'
+            line.update({a: b for a, b in (('part', re.sub(r' of \d+$', '', x.get('range') or '')), ('cut', call.get('cut') and not call.get('lines'))) if b})
+            out.append(line)
     for place, came in entries.items():
         line = next((x for x in out if x['file'] == place), None)
         if not line:
-            line = dict(id=call['id'], timestamp=call['ts'], **located(place, history, call['ts']), how='read' if call['tool'] else 'given', part='part')
+            line = dict(own, **located(place, history, call['ts']), how='read' if call['tool'] else 'given', part='part')
             out.append(line)
         text = history.text(line['version']) if line.get('version') else None
         whole = entry_lines(text[0]) if text else {}
@@ -534,7 +576,7 @@ def hits(call, search, history):
             else:
                 continue
             break
-    return [dict(id=call['id'], timestamp=call['ts'], **named[name], how='searched', part=ranges(those) + ', filtered' * any(those.values()), **(dict(cut=True) if call.get('cut') else {}),
+    return [dict(id=call['id'], **named[name], how='searched', part=ranges(those) + ', filtered' * any(those.values()), **(dict(cut=True) if call.get('cut') else {}),
                  words=search['words']) for name, those in came.items()]
 
 
@@ -567,17 +609,17 @@ def ranges(numbers):
 HASH = re.compile(r'(?<![\w/-])[0-9a-f]{7,40}(?![\w-]|\.\w)')
 
 
-def named_commits(context):
-    """What looks like a commit's hash in the messages and the calls' descriptions of these rows, with what git says: (the
-    row's ID, the hash as written, the full hash, or "missing" or "ambiguous")."""
-    seen = [(r['id'], x) for r in context if r['kind'] in ('curator', 'coordinator') or r['kind'] == 'call' and not r['text'].startswith(r['tool'] + ' ') for x in dict.fromkeys(HASH.findall(r['text']))]
+def named_commits(found, part):
+    """What looks like a commit's hash in the messages and the calls' descriptions of these lines, in their order, with what
+    git says: (the ID, the hash as written, the full hash, or "missing" or "ambiguous")."""
+    seen = [(r['id'], x) for r in found_in(found, part) if r['kind'] in ('curator', 'coordinator') or r['kind'] == 'call' and not r['text'].startswith(r['tool'] + ' ') for x in dict.fromkeys(HASH.findall(r['text']))]
     said = subprocess.run(['git', '-C', HERE, 'cat-file', '--batch-check'], input=''.join('%s^{commit}\n' % x for _, x in seen).encode(), capture_output=True).stdout.decode().split('\n')
     return [(i, x, y.split()[0] if ' commit ' in y else y.split()[-1]) for (i, x), y in zip(seen, said)]
 
 
-def commits_of(context):
-    """The lines of the lens "commits", from the rows of a part."""
-    return [dict(id=i, hash=x, commit=y) for i, x, y in named_commits(context) if len(y) == 40]
+def commits_of(found, part):
+    """The lines of the lens "commits", from the lines of the conversation of a part."""
+    return [dict(id=i, hash=x, commit=y) for i, x, y in named_commits(found, part) if len(y) == 40]
 
 
 # ---- runs: which Workflow run was which batch ----
@@ -592,7 +634,7 @@ def batch_names():
 def runs_of(found, history):
     """The lines of the lens "runs": a launch of the batch script or of the record landing's, with the batch's name."""
     out = []
-    for r in found:
+    for r in sorted((r for r in found if 'came' in r), key=lambda r: r['came']):
         if r['kind'] != 'call' or r['tool'] != 'Workflow' or 'run' not in r:
             continue
         path, (kind, batch) = r['input'].get('scriptPath') or '', batch_names().get(r['run'], (None, None))
@@ -613,172 +655,105 @@ def runs_of(found, history):
 
 # ---- workers: the sums of each ----
 
-def worker_files(root, since=0):
-    """The transcripts of the agents and the headless sessions under root, by worker, where one of them changed since."""
+QUIET = 10800       # seconds after which a silent worker counts as ended
+ENDS = ('end_turn', 'stop_sequence', 'refusal')
+REPORTS = ('SubagentHandback', 'StructuredOutput')
+INTERRUPTED = re.compile(rb'"(?:text|content)":"\[Request interrupted by user')
+MARKS = [b'"stop_reason":"%s"' % x.encode() for x in ENDS] + [b'"name":"%s"' % x.encode() for x in REPORTS] + [b'[Request interrupted by user']
+ONCE = ('folder', 'runId', 'agentType', 'description', 'workflowPhase')        # on a worker's first line
+USAGE = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
+full = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:3])       # how full the context was
+spent = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:2])
+who = lambda r: r.get('agentId') or r.get('sessionId')
+
+
+def worker_files(root):
+    """The transcripts of the agents and the headless sessions under root, by worker: (folder, or "" of an agent; its name)."""
     out = collections.defaultdict(list)
-    for pattern in ('*/*/subagents/agent-*.jsonl', '*/*/subagents/workflows/*/agent-*.jsonl', '*/*.jsonl', '*/*.jsonl.parts/*.jsonl'):
-        for p in glob.glob(os.path.join(root, pattern)):
-            at = os.path.relpath(p, root).split('/')
-            name = re.match(r'(?:agent-)?([\w-]+)', os.path.basename(p.split('.jsonl')[0]) if '.jsonl.parts/' not in p else at[1]).group(1)
-            out['' if 'subagents' in at else at[0], name].append(p)
-    return {w: files for w, files in out.items() if any(os.path.getmtime(p) >= since for p in files)}
+    for folder, _, files in os.walk(root):
+        at = folder[len(root):].strip('/').split('/')
+        agents, pieces = 'subagents' in at[2:3], len(at) == 2 and '.jsonl.parts' in at[1]
+        for name in files if agents or pieces or len(at) == 1 else ():
+            if name.endswith('.jsonl') and (not agents or name.startswith('agent-')):
+                out['' if agents else at[0], re.match(r'(?:agent-)?([\w-]+)', (at[1] if pieces else name).split('.')[0]).group(1)].append('%s/%s' % (folder, name))
+    return {w: sorted(files, key=lambda p: ('.until-' not in p, p)) for w, files in out.items()}
 
 
-def worker_row(folder, name, files):
-    """One worker's row, or None for a transcript without an answer."""
-    meta, answers, calls, times = {}, {}, set(), []
-    for p in sorted(files):
+def run_of(files):
+    return next((x.group(1) for p in files for x in [re.search(r'/workflows/([^/]+)/agent-', p)] if x), None)
+
+
+def notes(files):
+    """What the harness noted beside an agent's transcript."""
+    for p in files:
         beside = re.sub(r'(\.until-[^/]*)?\.jsonl$', '.meta.json', p)
-        if not meta and os.path.exists(beside):
+        if os.path.exists(beside):
             with open(beside) as f:
-                meta = json.load(f)
+                return json.load(f)
+    return {}
+
+
+def worker_lines(folder, name, files, now):
+    """The lines of one worker, one for each time that it had ended by now, each after the moment at which that was known."""
+    meta, out, done, report = notes(files), [], set(), None
+    start, last, ended, answers, calls = None, '', '', {}, set()
+
+    def close(known):
+        nonlocal start, ended, answers, calls
+        own = [x for x in answers.values() if x]
+        if own and known <= now:
+            row = dict(id=None, agentId=None if folder else name, sessionId=name if folder else None, folder=folder or None, runId=run_of(files), agentType=meta.get('agentType'),
+                       description=meta.get('description'), workflowPhase=meta.get('workflowPhase'), model=own[-1]['model'], effort=own[-1]['effort'], start=start, end=last,
+                       answers=len(own), calls=len(calls), usage={x: sum(y['usage'].get(x) or 0 for y in own) for x in USAGE}, first=full(own[0]), last=full(own[-1]),
+                       spent_first=spent(own[0]), spent_most=max(map(spent, own)), output_last=own[-1]['usage'].get('output_tokens') or 0)
+            out.append((known, {x: y for x, y in row.items() if (y is not None or x == 'id') and not (out and x in ONCE)}))
+        done.update(answers)
+        start, ended, answers, calls = None, last, {}, set()
+
+    for p in files:
         with open(p, 'rb') as f:
             for raw in f:
-                if b'"assistant"' not in raw and times:
-                    found = STAMP.search(raw)
-                    times[1:] = [max(times[-1], found.group(1).decode())] if found else times[1:]
+                found = STAMP.search(raw)
+                if not found:
                     continue
-                try:
-                    r = json.loads(raw)
-                except ValueError:
-                    continue
-                if not r.get('timestamp'):
-                    continue
-                times = [min(times + [r['timestamp']]), max(times + [r['timestamp']])]
+                r = {}
+                if b'"assistant"' in raw:
+                    try:
+                        r = json.loads(raw)
+                    except ValueError:
+                        continue
                 m = r.get('message') if r.get('type') == 'assistant' else None
-                if not m or m.get('model') == '<synthetic>':
+                ts = r.get('timestamp') or found.group(1).decode()
+                if m and m.get('id') in done or not m and ts <= ended:       # an older record again, or a rest of the answer that ended it
                     continue
-                uses = [b.get('id') for b in m.get('content') or [] if b.get('type') == 'tool_use']
+                if last and seconds(ts) - seconds(last) > QUIET:
+                    close(iso(seconds(last) + QUIET))
+                start, last = min(start or ts, ts), max(last, ts)
+                if not m:
+                    if INTERRUPTED.search(raw) or report and b'"tool_use_id":"%s"' % report in raw and b'"is_error":true' not in raw:
+                        report = close(last)
+                    continue
+                if m.get('model') == '<synthetic>':
+                    continue
+                uses = {b.get('id'): b.get('name') for b in m.get('content') or [] if b.get('type') == 'tool_use'}
                 if meta.get('toolUseId') in uses:       # a clone's transcript opens with the call that launched it
                     answers[m['id']] = None
                 elif answers.get(m['id'], {}) is not None:
                     answers[m['id']] = dict(usage=m.get('usage') or {}, model=m.get('model') or '?', effort=r.get('effort'))
                     calls.update(uses)
-    own = [x for x in answers.values() if x]
-    if not own:
-        return None
-    run = next((x.group(1) for p in files for x in [re.search(r'/workflows/([^/]+)/agent-', p)] if x), None)
-    row = dict(id=None, agentId=None if folder else name, sessionId=name if folder else None, folder=folder or None, runId=run, agentType=meta.get('agentType'),
-               description=meta.get('description'), workflowPhase=meta.get('workflowPhase'), model=own[-1]['model'], effort=own[-1]['effort'], start=times[0], end=times[1],
-               answers=len(own), calls=len(calls), usage={x: sum(y['usage'].get(x) or 0 for y in own) for x in USAGE}, first=full(own[0]), last=full(own[-1]),
-               spent_first=spent(own[0]), spent_most=max(map(spent, own)), output_last=own[-1]['usage'].get('output_tokens') or 0)
-    return {x: y for x, y in row.items() if y is not None or x == 'id'}
+                    report = next((x.encode() for x, y in uses.items() if y in REPORTS), report)
+                    if m.get('stop_reason') in ENDS and (m.get('content') or [{}])[-1].get('type') == 'text':
+                        close(last)
+    if last:
+        close(iso(seconds(last) + QUIET))
+    return out
 
 
-USAGE = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
-full = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:3])       # how full the context was
-spent = lambda answer: sum(answer['usage'].get(x) or 0 for x in USAGE[:2])
-who = lambda r: (r.get('folder'), r.get('agentId') or r.get('sessionId'))
-
-
-def write_workers(base, projects, since, launched):
-    """Bring the lens "workers" up to date with the transcripts that changed since. launched: the call of each agent and run."""
-    parts, stored, home = chronology(base), collections.defaultdict(dict), {}
-    own = {p.of for p in parts}
-    for path in glob.glob(base + '/workers/*.jsonl'):
-        name = os.path.basename(path)[:-6]
-        for r in lines(path)[1:]:
-            stored[name][who(r)] = r
-            home.update({x: name for x in (who(r), r.get('runId')) if x})
-    fresh = [worker_row(where, name, files) for (where, name), files in sorted(worker_files(projects, since).items()) if not (where == PROJECT and is_ours(name, files, own))]
-    changed = set()
-    for r in sorted((r for r in fresh if r), key=lambda r: r['start']):
-        name = home.get(who(r)) or home.get(r.get('runId')) or max([p for p in parts if p.start <= r['start']] or parts[:1], key=lambda p: p.start).name
-        home.update({x: name for x in (who(r), r.get('runId')) if x})
-        r['id'] = launched.get(r.get('agentId')) or launched.get(r.get('runId')) or (stored[name].get(who(r)) or {}).get('id')
-        stored[name][who(r)] = r
-        changed.add(name)
-    return ['workers/' + p.name for p in parts if p.name in changed and write_lens(
-        base, 'workers', p, sorted(stored[p.name].values(), key=lambda r: (r['start'], who(r)[1])), by_script(), on=())]
-
-
-# ---- the pass after a backup ----
-
-def is_ours(guid, files, sessions=()):
-    """Whether a transcript is the curator's and the coordinator's, not a headless session's: a person typed in it."""
-    if guid in sessions:
-        return True
-    for p in files:
-        with open(p, 'rb') as f:
-            if b'"kind":"human"' in f.read(2 << 20):
-                return True
-    return False
-
-
-def fresh_parts(base, root):
-    """What the transcripts under root hold beyond the files of the conversation, as (name, lines). Only the last part of a
-    session can grow. A /clear starts a transcript of its own, and the session's takes its records in some hours later: until
-    then the parts stand under the new one's GUID."""
-    parts = chronology(base) if base else []
-    last, names = {p.of: p for p in parts}, {p.part for p in parts if p.of[14] == '5'}
-    newest = seconds(max(p.start for p in parts)) if parts else 0
-    for guid, files in sorted(transcripts(root).items(), key=lambda x: (x[0][14] != '5', x[0])):      # a cloud session's is of version 5
-        if guid[14] != '5' and max(map(os.path.getmtime, files)) < newest or not is_ours(guid, files, last):
-            continue
-        found, mine = [], [p for p in parts if p.of == guid]
-        early = [n for n, p in enumerate(mine) if p.part != 'start' and seconds(mine[-1].start) - seconds(p.start) >= 43200]
-        if early:       # from twelve hours before its last part, since a message can have waited so long
-            seen = set()
-            for p in mine[:early[-1]]:       # a comment stands where it was read first
-                with open(p.path) as f:
-                    seen.update(re.findall(r'"id":"([0-9a-f-]{36})","created_at"', f.read()))
-            found = list(conversation.Filter(seen).parts(from_record([x for x in files if '.until-' not in x], mine[early[-1]].uuid)))
-        found = found[next((n for n, (name, _) in enumerate(found) if name == mine[-1].part), len(found)):]
-        for name, those in found or conversation.Filter().parts(x for p in files for x in open(p, 'rb')):
-            if guid[14] == '5':
-                names.add(name)
-            if guid[14] == '5' or name not in names and name != 'start':
-                yield '%s.%s' % (guid, name), those
-
-
-def write(root):
-    """Bring root/workbench up to date with the backup in root/projects: the conversation, then the permanent lenses that a
-    script makes, in each folder the oldest part first. The caller holds the backup's lock."""
-    base, mark, projects = root + '/workbench', root + '/.backup.workbench', root + '/projects'
-    began, wrote = datetime.datetime.now().timestamp(), []
-    since = os.path.getmtime(mark) if os.path.exists(mark) and os.path.isdir(base + '/workers') else 0
-    if not os.path.exists(base + '/.gitignore'):
-        os.makedirs(base, exist_ok=True)
-        with open(base + '/.gitignore', 'w') as f:
-            f.write(PERMANENT)
-    fresh = list(fresh_parts(base, projects))
-    for guid in {conversation.guid_of(x) for x in first_files()} - {p.of for p in chronology(base)}:
-        fresh += [('%s.%s' % (guid, name), those) for name, those in conversation.Filter().parts(first_lines())]
-    for name, those in sorted(fresh, key=lambda x: x[1][0]['timestamp']):
-        if conversation.write(base + '/conversation', *name.split('.'), those):
-            wrote.append('conversation/' + name)
-    parts = chronology(base)
-    twins = {p.part for p in parts if p.of[14] == '5'}
-    for p in parts:       # the session's transcript has taken it in since
-        if p.of[14] != '5' and p.part in twins:
-            for path in (x for lens in SCRIPTS for x in glob.glob('%s/%s/%s.*' % (base, lens, p.name))):
-                os.remove(path)
-    parts, launched = chronology(base), {}
-    gone = any(is_permanent(base, x) and not os.path.isdir('%s/%s' % (base, x)) for x in ('files', 'commits', 'runs'))       # a folder that was deleted comes back
-    need = [p for p in parts if gone or 'conversation/' + p.name in wrote or not os.path.exists(p.path[:-len('jsonl')] + 'md')]
-    if need:
-        import workbench
-        history, made = History(), []
-        for p in need:
-            following = next((q for q in parts if q.of == p.of and q.start > p.start), None)
-            found = details(records(p, following, projects))
-            for r in found:
-                for x in ('agent', 'run'):
-                    if x in r:
-                        launched.setdefault(r[x], r['id'])      # a run that was resumed belongs to its first launch
-            context = rows_of(lines(p.path), p.of, p.part)
-            made.append((p, files_of(found, history), commits_of(context), runs_of(found, history), context))
-        for lens, at in (('files', 1), ('commits', 2), ('runs', 3)):
-            if is_permanent(base, lens):
-                os.makedirs('%s/%s' % (base, lens), exist_ok=True)
-            for x in made if is_permanent(base, lens) else ():
-                if (x[at] or lens == 'files') and write_lens(base, lens, x[0], x[at], by_script()):
-                    wrote.append('%s/%s' % (lens, x[0].name))
-        for p, *_, context in made:
-            if conversation.save(p.path[:-len('jsonl')] + 'md', workbench.page(context).encode('utf-8', 'replace'), p.start, p.end):
-                wrote.append('conversation/%s.md' % p.name)
-    if is_permanent(base, 'workers'):
-        wrote += write_workers(base, projects, since, launched)
-    with open(mark, 'w'):
-        os.utime(mark, (began, began))
-    print('workbench: ' + ('wrote ' + (', '.join(sorted(wrote)) if len(wrote) < 9 else '%d files' % len(wrote)) if wrote else 'no change'))
+def joined(found):
+    """The lines of the lens "workers" with those of one worker added up."""
+    out = {}
+    for r in sorted(found, key=lambda r: r['start']):
+        old = out.get(who(r))
+        out[who(r)] = r if not old else dict(old, **{x: r[x] for x in ('model', 'effort', 'end', 'last', 'output_last') if x in r}, spent_most=max(old['spent_most'], r['spent_most']),
+                                             usage={x: old['usage'][x] + r['usage'][x] for x in USAGE}, **{x: old[x] + r[x] for x in ('answers', 'calls')})
+    return list(out.values())
