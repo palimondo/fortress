@@ -194,30 +194,48 @@ class CoercionDesugarer extends Walker {
    *      else => x: C = (u asif C); T.coerce(x)
    *    end`.
    * The last constituent is the else, since a value of the union that is of no
-   * other constituent is of that one.
+   * other constituent is of that one. It alone has no typecase.
    */
   protected def desugarUnionCoercion(coercion: UnionCoercionInvocation, e: Expr): Expr = {
     val SUnionCoercionInvocation(SExprInfo(span, _, _), toType, _, fromTypes, fromCoercions) = coercion
+    val parts = constituents(fromTypes, fromCoercions)
 
-    // A fresh name for the coerced expr, and one for the bound name of the typecase.
-    val union = naming.makeVarRef(e)
+    // A fresh name for the bound variable.
     val boundVarName = naming.makeId
     def boundVar(t: Type) = EF.makeVarRef(span, Some(t), boundVarName)
 
     // The bound variable at one constituent type: a subtype, so no coercion, or coerced.
-    val converted = (fromTypes, fromCoercions).zipped.map {
+    val converted = parts.map {
       case (t, None) => boundVar(t)
       case (t, Some(c)) => desugarCoercion(copyCoercion(c, boundVar(t)))
     }
+    val types = parts.map(_._1)
+    def last(x: Expr) =
+      TempVarDecl(boundVar(types.last), EF.makeAsIfExpr(span, true, Some(types.last), x, types.last)).
+        makeLocalVarDeclDo(span, converted.last)
+    if (parts.size == 1) return last(e)
 
     // Create the clauses, one for each constituent type of the union but the last.
-    val clauses = (fromTypes.init, converted.init).zipped.map { (t, x) =>
+    val clauses = (types.init, converted.init).zipped.map { (t, x) =>
       STypecaseClause(SSpanInfo(span), Some(boundVarName), t, EF.makeBlock(x))
     }
-    val assumed = EF.makeAsIfExpr(span, true, Some(fromTypes.last), union, fromTypes.last)
-    val last = TempVarDecl(boundVar(fromTypes.last), assumed).makeLocalVarDeclDo(span, converted.last)
+    val union = EF.makeVarRef(span, Some(NF.makeUnionType(span, false, toJavaList(types))), naming.makeId)
     TempVarDecl(union, e).makeLocalVarDeclDo(
-      span, STypecase(SExprInfo(span, true, Some(toType)), union, clauses, Some(EF.makeBlock(last))))
+      span, STypecase(SExprInfo(span, true, Some(toType)), union, clauses, Some(EF.makeBlock(last(union)))))
   }
+
+  /**
+   * The constituents of a union with their coercions, those of a union among
+   * them in its place, but Bottom, the type of a throw and an exit, which give
+   * no value.
+   */
+  private def constituents(types: List[Type], coercions: List[Option[CoercionInvocation]])
+                           : List[(Type, Option[CoercionInvocation])] =
+    types.zip(coercions).flatMap {
+      case (_: BottomType, _) => Nil
+      case (_, Some(SUnionCoercionInvocation(_, _, _, ts, cs))) => constituents(ts, cs)
+      case (SUnionType(_, ts), None) => constituents(ts, ts.map(_ => None))
+      case part => List(part)
+    }
 
 }

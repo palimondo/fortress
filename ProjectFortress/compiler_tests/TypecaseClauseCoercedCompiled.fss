@@ -1,4 +1,4 @@
-(* A typecase, a label and a try whose results have two types that convert into the declared one convert the result taken, as the branches of an if do; so does a union of three types of which one needs no conversion, and an if of two pairs of unlike types at declared types (typecase.tex, section "Typecase Expressions"; conversions-coercions.tex, section "Coercion Invocations"). *)
+(* A typecase, a label and a try whose results have two types that convert into the declared one convert the result taken, as the branches of an if do; so does a union of three types of which one needs no conversion, a typecase that is a clause of another and one that is an element of a tuple, one of which a clause throws, and an if of two pairs of unlike types at declared types (typecase.tex, section "Typecase Expressions"; conversions-coercions.tex, section "Coercion Invocations"). *)
 component TypecaseClauseCoercedCompiled
 export Executable
 
@@ -36,6 +36,35 @@ final(x: Any, k: ZZ32, w: ZZ64, z: ZZ): ZZ = typecase x of
     else => z
   end
 
+inner(x: Any, y: Any, k: ZZ32, w: ZZ64, z: ZZ): ZZ = typecase x of
+    s: String => typecase y of
+        t: String => k
+        else => w
+      end
+    else => z
+  end
+element(x: Any, k: ZZ32, w: ZZ64): (ZZ64, ZZ64) = (typecase x of
+      s: String => k
+      else => w
+    end, k)
+
+(* A clause that throws gives no value: beside it stand two types, and one. *)
+thrown(x: Any, k: ZZ32, w: ZZ64): ZZ64 = typecase x of
+    s: String => k
+    b: Boolean => w
+    else => throw IntegerOverflow
+  end
+thrownFirst(x: Any, k: ZZ32): ZZ64 = typecase x of
+    s: String => throw IntegerOverflow
+    else => k
+  end
+overflowed(f: () -> ZZ64): Boolean = try
+    n = f()
+    false
+  catch e
+    IntegerOverflow => true
+  end
+
 unlike(c: Boolean, n: ZZ64, k: ZZ32): ZZ64 = do
     (a, b): (ZZ64, ZZ64) = if c then (n, k) else (k, n) end
     a - b
@@ -63,6 +92,20 @@ run(): () = do
     assert(final("s", 5, w, z) = five, "the first of three, a ZZ32")
     assert(final(true, 5, w, z) = large, "the second of three, a ZZ64")
     assert(final(1, 5, w, z) = z, "the last of three, a ZZ")
+
+    assert(inner("s", "t", 5, w, z) = five, "a ZZ32 of a typecase in a clause")
+    assert(inner("s", 1, 5, w, z) = large, "a ZZ64 of a typecase in a clause")
+    assert(inner(1, 1, 5, w, z) = z, "a ZZ beside a typecase in a clause")
+    (a, b) = element("s", 5, w)
+    assert(a = k, "a typecase's ZZ32 in a tuple of declared types")
+    (c, d) = element(1, 5, w)
+    assert(c = w, "a typecase's ZZ64 in a tuple of declared types")
+
+    assert(thrown("s", 5, w) = k, "a clause's ZZ32 beside one that throws")
+    assert(thrown(true, 5, w) = w, "a clause's ZZ64 beside one that throws")
+    assert(overflowed(fn (): ZZ64 => thrown(1, 5, w)), "the last clause's exception")
+    assert(thrownFirst(1, 5) = k, "the one clause that gives a value, a ZZ32")
+    assert(overflowed(fn (): ZZ64 => thrownFirst("s", 5)), "the first clause's exception")
 
     assert(unlike(true, w, 5) = w - k, "the first of two pairs of unlike types")
     assert(unlike(false, w, 5) = k - w, "the second of two pairs of unlike types")
