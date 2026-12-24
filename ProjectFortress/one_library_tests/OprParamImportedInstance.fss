@@ -1,10 +1,21 @@
-(* A component that instantiates an imported api's trait with an operator parameter's method is checked and compiles (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
+(* A call of the operator that an object takes from an imported api's trait with an operator parameter runs the trait's method, compiled: the operator is the trait's only static parameter, its second, or beside a type (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
 component OprParamImportedInstance
 import OprParamImportedTrait.{...}
 export Executable
 
 object Qux extends Baz[\OCIRC\] end
+object Both extends Q2[\OTIMES, OCIRC\] end
+object Beside extends TypeAndOpr[\String, OCIRC\] end
 
-run(): () = println("PASS")
+through[\T extends Baz[\OCIRC\]\](t: T): ZZ32 = t OCIRC 6
+
+run(): () = do
+    assert(Qux OCIRC 5, 5, "Qux OCIRC 5")
+    assert(through(Qux), 6, "t OCIRC 6 for a value of a type variable")
+    assert(Both OTIMES 1, "OPA", "Both OTIMES 1, the trait's first operator")
+    assert(Both OCIRC 1, "OPB", "Both OCIRC 1, the trait's second operator")
+    assert(Beside OCIRC "s", "s", "Beside OCIRC s, the trait's operator after a type")
+    println("PASS")
+end
 
 end

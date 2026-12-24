@@ -18,10 +18,12 @@ tests/AliasedGetterTest.fss	one
 tests/AnyNativesIntrinsicWalk.fss	one
 tests/Array2SliceAtNonzeroBase.fss	one
 tests/Array3SliceAtNonzeroBase.fss	one
+tests/ArrayElementAlgebra.fss	one
 tests/ArrayFactoryAbstractNumber.fss	one
 tests/ArrayFactoryNumberTypes.fss	one
 tests/ArrayInferredElementVectorWalk.fss	one
 tests/ArrayLiteralWholeStaticArgsSizeWalk.fss	one
+tests/ArrayScalarExtension.fss	one
 tests/AsExprSimple.fss	one
 tests/AsIfCallsWalk.fss	one
 tests/AsIfOverloadedMethodWalk.fss	one

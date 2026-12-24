@@ -1,0 +1,27 @@
+(* A typecase with self in one arm and a value of the listed type in the other, returned at the type that the comprises clause of self's trait lists, runs compiled, and so does a clause's name over self passed at that type (traits.tex, section "Trait Declarations"). *)
+component ComprisesValueAtTypecaseArmRun
+export Executable
+
+trait Q comprises { R }
+    chosen(x: Any): R = typecase x of
+        s: String => self
+        else => R(0, 0)
+      end
+    named(): ZZ32 = typecase self of
+        x: Q => den(x)
+      end
+end
+
+value object R(n: ZZ32, d: ZZ32) extends Q end
+
+den(r: R): ZZ32 = r.d
+
+run(): () = do
+    q: Q = R(1, 2)
+    assert(q.chosen("s").d, 2, "the arm that is self")
+    assert(q.chosen(3).d, 0, "the arm at the listed type")
+    assert(q.named(), 2, "a clause's name over self, passed at the listed type")
+    println("PASS")
+  end
+
+end

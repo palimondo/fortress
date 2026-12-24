@@ -383,6 +383,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitMethodInsn(INVOKEINTERFACE, tuple_desc,
                                    InstantiatingClassloader.TUPLE_TYPED_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
                                    "()" + Naming.internalToDesc(element_descs[i]));
+                castTupleElement(type.getElements().get(i), fields.get(i).fortressType);
                 fields.get(i).assignValue(mv);
             }
             mv.visitInsn(POP);
@@ -675,7 +676,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /** Factor out method call path so that we do it right
         everywhere we invoke a dotted method of any kind. */
     private void methodCall(IdOrOp method,
-                            NamedType receiverType,
+                            TraitType receiverType,
                             Type domainType, Type rangeType) {       
         String sig = NamingCzar.jvmSignatureFor(domainType, rangeType, thisApi());
         String methodName = method.getText();
@@ -688,18 +689,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         or they could not easily be encoded into AST anyway.
     */
     private void methodCall(String methodName,
-            NamedType receiverType,
+            TraitType receiverType,
             String sig) {
         int opcode;
-        // TODO BUG
-        /*
-         * BUG HERE.  When receiverType is a VarType, we are forced to guess
-         * what the receiverType will be.  I think we have an opportunity
-         * to figure this out at template rewriting time.
-         * 
-         * FOR NOW, guess INVOKEINTERFACE.
-         */
-        if (receiverType instanceof VarType || typeAnalyzer.typeCons(((TraitType)receiverType).getName()).ast() instanceof TraitDecl &&
+        if (typeAnalyzer.typeCons(receiverType.getName()).ast() instanceof TraitDecl &&
                 !NamingCzar.fortressTypeIsSpecial(receiverType)) {
             opcode = INVOKEINTERFACE;
         } else {
@@ -1498,7 +1491,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 Functional df = d._1();
                 boolean generic = !df.staticParameters().isEmpty();
                 String dTypes = parameterTypesAtInstance(df, d._2());
-                if (dTypes == null) continue;
                 List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> below =
                     new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
                 for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
@@ -1633,8 +1625,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * which f's own static parameters are named by their places, so that two declarations of
      * one method compare equal whatever they name their static parameters, followed by the
      * bounds of those static parameters, Any left out, so that two declarations whose static
-     * parameters have other bounds, which overload each other (P-45), compare unequal; null
-     * where f has a static parameter that is not a type.
+     * parameters have other bounds, which overload each other (P-45), compare unequal.  The
+     * kinds of the static parameters need no place in it: the checker refuses a declaration
+     * that replaces another with a static parameter of another kind
+     * (OverloadingOracle.satisfiesPositionalRule).
      */
     private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {
         Span span = NodeUtil.getSpan(f.name());
@@ -1644,8 +1638,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (!sps.isEmpty()) {
             List<StaticArg> places = new ArrayList<StaticArg>();
             for (int i = 0; i < sps.size(); i++) {
-                if (!(sps.get(i).getKind() instanceof com.sun.fortress.nodes.KindType)) return null;
-                places.add(NodeFactory.makeTypeArg(NodeFactory.makeVarType(span, Naming.UP_INDEX + "place" + i)));
+                StaticParam sp = sps.get(i);
+                String place = Naming.UP_INDEX + "place" + i;
+                places.add(sp.getName() instanceof Op
+                           ? NodeFactory.makeOpArg(span, NodeFactory.makeOp(span, place))
+                           : STypesUtil.staticParamToArg(NodeFactory.makeStaticParam(sp,
+                                 NodeFactory.makeId(span, place), sp.getExtendsClause())));
             }
             StaticTypeReplacer byPlace = new StaticTypeReplacer(sps, places);
             t = byPlace.replaceIn(t);
@@ -2969,8 +2967,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id var = vr.getVarId();
         VarCodeGen r = getLocalVarOrNull(var);
 
-        if (r != null)
+        if (r != null) {
+            // A function to the variable's type, as a declaration casts its first value.
+            if (r.fortressType instanceof ArrowType)
+                conditionallyCastParameter(rhs, r.fortressType);
             r.assignValue(this.mv);
+        }
         // All statements need to leave a value on the stack.
         pushVoid();
     }
@@ -3351,8 +3353,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          Option<Block> finallyClause = x.getFinallyClause();
          boolean handles = catchClauses.isSome() || !forbid.isEmpty();
 
+         // The expression's type, at which the block and each clause leave their value (forIf).
+         Type joined = x.getInfo().getExprType().unwrap(null);
+
          mv.visitLabel(l0);
          body.accept(this);
+         castToTypeBelow(body, joined);
          mv.visitLabel(l1);
          if (!handles && finallyClause.isNone()) return;
          mv.visitJumpInsn(GOTO, normal);
@@ -3384,6 +3390,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                      mv.visitMethodInsn(INVOKEVIRTUAL, "com/sun/fortress/compiler/runtimeValues/FException",
                                         "getValue","()Lcom/sun/fortress/compiler/runtimeValues/FValue;");
                      bindAndGenerateClauseBody(name, match, clause.getBody());
+                     castToTypeBelow(clause.getBody(), joined);
                      mv.visitJumpInsn(GOTO, normal);
                      mv.visitLabel(end);
                  }
@@ -3519,6 +3526,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     public void forTypecase(Typecase x) {
         Expr expr = x.getBindExpr();
+        Type selector = exprType(expr);
         expr.accept(this);
         
         Label done = new Label();
@@ -3533,9 +3541,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             mv.visitJumpInsn(GOTO, end);
             mv.visitLabel(next);
             if (c.getName().isSome()) {
-                bindAndGenerateClauseBody(c.getName().unwrap(), typ, c.getBody());
+                bindAndGenerateClauseBody(c.getName().unwrap(), clauseNameType(typ, selector), c.getBody());
             } else if (namesTupleElements(match)) {
-                bindElementsAndGenerateClauseBody((Pattern) match, (TupleType) typ, c.getBody());
+                bindElementsAndGenerateClauseBody((Pattern) match, (TupleType) clauseNameType(typ, selector), c.getBody());
             } else {
                 mv.visitInsn(POP);
                 c.getBody().accept(this);
@@ -3557,6 +3565,28 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          mv.visitLabel(done);
 
 
+    }
+
+    /* The type at which a typecase clause's name is stored, for a clause of type clause over
+     * a selector of type selector: the selector's, where the clause's lies above it, else the
+     * clause's.  The checker gives the name the intersection of the two (typecase.tex, section
+     * "Typecase Expressions"), and where neither lies above the other, castToTypeBelow casts
+     * the name at a use that needs the selector's.  A tuple's, element by element. */
+    private Type clauseNameType(Type clause, Type selector) {
+        if (selector instanceof TraitSelfType) selector = ((TraitSelfType) selector).getNamed();
+        if (clause instanceof TupleType && selector instanceof TupleType) {
+            TupleType ct = (TupleType) clause, st = (TupleType) selector;
+            int n = ct.getElements().size();
+            if (n < 2 || n != st.getElements().size() || ct.getVarargs().isSome() || st.getVarargs().isSome())
+                return clause;
+            List<Type> elements = new ArrayList<Type>(n);
+            for (int i = 0; i < n; i++)
+                elements.add(clauseNameType(ct.getElements().get(i), st.getElements().get(i)));
+            return NodeFactory.makeTupleType(NodeUtil.getSpan(ct), elements);
+        }
+        if (!(selector instanceof VarType || selector instanceof TraitType) || namesOpenedSize(selector))
+            return clause;
+        return typeAnalyzer.lteq(selector, clause) ? selector : clause;
     }
 
     private void bindAndGenerateClauseBody(Id name, Type typ, Block body) {
@@ -5657,7 +5687,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 if (sarg instanceof OpArg) {
                     OpArg op_sarg = (OpArg) sarg;
                     if (op_sarg.getId().getText().equals(theFunction)) {
-                        TypeConsIndex tst_tci = ci.typeConses().get(trait_self_t.getName());
+                        // this component's trait, or an imported api's
+                        TypeConsIndex tst_tci = typeAnalyzer.typeCons(trait_self_t.getName());
                         List<StaticParam> tst_tci_sp = tst_tci.staticParameters();
                         StaticParam sps = tst_tci_sp.get(arg_index);
                         theFunction = sps.getName().getText();
@@ -6065,7 +6096,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 mv.visitInsn(SWAP);
                 // extract i'th member from tuple.
                 mv.visitMethodInsn(INVOKEINTERFACE, rhs_type_desc, InstantiatingClassloader.TUPLE_TYPED_ELT_PFX+(Naming.TUPLE_ORIGIN+i), "()" + Naming.internalToDesc(rhs_element_type_descs[i]));
-                
+                castTupleElement(rhs_type.getElements().get(i), vcg.fortressType);
                 vcg.assignValue(mv);
             }
             // discard tuple from TOS
@@ -6433,8 +6464,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
    		   	String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
    		   	                         : NamingCzar.jvmTypeDesc(paramType, thisApi(), Flatten.Role.FIELD);
    		   	VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName,
-   		   	                                   NamingCzar.jvmTypeDesc(paramType, thisApi(), Flatten.Role.CAST_TARGET));
+   		   	    new VarCodeGen.MutableFieldVar(id, paramType, cnb.className, paramName, thisApi());
    		   	VarCodeGen vcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                paramType,
                cnb.className,
@@ -6488,8 +6518,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          		   String typeDesc = inCell ? NamingCzar.descFortressMutableFValueInternal
          		                            : NamingCzar.jvmTypeDesc(fieldType, thisApi(), Flatten.Role.FIELD);
          		   VarCodeGen.MutableFieldVar cellVcg = !inCell ? null :
-         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName,
-         		                                      NamingCzar.jvmTypeDesc(fieldType, thisApi(), Flatten.Role.CAST_TARGET));
+         		       new VarCodeGen.MutableFieldVar(id, fieldType, cnb.className, fieldName, thisApi());
          		   VarCodeGen fieldVcg = inCell ? cellVcg : new VarCodeGen.FieldVar(id,
                          fieldType,
                          cnb.className,
@@ -6522,7 +6551,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 }
                if (tupleFields != null)
                    initCodeGen.instanceFields.put(
-                       new TupleBindingFields(tupleFields, (TupleType) wholeInit.getInfo().getExprType().unwrap()),
+                       initCodeGen.new TupleBindingFields(tupleFields, (TupleType) wholeInit.getInfo().getExprType().unwrap()),
                        wholeInit);
             }
          }
@@ -8341,8 +8370,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         addStaticVar(
             lv.isMutable()
                 ? new VarCodeGen.MutableStaticBinding(var, ty, classFile,
-                                                      NamingCzar.SINGLETON_FIELD_NAME,
-                                                      NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CLASS))
+                                                      NamingCzar.SINGLETON_FIELD_NAME, thisApi())
                 : new VarCodeGen.StaticBinding(var, ty, classFile,
                                                NamingCzar.SINGLETON_FIELD_NAME,
                                                NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD)));
@@ -8412,8 +8440,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
             if (importedVarIsMutable(id)) {
                 vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
-                                                          NamingCzar.SINGLETON_FIELD_NAME,
-                                                          NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.CAST_TARGET));
+                                                          NamingCzar.SINGLETON_FIELD_NAME, thisApi());
             } else {
                 vcg = new VarCodeGen.StaticBinding(id, lsargs, ty,
                                                    className,
@@ -8815,9 +8842,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             receiverCast = intersectionMethodOwner(x, (IntersectionType) receiverType, method, mt);
             receiverType = receiverCast;
         }
-        /* A type variable, at a call of a generic method: the call goes to the method's
-           owner among the variable's bounds, and the receiver is cast to it. */
-        if (receiverType instanceof VarType && method_sargs.size() > 0) {
+        /* A type variable: the call goes to the method's owner among the variable's
+           bounds, and the receiver is cast to it. */
+        if (receiverType instanceof VarType) {
             receiverCast = typeVariableMethodOwner(x, (VarType) receiverType, method, mt);
             receiverType = receiverCast;
         }
@@ -8932,7 +8959,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     domain_type = NodeFactory.makeTupleType(NodeUtil.getSpan(domain_type), Useful.list(domain_type));
                 } else
                     evalArg(x, domain_type, arg);
-                methodCall(method, (NamedType)receiverType, domain_type, range_type);
+                methodCall(method, (TraitType)receiverType, domain_type, range_type);
             }
         } finally {
             paramCount = savedParamCount;
@@ -9056,6 +9083,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     }
                 
             }
+            // no method is called on a union: a conjunct above it has the method
+            if (at instanceof com.sun.fortress.nodes.UnionType) return receiverType;
             return at;
         }
         return receiverType;
@@ -9106,12 +9135,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * The trait to which a dotted call of a generic method casts a receiver whose static
-     * type is a type variable: the variable's bound that declares or inherits the called
-     * method, the most specific where several do, chosen as intersectionMethodOwner
-     * chooses among the conjuncts of an intersection.  The bounds are those of the kind
-     * environment, a where clause's among them; a bound that is not a trait type is not
-     * a candidate.
+     * The trait to which a dotted call casts a receiver whose static type is a type
+     * variable: the variable's bound that declares or inherits the called method, the most
+     * specific where several do, chosen as intersectionMethodOwner chooses among the
+     * conjuncts of an intersection.  The bounds are those of the kind environment, a where
+     * clause's among them; a bound that is not a trait type is not a candidate, as the
+     * checker finds no method through one (Common.traitTypesCallable).
      */
     private TraitType typeVariableMethodOwner(ASTNode x, VarType v, IdOrOp method,
                                               Option<Type> overloadingType) {
@@ -9450,6 +9479,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 arg.accept(this);
                 int l = arg_tts.size();
                 String owner = NamingCzar.jvmTypeDesc(arg_tt, thisApi(), Flatten.Role.CLASS);
+                // each element goes to the parameter that takes it
+                List<Type> takers = NamingCzar.spreadsTuple(domain_type, Flatten.Role.PARAMETERS) ?
+                    ((TupleType) domain_type).getElements() : arg_tts;
 
                 for (int i = 0; i < l; i++) {
                     Type t = arg_tts.get(i);
@@ -9460,10 +9492,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         mv.visitInsn(DUP);
                         mv.visitMethodInsn(INVOKEINTERFACE, owner, m, "()"+sig);
                         conditionallyCastParameter((Expr)null, t); // can't quite figure out what the type is here.
+                        castTupleElement(t, takers.get(i));
                         mv.visitInsn(SWAP);
                     } else {
                         mv.visitMethodInsn(INVOKEINTERFACE, owner, m, "()"+sig);
                         conditionallyCastParameter((Expr)null, t); // can't quite figure out what the type is here.
+                        castTupleElement(t, takers.get(i));
                     }
                 }
                
@@ -9486,11 +9520,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * The checker reads self, in a trait whose comprises clause lists types
      * and in a trait with a self-type parameter, as also a value of those
      * types (traits.tex, section "Trait Declarations"), so self, or a value
-     * that has its type, may stand where such a type is declared.  The JVM's
-     * verifier knows only the trait's interface, so the value on the stack is
-     * cast where the declared type is a strict subtype of the trait.  A trait
-     * that lists a type at a where-clause variable gets no cast: there the
-     * checker's type names a variable of its own, which no class has.
+     * that has its type, may stand where such a type is declared.  So may a
+     * typecase clause's name at each of the types whose intersection it has
+     * (typecase.tex, section "Typecase Expressions").  The JVM's verifier knows
+     * only the one type at which the value is held, so the value on the stack is
+     * cast to the declared type.
      */
     private void castToTypeBelow(Expr expr, Type declared) {
         // A declaration's self parameter, at a listed type's own declaration
@@ -9499,26 +9533,46 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             declared = ((TraitSelfType) declared).getNamed();
         if (!(declared instanceof TraitType || declared instanceof VarType)) return;
         Option<Type> ot = expr.getInfo().getExprType();
-        if (ot.isNone()) return;
-        Type t = ot.unwrap();
-        if (t instanceof com.sun.fortress.nodes.UnionType) {
-            // A typecase has the union of its arms' types: self's type where each arm has it.
-            Type one = null;
-            for (Type e : ((com.sun.fortress.nodes.UnionType) t).getElements()) {
-                if (e instanceof BottomType) continue;
-                if (one != null && !one.equals(e)) return;
-                one = e;
-            }
-            t = one;
-        }
-        if (!(t instanceof TraitSelfType)) return;
-        TraitSelfType self_t = (TraitSelfType) t;
-        Type apparent = self_t.getNamed();
-        if (self_t.getComprised().isEmpty() || !(apparent instanceof TraitType)) return;
-        if (typeAnalyzer.opensSizes(apparent)) return;
-        if (typeAnalyzer.lteq(apparent, declared) || !typeAnalyzer.lteq(declared, apparent)) return;
+        if (ot.isNone() || !heldAboveDeclared(ot.unwrap(), declared)) return;
         String cast_to = NamingCzar.jvmTypeDesc(declared, thisApi(), Flatten.Role.CAST_TARGET);
         InstantiatingClassloader.generalizedCastTo(mv, cast_to);
+    }
+
+    /*
+     * Whether a value of the type t, which the checker found below declared, can be held at a
+     * type that the JVM's verifier does not take at declared: self, where declared is a strict
+     * subtype of self's trait; an intersection that holds self so, or of which no type lies
+     * below the others, where declared is no interface, at which alone the verifier takes any
+     * value; and a union, a typecase's, which has its arms' types, where one of them is so.
+     * A trait that lists a type at a where-clause variable gets no cast: there the checker's
+     * type names a variable of its own, which no class has.
+     */
+    private boolean heldAboveDeclared(Type t, Type declared) {
+        if (t instanceof com.sun.fortress.nodes.UnionType) {
+            for (Type e : ((com.sun.fortress.nodes.UnionType) t).getElements())
+                if (heldAboveDeclared(e, declared)) return true;
+            return false;
+        }
+        if (t instanceof IntersectionType) {
+            for (Type e : ((IntersectionType) t).getElements())
+                if (e instanceof TraitSelfType && heldAboveDeclared(e, declared)) return true;
+            return sanitizePossibleStupidIntersectionType(t) instanceof IntersectionType &&
+                !namesOpenedSize(declared) && !isInterface(declared);
+        }
+        if (!(t instanceof TraitSelfType)) return false;
+        TraitSelfType self_t = (TraitSelfType) t;
+        Type apparent = self_t.getNamed();
+        if (self_t.getComprised().isEmpty() || !(apparent instanceof TraitType)) return false;
+        if (typeAnalyzer.opensSizes(apparent)) return false;
+        return !typeAnalyzer.lteq(apparent, declared) && typeAnalyzer.lteq(declared, apparent);
+    }
+
+    /* Whether t is a trait that the JVM knows as an interface, not as a class written by hand. */
+    private boolean isInterface(Type t) {
+        return t instanceof TraitType &&
+            typeAnalyzer.typeCons(((TraitType) t).getName()).ast() instanceof TraitDecl &&
+            !NamingCzar.typeIsFortressSpecialType(
+                NamingCzar.jvmTypeDesc(t, thisApi(), Flatten.Role.CAST_TARGET));
     }
 
     private void conditionallyCastParameter(Expr expr, Type domain_type) {
@@ -9553,6 +9607,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             String cast_to = NamingCzar.jvmTypeDesc(domain_type, thisApi(), Flatten.Role.CAST_TARGET);
             InstantiatingClassloader.generalizedCastTo(mv, cast_to);
         }
+    }
+
+    /* Casts an element of a tuple, on the stack at the type from, to the type of the name of a
+       tuple binding or the parameter that takes it, where that is another arrow or tuple type:
+       a function and a tuple implement the interface of their own type alone. */
+    private void castTupleElement(Type from, Type to) {
+        if ((to instanceof ArrowType || to instanceof TupleType) && 0 != NodeComparator.compare(from, to))
+            conditionallyCastParameter(Wrapper.make(from), to);
     }
 
     private void generateHigherOrderCall(Type t) {

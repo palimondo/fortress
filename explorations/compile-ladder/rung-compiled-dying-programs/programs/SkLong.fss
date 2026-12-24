@@ -1,0 +1,77 @@
+component SkLong
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+trait Marked end
+(* uses of a clause's name at the type variable that are not a call's argument nor a result *)
+trait Bx[\T extends Object\]
+  v(): T
+  w(x: T): T
+end
+object BxO[\T extends Object\](v0: T) extends Bx[\T\]
+  v(): T = typecase v0 of
+      n: ZZ32 => n
+      m: Marked => m
+      else => v0
+    end
+  w(x: T): T = typecase x of
+      n: ZZ32 => self.w2(n)
+      else => x
+    end
+  w2(x: T): T = x
+end
+opr OPLUS[\T extends Object\](a: T, b: T): T = a
+opt[\T extends Object\](a: T, b: T): T =
+  typecase a of
+    n: ZZ32 => n OPLUS b
+    else => b
+  end
+tr[\T extends Object\](a: T, b: T): T =
+  typecase a of
+    n: ZZ32 => try n catch e
+        Exception => b
+      end
+    else => b
+  end
+wh[\T extends Object\](a: T, b: T): T = do
+  var r: T := b
+  var i: ZZ32 := 0
+  while i < 3 do
+    r := typecase a of
+        n: ZZ32 => n
+        else => b
+      end
+    i := i + 1
+  end
+  r
+end
+lp[\T extends Object\](a: T, b: T): String =
+  typecase a of
+    n: ZZ32 => do
+      for i <- 0#40 do
+        x: T = n
+      end
+      "l" || n
+    end
+    else => "else"
+  end
+cmp[\T extends Object\](a: T, f: T -> String): String =
+  typecase a of
+    n: ZZ32 => f(n)
+    else => f(a)
+  end
+run(): () = do
+  println(BxO[\Sq\](Sq).v().nm() || BxO[\ZZ32\](3).v().asString)
+  println(BxO[\Sq\](Sq).w(Sq).nm() || BxO[\ZZ32\](3).w(4).asString)
+  println(opt[\Sq\](Sq, Sq).nm() || opt[\ZZ32\](3, 4).asString)
+  println(tr[\Sq\](Sq, Sq).nm() || tr[\ZZ32\](3, 4).asString)
+  println(wh[\Sq\](Sq, Sq).nm() || wh[\ZZ32\](3, 4).asString)
+  println(lp[\Sq\](Sq, Sq) || lp[\ZZ32\](3, 4))
+  println(cmp[\Sq\](Sq, fn (x: Sq): String => x.nm()) || cmp[\ZZ32\](3, fn (x: ZZ32): String => x.asString))
+  println("PASS")
+end
+end

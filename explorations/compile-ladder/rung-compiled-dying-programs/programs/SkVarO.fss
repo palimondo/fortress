@@ -1,0 +1,47 @@
+component SkVarO
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+wide(x: Any): ZZ32 = 8
+wideS(x: Any): Sq = Sq
+over(x: ZZ32): ZZ32 = 1
+over(x: String): ZZ32 = 2
+trip(): (Any -> ZZ32, Sq, Any -> Sq) = (wide, Sq, wideS)
+work(n: ZZ32): ZZ32 = if n < 1 then 1 else work(n - 1) + 1 end
+mkw(n: ZZ32): Any -> ZZ32 = do
+  k = work(n)
+  fn (x: Any): ZZ32 => k
+end
+opt(b: Boolean): Any -> ZZ32 =
+  if b then wide else mkw(2) end
+object H
+  z0: ZZ32 = 1
+  (a: ZZ32 -> ZZ32, s: Shape, c: ZZ32 -> Shape) = trip()
+  var (d: ZZ32 -> ZZ32, e: Shape, f: ZZ32 -> Shape) = trip()
+  go(): String = a(1).asString || s.nm() || c(1).nm() || d(1).asString || e.nm() || f(1).nm()
+  up(): () = do d := fn (x: Any): ZZ32 => 7 end
+end
+object Hg[\T extends Object\](t: T)
+  (a: T -> ZZ32, s: Shape, c: T -> Shape) = trip()
+  go(): String = a(t).asString || s.nm() || c(t).nm()
+end
+run(): () = do
+  (a: ZZ32 -> ZZ32, s: Shape, c: ZZ32 -> Shape) = trip()
+  println(a(1).asString || s.nm() || c(1).nm())
+  println(H.go())
+  H.up()
+  println(H.go())
+  println(Hg[\String\]("x").go())
+  (p: ZZ32 -> ZZ32, q: ZZ32 -> ZZ32) = (mkw(20), mkw(21))
+  println((p(1) + q(1)).asString)
+  var (p1: ZZ32 -> ZZ32, q1: ZZ32 -> ZZ32) = (mkw(20), mkw(21))
+  println((p1(1) + q1(1)).asString)
+  p1 := mkw(5)
+  println((p1(1) + q1(1)).asString)
+  println("PASS")
+end
+end

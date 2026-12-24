@@ -1,0 +1,17 @@
+(* An object that takes the operator of a trait's operator parameter through a trait below it answers it, compiled (Specification/basic/trait-parameters.tex, section "Operator Parameters"). *)
+component XXXOprParamThroughSubtrait
+export Executable
+
+trait Baz[\opr OP\]
+  opr OP(self, y: ZZ32): ZZ32 = y
+end
+trait Mid extends Baz[\OCIRC\] end
+object One extends Mid end
+
+run(): () = do
+  println("REACHED")
+  assert(One OCIRC 5, 5, "One OCIRC 5")
+  println("PASS")
+end
+
+end

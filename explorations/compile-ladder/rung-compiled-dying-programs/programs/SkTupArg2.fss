@@ -1,0 +1,36 @@
+component SkTupArg2
+export Executable
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+wide(x: Any): ZZ32 = 8
+trip(): (ZZ32, Any -> ZZ32, (Sq, Any -> Sq)) = (1, wide, (Sq, fn (x: Any): Sq => Sq))
+f(n: ZZ32, a: ZZ32 -> ZZ32, p: (Shape, ZZ32 -> Shape)): String = do
+  (s, g) = p
+  a(1).asString || n.asString || s.nm() || g(1).nm()
+end
+over(a: ZZ32 -> ZZ32, n: ZZ32): ZZ32 = a(1) + n
+over(a: String, n: ZZ32): ZZ32 = n
+gen[\T\](a: T -> ZZ32, x: T): ZZ32 = a(x)
+gen2[\T\](a: ZZ32 -> T, x: T): ZZ32 = 1
+opr OPLUS(a: ZZ32 -> ZZ32, n: ZZ32): ZZ32 = a(1) + n
+object Hg[\T\](a: T -> ZZ32, x: T)
+  go(): ZZ32 = a(x)
+  m[\U\](b: U -> ZZ32, y: U): ZZ32 = b(y)
+end
+run(): () = do
+  println(f(trip()))
+  q: (Any -> ZZ32, ZZ32) = (wide, 2)
+  println(over(q).asString)
+  println(gen[\ZZ32\](q).asString)
+  println(Hg[\ZZ32\](q).go().asString)
+  println(Hg[\ZZ32\](q).m[\ZZ32\](q).asString)
+  h: (ZZ32 -> ZZ32, ZZ32) -> ZZ32 = fn (a: ZZ32 -> ZZ32, n: ZZ32): ZZ32 => a(n)
+  println(h(q).asString)
+  println(over(if true then q else (wide, 3) end).asString)
+  println("PASS")
+end
+end

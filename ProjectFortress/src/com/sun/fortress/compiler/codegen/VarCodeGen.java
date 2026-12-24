@@ -210,8 +210,8 @@ public abstract class VarCodeGen {
         private final IdOrOp id;
 
         public MutableFieldVar(IdOrOp id, Type fortressType, String owner, String name,
-                               String typeInternalName) {
-            super(id, fortressType, owner, name, typeInternalName);
+                               APIName ifNone) {
+            super(id, fortressType, owner, name, ifNone);
             this.id = id;
         }
 
@@ -314,14 +314,12 @@ public abstract class VarCodeGen {
      */
     public static class MutableStaticBinding extends NeedsType {
 
-        /** Internal name of the variable's declared type, for the cast after
-         *  reading the cell. */
-        private final String typeInternalName;
+        private final APIName ifNone;
 
         public MutableStaticBinding(IdOrOp id, Type fortressType, String owner, String name,
-                                    String typeInternalName) {
+                                    APIName ifNone) {
             super(id, fortressType, owner, name, NamingCzar.descFortressMutableFValueInternal);
-            this.typeInternalName = typeInternalName;
+            this.ifNone = ifNone;
         }
 
         protected void pushCell(CodeGenMethodVisitor mv) {
@@ -330,7 +328,7 @@ public abstract class VarCodeGen {
 
         public void pushValue(CodeGenMethodVisitor mv) {
             emitCellAccess(mv, CellAccess.READ, this::pushCell, CellRoute.ASK);
-            InstantiatingClassloader.generalizedCastTo(mv, typeInternalName);
+            castCellValue(mv, fortressType, ifNone);
         }
 
         public void assignValue(CodeGenMethodVisitor mv) {
@@ -400,8 +398,9 @@ public abstract class VarCodeGen {
 
     }
 
-    /* A cell holds its value as Any: cast it to the variable's type, a tuple to its boxed class,
-       as CodeGen casts a tuple. */
+    /* A cell holds its value as Any, and what writes it has cast the value to the variable's
+       type (CodeGen.conditionallyCastParameter), a function among them to the type's own
+       interface: cast it to that type, a tuple to its boxed class, as CodeGen casts a tuple. */
     static void castCellValue(MethodVisitor mv, Type fortressType, APIName ifNone) {
         if (fortressType instanceof TupleType)
             InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmTypeDesc(fortressType, ifNone, Flatten.Role.CAST_TARGET));
