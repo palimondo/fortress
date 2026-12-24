@@ -26,6 +26,7 @@ import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
 
@@ -372,7 +373,7 @@ public final class Entry {
 
     /** The name of the template's class file, which leaves the static parameters out. */
     public String templateClass() {
-        return templateClass(Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD);
+        return templateClass(CompiledName.TEMPLATE_ARGUMENTS);
     }
 
     /** The name of the template's class at the decoration that names an instance's static arguments. */

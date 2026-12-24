@@ -28,7 +28,9 @@ import com.sun.fortress.nodes.TraitDecl;
 import com.sun.fortress.nodes.TraitObjectDecl;
 import com.sun.fortress.nodes.TraitType;
 import com.sun.fortress.nodes_util.NodeUtil;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
+import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.useful.STypesUtil;
@@ -402,23 +404,11 @@ final class ClassPlanComparison {
     }
 
     private static ClassNode closureClass(String template) {
-        int open = template.indexOf(Naming.LEFT_OXFORD);
-        int close = matching(template, open);
-        String file = template.substring(0, open) + Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD + template.substring(close + 1);
-        byte[] bytes = ManglingClassWriter.classFile(Naming.mangleFortressIdentifier(file), "class");
+        byte[] bytes = ManglingClassWriter.classFile(InstantiatingClassloader.templateName(CompiledName.read(template)), "class");
         if (bytes == null) return null;
         ClassNode c = new ClassNode();
         new ClassReader(bytes).accept(c, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
         return c;
-    }
-
-    private static int matching(String s, int open) {
-        int depth = 0;
-        for (int i = open; i < s.length(); i++) {
-            if (s.charAt(i) == Naming.LEFT_OXFORD_CHAR) depth++;
-            else if (s.charAt(i) == Naming.RIGHT_OXFORD_CHAR && --depth == 0) return i;
-        }
-        return s.length() - 1;
     }
 
     /** The arms of a dispatch, in the order of its tests: a method of the receiver, or the table of a generic declaration's closures. */

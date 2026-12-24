@@ -103,10 +103,7 @@ public abstract class ArrowRTTI extends RTTI {
         /* As the code generator names the type (NamingCzar.makeBoxedIntersectionName). */
         @Override
         public String className() {
-            StringBuilder names = new StringBuilder(Naming.INTERSECTION + Naming.LEFT_OXFORD);
-            for (int i = 0; i < arrows.length; i++)
-                names.append((i == 0 ? "" : Naming.GENERIC_SEPARATOR) + arrows[i].className());
-            return names.append(Naming.RIGHT_OXFORD).toString();
+            return CompiledName.spell(Naming.INTERSECTION, classNames(arrows));
         }
     }
 }

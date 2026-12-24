@@ -933,7 +933,7 @@ members.get(0) + "\n" +
             if (fullname.startsWith(Naming.TUPLE_OX))
                 for (TypeStructure p : staticParameters) plain = plain || !p.containsTypeVariables;
             if (!plain) return false;
-            String tuple = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + staticParameters.length + Naming.RIGHT_OXFORD;
+            String tuple = InstantiatingClassloader.anyTupleName(staticParameters.length);
             mv.visitVarInsn(Opcodes.ASTORE, localIndex);
             mv.visitVarInsn(Opcodes.ALOAD, localIndex);
             mv.visitTypeInsn(Opcodes.INSTANCEOF, tuple);
