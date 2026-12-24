@@ -749,12 +749,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         voidEpilogue();
 
-        mv = cw.visitCGMethod(ACC_PUBLIC, "compute",
+        // The program's root task: BaseTask.compute calls its body.
+        mv = cw.visitCGMethod(ACC_PROTECTED, "body",
                              Naming.voidToVoid, null, null);
          mv.visitCode();
-
-         mv.visitVarInsn(ALOAD, mv.getThis());
-         mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "setTask", "(" + NamingCzar.descFortressBaseTask + ")V");
 
          mv.visitVarInsn(ALOAD, mv.getThis());
          // Call through to static run method in this component.
@@ -6967,9 +6965,11 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
 
 
-    private void generateTaskCompute(String className, Expr x, String result) {
-        mv = cw.visitCGMethod(ACC_PUBLIC + ACC_FINAL,
-                                  "compute", "()V", null, null);
+    /* The body of a task, which BaseTask.compute calls with the task made current:
+       the arm's value goes into the task's field. */
+    private void generateTaskBody(String className, Expr x, String result) {
+        mv = cw.visitCGMethod(ACC_PROTECTED + ACC_FINAL,
+                                  "body", "()V", null, null);
         mv.visitCode();
 
         // Debugging CHF
@@ -6983,12 +6983,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // The task itself is in slot 0: a local of the arm takes a later one.
         mv.reserveSlot0();
-
-        mv.visitVarInsn(ALOAD, mv.getThis());
-        mv.visitMethodInsn(INVOKESTATIC, 
-                           NamingCzar.fortressBaseTask,
-                           "setTask", 
-                           "(" + NamingCzar.descFortressBaseTask + ")V");
 
         // Nothing stays on the operand stack across the arm's body: a try or
         // an atomic block in it branches from a handler, which clears the stack.
@@ -7055,7 +7049,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         cg.generateTaskInit(NamingCzar.fortressBaseTask, init, freeVars);
 
-        cg.generateTaskCompute(className, x, result);
+        cg.generateTaskBody(className, x, result);
         cg.generateTaskTraceName(className);
 
         cg.cw.dumpClass(names.PCNOuter, names.xldata);
