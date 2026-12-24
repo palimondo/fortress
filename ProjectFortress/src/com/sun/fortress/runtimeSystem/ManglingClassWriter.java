@@ -8,7 +8,7 @@
     This distribution may include materials developed by third parties.
 
 ******************************************************************************/
-package com.sun.fortress.compiler.codegen;
+package com.sun.fortress.runtimeSystem;
 
 // This class allows us to wrap ClassWriters.
 // It gives us the ability to turn bytecode debugging on and off.
@@ -27,9 +27,6 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
 
 import com.sun.fortress.repository.ProjectProperties;
-import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
-import com.sun.fortress.runtimeSystem.Instantiater;
-import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Useful;
 
 // Under ASM 3 this class subclassed ClassWriter directly and overrode its
@@ -204,7 +201,7 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /** The class file with its frames computed again, now that the registry knows every class of its jar. */
-    static byte[] recomputeFrames(byte[] bytes) {
+    protected static byte[] recomputeFrames(byte[] bytes) {
         ClassReader cr = new ClassReader(bytes);
         // Not new ClassWriter(cr, ...), which copies an unchanged method as it is, frames and all.
         FortressClassWriter w = new FortressClassWriter(ClassWriter.COMPUTE_FRAMES);
@@ -214,16 +211,16 @@ public class ManglingClassWriter extends ClassVisitor {
     }
 
     /** A class file or translation of the jar being written, which the registry reads until the jar closes. */
-    static void notePending(String file, byte[] bytes) {
+    protected static void notePending(String file, byte[] bytes) {
         PENDING.put(file, bytes);
     }
 
-    static void forgetPending(String file) {
+    protected static void forgetPending(String file) {
         PENDING.remove(file);
     }
 
     /** A jar starts: of the other components' classes, the registry knows what their jars hold now. */
-    static void startJar() {
+    protected static void startJar() {
         PENDING.clear();   // also the files of a compile that stopped before its jar closed
         WRITTEN.clear();
         READ.clear();

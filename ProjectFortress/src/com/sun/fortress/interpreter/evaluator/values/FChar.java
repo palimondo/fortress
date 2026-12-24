@@ -11,7 +11,7 @@
 
 package com.sun.fortress.interpreter.evaluator.values;
 
-import com.sun.fortress.nodes_util.Unprinter;
+import com.sun.fortress.useful.Useful;
 
 public class FChar extends FNativeObject {
     private static volatile NativeConstructor con;
@@ -102,7 +102,7 @@ public class FChar extends FNativeObject {
     }
 
     public String toString() {
-        return "'" + Unprinter.enQuote(getString()) + "'";
+        return "'" + Useful.enQuote(getString()) + "'";
     }
 
     public boolean seqv(FValue v) {

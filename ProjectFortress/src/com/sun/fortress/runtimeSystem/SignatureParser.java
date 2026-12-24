@@ -8,9 +8,7 @@
     This distribution may include materials developed by third parties.
 
 ******************************************************************************/
-package com.sun.fortress.compiler.nativeInterface;
-
-import com.sun.fortress.runtimeSystem.Naming;
+package com.sun.fortress.runtimeSystem;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -173,7 +171,7 @@ public class SignatureParser implements Opcodes {
     public List<String> getJVMArguments() { return Collections.unmodifiableList(arguments);}
     public String getJVMResult() {return result;}
   
-    String getSignature() {
+    public String getSignature() {
         return signature;
     }
 

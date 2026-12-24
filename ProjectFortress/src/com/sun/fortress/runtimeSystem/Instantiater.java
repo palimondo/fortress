@@ -28,11 +28,11 @@ public class Instantiater extends ClassVisitor {
     final InstantiationMap types;
     final InstantiationMap oprs;
     final String instanceName;
-    final InstantiatingClassloader icl;
+    final Stamping.ClassFiles icl;
     int access_flags;
 
     public Instantiater(ClassVisitor cv, Map<String, String> xlation,
-            Map<String, String> opr_xlation, String instanceName, InstantiatingClassloader icl) {
+            Map<String, String> opr_xlation, String instanceName, Stamping.ClassFiles icl) {
         super(Opcodes.ASM9, cv);
         this.types = new InstantiationMap(xlation);
         this.oprs = new InstantiationMap(opr_xlation);

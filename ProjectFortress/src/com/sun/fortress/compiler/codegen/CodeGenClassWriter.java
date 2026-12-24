@@ -28,6 +28,8 @@ import org.objectweb.asm.util.*;
 
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
+import com.sun.fortress.runtimeSystem.ManglingClassWriter;
+import com.sun.fortress.runtimeSystem.ManglingMethodVisitor;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
 import com.sun.fortress.useful.Pair;
