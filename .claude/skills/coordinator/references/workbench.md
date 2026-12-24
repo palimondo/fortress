@@ -63,12 +63,12 @@ A script makes a fifth one, which is on trial:
 
 - `entries`: each place at which the curator or the coordinator names an entry of the record. The line gives its range of characters and the entry in today's form. "row 307" counts as R-307, "P86" as P-86, "review-queue item 326" as Q-326. It also holds PLAN's items and phases, climb batches, and rungs that are named with their batch. Where the words do not tell which list a number belongs to, the line says so. `workbench.py --named P-58` prints all that the curator or the coordinator said about an entry, in order. It also gives the commands that print its text of that time and its history.
 
-Readers made the other two permanent ones. These cover only the talk that readers have read, and the step after the backup adds nothing to them:
+Readers made the other two permanent ones:
 
-- `annotations`: a line for each message of the curator and the coordinator, with its points. A point is a stretch of the message that does one thing: it asks, orders, agrees, rejects or promises, for example. For each point, the line gives what it does, what it goes back to, its subject and its topic. `annotations/topics.json` groups the topics. `reading-blocks/SCHEME.md`, beside `DESIGN.md`, says what each value means.
-- `glosses`: a line for each message, with a reader's sentence on each of its points. It helps where a point's own words say too little.
+- `annotations`: the points of each message, which are its stretches that each do one thing, such as ask or promise, with what each goes back to and its topic.
+- `glosses`: a reader's sentence on each point.
 
-Their programs are in `annotate/`, beside `workbench.py`. `marks.py` asks both lenses, and needs no model. Its head lists more questions than these three:
+`annotate/marks.py` asks both:
 
 - `--owed`: what you still owe the curator, by matters, and what waits for the curator.
 - `--yes`: each yes of the curator, the text that it answers, and what became of each offer.
@@ -76,9 +76,9 @@ Their programs are in `annotate/`, beside `workbench.py`. `marks.py` asks both l
 
 The answers leave out all talk that no reader has marked, the newest included. For that talk, search the conversation.
 
-Only a commit or the curator's own word closes a line of `--owed`. Your own "done" does not. What you answered in chat stays on the list, marked as answered, until the curator says that it will do. When a commit settles a line, put the line `Closes: ID.n` into the commit message, with the point's ID as the list prints it. A later commit can name a point that an earlier one settled. The list reads `origin/main`, so the line closes after the push.
+Only two things close a line of `--owed`: the curator's own word, or a commit with the line `Closes: ID.n` in its message. `ID.n` is the point's ID, as the list prints it.
 
-`annotate.py ARGS.json` has readers mark more of the talk, and stores each part of its plan once it is read. Its head describes `ARGS.json`. A run spends a model's tokens, so it waits for the curator's go, as a study's long run does. With `--store`, it only stores what a run has read. You can repeat that safely.
+`annotate/annotate.py` has readers mark more of the talk. Each run waits for the curator's go. Before you run, change or test these programs, read `annotate/README.md`. It explains the rest.
 
 To add a script lens, follow the four steps in `DESIGN.md`, "Stage 2: the lenses". It starts on trial like any other: once its folder is there, the backup's step appends to it after each turn, and git ignores it until its line stands in `.gitignore`. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
 
