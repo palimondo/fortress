@@ -1,0 +1,3 @@
+# Local files of scripts/backup.sh (lock, request flag, copier state, log): never committed.
+/.backup.*
+__pycache__/
