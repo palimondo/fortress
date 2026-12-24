@@ -1,63 +1,62 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. written whole by the coordinator at 16:31 UTC on 2026-12-24, before the compaction that the curator ordered as he left for Christmas evening. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a clear, a stop or a lost container; what waits on the curator; and what the session is to do next. Written whole by the coordinator at 22:05 UTC on 2026-12-24, before the compaction that the curator proposed ("I worry we'll loose out alignment in the execution"). -->
 
 # Boot note
 
-**State at 16:31 UTC on 2026-12-24** (17:31 his time), context 615K. `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`.
+**State at 22:05 UTC on 2026-12-24** (23:05 his time), context 653K. `<scratchpad>` is `/tmp/claude-0/s/942566632896/scratchpad`. Everything that happened is noted line by line in `<scratchpad>/batch45/checkins.txt`: read its last fifteen lines first.
 
-## He is away, with his family, and trusts the session to go on
+The curator is here this evening, writing between other things. They read turn by turn and ask about details; each such question today found something ("the devil is in the details and asking questions pays off. Trust but verify"). Answer from the data, not from the plan: count, show a real line, then say it short.
 
-His words, 16:2x UTC: "I now really need to go and have Christmas with my family. Do you have enough to run on your own? I think you should write things down because you are at 611k tokens. You see that I haven't finished the recovery from the wall of text spiral. I just have to trust you. So please write down everything you need and I'll [compact] you and you carry on from there. And yes, you can run whatever pilots you need before you do the big run. Make sure you are doing the right job first. Have it also be reviewed by Fable. That's a standing order for large, expensive runs."
+## The main thread: the annotations of our conversation
 
-So, without him:
-- **Pilots of the index: yes, whatever is needed.** The big run (the whole conversation marked) after them and after a Fable review. At most 20M tokens, the figure that he had when he gave the go.
-- **Standing order: every large, expensive run is reviewed by Fable before it starts,** from his words, on whether it is the right job. (To the skill writer: `after-run2.md`, item 31.)
-- **Climb batch 45: a standing go** for its runs (15:22 UTC).
-- Send nothing but: a hold, a run that ended with its result, work that waits on his go. No running commentary.
+**The name.** "The annotations", never "index": INDEX is the record's list of notes (his word, 20:20 UTC). A single one is a mark; each kind of file is a lens of the workbench.
 
-**When he comes back:** he was reading back turn by turn and hadn't finished; the points are on the held list. He takes up quotes in his own order. Hold, answer short, one subject in a message. Don't greet him with a wall of results.
+**What it is for, in his words:** "when we annotate the conversations, then we should be able to build tools, mechanical scripts, that extract relevant parts from the transcript to always build new contexts for reasoning for agents". Scripts cut, an agent only thinks. The nineteen questions and the values are on the page [Questions and annotations](https://claude.ai/artifact/DtYzewari4VccQuUNozwxb); his word on it at 20:51: "It looks very good."
 
-## The main thread: the index over our conversation
+**The form, agreed with him point by point tonight; it is final:**
+- One annotation file for each part of the conversation (compaction to compaction), beside the conversation; one line for a message, its ID once, its points in an array.
+- A point: `n` (its number, given by a script, unique in the message, never given again; points can be added later, so no place as number), `at` (the range of characters; the words are not stored), `act`, further values, `to` and the other pointers as `message.n`, `subject`, `topic` in words ("Those numbers, that's going too far", on topics as numbers). Empty fields are left out.
+- `says`, the reader's sentence, is a **gloss**: in a small file of its own, a line for a message, `[n, "sentence"]`. A script fetches it only where the words alone say too little.
+- The model quotes the words and names the line; the script finds the range, refuses words that don't stand there, and gives ID and `n`.
+- The passes: read (middle model, stretches of 38,000 characters with up to 12,000 before them to read only), cut, extras, claims, again (repetitions, over the points, within one part), topics. Changes of the form are made by script; nothing that is annotated is read again unless the reader's instruction changes.
+- **His rule for what is owed:** "A line stays open until a commit or your own word closes it." The coordinator's "done" closes nothing. A commit closes with a line `Closes: ID.n`.
 
-Everything is in `<scratchpad>/two-studies-on-blocks.md`, his words with each step; a copy as of now in `process-engineering/workbench/evidence/index-2026-12-24/PLAN-OF-THE-INDEX.md`. Read it whole before any step. In short:
+**What runs, by itself:**
+1. **The older talk is being annotated,** back to August, parts 8 to 17, until about 00:30 UTC. Background Bash `biwu91qlh`, two-hour limit: it is killed at about 00:01 UTC and goes on with the same command: `cd /home/user/fortress-reading/explorations/coordinator/process-engineering/workbench/reading-blocks && python3 newest.py <scratchpad>/older.json >> <scratchpad>/newest-third/run.log 2>&1` (in the background, timeout 7200000). The newest third (15 November to 24 December) is done.
+2. **Storing it, his yes of 22:01 UTC:** "annotation next to as a lens on conversation should join the transcript branch as something that's being automatically backed up during our push of transcripts." Agent `a4a59c78d32fd364c` (branch `wip/index-scripts`, worktree `/home/user/fortress-index-scripts`) joins, stores, wires the backup and moves the programs to the workbench's scripts. The marks lie only in the scratchpad until then.
+3. **A lens for the record's entries, by script,** his idea of 21:58: every place where we name F-, P-, R-, a review-queue item, also in the old forms ("row 307"). Agent `a8b67d7bcbc972c10`, `wip/entries-lens`.
 
-- **What it is, in his words:** "we are trying to build a semantic index using the workers by annotating the conversation and its points with a standard vocabulary that you can query using scripts and then get back relevant parts." Scripts then build the context for an agent that only thinks: `context.py` (cases), `episode.py` (an episode as the order of its moves), `questions.py`, all beside the plan. No study searches the talk.
-- **The tokens go into the marks that no script can make; interventions and studies come later** ("That's not time critical").
-- **The four uses, later:** corrections, decisions (his way of working, recovered from whole episodes; first find `WAY.md`: nine moves, no fixed order, thin), agreements ("aligned in the chat, falls apart when built", with the fullness of the context), owed (the inventory check as a query; he confirmed its reading). And his spiral (how far back he quotes).
-- **Six layers so far,** the last three with his yes, "and probably more": points with kinds, ties, episodes with free subjects; whether a message got across, how the coordinator knows what it states, names really explained.
+No pilot, prototype or trial is running any more.
 
-**The order of the steps,** each by workers, none by the coordinator itself:
-1. **Requirements: done,** 18 queries, `<scratchpad>/index-requirements.md` (copy beside the plan's); the text for him to hear is the result of run `wf_9c1e911a-38e`. He was told that he sees them before anybody makes the vocabulary, and left before. So it waits for his return, with its one question: by "the requirements for the job", did he mean what he wants to be able to ask, or what each reader has to find and mark, and how reliably?
-   **Steps 1 and 2 go on by themselves since 16:31 UTC:** workflow `the-vocabulary-of-the-index`: Fable 5.1 holds the queries against his words in his place, an Opus worker makes SCHEME.md and PILOT-PLAN.md on `wip/reading`, two critics attack them, one worker mends. Its run ID: `<scratchpad>/batch45/checkins.txt`.
-2. **The scheme:** one Opus worker, from the queries back. A field stays only if a query needs it. Names and definitions from the standards' own texts in `<scratchpad>/vocab/` (ISO 24617-2, chapter and draft of 2019; Graesser and Person 1994; IBIS; questions-options-criteria), our own names only where none has one, marked as ours. Several functions for one passage, one in each dimension ("multiple tags"). It starts from the mended reader on `wip/reading` (`c1d7c5e6a2`: READING.md, TRIAL.md, reader.py). Beside that, the marks need: one question for each mark; the range holds the whole wording; a rule for "about the way of working".
-3. **The pilot,** on one and the same text for all, compared **by list price, not raw tokens** (his rule): big pieces against one turn at a time and sizes between; Haiku medium, Sonnet low and medium, Opus low; the same question asked twice of one model; Haiku with a checker; every layer; two different readers for the agreement on each new label. A part of September too. Known so far, by price with Sonnet medium on big pieces as 1 (83 % of the known points): Opus low 2 (93 %), Sonnet with two questions 2.3 (91 %); one turn at a time, on other points: Haiku medium 0.2 (93 %, half the turns), Sonnet low 1.9 (95 %), Opus low 3.8 (99 %). Ties need Sonnet at least: Haiku closed open points (40 to 187 wrong ties against 2).
-4. **Fable 5.1 reviews the whole** (requirements, scheme, pilot, the run's script and cost) from his words: is it the right job? As a Workflow agent, `claude-fable-5-1`.
-5. **The big run,** marks only, heavily parallel (about 15 sessions at once carry, 165 MB each, beside the batch's builds: look at the memory first), newest first, with a hard stop at 20M: from `<scratchpad>/one-reading-parallel-2.js` and `reading-budget.py`, rewritten to the scheme and the pilot's choice; its stages for studies wait. New lenses stay on trial (git-ignored) until he makes them permanent.
-6. Then the marking of each new turn in the background (his idea; Sonnet low, about 2 cents a turn), as a proposal to him, not switched on.
+**Then, in this order:**
+1. When the older talk is read: the join over all of it (`annotations.py --join`, in the worker's PILOT.md), stored in the backup; `wip/reading` fast-forwards to `wip/index-scripts`.
+2. **A pass that joins points across compactions, by topic:** all points of one topic from August to now, in order: this repeats that, this replaced that, this broke what we had agreed, this episode carries on that one. Try it on one topic first. (His question of 21:47; told him that it isn't built.)
+3. **The studies on top.** Tried at 20:55 on 15 to 24 December, scripts' cuts only, each judged: the mistakes, 56 of 67 known and 88 new; what we agreed and what became of it, 13 of 24 and 11 new; how he works, eight of nine moves, no episode whole. Texts, contexts and scripts: `<scratchpad>/studies-trial/`. Nearly all misses were the scripts': no one-line cuts of evidence, admissions whole, the coordinator's promises and decisions count as agreements, a no to a question is kept, faults joined by message. First mend that, then run each study over the whole conversation.
+4. Annotating each new turn in the background by a cheap model (his idea): a proposal, not decided.
 
-## What runs
+**What the studies say about the coordinator's conduct** (told him): for 10 of 12 kinds of mistakes a rule or his word stood already; agreements are lost when the coordinator writes the next text from the chat: the reason drops out, one remark becomes a rule, and often the agreeing reply already held the departure, unmarked. So with each brief or plan: write from his messages, and say what is added and what is left out.
 
-- **Climb batch 45, run 1 of 2,** `wf_07d73956-493`, task `wm5v1u1k5`, launched 16:14 UTC, thirteen rungs on four lanes, estimate 16M tokens and ten hours. Check-in file `<scratchpad>/batch45/checkins.txt`, notes `batch45/notes.md` beside it. Resume, if it stopped: the same script with `resumeFromRunId` and args base `4b11603bae6703ddac9afdf65a2d5bc0f7fd4105`, baseBuild `/home/user/fortress-base45`. From its gather to its push nobody changes the main tree. Then run 2: E and J, the probe session's finished patches (`explorations/compile-ladder/plan-45/manifest/take-probe.sh`), K as filler; P waits for his word on P-58 (notes).
-- **The record's landing** for climb batches 43, 44 and 44b, `wf_247ff986-ebd`, launched 16:01, args batch 44b, base a45ec22ded, landing 8e093244db. It writes FACTS, POSITIONS, PLAN, the review queue and `fortress-repo`: write none of them meanwhile. The sessions `fortress-landing-44b-…` are its writers.
-- **The workbench: done,** `16ff6bf6e4` on `main`, 17:01 UTC: the step after the backup only appends, pages are no longer stored (`workbench.py --page ID`), `files` without program calls and doubled times. The real base is over (`63c4faba6b`). To see once: lines appended to the conversation, in `.backup.workbench.log`.
-- **The probe session** (`git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md`): works through its list by itself.
-- Check-ins: 16:35, 17:20, 18:05, 18:50 UTC (IDs in the check-in file); arm more, 45 minutes apart, for the batch's length. The last process stop was at 15:39 UTC; the next may come at about 04:40.
+## The skills as principles
 
-## After the record's landing
+His ask of 19:07 UTC: a workflow that rewrites skills to a principle form and tests it, "But I need you first to demonstrate you understand the goal." Shown at 19:09, with the workflow on the skill-creator's practices; he has not answered yet whether that is the goal. Draft with his words by ID: `process-engineering/workbench/evidence/index-2026-12-24/SKILLS-AS-PRINCIPLES.md` (working copy `<scratchpad>/skills-as-principles.md`). Don't start before his word. Test cases can come from the 400 judged mistakes; the good moments are still to be found.
 
-1. The skill writer's one task: `<scratchpad>/batch44/after-run2.md`, items 16, 26, 28, 29, 31. The first three rules of 16 wait for his yes to the words. Then both pages.
-2. A review-queue item on P-58 (batch45/notes.md). For him, when he is back: microGPT under walk took 151 s at the last landing, over his 120.
-3. `probe/names` is in the batch (rung N); its record corrections with it.
+## What else runs
 
-## What went wrong today, so that it doesn't go on
+- **Climb batch 45, run 1 of 2,** `wf_07d73956-493`, task `wm5v1u1k5`, thirteen rungs, all workers done but the skeptics (V, U, T, L at 22:04), then gather, gate, landing; until about 03:00 UTC. Resume, if it stopped, with `resumeFromRunId` and args base `4b11603bae6703ddac9afdf65a2d5bc0f7fd4105`, baseBuild `/home/user/fortress-base45`. **From its gather to its push nobody changes the main tree, this note included.** Disk: 13 GB free, look at it before the gate.
+- **Run 2 after it:** E (`probe/entry`), J (`probe/tree-check`), P (`probe/native-node`), all three ready to merge, K as filler. P has his yes (`dbabb27fb9`); told him that a program's own binding to a Java method of another number type is then refused. Before run 2: four rules for the role files (PLAN, "Script, workflow and tool changes"), and `after-run2.md` items 36 and 37 in `<scratchpad>/batch44/`.
+- After run 1's landing: `references/batch.md`, "The landing": decisions in one line each, one Opus review, record landing.
+- **The probe session** (`git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md`) works through its list by itself.
+- Check-ins armed: 22:35, 23:20, 00:05, 00:50, 01:35, 02:20 UTC. Next process stop perhaps about 04:40.
 
-- **237K of context in 47 minutes, 5K of it his words.** I read plans, reviews and papers myself and passed the hook with "the curator waits" in 15 of 23 turns. He expects clones: answer first from what I know, a clone brings the rest; everything of the batch goes to clones; the coordinator makes the launch only.
-- **Aligned in the chat, fallen apart in the plan:** lenses that repeated the marks, studies as workers that search; both found by him or by a critic, not by Fable. Hold a plan against his words before showing it.
-- Names coined by a worker passed on as if they were a standard. Say what is ours.
-- Costs: name them by price, and say when a figure changes (the batch: 16M, not the 10M named; told him).
+## With him, not to be pressed
 
-## Machine, pages, push
+- The goal of the skills workflow (above). Drafts 247 to 249 on the page of skill drafts. Review-queue items 717 and 718.
+- The held list, its first lines: reports of the landing of climb batches 43 to 44b, and what stands against the letter of P-211.
+- His reading back of the day; item 711; P-194's back-references; the hook on the context's size. He prefers a `/clear` to a compaction once nothing of this session runs.
 
-- Disk 21 GB free. Backup `push=ok` 16:29 UTC. Model Opus 5.6, effort `xhigh`. Budget: 54 % at 15:10 UTC; resets Friday 12-25, 10:00 UTC.
-- Pages: skill drafts, version 83, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, version 51, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm ; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; inventory https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k ; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q , to be published again for its moved links.
+## Budget, machine, pages, push
+
+- Budget: 64 % of the week at 18:52 UTC, reset on 12-25 at 10:00 UTC, double usage until January 4. "Our goal is to spend it all on valuable work." No price caps of the coordinator's own ("Why a price cap?"). By list price one per cent buys about 2 times what it did before the offer. The whole of the annotations takes 3 to 5 %.
+- Workflows: eight agents at once in each, 24 in three side by side, no visible memory. Agents that build or run programs: four at most in all.
+- Backup `push=ok` 22:02 UTC. Model Opus 5.6.
+- Pages: skill drafts, version 85, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, version 53, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm ; revival, version 64, https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; inventory https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k ; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q .
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
-- With him, not to be pressed: item 711 (a computed constant at a program's own number type), P-194's back-references, the hook on the context's size, the review queue, the drafts of skill rules, the four points on the workbench not talked through. He prefers a `/clear` to a compaction, once nothing of this session runs.
