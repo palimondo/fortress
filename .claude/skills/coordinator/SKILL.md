@@ -286,7 +286,7 @@ To read FACTS whole is to read every entry's opening, as step 1 does. Never read
 **The transcript backup.** Check it at every boot and after every VM restart, since the backup fails with no message:
 
 - If the backup's worktree, `/home/user/fortress-transcripts-blinded`, is missing or not on its branch `transcripts-blinded`, re-arm the backup before the rest of the boot (the `cloud-container` skill, `references/container-loss.md`, "Re-arming the backup").
-- Otherwise, read the last line of its `.backup.log`. If the line says `push=failed`, or its time is older than the machine's last start (`uptime -s`), run `scripts/backup.sh --run` in the worktree by hand, and read the new last line. A sound line ends `push=ok`.
+- Otherwise, read the last line of its `.backup.log`. If the line says `push=failed` or `push=left`, or its time is older than the machine's last start (`uptime -s`), run `scripts/backup.sh --run` in the worktree by hand, and read the new last line. A sound line ends `push=ok`.
 - Re-arm only a worktree that is missing or broken. A snapshot, the backup's commit of the transcripts, older than the last restart is normal at the first boot after it: the backup runs only at a turn's end.
 
 - Read nothing that the boot does not name. List no directory, and bound every command's output.

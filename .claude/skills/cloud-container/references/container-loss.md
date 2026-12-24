@@ -33,7 +33,7 @@ Sessions created from `blinded-fable` back up to `transcripts-blinded`. `transcr
 
 ## Reading another session's transcript
 
-For what the curator and a coordinating session said and did, run `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`. It joins the live transcripts and both backup branches, and names who wrote each message. `--help` prints every call. `--raw ID --next N` prints raw records, also what a tool printed. In a new container, first fetch the two branches, with the first command below. Read the raw files as follows only for what the script does not give.
+In a new container, first fetch the two backup branches, with the first command below. For what the curator, a coordinating session or its workers said and did, run `/home/user/fortress/.claude/skills/coordinator/scripts/workbench.py`. It joins the live transcripts and both branches, and names who wrote each message. `--help` prints every call, also the one for the raw records and what a tool printed. Read the raw files as follows only for what the script does not give.
 
 Any session reads another's from the backup branches, with no switch or clone. `<b>` is `transcripts` or `transcripts-blinded`:
 

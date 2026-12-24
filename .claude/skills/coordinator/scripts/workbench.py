@@ -11,10 +11,11 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
 
   workbench.py --at 16e74bff now             the state at each: how full the context was, the model and the effort, and since
                                              the context opened: the tokens spent (input and written), messages, turns
-  workbench.py --sum 2026-12-22 --by tool    sums: also --by model, context, day or worker, or none of them. Tokens: input,
+  workbench.py --sum 2026-12-22 --by tool    sums of the coordinator's own work: also --by model, context or day, or none of
+                                             them; --by worker: of its workers, by their kind and model. Tokens: input,
                                              written, cached, output. Of calls: the characters of their results, the tokens
                                              that these added to the context (measured for each answer, shared out by
-                                             length), and their time
+                                             length), and the time that the calls took
   workbench.py --hand 16e74bff --grep POSITIONS          what stood in that context by then: read, loaded, searched, given
   workbench.py --rows 2026-12-22T08:01       the rows of the base, one JSON object a line, for a query of your own
   workbench.py --workers 2026-12-22          a row for each worker that ran then, whenever it started, with the

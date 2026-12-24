@@ -43,6 +43,7 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 
 ## references/batch.md
 
+- "While it runs", the first bullet, `run-status.sh`, 2026-12-24: the script existed, and no part named it. The curator, 08:53 UTC ("references/analysis.md", below).
 - The standing go: P-121. The workflow in scope: P-135. The yardstick: P-122. Weighing each rule: P-114.
 - The base built once and seeded worktrees: P-104. The mission briefing: P-109. The skeptic: P-104, P-102's clause. The judge: P-118. No comparison and no baseline: P-103's clause.
 - The checker count and the distance: P-39 (cited), P-110, F-53's clause, F-111's clause, P-134. Masked differences and respelled lines: P-123's clause.
@@ -69,6 +70,8 @@ The skill was written from scratch on 2026-10-13 by the skill writer, from the w
 ## references/analysis.md
 
 - "Finding out what happened", the script `workbench.py`, and `references/delegating.md`, "What a brief holds", its bullet on it, 2026-12-24: a new rule. The curator in chat, 2026-12-24, 08:53 UTC: "these scripts weren't documented, they need to go to skills, as a script part of the skill"; 09:22: "a process engineering workbench, a substrate that our studies for process improvement can quickly work from without reinventing ad hoc the same thing". 59 scripts of the tree read transcripts, and no skill named one (`explorations/coordinator/process-engineering/workbench/`). The test's reason: since 2026-12-15 `curator-profile/show.py` missed 477 of 498 typed messages, because the order of a record's keys had changed.
+- "Measuring", the first bullet on `workbench.py`, `turn-spend.py` and `transcript-study/`, 2026-12-24: scripts that no part named, by the same words of the curator's.
+- `SKILL.md`, "The boot", `push=left`, 2026-12-24: `cloud-container`'s `references/sources.md`, `hooks.md`; settled by the coordinator.
 - F-189, F-190, F-212; P-31; P-128's index clause; HELD 48 (10:20), 78 (2026-10-12 15:53), 129 to 134 (2026-09-27); `spend.py`'s and `journal-text.py`'s headers.
 
 ## Changes of 2026-10-13, step 10

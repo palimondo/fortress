@@ -99,7 +99,7 @@ Until the switch-over lands, the gate of every batch reports the checker count a
 
 ## While it runs
 
-- At a boot, read the batch record's sections for the curator, the run's journal (`references/delegating.md`) at the run ID in the check-in file (below), and the times of its agents' transcripts in the session's `subagents/workflows/<run>/`.
+- At a boot, read the batch record's sections for the curator. Then run `explorations/coordinator/tools/run-status.sh <run> --long`, with the run's ID from the check-in file (below). For each agent of the run, it prints the start of its result, or how many seconds ago the agent last wrote. The whole results are in the run's journal (`references/delegating.md`). At a check-in, run it without `--long`: it prints two lines.
 - The rungs work in their own worktrees. From the gather on, the batch works in the main tree. At its first start, the gather stops if that tree holds a change, untracked files under `explorations/` excepted. Until then, commit there as usual, by named paths, and push at once from there. From the gather's start until the batch's push, change nothing there, the boot note included. In that time, push `main` from no tree: the landing stage pushes it. A compaction ask waits for the push.
 - Before the launch, name the check-in file in the boot note: `<scratchpad>/batch<N>/checkins.txt`, where `<N>` is the batch's number. After the launch, write the run's ID and each armed check-in's ID in that file. If the scratchpad loses a check-in's ID, find the check-in again with `list_triggers`.
 - Workers push to their own `wip/` branches as they go. A branch holds only what `main` is to hold (`fortress-repo`, its committing part).
