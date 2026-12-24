@@ -25,7 +25,7 @@ Text = collections.namedtuple('Text', 'ts who text part')
 
 class Marks:
     """As much of marks.Marks as the program asks for."""
-    since = ''
+    since, to = '', '9'
 
     def __init__(self):
         self.text, self.points, self.came, self.by = {}, {}, collections.defaultdict(list), collections.defaultdict(list)

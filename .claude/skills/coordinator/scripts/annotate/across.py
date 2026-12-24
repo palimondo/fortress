@@ -5,7 +5,8 @@ in the order in which they were said, never the talk, and says which later point
 was not kept, or finishes it.
 
   across.py ARGS.json --with small=NAME middle=NAME large=NAME      which models these are; once, it is kept in OUT
-  across.py ARGS.json --matters                   puts the narrow topics together into matters, OUT/matters.json; one session
+  across.py ARGS.json --matters                   puts the narrow topics together into matters, OUT/matters.json; one session. Later it puts
+                                                  only the new topics to them
   across.py ARGS.json --plan                      the matters, first those that hold most of the curator's complaints and rules, with their
                                                   points, the price up to each, and how much of the complaints and rules they hold together
   across.py ARGS.json --read READING [MATTER...]  reads these matters, by the reading's settings; a number takes so many from the top of the
@@ -18,11 +19,12 @@ was not kept, or finishes it.
   across.py ARGS.json --show READING MATTER steps      the way of the matter in order of time
 
 ARGS: {"out": the run's folder, outside the repository, "tag": the marks that are read, none for the lens of the workbench, "lanes": 6,
-       "from": "2026-10-21T23:00", where nothing older is to be read,
+       "from": "2026-10-21T23:00", where nothing older is to be read, "to": where nothing newer is,
        "dollars": what 1,000 points cost, for the plan, "points": how many a matter may hold,
        "matters": {NAME: {"topics": [narrow topics]} or {"joins": [matters]}} beside those of OUT/matters.json,
        "readings": {NAME: {"reader": "middle", "effort": "medium", "sees": "gloss" or "words" or "both", "own": points in one question or 0 for
-       the whole matter, "all": true for the coordinator's bare statements too}}}
+       the whole matter, "all": true for the coordinator's bare statements too, "goes on": true, so that a matter that was read is
+       asked about its new points alone}}}
 
 An answer's line: [number, "restates" or "replaces" or "unkept" or "done", [earlier numbers]]; ["S", [numbers]], what holds at the end; ["O",
 [numbers]], what was agreed and never came to be; ["Z"].
@@ -52,6 +54,10 @@ W = B.W
 TIES = ('restates', 'replaces', 'unkept', 'done')
 ENOUGH = 5              # of the weight of a matter's own words, for a point whose topic is another
 
+KNOWN = '''
+These matters are there already, each with its topics. Put a topic under one or more of them wherever the test holds, with the name in the very same words, and make a new matter only where none fits. Give a line only for a matter that gets a topic from the list above.
+%s
+'''
 MATTERS = '''Below stand the topics of a long conversation between two people who revive a programming language, one a line: its number, the wide topic, the narrow one, how many points of the talk it holds, and what was said under it once or twice. ''' + I.WHO + '''
 
 %s
@@ -89,9 +95,9 @@ def load(file):
 
 
 def marked(a):
-    """The marks, from the day on that ARGS names, if it does."""
+    """The marks, from the day on that ARGS names, and up to another, if it does."""
     M = Marks(a['tag'])
-    M.since = a.get('from', '')
+    M.since, M.to = a.get('from', ''), a.get('to', '9')
     return M
 
 
@@ -104,7 +110,7 @@ def sessions(a, name, most=64000):
 def bears(M, p, everything=False):
     """Whether a point can be said again, replaced, broken or finished, or do so. The coordinator's explanations cannot, nor its small steps
     between two calls."""
-    if p.get('made') or p['act'] == 'none' or M.ts(p) < M.since:
+    if p.get('made') or p['act'] == 'none' or not M.since <= M.ts(p) < M.to:
         return False
     if everything or M.who(p['id']) == 'curator':
         return True
@@ -134,14 +140,19 @@ def matters(a, M):
 
 
 def make_matters(a, M):
-    T = topics(M)
-    L = sorted(T, key=lambda t: (t[0], -len(T[t])))
+    """Puts the topics that stand in no matter yet into matters. Those that are there keep their names and topics, so that what was read of them holds."""
+    T, path = topics(M), a['out'] + '/matters.json'
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    there = {t for x in old.values() for t in x['topics']}
+    L = sorted((t for t in T if t[1] not in there), key=lambda t: (t[0], -len(T[t])))
+    if not L:
+        return print('every topic stands in a matter')
     most = a.get('points', 700)
 
     def said(t):
         some = [p for p in T[t] if M.who(p['id']) == 'curator'] or T[t]
         return ' / '.join(cut(M.gloss(some[k]), 90) for k in sorted({0, len(some) // 2}))
-    text = MATTERS % ('\n'.join('%d. %s: %s (%d; %s)' % (n, *t, len(T[t]), said(t)) for n, t in enumerate(L, 1)), most)
+    text = MATTERS % ('\n'.join('%d. %s: %s (%d; %s)' % (n, *t, len(T[t]), said(t)) for n, t in enumerate(L, 1)), most) + (KNOWN % '\n'.join('%s: %s' % (m, '; '.join(x['topics'])) for m, x in old.items()) if old else '')
 
     def check(answer):
         got, bad, seen = {}, [], set()
@@ -160,9 +171,12 @@ def make_matters(a, M):
     got = S.ask([Job('matters:all', (names(a)[a.get('matters-by', 'large')], a.get('matters-effort', 'low')), text, check)])[0]
     if got is None:
         sys.exit('no answer that holds; see ' + S.out)
-    with open(a['out'] + '/matters.json', 'w') as f:
-        json.dump(got, f, ensure_ascii=False, indent=1)
-    print('%d topics in %d matters' % (len(L), len(got)))
+    fresh = [m for m in got if m not in old]
+    for m, x in got.items():
+        old[m] = {'topics': old.get(m, {'topics': []})['topics'] + x['topics']}
+    with open(path, 'w') as f:
+        json.dump(old, f, ensure_ascii=False, indent=1)
+    print('%d topics put into matters, %d matters are new, %d there are in all' % (len(L), len(fresh), len(old)))
 
 
 def told_of(M, p):
@@ -280,27 +294,31 @@ def read(a, M, name, only):
     r, A = a['readings'][name], matters(a, M)
     if len(only) == 1 and (only[0] == 'all' or R.number(only[0])):
         only = [m for m, _, _ in in_order(a, M)][:R.number(only[0])]
-    S, jobs, about = sessions(a, 'read-' + name), [], []
+    S, jobs, about, path = sessions(a, 'read-' + name), [], [], '%s/ties-%s.json' % (a['out'], name)
+    old = json.load(open(path)) if os.path.exists(path) else {}
     for m in only:
         P = points_of(M, A[m], r.get('all'))
         if len({part(M, p) for p in P}) < 2:
             continue
-        Q = questions(M, P, r)
+        Q, was = questions(M, P, r), old.get(m, {}) if r.get('goes on') else {}
+        if was.get('until') in M.points:            # only the points since then are asked about; all before them stand there to look back on
+            first = sum(M.ts(p) <= M.ts(M.points[was['until']]) for p in P)
+            if first == len(P):
+                continue
+            Q = [(P, first)]
         for k, (L, first) in enumerate(Q):
             last = k == len(Q) - 1
             jobs.append(Job('across:%s.%d' % (slug(m), k), (names(a).get(r['reader'], r['reader']), r['effort']), asked(M, L, first, r, last), checker(M, L, first, last and r.get('stands', True))))
-            about.append(m)
+            about.append((m, P[-1]['id'], was))
     got, out = S.ask(jobs), {}
-    for m, x in zip(about, got):
-        o = out.setdefault(m, {'ties': [], 'stands': [], 'open': [], 'lost': 0})
+    for (m, until, was), x in zip(about, got):
+        o = out.setdefault(m, {'ties': list(was.get('ties', ())), 'stands': [], 'open': [], 'lost': 0, 'until': until})
         if x is None:
             o['lost'] += 1
         else:
             o['ties'] += x['ties']
             o.update({k: x[k] or o[k] for k in ('stands', 'open')})
-    path = '%s/ties-%s.json' % (a['out'], name)
-    old = json.load(open(path)) if os.path.exists(path) else {}
-    old.update(out)
+    old.update({m: o for m, o in out.items() if not o['lost']})
     with open(path, 'w') as f:
         json.dump(old, f, ensure_ascii=False, indent=0)
     for m, o in out.items():
