@@ -13,9 +13,7 @@
 \chaplabel{trait-parameters}
 
 \note{Of the non-type static parameters, \KWD{nat} and \KWD{int} parameters are
-supported by the interpreter and the compiled path, and so are static
-expressions in a size, as far as \secref{static-expr} notes; the compiled type
-checker does not infer a \KWD{bool}, \KWD{dim} or \KWD{unit} static argument.
+supported, and so are static expressions in a size.
 
 The examples in this chapter are not tested nor run by the interpreter.}
 
@@ -58,10 +56,7 @@ does not (the team's later Types chapter, Luchangco, 2012); \library\ are
 written under \TYP{Any}, instantiating such parameters at tuple types, and the
 interpreter reads the bound so.
 The type group's paper of 2019 says the same: ``By default, each type parameter
-has an upper bound Any'' (Park, Hong, Steele and Ryu, POPL 2019).
-The compiled path gives such a type parameter the bound \TYP{Any} too; there
-some instances at \TYP{()} or at a tuple type still fail at run time
-(\secref{revival-bound}).}
+has an upper bound Any'' (Park, Hong, Steele and Ryu, POPL 2019).}
 
 
 Type parameters are instantiated with types such as trait types, tuple types,
@@ -536,9 +531,7 @@ and gave the declaration above as the way to express covariance.
 The type group's later design declares variance instead with a
 \KWD{covariant} modifier on a static parameter
 (the team's later Types chapter, Luchangco, 2012),
-which is implemented on neither the interpreter nor the compiled path;
-the revival's decision record and row~404 of its gap ledger
-say what is known of it.}
+which neither the interpreter nor the compiled path implements.}
 
 
 Trait declarations need not have any static parameters in order

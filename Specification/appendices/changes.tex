@@ -2714,8 +2714,7 @@ parameters whose parameter types are \TYP{Any}, as
 \EXP{\VAR{g}(a\COLON \TYP{Any})}, as is the same pair with the bound written,
 \TYP{Any} or one below it.
 An abstract functional method beside a
-concrete one with the same parameter type is among the pairs refused, as an
-abstract dotted method is.
+concrete one with the same parameter type is among the pairs refused.
 The rules hold of every operator, a symbolic one such
 as $+$ or a subscript as one whose name is a word of capitals.
 Two declarations,
@@ -4566,8 +4565,8 @@ methods that return their argument unchanged.
 The full reasoning is in
 \nolinkurl{explorations/reviews/integer-conversions-2026-11-06.md} in the
 revival's repository.
-\item[Effect] Each of the nine integer types has the getters and the methods that
-the text states, and \VAR{narrow} or \VAR{widen} of a value of
+\item[Effect] The nine integer types have the getters and the methods as the text
+states them, and \VAR{narrow} or \VAR{widen} of a value of
 \EXP{\mathbb{Z}} is refused, since no declaration takes it.
 The getters are gated by \nolinkurl{ProjectFortress/tests/IntegerConversionsWalk.fss},
 and the helpers that five of them name by
