@@ -1,0 +1,10 @@
+(* An infinity of QQ beside a float's: the note beside this folder, section 3. *)
+component Infinities
+export Executable
+run(): () = do
+    q: QQ = 1/0; r: QQ = -5/0; u: QQ = 0/0
+    x: RR64 = 1.0/0.0; nan: RR64 = 0.0/0.0; f: RR32 = narrow(x); n: ZZ64 = 3
+    println("same sign  " (q = x) (x = q) (r = -x) (-x = r) (q = f) (f = q))
+    println("other      " (q = -x) (r = x) (u = nan) (nan = u) (n = x) (n = nan) (q = nan))
+end
+end

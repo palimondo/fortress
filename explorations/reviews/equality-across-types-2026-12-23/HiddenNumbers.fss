@@ -1,0 +1,19 @@
+(* A number whose static type hides it, = a numeral and = a ZZ32: the note beside this folder, section 3. The second line of each kind holds other values. *)
+component HiddenNumbers
+export Executable
+free[\T\](a: T, i: ZZ32): String = "" (a = 7) " " (a = i) " " (i = a) " " (a =/= i)
+number[\T extends Number\](a: T, i: ZZ32): String = "" (a = 7) " " (a = i) " " (i = a) " " (a =/= i)
+integral[\I extends Integral[\I\]\](a: I, i: ZZ32): String = "" (a = 7) " " (a = i) " " (i = a) " " (a =/= i)
+atAny(a: Any, i: ZZ32): String = "" (a = 7) " " (a = i) " " (i = a) " " (a =/= i)
+atNumber(a: Number, i: ZZ32): String = "" (a = 7) " " (a = i) " " (i = a) " " (a =/= i)
+run(): () = do
+    i: ZZ32 = 7; j: ZZ32 = 8
+    n: ZZ64 = 7; z: ZZ = 7; u: NN32 = 7; w: NN64 = 7; q: QQ = 7; x: RR64 = 7.0; f: RR32 = 7.0; b: ZZ8 = 7
+    println("Any      ZZ64 " atAny(n, i) ", ZZ " atAny(z, i) ", NN32 " atAny(u, i) ", NN64 " atAny(w, i) ", QQ " atAny(q, i) ", RR64 " atAny(x, i) ", RR32 " atAny(f, i) ", ZZ32 " atAny(i, i) ", ZZ8 " atAny(b, i))
+    println("Number   ZZ64 " atNumber(n, i) ", ZZ " atNumber(z, i) ", NN32 " atNumber(u, i) ", NN64 " atNumber(w, i) ", QQ " atNumber(q, i) ", RR64 " atNumber(x, i) ", RR32 " atNumber(f, i) ", ZZ32 " atNumber(i, i) ", ZZ8 " atNumber(b, i))
+    println("T        ZZ64 " free(n, i) ", ZZ " free(z, i) ", QQ " free(q, i) ", RR64 " free(x, i) ", RR32 " free(f, i) ", ZZ32 " free(i, i))
+    println("T Number ZZ64 " number(n, i) ", ZZ " number(z, i) ", QQ " number(q, i) ", RR64 " number(x, i) ", RR32 " number(f, i) ", ZZ32 " number(i, i))
+    println("Integral ZZ64 " integral(n, i) ", ZZ " integral(z, i) ", NN32 " integral(u, i) ", NN64 " integral(w, i) ", ZZ32 " integral(i, i) ", ZZ8 " integral(b, i))
+    println("others   Any ZZ64 " atAny(n + 1, i) ", 8 " atAny(n, j) ", Number RR64 " atNumber(7.5, i) ", T ZZ64 " free(n + 1, i) ", Integral ZZ64 " integral(n + 1, i))
+end
+end
