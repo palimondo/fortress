@@ -1,4 +1,4 @@
-<!-- The design of the workbench for process engineering, 2026-12-24, as built, to REQUIREMENTS.md: the whole in three stages; what a transcript gives us; stage 1, the filter, with the list of the fields that a line keeps and what became of the fields of the first form; stage 2, the lenses, their first line, trial and permanent, the four that a script makes, how a study stores its own; stage 3, the outputs, each with its command; how near a piece of knowledge was; the levels above, not built; the test of the base; the steps and their state; the practices of a study. The earlier forms are in git before this one. -->
+<!-- The design of the workbench for process engineering, 2026-12-24, as built, to REQUIREMENTS.md: the whole in three stages; what a transcript gives us; stage 1, the filter, with the list of the fields that a line keeps and what became of the fields of the first form; stage 2, the lenses, their first line, trial and permanent, the four that a script makes, how a study stores its own; the pass after each backup, which appends what is new, and when it makes a part anew; stage 3, the outputs, each with its command; how near a piece of knowledge was; the levels above, not built; the test of the base; the steps and their state; the practices of a study. The earlier forms are in git before this one. -->
 
 # The workbench: the design
 
@@ -10,17 +10,16 @@
 2. **Lenses.** Tools go over the conversation and store what they find in files of their own, one folder for each lens, tied to the conversation by the IDs. A script makes some of them, a model makes others. A lens can be built on other lenses.
 3. **Outputs.** Scripts join the conversation and the lenses into something useful: an answer to a question, a page, the shares for a study's readers, the older parts of our talk that belong to what we are talking about now. An output is not stored, unless it is a report.
 
-Each stage reads only what the stages before it wrote, and changes nothing there. Each has a file: `conversation.py`, `lenses.py`, `workbench.py`. Beside them, `rows.py` reads the lines of the conversation for the stages 2 and 3, and `touched.py` reads a shell command for the lens `files`.
+Each stage reads only what the stages before it wrote, and changes nothing there. Each has a file: `conversation.py`, `lenses.py`, `workbench.py`. Beside them, `grow.py` appends to the first two stages what a backup brought, `rows.py` reads the lines of the conversation for the stages 2 and 3, and `touched.py` reads a shell command for the lens `files`.
 
     projects/-home-user-fortress/     the raw transcripts, as Claude Code and the backup name them
     workbench/
       .gitignore                      the list of the permanent lenses
       conversation/GUID.PART.jsonl    stage 1
-      conversation/GUID.PART.md       its page, to read on a phone
       files/ commits/ runs/ workers/  stage 2, the lenses of a script, each GUID.PART.jsonl
       <lens>/GUID.PART.jsonl          stage 2, what a study adds
 
-Two things are neither a filter nor a lens, and are stored all the same: the **pages**, since GitHub on a phone runs no script, and the lens **workers**, whose sums come from 9 GB of transcripts of their own.
+One thing is neither a filter nor a view of the conversation, and is stored all the same: the lens **workers**, whose sums come from 9 GB of transcripts of their own. The pages for a phone (15.5 MB) were stored at first. They are an output, and `--page` makes one when it is asked for.
 
 ## 2. What a transcript gives us
 
@@ -32,7 +31,7 @@ Two things are neither a filter nor a lens, and are stored all the same: the **p
 
 ## 3. Stage 1: the filter
 
-**Its input is one session:** all copies and pieces of a GUID, joined in order, each uuid once (9). The same set of raw files gives the same bytes. Whether it reads them all at once or only the end, after each turn, makes no difference: a transcript grown in 15 steps gave what one pass gave (m).
+**Its input is one session:** all copies and pieces of a GUID, joined in order, each uuid once (9). The same set of raw files gives the same bytes. Whether it reads them all at once or only the end, after each turn, makes no difference (section 5).
 
 **The name** is `GUID.PART.jsonl` (10). GUID stands whole, as in the raw file's name. PART says how the part opened, and by which record: `start`, `comp-6359723c-6400` or `clear-c9df225a-c3e8`. There are 3, 239 and 15 (m). A context is what a part holds, and its twelve digits alone name it.
 
@@ -82,7 +81,7 @@ Two things are neither a filter nor a lens, and are stored all the same: the **p
     {"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-86e5b6fa-5b32",
      "on": {"conversation": "71f33e1a492a"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
 
-- **`on`** names the lenses that it was built on, each with git's hash of its file for this part. If a file below has another hash now, the lens is stale (15).
+- **`on`** names the lenses that it was built on, each with git's hash of its file for this part. If a file below has another hash now, the lens is stale (15). While a part has not ended, `"open"` stands there, since the hash would change with each turn. The hash comes in when the part closes.
 - **`by`** is the script and its commit, or the model, its effort and the prompt's path and commit.
 
 **Every other line starts with the ID of the record that it is about:** `{"id": "631d76d4-0faf", …}`. With `to`, it is about a stretch, both ends in it. `words` are the exact words that are meant, `nth` which of them if they occur more than once. `about` holds the IDs of other records, in any transcript. Several lines can have one ID. Where a lens says again what a transcript says, it uses the transcript's name, such as `timestamp` or `usage`.
@@ -93,13 +92,14 @@ Two things are neither a filter nor a lens, and are stored all the same: the **p
 
 - **`files`:** a line for each load, a moment at which a file's text came into the context (18).
 
-      {"id": "dff5e8ad-a03e", "timestamp": "2026-12-23T18:13:21.242Z", "file": "explorations/coordinator/POSITIONS.md",
-       "version": "9e6d109e5dac", "how": "read", "part": "1-122"}
+      {"id": "dff5e8ad-a03e", "file": "explorations/coordinator/POSITIONS.md", "version": "9e6d109e5dac", "how": "read", "part": "1-122"}
 
-  `how` is read, loaded (a skill), given (by the harness) or searched (the hits brought lines). `part` holds the lines that came. `entries` are the entries of the record that came back whole, `entries_cut` those that did not. `version` is git's hash of the text that `main` held at that moment. Of 1,665 reads by the Read tool, 1,635 gave exactly that text, 20 the one that was committed next, and 10 neither (m): the lens checks this by the number of lines and characters, and leaves `version` out where it does not fit. For a shell command it can't be checked. A file in another worktree has no version, and `tree` names the worktree. A call whose files its command hides gets `"file": null, "how": "program"`: 60 of the 187 lines of the part 27561e72 (m).
+  `how` is read, loaded (a skill), given (by the harness) or searched (the hits brought lines). `part` holds the lines that came. `entries` are the entries of the record that came back whole, `entries_cut` those that did not. `version` is git's hash of the text that `main` held at that moment. Of 1,665 reads by the Read tool, 1,635 gave exactly that text (m): the lens checks this by the number of lines and characters. Where it does not fit, `tree` says `fortress` in place of a version: the text of the main tree was not on `main` yet. For a shell command it can't be checked. A file in another worktree has no version, and `tree` names the worktree. `at` is the commit that the command named. `HEAD` and `main` mean what `main` held at that moment; another branch leads to where it stands when the line is written.
+
+  The time of a call and its description stand in the conversation under the same ID, so the line does not repeat them. Only 1,357 of 23,328 lines have a `timestamp`, those whose record the conversation does not hold: a skill's text and a worker's report (m). A call that ran a program, whose files its command hides, has no line. `--hand` finds these calls in the raw transcript, 60 in the part 27561e72, and names each by its description.
 - **`commits`:** each hash that a message or a call's description names, with the full one, if git knows it as a commit (19). Of 1,838 hashes, git knows 1,572; 266 it does not, and none is ambiguous (m).
 - **`runs`:** which Workflow run was which climb batch. The batch's name stands in the script as it was launched. For the runs until 23 December, a study's table settles it, since the first scripts did not hold it.
-- **`workers`:** the sums of each worker, with the call that launched it (20). A headless session's call is not known.
+- **`workers`:** the sums of each worker, with the call that launched it (20). A headless session's call is not known. The line is written when the worker ends: by its report, by a last answer, when you stop it, or by three hours without a word. A worker that ended can be sent on. Then a second line says what it spent since the first, so no line ever changes, and `--workers` and `--sum` add the lines of one worker up. 5,866 workers have 7,002 lines (m).
 
 **A study's lens, from its making to its end:**
 
@@ -110,9 +110,48 @@ Two things are neither a filter nor a lens, and are stored all the same: the **p
 
 A trial with three readers makes three lenses, such as `reading-sonnet-medium`. So they can be compared, and dropped, one by one.
 
-**Two that write take turns:** `--put` and `--dates` take the backup's lock, and the step after the backup runs under it. After a change of a script, delete its folder, and the next pass makes it again.
+**To add a script's lens:**
 
-## 5. Stage 3: the outputs
+1. Write into `lenses.py` what it finds, and add its name to `SCRIPTS`.
+2. Give `Sources` in `grow.py` a method of that name. It gives the lines from a record's ID on, in the order in which they could first be known, and no later record may change one.
+3. Add a test to `test_workbench.py`.
+4. Make its folder in `workbench/`, and run `workbench.py --write` by hand under the backup's lock. That fills it for all parts. It is on trial, and the pass after each backup appends to it from then on. A line in `.gitignore` makes it permanent.
+
+**Two that write take turns:** `--put` and `--dates` take the backup's lock, and the step after the backup runs under it. After a change of a script, empty the folder of its lens and run `--write` by hand: the step after the backup stops after 90 seconds, and all parts take longer.
+
+## 5. The pass after each backup
+
+`grow.py` keeps the files up to date (41). It writes no file again. It looks at what a file ends with, and appends what came since.
+
+1. **The conversation.** The last line of a session's last part holds the ID of its record. The script looks for this ID from the end of the raw transcript, filters what stands after it, and appends the lines. If a compaction or a `/clear` stands there, the part ends and the next file begins.
+2. **The lenses of a script.** Each goes on from its own last line in the same way: `files` from the call that its last line names, `runs` from the launches in the part, `commits` from the lines of the conversation. So a lens that fell behind catches up. `workers` gets the lines of the workers that ended since.
+3. **When a part ends,** the hash of its file comes into the first line of its lenses. Only then is a lens's file written again, once. After that, nothing touches the part's files but the line of a worker that started in it and ends later.
+
+**The order of a lens's lines** is the order in which they could first be known: a load stands where the call's result came, a worker where it ended. Otherwise a later record could belong before a line that stands there already.
+
+**What spans the seam.** The script reads 100 records before it again. They give nothing new, but they tell whether an answer began there, and which call a late result belongs to. For a message that waited, it takes from the twelve hours before only what was put into the queue and what you wrote. Whether a comment was shown before, the files of the conversation tell.
+
+**When a part is made anew** from the raw transcript, and the step's log says so:
+
+- An answer goes on after its last line was written: then its tokens move to a later line.
+- The file's date is not that of its last line, or the last line is not whole: somebody changed or cut the file. A checkout does the same to the dates.
+- The last ID stands nowhere in the transcript.
+- The harness wrote older records again, as after each restart until October.
+- A container was rebuilt, and an older copy of the transcript was kept aside. Then the session is read from its start.
+
+If the file then only lacks its end, the rest is appended. The pass looks at the last part of each session. A file of an older part that somebody changed shows in `--stale`, and a file of the conversation that is gone comes back.
+
+**What git knew then stays.** A line of `files` names the text that `main` held when the line was written. If `main` later takes in a commit with an older date, or a branch moves on, a base that is made anew can name another version there. In everything else the two are the same.
+
+**The proof** (m). `test_workbench.py` lets an invented transcript grow line by line and in larger steps, and after each step holds the files against what one pass over all gives. It also changes, cuts and deletes files, and writes old records again. Then the main session grew over its whole history, with its three rebuilds of the container:
+
+- **Turn by turn,** as the hook does it, in 8,896 passes: no line that was written had to change.
+- **At random moments,** in the middle of a turn, as when a worker's session ends meanwhile: in 217 of 2,642 passes an answer was not finished yet, and its part was made anew.
+- In the end all files were the same, byte for byte, as those of one pass. `workers` was tested on its own, with 518 transcripts of two days, in 166 passes: 573 lines, the same as from one pass, and none ever changed.
+
+**The time** (m): a pass after a turn takes 0.6 s. It took 2.1 to 2.7 s when it wrote the open part anew, with its page and three lenses.
+
+## 6. Stage 3: the outputs
 
 | Command | Gives |
 |---|---|
@@ -122,6 +161,7 @@ A trial with three readers makes three lenses, such as `reading-sonnet-medium`. 
 | `--hand` | what had come into the context, and how near a piece of knowledge was (27) |
 | `--commit` | from a commit to the talk that names it; from a moment to the state of `main` |
 | `--share` | a part for a blind reader (34) |
+| `--page` | a part as a page to read on a phone (24); it is not stored |
 | `--take` | lenses joined with the conversation, by ID and in order of time |
 | `--rows` | the lines themselves, for `jq` |
 | `--calls`, `--raw`, `--inside`, `--brief`, `--report` | what only the raw transcripts hold |
@@ -141,20 +181,20 @@ If the context before had read it, and the compaction then closed that context, 
 
 Whether a text that was read was also used, only a reader can say.
 
-## 6. Outside the lenses
+## 7. Outside the lenses
 
 - **The vocabulary of the topic map:** one file for the project, each term with what it means (22).
 - **The memory of the project** (23) is a text on `main`, whose lines name the topics that they rest on.
 - **A study's plan, prompts, scripts and report** stay on `main`, in its folder here.
 
-## 7. The levels above, not built
+## 8. The levels above, not built
 
 - **`episodes`:** each line a stretch, with what was wanted, done, reached and left open. A stretch may end at a call, so that a long piece of work can be split (21).
 - **`topics`:** each line an episode, its terms, and `about` with a kind: goes on from, overturns, answers. It is built on `episodes` and the terms.
 - **The way back into the context** (29): the terms of the current talk give the topics, these the episodes, these the conversation. A cheap model drops what does not matter, and a clone of the coordinator thinks with the rest.
 - **For you, while we talk** (30 to 33): where a thread began is a walk along `about`. Promises, defaults and open work are lines of `episodes` with their state, `open` or closed by which record.
 
-## 8. The test of the base
+## 9. The test of the base
 
 `test_workbench.py` runs on invented transcripts. With the path of `workbench/`, it also makes the numbers of earlier studies again, and holds the conversation against the raw transcripts beside it. Run it so at each change of a script, since the harness changes its form without a word: a new order of fields made an older reader skip 466 of 499 messages.
 
@@ -165,28 +205,32 @@ Whether a text that was read was also used, only a reader can say.
 - **Nothing is lost at a border.** 16 parts cross from one raw file into the next, two of them from an older copy into the next one, and each is whole. No record of ours stands twice or in no raw file, and no message, text or call is missing. In the raw records, 6 name a parent that stands nowhere, all 6 of them compactions; the filter adds no such break.
 - **Ten `jq` queries** give the same on the raw records and on ours. For your messages, the raw side needs a test of `origin`, since the harness's words stand there too. The tokens of an answer stand in each of its raw records, so a sum has to take the last one.
 
-## 9. The steps to build it
+## 10. The steps to build it
 
 | Step | What | State |
 |---|---|---|
 | 1 | The filter, the names, the dates; the old folders go | done. `--at` and `--sum` give what they gave before; the texts are the same, without notices, reports and events |
 | 2 | `files`, `commits`, `runs`; the cases in `--hand` | done. The case of the equals sign is sorted |
 | 3 | `--take`, `--put`, `--stale`; the two studies store lenses | done. A made-up lens was put, joined, found stale and removed, and nothing else had changed |
-| 4 | The step after each backup, for the conversation and the permanent lenses of a script | ready, and off until the scripts stand on `main`. Broken on purpose, and hanging, it did not keep the next backup from its push |
+| 4 | The step after each backup, for the conversation and the permanent lenses of a script | switched on, 24 December. It appends what is new (section 5). Broken on purpose, and hanging, it did not keep the next backup from its push |
 | 5 | The pilots, once the inventory of the curator's points is clean (37) | run on 24 December but for the steps with tools: `failures/PILOT.md`, `understudy/PILOT.md` |
 | Later | The workers' files; `episodes` on the contexts that the pilots have read, tested against the 28 questions; then `topics`; then the way back into the context | |
 
-Step 4 is switched on by this line, once the scripts stand on `main`. `install` puts a new file in the place of the old one, so a pass that runs is not disturbed. Then commit `scripts/` on the backup's branch by hand, since the backup commits only its own folders.
+The base got its first form on that day too, with stored pages and with lenses that each pass wrote again. This line brings it into the form that the step appends to, once `grow.py` stands on `main`. It makes the four lenses anew and drops the pages. The conversation and the lenses of the studies stay. It holds the backup's lock for three to five minutes, so no study may be storing a lens then.
+
+    cd /home/user/fortress-transcripts-blinded && flock .backup.lock bash -c 'rm -rf workbench/{files,commits,runs,workers} workbench/conversation/*.md .backup.workbench && python3 /home/user/fortress/.claude/skills/coordinator/scripts/workbench.py --write . && git add -A workbench/ && git commit -q -m "The workbench in the form that the step after the backup appends to" -m "$(printf "Co-Authored-By: Claude <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB")" -- workbench/ && git push -q origin HEAD'
+
+The step runs `scripts/backup.sh` of the backup's worktree, a copy of `explorations/coordinator/transcript-backup/backup.sh`. After a change there, this line puts it in place. `install` makes a new file, so a pass that runs is not disturbed. Then commit `scripts/` on the backup's branch by hand.
 
     cd /home/user/fortress-transcripts-blinded && flock .backup.lock install -m 755 /home/user/fortress/explorations/coordinator/transcript-backup/backup.sh scripts/backup.sh
 
-## 10. What can wait
+## 11. What can wait
 
 - The marks of earlier studies as lenses: 798 ties of message to text, the light boot's labels, 45 topics, 107 findings.
 - A second session: its transcript has its own GUID, so its files lie in the same folders beside ours, on its own branch until the two are brought together (42).
-- GitHub lists only 1,000 files of a folder. `conversation/` holds 514 and is the first to come near it. A link to a file still opens it.
+- GitHub lists only 1,000 files of a folder. `conversation/` holds 257, one more with each compaction. A link to a file still opens it.
 
-## 11. The practices of a study
+## 12. The practices of a study
 
 **Brief a reader**
 - Give the question, the words themselves and a glossary, never the expected answer or the coordinator's paraphrase. Two attempts to recover a lost design failed on that paraphrase.

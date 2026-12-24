@@ -26,6 +26,8 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   workbench.py --hand 2026-12-23T19:07 P-165 Q-715       how near each piece of knowledge was then: in the context, in the
                                              index, in the repository, only in the conversation, or not known yet. A
                                              piece is an entry of the record, a file's path, or words of a line
+  workbench.py --page 12bcb268               a context as a page of Markdown, to read on a phone: the work is folded, and a
+                                             link with #ID reaches each message
   workbench.py --rows 2026-12-22T08:01       the lines of the conversation as they stand, for a query of your own
   workbench.py --workers 2026-12-22          a row for each worker that ran then, whenever it started; its id is
                                              the call that launched it: over 100 rows for a busy day
@@ -83,10 +85,9 @@ gets a space before it.)
 THE THREE STAGES, each a file here. conversation.py filters a transcript: the words of both, what each call was for, and
 the tokens, in the transcript's own fields, one file for each part between two compactions; its head lists the fields.
 lenses.py makes and keeps the lenses, a folder each beside conversation/, with a file of the same name for the same part;
-its head gives their lines. This file makes the outputs. All lies in workbench/ on the branch transcripts-blinded, and
-the live transcript is read for what is newer. What no file holds, such as the words of a report or a tool's result, is
-in the raw transcript: --raw. A page of each part, to read on a phone, lies beside its file, and a link reaches one
-message: https://github.com/palimondo/fortress/blob/transcripts-blinded/workbench/conversation/<name>.md#ID
+its head gives their lines. grow.py appends to both what a backup brought. This file makes the outputs. All lies in
+workbench/ on the branch transcripts-blinded, and the live transcript is read for what is newer. What no file holds, such
+as the words of a report or a tool's result, is in the raw transcript: --raw.
 
 A Python script imports this file: load(FROM, TO) gives the contexts, each a list of its rows (rows.py says what a row
 holds); states(context), sums(...), workers(...), near(...) and view(...) work on them.
@@ -107,6 +108,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import conversation  # noqa: E402
+import grow  # noqa: E402
 import lenses  # noqa: E402
 from conversation import iso, seconds, text_of  # noqa: E402
 from lenses import RECORD, Lock, chronology, git, say  # noqa: E402
@@ -130,7 +132,7 @@ def everything(base=None):
     part, and what came since. With a base of its own, its files alone."""
     here = os.path.join(BACKUP, 'workbench') if base is None else base
     parts, held = {p.name: p for p in chronology(here)}, {}
-    for name, lines in lenses.fresh_parts(here, LIVE) if base is None else ():
+    for name, lines, _ in grow.news(here, LIVE, list(parts.values())) if base is None else ():
         held[name] = lines
         parts[name] = lenses.part_of(name, lines[0], lines[-1]['timestamp'])
     if not parts:
@@ -321,11 +323,11 @@ def listing(parts):
 # ---- the workers ----
 
 def workers(a, b=None, base=None):
-    """The rows of the workers that ran from a to b, from the lens."""
+    """The rows of the workers that ran from a to b, from the lens: one for each, whatever it was told later."""
     a, b = span(a, b)
     here = os.path.join(BACKUP, 'workbench') if base is None else base
     found = [r for p in sorted(glob.glob(here + '/workers/*.jsonl')) for r in lenses.lines(p)[1:]]
-    return sorted((r for r in found if r['start'] <= b and r['end'] >= a), key=lambda r: r['start'])
+    return sorted((r for r in lenses.joined(found) if r['start'] <= b and r['end'] >= a), key=lambda r: r['start'])
 
 
 def transcripts_of(name):
@@ -381,11 +383,16 @@ def brief_and_report(name):
 
 # ---- what the coordinator had in hand ----
 
-def files_until(c, moment, base=None):
-    """The lines of the lens "files" of a context up to a moment; of a part that no file holds yet, made on the spot."""
+def files_until(c, moment, base=None, programs=False):
+    """The lines of the lens "files" of a context up to a moment, each with its time; of a part that no file holds yet, made on
+    the spot. programs: also each call that ran a program whose files its command does not show, as the raw transcript tells."""
     part, following = part_named(c, base)
     path = lenses.lens_file(os.path.join(BACKUP, 'workbench') if base is None else base, 'files', part.name)
     found = lenses.lines(path)[1:] if os.path.exists(path) and (part.path and not part.open or base) else lenses.files_of(raw_details(part, following, base), history())
+    time = {r['id']: r['ts'] for r in c if r['kind'] == 'call'}
+    found = [dict(r, timestamp=r.get('timestamp') or time[r['id']]) for r in found]
+    if programs:
+        found = sorted(found + [dict(id=r['id'], timestamp=r['ts'], file=None, how='program') for r in raw_details(part, following, base) if r['kind'] == 'call' and lenses.hidden(r, history())], key=lambda r: r['timestamp'])
     return [r for r in found if r['timestamp'] <= moment]
 
 
@@ -798,7 +805,7 @@ def read_file(path):
 # What each command takes besides what it looks at; anything else beside it is refused, since it would do nothing.
 SHOWN = {'who', 'grep', 'calls', 'final', 'last', 'first', 'around', 'after', 'before', 'short', 'state', 'session', 'base'}
 TAKES = dict(parts={'session', 'base'}, at={'session', 'base'}, sum={'by', 'session', 'base'}, rows={'session', 'base'}, workers={'base'}, raw={'next', 'limit'},
-             take={'session', 'base'}, share={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(),
+             take={'session', 'base'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(),
              put={'by', 'on', 'again', 'base'}, check={'base'}, stale={'base'}, dates=set(), write=set(),
              inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'})
 
@@ -838,7 +845,7 @@ def main():
     if command and not o.what and command not in ('parts', 'stale'):
         p.error('--%s needs a TIME, an ID or a FILE' % command.replace('_', '-'))
     if o.write:
-        lenses.write(o.what[0])
+        grow.write(o.what[0])
     elif o.dates:
         with Lock(o.what[0]):
             print('%d files written anew, the oldest part first in each folder' % lenses.set_dates(o.what[0]))
@@ -854,6 +861,9 @@ def main():
             text, told = share(x, o.base)
             sys.stdout.write(text)
             say('the words themselves tell: ' + ', '.join('%s x%d' % t for t in told.most_common(12)) if told else 'no model, effort or date in the words')
+    elif o.page:
+        for x in o.what:
+            sys.stdout.write(page(locate(x, o.base)[0]))
     elif o.commit:
         print('\n'.join(show_commit(x, o.base) for x in o.what))
     elif o.file_at:
@@ -884,7 +894,7 @@ def main():
                     print('%s: %s%s' % (piece, r.pop('stood'), ''.join('; %s %s' % (y, stamp(z) if y == 'timestamp' else z[:10] if y == 'commit' else z) for y, z in r.items())))
             else:
                 said = {r['id']: r['text'] for r in c or () if r['kind'] == 'call'}
-                for r in files_until(c, moment, o.base) if c else ():
+                for r in files_until(c, moment, o.base, programs=True) if c else ():
                     line = '%s %s %s %s' % (r['id'], stamp(r['timestamp']), r['how'], (r['file'] or said.get(r['id'], '')) + ''.join('; %s %s' % (y, z if isinstance(z, str) else ' '.join(z) if isinstance(z, list) else 'yes') for y, z in r.items() if y not in ('id', 'timestamp', 'how', 'file')))
                     if not o.grep or re.search(o.grep, line, re.I):
                         print(line[:1500])
