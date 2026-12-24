@@ -7470,9 +7470,10 @@ Departure: where the numerals at one position of the tuples have unlike
 defaults, as in \EXP{(1, 2)} and \EXP{(3000000000, 4)}, the compiled type
 checker refuses to bind two variables to the expression, and the interpreter
 gives each tuple its own numerals' defaults (row~1701).
-It refuses too where the name of a \KWD{typecase} clause, whose type is an
-intersection, is an element of such a tuple, since the compiled path has no
-tuple of an intersection type (row~559).
+It refuses too where an element of such a tuple is the name of a \KWD{typecase}
+clause and has an intersection type, as it has where the clause's type lies
+neither below nor above the selector's, since the compiled path has no tuple of
+an intersection type (row~559).
 The text does not speak of a numeral beside a result that is no numeral: beside
 a \EXP{\mathbb{Z}64} value the compiled type checker converts it into
 \EXP{\mathbb{Z}64}, and the interpreter gives it its own default (row~1317).
@@ -7542,6 +7543,51 @@ with method or field declarations provided by
 (contained in or inherited by)
 any declarations exported by the API.
 \end{quote}
+\item[Route C] The same under route~C.
+\end{description}
+
+\subsection{One definition for the declarations of two APIs}
+\seclabel{revival-export-one-definition}
+
+\begin{description}
+\item[Affected section] \secref{export-statements}.
+\item[Change] A sentence states that one definition of a component must not
+participate in satisfying declarations of two exported \apisN.
+The passage gains a box.
+\item[Rationale] This change does not follow from route~A; it states in the text
+a technical decision of the team that a release build hides.
+A draft note in \chapref{components}, which came into the repository with the
+decisions made since the 1.0 release (commit \texttt{93f5018fd} of 11~November
+2009), says: ``A definition in a component must not match more than one
+declaration in exported APIs.''
+The team's export check quoted a rule of its own, by the name of the
+declaration, and applied it to traits, objects and type aliases alone.
+The revival's check counts the definition, the note's word: with overloading, a
+name does not tell which definition satisfies which declaration.
+Within one \apiN, a function of a wider parameter type still satisfies the
+declarations that it covers, so the sentence speaks of two \apisN.
+A reversal would leave the rule in the draft note, and a reader of a release build
+without the reason why such a component is refused.
+The full reasoning is in
+\nolinkurl{explorations/compile-ladder/rung-export-check-two-apis-where/decision-record.md}
+in the revival's repository.
+\item[Effect] The compiled type checker refuses a component one of whose
+functions, variables, traits, objects or type aliases satisfies a declaration of
+each of two exported \apisN\
+(\nolinkurl{ProjectFortress/compiler_tests/XXXExportOneDefinitionTwice.test}), and
+accepts one whose two functions of one name satisfy one declaration each
+(\nolinkurl{ProjectFortress/compiler_tests/ExportTwoDefinitionsOneName.test}).
+A declaration that two exported \apisN\ both hold, by the \KWD{comprises} clause of
+an \apiN\ that the draft notes propose and the implementations build, counts as one.
+Departures: the interpreter makes no such check (row~841 of the revival's gap
+ledger); and the \texttt{fortress api} command writes \VAR{run} into the \apiN\ of a
+component that also exports \TYP{Executable}, so that the check refuses the
+component with that \apiN\ (row~1227).
+\item[Original text] None.
+The sentence stands after the paragraph of
+\nolinkurl{Specification-1.0-frozen/basic/components/source-code.tex} that begins
+``A component must provide a declaration, or a set of declarations'', which is
+unchanged.
 \item[Route C] The same under route~C.
 \end{description}
 
@@ -7661,13 +7707,12 @@ at a constructor call, its static arguments inferred or written, it decides
 the object's condition as at a use of its type.
 It decides the condition at a reference where the reference is made, its
 static arguments written or fixed by the arrow type that receives it, also
-where it is passed as a value; but it accepts a reference with written static
-arguments to an overloaded name where only a declaration whose condition
-fails at them fits the place, which the interpreter refuses (row~1632 of the
-revival's gap ledger).
-On the compiled path a call among overloads runs a declaration whose size
-condition is false at the call's static arguments, where the type checker
-types the call by another declaration (row~1587).
+where it is passed as a value; a reference with written static arguments to an
+overloaded name is to the declarations whose conditions hold at them.
+On the compiled path a call among overloads, and a reference passed as a value,
+run a declaration whose size condition is false at the static arguments, where
+the type checker decides by another declaration (row~1587 of the revival's gap
+ledger).
 The interpreter, which checks no static types, decides each condition at
 each instance where the program makes it, and refuses there a call, a
 coercion or a type whose condition is false; where it makes an object, it
@@ -7683,9 +7728,10 @@ static argument is outside its parameter's kind, or at which a size
 condition of its type's own \KWD{where} clause is false or not computed,
 with an error that no handler of the program catches
 (\nolinkurl{ProjectFortress/compiler_tests/SizeLoaderConditionCompiled.test}
-and \nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test}); but it
-makes an instance at a size that it cannot compute, a power at a negative
-exponent, where nothing in the instance reads that size as a value (row~1631).
+and \nolinkurl{ProjectFortress/compiler_tests/NatArithBeyondRun.test}), and in
+the same words an instance at a size that it cannot compute, as a power at a
+negative exponent
+(\nolinkurl{ProjectFortress/compiler_tests/IntPowerUncomputedInstanceRun.test}).
 \item[Original text] No such paragraph: the list of the forms of a static
 parameter constraint and the sentences after it,
 \nolinkurl{Specification-1.0-frozen/basic/trait-parameters.tex}, lines
@@ -7947,12 +7993,9 @@ component against each operator that the component calls, and so refuses valid
 programs (row~1644); neither implementation judges an instance
 that a component makes of an imported API's trait, at an operator that the
 component declares, with that component's declarations of the operator
-(row~1643); the compiled type checker reads a method that a type inherits
-through an operator parameter under the parameter's name (row~1569), checks
-neither restriction at an instantiation written as a type (row~1571), and
-crashes on a method whose own operator parameter has the name of its type's
-(row~1570); and the code generator crashes on a call of the operator that an
-instance of an imported API's trait passes (row~1645).
+(row~1643); and the compiled type checker reads a method that a type inherits
+through an operator parameter under the parameter's name (row~1569), and checks
+neither restriction at an instantiation written as a type (row~1571).
 \item[Original text] \nolinkurl{Specification-1.0-frozen/basic/trait-parameters.tex},
 lines 231--237:
 \begin{quote}
