@@ -17,7 +17,7 @@ Each stage reads only what the stages before it wrote, and changes nothing there
 This is how the coordinator reads your words. Correct it where it is wrong.
 
 1. **The context decides how well the coordinator thinks.** It is scarce, and it fills with garbage. So we must see what was in it, bring the right things in, and keep the rest out.
-2. **Compression in levels.** You don't want everything or a summary. You want a short form that puts one in the right frame of mind, with a way down from it to every detail.
+2. **Compression in levels.** You want neither everything nor a summary. You want a short form that puts one in the right frame of mind, with a way down from it to every detail.
 3. **Evidence in place of the coordinator's story.** Its account of itself has been wrong too often. What it did, what it knew and what it cost must come from the data.
 4. **Read once, and keep what was found.** Each study dug through the same transcripts again. What one reader finds must be there for the next.
 5. **Our practices are engineering.** We try something, measure whether it helped, and keep it or drop it.
