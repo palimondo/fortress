@@ -1,0 +1,21 @@
+(* The component of LibraryNamesOwnApi. *)
+component LibraryNamesOwnApi
+import FortressLibrary.{...} except { Maybe }
+export LibraryNamesOwnApi
+
+object Lone end
+object Counted(n: ZZ32) end
+
+opr +(a: Lone, b: Lone): ZZ32 = 7
+said(a: Lone): String = "lone"
+
+trait Maybe
+    sure(): String = "sure"
+end
+
+trait Ringed
+    ring(): String = "ring"
+    opr CIRCLEDAST(self, other: Ringed): String = "method"
+end
+
+end

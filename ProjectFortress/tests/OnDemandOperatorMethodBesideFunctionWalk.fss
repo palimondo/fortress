@@ -1,0 +1,16 @@
+(* An operator that one import on demand offers as a functional method and another as a function is one overloaded operator (components/source-code.tex, section "Import Statements"). *)
+component OnDemandOperatorMethodBesideFunctionWalk
+import FortressLibrary.{...} except { Maybe }
+import LibraryNamesOwnApi.{...}
+import LibraryNamesOtherApi.{...}
+export Executable
+
+object Disc extends Ringed end
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(Disc CIRCLEDAST Disc, "method", "the functional method")
+    assert(n CIRCLEDAST Disc, "function", "the function")
+end
+
+end

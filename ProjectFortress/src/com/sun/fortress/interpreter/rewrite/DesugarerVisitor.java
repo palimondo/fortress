@@ -192,6 +192,27 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
         return rewrites.copy();
     }
 
+    /**
+     * The rewritings of the top level of this component or api.
+     */
+    private final BATree<String, InterpreterNameRewriter> topLevel;
+
+    /**
+     * The names of the apis that this component exports: a reference that the
+     * disambiguator qualifies by one of them is to a declaration of this
+     * component.
+     */
+    private final Set<String> ownApis = new HashSet<String>();
+
+    /**
+     * The rewritings of what each api of the program declares, by the api's name.
+     */
+    private Map<String, Map<String, InterpreterNameRewriter>> apiRewrites = Collections.emptyMap();
+
+    public void setApiRewrites(Map<String, Map<String, InterpreterNameRewriter>> byApi) {
+        apiRewrites = byApi;
+    }
+
     /*
      * The next four methods all do the same thing,
      * but the intent is indicated in case it becomes
@@ -251,6 +272,7 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
                      BASet<String> initialArrows,
                      BASet<String> initialFunctionals) {
         rewrites = initial;
+        topLevel = initial;
         arrows = initialArrows;
         visibleGenericParameters = initialGenericScope;
         usedGenericParameters = new BATree<String, StaticParam>(StringHashComparer.V);
@@ -308,23 +330,19 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
     BATree<String, Boolean> immediateDef = null;
 
     Expr newName(VarRef vre, String s) {
+        // An api-qualified name is one of the api's top level.
+        if (isApiQualified(vre)) return ExprFactory.makeVarRef(vre, Environment.TOP_LEVEL);
         InterpreterNameRewriter t = rewrites.get(s);
-
-        if (NodeUtil.isSingletonObject(vre)) {
-            if (t == null) {
-                noteUse(s, vre);
-                return vre;
-            } else {
-                return t.replacement(vre);
-            }
+        if (t == null) {
+            noteUse(s, vre);
+            return vre;
         } else {
-            if (t == null) {
-                noteUse(s, vre);
-                return vre;
-            } else {
-                return t.replacement(vre);
-            }
+            return t.replacement(vre);
         }
+    }
+
+    private static boolean isApiQualified(VarRef vre) {
+        return vre.getVarId().getApiName().isSome();
     }
 
     Expr newName(OpRef vre, String s) {
@@ -419,6 +437,9 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
             // TODO - we may need to separate this out some more because of
             // circular dependences between type names. See above.
             Component com = (Component) tlnode;
+            for (APIName exported : com.getExports()) {
+                ownApis.add(NodeUtil.nameString(exported));
+            }
             List<Decl> defs = com.getDecls();
             defsToLocals(defs);
             functionalMethodsOfDefsToLocals(defs);
@@ -435,24 +456,32 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
 
     }
 
+    /**
+     * Binds putName at the top level to what getFrom binds getName to, and
+     * says whether that changed anything.  A name that is bound already keeps
+     * its binding, since every one rewrites a reference alike, to the top
+     * level: so functions of one name, a functional method among them, join.
+     * Only a trait's binding holds more, the trait's declaration, so it takes
+     * the place of another kind's; two traits' leave the name to neither, and
+     * what is excluded so stays out.
+     */
     public boolean injectAtTopLevel(String putName,
                                     String getName,
                                     Map<String, InterpreterNameRewriter> getFrom,
                                     Set<String> excluded) {
         InterpreterNameRewriter th = getFrom.get(getName);
+        if (th == null || excluded.contains(putName)) return false;
         InterpreterNameRewriter old = rewrites.get(putName);
-        /* Empty means do  add */
-        if (old == null) {
-            rewrites_put(putName, th);
-            return true;
+        if (old != null) {
+            if (old.equals(th) || !(th instanceof Trait)) return false;
+            if (old instanceof Trait) {
+                excluded.add(putName);
+                rewrites.remove(putName);
+                return true;
+            }
         }
-        /* Equal means no change */
-        if (old.equals(th)) return false;
-        excluded.add(putName);
-        rewrites.remove(putName);
-
+        rewrites_put(putName, th);
         return true;
-
     }
 
     /**
@@ -1410,77 +1439,79 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
                 // TODO Way too many types; deal with them as necessary.
                 bug(t, errorMsg("Object extends something exciting: ", t));
             }
-            boolean hasApi = name.getApiName().isSome();
-            // The map is not consistent; the stored names lack API qualifiers.
-            // TODO fix this inconsistency.
-            if (true || !hasApi) {
-                // TODO we've got to generalize this to qualified names.
-                String s = name.getText();
-                InterpreterNameRewriter th;
-                try {
-                    th = typeEnv.get(s);
-                }
-                catch (NullPointerException x) {
-                    String msg = errorMsg("Entity ", s, " not found in typeEnv ", typeEnv);
-                    th = bug(msg);
-                }
-                if (th instanceof Trait) {
-                    Trait tr = (Trait) th;
-                    TraitDecl tdod = tr.defOrDecl;
-                    if (!(visited.contains(tdod))) {
-                        visited.add(tdod);
-                        // Process this trait -- add its name, as well
-                        // as all the members
-                        // types.add(s); // The trait is known by this
-                        // name.
-                        for (Decl dd : NodeUtil.getDecls(tdod)) {
-                            String sdd = dd.stringName();
-                            if (dd instanceof VarDecl) {
-                                //visited.add(tdod);
-                            } else {
-                                ArrowOrFunctional aof = dd.accept(IsAnArrowName.isAnArrowName);
+            String s = name.getText();
+            InterpreterNameRewriter th = declaredBinding(name, typeEnv);
+            if (th instanceof Trait) {
+                Trait tr = (Trait) th;
+                TraitDecl tdod = tr.defOrDecl;
+                if (!(visited.contains(tdod))) {
+                    visited.add(tdod);
+                    // Process this trait -- add its name, as well
+                    // as all the members
+                    // types.add(s); // The trait is known by this
+                    // name.
+                    for (Decl dd : NodeUtil.getDecls(tdod)) {
+                        String sdd = dd.stringName();
+                        if (dd instanceof VarDecl) {
+                            //visited.add(tdod);
+                        } else {
+                            ArrowOrFunctional aof = dd.accept(IsAnArrowName.isAnArrowName);
 
-                                if (aof != ArrowOrFunctional.NEITHER) {
-                                    arrow_names.add(sdd);
-                                    if (aof == ArrowOrFunctional.FUNCTIONAL) {
-                                        functionals.add(sdd);
-                                        var_rewrites_put(sdd, new FunctionalMethod());
-                                        continue; // do not add as a member
-                                    }
-                                } else {
-                                    not_arrow_names.add(sdd);
+                            if (aof != ArrowOrFunctional.NEITHER) {
+                                arrow_names.add(sdd);
+                                if (aof == ArrowOrFunctional.FUNCTIONAL) {
+                                    functionals.add(sdd);
+                                    var_rewrites_put(sdd, new FunctionalMethod());
+                                    continue; // do not add as a member
                                 }
+                            } else {
+                                not_arrow_names.add(sdd);
                             }
-                            members.add(sdd);
                         }
-                        accumulateTraitsAndMethods(NodeUtil.getTypes(NodeUtil.getExtendsClause(tdod)),
-                                                   tr.env,
-                                                   members,
-                                                   types,
-                                                   arrow_names,
-                                                   not_arrow_names,
-                                                   visited);
+                        members.add(sdd);
                     }
-                } else if (th instanceof Object) {
-                    error(t, errorMsg("Attempt to extend object type ", s, ", saw ", th));
-                } else if (th == null) {
-                    /* This was missing the "throw" for a long
-                    * time, and adding it back in actually
-                    * broke tests/extendAny.fss.  Oddly it
-                    * only seems to catch this case; if we
-                    * name an actually bogus type that causes
-                    * a more meaningful failure elsewhere.
-                    * Consequently we leave it commented out
-                    * for the moment.
-                    */
-                    // error(t,"Type extends non-visible entity " + s);
-                } else {
-                    error(t, errorMsg("Attempt to extend type ", s, " (which maps to the following Thing: ", th, ")"));
+                    accumulateTraitsAndMethods(NodeUtil.getTypes(NodeUtil.getExtendsClause(tdod)),
+                                               tr.env,
+                                               members,
+                                               types,
+                                               arrow_names,
+                                               not_arrow_names,
+                                               visited);
                 }
+            } else if (th instanceof Object) {
+                error(t, errorMsg("Attempt to extend object type ", s, ", saw ", th));
+            } else if (th == null) {
+                /* This was missing the "throw" for a long
+                * time, and adding it back in actually
+                * broke tests/extendAny.fss.  Oddly it
+                * only seems to catch this case; if we
+                * name an actually bogus type that causes
+                * a more meaningful failure elsewhere.
+                * Consequently we leave it commented out
+                * for the moment.
+                */
+                // error(t,"Type extends non-visible entity " + s);
             } else {
-                NI.nyi("General qualified name");
+                error(t, errorMsg("Attempt to extend type ", s, " (which maps to the following Thing: ", th, ")"));
             }
         }
+    }
+
+    /**
+     * What an extends clause's name is bound to: a name that the
+     * disambiguator qualified by its api, to that api's declaration of it,
+     * whatever else the name is bound to by its text alone in typeEnv.
+     */
+    private InterpreterNameRewriter declaredBinding(Id name, Map<String, InterpreterNameRewriter> typeEnv) {
+        String s = name.getText();
+        if (name.getApiName().isSome()) {
+            String api = NodeUtil.nameString(name.getApiName().unwrap());
+            InterpreterNameRewriter own = ownApis.contains(api) ? topLevel.get(s) : null;
+            if (own != null) return own;
+            Map<String, InterpreterNameRewriter> declared = apiRewrites.get(api);
+            if (declared != null) return declared.get(s);
+        }
+        return typeEnv.get(s);
     }
 
     private AbstractNode translateJuxtOfDotted(Juxt node) {
@@ -1644,7 +1675,7 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
              * etc) and if the var ref IS NOT an arrow type (a function), then
              * it looks like a method invocation.
              */
-            if (rewrites.get(s) instanceof Member && !arrows.contains(s)) return true;
+            if (!isApiQualified(vr) && rewrites.get(s) instanceof Member && !arrows.contains(s)) return true;
         }
         return false;
     }
@@ -1654,7 +1685,7 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
         if (first instanceof VarRef) {
             VarRef vr = (VarRef) first;
             String s = vrToString(vr);
-            if (rewrites.get(s) instanceof Member && !arrows.contains(s) && node.getRest().size() == 1 &&
+            if (!isApiQualified(vr) && rewrites.get(s) instanceof Member && !arrows.contains(s) && node.getRest().size() == 1 &&
                 node.getRest().get(0) instanceof ExprMI) return true;
         }
         return false;

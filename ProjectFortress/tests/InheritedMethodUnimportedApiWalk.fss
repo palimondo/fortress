@@ -1,0 +1,12 @@
+(* An object calls by its name alone a method inherited from a trait of an api that its component does not import, through a trait that it imports (declarations.tex, section "Reach and Scope of Declarations"). *)
+component InheritedMethodUnimportedApiWalk
+import LibraryNamesOtherApi.{ Round }
+export Executable
+
+object Disc extends Round
+    twice(): String = ring() || ring()
+end
+
+run(): () = assert(Disc.twice(), "ringring", "a method of the trait above the imported one")
+
+end
