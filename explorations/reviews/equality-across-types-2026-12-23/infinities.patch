@@ -1,0 +1,44 @@
+--- a/Library/FortressLibrary.fss
++++ b/Library/FortressLibrary.fss
+@@ -102,8 +102,8 @@
+     end
+ 
+ (* No type takes both a ZZ64 and an RR64, so neither converts: each has a
+-   rational value, unless it is a NaN or an infinity, which equals no number
+-   of an exact type. A number type of a program's own has no such value. *)
++   rational value, an infinity 1/0 or -1/0, unless it is a NaN, which equals
++   nothing. A number type of a program's own has no such value. *)
+ private equalNumbers(a:Number, b:Number):Boolean =
+     typecase (a, b) of
+         (x:RR64, y:RR64) => (x = y)
+@@ -118,9 +118,13 @@
+ 
+ private exactValue(a:Number):Maybe[\QQ\] =
+     typecase a of
+-        x:RR64 => if x.isFinite then Just[\QQ\](exactRR64(x)) else Nothing[\QQ\] end
++        x:RR64 =>
++            if x.isNaN then Nothing[\QQ\]
++            elif x.isFinite then Just[\QQ\](exactRR64(x))
++            else Just[\QQ\](if x > 0.0 then 1/0 else -1/0 end)
++            end
+         x:RR32 => exactValue(x.asRR64)
+-        x:QQ => if x.isFinite then Just[\QQ\](x) else Nothing[\QQ\] end
++        x:QQ => if x.isNaN then Nothing[\QQ\] else Just[\QQ\](x) end
+         x:ZZ => Just[\QQ\](x)
+         x:ZZ64 => Just[\QQ\](x)
+         x:ZZ32 => Just[\QQ\](x)
+--- a/ProjectFortress/tests/NumberMixedEqualityWalk.fss
++++ b/ProjectFortress/tests/NumberMixedEqualityWalk.fss
+@@ -179,6 +179,12 @@
+     zeroBelow: RR64 = -0.0
+     deny(l0 = nan OR g0 = nan OR l0 = infinite OR infinite = q0, "a NaN and an infinity equal no exact number")
+     assert(l0 = zeroBelow, "the zero of either sign has the value 0")
++    above: QQ = 1/0
++    below: QQ = -5/0
++    assert(above = infinite AND infinite = above AND below = -infinite, "an infinity of QQ and the RR64 infinity of its sign")
++    deny(above = -infinite OR below = infinite OR above = nearTenth, "infinities of unlike signs, and an infinity beside a finite number")
++    undefined: QQ = 0/0
++    deny(undefined = nan OR nan = undefined, "0/0 and a NaN")
+     (*) a number whose static type gives it no conversion
+     anyL: Any = l3
+     anyR: Any = r3

@@ -1,18 +1,16 @@
-<!-- What = should answer for two values whose types no type can hold, as the ZZ64 3 beside the RR64 3.0 (review-queue item 714): the judgement, a refusal, as < and + already give, reached by giving the library's general = an api of its own that a program does not see; the team's word on equality in order of time with commits, Guy Steele's half-day trial of a general = in the compiler's library on 5 January 2011 and his Equality trait of 14 January among them; who relies on =, and which laws each way keeps; the peers; the cases that embarrass each way; what the refusal costs, checked on a copy of the library. 2026-12-23. -->
+<!-- What = should answer for two numbers whose types no type can hold, as the ZZ64 3 beside the RR64 3.0 (review-queue item 714), judged again on 2026-12-24 through the original number tower: compare by exact value, not refuse and not false; what = meant from the tower to the flat library; what Guy Steele's Common Lisp and Scheme show and do not show; which of the team's sources are decisions and which unfinished work; what was right before 7 November and before 23 December, what broke when, what repairs it, with two places that the exact value does not mend; why < should follow, and two forms of it that fail; the refusal kept as a separate question, with its costs. 2026-12-23, revised 2026-12-24. -->
 
 # `=` between two types that no type can hold
 
-Written for review-queue item 714, on `main` at `28bcf32b31`, whose code is `54323c51ee`'s. It is the ground for a decision that is the curator's. No file of the original tree is changed.
+Written for review-queue item 714, on `main` at `f68e9b764a`. It is the ground for a decision that is the curator's. No file of the original tree is changed.
 
-**What was chosen, on 23 December:** the comparison by exact value, `perf-probes/generic-equals/8-equals-by-value.patch`, not the refusal that this study recommends. The coordinator chose it, by the curator's rule that the default stands after a study and a Fable review; it lands with climb batch 44's run 2 (rung B). The review, `equality-across-types-2026-12-23/evidence/fable-review.md`, finds the team's word for a refusal weaker than this study does, and the exact value stronger. The refusal stays possible later; section 5 holds what it would still cost.
+The first form of this study, of 23 December, recommended a refusal. The curator asked for it to be judged again, through the original number tower. **The judgement changed: compare by exact value.** The Fable review of the first form had come to the same (`equality-across-types-2026-12-23/evidence/fable-review.md`). Git keeps the first form.
 
 ## The judgement, in plain words
 
-Fortress has twelve built-in number types, and none is a kind of another. Where a conversion loses nothing, Fortress makes it for you: a `ZZ32` (Swift's `Int32`, Java's `int`) beside a `ZZ64` (`Int64`, `long`) becomes a `ZZ64`, and the two compare. A `ZZ64` and an `RR64` (`Double`) have no such meeting place, because neither can hold every value of the other. For those two, `n + x` and `n < x` are errors today. `n = x` is not: it says `false`, with no warning.
+Fortress has twelve built-in number types, and none is a kind of another. Where a conversion loses nothing, Fortress makes it for you: a `ZZ32` (Swift's `Int32`, Java's `int`) beside a `ZZ64` (`Int64`, `long`) becomes a `ZZ64`, and the two compare. A `ZZ64` and an `RR64` (`Double`) have no such meeting place, because neither can hold every value of the other. There are ten such pairs, each with a float in it. For them `n < x` is an error today, and `n = x` says `false`, with no warning, even for 3 and 3.0.
 
-**`n = x` should be an error too, like `n + x` and `n < x`.** That is Swift's answer. In Swift, `==` works on a type that says it is `Equatable`; the identity test has its own sign, `===`; and `Int64 == Double` does not compile. Fortress has the same two parts already: the trait `Equality`, and the operator `SEQV`, also written `===`. What stands in the way is one extra declaration in the library, a general `=` that takes any two values whatever.
-
-**Example 1. The same number, three answers.**
+**`n = x` should say whether the two are the same number, exactly.** `=` on numbers always meant that to this team, whatever types the two sides had: in the specification, in the interpreter's library from its first commit to its last, and in the code that Guy Steele wrote for rational numbers. When the number types became siblings, what changed was how two numbers meet. Nobody decided that `=` should mean something else. The answer `false` is a gap that our own change of 7 November left, and it was told to the curator in a list, never put as a question.
 
     i: ZZ32 = 3
     n: ZZ64 = 3
@@ -20,75 +18,155 @@ Fortress has twelve built-in number types, and none is a kind of another. Where 
 
     i = n          (* true,  today and after *)
     i = x          (* true,  today and after *)
-    n = x          (* today: false.   After: an error; write n.asRR64 = x, which is true *)
+    n = x          (* today: false.   After: true *)
 
-Today `i` equals both others, and they do not equal each other. Change the declaration of `i` from `ZZ32` to `ZZ64`, and a comparison in another part of the program flips from `true` to `false` without a word.
-
-**Example 2. The slip that you want to be told of.**
-
-    s: String = "3"
-    m: Maybe[\ZZ32\] = Just(3)
-
-    s = i          (* today: false.   After: an error *)
-    m = i          (* today: false.   After: an error; Swift accepts this one, by wrapping i *)
-
-These have nothing to do with floats. The same extra declaration swallows them. An answer "by value" for numbers would leave them as they are.
-
-**Example 3. Code written once for all integer types.**
+    m: ZZ64 = 9007199254740993          (* 2^53 + 1: no RR64 holds it *)
+    y: RR64 = 9007199254740992.0        (* 2^53 *)
+    m = y          (* false, today and after: they are different numbers *)
+    m.asRR64 = y   (* true: the written conversion rounds first *)
 
     euclid[\I extends Integral[\I\]\](a: I, b: I): I =
         if b = 0 then a else euclid(b, a REM b) end
+                   (* compiled today, a zero ZZ64 or ZZ32 does not equal this 0, and the program
+                      divides by zero. After: right for every integer type *)
 
-Here `b - 1` and `b < 1` are errors today, because the checker does not know that a `0` or a `1` can become an `I`. `b = 0` is accepted and is wrong: compiled, a zero `ZZ64` does not equal this 0, and the program divides by zero. After: an error at `b = 0`, and the program writes `b = b.zero`. That is how the team's own generic code asks the question (`DIVIDES`, section 1, row 9).
+**What changes against the first judgement, and why.**
 
-**If a refusal is not wanted, the second choice is the exact value** (patch 8 of the earlier probe). `false` is the one answer that I would not keep.
+| | 23 December | Now |
+|---|---|---|
+| `n = x` | an error in the program's text | the exact comparison |
+| The compiler library's refusal of `n = x` | the team's last decision | a table of conversions that was still being filled. The same library refuses `3 = 3.0` too |
+| Steele knew the exact comparison from Common Lisp | "and for Fortress wrote the other" | he wrote it for Fortress as well, for the integers and rationals, in July 2008. For a float beside an integer he left nothing in the compiler's library, neither a yes nor a no |
+| The specification's sentences on comparing numbers | left out | taken in (section 1) |
+| Whether objects with no `=` of their own may be compared at all | part of the same answer | a separate question, still open, and not about numbers (section 8) |
 
-**How sure.** That the compiler's library, as its authors left it, refuses `n = x`: certain, it is a run. That a designer of this team would refuse in the one library too, with the numbers as they are: about four in five. That `false` is the worst of the three: nearly certain.
+What stands: `false` is the worst of the three answers. The refusal can be built, at the cost that section 8 gives.
 
-**What is lost.** `a = b` for two variables typed `Any` or `Number` is an error in a program's text; it writes `a SEQV b`, or finds the types first. An object that wants `=` says `extends Equality[\Pt\]`, one phrase, and then has today's answer. And the written conversion rounds: `n.asRR64 = x` is `true` for 2^53 + 1 and 2^53. Section 6 has the small addition that mends this.
+**How sure.** That this team meant `=` on numbers to ask for the same value, whatever the types: nearly certain. That the exact comparison is the finished form here, where lossy conversions are written out (P-74): about nine in ten. The doubt is that no text of the team states a float beside a `ZZ64` exactly: the specification converts the integer, which rounds.
 
-**What it costs.** No new rule in the checker. The library's general `=` moves out of a program's sight, into an api of its own; the checker accepts the library so, and refuses the three examples. Walk, the interpreter, loads it too, and stops at `n = x` as it stops at `n < x`. Two things are open: `=/=` needs a form of its own, without which some valid comparisons are refused, and nothing of it has run as bytecode (section 5, "What a rung needs to know").
+**On `<`: it should answer in the same way,** `n < x` by exact value. The specification covers `<`, `≤`, `=`, `≥` and `>` in one sentence, and the tower treated them alike. It is later work: the two obvious ways to declare it both fail (section 4). Until then `n < x` stays an error, which tells the programmer, so nothing is wrong in silence.
 
-**Two ways for two places.** In a program's text, refuse. Inside a container of `Any`, where one list holds a string and two kinds of 3, nothing can be refused, and `k IN xs` has to say something. There the present answer stays: the elements' own `=` where they have one type, else strict equivalence.
+**What the exact value does not give back:** two small places, an infinity of `QQ` beside a float's, and a compiled `case` (section 3).
 
 ---
 
-## 1. The team's word, in order of time
+## 1. What `=` on numbers meant, from the tower to the siblings
+
+**The tower.** In mathematics every integer is a rational number, and every rational is a real. The specification's number chapters write that down as types: `ZZ` is a subtype of `QQ`, and `QQ` of `RR` (`Specification-1.0-frozen/basic-lib/basic-integers.tex:29`, `basic-lib/numbers.tex:37`), with the natural numbers and the positive, nonzero and other parts beside them. The aim is that a 3 can stand wherever a rational or a real is wanted, with no conversion, because it is one. In a tower the two sides of `n = x` are always both numbers of some common type, so the only sensible question for `=` is: is it the same number?
+
+The specification says so, in one sentence for all five operators: `<`, `≤`, `=`, `≥` and `>` "allow any rational value to be compared numerically to any other rational value" (`basic-lib/numbers.tex:371-372`), and the same for integers (`basic-lib/basic-integers.tex:590-591`). Its advanced part has eighteen types of rational numbers, and declares each of the five so that the other side may be of another of the eighteen (`advanced-lib/numbers-advanced.tex`, `RationalQuantity`). Neither `ZZ` nor `QQ` takes its `=` from `IdentityEquality`, the trait for "equal means identical". The test for "same value and same type" is another operator, `SEQV` or `===`.
+
+*Two limits of that text.* It is about integers and rationals. All of those have a common type in today's library too, since each integer type converts into `QQ`; so the sentence holds today, and says nothing of the ten pairs, which all have a float. And the Draft disagrees with itself: its types chapter calls the simple number types "mutually exclusive" (`basic/types-vals-vars.tex:501`). For a float beside an integer it has the conversion chapter: "Fortress supports the automatic conversion of integer values to floating-point values" (`basic/conversions-coercions.tex:62-66`). By that, `n = x` is `true` for 3 and 3.0. It is also `true` for 2^53 + 1 and 2^53, since the conversion rounds. The Draft has no chapter on floats that would say more, and nothing on a rational beside a float.
+
+**The interpreter's library, 2007 to 2012, built the tower with machine types:** `ZZ32` below `ZZ64`, below `ZZ`, below `QQ`, below `RR64`, below `Number` (`a874948ac:Library/FortressLibrary.fss`). Each level has its own `=`, `<` and `+`, and two numbers met at the lowest level that holds both. Steele put `QQ` into it on 21 July 2008 (`dc41d50003`, by `gls`), with `=` by numerator and denominator and `<` by cross-multiplication. So for any two integers or rationals, `=` and `<` compared exactly, across types. Only a pair with a float went through `asFloat` and rounded. By reading, `n = x` and `n < x` were ordinary calls there, and both answered by value.
+
+**Why the tower went.** A type rule. The algebra is written as traits that name the type itself, `Ring[\ZZ\]` for the integers and `Ring[\QQ\]` for the rationals. If `ZZ` is below `QQ`, an integer has both, and the rule that no type may extend two instances of one generic trait forbids it. Naden's note says that this rule "is problematic for expressing certain types of relationships such as the numeric hierarchy" (`Papers/Types/journal/justificationOfRTR.tex:568-580`). It is about what the checker can accept. It says nothing about what `=` answers.
+
+**So the siblings changed how two numbers meet, not what `=` asks.** In place of "a 3 is a rational", a 3 now converts into one. Where the conversion is exact, the question and the answer are the same as in the tower. Where no exact conversion exists, there is no meeting place, and `+` cannot go on, because a sum must have a type and there is none to give it. A comparison needs none: its answer is a `Boolean` whatever the two sides are. That is why "`=` works like `+`" holds for every pair that meets, and is silent on the ten that do not.
+
+The finished form follows from the revival's own rule. An implicit conversion may not lose anything (P-74), so the Draft's `true` for 3 and 3.0 stays, and its rounded `true` for 2^53 + 1 and 2^53 goes. That is the comparison by exact value.
+
+## 2. The team's word, in order of time
 
 `n = x` is always the `ZZ64` 3 beside the `RR64` 3.0. "Read" means that I read the code at that commit and did not run it.
 
 | | When, who | What | `n = x` |
 |---|---|---|---|
 | 1 | 2007-01-04, committed by Maessen (`72ae6881b1`, the first commit) | the interpreter's library: `opr =(a:Any, b:Any) = false`, and `=` over two `Number`s by their floats (`ProjectFortress/FortressLibrary.fss:64`, `:962`) | `true`, read |
-| 2 | undated and unsigned, in the tree from 2009-11-02 (`cec470a34b`); older than row 5's text, since it still has functions throw at a comparison | "Equality = is overridable and should be for apples-to-apples comparisons. By default equality is equivalence. It may be its own trait, with equivalence as the default definition." It leaves open whether unlike values give an exception or `false` (`Specification-1.0-frozen/appendices/future.tex:727-744`) | not said |
+| 2 | undated and unsigned, in the tree from 2009-11-02 (`cec470a34b`); older than row 7's text, since it still has functions throw at a comparison | "Equality = is overridable and should be for apples-to-apples comparisons. By default equality is equivalence. It may be its own trait, with equivalence as the default definition." It leaves open whether unlike values give an exception or `false` (`Specification-1.0-frozen/appendices/future.tex:727-744`) | not said |
 | 3 | 2007-12-06, Maessen (`91ab8926ab`) | the trait `Equality[\Self\]`, `opr =(self, other:Self)`, "excludes { Number } (** Until Number is an actual type. **)" | as row 1 |
-| 4 | 2008-03-04 and 03-06, Maessen (`d56a402b4`, `21946c933`) | the general `=` becomes `a SEQUIV b`, called "preliminary (unsatisfactory)"; its test holds a `ZZ32` 45 and an `RR64` 45.0 to be `SEQV` | as row 1 |
-| 5 | the specification's text, in the tree from October and November 2009, unchanged in the Working Draft of 2011 | `SEQV` is `false` for "different dynamic types" (`basic/objects.tex:431-433`). `=` belongs to a type and takes that type (`IdentityEquality`, `advanced-lib/algebraic-constraints.tex:138-142`; `ZZ`, `basic-lib/basic-integers.tex:144`; `QQ`, `basic-lib/numbers.tex:133`). No general `=` anywhere. `case` uses `=`, and "it is a static error if the specified operator is not defined for these types" (`basic/expressions/case.tex:52-53`) | an error, unless a coercion helps |
-| 6 | the same text, the coercion chapter | "Fortress supports the automatic conversion of integer values to floating-point values" (`basic/conversions-coercions.tex:62-66`). A type parameter has no coercions: `:348` | by this sentence `true`, rounded |
-| 7 | 2008-07-09, Ryu, "Implemented RR32 with Guy" (`9a842ffca9`); 2008-12-15, Maessen (`267a1c8daf`) | tests that compare the ten pairs: six lines of `testRR32.fss`, an integer beside an `RR32`, as `assert(truncate v, four)`; two of `expTest.fss`, an `RR64` beside `1/256` | they expect `true` |
-| 8 | 2008-09-30, Maessen (`e109c98122`) | "We need to do the coercion explicitly on the Fortress side using `asFloat()`" | `true`, by `asFloat(self) = asFloat(b)` |
-| 9 | 2009 to 2012, the interpreter's library as left (`a874948ac:Library/FortressLibrary.fss:96`, `:357`, `:628`) | both together: the general `=` by `SEQV`, `Number`'s by floats. Generic code asks for zero as `self =/= self.zero` | `true`, read. So is 2^53 + 1 beside 2.0^53 |
+| 4 | 2008-03-04 and 03-06, Maessen (`d56a402b4`, `21946c933`) | the general `=` becomes `a SEQUIV b`, called "preliminary (unsatisfactory)" | as row 1 |
+| 5 | 2008-07-09, Ryu, "Implemented RR32 with Guy" (`9a842ffca9`); 2008-12-15, Maessen (`267a1c8daf`) | tests that compare the ten pairs: six lines of `testRR32.fss`, an integer beside an `RR32`, as `assert(truncate v, four)`; two of `expTest.fss`, an `RR64` beside `1/256` | they expect `true` |
+| 6 | **2008-07-21, Steele (`dc41d50003`)** | `QQ`, `NN32` and `NN64` join the tower: `=` and `<` exact for every pair of integers and rationals; a pair with a float still by floats, through `asFloat` from 2008-09-30 (`e109c98122`) | `true`, read |
+| 7 | the specification's text, in the tree from October and November 2009, unchanged in the Working Draft of 2011 | the five comparisons between any two rational values, numerically (section 1). `SEQV` is `false` for "different dynamic types" (`basic/objects.tex:431-433`). No general `=` for any two values. `case` uses `=`, and "it is a static error if the specified operator is not defined for these types" (`basic/expressions/case.tex:52-53`) | `true`, by row 8 |
+| 8 | the same text, the coercion chapter | an integer converts into a float by itself (`basic/conversions-coercions.tex:62-66`); a type parameter has no coercions (`:348`) | `true`, rounded |
+| 9 | 2009 to 2012, the interpreter's library as left (`a874948ac:Library/FortressLibrary.fss:96`, `:357`, `:628`) | the general `=` by `SEQV`, `Number`'s by floats, `QQ`'s exact | `true`, read. So is 2^53 + 1 beside 2.0^53 |
 | 10 | 2009-06-09, Allen (`e7f37cb550`) | the compiler's library starts as a copy, with `opr =(a:Any, b:Any)` commented out | an error, read |
-| 11 | 2009-11-17, Maessen with Allen, Hilburn and Kilpatrick (`128f313b5`); 2010-01-13, Allen (`d0cde7d178`) | "as we gradually migrate to a flat numeric hierarchy". `ZZ64` excludes `RR64`. `RR64` converts from `RR32` and a float numeral, from no integer | an error, read |
+| 11 | 2009-11-17, Maessen with Allen, Hilburn and Kilpatrick (`128f313b5`); 2010-01-13, Allen (`d0cde7d178`) | "expect more coercions to come on line as we gradually migrate to a flat numeric hierarchy". `ZZ64` excludes `RR64`. `RR64` converts from `RR32` and a float numeral, from no integer | an error, read |
 | 12 | 2011-01-05, Steele, 16:32 to 22:25 UTC (`4a3f153757`, `8f7e5410a3`) | he puts `opr =(a:Any, b:Any) = (a===b)` into the compiler's library, and takes it out the same day, "Not fully fixed, but better" | `false` for six hours, read |
-| 13 | 2011-01-14, Steele (`96e8af4c7a`), after four small tests of the idea on 13 and 14 January | `CompilerAlgebra`: `trait Equality[\Self\] comprises Self`, with `=` by `SEQV`, and `opr =/=[\T extends Equality[\T\]\](a: T, b: T)`, for equal types only | an error, read |
-| 14 | 2011-11-03, Steele, "Some tweaks to use of Equality trait" (`4a1ca19d84`); 2012-06-06 (`59fdeff622`) | `ZZ32`, `ZZ64`, `RR64`, `RR32` and `Character` each extend `Equality` of themselves, as `Boolean` did; later `ZZ`, `NN32`, `NN64`. `StandardTotalOrder` extends `Equality`. A container drafted for the same library, commented out, asks its elements for it: `trait Condition[\E extends Equality[\E\]\]` (2011-09-02, `b2f311d662`, `Library/CompilerLibrary.fsi:191` today) | an error. Run on today's tree: 'Could not check call to operator =' |
-| 15 | 2012, the restart (`Documentation/Specification/`) | the overview of operators is the old text. The chapters on coercion, objects and `case` hold only their headings. The number types are "mutually exclusive" (`Prose/Language/types.tick:978`) | silent |
+| 13 | 2011-01-14, Steele (`96e8af4c7a`) | `trait Equality[\Self\] comprises Self`, with `=` by `SEQV`, and `opr =/=[\T extends Equality[\T\]\](a: T, b: T)` | an error, read |
+| 14 | 2011-11-03, Steele (`4a1ca19d84`); 2012-06-06 (`59fdeff622`) | each number type and `Character` extends `Equality` of itself, as `Boolean` did | an error. Run on today's tree: 'Could not check call to operator =' |
+| 15 | 2011-09-19, `chmf` (`489d3c1bb3`) and 2011-11-23, Tristan (`25f7cf9132`) | `ZZ32` and `NN32` get a method `asRR64()`; the programs of 2012 write it out (`BirdyLib/BirdCount2c.fss:92`, `:99`) | – |
+| 16 | 2012-05-22 and 2012-06-12, Steele (`e177c3e2c2`, `304f2743af`) | conversions between the integer types still arrive: `NN32` into `NN64`, and the four fixed widths into `ZZ` | an error, read |
+| 17 | 2012, the restart (`Documentation/Specification/`) | the chapters on coercion, objects and `case` hold only their headings. The number types are "mutually exclusive" (`Prose/Language/types.tick:978`) | silent |
 
-**Where the later word departs on purpose.**
+### Where the sources pull apart: which is a decision, which is unfinished
 
-- *The numbers became siblings.* A commit message says so (row 11), and P-43 rests on it.
-- *`=` became a property that a type claims for itself.* Row 14 builds it alike for all the types, which is P-26's test for code that counts as a decision. It is the second half of the old note's sentence, "it may be its own trait, with equivalence as the default definition" (row 2). Row 2's first half, the general `=`, was tried and left.
+- **The siblings are a decision.** A commit message says so (row 11), it is built for all the types, and Naden gives the reason. P-43 rests on it. Its subject is the types, not the answer of `=`.
+- **`Equality[\T\]` is a decision, about how a type says that its values compare with each other.** Row 14 builds it alike for all types, which is P-26's test. It has one type on both sides, so it is silent on two different types. The exact comparison does not touch it: each type keeps its own `=`.
+- **The refusal of `n = x` in the compiler's library is unfinished work.** Four things show it. The commit that starts the flat numbers says "expect more coercions". They kept coming, integers first, until June 2012, less than three months before the last commit (row 16). The same library refuses `3 = 3.0`, and `i = x` for a `ZZ32`, which the Draft promises and which nobody would want (`coordinator/CLIMB-BATCH-27.md:1305`, a run). And no text of the team says that such a comparison ought to be an error. The first form of this study counted this refusal as their last word. That was the mistake.
+- **What `asRR64()` means is not known** (row 15). It may be the start of a rule "into a float, write it", or a way round the missing conversion.
+- **The six hours of 5 January 2011 decide nothing.** The commit that takes the general `=` out also comments out `Boolean`'s `=` and removes a check from `OverloadSet.java`: a way round trouble in the compiler. `Boolean`'s came back; the general one did not, and neither did `assert` of two `Any`s, "This is incomplete" (`Library/CompilerLibrary.fss:62`), or `Some`'s `=` (`CompilerBuiltin.fss:1320-1321`).
 
-**Where it is only unfinished.**
+### What Steele's knowledge shows, and what it does not
 
-- *Why the general `=` went on 5 January is not written down.* The same commit repairs `OverloadSet.java`, so it may have gone as a workaround for the compiler. What counts for me is that it never came back in the next nineteen months, while its author reworked `Equality` again and again (`5732babb2d`, `9884fb7e9e`, `b2f311d662`, `4a1ca19d84`, `655e65d530`, `59fdeff622`).
-- *`Some`'s `=` and `IN` are commented out* in the compiler's library (`CompilerBuiltin.fss:1320-1321`), and `BirdyLib/List` has no `=`: a container of any element had no way to say "if the element can". Members under a condition were not built. The checker has them now (P-151); walk's half is open (R-774, R-777).
-- *`RR64` takes no integer*, against row 6. The curator settled that: exact conversions are implicit, lossy ones written (P-74).
+| Language | His part | The number comparison | The strict test beside it |
+|---|---|---|---|
+| Common Lisp | wrote the book, and reports the vote of January 1989 | `=` compares an integer and a float exactly, since "this change prevents the breakdown of transitivity" ([CLtL2, 12.1](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/html/cltl/clm/node122.html)) | `eql`: `(eql 3 3.0)` is false |
+| Scheme | an author from the start, and of the R5RS report | "a tower of subtypes"; `=`, `<`, `>`, `<=`, `>=` together "are required to be transitive", with the note that the traditional ones in Lisp-like languages are not ([R5RS, 6.2](https://conservatory.scheme.org/schemers/Documents/Standards/R5RS/HTML/r5rs-Z-H-9.html)) | `eqv?` |
+| Java | an author of the language specification | `long == double` converts and rounds: 2^53 + 1 `==` 2.0^53 is `true` (run) | `Long.equals(Double)` is `false` |
+| Fortress | the interpreter's `QQ`, July 2008 | exact between any integer and rational, `=` and `<` alike | `SEQV` |
 
-**A mixed collection.** I found no search in one. The team's lists of `Any` carry format arguments and generated values (`Library/Format.fss:408-438`, `ReflectiveQuickCheck.fss:245`); its lists and sets of `Number` are built and printed (`demos/Generator2Demo.fss:67-79`). Two of its tests rest on a general `=` across types: `GS3.fss:22` wants a `G[\String\]` and a `G[\ZZ32\]` unequal, and `generatorTest.fss` compares values typed `Number`.
+- **It shows** that he knew the exact comparison, that he wrote it for Fortress where he wrote numbers across types at all, and that in each of his languages 3 and 3.0 are equal under the number comparison, with a second, stricter test beside it for those who want the types to count. Fortress has the same two: `=` and `SEQV`.
+- **It does not show** that he chose against it for Fortress. The first form of this study said that he "wrote the other". What he wrote in January 2011 is what one type offers for itself. Nothing in it speaks of two number types, and I found no word of his on the question in the commit messages, the library, the papers or the talks that the tree has.
+- **Nor does it show** that he would have made `n = x` exact in Fortress. The pair with a float was rounded in his interpreter's tower too, and the Draft's conversion rounds. That step is ours, by P-74.
+- What a general `=` over any two values should do is another matter. The team tried it more than once and was never content with it: "preliminary (unsatisfactory)" in 2008, six hours in 2011.
 
-## 2. Who relies on `=`
+## 3. How the revival came to `false`, and what gives back what
+
+### Four steps, and what each one said
+
+1. **27 September 2026, the siblings** (`d846e3644c`). `Number` loses its operators over any two numbers, `<` and `+` among them. The rung's worker keeps one, `=`, because without it "`3 = 3.0` would be `false` with no error" (`compile-ladder/rung-flat-tower/REPORT.md`, decision D1). Exact numbers compare exactly by it, a float after rounding. D1 names the way not taken, "comparing a float by its exact rational value", as the curator's to decide. I found no item that put it to him.
+2. **7 November, `Number`'s `=` goes** (`a97d60dc60`). The curator had struck `asFloat`, "Strike.", and the `=` built on it with it, for a good reason: it forced every number type of a program to supply a float. The rule written with it was that two numbers compare "only where a coercion carries one into the other (P-74); otherwise the program writes the conversion" (P-165, that day). The tree did something else: whatever no conversion reached fell to the general `=`, which said `false`. So D1's warning came true. The curator was told in a list, "so `1/2 = 0.5` is `false`", under "not questions" (`coordinator/CLIMB-BATCH-27.md:599`). **The strike was decided. The answer `false` was not: it only followed.** The same day brought 42 declarations for the pairs that convert, 82 by December.
+3. **23 December, the 82 go and the general `=` becomes generic** (`82a6177fb4`, climb batch 43).
+4. **The same day, item 714** asked for the first time what `=` should say where no type takes both.
+
+So this is no new wish. It is the unfinished end of the change of 7 November, seen because the change of 23 December went through the same place.
+
+### Was the change of 23 December right?
+
+**Yes in its form; it was not complete.** With the 82, a pair answered rightly only if somebody had written it down. Fifteen pairs that meet at a third type were `false`, a `ZZ32` 7 beside an `NN32` 7 among them, and a program's own number type needed one declaration for each type that converts into it. One generic `=` lets the conversion do that work, as it does for `+`. Nothing in the team's work speaks for 82 pairs.
+
+What was missed is that the 82 did a second job. A compiled call chooses its declaration by the run-time types of the values. So in generic code, and for a number held in a variable typed `Any` or `Number`, a zero `ZZ64` beside the numeral's `ZZ32` 0 still found the declaration for that pair. The generic `=` has no such declaration to find, and its body said `false`. The reports had tested numbers of known types only; the rung's skeptic found generic code, after the curator's yes. Going back to the 82 would bring the fifteen wrong pairs back, and leave the ten wrong as well. Putting the exact comparison into the body of the one `=` does the second job for every pair.
+
+### What was right before, what broke when, what repairs it
+
+"Exact" is patch 8, as fitted for climb batch 44's run 2.
+
+| What a program asks | Was right | Broke | Today | With the exact comparison |
+|---|---|---|---|---|
+| **The ten pairs** at equal values, `n = x` | until 7 November | `a97d60dc60` | `false`, both paths | **right, both paths** (`NumberMixedEqualityWalk`, run under walk and compiled) |
+| The pairs that meet at a third type, as `ZZ32` and `NN32` | until 7 November for the four pairs of that time; eleven more came with the 8- and 16-bit types | the same | right, both paths, since 23 December | the same |
+| `b = 0` in code over `I extends Integral[\I\]` | until 23 December, compiled; walk always | `82a6177fb4`, at `ZZ64`; at `ZZ32` together with R-1541 | compiled `false`, and Euclid divides by zero | **right** at `ZZ64`, `ZZ32` and `ZZ`: walk run here; compiled, the same comparison as a program's own function ran at all three (`reviews/batch-43-review.md`, section 2), and `v = 0` with the patch itself at `ZZ64`, `RR64` and `ZZ` (`MeetEqualityByValue`). This very Euclid has not run compiled with the patch |
+| `a = 7`, `a = i` for a number typed `Any`, `Number` or by a type parameter | until 23 December, compiled; walk always | `82a6177fb4` | compiled `false` | **right, both paths** (the same test) |
+| Counting 3 in a `List[\Any\]` of a `ZZ64`, an `RR64` and a `ZZ32` 3 | under walk until 7 November, by reading; compiled in part until 23 December | both | walk 3, 2 and 2 by the key's type, compiled 1 | **3 for each key**; walk run here, compiled by the same body |
+| **An infinity of `QQ` beside an `RR64`'s,** `1/0 = 1.0/0.0` | until 7 November, by reading | `a97d60dc60` | `false` | **still `false`.** Patch 8 gives an infinity no exact value. `infinities.patch`, beside this note, adds it in five lines on top of patch 8; run under walk only |
+| **A compiled `case` that needs the general `=`:** `case x of n => …` for one of the ten pairs, or a `case` over an object with no `=` | not known: the code before 23 December was not run | perhaps `82a6177fb4`, which made that `=` generic | the code generator stops, 'Error trying to close method scope' (R-1690) | **the same.** It is a defect of the code generator, with its own repair. An `if` in its place runs |
+| `1/3 = (1/3).asRR64`, `2^53 + 1 = 2.0^53` | never: they answered `true` until 7 November by rounding | – | `false` | `false`, which is right |
+| `n < x` | until 27 September, rounded | `d846e3644c` | refused | refused; section 4 |
+
+**So: for every pair of finite numbers of the library's types, yes, it gives back what the two changes took, on both paths.** Two places remain, in bold: the infinities, which the five lines repair, and the compiled `case`.
+
+*What differs between the paths and is no loss.* An `RR32` nearest 0.1, held at `Any` or a type parameter, beside `0.1`: walk says `true`, compiled `false` (`XXXNumeralBesideAnyWalk`), because compiled the numeral is an `RR64` there. Before 23 December the comparison was `false` even between known types. A program's own number type held at `Any` is the other case; both end when walk runs the checker.
+
+## 4. `<` and its kin
+
+**They should answer as `=` does.** The specification's sentence covers all five operators at once, and its trait for orders makes them one thing: `a = b` exactly where `a CMP b` is `EqualTo` (`advanced-lib/algebraic-constraints.tex:304`). The interpreter's library says the same of its own trait, "partial ordering using <,>,<=,>=,=, and CMP" (`Library/FortressLibrary.fss:223`). In the tower, `n < x` and `n = x` were both answered. In Common Lisp and Scheme they go together too.
+
+**We parted them, and by an argument that does not hold for either.** On 27 September `<` left `Number` with the operators that "take any number and answer in floating point". Decision D1 kept `=` because "it answers a `Boolean`, not a float, so it is not what route A removes". The same is true of `<`. The line runs between `+`, `-`, `MIN` and `MAX`, which must give back a number of some type, and the comparisons, which do not.
+
+**What a gap there does meanwhile.** An error tells the programmer, and `n.asRR64 < x` is what to write, rounded. So it is a missing answer, not a wrong one. The odd part is that `n = x` may be `false` and the program cannot ask which is larger.
+
+**How it could be declared is open.** I tried two forms on a copy of the library with patch 8, under walk:
+
+| Form | What happens |
+|---|---|
+| One declaration for any two numbers, `opr <[\T extends Number\](a: T, b: T)` | walk refuses the library as it loads: beside `StandardPartialOrder`'s own `<`, "neither is found to be more specific than the other". A third declaration for the types that are both does not help |
+| Two declarations, `(RR64, QQ)` and `(QQ, RR64)`; the other exact types convert into `QQ` | `n < x`, `x < n` and `q < f` are right, 2^53 + 1 beside 2^53 too. But `i < f`, a `ZZ32` beside an `RR64`, valid today, stops: 'Ambiguous coercion', since the `ZZ32` converts into both |
+
+The general `=` escapes the first problem because it takes any two values whatever. A `<` like that would take a string beside a number, which nobody wants. So `<` needs a small design of its own: perhaps the second form with one more declaration for each type that converts into `RR64`, perhaps a bound that walk and the checker both read. The comparison itself is written: `exactValue` of both sides, then `QQ`'s own `<`. `OrderBesideEquals.fss` holds the cases.
+
+## 5. Who relies on `=`
 
 | Use | Where | What it needs |
 |---|---|---|
@@ -110,15 +188,13 @@ Here `b - 1` and `b < 1` are errors today, because the checker does not know tha
 | Symmetric | yes | yes | yes |
 | Transitive, the library's numbers | **no**: `i = n`, `i = x`, not `n = x`; also `i = q`, `i = x`, not `q = x` | yes, since every implicit conversion is exact | no false answer; the third is not a program |
 | Transitive, with `Wide` | **no** | **no**: `Wide(3) = n`, `n = x`, not `Wide(3) = x` | no false answer |
-| Agrees with `<` | `n = x` is `false` where `n < x` is refused | the same mismatch: an equality with no order beside it | yes, both refused |
+| Agrees with `<` | `n = x` is `false` where `n < x` is refused | never against it; until `<` follows, an equality with no order beside it | yes, both refused |
 | The same answer when `ZZ32` widens to `ZZ64` | **no**, silently | yes | no, but you are told |
 | The same when a number is held at `Any` | compiled **no**: `i = n` turns `false` | yes for the library's numbers | refused in a program's text |
-| Walk and compiled alike | not at `Any` or in generic code (P-209) | yes, but for the rest of the exception | both refuse, walk when the line runs, as for `<`; at `Any` walk goes on comparing two numbers that have a common type, until it runs the checker |
-| Survives a new type that holds both | **no**: `false` would become `true` | yes | yes: an error would become an answer |
+| Walk and compiled alike | not at `Any` or in generic code (P-209) | yes, but for the end of section 3 | both refuse, walk when the line runs |
+| Survives a new type that holds both, as a 128-bit float | **no**: `false` would become `true` | yes | yes: an error would become an answer |
 
-The last line matters for a library that grows. The day someone adds a 128-bit float, `n = x` has a meeting place. Under `false`, old programs change their answers.
-
-## 3. The peers, as context
+## 6. The peers, as context
 
 | | An integer beside a float | What it regrets or warns of |
 |---|---|---|
@@ -127,13 +203,11 @@ The last line matters for a library that grows. The day someone adds a 128-bit f
 | Scala | as Java for `==`, by value also when boxed | "Universal equality is convenient. But it is also dangerous since it undermines type safety." Scala 3 adds an opt-in refusal ([multiversal equality](https://docs.scala-lang.org/scala3/reference/contextual/multiversal-equality.html)) |
 | Python, Julia | by exact value: 2^53 + 1 is not 2.0^53, 3 is 3.0 (Python run) | equal numbers must hash alike ([Julia](https://docs.julialang.org/en/v1/base/math/)); in Python 3 and 3.0 are one key of a dictionary (run). `Fraction(1,10) == 0.1` is `False` (run) |
 | Clojure | two operators: `(= 1 1.0)` is false, `(== 1 1.0)` is true | "It would be difficult (if it is even possible) to make `hash` consistent with `=` if it behaved like `==`" ([guide](https://clojure.org/guides/equality)) |
-| Common Lisp | `eql` is strict by type, `=` compares numbers by exact value | the old rule rounded; the vote of January 1989 made it exact, since "this change prevents the breakdown of transitivity" ([CLtL2, 12.1](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/ai-repository/ai/html/cltl/clm/node122.html)) |
+| Common Lisp, Scheme | section 2 | the old rule rounded, and broke transitivity |
 
-Languages that check types before they run refuse; languages that do not compare by exact value. Only boxed Java and Clojure's `=` say `false`, and Clojure gives you the other operator beside it. The Swift, Rust, Haskell and Scala entries but the quotation are from knowledge of the languages, not run here.
+Swift's refusal is the peers' best case for the other answer. It fits a language in which no two number types meet by themselves: there `i = n` is refused for variables as `i + n` is. Fortress converts, and compares a `ZZ32` with an `RR64` today. The Swift, Rust, Haskell and Scala entries but the quotation are from knowledge of the languages, not run here.
 
-Common Lisp counts twice here. Guy Steele wrote the book that reports that vote. So the author of rows 12 to 14 knew the answer by exact value well, and for Fortress wrote the other.
-
-## 4. The cases that could embarrass each way
+## 7. The cases that could embarrass each way
 
 Run under walk on the landed library, on the one with patch 8's library part, and on one without a general `=`; the landed one also compiled. "Refused" is the checker's answer (`RefusedEquals.fss`).
 
@@ -144,129 +218,99 @@ Run under walk on the landed library, on the one with patch 8's library part, an
 | 1/10 (`QQ`) and the `RR64` 0.1 | `false` | `false`, though `tenth = 0.1` with the numeral is `true`: right, and hard to explain | told |
 | 1/4 and the `RR64` 0.25 | `false`: wrong by value | `true` | told |
 | A NaN | equals nothing, also held at `Any` | the same | the same |
-| An infinity beside an integer | `false` | `false` | told |
+| An infinity beside a finite number | `false` | `false` | told |
 | 0.0 and -0.0 | `true`, also at `Any`; `SEQV` says `false` | the same | the same |
 | A size (a `nat` used as a value) | it is a `ZZ32`: no new case | the same | the same |
-| `'a' = 97`, `"3" = 3`, `Just(3) = 3`, a list and its element | `false`, silently | **`false`, silently** | told |
-| `Just` of a `ZZ32` 3 and of a `ZZ64` 3 | `false` | **`false`, beside `i = n` `true`** | still `false`: `Maybe`'s own `=` takes any other `Maybe` |
-| A `List[\ZZ32\]` and a `List[\ZZ64\]` of 3 | `false` | **`false`**, the same | told |
-| A list literal of mixed numbers, counted for 3 in a `List[\Any\]` of `ZZ64`, `RR64`, `ZZ32` 3s | walk: 3 for a `ZZ32` key, 2 for the others; compiled: 1 for each | 3 for each | as landed |
-| Two values typed `Any` or `Number` | the types decide | by value | **refused**: the price |
-| An object with no `=` | `SEQV` | `SEQV` | **refused until it extends `Equality`**: the price |
+| `'a' = 97`, `"3" = 3`, `Just(3) = 3`, a list and its element | `false`, silently | `false`, silently | told |
+| `Just` of a `ZZ32` 3 and of a `ZZ64` 3; a `List[\ZZ32\]` and a `List[\ZZ64\]` of 3 | `false` | **`false`, beside `i = n` `true`** | `Maybe`: still `false`; the lists: told |
+| Two values typed `Any` or `Number` | the types decide | by value | **refused** |
+| An object with no `=` | `SEQV` | `SEQV` | **refused until it extends `Equality`** |
 | Generic `b = 0` | compiled wrong | right | told |
-| The speed of generic `=` in a hot loop | none lost: at one type the dispatch runs the type's own `=`, and the general body is never entered | the same for numbers; two type tests more for objects without `=` | none lost, and with a bound the checker knows the declaration. No timing was taken |
+| The speed of generic `=` in a hot loop | none lost: at one type the dispatch runs the type's own `=`, and the general body is never entered | the same for numbers; two type tests more for objects without `=` | none lost. No timing was taken |
 
-**What the exact value does not mend** is the third column's bold lines. It answers one family of comparisons, bare numbers of the library's own types. It stops at a program's number type, at any container and at every slip between a number and something else.
+The exact comparison is about numbers. It leaves a string beside a number, and one container beside another, as they are.
 
-**One more point against the exact value.** P-43 says that `Number` has "no catch-all operators". Patch 8 is one, spelled as a type test inside the general `=`.
+## 8. The refusal, a separate question
 
-## 5. The judgement, with its costs
+The first form of this study answered two questions with one step, a library whose general `=` a program does not see. For numbers that is now withdrawn. The other question stays: **may a program compare any two values at all, a string with a number, or two objects that declare no `=`?** Today it may, and gets `SEQV`. The team's `Equality[\T\]` points to "no, a type says that it can be compared", as Swift's `Equatable` does. It is the curator's to decide, since it changes P-165 and P-168. Nothing in the exact comparison prevents it later. Under the refusal, the exact comparison would stay inside the library, for the elements of containers, and it could stay in sight for numbers.
 
-### Why a designer of this team would refuse
+What was checked for it, so that nobody has to do it again:
 
-1. **It is their last word, and by the curator's rule it wins.** P-26: code counts as a decision "where the team built it alike for all its types". Rows 13 and 14 are that. The interpreter's `=` is the earlier word, and its answer rested on the tower that the same people took down.
-2. **Their text agrees.** The Working Draft has no general `=`, gives `=` one type, and asks for a static error in `case`.
-3. **It is what "`=` works like `+`" says** (P-165). With a general `=`, `=` is the only operator that never refuses.
-4. **It adds no rule.** The checker refuses because no declaration fits, which is how every other call is refused. Nothing names `=`, so P-190 is kept.
-5. **It can be taken back.** A program that is refused today can be given an answer tomorrow, and no other program changes. An answer given today cannot be refused tomorrow without breaking programs.
-6. **It is what users of `fortress compile` have now.** The compiler's library refuses `n = x` today (`EqRefused`, in Commands). At the switch-over, `false` would be a step back.
+- *The small form.* The general `=` and `=/=` move to an api of their own, `GeneralEquality`, which the library's components import and a program does not see. The checker finds no error in the main component, the new one, or the other twelve that the gate compiles. Of 21 comparisons in `RefusedEquals.fss` ten are refused. C4 checks with no error. Of 100 of the team's tests 60 pass, 34 stop as today, three lack a helper, and three are refused at an `=` (`GS3`, `OverloadConstructor2`, `OverloadConstructor3`). Under walk, 190 of 200 team tests pass, seven lack a helper and three stop.
+- *The whole form.* The two declarations go, and generic code says `E extends Equality[\E\]`. The checker then reports 40 errors at 23 places of `FortressLibrary.fss`, each a comparison of two values of an unbounded type parameter.
+- *Its price.* Every object without an `=`, every value typed `Any`, and every generic body without a bound is refused until the program says more.
+- *What a rung would need to know.*
+  1. Walk's loader never ends if a program imports the general `=` by name (R-1692); `import GeneralEquality.{...}` loads.
+  2. Nothing of it has run as bytecode.
+  3. `b = b.zero`, which a refused `b = 0` becomes, dies compiled (R-1602).
+  4. `=/=` is the harder half. With only the two declarations moved, the valid `n =/= i` is refused, 'Ambiguous coercion'. Steele's form of 14 January 2011, `opr =/=[\T extends Equality[\T\]\](a:T, b:T)`, cures it under walk; the checker still refuses `Just(1) =/= Just(1)` and reports one Return Type Rule error. `small-form.patch` holds it; it applies on `main` at `e409f060b4` and is a probe's.
 
-### What the refusal costs, checked
+## 9. What is ready, what comes later, what a change of mind costs
 
-*The small form.* The general `=` and `=/=` stay as they are, but in an api of their own, which the library's components import and a program does not see, unless it writes `import GeneralEquality.{...}`. Taking the two lines out of `FortressLibrary`'s api alone is not allowed: of a set of overloaded declarations "it is not permitted to export some of them and not others" (`basic/components/source-code.tex:424-425`), and the checker says so. On copies of the library:
+**Ready for climb batch 44's run 2,** at the curator's word (`coordinator/HELD.md`, 23:00):
 
-- The checker finds no error in `FortressLibrary`, in the new component, or in the other twelve components that the gate compiles. What that leaves of `=/=` is point 4 below.
-- `RefusedEquals.fss` has 21 comparisons by `=` and `SEQV`. All are accepted today. Ten are refused: `n = x`, `q = x`, `s = i`, `c = i`, `m = i`, a list of `ZZ32` with one of `ZZ64`, two objects that declare no `=`, two `Any`s, two `Number`s, and the generic `b = 0`. Accepted are `n = i`, `i = u`, `n = 7`, `n.asRR64 = x`, `x = y` for an `RR32` `y`, `b = b.zero`, `a SEQV b`, a pair with its elements' types the other way round, and two lists of one type.
-- microGPT's C4 checks with no error. Of 100 of the team's tests, checked one by one, 60 pass and 34 stop with the messages that they give today. Three find no helper component, since my copy left `test_library` out. Three are refused at an `=`: `GS3.fss`, and `OverloadConstructor2.fss` and `OverloadConstructor3.fss`, whose generic object compares two values of an unbounded `T` and needs `T extends Equality[\T\]`.
-- Walk loads the library in this form if `FortressLibrary` writes `import GeneralEquality.{...}`. Numbers with a common type compare as before, `n = x` stops, 'Failed to find any matching overload', and lists, sets, `Just`, `IN` and `assert` of a pair answer as before. A program that imports `GeneralEquality.{...}` has today's answers back: `n = x` is `false`, and an object with no `=` equals itself.
-- Under walk, the same 200 team tests as below give the same result, 190 pass and the same three stop.
-- `assert(n, x)` stays a call of a generic function, so it is not refused. It fails, loudly: 'FAIL: ZZ64: 3 =/= RR64: 3.0'.
+- `coordinator/evidence/climb-batch-44-run-2-patches/B/8-equals-by-value.patch`: the body of the general `=` and three private helpers, 51 lines in `FortressLibrary.fss`, and its two tests. It has been on one tree with the run's other patches; both libraries compile, and its tests pass on both paths. It touches neither the checker nor walk. The whole suites, the count stage and microGPT have not run with it; the run's gate does that.
+- `infinities.patch`, beside this note, on top of it: five lines and four assertions. `NumberMixedEqualityWalk` fails at them without it and passes with it, under walk. It has not run compiled. If the rung has no room, the infinities can wait: they are `false` today.
+- One test more is worth its place in the rung: the generic Euclid at `ZZ64`, `ZZ32` and `ZZ`, on both paths, since that is what the change of 23 December broke. `BeforeAndAfter.fss` has it.
+- The sentences: the general `=` in `Specification/appendices/changes.tex`, the entry `revival-generic-equals`, by the wording of `perf-probes/generic-equals/REPORT.md`, section 15.5; and P-165's clause. Words for it: "Two numbers of different types compare by `=` at the narrowest type that both convert into, and where no type takes both, by their exact values. Any other two values compare by `SEQV`, unless their type declares an `=`."
 
-*The whole form.* The two declarations leave the component too, and generic code that compares says so, `E extends Equality[\E\]`.
+**Later:** `<` and its kin, after a probe of the form (section 4). The compiled `case` (R-1690). R-1541, which the exact comparison hides here and does not repair. A hash, if one is ever built on `=`, must give equal numbers one value (F-524). The question of section 8.
 
-- The checker then reports 40 errors at **23 places** of `FortressLibrary.fss`. Each compares two values of a type parameter that no bound gives an `=`: four in `assert` and `deny`, one in `MATCH`, two `IN`, four in `Just`, one in `indexOf`, the array's `=`, eight in four reductions over pairs, two in the `=` of tuples. No comparison of two known types is among them.
-- Walk loads the library, and all pairs of numbers that have a common type still compare, the ones that meet at a third type too: `i = u` for a `ZZ32` and an `NN32`. `n = x` stops: 'Failed to find any matching overload'.
-- Of 200 team tests drawn at random from 325, 193 could run in my folder, and 190 pass under walk. The three that stop: `GS3.fss` (two unlike instances, which it wants unequal), `ReflectiveQuickCheckTest.fss` (two objects of `Library/Reflect.fss:138` that declare no `=`), and `Brackets.fss:35`, `=/=` between a `ZZ64` and a `ZZ32`, 'Ambiguous coercion': `=/=` needs Steele's bounded form of row 13. Walk sees no static types, so this count is a floor.
+**What a later change of mind would cost.**
 
-*What a rung needs to know.*
+| From exact to | Cost |
+|---|---|
+| a refusal | the checker names each place, and `n.asRR64 = x` is what to write there. The library part is the small form of section 8, and patch 8's body stays in it |
+| `false` | silent: programs would change their answers and nobody would be told. The one way that should not be taken back |
+| rounding, as Java and the Draft | the body only; silent too, but only for numbers that a float cannot hold |
 
-1. **Walk's loader never ends if the import is by name,** `import GeneralEquality.{opr =, opr =/=}`, my first form. The loop is the fixed point in `Driver.evalComponent` (`ProjectFortress/src/com/sun/fortress/interpreter/Driver.java:198-207`).
-   - By reading, `DesugarerVisitor.injectAtTopLevel` (`interpreter/rewrite/DesugarerVisitor.java:438-458`) meets two sources for `=`, drops the name, notes it in `excludedImportNames`, and reports a change. The import by name (`Driver.java:301`) and `Driver.injectLibraryTraits` (`:339-353`) put it back in the next round without looking at that note. The import on demand looks (`:320`, `:325`), and so the loop ends there.
-   - It is a defect of today's tree, with a five-line program: R-1692. The rung can write `{...}` and leave it, but a program that imports the general `=` by name would meet it, so its repair belongs there.
-2. **None of the refusal has run as bytecode.** On the compiled path only the checker ran: on `FortressLibrary`, `GeneralEquality`, the other twelve components, `RefusedEquals.fss`, C4 and 100 team tests. Never compiled to class files, and so never run:
-   - `GeneralEquality` itself, and the fourteen components beside it;
-   - the general `=` called from another component, so whether its dispatch at run time still finds each type's own `=`, a program's own type among them, in `IN`, `Just`'s `=`, `assert` and a tuple's `=`;
-   - a program that imports it;
-   - microGPT's three programs, their answers and their speed; C5 and the APL program were not checked either.
-   The whole form was not brought to zero errors, so there is nothing of it to compile yet.
-3. **`b = b.zero` dies compiled today** (R-1602), and it is what a refused `b = 0` becomes.
-4. **`=/=` is the harder half.** With nothing but the two declarations moved, both paths refuse a valid comparison: `n =/= i`, the wider type at the left, 'Ambiguous coercion', since most number types have no `=/=` of their own and inherit `Equality`'s. `i =/= n` passes. I tried two cures on the copy:
-   - *Each integer type declares its own `=/=`,* 18 lines in the four files, as the compiler's library does. The numbers are right in both orders on both paths. A program's own number type is not: `n =/= w` is refused where `n = w` is `true`.
-   - *Steele's form of 14 January 2011,* `opr =/=[\T extends Equality[\T\]\](a:T, b:T)`, in place of the four `=/=` of `Equality`, `RR64`, `RR32` and `QQ`, and one each for pairs and triples. Under walk every case is right, a program's own number type and tuples too, and `n =/= x` stops. The checker still refuses `Just(1) =/= Just(1)`, whose `Equality` is `AnyMaybe`'s and not its own type's. It also reports one error in the library, a Return Type Rule between this declaration and the general `=/=`, both of which answer `Boolean`; I did not trace it.
-   The second is the team's and the shorter. It needs those two repairs. `small-form.patch`, in the folder beside this note, holds the small form with it; it applies on `main` at `e409f060b4` and is a probe's, not a rung's.
-5. **The suites, the demos and the distance stage** have run on neither form.
+Without the step, run 2 is whole; the wrong answers of section 3 then stay until the next run. The rung can be taken back by one commit.
 
-**The order that I would take:** the small form first, before the switch-over, since the compiled path would otherwise begin to accept `n = x` there; the whole form when the library's generic code gets its bounds, or never. With either goes the repair of R-1602, without which `b = b.zero` dies compiled.
+## 10. The strongest argument against, and what would change my mind
 
-### The strongest argument against
+**Against.** Swift's designers looked at the same question and refuse. An error at `n = x` teaches that `n` and `x` are different kinds of thing; `true` lets a program go on, compare for equality with a float, and be right for 3.0 and wrong for 0.1. The compiler's library, the team's later one, refused as well while it lasted. And an `=` that answers where `<` does not is lopsided.
 
-The library that the revival builds on is the interpreter's, and it had a general `=` from its first commit to its last. Its authors' tests compared an integer with a float and a rational with a float, eight lines, and expected `true` (row 7). The specification's own coercion chapter promises that an integer stands in for a float (row 6). And the person who wrote the compiler's `Equality` first tried the general `=` and dropped it on a day of compiler trouble. One can read all this as a team that wanted `3 = 3.0` to be `true`, whose compiler was not ready. By that reading the finished design is the exact value.
+I weigh it lower. Fortress already compares a `ZZ32` with an `RR64` without a word, by the curator's rule and the Draft's, so an error at `ZZ64` would teach nothing but the width. The refusal in the compiler's library comes with the refusal of `3 = 3.0`. And the lopsidedness has a cure, which is to finish `<`.
 
-I weigh it lower for three reasons. The `true` of rows 1 to 9 came from the tower, which is gone. It was a rounded `true`, which the curator's rule on conversions forbids. And in the nineteen months after January 2011 the same author returned to `Equality` again and again, each time towards one type on both sides.
+**What would change it:** a word of the team, from mail or a wiki that the tree does not have, that a float beside an integer ought to be an error; or a finding that `<` cannot be given the same answer without harm to the pairs that convert. Then refusing both would be the only even treatment.
 
-### What would change my mind
+## 11. Earlier reports corrected
 
-- A text of the team after January 2011 that asks for the general `=` back. I searched the commit messages, the libraries, the tests, the papers' folders and the restart; mail and wiki are not in the tree.
-- The bounds failing in practice: if a container of any element could not offer `IN` "where the element can", the whole form would cost users too much. The small form does not depend on it.
-- Programs that keep numbers in variables typed `Number` and compare them. I found one, a test.
+*This study, first form.* Four things, each argued above: the compiler library's refusal is unfinished work and no decision (section 2); Steele did not "write the other"; the number chapters' sentences and his `QQ` of July 2008 were left out; and "about four in five" for a refusal is withdrawn. Its argument that P-43's "no catch-all operators" speaks against patch 8 is withdrawn too: P-43 is about operators on `Number` that force a method on every number type, and patch 8 declares nothing there. Its proposal of a getter `asQQ` falls, since `n = x` itself now asks the exact question.
 
-## 6. What to put beside the refusal
+*`perf-probes/generic-equals/REPORT.md`, section 15.2, and item 714.*
 
-`n.asRR64 = x` rounds. The exact question, "is this float this integer?", has no short form, because no float converts into `QQ`, not even when written. A getter `asQQ` on `RR64` and `RR32`, exact, that raises at a NaN and at an infinity, gives it: `n = x.asQQ`. A `ZZ64` converts into `QQ` by itself, so this runs `QQ`'s own `=`. Its body is written: `exactRR64` in the probe's patch 8. This is a proposal of mine; the team's texts name no such getter.
+1. **"No program in the tree is known to meet either case."** Eight lines of two team tests did. The revival rewrote them on 2026-11-07 (`a97d60dc60`), as `CLIMB-BATCH-27.md:599` records.
+2. **Way G's price** is 23 places in the main component, not "at least 19", all in generic bodies.
+3. **Way E "none" under "a silent wrong answer".** `Wide(3) = n`, `n = x`, and `Wide(3) = x` is `false`; and an infinity of `QQ` beside a float's.
+4. **"None of the team's libraries met the question: no library had a mixed `=`"** (`reviews/numerals-beside-typed-values-2026-12-22.md`, section 2.1). The interpreter's had `Number`'s, and `QQ`'s for every integer and rational.
+5. **P-165's reason, "The team's compiler prelude declares no `=` between two number types, and no general one"**, is true and carries less than it seems to: that library had not yet come to the question.
 
-## 7. The earlier report, corrected
-
-On `perf-probes/generic-equals/REPORT.md`, section 15.2, and item 714.
-
-1. **"No program in the tree is known to meet either case."** Eight lines of two team tests did. The revival rewrote them on 2026-11-07 (`a97d60dc60`), as `CLIMB-BATCH-27.md:599` records, so the marker of December could not see them.
-2. **Way B's first objection falls.** It is said to refuse `<|"x", 1|>`. A list literal is a varargs parameter, and the same report's patch 7 has the rule that such a parameter relates no two of its arguments. B still needs a new rule, and G does not.
-3. **Way G was put aside unbuilt, for its price.** The price is 23 places in the main component, not "at least 19", all of them in generic bodies; and it need not be paid at once, since the two declarations can move to an api of their own.
-4. **Way E "none" under "a silent wrong answer".** `Wide(3) = n`, `n = x`, and `Wide(3) = x` is `false`; and the slips of example 2 stay silent.
-5. **"None of the team's libraries met the question: no library had a mixed `=`"** (`reviews/numerals-beside-typed-values-2026-12-22.md`, section 2.1). The interpreter's had one, `Number`'s, and `RR32`'s over `Number`.
-6. **P-165's reason, "the team's compiler prelude declares no general one"**, holds for the tree as left. It had one for six hours, which makes the reason stronger.
-
-## 8. For the record
+## 12. For the record
 
 ### Defects
 
-Three, each with its row; none has a gated test yet.
+Three rows of the first form, none with a gated test yet; no new one.
 
-- **R-1690.** Compiled against the one library, a `case` whose comparison runs the general `=` stops the code generator, 'Error trying to close method scope', also at two objects of one type that declares no `=`.
+- **R-1690.** Compiled against the one library, a `case` whose comparison runs the general `=` stops the code generator, 'Error trying to close method scope', also at two objects of one type that declares no `=`. Open: whether the code before `82a6177fb4` compiled it. `CaseOfTwoTypes.fss` on that commit's parent would tell.
 - **R-1691.** The checker accepts a `case` whose `=` takes no two values of those types, where the text asks for a static error; on the compiler's library the code generator then dies.
-
 - **R-1692.** Under walk a program that imports by name an operator that the library declares too never starts (`ImportOperatorByName.fss`, with `PlusOf.fsi` and `.fss`). Compiled it runs.
-
-### Decisions
-
-None is the curator's. I read `Any` in a program's text as refused with the rest, because P-165 says that `Number` declares nothing and the Draft's `Any` has only `SEQV`. I did not run the suites on a changed library, by the skill's rule for a probe.
 
 ### The decision not taken
 
-**Item 714.** The ways, with what each keeps: `false` keeps the tree as it is; the exact value changes the body of the general `=` (patch 8, 51 lines); the refusal moves two declarations to an api of their own and gives `=/=` Steele's form, and changes P-165's sentence on the general `=` and P-168's "where a type declares no `=`". Words for P-165, if the refusal is taken: "The library offers a program no general `=`. A type that can be compared extends `Equality` of itself, or declares its `=`. Two values of different types compare where one type takes both; elsewhere `=` is refused, as `+` and `<` are, and the program writes the conversion, or `SEQV`."
-
-### Sentences of the specification that it would make false
-
-`Specification/appendices/changes.tex`, the entry `revival-generic-equals`: "\Library\ declare opr =[T](a:T, b:T)", and "The ten pairs that no type takes both … compare as before: = is false, with no error."
+**Item 714.** The ways, with what each keeps: `false` keeps the tree as it is; the exact value changes the body of the general `=`; the refusal changes P-165 and P-168. My recommendation is the exact value.
 
 ### For FACTS
 
-- The team's compiler library gives `=` only to a type that extends `Equality` of itself, from 2011-01-14, and to every number type, `Boolean` and `Character` from 2011-11-03 (`96e8af4c7a`, `4a1ca19d84`); it declared a general `=` for six hours on 2011-01-05. Read in the code. A later worker would take the interpreter's general `=` for the team's last word.
+- The interpreter's tower compared any two integers or rationals exactly, by `=` and by `<`, from 2008-07-21 (`dc41d50003`, Steele), and a pair with a float by floats. Read in the code. A later worker would take `asFloat` for the tower's only comparison.
+- The team's compiler library gives `=` only to a type that extends `Equality` of itself, from 2011-01-14, and to every number type, `Boolean` and `Character` from 2011-11-03 (`96e8af4c7a`, `4a1ca19d84`). Its refusal of an integer beside a float goes with a table of conversions that was still being filled in June 2012 (`304f2743af`), and is no sign of a rule on `=`.
 - Of the one library's fourteen gated components, only `FortressLibrary` uses the general `=`, at 23 places, all at a type parameter. Shown by a copy of the library, not by a test.
 
 ### Commands
 
-- `FORTRESS_AUTOHOME=<tree>` beside `FORTRESS_HOME`: a tree whose `ProjectFortress/build` is a link into another tree reads that other tree's library without it. My first runs did, and gave three equal answers.
+- `BeforeAndAfter.fss` and `OrderBesideEquals.fss`: `bin/fortress <program>` in a worktree seeded from a build of `5f8704a944`, with patch 8's library part applied and taken out again.
+- `FORTRESS_AUTOHOME=<tree>` beside `FORTRESS_HOME`: a tree whose `ProjectFortress/build` is a link into another tree reads that other tree's library without it.
 - `EqRefused`: `f(x: RR64, n: ZZ64): Boolean = x = n`, `fortress compile` without `FORTRESS_LIBRARY`: 'Could not check call to operator ='.
 - The samples of team tests: `python3`, `random.seed(714)`, `random.sample` of 200 from the sorted list of `a874948ac:ProjectFortress/tests/*.fss` without the `XXX` files, run by `rung-inference-walk/harness-one.sh`; 100 of those 200, by `shuf --random-source=<(yes 714)`, checked by `FORTRESS_LIBRARY=one fortress typecheck`.
 
-The programs are in `equality-across-types-2026-12-23/`: `LawsOfEquals.fss`, `RefusedEquals.fss`, `CaseOfTwoTypes.fss`, `ImportOperatorByName.fss` and its `PlusOf`. `small-form.patch` is there too.
+The programs are in `equality-across-types-2026-12-23/`, with `small-form.patch` and `infinities.patch`.
