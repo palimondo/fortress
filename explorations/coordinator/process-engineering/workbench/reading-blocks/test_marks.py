@@ -38,8 +38,8 @@ C = [['P', 7, 'answer', 'Yes.', 'The slow test may be mended.', 'test run', 2, 6
      ['P', 8, 'promise', 'Two questions will come to you later', 'Two questions are put off.', 'open questions', 4, '-', '']]
 E = [['E', 1, 'time limit', 'a', 'b'], ['E', 2, 'test run', 'a', 'b'], ['E', 3, 'dry run', 'a', 'b'], ['E', 4, 'open questions', 'a', 'b']]
 # a second talk, for what the scripts make of the marks: 9 to 23
-OWED = [('user', 'One use for the index is my letters. Can it find a name? Build me a hook that counts my calls.'),
-        ('assistant', 'It can find a name. First I write down what you want, then I build the index, and at the end you get one page with the questions that only you can answer. The notes are saved.'),
+OWED = [('user', 'One use for the register is my letters. Can it find a name? Build me a hook that counts my calls.'),
+        ('assistant', 'It can find a name. First I write down what you want, then I build the register, and at the end you get one page with the questions that only you can answer. The notes are saved.'),
         ('assistant', 'What you want is written down.'),
         ('assistant', 'Shall I read the old letters tonight? Shall I mend the printer? Shall I paint the door? Shall I order paper?'),
         ('user', 'Yes, mend the printer. The letters wait until I am back. No paint.'),
@@ -86,12 +86,12 @@ def owed(B, K, Q):
         a = text[ident(k)].text.index(words)
         L.append(dict(id=i(k, n[k]), at=[a, a + len(words)], act=act, more=more.pop('more', []), says='the reader says so', subject=more.pop('subject', 'x'), to=[dict(seek=t) if ' ' in t else dict(id=t) for t in to], **more))
     done = [__import__('instruction').DONE]
-    point(9, 'inform', 'One use for the index is my letters.')
+    point(9, 'inform', 'One use for the register is my letters.')
     point(9, 'question', 'Can it find a name?')
     point(9, 'request', 'Build me a hook that counts my calls.')
     point(10, 'answer', 'It can find a name.', i(9, 2))
     point(10, 'promise', 'First I write down what you want', i(9, 3))
-    point(10, 'promise', 'then I build the index', i(9, 3))
+    point(10, 'promise', 'then I build the register', i(9, 3))
     point(10, 'promise', 'you get one page with the questions that only you can answer', i(9, 3))
     point(10, 'inform', 'The notes are saved.', more=done)
     point(11, 'inform', 'What you want is written down.', i(10, 2), more=done)
@@ -177,7 +177,7 @@ def owed(B, K, Q):
     assert text[ident(13)].text in out and '   | ' + text[ident(12)].text in out, out           # the message and what it answers, whole
     # what a worker gets: the curator's own words, a yes with what it answers, and nothing told in other words
     out = shown(Q, 'hand', '--context', 'letters|printer')
-    assert '"One use for the index is my letters."' in out and '.1 accept to %s: "Shall I mend the printer?"' % i(12, 2) in out and 'the reader says so' not in out and 'Shall I paint' not in out, out
+    assert '"One use for the register is my letters."' in out and '.1 accept to %s: "Shall I mend the printer?"' % i(12, 2) in out and 'the reader says so' not in out and 'Shall I paint' not in out, out
     assert '%s 01-01 10:09' % ident(9) in out and len(shown(Q, 'hand', '--context', 'e', '--length', '700')) < 900
     out = shown(Q, 'hand', '--owed')
     assert out.index('You found fault') < out.index('It still jams.') < out.index('nobody says that it is done (') < out.index('"you get one page with') < out.index('nobody says where that went') < out.index('I never said that the letters') < out.index('It waits for you'), out

@@ -4,12 +4,13 @@
 One rule holds for what is owed, in the curator's words: "A line stays open until a commit or your own word closes it." So what the
 coordinator says of a line, that it is done or answered, stands beside it with its words, and the line stays on the list.
 
-  marks.py TAG --owed                      what the coordinator still owes, one entry for each matter, in this order: found wrong again;
-                                           asked for, and no word leads to it; promised, and nobody says that it is done; put off; words
-                                           where more was asked; corrections and rules without a word on where they went; and what waits for
-                                           the curator. What is left out stands below with its count and the word that prints it:
-                                           --said, --answered, --refused, --steps, --pages, --alone, --passed, --loose, --closed, or --all. --commits adds the
-                                           commits that may belong to a line
+  marks.py TAG --owed                      what the coordinator still owes, one entry for each thing, in this order: found wrong again;
+                                           promised, and nobody says that it is done; asked for, and no word leads to it; put off; perhaps
+                                           done; corrections and rules without a word on where they went; and what waits for the curator.
+                                           What is left out stands below with its count and the word that prints it: --said, --answered,
+                                           --refused, --steps, --pages, --alone, --passed, --loose, --closed, or --all. --commits adds
+                                           the commits that may belong to a line. Over more than one context it gives a line for each
+                                           matter: --matter ID opens one, --whole prints every entry
   marks.py TAG --yes [ID]                  each yes of the curator's in its whole message, the whole text that it answers, the offers that it
                                            covers, and every other offer of the ten texts before it: put off, refused, spoken to or
                                            untouched; what was launched in that turn, with the way to its brief and report; launches
@@ -652,6 +653,24 @@ class Print:
             print(x)
 
 
+def show_map(M, S, of):
+    """What is owed over more than one context, as a line for each matter: a list of hundreds is read by nobody. One step leads down."""
+    short = dict(again='found wrong again', promised='promised', asked='asked for, no word on it', later='put off', perhaps='perhaps done', record='corrected or settled')
+    rows = collections.OrderedDict()
+    for g, _ in GROUPS:
+        for x in of[g]:
+            rows.setdefault(x[1][2].get('episode') or x[1][2]['id'], []).append(x)
+    day = ''
+    for i, L in sorted(rows.items(), key=lambda x: max(M.ts(y[1][2]) for y in x[1]), reverse=True):
+        ts = max(M.ts(x[1][2]) for x in L)
+        if ts[:10] != day:
+            day = ts[:10]
+            print('\n== %s' % day)
+        n = collections.Counter(x[0] for x in L)
+        print('%s %s: %s' % (i, M.episodes.get(i, {}).get('subject') or L[0][1][2]['subject'], ', '.join('%d %s' % (n[g], short[g]) for g, _ in GROUPS if n[g])))
+    print('\n%d matters, the latest first. --owed --matter ID opens one, --owed --in FROM TO a stretch, --owed --whole prints all. Left out: %s' % (len(rows), ', '.join('%d %s' % (len(of[g]), title) for g, title in FOLDED if of[g])))
+
+
 def show_owed(M, S, fits, o):
     """What the coordinator still owes, an entry for each matter. A line stays open until a commit or the curator's word closes it, so what is
     only counted here is open too, unless it says "closed"."""
@@ -667,6 +686,9 @@ def show_owed(M, S, fits, o):
         of[x[0]].append(x)
     here = [M.ts(x[2]) for _, x, _ in E]
     print('What the coordinator still owes%s: %d entries in %d groups. "You" is the curator.' % (', %s to %s' % (min(here)[:16].replace('T', ' '), max(here)[:16].replace('T', ' ')) if here else '', sum(len(of[g]) for g, _ in GROUPS), sum(bool(of[g]) for g, _ in GROUPS)))
+
+    if len({M.text[B.bare(x[2]['id'])].part for g, x, _ in E if g in dict(GROUPS)}) > 1 and not any(k in o for k in ('whole', 'about', 'topic', 'matter')):
+        return show_map(M, S, of)
 
     def hang(x, pad):
         """What hangs on an entry: the promises that nobody says are done. The others are counted."""
@@ -942,7 +964,7 @@ def main(*what):
     M = Marks(tag)
     S = Print(M, says='says' in o)
     about = o.get('about') or [x for x in o.get('context', ()) if x]
-    fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not about or re.search(about[0], ' '.join([p.get('says', ''), p['subject'], M.words(p), *p.get('topic', ())]), re.I)) and (not o.get('topic') or re.search(o['topic'][0], ' / '.join(p.get('topic', ())), re.I)) and (
+    fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not about or re.search(about[0], ' '.join([p.get('says', ''), p['subject'], M.words(p), *p.get('topic', ())]), re.I)) and (not o.get('matter') or (p.get('episode') or '').startswith(o['matter'][0])) and (not o.get('topic') or re.search(o['topic'][0], ' / '.join(p.get('topic', ())), re.I)) and (
         not o.get('kind') or {p['act'], *p['more']} & set(o['kind'][0].split(',')))
     if 'topics' in o:
         for (wide, narrow), n in sorted(collections.Counter(tuple(p['topic']) for p in M.points.values() if p.get('topic') and fits(p)).items()):

@@ -35,7 +35,7 @@ All steps have run once from end to end, on a few exchanges of 23 December and n
 
 1. **Which values stay.** Two different readers mark the same text without seeing each other. A value on which they differ is mended once, then folded into its neighbour or struck.
 2. **Which reader.** The curator, 24 December: "whether it's better to run 2 cheaper workers with specific questions, or do one larger model do the annotation" (103e2b24-299f). The measure is list price, not tokens (7953af37-db2c).
-3. **Whether the index is worth it.** Scripts have to answer queries 1, 3 and 4 from the marks alone, on days whose right answers we know.
+3. **Whether the annotations are worth it.** Scripts have to answer queries 1, 3 and 4 from the marks alone, on days whose right answers we know.
 
 The readers are called here by the size of their model: **small, middle, large,** from the cheapest to the dearest. For one million tokens the runs of today were charged with 0.2, 4 and 8 dollars for new input and 0.5, 10 and 20 dollars for output. So a token of the small one costs a twentieth of the middle one's.
 
@@ -126,7 +126,7 @@ The reader that won marks six stretches that belong to the three queries, with a
 - **Topics.** Do "Repair repeats what can change" of 23 December (fa9a99ed-f776, for which 16:56 to 17:00 is read too) and "run only what changed after such repair" of 24 December (5603c546-d1d8) meet in one topic? `--step 4` says so itself.
 - **Closings.** Does what was put off at 14:41 (062e0e01-c3ce) show as brought back at 15:25 (f7a12a5b-25fa)? The two stand in different parts. An agent looks at up to 40 of the others, and none may be wrong.
 
-**The index has passed** if the list for query 1 holds at least 17 of the 19 and closes none of them wrongly, if query 3 names at least five of the six, and if query 4 shows all its cases. If not, the wide reading doesn't start, and the report says which mark was missing.
+**The annotations have passed** if the list for query 1 holds at least 17 of the 19 and closes none of them wrongly, if query 3 names at least five of the six, and if query 4 shows all its cases. If not, the wide reading doesn't start, and the report says which mark was missing.
 
 The proof stands before the wide reading because the three queries decide its worth. If they can't be answered from the marks, the reading would leave one more study's private notes.
 

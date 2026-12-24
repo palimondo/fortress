@@ -4,7 +4,7 @@
 
 ## What it is for
 
-Having every message read by a model is the dear part. So it is done once, and it leaves no answer to one question. It leaves an index of our talk: marks in a fixed vocabulary, which scripts can query.
+Having every message read by a model is the dear part. So it is done once, and it leaves no answer to one question. It leaves the annotations of our talk: marks in a fixed vocabulary, which scripts can query.
 
 The curator, 24 December: "the single pass through whole transcript is supposed to leave behind pointers, so that … we can write a script that extracts all the questions, and if we have questions tagged by topics or by episodes, then we build the study". The studies ask the index. None of them reads the talk.
 
@@ -17,7 +17,7 @@ Its parts, in the order in which they are made:
 
 A reader is a session without tools. It gets one part of the conversation and answers in lines. It quotes the first and the last words of a passage. A script turns these into places and refuses what does not fit.
 
-**Three marks are agreed and not in here yet.** On 24 December at 15:55 the curator wanted these marked in the same pass too, "and probably more": whether a message was understood, what a statement of the coordinator's rests on, and where a name was explained. First the requirements are written, from the questions that the index has to answer. So the whole is not read with this prompt before that is settled. It would be paid twice. Since the evening of 24 December SCHEME.md has these marks, made from the queries, and PILOT-PLAN.md says how they are tried.
+**Three marks are agreed and not in here yet.** On 24 December at 15:55 the curator wanted these marked in the same pass too, "and probably more": whether a message was understood, what a statement of the coordinator's rests on, and where a name was explained. First the requirements are written, from the questions that the annotations have to answer. So the whole is not read with this prompt before that is settled. It would be paid twice. Since the evening of 24 December SCHEME.md has these marks, made from the queries, and PILOT-PLAN.md says how they are tried.
 
 ## A pointer in place of a copy
 
@@ -244,7 +244,7 @@ These are for whoever takes the lenses over; nothing of it is changed here.
 
 - `instruction.py`: what a reader is told, for the first go over the talk and the later goes over the points.
 - `marker.py`: asks the readers, checks their answers and writes the lenses `marks`, `names`, `episodes`, `extras`, `claims`, `again`, `topics`. It uses the ground, the check of quotes and the sessions of `reader.py`.
-- `marks.py`: the queries: what is owed, what a yes covered, what became of each offer, what a worker needs of the talk, the way back, figures. Only a commit or the curator's own word closes a line.
+- `marks.py`: the queries: what is owed, what a yes covered, what became of each offer, what a worker needs of the talk, the way back, figures. Only a commit or the curator's own word closes a line. What is owed comes by matters, and what is only said to be done is counted.
 - `newest.py`, `newest.json`: reads the newest third, part after part, with a proof by script after each. `known.json`: what is known to have been owed on 19 and 24 December, for that proof.
 - `pilot.py`, `pilot.json`: the pilot, step by step. `mended.json`: the readings after the mending.
 - `test_marks.py`: all of these on an invented conversation, without a model.
