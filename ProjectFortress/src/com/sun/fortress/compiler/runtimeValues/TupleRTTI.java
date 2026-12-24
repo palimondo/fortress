@@ -11,6 +11,7 @@
 
 package com.sun.fortress.compiler.runtimeValues;
 
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Naming;
 
 public abstract class TupleRTTI extends RTTI {
@@ -44,10 +45,6 @@ public abstract class TupleRTTI extends RTTI {
        (RTHelpers), as the code generator names the type: Tuple, not ConcreteTuple,
        which stays the stem of the class of a tuple value. */
     public String className() {
-        StringBuilder ret = new StringBuilder(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);
-        for (int i = 0; i < this.elementRTTI.length -1; i++)
-            ret.append(this.elementRTTI[i].className() + Naming.GENERIC_SEPARATOR);
-        ret.append(this.elementRTTI[this.elementRTTI.length-1].className() + Naming.RIGHT_OXFORD);
-        return ret.toString();
+        return CompiledName.spell(Naming.TUPLE_TAG, classNames(elementRTTI));
     }
 }

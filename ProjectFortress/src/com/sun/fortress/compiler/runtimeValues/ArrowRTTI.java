@@ -10,6 +10,9 @@
 ******************************************************************************/
 package com.sun.fortress.compiler.runtimeValues;
 
+import java.util.Arrays;
+
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Naming;
 
 public abstract class ArrowRTTI extends RTTI {
@@ -62,19 +65,10 @@ public abstract class ArrowRTTI extends RTTI {
 	    Arrow, not AbstractArrow, which stays the stem of the class of a function value, and its
 	    domain one type, the snowman for none and a tuple for several. */
 	 public String className() {
-	     StringBuilder ret = new StringBuilder(Naming.ARROW_TAG + Naming.LEFT_OXFORD);
-	     if (this.inputsRTTI.length == 0) {
-	         ret.append(Naming.SNOWMAN);
-	     } else if (this.inputsRTTI.length == 1) {
-	         ret.append(this.inputsRTTI[0].className());
-	     } else {
-	         ret.append(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);
-	         for (int i = 0; i < this.inputsRTTI.length; i++)
-	             ret.append((i == 0 ? "" : Naming.GENERIC_SEPARATOR) + this.inputsRTTI[i].className());
-	         ret.append(Naming.RIGHT_OXFORD);
-	     }
-	     ret.append(Naming.GENERIC_SEPARATOR + outputRTTI.className() + Naming.RIGHT_OXFORD);
-	     return ret.toString();
+	     String domain = inputsRTTI.length == 0 ? Naming.SNOWMAN
+	         : inputsRTTI.length == 1 ? inputsRTTI[0].className()
+	         : CompiledName.spell(Naming.TUPLE_TAG, classNames(inputsRTTI));
+	     return CompiledName.spell(Naming.ARROW_TAG, Arrays.asList(domain, outputRTTI.className()));
 	 }
 	 
 }

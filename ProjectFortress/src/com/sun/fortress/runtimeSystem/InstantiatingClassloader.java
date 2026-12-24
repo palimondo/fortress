@@ -306,89 +306,61 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
             try {
             byte[] classData = null;
-            boolean expanded  = false;
+            boolean expanded  = true;
             try {
-                boolean isClosure = name.contains(Naming.ENVELOPE);
-                boolean isGenericFunction = name.contains(Naming.GEAR);
-                boolean isGenericOxford = isExpandedOx(name);
-                boolean isGenericAngle = isExpandedAngle(name);
-                boolean isGeneric = isGenericOxford || isGenericAngle;
-                boolean isRTTIc = name.endsWith(Naming.RTTI_CLASS_SUFFIX);
-
-                char left_char = isGenericOxford ?
-                        Naming.LEFT_OXFORD_CHAR : Naming.LEFT_HEAVY_ANGLE_CHAR;
-                char right_char = isGenericOxford ?
-                        Naming.RIGHT_OXFORD_CHAR : Naming.RIGHT_HEAVY_ANGLE_CHAR;
-
-                expanded = (isGeneric || isGenericFunction || isClosure) ;
-                if (name.startsWith(Naming.TUPLE_RTTI_TAG)) {
-                    classData = instantiateTupleRTTI(name);
-                    expanded = true;
-                } else if (name.startsWith(Naming.ARROW_RTTI_TAG)) {
-                	classData = instantiateArrowRTTI(name);
-                	expanded = true;
-                } else if (isGenericFunction) {
-                    // also a closure
-                    String dename = Naming.dotToSep(name);
-                    dename = Naming.demangleFortressIdentifier(dename);
-                    ArrayList<String> sargs = new ArrayList<String>();
-                    String template_name = functionTemplateName(dename, sargs);
-                    Naming.XlationData xldata = xlationForFunction(dename);
-                    classData = readAndExpandGenericThing(dename, sargs, xldata,
-                            template_name);
-
-                } else if (isClosure) {
-                    classData = instantiateClosure(Naming.demangleFortressIdentifier(name));
-                } else if (isGeneric) {
-                    String dename = Naming.dotToSep(name);
-                    dename = Naming.demangleFortressIdentifier(dename);
-                    int left = dename.indexOf(left_char);
-                    int right = dename.lastIndexOf(right_char);
-                    String stem = dename.substring(0,left);
-                    List<String> parameters = RTHelpers.extractStringParameters(dename, left, right);
-                    if (stem.equals(Naming.ARROW_TAG)) {
-                        // Arrow interface
-                        classData = instantiateArrow(dename, parameters);
-                        resolve = true;
-                    } else if (stem.equals(ABSTRACT_ARROW)) {
-                        // Arrow boilerplate
-                        classData = instantiateAbstractArrow(dename, parameters);
-                    } else if (stem.equals(WRAPPED_ARROW)) {
-                        classData = instantiateWrappedArrow(dename, parameters);
-                    } else if (stem.equals(Naming.TUPLE_TAG)) {
-                        classData = instantiateTuple(dename, parameters);
-                    } else if (stem.equals(CONCRETE_TUPLE)) {
-                        classData = instantiateConcreteTuple(dename, parameters);
-                    } else if (stem.equals(ANY_TUPLE)) {
-                        classData = instantiateAnyTuple(dename, parameters);
-                    } else if (stem.equals(ANY_CONCRETE_TUPLE)) {
-                        classData = instantiateAnyConcreteTuple(dename, parameters);
-                    } else if (stem.equals(Naming.UNION)) {
-                        classData = instantiateUnion(dename, parameters);
-                    } else {
-                        Naming.XlationData xldata =
-                                xlationForGeneric(dename, left_char, right_char);
-                        ArrayList<String> sargs = new ArrayList<String>();
-                        String template_name = genericTemplateName(dename, left_char, right_char, sargs); // empty sargs
-                        classData = readAndExpandGenericThing(dename, sargs, xldata,
-                                template_name);
-
-                        // throw new ClassNotFoundException("Don't know how to instantiate generic " + stem + " of " + parameters);
-                    }
-                } else if (isRTTIc) {
-                    // Even if not generic, translate these to flush out symbolic references.
-                    String dename = Naming.dotToSep(name);
-                    dename = Naming.demangleFortressIdentifier(dename);
-                    Naming.XlationData xldata = new Naming.XlationData(Naming.RTTI_GENERIC_TAG);
-                    ArrayList<String> sargs = new ArrayList<String>();
-
+                CompiledName cn = CompiledName.ofClass(name);
+                String dename = cn.text();
+                List<String> parameters = cn.argumentTexts();
+                switch (cn.kind()) {
+                case TUPLE_DESCRIPTOR:
+                    classData = instantiateTupleRTTI(dename);
+                    break;
+                case ARROW_DESCRIPTOR:
+                    classData = instantiateArrowRTTI(dename);
+                    break;
+                case CLOSURE:
+                    classData = instantiateClosure(dename);
+                    break;
+                case ARROW:
+                    // Arrow interface
+                    classData = instantiateArrow(dename, parameters);
+                    resolve = true;
+                    break;
+                case ABSTRACT_ARROW:
+                    // Arrow boilerplate
+                    classData = instantiateAbstractArrow(dename, parameters);
+                    break;
+                case WRAPPED_ARROW:
+                    classData = instantiateWrappedArrow(dename, parameters);
+                    break;
+                case TUPLE:
+                    classData = instantiateTuple(dename, parameters);
+                    break;
+                case CONCRETE_TUPLE:
+                    classData = instantiateConcreteTuple(dename, parameters);
+                    break;
+                case ANY_TUPLE:
+                    classData = instantiateAnyTuple(dename, parameters);
+                    break;
+                case ANY_CONCRETE_TUPLE:
+                    classData = instantiateAnyConcreteTuple(dename, parameters);
+                    break;
+                case UNION:
+                    classData = instantiateUnion(dename, parameters);
+                    break;
+                case GENERIC_FUNCTION:   // also a closure
+                case INSTANCE:
+                case INTERSECTION:
+                    classData = readAndExpandGenericThing(dename, parameters, xlationFor(cn), templateName(cn));
+                    break;
+                default:
+                    expanded = false;
                     classData = getClass(name);
-                    classData = readAndExpandGenericThing(dename, sargs,
-                            xldata, classData);
-
-                } else {
-
-                	classData = getClass(name);
+                    if (cn.isDescriptorClass()) {
+                        // Even if not generic, translate these to flush out symbolic references.
+                        classData = readAndExpandGenericThing(dename, Collections.<String>emptyList(),
+                                new Naming.XlationData(Naming.RTTI_GENERIC_TAG), classData);
+                    }
                 	/*//System.out.println("Getting class: " + name);
                     classData = getClass(name);
 
@@ -467,7 +439,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
      * @throws IOException
      */
     private byte[] readAndExpandGenericThing(String dename,
-            ArrayList<String> sargs,
+            List<String> sargs,
             Naming.XlationData xldata,
             String template_name) throws IOException {
         byte[] templateClassData = readResource(template_name);
@@ -487,7 +459,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
      * @return
      */
     private byte[] readAndExpandGenericThing(String dename,
-            ArrayList<String> sargs, Naming.XlationData xldata,
+            List<String> sargs, Naming.XlationData xldata,
             byte[] templateClassData) {
         List<String> xl = xldata.staticParameterNames();
         String refused = Naming.refusedInstance(dename, xldata, sargs);
@@ -515,90 +487,9 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         return classData;
     }
 
-    private String functionTemplateName(String name, ArrayList<String> sargs) {
-        int left_oxford = name.indexOf(Naming.LEFT_OXFORD);
-        int right_oxford = name.indexOf(Naming.ENVELOPE) - 1; // right oxford
-
-        String s = InstantiationMap.canonicalizeStaticParameters(name, left_oxford,
-                right_oxford, sargs);
-
-        return Naming.mangleFortressIdentifier(s);
-    }
-
-    /**
-     * Parses a method/function name (which can in certain cases also be a
-     * class name,for instance, closures and generics) into the "name" of the
-     * method, and
-     * @param name
-     * @param tag
-     * @param sargs
-     * @return
-     */
-    private String functionTemplateNameDetailed(String name, StringBuffer tag, ArrayList<String> sargs) {
-        int leftBracket = name.indexOf(Naming.LEFT_OXFORD);
-        int rightBracket = name.indexOf(Naming.ENVELOPE) - 1; // right oxford
-
-        int depth = 0;
-
-        {
-            int i = 0;
-            while (true) {
-                char ch = name.charAt(i);
-                if (ch == Naming.RIGHT_OXFORD_CHAR) {
-
-                } else if (ch == Naming.LEFT_OXFORD_CHAR) {
-
-                } else if (ch == Naming.RIGHT_PAREN_ORNAMENT_CHAR) {
-
-                } else if (ch == Naming.LEFT_PAREN_ORNAMENT_CHAR) {
-
-                } else {
-                    break;
-                }
-            }
-        }
-
-
-        int pbegin = leftBracket+1;
-        for (int i = leftBracket+1; i <= rightBracket; i++) {
-            char ch = name.charAt(i);
-
-            if ((ch == Naming.GENERIC_SEPARATOR_CHAR || ch == Naming.RIGHT_OXFORD_CHAR) && depth == 1) {
-                String parameter = name.substring(pbegin,i);
-                if (sargs != null)
-                    sargs.add(parameter);
-                pbegin = i+1;
-            } else {
-                if (ch == Naming.LEFT_OXFORD_CHAR) {
-                    depth++;
-                } else if (ch == Naming.RIGHT_OXFORD_CHAR) {
-                    depth--;
-                } else {
-
-                }
-            }
-        }
-
-
-        String s = InstantiationMap.canonicalizeStaticParameters(name, leftBracket,
-                rightBracket, sargs);
-
-        return Naming.mangleFortressIdentifier(s);
-    }
-
-    private String genericTemplateName(String name, ArrayList<String> sargs) {
-        return genericTemplateName(name, Naming.LEFT_OXFORD_CHAR,
-                Naming.RIGHT_OXFORD_CHAR, sargs);
-    }
-
-    public static String genericTemplateName(String name, char left_char, char right_char, ArrayList<String> sargs) {
-        int left_oxford = name.indexOf(left_char);
-        int right_oxford = name.lastIndexOf(right_char);
-
-        String s = InstantiationMap.canonicalizeStaticParameters(name, left_oxford,
-                right_oxford, sargs);
-
-        return Naming.mangleFortressIdentifier(s);
+    /** The class file's name for the template of the class named name. */
+    public static String templateName(CompiledName name) {
+        return Naming.mangleFortressIdentifier(name.template().text());
     }
 
     private static byte[] instantiateClosure(String name) {
@@ -685,9 +576,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
             if (hvy_x != -1)
                 ft = ft.substring(0, hvy_x);
 
-            int left = ft.indexOf(Naming.LEFT_OXFORD);
-            int right = ft.lastIndexOf(Naming.RIGHT_OXFORD);
-            List<String> parameters = RTHelpers.extractStringParameters(ft, left, right);
+            List<String> parameters = CompiledName.read(ft).argumentTexts();
 
             Triple<List<String>, List<String>, String> stuff =
                 normalizeArrowParameters(parameters);
@@ -920,10 +809,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         mv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
         // optional CAST here for tuple and arrow
         String tyName = Naming.sigRet(thisSig);
-        if (tyName.startsWith(Naming.TUPLE_OX) ||
-                tyName.startsWith(Naming.ARROW_OX) ||
-                castReturn) {
-            String tyNameFrom = Naming.sigRet(fwdSig);
+        if (castReturn || isTupleOrArrow(tyName)) {
             InstantiatingClassloader.generalizedCastTo(mv, tyName);
         }
 
@@ -931,6 +817,12 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
         mv.visitMaxs(2, 3);
         mv.visitEnd();
+    }
+
+    /** Whether the internal name type is that of a tuple or an arrow type, to which generalizedCastTo calls a method. */
+    public static boolean isTupleOrArrow(String type) {
+        CompiledName.Kind kind = CompiledName.read(type).kind();
+        return kind == CompiledName.Kind.TUPLE || kind == CompiledName.Kind.ARROW;
     }
 
     /**
@@ -1740,9 +1632,9 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
             if (l == 2) {
                 String parameter = parameters.get(0);
-                if (parameter.startsWith(Naming.TUPLE_OX)) {
+                if (Flatten.isTupleName(parameter)) {
                     /* Unwrap tuple, also. */
-                    unwrapped_parameters = RTHelpers.extractStringParameters(parameter);
+                    unwrapped_parameters = Flatten.tupleElements(parameter);
                     unwrapped_parameters.add(parameters.get(1));
                     tupled_parameters = parameters;
                     tupleType = parameter;
@@ -1814,7 +1706,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         final String super_type = "java/lang/Object";
 
         final int n = Integer.parseInt(parameters.get(0));
-        final String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+        final String any_tuple_n = anyTupleName(n);
         String[] superInterfaces = { any_tuple_n };
         cw.visit( JVM_BYTECODE_VERSION,
                 Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
@@ -2141,7 +2033,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS|ClassWriter.COMPUTE_FRAMES);
 
         final int n = parameters.size();
-        final String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+        final String any_tuple_n = anyTupleName(n);
         String[] superInterfaces = { any_tuple_n };
 
         cw.visit(JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_ABSTRACT + ACC_INTERFACE, dename, null,
@@ -2173,8 +2065,8 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS|ClassWriter.COMPUTE_FRAMES);
 
         final int n = parameters.size();
-        final String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
-        final String any_concrete_tuple_n = ANY_CONCRETE_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+        final String any_tuple_n = anyTupleName(n);
+        final String any_concrete_tuple_n = CompiledName.spell(ANY_CONCRETE_TUPLE, Collections.singletonList(String.valueOf(n)));
         final String tuple_params = stringListToTuple(parameters);
 
         String[] superInterfaces = { tuple_params };
@@ -2408,13 +2300,13 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
     }
 
     private static String stringListToGeneric(String what, List<String> parameters) {
-        return what + Useful.listInDelimiters(Naming.LEFT_OXFORD, parameters, Naming.RIGHT_OXFORD, Naming.GENERIC_SEPARATOR);
+        return CompiledName.spell(what, parameters);
     }
 
-    private static String stringListToGenericOfObjects(String what, List<String> parameters) {
-        return what + Useful.listInDelimiters(Naming.LEFT_OXFORD, parameters, Naming.RIGHT_OXFORD, Naming.GENERIC_SEPARATOR);
+    /** The interface of every tuple of n elements, whose getters answer them as Any. */
+    public static String anyTupleName(int n) {
+        return CompiledName.spell(ANY_TUPLE, Collections.singletonList(String.valueOf(n)));
     }
-
 
     static Pair<Integer, Integer> make(Integer a, Integer b) {
         return new Pair<Integer, Integer>(a, b);
@@ -2425,8 +2317,10 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
      * @param cast_to
      */
     public static void generalizedInstanceOf(MethodVisitor mv, String cast_to) {
-        if (cast_to.startsWith(Naming.UNION_OX)) {
-            List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
+        CompiledName type = CompiledName.read(cast_to);
+        switch (type.kind()) {
+        case UNION: {
+            List<String> cast_to_parameters = type.argumentTexts();
             Label done = new Label();
             for (int i = 0; i < cast_to_parameters.size(); i++) {
                 mv.visitInsn(DUP); // object to test
@@ -2440,13 +2334,16 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
             mv.visitLabel(done);
             mv.visitInsn(SWAP); // put tested obj on TOS
             mv.visitInsn(POP); // discard
-        } else if (cast_to.startsWith(Naming.TUPLE_OX)) {
+            break;
+        }
+        case TUPLE:
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, CONCRETE_+cast_to, IS_A, "(Ljava/lang/Object;)Z");
-        } else if (cast_to.startsWith(Naming.ARROW_OX)) {
-        	mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, IS_A,"(Ljava/lang/Object;)Z");
-        } else {
-        	String type = cast_to.equals(Naming.INTERNAL_SNOWMAN) ? Naming.specialFortressTypes.get(Naming.INTERNAL_SNOWMAN) : cast_to;
-            mv.visitTypeInsn(Opcodes.INSTANCEOF, type);
+            break;
+        case ARROW:
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, IS_A,"(Ljava/lang/Object;)Z");
+            break;
+        default:
+            mv.visitTypeInsn(Opcodes.INSTANCEOF, Naming.internalToType(cast_to));
         }
     }
 
@@ -2458,39 +2355,24 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
         generalizedCastTo(mv, cast_to, true);
     }
     public static void generalizedCastTo(MethodVisitor mv, String cast_to, boolean from_object) {
-        if (cast_to.startsWith(Naming.UNION_OX)) {
+        CompiledName type = CompiledName.read(cast_to);
+        switch (type.kind()) {
+        case UNION:
             // do nothing, it will be erased!
-        } else if (cast_to.startsWith(Naming.TUPLE_OX)) {
-            List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
-            String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + cast_to_parameters.size() + Naming.RIGHT_OXFORD;
+            break;
+        case TUPLE: {
+            String any_tuple_n = anyTupleName(type.arguments().size());
             String sig = "(" + Naming.internalToDesc(any_tuple_n) + ")L" + cast_to + ";";
             mv.visitTypeInsn(Opcodes.CHECKCAST, any_tuple_n);
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, CONCRETE_+cast_to, CAST_TO, sig);
-        } else if (cast_to.startsWith(Naming.ARROW_OX)) {
-            List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
-            // mv.visitTypeInsn(Opcodes.CHECKCAST, cast_to);
-
-            Triple<List<String>, List<String>, String> stuff =
-                normalizeArrowParameters(cast_to_parameters);
-
-            List<String> unwrapped_parameters = stuff.getA();
-            List<String> tupled_parameters = stuff.getB();
-            String tupleType = stuff.getC();
-
-            List<String> objectified_parameters = Useful.applyToAll(unwrapped_parameters, toJLO);
-            objectified_parameters = normalizeArrowParametersAndReturn(objectified_parameters);
-            String obj_sig = stringListToGeneric(Naming.ARROW_TAG, objectified_parameters);
-//            if (from_object) {
-//                mv.visitTypeInsn(Opcodes.CHECKCAST, obj_sig);
-//            }
+            break;
+        }
+        case ARROW:
             // Experiment with boring signature
-           String sig = "(L" + "java/lang/Object" + // obj_sig +
-           ";)L" + cast_to + ";";
-           mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, CAST_TO, sig);
-
-        } else {
-            String type = cast_to.equals(Naming.INTERNAL_SNOWMAN) ? Naming.specialFortressTypes.get(Naming.INTERNAL_SNOWMAN) : cast_to;
-        	mv.visitTypeInsn(Opcodes.CHECKCAST, type);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, CAST_TO, "(Ljava/lang/Object;)L" + cast_to + ";");
+            break;
+        default:
+            mv.visitTypeInsn(Opcodes.CHECKCAST, Naming.internalToType(cast_to));
         }
     }
 
@@ -2553,42 +2435,9 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
 
 
-    static boolean isExpandedOx(String className) {
-        return isExpanded(className, Naming.LEFT_OXFORD_CHAR, Naming.RIGHT_OXFORD_CHAR) ;
-    }
-    static boolean isExpandedAngle(String className) {
-        return
-        isExpanded(className, Naming.LEFT_HEAVY_ANGLE_CHAR, Naming.RIGHT_HEAVY_ANGLE_CHAR);
-    }
-
-    /**
-     * @param className
-     * @param left_ch
-     * @param right_ch
-     * @return
-     */
-    private static boolean isExpanded(String className, char left_ch,
-            char right_ch) {
-        int left = className.indexOf(left_ch);
-        int right = className.indexOf(right_ch);
-        return (left != -1 && right != -1 && left < right);
-    }
-
-    Naming.XlationData xlationForGeneric(String t) {
-        String template_name = genericTemplateName(t, null);
-        return xlationForFunctionOrGeneric(template_name);
-
-    }
-    Naming.XlationData xlationForGeneric(String t, char left_char, char right_char) {
-        String template_name = genericTemplateName(t, left_char, right_char, null);
-        return xlationForFunctionOrGeneric(template_name);
-
-    }
-
-    Naming.XlationData xlationForFunction(String t) {
-        String template_name = functionTemplateName(t, null);
-        return xlationForFunctionOrGeneric(template_name);
-
+    /** The translation data of the template of the class named name. */
+    Naming.XlationData xlationFor(CompiledName name) {
+        return xlationForFunctionOrGeneric(templateName(name));
     }
 
     /**

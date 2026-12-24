@@ -94,6 +94,7 @@ import com.sun.fortress.nodes_util.OprUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ForeignJava;
 import com.sun.fortress.repository.ProjectProperties;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.BATree;
@@ -1296,12 +1297,7 @@ public class NamingCzar {
             boolean specialFortressAsInterfaces) {
         List<com.sun.fortress.nodes.Type> types = t.getElements();
 
-        String res =
-            "Tuple"+ Naming.LEFT_OXFORD +
-            makeUnboxedTupleDescriptor(t, ifNone, specialFortressAsInterfaces) +
-            Naming.RIGHT_OXFORD;
-
-        return res;
+        return CompiledName.spell(Naming.TUPLE_TAG, makeUnboxedTupleDescriptor(t, ifNone, specialFortressAsInterfaces));
 
   }
 
@@ -1339,20 +1335,12 @@ public class NamingCzar {
         return objectFooTypeForNParams(Naming.ABSTRACT_ARROW, numParams);
     }
     public static String objectFooTypeForNParams(String foo, int numParams) {
-        StringBuilder ret = new StringBuilder(foo + Naming.LEFT_OXFORD);
-        if (numParams > 1) {
-            ret.append(Naming.TUPLE_OX ); // return
-            for (int i = 0; i < numParams; i++) {
-                ret.append(NamingCzar.internalObject ); // params
-                if (i < numParams-1)
-                    ret.append(Naming.GENERIC_SEPARATOR); // sep among tuple
-            }
-            ret.append(Naming.RIGHT_OXFORD);
-            ret.append(Naming.GENERIC_SEPARATOR); // sep after tuple
-        } else
-            for (int i = 0; i < numParams; i++) ret.append(NamingCzar.internalObject + Naming.GENERIC_SEPARATOR); // params
-        ret.append(NamingCzar.internalObject + Naming.RIGHT_OXFORD); // return
-        return ret.toString();
+        List<String> parts = Collections.nCopies(numParams, NamingCzar.internalObject);
+        if (numParams > 1)
+            parts = Collections.singletonList(CompiledName.spell(Naming.TUPLE_TAG, parts));
+        parts = new ArrayList<String>(parts);
+        parts.add(NamingCzar.internalObject); // return
+        return CompiledName.spell(foo, parts);
     }
 
     // Refugee from Overloadset, DID NOT BELONG THERE
@@ -1377,23 +1365,11 @@ public class NamingCzar {
     private static String makeAnArrowDescriptor(
             List<com.sun.fortress.nodes.Type> params,
             com.sun.fortress.nodes.Type rt, APIName ifNone, String result) {
-        result += Naming.LEFT_OXFORD;
         // Always normalize to tuple types.
         if (params.size() > 1)
             params = Useful.<com.sun.fortress.nodes.Type>list(NodeFactory.makeTupleType(params));
-        if (params.size() > 0) {
-            StringBuilder buf = new StringBuilder();
-            buf.append(result);
-            for (com.sun.fortress.nodes.Type t : params) {
-                buf.append(makeBoxedTypeName(t, ifNone) + Naming.GENERIC_SEPARATOR);
-            }
-            result = buf.toString();
-        } else {
-            result = result + Naming.INTERNAL_SNOWMAN + Naming.GENERIC_SEPARATOR;
-        }
-
-        result = result + makeBoxedTypeName(rt, ifNone) + Naming.RIGHT_OXFORD;
-        return result;
+        String domain = params.size() > 0 ? makeBoxedTypeName(params.get(0), ifNone) : Naming.INTERNAL_SNOWMAN;
+        return CompiledName.spell(result, Arrays.asList(domain, makeBoxedTypeName(rt, ifNone)));
     }
 
     private static List<com.sun.fortress.nodes.Type> paramsToTypes(
@@ -1491,23 +1467,24 @@ public class NamingCzar {
         return jvmTypeDesc(t, ifNone, Flatten.Role.CLASS);
     }
 
-    private static String makeUnboxedTupleDescriptor(TupleType t, final APIName ifNone, boolean specialFortressAsInterfaces) {
+    /* The names of the tuple's elements, as they stand in the name of its class. */
+    private static List<String> makeUnboxedTupleDescriptor(TupleType t, final APIName ifNone, boolean specialFortressAsInterfaces) {
         if ( NodeUtil.isVoidType(t) )
             throw new Error("Unexpected case in unboxed tuple descriptor");
         if (t.getVarargs().isSome()) {
             com.sun.fortress.nodes.Type d = varargsDomainAsArray(t);
-            if (!(d instanceof TupleType)) return makeBoxedTypeName(d, ifNone);
+            if (!(d instanceof TupleType)) return Collections.singletonList(makeBoxedTypeName(d, ifNone));
             t = (TupleType) d;
         }
         if (!t.getKeywords().isEmpty())
             throw new CompilerError(t,"Can't compile Keyword args yet");
-        String res = "";
-        StringBuilder buf = new StringBuilder();
-        for (com.sun.fortress.nodes.Type ty : t.getElements()) {
-            buf.append(makeBoxedTypeName(ty, ifNone) +  Naming.GENERIC_SEPARATOR_CHAR);
-        }
-        res = buf.toString();
-        return Useful.substring(res, 0, -1);
+        return makeBoxedTypeNames(t.getElements(), ifNone);
+    }
+
+    private static List<String> makeBoxedTypeNames(List<com.sun.fortress.nodes.Type> types, final APIName ifNone) {
+        List<String> names = new ArrayList<String>(types.size());
+        for (com.sun.fortress.nodes.Type ty : types) names.add(makeBoxedTypeName(ty, ifNone));
+        return names;
     }
 
     public static String makeBoxedTypeName(com.sun.fortress.nodes.Type t, final APIName ifNone) {
@@ -1559,17 +1536,7 @@ public class NamingCzar {
     private static String makeBoxedThingName(String thing,
             List<com.sun.fortress.nodes.Type> lt,
             final APIName ifNone) {
-        StringBuilder buf = new StringBuilder();
-        buf.append(thing);
-        buf.append(Naming.LEFT_OXFORD);
-        String prepend = "";
-        for (com.sun.fortress.nodes.Type ty : lt) {
-            buf.append(prepend);
-            prepend = Naming.GENERIC_SEPARATOR;
-            buf.append(makeBoxedTypeName(ty, ifNone));
-        }
-        buf.append(Naming.RIGHT_OXFORD);
-        return buf.toString();
+        return CompiledName.spell(thing, makeBoxedTypeNames(lt, ifNone));
     }
 
     /**
@@ -1700,15 +1667,9 @@ public class NamingCzar {
             private String forStaticParams(List<StaticParam> sparams) {
                 if (sparams.size() == 0)
                     return "";
-                StringBuilder sparams_part = new StringBuilder();
-                String pfx = Naming.LEFT_OXFORD;
-                for (StaticParam p : sparams) {
-                    sparams_part.append(pfx);
-                    pfx = Naming.GENERIC_SEPARATOR;
-                    sparams_part.append(p.getName().accept(this));
-                }
-                sparams_part.append(Naming.RIGHT_OXFORD);
-                return sparams_part.toString();
+                List<String> names = new ArrayList<String>();
+                for (StaticParam p : sparams) names.add(p.getName().accept(this));
+                return CompiledName.spell("", names);
             }
             @Override
             public String forIdOrOp(IdOrOp that) {
@@ -1724,70 +1685,15 @@ public class NamingCzar {
 
     // CodegenMethodVisitor
     public static List<String> parseArgs(String desc) {
-        List<String> args = new ArrayList<String>();
-        if (desc.charAt(0) != '(') throw new CompilerError("Bad Type Descriptor:" + desc);
-        int i = 1;
-        int start = 0;
-        int ch = desc.charAt(i);
-
-
-        while (ch != ')') {
-            switch(ch) {
-            case 'B':
-            case 'S':
-            case 'F':
-            case 'D':
-            case 'C':
-            case 'I':
-            case 'J':
-            case 'Z':
-                args.add(Character.toString(desc.charAt(i))); ch = desc.charAt(++i); break;
-            case '[':
-            case 'L':
-                start = i;
-                while (ch != ';') {
-                    ch = desc.charAt(++i);
-                }
-                args.add(desc.substring(start, ++i));
-                ch = desc.charAt(i);
-                break;
-            default: throw new CompilerError("Bad Type Descriptor:" + desc);
-            }
-        }
-        return args;
+        List<String> types = Naming.descriptorTypes(desc);
+        return types.subList(0, types.size() - 1);
     }
 
 
     // CodeGenMethodVisitor
     public static String parseResult(String desc) {
-        int i = desc.lastIndexOf(')') + 1;
-        int ch = desc.charAt(i);
-        int start;
-        switch(ch) {
-        case 'B':
-        case 'S':
-        case 'F':
-        case 'D':
-        case 'C':
-        case 'I':
-        case 'J':
-        case 'Z':
-        case 'V':
-            return Character.toString(desc.charAt(i));
-        case '[':
-            start = i;
-            while (ch != ']') {
-                ch = desc.charAt(++i);
-            }
-            return desc.substring(start, ++i);
-        case 'L':
-            start = i;
-            while (ch != ';') {
-                ch = desc.charAt(++i);
-            }
-            return desc.substring(start, ++i);
-        default: throw new CompilerError("Bad Type Descriptor:" + desc);
-        }
+        List<String> types = Naming.descriptorTypes(desc);
+        return types.get(types.size() - 1);
     }
 
     /** Type name for class containing singleton binding of toplevel
@@ -2151,14 +2057,12 @@ public class NamingCzar {
 
         NodeAbstractVisitor<Triple<String,String,Integer>> spkTagger = spkTagger(ifMissing);
 
-        String frag = Naming.LEFT_OXFORD;
-        StringBuilder buf = new StringBuilder();
-        buf.append(frag);
+        List<String> names = new ArrayList<String>();
         if (receiverType != null) {
             Triple<String,String,Integer> s = receiverType.accept(spkTagger);
             if (xldata != null)
                 xldata.addKindAndNameToStaticParams(s);
-            buf.append(s.getB() + Naming.GENERIC_SEPARATOR);
+            names.add(s.getB());
         }
         for (StaticParam sp : sparams) {
             StaticParamKind spk = sp.getKind();
@@ -2168,11 +2072,9 @@ public class NamingCzar {
             String s = spn.getText();
             if (xldata != null)
                 xldata.addKindAndNameToStaticParams(k,s);
-            buf.append(s + Naming.GENERIC_SEPARATOR);
+            names.add(s);
         }
-        frag = buf.toString();
-        // TODO Auto-generated method stub
-        return Useful.substring(frag, 0, -1) + Naming.RIGHT_OXFORD;
+        return CompiledName.spell("", names);
     }
 
     /**
@@ -2190,17 +2092,8 @@ public class NamingCzar {
 
         NodeAbstractVisitor<Triple<String,String,Integer>> spkTagger = spkTagger(ifMissing);
 
-        String frag = Naming.LEFT_OXFORD;
-        StringBuilder buf = new StringBuilder();
-        buf.append(frag);
-        int index = 1;
-        for (StaticArg sp : sargs) {
-            Triple<String,String,Integer> tag = sp.accept(spkTagger);
-            buf.append(tag.getB());
-            buf.append(Naming.GENERIC_SEPARATOR);
-            index++;
-        }
-        frag = buf.toString();
-        return Useful.substring(frag,0,-1) + Naming.RIGHT_OXFORD;
+        List<String> names = new ArrayList<String>();
+        for (StaticArg sp : sargs) names.add(sp.accept(spkTagger).getB());
+        return CompiledName.spell("", names);
     }
 }

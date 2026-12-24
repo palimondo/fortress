@@ -15,6 +15,7 @@ package com.sun.fortress.runtimeSystem;
  * sources for important names, that still has to be moved into here.
  */
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -628,128 +629,94 @@ public class Naming {
         return catMangled(catMangled(s1,s2), catMangled(s3,s4));
     }
 
-    public static String mangleMethodSignature(String s) {
-        StringBuilder sb = new StringBuilder();
-        int l = s.length();
-        int i = 0;
-        while (i < l) {
-            char ch = s.charAt(i);
-            switch (ch) {
-            case 'B':
-            case 'C':
-            case 'D':
-            case 'F':
-            case 'I':
-            case 'J':
-            case 'S':
-            case 'Z':
-            case 'V': // should only appear in return if well-formed
+    /** A translation of the class names in a method's or a field's descriptor, whose other characters stay. */
+    private static abstract class DescriptorTranslation {
+        abstract String className(String name);
+        /** Called between the parameters and the result. */
+        void atResult() {}
 
-            case '[': // eat array indicator
-            case '(': // eat intro and outro, assume well-formed
-            case ')':
+        final String of(String desc) {
+            StringBuilder sb = new StringBuilder();
+            int i = 0;
+            while (i < desc.length()) {
+                char ch = desc.charAt(i);
+                if (ch == ')') atResult();
                 sb.append(ch);
-                i++;
-                break;
-            case 'L':
-                sb.append(ch);
-                i = mangleFortressIdentifier(s, i+1, sb, null, false);
-                break;
-            default:
-                Error e = new Error("Was not expecting to see character " + ch + " in " + s);
-                throw e;
-            }
-        }
-        return sb.toString();
-    }
-    
-    public static String mangleMethodSignature(String s, StringBuilder erasedContent, boolean erase_UI) {
-        // need to work on the erasedContent mangling
-        StringBuilder sb = new StringBuilder();
-        int l = s.length();
-        int i = 0;
-        while (i < l) {
-            char ch = s.charAt(i);
-            switch (ch) {
-            case 'B':
-            case 'C':
-            case 'D':
-            case 'F':
-            case 'I':
-            case 'J':
-            case 'S':
-            case 'Z':
-            case 'V': // should only appear in return if well-formed
-
-            case '[': // eat array indicator
-            case ')':
-                if (erase_UI && erasedContent.length() > 0) {
-                    erasedContent.append("->");
+                if (ch != 'L') {
+                    if ("BCDFIJSZV[()".indexOf(ch) < 0)
+                        throw new Error("Was not expecting to see character " + ch + " in " + desc);
+                    i++;
+                    continue;
                 }
-            case '(': // eat intro and outro, assume well-formed
-                sb.append(ch);
-                i++;
-                break;
-            case 'L':
-                sb.append(ch);
-                i = mangleFortressIdentifier(s, i+1, sb, erasedContent, erase_UI);
-                break;
-            default:
-                Error e = new Error("Was not expecting to see character " + ch + " in " + s);
-                throw e;
+                int end = endOfClassName(desc, i + 1);
+                sb.append(className(desc.substring(i + 1, end))).append(';');
+                i = end + 1;
             }
+            return sb.toString();
         }
-        return sb.toString();
+    }
+
+    /* The place of the semicolon that ends the class name that begins at i: one within brackets belongs to the name. */
+    private static int endOfClassName(String desc, int i) {
+        int nesting = 0;
+        for (; i < desc.length(); i++) {
+            char ch = desc.charAt(i);
+            if (ch == LEFT_OXFORD_CHAR) nesting++;
+            else if (ch == RIGHT_OXFORD_CHAR) nesting--;
+            else if (ch == ';' && nesting == 0) return i;
+        }
+        throw new Error("The class name does not end in " + desc);
+    }
+
+    /** The descriptor desc, of a method or a field, with each class name in it put through f. */
+    public static String mapDescriptor(String desc, final F<String, String> f) {
+        return new DescriptorTranslation() {
+            String className(String name) { return f.apply(name); }
+        }.of(desc);
+    }
+
+    /** The descriptor of each parameter of the method descriptor desc, mangled or not, in a new list; last, the result's. */
+    public static List<String> descriptorTypes(String desc) {
+        if (desc.isEmpty() || desc.charAt(0) != '(') throw new Error("Not a method's descriptor: " + desc);
+        List<String> types = new ArrayList<String>();
+        for (int i = 1; i < desc.length(); ) {
+            if (desc.charAt(i) == ')') { i++; continue; }
+            int begin = i;
+            while (desc.charAt(i) == '[') i++;
+            i = desc.charAt(i) == 'L' ? endOfClassName(desc, i + 1) + 1 : i + 1;
+            types.add(desc.substring(begin, i));
+        }
+        return types;
+    }
+
+    private static final F<String, String> MANGLE = new F<String, String>() {
+        public String apply(String name) { return mangleOrNotFortressIdentifier(name, true); }
+    };
+
+    private static final F<String, String> DEMANGLE = new F<String, String>() {
+        public String apply(String name) { return mangleOrNotFortressIdentifier(name, false); }
+    };
+
+    public static String mangleMethodSignature(String s) {
+        return mapDescriptor(s, MANGLE);
+    }
+
+    /** As mangleMethodSignature(s); where erase_UI holds, each union type is erased to ERASED_UNION_TYPE and erasedContent gets its name. */
+    public static String mangleMethodSignature(String s, final StringBuilder erasedContent, final boolean erase_UI) {
+        return new DescriptorTranslation() {
+            String className(String name) {
+                if (!erase_UI || !name.startsWith(UNION_OX)) return MANGLE.apply(name);
+                erasedContent.append(name);
+                return ERASED_UNION_TYPE;
+            }
+            void atResult() {
+                if (erase_UI && erasedContent.length() > 0) erasedContent.append("->");
+            }
+        }.of(s);
     }
 
     public static String demangleMethodSignature(String s) {
-        StringBuilder sb = new StringBuilder();
-        int l = s.length();
-        int i = 0;
-        while (i < l) {
-            char ch = s.charAt(i);
-            switch (ch) {
-            case 'B':
-            case 'C':
-            case 'D':
-            case 'F':
-            case 'I':
-            case 'J':
-            case 'S':
-            case 'Z':
-            case 'V': // should only appear in return if well-formed
-
-            case '[': // eat array indicator
-            case '(': // eat intro and outro, assume well-formed
-            case ')':
-                sb.append(ch);
-                i++;
-                break;
-            case 'L':
-                sb.append(ch);
-                i = demangleFortressIdentifier(s, i+1, sb);
-                break;
-            default:
-                throw new Error("Was not expecting to see character " + ch);
-            }
-        }
-        return sb.toString();
-    }
-
-    /**
-     * Mangles the chunks of a fortress identifier, where the chunks are
-     * delimited by $, /, and ; appearing outside of Oxford brackets.
-     *
-     * Returns either when the string is exhausted,
-     * or after a semicolon is processed.
-     *
-     * @param s  the string to mangle
-     * @param i  the index to begin at
-     * @param sb the stringbuffer to which the transformed string is appended.
-     * @return the index of the next character to process (if any).
-     */
-    private static int mangleFortressIdentifier(String s, int start, StringBuilder sb, StringBuilder erasedContent, boolean erase_UI) {
-        return mangleOrNotFortressIdentifier(s, start, sb, true, erasedContent, erase_UI);
+        return mapDescriptor(s, DEMANGLE);
     }
 
     public static String mangleFortressIdentifier(String s) {
@@ -759,9 +726,7 @@ public class Naming {
         // Special case of <init> and <clinit>
         if (pointyDelimitedInitMethod(s))
             return s;
-        StringBuilder sb = new StringBuilder();
-         mangleOrNotFortressIdentifier(s,0, sb, true, null, false);
-         String t = sb.toString();
+         String t = mangleOrNotFortressIdentifier(s, true);
          if (t.contains("\\|FVoid"))
              throw new Error("AHA!");
          return t;
@@ -770,12 +735,7 @@ public class Naming {
     public static String mangleFortressFileName(String s) {
         if (s == null)
             return null;
-       
-         StringBuilder sb = new StringBuilder();
-         mangleOrNotFortressFileName(s,0, sb,true);
-         String t = sb.toString();
-         
-         return t;
+        return mangleOrNotFortressIdentifier(s, true, "$/;.");
     }
 
     /**
@@ -821,22 +781,6 @@ public class Naming {
         return mangleIdentifier(s);
     }
 
-    /**
-     * DE-mangles the chunks of a fortress identifier, where the chunks are
-     * delimited by $, /, and ; appearing outside of Oxford brackets.
-     *
-     * Returns either when the string is exhausted,
-     * or after a semicolon is processed.
-     *
-     * @param s  the string to mangle
-     * @param i  the index to begin at
-     * @param sb the stringbuffer to which the transformed string is appended.
-     * @return the index of the next character to process (if any).
-     */
-    private static int demangleFortressIdentifier(String s, int start, StringBuilder sb) {
-        return mangleOrNotFortressIdentifier(s,start, sb, false, null, false);
-    }
-
     public static String demangleFortressIdentifier(String s) {
         if (s == null)
             return null;
@@ -846,9 +790,7 @@ public class Naming {
         if (pointyDelimitedInitMethod(s))
             return s;
 
-        StringBuilder sb = new StringBuilder();
-         mangleOrNotFortressIdentifier(s,0, sb, false, null, false);
-         return sb.toString();
+        return mangleOrNotFortressIdentifier(s, false);
     }
 
     /**
@@ -862,60 +804,44 @@ public class Naming {
     }
 
 
-    private static int mangleOrNotFortressIdentifier(String s, int start,
-            StringBuilder sb, boolean mangleOrNot, StringBuilder erasedContent, boolean erase_UI) {
-        // specials = $/;
-        return mangleOrNotFortressIdentifier(s, start, sb, mangleOrNot,"$/;", erasedContent, erase_UI);
+    private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot) {
+        return mangleOrNotFortressIdentifier(s, mangleOrNot, "$/;");
     }
 
-    private static int mangleOrNotFortressFileName(String s, int start,
-            StringBuilder sb, boolean mangleOrNot) {
-        // specials = $/;
-        return mangleOrNotFortressIdentifier(s, start, sb, mangleOrNot,"$/;.", null, false);
-    }
-
-    private static int mangleOrNotFortressIdentifier(String s, int start,
-            StringBuilder sb, boolean mangleOrNot,
-            String specials, StringBuilder erasedContent, boolean erase_UI) {
+    /**
+     * Mangles, or demangles, the chunks of a fortress identifier, where the
+     * chunks are delimited by the characters of specials that appear outside
+     * of Oxford brackets, as far as the first semicolon among them.
+     */
+    private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot, String specials) {
+        StringBuilder sb = new StringBuilder();
         int l = s.length();
         int nesting = 0;
+        int start = 0;
 
-        for (int i = start; i < l; i++) {
+        for (int i = 0; i < l; i++) {
             char ch = s.charAt(i);
             if (ch == LEFT_OXFORD_CHAR) {
                 nesting++;
             } else if (ch == RIGHT_OXFORD_CHAR) {
                 nesting--;
             } else if (nesting == 0 && (-1 != specials.indexOf(ch))) {
-                appendNonEmptyMangledSubstring(sb, s, start, i, mangleOrNot, erasedContent, erase_UI);
+                appendNonEmptyMangledSubstring(sb, s, start, i, mangleOrNot);
                 sb.append(ch);
                 if (ch == ';')
-                    return i+1;
+                    return sb.toString();
                 start = i+1;
             }
         }
-        appendNonEmptyMangledSubstring(sb, s, start, l, mangleOrNot, erasedContent, erase_UI);
-        return l;
+        appendNonEmptyMangledSubstring(sb, s, start, l, mangleOrNot);
+        return sb.toString();
     }
 
-
-    /**
-     * @param sb
-     * @param s
-     * @param start
-     * @param i
-     */
     private static void appendNonEmptyMangledSubstring(StringBuilder sb,
-            String s, int start, int i, boolean mangleOrNot, StringBuilder erasedContent, boolean erase_UI) {
-        if (i - start > 0) {
+            String s, int start, int i, boolean mangleOrNot) {
+        if (i > start) {
             s = s.substring(start, i);
-            if (erase_UI && s.startsWith(UNION_OX)) {
-                    erasedContent.append(s);
-                    s = ERASED_UNION_TYPE;
-                    sb.append(s);
-            } else {
-                sb.append(mangleOrNot ? mangleIdentifier(s) : deMangle(s));
-            }
+            sb.append(mangleOrNot ? mangleIdentifier(s) : deMangle(s));
         }
     }
 
@@ -1016,8 +942,6 @@ public class Naming {
     public static String removeNthSigParameter(String sig, int selfIndex) {
         if (selfIndex == NO_SELF)
             return sig;
-        // start, end, are inclusive bounds of nth parameter in sig.
-        // This probably needs to parse Oxford brackets, else we will be sorry.
         SignatureParser parsedSig = new SignatureParser(sig);
         return parsedSig.removeNthParameter(selfIndex);
     }
@@ -1031,8 +955,6 @@ public class Naming {
     public static String replaceNthSigParameter(String sig, int selfIndex, String newParamDesc) {
         if (selfIndex == NO_SELF)
             return sig;
-        // start, end, are inclusive bounds of nth parameter in sig.
-        // This probably needs to parse Oxford brackets, else we will be sorry.
         SignatureParser parsedSig = new SignatureParser(sig);
         return parsedSig.replaceNthParameter(selfIndex, newParamDesc);
     }
@@ -1122,19 +1044,11 @@ public class Naming {
             List<String> opr_args) {
         if (opr_args.size() == 0)
             return stemClassName;
-        StringBuffer sb = new StringBuffer(stemClassName);
-        String sep = LEFT_HEAVY_ANGLE;
-        for (String op : opr_args) {
-            sb.append(sep);
-            sep = ",";
-            sb.append(op);
-        }
-        sb.append(RIGHT_HEAVY_ANGLE);
-        return sb.toString();
+        return CompiledName.spellAtOperators(stemClassName, opr_args);
     }
 
     public static String fileForOprTaggedGeneric(String stemClassName) {
-        return stemClassName + LEFT_HEAVY_ANGLE + RIGHT_HEAVY_ANGLE;
+        return CompiledName.spellAtOperators(stemClassName, Collections.<String>emptyList());
     }
 
 
@@ -1227,7 +1141,7 @@ public class Naming {
         if (sparamsPart.length() == 0)
             return "";
         else
-            return LEFT_OXFORD + RIGHT_OXFORD;
+            return CompiledName.TEMPLATE_ARGUMENTS;
     }
 
         static public String staticParameterGetterName(String stem_class_name, int index) {
