@@ -21,3 +21,5 @@ The curator, 2026-12-24: send a push notification (the PushNotification tool) wh
 | `probe/class-check-gate` | the class check in the gate | waiting for a lane | | |
 | `probe/facts-fields` | 18 | waiting for a lane | | |
 | `probe/dead-code` | 8 | waiting for a lane | | |
+
+**Safety copies.** At each check-in the session pushes the workers' uncommitted trees to `wip/second-session-snap-<name>` (its script: `tmp/snap.sh` in its container). They are for a lost container only. Never merge one; when a branch is ready, its copy is worth nothing.
