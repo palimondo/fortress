@@ -11,6 +11,8 @@ then the next part. A stop costs only the sessions that were running: the same c
                                        the reading leaves it out later
   annotate.py ARGS.json --state          what is done, what it cost, how long it took
   annotate.py ARGS.json --proof          the proof again over all that is read
+  annotate.py ARGS.json --anew STEP ID...      a step made anew, and all that follow it, for parts that are stored: ID begins a part. The files
+                                       of the steps are made from the lenses, so it takes no run's folder. "read" reads the talk again
   annotate.py ARGS.json --store          joins and stores all parts that are read, as the reading does after each of its parts; a second
                                        time it changes nothing. --follow does so while another process reads, until its plan is read
 
@@ -45,6 +47,13 @@ W = B.W
 FREE = 2 << 30          # bytes of memory without which no step starts
 ASKED = {'cut': I.CUT, 'extras': I.OVER + I.ASKS['extras'], 'claims': I.OVER + I.ASKS['claims'], 'again': I.AGAIN, 'topics': I.TOPICS + I.TOPICS_KNOWN}
 BARS = dict(known=0.85, uncovered=0.35, wrong=0.05, own=0.80, points=1.5)          # known lines on the list; words of the curator's in no point; refused lines; points of the pilot's key with a line of their own; points in 1,000 characters (the pilot had 3.9)
+
+
+def ground():
+    """The way to the conversation beside the files of the steps, which name the hash of what they were read from."""
+    if not os.path.exists(B.TRIAL + '/conversation'):
+        os.makedirs(B.TRIAL, exist_ok=True)
+        os.symlink(W.BACKUP + '/workbench/conversation', B.TRIAL + '/conversation')
 
 
 def say(*what):
@@ -276,13 +285,37 @@ class Newest:
     def is_read(self, plan):
         return [c for part in plan for c in part if not any(self.todo([c], k) for k in range(len(self.steps)))]
 
+    def restore(self, contexts):
+        """The files of the steps for contexts that are stored."""
+        for c in contexts:
+            if not A.restore(self.lens, self.a['name'], next(p for p in W.everything()[0] if W.rows(p) and W.rows(p)[0]['id'] == c['id'])):
+                sys.exit('%s is read, but its files are not in %s, and it is not stored: set READING_BASE, or "base" in ARGS. Else all would be read again' % (c['id'], B.TRIAL))
+
+    def anew(self, step, ids, go_on):
+        """A step made anew with all that follow it, for parts that are stored."""
+        if not ids or step not in [go for go, _, _ in self.steps]:
+            sys.exit('--anew takes a step (%s) and the IDs of parts' % ', '.join(go for go, _, _ in self.steps))
+        self.lock()
+        ground()
+        L = [dict(id=W.rows(p)[0]['id'], start=p.start[:16], size=len(R.Share(W.rows(p)[0]['id']).text)) for p in W.everything()[0] if any(p.part.endswith(x) or p.part.partition('-')[2].startswith(x) for x in ids)]
+        self.restore(L)
+        for c in L:
+            self.state['contexts'][c['id']] = {go: self.rules(k) for k, (go, _, _) in enumerate(self.steps) if k < [x[0] for x in self.steps].index(step)}
+        self.quotes(L)
+        name = 'anew-%s-%s' % (step, time.strftime('%m%d-%H%M', time.gmtime()))
+        self.part(name, L)
+        plan = self.load('plan.json', None) or []
+        new = [c for c in L if c['id'] not in {x['id'] for part in plan for x in part}]
+        self.save('plan.json', plan + [new] * bool(new))
+        self.store()
+        self.prove(name, L, go_on)
+
     def run(self, go_on=False):
         plan = self.parts()
         self.lock()
+        ground()
         there = {W.rows(p)[0]['id'] for p in W.everything()[0] if W.rows(p) and B.stored('marks-' + self.tag, p) is not None}
-        for c in self.is_read(plan):
-            if c['id'] not in there:
-                sys.exit('%s is read, but its files are not in %s: set READING_BASE, or "base" in ARGS. Else all would be read again' % (c['id'], B.TRIAL))
+        self.restore([c for c in self.is_read(plan) if c['id'] not in there])
         self.quotes([c for part in plan for c in part])
         for n, part in enumerate(plan, 1):
             left = any(self.todo(part, k) for k in range(len(self.steps)))
@@ -297,6 +330,7 @@ class Newest:
     def one(self, what, go_on):
         c = next((c for part in self.parts() for c in part if c['id'].startswith(what)), None) or sys.exit('no ended context since %s has the ID %s' % (self.a['from'], what))
         self.lock()
+        ground()
         self.quotes([c])
         self.part('context-' + c['id'][:8], [c])
         self.store()
@@ -346,6 +380,8 @@ def main(file, *what):
     K.names(a)
     if what[:1] == ('--context',):
         return N.one(what[1], '--go-on' in what)
+    if what[:1] == ('--anew',):
+        return N.anew(what[1], [x for x in what[2:] if x != '--go-on'], '--go-on' in what)
     N.run('--go-on' in what)
 
 

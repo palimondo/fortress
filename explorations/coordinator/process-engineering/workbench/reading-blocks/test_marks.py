@@ -1,5 +1,7 @@
 """test_marks.py: the programs of .claude/skills/coordinator/scripts/annotate/ on an invented conversation, without a model. Run it after each change of one."""
+import contextlib
 import functools
+import io
 import json
 import os
 import re
@@ -484,6 +486,156 @@ def newest(K, Q, R):
     R.Reading.turn, K.Sessions.call = was
 
 
+GROWS = [x for n in range(1, 13) for x in (('user', 'Wish %d is a new shelf for the hall, and it has to be blue. Question %d: when does it come?' % (n, n)),
+                                           ('assistant', 'Shelf %d comes on Monday. I paint it blue tomorrow, and then I tell you how it looks in the hall.' % n))]
+
+
+def grows():
+    """The talk is read while it goes on: a stretch at a time, nothing twice, and what is stored stays as it is."""
+    import annotations as A
+    import blocks as B
+    import marker as K
+    import marks as Q
+    import new_talk as N
+    import reader as R
+    W, whole = B.W, B.W.everything()[0][0]
+    every, asked, broken = W.lines_of(whole), [], []
+
+    def until(n, open_=True, late=()):
+        """The talk as it stands after so many lines."""
+        lines = every[:n] + list(late)
+        W.everything = lambda base=None: ([whole._replace(open=open_, end=lines[-1]['timestamp'])], {whole.name: lines} if open_ else {})
+        for x in (W.rows, B.texts, Q.interim):
+            x.cache_clear()
+        R._records.clear()
+
+    def turn(self, job, text, session, again=False):
+        asked.append(job.label)
+        out, before = [], '-'
+        for r in job.check.rows:
+            w = r.get('text', '').split()
+            if r['n'] >= job.check.first and w:
+                out.append(['P', r['n'], 'request' if r['kind'] == 'curator' else 'promise', ' '.join(w[:4] + ['...'] + w[-4:]), 'The sentence on %s.' % w[1], 'shelf', 1, before, ''])
+            before = r['n'] if r['kind'] == 'curator' else before
+        return said(*out, ['E', 1, 'shelf', '', ''], ['Z']), True
+
+    def call(self, label, role, text, session, again=False):
+        asked.append(label)
+        n = len(re.findall(r'^\d+\. ', text, re.M))
+        bad = label.split(':')[0] in broken
+        with open(self.out + '/log.tsv', 'a') as f:
+            f.write('\t'.join(map(str, (W.iso(0), label, *role, session, 1, 0, 1, 1, 'failed: You have hit your limit' if bad else 'answered', 0 if bad else 0.01))) + '\n')
+        if bad:
+            return 'You have hit your limit', False
+        return said(['Z']) if label.startswith('again') else said(['the work', 'shelves', list(range(1, n + 1))]) if label.startswith('topics') else said(*[[k, 'a', ['b', 'question', 'The curator asks when it comes.']] if label.startswith('cut') else [k] for k in range(1, n + 1)]), True
+    was, R.Reading.turn, K.Sessions.call = (R.Reading.turn, K.Sessions.call), turn, call
+    sys.modules['sessions'].time = type('T', (), dict(time=N.time.time, sleep=lambda n: None))      # the pause before a call is made again
+    file = os.environ['READING_TEST'] + '/new-talk.json'
+    with open(B.HERE + '/new-talk.json') as f:
+        a = dict(json.load(f), on=True, size=900, lanes=2, **{'from': '2026-01-01'})
+    assert not json.load(open(B.HERE + '/new-talk.json'))['on']        # it is the curator who switches it on
+
+    def go(*what):
+        asked.clear()
+        with open(file, 'w') as f:
+            json.dump(a, f)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            try:
+                N.main('--settings', file, *what)
+            except SystemExit as end:
+                out.write(str(end))
+        return out.getvalue()
+    marks = lambda: {'%s.%d' % (x['id'], p['n']): dict(p, top=x['subject'], gloss=A.glosses('', whole).get('%s.%d' % (x['id'], p['n']))) for x in A.stored('annotations', whole) or () for p in x['points']}
+    head = lambda: A.first_line('annotations', whole)
+    until(4)
+    assert 'it looks' not in go('--run') and not asked and not marks(), asked          # too little has gathered
+    until(14)
+    go('--run')
+    first, reads = marks(), [x for x in asked if x.startswith('read')]
+    assert len(reads) == 2 and head()['on'] == {'conversation': 'open'} and head()['known'] == ident(14) and len(first) > 12, (asked, head())
+    assert max(int(i.split('-')[0], 16) for i in first) == int(head()['until'].split('-')[0], 16) == 12, (head(), list(first))
+    answer = shown(Q, '--kind', 'request')
+    assert Q.UNMARKED in answer and '%s..%s' % (ident(13), ident(14)) in answer and 'ALL WELL' in go('--state') and len(N.runs()) == 2, answer[-400:]
+    go('--run')
+    assert not asked, asked                        # nothing is read twice
+    # the limit is hit: nothing is stored, the state says so, the next start waits, and what had an answer isn't asked again
+    until(20)
+    broken.append('extras')
+    go('--run')
+    assert N.runs()[0]['result'].startswith('failed') and 'limit' in N.runs()[0]['result'] and marks() == first and 'TROUBLE: the last run failed' in go('--state'), N.runs()[0]
+    N.SETTINGS = file
+    assert 'TROUBLE with the marking of new talk: the last run failed: the step "extras" got no answer: You have hit' in shown(Q, '--kind', 'request')
+    broken.clear()
+    go('--start')
+    assert not asked and marks() == first, asked
+    N.state(failed=dict(N.state()['failed'], at='2026-01-01T00:00:00.000Z'))
+    log = os.dup(1), os.dup(2)                      # a start writes into a log of its own
+    go('--start')
+    sys.stdout.flush()
+    os.dup2(log[0], 1), os.dup2(log[1], 2)
+    now = marks()
+    assert asked[0] == 'extras:0', asked            # the answers of the steps before it were there
+    assert {i: p for i, p in now.items() if i in first} == first and len(now) > len(first) and 'failed' not in N.state() and 'ALL WELL' in go('--state'), N.state()
+    # a run that was killed leaves a line; two never run at once; the switch, a headless session and the day's money hold it back
+    N.state(running=dict(pid=1, since='2026-01-01T10:00:00.000Z', first='x', characters=1, folder=N.ROOM + '/runs/none', paid=0), step='again')
+    go('--run')
+    assert 'cut off in the step "again"' in N.runs()[0]['result'] and not asked, N.runs()[0]
+    until(24)
+    with open(N.ROOM + '/lock', 'w') as f:
+        __import__('fcntl').flock(f, 2)
+        assert 'it runs already' in go('--run') and not asked
+    a['on'] = False
+    go('--start')
+    a['on'] = True
+    os.environ['FORTRESS_HEADLESS'] = '1'
+    go('--run')
+    del os.environ['FORTRESS_HEADLESS']
+    a['dollars a day'] = 0
+    go('--start')
+    sys.stdout.flush()
+    os.dup2(log[0], 1), os.dup2(log[1], 2)
+    assert not asked and 'ALL WELL' in go('--state'), asked
+    # the part ends: the rest is read, its first line gets the hash, and the files of the steps come back out of the lenses
+    until(24, open_=False)
+    go('--run')
+    last = marks()
+    assert {i: p for i, p in last.items() if i in now} == now and set(head()['on'].values()) == {W.lenses.hash_of(whole.path)} and 'until' not in head() and not A.unread() and A.check() == [], head()
+    assert all(any(B.bare(i) == ident(n) for i in last) for n in range(1, 25)) and Q.UNMARKED not in shown(Q, '--kind', 'request')
+    tag = '+'.join(['talk'] + ['%s-talk.%s' % (x, y) for x, y, _ in a['steps'][2:]])
+    before = {x: open(W.lenses.lens_file(A.home(), x, whole.name)).read() for x in ('annotations', 'glosses')}
+    __import__('shutil').rmtree(N.ROOM)
+    B.TRIAL = os.environ['READING_TEST'] + '/other'
+    os.makedirs(B.TRIAL)
+    assert A.restore(tag, '', whole) and A.join(tag, base=os.environ['READING_TEST'] + '/copy')[0] == 1
+    assert before == {x: open(W.lenses.lens_file(os.environ['READING_TEST'] + '/copy', x, whole.name)).read() for x in before}
+    # two messages that reached the coordinator in one record, and lie in two stretches: the marks of the first one stay
+    p, q, r = (dict(id=ident(1) + '.%d' % n, kind='curator', ts='', text=x, n=n) for n, x in enumerate(('First the shelf.', 'Then the lamp.', 'x'), 1))
+    text = B.Text(ident(1), '', 'curator', 'First the shelf.\nThen the lamp.', 0, {ident(1) + '.1': 0, ident(1) + '.2': 17})
+    R._records.clear()
+    R._records[ident(1)] = text
+    B.TRIAL = os.environ['READING_TEST'] + '/two'
+    for row, words, at in ((p, 'First the shelf.', [0, 16]), (q, 'Then the lamp.', [17, 31])):
+        share = type('S', (), dict(own=[row], rows=[row], quotes={}, records=R._records, name=row['id'], his=lambda self: self.own))()
+        K.write([(share, dict(good=[dict(what='point', row=row, at=at, act='request', more=[], says=words, subject='x', places=[], episode=1)]))], 'two', 'test')
+    got = {x['id']: x['says'] for x in B.stored('marks-two', whole)}
+    assert got == {ident(1) + '.1': 'First the shelf.', ident(1) + '.2': 'Then the lamp.'}, got
+    print('new talk is well')
+    R.Reading.turn, K.Sessions.call = was
+
+
+def late():
+    """A comment on a page has the time at which it was written: one that comes in later is read with the next stretch, not passed over."""
+    import annotations as A
+    W = A.W
+    row = lambda n, kind, via='typed': dict(id=ident(n), kind=kind, via=via, text='x', ts='')
+    old, W.rows, W.lines_of = (W.rows, W.lines_of), lambda part, base=None: [row(7, 'curator', 'page'), row(1, 'curator'), row(2, 'coordinator'), row(3, 'curator')], lambda part, base=None: [dict(uuid=ident(1)), dict(uuid=ident(2)), dict(uuid=ident(3)), dict(uuid=ident(4), threads=[dict(id=ident(7) + '-4000')])]
+    rows, came = A.left(None, dict(until=ident(2), known=ident(3)))
+    assert [r['id'] for r in rows] == [ident(7), ident(3)] and came == [ident(7)], (rows, came)
+    assert [r['id'] for r in A.left(None, dict(until=ident(2), known=ident(4)))[0]] == [ident(3)]
+    W.rows, W.lines_of = old
+
+
 def stores(A, tag, name):
     """Whether the join has written something, or what it finds wrong."""
     try:
@@ -511,8 +663,6 @@ def joined(Q, tag, name, *asks):
 
 
 def shown(Q, *what):
-    import contextlib
-    import io
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         Q.main(*what)
@@ -686,14 +836,14 @@ def talk_of(d, talk):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] in (['inside'], ['lists']):
+    if sys.argv[1:] in (['inside'], ['lists'], ['grows']):
         sys.path.insert(0, HERE + '/../../../../../.claude/skills/coordinator/scripts/annotate')
         import blocks
         blocks.W.BACKUP, blocks.W.LIVE, whole = os.environ['READING_TEST'], os.environ['READING_TEST'] + '/none', blocks.W.everything
         blocks.W.everything = functools.lru_cache(None)(lambda base=None: ([p._replace(open=False) for p in whole(base)[0]], whole(base)[1]))      # a part that goes on is not stored
-        inside() if sys.argv[1] == 'inside' else lists()
+        dict(inside=inside, lists=lists, grows=lambda: (late(), grows()))[sys.argv[1]]()
     else:
-        for name, talk in (('lists', LISTS), ('inside', TALK)):
+        for name, talk in (('lists', LISTS), ('grows', GROWS), ('inside', TALK)):
             with tempfile.TemporaryDirectory() as d:
                 if subprocess.run([sys.executable, __file__, name], env=talk_of(d, talk)).returncode:
                     sys.exit(1)

@@ -116,7 +116,7 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 - **`annotations`:** a line for each message of the curator's and the coordinator's, with its points: the stretches of it, what the speaker does with each, what it goes back to, its subject and topic. `topics.json` beside the parts has the wide topics, each with its narrow ones.
 - **`glosses`:** a line for each message, with a reader's sentence on each of its points.
 
-`reading-blocks/SCHEME.md` says what each value means and how a line is built. The programs lie in `annotate/` beside `workbench.py`: `annotate.py` has readers mark the talk part after part and stores each part once it is read, `annotations.py` joins and checks, `marks.py` asks. The pass after each backup leaves both lenses alone and only pushes them. New talk is not marked by itself.
+`reading-blocks/SCHEME.md` says what each value means and how a line is built. The programs lie in `annotate/` beside `workbench.py`: `annotate.py` has readers mark the talk part after part and stores each part once it is read, `new_talk.py` does so for new talk, stretch by stretch, `annotations.py` joins and checks, `marks.py` asks. The pass after each backup leaves both lenses alone and only pushes them. Behind it stands the start of `new_talk.py`, which its settings switch on and off. These two lenses are the only ones of a model that hold a part that goes on.
 
 **A study's lens, from its making to its end:**
 
