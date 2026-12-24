@@ -1,0 +1,3 @@
+# The program of a generic function whose static parameter has the name of its component compiles and links.
+tests=XXXComponentNamedAsStaticParameter
+link

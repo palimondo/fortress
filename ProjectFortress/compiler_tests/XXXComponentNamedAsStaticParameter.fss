@@ -1,0 +1,13 @@
+(* A generic function whose static parameter has the name of its component calls the component's other functions: a component's name and a static parameter's do not conflict (declarations.tex, section "Namespaces"). *)
+component XXXComponentNamedAsStaticParameter
+export Executable
+
+five(): ZZ32 = 5
+beside[\nat XXXComponentNamedAsStaticParameter\](): ZZ32 = five() + XXXComponentNamedAsStaticParameter
+
+run(): () = do
+  println("REACHED")
+  assert(beside[\3\](), 8, "five() beside a size of the component's name")
+  println("PASS")
+end
+end

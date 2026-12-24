@@ -1,0 +1,4 @@
+# The code generator stops at an overloaded set with a declaration whose type parameter is bounded by a type at an operator.
+tests=XXXOprBoundInSet
+compile
+compile_exception_contains=Expecting a TypeArg when checking genericity
