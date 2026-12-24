@@ -319,6 +319,9 @@ class Sources:
     def commits(self, one):
         return lenses.commits_of(lenses.lines(self.part.path), self.part.part)
 
+    def entries(self, one):
+        return lenses.entries_of(lenses.lines(self.part.path), self.part.part, self.history())
+
     def runs(self, one):
         return lenses.runs_of(self.details(launches_in), self.history())
 

@@ -102,6 +102,15 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 - **`runs`:** which Workflow run was which climb batch. The batch's name stands in the script as it was launched. For the runs until 23 December, a study's table settles it, since the first scripts did not hold it.
 - **`workers`:** the sums of each worker, with the call that launched it (20). A headless session's call is not known. The line is written when the worker ends: by its report, by a last answer, when you stop it, or by three hours without a word. A worker that ended can be sent on. Then a second line says what it spent since the first, so no line ever changes, and `--workers` and `--sum` add the lines of one worker up. 5,866 workers have 7,002 lines (m).
 
+**A fifth, on trial: `entries`,** the places at which a message names an entry of the record (`entries.py`):
+
+    {"id": "1c75d639-78b9", "at": [1026, 1033], "entry": "R-64", "form": "row"}
+
+- `at` counts characters in the text of the message that `id` names, as `rows.py` gives it. `entry` has today's form. `form` stands only where the message has another: row, gap, item, loose ("P86"), title, short ("7b"), range (an entry between two ends).
+- The rows of the older talk are read by `citations.py`, and doubted by the rules of `rewrite-row-citations.py`, the scripts that turned the repository's "row 307" into R-307 on 2026-12-02. Two doubts are the talk's own. Until 2026-09-15 the runs and the APL side quest numbered gaps in lists of their own, and got new numbers in the ledger. And two tables of up to 48 rows were discussed by row number, in September and on 30 November. A low number is unsure unless the ledger is named with it.
+- A bare "item 35" is sure if the message, or one of the thirty before it, names its list, or if only the review queue had reached that number. `unsure` says why the words do not tell, `or` what else it can be. What nothing tells is left out: a rung's letter without its batch, an "item 3" without a list.
+- No line says where an entry went, since that changes later. `workbench.py --named` reads it from the history files when it is asked.
+
 **Two that readers made,** permanent by the curator's word of 24 December (22:01 UTC):
 
 - **`annotations`:** a line for each message of the curator's and the coordinator's, with its points: the stretches of it, what the speaker does with each, what it goes back to, its subject and topic. `topics.json` beside the parts has the wide topics, each with its narrow ones.

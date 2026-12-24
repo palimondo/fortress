@@ -1,5 +1,5 @@
 """lenses.py: stage 2 of the workbench. A lens is a folder beside conversation/, with a file of the same name for each part
-that it says something about. This file holds what all lenses share, and what the four that a script makes find. grow.py
+that it says something about. This file holds what all lenses share, and what the five that a script makes find. grow.py
 keeps the files up to date. The commands are workbench.py's: --put, --check, --stale, --dates and --write.
 
 The first line of a lens's file says what it is. "on" holds the lenses that it was built on, each with the first twelve
@@ -29,6 +29,9 @@ lens has its lines in the order in which they could first be known, and what is 
            its command does not show: hidden() finds those calls in the raw transcript
   commits  the commits that a message, or a call's description, names: id, hash (as it is written there), commit (all its
            forty digits). Git knows each of them; whether it is the team's or ours, and when it was made, git says too
+  entries  each place at which a message of the curator's or the coordinator's names an entry of the record: id, at (the range
+           of characters), entry (in today's form), form (how it was written, if otherwise), unsure and "or" where the words
+           do not tell. entries.py says more; it leads from an entry to all that was said about it
   runs     which Workflow run was which climb batch: id (of the call that launched it), runId, kind (batch, landing), name
   workers  the sums of a worker each time that it ended: by its report, or by three hours without a word. A worker that got
            another message then goes on, so it has a line for each time, with what it spent since the line before; joined()
@@ -61,6 +64,7 @@ import subprocess
 import sys
 
 import conversation
+import entries
 import touched
 from conversation import iso, origin, seconds, text_of
 from rows import found_in, rows_of, short_id
@@ -72,14 +76,15 @@ ID = r'[0-9a-f]{8}-[0-9a-f]{4}(\.\d+)?'
 STAMP = re.compile(rb'"timestamp":"(\d{4}-\d\d-\d\dT[\d:.]+Z)"')
 RECORD = dict(F='explorations/coordinator/FACTS.md', P='explorations/coordinator/POSITIONS.md', R='explorations/fortress-gap-ledger.md',
               Q='explorations/coordinator/review-queue.md')
-SCRIPTS = ('conversation', 'files', 'commits', 'runs', 'workers')
+SCRIPTS = ('conversation', 'files', 'commits', 'runs', 'workers', 'entries')
+ON_TRIAL = ('entries',)      # not in the first .gitignore of a base: the curator has not made them permanent
 READERS = ('annotations', 'glosses')        # stored by annotate/annotations.py
 PROGRAM = re.compile(r'python[\d.]*|node|perl|jq|pdftotext|bash|sh|syntax')
 NO_TEXT = re.compile(r'[\w.-]*(?:test|gate|junit|harness|build|wait|backup|fortress|seed-worktree|setup|install|chrom|pip)[\w.-]*', re.I)      # these load no file's text
 OPEN = 'open'       # stands for the hash of a file that still grows
 SPACED = (', ', ': ')       # the form of a lens's line
 IMAGE = 3900        # characters that an image counts for: about its tokens
-PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS + READERS)
+PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS + READERS if x not in ON_TRIAL)
 
 
 def git(*args):
@@ -629,6 +634,19 @@ def named_commits(found, part):
 def commits_of(found, part):
     """The lines of the lens "commits", from the lines of the conversation of a part."""
     return [dict(id=i, hash=x, commit=y) for i, x, y in named_commits(found, part) if len(y) == 40]
+
+
+# ---- entries: what the talk names of the record ----
+
+def entries_of(found, part, history):
+    """The lines of the lens "entries", from the lines of the conversation of a part."""
+    out, book, near = [], entries.book(history), collections.deque(maxlen=entries.BACK)
+    for r in found_in(found, part):
+        if r['kind'] in ('curator', 'coordinator'):
+            those = entries.named(r['text'], r['ts'], book, {x for s in near for x in s}, r['kind'])
+            near.append({x['entry'] for x in those if 'unsure' not in x})
+            out += [dict(id=r['id'], **x) for x in those]
+    return out
 
 
 # ---- runs: which Workflow run was which batch ----
