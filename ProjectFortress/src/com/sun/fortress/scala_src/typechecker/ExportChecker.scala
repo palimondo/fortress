@@ -74,11 +74,11 @@ import com.sun.fortress.useful.HasAt
  *     DimArg
  *     UnitArg
  *
- * The where clause of a trait's or object's header, of a function's and of a
- * method's is compared.  A type alias that a trait's or object's own declares
- * is compared by its text, as every alias is; one that any other declares is
- * not, since TypeAliasExpander has dropped it.  The where clause of an extends
- * clause's entry, contracts, and default expressions are ignored for now.
+ * The where clause of a trait's or object's header, of an entry of its extends
+ * clause, of a function's and of a method's is compared.  A type alias that a
+ * trait's or object's own declares is compared by its text, as every alias is;
+ * one that any other declares is not, since TypeAliasExpander has dropped it.
+ * Contracts and default expressions are ignored for now.
  */
 
 /* From the spec:
@@ -1092,7 +1092,7 @@ object ExportChecker {
     (inAPI, inComp) match {
       case (STraitTypeWhere(_, typeL, whereL),
             STraitTypeWhere(_, typeR, whereR)) =>
-        equalTypes(typeL, typeR)
+        equalTypes(typeL, typeR) && equalOptWhereClauses(whereL, whereR, true)
     }
 
   /* Returns true if two comprises clauses are "same" in the presence of "..." */
