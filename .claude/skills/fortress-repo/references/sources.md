@@ -2457,3 +2457,10 @@ The curator, 2026-12-24, 08:53 UTC: "these scripts weren't documented, they need
 
 - `compiler.md`, "Testing an edit here": `link-check.sh`, from `explorations/coordinator/tools/link-check/README.md`. Two others were left out after the cold read: `jarcmp.py` already answers what `library-same.py` does, and `MethodSizeJUTest` what `huge-methods.py` does.
 - `specification.md`, "Building it": `spec2html.py`, from `explorations/coordinator/tools/spec-html/README.md`, "Running it".
+
+## The demos up to four at a time, and the usual share after the suites
+
+The curator, 2026-12-24: the demos "in an optimal number of parallel ways". Settled by the clone that changed the driver, on branch `wip/gate-after-repair`; no cold read yet.
+
+- `tests-running.md`, "Outside the gate": the lanes, from the head of `explorations/compile-ladder/rung-team-demos/run-demos.sh`; its test `explorations/coordinator/tools/test_run_demos.py`.
+- `gate.md`, step 8: `gate-beside.sh full`, from the script's head; its test `explorations/coordinator/tools/test_gate_beside.py`.
