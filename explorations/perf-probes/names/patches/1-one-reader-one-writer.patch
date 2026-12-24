@@ -1,0 +1,2967 @@
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+index 1085c4cb82..46507ed644 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
+@@ -94,6 +94,7 @@ import com.sun.fortress.nodes_util.OprUtil;
+ import com.sun.fortress.nodes_util.Span;
+ import com.sun.fortress.repository.ForeignJava;
+ import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Flatten;
+ import com.sun.fortress.runtimeSystem.Naming;
+ import com.sun.fortress.useful.BATree;
+@@ -1285,12 +1286,7 @@ public class NamingCzar {
+             boolean specialFortressAsInterfaces) {
+         List<com.sun.fortress.nodes.Type> types = t.getElements();
+ 
+-        String res =
+-            "Tuple"+ Naming.LEFT_OXFORD +
+-            makeUnboxedTupleDescriptor(t, ifNone, specialFortressAsInterfaces) +
+-            Naming.RIGHT_OXFORD;
+-
+-        return res;
++        return CompiledName.spell(Naming.TUPLE_TAG, makeUnboxedTupleDescriptor(t, ifNone, specialFortressAsInterfaces));
+ 
+   }
+ 
+@@ -1328,20 +1324,12 @@ public class NamingCzar {
+         return objectFooTypeForNParams(Naming.ABSTRACT_ARROW, numParams);
+     }
+     public static String objectFooTypeForNParams(String foo, int numParams) {
+-        StringBuilder ret = new StringBuilder(foo + Naming.LEFT_OXFORD);
+-        if (numParams > 1) {
+-            ret.append(Naming.TUPLE_OX ); // return
+-            for (int i = 0; i < numParams; i++) {
+-                ret.append(NamingCzar.internalObject ); // params
+-                if (i < numParams-1)
+-                    ret.append(Naming.GENERIC_SEPARATOR); // sep among tuple
+-            }
+-            ret.append(Naming.RIGHT_OXFORD);
+-            ret.append(Naming.GENERIC_SEPARATOR); // sep after tuple
+-        } else
+-            for (int i = 0; i < numParams; i++) ret.append(NamingCzar.internalObject + Naming.GENERIC_SEPARATOR); // params
+-        ret.append(NamingCzar.internalObject + Naming.RIGHT_OXFORD); // return
+-        return ret.toString();
++        List<String> parts = Collections.nCopies(numParams, NamingCzar.internalObject);
++        if (numParams > 1)
++            parts = Collections.singletonList(CompiledName.spell(Naming.TUPLE_TAG, parts));
++        parts = new ArrayList<String>(parts);
++        parts.add(NamingCzar.internalObject); // return
++        return CompiledName.spell(foo, parts);
+     }
+ 
+     // Refugee from Overloadset, DID NOT BELONG THERE
+@@ -1366,23 +1354,11 @@ public class NamingCzar {
+     private static String makeAnArrowDescriptor(
+             List<com.sun.fortress.nodes.Type> params,
+             com.sun.fortress.nodes.Type rt, APIName ifNone, String result) {
+-        result += Naming.LEFT_OXFORD;
+         // Always normalize to tuple types.
+         if (params.size() > 1)
+             params = Useful.<com.sun.fortress.nodes.Type>list(NodeFactory.makeTupleType(params));
+-        if (params.size() > 0) {
+-            StringBuilder buf = new StringBuilder();
+-            buf.append(result);
+-            for (com.sun.fortress.nodes.Type t : params) {
+-                buf.append(makeBoxedTypeName(t, ifNone) + Naming.GENERIC_SEPARATOR);
+-            }
+-            result = buf.toString();
+-        } else {
+-            result = result + Naming.INTERNAL_SNOWMAN + Naming.GENERIC_SEPARATOR;
+-        }
+-
+-        result = result + makeBoxedTypeName(rt, ifNone) + Naming.RIGHT_OXFORD;
+-        return result;
++        String domain = params.size() > 0 ? makeBoxedTypeName(params.get(0), ifNone) : Naming.INTERNAL_SNOWMAN;
++        return CompiledName.spell(result, Arrays.asList(domain, makeBoxedTypeName(rt, ifNone)));
+     }
+ 
+     private static List<com.sun.fortress.nodes.Type> paramsToTypes(
+@@ -1480,23 +1456,24 @@ public class NamingCzar {
+         return jvmTypeDesc(t, ifNone, Flatten.Role.CLASS);
+     }
+ 
+-    private static String makeUnboxedTupleDescriptor(TupleType t, final APIName ifNone, boolean specialFortressAsInterfaces) {
++    /* The names of the tuple's elements, as they stand in the name of its class. */
++    private static List<String> makeUnboxedTupleDescriptor(TupleType t, final APIName ifNone, boolean specialFortressAsInterfaces) {
+         if ( NodeUtil.isVoidType(t) )
+             throw new Error("Unexpected case in unboxed tuple descriptor");
+         if (t.getVarargs().isSome()) {
+             com.sun.fortress.nodes.Type d = varargsDomainAsArray(t);
+-            if (!(d instanceof TupleType)) return makeBoxedTypeName(d, ifNone);
++            if (!(d instanceof TupleType)) return Collections.singletonList(makeBoxedTypeName(d, ifNone));
+             t = (TupleType) d;
+         }
+         if (!t.getKeywords().isEmpty())
+             throw new CompilerError(t,"Can't compile Keyword args yet");
+-        String res = "";
+-        StringBuilder buf = new StringBuilder();
+-        for (com.sun.fortress.nodes.Type ty : t.getElements()) {
+-            buf.append(makeBoxedTypeName(ty, ifNone) +  Naming.GENERIC_SEPARATOR_CHAR);
+-        }
+-        res = buf.toString();
+-        return Useful.substring(res, 0, -1);
++        return makeBoxedTypeNames(t.getElements(), ifNone);
++    }
++
++    private static List<String> makeBoxedTypeNames(List<com.sun.fortress.nodes.Type> types, final APIName ifNone) {
++        List<String> names = new ArrayList<String>(types.size());
++        for (com.sun.fortress.nodes.Type ty : types) names.add(makeBoxedTypeName(ty, ifNone));
++        return names;
+     }
+ 
+     public static String makeBoxedTypeName(com.sun.fortress.nodes.Type t, final APIName ifNone) {
+@@ -1548,17 +1525,7 @@ public class NamingCzar {
+     private static String makeBoxedThingName(String thing,
+             List<com.sun.fortress.nodes.Type> lt,
+             final APIName ifNone) {
+-        StringBuilder buf = new StringBuilder();
+-        buf.append(thing);
+-        buf.append(Naming.LEFT_OXFORD);
+-        String prepend = "";
+-        for (com.sun.fortress.nodes.Type ty : lt) {
+-            buf.append(prepend);
+-            prepend = Naming.GENERIC_SEPARATOR;
+-            buf.append(makeBoxedTypeName(ty, ifNone));
+-        }
+-        buf.append(Naming.RIGHT_OXFORD);
+-        return buf.toString();
++        return CompiledName.spell(thing, makeBoxedTypeNames(lt, ifNone));
+     }
+ 
+     /**
+@@ -1689,15 +1656,9 @@ public class NamingCzar {
+             private String forStaticParams(List<StaticParam> sparams) {
+                 if (sparams.size() == 0)
+                     return "";
+-                StringBuilder sparams_part = new StringBuilder();
+-                String pfx = Naming.LEFT_OXFORD;
+-                for (StaticParam p : sparams) {
+-                    sparams_part.append(pfx);
+-                    pfx = Naming.GENERIC_SEPARATOR;
+-                    sparams_part.append(p.getName().accept(this));
+-                }
+-                sparams_part.append(Naming.RIGHT_OXFORD);
+-                return sparams_part.toString();
++                List<String> names = new ArrayList<String>();
++                for (StaticParam p : sparams) names.add(p.getName().accept(this));
++                return CompiledName.spell("", names);
+             }
+             @Override
+             public String forIdOrOp(IdOrOp that) {
+@@ -1713,70 +1674,15 @@ public class NamingCzar {
+ 
+     // CodegenMethodVisitor
+     public static List<String> parseArgs(String desc) {
+-        List<String> args = new ArrayList<String>();
+-        if (desc.charAt(0) != '(') throw new CompilerError("Bad Type Descriptor:" + desc);
+-        int i = 1;
+-        int start = 0;
+-        int ch = desc.charAt(i);
+-
+-
+-        while (ch != ')') {
+-            switch(ch) {
+-            case 'B':
+-            case 'S':
+-            case 'F':
+-            case 'D':
+-            case 'C':
+-            case 'I':
+-            case 'J':
+-            case 'Z':
+-                args.add(Character.toString(desc.charAt(i))); ch = desc.charAt(++i); break;
+-            case '[':
+-            case 'L':
+-                start = i;
+-                while (ch != ';') {
+-                    ch = desc.charAt(++i);
+-                }
+-                args.add(desc.substring(start, ++i));
+-                ch = desc.charAt(i);
+-                break;
+-            default: throw new CompilerError("Bad Type Descriptor:" + desc);
+-            }
+-        }
+-        return args;
++        List<String> types = Naming.descriptorTypes(desc);
++        return types.subList(0, types.size() - 1);
+     }
+ 
+ 
+     // CodeGenMethodVisitor
+     public static String parseResult(String desc) {
+-        int i = desc.lastIndexOf(')') + 1;
+-        int ch = desc.charAt(i);
+-        int start;
+-        switch(ch) {
+-        case 'B':
+-        case 'S':
+-        case 'F':
+-        case 'D':
+-        case 'C':
+-        case 'I':
+-        case 'J':
+-        case 'Z':
+-        case 'V':
+-            return Character.toString(desc.charAt(i));
+-        case '[':
+-            start = i;
+-            while (ch != ']') {
+-                ch = desc.charAt(++i);
+-            }
+-            return desc.substring(start, ++i);
+-        case 'L':
+-            start = i;
+-            while (ch != ';') {
+-                ch = desc.charAt(++i);
+-            }
+-            return desc.substring(start, ++i);
+-        default: throw new CompilerError("Bad Type Descriptor:" + desc);
+-        }
++        List<String> types = Naming.descriptorTypes(desc);
++        return types.get(types.size() - 1);
+     }
+ 
+     /** Type name for class containing singleton binding of toplevel
+@@ -2140,14 +2046,12 @@ public class NamingCzar {
+ 
+         NodeAbstractVisitor<Triple<String,String,Integer>> spkTagger = spkTagger(ifMissing);
+ 
+-        String frag = Naming.LEFT_OXFORD;
+-        StringBuilder buf = new StringBuilder();
+-        buf.append(frag);
++        List<String> names = new ArrayList<String>();
+         if (receiverType != null) {
+             Triple<String,String,Integer> s = receiverType.accept(spkTagger);
+             if (xldata != null)
+                 xldata.addKindAndNameToStaticParams(s);
+-            buf.append(s.getB() + Naming.GENERIC_SEPARATOR);
++            names.add(s.getB());
+         }
+         for (StaticParam sp : sparams) {
+             StaticParamKind spk = sp.getKind();
+@@ -2157,11 +2061,9 @@ public class NamingCzar {
+             String s = spn.getText();
+             if (xldata != null)
+                 xldata.addKindAndNameToStaticParams(k,s);
+-            buf.append(s + Naming.GENERIC_SEPARATOR);
++            names.add(s);
+         }
+-        frag = buf.toString();
+-        // TODO Auto-generated method stub
+-        return Useful.substring(frag, 0, -1) + Naming.RIGHT_OXFORD;
++        return CompiledName.spell("", names);
+     }
+ 
+     /**
+@@ -2179,17 +2081,8 @@ public class NamingCzar {
+ 
+         NodeAbstractVisitor<Triple<String,String,Integer>> spkTagger = spkTagger(ifMissing);
+ 
+-        String frag = Naming.LEFT_OXFORD;
+-        StringBuilder buf = new StringBuilder();
+-        buf.append(frag);
+-        int index = 1;
+-        for (StaticArg sp : sargs) {
+-            Triple<String,String,Integer> tag = sp.accept(spkTagger);
+-            buf.append(tag.getB());
+-            buf.append(Naming.GENERIC_SEPARATOR);
+-            index++;
+-        }
+-        frag = buf.toString();
+-        return Useful.substring(frag,0,-1) + Naming.RIGHT_OXFORD;
++        List<String> names = new ArrayList<String>();
++        for (StaticArg sp : sargs) names.add(sp.accept(spkTagger).getB());
++        return CompiledName.spell("", names);
+     }
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+index 938e453d42..c33ab2cd7a 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
+@@ -27,6 +27,7 @@ import org.objectweb.asm.*;
+ import org.objectweb.asm.util.*;
+ 
+ import com.sun.fortress.repository.ProjectProperties;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
+ import com.sun.fortress.runtimeSystem.Instantiater;
+ import com.sun.fortress.runtimeSystem.Naming;
+@@ -175,11 +176,12 @@ public class ManglingClassWriter extends ClassVisitor {
+      * (an arrow, a tuple, a union), and a name of no class.
+      */
+     private static Header stampedHeader(String name) {
+-        if (name.indexOf(Naming.LEFT_OXFORD_CHAR) < 0 || name.contains(Naming.ENVELOPE) || name.contains(Naming.GEAR))
++        CompiledName instance = CompiledName.ofClass(name);
++        if (instance.kind() != CompiledName.Kind.INSTANCE || instance.atOperators())
+             return null;
+-        String dename = Naming.demangleFortressIdentifier(name);
+-        ArrayList<String> sargs = new ArrayList<String>();
+-        String template = InstantiatingClassloader.genericTemplateName(dename, Naming.LEFT_OXFORD_CHAR, Naming.RIGHT_OXFORD_CHAR, sargs);
++        String dename = instance.text();
++        List<String> sargs = instance.argumentTexts();
++        String template = InstantiatingClassloader.templateName(instance);
+         byte[] xb = classFile(template, "xlation");
+         byte[] tb = xb == null ? null : classFile(template, "class");
+         if (tb == null) return null;
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
+index 653393ed8f..5c6ae5d97d 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
+@@ -33,6 +33,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
+ // import com.sun.fortress.nodes_util.NodeUtil;
+ import com.sun.fortress.nodes_util.Span;
+ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.InstantiationMap;
+ import com.sun.fortress.runtimeSystem.Naming;
+ import com.sun.fortress.useful.Debug;
+@@ -268,11 +269,7 @@ public abstract class VarCodeGen {
+ 
+             if (static_args.length() > 0) {
+                 // need to rewrite the classDesc given static args.
+-                ArrayList<String> sargs = new ArrayList<String>();
+-                InstantiationMap.canonicalizeStaticParameters(static_args,
+-                                                              static_args.indexOf(Naming.LEFT_OXFORD),
+-                                                              static_args.lastIndexOf(Naming.RIGHT_OXFORD),
+-                                                              sargs);
++                List<String> sargs = CompiledName.read(static_args).argumentTexts();
+ 
+                 Map<String, String> xlation  = Useful.map(sparams, sargs);
+ 
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java
+index 18f983442e..b486f63822 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java
+@@ -12,11 +12,8 @@ package com.sun.fortress.compiler.nativeInterface;
+ 
+ import com.sun.fortress.runtimeSystem.Naming;
+ 
+-import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.List;
+-import java.util.Iterator;
+-import java.util.NoSuchElementException;
+ 
+ import org.objectweb.asm.Opcodes;
+ 
+@@ -90,86 +87,15 @@ public class SignatureParser implements Opcodes {
+      * a lsit of parameter types and a return type.
+      */
+     public SignatureParser(String s) {
+-        arguments = new ArrayList<String>();
+         signature = s;
+-        
+-        s = Naming.mangleMethodSignature(s);
+-
+-        if (s.charAt(0) != '(') error(s);
+-        int index = 1;
+-        int ch = s.charAt(index);
+-
+-        while (ch != ')') {
+-            switch(ch) {
+-            case 'B':
+-            case 'S': error(s);
+-            break; // Superfluous, but just in case you thought error returned.
+-            case '[': error(s);
+-            break; // Superfluous, but just in case you thought error returned.
+-            case 'C': 
+-            case 'D': 
+-            case 'F':
+-            case 'I': 
+-            case 'J': 
+-            case 'Z': 
+-            {
+-                String arg_desc = String.valueOf((char)ch);
+-                arguments.add(arg_desc);
+-                 
+-                index++;
+-            } break;
+-                 
+-            case 'L': 
+-            {
+-                int end = s.indexOf(';', index) + 1;
+-                String javaType = s.substring(index, end);
+-                arguments.add(Naming.demangleFortressDescriptor(javaType));
+-                    
+-                index = end;
+-            } break;
+-            
+-            default: error(s);
+-            }
+-            ch = s.charAt(index);
+-        }
+-
+-        index++;
+-        ch = s.charAt(index);
+-
+-        switch(ch) {
+-        case 'B': error(s);
+-        break; // Superfluous, but just in case you thought error returned.
+-        case 'S': error(s);
+-        break; // Superfluous, but just in case you thought error returned.
+-        case '[': error(s);
+-        break; // Superfluous, but just in case you thought error returned.
+-        case 'C':
+-        case 'D': 
+-        case 'F':
+-        case 'I':
+-        case 'J':
+-        case 'V': 
+-        case 'Z':   
+-        {
+-            String arg_desc = String.valueOf((char)ch);
+-            result = arg_desc;
+-        }
+-        break;
+-        
+-        case 'L': 
+-            {
+-                int end = s.indexOf(';', index) + 1;
+-                String javaType = s.substring(index, end);
+-                result = Naming.demangleFortressDescriptor(javaType);
+-            } 
+-            
+-            break;
+-        default: error(s);
+-        }
++        List<String> types = Naming.descriptorTypes(s);
++        // We can't represent bytes, shorts or arrays yet.
++        for (String type : types)
++            if ("BS[".indexOf(type.charAt(0)) >= 0) error(s);
++        arguments = types.subList(0, types.size() - 1);
++        result = types.get(types.size() - 1);
+     }
+ 
+-  
+-
+     public List<String> getJVMArguments() { return Collections.unmodifiableList(arguments);}
+     public String getJVMResult() {return result;}
+   
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
+index 8392097dd4..c462ca91b1 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
+@@ -10,6 +10,9 @@
+ ******************************************************************************/
+ package com.sun.fortress.compiler.runtimeValues;
+ 
++import java.util.Arrays;
++
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Naming;
+ 
+ public abstract class ArrowRTTI extends RTTI {
+@@ -62,19 +65,10 @@ public abstract class ArrowRTTI extends RTTI {
+ 	    Arrow, not AbstractArrow, which stays the stem of the class of a function value, and its
+ 	    domain one type, the snowman for none and a tuple for several. */
+ 	 public String className() {
+-	     StringBuilder ret = new StringBuilder(Naming.ARROW_TAG + Naming.LEFT_OXFORD);
+-	     if (this.inputsRTTI.length == 0) {
+-	         ret.append(Naming.SNOWMAN);
+-	     } else if (this.inputsRTTI.length == 1) {
+-	         ret.append(this.inputsRTTI[0].className());
+-	     } else {
+-	         ret.append(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);
+-	         for (int i = 0; i < this.inputsRTTI.length; i++)
+-	             ret.append((i == 0 ? "" : Naming.GENERIC_SEPARATOR) + this.inputsRTTI[i].className());
+-	         ret.append(Naming.RIGHT_OXFORD);
+-	     }
+-	     ret.append(Naming.GENERIC_SEPARATOR + outputRTTI.className() + Naming.RIGHT_OXFORD);
+-	     return ret.toString();
++	     String domain = inputsRTTI.length == 0 ? Naming.SNOWMAN
++	         : inputsRTTI.length == 1 ? inputsRTTI[0].className()
++	         : CompiledName.spell(Naming.TUPLE_TAG, classNames(inputsRTTI));
++	     return CompiledName.spell(Naming.ARROW_TAG, Arrays.asList(domain, outputRTTI.className()));
+ 	 }
+ 	 
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java
+index 483eafef50..8ddda6fd93 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java
+@@ -11,9 +11,11 @@
+ 
+ package com.sun.fortress.compiler.runtimeValues;
+ 
++import java.util.ArrayList;
++import java.util.List;
+ import java.util.concurrent.atomic.AtomicLong;
+ 
+-import com.sun.fortress.runtimeSystem.Naming;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ 
+ public abstract class RTTI {
+     
+@@ -53,11 +55,14 @@ public abstract class RTTI {
+     public int hashCode() { return javaRep.hashCode(); }
+     
+     public String className() {
+-        String className = javaRep.getCanonicalName();
+-        String deMangle = Naming.demangleFortressIdentifier(className);
+-        String noDots = Naming.dotToSep(deMangle);
+-        return noDots;
+-        
++        return CompiledName.ofClass(javaRep.getName()).text();
++    }
++
++    /** The name of each type. */
++    protected static List<String> classNames(RTTI[] types) {
++        List<String> names = new ArrayList<String>(types.length);
++        for (RTTI t : types) names.add(t.className());
++        return names;
+     }
+     
+     public long getSN() {
+diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
+index 9266be9e62..5a0540fe87 100644
+--- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
++++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
+@@ -11,6 +11,7 @@
+ 
+ package com.sun.fortress.compiler.runtimeValues;
+ 
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Naming;
+ 
+ public abstract class TupleRTTI extends RTTI {
+@@ -44,10 +45,6 @@ public abstract class TupleRTTI extends RTTI {
+        (RTHelpers), as the code generator names the type: Tuple, not ConcreteTuple,
+        which stays the stem of the class of a tuple value. */
+     public String className() {
+-        StringBuilder ret = new StringBuilder(Naming.TUPLE_TAG + Naming.LEFT_OXFORD);
+-        for (int i = 0; i < this.elementRTTI.length -1; i++)
+-            ret.append(this.elementRTTI[i].className() + Naming.GENERIC_SEPARATOR);
+-        ret.append(this.elementRTTI[this.elementRTTI.length-1].className() + Naming.RIGHT_OXFORD);
+-        return ret.toString();
++        return CompiledName.spell(Naming.TUPLE_TAG, classNames(elementRTTI));
+     }
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java b/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java
+index 18e82853a3..ab366713a4 100644
+--- a/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java
++++ b/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java
+@@ -14,8 +14,8 @@ package com.sun.fortress.nativeHelpers;
+ import java.util.List;
+ 
+ import com.sun.fortress.compiler.runtimeValues.FValue;
++import com.sun.fortress.runtimeSystem.CompiledName;
+ import com.sun.fortress.runtimeSystem.Naming;
+-import com.sun.fortress.runtimeSystem.RTHelpers;
+ import com.sun.fortress.useful.Useful;
+ 
+ public class stringOps {
+@@ -95,7 +95,7 @@ public class stringOps {
+ 
+     /* The Fortress type name of a value, static arguments included: Box[\ZZ32\]. */
+     public static String typeName(fortress.AnyType.Any a) {
+-        return fortressTypeName(Naming.demangleFortressIdentifier(Naming.dotToSep(a.getClass().getName())));
++        return fortressTypeName(CompiledName.ofClass(a.getClass().getName()));
+     }
+ 
+     /* The one library's objects that hold the values of a trait of the language, by the name of
+@@ -110,27 +110,35 @@ public class stringOps {
+         LANGUAGE_TRAITS.put("fortress/FortressLibrary$Ratio", "QQ");
+     }
+ 
+-    private static String fortressTypeName(String s) {
+-        if (s.equals(Naming.SNOWMAN)) return "()";
+-        String trait = LANGUAGE_TRAITS.get(s);
++    private static String fortressTypeName(CompiledName type) {
++        if (type.kind() == CompiledName.Kind.VOID) return "()";
++        String trait = LANGUAGE_TRAITS.get(type.text());
+         if (trait != null) return trait;
+-        int left = s.indexOf(Naming.LEFT_OXFORD_CHAR);
+-        String stem = left == -1 ? s : s.substring(0, left);
++        List<CompiledName> args = type.arguments();
++        switch (type.kind()) {
++        case ARROW:
++        case ABSTRACT_ARROW: {
++            int last = args.size() - 1;
++            String inner = typeNames(args.subList(0, last));
++            return (last == 1 ? inner : "(" + inner + ")") + "->" + fortressTypeName(args.get(last));
++        }
++        case TUPLE:
++        case CONCRETE_TUPLE:
++            return "(" + typeNames(args) + ")";
++        }
++        String stem = type.stem();
+         String name = stem.substring(Math.max(stem.lastIndexOf('/'), stem.lastIndexOf('$')) + 1);
+         if (stem.startsWith(Naming.RT_VALUES_PKG)) name = name.substring(1); // FZZ32 is ZZ32
+-        if (left == -1) return name;
+-        List<String> args = RTHelpers.extractStringParameters(s);
+-        boolean arrow = stem.equals(Naming.ARROW_TAG) || stem.equals(Naming.ABSTRACT_ARROW);
+-        int last = arrow ? args.size() - 1 : args.size();
++        return type.hasBrackets() ? name + "[\\" + typeNames(args) + "\\]" : name;
++    }
++
++    private static String typeNames(List<CompiledName> types) {
+         StringBuilder sb = new StringBuilder();
+-        for (int i = 0; i < last; i++)
+-            sb.append(i == 0 ? "" : ",").append(fortressTypeName(args.get(i)));
+-        String inner = sb.toString();
+-        if (arrow)
+-            return (last == 1 ? inner : "(" + inner + ")") + "->" + fortressTypeName(args.get(last));
+-        if (stem.equals(Naming.TUPLE_TAG) || stem.equals(Naming.CONCRETE_TUPLE))
+-            return "(" + inner + ")";
+-        return name + "[\\" + inner + "\\]";
++        for (CompiledName t : types) {
++            if (sb.length() > 0) sb.append(",");
++            sb.append(fortressTypeName(t));
++        }
++        return sb.toString();
+     }
+ 
+     /* The compiled default asString: the Java rendering a value's class has of its own, else its Fortress type name. */
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java
+new file mode 100644
+index 0000000000..9500060d8a
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java
+@@ -0,0 +1,296 @@
++/*******************************************************************************
++    Copyright 2009,2012, Oracle and/or its affiliates.
++    All rights reserved.
++
++
++    Use is subject to license terms.
++
++    This distribution may include materials developed by third parties.
++
++ ******************************************************************************/
++package com.sun.fortress.runtimeSystem;
++
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++
++import com.sun.fortress.useful.F;
++
++/**
++ * A name of the compiled path, or a static argument within one, taken apart.  The one reader and
++ * the one writer of the static arguments in a name: read takes a name apart, spell and text put
++ * one together, and kind says what the name names.
++ *
++ * A name is its stem, its static arguments between brackets, each a name too, and the rest after
++ * them.  The names, with D, R and Tk names again:
++ *
++ *   C$Box⟦T1,...,Tn⟧              a generic trait or object at its static arguments
++ *   Tuple⟦T1,...,Tn⟧, Arrow⟦D,R⟧   a tuple or an arrow type; also Union and Intersection
++ *   C⚙$f⟦T1,...,Tn⟧✉$✚Arrow⟦D,R⟧  a generic function's class, or C⚙$T☝m⟦...⟧... a generic
++ *                                 method's, which ends in the declaration's schema
++ *   C$f✉$Arrow⟦D,R⟧               the class of a function as a value
++ *   C$B❮OP1,...,OPn❯$RTTIc        a type descriptor's class at opr arguments
++ *   m☝✖Arrow⟦D,R⟧                 the finder of a generic method, with its schema
++ *
++ * The file of a template has no arguments between its brackets: C$Box⟦⟧.  Nothing in a schema is
++ * replaced where the class loader stamps a class.
++ *
++ * This is the spelling that the code generator and the class loader compute with.  A class file
++ * holds it with the characters that the JVM keeps for itself escaped (Naming.mangle... and
++ * demangle...); ofClass reads a name from there.
++ */
++public final class CompiledName {
++
++    /** What a name names. */
++    public enum Kind {
++        /** (), as a static argument. */
++        VOID,
++        /** A size, as a static argument: a number. */
++        SIZE,
++        /** An operation on sizes that is not computed: a static parameter's size is still open in
++            it, or Naming.sizeOp leaves it uncomputed. */
++        OPEN_SIZE,
++        /** A name without package or component.  As a static argument: a static parameter, an
++            operator or a boolean.  As a class: a component of no package. */
++        WORD,
++        /** Any other name without static arguments: a declared type, a Java class, a component,
++            a task, a function expression. */
++        CLASS,
++        /** A declared type at its static arguments, or a class that stands for one, as its
++            default methods' or its descriptor's; a function expression at its free types. */
++        INSTANCE,
++        TUPLE, ARROW, UNION, INTERSECTION,
++        /** The classes that the class loader writes for the values and the descriptors of tuples and arrows. */
++        ANY_TUPLE, CONCRETE_TUPLE, ANY_CONCRETE_TUPLE, TUPLE_DESCRIPTOR,
++        ABSTRACT_ARROW, WRAPPED_ARROW, ARROW_DESCRIPTOR,
++        /** The class of a generic function or method, at its static arguments. */
++        GENERIC_FUNCTION,
++        /** The class of a function as a value. */
++        CLOSURE
++    }
++
++    private static final List<CompiledName> NONE = Collections.<CompiledName>emptyList();
++
++    private final String stem;
++    /* The opening bracket, or 0 where the name has no brackets. */
++    private final char open;
++    private final List<CompiledName> arguments;
++    private final CompiledName rest;
++    private Kind kind;
++
++    private CompiledName(String stem, char open, List<CompiledName> arguments, CompiledName rest) {
++        this.stem = stem;
++        this.open = open;
++        this.arguments = arguments;
++        this.rest = rest;
++    }
++
++    /** The text before the static arguments, or the whole name where it has none. */
++    public String stem() {
++        return stem;
++    }
++
++    /** Whether the name has brackets, a template's empty ones among them. */
++    public boolean hasBrackets() {
++        return open != 0;
++    }
++
++    /** Whether the brackets hold the opr arguments of a type descriptor's class. */
++    public boolean atOperators() {
++        return open == Naming.LEFT_HEAVY_ANGLE_CHAR;
++    }
++
++    public List<CompiledName> arguments() {
++        return arguments;
++    }
++
++    /** The spelling of each static argument, in a new list. */
++    public List<String> argumentTexts() {
++        ArrayList<String> texts = new ArrayList<String>(arguments.size());
++        for (CompiledName a : arguments) texts.add(a.text());
++        return texts;
++    }
++
++    /** What follows the static arguments, a name with an empty stem where nothing does; null where the name has no brackets. */
++    public CompiledName rest() {
++        return rest;
++    }
++
++    public Kind kind() {
++        if (kind == null) kind = kindOf();
++        return kind;
++    }
++
++    private Kind kindOf() {
++        if (stem.contains(Naming.GEAR)) return Kind.GENERIC_FUNCTION;
++        if (stem.contains(Naming.ENVELOPE) || (open != 0 && rest.stem.contains(Naming.ENVELOPE))) return Kind.CLOSURE;
++        if (open != 0) {
++            if (stem.equals(Naming.TUPLE_TAG)) return Kind.TUPLE;
++            if (stem.equals(Naming.ARROW_TAG)) return Kind.ARROW;
++            if (stem.equals(Naming.UNION)) return Kind.UNION;
++            if (stem.equals(Naming.INTERSECTION)) return Kind.INTERSECTION;
++            if (stem.equals(InstantiatingClassloader.CONCRETE_TUPLE)) return Kind.CONCRETE_TUPLE;
++            if (stem.equals(InstantiatingClassloader.ABSTRACT_ARROW)) return Kind.ABSTRACT_ARROW;
++            if (stem.equals(InstantiatingClassloader.WRAPPED_ARROW)) return Kind.WRAPPED_ARROW;
++            if (stem.equals(InstantiatingClassloader.ANY_TUPLE)) return Kind.ANY_TUPLE;
++            if (stem.equals(InstantiatingClassloader.ANY_CONCRETE_TUPLE)) return Kind.ANY_CONCRETE_TUPLE;
++            return Kind.INSTANCE;
++        }
++        if (stem.equals(Naming.SNOWMAN)) return Kind.VOID;
++        if (isNumber(stem)) return Kind.SIZE;
++        if (stem.contains(Naming.ENTER)) return Kind.OPEN_SIZE;
++        if (stem.startsWith(Naming.TUPLE_RTTI_TAG)) return Kind.TUPLE_DESCRIPTOR;
++        if (stem.startsWith(Naming.ARROW_RTTI_TAG)) return Kind.ARROW_DESCRIPTOR;
++        return inAPackageOrComponent(stem) ? Kind.CLASS : Kind.WORD;
++    }
++
++    private static boolean isNumber(String s) {
++        int i = s.startsWith("-") ? 1 : 0;
++        if (i >= s.length()) return false;
++        for (; i < s.length(); i++) if (!Character.isDigit(s.charAt(i))) return false;
++        return true;
++    }
++
++    /* An operator may hold a slash, but does not begin with a letter then. */
++    private static boolean inAPackageOrComponent(String s) {
++        return s.length() > 0 && Character.isJavaIdentifierStart(s.charAt(0))
++            && (s.indexOf('/') > 0 || s.indexOf('$') > 0);
++    }
++
++    /** Whether the name is that of the class of a type's descriptor. */
++    public boolean isDescriptorClass() {
++        return lastText().endsWith(Naming.RTTI_CLASS_SUFFIX);
++    }
++
++    private String lastText() {
++        return open == 0 ? stem : rest.lastText();
++    }
++
++    /** The name of the template from which the class loader makes this name's class: this name without its static arguments. */
++    public CompiledName template() {
++        return new CompiledName(stem, open, NONE, rest);
++    }
++
++    /** This name to the end of its static arguments. */
++    public CompiledName withoutRest() {
++        return open == 0 ? this : new CompiledName(stem, open, arguments, new CompiledName("", (char) 0, NONE, null));
++    }
++
++    /** This name at other static arguments. */
++    public CompiledName withArguments(List<CompiledName> others) {
++        return new CompiledName(stem, open, others, rest);
++    }
++
++    /** This name's spelling. */
++    public String text() {
++        return open == 0 ? stem : textWith(null);
++    }
++
++    /**
++     * This name's spelling with each name in it that has no brackets, itself or a static
++     * argument at any depth, spelled as f gives it; a schema stays as it is.
++     */
++    public String textWith(F<CompiledName, String> f) {
++        if (open == 0) return f == null ? stem : f.apply(this);
++        StringBuilder b = new StringBuilder();
++        appendTo(b, f);
++        return b.toString();
++    }
++
++    private void appendTo(StringBuilder b, F<CompiledName, String> f) {
++        b.append(stem);
++        if (open == 0) return;
++        if (stem.indexOf(Naming.HEAVY_X_CHAR) >= 0 || stem.indexOf(Naming.HEAVY_CROSS_CHAR) >= 0) f = null;
++        b.append(open);
++        for (int i = 0; i < arguments.size(); i++) {
++            if (i > 0) b.append(Naming.GENERIC_SEPARATOR_CHAR);
++            CompiledName a = arguments.get(i);
++            if (a.open == 0 && f != null) b.append(f.apply(a));
++            else a.appendTo(b, f);
++        }
++        b.append(closing(open));
++        rest.appendTo(b, f);
++    }
++
++    @Override
++    public String toString() {
++        return text();
++    }
++
++    /** The spelling of stem at the static arguments spelled so; stem⟦⟧, a template's file, where there are none. */
++    public static String spell(String stem, List<String> arguments) {
++        return spell(stem, Naming.LEFT_OXFORD_CHAR, arguments);
++    }
++
++    /** The spelling of a type descriptor's stem at the operators given for its opr parameters. */
++    public static String spellAtOperators(String stem, List<String> operators) {
++        return spell(stem, Naming.LEFT_HEAVY_ANGLE_CHAR, operators);
++    }
++
++    private static String spell(String stem, char open, List<String> arguments) {
++        StringBuilder b = new StringBuilder(stem);
++        b.append(open);
++        for (int i = 0; i < arguments.size(); i++) {
++            if (i > 0) b.append(Naming.GENERIC_SEPARATOR_CHAR);
++            b.append(arguments.get(i));
++        }
++        return b.append(closing(open)).toString();
++    }
++
++    private static char closing(char open) {
++        return open == Naming.LEFT_OXFORD_CHAR ? Naming.RIGHT_OXFORD_CHAR : Naming.RIGHT_HEAVY_ANGLE_CHAR;
++    }
++
++    private static boolean opens(char c) {
++        return c == Naming.LEFT_OXFORD_CHAR || c == Naming.LEFT_HEAVY_ANGLE_CHAR;
++    }
++
++    private static boolean closes(char c) {
++        return c == Naming.RIGHT_OXFORD_CHAR || c == Naming.RIGHT_HEAVY_ANGLE_CHAR;
++    }
++
++    /** The name of a class as a class file or the JVM gives it, its packages parted by slashes or by dots. */
++    public static CompiledName ofClass(String jvmName) {
++        return read(Naming.demangleFortressIdentifier(Naming.dotToSep(jvmName)));
++    }
++
++    /** The name spelled so.  A comma outside the brackets belongs to the name. */
++    public static CompiledName read(String spelled) {
++        int[] at = { 0 };
++        CompiledName n = read(spelled, at, false);
++        if (at[0] != spelled.length())
++            throw new Error("The static arguments of the name " + spelled + " end twice, at " + at[0]);
++        return n;
++    }
++
++    /* The name that begins at at[0]: to the end, or, among static arguments, to the comma or the closing bracket after it. */
++    private static CompiledName read(String s, int[] at, boolean among) {
++        int begin = at[0], i = begin;
++        while (i < s.length()) {
++            char c = s.charAt(i);
++            if (opens(c) || closes(c) || (among && c == Naming.GENERIC_SEPARATOR_CHAR)) break;
++            i++;
++        }
++        String stem = s.substring(begin, i);
++        at[0] = i;
++        if (i == s.length() || !opens(s.charAt(i))) return new CompiledName(stem, (char) 0, NONE, null);
++        char open = s.charAt(i);
++        List<CompiledName> arguments = NONE;
++        at[0] = i + 1;
++        if (at[0] < s.length() && s.charAt(at[0]) == closing(open)) {
++            at[0]++;
++        } else {
++            arguments = new ArrayList<CompiledName>();
++            while (true) {
++                arguments.add(read(s, at, true));
++                if (at[0] >= s.length())
++                    throw new Error("The static arguments of the name " + s + " do not end");
++                char c = s.charAt(at[0]++);
++                if (c == closing(open)) break;
++                if (c != Naming.GENERIC_SEPARATOR_CHAR)
++                    throw new Error("The static arguments of the name " + s + " end in the wrong bracket, at " + (at[0] - 1));
++            }
++        }
++        return new CompiledName(stem, open, arguments, read(s, at, among));
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java
+new file mode 100644
+index 0000000000..036119defe
+--- /dev/null
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java
+@@ -0,0 +1,137 @@
++package com.sun.fortress.runtimeSystem;
++
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++import com.sun.fortress.compiler.nativeInterface.SignatureParser;
++import com.sun.fortress.runtimeSystem.CompiledName.Kind;
++import com.sun.fortress.useful.TestCaseWrapper;
++
++/** Each form of a compiled name reads as its kind and its parts, comes back as it was, in both spellings, and is stamped and refused as a whole. */
++public class CompiledNameJUTest extends TestCaseWrapper {
++
++    private static final String ZZ32 = "com/sun/fortress/compiler/runtimeValues/FZZ32";
++    private static final String LIB = "fortress/FortressLibrary";
++
++    /* Each form: its kind, its spelling, its spelling in a class file, its static arguments. */
++    private static final Object[][] FORMS = {
++        { Kind.CLASS, "java/lang/Object", "java/lang/Object" },
++        { Kind.CLASS, ZZ32, ZZ32 },
++        { Kind.CLASS, LIB + "$String", LIB + "$String" },
++        { Kind.CLASS, LIB, LIB },
++        { Kind.CLASS, LIB + "$String$RTTIc", LIB + "$String$RTTIc" },
++        { Kind.CLASS, "List$fn@208:13-47", "List$\\=fn@208\\!13-47" },
++        { Kind.WORD, "MicroGpt", "MicroGpt" },
++        { Kind.WORD, "T", "T" },
++        { Kind.WORD, "\u261d", "\u261d" },
++        { Kind.WORD, "+", "+" },
++        { Kind.WORD, "-", "-" },
++        { Kind.VOID, "\u2603", "\u2603" },
++        { Kind.SIZE, "17", "17" },
++        { Kind.SIZE, "-3", "-3" },
++        { Kind.OPEN_SIZE, "s0\u23861\u2386+", "s0\u23861\u2386+" },
++        { Kind.INSTANCE, LIB + "$Maybe\u27e6T\u27e7", LIB + "$Maybe\u27e6T\u27e7", "T" },
++        { Kind.INSTANCE, LIB + "$Array2\u27e6" + ZZ32 + ",0,s0\u23861\u2386+\u27e7",
++          LIB + "$\\=Array2\u27e6com\\|sun\\|fortress\\|compiler\\|runtimeValues\\|FZZ32,0,s0\u23861\u2386+\u27e7",
++          ZZ32, "0", "s0\u23861\u2386+" },
++        { Kind.INSTANCE, LIB + "$Maybe\u27e6\u27e7", LIB + "$Maybe\u27e6\u27e7" },
++        { Kind.INSTANCE, LIB + "$Maybe\u27e6T\u27e7$DefaultTraitMethods", LIB + "$Maybe\u27e6T\u27e7$DefaultTraitMethods", "T" },
++        { Kind.INSTANCE, "C$Op\u276e+,\u2229\u276f$RTTIc", "C$Op\u276e+,\u2229\u276f$RTTIc", "+", "\u2229" },
++        { Kind.INSTANCE, "C$fn@3:1-9\u27e6E,F\u27e7", "C$\\=fn@3\\!1-9\u27e6E,F\u27e7", "E", "F" },
++        { Kind.TUPLE, "Tuple\u27e6T,Tuple\u27e6E,R\u27e7\u27e7", "Tuple\u27e6T,Tuple\u27e6E,R\u27e7\u27e7", "T", "Tuple\u27e6E,R\u27e7" },
++        { Kind.ARROW, "Arrow\u27e6\u2603,C$X\u27e7", "\\=Arrow\u27e6\u2603,C\\%X\u27e7", "\u2603", "C$X" },
++        { Kind.UNION, "Union\u27e6A,B\u27e7", "Union\u27e6A,B\u27e7", "A", "B" },
++        { Kind.INTERSECTION, "Intersection\u27e6A,B\u27e7", "Intersection\u27e6A,B\u27e7", "A", "B" },
++        { Kind.CONCRETE_TUPLE, "ConcreteTuple\u27e6T,T\u27e7", "ConcreteTuple\u27e6T,T\u27e7", "T", "T" },
++        { Kind.ANY_TUPLE, "AnyTuple\u27e63\u27e7", "AnyTuple\u27e63\u27e7", "3" },
++        { Kind.ANY_CONCRETE_TUPLE, "AnyConcreteTuple\u27e63\u27e7", "AnyConcreteTuple\u27e63\u27e7", "3" },
++        { Kind.ABSTRACT_ARROW, "AbstractArrow\u27e6T,R\u27e7$RTTIc", "AbstractArrow\u27e6T,R\u27e7$RTTIc", "T", "R" },
++        { Kind.WRAPPED_ARROW, "WrappedArrow\u27e6T,R\u27e7", "WrappedArrow\u27e6T,R\u27e7", "T", "R" },
++        { Kind.TUPLE_DESCRIPTOR, "Tuple*2$RTTIc", "Tuple*2$RTTIc" },
++        { Kind.ARROW_DESCRIPTOR, "Arrow*2$RTTIc", "Arrow*2$RTTIc" },
++        { Kind.GENERIC_FUNCTION, "C\u2699$f\u27e6C$X,T\u27e7\u2709$\u271aArrow\u27e6T,C$X\u27e7",
++          "C\u2699$\\=f\u27e6C\\%X,T\u27e7\u2709$\\=\u271aArrow\u27e6T,C\\%X\u27e7", "C$X", "T" },
++        { Kind.GENERIC_FUNCTION, LIB + "\u2699$" + LIB + "$Sum\u261dm\u27e6\u261d,T\u27e7\u2709$\u271aArrow\u27e6\u261d,T\u27e7",
++          LIB + "\u2699$" + LIB + "$Sum\u261dm\u27e6\u261d,T\u27e7\u2709$\u271aArrow\u27e6\u261d,T\u27e7", "\u261d", "T" },
++        { Kind.GENERIC_FUNCTION, "C\u2699$||_||\u27e6k\u27e7\u2709$\u271aArrow\u27e6k,T\u27e7",
++          "C\u2699$||_||\u27e6k\u27e7\u2709$\u271aArrow\u27e6k,T\u27e7", "k" },
++        { Kind.CLOSURE, "C$f\u2709$Arrow\u27e6\u2603,T\u27e7", "C$f\u2709$Arrow\u27e6\u2603,T\u27e7", "\u2603", "T" },
++    };
++
++    public void testEachFormReadsAndComesBack() {
++        for (Object[] f : FORMS) {
++            String spelled = (String) f[1], inClassFile = (String) f[2];
++            CompiledName n = CompiledName.read(spelled);
++            assertEquals("the kind of " + spelled, f[0], n.kind());
++            assertEquals("the static arguments of " + spelled, Arrays.asList(f).subList(3, f.length), n.argumentTexts());
++            assertEquals("read and spelled again", spelled, n.text());
++            assertEquals("in a class file", inClassFile, Naming.mangleFortressIdentifier(spelled));
++            assertEquals("from the JVM's name", spelled, CompiledName.ofClass(inClassFile.replace('/', '.')).text());
++            assertEquals("a descriptor's class: " + spelled, spelled.endsWith("$RTTIc"), n.isDescriptorClass());
++        }
++    }
++
++    public void testTheTemplateOfAName() {
++        assertEquals("C$X\u27e6\u27e7$DefaultTraitMethods", CompiledName.read("C$X\u27e6T,Tuple\u27e6E,F\u27e7\u27e7$DefaultTraitMethods").template().text());
++        assertEquals("C\u2699$f\u27e6\u27e7\u2709$\u271aArrow\u27e6T,R\u27e7", CompiledName.read("C\u2699$f\u27e6C$X\u27e7\u2709$\u271aArrow\u27e6T,R\u27e7").template().text());
++        assertEquals("a template at static arguments", "C\u2699$T\u261dm\u27e6C$X,3\u27e7\u2709$\u271aArrow\u27e6\u261d,R\u27e7",
++                     CompiledName.read("C\u2699$T\u261dm\u27e6\u27e7\u2709$\u271aArrow\u27e6\u261d,R\u27e7").withArguments(CompiledName.read("\u27e6C$X,3\u27e7").arguments()).text());
++    }
++
++    public void testSpellWritesWhatReadReads() {
++        List<String> args = Arrays.asList("T", "Tuple\u27e6E,F\u27e7", "3", "\u2603");
++        assertEquals("C$X\u27e6T,Tuple\u27e6E,F\u27e7,3,\u2603\u27e7", CompiledName.spell("C$X", args));
++        assertEquals(args, CompiledName.read(CompiledName.spell("C$X", args)).argumentTexts());
++        assertEquals("C$X\u27e6\u27e7", CompiledName.spell("C$X", Collections.<String>emptyList()));
++        assertEquals("C$X\u276e+,-\u276f", CompiledName.spellAtOperators("C$X", Arrays.asList("+", "-")));
++    }
++
++    public void testAStampedNameKeepsItsSchema() {
++        Map<String, String> at = new HashMap<String, String>();
++        at.put("T", "C$X");
++        at.put("n", "4");
++        at.put("V", "\u2603");
++        InstantiationMap map = new InstantiationMap(at);
++        assertEquals("C\u2699$f\u27e6C$X\u27e7\u2709$\u271aArrow\u27e6T,T\u27e7", map.getTypeName("C\u2699$f\u27e6T\u27e7\u2709$\u271aArrow\u27e6T,T\u27e7"));
++        assertEquals("C$f\u2709$Arrow\u27e6C$X,C$X\u27e7", map.getTypeName("C$f\u2709$Arrow\u27e6T,T\u27e7"));
++        assertEquals("a size is computed", "C$V\u27e65\u27e7", map.getTypeName("C$V\u27e6n\u23861\u2386+\u27e7"));
++        assertEquals("a name that holds a parameter's name is not one", "T1", map.getTypeName("T1"));
++        assertEquals("() is its class in a descriptor and a snowman among static arguments",
++                     "(Lcom/sun/fortress/compiler/runtimeValues/FVoid;LArrow\u27e6\u2603,C$X\u27e7;)LC$X;", map.getMethodDesc("(LV;LArrow\u27e6V,T\u27e7;)LT;"));
++        assertEquals("a finder's name", "m\u261d\u2716Arrow\u27e6T,R\u27e7", map.getMethodName("m\u261d\u2716Arrow\u27e6T,R\u27e7"));
++    }
++
++    /* An overloaded set names its members, parted by commas, each with the place of its declaration. */
++    public void testACommaOutsideTheBracketsBelongsToTheName() {
++        String set = "C\u2699$pick{pick_C.fss:3:1-20,pick_D.fsi:7:1-9}\u27e6T\u27e7\u2709$\u271aArrow\u27e6T,T\u27e7";
++        CompiledName n = CompiledName.read(set);
++        assertEquals(Collections.singletonList("T"), n.argumentTexts());
++        assertEquals("C\u2699$pick{pick_C.fss:3:1-20,pick_D.fsi:7:1-9}", n.stem());
++        assertEquals(set, n.text());
++        assertEquals(set, CompiledName.ofClass(Naming.mangleFortressIdentifier(set).replace('/', '.')).text());
++    }
++
++    public void testADescriptorIsReadWithinTheBrackets() {
++        String desc = "(LC$X\u27e6T,R\u27e7;ILTuple\u27e6T,T\u27e7;)LArrow\u27e6T,R\u27e7;";
++        assertEquals(Arrays.asList("LC$X\u27e6T,R\u27e7;", "I", "LTuple\u27e6T,T\u27e7;", "LArrow\u27e6T,R\u27e7;"), Naming.descriptorTypes(desc));
++        assertEquals(3, Flatten.parameterCount(desc));
++        assertEquals("(LC$X\u27e6T,R\u27e7;LTuple\u27e6T,T\u27e7;)LArrow\u27e6T,R\u27e7;", new SignatureParser(desc).removeNthParameter(1));
++        assertEquals("one tuple is its elements", "(LT;LR;)V", Flatten.spreadParameter("(LTuple\u27e6T,R\u27e7;)V"));
++        assertEquals("one tuple of two is not", "(LTuple\u27e6T,R\u27e7;LT;)V", Flatten.spreadParameter("(LTuple\u27e6T,R\u27e7;LT;)V"));
++    }
++
++    public void testABrokenNameIsRefusedByName() {
++        for (String broken : new String[] { "C$X\u27e6T", "C$X\u27e6T,\u27e6R\u27e7", "C$XT\u27e7", "C$X\u27e6T\u276f" }) {
++            try {
++                CompiledName.read(broken);
++            } catch (Error e) {
++                assertTrue("the refusal names " + broken + ": " + e.getMessage(), e.getMessage().contains(broken));
++                continue;
++            }
++            fail(broken + " was read");
++        }
++    }
++}
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java
+index f6a9821c29..13764d792f 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java
+@@ -1,6 +1,5 @@
+ package com.sun.fortress.runtimeSystem;
+ 
+-import java.util.ArrayList;
+ import java.util.List;
+ 
+ /**
+@@ -59,15 +58,14 @@ public final class Flatten {
+ 
+     /** Whether the internal name is a boxed tuple's class, Tuple⟦E1,...,En⟧. */
+     public static boolean isTupleName(String internalName) {
+-        return internalName.startsWith(Naming.TUPLE_OX) && internalName.endsWith(Naming.RIGHT_OXFORD);
++        if (!internalName.startsWith(Naming.TUPLE_TAG)) return false;
++        CompiledName n = CompiledName.read(internalName);
++        return n.kind() == CompiledName.Kind.TUPLE && n.rest().text().isEmpty();
+     }
+ 
+     /** The internal names of the elements of the boxed tuple whose class is tupleName, in order. */
+     public static List<String> tupleElements(String tupleName) {
+-        return InstantiationMap.extractStringParameters(tupleName,
+-                                                         Naming.TUPLE_OX.length() - 1,
+-                                                         tupleName.length() - 1,
+-                                                         new ArrayList<String>());
++        return CompiledName.read(tupleName).argumentTexts();
+     }
+ 
+     /** The spread form of the boxed tuple whose class is tupleName: its elements' descriptors. */
+@@ -80,11 +78,11 @@ public final class Flatten {
+ 
+     /** The class of the boxed tuple that is the method descriptor desc's one parameter, or null. */
+     public static String tupleParameter(String desc) {
+-        String params = desc.substring(desc.indexOf('(') + 1, desc.indexOf(')'));
+-        if (params.length() < 2 || params.charAt(0) != 'L' || !params.endsWith(";"))
+-            return null;
+-        String name = params.substring(1, params.length() - 1);
+-        return name.indexOf(';') < 0 && isTupleName(name) ? name : null;
++        if (!desc.startsWith("(L" + Naming.TUPLE_TAG)) return null;
++        List<String> types = Naming.descriptorTypes(desc);
++        if (types.size() != 2) return null;
++        String name = types.get(0).substring(1, types.get(0).length() - 1);
++        return isTupleName(name) ? name : null;
+     }
+ 
+     /**
+@@ -96,30 +94,11 @@ public final class Flatten {
+         String name = tupleParameter(desc);
+         if (name == null)
+             return desc;
+-        return desc.substring(0, desc.indexOf('(') + 1) + spread(name) + desc.substring(desc.indexOf(')'));
++        return Naming.makeMethodDesc(spread(name), Naming.descriptorTypes(desc).get(1));
+     }
+ 
+-    /**
+-     * The number of JVM parameters of the method descriptor desc, mangled or not: a class's
+-     * name between L and ; may hold a static argument's descriptor within oxford brackets.
+-     */
++    /** The number of JVM parameters of the method descriptor desc, mangled or not. */
+     public static int parameterCount(String desc) {
+-        int i = desc.indexOf('(') + 1;
+-        int n = 0;
+-        while (desc.charAt(i) != ')') {
+-            char ch = desc.charAt(i);
+-            while (ch == '[') ch = desc.charAt(++i);
+-            if (ch == 'L') {
+-                int depth = 0;
+-                for (i++; depth > 0 || desc.charAt(i) != ';'; i++) {
+-                    char c = desc.charAt(i);
+-                    if (c == Naming.LEFT_OXFORD_CHAR || c == Naming.LEFT_HEAVY_ANGLE_CHAR) depth++;
+-                    else if (c == Naming.RIGHT_OXFORD_CHAR || c == Naming.RIGHT_HEAVY_ANGLE_CHAR) depth--;
+-                }
+-            }
+-            i++;
+-            n++;
+-        }
+-        return n;
++        return Naming.descriptorTypes(desc).size() - 1;
+     }
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+index 172a6ef0bf..7ed8aab9d9 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
+@@ -288,89 +288,61 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+ 
+             try {
+             byte[] classData = null;
+-            boolean expanded  = false;
++            boolean expanded  = true;
+             try {
+-                boolean isClosure = name.contains(Naming.ENVELOPE);
+-                boolean isGenericFunction = name.contains(Naming.GEAR);
+-                boolean isGenericOxford = isExpandedOx(name);
+-                boolean isGenericAngle = isExpandedAngle(name);
+-                boolean isGeneric = isGenericOxford || isGenericAngle;
+-                boolean isRTTIc = name.endsWith(Naming.RTTI_CLASS_SUFFIX);
+-
+-                char left_char = isGenericOxford ?
+-                        Naming.LEFT_OXFORD_CHAR : Naming.LEFT_HEAVY_ANGLE_CHAR;
+-                char right_char = isGenericOxford ?
+-                        Naming.RIGHT_OXFORD_CHAR : Naming.RIGHT_HEAVY_ANGLE_CHAR;
+-
+-                expanded = (isGeneric || isGenericFunction || isClosure) ;
+-                if (name.startsWith(Naming.TUPLE_RTTI_TAG)) {
+-                    classData = instantiateTupleRTTI(name);
+-                    expanded = true;
+-                } else if (name.startsWith(Naming.ARROW_RTTI_TAG)) {
+-                	classData = instantiateArrowRTTI(name);
+-                	expanded = true;
+-                } else if (isGenericFunction) {
+-                    // also a closure
+-                    String dename = Naming.dotToSep(name);
+-                    dename = Naming.demangleFortressIdentifier(dename);
+-                    ArrayList<String> sargs = new ArrayList<String>();
+-                    String template_name = functionTemplateName(dename, sargs);
+-                    Naming.XlationData xldata = xlationForFunction(dename);
+-                    classData = readAndExpandGenericThing(dename, sargs, xldata,
+-                            template_name);
+-
+-                } else if (isClosure) {
+-                    classData = instantiateClosure(Naming.demangleFortressIdentifier(name));
+-                } else if (isGeneric) {
+-                    String dename = Naming.dotToSep(name);
+-                    dename = Naming.demangleFortressIdentifier(dename);
+-                    int left = dename.indexOf(left_char);
+-                    int right = dename.lastIndexOf(right_char);
+-                    String stem = dename.substring(0,left);
+-                    List<String> parameters = RTHelpers.extractStringParameters(dename, left, right);
+-                    if (stem.equals(Naming.ARROW_TAG)) {
+-                        // Arrow interface
+-                        classData = instantiateArrow(dename, parameters);
+-                        resolve = true;
+-                    } else if (stem.equals(ABSTRACT_ARROW)) {
+-                        // Arrow boilerplate
+-                        classData = instantiateAbstractArrow(dename, parameters);
+-                    } else if (stem.equals(WRAPPED_ARROW)) {
+-                        classData = instantiateWrappedArrow(dename, parameters);
+-                    } else if (stem.equals(Naming.TUPLE_TAG)) {
+-                        classData = instantiateTuple(dename, parameters);
+-                    } else if (stem.equals(CONCRETE_TUPLE)) {
+-                        classData = instantiateConcreteTuple(dename, parameters);
+-                    } else if (stem.equals(ANY_TUPLE)) {
+-                        classData = instantiateAnyTuple(dename, parameters);
+-                    } else if (stem.equals(ANY_CONCRETE_TUPLE)) {
+-                        classData = instantiateAnyConcreteTuple(dename, parameters);
+-                    } else if (stem.equals(Naming.UNION)) {
+-                        classData = instantiateUnion(dename, parameters);
+-                    } else {
+-                        Naming.XlationData xldata =
+-                                xlationForGeneric(dename, left_char, right_char);
+-                        ArrayList<String> sargs = new ArrayList<String>();
+-                        String template_name = genericTemplateName(dename, left_char, right_char, sargs); // empty sargs
+-                        classData = readAndExpandGenericThing(dename, sargs, xldata,
+-                                template_name);
+-
+-                        // throw new ClassNotFoundException("Don't know how to instantiate generic " + stem + " of " + parameters);
+-                    }
+-                } else if (isRTTIc) {
+-                    // Even if not generic, translate these to flush out symbolic references.
+-                    String dename = Naming.dotToSep(name);
+-                    dename = Naming.demangleFortressIdentifier(dename);
+-                    Naming.XlationData xldata = new Naming.XlationData(Naming.RTTI_GENERIC_TAG);
+-                    ArrayList<String> sargs = new ArrayList<String>();
+-
++                CompiledName cn = CompiledName.ofClass(name);
++                String dename = cn.text();
++                List<String> parameters = cn.argumentTexts();
++                switch (cn.kind()) {
++                case TUPLE_DESCRIPTOR:
++                    classData = instantiateTupleRTTI(dename);
++                    break;
++                case ARROW_DESCRIPTOR:
++                    classData = instantiateArrowRTTI(dename);
++                    break;
++                case CLOSURE:
++                    classData = instantiateClosure(dename);
++                    break;
++                case ARROW:
++                    // Arrow interface
++                    classData = instantiateArrow(dename, parameters);
++                    resolve = true;
++                    break;
++                case ABSTRACT_ARROW:
++                    // Arrow boilerplate
++                    classData = instantiateAbstractArrow(dename, parameters);
++                    break;
++                case WRAPPED_ARROW:
++                    classData = instantiateWrappedArrow(dename, parameters);
++                    break;
++                case TUPLE:
++                    classData = instantiateTuple(dename, parameters);
++                    break;
++                case CONCRETE_TUPLE:
++                    classData = instantiateConcreteTuple(dename, parameters);
++                    break;
++                case ANY_TUPLE:
++                    classData = instantiateAnyTuple(dename, parameters);
++                    break;
++                case ANY_CONCRETE_TUPLE:
++                    classData = instantiateAnyConcreteTuple(dename, parameters);
++                    break;
++                case UNION:
++                    classData = instantiateUnion(dename, parameters);
++                    break;
++                case GENERIC_FUNCTION:   // also a closure
++                case INSTANCE:
++                case INTERSECTION:
++                    classData = readAndExpandGenericThing(dename, parameters, xlationFor(cn), templateName(cn));
++                    break;
++                default:
++                    expanded = false;
+                     classData = getClass(name);
+-                    classData = readAndExpandGenericThing(dename, sargs,
+-                            xldata, classData);
+-
+-                } else {
+-
+-                	classData = getClass(name);
++                    if (cn.isDescriptorClass()) {
++                        // Even if not generic, translate these to flush out symbolic references.
++                        classData = readAndExpandGenericThing(dename, Collections.<String>emptyList(),
++                                new Naming.XlationData(Naming.RTTI_GENERIC_TAG), classData);
++                    }
+                 	/*//System.out.println("Getting class: " + name);
+                     classData = getClass(name);
+ 
+@@ -449,7 +421,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+      * @throws IOException
+      */
+     private byte[] readAndExpandGenericThing(String dename,
+-            ArrayList<String> sargs,
++            List<String> sargs,
+             Naming.XlationData xldata,
+             String template_name) throws IOException {
+         byte[] templateClassData = readResource(template_name);
+@@ -469,7 +441,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+      * @return
+      */
+     private byte[] readAndExpandGenericThing(String dename,
+-            ArrayList<String> sargs, Naming.XlationData xldata,
++            List<String> sargs, Naming.XlationData xldata,
+             byte[] templateClassData) {
+         List<String> xl = xldata.staticParameterNames();
+         String refused = Naming.refusedInstance(dename, xldata, sargs);
+@@ -497,90 +469,9 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         return classData;
+     }
+ 
+-    private String functionTemplateName(String name, ArrayList<String> sargs) {
+-        int left_oxford = name.indexOf(Naming.LEFT_OXFORD);
+-        int right_oxford = name.indexOf(Naming.ENVELOPE) - 1; // right oxford
+-
+-        String s = InstantiationMap.canonicalizeStaticParameters(name, left_oxford,
+-                right_oxford, sargs);
+-
+-        return Naming.mangleFortressIdentifier(s);
+-    }
+-
+-    /**
+-     * Parses a method/function name (which can in certain cases also be a
+-     * class name,for instance, closures and generics) into the "name" of the
+-     * method, and
+-     * @param name
+-     * @param tag
+-     * @param sargs
+-     * @return
+-     */
+-    private String functionTemplateNameDetailed(String name, StringBuffer tag, ArrayList<String> sargs) {
+-        int leftBracket = name.indexOf(Naming.LEFT_OXFORD);
+-        int rightBracket = name.indexOf(Naming.ENVELOPE) - 1; // right oxford
+-
+-        int depth = 0;
+-
+-        {
+-            int i = 0;
+-            while (true) {
+-                char ch = name.charAt(i);
+-                if (ch == Naming.RIGHT_OXFORD_CHAR) {
+-
+-                } else if (ch == Naming.LEFT_OXFORD_CHAR) {
+-
+-                } else if (ch == Naming.RIGHT_PAREN_ORNAMENT_CHAR) {
+-
+-                } else if (ch == Naming.LEFT_PAREN_ORNAMENT_CHAR) {
+-
+-                } else {
+-                    break;
+-                }
+-            }
+-        }
+-
+-
+-        int pbegin = leftBracket+1;
+-        for (int i = leftBracket+1; i <= rightBracket; i++) {
+-            char ch = name.charAt(i);
+-
+-            if ((ch == Naming.GENERIC_SEPARATOR_CHAR || ch == Naming.RIGHT_OXFORD_CHAR) && depth == 1) {
+-                String parameter = name.substring(pbegin,i);
+-                if (sargs != null)
+-                    sargs.add(parameter);
+-                pbegin = i+1;
+-            } else {
+-                if (ch == Naming.LEFT_OXFORD_CHAR) {
+-                    depth++;
+-                } else if (ch == Naming.RIGHT_OXFORD_CHAR) {
+-                    depth--;
+-                } else {
+-
+-                }
+-            }
+-        }
+-
+-
+-        String s = InstantiationMap.canonicalizeStaticParameters(name, leftBracket,
+-                rightBracket, sargs);
+-
+-        return Naming.mangleFortressIdentifier(s);
+-    }
+-
+-    private String genericTemplateName(String name, ArrayList<String> sargs) {
+-        return genericTemplateName(name, Naming.LEFT_OXFORD_CHAR,
+-                Naming.RIGHT_OXFORD_CHAR, sargs);
+-    }
+-
+-    public static String genericTemplateName(String name, char left_char, char right_char, ArrayList<String> sargs) {
+-        int left_oxford = name.indexOf(left_char);
+-        int right_oxford = name.lastIndexOf(right_char);
+-
+-        String s = InstantiationMap.canonicalizeStaticParameters(name, left_oxford,
+-                right_oxford, sargs);
+-
+-        return Naming.mangleFortressIdentifier(s);
++    /** The class file's name for the template of the class named name. */
++    public static String templateName(CompiledName name) {
++        return Naming.mangleFortressIdentifier(name.template().text());
+     }
+ 
+     private static byte[] instantiateClosure(String name) {
+@@ -667,9 +558,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+             if (hvy_x != -1)
+                 ft = ft.substring(0, hvy_x);
+ 
+-            int left = ft.indexOf(Naming.LEFT_OXFORD);
+-            int right = ft.lastIndexOf(Naming.RIGHT_OXFORD);
+-            List<String> parameters = RTHelpers.extractStringParameters(ft, left, right);
++            List<String> parameters = CompiledName.read(ft).argumentTexts();
+ 
+             Triple<List<String>, List<String>, String> stuff =
+                 normalizeArrowParameters(parameters);
+@@ -902,10 +791,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         mv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
+         // optional CAST here for tuple and arrow
+         String tyName = Naming.sigRet(thisSig);
+-        if (tyName.startsWith(Naming.TUPLE_OX) ||
+-                tyName.startsWith(Naming.ARROW_OX) ||
+-                castReturn) {
+-            String tyNameFrom = Naming.sigRet(fwdSig);
++        if (castReturn || isTupleOrArrow(tyName)) {
+             InstantiatingClassloader.generalizedCastTo(mv, tyName);
+         }
+ 
+@@ -915,6 +801,12 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         mv.visitEnd();
+     }
+ 
++    /** Whether the internal name type is that of a tuple or an arrow type, to which generalizedCastTo calls a method. */
++    public static boolean isTupleOrArrow(String type) {
++        CompiledName.Kind kind = CompiledName.read(type).kind();
++        return kind == CompiledName.Kind.TUPLE || kind == CompiledName.Kind.ARROW;
++    }
++
+     /**
+      * @param selfIndex
+      * @param nparamsIncludingSelf
+@@ -1722,9 +1614,9 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+ 
+             if (l == 2) {
+                 String parameter = parameters.get(0);
+-                if (parameter.startsWith(Naming.TUPLE_OX)) {
++                if (Flatten.isTupleName(parameter)) {
+                     /* Unwrap tuple, also. */
+-                    unwrapped_parameters = RTHelpers.extractStringParameters(parameter);
++                    unwrapped_parameters = Flatten.tupleElements(parameter);
+                     unwrapped_parameters.add(parameters.get(1));
+                     tupled_parameters = parameters;
+                     tupleType = parameter;
+@@ -1796,7 +1688,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         final String super_type = "java/lang/Object";
+ 
+         final int n = Integer.parseInt(parameters.get(0));
+-        final String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
++        final String any_tuple_n = anyTupleName(n);
+         String[] superInterfaces = { any_tuple_n };
+         cw.visit( JVM_BYTECODE_VERSION,
+                 Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT,
+@@ -2123,7 +2015,7 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS|ClassWriter.COMPUTE_FRAMES);
+ 
+         final int n = parameters.size();
+-        final String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
++        final String any_tuple_n = anyTupleName(n);
+         String[] superInterfaces = { any_tuple_n };
+ 
+         cw.visit(JVM_BYTECODE_VERSION, ACC_PUBLIC + ACC_ABSTRACT + ACC_INTERFACE, dename, null,
+@@ -2155,8 +2047,8 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         ManglingClassWriter cw = new ManglingClassWriter(ClassWriter.COMPUTE_MAXS|ClassWriter.COMPUTE_FRAMES);
+ 
+         final int n = parameters.size();
+-        final String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+-        final String any_concrete_tuple_n = ANY_CONCRETE_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
++        final String any_tuple_n = anyTupleName(n);
++        final String any_concrete_tuple_n = CompiledName.spell(ANY_CONCRETE_TUPLE, Collections.singletonList(String.valueOf(n)));
+         final String tuple_params = stringListToTuple(parameters);
+ 
+         String[] superInterfaces = { tuple_params };
+@@ -2390,14 +2282,14 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+     }
+ 
+     private static String stringListToGeneric(String what, List<String> parameters) {
+-        return what + Useful.listInDelimiters(Naming.LEFT_OXFORD, parameters, Naming.RIGHT_OXFORD, Naming.GENERIC_SEPARATOR);
++        return CompiledName.spell(what, parameters);
+     }
+ 
+-    private static String stringListToGenericOfObjects(String what, List<String> parameters) {
+-        return what + Useful.listInDelimiters(Naming.LEFT_OXFORD, parameters, Naming.RIGHT_OXFORD, Naming.GENERIC_SEPARATOR);
++    /** The interface of every tuple of n elements, whose getters answer them as Any. */
++    public static String anyTupleName(int n) {
++        return CompiledName.spell(ANY_TUPLE, Collections.singletonList(String.valueOf(n)));
+     }
+ 
+-
+     static Pair<Integer, Integer> make(Integer a, Integer b) {
+         return new Pair<Integer, Integer>(a, b);
+     }
+@@ -2407,8 +2299,10 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+      * @param cast_to
+      */
+     public static void generalizedInstanceOf(MethodVisitor mv, String cast_to) {
+-        if (cast_to.startsWith(Naming.UNION_OX)) {
+-            List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
++        CompiledName type = CompiledName.read(cast_to);
++        switch (type.kind()) {
++        case UNION: {
++            List<String> cast_to_parameters = type.argumentTexts();
+             Label done = new Label();
+             for (int i = 0; i < cast_to_parameters.size(); i++) {
+                 mv.visitInsn(DUP); // object to test
+@@ -2422,13 +2316,16 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+             mv.visitLabel(done);
+             mv.visitInsn(SWAP); // put tested obj on TOS
+             mv.visitInsn(POP); // discard
+-        } else if (cast_to.startsWith(Naming.TUPLE_OX)) {
++            break;
++        }
++        case TUPLE:
+             mv.visitMethodInsn(Opcodes.INVOKESTATIC, CONCRETE_+cast_to, IS_A, "(Ljava/lang/Object;)Z");
+-        } else if (cast_to.startsWith(Naming.ARROW_OX)) {
+-        	mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, IS_A,"(Ljava/lang/Object;)Z");
+-        } else {
+-        	String type = cast_to.equals(Naming.INTERNAL_SNOWMAN) ? Naming.specialFortressTypes.get(Naming.INTERNAL_SNOWMAN) : cast_to;
+-            mv.visitTypeInsn(Opcodes.INSTANCEOF, type);
++            break;
++        case ARROW:
++            mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, IS_A,"(Ljava/lang/Object;)Z");
++            break;
++        default:
++            mv.visitTypeInsn(Opcodes.INSTANCEOF, Naming.internalToType(cast_to));
+         }
+     }
+ 
+@@ -2440,39 +2337,24 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+         generalizedCastTo(mv, cast_to, true);
+     }
+     public static void generalizedCastTo(MethodVisitor mv, String cast_to, boolean from_object) {
+-        if (cast_to.startsWith(Naming.UNION_OX)) {
++        CompiledName type = CompiledName.read(cast_to);
++        switch (type.kind()) {
++        case UNION:
+             // do nothing, it will be erased!
+-        } else if (cast_to.startsWith(Naming.TUPLE_OX)) {
+-            List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
+-            String any_tuple_n = ANY_TUPLE + Naming.LEFT_OXFORD + cast_to_parameters.size() + Naming.RIGHT_OXFORD;
++            break;
++        case TUPLE: {
++            String any_tuple_n = anyTupleName(type.arguments().size());
+             String sig = "(" + Naming.internalToDesc(any_tuple_n) + ")L" + cast_to + ";";
+             mv.visitTypeInsn(Opcodes.CHECKCAST, any_tuple_n);
+             mv.visitMethodInsn(Opcodes.INVOKESTATIC, CONCRETE_+cast_to, CAST_TO, sig);
+-        } else if (cast_to.startsWith(Naming.ARROW_OX)) {
+-            List<String> cast_to_parameters = RTHelpers.extractStringParameters(cast_to);
+-            // mv.visitTypeInsn(Opcodes.CHECKCAST, cast_to);
+-
+-            Triple<List<String>, List<String>, String> stuff =
+-                normalizeArrowParameters(cast_to_parameters);
+-
+-            List<String> unwrapped_parameters = stuff.getA();
+-            List<String> tupled_parameters = stuff.getB();
+-            String tupleType = stuff.getC();
+-
+-            List<String> objectified_parameters = Useful.applyToAll(unwrapped_parameters, toJLO);
+-            objectified_parameters = normalizeArrowParametersAndReturn(objectified_parameters);
+-            String obj_sig = stringListToGeneric(Naming.ARROW_TAG, objectified_parameters);
+-//            if (from_object) {
+-//                mv.visitTypeInsn(Opcodes.CHECKCAST, obj_sig);
+-//            }
++            break;
++        }
++        case ARROW:
+             // Experiment with boring signature
+-           String sig = "(L" + "java/lang/Object" + // obj_sig +
+-           ";)L" + cast_to + ";";
+-           mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, CAST_TO, sig);
+-
+-        } else {
+-            String type = cast_to.equals(Naming.INTERNAL_SNOWMAN) ? Naming.specialFortressTypes.get(Naming.INTERNAL_SNOWMAN) : cast_to;
+-        	mv.visitTypeInsn(Opcodes.CHECKCAST, type);
++            mv.visitMethodInsn(Opcodes.INVOKESTATIC, ABSTRACT_+cast_to, CAST_TO, "(Ljava/lang/Object;)L" + cast_to + ";");
++            break;
++        default:
++            mv.visitTypeInsn(Opcodes.CHECKCAST, Naming.internalToType(cast_to));
+         }
+     }
+ 
+@@ -2535,42 +2417,9 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
+ 
+ 
+ 
+-    static boolean isExpandedOx(String className) {
+-        return isExpanded(className, Naming.LEFT_OXFORD_CHAR, Naming.RIGHT_OXFORD_CHAR) ;
+-    }
+-    static boolean isExpandedAngle(String className) {
+-        return
+-        isExpanded(className, Naming.LEFT_HEAVY_ANGLE_CHAR, Naming.RIGHT_HEAVY_ANGLE_CHAR);
+-    }
+-
+-    /**
+-     * @param className
+-     * @param left_ch
+-     * @param right_ch
+-     * @return
+-     */
+-    private static boolean isExpanded(String className, char left_ch,
+-            char right_ch) {
+-        int left = className.indexOf(left_ch);
+-        int right = className.indexOf(right_ch);
+-        return (left != -1 && right != -1 && left < right);
+-    }
+-
+-    Naming.XlationData xlationForGeneric(String t) {
+-        String template_name = genericTemplateName(t, null);
+-        return xlationForFunctionOrGeneric(template_name);
+-
+-    }
+-    Naming.XlationData xlationForGeneric(String t, char left_char, char right_char) {
+-        String template_name = genericTemplateName(t, left_char, right_char, null);
+-        return xlationForFunctionOrGeneric(template_name);
+-
+-    }
+-
+-    Naming.XlationData xlationForFunction(String t) {
+-        String template_name = functionTemplateName(t, null);
+-        return xlationForFunctionOrGeneric(template_name);
+-
++    /** The translation data of the template of the class named name. */
++    Naming.XlationData xlationFor(CompiledName name) {
++        return xlationForFunctionOrGeneric(templateName(name));
+     }
+ 
+     /**
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java
+index 1305632ca4..d8f1b43df6 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java
+@@ -11,504 +11,91 @@
+ 
+ package com.sun.fortress.runtimeSystem;
+ 
+-import java.util.ArrayList;
+-import java.util.HashMap;
+-import java.util.List;
+ import java.util.Map;
+ 
+-public class InstantiationMap  {
+-    private final static InstantiationMap EMPTY = new InstantiationMap(new HashMap<String, String>());
++import com.sun.fortress.useful.F;
+ 
++/**
++ * The translation of the names in a template where the class loader stamps a class from it: each
++ * static parameter, by its name, to the static argument in its place.  A name is given as the
++ * template's class file holds it, and returned as CompiledName reads it.
++ */
++public class InstantiationMap  {
+     /* The translation of a name or a descriptor never spreads a tuple: a static argument that
+        is a tuple stays one type, within an arrow's oxfords as anywhere, and a field holds it
+        boxed (Flatten.Role.FIELD).  The loader spreads only a method's one tuple parameter
+        (Instantiater.visitMethod). */
+ 
+-    Map<String, String> p;
++    private final Map<String, String> p;
+ 
+     public InstantiationMap(Map<String, String> p) {
+         this.p = p;
+     }
+-    
++
++    /* A static parameter's argument; a size computed from static parameters, simplified; any other name as it is. */
++    private final F<CompiledName, String> argumentFor = new F<CompiledName, String>() {
++        public String apply(CompiledName n) {
++            String t = p.get(n.stem());
++            return t != null ? t : Naming.foldSize(n.stem(), p);
++        }
++    };
++
++    /* A class's name between L and ;, where () is the class of its value. */
++    private final F<String, String> inDescriptor = new F<String, String>() {
++        public String apply(String s) {
++            return Naming.internalToType(CompiledName.read(s).textWith(argumentFor));
++        }
++    };
++
++    /** The name of a method: each of its words, which the characters of METHOD_SPECIALS part, as far as its schema. */
+     public String getMethodName(String s) {
+-        // TODO will need to rewrite into type, desc, and method variants.
+         if (s == null)
+             return s;
+         s = Naming.demangleFortressIdentifier(s);
+-        StringBuilder b = new StringBuilder();
+-        maybeBareMethodName(s, b);
+-        
+-        String s2 = b.toString();
+-       
+-        return s2;
++        StringBuilder accum = new StringBuilder();
++        int last = 0;
++        for (int at = 0; at < s.length(); at++) {
++            char ch = s.charAt(at);
++            if (Naming.METHOD_SPECIALS.indexOf(ch) == -1) continue;
++            accum.append(word(s.substring(last, at))).append(ch);
++            last = at + 1;
++            if (ch == Naming.HEAVY_X_CHAR || ch == Naming.HEAVY_CROSS_CHAR)
++                return accum.append(s, last, s.length()).toString();
++        }
++        return accum.append(word(s.substring(last))).toString();
++    }
++
++    private String word(String part) {
++        String repl = p.get(part);
++        return repl != null ? repl : part;
+     }
+-    
++
++    /** The name of a field. */
+     public String getName(String s) {
+-        // TODO will need to rewrite into type, desc, and method variants.
+-        if (s == null)
+-            return s;
+-        s = Naming.demangleFortressIdentifier(s);
+-        StringBuilder b = new StringBuilder();
+-        maybeBareVar(s, 0, b, false, false);
+-        
+-        s = b.toString();
+-       
+-        return s;
++        return getTypeName(s);
+     }
+-    
++
++    /** The internal name of a class. */
+     public String getTypeName(String s) {
+-        // TODO will need to rewrite into type, desc, and method variants.
+-        String t = s;
+         if (s == null)
+             return s;
+-        s = Naming.demangleFortressIdentifier(s);
+-        StringBuilder b = new StringBuilder();
+-        maybeBareVar(s, 0, b, false, false);
+-        
+-        s =  b.toString();
+-
+-        return s;
++        return CompiledName.read(Naming.demangleFortressIdentifier(s)).textWith(argumentFor);
+     }
+ 
++    /** A descriptor that holds its names as CompiledName reads them. */
+     public String getUnmangledTypeDesc(String s) {
+-        // TODO will need to rewrite into type, desc, and method variants.
+-        String t = s;
+         if (s == null)
+             return s;
+-        StringBuilder b = new StringBuilder();
+-        maybeVarInTypeDesc(s, 0, b);
+-        
+-        s =  b.toString();
+-
+-        return s;
++        return Naming.mapDescriptor(s, inDescriptor);
+     }
+ 
+-    public String getFieldDesc(String s) {           
+-        if (s == null)
+-            return s;        
+-        s = Naming.demangleFortressDescriptor(s);
+-
+-        StringBuilder b = new StringBuilder();
+-        maybeVarInTypeDesc(s, 0, b);
+-
+-        s = b.toString();
+-       
+-        return s;
+-        }
+-
+-    public String getMethodDesc(String s) {           
++    public String getFieldDesc(String s) {
+         if (s == null)
+             return s;
+-        s = Naming.demangleFortressDescriptor(s);
+-        
+-        StringBuilder b = new StringBuilder();
+-        maybeVarInMethodSig(s, 0, b);
+-
+-        s = b.toString();
+-       
+-        return s;
+-        }
+-
+-
+-//    /**
+-//     * @param s
+-//     * @return
+-//     * @throws Error
+-//     */
+-//    public String oxfordSensitiveSubstitution(String s) throws Error {
+-//        int l = s.length();
+-//        
+-//        int oxLevel = 0;
+-//        
+-//        
+-//        for (int i = 0; i < l; i++) {
+-//            char ch = s.charAt(i);
+-//            
+-//            if (Naming.GENERIC_TAGS.indexOf(ch) != -1) {
+-//                // Found a variable
+-//                StringBuilder b = new StringBuilder();
+-//                int j = 0;
+-//                while (j < l) {
+-//                     ch = s.charAt(j);
+-//                     j++;
+-//                     if (ch == Naming.LEFT_OXFORD_CHAR) {
+-//                         oxLevel++;
+-//                         b.append(ch);
+-//                     } else if (ch == Naming.RIGHT_OXFORD_CHAR)  {
+-//                         oxLevel--;
+-//                         b.append(ch);
+-//                     } else if (Naming.GENERIC_TAGS.indexOf(ch) != -1) {
+-//                         StringBuilder v = new StringBuilder(8);
+-//                         v.append(ch);
+-//                         while (j < l) {
+-//                             ch = s.charAt(j);
+-//                             if ('0' <= ch && ch <= '9') {
+-//                                 v.append(ch);
+-//                                 j++;
+-//                             } else {
+-//                                 break;
+-//                             }
+-//                         }
+-//                         // j addresses next character or the end.
+-//                         // v contains the variable.
+-//                         String vs = v.toString();
+-//                         String t = p.get(vs);
+-//                         if (t == null)
+-//                             throw new Error("Missing generic binding for " + vs + " map = " + p);
+-//                         if (oxLevel == 0) {
+-//                             b.append(t.substring(1));
+-//                         } else {
+-//                             b.append(t);
+-//                         }
+-//                         
+-//                     } else {
+-//                         b.append(ch);
+-//                     }
+-//                }
+-//                s = b.toString();
+-//                break;
+-//            }
+-//        }
+-//        return s;
+-//    }
+-
+-    
+-    // Looking for  Lvariable; in method signatures,
+-    // Looking for  LOXvariable;variableROX as part of types
+-    
+-    /* states:
+-     *
+-     *  1) scanning potential variable
+-     *    LOX -> push suffix; 
+-     *    / -> 
+-     *    (a) in Oxfords
+-     *      ; -> check; (1a)
+-     *      ROX -> check; pop suffix;
+-     *    (b) in L;
+-     *      ; -> check; (3)
+-     *    (c) bare
+-     *    
+-     *    
+-     *  2) scanning known non-variable
+-     *    (a) in Oxfords
+-     *    (b) in L;
+-     *    (c) bare
+-     *    
+-     *  3) scanning in Parens
+-     *     BCDIJSZV -> (3)
+-     *     L -> 1, suffix=b
+-     *     
+-     *  4) scanning after Parens
+-     *     BCDIJSZV -> (3)
+-     *     L -> 1, suffix=b
+-     *     
+-     *  Outer context is bare/var/L;
+-     *  Possibly in ()
+-     *  Then some number of nested Oxfords.
+-     *     
+-     */
+-    
+-    /**
+-     * Come here after seeing a left oxford.  Process characters until an
+-     * unnested right Oxford is seen.  At semicolons, check to see if the
+-     * previous string is a variable, if it has not been disqualified.
+-     */
+-    int maybeVarInOxfords(String input, int begin, StringBuilder accum) {
+-        return mVIO(input, begin, accum, Naming.RIGHT_OXFORD_CHAR);
+-     }
+-    /**
+-     * 
+-     * @param input
+-     * @param begin
+-     * @param accum
+-     * @return
+-     */
+-    int mVIO(String input, int begin, StringBuilder accum, char rh_bracket) {
+-        ArrayList<String> params = new ArrayList<String>();
+-        while (true) {
+-            StringBuilder one_accum = new StringBuilder();
+-            int at = maybeBareVar(input, begin, one_accum, true, false);
+-            char ch = input.charAt(at++);
+-        
+-            if (ch == Naming.GENERIC_SEPARATOR_CHAR) {
+-                params.add(one_accum.toString());
+-                                
+-                begin = at; 
+-                
+-            } else if (ch == rh_bracket) {
+-                params.add(one_accum.toString());
+-
+-                int l = params.size(); 
+-                for (int i = 0; i < l; i++) {
+-                    accum.append(params.get(i));
+-                    accum.append( i < (l-1) ? Naming.GENERIC_SEPARATOR_CHAR : rh_bracket);
+-                }
+-                
+-                return at;
+-            } else {
+-                throw new Error();
+-            }
+-        }
+-    }
+-    
+-    /**
+-     * Come here after seeing L where a type signature is expected.
+-     * Process characters until an unnested ';' is seen.  Consume the ';' ,
+-     * return the index of the next character.
+-     * 
+-     * If none of the processed characters is disqualifying, check 
+-     * for replacement.
+-     * 
+-     * @param input
+-     * @param at
+-     * @param accum
+-     */
+-     int maybeVarInLSemi(String input, int begin, StringBuilder accum) {
+-        int at = maybeBareVar(input, begin, accum, false, true);
+-        char ch = input.charAt(at++);
+-        if (ch != ';')
+-            throw new Error("Expected semicolon, saw " + ch +
+-                    " instead at index " + (at-1) + " in " + input) ;
+-        
+-        accum.append(';');
+-        
+-        return at;
+-    }
+-    
+-     /**
+-      * 
+-      * @param ch
+-      * @return
+-      */
+-     private static boolean nonVar(char ch) { // maybe a literal semicolon below?
+-        return ch == '/' || ch == '$' || ch == Naming.GENERIC_SEPARATOR_CHAR || 
+-               ch == Naming.LEFT_OXFORD_CHAR || ch == Naming.RIGHT_OXFORD_CHAR || 
+-               ch == Naming.LEFT_HEAVY_ANGLE_CHAR || ch == Naming.RIGHT_HEAVY_ANGLE_CHAR;
+-    }
+-
+-     /**
+-      * 
+-      * @param input
+-      * @param begin
+-      * @param accum
+-      * @param inOxfords
+-      * @param xlate_specials
+-      * @return
+-      */
+-     int maybeBareVar(String input, int begin, StringBuilder accum,
+-             boolean inOxfords, boolean xlate_specials) {
+-         int at = begin;
+-         char ch = input.charAt(at++);
+-         boolean maybeVar = true;
+-         boolean eol = false;
+-         boolean disabled = false;
+-         
+-         while (ch != Naming.GENERIC_SEPARATOR_CHAR &&
+-                 ch != ';' && 
+-                 ch != Naming.RIGHT_OXFORD_CHAR && 
+-                 ch != Naming.RIGHT_HEAVY_ANGLE_CHAR) {
+-             if (ch == Naming.HEAVY_X_CHAR || ch == Naming.HEAVY_CROSS_CHAR)
+-                 disabled = true;
+-                 if (!maybeVar) {
+-                 accum.append(ch);
+-             } else if (nonVar(ch)) {
+-                 maybeVar = false;
+-                 accum.append(input.substring(begin, at));
+-             } 
+-             
+-             if (ch == Naming.LEFT_OXFORD_CHAR) {
+-                 at = (disabled ? EMPTY: this).mVIO(input, at, accum,
+-                         Naming.RIGHT_OXFORD_CHAR);
+-             } else if (ch == Naming.LEFT_HEAVY_ANGLE_CHAR) {
+-                 at = (disabled ? EMPTY: this).mVIO(input, at, accum,
+-                         Naming.RIGHT_HEAVY_ANGLE_CHAR);
+-             } 
+-             
+-             if (at >= input.length()) {
+-                 eol = true;
+-                 break;
+-             }
+-             ch = input.charAt(at++);
+-         }
+-         
+-         at = eol ? at : at - 1;
+-         
+-         if (maybeVar) {
+-             String s = input.substring(begin, at);
+-             if (ch != '=') {
+-                 String t = p.get(s); // (inOxfords ? q : p).get(s);
+-                 if (t != null) {
+-                     if (xlate_specials && t.equals(Naming.SNOWMAN)) {
+-                         t = Naming.specialFortressTypes.get(t);
+-                     }
+-                     accum.append(t);
+-                     //accum.append(inOxfords ? t : t.substring(1));
+-                 } else {
+-                     // A size computed from static parameters: simplified at instantiation.
+-                     accum.append(Naming.foldSize(s, p));
+-                 }
+-             } else {
+-                 accum.append(s);
+-             }
+-         }
+-         return at;
+-     }
+-     /**
+-      * 
+-      * @param input
+-      * @param begin
+-      * @param accum
+-      * @param inOxfords
+-      * @param xlate_specials
+-      * @return
+-      */
+-     void maybeBareMethodName(String input, StringBuilder accum) {
+-         int at = 0;
+-         int last = at;
+-         while (at < input.length()) {
+-             char ch = input.charAt(at);
+-             if (Naming.METHOD_SPECIALS.indexOf(ch) != -1) {
+-                 maybeChunk(input, accum, at, last);
+-                 accum.append(ch);
+-                 last=at+1;
+-                 if (ch == Naming.HEAVY_X_CHAR || ch == Naming.HEAVY_CROSS_CHAR) {
+-                     accum.append(input.substring(last));
+-                     return;
+-                 }
+-             }
+-             at++;
+-         }
+-         
+-         maybeChunk(input, accum, at, last);
+-         return;
+-     }
+-
+-    /**
+-     * @param input
+-     * @param accum
+-     * @param at
+-     * @param last
+-     */
+-    private void maybeChunk(String input, StringBuilder accum, int at, int last) {
+-        String part = input.substring(last, at);
+-         String repl = p.get(part);
+-         if (repl != null)
+-             accum.append(repl);
+-         else
+-             accum.append(part);
+-    }
+-     
+-    int maybeVarInMethodSig(String input, int begin, StringBuilder accum) {
+-         int at = begin;
+-         char ch = input.charAt(at++);
+-         // Begin with "("
+-         // Expect signature letters, followed by ")"
+-         // Expect one more signature letter
+-         if (ch != '(') {
+-             throw new Error("Signature does not begin with '(', sig="+input);
+-         }
+-         accum.append(ch);
+-         ch = input.charAt(at++);
+-         while (ch != ')') {
+-             accum.append(ch);
+-             if (ch == 'L') {
+-                 at = maybeVarInLSemi(input, at, accum);
+-             }
+-             ch = input.charAt(at++);
+-         }
+-         accum.append(ch);
+-         
+-         return maybeVarInTypeDesc(input, at, accum);
+-     }
+-
+-
+-    /**
+-     * @param input
+-     * @param accum
+-     * @param at
+-     * @return
+-     */
+-     private int maybeVarInTypeDesc(String input, int at, StringBuilder accum) {
+-        char ch;
+-        ch = input.charAt(at++);
+-         accum.append(ch);
+-         if (ch == 'L') {
+-             at = maybeVarInLSemi(input, at, accum);
+-         }
+-         return at;
+-    }
+-
+-    /**
+-     * @param s 
+-     * @return
+-     */
+-    public static int templateClosingRightOxford(String s) {
+-        int heavy_x = s.indexOf(Naming.HEAVY_X);
+-        int heavy_c = s.indexOf(Naming.HEAVY_CROSS);
+-        // Assume s can contain cross or X but not both.
+-        int heavy_max = Math.max(heavy_x, heavy_c);
+-        int rightBracket = (heavy_max == -1 ? s : s.substring(0, heavy_max)).lastIndexOf(Naming.RIGHT_OXFORD);
+-        return rightBracket;
++        return getUnmangledTypeDesc(Naming.demangleFortressDescriptor(s));
+     }
+ 
+-
+-    /**
+-     * @param s
+-     * @param leftBracket
+-     * @param rightBracket
+-     * @return
+-     */
+-    public static List<String> extractStringParameters(String s,
+-                                                             int leftBracket, int rightBracket, List<String> parameters) {
+-        
+-        int depth = 1;
+-        int pbegin = leftBracket+1;
+-        for (int i = leftBracket+1; i <= rightBracket; i++) {
+-            char ch = s.charAt(i);
+-    
+-            if ((ch == Naming.GENERIC_SEPARATOR_CHAR ||
+-                    ch == Naming.RIGHT_OXFORD_CHAR ||
+-                    ch == Naming.RIGHT_HEAVY_ANGLE_CHAR) && depth == 1) {
+-                String parameter = s.substring(pbegin,i);
+-                if (parameters != null)
+-                    parameters.add(parameter);
+-                pbegin = i+1;
+-            } else {
+-                if (ch == Naming.LEFT_OXFORD_CHAR ||
+-                        ch == Naming.LEFT_HEAVY_ANGLE_CHAR) {
+-                    depth++;
+-                } else if (ch == Naming.RIGHT_OXFORD_CHAR ||
+-                        ch == Naming.RIGHT_HEAVY_ANGLE_CHAR) {
+-                    depth--;
+-                } else {
+-    
+-                }
+-            }
+-        }
+-        return parameters;
+-    }
+-
+-
+-    /**
+-     * 
+-     * @param name
+-     * @param left_oxford
+-     * @param right_oxford
+-     * @return
+-     * @throws Error
+-     */
+-    public static String canonicalizeStaticParameters(String name, int left_oxford,
+-            int right_oxford, ArrayList<String> sargs) throws Error {
+-        
+-        String template_start = name.substring(0,left_oxford+1);
+-        String template_end = name.substring(right_oxford);
+-        // Note include trailing oxford to simplify loop termination.
+-        
+-        extractStringParameters(name, left_oxford, right_oxford, sargs);
+-        
+-        String s = template_start +
+-                   // template_middle +
+-                   template_end;
+-        return s;
++    public String getMethodDesc(String s) {
++        return getFieldDesc(s);
+     }
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java
+index f4908edbb3..982c8d91c3 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java
+@@ -29,49 +29,19 @@ public class InstantiationMapJUTest extends TestCase {
+     }
+     
+     public void testMaybeVarInOxfords() {
+-        StringBuilder b = new StringBuilder();
+-        int i = map.maybeVarInOxfords("A"+Naming.RIGHT_OXFORD, 0, b);
+-  
+-        assertEquals(2, i);
+-        assertEquals("ant"+Naming.RIGHT_OXFORD, b.toString());
+- 
+-        b = new StringBuilder();
+-        i = map.maybeVarInOxfords("BB"+Naming.RIGHT_OXFORD, 0, b);
+-        assertEquals(3, i);
+-        assertEquals("BB"+Naming.RIGHT_OXFORD, b.toString());
+-
+-        b = new StringBuilder();
+-        i = map.maybeVarInOxfords("C" + Naming.GENERIC_SEPARATOR + "D"+Naming.RIGHT_OXFORD, 0, b);
+-        assertEquals(4, i);
+-        assertEquals("cat" + Naming.GENERIC_SEPARATOR + "dog"+Naming.RIGHT_OXFORD, b.toString());
+-        
+-        // Don't know what this is for, we aren't using it.
+-//        b = new StringBuilder();
+-//        i = map.maybeVarInOxfords("C=C;D=D"+Naming.RIGHT_OXFORD, 0, b);
+-//        assertEquals(8, i);
+-//        assertEquals("C=cat;D=dog"+Naming.RIGHT_OXFORD, b.toString());
++        assertEquals("X\u27e6ant\u27e7", map.getTypeName("X\u27e6A\u27e7"));
++        assertEquals("X\u27e6BB\u27e7", map.getTypeName("X\u27e6BB\u27e7"));
++        assertEquals("X\u27e6cat,dog\u27e7", map.getTypeName("X\u27e6C,D\u27e7"));
+     }
+ 
+     public void testMaybeVarInLSemi() {
+-        // fail("Not yet implemented"); // TODO
++        assertEquals("(Lant;LX\u27e6bat,D/D\u27e7;)LCC;", map.getMethodDesc("(LA;LX\u27e6B,D/D\u27e7;)LCC;"));
+     }
+ 
+     public void testMaybeBareVar() {
+-        StringBuilder b = new StringBuilder();
+-        int i = map.maybeBareVar("A", 0, b, false, false);
+-        assertEquals(1, i);
+-        assertEquals("ant", b.toString());
+- 
+-        b = new StringBuilder();
+-        i = map.maybeBareVar("B;", 0, b, false, false);
+-        assertEquals(1, i);
+-        assertEquals("bat", b.toString());
+-
+-        b = new StringBuilder();
+-        i = map.maybeBareVar("CC;", 0, b, false, false);
+-        assertEquals(2, i);
+-        assertEquals("CC", b.toString());
+-
++        assertEquals("ant", map.getTypeName("A"));
++        assertEquals("CC", map.getTypeName("CC"));
++        assertEquals("()Lbat;", map.getMethodDesc("()LB;"));
+     }
+ 
+ }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
+index e6cc573ef0..cbd96e824e 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
+@@ -63,16 +63,17 @@ public class MethodInstantiater extends MethodVisitor {
+        argument between oxfords, whose instance this loader substitutes (visitMethodInsn). */
+     public static final String RTTI_METHOD = "RTTI";
+ 
+-    public static final String FACTORY_SUFFIX =
+-        Naming.RIGHT_OXFORD + Naming.RTTI_CLASS_SUFFIX;
+-
+-    public final static int FACTORY_SUFFIX_LENGTH = FACTORY_SUFFIX.length();
++    /* Whether owner is the class of the descriptor of a type at its static arguments. */
++    private static boolean isInstanceDescriptor(String owner) {
++        CompiledName n = CompiledName.read(owner);
++        return n.hasBrackets() && !n.atOperators() && n.isDescriptorClass();
++    }
+ 
+     public void visitFieldInsn(int opcode, String owner, String name, String orig_desc) {
+         owner = xlation.getTypeName(owner);
+         name = xlation.getTypeName(name);
+         String desc = xlation.getFieldDesc(orig_desc);
+-        if (owner.endsWith(FACTORY_SUFFIX) && name.equals(Naming.RTTI_SINGLETON)) {
++        if (name.equals(Naming.RTTI_SINGLETON) && isInstanceDescriptor(owner)) {
+             rttiReference(owner);
+         } else {
+             mv.visitFieldInsn(opcode, owner, name, desc);
+@@ -80,71 +81,65 @@ public class MethodInstantiater extends MethodVisitor {
+     }
+ 
+     /**
+-     * @param owner
++     * Pushes the descriptor of the type, or of the size, that owner names, or of the type whose
++     * descriptor's class it names.
+      */
+     public void rttiReference(String owner) {
+-        int lox_index = owner.indexOf(Naming.LEFT_OXFORD);
+-        if (lox_index != -1) {
+-            int rox_index = owner.lastIndexOf(Naming.RIGHT_OXFORD);
+-            String stem = owner.substring(0,lox_index);
+-            List<String> parameters = RTHelpers.extractStringParameters(
+-                    owner, lox_index, rox_index);
+-
+-
+-            // special case hack for tuples, and arrows
+-            if (stem.equals(Naming.TUPLE_TAG) || stem.equals("ConcreteTuple")) {
+-                stem = Naming.tupleRTTIclass(parameters.size());
+-            } else if (stem.equals(Naming.ARROW_TAG) || stem.equals(InstantiatingClassloader.ABSTRACT_ +Naming.ARROW_TAG )) {
+-            	stem = Naming.arrowRTTIclass(parameters.size());
+-            } else if (stem.contains(Naming.ENVELOPE)  && stem.endsWith(Naming.ARROW_TAG)) {
+-            	stem = Naming.arrowRTTIclass(parameters.size());
+-            } else if (stem.equals(Naming.UNION)) {
++        rttiReference(CompiledName.read(owner));
++    }
+ 
+-            } else {
+-                // a real class that might have opr parameters.
+-                // Obtain the xldata for the original type
+-                Naming.XlationData xldata =
+-                    icl.xlationForGeneric(owner.substring(0,rox_index+1));
+-                List<Boolean> filter = xldata.isOprKind();
+-                List<String> opr_params = Useful.retain(parameters, filter);
+-                parameters = Useful.exclude(parameters, filter);
+-                stem = Naming.oprArgAnnotatedRTTI(stem, opr_params);
++    private void rttiReference(CompiledName owner) {
++        List<CompiledName> parameters = owner.arguments();
++        String stem = owner.stem();
++        switch (owner.kind()) {
++        case SIZE:
++        case OPEN_SIZE:
++            sizeReference(mv, stem);
++            return;
++        case VOID:
++            singletonReference(Naming.RT_VALUES_PKG + "FVoid");
++            return;
++        case TUPLE:
++        case CONCRETE_TUPLE:
++            stem = Naming.tupleRTTIclass(parameters.size());
++            break;
++        case ARROW:
++        case ABSTRACT_ARROW:
++        case CLOSURE:
++            stem = Naming.arrowRTTIclass(parameters.size());
++            break;
++        case UNION:
++            break;
++        default:
++            if (!owner.hasBrackets()) {
++                singletonReference(stem);
++                return;
+             }
++            // a real class that might have opr parameters.
++            // Obtain the xldata for the original type
++            List<Boolean> filter = icl.xlationFor(owner.withoutRest()).isOprKind();
++            stem = Naming.oprArgAnnotatedRTTI(stem, Useful.retain(owner.argumentTexts(), filter));
++            parameters = Useful.exclude(parameters, filter);
++        }
+ 
+-            //recursive call
+-            for (String parameter : parameters) {
+-                rttiReference(parameter);
+-            }
++        //recursive call
++        for (CompiledName parameter : parameters) {
++            rttiReference(parameter);
++        }
+ 
+-            //call the factory
+-            String stem_rtti = Naming.stemClassToRTTIclass(stem);
+-            if (parameters.size() == 0) {
+-                // every static argument was an opr, annotated onto the stem:
+-                // its RTTI class has no factory, only the singleton, as below
+-                mv.visitFieldInsn(Opcodes.GETSTATIC, stem_rtti, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+-                return;
+-            }
+-            String fact_sig = Naming.rttiFactorySig(parameters.size());
+-            mv.visitMethodInsn(Opcodes.INVOKESTATIC, stem_rtti, Naming.RTTI_FACTORY, fact_sig);
+-        } else if (isSizeLiteral(owner)) {
+-            sizeReference(mv, owner);
+-        } else {
+-            //just get the field
+-            String ownerRTTIc = Naming.stemClassToRTTIclass(owner);
+-        	if (ownerRTTIc.startsWith(Naming.SNOWMAN)) {
+-        	    ownerRTTIc = ownerRTTIc.replaceFirst(Naming.SNOWMAN, Naming.RT_VALUES_PKG + "FVoid");
+-            }
+-        	mv.visitFieldInsn(Opcodes.GETSTATIC, ownerRTTIc, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
++        if (parameters.size() == 0) {
++            // every static argument was an opr, annotated onto the stem:
++            // its RTTI class has no factory, only the singleton
++            singletonReference(stem);
++            return;
+         }
++        //call the factory
++        String fact_sig = Naming.rttiFactorySig(parameters.size());
++        mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(stem), Naming.RTTI_FACTORY, fact_sig);
+     }
+ 
+-    /**
+-     * A size static argument is written as its number, and no Fortress name
+-     * begins with a digit or a minus sign.
+-     */
+-    public static boolean isSizeLiteral(String s) {
+-        char c = s.charAt(0);
+-        return c == '-' || Character.isDigit(c);
++    private void singletonReference(String stem) {
++        mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(stem), Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+     }
+ 
+     /**
+@@ -254,15 +249,16 @@ public class MethodInstantiater extends MethodVisitor {
+         } else {
+             String new_owner = xlation.getTypeName(owner);  // demangled.
+             if (opcode == Opcodes.INVOKEINTERFACE && !new_owner.equals(owner) ) {
+-                if (new_owner.contains(Naming.LEFT_OXFORD)) {
+-                    if (new_owner.startsWith(Naming.UNION_OX)) {
++                CompiledName owner_name = CompiledName.read(new_owner);
++                if (owner_name.hasBrackets() && !owner_name.atOperators()) {
++                    CompiledName.Kind kind = owner_name.kind();
++                    if (kind == CompiledName.Kind.UNION) {
+                         // replace invokeinterface with invokestatic, modify desc
+                         opcode = Opcodes.INVOKESTATIC;
+                         descSplice = Naming.ERASED_UNION_DESC;
+-                    } else if (! new_owner.startsWith(Naming.ARROW_OX) &&
+-                        ! new_owner.startsWith(Naming.TUPLE_OX)   ) {
++                    } else if (kind != CompiledName.Kind.ARROW && kind != CompiledName.Kind.TUPLE) {
+                         Naming.XlationData xldata =
+-                            icl.xlationForGeneric(new_owner);
++                            icl.xlationFor(owner_name);
+                         String stem_sort = xldata.first();
+                         if (stem_sort.equals(Naming.OBJECT_GENERIC_TAG)
+                             // || stem_sort.equals(Naming.FUNCTION_GENERIC_TAG)
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+index e0ff553a57..36de644348 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+@@ -15,6 +15,7 @@ package com.sun.fortress.runtimeSystem;
+  * sources for important names, that still has to be moved into here.
+  */
+ import java.util.ArrayList;
++import java.util.Collections;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+@@ -628,128 +629,94 @@ public class Naming {
+         return catMangled(catMangled(s1,s2), catMangled(s3,s4));
+     }
+ 
+-    public static String mangleMethodSignature(String s) {
+-        StringBuilder sb = new StringBuilder();
+-        int l = s.length();
+-        int i = 0;
+-        while (i < l) {
+-            char ch = s.charAt(i);
+-            switch (ch) {
+-            case 'B':
+-            case 'C':
+-            case 'D':
+-            case 'F':
+-            case 'I':
+-            case 'J':
+-            case 'S':
+-            case 'Z':
+-            case 'V': // should only appear in return if well-formed
+-
+-            case '[': // eat array indicator
+-            case '(': // eat intro and outro, assume well-formed
+-            case ')':
+-                sb.append(ch);
+-                i++;
+-                break;
+-            case 'L':
++    /** A translation of the class names in a method's or a field's descriptor, whose other characters stay. */
++    private static abstract class DescriptorTranslation {
++        abstract String className(String name);
++        /** Called between the parameters and the result. */
++        void atResult() {}
++
++        final String of(String desc) {
++            StringBuilder sb = new StringBuilder();
++            int i = 0;
++            while (i < desc.length()) {
++                char ch = desc.charAt(i);
++                if (ch == ')') atResult();
+                 sb.append(ch);
+-                i = mangleFortressIdentifier(s, i+1, sb, null, false);
+-                break;
+-            default:
+-                Error e = new Error("Was not expecting to see character " + ch + " in " + s);
+-                throw e;
++                if (ch != 'L') {
++                    if ("BCDFIJSZV[()".indexOf(ch) < 0)
++                        throw new Error("Was not expecting to see character " + ch + " in " + desc);
++                    i++;
++                    continue;
++                }
++                int end = endOfClassName(desc, i + 1);
++                sb.append(className(desc.substring(i + 1, end))).append(';');
++                i = end + 1;
+             }
++            return sb.toString();
+         }
+-        return sb.toString();
+     }
+-    
+-    public static String mangleMethodSignature(String s, StringBuilder erasedContent, boolean erase_UI) {
+-        // need to work on the erasedContent mangling
+-        StringBuilder sb = new StringBuilder();
+-        int l = s.length();
+-        int i = 0;
+-        while (i < l) {
+-            char ch = s.charAt(i);
+-            switch (ch) {
+-            case 'B':
+-            case 'C':
+-            case 'D':
+-            case 'F':
+-            case 'I':
+-            case 'J':
+-            case 'S':
+-            case 'Z':
+-            case 'V': // should only appear in return if well-formed
+-
+-            case '[': // eat array indicator
+-            case ')':
+-                if (erase_UI && erasedContent.length() > 0) {
+-                    erasedContent.append("->");
+-                }
+-            case '(': // eat intro and outro, assume well-formed
+-                sb.append(ch);
+-                i++;
+-                break;
+-            case 'L':
+-                sb.append(ch);
+-                i = mangleFortressIdentifier(s, i+1, sb, erasedContent, erase_UI);
+-                break;
+-            default:
+-                Error e = new Error("Was not expecting to see character " + ch + " in " + s);
+-                throw e;
+-            }
++
++    /* The place of the semicolon that ends the class name that begins at i: one within brackets belongs to the name. */
++    private static int endOfClassName(String desc, int i) {
++        int nesting = 0;
++        for (; i < desc.length(); i++) {
++            char ch = desc.charAt(i);
++            if (ch == LEFT_OXFORD_CHAR) nesting++;
++            else if (ch == RIGHT_OXFORD_CHAR) nesting--;
++            else if (ch == ';' && nesting == 0) return i;
+         }
+-        return sb.toString();
++        throw new Error("The class name does not end in " + desc);
++    }
++
++    /** The descriptor desc, of a method or a field, with each class name in it put through f. */
++    public static String mapDescriptor(String desc, final F<String, String> f) {
++        return new DescriptorTranslation() {
++            String className(String name) { return f.apply(name); }
++        }.of(desc);
++    }
++
++    /** The descriptor of each parameter of the method descriptor desc, mangled or not, in a new list; last, the result's. */
++    public static List<String> descriptorTypes(String desc) {
++        if (desc.isEmpty() || desc.charAt(0) != '(') throw new Error("Not a method's descriptor: " + desc);
++        List<String> types = new ArrayList<String>();
++        for (int i = 1; i < desc.length(); ) {
++            if (desc.charAt(i) == ')') { i++; continue; }
++            int begin = i;
++            while (desc.charAt(i) == '[') i++;
++            i = desc.charAt(i) == 'L' ? endOfClassName(desc, i + 1) + 1 : i + 1;
++            types.add(desc.substring(begin, i));
++        }
++        return types;
+     }
+ 
+-    public static String demangleMethodSignature(String s) {
+-        StringBuilder sb = new StringBuilder();
+-        int l = s.length();
+-        int i = 0;
+-        while (i < l) {
+-            char ch = s.charAt(i);
+-            switch (ch) {
+-            case 'B':
+-            case 'C':
+-            case 'D':
+-            case 'F':
+-            case 'I':
+-            case 'J':
+-            case 'S':
+-            case 'Z':
+-            case 'V': // should only appear in return if well-formed
+-
+-            case '[': // eat array indicator
+-            case '(': // eat intro and outro, assume well-formed
+-            case ')':
+-                sb.append(ch);
+-                i++;
+-                break;
+-            case 'L':
+-                sb.append(ch);
+-                i = demangleFortressIdentifier(s, i+1, sb);
+-                break;
+-            default:
+-                throw new Error("Was not expecting to see character " + ch);
++    private static final F<String, String> MANGLE = new F<String, String>() {
++        public String apply(String name) { return mangleOrNotFortressIdentifier(name, true); }
++    };
++
++    private static final F<String, String> DEMANGLE = new F<String, String>() {
++        public String apply(String name) { return mangleOrNotFortressIdentifier(name, false); }
++    };
++
++    public static String mangleMethodSignature(String s) {
++        return mapDescriptor(s, MANGLE);
++    }
++
++    /** As mangleMethodSignature(s); where erase_UI holds, each union type is erased to ERASED_UNION_TYPE and erasedContent gets its name. */
++    public static String mangleMethodSignature(String s, final StringBuilder erasedContent, final boolean erase_UI) {
++        return new DescriptorTranslation() {
++            String className(String name) {
++                if (!erase_UI || !name.startsWith(UNION_OX)) return MANGLE.apply(name);
++                erasedContent.append(name);
++                return ERASED_UNION_TYPE;
+             }
+-        }
+-        return sb.toString();
++            void atResult() {
++                if (erase_UI && erasedContent.length() > 0) erasedContent.append("->");
++            }
++        }.of(s);
+     }
+ 
+-    /**
+-     * Mangles the chunks of a fortress identifier, where the chunks are
+-     * delimited by $, /, and ; appearing outside of Oxford brackets.
+-     *
+-     * Returns either when the string is exhausted,
+-     * or after a semicolon is processed.
+-     *
+-     * @param s  the string to mangle
+-     * @param i  the index to begin at
+-     * @param sb the stringbuffer to which the transformed string is appended.
+-     * @return the index of the next character to process (if any).
+-     */
+-    private static int mangleFortressIdentifier(String s, int start, StringBuilder sb, StringBuilder erasedContent, boolean erase_UI) {
+-        return mangleOrNotFortressIdentifier(s, start, sb, true, erasedContent, erase_UI);
++    public static String demangleMethodSignature(String s) {
++        return mapDescriptor(s, DEMANGLE);
+     }
+ 
+     public static String mangleFortressIdentifier(String s) {
+@@ -759,9 +726,7 @@ public class Naming {
+         // Special case of <init> and <clinit>
+         if (pointyDelimitedInitMethod(s))
+             return s;
+-        StringBuilder sb = new StringBuilder();
+-         mangleOrNotFortressIdentifier(s,0, sb, true, null, false);
+-         String t = sb.toString();
++         String t = mangleOrNotFortressIdentifier(s, true);
+          if (t.contains("\\|FVoid"))
+              throw new Error("AHA!");
+          return t;
+@@ -770,12 +735,7 @@ public class Naming {
+     public static String mangleFortressFileName(String s) {
+         if (s == null)
+             return null;
+-       
+-         StringBuilder sb = new StringBuilder();
+-         mangleOrNotFortressFileName(s,0, sb,true);
+-         String t = sb.toString();
+-         
+-         return t;
++        return mangleOrNotFortressIdentifier(s, true, "$/;.");
+     }
+ 
+     /**
+@@ -821,22 +781,6 @@ public class Naming {
+         return mangleIdentifier(s);
+     }
+ 
+-    /**
+-     * DE-mangles the chunks of a fortress identifier, where the chunks are
+-     * delimited by $, /, and ; appearing outside of Oxford brackets.
+-     *
+-     * Returns either when the string is exhausted,
+-     * or after a semicolon is processed.
+-     *
+-     * @param s  the string to mangle
+-     * @param i  the index to begin at
+-     * @param sb the stringbuffer to which the transformed string is appended.
+-     * @return the index of the next character to process (if any).
+-     */
+-    private static int demangleFortressIdentifier(String s, int start, StringBuilder sb) {
+-        return mangleOrNotFortressIdentifier(s,start, sb, false, null, false);
+-    }
+-
+     public static String demangleFortressIdentifier(String s) {
+         if (s == null)
+             return null;
+@@ -846,9 +790,7 @@ public class Naming {
+         if (pointyDelimitedInitMethod(s))
+             return s;
+ 
+-        StringBuilder sb = new StringBuilder();
+-         mangleOrNotFortressIdentifier(s,0, sb, false, null, false);
+-         return sb.toString();
++        return mangleOrNotFortressIdentifier(s, false);
+     }
+ 
+     /**
+@@ -862,60 +804,42 @@ public class Naming {
+     }
+ 
+ 
+-    private static int mangleOrNotFortressIdentifier(String s, int start,
+-            StringBuilder sb, boolean mangleOrNot, StringBuilder erasedContent, boolean erase_UI) {
+-        // specials = $/;
+-        return mangleOrNotFortressIdentifier(s, start, sb, mangleOrNot,"$/;", erasedContent, erase_UI);
+-    }
+-
+-    private static int mangleOrNotFortressFileName(String s, int start,
+-            StringBuilder sb, boolean mangleOrNot) {
+-        // specials = $/;
+-        return mangleOrNotFortressIdentifier(s, start, sb, mangleOrNot,"$/;.", null, false);
++    private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot) {
++        return mangleOrNotFortressIdentifier(s, mangleOrNot, "$/;");
+     }
+ 
+-    private static int mangleOrNotFortressIdentifier(String s, int start,
+-            StringBuilder sb, boolean mangleOrNot,
+-            String specials, StringBuilder erasedContent, boolean erase_UI) {
++    /**
++     * Mangles, or demangles, the chunks of a fortress identifier, where the
++     * chunks are delimited by the characters of specials that appear outside
++     * of Oxford brackets.
++     */
++    private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot, String specials) {
++        StringBuilder sb = new StringBuilder();
+         int l = s.length();
+         int nesting = 0;
++        int start = 0;
+ 
+-        for (int i = start; i < l; i++) {
++        for (int i = 0; i < l; i++) {
+             char ch = s.charAt(i);
+             if (ch == LEFT_OXFORD_CHAR) {
+                 nesting++;
+             } else if (ch == RIGHT_OXFORD_CHAR) {
+                 nesting--;
+             } else if (nesting == 0 && (-1 != specials.indexOf(ch))) {
+-                appendNonEmptyMangledSubstring(sb, s, start, i, mangleOrNot, erasedContent, erase_UI);
++                appendNonEmptyMangledSubstring(sb, s, start, i, mangleOrNot);
+                 sb.append(ch);
+-                if (ch == ';')
+-                    return i+1;
+                 start = i+1;
+             }
+         }
+-        appendNonEmptyMangledSubstring(sb, s, start, l, mangleOrNot, erasedContent, erase_UI);
+-        return l;
++        appendNonEmptyMangledSubstring(sb, s, start, l, mangleOrNot);
++        return sb.toString();
+     }
+ 
+-
+-    /**
+-     * @param sb
+-     * @param s
+-     * @param start
+-     * @param i
+-     */
+     private static void appendNonEmptyMangledSubstring(StringBuilder sb,
+-            String s, int start, int i, boolean mangleOrNot, StringBuilder erasedContent, boolean erase_UI) {
+-        if (i - start > 0) {
++            String s, int start, int i, boolean mangleOrNot) {
++        if (i > start) {
+             s = s.substring(start, i);
+-            if (erase_UI && s.startsWith(UNION_OX)) {
+-                    erasedContent.append(s);
+-                    s = ERASED_UNION_TYPE;
+-                    sb.append(s);
+-            } else {
+-                sb.append(mangleOrNot ? mangleIdentifier(s) : deMangle(s));
+-            }
++            sb.append(mangleOrNot ? mangleIdentifier(s) : deMangle(s));
+         }
+     }
+ 
+@@ -1016,8 +940,6 @@ public class Naming {
+     public static String removeNthSigParameter(String sig, int selfIndex) {
+         if (selfIndex == NO_SELF)
+             return sig;
+-        // start, end, are inclusive bounds of nth parameter in sig.
+-        // This probably needs to parse Oxford brackets, else we will be sorry.
+         SignatureParser parsedSig = new SignatureParser(sig);
+         return parsedSig.removeNthParameter(selfIndex);
+     }
+@@ -1031,8 +953,6 @@ public class Naming {
+     public static String replaceNthSigParameter(String sig, int selfIndex, String newParamDesc) {
+         if (selfIndex == NO_SELF)
+             return sig;
+-        // start, end, are inclusive bounds of nth parameter in sig.
+-        // This probably needs to parse Oxford brackets, else we will be sorry.
+         SignatureParser parsedSig = new SignatureParser(sig);
+         return parsedSig.replaceNthParameter(selfIndex, newParamDesc);
+     }
+@@ -1122,19 +1042,11 @@ public class Naming {
+             List<String> opr_args) {
+         if (opr_args.size() == 0)
+             return stemClassName;
+-        StringBuffer sb = new StringBuffer(stemClassName);
+-        String sep = LEFT_HEAVY_ANGLE;
+-        for (String op : opr_args) {
+-            sb.append(sep);
+-            sep = ",";
+-            sb.append(op);
+-        }
+-        sb.append(RIGHT_HEAVY_ANGLE);
+-        return sb.toString();
++        return CompiledName.spellAtOperators(stemClassName, opr_args);
+     }
+ 
+     public static String fileForOprTaggedGeneric(String stemClassName) {
+-        return stemClassName + LEFT_HEAVY_ANGLE + RIGHT_HEAVY_ANGLE;
++        return CompiledName.spellAtOperators(stemClassName, Collections.<String>emptyList());
+     }
+ 
+ 
+@@ -1227,7 +1139,7 @@ public class Naming {
+         if (sparamsPart.length() == 0)
+             return "";
+         else
+-            return LEFT_OXFORD + RIGHT_OXFORD;
++            return CompiledName.spell("", Collections.<String>emptyList());
+     }
+ 
+         static public String staticParameterGetterName(String stem_class_name, int index) {
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java
+index 4356b2789b..575f2e94b3 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java
+@@ -13,37 +13,17 @@ import org.objectweb.asm.Opcodes;
+ 
+ import com.sun.fortress.compiler.runtimeValues.RTTI;
+ import com.sun.fortress.useful.MagicNumbers;
+-import com.sun.fortress.useful.Useful;
+ 
+ public class RTHelpers {   
++    /** The class of the type stem at the static arguments params; stem holds the operator at each opr parameter, whose place in params is null. */
+     static public Class getRTTIclass(String stem, RTTI[] params) {
+-        int lh_angle_index = stem.indexOf(Naming.LEFT_HEAVY_ANGLE);
+-        List<String> opr_params = null;
+-        if (lh_angle_index != -1 ) {
+-            // Not 100% sure of the mangling/dot status here. 
+-            // might be none because we are dealing with opr parameters.
+-            String dename = Naming.dotToSep(stem);
+-            dename = Naming.demangleFortressIdentifier(dename);
+-            int left = dename.indexOf(Naming.LEFT_HEAVY_ANGLE);
+-            int right = dename.lastIndexOf(Naming.RIGHT_HEAVY_ANGLE);
+-            stem = dename.substring(0,lh_angle_index);
+-            opr_params = RTHelpers.extractStringParameters(dename, left, right);
+-        }
+-        StringBuilder classNameBuf = new StringBuilder(stem + Naming.LEFT_OXFORD);
++        CompiledName type = CompiledName.ofClass(stem);
++        List<String> operators = type.argumentTexts();
++        List<String> arguments = new ArrayList<String>(params.length);
+         int j = 0;
+-        for (int i = 0; i < params.length - 1; i++) {
+-            String pcl = params[i] == null ?
+-                    opr_params.get(j++) : params[i].className();
+-            classNameBuf.append(pcl + Naming.GENERIC_SEPARATOR);
+-        }
+-        {
+-        int i = params.length-1;
+-        String pcl = params[i] == null ?
+-                opr_params.get(j++) : params[i].className();
+-        classNameBuf.append(pcl + Naming.RIGHT_OXFORD);
+-        }
+-        
+-        String mangledClassName = Naming.mangleFortressIdentifier(classNameBuf.toString());
++        for (RTTI param : params)
++            arguments.add(param == null ? operators.get(j++) : param.className());
++        String mangledClassName = Naming.mangleFortressIdentifier(CompiledName.spell(type.stem(), arguments));
+         String mangledDots = Naming.sepToDot(mangledClassName);
+         
+         try {
+@@ -89,15 +69,7 @@ public class RTHelpers {
+         if (InstantiatingClassloader.LOG_LOADS)
+             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +", " + sig +")");
+     
+-        int up_index = tcn.indexOf(Naming.UP_INDEX);
+-        int envelope = tcn.indexOf(Naming.ENVELOPE); // Preceding char is RIGHT_OXFORD;
+-        int begin_static_params = tcn.indexOf(Naming.LEFT_OXFORD, up_index);
+-        // int gear_index = tcn.indexOf(Naming.GEAR);
+-        // String self_class = tcn.substring(0,gear_index) + tcn.substring(gear_index+1,up_index);
+-        
+-        String class_we_want = tcn.substring(0,begin_static_params+1) + // self_class + ";" +
+-            sig.substring(1) + tcn.substring(envelope);
+-        class_we_want = Naming.mangleFortressIdentifier(class_we_want);
++        String class_we_want = atArguments(tcn, CompiledName.read(sig).arguments());
+         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
+     }
+ 
+@@ -108,18 +80,17 @@ public class RTHelpers {
+             System.err.println("findGenericMethodClosure("+l+", t, " + tcn +
+                     ", " + sig +", " + trait_sig + ")");
+     
+-        int up_index = tcn.indexOf(Naming.UP_INDEX);
+-        int envelope = tcn.indexOf(Naming.ENVELOPE); // Preceding char is RIGHT_OXFORD;
+-        int begin_static_params = tcn.indexOf(Naming.LEFT_OXFORD, up_index);
+-        // int gear_index = tcn.indexOf(Naming.GEAR);
+-        // String self_class = tcn.substring(0,gear_index) + tcn.substring(gear_index+1,up_index);
+-        
+-        String class_we_want = tcn.substring(0,begin_static_params+1) + // self_class + ";" +
+-            Useful.substring(sig,1,-1) + Naming.GENERIC_SEPARATOR + trait_sig.substring(1) + tcn.substring(envelope);
+-        class_we_want = Naming.mangleFortressIdentifier(class_we_want);
++        List<CompiledName> arguments = new ArrayList<CompiledName>(CompiledName.read(sig).arguments());
++        arguments.addAll(CompiledName.read(trait_sig).arguments());
++        String class_we_want = atArguments(tcn, arguments);
+         return RTHelpers.loadClosureClass(l, t, class_we_want, sig);
+     }
+ 
++    /* The class file's name for the class of the template named template at these static arguments. */
++    private static String atArguments(String template, List<CompiledName> arguments) {
++        return Naming.mangleFortressIdentifier(CompiledName.read(template).withArguments(arguments).text());
++    }
++
+     /**
+      * The closure of a generic method's instance that table t keeps under key l for the static
+      * arguments' text sig, or null.  The key is a hash of the text
+@@ -191,12 +162,9 @@ public class RTHelpers {
+                 return i.instance;
+         
+         //otherwise, get new instance by building class to get
+-        StringBuilder paramList = new StringBuilder(Naming.LEFT_OXFORD);
+-        for (int i = 0; i < params.length-1; i++) paramList.append(params[i].className() + Naming.GENERIC_SEPARATOR);
+-        paramList.append(params[params.length-1].className() + Naming.RIGHT_OXFORD);
+-        int insertLoc = stem.indexOf(Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD);
+-        String className = stem.substring(0,insertLoc) + paramList.toString() + stem.substring(insertLoc+2);
+-        String class_we_want = Naming.sepToDot(Naming.mangleFortressIdentifier(className));
++        List<CompiledName> arguments = new ArrayList<CompiledName>(params.length);
++        for (RTTI param : params) arguments.add(CompiledName.read(param.className()));
++        String class_we_want = Naming.sepToDot(atArguments(stem, arguments));
+         
+         //load closure class and save into table, with the serial numbers that it is made for
+         long[] serialNumbers = new long[params.length];
+@@ -243,25 +211,6 @@ public class RTHelpers {
+         return loadClosureClass(t, stem, params);
+     }
+ 
+-    /**
+-     * @param s
+-     * @param leftBracket
+-     * @param rightBracket
+-     * @return
+-     */
+-    static List<String> extractStringParameters(String s,
+-                                                             int leftBracket, int rightBracket) {
+-        
+-        ArrayList<String> parameters = new ArrayList<String>();
+-        return InstantiationMap.extractStringParameters(s, leftBracket, rightBracket, parameters);
+-    }
+-
+-    public static List<String> extractStringParameters(String s) {
+-        int leftBracket = s.indexOf(Naming.LEFT_OXFORD);
+-        int rightBracket = InstantiationMap.templateClosingRightOxford(s);
+-        return extractStringParameters(s, leftBracket, rightBracket);
+-    }
+-
+     /**
+      * @param string_constant
+      */
