@@ -1,5 +1,5 @@
 (* Two names can be bound to a typecase whose results are tuples, one of them with the name of a clause at a trait above the selector's type: the name has the selector's type (typecase.tex, section "Typecase Expressions"; types-vals-vars.tex, "Intersection and Union Types"). *)
-component XXXTypecaseNameAboveTupleBranches
+component TypecaseNameAboveTupleBranches
 export Executable
 
 trait Shape end

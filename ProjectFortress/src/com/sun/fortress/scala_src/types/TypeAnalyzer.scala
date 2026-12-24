@@ -617,7 +617,8 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
     case (s, t: ArrowType) => pExc(t, s)
   }
   
-  protected def removeSelf(x: Type) = {
+  /* x with each self type in it, and each object expression's, written as the intersection that it stands for. */
+  def removeSelf(x: Type) = {
     object remover extends Walker {
       override def walk(y: Any): Any = y match {
         case t:TraitSelfType =>

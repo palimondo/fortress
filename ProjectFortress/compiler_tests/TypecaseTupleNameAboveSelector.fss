@@ -1,5 +1,5 @@
-(* A typecase clause's name bound at a tuple type above its selector's is a tuple of the selector's element types: it is taken apart, and its elements take method calls (typecase.tex, section "Typecase Expressions": its static type is the intersection of the two). *)
-component XXXTypecaseTupleNameAboveSelector
+(* A typecase clause's name bound at a tuple type above its selector's is a tuple of the selector's element types: it is taken apart, and its elements take method calls (typecase.tex, section "Typecase Expressions": its static type is the intersection of the two, which is the lower one). *)
+component TypecaseTupleNameAboveSelector
 export Executable
 
 trait Shape

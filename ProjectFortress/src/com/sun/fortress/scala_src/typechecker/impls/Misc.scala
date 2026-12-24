@@ -264,10 +264,25 @@ trait Misc { self: STypeChecker with Common with Functionals =>
     }
   }
 
-  // The type that a clause gives a value of the selector's type: the clause's
-  // own type where it lies below the selector's, else their intersection.
+  // The type that a clause gives a value of the selector's type: the lower of
+  // the two where one lies below the other, else their intersection.  self is
+  // read with the types that its trait's comprises clause lists.
   private def met(clause: Type, selector: Type): Type =
-    normalize(if (isSubtype(clause, selector)) clause else NF.makeIntersectionType(clause, selector))
+    normalize(if (isSubtype(clause, analyzer.removeSelf(selector))) clause
+              else if (heldBelow(selector, clause)) selector
+              else NF.makeIntersectionType(clause, selector))
+
+  // Whether the selector's type lies below the clause's and is one at which
+  // the code generator holds the clause's name (CodeGen.clauseNameType): that
+  // of a trait, an object, a type variable or self, the clause's own, or a
+  // tuple of them.  No method is called on a union, so a conditional's keeps
+  // the intersection, which has the clause's methods.
+  private def heldBelow(selector: Type, clause: Type): Boolean = (selector, clause) match {
+    case (STupleType(_, ss, None, _), STupleType(_, cs, None, _)) =>
+      ss.length > 1 && ss.length == cs.length && ss.zip(cs).forall { case (s, c) => heldBelow(s, c) }
+    case (_: TraitType | _: VarType | _: TraitSelfType, _) => isSubtype(selector, clause)
+    case _ => isSubtype(selector, clause) && isSubtype(clause, selector)
+  }
 
   def getBoundIdWithType(p : (PatternBinding, Type)): (Type, List[(Id, Type)]) = {
     val (pb, typ) = p
