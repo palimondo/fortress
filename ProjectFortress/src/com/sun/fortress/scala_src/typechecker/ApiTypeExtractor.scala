@@ -19,6 +19,7 @@ import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.typechecker.StaticTypeReplacer
+import com.sun.fortress.compiler.typechecker.TypeNormalizer
 import com.sun.fortress.exceptions.StaticError
 import com.sun.fortress.exceptions.TypeError
 import com.sun.fortress.nodes._
@@ -218,13 +219,19 @@ class ApiTypeExtractor(component: ComponentIndex,
   private def paramWithoutType(p: Param) =
     p.getIdType.isNone && p.getVarargsType.isNone
 
+  /* Whether a type of the component is a type of a declaration that it stands for, as
+   * the export check compares them (ExportChecker.equalTypes). The component is as it is
+   * written here, and an api is normalized, so both are: an array type is then the
+   * library's trait in both (TypeNormalizer). */
+  private def sameType(x: Type, y: Type): Boolean =
+    ExportChecker.equalTypes(TypeNormalizer.normalize(x), TypeNormalizer.normalize(y))(globalEnv)
+
   /* Whether the component's declaration f has the parameter types of the api's fd:
-   * as many parameters, and at each one f gives a type, the same type, as the
-   * export check compares them (ExportChecker.equalTypes). */
+   * as many parameters, and at each one f gives a type, the same type. */
   private def sameParamTypes(f: FnDecl, fd: FnDecl): Boolean = {
     def same(a: Option[_], b: Option[_]) = (a, b) match {
       case (None, None) => true
-      case (Some(x: Type), Some(y: Type)) => ExportChecker.equalTypes(x, y)(globalEnv)
+      case (Some(x: Type), Some(y: Type)) => sameType(x, y)
       case _ => false
     }
     val ps = toListFromImmutable(NodeUtil.getParams(f))
@@ -256,7 +263,7 @@ class ApiTypeExtractor(component: ComponentIndex,
   /* The parameter types of each abstract method named as f, of as many parameters
    * and without static parameters of its own, that a type of supers declares or
    * inherits, at the instance that supers gives, where each parameter other than
-   * self that f types has its type (ExportChecker.equalTypes). A method is abstract by
+   * self that f types has its type (sameType). A method is abstract by
    * its modifier, or where it has no body outside an api. A supertype that an api's
    * trait names without its api is found only among the component's own types. */
   private def implemented(f: FnDecl, supers: List[TraitType], seen: Set[String]): List[List[Option[Type]]] =
@@ -280,7 +287,7 @@ class ApiTypeExtractor(component: ComponentIndex,
             ps.zip(qs).forall {
               case (p, _) if paramWithoutType(p) || isSelf(p) => true
               case (p, Some(q)) => toOption(p.getIdType).exists {
-                case pt: Type => ExportChecker.equalTypes(pt, q)(globalEnv)
+                case pt: Type => sameType(pt, q)
                 case _ => false
               }
               case _ => false

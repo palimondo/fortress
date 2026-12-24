@@ -1,0 +1,44 @@
+(* A parameter without a type takes the type that the exported api's declaration of the other parameters' types gives it, also where one of them is an array type; so do a method's, from the abstract method that it implements too, and a function's return type (components/type-inference.tex, section "Type Inference for Components"; traits.tex, section "Method Declarations"). *)
+component ApiTypesUntypedBesideArray
+export { ApiTypesUntypedBesideArray, Executable }
+
+f(a: RR64[3], n): ZZ32 = n + 1
+f(a: RR64[4], n): String = n || "4"
+g(a: ZZ32[2, 2], n): ZZ32 = n + 2
+h(x: (RR64[3], ZZ32), n): ZZ32 = n + 3
+r(a: RR64[3]) = 4
+
+object O
+    m(a: RR64[3], n): ZZ32 = n + 5
+end
+
+trait T
+    abstract t(a: RR64[3], n: ZZ32): ZZ32
+end
+
+object U extends T
+    t(a: RR64[3], n): ZZ32 = n + 6
+end
+
+trait V
+    abstract v(a: ZZ32[2], n: ZZ32): ZZ32
+end
+
+object W extends V
+    v(a: ZZ32[2], n): ZZ32 = n + 7
+end
+
+run(): () = do
+    a = array1[\RR64, 3\](1.0)
+    assert(f(a, 1), 2, "f(a, 1)")
+    assert(f(array1[\RR64, 4\](1.0), "f"), "f4", "f(b, \"f\")")
+    assert(g(array2[\ZZ32, 2, 2\](1), 1), 3, "g(m, 1)")
+    assert(h((a, 1), 1), 4, "h((a, 1), 1)")
+    assert(r(a), 4, "r(a)")
+    assert(O.m(a, 1), 6, "O.m(a, 1)")
+    assert(U.t(a, 1), 7, "U.t(a, 1)")
+    assert(W.v(array1[\ZZ32, 2\](1), 1), 8, "W.v(c, 1)")
+    println("PASS")
+  end
+
+end
