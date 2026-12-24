@@ -166,3 +166,29 @@
 {"id": "32e99855-e402", "file": "at", "how": "read", "part": "1-8"}
 {"id": "32e99855-e402", "file": "what", "how": "read", "part": "1-8"}
 {"id": "32e99855-e402", "file": "runs", "how": "read", "part": "1-8"}
+{"id": "b1143882-d99d", "file": "explorations/coordinator/process-engineering/record-growth/rungs.csv", "version": "6e191ce3edaf", "how": "read", "part": "1-1"}
+{"id": "711c9525-35c3", "file": "explorations/coordinator/PLAN.md", "version": "43b9fad99528", "how": "searched", "part": "11-12 25-25 27-27 48-48 50-50 60-60 70-70 93-94 126-126 145-145 159-159 171-171 188-188 196-198 204-204 212-212 236-237 297-297 309-309 316-316 381-381 396-396, filtered", "words": "phase 4|Phase 4|M1|M2|M3|move of the compiled tests|tests. move"}
+{"id": "711c9525-35c3", "file": "#", "how": "read", "part": "1-30"}
+{"id": "711c9525-35c3", "file": "no-clone:", "how": "read", "part": "1-30"}
+{"id": "711c9525-35c3", "file": "what", "how": "read", "part": "1-30"}
+{"id": "711c9525-35c3", "file": "is", "how": "read", "part": "1-30"}
+{"id": "711c9525-35c3", "file": "planned", "how": "read", "part": "1-30"}
+{"id": "711c9525-35c3", "file": "of", "how": "read", "part": "1-30"}
+{"id": "711c9525-35c3", "file": "phase", "how": "read", "part": "1-30"}
+{"id": "711c9525-35c3", "file": "4", "how": "read", "part": "1-30"}
+{"id": "a8f6b70d-bffd", "file": "explorations/coordinator/process-engineering/record-growth/rungs.csv", "version": "6e191ce3edaf", "how": "read", "part": "last 60, filtered"}
+{"id": "a8f6b70d-bffd", "file": "explorations/coordinator/PLAN.md", "version": "43b9fad99528", "how": "read", "part": "50-64, filtered"}
+{"id": "62fbdc7c-e6c3", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "f09a281247f9", "how": "searched", "part": "3128-3128", "words": "tests' move, its next rungs"}
+{"id": "62fbdc7c-e6c3", "file": "explorations/coordinator/CLIMB-BATCH-42.md", "version": "f09a281247f9", "how": "read", "part": "part, filtered"}
+{"id": "62fbdc7c-e6c3", "file": "explorations/coordinator/CLIMB-BATCH-45.md", "version": "9c5171f5c6d8", "how": "searched", "part": "1-1 9-9 52-52 54-54 60-60 79-79 84-84 97-97 108-108 114-114 118-118 136-136 162-162 173-173 185-185 195-195 224-224 248-248 271-271 297-297 320-320 345-345 365-365 391-391 416-416 441-441 466-466 491-491 517-517 537-537 557-557 577-577 600-600 627-627, filtered", "words": "^\\*\\*?[A-Z]\\b|^### "}
+{"id": "62fbdc7c-e6c3", "file": "explorations/coordinator/FACTS.md", "version": "760bbdaaf905", "how": "read", "part": "F-565", "entries_cut": ["F-522", "F-565"]}
+{"id": "62fbdc7c-e6c3", "file": "explorations/coordinator/FACTS.md", "version": "760bbdaaf905", "how": "read", "part": "F-522"}
+{"id": "62fbdc7c-e6c3", "file": "explorations/coordinator/CLIMB-BATCH-45.md", "version": "9c5171f5c6d8", "how": "searched", "part": "1-1 9-9 52-52 54-54 60-60 79-79 84-84 97-97 108-108 114-114 118-118 136-136 162-162 173-173 185-185 195-195 224-224 248-248 271-271 297-297 320-320 345-345 365-365 391-391 416-416 441-441 466-466 491-491 517-517 537-537 557-557 577-577 600-600 627-627, filtered", "words": "filler\\|reserve"}
+{"id": "62fbdc7c-e6c3", "file": "#", "how": "read", "part": "1-8"}
+{"id": "62fbdc7c-e6c3", "file": "no-clone:", "how": "read", "part": "1-8"}
+{"id": "62fbdc7c-e6c3", "file": "the", "how": "read", "part": "1-8"}
+{"id": "62fbdc7c-e6c3", "file": "last", "how": "read", "part": "1-8"}
+{"id": "62fbdc7c-e6c3", "file": "look", "how": "read", "part": "1-8"}
+{"id": "62fbdc7c-e6c3", "file": "for", "how": "read", "part": "1-8"}
+{"id": "62fbdc7c-e6c3", "file": "his", "how": "read", "part": "1-8"}
+{"id": "62fbdc7c-e6c3", "file": "question", "how": "read", "part": "1-8"}
