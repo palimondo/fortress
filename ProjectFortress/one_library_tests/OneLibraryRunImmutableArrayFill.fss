@@ -1,9 +1,8 @@
 (* Compiled against the one library, fill on an immutable array of a static size answers the array filled (Library/FortressLibrary.fsi, trait ImmutableArray1, fill). *)
-component XXXOneLibraryRunImmutableArrayFill
+component OneLibraryRunImmutableArrayFill
 export Executable
 
 run(): () = do
-  println("REACHED")
   a = immutableArray1[\ZZ32,2\]().fill(7)
   assert(a[1], 7, "the second element of an immutable array filled with 7")
   println("PASS")

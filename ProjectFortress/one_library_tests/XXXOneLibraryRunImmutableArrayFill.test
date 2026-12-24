@@ -1,4 +1,0 @@
-# An immutable array of a static size is filled: today it dies after REACHED, since the class of the function in fill's loop is no template over the size b0 that its self's type names.
-tests=XXXOneLibraryRunImmutableArrayFill
-run
-run_out_contains=REACHED
