@@ -31,7 +31,7 @@ The passing run, `junit.sh und ... XXXAbstractFieldUndefined.test`: "File Abstra
 
 `junit.sh var2 ... VarianceTest.test`: "OK (9 tests)".
 
-A sweep of the parsed trees of all 5,309 tracked `.fss` and `.fsi` files, 5,005 of which parse outside their grammars' programs, finds no other object that leaves a field or a setter of its file's traits undefined, but for the probes of the trials and `not_working_compiler_tests/patternMatching1a.fss`, which nothing runs.
+A sweep of the syntax trees of the 5,309 tracked `.fss` and `.fsi` files, of which the plain parser takes 5,005, finds no other object that leaves a field or a setter of its file's traits undefined, but for the probes of the trials and `not_working_compiler_tests/patternMatching1a.fss`, which nothing runs.
 
 ## 2. A getter or a setter of another type than its field
 
