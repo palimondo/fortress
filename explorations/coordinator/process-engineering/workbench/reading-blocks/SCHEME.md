@@ -124,7 +124,7 @@ From the standard's general-purpose functions, in the dimension Task. **The read
 - Neighbour `accept`: "You're right" alone accepts. As soon as the speaker's own fault is named, it's a retraction, also inside an answer. A script counts it as an answer too.
 
 **decide** (ours): the speaker settles something, or takes it as settled, and nobody had put it to them.
-- "I've told the builder to drop them unless it finds a real need." (f58b80b9-c1c2). The curator: "We don't need conversation for agents yet. We can build that later." (4fdea5a2-8af2)
+- "I've told the builder to drop them unless it finds a real need." (f58b80b9-c1c2). The curator: "I decided that uh, maintaining compiler library and interpreter library is wrong." (b093c6c6-0377)
 - Neighbour `accept`: a yes or a choice among things offered isn't `decide`. The test: could one point to the words that asked for it?
 
 **The standard's full name comes from a script,** by what the point leads to. `accept` that leads to an offer is acceptOffer, to a suggestion acceptSuggest, to a request acceptRequest, to anything else agreement. In the same way `reject` becomes declineOffer, declineSuggest, declineRequest or disagreement. So the reader has two words for these eight. The standard's notes name just these two, Accept and Reject, as the terms of an older scheme for the same functions.
@@ -185,7 +185,7 @@ Extras to any act. The first two are the standard's qualifiers with its default:
 - "we should discuss first, but later, hold for now" (7ecbfcdb-e87a). The coordinator: "That comes back to you as a plan after the trace lands" (447d92ba-0258)
 - Neighbour: a `promise` with a date, where the work goes on. The test: could it have been settled now?
 
-**Two links,** each to an earlier point:
+**Two links,** each to an earlier point of either speaker:
 
 **restates** (Restatement, ISO 24617-8, table E2): the same speaker says or asks the same thing again.
 - "I was asking you earlier if everything we discussed before is already in. Did you reflect?" (16aa0675-1f08). The coordinator: "What's missing is your answer from the last message: launch it with three workers at once?" (37759c85-92b5)
@@ -194,6 +194,14 @@ Extras to any act. The first two are the standard's qualifiers with its default:
 **replaces** (a link of IBIS, by the text of 1988): from now on this holds instead of the earlier one, whoever said that.
 - "it changes item 14's default." (5e972848-106b), "The old 16-digit form goes completely" (b508899c-34d7)
 - Neighbour: `retract` says that the old one was wrong. `replaces` says that a new one stands in its place. Both can hold.
+
+### Where a name was explained
+
+Not an extra but a line of its own, with the name and the words, since most explanations are no point.
+
+**definition** (a category of Graesser and Person, "What does X mean?", used here for the text that answers it): the coordinator says in plain words what a name, a code or a figure stands for.
+- ""Closing the tower" is not a programming closure." (eb52ede7-7357), ""Distance to the goal" is that count: 93 now, zero when one library serves both worlds." (a3192848-6697)
+- Neighbour: a name that is only used, or explained by another unknown one. The test: does somebody who meets the name here for the first time know afterwards what it is?
 
 ## 6. The layers that need only the marks
 
@@ -207,26 +215,26 @@ For each `inform` and `answer` of the coordinator's that states a fact, by its o
 - **quotative**: somebody else said it: a worker, a report, a document. "by the workers' reading of 12 episodes" (745cea2f-7912), "What the brief found, in the team's own words" (bad4d41d-5760). Neighbour: a source that the speaker opened for just this claim is `direct`.
 - **inferential**: concluded from something in hand. "most of the last 14 minutes, in my view" (78b09f65-1ce5), "That's why it felt different." (da91ddf2-4c53). Neighbour: `memory`, where nothing was in hand.
 - **memory** (ours): recalled or guessed, nothing looked at. "This is from memory. I haven't looked it up." (fc125eca-f1ef), "That is my guess; I did not check it." (0f3e30b1-15e1). Neighbour: `inferential`.
-- **No value** if the words don't say. Query 15 then says so. This is the most frequent case.
+- **No value** if the words don't say. Query 15 then says just that. I expect it to be the most frequent case.
 
 ### What a question is after
 
 For each `question`, one value out of the categories of Graesser and Person. Their rule for two that fit: the more special one goes before *verification*, and one that wants a long answer before one that wants a short one.
 
 - **verification**: is it true, did it happen? Three finer values are ours, since 35 of the 112 questions of the trial fall here:
-  - *state*: how far is it? "Does it work?" (68f28ffe-4a81), "Did it land?" (e42ad6ad-76f0)
-  - *coverage*: is everything in? "Did you get all my points" (8bd0dd34-9c9b), "Did we write all the requirements down" (40c9a236-31ea)
-  - *grounds*: what does it rest on? "did you check the full history of them?" (2a0cb49d-7f23), "Where does this come from?" (9052267d-56ba)
+  - *state*: how far is it? "Does it work?" (68f28ffe-4a81), "Did it land?" (e42ad6ad-76f0). Neighbour: *coverage*, answered by holding two lists together, not by a stage of work.
+  - *coverage*: is everything in? "Did you get all my points" (8bd0dd34-9c9b), "Did we write all the requirements down" (40c9a236-31ea). Neighbour: *state*.
+  - *grounds*: what does it rest on? "did you check the full history of them?" (2a0cb49d-7f23), "Where does this come from?" (9052267d-56ba). Neighbour: *causal antecedent*, which takes the thing as true and asks how it came about.
 - **concept completion**: who, what, which, when? "What was my last direct quote" (7def39bc-e572), "What are the two measures that are currently at 0" (fca48d75-7bee). Neighbour: *definition*, where the word itself isn't clear.
-- **quantification**: how many, how long? "How long is the original?" (d9918a92-7fed), "how much overhead does the measuring machinery have?" (a5869751-2806)
-- **definition**: what does X mean? "ten-process protocol?" (c40573e4-333e), "What counting order? What artifacts?" (90a56734-8867)
+- **quantification**: how many, how long? "How long is the original?" (d9918a92-7fed), "how much overhead does the measuring machinery have?" (a5869751-2806). Neighbour: *judgmental*, where not a number but its weight is wanted.
+- **definition**: what does X mean? "ten-process protocol?" (c40573e4-333e), "What counting order? What artifacts?" (90a56734-8867). Neighbour: *concept completion*, where the word is clear and a fact is missing.
 - **comparison**: how is X like Y, or different? "So did you now tell me the same standards or different standards?" (35e663af-40fd), "Wasn't it much shorter previously?" (e0c763f4-552b). Neighbour: *verification*, where nothing is held against something else.
-- **instrumental/procedural**: how is it done? "how are you recording times?" (a5869751-2806), "How do we set up backups of these lenses and Workbench substrate, the conversation?" (fb5d5dd9-c9df)
+- **instrumental/procedural**: how is it done? "how are you recording times?" (a5869751-2806), "How do we set up backups of these lenses and Workbench substrate, the conversation?" (fb5d5dd9-c9df). Neighbour: *causal antecedent*: "because" answers that, steps answer this.
 - **causal antecedent**: what led to it? "how did they drift away from that design?" (1e37b442-9959), "What's causing the does this time?" (6e5d381f-15ab). Neighbour: *goal orientation*, which asks for the purpose.
-- **goal orientation**: what is it for? "what was the motivation there?" (e2715f24-38bd), "Why would you have to send Scout here?" (edc94f53-1885)
-- **expectational**: why didn't it happen? "Why is our ASM story not up to date?" (b03e040d-bbb5), "is something preventing you from setting the correct dates on the transcript files?" (a8ac4045-b303)
-- **causal consequence**: what follows from it? "how does that reflect on microGPT running fast?" (099dbbd1-01b5), "What does it mean for me?" (95487b84-0523)
-- **judgmental**: what do you think of it, how much does it matter? "How important was it for us to sort by date?" (e408740f-42f1), "Am I taking it too far?" (1f009bb9-f887)
+- **goal orientation**: what is it for? "what was the motivation there?" (e2715f24-38bd), "Why would you have to send Scout here?" (edc94f53-1885). Neighbour: *causal antecedent*, where nobody meant it so.
+- **expectational**: why didn't it happen? "Why is our ASM story not up to date?" (b03e040d-bbb5), "is something preventing you from setting the correct dates on the transcript files?" (a8ac4045-b303). Neighbour: *causal antecedent*, about something that did happen.
+- **causal consequence**: what follows from it? "how does that reflect on microGPT running fast?" (099dbbd1-01b5), "What does it mean for me?" (95487b84-0523). Neighbour: *judgmental*, which asks for its worth.
+- **judgmental**: what do you think of it, how much does it matter? "How important was it for us to sort by date?" (e408740f-42f1), "Am I taking it too far?" (1f009bb9-f887). Neighbour: *verification*, which a fact can settle.
 
 Beside it two yes-or-no fields. **check** (ISO Check Question): the asker believes that it's so and wants it confirmed, as in "You delegated this to worker and you'll review the diff, right?" (29abccd8-f64b) and "It starts working and you commit it later, right?" (c2622ea3-8415). And whether the question is about our way of working or about the work itself (query 7).
 
@@ -236,8 +244,8 @@ One value out of the four types of issue that IBIS names. Query 7 finds design a
 
 - **instrumental**, "Is X the appropriate means to accomplish Y in this situation?": how to do it. The files of the lenses (from b23ce94b-09fe), the filter of the conversation (from fb5d5dd9-c9df)
 - **deontic**, "Shall X become the case?": whether to have it. Whether the monitor stays (from 9ea9c86c-4a50), whether one library serves both paths (from 1e9c357c-9a08). Neighbour: *instrumental*, once it's wanted. For query 7 both are design.
-- **explanatory**, "Is X the reason for Y?": why it came about; troubleshooting and post-mortems. The test suites that ran for one letter (from 02b8669a-091e), the step that ran twice (from d1fe9426-84bb)
-- **factual**, "Is X the case?": where things stand. From 2d38e0f9-dfe3, from e78661dc-91fa. No value for a boot or a clear.
+- **explanatory**, "Is X the reason for Y?": why it came about; troubleshooting and post-mortems. The test suites that ran for one letter (from 02b8669a-091e), the step that ran twice (from d1fe9426-84bb). Neighbour: *factual*, where nothing has to be explained.
+- **factual**, "Is X the case?": where things stand. The landing and the pilots (from 2d38e0f9-dfe3), the hook and the check (from e78661dc-91fa). No value for a boot or a clear.
 
 ### Topics, closings, links over the borders of parts
 
@@ -295,7 +303,7 @@ A script gives 654 of the 797 points of one reading their new act without doubt.
 **The known trouble spots.** The counts are pairs of points that two readings of the trial marked differently.
 
 1. **Opens against takes up** (15 of 319 of the curator's). "Opens" is no value any more. The reader gives the line that a stranger would have to read first to see why this was said, "before" if it isn't in the text, or "-". Where two readers differ, the line counts, not the "-".
-2. **Rejects against takes up** (18 and 19 of 319). Nearly all were questions that find fault. The question now leads to its line, and `negative` carries the fault.
+2. **Rejects against takes up** (18 and 19 of 319). Few of these are plain refusals. Most are wishes, rules and questions that set something aside in passing, such as "The ones should sit next to the conversation, not in it." The wish now gives the act, and it leads to the same line for both readers. Whether a fault is named with it is left to `negative`. So part of the doubt stays, but there it costs query 6 a case and closes nothing.
 3. **Accepts against answers, and answers against takes up** (20 to 29, and 19 to 27, of 457 of the coordinator's). What was asked decides. After a question: `answer`. After a request: `accept` while something is still to come, `executionPositive` at the end. A script can check this.
 4. **Argument** (two readers agreed on 56 of 100). No value. The reason lies inside the words of its point and comes back with them. A reason said apart is an `inform` that leads to the thing. Whether it supports or objects (the words of IBIS) is asked in the study of deciding, over the points of an episode.
 5. **Criterion** (64 of 100). It is no act but a property of one, so now an extra with a test. The trial called it QOC's word, and that was only half true: there, criteria are the reasons that argue for or against an option. A rule such as "ask me first" isn't one.

@@ -20,7 +20,7 @@ The readers are called here by the size of their model: **small, middle, large,*
 
 Together 76,000 characters, 41 exchanges. An exchange is a message of the curator's with the coordinator's texts up to the next one.
 
-**A fourth, small sample for the rare values.** `conditional`, `deferred`, `restates`, `replaces`, `alloPositive`, `alloNegative`, `definition` and `memory` occurred one to four times in my 159 points. That's too few to judge them. A script picks 80 short passages out of the whole talk, ten for each value, by words that they tend to hold ("unless", "later", "as I said", "instead of", "that's it", "not what I meant", "from memory"). Each comes with the words that it answers. Only readings 1 and 2 mark them. Not every passage will hold the value that it was picked for, and that is part of the test.
+**A fourth, small sample for the rare values.** `conditional`, `deferred`, `restates`, `replaces`, `alloPositive`, `alloNegative`, `definition` and `memory` occurred four times at most in my 159 points. That's too few to judge them. A script picks 80 short passages out of the whole talk, ten for each value, by words that they tend to hold ("unless", "later", "as I said", "instead of", "that's it", "not what I meant", "from memory"). Each comes with the words that it answers. Only readings 1 and 2 mark them. Not every passage will hold the value that it was picked for, and that is part of the test.
 
 ## The key: about 200 known points
 
@@ -28,14 +28,14 @@ A key that one reader makes favours that reader. So it is pooled:
 
 1. All candidates go into one list without their origin: the points known by hand, mine, and all that readings 1 and 2 find.
 2. A judge, the large reader at medium, sees the text and the list. For each: is it a point, what is its act, what are its extras, what does it go back to?
-3. Where the judge differs from the two readings, or they from each other, a second judge from the middle size decides, with the scheme's text in hand. I expect that for a quarter of them.
+3. Where the judge differs from the two readings, or they from each other, a second judge from the middle size decides, with the scheme's text in hand. I expect that for a quarter of them. The first judge is of the same size as reading 2, so without this step the key would lean to that reading.
 4. What a later reading finds beyond the list is judged in the same way and added. All readings are then scored anew.
 
 For each stretch the key also holds what the queries should give at its end: what is open, taken on, said to be done or closed; which offers a yes covered; where a meaning was lost.
 
 ## The readings
 
-One question means the groups A and B of SCHEME.md, section 8, in one prompt. The tokens are new input and output, estimated from the numbers in TRIAL.md: 7,500 for the prompt of a session, and 750 for each 1,000 characters, read and answered. The last two columns are for the whole conversation, reading 1 being 1.
+One question means the groups A and B of SCHEME.md, section 8, in one prompt. The tokens are new input and output, estimated from the numbers in TRIAL.md: 7,500 for the prompt of a session (4,000 to 7,000 for the smaller pieces, with the texts before them), and 750 for each 1,000 characters, read and answered. The small reader thinks before it answers, some 2,000 tokens each time. The last two columns are for the whole conversation, reading 1 being 1.
 
 | # | Reader | Piece | Question | Tokens here | Price of the whole | About, in dollars |
 |---|---|---|---|---|---|---|
@@ -43,14 +43,14 @@ One question means the groups A and B of SCHEME.md, section 8, in one prompt. Th
 | 2 | large, low | whole stretch | one | 80,000 | 2 | 180 |
 | 3 | middle, medium | whole stretch | two: A, then B | 122,000 | 1.4 | 122 |
 | 4 | middle, medium, a second time; joined with 1 | whole stretch | one | 80,000 | 2 | 180 |
-| 5 | middle, low | one exchange | one | 220,000 | 1.5 | 134 |
+| 5 | middle, low | one exchange | one, with the list of open points | 270,000 | 1.7 | 155 |
 | 6 | middle, medium | about 8,000 characters | one | 127,000 | 1.1 | 103 |
-| 7 | small, medium | one exchange | one | 302,000 | 0.1 | 11 |
-| 8 | 7, checked by middle at medium, which also sets what each point goes back to | whole stretch | right, wrong, missing? | 81,000 | 0.8 | 69 |
-| 9 | small, medium, a second time; joined with 7 | one exchange | one | 302,000 | 0.2 | 22 |
+| 7 | small, medium | one exchange | one, without `to` | 302,000 | 0.1 | 11 |
+| 8 | 7, checked by middle at medium, which also sets `to` | whole stretch | right, wrong, missing? | 81,000 | 0.8 | 69 |
+| 9 | small, medium, a second time; joined with 7 | one exchange | as 7 | 302,000 | 0.2 | 22 |
 
 - **Joined** means: a point stands if either has it. An extra stands if both have it. Where they lead to different places, both are kept, and the place counts as unsure.
-- **Readings 5 and 7 are also the test for marking as we talk,** since an exchange is what there is to mark after a turn. They get the last six texts as ground, and a list of open points.
+- **Readings 5 and 7 are also the test for marking as we talk,** since an exchange is what there is to mark after a turn. They get the last six texts as ground. The small one isn't asked what a point goes back to: on 24 December it closed open points wrongly.
 - **Reading 9 runs only if 7 finds at least 85 of 100 points.** It is also the first to go if the tokens run short, then 6.
 - **Left out for the cap,** though the coordinator's list has them: the large reader on single exchanges (97 of 98 found today, at a price of 3.8); the middle one at high effort there (230,000 to 270,000 tokens; on large pieces high effort brought nothing); the large one as checker of 7 (twice the price of 8). They come next if 5 or 8 wins by little.
 
@@ -99,10 +99,10 @@ The proof stands before the wide reading because the three queries decide its wo
 
 | Step | What | Tokens |
 |---|---|---|
-| 0 | A worker writes the prompt and its check, the pieces by exchange, the scoring by value, and `--owed` by the new marks; tried on the invented conversation of `test_reading.py` | 300,000 |
+| 0 | A worker writes the prompt and its check, the pieces by exchange, the scoring by value, and `--owed` by the new marks; tried on the invented conversation of `test_reading.py` | 250,000 |
 | 1 | Readings 1 and 2, the small sample, the key | 390,000 |
 | 2 | Mending, once, with readings 1 and 2 again; only if a value fell under its bar | 190,000 |
-| 3 | Readings 3 to 8, side by side; the judge on new finds | 1,010,000 |
+| 3 | Readings 3 to 8, side by side; the judge on new finds | 1,060,000 |
 | 4 | What needs only the marks, by the small and the middle reader each: claims, questions, episodes, on the key's points | 100,000 |
 | 5 | The proof | 210,000 |
 | | **Planned** | **2,200,000** |
