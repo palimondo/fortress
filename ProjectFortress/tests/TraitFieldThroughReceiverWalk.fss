@@ -1,0 +1,29 @@
+component TraitFieldThroughReceiverWalk
+export Executable
+
+(* A trait's body reads and assigns a field of the trait through self; an object's body, and an object expression's in the trait's method, names its own field of that name without a receiver (basic/traits.tex, section "Method Declarations"; basic/objects.tex, section "Field Declarations"). *)
+
+trait T
+  settable v: ZZ32
+  read(): ZZ32 = self.v
+  bump(): () = do self.v += 1 end
+  copy(): T = object extends T
+      var v: ZZ32 = 20
+      twice(): ZZ32 = v + v
+      read(): ZZ32 = twice()
+    end
+end
+
+object K(var v: ZZ32) extends T
+  naked(): ZZ32 = v
+end
+
+run(): () = do
+  k = K(4)
+  k.bump()
+  assert(k.read(), 5, "a trait's field through self")
+  assert(k.naked(), 5, "an object's own field without a receiver")
+  assert(k.copy().read(), 40, "an object expression's own field without a receiver")
+end
+
+end

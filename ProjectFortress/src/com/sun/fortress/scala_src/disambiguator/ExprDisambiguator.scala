@@ -162,10 +162,12 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val provided = exprProvidedMembers(extendsClause, env)
         checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
         checkDottedBesideFunctional(old_params, decls, provided, name, name.getText)
-        // Do not extend the environment with "fields", getters, or setters in a trait.
-        // References to all three must have an explicit receiver.
+        // References to "fields", getters, and setters in a trait must have an explicit
+        // receiver: do not extend the environment with getters or setters; the fields are in
+        // it to shadow there, and traitFields refuses a reference to one.
         extendWithVars(Set(NF.makeId(span, "self")))
-        extendWithFields(joinFields(params, vars))
+        traitFields = joinFields(params, vars).toList
+        extendWithFields(traitFields.toSet)
         extendWithMethods(inheritedMs ++ fns)
         val result = STraitDecl(info,
                                 STraitTypeHeader(sparams, mods, name, where, throwsC,
@@ -174,6 +176,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                                                  walk(decls).asInstanceOf[List[Decl]]),
                                 self, excludes, comprises, ellipses)
         env = old_env
+        traitFields = Nil
         inTraitOrObject = false
         result
 
@@ -433,6 +436,12 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           }
           // Second, try to interpret it as an unqualified name.
           if (!result.isDefined) { // api.isDefined must be false
+            if (traitFields.exists(f => f.getText == name.getText &&
+                                        toSet(env.explicitVariableNames(name)).exists(_ eq f))) {
+              error("Variable " + name + " is not defined here: a trait's body names a field " +
+                    "of the trait only through a receiver, as self." + name + ".", name)
+              return vref
+            }
             (env.explicitVariableNames(name),
              env.explicitFunctionNames(name),
              env.explicitTypeConsNames(name)) match {
@@ -748,6 +757,12 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * expression within that initial-value expression, save those that its own fields declare
    * again; empty elsewhere, in an object declaration's method among them. */
   private var laterFields = Set[String]()
+
+  /* The fields of the trait declaration being walked, by identity: in its body they shadow
+   * a name of an enclosing scope (declarations.tex, "Reach and Scope of Declarations"), but a
+   * reference to one must have an explicit receiver (traits.tex, "Method Declarations"). A
+   * field of an object expression there is another declaration, named without a receiver. */
+  private var traitFields = List[Id]()
 
   /* The members of an object declaration or an object expression, each field's initial-value
    * expression walked with the field and the fields declared after it in laterFields, beside
