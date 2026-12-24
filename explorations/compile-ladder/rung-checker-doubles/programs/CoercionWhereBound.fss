@@ -1,0 +1,21 @@
+(* A coercion whose where clause bounds its own static parameter: Tag[\Octet\] is no Shape's, so its conversion to Word is to be refused. The compiled checker accepts it, and the run prints 4 and 5. *)
+component CoercionWhereBound
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+object Octet end
+object Tag[\T\](n: ZZ32) end
+
+value object Word(bits: ZZ32)
+  coerce[\U\](x: Tag[\U\]) where { U extends Shape } = Word(x.n)
+end
+
+run(): () = do
+  w: Word = Tag[\Sq\](4)
+  println(w.bits)
+  v: Word = Tag[\Octet\](5)
+  println(v.bits)
+end
+
+end
