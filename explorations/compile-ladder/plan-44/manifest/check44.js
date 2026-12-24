@@ -1,7 +1,9 @@
 // Checks the MANIFEST block that gen44.py wrote for one run of climb batch 44 in a scratch copy of the workflow script,
-// and with --write splices it into explorations/coordinator/climb-batch-workflow.js, with the batch's name in the script's
-// meta, which the list of runs shows. gen44.py asserts the record's form, lists44.py the keys, and this file what only the
-// spliced script shows: every line outside the block and the name unchanged, the script parsed as the harness parses it, the
+// and with --write splices it into explorations/coordinator/climb-batch-workflow.js, with the run's name and its line for
+// the curator in the script's meta. The app titles every run's card by the script's file name, so that line, CARD below, is
+// where the curator sees which batch runs: write it anew for each run. gen44.py asserts the record's form, lists44.py the
+// keys, and this file what only the spliced script shows: every line outside the block, the name and the line for the
+// curator unchanged, the script parsed as the harness parses it, the
 // script's own load checks passed, each rung's fields against lists44.py, the text rules of the briefs, the batch's folder
 // new, and the record, the lists and each path that a section names on disk. Then tools/workflow-scenarios.js runs on the
 // copy. Made from plan-43/manifest/check43.js.
@@ -14,6 +16,10 @@ const SRC = path.join(ROOT, 'explorations/coordinator/climb-batch-workflow.js')
 const argv = process.argv.slice(2), OPEN = argv.includes('--open')
 const RUN = argv.includes('--run') ? argv[argv.indexOf('--run') + 1] : '1'
 const BATCH = { 1: '44', 2: '44b' }[RUN]
+const CARD = {
+  1: 'Climb batch 44, run 1 of 2: caches that tell a stale entry, a faster checker, a shorter gate',
+  2: 'Climb batch 44, run 2 of 2: ten repairs, among them pairs, sizes, fields and = by exact value',
+}[RUN]
 const block = fs.readFileSync(path.join(OUT, 'manifest' + BATCH + '.js'), 'utf8')
 const orig = fs.readFileSync(SRC, 'utf8')
 let bad = 0
@@ -24,12 +30,14 @@ const bounds = (ls) => {
   return [m - 1, e]
 }
 const NAME = /^  name: 'climb-batch(-[0-9a-z]+)?',$/
+const LINE = /^  description: '[^']*',$/
 const ols = orig.split('\n'), [os, oe] = bounds(ols)
-const head = ols.slice(0, os).map(l => NAME.test(l) ? "  name: 'climb-batch-" + BATCH + "'," : l)
+const NAMED = "  name: 'climb-batch-" + BATCH + "',", TOLD = "  description: '" + CARD + "',"
+const head = ols.slice(0, os).map(l => NAME.test(l) ? NAMED : LINE.test(l) ? TOLD : l)
 const spliced = head.join('\n') + '\n' + block + ols.slice(oe).join('\n')
 const zls = spliced.split('\n'), [zs, ze] = bounds(zls)
-const rest = (ls, s, e) => JSON.stringify([ls.slice(0, s).filter(l => !NAME.test(l)), ls.slice(e)])
-say(rest(zls, zs, ze) === rest(ols, os, oe) && head.filter(l => l === "  name: 'climb-batch-" + BATCH + "',").length === 1, "the batch's name is in the script's meta, and every other line outside the block is unchanged")
+const rest = (ls, s, e) => JSON.stringify([ls.slice(0, s).filter(l => !NAME.test(l) && !LINE.test(l)), ls.slice(e)])
+say(rest(zls, zs, ze) === rest(ols, os, oe) && [NAMED, TOLD].every(x => head.filter(l => l === x).length === 1), "the run's name and its line for the curator are in the script's meta, and every other line outside the block is unchanged")
 const copy = path.join(OUT, 'wf-spliced-' + BATCH + '.js')
 fs.writeFileSync(copy, spliced)
 say(cp.spawnSync('node', ['--check', copy]).status === 0, 'node --check of the spliced script')
