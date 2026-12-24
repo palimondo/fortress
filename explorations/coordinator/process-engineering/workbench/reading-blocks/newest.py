@@ -40,7 +40,7 @@ import reader as R
 W = B.W
 FREE = 2 << 30          # bytes of memory without which no step starts
 ASKED = {'cut': I.CUT, 'extras': I.OVER + I.ASKS['extras'], 'claims': I.OVER + I.ASKS['claims'], 'again': I.AGAIN, 'topics': I.TOPICS + I.TOPICS_KNOWN}
-BARS = dict(known=0.85, uncovered=0.35, wrong=0.05, own=0.80)          # known lines on the list; words of the curator's in no point; refused lines; points of the pilot's key with a line of their own
+BARS = dict(known=0.85, uncovered=0.35, wrong=0.05, own=0.80, points=1.5)          # known lines on the list; words of the curator's in no point; refused lines; points of the pilot's key with a line of their own; points in 1,000 characters (the pilot had 3.9)
 
 
 def say(*what):
@@ -194,6 +194,8 @@ class Newest:
         if known:
             out.insert(0, 'Known to be owed: %d of %d on the list, %d closed wrongly, %d said to be done too early' % (found, len(known), len(bad), sum('WRONGLY SAID' in x for x in out)))
             bad += ['only %d of the %d known lines are on the list' % (found, len(known))] * (found < BARS['known'] * len(known))
+        else:
+            out.append('No day of the known ones is read yet')
         states = collections.Counter(s for s, _ in owed.values())
         out.append('Of %d things that can wait: %s' % (len(owed), ', '.join('%d %s' % (n, s) for s, n in states.most_common())))
         out += ['  closed: %s "%s"\n     by %s' % (i, Q.cut(M.words(M.points[i]), 120), Q.Print(M).short(by, 160)) for i, (s, by) in owed.items() if s in Q.CLOSED]          # each of them is there to be read
@@ -202,6 +204,8 @@ class Newest:
             sum_.update(self.state['contexts'].get(c['id'], {}).get('health', {}))
         if sum_['words']:
             out.append('The reading: %d messages of the curator\'s, %d without a line; %d of %d of their words in no point; %d points, %d lines refused; %d answers without their end' % tuple(sum_[k] for k in ('messages', 'unread', 'uncovered', 'words', 'points', 'wrong', 'cut_off')))
+            size = sum(c['size'] for c in contexts) / 1000
+            bad += ['only %.1f points in 1,000 characters' % (sum_['points'] / size)] * (sum_['points'] < BARS['points'] * size)
             bad += ['%d messages have no line' % sum_['unread']] * (sum_['unread'] > 0.01 * sum_['messages'])
             bad += ['%d of 100 of the curator\'s words stand in no point' % (100 * sum_['uncovered'] / sum_['words'])] * (sum_['uncovered'] > BARS['uncovered'] * sum_['words'])
             bad += ['%d lines were refused' % sum_['wrong']] * (sum_['wrong'] > BARS['wrong'] * sum_['points']) + ['%d answers were cut off' % sum_['cut_off']] * bool(sum_['cut_off'])
@@ -214,6 +218,14 @@ class Newest:
             bad += ['only %d of %d of the key\'s points have a line of their own' % (got, len(key))] * (got < BARS['own'] * len(key))
         return not bad, '\n'.join(['THE PROOF HOLDS' if not bad else 'THE PROOF FAILS: ' + '; '.join(bad)] + out)
 
+    def held(self, name):
+        """Whether the proof after a part has held. One that failed is made again, so that nobody goes past it by the same command."""
+        path = '%s/proof-%s.txt' % (self.out, name)
+        if not os.path.exists(path):
+            return False
+        with open(path) as f:
+            return f.readline().startswith('THE PROOF HOLDS')
+
     def prove(self, name, contexts, go_on):
         ok, text = self.proof(contexts)
         with open('%s/proof-%s.txt' % (self.out, name), 'w') as f:
@@ -225,9 +237,9 @@ class Newest:
     # ---- the command ----
 
     def lock(self):
-        self.held = open(self.out + '/lock', 'w')
+        self.locked = open(self.out + '/lock', 'w')
         try:
-            fcntl.flock(self.held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(self.locked, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             sys.exit('it runs already')
 
@@ -249,7 +261,7 @@ class Newest:
             if left:
                 say('part %d of %d: %s back to %s, %d characters' % (n, len(plan), part[0]['start'], part[-1]['start'], sum(c['size'] for c in part)))
                 self.part('part-%d' % n, part)
-            if left or not os.path.exists('%s/proof-part-%d.txt' % (self.out, n)):
+            if left or not self.held('part-%d' % n):
                 self.prove('part-%d' % n, [c for part in plan[:n] for c in part], go_on)
         say('all parts are read, for $%.2f. Ask them: marks.py %s --owed' % (self.spent(self.out), self.lens))
 

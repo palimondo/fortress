@@ -196,20 +196,23 @@ def newest(K, Q, R):
     run = N.Newest(a)
     run.run()
     assert [x.split(':')[0] for x in asked] == ['read', 'cut', 'extras', 'again', 'topics'] and run.proof(run.is_read(run.parts()))[0], asked
-    run.held.close()
+    run.locked.close()
     again = N.Newest(a)
     again.run()                                     # nothing is left to do
     assert len(asked) == 5, asked
-    again.held.close()
+    again.locked.close()
     yes[0] = 'accept'                               # now the curator says that the hook will do, and the list of known lines says that it won't
     a['size'] = 90000                               # the steps are done anew
     for x in os.listdir(folder + '/part-1/talk/sessions'):          # else the answer to the same question would do
         os.remove(folder + '/part-1/talk/sessions/' + x)
-    try:
-        N.Newest(dict(a, out=folder)).run()
-        assert 0, 'it went on past a proof that failed'
-    except SystemExit as stop:
-        assert 'No other part is started' in str(stop), stop
+    for _ in range(2):                              # the same command doesn't go past it either
+        run = N.Newest(dict(a, out=folder))
+        try:
+            run.run()
+            assert 0, 'it went on past a proof that failed'
+        except SystemExit as stop:
+            assert 'No other part is started' in str(stop), stop
+        run.locked.close()
     assert asked[5].startswith('read') and 'CLOSED WRONGLY' in open(folder + '/proof-part-1.txt').read(), asked
     R.Reading.turn, K.Sessions.call = was
 
