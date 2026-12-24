@@ -74,11 +74,11 @@ Readers made the other two permanent ones:
 - `--yes`: each yes of the curator, the text that it answers, and what became of each offer.
 - `--context 'WORDS'`: what a worker has to know from the talk on a matter.
 
-No reader has marked the newest talk, up to a stretch of some 38,000 characters. The last line of an answer names this talk, with the command that prints it. Read it yourself before you say what is owed or agreed.
+The newest talk has no marks yet: at most some 38,000 characters while the marking of new talk is switched on, else all since the last run. The last line of each answer of `marks.py` names this talk, with the command that prints it. Read it yourself before you say what is owed or agreed.
 
 Only two things close a line of `--owed`: the curator's own word, or a commit with the line `Closes: ID.n` in its message. `ID.n` is the point's ID, as the list prints it.
 
-`annotate/new_talk.py` has readers mark new talk, stretch by stretch, behind the backup's hook. `new_talk.py --state` tells at a glance whether it is switched on, what is read and what failed. Look at it when you look at the backup's log.
+While it is switched on, `annotate/new_talk.py` has readers mark new talk, stretch by stretch, behind the backup's hook. `new_talk.py --state` tells at a glance whether it is switched on, what is read and what failed. Look at it when you look at the backup's log.
 
 `annotate/annotate.py` has readers mark much talk at once, by hand. Each run waits for the curator's go. Before you run, change or test these programs, read `annotate/README.md`. It explains the rest.
 

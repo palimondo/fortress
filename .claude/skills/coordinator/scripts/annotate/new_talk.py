@@ -319,8 +319,8 @@ def show(a):
     s, L, left = state(), runs(), A.unread(since=a['from'])
     print('Marking new talk is %s (%s). All times are UTC; now it is %s.' % ('ON' if a['on'] else 'OFF', 'new-talk.json', short(now())))
     x = trouble(a, s, left)
-    print('ALL WELL.' if not x else 'TROUBLE: ' + '. '.join(x) + '.')
-    if s.get('running'):
+    print('TROUBLE: ' + '. '.join(x) + '.' if x else 'ALL WELL.' if a['on'] else 'New talk gets no marks while it is off.')
+    if busy(a, s):
         print('A run is at work since %s, at the step "%s": %d characters from %s on.' % (short(s['running']['since']), s.get('step', ''), s['running']['characters'], s['running']['first']))
     for part, rows, *_ in left:
         print('Not read yet: %s to %s, %d messages of the curator\'s, %d characters, %s..%s%s' % (short(max(rows[0]['ts'], part.start)), short(rows[-1]['ts']), sum(r['kind'] == 'curator' for r in rows), sum(len(r['text']) for r in rows), rows[0]['id'], rows[-1]['id'], '. A stretch is read once it has about %d.' % a['size'] if part.open else ', a part that has ended.'))
@@ -335,13 +335,18 @@ def show(a):
         print('  %s: %s; %s characters%s, $%s%s' % (short(r['started']), r['result'], r['characters'], ' of %s to %s' % (short(r['talk from']), short(r['talk to'])) if r['talk from'] else ' from %s on' % r['first'], r['dollars'], ', %s points in %s minutes' % (r['points'] or 'no', r['minutes']) if r['minutes'] else ''))
 
 
+def busy(a, s):
+    """Whether a run is at work. One that was killed leaves its note until the next look."""
+    return bool(s.get('running')) and W.seconds(now()) - W.seconds(s['running']['since']) < 60 * (a['minutes'] + 5)
+
+
 def trouble(a, s, left):
     """What somebody should look at. What is behind is reckoned from the talk and the marks, not from what the step says of itself: a step that
     never runs says nothing."""
     out = []
     if s.get('failed'):
         out.append('the last %s failed: %s. It goes on by itself%s' % ('run' if s['failed']['n'] == 1 else '%d runs' % s['failed']['n'], s['failed']['why'], ' after the first turn that ends in %d minutes or later' % (pause(s['failed']) + 1) if pause(s['failed']) > 0 else ' after the next turn'))
-    if a['on'] and not s.get('running'):
+    if a['on'] and not busy(a, s):
         for part, rows, *_ in left:
             n = sum(len(r['text']) for r in rows)
             if (n > 1.5 * a['size'] or not part.open and W.seconds(now()) - W.seconds(part.end) > 3600) and not s.get('failed'):
