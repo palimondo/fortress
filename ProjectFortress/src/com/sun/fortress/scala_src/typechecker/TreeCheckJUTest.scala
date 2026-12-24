@@ -110,10 +110,10 @@ class TreeCheckJUTest extends TestCase {
   def testACallWithoutItsDeclaration() =
     refused(Stage.CHECKED, "FnRef does not hold the declaration that was chosen for it", typ("ANY"), g(schema("Aa -> Aa"), None, None))
 
-  def testAFunctionNamedWithStaticArgumentsOfSeveralDeclarations() = {
+  def testAFunctionNamedWithStaticArgumentsThatADeclarationDoesNotTake() = {
     val arrow = schema("Aa -> Aa")
-    assertEquals(List("CHECKED CHOSEN FnRef.declaration", "CHECKED ARGUED FnRef"),
-                 told(Stage.CHECKED, typ("ANY"), g(arrow, Some(arrow), Some(arrow), typeArg(typ("Aa")))))
+    refused(Stage.CHECKED, "FnRef has static arguments that a declaration of its name does not take", typ("ANY"),
+            g(arrow, Some(arrow), Some(arrow), typeArg(typ("Aa"))))
   }
 
   def testAStaticArgumentThatTheCheckerOpened() =

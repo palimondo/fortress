@@ -65,8 +65,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         NORMAL("holds a type that is not in normal form"),
         /** The type of a value has no static parameters of its own: they have been given their arguments. */
         INSTANCE("has a type whose static arguments are not given"),
-        /** A function that is named with static arguments and not called is one declaration, whose they are. */
-        ARGUED("has static arguments that are no one declaration's"),
+        /** Each declaration of a function that is named with static arguments and not called takes as many. */
+        ARGUED("has static arguments that a declaration of its name does not take"),
         /** A type given as a static argument names nothing that the checker opened, of which there is no class. */
         CLOSED("has a static argument of which there is no class"),
         /** A call holds the declaration that the checker chose for it. */
@@ -98,12 +98,10 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         "DESUGARED GONE AsExpr", "DESUGARED FITS Block",
         // Functionals.joinInto gives the block of each arm the type of all arms together.
         "CHECKED FITS Block",
-        // Functionals.checkFunctional gives a reference that is no call the type of its declarations as they are written,
-        // a generic function's with its static parameters, and several generic functions' though it is named with static
-        // arguments. The two operators of a case are such references.
+        // Functionals.checkFunctional gives a reference that is no call the type of its declarations as they are written, a
+        // generic function's with its static parameters. The two operators of a case are such references.
         "CHECKED INSTANCE FnRef", "DESUGARED INSTANCE FnRef",
         "CHECKED INSTANCE OpRef", "DESUGARED INSTANCE OpRef",
-        "CHECKED ARGUED FnRef", "DESUGARED ARGUED FnRef",
         // CoercionOracle names a coercion by the trait that declares it, and not by its declaration.
         "CHECKED CHOSEN FnRef.declaration", "DESUGARED CHOSEN FnRef.declaration",
         // The checker reads a type variable of a trait's where clause off a value and gives it to a generic function,
@@ -892,9 +890,11 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
                 () -> given + " for " + that.getOverloadingSchema().unwrap());
     }
 
-    /* Whether a declaration takes that many static arguments: a functional method's type and a coercion's have the
-     * static parameters of the trait too, which a coercion alone is given. */
+    /* Whether a declaration, or each of several, takes that many static arguments: a functional method's type and a
+     * coercion's have the static parameters of the trait too, which a coercion alone is given. */
     private static boolean takes(Type schema, int given) {
+        if (schema instanceof IntersectionType)
+            return ((IntersectionType) schema).getElements().stream().allMatch(e -> takes(e, given));
         List<StaticParam> all = schema.getInfo().getStaticParams();
         return given == all.size() || given == all.stream().filter(p -> !p.isLifted()).count();
     }
