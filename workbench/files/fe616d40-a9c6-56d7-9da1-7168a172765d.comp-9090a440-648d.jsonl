@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "222329fac9a6"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T16:29Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "725186bf8d90"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T16:32Z"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": null, "how": "program"}
 {"id": "f7f68d4c-588d", "timestamp": "2026-12-24T15:24:42.134Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "loaded"}
@@ -136,3 +136,10 @@
 {"id": "9ece9d45-222a", "timestamp": "2026-12-24T16:14:23.567Z", "file": null, "how": "program"}
 {"id": "6fabf0a5-f3ec", "timestamp": "2026-12-24T16:15:54.359Z", "file": null, "how": "program"}
 {"id": "dd80d052-55a0", "timestamp": "2026-12-24T16:17:44.865Z", "file": null, "how": "program"}
+{"id": "dcebad10-473f", "timestamp": "2026-12-24T16:30:23.316Z", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "617fa895dfb8", "at": "origin/probe/session", "how": "read", "part": "part"}
+{"id": "dcebad10-473f", "timestamp": "2026-12-24T16:30:23.316Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/notes.md", "how": "read", "part": "last 30, filtered"}
+{"id": "dcebad10-473f", "timestamp": "2026-12-24T16:30:23.316Z", "file": "explorations/coordinator/BOOT.md", "version": "2d167c645afa", "how": "read", "part": "last 1200 bytes"}
+{"id": "dcebad10-473f", "timestamp": "2026-12-24T16:30:23.316Z", "file": null, "how": "program"}
+{"id": "773338c5-e8f9", "timestamp": "2026-12-24T16:31:13.064Z", "file": null, "how": "program"}
+{"id": "2dd71d8e-877a", "timestamp": "2026-12-24T16:31:47.433Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 2"}
+{"id": "2dd71d8e-877a", "timestamp": "2026-12-24T16:31:47.433Z", "file": null, "how": "program"}
