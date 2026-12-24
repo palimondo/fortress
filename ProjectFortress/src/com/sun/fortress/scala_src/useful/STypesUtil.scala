@@ -503,6 +503,35 @@ object STypesUtil {
     toOption(typ.getInfo.getWhereClause)
 
   /**
+   * The where clause that holds inside the function's declaration: its own,
+   * and for a coercion that the desugarer lifted out of its trait or object
+   * (CoercionLifter), which keeps the coercion's own clause alone, that of
+   * the type too, as inside the type's methods: the type is well formed
+   * wherever the coercion applies to it. The lifted coercion returns the
+   * type's self type. Whether the coercion applies is decided by its own
+   * clause alone (CoercionOracle.whereHolds): the type's holds, or is left to
+   * the instance, where the type is used.
+   */
+  def whereInside(f: FnDecl)(implicit analyzer: TypeAnalyzer): Option[WhereClause] = {
+    val own = toOption(f.getHeader.getWhereClause)
+    val owner =
+      if (!NU.isLiftedCoercion(f)) None
+      else (toOption(f.getHeader.getReturnType) match {
+        case Some(STraitSelfType(_, t: TraitType, _)) => Some(t.getName)
+        case Some(t: TraitType) => Some(t.getName)
+        case _ => None
+      }).flatMap(name => toOption(analyzer.traits.typeCons(name))).flatMap {
+        case ti: TraitIndex => toOption(NU.getWhereClause(ti.ast))
+        case _ => None
+      }
+    (own, owner) match {
+      case (Some(SWhereClause(info, bs, cs)), Some(SWhereClause(_, obs, ocs))) =>
+        Some(SWhereClause(info, bs ++ obs, cs ++ ocs))
+      case _ => own.orElse(owner)
+    }
+  }
+
+  /**
    * Whether the overloading is an object's constructor, whose arrow carries
    * the object's where clause (STypeEnv): its unambiguous name is the
    * object's, with its api where it is imported; that of a function or a
