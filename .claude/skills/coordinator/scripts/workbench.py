@@ -646,9 +646,12 @@ def locate(what, base=None):
                         found.append(read_context(p))
                         break
     if not base:
-        if here and stored(here):
-            found = [c for c in found if c[0]['id'] not in {x[0]['id'] for x in load('now', 'now', before=True)}] + load('now', 'now', before=True)
-        elif not here or not found:
+        files = stored(here) if here else []
+        growing = {os.path.basename(p).split('.')[2] for p in {os.path.basename(p).split('.')[1]: p for p in files}.values()}
+        if files and (not found or any(c[0]['id'] in growing for c in found)):       # what a finished context holds needs no raw record
+            new = load('now', 'now', before=True)
+            found = [c for c in found if c[0]['id'] not in {x[0]['id'] for x in new}] + new
+        elif not files:
             t = next((r['timestamp'][:19] for _, _, r in records_from(what)), None)
             found = load(t, t, base=base, before=True) if t else []
     hits = [(c, r) for c in found for r in c if r['id'].startswith(head_) and (r['id'].endswith('.' + n) if n else True) and r['kind'] not in ('answer', 'given')]
@@ -1463,7 +1466,7 @@ def show(p, o, command, base):
         found, rows = [c], [r for r in c if r['kind'] not in ROWS]
         row, end = (next((r for r in rows if r['id'] == x.get('block', x['id']) and r['kind'] == ('work' if x['kind'] == 'call' else x['kind'])), None) for x in (row, end[1]))
         hits = rows if row['kind'] == 'context' and not last else rows[rows.index(row):rows.index(end) + 1]
-        a, b = c[0]['ts'][:19], max(map(clock, c))[:19]
+        a, b = min(r['ts'] for r in c)[:19], max(map(clock, c))[:19]        # a message can have been sent before its context opened
     else:
         if len(o.what) > 2:
             p.error('give FROM and TO, no more')
