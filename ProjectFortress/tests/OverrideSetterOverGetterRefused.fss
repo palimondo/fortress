@@ -1,0 +1,16 @@
+component OverrideSetterOverGetterRefused
+export Executable
+
+(* Object O inherits a getter v and no setter of the name, so its override setter v(x: Any) overrides nothing, which is a static error: a setter does not override a getter, though a getter's argument () lies below Any (basic/traits.tex, section "Method Declarations"). *)
+
+trait T
+  getter v(): Any = 8
+end
+
+object O extends T
+  override setter v(x: Any): () = ()
+end
+
+run(): () = println("refused at load")
+
+end

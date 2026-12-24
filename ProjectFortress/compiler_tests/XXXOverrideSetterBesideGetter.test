@@ -1,4 +1,0 @@
-# The checker takes an override of a setter at a parameter of type Any for one of the inherited getter of its name too, and refuses its return type.
-tests=XXXOverrideSetterBesideGetter
-compile
-compile_err_contains=return type of the declaration it overrides T->ZZ32

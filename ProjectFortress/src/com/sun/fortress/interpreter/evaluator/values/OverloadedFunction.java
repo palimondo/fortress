@@ -4009,7 +4009,8 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * them is an own generic and exactly one declared domain lies inside the
      * other, the inner one; otherwise the instance with the more specific
      * domain, as for two plain declarations, each domain read at the call
-     * (atCall).
+     * (atCall).  Without arguments, a field's getter to a setter of its name
+     * whose parameter type holds () (Constructor.setterBesideGetter).
      */
     private boolean moreSpecificDeclaration(SingleFcn f, SingleFcn inf, SingleFcn g, SingleFcn ing, int n) {
         if (ownGeneric(f) || ownGeneric(g)) {
@@ -4018,6 +4019,10 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
             if (fg != gf) return fg;
         }
         boolean receivers = plainDottedMethod(f) && plainDottedMethod(g);
+        if (receivers && n == 0) {
+            if (Constructor.setterBesideGetter((MethodClosure) g, (MethodClosure) f)) return true;
+            if (Constructor.setterBesideGetter((MethodClosure) f, (MethodClosure) g)) return false;
+        }
         return FTypeTuple.moreSpecificThan(atCall(f, inf, n, receivers), atCall(g, ing, n, receivers));
     }
 

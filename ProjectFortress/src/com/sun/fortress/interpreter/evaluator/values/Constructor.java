@@ -973,21 +973,24 @@ public class Constructor extends NonPrimitive {
             for (int k = 0; holds && k < n; k++) holds = below.get(k).subtypeOf(at.get(k));
             if (holds) continue;
             if (at != null || !Overload.MethodOverload.dotted(m) || dov.size() != 1 ||
-                dm.isEmpty() && setterBesideGetter(o, m) ||
+                setterBesideGetter(o, m) ||
                 !FTypeTuple.make(below).subtypeOf(dov.get(0))) return false;
         }
         return true;
     }
 
     /**
-     * o, of one parameter, may be a setter and m, of none, the getter of its
-     * name, which a setter does not override.  The desugarer makes both
-     * methods, so walk tells them by what they answer: a setter (), and a
-     * getter the field's value (Specification/basic/traits.tex, section
-     * "Method Declarations").  An o that writes no return type may be one.
+     * o, of one parameter, no varargs one, may be a setter and m, of none,
+     * the getter of its name, which a setter does not override and a field
+     * access runs.  The desugarer makes both methods, so walk tells them by
+     * what they answer: a setter (), and a getter the field's value
+     * (Specification/basic/traits.tex, section "Method Declarations").  An o
+     * that writes no return type may be one.
      */
-    private static boolean setterBesideGetter(MethodClosure o, MethodClosure m) {
-        return (o.getRange() == FTypeVoid.ONLY || !OverloadedFunction.writesReturnType(o)) &&
+    static boolean setterBesideGetter(MethodClosure o, MethodClosure m) {
+        List<FType> d = o.getNormalizedDomain();
+        return m.getNormalizedDomain().isEmpty() && d.size() == 1 && !OverloadedFunction.hasRest(d) &&
+               (o.getRange() == FTypeVoid.ONLY || !OverloadedFunction.writesReturnType(o)) &&
                m.getRange() != FTypeVoid.ONLY;
     }
 
