@@ -4,5 +4,6 @@
 R-1264	^HIDDEN 
 # Two methods of one name whose bounds alone differ: one name for both finders.
 R-1389	^CLASH XXXWhereBoundMethodOverloadCompiled\$Q h☝
+R-1389	^(CLASH|OTHER|MISSING) GenericMethodAtTraitParameter\$(G⟦E⟧|R) ((class|object|interface) )?h☝
 # A varargs method, which the code generator refuses.
 refused	^NOPLAN (XXXVarargsMethodCodeGeneration\$T|VarargsMethodLowerTraitAtNoArgument\$[OP]|VarianceVarargsMethod\$Single⟦T⟧) 

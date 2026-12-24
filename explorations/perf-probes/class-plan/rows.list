@@ -15,6 +15,7 @@ ProjectFortress/compiler_tests/OverrideOverStaticParameterCompiled.fss          
 ProjectFortress/compiler_tests/OverrideGenericMethodCompiled.fss                # R-1230
 ProjectFortress/compiler_tests/InheritedGenericBesidePlainMethod.fss            # R-1354
 ProjectFortress/compiler_tests/XXXWhereBoundMethodOverloadCompiled.fss          # R-1389
+explorations/perf-probes/class-plan/programs/GenericMethodAtTraitParameter.fss  # R-1389, a second shape
 ProjectFortress/compiler_tests/XXXOprParamTwoObjectsOneInstance.fss             # R-1486
 ProjectFortress/compiler_tests/XXXOprParamThroughSubtrait.fss                   # R-1486
 explorations/compile-ladder/fix-deterministic-compile/probes/OrphanDiamondB.fss # R-1486
