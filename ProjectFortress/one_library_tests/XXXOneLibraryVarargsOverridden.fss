@@ -1,0 +1,33 @@
+(* An override whose one parameter has the type Any over a varargs method runs at a call through the trait with the call's arguments as one value, and a varargs override over a method of two parameters with them as its varargs parameter (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, sections "Applicability to Dotted Method Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXOneLibraryVarargsOverridden
+export Executable
+
+trait T
+  any(xs: ZZ32...): String = "T"
+  same(a: ZZ32, xs: ZZ32...): String = "T"
+  each(a: ZZ32, b: ZZ32): String = "T"
+end
+
+shown(x: Any): String = typecase x of
+    a: ZZ32 => "one"
+    p: (ZZ32, ZZ32) => "two"
+    else => "other"
+  end
+
+object O extends T
+  override any(x: Any): String = shown(x)
+  override same(a: Any, xs: ZZ32...): String = "same " || |xs|
+  override each(xs: Any...): String = "each " || |xs|
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    t: T = O
+    assert(t.any(n), "one", "a varargs method overridden at Any, one argument")
+    assert(t.any(n, n), "two", "and two")
+    assert(t.same(n, n, n), "same 2", "a varargs method overridden with the same varargs parameter")
+    assert(t.each(n, n), "each 2", "a method of two parameters overridden by a varargs one")
+    println("PASS")
+  end
+
+end

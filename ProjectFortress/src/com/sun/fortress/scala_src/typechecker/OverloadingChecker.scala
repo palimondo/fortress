@@ -965,7 +965,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                            var index = 1
                            for ( first <- signatures ) {
                                signatures.slice(index, signatures.length).foreach(second => {
-                                       val (f1, s1, thirds, returnAtOne) = atOneParameter(first, second, signatures, isMethod)
+                                       val (f1, s1, thirds, returnAtOne) =
+                                         if (varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second, signatures, false)
+                                         else atOneParameter(first, second, signatures, isMethod)
                                        val a1 = validOverloading(f1, s1, thirds, isMethod, oracle)
                                       /* if (false) {
                                            val a2 = validOverloading(first, second, signatures, isMethod, oracle)
@@ -1037,6 +1039,27 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                returnTypeCheck(name, ga, fa, oracle)
                              }
                            }
+                           // A dotted method whose one parameter takes a call's arguments as one
+                           // tuple (takesOneTuple) meets a varargs one at every number of arguments
+                           // that the varargs one takes, so the pair is read at each of those numbers
+                           // but one, which the loop above reads, its expansion there as one tuple
+                           // (atOneParameter). The first number that refuses the pair reports it.
+                           if (isMethod)
+                             for ((a, i) <- signatures.zipWithIndex; b <- signatures.drop(i + 1);
+                                  da = varargsArity(a, isMethod); db = varargsArity(b, isMethod); if (da > 0) != (db > 0);
+                                  (v, d, p) = if (da > 0) (a, da, b) else (b, db, a);
+                                  if p._2.isEmpty && takesOneTuple(p))
+                               (d - 1 to past).filter(_ != arityOf(p._1)).flatMap(readAt(v, d, _)).exists(va => {
+                                 val before = errors
+                                 val (f1, s1, thirds, returnAtOne) = atOneParameter(va, p, signatures, isMethod)
+                                 if (!validOverloading(f1, s1, thirds, isMethod, oracle))
+                                   invalidOverloadingError(containingKindAndName, name, va._1, p._1)
+                                 else if (returnAtOne) {
+                                   returnTypeCheck(name, f1, s1, oracle)
+                                   returnTypeCheck(name, s1, f1, oracle)
+                                 }
+                                 !(errors eq before)
+                               })
     }
 
     /* The number of elements of a signature's domain: of a tuple, its elements; of any other
@@ -1146,8 +1169,8 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
      * beside a type parameter's type it reads the written pair. The third element is what the
      * Meet Rule offers for the pair: where the pair is grouped, the declarations at the other's
      * number of parameters (declarationsAt), grouped as it is, so that one that declares the
-     * meet is found; else the signatures. A varargs declaration is read at its expansions
-     * instead (the loop over them in checkOverloading). */
+     * meet is found; else the signatures. Neither is a varargs declaration's signature: such a
+     * declaration is given at an expansion of it (the last loop of checkOverloading). */
     private def atOneParameter(first: (ArrowType,Option[Int],Option[JavaFunctional]),
                                second: (ArrowType,Option[Int],Option[JavaFunctional]),
                                signatures: List[(ArrowType,Option[Int],Option[JavaFunctional])],
@@ -1156,11 +1179,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
                                  (ArrowType,Option[Int],Option[JavaFunctional]),
                                  List[(ArrowType,Option[Int],Option[JavaFunctional])],
                                  Boolean) = {
-      def lone(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
-        case STupleType(_, List(_, _: VarType), None, Nil) => true
-        case STupleType(_, List(_, _: AnyType), None, Nil) => true
-        case _ => false
-      }
       def loneAny(s: (ArrowType,Option[Int],Option[JavaFunctional])) = s._1.getDomain match {
         case STupleType(_, List(_, _: AnyType), None, Nil) => true
         case _ => false
@@ -1187,11 +1205,18 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       def thirdsFor(other: (ArrowType,Option[Int],Option[JavaFunctional])) =
         if (grouped(other._1).isEmpty) signatures
         else declarationsAt(signatures, arityOf(other._1), isMethod).map(atOne)
-      if (!isMethod || first._2.isDefined || second._2.isDefined ||
-          varargsArity(first, isMethod) > 0 || varargsArity(second, isMethod) > 0) (first, second, signatures, false)
-      else if (lone(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
-      else if (lone(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
+      if (!isMethod || first._2.isDefined || second._2.isDefined) (first, second, signatures, false)
+      else if (takesOneTuple(first)) (first, atOne(second), thirdsFor(second), loneAny(first))
+      else if (takesOneTuple(second)) (atOne(first), second, thirdsFor(first), loneAny(second))
       else (first, second, signatures, false)
+    }
+
+    /* A dotted method, its receiver the first element of its domain, whose one parameter's type,
+     * a type parameter or Any, may be or holds the tuple that a dotted call passes. */
+    private def takesOneTuple(s: (ArrowType,Option[Int],Option[JavaFunctional])): Boolean = s._1.getDomain match {
+      case STupleType(_, List(_, _: VarType), None, Nil) => true
+      case STupleType(_, List(_, _: AnyType), None, Nil) => true
+      case _ => false
     }
 
     /* A pair's validity depends on its two signatures as instantiated where it is checked,

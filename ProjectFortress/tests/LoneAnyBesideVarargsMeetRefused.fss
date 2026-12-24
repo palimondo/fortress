@@ -1,0 +1,19 @@
+component LoneAnyBesideVarargsMeetRefused
+export Executable
+
+(* Object O inherits m(x: Any), which takes a dotted call's arguments as one tuple, and m(xs: ZZ32...), from two traits, so both apply to O.m(n, n), and of O's own methods m() lies below both at no argument, and m(x: ZZ32, ys: String...) at one alone: the Meet Rule refuses the two (basic/overloading.tex, sections "Applicability to Dotted Method Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"; advanced/overloading.tex, section "Meet Rule"). *)
+
+trait AtAny
+  m(x: Any): String = "AtAny"
+end
+trait AtEachCount
+  m(xs: ZZ32...): String = "AtEachCount"
+end
+object O extends { AtAny, AtEachCount }
+  m(): String = "O.m()"
+  m(x: ZZ32, ys: String...): String = "O.m(x, ys...)"
+end
+
+run(): () = println("refused at load")
+
+end

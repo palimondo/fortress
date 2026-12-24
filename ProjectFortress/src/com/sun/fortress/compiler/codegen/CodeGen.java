@@ -979,6 +979,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 tupleElementsBridge(from_name, from_sig,
                         (TupleType) ((TupleType) fromParamType).getElements().get(0),
                         receiverClass, mname, isObject ? INVOKEVIRTUAL : INVOKEINTERFACE, to_sig);
+            else if (narrowing && selfIndex == Naming.NO_SELF && to_params.size() == 1 &&
+                     fromParamType instanceof TupleType && !takesTupleBoxed(fromParamType) &&
+                     !(toParamType instanceof TupleType))
+                /* An override whose one parameter's type, as Any, holds the tuple of the
+                 * overridden method's parameters: the body takes that tuple as one value. */
+                tupleMakingBridge(from_name, from_sig, (TupleType) fromParamType,
+                        receiverClass, mname, isObject ? INVOKEVIRTUAL : INVOKEINTERFACE, to_sig);
             else
                 InstantiatingClassloader.forwardingMethod(cw, from_name, ACC_PUBLIC, 0,
                     receiverClass, mname, narrowing ? (isObject ? INVOKEVIRTUAL : INVOKEINTERFACE ): INVOKESTATIC,
@@ -1055,6 +1062,33 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String returned = Naming.sigRet(thisSig);
         if (!returned.equals(Naming.sigRet(fwdSig)) ||
             returned.startsWith(Naming.TUPLE_OX) || returned.startsWith(Naming.ARROW_OX))
+            InstantiatingClassloader.generalizedCastTo(bmv, returned);
+        bmv.visitInsn(ARETURN);
+        bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
+        bmv.visitEnd();
+    }
+
+    /*
+     * The other way: an instance method thisName, of the signature thisSig whose parameters are
+     * the elements of a tuple of the type tuple, or none where tuple is the void type, that
+     * makes the tuple, calls fwdName of fwdClass on self with it as one value, and answers its
+     * result.
+     */
+    private void tupleMakingBridge(String thisName, String thisSig, TupleType tuple,
+                                   String fwdClass, String fwdName, int fwdOp, String fwdSig) {
+        MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, thisName, thisSig, null, null);
+        bmv.visitCode();
+        bmv.visitVarInsn(ALOAD, 0);
+        if (NodeUtil.isVoidType(tuple))
+            pushVoid(bmv);
+        else {
+            for (int i = 1; i <= Flatten.parameterCount(thisSig); i++)
+                bmv.visitVarInsn(ALOAD, i);
+            makeTupleOfSpecifiedType(bmv, tuple);
+        }
+        bmv.visitMethodInsn(fwdOp, fwdClass, fwdName, fwdSig);
+        String returned = Naming.sigRet(thisSig);
+        if (!returned.equals(Naming.sigRet(fwdSig)))
             InstantiatingClassloader.generalizedCastTo(bmv, returned);
         bmv.visitInsn(ARETURN);
         bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
@@ -1338,20 +1372,40 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * Stops where the bridge from the declaration p, at its instance inst, to the declaration
      * o that overrides it cannot be compiled yet: where either has static parameters of its
-     * own, as a generic method is compiled to a closure finder; or where the current trait or
-     * object has static parameters and the parameter types of p or o name a static parameter,
-     * since at an instance that makes the two parameter types equal the class would hold the
-     * bridge and the override under one signature.
+     * own, as a generic method is compiled to a closure finder; where either has a varargs
+     * parameter, one JVM parameter that holds the array of its arguments, and the other not
+     * the same (sameVarargs), since the bridge hands each JVM parameter on as it is; or where
+     * the current trait or object has static parameters and the parameter types of p or o
+     * name a static parameter, since at an instance that makes the two parameter types equal
+     * the class would hold the bridge and the override under one signature.
      */
     private void checkOverrideCompilable(Functional p, StaticTypeReplacer inst, Functional o,
                                          OverloadingOracle oa) {
         if (!p.staticParameters().isEmpty() || !o.staticParameters().isEmpty())
             throw sayWhat(o.name(), "Can't compile an override of or by a method with static parameters of its own yet.");
+        if (!sameVarargs(p, inst, o))
+            throw sayWhat(o.name(), "Can't compile an override of or by a varargs method yet, " +
+                          "where the two do not have the same varargs parameter.");
         if (!currentTraitObjectDecl.getHeader().getStaticParams().isEmpty() &&
             (mentionsTypeVariable(inst.replaceInEverything(oa.getNoSelfDomainType(p))) ||
              mentionsTypeVariable(oa.getNoSelfDomainType(o))))
             throw sayWhat(o.name(), "Can't compile an override in a trait or object with static parameters, " +
                           "where its parameter types or the overridden declaration's name a static parameter, yet.");
+    }
+
+    /*
+     * Neither p, at its instance inst, nor o has a varargs parameter, or both have as many
+     * parameters and their varargs parameters one type.
+     */
+    private boolean sameVarargs(Functional p, StaticTypeReplacer inst, Functional o) {
+        List<Param> ps = p.parameters();
+        List<Param> os = o.parameters();
+        boolean pv = !ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1));
+        boolean ov = !os.isEmpty() && NodeUtil.isVarargsParam(os.get(os.size() - 1));
+        if (!pv && !ov) return true;
+        return pv && ov && ps.size() == os.size() &&
+            typeAnalyzer.equiv(inst.replaceIn(ps.get(ps.size() - 1).getVarargsType().unwrap()),
+                               os.get(os.size() - 1).getVarargsType().unwrap());
     }
 
     /*
@@ -1605,16 +1659,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     abstractMethod(elementsSig, mname);
                     continue;
                 }
-                MethodVisitor bmv = cw.visitMethod(ACC_PUBLIC, mname, elementsSig, null, null);
-                bmv.visitCode();
-                bmv.visitVarInsn(ALOAD, 0);
-                for (int i = 1; i <= Flatten.parameterCount(elementsSig); i++)
-                    bmv.visitVarInsn(ALOAD, i);
-                makeTupleOfSpecifiedType(bmv, tuple);
-                bmv.visitMethodInsn(op, receiverClass, mname, boxedSig);
-                bmv.visitInsn(ARETURN);
-                bmv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
-                bmv.visitEnd();
+                tupleMakingBridge(mname, elementsSig, tuple, receiverClass, mname, op, boxedSig);
             }
         }
         cw.endBridges();
@@ -8458,7 +8503,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     private void pushVoid() {
-        mv.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressVoid, NamingCzar.make,
+        pushVoid(mv);
+    }
+
+    /* The same, in the method that m writes. */
+    private static void pushVoid(MethodVisitor m) {
+        m.visitMethodInsn(INVOKESTATIC, NamingCzar.internalFortressVoid, NamingCzar.make,
                            Naming.makeMethodDesc("", NamingCzar.descFortressVoid));
     }
 

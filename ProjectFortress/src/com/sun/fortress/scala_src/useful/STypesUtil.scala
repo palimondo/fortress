@@ -2066,7 +2066,8 @@ object STypesUtil {
   /**
    * providedMethods, and beside it each declaration o of a type the walk reaches that keeps
    * that type from inheriting a declaration p, as (name, o, p, equal): equal when their
-   * parameter types are the same, else o has the modifier override and p's are below o's.
+   * parameter types are the same, else o has the modifier override and p's are below o's,
+   * and o is no setter beside a getter p.
    * What a type inherits through a conditional extends entry is read under the entry's
    * conditions, where they bound a static parameter of tt. self is tt's index where the
    * trait table does not know tt, as for an object expression (IndexBuilder.buildObjectExprIndex).
@@ -2085,14 +2086,22 @@ object STypesUtil {
     def selfAt(f: Functional): Int = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
     def indexOf(n: Id): Option[TypeConsIndex] =
       if (self.isDefined && key(n) == key(tt.getName)) self else toOption(analyzer.traits.typeCons(n))
+    // o, of one parameter, is a setter and p, of none, the getter of its name, which a setter does
+    // not override (traits.tex, "Method Declarations"). The desugarer makes both declared methods,
+    // which what they answer tells apart, as under walk (Constructor.setterBesideGetter): a setter
+    // (), and a getter its field's value.
+    def answersVoid(f: Functional) = toOption(f.getReturnType).exists(NU.isVoidType(_))
+    def setterBesideGetter(o: Functional, p: Functional): Boolean =
+      p.parameters.isEmpty && o.parameters.size == 1 &&
+      (o.isInstanceOf[FieldSetterMethod] || (answersVoid(o) && !answersVoid(p)))
     // o, declared by a type, keeps that type from inheriting p, read by a: Some(equal), or None
     def excludes(o: D, p: D, a: TypeSchemaAnalyzer): Option[Boolean] =
       if (o._1.isInstanceOf[FunctionalMethod] != p._1.isInstanceOf[FunctionalMethod] ||
-          selfAt(o._1) != selfAt(p._1)) None
+          selfAt(o._1) != selfAt(p._1) || !takesAsMany(o._1, p._1)) None
       else (paramsOf(o), paramsOf(p)) match {
         case (Some(od), Some(pd)) =>
           if (a.equivalentED(pd, od)) Some(true)
-          else if (o._1.mods.isOverride && a.subtypeED(pd, od)) Some(false)
+          else if (o._1.mods.isOverride && a.subtypeED(pd, od) && !setterBesideGetter(o._1, p._1)) Some(false)
           else None
         case _ => None }
     // each extends entry's type, and whether the entry is a conditional extension
@@ -2154,6 +2163,20 @@ object STypesUtil {
   }
 
   /**
+   * Of two methods of one kind, o takes each number of arguments that p takes. A dotted call
+   * passes its arguments as one tuple, which one parameter of o may hold. A functional method's
+   * parameter type holds self in its place (overloading.tex, "Applicability to Named Functional
+   * Calls"), so the types without self compare only where the parameters are as many: x: Any
+   * beside self holds no tuple of a: ZZ32, b: ZZ32. A varargs parameter stands for any number.
+   */
+  private def takesAsMany(o: Functional, p: Functional): Boolean = {
+    def varargs(f: Functional) = !f.parameters.isEmpty && NU.isVarargsParam(f.parameters.get(f.parameters.size - 1))
+    if (!o.isInstanceOf[FunctionalMethod]) true
+    else if (varargs(o)) p.parameters.size - (if (varargs(p)) 1 else 0) >= o.parameters.size - 1
+    else !varargs(p) && o.parameters.size == p.parameters.size
+  }
+
+  /**
    * The method declarations of the trait or object tt and of the types that it extends
    * (allMethods), without each declaration that another replaces: one of the same name
    * and kind, with self at the same position, declared by a type strictly below the
@@ -2178,7 +2201,7 @@ object STypesUtil {
     def replaces(o: D, p: D): Boolean =
       !(o._1 eq p._1) &&
       o._1.isInstanceOf[FunctionalMethod] == p._1.isInstanceOf[FunctionalMethod] &&
-      selfAt(o._1) == selfAt(p._1) &&
+      selfAt(o._1) == selfAt(p._1) && takesAsMany(o._1, p._1) &&
       analyzer.lteq(o._3, p._3) && !analyzer.lteq(p._3, o._3) &&
       ((paramsWithoutSelfApart(o._1, o._2, taken), paramsWithoutSelfApart(p._1, p._2, taken)) match {
         case (Some(od), Some(pd)) => tsa.equivalentED(pd, od)

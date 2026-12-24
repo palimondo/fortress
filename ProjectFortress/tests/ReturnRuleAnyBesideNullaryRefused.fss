@@ -1,4 +1,4 @@
-component XXXReturnRuleAnyBesideNullaryRefusedWalk
+component ReturnRuleAnyBesideNullaryRefused
 export Executable
 
 (* f(): ZZ32 is more specific than f(x: Any): String, since a call's argument () lies below Any, and ZZ32 is not below String, so the Subtype Rule refuses the pair at load (advanced/overloading.tex, section "Subtype Rule"). *)

@@ -1,0 +1,2 @@
+# An override of a setter over an inherited getter alone overrides nothing, and is refused at load, by walk and by the checker.
+load_exception_contains=has the modifier override and does not override any inherited declaration

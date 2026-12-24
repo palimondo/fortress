@@ -1,0 +1,10 @@
+component VarargsOverridesPlain
+export Executable
+trait T
+  k(a: ZZ32, b: ZZ32): String = "T"
+end
+object O extends T
+  override k(a: Any, xs: Any...): String = "O" |xs|
+end
+run(): () = do n: ZZ32 = 3; t: T = O; println("REACHED"); println(t.k(n, n)) end
+end

@@ -1,0 +1,18 @@
+(* f(x: Any) takes a call's arguments as one tuple beside f(xs: ZZ32...), which is the more specific at each number of arguments, so it runs wherever each argument is a ZZ32. *)
+component LoneAnyBesideVarargsChoice
+export Executable
+
+f(x: Any): String = "Any"
+f(xs: ZZ32...): String = "ZZ32..."
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(f(), "ZZ32...", "f()")
+    assert(f(n), "ZZ32...", "f(n)")
+    assert(f(n, n), "ZZ32...", "f(n, n)")
+    assert(f("a"), "Any", "f(a string)")
+    assert(f("a", n), "Any", "f(a string, n)")
+    println("PASS")
+  end
+
+end

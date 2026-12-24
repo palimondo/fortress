@@ -1,0 +1,14 @@
+component XXXVarargsExpansionTakesPair
+export Executable
+
+(* f(x: Any, ys: ZZ32...) at no varargs argument is f(x: Any), which takes f("a", "b") as one pair, and a varargs declaration is applicable where any one of its expansions is (basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+
+plain(x: Any): String = "plain(x)"
+f(x: Any, ys: ZZ32...): String = "f(x, ys...)"
+
+run(): () = do
+    assert(plain("a", "b"), "plain(x)", "a pair at the one parameter of plain(x: Any)")
+    assert(f("a", "b"), "f(x, ys...)", "a pair at x of f(x: Any, ys: ZZ32...), no argument left for ys")
+  end
+
+end

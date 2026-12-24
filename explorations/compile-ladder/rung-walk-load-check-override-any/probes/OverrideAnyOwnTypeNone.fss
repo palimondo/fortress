@@ -1,0 +1,21 @@
+(* A call of no arguments at the object's own type runs its override at Any over a method of no parameters, with () as the value. *)
+component OverrideAnyOwnTypeNone
+export Executable
+
+trait T
+  m(): String = "T"
+end
+
+object O extends T
+  override m(x: Any): String = typecase x of
+      v: () => "O none"
+      else => "O other"
+    end
+end
+
+run(): () = do
+    assert(O.m(), "O none", "O.m()")
+    println("PASS")
+  end
+
+end

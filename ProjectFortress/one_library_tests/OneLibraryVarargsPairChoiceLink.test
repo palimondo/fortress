@@ -1,0 +1,3 @@
+# The program of XXXOneLibraryVarargsPairChoice links clean, though its call of three arguments runs the less specific function.
+tests=XXXOneLibraryVarargsPairChoice
+link

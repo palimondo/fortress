@@ -1,4 +1,4 @@
-component XXXReturnRuleDottedAnyBesideVarargsRefused
+component ReturnRuleDottedAnyBesideVarargsRefused
 export Executable
 
 (* In object O, m(a: ZZ32, b: ZZ32, xs: ZZ32...): ZZ32 is at two arguments more specific than m(x: Any): String, since a dotted call's argument (ZZ32, ZZ32) lies below Any, and ZZ32 is not below String, so the Subtype Rule refuses the pair at load (advanced/overloading.tex, section "Subtype Rule"; basic/overloading.tex, sections "Applicability to Dotted Method Calls" and "Applicability for Functionals with Varargs and Keyword Parameters"). *)

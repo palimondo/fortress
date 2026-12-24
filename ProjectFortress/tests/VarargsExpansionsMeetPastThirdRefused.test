@@ -1,0 +1,2 @@
+# Two varargs functions whose overlap the others of their name cover at two and three arguments alone are refused at load, by walk and by the checker.
+load_exception_matches=(?s).*(Overloading of\\s+\\(first\\) k.*fails because|Invalid overloading of k in component).*
