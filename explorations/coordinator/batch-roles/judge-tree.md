@@ -29,11 +29,11 @@ Then decide:
 - `land`: every red line is cleared. The batch lands with nothing changed and nothing run again.
 - `repair`: something is wrong in the code or a test. Find the cause as a whole, without taking the rungs apart again, and have that mended by your numbered instructions. The lines that you cleared need no repair.
 - `drop`: a rung's approach is wrong.
-- `stop`: only the curator can decide it.
+- `stop`: only the curator can decide it, because it turns on what the language or the project should be. A repair that you can write is no such case.
+
+Everything that is broken gets repaired, however many repairs went before. After each one the gate runs again, and if it is red you are asked again. Rule on every line that you did not clear, also on one that an earlier gate showed and nobody took up. If the repair before did not mend its line, its `REPAIR-*.md` and your new reading say why: order another way, not the same one again.
 
 Never order a change whose only use is to turn the gate green. A rule of form gives way to the sense that it serves.
-
-If this is the gate after a repair, there is no second repair: `land` if every line is cleared, else `stop`.
 
 ## Instructions that hold
 
@@ -44,4 +44,4 @@ If this is the gate after a repair, there is no second repair: `land` if every l
 
 The specification is the standard, and the decisions on record bind. Say which claims of each side were right.
 
-Write the ruling to `explorations/compile-ladder/climb-batch-$BATCH/JUDGE-$KIND.md`, and commit it on `main` without a push. If the file already holds this ruling, an earlier launch of you wrote it: complete it, and return it.
+Write the ruling to `explorations/compile-ladder/climb-batch-$BATCH/JUDGE-$KIND.md`, and commit it on `main` without a push. If the file already holds this ruling, an earlier launch of you wrote it: complete it, and return it. If it holds a `stop` whose reason is that a repair had already been made, that reason is gone: rule `repair`, with the instructions that stand there once you have checked them, and say so in the file.
