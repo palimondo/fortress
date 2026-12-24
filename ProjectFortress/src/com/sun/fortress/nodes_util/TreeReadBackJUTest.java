@@ -5,6 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -23,13 +24,14 @@ import com.sun.fortress.nodes.ASTNode;
 import com.sun.fortress.nodes.CompilationUnit;
 import com.sun.fortress.nodes.ExprInfo;
 import com.sun.fortress.nodes.TemplateGap;
+import com.sun.fortress.repository.CacheBasedRepository;
 import com.sun.fortress.repository.GraphRepository;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.TestCaseWrapper;
 
 /**
  * A tree that is written as an entry of the caches, and read back, is the tree that was written: every field of every node,
- * but a node's number and its kept hash.  The trees are those of apis after the phases of a compile: a grammar, whose
+ * but a node's number and its kept hash.  The trees are those of apis after walk's phases: a grammar, whose
  * templates write gaps in parentheses, and every api that it depends on, the library's among them.
  */
 public class TreeReadBackJUTest extends TestCaseWrapper {
@@ -104,7 +106,10 @@ public class TreeReadBackJUTest extends TestCaseWrapper {
         Shell.setPhaseOrder(PhaseOrder.interpreterPhaseOrder);
         File grammar = new File(ProjectProperties.BASEDIR + "syntax_abstraction_tests", "For.fsi");
         APIName name = NodeUtil.apiName(grammar.getPath());
-        GraphRepository repository = Shell.specificRepository(Shell.sourcePath(grammar.getPath(), name));
+        // An empty store of its own: a tree out of a filled one was read back already, and what it lost there shows no more.
+        CacheBasedRepository store = new CacheBasedRepository(Files.createTempDirectory("TreeReadBackJUTest").toString());
+        GraphRepository repository = new GraphRepository(Shell.sourcePath(grammar.getPath(), name), store);
+        Shell.setCurrentInterpreterRepository(repository);
         repository.getApi(name);
         Set<String> units = new TreeSet<String>();
         for (Map.Entry<APIName, ApiIndex> api : repository.apis().entrySet()) {

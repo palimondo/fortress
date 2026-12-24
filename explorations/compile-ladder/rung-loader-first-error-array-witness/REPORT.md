@@ -91,10 +91,10 @@ No program can see it. With the level on, `fortress compile -debug codegen 2 Rai
 
 **Failing,** `nodes_util/TreeReadBackJUTest` over the base's code, after "Expected failure: testATreeReadBackIsTheTreeThatWasWritten fails with what a tree loses in the caches: ExprInfo._parenthesized, in For, true is read back as false":
 
-    what a tree loses in the caches, with the counts {ExprInfo._parenthesized=2} ... in For, true is read back as false
+    a tree loses in the caches {ExprInfo._parenthesized=2}, as {ExprInfo._parenthesized=in For, true is read back as false}
     Tests run: 1,  Failures: 1,  Errors: 0
 
-**Passing:** `ant testOnly -DtestPattern=TreeReadBackJUTest`, BUILD SUCCESSFUL. The test puts `syntax_abstraction_tests/For.fsi` through walk's phases, writes it and each api that it depends on, `FortressLibrary` among them, as a cache entry is written, reads each back and compares every field but a node's number and its kept hash. It is `explorations/reviews/disk-caches-2026-12-22/scripts/RoundTrip.java`, made a unit test, and it asserts too that a gap in parentheses is among what it compares.
+**Passing:** `ant testOnly -DtestPattern=TreeReadBackJUTest`, BUILD SUCCESSFUL. The test puts `syntax_abstraction_tests/For.fsi` through walk's phases, writes it and each api that it depends on, `FortressLibrary` among them, as a cache entry is written, reads each back and compares every field but a node's number and its kept hash. It makes the trees in an empty store of its own, since a tree out of a filled one was read back already and shows no more what it lost there. It is `explorations/reviews/disk-caches-2026-12-22/scripts/RoundTrip.java`, made a unit test, and it asserts too that a gap in parentheses is among what it compares.
 
 **The programs.** Two copies of `GrammarParenGapUse.fss` compiled one after the other in one caches folder with `FORTRESS_LIBRARY=one`: on the base the first rc=0, the second 'Could not determine all parameter types of function expression.', rc=255; on the change both rc=0, and both link and print PASS. `RoundTrip` over the grammars' apis of `syntax_abstraction_tests/` and `GrammarParenGap.fsi`, under the one library, after the compile's phases (20 files, 3 of them refused by the compile; 27 apis with those that they depend on, 106,467 nodes): on the base 8 parentheses are lost, on the change no field differs. The original `RoundTrip` also names a use's `_variables` there; that is its own fault, since it compares a map by `equals` and does not look into it.
 
