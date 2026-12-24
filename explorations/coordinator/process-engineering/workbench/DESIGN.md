@@ -2,7 +2,7 @@
 
 # The workbench: the design
 
-`REQUIREMENTS.md` holds the requirements (W-1 and on). `STUDIES.md` lists the earlier studies and what each needed. `README.md` says how to start one. `evidence/fable-review.md` is the review that this text has taken in. Numbers marked (m) were measured on 2026-12-24.
+`REQUIREMENTS.md` says in plain words what the workbench has to do. `evidence/requirements-list.md` holds the numbered requirements (W-1 and on). `STUDIES.md` lists the earlier studies and what each needed. `README.md` says how to start one. `evidence/fable-review.md` is the review that this text has taken in. Numbers marked (m) were measured on 2026-12-24.
 
 ## 1. The layers
 
