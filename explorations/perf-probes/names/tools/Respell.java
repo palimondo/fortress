@@ -1,17 +1,28 @@
-/* Respell <old Naming's class path, two entries> <folder of today's jars> <folder of the compact build's jars>: respells each
- * name in today's class files as the Naming class on the class path spells it, entry by entry, and compares the result, byte
- * by byte, with the class files that the compact build wrote.  Equal bytes show that the change of the spelling changed
- * nothing else. */
+/* Respell [-Dslash=true] [-Dsets=true] <old Naming's class path, two entries> <a folder of old jars> <the same folder of the new build>:
+ * takes each jar of a bytecode_cache and each expanded.jar of the first folder, at any depth, spells each name in its class
+ * files as the Naming class on the class path does, entry by entry, and compares the result, byte by byte, with the class
+ * files of the new build.  Equal bytes show that the change of the spelling changed nothing else.  A text that is no name
+ * stays, but for the two rewritings that a property switches on (rewritten). */
 import java.io.*;
 import java.util.*;
 import java.util.jar.*;
+import java.util.regex.*;
 import com.sun.fortress.runtimeSystem.*;
 
 public class Respell {
     static java.lang.reflect.Method oldDemangle, oldDemangleSig;
-    static String cls(String s) throws Exception { return s.startsWith("[") ? s : Naming.mangleFortressIdentifier((String) oldDemangle.invoke(null, s)); }
-    static String mem(String s) throws Exception { return s.startsWith("<") ? s : Naming.mangleMemberName((String) oldDemangle.invoke(null, s)); }
-    static String desc(String s) throws Exception { return Naming.mangleMethodSignature((String) oldDemangleSig.invoke(null, s)); }
+    static String cls(String s) throws Exception { return s.startsWith("[") ? s : Naming.mangleFortressIdentifier(rewritten((String) oldDemangle.invoke(null, s))); }
+    static String mem(String s) throws Exception { return s.startsWith("<") ? s : Naming.mangleMemberName(rewritten((String) oldDemangle.invoke(null, s))); }
+    static String desc(String s) throws Exception { return Naming.mangleMethodSignature(rewritten((String) oldDemangleSig.invoke(null, s))); }
+    /* -Dslash=true: the name of a generic function that holds a slash is escaped in memory (R-1636), C\u2699$\\=a\\|b\u27e6T\u27e7...
+     * -Dsets=true: a set with a generic member no longer parts its members by a middle dot, nor writes a dot in them as a
+     * star: f{a\u00b7b\u2726fss} is f{a,b.fss}. */
+    static final Pattern FUNCTION = Pattern.compile("(\u2699\\$(?:[^\u261d\u27e6]*\u261d)?)([^\u27e6\u2709\u261d]*/[^\u27e6\u2709\u261d]*)\u27e6"), SET = Pattern.compile("\\{[^{}]*\u00b7[^{}]*\\}");
+    static String rewritten(String s) {
+        if (Boolean.getBoolean("slash")) s = FUNCTION.matcher(s).replaceAll(m -> Matcher.quoteReplacement(m.group(1) + Naming.mangleIdentifier(m.group(2)) + "\u27e6"));
+        if (Boolean.getBoolean("sets")) s = SET.matcher(s).replaceAll(m -> Matcher.quoteReplacement(m.group().replace('\u00b7', ',').replace('\u2726', '.')));
+        return s;
+    }
 
     public static void main(String[] a) throws Exception {
         System.setOut(new PrintStream(System.out, true, "UTF-8"));
@@ -19,11 +30,13 @@ public class Respell {
         Class<?> old = Class.forName("com.sun.fortress.runtimeSystem.Naming", true, new java.net.URLClassLoader(u, ClassLoader.getPlatformClassLoader()));
         oldDemangle = old.getMethod("demangleFortressIdentifier", String.class); oldDemangleSig = old.getMethod("demangleMethodSignature", String.class);
         int jars = 0, classes = 0, differ = 0, only = 0;
-        List<File> fs = new ArrayList<File>();
-        for (File f : new File(a[2]).listFiles()) if (f.getName().endsWith(".jar")) fs.add(f);
-        Collections.sort(fs);
-        for (File f : fs) {
-            File g = new File(a[3], f.getName());
+        List<String> fs = new ArrayList<String>();
+        java.nio.file.Path top = new File(a[2]).toPath();
+        try (java.util.stream.Stream<java.nio.file.Path> all = java.nio.file.Files.walk(top)) {
+            all.map(p -> top.relativize(p).toString()).filter(p -> p.endsWith("expanded.jar") || p.matches("(.*/)?bytecode_cache/[^/]*\\.jar")).sorted().forEach(fs::add);
+        }
+        for (String path : fs) {
+            File f = new File(a[2], path), g = new File(a[3], path);
             if (!g.exists()) { System.out.println("NO JAR " + g); differ++; continue; }
             jars++;
             JarFile x = new JarFile(f), y = new JarFile(g);
@@ -43,7 +56,7 @@ public class Respell {
                 if (!Arrays.equals(b, c)) { d++; if (d < 4) System.out.println("   differs: " + other + " " + b.length + " " + c.length); }
             }
             for (Enumeration<JarEntry> es = y.entries(); es.hasMoreElements(); ) { String s = es.nextElement().getName(); if (!seen.contains(s)) { only++; if (only < 9) System.out.println("   only in the other jar: " + s); } }
-            System.out.println((d == 0 ? "same   " : "DIFFER ") + f.getName() + ": " + n + " entries, " + d + " differ; the jar " + f.length() + " -> " + g.length() + " bytes");
+            System.out.println((d == 0 ? "same   " : "DIFFER ") + path + ": " + n + " entries, " + d + " differ; the jar " + f.length() + " -> " + g.length() + " bytes");
             classes += n; differ += d;
         }
         System.out.println("TOTAL " + jars + " jars, " + classes + " entries, " + differ + " differ, " + only + " in one only");
@@ -100,10 +113,10 @@ public class Respell {
             if (at[k] < 0) continue;
             int next = end;
             for (int j = k + 1; j < n; j++) if (at[j] > 0) { next = at[j]; break; }
-            if (tag[k] != 1 || use[k] == 0) { out.write(b, at[k], next - at[k]); continue; }
+            if (tag[k] != 1) { out.write(b, at[k], next - at[k]); continue; }
             String s = (String) cp[k];
             out.writeByte(1);
-            out.writeUTF(use[k] == 1 ? cls(s) : use[k] == 2 ? desc(s) : mem(s));
+            out.writeUTF(use[k] == 1 ? cls(s) : use[k] == 2 ? desc(s) : use[k] == 3 ? mem(s) : rewritten(s));
         }
         out.write(b, end, b.length - end);
         return o.toByteArray();
