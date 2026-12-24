@@ -23,6 +23,8 @@ His words, 06:5x UTC on 12-24, on what this session does while the batch runs: "
 9. **A tool or ad hoc scripts for looking things up in the transcripts:** a small test with known answers. Not started.
 10. **The architecture:** one document of today's, the migration to the new one. After the map.
 11. **The rule of copies:** reviewed and told; its points are with the skill writer (thread 2).
+12. **A study of the coordinator's failures** (his ask of 08:4x UTC: "Thorough, systematic, design a study of this. First, tell me how it would work, then I'll give you permission to launch"): the design went to him in chat: collect the corrections from his messages since 8 September, each period read twice, at two efforts; the facts of each case; good cases of the same kind; two separate sortings, then counts; a stop with the kinds on one page; then replays of real moments with one thing changed; only a remedy that changed a replay goes in. Waits for his permission.
+13. **A model of how he decides** (his ask, about 08:50 UTC: "try to extract like a model that you could unburden me from these and perform the same tasks before I have to do it myself"), from every place where he does process engineering or a post-mortem. It shares thread 12's reading of his messages. Waits with it.
 
 ## What runs
 
