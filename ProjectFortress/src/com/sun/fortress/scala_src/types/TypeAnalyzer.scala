@@ -269,13 +269,11 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
      val staticParams = scalaify(typeCons(traitId_1).staticParameters()).asInstanceOf[List[StaticParam]]
 
      val args = staticParams.zip(staticArgs_1.zip(staticArgs_2))
-     def cmp (param: StaticParam, args: (StaticArg,StaticArg)): CFormula = {
-       if (param.getVariance() == 1)
-         pSub(args._1.asInstanceOf[TypeArg].getTypeArg(),args._2.asInstanceOf[TypeArg].getTypeArg())
-       else if (param.getVariance == -1)
-         pSub(args._2.asInstanceOf[TypeArg].getTypeArg(),args._1.asInstanceOf[TypeArg].getTypeArg())
-       else
-         pEqv(args._1,args._2)
+     def cmp (param: StaticParam, args: (StaticArg,StaticArg)): CFormula = (param.getVariance, args) match {
+       case (1, (STypeArg(_, _, s), STypeArg(_, _, t))) => pSub(s, t)
+       case (-1, (STypeArg(_, _, s), STypeArg(_, _, t))) => pSub(t, s)
+       // a size or a boolean has no subtype but itself, whatever its parameter's modifier
+       case _ => pEqv(args._1, args._2)
      }
      val formulas : List[CFormula] = args.map(e => cmp(e._1,e._2))
      pAnd(formulas)

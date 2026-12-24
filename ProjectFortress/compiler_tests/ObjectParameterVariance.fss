@@ -9,6 +9,7 @@ trait Source[\covariant T\] end
 
 value object Tag[\covariant S extends Any\](x: RR64) end
 object Sink[\K, contravariant T\]() extends Source[\K\] end
+object Grid[\covariant nat n\]() end
 
 read(t: Tag[\Animal\]): RR64 = t.x
 
