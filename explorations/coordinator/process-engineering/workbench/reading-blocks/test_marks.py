@@ -54,7 +54,7 @@ OWED = [('user', 'One use for the register is my letters. Can it find a name? Bu
         ('assistant', 'A hook is on the shelf.'),
         ('user', 'Not that hook, thank you.')]
 TALK += OWED
-# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 39. "between" is a text between two calls
+# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 40. "between" is a text between two calls
 LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. Put the paint on the shopping list. Always lock the shed.'),
          ('assistant', "The gate is on the list for Saturday. The paint is on the list. I've recorded the rule about the shed."),
          ('user', 'I said it before: order the seeds. And is the shed dry or not?'),
@@ -93,7 +93,8 @@ LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. P
          ('assistant', 'Two brushes are worn out. They get replaced on Monday.\n\nThe stairs need two coats. The second one comes on Tuesday.'),
          ('user', 'You broke the vase by haste. Fix the script for the lamps.'),
          ('assistant', 'The haste is on the held list for later. The script now reads the restated PLAN and counts the lamps.'),
-         ('assistant', 'The mats stay brown.\n\nThe rug goes to the hall, unless you object.')]
+         ('assistant', 'The mats stay brown.\n\nThe rug goes to the hall, unless you object.'),
+         ('assistant', 'The cellar is dry now, ' + ' '.join('and shelf %d of it is swept and stands where it stood before' % n for n in range(1, 21)) + '.')]
 said = lambda *L: '\n'.join(json.dumps(x) for x in L)
 
 
@@ -317,6 +318,7 @@ def lists():
     point(38, 'inform', 'The script now reads the restated PLAN and counts the lamps.', i(37, 2), more=done, subject='script')
     point(39, 'decide', 'The mats stay brown.', subject='mats')
     point(39, 'decide', 'The rug goes to the hall', subject='rug')
+    point(40, 'decide', 'The cellar is dry now, and shelf 1 of it is swept', subject='cellar')
     K.keep('marks-hand', L, 'by hand', 'conversation')
     M = Q.Marks('hand')
     of = {i_: (s, by) for s, by, p, again in M.owed() for i_ in (p['id'], *again)}
@@ -368,6 +370,7 @@ def lists():
     assert '"Paint the stairs white. And the rail as well."' in out and '"The pump now runs on four pipes. The rail is painted after the stairs." .2 promises' in out, out
     assert '"The stairs need two coats. The second one comes on Tuesday." .2 promises (nobody says that it is done)' in out, out          # a line of the text whole, where it is short enough
     assert '"[Two brushes are worn out.] They get replaced on Monday."' in shown(Q, 'hand', '--owed'), shown(Q, 'hand', '--owed')          # what "they" are
+    assert text[ident(40)].text in shown(Q, 'hand', '--context', 'cellar') and '"The cellar is dry now, and shelf 1 of it is swept"' in shown(Q, 'hand', '--context', 'cellar', '--length', '700')          # a long line whole if there is room
     out = shown(Q, 'hand', '--context', 'pump')
     assert '"The pump now runs on four pipes. The rail is painted after the stairs." .1 says it is done' in out and '.1 settled it alone (no word of the curator\'s on it; perhaps no longer so, %s)' % i(35, 1) in out, out
     # offers: a yes to other words of the text, and an ask that was put again
@@ -383,6 +386,13 @@ def lists():
     out = shown(Q, 'hand', '--owed')
     assert '%s 01-01 10:14 you, 2 things; of the others in this message: ' % ident(14) in out and '\n  .6 request: "A bowl as well."\n  .7 request: "And a brush."' in out, out
     assert "I'm looking for the ladder" not in out and '1 small steps, said between two calls: --steps' in out and "I'm looking for the ladder" in shown(Q, 'hand', '--owed', '--steps') and 'The leaves are burnt' in out, out
+    # a long list is a line for each matter
+    Q.LONG, was = 5, Q.LONG
+    out = shown(Q, 'hand', '--owed')
+    assert '%s stairs: 2 promised\n' % i(34, 2) in out, out
+    assert ' matters, the latest first. --owed --matter ID opens one' in out and 'Shall I open the hedge batch?' not in out and '"And the rail as well."' in shown(Q, 'hand', '--owed', '--matter', i(34, 2)), out
+    assert '"Shall I open the hedge batch?"' in shown(Q, 'hand', '--owed', '--waits') and '"And the rail as well."' not in shown(Q, 'hand', '--owed', '--waits') and '"And the rail as well."' in shown(Q, 'hand', '--owed', '--whole')
+    Q.LONG = was
     J = [json.loads(x) for x in shown(Q, 'hand', '--owed', '--json').split('\n') if x]
     assert {x['group'] for x in J if x['id'] == i(9, 3)} == {'promised'} and [x['under'] for x in J if x['id'] == i(9, 3)] == [i(8, 1)]
     # a worker's context: both sides, each named, and what waits for the curator and holds the matter up
@@ -391,6 +401,27 @@ def lists():
     assert '"It sounds reasonable to go with 2. But I want to see the neighbours first, are they back at all?"' in out, out           # the doubt beside the yes
     assert 'It waits for the curator' in out and out.index('It waits for the curator') < out.index('"Shall I open the hedge batch?"') and 'Burn them' not in out, out
     assert len(shown(Q, 'hand', '--context', 'hedge', '--length', '900')) < 1100
+    joined(Q, 'hand', 'hand', ['--owed', '--whole', '--all'], ['--yes'], ['--offers'], ['--context', 'hedge|lamp'], ['--all'], ['--unanswered'], ['--back', i(24, 1)])
+    import annotations as A
+    part = B.W.everything()[0][0]
+    line = lambda k: [x for x in B.stored('annotations-hand', part) if x['id'] == ident(k)][0]
+    assert line(23)['points'][1] == dict(n=2, at=[20, 46], act='accept', to=[i(22, 2), i(22, 3)], subject='kitchen', says='x') and line(23)['subject'] == 'lamp rule', line(23)
+    assert [x['n'] for x in line(7)['points']] == [1, 2, 4, 3, 5]              # the order of the text; a number is a name and no place
+    # a point that falls away takes its number with it; a number that is given again, or to other words, or that leads nowhere is told
+    keep = lambda some: K.keep('marks-hand', some, 'by hand', 'conversation', [ident(k) for k in range(1, 41)])
+    without = [p for p in L if p['id'] != i(14, 6)]
+    keep(without)
+    assert A.write('hand', 'hand', part) == (True, []) and line(14)['gone'] == [6] and A.check('hand') == [], line(14)
+    keep(L)
+    assert A.write('hand', 'hand', part) == (False, [i(14, 6) + ' had fallen away and is given again'])
+    keep([dict(p, at=[30, 40]) if p['id'] == i(39, 1) else p for p in without])
+    assert A.write('hand', 'hand', part) == (False, [i(39, 1) + ' stands now for other words'])
+    keep(without + [dict(without[0], at=[1, 5])])
+    assert A.write('hand', 'hand', part) == (False, [without[0]['id'] + ' stands twice'])
+    keep([p for p in without if p['id'] != i(9, 4)])
+    assert A.write('hand', 'hand', part)[0] and A.check('hand') == []
+    keep([p for p in without if p['id'] not in (i(9, 4), i(22, 1))])
+    assert A.write('hand', 'hand', part)[0] and A.check('hand') == ['%s -> %s leads to no point' % (i(23, 1), i(22, 1))], A.check('hand')
     print('the lists are well')
 
 
@@ -423,7 +454,7 @@ def newest(K, Q, R):
     was, R.Reading.turn, K.Sessions.call, N.Newest.quotes, yes = (R.Reading.turn, K.Sessions.call), turn, call, lambda self, contexts: None, ['question']
     run = N.Newest(a)
     run.run()
-    assert [x.split(':')[0] for x in asked] == ['read', 'cut', 'extras', 'again', 'topics'] and run.proof(run.is_read(run.parts()))[0], asked
+    assert [x.split(':')[0] for x in asked] == ['read', 'cut', 'extras', 'again', 'topics'] and run.proof(run.is_read(run.parts()))[0] and len(Q.Marks('annotations-ntalk').points) == len(Q.Marks('ntalk').points) > 3, asked
     run.locked.close()
     again = N.Newest(a)
     again.run()                                     # nothing is left to do
@@ -443,6 +474,22 @@ def newest(K, Q, R):
         run.locked.close()
     assert asked[5].startswith('read') and 'CLOSED WRONGLY' in open(folder + '/proof-part-1.txt').read(), asked
     R.Reading.turn, K.Sessions.call = was
+
+
+def joined(Q, tag, name, *asks):
+    """The steps' files and the stored form that is made of them give the same answers, and the stored form is the smaller one."""
+    import annotations as A
+    part = A.W.everything()[0][0]
+    A.main('--join', tag, name)
+    for x in asks:
+        one, two = shown(Q, tag, *x), shown(Q, A.lens(name), *x)
+        assert one == two and one, (x, [y for y in zip(one.split('\n'), two.split('\n')) if y[0] != y[1]][:3])
+    assert [x[0] for x in (A.steps(tag, part), A.load(name, part))][0].keys() == A.load(name, part)[0].keys()
+    assert A.write(tag, name, part) == (False, []) and A.check(name) == []                 # a second time it changes nothing
+    size = lambda x: os.path.getsize(A.W.lenses.lens_file(A.B.TRIAL, x, part.name))
+    assert size(A.lens(name)) < sum(size(x) for x in ['marks-' + tag.split('+')[0], *tag.split('+')[1:]]), size(A.lens(name))
+    A.main('--join', tag, name + '-short', '--drop', 'says')
+    assert shown(Q, tag, '--owed', '--whole', '--all') == shown(Q, A.lens(name + '-short'), '--owed', '--whole', '--all') and 'says' not in open(A.W.lenses.lens_file(A.B.TRIAL, A.lens(name + '-short'), part.name)).read()
 
 
 def shown(Q, *what):
@@ -563,6 +610,12 @@ def inside():
 
     newest(K, Q, R)
 
+    # the stored form: the steps of one reading in one file, with the wide topics in a table
+    joined(Q, 't+extras-t.large+topics-t.large', 't', ['--owed', '--whole', '--all'], ['--topics'], ['--all'], ['--all', '--says'], ['--kind', 'standing'], ['--topic', 'time limit'])
+    J, t = Q.Marks('annotations-t'), json.load(open(os.environ['READING_BASE'] + '/annotations-t/topics.json'))
+    assert t == {'the work': ['tests', 'the time limit']} and J.points[i(3, 3)]['topic'] == ['the work', 'the time limit'] and [n['name'] for n in J.names] == ['dry run'] and len(J.episodes) == 4, (t, J.names, J.episodes)
+    none = lambda M: {k: v == 'none' for k, v in M.read.items() if M.who(k) == 'curator'}
+    assert none(J) == none(Q.Marks('t')) and none(J), none(J)
     # two readings side by side, and joined
     import pilot as P
     text = P.agree(a, 't', '5')

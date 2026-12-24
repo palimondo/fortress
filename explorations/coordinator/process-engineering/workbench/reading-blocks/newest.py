@@ -13,7 +13,7 @@ then the next part. A stop costs only the sessions that were running: the same c
   newest.py ARGS.json --proof          the proof again over all that is read
 
 The steps, for each context: "read", the talk, in pieces of about "size" characters; then over the points alone "cut", "extras", "claims",
-"again" and "topics" (instruction.py has their questions, marker.py asks them). None of them closes anything: that takes a commit, or a word
+"again" and "topics" (instruction.py has their questions, marker.py asks them). After a part annotations.py joins what the steps left. None of them closes anything: that takes a commit, or a word
 of the curator's that a reader has read in the talk. A step is done anew if its question has changed since, and with it all that follow.
 
 ARGS: "out": the run's folder; "name": the lenses are marks-NAMEtalk and so on; "from": the oldest day; "part": characters of a part;
@@ -30,6 +30,7 @@ import subprocess
 import sys
 import time
 
+import annotations as A
 import blocks as B
 import instruction as I
 import marker as K
@@ -165,13 +166,17 @@ class Newest:
                 if cost > 2 * plan + 0.25:
                     sys.exit('%s, %s cost $%.2f, more than twice the $%.2f that it should: something has gone wrong, so I stop here' % (name, go, cost, plan))
 
+    def join(self):
+        """The steps' files of all contexts into the stored form, which marks.py and the proof read."""
+        say('%d contexts joined, %d of them new or changed' % A.join(self.lens, self.tag))
+
     # ---- the proof ----
 
     def proof(self, contexts):
         """(whether it holds, the text): the known lines, what is closed, the reading's own faults, and the pilot's key where it was read."""
         ids = {c['id'] for c in contexts}
         read = [p for p in W.everything()[0] if W.rows(p) and W.rows(p)[0]['id'] in ids]
-        M = Q.Marks(self.lens, read)
+        M = Q.Marks(A.lens(self.tag), read)
         mine = {B.bare(r['id']) for p in read for r in W.rows(p)}
         owed = {i: (s, by) for s, by, p, again in M.owed() for i in (p['id'], *again)}
         waiting, out, bad, look = {p['id'] for p in M.for_curator()}, [], [], M.unheld() + M.loose()
@@ -250,7 +255,7 @@ class Newest:
             subprocess.run([sys.executable, B.HERE + '/quotes.py', '--write'], check=True)
 
     def is_read(self, plan):
-        return [c for part in plan for c in part if self.state['contexts'].get(c['id'], {}).get('read')]
+        return [c for part in plan for c in part if all(self.state['contexts'].get(c['id'], {}).get(go) for go, _, _ in self.steps)]
 
     def run(self, go_on=False):
         plan = self.parts()
@@ -261,15 +266,17 @@ class Newest:
             if left:
                 say('part %d of %d: %s back to %s, %d characters' % (n, len(plan), part[0]['start'], part[-1]['start'], sum(c['size'] for c in part)))
                 self.part('part-%d' % n, part)
+                self.join()
             if left or not self.held('part-%d' % n):
                 self.prove('part-%d' % n, [c for part in plan[:n] for c in part], go_on)
-        say('all parts are read, for $%.2f. Ask them: marks.py %s --owed' % (self.spent(self.out), self.lens))
+        say('all parts are read, for $%.2f. Ask them: marks.py %s --owed' % (self.spent(self.out), A.lens(self.tag)))
 
     def one(self, what, go_on):
         c = next((c for part in self.parts() for c in part if c['id'].startswith(what)), None) or sys.exit('no ended context since %s has the ID %s' % (self.a['from'], what))
         self.lock()
         self.quotes([c])
         self.part('context-' + c['id'][:8], [c])
+        self.join()
         self.prove('context-' + c['id'][:8], [c], go_on)
 
     def show_plan(self):
@@ -307,6 +314,7 @@ def main(file, *what):
     if what[:1] == ('--state',):
         return N.show_state()
     if what[:1] == ('--proof',):
+        N.join()
         return print(N.proof(N.is_read(N.parts()))[1])
     K.names(a)
     if what[:1] == ('--context',):

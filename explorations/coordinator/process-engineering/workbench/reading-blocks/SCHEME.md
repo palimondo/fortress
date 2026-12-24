@@ -50,6 +50,30 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
 
 ## 2. The lines
 
+### What is stored
+
+One file for each context, and in it one line for each message or text that holds marks. The scripts read this form. `annotations.py` makes it at the end of a context, from the files that the steps of the reading leave.
+
+    {"id":"8f9fb423-d47b", "episode":"e0c763f4-552b.1", "subject":"checks after repair", "topic":"the time that the gate takes",
+     "points":[{"n":2, "at":[352,704], "act":"answer", "to":["5603c546-d1d8.2"], "subject":"gate duration", "says":"The design landed: …"},
+               {"n":3, "at":[726,817], "act":"retract+autoPositive", "to":["5603c546-d1d8.5"], "retracts":["ee7a19e2-556f.1"], …}, …]}
+
+- **The message's ID stands once.** `n` is the point's number in its message, and `8f9fb423-d47b.3` points to it. The number never changes, and the points stand in the order of the text, so a point that is found later can go between two others.
+- **What the points share stands beside the ID:** the episode, the subject and the topic that most of them have. A point with another one names its own, and `null` says that it has none.
+- **`act` holds the extras too,** joined with "+".
+- **A place is one string:** `5603c546-d1d8.2` a point, `56a5e8c7-fa69[8:11]` words that no point holds, `9dfdfe34` work or a whole message, `?only what changed` words from before that a script has to look for, `page` the passage of a page.
+- **A topic is its name in words,** the narrow one. `topics.json` in the same folder has each wide topic once, with its narrow ones.
+- **`opens`** stands on the first point of an episode, with its `subject`, `wanted` and `came`. **`names`** beside the ID: the name that is explained, from where, to where. **`gone`**: the numbers that have fallen away. **`unread`**: no reader gave a line for the message.
+- **`says` can be missing.** Where it is, the scripts look for a word in the talk itself.
+
+**The join checks itself,** and `annotations.py --check NAME` checks it again: a number stands once in its message, one that fell away is not given again, a number keeps its words, and every pointer leads to a point that is there. If one of these fails, the join stops with a message, and a context with a wrong number isn't written.
+
+**Its size,** on 58 contexts with 18,177 points: 1.20 characters for one of the talk, and 0.77 without `says`. The files of the steps have more than twice as much. All queries give the same answers from both forms (PILOT.md, "The queries, mended").
+
+### What the steps write
+
+Each step has a file of its own while a reading runs. The fields mean the same as in the stored form.
+
 **points**, one for each thing that goes its own way from here on. **The test for one or two: could the one be settled while the other still waits, or still holds?** Then they are two, and in doubt they are two. For a script follows each point alone, and what lies inside another point shares that one's end. "One use case for the workbench is the analysis of the wall of text spiral pattern of mine. Was this part of your use cases …?" (3cc696fc-0a3a) was one question in the pilot. It counted as answered, and so the use case was gone from every list. The five steps of 90394fdb-996b were one promise, and the second step finished all of them.
 
     {"id": "c2622ea3-8415.1", "at": [0, 24], "act": "accept", "says": "The curator wants the hook switched on at once.", "subject": "copy hook",
@@ -307,7 +331,7 @@ The coordinator says so, and its words stand beside the line:
 6. *Corrected or settled, and nobody says where that went*
 7. *It waits for you:* offers and questions without a yes or a no. Of those that say the same, the latest
 
-**Over more than one context** the list is a map: a line for each matter, the latest first, with how many things of each group stand on it, and `--matter ID` opens one. Two dense days, 22 and 23 December, had 336 entries on 70 matters.
+**Over more than one context,** and over sixty entries, the list is a map: a line for each matter, the latest first, with how many things of each group stand on it, and `--matter ID` opens one. Two dense days, 22 and 23 December, had 336 entries on 70 matters.
 
 **What is left out** is counted below, each with the word that prints it (`--said`, `--answered` and so on, or `--all`): what is said to be done, answered, refused or closed; small steps that the coordinator told between two calls; yeses on a page; what it settled or suggested by itself, which is query 2; words that no mark holds. The list says there that these are open too.
 

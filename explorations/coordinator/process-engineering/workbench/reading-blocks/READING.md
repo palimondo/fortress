@@ -240,10 +240,11 @@ These are for whoever takes the lenses over; nothing of it is changed here.
 
 ## The files here
 
-**The marks of SCHEME.md take the place of the nine kinds and the six ties.** The pilot has shown that most of them hold, and that its proof on three queries has not passed. What was mended since stands in PILOT.md too; its proof on an unseen day is still to come. Until then both forms stand here side by side. The new one:
+**The marks of SCHEME.md take the place of the nine kinds and the six ties.** The pilot has shown that most of them hold, and that its proof on three queries has not passed. What was mended since stands in PILOT.md too; four unseen days were tried after it. Both forms stand here side by side. The new one:
 
 - `instruction.py`: what a reader is told, for the first go over the talk and the later goes over the points.
 - `marker.py`: asks the readers, checks their answers and writes the lenses `marks`, `names`, `episodes`, `extras`, `claims`, `again`, `topics`. It uses the ground, the check of quotes and the sessions of `reader.py`.
+- `annotations.py`: joins what the steps of a reading have left into the form that is kept, one line for a message, and checks its numbers and pointers.
 - `marks.py`: the queries: what is owed, what a yes covered, what became of each offer, what a worker needs of the talk, the way back, figures. Only a commit or the curator's own word closes a line. What is owed comes by matters, and what is only said to be done is counted.
 - `newest.py`, `newest.json`: reads the newest third, part after part, with a proof by script after each. `known.json`: what is known to have been owed on 19 and 24 December, for that proof.
 - `pilot.py`, `pilot.json`: the pilot, step by step. `mended.json`: the readings after the mending.

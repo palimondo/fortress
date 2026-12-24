@@ -1,4 +1,4 @@
-<!-- What the pilot of the marks showed, run on the evening of 24 December 2026 by PILOT-PLAN.md: which reader and which form finds most for its price, what each value of SCHEME.md reached between two readers and against the key, what went, what the proof on three queries gave, what the whole conversation would cost and take, what is weak; then what was mended after two judges and a review had read it, with the numbers before and after. For whoever decides about the wide reading. The proof has not passed by the plan's own rule, and the mending has not been proved on a day that nobody had looked at. Corrected the same evening: the first form said that no miss came from the reading, and led with numbers that the key had been fitted to. The curator has not seen the queries, the values or this page. -->
+<!-- What the pilot of the marks showed, run on the evening of 24 December 2026 by PILOT-PLAN.md: which reader and which form finds most for its price, what each value of SCHEME.md reached between two readers and against the key, what went, what the proof on three queries gave, what the whole conversation would cost and take, what is weak; then what was mended after two judges and a review had read it, with the numbers before and after. For whoever decides about the wide reading. The proof has not passed by the plan's own rule, and the mending has not been proved on a day that nobody had looked at. Added the same night: the queries mended without a new reading, and four proofs on days that nobody had looked at ("The queries, mended"), with the form in which the marks could be kept. Corrected the same evening: the first form said that no miss came from the reading, and led with numbers that the key had been fitted to. The curator has not seen the queries, the values or this page. -->
 
 # What the pilot showed
 
@@ -10,6 +10,7 @@
 - **The misses came from the reading too,** not only from the steps over the marks. Two judges showed it: an order counted as done because of a sentence that came 13 seconds later, five promised steps stood in one point, and an idea beside a question had no point. "What the judges found" has the cases.
 - **What the chosen reader finds,** by the repeat that the key had never seen: 95 of 100 of the curator's points, 84 with a line of their own. Not the 99 and 94 of its first reading, which the key was fitted to.
 - **Since then the reader's text and the scripts are mended:** 92 to 94 with a line of their own, and nothing closes a line but a commit or the curator's own word. See "The mending".
+- **Then the queries were mended too,** in `marks.py` alone, after a proof on 8 December had failed two of its three parts. On four further days all 29 things that were owed stand on the list, one of them only among what is counted. One line was closed wrongly, and the rule behind it is changed. See "The queries, mended".
 - **The cap was passed:** 17.32 dollars instead of 17. The closings cost 1.21 where I had reckoned 0.40. I stopped there. 0.45 of the sum are my estimate for sessions that I had stopped before they told their price.
 
 "Middle", "small" and "large" are the readers by size, as in PILOT-PLAN.md. A token of the small one costs a twentieth of the middle one's, a token of the large one twice as much.
@@ -168,6 +169,42 @@ The same evening, for 6 dollars, a try of the whole program on one context among
 - **The list for that morning** has 312 things that can wait: 130 entries that nobody says are done, with the promises on them, and 80 that the coordinator says are done or answered.
 
 
+## The queries, mended
+
+The proof on the morning of 8 December, by somebody who had mended nothing, passed for query 1 and failed for 3 and 4. "Done" travelled over a repetition, a yes came without the text that it answered, and a worker got the curator's side alone. All of that lies in `marks.py`. No model has read anything anew for the mending. SCHEME.md, section 7, says how the queries work now.
+
+**Four proofs,** each on a stretch of December that no text of this folder named and that the reading had marked. I read the talk and wrote the right answers down before a script ran on it. The scripts were frozen by a commit each time. What a day showed was mended afterwards on invented examples (`test_marks.py`), so the later days count for more.
+
+| | 17 Dec, 12:49 to 23:56 | 21 Dec, 01:02 to 10:31 | 15 Dec, 05:12 to 08:37 | 14 Dec, 21:49 to 00:39 |
+|---|---|---|---|---|
+| Messages of the curator's | 28 | 15 | 14 | 14 |
+| **Query 1:** owed by the key, on the list | 19 of 19, one of them only counted | 5 of 5 | 2 of 2 | 3 of 3 |
+| Waits for the curator, on the list / only counted / missing, of the key | 4 / 2 / 0 of 6 | 1 / 1 / 1 of 3 | 2 / 2 / 0 of 4 | 2 / 0 / 0 of 2 |
+| Closed wrongly | 1 | 0 | 0 | 0 |
+| Length: entries and asks, lines | 33 and 8, 157 | 13 and 3, 54 | 22 and 7, 86 | 9 and 6, 57 |
+| the same by the old script: things, lines | 113, 256 | 37, 101 | 79, 219 | 34, 87 |
+| **Query 4:** yeses with the right offers | 5 of 5 | 2 of 3 | 3 of 3 | 1 of 1 |
+| **Query 3** | failed, by my reading | failed, by my reading | **a fresh session named 7 of 8** | not given to a session |
+
+- **What still stands on the list and isn't owed,** by my count: 13 of 41 lines on 17 December, with 4 more that one can argue about. On the 15th nearly everything had been done, and 20 of 29 lines were noise, 7 of them under "perhaps done". Most of it is work that was finished and that no reader had tied to the wish.
+- **The one wrong closing:** "That was my bad" counted as taking a wish back. The one other line that this rule had closed was no withdrawal either. Now only words such as "never mind" take a thing back, and all else is a hint.
+- **Query 4's miss:** an order ("let's resume it") that goes back to an offer. It shows now as perhaps the yes, and the offer stays on the list, since an order leads to whatever set it off. On the same day an offer that had got a no showed as untouched. That is mended too.
+- **What became of a yes** is only as good as the reader's ties: the rewrite of 14 December was published at 00:22, and its yes still says "taken on".
+- **The fresh session's miss** on 15 December, how the speed had come about, stood in the ten older answers that a length of 16,000 characters left out. It said itself that they were missing. `--length` takes more.
+- **The known lines of the 19th and the 24th** (`known.json`): 27 of 30 on the list and none closed wrongly, the same as before.
+- **A long list is a map.** The morning of 24 December had 314 things on 685 lines. It has 132 entries on 23 matters now, and the first answer is those 23 lines. All that is marked by now, from 1 December on, has 467 matters.
+
+**The stored form.** On 58 contexts with 18,177 points and 3.47 million characters of talk, the steps' files have 8.65 million characters, 2.5 to 1. Joined, one line for a message, they have 4.16, 1.20 to 1, and without `says` 2.67, 0.77 to 1. All nineteen queries that I held against each other, over the 58 contexts, give the same answers from the steps' files and from the stored form. SCHEME.md, section 2, describes the form.
+
+**How the marks can be kept.** They lie only in the scratchpad so far. A line holds IDs, numbers, ranges and values, and words of two kinds:
+
+- **Words of the reader's:** `says`, a sentence; `subject` and the topic, one to eleven words each; the `subject`, `wanted` and `came` of an episode.
+- **Words of the talk:** a few after "?" where a place lay before the text, and the explained names.
+
+So a form without words of the conversation leaves out `says`, `wanted`, `came` and the names, and puts the place that a script finds in place of the words after "?". The topics and subjects stay: they are labels in words, and somebody has to look over them once, since a label too can give something away. The words themselves come from the conversation, by ID and range.
+
+Keys, outputs and the session: `/tmp/claude-0/s/942566632896/scratchpad/annotations-proof/`.
+
 ## What the whole would take
 
 | Step | Reader | Dollars |
@@ -188,6 +225,7 @@ The same evening, for 6 dollars, a try of the whole program on one context among
 ## What is weak
 
 - **Points that swallow others.** In the pilot 16 of 100 of the curator's points had no line of their own, after the mending 6 to 8.
+- **Finished work without a tie.** It is most of the noise in query 1 and hides what became of a yes. A reader finds the wish that a report settles in most cases, not in all.
 - **Almost nothing closes.** The curator hardly ever says that finished work will do, and no commit has named a line so far. So the list only grows, until commits carry a line such as "Closes: 776a5446-c482.1", or somebody goes through what is said to be done.
 - **The steps over the points:** topics, and repetitions between offers.
 - **The key** is made by models, and by means of two of the readings that it judges.
@@ -212,4 +250,4 @@ Answers, logs and the full report: `/tmp/claude-0/s/942566632896/scratchpad/sche
 The mending: `scheme-pilot/mended/`, by `mended.json`. The readings that count are 1p and 4p; 1n to 4o were made by earlier forms of the text. The newest third: `newest-third/`, by `newest.json`.
 
     python3 newest.py newest.json --plan
-    python3 marks.py talk+extras-talk.small+claims-talk.small+again-talk.middle+topics-talk.large --owed
+    python3 marks.py annotations-talk --owed

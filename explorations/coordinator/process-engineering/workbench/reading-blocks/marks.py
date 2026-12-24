@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""marks.py: asks the marks that marker.py left, by script alone. SCHEME.md, section 7, says what the states mean.
+"""marks.py: asks the annotations of the conversation, the marks that marker.py left, by script alone. SCHEME.md, section 7, says what the states mean.
 
 One rule holds for what is owed, in the curator's words: "A line stays open until a commit or your own word closes it." So what the
 coordinator says of a line, that it is done or answered, stands beside it with its words, and the line stays on the list.
@@ -9,8 +9,9 @@ coordinator says of a line, that it is done or answered, stands beside it with i
                                            done; corrections and rules without a word on where they went; and what waits for the curator.
                                            What is left out stands below with its count and the word that prints it: --said, --answered,
                                            --refused, --steps, --pages, --alone, --passed, --loose, --closed, or --all. --commits adds
-                                           the commits that may belong to a line. Over more than one context it gives a line for each
-                                           matter: --matter ID opens one, --whole prints every entry
+                                           the commits that may belong to a line. Over more than one context, or over sixty entries,
+                                           it gives a line for each matter: --matter ID opens one, --whole prints every entry,
+                                           --waits what waits for the curator alone
   marks.py TAG --yes [ID]                  each yes of the curator's in its whole message, the whole text that it answers, the offers that it
                                            covers, and every other offer of the ten texts before it: put off, refused, spoken to or
                                            untouched; what was launched in that turn, with the way to its brief and report; launches
@@ -27,7 +28,8 @@ coordinator says of a line, that it is done or answered, stands beside it with i
   marks.py --figures 'conversation|transcript'          each number with a unit in a sentence that fits, in order of time; it needs no marks
   Where: --in ID..ID or FROM [TO]; --who curator; --json gives a line for each point, with its words; --all shows the bare
          explanations too that a reader had marked against its instruction; --says the reader's sentence in place of the words
-  With more: TAG+extras-TAG.READER+again-TAG.READER+topics-TAG.READER joins the lenses of the later goes to the points
+  TAG: annotations-NAME, the stored form that annotations.py makes of a reading; annotations-talk if none is given. While the steps of a
+       reading still run, their own files: talk+extras-talk.READER+again-talk.READER+topics-talk.READER
 """
 import collections
 import datetime
@@ -37,6 +39,7 @@ import re
 import signal
 import sys
 
+import annotations as A
 import blocks as B
 import instruction as I
 
@@ -113,23 +116,15 @@ class Marks:
     """The points of one reading, for the whole conversation or some parts, with every place led to the point that stands there."""
 
     def __init__(self, tag, parts=None):
-        tag, *more = tag.split('+')
         self.text, self.points, self.episodes, self.names, self.read, self.parts = {t.id: t for t in B.texts()}, {}, {}, [], {}, parts or W.everything()[0]
-        for p in self.parts:
-            for x in B.stored('marks-' + tag, p) or ():
-                self.read.setdefault(B.bare(x['id']), x['act'])          # "none" for a message that a reader found empty
-                if x['act'] not in ('none', 'unread', 'gone'):
-                    self.points[x['id']] = dict(x, more=list(x.get('more', ())))
-            for x in B.stored('episodes-' + tag, p) or ():
-                self.episodes[x['id']] = x
-            self.names += B.stored('names-' + tag, p) or ()
-            for lens in more:
-                for x in B.stored(lens, p) or ():
-                    if x['id'] in self.points:
-                        self.points[x['id']]['more'] += [y for y in x.get('more', ()) if y not in self.points[x['id']]['more']]
-                        self.points[x['id']].update({k: [{'id': i} for i in x[k]] for k in ('restates', 'replaces') if k in x})
-                        self.points[x['id']].update({k: x[k] for k in ('ground', 'asked', 'topic') if k in x})
-        when = lambda x: (self.text[B.bare(x['id'])].ts, x.get('at') or [0])
+        for part in self.parts:
+            points, episodes, names, read = A.load(tag[len(A.lens('')):], part) if tag.startswith(A.lens('')) else A.steps(tag, part)
+            self.points.update(points)
+            self.episodes.update(episodes)
+            self.names += names
+            for i, act in read.items():
+                self.read.setdefault(i, act)
+        when = lambda x: (self.text[B.bare(x['id'])].ts, x.get('at') or [0], A.number(x['id']))
         self.points = {p['id']: p for p in sorted(self.points.values(), key=when)}
         by = collections.defaultdict(list)
         for p in self.points.values():
@@ -651,22 +646,26 @@ class Marks:
             out.append(next_)
 
 
-def launches(M, i):
+@functools.lru_cache(None)
+def started():
+    """({a message of the curator's: [the calls until their next one that started a worker or set one to work again]}, {call: [its workers]})"""
+    calls, by = collections.defaultdict(list), collections.defaultdict(list)
+    for part in W.everything()[0]:
+        on = None
+        for r in W.rows(part):
+            if r['kind'] == 'curator':
+                on = B.bare(r['id'])
+            elif on and r['kind'] == 'call' and r['tool'] in ('Agent', 'Task', 'Workflow', 'SendMessage'):
+                calls[on].append((r['id'], r['text']))
+    for w in W.workers('2000-01-01', '2999-12-31'):
+        by[w.get('id')].append(w)
+    return calls, by
+
+
+def launches(i):
     """The workers and runs that were started between a message of the curator's and their next one: (ID, what it says, [the workers' IDs])."""
-    part = W.everything()[0][M.text[i].part]
-    rows, on, out = W.rows(part), False, []
-    for r in rows:
-        if r['kind'] == 'curator':
-            on = B.bare(r['id']) == i
-        elif on and r['kind'] == 'call' and r['tool'] in ('Agent', 'Task', 'Workflow', 'SendMessage'):          # a message to a worker sets it to work again
-            out.append((r['id'], r['text'], r['ts']))
-    if not out:
-        return []
-    made = collections.defaultdict(list)
-    for w in W.workers(out[0][2][:19], out[-1][2][:10]):
-        if w.get('id') in {x[0] for x in out}:
-            made[w['id']].append(w)
-    return [(i, text if not made[i] or text not in ('Workflow', '') else 'workflow %s: %s' % (made[i][0].get('runId', ''), ' / '.join(dict.fromkeys(w.get('description') or '' for w in made[i]))), [w['agentId'] for w in made[i] if w.get('agentId')]) for i, text, _ in out]
+    calls, by = started()
+    return [(c, text if not by.get(c) or text not in ('Workflow', '') else 'workflow %s: %s' % (by[c][0].get('runId', ''), ' / '.join(dict.fromkeys(w.get('description') or '' for w in by[c]))), [w['agentId'] for w in by.get(c, ()) if w.get('agentId')]) for c, text in calls.get(i, ())]
 
 
 # ---- what is printed ----
@@ -709,8 +708,12 @@ class Print:
             print(x)
 
 
-def show_map(M, S, of):
-    """What is owed over more than one context, as a line for each matter: a list of hundreds is read by nobody. One step leads down."""
+LONG = 60           # entries: more than that is some forty screens of a phone
+
+
+def show_map(M, S, of, waits):
+    """What is owed over more than one context, or on a day with very many entries, as a line for each matter: a list of hundreds is read by
+    nobody. One step leads down."""
     short = dict(again='found wrong again', promised='promised', asked='asked for, no word on it', later='put off', perhaps='perhaps done', record='corrected or settled')
     rows = collections.OrderedDict()
     for g, _ in GROUPS:
@@ -724,7 +727,7 @@ def show_map(M, S, of):
             print('\n== %s' % day)
         n = collections.Counter(x[0] for x in L)
         print('%s %s: %s' % (i, M.episodes.get(i, {}).get('subject') or L[0][1][2]['subject'], ', '.join('%d %s' % (n[g], short[g]) for g, _ in GROUPS if n[g])))
-    print('\n%d matters, the latest first. --owed --matter ID opens one, --owed --in FROM TO a stretch, --owed --whole prints all. Left out: %s' % (len(rows), ', '.join('%d %s' % (len(of[g]), title) for g, title in FOLDED if of[g])))
+    print('\n%d matters, the latest first. --owed --matter ID opens one, --owed --in FROM TO a stretch, --owed --whole prints all. It waits for you: %d, by --owed --waits. Left out: %s' % (len(rows), waits, ', '.join('%d %s' % (len(of[g]), title) for g, title in FOLDED if of[g])))
 
 
 def show_owed(M, S, fits, o):
@@ -743,8 +746,14 @@ def show_owed(M, S, fits, o):
     here = [M.ts(x[2]) for _, x, _ in E]
     print('What the coordinator still owes%s: %d entries in %d groups. "You" is the curator.' % (', %s to %s' % (min(here)[:16].replace('T', ' '), max(here)[:16].replace('T', ' ')) if here else '', sum(len(of[g]) for g, _ in GROUPS), sum(bool(of[g]) for g, _ in GROUPS)))
 
-    if len({M.text[B.bare(x[2]['id'])].part for g, x, _ in E if g in dict(GROUPS)}) > 1 and not any(k in o for k in ('whole', 'about', 'topic', 'matter')):
-        return show_map(M, S, of)
+    asks = collections.defaultdict(list)
+    shown = {j for g, x, below in E if g in dict(GROUPS) for y in (x, *below) for j in (y[2]['id'], *y[3], y[1] if y[0] == 'put off' else '')}
+    for x in M.asks(fits):
+        if shown & {x[1]['id'], *x[2]}:         # it stands above as a promise
+            continue
+        asks[{'put off': 'later', 'passed over': 'passed', 'settled alone': 'alone', 'suggested': 'alone'}.get(x[0], 'waits')].append(x)
+    if (len({M.text[B.bare(x[2]['id'])].part for g, x, _ in E if g in dict(GROUPS)}) > 1 or sum(len(of[g]) for g, _ in GROUPS) > LONG) and not any(k in o for k in ('whole', 'waits', 'about', 'topic', 'matter')):
+        return show_map(M, S, of, len(asks['waits']))
 
     def hang(x, pad):
         """What hangs on an entry: the promises that nobody says are done. The others are counted."""
@@ -778,13 +787,6 @@ def show_owed(M, S, fits, o):
             print('     %s: %s' % (what, S.short(i, 140)))
         for h, t, text in near(M, p, None) if 'commits' in o and s not in CLOSED else ():
             print('     a commit with like words: %s %s %s' % (h, t[5:16].replace('T', ' '), text[:140]))
-
-    asks = collections.defaultdict(list)
-    shown = {j for g, x, below in E if g in dict(GROUPS) for y in (x, *below) for j in (y[2]['id'], *y[3], y[1] if y[0] == 'put off' else '')}
-    for x in M.asks(fits):
-        if shown & {x[1]['id'], *x[2]}:         # it stands above as a promise
-            continue
-        asks[{'put off': 'later', 'passed over': 'passed', 'settled alone': 'alone', 'suggested': 'alone'}.get(x[0], 'waits')].append(x)
 
     def ask(some):
         """What waits for the curator, those of one text below its line."""
@@ -847,11 +849,13 @@ def show_owed(M, S, fits, o):
         """What became of the rest of a message: a thing that nobody took up stands out beside four that were."""
         rest = collections.Counter(states[p['id']] for p in M.by[i] if p['id'] in states and p['id'] not in {x[1][2]['id'] for x in some})
         return '; of the others in this message: %s' % ', '.join('%d %s' % (n, s) for s, n in rest.most_common()) if rest else ''
-    for g, title in GROUPS:
+    for g, title in GROUPS if 'waits' not in o else ():
         group(g, title)
     if asks['waits']:
         print('\n== It waits for you (%d)' % len(asks['waits']))
     ask(asks['waits'])
+    if 'waits' in o:
+        return
     loose = [(i, at) for i, at in M.loose() if fits(dict(id=i, at=at, act='', more=[], subject=''))]
     sounds = [(i, at) for i, at in M.unheld() if fits(dict(id=i, at=at, act='promise', more=[], subject=''))]
     left = [(g, '%d %s' % (len(of[g]), title)) for g, title in FOLDED if of[g] and g not in o and 'all' not in o]
@@ -887,7 +891,7 @@ def show_yes(M, S, fits, which):
         if M.who(p['id']) == 'curator' and fits(p) and (not which or p['id'].startswith(which[0])):
             turns[B.bare(p['id'])].append(p)
     for i, L in turns.items():
-        yes, started = [p for p in L if p['act'] == 'accept' or p['act'] == 'request' and any(q['act'] == 'offer' for q in M.leads(p))], launches(M, i)
+        yes, started = [p for p in L if p['act'] == 'accept' or p['act'] == 'request' and any(q['act'] == 'offer' for q in M.leads(p))], launches(i)
         if yes:
             print('=== %s %s, the curator, whole:\n%s' % (i, S.stamp(L[0]), quoted(M.text[i].text, '  ')))
         for p in yes:
@@ -1033,8 +1037,8 @@ def show_context(M, S, fits, length, inside=lambda t: True):
             turns.setdefault(B.bare(p['id']), []).append(p)
         return turns, [passage(i, L, n, m, c) for i, L in turns.items()], len(light) - len(keep)
     size = lambda out: sum(map(len, out)) + 2 * len(out)
-    # first the answers get shorter, then the older ones go, then the rest of the coordinator's words, and at last the curator's
-    for step in ((999, 10 ** 6, 700, {1: 500, 2: 600}), (999, 10 ** 6, 400, {1: 300, 2: 450}), (999, 10 ** 6, 300, {1: 200, 2: 350}), (12, 10 ** 6, 250, {1: 200, 2: 300}), (6, 1200, 200, {1: 160, 2: 240}), (3, 900, 160, {1: 140, 2: 200}), (0, 500, 140, {1: 0, 2: 150}), (0, 300, 100, {1: 0, 2: 110}), (0, 160, 70, {1: 0, 2: 80})):
+    # with room to spare a line of the coordinator's comes whole, however long; then the answers get shorter, then the older ones go, then the rest of the coordinator's words, and at last the curator's
+    for step in ((999, 10 ** 6, 3000, {1: 3000, 2: 3000}), (999, 10 ** 6, 1200, {1: 1200, 2: 1200}), (999, 10 ** 6, 700, {1: 500, 2: 600}), (999, 10 ** 6, 400, {1: 300, 2: 450}), (999, 10 ** 6, 300, {1: 200, 2: 350}), (12, 10 ** 6, 250, {1: 200, 2: 300}), (6, 1200, 200, {1: 160, 2: 240}), (3, 900, 160, {1: 140, 2: 200}), (0, 500, 140, {1: 0, 2: 150}), (0, 300, 100, {1: 0, 2: 110}), (0, 160, 70, {1: 0, 2: 80})):
         turns, out, gone = layout(*step)
         if size(out) <= room:
             break
@@ -1069,7 +1073,10 @@ def main(*what):
                 if inside(t) and re.search(o['figures'][0], m[0], re.I) and FIGURE.search(m[0]):
                     print('%s %s %s [%s] %s' % (t.id, t.ts[5:16].replace('T', ' '), t.who, '; '.join(x[0].strip() for x in FIGURE.finditer(m[0])), ' '.join(m[0].split())[:240]))
         return
+    tag = tag or A.lens('talk')
     M = Marks(tag)
+    if not M.points:
+        sys.exit('no marks by the name ' + tag)
     S = Print(M, says='says' in o)
     about = o.get('about') or [x for x in o.get('context', ()) if x]
     fits = lambda p: inside(M.text[B.bare(p['id'])]) and (not o.get('who') or M.who(p['id']) == o['who'][0]) and (not about or re.search(about[0], ' '.join([p.get('says', ''), p['subject'], M.words(p), *p.get('topic', ())]), re.I)) and (not o.get('matter') or (p.get('episode') or '').startswith(o['matter'][0])) and (not o.get('topic') or re.search(o['topic'][0], ' / '.join(p.get('topic', ())), re.I)) and (
