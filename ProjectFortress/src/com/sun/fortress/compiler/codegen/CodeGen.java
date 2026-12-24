@@ -3364,13 +3364,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     public void forThrow(Throw x) {
         debug("forThrow ", x);
-        Expr e = x.getExpr();
-
-        mv.visitTypeInsn(NEW, "com/sun/fortress/compiler/runtimeValues/FException");
-        mv.visitInsn(DUP);
-        e.accept(this);
+        // The value first, since the handler of a label, a try or an atomic block clears the operand stack.
+        x.getExpr().accept(this);
         // The verifier knows the value at its static type, which can be a trait.
         mv.visitTypeInsn(CHECKCAST, "com/sun/fortress/compiler/runtimeValues/FValue");
+        mv.visitTypeInsn(NEW, "com/sun/fortress/compiler/runtimeValues/FException");
+        mv.visitInsn(DUP_X1);
+        mv.visitInsn(SWAP);
         mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/compiler/runtimeValues/FException",
                            "<init>",
                            "(Lcom/sun/fortress/compiler/runtimeValues/FValue;)V");

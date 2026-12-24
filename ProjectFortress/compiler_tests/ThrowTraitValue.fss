@@ -1,4 +1,4 @@
-(* A throw of a value whose static type is a trait, compiled: a call's declared result, a parameter, and an if of two exceptions (throw.tex, section "Throw Expressions": the subexpression has a subtype of Exception). *)
+(* A throw of a value whose static type is a trait, compiled: a call's declared result, a parameter, and an if of two exceptions; and a throw of a label's, a try's and an atomic expression's value (throw.tex, section "Throw Expressions": the subexpression has a subtype of Exception). *)
 component ThrowTraitValue
 export Executable
 
@@ -8,6 +8,18 @@ object Even extends UncheckedException end
 made(): UncheckedException = Odd
 passed(e: Exception): String = throw e
 one(first: Boolean): String = throw (if first then Odd else Even end)
+
+left(first: Boolean): String = throw label out
+      if first then exit out with Odd end
+      Even
+    end out
+tried(first: Boolean): String = throw try
+      if first then throw IntegerOverflow end
+      Even
+    catch e
+      IntegerOverflow => Odd
+    end
+atomically(e: Exception): String = throw atomic e
 
 caught(f: () -> String): String =
   try
@@ -22,6 +34,11 @@ run(): () = do
   assert(caught(fn (): String => passed(Even)), "even", "a parameter of a trait's type")
   assert(caught(fn (): String => one(true)), "odd", "the first branch of an if")
   assert(caught(fn (): String => one(false)), "even", "the second branch of an if")
+  assert(caught(fn (): String => left(true)), "odd", "an exit's value")
+  assert(caught(fn (): String => left(false)), "even", "a label's own value")
+  assert(caught(fn (): String => tried(true)), "odd", "a catch clause's value")
+  assert(caught(fn (): String => tried(false)), "even", "a try's value")
+  assert(caught(fn (): String => atomically(Odd)), "odd", "an atomic expression's value")
   println("PASS")
 end
 
