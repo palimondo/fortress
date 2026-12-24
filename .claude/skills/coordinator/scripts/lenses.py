@@ -484,7 +484,7 @@ def located(path, history, ts, at=None):
         return dict(file=other.group(2), tree=other.group(1))
     if path.startswith(('/', '~')):
         return dict(file=path)
-    version = (history.text('%s:%s' % (at, path)) or ('', ''))[1] if at else history.at(path, ts)
+    version = history.at(path, ts) if at in (None, 'HEAD', 'main', 'origin/main') else (history.text('%s:%s' % (at, path)) or ('', ''))[1]
     return dict(file=path, **(dict(version=version[:12]) if version else {}), **(dict(at=at) if at else {}))
 
 

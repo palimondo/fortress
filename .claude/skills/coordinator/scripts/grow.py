@@ -35,7 +35,7 @@ RUN_UP = 100        # records that have an ID
 WAIT = 43200        # seconds that a message can have waited (conversation.Filter.sent)
 UUID = re.compile(rb'"uuid":"([0-9a-f-]{36})"')
 PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS)
-SDK = b'"promptSource":"sdk"'
+QUEUE, HUMAN, SDK = b'"type":"queue-operation"', b'"kind":"human"', b'"promptSource":"sdk"'
 named = lambda uuid: b'"uuid":"%s' % uuid.encode()
 
 
@@ -103,17 +103,18 @@ class Raw:
     def waiting(self, place, since):
         """What stands between a moment and a place and has a say in a later message: the queue, and what the curator wrote. If a
         headless session wrote in here, all lines from there on."""
-        found, headless = set(), []
-        for needle in (b'"type":"queue-operation"', b'"kind":"human"', SDK):
+        found, headless, floor = set(), [], (0, 0)
+        for needle in (QUEUE, HUMAN, SDK):
             at = self.last(needle, place)
-            while at:
-                line = self.line(at)
-                stamp = STAMP.search(line)
+            while at and at >= floor:
+                stamp = STAMP.search(self.line(at))
                 if stamp and stamp.group(1).decode() < since:
-                    break
-                if needle != SDK:
+                    if needle == QUEUE:     # it is never written again, as messages are, so it tells how far back the moment lies
+                        floor = at
+                        break
+                elif needle != SDK:
                     found.add(at)
-                elif any(map(conversation.is_headless, read([line]))):
+                elif any(map(conversation.is_headless, read([self.line(at)]))):
                     headless.append(at)
                 at = self.last(needle, at)
         lines = self.between(min(headless), place) if headless else map(self.line, sorted(found))
