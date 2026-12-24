@@ -1,0 +1,5 @@
+# The code generator goes on after a declaration that it refuses, and reports all of them.
+tests=RefusedDeclarationsAllReported
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+compile
+compile_exception_equals=x
