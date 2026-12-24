@@ -79,6 +79,7 @@ tests/DispatchRenamedGenericArmWalk.fss	one
 tests/DispatchSwappedGenericArmWalk.fss	one
 tests/DispatchSymmetricSortedWalk.fss	one
 tests/DivPrecedence.fss	one
+tests/DivRemDivModWalk.fss	one
 tests/DottedAndFunctionalOneNameRefused.fss	one
 tests/DottedMethodMeetGenericObjectBoxWalk.fss	one
 tests/DottedMethodMeetGenericObjectInstancesWalk.fss	one
@@ -334,6 +335,7 @@ tests/TypeAliasNotTraitRefused.fss	one
 tests/TypeAliasOverloadRefused.fss	one
 tests/TypeAliasRecursiveRefused.fss	one
 tests/TypecaseNoMatchUncheckedWalk.fss	one
+tests/TypecaseTupleArmMixedBinderWalk.fss	one
 tests/TypecaseTupleArmUndefinedNameRefusedWalk.fss	one
 tests/TypecaseTypeOnlyElementWalk.fss	one
 tests/TypecaseTypeParamArmWalk.fss	one
@@ -482,6 +484,7 @@ tests/overloadTest8.fss	one
 tests/postfixTest.fss	one
 tests/precedence.fss	one
 tests/primeCharacter.fss	one
+tests/printTests.fss	one
 tests/rangeOperators.fss	one
 tests/restTest.fss	one
 tests/restTest2.fss	one

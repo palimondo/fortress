@@ -1,0 +1,17 @@
+(* A throw expression as an element of a tuple throws, compiled: its type BottomType is a subtype of every type (types-vals-vars.tex, section "Special Types"). *)
+component XXXThrowInTupleCompiled
+export Executable
+
+object Stop extends UncheckedException end
+
+run(): () = do
+  k: ZZ32 = 2
+  s: Any = try (throw Stop, k) catch e Stop => "caught" end
+  assert(typecase s of
+           String => true
+           else => false
+         end, "the throw in the tuple is caught")
+  println("PASS")
+end
+
+end
