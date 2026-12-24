@@ -1,4 +1,4 @@
-(* On the compiled path, a builtinPrimitive string that names a helper in a declaration with a varargs parameter is not rewritten, so its body stays a call of builtinPrimitive. *)
+(* On the compiled path, a declaration with a varargs parameter is refused at its builtinPrimitive string: no Java type carries the parameter. *)
 component XXXNativeHelperVarargsCompiled
 export Executable
 

@@ -894,6 +894,27 @@ interface Node() extends HasAt;
                         _RewriteFnApp(Expr function, Expr argument)
                                      implements InAfterTypeChecking;
                         /**
+                         * a native operation: the body of a declaration that is
+                         * bound to a static Java method, a helper
+                         * PreDisambiguationDesugaringVisitor makes it of a body
+                         * builtinPrimitive("...") that names a helper.
+                         *
+                         * <text>
+                         * the string
+                         *
+                         * <args>
+                         * the declaration's parameters, self first
+                         *
+                         * <helper>
+                         * the Java method that the type checker chose for the
+                         * declaration's types; none before it, and under walk,
+                         * which chooses when it loads the declaration
+                         *
+                         * e.g.) builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intNeg")
+                         */
+                        NativeOperation(String text, List<Expr> args,
+                                        Option<NativeHelper> helper = Option.<NativeHelper>none());
+                        /**
                          * expression using operators
                          * (list of ops allows cross-API overloading)
                          * OpExpr ::= EncloserOp OpExpr? EncloserOp?
@@ -1757,6 +1778,17 @@ interface Node() extends HasAt;
                         IdOrOp originalName,
                         Option<ArrowType> type,
                         Option<ArrowType> schema = Option.<ArrowType>none());
+
+            /**
+             * a static Java method and the types at which Fortress reads it, from
+             * the one table of the types that cross (compiler/NativeTypes)
+             * javaClass: the full name of its class
+             * descriptor: its JVM descriptor
+             * domain: the Fortress type of each Java parameter
+             * range: the Fortress type of the Java result
+             */
+            NativeHelper(String javaClass, String method, String descriptor,
+                         List<Type> domain, Type range);
 
             /** syntactic abstraction nodes ************************************/
 
