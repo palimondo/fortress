@@ -54,7 +54,7 @@ OWED = [('user', 'One use for the register is my letters. Can it find a name? Bu
         ('assistant', 'A hook is on the shelf.'),
         ('user', 'Not that hook, thank you.')]
 TALK += OWED
-# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 36. "between" is a text between two calls
+# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 39. "between" is a text between two calls
 LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. Put the paint on the shopping list. Always lock the shed.'),
          ('assistant', "The gate is on the list for Saturday. The paint is on the list. I've recorded the rule about the shed."),
          ('user', 'I said it before: order the seeds. And is the shed dry or not?'),
@@ -90,7 +90,10 @@ LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. P
          ('assistant', 'The pump gets two pipes. I could stop the pump at noon. Do you want me to stop it then?'),
          ('user', 'No. Paint the stairs white. And the rail as well.'),
          ('assistant', 'The pump now runs on four pipes. The rail is painted after the stairs.'),
-         ('assistant', 'Two brushes are worn out. They get replaced on Monday.\n\nThe stairs need two coats. The second one comes on Tuesday.')]
+         ('assistant', 'Two brushes are worn out. They get replaced on Monday.\n\nThe stairs need two coats. The second one comes on Tuesday.'),
+         ('user', 'You broke the vase by haste. Fix the script for the lamps.'),
+         ('assistant', 'The haste is on the held list for later. The script now reads the restated PLAN and counts the lamps.'),
+         ('assistant', 'The mats stay brown.\n\nThe rug goes to the hall, unless you object.')]
 said = lambda *L: '\n'.join(json.dumps(x) for x in L)
 
 
@@ -308,6 +311,12 @@ def lists():
     point(35, 'promise', 'The rail is painted after the stairs.', i(34, 3), subject='rail', episode=i(34, 2))
     point(36, 'promise', 'They get replaced on Monday.', subject='brush')
     point(36, 'promise', 'The second one comes on Tuesday.', i(34, 2), subject='stairs', episode=i(34, 2))
+    point(37, 'request', 'You broke the vase by haste.', subject='haste')
+    point(37, 'request', 'Fix the script for the lamps.', subject='script')
+    point(38, 'inform', 'The haste is on the held list for later.', i(37, 1), more=['deferred'], subject='haste')
+    point(38, 'inform', 'The script now reads the restated PLAN and counts the lamps.', i(37, 2), more=done, subject='script')
+    point(39, 'decide', 'The mats stay brown.', subject='mats')
+    point(39, 'decide', 'The rug goes to the hall', subject='rug')
     K.keep('marks-hand', L, 'by hand', 'conversation')
     M = Q.Marks('hand')
     of = {i_: (s, by) for s, by, p, again in M.owed() for i_ in (p['id'], *again)}
@@ -344,9 +353,15 @@ def lists():
     assert 'since then, said to be done by %s' % i(24, 2) in out and 'since then, put off by %s' % i(24, 4) in out, out
     out = shown(Q, 'hand', '--context', 'oven')
     assert 'The oven is clean. It took 3 hours.' in out and '; .3 says' in out and '.2 offers' not in out and '.2 says it is done' in out, out
-    # ways that nobody has chosen from wait for the curator as one choice; an order that takes up an offer is a yes to it; a no to an ask that a script had to mark is a no
+    assert shown(Q, 'hand', '--owed').count('The haste is on the held list') == 1 and of[i(37, 2)][0] == 'said to be done', of[i(37, 2)]          # what put it off stands with it alone; PLAN named is not PLAN written into
+    # the offers beside the yeses of one message come once
+    out = shown(Q, 'hand', '--yes', ident(23))
+    assert out.count('beside it, untouched: %s ' % i(17, 2)) == 1 and out.count('beside it, ') == 6 and 'covers: %s ' % i(22, 3) in out, out
+    # what it settled and asks an objection to waits for the curator in front; what it settled without asking is counted
+    assert 'the coordinator, settled, if you don\'t object: "The rug goes to the hall"' in shown(Q, 'hand', '--owed') and 'The mats stay brown' not in shown(Q, 'hand', '--owed') and 'The mats stay brown' in shown(Q, 'hand', '--owed', '--alone')
+    # ways that nobody has chosen from wait for the curator as one choice; an order that goes back to an offer is perhaps the yes to it; a no to an ask that a script had to mark is a no
     assert waits[i(30, 1)][0] == 'a choice, 2 ways' and i(30, 2) in waits[i(30, 1)][1] and '%s 01-01 10:30 the coordinator, a choice, 2 ways: "1. **Green,** as before" / "2. **Blue,** like the door"' % i(30, 1) in shown(Q, 'hand', '--owed'), waits
-    assert M.fate(M.points[i(31, 1)]) == ('covered, by an order', i(32, 1)) and i(31, 1) not in waits and '=== %s 01-01 10:32, the curator, whole:' % ident(32) in shown(Q, 'hand', '--yes', ident(32))
+    assert M.fate(M.points[i(31, 1)]) == ('perhaps covered, by an order that goes back to it', i(32, 1)) and waits[i(31, 1)][0] == 'offered' and '=== %s 01-01 10:32, the curator, whole:' % ident(32) in shown(Q, 'hand', '--yes', ident(32))
     assert i(34, 1) not in of and i(33, 2) not in waits and M.fate(M.points[i(33, 2)])[0] == 'refused', (of, waits)
     # the matter: what stands beside it in the same message on the same episode, and what no longer holds
     out = shown(Q, 'hand', '--context', 'stairs')

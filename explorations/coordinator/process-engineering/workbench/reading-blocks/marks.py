@@ -61,10 +61,11 @@ FIGURE = re.compile(r'(?<![\w.])(?:about |some |around |~)?\$?\d[\d.,]*\s?(?:%|[
 POINT = re.compile(r'\b[0-9a-f]{8}-[0-9a-f]{4}\.\d+\b')
 PROMISE = re.compile(r"\b(I['’]ll|I will|I shall|you['’]ll (?:get|have|see|hear|find)|you(?: will)? get\b|comes? back to you|come to you|waits? for your|needs? your|(?:your|with your) (?:go|yes|word)\b|next time|later today|from now on)", re.I)
 LATER = re.compile(r"\b(?:you['’]ll|to you|bring you|tell you|send you|give you|show you|later|next|after|when|once|until|goes? into)\b", re.I)
-LISTED = re.compile(r"\b(?:on|to|onto|in|into) (?:the|my|our|your|its) (?:\w+[ -])?(?:list|line|queue|ledger|plan|backlog|boot note|record)\b|\bPLAN\b|\b(?:queue|held|ledger|plan) (?:items?|lines?|rows?|list)\b|\b(?:listed|lists|queued|filed|noted|parked|recorded|written down|on record)\b|\b(?:open(?:ed)?|added|wrote) (?:an? |the )?(?:\w+ )?(?:item|row|entry|line)\b", re.I)
+LISTED = re.compile(r"\b(?:on|to|onto|in|into) (?:the|my|our|your|its) (?:\w+[ -])?(?:list|line|queue|ledger|plan|backlog|boot note|record)\b|\b(?:in|into|to|onto) PLAN\b|\bPLAN (?:now )?(?:lists|has|carries|holds|names)\b|\b(?:queue|held|ledger|plan) (?:items?|lines?|rows?|list)\b|\b(?:listed|lists|queued|filed|noted|parked|recorded|written down|on record)\b|\b(?:open(?:ed)?|added|wrote) (?:an? |the )?(?:\w+ )?(?:item|row|entry|line)\b", re.I)
 TO_WRITE = re.compile(r'\b(?:record|write|note|list|file|add|put|log|queue|remember|keep|document|entry|rule|skill)\b', re.I)
 LAUNCHED = re.compile(r"\b(?:launched|started|resumed|sent (?:a|the|out)|armed|(?:is|are) (?:now )?running)\b", re.I)
 BACK = re.compile(r"\W*(?:it|its|that|this|they|their|these|those|both|he|his|she|then|the (?:first|second|third|other|latter|rest)|one|two|each)\b(?! of you)", re.I)
+OBJECT = re.compile(r"\b(?:say|tell me|shout) (?:so )?if\b|\bunless you\b|\bif you (?:object|disagree|read it|see it|mind|['’]d rather|would rather)\b", re.I)
 GO = re.compile(r'\b(?:go|yes|launch\w*|start\w*)\b', re.I)
 THING = re.compile(r'\b(?:batch|item|run|phase|rung|stage|step|part|wave)\s\d+[A-Za-z]?\b|\b[RPF]-\d+\b', re.I)
 BEGUN = re.compile(r"\b(?:is|are|I['’]m|it['’]s|I am)\s+(?:now |still |already |just )?(?!going|coming|waiting|leaving|keeping)\w+ing\b|\b(?:I['’]ve|I have|have|it['’]s|has|is|are)\s+(?:now |just |already )?(?:started|launched|sent|asked|told)\b|\b(?:is|are) (?:out|on it|at work|under ?way)\b|\b(?:also|now) (?:runs|looks|writes|counts|checks|reads)\b", re.I)
@@ -234,7 +235,7 @@ class Marks:
                 said.append((self.ts(r), 'closed', r['id']))
             elif r['act'] == 'reject' or 'alloNegative' in r['more']:
                 said.append((self.ts(r), None, r['id']))
-        for on in [p] + [q for q in self.leads(p) if his and p['act'] in ('accept', 'request') and q['act'] in ('offer', 'suggest')]:         # what is done about the offer is done about the yes to it
+        for on in [p] + [q for q in self.leads(p) if p['act'] == 'accept' and q['act'] in ('offer', 'suggest')]:         # what is done about the offer is done about the yes to it
             for link, q in self.came[on['id']]:
                 if link == 'to' and self.who(q['id']) == 'coordinator' and (I.DONE in q['more'] or q['act'] == 'answer' and self.wants_words(p)):
                     for r in self.by_curator(q):
@@ -247,7 +248,7 @@ class Marks:
 
     def only_listed(self, q, p):
         """Whether finished work was no more than putting the thing on a list. For a correction, a rule or a wish to write it down that is all."""
-        wanted = ' '.join(self.words(x) for x in [p] + (self.leads(p) if p['act'] in ('accept', 'request') else []))
+        wanted = ' '.join(self.words(x) for x in [p] + (self.leads(p) if p['act'] == 'accept' else []))
         return bool(LISTED.search(self.words(q))) and not (p['act'] in ('reject', 'decide') or 'standing' in p['more'] or LISTED.search(wanted) or TO_WRITE.search(wanted))
 
     def claim(self, p):
@@ -255,7 +256,7 @@ class Marks:
         takes. What leads to a point that says the same thing again is a hint, since a later go took the two for one."""
         his, now = self.who(p['id']) == 'curator', ('open', '')
         came = {q['id']: q for link, q in self.came[p['id']] if link == 'to'}
-        if his and p['act'] in ('accept', 'request'):
+        if his and p['act'] == 'accept':
             came.update({q['id']: q for on in self.leads(p) if on['act'] in ('offer', 'suggest') for link, q in self.came[on['id']] if link == 'to' and self.ts(q) > self.ts(p)})
         for q in sorted(came.values(), key=self.ts):
             if q['id'] == p['id']:
@@ -325,7 +326,7 @@ class Marks:
         for s, by, p, again in L:
             if self.who(p['id']) == 'coordinator' and s not in CLOSED:
                 up = [q for i in (p['id'], *again) for q in self.leads(self.points[i])]
-                up += [r for q in up if q['act'] in ('offer', 'suggest') for r in self.by_curator(q) if r['act'] in ('accept', 'request')]          # a promise that takes up an offer keeps the yes to it
+                up += [r for q in up if q['act'] in ('offer', 'suggest') for r in self.by_curator(q) if r['act'] == 'accept']          # a promise that takes up an offer keeps the yes to it
                 up = [node[home[q['id']]] for q in up if q['id'] in home]
                 up = [x for x in up if x[0] not in CLOSED and place(x[2]) < place(p)]
                 if up:
@@ -468,13 +469,14 @@ class Marks:
         """(what became of an offer, the ID that shows it), up to a moment. What the curator said last to this very offer counts. A yes to
         other words of the same text, and what they said later to an offer that says the same, are told with a "perhaps" and an "if"."""
         def word(r):
-            return 'put off' if 'deferred' in r['more'] else ('covered, on a condition' if 'conditional' in r['more'] else 'covered') if r['act'] == 'accept' else 'covered, by an order' if r['act'] == 'request' else 'refused' if r['act'] == 'reject' else ''
+            return 'put off' if 'deferred' in r['more'] else ('covered, on a condition' if 'conditional' in r['more'] else 'covered') if r['act'] == 'accept' else 'refused' if r['act'] == 'reject' else ''
         said = [r for x in self.twins(q) for r in self.by_curator(x) if self.ts(r) <= until]
         for r in reversed(said):
             if word(r):
                 return word(r), r['id']
-        if said:
-            return 'spoken to, without a yes or a no', said[-1]['id']
+        if said:            # an order leads to what set it off, which may be the offer that it takes up, or no more than words of it
+            order = [r['id'] for r in said if r['act'] == 'request']
+            return ('perhaps covered, by an order that goes back to it', order[-1]) if order else ('spoken to, without a yes or a no', said[-1]['id'])
         beside = [r for r in self.yes_to[B.bare(q['id'])] if self.ts(r) <= until and not any(B.bare(x['id']) == B.bare(q['id']) and x['act'] in ('offer', 'suggest') for x in self.leads(r))]
         if beside:
             return 'perhaps covered, the yes leads to other words of this text', beside[0]['id']
@@ -542,9 +544,15 @@ class Marks:
     def for_curator(self):
         """What waits for a word of the curator's: put off, settled alone, offered, asked or suggested, and they have said nothing to it, or
         nothing to an offer that is a yes or a no."""
-        spoken = [p for p in self.points.values() if p['act'] == 'offer' and self.who(p['id']) == 'coordinator' and self.fate(p)[0].startswith(('put off', 'spoken to'))]
+        spoken = [p for p in self.points.values() if p['act'] == 'offer' and self.who(p['id']) == 'coordinator' and self.fate(p)[0].startswith(('put off', 'spoken to', 'perhaps covered, by an order'))]
         alone = [p for p in self.points.values() if self.who(p['id']) == 'coordinator' and (p['act'] == 'decide' or 'deferred' in p['more']) and p['act'] != 'promise' and not self.got(p)]
         return sorted({p['id']: p for p in alone + spoken + self.unanswered()}.values(), key=self.ts)
+
+    def invites(self, p):
+        """Whether the sentence of what the coordinator settled, or the one beside it in the same paragraph, asks for an objection."""
+        text, (a, b) = self.text[B.bare(p['id'])].text, p['at']
+        a, b = max(text.rfind('\n', 0, a) + 1, a - 300), min([x for x in (text.find('\n', b), b + 300) if x >= 0] + [len(text)])
+        return bool(OBJECT.search(text[a:b]))
 
     def asks(self, fits=lambda p: True):
         """for_curator() for the eye: [(the kind, the latest of those that say the same, the others)], the latest first within a kind, since an
@@ -555,7 +563,9 @@ class Marks:
                 group = [q for q in self.same(p) if q['id'] != p['id']]
                 done |= {q['id'] for q in group}
                 since = [q for link, q in self.came[p['id']] if link == 'to' and self.who(q['id']) == 'coordinator' and (q['act'] in ('decide', 'answer', 'inform') or I.DONE in q['more']) and self.ts(q) > self.ts(p)]
-                kind = 'settled alone' if since and p['act'] in ('offer', 'question', 'suggest') and not self.by_curator(p) else 'put off' if 'deferred' in p['more'] and p['act'] != 'offer' else kinds.get(p['act'], p['act'])
+                if self.by_curator(p) and any(I.DONE in q['more'] for q in since):          # they spoke to it, and it was carried out
+                    continue
+                kind = 'settled, if you don\'t object' if p['act'] == 'decide' and 'deferred' not in p['more'] and self.invites(p) else 'settled alone' if since and p['act'] in ('offer', 'question', 'suggest') and not self.by_curator(p) else 'put off' if 'deferred' in p['more'] and p['act'] != 'offer' else kinds.get(p['act'], p['act'])
                 out.append(('passed over' if kind == 'suggested' and B.bare(p['id']) in self.spoken_to else kind, p, [q['id'] for q in group]))
         choice = collections.defaultdict(list)          # ways of one text on one subject, and none is chosen: one thing to decide
         for x in out:
@@ -566,7 +576,7 @@ class Marks:
                 some = sorted((x[1] for x in some), key=lambda p: p['at'])
                 out = [x for x in out if x[0] != 'suggested' or not any(x[1] is p for p in some)] + [('a choice, %d ways' % len(some), some[0], [p['id'] for p in some[1:]])]
         out = [('offered, and you put it off' if kind == 'offered' and self.fate(p)[0] == 'put off' else kind, p, again) for kind, p, again in out]
-        order = ('offered', 'asked', 'suggested', 'settled alone', 'offered, and you put it off', 'put off', 'passed over')
+        order = ('offered', 'asked', "settled, if you don't object", 'suggested', 'settled alone', 'offered, and you put it off', 'put off', 'passed over')
         return sorted(out, key=lambda x: order.index(x[0]) if x[0] in order else 1)
 
     @functools.cached_property
@@ -770,7 +780,7 @@ def show_owed(M, S, fits, o):
             print('     a commit with like words: %s %s %s' % (h, t[5:16].replace('T', ' '), text[:140]))
 
     asks = collections.defaultdict(list)
-    shown = {j for g, x, below in E if g in dict(GROUPS) for y in (x, *below) for j in (y[2]['id'], *y[3])}
+    shown = {j for g, x, below in E if g in dict(GROUPS) for y in (x, *below) for j in (y[2]['id'], *y[3], y[1] if y[0] == 'put off' else '')}
     for x in M.asks(fits):
         if shown & {x[1]['id'], *x[2]}:         # it stands above as a promise
             continue
@@ -881,10 +891,10 @@ def show_yes(M, S, fits, which):
         if yes:
             print('=== %s %s, the curator, whole:\n%s' % (i, S.stamp(L[0]), quoted(M.text[i].text, '  ')))
         for p in yes:
-            covered, others = M.yes(p)
-            print(' - the %s .%s%s: %s' % ('yes' if p['act'] == 'accept' else 'order, which takes up an offer,', p['id'].partition('.')[2], ''.join(', ' + x for x in p['more']), S.words(p)))
+            covered = M.yes(p)[0]
+            print(' - the %s .%s%s: %s' % ('yes' if p['act'] == 'accept' else 'order, which goes back to an offer,', p['id'].partition('.')[2], ''.join(', ' + x for x in p['more']), S.words(p)))
             for q in covered:
-                state, by = M.state(dict(p, to=[dict(id=q['id'])]))
+                state, by = M.state(dict(p, act='accept', to=[dict(id=q['id'])]))
                 print('   covers: ' + S.line(q, 700))
                 if len(covered) > 1:
                     print('      since then, %s%s' % (state, ' by ' + S.short(by) if by else ''))
@@ -896,8 +906,11 @@ def show_yes(M, S, fits, which):
             for t in p.get('to', ()):
                 if t.get('id') not in {q['id'] for q in covered} and M.place(p, t):
                     print('   to: ' + M.place(p, t, 700))
-            for fate, by, q in others:
-                print('   beside it, %s%s: %s' % (fate, ' by %s' % S.short(by, 120) if by else '', S.line(q)))
+        beside, mine = {}, {q['id'] for p in yes for q in M.yes(p)[0]}
+        for p in yes:
+            beside.update({q['id']: (fate, by, q) for fate, by, q in M.yes(p)[1] if q['id'] not in mine})
+        for fate, by, q in beside.values():
+            print(' - beside it, %s%s: %s' % (fate, ' by %s' % S.short(by, 120) if by else '', S.line(q)))
         for t in dict.fromkeys(B.bare(t['id']) for p in yes for t in p.get('to', ()) if t.get('id') and B.bare(t['id']) in M.text):
             if t in told:
                 print(' - the text that it answers, %s: above' % t)
