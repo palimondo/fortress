@@ -3861,8 +3861,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                 params.set(0, NodeFactory.makeParam(params.get(0).getName(), selfType));
             }
             int modifiers = ACC_PUBLIC | ACC_STATIC ;
-            /* The body's types name the declaration's static parameters and where-clause variables. */
-            CodeGen bcg = new CodeGen(cg, cg.typeAnalyzer.extendJ(header.getStaticParams(), header.getWhereClause()));
+            /* The body's types name the declaration's static parameters and where-clause variables;
+               the bounds are those that the checker read it with, also a lifted coercion's. */
+            CodeGen bcg = new CodeGen(cg, STypesUtil.analyzerInside(fndecl, cg.typeAnalyzer));
             bcg.generateActualMethodCode(modifiers, applied_method, modified_sig, params, selfIndex,
                                          selfIndex != Naming.NO_SELF, body,
                                          header.getReturnType().unwrap(null));

@@ -531,6 +531,10 @@ object STypesUtil {
     }
   }
 
+  /** The analyzer inside the function's declaration, for the code generator. */
+  def analyzerInside(f: FnDecl, analyzer: TypeAnalyzer): TypeAnalyzer =
+    analyzer.extend(toListFromImmutable(f.getHeader.getStaticParams), whereInside(f)(analyzer))
+
   /**
    * Whether the overloading is an object's constructor, whose arrow carries
    * the object's where clause (STypeEnv): its unambiguous name is the
