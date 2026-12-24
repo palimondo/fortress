@@ -26,6 +26,7 @@ import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
+import com.sun.fortress.compiler.index.ParametricOperator
 import com.sun.fortress.compiler.index.ProperTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.index.TypeConsIndex
@@ -785,12 +786,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             (p.getName.getText, op.getText, !around(op.getText)) }
     }
 
-    /* Whether f is an operator method whose name is an opr parameter of its trait or object. */
-    private def isOprParameterMethod(f: JavaFunctional): Boolean = f match {
-      case m: JavaFunctionalMethod => oprParameterTexts(m.traitStaticParameters).contains(m.name.getText)
-      case _ => false
-    }
-
     /* The methods that the trait or object ti declares or inherits, as gatherMethods reads them
      * with ti's static parameters bound. ti is named as the unit's trait table finds it: by its
      * own name where the unit declares it, else by its name qualified with the api that declares
@@ -805,9 +800,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
       toSet(allMethods(tt, ta).secondSet).toList
     }
 
-    /* An operator method whose name is an opr parameter of its trait or object must satisfy the
-     * overloading rules with every operator declaration of its unit (trait-parameters.tex,
-     * "Operator Parameters"). Each such method is read at each instance of its type that the unit
+    /* An operator method whose name is an opr parameter of its trait or object (the index's
+     * ParametricOperator) must satisfy the overloading rules with every operator declaration of
+     * its unit (trait-parameters.tex, "Operator Parameters"). Each such method is read at each instance of its type that the unit
      * makes (oprInstances), its type's static arguments in place: at the operator that the
      * instance passes for the parameter, or, where it passes an opr parameter of a declaration
      * around it, at each operator that the unit declares; where the unit makes no instance of the
@@ -819,9 +814,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def checkOprParameterMethods(kindAndName: String): Unit = {
       val declared = toSet(compilation_unit.functions.firstSet).toList.flatMap(n =>
         toSet(compilation_unit.functions.matchFirst(n)).toList.map(_.asInstanceOf[JavaFunctional]))
-      val oprMethods = declared.filter(isOprParameterMethod).map(_.asInstanceOf[JavaFunctionalMethod])
+      val oprMethods = declared.collect { case m: ParametricOperator => m }
       if (oprMethods.isEmpty) return
-      lazy val unitOperators = declared.filter(f => f.name.isInstanceOf[Op] && !isOprParameterMethod(f))
+      lazy val unitOperators = declared.filter(f => f.name.isInstanceOf[Op] && !f.isInstanceOf[ParametricOperator])
                                        .map(_.name.getText).distinct.sorted
       def key(f: JavaFunctional) = f.name.getText + " " + f.getSpan
       def lifted(p: StaticParam) = p match {
@@ -862,7 +857,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         for ((instance, names) <- readings ; n <- names) {
           val op = NF.makeOp(m.name.asInstanceOf[Op], n)
           val others = getFunctionsFromCompilationUnit(compilation_unit, op).filter(_._3.forall(g =>
-                         !isOprParameterMethod(g) && !own(key(g))))
+                         !g.isInstanceOf[ParametricOperator] && !own(key(g))))
           if (!others.isEmpty) {
             val before = errors
             checkFunctionOverloading(kindAndName, op, others, globalOracle)
