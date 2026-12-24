@@ -3367,6 +3367,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         mv.visitTypeInsn(NEW, "com/sun/fortress/compiler/runtimeValues/FException");
         mv.visitInsn(DUP);
         e.accept(this);
+        // The verifier knows the value at its static type, which can be a trait.
+        mv.visitTypeInsn(CHECKCAST, "com/sun/fortress/compiler/runtimeValues/FValue");
         mv.visitMethodInsn(INVOKESPECIAL, "com/sun/fortress/compiler/runtimeValues/FException",
                            "<init>",
                            "(Lcom/sun/fortress/compiler/runtimeValues/FValue;)V");
