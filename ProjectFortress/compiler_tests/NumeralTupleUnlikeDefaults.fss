@@ -1,0 +1,110 @@
+(* The numerals at one position of the tuples that end the branches of an if, or the results of another join, take together the narrowest default that holds them, where names without declared types are bound to the tuples (inference.tex, "A Numeral Whose Conversions Tie"). *)
+component NumeralTupleUnlikeDefaults
+export Executable
+
+object Odd extends UncheckedException end
+
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: ZZ): String = "ZZ " || x
+tn(x: RR64): String = "RR64 " || x
+
+pairOf(k: ZZ64): (ZZ64, ZZ32) = (k, 9)
+
+two(k: ZZ32): String = do
+    (a, b) = if k = 1 then (1, 2) else (3000000000, 4) end
+    tn(a) || " " || tn(b)
+  end
+
+three(k: ZZ32): String = do
+    (a, b) = if k = 1 then (1, 2) elif k = 2 then (3000000000, 4) else (30000000000000000000, 5) end
+    tn(a) || " " || tn(b)
+  end
+
+withRadixPoint(k: ZZ32): String = do
+    (a, b) = if k = 1 then (1, 2.5) else (0.5, 4) end
+    tn(a) || " " || tn(b)
+  end
+
+nested(k: ZZ32): String = do
+    (p, c) = if k = 1 then ((1, 2), 3) else ((3000000000, 4), 5) end
+    (a, b) = p
+    tn(a) || " " || tn(b) || " " || tn(c)
+  end
+
+joinInTuple(k: ZZ32): String = do
+    (a, b) = if k < 3 then (if k = 1 then 1 else 3000000000 end, 2) else (3, 4) end
+    tn(a) || " " || tn(b)
+  end
+
+ofTypecase(x: Any): String = do
+    (a, b) = typecase x of
+        s: String => (1, 2)
+        n: ZZ32 => (3000000000, 4)
+        else => throw Odd
+      end
+    tn(a) || " " || tn(b)
+  end
+
+ofLabel(k: ZZ32): String = do
+    (a, b) = label out
+        if k = 1 then exit out with (1, 2) end
+        if k = 2 then exit out with (3000000000, 4) else (5, 6) end
+      end out
+    tn(a) || " " || tn(b)
+  end
+
+besideOneType(k: ZZ32, n: ZZ64): String = do
+    (a, b) = if k = 1 then (n, 2) else (n, 3000000000) end
+    tn(a) || " " || tn(b)
+  end
+
+besideCall(k: ZZ32, n: ZZ64): String = do
+    (a, b) = if k = 1 then pairOf(n) else (n, 2) end
+    tn(a) || " " || tn(b)
+  end
+
+besideNumber(k: ZZ32, r: RR64): String = do
+    (a, b) = if k = 1 then ("one", r) else ("two", 0) end
+    a || " " || tn(b)
+  end
+
+besideThrow(k: ZZ32): String = do
+    (a, b) = if k = 1 then (1, 2) elif k = 2 then (3000000000, 4) else throw Odd end
+    tn(a) || " " || tn(b)
+  end
+
+declared(k: ZZ32): String = do
+    (a, b): (ZZ64, ZZ32) = if k = 1 then (1, 2) else (3000000000, 4) end
+    tn(a) || " " || tn(b)
+  end
+
+run(): () = do
+    k: ZZ32 = 1
+    n: ZZ64 = 7
+    assert(two(1), "ZZ64 1 ZZ32 2", "an if, the first of two sizes")
+    assert(two(2), "ZZ64 3000000000 ZZ32 4", "an if, the second of two sizes")
+    assert(three(1), "ZZ 1 ZZ32 2", "three branches of three sizes, the first")
+    assert(three(2), "ZZ 3000000000 ZZ32 4", "three branches of three sizes, the second")
+    assert(three(3), "ZZ 30000000000000000000 ZZ32 5", "three branches of three sizes, the third")
+    assert(withRadixPoint(1), "RR64 1.0 RR64 2.5", "a radix point beside a whole numeral, the first branch")
+    assert(withRadixPoint(2), "RR64 0.5 RR64 4.0", "a radix point beside a whole numeral, the second branch")
+    assert(nested(1), "ZZ64 1 ZZ32 2 ZZ32 3", "a pair in a pair")
+    assert(nested(2), "ZZ64 3000000000 ZZ32 4 ZZ32 5", "a pair in a pair, the second branch")
+    assert(joinInTuple(1), "ZZ64 1 ZZ32 2", "an if inside a tuple of a branch")
+    assert(joinInTuple(3), "ZZ64 3 ZZ32 4", "the tuple beside it")
+    assert(ofTypecase("s"), "ZZ64 1 ZZ32 2", "a typecase")
+    assert(ofTypecase(k), "ZZ64 3000000000 ZZ32 4", "a typecase, the second clause")
+    assert(ofLabel(1), "ZZ64 1 ZZ32 2", "an exit from a label")
+    assert(ofLabel(3), "ZZ64 5 ZZ32 6", "the label's own tuple")
+    assert(besideOneType(1, n), "ZZ64 7 ZZ64 2", "numerals of two sizes beside values of one type")
+    assert(besideCall(1, n), "ZZ64 7 ZZ32 9", "a call's pair beside a pair with a numeral")
+    assert(besideCall(2, n), "ZZ64 7 ZZ32 2", "a pair with a numeral beside a call's pair")
+    assert(besideNumber(1, 0.5), "one RR64 0.5", "a value beside a numeral of another default")
+    assert(besideNumber(2, 0.5), "two RR64 0.0", "a numeral beside a value of another type")
+    assert(besideThrow(1), "ZZ64 1 ZZ32 2", "two pairs beside a throw")
+    assert(declared(1), "ZZ64 1 ZZ32 2", "names of declared types")
+    println("PASS")
+end
+
+end

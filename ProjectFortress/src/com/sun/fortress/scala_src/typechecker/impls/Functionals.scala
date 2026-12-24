@@ -1392,7 +1392,8 @@ trait Functionals { self: STypeChecker with Common =>
    * The expression with each numeral in its result positions converted into
    * its default: a numeral alone, each element of a tuple on its own, and the
    * results of a join (resultLeaves), as an if's branches, all numerals,
-   * together, into the narrowest default that holds them all.
+   * together, into the narrowest default that holds them all, or all tuples,
+   * the numerals at each position together (tupleJoin).
    * Any other expression is returned as it is: the default applies to a
    * numeral, never to an expression of a numeral's type.
    */
@@ -1500,23 +1501,40 @@ trait Functionals { self: STypeChecker with Common =>
   }
 
   /**
-   * A join with a tuple among its results, each tuple's numerals at their
-   * defaults: numerals of different values have different types, so the
-   * branches meet at one type only once their numerals take their defaults.
-   * A result of type Bottom, an exit or a throw, gives no value. None where
-   * the results are then not of one type, or of one that holds an
-   * intersection, as the name of a typecase clause beside the selector's type
-   * has: the run time has no class for a tuple of it.
+   * The one type that the results have once their numerals take their
+   * defaults, where numerals stand in tuples: the numerals at one position
+   * take together the narrowest default that holds them all, the results'
+   * tuples of one size position by position. None where the results then have
+   * no one type, or one that holds an intersection, as the name of a typecase
+   * clause beside the selector's type has: the run time has no class for a
+   * tuple of it. A result of type Bottom, an exit or a throw, gives no value.
    */
-  private def tupleJoin(e: Expr): Option[Expr] = {
-    val leaves = resultLeaves(e).filter(l => !getType(l).exists(_.isInstanceOf[BottomType]))
-    if (!leaves.exists(_.isInstanceOf[TupleExpr])) return None
-    val defaults = leaves.map(defaultNumeral)
-    val types = defaults.map(getType(_).getOrElse(return None))
-    if (defaults.zip(leaves).forall { case (d, l) => d eq l } || !types.forall(sameType(_, types.head)) ||
-        types.exists(holdsIntersection)) None
-    else joinInto(e, types.head)
+  private def meetingByPosition(results: List[Expr]): Option[Type] = {
+    val values = results.flatMap(valuesOf)
+    val (numerals, others) = values.partition(NumeralConversion.isNumeral)
+    val tuples = others.collect { case STupleExpr(_, es, None, Nil, _) => es }
+    val typed = others.filter { case STupleExpr(_, _, None, Nil, _) => false; case _ => true }
+    if (tuples.exists(_.size != tuples.head.size)) return None
+    val types = (if (numerals.isEmpty) Nil else List(numeralMeeting(numerals).getOrElse(return None))) ++
+                (if (tuples.isEmpty) Nil else List(NF.makeTupleType(NU.getSpan(results.head),
+                   toJavaList(tuples.transpose.map(meetingByPosition(_).getOrElse(return None)))))) ++
+                (if (values.isEmpty) results else typed).map(getType(_).getOrElse(return None))
+    if (types.exists(holdsIntersection)) None else oneType(types)
   }
+
+  /** A join with a tuple among its results, its numerals at their defaults position by position (meetingByPosition). */
+  private def tupleJoin(e: Expr): Option[Expr] =
+    if (givesTuple(e) && numeralResult(e)) meetingByPosition(List(e)).flatMap(joinInto(e, _)) else None
+
+  /** Whether the expression is a written tuple, or a join with one among its results. */
+  private def givesTuple(e: Expr): Boolean = resultLeaves(e).exists(_.isInstanceOf[TupleExpr])
+
+  /** The results of an expression that give it a value: all but those of type Bottom, an exit or a throw. */
+  private def valuesOf(e: Expr): List[Expr] =
+    resultLeaves(e).filter(l => !getType(l).exists(_.isInstanceOf[BottomType]))
+
+  /** The one type that all the types are; None where two differ, or of no type. */
+  private def oneType(types: List[Type]): Option[Type] = types.headOption.filter(t => types.forall(sameType(_, t)))
 
   private def sameType(s: Type, t: Type): Boolean = isSubtype(s, t) && isSubtype(t, s)
 
@@ -1536,13 +1554,13 @@ trait Functionals { self: STypeChecker with Common =>
     if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None else joinInto(e, t)
 
   /**
-   * Whether some result position of the join is a numeral, or one of a
-   * numeral coercion's four numbers, which converts where it stands as a
-   * numeral does.
+   * Whether some result position of the join, or some element of a tuple
+   * there, is a numeral, or one of a numeral coercion's four numbers, which
+   * converts where it stands as a numeral does.
    */
-  def numeralResult(e: Expr): Boolean = e match {
+  def numeralResult(e: Expr): Boolean = resultLeaves(e).exists {
     case STupleExpr(_, es, None, Nil, _) => es.exists(numeralResult)
-    case _ => resultLeaves(e).exists(n => NumeralConversion.isNumeral(n) || coercions.isNumber(n))
+    case n => NumeralConversion.isNumeral(n) || coercions.isNumber(n)
   }
 
   /**
