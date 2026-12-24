@@ -77,8 +77,8 @@ the function in `ImmutableArray1`'s `fill`, its translation data, and the class 
     TOTAL jars 35, entries 3518, classes 2355, jars differing 1
 
 No class file of the prelude differs: the other jars that the comparison names are programs that only this tree compiled. So
-steps 1 to 4 and the found one change no class of either library: no declaration there has a lone parameter `()`, no object
-there has one value parameter of a tuple type, and the constructors' bytes stay as they were.
+steps 1 to 4 and the two found ones change no class of either library, and the constructors' bytes stay as they were.
+`tools/link-check/link-check.sh` over the one library's classes finds nothing new (`new: none`).
 
 ## 4. The tests, failing and passing
 
@@ -130,21 +130,23 @@ closure's result type, `fn (): Any => x`.
 
 **The passing runs,** on the change (`ant compileAll`, then `library-build.sh`), after its last edit of code:
 
-- `J comp ProjectFortress/compiler_tests <68 .test files>`: `OK (115 tests)`. The list holds the seven tests of this rung, the
+- `J comp ProjectFortress/compiler_tests <73 .test files>`: `OK (126 tests)`. The list holds the eight tests of this rung, the
   two expected failures of section 6, and the tests of the constructs that the change touches: every test with a lone `()`
   parameter, with a name like `x1` beside a pair parameter `x`, or with a generic dotted method called without an argument; a
   throw or a `try` as an operand; tuple parameters and fields, `var` fields, closures, local functions and tasks in generic
-  code, and sizes at run time.
+  code, objects whose fields compute their initial values, and sizes at run time.
 - `FORTRESS_LIBRARY=one J one ProjectFortress/one_library_tests <44 .test files>`: `OK (100 tests)`, chosen in the same way,
   `OneLibraryRunImmutableArrayFill` among them.
 - `tools/suite-compiled/run.sh` over the 30 programs of the gate's list that hold these constructs:
-  `LISTED 30 PASS 30 FAIL 0 LEAVES 0 GONE 0`.
+  `LISTED 30 PASS 30 FAIL 0 LEAVES 0 GONE 0`. This run stood before `4f373251d8`, which changes the constructors of objects without
+  value parameters alone; both libraries' class files, compared again after it, are as section 3 says.
 
 Left to the gate: the rest of 138 programs of the compiled test folders with a function expression or a loop in generic code,
 and of 92 with one tuple parameter. The change reaches the first only where one text stands twice at two types, and the second
 only where the body names a variable like an element.
 
-Programs of my own, both on the compiled path and under walk, gave the same answers: a pair, a nested pair, a pair with a
+The eight tests also pass under walk (`bin/fortress compiler_tests/<name>.fss`: `PASS`). Programs of my own gave the same answers
+on both paths: a pair, a nested pair, a pair with a
 function, a value object at a pair and its `===`, a constructor passed as a function, fields initialised by calls that do work,
 overloads at `()`, a number and a pair; `()` at a trait's method, at a functional method, through a type variable, captured
 twice, in a task; generic methods `g[\T\]()` beside `g[\T\](x: ZZ32)`, and `g[\T\](x: ())` beside it; a throw in the arguments
