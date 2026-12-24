@@ -412,29 +412,30 @@ public class IntegerHelpersJUTest extends TestCaseWrapper {
         assertEquals("the operations of the table, against those that the library binds", REFERENCES.keySet(), bound);
     }
 
-    /** The operations whose operands are their own, since most pairs of the others would give them an overflow or 0. */
+    /** The operations that have operands of their own: at most of the others' a shift, a power or a coefficient is 0 or an overflow. */
     private static final List<String> SHIFTS = Arrays.asList(key("LSHIFT", 2), key("RSHIFT", 2), key("<<<", 2), key("shift", 2));
-    private static final String POWER = key("^", 2), CHOOSE = key("CHOOSE", 2);
+    private static final String POWER = key("^", 2), CHOOSE = key("CHOOSE", 2), ROUNDING = key("asRR64", 1);
 
     /** The operands to call the helper at, which every binding of one kind and one list of operand types shares. */
     private static String kindOfOperands(Binding b) {
         String k = b.operation();
-        return (SHIFTS.contains(k) || k.equals(POWER) || k.equals(CHOOSE) ? k : "") + b.types.subList(0, b.operands());
+        boolean own = SHIFTS.contains(k) || k.equals(POWER) || k.equals(CHOOSE) || k.equals(ROUNDING);
+        return (own ? k : "") + b.types.subList(0, b.operands());
     }
 
     private static List<BigInteger[]> operands(Binding b) {
         Random random = new Random(SEED);
         List<BigInteger[]> found = new ArrayList<BigInteger[]>();
         Type t = b.type(0);
+        String k = b.operation();
         if (b.operands() == 1) {
             Set<BigInteger> values = t.bits == 8 ? all(t) : edges(t);
-            if (t.bits == 0 || t.bits == 64) halfway(t, values);
+            if (k.equals(ROUNDING)) halfway(t, values);
             for (int i = 0; i < RANDOM; i++) values.add(random(t, random));
             for (BigInteger v : values) found.add(new BigInteger[] { v });
             return found;
         }
         Type u = b.type(1);
-        String k = b.operation();
         if (k.equals(CHOOSE)) {
             choices(t, found);
         } else if (SHIFTS.contains(k) || k.equals(POWER)) {
