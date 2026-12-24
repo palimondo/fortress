@@ -355,6 +355,9 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntGcd")
     opr LCM(self,b:NN32):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntLcm")
+    opr DIVIDES(self,b:NN32):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:NN32):(NN32,NN32) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:NN32):(NN32,NN32) = (self DIV b, self MOD b)
     opr CHOOSE(self,b:NN32):NN32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedIntArith.unsignedIntOverflowingChoose")
     opr BITAND(self,b:NN32):NN32 =
@@ -480,6 +483,13 @@ value object ZZ8 extends { AnyIntegral, Integral[\ZZ8\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteGcd")
     opr LCM(self,b:ZZ8):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteLcm")
+    opr DIVIDES(self,b:ZZ8):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:ZZ8):(ZZ8,ZZ8) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:ZZ8):(ZZ8,ZZ8) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self,b:ZZ8):ZZ8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleByteArith.byteOverflowingChoose")
     opr BITAND(self,b:ZZ8):ZZ8 =
@@ -598,6 +608,13 @@ value object ZZ16 extends { AnyIntegral, Integral[\ZZ16\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortGcd")
     opr LCM(self,b:ZZ16):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortLcm")
+    opr DIVIDES(self,b:ZZ16):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:ZZ16):(ZZ16,ZZ16) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:ZZ16):(ZZ16,ZZ16) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self,b:ZZ16):ZZ16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleShortArith.shortOverflowingChoose")
     opr BITAND(self,b:ZZ16):ZZ16 =
@@ -713,6 +730,9 @@ value object NN8 extends { AnyIntegral, Integral[\NN8\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteGcd")
     opr LCM(self,b:NN8):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteLcm")
+    opr DIVIDES(self,b:NN8):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:NN8):(NN8,NN8) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:NN8):(NN8,NN8) = (self DIV b, self MOD b)
     opr CHOOSE(self,b:NN8):NN8 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedByteArith.unsignedByteOverflowingChoose")
     opr BITAND(self,b:NN8):NN8 =
@@ -829,6 +849,9 @@ value object NN16 extends { AnyIntegral, Integral[\NN16\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortGcd")
     opr LCM(self,b:NN16):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortLcm")
+    opr DIVIDES(self,b:NN16):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:NN16):(NN16,NN16) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:NN16):(NN16,NN16) = (self DIV b, self MOD b)
     opr CHOOSE(self,b:NN16):NN16 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedShortArith.unsignedShortOverflowingChoose")
     opr BITAND(self,b:NN16):NN16 =

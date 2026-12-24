@@ -79,6 +79,7 @@ tests/DispatchRenamedGenericArmWalk.fss	one
 tests/DispatchSwappedGenericArmWalk.fss	one
 tests/DispatchSymmetricSortedWalk.fss	one
 tests/DivPrecedence.fss	one
+tests/DivRemNarrowerIntegerFirstWalk.fss	one
 tests/DottedAndFunctionalOneNameRefused.fss	one
 tests/DottedMethodMeetGenericObjectBoxWalk.fss	one
 tests/DottedMethodMeetGenericObjectInstancesWalk.fss	one
@@ -458,6 +459,7 @@ tests/infixBars.fss	one
 tests/initOrder.fss	one
 tests/instantiateNatParam.fss	one
 tests/intDivisionTest.fss	one
+tests/intPrim.fss	one
 tests/longPrim.fss	one
 tests/matchingCharacterMarks.fss	one
 tests/matchingStringMarks.fss	one

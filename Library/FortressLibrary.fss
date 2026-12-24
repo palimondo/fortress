@@ -971,6 +971,13 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intGcd")
     opr LCM(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intLcm")
+    opr DIVIDES(self,b:ZZ32):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:ZZ32):(ZZ32,ZZ32) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:ZZ32):(ZZ32,ZZ32) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self,b:ZZ32):ZZ32 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intOverflowingChoose")
     opr BITAND(self,b:ZZ32):ZZ32 =
@@ -1106,6 +1113,13 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longGcd")
     opr LCM(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longLcm")
+    opr DIVIDES(self,b:ZZ64):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:ZZ64):(ZZ64,ZZ64) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:ZZ64):(ZZ64,ZZ64) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self,b:ZZ64):ZZ64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longOverflowingChoose")
     opr BITAND(self,b:ZZ64):ZZ64 =
@@ -1236,6 +1250,9 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongGcd")
     opr LCM(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongLcm")
+    opr DIVIDES(self,b:NN64):Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self,b:NN64):(NN64,NN64) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:NN64):(NN64,NN64) = (self DIV b, self MOD b)
     opr CHOOSE(self,b:NN64):NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongOverflowingChoose")
     opr BITAND(self,b:NN64):NN64 =
@@ -1376,6 +1393,13 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.gcd")
     opr LCM(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.lcm")
+    opr DIVIDES(self, b: ZZ): Boolean = self =/= 0 AND: (b MOD self) = 0
+    opr DIVREM(self, b: ZZ): (ZZ,ZZ) = (self DIV b, self REM b)
+    opr DIVMOD(self, b: ZZ): (ZZ,ZZ) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - 1 end, r)
+      end
     opr CHOOSE(self, b: ZZ): ZZ =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.choose")
     opr BITAND(self, b: ZZ): ZZ =
