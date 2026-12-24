@@ -19,6 +19,7 @@ The curator, 2026-12-24: send a push notification (the PushNotification tool) wh
 | `probe/runtime-alone` | 5 | running since 20:09 UTC; the main commit pushed (21:28), the merge trials run |  |  |
 | `probe/all-errors` | 1 | running since 22:20 UTC, cut from `edd573470` |  |  |
 | `probe/class-check-gate` | the class check in the gate | running since 23:00 UTC, cut from `edd573470` |  |  |
+| `probe/together` | the five finished branches merged into one | running since 23:30 UTC, cut from `edd573470`; on the curator's yes to a trial merge, 2026-12-24 | One merge commit for each branch, the conflicts resolved, the branches' tests run on the merged tree. The branches that are still being built join when they are ready | It builds nothing until one of the four lanes is free. The branches stay as they are, so each can still land alone |
 | `probe/facts-fields` | 18 | waiting for a lane | | |
 | `probe/dead-code` | 8 | waiting for a lane | | |
 
