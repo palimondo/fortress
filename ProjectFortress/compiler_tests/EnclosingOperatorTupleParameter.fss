@@ -1,0 +1,24 @@
+(* The operands of an enclosing operator whose one parameter takes a tuple, at Any or at its type parameter's type, are that tuple (opr-overview.tex, subsection "Enclosing Operators"). *)
+component EnclosingOperatorTupleParameter
+export Executable
+
+opr <| x: Any |>: ZZ32 = typecase x of
+        y: ZZ32 => 1
+        y: (ZZ32, String) => 2
+        else => 3
+    end
+opr <<| x: (ZZ32, ZZ32) |>>: ZZ32 = do (a, b) = x; 10 a + b end
+opr {/[\T\] x: T /}: T = x
+
+run(): () = do
+    n: ZZ32 = 3
+    s: String = "s"
+    assert(<| n |>, 1, "one operand at Any")
+    assert(<| n, s |>, 2, "two operands at Any")
+    assert(<<| n, 4 |>>, 34, "two operands at a pair of numbers")
+    (a, b) = {/ n, 5 /}
+    assert(10 a + b, 35, "two operands at a type parameter's type")
+    println("PASS")
+end
+
+end

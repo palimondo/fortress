@@ -737,37 +737,12 @@ members.get(0) + "\n" +
     }
 
     /**
-     * Given an intersection of arrow types (what we get for at least some
-     * overloaded functions) and an indication of how many parameters actually
-     * appeared, create the signature for the overloaded function that will be
-     * called.
-     * 
-     * Also needs an appropriate  TypeAnalyzer
-     * <p/>
-     * There's some fiddliness with varargs that has to be sorted out.
-     *
-     * @param t
-     * @param paramCount
-     * @param ta
-     * @return
-     */
-    public static String getSignature(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-
-        String s = overloadedDomainSig(t, paramCount, ta);
-
-        Type r = getRange(t, paramCount, ta);
-
-        /* The result: a tuple range spreads here, as PARAMETERS spread it. */
-        s += NamingCzar.jvmTypeDesc(r, null, Flatten.Role.PARAMETERS);
-
-        return s;
-    }
-
-    /**
-     * The arrow type of the overloaded function that getSignature describes: each
-     * parameter type and the range joined over the members of t that take paramCount
-     * arguments.  A reference to an overloaded name that no arrow type receives makes its
-     * closure at this type (CodeGen.forFnRef).
+     * The arrow type of the overloaded function whose type is t, an intersection of
+     * arrow types (what we get for at least some overloaded functions), at paramCount
+     * arguments: each parameter type and the range joined over the members of t that take
+     * so many.  There's some fiddliness with varargs that has to be sorted out.  A
+     * reference to an overloaded name that no arrow type receives makes its closure at
+     * this type (CodeGen.forFnRef).
      */
     public static ArrowType getArrow(IntersectionType t, int paramCount, TypeAnalyzer ta) {
         Span span = NodeUtil.getSpan(t);
@@ -956,20 +931,6 @@ members.get(0) + "\n" +
         super_type = normalizeSelfType(super_type);
         TypeSchemaAnalyzer tsa = new TypeSchemaAnalyzer(ta);
         return tsa.subtypeED(sub_type, super_type);
-    }
-
-    /**
-     * @param paramCount
-     * @return
-     */
-    private static String overloadedDomainSig(IntersectionType t, int paramCount, TypeAnalyzer ta) {
-        StringBuilder buf = new StringBuilder();
-        buf.append("(");
-        for (int i = 0; i < paramCount; i++) {
-            buf.append(NamingCzar.jvmTypeDesc(getParamType(t, i, paramCount, ta), null, Flatten.Role.PARAMETERS));
-        }
-        buf.append(")");
-        return buf.toString();
     }
 
     private String overloadedDomainSig(int param_to_skip) {
