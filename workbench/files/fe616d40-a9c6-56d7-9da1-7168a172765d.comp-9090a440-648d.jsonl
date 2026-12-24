@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "d15668efda14"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T15:50Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "ff2e14ebea6a"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T15:51Z"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": null, "how": "program"}
 {"id": "f7f68d4c-588d", "timestamp": "2026-12-24T15:24:42.134Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "loaded"}
@@ -79,3 +79,6 @@
 {"id": "b8a2316d-e958", "timestamp": "2026-12-24T15:47:51.913Z", "file": null, "how": "program"}
 {"id": "90c4655e-cec0", "timestamp": "2026-12-24T15:49:18.452Z", "file": null, "how": "program"}
 {"id": "bfdfca2c-8552", "timestamp": "2026-12-24T15:50:09.651Z", "file": null, "how": "program"}
+{"id": "1cec851d-f758", "timestamp": "2026-12-24T15:50:23.741Z", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "c8f1c81892aa", "at": "origin/probe/session", "how": "read", "part": "part"}
+{"id": "1cec851d-f758", "timestamp": "2026-12-24T15:50:23.741Z", "file": null, "how": "program"}
+{"id": "87a40993-c2cc", "timestamp": "2026-12-24T15:50:52.685Z", "file": null, "how": "program"}
