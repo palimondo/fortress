@@ -973,7 +973,7 @@ public class Constructor extends NonPrimitive {
             for (int k = 0; holds && k < n; k++) holds = below.get(k).subtypeOf(at.get(k));
             if (holds) continue;
             if (at != null || !Overload.MethodOverload.dotted(m) || dov.size() != 1 ||
-                n == 0 && setterBesideGetter(o, m) ||
+                dm.isEmpty() && setterBesideGetter(o, m) ||
                 !FTypeTuple.make(below).subtypeOf(dov.get(0))) return false;
         }
         return true;
