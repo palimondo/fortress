@@ -14,11 +14,6 @@ h(a: ZZ32, xs: Any...): String = "ZZ32, Any..."
 h(a: Any, b: ZZ32, c: ZZ32): String = "Any, ZZ32, ZZ32"
 h(a: ZZ32, b: ZZ32, c: ZZ32, xs: ZZ32...): String = "ZZ32, ZZ32, ZZ32, ZZ32..."
 
-(*) the first two are both varargs declarations, which overlap at every number of arguments from two
-k(a: ZZ32, b: Any, xs: Any...): String = "ZZ32, Any, Any..."
-k(a: Any, b: ZZ32, xs: ZZ32...): String = "Any, ZZ32, ZZ32..."
-k(xs: ZZ32...): String = "ZZ32..."
-
 (*) the overlap of two closed traits
 trait Aa comprises { Both, OnlyAa } end
 trait Bb comprises { Both, OnlyBb } end
@@ -43,11 +38,6 @@ run(): () = do
     assert(h(n, n, n, n), "ZZ32, ZZ32, ZZ32, ZZ32...", "h(n, n, n, n)")
     assert(h(n, s, n), "ZZ32, Any...", "h(n, s, n)")
     assert(h(s, n, n), "Any, ZZ32, ZZ32", "h(s, n, n)")
-
-    assert(k(n, n), "ZZ32...", "k(n, n)")
-    assert(k(n, n, n, n), "ZZ32...", "k(n, n, n, n)")
-    assert(k(n, s, n), "ZZ32, Any, Any...", "k(n, s, n)")
-    assert(k(s, n, n), "Any, ZZ32, ZZ32...", "k(s, n, n)")
 
     assert(p(Both), "Both...", "p(Both)")
     assert(p(OnlyAa), "Aa", "p(OnlyAa)")

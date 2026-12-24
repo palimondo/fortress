@@ -1,0 +1,16 @@
+(* A call of three arguments that two varargs functions take, no declaration of the name having three plain parameters, runs the more specific one, read at its expansion (basic/overloading.tex, sections "Applicability for Functionals with Varargs and Keyword Parameters" and "Overloading Resolution"). *)
+component XXXOneLibraryVarargsPairChoice
+export Executable
+
+k(a: ZZ32, b: Any, xs: Any...): String = "ZZ32, Any, Any..."
+k(xs: ZZ32...): String = "ZZ32..."
+
+run(): () = do
+    n: ZZ32 = 3
+    assert(k(n, n), "ZZ32...", "two arguments")
+    println("REACHED")
+    assert(k(n, n, n), "ZZ32...", "three arguments")
+    println("PASS")
+  end
+
+end

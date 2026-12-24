@@ -181,6 +181,8 @@ tests/LocalFunctionNamedLikeTopLevelRefused.fss	one
 tests/LocalFunctionRecursiveWalk.fss	one
 tests/LocalFunctionValueWalk.fss	one
 tests/LocalRevertsInAtomicWalk.fss	one
+tests/LoneAnyBesideVarargsMeetRefused.fss	one
+tests/LoneTypeParameterBesideVarargsRefused.fss	one
 tests/MapExprTest.fss	one
 tests/MappedArrayReverseWalk.fss	one
 tests/MatrixProductLeafWalk.fss	one
@@ -281,8 +283,10 @@ tests/RangeTupleShiftWalk.fss	one
 tests/RatioReadAtQQWalk.fss	one
 tests/RationalTest.fss	one
 tests/ReplicaTest.fss	one
+tests/ReturnRuleAnyBesideNullaryRefused.fss	one
 tests/ReturnRuleAnyBesideTwoParamsRefused.fss	one
 tests/ReturnRuleDottedAnyBesideTwoParamsRefused.fss	one
+tests/ReturnRuleDottedAnyBesideVarargsRefused.fss	one
 tests/ReturnRuleTupleInstanceRefused.fss	one
 tests/SaturatingOperatorsWalk.fss	one
 tests/SequentialGeneratorMap.fss	one
@@ -348,6 +352,7 @@ tests/VarargsExpansionDispatch.fss	one
 tests/VarargsExpansionsMeetEmptyNestedRefused.fss	one
 tests/VarargsExpansionsMeetEmptyRefused.fss	one
 tests/VarargsExpansionsMeetFunctionalMethodRefused.fss	one
+tests/VarargsExpansionsMeetPastThirdRefused.fss	one
 tests/Variable.VarWTypes.fss	one
 tests/VectorNormElementTypesWalk.fss	one
 tests/VectorOwnNumberScalarWalk.fss	one
