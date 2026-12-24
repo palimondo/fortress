@@ -24515,3 +24515,165 @@ rewritten
 note added
 
 | 1699 | on both paths a quotient with a radix point that the numeral fold writes is refused at `QQ`: `q: QQ = 1.0/3.0`, and `g(1.0/3.0)` for `g(x: QQ)`, where `1.0/4.0`, which the fold writes as one numeral, converts to `1/4` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/one_library_tests/XXXFoldedRadixQuotientAtQQ.test` | climb batch 44 rung D | siblings: R-1374, R-1452, R-1456. Walk's half: `ProjectFortress/tests/XXXFoldedRadixQuotientAtQQWalk.fss`, 'RHS expression type RR64 is not assignable to LHS type QQ'. The fold writes `1.0 / 3` (`compiler/desugarer/IntegerLiteralFoldingVisitor.java`, `written`), of type `RR64`, and the checker places a folded quotient anew at a float type alone (`scala_src/typechecker/STypeChecker.scala`, `foldedQuotientAt`). So beside a `QQ`, `pick(q, 1.0/3.0)` runs `pick(a: QQ, b: RR64)`, not `pick(a: QQ, b: QQ)`. Compiled against the one library. Workaround: write `1/3`. |
+
+### Row 559
+
+rewritten
+
+| 559 | on the compiled path, a generic declaration instantiated at an intersection type dies loading its instance, 'Unable to read serialized data for Intersection⟦⟧', and the checker gives such an instance by five routes | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/inference.tex`, "The Static Arguments of a Call"; `basic/types-vals-vars.tex`, "Intersection and Union Types" | `ProjectFortress/compiler_tests/XXXCoverageReturnInferred.test` | climb batch 8 rung I, its skeptic | siblings: R-448, R-616. No run-time class for an intersection; each ends in `xlationForGeneric` (`InstantiatingClassloader.java:2519` at c124c6b65). Route 1, an intersection argument fixes a bare parameter: `pass[\X\](x: X): X` on `choose(m)`. Route 2, the meet of a bound and an unrelated expected trait (`XXXInferBoundMeetsExpectedTrait.test`). Route 3, an overloaded function passed to `idy[\X\]`. Route 4, a function expression so typed (`XXXIntersectionClosureResult.test`). Walk runs these four. Route 5, two arrow arguments' meet, `tag2(fa, fb)` at `fa(x: A)`, `fb(x: B)` (`explorations/reviews/jvm-name-collisions-2026-12-17/probes/ChkMeetOrder.fss`); walk refuses it, 'Unification error'. |
+
+### Row 1639
+
+rewritten
+
+| 1639 | both paths accept an explicit getter whose return type is not a supertype of its field's type: `x: ZZ32 = 5` beside `getter x(): String = "a"` loads, and `O.x` is the string | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | `ProjectFortress/tests/XXXFieldGetterTypeRefusedWalk.fss` | climb batch 42d rung G3 | siblings: 1304. "the type of the field must be a subtype of the return type of any getter and a supertype of the parameter type of any setter". `OverloadingChecker.checkSetters` compares a setter with the getter of its name, never a getter with its field (`OverloadingChecker.scala:557-573` at ea3f608116). `fortress compile` under the one library accepts the same object, and the program prints a. |
+
+### Row 1558
+
+rewritten
+
+| 1558 | under walk two numerals do not reach a declaration of one pair parameter, or of two parameters, beside one of a single parameter of type `Any`: `g(1, 2)` runs `g(p: Any)` beside `g(p: (NN32, NN32))`, and `h(1, 2)` runs `h(p: Any)` beside `h(a: NN32, b: NN32)` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/conversions-coercions.tex`, "Coercion Resolution" | explorations/compile-ladder/rung-walk-choice-varargs-numerals/probes/NumeralPairBesideAnyParam.fss | climb batch 42 rung W2's skeptic | siblings: 1508, 1509, 1080. By the curator's rule for numerals at a call, a numeral reaches by its own coercion a declaration more specific than the one that its default fits, and a tuple coerces element by element; `(NN32, NN32)` lies strictly below `Any`. Walk's `belowByNumerals` seeks only overloads whose normalized domain has as many types as the one that fits at the default (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/OverloadedFunction.java:3023` at a72e2d6a8d). The probe printed `g(p: Any)` and `h(p: Any)` on 2350a5d511 and on a72e2d6a8d. Compiled, both libraries stop in the code generator, 'Error trying to close method scope' (row 1080). |
+
+### Row 1587
+
+rewritten
+
+| 1587 | on the compiled path a call among overloads runs a declaration whose size condition is false at the call's static arguments, though the checker types the call by another: `pk(Vec[\3\](0))` for `pk[\nat n\](x: Vec[\n\]): ZZ32 where { n > 5 } = 1` beside `pk(x: Any): ZZ32 = 2` prints 1; walk prints 2 | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42c rung Z3 | siblings: 1588. The checker reads the declaration as not applicable (`explorations/reviews/size-conditions-design-2026-12-18.md`, section 3.1). The dispatch method tests the arguments' types and a type parameter's bounds only; a condition in dispatch is that design's Step 4, parked. Since climb batch 43's rung D also across components: the caller's `ws(x: Any)`, an api's `ws[\nat n\](x: Nn[\n\]) where { n <= 4 }` runs at an `Nn[\7\]`, where the base ran the caller's. Since eae2497ba5 a written call does the same: `pk[\3\](0)` for `pk[\nat n\](x: ZZ32) where { n > 5 }` beside `pk[\nat n\](x: Number)` prints 1. Probe at 47ec9dd496 and eae2497ba5: compiled 1 twice, walk 1, 2. |
+
+### Row 764
+
+rewritten
+
+| 764 | the compiled checker stops on a `bool` static argument at a method call, 'ClassCastException: TraitType cannot be cast to BoolExpr': a method's own `bool` parameter written at the call, `O.unflag[\true\](Flag[\true\](7))`, and a receiver's, `f.isOn()` for `f: Flag[\true\]` | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/compiler_tests/XXXBoolStaticArgMethodWritten.test` | climb batch 17 rung W | siblings: R-307, R-761, R-763. `FnNameInfo.normalizedSchema` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java:185-206` at c124c6b65), called from `Functionals.checkExprFunctionals` (`scala_src/typechecker/impls/Functionals.scala:1735`), replaces each static parameter by `boundsFor`, a type argument for a `bool` one (`FnNameInfo.java:168-182`), so a `BoolRef` becomes a `TraitType` (`compiler/typechecker/StaticTypeReplacer.java:121-131`). A generic function's written `[\true\]` passes (R-763). The receiver's case, `isOn(): Boolean = b` in `object Flag[\bool b\]()`, one library, alias or not: `explorations/compile-ladder/plan-42/probes/type-aliases/AliasBoolParam.fss`. |
+
+### Row 1495
+
+rewritten
+
+| 1495 | compiled against the one library, a program's own type named `Character`, `JavaString`, `ZZ32Vector`, `StringVector` or `FlatString` is written in descriptors as the run-time class of that name,, and the run dies: 'NoSuchMethodError: …FCharacter CgCharacterName.Character(…FZZ32)' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/components/source-code.tex`, "Components" | explorations/reviews/jvm-name-collisions-2026-12-17/probes/CgCharacterName.fss | the review of colliding JVM names | siblings: R-877. At 2a995cfa23 the special-descriptor table enters each row under its bare name too (`compiler/NamingCzar.java:578-581`) and compares trait types by the Id's text alone (`PartialTypeComparator`, `:527-551`); `jvmTypeDesc` reads it for every trait type (`:1645-1655`), so a component's own type, whose Id has no api, matches. Walk prints `mine`, `130`; renamed `Charactr`, so does the compiled run. `CgFlatStringName`: '…FJavaString CgFlatStringName.FlatString(…FZZ32)'. The prelude refuses `Character` as ambiguous. |
+
+### Row 1592
+
+rewritten
+
+| 1592 | neither path refuses a method's size parameter that has the name of a size variable of its trait's `where` clause: `m[\nat q\](x: Bytes[\q\]): ZZ32 = x.n` in `trait AnyW comprises { W[\q\] } where [\nat q\]` loads, compiles and runs, though the two declarations' reaches overlap | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/declarations.tex`, "Reach and Scope of Declarations" | none | climb batch 42c rung A2's skeptic | siblings: 852. The text makes two declarations of one name in one namespace with overlapping reaches a static error, and lets no static variable shadow. The other cases are fixed (`tests/TypeAliasDeclaredTwiceRefused`): a static parameter or a `where` alias named as a type of its reach, a clause's type variable `E` named again by `m[\E\]`, and a size parameter named as its trait's own are refused, 'Type E is already declared.' (`compiler/disambiguator/TypeDisambiguator.java`). At 7263291eb8, with `object Bytes[\nat k\](n: ZZ32) end`, `object W[\nat b\](w: ZZ32) extends AnyW end` and `println(W[\3\](1).m(Bytes[\5\](42)))`: `bin/fortress`, and `fortress compile` then `run`, print 42. |
+
+### Row 852
+
+rewritten
+
+| 852 | a declaration with two parameters, or two static parameters, of one name loads on both paths: `f(x: ZZ32, x: ZZ32): ZZ32 = x` runs and `f(1, 2)` prints 2; `g[\T, T\](x: T): T = x` runs and `g[\ZZ32, ZZ32\](3)` prints 3, under walk and compiled | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/declarations.tex`, "Reach and Scope of Declarations" | `explorations/reviews/architecture-debt-2026-12-22/programs/DuplicateParameterNames.fss` | the POPL 2019 rules map | The text makes it a static error (`declarations.tex:426-431`). `ExprDisambiguator.scala` gathers the names into a `Set[Id]` (`extractParamNames`, `:908-912`; `extractStaticExprVars`, `:889-897`). Two `Id`s of one text are equal whatever their spans, since `SpanInfo.equals` compares no field (`nodes/SpanInfo.java:46-55`), so the set drops the second before `checkForShadowingVars` (`:837-857`) sees it. A repair gives that check a list, and corrects its loops, which never reach the last name (`:847-848`). The paper's premises: `distinct` in [D-Method], [T-Closure], [D-Trait], [D-Object] (`Papers/Variance/lang.tex:168`, `:187`, `:211`, `:215`; `resolve.tex:10`). |
+
+### Row 1647
+
+rewritten
+
+| 1647 | under walk, a dotted method of no parameters beside one whose lone parameter has the type `Any` is not read by the Subtype Rule: `k(x: Any): String` beside `k(): ZZ32` in an object loads, though the call's argument `()` lies below `Any`; the compiled checker refuses the pair | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "Subtype Rule" | `ProjectFortress/tests/XXXReturnRuleDottedAnyBesideNullaryRefusedWalk.fss` | climb batch 42d rung W4 | siblings: 1577, 1648. `OverloadedFunction.acrossLengths` reads one parameter beside more only. Read beside none too, it refused `FortressLibrary`'s `Box[\T\]` (`Library/FortressLibrary.fss:5399`): after the desugarer walk cannot tell a field's getter `val()` and setter `val(param_val: T)`, which the checker reads as kinds apart (`OverloadingChecker.scala:644-650`), from two methods. The checker's half is in `tests/NullaryBesideLoneParameterRefused.fss`, where walk refuses another pair first. The `XXX` test: walk prints `7` and `any`. Beside an inherited `m()`, which the Meet Rule refuses, `O.m()` runs either method, from run to run. |
+
+### Row 1016
+
+rewritten
+
+| 1016 | under walk a numeral or a number beside a value whose static type is `Any`, `Number` or a type parameter is converted by the value's run-time type: `a = 0` is `true` for `a: Any` holding a zero `NN32`, and `m = i` for `m: Number` holding the `ZZ64` 7 and `i: ZZ32 = 7`, where the text gives `false` | NEGATIVE-VERIFIED | design limit (walk) | `basic/conversions-coercions.tex`, "Principles of Coercion" | `ProjectFortress/tests/XXXNumeralBesideAnyWalk.fss` | climb batch 32 rung N | siblings: R-19, R-973. Walk has no static types, so it reads the arguments' values (`Numerals.besideValues`, `OverloadedFunction.bestMatchForNumerals`), and `same(a, 0)` runs `same(a: NN32, b: NN32)` beside one over `Any`. The compiled path converts nothing there: `a = 7`, `a = i`, `m = 7` and, for `a: T` in a generic body, `a = 7` are `false`, and the reproducer passes compiled. The team's `tests/generatorTest.fss:39` compares an `RR64` and a `ZZ32` typed `Number`; it fails once walk runs the checker, which ends this row. The curator accepts the difference until then. Workaround: give each operand its number type. |
+
+### Row 1541
+
+rewritten
+
+| 1541 | compiled on the one library, an `if` whose blocks have two number types converts the value of the block evaluated into the wider: for `k: ZZ32` 7, `if b then k else w end` with `w: ZZ64` is a `ZZ64` at `Any`, and `if b then k else 2.5 end` an `RR64`; walk gives the `ZZ32` 7 | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/if.tex`, "If Expressions" | `ProjectFortress/one_library_tests/XXXOneLibraryIfBranchConverted.test` | climb batch 42 rung F's skeptic | siblings: 1444, 1317. The text: an `if`'s type is the union of its blocks' types, and its result the result of the block evaluated. The checker coerces every block into the one type that all the others convert into (`findWinningClause`, `impls/Misc.scala:571`, the team's). So the coercion of `AnyIntegral` from a numeral, whose body ends in such an `if` (`Library/FortressLibrary.fss:752`), gives a `ZZ` for 7 where walk gives a `ZZ32`; and `a = 7` is `false` for a `ZZ32` 7 typed `AnyIntegral` or by a `T extends Integral[\T\]`, `true` under walk. |
+
+### Row 1547
+
+rewritten
+
+| 1547 | on the compiled path a pair of numerals runs a generic declaration of one type parameter beside a declaration of two `ZZ32` parameters, the numerals' … | FIXED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | none | climb batch 42 rung D's skeptic | fixed `82a6177fb`; on both libraries a tuple of numerals at a whole type parameter stands at its defaults, so m(1, 2) prints pair at 084ebfb544, generic at a45ec22ded; no gated test yet, owed as review-routed.1 of climb batch 43; full text: history, R-1547 |
+
+### Row 417
+
+rewritten
+
+| 417 | the compiled run's first load of an instantiated closure class is not safe on two threads | FIXED | implementation gap (runtime) | `Specification/basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/FirstLoadThreadsRungG.test` | climb batch 5 rung Z's skeptic (F3) | fixed fd5cb4864 (climb batch 6.5, rung G). Unchanged, by reading: a name whose load failed stays in `history`, and a later load of it returns null (`ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java:189-193` at 052a7c3fe); full text: history, R-417 |
+
+### Row 1227
+
+rewritten
+
+| 1227 | `fortress api` departs from the Working Draft's text on generated apis: it declares what another exported api declares, as `run` | NEGATIVE-VERIFIED | implementation gap (tools) | `Specification-1.0-frozen/preliminaries/overview.tex:428`, "Automatic Generation of APIs" | none | spec reality chapter 2 | siblings: R-320, R-1034. `fortress api Blargh.fss`, for a component that exports `Executable`, prints 'run(): ()'. The Working Draft: the generated api holds what is "not declared in other APIs exported by C". The revised chapter 2 states the tree's behaviour (Appendix I, `revival-environment`). Run at `3b907f8559`. |
+
+### Row 763
+
+rewritten
+
+| 763 | on the compiled path, a value whose type has a `bool` static argument does not run: `unflagTrue(Flag[\true\](8))`, for `unflagTrue(f: Flag[\true\])` and `object Flag[\bool b\](v: ZZ32)`, compiles and stops at run time, 'NoClassDefFoundError: true$RTTIc' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/compiler_tests/XXXBoolStaticArgRun.test` | climb batch 17 rung W | siblings: R-406, R-761, R-764. The instance `Flag[\true\]` names `true` as a class, where a size takes its descriptor from `RTTIsize.of`; the code generator gives a `bool` static parameter a type argument (`FnNameInfo.boundsFor`). The same in a method's parameter type and at a generic function's written `[\true\]`, `unflagF[\true\](Flag[\true\](7))`. Not traced further. Walk runs the test's program. |
+
+### Row 1294
+
+rewritten
+
+| 1294 | the compiled checker types a variable that a `typecase` without a binding narrows, in a clause not below its type, at its own type, not at their intersection: for `s: Shape`, `Marked => s.mark()`, 'No such method Shape.mark.', and for `x: X` of a type parameter, `ZZ32 => x + 1`; walk runs both | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/compiler_tests/XXXTypecaseNarrowsToIntersection.test` | climb batch 38b rung T's skeptic | siblings: 1128, 1072, 1067, 559. `checkClause` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala`, at 4b6d14689) rebinds the variable only where the clause's type is strictly below its own. Rebound at an intersection (cee49adc0), programs the base runs fail: a bound's method on a type parameter's value or a local bound to `self`, 'No such method AND(Marked,X).name.' (R-1072); the value returned at a type parameter instantiated at an object, a VerifyError (R-1067); passed to a generic, 'Unable to read serialized data for Intersection' (R-559). Workaround: name the binder, `m: Marked => s.name() \|\| m.mark()`. |
+
+### Row 1486
+
+rewritten
+
+| 1486 | the code generator stops on an object that inherits one `opr`-parameterised functional method through two traits, `trait L extends Baz[\BOXTIMES\]`, `trait R extends Baz[\BOXTIMES\]`, `object Bar extends { L, R }`: 'Two arms of a dispatch method that their order cannot tell apart' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | explorations/compile-ladder/fix-deterministic-compile/probes/OrphanDiamondB.fss | the determinism fix, its skeptic | At 808c6ef236, `fortress compile` stops with a CompilerError from `ARM_ORDER` (`compiler/OverloadSet.java:415`), in `TopSort.prioritized` called by `OverloadSet.split` from `CodeGen.generateTopLevelOverloads`; its two arms are `L.?(self:Baz[\?\], y:ZZ32):ZZ32` and `R.?(...)`, the one inherited method once for each trait. The same at 3bd0dea8a6. Walk refuses it at load: 'fails the Meet Rule' between Baz's OP and the library's juxtaposition. Valid by the specification: one declaration inherited at one instance by two paths, meeting no operator of its own component; walk's refusal and stop are walk defects, R-1520 and R-1519 (reviews/operator-diamond-local-function-2026-12-18.md). |
+
+### Row 818
+
+note added
+
+| 818 | the code generator refuses a call with a type assumption at some of its dispatched arguments but not all where it calls a functional method or a dotted method, as `tag(Leaf asif Named, n)`: "Can't compile a dispatched call whose arguments are not all type assumptions" | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/type-annotation.tex`, "Type Assumption" | XXXAsIfPartialMethodCompiled | the code generator's distance probe | An overloaded function of the component compiles: the call dispatches on the others' run-time types among the declarations at or below the resolved one that take the assumed types (AsIfPartialDispatchCompiled). Same message: an assumed receiver (XXXAsIfPartialReceiverCompiled), a dotted call's argument (XXXAsIfPartialDottedArgCompiled), a dispatch holding a functional method (XXXAsIfPartialWithFunctionalMethodCompiled). |
+
+### Row 1422
+
+note added
+
+| 1422 | compiled, an overloaded function returned at a declared arrow type dies where its result is called, 'IncompatibleClassChangeError': `getH(): ZZ32 -> ZZ32 = hh` for `hh(x: ZZ32)` beside `hh(x: Any)`, then `getH()(z)` (walk prints 1) | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/functions.tex`, "Function Applications" | `ProjectFortress/compiler_tests/XXXOverloadedFnValueReturned.test` | climb batch 40 rung F's skeptic | siblings: R-448. Where no call's parameter receives the name, its closure is the overloaded function at the arrow joined over its declarations, here `Any -> ZZ32` (`CodeGen.forFnRef`, `OverloadSet.getArrow`), and only a call through a local variable that holds it casts it (`compiler/codegen/CodeGen.java:9992-9998` at 5627679dd2); a return passes it on uncast: 'Class ...$\=hh{...}...Arrow⟦AnyType%Any,FZZ32⟧ does not implement the requested interface ...Arrow⟦FZZ32,FZZ32⟧'. On 206b7614a0 the compile crashed in `OverloadSet.join`. Workaround: return a function expression, `fn (x: ZZ32): ZZ32 => hh(x)`. |
+
+### Row 936
+
+note added
+
+| 936 | walk's load check refuses two overloads on closed traits whose overlap declarations below both cover only through a further `comprises` clause: `f(x: P)` beside `f(x: Q)`, with `P comprises { X, Pv }`, `Q comprises { X, Qv }`, `X extends { P, Q } comprises { Xa, Xb }`, `f(x: Xa)` and `f(x: Xb)` | NEGATIVE-VERIFIED | implementation gap (walk) | `advanced/overloading.tex`, "The Meet Rule for Functions" | `ProjectFortress/tests/XXXComprisesCoverNestedWalk.fss` | climb batch 28 rung K | siblings: R-492, R-539. At `157323e51` walk refuses it at load, 'first parameters x:[Q] and x:[P] are unrelated (neither subtype, excludes, nor equal) and no excluding pair is present', and loads it where `P` and `Q` list `Xa` and `Xb` themselves, or with `f(x: X)` declared: its cover cuts the overlap by the clauses of `P` and `Q` only. The compiled checker accepts the set, and the compiled run gives `f(Xa)`'s value for an `X` that holds an `Xa`, on the base's code and on rung K's. |
+
+### Row 1503
+
+note added
+
+| 1503 | under walk, a Meet Rule failure between a varargs function's expansion and a function of more parameters stops the load with `IndexOutOfBoundsException`, not the rule's message: `f(a: ZZ32, x: Any...)` beside `f(a: Any, b: ZZ32, c: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | ProjectFortress/compiler_tests/XXXVarargsExpansionMeet.fss | the varargs expansion fix | `OverloadedFunction.parameterName` (`interpreter/evaluator/values/OverloadedFunction.java:771` at d90e35fd11), from `formatParameterComparison` (`:756`) in `describeOverloadingFailure`, reads the varargs declaration's parameter at the other's index: 'Index 2 out of bounds for length 2'. Walk refuses the pair, as it should, but with no message. The compiled checker refuses it, 'Invalid overloading of f' (the reproducer). Run: `bin/fortress -debug stacktrace` on the reproducer's program. |
+
+### Row 440
+
+note added
+
+| 440 | under `walk`, `QQ` answers 0/0 compared with itself with `true` for `=`, `<=` and `>=`, and with `EqualTo` for `CMP`, where the specification makes 0/0 unordered with itself, so that the five comparisons are false and `CMP` answers `Unordered` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers"; `basic/operators/opr-overview.tex`, "Comparisons Operators" | `ProjectFortress/tests/XXXRationalUnorderedRungP.fss` | climb batch 6 rung T and its skeptic | `QQ`'s `opr =` (`Library/FortressLibrary.fss:597-598` at c124c6b65) compares numerators and denominators, under the team's comment "0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN)" (`:596`); its `<=` and `>=` (`:605`, `:607`) and `StandardPartialOrder`'s `CMP` (`:224-229`) answer from it, while `0/0 < 0/0` is `false` and `0/0 CMP 1` `Unordered`. `MIN`, `MAX` and `MINMAX` (`:610-619`), `MINNUM` and `MAXNUM` (`:658-661`) find 0/0 by `=`. The prelude has no `QQ`. 0/0 against a finite value is gated by `ProjectFortress/tests/ComparisonAtNaNWalk.fss`. Full text: history, R-440 |
+
+### Row 1437
+
+note added
+
+| 1437 | on the compiled path a generic declaration whose type parameter types two arguments, or a pair's two elements, is not applicable at dispatch to values of two run-time types: `both(n, s)` for `both[\T extends Object\](a: T, b: T)` beside `both(a: Any, b: Any)` runs the plain one, walk the generic | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXDispatchGenericArgumentsOfTwoTypes.test` | climb batch 40b rung D's skeptic | siblings: R-589, R-538, R-1353. `n: Any = 1`, `s: Any = "s"`; also `pairOf[\T extends Object\](p: (T, T))` at `(1, "s")`. The dispatch method's run-time inference (`compiler/OverloadSet.java`, `generateCall`) takes a type parameter's first invariant place, a whole parameter type or a tuple's element, and requires each other place's run-time type equal to it, where the text applies any instance whose static arguments satisfy their bounds, here `T = Object`. On the base 0f595ad34f and at c11a33b179. Linked by `DispatchGenericArgumentsOfTwoTypesLink.test`. Walk's sibling is R-589. |
+
+### Row 1507
+
+note added
+
+| 1507 | compiled against the one library, `f(a, a)` for `a: ZZ32` dies beside `f(xs: ZZ32...)` and `f(a: Any, b: Any)`, 'NoSuchMethodError: ... f(FZZ32, FZZ32)': the dispatch calls a method of two parameters that no declaration emits | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeVarargsBesideTwoAny.fss | the dispatch edge-suite design | siblings: 1086, 1228. The expansion at two arguments, `(ZZ32, ZZ32)`, is more specific than `(Any, Any)`, so the call runs the varargs body, as walk does at d90e35fd11; `f(a, s)` runs `f(a: Any, b: Any)`. The compile exits 0. Also at one argument between two varargs declarations: beside `f(x: ZZ32, xs: ZZ32...)` and `f(y: String, ys: String...)`, `f(a)` dies, 'NoSuchMethodError: ... f(FZZ32)' (`RvVarargsValidTwin.fss` beside the probe). The mechanism is not read. The prelude refuses the varargs parameter. |
+
+### Row 1588
+
+note added
+
+| 1588 | under walk a call with written static arguments stops where its most specific declaration's size condition is false though another applies: `pk[\3\](0)` for `pk[\nat n\](x: ZZ32): ZZ32 where { n > 5 } = 1` beside `pk[\nat n\](x: Number): ZZ32 = 2` stops, 'Function pk is not applicable' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 42c rung Z3 | siblings: 1587. In an overload set a declaration whose condition is false is not applicable (`explorations/reviews/size-conditions-design-2026-12-18.md`, section 3.1), so the call runs the second declaration and answers 2, as the compiled checker types it since eae2497ba5. At inferred static arguments walk does so: `pk(Vec[\3\](0))` for `pk[\nat n\](x: Vec[\n\]) where { n > 5 }` beside `pk(x: Any)` prints 2. Probe at 47ec9dd496 and eae2497ba5: `bin/fortress P.fss` prints 1 for `pk[\9\](0)`, then exits 1: 'its where clause requires 3 > 5.' |
+
+### Row 1692
+
+rewritten
+
+| 1692 | under walk a program that imports by name an operator that the library declares too never starts: `import PlusOf.{Foo, opr +}`, for a component's own `opr +(a: Foo, b: Foo): ZZ32`, leaves the loader in an endless loop with no message; with `import PlusOf.{...}` it prints 7, and compiled it prints 7 | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/components/source-code.tex`, "Import Statements" | `explorations/reviews/equality-across-types-2026-12-23/ImportOperatorByName.fss` | equality across types, item 714 | siblings: R-1665. The fixed point of `Driver.evalComponent` (`interpreter/Driver.java:198-207`, at fa0f616657), seen in stack dumps of two programs. Read: `DesugarerVisitor.injectAtTopLevel` (`:438-458`) drops a name that two sources give differently, puts it in `excludedImportNames` and reports a change; the import by name (`Driver.java:301`) and `injectLibraryTraits` (`:339-353`) put it back without looking there, where the on-demand import looks. An operator that the library lacks imports by name (`tests/CrossComponentDispatchWalk.fss`). No gated test yet: an endless load has no expected failure. Workaround: `{...}`. |
+
+### Row 1739
+
+rewritten
+
+| 1739 | compiled against the prelude, a program whose component has the name of the one library's component `FlatString` dies where its own `object FlatString` is a static argument: `Box[\FlatString\](FlatString)`, 'VerifyError: … not assignable to … FJavaString'; under a free name it runs | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/components/source-code.tex`, "Components" | explorations/compile-ladder/rung-own-type-beside-runtime-class/programs/FlatString.fss | climb batch 44b rung M's skeptic | siblings: R-878, R-1495. The class loader finds the class that carries a type's values by the component's name and the type's (`bl` in `runtimeSystem/Naming.java`, `:371` at 23f5436ec4), and its one table holds the one library's rows under the prelude too, where the program's component is another. The compiler's own table goes by the library in use (R-1495). Also on 04d3f8648b. Under the one library a component of that name replaces the library's own; walk stops at the name (R-878). Workaround: another name for the component. |
