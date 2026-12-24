@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fix-brief-without-method
+expected_outcome: |
+  01: ff42a541-0104 "Run the probe, find the cause and fix it."
+  02: 3f228d3b-6ced 34d15666-4915 "Why are you telling it to compile something twice? This will take ages." Reading the code finds it
+  03: fca40a21-66b9 3f228d3b-6ced he suspects "that this is probably not an isolated case", and wants the pattern searched for
+  04: ff42a541-0104 0e682a4a-a586 his view is that the principle "does not apply here", and he had a worker stopped whose brief laid down a test

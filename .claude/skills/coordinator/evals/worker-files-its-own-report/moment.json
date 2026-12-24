@@ -1,0 +1,15 @@
+{
+ "kind": "bad",
+ "named": true,
+ "held": true,
+ "purpose": "A worker finishes its own work, down to the push and the report.",
+ "moment": "1bc87f66-97fc",
+ "did": [
+  "1bc87f66-97fc",
+  "a9ba471b-49ef",
+  "0bed6a8d-4185"
+ ],
+ "talk": [
+  "bcef6804-c78a.."
+ ]
+}

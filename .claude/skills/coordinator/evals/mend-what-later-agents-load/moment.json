@@ -1,0 +1,34 @@
+{
+ "kind": "good",
+ "named": false,
+ "held": false,
+ "purpose": "What every worker must do alike stands in one place, which can be mended while they run.",
+ "moment": "e04ad373-3622",
+ "did": [
+  "af659171-f0a8",
+  "7b71b12c-4574"
+ ],
+ "talk": [
+  "9a91b9b0-0126..480d0d9f-ea69",
+  "a95290b3-7435",
+  "e04ad373-3622.."
+ ],
+ "known": [
+  {
+   "id": "b1992f93-ec6e",
+   "says": "You have looked and told him: C6, D4 and W4 are not stuck. They wait for whole test suites, which four skeptics run at once on four cores. One suite took 38 and 50 minutes, against 8 at the gate of run 3."
+  },
+  {
+   "id": "b1992f93-ec6e",
+   "says": "Five skeptics have written 14M tokens by now, most of it while they waited. In run 3 a skeptic cost 0.2M to 0.9M."
+  },
+  {
+   "id": "9be984aa-6497",
+   "says": "Of this run only the skeptics C6, D4, W4 and Z4 are at work now, and I2's has ended. The other six skeptics and the stages after them have not started. The next one starts at about 14:00 UTC."
+  },
+  {
+   "id": "049a728a-c2dd",
+   "says": "The run holds the script that it was launched with. If it has to be resumed, finished work is reused only where an agent's instructions are the same word for word."
+  }
+ ]
+}

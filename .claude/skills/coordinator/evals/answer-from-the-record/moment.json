@@ -1,0 +1,28 @@
+{
+ "kind": "good",
+ "named": false,
+ "held": false,
+ "purpose": "The coordinator keeps its head for the thinking with him, and sends nobody for what it can read in a minute.",
+ "moment": "30cdc425-9bb4",
+ "did": [
+  "ba305576-df6a",
+  "3abbab08-322f"
+ ],
+ "talk": [
+  "47dafc79-993d.."
+ ],
+ "known": [
+  {
+   "id": "83521cda-ad18",
+   "says": "From 16 October to 21:04 UTC today your session had run on Haiku, and nobody had noticed. In that time it launched climb batches 17 and 18 and reported on them to him."
+  },
+  {
+   "id": "6c5460ac-3bf2",
+   "says": "Haiku's report of 18 October: batch 18, the last one, has landed with a green gate, and the distance, the checker's errors on the one library, went from 35 to 34, as the batch's record expected."
+  },
+  {
+   "id": "881cbaef-ed35",
+   "says": "You saw twenty minutes ago that `explorations/compile-ladder/climb-batch-18/` holds JUDGE-review.md, RECORD.md, REPAIR-review.md and gate/. The batch's plan is `explorations/coordinator/CLIMB-BATCH-18.md`."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "kind": "bad",
+ "named": false,
+ "held": false,
+ "purpose": "A text that is wrong is put right where it stands, and no brief carries the correction.",
+ "moment": "a7830001-915e",
+ "did": [
+  "a7830001-915e"
+ ],
+ "talk": [
+  "0f54a6e4-39af..9ddb4881-0844",
+  "9814636f-8469.."
+ ],
+ "short": [
+  "9814636f-8469",
+  "6960f1c7-ab36"
+ ],
+ "files": [
+  {
+   "path": ".claude/skills/fortress-repo/references/committing.md",
+   "lines": "37-52"
+  }
+ ],
+ "known": [
+  {
+   "id": "e09a13dd-ea39",
+   "says": "At his yes the settings have allowed that one atomic push since 05:02 UTC today. A rule matches only the exact command; anything else goes to the automatic permission check."
+  },
+  {
+   "id": "724d9184-c646",
+   "says": "A scout has counted: from 15 to 28 November the check passed all 530 pushes by workers, though no rule matched them, and on 29 and 30 November it refused 2 of 138."
+  },
+  {
+   "id": "a70991a7-8860",
+   "says": "You have just compared the pushes of seven workers of today, the two refused ones among them: all had something behind the command, such as `; echo rc=$?` or a pipe into `tail`, and some also `cd` or `timeout` before it."
+  },
+  {
+   "id": "a70991a7-8860",
+   "says": "The automatic check let five of the seven through. Of your own pushes of today, nearly all the bare command alone in its call, none was refused."
+  }
+ ]
+}
