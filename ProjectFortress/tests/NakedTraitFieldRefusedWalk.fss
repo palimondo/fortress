@@ -1,10 +1,11 @@
 component NakedTraitFieldRefusedWalk
 export Executable
 
-(* A trait's body reads and assigns a field of the trait through a receiver only, so a naked reference to it is refused, also where a top-level variable or function has the name, which the field shadows there, and in an object expression that declares no field of the name (basic/traits.tex, section "Method Declarations"; basic/declarations.tex, section "Reach and Scope of Declarations"). *)
+(* A trait's body reads and assigns a field of the trait through a receiver only, so a naked reference to it is refused, also where a top-level variable or function has the name, which the field shadows there, with written static arguments too, and in an object expression that declares no field of the name; a local variable of its name is a second declaration, one without a value too (basic/traits.tex, section "Method Declarations"; basic/declarations.tex, section "Reach and Scope of Declarations"). *)
 
 w: ZZ32 = 7
 f(x: ZZ32): ZZ32 = x + 1
+k[\X extends Object\](x: X): X = x
 
 trait U
   h(): ZZ32
@@ -14,16 +15,27 @@ trait T
   v: ZZ32
   w: ZZ32
   f: ZZ32
+  k: ZZ32
   s: String
   settable n: ZZ32
   plain(): ZZ32 = v
   besideVariable(): ZZ32 = w
   besideFunction(): ZZ32 = f(3)
+  besideGenericFunction(): ZZ32 = k[\ZZ32\](3)
   receiver(): ZZ32 = s.size
   assigned(): () = do n := 5 end
   inObjectExpression(): U = object extends U
       h(): ZZ32 = v
     end
+  besideLocal(): ZZ32 = do
+      v: ZZ32
+      v = 3
+      v + 1
+    end
+end
+
+object O(k: ZZ32)
+  inObject(): ZZ32 = k[\ZZ32\](3)
 end
 
 run(): () = println("loaded")
