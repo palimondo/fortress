@@ -247,7 +247,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
   def registerOpened(id: Id, sp: StaticParam): Unit = opened.put(id.getText, KindBinding(id, sp))
 
   def lookupOpened(x: Name): Option[KindBinding] = x match {
-    case i: Id if i.getApiName.isNone && i.getText.contains("#") => Option(opened.get(i.getText))
+    case i: Id if Formula.isOpenedName(i) => Option(opened.get(i.getText))
     case _ => None
   }
 
