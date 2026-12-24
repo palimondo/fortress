@@ -1,7 +1,7 @@
 <title>Held rule drafts</title>
 <meta name="claude:search" content="A review page of changes to a project&#39;s coordinator skill, each a numbered item with its place, the changed sentences struck through or underlined, and a short reason. A reader goes through the landed changes oldest first and selects an item to have it read aloud. It looks like a change log or a tracked-changes review, with references and a glossary at the end.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Version 81, 23 December 2026: ninety-five landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; ten drafts wait for the curator&#39;s yes.">
+<meta name="description" content="Version 82, 24 December 2026: ninety-five landed changes of the coordinator skill, none read, each in the fixed frame that the curator approved: title, legend, place, the changed sentences, and a short reason for each change; ten drafts wait for the curator&#39;s yes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -123,8 +123,8 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <div class="page">
 <header class="masthead">
-<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 81 &middot; 23 December 2026</p>
-<h1>Held rule drafts, version 81</h1>
+<p class="eyebrow">Fortress revival &middot; coordinator skill &middot; skill drafts &middot; version 82 &middot; 24 December 2026</p>
+<h1>Held rule drafts, version 82</h1>
 <p class="standfirst">Each change of the coordinator skill, as it reads now. A landed change stays here until the curator has read it, and a draft until the curator&rsquo;s yes.</p>
 </header>
 
@@ -250,7 +250,7 @@ section.part.group > details.beside { margin-top: 22px; }
 
 <section id="s1" class="part">
 <h2>Landed since the curator&rsquo;s last approval</h2>
-<p>Ninety-five items, oldest first, none read yet. Items 220 to 230 are new on the evening of 23 December, after the batch workflow was rebuilt, and items 121, 176, 179, 182, 190, 204, 209 and 218 have a new fold from it. Of them, 221, 228 and 229 hold a new rule, and 222, 223, 225 and 227 a changed one. Items 215 to 218 came earlier that day, with a fold into 191. Items 188 to 194 and 203 to 209 came on 22 December. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
+<p>Ninety-five items, oldest first, none read yet. Items 108 and 190 have a new fold of 24 December: a changed rule in 108, and a new rule in 190. Items 220 to 230 came on the evening of 23 December, after the batch workflow was rebuilt, with folds into items 121, 176, 179, 182, 190, 204, 209 and 218. Of them, 221, 228 and 229 hold a new rule, and 222, 223, 225 and 227 a changed one. Items 215 to 218 came earlier that day, with a fold into 191. Items 188 to 194 and 203 to 209 came on 22 December. You have read every earlier item, and item 148. Each reason opens with its kind: a new rule, a changed rule, or no new rule. In the quoted skill text, &ldquo;you&rdquo; is the coordinator.</p>
 <p>An item headed &ldquo;Landed with its default, for your review&rdquo; holds a change of a kind that waits for your yes to its exact words. It landed on 18 December by your go of about 01:3x UTC that day, for your review after the fact. Say which to revert, on its item or in chat.</p>
 <section id="l103" class="part item">
 <h3><span class="num">Change 103</span>How an entry cites a gap, and how a row cites a decision</h3>
@@ -302,9 +302,10 @@ section.part.group > details.beside { margin-top: 22px; }
 <h3><span class="num">Change 108</span>A cold read&rsquo;s flag whose fix would be a list of cases</h3>
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/skill-rewrite.md, &ldquo;The method&rdquo;, step 3, line 15</p>
-<ol start="3"><li>Run a cold read. Review its flags. <span class="add">If a flag&rsquo;s fix would be a list of cases, decline the flag, or meet it with a principle that covers the cases. </span>Have the writer fix the flags<span class="add"> that you keep</span>. Only then have a worker put a change that waits for the curator&rsquo;s yes on the page of skill drafts (step 4).</li></ol>
+<ol start="3"><li>Run a cold read. <span class="add">If you start it, or a test of the skill, as a headless session, set <code>FORTRESS_HEADLESS=1</code> in its environment, and give it a new UUID as <code>--session-id</code> (<code>references/delegating.md</code>, &ldquo;Which tier runs what&rdquo;).</span> Review <span class="cut">its flags.</span> <span class="add">the flags that the cold read reports.</span> <span class="add">If a flag&rsquo;s fix would be a list of cases, decline the flag, or meet it with a principle that covers the cases. </span>Have the writer fix the flags<span class="add"> that you keep</span>. Only then have a worker put a change that waits for the curator&rsquo;s yes on the page of skill drafts (step 4).</li></ol>
 </div></div>
 <div class="note"><p><strong>New rule.</strong> At the step where the coordinator reviews a cold read&rsquo;s flags, the writer fixed every flag, and a fix often added a case to a list. The curator objects to lists of cases in a rule, as the method&rsquo;s opening says. Step 3 now declines such a flag, or meets it with a principle that covers the cases.</p></div>
+<div class="note fold"><p><strong>Fold: changed rule.</strong> A worker that was given only this part started a test session without <code>FORTRESS_HEADLESS</code>, the variable that switches the model check off, and a false alarm reached the curator&rsquo;s phone. The part on delegating asks for the variable only on a tier other than Opus or Fable. Step 3 now names it for every headless cold read or test of a skill, with the session&rsquo;s new UUID.</p></div>
 </section>
 <section id="l110" class="part item">
 <h3><span class="num">Change 110</span>The form of a FACTS entry: its opening, the order of its body, and the kind of its evidence</h3>
@@ -952,11 +953,12 @@ section.part.group > details.beside { margin-top: 22px; }
 <div class="change solo"><div><span class="side legend"></span>
 <p class="where-in">references/batch.md, &ldquo;The go&rdquo;, lines 58 to 60, the bullet on the work that a batch takes, now three bullets</p>
 <ul><li><span class="cut">Put into a</span><span class="add">Pack the</span> batch record <span class="cut">every piece of</span><span class="add">with all the well-defined</span> work on PLAN&rsquo;s road that moves the project forward and <span class="cut">is well defined:</span><span class="add">can merge. Work is well defined when</span> its decisions are taken.</li>
-<li><span class="add">The launch fixes the rungs. Until then, the batch record&rsquo;s reviews may change them. After the launch, add no rung and no further run for what a run finds. The next planning weighs each finding against all the other work. A resume after a stop is no further run. A finding that the batch&rsquo;s own rungs do not repair becomes a ledger row if it is a gap in the tree. Otherwise, it becomes a line of PLAN&rsquo;s &ldquo;list for the next planning&rdquo;.</span></li>
+<li><span class="add">The batch&rsquo;s launch fixes its rungs. Until then, the batch record&rsquo;s reviews may change them. If a rung leaves a run that has not started, move a rung of a later run into its place, also after the batch&rsquo;s launch. The moved rung builds on no rung that has not landed, and changes no file that a rung of this run changes. If none fits, launch the run without one. Have the batch record name the rungs that can move into each run. Add no rung to a run that has started. For what a run finds, add no rung and no further run. The next planning weighs each finding against all the other work. A resume after a stop is no further run. A finding that the batch&rsquo;s own rungs do not repair becomes a ledger row if it is a gap in the tree. Otherwise, it becomes a line of PLAN&rsquo;s &ldquo;list for the next planning&rdquo;.</span></li>
 <li>A new deliverable still waits for its go (<code>SKILL.md</code>, &ldquo;The curator&rsquo;s role and decisions&rdquo;). <span class="cut">A piece</span><span class="add">Work</span> that is not well <span class="cut">defined waits. A well-defined piece waits only if it</span><span class="add">defined, or that</span> would put the batch&rsquo;s merge at <span class="cut">risk.</span><span class="add">risk, waits for a later planning.</span> Two rungs put it at risk if <span class="cut">the gather cannot merge their edits of one file or one declaration cleanly. A pair that merges cleanly but changes one behaviour two ways, or where one needs the other&rsquo;s result, goes</span> <span class="add">their edits do not merge cleanly. If a rung needs another&rsquo;s result, or two rungs change one behaviour in different ways, put them</span> in one batch only <span class="cut">if one lands only with the other (the manifest&rsquo;s <code>landsOnlyWith</code>).</span> <span class="add">with the manifest&rsquo;s <code>landsOnlyWith</code>. It names the rung that a rung cannot land without.</span></li></ul>
 </div></div>
-<div class="note"><p><strong>New rule.</strong> The curator decided on 22 December that a batch is packed with many rungs when it is planned, and that it does not extend itself from run to run. The bullet set no moment at which the rungs are final, and climb batch 42 took what each run found into its next run. Now the batch record takes all the well-defined work that can merge, the launch fixes the rungs, and a finding that they do not repair waits for the next planning as a ledger row or a line of PLAN&rsquo;s list.</p></div>
+<div class="note"><p><strong>New rule.</strong> By the curator&rsquo;s decision of 22 December, a batch takes all the well-defined work that can merge when it is planned, its launch fixes its rungs, and a finding that they do not repair waits for the next planning.</p></div>
 <div class="note fold"><p><strong>Fold: no new rule.</strong> The end of the last bullet put two cases of a pair of rungs into one long sentence, and did not say which rung carries the manifest&rsquo;s field. It now says when two rungs may share a batch, and what the field names.</p></div>
+<div class="note fold"><p><strong>Fold: new rule.</strong> On 23 December, a rung left the first run of climb batch 44 before that run started. The run then had three rungs on four lanes, though two rungs of the next run shared no file with them, since the bullet did not say how such a place is filled. A rung of a later run now takes it, and the batch record names the rungs that can move so.</p></div>
 </section>
 <section id="l191" class="part item">
 <h3><span class="num">Change 191</span>A script sets how many of its agents run at once, and all the runs are counted together</h3>
@@ -1354,6 +1356,9 @@ section.part.group > details.beside { margin-top: 22px; }
 <li>227: the standing go is the curator&rsquo;s, and its scope is that of <code>9cf0fa2071</code>. In the script, code that changed after the gate&rsquo;s run also stops the push, without a line in <code>heldBy</code>.</li>
 <li>228: P-210; the curator&rsquo;s words in chat, 23 December, 14:39 UTC, on a design that &ldquo;did not pick up the original team&rsquo;s design&rdquo;; and 15:16 UTC: &ldquo;that should go to a different worker after both are done to compare those designs and prepare the report&rdquo;.</li>
 <li>229: explorations/reviews/workflow-redesign-2026-12-23/evidence/10-build/NOTES.md, section 9.</li>
+<li>108&rsquo;s fold and 190&rsquo;s second fold: <code>fafae530a9</code>, with the cold read&rsquo;s fixes, <code>dd64718707</code> and <code>22a089031e</code>, merged by <code>c3e6575a8d</code> on 24 December, shown against <code>f5218c6457^</code>. Provenance: references/sources.md, &ldquo;Headless sessions of the loop, and a rung that leaves a run, 2026-12-23&rdquo;. The same merge changed fortress-repo: changes 364 to 373 of the page of fortress-repo changes.</li>
+<li>108&rsquo;s fold: explorations/coordinator/HELD.md, the line of 19:55 UTC on 23 December. The model check is there for the skill writer&rsquo;s own session, so a reader or a test switches it off on any tier; that is the coordinator&rsquo;s reading.</li>
+<li>190&rsquo;s second fold: explorations/coordinator/HELD.md, the line of 22:4x UTC on 23 December, with the curator&rsquo;s words in chat: &ldquo;run 1 had only 3 rungs?! So we didn&rsquo;t take advantage of 4way parallelism? Why? Didn&rsquo;t you have any filler rungs?&rdquo; How a place is filled is the coordinator&rsquo;s rule. The cold read asked what holds between two runs of a batch, and what to do where no rung fits.</li>
 <li>Not on this page: <code>bf8e946da</code>, 24 November, which struck three contradictions in references/batch.md and references/record.md at the curator&rsquo;s order, with no skill writer and no cold read.</li>
 </ul>
 </div>
@@ -1549,11 +1554,13 @@ section.part.group > details.beside { margin-top: 22px; }
 <dt>skeptic</dt><dd>Batch role that checks a rung&rsquo;s result after its worker.</dd>
 <dt>consequential question</dt><dd>Question whose decision reverses or bends one of the curator&rsquo;s, touches microGPT, chooses among ways that the record does not settle, or cannot be undone.</dd>
 <dt>default</dt><dd>Option that stands unless the curator picks another.</dd>
+<dt>model check, <code>FORTRESS_HEADLESS</code></dt><dd>Hook that raises an alarm after a turn that ran on neither Opus nor Fable; and environment variable that switches this check off for a headless session.</dd>
 <dt>lane</dt><dd>Place in a Workflow run for one agent at a time, so that a run with four lanes has at most four agents at work.</dd>
 <dt>clarity script</dt><dd>Workflow script that rewrites entries of the record or rows of the gap ledger, in chunks, so that each reads on its own.</dd>
 </dl>
 </section>
 <footer class="colophon">
+<p>Version 82, 24 December 2026: the headless sessions of the skill method, folded into change 108, and a rung of a later run that fills an empty place, folded into change 190, whose first reason is cut to one sentence. No draft changed. The glossary gains model check. No comment of the curator since version 81. The next item is 235.</p>
 <p>Version 81, 23 December 2026: the rebuilt batch workflow, changes 220 to 230 and folds into 121, 176, 179, 182, 190, 204, 209 and 218; drafts 231 to 234 proposed; draft 214 brought up to date. The place lines of items in batch.md, delegating.md and record.md whose passages moved are brought up to date. No comment of the curator since version 80. The next item is 235.</p>
 <p>Version 80, 23 December 2026: draft 219 proposed, after the curator&rsquo;s words on the team&rsquo;s code. No landed change is new. No comment of the curator since version 79. The next item is 220.</p>
 <p>Version 79, 23 December 2026: four agents at once in every run, folded into change 191, and changes 215 to 218 added. The glossary gains header comment and evidence folder. No comment of the curator since version 78. The next item is 219.</p>
