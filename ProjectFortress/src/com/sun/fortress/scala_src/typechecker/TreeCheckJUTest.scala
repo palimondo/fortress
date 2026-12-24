@@ -94,18 +94,16 @@ class TreeCheckJUTest extends TestCase {
   def testACallWithoutItsDeclaration() =
     refused(Stage.CHECKED, "FnRef does not hold the declaration that was chosen for it", typ("ANY"), g(schema("Aa -> Aa"), None, None))
 
-  def testStaticArgumentsThatAreNotTheDeclarationsOwn() = {
+  def testAFunctionNamedWithStaticArgumentsOfSeveralDeclarations() = {
     val arrow = schema("Aa -> Aa")
-    refused(Stage.CHECKED, "FnRef has static arguments that do not match its declaration's static parameters", typ("ANY"),
+    refused(Stage.CHECKED, "FnRef has static arguments that are no one declaration's", typ("ANY"),
             g(arrow, Some(arrow), Some(arrow), typeArg(typ("Aa"))))
   }
 
-  def testAStaticArgumentThatTheCheckerOpened() = {
-    val opened: Type = NF.makeVarType(place, "E#22")
-    val arrow = NF.makeArrowType(place, opened, opened)
-    refused(Stage.CHECKED, "FnRef.argument has a static argument of which there is no class: E#22", typ("ANY"),
-            g(arrow, Some(arrow), Some(schema("[T] T -> T")), typeArg(opened)))
-  }
+  def testAStaticArgumentThatTheCheckerOpened() =
+    refused(Stage.CHECKED, "VarRef.argument has a static argument of which there is no class: E#22", typ("Aa"),
+            EF.makeVarRef(place, false, toJavaOption(Some(typ("Aa"))), id("x"),
+                          toJavaList(List(typeArg(NF.makeVarType(place, "E#22")))), 0))
 
   def testABodyAboveItsFunctionsResult() =
     refused(Stage.CHECKED, "FnDecl.body has a type that does not fit its parts: Aa is not a subtype of Bb", typ("Bb"), x(Some(typ("Aa"))))

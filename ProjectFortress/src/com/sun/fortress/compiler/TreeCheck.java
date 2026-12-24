@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.sun.fortress.Shell;
 import com.sun.fortress.compiler.index.TraitIndex;
 import com.sun.fortress.compiler.index.TypeConsIndex;
 import com.sun.fortress.exceptions.CompilerBug;
@@ -60,8 +61,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         NORMAL("holds a type that is not in normal form"),
         /** The type of a value has no static parameters of its own: they have been given their arguments. */
         INSTANCE("has a type whose static arguments are not given"),
-        /** A call has a static argument for each static parameter of its declaration. */
-        ARGUED("has static arguments that do not match its declaration's static parameters"),
+        /** A function that is named with static arguments and not called is one declaration, whose they are. */
+        ARGUED("has static arguments that are no one declaration's"),
         /** A type given as a static argument names nothing that the checker opened, of which there is no class. */
         CLOSED("has a static argument of which there is no class"),
         /** A call holds the declaration that the checker chose for it. */
@@ -86,6 +87,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         "DESUGARED TYPED VarRef",
         // CaseExprDesugarer drops the errors of its second check, and with them the types.
         "DESUGARED TYPED _RewriteFnApp", "DESUGARED FITS _RewriteFnApp.function",
+        // It applies the operator of a clause as a function.
+        "DESUGARED FITS _RewriteFnApp.operator",
         // TypeAscriptionDesugarer does not look inside an ascription, and leaves the value at its own type where the
         // ascribed one is wider.
         "DESUGARED GONE AsExpr", "DESUGARED FITS Block",
@@ -98,6 +101,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         "CHECKED INSTANCE OpRef", "CHECKED INSTANCE OpRef.choice",
         "CHECKED NORMAL FnRef", "DESUGARED NORMAL FnRef",
         "CHECKED NORMAL OpRef", "DESUGARED NORMAL OpRef",
+        // CoercionOracle names a coercion by the trait that declares it, and not by its declaration.
+        "CHECKED CHOSEN FnRef.declaration", "DESUGARED CHOSEN FnRef.declaration",
         // The checker reads a type variable of a trait's where clause off a value and gives it to a generic function,
         // though no value says at run time what it is.
         "CHECKED CLOSED FnRef.argument", "DESUGARED CLOSED FnRef.argument",
@@ -249,10 +254,13 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         else if (that instanceof Expr) ask(Rule.GONE, kindOf(that), that, true, null);
     }
 
-    /* The kinds that are replaced before the stage by others. */
+    /* The kinds that a desugaring that is switched on replaces by others. */
     private boolean goneAt(AbstractNode n) {
-        return stage == Stage.DESUGARED &&
-            (n instanceof CaseExpr || n instanceof CoercionInvocation || n instanceof DummyExpr || n instanceof FieldRef || n instanceof AsExpr);
+        if (stage != Stage.DESUGARED) return false;
+        if (n instanceof CaseExpr || n instanceof AsExpr) return Shell.getCompiledExprDesugaring();
+        if (n instanceof CoercionInvocation) return Shell.getCoercionDesugaring();
+        if (n instanceof FieldRef) return Shell.getGetterSetterDesugaring();
+        return n instanceof DummyExpr;
     }
 
     // ------------------------------------------------------------------ types
@@ -670,8 +678,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         forFieldRefDoFirst(that);
         recur(that.getInfo());
         recur(that.getObj());
-        chosen("FieldRef", that, that.getOverloadingType(), Option.<Type>none(), new ArrayList<StaticArg>());
-        Type set = usable(that.getOverloadingType());
+        chosen("FieldRef", that, choice(that), Option.<Type>none(), new ArrayList<StaticArg>());
+        Type set = usable(choice(that));
         if (set != null && ask(Rule.FITS, "FieldRef.setter", that, set instanceof ArrowType, () -> set))
             below("FieldRef.setter", that, typeOf(that), usable(((ArrowType) set).getDomain()));
         owner = outer;
@@ -771,6 +779,9 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
 
     // ------------------------------------------------------------------ calls
 
+    /** The function of the call that is being looked through. */
+    private Expr called = null;
+
     /* A call at an arrow type: its argument is below the domain, and its type is the range, or below it where several
      * declarations take the call, each with a range of its own. */
     private void call(String kind, Expr call, Type function, Type argument) {
@@ -784,14 +795,24 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
     }
 
     @Override
-    public void for_RewriteFnAppOnly(_RewriteFnApp that) {
+    public void for_RewriteFnApp(_RewriteFnApp that) {
+        for_RewriteFnAppDoFirst(that);
+        recur(that.getInfo());
+        called = that.getFunction();
+        recur(called);
+        recur(that.getArgument());
         // An operator is applied by an OpExpr.
         ask(Rule.FITS, "_RewriteFnApp.operator", that, !(that.getFunction() instanceof OpRef), () -> that.getFunction());
         call("_RewriteFnApp", that, typeOf(that.getFunction()), typeOf(that.getArgument()));
     }
 
     @Override
-    public void forOpExprOnly(OpExpr that) {
+    public void forOpExpr(OpExpr that) {
+        forOpExprDoFirst(that);
+        recur(that.getInfo());
+        called = that.getOp();
+        recur(called);
+        recurOnListOfExpr(that.getArgs());
         call("OpExpr", that, typeOf(that.getOp()), together(that.getArgs()));
     }
 
@@ -802,8 +823,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         recur(that.getObj());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        chosen("MethodInvocation", that, that.getOverloadingType(), that.getOverloadingSchema(), that.getStaticArgs());
-        call("MethodInvocation", that, usable(that.getOverloadingType()), typeOf(that.getArg()));
+        chosen("MethodInvocation", that, choice(that), schema(that), that.getStaticArgs());
+        call("MethodInvocation", that, usable(choice(that)), typeOf(that.getArg()));
     }
 
     @Override
@@ -811,11 +832,17 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         forFieldRefDoFirst(that);
         recur(that.getInfo());
         recur(that.getObj());
-        chosen("FieldRef", that, that.getOverloadingType(), Option.<Type>none(), new ArrayList<StaticArg>());
-        call("FieldRef", that, usable(that.getOverloadingType()), VOID);
+        chosen("FieldRef", that, choice(that), Option.<Type>none(), new ArrayList<StaticArg>());
+        call("FieldRef", that, usable(choice(that)), VOID);
     }
 
-    /* What a call holds of the declaration that the checker chose. */
+    /* What a field read, an assignment to a field and a method call hold of the declaration that the checker chose: its
+     * type, and a method's its schema. */
+    private static Option<Type> choice(FieldRef that) { return that.getOverloadingType(); }
+    private static Option<Type> choice(MethodInvocation that) { return that.getOverloadingType(); }
+    private static Option<Type> schema(MethodInvocation that) { return that.getOverloadingSchema(); }
+
+    /* Asks for the declaration that the checker chose for a call. */
     private void chosen(String kind, Expr call, Option<Type> type, Option<Type> schema, List<StaticArg> sargs) {
         if (!ask(Rule.CHOSEN, kind, call, type.isSome(), () -> call)) return;
         // An overloaded reference has the intersection of its declarations' types here, each as it is.
@@ -827,8 +854,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         // A method's names the static parameters of the trait that declares it, which the call does not hold.
         if (schema.isSome() && written(schema.unwrap()) && set) bound(schema.unwrap());
         part = "";
-        if (!sargs.isEmpty() && ask(Rule.CHOSEN, kind + ".schema", call, schema.isSome(), () -> call))
-            ask(Rule.ARGUED, kind, call, sargs.size() == schema.unwrap().getInfo().getStaticParams().size(), () -> sargs + " for " + schema.unwrap());
+        if (!sargs.isEmpty()) ask(Rule.CHOSEN, kind + ".schema", call, schema.isSome(), () -> call);
     }
 
     private void functional(FunctionalRef that) {
@@ -841,6 +867,18 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
                 if (o.getType().isSome() && written(o.getType().unwrap())) bound(o.getType().unwrap());
         part = "";
         chosen(kind, that, that.getOverloadingType(), that.getOverloadingSchema(), that.getStaticArgs());
+        ask(Rule.CHOSEN, kind + ".declaration", that, !that.getNewOverloadings().isEmpty(), () -> that.getOriginalName());
+        List<StaticArg> given = that.getStaticArgs();
+        if (that != called && !given.isEmpty() && that.getOverloadingSchema().isSome())
+            ask(Rule.ARGUED, kind, that, given.size() == ownParameters(that.getOverloadingSchema().unwrap()),
+                () -> given + " for " + that.getOverloadingSchema().unwrap());
+    }
+
+    /* The static parameters that a declaration writes: a functional method's type has those of its trait too. */
+    private static int ownParameters(Type schema) {
+        int n = 0;
+        for (StaticParam p : schema.getInfo().getStaticParams()) if (!p.isLifted()) n++;
+        return n;
     }
 
     @Override public void forFnRef(FnRef that) { forFnRefDoFirst(that); functional(that); }
