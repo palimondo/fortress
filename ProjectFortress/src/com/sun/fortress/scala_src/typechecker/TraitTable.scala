@@ -120,7 +120,9 @@ class TraitTable(val current: CompilationUnitIndex, val globalEnv: GlobalEnviron
   // A memo for TypeAnalyzer's subtype and exclusion questions whose answer was computed
   // without reading the analyzer's kind environment or its cycle history: such an answer
   // depends on this table and the question alone, so every analyzer over the table shares it.
-  // contextReads counts the reads of either; the checker runs on one thread.
+  // contextReads counts the reads of either: the environment that an analyzer hands out counts its
+  // own (KindEnv.countedBy); a rule that reads the cycle history counts that, and an answer that was
+  // kept passes its mark on, by readContext. The checker runs on one thread.
   private final val cacheGround = ProjectProperties.getBoolean("fortress.analyzer.ground.cache", true)
   private val groundMemo = new ConcurrentHashMap[(Boolean, Type, Type, Boolean), CFormula]()
   var contextReads = 0L
