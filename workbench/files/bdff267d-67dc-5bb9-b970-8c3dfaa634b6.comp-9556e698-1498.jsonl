@@ -1,15 +1,15 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-9556e698-1498", "on": {"conversation": "5f3c006bac27"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "5c824288-1d12", "ts": "2026-08-21T16:51:46.889Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/CollectingVisitorGenerator.java", "version": "0b6591624ea3", "how": "read"}
-{"id": "4abeed5d-b68f", "ts": "2026-08-21T16:52:23.862Z", "file": "explorations/modernization-plan.md", "version": "3ba4d4f8e9df", "how": "searched", "part": "20-27", "words": "CollectingVisitor|churn|determinis"}
-{"id": "6d69cf37-24a2", "ts": "2026-08-21T16:52:26.822Z", "file": "explorations/modernization-plan.md", "version": "3ba4d4f8e9df", "how": "read", "part": "14-38"}
-{"id": "512d1341-1808", "ts": "2026-08-21T16:52:39.222Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bvxaz72kq.output", "how": "read", "part": "last 3"}
-{"id": "95bdf892-8bf1", "ts": "2026-08-21T16:53:06.206Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build1.md5", "how": "read"}
-{"id": "e7ae91b7-c0e3", "ts": "2026-08-21T16:53:12.776Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build1.log", "how": "searched", "part": "29-29", "words": "make.ast\\|makeAST\\|Fortress.ast\\|astgen"}
-{"id": "e7ae91b7-c0e3", "ts": "2026-08-21T16:53:12.776Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build1.log", "how": "searched", "part": "29-29", "words": "generateAst\\|ast\\.generat\\|Generating\\|makeAST"}
-{"id": "3818c867-bb8b", "ts": "2026-08-21T16:53:25.048Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bp5eiv152.output", "how": "read"}
-{"id": "d193039a-c5d3", "ts": "2026-08-21T16:54:03.534Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build2.log", "how": "read", "part": "10-40"}
-{"id": "42da1ccb-c2ff", "ts": "2026-08-21T17:04:33.862Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/b2ap3aqv1.output", "how": "read"}
-{"id": "81f5efb9-021d", "ts": "2026-08-21T17:08:17.707Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-testsystem.log", "how": "read", "part": "last 25"}
-{"id": "73791d96-3e55", "ts": "2026-08-21T17:10:40.069Z", "file": "explorations/swift-vs-fortress-explainer.md", "version": "8cd4dda18c00", "how": "read", "part": "1-40"}
-{"id": "92bfde71-efd1", "ts": "2026-08-21T17:11:22.728Z", "file": "ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java", "version": "3fd1748f7aed", "how": "read"}
-{"id": "90937c55-a66b", "ts": "2026-08-21T17:12:16.995Z", "file": ".claude/skills/artifact-design/SKILL.md", "how": "loaded"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-9556e698-1498", "on": {"conversation": "5f3c006bac27"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "5c824288-1d12", "timestamp": "2026-08-21T16:51:46.889Z", "file": "ProjectFortress/src/com/sun/fortress/astgen/CollectingVisitorGenerator.java", "version": "0b6591624ea3", "how": "read"}
+{"id": "4abeed5d-b68f", "timestamp": "2026-08-21T16:52:23.862Z", "file": "explorations/modernization-plan.md", "version": "3ba4d4f8e9df", "how": "searched", "part": "20-27", "words": "CollectingVisitor|churn|determinis"}
+{"id": "6d69cf37-24a2", "timestamp": "2026-08-21T16:52:26.822Z", "file": "explorations/modernization-plan.md", "version": "3ba4d4f8e9df", "how": "read", "part": "14-38"}
+{"id": "512d1341-1808", "timestamp": "2026-08-21T16:52:39.222Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bvxaz72kq.output", "how": "read", "part": "last 3"}
+{"id": "95bdf892-8bf1", "timestamp": "2026-08-21T16:53:06.206Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build1.md5", "how": "read"}
+{"id": "e7ae91b7-c0e3", "timestamp": "2026-08-21T16:53:12.776Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build1.log", "how": "searched", "part": "29-29", "words": "make.ast\\|makeAST\\|Fortress.ast\\|astgen"}
+{"id": "e7ae91b7-c0e3", "timestamp": "2026-08-21T16:53:12.776Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build1.log", "how": "searched", "part": "29-29", "words": "generateAst\\|ast\\.generat\\|Generating\\|makeAST"}
+{"id": "3818c867-bb8b", "timestamp": "2026-08-21T16:53:25.048Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bp5eiv152.output", "how": "read"}
+{"id": "d193039a-c5d3", "timestamp": "2026-08-21T16:54:03.534Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-build2.log", "how": "read", "part": "10-40"}
+{"id": "42da1ccb-c2ff", "timestamp": "2026-08-21T17:04:33.862Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/b2ap3aqv1.output", "how": "read"}
+{"id": "81f5efb9-021d", "timestamp": "2026-08-21T17:08:17.707Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/cvgen-testsystem.log", "how": "read", "part": "last 25"}
+{"id": "73791d96-3e55", "timestamp": "2026-08-21T17:10:40.069Z", "file": "explorations/swift-vs-fortress-explainer.md", "version": "8cd4dda18c00", "how": "read", "part": "1-40"}
+{"id": "92bfde71-efd1", "timestamp": "2026-08-21T17:11:22.728Z", "file": "ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java", "version": "3fd1748f7aed", "how": "read"}
+{"id": "90937c55-a66b", "timestamp": "2026-08-21T17:12:16.995Z", "file": ".claude/skills/artifact-design/SKILL.md", "how": "loaded"}

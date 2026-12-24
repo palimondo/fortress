@@ -1,11 +1,11 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-501e8168-83c4", "on": {"conversation": "ecf054fae22b"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "50926cb2-5ccc", "ts": "2026-08-23T07:06:21.094Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a582f0fd1cb2d8446.output", "how": "read", "part": "1-4"}
-{"id": "406ba177-5b1c", "ts": "2026-08-23T07:06:26.327Z", "file": null, "how": "program"}
-{"id": "2fa93c9b-9959", "ts": "2026-08-23T07:06:35.199Z", "file": "explorations/rebuild-plan.md", "version": "efd283cec5da", "how": "searched", "part": "112-112 208-208 260-260 299-299 327-327 355-355 478-478 492-492", "words": "B4"}
-{"id": "e12f6e0f-1bed", "ts": "2026-08-23T07:06:51.247Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b4-testfast.log", "how": "read", "part": "last 5"}
-{"id": "e12f6e0f-1bed", "ts": "2026-08-23T07:06:51.247Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b4-regen.log", "how": "read", "part": "last 6"}
-{"id": "5246c559-f9eb", "ts": "2026-08-23T07:13:01.420Z", "file": "explorations/rebuild-plan.md", "version": "efd283cec5da", "how": "searched", "part": "146-176", "words": "## Orchestration"}
-{"id": "3114f8bf-3df5", "ts": "2026-08-23T07:17:59.373Z", "file": "explorations/rebuild-plan.md", "version": "128747b6843a", "how": "searched", "part": "478-478", "words": "B4"}
-{"id": "05c49e24-a554", "ts": "2026-08-23T07:25:01.503Z", "file": "README.md", "version": "d7b49738cd24", "how": "searched", "part": "33-34 162-162", "words": "explorations"}
-{"id": "05c49e24-a554", "ts": "2026-08-23T07:25:01.503Z", "file": "README.md", "tree": "fortress-clean", "how": "searched", "part": "33-34 162-162", "words": "explorations"}
-{"id": "53e93432-0285", "ts": "2026-08-23T07:27:37.937Z", "file": "explorations/rebuild-plan.md", "version": "128747b6843a", "how": "searched", "part": "464-482", "words": "## Execution checklist"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-501e8168-83c4", "on": {"conversation": "ecf054fae22b"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "50926cb2-5ccc", "timestamp": "2026-08-23T07:06:21.094Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/a582f0fd1cb2d8446.output", "how": "read", "part": "1-4"}
+{"id": "406ba177-5b1c", "timestamp": "2026-08-23T07:06:26.327Z", "file": null, "how": "program"}
+{"id": "2fa93c9b-9959", "timestamp": "2026-08-23T07:06:35.199Z", "file": "explorations/rebuild-plan.md", "version": "efd283cec5da", "how": "searched", "part": "112-112 208-208 260-260 299-299 327-327 355-355 478-478 492-492", "words": "B4"}
+{"id": "e12f6e0f-1bed", "timestamp": "2026-08-23T07:06:51.247Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b4-testfast.log", "how": "read", "part": "last 5"}
+{"id": "e12f6e0f-1bed", "timestamp": "2026-08-23T07:06:51.247Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/b4-regen.log", "how": "read", "part": "last 6"}
+{"id": "5246c559-f9eb", "timestamp": "2026-08-23T07:13:01.420Z", "file": "explorations/rebuild-plan.md", "version": "efd283cec5da", "how": "searched", "part": "146-176", "words": "## Orchestration"}
+{"id": "3114f8bf-3df5", "timestamp": "2026-08-23T07:17:59.373Z", "file": "explorations/rebuild-plan.md", "version": "128747b6843a", "how": "searched", "part": "478-478", "words": "B4"}
+{"id": "05c49e24-a554", "timestamp": "2026-08-23T07:25:01.503Z", "file": "README.md", "version": "d7b49738cd24", "how": "searched", "part": "33-34 162-162", "words": "explorations"}
+{"id": "05c49e24-a554", "timestamp": "2026-08-23T07:25:01.503Z", "file": "README.md", "tree": "fortress-clean", "how": "searched", "part": "33-34 162-162", "words": "explorations"}
+{"id": "53e93432-0285", "timestamp": "2026-08-23T07:27:37.937Z", "file": "explorations/rebuild-plan.md", "version": "128747b6843a", "how": "searched", "part": "464-482", "words": "## Execution checklist"}

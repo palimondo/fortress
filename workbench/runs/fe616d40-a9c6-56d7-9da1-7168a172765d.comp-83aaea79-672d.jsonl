@@ -1,2 +1,2 @@
-{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-83aaea79-672d", "on": {"conversation": "15ca5617e9e5"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "1243df5e-e1c2", "run": "wf_b2847bd4-92c", "kind": "batch", "name": "climb batch 34"}
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-83aaea79-672d", "on": {"conversation": "15ca5617e9e5"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "1243df5e-e1c2", "runId": "wf_b2847bd4-92c", "kind": "batch", "name": "climb batch 34"}

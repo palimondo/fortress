@@ -1,3 +1,3 @@
-{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-76b9f454-cb33", "on": {"conversation": "639627c5f295"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "11947240-4c23", "run": "wf_9777a563-c5e", "kind": "batch", "name": "the repair runs before climb batch 1"}
-{"id": "9df7dd80-11ce", "run": "wf_aabc0cb2-d31", "kind": "batch", "name": "the repair runs before climb batch 1"}
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-76b9f454-cb33", "on": {"conversation": "639627c5f295"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "11947240-4c23", "runId": "wf_9777a563-c5e", "kind": "batch", "name": "the repair runs before climb batch 1"}
+{"id": "9df7dd80-11ce", "runId": "wf_aabc0cb2-d31", "kind": "batch", "name": "the repair runs before climb batch 1"}

@@ -1,9 +1,9 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-5e6fcf1c-1850", "on": {"conversation": "0854e600a790"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "30e1e009-f516", "ts": "2026-08-21T17:32:32.577Z", "file": "build.xml", "version": "d14fec90582b", "how": "searched", "part": "130-130 316-316 427-428 520-521 569-570 588-588 693-694 721-722 743-744 767-767 1414-1414 1420-1423 1434-1435", "words": "javaSourceVersion|javaTargetVersion|source=|target="}
-{"id": "e2fbf145-9331", "ts": "2026-08-21T17:32:47.198Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/rung10-compile.log", "how": "read", "part": "last 5"}
-{"id": "9bf659a1-a08e", "ts": "2026-08-21T17:42:09.889Z", "file": "explorations/modernization-plan.md", "version": "350d78b6674e", "how": "read"}
-{"id": "f468a20a-c585", "ts": "2026-08-21T17:47:00.550Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bu9r5vct4.output", "how": "read"}
-{"id": "3eba7cdb-773e", "ts": "2026-08-21T17:47:27.951Z", "file": "explorations/modernization-plan.md", "how": "read", "tree": "fortress", "part": "200-224"}
-{"id": "c00bd912-1390", "ts": "2026-08-21T18:07:10.356Z", "file": "README.md", "version": "54fcf673910b", "how": "read", "part": "1-40"}
-{"id": "c00bd912-1390", "ts": "2026-08-21T18:07:10.356Z", "file": "README.txt", "version": "99c2b4ef4b3e", "how": "read", "part": "1-30"}
-{"id": "448af4b9-e489", "ts": "2026-08-21T18:07:18.692Z", "file": "README.txt", "version": "99c2b4ef4b3e", "how": "searched", "part": "28-28, filtered", "words": "license"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-5e6fcf1c-1850", "on": {"conversation": "0854e600a790"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "30e1e009-f516", "timestamp": "2026-08-21T17:32:32.577Z", "file": "build.xml", "version": "d14fec90582b", "how": "searched", "part": "130-130 316-316 427-428 520-521 569-570 588-588 693-694 721-722 743-744 767-767 1414-1414 1420-1423 1434-1435", "words": "javaSourceVersion|javaTargetVersion|source=|target="}
+{"id": "e2fbf145-9331", "timestamp": "2026-08-21T17:32:47.198Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/rung10-compile.log", "how": "read", "part": "last 5"}
+{"id": "9bf659a1-a08e", "timestamp": "2026-08-21T17:42:09.889Z", "file": "explorations/modernization-plan.md", "version": "350d78b6674e", "how": "read"}
+{"id": "f468a20a-c585", "timestamp": "2026-08-21T17:47:00.550Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/tasks/bu9r5vct4.output", "how": "read"}
+{"id": "3eba7cdb-773e", "timestamp": "2026-08-21T17:47:27.951Z", "file": "explorations/modernization-plan.md", "how": "read", "tree": "fortress", "part": "200-224"}
+{"id": "c00bd912-1390", "timestamp": "2026-08-21T18:07:10.356Z", "file": "README.md", "version": "54fcf673910b", "how": "read", "part": "1-40"}
+{"id": "c00bd912-1390", "timestamp": "2026-08-21T18:07:10.356Z", "file": "README.txt", "version": "99c2b4ef4b3e", "how": "read", "part": "1-30"}
+{"id": "448af4b9-e489", "timestamp": "2026-08-21T18:07:18.692Z", "file": "README.txt", "version": "99c2b4ef4b3e", "how": "searched", "part": "28-28, filtered", "words": "license"}

@@ -1,4 +1,4 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-51a1255e-a03b", "on": {"conversation": "308dd4dd7ed8"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "a3362fff-09ef", "ts": "2026-08-22T09:21:31.655Z", "file": "research/extracts/SteeleGoogleTechTalk2015-extract.md", "how": "read"}
-{"id": "22d8f713-b12b", "ts": "2026-08-22T09:23:28.410Z", "file": "research/extracts/SteeleGoogleTechTalk2015-extract.md", "how": "searched", "part": "295-295", "words": "~"}
-{"id": "89186c65-9230", "ts": "2026-08-22T11:38:25.909Z", "file": "ProjectFortress/demos/buffons.fss", "version": "aa4d60531ac1", "how": "read"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-51a1255e-a03b", "on": {"conversation": "308dd4dd7ed8"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "a3362fff-09ef", "timestamp": "2026-08-22T09:21:31.655Z", "file": "research/extracts/SteeleGoogleTechTalk2015-extract.md", "how": "read"}
+{"id": "22d8f713-b12b", "timestamp": "2026-08-22T09:23:28.410Z", "file": "research/extracts/SteeleGoogleTechTalk2015-extract.md", "how": "searched", "part": "295-295", "words": "~"}
+{"id": "89186c65-9230", "timestamp": "2026-08-22T11:38:25.909Z", "file": "ProjectFortress/demos/buffons.fss", "version": "aa4d60531ac1", "how": "read"}

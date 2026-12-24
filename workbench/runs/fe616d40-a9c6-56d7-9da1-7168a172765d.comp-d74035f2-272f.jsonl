@@ -1,3 +1,3 @@
-{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-d74035f2-272f", "on": {"conversation": "94fdddb2329d"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "2371174b-d93a", "run": "wf_5c4d7157-2e7", "kind": "batch", "name": "climb batch 7C"}
-{"id": "e05b38e2-22ae", "run": "wf_fa14416d-889", "kind": "batch", "name": "climb batch 6.5"}
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-d74035f2-272f", "on": {"conversation": "94fdddb2329d"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "2371174b-d93a", "runId": "wf_5c4d7157-2e7", "kind": "batch", "name": "climb batch 7C"}
+{"id": "e05b38e2-22ae", "runId": "wf_fa14416d-889", "kind": "batch", "name": "climb batch 6.5"}

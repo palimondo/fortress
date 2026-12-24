@@ -1,4 +1,4 @@
-{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-96fe6d7f-9899", "on": {"conversation": "088e582b5651"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "59831cbe-279f", "run": "wf_1413c43f-684", "kind": "batch", "name": "climb batch 33b"}
-{"id": "a2058ae3-84d6", "run": "wf_1413c43f-684", "kind": "batch", "name": "climb batch 33b"}
-{"id": "48e0930b-8864", "run": "wf_42295207-c9a", "kind": "landing", "name": "the record landing after climb batch 33b"}
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-96fe6d7f-9899", "on": {"conversation": "088e582b5651"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "59831cbe-279f", "runId": "wf_1413c43f-684", "kind": "batch", "name": "climb batch 33b"}
+{"id": "a2058ae3-84d6", "runId": "wf_1413c43f-684", "kind": "batch", "name": "climb batch 33b"}
+{"id": "48e0930b-8864", "runId": "wf_42295207-c9a", "kind": "landing", "name": "the record landing after climb batch 33b"}

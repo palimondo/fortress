@@ -1,30 +1,30 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-f2c4e57b-15f2", "on": {"conversation": "ac3d326b8a39"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "29b4d43f-04dd", "ts": "2026-09-18T18:38:28.937Z", "file": "explorations/coordinator/README.md", "version": "766de7a0dfce", "how": "given"}
-{"id": "216f9305-8050", "ts": "2026-09-18T18:38:28.937Z", "file": "explorations/protocol.md", "version": "07c0c8e4edc9", "how": "given"}
-{"id": "14e23f85-18d5", "ts": "2026-09-18T18:45:08.543Z", "file": "explorations/coordinator/FACTS.md", "version": "846dad99717f", "how": "read"}
-{"id": "491a2ea5-a1fc", "ts": "2026-09-18T18:45:09.114Z", "file": "explorations/coordinator/POSITIONS.md", "version": "04d68f22e192", "how": "read"}
-{"id": "f4d7f37f-4a82", "ts": "2026-09-18T18:45:09.612Z", "file": "explorations/coordinator/INDEX.md", "version": "f0a9e1db3d61", "how": "read"}
-{"id": "edc91cdb-78bb", "ts": "2026-09-18T18:45:10.173Z", "file": "explorations/microgpt-run-c-handover.md", "version": "b742462e1c2c", "how": "read"}
-{"id": "269c3697-2083", "ts": "2026-09-18T18:45:10.671Z", "file": "explorations/coordinator/remote-container.md", "version": "f56984c34277", "how": "read"}
-{"id": "78c1d0b6-c5e8", "ts": "2026-09-18T18:45:19.114Z", "file": "explorations/coordinator/REPAIR-BATCH.md", "version": "5f7a0d6b259b", "how": "read"}
-{"id": "00e8d79c-88f2", "ts": "2026-09-18T18:45:20.627Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "read", "part": "1-60"}
-{"id": "00e8d79c-88f2", "ts": "2026-09-18T18:45:20.627Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "read", "part": "last 40"}
-{"id": "f2fea9a0-77dc", "ts": "2026-09-18T18:45:23.487Z", "file": "~/.claude/settings.json", "how": "read"}
-{"id": "1150f2dd-5793", "ts": "2026-09-18T18:45:24.233Z", "file": "explorations/coordinator/PLAN.md", "version": "97ec8b1d3160", "how": "read", "part": "1-80"}
-{"id": "83e82566-dc7a", "ts": "2026-09-18T18:54:59.205Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "read", "part": "60-320"}
-{"id": "6c6d5990-db1a", "ts": "2026-09-18T18:55:00.083Z", "file": "explorations/coordinator/batched-climb-plan.md", "version": "4278d886bee8", "how": "read"}
-{"id": "eab37642-bd36", "ts": "2026-09-18T18:55:00.852Z", "file": "explorations/coordinator/batched-climb-review.md", "version": "d4c0e00179a9", "how": "read", "cut": true}
-{"id": "90548886-bb93", "ts": "2026-09-18T19:14:39.931Z", "file": "experiment/env.sh", "version": "f4d2d9df10e5", "how": "read", "part": "part"}
-{"id": "0e11bc3c-0c15", "ts": "2026-09-18T19:14:42.619Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "searched", "part": "8-8 35-36 38-38 97-97 99-99 101-101 139-139 141-141 161-161 228-228 230-230 281-281 292-293", "words": "commit\\|push\\|Do NOT"}
-{"id": "0e11bc3c-0c15", "ts": "2026-09-18T19:14:42.619Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "searched", "part": "8-8 35-36 38-38 97-97 99-99 101-101 139-139 141-141 161-161 228-228 230-230 281-281 292-293", "words": "3d675af85\\|handover-reading\\|fortress-r1\\|fortress-r2\\|repair/r"}
-{"id": "cfc7f016-a20e", "ts": "2026-09-18T19:14:43.817Z", "file": "explorations/compile-ladder/run-ladder.sh", "version": "4d6fd0ceb9b2", "how": "read", "part": "1-40"}
-{"id": "cfc7f016-a20e", "ts": "2026-09-18T19:14:43.817Z", "file": "explorations/coordinator/ladder-workflow.js", "version": "7bee8a7518e9", "how": "searched", "part": "8-10 21-21 76-76 104-104 111-111", "words": "testFast\\|testSystem\\|TEST-RESULTS\\|tail"}
-{"id": "60e8766b-1eff", "ts": "2026-09-18T19:18:51.433Z", "file": ".claude/skills/claude-api/SKILL.md", "how": "loaded"}
-{"id": "6df67002-9af7", "ts": "2026-09-18T19:19:23.115Z", "file": "/tmp/claude-0/bundled-skills/2.1.277/ba73feccb7b47ede174a19d4cbe712e6/claude-api/shared/prompt-caching.md", "how": "searched", "part": "9-9 70-70 111-111 170-170 190-190 204-204 206-206 258-258", "words": "block boundar\\|previous content block\\|20 blocks\\|20 content\\|automatically check\\|partial\\|within a single\\|inside a block\\|byte"}
-{"id": "bf272426-d7ff", "ts": "2026-09-18T19:20:47.998Z", "file": null, "how": "program"}
-{"id": "3d71330f-a999", "ts": "2026-09-18T19:20:49.452Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "given", "part": "part"}
-{"id": "2b8fa893-e35b", "ts": "2026-09-18T19:21:16.197Z", "file": null, "how": "program"}
-{"id": "9c69095e-a587", "ts": "2026-09-18T19:21:18.482Z", "file": "explorations/coordinator/batched-climb-plan.md", "version": "4278d886bee8", "how": "searched", "part": "176-176 180-180", "words": "byte-identical\\|shared a cached\\|cached one"}
-{"id": "9c69095e-a587", "ts": "2026-09-18T19:21:18.482Z", "file": "explorations/coordinator/REPAIR-BATCH.md", "version": "5f7a0d6b259b", "how": "searched", "part": "37-37", "words": "How it is run"}
-{"id": "9c69095e-a587", "ts": "2026-09-18T19:21:18.482Z", "file": "explorations/coordinator/INDEX.md", "version": "f0a9e1db3d61", "how": "searched", "part": "60-60", "words": "repair-batch-workflow"}
-{"id": "9c69095e-a587", "ts": "2026-09-18T19:21:18.482Z", "file": "explorations/protocol.md", "version": "07c0c8e4edc9", "how": "searched", "part": "64-64", "words": "standing exceptions\\|two standing"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-f2c4e57b-15f2", "on": {"conversation": "ac3d326b8a39"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "29b4d43f-04dd", "timestamp": "2026-09-18T18:38:28.937Z", "file": "explorations/coordinator/README.md", "version": "766de7a0dfce", "how": "given"}
+{"id": "216f9305-8050", "timestamp": "2026-09-18T18:38:28.937Z", "file": "explorations/protocol.md", "version": "07c0c8e4edc9", "how": "given"}
+{"id": "14e23f85-18d5", "timestamp": "2026-09-18T18:45:08.543Z", "file": "explorations/coordinator/FACTS.md", "version": "846dad99717f", "how": "read"}
+{"id": "491a2ea5-a1fc", "timestamp": "2026-09-18T18:45:09.114Z", "file": "explorations/coordinator/POSITIONS.md", "version": "04d68f22e192", "how": "read"}
+{"id": "f4d7f37f-4a82", "timestamp": "2026-09-18T18:45:09.612Z", "file": "explorations/coordinator/INDEX.md", "version": "f0a9e1db3d61", "how": "read"}
+{"id": "edc91cdb-78bb", "timestamp": "2026-09-18T18:45:10.173Z", "file": "explorations/microgpt-run-c-handover.md", "version": "b742462e1c2c", "how": "read"}
+{"id": "269c3697-2083", "timestamp": "2026-09-18T18:45:10.671Z", "file": "explorations/coordinator/remote-container.md", "version": "f56984c34277", "how": "read"}
+{"id": "78c1d0b6-c5e8", "timestamp": "2026-09-18T18:45:19.114Z", "file": "explorations/coordinator/REPAIR-BATCH.md", "version": "5f7a0d6b259b", "how": "read"}
+{"id": "00e8d79c-88f2", "timestamp": "2026-09-18T18:45:20.627Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "read", "part": "1-60"}
+{"id": "00e8d79c-88f2", "timestamp": "2026-09-18T18:45:20.627Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "read", "part": "last 40"}
+{"id": "f2fea9a0-77dc", "timestamp": "2026-09-18T18:45:23.487Z", "file": "~/.claude/settings.json", "how": "read"}
+{"id": "1150f2dd-5793", "timestamp": "2026-09-18T18:45:24.233Z", "file": "explorations/coordinator/PLAN.md", "version": "97ec8b1d3160", "how": "read", "part": "1-80"}
+{"id": "83e82566-dc7a", "timestamp": "2026-09-18T18:54:59.205Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "read", "part": "60-320"}
+{"id": "6c6d5990-db1a", "timestamp": "2026-09-18T18:55:00.083Z", "file": "explorations/coordinator/batched-climb-plan.md", "version": "4278d886bee8", "how": "read"}
+{"id": "eab37642-bd36", "timestamp": "2026-09-18T18:55:00.852Z", "file": "explorations/coordinator/batched-climb-review.md", "version": "d4c0e00179a9", "how": "read", "cut": true}
+{"id": "90548886-bb93", "timestamp": "2026-09-18T19:14:39.931Z", "file": "experiment/env.sh", "version": "f4d2d9df10e5", "how": "read", "part": "part"}
+{"id": "0e11bc3c-0c15", "timestamp": "2026-09-18T19:14:42.619Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "searched", "part": "8-8 35-36 38-38 97-97 99-99 101-101 139-139 141-141 161-161 228-228 230-230 281-281 292-293", "words": "commit\\|push\\|Do NOT"}
+{"id": "0e11bc3c-0c15", "timestamp": "2026-09-18T19:14:42.619Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "searched", "part": "8-8 35-36 38-38 97-97 99-99 101-101 139-139 141-141 161-161 228-228 230-230 281-281 292-293", "words": "3d675af85\\|handover-reading\\|fortress-r1\\|fortress-r2\\|repair/r"}
+{"id": "cfc7f016-a20e", "timestamp": "2026-09-18T19:14:43.817Z", "file": "explorations/compile-ladder/run-ladder.sh", "version": "4d6fd0ceb9b2", "how": "read", "part": "1-40"}
+{"id": "cfc7f016-a20e", "timestamp": "2026-09-18T19:14:43.817Z", "file": "explorations/coordinator/ladder-workflow.js", "version": "7bee8a7518e9", "how": "searched", "part": "8-10 21-21 76-76 104-104 111-111", "words": "testFast\\|testSystem\\|TEST-RESULTS\\|tail"}
+{"id": "60e8766b-1eff", "timestamp": "2026-09-18T19:18:51.433Z", "file": ".claude/skills/claude-api/SKILL.md", "how": "loaded"}
+{"id": "6df67002-9af7", "timestamp": "2026-09-18T19:19:23.115Z", "file": "/tmp/claude-0/bundled-skills/2.1.277/ba73feccb7b47ede174a19d4cbe712e6/claude-api/shared/prompt-caching.md", "how": "searched", "part": "9-9 70-70 111-111 170-170 190-190 204-204 206-206 258-258", "words": "block boundar\\|previous content block\\|20 blocks\\|20 content\\|automatically check\\|partial\\|within a single\\|inside a block\\|byte"}
+{"id": "bf272426-d7ff", "timestamp": "2026-09-18T19:20:47.998Z", "file": null, "how": "program"}
+{"id": "3d71330f-a999", "timestamp": "2026-09-18T19:20:49.452Z", "file": "explorations/coordinator/repair-batch-workflow.js", "version": "6e2caa06f416", "how": "given", "part": "part"}
+{"id": "2b8fa893-e35b", "timestamp": "2026-09-18T19:21:16.197Z", "file": null, "how": "program"}
+{"id": "9c69095e-a587", "timestamp": "2026-09-18T19:21:18.482Z", "file": "explorations/coordinator/batched-climb-plan.md", "version": "4278d886bee8", "how": "searched", "part": "176-176 180-180", "words": "byte-identical\\|shared a cached\\|cached one"}
+{"id": "9c69095e-a587", "timestamp": "2026-09-18T19:21:18.482Z", "file": "explorations/coordinator/REPAIR-BATCH.md", "version": "5f7a0d6b259b", "how": "searched", "part": "37-37", "words": "How it is run"}
+{"id": "9c69095e-a587", "timestamp": "2026-09-18T19:21:18.482Z", "file": "explorations/coordinator/INDEX.md", "version": "f0a9e1db3d61", "how": "searched", "part": "60-60", "words": "repair-batch-workflow"}
+{"id": "9c69095e-a587", "timestamp": "2026-09-18T19:21:18.482Z", "file": "explorations/protocol.md", "version": "07c0c8e4edc9", "how": "searched", "part": "64-64", "words": "standing exceptions\\|two standing"}

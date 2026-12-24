@@ -1,4 +1,4 @@
-{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-cca8fcc5-18bd", "on": {"conversation": "41951e9d8c83"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "89bd5708-bbd8", "run": "wf_7814a5bc-549", "kind": "batch", "name": "climb batch 12"}
-{"id": "496aab5d-97a7", "run": "wf_33c4de68-284", "kind": "batch", "name": "climb batch 13"}
-{"id": "f803e57f-3c9e", "run": "wf_33c4de68-284", "kind": "batch", "name": "climb batch 13"}
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-cca8fcc5-18bd", "on": {"conversation": "41951e9d8c83"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "89bd5708-bbd8", "runId": "wf_7814a5bc-549", "kind": "batch", "name": "climb batch 12"}
+{"id": "496aab5d-97a7", "runId": "wf_33c4de68-284", "kind": "batch", "name": "climb batch 13"}
+{"id": "f803e57f-3c9e", "runId": "wf_33c4de68-284", "kind": "batch", "name": "climb batch 13"}

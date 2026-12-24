@@ -1,5 +1,5 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-2af87f83-3091", "on": {"conversation": "d1c1555c6f4b"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "4bacb931-84d8", "ts": "2026-08-23T11:54:52.225Z", "file": "explorations/rebuild-plan.md", "version": "a9619d6fbfc2", "how": "read", "part": "478-492"}
-{"id": "bccd1ded-da46", "ts": "2026-08-23T12:04:38.385Z", "file": "explorations/protocol.md", "version": "3c3375029f3c", "how": "searched", "part": "44-44 46-48 54-54 80-80 94-94 137-137", "words": "artifact\\|mobile\\|present"}
-{"id": "55a41137-fb95", "ts": "2026-08-23T12:04:43.968Z", "file": ".claude/skills/artifact-design/SKILL.md", "how": "loaded"}
-{"id": "9b012c28-c9b9", "ts": "2026-08-23T12:04:46.481Z", "file": "explorations/c2-proposal.md", "version": "fac15d6074e1", "how": "read"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-2af87f83-3091", "on": {"conversation": "d1c1555c6f4b"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "4bacb931-84d8", "timestamp": "2026-08-23T11:54:52.225Z", "file": "explorations/rebuild-plan.md", "version": "a9619d6fbfc2", "how": "read", "part": "478-492"}
+{"id": "bccd1ded-da46", "timestamp": "2026-08-23T12:04:38.385Z", "file": "explorations/protocol.md", "version": "3c3375029f3c", "how": "searched", "part": "44-44 46-48 54-54 80-80 94-94 137-137", "words": "artifact\\|mobile\\|present"}
+{"id": "55a41137-fb95", "timestamp": "2026-08-23T12:04:43.968Z", "file": ".claude/skills/artifact-design/SKILL.md", "how": "loaded"}
+{"id": "9b012c28-c9b9", "timestamp": "2026-08-23T12:04:46.481Z", "file": "explorations/c2-proposal.md", "version": "fac15d6074e1", "how": "read"}

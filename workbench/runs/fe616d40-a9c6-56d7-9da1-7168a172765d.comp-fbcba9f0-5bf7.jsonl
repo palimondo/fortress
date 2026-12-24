@@ -1,2 +1,2 @@
-{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-fbcba9f0-5bf7", "on": {"conversation": "29040995ffcc"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "995b9c48-6b94", "run": "wf_9284ce63-4a1", "kind": "landing", "name": "the record landing after climb batch 24"}
+{"lens": "runs", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-fbcba9f0-5bf7", "on": {"conversation": "29040995ffcc"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "995b9c48-6b94", "runId": "wf_9284ce63-4a1", "kind": "landing", "name": "the record landing after climb batch 24"}

@@ -1,34 +1,34 @@
-{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-b73c500a-c68f", "on": {"conversation": "9ebcf761e0f4"}, "by": "lenses.py@cb6735c084", "made": "2026-12-24T13:26Z"}
-{"id": "034cf28f-68d3", "ts": "2026-08-23T04:49:03.598Z", "file": "Specification/fortress/fortress-keywords.tex", "how": "read", "part": "part"}
-{"id": "034cf28f-68d3", "ts": "2026-08-23T04:49:03.598Z", "file": "Specification/fortress/fortress-specialReservedWords.tex", "how": "read", "part": "part"}
-{"id": "034cf28f-68d3", "ts": "2026-08-23T04:49:03.598Z", "file": "Specification/fortress/fortress-unitOperators.tex", "how": "read", "part": "part"}
-{"id": "ff7ff896-337c", "ts": "2026-08-23T04:49:04.726Z", "file": "Specification/basic/lexical-structure.tex", "version": "27d75902903c", "how": "searched", "part": "777-777 785-785 788-788", "words": "fortress-keywords|specialReservedWords|unitOperators"}
-{"id": "ff7ff896-337c", "ts": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/keywords.pl", "version": "d7c6653a29da", "how": "searched", "part": "14-14 16-16 18-18", "words": "fortress-keywords|specialReservedWords|unitOperators"}
-{"id": "ff7ff896-337c", "ts": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/unitOperators.pl", "version": "3e85a58df21e", "how": "searched", "part": "14-14 16-16 18-18", "words": "fortress-keywords|specialReservedWords|unitOperators"}
-{"id": "ff7ff896-337c", "ts": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/build.xml", "version": "027942725444", "how": "searched", "part": "114-114 117-117 193-195", "words": "fortress-keywords|specialReservedWords|unitOperators"}
-{"id": "ff7ff896-337c", "ts": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/specialReservedWords.pl", "version": "5970aa780513", "how": "searched", "part": "14-14 16-16 18-18", "words": "fortress-keywords|specialReservedWords|unitOperators"}
-{"id": "62339510-1872", "ts": "2026-08-23T04:49:20.856Z", "file": "Specification/fortress/fortress-keywords.tex", "at": "HEAD", "how": "read", "part": "part"}
-{"id": "2bb0b55e-f95b", "ts": "2026-08-23T04:49:22.080Z", "file": "Specification/fortress/keywords.pl", "version": "d7c6653a29da", "how": "read"}
-{"id": "733533a7-9e52", "ts": "2026-08-23T04:49:41.644Z", "file": "Specification/fortress/build.xml", "version": "027942725444", "how": "read", "part": "100-200"}
-{"id": "aed616f6-d53c", "ts": "2026-08-23T04:50:00.495Z", "file": null, "how": "program"}
-{"id": "5fae6eba-7359", "ts": "2026-08-23T04:50:15.446Z", "file": null, "how": "program"}
-{"id": "f77e28a1-aa8a", "ts": "2026-08-23T04:51:37.193Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/committed-draft-rw-050.png", "how": "read"}
-{"id": "872f42ca-a49f", "ts": "2026-08-23T04:51:37.821Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/frozen-rw-033.png", "how": "read"}
-{"id": "e27074e6-f829", "ts": "2026-08-23T04:52:00.058Z", "file": null, "how": "program"}
-{"id": "e2337757-56fc", "ts": "2026-08-23T04:52:06.151Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-rw-fix-build.log", "how": "read", "part": "last 3"}
-{"id": "c4f3cc41-fb04", "ts": "2026-08-23T04:52:32.627Z", "file": null, "how": "program"}
-{"id": "585a49cd-ac91", "ts": "2026-08-23T04:52:56.476Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fixed-draft-rw-051.png", "how": "read"}
-{"id": "843281f5-8fcd", "ts": "2026-08-23T04:53:21.000Z", "file": null, "how": "program"}
-{"id": "b5c565a6-726e", "ts": "2026-08-23T04:54:45.634Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "searched", "part": "37-37 112-112 136-136 154-154 156-156 168-168 173-173 175-178 180-180 182-183 191-191 198-198 205-205 216-216 288-288 419-423", "words": "E1\\|E2\\|E3\\|E4\\|E5\\|exhibit\\|Exhibit\\|Specification"}
-{"id": "cdf438bd-c596", "ts": "2026-08-23T04:55:04.071Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "100-214"}
-{"id": "f88c15c0-b21c", "ts": "2026-08-23T04:55:22.868Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/ant-tex-full.log", "how": "read", "part": "last 5"}
-{"id": "efd6fb3d-7ee6", "ts": "2026-08-23T04:56:12.864Z", "file": null, "how": "program"}
-{"id": "0e46414f-285d", "ts": "2026-08-23T04:56:27.348Z", "file": ".gitignore", "version": "24266caa18dd", "how": "searched", "part": "46-46 48-59", "words": "Specification\\|tex\\|pdf"}
-{"id": "d0fbf1b3-5f53", "ts": "2026-08-23T04:56:38.572Z", "file": ".gitignore", "version": "24266caa18dd", "how": "read", "part": "28-58"}
-{"id": "9bbace69-0311", "ts": "2026-08-23T04:57:36.391Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "214-227"}
-{"id": "edaca4be-1881", "ts": "2026-08-23T04:57:37.804Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "283-292"}
-{"id": "de096a9f-4884", "ts": "2026-08-23T04:57:37.852Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "415-426"}
-{"id": "b2f0026c-f2c1", "ts": "2026-08-23T04:58:05.337Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "searched", "part": "175-176 178-178 180-180", "words": "E4\\|E5\\|E6\\|E3"}
-{"id": "3880629c-c62e", "ts": "2026-08-23T05:07:48.645Z", "file": "explorations/protocol.md", "version": "d449c49d3c14", "how": "read"}
-{"id": "1038e201-1b2a", "ts": "2026-08-23T05:35:32.804Z", "file": "README.md", "version": "ca789f57d5c0", "how": "searched", "part": "145-185", "words": "tour"}
-{"id": "f9b4b1fc-aa29", "ts": "2026-08-23T05:35:40.853Z", "file": "README.md", "version": "ca789f57d5c0", "how": "read", "part": "166-205"}
+{"lens": "files", "of": "bdff267d-67dc-5bb9-b970-8c3dfaa634b6", "part": "comp-b73c500a-c68f", "on": {"conversation": "9ebcf761e0f4"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"id": "034cf28f-68d3", "timestamp": "2026-08-23T04:49:03.598Z", "file": "Specification/fortress/fortress-keywords.tex", "how": "read", "part": "part"}
+{"id": "034cf28f-68d3", "timestamp": "2026-08-23T04:49:03.598Z", "file": "Specification/fortress/fortress-specialReservedWords.tex", "how": "read", "part": "part"}
+{"id": "034cf28f-68d3", "timestamp": "2026-08-23T04:49:03.598Z", "file": "Specification/fortress/fortress-unitOperators.tex", "how": "read", "part": "part"}
+{"id": "ff7ff896-337c", "timestamp": "2026-08-23T04:49:04.726Z", "file": "Specification/basic/lexical-structure.tex", "version": "27d75902903c", "how": "searched", "part": "777-777 785-785 788-788", "words": "fortress-keywords|specialReservedWords|unitOperators"}
+{"id": "ff7ff896-337c", "timestamp": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/keywords.pl", "version": "d7c6653a29da", "how": "searched", "part": "14-14 16-16 18-18", "words": "fortress-keywords|specialReservedWords|unitOperators"}
+{"id": "ff7ff896-337c", "timestamp": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/unitOperators.pl", "version": "3e85a58df21e", "how": "searched", "part": "14-14 16-16 18-18", "words": "fortress-keywords|specialReservedWords|unitOperators"}
+{"id": "ff7ff896-337c", "timestamp": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/build.xml", "version": "027942725444", "how": "searched", "part": "114-114 117-117 193-195", "words": "fortress-keywords|specialReservedWords|unitOperators"}
+{"id": "ff7ff896-337c", "timestamp": "2026-08-23T04:49:04.726Z", "file": "Specification/fortress/specialReservedWords.pl", "version": "5970aa780513", "how": "searched", "part": "14-14 16-16 18-18", "words": "fortress-keywords|specialReservedWords|unitOperators"}
+{"id": "62339510-1872", "timestamp": "2026-08-23T04:49:20.856Z", "file": "Specification/fortress/fortress-keywords.tex", "at": "HEAD", "how": "read", "part": "part"}
+{"id": "2bb0b55e-f95b", "timestamp": "2026-08-23T04:49:22.080Z", "file": "Specification/fortress/keywords.pl", "version": "d7c6653a29da", "how": "read"}
+{"id": "733533a7-9e52", "timestamp": "2026-08-23T04:49:41.644Z", "file": "Specification/fortress/build.xml", "version": "027942725444", "how": "read", "part": "100-200"}
+{"id": "aed616f6-d53c", "timestamp": "2026-08-23T04:50:00.495Z", "file": null, "how": "program"}
+{"id": "5fae6eba-7359", "timestamp": "2026-08-23T04:50:15.446Z", "file": null, "how": "program"}
+{"id": "f77e28a1-aa8a", "timestamp": "2026-08-23T04:51:37.193Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/committed-draft-rw-050.png", "how": "read"}
+{"id": "872f42ca-a49f", "timestamp": "2026-08-23T04:51:37.821Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/frozen-rw-033.png", "how": "read"}
+{"id": "e27074e6-f829", "timestamp": "2026-08-23T04:52:00.058Z", "file": null, "how": "program"}
+{"id": "e2337757-56fc", "timestamp": "2026-08-23T04:52:06.151Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/spec-rw-fix-build.log", "how": "read", "part": "last 3"}
+{"id": "c4f3cc41-fb04", "timestamp": "2026-08-23T04:52:32.627Z", "file": null, "how": "program"}
+{"id": "585a49cd-ac91", "timestamp": "2026-08-23T04:52:56.476Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/fixed-draft-rw-051.png", "how": "read"}
+{"id": "843281f5-8fcd", "timestamp": "2026-08-23T04:53:21.000Z", "file": null, "how": "program"}
+{"id": "b5c565a6-726e", "timestamp": "2026-08-23T04:54:45.634Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "searched", "part": "37-37 112-112 136-136 154-154 156-156 168-168 173-173 175-178 180-180 182-183 191-191 198-198 205-205 216-216 288-288 419-423", "words": "E1\\|E2\\|E3\\|E4\\|E5\\|exhibit\\|Exhibit\\|Specification"}
+{"id": "cdf438bd-c596", "timestamp": "2026-08-23T04:55:04.071Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "100-214"}
+{"id": "f88c15c0-b21c", "timestamp": "2026-08-23T04:55:22.868Z", "file": "/tmp/claude-0/-home-user-fortress/bdff267d-67dc-5bb9-b970-8c3dfaa634b6/scratchpad/ant-tex-full.log", "how": "read", "part": "last 5"}
+{"id": "efd6fb3d-7ee6", "timestamp": "2026-08-23T04:56:12.864Z", "file": null, "how": "program"}
+{"id": "0e46414f-285d", "timestamp": "2026-08-23T04:56:27.348Z", "file": ".gitignore", "version": "24266caa18dd", "how": "searched", "part": "46-46 48-59", "words": "Specification\\|tex\\|pdf"}
+{"id": "d0fbf1b3-5f53", "timestamp": "2026-08-23T04:56:38.572Z", "file": ".gitignore", "version": "24266caa18dd", "how": "read", "part": "28-58"}
+{"id": "9bbace69-0311", "timestamp": "2026-08-23T04:57:36.391Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "214-227"}
+{"id": "edaca4be-1881", "timestamp": "2026-08-23T04:57:37.804Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "283-292"}
+{"id": "de096a9f-4884", "timestamp": "2026-08-23T04:57:37.852Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "read", "part": "415-426"}
+{"id": "b2f0026c-f2c1", "timestamp": "2026-08-23T04:58:05.337Z", "file": "explorations/rebuild-plan.md", "version": "6f12a141124d", "how": "searched", "part": "175-176 178-178 180-180", "words": "E4\\|E5\\|E6\\|E3"}
+{"id": "3880629c-c62e", "timestamp": "2026-08-23T05:07:48.645Z", "file": "explorations/protocol.md", "version": "d449c49d3c14", "how": "read"}
+{"id": "1038e201-1b2a", "timestamp": "2026-08-23T05:35:32.804Z", "file": "README.md", "version": "ca789f57d5c0", "how": "searched", "part": "145-185", "words": "tour"}
+{"id": "f9b4b1fc-aa29", "timestamp": "2026-08-23T05:35:40.853Z", "file": "README.md", "version": "ca789f57d5c0", "how": "read", "part": "166-205"}
