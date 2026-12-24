@@ -536,6 +536,24 @@ object STypesUtil {
     analyzer.extend(toListFromImmutable(f.getHeader.getStaticParams), whereInside(f)(analyzer))
 
   /**
+   * The analyzer inside the trait or object of the header, for the code
+   * generator: its members are read under its where clause and under the
+   * conditions of its conditional extends entries, as the checker reads them.
+   */
+  def analyzerInside(h: TraitTypeHeader, analyzer: TypeAnalyzer): TypeAnalyzer =
+    analyzer.extend(toListFromImmutable(h.getStaticParams),
+                    staticenv.KindEnv.withExtendsConditions(toOption(h.getWhereClause),
+                                                            toListFromImmutable(h.getExtendsClause)))
+
+  /** The type schema with each static parameter that is in scope, its own declaration's, at the bounds that it has there. */
+  def atBoundsInScope(t: Type)(implicit analyzer: TypeAnalyzer): Type = {
+    val sparams = getStaticParams(t)
+    val scoped = sparams.map(p => analyzer.env.staticParam(p.getName)
+                                          .filter(b => NU.getSpan(b) == NU.getSpan(p)).getOrElse(p))
+    if (scoped == sparams) t else insertStaticParams(clearStaticParams(t), scoped)
+  }
+
+  /**
    * Whether the overloading is an object's constructor, whose arrow carries
    * the object's where clause (STypeEnv): its unambiguous name is the
    * object's, with its api where it is imported; that of a function or a

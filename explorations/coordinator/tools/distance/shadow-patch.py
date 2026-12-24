@@ -264,9 +264,7 @@ patch("compiler/codegen/CodeGen.java", [
 ("""        for (Decl d : x.getDecls()) {
             if (d instanceof ObjectDecl) {
                 ObjectDecl od = (ObjectDecl) d;
-                TraitTypeHeader tth = od.getHeader();
-                CodeGen newcg = new CodeGen(this,
-                        typeAnalyzer.extendJ(tth.getStaticParams(), tth.getWhereClause()));
+                CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(od.getHeader(), typeAnalyzer));
                 newcg.forObjectDeclPrePass(od);
             } else if (d instanceof VarDecl) {
                 this.forVarDeclPrePass((VarDecl)d);
@@ -278,9 +276,7 @@ patch("compiler/codegen/CodeGen.java", [
             try {
             if (d instanceof ObjectDecl) {
                 ObjectDecl od = (ObjectDecl) d;
-                TraitTypeHeader tth = od.getHeader();
-                CodeGen newcg = new CodeGen(this,
-                        typeAnalyzer.extendJ(tth.getStaticParams(), tth.getWhereClause()));
+                CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(od.getHeader(), typeAnalyzer));
                 newcg.forObjectDeclPrePass(od);
             } else if (d instanceof VarDecl) {
                 this.forVarDeclPrePass((VarDecl)d);

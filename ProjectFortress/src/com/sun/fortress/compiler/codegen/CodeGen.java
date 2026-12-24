@@ -174,6 +174,7 @@ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.RTHelpers;
+import com.sun.fortress.scala_src.overloading.MemberOracle;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
@@ -574,8 +575,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             List <StaticParam>  tci_sps = tci.staticParameters();
             if (! staticParamsIncludeOpr(tci_sps)) {
                 TraitObjectDecl tci_decl = (TraitObjectDecl) tci.ast();
-                /* The type's static parameters and where clause are in scope in the types of the methods that it inherits. */
-                TypeAnalyzer tci_ta = typeAnalyzer.extendJ(tci_sps, tci_decl.getHeader().getWhereClause());
+                /* The methods that the type inherits are those that its class dispatches among (dumpOverloadedMethodChaining). */
+                TypeAnalyzer tci_ta = STypesUtil.analyzerInside(tci_decl.getHeader(), typeAnalyzer);
                 Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
 		    toConsider = STypesUtil.properlyInheritedMethodsNotIdenticallyCovered(id, tci_ta);
                 /* This tci has no opr params; we need 
@@ -1937,7 +1938,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // TraitType currentTraitObjectType = STypesUtil.declToTraitType(currentTraitObjectDecl);
         List<TraitTypeWhere> extendsClause = NodeUtil.getExtendsClause(currentTraitObjectDecl);
         
-        OverloadingOracle oa =  new OverloadingOracle(typeAnalyzer);
+        OverloadingOracle oa = new MemberOracle(typeAnalyzer);
         
         /*
          * properlyInheritedMethods is supposed to return methods that are
@@ -3202,9 +3203,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (Decl d : x.getDecls()) {
             if (d instanceof ObjectDecl) {
                 ObjectDecl od = (ObjectDecl) d;
-                TraitTypeHeader tth = od.getHeader();
-                CodeGen newcg = new CodeGen(this,
-                        typeAnalyzer.extendJ(tth.getStaticParams(), tth.getWhereClause()));
+                CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(od.getHeader(), typeAnalyzer));
                 newcg.forObjectDeclPrePass(od);
             } else if (d instanceof VarDecl) {
                 this.forVarDeclPrePass((VarDecl)d);
@@ -3834,8 +3833,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         FnDecl fndecl;
         /* The type of the first parameter, self, in the body, or null for its declared type. */
         Type selfType;
+        /* The static parameters that the body adds to those in scope around it, or null for all of the declaration's. */
+        List<StaticParam> ownParams;
         GenericMethodBodyMakerFnDecl(FnDecl fndecl) {
-            this(fndecl, null);
+            this(fndecl, null, null);
         }
 
         /*
@@ -3844,11 +3845,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          * forceCastParam0InApply): the body takes self at selfType, that declaring type, as
          * addSelf gives it to a method without static parameters, and not at the static type
          * of self at the call, so that a closure that captures self holds it at that type.
+         * The declaration lists the type's static parameters beside its own, ownParams (convertGenericMethodToClosureDecl),
+         * but the type's are in scope already, with the bounds that its clauses give them.
          */
-        GenericMethodBodyMakerFnDecl(FnDecl fndecl, Type selfType) {
+        GenericMethodBodyMakerFnDecl(FnDecl fndecl, Type selfType, List<StaticParam> ownParams) {
             super();
             this.fndecl = fndecl;
             this.selfType = selfType;
+            this.ownParams = ownParams;
         }
         
         public void generateGenericMethodBody(CodeGen cg, int selfIndex,
@@ -3863,7 +3867,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             int modifiers = ACC_PUBLIC | ACC_STATIC ;
             /* The body's types name the declaration's static parameters and where-clause variables;
                the bounds are those that the checker read it with, also a lifted coercion's. */
-            CodeGen bcg = new CodeGen(cg, STypesUtil.analyzerInside(fndecl, cg.typeAnalyzer));
+            CodeGen bcg = new CodeGen(cg, ownParams == null ? STypesUtil.analyzerInside(fndecl, cg.typeAnalyzer)
+                                          : cg.typeAnalyzer.extendJ(ownParams, header.getWhereClause()));
             bcg.generateActualMethodCode(modifiers, applied_method, modified_sig, params, selfIndex,
                                          selfIndex != Naming.NO_SELF, body,
                                          header.getReturnType().unwrap(null));
@@ -3964,10 +3969,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String selfType = savedInATrait ? traitOrObjectName +  NamingCzar.springBoard : traitOrObjectName;
         // Bug here, not getting the type name right.
         Id gfid = NodeFactory.makeId(sp_span, TO_method_name);
+        // The parameter of the call-site type of self, then the method's own.
+        List<StaticParam> own_static_parameters = new InsertedList<StaticParam>(
+            x.getHeader().getStaticParams(), 0, new_fndecl.getHeader().getStaticParams().get(0));
         String template_class_name = 
             generateGenericFunctionClass(new FnNameInfo(new_fndecl, trait_static_parameters, thisApi()),
                     new GenericMethodBodyMakerFnDecl(new_fndecl,
-                            STypesUtil.declToTraitType(currentTraitObjectDecl)), gfid,
+                            STypesUtil.declToTraitType(currentTraitObjectDecl), own_static_parameters), gfid,
                     Naming.NO_SELF, traitOrObjectName);
         
         String method_name = NamingCzar.genericMethodName(new FnNameInfo(x, trait_static_parameters, thisApi()), self_index, thisApi());
@@ -7356,7 +7364,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         dumpTraitMethodSigs(header.getDecls());
         /* The methods at a tuple's elements where the trait's extends clause fixes a
          * supertrait's type parameter at a tuple: a call through the interface names them. */
-        new CodeGen(this, typeAnalyzer.extendJ(header.getStaticParams(), header.getWhereClause()))
+        new CodeGen(this, STypesUtil.analyzerInside(header, typeAnalyzer))
             .tupleElementsMethods(STypesUtil.declToTraitType(x), null);
 
         initializedStaticFields_TO = new ArrayList<InitializedStaticField>();
@@ -7373,8 +7381,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
 
         // Doing this to get an extended type analyzer for overloaded method chaining.
-        CodeGen newcg = new CodeGen(this,
-                typeAnalyzer.extendJ(header.getStaticParams(), header.getWhereClause()));
+        CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(header, typeAnalyzer));
 
         // Now let's do the springboard inner class that implements this interface.
         newcg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, prev);
