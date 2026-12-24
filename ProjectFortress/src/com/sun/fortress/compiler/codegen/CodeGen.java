@@ -4454,16 +4454,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else if (lone instanceof Type && NamingCzar.spreadsTuple((Type) lone, Flatten.Role.PARAMETERS)) {
             Param p0 = params.get(0);
             TupleType tuple_type = (TupleType) lone;
-            List<Type> tuple_types = tuple_type.getElements();
             Id tuple_name = p0.getName();
-            String tuple_name_string = tuple_name.getText();
                         
+            /* The elements' names, as x1 for the first of x, are the class file's alone: a
+               body's own x1 is another variable, so none is added to the scope. */
             index = Naming.TUPLE_ORIGIN;
-            for (Type t : tuple_types) {
-                Id id = NodeFactory.makeId(tuple_name, tuple_name_string + index);
-                Param p = NodeFactory.makeParam(id, t);
-                VarCodeGen v = addParam(p);
-                paramsGen.add(v);
+            for (Type t : tuple_type.getElements()) {
+                Id id = NodeFactory.makeId(tuple_name, tuple_name.getText() + index);
+                paramsGen.add(new VarCodeGen.ParamVar(id, t, this));
                 index++;
             }
             
@@ -4479,19 +4477,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             VarCodeGen vcg = new VarCodeGen.LocalVar(tuple_name, tuple_type, this);
             
             addLocalVar(vcg);
-            paramsGen.add(vcg);
             
-            index = Naming.TUPLE_ORIGIN;
-            for (Type t : tuple_types) {
-                Id id = NodeFactory.makeId(tuple_name, tuple_name_string + index);
-                VarCodeGen vcge = getLocalVarOrNull(id);
-                vcge.pushValue(mv);
-                index++;
-            }
+            for (VarCodeGen v : paramsGen)
+                v.pushValue(mv);
             
             makeTupleOfSpecifiedType(tuple_type);
             
             vcg.assignValue(mv);
+            paramsGen.add(vcg);
             
         } else {
             for (Param p : params) {
