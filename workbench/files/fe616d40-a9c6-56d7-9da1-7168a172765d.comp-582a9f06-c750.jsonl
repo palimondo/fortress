@@ -82,3 +82,4 @@
 {"id": "d0873bf2-81dd", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/marker.py", "tree": "fortress-reading", "how": "read", "part": "188-188"}
 {"id": "5d64e28c-128a", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "read", "part": "last 5, filtered"}
 {"id": "f8e36646-05b3", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/marker.py", "tree": "fortress-reading", "how": "read", "part": "20-40, filtered"}
+{"id": "81ec5357-dbd4", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/instruction.py", "tree": "fortress-reading", "how": "searched", "part": "43-45 95-97", "words": "^- subject"}
