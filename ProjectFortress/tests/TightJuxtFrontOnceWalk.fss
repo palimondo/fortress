@@ -1,0 +1,26 @@
+(* The front of a tight juxtaposition that holds no function is evaluated once, and juxtaposed (juxtameaning.tex, section "Juxtaposition"). *)
+component TightJuxtFrontOnceWalk
+export Executable
+
+object Held(n: ZZ32) end
+
+var made: ZZ32 = 0
+make(): Held = do
+    made := made + 1
+    Held(4)
+end
+number(): ZZ32 = do
+    made := made + 1
+    5
+end
+
+run(): () = do
+    assert((make().n)(3), 12, "a field of a call's value")
+    assert(made, 1, "the call runs once")
+    assert((number())(3), 15, "a call's value")
+    assert(made, 2, "that call runs once")
+    assert((number())(3)(2), 30, "three items")
+    assert(made, 3, "the call before three items runs once")
+end
+
+end
