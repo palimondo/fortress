@@ -110,3 +110,12 @@
 {"id": "7155ce73-6536", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/notes.md", "how": "searched", "part": "2-2 4-4 6-6 20-22", "words": "waits\\|Rung P\\|take-probe\\|run 2"}
 {"id": "5c4bca69-d4cc", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/PILOT.md", "tree": "fortress-index-scripts", "how": "searched", "part": "24-24 112-112 150-150 197-197", "words": "nineteen\\|19 quer\\|joined form\\|the same answers\\|checks pass\\|known pair\\|84 of 100"}
 {"id": "be39c4d5-149d", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "searched", "part": "22-22", "words": "part [0-9]+ of|part-[0-9]+, (read|cut|extras|claims|again|topics)"}
+{"id": "67fd6169-d557", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/reader.py", "tree": "fortress-reading", "how": "searched", "part": "381-381 391-391 393-393 395-395 408-408", "words": "claude|--[a-z-]+"}
+{"id": "b243c010-9c2d", "file": "scripts", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "36-36 42-42 44-44 121-121 127-127", "words": "reader"}
+{"id": "b243c010-9c2d", "file": "scripts/backup.sh", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "36-36 42-42 44-44 121-121 127-127", "words": "headless\\|exclude\\|skip\\|projects"}
+{"id": "c5b62f58-9c56", "file": "explorations/coordinator/tools/record-clarity/writer-stream.sh", "version": "3e50bd4739a0", "how": "read", "part": "1-30, filtered"}
+{"id": "6dc8b852-0e71", "file": "explorations/coordinator/process-engineering/workbench/reading/sessions.py", "version": "0e604ff3725a", "how": "searched", "part": "42-42, filtered", "words": "--tools"}
+{"id": "6dc8b852-0e71", "file": "explorations/coordinator/process-engineering/workbench/reading/test_studies.py", "version": "dec333edffc4", "how": "searched", "part": "112-112, filtered", "words": "--tools"}
+{"id": "6dc8b852-0e71", "file": "explorations/coordinator/process-engineering/text-spirals-2026-12-23/evidence/scripts/run.sh", "version": "36f33f3389c2", "how": "searched", "part": "5-5, filtered", "words": "--tools"}
+{"id": "6dc8b852-0e71", "file": "explorations/coordinator/process-engineering/model-regression-test/run.sh", "version": "c99cd06f7129", "how": "searched", "part": "19-19", "words": "--tools"}
+{"id": "6dc8b852-0e71", "file": "explorations/coordinator/process-engineering/row-citations/review/evidence/scripts/list-citations.py", "version": "d53d54ec4436", "how": "searched", "part": "4-4", "words": "--tools"}
