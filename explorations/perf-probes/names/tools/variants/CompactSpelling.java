@@ -6,6 +6,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * The variants that sizes.txt measures: put this file in the place of patch 5's class of the same
+ * name, and switch a variant on with -Dnames.nowhole=true, -Dnames.backrefs=true or
+ * -Dnames.heads=true.
+ *
  * The spelling of a compiled name in a class file.  What stands outside the static arguments and
  * the schema of a name is spelled as it is, with the dangerous characters escaped
  * (Naming.mangleIdentifier).  Static arguments stand between braces, and a type among them, and
@@ -60,6 +64,9 @@ final class CompactSpelling {
     private static final String DANGEROUS = "/.;<>][:\\{}", ESCAPES = "|,?^_}{!-()";
 
     // ------------------------------------------------------------------ writing
+
+    static String encodeClass(String name) { return encode(name, false); }
+    static String encodeMember(String name) { return encode(name, true); }
 
     /** The spelling of the class or member named so; a member's name holds no slash and no dollar sign as such. */
     static String encode(String spelled, boolean member) {
