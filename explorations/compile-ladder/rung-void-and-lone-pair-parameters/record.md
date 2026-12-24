@@ -35,7 +35,7 @@ R-1720's notes name `CodeGen.getFreeVars` as the cause. It was the map of `FreeV
 
 ## Notes
 
-R-1647: "So loads `ho(x: Any)` in an object beside an inherited `ho(x: ())`, and `Ho.ho(())` runs the first." The checker refuses the pair, 'Invalid overloading of ho in object Ho'.
+R-1647: "An inherited `m(x: ())` alike." (`ledger.py note 1647 ... --check`: it fits.) Program: `ho(x: Any)` in `object Ho extends Lo` beside `ho(x: ())` in `trait Lo` loads under walk, and `Ho.ho(())` runs the first; the checker refuses the pair, 'Invalid overloading of ho in object Ho'.
 
 R-1367: "Its call alone stops: 'Unification error'." (`ledger.py note 1367 ... --check`: it fits.) Program: `f[\opr OPA\](x: Tagged[\OPA\]): ZZ32 = x.k` called as `f[\+\](Tagged[\+\](9))` or `f(Tagged[\+\](9))`, for `object Tagged[\opr OPA\](k: ZZ32) end`; compiled it answers 9.
 
