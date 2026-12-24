@@ -1513,7 +1513,8 @@ trait Functionals { self: STypeChecker with Common =>
    * tuple of it. A result of type Bottom, an exit or a throw, gives no value.
    */
   private def meetingByPosition(results: List[Expr]): Option[Type] = {
-    val values = results.flatMap(valuesOf)
+    // a conditional of typed values has its own type, their union
+    val values = results.filterNot(ofBottom).flatMap(r => if (numeralResult(r) || givesTuple(r)) valuesOf(r) else List(r))
     val (numerals, others) = values.partition(NumeralConversion.isNumeral)
     val tuples = others.collect { case STupleExpr(_, es, None, Nil, _) => es }
     val typed = others.filter { case STupleExpr(_, _, None, Nil, _) => false; case _ => true }
@@ -1522,7 +1523,10 @@ trait Functionals { self: STypeChecker with Common =>
                 (if (tuples.isEmpty) Nil else List(NF.makeTupleType(NU.getSpan(results.head),
                    toJavaList(tuples.transpose.map(meetingByPosition(_).getOrElse(return None)))))) ++
                 (if (values.isEmpty) results else typed).map(getType(_).getOrElse(return None))
-    if (types.exists(holdsIntersection)) None else oneType(types)
+    def one(ts: List[Type]) = if (ts.exists(holdsIntersection)) None else oneType(ts)
+    // where numerals stand beside typed values in the results themselves, as in
+    // a conditional of a String and 1, each result has its type at its default
+    one(types).orElse(if (tuples.isEmpty) one(results.filterNot(ofBottom).flatMap(r => getType(defaultNumeral(r)))) else None)
   }
 
   /** A join with a tuple among its results, its numerals at their defaults position by position (meetingByPosition). */
@@ -1533,8 +1537,9 @@ trait Functionals { self: STypeChecker with Common =>
   private def givesTuple(e: Expr): Boolean = resultLeaves(e).exists(_.isInstanceOf[TupleExpr])
 
   /** The results of an expression that give it a value: all but those of type Bottom, an exit or a throw. */
-  private def valuesOf(e: Expr): List[Expr] =
-    resultLeaves(e).filter(l => !getType(l).exists(_.isInstanceOf[BottomType]))
+  private def valuesOf(e: Expr): List[Expr] = resultLeaves(e).filterNot(ofBottom)
+
+  private def ofBottom(e: Expr): Boolean = getType(e).exists(_.isInstanceOf[BottomType])
 
   /** The one type that all the types are; None where two differ, or of no type. */
   private def oneType(types: List[Type]): Option[Type] = types.headOption.filter(t => types.forall(sameType(_, t)))
@@ -1676,10 +1681,8 @@ trait Functionals { self: STypeChecker with Common =>
       // or at its numerals' defaults, where those give it the type
       case t@STupleExpr(SExprInfo(sp, p, _), es, None, Nil, inApp) => d match {
         case STupleType(_, ds, None, Nil) if ds.size == es.size =>
-          val dt = defaultNumeral(t)
-          if (getType(dt).exists(sameType(_, d))) return Some(dt)
           val nes = es.zip(ds).map { case (x, xt) =>
-            if (numeralResult(x)) joinInto(x, xt)
+            if (numeralResult(x)) Some(defaultNumeral(x)).filter(getType(_).exists(sameType(_, xt))).orElse(joinInto(x, xt))
             else if (getType(x).exists(isSubtype(_, xt))) Some(x)
             else coercions.buildCoercion(x, xt) }
           if (nes.forall(_.isDefined)) Some(STupleExpr(SExprInfo(sp, p, Some(d)), nes.map(_.get), None, Nil, inApp))
