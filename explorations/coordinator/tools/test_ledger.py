@@ -5,6 +5,7 @@ copy of the gap ledger as it stands at HEAD; the ledger itself is not touched.
 usage: python3 explorations/coordinator/tools/test_ledger.py [-v]
 """
 
+import argparse
 import os
 import re
 import shutil
@@ -477,13 +478,24 @@ class LedgerTest(unittest.TestCase):
 
     def test_landing_check_template(self):
         self.clean_copy()
-        p = self.run_tool('landing-check', self.base)                         # HEAD..HEAD: no commit, no diff
-        self.assertIn('no finding', p.stdout)
+        out = self.run_tool('landing-check', self.base, ok=None).stdout       # HEAD..HEAD: no commit, no diff
+        self.assertNotRegex(out, r'(?m)^(?!specification: |ledger.py landing-check: )\S')
         self.set_row(5, spec='`basic/no-such-chapter.tex`, "Nothing"')        # no history written: base-line too
         out = self.run_tool('landing-check', self.base, ok=False).stdout
         self.assertRegex(out, r'(?m)^template: row 5 \(line \d+\): spec-path: ')
         self.assertRegex(out, r'(?m)^template: \S+: base-line: row 5 at ')
-        self.assertRegex(out, r'(?m)^ledger.py landing-check: %s\.\.HEAD: 2 findings' % self.base[:9])
+        self.assertRegex(out, r'(?m)^ledger.py landing-check: %s\.\.HEAD: \d+ findings \(.*\btemplate 2\)' % self.base[:9])
+
+    def test_landing_check_specification(self):
+        """A line of the specification that names the ledger or a row is a finding; a row of an array is none."""
+        names = ledger.ledger_names('The checker departs (row~404 of the\nrevival\'s gap ledger), R-87 and NEW-W-1.\n'
+                                    'A row vector; row 2 of a matrix; each row\nis pasted; the new-line; rows of four.\n'
+                                    'Its rows 1007 and\n1008.\n')
+        self.assertEqual(names, {1: ['row~404'], 2: ['ledger', 'R-87', 'NEW-W-1'], 5: ['rows 1007 and 1008']})
+        paths = ledger.Paths(argparse.Namespace(root=TREE, ledger=None, history=None))
+        self.assertEqual(ledger.specification_names(paths, 'a874948ac'), [])              # the team's last commit
+        at_12 = [d for kind, d in ledger.specification_names(paths, '3a84269f7')]          # a landing of the revival
+        self.assertIn('Specification/appendices/changes.tex:', ' '.join(at_12))
 
     def test_landing_check_batch_12(self):
         """Climb batch 12's landing, 7fa767d48..3a84269f7, on the ledger and history as it left them: rung C (054c4bcfd)

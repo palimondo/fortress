@@ -21,7 +21,7 @@ A rung goes after every rung that it lands only with (named in your message). Am
 1. `git diff $BASE...<branch> > tmp/gather/<slug>.patch`, then `git apply --3way --index` on it. If two rungs changed unrelated lines, resolve it from both sides and say so. If they changed the same logic, do not guess: leave the tree clean, and return with `unresolved` true and the conflict named.
 2. Its report files come with the patch. A missing one is the rung's fault: name it in `filesMissing`, and write none yourself.
 3. If a test or a source holds one of the rung's placeholders `NEW-...`, that row gets its number now: `python3 explorations/coordinator/tools/ledger.py add <file> --section "<title>"`, then the number in the place of the placeholder.
-4. If one rung's text of the specification and another rung's code disagree, and a source settles it, correct the side that is wrong. If none does, both land: give the path that departs from the text an `XXX` test of the text's rule (or a test of today's behaviour, if none can show it) and a row, name the row in the text's entry of Appendix I, and the mismatch in `forCurator`.
+4. If one rung's text of the specification and another rung's code disagree, and a source settles it, correct the side that is wrong. If none does, both land. Give the path that departs from the text an `XXX` test of the text's rule (or a test of today's behaviour, if none can show it) and a row that cites the passage, and name the mismatch in `forCurator`.
 5. One commit: the source, the tests, the rung's lines in step 7's list, and its reports without `record.md`, which goes to `tmp/gather/<slug>-record.md`. The title says in plain words what the change does. `historical:` as `main-tree.md` says.
 
 ## Then
