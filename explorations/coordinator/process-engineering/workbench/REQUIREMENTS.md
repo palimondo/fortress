@@ -33,8 +33,9 @@ Each study so far took what it needed out of the raw session transcripts with sc
 
 - **Lenses:** results "that can be layered on top of the transcript", and "a higher level hierarchy of annotations": which topic a stretch is about, "what are the connections between them", so that one can "quickly find all the relevant references without searching … using keywords, like an index" (09:21). → W-11, W-12, W-26, W-27.
 - **Files first, perhaps a database later.** "I don't know whether it's worth the effort" (09:21). → W-32.
-- **Memory:** "some kind of hierarchical memory, a compressed layer on top of sessions, episodic memory … Associative memory" (09:25). It joins an older wish: "just the nugget of the information needed to move your headspace into the right context" (06:50). → W-28 to W-30.
+- **Memory:** "some kind of hierarchical memory, a compressed layer on top of sessions, episodic memory … Associative memory" (09:25). It joins an older wish: "just the nugget of the information needed to move your headspace into the right context", and a mechanism for "organizing the outstanding work, weighing the trade-offs and dependencies" (06:50). → W-26 to W-30, case 8.
 - **A tool or ad hoc scripts** for looking things up, and "how would we evaluate that?" (06:50). The 59 scripts answer the first half. → W-21.
+- **Clean eyes first:** how a model would organize such information "on its own before we bias it towards our existing system" (06:58). → W-13, W-22.
 - **Pilots** on "critical points where we know there were known failures or where known decisions I took" (09:21, a question). → W-21.
 - **A second session,** one that prototypes beside one that lands. Each writes to a branch of its own; open is "keeping the searches cleanly split", or pulling the two together from time to time (07:04). → W-31.
 
@@ -87,7 +88,7 @@ For each: the question, what it needs, how one sees that the workbench serves it
 - **W-12 A mark can name what a study needs to name:** a place, a part of a message, a stretch, a call, a worker, a commit, an entry of the record, another mark, and a relation between two of them, such as "answers" or "reverses". *2, 6, 8.* Test: cases 2 and 8 stored without loss.
 - **W-13 A reader can be kept blind:** the model, the date, the context's size, later messages and other readers' marks can be left out of what it gets. *11, 12.* Test: search a share for what was to be hidden.
 - **W-14 A finished part never changes, and a second run gives the same.**
-- **W-15 A study finds it before it writes a script of its own.** Test: a fresh worker gets a new question about the conversation and no word of the workbench, and uses it.
+- **W-15 A study finds it before it writes a script of its own, and works with it by the means that an agent has anyway:** plain search, reading, a few calls. *Ideas of 08:53 and 09:21.* Test: a fresh worker gets a new question about the conversation and no word of the workbench, and uses it.
 - **W-16 It keeps pace by itself:** current to the last finished turn with nobody's act, and a fault in it neither stops nor slows the transcripts' backup. Test: break it on purpose.
 - **W-17 It holds nothing that the backup leaves out.** A study's report carries short quotes only, and nothing of the curator's health, home or other people.
 
