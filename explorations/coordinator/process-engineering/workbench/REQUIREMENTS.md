@@ -4,7 +4,7 @@
 
 The workbench is one base for every study of how we work. A study starts on it at once, and nobody writes the same scripts again. So far each study made its own: 59 scripts read the transcripts, and at least six of them make the same clean conversation.
 
-It is built in layers. At the bottom are the raw transcripts, which never change. On them lies the clean conversation, made by a script. On that lie lenses: what a study found, and later which topic each part is about.
+It is built in layers. At the bottom are the raw transcripts, which never change. On them lies the clean conversation, made by a script. On that lie lenses: which files each context held, what a study found, and later which topic each part is about.
 
 ## The clean conversation
 
@@ -27,9 +27,11 @@ It is built in layers. At the bottom are the raw transcripts, which never change
 **7. All spending is counted, also what workers of workers spend.** This morning the coordinator named just under one million tokens for three designers. They had started 24 workers of their own, and the true number was 6.8 million.
 *Met when* the data answer your questions about the copies in a few calls: did they save context, and where was one due?
 
-## What the coordinator knew
+## The lenses
 
-**8. For any moment, one can see what was in hand.** The work between the messages also says which skills, records and reports were read. Beside it stands the repository as it was then. So a study can tell four cases apart:
+**8. What is known about the conversation lies over it as a lens.** A lens is JSONL too: one line for each mark, with the name of the place that it marks. It never changes the text. Several lenses can lie on each other. One can be removed or made again, and the rest stays. A script makes some lenses, a study makes others.
+
+**9. The link from files to contexts is a lens.** One line says: this file, in this version, whole or in part, came into this context at this place, and by which way: read, loaded as a skill, found by a search, or given. A script makes it from the calls. It works in both directions: from a moment to all that was in hand, and from a file to every context that held it. With the repository as it was then beside it, a study can tell four cases apart:
 
 - The coordinator had the right text in its context and did not apply it.
 - The index would have led to it, and nobody searched the index.
@@ -38,11 +40,7 @@ It is built in layers. At the bottom are the raw transcripts, which never change
 
 *Met when* it sorts the case of 23 December, where the coordinator called the equals sign open hours after its answer had landed.
 
-## The lenses
-
-**9. What a study finds lies over the conversation as a lens.** A lens is JSONL too: one line for each mark, with the name of the place that it marks. It never changes the text. Several lenses can lie on each other. One can be removed or made again, and the rest stays.
-
-**10. A topic map lies above that, in the same form.** It says which topic a part is about, which earlier part it goes on from, and what it overturned. A cheap worker makes it, with one fixed vocabulary, so that a thing always has the same name. Then all places on a topic can be found by a look at the map, without guessing which words were used.
+**10. A topic map is a lens above these.** It says which topic a part is about, which earlier part it goes on from, and what it overturned. A cheap worker makes it, with one fixed vocabulary, so that a thing always has the same name. Then all places on a topic can be found by a look at the map, without guessing which words were used.
 *Met when* it finds the answers to 28 real questions of the past. For 25 of them the answer existed when the question was asked.
 
 ## The memory
@@ -72,8 +70,8 @@ Every earlier study is a case that the design is judged by. There are about 40. 
 
 ## What stands today
 
-- **Built:** 1 to 7 and 9. The step that follows each turn is not switched on yet. The first lens is made: which run belongs to which batch.
-- **Built in part:** 8. The script lists what had been read, and shows any file as it was at a moment. Whether the index would have led there is still looked up by hand.
+- **Built:** 1 to 8. The step that follows each turn is not switched on yet. The first lens is made: which run belongs to which batch.
+- **Built in part:** 9. The calls hold which file was read where, and the script works out from them what was in hand at a moment. The lens itself, with the way from a file to its contexts, is not made. Whether the index would have led there is still looked up by hand.
 - **Not built:** 10 to 13, the map and the memory.
 - **Tried by readers:** one short part of the conversation, by two of them. No study has run on it yet.
 
