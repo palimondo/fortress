@@ -19,6 +19,7 @@ First load the skill `fortress-repo` with the Skill tool, and the parts of it th
 **How the work is shown.**
 - Test first, wherever a program can observe the change: see it fail on the old code, through the harness, and quote the failure in the report, since the rung will not run it again.
 - Where nothing is to change: the byte comparison of the class files (`explorations/coordinator/tools/byte-oracle/oracle.sh`, whose header explains it) and the class check (`explorations/coordinator/tools/link-check/`). Name and explain each difference.
+- After a change of the checker, the code generator or the loader, run every expected failure (`XXX….test`) of `compiler_tests` and `one_library_tests` in one JVM on your final code, about a minute, and promote what now passes: a repaired program turns the gate red otherwise.
 - Run no whole suite and no gate. The gate of the batch runs them. Run your own tests and those that use the mechanism that you changed.
 - Time nothing for speed.
 
