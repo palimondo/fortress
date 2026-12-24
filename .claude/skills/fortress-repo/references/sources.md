@@ -2499,3 +2499,15 @@ From the record landing's list of the sentences that the landings of climb batch
 - `library.md`, "Designing a change": the `where` clauses in the export check, F-612. An operation whose only body stands in a trait, a new rule: F-421; the orientation admission's "Outside the orientation", item 4.
 - `tests-writing.md`, "A test program": `assert` of two of the library's numbers. F-622; F-280.
 - `tests-running.md`: the round trip of the caches, F-590; why a link test and its run test pass in one call, cut, F-589.
+
+The cold read of these changes, 2026-12-24, its flags settled by the skill writer (`explorations/compile-ladder/climb-batch-44b/skills/cold-read.md`):
+
+- `revival-changes.md`, "Numbers": the exceptions of rule 1 and the order of the values, restated; a value typed `Any`, `Number` or by a type parameter does not count as a value beside the numeral. P-173; F-599; `DeclarationChoice.scala`, `choose`, `atOneType` and `besideValues`; `tests/XXXNumeralBesideAnyWalk.fss`. The other changes of the part are of wording; the nested pair and triple are the example of the judge's probe.
+- `compiler.md`, "Running": the bullet on `-debug checker`, cut, since it named no place to stop and no way to attach a debugger. Supersedes, above, its line.
+- `compiler.md`, "Traps of the compiled path": the workaround for `c = 0` at an `RR32`, cut by P-180. It gave another answer at a numeral that rounds. R-528.
+- `compiler.md`, "The checker's gaps", "Inference": the sentence on a DSL grammar's expansion, cut, since the rule before it covers the form. Supersedes, above, the line on F-493 and R-1441.
+- `interpreter.md`, "How walk evaluates a program": the workaround of R-1016, cut by P-180; the two cases where walk's `=` departs, with both answers. R-1016; `tests/XXXNumeralBesideAnyWalk.fss`.
+- `interpreter.md`, "What walk checks": the rules and the messages at a varargs declaration's expansions. `OverloadedFunction.java:1449-1503`; `SingleFcn.java:53`, a tuple parameter as its elements; `tests/NoDuplicatesShapesRefused.test`, `tests/ReturnRuleDottedAnyBesideVarargsRefused.fss`.
+- `interpreter.md`, "The model program": what the link compiles again after each kind of edit. F-589, the build's stamp in the hash; `mg-compiled.sh`, a copy of the jars for each check.
+- `library.md`, "Designing a change": why the first argument is never converted, and the refusal. `Specification/basic/conversions-coercions.tex:113-115`; `explorations/compile-ladder/rung-library-integers-order-of-operands/REPORT.md`, section 1.
+- `tests-writing.md`: an `assert` of two numbers does not check their types. F-622; `ilkName` by `interpreter.md`, "Natives".

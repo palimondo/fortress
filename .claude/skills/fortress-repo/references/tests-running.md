@@ -88,7 +88,7 @@ The suites do not check these:
 - the bytecode optimizer, which nothing in the compiler calls;
 - DSL grammars, except one program whose phases the misc track runs: `syntax_abstraction_tests/ForUse.fss`;
 - `fortress unparse`;
-- the round trip of the `.tfi` and `.tfs` caches, but for the apis that `TreeReadBackJUTest` reads back;
+- that a tree read back from a `.tfi` or `.tfs` entry is the tree that was written. `TreeReadBackJUTest` checks it only for `syntax_abstraction_tests/For.fsi` and the apis that it depends on;
 - a behaviour above one thread that one run of each suite at four threads does not hit.
 
 If your edit is in one of these, your own tests are its only check. Say so in your report.

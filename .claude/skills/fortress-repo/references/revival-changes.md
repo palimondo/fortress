@@ -21,9 +21,9 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 **Two functional methods with equivalent parameter types are duplicates, wherever `self` stands.** Both paths also refuse these (P-149):
 
 - a trait that declares one method both abstract and with a body at the same parameter types;
-- an object that inherits an abstract functional method from one trait and its body from a sibling trait (neither extends the other), and does not declare the method itself. Scala's linearization accepts it.
+- an object that inherits an abstract functional method from one trait and its body from another, where neither trait extends the other. The object does not declare the method itself. Scala's linearization accepts it.
 
-**The Meet Rule reaches the library's operators (P-160).** The Meet Rule asks for a declaration that covers the meet of two overloads that neither exclude each other nor lie one inside the other. An abstract functional method counts as an overload too, so the checker refuses `h(self): ZZ32` in a trait `S` beside `h(x: String): ZZ32`. `FortressLibrary` declares `+`, `-`, `MIN` and `MAX` between an array and a number. A program's trait with its own functional operator of these overlaps the library's, because a type can extend both the trait and `Number`. Walk refuses such a program at load, "fails the Meet Rule", but only while its cache lacks the library's entries ("Silent defects", below). Do one of these:
+**The Meet Rule reaches the library's operators (P-160).** The Meet Rule asks for a declaration that covers the meet of two overloads that neither exclude each other nor lie one inside the other. An abstract functional method counts as an overload too, so the checker refuses `h(self): ZZ32` in a trait `S` beside `h(x: String): ZZ32`. `FortressLibrary` declares `+`, `-`, `MIN` and `MAX` between an array and a number. A program's trait with its own functional operator of these overlaps the library's, because a type can extend both the trait and `Number`. Walk refuses such a program at load, "fails the Meet Rule", but not on every run ("Silent defects", below). Do one of these:
 
 - declare the trait `excludes { Number }`;
 - if the trait extends `Number`, declare it `excludes { HasRank }`, the trait that arrays extend;
@@ -48,14 +48,14 @@ In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`. So `floor
 
 **An indexed type's index parameter is bounded by `Index` (P-156).** An indexed type is one whose values take a subscript, as `a[i]`, and its index parameter gives the type of `i`. Write `I extends Index` in the library, and in a generic of your own that runs under walk or is checked against the one library. Without the bound, walk runs the code, since it checks no static types, but the checker refuses it. Of the integer types, only `ZZ32` extends `Index`. Unlike in the Working Draft, a tuple of `Index` types is an `Index`, so `m[i, j]` passes one index. `library.md` gives the details.
 
-**Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).** The exception is `=` on two of the library's numbers, however their variables are typed ("Numbers", below). `SEQV` is spelled `≣`, `SEQV` or `===`. On both paths:
+**Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).** Two of the library's numbers compare by value instead, however their variables are typed ("Numbers", below). `SEQV` is spelled `≣`, `SEQV` or `===`. On both paths, `SEQV` compares in this way:
 
 - values of different types are never equivalent;
 - a value object compares field by field, a tuple element by element, an integer, a character or a boolean by value, and a float by its bits;
 - a reference object, a string among them, is equivalent only to itself;
 - a function may be found unequal to another that behaves the same.
 
-Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` (`NEQV`) are logical equivalence and its negation on booleans, and a type error on other values. So for a value object `V` without its own `=`, `V(s) = V(t)` is `false` for equal strings from two computations, unlike a Scala case class. Give the value object an `=`, or compare the parts. A string's `=` compares text. The library declares `=` on pairs and triples only, a limit of its design (R-923), so `(s, 1, 2, 3) = (t, 1, 2, 3)` is `false`. Compare the elements, or nest a pair or a triple.
+Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` (`NEQV`) are logical equivalence and its negation on booleans, and a type error on other values. So for a value object `V` without its own `=`, `V(s) = V(t)` is `false` for equal strings from two computations, unlike a Scala case class. Give the value object an `=`, or compare the parts. A string's `=` compares text. The library declares `=` on pairs and triples only, a limit of its design (R-923), so `(s, 1, 2, 3) = (t, 1, 2, 3)` is `false`. Compare the elements, or write nested pairs and triples, as `(s, (1, 2, 3)) = (t, (1, 2, 3))`.
 
 **Pairs, triples and lists are ordered only where their element types are (P-154).** `library.md` gives the bounds.
 
@@ -90,17 +90,17 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 2. At a declared type, it takes that type: `u: NN32 = 5`.
 3. With neither, it takes the machine default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. The untyped binding `k = 3000000000` is a `ZZ64`.
 
-So `f(n, 7)` for `n: ZZ64` runs `f(a: ZZ64, b: ZZ64)`, not `f(a: ZZ64, b: ZZ32)`, and `x = 0.1` is `true` for `x: RR32 = 0.1`.
+For example, `f(n, 7)` for `n: ZZ64` runs `f(a: ZZ64, b: ZZ64)`, not `f(a: ZZ64, b: ZZ32)`, and `x = 0.1` is `true` for `x: RR32 = 0.1`.
 
-The nearest value on the numeral's left decides, then the next one on its left, then those on its right. A value typed `Any` or `Number` has no known type, so a numeral with no other value beside it keeps its default.
+The numeral takes the type of the nearest value on its left. If that value does not count, the next one on its left gives the type, then those on its right, the nearest first. A value typed `Any`, `Number` or by a type parameter has no known type, so it does not count as a value beside the numeral.
 
-Rule 1 has exceptions. In these, the value does not count, and the next one decides. If none is left, the call runs as with no value beside the numeral (below):
+Rule 1 has the three exceptions below. In each, the value does not count, and the numeral takes the type of the next one. If no value is left, the call runs as a call with no value beside the numeral does (after the list).
 
 - The value's type cannot hold the numeral: `b = 300` is `false` for `b: ZZ8`, and `x + 0.5` is an `RR64` for `x: ZZ32`.
-- No declaration takes the numeral at the value's type, or only one over a supertype, such as `Any`: `h(n, 5)` runs `h(a: ZZ64, b: ZZ32)`, not `h(a: Any, b: Any)`.
-- The declaration that the call runs takes the two at different types. A power takes an exponent of any integer type, so the 10 of `10^n` is a `ZZ32` for `n: ZZ64`, and `10^n` overflows from `n = 10` on. For a wide power, bind the base first, as `ten: ZZ64 = 10`.
+- No declaration takes the numeral at the value's own type. One over a supertype, such as `Any`, gives way to a more specific one that takes the numeral at another type: `h(n, 5)` runs `h(a: ZZ64, b: ZZ32)`, not `h(a: Any, b: Any)`.
+- The declaration takes the value and the numeral at types that need not agree. A power does: its exponent is of any integer type. The 10 of `10^n` is then a `ZZ32` for `n: ZZ64`, and `10^n` overflows from `n = 10` on. For a power that a `ZZ32` cannot hold, bind the base first, as `ten: ZZ64 = 10`.
 
-If the declaration over the supertype is the only one, rule 1 holds: `n SEQV 7` is `true` for `n: ZZ64 = 7`. But an argument of a varargs parameter of such a type stands by itself, so the 7 of `p(n, 7)` for `p(xs: Any...)` is a `ZZ32`.
+Where only the declaration over the supertype fits the call, rule 1 holds: `n SEQV 7` is `true` for `n: ZZ64 = 7`. But a numeral passed to a varargs parameter of a supertype has no value beside it. The 7 of `p(n, 7)` for `p(xs: Any...)` is a `ZZ32`.
 
 In a call with no value beside it, a numeral picks the most specific declaration that can take it (P-173). `k(5)` runs `k(x: NN32)`, not `k(x: Any)`. If none is the most specific, the one that fits the default runs: `f(1.5)` runs `f(x: RR64)`, not `f(x: RR32)`.
 
@@ -126,7 +126,7 @@ A program's own number type takes a folded constant only through a coercion from
 
 **`Number` declares nothing (P-165).** Generic code over `T extends Number` can call on a `T` no method or operator that the number types declare, unlike code over Haskell's `Num`. Declare such a function once for each number type.
 
-**Each number type declares its own `=`, for two values of that type (P-165).** Add none between two number types, even for a new coercion. Two numbers of different declared types compare at the narrowest type that both convert into. Where no type takes both, as a `ZZ64` and an `RR64`, `=` compares two of the library's numbers by their exact values. It does so too where a variable typed `Any`, `Number` or by a type parameter holds one: `a = 3` is `true` for `a: Any` that holds the `ZZ64` 3. For `n: ZZ64` and `x: RR64`, the written `n.asRR64 = x` rounds first, so it can be `true` for two unequal numbers.
+**Each number type declares its own `=`, for two values of that type (P-165).** Add none between two number types, even for a new coercion. Two numbers of different declared types compare at the narrowest type that both convert into. Where no type takes both, as a `ZZ64` and an `RR64`, `=` compares two of the library's numbers by their exact values. It also does so where a variable is typed `Any`, `Number` or by a type parameter. For example, `a = 3` is `true` for `a: Any` that holds the `ZZ64` 3. For `n: ZZ64` and `x: RR64`, `n.asRR64` rounds `n`, so `n.asRR64 = x` can be `true` for two unequal numbers.
 
 **An integer power answers its base's type (P-153).** The exponent is of any integer type. At a negative exponent, 1 and -1 give their power, 0 raises `DivisionByZero`, and other bases raise `IntegerOverflow`, so `10^(-k)` raises. For a fraction, write `2.0^(-1)` or `(2/3)^(-1)`. In a number type that a program declares, an `opr ^(self, other: AnyIntegral)` cannot compare its exponent or subtract from it. `AnyIntegral`, the library's trait above every integer type, declares no `<=` and no `-`. Walk runs such a body, and the compiled checker refuses it. Dispatch on the exponent with a `typecase`, as `ZZ32`'s `^` does through `powerCount32` (`Library/FortressLibrary.fss`).
 
