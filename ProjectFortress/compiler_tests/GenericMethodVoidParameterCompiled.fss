@@ -23,6 +23,7 @@ end
 
 object Keeper[\S\]
   keep[\T\](v: S): Any = v
+  own[\T\](v: T): Any = v
 end
 
 say(s: Speaker): String = s.say[\ZZ32\](())
@@ -33,6 +34,7 @@ run(): () = do
   assert(say(Teller), "said", "the void value at a generic method of a trait")
   assert(Teller.bare[\ZZ32\](), "bare", "a generic method without parameters")
   assert(isVoid(Keeper[\()\].keep[\ZZ32\](())), "the void value at a generic method whose parameter has its object's type parameter")
+  assert(isVoid(Keeper[\ZZ32\].own[\()\](())), "the void value at a generic method whose parameter has the method's own type parameter")
   println("PASS")
 end
 

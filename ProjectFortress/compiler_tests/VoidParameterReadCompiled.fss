@@ -19,6 +19,10 @@ object Teller
   generic[\T\](x: ()): Any = x
 end
 
+object Made(b: Boolean)
+  coerce(v: ()) = Made(isVoid(v))
+end
+
 run(): () = do
   assert(isVoid(same(())), "a function that answers its parameter of type ()")
   assert(isVoid((later(()))()), "a parameter of type () that a function expression captures")
@@ -29,6 +33,8 @@ run(): () = do
   assert(isVoid(f(())), "a function expression that answers its parameter of type ()")
   local(x: ()): Any = x
   assert(isVoid(local(())), "a local function that answers its parameter of type ()")
+  m: Made = ()
+  assert(m.b, "a coercion that reads its parameter of type ()")
   println("PASS")
 end
 
