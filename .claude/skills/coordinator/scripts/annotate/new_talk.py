@@ -23,6 +23,7 @@ in one go, or nothing. Beside the workbench, in .backup.new-talk/, which can be 
   runs/PART-FIRST/   the answers of the sessions for a stretch, with a log.tsv for each step; the last twenty stay. After a stop, a limit that
                      was hit or a lost proxy the next start takes them up, and only what had no answer is paid again
   base/              the files of the steps, made anew for each stretch
+  empty/             where the sessions are started, so that they find no CLAUDE.md
   state.json, run.log, lock
 annotations/runs.tsv has a line for each run, the newest first. It goes to the backup's branch with the marks, so it can be read on a phone.
 """
@@ -51,6 +52,7 @@ import reader as R
 W = B.W
 ROOM = os.path.dirname(os.path.abspath(A.home())) + '/.backup.new-talk'
 RUNS = A.home() + '/' + A.lens() + '/runs.tsv'
+SETTINGS = B.HERE + '/new-talk.json'
 COLUMNS = ('started', 'minutes', 'result', 'dollars', 'characters', 'messages', 'points', 'talk from', 'talk to', 'first', 'last', 'by step')
 WAITS = 5, 120          # minutes after the first failure, and at most: it doubles with each one in a row
 KEPT = 20               # folders of runs that stay, for whoever wants to see what a reader has answered
@@ -181,6 +183,11 @@ def read(a, s, folder):
         run = dict(out=folder, name='', lanes=a['lanes'], most=a['most'], topics=folder + '/topics.json', stretches=[s.share])
         K.names(run, ['%s=%s' % x for x in a['readers'].items()])
         A.save(run['topics'], json.dumps(A.subjects(), ensure_ascii=False, indent=0))
+        os.makedirs(ROOM + '/empty', exist_ok=True)
+        for x in lens.split('+') + ['cut-talk.' + reader for go, reader, _ in a['steps'] if go == 'cut']:         # one empty folder for all sessions, since Claude Code makes a folder of transcripts for each that it is started in
+            os.makedirs('%s/%s' % (folder, x), exist_ok=True)
+            if not os.path.lexists('%s/%s/empty' % (folder, x)):
+                os.symlink(ROOM + '/empty', '%s/%s/empty' % (folder, x))
         for go, reader, effort in a['steps']:
             state(step=go)
             say(s.share.name, go)
@@ -212,21 +219,21 @@ def why(folder):
             with open(root + '/log.tsv') as f:
                 said += [x.split('\t') for x in f]
     last = max(said, default=None)
-    return (last[9] if last[9].startswith('failed') else 'its answers were not in the form') if last else 'no session was started'
+    return (last[9].partition(': ')[2] if last[9].startswith('failed') else 'its answers were not in the form') if last else 'no session was started'
 
 
-def one(a, s):
-    """A stretch with its line in the record. True if it is stored."""
+def one(a, s, clock):
+    """A stretch with its line in the record. True if it is stored. clock: the deadline, which ends the run."""
     folder, began, stamp = '%s/runs/%s' % (ROOM, s.share.name if s.share else 'end-of-part'), time.time(), now()
     os.makedirs(folder, exist_ok=True)
     before, rows = spent(folder), [r for r in s.share.own if r['kind'] != 'work'] if s.share else []
-    state(running=dict(pid=os.getpid(), since=stamp, first=rows[0]['id'] if rows else '', characters=sum(len(r['text']) for r in rows)))
+    state(running=dict(pid=os.getpid(), since=stamp, first=rows[0]['id'] if rows else '', characters=sum(len(r['text']) for r in rows), folder=folder, paid=sum(before.values())))
     result, out = 'stored', {}
     try:
         out = read(a, s, folder)
         result = 'stored; ' + ', '.join(out['doubt']) if out.get('doubt') else 'stored'
     except (Exception, SystemExit) as fault:
-        result = 'failed: ' + (str(fault) or type(fault).__name__)[:300]
+        result = 'failed: ' + ('no end after %g minutes, so it was stopped' % a['minutes'] if clock.finished.is_set() else str(fault) or type(fault).__name__)[:300]
         say(traceback.format_exc())
     paid = {k: v - before.get(k, 0) for k, v in spent(folder).items()}
     if rows or result != 'stored':
@@ -245,19 +252,24 @@ def one(a, s):
 def deadline(minutes):
     """A session that never comes back would hold the lock for good, and nobody would see it."""
     def end():
-        say('no end after %d minutes, so the run is stopped' % minutes)
+        clock.finished.set()
         os.kill(os.getpid(), signal.SIGTERM)            # the sessions end, and the run writes down that it failed
         time.sleep(120)
         os._exit(1)
-    t = threading.Timer(60 * minutes, end)
-    t.daemon = True
-    t.start()
-    return t
+    clock = threading.Timer(60 * minutes, end)
+    clock.daemon = True
+    clock.start()
+    return clock
 
 
 def pause(failed):
     """The minutes to wait after so many failures in a row, less those that have passed."""
     return min(WAITS[1], WAITS[0] * 2 ** (failed['n'] - 1)) - (time.time() - W.seconds(failed['at'])) / 60
+
+
+def today():
+    """The dollars of the day so far."""
+    return sum(float(r['dollars'] or 0) for r in runs() if r['started'][:10] == now()[:10])
 
 
 def go(a, by_hand):
@@ -275,29 +287,38 @@ def go(a, by_hand):
         os.dup2(log.fileno(), 2)
     s = state()
     if s.get('running'):            # the lock was free, so that run is dead: a restart of the machine, or somebody killed it
-        record(started=s['running']['since'][:16], result='failed: it was cut off in the step "%s"; its answers are kept' % s.get('step', ''), first=s['running']['first'], characters=s['running']['characters'])
+        x = s['running']
+        record(started=x['since'][:16], result='failed: it was cut off in the step "%s"; the answers that it had are kept' % s.get('step', ''), first=x['first'], characters=x['characters'], dollars='%.2f' % (sum(spent(x['folder']).values()) - x['paid']))
         s = state(running=None, step=None)
     if not by_hand and s.get('failed') and pause(s['failed']) > 0:
         return state(looked=now())
-    today = sum(float(r['dollars'] or 0) for r in runs() if r['started'][:10] == now()[:10])
-    if not by_hand and today >= a['dollars a day']:
+    if not by_hand and today() >= a['dollars a day']:
         return state(looked=now(), full=now()[:10])
     B.TRIAL = ROOM + '/base'
     todo, waits = look(a)
     state(looked=now(), waits=waits)
     for x in todo:
+        if not by_hand and today() >= a['dollars a day']:
+            return state(full=now()[:10])
         clock = deadline(a['minutes'])
-        good = one(a, x)
+        good = one(a, x, clock)
         clock.cancel()
         if not good:
             sys.exit(1)
+
+
+def worry():
+    """What is wrong, for the answers of marks.py: '' if nothing is, or the switch is off."""
+    with open(SETTINGS) as f:
+        a = json.load(f)
+    return '. '.join(trouble(a, state(), A.unread(since=a['from']))) if a['on'] else ''
 
 
 def show(a):
     """The state at a glance."""
     s, L, left = state(), runs(), A.unread(since=a['from'])
     print('Marking new talk is %s (%s). All times are UTC; now it is %s.' % ('ON' if a['on'] else 'OFF', 'new-talk.json', short(now())))
-    x = trouble(a, s, L, left)
+    x = trouble(a, s, left)
     print('ALL WELL.' if not x else 'TROUBLE: ' + '. '.join(x) + '.')
     if s.get('running'):
         print('A run is at work since %s, at the step "%s": %d characters from %s on.' % (short(s['running']['since']), s.get('step', ''), s['running']['characters'], s['running']['first']))
@@ -311,15 +332,15 @@ def show(a):
         good = [r for r in D if r['result'].startswith('stored')]
         print('%s: %d stretches, %d characters, $%.2f, %d minutes; %d failed.' % (day, len(good), sum(int(r['characters']) for r in good), sum(float(r['dollars'] or 0) for r in D), sum(float(r['minutes'] or 0) for r in D), len(D) - len(good)))
     for r in L[:8]:
-        print('  %s: %s, %s characters of %s to %s, %s points, $%s, %s min' % (short(r['started']), r['result'], r['characters'], short(r['talk from']), short(r['talk to']), r['points'], r['dollars'], r['minutes']))
+        print('  %s: %s; %s characters%s, $%s%s' % (short(r['started']), r['result'], r['characters'], ' of %s to %s' % (short(r['talk from']), short(r['talk to'])) if r['talk from'] else ' from %s on' % r['first'], r['dollars'], ', %s points in %s minutes' % (r['points'] or 'no', r['minutes']) if r['minutes'] else ''))
 
 
-def trouble(a, s, L, left):
+def trouble(a, s, left):
     """What somebody should look at. What is behind is reckoned from the talk and the marks, not from what the step says of itself: a step that
     never runs says nothing."""
     out = []
     if s.get('failed'):
-        out.append('the last %s failed: %s. It goes on by itself%s' % ('run' if s['failed']['n'] == 1 else '%d runs' % s['failed']['n'], s['failed']['why'], ' in %d minutes, after a turn' % pause(s['failed']) if pause(s['failed']) > 0 else ' after the next turn'))
+        out.append('the last %s failed: %s. It goes on by itself%s' % ('run' if s['failed']['n'] == 1 else '%d runs' % s['failed']['n'], s['failed']['why'], ' after the first turn that ends in %d minutes or later' % (pause(s['failed']) + 1) if pause(s['failed']) > 0 else ' after the next turn'))
     if a['on'] and not s.get('running'):
         for part, rows, *_ in left:
             n = sum(len(r['text']) for r in rows)
@@ -329,7 +350,7 @@ def trouble(a, s, L, left):
 
 
 def main(*what):
-    what, file = list(what), B.HERE + '/new-talk.json'
+    what, file = list(what), SETTINGS
     if '--settings' in what:
         k = what.index('--settings')
         file = what[k + 1]

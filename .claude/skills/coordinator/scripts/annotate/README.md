@@ -1,4 +1,4 @@
-<!-- How the annotations of the conversation are made, stored, asked and tested, for whoever has to run or mend them and has never seen them: the form of a line, the passes with reader and price, how a session is started, the commands for new talk, after a stop and after a change, the backup, the queries, the tests, what is weak. -->
+<!-- How the annotations of the conversation are made, stored, asked and tested, for whoever has to run or mend them and has never seen them: the form of a line, the passes with reader and price, how a session is started, how new talk is marked while it goes on, how to see that it works and what to do if not, the commands for a run by hand, after a stop and after a change, where the marks have their home, the backup, the queries, the tests, what is weak. -->
 
 # The annotations
 
@@ -15,6 +15,9 @@ The curator and the coordinator have talked since August 2026. Much of what was 
 
 **part**
 : The talk from one compaction, or `/clear`, to the next. Each part has a file.
+
+**stretch**
+: Some 38,000 characters of the talk, one reader's piece. It ends before a message of the curator's.
 
 **episode, matter**
 : Points that belong together, from when a thing comes up until it is settled or left. An episode is named after its first point.
@@ -36,6 +39,9 @@ Two lenses of the workbench, beside `conversation/` in `/home/user/fortress-tran
 - `act` is what the speaker does, with extras behind "+": a question, which also says back what the curator understood, and names something to be done later. `to` is what it goes back to. `c2622ea3-8415.2` is the name of point 2, and its number never changes.
 - What the points share stands beside the ID.
 - `annotations/topics.json` has the wide topics, each with its narrow ones.
+- `annotations/runs.tsv` has a line for each run over new talk.
+
+The first line of a file names the talk that it is about by a hash. For a part that still goes on, "open" stands there, with `until`, the last message or text that is read, and `known`, the last record that there was then.
 
 `glosses/PART.jsonl`, by the same numbers:
 
@@ -45,7 +51,7 @@ Two lenses of the workbench, beside `conversation/` in `/home/user/fortress-tran
 
 ## The passes
 
-`annotate.py` does them for one group of parts after another, the newest first. Only the first pass reads the talk. The others read the points.
+`annotate.py` does them for one group of parts after another, the newest first. `new_talk.py` does them for one stretch after another, while the talk goes on. Only the first pass reads the talk. The others read the points.
 
 | Pass | Reader, effort | Reads | Writes | Dollars for a million characters of talk |
 |---|---|---|---|---|
@@ -54,13 +60,13 @@ Two lenses of the workbench, beside `conversation/` in `/home/user/fortress-tran
 | `cut` | small, medium | each point of several sentences | two points where one held two things | 0.11 |
 | `extras` | small, medium | the points beside what they answer | how a point is meant, whether it got across | 0.49 |
 | `claims` | small, medium | the coordinator's statements | whether a claim is somebody else's | 0.07 |
-| `again` | middle, medium | the points of a part in order, with some before it | which point says an earlier one again, or takes its place | 1.46 |
+| `again` | middle, medium | the points of a part in order, 150 at a time, each time with the 100 before. In new talk also points from older parts | which point says an earlier one again, or takes its place | 1.46 |
 | `topics` | large, low | the new subjects, and the topics that exist | a narrow and a wide topic for each subject | 0.63 |
 | join | a script | the files of all passes | the two lenses | 0 |
 
 Together some 9 dollars at list price, and about 19 minutes with fourteen sessions at once, measured on 24 December over 6.7 million characters. `--plan` reckons with the prices in the settings, which are higher on purpose: a dense day costs up to 12 dollars, and a pass that costs twice its price stops the run.
 
-A pointer between two points is made where both are seen: `to` by the reader of the talk, `restates` and `replaces` by `again`. If the passage lies before the reader's piece, it gives words, and a script looks for them. The topics join what lies further apart. The model never counts: it copies the first and the last words of a point, and a script finds the range and gives the number.
+A pointer between two points is made where both are seen: `to` by the reader of the talk, `restates` and `replaces` by `again`. If the passage lies before the reader's piece, it gives words, and a script looks for them. In new talk `again` also gets the last points of the part before, and up to 80 older ones on the same topics. So it can point to what was said days before. In the talk that `annotate.py` read, it points nowhere beyond its part, and only the topics join what lies further apart. The model never counts: it copies the first and the last words of a point, and a script finds the range and gives the number.
 
 The questions to the models are in `instruction.py`. `marker.py` asks them and checks each answer.
 
@@ -75,34 +81,61 @@ The questions to the models are in `instruction.py`. `marker.py` asks them and c
 
 Such a session costs about 2,000 tokens before its text, where a worker with tools costs 66,000 to 77,000. Each call is a line in `log.tsv` in its folder: time, step, model, effort, session, new and cached and written tokens, seconds, state, dollars. The transcripts of the sessions go to `~/.claude/projects/`, and the backup takes them along.
 
-## How to run it
+## New talk
 
-A run spends real tokens: it needs the curator's go. The settings are a file. Copy `explorations/coordinator/process-engineering/workbench/reading-blocks/newest.json`, and leave the copy beside it. Change `out`, the run's own folder, `base`, the folder for the files of the passes, and `from`: parts that began on this day or later are read. The head of `annotate.py` explains the other fields.
+**What happens.** After each turn the backup's hook saves the transcripts and brings the conversation up to date. Behind that, `backup.sh` starts `new_talk.py --start` in the background. It looks at the talk that nobody has read. If a stretch is full, or a part has ended, it has the stretch read, by all passes, and stores the marks. Else it ends after some three seconds. A stretch takes 5 to 6 minutes and costs about 40 cents.
+
+**The switch** is `"on"` in `new-talk.json`, beside the program. The program explains the other settings.
+
+**See how it goes:**
+
+    python3 .claude/skills/coordinator/scripts/annotate/new_talk.py --state
+
+The second line says `ALL WELL` or `TROUBLE`, with the reason. Below stand what isn't read yet, the sums of the last days and the last runs. What is behind is reckoned from the talk and the marks. So it also shows if the step never starts. The runs stand in `annotations/runs.tsv` too, which is pushed with the marks and can be read on GitHub.
+
+**If something fails,** the step goes on by itself. After a failure it waits 5 minutes, then 10, up to two hours, and then takes the stretch up again after a turn. The answers that it had are kept, so only the rest is paid again. The marks of a stretch are stored in one go, or not at all. Look yourself if the same reason comes back three times: `run.log` in `/home/user/fortress-transcripts-blinded/.backup.new-talk/` has the program's own words. `new_talk.py --run` starts it by hand without a wait.
+
+**What never happens:**
+- Two runs at once: the program holds a lock of its own.
+- A turn that waits for it: it runs without the backup's lock, but for the moment of storing.
+- A start by a headless session, or by its own: these read no settings, so they have no hooks, and `FORTRESS_HEADLESS` stops the program.
+- A day without a limit: after 15 dollars no other stretch is begun until midnight UTC.
+
+**What a stretch got stays.** A later stretch changes no point of an earlier one. It can add a point to an earlier text of the coordinator's, where the curator goes back to words that no point held. It gets a new number.
+
+**What isn't marked** is the newest talk, up to a stretch, and after a compaction the end of the old part until some minutes after the first turn. After a `/clear` it takes some hours, until the session's transcript has taken the records in. `marks.py` names this talk at the end of each answer. Read it yourself.
+
+## How to run it by hand
+
+For much talk at once, such as older talk, or for a pass that is to be made anew. A run spends real tokens: it needs the curator's go. The settings are a file. Copy `explorations/coordinator/process-engineering/workbench/reading-blocks/newest.json`, and leave the copy beside it. Change `out`, the run's own folder, `base`, the folder for the files of the passes, and `from`: parts that began on this day or later are read. The head of `annotate.py` explains the other fields.
 
     A=.claude/skills/coordinator/scripts/annotate
     python3 $A/annotate.py ARGS.json --with small=haiku middle=sonnet large=opus     once for each run's folder
     python3 $A/annotate.py ARGS.json --plan       what it would read, with price and time. It writes the plan and starts no session
     python3 $A/annotate.py ARGS.json              the run. Start it in the background, with a log
     python3 $A/annotate.py ARGS.json --state      how far it is, and what it has cost
+    python3 $A/annotate.py ARGS.json --anew extras ID...     one pass and all later ones anew, for parts that are stored
 
-- **New talk:** the same command. It adds the parts that have ended since, and leaves out what is stored, also if the run's folder is gone. A part that goes on is never read.
-- **After a stop:** the same command. Every answer is kept in `out`, so only the sessions that were running are paid again. If `base` is lost, the program stops and says so.
-- **After a change of an instruction:** the same command makes that pass and all later ones anew, **for every part of its plan**, and for no other part. Look at `--plan` first. To try the change on one part, use another `out` and `base`, a `name`, and `--context ID`: that stores `annotations-NAME` beside the rest.
+- **Talk that has come since:** the same command. It adds the parts that have ended since, and leaves out what is stored, also if the run's folder is gone. It never reads a part that goes on, nor the rest of one that `new_talk.py` has begun.
+- **After a stop:** the same command. Every answer is kept in `out`, so only the sessions that were running are paid again. If `base` is lost, the program makes its files again from the lenses.
+- **After a change of an instruction:** the same command makes that pass and all later ones anew, **for every part of its plan**, and for no other part. Look at `--plan` first. For other parts, or with a new `out`, name them with `--anew`. To try the change on one part, use another `out` and `base`, a `name`, and `--context ID`: that stores `annotations-NAME` beside the rest.
 - **If a run was started without storing,** or by an older program: `--store` stores what is read. `--store --follow` does so while the run goes on.
 
 After each group a proof runs by script (`proof-*.txt`). It looks whether what is known to have been owed on 19 and 24 December (`known.json`) is on the list, and whether the reading left too many words out. If the proof fails, the run stops. Read why before you go on with `--go-on`.
 
-**If a mark is wrong:** correct its line in `marks-talk/PART.jsonl` in `base`, keep the number, and run `--store`. If `base` is gone, correct the line in `annotations/PART.jsonl` itself. Then run `annotations.py --check`. If many marks are wrong in the same way, the instruction is wrong.
+**If a mark is wrong:** correct its line in `annotations/PART.jsonl`, keep the number, and run `annotations.py --check`. While a run of `annotate.py` still has the part in its `base`, correct it in `marks-talk/PART.jsonl` there too, or its next `--store` brings the old line back. If many marks are wrong in the same way, the instruction is wrong.
 
-**On a new machine:** the `cloud-container` skill brings the branch of the backup back, and the stored lenses with it. Everything under "How to ask" then works. For new talk, make new folders and give `--with` again.
+**On a new machine:** the `cloud-container` skill brings the branch of the backup back, and the stored lenses with it. Everything under "How to ask" then works. New talk goes on from there, once the backup's hook runs again. For a run by hand, make new folders and give `--with` again.
 
-## How it is stored and backed up
+## Where the marks have their home, and the backup
+
+**The two lenses are the only home of the marks.** The files of the passes are working files. If they are gone, `annotations.py` makes them again from the lenses (`restore`), and the join of these gives the same lenses, byte for byte: tried on all 116 parts that were stored on the evening of 24 December. So a pass can be made anew for each stored part, and `again` finds the old points.
 
 `annotations.py` joins the files of the passes and writes the two lenses under the backup's lock. It writes everything or nothing. It refuses a number that stands twice, that had fallen away or that now means other words, a pointer to no point, a word that is neither the reader's own nor in the talk, and a conversation that has changed since it was read. A second time it changes nothing.
 
 `workbench/.gitignore` lets both lenses through (`!/annotations/`, `!/glosses/`), and ignores every folder that it does not name. So the step after each backup commits and pushes them to the branch `transcripts-blinded`, which is public. `workbench.py --stale` tells if a conversation file has changed under them.
 
-The files of the passes are not backed up. Without them the stored lenses stay whole, but no pass can be made again for these parts, and `again` does not see them when it looks for repetitions in newer talk.
+Only this is not in the lenses: which points `cut` had looked at, and a claim that was not somebody else's. No query needs either.
 
 ## How to ask
 
@@ -115,6 +148,8 @@ The files of the passes are not backed up. Without them the stored lenses stay w
     python3 $A/marks.py --kind standing           all points of a kind: here the standing rules
     python3 $A/marks.py --offers                  every offer of the coordinator's, and what became of it
     python3 $A/marks.py --unanswered              offers and questions that the curator never reacted to
+
+The last line of an answer names the talk that no reader has marked yet, with the command that prints it.
 
 Two things close a line of `--owed`: the curator's own word, or a commit on `origin/main` with the line `Closes: ID.n` in its message. A later commit can name what an earlier one settled. The coordinator's own "done" closes nothing.
 
@@ -136,13 +171,15 @@ Two things close a line of `--owed`: the curator's own word, or a commit on `ori
 - **`again` misses repetitions** that lie far apart, and two runs of it agree on 70 of 100. Topics are steadier: 91 of 100 pairs stay together.
 - **Some rules of `marks.py` go by word patterns,** such as what counts as "put on a list" or "settled, if you don't object".
 - **The keys were written by models,** and few cases stand behind some values.
-- **New talk is not marked by itself.** Somebody has to start the run.
+- **A stretch by itself costs more** than the same talk in a run by hand, some 12 dollars for a million characters and not 9: the topics are asked for once for each stretch, each time with all topics that there are, and `again` gets older points.
+- **`again` over older points** was tried on one part, the morning of 24 December: 14 pointers lead into older parts, and three of them are wrong or doubtful.
 
 ## The evidence behind it
 
 All in `reading-blocks/`:
 
 - `SCHEME.md`: the values and the rules of the queries.
+- `NEW-TALK.md`: how the marking of new talk was built and tried, and the decisions behind it.
 - `PILOT.md`: how the readers, the passes and the prices were chosen; the proofs of the queries on days that nobody had looked at.
 - `OLD-TALK.md`: whether the talk of August to November can be read by the same instruction.
 - `READING.md`, `TRIAL.md`: the first form of the marks, which this one replaced. Only `reader.py` and `quotes.py` still go back to them.

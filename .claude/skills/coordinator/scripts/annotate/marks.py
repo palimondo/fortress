@@ -1098,7 +1098,8 @@ def unmarked(M, inside):
     old = [some for x, some in L if not any(x is y for y, _ in new)]
     if old:
         said.append('%d older parts, %s to %s' % (len(old), old[0][0]['ts'][:10], old[-1][-1]['ts'][:10]))
-    return UNMARKED + '; '.join(said) if said else ''
+    from new_talk import worry
+    return UNMARKED + '; '.join(said) + ('. TROUBLE with the marking of new talk: %s. new_talk.py --state says more' % worry() if new and worry() else '') if said else ''
 
 
 def main(*what):

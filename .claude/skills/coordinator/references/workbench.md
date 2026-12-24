@@ -25,7 +25,7 @@ The curator's requirements are in `explorations/coordinator/process-engineering/
 ## The three stages
 
 1. **Filter.** `conversation.py` makes the conversation. It is mechanical: it judges nothing, and the same transcripts give the same lines. The conversation is only a cache: it can be deleted and made again.
-2. **Lenses.** `lenses.py` makes the lenses that a script can make. A model makes the others, in a separate run, never in a hook.
+2. **Lenses.** `lenses.py` makes the lenses that a script can make. A model makes the others, in a run of its own, which no turn waits for.
 3. **Outputs.** `workbench.py` joins the two. An output is not stored, unless it is a report. The page of a part, to read on a phone, is made when somebody asks for it (`--page`).
 
 Each stage reads the raw transcripts and what the stages before it wrote, and changes nothing there. If you need more than the conversation holds, look the record up in the raw transcript by its ID (`workbench.py --raw ID`). If a study needs it for many records, make a script lens that takes it from there. Do not add it to the conversation, which keeps only the relevant subset.
@@ -74,11 +74,13 @@ Readers made the other two permanent ones:
 - `--yes`: each yes of the curator, the text that it answers, and what became of each offer.
 - `--context 'WORDS'`: what a worker has to know from the talk on a matter.
 
-The answers leave out all talk that no reader has marked, the newest included. For that talk, search the conversation.
+No reader has marked the newest talk, up to a stretch of some 38,000 characters. The last line of an answer names this talk, with the command that prints it. Read it yourself before you say what is owed or agreed.
 
 Only two things close a line of `--owed`: the curator's own word, or a commit with the line `Closes: ID.n` in its message. `ID.n` is the point's ID, as the list prints it.
 
-`annotate/annotate.py` has readers mark more of the talk. Each run waits for the curator's go. Before you run, change or test these programs, read `annotate/README.md`. It explains the rest.
+`annotate/new_talk.py` has readers mark new talk, stretch by stretch, behind the backup's hook. `new_talk.py --state` tells at a glance whether it is switched on, what is read and what failed. Look at it when you look at the backup's log.
+
+`annotate/annotate.py` has readers mark much talk at once, by hand. Each run waits for the curator's go. Before you run, change or test these programs, read `annotate/README.md`. It explains the rest.
 
 To add a script lens, follow the four steps in `DESIGN.md`, "Stage 2: the lenses". It starts on trial like any other: once its folder is there, the backup's step appends to it after each turn, and git ignores it until its line stands in `.gitignore`. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
 
@@ -93,7 +95,8 @@ To add a script lens, follow the four steps in `DESIGN.md`, "Stage 2: the lenses
 
 This section holds what is still open. Cut each line when it is done.
 
-- Readers are still marking the older talk. The boot note says how far that is. New talk gets no annotations by itself.
+- Readers are still marking the older talk. The boot note says how far that is.
+- The marking of new talk is built and switched off, until the curator has seen how it works. `reading-blocks/NEW-TALK.md` in the workbench's folder says how, and what switching it on takes.
 - The pilots of the two studies are done: `failures/PILOT.md` and `understudy/PILOT.md` in the workbench's folder. Neither study gets its own full reading: both use the annotations.
 - The topic map exists only as the topics of the points.
 - `marks.py --context` is a first form of the conversation files for workers. `evidence/worker-requirements.md`, beside the requirements, says what an extension to workers would need.

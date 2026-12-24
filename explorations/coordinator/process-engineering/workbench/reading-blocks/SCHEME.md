@@ -52,7 +52,7 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
 
 ### What is stored
 
-Two lenses of the workbench, `annotations/` and `glosses/`, beside `conversation/` in its folder. They have a file for each part of the conversation, from one compaction to the next, and in it a line for each message or text that holds marks. The scripts read this form. `annotations.py` makes it once a part is read, from the files that the steps of the reading leave.
+Two lenses of the workbench, `annotations/` and `glosses/`, beside `conversation/` in its folder. They have a file for each part of the conversation, from one compaction to the next, and in it a line for each message or text that holds marks. The scripts read this form. `annotations.py` makes it once a part or a stretch is read, from the files that the steps of the reading leave. Where these files are gone, it makes them from this form: the two lenses are the home of the marks.
 
     {"id":"8f9fb423-d47b", "episode":"e0c763f4-552b.1", "subject":"checks after repair", "topic":"the time that the gate takes",
      "points":[{"n":2, "at":[352,704], "act":"answer", "to":["5603c546-d1d8.2"], "subject":"gate duration"},
@@ -64,6 +64,8 @@ Two lenses of the workbench, `annotations/` and `glosses/`, beside `conversation
 - **A place is one string:** `5603c546-d1d8.2` a point, `56a5e8c7-fa69[8:11]` words that no point holds, `9dfdfe34` work or a whole message, `?only what changed` words from before that a script has to look for, `page` the passage of a page.
 - **A topic is its name in words,** the narrow one. `topics.json` in the same folder has each wide topic once, with its narrow ones.
 - **`opens`** stands on the first point of an episode, with its `subject`, `wanted` and `came`; what is empty is left out. **`names`** beside the ID: the name that is explained, from where, to where. **`gone`**: the numbers that have fallen away. **`unread`**: no reader gave a line for the message.
+
+**The first line of a file** says of what part it is and on which conversation it rests, by a hash. While the part goes on, "open" stands there in place of the hash, with `until`, the last message or text that a reader has had, and `known`, the last record that there was then. A comment on a page that comes in later can have an earlier time: by `known` a script sees that nobody has read it.
 
 **The gloss** of a point is the reader's one sentence on it. The lens `glosses` has a line for a message, each sentence by its point's number:
 

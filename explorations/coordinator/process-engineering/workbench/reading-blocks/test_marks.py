@@ -564,6 +564,8 @@ def grows():
     broken.append('extras')
     go('--run')
     assert N.runs()[0]['result'].startswith('failed') and 'limit' in N.runs()[0]['result'] and marks() == first and 'TROUBLE: the last run failed' in go('--state'), N.runs()[0]
+    N.SETTINGS = file
+    assert 'TROUBLE with the marking of new talk: the last run failed: the step "extras" got no answer: You have hit' in shown(Q, '--kind', 'request')
     broken.clear()
     go('--start')
     assert not asked and marks() == first, asked
@@ -576,7 +578,7 @@ def grows():
     assert asked[0] == 'extras:0', asked            # the answers of the steps before it were there
     assert {i: p for i, p in now.items() if i in first} == first and len(now) > len(first) and 'failed' not in N.state() and 'ALL WELL' in go('--state'), N.state()
     # a run that was killed leaves a line; two never run at once; the switch, a headless session and the day's money hold it back
-    N.state(running=dict(pid=1, since='2026-01-01T10:00:00.000Z', first='x', characters=1), step='again')
+    N.state(running=dict(pid=1, since='2026-01-01T10:00:00.000Z', first='x', characters=1, folder=N.ROOM + '/runs/none', paid=0), step='again')
     go('--run')
     assert 'cut off in the step "again"' in N.runs()[0]['result'] and not asked, N.runs()[0]
     until(24)
