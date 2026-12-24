@@ -6,7 +6,7 @@ The team's later decision wins over its earlier one (P-26). The type papers (`Pa
 
 A path that departs from a rule here has a defect. Where the two paths differ, the difference is a defect, not a rule (P-180). Record or fix it as `tests-writing.md`, "How a defect is recorded", says. If neither a rule here nor the record settles a case, explore it. A program that one path accepts is not proven valid. Walk's load check also refuses some valid programs. If walk refuses a program, find the case in `interpreter.md`, "What walk checks", before you change the program or walk.
 
-A ledger row (R-N) is a row of the gap ledger. It holds a defect, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too. When you test such a defect, write the test as for a row, and cite the entry. A passage marked "Silent defect" names a defect that gives no error on at least one path.
+A ledger row (R-N) is a row of the gap ledger. It holds a defect, a limit of the design, or a case that no rule decides yet. A FACTS entry (F-N) cited in place of a row names a known defect too. When you test such a defect, write the test as for a row, and cite the entry. A passage marked "Silent defect" names a defect that gives no error on at least one path.
 
 The rules hold for the one library, which walk runs and `fortress compile` reads with `FORTRESS_LIBRARY=one`. Until the switch-over, a compile without the variable checks against the compiler's prelude. The prelude lacks some rules of "Numbers" and "Traits and objects". It declares no `QQ`, no `Index` and no `=` over `Any`, and it declares `/` only at `RR64`. `compiler.md`, "The compiler's prelude, until the switch-over", lists the gaps. Do not fix them in the prelude.
 
@@ -21,9 +21,9 @@ The rules hold for the one library, which walk runs and `fortress compile` reads
 **Two functional methods with equivalent parameter types are duplicates, wherever `self` stands.** Both paths also refuse these (P-149):
 
 - a trait that declares one method both abstract and with a body at the same parameter types;
-- an object that inherits an abstract functional method from one trait and its body from another, and does not declare the method itself. Scala's linearization accepts it.
+- an object that inherits an abstract functional method from one trait and its body from a sibling trait (neither extends the other), and does not declare the method itself. Scala's linearization accepts it.
 
-**The Meet Rule reaches the library's operators (P-160).** The Meet Rule asks for a declaration that covers the meet of two overloads that neither exclude each other nor lie one inside the other. An abstract functional method counts as an overload too, so the checker refuses `h(self): ZZ32` in a trait `S` beside `h(x: String): ZZ32`. `FortressLibrary` declares `+`, `-`, `MIN` and `MAX` between an array and a number. A program's trait with its own functional operator of these overlaps the library's, because a type can extend both the trait and `Number`. Do one of these, or walk refuses the program at load, "fails the Meet Rule":
+**The Meet Rule reaches the library's operators (P-160).** The Meet Rule asks for a declaration that covers the meet of two overloads that neither exclude each other nor lie one inside the other. An abstract functional method counts as an overload too, so the checker refuses `h(self): ZZ32` in a trait `S` beside `h(x: String): ZZ32`. `FortressLibrary` declares `+`, `-`, `MIN` and `MAX` between an array and a number. A program's trait with its own functional operator of these overlaps the library's, because a type can extend both the trait and `Number`. Walk refuses such a program at load, "fails the Meet Rule", but only while its cache lacks the library's entries ("Silent defects", below). Do one of these:
 
 - declare the trait `excludes { Number }`;
 - if the trait extends `Number`, declare it `excludes { HasRank }`, the trait that arrays extend;
@@ -48,14 +48,14 @@ In `T`'s bodies, `self` has the intersection type of `T[\X\]` and `X`. So `floor
 
 **An indexed type's index parameter is bounded by `Index` (P-156).** An indexed type is one whose values take a subscript, as `a[i]`, and its index parameter gives the type of `i`. Write `I extends Index` in the library, and in a generic of your own that runs under walk or is checked against the one library. Without the bound, walk runs the code, since it checks no static types, but the checker refuses it. Of the integer types, only `ZZ32` extends `Index`. Unlike in the Working Draft, a tuple of `Index` types is an `Index`, so `m[i, j]` passes one index. `library.md` gives the details.
 
-**Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).** `SEQV` is spelled `≣`, `SEQV` or `===`. On both paths:
+**Where a type declares no `=`, `=` is strict equivalence, `SEQV` (P-168).** The exception is `=` on two of the library's numbers, however their variables are typed ("Numbers", below). `SEQV` is spelled `≣`, `SEQV` or `===`. On both paths:
 
 - values of different types are never equivalent;
 - a value object compares field by field, a tuple element by element, an integer, a character or a boolean by value, and a float by its bits;
 - a reference object, a string among them, is equivalent only to itself;
 - a function may be found unequal to another that behaves the same.
 
-Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` (`NEQV`) are logical equivalence and its negation on booleans, and a type error on other values. So for a value object `V` without its own `=`, `V(s) = V(t)` is `false` for equal strings from two computations, unlike a Scala case class. Give the value object an `=`, or compare the parts. A string's `=` compares text. **Silent defect (R-923):** the library declares `=` on pairs and triples only, so `(s, 1, 2, 3) = (t, 1, 2, 3)` is `false`.
+Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` (`NEQV`) are logical equivalence and its negation on booleans, and a type error on other values. So for a value object `V` without its own `=`, `V(s) = V(t)` is `false` for equal strings from two computations, unlike a Scala case class. Give the value object an `=`, or compare the parts. A string's `=` compares text. The library declares `=` on pairs and triples only, a limit of its design (R-923), so `(s, 1, 2, 3) = (t, 1, 2, 3)` is `false`. Compare the elements, or nest a pair or a triple.
 
 **Pairs, triples and lists are ordered only where their element types are (P-154).** `library.md` gives the bounds.
 
@@ -86,21 +86,23 @@ Two string literals of one text are one object (P-171). `≡` (`EQV`) and `≢` 
 
 **A numeral has no type of its own. It gets one from where it stands (P-173):**
 
-1. Beside a value, another argument or operand of its call, it takes the value's type. This holds in every call, for operators and functions alike.
+1. Beside a value (another argument or operand of its call), it takes the value's type. This holds in every call, for operators and functions alike.
 2. At a declared type, it takes that type: `u: NN32 = 5`.
 3. With neither, it takes the machine default: `ZZ32`, or `ZZ64` or `ZZ` where it does not fit, and `RR64` with a radix point. The untyped binding `k = 3000000000` is a `ZZ64`.
 
-The value on the numeral's left decides, and only where none stands there the one on its right. Of two typed values of different types, the left one decides. A value typed `Any` or `Number` has no known type, so the numeral beside it keeps its default.
+So `f(n, 7)` for `n: ZZ64` runs `f(a: ZZ64, b: ZZ64)`, not `f(a: ZZ64, b: ZZ32)`, and `x = 0.1` is `true` for `x: RR32 = 0.1`.
 
-`f(n, 7)` for `n: ZZ64` must run `f(a: ZZ64, b: ZZ64)`, not `f(a: ZZ64, b: ZZ32)`. **Silent defect (R-1628):** both paths run the second, and `x = 0.1` is `false` for `x: RR32 = 0.1`.
+The nearest value on the numeral's left decides, then the next one on its left, then those on its right. A value typed `Any` or `Number` has no known type, so a numeral with no other value beside it keeps its default.
 
-Rule 1 has exceptions. In the first two, the call runs as with no value beside the numeral (below):
+Rule 1 has exceptions. In these, the value does not count, and the next one decides. If none is left, the call runs as with no value beside the numeral (below):
 
 - The value's type cannot hold the numeral: `b = 300` is `false` for `b: ZZ8`, and `x + 0.5` is an `RR64` for `x: ZZ32`.
-- No declaration takes the numeral at the value's type, or only one over a wider type, such as `Any`: `h(n, 5)` runs `h(a: ZZ64, b: ZZ32)`, not `h(a: Any, b: Any)`.
-- That wider declaration is the only one, as at `n SEQV 7`. No rule gives the numeral's type. Both paths take the default, so it is `false` for `n: ZZ64 = 7`. The curator decides any change.
+- No declaration takes the numeral at the value's type, or only one over a supertype, such as `Any`: `h(n, 5)` runs `h(a: ZZ64, b: ZZ32)`, not `h(a: Any, b: Any)`.
+- The declaration that the call runs takes the two at different types. A power takes an exponent of any integer type, so the 10 of `10^n` is a `ZZ32` for `n: ZZ64`, and `10^n` overflows from `n = 10` on. For a wide power, bind the base first, as `ten: ZZ64 = 10`.
 
-But in a call with no value beside it, a numeral picks the most specific declaration that can take it (P-173). `k(5)` runs `k(x: NN32)`, not `k(x: Any)`. If none is the most specific, the one that fits the default runs: `f(1.5)` runs `f(x: RR64)`, not `f(x: RR32)`. **Silent defect (R-1017):** on both paths, `g(5)` runs `g[\T\](x: T)`, not `g(x: NN32)`.
+If the declaration over the supertype is the only one, rule 1 holds: `n SEQV 7` is `true` for `n: ZZ64 = 7`. But an argument of a varargs parameter of such a type stands by itself, so the 7 of `p(n, 7)` for `p(xs: Any...)` is a `ZZ32`.
+
+In a call with no value beside it, a numeral picks the most specific declaration that can take it (P-173). `k(5)` runs `k(x: NN32)`, not `k(x: Any)`. If none is the most specific, the one that fits the default runs: `f(1.5)` runs `f(x: RR64)`, not `f(x: RR32)`.
 
 **A coercion takes a numeral at a numeral type (P-174):** `NaturalNumeral[\n, r, v\]`, or `RadixPointNumeral[\n, m, r, v\]` with a radix point. `n` counts the digits, `m` those after the point, `r` is the radix, and `v` is the digits read as one integer in that radix. Both lie below `Numeral`, a sibling of the number types. No numeral value exists at run time, so a numeral type has no getters and no `=`. A numeral has no exponent, by the specification's design, so `1.0e-9` does not parse (R-14). Write the digits out, as `0.000000001`, or a constant expression, as the specification's `6.02 TIMES 10^23`. For a negative exponent, divide, as `1.0 / 10^9`.
 
@@ -124,7 +126,7 @@ A program's own number type takes a folded constant only through a coercion from
 
 **`Number` declares nothing (P-165).** Generic code over `T extends Number` can call on a `T` no method or operator that the number types declare, unlike code over Haskell's `Num`. Declare such a function once for each number type.
 
-**Each number type declares its own `=`, for two values of that type (P-165).** Add none between two number types, even for a new coercion. By the rule, two numbers of different declared types compare at the narrowest type that both convert into. Where no type takes both, write the conversion, as `x = n.asRR64` for `n: ZZ64`. **Silent defect (R-1661):** the library still declares `=` for some pairs, as `ZZ32` with `ZZ64`. Any other pair, as `ZZ8` with `NN8`, is `false` at equal values. Until the repair, convert there too.
+**Each number type declares its own `=`, for two values of that type (P-165).** Add none between two number types, even for a new coercion. Two numbers of different declared types compare at the narrowest type that both convert into. Where no type takes both, as a `ZZ64` and an `RR64`, `=` compares two of the library's numbers by their exact values. It does so too where a variable typed `Any`, `Number` or by a type parameter holds one: `a = 3` is `true` for `a: Any` that holds the `ZZ64` 3. For `n: ZZ64` and `x: RR64`, the written `n.asRR64 = x` rounds first, so it can be `true` for two unequal numbers.
 
 **An integer power answers its base's type (P-153).** The exponent is of any integer type. At a negative exponent, 1 and -1 give their power, 0 raises `DivisionByZero`, and other bases raise `IntegerOverflow`, so `10^(-k)` raises. For a fraction, write `2.0^(-1)` or `(2/3)^(-1)`. In a number type that a program declares, an `opr ^(self, other: AnyIntegral)` cannot compare its exponent or subtract from it. `AnyIntegral`, the library's trait above every integer type, declares no `<=` and no `-`. Walk runs such a body, and the compiled checker refuses it. Dispatch on the exponent with a `typecase`, as `ZZ32`'s `^` does through `powerCount32` (`Library/FortressLibrary.fss`).
 
@@ -132,7 +134,7 @@ A program's own number type takes a folded constant only through a coercion from
 
 ## Reductions and comprehensions
 
-**Silent defect (R-1008): at some declared types the two paths sum in different types.** For `SUM`, `PROD`, `BIG MAX` and `BIG MIN` without a written static argument, the checker takes the expected type of the place (`library.md`). Walk takes only the declared type of a local variable or of a top-level or local function's return. For an object's method `meth(): RR64 = SUM[j <- 0#4] huge(j)`, over `ZZ32` elements of 2^30, walk raises `IntegerOverflow`, and the checker sums in `RR64`. Under walk, a field and an assignment overflow in the same way, and a top-level variable stops the load.
+**Silent defect (R-1008): at some declared types the two paths sum in different types.** For `SUM`, `PROD`, `BIG MAX` and `BIG MIN` without a written static argument, the checker takes the expected type of the place (`library.md`). Walk takes only the declared type of a local variable or of a top-level or local function's return. For an object's method `meth(): RR64 = SUM[j <- 0#4] huge(j)`, over `ZZ32` elements of 2^30, walk raises `IntegerOverflow`, and the checker sums in `RR64`. Under walk, a field and an assignment overflow in the same way, and a top-level variable stops the load. At these places, write the static argument: `SUM[\RR64\][j <- 0#4] huge(j)`.
 
 **A reduction without an identity extends `AssociativeReduction[\R\]`, whose `simpleJoin` takes and answers `R`.** `BIG MIN`, `BIG MAX` and the string reduction `BIG //` are such reductions. The library lifts their elements to `Maybe[\R\]` inside the reduction, so `BIG MAX` over a generator still answers `R`. Walk refuses at load a reduction without static parameters that declares `simpleJoin` at `Any`, and a generic one fails at its first join. Do not copy the team's tests, which declare it at `Any`.
 

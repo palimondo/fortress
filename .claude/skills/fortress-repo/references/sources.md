@@ -2464,3 +2464,20 @@ The curator, 2026-12-24: the demos "in an optimal number of parallel ways". Sett
 
 - `tests-running.md`, "Outside the gate": the lanes, from the head of `explorations/compile-ladder/rung-team-demos/run-demos.sh`; its test `explorations/coordinator/tools/test_run_demos.py`.
 - `gate.md`, step 8: `gate-beside.sh full`, from the script's head; its test `explorations/coordinator/tools/test_gate_beside.py`.
+
+## Climb batch 44b's update of `revival-changes.md`, 2026-12-24
+
+The orientation workflow's text after the landings of climb batches 43, 44 and 44b, at `486af1b525`, installed word for word as its judge passed it (`explorations/compile-ladder/climb-batch-44b/orientation/`, `judgement.md` and `sources-mapping.md`). "The judge's probe" is the one of `judgement.md`, "The probes". Supersedes, above, the lines on R-1628, R-1017, R-1661 and the answer of `n SEQV 7` in "Numbers".
+
+- The opening: a row can hold a limit of the design. The class of R-14 and R-923 in the gap ledger.
+- "Dispatch and overloading": "a sibling trait (neither extends the other)". P-149.
+- "Dispatch and overloading", the Meet Rule: when walk refuses the program. R-342; F-269; the judge's probe on `Coins.fss`.
+- "Traits and objects", `=` as `SEQV`: the exception for two of the library's numbers. P-165; F-622.
+- "Traits and objects": R-923 as a limit of the design, with its workaround. R-923; `ProjectFortress/tests/StrictEquivalenceRuleWalk.fss:55`.
+- "Numbers", the example of rule 1: `f(n, 7)` and `x = 0.1` as they run. P-173; F-599; R-1628, fixed at `82a6177fb`; `ProjectFortress/tests/NumeralEqualsNumberWalk.fss:20-21`.
+- "Numbers", which value decides, and where a value does not count. F-599; P-173; `NumeralMostSpecificWalk.fss:139-144`; `DeclarationChoice.scala:228-265` (`besideValues`), and `:216` (`wider`) for "a supertype".
+- "Numbers", the power, a new exception: `10^n`, its overflow, and the base bound first. P-173; F-599; `Library/FortressLibrary.fss:1062`; `ProjectFortress/tests/SmallIntegerTypes.fss:174-178`.
+- "Numbers", the declaration over a supertype as the only one: `n SEQV 7` is `true`. P-173; F-599; `NumeralEqualsNumberWalk.fss:37`. An argument of a varargs parameter stands by itself: F-599, a worker's choice; `NumeralMostSpecificWalk.fss:146-149`; the judge's probe.
+- "Numbers", a numeral with no value beside it: the defect cut. F-366; R-1017, fixed at `82a6177fb`.
+- "Numbers", `=` between two number types: by exact values where no type takes both, also at `Any`, `Number` or a type parameter; the written conversion rounds. P-165; F-622; F-324; R-1661, fixed at `82a6177fb`; `Library/FortressLibrary.fss:98-138`; `ProjectFortress/tests/NumberMixedEqualityWalk.fss:215-219`, `:234-241`.
+- "Reductions and comprehensions": the static argument to write. R-1008, its workaround; the judge's probe.
