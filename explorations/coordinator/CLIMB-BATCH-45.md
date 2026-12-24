@@ -1,10 +1,12 @@
-<!-- The record of climb batch 45: one run, planned on 2026-12-24 right after climb batch 44's run 2 landed, for the night, on the curator's go. Pieces of the clean-up of the compiled path whose design is known, with run 2's settled fixes as filler. Twelve rungs can start now. Three more bring a finished patch of the probe session, if its branch is ready at the launch. Two stand in reserve. What the batch gives, decides and leaves out; how it is run; and each rung's section, which is its worker's brief word for word. A place that waits for a probe's report stands between two @@ signs, and the generator refuses a section that still holds one. -->
+<!-- The record of climb batch 45: two runs, planned on 2026-12-24 right after climb batch 44's run 2 landed, on the curator's standing go. Run 1 is for the night; run 2 brings the probe session's finished patches after run 1's landing. Pieces of the clean-up of the compiled path whose design is known, with run 2's settled fixes as filler. Run 1 has twelve rungs. Three more, of run 2, bring a finished patch of the probe session. Two stand in reserve. What the batch gives, decides and leaves out; how it is run; and each rung's section, which is its worker's brief word for word. A place that waits for a probe's report stands between two @@ signs, and the generator refuses a section that still holds one. -->
 
 # Climb batch 45
 
 ## 1. For the curator
 
-One batch in one run, for tonight. It cleans up places of the compiler where one thing is decided several times, and it repairs small defects that the last batch found and whose answer is known. Twelve pieces of work (rungs) can start at once. Three more come in if the probe session has finished them by then. The list is fixed at the launch.
+One batch in two runs, run 1 for tonight. It cleans up places of the compiler where one thing is decided several times, and it repairs small defects that the last batch found and whose answer is known. Run 1 has twelve pieces of work (rungs), which can all start at once. Its list is fixed at the launch.
+
+**Run 2 follows run 1's landing, and nothing of the probe session's work is lost.** It takes the three pieces that the probe session builds as finished patches, once they are ready: the checker keeps the declaration that a call chose, native operations become a node of their own, and a check of the checked tree counts what breaks its rules. None was ready at run 1's launch, and run 1 does not wait for them. The piece on native operations waits for your word as well (point 6 below). The two pieces in reserve fill run 2's lanes.
 
 **What the clean-up gives**
 
@@ -29,7 +31,8 @@ One batch in one run, for tonight. It cleans up places of the compiler where one
 3. **`covariant` on a function's, a method's or an alias's parameter is refused.** It means nothing there, and nothing reads it. No program of ours has it.
 4. **A result that is a function or a pair gets a cast where its type is narrower than the declared one,** in the library too. The rung lists each library function that this reaches.
 5. **The interpreter gets repairs too,** though this is the compiler's clean-up: the lane would stand empty otherwise.
-6. **If the probe session's piece on native operations comes in,** the parser no longer rewrites a native binding. The compiler keeps it as what it is until the code is written. How a binding is written in the library, and that it is checked, stays as you decided (P-58). But P-58 also says, in one sentence, that the compiled path rewrites each binding at the parse into an import of Java and a call: that sentence is what the piece ends, so P-58 is rewritten at the landing, and that word is yours.
+6. **This one waits for you, and it is not in run 1.** With the probe session's piece on native operations, the parser no longer rewrites a native binding. The compiler keeps it as what it is until the code is written. How a binding is written in the library, and that it is checked, stays as you decided (P-58). But P-58 also says, in one sentence, that the compiled path rewrites each binding at the parse into an import of Java and a call: that sentence is what the piece ends, so P-58 would be rewritten at the landing. The piece comes into run 2 only at your word.
+7. **The numerals of two branches are held together position by position.** In `(a, b) = if c then (1, 2) else (3000000000, 4) end`, `a` becomes a ZZ64 and `b` stays a ZZ32. The specification speaks of the numerals of the branches as a whole, not of positions. This reading follows its own rule for a type parameter, where only the numerals that one parameter takes are held together. By the letter `b` would be a ZZ64 too.
 
 **What it leaves out:** section 5 has each piece with its reason. The largest is the unboxing's own ground: which declaration a call runs, and which methods a class holds. The probe session builds both now.
 
@@ -37,17 +40,17 @@ One batch in one run, for tonight. It cleans up places of the compiler where one
 
 | | rungs side by side | then merge, gate, landing | tokens |
 |---|---|---|---|
-| twelve rungs | 7 h | 2 h 30 min | about 15M |
-| with the three patches | 9 h | 2 h 45 min | about 18M |
+| run 1, twelve rungs | 7 h | 2 h 30 min | about 15M |
+| run 2, the three patches | 2 h 20 min to 5 h | 2 h 15 min | about 5M to 6M |
 | each round of repair, two last night | | 1 h to 1 h 50 min | about 1M |
 
-A gate after a repair is to run only what the repair can change, which shortens such a round. A launch at 18:00 UTC so ends between 03:30 and 09:30 UTC.
+A gate after a repair runs only what the repair can change, which shortens such a round. A launch of run 1 at 17:00 UTC so ends between 02:30 and 08:30 UTC.
 
 ## 2. How it is run
 
 ### The manifest
 
-Climb batch 45, one run. `explorations/compile-ladder/plan-45/manifest/` makes the script's block from this table, the run's intro below, section 4 and `lists45.py`, which holds each rung's one line and its briefing:
+Climb batch 45, run 1 of 2: the rungs marked "now", N, B, D, O, C, H, V, U, T, X, Q and L. Run 2 takes E, J and P after run 1's landing, P only at the curator's word on P-58, and K and F as filler; its block is made again from this record by the same three commands, whose flags then name its rungs. `explorations/compile-ladder/plan-45/manifest/` makes the script's block from this table, the run's intro below, section 4 and `lists45.py`, which holds each rung's one line and its briefing:
 
     python3 -B lists45.py [--with E,J] [--without H]    every key is one place on this checkout
     python3 -B gen45.py   [--with E,J] [--without H]    writes tmp/manifest45.js
@@ -79,14 +82,14 @@ N, E, P and J say `finishedPatch: true`. No rung writes state, brings a step int
 
 ### Which patches come in
 
-At the launch, `git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md` says which branches are "ready to merge". On 24 December at 15:30 UTC none was: `probe/entry` had finished its first piece of three, and `probe/class-plan`, `probe/native-node` and `probe/tree-check` were at work. At 15:50 UTC `probe/native-node` had pushed its piece whole, `5fc277e964` at 15:23 (the node in `Fortress.ast`, `BuiltinPrimitiveRewriter.java` deleted, `NativeTypes.java` and its unit test), but the status file of 15:18 (`8fc8e670c9`) still said running; `probe/tree-check` was not pushed. Neither `probe/entry` nor `probe/native-node` held `1a0e96e513`, the landed code of climb batch 44b, so `take-probe.sh` exits 2 for both until the probe session merges `main`; `probe/class-plan` held it. **The batch does not wait for one.**
+At the launch, `git show origin/probe/session:explorations/coordinator/PROBE-STATUS.md` says which branches are "ready to merge". On 24 December at 15:30 UTC none was: `probe/entry` had finished its first piece of three, and `probe/class-plan`, `probe/native-node` and `probe/tree-check` were at work. At 15:50 UTC `probe/native-node` had pushed its piece whole, `5fc277e964` at 15:23 (the node in `Fortress.ast`, `BuiltinPrimitiveRewriter.java` deleted, `NativeTypes.java` and its unit test), but the status file of 15:18 (`8fc8e670c9`) still said running; `probe/tree-check` was not pushed. Neither `probe/entry` nor `probe/native-node` held `1a0e96e513`, the landed code of climb batch 44b, so `take-probe.sh` exits 2 for both until the probe session merges `main`; `probe/class-plan` held it. **Run 1 does not wait for one: E, J and P are run 2's.** At its launch the status file is read again.
 
 - **E** from `probe/entry` (pieces 2 and 3 of the candidates' list), **P** from `probe/native-node` (piece 7), **J** from `probe/tree-check` (piece 6). For each that is ready: `bash explorations/compile-ladder/plan-45/manifest/take-probe.sh E entry`, which writes its patches and its report into this tree, tries them on the head, and names the first that does not apply. Then the places between @@ signs in its section are filled from its report, and the flag `--with` names it.
 - **If `probe/entry` is ready with piece 2 alone,** E takes that. Its section then loses the lines on piece 3.
 - **E and P together** change one syntax-tree file and what is generated from it. Tried on their state of 14:50 UTC: git stops at three generated files and at nothing else, and the gather makes those again. E and J, P and J, and N with each of the three join without a stop, but that `probe/entry` still has to take in what the repair of the last gate changed in the dotted call.
-- `probe/class-plan` brings a comparison and a design. Nothing of it lands before the rung that switches to the plan, which needs E on `main`. It is the next batch's.
+- `probe/class-plan` brings a comparison and a design. Nothing of it lands before the rung that switches to the plan, which needs E on `main`. It is a later batch's.
 - `probe/class-check-gate`, if it is there before the base build, is no rung: it is a tool, and the coordinator merges it as work between batches. It would then guard this batch.
-- The probe session's other branches wait for a lane there and will not be ready tonight. After this batch's landing each merges `main` again before it is called ready.
+- The probe session's other branches wait for a lane there and will not be ready tonight. After run 1's landing each merges `main` again before it is called ready, those of run 2 first.
 
 **What can move in if a rung leaves the run before its start:** K, then F. Both are written, build on nothing here and change no method of a rung of the run; F's second step does, beside P.
 
@@ -103,13 +106,13 @@ A search of 24 December over the library, the test folders, the demos and microG
 
 ### What every agent reads first
 
-This run is climb batch 45, one run, of the record CLIMB-BATCH-45.md: pieces of the clean-up of the compiled path and small repairs, on the landed tree of climb batch 44. Each section says what is wrong, what is right, what is known of the place, which files the rung changes and what it must not touch. Line numbers are those of 8e093244db; where the tree differs, find the place by the name that the section gives. A section's steps are independent, unless it says otherwise. Each is a commit of its own.
+This run is climb batch 45, run 1 of 2, of the record CLIMB-BATCH-45.md: pieces of the clean-up of the compiled path and small repairs, on the landed tree of climb batch 44. Each section says what is wrong, what is right, what is known of the place, which files the rung changes and what it must not touch. Line numbers are those of 8e093244db; where the tree differs, find the place by the name that the section gives. A section's steps are independent, unless it says otherwise. Each is a commit of its own.
 
 **No rung designs a new structure** (P-205). Where a section says "read, not tried", the place is known and the repair is a few lines. If a step turns out to need a design, or to be larger than the section says, stop that step, report what you saw, and do the next one.
 
 **A decision in one place** (P-204). A consolidation deletes every copy that it replaces, in the same commit. What a copy did otherwise than the others is named in the report, with the program that shows it, or with the words that no program does. The team's code goes only where its idea lives on in what replaced it (P-210).
 
-**What the probe session changes at this moment.** Another session builds finished patches for the parts below, and this batch or the next one takes them. So no rung edits them beyond what its section says: in CodeGen.java the evaluators of arguments (genParallelExprs, forExprsSerial, evaluateSubExprsAppropriately, evalVarargsArgs, evalArg), the searches for a call's declaration, the seven passes that decide a class's methods, castToTypeBelow, and the type of a typecase; the signature functions of NamingCzar.java and its tables of foreign types; BuiltinPrimitiveRewriter, ForeignJava and FortressMethodAdapter; Fortress.ast and what is generated from it; the getters and setters in DesugaringVisitor. If your repair can only be made there, stop the step and say so.
+**What the probe session changes at this moment.** Another session builds finished patches for the parts below, and this batch's run 2 or a later batch takes them. So no rung edits them beyond what its section says: in CodeGen.java the evaluators of arguments (genParallelExprs, forExprsSerial, evaluateSubExprsAppropriately, evalVarargsArgs, evalArg), the searches for a call's declaration, the seven passes that decide a class's methods, castToTypeBelow, and the type of a typecase; the signature functions of NamingCzar.java and its tables of foreign types; BuiltinPrimitiveRewriter, ForeignJava and FortressMethodAdapter; Fortress.ast and what is generated from it; the getters and setters in DesugaringVisitor. If your repair can only be made there, stop the step and say so.
 
 **A refusal that hits somebody's program.** If a step refuses a program of the library, a test or a demo of the team's, or microGPT, look at that program. Where its right spelling is plain, respell it in the same commit and keep what it checks (P-79); your report gives each line before and after. Where it is not plain, leave the step out of your branch and return the program with its message. Never touch a line of microGPT: there the step stays out. The revival's own tests that break the rule are corrected.
 
@@ -165,15 +168,15 @@ Each defect of V, U, T, X, Q and L but four has an expected failure that stood i
 
 ### Before the launch
 
-1. The curator's go.
-2. **The base.** The specification's cleaning (`wip/spec-no-ledger`) has landed; at 15:50 UTC its branch stood at `ff4132d935`, with `main`'s run 2 merged in, and was not on `main`. Until then `ledger.py landing-check` is red on `main`, and a batch cannot land; and the intro above tells every agent that the cleaning is there. The narrower gate after a repair is on `main` too, if it is ready; the batch does not wait for it.
+1. The curator's go: a standing one since 15:22 UTC on 24 December, for this batch and its runs.
+2. **The base.** The specification's cleaning has landed (`0d38731f18`), and `ledger.py landing-check` has no finding. The narrower gate after a repair is on `main` too (`4f72c3fb33`).
 3. This branch, `wip/plan-45`, merged, with the Fable review's changes.
-4. The patches of the probe session that are ready ("Which patches come in").
+4. For run 2: the patches of the probe session that are ready ("Which patches come in").
 5. The record landing of climb batch 44b changes rows and PLAN, and no code. The batch can start beside it, but the gather needs the main tree alone.
 6. **The disk.** The script asks for 1.5 GB for each rung and 4 GB for the main tree: 22 GB for twelve rungs, 26.5 GB for fifteen. `df` showed 21 GB free at 15:20 UTC. Worktrees of finished work that could go, once somebody has looked that their branches are pushed: `fortress-sizeprobe`, `fortress-geq`, `fortress-wordprobe`, `fortress-harvest`, `fortress-cacheprobe`, `fortress-checkerprobe`, 3.7 GB together, and `fortress-base44b`, 0.5 GB, once the new base build stands. In the scratchpad `wbgrow`, `wtime` and `scout` hold 2.2 GB.
 7. The base build `/home/user/fortress-base45`, the lists, the block, the scenarios, the launch commit: the manual, "Before the launch", with the three commands above.
 
-**If the launch comes late:** after 20:00 UTC take no patch rung but J, and after 22:00 UTC leave out H and L too. Then the gate still ends in the morning.
+**If run 1's launch comes late:** after 22:00 UTC leave out H and L. Then the gate still ends in the morning.
 
 ### The gate, and what it should show
 
@@ -275,7 +278,7 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 
 **What settles it.** P-204, for 1 to 4. For 5 the function's own comment, 'syntactically equivalent under alpha renaming'.
 
-**What is known.** 1: the two differ in one thing: at a constructor an open condition is left to the instance (`atConstructor`), and the words of the refusal are made by `unmetCondition` alone. 4: `TraitTable.contextReads` is the counter, and an analyzer holds both the table and the environment. The environment's readers are few: `lookup`, `staticParam`, `contains`, `conditions`, `isExact`. So the analyzer hands out an environment that counts, or `env` becomes a method that counts and a second name gives the uncounted one for the places that only extend it. Reads of the cycle history are counted too, and are no reads of the environment: those calls stay, and the report lists them. 5: `syntacticEqGeneric` (`scala_src/types/TypeSchemaAnalyzer.scala:274`) instantiates each bound with the type's static arguments, and a bound declares no static parameter, so the instantiation answers None (`:301`). Row 1673 has the reading.
+**What is known.** 1: the two differ in one thing: at a constructor an open condition is left to the instance (`atConstructor`), and the words of the refusal are made by `unmetCondition` alone. 4: `TraitTable.contextReads` is the counter, and an analyzer holds both the table and the environment. The environment's readers are few: `lookup`, `staticParam`, `contains`, `conditions`, `isExact`. So the analyzer hands out an environment that counts its own reads; that is the way decided, and `env` keeps its name. A place that only extends the environment counts nothing. Reads of the cycle history are counted too, and are no reads of the environment: those calls stay, and the report lists them. 5: `syntacticEqGeneric` (`scala_src/types/TypeSchemaAnalyzer.scala:274`) instantiates each bound with the type's static arguments, and a bound declares no static parameter, so the instantiation answers None (`:301`). Row 1673 has the reading.
 
 **The tests.** Nothing changes for a program with 1 to 4. What shows it: the byte oracle without a difference; the count stage's table and output equal; and for 4, once, a run of the count stage with `-Dfortress.analyzer.ground.cache=false` and `-Dfortress.analyzer.answers.cache=false`, whose output is the same. 4 can also count more than before, which costs time and changes no answer: the pair of timings shows it. 5 first gets a case in `TypeSchemaAnalyzerJUTest`, `[T]List[T]` with itself, which fails today, and one of two types that differ only in the parameter's name.
 
@@ -415,11 +418,11 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 3. `(s, n) = q` in the clause `q: (Shape, ZZ32) =>` over the pair `(if b then Sq else Ci end, 3)` is refused, 'Right-hand side has type AND(...' (R-1718, `XXXTypecaseTupleNameOverUnion`).
 4. Against the one library `Cell((s, 7))` for `object Cell[\T\](x: T)` is no `Cell[\(String, ZZ32)\]`, since the 7 keeps the numeral's own type in the instance (R-1735, `one_library_tests/XXXOneLibraryPairWithNumeralInstance`).
 
-**Right after.** 1: the numerals at one position take one default together, the narrowest that holds them all, so `a` is a ZZ64. 2 and 4: a type parameter that takes a numeral inside a tuple gets the numeral's default, as one that takes the numeral alone does. 3: two tuple types of one size meet element by element, and `q` can be taken apart.
+**Right after.** 1: the numerals at one position take one default together, the narrowest that holds them all, so `a` is a ZZ64 and `b` stays a ZZ32. The text speaks of the branches' numerals as a whole; the reading by position is this record's decision (section 6, 9), by the text's own rule for a type parameter, so the step needs nobody's judgement. 2 and 4: a type parameter that takes a numeral inside a tuple gets the numeral's default, as one that takes the numeral alone does. 3: two tuple types of one size meet element by element, and `q` can be taken apart.
 
 **What settles them.** 1 and 2: `Specification/basic/inference.tex`, "A Numeral Whose Conversions Tie". 3: `Specification/basic/expressions/typecase.tex`, "Typecase Expressions". 4: `Specification/basic/expressions/literals.tex`, "Literals".
 
-**What is known.** 1: `Functionals.tupleJoin` (`scala_src/typechecker/impls/Functionals.scala:1511`) gives each tuple its defaults and then asks that the tuples have one type. The narrowest default of several numerals stands already, `numeralDefault`: asked for each position over all the leaves, and `joinInto` with the tuple of the answers. `tupleMeeting` above it does this for typed elements. Nested tuples take the same road. A position that holds a numeral in one tuple and a typed value in the other stays as it is: what such names are is a question for the curator (R-1713). Walk's half is out of this rung, since walk checks no static types: it gets a row of its own, with an expected failure in `tests/` that asserts the ZZ64, unless walk's place for the defaults of a join (`Numerals`, `NonPrimitive`) takes it in a few lines. 2: `preDefault` (`:1730`) knows a numeral, a join of numerals and a written tuple, and no join of tuples: `flat` needs the leaves of a join. 3: `Misc.met` (`scala_src/typechecker/impls/Misc.scala:270`) keeps the intersection where the selector holds a union; for two tuple types of one size the meet of the elements, each by `met`, is the same type and has a class. 4: where the checker infers the instance is not traced. Trace it first. If it is not in `preDefault` or beside it, stop there and report the place.
+**What is known.** 1: `Functionals.tupleJoin` (`scala_src/typechecker/impls/Functionals.scala:1511`) gives each tuple its defaults and then asks that the tuples have one type. The narrowest default of several numerals stands already, `numeralDefault`: asked for each position over all the leaves, and `joinInto` with the tuple of the answers. `tupleMeeting` above it does this for typed elements. Nested tuples take the same road. A position that holds a numeral in one tuple and a typed value in the other stays as it is: what such names are is a question for the curator (R-1713). Walk's half is out of this rung, since walk checks no static types: it gets a row of its own, with an expected failure in `tests/` that asserts the ZZ64, unless walk's place for the defaults of a join (`Numerals`, `NonPrimitive`) takes it in a few lines. 2: `preDefault` (`:1730`) knows a numeral, a join of numerals and a written tuple, and no join of tuples: `flat` needs the leaves of a join. 3: `Misc.met` (`scala_src/typechecker/impls/Misc.scala:270`) keeps the intersection where the selector holds a union; for two tuple types of one size the meet of the elements, each by `met`, is the same type and has a class. For this very program `met` of `Shape` and the union of `Ci` and `Sq` would still be their intersection, for which the code generator may have no class: where every member of the selector's union lies below the clause's element, take the clause's element, `Shape` here. If that is not enough, stop the step and report it. 4: where the checker infers the instance is not traced. Trace it first. If it is not in `preDefault` or beside it, stop there and report the place.
 
 **The tests.** The four expected failures become plain tests. New cases, each asserting the types by calls of an overloaded function: three branches with three sizes of numerals; a numeral with a radix point beside a whole one; a nested pair; a `typecase` and a `label` in place of the `if`; `(a, b): (ZZ64, ZZ32) = ...` unchanged; `first(typecase ...)`. What the kept choices read: a program whose two calls differ only in the numerals inside a tuple (F-635 and `KeptChoice.scala`).
 
@@ -627,16 +630,17 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 
 ## 6. Decisions of this record
 
-Each is mine, on the evidence named; none is a question that a decision on record leaves to the curator. The six that they may want to turn round stand in section 1.
+Each is mine, on the evidence named; none is a question that a decision on record leaves to the curator. The seven that they may want to turn round stand in section 1.
 
-1. **One run, not three.** Nothing here builds on another rung of it.
+1. **Two runs, not three.** Nothing in run 1 builds on another rung of it. Run 2 holds what comes as a finished patch of the probe session.
 2. **Rungs by the place of the code, not by the row's area,** so that no two edit one method. So the export check's reading of a setter is X's, and the variance check's is Q's.
 3. **Piece 11 before piece 5,** against the list's order. The probe built it without 5, and its patch applies on the landed tree.
 4. **No rung on which methods a class holds,** though a row there runs a wrong body in silence: section 5.
 5. **R-1699 and R-1737 stay out,** though the specification answers them.
 6. **Step 7's clearing goes now,** the build's own later: the first has lost its reason with the store, the second waits for the check at `run`.
-7. **Three patch rungs at most,** and of the probe session's first four not the plan of a class's methods, which only compares.
-8. **The rungs that build on nothing wait for no patch.** A patch that comes after the launch is the next batch's.
+7. **Three patch rungs, in run 2,** and of the probe session's first four not the plan of a class's methods, which only compares. P waits for the curator's word on one sentence of P-58.
+8. **The rungs that build on nothing wait for no patch.** They are run 1.
+9. **The numerals at one position of the branches' tuples take one default together** (T, step 1). `Specification/basic/inference.tex`, "A Numeral Whose Conversions Tie", speaks of the branches' numerals as a whole. The reading by position follows the text's own rule for a type parameter, which holds together only the numerals that this parameter takes, and it is what walk does in kind. One word of the curator's turns it round.
 
 ## What this rests on
 
