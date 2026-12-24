@@ -33,7 +33,7 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 **7. At the top is a dense memory of the project.** Your example is the memory that the Claude app keeps on you: a few lines that put a new session into the right frame.
 *Met when* a fresh session that reads only this asks the right questions.
 
-**8. From each level, one step leads to the level below,** down to the raw transcript. Every message and every stretch of work has its time and a name that never changes.
+**8. From each level, one step leads to the level below,** down to the raw transcript. The reference is the ID that the transcript itself gives to each record, the coordinator's, yours and the workers'. We make up no numbers of our own. The time stands beside it, to find a place and to sort, but it is no reference, since several records can have the same time.
 
 ## The lenses
 
