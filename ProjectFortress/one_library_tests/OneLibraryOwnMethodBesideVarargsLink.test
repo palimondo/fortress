@@ -1,0 +1,3 @@
+# The program of XXXOneLibraryOwnMethodBesideVarargs links clean, though its object's class fails to load.
+tests=XXXOneLibraryOwnMethodBesideVarargs
+link

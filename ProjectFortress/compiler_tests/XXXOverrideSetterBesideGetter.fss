@@ -1,0 +1,19 @@
+(* An override of a setter at a parameter of type Any overrides the inherited setter and leaves the inherited getter of the same name: a getter and a setter are methods of two kinds, one run by a field access and one by an assignment (basic/traits.tex, section "Method Declarations", modifiers getter and setter). *)
+component XXXOverrideSetterBesideGetter
+export Executable
+
+trait T
+  getter v(): ZZ32 = 8
+  setter v(x: ZZ32): () = ()
+end
+
+object O extends T
+  override setter v(x: Any): () = println("O's setter of v")
+end
+
+run(): () = do
+    assert(O.v, 8, "the inherited getter")
+    println("PASS")
+  end
+
+end

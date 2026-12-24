@@ -1,0 +1,21 @@
+(* An object's own m(x: ZZ32) is a method beside the inherited m(xs: ZZ32...), whose parameter types are others at every number of arguments but one, so the object inherits it, and a call of two arguments runs it (basic/traits.tex, section "Method Declarations"; basic/overloading.tex, section "Applicability for Functionals with Varargs and Keyword Parameters"). *)
+component XXXOneLibraryOwnMethodBesideVarargs
+export Executable
+
+trait T
+  m(xs: ZZ32...): String = "T"
+end
+
+object O extends T
+  m(x: ZZ32): String = "O"
+end
+
+run(): () = do
+    println("REACHED")
+    n: ZZ32 = 3
+    assert(O.m(n), "O", "one argument")
+    assert(O.m(n, n), "T", "two arguments")
+    println("PASS")
+  end
+
+end
