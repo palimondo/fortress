@@ -1,0 +1,33 @@
+(* A client of ExportSettableFieldByMutableField assigns the api's settable fields through the component's setters and reads them through its getters. *)
+component ExportSettableFieldByMutableFieldUse
+import ExportSettableFieldByMutableField.{...}
+export Executable
+
+object Drain extends Sink
+    var seen: ZZ32 = 0
+    setter x(v: ZZ32): () = do seen := v end
+end
+
+run(): () = do
+    assert(O.x, 1, "O.x")
+    O.x := 11
+    assert(O.x, 11, "O.x after O.x := 11")
+    O.y := 12
+    assert(O.y, 12, "O.y after O.y := 12")
+    Kept.x := 13
+    assert(Kept.seen(), 13, "Kept.x after Kept.x := 13")
+    Read.x := 14
+    assert(Read.x, 114, "Read.x after Read.x := 14")
+    Stored.x := 15
+    assert(Stored.x, 5, "Stored.x after Stored.x := 15")
+    assert(Stored.seen(), 15, "what Stored's setter kept")
+    h = mk()
+    h.x := 16
+    assert(h.x, 16, "h.x after h.x := 16")
+    assert(Wrap(h).inner.x, 16, "Wrap(h).inner.x")
+    Drain.x := 17
+    assert(Drain.seen, 17, "Drain.seen after Drain.x := 17")
+    println("PASS")
+  end
+
+end

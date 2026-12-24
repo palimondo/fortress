@@ -987,8 +987,8 @@ object ExportChecker {
   private def equalIntExprs(left: IntExpr, right: IntExpr): Boolean = Formula.nEq(left, right)
 
   /* Returns true if two parameters are same.
-   * The var modifier is not compared, as equalLValue does not compare it on
-   * a field: an object's value parameter is one of its fields, and an API
+   * The var modifier is not compared, as fieldFor does not compare it on a
+   * field: an object's value parameter is one of its fields, and an API
    * cannot write var on it, since the modifiers of a field in an API are
    * ApiFldMods (objects.tex, "Field Declarations"). A function's parameter
    * has no modifiers.
@@ -1197,7 +1197,7 @@ object ExportChecker {
       def handleOne(l: Decl) = {
         val eq = inComp.exists(r => equalMember(l, r) ||
                                     (isAbstractMember(l) && equalAbstractMember(l, r))) ||
-                 fieldByAccessors(l, inComp)
+                 satisfiedField(l, inComp)
         if ( ! eq )
           l match {
             case SVarDecl(_,lhs,_) =>
@@ -1238,19 +1238,23 @@ object ExportChecker {
       case _ => false
     }
 
-  /* Returns true if each name of a field of the API that is not hidden has a
-   * getter in the component, and also a setter where the field is settable or
-   * var: from the spec (source-code.tex, "Export Statements"), "A field
-   * declaration is satisfied by a (possibly implicit) getter and/or setter
-   * declaration, depending on whether the field is declared to be hidden
-   * and/or settable by the exported declaration."
+  /* Returns true if the component's members satisfy a field of the API: each of
+   * its names has the getter and the setter there that the API's field declares
+   * (NodeUtil.declaresGetter, declaresSetter), an explicit one or a field's own.
+   * From the spec (source-code.tex, "Export Statements"), "A field declaration is
+   * satisfied by a (possibly implicit) getter and/or setter declaration, depending
+   * on whether the field is declared to be hidden and/or settable by the exported
+   * declaration."  A hidden field of an object, which declares neither, is
+   * satisfied by a field.
    */
-  private def fieldByAccessors(inAPI: Decl, inComp: List[Decl]): Boolean =
+  private def satisfiedField(inAPI: Decl, inComp: List[Decl]): Boolean =
     inAPI match {
       case SVarDecl(_, lhs, _) =>
-        lhs.nonEmpty && lhs.forall(lv => ! lv.getMods.isHidden &&
-          inComp.exists(isGetterFor(lv, _)) &&
-          ( ! needsSetter(lv) || inComp.exists(isSetterFor(lv, _)) ))
+        lhs.nonEmpty && lhs.forall(lv => (NodeUtil.declaresGetter(lv), NodeUtil.declaresSetter(lv)) match {
+          case (false, false) => inComp.exists(fieldFor(lv, _).isDefined)
+          case (getter, setter) => (! getter || inComp.exists(isGetterFor(lv, _))) &&
+                                   (! setter || inComp.exists(isSetterFor(lv, _)))
+        })
       case _ => false
     }
 
@@ -1260,16 +1264,36 @@ object ExportChecker {
   private def standsForField(inAPI: Decl, inComp: Decl): Boolean =
     inAPI match {
       case SVarDecl(_, lhs, _) =>
-        lhs.exists(lv => ! lv.getMods.isHidden &&
-          (isGetterFor(lv, inComp) || (needsSetter(lv) && isSetterFor(lv, inComp))))
+        lhs.exists(lv => (NodeUtil.declaresGetter(lv) && isGetterFor(lv, inComp)) ||
+                         (NodeUtil.declaresSetter(lv) && isSetterFor(lv, inComp)))
       case _ => false
     }
 
-  private def needsSetter(lv: LValue): Boolean =
-    lv.getMods.isSettable || lv.getMods.isVar
+  /* The field of the component's member, if any, that can stand for the API's:
+   * it has its name and its type, is not private, and declares no getter, and by
+   * the modifier settable no setter, that the API's field does not.  A setter by
+   * var or := alone need not be in the API: from the spec (traits.tex, "Abstract
+   * Field Declarations"), "for an API, the var modifier without settable only
+   * affects implementations".
+   */
+  private def fieldFor(lv: LValue, inComp: Decl): Option[LValue] = {
+    def standsFor(r: LValue) =
+      equalIds(lv.getName, r.getName) && ! r.getMods.isPrivate &&
+      (NodeUtil.declaresGetter(lv) || ! NodeUtil.declaresGetter(r)) &&
+      (NodeUtil.declaresSetter(lv) || ! r.getMods.isSettable) &&
+      ((toOption(lv.getIdType), toOption(r.getIdType)) match {
+        case (Some(tl@SType(_)), Some(tr@SType(_))) => equalTypes(tl, tr)
+        case _ => false
+      })
+    inComp match {
+      case SVarDecl(_, lhs, _) => lhs.find(standsFor)
+      case _ => None
+    }
+  }
 
   /* Returns true if a member is a getter of the field's name and type, with
-   * no static or value parameters and no where clause.
+   * no static or value parameters and no where clause, or a field that
+   * declares one.
    */
   private def isGetterFor(lv: LValue, inComp: Decl): Boolean =
     (lv, inComp) match {
@@ -1279,11 +1303,12 @@ object ExportChecker {
         modsR.remove(Modifiers.Abstract).equals(Modifiers.Getter) &&
         sparamsR.isEmpty && paramsR.isEmpty && throwsR.forall(_.isEmpty) &&
         equalNames(nameL, nameR) && equalTypes(tyL, retTyR)
-      case _ => false
+      case _ => fieldFor(lv, inComp).exists(NodeUtil.declaresGetter(_))
     }
 
   /* Returns true if a member is a setter of the field's name, with no static
-   * parameters, no where clause and one value parameter of the field's type.
+   * parameters, no where clause and one value parameter of the field's type, or
+   * a field that declares one.
    */
   private def isSetterFor(lv: LValue, inComp: Decl): Boolean =
     (lv, inComp) match {
@@ -1299,14 +1324,12 @@ object ExportChecker {
            case _ => false
          }) &&
         equalNames(nameL, nameR) && equalTypes(tyL, tyR)
-      case _ => false
+      case _ => fieldFor(lv, inComp).exists(NodeUtil.declaresSetter(_))
     }
 
-  /* Returns true if two members in traits and objects are same. */
+  /* Returns true if two methods in traits and objects are same. */
   private def equalMember(inAPI: Decl, inComp: Decl): Boolean =
     (inAPI, inComp) match {
-      case (SVarDecl(_, lhsL, _), SVarDecl(_, lhsR, _)) =>
-        equalListLValues(lhsL, lhsR)
       case (SFnDecl(_,headerL,_,_,_), SFnDecl(_,headerR,_,e,_)) =>
 /*        if (e.isEmpty) { 
         	val mods = headerR.getMods().combine(Modifiers.Abstract) 
@@ -1317,28 +1340,6 @@ object ExportChecker {
         else */ equalFnHeaders(headerL, headerR, false)
       case _ => false
     }
-
-  /* Returns true if two lists of LValues are same. */
-  private def equalListLValues(left: List[LValue], right: List[LValue]): Boolean =
-    left.length == right.length &&
-    (left, right).zipped.forall((l,r) => equalLValue(l,r))
-
-  /* Returns true if two LValues are same.
-   * The var modifier is not compared: from the spec (traits.tex,
-   * "Abstract Field Declarations"), "the var modifier without settable
-   * only affects implementations".
-   */
-  private def equalLValue(left: LValue, right: LValue): Boolean =
-    (left, right) match {
-      case (SLValue(_, nameL, modsL, typeL, _),
-            SLValue(_, nameR, modsR, typeR, _)) =>
-        equalIds(nameL, nameR) &&
-        modsL.remove(Modifiers.Var).equals(modsR.remove(Modifiers.Var)) &&
-        ((typeL, typeR) match {
-          case (Some(tl@SType(_)), Some(tr@SType(_))) => equalTypes(tl, tr)
-          case _ => false
-        })
-  }
 
   private def toOptList[T](ol: JavaOption[JavaList[T]]): Option[List[T]] =
     if (ol.isNone) None else Some(toListFromImmutable(ol.unwrap))
