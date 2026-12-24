@@ -89,7 +89,7 @@ R-1459's case, the variable at `()` and R-917's line came after the change, so t
 - `TupleArgumentAtAnyCompiled` and `VoidArgumentAtAnyCompiled` again after their last edit: 'OK (4 tests)'.
 - `PairCallAtAnyCompiled` after its last edit, which added the object's value parameter: 'OK (3 tests)'.
 - The five programs under walk: `PASS`, and `(3,4)`, `(5,6)`, `(7,8)`.
-- 28 small programs of mine gave the same lines compiled against the one library as under walk: setters, local functions, function expressions, generic functions and methods at `[\Any\]`, a trait at `Any`, operators, subscripts, varargs, assumptions, `Index`, blocks and branches as arguments, throws, tasks at one and four threads. The exceptions are the defects below, R-1310, a `try` as an operand (R-526) and a native binding, which walk does not take.
+- 29 small programs of mine ran on both paths, compiled against the one library, and gave the same lines: setters, local functions, function expressions, generic functions and methods at `[\Any\]`, a trait at `Any`, operators, subscripts, varargs, assumptions, `Index`, blocks and branches as arguments, throws, tasks at one and four threads. The exceptions are the defects below, R-1310, a `try` as an operand (R-526) and a native binding, which walk does not take.
 
 The three expected failures beside this change stay so in those runs: R-1055, R-1056 and R-1310.
 
