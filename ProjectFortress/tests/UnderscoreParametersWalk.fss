@@ -1,0 +1,21 @@
+component UnderscoreParametersWalk
+export Executable
+
+(* The name _ declares nothing, so it can stand for several parameters of one declaration, and a type parameter and a value parameter can have one name, since they are declared in two namespaces (basic/declarations.tex, section "Namespaces"). *)
+
+last(_: ZZ32, _: ZZ32, x: ZZ32): ZZ32 = x
+
+object O
+  first(x: ZZ32, _: ZZ32, _: ZZ32): ZZ32 = x
+end
+
+typeAndValue[\X extends Object\](X: ZZ32): ZZ32 = X
+
+run(): () = do
+  assert(last(1, 2, 3), 3, "a function with two parameters named _")
+  assert(O.first(4, 5, 6), 4, "a method with two parameters named _")
+  assert((fn (_: ZZ32, _: ZZ32): ZZ32 => 7)(1, 2), 7, "a function expression with two parameters named _")
+  assert(typeAndValue[\ZZ32\](8), 8, "a type parameter and a value parameter of one name")
+end
+
+end

@@ -155,7 +155,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val old_env = env
         extendWithVars(extractStaticExprVars(sparams))
         val extendsClause = walk(extendsC).asInstanceOf[List[TraitTypeWhere]]
-        val params = extractParamNames(old_params)
+        val params = paramFields(old_params)
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
         val inheritedMs = inheritedMethods(extendsClause)
@@ -248,7 +248,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val old_env = env
         extendWithVars(extractStaticExprVars(sparams))
         val extendsClause = walk(extendsC).asInstanceOf[List[TraitTypeWhere]]
-        val params = extractParamNames(old_params)
+        val params = paramFields(old_params)
         // Include trait declarations and inherited methods
         val (vars, gettersAndSetters, fns) = partitionDecls(decls, params)
         val inheritedMs = inheritedMethods(extendsClause)
@@ -300,6 +300,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val old_env = env
         val param_names = extractParamNames(params)
         checkForValidParams(param_names)
+        checkForDoubles("Variable", valueStaticVars(sparams) ::: param_names)
         extendWithVars(extractStaticExprVars(sparams) ++ param_names)
         // No need to recur on the name, as we will not modify it and we have already checked
         // for shadowing in forObjectDecl. Also, if this FnDecl is a getter, we allow it
@@ -373,7 +374,8 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val old_env = env
         val param_names = extractParamNames(params)
         checkForValidParams(param_names)
-        extendWithVars(param_names)
+        checkForDoubles("Variable", param_names)
+        extendWithVars(param_names.toSet)
         val result = SFnExpr(info, SFnHeader(sparams, mods, name, where, throwsC,
                                              walk(contract).asInstanceOf[Option[Contract]],
                                              walk(params).asInstanceOf[List[Param]],
@@ -843,7 +845,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       case _ =>
     }
 
-  private def checkForValidParams(params: Set[Id]) =
+  private def checkForValidParams(params: List[Id]) =
     for (param <- params; if param.getText.equals("outcome"))
       error("Parameters must not be named `outcome'", param)
 
@@ -872,25 +874,22 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
     }
   }
 
-  private def checkForShadowingVars(vars: Set[Id]) = {
-    // First check that vars do not shadow other declarations in scope
+  /** Check that vars do not shadow other declarations in scope. */
+  private def checkForShadowingVars(vars: Set[Id]) =
     for (v <- vars) { checkForShadowingVar(v) }
-    // Now check that these vars do not conflict.
-    // We could speed up asymptotic complexity by sorting first.
-    // But vars is expected to be relatively small,
-    // so the overhead of sorting probably isn't worth it.
-    // A single var has nothing to conflict with.
-    if (vars.size > 1) {
-      val _vars = vars.toArray
-      for {i <- 0 until vars.size - 2
-           j <- i + 1 until vars.size -1} {
-        if (_vars(i).equals(_vars(j)) && !NU.isUnderscore(_vars(i)))
-          error("Variable " + _vars(i) + " is already declared at " +
-                NU.getSpan(_vars(j).asInstanceOf[Id]),
-                _vars(i).asInstanceOf[Id])
-      }
-    }
-  }
+
+  /**
+   * Check that the names that one list declares do not conflict: a name that an earlier one
+   * of the list declares is refused. The name _ declares nothing, and a second self has its
+   * own error (SFnDecl).
+   * We could speed up asymptotic complexity by sorting first.
+   * But the list is expected to be relatively small,
+   * so the overhead of sorting probably isn't worth it.
+   */
+  private def checkForDoubles(what: String, names: List[Id]) =
+    for ((name, i) <- names.zipWithIndex; if !NU.isUnderscore(name) && name.getText != "self";
+         first <- names.take(i).find(_.getText == name.getText))
+      error(what + " " + name + " is already declared at " + NU.getSpan(first) + ".", name)
 
   /**
    * Check that the type corresponding to the give Id does not shadow any types
@@ -933,21 +932,22 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
     result
   }
 
-  /**
-   * Convenience method that unwraps its argument and passes it
-   * to the overloaded definition of extractParamNames on lists.
-   */
-  private def extractParamNames(params: Option[List[Param]]): Set[Id] =
-    if (params.isDefined) extractParamNames(params.unwrap) else Set[Id]()
+  /** Those of the static variables that are declared in the value namespace too, all but
+   *  the type parameters (declarations.tex, "Namespaces"). */
+  private def valueStaticVars(sparams: List[StaticParam]): List[Id] =
+    extractStaticExprVars(sparams.filter(!NU.isTypeParam(_))).toList
+
+  /** The names of a trait's or object's value parameters, each the name of a field. */
+  private def paramFields(params: Option[List[Param]]): Set[Id] = {
+    val names = extractParamNames(params.getOrElse(Nil))
+    checkForDoubles("Field", names)
+    names.toSet
+  }
 
   /**
    * Returns a list of Ids of the given list of Params.
    */
-  private def extractParamNames(params: List[Param]): Set[Id] = {
-    var result = Set[Id]()
-    for (param <- params) { result = result + param.getName }
-    result
-  }
+  private def extractParamNames(params: List[Param]): List[Id] = params.map(_.getName)
 
   private def extractDefinedVarNames(lvalues: List[LValue]): Set[Id] =
     extractDefinedVarNames(lvalues, Set[Id]())
@@ -1006,6 +1006,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                  {(pair, gen) => (pair, gen) match {
                    case ((old_gens, bindings),
                          SGeneratorClause(info, bind, init)) =>
+                     checkForDoubles("Variable", bind)
                      val old_env = env
                      // given the bindings thus far, rebuild the current
                      // GeneratorClause with the new bindings
