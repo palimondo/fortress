@@ -124,7 +124,7 @@ and keeps no answer that holds a fresh name. My repair adds a bound check of typ
 ## 6. The questions of the role
 
 - **Did the test come first?** Yes. The worker's transcript has the line `Expected failure:` before the red runs (calls 9hB57K at 21:39 UTC and xHLxdC at 21:42), the build after its repair at 21:48 (Z57hgL) and the green runs from 21:53 (aeLpt7). An earlier form of `FoldedConstantsOfTwoForms` failed at another assertion than its line said; the report gives the cause, and it was run again red.
-- **Does each test say what the specification says?** `literals.tex:340-345` settles `0.25 - 0.75` at `QQ`, and that the folded quotient `1.0/3.0` should convert there too, which main refuses: the row NEW-D-1 is right, and its two `XXX` tests assert the text's answer.
+- **Does each test say what the specification says?** `literals.tex:340-345` settles `0.25 - 0.75` at `QQ`, and that the folded quotient `1.0/3.0` should convert there too, which main refuses: the row R-1699 is right, and its two `XXX` tests assert the text's answer.
   `inference.tex`, "The expected type", gives `meet(same[\3\](s), pair(s), b)`.
 - **Is it complete?** After my repair I know no other call whose verdict changes, and one kind of message (section 3).
 - **Has a loud failure become quiet?** It had, in part: section 2.

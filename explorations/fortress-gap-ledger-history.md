@@ -24221,3 +24221,21 @@ note added
 rewritten
 
 | 320 | an api implemented by a component of another name does not link: a reference to its exported variable or function resolves to a class named after the api, which no component emits | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification-1.0-frozen/basic/components/overview.tex:33-35`, "Overview"; `Specification/basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportVarRungXLinked.test` | ours | Fixed half: mutability crosses the api (`Operators.scala:467`, `CodeGen.forVarRef`), fixed 4e4b80253, test `ExportVarRungX`. Open: `packageAndClassName` is the component's (`CodeGen.java:397`); `functionalRefToPackageClassAndMethod` (`:4055-4115`) and `NamingCzar.jvmClassForToplevelDecl` (`NamingCzar.java:1699-1702`) resolve to the api's; `Linker.whoIsImplementingMyAPI` returns the api's own name (`linker/Linker.java:72-76`), so `fortress link` and walk, through `GraphRepository.java:347`, refuse, 'Could not find an implementation for API'; files compiled one by one die `NoClassDefFoundError: P8Api$shared`. Workaround: name the api after its component. full text: history, R-320 |
+
+### Row 883
+
+rewritten
+
+| 883 | on the compiled path, a component whose text names a `nativeHelpers` helper is parsed whole four times for one compile, each time with its pre-parse, where a component without one is parsed whole once | NEGATIVE-VERIFIED | design limit (parser) | silent | none | climb batch 25 rung U | For such a file `Parser.importCollector` parses the whole component, its `builtinPrimitive` bodies rewritten (`compiler/Parser.java:157-159`, at c124c6b65); `GraphRepository.readCUFor` calls it, twice in one compile (`repository/GraphRepository.java:1025`), and `macroParse` calls it again (`compiler/Parser.java:117`) and then parses the file (`compiler/Parser.java:132`). An instrumented copy of `Parser` printing each `parseCU` and `preParser` call, `fortress compile` of a new component with one binding: 4 full parses and 4 pre-parses; of one without: 1 full parse, 1 pre-parse and 3 import-only parses. A cost, not a wrong answer: no program observes it. |
+
+### Row 1225
+
+rewritten
+
+| 1225 | no class builds a compound component of the components chapter on either path: `fortress link` takes one component and rewrites api names to component names in its jar (`linker/Linker.java:213-269`); it makes no new named component | NEGATIVE-VERIFIED | implementation gap (tools) | `Specification-1.0-frozen/basic/components/basic.tex:89`, "Basic Fortress Operations" | none | fortresses intent note | siblings: R-320, R-1033. The preface lists 'components linking' as not yet supported (`Specification-1.0-frozen/fortress/preamble.tex:95`). `Fortress.Components` is in no library. Detail: `explorations/reviews/fortresses-intent-2026-11-16.md`. The team's scripts of January 2012 build one, `bin/comp/flink`: with the three small changes of `explorations/reviews/repository-harvest-2026-12-23/evidence/component-system.patch` they run (`component-system.txt` beside it). A compound component that `fortress compile` reads becomes an empty class (R-1683). That study's 3.5 and 3.6. |
+
+### Row 1242
+
+rewritten
+
+| 1242 | the library order's five `fortress compile` commands can each report exit 0 and leave the bytecode cache with no jar, though the analysis caches fill, so a compiled run that follows finds no library | CONTESTED | implementation gap (tools) | silent | none | the boxing probe | siblings: R-757. Seen once, on 2026-09-15; no later run of it is recorded; the cause is not known. After `rm -rf default_repository/caches/*_cache default_repository/caches/logs`, the five compiles of `AnyType`, `CompilerBuiltin`, `CompilerLibrary`, `CompilerAlgebra` and `CompilerSystem` reported `exit=0`, and `bytecode_cache/` stayed empty (`explorations/perf-probes/boxing/REPORT.md`, section 1; `libcompile.out`). R-757 may share the cause; no source shows that. Workaround: run the same commands again, one at a time, and check the five jars before a compiled run (the `fortress-repo` skill's `build-and-caches.md`, "The library order"). |

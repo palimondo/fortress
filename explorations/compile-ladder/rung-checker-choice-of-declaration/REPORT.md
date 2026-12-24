@@ -199,7 +199,7 @@ place (the probe's 8.8). No code reads either: `NodeUtil.isParenthesized` takes 
 - Defects of the patches: the two of section 3 and the skeptic's (section 1), all repaired. None was on `main`, so no ledger row.
 - **A defect of `main`, on both paths, not repaired:** a folded quotient with a radix point is refused at `QQ`. `q: QQ = 1.0/3.0` gives 'Right-hand side has type RR64,
   but declared type is QQ.', and under walk 'RHS expression type RR64 is not assignable to LHS type QQ', while `1.0/4.0`, which the fold writes as one numeral, converts to `1/4`.
-  `literals.tex:340-345` settles it. Recorded as the row `NEW-D-1` with two gated expected failures, `one_library_tests/XXXFoldedRadixQuotientAtQQ` and
+  `literals.tex:340-345` settles it. Recorded as the row R-1699 with two gated expected failures, `one_library_tests/XXXFoldedRadixQuotientAtQQ` and
   `tests/XXXFoldedRadixQuotientAtQQWalk`. With `1.0/4.0` in its place the first is red, as it has to be. I did not repair it: this rung keeps every verdict.
 - Sentences of the specification that the change makes false: none. No accepted program changes, and of the messages only a second one for a fault that is
   still reported inside its place (`SKEPTIC.md`, section 3).
