@@ -2702,7 +2702,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * covers, so that a handler inside an arm comes first.
      */
     private void joinForkedArms(Label groupStart, String[] tasks, int[] taskVars,
-                                boolean[] inLine, int[] gammaHigh, int[] gammaLow) {
+                                int[] gammaHigh, int[] gammaLow) {
         final int n = tasks.length;
         Label groupEnd = new Label();
         Label handler = new Label();
@@ -2745,10 +2745,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
         // Most recently created first.
         for (int i = 1; i < n; i++) {
-            if (inLine[i]) {
-                mv.disposeCompilerLocal(gammaLow[i]);
-                mv.disposeCompilerLocal(gammaHigh[i]);
-            }
+            mv.disposeCompilerLocal(gammaLow[i]);
+            mv.disposeCompilerLocal(gammaHigh[i]);
             mv.disposeCompilerLocal(taskVars[i]);
         }
     }
@@ -2792,27 +2790,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /*
-     * Whether an arm can run in line at its join (runArmInLine): where it holds no construct
-     * whose handler goes on with the operand stack that the handler clears, a try, a label
-     * block or an atomic block or expression (ledger R-322), since the results of the arms
-     * before it can be on the stack there.  Its task class is made all the same.
-     */
-    private static boolean mayRunInLine(Expr arm) {
-        final boolean[] handler = { false };
-        arm.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
-            @Override public void forTry(Try x) { handler[0] = true; }
-            @Override public void forLabel(com.sun.fortress.nodes.Label x) { handler[0] = true; }
-            @Override public void forAtomicExpr(com.sun.fortress.nodes.AtomicExpr x) { handler[0] = true; }
-            @Override public void forTryAtomicExpr(com.sun.fortress.nodes.TryAtomicExpr x) { handler[0] = true; }
-            @Override public void forBlock(Block x) {
-                if (x.isAtomicBlock()) handler[0] = true;
-                else super.forBlock(x);
-            }
-        });
-        return !handler[0];
-    }
-
-    /*
      * The one evaluator of expressions that stand beside each other: the arguments or the
      * operands of a call, a tuple's elements, the first values of the variables or the fields
      * that one declaration binds, the arms of a parallel do.  Each value is left as the type
@@ -2850,7 +2827,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String [] tasks = new String[n];
         String [] results = new String[n];
         int [] taskVars = new int[n];
-        boolean [] inLine = new boolean[n];
         int [] gammaHigh = new int[n];
         int [] gammaLow = new int[n];
 
@@ -2884,37 +2860,34 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             /* Where forkIfProfitable would not fork the arm, no task is made: the arm runs
                in line at its join (runArmInLine), as joinOrRun would run it, with the
                pedigree's value that the task's constructor would have taken here. */
-            inLine[i] = mayRunInLine(arg);
             Label made = new Label();
-            if (inLine[i]) {
-                gammaHigh[i] = mv.createCompilerLocal("armInLine$gammaHigh", "I");
-                gammaLow[i] = mv.createCompilerLocal("armInLine$gammaLow", "I");
-                Label make = new Label();
-                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "armInLine", "()Z");
-                mv.visitJumpInsn(IFEQ, make);
-                mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "childGamma", "()J");
-                mv.visitInsn(DUP2);
-                mv.visitInsn(L2I);
-                mv.visitVarInsn(ISTORE, gammaLow[i]);
-                mv.visitIntInsn(BIPUSH, 32);
-                mv.visitInsn(LUSHR);
-                mv.visitInsn(L2I);
-                mv.visitVarInsn(ISTORE, gammaHigh[i]);
-                mv.visitInsn(ACONST_NULL);
-                mv.visitVarInsn(ASTORE, taskVar);
-                mv.visitJumpInsn(GOTO, made);
-                mv.visitLabel(make);
-                mv.visitInsn(ICONST_0);           // a made task's arm reads neither
-                mv.visitVarInsn(ISTORE, gammaLow[i]);
-                mv.visitInsn(ICONST_0);
-                mv.visitVarInsn(ISTORE, gammaHigh[i]);
-            }
+            gammaHigh[i] = mv.createCompilerLocal("armInLine$gammaHigh", "I");
+            gammaLow[i] = mv.createCompilerLocal("armInLine$gammaLow", "I");
+            Label make = new Label();
+            mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "armInLine", "()Z");
+            mv.visitJumpInsn(IFEQ, make);
+            mv.visitMethodInsn(INVOKESTATIC, NamingCzar.fortressBaseTask, "childGamma", "()J");
+            mv.visitInsn(DUP2);
+            mv.visitInsn(L2I);
+            mv.visitVarInsn(ISTORE, gammaLow[i]);
+            mv.visitIntInsn(BIPUSH, 32);
+            mv.visitInsn(LUSHR);
+            mv.visitInsn(L2I);
+            mv.visitVarInsn(ISTORE, gammaHigh[i]);
+            mv.visitInsn(ACONST_NULL);
+            mv.visitVarInsn(ASTORE, taskVar);
+            mv.visitJumpInsn(GOTO, made);
+            mv.visitLabel(make);
+            mv.visitInsn(ICONST_0);           // a made task's arm reads neither
+            mv.visitVarInsn(ISTORE, gammaLow[i]);
+            mv.visitInsn(ICONST_0);
+            mv.visitVarInsn(ISTORE, gammaHigh[i]);
             constructWithFreeVars(task, freeVars, init);
 
             mv.visitInsn(DUP);
             mv.visitVarInsn(ASTORE, taskVar);
             mv.visitMethodInsn(INVOKEVIRTUAL, task, "forkIfProfitable", "()V");
-            if (inLine[i]) mv.visitLabel(made);
+            mv.visitLabel(made);
         }
 
         // The group's code: arg 0 and the joins.  Where it completes
@@ -2931,25 +2904,21 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             Label inLineArm = new Label();
             Label joined = new Label();
             mv.visitVarInsn(ALOAD, taskVar);
-            if (inLine[i]) {
-                mv.visitInsn(DUP);
-                mv.visitJumpInsn(IFNULL, inLineArm);
-            }
+            mv.visitInsn(DUP);
+            mv.visitJumpInsn(IFNULL, inLineArm);
             mv.visitInsn(DUP);
             String task = tasks[i];
             mv.visitMethodInsn(INVOKEVIRTUAL, task, "joinOrRun", "()V");
             mv.visitFieldInsn(GETFIELD, task, "result", results[i]);
-            if (inLine[i]) {
-                mv.visitJumpInsn(GOTO, joined);
-                mv.visitLabel(inLineArm);
-                mv.visitInsn(POP);
-                runArmInLine(exprs.get(i), taken.get(i), gammaHigh[i], gammaLow[i], task);
-                mv.visitLabel(joined);
-            }
+            mv.visitJumpInsn(GOTO, joined);
+            mv.visitLabel(inLineArm);
+            mv.visitInsn(POP);
+            runArmInLine(exprs.get(i), taken.get(i), gammaHigh[i], gammaLow[i], task);
+            mv.visitLabel(joined);
             handOver(i, Left.at(taken.get(i)), then);
         }
 
-        joinForkedArms(groupStart, tasks, taskVars, inLine, gammaHigh, gammaLow);
+        joinForkedArms(groupStart, tasks, taskVars, gammaHigh, gammaLow);
     }
 
     /*
