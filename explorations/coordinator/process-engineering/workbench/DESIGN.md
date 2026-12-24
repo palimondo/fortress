@@ -164,7 +164,7 @@ Each comes from a study.
 - Give a form with one line for each item, and "?" where the text does not show it (`text-spirals-2026-12-23/evidence/FORM.md`).
 - Let the reader describe, and name no kind. The kinds are formed from all the descriptions, and other workers sort.
 - Take nothing that the coordinator says about its own conduct as evidence.
-- Quote nothing of health, home or other people.
+- Quote nothing of health, home or others.
 
 **Tune before the long run (W-21)**
 - Have one stretch read with care, and write down what is really there: the key. The test of three readers had 19 real problems; they found 17, 11 and 8.
