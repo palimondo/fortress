@@ -185,7 +185,7 @@ class Form:
                 if name not in I.LINKS or name == 'retracts' and acts[0] != 'retract' or name != 'to' and to in ('-', ''):
                     why = 'behind the passage stands one of: %s, the last only with "retract"' % ', '.join(I.LINKS)
                     continue
-                t, bad = R.tied(share, dict(row=r, at=at, kinds=['x']), 'opens' if to in ('-', '') else 'takes up', to, passage)
+                t, bad = R.tied(share, dict(row=r, at=at, kinds=['x'], subject=subject), 'opens' if to in ('-', '') else 'takes up', to, passage)
                 why = bad.replace(', or with "opens" empty', ' or "-"') or why
                 if t:
                     out['moved'] = out['moved'] or t.pop('moved', '')
