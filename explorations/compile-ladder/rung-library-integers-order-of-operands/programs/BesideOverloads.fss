@@ -1,0 +1,38 @@
+component BesideOverloads
+export Executable
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; ZZ => "zz"; QQ => "qq"; RR64 => "rr64"; RR32 => "rr32"; NN32 => "nn32"; else => "other" end
+pa(a: Number, b: Number): String = "num " kind(b)
+pa(a: ZZ64, b: QQ): String = "qq " kind(b)
+pb[\T\](a: T, b: T): String = "gen " kind(b)
+pb(a: ZZ64, b: ZZ32): String = "plain " kind(b)
+pc(a: Any, b: Any): String = "any " kind(b)
+pc(a: ZZ64, b: Number): String = "zz64 num " kind(b)
+pc(a: Number, b: NN32): String = "num nn32"
+pc(a: ZZ64, b: NN32): String = "zz64 nn32"
+pd(a: Any, b: Any): String = "any " kind(b)
+pd(a: ZZ32, b: ZZ64): String = "zz32 zz64"
+pe(a: Any, b: Any): String = "any " kind(b)
+pe(a: Any, b: Number): String = "any num " kind(b)
+pf[\T extends Number\](a: T, b: T): String = "num " kind(b)
+pf(a: Any, b: Any): String = "any " kind(b)
+trait Vv
+  opr UPLUS(self, other: Any): String = "vv " kind(other)
+  mm(self, a: Any, b: Any): String = "mm any " kind(b)
+  mm(self, a: ZZ64, b: ZZ32): String = "mm zz64 zz32"
+  dd(a: Any, b: Any): String = "dd any " kind(b)
+  dd(a: ZZ64, b: ZZ32): String = "dd zz64 zz32"
+end
+object Oo extends Vv end
+run(): () = do
+  n: ZZ64 = 7; i: ZZ32 = 7; x: RR64 = 1.5
+  println("pa " pa(n, 7) ", " pa(n, 0.5) ", " pa(i, 7) ", " pa(x, 7))
+  println("pb " pb(n, 7) ", " pb(x, 7) ", " pb(n, 7.5) ", " pb(i, 7))
+  println("pc " pc(n, 7) ", " pc(x, 7) ", " pc(i, 7) ", " pc(n, -7) ", " pc("s", 7))
+  println("pd " pd(n, 7) ", " pd(i, 7) ", " pd(7, n) ", " pd(7, 7))
+  println("pe " pe(n, 7) ", " pe(7, x) ", " pe("s", 7))
+  println("pf " pf(n, 7) ", " pf(x, 7) ", " pf("s", 7) ", " pf(n, 7.5))
+  println("mm " mm(Oo, n, 7) ", " mm(Oo, x, 7) ", " mm(Oo, 7, n))
+  println("dd " Oo.dd(n, 7) ", " Oo.dd(x, 7) ", " Oo.dd(7, n))
+  println("up " (Oo UPLUS 7))
+end
+end

@@ -1,0 +1,21 @@
+component BesideFunctionValue
+export Executable
+kind(x: Any): String = typecase x of ZZ32 => "zz32"; ZZ64 => "zz64"; ZZ => "zz"; RR64 => "rr64"; RR32 => "rr32"; else => "other" end
+two(a: Any, b: Any): String = kind(a) " " kind(b)
+parted[\A, B\](a: A, b: B): String = kind(a) " " kind(b)
+many(xs: Any...): String = kind(xs[0]) " " kind(xs[1])
+app(f: (Any, Any) -> String, n: ZZ64): String = f(n, 7)
+app2(f: (ZZ64, ZZ32) -> String, n: ZZ64): String = f(n, 7)
+app3(f: (ZZ64, Any) -> String, n: ZZ64): String = f(n, 7)
+run(): () = do
+  n: ZZ64 = 7
+  i: ZZ32 = 7
+  println("app two   " app(two, n))
+  println("app fn    " app(fn (a: Any, b: Any): String => kind(a) " " kind(b), n))
+  println("app parted" app(parted[\Any, Any\], n))
+  println("app2 two  " app2(two, n))
+  println("app3 two  " app3(two, n))
+  g: (Any, Any) -> String = parted[\Any, Any\]
+  println("g         " g(n, 7))
+end
+end
