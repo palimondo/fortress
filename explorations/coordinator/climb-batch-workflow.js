@@ -1711,9 +1711,10 @@ function clearBy(decision, lines) {
   return []
 }
 // The rounds. A red gate goes to its judge, who clears the lines that are no fault, and the rest is repaired; then what the
-// repair can change runs again, and if that is red the next round begins. So nothing that is broken lands, and no batch stops because a repair was already spent: climb batch 44b's did, on a line that the first gate had shown and
-// that no judge had been asked about. Only a judge's stop or drop ends the rounds, or the last of GATE_ROUNDS, which is there
-// for a repair that goes round in circles.
+// repair can change runs again, and if that is red the next round begins. So nothing that is broken lands, and no batch
+// stops because a repair was already spent: climb batch 44b's did, on a line that the first gate had shown and that no judge
+// had been asked about. Only a judge's stop or drop ends the rounds, or the last of GATE_ROUNDS, which is there for a repair
+// that goes round in circles.
 const GATE_ROUNDS = 8
 const treeRepairs = {}   // each repair on the merged tree that ran, by what sent it, in their order
 if (report.repairReview) treeRepairs.review = report.repairReview
