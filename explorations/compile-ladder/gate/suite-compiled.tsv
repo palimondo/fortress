@@ -110,6 +110,7 @@ tests/ExportTypeAliasMissing.fss	one
 tests/ExtendsClauseSizeArithWalk.fss	one
 tests/ExtendsGenericAtAnyWalk.fss	one
 tests/FieldInitializerLaterFieldRefusedWalk.fss	one
+tests/FileWriteStreamParallelWalk.fss	one
 tests/FinallyOnEscapeWalk.fss	one
 tests/FixedWidthOverflowRungB.fss	one
 tests/FlatStringSplit.fss	one
@@ -220,6 +221,7 @@ tests/NativeHelperFamilyZZ32Walk.fss	one
 tests/NativeHelperFloatCarriedWalk.fss	one
 tests/NativeHelperFloatMixedWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
+tests/NativeHelperReaderWalk.fss	one
 tests/NativeHelperShiftPowerWalk.fss	one
 tests/NativeHelperStringRopeWalk.fss	one
 tests/NativeStringsReadyAtLoadWalk.fss	one
@@ -274,6 +276,8 @@ tests/OprParamOverloadRefused.fss	one
 tests/OprParamTraitImportedWalk.fss	one
 tests/OprReturnSizeArithWalk.fss	one
 tests/OverloadConstructor1.fss	one
+tests/OverloadConstructor2.fss	one
+tests/OverloadConstructor3.fss	one
 tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss	one
 tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	one
@@ -529,6 +533,7 @@ tests/precedence.fss	one
 tests/primeCharacter.fss	one
 tests/printTests.fss	one
 tests/rangeOperators.fss	one
+tests/realArith.fss	one
 tests/restTest.fss	one
 tests/restTest2.fss	one
 tests/restTest2a.fss	one
