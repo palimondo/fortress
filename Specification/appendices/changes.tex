@@ -7462,6 +7462,9 @@ Departure: where the numerals at one position of the tuples have unlike
 defaults, as in \EXP{(1, 2)} and \EXP{(3000000000, 4)}, the compiled type
 checker refuses to bind two variables to the expression, and the interpreter
 gives each tuple its own numerals' defaults (row~NEW-A-1).
+It refuses too where the name of a \KWD{typecase} clause, whose type is an
+intersection, is an element of such a tuple, since the compiled path has no
+tuple of an intersection type (row~559).
 The text does not speak of a numeral beside a result that is no numeral: beside
 a \EXP{\mathbb{Z}64} value the compiled type checker converts it into
 \EXP{\mathbb{Z}64}, and the interpreter gives it its own default (row~1317).

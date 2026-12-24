@@ -1,0 +1,23 @@
+(* Two names can be bound to a typecase whose results are tuples, one of them with the name of a clause at a trait above the selector's type: the name has the selector's type (typecase.tex, section "Typecase Expressions"; types-vals-vars.tex, "Intersection and Union Types"). *)
+component XXXTypecaseNameAboveTupleBranches
+export Executable
+
+trait Shape end
+object Sq extends Shape end
+
+corners(s: Sq): ZZ32 = 4
+
+more(s: Sq): ZZ32 = do
+    (q, n) = typecase s of
+        m: Shape => (m, 5)
+        else => (s, 6)
+      end
+    corners(q) + n
+  end
+
+run(): () = do
+    assert(more(Sq), 9, "a clause's name at a trait above the selector's object type, beside the selector")
+    println("PASS")
+end
+
+end

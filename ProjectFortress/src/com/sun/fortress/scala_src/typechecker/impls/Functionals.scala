@@ -1504,18 +1504,33 @@ trait Functionals { self: STypeChecker with Common =>
    * defaults: numerals of different values have different types, so the
    * branches meet at one type only once their numerals take their defaults.
    * A result of type Bottom, an exit or a throw, gives no value. None where
-   * the results are then not of one type.
+   * the results are then not of one type, or of one that holds an
+   * intersection, as the name of a typecase clause beside the selector's type
+   * has: the run time has no class for a tuple of it.
    */
   private def tupleJoin(e: Expr): Option[Expr] = {
     val leaves = resultLeaves(e).filter(l => !getType(l).exists(_.isInstanceOf[BottomType]))
     if (!leaves.exists(_.isInstanceOf[TupleExpr])) return None
     val defaults = leaves.map(defaultNumeral)
     val types = defaults.map(getType(_).getOrElse(return None))
-    if (defaults.zip(leaves).forall { case (d, l) => d eq l } || !types.forall(sameType(_, types.head))) None
+    if (defaults.zip(leaves).forall { case (d, l) => d eq l } || !types.forall(sameType(_, types.head)) ||
+        types.exists(holdsIntersection)) None
     else joinInto(e, types.head)
   }
 
   private def sameType(s: Type, t: Type): Boolean = isSubtype(s, t) && isSubtype(t, s)
+
+  private def holdsIntersection(t: Type): Boolean = {
+    var found = false
+    object finder extends Walker {
+      override def walk(node: Any): Any = node match {
+        case _: IntersectionType => found = true; node
+        case _ => super.walk(node)
+      }
+    }
+    finder(t)
+    found
+  }
 
   def numeralJoinInto(e: Expr, t: Type): Option[Expr] =
     if (NumeralConversion.isNumeral(e) || !numeralResult(e)) None else joinInto(e, t)
