@@ -76,7 +76,7 @@ final class ClassPlanComparison {
             boolean isTrait = decl instanceof TraitDecl;
             String code = NamingCzar.jvmTypeDesc(type, api, Flatten.Role.INTERFACE) + (isTrait ? NamingCzar.springBoard : "");
             ClassPlan plan = new ClassPlan(type, isTrait, STypesUtil.analyzerInside(decl.getHeader(), outside), api, code);
-            if (isTrait) show(b, "interface", plan.interfaceEntries(exported));
+            if (isTrait) show(b, "interface", plan.interfaceEntries(exported, NodeUtil.getExtendsClause(decl), outside));
             show(b, isTrait ? "class" : "object", plan.classEntries(ClassPlan.ofFirstSupertrait(NodeUtil.getExtendsClause(decl), outside, api)));
             for (String clash : plan.clashes) b.append("  CLASH ").append(clash).append('\n');
         } catch (RuntimeException e) {
@@ -98,10 +98,17 @@ final class ClassPlanComparison {
         TraitType type = STypesUtil.declToTraitType(decl);
         String code = isTrait ? cnb.className + NamingCzar.springBoard : cnb.className;
         ClassPlan plan = new ClassPlan(type, isTrait, inside, api, code);
-        if (isTrait) against("interface", plan, plan.interfaceEntries(exported), cnb.fileName);
+        if (isTrait) {
+            Map<String, ClassPlan.Entry> known = plan.interfaceEntries(exported, NodeUtil.getExtendsClause(decl), outside);
+            Map<String, ClassPlan.Entry> unexported = ClassPlan.takeUnexported(known);
+            against("interface", plan, known, null, cnb.fileName);
+            /* What such a method calls can stand in the like interface of a supertrait, compared there. */
+            if (!unexported.isEmpty())
+                against("unexported", plan, unexported, plan.classEntries(null), cnb.fileName + NamingCzar.unexportedMethods);
+        }
         ClassPlan first = payload != null ? null
             : ClassPlan.ofFirstSupertrait(NodeUtil.getExtendsClause(decl), outside, api);
-        against(isTrait ? "class" : "object", plan, plan.classEntries(first), isTrait ? cnb.fileName + NamingCzar.springBoard : cnb.fileName);
+        against(isTrait ? "class" : "object", plan, plan.classEntries(first), null, isTrait ? cnb.fileName + NamingCzar.springBoard : cnb.fileName);
         if (isTrait)
             for (Map.Entry<ClassPlan.Member, ClassPlan.Member> h : plan.hiddenBesideKnown(exported).entrySet()) {
                 differences++;
@@ -116,9 +123,14 @@ final class ClassPlanComparison {
     private Map<String, MethodNode> written;
     private String writtenName;
     private ClassPlan thePlan;
-    private Map<String, ClassPlan.Entry> planned;
+    private Map<String, ClassPlan.Entry> planned, reached;
 
-    private void against(String what, ClassPlan plan, Map<String, ClassPlan.Entry> entries, String file) {
+    private static String mangledKey(ClassPlan.Entry e) {
+        return Naming.mangleMemberName(e.name) + Naming.mangleMethodSignature(e.desc);
+    }
+
+    /** Compares the class file with the entries of plan; elsewhere, or null, has those that the class can reach in another class. */
+    private void against(String what, ClassPlan plan, Map<String, ClassPlan.Entry> entries, Map<String, ClassPlan.Entry> elsewhere, String file) {
         byte[] bytes = ManglingClassWriter.classFile(Naming.mangleFortressIdentifier(file), "class");
         if (bytes == null) throw new RuntimeException("no class file " + file);
         ClassNode node = new ClassNode();
@@ -134,8 +146,11 @@ final class ClassPlanComparison {
                 /* An object that is held as a Java number has a static method that makes it from one. */
                 !(what.equals("object") && (m.access & Opcodes.ACC_STATIC) != 0 && m.name.equals("make")))
                 written.put(m.name + m.desc, m);
-        for (ClassPlan.Entry e : entries.values())
-            planned.put(Naming.mangleMemberName(e.name) + Naming.mangleMethodSignature(e.desc), e);
+        for (ClassPlan.Entry e : entries.values()) planned.put(mangledKey(e), e);
+        reached = new TreeMap<String, ClassPlan.Entry>(planned);
+        if (elsewhere != null)
+            for (ClassPlan.Entry e : elsewhere.values())
+                if (!reached.containsKey(mangledKey(e))) reached.put(mangledKey(e), e);
         slots += planned.size();
         for (Map.Entry<String, ClassPlan.Entry> k : planned.entrySet()) {
             ClassPlan.Entry e = k.getValue();
@@ -157,6 +172,8 @@ final class ClassPlanComparison {
                 if (there.startsWith("dispatch")) report(what, "OTHER", e, words, there);
                 continue;
             }
+            /* A finder of an interface calls the choice in the class beside it, compared there. */
+            if (same && what.equals("unexported")) continue;
             Map<String, String> effect = new LinkedHashMap<String, String>();
             for (Map.Entry<String, String> x : plan.effect(e.answer).entrySet())
                 effect.put(x.getKey().startsWith("table ") ? mangledTable(x.getKey().substring(6)) : mangledParams(x.getKey()), mangledCode(x.getValue()));
@@ -212,7 +229,7 @@ final class ClassPlanComparison {
         MethodNode m = written.get(key);
         boolean finder = key.endsWith(Naming.mangleMethodSignature(CodeGen.genericMethodClosureFinderSig));
         if (m == null || !open.add(key)) {
-            ClassPlan.Entry e = planned.get(key);
+            ClassPlan.Entry e = reached.get(key);
             if (e == null) effect.put(params, "abstract " + key.replace(Naming.mangleMemberName(NamingCzar.ownName("", true)) + "(", "("));
             else for (Map.Entry<String, String> x : thePlan.effect(e.answer).entrySet())
                      effect.put(x.getKey().startsWith("table ") ? mangledTable(x.getKey().substring(6)) : mangledParams(x.getKey()), mangledCode(x.getValue()));
@@ -246,6 +263,13 @@ final class ClassPlanComparison {
         }
         open.remove(key);
         return effect;
+    }
+
+    /** The class or interface by whose name a method of the class owner calls another of its value. */
+    private static String receiver(String owner) {
+        for (String beside : new String[] { NamingCzar.springBoard, NamingCzar.unexportedMethods })
+            if (owner.endsWith(beside)) return owner.substring(0, owner.length() - beside.length());
+        return owner;
     }
 
     private static String mangledParams(String params) {
@@ -303,7 +327,7 @@ final class ClassPlanComparison {
     /** What stands in the method m of the class owner. */
     private static String content(MethodNode m, String owner) {
         if ((m.access & Opcodes.ACC_ABSTRACT) != 0) return "abstract";
-        String receiver = owner.endsWith(NamingCzar.springBoard) ? owner.substring(0, owner.length() - NamingCzar.springBoard.length()) : owner;
+        String receiver = receiver(owner);
         List<MethodInsnNode> calls = new ArrayList<MethodInsnNode>();
         boolean fails = false, branches = false;
         String closure = null;
@@ -399,7 +423,7 @@ final class ClassPlanComparison {
 
     /** The arms of a dispatch, in the order of its tests: a method of the receiver, or the table of a generic declaration's closures. */
     private List<String> arms(MethodNode m) {
-        String receiver = writtenName.endsWith(NamingCzar.springBoard) ? writtenName.substring(0, writtenName.length() - NamingCzar.springBoard.length()) : writtenName;
+        String receiver = receiver(writtenName);
         String closure = null;
         for (AbstractInsnNode i : m.instructions)
             if (i instanceof MethodInsnNode && ((MethodInsnNode) i).name.equals("findGenericMethodClosure")) closure = closure(i);

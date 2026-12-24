@@ -42,16 +42,12 @@ import com.sun.fortress.compiler.WellKnownNames;
 import com.sun.fortress.compiler.index.ApiIndex;
 import com.sun.fortress.compiler.index.ComponentIndex;
 import com.sun.fortress.compiler.index.DeclaredFunction;
-import com.sun.fortress.compiler.index.DeclaredMethod;
-import com.sun.fortress.compiler.index.FieldGetterMethod;
 import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod;
-import com.sun.fortress.compiler.index.FieldSetterMethod;
 import com.sun.fortress.compiler.index.Function;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.FunctionalMethod;
 import com.sun.fortress.compiler.index.HasSelfType;
 import com.sun.fortress.compiler.index.Method;
-import com.sun.fortress.compiler.index.ParametricOperator;
 import com.sun.fortress.compiler.index.TraitIndex;
 import com.sun.fortress.compiler.index.TypeConsIndex;
 import com.sun.fortress.compiler.index.Variable;
@@ -165,7 +161,6 @@ import com.sun.fortress.nodes_util.SourceLoc;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ComponentCode;
 import com.sun.fortress.repository.FortressRepository;
-import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.BAlongTree;
 import com.sun.fortress.runtimeSystem.InitializedInstanceField;
 import com.sun.fortress.runtimeSystem.InitializedStaticField;
@@ -174,7 +169,6 @@ import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.runtimeSystem.RTHelpers;
-import com.sun.fortress.scala_src.overloading.MemberOracle;
 import com.sun.fortress.scala_src.overloading.OverloadingOracle;
 import com.sun.fortress.scala_src.typechecker.CFormula;
 import com.sun.fortress.scala_src.typechecker.ExportChecker;
@@ -212,23 +206,8 @@ import edu.rice.cs.plt.tuple.Wrapper;
 // shout out.
 public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
-    private static final boolean DEBUG_OVERLOADED_METHOD_CHAINING =
-        ProjectProperties.getBoolean("fortress.debug.overloaded.methods", false);
-    
     private static final boolean EMIT_ERASED_GENERICS = false;
     private static final boolean OVERLOADED_METHODS = true;
-
-    private static final F<TraitTypeWhere, String> TTWtoString = new F<TraitTypeWhere, String>() {
-
-        @Override
-        public String apply(TraitTypeWhere x) {
-            if (x.getWhereClause().isSome()) {
-                return x.getBaseType().toString() + " where " + x.getWhereClause().unwrap();
-            }
-            return x.getBaseType().toString();
-        }
-        
-    };
 
     private final MultiMap<IdOrOp, FunctionalMethod> orphanedFunctionalMethods;
     
@@ -575,7 +554,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             List <StaticParam>  tci_sps = tci.staticParameters();
             if (! staticParamsIncludeOpr(tci_sps)) {
                 TraitObjectDecl tci_decl = (TraitObjectDecl) tci.ast();
-                /* The methods that the type inherits are those that its class dispatches among (dumpOverloadedMethodChaining). */
+                /* The methods that the type inherits are those that its class dispatches among (ClassPlan). */
                 TypeAnalyzer tci_ta = STypesUtil.analyzerInside(tci_decl.getHeader(), typeAnalyzer);
                 Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
 		    toConsider = STypesUtil.properlyInheritedMethodsNotIdenticallyCovered(id, tci_ta);
@@ -863,147 +842,57 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
     /**
-     * 
-     * Generate a an instance method forwarding calls from fromTrait.fnl to
-     * the static method toTrait.fnl.
-     * 
-     * @param from_fnl
-     * @param inst
-     * @param toTrait
-     * @param fromTrait
+     * Writes the methods of the class or interface that only call another method, and the
+     * interface's methods without a body, as its plan gives them (ClassPlan), each where the
+     * class has no method of its name and descriptor yet (CodeGenClassWriter).
      */
-    private void generateForwardingFor(Functional from_fnl, StaticTypeReplacer inst,
-            TraitType fromTrait, TraitType toTrait) {
-        generateForwardingFor(from_fnl, from_fnl, false, inst, fromTrait, toTrait, false);
-    }
-    private void generateForwardingFor(Functional from_fnl, Functional to_fnl, boolean forward_to_non_overload,
-            StaticTypeReplacer inst, TraitType fromTrait, TraitType toTrait, boolean narrowing) {
-        generateForwardingFor(from_fnl, to_fnl, forward_to_non_overload, inst, inst, fromTrait, toTrait, narrowing);
+    private void writePlanned(Map<String, ClassPlan.Entry> entries, OverloadSet.Factory choice) {
+        cw.startBridges();
+        for (ClassPlan.Entry e : entries.values())
+            if (!e.inherited) writePlanned(e, choice);
+        cw.endBridges();
     }
 
-    /*
-     * The same, where to_inst, in place of inst, gives the instance of to_fnl's types: null
-     * where to_fnl is a declaration of the current trait or object itself, whose types name
-     * its own static parameters, as its class does.  inst names the parent's static
-     * parameters, so applied to such a declaration it replaces one of the type's own
-     * parameters that has a parent's parameter's name.
-     */
-    private void generateForwardingFor(Functional from_fnl, Functional to_fnl, boolean forward_to_non_overload,
-            StaticTypeReplacer inst, StaticTypeReplacer to_inst, TraitType fromTrait, TraitType toTrait,
-            boolean narrowing) {
-        debug("generateForwarding: from ", from_fnl, " to ", to_fnl);
-        IdOrOp name = from_fnl.name();
-        if (!(from_fnl instanceof HasSelfType))
-            throw sayWhat(name, " method "+from_fnl+" doesn't appear to have self type.");
-        HasSelfType st = (HasSelfType)from_fnl;
-        int selfIndex = st.selfPosition();
-        List<Param> from_params = from_fnl.parameters();
-        List<Param> to_params = to_fnl.parameters();
-        int arity = from_params.size();
-        
-        
-        String receiverClass = NamingCzar.jvmTypeDesc(toTrait, component.getName(), Flatten.Role.INTERFACE) +
-        NamingCzar.springBoard;
-        
-        boolean isObject = springBoardClass == null;
-        
-        if (typeAnalyzer.equiv(toTrait,fromTrait)) {
-            receiverClass = springBoardClass;                
-            if (narrowing) {
-                // Might be wrong for traits
-                receiverClass = NamingCzar.jvmTypeDesc(toTrait, component.getName(), Flatten.Role.INTERFACE);
-            }
-        }
-
-        List<StaticParam> static_parameters = from_fnl.staticParameters();
-        String mname;
-        if (static_parameters.size() > 0) {
-            // TODO must check this name for the narrowing case
-            mname = genericMethodName(from_fnl, selfIndex);
-            String sig = genericMethodClosureFinderSig;
-            arity = 3; // Magic number
-            // TODO This could be bogus, but for now, let's try it.
-            String from_name = NamingCzar.ownName(mname, forward_to_non_overload);
-            InstantiatingClassloader.forwardingMethod(cw, from_name, ACC_PUBLIC,
-						      0,   // ZERO is also a magic number
-                    receiverClass, mname + Naming.GENERIC_METHOD_FINDER_SUFFIX_IN_TRAIT, INVOKESTATIC,
-                    sig, sig, arity, false, null);
-        } else {
-            Type fromReturnType = (from_fnl.getReturnType().unwrap());
-            Type toReturnType =   (to_fnl.getReturnType().unwrap());
-            Type fromParamType =  (NodeUtil.getParamType(from_params, NodeUtil.getSpan(name)));
-            Type toParamType =    (NodeUtil.getParamType(to_params, NodeUtil.getSpan(name)));
-            
-            // Think inst is unnecessary for self-forwarding
-            if (inst != null) {
-                fromReturnType = inst.replaceIn(fromReturnType);
-                fromParamType = paramTypeAtInstance(fromParamType, inst);
-            }
-            if (to_inst != null) {
-                toReturnType = to_inst.replaceIn(toReturnType);
-                toParamType = paramTypeAtInstance(toParamType, to_inst);
-            }
-            
-            String from_sig = NamingCzar.jvmSignatureFor(
-                    fromParamType,
-                    NamingCzar.jvmTypeDesc(fromReturnType, component.getName(), Flatten.Role.RESULT),
-                    narrowing ? -1 : 0,
-                    toTrait, // TODO should this be fromTrait?  It worked when it was not.
-                    component.getName());
-            
-            String to_sig = NamingCzar.jvmSignatureFor(
-                    toParamType,
-                    NamingCzar.jvmTypeDesc(toReturnType, component.getName(), Flatten.Role.RESULT),
-                    narrowing ? -1 : 0,
-                    toTrait,
-                    component.getName());
-            
-            if (selfIndex != Naming.NO_SELF) {
-                // TODO Buggy if narrowing self and not-self
-                from_sig = Naming.removeNthSigParameter(from_sig, narrowing ? selfIndex : selfIndex+1);
-                to_sig = Naming.removeNthSigParameter(to_sig, narrowing ? selfIndex : selfIndex+1);
-                mname = Naming.fmDottedName(singleName(name), selfIndex);
-            } else {
-                mname = singleName(name); // What about static params?
-                /* Each JVM parameter of from_sig, with self, which where not narrowing
-                 * it holds first: a method whose one parameter is a tuple takes its
-                 * elements, one JVM parameter each. */
-                arity = new SignatureParser(from_sig).getJVMArguments().size() + (narrowing ? 1 : 0);
-            }
-            String from_name = NamingCzar.ownName(mname, forward_to_non_overload);
-            /* The signature of the instance method: where not narrowing, from_sig is the
-             * static body's, self first, whatever the position of self in the declaration. */
-            String actual_from_sig =
-                Naming.removeNthSigParameter(from_sig, st instanceof DeclaredMethod || !narrowing ? 0 : selfIndex);
-            boolean already_emitted_as_overload = typeLevelOverloadedNamesAndSigs != null &&
-                typeLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(from_name, actual_from_sig));
-            
-            if (already_emitted_as_overload) {
-                /* The type's dispatch method takes from_name at actual_from_sig: no forwarder. */
-            }
-            else if (narrowing && selfIndex == Naming.NO_SELF &&
-                     takesTupleBoxed(fromParamType) && toParamType instanceof TupleType &&
-                     !takesTupleBoxed(toParamType))
-                /* The method that the generic trait declares over a type parameter takes the
-                 * tuple of the instance as one value; the body below takes its elements. */
-                tupleElementsBridge(from_name, from_sig,
-                        (TupleType) ((TupleType) fromParamType).getElements().get(0),
-                        receiverClass, mname, isObject ? INVOKEVIRTUAL : INVOKEINTERFACE, to_sig);
-            else if (narrowing && selfIndex == Naming.NO_SELF && to_params.size() == 1 &&
-                     fromParamType instanceof TupleType && !takesTupleBoxed(fromParamType) &&
-                     !(toParamType instanceof TupleType))
-                /* An override whose one parameter's type, as Any, holds the tuple of the
-                 * overridden method's parameters: the body takes that tuple as one value. */
-                tupleMakingBridge(from_name, from_sig, (TupleType) fromParamType,
-                        receiverClass, mname, isObject ? INVOKEVIRTUAL : INVOKEINTERFACE, to_sig);
+    private void writePlanned(ClassPlan.Entry e, OverloadSet.Factory choice) {
+        ClassPlan.Member top = e.answer.top;
+        boolean finder = e.desc.equals(genericMethodClosureFinderSig);
+        String self = NamingCzar.jvmTypeDesc(STypesUtil.declToTraitType(currentTraitObjectDecl), thisApi(), Flatten.Role.INTERFACE);
+        int op = springBoardClass == null ? INVOKEVIRTUAL : INVOKEINTERFACE;
+        switch (e.kind) {
+        case ABSTRACT:
+            abstractMethod(e.desc, e.name);
+            break;
+        case FORWARD:
+            if (finder)
+                InstantiatingClassloader.forwardingMethod(cw, e.name, ACC_PUBLIC, 0,
+                    e.toClass, e.toName, INVOKESTATIC, e.toDesc, e.toDesc, 3, false, null);
             else
-                InstantiatingClassloader.forwardingMethod(cw, from_name, ACC_PUBLIC, 0,
-                    receiverClass, mname, narrowing ? (isObject ? INVOKEVIRTUAL : INVOKEINTERFACE ): INVOKESTATIC,
-                            from_sig, to_sig, narrowing ? null : from_sig, arity, true, null,
-                                    toReturnType instanceof BottomType);
-
+                InstantiatingClassloader.forwardingMethod(cw, e.name, ACC_PUBLIC, 0,
+                    e.toClass, e.toName, INVOKESTATIC, e.toDesc, e.toDesc, e.toDesc,
+                    Flatten.parameterCount(e.toDesc), true, null, top.returnsBottom());
+            break;
+        case BRIDGE:
+            if (finder) finderBridge(e, self, op);
+            else if (e.tuple != null && e.takesTuple) tupleElementsBridge(e.name, e.desc, e.tuple, self, e.toName, op, e.toDesc);
+            else if (e.tuple != null) tupleMakingBridge(e.name, e.desc, e.tuple, self, e.toName, op, e.toDesc);
+            else
+                InstantiatingClassloader.forwardingMethod(cw, e.name, ACC_PUBLIC, 0,
+                    self, e.toName, op, e.desc, e.toDesc, null,
+                    Flatten.parameterCount(e.desc) + 1, true, null, top.returnsBottom());
+            break;
+        case DISPATCH:
+            /* Any other is one of the overload sets of the scope (generateTopLevelOverloads). */
+            if (e.apart()) {
+                Set<Functional> among = new HashSet<Functional>();
+                for (ClassPlan.Member m : e.among()) among.add(atInstance(m));
+                OverloadSet os = choice.make(thisApi(), e.asked.instance.replaceIn(e.asked.functional.name()), typeAnalyzer, among, e.asked.functional.parameters().size());
+                os.takeNamesIn(typeLevelOverloadedNamesAndSigs);
+                os.generateDefinitionFor(atInstance(e.asked), cw);
+            }
+            break;
+        default:
+            /* The code of a declaration. */
         }
-        
     }
 
     /*
@@ -1030,28 +919,26 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return t;
     }
 
+    /*
+     * In the class or interface self, the finder of a generic method that calls another finder of
+     * the value: a call at the one's schema finds the other's closure.
+     */
+    private void finderBridge(ClassPlan.Entry e, String self, int op) {
+        MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, e.name, e.desc, null, null);
+        mv.visitCode();
+        mv.visitVarInsn(ALOAD, 0);
+        mv.visitVarInsn(LLOAD, 1);
+        mv.visitVarInsn(ALOAD, 3);
+        mv.visitMethodInsn(op, self, e.toName, e.toDesc);
+        mv.visitInsn(ARETURN);
+        mv.visitMaxs(1,1);
+        mv.visitEnd();
+    }
+
     /* Whether paramTypeAtInstance made t the one boxed tuple of its method's JVM parameters. */
     private static boolean takesTupleBoxed(Type t) {
         return t instanceof TupleType && ((TupleType) t).getElements().size() == 1 &&
             ((TupleType) t).getElements().get(0) instanceof TupleType;
-    }
-
-    /*
-     * Whether the dotted method func, which shadows the dotted method super_func at the
-     * instance super_inst, takes as separate JVM parameters the elements of the tuple that
-     * super_func takes as one value there.
-     */
-    private static boolean joinsTupleElements(Functional super_func, StaticTypeReplacer super_inst,
-                                              Functional func) {
-        if (func == null || !super_func.staticParameters().isEmpty() || !func.staticParameters().isEmpty())
-            return false;
-        if (!(super_func instanceof HasSelfType) || ((HasSelfType) super_func).selfPosition() != Naming.NO_SELF ||
-            !(func instanceof HasSelfType) || ((HasSelfType) func).selfPosition() != Naming.NO_SELF)
-            return false;
-        Span span = NodeUtil.getSpan(super_func.name());
-        Type from = paramTypeAtInstance(NodeUtil.getParamType(super_func.parameters(), span), super_inst);
-        Type to = NodeUtil.getParamType(func.parameters(), span);
-        return takesTupleBoxed(from) && to instanceof TupleType && !NodeUtil.isVoidType(to) && !takesTupleBoxed(to);
     }
 
     /*
@@ -1124,242 +1011,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
 
 
-    /**
-      Fortress objects, compiled into classes, will class-inherit default methods
-      defined in the first trait they extend (they are compiled to extend its
-      trait default methods, which are in a class), but not default methods
-      defined in subsequent extended traits.
-
-      To fix this forwarding methods are added to the object to call the
-      non-inherited default methods (where appropriate, meaning not defined
-      in either the object itself or an earlier trait).
-
-      Forwarding methods are also added to the compiled default-trait-methods
-      classes, so that if they are inherited, they will supply all the necessary
-      methods, and to ensure that the forwarding analysis is entirely local
-      (that is, this trait/object, its first extended trait, and subsequent
-      extended traits).
-
-      includeCurrent is true for traits.  default-trait-method bodies are static,
-      but instance methods are required for inheritance and dispatch.  For traits,
-      in order to inherit the own (current) default methods, instance-to-static
-      forwarding methods must be also be added.
-
-      The conditions for adding a forwarding method are:
-
-          1) Inherited through the second and subsequent supertraits -OR-
-             includeCurrent and defined in the current trait.
-
-          2) Are not also inherited through the first supertrait
-             (due to joins in type hierarchy)
-
-          3) Are not overridden by a method in the present trait or object
-          
-     Note the assumption that trait inheritance is normalized.
-     If "A extends {B,C}" has been normalized,
-     then B does not extend C and C does not extend B.
-     That is, the extends clause is minimal.
-     (There may be some issues with normalized inheritance and
-      comprises clauses.)
-    */
-    /*
-     * The methods that dumpMethodChaining considers, in the order in which it writes their
-     * forwarders: by name, then by the declaration as it prints (its static parameters, its
-     * parameters and its return type), then by the type that declares it, then by its line and
-     * column.  The relation iterates in the order of its tuples' hashes, which add each
-     * Functional's identity hash, so that two compiles of one source wrote a class's methods
-     * in two orders (R-996).  The sort is stable, and reads no identity hash and no absolute path.
-     */
-    private static List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>
-        inWrittenOrder(Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> methods) {
-        List<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> out =
-            new ArrayList<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>();
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> m : methods)
-            out.add(m);
-        Collections.sort(out, new Comparator<edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>>() {
-            public int compare(edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> a,
-                               edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> b) {
-                int c = NodeUtil.nameString(a.first()).compareTo(NodeUtil.nameString(b.first()));
-                if (c == 0) c = a.second()._1().toString().compareTo(b.second()._1().toString());
-                if (c == 0) c = a.second()._3().toString().compareTo(b.second()._3().toString());
-                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().getLine(), b.second()._1().getSpan().getBegin().getLine());
-                if (c == 0) c = Integer.compare(a.second()._1().getSpan().getBegin().column(), b.second()._1().getSpan().getBegin().column());
-                return c;
-            }
-        });
-        return out;
-    }
-
-    private void dumpMethodChaining(String [] superInterfaces, boolean includeCurrent) {
-        debug("Dump method chaining");
-        /*
-         * If the number of supertraits is 0, there is nothing to inherit.
-         * If it is one, inheritance comes via the class hierarchy.
-         * If not includeCurrent, then there are no own-trait methods to forward.
-         *
-         * In that case, there is nothing to do.
-         */
-        if (!includeCurrent && superInterfaces.length <= 1 && payloadObjectSuper == null) return;
-
-        TraitType currentTraitObjectType = STypesUtil.declToTraitType(currentTraitObjectDecl);
-        List<TraitTypeWhere> extendsClause = NodeUtil.getExtendsClause(currentTraitObjectDecl);
-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-            alreadyIncluded;
-        /*
-         * Initialize alreadyIncluded to empty, or to the inherited methods
-         * from the first t
-         */
-        if (payloadObjectSuper != null || extendsClause.size() == 0 || !(extendsClause.get(0).getBaseType() instanceof TraitType)) {
-            alreadyIncluded =
-                new IndexedRelation<IdOrOpOrAnonymousName,
-                             scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-        } else {
-//          alreadyIncluded = STypesUtil.inheritedMethods(extendsClause.subList(0,1), typeAnalyzer);
-            alreadyIncluded = firstSupertraitMethods((TraitType)(extendsClause.get(0).getBaseType()));
-	    debug("Already included: ", alreadyIncluded);
-        }
-        /* The bridges of the classes of the supertraits that this class does not extend, ahead
-         * of the forwarders below: a bridge to the declaration that replaces another at the same
-         * parameter types takes that declaration's name and descriptor.  A payload object's
-         * class extends its payload class, the class of no supertrait, so it writes the
-         * bridges of every supertrait's class: alreadyIncluded is empty for it. */
-        {
-            Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : alreadyIncluded.secondSet())
-                viaFirst.add(f._1());
-            laterSupertraitBridges(currentTraitObjectType, viaFirst);
-            tupleElementsMethods(currentTraitObjectType, viaFirst);
-        }
-	//        System.err.println("For " + currentTraitObjectType + " the already included methods are " + alreadyIncluded);
-        /*
-         * Apparently allMethods returns the transitive closure of all methods
-         * declared in a particular trait or object and the types it extends.
-         * Iterate over all of them, noting the ones with bodies, that are not
-         * already defined in this type or the first extending type (those
-         * defined in this type are conditional on includeCurrent).
-         *
-         * Note that extends clauses should be minimal by this point, or at
-         * least as-if minimal; we don't want to be dealing with duplicated
-         * methods that would not trigger overriding by the meet rule (if the
-         * extends clause is minimal, and a method is defined twice in the
-         * extends clause, then it needs to be disambiguated in this type).
-         */
-        /*
-         * The methods to consider are those of this trait or object and of the types that it
-         * extends, without each declaration that a type below its own replaces at the same
-         * parameter types, self apart (Specification/basic/traits.tex, section "Method
-         * Declarations").  The rule names one declaration of each such group whatever the
-         * order of the gathered methods, so no method is written twice and the declaration
-         * of the lowest type runs.
-         */
-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-            toConsider = STypesUtil.allMethodsNotReplaced(currentTraitObjectType, typeAnalyzer);
-        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden =
-            STypesUtil.overriddenNotProvided(currentTraitObjectType, typeAnalyzer);
-        Map<Functional, Functional> overriddenHere = overriddenNotProvided(hidden);
-        debug("Considering chains for ", currentTraitObjectType, ": ", toConsider);
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : inWrittenOrder(toConsider)) {
-            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup = assoc.second();
-            TraitType tupTrait = tup._3();
-            StaticTypeReplacer inst = tup._2();
-            Functional fnl = (tup._1()); // better be true
-            //System.err.println("  "+assoc.first()+" "+tupTrait+" "+fnl);
-            /* Skip non-definitions. */
-            if (!hasBodyInItsTrait(fnl, tupTrait)) {
-                // need to worry about tighter definitions in implementing types.
-                continue;
-            }
-            /* Skip a declaration that an override keeps this type from inheriting: a call at
-             * its signature runs the override (dumpOverloadedMethodChaining). */
-            if (overriddenHere.containsKey(fnl)) continue;
-
-            List<StaticParam> static_parameters = fnl.staticParameters();
-            
-	    //            if (tupTrait.equals(currentTraitObjectType)) {
-            if (typeAnalyzer.equiv(tupTrait, currentTraitObjectType)) {
-                /* If defined in the current trait. */
-                if (includeCurrent) {
-                    // Trait, not object
-                    generateForwardingFor(fnl, inst, currentTraitObjectType, tupTrait); // swapped
-                    generateForwardingFor(fnl, fnl, true, inst, currentTraitObjectType, tupTrait, false); // swapped
-                }
-            } else {
-                /* If not defined in the current trait. */
-		boolean alreadyThere = false;
-
-		/* Iterate over tuples for
-		 * already-defined methods
-		 * whose names match
-		 * that of the method being considered (assoc.first()).
-		 *
-		 * If the trait of the method being considered,
-		 * and the trait of any name-matching already included method
-		 * match, then don't generate a wrapper.
-		 *
-		 * DOES THIS HAVE A BUG IN IT?  WHAT ABOUT OVERLOADED METHODS?
-		 * Their names will match, but the parameter types need not.
-		 */
-		debug("For method ", assoc.first(), ", does any of these match: ", alreadyIncluded.matchFirst(assoc.first()));
-		for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tupAlready :
-			 alreadyIncluded.matchFirst(assoc.first())) {
-		    if (tupAlready._3().equals(tupTrait)) {
-		        alreadyThere = true;
-	            break;
-		    }
-		    
-		    StaticTypeReplacer str = tupAlready._2();
-		    Type alreadyType = str.replaceIn(tupAlready._3());
-		    if (typeAnalyzer.equiv(alreadyType,tupTrait)) {
-			//System.err.println("    " + fnl + " already imported by first supertrait.");
-			alreadyThere = true;
-			break;
-		    }
-		}
-		if (!alreadyThere) {
-		    /* A forwarder to an inherited body, where no method of the class has its
-		     * name and descriptor, as the class's own (CodeGenClassWriter). */
-		    cw.startBridges();
-		    generateForwardingFor(fnl, inst, currentTraitObjectType, tupTrait); // swapped
-		    generateForwardingFor(fnl, fnl, true, inst, currentTraitObjectType, tupTrait, false); // swapped
-		    cw.endBridges();
-		}
-	    }
-        }
-        overrideBridges(currentTraitObjectType, alreadyIncluded, hidden);
-    }
-
     /*
      * Whether the trait that declares the method fnl holds a body for it.  A declaration read
      * from an imported api has no body there; unless it has the modifier abstract its body is
      * in the component that exports the api, as the checker's AbstractMethodChecker reads it.
      * A field's getter or setter has none.
      */
-    private boolean hasBodyInItsTrait(Functional fnl, TraitType declaring) {
+    static boolean hasBodyInItsTrait(Functional fnl, TraitType declaring) {
         if (fnl.body().isSome()) return true;
         if (fnl instanceof FieldGetterOrSetterMethod && ((FieldGetterOrSetterMethod) fnl).fnDecl().isNone())
             return false;
         return declaring.getName().getApiName().isSome() && !fnl.mods().isAbstract();
-    }
-
-    /*
-     * Each declaration that a declaration with the modifier override keeps a trait or object, or
-     * a type above it, from inheriting, and that the type does not provide, mapped to that
-     * override, from the list that STypesUtil.overriddenNotProvided gives for the type (the
-     * checker's table of what an override keeps from being inherited;
-     * Specification/basic/traits.tex, section "Method Declarations").  Where two overrides keep
-     * one declaration, it maps to the first by place, as overrideBridges takes it: the list
-     * comes in the order of the identity hashes, so that two compiles forwarded an object's
-     * inherited m(x: B) to its override m(x: A) in one and to its override m(x: Any) in the
-     * other.
-     */
-    private static Map<Functional, Functional> overriddenNotProvided(
-            List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden) {
-        Map<Functional, Functional> result = new java.util.IdentityHashMap<Functional, Functional>();
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : hiddenByPlace(hidden))
-            if (!result.containsKey(t._1()))
-                result.put(t._1(), t._4());
-        return result;
     }
 
     /* STypesUtil.overriddenNotProvided's list by the places of the declarations kept from being
@@ -1381,26 +1043,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     /*
      * Stops where the bridge from the declaration p, at its instance inst, to the declaration
-     * o that overrides it cannot be compiled yet: where either has static parameters of its
-     * own, as a generic method is compiled to a closure finder; where either has a varargs
-     * parameter, one JVM parameter that holds the array of its arguments, and the other not
-     * the same (sameVarargs), since the bridge hands each JVM parameter on as it is; or where
-     * the current trait or object has static parameters and the parameter types of p or o
-     * name a static parameter, since at an instance that makes the two parameter types equal
-     * the class would hold the bridge and the override under one signature.
+     * o that overrides it cannot be compiled yet: where either has a varargs parameter, one
+     * JVM parameter that holds the array of its arguments, and the other not the same
+     * (sameVarargs), since the bridge hands each JVM parameter on as it is.
      */
-    private void checkOverrideCompilable(Functional p, StaticTypeReplacer inst, Functional o,
-                                         OverloadingOracle oa) {
-        if (!p.staticParameters().isEmpty() || !o.staticParameters().isEmpty())
-            throw sayWhat(o.name(), "Can't compile an override of or by a method with static parameters of its own yet.");
+    private void checkOverrideCompilable(Functional p, StaticTypeReplacer inst, Functional o) {
         if (!sameVarargs(p, inst, o))
             throw sayWhat(o.name(), "Can't compile an override of or by a varargs method yet, " +
                           "where the two do not have the same varargs parameter.");
-        if (!currentTraitObjectDecl.getHeader().getStaticParams().isEmpty() &&
-            (mentionsTypeVariable(inst.replaceInEverything(oa.getNoSelfDomainType(p))) ||
-             mentionsTypeVariable(oa.getNoSelfDomainType(o))))
-            throw sayWhat(o.name(), "Can't compile an override in a trait or object with static parameters, " +
-                          "where its parameter types or the overridden declaration's name a static parameter, yet.");
     }
 
     /*
@@ -1478,837 +1128,61 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     };
 
     /*
-     * For each declaration that an override of a type above the trait or object tt keeps tt
-     * from inheriting, where tt's class does not inherit the bridge of the class of the type
-     * that declares the override, as it does through its first supertrait: a method at the
-     * declaration's signature that forwards to the override, as that class has one
-     * (dumpOverloadedMethodChaining).  first holds the methods that tt's first supertrait
-     * gives its class, and hidden the list of STypesUtil.overriddenNotProvided for tt.  One
-     * bridge for each overridden declaration.  The bridge names the declaration at its
-     * instance in tt and the override at the override's own instance in tt, as the forwarder
-     * that tt's class writes for the override's body names it (dumpMethodChaining).
+     * Stops at an override that keeps a declaration from the trait or object tt and that cannot
+     * be compiled yet (checkOverrideCompilable): tt's own, or one that it inherits through
+     * another than its first supertrait, whose class has been checked.
      */
-    private void overrideBridges(TraitType tt,
-            Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> first,
-            List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> hidden) {
+    private void checkOverridesCompilable(TraitType tt) {
+        List<TraitTypeWhere> extendsClause = NodeUtil.getExtendsClause(currentTraitObjectDecl);
         Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
-        for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f : first.secondSet())
-            viaFirst.add(f._1());
-        Set<Functional> bridged = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
-        Map<Functional, StaticTypeReplacer> instances = null;
-        /* Each bridge where no method of the class has its name and descriptor (CodeGenClassWriter). */
-        /* Where two overrides keep one declaration from tt, the bridge goes to the first by place. */
-        List<scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType>> byPlaceHidden = hiddenByPlace(hidden);
-        cw.startBridges();
-        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> t : byPlaceHidden) {
-            if (typeAnalyzer.equiv(t._5(), tt) || viaFirst.contains(t._4()) || !bridged.add(t._1()))
-                continue;
-            checkOverrideCompilable(t._1(), t._2(), t._4(), new OverloadingOracle(typeAnalyzer));
-            if (instances == null) {
-                instances = new java.util.IdentityHashMap<Functional, StaticTypeReplacer>();
-                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : byPlace(STypesUtil.allMethods(tt, typeAnalyzer).secondSet()))
-                    if (!instances.containsKey(m._1())) instances.put(m._1(), m._2());
-            }
-            StaticTypeReplacer overrideInstance = instances.get(t._4());
-            generateForwardingFor(t._1(), t._4(), false, t._2(),
-                                  overrideInstance != null ? overrideInstance : t._2(), tt, tt, true);
-        }
-        cw.endBridges();
-    }
-
-    /*
-     * The bridges that the class of a supertrait of the trait or object tt holds and that tt's
-     * class does not inherit, since a class extends the class of its first supertrait only
-     * (forTraitDecl), and forwards the declared methods of the others (dumpMethodChaining).  For
-     * each dotted method d that tt inherits: where the declarations of tt and its supertraits
-     * below d's trait that have d's name and, at tt's instance, d's parameter types, have one of
-     * the lowest type, m, and m is not reached through the first supertrait, the bridge from d to
-     * m that dumpOverloadedMethodChaining writes in the class of m's type.  Where m is tt's own,
-     * that pass has written the bridge from each declaration that tt inherits as its supertraits
-     * provide them, but not from one that a declaration of a type between replaces, as Indexed's
-     * map replaces Generator's for ReadableArray, whose class does not extend Indexed's.  Three
-     * kinds: the generic narrowing finder, where d and m have static parameters of their own and
-     * m's finder has another name; the bridge that joins a tuple's elements, where d takes at
-     * tt's instance as one value the tuple whose elements m takes (joinsTupleElements); and the
-     * plain narrowing bridge, where m narrows d's return type (narrowsReturnType), as Array1's
-     * opr[_:TrivialOpenRange] narrows Indexed's and ReadableArray's.  viaFirst
-     * holds the declarations of the first supertrait and of the types above it, whose classes'
-     * bridges tt's class inherits.  Each bridge where no method of the class has its name and
-     * descriptor (CodeGenClassWriter).
-     */
-    private void laterSupertraitBridges(TraitType tt, Set<Functional> viaFirst) {
-        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
-            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
-            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
-            Functional f = t._1();
-            if (f instanceof ParametricOperator || !(f instanceof HasSelfType) ||
-                ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
-                continue;
-            byName.putItem(t._2().replaceIn(assoc.first()), t);
-        }
-        cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
-            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
-                Functional df = d._1();
-                boolean generic = !df.staticParameters().isEmpty();
-                String dTypes = parameterTypesAtInstance(df, d._2());
-                List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> below =
-                    new ArrayList<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
-                    Functional mf = m._1();
-                    if (mf == df || mf.staticParameters().size() != df.staticParameters().size() ||
-                        !typeAnalyzer.lteq(m._3(), d._3()) || typeAnalyzer.lteq(d._3(), m._3()) ||
-                        !dTypes.equals(parameterTypesAtInstance(mf, m._2())))
-                        continue;
-                    below.add(m);
-                }
-                scala.Tuple3<Functional, StaticTypeReplacer, TraitType> lowest = null;
-                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : below) {
-                    boolean lowestHere = true;
-                    for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> o : below)
-                        if (!typeAnalyzer.lteq(m._3(), o._3())) { lowestHere = false; break; }
-                    if (lowestHere) { lowest = m; break; }
-                }
-                if (lowest == null || viaFirst.contains(lowest._1()))
-                    continue;
-                Functional mf = lowest._1();
-                if (generic) {
-                    if (!genericMethodName(df, Naming.NO_SELF).equals(genericMethodName(mf, Naming.NO_SELF)))
-                        genericNarrowingFinder(tt, df, mf);
-                } else if (joinsTupleElements(df, d._2(), mf) ||
-                           narrowsReturnType(df, d._2(), mf, lowest._2()))
-                    generateForwardingFor(df, mf, false, d._2(),
-                                          typeAnalyzer.equiv(lowest._3(), tt) ? null : lowest._2(), tt, tt, true);
-            }
-        }
-        cw.endBridges();
-    }
-
-    /*
-     * Whether the dotted method func, at the instance inst, narrows the return type of the
-     * dotted method super_func, at super_inst, at the same parameter types: neither has static
-     * parameters of its own, and each answers a trait type, func's a strict subtype of
-     * super_func's, of another name, so that their methods' descriptors differ at every
-     * instance.  So ReadableArray's opr[_:TrivialOpenRange]: ReadableArray[\E,I\] narrows
-     * Indexed's, which answers Indexed[\E,I\].
-     */
-    private boolean narrowsReturnType(Functional super_func, StaticTypeReplacer super_inst,
-                                      Functional func, StaticTypeReplacer inst) {
-        if (!super_func.staticParameters().isEmpty() || !func.staticParameters().isEmpty() ||
-            super_func.getReturnType().isNone() || func.getReturnType().isNone())
-            return false;
-        Type from = super_inst.replaceIn(super_func.getReturnType().unwrap());
-        Type to = inst.replaceIn(func.getReturnType().unwrap());
-        return from instanceof TraitType && to instanceof TraitType &&
-            !((TraitType) from).getName().getText().equals(((TraitType) to).getName().getText()) &&
-            typeAnalyzer.lteq(to, from) && !typeAnalyzer.lteq(from, to);
-    }
-
-    /*
-     * The methods at a tuple's elements of the trait or object tt (F-378's convention).  For
-     * each dotted method d without static parameters of its own that tt has, whose one
-     * parameter's declared type is no tuple type and which tt's instance makes a tuple, so that
-     * d's method takes the tuple as one value: where no declaration of d's name that tt has
-     * takes the tuple's elements, a method of d's name at the elements that makes the tuple
-     * and calls d's method on self.  The class loader writes such a method beside each method
-     * of a class that it instantiates at a tuple (Instantiater.visitMethod), but neither in an
-     * interface nor in a class whose own extends clause fixes a supertrait's type parameter at
-     * a tuple, as Array2 fixes ReadableArray's index at a pair; a call of the subscript a[i, j]
-     * and a dispatch method's arm for a pair name the method at the elements.  With viaFirst
-     * null, tt's interface declares each such method; otherwise tt's class writes its body,
-     * except for a d reached through the first supertrait, whose class gives it.  Each where
-     * no method of the class has its name and descriptor (CodeGenClassWriter).
-     */
-    private void tupleElementsMethods(TraitType tt, Set<Functional> viaFirst) {
-        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
-            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
-            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
-            Functional f = t._1();
-            if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator ||
-                !(f instanceof HasSelfType) || ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
-                continue;
-            byName.putItem(t._2().replaceIn(assoc.first()), t);
-        }
-        String receiverClass = NamingCzar.jvmTypeDesc(tt, component.getName(), Flatten.Role.INTERFACE);
-        int op = springBoardClass == null ? INVOKEVIRTUAL : INVOKEINTERFACE;
-        Set<String> written = new HashSet<String>();
-        cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
-            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
-                Functional df = d._1();
-                if (df.parameters().size() != 1 || (viaFirst != null && viaFirst.contains(df))) continue;
-                Span span = NodeUtil.getSpan(df.name());
-                Type declared = NodeUtil.getParamType(df.parameters(), span);
-                Type boxed = paramTypeAtInstance(declared, d._2());
-                if (declared instanceof TupleType || !takesTupleBoxed(boxed)) continue;
-                TupleType tuple = (TupleType) ((TupleType) boxed).getElements().get(0);
-                String elements = NamingCzar.jvmTypeDesc(tuple, thisApi(), Flatten.Role.PARAMETERS);
-                boolean taken = false;
-                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
-                    Type at = paramTypeAtInstance(NodeUtil.getParamType(m._1().parameters(), span), m._2());
-                    if (m != d && !takesTupleBoxed(at) && at instanceof TupleType &&
-                        elements.equals(NamingCzar.jvmTypeDesc(at, thisApi(), Flatten.Role.PARAMETERS))) {
-                        taken = true;
-                        break;
-                    }
-                }
-                if (taken) continue;
-                String rangeDesc = NamingCzar.jvmTypeDesc(d._2().replaceIn(df.getReturnType().unwrap()),
-                                                          component.getName(), Flatten.Role.RESULT);
-                String boxedSig = NamingCzar.jvmSignatureFor(boxed, rangeDesc, -1, tt, component.getName());
-                String elementsSig = Flatten.spreadParameter(boxedSig);
-                String mname = singleName(df.name());
-                if (!written.add(mname + elementsSig)) continue;
-                if (viaFirst == null) {
-                    abstractMethod(elementsSig, mname);
-                    continue;
-                }
-                tupleMakingBridge(mname, elementsSig, tuple, receiverClass, mname, op, boxedSig);
-            }
-        }
-        cw.endBridges();
-    }
-
-    /*
-     * The parameter types of the dotted method f at the instance inst, as a type descriptor in
-     * which f's own static parameters are named by their places, so that two declarations of
-     * one method compare equal whatever they name their static parameters, followed by the
-     * bounds of those static parameters, Any left out, so that two declarations whose static
-     * parameters have other bounds, which overload each other (P-45), compare unequal.  The
-     * kinds of the static parameters need no place in it: the checker refuses a declaration
-     * that replaces another with a static parameter of another kind
-     * (OverloadingOracle.satisfiesPositionalRule).
-     */
-    private String parameterTypesAtInstance(Functional f, StaticTypeReplacer inst) {
-        Span span = NodeUtil.getSpan(f.name());
-        Type t = NodeUtil.getParamType(f.parameters(), span);
-        List<StaticParam> sps = f.staticParameters();
-        StringBuilder bounds = new StringBuilder();
-        if (!sps.isEmpty()) {
-            List<StaticArg> places = new ArrayList<StaticArg>();
-            for (int i = 0; i < sps.size(); i++) {
-                StaticParam sp = sps.get(i);
-                String place = Naming.UP_INDEX + "place" + i;
-                places.add(sp.getName() instanceof Op
-                           ? NodeFactory.makeOpArg(span, NodeFactory.makeOp(span, place))
-                           : STypesUtil.staticParamToArg(NodeFactory.makeStaticParam(sp,
-                                 NodeFactory.makeId(span, place), sp.getExtendsClause())));
-            }
-            StaticTypeReplacer byPlace = new StaticTypeReplacer(sps, places);
-            t = byPlace.replaceIn(t);
-            for (int i = 0; i < sps.size(); i++) {
-                bounds.append(';').append(i).append(':');
-                for (BaseType b : sps.get(i).getExtendsClause())
-                    if (!(b instanceof com.sun.fortress.nodes.AnyType))
-                        bounds.append(NamingCzar.jvmTypeDesc(inst.replaceIn(byPlace.replaceIn(b)), thisApi(), Flatten.Role.CLASS)).append(',');
-            }
-        }
-        return NamingCzar.jvmTypeDesc(inst.replaceIn(t), thisApi(), Flatten.Role.PARAMETERS) + bounds;
-    }
-
-    /*
-     * In the class of the trait or object tt, the finder of the generic method super_func, which
-     * forwards to the finder of narrowed_func, whose schema narrows super_func's at the same
-     * parameter types: a call at super_func's schema finds narrowed_func's closure.
-     */
-    private void genericNarrowingFinder(TraitType tt, Functional super_func, Functional narrowed_func) {
-        int selfIndex = ((HasSelfType)super_func).selfPosition();
-        String from_name = genericMethodName(super_func, selfIndex);
-        String to_name = genericMethodName(narrowed_func, selfIndex);
-        String receiverClass = NamingCzar.jvmTypeDesc(tt, component.getName(), Flatten.Role.INTERFACE);
-        MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, from_name, genericMethodClosureFinderSig, null, null);
-        mv.visitCode();
-        mv.visitVarInsn(ALOAD, 0);
-        mv.visitVarInsn(LLOAD, 1);
-        mv.visitVarInsn(ALOAD, 3);
-        mv.visitMethodInsn(inATrait ? INVOKEINTERFACE : INVOKEVIRTUAL, receiverClass, to_name, genericMethodClosureFinderSig);
-        mv.visitInsn(ARETURN);
-        mv.visitMaxs(1,1);
-        mv.visitEnd();
-    }
-
-    /*
-     * For the object tt, a bridge at the descriptor of each dotted method or getter that it
-     * inherits whose return type a declaration of the same name and parameter types that tt
-     * has, its own or inherited, narrows: the bridge forwards to the narrowest such
-     * declaration, as for a narrowing by a declaration of tt's own of a declaration that
-     * dumpOverloadedMethodChaining considers.  A call at the inherited declaration's
-     * descriptor, through the interface of a type above, then finds a method also where
-     * neither the object's own declarations nor its superclass give one: where another
-     * inherited declaration covers the narrowed one at the same parameter types, as
-     * RangeWithLeft's left(): Just covers Range's left(): Maybe, or where the narrowing
-     * declaration is inherited from a supertrait other than the first.  Left out: a
-     * declaration with static parameters of its own, a functional method, and a pair whose
-     * types name a static parameter, which one instance could give a single descriptor.
-     */
-    private void narrowingBridges(TraitType tt) {
-        OverloadingOracle oa = new OverloadingOracle(typeAnalyzer);
-        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> byName =
-            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : STypesUtil.allMethods(tt, typeAnalyzer)) {
-            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> t = assoc.second();
-            Functional f = t._1();
-            if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator ||
-                !(f instanceof HasSelfType) || ((HasSelfType) f).selfPosition() != Naming.NO_SELF)
-                continue;
-            byName.putItem(t._2().replaceIn(assoc.first()), t);
-        }
-        cw.startBridges();
-        for (Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> declSet : byName.values()) {
-            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(declSet);
-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
-                Type dDomain = d._2().replaceInEverything(oa.getNoSelfDomainType(d._1()));
-                Type dRange = d._2().replaceInEverything(oa.getRangeType(d._1()));
-                scala.Tuple3<Functional, StaticTypeReplacer, TraitType> narrowest = null;
-                Type narrowestRange = null;
-                for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : decls) {
-                    if (m == d) continue;
-                    Type mDomain = m._2().replaceInEverything(oa.getNoSelfDomainType(m._1()));
-                    if (!oa.lteq(dDomain, mDomain) || !oa.lteq(mDomain, dDomain)) continue;
-                    Type mRange = m._2().replaceInEverything(oa.getRangeType(m._1()));
-                    if (!oa.lteq(mRange, dRange) || oa.lteq(dRange, mRange)) continue;
-                    if (narrowest == null ||
-                        (oa.lteq(mRange, narrowestRange) && !oa.lteq(narrowestRange, mRange))) {
-                        narrowest = m;
-                        narrowestRange = mRange;
-                    }
-                }
-                if (narrowest == null || mentionsTypeVariable(dDomain) || mentionsTypeVariable(dRange) ||
-                    mentionsTypeVariable(narrowestRange))
-                    continue;
-                generateForwardingFor(d._1(), narrowest._1(), false, d._2(), narrowest._2(), tt, tt, true);
-            }
-        }
-        cw.endBridges();
-    }
-
-    /*
-     * The methods of the first supertrait, as STypesUtil.allMethods gives them, except that the
-     * trait of each declaration that the supertrait itself makes is named as the extends clause
-     * names it.  allMethods names that trait as the trait's own declaration does, and the
-     * declaration of a trait of an imported api names it without the api; the trait table, made
-     * over this component, does not find that name.  A declaration of a supertrait of the first
-     * one keeps the name that allMethods gives it, the name of an extends clause.
-     */
-    private Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-        firstSupertraitMethods(TraitType first) {
-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> methods =
-            STypesUtil.allMethods(first, typeAnalyzer);
-        Option<TypeConsIndex> index = typeAnalyzer.traits().typeCons(first.getName());
-        if (index.isNone() || !(index.unwrap() instanceof TraitIndex)) return methods;
-        TraitIndex ti = (TraitIndex) index.unwrap();
-        Set<Functional> own = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
-        own.addAll(ti.dottedMethods().secondSet());
-        own.addAll(ti.functionalMethods().secondSet());
-        own.addAll(ti.getters().values());
-        own.addAll(ti.setters().values());
-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> result =
-            new IndexedRelation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>(false);
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-                 assoc : methods) {
-            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup = assoc.second();
-            if (own.contains(tup._1())) {
-                TraitType declared = tup._3();
-                TraitType named = NodeFactory.makeTraitType(NodeUtil.getSpan(declared), NodeUtil.isParenthesized(declared),
-                                                            first.getName(), declared.getArgs(),
-                                                            declared.getTraitStaticParams());
-                tup = new scala.Tuple3<Functional, StaticTypeReplacer, TraitType>(tup._1(), tup._2(), named);
-            }
-            result.add(assoc.first(), tup);
-        }
-        return result;
-    }
-
-    /*
-     * The names that the current trait or object inherits two declarations of, one whose
-     * domain lies strictly below the other's, where the two do not both come through its
-     * first supertrait.  Its class extends the class of its first supertrait only
-     * (forTraitDecl), so the dispatch method that the class of a later supertrait holds for
-     * that supertrait's own more specific declaration (this method, run for that supertrait)
-     * is not inherited.  Without one of its own, the class runs the wider declaration's body
-     * where a call reaches it at the wider declaration's descriptor: a call through the wider
-     * trait's type, from a component whose own dispatch does not hold the narrower
-     * declaration, as Range's = for a CompactFullRange2D, whose first supertrait is
-     * CompactFullRange and whose Range2D comes through FullRange2D.  A payload object's class
-     * extends no supertrait's class, so no declaration comes through its first.  A domain that
-     * names the current type's own static parameters, as R2[\I\] at the instance that a
-     * generic object's extends clause gives its supertraits, is compared with those parameters
-     * in its scope, as dumpOverloadedMethodChaining compares a generic type's own declarations.
-     * Left out, as by narrowingBridges: a name with a declaration that has static parameters of
-     * its own or is a parametric operator, and one whose domain names a static parameter other
-     * than the current type's.  inherited is properlyInheritedMethodsNotIdenticallyCovered by
-     * name.
-     */
-    private Set<IdOrOpOrAnonymousName> laterSupertraitOverloadNames(
-            List<TraitTypeWhere> extendsClause,
-            MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> inherited,
-            OverloadingOracle oa) {
-        Set<Functional> viaFirst = Collections.newSetFromMap(new java.util.IdentityHashMap<Functional, Boolean>());
-        if (payloadObjectSuper == null && extendsClause.size() > 0 &&
-            extendsClause.get(0).getBaseType() instanceof TraitType)
+        if (payloadObjectSuper == null && !extendsClause.isEmpty() && extendsClause.get(0).getBaseType() instanceof TraitType)
             for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> f :
-                     firstSupertraitMethods((TraitType) extendsClause.get(0).getBaseType()).secondSet())
+                     STypesUtil.allMethods((TraitType) extendsClause.get(0).getBaseType(), typeAnalyzer).secondSet())
                 viaFirst.add(f._1());
-        List<StaticParam> ownParams = currentTraitObjectDecl.getHeader().getStaticParams();
-        Set<IdOrOpOrAnonymousName> names = new HashSet<IdOrOpOrAnonymousName>();
-        for (Map.Entry<IdOrOpOrAnonymousName, Set<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>> e :
-                 inherited.entrySet()) {
-            List<scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> decls = byPlace(e.getValue());
-            List<Type> domains = new ArrayList<Type>();
-            boolean plain = true;
-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> d : decls) {
-                Functional f = d._1();
-                if (!f.staticParameters().isEmpty() || f instanceof ParametricOperator || !(f instanceof HasSelfType)) {
-                    plain = false;
-                    break;
-                }
-                Type domain = d._2().replaceInEverything(oa.getNoSelfDomainType(f));
-                if (mentionsTypeVariableOtherThan(domain, ownParams)) {
-                    plain = false;
-                    break;
-                }
-                domains.add(ownParams.isEmpty() ? domain :
-                            STypesUtil.insertStaticParams(STypesUtil.clearStaticParams(domain), ownParams));
-            }
-            if (!plain) continue;
-            search:
-            for (int i = 0; i < decls.size(); i++)
-                for (int j = 0; j < decls.size(); j++) {
-                    Functional narrow = decls.get(i)._1();
-                    Functional wide = decls.get(j)._1();
-                    if (i == j || narrow == wide ||
-                        ((HasSelfType) narrow).selfPosition() != ((HasSelfType) wide).selfPosition() ||
-                        (viaFirst.contains(narrow) && viaFirst.contains(wide)))
-                        continue;
-                    if (oa.lteq(domains.get(i), domains.get(j)) && !oa.lteq(domains.get(j), domains.get(i))) {
-                        names.add(e.getKey());
-                        break search;
-                    }
-                }
+        for (scala.Tuple5<Functional, StaticTypeReplacer, TraitType, Functional, TraitType> h :
+                 hiddenByPlace(STypesUtil.overriddenNotProvided(tt, typeAnalyzer)))
+            if (!viaFirst.contains(h._4())) checkOverrideCompilable(h._1(), h._2(), h._4());
+    }
+
+    /* The inherited declarations that stand in dispatches of the current trait or object, by their instances there. */
+    private final Map<Functional, ClassPlan.Member> inheritedMembers = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
+    private final Map<ClassPlan.Member, Functional> instances = new java.util.IdentityHashMap<ClassPlan.Member, Functional>();
+
+    /** The inherited declaration whose instance f stands in a dispatch of the current trait or object, else null. */
+    public ClassPlan.Member inheritedMember(Functional f) {
+        return inheritedMembers.get(f);
+    }
+
+    /** An own declaration as it stands, an inherited one at its instance. */
+    private Functional atInstance(ClassPlan.Member m) {
+        if (m.own) return m.functional;
+        Functional f = instances.get(m);
+        if (f == null) {
+            List<StaticParam> own = ((TraitIndex) typeAnalyzer.traits().typeCons(NodeUtil.getName(currentTraitObjectDecl)).unwrap()).staticParameters();
+            f = (Functional) ((HasSelfType) m.functional).instantiateTraitStaticParameters(own, m.instance);
+            instances.put(m, f);
+            inheritedMembers.put(f, m);
         }
-        return names;
+        return f;
     }
 
     /**
-     * 
-     * Deals with overloading and narrowed signatures in the mapping
-     * from Fortress methods to Java methods.
-     * 
-     * The problem comes, e.g., if
-     * trait T 
-     *   m(T):T
-     * end
-     * 
-     * object O extends T
-     *   m(T):O
-     * end
-     * 
-     * In the translation to Java, O's m has a different return type from T's m,
-     * thus it has a different signature, thus it does not properly override it
-     * in the generated bytecodes.  This has to be detected, and a forwarding 
-     * method for O.(T):T has to be created so that calls to T.m(T):T will
-     * arrive at O.(T):O.
-     * 
-     * There are variants of this problem created when T defines a non-abstract
-     * m(T), and O defines m(O) -- in that case, there needs to be O.m(x:T) that
-     * performs the overloading.
-     * 
-     *   if (x instanceof O)
-     *   then O.m((O)x)
-     *   else T.m(x)
-     *   Note that because the overloading is only valid in the case
-     *   that T defined a method with a body, T.m(x) is expressed as
-     *   T$defaultTraitMethods(self, x).
-     * 
-     * 
-     * @param superInterfaces
-     * @param includeCurrent
-     * @return 
+     * The declarations among which the dispatch methods of the current trait or object choose, by
+     * name and number of parameters, from the choices of its plan.
      */
-    
-    private Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> dumpOverloadedMethodChaining(String [] superInterfaces, boolean includeCurrent) {
-        Map<IdOrOpOrAnonymousName, MultiMap<Integer,Functional>> overloadedMethods =
-            new HashMap<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>();
-
-        /*
-         * If the number of supertraits is 0, there is nothing to override.
-         */
-        if (superInterfaces.length < 1)
-            return overloadedMethods;
-        
-        TraitType currentTraitObjectType = STypesUtil.declToTraitTypeEnhanced(currentTraitObjectDecl);
-        // TraitType currentTraitObjectType = STypesUtil.declToTraitType(currentTraitObjectDecl);
-        List<TraitTypeWhere> extendsClause = NodeUtil.getExtendsClause(currentTraitObjectDecl);
-        
-        OverloadingOracle oa = new MemberOracle(typeAnalyzer);
-        
-        /*
-         * properlyInheritedMethods is supposed to return methods that are
-         * (potentially) inherited by this trait.  The declaration from the
-         * most specific trait declaring a given method signature should be
-         * what is returned; HOWEVER, there is a bug, in that return types
-         * are apparently ignored, so two methods with same domain but different
-         * return types will only result in a single method.  This can cause
-         * a problem in the case that a method is available from parent and
-         * from great-grandparent, AND if the parent-inheritance is not first
-         * position (otherwise, a default implementation appears from the
-         * parent, though this might not be the correct one).
-         * 
-         * Note that extends clauses should be minimal by this point, or at
-         * least as-if minimal; we don't want to be dealing with duplicated
-         * methods that would not trigger overriding by the meet rule (if the
-         * extends clause is minimal, and a method is defined twice in the
-         * extends clause, then it needs to be disambiguated in this type).
-         */
-        if (DEBUG_OVERLOADED_METHOD_CHAINING)
-            System.err.println("Considering overloads for "+currentTraitObjectType +
-                    ", extended=" + Useful.listTranslatedInDelimiters("[", extendsClause, "]", ",", TTWtoString));
-            
-        Relation<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-            toConsider = STypesUtil.properlyInheritedMethodsNotIdenticallyCovered(currentTraitObjectType.getName(), typeAnalyzer);
-        Map<Functional, Functional> overriddenHere = overriddenNotProvided(
-            STypesUtil.overriddenNotProvided(STypesUtil.declToTraitType(currentTraitObjectDecl), typeAnalyzer));
-        
-        MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>> toConsiderFixed =
-            new MultiMap<IdOrOpOrAnonymousName, scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>();
-        
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName,scala.Tuple3<Functional, StaticTypeReplacer, TraitType>>
-        assoc : toConsider) {
-            IdOrOpOrAnonymousName n = assoc.first();
-            scala.Tuple3<Functional, StaticTypeReplacer, TraitType> tup = assoc.second();
-            
-            Functional fnl = tup._1();
-            StaticTypeReplacer inst = tup._2();
-            TraitType tupTrait = tup._3();
-            
-            IdOrOpOrAnonymousName nn = inst.replaceIn(n);
-            
-            toConsiderFixed.putItem(nn, tup);
-            
-        }
-        
-        
-        if (DEBUG_OVERLOADED_METHOD_CHAINING) {
-            System.err.println("properlyInheritedMethods  (orig)=" + toConsider);
-            System.err.println("properlyInheritedMethods (fixed)=" + toConsiderFixed);
-        }
-        
-        TraitIndex ti = (TraitIndex) typeAnalyzer.traits().typeCons(currentTraitObjectType.getName()).unwrap();
-        
-        // This is used to fix the type annotation in type_info; it lacks
-        // constraints on static parameters.
-        StaticTypeReplacer local_inst =
-            new StaticTypeReplacer(ti.staticParameters(),
-                    STypesUtil.staticParamsToArgsEnhanced(ti.staticParameters()));
-        
-        MultiMap<IdOrOpOrAnonymousName, Functional> nameToFSets =
-            new MultiMap<IdOrOpOrAnonymousName, Functional>();
-        
-        // Sort defined methods into map from single names to sets of defs
-        for (Map.Entry<Id, FieldGetterMethod> ent: ti.getters().entrySet()) {
-            nameToFSets.putItem(ent.getKey(), ent.getValue());
-        }
-        for (Map.Entry<Id, FieldSetterMethod> ent: ti.setters().entrySet()) {
-            nameToFSets.putItem(ent.getKey(), ent.getValue());
-        }
-        /*
-         *  There's a glitch here, with the names of functional methods,
-         *  vs their names as implemented methods.  Static analyzer works with
-         *  names-as-written; code generation wishes to mangle them.
-         */
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, FunctionalMethod> ent : ti.functionalMethods()) {
-            nameToFSets.putItem(ent.first(), ent.second());
-        }
-        for (edu.rice.cs.plt.tuple.Pair<IdOrOpOrAnonymousName, DeclaredMethod> ent : ti.dottedMethods()) {
-            nameToFSets.putItem(ent.first(), ent.second());
-        }
-        /* A name that this type does not declare, but among whose inherited declarations its
-         * class must dispatch (laterSupertraitOverloadNames): with no declaration of its own,
-         * the loop below gathers the inherited ones and writes the dispatch among them. */
-        for (IdOrOpOrAnonymousName name : laterSupertraitOverloadNames(extendsClause, toConsiderFixed, oa))
-            if (!nameToFSets.containsKey(name)) nameToFSets.putKey(name);
-        
-        /*
-         * The subtype-defined methods can overlap in several ways.
-         * Classified by D->R (Domain, Range), the following relationships are
-         * possible:
-         * 
-         * EQ -> EQ means Java dispatch works. (shadowed)
-         * 
-         * EQ -> LT means that the name is wrong;
-         *          the (Java) EQ->EQ method must be included.
-         *          (EQ->EQ cannot exist in (Fortress) subtype)
-         *          
-         * LT -> EQ means that there is an overloading.
-         *          (EQ -> LT cannot exist in (Fortress) subtype; EQ->EQ can)
-         *          
-         * LT -> LT means that there is an overloading.
-         *          EQ -> LT or EQ -> EQ can exist in subtype;
-         *          LT -> EQ can exist in super, if it does,
-         *          then it is covered in a diff relationship by EQ -> LT above.
-         *          
-         * EX -> ... means there is an excluding overloading
-         *          
-         * 
-         * There may also be overloadings present in
-         * the methods defined by this trait or object.
-         * 
-         * Forwarded methods are those that are in EQ -> LT relationship
-         * with some super method.
-         * 
-         * Overload sets contain all methods in the subtype plus all the 
-         * unshadowed, unforwarded methods from super.
-         * 
-         * As overloads, these are similar to function overloads, except that
-         * the parameters come in 1-n instead of 0-(n-1), and the invocation
-         * varies -- supertype invocation dispatches to the default-methods
-         * class, subtype invocation goes, where? (to the static, if subtype
-         * is a trait, otherwise, we need to dance the name out of the way).
-         * 
-         */
-        
-
-        for(Map.Entry<IdOrOpOrAnonymousName, Set<Functional>> ent : nameToFSets.entrySet())  {
-            IdOrOpOrAnonymousName name = ent.getKey();
-            Set<Functional> funcs = ent.getValue();
-            
-            // initial set of potential overloads is this trait/object's methods
-            Set<Functional> perhapsOverloaded = new HashSet<Functional>(funcs);
-            
-            /* The inherited declarations of the name in the order of their places, so that the
-             * bridges by which this type's own declarations narrow them are written in one order:
-             * toConsiderFixed holds them in sets that iterate in the order of the Functionals'
-             * identity hashes, so that two compiles of one source wrote them in two (R-996). */
-            for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> overridden :
-                byPlace(toConsiderFixed.getEmptyIfMissing(name))) {
-                // toConsider.matchFirst(name)) {
-                Functional super_func = overridden._1();
-                StaticTypeReplacer super_inst = overridden._2();
-                
-                if (super_func instanceof ParametricOperator) {
-                    // TODO -- substitute and compare, I think.
-                    continue;
-                }
-                
-                TraitType traitDeclaringMethod = overridden._3();
-                if (typeAnalyzer.equiv(traitDeclaringMethod,currentTraitObjectType))
-                    continue;
-                
-                /* A declaration that an override keeps this type from inheriting is no overload
-                 * of its name here.  Where the override is this type's own, a method at the
-                 * declaration's signature forwards to the override, as for a narrowing below;
-                 * else the class of the type above that declares the override holds it. */
-                Functional overriding = overriddenHere.get(super_func);
-                if (overriding != null) {
-                    if (funcs.contains(overriding)) {
-                        checkOverrideCompilable(super_func, super_inst, overriding, oa);
-                        generateForwardingFor(super_func, overriding, false, super_inst, null,
-                                              currentTraitObjectType, currentTraitObjectType, true);
-                    }
-                    continue;
-                }
-
-                boolean shadowed = false;  // EQ -> EQ seen
-                Functional shadowing_func = null;
-                boolean narrowed = false;  // EQ -> LT seen
-                Functional narrowed_func = null;
-                
-                Type raw_super_ret = oa.getRangeType(super_func);
-                
-                int super_self_index = NodeUtil.selfParameterIndex(super_func.parameters());
-                Type raw_super_noself_domain = oa.getNoSelfDomainType(super_func);
-                Type super_noself_domain_possibly_no_params = super_inst.replaceInEverything(raw_super_noself_domain);
-                List<StaticParam> better_super_params = new ArrayList<StaticParam>();
-                
-                /*
-                 * Combine all the static params for super, preferring the definitions from the
-                 * subtype when names match (those may be narrower).
-                 */
-                for(StaticParam bsp : super_noself_domain_possibly_no_params.getInfo().getStaticParams()) {
-                    boolean use_bsp = true;
-                    for (StaticParam sp : currentTraitObjectDecl.getHeader().getStaticParams()) {
-                        if (sp.getName().equals(bsp.getName())) {
-                            better_super_params.add(sp);
-                            use_bsp = false;
-                            break;
-                        }
-                    }
-                    if (use_bsp)
-                        better_super_params.add(bsp);
-                }
-                for (StaticParam sp : currentTraitObjectDecl.getHeader().getStaticParams()) {
-                    boolean use_sp = true;
-                    for(StaticParam bsp : super_noself_domain_possibly_no_params.getInfo().getStaticParams()) {
-                        if (sp.getName().equals(bsp.getName())) {
-                            use_sp = false;
-                            break;
-                        }
-                    }
-                    if (use_sp)
-                        better_super_params.add(sp);
-                }
-
-                Type super_noself_domain = STypesUtil.insertStaticParams(STypesUtil.clearStaticParams(super_noself_domain_possibly_no_params),
-                        better_super_params);
-
-                Type pre_super_ret = super_inst.replaceInEverything(raw_super_ret);
-                
-                Type super_ret = STypesUtil.insertStaticParams(STypesUtil.clearStaticParams(pre_super_ret),
-                        better_super_params);
-                //		    super_noself_domain_possibly_no_params.getInfo().getStaticParams().isEmpty() ?
-//		    STypesUtil.insertStaticParams(super_noself_domain_possibly_no_params,     // Aha!  GLS 6/12/12
-//						  currentTraitObjectDecl.getHeader().getStaticParams()) :
-//		    super_noself_domain_possibly_no_params;
-
-                for (Functional func : funcs) {
-                    Type ret = local_inst.replaceInEverything(oa.getRangeType(func));
-                    int self_index = NodeUtil.selfParameterIndex(func.parameters());
-                    if (self_index != super_self_index) {
-                        /*
-                         * Not sure we see this ever; it is a bit of a mistake,
-                         * and will require further tinkering when we sort out
-                         * the overloads.  We DON'T want to attempt a type
-                         * comparison of dissimilar-selfed functions.
-                         */
-                        continue; 
-                    }
-                    
-                    /*
-                     * See above comment -- I think this is the wrong instantiater,
-                     * but it is not far wrong.
-                     */
-                    Type raw_noself_domain = oa.getNoSelfDomainType(func);
-                    Type noself_domain = local_inst.replaceInEverything(raw_noself_domain);
-
-                    // Classify potential override
-
-                    /*
-                     * Funny business with "self_index" --
-                     *   the overloading oracle / type analyzer believes that
-                     *   subtype_SELF more specific than supertype_SELF.
-                     *   
-                     *   This is not what we want for purposes of spotting
-                     *   shadowing and collisions.
-                     *  
-                     */
-                    if (DEBUG_OVERLOADED_METHOD_CHAINING && name.toString().contains("seq")) {
-                      System.out.println("******* " + noself_domain.toStringReadable() + " { " + noself_domain.getInfo().getStaticParams() + " } "
-                      + "\nvs super " + super_noself_domain.toStringReadable() + " { " + super_noself_domain.getInfo().getStaticParams() + " }");
-                      System.out.println("** raw super is " + raw_super_noself_domain.toStringReadable() +
-                      " { " + raw_super_noself_domain.getInfo().getStaticParams() + " }");
-
-                      System.out.println("******* " + ret.toStringReadable() + " { " + ret.getInfo().getStaticParams() + " } "
-                              + "\nvs super " + super_ret.toStringReadable() + " { " + super_ret.getInfo().getStaticParams() + " }");
-                              System.out.println("** raw super is " + raw_super_ret.toStringReadable() +
-                              " { " + raw_super_ret.getInfo().getStaticParams() + " }");
-                      // super_noself_domain_possibly_no_params
-                      System.out.println("** super pnp is " + super_noself_domain_possibly_no_params.toStringReadable() +
-                              " { " + super_noself_domain_possibly_no_params.getInfo().getStaticParams() + " }");
-                      System.out.println("** replacer is " + super_inst);
-                      System.out.println("** better super params is { " + better_super_params + " }");
-                        boolean d_a_le_b = oa.lteq(noself_domain, super_noself_domain) ;
-                        boolean d_b_le_a = oa.lteq(super_noself_domain, noself_domain) ;
-                        boolean r_a_le_b = oa.lteq(ret, super_ret);
-                        boolean r_b_le_a = oa.lteq(super_ret, ret);
-                        System.err.println("" + func + " ?? " + super_func + " " + d_a_le_b + d_b_le_a + r_a_le_b + r_b_le_a);
-                      System.out.println("**** END");
-                    }
-                    boolean d_a_le_b = oa.lteq(noself_domain, super_noself_domain) ;
-                    boolean d_b_le_a = oa.lteq(super_noself_domain, noself_domain) ;
-
-                    boolean r_a_le_b = oa.lteq(ret, super_ret);
-                    boolean r_b_le_a = oa.lteq(super_ret, ret);
-                    
-                    if (DEBUG_OVERLOADED_METHOD_CHAINING) {
-                        System.err.println("" + func + " ?? " + super_func + " " + d_a_le_b + d_b_le_a + r_a_le_b + r_b_le_a);
-                    }
-                    
-                    boolean schema_narrowed = false;
-                    if (func.staticParameters().size() > 0) {
-                        int selfIndex = ((HasSelfType)super_func).selfPosition();
-                        String from_name = genericMethodName(super_func, selfIndex);
-                        String to_name = genericMethodName(func, selfIndex);
-                        schema_narrowed = ! from_name.equals(to_name);
-                    } 
-
-                    if (d_a_le_b && d_b_le_a) {
-                        // equal domains
-                        if (r_a_le_b) { // sub is LE
-                            if (r_b_le_a) {
-                                // eq
-                                // note that GENERIC methods all have same Java return type,
-                                // hence "equal".
-                                if (schema_narrowed) {
-                                    narrowed = true; // could "continue" here
-                                    narrowed_func = func;
-                                    if (DEBUG_OVERLOADED_METHOD_CHAINING)
-                                        System.err.println("  "+ func + " schema-narrows " + super_func);
-                                } else {
-                                    shadowed = true; // could "continue" here
-                                    shadowing_func = func;
-                                    if (DEBUG_OVERLOADED_METHOD_CHAINING)
-                                        System.err.println("  "+ func + " shadows " + super_func);
-                                }
-
-                            } else {
-                                // lt
-                                narrowed = true;
-                                narrowed_func = func;
-                                if (DEBUG_OVERLOADED_METHOD_CHAINING)
-                                    System.err.println("  "+ func + " narrows " + super_func);
-
-                            }
-                        }
-                    }
-                }
-
-                if (shadowed) {
-                    /* Equal domains in Fortress, unequal JVM parameters: the super method
-                     * over a type parameter takes the instance's tuple as one value, the body
-                     * here takes its elements (paramTypeAtInstance).  A bridge joins them. */
-                    if (joinsTupleElements(super_func, super_inst, shadowing_func))
-                        generateForwardingFor(super_func, shadowing_func, false, super_inst, null,
-                                              currentTraitObjectType, currentTraitObjectType, true);
-                    continue;
-                }
-                if (narrowed) {
-//		    System.out.println("generateForwardingFor:");
-//		    System.out.println("  super_func = " + super_func);
-//		    System.out.println("  narrowed_func = " + narrowed_func);
-//		    System.out.println("  super_inst = " + super_inst);
-//		    System.out.println("  currentTraitObjectType = " + currentTraitObjectType);
-                    if (narrowed_func.staticParameters().size() > 0) {
-                        if (DEBUG_OVERLOADED_METHOD_CHAINING)
-                            System.err.println("Generic narrowing, " + narrowed_func + " narrows " + super_func);
-                        genericNarrowingFinder(currentTraitObjectType, super_func, narrowed_func);
-                    } else {
-                        generateForwardingFor( super_func, narrowed_func, false, super_inst, null, currentTraitObjectType, currentTraitObjectType, true); // swapped
-                    }
-                    continue;
-                }
-                perhapsOverloaded.add((Functional)(((HasSelfType)super_func).instantiateTraitStaticParameters(ti.staticParameters(), super_inst)));  // GLS 3/12/2012
+    private Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> dispatched(Map<String, ClassPlan.Entry> entries) {
+        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> out = new HashMap<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>>();
+        for (ClassPlan.Entry e : entries.values()) {
+            if (e.kind != ClassPlan.Kind.DISPATCH || e.inherited || e.apart()) continue;
+            for (ClassPlan.Member m : e.among()) {
+                Functional f = atInstance(m);
+                IdOrOpOrAnonymousName name = m.instance.replaceIn(m.functional.name());
+                MultiMap<Integer, Functional> byCount = out.get(name);
+                if (byCount == null) out.put(name, byCount = new MultiMap<Integer, Functional>(DefaultComparator.<Integer>normal()));
+                byCount.putItem(f.parameters().size(), f);
             }
-
-            // need to refine the overloaded methods check because of exclusion
-            MultiMap<Integer, Functional> partitionedByArgCount = partitionByMethodArgCount(oa, perhapsOverloaded);
-
-            if (partitionedByArgCount.size() > 0 ) {
-                
-                overloadedMethods.put(name, partitionedByArgCount);
-                if (DEBUG_OVERLOADED_METHOD_CHAINING)
-                    System.err.println(" Method "+ name + " has overloads " + perhapsOverloaded);
-            }
-            // TODO now emit necessary overloads, if any.
-            
         }
-        return overloadedMethods;
+        return out;
     }
 
     /**
@@ -4011,6 +2885,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      */
     public FnDecl convertGenericMethodToClosureDecl(FnDecl x, int self_index,
             Span sp_span) {
+        return convertGenericMethodToClosureDecl(x, self_index, sp_span, currentTraitObjectDecl.getHeader().getStaticParams());
+    }
+
+    /** The same of a method that the trait or object with the static parameters declarers declares. */
+    public static FnDecl convertGenericMethodToClosureDecl(FnDecl x, int self_index,
+            Span sp_span, List<StaticParam> declarers) {
         FnHeader xh = x.getHeader();
         List<StaticParam> sparams = xh.getStaticParams();
         List<Param> params = xh.getParams();
@@ -4022,7 +2902,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // also splice in trait/object sparams, if any.
         List<StaticParam> new_sparams = new ConcatenatedList<StaticParam>(
                 new InsertedList<StaticParam>(sparams, 0, new_sp),
-                this.currentTraitObjectDecl.getHeader().getStaticParams());
+                declarers);
         
         Param new_param = NodeFactory.makeParam(p_name, NodeFactory.makeVarType(sp_span, sp_name));
         List<Param> new_params = new InsertedList<Param>(
@@ -4039,7 +2919,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     private static BAlongTree sampleLookupTable = new BAlongTree();
 
 
-    // generateForwardingFor
     private String genericMethodName(Functional x, int selfIndex) {
         return NamingCzar.genericMethodName(new FnNameInfo(x, thisApi()), selfIndex, thisApi());    
 
@@ -6628,12 +5507,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         debug("Dump overloaded method chaining for ", x);
         /* The bridges from inherited declarations and the dispatch methods among them, each
          * where the object's own methods leave its name and descriptor free (CodeGenClassWriter). */
+        ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), false, typeAnalyzer, thisApi(), cnb.className);
+        Map<String, ClassPlan.Entry> planned =
+            plan.classEntries(payload != null ? null : ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()));
+        checkOverridesCompilable(plan.type);
+        cw.atInstance(plan.atInstance(planned));
         cw.startBridges();
-        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = dumpOverloadedMethodChaining(superInterfaces, false);
+        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = dispatched(planned);
+        OverloadSet.Factory choice = new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEVIRTUAL, cnb, this);
         if (OVERLOADED_METHODS)
             typeLevelOverloadedNamesAndSigs =
-                generateTopLevelOverloads(thisApi(), overloads, typeAnalyzer, cw,
-                        this, new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEVIRTUAL, cnb, this));
+                generateTopLevelOverloads(thisApi(), overloads, typeAnalyzer, cw, this, choice);
         cw.endBridges();
         debug("End of dump overloaded method chaining for ", x);
        
@@ -6647,9 +5531,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (payload == null) initCodeGen.instanceInitForObject(abstractSuperclass);
         
 	debug("Dump method chaining for ", x);
-        dumpMethodChaining(superInterfaces, false);
-        // dumpErasedMethodChaining(superInterfaces, false);
-        narrowingBridges(STypesUtil.declToTraitType(currentTraitObjectDecl));
+        writePlanned(planned, choice);
 	debug("End of dump method chaining for ", x);
         
         /* RTTI stuff */
@@ -7371,17 +6253,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             abstractSuperclass = superInterfaces[0] + NamingCzar.springBoard;
         }
         CodeGenClassWriter prev = cw;
-        cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, prev);
-        cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
-        cw.visit( InstantiatingClassloader.JVM_BYTECODE_VERSION,
-                  ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE,
-                  cnb.className, null, NamingCzar.internalObject, superInterfaces);
         
-        dumpTraitMethodSigs(header.getDecls());
-        /* The methods at a tuple's elements where the trait's extends clause fixes a
-         * supertrait's type parameter at a tuple: a call through the interface names them. */
-        new CodeGen(this, STypesUtil.analyzerInside(header, typeAnalyzer))
-            .tupleElementsMethods(STypesUtil.declToTraitType(x), null);
+        CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(header, typeAnalyzer));
+        ClassPlan plan = new ClassPlan(STypesUtil.declToTraitType(x), true, newcg.typeAnalyzer, thisApi(), springBoardClass);
+        /* The methods that the trait's api does not declare have their code in an interface of their own. */
+        Map<String, ClassPlan.Entry> declared = plan.interfaceEntries(exportedTraits(), extendsC, typeAnalyzer);
+        Map<String, ClassPlan.Entry> unexported = ClassPlan.takeUnexported(declared);
+        OverloadSet.Factory choice = new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEINTERFACE, cnb, newcg);
+        if (!unexported.isEmpty()) {
+            newcg.cw = interfaceWriter(x, prev, cnb.className + NamingCzar.unexportedMethods, superInterfaces);
+            newcg.writeInterface(plan, unexported, choice);
+            if (cnb.isGeneric) newcg.cw.dumpClass(cnb.fileName + NamingCzar.unexportedMethods, xldata);
+            else newcg.cw.dumpClass(cnb.fileName + NamingCzar.unexportedMethods);
+            List<String> all = new ArrayList<String>(Arrays.asList(superInterfaces));
+            all.add(0, cnb.className + NamingCzar.unexportedMethods);
+            superInterfaces = all.toArray(new String[0]);
+        }
+        cw = interfaceWriter(x, prev, cnb.className, superInterfaces);
+        newcg.cw = cw;
+        newcg.writeInterface(plan, declared, choice);
 
         initializedStaticFields_TO = new ArrayList<InitializedStaticField>();
         //no instance fields for traits
@@ -7395,9 +6285,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         } else {
             cw.dumpClass( cnb.fileName );
         }
-
-        // Doing this to get an extended type analyzer for overloaded method chaining.
-        CodeGen newcg = new CodeGen(this, STypesUtil.analyzerInside(header, typeAnalyzer));
 
         // Now let's do the springboard inner class that implements this interface.
         newcg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, prev);
@@ -7421,19 +6308,19 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         // but they don't yet.
         /* The bridges from inherited declarations and the dispatch methods among them, each
          * where the trait's own methods leave its name and descriptor free (CodeGenClassWriter). */
+        Map<String, ClassPlan.Entry> planned = plan.classEntries(ClassPlan.ofFirstSupertrait(extendsC, typeAnalyzer, thisApi()));
+        newcg.checkOverridesCompilable(plan.type);
+        newcg.cw.atInstance(plan.atInstance(planned));
         newcg.cw.startBridges();
-        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads =
-            newcg.dumpOverloadedMethodChaining(superInterfaces, true);
+        Map<IdOrOpOrAnonymousName, MultiMap<Integer, Functional>> overloads = newcg.dispatched(planned);
         
         if (OVERLOADED_METHODS)
             newcg.typeLevelOverloadedNamesAndSigs =
-                generateTopLevelOverloads(thisApi(), overloads, newcg.typeAnalyzer, newcg.cw, newcg,
-                        new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEINTERFACE, cnb, newcg));
+                generateTopLevelOverloads(thisApi(), overloads, newcg.typeAnalyzer, newcg.cw, newcg, choice);
         newcg.cw.endBridges();
                 
         newcg.dumpTraitDecls(header.getDecls());
-        newcg.dumpMethodChaining(superInterfaces, true);
-        // dumpErasedMethodChaining(superInterfaces, true);
+        newcg.writePlanned(planned, choice);
                 
         newcg.optionalStaticsAndClassInitForTO(classId, cnb, false);
  
@@ -9979,19 +8866,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return t.isSome() && com.sun.fortress.compiler.Types.isNumeralType(t.unwrap());
     }
 
-    /** Whether the type names a type variable other than the given static parameters. */
-    private static boolean mentionsTypeVariableOtherThan(Type t, List<StaticParam> params) {
-        final Set<String> named = new HashSet<String>();
-        for (StaticParam sp : params) named.add(sp.getName().getText());
-        final boolean[] found = { false };
-        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
-            @Override public void forVarType(VarType v) {
-                if (!named.contains(v.getName().getText())) found[0] = true;
-            }
-        });
-        return found[0];
-    }
-
     /** Whether the type names a type variable anywhere. */
     private static boolean mentionsTypeVariable(Type t) {
         final boolean[] found = { false };
@@ -10886,24 +9760,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return partitionedByArgCount;
     }
 
-    public static MultiMap<Integer,  Functional> partitionByMethodArgCount(
-            OverloadingOracle oa, 
-            Set<? extends Functional> defs) {
-        MultiMap<Integer, Functional> partitionedByArgCount =
-            new MultiMap<Integer, Functional>(DefaultComparator.<Integer>normal());
-
-        for (Functional d : defs) {
-            partitionedByArgCount.putItem(d.parameters().size(), d);
-        }
-
-        for (Functional d : defs) {
-            Set<Functional> sf = partitionedByArgCount.get(d.parameters().size());
-            if (sf != null && sf.size() <= 1)
-                partitionedByArgCount.remove(d.parameters().size());
-        }
-        return partitionedByArgCount;
-    }
-
     private List<Decl> topSortDeclsByDependencies(List<Decl> decls) {
         HashMap<IdOrOp, TopSortItemImpl<Decl>> varToNode =
             new HashMap<IdOrOp, TopSortItemImpl<Decl>>(2 * decls.size());
@@ -10944,55 +9800,26 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return result;
     }
 
-    /**
-     * Traits compile to interfaces.  These are all the abstract methods that
-     * the interface will require.
-     *
-     * @param decls
-     */
-    private void dumpTraitMethodSigs(List<Decl> decls) {
-        debug("dumpSigs", decls);
-        for (Decl d : decls) {
-            debug("dumpSigs decl =", d);
-            if (!(d instanceof FnDecl))
-                throw sayWhat(d);
-
-            FnDecl f = (FnDecl) d;
-            FnHeader h = f.getHeader();
-            List<StaticParam> sparams = h.getStaticParams();
-
-            List<Param> params = h.getParams();
-            int selfIndex = NodeUtil.selfParameterIndex(params);
-            boolean  functionalMethod = selfIndex != Naming.NO_SELF;
-
-            if (sparams.size() > 0) {
-                // Not handling overload-based name-forwarding of generic methods yet.
-                List<StaticParam> tsp = currentTraitObjectDecl.getHeader().getStaticParams();
-
-                String method_name = NamingCzar.genericMethodName(new FnNameInfo(f, tsp, thisApi()), selfIndex, thisApi());
-                CodeGenMethodVisitor mv = cw.visitCGMethod(ACC_ABSTRACT + ACC_PUBLIC, method_name, genericMethodClosureFinderSig, null, null);
-                mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
-                mv.visitEnd();
-            } else {
-                IdOrOpOrAnonymousName xname = h.getName();
-                IdOrOp name = (IdOrOp) xname;
-
-                String desc = NamingCzar.jvmSignatureFor(f,component.getName());
-                if (functionalMethod) {
-                    desc = Naming.removeNthSigParameter(desc, selfIndex);
-                }
-
-                // TODO what about overloading collisions in an interface?
-                // it seems wrong to publicly mangle.
-                String mname = functionalMethod ? Naming.fmDottedName(
-                        singleName(name), selfIndex) : singleName(name); 
-                abstractMethod(desc, mname);
-                // provide both overloaded and single names in abstract decl.
-                abstractMethod(desc, NamingCzar.ownName(mname, true));
-            }
-        }
+    /** The writer of an interface of the trait x. */
+    private static CodeGenClassWriter interfaceWriter(TraitDecl x, CodeGenClassWriter prev, String name, String[] superInterfaces) {
+        CodeGenClassWriter cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, prev);
+        cw.visitSource(NodeUtil.getSpan(x).begin.getFileName(), null);
+        cw.visit(InstantiatingClassloader.JVM_BYTECODE_VERSION, ACC_PUBLIC | ACC_ABSTRACT | ACC_INTERFACE,
+                 name, null, NamingCzar.internalObject, superInterfaces);
+        return cw;
     }
 
+    /**
+     * Traits compile to interfaces.  Writes into one the methods of entries: the abstract methods that
+     * the interface requires, or the methods with code that no api declares (ClassPlan.interfaceEntries).
+     */
+    private void writeInterface(ClassPlan plan, Map<String, ClassPlan.Entry> entries, OverloadSet.Factory choice) {
+        cw.atInstance(plan.atInstance(entries));
+        cw.startBridges();
+        typeLevelOverloadedNamesAndSigs = generateTopLevelOverloads(thisApi(), dispatched(entries), typeAnalyzer, cw, this, choice);
+        writePlanned(entries, choice);
+        cw.endBridges();
+    }
 
     /**
      * @param desc

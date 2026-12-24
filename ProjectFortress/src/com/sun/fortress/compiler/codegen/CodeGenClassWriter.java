@@ -17,8 +17,10 @@ package com.sun.fortress.compiler.codegen;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.jar.JarOutputStream;
 
@@ -36,6 +38,18 @@ public class CodeGenClassWriter extends ManglingClassWriter {
 
     private final JarOutputStream jos;
     private final boolean isRoot;
+
+    /* The flags of the class's methods at an instance, by name and descriptor (ClassPlan.atInstance): Instantiater.GIVES_WAY and PASSES_ON. */
+    private Map<String, Integer> atInstance = Collections.<String, Integer>emptyMap();
+
+    public void atInstance(Map<String, Integer> flags) {
+        atInstance = flags;
+    }
+
+    private int flags(int access, String name, String desc) {
+        Integer more = atInstance.get(name + desc);
+        return more == null ? access : access | more;
+    }
 
     /*
      * A class holds one method of each name and descriptor (the JVM's rule; a second one stops
@@ -110,6 +124,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
     }
 
     public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+        access = flags(access, name, desc);
         name = Naming.mangleMemberName(name);
         signature = Naming.mangleFortressIdentifier(signature);
         desc = Naming.mangleMethodSignature(desc);
@@ -119,6 +134,7 @@ public class CodeGenClassWriter extends ManglingClassWriter {
     }
 
     public CodeGenMethodVisitor visitCGMethod(int access, String name, String desc, String signature, String[] exceptions) {
+        access = flags(access, name, desc);
         name = Naming.mangleMemberName(name);
         signature = Naming.mangleFortressIdentifier(signature);
         desc = Naming.mangleMethodSignature(desc);

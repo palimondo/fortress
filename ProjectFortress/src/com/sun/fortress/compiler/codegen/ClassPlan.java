@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import com.sun.fortress.compiler.NamingCzar;
-import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.FunctionalMethod;
 import com.sun.fortress.compiler.index.HasSelfType;
@@ -22,6 +21,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.runtimeSystem.Flatten;
+import com.sun.fortress.runtimeSystem.Instantiater;
 import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.scala_src.types.TypeAnalyzer;
 import com.sun.fortress.scala_src.types.TypeSchemaAnalyzer;
@@ -42,17 +42,14 @@ import edu.rice.cs.plt.tuple.Option;
  * declaration.  What answers there follows from the declarations that the type provides
  * (Specification/basic/traits.tex, "Method Declarations") and from the choice of the most
  * specific one that applies (Specification/basic/overloading.tex, "Overloading Resolution"),
- * and from nothing else: not from the order of the extends clause, and not from which pass
- * looks first.
+ * and from nothing else: not from the order of the extends clause.
  *
- * Today seven passes of CodeGen write these methods, each of them deciding for itself which
- * (dumpMethodChaining, overrideBridges, laterSupertraitBridges, tupleElementsMethods,
- * narrowingBridges, dumpOverloadedMethodChaining and the dispatch methods that
- * generateTopLevelOverloads writes from its result).  The plan changes nothing that they
- * write.  ClassPlanComparison compares the two, where the property fortress.class.plan asks
- * for it.
+ * CodeGen writes the code of each declaration while it visits it, and every other method of
+ * the class from its plan: writePlanned, and the dispatch methods with
+ * generateTopLevelOverloads.  ClassPlanComparison compares a class with its plan, where the
+ * property fortress.class.plan asks for it.
  */
-final class ClassPlan {
+public final class ClassPlan {
 
     /** Whether, and into which file, the code generator compares the classes it writes with their plans. */
     static final String COMPARE_INTO = System.getProperty("fortress.class.plan");
@@ -176,7 +173,7 @@ final class ClassPlan {
     }
 
     /** A method declaration that a type has, at the instance at which the type has it. */
-    final class Member {
+    public final class Member {
         final Functional functional;
         final StaticTypeReplacer instance;
         /** The type that declares it, at its instance. */
@@ -200,7 +197,7 @@ final class ClassPlan {
             this.own = own;
             this.self = ((HasSelfType) f).selfPosition();
             this.overloadName = NodeUtil.nameString(instance.replaceIn(f.name())) + (f instanceof FunctionalMethod ? " self " + self : "");
-            this.hasBody = hasBodyInItsTrait(f, owner);
+            this.hasBody = CodeGen.hasBodyInItsTrait(f, owner);
             Span span = NodeUtil.getSpan(f.name());
             List<StaticParam> sps = f.staticParameters();
             StaticTypeReplacer byPlace = byPlace(sps, span);
@@ -239,7 +236,7 @@ final class ClassPlan {
 
         private String methodName;
         /** The name of the method by which a caller reaches it. */
-        String methodName() {
+        public String methodName() {
             if (methodName == null)
                 methodName = generic() ? NamingCzar.genericMethodName(new FnNameInfo(functional, api), self, api)
                                        : Naming.fmDottedName(NamingCzar.idOrOpToString((IdOrOp) functional.name()), self);
@@ -282,7 +279,7 @@ final class ClassPlan {
         }
 
         /** The class that holds its code: the class of the trait that declares it. */
-        String codeClass() {
+        public String codeClass() {
             return own ? codeClass : NamingCzar.jvmTypeDesc(owner, api, Flatten.Role.INTERFACE) + NamingCzar.springBoard;
         }
 
@@ -291,6 +288,27 @@ final class ClassPlan {
             if (generic()) return CodeGen.genericMethodClosureFinderSig;
             String s = NamingCzar.jvmSignatureFor(parameterType(), resultDesc(), 0, owner, api);
             return functional instanceof FunctionalMethod ? Naming.removeNthSigParameter(s, self + 1) : s;
+        }
+
+        public Functional functional() {
+            return functional;
+        }
+
+        /** The api, or this component, whose class holds its code. */
+        public APIName declaringApi() {
+            return owner.getName().getApiName().unwrap(api);
+        }
+
+        /** Whether the class that holds its code chooses, where a caller reaches it, among it and more specific declarations. */
+        public boolean dispatchedAtHome() {
+            ClassPlan home = ofTrait(owner.getName(), analyzer, api);
+            Member there = home == null ? null : home.member(functional);
+            return there != null && home.dispatches(there);
+        }
+
+        /** Whether it answers the type of no value, at a descriptor of its own. */
+        boolean returnsBottom() {
+            return functional.getReturnType().isSome() && instance.replaceIn(functional.getReturnType().unwrap()) instanceof BottomType;
         }
 
         String staticName() {
@@ -331,13 +349,6 @@ final class ClassPlan {
     @SuppressWarnings("unchecked")
     private static scala.collection.immutable.Set<String> taken(Set<String> names) {
         return Sets.toSet(names);
-    }
-
-    /** Whether the trait that declares the method f holds a body for it (CodeGen.hasBodyInItsTrait). */
-    private static boolean hasBodyInItsTrait(Functional f, TraitType declaring) {
-        if (f.body().isSome()) return true;
-        if (f instanceof FieldGetterOrSetterMethod && ((FieldGetterOrSetterMethod) f).fnDecl().isNone()) return false;
-        return declaring.getName().getApiName().isSome() && !f.mods().isAbstract();
     }
 
     final TraitType type;
@@ -562,38 +573,70 @@ final class ClassPlan {
     /**
      * The slots of the interface that a trait compiles to: those that its own declarations ask
      * for.  exported holds the declarations of the component's traits in the apis that it
-     * exports.  A method with a body that the trait's declaration there does not have answers
-     * in the interface itself, by a default method: an object of another component that has
-     * the trait does not know of it.
+     * exports.  An object of another component that has the trait does not know of a method
+     * that the trait's declaration there does not have, so the interface answers such a slot
+     * by a default method.  It does so where the trait declares the method, and where the
+     * supertraits, which extendsClause names as outside reads it, do not all give the trait's
+     * answer, as where a second one brings a more specific declaration.
+     *
+     * The JVM initializes with a class each interface with a default method that it has.  A
+     * trait's interface has a static initializer, which can ask for the object that is being
+     * initialized.  So the default methods stand in an interface of their own, which the
+     * trait's one extends (NamingCzar.unexportedMethods, takeUnexported).
      */
-    Map<String, Entry> interfaceEntries(Map<String, TraitIndex> exported) {
+    Map<String, Entry> interfaceEntries(Map<String, TraitIndex> exported, List<TraitTypeWhere> extendsClause, TypeAnalyzer outside) {
         Map<String, Entry> out = new TreeMap<String, Entry>();
         Map<String, Entry> answered = null;
+        List<ClassPlan> above = null;
         for (Member m : members) {
-            if (m.own) {
-                if (m.hasBody && !known(exported, m)) {
-                    if (answered == null) answered = classEntries(null);
-                    for (String name : m.generic() ? new String[] { m.methodName() } : new String[] { m.methodName(), NamingCzar.ownName(m.methodName(), true) })
-                        if (answered.containsKey(name + m.desc())) put(out, answered.get(name + m.desc()));
-                    continue;
+            boolean known = known(exported, m);
+            if (!known) {
+                if (answered == null) {
+                    answered = classEntries(null);
+                    above = ofSupertraits(extendsClause, outside, api);
                 }
-                Answer a = new Answer(m, Collections.<Member>emptyList());
-                put(out, new Entry(m.methodName(), m.desc(), Kind.ABSTRACT, null, a, m));
-                if (!m.generic())
-                    put(out, new Entry(NamingCzar.ownName(m.methodName(), true), m.desc(), Kind.ABSTRACT, null, a, m));
+                if (!m.own && answeredByEach(above, m)) continue;
             }
+            for (String name : names(m)) {
+                Entry e = known ? null : answered.get(name + m.desc());
+                if (e != null) put(out, e);
+                else if (m.own) put(out, new Entry(name, m.desc(), Kind.ABSTRACT, null, new Answer(m, Collections.<Member>emptyList()), m));
+            }
+            String elements = known ? null : elementsDesc(m);
+            if (elements != null && answered.containsKey(m.methodName() + elements)) put(out, answered.get(m.methodName() + elements));
         }
         for (Member m : members) {
             String elements = elementsDesc(m);
-            if (elements != null && !out.containsKey(m.methodName() + elements) && !takenAtElements(m, elements))
+            if (elements != null && known(exported, m) && !out.containsKey(m.methodName() + elements) && !takenAtElements(m, elements))
                 put(out, new Entry(m.methodName(), elements, Kind.ABSTRACT, null, answer(m), m));
         }
         return out;
     }
 
+    /** Takes out of a trait's interfaceEntries those with code, which stand in the interface of the unexported methods. */
+    static Map<String, Entry> takeUnexported(Map<String, Entry> entries) {
+        Map<String, Entry> out = new TreeMap<String, Entry>();
+        for (Entry e : entries.values()) if (e.kind != Kind.ABSTRACT) out.put(e.key(), e);
+        entries.keySet().removeAll(out.keySet());
+        return out;
+    }
+
+    /** The names at which a trait's interface has the method m: a caller's, and for its own plain one a dispatch's. */
+    private static String[] names(Member m) {
+        return m.own && !m.generic() ? new String[] { m.methodName(), NamingCzar.ownName(m.methodName(), true) } : new String[] { m.methodName() };
+    }
+
+    /** Whether each of the supertraits above that has m gives this type's answer at its slot. */
+    private boolean answeredByEach(List<ClassPlan> above, Member m) {
+        for (ClassPlan p : above)
+            if (p.member(m.functional) != null && !answeredBy(p, m, answer(m))) return false;
+        return true;
+    }
+
     /** Whether a component that imports the type of m, as exported declares it, knows of m. */
-    private static boolean known(Map<String, TraitIndex> exported, Member m) {
-        if (m.owner.getName().getApiName().isSome()) return true;
+    private boolean known(Map<String, TraitIndex> exported, Member m) {
+        Option<APIName> from = m.owner.getName().getApiName();
+        if (from.isSome() && !from.unwrap().equals(api)) return true;
         TraitIndex t = exported.get(m.owner.getName().getText());
         return t == null || declares(t, m);
     }
@@ -735,6 +778,29 @@ final class ClassPlan {
         }
     }
 
+    /**
+     * The flags of the methods written at entries, by key, that say which gives way where an
+     * instance of the type gives two one name and descriptor (Instantiater).
+     * Of two declarations that meet so, the more specific one here takes each call there, at
+     * whichever of the two slots it comes, so its code and what calls that alone stay.
+     */
+    Map<String, Integer> atInstance(Map<String, Entry> entries) {
+        Map<String, Integer> flags = new java.util.HashMap<String, Integer>();
+        if (type.getArgs().isEmpty()) return flags;
+        Map<String, Integer> alike = new java.util.HashMap<String, Integer>();
+        for (Entry e : entries.values()) {
+            String shape = e.name + " " + Flatten.parameterCount(e.desc);
+            Integer n = alike.get(shape);
+            alike.put(shape, n == null ? 1 : n + 1);
+        }
+        for (Entry e : entries.values()) {
+            if (e.inherited || alike.get(e.name + " " + Flatten.parameterCount(e.desc)) == 1) continue;
+            if (e.kind == Kind.BRIDGE && e.name.equals(e.toName)) flags.put(e.key(), Instantiater.PASSES_ON);
+            else if (e.kind == Kind.DISPATCH || e.kind == Kind.ABSTRACT || !answer(e.asked).below.isEmpty()) flags.put(e.key(), Instantiater.GIVES_WAY);
+        }
+        return flags;
+    }
+
     /** The bridge e to the slot of to, with the tuple that one of the two takes as one value where the other takes its elements. */
     private Entry joined(Entry e, Member to) {
         if (e.asked.generic() || to.generic() || Flatten.parameterCount(e.desc) == Flatten.parameterCount(e.toDesc) &&
@@ -823,6 +889,16 @@ final class ClassPlan {
     private boolean reachedAtSlotOf(Member o, Member b) {
         Member here = member(o.functional);
         return answer(here).top == b && here.slot().equals(b.slot());
+    }
+
+    /** The plans of the supertraits of the type, as the extends clause names them. */
+    private static List<ClassPlan> ofSupertraits(List<TraitTypeWhere> extendsClause, TypeAnalyzer analyzer, APIName api) {
+        List<ClassPlan> out = new ArrayList<ClassPlan>();
+        for (TraitTypeWhere t : extendsClause) {
+            ClassPlan p = t.getBaseType() instanceof TraitType ? ofTrait(((TraitType) t.getBaseType()).getName(), analyzer, api) : null;
+            if (p != null) out.add(p);
+        }
+        return out;
     }
 
     /** The plan of the first supertrait of the type, as the extends clause names it. */

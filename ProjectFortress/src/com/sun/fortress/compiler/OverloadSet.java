@@ -28,6 +28,7 @@ import org.objectweb.asm.Opcodes;
 
 import com.sun.fortress.compiler.OverloadSet.TaggedFunctionName;
 import com.sun.fortress.compiler.codegen.ClassNameBundle;
+import com.sun.fortress.compiler.codegen.ClassPlan;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
 import com.sun.fortress.compiler.codegen.FnNameInfo;
@@ -37,6 +38,7 @@ import com.sun.fortress.compiler.index.DeclaredMethod;
 import com.sun.fortress.compiler.index.FieldGetterOrSetterMethod;
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.compiler.index.FunctionalMethod;
+import com.sun.fortress.compiler.index.HasSelfType;
 import com.sun.fortress.compiler.index.HasTraitStaticParameters;
 import com.sun.fortress.compiler.index.Method;
 import com.sun.fortress.compiler.phases.CodeGenerationPhase;
@@ -1577,14 +1579,40 @@ members.get(0) + "\n" +
     }
 
     /*
+     * The static argument that a call of this set's template gives the static parameter sp of
+     * the arm f, the one at its place, where f has as many static parameters of its own as the
+     * principal member; else null.  An arm takes it where none of its parameters' types names
+     * sp, so that no argument tells it.
+     */
+    private StaticArg calledWith(TaggedFunctionName f, StaticParam sp) {
+        List<StaticParam> called = templateStaticParams();
+        int own = ownStaticParams(f), place = f.tagF.staticParameters().indexOf(sp) - firstOwnStaticParam();
+        return called != null && called.size() == own && 0 <= place && place < own && sp.getKind().equals(called.get(place).getKind())
+            ? STypesUtil.staticParamToArg(called.get(place)) : null;
+    }
+
+    /* How many of the static parameters of the closure f, from firstOwnStaticParam on, its declaration has. */
+    protected int ownStaticParams(TaggedFunctionName f) {
+        return f.tagF.staticParameters().size();
+    }
+    protected int firstOwnStaticParam() {
+        return 0;
+    }
+
+    /*
      * The function name from which the class of the generic member f is named: its own,
      * with the pawn where a dispatch of the scope takes its template class's name.
      */
     private String ownGenericFunctionName(TaggedFunctionName f) {
         String fname = functionName(f);
-        return NamingCzar.ownName(fname, overloadNames.takes(Naming.genericFunctionPkgClass(
+        return NamingCzar.ownName(fname, takenByDispatch(f, Naming.genericFunctionPkgClass(
                 NamingCzar.javaPackageClassForApi(f.tagA), fname,
                 Naming.LEFT_OXFORD + Naming.RIGHT_OXFORD, instanceArrowSchema(f))));
+    }
+
+    /* Whether a dispatch of the scope that declares the generic member f takes the name templateClass of f's template. */
+    protected boolean takenByDispatch(TaggedFunctionName f, String templateClass) {
+        return overloadNames.takes(templateClass);
     }
 
     public void generateCall(MethodVisitor mv, int firstArgIndex, int one_if_method_closure) {
@@ -1666,8 +1694,9 @@ members.get(0) + "\n" +
                 TypeStructure[] f_type_structures = new TypeStructure[parameters.size()];
                 type_structures[i] = f_type_structures;
     
+                int self = f != specificDispatchOrder[i] ? Naming.NO_SELF : selfIndex();
                 for (int j = 0; j < parameters.size(); j++) {
-                    if (j != selfIndex()) {
+                    if (j != self) {
                         Type t = oa.getParamType(eff,j);
                         if (atT != null) t = atT.replaceIn(t);
                         TypeStructure type_structure = makeTypeStructure(t, spmap, 1, storeAtIndex, staticParams, eff);
@@ -1701,11 +1730,13 @@ members.get(0) + "\n" +
             // in the inference even if the firstArgIndex is 1 so that we can include it in inference
             // and dispatch
             //KBN-WIP is there a cleaner way to do this?
-            int offset = (element_arms[i] || f_type_structures.length == specificDispatchOrder[i].getParameters().size()) ?
-                    firstArgIndex : 0; 
+            /* A generic method's closure takes self first and then the other arguments, wherever its declaration has self. */
+            boolean closure = f != specificDispatchOrder[i];
+            int self = closure ? Naming.NO_SELF : selfIndex();
+            int offset = (element_arms[i] || !closure) ? firstArgIndex : 0; 
 
             for (int j = 0; j < f_type_structures.length; j++) {
-                if (j != selfIndex()) {
+                if (j != self) {
                     //inference needed if the type structure contains generics TODO: do generics not appearing in the parameters make sense?  probably not, but might need to deal with them.
                     if (f_type_structures[j].containsTypeVariables)
                         infer = true;
@@ -1715,8 +1746,8 @@ members.get(0) + "\n" +
             if (infer || !last_case)
                 for (int j = 0; j < f_type_structures.length; j++) {
                     // Load actual parameter
-                    if (j != selfIndex()) {
-                        mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, offset));
+                    if (j != self) {
+                        mv.visitVarInsn(Opcodes.ALOAD, closure ? j : argumentLocal(j, offset));
                         f_type_structures[j].emitInstanceOf(mv, lookahead, true);
                     }
                 }
@@ -1888,7 +1919,13 @@ members.get(0) + "\n" +
                     } else if (contravariantInstances.size() == 0) { //we can do inference for covariant-only occurrences
                          
                         boolean started = false;
-                        if (covariantInstances.size() > 0) {
+                        StaticArg called = instances == null || instances.isEmpty() ? calledWith(functionsToCall[i], sp) : null;
+                        if (called != null) {
+                            started = true;
+                            mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.magicInterpClass,
+                                    Naming.opForString(MethodInstantiater.RTTI_METHOD, NamingCzar.instantiatedGenericDecoration(Useful.list(called), ifNone)),
+                                    "()" + Naming.RTTI_CONTAINER_DESC);
+                        } else if (covariantInstances.size() > 0) {
                             started = true;
                             mv.visitVarInsn(Opcodes.ALOAD, covariantInstances.get(0));
                            
@@ -1960,7 +1997,7 @@ members.get(0) + "\n" +
                 
                 //load instance cache table to avoid classloader when possible
                 String tableName = this.generateClosureTableName(specificDispatchOrder[i]); //use original function for table name
-                String tableOwner = this.generateClosureTableOwner(f);
+                String tableOwner = this.generateClosureTableOwner(specificDispatchOrder[i]);
                 mv.visitFieldInsn(Opcodes.GETSTATIC, tableOwner, tableName, Naming.CACHE_TABLE_DESC);
                 
                 //load template class name
@@ -2029,7 +2066,7 @@ members.get(0) + "\n" +
                 //load parameters
                 for (int j = 0; j < f_type_structures.length; j++) {
                     // Load actual parameter
-                    if (j != selfIndex()) {
+                    if (j != self) {
                         mv.visitVarInsn(Opcodes.ALOAD, j ); // DRC back this out+ one_if_method_closure); // + firstArgIndex); KBN if a method, parameters already converted
                         //no cast needed here - done by apply method
                         if (tuple_arms[i] != null)
@@ -2061,7 +2098,7 @@ members.get(0) + "\n" +
                     ((VarargsExpansion) f.tagF).plainCount() : f_type_structures.length;
                 for (int j = 0; j < loaded; j++) {
                     // Load actual parameter
-                    if (j != selfIndex()) {
+                    if (j != self) {
                         mv.visitVarInsn(Opcodes.ALOAD, argumentLocal(j, firstArgIndex));
                         InstantiatingClassloader.generalizedCastTo(mv, f_type_structures[j].fullname);
                         if (tuple_arms[i] != null)
@@ -2380,6 +2417,16 @@ members.get(0) + "\n" +
         }
     }
 
+    /**
+     * Writes the method by which a caller reaches the declaration asked, which is none of this
+     * set's members, and which chooses among them as a dispatch method does.
+     */
+    public void generateDefinitionFor(Functional asked, CodeGenClassWriter cv) {
+        split(false);
+        principalMember = new TaggedFunctionName(ifNone, asked);
+        generateAnOverloadDefinitionInner(NodeUtil.nameSuffixString(name), cv);
+    }
+
     protected String chooseName(String callers_name,
             String nameSuffixString) {
         return callers_name;
@@ -2691,6 +2738,8 @@ members.get(0) + "\n" +
         final int invokeOpcode;
         final ClassNameBundle cnb;
         final CodeGen cg;
+        /* The inherited methods that generateCall calls as closures (getFunctionToCall). */
+        private final Map<Functional, ClassPlan.Member> arms = new java.util.IdentityHashMap<Functional, ClassPlan.Member>();
         
         ForTraitOrObject(
                 final APIName apiname, IdOrOpOrAnonymousName name,
@@ -2918,7 +2967,9 @@ members.get(0) + "\n" +
          */
         @Override
         protected String generateClosureTableName(TaggedFunctionName f) {
-            String tableName = NamingCzar.genericMethodName(new FnNameInfo(f.tagF, f.tagA),((Method)f.tagF).selfPosition(),f.tagA);
+            ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+            if (inherited != null) return Naming.cacheTableName(inherited.methodName());
+            String tableName = NamingCzar.genericMethodName(new FnNameInfo(f.tagF, f.tagA),((HasSelfType)f.tagF).selfPosition(),f.tagA);
             return Naming.cacheTableName(tableName);
         }
         
@@ -2929,16 +2980,27 @@ members.get(0) + "\n" +
          */
         @Override
         protected String generateClosureTableOwner(TaggedFunctionName f) {
-            FnNameInfo info = new FnNameInfo(f.tagF, f.tagA);
-            Method m = (Method) f.tagF;
-            Id declaringTO = m.declaringTrait();
-            
-            ClassNameBundle cnb = this.cg.new_ClassNameBundle(declaringTO, 
-                                                              info.getTrait_static_params(), 
-                                                              null);
-            return  m.declarerIsObject() ? cnb.className : (cnb.className + NamingCzar.springBoard);
+            ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+            return inherited != null ? inherited.codeClass()
+                 : invokeOpcode == Opcodes.INVOKEINTERFACE ? cnb.className + NamingCzar.springBoard : cnb.className;
         }
         
+        /* A method's closure has the static parameter of self before its own, and the trait's or object's after them. */
+        @Override
+        protected int ownStaticParams(TaggedFunctionName f) {
+            return f.tagF.staticParameters().size() - 1 - ((HasTraitStaticParameters) f.tagF).traitStaticParameters().size();
+        }
+        @Override
+        protected int firstOwnStaticParam() {
+            return 1;
+        }
+
+        /* An inherited method's template is named by its own trait's scope. */
+        @Override
+        protected boolean takenByDispatch(TaggedFunctionName f, String templateClass) {
+            return arms.containsKey(f.tagF) ? arms.get(f.tagF).dispatchedAtHome() : super.takenByDispatch(f, templateClass);
+        }
+
         /**
          * version for methods - for right now it is a copy of the original with extra logic
          * to add the self type parameter to the disambiguating arrow schema for generic methods.
@@ -2999,8 +3061,8 @@ members.get(0) + "\n" +
          */
         @Override
         protected String functionName(TaggedFunctionName f) {
-            Method m = (Method)f.tagF;
-            String methodName = NamingCzar.idOrOpToString(m.name());
+            HasSelfType m = (HasSelfType) f.tagF;
+            String methodName = NamingCzar.idOrOpToString((IdOrOp) f.tagF.name());
             String traitName = NamingCzar.idOrOpToString(m.declaringTrait());
             return traitName + Naming.UP_INDEX + methodName;
         }
@@ -3029,12 +3091,19 @@ members.get(0) + "\n" +
         @Override
         protected TaggedFunctionName getFunctionToCall(TaggedFunctionName f) {
             if (f.tagF.staticParameters().size() > 0) {
-                //NOTE selfIndex should be NO_SELF since this is a (non-functional) method overload set
-                //  Also know that f.tagF will be a DeclaredMethod
-                FnDecl new_fndecl = cg.convertGenericMethodToClosureDecl(((FnDecl) ((Method)f.tagF).ast()), selfIndex, f.tagF.getSpan());
-                Functional new_functional = new DeclaredMethod(new_fndecl, (DeclaredMethod)f.tagF);
-                
-                return new TaggedFunctionName(f.tagA, new_functional);
+                /* An inherited one as its own trait declares it: its template is over the trait's static
+                 * parameters, whose arguments the receiver's run-time type gives. */
+                ClassPlan.Member inherited = cg.inheritedMember(f.tagF);
+                Functional declared = inherited == null ? f.tagF : inherited.functional();
+                FnDecl d = CodeGen.convertGenericMethodToClosureDecl(
+                    declared instanceof FunctionalMethod ? ((FunctionalMethod) declared).ast() : (FnDecl) ((DeclaredMethod) declared).ast(),
+                    selfIndex, declared.getSpan(), inherited == null ? cg.currentTraitObjectDecl.getHeader().getStaticParams()
+                                                                     : ((HasTraitStaticParameters) declared).traitStaticParameters());
+                Functional closure = declared instanceof FunctionalMethod ? new DeclaredMethod(d, (FunctionalMethod) declared)
+                                                                          : new DeclaredMethod(d, (DeclaredMethod) declared);
+                if (inherited == null) return new TaggedFunctionName(f.tagA, closure);
+                arms.put(closure, inherited);
+                return new TaggedFunctionName(inherited.declaringApi(), closure);
             } else
                 return f;
         }
