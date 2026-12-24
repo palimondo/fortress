@@ -91,14 +91,17 @@ def of_the_suites(logs, out):
     todo = []
     for name, folder, jar in (('one-library', one, 'fortress.FortressLibrary.jar'), ('prelude', prelude, 'fortress.CompilerBuiltin.jar')):
         todo.append(Reading(name, folder, wrong=None if jar in names(folder) else 'no ' + jar + ' in ' + folder))
+    made = {t: os.path.join(ROOT, 'ProjectFortress', 'test-caches', t) for t in TRACKS}
+    just_made = any(os.path.isdir(m) for m in made.values())        # else testSystem has run, or this step
     for t in TRACKS:
-        made, kept, library = os.path.join(ROOT, 'ProjectFortress', 'test-caches', t), os.path.join(out, t), one if t == 'fast-onelibrary' else prelude
-        if jars(made):
+        kept, library = os.path.join(out, t), one if t == 'fast-onelibrary' else prelude
+        if just_made:                                               # what a testFast before it left goes, also where this one left nothing
             shutil.rmtree(kept, ignore_errors=True)
-            shutil.move(made, kept)
+            if os.path.isdir(made[t]):
+                shutil.move(made[t], kept)
         own = names(kept)
         lacks = [j for j in jars(library) if os.path.basename(j) not in own]            # a track that compiled no library reads the gate's
-        todo.append(Reading(t, kept, lacks, wrong=None if own - names(library) else 'no program in ' + made))
+        todo.append(Reading(t, kept, lacks, wrong=None if own - names(library) else 'testFast left no program in ' + made[t]))
     with ThreadPoolExecutor(4) as pool:
         return list(pool.map(lambda r: r.read(out), todo))
 
