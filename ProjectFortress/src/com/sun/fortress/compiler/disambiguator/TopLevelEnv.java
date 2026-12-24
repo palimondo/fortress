@@ -332,7 +332,7 @@ public class TopLevelEnv extends NameEnv {
                                                                              name,
                                                                              NodeUtil.getSpan(name));
             else if (_current instanceof ComponentIndex)
-                result_id = apiQualifyIfComponentExports(((ComponentIndex) _current), name);
+                result_id = apiQualifyIfComponentExports(((ComponentIndex) _current), _originalGlobalEnv, name);
             else result_id = name;
 
 
@@ -351,16 +351,18 @@ public class TopLevelEnv extends NameEnv {
      * If the given {@code ComponentIndex} exports an API that contains this type name,
      * we should qualify this type name with the API that is being exported. This is done
      * so that this and other APIs can agree on which particular type is being referred to.
+     * An API and one that it comprises both contain the type.  Where the component exports
+     * the API of its own name, that is the one: a client names the component's classes by it.
      */
-    private Id apiQualifyIfComponentExports(ComponentIndex comp, Id name) {
+    public static Id apiQualifyIfComponentExports(ComponentIndex comp, GlobalEnvironment env, Id name) {
         Option<Id> result_ = Option.none();
 
         for (APIName api_name : comp.exports()) {
 
             // TODO: We don't really need this, but for now since there is no Executable...
-            if (!_originalGlobalEnv.definesApi(api_name)) continue;
+            if (!env.definesApi(api_name)) continue;
 
-            ApiIndex api = _originalGlobalEnv.api(api_name);
+            ApiIndex api = env.api(api_name);
 
             if (api.typeConses().containsKey(name)) {
 
@@ -369,6 +371,7 @@ public class TopLevelEnv extends NameEnv {
                  *   return NI.nyi("Disambiguator cannot yet handle the same Component providing the implementation for multiple APIs: " + name);
                  */
                 result_ = Option.some(NodeFactory.makeId(api_name, name, NodeUtil.getSpan(name)));
+                if (api_name.equals(comp.name())) break;
             }
         }
 

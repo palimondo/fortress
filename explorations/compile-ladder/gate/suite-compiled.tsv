@@ -60,6 +60,7 @@ tests/ColonOperator.fss	one
 tests/ComparisonAtNaNWalk.fss	one
 tests/ComparisonLazyLexico.fss	one
 tests/ComparisonSqcapWalk.fss	one
+tests/CompoundApiOwnTypeWalk.fss	one
 tests/CompoundAssignFieldIntersectionWalk.fss	one
 tests/ComprisesCoverReturn.fss	one
 tests/ComprisesEligibleExtenders.fss	one

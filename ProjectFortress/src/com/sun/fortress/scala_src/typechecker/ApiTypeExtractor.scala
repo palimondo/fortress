@@ -13,6 +13,7 @@ package com.sun.fortress.scala_src.typechecker
 
 import _root_.java.util.ArrayList
 import com.sun.fortress.compiler.GlobalEnvironment
+import com.sun.fortress.compiler.disambiguator.TopLevelEnv
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
@@ -54,6 +55,22 @@ class ApiTypeExtractor(component: ComponentIndex,
   def getErrors() = errors
   private def error(s:String, n:Node) = errors.add(TypeError.make(s,n))
 
+  /* A type that an exported api gives, with the component's own types named as the
+   * component's text names them (TopLevelEnv.apiQualifyIfComponentExports): an api and
+   * one that it comprises give one type two names. */
+  private object InOwnNames extends Walker {
+    override def walk(node: Any): Any = node match {
+      case id@SId(info, Some(_), text) =>
+        val simple = SId(info, None, text)
+        val own = if ( component.typeConses.containsKey(simple) )
+                    TopLevelEnv.apiQualifyIfComponentExports(component, globalEnv, simple)
+                  else id
+        if ( ExportChecker.equalIds(own, id)(globalEnv) ) own else id
+      case _ => super.walk(node)
+    }
+  }
+  private def inOwnNames[T <: TypeOrPattern](t: T): T = InOwnNames.walk(t).asInstanceOf[T]
+
   private def isExported(o: TraitObjectDecl): Option[(APIName, Type)] = {
     val name = NodeUtil.getName(o)
     for ( api <- exports.keySet ) {
@@ -62,7 +79,7 @@ class ApiTypeExtractor(component: ComponentIndex,
            NodeUtil.isObject(typeConses.get(name)) ) {
         val od = typeConses.get(name).ast.asInstanceOf[ObjectDecl]
         toOption(NodeUtil.getParams(od)) match {
-          case Some(_) => return Some((api, NodeUtil.getParamType(od).unwrap))
+          case Some(_) => return Some((api, inOwnNames(NodeUtil.getParamType(od).unwrap)))
           case _ =>
         }
       }
@@ -72,10 +89,10 @@ class ApiTypeExtractor(component: ComponentIndex,
 
   private def isExported(f: FnDecl, isMethod: Option[IdOrOpOrAnonymousName]): Option[(APIName, Type, Type)] = {
     def reportFnDecl(api: APIName, fd: FnDecl) = {
-      Some((api, NodeUtil.getParamType(fd), NodeUtil.getReturnType(fd).unwrap))
+      Some((api, inOwnNames(NodeUtil.getParamType(fd)), inOwnNames(NodeUtil.getReturnType(fd).unwrap)))
     }
     def reportLValue(api: APIName, lvalue: LValue) = {
-      val typeInAPI = lvalue.getIdType.unwrap.asInstanceOf[ArrowType]
+      val typeInAPI = inOwnNames(lvalue.getIdType.unwrap.asInstanceOf[ArrowType])
       Some((api, typeInAPI.getDomain, typeInAPI.getRange))
     }
     val name = NodeUtil.getName(f)
@@ -178,7 +195,7 @@ class ApiTypeExtractor(component: ComponentIndex,
               if ( tindex.fields.keySet.contains(name) )
                 tindex.fields.get(name) match {
                   case SDeclaredVariable(lvalue) =>
-                    return SLValue(info, name, mods, lvalue.getIdType, mutable)
+                    return SLValue(info, name, mods, toOption(lvalue.getIdType).map(inOwnNames(_)), mutable)
                 }
             }
           }
@@ -189,7 +206,7 @@ class ApiTypeExtractor(component: ComponentIndex,
             if ( variables.keySet.contains(name) )
               variables.get(name) match {
                 case SDeclaredVariable(vInAPI) =>
-                  return SLValue(info, name, mods, vInAPI.getIdType, mutable)
+                  return SLValue(info, name, mods, toOption(vInAPI.getIdType).map(inOwnNames(_)), mutable)
               }
           }
           v
@@ -207,7 +224,7 @@ class ApiTypeExtractor(component: ComponentIndex,
   private def sameParamTypes(f: FnDecl, fd: FnDecl): Boolean = {
     def same(a: Option[_], b: Option[_]) = (a, b) match {
       case (None, None) => true
-      case (Some(x: Type), Some(y: Type)) => ExportChecker.equalTypes(x, y)
+      case (Some(x: Type), Some(y: Type)) => ExportChecker.equalTypes(x, y)(globalEnv)
       case _ => false
     }
     val ps = toListFromImmutable(NodeUtil.getParams(f))
@@ -263,7 +280,7 @@ class ApiTypeExtractor(component: ComponentIndex,
             ps.zip(qs).forall {
               case (p, _) if paramWithoutType(p) || isSelf(p) => true
               case (p, Some(q)) => toOption(p.getIdType).exists {
-                case pt: Type => ExportChecker.equalTypes(pt, q)
+                case pt: Type => ExportChecker.equalTypes(pt, q)(globalEnv)
                 case _ => false
               }
               case _ => false
