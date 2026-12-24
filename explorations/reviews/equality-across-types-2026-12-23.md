@@ -66,6 +66,8 @@ The specification says so, in one sentence for all five operators: `<`, `≤`, `
 
 The finished form follows from the revival's own rule. An implicit conversion may not lose anything (P-74), so the Draft's `true` for 3 and 3.0 stays, and its rounded `true` for 2^53 + 1 and 2^53 goes. That is the comparison by exact value.
 
+One of the ten pairs shows that the gap is not about lost precision alone. Every `NN32` fits into an `RR64`, and the conversion is written out only because with it a `ZZ32` beside an `NN32` would have two types to meet at (P-74). An `=` that refuses there, or says `false`, does so for a reason that has nothing to do with the two numbers.
+
 ## 2. The team's word, in order of time
 
 `n = x` is always the `ZZ64` 3 beside the `RR64` 3.0. "Read" means that I read the code at that commit and did not run it.
