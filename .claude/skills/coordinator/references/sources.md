@@ -738,3 +738,12 @@ The curator in chat, 2026-12-24, 10:40 UTC: "Note for after the compaction, we n
 
 - `SKILL.md`, "The standing goal", the bullet on context: a changed meaning, the copy's prompt is that one sentence and retells nothing, in place of the question. The hook is `.claude/hooks/copy-question.sh`, and the sentence in `.claude/hooks/after-compaction.sh` follows.
 - The same bullet, settled by the coordinator: the question added to the prompt only where several copies run, and the call that finishes the work made again. After the cold read of the same day: the ask said as the work that the coordinator was about to do, the hook by its path, and the launch of a copy let through.
+
+## The copies, back to the curator's idea, 2026-12-24
+
+- `SKILL.md`, "The standing goal", the first bullet on copies: rewritten in the words that the coordinator put to the curator at 12:1x UTC and that he took ("idea, and we should then check it in a cleared context"). Its ground, his words, fetched by a scout from the transcripts: 2026-12-19, 10:45, "fork yourself, let you finish that idea, and get back a message from that fork back to the main thread, and save yourself here for the highest level thinking"; 11:10 the same day, the trouble to follow instructions deep in the context; 2026-12-22, 11:34, "Nothing saves the extra work. ... just this sedimentation pattern is the benefit"; 2026-12-24, 11:59, "Record is essential knowledge. ... That's why reading record is exempted."
+- Cut, since no word of his stands behind them: the limit of 20K characters for one message (the coordinator's proposal of 2026-12-22, 07:44, against his exemption of the record), "One quick look stays yours", and the measure of the answer against the work as the test of the choice.
+- The two bullets after it keep what the old one said beside the idea: how a copy is launched, the hook, fresh workers, and the passages of an ask.
+- `.claude/hooks/after-compaction.sh` says the same, for a compaction and a clear. The hook `copy-question.sh` is again as he ordered it, at the second tool call, with the record and small tools let through; a form that measured what a turn had read is gone.
+- `references/delegating.md`, "Which tier runs what": a copy fetches a small thing since it knows which words are meant; the reason by cost is cut.
+- After a cold read of the same day: what goes to a copy and what to a fresh worker, said by what the work needs, and the question for each of several copies in the text of `after-compaction.sh`.
