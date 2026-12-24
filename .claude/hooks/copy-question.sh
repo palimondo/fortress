@@ -23,7 +23,7 @@
 #                  - our own tools under explorations/coordinator/tools/, and the sums of workbench.py;
 #                  - each call that writes, git add, commit and push, and a long command, since to make it again
 #                    costs its whole text.
-#                  A shell command that holds "no-copy: " and a reason, in a comment or an echo, passes knowingly:
+#                  A shell command that holds "no-clone: " and a reason, in a comment or an echo, passes knowingly:
 #                  the coordinator has asked itself, and the rest of the turn is not asked ("own" below). The
 #                  reason stands in the transcript, where copy-hook-stops.py lists it. The curator, 12:3x: "some kind
 #                  of override keyword that you echo or somehow use in a shell script if you want to bypass it
@@ -47,7 +47,7 @@ IFS='|' read -r agent session prompt event free own < <(jq -r '
       elif $tool == "Bash" then ($in.command // "") | length > 1000 or record
         or test("coordinator/tools/|batch[0-9]+[a-z]?/check\\.sh|workbench\\.py (--at|--sum)|\\bgit (-C \\S+ )?(add|commit|push)\\b|<<-?\\s*[\"\u0027]?\\w")
       else ($in.file_path // $in.path // "") | record end;
-  def own: .tool_name == "Bash" and (.tool_input.command // "" | test("\\bno-copy: *\\w"));
+  def own: .tool_name == "Bash" and (.tool_input.command // "" | test("\\bno-clone: *\\w"));
   [.agent_id // .agent_type, .session_id, .prompt_id, .hook_event_name, (free | tostring), (own | tostring)] | map(. // "") | join("|")' 2>/dev/null)
 [[ -n $agent || -z $session || -n ${FORTRESS_HEADLESS:-} ]] && exit 0
 grep -qz '^CLAUDECODE=' "/proc/${CLAUDE_PID:-none}/environ" 2>/dev/null && exit 0
@@ -72,7 +72,7 @@ case $event in
     if [[ $p != "$prompt" ]]; then put "$prompt" looked; exit 0; fi
     case $stage in
       looked) put "$prompt" asking
-        stop 'This is your second tool call in this turn, stopped once, as the curator ordered. Is the answer all that you need from this work? Then a copy of yourself can finish it: launch it with the Agent tool, subagent_type "fork", and this prompt: "You are a copy. Finish the ask and inform the main coordinator." It knows everything that you know, so retell nothing, and only its answer settles in your context. If the work must stay with you, or if this call finishes it, make the same call again: it passes, and you are not asked again in this turn. When you know it beforehand, end the first command with a comment, # no-copy: and why; then you are not stopped at all. The curator knows of this stop, so your answer needs no word on it.' ;;
+        stop 'This is your second tool call in this turn, stopped once, as the curator ordered. Is the answer all that you need from this work? Then a copy of yourself can finish it: launch it with the Agent tool, subagent_type "fork", and this prompt: "You are a copy. Finish the ask and inform the main coordinator." It knows everything that you know, so retell nothing, and only its answer settles in your context. If the work must stay with you, or if this call finishes it, make the same call again: it passes, and you are not asked again in this turn. When you know it beforehand, end the first command with a comment, # no-clone: and why; then you are not stopped at all. The curator knows of this stop, so your answer needs no word on it.' ;;
       asking) ((now - at > 30)) || stop 'Stopped with the call before it in this message.' ;;
     esac ;;
 esac

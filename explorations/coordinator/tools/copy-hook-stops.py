@@ -3,7 +3,7 @@
 # time such as 2026-12-24T11:43, or since the last compaction: each stop, the call that it stopped, what came next (a copy, the same call
 # again, another call, or the turn's end), and the tokens of results that still came in that turn, estimated at 3 characters a token.
 # A stop was worth it where a copy came next; one after which only little came was not. For the curator's question of 2026-12-24, 11:48
-# UTC, how the hook does in its first session. Then each turn that passed the hook knowingly, by "no-copy: " in a command, with its reason.
+# UTC, how the hook does in its first session. Then each turn that passed the hook knowingly, by "no-clone: " in a command, with its reason.
 import json, os, re, sys
 
 path = f"/root/.claude/projects/-home-user-fortress/{os.environ.get('CLAUDE_CODE_SESSION_ID') or 'fe616d40-a9c6-56d7-9da1-7168a172765d'}.jsonl"
@@ -35,7 +35,7 @@ for i, (turn, ts, b) in enumerate(calls):
     print(f"{ts[5:16].replace('T', ' ')}  {b['name']}: {what}  -> {nxt}; {sum(size.get(c['id'], 0) for c in rest) / 3000:.1f}K of results after it")
 own = {}
 for turn, ts, b in calls:
-    m = b['name'] == 'Bash' and re.search(r'\bno-copy: *(\w[^\n"\']*)', b['input'].get('command', ''))
+    m = b['name'] == 'Bash' and re.search(r'\bno-clone: *(\w[^\n"\']*)', b['input'].get('command', ''))
     if m: own.setdefault(turn, (ts, m[1].strip()))
 for ts, why in own.values(): print(f"{ts[5:16].replace('T', ' ')}  passed knowingly: {why[:100]}")
 print(f"{len(own)} turns passed knowingly; {sum(count.values())} stops in {turns} turns" + ''.join(f"; {n} times {w} came next" for w, n in count.items()))
