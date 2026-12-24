@@ -537,6 +537,7 @@ tests/testRR32.fss	one
 tests/testerTest.fss	one
 tests/tparams0.fss	one
 tests/traitTest1.fss	one
+tests/tupleInfer.fss	one
 tests/tupleTest1.fss	one
 tests/tupleTest2.fss	one
 tests/tupleTypeParam.fss	one
