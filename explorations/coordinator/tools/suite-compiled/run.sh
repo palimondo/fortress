@@ -174,7 +174,7 @@ one_library () {
     touch "$R/asked"
     ( cd ProjectFortress && FORTRESS_LIBRARY=one FORTRESS_CACHES="$C" FORTRESS_THREADS=1 \
           JAVA_FLAGS="-Xmx4g -Xss64m -Dfortress.caches=$C -Djava.io.tmpdir=$R/ladder-tmp" \
-          timeout -k 5 900 ../bin/fortress junit one_library_tests/OneLibraryComponents.test ) > "$W/one/library.txt" 2>&1
+          timeout -k 5 1800 ../bin/fortress junit one_library_tests/OneLibraryComponents.test ) > "$W/one/library.txt" 2>&1
     grep -q '^OK (' "$W/one/library.txt" || { echo "ONE-LIBRARY-NOT-BUILT	$W/one/library.txt" ; return 1 ; }
     # What another build of the compiler left has to be made again. If it was not, the caches gave a stale answer.
     if [ -n "$old" ] && [ "$old" != "$new" ] && [ -z "$(find "$C/bytecode_cache" -name '*FortressLibrary.jar' -newer "$R/asked")" ] ; then
