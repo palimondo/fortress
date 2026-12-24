@@ -11,6 +11,8 @@ was not kept, or finishes it.
                                                   points, the price up to each, and how much of the complaints and rules they hold together
   across.py ARGS.json --read READING [MATTER...]  reads these matters, by the reading's settings; a number takes so many from the top of the
                                                   plan, "all" takes all. The ties go to OUT/ties-READING.json
+  across.py ARGS.json --rules READING             after the matters: the complaints and admissions that no matter has tied to what they
+                                                  break, held against all rules of the curator's, whatever matter they were given in
   across.py ARGS.json --prompt READING MATTER     a question as the reader gets it, without a session
   across.py ARGS.json --store READING DIR         the ties as the lens "across" in DIR, a folder like the workbench's, which holds the marks
   across.py ARGS.json --state                     what each reading has cost
@@ -84,6 +86,18 @@ STANDS = '''
 Then two more lines, on the whole matter as it is after the last point:
 - ["S", [numbers]]: what holds. As few points as say it all, at most fifteen: the rules, decisions, names and forms that are in force, each by the point that says it last and best. Leave out what was replaced, what is finished and needs nothing more, and what was only told.
 - ["O", [numbers]]: what was agreed or promised and never came to be: no later point says that it was done, and nothing else took its place. At most ten, the weightiest first, each by the point that agreed to it or promised it. What is only a few hours old, or was wanted and never agreed, does not belong here.'''
+RULES = '''Below stand two lists of points out of a long conversation between two people who revive a programming language. ''' + I.WHO + ''' A line with "====" gives the day on which a new part of the talk began. Between two parts the coordinator lost its memory and began again from notes.
+
+The first list: what the curator had said that is to hold beyond one time, a rule, a requirement, a measure to judge by.
+
+%s
+
+The second list: where the curator found something wrong, or the coordinator admitted a mistake.
+
+%s
+
+Say for each point of the second list whether it shows that a rule of the first list was not kept, one said in an EARLIER part. The rule may have been said on quite another matter, for that is why nobody has noticed: a rule about how structures are designed is broken by one repair of one cache. Test: read the rule alone. Would somebody who had it before their eyes have done otherwise here? A rule that only speaks of the same thing is none, nor is one so wide that every fault breaks it, such as "work with care". Most points have none. Take the one rule that says it most plainly, two at most.
+Answer with one line for each find and nothing else, a JSON list: [number of the point, [numbers of the rules]], and ["Z"] as the last line.'''
 SEES = {'gloss': 'one sentence that says it.', 'words': 'their words.', 'both': 'their words; behind "=" one sentence of a reader that says it.'}
 
 
@@ -242,9 +256,9 @@ def part(M, p):
     return M.text[B.bare(p['id'])].part
 
 
-def listed(M, P, sees):
-    out, last, first = [], None, None
-    for n, p in enumerate(P, 1):
+def listed(M, P, sees, before=0):
+    out, last = [], None
+    for n, p in enumerate(P, before + 1):
         if part(M, p) != last:
             last = part(M, p)
             out.append('==== %s' % M.ts(p)[:10])
@@ -323,6 +337,44 @@ def read(a, M, name, only):
         json.dump(old, f, ensure_ascii=False, indent=0)
     for m, o in out.items():
         print('%s: %d ties, %s' % (m, len(o['ties']), dict(collections.Counter(t for _, t, _ in o['ties']))), '%d questions lost' % o['lost'] if o['lost'] else '')
+
+
+def rules(a, M, name, only=None):
+    """What a matter can't show, since the rule was given in another one: the complaints and admissions that no matter has tied to anything are
+    held against all rules of the curator's. The ties stand under a matter of their own, "rules"."""
+    r, path = a['readings'][name], '%s/ties-%s.json' % (a['out'], name)
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    tied = {p for m, x in old.items() if m != 'rules' for p, t, _ in x['ties'] if t == 'unkept'}
+    P = [p for p in M.points.values() if bears(M, p)]
+    said = [p for p in P if M.who(p['id']) == 'curator' and 'standing' in p['more']]
+    asks = [p for p in P if finds_fault(M, p) and (p['act'] != 'question' or 'negative' in p['more']) and (p['act'] != 'request' or 'negative' in p['more']) and (p['id'] in only if only else p['id'] not in tied)]
+    S, jobs = sessions(a, 'rules-' + name), []
+
+    def checker(R_, L):
+        def check(text):
+            got, bad = [], []
+            for x in lines_any(text):
+                if x == ['Z']:
+                    continue
+                n, to = (R.number(x[0]), [R.number(m) for m in (x[1] if isinstance(x[1], list) else [x[1]])]) if len(x) == 2 else (None, [])
+                if not n or not len(R_) < n <= len(R_) + len(L) or any(not m or m > len(R_) for m in to):
+                    bad.append('no line of the form [number of a point of the second list, [numbers of the first]]: ' + json.dumps(x)[:90])
+                    continue
+                p = L[n - len(R_) - 1]
+                got += [[p['id'], 'unkept', R_[m - 1]['id']] for m in to if part(M, R_[m - 1]) < part(M, p) and B.bare(R_[m - 1]['id']) != B.bare(p['id'])]
+            return got, bad + ['the last line ["Z"] is missing'] * ('"Z"' not in text)
+        return check
+    for k in range(0, len(asks), 150):
+        L = asks[k:k + 150]
+        R_ = [p for p in said if part(M, p) < part(M, L[-1])]
+        if R_:
+            jobs.append(Job('rules:%d' % (k // 150), (names(a).get(r['reader'], r['reader']), r['effort']), RULES % (listed(M, R_, r['sees']), listed(M, L, r['sees'], len(R_))), checker(R_, L)))
+    got = S.ask(jobs)
+    ties = [t for x in got if x for t in x]
+    old['rules'] = {'ties': ties, 'stands': [], 'open': [], 'lost': sum(x is None for x in got)}
+    with open(path, 'w') as f:
+        json.dump(old, f, ensure_ascii=False, indent=0)
+    print('%d complaints and admissions held against %d rules: %d ties, %d questions lost' % (len(asks), len(said), len(ties), old['rules']['lost']))
 
 
 # ---- what comes out ----
@@ -507,6 +559,8 @@ def main(file, what, *more):
         read(a, M, more[0], more[1:])
     elif what == '--show':
         show(a, M, *more[:3])
+    elif what == '--rules':
+        rules(a, M, more[0], set(more[1:]))
     elif what == '--store':
         store(a, M, *more[:2])
     elif what == '--prompt':
