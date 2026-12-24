@@ -9721,11 +9721,12 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * Whether a value of the type from has to be cast to stand where the type to is declared,
      * since that is an arrow or a tuple type of another class: a function and a tuple implement
-     * the interface of their own type alone.  Each type is read in its own component or api.
+     * the interface of their own type alone.  No value is of the class of a type that names a
+     * numeral's own type.  Each type is read in its own component or api.
      */
     public static boolean needsCastTo(Type to, APIName toApi, Type from, APIName fromApi) {
         if (!(to instanceof ArrowType || to instanceof TupleType) || NodeUtil.isVoidType(to) ||
-            from instanceof BottomType)
+            from instanceof BottomType || mentionsNumeralType(to))
             return false;
         return !(from instanceof ArrowType || from instanceof TupleType) ||
             !NamingCzar.jvmTypeDesc(to, toApi, Flatten.Role.CAST_TARGET).equals(
@@ -10004,6 +10005,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         final boolean[] found = { false };
         t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
             @Override public void forVarType(VarType v) { found[0] = true; }
+        });
+        return found[0];
+    }
+
+    /** Whether the type names a numeral's own type anywhere, NaturalNumeral or RadixPointNumeral. */
+    private static boolean mentionsNumeralType(Type t) {
+        final boolean[] found = { false };
+        t.accept(new com.sun.fortress.nodes.NodeDepthFirstVisitor_void() {
+            @Override public void forTraitType(TraitType v) {
+                if (com.sun.fortress.compiler.Types.isNumeralType(v)) found[0] = true;
+                else super.forTraitType(v);
+            }
         });
         return found[0];
     }
