@@ -8015,13 +8015,9 @@ sign; and so does a number of \library\ whose static type is \TYP{Any},
 \VAR{assert} and \VAR{deny} of two values are generic in the same way, so that
 \EXP{\VAR{assert}(n, i)} for a \EXP{\mathbb{Z}64} and a \EXP{\mathbb{Z}32} of one
 value passes.
-Departures: at an operand whose static type is \TYP{Any}, \TYP{Number} or a type
+Departure: at an operand whose static type is \TYP{Any}, \TYP{Number} or a type
 parameter the interpreter converts by the type of the value that it holds, where the compiled
-path, as the text says, converts nothing (row~1016 of the revival's gap ledger);
-and beside an operand of type \TYP{AnyIntegral}, or of a type parameter below
-\TYP{Integral}, the compiled path makes the 7 of \EXP{a = 7} a \EXP{\mathbb{Z}},
-where the coercion of \TYP{AnyIntegral} gives a \EXP{\mathbb{Z}32} (row~1541),
-which \EXP{=} no longer shows, since it compares the two by value.
+path, as the text says, converts nothing (row~1016 of the revival's gap ledger).
 \item[Original text] The Working Draft of February 2011 does not say which
 \EXP{=} the libraries declare for numbers of two types.
 The effect of \secref{revival-asfloat}, the revival's own text, said, before

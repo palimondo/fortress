@@ -810,9 +810,10 @@ trait RadixPointNumeral[\nat n, nat m, nat r, nat v\] extends AnyRadixPointNumer
 trait AnyIntegral extends { Number } comprises { ZZ, ZZ64, ZZ32, NN64, NN32, ZZ16, ZZ8, NN16, NN8 }
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = do
         z = v
-        if z <= big(2147483647) then z.asZZ32
-        elif z <= big(9223372036854775807) then z.asZZ64
-        else z end
+        (* the type written, so that no block converts into another's type *)
+        if z <= big(2147483647) then z.asZZ32 typed AnyIntegral
+        elif z <= big(9223372036854775807) then z.asZZ64 typed AnyIntegral
+        else z typed AnyIntegral end
       end
 end
         (** \vspace{-4ex} NOT YET: %comprises Integral[\I\] where [\I\]% *)
