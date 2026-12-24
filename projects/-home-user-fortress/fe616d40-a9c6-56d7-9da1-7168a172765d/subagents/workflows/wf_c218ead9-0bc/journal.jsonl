@@ -1,0 +1,5 @@
+{"type":"launched","inputSha256":"02304849c50924867dbdd12406cfe0bc840dc34e1071658f9dcbd20fd3e122ca"}
+{"type":"started","key":"v2:197d1688b404d45af6a7f152b7a1c700ccedb4111667302f71ce2c802d4f26e2","agentId":"a27e1d2a13d53d71b","label":"design, reader 1","phase":"Find"}
+{"type":"started","key":"v2:4296a23f1915f35e5ad66c9400aecb4d15b357ead8baa43eab4f2eb91a93dc8d","agentId":"a11d05e02294423e3","label":"design, reader 2","phase":"Find"}
+{"type":"started","key":"v2:45c720183a0b2c275c5c7d8482c5147303e776cf47bf260f499729e97505b644","agentId":"a9651616662fbcbe7","label":"faults, reader 1","phase":"Find"}
+{"type":"started","key":"v2:eea0306f25b7d9dd7a066f17a8a7054d0166658ed708a5b9706fd38f174fe34b","agentId":"ac38907a6012828d8","label":"faults, reader 2","phase":"Find"}
