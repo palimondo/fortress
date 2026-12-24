@@ -95,12 +95,13 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         // Functionals.joinInto gives the block of each arm the type of all arms together.
         "CHECKED FITS Block",
         // Functionals.checkFunctional gives a reference that is no call the type of its declarations as they are written:
-        // a generic function's with its static parameters, and several declarations' as an intersection.
+        // a generic function's with its static parameters, and several declarations' as an intersection, also of generic
+        // ones that are named with static arguments. The two operators of a case are such references.
         "CHECKED INSTANCE FnRef", "DESUGARED INSTANCE FnRef",
-        "CHECKED INSTANCE FnRef.choice", "DESUGARED INSTANCE FnRef.choice",
-        "CHECKED INSTANCE OpRef", "CHECKED INSTANCE OpRef.choice",
+        "CHECKED INSTANCE OpRef", "DESUGARED INSTANCE OpRef",
         "CHECKED NORMAL FnRef", "DESUGARED NORMAL FnRef",
         "CHECKED NORMAL OpRef", "DESUGARED NORMAL OpRef",
+        "CHECKED ARGUED FnRef", "DESUGARED ARGUED FnRef",
         // CoercionOracle names a coercion by the trait that declares it, and not by its declaration.
         "CHECKED CHOSEN FnRef.declaration", "DESUGARED CHOSEN FnRef.declaration",
         // The checker reads a type variable of a trait's where clause off a value and gives it to a generic function,
@@ -127,7 +128,7 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
 
     private final Stage stage;
     private final Listener told = listener;
-    private final List<String> broken = new ArrayList<String>();
+    private final Set<String> broken = new LinkedHashSet<String>();
     private Node firstBroken = null;
 
     /** The types of the names in scope that are not static parameters: null for a name without one. */
@@ -207,7 +208,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
             told.answer(stage, rule, kind, node, holds, holds ? "" : String.valueOf(detail.get()));
         else if (!holds && !OPEN.contains(stage + " " + rule + " " + kind)) {
             if (firstBroken == null) firstBroken = node;
-            broken.add(node.at() + ": " + kind + " " + rule.broken + ": " + detail.get());
+            Object more = detail.get();
+            broken.add(node.at() + ": " + kind + " " + rule.broken + (more == node ? "" : ": " + more));
         }
         return holds;
     }
@@ -848,8 +850,11 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         // An overloaded reference has the intersection of its declarations' types here, each as it is.
         boolean set = call instanceof FunctionalRef;
         part = ".choice";
-        if (set) { if (written(type.unwrap())) bound(type.unwrap()); } else type(type.unwrap());
-        ask(Rule.INSTANCE, kind + part, call, isInstance(type.unwrap()), () -> type.unwrap());
+        if (set) { if (written(type.unwrap())) bound(type.unwrap()); }
+        else {
+            type(type.unwrap());
+            ask(Rule.INSTANCE, kind + part, call, isInstance(type.unwrap()), () -> type.unwrap());
+        }
         part = ".schema";
         // A method's names the static parameters of the trait that declares it, which the call does not hold.
         if (schema.isSome() && written(schema.unwrap()) && set) bound(schema.unwrap());
@@ -870,15 +875,15 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         ask(Rule.CHOSEN, kind + ".declaration", that, !that.getNewOverloadings().isEmpty(), () -> that.getOriginalName());
         List<StaticArg> given = that.getStaticArgs();
         if (that != called && !given.isEmpty() && that.getOverloadingSchema().isSome())
-            ask(Rule.ARGUED, kind, that, given.size() == ownParameters(that.getOverloadingSchema().unwrap()),
+            ask(Rule.ARGUED, kind, that, takes(that.getOverloadingSchema().unwrap(), given.size()),
                 () -> given + " for " + that.getOverloadingSchema().unwrap());
     }
 
-    /* The static parameters that a declaration writes: a functional method's type has those of its trait too. */
-    private static int ownParameters(Type schema) {
-        int n = 0;
-        for (StaticParam p : schema.getInfo().getStaticParams()) if (!p.isLifted()) n++;
-        return n;
+    /* Whether a declaration takes that many static arguments: a functional method's type and a coercion's have the
+     * static parameters of the trait too, which a coercion alone is given. */
+    private static boolean takes(Type schema, int given) {
+        List<StaticParam> all = schema.getInfo().getStaticParams();
+        return given == all.size() || given == all.stream().filter(p -> !p.isLifted()).count();
     }
 
     @Override public void forFnRef(FnRef that) { forFnRefDoFirst(that); functional(that); }
