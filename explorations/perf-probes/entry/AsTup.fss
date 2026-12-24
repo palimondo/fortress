@@ -1,0 +1,14 @@
+(* A call under a type assumption at an instance whose static argument is a tuple type: refused, "Can't find the body that A[\(ZZ32, ZZ32)\] gives m at (...)". Walk prints A. *)
+component AsTup
+export Executable
+trait A[\T extends Any\]
+  m(x: T): String = "A"
+end
+object O[\T extends Any\] extends A[\T\]
+  m(x: T): String = "O"
+end
+run(): () = do
+  o = O[\(ZZ32, ZZ32)\]
+  println((o asif A[\(ZZ32, ZZ32)\]).m((1, 2)))
+end
+end

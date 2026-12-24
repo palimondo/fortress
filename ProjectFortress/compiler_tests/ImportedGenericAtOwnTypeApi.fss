@@ -1,0 +1,14 @@
+component ImportedGenericAtOwnTypeApi
+export ImportedGenericAtOwnTypeApi
+
+object Cell[\T extends Any\](held: T) end
+cell[\T extends Any\](x: T): Cell[\T\] = Cell[\T\](x)
+same[\T extends Any\](x: T): T = x
+pick[\T extends Any\](x: T, y: ZZ32): String = "ZZ32"
+pick[\T extends Any\](x: T, y: Any): String = "Any"
+
+trait Base[\T extends Any\]
+    m(x: T): String = "inherited"
+end
+
+end

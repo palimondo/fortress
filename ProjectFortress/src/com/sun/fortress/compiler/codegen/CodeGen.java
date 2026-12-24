@@ -5039,14 +5039,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (members.isEmpty() || open) continue;
             Entry function = memberValue(among, members, sargs);
             if (function == null)
-                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no arrow type receives it, " +
+                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
                               "and no declaration of " + count + " parameters is less specific than each other one");
             if (functions.put(function.parameters.size(), function) != null)
-                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no arrow type receives it, " +
+                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
                               "and one declaration takes a tuple and another its elements");
         }
         if (open)
-            throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no arrow type receives it, " +
+            throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no parameter of an arrow type receives it, " +
                           "and a declaration has static parameters or varargs");
         if (functions.isEmpty()) throw sayWhat(x, "Can't find the declarations of the overloaded name at its type");
         if (functions.size() == 1)
@@ -5063,7 +5063,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * one's.  Null where members of different signatures have no dispatch method.
      */
     private Entry memberValue(OverloadSet among, List<OverloadSet.TaggedFunctionName> members, List<StaticArg> sargs) {
-        Entry dispatch = among == null ? null : among.entryAmong(members, sargs.isEmpty() ? null : sargs);
+        Entry dispatch = among == null ? null : among.entryAmong(members, sargs.isEmpty() ? null : Entry.writtenIn(thisApi(), sargs));
         if (dispatch != null) return dispatch;
         if (members.size() == 1) return calledEntry(members.get(0), sargs);
         Set<String> sigs = new HashSet<String>();
@@ -5084,8 +5084,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return fs.size() == 1 ? new OverloadSet.TaggedFunctionName(api, fs.iterator().next()) : null;
     }
 
-    private static Entry entryAt(OverloadSet.TaggedFunctionName f, List<StaticArg> sargs) {
-        return Entry.of(new FnNameInfo(f.getF(), f.getA()), Entry.Place.FUNCTION, sargs.isEmpty() ? null : sargs);
+    private Entry entryAt(OverloadSet.TaggedFunctionName f, List<StaticArg> sargs) {
+        return Entry.of(new FnNameInfo(f.getF(), f.getA()), Entry.Place.FUNCTION,
+                        sargs.isEmpty() ? null : Entry.writtenIn(thisApi(), sargs));
     }
 
     /*
@@ -8192,7 +8193,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /* The static method of a trait's springboard that holds the body of the method m, self first. */
     private Entry traitBody(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m) {
         return Entry.of(new FnNameInfo(m._1(), m._3().getName().getApiName().unwrap(component.getName())),
-                        Entry.Place.BODY, m._3().getArgs());
+                        Entry.Place.BODY, Entry.writtenIn(thisApi(), m._3().getArgs()));
     }
 
     /*
