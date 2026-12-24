@@ -1,0 +1,59 @@
+(* The numerals of a tuple take their defaults where a type parameter that nothing else fixes takes them, alone or with the whole tuple, also where the tuple is a result of an if or a typecase: those at one position of several tuples the narrowest default that holds them all (inference.tex, "A Numeral Whose Conversions Tie"; literals.tex, section "Literals"). *)
+component NumeralTupleJoinAtTypeParameter
+export Executable
+
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+
+first[\S extends Any, T extends Any\](p: (S, T)): S = do (a, b) = p; a end
+gen[\T extends Any\](x: T): T = x
+pick[\T extends Any\](x: T, y: T): T = x
+taken(p: (ZZ64, RR64)): String = do (a, b) = p; tn(a) || " " || tn(b) end
+
+object Maker
+  m[\U extends Any\](x: U): U = x
+end
+
+second[\S extends Any, T extends Any\](x: S, p: (S, T)): T = do (a, b) = p; b end
+
+firstOfTypecase(x: Any): String =
+    tn(first(typecase x of
+        s: String => (1, 2)
+        else => (3000000000, 4)
+      end))
+
+whole(k: ZZ32): String = do
+    (a, b) = gen(if k = 1 then (1, 2) else (3000000000, 4) end)
+    tn(a) || " " || tn(b)
+  end
+
+run(): () = do
+    k: ZZ32 = 1
+    x: ZZ32 = first(if k = 1 then (1, 2) else (3, 4) end)
+    assert(x, 1, "a pair of numerals out of an if at a pair of two type parameters")
+    assert(tn(first(if k = 1 then (1, 2) else (3, 4) end)), "ZZ32 1", "an if of two pairs of one size")
+    assert(tn(first(if k = 1 then (1, 2) else (3000000000, 4) end)), "ZZ64 1", "an if of two pairs of two sizes")
+    assert(tn(first(if k = 1 then (1, 2) else (0.5, 4) end)), "RR64 1.0", "a radix point in the other pair")
+    assert(firstOfTypecase("s"), "ZZ64 1", "a typecase of two pairs")
+    assert(firstOfTypecase(k), "ZZ64 3000000000", "the typecase's second clause")
+    assert(tn(second(k, if k = 1 then (1, 2) else (3, 3000000000) end)), "ZZ64 2", "a value at one of the type parameters")
+    assert(whole(1), "ZZ64 1 ZZ32 2", "an if at a type parameter that takes the pair whole")
+    assert(whole(2), "ZZ64 3000000000 ZZ32 4", "the second branch of it")
+    (c, d) = gen((1, 3000000000))
+    assert(tn(c) || " " || tn(d), "ZZ32 1 ZZ64 3000000000", "a pair written at a type parameter that takes it whole")
+    (e, f) = gen((k, 0.5))
+    assert(tn(e) || " " || tn(f), "ZZ32 1 RR64 0.5", "a value and a numeral, the pair taken whole")
+    (g, h) = gen((1, 2))
+    assert(tn(g) || " " || tn(h), "ZZ32 1 ZZ32 2", "the same call at two other numerals")
+    (i, j) = pick((1, 2), (3000000000, 4))
+    assert(tn(i) || " " || tn(j), "ZZ64 1 ZZ32 2", "two pairs at one type parameter")
+    (l, o) = Maker.m(1, 0.5)
+    assert(tn(l) || " " || tn(o), "ZZ32 1 RR64 0.5", "a method whose one parameter takes two numerals")
+    n: ZZ64 = 5
+    assert(tn(first(if k = 1 then (n, 7) else (7, n) end)), "ZZ64 5", "a value and a numeral at one type parameter")
+    assert(taken(if k = 1 then (1, 7) else (3, 0.5) end), "ZZ64 1 RR64 7.0", "an if of two pairs at a declared pair")
+    println("PASS")
+end
+
+end
