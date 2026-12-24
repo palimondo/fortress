@@ -2,7 +2,7 @@
 """quotes.py: the lens quotes, by a script alone: where the curator repeats words of the coordinator's (or an earlier message of
 his own), and the passage from which they come.
 
-  quotes.py --write             the lens, in the base on trial (blocks.TRIAL), for every part that has a quote
+  quotes.py --write             the lens, in the base on trial (blocks.TRIAL), for every part that has a quote. write(parts) does so for some
   quotes.py --count             how many, how far back, and what was found of them
   quotes.py --show N [HOW]      N of them at random, with both passages, to be read
 
@@ -118,12 +118,13 @@ def exact(source, found):
 
 
 class Finder:
-    def __init__(self):
+    def __init__(self, only=None):
+        """only: the numbers of the parts whose messages are asked about."""
         self.texts = B.texts()
         self.asked = {}
         want = set()
         for n, t in enumerate(self.texts):
-            if t.who == 'curator':
+            if t.who == 'curator' and (only is None or t.part in only):
                 self.asked[n] = queries(t)
                 for _, _, _, found in self.asked[n][0]:
                     want.update(r for p in found for r in runs(p))
@@ -138,7 +139,7 @@ class Finder:
                     self.at[r].append((n, m))
         self.mine = [n for n, t in enumerate(self.texts) if t.who == 'coordinator']
         self.parts = B.W.everything()[0]
-        self.summaries = summaries(self.parts)
+        self.summaries = summaries([p for n, p in enumerate(self.parts) if only is None or n in only])
 
     def line(self, n, how, a, b, source=None, x=0, y=0, share=1.0):
         """A line of the lens: characters a to b of text n are words x to y of a source."""
@@ -261,22 +262,27 @@ class Finder:
         return out
 
 
-def everything():
-    f = Finder()
+def everything(only=None):
+    f = Finder(only)
     return f, {n: q for n in f.asked for q in [f.of(n)] if q}
 
 
+def write(only=None):
+    f, found = everything(only)
+    parts, by = f.parts, collections.defaultdict(list)
+    for n in sorted(found):
+        by[f.texts[n].part] += found[n]
+    for n, lines in by.items():
+        B.store('quotes', parts[n], lines, B.commit_of('quotes.py'), ('conversation',))
+    print('%d lines in %d files of %s/quotes' % (sum(map(len, by.values())), len(by), B.TRIAL))
+
+
 def main(*what):
+    if what[0] == '--write':
+        return write()
     f, found = everything()
     T = f.texts
-    if what[0] == '--write':
-        parts, by = B.W.everything()[0], collections.defaultdict(list)
-        for n in sorted(found):
-            by[T[n].part] += found[n]
-        for n, lines in by.items():
-            B.store('quotes', parts[n], lines, B.commit_of('quotes.py'), ('conversation',))
-        print('%d lines in %d files of %s/quotes' % (sum(map(len, by.values())), len(by), B.TRIAL))
-    elif what[0] == '--count':
+    if what[0] == '--count':
         lines = [q for L in found.values() for q in L]
         print('messages with a quote: %d; quotes: %d' % (len(found), len(lines)))
         for how in ('marked', 'in marks', 'same words'):

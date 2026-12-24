@@ -14,7 +14,7 @@ stretch, both ends in it; "words" where it is about some words of a message, wit
 "about" with the IDs of other records, in any transcript.
 
 A lens is permanent if workbench/.gitignore names it, else on trial: on this machine only, out of the backup. A script's
-lens that is permanent grows after each backup; a model's never, and a part that has not ended gets none. So a script's
+lens that is permanent grows after each backup; a model's never, and a part that has not ended gets none but the marks (annotate/new_talk.py). So a script's
 lens has its lines in the order in which they could first be known, and what is found later never changes a line.
 
   files    a line for each load: a moment at which a file's text came into the context, read off the calls in the raw
