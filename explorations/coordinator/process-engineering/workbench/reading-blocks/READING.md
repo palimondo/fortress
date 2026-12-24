@@ -186,6 +186,8 @@ A correction that leads to the speaker's own words takes them back. A kind can b
 
 Every point of the curator's can wait, but not a statement, nor a decision that only says no. Of the coordinator's, a promise can, and a question or a proposal, which wait for the curator. What it settled alone and nobody answered is listed apart, as news (`--news`). A point that repeats another shares its state, so the list shows how often a thing came back. Silence closes nothing.
 
+This is the old form, `points.py`. By the curator's rule only a commit or their own word closes a line, and in the new form nothing else does (SCHEME.md, section 7). There the step that follows here is gone.
+
 A script can't see work that nobody spoke of again, and the coordinator hardly ever names a commit to the curator. So a cheap session then takes each point that is open or said to be done, with the later points on its topic and the commits of that time, and says which one settles it, or none. When somebody handles a point, a line is added and none is changed: a tie from the message that handles it, with `commit` where there is one, in a lens of its own, `closings`. So the next check gets the open points and the new parts only.
 
 **Topics.** Two readers give one thing the same words in only a third of the cases. So the subjects are grouped once, each with one of its sentences, into a list in two levels, some dozens of narrow topics under some twelve wide ones. In the trial one session of Opus did that for 329 subjects, and two readers' subjects for one point then landed on the same narrow topic in 91 of 100. The whole talk will have some 8,000 subjects. That is too many for one session: the months are grouped one by one, and the lists are joined. A script gives each point and each episode its topic. A script also takes names such as P-165 out of the words, since the sentences often drop them.
@@ -238,12 +240,13 @@ These are for whoever takes the lenses over; nothing of it is changed here.
 
 ## The files here
 
-**The marks of SCHEME.md take the place of the nine kinds and the six ties.** The pilot has shown that most of them hold, and that its proof on three queries has not passed yet: PILOT.md. Until it has, both forms stand here side by side. The new one:
+**The marks of SCHEME.md take the place of the nine kinds and the six ties.** The pilot has shown that most of them hold, and that its proof on three queries has not passed. What was mended since stands in PILOT.md too; its proof on an unseen day is still to come. Until then both forms stand here side by side. The new one:
 
 - `instruction.py`: what a reader is told, for the first go over the talk and the later goes over the points.
-- `marker.py`: asks the readers, checks their answers and writes the lenses `marks`, `names`, `episodes`, `extras`, `claims`, `closings`. It uses the ground, the check of quotes and the sessions of `reader.py`.
-- `marks.py`: the queries: what is owed, what a yes covered, the way back, figures.
-- `pilot.py`, `pilot.json`: the pilot, step by step.
+- `marker.py`: asks the readers, checks their answers and writes the lenses `marks`, `names`, `episodes`, `extras`, `claims`, `again`, `topics`. It uses the ground, the check of quotes and the sessions of `reader.py`.
+- `marks.py`: the queries: what is owed, what a yes covered, what became of each offer, what a worker needs of the talk, the way back, figures. Only a commit or the curator's own word closes a line.
+- `newest.py`, `newest.json`: reads the newest third, part after part, with a proof by script after each. `known.json`: what is known to have been owed on 19 and 24 December, for that proof.
+- `pilot.py`, `pilot.json`: the pilot, step by step. `mended.json`: the readings after the mending.
 - `test_marks.py`: all of these on an invented conversation, without a model.
 
 The form of the trial:

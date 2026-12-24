@@ -18,18 +18,22 @@ A line that starts with "§" was written by a script: the number of the line, wh
 '''
 TASK = '''Mark this conversation for an index. Scripts will answer questions such as "what do you still owe me?" from your lines alone, so what you leave out is lost. You answer with lines, each a JSON list, and with nothing else.
 %(lead)s
-**What gets a line.** A point is one separate thing that somebody does with their words. Two things that could get different answers are two points, also in one sentence.
-- **The curator's: all of them.** Take every message in turn: what they ask, want, settle, find wrong, suggest or tell, their ideas too. A short message is one point; a long dictated one often holds three to eight. Go through it sentence by sentence: what could get an answer of its own gets a line of its own. A fault that is found, a question and a wish are three points, however short they are: "What? Why does that take an hour? Stop it." Each question is a point, unless it only says another one again. Reasons, doubts and examples lie inside the words of their point, so that nearly every word of a long message stands in some point. A message without any (thanks, a bare sign, a picture alone) gets ["N", line]. No message may be missing.
-- **The coordinator's: only what the curator could hold it to, or was waiting for.** Its texts are long and mostly explanation, which gets no line. Take
+**What gets a line.** A point is one thing that goes its own way from here on. The scripts follow each point alone: was it answered, done, refused, does it still hold? What lies inside another point shares that one's end: once a question counts as answered, the idea or the second question in the same line counts as dealt with too, and nobody ever looks for it again. So the test for one point or two is always this: **could the one be settled while the other still waits, or still holds? Then they are two,** however close they stand, and whoever speaks. In doubt they are two: a line too many costs a look, a thing that lies hidden in another's line is lost.
+- "What? Why does that take an hour? Stop it." is three: a fault, a question and a wish.
+- "I could use this for my taxes too. Does it do sums? And what does it cost?" is three: once the sums are answered, the use and the price still stand open.
+- "First I sort the letters, then I write to them" is two promises: the second can be forgotten when the first is done.
+
+- **The curator's: all of them.** Take every message sentence by sentence. Each sentence, and each part of one, that asks, wants, settles, finds wrong, suggests or tells something opens a line of its own. Only what would be of no use without its neighbour goes into the neighbour's words: its reason, a doubt about it, an example, the same thing said again. So nearly every word of a long message stands in some point. A message without any (thanks, a bare sign, a picture alone) gets ["N", line]. No message may be missing.
+- **The coordinator's: only what the curator could hold it to, or was waiting for.** Its texts are long and mostly explanation, which gets no line. But go through each of them too, paragraph by paragraph to its last line, and take
   - what it asks, offers or suggests; if it lists ways to choose from, each way is a point;
-  - what it promises or has begun, and what it puts off ("that comes back to you"), also in half a sentence;
+  - what it promises or has begun, each step by itself, and what it puts off ("that comes back to you"), also in half a sentence;
   - what it did or settled without being asked, or takes as settled unless the curator objects;
-  - work that it says is finished, one point for a whole piece of work;
+  - work that it says is finished, one point for each thing that had been asked for, promised or begun as one;
   - what it takes back, or admits as its mistake;
   - the answer to each question of the curator's, one point for each;
   - the curator's meaning as it understood it, said back;
   - a number, a cause or a finding on which an offer, a suggestion or a decision of the same text rests.
-  Apart from listed ways seldom more than five from one text; most interim texts hold none. Easily passed over, deep in a long text: an admission in half a sentence, a small promise, a matter put off.
+  Apart from listed ways and steps seldom more than five from one text; most interim texts hold none. Easily passed over, deep in a long text or in its last line: an admission in half a sentence, a small promise such as "you'll hear from me", a matter put off, a thing that it settles in passing.
 
 **The line of a point:** %(line)s
 - line: the number of the line in which it stands.
@@ -52,7 +56,7 @@ TASK = '''Mark this conversation for an index. Scripts will answer questions suc
    "promise": will do it, is doing it, or has set a worker to it, whether it was asked for or not: "I'm rewriting it now", "a worker is counting them", "it's on the list", "I'll wait". All work that is not finished is a promise, never a decide.
 7. "decide": settles how something shall be, or that it shall not be, and nobody had put it to them: a name, a form, a rule, an order, what is left out, what is stopped: "the old form goes", "no launch before noon", "I've told the builder to leave the pictures out". What the curator wants from the coordinator is a request.
 8. "inform": tells how something is, and none of the others fits.
-**Finished work** gets "+executionPositive" behind "inform", or behind "answer" where a question asked for it: a piece of work that was asked for, promised or begun is done, and nothing of it is still to come. "Running", "started" and "a worker is on it" are promises. How the work was done, how long it took and what came out of it is no finished work but an answer or an inform.
+**Finished work** gets "+executionPositive" behind "inform", or behind "answer" where a question asked for it: a piece of work that was asked for, promised or begun is done, and nothing of it is still to come. Its sentence ("says") names just what is done and no more. "Running", "started" and "a worker is on it" are promises. How the work was done, how long it took and what came out of it is no finished work but an answer or an inform.
 %(more)s%(to)s%(episodes)s
 **Names.** Where the coordinator says in plain words what a name, a code or a figure stands for, so that somebody who meets it there for the first time knows afterwards what it is: ["D", line, name, words]. words as above. A name that is only used gets no line, nor does the number or the heading of an item in a list of this same text.
 
@@ -67,19 +71,22 @@ TASK = '''Mark this conversation for an index. Scripts will answer questions suc
 Give the points in the order of the text, one line each, then the names%(last)s, then ["Z"] as the last line, and nothing around them.'''
 LINE = '["P", line, act, words, says, subject%s]'
 FIELDS = '''- episode: the number of the matter that it belongs to (below).
-- to, passage: what set the point off (below).
+- to, passage: what the point goes back to (below).
 '''
 TO = '''
-**What set it off: to and passage.** "to" is the number of the line that a stranger would have to read first to see why this was said. It is often not the newest text: the curator reads long texts bit by bit and answers one that stands several lines back. An answer leads to its question, a yes to the offer or the way that it chose, finished work to what had asked for it. It can be
-- a line of either speaker, also the point's own;
-- a line of work, if the point is about something that was done, not said;
+**What it goes back to: to and passage.** The scripts take a tie for a proof. The question that an answer leads to counts as answered, the offer that a yes leads to as agreed, and the wish or the promise that finished work leads to as said to be done. So a wrong tie hides something that nobody will look for again, and a missing one only costs a look.
+- **An answer, a yes, a no and finished work lead to the very thing.** Put the two passages side by side without the rest: do both name the same thing, and does this one settle the whole of what stands there? That it was said right after it, stands in a reply to it or belongs to the same matter proves nothing. "The backup ran" settles no wish for a new index, although it came as the reply to that wish, and "the first chapter is written" settles that chapter and not the book. Look back for what asked for just this or promised it, line by line: it is often not the newest text. If nothing that you see did, finished work leads to its line of work, and the others to "before".
+- **Every other point leads to what set it off:** the line that a stranger would have to read first to see why this was said, for a promise the wish that it takes on. That too is often not the newest text: the curator reads long texts bit by bit and speaks to one that stands several lines back.
+"to" can be
+- the number of a line of either speaker, also the point's own;
+- the number of a line of work, if the point is about something that was done, not said;
 - "B1", for a text or a point from before that the script names so;
 - "page", for a comment on a page that is about its passage;
 - "before", if the words go on from something that you don't see here ("again", "still", "that idea");
-- "-", if nothing did. That is rare: what stands in a reply goes back to the message that it replies to, and a further point of a message to the same line as its first, unless its words lead elsewhere.
+- "-", if nothing did. That is rare: every other point of a reply goes back at least to the message that it replies to.
 passage: the words there that the point goes back to, copied exactly, at most ten; where a point stands there, words of that point. For work, a few words of what was done. With "before", a few words to search for it. "" with "-" or if no words fit.
 **Further places,** each a list behind the passage: [name, line, passage]. Most points have none, but ask it of each:
-- ["to", ...]: a second thing that set it off, such as one yes to two offers, finished work that was asked for and also promised, or a question that is asked again because the answer missed it, which goes back to that answer first.
+- ["to", ...]: a second thing that it goes back to, by the same test: one yes to two offers, finished work that was asked for and had also been promised, or a question that is asked again because the answer missed it, which goes back to that answer first.
 - ["retracts", ...], with every "retract" and with no other act: the speaker's own words or work that were wrong, for work its line, or "before". "to" is then what made them see it. It falls away only where something was left out and nothing was wrong.
 '''
 EPISODES = '''
@@ -115,8 +122,15 @@ EXAMPLE = [
     ['P', 8, 'inform+executionPositive', "The wrong change is undone", 'The coordinator says that the change to the wrong file is undone.', 'settings file', 1, 4, 'undo it first'],
     ['D', 8, 'dry run', 'A dry run goes through ... and writes nothing'],
     ['N', 9],
+    ['P', 10, 'inform', 'The old logs are what ... looks at first', 'The curator tells that the old logs are what a newcomer looks at first.', 'old logs', 3, 8, 'A dry run goes through'],
+    ['P', 10, 'question', 'are they kept?', 'The curator asks whether the old logs are kept.', 'old logs', 3, 8, 'A dry run goes through'],
+    ['P', 11, 'answer', 'For a month', 'The old logs are kept for a month.', 'old logs', 3, 10, 'are they kept?'],
+    ['P', 11, 'promise', "First I'll copy them to the archive", 'The coordinator will copy the old logs to the archive.', 'old logs', 3, 10, 'what a newcomer looks at first'],
+    ['P', 11, 'promise', 'then I write a page ... to read them', 'The coordinator will write a page on how to read the old logs.', 'old logs', 3, 10, 'what a newcomer looks at first'],
+    ['P', 13, 'inform+executionPositive', 'The old logs are in the archive', 'The old logs are copied to the archive.', 'old logs', 3, 11, "First I'll copy them"],
     ['E', 1, 'settings file', 'The curator wanted the time limit raised in one file.', 'The coordinator changed a wrong file and undid it.'],
     ['E', 2, 'test run', 'The curator wanted to know when the tests run.', 'They run tomorrow.'],
+    ['E', 3, 'old logs', 'The curator wanted to know whether the old logs are kept.', 'They are in the archive; the page on them is still to come.'],
     ['Z']]
 CHECKED = '''
 **This text has been marked already.** Those points stand here with a number, by their line, without what set them off. Two acts with "or" between them mean that two readers differed. Hold each point against the text.
@@ -148,6 +162,12 @@ Answer with one line for each number and nothing else, a JSON list: [number, nam
 - "asked": yes. It is what they wanted, the plain way to do it, or its result.
 - "own": no. They had wanted something else, had only asked how something is, or had found a fault, and the coordinator added, launched, changed, put off or settled this by itself. A form, a name, a number or a rule that it chose where they had left that open is its own too.
 Answer with one line for each number and nothing else, a JSON list: [number, name].'''}
+CUT = '''Below stand points out of a conversation between two people who revive a programming language. ''' + WHO + ''' A reader has marked them, but sometimes two things ended up in one point. A script has put a letter before each sentence.
+
+%s
+
+Scripts follow each point alone: was it answered, done, refused, does it still hold? What lies inside another point shares that one's end, and nobody looks for it again. So say which sentences are one thing. Two sentences stay together if the one would be of no use without the other: it is its reason, a doubt about it, an example, the same thing said or asked again, a false start. They part if the one could be settled while the other still waits, or still holds: two questions that need two answers, a wish beside a complaint, an idea or a fact beside a question, two steps of which the second could be forgotten.
+Answer with one line for each number and nothing else, a JSON list: the number, the letters of the first thing, and for each further thing a list of its letters, what the speaker does with it, and one plain sentence of at most 20 words that says it: [1, "a"], [2, "ab", ["c", "question", "The curator asks what it costs."]]. What the speaker does is one of these: %s.'''
 AGAIN = '''Below stand points of a conversation between two people who revive a programming language, in the order in which they were said. ''' + WHO + ''' Each has a number, who speaks, what they do with it, and one sentence that says it.
 
 %s
@@ -161,16 +181,10 @@ TOPICS = '''Below stand subjects from the index of a long conversation about rev
 %s
 
 Readers chose the words freely, so one thing stands here under several names. Group them into topics, on two levels: some twelve wide ones, and under each the narrow ones, as many as are needed. A narrow topic is what somebody would ask for by name: "the time that the gate takes", not "the gate" and not "minutes of batch 12". Go by what is meant, not by the words. Every number stands in exactly one narrow topic.
-Answer with one line for each narrow topic and nothing else, a JSON list: [wide topic, narrow topic, [numbers]].'''
-CLOSINGS = '''Below stand things from a conversation that were still open when last seen: what the curator asked or wanted, what the coordinator promised, put off or settled by itself. ''' + WHO + ''' Under each stand later points on the same topic, and commits of that time, each with a letter.
-
+%sAnswer with one line for each narrow topic and nothing else, a JSON list: [wide topic, narrow topic, [numbers]].'''
+TOPICS_KNOWN = '''These topics are there from other parts of the talk, a wide one with its narrow ones in each line. Put a subject under one of them wherever it fits, in the very same words, and make a new one only where none does.
 %s
-
-Say for each number which later line settles it, or brings it back:
-- "settled": what was asked is answered, what was wanted or promised is done, or the curator has dropped or replaced it. The line must say so of this very thing. That somebody took it on, or did a part of it, settles nothing.
-- "back": it was put off, or settled without the curator, and here it comes before them.
-- "-": none does. Take this in every doubt: what is closed wrongly is lost.
-Answer with one line for each number and nothing else, a JSON list: [number, "settled" or "back", letter], or [number, "-"].'''
+'''
 DISPUTES = '''Two readers marked the same conversation and differ on the points below. ''' + WHO + ''' Decide each by these rules, and by nothing else:
 
 %s

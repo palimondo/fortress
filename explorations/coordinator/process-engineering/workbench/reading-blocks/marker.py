@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """marker.py: marks the conversation by SCHEME.md. The first go reads the talk: points with their act and what each goes back to,
 finished work, explained names, episodes. The later goes read the points alone, never the talk: how a point is meant and whether it
-got across, what a claim rests on, topics, and what closes an open point. The text for the readers is in instruction.py; the ground
+got across, what a claim rests on, what says an earlier point again, topics. None of them closes anything: that takes a commit or a
+word of the curator's (marks.py). The text for the readers is in instruction.py; the ground
 (numbered lines, the search for quoted words, the sessions with their limits) is reader.py's.
 
   marker.py ARGS.json --with small=NAME middle=NAME large=NAME      which models these are; once, it is kept in OUT, not here
@@ -10,7 +11,7 @@ got across, what a claim rests on, topics, and what closes an open point. The te
   marker.py ARGS.json --write READING...    the lenses again, from the answers that are there; no session is started
   marker.py ARGS.json --prompt READING [N]  the Nth prompt as the reader gets it, without a session
   marker.py ARGS.json --over GO TAG READER EFFORT       a later go over the points of the lens marks-TAG, by one reader:
-                                            extras, claims, asked, again, topics (of all TAGs joined by "+"), closings (needs topics)
+                                            cut (first, it changes the points), extras, claims, asked, again, topics (of all TAGs joined by "+")
 
 ARGS: {"out": the run's folder, outside the repository, "lanes": 8, "stretches": [ID..ID, ...], "readings": {"1": {"reader": "middle",
        "effort": "medium", "cut": "stretch", "limit": 160000}, ...}}
@@ -29,16 +30,16 @@ The lenses, a line for each:
   marks-TAG      {"id", "at", "act", "more", "says", "subject", "episode", "to": [{"id", "at"}], and where it applies "restates",
                  "replaces", "retracts" in the same form}. In place of "id" a place may hold "seek", words to search for, or "how": "page".
                  No "to": the script refused it. "was": the act that the reader had given, "made": "script", see settle() and passages().
+                 "whole": the range before the go "cut" took a piece off, "cut": the point that a piece was cut from.
                  {"id": message, "act": "none"} for a message of the curator's without a point, "unread" where the reader gave no line
   names-TAG      {"id", "at", "name"}
   episodes-TAG   {"id": its first point, "subject", "wanted", "came"}
-  extras-TAG.READER, claims-..., asked-..., closings-...: {"id": point, "more": [...]}, {"id", "ground"}, {"id", "asked"}, {"id", "how", "by"},
+  extras-TAG.READER, claims-..., asked-...: {"id": point, "more": [...]}, {"id", "ground"}, {"id", "asked"},
                  topics-...: {"id", "topic": [wide, narrow]}
                  again-...: {"id", "restates": [points], "replaces": [points]}, in place of what the first go had set
 """
 import collections
 import concurrent.futures
-import datetime
 import hashlib
 import json
 import os
@@ -54,6 +55,7 @@ from sessions import Job, Sessions, spent       # noqa: E402  (reader.py has set
 
 BEFORE = 6          # texts of ground before a piece or a turn
 BATCH = 50          # points in one question of a later go
+SUBJECTS = 400      # subjects in one question for their topics
 W = B.W
 GARBLED = re.search(r'mend what dictation garbled \((.*?)\)', R.TASK)[1]       # the list stands in reader.py alone
 
@@ -261,18 +263,18 @@ def sentence(text, at):
 
 
 def lead(t, by):
-    """The points that a place leads to: all that lie in its passage, else the smallest that holds it; else the record."""
+    """The points that a place leads to: all that lie in its passage, else the smallest that holds most of it. A passage that stands in no
+    point leads to none, since a tie is taken for proof that the two name the same thing; without a passage, a message of the curator's
+    with one point alone is that point."""
     if not t.get('about'):
         return []
     there, record = t.get('about_at'), B.bare(t['about'][0])
     L = [p for p in by.get(record, ()) if p.get('at') and p['act'] != 'gone' and p['id'] != t['id']]
-    if len(L) == 1 and record != B.bare(t['id']) and R.records()[record].who == 'curator':
-        return L
-    if not there or not L:
-        return []
+    if not there:
+        return L if len(L) == 1 and record != B.bare(t['id']) and R.records()[record].who == 'curator' else []
     size = lambda x: x[1] - x[0]
     inside = [p for p in L if B.over(p['at'], there) >= 0.8 * size(p['at'])]
-    around = min((p for p in L if B.over(p['at'], there) >= 0.5 * size(there)), key=lambda p: size(p['at']), default=None) or max((p for p in L if B.over(p['at'], there)), key=lambda p: B.over(p['at'], there), default=None)
+    around = min((p for p in L if B.over(p['at'], there) >= 0.5 * size(there)), key=lambda p: size(p['at']), default=None)
     return inside or ([around] if around else [])
 
 
@@ -300,8 +302,9 @@ def write(read, tag, by):
         held[i] = [p for p in L if '.' in p['id']]
     for i in mine:
         gone = {p['id']: p for p in held[i]}
-        L = R.numbered(i, new.get(i, []), [dict(p, says=p.get('says', ''), subject=p.get('subject', '')) for p in held[i] if p.get('at')])
-        held[i] = [dict(id=p['id'], at=p['at'], act='gone', says=p['says'], subject=p['subject'], made=gone[p['id']].get('made', '')) if p['kinds'] == ['gone'] else p for p in L]
+        # what the go "cut" had made of a point is one again here: the whole keeps its number, and the pieces keep theirs for the next cut
+        L = R.numbered(i, new.get(i, []), [dict(p, at=[-1, -1] if p.get('cut') else p.get('whole', p['at']), says=p.get('says', ''), subject=p.get('subject', '')) for p in held[i] if p.get('at')])
+        held[i] = [dict(id=p['id'], at=gone[p['id']]['at'], act='gone', says=p['says'], subject=p['subject'], made=gone[p['id']].get('made', ''), cut=gone[p['id']].get('cut', '')) if p['kinds'] == ['gone'] else p for p in L]
     fresh = [p for i in mine for p in held[i] if p.get('share')]
     fresh.sort(key=lambda p: (R.records()[B.bare(p['id'])].ts, p['at']))
     passages(fresh, held)
@@ -337,7 +340,7 @@ def write(read, tag, by):
             known[i] = dict(id=i, **{k: x[k] for k in ('subject', 'wanted', 'came')})
     for i in first.values():
         known.setdefault(i, dict(id=i, subject=points[i]['subject'], wanted='', came=''))
-    fields = ('id', 'at', 'act', 'was', 'more', 'says', 'subject', 'episode', *I.LINKS, 'made')
+    fields = ('id', 'at', 'act', 'was', 'more', 'says', 'subject', 'episode', *I.LINKS, 'made', 'whole', 'cut')
     when = lambda x: (R.records()[B.bare(x['id'])].ts, x.get('at') or [0])
     for k in parts:
         P = [{f: p[f] for f in fields if p.get(f) not in (None, '') and (p.get(f) or f in ('to', 'at'))} for i, L in held.items() if i in R.records() and R.records()[i].part == k for p in L]
@@ -430,7 +433,7 @@ class Run:
 
     def ground(self, share):
         """What a share needs of other marks: for a turn, what waits and the episodes so far; for a check, the points."""
-        from marks import Marks
+        from marks import CLOSED, Marks
         if self.r.get('checks'):
             M = Marks(self.a.get('name', 'p') + self.r['checks'], [share.part] if share.part else None)
             line = {B.bare(r['id']): r['n'] for r in share.own}
@@ -438,7 +441,7 @@ class Run:
         elif self.form.turn and self.form.to:
             M = Marks(self.tag, [share.part])
             ids, now = {B.bare(r['id']) for r in self.whole.rows}, self.whole.records[B.bare(share.own[0]['id'])].ts
-            before = sorted((x for x in [y[:3] for y in M.owed() if y[0] not in ('closed', 'replaced', 'taken back')] + [('no word yet', '', p) for p in M.unanswered()] if B.bare(x[2]['id']) in ids and M.ts(x[2]) < now), key=lambda x: (M.ts(x[2]), x[2]['at']))
+            before = sorted((x for x in [y[:3] for y in M.owed() if y[0] not in CLOSED] + [('no word yet', '', p) for p in M.unanswered()] if B.bare(x[2]['id']) in ids and M.ts(x[2]) < now), key=lambda x: (M.ts(x[2]), x[2]['at']))
             k = len(share.before)
             share.before = share.before + [(B.bare(p['id']), p['at']) for _, _, p in before]
             share.waits = ['B%d %s, %s, %s: %s' % (k + n, M.who(p['id']), p['act'], s, p.get('says') or M.words(p)) for n, (s, _, p) in enumerate(before, 1)]
@@ -493,7 +496,7 @@ class Whole:
 # ---- the later goes ----
 
 def over(a, go, tag, reader, effort, only=None):
-    """A question over points. only: the IDs to ask about."""
+    """A question over points. only: the IDs to ask about. Gives the number of sessions that brought no answer; the same call goes on."""
     import marks
     tags = tag.split('+')
     M = marks.Marks(tags[0])
@@ -501,9 +504,9 @@ def over(a, go, tag, reader, effort, only=None):
     wrapped(S, a.get('most', 48000), 'You answer exactly in the form that is asked for.')
     role, by, name = (names(a).get(reader, reader), effort), 'the %s reader at %s, instruction.py@%s' % (reader, effort, B.commit_of('instruction.py').partition('@')[2]), '%s-%s.%s' % (go, tag, reader)
     if go == 'topics':
-        return topics(a, S, role, [marks.Marks(t) for t in tags], tags, name)
-    if go == 'closings':
-        return closings(a, S, role, by, M, tag, name)
+        return topics(a, S, role, [marks.Marks(t) for t in tags], tags, name, only)
+    if go == 'cut':
+        return cuts(S, role, tag, only)
     if go == 'again':
         return again(S, role, by, M, tag, name, only)
     fits = {'extras': lambda p: True, 'claims': lambda p: p['act'] in ('inform', 'answer') and I.DONE not in p['more'], 'asked': lambda p: p['act'] in ('promise', 'accept', 'decide') or I.DONE in p['more']}[go]
@@ -535,6 +538,7 @@ def over(a, go, tag, reader, effort, only=None):
     lines = [dict(id=p['id'], **({'more': x[n]} if go == 'extras' else {'ground' if go == 'claims' else 'asked': (x[n] or ['-'])[0]})) for g, x in zip(groups, got) if x for n, p in enumerate(g, 1)]
     keep(name, lines, by, 'marks-' + tag)
     print('%s: %d points' % (name, len(lines)))
+    return sum(x is None for x in got)
 
 
 def cut(text, n):
@@ -565,35 +569,134 @@ def keep(name, lines, by, on, records=()):
         B.store(name, home[k], sorted(L, key=lambda x: (R.records()[B.bare(x['id'])].ts, int(x['id'].partition('.')[2] or 0))), by, (on,))
 
 
-def topics(a, S, role, readings, tags, name):
-    """All subjects of these readings into one list on two levels: OUT/topics.json {subject: [wide, narrow]}, and for each point as a lens."""
+def topics(a, S, role, readings, tags, name, only=None):
+    """The subjects of these readings in one list on two levels, {subject: [wide, narrow]}, and for each point as a lens. The list stands
+    in the file that ARGS names as "topics", else in OUT/topics.json, and grows: a later part of the talk brings its new subjects to it."""
+    path = a.get('topics', a['out'] + '/topics.json')
+    known = {}
+    if os.path.exists(path) and 'topics' in a:
+        with open(path) as f:
+            known = json.load(f)
     said = collections.OrderedDict()
     for M in readings:
-        for p in M.points.values():
-            if p.get('says'):
+        for i, p in M.points.items():
+            if p.get('says') and (not only or i in only):
                 said.setdefault(p['subject'].strip().lower(), p['says'])
-    L = list(said)
+    new, lost = [s for s in said if s not in known], 0
 
-    def check(text):
-        got, bad = {}, []
-        for x in lines_any(text):
-            if len(x) != 3 or not isinstance(x[2], list):
-                bad.append('no line of the form [wide, narrow, [numbers]]: ' + json.dumps(x)[:80])
+    def checker(L):
+        def check(text):
+            got, bad = {}, []
+            for x in lines_any(text):
+                if len(x) != 3 or not isinstance(x[2], list):
+                    bad.append('no line of the form [wide, narrow, [numbers]]: ' + json.dumps(x)[:80])
+                    continue
+                for n in x[2]:
+                    if not R.number(n) or n > len(L) or n in got:
+                        bad.append('number %s: there is none, or it stands in two topics' % n)
+                    else:
+                        got[n] = x[:2]
+            bad += ['in no topic: %s' % ', '.join(str(n) for n in range(1, len(L) + 1) if n not in got)] * (len(got) < len(L))
+            return {L[n - 1]: x for n, x in got.items()}, bad
+        return check
+    for k in range(0, len(new), SUBJECTS):          # one after the other, since each has to know the topics that the one before it made
+        L, there = new[k:k + SUBJECTS], collections.OrderedDict()
+        for wide, narrow in sorted({tuple(x) for x in known.values()}):
+            there.setdefault(wide, []).append(narrow)
+        so_far = I.TOPICS_KNOWN % '\n'.join('%s: %s' % (wide, '; '.join(x)) for wide, x in there.items()) if there else ''
+        got = S.ask([Job('topics:%s' % ('all' if len(new) <= SUBJECTS else k // SUBJECTS), role, I.TOPICS % ('\n'.join('%d. %s (%s)' % (n, s, said[s]) for n, s in enumerate(L, 1)), so_far), checker(L))])[0]
+        lost += got is None
+        known.update(got or {})
+        with open(path + '.tmp', 'w') as f:
+            json.dump(known, f, ensure_ascii=False, indent=0)
+        os.replace(path + '.tmp', path)
+    for t, M in zip(tags, readings):
+        lines = [dict(id=i, topic=list(known[p['subject'].strip().lower()])) for i, p in M.points.items() if p['subject'].strip().lower() in known and (not only or i in only)]
+        keep(name.replace('+'.join(tags), t), lines, 'marker.py, topics of all subjects', 'marks-' + t)
+    print('%d subjects, %d of them new, in %d narrow topics under %d wide ones' % (len(said), len(new), len({tuple(x) for x in known.values()}), len({x[0] for x in known.values()})))
+    return lost
+
+
+def sentences(text):
+    """Where the sentences of a point start, each of two words or more."""
+    out = [0]
+    for m in re.finditer(r'[.?!]["*)”]*\s+|\n+', text):
+        if len(text[out[-1]:m.start()].split()) > 1 and len(text[m.end():].split()) > 1:
+            out.append(m.end())
+    return out
+
+
+def cuts(S, role, tag, only=None):
+    """Points of the curator's, and promises, that hold several sentences: does one hold two things? The first go lets one in ten of the
+    curator's points swallow another. The pieces take the point's place in the lens marks-TAG, so this go comes first. The first piece keeps
+    the number, the others get new ones; each goes back to where the whole went, and what led to the whole leads to the piece with the
+    words that it named, or if it named none, to no piece."""
+    home, L = W.everything()[0], []
+    store = {k: B.stored('marks-' + tag, part) or [] for k, part in enumerate(home)}
+    for k, points in store.items():
+        for p in points:
+            if p.get('at') and p['act'] != 'gone' and not (p.get('made') or p.get('whole') or p.get('cut')) and (not only or p['id'] in only) and (R.records()[B.bare(p['id'])].who == 'curator' or p['act'] == 'promise'):
+                words = R.records()[B.bare(p['id'])].text[slice(*p['at'])]
+                if 1 < len(sentences(words)) < 27:
+                    L.append((k, p, words))
+
+    def show(n, p, words):
+        at = sentences(words) + [len(words)]
+        return '%d. %s, %s: %s' % (n, R.records()[B.bare(p['id'])].who, p['act'], ' '.join('(%s) %s' % (chr(97 + j), ' '.join(words[a:b].split())) for j, (a, b) in enumerate(zip(at, at[1:]))))
+
+    def checker(some):
+        def check(text):
+            got, bad = {}, []
+            for x in lines_any(text):
+                n = R.number(x[0]) if x else None
+                if not n or n > len(some):
+                    bad.append('no such number: ' + json.dumps(x))
+                    continue
+                last, pieces = chr(96 + len(sentences(some[n - 1][2]))), []
+                for y in x[2:]:
+                    if not isinstance(y, list) or len(y) != 3 or not re.fullmatch('[b-%s]' % last, str(y[0])[:1]) or y[1] not in I.ACTS or pieces and str(y[0])[0] <= pieces[-1][0]:
+                        bad.append('number %d: a further thing is a list of its letters, what the speaker does, and a sentence; the letters go on from a to %s: %s' % (n, last, json.dumps(y)))
+                    else:
+                        pieces.append((str(y[0])[0], y[1], str(y[2])))
+                got[n] = pieces
+            bad += ['no line for %s' % ', '.join(str(n) for n in range(1, len(some) + 1) if n not in got)] * (len(got) < len(some))
+            return got, bad
+        return check
+    groups = [L[k:k + 40] for k in range(0, len(L), 40)]
+    answers = S.ask([Job('cut:%d' % k, role, I.CUT % ('\n'.join(show(n, p, words) for n, (_, p, words) in enumerate(g, 1)), ', '.join(I.ACTS)), checker(g)) for k, g in enumerate(groups)])
+    into, top = {}, collections.Counter()
+    for points in store.values():
+        for p in points:
+            top[B.bare(p['id'])] = max(top[B.bare(p['id'])], int(p['id'].partition('.')[2] or 0))
+    for g, x in zip(groups, answers):
+        for n, pieces in sorted((x or {}).items()):
+            k, p, words = g[n - 1]
+            if not pieces:
                 continue
-            for n in x[2]:
-                if not R.number(n) or n > len(L) or n in got:
-                    bad.append('number %s: there is none, or it stands in two topics' % n)
-                else:
-                    got[n] = x[:2]
-        bad += ['in no topic: %s' % ', '.join(str(n) for n in range(1, len(L) + 1) if n not in got)] * (len(got) < len(L))
-        return {L[n - 1]: x for n, x in got.items()}, bad
-    got = S.ask([Job('topics:all', role, I.TOPICS % '\n'.join('%d. %s (%s)' % (n, s, said[s]) for n, s in enumerate(L, 1)), check)])[0]
-    if got:
-        with open(a['out'] + '/topics.json', 'w') as f:
-            json.dump(got, f, ensure_ascii=False, indent=0)
-        for t, M in zip(tags, readings):
-            keep(name.replace('+'.join(tags), t), [dict(id=i, topic=list(got[p['subject'].strip().lower()])) for i, p in M.points.items() if p['subject'].strip().lower() in got], 'marker.py, topics of all subjects', 'marks-' + t)
-        print('%d subjects in %d narrow topics under %d wide ones' % (len(L), len({tuple(x) for x in got.values()}), len({x[0] for x in got.values()})))
+            at = [p['at'][0]] + [p['at'][0] + sentences(words)[ord(a) - 97] for a, _, _ in pieces] + [p['at'][1]]
+            into[p['id']], text = [p], R.records()[B.bare(p['id'])].text
+            ends = [a + len(text[a:b].rstrip()) for a, b in zip(at, at[1:])]
+            for (_, act, says), a, b in zip(pieces, at[1:], ends[1:]):
+                q = next((q for q in store[k] if q['act'] == 'gone' and q.get('cut') and q['at'] == [a, b] and B.bare(q['id']) == B.bare(p['id'])), None)          # cut before, and then written again: the number stays
+                if q:
+                    store[k].remove(q)
+                top[B.bare(p['id'])] += not q
+                into[p['id']].append({**{f: v for f, v in p.items() if f in ('subject', 'episode', 'to')}, 'id': q['id'] if q else '%s.%d' % (B.bare(p['id']), top[B.bare(p['id'])]), 'at': [a, b], 'act': act, 'more': [], 'says': says, 'cut': p['id']})
+            p.update(whole=p['at'], at=[at[0], ends[0]])
+            store[k] += into[p['id']][1:]
+    for k, points in store.items():
+        for p in points:
+            for link in I.LINKS:
+                for t in p.get(link, ()):
+                    if t.get('id') in into:
+                        fit = [q for q in into[t['id']] if t.get('at') and B.over(q['at'], t['at']) >= 0.5 * (t['at'][1] - t['at'][0])]
+                        t['id'] = fit[0]['id'] if fit else B.bare(t['id'])
+        if points and any(p['id'] in into for p in points):
+            with open(B.lenses.lens_file(B.TRIAL, 'marks-' + tag, home[k].name)) as f:
+                by = json.loads(f.readline())['by']
+            B.store('marks-' + tag, home[k], sorted(points, key=lambda x: (R.records()[B.bare(x['id'])].ts, x.get('at') or [0])), by, ('conversation', 'quotes'))
+    print('cut-%s: %d points with several sentences, %d cut into %d' % (tag, len(L), len(into), sum(map(len, into.values()))))
+    return sum(x is None for x in answers)
 
 
 def again(S, role, by, M, tag, name, only=None, own=150, before=100):
@@ -622,49 +725,7 @@ def again(S, role, by, M, tag, name, only=None, own=150, before=100):
     lines = [{'id': p['id'], **{v: [g[m - 1]['id'] for n, w, m in x if g[n - 1] is p and w == v] for v in ('restates', 'replaces')}} for (g, first), x in zip(groups, got) if x is not None for p in g[first:]]
     keep(name, lines, by, 'marks-' + tag)
     print('%s: %d points, %d say one again, %d take the place of one' % (name, len(lines), sum(bool(x['restates']) for x in lines), sum(bool(x['replaces']) for x in lines)))
-
-
-def closings(a, S, role, by, M, tag, name):
-    """For each open point: does a later point on its topic, or a commit, settle it or bring it back?"""
-    with open(a['out'] + '/topics.json') as f:
-        T = json.load(f)
-    topic = lambda p: T.get(p['subject'].strip().lower())
-    log = [x.split('\t') for x in B.lenses.git('log', 'origin/main', '--since=2026-08-01', '--format=%h%x09%cI%x09%s').stdout.decode().split('\n') if x]
-    rare = lambda text: {w for w, _, _ in B.words_of(text) if len(w) > 4}
-    waiting = [p for state, _, p, _ in M.owed() if state not in ('closed', 'replaced', 'taken back')] + [p for i, p in M.points.items() if M.who(i) == 'coordinator' and (p['act'] == 'decide' or 'deferred' in p['more']) and p['act'] != 'promise']
-    items = []
-    for p in waiting:
-        ts = M.text[B.bare(p['id'])].ts
-        later = [q for i, q in M.points.items() if topic(q) and topic(q) == topic(p) and M.text[B.bare(i)].ts > ts and q.get('says')][:14]
-        end = W.seconds(ts) + 3 * 86400
-        near = sorted((c for c in log if ts[:19] < utc(c[1]) and W.seconds(utc(c[1]) + 'Z') < end), key=lambda c: -len(rare(c[2]) & rare(p.get('says', '') + ' ' + p['subject'])))[:6]
-        near = [c for c in near if len(rare(c[2]) & rare(p.get('says', '') + ' ' + p['subject'])) > 1]
-        if later or near:
-            items.append((p, [(q['id'], '%s, %s: %s' % (M.who(q['id']), '+'.join([q['act'], *q['more']]), q['says'])) for q in later] + [(c[0], 'commit: ' + c[2]) for c in near]))
-
-    def checker(some):
-        def check(text):
-            got, bad = {}, []
-            for x in lines_any(text):
-                n = R.number(x[0]) if x else None
-                ok = n and n <= len(some) and (len(x) == 2 and x[1] == '-' or len(x) == 3 and x[1] in ('settled', 'back') and len(str(x[2])) == 1 and 0 <= ord(str(x[2])) - 97 < len(some[n - 1][1]))
-                if ok:
-                    got[n] = x[1:]
-                else:
-                    bad.append('no such line: ' + json.dumps(x))
-            bad += ['no line for %s' % ', '.join(str(n) for n in range(1, len(some) + 1) if n not in got)] * (len(got) < len(some))
-            return got, bad
-        return check
-    groups = [items[k:k + 20] for k in range(0, len(items), 20)]
-    show = lambda n, p, L: '%d. %s, %s: %s\n   "%s"\n%s' % (n, M.who(p['id']), p['act'], p.get('says', ''), cut(M.words(p), 400), '\n'.join('   %s) %s' % (chr(97 + k), x) for k, (_, x) in enumerate(L)))
-    got = S.ask([Job('closings:%d' % k, role, I.CLOSINGS % '\n'.join(show(n, *x) for n, x in enumerate(g, 1)), checker(g)) for k, g in enumerate(groups)])
-    lines = [dict(id=g[n - 1][0]['id'], how=x[0], by=g[n - 1][1][ord(x[1]) - 97][0]) for g, y in zip(groups, got) if y for n, x in sorted(y.items()) if x[0] != '-']
-    keep(name, lines, by, 'marks-' + tag)
-    print('%s: %d open points asked about, %d found settled, %d brought back' % (name, len(items), sum(x['how'] == 'settled' for x in lines), sum(x['how'] == 'back' for x in lines)))
-
-
-def utc(stamp):
-    return W.lenses.iso(datetime.datetime.fromisoformat(stamp).timestamp())[:19]
+    return sum(x is None for x in got)
 
 
 # ---- the command ----

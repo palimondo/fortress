@@ -37,7 +37,190 @@ C = [['P', 7, 'answer', 'Yes.', 'The slow test may be mended.', 'test run', 2, 6
      ['P', 8, 'accept', 'The slow test is being mended', 'The mending has begun.', 'test run', 2, 7, 'Yes.'],
      ['P', 8, 'promise', 'Two questions will come to you later', 'Two questions are put off.', 'open questions', 4, '-', '']]
 E = [['E', 1, 'time limit', 'a', 'b'], ['E', 2, 'test run', 'a', 'b'], ['E', 3, 'dry run', 'a', 'b'], ['E', 4, 'open questions', 'a', 'b']]
+# a second talk, for what the scripts make of the marks: 9 to 23
+OWED = [('user', 'One use for the index is my letters. Can it find a name? Build me a hook that counts my calls.'),
+        ('assistant', 'It can find a name. First I write down what you want, then I build the index, and at the end you get one page with the questions that only you can answer. The notes are saved.'),
+        ('assistant', 'What you want is written down.'),
+        ('assistant', 'Shall I read the old letters tonight? Shall I mend the printer? Shall I paint the door? Shall I order paper?'),
+        ('user', 'Yes, mend the printer. The letters wait until I am back. No paint.'),
+        ('assistant', 'May I order ink? Shall I read the old letters this evening?'),
+        ('user', 'Go ahead with the ink'),
+        ('assistant', 'The hook counts your calls now.'),
+        ('user', 'Good, the hook is right.'),
+        ('assistant', 'The printer is mended.'),
+        ('user', 'It still jams. And I never said that the letters are mine.'),
+        ('assistant', 'You never said it. I wrote that down by myself.'),
+        ('assistant', 'The name is found.'),
+        ('assistant', 'A hook is on the shelf.'),
+        ('user', 'Not that hook, thank you.')]
+TALK += OWED
 said = lambda *L: '\n'.join(json.dumps(x) for x in L)
+
+
+def owed(B, K, Q):
+    """"A line stays open until a commit or your own word closes it." The marks are set by hand here; the question is what the scripts make of them."""
+    n, text, L = __import__('collections').Counter(), {t.id: t for t in B.texts()}, []
+    i = lambda k, m: '%s.%d' % (ident(k), m)
+
+    def point(k, act, words, *to, **more):
+        n[k] += 1
+        a = text[ident(k)].text.index(words)
+        L.append(dict(id=i(k, n[k]), at=[a, a + len(words)], act=act, more=more.pop('more', []), says='the reader says so', subject=more.pop('subject', 'x'), to=[dict(seek=t) if ' ' in t else dict(id=t) for t in to], **more))
+    done = [__import__('instruction').DONE]
+    point(9, 'inform', 'One use for the index is my letters.')
+    point(9, 'question', 'Can it find a name?')
+    point(9, 'request', 'Build me a hook that counts my calls.')
+    point(10, 'answer', 'It can find a name.', i(9, 2))
+    point(10, 'promise', 'First I write down what you want', i(9, 3))
+    point(10, 'promise', 'then I build the index', i(9, 3))
+    point(10, 'promise', 'you get one page with the questions that only you can answer', i(9, 3))
+    point(10, 'inform', 'The notes are saved.', more=done)
+    point(11, 'inform', 'What you want is written down.', i(10, 2), more=done)
+    for words in ('Shall I read the old letters tonight?', 'Shall I mend the printer?', 'Shall I paint the door?', 'Shall I order paper?'):
+        point(12, 'offer', words)
+    point(13, 'accept', 'Yes, mend the printer.', i(12, 2))
+    point(13, 'inform', 'The letters wait until I am back.', i(12, 1), more=['deferred'])
+    point(13, 'reject', 'No paint.', i(12, 3))
+    point(14, 'offer', 'May I order ink?')
+    point(14, 'offer', 'Shall I read the old letters this evening?', restates=[dict(id=i(12, 1))])
+    point(15, 'accept', 'Go ahead with the ink', i(14, 1))
+    point(16, 'inform', 'The hook counts your calls now.', i(9, 3), more=done)
+    point(17, 'accept', 'the hook is right.', i(16, 1))
+    point(18, 'inform', 'The printer is mended.', i(12, 2), more=done)
+    point(19, 'reject', 'It still jams.', i(18, 1))
+    point(19, 'reject', 'I never said that the letters are mine.')
+    point(20, 'retract', 'I wrote that down by myself.', i(19, 2))
+    point(21, 'inform', 'The name is found.', 'can it find a name', more=done)
+    K.keep('marks-hand', L, 'by hand', 'conversation')
+    state = lambda M: {p['id']: (s, by) for s, by, p, _ in M.owed()}
+
+    def with_(k, m, **fields):          # the same marks, with one point changed
+        K.keep('marks-hand', [dict(p, **fields) if p['id'] == i(k, m) else p for p in L], 'by hand', 'conversation')
+        return Q.Marks('hand')
+    M = Q.Marks('hand')
+    now = state(M)
+    # the curator's yes to what says that it is done closes, and nothing that the coordinator says does
+    assert now[i(9, 3)] == ('closed', i(17, 1)) and now[i(9, 2)] == ('answered', i(10, 1)), now
+    assert [k for k, v in now.items() if v[0] in Q.CLOSED] == [i(9, 3)], now
+    # a step that is done finishes itself, and no other step of the same wish; that the wish is done finishes none
+    assert now[i(10, 2)] == ('said to be done', i(11, 1)) and now[i(10, 3)] == now[i(10, 4)] == ('open', ''), now
+    assert ('for the same wish there was said to be done', i(16, 1)) in M.hints(M.points[i(10, 4)])
+    # finished work without a tie changes nothing, and one found by a search is a hint alone
+    assert i(10, 5) not in {by for _, by in now.values()} and ('perhaps, by a search for its words', i(21, 1)) in M.hints(M.points[i(9, 2)]) and now[i(9, 2)][1] != i(21, 1)
+    # a correction that was admitted stays on the list
+    assert now[i(19, 2)] == ('admitted', i(20, 1)), now
+    # what is done about an offer is done about the yes to it, and a fault opens it again
+    assert now[i(13, 1)] == ('open again', i(19, 1)) and now[i(15, 1)] == ('open', ''), now
+    # a yes with a condition or a doubt closes nothing; a yes to words closes no request; a later fault opens what was closed
+    assert state(with_(17, 1, more=['conditional']))[i(9, 3)] == state(with_(17, 1, more=['uncertain']))[i(9, 3)] == ('said to be done', i(16, 1))
+    assert state(with_(16, 1, act='answer', more=[]))[i(9, 3)] == ('words only', i(16, 1))
+    assert state(with_(19, 1, to=[dict(id=i(16, 1))]))[i(9, 3)] == ('open again', i(19, 1))
+    # a yes that reaches a point only over a repetition closes nothing, nor does a point that takes another's place
+    again = state(with_(9, 2, act='request', restates=[]))
+    assert again[i(9, 2)][0] == 'words only'
+    K.keep('marks-hand', [dict(p, restates=[dict(id=i(9, 2))]) if p['id'] == i(9, 3) else dict(p, act='request') if p['id'] == i(9, 2) else p for p in L], 'by hand', 'conversation')
+    M = Q.Marks('hand')
+    assert state(M)[i(9, 2)] == ('said to be done', i(16, 1)) and i(9, 3) not in state(M), state(M)
+    M = with_(19, 1, replaces=[dict(id=i(9, 2))])
+    assert state(M)[i(9, 2)][0] == 'answered' and ('perhaps replaced', i(19, 1)) in M.hints(M.points[i(9, 2)])
+    # a tie to words that no point holds leads to none, also where the message has one point alone
+    M = with_(22, 1)
+    K.keep('marks-hand', L + [dict(id=i(22, 1), at=[0, 23], act='answer', more=[], says='x', subject='x', to=[dict(id=ident(17), at=[0, 4])])], 'by hand', 'conversation')
+    assert Q.Marks('hand').points[i(22, 1)]['to'] == [dict(id=ident(17), at=[0, 4])]
+    # words of the curator's that no point holds are shown
+    assert Q.Marks('hand').loose(3) == [] and [(i_, text[i_].text[slice(*at)]) for i_, at in M.loose(3)] == [], M.loose(3)
+    K.keep('marks-hand', [p for p in L if p['id'] != i(13, 2)], 'by hand', 'conversation', [ident(13)])
+    M = Q.Marks('hand')
+    assert [(i_, text[i_].text[slice(*at)]) for i_, at in M.loose()] == [(ident(13), 'The letters wait until I am back')], M.loose()
+    assert '"The letters wait until I am back' in shown(Q, 'hand', '--context', 'letters') and '"The letters wait until I am back' in shown(Q, 'hand', '--owed')
+    # so are sentences of the coordinator's that sound like a promise, in the texts that were read
+    assert [(i_, text[i_].text[slice(*at)]) for i_, at in M.unheld()] == [], M.unheld()
+    K.keep('marks-hand', [p for p in L if B.bare(p['id']) != ident(10)], 'by hand', 'conversation', [ident(10)])
+    assert [text[i_].text[slice(*at)][:28] for i_, at in Q.Marks('hand').unheld()] == ['First I write down what you '], Q.Marks('hand').unheld()
+    # an offer that the curator only asked about still waits for them, and one that they refused doesn't
+    M = with_(9, 1)
+    assert [p['id'] for p in M.for_curator() if p['act'] == 'offer'] == [i(12, 1), i(12, 4), i(14, 2)], [p['id'] for p in M.for_curator()]
+    # a commit closes what its message names
+    named, Q.named = Q.named, lambda: {i(10, 4): ('0a1b2c3d4e', '2026-01-01T10:30:00.000Z')}
+    M = with_(9, 1)
+    assert state(M)[i(10, 4)] == ('closed', '0a1b2c3d4e') and state(M)[i(10, 3)] == ('open', '')
+    Q.named = named
+
+    # a yes: each offer around it with its fate, none left out
+    covered, others = M.yes(M.points[i(13, 1)])
+    fate = {q['id']: (f, by) for f, by, q in others}
+    assert [q['id'] for q in covered] == [i(12, 2)] and fate[i(12, 1)] == ('put off', i(13, 2)) and fate[i(12, 3)] == ('refused', i(13, 3)) and fate[i(12, 4)] == ('untouched', ''), fate
+    fate = {q['id']: (f, by) for f, by, q in M.yes(M.points[i(15, 1)])[1]}
+    assert fate[i(14, 2)] == ('put off, if it is the same offer as ' + i(12, 1), i(13, 2)) and fate[i(12, 2)][0] == 'covered', fate
+    out = shown(Q, 'hand', '--yes', ident(13))
+    assert 'covers: %s' % i(12, 2) in out and '"Shall I mend the printer?"' in out and 'beside it, untouched: %s' % i(12, 4) in out and 'the reader says so' not in out, out
+    # what a worker gets: the curator's own words, a yes with what it answers, and nothing told in other words
+    out = shown(Q, 'hand', '--context', 'letters|printer')
+    assert '"One use for the index is my letters."' in out and '.1 accept to %s: "Shall I mend the printer?"' % i(12, 2) in out and 'the reader says so' not in out and 'Shall I paint' not in out, out
+    assert '%s 01-01 10:09' % ident(9) in out and len(shown(Q, 'hand', '--context', 'e', '--length', '700')) < 900
+    out = shown(Q, 'hand', '--owed')
+    assert out.index('Nobody has said') < out.index('"you get one page with') < out.index('The coordinator says that') < out.index(' "First I write down') and 'by %s 01-01 10:11, "What you want is written down."' % i(11, 1) in out and i(9, 3) + ' ' not in out.split('== It waits')[0].replace('closed', ''), out
+    assert 'closed | ' + i(9, 3) in shown(Q, 'hand', '--owed', '--closed')
+    # the way back goes on over words from before, by a search
+    chain, end = M.back(M.points[i(21, 1)])
+    assert [p['id'] for p in chain] == [i(21, 1), i(9, 2)] and chain[1]['searched'] == 'can it find a name', chain
+
+
+def newest(K, Q, R):
+    """The program that reads part after part: all steps, the proof, a stop where a known line is closed, and nothing twice."""
+    import newest as N
+    folder, asked = os.environ['READING_TEST'] + '/newest', []
+    os.makedirs(folder)
+    with open(folder + '/known.json', 'w') as f:
+        json.dump(dict(known=[dict(id=ident(9), words='a hook that counts my calls', what='the hook', gaps='')]), f)
+    a = dict(out=folder, name='n', **{'from': '2026-01-01'}, part=1000, size=100000, lanes=2, known=os.path.relpath(folder + '/known.json', HERE), dollars=dict.fromkeys(('read', 'cut', 'extras', 'claims', 'again', 'topics'), 1), minutes=1,
+             steps=[['read', 'middle', 'low'], ['cut', 'small', 'low'], ['extras', 'small', 'low'], ['claims', 'small', 'low'], ['again', 'middle', 'low'], ['topics', 'large', 'low']])
+    K.names(a, ['small=x', 'middle=y', 'large=z'])
+    # an ended context of the invented talk
+    one = N.W.everything()[0]
+    N.W.everything = lambda base=None: ([one[0]._replace(open=False)] + one[1:], N.W_held)
+    N.W_held = {}
+    lines = {t.id: t for t in N.B.texts()}
+
+    def turn(self, job, text, session, again=False):
+        asked.append(job.label)
+        rows = {r['id'][:13]: r['n'] for r in job.check.rows}
+        return said(*[['N', n] for i, n in rows.items() if i in lines and lines[i].who == 'curator' and i not in (ident(9), ident(17))], ['P', rows[ident(9)], 'request', 'Build me a hook that counts my calls.', 'The curator wants a hook.', 'hook', 1, '-', ''], ['P', rows[ident(9)], 'question', 'One use for ... find a name?', 'x', 'x', 1, '-', ''],
+                    ['P', rows[ident(16)], 'inform+executionPositive', 'The hook counts your calls now.', 'x', 'hook', 1, rows[ident(9)], 'a hook that counts'], ['P', rows[ident(17)], yes[0], 'the hook is right', 'x', 'hook', 1, rows[ident(16)], 'The hook counts'], ['E', 1, 'x', 'x', 'x'], ['Z']), True
+
+    def call(self, label, role, text, session, again=False):
+        asked.append(label)
+        n = len(re.findall(r'^\d+\. ', text, re.M))
+        return said(['Z']) if label.startswith('again') else said(['the work', 'all', list(range(1, n + 1))]) if label.startswith('topics') else said(*[[k, 'ab'] if label.startswith('cut') else [k] for k in range(1, n + 1)]), True
+    was, R.Reading.turn, K.Sessions.call, N.Newest.quotes, yes = (R.Reading.turn, K.Sessions.call), turn, call, lambda self, contexts: None, ['question']
+    run = N.Newest(a)
+    run.run()
+    assert [x.split(':')[0] for x in asked] == ['read', 'cut', 'extras', 'again', 'topics'] and run.proof(run.is_read(run.parts()))[0], asked
+    run.held.close()
+    again = N.Newest(a)
+    again.run()                                     # nothing is left to do
+    assert len(asked) == 5, asked
+    again.held.close()
+    yes[0] = 'accept'                               # now the curator says that the hook will do, and the list of known lines says that it won't
+    a['size'] = 90000                               # the steps are done anew
+    for x in os.listdir(folder + '/part-1/talk/sessions'):          # else the answer to the same question would do
+        os.remove(folder + '/part-1/talk/sessions/' + x)
+    try:
+        N.Newest(dict(a, out=folder)).run()
+        assert 0, 'it went on past a proof that failed'
+    except SystemExit as stop:
+        assert 'No other part is started' in str(stop), stop
+    assert asked[5].startswith('read') and 'CLOSED WRONGLY' in open(folder + '/proof-part-1.txt').read(), asked
+    R.Reading.turn, K.Sessions.call = was
+
+
+def shown(Q, *what):
+    import contextlib
+    import io
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        Q.main(*what)
+    return out.getvalue()
 
 
 def inside():
@@ -71,20 +254,41 @@ def inside():
     assert [e['id'] for e in M.episodes.values()] == [i(1, 1), i(1, 2), i(7, 2), i(8, 3)] and M.points[i(6, 2)]['episode'] == i(1, 2), M.episodes
     assert M.names[0]['name'] == 'dry run'
     state = {p['id']: (s, by) for s, by, p, _ in M.owed()}
-    assert state[i(1, 1)] == ('open again', i(3, 1)) and state[i(1, 2)] == ('closed', i(3, 4)), state         # their choice among the ways that answered it
-    for p in (p for p in M.points.values() if p['id'] == i(3, 3)):
-        p['more'] = ['standing']
-    M.memo.clear()
-    assert M.state(M.points[i(1, 1)]) == ('said to be done', i(6, 1))           # rejected, and then done by way of "Undo it"; a rule doesn't hold it open
-    assert state[i(3, 2)][0] == state[i(4, 2)][0] == state[i(4, 3)][0] == 'said to be done' and state[i(3, 1)][0] == 'answered', state           # admitted, and so not closed
-    assert state[i(3, 4)][0] == 'open' and state[i(7, 1)][0] == 'taken on' and state[i(3, 3)][0] == 'open' and state[i(7, 2)][0] == 'open', state
-    covered, again, near = M.yes(M.points[i(7, 1)])
-    assert [q['id'] for q in covered] == [i(6, 2)] and not again and not near
+    assert state[i(1, 1)] == ('open again', i(3, 1)) and state[i(1, 2)] == ('answered', i(2, 3)), state         # their choice among the ways that answered it is a yes to one, no word that the answer will do
+    assert state[i(3, 2)] == ('said to be done', i(6, 1)) and state[i(4, 2)] == state[i(4, 3)] == ('open', '') and state[i(3, 1)] == ('admitted', i(4, 1)), state           # the promises on it have to be seen to by themselves
+    assert state[i(3, 4)][0] == 'open' and state[i(7, 1)][0] == 'taken on' and state[i(3, 3)][0] == 'open' and state[i(7, 2)][0] == 'open' and not {s for s, _ in state.values()} & set(Q.CLOSED), state
+    covered, others = M.yes(M.points[i(7, 1)])
+    assert [q['id'] for q in covered] == [i(6, 2)] and not others
 
     # the same words read again keep their numbers, and what the script had made too
     before = {k: (p['at'], p['act']) for k, p in M.points.items()}
     K.write([(whole, got)], 't', 'test')
     assert before == {k: (p['at'], p['act']) for k, p in Q.Marks('t').points.items()}
+
+    # a point that holds two things is cut, and what led to it leads to the piece that it named; the pieces keep their numbers when all is written again
+    asked = []
+    def cutter(self, label, role, text, session, again=False):
+        asked.append(text)
+        return said(*[[n, 'a', ['b', 'request', 'The curator wants a yes from nobody.']] if 'Yes, mend' in x else [n, 'ab'] for n, x in enumerate(re.findall(r'^\d+\. .*$', text, re.M), 1)]), True
+    first, K.Sessions.call = K.Sessions.call, cutter
+    os.makedirs(os.environ['READING_TEST'] + '/run', exist_ok=True)
+    b = dict(out=os.environ['READING_TEST'] + '/run', name='', lanes=1, stretches=['00000009..0000000f'], readings={'c': dict(reader='middle', effort='low', cut='stretch')})
+    K.names(b, ['small=x', 'middle=y', 'large=z'])
+    late = R.Share('00000009..0000000f')
+    line = {r['id'][:8]: r['n'] for r in late.rows}
+    n9, n12, n13, n15 = (line['%08x' % k] for k in (9, 12, 13, 15))
+    got = K.Form().sort(late, [['answer', said(['P', n9, 'question', 'Can it find a name?', 'x', 'x', 1, '-', ''], ['P', n12, 'offer', 'Shall I mend the printer?', 'x', 'x', 1, '-', ''], ['P', n13, 'accept', 'Yes, mend the printer. The letters wait until I am back.', 'The curator says yes.', 'x', 1, n12, 'mend the printer'],
+        ['P', n15, 'inform', 'Go ahead with', 'x', 'x', 1, n13, 'the letters wait', ['to', n13, '']], ['E', 1, 'x', 'x', 'x'], ['Z'])]])
+    K.write([(late, got)], 'c', 'test')
+    for _ in range(2):
+        K.over(b, 'cut', 'c', 'small', 'low')
+        M = Q.Marks('c')
+        assert [(p['id'], p['act'], M.words(p)) for p in M.points.values() if p['id'].startswith(ident(13))] == [(i(13, 1), 'accept', 'Yes, mend the printer.'), (i(13, 2), 'request', 'The letters wait until I am back.')], list(M.points.values())
+        assert [t['id'] for t in M.points[i(15, 1)]['to']] == [i(13, 2), ident(13)] and M.points[i(13, 2)]['to'][0]['id'] == i(12, 1), M.points[i(15, 1)]
+        K.write([(late, got)], 'c', 'test')
+        assert [p['id'] for p in Q.Marks('c').points.values() if p['id'].startswith(ident(13))] == [i(13, 1)]
+    assert len(asked) == 1, len(asked)
+    K.Sessions.call = first
 
     # a turn at a time: the ground and the points that wait are shown, and nothing before the turn may be marked
     asked, answers = [], [said(*A[:5], *E[:2], ['Z']), said(*A[5:], *B_, ['Z']), said(*C[:3], ['P', 7, 'reject', "But 12 minutes can't be right", 'The curator doubts the 12 minutes.', 'dry run', 3, 'B1', ''], ['P', 1, 'inform', 'Please raise', 'x', 'x', 1, '-', ''], E[2], ['Z'])]
@@ -117,14 +321,16 @@ def inside():
             return said(*[[k, 'standing'] if k == n else [k] for k in range(1, len(re.findall(r'^\d+\. ', text, re.M)) + 1)]), True
         if 'wide topic' in text:
             return said(['the work', 'the time limit', [1]], ['the work', 'tests', list(range(2, len(re.findall(r'^\d+\. ', text, re.M)) + 1))]), True
-        n = int(re.search(r'(\d+)\. curator, accept', text)[1])
-        return said(*[[k, 'settled', 'a'] if k == n else [k, '-'] for k in range(1, len(re.findall(r'^\d+\. ', text, re.M)) + 1)]), True
+        assert 0, text[:300]
     K.Sessions.call = answer
     K.over(a, 'extras', 't', 'large', 'low')
     K.over(a, 'topics', 't', 'large', 'low')
-    K.over(a, 'closings', 't', 'large', 'low')
-    M = Q.Marks('t+extras-t.large+closings-t.large')
-    assert M.points[i(3, 3)]['more'] == ['standing'] and M.state(M.points[i(3, 4)])[0] == 'said to be done', (M.points[i(3, 3)], M.state(M.points[i(3, 4)]))
+    M = Q.Marks('t+extras-t.large+topics-t.large')
+    assert M.points[i(3, 3)]['more'] == ['standing'] and M.points[i(3, 3)]['topic'] == ['the work', 'the time limit'], M.points[i(3, 3)]
+
+    owed(B, K, Q)
+
+    newest(K, Q, R)
 
     # two readings side by side, and joined
     import pilot as P

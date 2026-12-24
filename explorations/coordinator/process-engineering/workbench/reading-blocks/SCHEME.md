@@ -1,4 +1,4 @@
-<!-- The annotation scheme for marking the conversation between the curator and the coordinator, made backwards from the nineteen queries of index-requirements.md, 2026-12-24; mended the same evening after two critics had tried it on the queries and on 30 messages. For whoever changes the reader's text (instruction.py), the check (marker.py) or the queries (marks.py): which marks answer each query and which of them a script sets; the layers, their fields and their values, each with the standard's definition, two real examples by ID and its nearest neighbour; what goes into the first and into the later goes; what a script derives, above all what is owed; how the marks of TRIAL.md carry over, with a rule for each known trouble spot; what is ours, what is left out; what the critics found and what became of it. Changed the same evening by the pilot: three values went, two became a step over the points, three acts got new borders; PILOT.md beside it holds the numbers. The curator has not seen it. -->
+<!-- The annotation scheme for marking the conversation between the curator and the coordinator, made backwards from the nineteen queries of index-requirements.md, 2026-12-24; mended the same evening after two critics had tried it on the queries and on 30 messages. For whoever changes the reader's text (instruction.py), the check (marker.py) or the queries (marks.py): which marks answer each query and which of them a script sets; the layers, their fields and their values, each with the standard's definition, two real examples by ID and its nearest neighbour; what goes into the first and into the later goes; what a script derives, above all what is owed; how the marks of TRIAL.md carry over, with a rule for each known trouble spot; what is ours, what is left out; what the critics found and what became of it. Changed the same evening by the pilot: three values went, two became a step over the points, three acts got new borders; PILOT.md beside it holds the numbers. Mended once more that evening, after two judges and a review of the pilot: what makes two points of one, what a tie has to say, and that only a commit or the curator's own word closes a line; the step "closings" is gone. The curator has not seen it. -->
 
 # The marks and their values
 
@@ -7,7 +7,8 @@
 - **A mark is a dialogue act** as ISO 24617-2 defines it: a stretch of words, what the speaker does with it, and what it goes back to. The old scheme had nine kinds and six ties. Here one value says both, since in the standard "accept" and "answer" are functions that point back.
 - **Each point has one act, out of eleven.** Everything else is an extra that most points don't have. In the standard, one stretch of words may have a function in each of several dimensions. That is the curator's "multiple tags" (1f009bb9-f887).
 - **The first go reads the talk:** the act, what it goes back to, whether it says that work is finished, which words were wrong, where a name was explained, and the episode.
-- **The later goes read only the points:** how a point is meant, whether it got across, what says an earlier point again or takes its place, whether a claim is somebody else's, then the topics and what closes an open point. The critics found that a reader who is asked for everything at once passes the extras over. A later go costs less and can be repeated.
+- **What closes a line** is a commit or the curator's own word, and nothing else (468829d7-df35). That the coordinator says it is done stands beside the line, with its words, and the line stays on the list.
+- **The later goes read only the points:** which point holds two things, how a point is meant, whether it got across, what says an earlier point again or takes its place, whether a claim is somebody else's, then the topics. None of them closes anything. The critics found that a reader who is asked for everything at once passes the extras over. A later go costs less and can be repeated.
 - **Of 44 values, 34 are the standards' own.** Ten are ours. "What is ours" gives the reason for each. The pilot struck three: `direct`, `inferential` and `memory`.
 
 **The sources, read for this file.** The definitions below are theirs, shortened.
@@ -25,10 +26,10 @@ Copies lie in `/tmp/claude-0/s/942566632896/scratchpad/vocab/`.
 
 | Query | Marks that a reader sets | By script | What comes back |
 |---|---|---|---|
-| 1 What do you still owe me? | the curator's `question`, `request`, `suggest`, `decide`, their `accept` of an offer or of a listed way, all that is `standing` or `autoNegative`; the coordinator's `promise` and `accept`; what leads to them: `answer`, `executionPositive`, `reject`; `deferred`; `restates` | the state of each (section 7); commits and workers after it; whether a skill or hook holds a promise; `closings` | a line for each thing owed, oldest first, with its words, what was done since, and what closed it |
-| 2 What did you put off, or decide without me? | the coordinator's `decide`; `deferred`; a later point that leads to it; `closings`, where it came back in other words | which never came back; the review queue and held list with their history | the postponed ones and the defaults, those that never came back on top |
+| 1 What do you still owe me? | the curator's `question`, `request`, `suggest`, `decide`, their `accept` of an offer or of a listed way, all that is `standing` or `autoNegative`; the coordinator's `promise` and `accept`; what leads to them: `answer`, `executionPositive`, `reject`; `deferred`; `restates` | the state of each (section 7); the commit whose message names it; other commits and workers after it; whether a skill or hook holds a promise | a line for each thing owed, oldest first, with its words, what was done since, and what closed it |
+| 2 What did you put off, or decide without me? | the coordinator's `decide`; `deferred`; a later point that leads to it | which never came back; the review queue and held list with their history | the postponed ones and the defaults, those that never came back on top |
 | 3 What did I ask for on this work, and what of it is missing? | all points of the curator's on the topic, whatever their act: an idea such as "That's the vision of associative memory" (ef5c212a-3f73) is an `inform`; `replaces` | the cutting and joining to a given length; the scouts' reports | the curator's words on the matter in order, a replaced one marked. Whether a text carries them is an agent's question, with this in hand |
-| 4 What did my yes cover, and where did it fall apart? | the curator's `accept` and the offers it leads to, with every place that `restates` them; `conditional`, `uncertain`; later `reject`, `negative`, `alloNegative` on the same work | the offers of the last ten texts that no yes leads to; what was launched in that turn, also where nobody had said yes to it; the brief, the run, the commit; how full the context was | the yes beside the whole offers; what was not covered; then brief, work and the next word |
+| 4 What did my yes cover, and where did it fall apart? | the curator's `accept` and the offers it leads to, with every place that `restates` them; `conditional`, `uncertain`; later `reject`, `negative`, `alloNegative` on the same work | the offers of the last ten texts that no yes leads to; what was launched in that turn, also where nobody had said yes to it; the brief, the run, the commit; how full the context was | the yes beside the whole offers; every other offer around it, put off, refused, spoken to or untouched; then brief, work and the next word |
 | 5 Where did we talk about this? | topic, act, what it goes back to; `replaces`; `uncertain` on a thought said aloud | first and latest; a search for words beside it | every passage with the one that it answers |
 | 6 Where did you go wrong? | the curator's `reject` and `negative`; `autoNegative`, `alloNegative`; the coordinator's `retract`, and what it `retracts`; `restates`; an earlier `standing` on the topic | what was in hand; how full it was; the rule and its date | each case whole, ready to be sorted by cause |
 | 7 What do I do again and again? | episodes, also two that run side by side; acts in order; what each goes back to; later, over the marks, the kind of each question and of each episode | laying the episodes side by side | episodes as lists of moves; all questions alone |
@@ -49,7 +50,7 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
 
 ## 2. The lines
 
-**points**, one for each separate thing. Two things that could get different answers are two points.
+**points**, one for each thing that goes its own way from here on. **The test for one or two: could the one be settled while the other still waits, or still holds?** Then they are two, and in doubt they are two. For a script follows each point alone, and what lies inside another point shares that one's end. "One use case for the workbench is the analysis of the wall of text spiral pattern of mine. Was this part of your use cases …?" (3cc696fc-0a3a) was one question in the pilot. It counted as answered, and so the use case was gone from every list. The five steps of 90394fdb-996b were one promise, and the second step finished all of them.
 
     {"id": "c2622ea3-8415.1", "at": [0, 24], "act": "accept", "says": "The curator wants the hook switched on at once.", "subject": "copy hook",
      "episode": "68f28ffe-4a81.1", "to": [{"id": "cd095b97-1d78.3", "at": [852, 944]}]}
@@ -59,12 +60,13 @@ What no mark answers, on purpose: whether a text carries a requirement (3), what
 - `at`: the words, from the first to the last, with reasons, doubts and examples.
 - `act`: one of the eleven values of section 3. `was` holds what the reader had said, where a script changed it.
 - `more`: `executionPositive`. The extras of sections 4 and 5 stand in a lens of their own, `extras`, by the point's ID.
-- `to`: the point, the words or the work that set it off: the standard's functional and feedback dependence. Empty if nothing did. A place that lies before the text that the reader got has `seek`, words to search for.
+- `to`: the point, the words or the work that it goes back to: the standard's functional and feedback dependence. **An answer, a yes, a no and finished work lead to the very thing:** both passages name the same, and the one settles the whole of the other. That something was said right after it, or as a reply to it, is no tie. Every other point leads to what set it off. Empty if nothing did. A place that lies before the text that the reader got has `seek`, words to search for.
 - `retracts`: a further place in the same form, only where it applies (section 5). `restates` and `replaces` are the same, from a later go.
 - `says`: one plain sentence, at most 20 words. It mends the dictation, and the later steps read it instead of the talk. No query gives it back in place of the words.
 - `subject`: two to five free words. Queries 3, 5, 8, 11 and 14 to 19 stand on the topics made from it.
 - `episode`: the first point of the episode that it belongs to.
 - `made`: "script". Where the curator goes back to words of the coordinator's that hold no point, a script makes one, an `inform` with the whole sentence. So no reader has to guess what the curator will take up.
+- `whole`, `cut`: the go "cut" has taken a piece off this point, or this is the piece (section 8).
 
 **names**: `{"id": …, "at": …, "name": "distance to the goal"}`, one for each name that is explained.
 
@@ -165,7 +167,7 @@ A later go sets these values and those of section 5, over the points. They are t
 
 Of the coordinator's four words, "understood", "not understood" and "misread" are here. "Too much at once" is not a value of its own: no query asks for it apart from "not understood".
 
-**executionPositive** (ours, with a name from annex E.4.4): the speaker has carried out what was asked, accepted or promised, and it is finished. The annex takes the name over from an older scheme, where it says only "has acted on what was said". The standard itself leaves such levels out, since annotators can't tell them apart reliably. Ours asks something easier: is it finished? The first go sets it, because query 1 closes things with it.
+**executionPositive** (ours, with a name from annex E.4.4): the speaker has carried out what was asked, accepted or promised, and it is finished. The annex takes the name over from an older scheme, where it says only "has acted on what was said". The standard itself leaves such levels out, since annotators can't tell them apart reliably. Ours asks something easier: is it finished? The first go sets it, because query 1 rests on it.
 - "The gentler hook is on now." (b88d0dc8-768f), "The four explainers are committed" (150f8897-71b4)
 - Neighbour `promise`: "running", "started" and "sent a worker". The test: is anything of it still to come? How the work went and how long it took is an `inform` or an `answer`. The act beside it is set by script: `answer` if a question had set it off, else `inform`.
 
@@ -260,11 +262,11 @@ Later too, for query 7: it finds design and troubleshooting by it. One value, ou
 - **explanatory**, "Is X the reason for Y?": why it came about; troubleshooting and post-mortems. The test suites that ran for one letter (from 02b8669a-091e), the step that ran twice (from d1fe9426-84bb). Neighbour: *factual*, where nothing has to be explained.
 - **factual**, "Is X the case?": where things stand. The landing and the pilots (from 2d38e0f9-dfe3), the hook and the check (from e78661dc-91fa). No value for a boot or a clear.
 
-### Topics and closings
+### Topics
 
-**Topics** are grouped once from all subjects, in two levels, as READING.md describes them.
+**Topics** are grouped from all subjects, in two levels, as READING.md describes them. The list grows with the talk: a later part puts its subjects under the topics that are there, and makes a new one only where none fits. What a reader calls the subject of a point is one word for it among several, so `--about` and `--context` look into the words of a point too, beside its subject and its topic.
 
-**closings** has a line for each open point that a later point on the same topic, or a commit, settles, though nothing leads to it. It takes what the coordinator put off or settled alone too, and says whether that came back: "You don't have to decide anything on this until the building blocks are back" (062e0e01-c3ce) came back at f7a12a5b-25fa in other words. In every doubt it says "none". A word of the coordinator's that settles a thing only makes it "said to be done". Closed it is by a commit or a word of the curator's.
+**`closings` is gone.** It asked a model, for each open point, whether a later point on the same topic or a commit settles it, though nothing leads to it. Two of 40 were wrong, and by the curator's rule a guess closes nothing. What was put off and came back in other words therefore still shows as put off (query 2).
 
 ## 7. What a script makes of the marks
 
@@ -272,34 +274,47 @@ Later too, for query 7: it finds design and troubleshooting by it. One value, ou
 - of the curator's: `question`, `request`, `suggest`, `decide`; `accept`, unless it says yes to finished work or to a mere sentence; a `reject` of anything but an offer, also where the coordinator has admitted the mistake, since what they corrected has to reach the record; all that is `standing` or `autoNegative`
 - of the coordinator's: `promise`, and its `accept` of what the curator wanted
 
-The last word on it gives its state:
+**"A line stays open until a commit or your own word closes it"** (468829d7-df35, "I'm confirming this is the correct understanding"). So two things close:
+- *closed*: a commit whose message names the point in a line "Closes: 776a5446-c482.1". Or a word of the curator's: their `accept` or `alloPositive`, without a condition, a doubt or a fault in it, that leads to what said that it was done, or to the answer if they had asked for words; or their own `executionPositive`
+- *taken back*: the curator's `retract` leads to it
+
+A later fault of theirs opens it again. Every step of that way is a tie that a reader has read in the talk, to this very point. **Nothing closes over a repetition, a topic, other work for the same message, or a word that takes an earlier one's place.** These come from later goes or from a rule of ours, so they stand beside the line as something to look at.
+
+All other states leave the line on the list. The last word on it gives them. Nobody says that it is done:
 - *open*: nothing leads to it but questions, or its own `restates`
 - *taken on*: the coordinator's `promise` or `accept` leads to it
 - *put off*: `deferred`
-- *answered*: an `answer` leads to it, or words of another act to a question. A request that got only words is still owed
+- *words only*: an `answer` to something that wanted more than words. Such a request is still to be carried out
+- *open again*: the curator rejects what said that it was done, or finds fault with it
+
+The coordinator says so, and its words stand beside the line:
 - *said to be done*: `executionPositive` leads to it
-- *refused*: the coordinator's `reject` leads to it
-- *open again*: the curator rejects what said that it was done, or finds fault with it. "Can you do something about it?" (c452eb28-c406) was said to be done at 54f46a98-5570, and 8450ee64-a40c called that "still bullshit". From then on it has the state of what the curator asked for in that same message
-- *closed*: the curator's `accept` or `alloPositive` leads to what said it was done, or a commit is found for it
-- *replaced* or *taken back*, by a word of the curator's
+- *answered*: an `answer` leads to a question or a suggestion, or words of another act to a question
+- *admitted*: the coordinator's `retract` leads to a `reject`. What the curator corrected still has to reach the record
+- *refused*: the coordinator's `reject` leads to it, or the curator's to a promise
 
-**What finishes a request finishes the promises and accepts on it,** if it came after them, for the finishing text mostly leads to the request alone. Words finish only a promise to answer a question. Something put off doesn't end that way.
+**A promise is seen to by itself.** It stands on the list below the wish that it takes on. That the wish is said to be done doesn't finish it: in the pilot, two promises of a page that was never made counted as done, since other work for the same message was (90394fdb-996b.5, c0bc903d-7511.9).
 
-Silence closes nothing. So three marks can close a thing wrongly: `answer`, `executionPositive` and the curator's `accept`, each with a wrong `to`. PILOT-PLAN.md sets their bar highest.
+**What this rule does to the list.** The curator hardly ever says that finished work will do. In all that was read for the pilot, no line is closed by their word. And no commit names a line yet, since nobody was asked to write one. So nearly everything is open, and what helps is the first group: what nobody says is done. The second group is for a check, line by line, against the words beside it.
 
-**An example for query 4.** The curator's "Definitely, yes." (3bad5e5c-a7c5) leads to two offers that they quoted (10646962-2024, 32b2baa6-11b2). A third offer stood in a text between (27a99000-8b1e), and no `accept` leads to it. The first go gives just that. The later go `again` then took the third for a repetition of the second, so the script shows it as "covers, if it is the same offer". Nine minutes later the curator asked just that: "Was this included in the test" (7bc86223-4c9a). An offer that the coordinator had put again in other texts counts once: the yes of 68bdedcf-9fee quotes 0f211e1a-79b3, and covers the same two offers in the three texts after it. Beside each yes stands what was launched in its turn. A launch without any yes shows there too, as after "This is the substrate" (a6be0257-6c18).
+**Words of the curator's that stand in no point** are listed below, a run of six or more. A reader passes over a sentence now and then.
 
-**An example for query 1.** The coordinator's offer to shorten the IDs (40af3ebc-973f), the curator's `accept` (806c0bd8-ab6a), "It's decided and underway" (b508899c-34d7, `promise`: taken on), "The IDs are now 12 digits" (e7f22f3d-60f9, `executionPositive`: said to be done). The commit 6553ef9ff7 of 11:47 closes it.
+Silence closes nothing. What can still go wrong: a yes of the curator's, or finished work, with a wrong `to`.
+
+**An example for query 4.** The curator's "Definitely, yes." (3bad5e5c-a7c5) leads to two offers that they quoted (10646962-2024, 32b2baa6-11b2). A third offer stood in a text between (27a99000-8b1e), and no `accept` leads to it. The first go gives just that. The later go `again` then took the third for a repetition of the second, so the script shows it as "covered, if it is the same offer as …". Nine minutes later the curator asked just that: "Was this included in the test" (7bc86223-4c9a). An offer that the coordinator had put again in other texts counts once: the yes of 68bdedcf-9fee quotes 0f211e1a-79b3, and covers the same two offers in the three texts after it. The yes of 15:22 (68bdedcf-9fee) also put one offer off, the reading of the whole talk for 20 million tokens. The script had left it out, since the curator had reacted to it. Now every offer of the ten texts before a yes is listed, whole and with what became of it. Beside each yes stands what was launched in its turn, with the way to its brief and its report. A launch without any yes shows there too, as after "This is the substrate" (a6be0257-6c18).
+
+**An example for query 1.** The coordinator's offer to shorten the IDs (40af3ebc-973f), the curator's `accept` (806c0bd8-ab6a), "It's decided and underway" (b508899c-34d7, `promise`: taken on), "The IDs are now 12 digits" (e7f22f3d-60f9, `executionPositive`: said to be done). There it stays, though the commit 6553ef9ff7 of 11:47 did the work: its message doesn't name the line.
 
 ## 8. What goes into one question
 
 **The first go, over the talk** (`marker.py`): points with act and `to`, `executionPositive`, `retracts`, the episodes, the explained names. Queries 1 to 4 rest on it.
 
 **The later goes, over the points alone:**
+- `cut`, before the others: does a point of several sentences hold two things? The first go lets one of ten of the curator's points swallow another, however it is told. The small reader gets the sentences of each such point with a letter before each, and says which belong together. A script makes points of the pieces, and what led to the whole leads to the piece with the words that it named
 - how a point is meant and whether it got across: ten values. The reader gets each point's words and the words that it goes back to, and gives a line for each point, also if none holds
 - `again`: which points say an earlier one again or take its place, over the sentences of a part's points in order
 - what a claim rests on, of which only `quotative` holds
-- topics, then closings
+- topics
 
 **Why not all at once.** A critic asked for everything in one question, message by message, and got `deferred` on 1 of 8 clear cases and `alloPositive` on 1 of 6. In a try over 44 points, three readers of different size, asked later and point by point, each found `deferred` four to six times, and all of them the same `conditional`, `autoPositive` and nearly the same `uncertain`. Asked in the first question, the extras came out well there too, for less than half the price of a later go by the same reader. On the next exchanges, though, that way found `deferred` once and the later go four times. The smallest reader's later go cost a tenth of that. The pilot then compared the three (PILOT.md): in one question for everything, `standing` came to 0.42, `deferred` to 0.53 and `conditional` to 0.40 against the key, and the small reader's later go to 0.91, 0.78 and 0.94, for a tenth of the middle one's price.
 
@@ -374,11 +389,11 @@ A script gives 654 of the 797 points of one reading their new act without doubt.
 
 One tried ten of the queries on two cases each. The other marked 30 messages and had two readers do the same. Nearly all of it is taken in above. What I did otherwise:
 
-- **"Every `accept` of theirs can wait."** Not a yes to finished work, which closes it, nor one to a mere sentence, which asks for nothing.
-- **"Let `answer` close requests."** It doesn't. An ask for words is now a `question`, which an answer ends. A request that got only words stays on the list as "answered". Otherwise "I'll need a day for that" would take a wish off the list.
+- **"Every `accept` of theirs can wait."** Not a yes to finished work, which closes it, nor one to a mere sentence, which asks for nothing. Where a script had made the point that the yes leads to, it does wait, since a reader had overlooked what stood there.
+- **"Let `answer` close requests."** It doesn't. An ask for words is now a `question`, and an answer to it stands on the list as "answered". A request that got only words stands there as "words only". Otherwise "I'll need a day for that" would take a wish off the list.
 - **"A script drops the coordinator's plain `inform`."** It keeps them and shows them in no list, since a later go or a later part may need one. The reader is asked for fewer, and a script makes a point where the curator goes back to words without one.
 - **"Topics are unpiloted."** Not quite: the trial grouped 329 subjects, and two readers' words for a point landed in one topic in 91 of 100. But the plan had no step for them. It has one now, with the critic's pair of messages as a test.
 - **"A choice is `accept`" and nothing more.** A choice against the recommended way isn't a value of its own. The text with its recommendation comes back beside the chosen way.
 - **Wishes as requests** make a hope such as "I'd like us to be faster" an open point as well. That lengthens the list, but it loses nothing.
 
-**What is still weak,** after the pilot: `uncertain` (0.75 between two readers, then 0.58 without a change of its text; its sentence was mended after that and not measured again), `alloNegative` (ten uses, 0.73 and 0.60), `replaces` (18 uses), topics (two readers' words for a point in one narrow topic for 84 of 100, the bar was 90), and `closings`, which settled 2 of 40 wrongly.
+**What is still weak,** after the pilot: `uncertain` (0.75 between two readers, then 0.58 without a change of its text; its sentence was mended after that and not measured again), `alloNegative` (ten uses, 0.73 and 0.60), `replaces` (18 uses), topics (two readers' words for a point in one narrow topic for 84 of 100, the bar was 90).
