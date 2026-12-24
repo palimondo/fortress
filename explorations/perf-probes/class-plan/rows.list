@@ -29,6 +29,7 @@ explorations/perf-probes/class-plan/programs/MeetAtInstance.fss                 
 explorations/perf-probes/class-plan/programs/UnexportedShape.fss
 explorations/perf-probes/class-plan/programs/UnexportedColour.fss
 explorations/perf-probes/class-plan/programs/UnexportedSameName.fss             # draft 2
+explorations/perf-probes/class-plan/programs/UnexportedOwnName.fss              # draft 2
 explorations/perf-probes/class-plan/programs/UnexportedOverrideLib.fss
 explorations/perf-probes/class-plan/programs/UnexportedOverride.fss             # R-1264, a second shape
 explorations/perf-probes/class-plan/programs/UnexportedChoiceLib.fss
@@ -37,3 +38,4 @@ explorations/perf-probes/class-plan/programs/NarrowAtAny.fss
 explorations/perf-probes/class-plan/programs/OverrideAtInstance.fss             # R-1106, more shapes
 explorations/perf-probes/class-plan/programs/OverridePlainByGeneric.fss         # R-1230, more shapes
 explorations/perf-probes/class-plan/programs/TypeParameterNotInArm.fss
+explorations/perf-probes/class-plan/programs/TwoSupertraits.fss                 # R-1464 and R-1697, as wrong bodies in silence

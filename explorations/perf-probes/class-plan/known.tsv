@@ -7,7 +7,7 @@ R-1264	^HIDDEN
 # A method that its trait's api does not declare: the plan has a default method in the interface.
 R-1695	^OTHER \S+ interface \S
 # A trait's generic method narrowed by a subtrait: today's class holds the choice as a static method that no finder calls.
-R-1464	^MISSING (XXXGenericMethodNarrowedBySubtrait\$Narrow|GenMet[56]\$b) class \S+☝\S*\(FINDER\)
+R-1464	^MISSING (XXXGenericMethodNarrowedBySubtrait\$Narrow|GenMet[567]\$b|TwoSupertraits\$[BO]\S*) (class|object) \S+☝\S*\(FINDER\)
 # A generic method whose bound is wider or narrower in a subtrait.
 R-1687	^MISSING BoundsApart\$Later object pick☝
 R-1688	^(MISSING|OTHER) BoundsNarrower\$(Later object|Narrow class) pick☝
@@ -20,9 +20,9 @@ R-1675	^MISSING XXXMethodNarrowedAtTraitParameter\$Q⟦T⟧ class m\(
 # The bridge to a narrower result, of a functional method.
 R-1697	^MISSING \S+ (object|class) \S+☞\d+♙?\(
 # The bridge to a narrower result, where a type names a static parameter, or in a trait.
-R-1623	^MISSING (NarrowAtParameter\$Generic⟦S⟧|FL.__ElemsOne⟦T⟧|CovariantCollection\$Singleton⟦T⟧|FL.MIMapReduceReduction⟦R⟧) object \w+\(
+R-1623	^MISSING (NarrowAt(Parameter|Any)\$Generic⟦S⟧|FL.__ElemsOne⟦T⟧|CovariantCollection\$Singleton⟦T⟧|FL.MIMapReduceReduction⟦R⟧) object \w+\(
 R-1623	^MISSING RangeInternals\$ActualRange[23]D⟦\S+⟧ class range[123]\(
-R-1729	^(OTHER|MISSING) (XXXOverrideAnyBesideOwnNarrower\$O|OverrideAnyInherited\$[OV]) object m\(
+R-1729	^(OTHER|MISSING) (XXXOverrideAnyBesideOwnNarrower\$O|OverrideAnyInherited\$[OV]) object m♙?\(
 R-1740	^OTHER XXXLaterSupertraitConditionalParent\$One⟦E⟧ object same♙?\(
 R-1741	^MISSING XXXComprisesWhereDottedOverload\$Box⟦E⟧ class cat\(
 # Two methods of one name whose bounds alone differ: one name for both finders.
@@ -30,4 +30,4 @@ R-1389	^CLASH XXXWhereBoundMethodOverloadCompiled\$Q h☝
 # The object's static parameter has the name of the inherited method's.
 draft-1	^MISSING (InheritedAbstractMethod(Bound|StaticParam)SameName\$P⟦R⟧|GenericNarrowedSameName\$P⟦R⟧) object gen☝
 # A varargs method, which the code generator refuses.
-refused	^NOPLAN XXXVarargsMethodCodeGeneration\$T 
+refused	^NOPLAN (XXXVarargsMethodCodeGeneration\$T|VarargsMethodLowerTraitAtNoArgument\$[OP]|VarianceVarargsMethod\$Single⟦T⟧) 
