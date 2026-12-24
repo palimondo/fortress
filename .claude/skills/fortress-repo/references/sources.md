@@ -2444,6 +2444,9 @@ The ground of these changes is three branches of climb batch 44, run 1: C, `wip/
 The ground of these changes is `explorations/reviews/specification-without-ledger-2026-12-24.md`, "How the practice began" and "The proposed words". The wording is the skill writer's.
 
 - `specification.md`, "Changing the text": a changed meaning, the text reports no defect of an implementation and names no ledger row. The curator, 2026-12-01, "Desinsectization. Like no bug mentions in specs", and 2026-12-24, "You can launch the specification without mentions of our gap ledger". The exception for a decision of the curator: P-59, P-97 and P-179, by the report, "The cases in doubt". The rule before it, each departure named in an entry's effect with its row, was read from the entries when this skill was written, and is out of both places of the part.
+- `specification.md`, the example of an entry's form: the entry on the implicit bound of a type parameter, since the entry on walk's choice of a coercion is one of the exceptions.
+- `exploring.md`, "The procedure", the step that sent a question on a passage to `specification.md`: cut, since that section sends a conflict back to exploring, and its rule on Appendix I is gone.
 - `records.md`, "The gap ledger": a new rule, a row points to the specification, never the other way. The same report.
 - `records.md`, "Sentences of the specification made false": the places that still hold such sentences, by the same report, "The cases in doubt", items 1 to 7.
 - `records.md`, the bullet on `landing-check`: `ledger.py`, `specification_names`.
+- After the cold read of the same day, settled by the skill writer, in the passages above: Appendix I named, a defect recorded by `tests-writing.md` before its row is spoken of, the front matter under one name, the problems of `landing-check` as a list.

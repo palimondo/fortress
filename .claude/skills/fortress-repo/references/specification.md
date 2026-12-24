@@ -16,17 +16,17 @@ To weigh the specification against the team's later texts, or to find the design
 
 ## Changing the text: the revision form
 
-The text says what the language is. It lasts, while a defect is repaired and its ledger row closes. Write no defect of walk or the compiled path into the text, and name neither a ledger row nor the ledger there. The row cites the passage instead (`records.md`, "The gap ledger"). Only a decision of the curator puts a limit of an implementation into the text.
+The specification says what the language is. It stays, but a defect is repaired and its ledger row closes. In `Specification/`, Appendix I included, report no defect of walk or the compiled path, and name neither a ledger row nor the ledger. Record the defect as `tests-writing.md` says. If it gets a row, the row cites the passage. Say in the text what an implementation lacks only if a decision of the curator asks for it.
 
-Every change of the text has the four parts below, so that a reader sees what the revival changed, and why.
+For each change of the text, write the four parts below, so that a reader sees what the revival changed, and why.
 
 1. An entry in the revival section of Appendix I: a `\subsection` with a `\seclabel`. The entry gives:
-   - the affected sections, the change, its rationale and its effect on the language: which programs become valid, stop being valid or answer otherwise;
+   - the affected sections, the change, its rationale and its effect on the language: which programs become valid, stop being valid or give another result;
    - the original text, quoted with its path and line in `Specification-1.0-frozen/`;
    - what a reversal to the alternative not taken would need;
    - the decision of the curator that it follows (its POSITIONS entry), or the reason that your brief gives.
 
-   For the form, print one entry: `$T 'doc:Specification/appendices/changes.tex#choice of a coercion'`.
+   For the form, print one entry: `$T 'doc:Specification/appendices/changes.tex#implicit bound of a type parameter'`.
 
 2. At each changed passage, a callout that prints in every build, unlike a `\note`:
 
