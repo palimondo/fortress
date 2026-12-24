@@ -1,4 +1,4 @@
-<!-- The plan of Understudy, the study of how the curator questions and weighs: its question, its steps, how it is tested on messages that were kept back, the model and effort of each step with the reasons, and how it is launched. Fitted to the workbench's base. Not run yet: it waits for the curator's go. -->
+<!-- The plan of Understudy, the study of how the curator questions and weighs: its question, its steps, how it is tested on messages that were kept back, the model and effort of each step with the reasons, and how it is launched. Fitted to the workbench's base. The pilot has run (PILOT.md beside it) and advises against the whole in this form. -->
 
 # Understudy
 
@@ -6,9 +6,9 @@
 
 The answer is a text for the coordinator, `MODEL.md`, a page for the curator, `PAGE.md`, and the full record, `REPORT.md`. They will stand in this folder.
 
-**State, 24 December 2026:** the script passes its test with made-up answers. Of its prompts none has met a model; the reading that it rests on has been tried on one context. The run waits for the curator's go, first for the trial, then for the whole.
+**State, 24 December 2026:** the pilot has run from the reading to the page, and `PILOT.md` tells what it found. Its text of eleven questions stands in `pilot/MODEL.md`. With it, a worker foresaw the curator no better than without it. So the pilot advises against the whole run in this form, and proposes another test: a worker that looks over a text before it goes out (`lookover.py`).
 
-**The files:** `understudy.py`, `args-trial.json` and `args-whole.json`. The reading, the runner of the sessions, the plain code and the test are shared with the study of the failures, in `../reading/`. `../failures/README.md` describes them.
+**The files:** `understudy.py`, `lookover.py`, `args-trial.json`, `args-whole.json`, `PILOT.md` and `pilot/MODEL.md`. The reading, the runner of the sessions, the plain code and the test are shared with the study of the failures, in `../reading/`. `../failures/README.md` describes them.
 
 Every step runs in a session without tools: it gets its text with the question, and can open no file.
 
@@ -18,7 +18,7 @@ Every step runs in a session without tools: it gets its text with the question, 
 2. **Keep back.** Plain code cuts the passages around these messages. It puts a quarter of the contexts aside for test A and another quarter for test B. Nobody who writes the text gets them. A context is all that the coordinator had before it at one time. If it is kept back whole, no open passage shows a part of it.
 3. **Read.** Readers draw from the open passages what the curator asked, what set it off, what they did with the answer, and which way fell for which reason. A checker holds each entry against the words. A script checks that each quote is word for word.
 4. **Model.** Three workers write the text from three sides: the order of the questions, the occasions, and the refusals. Three judges compare the drafts, each with one question. One worker makes one text of them.
-5. **Test A.** Workers see a moment that was kept back, up to the point where the curator writes. They guess what the curator asks or chooses. One worker has nothing, one has what the coordinator has today (the curator's profile and the parts of the skill on their role), and one has the new text. A grader compares the guesses with what the curator wrote, and does not know whose they are. A second grader does the same, and the script counts how often the two agree.
+5. **Test A.** Workers see a moment that was kept back, up to the point where the curator writes, with the lines that the curator quotes. A moment is one message, and no worker gets two moments of one context, since the later one would show the answer to the earlier. They guess what the curator asks or chooses. One worker has nothing, one has what the coordinator has today (the curator's profile and the parts of the skill on their role), and one has the new text. A grader compares the guesses with what the curator wrote, and does not know whose they are. A second grader does the same, and the script counts how often the two agree.
 6. **Revise.** One worker repairs the text where the misses share something.
 7. **Test B.** The same on the other quarter. Nothing is changed afterwards, so its result counts.
 8. **Page.**

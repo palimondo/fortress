@@ -28,7 +28,7 @@ def as_json(check):
     return of
 class Sessions:
     def __init__(self,out,lanes=8,claude='claude',patience=60):
-        self.out,self.lanes,self.claude,self.patience=os.path.abspath(out),lanes,claude,patience; self.lock=threading.Lock(); self.running=set(); self.lost=0; self.stopped=False
+        self.out,self.lanes,self.claude,self.patience=os.path.abspath(out),lanes,claude,patience; self.lock=threading.Lock(); self.running=set(); self.paid={}; self.lost=0; self.stopped=False
         for d in ('sessions','empty'): os.makedirs(self.out+'/'+d,exist_ok=True)
         if threading.current_thread() is threading.main_thread():
             for s in (signal.SIGTERM,signal.SIGINT): signal.signal(s,self.stop)
@@ -47,7 +47,7 @@ class Sessions:
         try: r=json.loads(said); r=r[-1] if isinstance(r,list) else r
         except ValueError: r={'is_error':True,'result':(said+err)[-500:]}
         u=r.get('usage') or {}; good=not r.get('is_error') and p.returncode==0 and bool(str(r.get('result') or '').strip()); row=(datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),label,role[0],role[1],session,
-            (u.get('input_tokens') or 0)+(u.get('cache_creation_input_tokens') or 0),u.get('cache_read_input_tokens') or 0,u.get('output_tokens') or 0,round(time.time()-began),'asked again' if again and good else 'answered' if good else 'failed: '+' '.join(str(r.get('result') or err)[:160].split()),round(r.get('total_cost_usd') or 0,4))
+            (u.get('input_tokens') or 0)+(u.get('cache_creation_input_tokens') or 0),u.get('cache_read_input_tokens') or 0,u.get('output_tokens') or 0,round(time.time()-began),'asked again' if again and good else 'answered' if good else 'failed: '+' '.join(str(r.get('result') or err)[:160].split()),round((r.get('total_cost_usd') or 0)-self.paid.get(session,0),4)); self.paid[session]=r.get('total_cost_usd') or 0          # a second call tells the sum of both
         with self.lock:
             with open(self.out+'/log.tsv','a') as f: f.write('\t'.join(map(str,row))+'\n')
         return str(r.get('result') or ''),good

@@ -1,7 +1,7 @@
 """read.py ARGS.json: the reading that the study of the failures and Understudy share. One session without tools for each context
 and reader, then a checker for each context, then plain code: study.py collects what stands and stores it as lenses.
 
-ARGS: {"args": {"out", "contexts": [{"id", ...}], "roles"?, "lanes"?}}. out is filled by "study.py prepare", which also notes the base
+ARGS: {"args": {"out", "contexts": [{"id", ...}], "roles"?, "lanes"?, "again"?}}; again, any word, lets the lenses go over those of an earlier run. out is filled by "study.py prepare", which also notes the base
 that the lenses go into. The same command goes on where a stopped run stood. "read.py ARGS.json --prompt ID TAG"
 prints what one reader would be told, or, with the tag "check", the checker.
 """
@@ -62,5 +62,5 @@ def main(file,*more):
     lost=[c for c in C if c not in read]+[c for c,g in zip(read,done) if g is None]; spent(out)
     if lost: print('without a checked file: '+', '.join(lost)+'\nThe same command asks them again. No lens was written.'); return sys.exit(1)
     name=lambda r:'%s, %s'%(r['model'].capitalize(),r['effort'])
-    T.collect(out,json.dumps({**{r['tag']:name(r)+', reader '+r['tag'] for r in R['readers']},'checker':name(R['check'])+', checker'})); T.put(out,'read','{}')
+    T.collect(out,json.dumps({**{r['tag']:name(r)+', reader '+r['tag'] for r in R['readers']},'checker':name(R['check'])+', checker'})); T.put(out,'read','{}',a.get('again',''))
 if __name__=='__main__': main(*sys.argv[1:]) if len(sys.argv)>1 and sys.argv[1][:1]!='-' else print(__doc__)

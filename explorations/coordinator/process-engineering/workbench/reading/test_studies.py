@@ -95,7 +95,8 @@ class Studies(unittest.TestCase):
     def test_a_reader_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
             base(d+'/base'); out=d+'/out'; quiet(T.prepare,out,'base='+d+'/base','2026-12-01'); i=T.ids(out)[0]; H=T.his(T.ctx(out,i)); c={'id':H[1]['id'],'others':['00000000'],'wrong_at':H[2]['id'],'strength':'C','who':'coordinator','asked':'','did':'d','quote':'words that nobody wrote'}
-            e='\n'.join(T.faults(out,i,{'cases':[c],'questions':[],'turns':[]})); [self.assertIn(x,e) for x in ('not word for word','strength is one of','asked is empty','others names','wrong_at is later')]; e='\n'.join(T.faults(out,i,{'cases':[],'questions':[],'turns':[{'id':H[0]['id'],'asks':'x','points':1}]})); self.assertIn('no line for',e); self.assertIn('asks is not one',e); self.assertIn('turns is missing',T.faults(out,i,{'cases':[],'questions':[]}))
+            e='\n'.join(T.faults(out,i,{'cases':[dict(c)],'questions':[]},False)); [self.assertIn(x,e) for x in ('not word for word','strength is one of','asked is empty','others names','wrong_at is later')]; e='\n'.join(T.faults(out,i,{'cases':[],'questions':[],'turns':[{'id':H[0]['id'],'asks':'x','points':1}]})); self.assertIn('no line for',e); self.assertIn('asks is not one',e); self.assertIn('turns is missing',T.faults(out,i,{'cases':[],'questions':[]}))
+            good=dict(c,others=[],wrong_at='00000000',strength='A',asked='-'); t=[{'id':h['id'],'asks':'orders work','points':1} for h in H]; d1={'cases':[good],'questions':[],'turns':t}; self.assertEqual([T.faults(out,i,d1),good['quote'],good['wrong_at']],[[],'',''],'one small fault of a reader is left to the checker'); self.assertEqual(len(T.faults(out,i,{'cases':[dict(c,others=[],wrong_at='',strength='A',asked='-') for _ in range(4)],'questions':[],'turns':t})),4)
 class Runner(unittest.TestCase):
     CLAUDE='''#!/usr/bin/env python3
 import sys,json,os

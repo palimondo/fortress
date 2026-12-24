@@ -83,8 +83,9 @@ OK={'strength':('A','B'),'who':('coordinator','curator','garbled words','platfor
 def short(x):
     """A quote of more than 30 words is cut by the script: to ask a reader again for it cost 23,000 tokens in the pilot."""
     w=str(x.get('quote','')).split(); x['quote']=' '.join(w[:30]); return x['quote']
-def fields(c,d,only=None):
-    """The entries of a reader's file with their ids made whole, and what is wrong with them."""
+def fields(c,d,small=None):
+    """The entries of a reader's file with their ids made whole, and what is wrong with them. With a list for small faults, a quote that
+    does not stand in its message and a line that is not there go into it, and the field is emptied."""
     e=[]
     for name in ('cases','questions','turns'):
         for i,x in enumerate(d.get(name,[])):
@@ -93,7 +94,9 @@ def fields(c,d,only=None):
             x['id']=m['id']
             if name=='turns': continue
             q=short(x)
-            if not exact(m['text'],q): e.append('%s, %s: the quote is not word for word in the message'%(t,m['id']))
+            if not exact(m['text'],q):
+                (e if small is None else small).append('%s, %s: the quote is not word for word in the message'%(t,m['id']))
+                if small is not None: x['quote']=''
             if name=='questions': continue
             for k in OK:
                 if x.get(k) not in OK[k]: e.append('%s: %s is one of %s'%(t,k,OK[k]))
@@ -103,7 +106,7 @@ def fields(c,d,only=None):
             o=[row(c,y,('curator',)) for y in x.get('others',[])]
             if None in o: e.append('%s: others names something that is no message of the curator here'%t)
             x['others']=[y['id'] for y in o if y]; w=row(c,x.get('wrong_at'))
-            if x.get('wrong_at') and not w: e.append('%s: wrong_at names no line of this context; leave it empty if the mistake lies before the text'%t)
+            if x.get('wrong_at') and not w: (e if small is None else small).append('%s: wrong_at names no line of this context; leave it empty if the mistake lies before the text'%t)
             elif w and w['ts']>W.clock(m): e.append('%s: wrong_at is later than the message that notices it'%t)
             x['wrong_at']=w['id'] if w else ''
     return e
@@ -111,7 +114,9 @@ def faults(out,i,d,turns=True):
     """What is wrong with a reader's or a checker's entries for a context. Their ids are made whole."""
     c=ctx(out,i)
     if not isinstance(d,dict): return ['the answer is not one object']
-    e=['%s is missing'%k for k in ('cases','questions')+(('turns',) if turns else ()) if not isinstance(d.get(k),list)] or fields(c,d)
+    e=['%s is missing'%k for k in ('cases','questions')+(('turns',) if turns else ()) if not isinstance(d.get(k),list)]; small=[] if turns else None
+    # A reader's small faults are the checker's to mend, who holds every mark against the words: to ask again costs as much as half a reading.
+    e=e or fields(c,d,small); e+=small if small and len(small)>3 else []
     if turns and isinstance(d.get('turns'),list):
         got={t.get('id'):t for t in d['turns']}; miss=[r['id'] for r in his(c) if r['id'] not in got]; wrong=[t for t in got if got[t].get('asks') not in ASKS or not isinstance(got[t].get('points'),int)]
         if miss: e.append('turns: no line for '+', '.join(miss[:8])+(' and %d more'%(len(miss)-8) if len(miss)>8 else ''))

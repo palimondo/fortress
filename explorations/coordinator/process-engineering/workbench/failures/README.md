@@ -1,10 +1,10 @@
-<!-- The plan of the study of the coordinator's failures: its question, its steps, the model and effort of each step with the reasons, how it is launched, the reading that it shares with Understudy, and the trial of both studies on five contexts against a key of known cases. Fitted to the workbench's base. Not run yet: it waits for the curator's go. -->
+<!-- The plan of the study of the coordinator's failures: its question, its steps, the model and effort of each step with the reasons, how it is launched, the reading that it shares with Understudy, and the trial of both studies on five contexts against a key of known cases. Fitted to the workbench's base. The pilot has run (PILOT.md beside it); the whole waits for the curator's go. -->
 
 # The coordinator's failures
 
 **The question:** which mistakes does the coordinator make, how often, and why? The answer is one page for the curator, `KINDS.md`, and the full record, `REPORT.md`. Both will stand in this folder.
 
-**State, 24 December 2026:** the scripts rest on the workbench's base, and the whole chain passes its test with made-up answers. Two real readers, Sonnet at medium, have read the same short context: one as an agent with tools, one as a session without. Both kept the form at the first try and marked the same 9 messages for mistakes. No other prompt has met a model. The run waits for the curator's go, first for the trial, then for the whole.
+**State, 24 December 2026:** the pilot has read its five contexts, and `PILOT.md` tells what it found, what it mended and what it cost. One Sonnet reader at medium with the Opus checker finds what three readers find. Of the steps after the reading, the sorting has run, and one cause with its attack. The prompts of `failures.js` have met no model yet. The whole run waits for the curator's go.
 
 **The files:**
 
@@ -15,6 +15,7 @@
   - `test_studies.py`: the test of all this, on a made-up base and with made-up answers. It asks no model. Run it after each edit.
 - `failures.py`: the steps of this study that need no tool.
 - `failures.js`: the steps that do, a Workflow script in two parts. `node scenarios.js` checks it with stand-in agents; its last line has to be `0 problems`.
+- `PILOT.md`: the pilot's report.
 - `args-trial.json` and `args-whole.json` in each of the three folders: what a run is given. `steps` lists its commands in order.
 
 What a run finds goes into the workbench's base as lenses, not into this folder.
@@ -125,6 +126,8 @@ Then `failures.py`, `failures.js` and `understudy.py` can run on what the trial'
 
 ## What it costs
 
+**The pilot has measured the reading:** one reader, the checker, and a second reader on every fifth context take 4.0M to 4.4M tokens for every third context and 12.8M for all 201 (`PILOT.md`). What follows is the estimate from before it.
+
 Tokens written: new input and output. What is read again from the cache is not counted.
 
 **The measured reader**, one context of 16 messages and 39,000 characters:
@@ -156,7 +159,7 @@ For the kinds, their rates and their causes, every third context should do, by m
 The commands stand in `steps` of each args file. The coordinator's session starts the Workflow parts, since a worker can start no agent. The sessions without tools can be started from any shell; start them in the background with a log.
 
 1. For the whole run, make a worktree. This folder in it is `report`. The lenses need no path: they go into the base that `prepare` read.
-2. `python3 -I ../reading/study.py prepare <out> 2026-09-08` fills `out` and prints the list for `contexts`. With `every=3` before the date it takes every third context. `out` is a folder for the run's files. It holds conversation text, so it stays outside the repository. The trial's five contexts stand in its args file: `prepare <out>` with their ids. Each context is one part of the base: `workbench.py --parts` lists them.
+2. `python3 -I ../reading/study.py prepare <out> 2026-09-08` fills `out` and prints the list for `contexts`. With `every=3` before the date it takes every third context. `out` is a folder for the run's files. It holds conversation text, so it stays outside the repository. The folder `studies/whole`, filled on 24 December at 11:49, is of an earlier form: fill it anew. The trial's five contexts stand in its args file: `prepare <out>` with their ids. Each context is one part of the base: `workbench.py --parts` lists them.
 3. `read.py`, with the args file of `../reading/`.
 4. `failures.py sort`. It prints the list for `kinds`, and stores its lens.
 5. `failures.js` with `part: knowledge`; then its lens, by the command in the field `then` of its result.
