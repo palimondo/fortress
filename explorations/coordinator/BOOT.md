@@ -13,8 +13,8 @@
 His words, 06:5x UTC on 12-24, on what this session does while the batch runs: "we are now spinning many ideas, and I just don't want to fire and forget about everything, so we need to keep organizing ourselves. This will be the main job of the session while the climb batch runs. … The goal here is not to lose the ball." So this list is kept current, each thread with what it waits for, and shown to him when something moves. From the gather's start to the push it is kept in `<scratchpad>/threads.md`.
 
 1. **Climb batch 44, run 2:** runs ("What runs", 1).
-2. **The specification without mentions of the ledger** (his go): worker `ae22f501565e33b6b`, branch `wip/spec-no-ledger`; it lands after run 2, when I tell it (`batch44/after-run2.md`, 6). Then its proposed words go to the skill writer.
-3. **The project's memory on one page, and the map of the outstanding work:** the session's main thread. A copy writes the history of the earlier efforts and 20 to 30 test questions (`explorations/reviews/project-memory-2026-12-24/`, branch `wip/project-memory`). Then: the problem on one page for him; then designs by Opus workers who have not seen our system; then the test on the questions; then he chooses.
+2. **The specification without mentions of the ledger** (his go): cleaned on `wip/spec-no-ledger` (`75830a11e9`); it lands after run 2, when I tell its worker `ae22f501565e33b6b` (`batch44/after-run2.md`, 6). The words for the skills, the roles and a guard are with the skill writer (`wip/skill-words`), with the points on copies (thread 11), and land right after (item 7 there).
+3. **The project's memory on one page, and the map of the outstanding work:** the session's main thread. The history of the earlier efforts and 28 test questions are on `main` (`explorations/reviews/project-memory-2026-12-24/`). The problem on one page went to him at 07:0x UTC, with the way: three Opus workers design both from the problem and the raw material, without our plan, facts and skills; fresh sessions answer the questions with the page alone, with the page and his decisions, and with today's boot; he chooses. Each design needs a size limit that a tool holds. Waits for his word on the problem page.
 4. **A second cloud session:** he has one ready, "Fortress Revival 🔙🆙" (`session_01DVPMEiwBWTwQy19cfnL7dd`, 8 October, never updated since; its last summary says that it left uncommitted edits in place: look at them first). His view, about 07:03: each session writes its own backup branch, as the plan has it, and the open question is how two overlapping coordinator conversations stay cleanly apart in a search, or whether the branches are merged from time to time. My proposal, with him: only this session coordinates and writes the record; the second works to a brief and hands over a branch and a report; its transcript branch is fetched into a folder of its own beside ours, never merged, and each find names its session. Waits for his go.
 5. **The clean-up batch:** 18 rungs proposed; the probe of names runs, the others wait for processors. Waits for the probes, then for his go.
 6. **The unboxing design against today's code:** an Opus reader, not Fable (his word). Not started.
@@ -22,7 +22,7 @@ His words, 06:5x UTC on 12-24, on what this session does while the batch runs: "
 8. **Opus at a lower effort:** a trial on a text job that can be checked. Not started; may ride on thread 3 or 7.
 9. **A tool or ad hoc scripts for looking things up in the transcripts:** a small test with known answers. Not started.
 10. **The architecture:** one document of today's, the migration to the new one. After the map.
-11. **The rule of copies:** its review is done and told (`reviews/copy-practice-2026-12-24.md`); the points are on the held list for the skill writer.
+11. **The rule of copies:** reviewed and told; its points are with the skill writer (thread 2).
 
 ## What runs
 
