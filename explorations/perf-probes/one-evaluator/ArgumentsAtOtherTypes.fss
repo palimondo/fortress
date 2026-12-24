@@ -1,0 +1,74 @@
+(* Arguments whose static type is not the parameter's: self, a union, a throw, a typecase name, a pair, a value of a type parameter. *)
+component ArgumentsAtOtherTypes
+export Executable
+object Stop extends CheckedException end
+trait Shape comprises { Sq, Ci }
+  nm(): String
+  viaSelf(n: ZZ32): ZZ32 = takeSq2(n, self) 
+  viaSelf1(): String = self.nm()
+end
+trait Marked end
+object Sq extends { Shape, Marked } nm(): String = "sq" end
+object Ci extends Shape nm(): String = "ci" end
+object Plain(k: ZZ32) end
+takeSq2(n: ZZ32, s: Sq): ZZ32 = n + 1
+takeSq2(n: ZZ32, s: Ci): ZZ32 = n + 2
+takeSq2(n: ZZ32, s: Shape): ZZ32 = n + 9
+takePlain(p: Plain, n: ZZ32): ZZ32 = p.k + n
+takeNum(a: Number, b: ZZ32, c: Any): ZZ32 = b
+gen[\T extends Plain\](x: T, n: ZZ32): ZZ32 = takePlain(x, n)
+anyShape(n: ZZ32): Shape = if n > 2 then Sq else Ci end
+tc(x: Object, n: ZZ32): ZZ32 = typecase x of
+    y: Sq => takeSq2(n, y)
+    y: Plain => takePlain(y, n)
+    y: ZZ32 => takeNum(y, y, y)
+    else => 99
+  end
+both(m: Marked): ZZ32 = typecase m of
+    y: Shape => sh(1, y, m) + sh2(y, 1)
+    else => 0
+  end
+sh(n: ZZ32, s: Shape, m: Marked): ZZ32 = n
+sh2(s: Shape, n: ZZ32): ZZ32 = n
+thrower(n: ZZ32): ZZ32 = takeNum(if n > 1 then throw Stop else 4 end, n, n)
+object Box[\T\](v: T)
+  put(a: T, b: ZZ32): T = pick2[\T\](a, b, v)
+end
+pick2[\T\](a: T, b: ZZ32, c: T): T = if b > 0 then a else c end
+apply2(f: (ZZ32, ZZ32) -> ZZ32, p: (ZZ32, ZZ32), b: ZZ32): ZZ32 = f(p) + b
+apply1(p: (ZZ32, ZZ32)): ZZ32 = do (a, b) = p; 10 a + b end
+applyAny(a: Any, b: Any): ZZ32 = 8
+unitA(u: (), n: ZZ32): ZZ32 = n
+unitB(u: ()): ZZ32 = 5
+nothing(): () = ()
+run(): () = do
+    n: ZZ32 = 3
+    assert(Sq.viaSelf(n), 4, "self at an object's parameter")
+    assert(Ci.viaSelf(n), 5, "self at an object's parameter, 2")
+    assert(takePlain(if n > 1 then Plain(5) else Plain(6) end, n), 8, "if")
+    assert(gen(Plain(4), n), 7, "generic bound")
+    assert(tc(Sq, n), 4, "tc Sq")
+    assert(tc(Plain(2), n), 5, "tc Plain")
+    assert(tc(n, n), 3, "tc n")
+    assert(both(Sq), 2, "both")
+    x: ZZ32 = try thrower(n) catch e Stop => 77 end
+    assert(x, 77, "throw")
+    assert(Box[\Plain\](Plain(1)).put(Plain(9), 1).k, 9, "box of object")
+    assert(Box[\ZZ32\](1).put(9, 0), 1, "box of number")
+    (a, b) = Box[\(ZZ32, ZZ32)\]((1, 2)).put((3, 4), 1)
+    assert(10 a + b, 34, "box of pair")
+    assert(apply2(fn (xx: ZZ32, y: ZZ32): ZZ32 => xx - y, (n, 1), n), 5, "arrow and pair")
+    assert(apply1((n, 1)), 31, "pair expression")
+    p = (n, 2)
+    assert(apply1(p), 32, "pair variable")
+    assert(applyAny(p, fn (xx: ZZ32): ZZ32 => xx), 8, "any")
+    assert(applyAny((), ()), 8, "units at Any")
+    assert(unitA((), n), 3, "unit beside")
+    assert(unitA(nothing(), n), 3, "unit call beside")
+    assert(unitB(nothing()), 5, "unit call")
+    assert(unitB(()), 5, "unit literal")
+    r = if n > 1 then (n, "s") else ("s", n) end
+    assert(applyAny(r, 3), 8, "union of pairs")
+    println("PASS")
+end
+end

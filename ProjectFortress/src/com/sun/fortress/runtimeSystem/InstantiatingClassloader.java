@@ -2348,6 +2348,16 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
 
             MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC + Opcodes.ACC_STATIC, CAST_TO, sig, null, null);
 
+            // A tuple of this type already is its own cast, as an arrow is.
+            Label other = new Label();
+            mv.visitVarInsn(Opcodes.ALOAD, 0);
+            mv.visitTypeInsn(Opcodes.INSTANCEOF, tuple_params);
+            mv.visitJumpInsn(Opcodes.IFEQ, other);
+            mv.visitVarInsn(Opcodes.ALOAD, 0);
+            mv.visitTypeInsn(Opcodes.CHECKCAST, tuple_params);
+            mv.visitInsn(Opcodes.ARETURN);
+            mv.visitLabel(other);
+
             // Get the parameters to make, and cast them.
             for (int i = 0; i < n; i++) {
                 mv.visitVarInsn(Opcodes.ALOAD, 0);
