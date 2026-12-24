@@ -1,7 +1,8 @@
 # transcripts-blinded
 
-Automated JSONL transcript snapshots of the blinded Fortress microGPT run
-(branch `blinded-fable`), captured by a Stop hook calling
-`scripts/backup.sh` from a worktree of this branch — the same arrangement
-as the `transcripts` branch for the coordinating session, kept separate so
-neither run's container ever holds the other's transcripts.
+Automated JSONL transcript snapshots of the second container of the Fortress
+revival, captured by a Stop hook calling `scripts/backup.sh` from a worktree of
+this branch. The container first ran a blinded microGPT test (branch
+`blinded-fable`), and took over the main work when the first container, whose
+transcripts are on the branch `transcripts`, broke beyond repair. "Blinded" is
+only what is left of the container's name: nothing here is blinded or changed.
