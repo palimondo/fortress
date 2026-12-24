@@ -1,0 +1,42 @@
+(* Under the one library's selection, the operands of an operator with a varargs parameter, the list constructor, run as implicit threads, as a function's arguments for a varargs parameter do: as many at once as the arms of a parallel do, the values in the operands' order. Specification/basic/evaluation/parallelism.tex, section "Threads and Parallelism". *)
+component OneLibraryVarargsOperandsFork
+import List.{...}
+export Executable
+
+var active: ZZ32 = 0
+var peak: ZZ32 = 0
+
+pause(nanos: RR64): () = do
+  t0: RR64 = nanoTime()
+  while nanoTime() - t0 < nanos do () end
+end
+
+slow(k: ZZ32): ZZ32 = do
+  atomic do
+    active := active + 1
+    if active > peak then peak := active end
+  end
+  pause(100000000.0)
+  atomic do active := active - 1 end
+  k
+end
+
+slowArm(k: ZZ32): () = ignore(slow(k))
+
+third(xs: ZZ32...): ZZ32 = xs[2]
+
+run(): () = do
+  do slowArm(1) also do slowArm(2) also do slowArm(3) end
+  arms = peak
+  peak := 0
+  assert(third(slow(1), slow(2), slow(3)), 3, "the last argument")
+  assert(arms = 1 OR peak > 1, "the arguments run at once")
+  peak := 0
+  xs = <|slow(1), slow(2), slow(3)|>
+  assert(xs[0], 1, "the first operand")
+  assert(xs[2], 3, "the last operand")
+  assert(arms = 1 OR peak > 1, "the operands run at once")
+  println("PASS")
+end
+
+end

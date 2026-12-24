@@ -1,0 +1,30 @@
+(* An overloaded function's name that is a variable's or a field's value is the declaration that the variable's declared arrow type takes, also among declarations of different numbers of parameters (functions.tex, section "Function Applications"). *)
+component OverloadedFnValueVariable
+export Executable
+
+g(x: ZZ32): ZZ32 = x + 1
+g(x: ZZ32, y: ZZ32): ZZ32 = x + y
+twice(x: ZZ32): ZZ32 = 2 x
+
+object Held(k: ZZ32)
+    one: ZZ32 -> ZZ32 = g
+    two: (ZZ32, ZZ32) -> ZZ32 = g
+    sum(): ZZ32 = one(k) + two(k, k)
+end
+
+run(): () = do
+    n: ZZ32 = 3
+    h: ZZ32 -> ZZ32 = g
+    assert(h(n), 4, "a declaration of one variable")
+    (one: ZZ32 -> ZZ32, m: ZZ32, two: (ZZ32, ZZ32) -> ZZ32) = (g, n, g)
+    assert(one(m), 4, "the first of several variables")
+    assert(two(m, n), 6, "the last of several variables")
+    var v: ZZ32 -> ZZ32 := twice
+    assert(v(n), 6, "a variable before its assignment")
+    v := g
+    assert(v(n), 4, "an assignment")
+    assert(Held(n).sum(), 10, "two fields of an object")
+    println("PASS")
+end
+
+end
