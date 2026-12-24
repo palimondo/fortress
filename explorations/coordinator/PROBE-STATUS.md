@@ -2,4 +2,20 @@
 
 # Probe session: state
 
-Nothing started yet (written by the coordinating session, 2026-12-24).
+Session `session_01DVPMEiwBWTwQy19cfnL7dd`. Base of every branch: `e9d133a8ee`. Base build in its container: `/home/user/fortress-base44b`. No leftover edits were in the container, so there is no `wip/second-session-october`. The workers' common brief: `PROBE-WORKER.md` beside this file.
+
+States: waiting, running, ready to merge.
+
+| branch | pieces | state | brings | leaves open |
+|---|---|---|---|---|
+| `probe/entry` | probe 1; 2, 3, design of 9 | waiting for the base build | | |
+| `probe/class-plan` | probe 2; design of 10 | waiting for the base build | | |
+| `probe/native-node` | probe 5; 7, design of 16 | waiting for the base build | | |
+| `probe/tree-check` | probe 6; the check that counts, the causes for 13 | waiting for the base build | | |
+| `probe/place-and-form` | probe 4; design of 14 | waiting for `probe/entry` | | |
+| `probe/one-evaluator` | 4 | waiting for a lane | | |
+| `probe/runtime-alone` | 5 | waiting for a lane | | |
+| `probe/all-errors` | 1 | waiting for a lane | | |
+| `probe/class-check-gate` | the class check in the gate | waiting for a lane | | |
+| `probe/facts-fields` | 18 | waiting for a lane | | |
+| `probe/dead-code` | 8 | waiting for a lane | | |
