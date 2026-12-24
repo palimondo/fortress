@@ -84,11 +84,11 @@ This departs from `references/delegating.md` of the `coordinator` skill in one p
 
 The trial tells which readers and which efforts are good enough, before the long run. Three readers read the same five contexts: Sonnet at medium, Sonnet at high, and Opus at low. Of four contexts we know what happened. In the fifth, next to nothing went wrong.
 
-1. `7c04c386-d766-4ef2`, 23 December, 03:19 to 07:56 UTC, 40 messages: the first context of the bad stretch from 03:24 to 17:15.
-2. `98a3548e-69fb-4a0d`, 19 December, 09:34 to 11:25, 24 messages.
-3. `641893c5-415f-41f6`, 8 November, 13:22 to 23:33, 55 messages: the design of the numerals.
-4. `465a56bf-6e09-444c`, 14 December, 10:37 to 19:32, 76 messages: many decisions on the benchmark, the switch-over and the monitor, and many mistakes.
-5. `3327139c-3b12-4da3`, 27 September, 15:44 to 28 September, 04:48, 23 messages: the calm one, for the false alarms.
+1. `7c04c386-d766`, 23 December, 03:19 to 07:56 UTC, 40 messages: the first context of the bad stretch from 03:24 to 17:15.
+2. `98a3548e-69fb`, 19 December, 09:34 to 11:25, 24 messages.
+3. `641893c5-415f`, 8 November, 13:22 to 23:33, 55 messages: the design of the numerals.
+4. `465a56bf-6e09`, 14 December, 10:37 to 19:32, 76 messages: many decisions on the benchmark, the switch-over and the monitor, and many mistakes.
+5. `3327139c-3b12`, 27 September, 15:44 to 28 September, 04:48, 23 messages: the calm one, for the false alarms.
 
 The times are those of the curator's first and last message.
 

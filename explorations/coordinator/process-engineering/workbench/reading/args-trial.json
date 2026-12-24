@@ -10,34 +10,34 @@
   "run": "trial",
   "contexts": [
    {
-    "id": "7c04c386-d766-4ef2",
+    "id": "7c04c386-d766",
     "opened": "2026-12-23T03:19",
     "messages": 40,
-    "chars": 102406
+    "chars": 101181
    },
    {
-    "id": "98a3548e-69fb-4a0d",
+    "id": "98a3548e-69fb",
     "opened": "2026-12-19T07:36",
     "messages": 24,
-    "chars": 90469
+    "chars": 89799
    },
    {
-    "id": "641893c5-415f-41f6",
+    "id": "641893c5-415f",
     "opened": "2026-11-08T12:56",
     "messages": 55,
-    "chars": 180117
+    "chars": 179007
    },
    {
-    "id": "465a56bf-6e09-444c",
+    "id": "465a56bf-6e09",
     "opened": "2026-12-14T10:33",
     "messages": 76,
-    "chars": 151006
+    "chars": 149816
    },
    {
-    "id": "3327139c-3b12-4da3",
+    "id": "3327139c-3b12",
     "opened": "2026-09-27T15:37",
     "messages": 23,
-    "chars": 68696
+    "chars": 67731
    }
   ],
   "roles": {

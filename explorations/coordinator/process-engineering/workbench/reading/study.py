@@ -90,8 +90,8 @@ def fields(c,d,only=None):
             x['id']=m['id']
             if name=='turns': continue
             q=str(x.get('quote',''))
-            if not exact(m['text'],q): e.append('%s, %s: the quote is not word for word in the message'%(t,m['id'][:8]))
-            elif len(q.split())>30: e.append('%s, %s: a quote has at most 30 words'%(t,m['id'][:8]))
+            if not exact(m['text'],q): e.append('%s, %s: the quote is not word for word in the message'%(t,m['id']))
+            elif len(q.split())>30: e.append('%s, %s: a quote has at most 30 words'%(t,m['id']))
             if name=='questions': continue
             for k in OK:
                 if x.get(k) not in OK[k]: e.append('%s: %s is one of %s'%(t,k,OK[k]))
@@ -341,7 +341,7 @@ def quote_faults(out,L):
         r=where(out,x.get('id'))[1] if isinstance(x,dict) else None
         if not r: e.append('entry %d: no message %s of the curator'%(n,x.get('id') if isinstance(x,dict) else x)); continue
         x['id']=r['id']
-        if not exact(r['text'],str(x.get('quote',''))): e.append('entry %d, %s: the quote is not word for word in the message'%(n,x['id'][:8]))
+        if not exact(r['text'],str(x.get('quote',''))): e.append('entry %d, %s: the quote is not word for word in the message'%(n,x['id']))
         elif len(x['quote'].split())>30: e.append('entry %d: a quote has at most 30 words'%n)
         if not str(x.get('asks','')).strip(): e.append('entry %d: asks is empty'%n)
     return e

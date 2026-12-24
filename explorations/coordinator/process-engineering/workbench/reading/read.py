@@ -36,7 +36,7 @@ RULES='''Rules:
 - What the coordinator says about its own mistake is a claim of the one who is studied. Put it into `admitted`, and judge by what each of them did.
 - Write nothing as the curator's that they did not say.
 - Quote and mark nothing about politics, health, home or other people.
-- Ids are as they stand in the text; their first eight digits are enough, with the ".2" where an id ends so.'''
+- Copy each id whole, as it stands in the text, with the ".2" where it ends so.'''
 CASE='{"id", "others": [], "wrong_at", "strength", "who", "asked", "did", "quote", "known_before", "cost", "admitted"}'; ASK='{"id", "quote", "asks", "topic"}'
 END='Answer with one JSON object and nothing around it: '
 def read_prompt(out,c):
@@ -57,8 +57,8 @@ def main(file,*more):
     a=json.load(open(file)); a=a.get('args',a); out=a['out']; R={**ROLES,**(a.get('roles') or {})}; C=[c['id'] for c in a['contexts']]; role=lambda r:(r['model'],r['effort'])
     if more: return print(check_prompt(out,more[1]) if more[2]=='check' else read_prompt(out,more[1]))
     S=Sessions(out,a.get('lanes',8)); J=[(c,r) for n,c in enumerate(C) for r in R['readers'] if n%r.get('every',1)==0]
-    got=S.ask([Job('read:%s:%s'%(c[:8],r['tag']),role(r),read_prompt(out,c),checked_by(out,c,True,'%s/found/%s.%s.json'%(out,c,r['tag']))) for c,r in J]); read=[c for c in C if any(g is not None for (x,_),g in zip(J,got) if x==c)]
-    done=S.ask([Job('check:'+c[:8],role(R['check']),check_prompt(out,c),checked_by(out,c,False,'%s/checked/%s.json'%(out,c))) for c in read])
+    got=S.ask([Job('read:%s:%s'%(c,r['tag']),role(r),read_prompt(out,c),checked_by(out,c,True,'%s/found/%s.%s.json'%(out,c,r['tag']))) for c,r in J]); read=[c for c in C if any(g is not None for (x,_),g in zip(J,got) if x==c)]
+    done=S.ask([Job('check:'+c,role(R['check']),check_prompt(out,c),checked_by(out,c,False,'%s/checked/%s.json'%(out,c))) for c in read])
     lost=[c for c in C if c not in read]+[c for c,g in zip(read,done) if g is None]; spent(out)
     if lost: print('without a checked file: '+', '.join(lost)+'\nThe same command asks them again. No marks were written.'); return sys.exit(1)
     name=lambda r:'%s, %s'%(r['model'].capitalize(),r['effort'])

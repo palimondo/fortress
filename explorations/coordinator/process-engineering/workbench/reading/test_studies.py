@@ -24,13 +24,13 @@ def base(root,contexts=6,messages=8):
     """A base of one session: each context with messages, answers and calls, in the form of workbench.py."""
     os.makedirs(root+'/conversation'); os.makedirs(root+'/calls'); n=0
     for c in range(contexts+1):
-        day='2026-12-%02d'%(c+1); hx=lambda k:'%08x-%04x-%04x'%(c*4096+k+1,c,k); top=hx(0); talk=[dict(id=top,kind='context',context=top,ts=day+'T08:00:00.000Z',session='feed0001',records=9,unparsed=0,text='a compaction')]; calls=[]
+        day='2026-12-%02d'%(c+1); hx=lambda k:'%08x-%04x'%(c*4096+k+1,c); top=hx(0); talk=[dict(id=top,kind='context',context=top,ts=day+'T08:00:00.000Z',session='feed0001-0000',records=9,unparsed=0,text='a compaction')]; calls=[]
         for m in range(messages):
             n+=1; k=10*m+1; t=lambda s:'%sT%02d:%02d:%02d.000Z'%(day,9+m//2,30*(m%2),s)
             talk+=[dict(id=hx(k),kind='curator',context=top,ts=t(0),read=t(1),via='typed',text='Message number %d of the curator: "why, then?" said they.'%n),dict(id=hx(k+1),kind='coordinator',context=top,ts=t(5),text='Answer number %d.'%n,final=False,after='curator'),dict(id=hx(k+2),kind='work',context=top,ts=t(6)),dict(id=hx(k+3),kind='coordinator',context=top,ts=t(20),text='Done, number %d.'%n,final=True,after='curator')]
             for i,stop in ((k+1,'tool_use'),(k+3,'end_turn')): calls.append(dict(id=hx(i),kind='answer',context=top,ts=t(5 if stop=='tool_use' else 20),input=2,written=1000,cached=20000*(m+1),output=100,chars=50,stop=stop,model='opus-5-6' if c%2 else 'opus-5-5',effort='xhigh'))
             calls.append(dict(id=hx(k+2),kind='call',context=top,ts=t(6),block=hx(k+2),answer=hx(k+1),tool='Bash',text='Look',input=dict(command='cat .claude/skills/coordinator/SKILL.md' if m==3 else 'ls'),asked=9,size=10,took=1))
-        name='%s.feed0001.%s.jsonl'%(day+'T08-00',top)
+        name='%s.feed0001-0000.%s.jsonl'%(day+'T08-00',top)
         for d,L in (('conversation',talk),('calls',calls)): open('%s/%s/%s'%(root,d,name),'w').write(''.join(json.dumps(r)+'\n' for r in sorted(L,key=lambda r:r['ts'])))
 class Studies(unittest.TestCase):
     def test_whole(self):
@@ -39,7 +39,7 @@ class Studies(unittest.TestCase):
             T.every.cache_clear(); T.ctx.cache_clear(); a={'out':out,'home':d+'/bench','run':'t','contexts':L,'report':d+'/report','sample':3,'a':4,'b':4,'open':9,'batch':2,'today':['explorations/coordinator/curator-profile/PROFILE.md','.claude/skills/coordinator/SKILL.md#The curator\'s role and decisions']}; json.dump({'args':a},open(args,'w'))
             # ---- the reading
             def reader(j):
-                i=j.label.split(':')[1]; c=T.ctx(out,next(x['id'] for x in L if x['id'].startswith(i))); H=T.his(c); w=[r for r in T.said(c) if r['kind']=='work']; case=lambda n:{'id':H[n]['id'][:8],'others':[],'wrong_at':w[n-1]['id'][:8] if n else '','strength':'A','who':'coordinator','asked':'x','did':'did a thing','quote':'said they','known_before':'yes: a rule','cost':'-','admitted':'no'}
+                i=j.label.split(':')[1]; c=T.ctx(out,next(x['id'] for x in L if x['id'].startswith(i))); H=T.his(c); w=[r for r in T.said(c) if r['kind']=='work']; case=lambda n:{'id':H[n]['id'],'others':[],'wrong_at':w[n-1]['id'] if n else '','strength':'A','who':'coordinator','asked':'x','did':'did a thing','quote':'said they','known_before':'yes: a rule','cost':'-','admitted':'no'}
                 d={'cases':[case(0),case(4),case(5)],'questions':[{'id':H[n]['id'],'quote':'why, then?','asks':'why','topic':'t'} for n in (1,2,6)]}
                 return d if j.label.startswith('check') else {**d,'turns':[{'id':h['id'],'asks':'orders work','points':1} for h in H]}
             S=Made(reader); _,said=quiet(lambda:self.run_read(args,S)); self.assertEqual([sum(j.label.startswith(x) for j in S.seen) for x in ('read:','check:')],[6+2,6]); self.assertIn('0 faults',said)
@@ -86,8 +86,8 @@ class Studies(unittest.TestCase):
         try: R.main(args)
         finally: R.Sessions,R.spent=was,spent
     def test_ids(self):
-        c=[dict(id=i,kind=k) for i,k in (('553454e7-aaaa-0001','curator'),('553454e7-aaaa-0001.2','curator'),('77777777-aaaa-0002','coordinator'),('77777777-bbbb-0003','work'))]
-        for x,i in (('553454e7','553454e7-aaaa-0001'),('553454e7.2','553454e7-aaaa-0001.2'),('553454e7-aaaa-0001.2','553454e7-aaaa-0001.2'),('77777777-b','77777777-bbbb-0003')): self.assertEqual(T.row(c,x)['id'],i)
+        c=[dict(id=i,kind=k) for i,k in (('553454e7-aaaa','curator'),('553454e7-aaaa.2','curator'),('77777777-aaaa','coordinator'),('77777777-bbbb','work'))]
+        for x,i in (('553454e7','553454e7-aaaa'),('553454e7.2','553454e7-aaaa.2'),('553454e7-aaaa.2','553454e7-aaaa.2'),('77777777-b','77777777-bbbb')): self.assertEqual(T.row(c,x)['id'],i)
         for x in ('77777777','553454','','553454e7.3',None): self.assertIsNone(T.row(c,x))
     def test_a_reader_is_refused(self):
         with tempfile.TemporaryDirectory() as d:
