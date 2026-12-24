@@ -253,6 +253,8 @@ In microGPT's own components the same groups, and one more: `Diag.mul` and `Sele
 
 The rest is the revival's: the six later passes, `narrowsReturnType`, `joinsTupleElements`, `parameterTypesAtInstance`, `laterSupertraitOverloadNames`, `mentionsTypeVariableOtherThan`, the sort of the written order, and `STypesUtil.allMethodsNotReplaced`.
 
+One getter of the team's loses its last caller and stays: `FnNameInfo.getTrait_static_params`, which gives a field.
+
 **What a rung has still to do with it:** the gate; the closing of the rows; and the entries of FACTS that name a pass that is gone. F-338, F-378, F-400, F-436, F-455, F-490, F-561, F-563 and F-584 do. What they say of the language and of the calls stands. Of the limits that they give, these fall: in F-400, the refusal at static parameters (R-1230, R-1106) and the call of one parameter alone (R-1729); in F-436, the pass that leaves out generic methods, functional methods and types that name a static parameter; in F-490, the declaration with static parameters of its own (R-1464) and the `where`-clause variable (R-1741).
 
 ## With `probe/entry`
@@ -280,6 +282,8 @@ The rest is the revival's: the six later passes, `narrowsReturnType`, `joinsTupl
 | `ClassPlan.java` | `Member.entry` | new |
 | `FnNameInfo.java` | a constructor | new: a method of the index by the name of the trait that declares it |
 | `DeclaredMethod.java` | the constructor from a functional method | sets `_declaringApi`, which `probe/entry` added |
+
+The two commands were run again on the branches' last commits: they give the tree that was tested. `main` at `b8b48f830`, which no branch takes, brings one conflict more with the switch, in `explorations/coordinator/tools/link-check/known.tsv`: both sides delete lines of closed rows, and all the deletions stand.
 
 **Which repair of R-1696 stays: the plan's.** `probe/entry` lets the dispatch keep the inherited declaration at the inheriting type's instance, and names its trait with the api. That is enough where the trait has no static parameters, or has the inheriting type's own in their order. The switch asks for the declaration as its own trait has it, at the trait's instance, so a generic trait works as well (R-1354). In the merge the plan chooses the declaration and the entry names its code. Six programs, on the merged code generator and on two copies of it, each without one of the two repairs:
 
