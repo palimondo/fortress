@@ -79,11 +79,12 @@ On a copy, started by the changed `backup.sh` with stand-ins for the backup itse
 
 - **The hook's call** came back after 0.05 seconds. The backup's lock was free while the run was at work.
 - **After the kill** the next start went on in the step that had been cut off. The first pass, 30 cents, wasn't paid again.
+- **Over the part that still went on,** at 23:34 UTC, with the final program: too little had gathered, so I set the stretch to 8,000 characters for this try. Two stretches of 4,669 and 4,106 characters were stored for 22 and 20 cents, and the part stayed open. So small stretches cost three times as much for the same talk.
 - **What `marks.py --owed` then knew:** the README, the hook and the trust-but-verify of this evening, with the promises on them. The older questions behind them stood there too, from the parts before.
 - **A look that finds nothing to do** takes 3 seconds.
 - **A session that never answers:** tried with a stand-in and a short deadline. The run ended, the reason stood in the state, and the next start waited.
 
-The first pass costs 20 to 30 cents, the topics 7 to 11, the repetitions about 10, the others 3 together. The topics get dearer as their list grows: 809 narrow ones at the trial, 995 at 23:30 UTC. All trials together cost less than 3 dollars.
+The first pass costs 20 to 30 cents, the topics 7 to 11, the repetitions about 10, the others 3 together. The topics get dearer as their list grows: 809 narrow ones at the trial, 995 at 23:30 UTC. All trials together cost some 3 dollars.
 
 ## What is weak
 
