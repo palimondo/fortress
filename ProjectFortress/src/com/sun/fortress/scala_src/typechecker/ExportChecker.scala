@@ -245,8 +245,12 @@ object ExportChecker {
 // 		System.out.println(fnsInComp.firstSet)
 // 		System.out.println(fnsInComp)
 //           }     
+          // A function satisfies its declaration also where a wider one of its name covers both.
+          for ( g <- declaredFunctions(toSet(fnsInAPI.matchFirst(f))) ;
+                d <- matching(g, declaredFunctions(compFns)) )
+            satisfies(d, f, g)
           for ( g <- overloadingInAPI ) {
-            matching(g, overloadingInComp) match { case Some(d) => satisfies(d, f, g) ; case None =>
+            if ( matching(g, overloadingInComp).isEmpty ) {
               // This junk is all here because Scala does not play nice with
               // the Eclipse debugger.  Since the bug is a Heisenbug, the
               // offending code is repeated several times to give multiple
