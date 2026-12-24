@@ -26,7 +26,7 @@
 ## Decided: ask nobody again
 
 - **The caches:** the team's store, extended by the two things that only our repair had.
-- **`=` where no type holds both numbers** (item 714): **open again since 23:00 UTC**, he wants to talk it through. Patch 8, the exact value, goes into run 2's rung B only at his word; without one, run 2 starts without that step (`HELD.md`, 23:00).
+- **`=` where no type holds both numbers** (item 714): **open again since 23:00 UTC**, he wants to talk it through. His word of about 00:30 UTC on 12-24, going to sleep: take the default of the second Fable review (`HELD.md`, 00:30).
 - **A linked program** keeps its library until it is linked or compiled again.
 - **`n SEQV 7`** is `true`, with the exception for a varargs parameter.
 - **Rung B's step on a program's own type as a shift count or exponent** left the batch: what `AnyIntegral` should declare is a judgement for a later planning.
