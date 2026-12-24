@@ -14,12 +14,13 @@ package com.sun.fortress.compiler.codegen;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.TreeMap;
 
 import com.sun.fortress.compiler.index.Functional;
 import com.sun.fortress.exceptions.CompilerError;
+import com.sun.fortress.exceptions.MultipleStaticError;
 import com.sun.fortress.exceptions.StaticError;
 import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.LValue;
@@ -70,7 +71,8 @@ final class Refusals {
 
     private void note(HasAt place, Throwable t) {
         if (!Useful.canGoOnAfter(t)) throw (Error) t;
-        thrown.putIfAbsent(StaticError.make(text(place, t)), t);
+        if (t instanceof MultipleStaticError) for (StaticError e : (MultipleStaticError) t) thrown.putIfAbsent(e, t);
+        else thrown.putIfAbsent(StaticError.make(text(place, t)), t);
     }
 
     private static Set<String> namesIn(Node tree) {
@@ -94,14 +96,13 @@ final class Refusals {
     /** Throw what was noted: a single one as it came, several as one error that lists them. */
     void report() {
         if (thrown.isEmpty()) return;
-        List<Throwable> each = new ArrayList<Throwable>(thrown.values());
+        Set<Throwable> each = new LinkedHashSet<Throwable>(thrown.values());
         if (each.size() == 1) {
-            if (each.get(0) instanceof Error) throw (Error) each.get(0);
-            throw (RuntimeException) each.get(0);
+            Throwable only = each.iterator().next();
+            if (only instanceof Error) throw (Error) only;
+            throw (RuntimeException) only;
         }
-        StringBuilder texts = new StringBuilder();
-        for (StaticError e : thrown.keySet()) texts.append("\n").append(e);
-        CompilerError all = new CompilerError(texts.toString());
+        CompilerError all = new CompilerError(new ArrayList<StaticError>(thrown.keySet()));
         for (Throwable t : each) all.addSuppressed(t);
         throw all;
     }

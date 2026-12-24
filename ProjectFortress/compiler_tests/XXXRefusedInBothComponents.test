@@ -1,0 +1,10 @@
+# The declaration that the code generator refuses in each of two components, in one link.
+tests=XXXRefusedInBothComponents
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+link
+link_exception_equals=\
+com.sun.fortress.exceptions.CompilerError: \n\
+${STATIC_TESTS_DIR}/RefusedCodeLib.fss:4:23-43:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/RefusedCodeLib.fss:4.23\n\
+${STATIC_TESTS_DIR}/XXXRefusedInBothComponents.fss:6:21-44:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/XXXRefusedInBothComponents.fss:6.21

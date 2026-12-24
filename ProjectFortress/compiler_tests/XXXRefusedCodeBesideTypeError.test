@@ -1,0 +1,10 @@
+# A type error of one component, beside a declaration of another that the code generator refuses, in one link.
+tests=RefusedCodeBesideTypeError
+STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
+link
+link_err_equals=\
+${STATIC_TESTS_DIR}/RefusedCodeBesideTypeError.fss:6:18-24:\n\
+\    Function body has type ZZ32, but declared return type is String.\n\
+${STATIC_TESTS_DIR}/RefusedCodeLib.fss:4:23-43:\n\
+\    Can't compile TryAtomicExpr at ${STATIC_TESTS_DIR}/RefusedCodeLib.fss:4.23\n\
+File RefusedCodeBesideTypeError.fss has 2 errors.\n
