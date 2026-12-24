@@ -1,0 +1,16 @@
+(* A generic function of no parameters beside one of a parameter of its type parameter: at T = () a call with no argument runs the first, whose domain is the narrower. *)
+component XXXGenericNullaryBesideOneAtVoid
+export Executable
+
+mk[\T\](): String = "no parameter"
+mk[\T\](x: T): String = "one parameter"
+
+run(): () = do
+    z: ZZ32 = 5
+    assert(mk[\ZZ32\](z), "one parameter", "mk at ZZ32 of an argument")
+    assert(mk[\ZZ32\](), "no parameter", "mk at ZZ32 of none")
+    assert(mk[\()\](), "no parameter", "mk at () of none")
+    println("PASS")
+end
+
+end
