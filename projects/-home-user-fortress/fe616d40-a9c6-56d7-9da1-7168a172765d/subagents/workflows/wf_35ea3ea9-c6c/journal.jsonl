@@ -1,0 +1,6 @@
+{"type":"launched","inputSha256":"afc18a6943c959087e0e8589288dc106fb707706960a55a07adb133cd42d93e0"}
+{"type":"started","key":"v2:1888b033286adfbe96215b5e71f15806bcf4c179601795a3b302649f6d1a6194","agentId":"a0f02de94e549b5ec","label":"review: the plan","phase":"Review"}
+{"type":"started","key":"v2:78667ce6d73c5204bfc2ed612588ef389856a32aaaccede668544cf588cc9796","agentId":"a4bc9f557b7421721","label":"find: moments that went wrong","phase":"Find"}
+{"type":"started","key":"v2:99d6fbb1dea60b421bded84bd7c4ee0c681ba1344f01d15aff2d9426e2910242","agentId":"affcb0c4580abfdcb","label":"find: moments that went well","phase":"Find"}
+{"type":"started","key":"v2:d761f760828b9d33848f6f37dc938b29888e839843773d96c6f9130971a74ba6","agentId":"a9ebdd705b92990df","label":"sort: what each sentence is for","phase":"Find"}
+{"type":"started","key":"v2:45a9b470f6a49c2934f8bb8e684afd0fa196b0c00845a7957f9acb2ca4f3c4cb","agentId":"abed3c8362d8cc634","label":"build: the script that cuts a moment","phase":"Find"}
