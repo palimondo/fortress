@@ -58,6 +58,10 @@ Four exist, each made by a script and permanent:
 - `runs`: which Workflow run was which climb batch.
 - `workers`: a line for each worker when it ends, with the call that launched it, its model, its effort and its tokens. A worker that was sent on afterwards has one more line for each time, with what it spent since. `workbench.py --workers` and `--sum --by worker` add them up. A worker that runs has no line yet, and one that was killed gets it after three hours.
 
+A fifth one is on trial:
+
+- `entries`: each place at which one of you names an entry of the record, with its range of characters and the entry in today's form. "row 307" counts as R-307, "P86" as P-86, "review-queue item 326" as Q-326. It also holds PLAN's items and phases, climb batches, and rungs that are named with their batch. Where the words do not tell which list a number belongs to, the line says so. `workbench.py --named P-58` prints all that you two said about an entry, in order, and the calls that give its text of that time and its history.
+
 To add a script lens, follow the four steps in `DESIGN.md`, "Stage 2: the lenses". It starts on trial like any other: once its folder is there, the backup's step appends to it after each turn, and git ignores it until its line stands in `.gitignore`. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
 
 ## A study

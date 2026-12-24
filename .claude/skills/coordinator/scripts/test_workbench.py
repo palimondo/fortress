@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import conversation  # noqa: E402
+import entries  # noqa: E402
 import grow  # noqa: E402
 import lenses  # noqa: E402
 import touched  # noqa: E402
@@ -304,6 +305,11 @@ def main():
         parts = [p.name for p in lenses.chronology(base)]
         check('after a checkout the dates come back, and the order', (sorted(parts, key=lambda x: os.stat('%s/files/%s.jsonl' % (base, x)).st_mtime), tree(base) == before), (parts, True))
 
+        naming()
+        store('%s/named/projects/%s/%s.jsonl' % (root, lenses.PROJECT, CLOUD), [said(1, at(0), 'Go.'), answer(2, at(0, 5), [text('Going.')], 'm1'), queue(at(1), 'enqueue', 'Is\n row 307 it?'), queue(at(2), 'enqueue', 'P-58 stands.'),
+                                                                               said(50, at(2, 30), 'Is\n row 307 it?\nP-58 stands.'), answer(51, at(3), [text('R-307 is fixed.')], 'm2')])
+        quiet(grow.write, root + '/named')
+        asked(root + '/named/workbench', '%s.start' % CLOUD)
         steps(root + '/steps')
         workers_in_steps(root + '/workers')
 
@@ -444,6 +450,83 @@ def steps(root):
     store(path, every + THIRD_CONTEXT + [said(37, at(81), 'Still there?')] + SECOND_CONTEXT + [said(38, at(82), 'Yes?')])
     quiet(grow.write, root)
     check('   also from before the opening of the part', bare(base) == anew(root + '-anew', root + '/projects'), True)
+
+
+class MadeUp:
+    """A history of invented texts: {path: [(from this time on, the text)]}."""
+
+    def __init__(self, texts):
+        self.texts, self.of = texts, {p: [(conversation.seconds(those[0][0]), '')] for p, those in texts.items()}
+        self.paths = sorted(texts)
+
+    def at(self, path, ts):
+        there = [n for n, (since, _) in enumerate(self.texts.get(path, ())) if since <= ts]
+        return (path, there[-1]) if there else None
+
+    def text(self, version):
+        path, n = (version[5:], -1) if isinstance(version, str) else version
+        return (self.texts[path][n][1], '') if path in self.texts else None
+
+
+def naming():
+    """The entries that a message names, in today's form and in the older ones."""
+    folder, early, late = 'explorations/coordinator/', '2026-09-20T00:00:00.000Z', '2026-10-20T00:00:00.000Z'
+    record = MadeUp({
+        'explorations/fortress-gap-ledger.md': [('2026-09-08T00:00:00.000Z', '| 1 | a |\n| 317 | b |'), (late, '| 1 | a |\n| 900 | b |')],
+        folder + 'FACTS.md': [(early, '- **A fact.** Its text.'), (late, '- F-297 **A fact.** Its text.')],
+        folder + 'POSITIONS.md': [(early, '- **Format.** Short.'), (late, '- P-145 **How a message looks.** Short.')],
+        folder + 'POSITIONS-history.md': [(late, '### P-145\n\n2026-10-13 18:00Z · numbered · by x: line 9; former titles: "Format"\n\n### P-26\n\n2026-10-14 18:00Z · P-30 merged in, rewritten · by x\n\n- P-26 **Old.** a')],
+        folder + 'review-queue.md': [('2026-10-02T00:00:00.000Z', '- **62.** One.\n326. **Two.**')],
+        folder + 'PLAN.md': [(early, '35. A question?')],
+        folder + 'CLIMB-BATCH-16.md': [(early, '')], 'explorations/compile-ladder/rung-spec-comprises/REPORT.md': [(early, '')]})
+    book = entries.Book(record)
+
+    def named(text, ts='2026-11-20T00:00:00.000Z', near=(), who='coordinator'):
+        return ['%s%s %s' % (x['entry'], '?' if 'unsure' in x else '', text[x['at'][0]:x['at'][1]]) for x in entries.named(text, ts, book, near, who)]
+    for name, got, wanted in (
+        ('today\'s form, whole numbers alone, no path', named('F-87, P-48\'s and (R-307). UTF-8, trial/P-86.md, R-5-3, P-191/P-192.'), ['F-87 F-87', 'P-48 P-48', 'R-307 R-307', 'P-191 P-191', 'P-192 P-192']),
+        ('the middle of a range', named('P-95 to P-97'), ['P-95 P-95', 'P-96  to ', 'P-97 P-97']),
+        ('rows as they were cited', named('ledger row 307, rows 306 and 308, Rows 523-525, ledger:424'), ['R-307 row 307', 'R-306 rows 306', 'R-308 308', 'R-523 Rows 523-525', 'R-524 Rows 523-525', 'R-525 Rows 523-525', 'R-424 ledger:424']),
+        ('a length, a count and a number past the ledger are no row', named('notes 664, row 1185; rows: 53 in section 3; ledger 1.2 MB; row 1201'), []),
+        ('no row before there was a ledger', named('row 307', '2026-09-01T00:00:00.000Z'), []),
+        ('a run\'s own list, before all went into one', named('gap row 82, ledger row 83', '2026-09-14T00:00:00.000Z'), ['R-82? row 82', 'R-83 row 83']),
+        ('a low number, and one named before', (named('Row 43 is closed. Row 330 of the table.'), named('row 43', near=['R-43'])), (['R-43? Row 43', 'R-330? Row 330'], ['R-43 row 43'])),
+        ('what a curator dictates', named('the P86 or position number 86, fact 297, and the ledger gap 59', who='curator'), ['P-86 P86', 'P-86 position number 86', 'F-297 fact 297', 'R-59 ledger gap 59']),
+        ('the same from the coordinator', (named('Skeptic P19'), named('P86', near=['P-86'])), (['P-19? P19'], ['P-86 P86'])),
+        ('labels before the numbering, and numbers never given', (named('P86', '2026-10-10T00:00:00.000Z', who='curator'), named('P1, Q49 and F3', who='curator')), ([], [])),
+        ('an item with its list beside it', named('review-queue items 326 and 62, PLAN item 35, entry 61 of `review-queue.md`'), ['Q-326 items 326', 'Q-62 62', 'PLAN item 35 item 35', 'Q-61 entry 61']),
+        ('an item that its number tells, one that nothing tells, one of a page', named('Item 326 is open. Item 35 too. Item 12 of the drafts page. Item 3.', late), ['Q-326 Item 326', 'Q-35? Item 35']),
+        ('the message says the list once', named('PLAN item 35: yes. So item 35 goes on.'), ['PLAN item 35 item 35', 'PLAN item 35 item 35']),
+        ('the pages of drafts reach over 100', named('Item 134 is up.', '2026-12-07T00:00:00.000Z'), ['Q-134? Item 134']),
+        ('batches and rungs', named('Climb batch 16\'s rung K, batches 14, 15b and N; 15b\'s review; 7b; batch 40; per batch 3 hours; rung-spec-comprises, rung-by-rung'), [
+            'batch 16 batch 16', 'batch 16 rung K batch 16\'s rung K', 'batch 14 batches 14', 'batch 15b 15b', 'batch 15b 15b', 'rung spec-comprises rung-spec-comprises']),
+        ('a title of then leads to today\'s number', named('POSITIONS, "Format", and FACTS, "Nobody wrote this"'), ['P-145 POSITIONS, "Format"']),
+        ('where an entry went', (entries.moves('P-26', lambda p: record.text('main:' + p)[0]), entries.moves('Q-26', None)), (['2026-10-14 18:00Z P-30 merged in, rewritten'], []))):
+        check('entries: ' + name, got, wanted)
+    x = entries.named('item 35', '2026-11-20T00:00:00.000Z', book)[0]
+    check('entries: an unsure one names what else it can be', (x['or'], x['form'], x['at']), (['PLAN item 35'], 'item', [0, 7]))
+
+
+def asked(base, name):
+    """The lens "entries" as the pass makes it, the places of an entry, and the points in which they stand."""
+    book = entries.book
+    entries.book = lambda history: entries.Book(MadeUp({'explorations/fortress-gap-ledger.md': [('2021-01-01T00:00:00.000Z', '| 400 | a |')]}))
+    os.makedirs(base + '/entries')
+    quiet(grow.write, os.path.dirname(base))
+    first = lenses.lines('%s/entries/%s.jsonl' % (base, name))
+    check('entries: the pass makes the lens once its folder stands there', (first[0]['on'], [(r['id'], r['entry'], r['at']) for r in first[1:]]), (
+        {'conversation': lenses.OPEN}, [(uid(50)[:13] + '.1', 'R-307', [4, 11]), (uid(50)[:13] + '.2', 'P-58', [0, 4]), (uid(51)[:13], 'R-307', [0, 5])]))
+    store(base + '/annotations-x/%s.jsonl' % name, [dict(lens='annotations-x'), dict(id=uid(50)[:13], points=[dict(n=1, at=[0, 3], act='inform'), dict(n=2, at=[4, 11], act='request'), dict(n=3, at=[13, 17], act='accept')])])
+    found = w.load('2021-01-02', base=base)
+    there = w.places(found, ['r-307'], base, 'annotations-x')
+    check('entries: an entry\'s places, in both forms, with the point of each', {x: [(y['at'], y.get('points')) for y in z] for x, z in there.items()},
+          {uid(50)[:13] + '.1': [([4, 11], [uid(50)[:13] + '.2 request'])], uid(51)[:13]: [([0, 5], None)]})
+    check('entries: a point counts in the whole record, also for the second message in it', w.places(found, ['P-58'], base, 'annotations-x')[uid(50)[:13] + '.2'][0].get('points'), [uid(50)[:13] + '.3 accept'])
+    shown = w.view(found, [r for r in found[0] if r['id'] == uid(51)[:13] and r['kind'] == 'coordinator'], brief=True, named=there)
+    check('entries: the short form, a line for each place', shown, '§ coordinator %s 2021-01-02 10:03:00Z [0:5] «R-307» is fixed.\n' % uid(51)[:13])
+    os.remove('%s/entries/%s.jsonl' % (base, name))
+    check('entries: without the lens the same', w.places(found, ['R-307'], base, 'annotations-x'), there)
+    entries.book = book
 
 
 def workers_in_steps(root):

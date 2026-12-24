@@ -34,7 +34,7 @@ from rows import short_id
 RUN_UP = 100        # records that have an ID
 WAIT = 43200        # seconds that a message can have waited (conversation.Filter.sent)
 UUID = re.compile(rb'"uuid":"([0-9a-f-]{36})"')
-PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS)
+PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS if x not in lenses.ON_TRIAL)
 QUEUE, HUMAN, SDK = b'"type":"queue-operation"', b'"kind":"human"', b'"promptSource":"sdk"'
 named = lambda uuid: b'"uuid":"%s' % uuid.encode()
 
@@ -319,6 +319,9 @@ class Sources:
 
     def commits(self, one):
         return lenses.commits_of(lenses.lines(self.part.path), self.part.part)
+
+    def entries(self, one):
+        return lenses.entries_of(lenses.lines(self.part.path), self.part.part, self.history())
 
     def runs(self, one):
         return lenses.runs_of(self.details(launches_in), self.history())
