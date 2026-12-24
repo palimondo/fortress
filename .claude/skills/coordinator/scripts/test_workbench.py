@@ -225,7 +225,7 @@ def main():
           [('read', 'commit abc123 x.md', None), ('searched', 'two words', None)])
     check('a file written and a program that cannot be read', touched.touches(dict(tool='Bash', input=dict(command="cat > n.md <<'E'\n$(cat no.md)\nE\npython3 - <<'E'\nprint(1)\nE")))
           , ([dict(how='written', path='n.md')], ['python3']))
-    check('the record\'s own tool', read("explorations/coordinator/tools/facts-extract.sh 'F-87' 'index:two words'"),
+    check('the record\'s own tool', read("T=explorations/coordinator/tools; $T/facts-extract.sh 'F-87' 'index:two words'"),
           [('read', 'the record', 'F-87'), ('searched', 'index:two words', None)])
 
     if len(sys.argv) > 1:
