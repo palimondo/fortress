@@ -34,12 +34,12 @@ His words: "Note for after the compaction, we need to write a hook that stops yo
 
 `<scratchpad>/batch44/after-run2.md`, items 1 to 12, in this order: put this note into place; the landing's steps (tasks swept, one Opus review, one record landing for both runs and climb batch 43's run 1); the specification without the ledger (`wip/spec-no-ledger`, wake `ae22f501565e33b6b`); the skill words (`wip/skill-words`, `a01d32e1f6d0792c2`); the workbench (`wip/workbench`, then `wip/transcript-tool`, wake `a8173f220543fd557`; it arms the backup's step), then `wip/workbench-studies`; the names (`probe/names`, `a73f8c163b`). The worktrees that are gone are named in item 10.
 
-## With him, in his order, none of it to be pressed
+## With him, none of it to be pressed (the order is the coordinator's)
 
 1. **The requirements of the workbench,** link given 10:30: https://github.com/palimondo/fortress/blob/wip/workbench/explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md . The two studies wait for his word that they are right. What is built is a prototype.
-2. The go for the trial of the failure study and Understudy (his "Yes" of 08:43 was for the first form of the failure study); then with measured numbers.
+2. The go for the trial of the failure study and Understudy (his "Yes" of 08:45 was for the first form of the failure study). The measured numbers, and the ask for the pilot at about 5M, went to him after the compaction, at about 10:57; the full run is a go of its own after the pilot.
 3. The hook that shows the coordinator how full its context is.
-4. The second cloud session ("Fortress Revival 🔙🆙", `session_01DVPMEiwBWTwQy19cfnL7dd`): each writes its own backup branch; only this one coordinates.
+4. The second cloud session ("Fortress Revival 🔙🆙", `session_01DVPMEiwBWTwQy19cfnL7dd`): each writes its own backup branch. That only this one coordinates is the coordinator's proposal of 07:04, which he hasn't answered. Before its first work: look at the uncommitted edits that its last message names, clear its context, bring it to `main`, test its backup branch, brief it not to coordinate. The backup's plan told him at 06:54, not built: a branch for each container (`transcripts-prototype`), and the skills say "every branch that starts with `transcripts`" in place of the two names (`cloud-container`, `references/container-loss.md`).
 5. P-194's back-references: measured, they save under one percent more; the probe advises the code table alone. Before that rung.
 6. Item 711. The review queue's 58 items, nine drafts of skill rules (210 to 214, 219, 231 to 234), the reports of skill changes, the held list with its talk on tooling. `after-compaction.sh:25` says "one at a time" for copies; `model-check.sh`'s small change.
 
@@ -54,17 +54,19 @@ His words: "Note for after the compaction, we need to write a hook that stops yo
 1. Run 2 and what follows it (above).
 2. **The workbench,** the session's main thread: requirements, design and Fable's review on `wip/workbench`; script, base and the repair of the backup on `wip/transcript-tool`; the base on `transcripts-blinded`, `workbench/`, 74 MB, up to 10:09 UTC, not yet kept current. Later, his ideas: episodes, a topic map with one vocabulary, Haiku setting old stretches beside the current talk, a copy that reasons from them.
 3. **The two studies** (`wip/workbench-studies`): trial on five contexts with 80 known cases, key in `<scratchpad>/studies-key/`.
-4. The clean-up batch: probe 3 (names) is done; probe 6 next, once run 2's gate is through, then 1 and 2 on the landed tree, 5, 4. Its launch needs his go.
-5. The effort: Anthropic's page starts both models at `medium`; the system card (`reviews/opus-5-6-system-card-2026-12-24.md`) finds almost no gain from more on repository work. Proposed to him: one kind of rung at both levels in the next batch.
-6. The skills down to principles: every rule is asked whether he wanted it or an agent invented it (my proposal). Documentation in `<scratchpad>/anthropic-docs/`.
-7. The architecture document; an Opus check of the unboxing design. Not started.
-8. The budget resets on Friday 12-25, 10:00 UTC.
+4. **The map of the outstanding work and the one-page memory,** his words of 06:58: "This will be the main job of the session while the climb batch runs. Okay? The goal here is not to lose the ball." What was done: `HISTORY.md` and `QUESTIONS.md` in `reviews/project-memory-2026-12-24/`; the three designs, scrapped at his word; the attack on them, which he ordered at 10:22, kept as `evidence/attack.md` beside those two (section 10, six pieces that survive; lands with `wip/workbench-studies`). That the memory waits for the workbench is the coordinator's decision; his mechanism for planning over the middle and long term (06:50) went with it, though he didn't say so. Bring it back as one subject when the pilot is settled.
+   A third session for the library (`Map`, `Set`, sorting compiled; 20M to 50M, a rough guess): "I'd decide on it once the second session works", the coordinator at 06:37.
+5. The clean-up batch: probe 3 (names) is done; probe 6 next, once run 2's gate is through, then 1 and 2 on the landed tree, 5, 4. Its launch needs his go.
+6. The effort: Anthropic's page starts both models at `medium`; the system card (`reviews/opus-5-6-system-card-2026-12-24.md`) finds almost no gain from more on repository work. Proposed to him: one kind of rung at both levels in the next batch.
+7. The skills down to principles: every rule is asked whether he wanted it or an agent invented it (my proposal). Documentation in `<scratchpad>/anthropic-docs/`.
+8. The architecture document; an Opus check of the unboxing design. Not started.
+9. The budget resets on Friday 12-25, 10:00 UTC.
 
 `<scratchpad>/threads.md` holds the points of the morning that are not on the held list yet, his words of 10:26 among them: into `HELD.md` after the push.
 
 ## Machine, pages, push
 
-- **The effort:** he may run this session at `medium` after the compaction (`/effort medium`; `ultrathink` in a message raises one turn). A copy always runs at the session's level; hard work then goes to fresh workers at `high` or `xhigh`. If it is `medium`, that is his choice, no fault to report.
+- **The effort:** he may run this session at `medium` after the compaction (`/effort medium`; `ultrathink` in a message raises one turn). A copy always runs at the session's level; hard work then goes to fresh workers at `high` or `xhigh`. If it is `medium`, that is his choice, no fault to report. But the batch, landing and orientation scripts set no effort for their Opus agents, so these would run at `medium` too: tell him so before a launch, or have the scripts name `xhigh` (item 16 of `after-run2.md`).
 - Disk 16 GB free. Backup `push=ok` at 10:28; `push=failed` right after a headless session's end is the known fault, the next turn pushes. Model Opus 5.6, effort `xhigh`.
 - Pages: skill drafts, version 83, https://claude.ai/artifact/9tX3rwtAgYHgbu8XZQtNhr ; `fortress-repo` changes, version 51, https://claude.ai/artifact/Jo2YVmkhWec3rTqnqZhB9P ; the checker https://claude.ai/artifact/SrDZcecKRy7KbCaQiQCRUm ; revival https://claude.ai/artifact/8Gg1f2ZRXg462qmhcwx1T5 ; inventory https://claude.ai/artifact/6sPixpRjnnXVUCEW9fgx3k ; Arrays https://claude.ai/artifact/7TVTSHjAtY6AvZjDztnq8q , to be published again for its moved links.
 - Push, in a Bash call of its own: `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`. Footer: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session line, no model name.
