@@ -1,0 +1,4 @@
+# The compiled checker makes a where clause's variables static parameters of the function's type only where the clause holds a trait constraint; the expected failure turns red when it makes them so at every clause.
+tests=XXXWhereVariableInParameterType
+compile
+compile_err_contains=Could not check call to function valueOf
