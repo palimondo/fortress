@@ -1440,11 +1440,12 @@ public class OverloadedFunction extends Fcn implements Factory1P<List<FType>, Fc
      * tuple, () where there are none, so the other's declared domain lies
      * inside its own where the tuple of the other's parameter types lies
      * below its parameter type, and the Return Type Rule then reads the
-     * pair.  Where neither lies inside the other, two dotted methods meet where the one parameter's type may hold a tuple
-     * (mayHoldTuples), as Any or a static parameter bounded by Any read over
-     * every instance does, and the pair is refused by the Meet Rule, but
-     * where the type is Any and methods of all hold the overlap, the other's
-     * parameter types (methodOverlapCovered); any other such pair is not read.
+     * pair.  Where neither lies inside the other, two dotted methods meet
+     * where the one parameter's type may hold a tuple (mayHoldTuples), as Any
+     * or a static parameter bounded by Any read over every instance does, and
+     * the pair is refused by the Meet Rule, but where the type is Any and
+     * methods of all hold the overlap, the other's parameter types
+     * (methodOverlapCovered); any other such pair is not read.
      */
     static private DomainReading acrossLengths(Overload o1, List<FType> d1, Overload o2, List<FType> d2,
                                                Collection<Overload> all, boolean receivers) {
