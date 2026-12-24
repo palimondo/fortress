@@ -15,7 +15,7 @@ Judged at `3e455d3717`, base `04d3f8648b`. Verdict: **approved**, with two repai
 | a function whose `where` clause introduces a variable (R-867) | `NoClassDefFoundError … (wrong name: …)` | the same: the error is the first's own |
 | a generic method whose result type is `Small[\k + 1\]` | the JVM's 'Could not initialize class', with its cause | the same |
 
-**What the loader keeps in a good run.** A copy of the loader that prints its table at the program's end: a program that makes arrays at 27 element types, `HISTORY 1411 FAILURES 0`, and one that makes 60 lengths, `HISTORY 2917 FAILURES 0`; no request got a null answer. So the table costs a good program nothing, and nothing is refused twice that a second try would have made.
+**What the loader keeps in a good run.** A copy of the loader that prints its table at the program's end: a program that makes arrays in 25 ways, `HISTORY 1411 FAILURES 0`, and one that makes 60 lengths, `HISTORY 2917 FAILURES 0`; no request got a null answer. So the table costs a good program nothing, and nothing is refused twice that a second try would have made.
 
 **The same object from two threads.** Nothing in the compiler or the run time calls `addSuppressed`, which refuses an exception added to itself, and one lock serves the loader for every name (F-25), so the first error is one.
 
@@ -34,7 +34,7 @@ Read: the field has no reader in either set, and both files say the same. The re
 
 ## 3. The array factories' witness
 
-The branch holds the finished patch and two comments. **A program that neither the patch's probe nor the worker had:** 27 cases of `array1`, `array2` and `array`, old code and new, under walk and compiled: a type alias of `RR64`; the type taken from a declared type, at `RR64`, at `QQ`, and at `ZZ32` through the bound `T extends AdditiveGroup[\T\]`; inferred from a `QQ`, a `Number`, an `AnyIntegral`, a vector, a pair of a `ZZ32` and an `RR64`, an object; two arguments of two number types; the static parameter of an object; `array` of one, two and three indices at `NN8` and `ZZ16`; an array of vectors; `ZZ32 -> Any` and `Any -> ZZ32`, each of which one half of the witness alone would take for a number type's. Walk's output is the same on both codes, and so is the compiled run's. (Walk and the compiled path differ at a value declared `Number`, on both codes: walk infers the type from the value.)
+The branch holds the finished patch and two comments. **A program that neither the patch's probe nor the worker had:** 25 cases of `array1`, `array2` and `array`, old code and new, under walk and compiled: a type alias of `RR64`; the type taken from a declared type, at `RR64`, at `QQ`, and at `ZZ32` through the bound `T extends AdditiveGroup[\T\]`; inferred from a `QQ`, a `Number`, an `AnyIntegral`, a vector, a pair of a `ZZ32` and an `RR64`, an object; two arguments of two number types; the static parameter of an object; `array` of one, two and three indices at `NN8` and `ZZ16`; an array of vectors; `ZZ32 -> Any` and `Any -> ZZ32`, each of which one half of the witness alone would take for a number type's. Walk's output is the same on both codes, and so is the compiled run's. (Walk and the compiled path differ at a value declared `Number`, on both codes: walk infers the type from the value.)
 
 At one thread and at four, 40 lengths of `RR64`, 10 of `Any` and 10 of a pair made in a parallel reduction: all of the right kind, 3 runs of 3 at each.
 
@@ -44,7 +44,7 @@ No array changed its kind, so the rung's point to report is not reached. No othe
 
 Read: `getStackTrace` asks what `Debug.debug` asks (`useful/Debug.java:127`, `:149`), so no line of the debug output changes.
 
-One text more is built at each instruction, the disassembly that `CodeGenMethodVisitor`'s `TraceMethodVisitor` writes. It has a reader: the message 'Error trying to close method scope.' prints it (`compiler/codegen/CodeGen.java:4340`). A copy without it made the same class files of `CompilerBuiltin` (827 classes, 0 jars differ) in 20.0 and 18.1 s, against 21.3 and 24.2 s in turns with it, under load 10 to 12. I left it: the section does not name it, and the message would lose its text.
+One text more is built at each instruction, the disassembly that `CodeGenMethodVisitor`'s `TraceMethodVisitor` writes. It has a reader: the message 'Error trying to close method scope.' prints it (`compiler/codegen/CodeGen.java:4340`). A copy without it compiled `CompilerBuiltin` to the same class files (`jarcmp.py` on the two caches folders, 'classes 827, jars differing 0') in 20.0 and 18.1 s, against 21.3 and 24.2 s in turns with it, under load 10 to 12. I left it: the section does not name it, and the message would lose its text.
 
 ## 5. A grammar's cached parentheses
 
