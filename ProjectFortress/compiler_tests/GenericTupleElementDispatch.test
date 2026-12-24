@@ -1,0 +1,5 @@
+# A generic method that takes a tuple dispatches on the run-time types of its elements.
+tests=GenericTupleElementDispatch
+link
+run
+run_out_contains=PASS

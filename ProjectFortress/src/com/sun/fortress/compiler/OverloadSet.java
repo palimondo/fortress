@@ -868,6 +868,26 @@ members.get(0) + "\n" +
                 /* easy case, no type variables = no inference */
                 emitInstanceOfNG(mv, if_fail, value_cast); // helpful for debugging
 
+            } else if (value_cast && fullname.startsWith(Naming.TUPLE_OX)) {
+                /* A tuple's class names the types at which the tuple was made: an element's
+                   run-time type is that of the element. */
+                String tuple = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + staticParameters.length + Naming.RIGHT_OXFORD;
+                Label ahead = new Label();
+                mv.visitInsn(Opcodes.DUP);
+                mv.visitTypeInsn(Opcodes.INSTANCEOF, tuple);
+                mv.visitJumpInsn(Opcodes.IFNE, ahead);
+                mv.visitInsn(Opcodes.POP);
+                mv.visitJumpInsn(Opcodes.GOTO, if_fail);
+                mv.visitLabel(ahead);
+                mv.visitTypeInsn(Opcodes.CHECKCAST, tuple);
+                mv.visitVarInsn(Opcodes.ASTORE, localIndex);
+                for (int i = 0; i < staticParameters.length; i++) {
+                    mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+                    mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, tuple, InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
+                                       "()" + Naming.internalToDesc(Naming.ANY_TYPE_CLASS));
+                    staticParameters[i].emitInstanceOf(mv, if_fail, true);
+                }
+
             } else { // has generic type variable
                 
                 if (value_cast) {
@@ -930,6 +950,10 @@ members.get(0) + "\n" +
             if (value_cast) {
                 InstantiatingClassloader.generalizedInstanceOf(mv, fullname);
                 // Branch ahead if failure
+            } else if (fullname.equals(Naming.ANY_TYPE_CLASS)) {
+                // Every type extends Any, which has no RTTI of its own.
+                mv.visitInsn(Opcodes.POP);
+                return;
             } else {
                 
                 // TOS is a Fortress RTTI
@@ -2056,6 +2080,12 @@ members.get(0) + "\n" +
         ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
         
         if (entry.isTemplate()) {
+            for (TaggedFunctionName f : lessSpecificThanSoFar) {
+                List<Param> ps = f.getParameters();
+                if (!ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1)))
+                    throw new CompilerError(f.getF().getSpan(), "Can't compile a varargs declaration with static parameters yet " +
+                                            "beside another declaration of its name of as many parameters");
+            }
             // If we have static arguments, then our caller must be
             // invoking us by instantiating a closure class and then
             // calling its apply method.  Thus we need to make sure
@@ -2118,6 +2148,17 @@ members.get(0) + "\n" +
         for (TaggedFunctionName g : lessSpecificThanSoFar)
             if (g != f && fLessSpecThanG(f, g)) result.add(g);
         return result;
+    }
+
+    /** The one of members, some of this set's, that is at least as specific as each; null where none is. */
+    public TaggedFunctionName mostSpecific(java.util.Collection<TaggedFunctionName> members) {
+        for (TaggedFunctionName f : members) {
+            boolean below = true;
+            for (TaggedFunctionName g : members)
+                below = below && (g == f || fLessSpecThanG(g, f));
+            if (below) return f;
+        }
+        return null;
     }
 
     /**
