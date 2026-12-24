@@ -1,0 +1,14 @@
+(* A trait's settable field has a setter, whose parameter has the field's type, so a covariant parameter of the trait cannot stand there; a contravariant one can where the field is hidden, as it then has no getter (traits.tex, section "Abstract Field Declarations"; Papers/Variance/lang.tex, "Syntax"). *)
+component VarianceMutableField
+export Executable
+
+trait Sink[\contravariant B\]
+    hidden settable b: B
+end
+trait Cell[\covariant A\]
+    settable a: A
+end
+
+run(): () = println("loaded")
+
+end

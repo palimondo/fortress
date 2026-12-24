@@ -1,0 +1,3 @@
+tests=XXXGrammarImportDisambiguate
+disambiguate
+disambiguate_exception_contains=MacroError
