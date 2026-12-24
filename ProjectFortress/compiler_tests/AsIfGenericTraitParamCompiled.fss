@@ -1,5 +1,5 @@
 (* A method of a generic trait whose parameter has the trait's type parameter, called at an assumption of that trait, runs the body that the assumed trait gives it (type-annotation.tex, section "Type Assumption"). *)
-component XXXAsIfGenericTraitParamCompiled
+component AsIfGenericTraitParamCompiled
 export Executable
 
 trait Tagged[\T extends Object\]

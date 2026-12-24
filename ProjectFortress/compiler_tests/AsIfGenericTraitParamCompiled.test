@@ -1,0 +1,6 @@
+# A call at an assumption of a generic trait, of a method whose parameter has the trait's type parameter, runs the body that the assumed trait gives it.
+tests=AsIfGenericTraitParamCompiled
+compile
+link
+run
+run_out_contains=PASS
