@@ -39,7 +39,7 @@ shrank = [r for r in old if len(r.line) < len(tn[r.num].line)]
 changed = [r for r in old if r.line != tn[r.num].line]
 print('\n== growth since %s' % BASE)
 print('file: %d -> %d characters (%+d, %+.1f%%)' % (len(then.text()), len(now.text()), len(now.text()) - len(then.text()), 100.0 * (len(now.text()) - len(then.text())) / len(then.text())))
-print('rows: %d -> %d (%d new, rows %d to %d)' % (len(then.rows), len(now.rows), len(new), min(r.num for r in new), max(r.num for r in new)))
+print('rows: %d -> %d (%d new, rows %d to %d)' % (len(then.rows), len(now.rows), len(new), min((r.num for r in new), default=0), max((r.num for r in new), default=0)))
 print('new rows: %d characters; by status now: %s' % (sum(len(r.line) for r in new), dict(collections.Counter(r.status_word for r in new))))
 print('old rows changed: %d (grew %d by %d characters, shrank %d by %d characters, mostly closes)' % (
     len(changed), len(grew), sum(len(r.line) - len(tn[r.num].line) for r in grew), len(shrank), sum(len(tn[r.num].line) - len(r.line) for r in shrank)))
@@ -49,4 +49,4 @@ print('rows closed since (FIXED or DUPLICATE now, open then): %d' % sum(1 for r 
 new_open = [r for r in new if r.status_word in OPEN]
 print('new rows still open: %d; of them at row>=1100 or notes>=600: %d' % (len(new_open), sum(1 for r in new_open if len(r.line) >= 1100 or len(r.notes) >= 600)))
 lens = sorted(len(r.line) for r in new_open)
-print('new open rows: median length %d, at the time of entry vs now not measured' % lens[len(lens)//2])
+print('new open rows: median length %d, at the time of entry vs now not measured' % (lens[len(lens)//2] if lens else 0))

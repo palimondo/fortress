@@ -86,6 +86,9 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
     })
 
   def staticParam(x: Name): Option[StaticParam] = lookup(x).map(_.sparam)
+
+  /** Whether x is a where-clause variable here, not a declaration's own static parameter. */
+  def isWhereVariable(x: Name): Boolean = lookup(x).exists(_.whereVariable)
 }
 
 /** The single empty kind environment. */
@@ -173,10 +176,10 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
       val names = byName.map(_._1).foldLeft(List[Id]())((acc, n) =>
         if (acc.exists(_.getText == n.getText)) acc else acc :+ n)
       names.flatMap(n => scope.lookup(n) match {
-        case Some(KindBinding(bn, sp)) if sp.getKind.isInstanceOf[KindType] =>
+        case Some(KindBinding(bn, sp, isWhere)) if sp.getKind.isInstanceOf[KindType] =>
           val extra = byName.filter(_._1.getText == n.getText).flatMap(_._2)
           val supers = toListFromImmutable(sp.getExtendsClause) ++ extra
-          List(KindBinding(bn, NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(supers))))
+          List(KindBinding(bn, NF.makeStaticParam(sp, sp.getName.asInstanceOf[Id], toJavaList(supers)), isWhere))
         case _ => Nil
       })
     case _ => Nil
@@ -199,7 +202,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
         // If a type binding, create a new TypeParam.
         case b:WhereBinding if b.getKind.isInstanceOf[KindType] =>
           val sp = NF.makeTypeParam(info.getSpan, b.getName, b.getSupers, none[Type], false)
-          KindBinding(b.getName, sp)
+          KindBinding(b.getName, sp, true)
 
         // A nat or int binding is a size, as a nat or int static parameter is.
         case b:WhereBinding if b.getKind.isInstanceOf[KindNat] || b.getKind.isInstanceOf[KindInt] =>
@@ -207,7 +210,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
                                       java.util.Collections.emptyList[BaseType],
                                       java.util.Collections.emptyList[BaseType],
                                       none[Type], false, b.getKind)
-          KindBinding(b.getName, sp)
+          KindBinding(b.getName, sp, true)
 
         // Other kinds not supported yet.
         case _ => NI.nyi("non-type where clause bindings")
@@ -279,6 +282,9 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
  *
  * @param name The variable name for the binding.
  * @param sparam The static parameter that this name is binding.
+ * @param whereVariable Whether a where clause introduces the name.  Such a variable is no
+ *   static parameter of the declaration: a template of the compiled code has no place for it.
  */
 case class KindBinding(name: Name,
-                       sparam: StaticParam)
+                       sparam: StaticParam,
+                       whereVariable: Boolean = false)
