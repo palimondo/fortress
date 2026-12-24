@@ -68,20 +68,20 @@ public class MethodClosure extends FunctionClosure implements Method {
      */
     @Override
     public List<FType> getNormalizedDomain() {
-        return selfParameterIndex == -1 ? super.getNormalizedDomain() : getDomain();
+        return Overload.MethodOverload.dotted(this) ? super.getNormalizedDomain() : getDomain();
     }
 
     /** The arguments beside a functional method's self stand as the call passes them. */
     @Override
     protected List<FValue> conditionallyUnwrapTupledArgs(List<FValue> args) {
-        return selfParameterIndex == -1 ? super.conditionallyUnwrapTupledArgs(args) : args;
+        return Overload.MethodOverload.dotted(this) ? super.conditionallyUnwrapTupledArgs(args) : args;
     }
 
     /** Beside a functional method's self, no argument count but its own fits, as conditionallyUnwrapTupledArgs reads it. */
     @Override
     public List<FValue> fixupArgCount(List<FValue> args) {
         List<FValue> fixed = super.fixupArgCount(args);
-        return selfParameterIndex == -1 || fixed == args ? fixed : null;
+        return fixed == args || Overload.MethodOverload.dotted(this) ? fixed : null;
     }
 
     // The choice of evaluation environment is the only difference between applying
