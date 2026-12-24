@@ -94,3 +94,4 @@
 {"id": "fb9907bd-ea05", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/marker.py", "tree": "fortress-reading", "how": "searched", "part": "21-21 53-53 64-91 98-99 104-104 150-150 185-185 190-191 197-198 217-218 225-225 248-248 280-280 325-325 327-328 332-332 405-405 425-425 451-451 458-458", "words": "def pieces"}
 {"id": "fb9907bd-ea05", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/reader.py", "tree": "fortress-reading", "how": "searched", "part": "21-21 53-53 64-91 98-99 104-104 150-150 185-185 190-191 197-198 217-218 225-225 248-248 280-280 325-325 327-328 332-332 405-405 425-425 451-451 458-458", "words": "before"}
 {"id": "fb9907bd-ea05", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "read", "part": "last 2, filtered"}
+{"id": "e131337e-3d31", "file": ".gitignore", "tree": "fortress-transcripts-blinded", "how": "read", "part": "part"}
