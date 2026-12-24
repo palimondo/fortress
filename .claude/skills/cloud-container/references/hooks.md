@@ -13,11 +13,13 @@ Its blind spots:
 - It runs when a turn of the main session ends, not when an agent finishes. A session inside one long turn is not backed up, however much its agents do. Check-ins end turns (`stops.md`).
 - It copies transcripts, not trees. Uncommitted work in a worktree is not covered.
 - If the container dies within about 10 s of a turn's end, that turn's snapshot is lost.
-- It swallows every error and never holds up the session, so a failed push is silent. At each check-in and after each process stop, read the log's last line, or the branch's state. A good pass reads `push=ok`, or `ahead=0 push=none`.
+- It swallows every error and never holds up the session, so a failed push is silent. At each check-in and after each process stop, read the log's last line, or the branch's state. A good pass reads `push=ok`, or `ahead=0 push=none`. After `push=failed` stands git's reason.
+- `push=left` means that the end of a headless session (`claude -p`) started the pass. The session's network proxy ends with the session, so the pass made its commit and did not push. The next pass that a turn's end of this session starts pushes that commit too. To push it at once, run `scripts/backup.sh --run` in the worktree.
 
       tail -1 /home/user/fortress-transcripts-blinded/.backup.log
       git -C /home/user/fortress-transcripts-blinded status -sb
 
+- After the push, the runner brings `workbench/` on the same branch up to date, the data that the `coordinator` skill's `scripts/workbench.py` reads. It commits and pushes it apart, and logs to `.backup.workbench.log`. If this step fails, the backup is not affected, and the next pass tries it again.
 - The runner removes only an `index.lock` that is at least 10 s old and that no process holds open. A stale `/home/user/fortress/.git/refs/heads/transcripts-blinded.lock` fails every later commit (`commit=failed` in the log). If no process holds it open, remove it by hand.
 
 The scripts that run are the copies in the worktree's `scripts/`. The reference copies in `explorations/coordinator/transcript-backup/` change nothing until you copy them into the worktree. If a pass fails in a way that this section does not name, print `explorations/coordinator/tools/facts-extract.sh 'doc:explorations/coordinator/remote-container.md#Three traps'`, and the same for "How the snapshot works".
