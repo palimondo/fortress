@@ -2454,11 +2454,10 @@ object STypesUtil {
 
   /* A member that a type provides, as name binding reads it: its name, the number of its
    * parameters (count) and their types where name binding knows them (types, else None),
-   * self's not counted, whether it is a getter or setter (accessor), the position of its
-   * self parameter, -1 but for a functional method, and the trait or object that declares it
-   * (in, its index). */
+   * self's not counted, whether it is a getter or setter (accessor), and the position of its
+   * self parameter, -1 but for a functional method. */
   case class ProvidedMember(name: String, count: Int, types: Option[List[Type]],
-                            accessor: Boolean, self: Int, in: AnyRef = null)
+                            accessor: Boolean, self: Int)
 
   /* The types of the parameters ps where name binding knows each: written, neither varargs
    * nor keyword, and naming only types that env holds as traits or objects (an alias, which
@@ -2534,20 +2533,20 @@ object STypesUtil {
         ms.map(m => m.copy(types = m.types.map(_.map(r.replaceIn(_)))))
       }
     }
-    def member(f: Functional, accessor: Boolean, in: TraitIndex): ProvidedMember = {
+    def member(f: Functional, accessor: Boolean): ProvidedMember = {
       val self = f match { case h: HasSelfType => h.selfPosition; case _ => -1 }
       val ps = toListFromImmutable(f.parameters).zipWithIndex.filter(_._2 != self).map(_._1)
       ProvidedMember(f.name.getText, ps.size, exprParamTypes(ps, !f.staticParameters.isEmpty, env),
-                     accessor, self, in)
+                     accessor, self)
     }
     def ofIndex(t: TraitIndex, visiting: Set[AnyRef]): Set[ProvidedMember] =
       if (visiting(t)) Set()
       else if (memo.containsKey(t)) memo.get(t)
       else {
-        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => member(m, true, t)) ++
-                  t.setters.values.toSet.map((m: FieldSetterMethod) => member(m, true, t)) ++
-                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => member(m, false, t)) ++
-                  toSet(t.functionalMethods.secondSet).map((m: FunctionalMethod) => member(m, false, t))
+        val own = t.getters.values.toSet.map((m: FieldGetterMethod) => member(m, true)) ++
+                  t.setters.values.toSet.map((m: FieldSetterMethod) => member(m, true)) ++
+                  toSet(t.dottedMethods.secondSet).map((m: DeclaredMethod) => member(m, false)) ++
+                  toSet(t.functionalMethods.secondSet).map((m: FunctionalMethod) => member(m, false))
         val inherited = t.extendsTypes.toList.flatMap(w => ofType(w.getBaseType, visiting + t))
         val provided = own ++ inherited.filter(p => !own.exists(o => keepsOut(o, p)))
         memo.put(t, provided)

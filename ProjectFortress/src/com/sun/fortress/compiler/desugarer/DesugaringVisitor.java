@@ -27,7 +27,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.LinkedList;
 import java.util.Map;
-import static com.sun.fortress.exceptions.InterpreterBug.bug;
 
 import com.sun.fortress.scala_src.typechecker.STypeChecker;
 import com.sun.fortress.scala_src.typechecker.STypeCheckerFactory;
@@ -461,7 +460,9 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
     }
 
     /*
-     * Recur on VarRef to change to a mangled name if it's a field ref.
+     * Recur on VarRef to change to a mangled name if it's a field ref.  A FnRef is none:
+     * name binding makes a reference to a field a VarRef, also where the field's value is
+     * a function.
      */
     @Override
     public Node forVarRefOnly(VarRef that, ExprInfo info,
@@ -485,37 +486,6 @@ public class DesugaringVisitor extends NodeUpdateVisitor {
                                                 Collections.<StaticArg>emptyList(),
                                                 ExprFactory.makeVoidLiteralExpr(NodeUtil.getSpan(that)),
                                                 that.getOverloadingType());
-    }
-
-    @Override
-    public Node forFnRefOnly(FnRef that, ExprInfo info,
-                             List<StaticArg> staticArgs_result,
-                             IdOrOp fnResult, List<IdOrOp> fns_result,
-                             List<Overloading> interpOverloadings_result,
-                             List<Overloading> newOverloadings_result,
-                             Option<Type> type_result,
-                             Option<Type> schema_result) {
-        // After disambiguation, the Id in a FnRef should have an empty API.
-        assert(fnResult.getApiName().isNone());
-        if ( ! (fnResult instanceof Id) )
-            bug(fnResult, "The name field of FnRef should be Id.");
-        Id name = (Id)fnResult;
-
-        if (fieldsInScope.contains(name)) {
-            List<IdOrOp> newFns = new ArrayList<IdOrOp>();
-            for (IdOrOp n : fns_result) {
-                if ( ! (n instanceof Id) )
-                    return bug(n, "The name field of FnRef should be Id.");
-                newFns.add(mangleName((Id)n));
-            }
-
-            return ExprFactory.makeFnRef(that, NodeUtil.getExprType(that),
-                                         mangleName(name), newFns,
-                                         staticArgs_result, interpOverloadings_result, newOverloadings_result,
-                                         type_result, schema_result);
-        } else {
-            return that;
-        }
     }
 
     @Override

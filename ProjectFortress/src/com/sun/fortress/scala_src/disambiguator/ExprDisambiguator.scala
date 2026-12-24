@@ -162,11 +162,13 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val provided = exprProvidedMembers(extendsClause, env)
         checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
         checkDottedBesideFunctional(old_params, decls, provided, name, name.getText)
-        // Do not extend the environment with "fields", getters, or setters in a trait.
-        // References to all three must have an explicit receiver.
+        // References to "fields", getters, and setters in a trait must have an explicit
+        // receiver: do not extend the environment with getters or setters; the fields are in
+        // it to shadow there, and traitFields refuses a reference to one.
         extendWithVars(Set(NF.makeId(span, "self")))
-        extendWithFields(joinFields(params, vars))
-        extendWithMethods(inheritedMs ++ fns)
+        traitFields = joinFields(params, vars).toList
+        extendWithFields(traitFields.toSet)
+        extendWithMethods(inheritedMs ++ fns, traitFields.toSet)
         val result = STraitDecl(info,
                                 STraitTypeHeader(sparams, mods, name, where, throwsC,
                                                  contract, extendsClause,
@@ -174,6 +176,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
                                                  walk(decls).asInstanceOf[List[Decl]]),
                                 self, excludes, comprises, ellipses)
         env = old_env
+        traitFields = Nil
         inTraitOrObject = false
         result
 
@@ -256,8 +259,9 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // Do not extend the environment with "fields", getters, or setters in a trait.
         // References to all three must have an explicit receiver.
         extendWithVars(Set(NF.makeId(span, "self")))
-        extendWithFields(joinFields(params, vars))
-        extendWithMethods(inheritedMs ++ fns)
+        val ownFields = joinFields(params, vars)
+        extendWithFields(ownFields)
+        extendWithMethods(inheritedMs ++ fns, ownFields)
         val result = SObjectDecl(info,
                                  STraitTypeHeader(sparams, mods, name, where, throwsC,
                                                   walk(contract).asInstanceOf[Option[Contract]],
@@ -346,7 +350,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val old_env = env
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
-        extendWithMethods(inheritedMs ++ fns)
+        extendWithMethods(inheritedMs ++ fns, vars)
         val old_inTraitOrObject = inTraitOrObject
         inTraitOrObject = true
         val new_decls = walkFieldsInOrder(decls)
@@ -433,6 +437,12 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           }
           // Second, try to interpret it as an unqualified name.
           if (!result.isDefined) { // api.isDefined must be false
+            if (traitFields.exists(f => f.getText == name.getText &&
+                                        toSet(env.explicitVariableNames(name)).exists(_ eq f))) {
+              error("Variable " + name + " is not defined here: a trait's body names a field " +
+                    "of the trait only through a receiver, as self." + name + ".", name)
+              return vref
+            }
             (env.explicitVariableNames(name),
              env.explicitFunctionNames(name),
              env.explicitTypeConsNames(name)) match {
@@ -485,7 +495,11 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // must still be disambiguated.
         val fn_name = names.head
         val fns = env.explicitFunctionNames(fn_name)
-        if (fns.isEmpty)
+        if (!fns.isEmpty && namesField(fn_name)) {
+          error("Function " + fn_name + " is not defined here: a field has its name, and a " +
+                "field takes no static arguments.", fnref)
+          fnref
+        } else if (fns.isEmpty)
           fn_name match {
             case id:Id => // Could be a singleton object with static arguments.
             if (env.explicitTypeConsNames(id).isEmpty && !topFns.contains(id.getText)) {
@@ -670,7 +684,11 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // Record uninitialized local variables so that:
         //   1. We can check that these variables are initialized before use.
         //   2. We don't signal shadowing errors when they are initialized.
-        if (!new_rhs.isDefined) uninitializedNames ++= definedNames
+        // The first of them is a declaration, which a name in scope refuses.
+        if (!new_rhs.isDefined) {
+          checkForShadowingVars(definedNames)
+          uninitializedNames ++= definedNames
+        }
         extendWithVars(definedNames, uninitializedNames)
         val result = SLocalVarDecl(info, walk(body).asInstanceOf[Block],
                                    new_lhs, new_rhs)
@@ -712,15 +730,18 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
   /**
    * The dotted methods that a trait or object declaration or object expression declares or
    * inherits, in scope in its body. Each one named by an identifier shadows there every
-   * other declaration of its name: a top-level function, and a functional method that
-   * another type provides (declarations.tex, "Reach and Scope of Declarations";
-   * overloading.tex, "Principles of Overloading"). So a call of that name in the body is a
-   * call of those dotted methods alone, and one that none of them takes is a static error.
+   * other declaration of its name: a top-level function, a functional method that another
+   * type provides, and a variable, parameter or field of an enclosing scope, all but a field
+   * of ownFields, which that type declares and which shadows an inherited one
+   * (declarations.tex, "Reach and Scope of Declarations"; overloading.tex, "Principles of
+   * Overloading"). So a call of that name in the body is a call of those dotted methods
+   * alone, and one that none of them takes is a static error.
    */
-  private def extendWithMethods(definedDecls: Set[FnDecl]): Unit = {
-    checkForShadowingFunctions(extractDefinedFnNames(definedDecls),
-                               extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
-                               .map(_.asInstanceOf[IdOrOp].getText))
+  private def extendWithMethods(definedDecls: Set[FnDecl], ownFields: Set[Id]): Unit = {
+    val dotted = extractDefinedFnNames(definedDecls.filter(!NU.isFunctionalMethod(_)))
+                 .map(_.asInstanceOf[IdOrOp].getText)
+    val hiding = dotted -- ownFields.map(_.getText)
+    checkForShadowingFunctions(extractDefinedFnNames(definedDecls), dotted)
     def named(d: FnDecl, text: String) = NU.getName(d) match {
       case n: Id => n.getText == text
       case _ => false
@@ -731,14 +752,26 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           toJavaSet(definedDecls.filter(named(_, id.getText)).map(_.getUnambiguousName: IdOrOp))
         case _ => super.unambiguousFunctionNames(name)
       }
+      override def explicitVariableNames(name: Id): JSet[Id] =
+        if (name.getApiName.isNone && hiding(name.getText)) toJavaSet(Set[Id]())
+        else super.explicitVariableNames(name)
     }
   }
 
   private def extendWithFnsNoCheck(definedFunctions: Set[FnDecl]) =
     env = new LocalFnEnv(env, toJavaSet(definedFunctions))
 
-  private def extendWithFields(vars: Set[Id]) =
+  private def extendWithFields(vars: Set[Id]) = {
+    fields = vars.toList ::: fields
     extendWithVarsNoCheck(vars)
+  }
+
+  /* The fields of the bodies walked so far, by identity, and whether a name stands for one. */
+  private var fields = List[Id]()
+  private def namesField(name: IdOrOp): Boolean = name match {
+    case id: Id => toSet(env.explicitVariableNames(id)).exists(v => fields.exists(_ eq v))
+    case _ => false
+  }
 
   /* The names of the field whose initial-value expression the walk is in and of the fields
    * that the object declaration or object expression being walked declares after it: only
@@ -748,6 +781,12 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * expression within that initial-value expression, save those that its own fields declare
    * again; empty elsewhere, in an object declaration's method among them. */
   private var laterFields = Set[String]()
+
+  /* The fields of the trait declaration being walked, by identity: in its body they shadow
+   * a name of an enclosing scope (declarations.tex, "Reach and Scope of Declarations"), but a
+   * reference to one must have an explicit receiver (traits.tex, "Method Declarations"). A
+   * field of an object expression there is another declaration, named without a receiver. */
+  private var traitFields = List[Id]()
 
   /* The members of an object declaration or an object expression, each field's initial-value
    * expression walked with the field and the fields declared after it in laterFields, beside

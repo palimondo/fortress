@@ -1,4 +1,4 @@
-# A read of an inherited abstract field that the object leaves undefined dies at run time.
-tests=XXXAbstractFieldUndefined
-run
-run_out_contains=REACHED
+# An object that leaves an inherited abstract field undefined is refused.
+tests=AbstractFieldUndefined
+compile
+compile_err_matches=(?s)(?=.*y:ZZ32 from the trait R\\s+has no concrete implementation in the object I in)(?=.*y:ZZ32 from the trait R\\s+has no concrete implementation in the object Hides)(?=.*settable z:ZZ32 from the trait W\\s+has no concrete implementation in the object Immutable)(?=.*settable w:Object from the trait V\\s+has no concrete implementation in the object Narrower).*4 errors.*

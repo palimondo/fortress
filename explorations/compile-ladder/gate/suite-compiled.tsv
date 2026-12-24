@@ -195,6 +195,7 @@ tests/MethodStaticArgDeclaredDomain.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	one
 tests/MethodTypesFromImplementedWalk.fss	one
+tests/NakedTraitFieldRefusedWalk.fss	one
 tests/NatOpenWalk.fss	one
 tests/NatPowerOutOfRangeWalk.fss	one
 tests/NatReflectTest.fss	one
