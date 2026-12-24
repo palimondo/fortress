@@ -37,6 +37,7 @@ No class has that name. A template is instantiated at the declaration's own stat
 - **The gate:** the line is a regression. It also saw what the record knew: R-869's note says the program ran compiled.
 - **The review's repair** (`REPAIR-review.md:66`) said truly that its ruling does not touch this line and that it did not mend it.
 - **The rung's documents claim nothing false:** `REPORT.md` of rung G says that the change keeps every listed program, which the run on its own tree showed; the program fell on the merged tree. Nothing was hidden.
+  - Note of the record's landing, 2026-12-24: the run on the rung's own tree did not show this. The rung ran 4 programs of the list and its skeptic 99, each with a `typecase` or a `try`. The red line's program has neither, and by reading it needs no other rung's change to fail (`reviews/batch-44b-review.md`, section 2).
 
 ### The repair: the instructions
 
