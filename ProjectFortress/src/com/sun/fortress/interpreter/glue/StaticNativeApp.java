@@ -106,14 +106,15 @@ public class StaticNativeApp extends NativeMeth {
      */
     static NativeTypes.Choice choose(NativeOperation op, final Applicable defn, final FType declarer) {
         final List<String> names = new ArrayList<String>(), types = new ArrayList<String>();
-        for (Expr e : op.getArgs()) {
-            String name = ((VarRef) e).getVarId().getText(), type = null;
-            if (name.equals("self")) type = declarer == null ? ANY_SELF : selfName(declarer);
-            else
-                for (Param p : NodeUtil.getParams(defn))
-                    if (p.getName().getText().equals(name) && p.getIdType().isSome()) type = typeName(p.getIdType().unwrap());
-            names.add(name);
-            types.add(type);
+        boolean hasSelf = op.getArgs().size() > NodeUtil.getParams(defn).size();
+        for (Param p : NodeUtil.getParams(defn)) {
+            if (p.getName().getText().equals("self")) { hasSelf = true; continue; }
+            names.add(p.getName().getText());
+            types.add(p.getIdType().isSome() ? typeName(p.getIdType().unwrap()) : null);
+        }
+        if (hasSelf) {
+            names.add(0, "self");
+            types.add(0, declarer == null ? ANY_SELF : selfName(declarer));
         }
         return NativeTypes.choose(op.getText(), new NativeTypes.Declaration() {
             public List<String> arguments() { return names; }

@@ -14,9 +14,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import com.sun.fortress.nodes.APIName;
+import com.sun.fortress.nodes.Id;
 import com.sun.fortress.nodes.NativeHelper;
 import com.sun.fortress.nodes.StaticArg;
-import com.sun.fortress.nodes.StaticParam;
+import com.sun.fortress.nodes.TraitType;
 import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes_util.NodeFactory;
 import com.sun.fortress.nodes_util.Span;
@@ -48,7 +49,9 @@ public class NativeTypesJUTest extends TestCaseWrapper {
 
     private static String imported(String desc, String method, boolean result) {
         NativeTypes.Row r = NativeTypes.importRow(desc, method, result);
-        return r == null ? null : r.fortress.toString();
+        if (r == null) return null;
+        Id name = ((TraitType) r.fortress).getName();
+        return name.getApiName().unwrap().getText() + "." + name.getText();
     }
 
     public void testAnImportReadsOneRowOfAJavaType() {

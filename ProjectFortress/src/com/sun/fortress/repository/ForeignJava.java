@@ -564,7 +564,7 @@ public class ForeignJava {
         return classes;
     }
 
-    private static final Pattern HELPER_STRING = Pattern.compile("\"(" + Pattern.quote(NativeTypes.HELPERS) + "[^\"]*)\\.[^\".]*\"");
+    private static final Pattern HELPER_STRING = Pattern.compile("(" + Pattern.quote(NativeTypes.HELPERS) + "[\\w$.]*)\\.[\\w$]+");
 
     /**
      * @param m
