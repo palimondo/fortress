@@ -16,8 +16,10 @@ import com.sun.fortress.compiler.WellKnownNames
 import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.scala_src.nodes._
+import com.sun.fortress.scala_src.typechecker.Formula
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
+import com.sun.fortress.scala_src.useful.SNodeUtil
 import com.sun.fortress.useful.NI
 
 /**
@@ -217,8 +219,27 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
   /* The types opened from values (TypeAnalyzer.openWhereSizes), each a fresh
    * name (Formula.openedSizeName) bound as its where-clause binding bounds it
    * at the trait's static arguments. A name is registered once and never
-   * rebound, so an answer that reads its bound depends on the name alone. */
-  private val opened = new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()
+   * rebound in a component's check and the making of its code, so an answer
+   * that reads its bound depends on the name alone. */
+  @volatile private var opened = new java.util.concurrent.ConcurrentHashMap[String, KindBinding]()
+
+  /** What has been opened: the names' count, and the bounds of the types; and the count of the fresh names (SNodeUtil). */
+  final class Opened private[KindEnv] (private[KindEnv] val names: Int,
+                                       private[KindEnv] val bounds: java.util.concurrent.ConcurrentHashMap[String, KindBinding],
+                                       private[KindEnv] val fresh: Int)
+
+  /**
+   * A component's check starts with nothing opened, since its class files hold
+   * the names. A check of another component in the midst of the making of its
+   * code gives back what it found.
+   */
+  def startOpened(): Unit = giveBackOpened(new Opened(0, new java.util.concurrent.ConcurrentHashMap[String, KindBinding](), SNodeUtil.freshNamesSoFar))
+  def openedSoFar: Opened = new Opened(Formula.openedSizeCount, opened, SNodeUtil.freshNamesSoFar)
+  def giveBackOpened(o: Opened): Unit = {
+    Formula.countOpenedSizesFrom(o.names)
+    SNodeUtil.countFreshNamesFrom(o.fresh)
+    opened = o.bounds
+  }
 
   def registerOpened(id: Id, sp: StaticParam): Unit = opened.put(id.getText, KindBinding(id, sp))
 

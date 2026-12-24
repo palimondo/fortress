@@ -1,6 +1,5 @@
 package com.sun.fortress.compiler.codegen;
 
-import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -10,21 +9,17 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-import com.sun.fortress.compiler.NamingCzar;
+import com.sun.fortress.compiler.FactsPublisher;
 import com.sun.fortress.nodes.*;
-import com.sun.fortress.nodes_util.ASTIO;
-import com.sun.fortress.nodes_util.NodeUtil;
-import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.Naming;
 
 import edu.rice.cs.plt.tuple.Option;
 
 /**
  * The fold of a numeral coercion (P-176): the body of a coercion generic over
- * a numeral's four numbers, read in the component that declares it and
- * evaluated at compile time with the four numbers bound to their exact
+ * a numeral's four numbers, read in the facts that the declaring component
+ * publishes and evaluated at compile time with the four numbers bound to their exact
  * values. The fold evaluates a closed fragment: an integer, float or boolean
  * constant; one of the four numbers or another bound name; and a call of a
  * native over the built-in number types (a generated import java of a helper
@@ -41,10 +36,9 @@ public final class NumeralCoercionFold {
 
     private NumeralCoercionFold() {}
 
-    /** Where the fold finds a component's analyzed tree. */
-    public interface Components {
-        /** The component of that name, or null. */
-        Component get(APIName api);
+    /** The facts that a component publishes under a key (compiler/FactsPublisher), as the repository gives them. */
+    public interface Facts {
+        List<String> get(String component, String key);
     }
 
     /** The depth of calls the fold follows. */
@@ -74,53 +68,17 @@ public final class NumeralCoercionFold {
         REPRESENTATION.put("Boolean", Boolean.class);
     }
 
-    /** The Java type that represents a value of type t, or null for a type of no built-in representation. */
-    static Class<?> representation(Type t) {
-        if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
-        if (!(t instanceof TraitType) || !((TraitType) t).getArgs().isEmpty()) return null;
-        Id name = ((TraitType) t).getName();
-        if (name.getApiName().isSome() && !LIBRARY_APIS.contains(name.getApiName().unwrap().getText())) return null;
-        return REPRESENTATION.get(name.getText());
+    /** The Java type that represents a value of the type that this term writes, or null for a type of no built-in representation. */
+    static Class<?> representation(Object type) {
+        if (!(type instanceof String)) return null;
+        String t = (String) type;
+        int dot = t.lastIndexOf('.');
+        return dot < 0 || !LIBRARY_APIS.contains(t.substring(0, dot)) ? null : REPRESENTATION.get(t.substring(dot + 1));
     }
 
     /** The JVM constant a place of a coercion with this result holds: an int, long, float or double; or null. */
     static boolean isJvmConstant(Object value) {
         return value instanceof Integer || value instanceof Long || value instanceof Float || value instanceof Double;
-    }
-
-    private static final Map<String, Object[]> analyzed = new ConcurrentHashMap<String, Object[]>();
-
-    /**
-     * Each component's analyzed tree: the component in compilation, given, and
-     * any other read from the analyzed cache, as the repository loads one,
-     * where the cache holds an entry no older than its source. A stale or
-     * missing entry gives null: the fold never compiles a component.
-     */
-    public static Components components(final Component current) {
-        return new Components() {
-            public Component get(APIName api) {
-                if (current != null && current.getName().getText().equals(api.getText())) return current;
-                return cached(api);
-            }
-        };
-    }
-
-    private static Component cached(APIName api) {
-        try {
-            File source = ProjectProperties.SOURCE_PATH.findFile(api.getText() + "." + ProjectProperties.COMP_SOURCE_SUFFIX);
-            String sourcePath = source.getCanonicalPath();
-            String entry = NamingCzar.cachedPathNameForCompAst(ProjectProperties.ANALYZED_CACHE_DIR, sourcePath, api);
-            File f = new File(entry);
-            if (!f.exists() || f.lastModified() < source.lastModified()) return null;
-            Object[] memo = analyzed.get(entry);
-            if (memo != null && ((Long) memo[0]).longValue() == f.lastModified()) return (Component) memo[1];
-            Option<CompilationUnit> cu = ASTIO.readJavaAst(entry);
-            if (cu.isNone() || !(cu.unwrap() instanceof Component)) return null;
-            analyzed.put(entry, new Object[] { Long.valueOf(f.lastModified()), cu.unwrap() });
-            return (Component) cu.unwrap();
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     /**
@@ -129,7 +87,7 @@ public final class NumeralCoercionFold {
      * int, long, float or double of the representation of the coercion's
      * declared result; null otherwise.
      */
-    public static Object fold(FnRef ref, Expr numeral, Component current) {
+    public static Object fold(FnRef ref, Expr numeral, String component, Facts facts) {
         boolean point = numeral instanceof FloatLiteralExpr;
         int k = point ? 4 : 3;
         List<StaticArg> sargs = ref.getStaticArgs();
@@ -140,74 +98,113 @@ public final class NumeralCoercionFold {
             if (b == null) return null;
             numbers.add(b);
         }
-        Components cs = components(current);
-        Component c = componentOf(ref, cs, current);
-        if (c == null) return null;
-        FnDecl d = numeralCoercion(c, ref.getOriginalName().getText(), point, sargs.size());
-        if (d == null || d.getHeader().getReturnType().isNone()) return null;
-        Object value = evaluateCoercion(d, numbers, c, cs);
-        Class<?> rep = representation(d.getHeader().getReturnType().unwrap());
+        List<IdOrOp> names = ref.getNames();
+        Option<APIName> api = names.size() == 1 ? names.get(0).getApiName() : ref.getOriginalName().getApiName();
+        String declaring = api.isSome() ? api.unwrap().getText() : component;
+        List<Object> d = numeralCoercion(declaring, ref.getOriginalName().getText(), point, sargs.size(), facts);
+        if (d == null) return null;
+        Object value = evaluateCoercion(d, numbers, facts);
+        Class<?> rep = representation(d.get(RESULT));
         if (value == null || rep == null || !rep.isInstance(value) || !isJvmConstant(value)) return null;
         return value;
     }
 
     /**
-     * The value of the lifted numeral coercion of this name in component c, of
+     * The value of the lifted numeral coercion of this name in this component, of
      * a natural numeral or one with a radix point, at its four numbers (n, r, v,
      * or n, m, r, v); null where the fragment does not cover it.
      */
-    public static Object coercion(Component c, String name, boolean radixPoint, List<BigInteger> numbers, Components cs) {
-        FnDecl d = numeralCoercion(c, name, radixPoint, -1);
-        if (d == null) return null;
-        return evaluateCoercion(d, numbers, c, cs);
+    public static Object coercion(String component, String name, boolean radixPoint, List<BigInteger> numbers, Facts facts) {
+        List<Object> d = numeralCoercion(component, name, radixPoint, -1, facts);
+        return d == null ? null : evaluateCoercion(d, numbers, facts);
     }
 
-    /** The value of the expression with these names bound, read in component c; null where it is outside the fragment. */
-    public static Object evaluate(Expr e, Map<String, Object> bindings, Component c, Components cs) {
-        return new Fold(cs).eval(e, bindings, c, DEPTH);
+    /** The value of the expression with these names bound, read in this component; null where it is outside the fragment. */
+    public static Object evaluate(Expr e, List<String> names, List<Object> values, String component, Facts facts) {
+        String t = FactsPublisher.term(component, names, Collections.<String>emptyList(), e);
+        return t == null ? null : new Fold(facts).eval(parse(t), values, null, Collections.<BigInteger>emptyList(), DEPTH);
     }
 
-    private static Object evaluateCoercion(FnDecl d, List<BigInteger> numbers, Component c, Components cs) {
-        List<StaticParam> sps = d.getHeader().getStaticParams();
-        if (sps.size() < numbers.size()) return null;
-        Map<String, Object> env = new HashMap<String, Object>();
-        List<StaticParam> own = sps.subList(sps.size() - numbers.size(), sps.size());
-        for (int i = 0; i < own.size(); i++) env.put(own.get(i).getName().getText(), numbers.get(i));
-        return new Fold(cs).eval(d.getBody().unwrap(), env, c, DEPTH);
+    private static Object evaluateCoercion(List<Object> d, List<BigInteger> numbers, Facts facts) {
+        int sps = list(d.get(STATIC_PARAMETERS)).size();
+        if (sps < numbers.size()) return null;
+        // The numbers are the last static parameters, after those of the coercion's type.
+        List<BigInteger> sizes = new ArrayList<BigInteger>(Collections.<BigInteger>nCopies(sps - numbers.size(), null));
+        sizes.addAll(numbers);
+        return new Fold(facts).eval(d.get(BODY), Collections.<Object>emptyList(), null, sizes, DEPTH);
     }
 
     /**
-     * The lifted coercion of this name declared at the top level of c, whose
-     * one parameter has the numeral type of the numeral's kind, generic over
-     * its four numbers, with this many static parameters where it is not -1.
+     * The coercion of this name that the component publishes, whose one
+     * parameter has the numeral type of the numeral's kind, generic over its
+     * four numbers, with this many static parameters where it is not -1.
      */
-    static FnDecl numeralCoercion(Component c, String name, boolean point, int staticParams) {
-        for (Decl decl : c.getDecls()) {
-            if (!(decl instanceof FnDecl)) continue;
-            FnDecl f = (FnDecl) decl;
-            if (!simpleName(NodeUtil.getName(f)).equals(name) || f.getBody().isNone()) continue;
-            List<Param> ps = f.getHeader().getParams();
-            if (ps.size() != 1 || ps.get(0).getIdType().isNone()) continue;
-            Type pt = (Type) ps.get(0).getIdType().unwrap();
-            if (!numeralType(pt, point)) continue;
-            if (staticParams >= 0 && f.getHeader().getStaticParams().size() != staticParams) continue;
-            return f;
+    private static List<Object> numeralCoercion(String component, String name, boolean point, int staticParams, Facts facts) {
+        for (List<Object> d : declarations(facts, component, "fn " + FactsPublisher.atom(name))) {
+            List<Object> ps = list(d.get(PARAMETERS));
+            if (ps.size() != 1 || !(ps.get(0) instanceof List) || !numeralType((String) list(ps.get(0)).get(0), point)) continue;
+            if (staticParams >= 0 && list(d.get(STATIC_PARAMETERS)).size() != staticParams) continue;
+            return d;
         }
         return null;
     }
 
-    /** Whether t is a library's numeral type of this kind, NaturalNumeral or RadixPointNumeral, at any static arguments. */
-    private static boolean numeralType(Type t, boolean point) {
-        if (!(t instanceof TraitType)) return false;
-        Id n = ((TraitType) t).getName();
-        if (n.getApiName().isSome() && !LIBRARY_APIS.contains(n.getApiName().unwrap().getText())) return false;
-        return n.getText().equals(point ? "RadixPointNumeral" : "NaturalNumeral");
+    /** Whether the name is a library's numeral type of this kind, NaturalNumeral or RadixPointNumeral. */
+    private static boolean numeralType(String t, boolean point) {
+        int dot = t.lastIndexOf('.');
+        return dot >= 0 && LIBRARY_APIS.contains(t.substring(0, dot))
+            && t.substring(dot + 1).equals(point ? "RadixPointNumeral" : "NaturalNumeral");
     }
 
-    /** A declaration's or a reference's name without its api: an identifier's text, an operator with its fixity. */
-    private static String simpleName(IdOrOpOrAnonymousName n) {
-        if (n instanceof Id) return ((Id) n).getText();
-        return NodeUtil.nameString(n);
+    /* The places of a declaration's fact, (decl STATIC-PARAMETERS PARAMETERS RESULT WHERE SELF BODY). */
+    private static final int STATIC_PARAMETERS = 1, PARAMETERS = 2, RESULT = 3, SELF = 5, BODY = 6;
+
+    /** The declarations that the component publishes under the key and that have a body, also one outside the language. */
+    private static List<List<Object>> declarations(Facts facts, String component, String key) {
+        List<List<Object>> out = new ArrayList<List<Object>>();
+        for (String s : facts.get(component, key)) {
+            List<Object> d = list(parse(s));
+            if (!d.get(BODY).equals("-")) out.add(d);
+        }
+        return out;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Object> list(Object term) { return (List<Object>) term; }
+
+    /** A term as a String, an atom, or a List of terms. */
+    static Object parse(String s) {
+        int[] at = { 0 };
+        Object t = parse(s, at);
+        if (at[0] != s.length()) throw new IllegalArgumentException("Not one term: " + s);
+        return t;
+    }
+
+    private static Object parse(String s, int[] at) {
+        char c = s.charAt(at[0]);
+        if (c == '(') {
+            List<Object> l = new ArrayList<Object>();
+            at[0]++;
+            while (s.charAt(at[0]) != ')') {
+                if (s.charAt(at[0]) == ' ') at[0]++;
+                else l.add(parse(s, at));
+            }
+            at[0]++;
+            return l;
+        }
+        StringBuilder b = new StringBuilder();
+        if (c == '"') {
+            for (at[0]++; s.charAt(at[0]) != '"'; at[0]++) {
+                if (s.charAt(at[0]) == '\\') {
+                    at[0]++;
+                    b.append(s.charAt(at[0]) == 'n' ? '\n' : s.charAt(at[0]));
+                } else b.append(s.charAt(at[0]));
+            }
+            at[0]++;
+        } else {
+            while (at[0] < s.length() && " ()".indexOf(s.charAt(at[0])) < 0) b.append(s.charAt(at[0]++));
+        }
+        return b.toString();
     }
 
     private static BigInteger sizeValue(StaticArg a) {
@@ -216,179 +213,83 @@ public final class NumeralCoercionFold {
         return null;
     }
 
-    private static Component componentOf(FunctionalRef ref, Components cs, Component current) {
-        List<IdOrOp> names = ref.getNames();
-        Option<APIName> api = names.size() == 1 ? names.get(0).getApiName() : ref.getOriginalName().getApiName();
-        if (api.isNone()) return current;
-        return cs.get(api.unwrap());
-    }
-
-    /** One evaluation, with the components it reads. */
+    /** One evaluation, with the facts it reads. */
     private static final class Fold {
-        private final Components cs;
+        private final Facts facts;
 
-        Fold(Components cs) { this.cs = cs; }
+        Fold(Facts facts) { this.facts = facts; }
 
-        Object eval(Expr e, Map<String, Object> env, Component c, int depth) {
-            if (e instanceof VarRef) {
-                Id id = ((VarRef) e).getVarId();
-                if (id.getApiName().isSome() || !((VarRef) e).getStaticArgs().isEmpty()) return null;
-                Object b = env.get(id.getText());
+        /** The value of a term, at these parameters, receiver and static parameters. */
+        Object eval(Object term, List<Object> args, Object self, List<BigInteger> sizes, int depth) {
+            if (term instanceof String) {
+                String s = (String) term;
+                if (s.equals("$self")) return self;
+                return s.startsWith("$") ? args.get(Integer.parseInt(s.substring(1))) : null;
+            }
+            List<Object> t = list(term);
+            String head = (String) t.get(0);
+            if (head.equals("size")) {
                 // One of the four numbers, which the checker typed where it
                 // stands, converts there: into its place's representation.
-                if (b instanceof BigInteger && typeOf(e) != null && representation(typeOf(e)) != null &&
-                    representation(typeOf(e)) != BigInteger.class) return integer((BigInteger) b, typeOf(e));
-                return b;
+                BigInteger b = sizes.get(Integer.parseInt((String) t.get(1)));
+                return b == null || representation(t.get(2)) == null ? b : integer(b, t.get(2));
             }
-            if (e instanceof IntLiteralExpr) return integer(((IntLiteralExpr) e).getIntVal(), typeOf(e));
-            if (e instanceof FloatLiteralExpr) return radixPoint((FloatLiteralExpr) e, typeOf(e));
-            if (e instanceof BooleanLiteralExpr) return Boolean.valueOf(((BooleanLiteralExpr) e).getBooleanVal() != 0);
+            if (head.equals("int")) return integer(new BigInteger((String) t.get(1)), t.get(2));
+            if (head.equals("point")) return radixPoint((String) t.get(1), new BigInteger((String) t.get(2)), t.get(3));
+            if (head.equals("bool")) return Boolean.valueOf((String) t.get(1));
             if (depth <= 0) return null;
-            if (e instanceof _RewriteFnApp) {
-                _RewriteFnApp app = (_RewriteFnApp) e;
-                if (!(app.getFunction() instanceof FunctionalRef)) return null;
-                List<Object> args = args(app.getArgument(), env, c, depth);
-                return args == null ? null : call((FunctionalRef) app.getFunction(), args, c, depth);
-            }
-            if (e instanceof OpExpr) {
-                OpExpr x = (OpExpr) e;
-                List<Object> args = new ArrayList<Object>();
-                for (Expr a : x.getArgs()) {
-                    Object v = eval(a, env, c, depth);
-                    if (v == null) return null;
-                    args.add(v);
-                }
-                return call(x.getOp(), args, c, depth);
-            }
-            if (e instanceof MethodInvocation) {
-                MethodInvocation m = (MethodInvocation) e;
-                if (!m.getStaticArgs().isEmpty()) return null;
-                Object self = eval(m.getObj(), env, c, depth);
-                List<Object> args = args(m.getArg(), env, c, depth);
-                if (self == null || args == null) return null;
-                Option<Type> rt = m.getObj().getInfo().getExprType();
-                if (rt.isNone()) return null;
-                FnDecl d = method(rt.unwrap(), simpleName(m.getMethod()), -1, args.size());
-                if (d == null) return null;
-                Map<String, Object> inner = new HashMap<String, Object>();
-                inner.put("self", self);
-                return bindAndEval(d, args, inner, componentOfType(rt.unwrap()), depth - 1);
-            }
-            return null;
-        }
-
-        private List<Object> args(Expr arg, Map<String, Object> env, Component c, int depth) {
-            List<Expr> es;
-            if (arg instanceof VoidLiteralExpr) es = Collections.emptyList();
-            else if (arg instanceof TupleExpr) {
-                TupleExpr t = (TupleExpr) arg;
-                if (t.getVarargs().isSome() || !t.getKeywords().isEmpty()) return null;
-                es = t.getExprs();
-            } else es = Collections.singletonList(arg);
+            int first = head.equals("java") || head.equals("call") || head.equals("send") ? 4 : t.size();
             List<Object> vs = new ArrayList<Object>();
-            for (Expr x : es) {
-                Object v = eval(x, env, c, depth);
+            for (Object x : t.subList(first, t.size())) {
+                Object v = eval(x, args, self, sizes, depth);
                 if (v == null) return null;
                 vs.add(v);
             }
-            return vs;
+            if (head.equals("java")) return foreign((String) t.get(1), (String) t.get(2), (String) t.get(3), vs);
+            if (head.equals("call")) return call((String) t.get(1), (String) t.get(2), list(t.get(3)), vs, depth - 1);
+            if (head.equals("send")) return send(t.get(1), (String) t.get(2), Integer.parseInt((String) t.get(3)), vs, depth - 1);
+            return null;
         }
 
-        private Object call(FunctionalRef ref, List<Object> args, Component c, int depth) {
-            List<IdOrOp> names = ref.getNames();
-            if (names.size() == 1 && names.get(0).getText().indexOf(Naming.FOREIGN_TAG) >= 0)
-                return foreign(names.get(0), args);
-            Option<Type> t = ref.getInfo().getExprType();
-            if (t.isNone() || !(t.unwrap() instanceof ArrowType)) return null;
-            ArrowType arrow = (ArrowType) t.unwrap();
-            String name = simpleName(ref.getOriginalName());
-            if (arrow.getMethodInfo().isSome()) {
-                // A functional method of the type of its self parameter.
-                MethodInfo mi = arrow.getMethodInfo().unwrap();
-                if (!ref.getStaticArgs().isEmpty()) return null;
-                FnDecl d = method(mi.getSelfType(), name, mi.getSelfPosition(), args.size());
-                if (d == null) return null;
-                return bindAndEval(d, args, new HashMap<String, Object>(), componentOfType(mi.getSelfType()), depth - 1);
+        private Object call(String component, String name, List<Object> sargs, List<Object> args, int depth) {
+            List<Object> found = null;
+            for (List<Object> d : declarations(facts, component, "fn " + FactsPublisher.atom(name))) {
+                if (list(d.get(PARAMETERS)).size() != args.size()) continue;
+                if (found != null) return null; // overloaded: not chosen here
+                found = d;
             }
-            Component dc = componentOf(ref, cs, c);
-            if (dc == null) return null;
-            FnDecl d = null;
-            for (Decl decl : dc.getDecls()) {
-                if (!(decl instanceof FnDecl)) continue;
-                FnDecl f = (FnDecl) decl;
-                if (!simpleName(NodeUtil.getName(f)).equals(name) || f.getBody().isNone()) continue;
-                if (f.getHeader().getParams().size() != args.size()) continue;
-                if (d != null) return null; // overloaded: not chosen here
-                d = f;
-            }
-            if (d == null) return null;
-            Map<String, Object> env = new HashMap<String, Object>();
-            List<StaticParam> sps = d.getHeader().getStaticParams();
-            List<StaticArg> sas = ref.getStaticArgs();
-            if (sps.size() != sas.size()) return null;
-            for (int i = 0; i < sps.size(); i++) {
-                BigInteger b = sizeValue(sas.get(i));
-                if (b != null) env.put(sps.get(i).getName().getText(), b);
-            }
-            return bindAndEval(d, args, env, dc, depth - 1);
-        }
-
-        private Object bindAndEval(FnDecl d, List<Object> args, Map<String, Object> env, Component c, int depth) {
-            if (c == null || d.getBody().isNone()) return null;
-            List<Param> ps = d.getHeader().getParams();
-            int self = NodeUtil.selfParameterIndex(ps);
-            if (ps.size() != args.size() && !(self == Naming.NO_SELF && ps.isEmpty() && args.isEmpty())) return null;
-            for (int i = 0; i < ps.size(); i++) env.put(ps.get(i).getName().getText(), args.get(i));
-            return eval(d.getBody().unwrap(), env, c, depth);
+            if (found == null || list(found.get(STATIC_PARAMETERS)).size() != sargs.size()) return null;
+            List<BigInteger> sizes = new ArrayList<BigInteger>();
+            for (Object a : sargs)
+                sizes.add(a instanceof String && ((String) a).matches("-?[0-9]+") ? new BigInteger((String) a) : null);
+            return eval(found.get(BODY), args, null, sizes, depth);
         }
 
         /**
-         * The method of the trait or object named by t, of this name, with
-         * self at selfPosition (a functional method) or without self (dotted, at
-         * -1), and this many arguments, declared in the component of t's api.
+         * The call of the method of the trait or object that owner names, with
+         * self at selfPosition (a functional method) or its receiver first (a
+         * dotted one, at -1), declared in the component of the owner's api.
          */
-        private FnDecl method(Type t, String name, int selfPosition, int arity) {
-            if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
-            if (!(t instanceof TraitType)) return null;
-            Id tn = ((TraitType) t).getName();
-            Component c = componentOfType(t);
-            if (c == null) return null;
-            FnDecl found = null;
-            for (Decl decl : c.getDecls()) {
-                if (!(decl instanceof TraitObjectDecl)) continue;
-                TraitObjectDecl td = (TraitObjectDecl) decl;
-                if (!NodeUtil.getName(td).getText().equals(tn.getText())) continue;
-                for (Decl m : NodeUtil.getDecls(td)) {
-                    if (!(m instanceof FnDecl)) continue;
-                    FnDecl f = (FnDecl) m;
-                    if (!simpleName(NodeUtil.getName(f)).equals(name) || f.getBody().isNone()) continue;
-                    List<Param> ps = f.getHeader().getParams();
-                    int self = NodeUtil.selfParameterIndex(ps);
-                    int count = selfPosition < 0 ? ps.size() : ps.size();
-                    if (selfPosition < 0 ? self != Naming.NO_SELF || count != arity
-                                         : self != selfPosition || count != arity) continue;
-                    if (found != null) return null; // overloaded: not chosen here
-                    found = f;
-                }
+        private Object send(Object owner, String name, int selfPosition, List<Object> args, int depth) {
+            String type = (String) (owner instanceof List ? list(owner).get(0) : owner);
+            int dot = type.lastIndexOf('.');
+            boolean dotted = selfPosition < 0;
+            List<Object> found = null;
+            for (List<Object> d : declarations(facts, type.substring(0, dot),
+                                               "method " + FactsPublisher.atom(type.substring(dot + 1)) + " " + FactsPublisher.atom(name))) {
+                if (list(d.get(PARAMETERS)).size() != (dotted ? args.size() - 1 : args.size())) continue;
+                if (Integer.parseInt((String) d.get(SELF)) != selfPosition) continue;
+                if (found != null) return null; // overloaded: not chosen here
+                found = d;
             }
-            return found;
-        }
-
-        private Component componentOfType(Type t) {
-            if (t instanceof TraitSelfType) t = ((TraitSelfType) t).getNamed();
-            if (!(t instanceof TraitType)) return null;
-            Option<APIName> api = ((TraitType) t).getName().getApiName();
-            return api.isSome() ? cs.get(api.unwrap()) : null;
-        }
-
-        private Type typeOf(Expr e) {
-            Option<Type> t = e.getInfo().getExprType();
-            return t.isSome() ? t.unwrap() : null;
+            if (found == null) return null;
+            return eval(found.get(BODY), dotted ? args.subList(1, args.size()) : args, dotted ? args.get(0) : null,
+                        Collections.<BigInteger>nCopies(list(found.get(STATIC_PARAMETERS)).size(), null), depth);
         }
 
         /** An integer constant in the representation of its type, its default where its type is its own. */
-        private Object integer(BigInteger v, Type t) {
-            Class<?> rep = t == null ? null : representation(t);
+        private Object integer(BigInteger v, Object t) {
+            Class<?> rep = representation(t);
             if (rep == null) {
                 String byDefault = Naming.integerDefault(v);
                 rep = byDefault.equals("ZZ32") ? Integer.class : byDefault.equals("ZZ64") ? Long.class : BigInteger.class;
@@ -401,14 +302,12 @@ public final class NumeralCoercionFold {
             return null;
         }
 
-        /** A radix-point constant, rounded once into the representation of its type, an RR64 by default. */
-        private Object radixPoint(FloatLiteralExpr x, Type t) {
-            Class<?> rep = t == null ? null : representation(t);
+        /** A fraction, rounded once into the representation of its type, an RR64 by default; -0 has its sign. */
+        private Object radixPoint(String numerator, BigInteger den, Object t) {
+            Class<?> rep = representation(t);
             if (rep == null) rep = Double.class;
-            BigInteger den = BigInteger.valueOf(x.getDenomBase()).pow(x.getDenomPower());
-            BigInteger num = x.getIntPart().multiply(den).add(x.getNumerator());
-            boolean negated = com.sun.fortress.nodes_util.NumeralNumbers.kindOf(x.getText()) ==
-                              com.sun.fortress.nodes_util.NumeralNumbers.Kind.NEGATED;
+            boolean negated = numerator.startsWith("-");
+            BigInteger num = new BigInteger(negated ? numerator.substring(1) : numerator);
             if (rep == Double.class) {
                 double d = CodeGen.roundToDouble(num, den);
                 return Double.valueOf(negated ? -d : d);
@@ -420,24 +319,13 @@ public final class NumeralCoercionFold {
             return null;
         }
 
-        /** A generated import java of a helper: its static method, run on the arguments, where its Java types are the representations. */
-        private Object foreign(IdOrOp n, List<Object> args) {
-            if (n.getApiName().isNone()) return null;
-            // The name is the tag, the helper's class, the tag, its method and its descriptor.
-            String text = n.getText();
-            if (text.startsWith(Naming.FOREIGN_TAG)) text = text.substring(Naming.FOREIGN_TAG.length());
-            int tag = text.indexOf(Naming.FOREIGN_TAG);
-            if (tag <= 0) return null;
-            String cls = n.getApiName().unwrap().getText() + "." + text.substring(0, tag);
+        /** A static helper, run on the arguments, where its Java types are the representations. */
+        private Object foreign(String cls, String method, String descriptor, List<Object> args) {
             if (!cls.startsWith(HELPERS)) return null;
-            String rest = text.substring(tag + Naming.FOREIGN_TAG.length());
-            int paren = rest.indexOf('(');
-            int close = rest.indexOf(')');
-            if (paren < 0 || close < paren) return null;
-            String method = rest.substring(0, paren);
+            int close = descriptor.indexOf(')');
             List<Class<?>> params = new ArrayList<Class<?>>();
             List<Class<?>> boxes = new ArrayList<Class<?>>();
-            String ps = rest.substring(paren + 1, close);
+            String ps = descriptor.substring(1, close);
             int i = 0;
             while (i < ps.length()) {
                 int j = descriptorEnd(ps, i);
@@ -448,7 +336,7 @@ public final class NumeralCoercionFold {
                 boxes.add(pair[1]);
                 i = j;
             }
-            Class<?>[] result = javaType(rest.substring(close + 1));
+            Class<?>[] result = javaType(descriptor.substring(close + 1));
             if (result == null || params.size() != args.size()) return null;
             for (int a = 0; a < args.size(); a++)
                 if (!boxes.get(a).isInstance(args.get(a))) return null;

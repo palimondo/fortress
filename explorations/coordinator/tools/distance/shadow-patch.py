@@ -155,10 +155,26 @@ patch("compiler/StaticChecker.java", [
 patch("compiler/phases/CodeGenerationPhase.java", [
 ("            TypeAnalyzer sta = newTypeAnalyzer(new TraitTable(ci, apiEnv));",
  "            try {  // PROBE\n            TypeAnalyzer sta = newTypeAnalyzer(new TraitTable(ci, apiEnv));"),
-("""            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
-            component.accept(c);""",
- """            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv);
-            component.accept(c);
+("""            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
+            boolean done = false;
+            ManglingClassWriter.startComponent(NamingCzar.javaPackageClassForApi(component.getName(), "."));
+            try {
+                component.accept(c);
+                done = true;
+            } finally {
+                ManglingClassWriter.startComponent(null);
+                if (!done) ComponentCode.inTheMaking(component.getName()).delete();
+            }""",
+ """            CodeGen c = new CodeGen(component, sta, pa, lbv, fvt, ci, apiEnv, repository);
+            boolean done = false;
+            ManglingClassWriter.startComponent(NamingCzar.javaPackageClassForApi(component.getName(), "."));
+            try {
+                component.accept(c);
+                done = true;
+            } finally {
+                ManglingClassWriter.startComponent(null);
+                if (!done) ComponentCode.inTheMaking(component.getName()).delete();
+            }
             System.out.println("@@CG COMPONENT-OK\\t" + component.getName());
             } catch (Throwable __t) {   // PROBE: what ended code generation here?
                 System.out.println("@@CG COMPONENT-FAIL\\t" + component.getName()

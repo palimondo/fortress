@@ -10,26 +10,27 @@
  ******************************************************************************/
 package com.sun.fortress.repository;
 
-import com.sun.fortress.compiler.PathTaggedApiName;
+import com.sun.fortress.compiler.TaggedApiName;
 import com.sun.fortress.exceptions.shell.RepositoryError;
 import com.sun.fortress.nodes.CompilationUnit;
 import com.sun.fortress.nodes_util.ASTIO;
 import com.sun.fortress.useful.Fn;
+import com.sun.fortress.useful.WholeFile;
 import edu.rice.cs.plt.tuple.Option;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-public class IOAst implements IO<PathTaggedApiName, CompilationUnit> {
+public class IOAst implements IO<TaggedApiName, CompilationUnit> {
 
-    Fn<PathTaggedApiName, String> toFileName;
+    Fn<TaggedApiName, String> toFileName;
 
-    public IOAst(Fn<PathTaggedApiName, String> toFileName) {
+    public IOAst(Fn<TaggedApiName, String> toFileName) {
         this.toFileName = toFileName;
     }
 
-    public CompilationUnit read(PathTaggedApiName name) throws IOException {
+    public CompilationUnit read(TaggedApiName name) throws IOException {
         String s = toFileName.apply(name);
         File f = new File(s);
         if (!f.exists()) {
@@ -42,16 +43,20 @@ public class IOAst implements IO<PathTaggedApiName, CompilationUnit> {
         return candidate.unwrap();
     }
 
-    public void write(PathTaggedApiName name, CompilationUnit data) throws IOException {
+    public void write(TaggedApiName name, CompilationUnit data) throws IOException {
         String s = toFileName.apply(name);
-        ASTIO.writeJavaAst(data, s);
+        WholeFile out = new WholeFile(new File(s));
+        try {
+            ASTIO.writeJavaAst(data, s, out);
+            out.close();
+        }
+        finally {
+            out.giveUp();
+        }
     }
 
-    public long lastModified(PathTaggedApiName name) {
-        String s = toFileName.apply(name);
-        File f = new File(s);
-        return f.lastModified();
+    public boolean has(TaggedApiName name) {
+        return new File(toFileName.apply(name)).exists();
     }
-
 
 }

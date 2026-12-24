@@ -27,6 +27,7 @@ import edu.rice.cs.plt.tuple.Option;
 
 import com.sun.fortress.nodes.*;
 import com.sun.fortress.interpreter.reader.Lex;
+import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.Pair;
 import com.sun.fortress.useful.Useful;
 
@@ -94,6 +95,19 @@ public class Unprinter extends NodeReflection {
         return l.name(false);
     }
 
+    /* A file of this checkout is written by its place in the checkout, so that a printed tree serves another checkout of the
+     * same content, and names that one's files there.
+     */
+    private static final String TREE = ProjectProperties.FORTRESS_AUTOHOME + "/", IN_TREE = "$TREE/";
+
+    public static String withoutTree(String file) {
+        return file.startsWith(TREE) ? IN_TREE + file.substring(TREE.length()) : file;
+    }
+
+    private static String withTree(String file) {
+        return file.startsWith(IN_TREE) ? TREE + file.substring(IN_TREE.length()) : file;
+    }
+
     /**
      * Reads the location-describing information that follows an at-sign (@)
      * following the class name in an S-expression. The most general location is
@@ -121,7 +135,7 @@ public class Unprinter extends NodeReflection {
         String fname = lastSpan.begin.getFileName();
         String next = l.name(false);
         if (next.startsWith("\"") && next.endsWith("\"")) {
-            fname = deQuote(next).intern();
+            fname = withTree(deQuote(next)).intern();
             next = lexAfter(":");
         }
         int line = Integer.parseInt(next,10);
@@ -135,7 +149,7 @@ public class Unprinter extends NodeReflection {
             next = l.name(false);
             boolean sawFile = false;
             if (next.startsWith("\"") && next.endsWith("\"")) {
-                fname = deQuote(next).intern();
+                fname = withTree(deQuote(next)).intern();
                 next = lexAfter(":");
                 sawFile = true;
             }

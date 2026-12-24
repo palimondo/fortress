@@ -265,28 +265,8 @@ public class NamingCzar {
         return "_" + Integer.toString(s.hashCode()&0x7fffffff,16);
     }
 
-    public static String deCaseName(PathTaggedApiName ptan) {
-        return deCaseName(ptan.name, ptan.source_path);
-    }
-
-    public static String deCaseName(APIName s, String sourcePath) {
-        return s + "-" + Integer.toString(sourcePath.hashCode()&0x7fffffff,16);
-    }
-
-    public static String cachedPathNameForApiAst(String passedPwd, String sourcePath, APIName name) {
-        return ProjectProperties.apiFileName(passedPwd,  deCaseName(name, sourcePath));
-    }
-
-    public static String cachedPathNameForCompAst(String passedPwd, String sourcePath, APIName name) {
-        return ProjectProperties.compFileName(passedPwd,  deCaseName(name, sourcePath));
-    }
-
-    public static String dependenceFileNameForCompAst(APIName name, String sourcePath) {
-        return ProjectProperties.compFileName(ProjectProperties.ANALYZED_CACHE_DEPENDS_DIR, deCaseName(name, sourcePath));
-    }
-
-    public static String dependenceFileNameForApiAst(APIName name, String sourcePath) {
-        return ProjectProperties.apiFileName(ProjectProperties.ANALYZED_CACHE_DEPENDS_DIR, deCaseName(name, sourcePath));
+    public static String deCaseName(TaggedApiName name) {
+        return name.name + "-" + name.tag;
     }
 
     /* Converting names of Fortress entities into Java entities.

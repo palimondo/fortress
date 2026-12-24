@@ -17,5 +17,5 @@ public interface IO<Name, Data> {
 
     public void write(Name name, Data data) throws IOException;
 
-    public long lastModified(Name name);
+    public boolean has(Name name);
 }

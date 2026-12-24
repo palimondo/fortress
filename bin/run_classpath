@@ -13,23 +13,17 @@
 
 # This script takes the Fortress tool classpath, and prepends those entries necessary to run compiled Fortress programs
 
-export FORTRESS_HOME="`${0%run_classpath}fortress_home`"
+# FORTRESS_HOME, SEP, CACHES, the caches folder, and the basic CLASSPATH
+. "${0%run_classpath}fortress_classpath" > /dev/null
 
-if (uname | egrep CYGWIN > /dev/null) ; then
-  SEP=";"
-else
-  SEP=":"
+# The components' code: for the program that the first argument names, if it was linked, the parts that it was linked to;
+# else what the components' names mean now (repository/ComponentCode.java). The parts are the program's while the code
+# among them is the code that its name means: a tool that copies one folder's new files over another's leaves older parts.
+CODE="$CACHES/bytecode_cache/*"
+if [ -n "$1" ] && [ "$CACHES/bytecode_cache/$1.jar" -ef "$CACHES/bytecode_cache/$1.parts/$1.jar" ] ; then
+  CODE="$CACHES/bytecode_cache/$1.parts/*"
 fi
-
-BASIC_CLASS_PATH="`"${FORTRESS_HOME}"/bin/fortress_classpath`"
-# The caches folder: the one that FORTRESS_CACHES names; else, with FORTRESS_LIBRARY=one, where the
-# compiled path reads the one library, default_repository/caches-one, as ProjectProperties.CACHES does.
-if [ "$FORTRESS_LIBRARY" = "one" ] ; then
-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches-one}"
-else
-  CACHES="${FORTRESS_CACHES:-$FORTRESS_HOME/default_repository/caches}"
-fi
-CLASSPATH="$CACHES/bytecode_cache${SEP}$CACHES/bytecode_cache/*${SEP}$CACHES/nativewrapper_cache${SEP}${BASIC_CLASS_PATH}"
+CLASSPATH="$CACHES/bytecode_cache${SEP}$CODE${SEP}$CACHES/nativewrapper_cache${SEP}${CLASSPATH}"
 
 if [ -z "$MORE_PATH" ] ; then
   true

@@ -69,14 +69,6 @@ public class ForeignJava {
             new MapOfMap<APIName, org.objectweb.asm.Type, Long>();
 
     /**
-     * This is an in-memory cache of information read from disk (if any).
-     */
-    Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByAPIOld =
-            new MapOfMap<APIName, org.objectweb.asm.Type, Long>();
-    Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByCompOld =
-            new MapOfMap<APIName, org.objectweb.asm.Type, Long>();
-
-    /**
      * Given a foreign API Name, what other (foreign) APIs does it import?
      */
     MapOfMapOfSet<APIName, Pair<APIName, Option<String>>, Id> generatedImports =
@@ -135,36 +127,6 @@ public class ForeignJava {
         cr.accept(cn, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES | ClassReader.SKIP_CODE);
         return cn;
     }
-
-    static CheapSerializer<Type> typeSerializer = new CheapSerializer<Type>() {
-
-
-        @Override
-        public Type read(InputStream i) throws IOException {
-            return Type.getType(CheapSerializer.STRING.read(i));
-        }
-
-        @Override
-        public void write(OutputStream o, Type data) throws IOException {
-            CheapSerializer.STRING.write(o, data.getDescriptor());
-        }
-
-        byte[] V = {'A', 'S', 'M', '.', 'T', 'Y', 'P', 'E', '_', '1', '.', '0', ' '};
-
-        @Override
-        public void version(OutputStream o) throws IOException {
-            o.write(V);
-        }
-
-        @Override
-        public void version(InputStream o) throws IOException, VersionMismatch {
-            check(o, V);
-        }
-
-    };
-
-    static CheapSerializer<Map<Type, Long>> dependenceSerializer = new CheapSerializer.MAP<Type, Long>(typeSerializer,
-                                                                                                       CheapSerializer.LONG);
 
 //    private static Span span() {
 //        return NodeFactory.internalSpan;
@@ -425,6 +387,7 @@ public class ForeignJava {
                 if (isStatic(access)) {
                     h = h * MagicNumbers.s;
                 }
+                h = MagicNumbers.hashStepLong(h, MagicNumbers.M, m.name.hashCode());
                 Type rt = returnType(m);
                 h = MagicNumbers.hashStepLong(h, MagicNumbers.M, rt.hashCode());
                 Type[] pts = argumentTypes(m);
@@ -632,118 +595,10 @@ public class ForeignJava {
         }
     }
 
-    /**
-     * Node depends on next.  Compares the on-disk record of the dependence
-     * with the current version of the dependence, and return true iff there
-     * is any change or missing data.
-     *
-     * @param node A thing (component or api) importing a Java package.
-     * @param next The api generated for the Java package.
-     * @return
-     */
-    public boolean dependenceChanged(GraphNode node, GraphNode next) {
-        APIName node_name = node.getName();
-        //APIName next_name = next.getName();
-
-        Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByOld =
-                (node instanceof ApiGraphNode) ? classesImportedByAPIOld : classesImportedByCompOld;
-
-        MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew = classImportedByCurrent(node);
-
-        if (!classesImportedByOld.containsKey(node_name)) {
-            // read the data from disk.
-            readDependenceDataForAST(classesImportedByOld, node);
-        }
-
-        Map<Type, Long> oldmap = classesImportedByOld.get(node_name);
-        Map<Type, Long> newmap = classesImportedByNew.get(node_name);
-
-        boolean result; 
-        if (oldmap == null || newmap == null) {
-            result = true;
-        } else {
-            Debug.debug(Debug.Type.REPOSITORY, 1, "dependence changed?, ", oldmap, newmap);
-            result = !oldmap.equals(newmap);
-
-        }
-        
-        // need to implement proper test.
-        return result;
-    }
-
-    public void writeDependenceDataForAST(GraphNode node) {
-        try {
-            if (!hasForeignDependence(node)) return;
-            String s = dependsFileName(node);
-            OutputStream o = new FileOutputStream(s);
-            MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew = classImportedByCurrent(node);
-
-            dependenceSerializer.version(o);
-            dependenceSerializer.write(o, classesImportedByNew.get(node.getName()));
-
-            o.close();
-            
-            // Update local copy, too, in case we are running tests.
-            Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByOld =
-                (node instanceof ApiGraphNode) ? classesImportedByAPIOld : classesImportedByCompOld;
-
-            classesImportedByOld.put(node.getName(), classesImportedByNew.get(node.getName()));
-        }
-        catch (IOException ex) {
-
-        }
-    }
-
-    static private void readDependenceDataForAST(Map<APIName, Map<org.objectweb.asm.Type, Long>> classesImportedByOld,
-                                                 GraphNode node) throws Error {
-        InputStream i;
-        String s = dependsFileName(node);
-        boolean found = false;
-        try {
-            i = new FileInputStream(s);
-            try {
-                dependenceSerializer.version(i);
-                Map<Type, Long> object = dependenceSerializer.read(i);
-
-                classesImportedByOld.put(node.getName(), object);
-            }
-            finally {
-                i.close();
-            }
-            found = true;
-        }
-        catch (FileNotFoundException e) {
-            // TODO Auto-generated catch block
-        }
-        catch (IOException e) {
-            e.printStackTrace();
-        }
-        catch (VersionMismatch e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        if (!found) classesImportedByOld.put(node.getName(), Collections.<Type, Long>emptyMap());
-
-    }
-
-    boolean hasForeignDependence(GraphNode node) {
-        MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew = classImportedByCurrent(node);
-
-        return classesImportedByNew.containsKey(node.getName());
-    }
-
-    private MapOfMap<APIName, org.objectweb.asm.Type, Long> classImportedByCurrent(GraphNode node) {
-        MapOfMap<APIName, org.objectweb.asm.Type, Long> classesImportedByNew =
-                (node instanceof ApiGraphNode) ? classesImportedByAPI : classesImportedByComp;
-        return classesImportedByNew;
-    }
-
-    static private String dependsFileName(GraphNode node) {
-        if (node instanceof ApiGraphNode) {
-            return NamingCzar.dependenceFileNameForApiAst(node.getName(), node.getSourcePath());
-        } else {
-            return NamingCzar.dependenceFileNameForCompAst(node.getName(), node.getSourcePath());
-        }
+    /** The Java classes that this thing (component or api) imports, each with its hash as it was imported. */
+    Map<Type, Long> classesImportedBy(GraphNode node) {
+        Map<Type, Long> classes = (node instanceof ApiGraphNode ? classesImportedByAPI : classesImportedByComp).get(node.getName());
+        return classes == null ? Collections.<Type, Long>emptyMap() : classes;
     }
 
     public boolean foreignApiNeedingCompilation(APIName name) {

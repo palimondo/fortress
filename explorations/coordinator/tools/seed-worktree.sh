@@ -2,8 +2,7 @@
 # seed-worktree.sh <base-worktree> <new-worktree> <branch> [<start-point>]
 #
 # Makes a worktree that is ready to compile and run Fortress without building anything, by copying the
-# build and the caches of a baseline worktree that has been built once, and translating the parts of the
-# caches that are keyed by the source tree's absolute path (explorations/coordinator/build-cache-exploration.md).
+# build and the caches of a baseline worktree that has been built once.
 #
 #   <base-worktree>  a clean worktree of this repository at some commit B, on which `ant compileAll` and the
 #                    library-order recompile (explorations/repo-internals.md, "Compile order matters") have
@@ -17,20 +16,16 @@
 # What it does, in order: adds the worktree; copies ProjectFortress/build, ProjectFortress/.dependencies
 # and default_repository/caches from the base, and ProjectFortress/build-one and default_repository/caches-one
 # where the base has them, since the implementation's stamp covers build-one, and a build that finds it
-# missing rebuilds the Scala and empties both caches (FACTS.md, F-404); renames every file of the AST caches (analyzed_cache,
-# interpreter_cache, interpreter_parsed_cache) to the hash of its source's new path (NamingCzar.deCaseName,
-# compiler/NamingCzar.java:244-245; GraphNode.java:33 hashes the canonical path) and rewrites the base path
-# inside it; rewrites the base path in the bytecode-cache jars' SourceFile attributes (debug information
-# only: jars copied unchanged also run, but their stack traces would name the base's files); and makes the
-# new worktree the base's replica in its file dates too. The copies keep the base's dates (cp -a), every
+# missing rebuilds the Scala and empties both caches (FACTS.md, F-404); and makes the new worktree the base's
+# replica in its file dates too. The caches need no change: an entry is named by the content of what it was made
+# from, and a tree names a file of its checkout by its place in it (repository/Fingerprint.java,
+# nodes_util/Unprinter.java). The copies keep the base's dates (cp -a), every
 # tracked file whose content is the base's takes the base file's date, and every tracked file that differs
-# from B, committed or not, is stamped later than everything copied. Dates decide three things. The
-# repository uses a cached entry only when it is not older than its source (repository/GraphRepository.java:244,
-# :283; a changed api also makes everything that imports it stale, :600-620). Ant regenerates the AST
+# from B, committed or not, is stamped later than everything copied. Dates decide two things. Ant regenerates the AST
 # nodes, the parsers and Operators.java when an input is newer than the generated file (build.xml:371-384,
 # :450-467, :1335-1400); the checkout's own dates make it regenerate them, and javac then recompiles 1,077
-# files. And javac recompiles a source newer than its class (build-cache-exploration.md, section 6). So the
-# next `fortress compile` of a differing library source rebuilds it, and a worktree whose ProjectFortress/src
+# files. And javac recompiles a source newer than its class (build-cache-exploration.md, section 6). So a
+# worktree whose ProjectFortress/src
 # differs from B is seeded with a warning: the copied build is B's, so the worker runs ant compileAll, which
 # recompiles the differing sources (and deletes the caches, build.xml:715 and :356), and the library-order
 # recompile before its first compiled run. The base's own dates must be a build's: a base built in place by
@@ -108,79 +103,9 @@ for d in "$BASE"/default_repository/caches/* "$BASE"/default_repository/caches-o
 done
 step "copy default_repository/caches"
 
-# Translate: the AST caches' names and texts, and the jars' class constants.
-python3 - "$BASE" "$NEW" "$C" "$C1" <<'PY'
-import os, sys, re, struct, zipfile, shutil
-base, new, cache_dirs = sys.argv[1], sys.argv[2], [c for c in sys.argv[3:] if os.path.isdir(c)]
-def jhash(s):                      # java.lang.String.hashCode() & 0x7fffffff, as NamingCzar.deCaseName uses it
-    u = s.encode('utf-16-be'); h = 0
-    for j in range(0, len(u), 2):           # over UTF-16 code units, as Java counts them
-        h = (31 * h + (u[j] << 8 | u[j+1])) & 0xffffffff
-    return h & 0x7fffffff
-# old hash -> new hash, for every Fortress source under the base (GraphNode.java:33 hashes the canonical path)
-remap = {}
-for root, dirs, files in os.walk(base):
-    dirs[:] = [d for d in dirs if d not in ('.git', 'tmp', 'build', 'default_repository')]
-    for f in files:
-        if f.endswith(('.fss', '.fsi')):
-            p = os.path.join(root, f)
-            remap['%x' % jhash(p)] = '%x' % jhash(new + p[len(base):])
-# the path is in every span (@"<path>":l:c) and in generated names (*underscore_<path>:l:c)
-old_q, new_q = (base + '/').encode(), (new + '/').encode()
-renamed = rewritten = kept = 0
-# analyzed_cache, interpreter_cache and interpreter_parsed_cache name and fill their files the same way
-for root, dirs, files in (w for caches in cache_dirs for w in os.walk(caches)):
-    dirs[:] = [d for d in dirs if d not in ('bytecode_cache', 'nativewrapper_cache')]
-    for f in files:
-        if not f.endswith(('.tfi', '.tfs')): continue
-        m = re.match(r'^(.*)-([0-9a-f]+)(\.tf[is])$', f)
-        p = os.path.join(root, f)
-        data = open(p, 'rb').read()
-        if old_q in data:
-            open(p, 'wb').write(data.replace(old_q, new_q)); rewritten += 1
-        if m and m.group(2) in remap:
-            os.rename(p, os.path.join(root, m.group(1) + '-' + remap[m.group(2)] + m.group(3))); renamed += 1
-        else:
-            kept += 1
-# Jars: every CONSTANT_Utf8 holding the base path, the SourceFile attribute among them, gets the new path.
-# Constants are reached by index, never by byte offset, so changing a constant's length is safe.
-old_p, new_p = (base + '/').encode(), (new + '/').encode()
-def fix_class(b):
-    n = struct.unpack('>H', b[8:10])[0]
-    out = [b[:10]]; i = 10; k = 1; changed = 0
-    while k < n:
-        tag = b[i]
-        if tag == 1:
-            ln = struct.unpack('>H', b[i+1:i+3])[0]; s = b[i+3:i+3+ln]
-            if old_p in s:
-                s = s.replace(old_p, new_p); changed += 1
-            out.append(bytes([1]) + struct.pack('>H', len(s)) + s); i += 3 + ln; k += 1
-            continue
-        size = {3: 4, 4: 4, 5: 8, 6: 8, 7: 2, 8: 2, 16: 2, 19: 2, 20: 2, 9: 4, 10: 4, 11: 4, 12: 4,
-                15: 3, 17: 4, 18: 4}[tag]
-        out.append(b[i:i+1+size]); i += 1 + size; k += 2 if tag in (5, 6) else 1
-    out.append(b[i:])
-    return b''.join(out), changed
-consts = 0
-for bc, f in [(bc, f) for bc in (os.path.join(c, 'bytecode_cache') for c in cache_dirs) if os.path.isdir(bc) for f in sorted(os.listdir(bc))]:
-    if not f.endswith('.jar'): continue
-    p = os.path.join(bc, f); tmp = p + '.seed'
-    with zipfile.ZipFile(p) as zin, zipfile.ZipFile(tmp, 'w') as zout:
-        for info in zin.infolist():
-            data = zin.read(info)
-            if info.filename.endswith('.class') and old_p in data:
-                data, c = fix_class(data); consts += c
-            zout.writestr(info, data)
-    shutil.copystat(p, tmp); os.replace(tmp, p)
-print('ast caches: %d renamed, %d kept, %d rewritten; jars: %d constants rewritten' % (renamed, kept, rewritten, consts))
-PY
-step "translate paths"
-
 # Dates: the base's for every tracked file whose content is the base's, as the copies above kept the base's
-# for the build and the caches (and the translation's rewrites are newer still), so every date comparison
-# comes out as it does in the base. Every tracked file that differs from B, committed or not, and every file
-# the base itself has changed, is stamped two seconds after all of it: Java's lastModified counts
-# milliseconds, and a cached entry not older than its source counts as current.
+# for the build, so every date comparison comes out as it does in the base. Every tracked file that differs from B, committed or not, and every file
+# the base itself has changed, is stamped two seconds after all of it.
 python3 - "$BASE" "$NEW" "$B" <<'PY'
 import os, sys, subprocess, time
 base, new, b = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -205,7 +130,7 @@ PY
 git -C "$NEW" update-index -q --refresh || true     # record the new dates, so the first git status is quick
 CHANGED_LIB=$(git -C "$NEW" diff --name-only --diff-filter=d "$B" -- Library ProjectFortress/LibraryBuiltin | grep '\.fs[si]$' || true)
 if [ -n "$CHANGED_LIB" ]; then
-    echo "library sources newer than the base's cache (recompile them, and the library order after them):"
+    echo "library sources that differ from the base's, so the caches hold no code of theirs (compile them, or link your program):"
     echo "$CHANGED_LIB" | sed 's/^/    /'
 fi
 CHANGED_SRC=$(git -C "$NEW" diff --name-only "$B" -- ProjectFortress/src ProjectFortress/astgen build.xml | head -5)

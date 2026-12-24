@@ -149,6 +149,8 @@ object Formula{
   def openedSizeName(where: String): String = where + openedSizeMark + openedSizes.incrementAndGet
   // How many sizes have been opened so far: a computation that opens one is not repeated by a memo.
   def openedSizeCount: Int = openedSizes.get
+  // KindEnv.startOpened and giveBackOpened alone, with the bounds of the names.
+  private[typechecker] def countOpenedSizesFrom(count: Int): Unit = openedSizes.set(count)
   def isOpenedSize(e: IntExpr): Boolean = e match {
     case r: IntRef => r.getName.getText.contains(openedSizeMark)
     case _ => false

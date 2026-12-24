@@ -66,14 +66,17 @@
 #   #shadow     whether the instrumented copy still matches the tracked StaticChecker
 # test_run.py beside this script tests these readings on canned run outputs.
 #
-# The scratch folder keeps its caches from one run to the next, and nobody empties it: the compiler says which of its
-# entries still hold and checks the rest (POSITIONS.md, P-211). An api that it did not check again keeps its row of the
-# run before, in <scratch-dir>/table.txt. If nothing was checked, that table stands, but only if the same build of the
-# compiler made it: where another build did and the compiler checked nothing, its caches gave a stale answer. Then there is
-# no table, and this exits 1. The out file is removed first, so that no table of an earlier run stands for this one's.
+# The scratch folder keeps its caches from one run to the next, and nobody empties it: the compiler finds there what it
+# made of these very sources, and checks the rest (POSITIONS.md, P-211). Only a check without an error leaves an entry
+# (repository/GraphRepository.java, keep), so an api of the last table that was found and not checked has 0 errors now,
+# whatever it had in that table: a text that comes back is found again, and the table is the one between's. If the target
+# was found, nothing was checked but the api of the Java helpers, which has no entry and is made in each run: the count is
+# 0, and the crash line is that of the last table with a count of 0, clean.txt beside it. If then no entry of the target
+# names this build of the compiler (repository/Fingerprint.java), the caches gave a stale answer: there is no table, and
+# this exits 1. The out file is removed first, so that no table of an earlier run stands for this one's.
 set -u
 
-STOCK_SHA=db4c3a3b3ef728c4e49108afaf91eecb854b5967906e968bf9a8d7a2ca275b82   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-09
+STOCK_SHA=c4f136c1d02310584355dee58daacd2d867df1c944af84eb297d2f1e8ce8e074   # ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java, 2026-12-23
 
 OUT=${1:-}
 if [ -z "$OUT" ] ; then echo "usage: $0 <out-file> [scratch-dir]" >&2 ; exit 1 ; fi
@@ -111,15 +114,16 @@ if [ "$RC" = 0 ] && grep -q '^@@PROBE checkComponent ' "$SCRATCH/run.txt" && gre
    && ! grep -q 'has [0-9]* errors\?\.$' "$SCRATCH/run.txt" ; then
     CLEAN=yes
 fi
-# Nothing checked: the run ended well, and the checker was not called.
-if [ "$RC" = 0 ] && grep -q '^### rc=0$' "$SCRATCH/run.txt" && ! grep -q '^@@PROBE check' "$SCRATCH/run.txt" && [ -f "$SCRATCH/table.txt" ] ; then
-    if [ "$STAMP" = "$(cat "$SCRATCH/table.stamp" 2>/dev/null)" ] ; then
-        cp "$SCRATCH/table.txt" "$OUT" ; cat "$OUT"
-        echo "# checker-count: every entry of $SCRATCH/caches still holds, so the table of the run that checked them stands"
-        exit 0
+# The target found: the run ended well, and the checker was not called for it.
+FOUND=
+if [ -z "$CLEAN" ] && [ "$RC" = 0 ] && grep -q '^### rc=0$' "$SCRATCH/run.txt" && ! grep -q 'has [0-9]* errors\?\.$' "$SCRATCH/run.txt" \
+   && ! grep -q '^@@PROBE checkComponent ' "$SCRATCH/run.txt" && [ -f "$SCRATCH/table.txt" ] ; then
+    if [ "$STAMP" != "$(cat "$SCRATCH/table.stamp" 2>/dev/null)" ] \
+       && ! grep -qsxF "compiler $STAMP" "$SCRATCH"/caches/analyzed_cache/FortressLibrary-*.fingerprint ; then
+        echo "checker-count: another build of the compiler made the entries of $SCRATCH/caches, and it did not check $TARGET again: a stale answer" >&2
+        exit 1
     fi
-    echo "checker-count: another build of the compiler made the entries of $SCRATCH/caches, and it checked none of them again: a stale answer" >&2
-    exit 1
+    CLEAN=yes FOUND=yes
 fi
 if [ -z "$CLEAN" ] && ! grep -q 'has [0-9]* errors\?\.$' "$SCRATCH/run.txt" ; then
     echo "checker-count: the run printed no error total (rc=$RC); see $SCRATCH/run.txt" >&2
@@ -137,14 +141,16 @@ fi
 APIS_CHECKED=$(grep -c '^@@PROBE checkApi .* -> errors=' "$SCRATCH/run.txt")
 API_ERRORS=$(sed -n 's/^@@PROBE checkApi .* -> errors=\([0-9]*\)$/\1/p' "$SCRATCH/run.txt" | awk '{ n += $1 } END { print n + 0 }')
 STOPPED=
-if [ "$API_ERRORS" = 0 ] && ! grep -q '^@@PROBE checkComponent ' "$SCRATCH/run.txt" ; then
+if [ -z "$CLEAN" ] && [ "$API_ERRORS" = 0 ] && ! grep -q '^@@PROBE checkComponent ' "$SCRATCH/run.txt" ; then
     AT=$(grep -oE '^/[^ ]+:[0-9]+:' "$SCRATCH/run.txt" | sed -E "s#^$FH/##; s#:[0-9].*##" | sort -u | paste -sd, - | sed 's/,/, /g')
     STOPPED="$TARGET stopped with errors that the checker did not report, from a phase before it such as parse, so the run measured no total: \"$(grep -E '^File .* has [0-9]+ errors?\.$' "$SCRATCH/run.txt" | tail -1)\", at ${AT:-no location}; the checker checked $APIS_CHECKED apis$( [ "$APIS_CHECKED" = 0 ] || echo ', with no error,') and no component"
 fi
 {
     printf '#api\terrors\n'
     { grep '^@@PROBE checkApi .* -> errors=' "$SCRATCH/run.txt" | sed -E 's/^@@PROBE checkApi ([^ ]+) -> errors=([0-9]+)$/\1\t\2/'
-      [ ! -f "$SCRATCH/table.txt" ] || grep -v '^#' "$SCRATCH/table.txt" ; } | awk -F'\t' '!seen[$1]++' | sort -u
+      # what was found and not checked; a run that stopped before the checker says nothing of it, and shows the last row
+      [ ! -f "$SCRATCH/table.txt" ] || grep -v '^#' "$SCRATCH/table.txt" | if [ -n "$STOPPED" ] ; then cat ; else sed 's/\t.*/\t0/' ; fi ; } \
+        | awk -F'\t' '!seen[$1]++' | sort -u
     if [ -n "$CLEAN" ] ; then
         printf '#total\t0\n#locations\t0\n'
     elif [ -z "$STOPPED" ] ; then
@@ -157,7 +163,8 @@ fi
     site=$(grep -m1 -A6 '^@@PROBE OverloadingChecker CRASHED on ' "$SCRATCH/run.txt" \
            | grep -oE '\([A-Za-z0-9_$]+\.(scala|java):[0-9]+\)' | grep -v '(NI\.java:' \
            | head -1 | tr -d '()')      # the first frame that is not the nyi helper itself
-    printf '#crash\t%s\n' "${crash:-none}${site:+ at $site}"
+    if [ -n "$FOUND" ] ; then grep '^#crash' "$SCRATCH/clean.txt" 2>/dev/null || grep '^#crash' "$SCRATCH/table.txt"
+    else printf '#crash\t%s\n' "${crash:-none}${site:+ at $site}" ; fi
     printf '#cache\toverloading memo %s (-Dfortress.analyzer.overload.cache=%s)\n' \
            "$( [ "$OVERLOAD_CACHE" = false ] && echo off || echo on )" "$OVERLOAD_CACHE"
     if [ "$(sha256sum < "$STOCK" | cut -d' ' -f1)" = "$STOCK_SHA" ] ; then
@@ -168,6 +175,8 @@ fi
 } > "$OUT"
 
 [ -n "$STOPPED" ] || { cp "$OUT" "$SCRATCH/table.txt" ; echo "$STAMP" > "$SCRATCH/table.stamp" ; }
+[ -z "$CLEAN" ] || cp "$OUT" "$SCRATCH/clean.txt"
 cat "$OUT"
+[ -z "$FOUND" ] || echo "# checker-count: $TARGET was not checked again: $SCRATCH/caches holds what this compiler made of these sources"
 echo "# checker-count: full output $SCRATCH/run.txt, rc=$RC"
 [ -z "$STOPPED" ]

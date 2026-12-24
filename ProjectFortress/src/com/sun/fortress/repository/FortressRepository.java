@@ -18,6 +18,7 @@ import com.sun.fortress.nodes.APIName;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -77,22 +78,27 @@ public interface FortressRepository {
     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException, StaticError;
 
     /**
-     * Return the last modification date of an api.
-     */
-    public long getModifiedDateForApi(APIName name) throws FileNotFoundException;
-
-    /**
-     * Return the last modification date of a component.
-     */
-    public long getModifiedDateForComponent(APIName name) throws FileNotFoundException;
-
-    /**
      * True if this API has a foreign implementation.
      *
      * @param name
      * @return
      */
     public boolean isForeign(APIName name);
+
+    /**
+     * Keep the facts that this component publishes, once it has passed its
+     * check and before its code is made.
+     */
+    public void publish(APIName component, ComponentFacts facts);
+
+    /**
+     * What the component that implements this api for the reader publishes
+     * under this key; empty for nothing. The one road to another component's
+     * facts: it makes them, by a check of that component, where the store has
+     * none of the sources as they stand, and it keeps the question, whose
+     * answer is in the name of the reader's class files.
+     */
+    public List<String> facts(APIName reader, APIName api, String key);
 
     /**
      * Debugging methods.

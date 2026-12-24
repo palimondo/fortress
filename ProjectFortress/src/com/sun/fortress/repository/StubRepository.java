@@ -16,6 +16,7 @@ import com.sun.fortress.nodes.APIName;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 abstract public class StubRepository implements FortressRepository {
@@ -79,19 +80,19 @@ abstract public class StubRepository implements FortressRepository {
         throw new FileNotFoundException("No such component");
     }
 
-    public long getModifiedDateForApi(APIName name) throws FileNotFoundException {
-        throw new FileNotFoundException();
-    }
-
-    public long getModifiedDateForComponent(APIName name) throws FileNotFoundException {
-        throw new FileNotFoundException();
-    }
-
     public ComponentIndex getLinkedComponent(APIName name) throws FileNotFoundException, IOException {
         throw new FileNotFoundException();
     }
 
     public void clear() {
+    }
+
+    public void publish(APIName component, ComponentFacts facts) {
+        throw new UnsupportedOperationException();
+    }
+
+    public List<String> facts(APIName reader, APIName api, String key) {
+        throw new UnsupportedOperationException();
     }
 
 }

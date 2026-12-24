@@ -285,7 +285,7 @@ public class ProjectProperties {
      * where the property fortress.library or else the environment variable FORTRESS_LIBRARY
      * is "one"; else the compiler's prelude.  Read once, when this class loads.
      * WellKnownNames.compiledPathUsesOneLibrary gives it to the compiler, CACHES follows it,
-     * and bin/fortress_classpath and bin/run_classpath read the same environment variable.
+     * and bin/fortress_classpath takes both by the same rule.
      */
     public static final boolean compiledPathUsesOneLibrary =
         "one".equals(System.getProperty("fortress.library", System.getenv("FORTRESS_LIBRARY")));
@@ -301,13 +301,26 @@ public class ProjectProperties {
         ? get("${REPOSITORY}/caches-one")
         : get("fortress.caches", "${REPOSITORY}/caches");
 
+    /**
+     * The implementation that this JVM runs, by the stamp that the build leaves beside its classes.  Where there is
+     * none, a name that no other JVM has.
+     */
+    public static final String IMPLEMENTATION_STAMP = implementationStamp();
+
+    private static String implementationStamp() {
+        try {
+            return java.nio.file.Files.readString(java.nio.file.Path.of(BASEDIR + "build/implementation.stamp")).trim();
+        }
+        catch (IOException ex) {
+            return "unstamped " + ProcessHandle.current().pid() + " " + System.nanoTime();
+        }
+    }
+
     public static final String INTERPRETER_CACHE_DIR = get("fortress.interpreter.cache", "${CACHES}/interpreter_cache");
     public static final String INTERPRETER_PARSED_CACHE_DIR = get("fortress.interpreter.parsed.cache",
                                                                   "${CACHES}/interpreter_parsed_cache");
     public static final String PRESYNTAX_CACHE_DIR = get("fortress.presyntax.cache", "${CACHES}/presyntax_cache");
     public static final String ANALYZED_CACHE_DIR = get("fortress.analyzed.cache", "${CACHES}/analyzed_cache");
-    public static final String ANALYZED_CACHE_DEPENDS_DIR = get("fortress.analyzed.cache.depends",
-                                                                "${CACHES}/analyzed_cache/depends");
     public static final String SYNTAX_CACHE_DIR = get("fortress.syntax.cache", "${CACHES}/syntax_cache");
     public static final String ENVIRONMENT_CACHE_DIR = get("fortress.environment.cache", "${CACHES}/environment_cache");
     public static final String BYTECODE_CACHE_DIR = get("fortress.bytecode.cache", "${CACHES}/bytecode_cache");
@@ -325,7 +338,6 @@ public class ProjectProperties {
         Useful.ensureDirectoryExists(INTERPRETER_CACHE_DIR);
         Useful.ensureDirectoryExists(INTERPRETER_PARSED_CACHE_DIR);
         Useful.ensureDirectoryExists(ANALYZED_CACHE_DIR);
-        Useful.ensureDirectoryExists(ANALYZED_CACHE_DEPENDS_DIR);
         Useful.ensureDirectoryExists(SYNTAX_CACHE_DIR);
         Useful.ensureDirectoryExists(ENVIRONMENT_CACHE_DIR);
         Useful.ensureDirectoryExists(BYTECODE_CACHE_DIR);

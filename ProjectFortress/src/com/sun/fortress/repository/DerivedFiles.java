@@ -11,57 +11,63 @@
 
 package com.sun.fortress.repository;
 
-import com.sun.fortress.compiler.PathTaggedApiName;
+import com.sun.fortress.compiler.TaggedApiName;
 import com.sun.fortress.exceptions.InterpreterBug;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * A memory in front of the disk, for things that are made from sources.
+ */
 public class DerivedFiles<T> {
-    protected final Map<PathTaggedApiName, T> cached = new HashMap<PathTaggedApiName, T>();
+    protected final Map<TaggedApiName, T> cached = new HashMap<TaggedApiName, T>();
 
-    protected final IO<PathTaggedApiName, T> ioForPathTaggedApiNames;
+    protected final IO<TaggedApiName, T> ioForTaggedApiNames;
 
-    public DerivedFiles(IO<PathTaggedApiName, T> io) {
-        this.ioForPathTaggedApiNames = io;
+    public DerivedFiles(IO<TaggedApiName, T> io) {
+        this.ioForTaggedApiNames = io;
     }
 
-    public T get(PathTaggedApiName name, long mustBeNewerThan) {
+    /** What the name stands for, or null where there is none.  Its name says what it was made from, so it is never too old. */
+    public T get(TaggedApiName name) {
         T x = cached.get(name);
-        if (x == null) {
+        if (x == null && ioForTaggedApiNames.has(name)) {
             try {
-                long lastModified = ioForPathTaggedApiNames.lastModified(name);
-                if (lastModified < mustBeNewerThan) return null;
-                x = ioForPathTaggedApiNames.read(name);
+                x = ioForTaggedApiNames.read(name);
                 cached.put(name, x);
             }
             catch (IOException e) {
                 /*
-                 * This will probably never hit, because of the lastModified
-                 * check above.
-                 *
-                 * It DOES hit, if a compilation is interrupted.
+                 * A file is written whole or not at all, so this hits only
+                 * where one was damaged afterwards.  It is made again.
                  */
-
+                return null;
+            }
+            catch (RuntimeException e) {
                 return null;
             }
         }
         return x;
     }
 
-    public void put(PathTaggedApiName name, T x) {
+    public void put(TaggedApiName name, T x) {
         cached.put(name, x);
         try {
-            ioForPathTaggedApiNames.write(name, x);
+            ioForTaggedApiNames.write(name, x);
         }
         catch (IOException e) {
             InterpreterBug.bug("Failed to write " + name);
         }
     }
 
-    public void forget(PathTaggedApiName name) {
+    public void forget(TaggedApiName name) {
         cached.remove(name);
+    }
+
+    public void clear() {
+        cached.clear();
     }
 
 }

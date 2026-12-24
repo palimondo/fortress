@@ -403,9 +403,12 @@ testOtherCompiler, testCruiseControl
        The caches (${cache0}, ${cache1}, ${cacheOne}, and the private ones the tests use)
        hold what the implementation made from Fortress code: parsed and
        analysed ASTs, walk's rewritten ASTs and environments, compiled jars,
-       native wrappers.  Fortress checks an entry against its Fortress sources,
-       by date, and never against the implementation, so the build decides
-       whether the caches still belong to the implementation:
+       native wrappers.  An entry's name holds the hash of what it was made
+       from, the implementation too (repository/Fingerprint.java), so an
+       analysis or a compile finds none of another one.  But fortress run takes
+       what the components' names mean, and a program that is run and not
+       compiled again would meet a library of another implementation, so the
+       build decides whether the caches still belong to the implementation:
 
        - ${build}/implementation.stamp is a SHA-1 over the implementation as it
          runs: every file of ${build}, ${buildOne}, ${PF}/third_party and bin, and

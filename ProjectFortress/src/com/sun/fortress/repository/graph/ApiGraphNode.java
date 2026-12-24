@@ -22,8 +22,8 @@ public class ApiGraphNode extends GraphNode {
     private Option<ApiIndex> api;
     private final String k;
 
-    public ApiGraphNode(APIName name, String canonicalSourceName, long sourceDate) {
-        super(name, canonicalSourceName, sourceDate);
+    public ApiGraphNode(APIName name, String canonicalSourceName) {
+        super(name, canonicalSourceName);
         k = key(name);
         this.api = Option.none();
     }
@@ -50,9 +50,8 @@ public class ApiGraphNode extends GraphNode {
         return this.api;
     }
 
-    public void setApi(ApiIndex api, long cacheDate) {
+    public void setApi(ApiIndex api) {
         this.api = Option.wrap(api);
-        //this.cacheDate = cacheDate;
     }
 
     public String toString() {
