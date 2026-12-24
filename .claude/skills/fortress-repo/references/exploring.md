@@ -47,11 +47,10 @@ When your report describes the team's sources on a question, say which of them i
    1. Write the row in a file, in the form that `records.md` gives for a new row.
    2. Run `python3 explorations/coordinator/tools/ledger.py check --rows FILE`. It counts the `?` in the number cell as a broken rule. Correct the row until the check names no other rule.
    3. Copy the row into your report.
-9. If the question touches a passage of the specification, do as `specification.md`, "When the text and an implementation disagree", says.
-10. If the choice is yours, make it. Report it as a decision.
-11. If the choice is the curator's, report it as a decision not taken. Give these:
+9. If the choice is yours, make it. Report it as a decision.
+10. If the choice is the curator's, report it as a decision not taken. Give these:
     - the question;
     - each source, and its date ("Weighing the sources" says what else to note);
     - each possible solution, and what it changes;
     - which solution keeps the current behaviour.
-12. If you cannot get some evidence in your task, say in your report what is missing and how to get it.
+11. If you cannot get some evidence in your task, say in your report what is missing and how to get it.
