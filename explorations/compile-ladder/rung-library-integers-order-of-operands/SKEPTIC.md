@@ -18,7 +18,7 @@ The programs are in `programs/`. Each ran under walk and compiled against the on
 | `BesideAnyIntegral` | a value typed `AnyIntegral` or by a parameter under `Integral`, beside 7 | finding 1 |
 | `DivCmpEdges` | `DIVREM`, `DIVMOD`, `DIVIDES` at seven pairs of widths, zero divisors, `ZZ8`'s least value over -1, both in generic code; every operator of an integer and a `QQ`; `CMP` at 0/0 and the infinities | right, and the same on both paths |
 | `EqAnyShapes` | `=` at `Any` and at a type parameter on pairs, triples, characters, `Just`, large negative integers | finding 4 |
-| `ExactFloats` | `x = q` for 180 floats from 1e-119 to 1e68, `q` computed another way, and the floats next to each | 180 right on both paths |
+| `ExactFloats` | `x = q` for 180 floats between 1e-116 and 1e67 in magnitude, `q` computed another way, and the floats next to each | 180 right on both paths |
 
 Also: a program's own number type with a `where` clause on its numeral coercion, one with an inherited coercion, a coercion that prints (one value a place, on both paths), tuples in tuples, joins of numerals in an `if`, objects, functions and `()` at `=`. All agree.
 
