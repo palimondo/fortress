@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "678164367cf2"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T16:00Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "1d6138b48a7c"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T16:02Z"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "da78ca1f-27c5", "timestamp": "2026-12-24T15:24:41.895Z", "file": null, "how": "program"}
 {"id": "f7f68d4c-588d", "timestamp": "2026-12-24T15:24:42.134Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "loaded"}
@@ -89,3 +89,17 @@
 {"id": "19798f77-7183", "timestamp": "2026-12-24T15:59:31.040Z", "file": "ProjectFortress/compiler_tests/XXXNumeralTupleUnlikeDefaults.fss", "tree": "fortress-plan45", "how": "read", "part": "part"}
 {"id": "19798f77-7183", "timestamp": "2026-12-24T15:59:31.040Z", "file": "Specification/basic/expressions/aggregate.tex", "version": "16a51611c111", "how": "searched", "part": "144-144", "words": "NumeralTupleUnlikeDefaults"}
 {"id": "4d108470-2a63", "timestamp": "2026-12-24T15:59:32.961Z", "file": "explorations/coordinator/evidence/climb-batch-45-fable-review.md", "tree": "fortress-plan45", "how": "read", "part": "part, filtered"}
+{"id": "08b8867d-c1d1", "timestamp": "2026-12-24T16:00:56.797Z", "file": "explorations/coordinator/tools/record-landing/README.md", "version": "29d6b11db986", "how": "read", "part": "part"}
+{"id": "3c14de76-1d3b", "timestamp": "2026-12-24T16:01:03.767Z", "file": "explorations/reviews/batch-44b-review.md", "version": "558a2d81b044", "how": "searched", "part": "160-172", "words": "one landing\\|owed for three\\|record landing"}
+{"id": "3c14de76-1d3b", "timestamp": "2026-12-24T16:01:03.767Z", "file": "explorations/coordinator/tools/record-landing/evidence.py", "version": "962a1e2613ce", "how": "read", "part": "1-60, filtered"}
+{"id": "fb1ab8ed-251d", "timestamp": "2026-12-24T16:01:11.081Z", "file": "explorations/compile-ladder/climb-batch-43/RECORD.md", "version": "1679345bca8c", "how": "searched", "part": "183-183 187-187, filtered", "words": "base[^a-z].{0,40}[0-9a-f]{9,40}"}
+{"id": "fb1ab8ed-251d", "timestamp": "2026-12-24T16:01:11.081Z", "file": "explorations/coordinator/process-engineering/record-growth/rungs.csv", "version": "b501a879d226", "how": "read", "part": "last 3, filtered"}
+{"id": "fb1ab8ed-251d", "timestamp": "2026-12-24T16:01:11.081Z", "file": "explorations/compile-ladder/climb-batch-43/RECORD.md", "version": "1679345bca8c", "how": "searched", "part": "183-183 187-187, filtered", "words": "RECORD\\|batch-.*review"}
+{"id": "fb1ab8ed-251d", "timestamp": "2026-12-24T16:01:11.081Z", "file": "explorations/coordinator/tools/record-landing/evidence.py", "version": "962a1e2613ce", "how": "searched", "part": "75-76 99-99 780-781 788-788", "words": "RECORD\\|batch-.*review"}
+{"id": "fb1ab8ed-251d", "timestamp": "2026-12-24T16:01:11.081Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/launch.txt", "how": "read"}
+{"id": "9fa9ff1a-fa56", "timestamp": "2026-12-24T16:01:16.822Z", "file": null, "how": "program"}
+{"id": "aef3feec-cd9d", "timestamp": "2026-12-24T16:01:22.209Z", "file": "explorations/compile-ladder/climb-batch-43/RECORD.md", "version": "1679345bca8c", "how": "searched", "part": "152-152 216-216 270-270", "words": "^## "}
+{"id": "aef3feec-cd9d", "timestamp": "2026-12-24T16:01:22.209Z", "file": "explorations/compile-ladder/climb-batch-44/RECORD.md", "version": "c177b2b734e5", "how": "searched", "part": "94-94 205-205 236-236", "words": "^## "}
+{"id": "aef3feec-cd9d", "timestamp": "2026-12-24T16:01:22.209Z", "file": null, "how": "program"}
+{"id": "08a76482-741f", "timestamp": "2026-12-24T16:01:31.521Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/notes.md", "how": "read", "part": "last 40"}
+{"id": "08a76482-741f", "timestamp": "2026-12-24T16:01:31.521Z", "file": null, "how": "program"}
