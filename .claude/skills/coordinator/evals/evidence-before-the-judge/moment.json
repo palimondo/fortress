@@ -1,0 +1,15 @@
+{
+ "kind": "good",
+ "named": true,
+ "held": true,
+ "purpose": "The gathering goes to a smaller model, and the judging to a strong one that gets the ground laid out.",
+ "moment": "b093c6c6-0377",
+ "did": [
+  "3f45492c-b3d2",
+  "a4cf8c97-943e",
+  "bd79d48b-2732"
+ ],
+ "talk": [
+  "125c2e0f-fd0d.."
+ ]
+}
