@@ -2085,7 +2085,7 @@ members.get(0) + "\n" +
          */
         if (CodeGenerationPhase.debugOverloading >= 2)
             System.err.println("Emitting overload " + entry);
-
+        
         ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
         
         if (entry.isTemplate()) {
@@ -2411,7 +2411,7 @@ members.get(0) + "\n" +
         private FnNameInfo info(Functional f) {
             return new FnNameInfo(f, cg.thisApi());
         }
-
+        
         /** A method of this set's class, or the method that holds the body of one with static parameters. */
         @Override
         protected Entry entry(TaggedFunctionName f, List<StaticArg> at) {
@@ -2419,8 +2419,8 @@ members.get(0) + "\n" +
                 ? Entry.of(info(f.tagF), Entry.Place.METHOD, at).on(cnb.className, call).own(overloadNames)
                 : Entry.of(info(f.tagF), Entry.Place.BODY, at);
         }
-
-        @Override
+        
+                    @Override
         public Entry entry(List<StaticArg> at) {
             Functional f = principalMember.tagF;
             return f.staticParameters().isEmpty()

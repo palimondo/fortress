@@ -1,0 +1,30 @@
+(* A generic operator whose one parameter has a type parameter's type applies to a pair, the pair its static argument (opr-overview.tex, subsections "Prefix Operators" and "Postfix Operators"). *)
+component GenericOperatorTupleOperandCompiled
+export Executable
+
+opr (x: T)!![\T\] : T = x
+opr KEEP[\T\](x: T): T = x
+
+(* two declarations, of which the second takes a pair alone *)
+opr (x: T)![\T\] : ZZ32 = 1
+opr (x: (A, B))![\A, B\] : ZZ32 = 2
+
+second[\A, B\](p: (A, B)): B = do (a, b) = p!!; b end
+
+run(): () = do
+    println("REACHED")
+    n: ZZ32 = 3
+    pr = (1, 2)
+    (u, v) = pr!!
+    assert(10 u + v, 12, "a generic postfix operator on a pair variable")
+    (w, x) = (n, 4)!!
+    assert(10 w + x, 34, "a generic postfix operator on a pair expression")
+    (y, z) = KEEP pr
+    assert(10 y + z, 12, "a generic prefix operator on a pair variable")
+    assert(second("s", n), 3, "a generic postfix operator on a pair of two type parameters' types")
+    assert(n!, 1, "an overloaded generic postfix operator on a number")
+    assert(pr!, 2, "an overloaded generic postfix operator on a pair")
+    println("PASS")
+end
+
+end
