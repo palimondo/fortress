@@ -261,3 +261,10 @@
 {"id": "805e099f-3f17", "file": "switching", "how": "read", "part": "1-60"}
 {"id": "805e099f-3f17", "file": "it", "how": "read", "part": "1-60"}
 {"id": "805e099f-3f17", "file": "on", "how": "read", "part": "1-60"}
+{"id": "d42fd354-d4a6", "file": ".gitignore", "tree": "fortress-transcripts-blinded", "how": "read"}
+{"id": "d42fd354-d4a6", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
+{"id": "d42fd354-d4a6", "file": "#", "tree": "fortress-transcripts-blinded", "how": "read", "part": "1-12"}
+{"id": "d42fd354-d4a6", "file": "no-clone:", "tree": "fortress-transcripts-blinded", "how": "read", "part": "1-12"}
+{"id": "d42fd354-d4a6", "file": "switching", "tree": "fortress-transcripts-blinded", "how": "read", "part": "1-12"}
+{"id": "d42fd354-d4a6", "file": "it", "tree": "fortress-transcripts-blinded", "how": "read", "part": "1-12"}
+{"id": "d42fd354-d4a6", "file": "on", "tree": "fortress-transcripts-blinded", "how": "read", "part": "1-12"}
