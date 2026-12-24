@@ -77,6 +77,8 @@ class Marks:
             p['act'] = 'answer' if any(q['act'] == 'question' and self.who(q['id']) == 'curator' for q in self.leads(p)) else 'inform'
         if 'negative' in p['more'] and (mine or p['act'] == 'reject'):
             p['more'] = [x for x in p['more'] if x != 'negative']
+        if p.get('ground') not in I.HELD:
+            p.pop('ground', None)
 
     def who(self, i):
         return self.text[B.bare(i)].who if B.bare(i) in self.text else 'work'
@@ -116,8 +118,8 @@ class Marks:
         theirs = [q for q in to if self.who(q['id']) == 'coordinator']
         if act == 'accept':             # a yes to work that is done, or to a sentence, asks for nothing more
             return not theirs or any(q['act'] in ('offer', 'suggest', 'question') and I.DONE not in q['more'] for q in theirs)
-        if act == 'reject':             # a no to an offer closes it; one to finished work opens the request again, see state()
-            return not theirs or any(q['act'] not in ('offer', 'suggest', 'question') and not (self.finishes(q) and self.leads(q)) for q in theirs)
+        if act == 'reject':             # a no to an offer closes it. What they correct else has to reach the record, also where the coordinator has admitted it
+            return not theirs or any(q['act'] not in ('offer', 'suggest', 'question') for q in theirs)
         return False
 
     def state(self, p, seen=()):
@@ -190,12 +192,14 @@ class Marks:
     # ---- what a yes covered ----
 
     def yes(self, p):
-        """The offers that a yes covers, with every other place where the coordinator had put them; and those that none covers yet."""
-        covered = [q for t in self.leads(p) if t['act'] in ('offer', 'suggest', 'question') for q in self.same(t)]
+        """The offers that a yes covers, those that say one of them again, and those that none covers yet."""
+        direct = {t['id']: t for t in self.leads(p) if t['act'] in ('offer', 'suggest', 'question')}
+        again = {q['id']: q for t in direct.values() for q in self.same(t) if q['id'] not in direct}
+        covered = [*direct.values(), *again.values()]
         texts = [t for t in self.text.values() if t.who == 'coordinator' and t.ts < self.ts(p)][-10:]
         near, held = {t.id for t in texts}, {q['id'] for q in covered}
         reacted = lambda q: any(link == 'to' and self.who(r['id']) == 'curator' and self.ts(r) <= self.ts(p) for x in self.same(q) for link, r in self.came[x['id']])
-        return covered, [q for i, q in self.points.items() if B.bare(i) in near and q['act'] == 'offer' and i not in held and not reacted(q)]
+        return [*direct.values()], [*again.values()], [q for i, q in self.points.items() if B.bare(i) in near and q['act'] == 'offer' and i not in held and not reacted(q)]
 
     def spare(self, p):
         """A bare explanation of the coordinator's that a reader has marked all the same: nothing leads to it, and it holds no figure."""
@@ -271,9 +275,9 @@ def main(*what):
         for i, L in turns.items():
             yes, started = [p for p in L if p['act'] == 'accept'], launches(M, i)
             for p in yes:
-                covered, not_covered = M.yes(p)
+                covered, again, not_covered = M.yes(p)
                 print(line(p))
-                for label, L in (('covers', covered), ('NOT covered by a yes', not_covered)):
+                for label, L in (('covers', covered), ('covers, if it is the same offer', again), ('NOT covered by a yes', not_covered)):
                     for q in L:
                         print('   %s: %s' % (label, line(q)))
             if started and not yes:

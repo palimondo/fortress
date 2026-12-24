@@ -76,10 +76,10 @@ def inside():
         p['more'] = ['standing']
     M.memo.clear()
     assert M.state(M.points[i(1, 1)]) == ('said to be done', i(6, 1))           # rejected, and then done by way of "Undo it"; a rule doesn't hold it open
-    assert state[i(3, 2)][0] == state[i(4, 2)][0] == state[i(4, 3)][0] == 'said to be done' and i(3, 1) not in state, state
+    assert state[i(3, 2)][0] == state[i(4, 2)][0] == state[i(4, 3)][0] == 'said to be done' and state[i(3, 1)][0] == 'answered', state           # admitted, and so not closed
     assert state[i(3, 4)][0] == 'open' and state[i(7, 1)][0] == 'taken on' and state[i(3, 3)][0] == 'open' and state[i(7, 2)][0] == 'open', state
-    covered, near = M.yes(M.points[i(7, 1)])
-    assert [q['id'] for q in covered] == [i(6, 2)] and not near
+    covered, again, near = M.yes(M.points[i(7, 1)])
+    assert [q['id'] for q in covered] == [i(6, 2)] and not again and not near
 
     # the same words read again keep their numbers, and what the script had made too
     before = {k: (p['at'], p['act']) for k, p in M.points.items()}

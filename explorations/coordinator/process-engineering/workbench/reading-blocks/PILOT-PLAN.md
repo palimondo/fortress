@@ -1,6 +1,21 @@
-<!-- The pilot of the annotation scheme (SCHEME.md), planned 2026-12-24 and mended the same evening after two critics and a small try of all its steps: which marks hold up when two different readers set them, which reader and which piece size gives most for its price, and whether scripts then answer the three queries that decide. How to start it, the text for all readers, the key, the readers with their list price, what each value has to reach, the proof, the order with its stops, at most 17 dollars at list price. The curator's own rules in it: compare by list price, cheaper readers against one larger, nothing closed wrongly. The pilot itself has not run. -->
+<!-- The pilot of the annotation scheme (SCHEME.md), planned 2026-12-24 and mended the same evening after two critics and a small try of all its steps: which marks hold up when two different readers set them, which reader and which piece size gives most for its price, and whether scripts then answer the three queries that decide. How to start it, the text for all readers, the key, the readers with their list price, what each value has to reach, the proof, the order with its stops, at most 17 dollars at list price. The curator's own rules in it: compare by list price, cheaper readers against one larger, nothing closed wrongly. The pilot has run on the evening of 24 December: PILOT.md holds what came out, the first section here what of the plan was changed while it ran, and why. -->
 
 # The pilot
+
+## What was changed while it ran
+
+The rest of this file is the plan as it stood before.
+
+- **`accept` is counted for each speaker apart.** The bar for it is high because a yes closes things. Only the curator's does. The coordinator's says that it is at work, and closes nothing.
+- **A point of its own is counted beside a point found.** "Found" was: at least half of its words lie in some point. So a message whose three questions stand in one point lost nothing on paper, and two of them could no longer wait each for its own answer.
+- **The key was brought to the mended text.** Else it would have counted a promise as wrong because the first text had called it an accept. What the two mended readings said otherwise than the key was put to the middle reader once more, by the new rules. A point cut in two takes over what answers the whole.
+- **Wrong closings were read, not only counted.** The key shows a thing as open whenever a single tie of the key is missing. I read all 173 closings of seven readings beside the words, without knowing which reading had made them.
+- **`disputes` over the claims had been given the wrong rules** in step 1 (what gets a line, in place of what a claim rests on). The numbers of step 1 for the claims against "settled" are worth nothing for that reason, those between two readers stand.
+- **Step 2 read all three stretches,** not two, since `decide`, `offer` and `accept` have too few uses otherwise. **Step 3 read two,** the same for every reading, so that each number has the same text under it and the proof could still be paid.
+- **The small reading was made twice** (9), for thirteen cents more.
+- **Readings share eight sessions.** Each had its own eight. After half a minute I stopped a start with 24 sessions; what these cost no log tells, and it is reckoned with 0.45 dollars.
+- **A session writes nothing into the cache any more.** To write there costs twice the price of the input, and nobody reads it again. This takes 14 to 15 of 100 off a reading, and a third off the closings.
+- **In the proof** the small reader set how a point is meant, `again` ran only over the stretch of query 4, and nobody but me held the answers of query 1 and 3 against the list: the closings had cost three times what I had reckoned, and with them the cap was passed.
 
 ## How it is started
 

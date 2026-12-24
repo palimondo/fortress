@@ -590,11 +590,13 @@ def step(a, n, *more):
         a['file'] = a['out'] + '/proof.json'
         with open(a['file'], 'w') as f:
             json.dump(a, f)
-        read(a, 'proof')
+        if not there(a, 'proof'):
+            read(a, 'proof')
         t = tag(a, 'proof')
-        for go, over, reader, effort, need in (('extras', t, 'small', 'medium', 0.15), ('again', t, 'middle', 'medium', 0.5), ('topics', '+'.join([t, tag(a, '1m'), tag(a, '2m')]), 'large', 'low', 0.45), ('closings', t, 'middle', 'medium', 0.4)):
+        for go, over, reader, effort, need in (('extras', t, 'small', 'medium', 0.15), ('again', t, 'middle', 'medium', 0.15), ('topics', '+'.join([t, tag(a, '1m'), tag(a, '2m')]), 'large', 'low', 0.45), ('closings', t, 'middle', 'medium', 0.4)):
             room(a, need)
-            K.over(a, go, over, reader, effort)
+            some = records(dict(a, stretches=a['proof_again'])) if go == 'again' else ()            # the cap left no more than the part that a query needs
+            K.over(a, go, over, reader, effort, {i for i in Q.Marks(t).points if B.bare(i) in some})
         topics_met(a)
         return print('now: marks.py %s+extras-%s.small+again-%s.middle+topics-%s.large+closings-%s.middle --owed (or --yes, --topics)' % (t, t, t, t, t))
     report(a)

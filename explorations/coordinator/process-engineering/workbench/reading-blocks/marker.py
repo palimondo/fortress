@@ -505,7 +505,7 @@ def over(a, go, tag, reader, effort, only=None):
     if go == 'closings':
         return closings(a, S, role, by, M, tag, name)
     if go == 'again':
-        return again(S, role, by, M, tag, name)
+        return again(S, role, by, M, tag, name, only)
     fits = {'extras': lambda p: True, 'claims': lambda p: p['act'] in ('inform', 'answer') and I.DONE not in p['more'], 'asked': lambda p: p['act'] in ('promise', 'accept', 'decide') or I.DONE in p['more']}[go]
     P = [p for i, p in M.points.items() if (not only or i in only) and not p.get('made') and fits(p) and (go == 'extras' or M.who(i) == 'coordinator')]
     names_of = {'extras': I.MEANT + I.ACROSS, 'claims': I.CLAIMS, 'asked': I.ASKED}[go]
@@ -596,11 +596,11 @@ def topics(a, S, role, readings, tags, name):
         print('%d subjects in %d narrow topics under %d wide ones' % (len(L), len({tuple(x) for x in got.values()}), len({x[0] for x in got.values()})))
 
 
-def again(S, role, by, M, tag, name, own=150, before=100):
+def again(S, role, by, M, tag, name, only=None, own=150, before=100):
     """Which points say an earlier one again, or take its place: asked over the sentences of a part's points, in order."""
     parts = collections.defaultdict(list)
     for i, p in M.points.items():
-        if not p.get('made') and p.get('says'):
+        if not p.get('made') and p.get('says') and (not only or i in only):
             parts[M.text[B.bare(i)].part].append(p)
     groups = [(L[max(0, k - before):k + own], min(k, before)) for L in parts.values() for k in range(0, len(L), own)]
 

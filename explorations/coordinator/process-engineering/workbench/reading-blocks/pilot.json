@@ -29,7 +29,7 @@
         "stretches": ["c452eb28-c406..b523fbc6-0428", "62f9fa54-60e8..936b5efb-d6ee"]}
  },
  "proof": ["0c51bcf0-ca19..9cef2852-f944", "27561e72-11c7", "e78661dc-91fa..f9683570-78c3", "3ef51275-4631..8cad7ffe-593d", "75fbf4fe-ecee..68bdedcf-9fee", "6df94785-06c0..948a51a3-ef4c"],
- "proof_plan": 3.4, "proof_first": 1.9, "proof_limit": 420000, "unlogged": 0.4,
+ "proof_plan": 3.4, "proof_first": 1.9, "proof_again": ["75fbf4fe-ecee..68bdedcf-9fee"], "proof_limit": 420000, "unlogged": 0.45,
  "meet": [["fa9a99ed", "5603c546"]],
  "tried": ["da91ddf2-4c53", "09922b64-507c", "b688e18f-2d09", "789bfd03-0e11", "912826f9-6c9b", "cd272d8d-d916", "08f1565f-ff4b", "3924362c-d7d8", "0e5f7f4a-0cea"]
 }

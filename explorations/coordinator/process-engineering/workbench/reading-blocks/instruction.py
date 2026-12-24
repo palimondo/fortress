@@ -8,7 +8,8 @@ MEANT = ('conditional', 'uncertain', 'negative', 'standing', 'deferred')
 ACROSS = ('autoNegative', 'autoPositive', 'alloPositive', 'alloNegative', 'feedbackElicitation')
 LINKS = ('to', 'restates', 'replaces', 'retracts')
 CLAIMS = ('direct', 'quotative', 'inferential', 'memory')
-ASKED = ('asked', 'own')
+HELD = ('quotative',)          # of the claims: two readers did not agree on the others, which stay in the question so that each point has its place
+ASKED = ('asked', 'own')        # tried in the pilot and fallen under its bar; no reading asks it
 
 WHO = '''The curator directs the work and dictates on a phone, so words can be garbled. The coordinator is the AI session that plans, talks to the curator and briefs other agents, the workers.'''
 ABOUT = '''%s a stretch of the conversation between two people who revive a programming language, Fortress. ''' + WHO + '''

@@ -238,7 +238,7 @@ These are for whoever takes the lenses over; nothing of it is changed here.
 
 ## The files here
 
-**The marks of SCHEME.md take the place of the nine kinds and the six ties,** once the pilot of PILOT-PLAN.md has shown that they hold. Until then both forms stand here side by side. The new one:
+**The marks of SCHEME.md take the place of the nine kinds and the six ties.** The pilot has shown that most of them hold, and that its proof on three queries has not passed yet: PILOT.md. Until it has, both forms stand here side by side. The new one:
 
 - `instruction.py`: what a reader is told, for the first go over the talk and the later goes over the points.
 - `marker.py`: asks the readers, checks their answers and writes the lenses `marks`, `names`, `episodes`, `extras`, `claims`, `closings`. It uses the ground, the check of quotes and the sessions of `reader.py`.
