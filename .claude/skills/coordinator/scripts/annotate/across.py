@@ -13,8 +13,9 @@ was not kept, or finishes it.
   across.py ARGS.json --prompt READING MATTER     a question as the reader gets it, without a session
   across.py ARGS.json --store READING DIR         the ties as the lens "across" in DIR, a folder like the workbench's, which holds the marks
   across.py ARGS.json --state                     what each reading has cost
-  across.py ARGS.json --show READING MATTER       what a matter came to: each thing once, with every time that it was said again, what took
-                                                  its place, where it was not kept, what finished it
+  across.py ARGS.json --show READING MATTER       what a matter came to: what holds; what was agreed and never came; each thing that the
+                                                  curator said again, with every time and what had been agreed before it; what was not kept
+  across.py ARGS.json --show READING MATTER steps      the way of the matter in order of time
 
 ARGS: {"out": the run's folder, outside the repository, "tag": the marks that are read, none for the lens of the workbench, "lanes": 6,
        "from": "2026-10-21T23:00", where nothing older is to be read,
@@ -381,14 +382,51 @@ class Matter:
         return out
 
 
-def show(a, M, name, m):
-    X, out = Matter(a, M, name, m), []
-    P = X.P
-    out += ['## %s' % m, '', '%d points of %d parts, from %s to %s.' % (len(P), len({part(M, p) for p in P}), X.stamp(P[0]), X.stamp(P[-1])), '', '### What holds', '']
+    def steps(self):
+        """[(point, what is to be said of it)], in order of time: every point that a tie joins to another part, that holds, or that never came."""
+        when = lambda p: self.stamp(p).partition(' `')[0]
+        failed, gone = self.unkept(), collections.defaultdict(list)
+        for (p, t), L in self.of.items():
+            for q in L if t == 'replaces' else ():
+                gone[q['id']].append(self.M.points[p])
+        out = []
+        for p in self.P:
+            i, T, says = p['id'], self.times(p), []
+            if len({part(self.M, q) for q in T}) > 1 and p in T:
+                says.append('first said, and %s after it' % ('once' if len(T) == 2 else '%d times' % (len(T) - 1)) if p is T[0] else 'again, %d of %d' % (T.index(p) + 1, len(T)))
+            says += ['not kept: ' + self.stamp(q) for q in self.of[i, 'unkept']]
+            says += ['in place of ' + self.stamp(q) for q in self.of[i, 'replaces']]
+            says += ['finishes ' + self.stamp(q) for q in self.of[i, 'done']]
+            if i in failed:
+                L = [when(q) for q in failed[i]]
+                says.append('shown as not kept %s' % ('on ' + L[0] if len(L) == 1 else '%d times, from %s to %s' % (len(L), L[0], L[-1])))
+            if gone[i]:
+                says.append('held until ' + when(min(gone[i], key=self.M.ts)))
+            says += ['**holds**'] * (i in self.stands) + ['**never came, by the talk**'] * (i in self.open)
+            if says:
+                out.append((p, '; '.join(says)))
+        return out
+
+
+def show(a, M, name, m, how=''):
+    """how: "" for the answers to the three questions, "steps" for the way of the matter in order of time."""
+    X = Matter(a, M, name, m)
+    P, out = X.P, []
+    out += ['## %s' % m, '', '%d points of %d parts, from %s to %s.' % (len(P), len({part(M, p) for p in P}), X.stamp(P[0]), X.stamp(P[-1]))]
+    if how == 'steps':
+        day = ''
+        for p, says in X.steps():
+            d = X.stamp(p)
+            if d.rsplit(' ', 2)[0] != day:
+                day = d.rsplit(' ', 2)[0]
+                out += ['', '**%s**' % day, '']
+            out.append('- %s, %s: %s *(%s)*' % (d.split(' ', 2)[2], M.who(p['id']), M.gloss(p) or cut(M.words(p), 160), says))
+        return print('\n'.join(out))
+    out += ['', '### What holds', '']
     for i in sorted(X.stands, key=lambda i: M.ts(M.points[i])):
         out.append('- ' + X.told(M.points[i]))
         out += ['  - in place of ' + X.told(q) for q in X.of[i, 'replaces']]
-    out += ['', '### What was agreed or promised and never came to be', ''] + ['- ' + X.told(M.points[i]) for i in X.open]
+    out += ['', '### What was agreed or promised, and no later point says that it came', ''] + ['- ' + X.told(M.points[i]) for i in X.open]
     out += ['', '### What the curator said again', '']
     for T in X.again():
         out.append('- **%d times from %s to %s:** %s' % (len(T), X.stamp(T[0]).split(' `')[0], X.stamp(T[-1]).split(' `')[0], M.gloss(T[0])))
@@ -450,7 +488,7 @@ def main(file, what, *more):
     elif what == '--read':
         read(a, M, more[0], more[1:])
     elif what == '--show':
-        show(a, M, *more[:2])
+        show(a, M, *more[:3])
     elif what == '--store':
         store(a, M, *more[:2])
     elif what == '--prompt':
