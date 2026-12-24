@@ -158,10 +158,16 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
                                  otherwise, in words next to its number (row N
                                  is fixed, row N stays open), or that it names
                                  under "Still to build:" while closed
+                               specification  each line of Specification/'s
+                                 sources that names the ledger or a row (R-N,
+                                 row N, a placeholder NEW-X-1), whichever
+                                 commit wrote it: a row points to the
+                                 specification, never the other way
                              The files are the tree's (FACTS, POSITIONS, the
-                             ledger and its history); a past range is checked
-                             with copies at REV (--ledger, --history, --facts,
-                             --positions)
+                             ledger and its history, the specification); a
+                             past range is checked with copies at REV
+                             (--ledger, --history, --facts, --positions), and
+                             with --head the specification is read at REV
 
 Text given on the command line (TEXT, C) has its bare pipes escaped.
 """
@@ -208,6 +214,7 @@ TEST_FOLDERS_EXTRA = ('shelltests', 'compiler_regressions', 'long_term_not_worki
 TOOLS_REL = 'explorations/coordinator/tools'    # a tool's own test may close a row of the tools
 FACTS_REL = 'explorations/coordinator/FACTS.md'
 POSITIONS_REL = 'explorations/coordinator/POSITIONS.md'
+SPEC_REL = 'Specification/'
 MARKER = 'full text: history, R-%d'
 # The marker and the DUPLICATE note as they read in either form: R-N, and "row N" from before R-N.
 MARKER_EITHER = r'full text: history, (?:R-|row )%d(?!\d)'
@@ -779,7 +786,7 @@ class Paths:
 
 
 def git(root, *args):
-    return subprocess.run(['git', '-C', root] + list(args), capture_output=True, text=True)
+    return subprocess.run(['git', '-C', root] + list(args), capture_output=True, text=True, errors='replace')
 
 
 def replace_rows(p, led, changes):
@@ -1426,6 +1433,38 @@ def records_disagree(p, led, base, files):
     return out
 
 
+# The ledger named in the specification's text: the word, or a row's placeholder before it has its number.
+NAMES_LEDGER = re.compile(r'\b[Ll]edgers?\b|\bNEW-[\w-]*\d\b')
+
+
+def ledger_names(text):
+    """{line number: the words that name the ledger or a row of it}. A prose form counts from two digits on, since
+    "row 2" is a row of an array."""
+    hits = [(m.start(), m.group(0)) for m in NAMES_LEDGER.finditer(text)]
+    hits += [(s, text[s:e]) for s, e, n in citations.new_rows(text)]
+    hits += [(c.start, one_line(text[c.start:c.end])) for c in citations.parse_rows(text) if max(c.numbers) > 9]
+    out = collections.defaultdict(list)
+    for at, words in sorted(hits):
+        out[text.count('\n', 0, at) + 1].append(words)
+    return out
+
+
+def specification_names(p, rev=None):
+    """Each line of the specification's sources, in the tree or at REV, that names the ledger or a row of it."""
+    shown = git(p.root, 'grep', '-lIiE', 'ledger|rows?|r-[0-9]|new-', *([rev] if rev else []), '--', SPEC_REL)
+    if shown.returncode > 1:
+        raise LedgerError('git grep in %s failed: %s' % (SPEC_REL, shown.stderr.strip()))
+    out = []
+    for name in shown.stdout.splitlines():
+        if rev:
+            text, name = git(p.root, 'show', name).stdout, name[len(rev) + 1:]
+        else:
+            with open(os.path.join(p.root, name), encoding='utf-8', errors='replace') as f:
+                text = f.read()
+        out += [('specification', '%s:%d names %s' % (name, n, ', '.join(words))) for n, words in ledger_names(text).items()]
+    return out
+
+
 def cmd_landing_check(a, p):
     head = a.head or 'HEAD'
     for rev in (a.base, head):
@@ -1443,6 +1482,7 @@ def cmd_landing_check(a, p):
     findings += commits_say_fixed(p, led, old, a.base, head, label)
     files = [(FACTS_REL, a.facts or os.path.join(p.root, FACTS_REL)), (POSITIONS_REL, a.positions or os.path.join(p.root, POSITIONS_REL))]
     findings += records_disagree(p, led, a.base, files)
+    findings += specification_names(p, a.head)
     for kind, text in findings:
         print('%s: %s' % (kind, text))
     kinds = collections.Counter(k for k, t in findings)
