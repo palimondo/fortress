@@ -32,7 +32,7 @@ One batch in two runs, run 1 for tonight. It cleans up places of the compiler wh
 3. **`covariant` on a function's, a method's or an alias's parameter is refused.** It means nothing there, and nothing reads it. No program of ours has it.
 4. **A result that is a function or a pair gets a cast where its type is narrower than the declared one,** in the library too. The rung lists each library function that this reaches.
 5. **The interpreter gets repairs too,** though this is the compiler's clean-up: the lane would stand empty otherwise.
-6. **This one waits for you, and it is not in run 1.** With the probe session's piece on native operations, the parser no longer rewrites a native binding. The compiler keeps it as what it is until the code is written. How a binding is written in the library, and that it is checked, stays as you decided (P-58). But P-58 also says, in one sentence, that the compiled path rewrites each binding at the parse into an import of Java and a call: that sentence is what the piece ends, so P-58 would be rewritten at the landing. The piece comes into run 2 only at your word.
+6. **You said yes to this one on 24 December, at 20:06 UTC, and it comes in run 2.** With the probe session's piece on native operations, the parser no longer rewrites a native binding. The compiler keeps it as what it is until the code is written. How a binding is written in the library, and that it is checked, stays as you decided (P-58). But P-58 also says, in one sentence, that the compiled path rewrites each binding at the parse into an import of Java and a call: that sentence is what the piece ends. It described a step inside the compiler that the coordinator had recommended, and with your yes it is out of P-58.
 7. **The numerals of two branches are held together position by position.** In `(a, b) = if c then (1, 2) else (3000000000, 4) end`, `a` becomes a ZZ64 and `b` stays a ZZ32. The specification speaks of the numerals of the branches as a whole, not of positions. This reading follows its own rule for a type parameter, where only the numerals that one parameter takes are held together. By the letter `b` would be a ZZ64 too.
 
 **What it leaves out:** section 5 has each piece with its reason. The largest is the unboxing's own ground: which declaration a call runs, and which methods a class holds. The probe session builds both now.
@@ -51,7 +51,7 @@ A gate after a repair runs only what the repair can change, which shortens such 
 
 ### The manifest
 
-Climb batch 45, run 1 of 2: the rungs marked "now", N, B, D, O, C, H, V, U, T, X, Q, L and F. Run 2 takes E, J and P after run 1's landing, P only at the curator's word on P-58, and K as filler; its block is made again from this record by the same three commands, whose flags then name its rungs. `explorations/compile-ladder/plan-45/manifest/` makes the script's block from this table, the run's intro below, section 4 and `lists45.py`, which holds each rung's one line and its briefing:
+Climb batch 45, run 1 of 2: the rungs marked "now", N, B, D, O, C, H, V, U, T, X, Q, L and F. Run 2 takes E, J and P after run 1's landing, P by the curator's yes of 24 December, 20:06 UTC (P-58), and K as filler; its block is made again from this record by the same three commands, whose flags then name its rungs. `explorations/compile-ladder/plan-45/manifest/` makes the script's block from this table, the run's intro below, section 4 and `lists45.py`, which holds each rung's one line and its briefing:
 
     python3 -B lists45.py [--with E,J] [--without H]    every key is one place on this checkout
     python3 -B gen45.py   [--with E,J] [--without H]    writes tmp/manifest45.js
@@ -540,7 +540,7 @@ The tests are in the patches: `CompiledNameJUTest`, and in the third `FieldNamed
 
 **Right after.** The tree holds a node with the operation's text, the named helper and its types. The checker has one rule that sets the Fortress type against the helper's Java type. The generated wrapper classes stay for now and are written from the node.
 
-**What settles it.** P-204, and P-58: how a binding is written, the named helper, and that each binding is checked. All three stay. P-58 also says that the compiled path rewrites each binding at the parse into a synthetic import of Java and a call: this rung ends that, so the landing rewrites that sentence of P-58 (record.py set), on the curator's word, and the curator is told in one line that the parser no longer rewrites a binding.
+**What settles it.** P-204, and P-58: how a binding is written, the named helper, and that each binding is checked. All three stay. P-58 no longer says that the compiled path rewrites each binding at the parse into a synthetic import of Java and a call: the curator said yes to this rung on 24 December, at 20:06 UTC, and the sentence left P-58 then. So the landing changes nothing in P-58, and the curator is told in one line that the parser no longer rewrites a binding.
 
 **The patches,** in explorations/coordinator/evidence/climb-batch-45/P/, written there from the branch probe/native-node by take-probe.sh: @@their names, a .patch each, in their order@@. The report: @@explorations/perf-probes/native-node/REPORT.md@@.
 
@@ -642,7 +642,7 @@ Each is mine, on the evidence named; none is a question that a decision on recor
 4. **No rung on which methods a class holds,** though a row there runs a wrong body in silence: section 5.
 5. **R-1699 and R-1737 stay out,** though the specification answers them.
 6. **Step 7's clearing goes now,** the build's own later: the first has lost its reason with the store, the second waits for the check at `run`.
-7. **Three patch rungs, in run 2,** and of the probe session's first four not the plan of a class's methods, which only compares. P waits for the curator's word on one sentence of P-58.
+7. **Three patch rungs, in run 2,** and of the probe session's first four not the plan of a class's methods, which only compares. P has the curator's yes of 24 December, 20:06 UTC; the sentence of P-58 that stood against it is gone.
 8. **The rungs that build on nothing wait for no patch.** They are run 1.
 9. **The numerals at one position of the branches' tuples take one default together** (T, step 1). `Specification/basic/inference.tex`, "A Numeral Whose Conversions Tie", speaks of the branches' numerals as a whole. The reading by position follows the text's own rule for a type parameter, which holds together only the numerals that this parameter takes, and it is what walk does in kind. One word of the curator's turns it round.
 
