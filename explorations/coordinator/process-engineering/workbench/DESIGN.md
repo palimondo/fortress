@@ -1,4 +1,4 @@
-<!-- The design of the workbench for process engineering, 2026-12-24, second form, to REQUIREMENTS.md: one family of files for each transcript, named by its GUID and joined by the records' own IDs; what each file holds, with a line of each; the first line that says what a lens is built on; how a lens is made, checked and made again; the link from files to contexts; what stays outside the families; the steps to build it, each with its test; what can wait; the practices of a study. The first form, with three folders and marks on main, is in git before this one. -->
+<!-- The design of the workbench for process engineering, 2026-12-24, third form, to REQUIREMENTS.md: one folder for each lens beside the folder of the raw transcripts, and in every folder the same file name for the same part of a transcript, split at the compactions; what each file holds, with a line of each; the first line that says what a lens is built on and which part came before; how a lens is made, checked and made again; the link from files to contexts; the steps to build it, each with its test; what can wait; the practices of a study. The earlier forms are in git before this one. -->
 
 # The workbench: the design
 
@@ -7,46 +7,61 @@
 ## 1. The idea in short
 
 - **A transcript is the root.** Its file is named by its GUID, and nothing changes it.
-- **Everything known about it is a file beside it,** with the same name and an ending of its own. Together they are its family.
-- **Each such file is made by a step** that runs over the files below it and stores what it found, each line tied by ID to a record. That is a lens. The clean conversation is the first of them.
-- **To use it, take the files that you need and join them by ID.** To add to it, write one more file. No step changes the file of another.
+- **It has parts,** split where context was lost: at a compaction or a clear.
+- **A lens is a step and a folder.** The step runs over the files below it and stores what it found, each line tied by ID to a record. In every folder, the same part has the same file name. The clean conversation is the first lens.
+- **To use them, take the same name from the folders that you need and join the lines by ID.** To add something, make one more folder. No step changes the files of another.
 
 ## 2. What the transcript gives us
 
-- **Each record has an ID,** a random uuid. We refer to a record by the first twelve digits, `631d76d4-0faf`, an exact prefix. So one `grep` finds the record in the transcript and in every file of the family (8).
+- **Each record has an ID,** a random uuid. We refer to a record by the first twelve digits, `631d76d4-0faf`, an exact prefix. So one `grep` finds the record in the transcript and in every lens (8).
 - **A compaction starts no new file.** It writes two records into the same transcript: the cut (`compact_boundary`), whose `logicalParentUuid` names the last record before it, and the summary. The live transcript holds 39 (m).
 - **A `/clear` does start a new file, with a new GUID.** The cloud session's transcript then takes in all its records, with the same IDs, and the talk can go on in either. So one context can lie in two transcripts, but the session's transcript holds it whole: 11 of 11 since 30 November (m). That is where the 1% of lines with another GUID come from.
 - **A process stop changes nothing:** the same transcript goes on.
 - **A worker has a transcript of its own,** `GUID/subagents/agent-ID.jsonl`, or under its workflow run. A copy's opens with a line that names the record of ours from which it split.
 
-## 3. The names
+## 3. The folders and the names
 
-**A context** is the part between two cuts. **CUT** is the ID of the record that opened it: the compaction's cut, the `/clear`, or the first record. The file of a context lies beside the transcript, in the same folder of the branch `transcripts-blinded`:
+On the branch `transcripts-blinded`:
 
-    projects/-home-user-fortress/
-      GUID.jsonl                      raw (a large one: GUID.jsonl.parts/)
-      GUID.contexts.jsonl             its contexts, one line each
-      GUID.CUT.conversation.jsonl     what was said, and the work between
-      GUID.CUT.conversation.md        the same, to read and listen to
-      GUID.CUT.tokens.jsonl           each answer of the model, and its tokens
-      GUID.CUT.calls.jsonl            each call, and what the harness put in
-      GUID.CUT.files.jsonl            which files came into the context
-      GUID.CUT.<lens>.jsonl           what a study or a later step adds
+    projects/-home-user-fortress/           the raw transcripts, as Claude Code names them
+      GUID.jsonl                            (a large one: GUID.jsonl.parts/)
+    workbench/
+      contexts/GUID.jsonl                   the parts of a transcript, one line each
+      conversation/GUID.PART.jsonl          what was said, and the work between
+      conversation/GUID.PART.md             the same, to read and listen to
+      tokens/GUID.PART.jsonl                each answer of the model, and its tokens
+      calls/GUID.PART.jsonl                 each call, and what the harness put in
+      files/GUID.PART.jsonl                 which files came into the context
+      <lens>/GUID.PART.jsonl                what a study or a later step adds
 
-- **GUID is the session's transcript,** the one that holds the context whole. A transcript that was taken in gets no family. `contexts.jsonl` names it.
-- **A worker's family** has the same names, with `agent-ID` in place of GUID, beside its own transcript.
+**PART says how the part opened, and by which record:**
+
+- `start`: the transcript begins. 3 of our 253 (m).
+- `comp-6359723c-6400`: a compaction, by the first twelve digits of its cut's ID. 239 (m).
+- `clear-c9df225a-c3e8`: a clear, by those of the record that opened it. 11 (m).
+
+So the name of today's file is `fe616d40-a9c6-56d7-9da1-7168a172765d.comp-6359723c-6400.jsonl`, in each folder.
+
+- **The GUID stands whole,** as in the name of the raw file, so that one search for it finds both. The word before the second ID keeps the two apart.
+- **A context** is what such a part holds. In a query and in a lens, the part's twelve digits alone name it, since an ID occurs once in all transcripts.
+- **The name says nothing of the part before.** That is a fact about the part and stands in its first line and in `contexts/`: the cut's `logicalParentUuid`, the last record before it. In the live transcript, 36 of 39 cuts name a record that stands before them. The other three name one that stands in no transcript (m), and a clear names none. There the script takes the last record before the part, and says so.
+- **GUID is the session's transcript,** the one that holds the part whole. A transcript that was taken in after a clear gets no files. `contexts/` names it.
+- **A file for each part, not one for a transcript,** since each turn then writes small files only, and a part that has ended never changes again (4).
+- **The names sort by GUID and not by time.** The order stands in `contexts/`, and `workbench.py` lists the parts in it.
 - **A lens name** is one word or several with `-`. A trial with three readers makes three lenses: `reading-sonnet-medium`, `reading-sonnet-high`, `reading-opus-low`. So they can be compared, and dropped, one by one.
-- **Raw is known by its name:** a GUID, perhaps `.until-TIME`, then `.jsonl` or `.jsonl.parts`. Everything with a further part is ours. The backup deletes no file that it does not know (read in `backup_transcripts.py`), so the family is safe beside it.
-- **One file for a context, not one for a transcript,** since each turn then writes small files only, and a context that has ended never changes again (4).
+- **Workers come later.** Their files will have the same folders, with `agent-ID` in place of GUID. Until then the numbers of a worker stay as they are, in `workers/`, under the name of the part that started it.
 
 ## 4. The lines
 
 **The first line of every file says what it is:**
 
-    {"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "cut": "6359723c-6400",
-     "on": {"calls": "9c1f…"}, "by": "workbench.py@6553ef9ff7", "made": "2026-12-24T12:40Z"}
+    {"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-6359723c-6400",
+     "summary": "b2d434a1-8efb", "after": "f783def1-c4d4", "on": {"calls": "9c1f…"},
+     "by": "workbench.py@6553ef9ff7", "made": "2026-12-24T12:40Z"}
 
-- **`on`** names the files that it was built on, each with its git hash. If a file below has another hash now, the lens is stale. `workbench.py --stale` lists these.
+- **`of` and `part`** repeat the name, so that a file that was moved still says what it is.
+- **`after`** is the last record before the part, and leads to the part before it. **`summary`** is the record of the summary that the context opened with. A compaction writes both, the cut and the summary.
+- **`on`** names the lenses that it was built on, each with the git hash of its file for this part. If a file below has another hash now, the lens is stale. `workbench.py --stale` lists these.
 - **`by`** is the script and its commit, or the model, its effort and the prompt's path and commit.
 
 **Every other line starts with the ID of the record that it is about:**
@@ -63,7 +78,7 @@
 
 | File | One line for | With |
 |---|---|---|
-| `contexts` | a context | its cut, how it opened, the summary's ID, the context before it (also in another transcript), its last record, the transcripts that hold parts of it, the records left out by kind |
+| `contexts` | a part | its name, how it opened, the summary's ID, the part before it (also in another transcript), its first and last record and time, the transcripts that hold parts of it, the records left out by kind |
 | `conversation` | a message, or a stretch of work | whose, sent and read when, how (typed, queued, page), the text; the descriptions of the calls |
 | `tokens` | an answer of the model | input, written, cached, output, model, effort, why it stopped |
 | `calls` | a call, or a thing that the harness put in | its answer, tool, description, input, size of the result, time, failure, the worker that it started |
@@ -77,12 +92,12 @@
 
 ## 5. A lens from its making to its end
 
-1. **Take.** `workbench.py --take conversation,files CUT` prints the layers of a context joined, in order of time. `--share` prints the same for a reader who must not be swayed: no date, model, effort or size, and no line of another study (20).
+1. **Take.** `workbench.py --take conversation,files 6359723c-6400` prints the lenses of a part joined, in order of time. `--share` prints the same for a reader who must not be swayed: no date, model, effort or size, and no line of another study (20).
 2. **Make.** A script or a reader answers with lines. A reader never writes a file.
-3. **Put.** `workbench.py --put NAME LINES` checks them and writes them into the families. It refuses an ID that does not exist, words that do not stand there, and a file that another step makes. It adds the first line.
+3. **Put.** `workbench.py --put NAME LINES` checks them and writes them into the folder NAME, under the names of their parts. It refuses an ID that does not exist, words that do not stand there, and a file that another step makes. It adds the first line.
 4. **Use.** Lenses join by ID, with `grep` and `jq` or with `--take`.
 5. **Make again.** The same step runs again and replaces its file. Git keeps the one before. A lens that a model made can't be made again the same, so it is never replaced by the way, only on purpose.
-6. **Remove.** Delete `*.NAME.jsonl`. Nothing else changes (9).
+6. **Remove.** Delete the folder. Nothing else changes (9).
 
 **Nothing is changed in silence.** Only ended contexts get the lens of a model. The files of the script for the open context are written anew after each turn.
 
@@ -96,15 +111,15 @@
 - **`how`:** read, loaded (a skill), given (by the harness), searched (only hits came back), listed (only names), written.
 - **`version`** is git's hash of the file's text at that moment, from the history of `main`. One pass over that history takes 1.4 seconds (m). If the file differed from `main`, or lay in another worktree, it is empty and the worktree is named.
 - **`part`** says which lines came back, and `cut` that the harness showed only the beginning. Above 30,000 characters the model sees about 2,000 and a path. That happened 48 times in the live session (m).
-- **From a moment to what was in hand:** the lines of the context up to that record. **From a file to the contexts that held it:** `grep -l '"file": "…/POSITIONS.md"' *.files.jsonl`. The names of the hits are the contexts.
+- **From a moment to what was in hand:** the lines of the context up to that record. **From a file to the contexts that held it:** `grep -l '"file": "…/POSITIONS.md"' files/*`. The names of the hits are the contexts.
 - **The four cases:** in the context (this lens); in the index (`INDEX.md` at that commit names the file, or the search tool finds the entry); in the repository (git at that commit); not known (no commit and no message before). `--hand` gives the first today. The other three are git and a search, to be added to it.
 - **Limits:** a file that a program opens by itself shows only as `named`. Whether a text that was read was also used, only a reader can say.
 
-## 7. Outside the families
+## 7. Outside the lenses
 
-- **`projects/-home-user-fortress/topics.terms.jsonl`:** the vocabulary of the topic map, one for the project, each term with what it means (6).
+- **`workbench/topics/terms.jsonl`:** the vocabulary of the topic map, one for the project, each term with what it means (6).
 - **The memory of the project** (7) is a text on `main`, whose lines name the topics that they rest on.
-- **A study's plan, prompts, scripts and report** stay on `main`, in its folder here. Its lenses lie in the families.
+- **A study's plan, prompts, scripts and report** stay on `main`, in its folder here. Its lenses lie in `workbench/`.
 
 ## 8. The levels above
 
@@ -125,13 +140,13 @@
 
 | Step | What | Met when |
 |---|---|---|
-| 1 | The names of section 3 and the first lines. The readers of `workbench.py` take the new names. `workbench/` goes from the branch | Every command of the help prints the same as before, for 20 questions; the numbers of section 9 stand; the IDs are unchanged |
+| 1 | The names of section 3 in the folders that exist, the first lines, and the folders `contexts/` and `tokens/`. `workbench.py` reads and writes the new names. The old ones go from the branch | Every command of the help prints the same as before, for 20 questions; the numbers of section 9 stand; the IDs are unchanged |
 | 2 | `files`, with version and the way back; the four cases in `--hand` | It sorts the case of the equals sign, 23 December, 19:07 |
 | 3 | `--take`, `--put`, `--stale`; the two studies write lenses in place of `marks/`; `batches/` becomes the lens `runs` | A made-up lens is put, joined, found stale and removed, and nothing else has changed |
 | 4 | The step after each backup is switched on | It is broken on purpose, and the next backup is pushed |
-| 5 | The workers' families, 5,300 transcripts, once each when they end | `--raw`, `--check` and a lens reach a worker's record |
+| Later | The workers' files, 5,300 transcripts, once each when they end | `--raw`, `--check` and a lens reach a worker's record |
 
-Steps 1 to 3 are one worker's work, in this order. Step 5 can run beside the studies.
+Steps 1 to 4 are one worker's work, in this order.
 
 **The pilots don't wait for them.** Their readers get prepared texts, which are made already, and the IDs in these stay the same. Only the putting of the results needs step 3.
 
@@ -141,8 +156,8 @@ Steps 1 to 3 are one worker's work, in this order. Step 5 can run beside the stu
 
 - Who made a commit: joined by the time and the subject.
 - The marks of earlier studies as lenses: 798 ties of message to text, the light boot's labels, 45 topics, 107 findings.
-- A second session: its transcript has its own GUID, so its families lie beside ours, on its own branch until the two are brought together (26).
-- GitHub lists only 1,000 files of a folder, and this one will hold about 1,600. A link to a file still opens it.
+- A second session: its transcript has its own GUID, so its files lie in the same folders beside ours, on its own branch until the two are brought together (26).
+- GitHub lists only 1,000 files of a folder. `conversation/` holds 506 and is the first to come near it. A link to a file still opens it.
 
 ## 12. The practices of a study
 
@@ -165,4 +180,4 @@ Steps 1 to 3 are one worker's work, in this order. Step 5 can run beside the stu
 
 **Count honestly:** say what is counted, records or answers, tokens written or the last context. Give the sample's size, and the result without its worst day.
 
-**Leave behind:** `REPORT.md` and the script that counts, in the study's folder; its lenses in the families; a script that a second study would need, in the skill's `scripts/`; one line in INDEX. Quote little, and nothing of health, home or others.
+**Leave behind:** `REPORT.md` and the script that counts, in the study's folder; its lenses in `workbench/`; a script that a second study would need, in the skill's `scripts/`; one line in INDEX. Quote little, and nothing of health, home or others.

@@ -23,7 +23,7 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 
 **3. The work between two messages is kept in short form.** It says how many calls there were, with which tools, how long they took, and what each was for. The output of tools is left out.
 
-**4. It is split where context was lost,** at a start, a clear or a compaction, and not by days. Inside a context, it is split where the work changes.
+**4. It is split where context was lost,** at a start, a clear or a compaction, and not by days. Each part is a file, and its name says so (9). Inside a context, it is split where the work changes.
 
 **5. Such a piece of work is an episode.** A few lines say what was wanted, what was done, what came out and what stayed open.
 
@@ -37,20 +37,24 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 
 ## The lenses
 
-**9. A lens is a step that runs over the transcript or the conversation and stores what it found, tied by ID, in a file of its own.** The file lies beside the conversation, never in it. All that belongs to one transcript forms a family of files with one name, the transcript's own. Only the ending differs, and it says which layer the file is:
+**9. A lens is a step that runs over the transcript or the conversation and stores what it found, tied by ID, in files of its own.** They lie beside the conversation, never in it.
 
-- `SESSION.jsonl`: the raw transcript, named by its GUID.
-- `SESSION.contexts.jsonl`: its contexts, one line each. A compaction starts no new transcript, so one holds many.
-- `SESSION.CONTEXT.conversation.jsonl`: the clean conversation of one context. CONTEXT is the ID of the cut that opened it. A compaction writes two records, the cut and the summary; the summary's ID stands in the list.
-- `SESSION.CONTEXT.calls.jsonl` and `.tokens.jsonl`: each call, and what each answer cost.
-- `SESSION.CONTEXT.files.jsonl`: which files came into the context.
-- `SESSION.CONTEXT.episodes.jsonl`, `.topics.jsonl`, `.failures.jsonl`: and so on, one ending for each lens.
+Beside the folder of the raw transcripts lies a folder for the workbench. In it, each lens has a folder: `conversation`, `calls`, `tokens`, `files`, and later `episodes`, `topics`, `failures` and so on. The conversation is the first of them.
 
-A worker's transcript has the same family under its own name, `agent-ID`.
+**In every folder the same part of a transcript has the same file name:**
 
-- **They join by name and by ID.** The name says which files belong together. In each line, the ID of the record says which place it is about.
-- **A lens says what it is built on,** in its first line: which layers, in which state, and by which script or model it was made. So one knows when it must be made again.
-- **A study adds a file and changes none.** It takes the layers that it needs, and the next study can build on its lens. This is what makes the workbench a base: whatever is found joins the same family.
+- `GUID.start.jsonl`: from the start of the transcript to its first compaction.
+- `GUID.comp-6359723c-6400.jsonl`: from this compaction to the next.
+- `GUID.clear-c9df225a-c3e8.jsonl`: the same after a clear.
+
+GUID is the transcript's, whole. The word between the dots says that a new part begins and how, so that nobody confuses the two IDs. After it stand the first twelve digits of the ID of the compaction's own record, which opens the part.
+
+- **They join by name and by ID.** The same name in two folders is the same part. In each line, the ID of the record says which place it is about.
+- **Each part names the one before it.** The compaction's record holds the ID of the last record before the cut. This ID stands in the first line of the file, and not in the name.
+- **A lens says what it is built on,** in its first line: which lenses, in which state, and by which script or model it was made. So one knows when it must be made again.
+- **A study adds a folder and changes none.** It takes the lenses that it needs, and the next study can build on its own. This is what makes the workbench a base.
+
+Files for the workers come later.
 
 **10. The link from files to contexts is a lens.** One line says which file, in which version, whole or in part, came into which context, at which place, and how: read, loaded as a skill, found by a search, or given. It works from a moment to all that was in hand, and from a file to every context that held it.
 
@@ -99,14 +103,14 @@ About 40 earlier studies are the cases that the design is judged by. Two are wai
 
 **24. On the skills that we have.** The script is part of the coordinator skill and is described there, so that you don't have to remind anybody of it.
 
-**25. Kept beside the transcripts,** all lenses too, and public as they are. It is a cache: a script could make it again, but a search is faster, and a new container has it at once. It follows each turn by itself.
+**25. Kept beside the transcripts,** on the branch of the backup and not on `main`, all lenses too, and public as they are. It is a cache: a script could make it again, but a search is faster, and a new container has it at once. It follows each turn by itself.
 
 **26. No route is closed.** It is files now, and a database can be filled from them. A second session writes to a branch of its own, and the two can be searched together or apart.
 
 ## What stands today
 
 - **Built:** the clean conversation with the work in it (1 to 4, without the split where the work changes), the IDs that lead to the raw transcript, the numbers (12, 13), and the shares for readers (20). Point 25 is built too, but the step that follows each turn is not switched on.
-- **Built otherwise than asked:** the files (9). They lie in three folders, under names of their own that start with a time. The marks of a study were planned to lie in the study's folder on `main`. Workers have no conversation file.
+- **Built otherwise than asked:** the files (9). The folders are there, for the conversation, the calls and the workers. The names in them start with a time and shorten the GUID, and nothing in them says that a compaction opened the part. The numbers of the answers lie among the calls, and there is no folder for a study.
 - **Built in part:** 10 and 11. The calls hold which file was read where, and a script works out what was in hand at a moment. The lens itself is not made.
 - **Not built:** the episodes, the topic map and the memory (5 to 7), the way back into the context (15), and all that is for you while we talk (16 to 19).
 - **Not tried:** no study has run on it. Two readers have tried one short part.
