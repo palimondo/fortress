@@ -774,9 +774,11 @@ def checks_md():
 # ---------------------------------------------------------------- the sources
 
 def sources_md():
-    qs = [('The post-batch review\'s routing part', 'doc:%s#Part 4' % REVIEW),
-          ('The post-batch review\'s findings, which its routing part cites by number', 'doc:%s#Findings' % REVIEW),
+    # each heading by words that every review since climb batch 42d's has once, whatever its number
+    qs = [('The post-batch review\'s routing check', 'doc:%s#The routing check' % REVIEW),
           ('The post-batch review\'s part for the curator', 'doc:%s#For the curator' % REVIEW),
+          ('The post-batch review\'s list for the next planning', 'doc:%s#The list for the next planning' % REVIEW),
+          ('The skill\'s sentences that the post-batch review finds false', 'doc:%s#false' % REVIEW),
           ('The batch record\'s items for the curator', 'doc:%s#Items for the curator' % BATCH_RECORD),
           ('The batch record\'s list of what it left for the coordinator', 'doc:%s#Left for the coordinator' % BATCH_RECORD)]
     out = ['<!-- The record-landing workflow\'s evidence of its sources: the facts-extract.sh queries that print the parts of climb batch %s\'s post-batch review and batch record that the sort reads, each with its place and size, written by evidence.py. -->' % A.batch, '',
@@ -785,7 +787,13 @@ def sources_md():
         code, lines = fx_check(q)
         out += ['- %s: `%s`%s' % (title, q, '' if code == 0 else ' (does not match exactly one section)')]
         out += ['  %s' % l.strip() for l in lines]
-    out += ['', 'The batch record whole: `%s`. The review whole: `%s`.' % (BATCH_RECORD, REVIEW)]
+    out += ['', 'The batch record whole: `%s`. The review whole: `%s`, whose findings stand in its other sections.' % (BATCH_RECORD, REVIEW)]
+    # a landing can cover batches that had no record landing of their own: their records and reviews came in since the base
+    others = [f for f in git('diff', '--name-only', '--diff-filter=A', BASE, AT, '--', 'explorations/reviews', 'explorations/compile-ladder').stdout.split('\n')
+              if re.fullmatch(r'explorations/(reviews/batch-\S+-review|compile-ladder/climb-batch-[^/]+/RECORD)\.md', f) and f not in (REVIEW, BATCH_RECORD)]
+    if others:
+        out += ['', 'Records and reviews of other batches that came in since the base `%s`. Where such a batch had no record landing of its own, this '
+                'one covers it: read them whole beside those above.' % BASE, ''] + ['- `%s`' % f for f in others]
     return '\n'.join(out)
 
 
