@@ -142,6 +142,11 @@ Together 13M to 15M for every third context, and 23M to 27M for all. The trial's
 
 For the kinds, their rates and their causes, every third context should do, by my judgement. The held list can then be checked only for the days that were read.
 
+## What it closes
+
+- **The entries of the held list that are marked for analysis,** 31 of them on 24 December, leave the list once the curator has the result: so the coordinator told the curator that day (08:40 UTC). An entry that the report doesn't cover stays, and the report names it.
+- **One kind has its count already,** and the report answers it by name: the coordinator tells the curator that nothing waits for them and that it can decide by itself. 78 messages of this kind since August, by a search of 24 December at 10:27 UTC, after the curator's words of 10:26.
+
 ## How to launch it
 
 The commands stand in `steps` of each args file. The coordinator's session starts the Workflow parts, since a worker can start no agent. The sessions without tools can be started from any shell; start them in the background with a log.
