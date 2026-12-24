@@ -16,6 +16,7 @@ import java.util.*;
 import org.objectweb.asm.*;
 
 import com.sun.fortress.runtimeSystem.Flatten;
+import com.sun.fortress.runtimeSystem.SignatureParser;
 import com.sun.fortress.compiler.codegen.CodeGen;
 import com.sun.fortress.compiler.codegen.CodeGenClassWriter;
 import com.sun.fortress.compiler.index.Function;

@@ -8,9 +8,7 @@
     This distribution may include materials developed by third parties.
 
 ******************************************************************************/
-package com.sun.fortress.compiler.codegen;
-
-import com.sun.fortress.compiler.nativeInterface.SignatureParser;
+package com.sun.fortress.runtimeSystem;
 
 // This class allows us to wrap MethodVisitor.visitMaxs Methods to
 // dump bytecodes.  It is generally used with CodeGenClassWriter.
@@ -20,8 +18,6 @@ import java.util.*;
 import org.objectweb.asm.*;
 import org.objectweb.asm.util.*;
 
-import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
-import com.sun.fortress.runtimeSystem.Naming;
 import com.sun.fortress.useful.Debug;
 
 public class ManglingMethodVisitor extends MethodVisitor {
