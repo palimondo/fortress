@@ -34,7 +34,7 @@ Read from the reports and scripts, 2026-12-24. `pe/` is `explorations/coordinato
 | `pe/boot-gap-2026-12-15.md` | Why a boot missed open questions | Promises against their homes at one commit | - | - | C G |
 | `pe/week-review-2026-12-18` | Does the record say what was said | Six windows, 107 findings | Findings without a common form | - | C G M |
 | `re/self-check-readers-2026-12-19.md` | Which reader checks best | Three readers on one window, against 19 checked problems | - | - | C G M |
-| `pe/text-spirals-2026-12-23` | What feeds a wall of text | 634 messages, 1,001 points, 798 tied to the text they answer; 21 scripts | Numbers of its own for each day; three test prompts taken for messages | Whether a text was read | C M |
+| `pe/text-spirals-2026-12-23` | What feeds a wall of text | 634 messages, 1,001 points, 798 tied to the text they answer; 22 scripts | Numbers of its own for each day; three test prompts taken for messages | Whether a text was read | C M |
 | `pe/conversation-inventory-2026-12-23` | What is open | 663 points, joined to 290 in 45 topics; `inventory.py` | Pointers are minutes; 42 of 86 texts wrongly marked as folded | - | C W G M |
 | `re/copy-practice-2026-12-24.md` | Did copies save context | 46 copies, growth by source; `count.py` | Split by characters, about 10% off | Reasoning; the cause of a turn | T K W M |
 | `re/coordinator-failures-2026-12-24` (branch) | Which mistakes come back | Conversation, facts of a moment, case format | Its own numbering, `C0001` | Documents that a script printed | C T K G M |
@@ -57,7 +57,7 @@ Read from the reports and scripts, 2026-12-24. `pe/` is `explorations/coordinato
 | `pe/task-list-archaeology.md` | Do to-do lists help agents | 158 agents, reminders, steps | - | Reasoning | w J |
 | `pe/push-refusals-2026-11-30.md` | What the permission check refuses | 283,429 calls in 4,754 files | Copies matched by call id | Days without a transcript | K w |
 | `re/workflow-redesign-2026-12-23` 01, 04 | What was asked and built, what broke | Words, comments, launch texts; `transcript.py`, `messages.py` | A month missing from the backup's tree, read from an old commit | - | C P B J G |
-| The same, 05 | Where the time went | Launches, agents, gate steps; `run-all.sh`, 20 scripts | Which run is which batch, in part by hand | Gate logs, only in `tmp/` | J w W G |
+| The same, 05 | Where the time went | Launches, agents, gate steps; `run-all.sh`, 17 scripts | Which run is which batch, in part by hand | Gate logs, only in `tmp/` | J w W G |
 | The same, 08 | Tokens lost to waits | 1,252 agents, 156,000 pairs of requests; `lapses.py` | The clock must run from sending to sending | - | w T J |
 | `re/prebuilt-rungs-2026-12-23` | Did finished patches help | 91 rungs, minutes by kind; `classify.py` | Took the readers of 05, the only reuse | - | w W B G M |
 
