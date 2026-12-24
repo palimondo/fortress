@@ -266,52 +266,24 @@ class TypeSchemaAnalyzer(implicit val ta: TypeAnalyzer) {
   
   /**
    * Checks if two type schema `s` and `t` are syntactically equivalent under
-   * alpha renaming. The static params of `s` are used to instantiate `t` and
-   * `t`'s bounds; if the instantiated type and bounds are syntactically
-   * equivalent to those of `s`, then the two type schema `s` and `t` are
-   * syntactically equivalent.
+   * alpha renaming: `t`, its static params renamed to those of `s`, is `s` with
+   * its static params, their bounds and its where clause, and the other way
+   * round, so that a name which one of the two uses without binding it is not
+   * read as the other's static param.
    */
   protected def syntacticEqGeneric(s: Type, t: Type): Boolean = {
-    
-    // A lifted static param of t stays in t's instance below, and the type of s that the
-    // instance is compared with has none, so the two differ.
-    if (getStaticParams(t).exists(_.isLifted)) return false
+    val s_sp = getStaticParams(s)
+    val t_sp = getStaticParams(t)
 
-    // Extract out the explicit static params of each.
-    // TODO: What to do about lifted static params?
-    val s_sp = getStaticParams(s).filterNot(_.isLifted)
-    val t_sp = getStaticParams(t).filterNot(_.isLifted)
-    
-    // If they don't match in kind, return false.
-    if (!equalKinds(s_sp, t_sp)) return false
-    
-    // Get the list of bounds on the static params. Each elt is Some(b) iff that
-    // static param is a type parameter.
-    val s_bds = s_sp.map(staticParamBoundType)
-    val t_bds = t_sp.map(staticParamBoundType)
-    
-    // Create the StaticParam -> StaticArg replacement list. t's static params
-    // will map to s's static params' corresponding static args.
-    val s_sp_args = s_sp.map(staticParamToArg)
-    
-    // Instantiate t and its bounds with s's static params.
-    val t_inst = staticInstantiation(s_sp_args, t).getOrElse{return false}
-    val t_bds_inst = t_bds.map { bd_opt =>
-      bd_opt.map { bd =>
-        staticInstantiation(s_sp_args, bd).getOrElse{return false}
-      }
-    } // List of Option[Type], where Some(bd) is an instantiated type param bd
-    
-    // Clear the static params of s. (t has already been instantiated.)
-    val s_typ = clearStaticParams(s)
-    
-    // Check that the instantiated body of t is equal to s, and that each
-    // instantiated bound of t is equal to the corresponding bound of s.
-    s_typ == t_inst && (s_bds, t_bds_inst).zipped.forall {
-      case (Some(sbd), Some(tbd)) => sbd == tbd
-      case (None, None) => true
-      case _ => false
+    // Whether `x`, its static params `from` renamed to `to`, is `y`.
+    def renamedIs(x: Type, from: List[StaticParam], to: List[StaticParam], y: Type) = {
+      val renaming = from.map(_.getName).zip(to.map(_.getName)).filter { case (a, b) => a != b }
+      (if (renaming.isEmpty) x else alphaRename(renaming, x)) == y
     }
+
+    // A static param's equality does not read whether it is lifted from the declaring trait.
+    equalKinds(s_sp, t_sp) && s_sp.map(_.isLifted) == t_sp.map(_.isLifted) &&
+      renamedIs(t, t_sp, s_sp, s) && renamedIs(s, s_sp, t_sp, t)
   }
   
   /**
