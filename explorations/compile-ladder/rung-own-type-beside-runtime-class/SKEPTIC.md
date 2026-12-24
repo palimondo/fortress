@@ -56,7 +56,7 @@ Each program under walk and compiled, on the rung's build and on the old code, u
 | SG1 | overloaded functions that answer own types, arrows, pairs, an inferred static argument | 3 a 4 b 5 6 7 13 7 6 | not run |
 | SH1 | the coercions of own `ZZ64` and `RR64[\T\]`, one library | 6 14 8 15 str 4.0 5000000001 | not run |
 | SF3 | an own `Boolean` as an `if`'s condition | refused, as before | the same |
-| SB1 | eleven pairs of one name in one reach: a trait's, object's, function's and method's clause against methods, a local function, an object expression, the trait's own name, a clause's alias, `bool` | eleven refusals | accepted, or a later failure |
+| SB1 | eleven pairs of one name in one reach: a trait's, object's, function's and method's clause against methods, a local function, an object expression, the trait's own name, a clause's alias, `bool` | eleven refusals on the worker's code, 'Type aa is already declared.' and so on | walk, the only old run: none of them, and a later failure at the trait's own name |
 | SB2 | valid neighbours: one name in reaches that do not overlap, a method of the variable's name, variables named `Maybe` and `List`, which an on-demand import offers | 42 43 155 47 4 3 5 | the same |
 | SB3, SB4 | the same pairs in an api | refused at the api | not run |
 
@@ -68,7 +68,7 @@ No shared state is touched, so I ran no second thread count.
 - **Did the test come first?** Yes, by the transcript: `old1`, `old2` and the walk test at 04:43 to 04:48, each with its `Expected failure:` line, the code applied at 04:48:51. The announced NoSuchMethodError came as a refusal at the link, and the report says so.
 - **Do the tests say what the specification says?** Yes. No valid program is refused that I found.
 - **Complete?** With findings 1 and 2. `BuiltinPrimitiveRewriter.java:192-204` still reads a declared type's bare name, a known expected failure (`XXXNativeHelperOwnCharCompiled`).
-- **The part that is left out.** The worker's reason holds: his trial shows the three team tests red (`XXX7h`, `XXX9c`, `XXX9d`), since an error of the type pass keeps the unit from the expression pass. The section allows the move only without a change of behaviour.
+- **The part that is left out.** The worker's reason holds: the trial shows the three team tests red (`XXX7h`, `XXX9c`, `XXX9d`), since an error of the type pass keeps the unit from the expression pass. The section allows the move only without a change of behaviour.
 - **Smallest?** Yes. A quiet value in place of a loud failure: none.
 - **The count stage,** once on each tree at the worker's commit, one after the other, under load 13 to 17: base 1m57s (user 137 s), rung 2m47s (user 154 s), each `#total 0`, `#locations 0`, `#crash none`; the tables are equal, and so are the two `run.txt` files after each tree's path is replaced. After my repairs I ran it no more: the tables are those of the worker's commit.
 
