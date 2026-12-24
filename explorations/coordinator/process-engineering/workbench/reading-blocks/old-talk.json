@@ -1,0 +1,10 @@
+{
+ "out": "/tmp/claude-0/s/942566632896/scratchpad/old-talk/run",
+ "name": "ot", "lanes": 6, "most": 48000, "cap": 6, "whole": 14500000,
+ "counted": "old-talk-counted.json",
+ "stretches": ["a92c4972-7b24..eae34322-c871", "0aaa1ac9-17d2..dc505aed-f82e", "1b8bdba4-d950..06129a1c-acbe"],
+ "readings": {
+  "1": {"reader": "middle", "effort": "medium", "cut": "stretch", "plan": 1.3, "limit": 300000},
+  "2": {"reader": "large", "effort": "low", "cut": "stretch", "plan": 2.0, "limit": 300000}
+ }
+}

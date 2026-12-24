@@ -199,7 +199,7 @@ The same evening, for 6 dollars, a try of the whole program on one context among
 
 1. **The curator sees the queries and the names of the values.** Both were promised to them.
 2. **A proof of query 1 on a morning that nobody here has looked at,** by somebody who has mended nothing.
-3. **One stretch each of August, October and November,** read by the middle and the large reader and judged by somebody else. Until that holds, nothing older than mid-November is read.
+3. **One stretch each of August, October and November,** read by the middle and the large reader and judged by somebody else. Until that holds, nothing older than mid-November is read. Done the same evening: both bars hold in all three, October with the least to spare (`OLD-TALK.md`).
 4. Then the newest third, by `newest.py`: December first, and a proof by script after each part.
 
 ## Where it lies

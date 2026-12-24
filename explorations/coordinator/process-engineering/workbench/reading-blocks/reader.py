@@ -402,7 +402,7 @@ class Reading(Sessions):
 
     def turn(self, job, text, session, again=False):
         """One turn: all that it wrote. Of an answer that hit the cap the program's own result holds the last piece alone."""
-        begun = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
+        begun = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds')[:23]          # to the second, the end of the turn before it would count as this one's
         said, ok = self.call(job.label, job.role, text, session, again)
         pieces, seen = [], set()
         for path in glob.glob(os.path.expanduser('~/.claude/projects/*/%s.jsonl' % session)):
