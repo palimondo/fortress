@@ -31,6 +31,8 @@ Row 1181 as its whole new line (its claim said that an alias binds nothing):
 
 | 1181 | an import alias of a variable or an operator binds nothing on both paths: after `import SkVarApi.{counter => ctr}` a use of `ctr` is refused, 'Variable ctr is not defined.', and `import A.{ opr + => BOXPLUS }` leaves `BOXPLUS` the library's alone; an alias of a type or an object binds | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Import Statements" | `ProjectFortress/tests/XXXImportAliasOperatorWalk.fss` | ours; climb batch 45 rung L | siblings: R-13, NEW-L-1, NEW-L-3. The variable: `explorations/compile-ladder/rung-export-var/probes/skeptic/SkAlias.fss`, in the parent of `ab067d9b6`. The operator: walk 'Failed to find any matching overload', compiled 'Could not check call to operator'. Name binding keeps the aliases of the functions and the types that an import names (`ProjectFortress/src/com/sun/fortress/compiler/disambiguator/TopLevelEnv.java`, `addAliasesFrom`), and none of a variable (`aliasIds`); why an operator's is not found there was not looked at. An aliased function: walk runs it (`tests/ImportAliasFunctionWalk.fss`). |
 
+A note for row 1147 (`ledger.py note 1147`): So too an operator that one import declares as a trait's functional method and another as a function at the same parameter types.
+
 Row 1659, its reproducer cell: `ProjectFortress/tests/XXXImportLocalCollision.fss` in place of `none`. The team's test shows the row's gap, a component's own `trait U` beside `import TestImports1.{...}`, now that its component has the name of its file.
 
 New rows, for the section "3. Traits, objects and components"; `ledger.py check --rows` finds nothing in them but the missing numbers:
