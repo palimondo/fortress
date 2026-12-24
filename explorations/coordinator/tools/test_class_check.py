@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Tests of class-check.py, the gate's class check: python3 -B test_class_check.py
+
+First with a stand-in for link-check.sh, which answers what the folder's file "answer" holds. Then with link-check.sh itself,
+on classes made by hand in the place of a track's: with a fault planted the step is red and names it, and without the fault it
+is not (about half a minute; it needs a built tree, this one or the one that LINK_TREE names). Last, known.tsv and the
+tracks against the tree: each line of known.tsv has an open row of the gap ledger."""
+import glob
+import importlib.util
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TREE = os.path.abspath(os.path.join(HERE, *['..'] * 3))
+BUILT = os.path.abspath(os.environ.get('LINK_TREE') or TREE)
+root, bad = tempfile.mkdtemp(), 0
+at = lambda *p: os.path.join(root, *p)
+T, L, C = 'explorations/coordinator/tools/', 'tmp/g/', 'ProjectFortress/test-caches/'
+
+
+def put(p, t):
+    os.makedirs(os.path.dirname(at(p)), exist_ok=True)
+    with open(at(p), 'w', encoding='utf-8') as f:
+        f.write(t)
+
+
+def check(ok, name, *more):
+    global bad
+    bad += not ok
+    print(('ok   ' if ok else 'BAD  ') + name + ('' if ok else ': ' + ' | '.join(map(str, more))))
+
+
+def step(part, **env):
+    r = subprocess.run([sys.executable, '-B', at(T + 'class-check.py'), L, part], cwd=root, capture_output=True, text=True, encoding='utf-8', env=dict(os.environ, **env))
+    return r.returncode, r.stdout + r.stderr
+
+
+def folder(p, *names, answer=''):
+    """A caches folder with these jars, of which the stand-in says what answer holds."""
+    for n in names:
+        put(p + '/bytecode_cache/' + n + '.jar', n)
+    put(p + '/answer', answer)
+
+
+ONE, PRELUDE = 'fortress.FortressLibrary', 'fortress.CompilerBuiltin'
+GONE = 'new\tNO METHOD: help of T$Helper\thelp(): void of T$Helper, in run of T\tT$Helper.help()V in T.run()V\n'
+KNOWN = 'R-1\tNO BODY: area of T$Shape\tT$Square has no area(): int\tT$Square : area()I\n'
+
+
+def tracks():
+    folder(C + 'fast-onelibrary', ONE, 'OneTest')
+    folder(C + 'fast-compiler', PRELUDE, 'Compiled1')
+    folder(C + 'fast-othercompiler', PRELUDE, 'Other1')
+    folder(C + 'fast-library', 'Library1')
+
+
+shutil.copytree(os.path.join(HERE, 'link-check'), at(T + 'link-check'))
+shutil.copy(os.path.join(HERE, 'class-check.py'), at(T))
+os.rename(at(T + 'link-check/link-check.sh'), at('real'))
+put(T + 'link-check/known.tsv', '# rows\nR-1\t^NO BODY: area\nR-2\t^NO CLASS: gone\n')
+put(T + 'link-check/link-check.sh', '''#!/bin/bash
+echo "$(basename "$PWD") $*" >> %s
+table=$2 ; shift 2 ; run= ; [ "$1" != -run ] || { run=$2 ; shift 2 ; }
+[ ! -e "$1/dies" ] || { echo "link-check: it stopped" >&2 ; exit 2 ; }
+[ ! -e "$1/empty" ] || { echo "NOTHING READ: no class file in what is to be checked." ; exit 0 ; }
+[ -z "$run" ] || echo "run of $run: exit $(cat "$1/run" 2>/dev/null || echo 0), last line: total 5 s"
+echo "1,234 classes read, objects can be made of 5; 6 calls" ; cp "$1/answer" "$table"
+''' % at('args'))
+args = lambda: open(at('args')).read()
+
+folder(L + 'onelib-jars', ONE)
+folder(L + 'suite-compiled/prelude/root/pristine', PRELUDE, 'fortress.AnyType')
+tracks()
+rc, out = step('suites')
+check(rc == 0 and out.count('CHECKED\t') == 6 and 'NEW' not in out and out.count('1,234 classes\tnew 0\tknown none') == 6, 'the two libraries and the four tracks are read, and with nothing new it is green', rc, out)
+calls = args()
+check(re.search(r'class-check/fast-library \S*/pristine/bytecode_cache/fortress.AnyType.jar \S*/pristine/bytecode_cache/fortress.CompilerBuiltin.jar\n', calls)
+      and re.search(r'class-check/fast-onelibrary\n', calls), 'a track that compiled no library is read with the gate\'s, and one that did with its own', calls)
+check(os.listdir(at(C)) == [] and os.path.exists(at(L + 'class-check/fast-compiler/bytecode_cache/Compiled1.jar')), 'the tracks\' folders stand with the gate\'s logs', os.listdir(at(C)))
+
+shutil.rmtree(at(C))
+put(L + 'class-check/fast-compiler/answer', KNOWN + KNOWN)
+rc, out = step('suites')
+check(rc == 0 and 'CHECKED\tfast-compiler\t1,234 classes\tnew 0\tknown R-1 2\n' in out, 'run again when testSystem has deleted test-caches: it reads the folders that it kept; and a known finding is told, not red', rc, out)
+
+folder(C + 'fast-compiler', PRELUDE, 'Compiled2', answer=KNOWN + GONE + GONE)
+put(L + 'onelib-jars/answer', GONE)
+rc, out = step('suites')
+check(rc == 1 and out.count('NEW\t') == 1 and 'NEW\tNO METHOD: help of T$Helper\tone-library 1, fast-compiler 2\thelp(): void of T$Helper, in run of T\n' in out, 'a new finding is red, named once, with each folder that has it', rc, out)
+check(os.listdir(at(L + 'class-check/fast-compiler/bytecode_cache')) .count('Compiled1.jar') == 0 and 'one-library.tsv' in os.listdir(at(L + 'class-check')), 'a second testFast\'s folder takes the place of the first\'s, and every case stands in a table', os.listdir(at(L + 'class-check')))
+put(L + 'onelib-jars/answer', ''.join(GONE.replace('help of', 'help%d of' % i) for i in range(45)))
+rc, out = step('suites')
+check(rc == 1 and out.count('NEW\t') == 41 and 'NEW\tand 6 more findings' in out, 'forty findings are named, and the rest counted', rc, out)
+
+folder(L + 'onelib-jars', ONE)
+shutil.rmtree(at(L + 'class-check'))
+tracks()
+shutil.rmtree(at(C + 'fast-library'))
+os.remove(at(C + 'fast-othercompiler/bytecode_cache/Other1.jar'))
+put(C + 'fast-compiler/dies', '')
+put(C + 'fast-onelibrary/empty', '')
+rc, out = step('suites')
+check(rc == 1 and out.count('NOT CHECKED\t') == 4 and out.count('no program in') == 2 and 'fast-compiler\tlink-check: it stopped' in out and 'fast-onelibrary\tNOTHING READ' in out,
+      'red too: a track that is missing, one that holds the library alone, a check that fails, and one that reads nothing', rc, out)
+shutil.rmtree(at(L + 'onelib-jars'))
+check('NOT CHECKED\tone-library\tno fortress.FortressLibrary.jar in' in step('suites')[1], 'and a library that is not there')
+
+MG = L + 'microgpt-compiled/'
+for program, source in (('MicroGptFlatQuick', 'c4/w/src'), ('MicroGptAplQuick', 'apl/x/mg'), ('MicroGptQuick', 'c5/w/src')):
+    put(MG + program + '.txt', '== run: exit 0\nrc=0 secs=48 %s link=0\n' % program)
+    folder(MG + 'run-%s-Ab1c/caches' % program, ONE, program, answer=KNOWN)
+    os.makedirs(at(MG + 'run-%s-Ab1c' % program, source))
+os.remove(at('args'))
+rc, out = step('models')
+check(rc == 0 and out.count('CHECKED\t') == 3 and out.count('\tknown R-1 1\texit 0, last line: total 5 s\n') == 3 and 'src -o' in args() and '-run MicroGptQuick ' in args(), 'the three model programs are run in their own folders, and read', rc, out, args())
+put(L + 'class-check/met-suites.txt', 'R-1\n')
+check(step('models')[1].count('NOT MET\t') == 1 and 'NOT MET\tR-2\t' in step('models')[1] and step('models')[0] == 0, 'a line of known.tsv that nothing met is told, not red')
+put(MG + 'MicroGptQuick.txt', 'rc=1 secs=48 MicroGptQuick link=1 | wall: x\n')
+os.remove(at('args'))
+rc, out = step('models')
+check(rc == 0 and 'NOT RUN\tMicroGptQuick' in out and '-run MicroGptQuick ' not in args() and 'CHECKED\tMicroGptQuick' in out, 'a program that mg-compiled.sh could not run is told, not red, and what it compiled is read', rc, out, args())
+put(MG + 'run-MicroGptAplQuick-Ab1c/caches/run', '1')
+rc, out = step('models')
+check(rc == 1 and 'NOT CHECKED\tMicroGptAplQuick\tthe run that makes the classes failed: exit 1' in out, 'one that ran there and fails here is red', rc, out)
+shutil.rmtree(at(MG))
+rc, out = step('models')
+check(rc == 1 and out.count('NOT CHECKED\t') == 3, 'and so are programs that are not there', rc, out)
+
+# The tool itself, on a track with classes made by hand.
+if os.path.isdir(BUILT + '/ProjectFortress/build/com'):
+    os.replace(at('real'), at(T + 'link-check/link-check.sh'))
+    shutil.copy(os.path.join(HERE, 'link-check/known.tsv'), at(T + 'link-check'))
+    java, env = '/usr/lib/jvm/java-25-openjdk-amd64/bin/java', dict(os.environ, LC_ALL='C.UTF-8')
+    env.pop('JAVA_TOOL_OPTIONS', None)
+    asm = [j for j in glob.glob(BUILT + '/ProjectFortress/third_party/asm/asm-9*.jar') if 'sources' not in j][0]
+
+    def by_hand(*case):
+        shutil.rmtree(at(L), ignore_errors=True)
+        for p, library in [(L + 'onelib-jars', ONE), (L + 'suite-compiled/prelude/root/pristine', PRELUDE), (C + 'fast-onelibrary', ONE)] + [(C + t, PRELUDE) for t in ('fast-compiler', 'fast-othercompiler', 'fast-library')]:
+            subprocess.run([java, '-cp', asm, HERE + '/link-check/HandMade.java', at(p)] + (list(case) if p.endswith('fast-library') else ['NONE', 'mended']), check=True, env=env, stderr=subprocess.DEVNULL)
+            (shutil.copy if p.startswith(C) else os.rename)(at(p, 'bytecode_cache/T.jar'), at(p, 'bytecode_cache/%s.jar' % library))      # a track's is read after T.jar, whose classes count
+        return step('suites', LINK_TREE=BUILT)
+
+    rc, out = by_hand('NO METHOD', 'mended')
+    check(rc == 0 and out.count('CHECKED\t') == 6 and 'NEW' not in out, 'classes made by hand, each in order: green', rc, out)
+    rc, out = by_hand('NO METHOD')
+    check(rc == 1 and out.count('NEW\t') == 1 and 'NEW\tNO METHOD: help of T$Helper\tfast-library 1\thelp(): void of T$Helper, in run of T\n' in out, 'the same with a call of a method that is not there: red, and it is named', rc, out)
+else:
+    check(False, 'the tool itself was not tried: %s is not built' % BUILT)
+
+spec = importlib.util.spec_from_file_location('class_check', os.path.join(HERE, 'class-check.py'))
+class_check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(class_check)
+with open(TREE + '/build.xml', encoding='utf-8') as f:
+    fast = re.search(r'<target name="testFast".*?</target>', f.read(), re.S).group(0)
+check(sorted(re.findall(r'<fastTrack id="(\w+)"', fast)) == sorted([t[5:] for t in class_check.TRACKS] + ['misc']), 'its tracks are those of build.xml\'s testFast', re.findall(r'<fastTrack id="(\w+)"', fast))
+status = {}
+with open(TREE + '/explorations/fortress-gap-ledger.md', encoding='utf-8') as f:
+    for l in f:
+        m = re.match(r'\| (\d+) \| ', l)
+        if m:
+            status['R-' + m.group(1)] = re.split(r'(?<!\\) \| ', l)[2].strip()
+with open(os.path.join(HERE, 'link-check/known.tsv'), encoding='utf-8') as f:
+    rows = [l.split('\t')[0] for l in f if l.startswith('R-')]
+closed = [r + ' ' + status.get(r, 'no such row') for r in rows if status.get(r, 'FIXED') in ('FIXED', 'RETIRED', 'DUPLICATE')]
+check(rows and not closed, 'each line of known.tsv has an open row of the gap ledger', closed)
+shutil.rmtree(root)
+print('problems: %d' % bad)
+sys.exit(1 if bad else 0)

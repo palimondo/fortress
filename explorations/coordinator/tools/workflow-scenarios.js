@@ -173,6 +173,10 @@ const gateRepair = () => ({ decision: 'repair', forCurator: [], instructions: ['
 // The count stage red on its stale copy, and a repair of its tools alone (climb batch 38's gate repair).
 const COUNT_STALE = 'checker count (step 8): SHADOW STALE   the instrumented StaticChecker copy no longer matches the tracked one'
 const COUNT_TOOLS = ['explorations/coordinator/tools/checker-count/shadow-src/com/sun/fortress/compiler/StaticChecker.java', 'explorations/coordinator/tools/checker-count/run.sh', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
+// The class check red on a defect that the base has too: the repair gives it a row and a line of known.tsv.
+const CLASS_NEW = 'class check: NEW NO METHOD: help of T$Helper, fast-compiler 1'
+const CLASS_KNOWN = ['explorations/coordinator/tools/link-check/known.tsv', 'explorations/fortress-gap-ledger.md', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
+const CLASS_RUN_OK = { how: 'stage', test: 'class check', verdict: 'pass', lines: '0 new; 0 new' }
 const COUNT_RUN_OK = { how: 'stage', test: 'checker count', verdict: 'pass', lines: 'COUNT SAME 0' }
 // A repair that withdraws the compiled test the gate was red on.
 const WITHDRAWN = [STUB_TEST, 'ProjectFortress/compiler_tests/XXXStub.fss', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
@@ -202,7 +206,7 @@ const SPEC_ONLY = ['Specification/appendices/changes.tex', 'explorations/compile
 const SCEN = [
   { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, record, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'microgpt-compiled.1', 'skill-touched.1'],
     // What each role has to have before it, whatever else changes in its text.
-    promptHas: { gate: ['never two at once', 'gate-beside.sh', 'Last, that nobody changed the code under you', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
+    promptHas: { gate: ['never two at once', 'gate-beside.sh', '$T/class-check.py $L suites', 'Last, that nobody changed the code under you', 'export BATCH=0 BASE=BASE BASE_BUILD=' + BASE_BUILD + ' GATE=gate LEAVING=tests/FixtureLeaves.fss'],
       review: ['## What the record\'s writer returned', 'List each such line in `respelled`', 'landing-check $BASE', 'You are the first to read the changes together'],
       commit: ['return each program in `candidatesRouted`', 'has to run with nothing beside it', ' TESTED=abc9999',  'git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable', 'The push is not held.'],
       gather: ['ant compileAll', 'that row gets its number now'],
@@ -409,6 +413,10 @@ const SCEN = [
     after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'judge:gate': ['tools/after-repair/stages-fit.sh'] } },
   { name: 'G4 as G3, the repair returns no run of the stage: the whole gate', over: { gate: red([COUNT_STALE]), 'judge:gate': gateRepair, 'repair:gate': repairStub(COUNT_TOOLS, []) },
     after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed the tools of checker count and returned no passing run of it' },
+  { name: 'G5 the gate red on a finding of the class check that the base has too, the repair gives it its row and its line, and runs the stage: nothing else runs', over: { gate: red([CLASS_NEW]), 'judge:gate': gateRepair, 'repair:gate': repairStub(CLASS_KNOWN, [CLASS_RUN_OK], [{ line: 1, test: 'class check' }]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptHas: { 'judge:gate': ['A line NEW of the class check'], 'repair:gate': ['two parts, `suites` and `models`'] } },
+  { name: 'G6 as G5, the repair returns no run of the stage: the whole gate', over: { gate: red([CLASS_NEW]), 'judge:gate': gateRepair, 'repair:gate': repairStub(CLASS_KNOWN, []) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'it changed the tools of class check and returned no passing run of it' },
   { name: 'B1 launched without args.baseBuild', over: {}, args: { base: 'BASE' }, agents: '', threwWith: 'args.baseBuild is required' },
   { name: 'L1 the weekly limit as a null from the second rung\'s skeptic on', over: {}, limitAt: 'skeptic:S1', limitAs: 'null',
     agentsPrefix: 'disk, rung:S0, skeptic:S0, rung:S1, skeptic:S1, skeptic:S1:attempt2, skeptic:S1:attempt3', halts: 'skeptic:S1' },
