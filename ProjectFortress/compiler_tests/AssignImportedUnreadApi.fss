@@ -1,0 +1,5 @@
+component AssignImportedUnreadApi
+export AssignImportedUnreadApi
+var shared: ZZ32 = 1
+readShared(): ZZ32 = shared
+end

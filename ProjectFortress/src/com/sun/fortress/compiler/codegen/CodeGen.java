@@ -3005,11 +3005,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Id var = vr.getVarId();
         VarCodeGen r = getLocalVarOrNull(var);
 
-        if (r != null) {
-            compile(rhs, Wanted.at(r.fortressType));
-            r.assignValue(this.mv);
-        } else
-            compile(rhs, Wanted.ANY);
+        if (r == null) r = importedVar(vr);
+        compile(rhs, Wanted.at(r.fortressType));
+        r.assignValue(this.mv);
         // All statements need to leave a value on the stack.
         return pushVoid();
     }
@@ -7936,6 +7934,41 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             ((TraitType) ot.unwrap()).getArgs().isEmpty();
     }
 
+    /* The top-level variable or object of an api that v, a read of it or the left side of an
+       assignment to it, names, brought into scope at its first use. */
+    private VarCodeGen importedVar(VarRef v) {
+        debug("fresh import ", v);
+        Id id = v.getVarId();
+        List<StaticArg> lsargs = v.getStaticArgs();
+        VarCodeGen vcg;
+        Type ty = NodeUtil.getExprType(v).unwrap();
+        ty = typeAnalyzer.normalize(ty);
+        /* A built-in number object is no singleton (forObjectDeclPrePass): its class has
+           no field that holds a sole value, so its name is not compiled as a value. */
+        if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty, thisApi()) != null &&
+            ((TraitType) ty).getName().getText().equals(id.getText()))
+            throw sayWhat(v, "Can't compile the number type " + id.getText() + " as a value yet");
+        /* TODO if ty is an intersection type,
+         * need to be sure it really is normalized.
+         * Because of bugs in static analysis, it is not.
+         * For now, defer normalization till run time.
+         */
+        /* The field that the declaring component writes, a tuple boxed in it
+           (generateVarDeclInnerClass). */
+        String tyDesc = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD);
+        String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
+        if (importedVarIsMutable(id)) {
+            vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
+                                                      NamingCzar.SINGLETON_FIELD_NAME);
+        } else {
+            vcg = new VarCodeGen.StaticBinding(id, lsargs, ty,
+                                               className,
+                                               NamingCzar.SINGLETON_FIELD_NAME, tyDesc);
+        }
+        addStaticVar(vcg);
+        return vcg;
+    }
+
     private Left forVarRef(VarRef v, Wanted wanted) {
         List<StaticArg> lsargs = v.getStaticArgs();
         Id id = v.getVarId();
@@ -7951,36 +7984,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     "()" + NamingCzar.descFortressZZ32);
             return own(v);
         }
-        if (vcg == null) {
-            debug("forVarRef fresh import ", v);
-            Type ty = NodeUtil.getExprType(v).unwrap();
-            ty = typeAnalyzer.normalize(ty);
-            /* A built-in number object is no singleton (forObjectDeclPrePass): its class has
-               no field that holds a sole value, so its name is not compiled as a value. */
-            if (ty instanceof TraitType && NamingCzar.payloadObjectClass(ty, thisApi()) != null &&
-                ((TraitType) ty).getName().getText().equals(id.getText()))
-                throw sayWhat(v, "Can't compile the number type " + id.getText() + " as a value yet");
-            /* TODO if ty is an intersection type,
-             * need to be sure it really is normalized.
-             * Because of bugs in static analysis, it is not.
-             * For now, defer normalization till run time.
-             */
-            /* The field that the declaring component writes, a tuple boxed in it
-               (generateVarDeclInnerClass). */
-            String tyDesc = NamingCzar.jvmTypeDesc(ty, thisApi(), Flatten.Role.FIELD);
-            String className = NamingCzar.jvmClassForToplevelDecl(id, packageAndClassName);
-            if (importedVarIsMutable(id)) {
-                vcg = new VarCodeGen.MutableStaticBinding(id, ty, className,
-                                                          NamingCzar.SINGLETON_FIELD_NAME);
-            } else {
-                vcg = new VarCodeGen.StaticBinding(id, lsargs, ty,
-                                                   className,
-                                                   NamingCzar.SINGLETON_FIELD_NAME, tyDesc);
-            }
-            addStaticVar(vcg);
-
-
-        }
+        if (vcg == null) vcg = importedVar(v);
         addLineNumberInfo(v);
         debug("forVarRef ", v , " Value = ", vcg);
         String static_args = NamingCzar.instantiatedGenericDecoration(lsargs, thisApi());
