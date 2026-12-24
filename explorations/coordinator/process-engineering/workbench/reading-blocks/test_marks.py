@@ -54,7 +54,7 @@ OWED = [('user', 'One use for the register is my letters. Can it find a name? Bu
         ('assistant', 'A hook is on the shelf.'),
         ('user', 'Not that hook, thank you.')]
 TALK += OWED
-# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 30. "between" is a text between two calls
+# a third talk, by itself, for what the lists put first, fold and leave out: 1 to 29. "between" is a text between two calls
 LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. Put the paint on the shopping list. Always lock the shed.'),
          ('assistant', "The gate is on the list for Saturday. The paint is on the list. I've recorded the rule about the shed."),
          ('user', 'I said it before: order the seeds. And is the shed dry or not?'),
@@ -68,11 +68,22 @@ LISTS = [('user', 'Order the seeds for spring. Is the shed dry? Mend the gate. P
          ('assistant', 'May I burn the leaves? Shall I sweep the yard?'),
          ('user', 'Burn them. EXACTLY what I meant about the wall.'),
          ('assistant', 'The leaves are burnt. May I sweep the yard now? The broom could go to the shed.'),
-         ('user', 'There is ash all over the path! Why did it take so long? And the yard, not today. The dog needs a new house, a red one. The cat too. A bowl as well.'),
+         ('user', 'There is ash all over the path! Why did it take so long? And the yard, not today. The dog needs a new house, a red one. The cat too. A bowl as well. And a brush.'),
          ('assistant', 'It took long since the leaves were wet. The dog gets its house: I start on Monday.'),
          ('user', 'Wet is no reason. The birds are what I care about in the hedge.'),
          ('assistant', 'Dog, day one: the boards are here. Shall I open the hedge batch? The hedge is not begun.'),
-         ('assistant', 'The first wall of the house stands.')]
+         ('assistant', 'The first wall of the house stands.'),
+         ('user', 'I said a red one, that was a slip, I meant a blue one. Never mind the cat. The shed needs a lamp.'),
+         ('assistant', "Yes. I'm buying the lamp today."),
+         ('assistant', 'The lamp is bought. The wires for it come next week.'),
+         ('assistant', 'Shall I write the lamp into the book as a rule? Shall I clean the oven, and shall I fix the tap? Which colour for the door?'),
+         ('user', 'Yes, write it down. Yes, the oven and the tap.'),
+         ('assistant', 'The lamp stands in the book, on the list of rules. The oven is clean. It took 3 hours. The tap waits until the plumber comes. The door gets grey, as the book says.'),
+         ('assistant', 'I could paint the roof in spring.'),
+         ('assistant', 'Shall I paint the roof in spring, or now?'),
+         ('user', 'Now. Should we air the beds and the attic?'),
+         ('assistant', 'The beds: yes, tomorrow. The attic: no, it is full. The well waits until the frost is over.'),
+         ('assistant', 'As I said, the well has to wait for the frost.')]
 said = lambda *L: '\n'.join(json.dumps(x) for x in L)
 
 
@@ -243,16 +254,45 @@ def lists():
     point(14, 'request', 'The dog needs a new house, a red one.', subject='dog')
     point(14, 'request', 'The cat too.', subject='cat')
     point(14, 'request', 'A bowl as well.', subject='bowl')
+    point(14, 'request', 'And a brush.', subject='brush')
     point(15, 'answer', 'It took long since the leaves were wet.', i(14, 2), subject='leaves')
     point(15, 'promise', 'The dog gets its house: I start on Monday.', i(14, 4), subject='dog')
     point(16, 'reject', 'Wet is no reason.', i(15, 1), subject='leaves')
     point(16, 'accept', 'The birds are what I care about in the hedge.', dict(how='page'), subject='birds')
     point(17, 'inform', 'Dog, day one: the boards are here.', i(15, 2), more=done, subject='dog')
     point(17, 'offer', 'Shall I open the hedge batch?', restates=[dict(id=i(9, 5))], subject='hedge')
+    point(19, 'retract', 'that was a slip', retracts=[dict(id=i(14, 4))], subject='dog')
+    point(19, 'retract', 'Never mind the cat.', retracts=[dict(id=i(14, 5))], subject='cat')
+    point(19, 'request', 'The shed needs a lamp.', subject='lamp')
+    point(20, 'promise', 'Yes.', i(19, 3), subject='lamp')
+    point(20, 'promise', "I'm buying the lamp today.", i(19, 3), subject='lamp')
+    point(21, 'inform', 'The lamp is bought.', i(19, 3), more=done, subject='lamp')
+    point(21, 'promise', 'The wires for it come next week.', i(19, 3), subject='wires')
+    point(22, 'offer', 'Shall I write the lamp into the book as a rule?', subject='lamp rule')
+    point(22, 'offer', 'Shall I clean the oven', subject='oven')
+    point(22, 'offer', 'shall I fix the tap?', subject='tap')
+    point(22, 'question', 'Which colour for the door?', subject='door')
+    point(23, 'accept', 'Yes, write it down.', i(22, 1), subject='lamp rule')
+    point(23, 'accept', 'Yes, the oven and the tap.', i(22, 2), i(22, 3), subject='kitchen')
+    point(24, 'inform', 'The lamp stands in the book, on the list of rules.', i(23, 1), more=done, subject='lamp rule')
+    point(24, 'inform', 'The oven is clean.', i(22, 2), more=done, subject='oven')
+    point(24, 'inform', 'It took 3 hours.', i(23, 2), subject='oven')
+    point(24, 'promise', 'The tap waits until the plumber comes.', i(22, 3), more=['deferred'], subject='tap')
+    point(24, 'decide', 'The door gets grey, as the book says.', i(22, 4), subject='door')
+    point(25, 'suggest', 'I could paint the roof in spring.', more=['deferred'], subject='roof')
+    point(26, 'offer', 'Shall I paint the roof in spring, or now?', restates=[dict(id=i(25, 1))], subject='roof')
+    point(27, 'accept', 'Now.', i(26, 1), subject='roof')
+    point(27, 'suggest', 'Should we air the beds and the attic?', subject='beds')
+    point(28, 'promise', 'The beds: yes, tomorrow.', i(27, 2), subject='beds')
+    point(28, 'reject', 'The attic: no, it is full.', i(27, 2), subject='attic')
+    point(28, 'promise', 'The well waits until the frost is over.', more=['deferred'], subject='well')
+    point(29, 'inform', 'As I said, the well has to wait for the frost.', more=['deferred'], restates=[dict(id=i(28, 3))], subject='well')
     K.keep('marks-hand', L, 'by hand', 'conversation')
     M = Q.Marks('hand')
     of = {i_: (s, by) for s, by, p, again in M.owed() for i_ in (p['id'], *again)}
     E = {x[2]['id']: (g, [y[2]['id'] for y in below]) for g, x, below in M.entries()}
+    # a promise that leads to an offer hangs on the yes to it
+    assert i(24, 4) in E[i(23, 2)][1], E
     # that a repetition is done says nothing of the first; a question is answered with its repetition
     assert of[i(1, 1)] == ('open', '') and of[i(3, 1)][0] == 'said to be done' and ('said to be done, if %s says the same' % i(3, 1), i(4, 1)) in M.hints(M.points[i(1, 1)]), of
     assert of[i(1, 2)] == of[i(3, 2)] == ('answered', i(4, 2)) and E[i(1, 1)][0] == 'asked' and E[i(3, 1)][0] == 'said', (of, E)
@@ -268,6 +308,21 @@ def lists():
     assert E[i(14, 4)] == ('perhaps', [i(15, 2)]), E
     # a yes to how they were understood asks for nothing, and one on a page is counted
     assert i(12, 2) not in of and E[i(16, 2)][0] == 'pages', E
+    # their own word takes a thing back if it says so; a slip that they put right leaves it open, with a hint
+    assert of[i(14, 5)] == ('taken back', i(19, 2)) and of[i(14, 4)][0] != 'taken back' and ('perhaps taken back', i(19, 1)) in M.hints(M.points[i(14, 4)]), of
+    # what an offer wanted written down is done once it stands on a list; a yes in half of an answer is not refused by the other half
+    assert of[i(23, 1)] == ('said to be done', i(24, 1)) and of[i(27, 2)] == ('taken on', i(28, 1)), of
+    # of a wish that was said to be done, only what was promised with that word or after it is still in front
+    out = shown(Q, 'hand', '--owed')
+    assert '"The wires for it come next week."' in out and '"I\'m buying the lamp today."' not in out and 'and 1 small step, 1 earlier promise' in out, out
+    # what the coordinator settled itself since doesn't wait for the curator; what they said yes to in other words isn't put off; nothing is told twice
+    waits = {p['id']: (kind, again) for kind, p, again in M.asks()}
+    assert waits[i(22, 4)][0] == 'settled alone' and i(25, 1) not in waits and out.count('the frost') == 1, (waits, out)
+    # each offer that a yes covers, with what became of it
+    out = shown(Q, 'hand', '--yes', ident(23))
+    assert 'since then, said to be done by %s' % i(24, 2) in out and 'since then, put off by %s' % i(24, 4) in out, out
+    out = shown(Q, 'hand', '--context', 'oven')
+    assert '.3 says: "It took 3 hours."' in out and '.2 offers' not in out and '.2 says it is done: "The oven is clean."' in out, out
     # offers: a yes to other words of the text, and an ask that was put again
     assert M.fate(M.points[i(7, 3)]) == ('perhaps covered, the yes leads to other words of this text', i(10, 1)), M.fate(M.points[i(7, 3)])
     waits = {p['id']: (kind, again) for kind, p, again in M.asks()}
@@ -279,7 +334,7 @@ def lists():
     assert 'for 40 crowns"' in out and '  ' + text[ident(8)].text in out and '   | The wall is yours to decide.' in out, out
     # the list: several things of one message below its line, with what became of the rest
     out = shown(Q, 'hand', '--owed')
-    assert '%s 01-01 10:14 you, 2 things; of the others in this message: ' % ident(14) in out and '\n  .5 request: "The cat too."\n  .6 request: "A bowl as well."' in out, out
+    assert '%s 01-01 10:14 you, 2 things; of the others in this message: ' % ident(14) in out and '\n  .6 request: "A bowl as well."\n  .7 request: "And a brush."' in out, out
     assert "I'm looking for the ladder" not in out and '1 small steps, said between two calls: --steps' in out and "I'm looking for the ladder" in shown(Q, 'hand', '--owed', '--steps') and 'The leaves are burnt' in out, out
     J = [json.loads(x) for x in shown(Q, 'hand', '--owed', '--json').split('\n') if x]
     assert {x['group'] for x in J if x['id'] == i(9, 3)} == {'promised'} and [x['under'] for x in J if x['id'] == i(9, 3)] == [i(8, 1)]
