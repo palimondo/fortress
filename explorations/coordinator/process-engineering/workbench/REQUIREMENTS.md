@@ -1,4 +1,4 @@
-<!-- The requirements of the process engineering workbench, the substrate on which the revival's studies of its own work are to run: who uses it and for what, the curator's ideas of 2026-12-24 with their words and times, eighteen case studies (earlier studies, the two that wait, questions of that morning), the requirements that follow, W-1 to W-32, sorted by when each must hold, with a test for each, what it is not to do, what the prototype has shown, and the open questions. The ground for DESIGN.md beside it and for a Fable review of both; STUDIES.md beside it lists every earlier study. -->
+<!-- The requirements of the process engineering workbench, the substrate on which the revival's studies of its own work are to run: who uses it and for what, the curator's ideas of 2026-12-24 with their words and times, nineteen case studies (earlier studies, the two that wait, questions of that morning), the requirements that follow, W-1 to W-33, sorted by when each must hold, with a test for each, what it is not to do, what the prototype has shown, and the open questions. The ground for DESIGN.md beside it and for a Fable review of both; STUDIES.md beside it lists every earlier study. -->
 
 # The workbench: requirements
 
@@ -26,6 +26,7 @@ Each study so far took what it needed out of the raw session transcripts with sc
 - **No caveat that is obvious** in the files (09:12).
 - **What was measured is stored, the rest is computed.** The tokens spent "at this moment is a single call to a script". Of a compaction's summary only its identifier stays (09:27). → W-8, W-9.
 - **Both waiting studies wait for this** (09:21). They are thorough and systematic (08:39) and run many workers side by side (08:47), each with the model and effort that fit its job (08:51). → W-13, W-21.
+- **What was read belongs to the record of the work.** The annotations "should carry the metadata of read files so that we know that, yes, at this point you had the right record in hand and you didn't apply something from that is in it", or that "this was the state of the repository and you didn't have this information yet", or that "it was in theory reachable through index, but you forgot to search the index" (09:3x). It must be "either buildable, computable by script, or kept pre-computed". → W-33.
 - **It is checked against the earlier studies and their requirements** (09:22), has a name and a home (09:28), and is designed "properly": requirements written down, case studies, a review by Fable (09:30).
 - **No mistake now that closes a route later:** "I just don't want to make a mistake now that will prevent this route in the future. And I want to build on top of the skills that you have" (09:21). → the third group of section 4.
 
@@ -69,6 +70,7 @@ For each: the question, what it needs, how one sees that the workbench serves it
 16. **What was tried before for a memory of the project?** (06:58.) More than twenty efforts, found by many searches.
 17. **Do mistakes grow with a full context?** No answer today.
 18. **Does more reasoning effort buy anything here?** (08:51.) No answer: nearly all Opus workers ran at one level.
+19. **Did it know, could it have known?** (09:3x.) `=` between numbers was put to the curator as open on 23 December, 19:07, hours after it had landed. Had the coordinator the decision in its context, would a list have led to it, or did it stand nowhere yet? The failure study asks this of each of its cases. *Proof:* the questions of `QUESTIONS.md` that say where the answer stood come out the same, by script.
 
 ## 4. The requirements
 
@@ -82,6 +84,7 @@ For each: the question, what it needs, how one sees that the workbench serves it
 - **W-6 The unit is a context,** from a start, a clear or a compaction to the next; it says how it began and ended. *11, 12.*
 - **W-7 The work between two messages is visible:** how much, of which kind, how long, in the words that described it then, without its output. *7, 11.* Test: a fresh reader tells what was done in a stretch.
 - **W-8 What was measured is kept as measured,** for each request to the model, each call and each worker: times, tool, model, effort, tokens read and written, size of the result, failure. Nothing derived is stored. *3, 10, 14, 18.* Test: case 10.
+- **W-33 For a piece of knowledge and a moment, a script says how near it was:** it did not exist yet; it stood only in the conversation; it stood in a file; a list or a query would have led to it; it was in the context, since when, and whole or cut; it had been there and went with a compaction. So the base says of each call what it touched and how: read, with the range; a skill or a part loaded; searched, with the words; written; committed. That holds through the shell and the project's own tools too, with the numbers of the entries, rows and items that came back. *1, 5, 6, 11, 16, 19.* Test: case 19; and the 25 cases of case 1 in which `delegating.md` was or wasn't in context.
 - **W-9 The state at any moment, and the sum between two, take one call and seconds.** *10, 14, 17.* Test: the 74 messages that quote the usage panel.
 - **W-10 One can go from a message to the worker that it started, and back.** *3, 7, 13.*
 - **W-11 A study's marks stand apart from the text and from other studies' marks,** say which run, model and effort made them and when, and are kept like a source, since a second reading never gives the same. One study's marks can go without a change elsewhere. *8, 11.*
@@ -134,7 +137,7 @@ A worker built the base from all sessions (`wip/transcript-tool`, its findings o
 - The failure study's scripts match 74 quoted usage panels with a median difference of 0 (W-9).
 - In the live session 1,980 of 8,372 requests to the model made no call, and 839 made several (W-8).
 - The design's worker has made main numbers of five earlier studies again, among them case 10's 46 copies and case 3's tokens.
-- **Not shown yet:** a mark of any kind, a blind share, the step inside the running backup, anything of W-19 and W-20.
+- **Not shown yet:** a mark of any kind, a blind share, the step inside the running backup, anything of W-19, W-20 and W-33.
 
 ## 7. Open questions
 
