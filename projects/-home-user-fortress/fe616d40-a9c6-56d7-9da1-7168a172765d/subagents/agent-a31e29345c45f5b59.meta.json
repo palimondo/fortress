@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"launchedOnNamedModel":true,"description":"Probe: one encoder and decoder of names","toolUseId":"toolu_01EMQrVHG2LnNUMZPN5JooqS","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-opus-5-6"}
