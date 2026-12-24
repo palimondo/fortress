@@ -1,0 +1,4 @@
+# The checker refuses the program's coercion beside that of the library's type of the same name, which the import leaves out. Expected failure until it accepts the program.
+tests=XXXOwnTypeCoercionBesideLibrarys
+compile
+compile_err_contains=with the same parameter type: ZZ32

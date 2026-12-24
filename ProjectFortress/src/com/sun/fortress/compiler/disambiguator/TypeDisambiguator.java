@@ -124,10 +124,10 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      * components/source-code.tex, "Import Statements").  A name that only an on-demand
      * import offers is none of them: it is imported only where the unit declares it
      * nowhere (ibid.), and TypeNameEnv.explicitTypeConsNames holds it all the same.
-     * A trait or an object beside another, or beside an import, is refused elsewhere,
-     * by the expression pass (ExprDisambiguator) and by its self type, which names
-     * both.  A compound api holds a constituent's declaration once for each way that
-     * it comprises it, at one place.
+     * A trait or an object beside another is refused by the expression pass, with its
+     * other errors (ExprDisambiguator), as an error here keeps the unit from that pass;
+     * one beside an import is refused by its self type, which names both.  A compound api
+     * holds a constituent's declaration once for each way that it comprises it, at one place.
      */
     private void declareTypes(List<Import> imports, List<Decl> decls) {
         for (Import i : imports) {
