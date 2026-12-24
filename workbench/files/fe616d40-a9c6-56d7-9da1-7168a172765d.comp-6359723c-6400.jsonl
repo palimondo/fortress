@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-6359723c-6400", "on": {"conversation": "4db5e25b3ecd"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:40Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-6359723c-6400", "on": {"conversation": "25a396849d86"}, "by": "lenses.py@417da182cc", "made": "2026-12-24T13:46Z"}
 {"id": "1b8e11a3-e9e2", "timestamp": "2026-12-24T10:45:33.446Z", "file": ".claude/skills/workflow-authoring/SKILL.md", "how": "given"}
 {"id": "1b8e11a3-e9e2", "timestamp": "2026-12-24T10:45:33.446Z", "file": ".claude/skills/coordinator/SKILL.md", "version": "9d05b2e703e2", "how": "given"}
 {"id": "1b8e11a3-e9e2", "timestamp": "2026-12-24T10:45:33.446Z", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "given"}
@@ -40,16 +40,16 @@
 {"id": "f7c3e456-888d", "timestamp": "2026-12-24T10:53:22.923Z", "file": "explorations/reviews/self-check-readers-2026-12-19.md", "version": "d436d362de13", "how": "read", "part": "1-5000 bytes"}
 {"id": "f7c3e456-888d", "timestamp": "2026-12-24T10:53:22.923Z", "file": "workbench/conversation/2026-10-27T07-01.fe616d40.d72a7ff1", "tree": "fortress-transcripts-blinded", "how": "searched", "part": "78-78 84-84 96-96 112-112 124-124 126-126 132-132 138-138 146-147 319-319 349-349 374-374", "words": "inventory|sonnet"}
 {"id": "b520953d-da3c", "timestamp": "2026-12-24T10:56:59.074Z", "file": "explorations/coordinator/process-engineering/workbench/STUDIES.md", "version": "45387f874b96", "at": "wip/workbench", "how": "read", "part": "part"}
-{"id": "b520953d-da3c", "timestamp": "2026-12-24T10:56:59.074Z", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "2f400542abc1", "at": "wip/workbench", "how": "read", "part": "part"}
-{"id": "b520953d-da3c", "timestamp": "2026-12-24T10:56:59.074Z", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "bc7f15ec24eb", "at": "wip/workbench", "how": "read", "part": "part"}
+{"id": "b520953d-da3c", "timestamp": "2026-12-24T10:56:59.074Z", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "b6f8b27a95cc", "at": "wip/workbench", "how": "read", "part": "part"}
+{"id": "b520953d-da3c", "timestamp": "2026-12-24T10:56:59.074Z", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "6325c4a18ea7", "at": "wip/workbench", "how": "read", "part": "part"}
 {"id": "b4a007b5-94b9", "timestamp": "2026-12-24T10:57:12.734Z", "file": "explorations/coordinator/process-engineering/workbench/STUDIES.md", "version": "45387f874b96", "at": "wip/workbench", "how": "read", "part": "part"}
-{"id": "b4a007b5-94b9", "timestamp": "2026-12-24T10:57:12.734Z", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "2f400542abc1", "at": "wip/workbench", "how": "read", "part": "part"}
-{"id": "b4a007b5-94b9", "timestamp": "2026-12-24T10:57:12.734Z", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "bc7f15ec24eb", "at": "wip/workbench", "how": "read", "part": "part"}
+{"id": "b4a007b5-94b9", "timestamp": "2026-12-24T10:57:12.734Z", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "b6f8b27a95cc", "at": "wip/workbench", "how": "read", "part": "part"}
+{"id": "b4a007b5-94b9", "timestamp": "2026-12-24T10:57:12.734Z", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "6325c4a18ea7", "at": "wip/workbench", "how": "read", "part": "part"}
 {"id": "667ea828-dcd7", "timestamp": "2026-12-24T10:57:14.807Z", "file": "explorations/coordinator/process-engineering/workbench/evidence/fable-review.md", "version": "100e364cefb9", "at": "wip/workbench-studies", "how": "read", "part": "part"}
 {"id": "667ea828-dcd7", "timestamp": "2026-12-24T10:57:14.807Z", "file": null, "how": "program"}
 {"id": "deb94688-a3f9", "timestamp": "2026-12-24T11:02:16.569Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch44/BOOT-next.md", "how": "given"}
 {"id": "ae4dea99-3e8f", "timestamp": "2026-12-24T11:02:16.569Z", "file": "/tmp/claude-0/s/942566632896/scratchpad/threads.md", "how": "given"}
-{"id": "d57802f0-f160", "timestamp": "2026-12-24T11:20:19.129Z", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "2f400542abc1", "at": "wip/workbench", "how": "read", "part": "part"}
+{"id": "d57802f0-f160", "timestamp": "2026-12-24T11:20:19.129Z", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "version": "b6f8b27a95cc", "at": "wip/workbench", "how": "read", "part": "part"}
 {"id": "b97c122c-d575", "timestamp": "2026-12-24T11:21:14.405Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "b97c122c-d575", "timestamp": "2026-12-24T11:21:14.405Z", "file": null, "how": "program"}
 {"id": "f2aae689-f3e4", "timestamp": "2026-12-24T11:26:40.439Z", "file": "workbench/conversation/2026-12-24T06-36.fe616d40.27561e72-11c7-4311.jsonl", "tree": "fortress-transcripts-blinded", "how": "read", "part": "1-1500 bytes"}
@@ -78,7 +78,7 @@
 {"id": "007f8832-de51", "timestamp": "2026-12-24T11:54:32.550Z", "file": null, "how": "program"}
 {"id": "94d64daa-1af0", "timestamp": "2026-12-24T12:05:35.410Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "94d64daa-1af0", "timestamp": "2026-12-24T12:05:35.410Z", "file": null, "how": "program"}
-{"id": "6c586358-6f81", "timestamp": "2026-12-24T12:19:32.525Z", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "bc7f15ec24eb", "at": "wip/workbench", "how": "read"}
+{"id": "6c586358-6f81", "timestamp": "2026-12-24T12:19:32.525Z", "file": "explorations/coordinator/process-engineering/workbench/DESIGN.md", "version": "6325c4a18ea7", "at": "wip/workbench", "how": "read"}
 {"id": "8184607d-c017", "timestamp": "2026-12-24T12:27:38.868Z", "file": null, "how": "program"}
 {"id": "515faeb6-7c0c", "timestamp": "2026-12-24T12:37:28.098Z", "file": ".claude/skills/coordinator/scripts/workbench.py", "tree": "fortress-transcript-tool", "how": "read"}
 {"id": "515faeb6-7c0c", "timestamp": "2026-12-24T12:37:28.098Z", "file": "explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md", "tree": "fortress-workbench", "how": "searched", "part": "1-1", "words": "print\\|page\\|read or listen\\|\\.md"}
@@ -105,3 +105,5 @@
 {"id": "b09fc8b9-353e", "timestamp": "2026-12-24T13:29:40.018Z", "file": "explorations/fortress-gap-ledger.md", "version": "3a4c54c9bc31", "how": "read", "part": "part", "entries_cut": ["R-21"]}
 {"id": "e3a5764e-c3f3", "timestamp": "2026-12-24T13:35:24.893Z", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 1, filtered"}
 {"id": "e3a5764e-c3f3", "timestamp": "2026-12-24T13:35:24.893Z", "file": null, "how": "program"}
+{"id": "57b6dee2-a4b0", "timestamp": "2026-12-24T13:43:27.675Z", "file": "explorations/coordinator/PROBE-SESSION.md", "version": "448ee14b53a7", "at": "probe/session", "how": "read", "part": "part"}
+{"id": "1ac5d6ff-a448", "timestamp": "2026-12-24T13:43:48.106Z", "file": "explorations/coordinator/PROBE-STATUS.md", "version": "992cf8fbe334", "at": "origin/probe/session", "how": "read", "part": "part"}
