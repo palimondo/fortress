@@ -60,19 +60,24 @@ public class RunTimeAloneJUTest extends TestCase {
         return names;
     }
 
+    /* The classes under the run time's folders, and those of the default package, as a union's descriptor. */
     private static Set<String> runTimeClasses(List<Path> folders) throws Exception {
         Set<String> classes = new TreeSet<String>();
-        for (Path folder : folders)
-            for (String place : RUN_TIME) {
-                if (!Files.isDirectory(folder.resolve(place))) continue;
-                try (Stream<Path> files = Files.walk(folder.resolve(place))) {
-                    classes.addAll(files.map(p -> folder.relativize(p).toString().replace('\\', '/'))
-                                        .filter(p -> p.endsWith(".class") && !p.contains("JUTest"))
-                                        .map(p -> p.substring(0, p.length() - ".class".length()))
-                                        .collect(Collectors.toList()));
-                }
-            }
+        for (Path folder : folders) {
+            classes.addAll(classesIn(folder, "", 1));
+            for (String place : RUN_TIME) classes.addAll(classesIn(folder, place, Integer.MAX_VALUE));
+        }
         return classes;
+    }
+
+    private static List<String> classesIn(Path folder, String place, int depth) throws Exception {
+        if (!Files.isDirectory(folder.resolve(place))) return List.of();
+        try (Stream<Path> files = Files.walk(folder.resolve(place), depth)) {
+            return files.map(p -> folder.relativize(p).toString().replace('\\', '/'))
+                        .filter(p -> p.endsWith(".class") && !p.contains("JUTest"))
+                        .map(p -> p.substring(0, p.length() - ".class".length()))
+                        .collect(Collectors.toList());
+        }
     }
 
     /* Each use of a class beyond the run time and what it shares, by the classes given and by those that they reach; reached gets every class read. */
@@ -97,7 +102,7 @@ public class RunTimeAloneJUTest extends TestCase {
         Set<String> reached = new TreeSet<String>();
         Set<String> beyond = usesBeyond(folders, runTimeClasses(folders), reached);
         assertTrue("read " + reached, reached.contains(FORTRESS + "runtimeSystem/InstantiatingClassloader")
-                                      && reached.contains(FORTRESS + "useful/Useful"));
+                                      && reached.contains(FORTRESS + "useful/Useful") && reached.contains("Union$RTTIc"));
         assertTrue(beyond.size() + " uses: " + String.join("; ", beyond), beyond.isEmpty());
     }
 
