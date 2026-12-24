@@ -164,7 +164,9 @@ def main():
         w.write(root)
         base = root + '/workbench'
         names = sorted(os.listdir(base + '/conversation'))
-        check('a file is named by its start, its session and the record that opened it', names, ['2021-01-02T10-00.11111111.%s%s' % (uid(1)[:18], x) for x in ('.jsonl', '.txt')])
+        check('a file is named by its start, its session and the record that opened it', names, ['2021-01-02T10-00.11111111.%s%s' % (uid(1)[:18], x) for x in ('.jsonl', '.md')])
+        check('the page for GitHub: a link reaches each message, a line stays a line, the work is folded, no fence stays open', [x in open(base + '/conversation/' + names[1]).read() for x in (
+            '### <a id="%s"></a>curator 10:00:00Z' % uid(1)[:18], '\n\nGood morning.  \n\n', '<details><summary><a id=')] + [w.marked('a <b> `<c>`\n```\n<d>')], [True] * 3 + ['a &lt;b> `<c>`\n```\n<d>\n```'])
         frozen = [open(base + '/conversation/' + n).read() for n in names]
         # the session goes on: a compaction, then a /clear in a transcript of its own, which the cloud session's then takes in
         store(one + '.parts/001.jsonl', FIRST_CONTEXT[9:] + SECOND_CONTEXT)
@@ -237,6 +239,8 @@ def main():
                 check('the example "workbench.py%s"' % m.group(1), (got.returncode, bool(got.stdout), 'Traceback' in got.stderr), (0, True, False))
         span = [r for r in w.between(w.load('2026-10-28T05:56', '2026-11-16T13:36', base=base), '2026-10-28T05:56', '2026-11-16T13:36') if r['kind'] == 'curator' and r['via'] != 'page']
         check('postmortem-2026-11-16-light-boot: 605 messages, counted by record', len({r['id'].split('.')[0] for r in span}), 605)
+        got = subprocess.run([sys.executable, HERE + '/workbench.py', '0393d7bb', '--base', base], capture_output=True, text=True)
+        check('a message sent before the context that it was read in opened is found by its ID', got.stdout.startswith('§ curator 0393d7bb'), True)
         people = w.workers('2026-09-01', 'now', base)
         for run, wanted in (('wf_603242ca-111', 7720668), ('wf_f747fd3e-9e4', 6883532)):
             check('process-engineering/labor.md: the tokens of ' + run, sum(r['written'] + r['input'] for r in people if r.get('run') == run), wanted)

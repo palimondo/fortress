@@ -9,9 +9,12 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
   workbench.py --grep 'nine questions' --short --last 10
   workbench.py 2026-12-22 --calls 'Bash(git commit*),Edit(*.md)'         calls, by the patterns of Claude Code's permissions
 
-  workbench.py --at 16e74bff now             how full the context was, the tokens spent since it opened, the messages and
-                                             the turns since then, the model and the effort
-  workbench.py --sum 2026-12-22 --by tool    sums: also --by model, context, day or worker, or none of them
+  workbench.py --at 16e74bff now             how full the context was, the tokens spent since it opened (its input: new and
+                                             written), the messages and the turns since then, the model and the effort
+  workbench.py --sum 2026-12-22 --by tool    sums: also --by model, context, day or worker, or none of them. Tokens: input,
+                                             written, cached, output. Of calls: the characters of their results, the tokens
+                                             that these added to the context (measured for each answer, shared out by
+                                             length), and their time
   workbench.py --hand 16e74bff --grep POSITIONS          what stood in the context then: read, loaded, searched, given
   workbench.py --rows 2026-12-22T08:01       the rows of the base, one JSON object a line, for a query of your own
   workbench.py --workers 2026-12-22          a row for each worker that ran then, with the call that launched it
@@ -23,7 +26,7 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
                                              model, effort or size; it warns of words that tell them
   workbench.py --check marks.jsonl           the faults of a study's marks (their form: DESIGN.md of the workbench)
 
-  Not for a question:  --read FILE prints a file of conversation/;  --write DIR brings the base in DIR/workbench up to date
+  Not for a question:  --read FILE prints a .jsonl of conversation/;  --write DIR brings the base in DIR/workbench up to date
   from the backup in DIR/projects, as the backup does after each push.
 
 A TIME is UTC: a day, 2026-12-22T14:05, with seconds, or "now". TO counts whole: a day to its end, a minute to its last
@@ -65,10 +68,12 @@ branch. Each row is one JSON object with id, kind, context and ts. An id is the 
 a page's comment, the same in every copy of a transcript; ".2" is the second message in that record. A context has the id
 of the record that opened it. An answer, a call and a block can share an id, so name the kind too.
 
-  conversation/<start>.<session>.<id>.jsonl, and .txt    a context as rows and as text: from a session's start, a /clear
-      or a compaction to the next one. The first row says what opened it, and counts its records: read, unparsed, left out
-      by kind. summary: the id of a compaction's summary. read: when a message reached the coordinator. final, after, via,
-      page, thread: as in the text. size, entries, cites: of a report's whole text.
+  conversation/<start>.<session>.<id>.jsonl    a context: from a session's start, a /clear or a compaction to the next one.
+      The first row says what opened it, and counts its records: read, unparsed, left out by kind. summary: the id of a
+      compaction's summary. read: when a message reached the coordinator. final, after, via, page, thread: as in the
+      text. size, entries, cites: of a report's whole text.
+  conversation/<the same name>.md    the same for a person, to read on GitHub: each block of work is folded, and a link
+      reaches one message: https://github.com/palimondo/fortress/blob/transcripts-blinded/workbench/conversation/<name>.md#ID
   calls/<the same name>    answer: one answer of the model, with input, written and cached (its input: new, written to the
       cache, read from it), output, chars (the characters that were new to it), stop, model, effort. call: one tool call,
       with block, answer, tool, text (its description), input (a command up to 2,000 characters), asked and size (the
@@ -644,9 +649,12 @@ def locate(what, base=None):
                         found.append(read_context(p))
                         break
     if not base:
-        if here and stored(here):
-            found = [c for c in found if c[0]['id'] not in {x[0]['id'] for x in load('now', 'now', before=True)}] + load('now', 'now', before=True)
-        elif not here or not found:
+        files = stored(here) if here else []
+        growing = {os.path.basename(p).split('.')[2] for p in {os.path.basename(p).split('.')[1]: p for p in files}.values()}
+        if files and (not found or any(c[0]['id'] in growing for c in found)):       # what a finished context holds needs no raw record
+            new = load('now', 'now', before=True)
+            found = [c for c in found if c[0]['id'] not in {x[0]['id'] for x in new}] + new
+        elif not files:
             t = next((r['timestamp'][:19] for _, _, r in records_from(what)), None)
             found = load(t, t, base=base, before=True) if t else []
     hits = [(c, r) for c in found for r in c if r['id'].startswith(head_) and (r['id'].endswith('.' + n) if n else True) and r['kind'] not in ('answer', 'given')]
@@ -984,8 +992,8 @@ def head(r, blind=None):
                                   stamp(r['ts']), ', '.join(how))))
 
 
-def work(block, calls, grew, blind=None):
-    """One line for a block of tool calls."""
+def doing(block, calls):
+    """What a block of tool calls was: how long it took and its calls by tool, and what each call was for."""
     said = []
     for c in calls:
         marks = [c.get('failed'), k(c['size']) + ' result' if c.get('size', 0) >= LARGE else None]
@@ -995,12 +1003,57 @@ def work(block, calls, grew, blind=None):
         else:
             said.append([what, 1])
     end = max(seconds(c['ts']) + c.get('took', 0) for c in calls)
-    if blind:
-        grew = None
-    return '%s %s, %d call%s (%s)%s: %s' % (
-        head(block, blind), took(end - seconds(block['ts'])), len(calls), 's' * (len(calls) > 1),
-        ', '.join('%s %d' % t for t in collections.Counter(c['tool'] for c in calls).most_common()),
-        ', context %+dK' % round(grew / 1000) if grew is not None else '', '; '.join(w + (' x%d' % n if n > 1 else '') for w, n in said))
+    return '%s, %d call%s (%s)' % (took(end - seconds(block['ts'])), len(calls), 's' * (len(calls) > 1),
+                                   ', '.join('%s %d' % t for t in collections.Counter(c['tool'] for c in calls).most_common())
+                                   ), [w + (' x%d' % n if n > 1 else '') for w, n in said]
+
+
+def work(block, calls, grew, blind=None):
+    """One line for a block of tool calls."""
+    much, said = doing(block, calls)
+    return '%s %s%s: %s' % (head(block, blind), much, ', context %+dK' % round(grew / 1000) if grew is not None and not blind else '', '; '.join(said))
+
+
+def marked(text, lines=False):
+    """Words as Markdown that GitHub shows whole: "<" stays a character outside code, a fence ends with its message, and
+    with lines each line stays one."""
+    out, fence = [], ''
+    for x in text.split('\n'):
+        mark = re.match(r' {0,3}(```+|~~~+)', x)
+        if mark and not fence:
+            fence = mark.group(1)
+        elif fence:
+            fence = '' if mark and mark.group(1).startswith(fence) and x.strip() == mark.group(1) else fence
+        else:
+            x = ''.join(y if n % 2 else y.replace('<', '&lt;') for n, y in enumerate(re.split(r'(`+[^`]+`+)', x))) + '  ' * lines
+        out.append(x)
+    return '\n'.join(out + [fence] * bool(fence))
+
+
+def page(context):
+    """One context as a page for GitHub, to be read on a phone: each message under a heading, the work folded."""
+    calls, out, day = collections.defaultdict(list), [], ''
+    for r in context:
+        if r['kind'] == 'call':
+            calls[r['block']].append(r)
+    for r in sorted((r for r in context if r['kind'] not in ROWS), key=lambda r: r['ts']):
+        kind, one, date, time, how = (head(r).split(' ', 5) + [''])[1:6]
+        if r.get('text') == '.' and kind == 'coordinator' or kind == 'work' and not calls[one]:
+            continue
+        if date != day:
+            day = date
+            out.append('## ' + day)
+        name = '<a id="%s"></a>%s %s' % (one, kind, time)
+        if kind == 'work':
+            much, said = doing(r, calls[one])
+            out.append('<details><summary>%s %s</summary>\n\n%s\n\n</details>' % (name, much, '\n'.join('- ' + marked(x) for x in said)))
+        elif kind in ('curator', 'coordinator'):
+            out.append('%s %s <sub>%s</sub>' % ('###' if kind == 'curator' else '####', name, marked(', '.join(filter(None, (one, how))))))
+            out.append(marked(r['text'], kind == 'curator'))
+        else:
+            how = {'context': 'of session %s, opened by ' % r.get('session')}.get(kind, 'from %s: ' % r['worker'] if r.get('worker') else '')
+            out.append('<sub>%s %s</sub>' % (name, marked(how + squash(r['text']))))
+    return '\n\n'.join(out) + '\n'
 
 
 def chosen(rows, hits, before=0, after=0):
@@ -1286,7 +1339,7 @@ def write(root, projects=None):
         for c in parts:
             name = '%s.%s.%s.jsonl' % (c[0]['ts'][:16].replace(':', '-'), session[:8], c[0]['id'])
             for path, rows in (('conversation/' + name, [r for r in c if r['kind'] not in ROWS]), ('calls/' + name, [r for r in c if r['kind'] in ROWS]),
-                               ('conversation/' + name[:-1 - len('jsonl')] + '.txt', view([c]))):
+                               ('conversation/' + name[:-1 - len('jsonl')] + '.md', page(c))):
                 if put(os.path.join(out, path), rows):
                     wrote.append(path)
     if put(out + '/sessions.json', sessions_list([s for s in folder(os.path.join(projects, PROJECT)) if s.id in changed or s.cloud] + ([] if old else branch(FIRST)), out) + '\n'):
@@ -1306,10 +1359,11 @@ def write(root, projects=None):
     print('workbench: ' + ('wrote ' + (', '.join(sorted(wrote)) if len(wrote) < 9 else '%d files' % len(wrote)) if wrote else 'no change'))
 
 
-def table(rows):
-    """The sums as lines, the largest first."""
-    for key, c in sorted(rows.items(), key=lambda x: -(x[1]['written'] or x[1]['grown'] or x[1]['calls'])):
-        print('%s: %s' % (key, ', '.join('%s %s' % (x, k(c[x]) if x in TOKENS + ('characters', 'grown') else took(c[x]) if x == 'seconds' else c[x]) for x in (
+def table(rows, by=None):
+    """The sums as lines: days and contexts in order of time, the others by what they cost."""
+    show = {**{x: k for x in TOKENS + ('characters',)}, 'grown': lambda n: '+' + k(n), 'seconds': took}
+    for key, c in sorted(rows.items(), key=lambda x: x[0] if by in ('day', 'context') else -(x[1]['written'] or x[1]['grown'] or x[1]['calls'])):
+        print('%s: %s' % (key, ', '.join('%s %s' % ({'grown': 'context', 'seconds': 'time'}.get(x, x), show.get(x, str)(c[x])) for x in (
             'messages', 'turns', 'answers', 'calls', 'failed', 'workers', *TOKENS, 'characters', 'grown', 'seconds') if c[x])))
 
 
@@ -1416,7 +1470,7 @@ def show(p, o, command, base):
         found, rows = [c], [r for r in c if r['kind'] not in ROWS]
         row, end = (next((r for r in rows if r['id'] == x.get('block', x['id']) and r['kind'] == ('work' if x['kind'] == 'call' else x['kind'])), None) for x in (row, end[1]))
         hits = rows if row['kind'] == 'context' and not last else rows[rows.index(row):rows.index(end) + 1]
-        a, b = c[0]['ts'][:19], max(map(clock, c))[:19]
+        a, b = min(r['ts'] for r in c)[:19], max(map(clock, c))[:19]        # a message can have been sent before its context opened
     else:
         if len(o.what) > 2:
             p.error('give FROM and TO, no more')
@@ -1437,7 +1491,7 @@ def show(p, o, command, base):
             by['%s, %s at %s' % (r['type'], r['model'], r.get('effort'))].update(workers=1, answers=r['answers'], calls=r['calls'], **{x: r[x] for x in TOKENS})
         return table(by)
     if o.sum:
-        return table(sums(found, a, b, o.by))
+        return table(sums(found, a, b, o.by), o.by)
     if o.rows:
         for r in between(found, a, b):
             print(json.dumps(r, ensure_ascii=False))
