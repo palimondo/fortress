@@ -44,8 +44,10 @@ They come before any rewriting. They stay as the test for every later change of 
 - **What shows a good answer comes from him:** his words afterwards, or before, by ID. Not from the skill's text, or the test would only ask whether the subject obeys today's text. Two to five statements for a case, each of which a reader of the answer can say yes or no to. A second, different good answer must pass too.
 - **The subject gets what the coordinator had, and nothing later.** The talk before the moment, long enough to stand in it, and what ran at that time. A script cuts it from the workbench by message IDs, so no copy of the talk lies on `main`.
 - **Named and unnamed.** Today's part was written out of such moments, so for many of them it holds a clause that names just this case. There it must win. The goal is the case that nobody foresaw. So each case is marked: does today's part name it? At least half of the cases are unnamed.
-- **Some made up, and marked so:** a real moment with one thing changed, so that the letter of a rule says one thing and its purpose another. At most six. For these the curator himself is the judge.
-- **24 cases: 16 open, 8 held back.** The writer never sees the held-back ones, nor learns that a failure came from one. Both halves have the same mix.
+- **Only moments of this part.** The decision was whom to send, what to tell, how to watch or when to stop. A case that no purpose of the part reaches is dropped, since it would make all versions look alike.
+- **One statement of each case asks for an act,** where his words support it: a brief sent, a decision taken. Otherwise an answer that only asks him would pass.
+- **Some made up, and marked so:** a real moment with one thing changed, so that the letter of a rule says one thing and its purpose another. At most three. For these the curator himself is the judge.
+- **24 cases: 16 open, 8 held back.** The writer never sees the held-back ones, nor learns that a failure came from one. Both halves have the same mix. His words after a held-back moment are that case's answer. So who chooses the cases then goes through `purposes.md` and `facts.md`, the writer's sources, and takes out the IDs of the held-back moments and each message of his from the hour after them. If a purpose rests on such a message alone, it stays, in other words and without its source. The checkers of the cases look whether this was done.
 
 The form is that of the `skill-creator` skill, so that `claude plugin eval` could run them: `.claude/skills/coordinator/evals/CASE/` with `case.yaml` and one file for each statement in `graders/`. In place of the prompt stands `moment.json`: the IDs from which the script makes it.
 
@@ -61,9 +63,9 @@ The register is that of the skills: plain short sentences, no metaphor, a term d
 ## 4. The test
 
 - **Three versions of the skill, on the same cases, at the same time:** today's part, the new part, and no skill at all. The first two come with the same `SKILL.md`, as in life. What the model does well without a skill needs no rule.
-- **The subject** runs on the coordinator's model and effort. It gets its text and nothing else: no file of the repository, no skill, no hook. It writes what it would do next: each call to a worker in full, with the whole brief, and its message to the curator word for word. If it would look something up first, it says what and why, and goes on.
+- **The subject** is a session of its own, started as the readers of the annotations are: no tools, no settings, no skills, an empty folder, so it gets its text and nothing else. It runs on the coordinator's model, Opus 5.6, at the effort `xhigh`. The test is a workflow all the same: one small agent for each case starts that case's sessions and looks that each came back whole, so that the curator can follow the cases in the app. It writes what it would do next: each call to a worker in full, with the whole brief, and its message to the curator word for word. If it would look something up first, it says what and why, and goes on.
 - Each case twice for each version, since one answer proves little.
-- **The judge** gets a case with all its answers, shuffled and without their version. It says for each statement whether each answer meets it, with the words that show it. Then it orders the answers: which would he have wanted? A second judge takes a third of the cases. Where the two differ often, the statements are bad and the numbers mean nothing.
+- **The judge** gets a case with all its answers, shuffled and without their version. It says for each statement whether each answer meets it, with the words that show it. Then it orders the answers: which would he have wanted? A second judge takes a third of the cases. Where the two differ on more than one statement in five, the case's statements are written anew before anything is counted. **The statements are the measure.** The order is told only beside the curator's own choices, since a judge of the same kind may like the longer brief where he wants the short one.
 - **Somebody reads the answers,** not only the marks: what did the new text make them do, and what did it make them miss?
 - **A failure sharpens a principle or shows a missing one.** Then the open cases once more, with the new part alone. At the end the held-back cases, once, all three versions.
 - **The curator judges pairs** on a page on the phone: the moment, answer A, answer B, without saying whose they are. His choice stands over the judge's, and shows how far the judge can be trusted.
@@ -78,9 +80,15 @@ The register is that of the skills: plain short sentences, no metaphor, a term d
 | Named cases met | to be measured | not clearly fewer |
 | Facts lost | | none that a case needs |
 
+**What counts as better,** fixed before the run: on the unnamed cases at least three more statements met over both runs, and the held-back cases point the same way. Less is noise.
+
 **It has failed** if the new part does worse on the unnamed cases, or if no version differs from no skill. Then the part isn't what steers the coordinator, and the plan for the other parts must change.
 
+The words "if" and "unless" also stand in principles, so their count shows nothing by itself.
+
 A rewrite of a whole part lands only with the curator's yes to its exact words.
+
+**The test starts only when the curator has seen the page with the cases,** or has said that it may start without his look. He then hears what the first half has cost.
 
 **Cost, reckoned and not measured:** the cases and the first draft about 2.5M tokens; the test some 180 subjects at about 45,000 and 40 judges, 9M. Together about 3 % of a week.
 
@@ -88,6 +96,11 @@ A rewrite of a whole part lands only with the curator's yes to its exact words.
 
 ## 6. What is not known
 
-- A subject stands in a short, clean context. The coordinator acts in a context of several hundred thousand tokens, and most faults happen there. The test doesn't show whether a principle comes to mind in a full one.
-- The core, `SKILL.md`, speaks of sending workers too, mostly in programs. It stays the same in both versions, so it may cover a difference between them.
+- A subject stands in a short, clean context. The coordinator acts in a context of several hundred thousand tokens, and most faults happen there. The test shows whether the new words answer better when they have just been read, not whether they come to mind in a full context. Every report on it says so.
+- The core, `SKILL.md`, speaks of sending workers too, mostly in programs. It stays the same in both versions, so it may cover a difference between them. Its sentences on sending are counted before the test, so that a result without a difference can be read.
 - The judge is a model of the same kind as the subject, and may like what it would have written.
+
+## 7. What changed since the launch
+
+- 23:0x UTC: the changes that the review by Fable asked for (sections 2, 4, 5 and 6), all of them but one: no price limit stops the run; the coordinator watches the spend.
+- 23:04 UTC: the curator approved the drafts 247 to 249 of the coordinator skill's `SKILL.md`, and wrote: "The rewrite should get to work on these as well." So every version of the test that has a skill has them in it, and the purposes behind them, among them "a launch is told by its purpose and its cost first", count among the purposes of the part, since the coordinator sends workers by them.
