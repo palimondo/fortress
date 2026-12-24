@@ -9,9 +9,12 @@ post-mortem or one question. It reads the base that it keeps of the transcripts,
   workbench.py --grep 'nine questions' --short --last 10
   workbench.py 2026-12-22 --calls 'Bash(git commit*),Edit(*.md)'         calls, by the patterns of Claude Code's permissions
 
-  workbench.py --at 16e74bff now             how full the context was, the tokens spent since it opened, the messages and
-                                             the turns since then, the model and the effort
-  workbench.py --sum 2026-12-22 --by tool    sums: also --by model, context, day or worker, or none of them
+  workbench.py --at 16e74bff now             how full the context was, the tokens spent since it opened (its input: new and
+                                             written), the messages and the turns since then, the model and the effort
+  workbench.py --sum 2026-12-22 --by tool    sums: also --by model, context, day or worker, or none of them. Tokens: input,
+                                             written, cached, output. Of calls: the characters of their results, the tokens
+                                             that these added to the context (measured for each answer, shared out by
+                                             length), and their time
   workbench.py --hand 16e74bff --grep POSITIONS          what stood in the context then: read, loaded, searched, given
   workbench.py --rows 2026-12-22T08:01       the rows of the base, one JSON object a line, for a query of your own
   workbench.py --workers 2026-12-22          a row for each worker that ran then, with the call that launched it
@@ -1356,10 +1359,11 @@ def write(root, projects=None):
     print('workbench: ' + ('wrote ' + (', '.join(sorted(wrote)) if len(wrote) < 9 else '%d files' % len(wrote)) if wrote else 'no change'))
 
 
-def table(rows):
-    """The sums as lines, the largest first."""
-    for key, c in sorted(rows.items(), key=lambda x: -(x[1]['written'] or x[1]['grown'] or x[1]['calls'])):
-        print('%s: %s' % (key, ', '.join('%s %s' % (x, k(c[x]) if x in TOKENS + ('characters', 'grown') else took(c[x]) if x == 'seconds' else c[x]) for x in (
+def table(rows, by=None):
+    """The sums as lines: days and contexts in order of time, the others by what they cost."""
+    show = {**{x: k for x in TOKENS + ('characters',)}, 'grown': lambda n: '+' + k(n), 'seconds': took}
+    for key, c in sorted(rows.items(), key=lambda x: x[0] if by in ('day', 'context') else -(x[1]['written'] or x[1]['grown'] or x[1]['calls'])):
+        print('%s: %s' % (key, ', '.join('%s %s' % ({'grown': 'context', 'seconds': 'time'}.get(x, x), show.get(x, str)(c[x])) for x in (
             'messages', 'turns', 'answers', 'calls', 'failed', 'workers', *TOKENS, 'characters', 'grown', 'seconds') if c[x])))
 
 
@@ -1487,7 +1491,7 @@ def show(p, o, command, base):
             by['%s, %s at %s' % (r['type'], r['model'], r.get('effort'))].update(workers=1, answers=r['answers'], calls=r['calls'], **{x: r[x] for x in TOKENS})
         return table(by)
     if o.sum:
-        return table(sums(found, a, b, o.by))
+        return table(sums(found, a, b, o.by), o.by)
     if o.rows:
         for r in between(found, a, b):
             print(json.dumps(r, ensure_ascii=False))
