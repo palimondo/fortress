@@ -169,6 +169,23 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     }
 
     /**
+     * Refuses the covariant and contravariant modifiers on the static parameters of
+     * a declaration that is no trait's: they relate the instances of a trait
+     * (Documentation/Specification/Prose/Language/types.tick, on a covariant
+     * parameter of a trait declaration; Papers/Variance/lang.tex, "Syntax").
+     */
+    private void refuseVariance(List<StaticParam> params, String whose, String why) {
+        for (StaticParam p : params)
+            if (p.getVariance() != 0)
+                error("Type error: static parameter " + p.getName().getText() + " of the " + whose +
+                      " is declared to be " + (p.getVariance() == 1 ? "covariant" : "contravariant") +
+                      ", but " + why, p);
+    }
+
+    private static final String ONLY_A_TRAITS =
+        "only a trait's static parameters can be: write it without the modifier";
+
+    /**
      * Return a TypeDisambiguator for the reach of the variables that the given
      * where clause binds, of every kind: refuses each that is declared there
      * already, and holds their names against the declarations inside.  It puts
@@ -257,6 +274,9 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      */
     @Override
     public Node forObjectDecl(final ObjectDecl that) {
+        // An object type has no strict subtype but the bottom type.
+        refuseVariance(NodeUtil.getStaticParams(that), "object " + NodeUtil.getName(that),
+                       "an object's static parameters are always invariant");
         TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that));
         // The type aliases that its where clause declares are in scope in the
         // object, but for its extends clause, as a trait's are.
@@ -285,6 +305,7 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      */
     @Override
     public Node forTypeAlias(final TypeAlias that) {
+        refuseVariance(that.getStaticParams(), "type alias " + that.getName(), ONLY_A_TRAITS);
         TypeDisambiguator v = this.extend(that.getStaticParams());
         return forTypeAliasOnly(that,
                                 that.getInfo(),
@@ -299,6 +320,7 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
      */
     @Override
     public Node forFnDecl(final FnDecl that) {
+        refuseVariance(NodeUtil.getStaticParams(that), "function or method " + NodeUtil.getName(that), ONLY_A_TRAITS);
         // The type aliases that its where clause declares are in scope in it.
         TypeDisambiguator v = this.extend(NodeUtil.getStaticParams(that))
                                   .declareWhereVariables(NodeUtil.getWhereClause(that))
