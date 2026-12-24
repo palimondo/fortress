@@ -1,4 +1,4 @@
-# A field's getter that bears the name of a static parameter of the generic function that calls it.
+# A getter or a method that bears the name of a static parameter of the generic function that calls it.
 tests=FieldNamedAsStaticParameter
 link
 run
