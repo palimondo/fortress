@@ -1,0 +1,3 @@
+tests=XXXExportWholeOwnType
+compile
+compile_err_contains=held(x:ZZ32):XXXExportWholeOwnType
