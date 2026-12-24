@@ -2,6 +2,7 @@ package com.sun.fortress.compiler.codegen;
 
 import java.io.File;
 import java.io.FileWriter;
+import java.nio.file.Files;
 import java.util.Enumeration;
 import java.util.Map;
 import java.util.TreeMap;
@@ -11,7 +12,10 @@ import java.util.jar.JarFile;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.useful.TestCaseWrapper;
 
-/** A source gives the same class files wherever it sits, also in a folder whose path begins with the text of the tree's own path. */
+/**
+ * A source gives the same class files wherever it sits, also in a folder whose path begins with the text of the tree's own
+ * path, and under walk the same tree but for its place.
+ */
 public class SiblingFolderJUTest extends TestCaseWrapper {
 
     private static final String COMPONENT = "SiblingFolder";
@@ -61,5 +65,49 @@ public class SiblingFolderJUTest extends TestCaseWrapper {
         assertEquals("the files of the jar", inside.keySet().toString(), beside.keySet().toString());
         for (String name : inside.keySet())
             assertTrue("the bytes of " + name, inside.get(name).equals(beside.get(name)));
+    }
+
+    private static final String WALKED = "SiblingFolderWalk";
+
+    private static final String WALKED_SOURCE =
+        "component " + WALKED + "\n" +
+        "export Executable\n" +
+        "pair(): (ZZ32, ZZ32) = (1, 2)\n" +
+        "(a, b) = pair()\n" +
+        "trait Six\n  six(): ZZ32\nend\n" +
+        "run(): () = do\n  _ = a + b\n  (c, _) = pair()\n  o = object extends Six\n    six(): ZZ32 = 6\n  end\n  println(c + o.six())\nend\n" +
+        "end\n";
+
+    /** The tree of the source that walk keeps, run in this folder, which is made for it.  The place is the folder as a tree writes it. */
+    private static String walkedIn(File dir, String place) throws Throwable {
+        assertTrue("the folder " + dir, dir.mkdirs());
+        File src = new File(dir, WALKED + ".fss"), cache = new File(ProjectProperties.INTERPRETER_CACHE_DIR);
+        try {
+            Files.writeString(src.toPath(), WALKED_SOURCE);
+            assertEquals("walk in " + dir, 0, com.sun.fortress.Shell.subMain(new String[] { "walk", src.getPath() }));
+            File[] trees = cache.listFiles((d, name) -> name.startsWith(WALKED + "-") && name.endsWith(".tfs"));
+            assertEquals("the trees of the program", 1, trees.length);
+            String tree = Files.readString(trees[0].toPath());
+            assertTrue("the place " + place + " in the tree", tree.contains("@\"" + place));
+            // A declaration's own name holds the place, with another sign between its folders.
+            return tree.replace(place, "FOLDER/").replace(place.replace("$TREE", "_").replace('/', '|'), "FOLDER|");
+        } finally {
+            for (File f : cache.listFiles((d, name) -> name.startsWith(WALKED + "-"))) f.delete();
+            src.delete();
+            dir.delete();
+        }
+    }
+
+    public void testTheNamesThatWalkGivesHoldNoFolder() throws Throwable {
+        String tree = new File(ProjectProperties.FORTRESS_AUTOHOME).getCanonicalPath();
+        String own = "SiblingFolderJUTest-" + System.nanoTime();
+        String inside = walkedIn(new File(tree + "/ProjectFortress/" + own), "$TREE/ProjectFortress/" + own + "/");
+        String beside = walkedIn(new File(tree + "-" + own), tree + "-" + own + "/");
+        for (String kind : new String[] { "*tuple_", "*underscore_", "*objectexpr_" })
+            assertTrue("a name of the kind " + kind + " in the tree", beside.contains("\"" + kind));
+        String[] lines = inside.split("\n"), others = beside.split("\n");
+        assertEquals("the lines of the program's tree", lines.length, others.length);
+        for (int i = 0; i < lines.length; i++)
+            assertEquals("line " + (i + 1) + " of the program's tree in the tree's folder and beside it", lines[i], others[i]);
     }
 }
