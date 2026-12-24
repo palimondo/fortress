@@ -37,15 +37,16 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 
 ## The lenses
 
-**9. A lens is a file of its own beside the conversation, never something in it.** All that belongs to one transcript forms a family of files with one name, the transcript's own. Only the ending differs, and it says which layer the file is:
+**9. A lens is a step that runs over the transcript or the conversation and stores what it found, tied by ID, in a file of its own.** The file lies beside the conversation, never in it. All that belongs to one transcript forms a family of files with one name, the transcript's own. Only the ending differs, and it says which layer the file is:
 
 - `SESSION.jsonl`: the raw transcript, named by its GUID.
-- `SESSION.CONTEXT.conversation.jsonl`: the clean conversation of one context. CONTEXT is the ID of the record that opened it.
-- `SESSION.CONTEXT.calls.jsonl`: each call and what it cost.
+- `SESSION.contexts.jsonl`: its contexts, one line each. A compaction starts no new transcript, so one holds many.
+- `SESSION.CONTEXT.conversation.jsonl`: the clean conversation of one context. CONTEXT is the ID of the cut that opened it. A compaction writes two records, the cut and the summary; the summary's ID stands in the list.
+- `SESSION.CONTEXT.calls.jsonl` and `.tokens.jsonl`: each call, and what each answer cost.
 - `SESSION.CONTEXT.files.jsonl`: which files came into the context.
 - `SESSION.CONTEXT.episodes.jsonl`, `.topics.jsonl`, `.failures.jsonl`: and so on, one ending for each lens.
 
-A worker's transcript has the same family under its own name: `agent-ID.jsonl`, `agent-ID.conversation.jsonl`, `agent-ID.calls.jsonl`.
+A worker's transcript has the same family under its own name, `agent-ID`.
 
 - **They join by name and by ID.** The name says which files belong together. In each line, the ID of the record says which place it is about.
 - **A lens says what it is built on,** in its first line: which layers, in which state, and by which script or model it was made. So one knows when it must be made again.
