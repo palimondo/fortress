@@ -6,6 +6,8 @@ Session `session_01DVPMEiwBWTwQy19cfnL7dd`. Base of every branch: `e9d133a8ee`. 
 
 States: waiting, running, ready to merge.
 
+The coordinating session, 23:45 UTC: by the curator's word of 23:42 UTC run 2 of climb batch 45 takes all five finished pieces if `probe/together` holds, otherwise entry, tree-check and native-node. When run 1 is on `main`, `main` goes into `probe/together` and the tests run again.
+
 The curator, 2026-12-24: send a push notification (the PushNotification tool) whenever something is needed from the curator.
 
 | branch | pieces | state | brings | leaves open |
@@ -19,7 +21,7 @@ The curator, 2026-12-24: send a push notification (the PushNotification tool) wh
 | `probe/runtime-alone` | 5 | running since 20:09 UTC; the main commit pushed (21:28), the merge trials run |  |  |
 | `probe/all-errors` | 1 | running since 22:20 UTC, cut from `edd573470` |  |  |
 | `probe/class-check-gate` | the class check in the gate | running since 23:00 UTC, cut from `edd573470` |  |  |
-| `probe/together` | the five finished branches merged into one | merged and pushed at `7d71c63aa`, not built yet; waits for one of the four lanes, 23:40 UTC | One merge commit for each branch, in this order: entry, tree-check, native-node, class-plan-switch, one-evaluator. Its report has the commands and each conflict's reason | Two things that no single branch shows. `probe/tree-check` with `probe/native-node`: the check does not know the new node, so an operation without its Java method passes it; `dd103490b7` adds the rule and a unit test, not compiled yet. `probe/native-node` with `probe/one-evaluator`: merges without a conflict and does not compile; merge 5 has the repair. The switch's patch goes in before one-evaluator |
+| `probe/together` | the five finished branches merged into one | merged and pushed at `7d71c63aa`; not built yet, so nobody can say that it holds. It gets the first free lane. Since 23:47 UTC its worker tries the thirteen rungs of climb batch 45's run 1 against it, without a build | One merge commit for each branch, in this order: entry, tree-check, native-node, class-plan-switch, one-evaluator. Its report has the commands and each conflict's reason | Two things that no single branch shows. `probe/tree-check` with `probe/native-node`: the check does not know the new node, so an operation without its Java method passes it; `dd103490b7` adds the rule and a unit test, not compiled yet. `probe/native-node` with `probe/one-evaluator`: merges without a conflict and does not compile; merge 5 has the repair. The switch's patch goes in before one-evaluator |
 | `probe/facts-fields` | 18 | waiting for a lane | | |
 | `probe/dead-code` | 8 | waiting for a lane | | |
 
