@@ -2,20 +2,22 @@ export const meta = {
   name: 'read-conversation',
   description: 'One reading of the whole conversation for two studies: where the curator corrected the coordinator, and which questions they asked',
   phases: [
-    { title: 'Read', detail: 'each period once, some of them a second time by another reader' },
+    { title: 'Read', detail: 'each context once, some of them a second time by another reader' },
     { title: 'Check', detail: 'every mark against the words, and every message that nobody marked' },
     { title: 'Collect', detail: 'plain code' },
   ],
 }
-// args: { out, tool, periods: [{id, from, to, messages, chars}], roles? }
-//   out      the studies' folder, filled by: study.py slim <folder of the clean text> <out>, which prints the periods
-//   tool     path of study.py
-//   periods  all of them, or a few for a pilot; a later run takes the rest, and Collect counts all that stand in <out>/checked
+// args: { out, tool, contexts: [{id, messages, chars}], home, run, limit?, roles? }
+//   out       the run's folder, filled by: study.py prepare <out> ..., which prints the contexts
+//   tool      path of study.py
+//   contexts  all of them, or a few for a trial. A reader takes several in a row, up to limit characters (200000), each with its
+//             own file of marks; a longer one goes to a reader of its own, whole. Collect counts all that stand in <out>/checked
+//   home,run  the folder workbench/ that gets the marks (<home>/failures/marks/<run>.read.jsonl), and the run's name
 // The model and effort of each role, with the words of Anthropic's documentation that it rests on.
 const ROLE = Object.assign({
   // "Work larger than one context window: split it into parts, one session or one subagent per part"; there, Opus with Sonnet
   // subagents "cost about a third less ... and scored about the same" (optimizing-for-cost-and-intelligence). Sonnet 5.6: "Start
-  // with medium, the default" (effort). every: 5 reads each fifth period a second time; it measures what one reader misses.
+  // with medium, the default" (effort). every: 5 reads each fifth share a second time; it measures what one reader misses.
   readers: [{ tag: 'a', model: 'sonnet', effort: 'medium', every: 1 }, { tag: 'b', model: 'sonnet', effort: 'high', every: 5 }],
   // Who was at fault, and what the words carry: "nuanced understanding" is Opus's (choosing-a-model); "Start with medium". Another
   // model than the readers' also misses other things. More effort bought Opus almost nothing on real repairs (system card, p. 223).
@@ -23,15 +25,17 @@ const ROLE = Object.assign({
   // Runs one command and gives back its line. low: "Simpler tasks ... such as subagents" (effort).
   clerk: { model: 'sonnet', effort: 'low' },
 }, (args && args.roles) || {})
-if (!args || !args.out || !args.tool || !Array.isArray(args.periods) || !args.periods.length) throw new Error('args needs out, tool and periods')
-const OUT = args.out, PY = 'python3 -I ' + args.tool
+if (!args || !args.out || !args.tool || !args.home || !args.run || !Array.isArray(args.contexts) || !args.contexts.length) throw new Error('args needs out, tool, home, run and contexts')
+const OUT = args.out, PY = 'python3 -I ' + args.tool, LIMIT = args.limit || 200000
+const shares = args.contexts.reduce((r, c) => { const l = r[r.length - 1]; if (l && l.chars + c.chars <= LIMIT) { l.contexts.push(c); l.chars += c.chars } else r.push({ contexts: [c], chars: c.chars }); return r }, [])
+shares.forEach(s => { s.id = s.contexts[0].id.slice(0, 8) + (s.contexts.length > 1 ? '+' + (s.contexts.length - 1) : ''); s.messages = s.contexts.reduce((a, c) => a + c.messages, 0) })
 const ASKS = ['asks a question', 'orders work', 'answers or decides', 'corrects or refuses', 'discusses a plan or a design', 'gives a rule or words to record', 'a note that asks for nothing']
 
 const WHO = 'The curator directs the revival of the Fortress programming language. The coordinator is the Claude session that talks to them, plans the work and briefs other agents, the workers. You read their conversation for a study of how the two work together. Say "they" of the curator.'
-const TEXT = 'In the text, each message of the curator starts with a line "##### C0123 | time", then "CURATOR (...)", then the coordinator\'s answers. Lines that start with ". " are its tool calls and notices. Long answers are cut in the middle. The curator dictates on a phone: "table" and "stable" are Fable, a model; "rank" is rung, one task of a climb batch; "lunch" is launch. A message marked as sent before it was delivered does not answer the text right above it.'
+const TEXT = 'A line that starts with "\u00a7" is a script\'s. Its second word says what follows, and its third is the id of that line. "\u00a7 curator" and "\u00a7 coordinator": the words below it are theirs, whole. "\u00a7 work": a block of the coordinator\'s tool calls, each in a few words of the coordinator\'s own. "+12m30s" is the time since the text opened. "queued": the curator wrote it while the coordinator was at work, so the texts right after it may not know it yet. "interim": said between two calls. "page": a comment on a page. Lines of the curator that start with ">" quote somebody, mostly the coordinator. The curator dictates on a phone: "table" and "stable" are Fable, a model; "rank" is rung, one task of a climb batch; "lunch" is launch.'
 const WHAT = '**Cases.** A case is a mistake of the coordinator\'s that shows because the curator corrects it, refuses what it did or proposed, says something again, or has to ask. It is often a polite question, not an angry word. A new wish, a change of mind or a plain answer is no case. One incident is one case, also when it runs over several messages. Its fields:\n' +
   '- `id`: the message in which the curator first notices it; `others`: later messages on the same incident.\n' +
-  '- `mistake_at`: the UTC time of the reply, launch or edit that was wrong, as 2026-09-29T08:16. It is often long before `id`.\n' +
+  '- `wrong_at`: the id of the line, coordinator or work, in which the coordinator went wrong: the reply, the launch, the edit. It is often long before `id`. Empty if it lies before the text.\n' +
   '- `strength`: "A" if they correct, refuse or repeat in so many words; "B" if they have to ask, or put up with it.\n' +
   '- `who`: "coordinator"; "curator" if they misremembered or changed their mind; "garbled words" for dictation; "platform" if the tools failed.\n' +
   '- `asked`: what the curator had asked for, in a few words, or "-".\n' +
@@ -46,38 +50,41 @@ const RULES = 'Rules:\n' +
   '- Quote and mark nothing about politics, health, home or other people.\n' +
   '- Change and delete nothing but the file that you are asked to write.\n' +
   '- Read only the files named here. The project keeps its rules, a held list and earlier studies of these mistakes; they would lead your eye.'
-const FORM = '{"id", "others": [], "mistake_at", "strength", "who", "asked", "did", "quote", "known_before", "cost", "admitted"}'
+const FORM = '{"id", "others": [], "wrong_at", "strength", "who", "asked", "did", "quote", "known_before", "cost", "admitted"}'
 
 const COUNT = { type: 'object', required: ['ok', 'cases', 'questions', 'note'], properties: {
-  ok: { type: 'boolean', description: 'the whole period was read and the check printed OK' }, cases: { type: 'integer' }, questions: { type: 'integer' },
+  ok: { type: 'boolean', description: 'every text was read whole and each check printed OK' }, cases: { type: 'integer' }, questions: { type: 'integer' },
   note: { type: 'string', description: 'what failed, what you assumed, what you did not read; empty if nothing' } } }
 const TOTAL = { type: 'object', required: ['messages', 'cases', 'coordinator_at_fault', 'clear', 'questions', 'readers', 'where_two_read'], properties: {
   messages: { type: 'integer' }, cases: { type: 'integer' }, coordinator_at_fault: { type: 'integer' }, clear: { type: 'integer' }, questions: { type: 'integer' },
-  readers: { type: 'object', additionalProperties: true, description: 'for each reader: periods, cases marked, cases kept, of how many' }, where_two_read: { type: 'object', additionalProperties: true }, same_request: { type: ['number', 'null'] } } }
+  readers: { type: 'object', additionalProperties: true, description: 'for each reader: contexts, cases marked, cases kept, of how many' }, where_two_read: { type: 'object', additionalProperties: true }, same_request: { type: ['number', 'null'] }, marks: { type: 'string', description: 'the last line that the second command printed' } } }
 
-const finish = (f) => 'Then run `' + PY + ' check ' + OUT + ' ' + f + '` and correct the file until it prints OK. Finish the whole period before you answer.'
-const readPrompt = (p, tag) => WHO + '\n\n<text>' + OUT + '/slim/' + p.id + '.txt</text> holds ' + p.messages + ' messages of the curator, from ' + p.from + ' to ' + p.to + ' (' + Math.round(p.chars / 1000) + 'K characters). Read all of it with the Read tool and allow_large, in parts if it needs them. ' + TEXT + ' Where you need the rest of a cut answer, look it up in ' + OUT + '/text/' + p.id + '.txt. The messages marked CONTEXT ONLY belong to the period before: give no line for them.\n\n' +
-  'Mark three things.\n\n**Turns.** For every message of the curator: `id`; `asks`, what it is, one of ' + ASKS.map(s => '"' + s + '"').join(', ') + '; `points`, the number of separate points in it.\n\n' + WHAT + '\n\n' + RULES + '\n\n' +
-  'Write one JSON file, ' + OUT + '/marks/' + p.id + '.' + tag + '.json: {"turns": [{"id", "asks", "points"}], "cases": [' + FORM + '], "questions": [{"id", "quote", "asks", "topic"}]}. ' + finish(OUT + '/marks/' + p.id + '.' + tag + '.json')
-const checkPrompt = (p) => WHO + '\n\nReaders have marked mistakes and questions in one period. You decide what goes into the study, by the words and not by the marks. Run `' + PY + ' passages ' + OUT + ' ' + p.id + ' > ' + OUT + '/passages-' + p.id + '.txt` and read the whole file with the Read tool and allow_large. It holds every message of the curator with the end of the answer before it, and under a marked one what the readers wrote. ' + TEXT + ' The whole text is ' + OUT + '/text/' + p.id + '.txt; look there wherever the passage does not decide.\n\n' + WHAT + '\n\n' +
-  'Go through the messages in their order.\n- A marked message: is it a case, a question, both or neither? Hold every field against the words, `who` and `mistake_at` too, and correct it where they differ. Marks on one incident become one entry; separate mistakes stay apart.\n- A message without a mark: the same questions, with the same care.\n\n' + RULES + '\n\n' +
-  'Write what stands into ' + OUT + '/checked/' + p.id + '.json: {"cases": [' + FORM + '], "questions": [{"id", "quote", "asks", "topic"}]}. ' + finish(OUT + '/checked/' + p.id + '.json')
+const files = (s, f) => s.contexts.map(c => '- ' + f(c)).join('\n')
+const end = (s) => 'Ids are as they stand in the text; their first eight digits are enough. After each file run `' + PY + ' check ' + OUT + ' <file>`, and correct the file until it prints OK. Finish every text before you answer.'
+const readPrompt = (s, tag) => WHO + '\n\nRead all of this with the Read tool and allow_large, in parts if a file needs them:\n' + files(s, c => OUT + '/share/' + c.id + '.txt, ' + c.messages + ' messages of the curator, ' + Math.round(c.chars / 1000) + 'K characters') + '\n\nEach file is one stretch in which the coordinator remembered what was said. ' + TEXT + '\n\n' +
+  'Mark three things.\n\n**Turns.** For every message of the curator: `id`; `asks`, what it is, one of ' + ASKS.map(x => '"' + x + '"').join(', ') + '; `points`, the number of separate points in it.\n\n' + WHAT + '\n\n' + RULES + '\n\n' +
+  'For each text write one JSON file:\n' + files(s, c => OUT + '/found/' + c.id + '.' + tag + '.json') + '\nIts form: {"turns": [{"id", "asks", "points"}], "cases": [' + FORM + '], "questions": [{"id", "quote", "asks", "topic"}]}. ' + end(s)
+const checkPrompt = (s) => WHO + '\n\nReaders have marked mistakes and questions in the conversation. You decide what goes into the study, by the words and not by the marks. For each of these run the command, and read the whole file that it writes with the Read tool and allow_large:\n' + files(s, c => '`' + PY + ' passages ' + OUT + ' ' + c.id + ' > ' + OUT + '/passages-' + c.id + '.txt`; the whole text is ' + OUT + '/share/' + c.id + '.txt') + '\n\nThe passages hold every message of the curator with the end of the coordinator\'s text before it, and under a marked one what the readers wrote. Look into the whole text wherever a passage does not decide. ' + TEXT + '\n\n' + WHAT + '\n\n' +
+  'Go through the messages in their order.\n- A marked message: is it a case, a question, both or neither? Hold every field against the words, `who` and `wrong_at` too, and correct it where they differ. Marks on one incident become one entry; separate mistakes stay apart.\n- A message without a mark: the same questions, with the same care.\n\n' + RULES + '\n\n' +
+  'For each text write what stands into one JSON file:\n' + files(s, c => OUT + '/checked/' + c.id + '.json') + '\nIts form: {"cases": [' + FORM + '], "questions": [{"id", "quote", "asks", "topic"}]}. ' + end(s)
 
 const failed = []
 const need = (r, what) => { if (!r || !r.ok) { failed.push(what + (r ? ': ' + r.note : ': no answer')); log(what + ' did not end well' + (r && r.note ? ': ' + r.note : '')) } return r }
 const readersOf = (i) => ROLE.readers.filter(r => i % (r.every || 1) === 0)
-log(args.periods.length + ' periods, ' + args.periods.reduce((a, p) => a + p.messages, 0) + ' messages; ' + ROLE.readers.map(r => 'reader ' + r.tag + ' (' + r.model + ', ' + r.effort + ') on ' + args.periods.filter((_, i) => i % (r.every || 1) === 0).length).join(', '))
+log(args.contexts.length + ' contexts in ' + shares.length + ' shares, ' + shares.reduce((a, s) => a + s.messages, 0) + ' messages; ' + ROLE.readers.map(r => 'reader ' + r.tag + ' (' + r.model + ', ' + r.effort + ') on ' + shares.filter((_, i) => i % (r.every || 1) === 0).length).join(', '))
 
-// No barrier between the periods. Inside one, the checker waits for its readers.
-const done = await pipeline(args.periods,
-  (p, _, i) => parallel(readersOf(i).map(r => () => agent(readPrompt(p, r.tag), { label: 'read:' + p.id + ':' + r.tag, phase: 'Read', model: r.model, effort: r.effort, schema: COUNT })
-    .then(x => need(x, 'read ' + p.id + ' ' + r.tag)))),
-  (rs, p) => { if (!rs.some(r => r && r.ok)) throw new Error('nobody read ' + p.id)
-    return agent(checkPrompt(p), { label: 'check:' + p.id, phase: 'Check', model: ROLE.check.model, effort: ROLE.check.effort, schema: COUNT }).then(x => need(x, 'check ' + p.id)) })
-const lost = args.periods.filter((p, i) => !done[i] || !done[i].ok).map(p => p.id)
-if (lost.length) log('periods without a checked file: ' + lost.join(', '))
-if (lost.length === args.periods.length) return { stopped: 'no period was read', failed }
+// No barrier between the shares. Inside one, the checker waits for its readers.
+const done = await pipeline(shares,
+  (s, _, i) => parallel(readersOf(i).map(r => () => agent(readPrompt(s, r.tag), { label: 'read:' + s.id + ':' + r.tag, phase: 'Read', model: r.model, effort: r.effort, schema: COUNT })
+    .then(x => need(x, 'read ' + s.id + ' ' + r.tag)))),
+  (rs, s) => { if (!rs.some(r => r && r.ok)) throw new Error('nobody read ' + s.id)
+    return agent(checkPrompt(s), { label: 'check:' + s.id, phase: 'Check', model: ROLE.check.model, effort: ROLE.check.effort, schema: COUNT }).then(x => need(x, 'check ' + s.id)) })
+const lost = shares.filter((s, i) => !done[i] || !done[i].ok).flatMap(s => s.contexts.map(c => c.id))
+if (lost.length) log('contexts whose check did not end well: ' + lost.join(', '))
+if (lost.length === args.contexts.length) return { stopped: 'nothing was read', failed }
 
 phase('Collect')
-const total = await agent('Run `' + PY + ' collect ' + OUT + '` and give back the JSON line that it prints, field by field, unchanged.', { label: 'collect', phase: 'Collect', model: ROLE.clerk.model, effort: ROLE.clerk.effort, schema: TOTAL })
-return { out: OUT, periods: args.periods.length, lost, failed, total }
+const name = (r) => r.model[0].toUpperCase() + r.model.slice(1) + ', ' + r.effort
+const by = JSON.stringify(Object.assign({ checker: name(ROLE.check) + ', checker' }, ...ROLE.readers.map(r => ({ [r.tag]: name(r) + ', reader ' + r.tag }))))
+const total = await agent('Run `' + PY + ' collect ' + OUT + " '" + by + "'` and give back the JSON line that it prints, field by field, unchanged. Then run `" + PY + ' marks ' + OUT + ' ' + args.home + ' ' + args.run + " read '{}'` and give back its last line in the field marks.", { label: 'collect', phase: 'Collect', model: ROLE.clerk.model, effort: ROLE.clerk.effort, schema: TOTAL })
+return { out: OUT, contexts: args.contexts.length, shares: shares.length, lost, failed, total }

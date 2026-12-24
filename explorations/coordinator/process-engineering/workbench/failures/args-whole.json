@@ -1,9 +1,11 @@
 {
  "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/failures/failures.js",
- "fill_in": "reading: the field total of the whole run of read.js; report: this folder in a worktree made for the run",
+ "fill_in": "reading: the field total of the whole run of read.js; report and home: this folder, and the folder workbench/, in a worktree made for the run",
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",
   "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
+  "home": "/home/user/fortress-workbench-studies/explorations/coordinator/process-engineering/workbench",
+  "run": "r1",
   "report": "/home/user/fortress-workbench-studies/explorations/coordinator/process-engineering/workbench/failures",
   "studies": [
    {

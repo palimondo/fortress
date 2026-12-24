@@ -2,7 +2,7 @@ export const meta = {
   name: 'understudy',
   description: 'Understudy: how the curator questions and weighs, drawn from their own messages and tested on messages that were kept back',
   phases: [
-    { title: 'Keep back', detail: 'plain code cuts the passages and keeps whole days back for the tests' },
+    { title: 'Keep back', detail: 'plain code cuts the passages and keeps whole contexts back for the tests' },
     { title: 'Read', detail: 'the open passages, each batch followed by a checker' },
     { title: 'Model', detail: 'three writers, three judges, one text' },
     { title: 'Test A', detail: 'what would the curator ask or choose here?' },
@@ -11,10 +11,11 @@ export const meta = {
     { title: 'Page', detail: 'for the curator' },
   ],
 }
-// args: { out, tool, report, today: [files], a, b, open, hours?, batch?, testBatch?, roles? }
+// args: { out, tool, report, home, run, today: [files], a, b, open, batch?, testBatch?, roles? }
 //   out, tool   as in ../reading/read.js, whose run has filled <out>/questions.json
 //   today       what the coordinator has now: the curator's profile and the parts of its skill on their role
-//   a, b, open  how many passages of each at most; hours: the length of a block that is kept back whole (24)
+//   a, b, open  how many passages of each at most; a context goes whole to the readers or to one of the tests
+//   home, run   as in read.js, for the marks
 // "Start with medium, the default" for both models (effort); Sonnet at high where it judges, since effort buys it much (card, p. 223, 226).
 const ROLE = Object.assign({
   read: { model: 'sonnet', effort: 'medium' },        // one batch, one task, the quotes checked by a script: "well-scoped ... data analysis" (choosing-a-model)
@@ -30,12 +31,13 @@ const ROLE = Object.assign({
   write: { model: 'opus', effort: 'medium' },
   clerk: { model: 'sonnet', effort: 'low' },          // low: "Simpler tasks ... such as subagents" (effort)
 }, (args && args.roles) || {})
-if (!args || !args.out || !args.tool || !args.report || !Array.isArray(args.today)) throw new Error('args needs out, tool, report and today')
+if (!args || !args.out || !args.tool || !args.report || !args.home || !args.run || !Array.isArray(args.today)) throw new Error('args needs out, tool, report, home, run and today')
 const OUT = args.out, PY = 'python3 -I ' + args.tool, B = args.batch || 8, TB = args.testBatch || 5
 const chunk = (xs, n) => xs.reduce((r, x, i) => { if (i % n === 0) r.push([]); r[r.length - 1].push(x); return r }, [])
 const opt = (role, label, phase, schema) => Object.assign({ label: label, phase: phase, model: ROLE[role].model, effort: ROLE[role].effort }, schema ? { schema: schema } : {})
 
 const WHO = 'The curator directs the revival of the Fortress programming language. The coordinator is the Claude session that talks to them, plans the work and briefs other agents. Say "they" of the curator.'
+const TEXT = 'A line that starts with "\u00a7" is a script\'s: whose words follow ("curator", "coordinator"), or what the coordinator did ("work"); then an id, and the time since that stretch opened.'
 const AIM = ' Before the curator decides something, they ask the coordinator a run of questions, and they drop some ways for reasons of their own. The aim is that the coordinator asks those questions first, and does the work that they lead to, before a thing reaches the curator.'
 const HONEST = 'The curator dislikes nothing more than words put into their mouth. A quote is word for word. What you infer you mark as your reading. Write nothing on politics, their health, home or other people. Read only the files named here; change and delete nothing but the file that you are asked to write.'
 const PLAIN = 'Write plain short sentences, one word for one thing, no label that you coined.'
@@ -51,15 +53,15 @@ const GRADE = { type: 'object', required: ['grades'], properties: { grades: { ty
 const PAGE = { type: 'object', required: ['page', 'note'], properties: { page: { type: 'string' }, note: { type: 'string' } } }
 
 phase('Keep back')
-const cuts = await agent('Run `' + PY + ' episodes ' + OUT + ' ' + (args.hours || 24) + ' ' + args.a + ' ' + args.b + ' ' + args.open + '` and give back the JSON line that it prints, unchanged. Open none of the files that it writes.', opt('clerk', 'cut and keep back', 'Keep back', CUTS))
+const cuts = await agent('Run `' + PY + ' episodes ' + OUT + ' ' + args.a + ' ' + args.b + ' ' + args.open + '` and give back the JSON line that it prints, unchanged. Open none of the files that it writes.', opt('clerk', 'cut and keep back', 'Keep back', CUTS))
 if (!cuts || !cuts.open.length || !cuts.A.length) return { stopped: 'too few passages', cuts }
 log(cuts.open.length + ' passages to read, ' + cuts.A.length + ' and ' + cuts.B.length + ' kept back for the two tests; left out for the limits: ' + JSON.stringify(cuts.left_out))
 
 // ---- Read. No barrier: each batch goes on by itself to its checker.
-const LINE = '{"id": "<the message, as C1234>", "quote": "<at most 30 words of theirs>", "asks": "<the question or the move, in one plain sentence>", "when": "<what in the situation set it off>", "then": "<what they did with the answer, or told the coordinator to do; empty if the passage does not show it>", "drops": "<the way that fell, and the reason that they gave; empty if none>", "reading": "<what you infer beyond their words; empty if nothing>"}'
+const LINE = '{"id": "<the message\'s id, its first eight digits or all>", "quote": "<at most 30 words of theirs>", "asks": "<the question or the move, in one plain sentence>", "when": "<what in the situation set it off>", "then": "<what they did with the answer, or told the coordinator to do; empty if the passage does not show it>", "drops": "<the way that fell, and the reason that they gave; empty if none>", "reading": "<what you infer beyond their words; empty if nothing>"}'
 const files = (ids, d) => ids.map(x => OUT + '/' + d + '/' + x + '.txt').join(', ')
 const read = await pipeline(chunk(cuts.open, B),
-  (ids, _, i) => agent(WHO + AIM + '\n\nRead these passages of the conversation: ' + files(ids, 'open') + '. In each, find every question that the curator asks about the work or the way it is done, and every place where they weigh, choose or refuse. Keep the order in which they come, since the order matters.\n\nWrite ' + OUT + '/moves/' + i + '.json, a list of entries ' + LINE + '. Then run `' + PY + ' quotes ' + OUT + ' ' + OUT + '/moves/' + i + '.json` and correct the file until it prints OK.\n\n' + HONEST + ' ' + PLAIN, opt('read', 'read:' + i, 'Read', DONE)),
+  (ids, _, i) => agent(WHO + AIM + '\n\nRead these passages of the conversation: ' + files(ids, 'open') + '. ' + TEXT + ' In each, find every question that the curator asks about the work or the way it is done, and every place where they weigh, choose or refuse. Keep the order in which they come, since the order matters.\n\nWrite ' + OUT + '/moves/' + i + '.json, a list of entries ' + LINE + '. Then run `' + PY + ' quotes ' + OUT + ' ' + OUT + '/moves/' + i + '.json` and correct the file until it prints OK.\n\n' + HONEST + ' ' + PLAIN, opt('read', 'read:' + i, 'Read', DONE)),
   (r, ids, i) => r && r.ok ? agent(WHO + AIM + '\n\nA reader drew the entries of ' + OUT + '/moves/' + i + '.json from these passages: ' + files(ids, 'open') + '. You decide what stands, by the words. Hold every field of every entry against its passage: does `asks` say what they asked, no more and no less; is a reason theirs or the coordinator\'s; is it a question or a choice at all? What is inferred belongs into `reading`. Go through the passages once more for questions without an entry.\n\nWrite what stands to ' + OUT + '/moves-checked/' + i + '.json in the same form, and run `' + PY + ' quotes ' + OUT + ' ' + OUT + '/moves-checked/' + i + '.json` until it prints OK.\n\n' + HONEST, opt('check', 'check:' + i, 'Read', DONE)) : null)
 const good = read.filter(r => r && r.ok).length
 if (good < read.length) log((read.length - good) + ' of ' + read.length + ' batches did not come through')
@@ -85,7 +87,7 @@ const test = async (name, ids, model, graders) => {
   const P = 'Test ' + name
   const given = { nothing: '', today: '\n\nFirst read these, on the curator: ' + args.today.join('; ') + '.', model: '\n\nFirst read this, on the curator: ' + model + '.' }
   const rows = await pipeline(chunk(ids, TB),
-    (b, _, i) => parallel(CONDS.map(c => () => agent(WHO + given[c] + '\n\nEach of these files shows a moment of the conversation, up to the point where the curator writes next: ' + files(b, 'situations') + '. For each one: what does the curator ask, object or choose next? Give up to three guesses, the likeliest first, as definite as you can: not "asks for more detail" but the question itself. Open no other file.', opt('guess', 'guess ' + name + ':' + i + ':' + c, P, GUESS)))),
+    (b, _, i) => parallel(CONDS.map(c => () => agent(WHO + given[c] + '\n\nEach of these files shows a moment of the conversation, up to the point where the curator writes next: ' + files(b, 'situations') + '. ' + TEXT + ' For each one: what does the curator ask, object or choose next? Give up to three guesses, the likeliest first, as definite as you can: not "asks for more detail" but the question itself. Open no other file.', opt('guess', 'guess ' + name + ':' + i + ':' + c, P, GUESS)))),
     async (gs, b, i) => {
       const list = b.map((id, j) => { const o = ORD[(i + j) % ORD.length]; return { id, o, text: LAB.map((l, n) => l + ': ' + (guessesOf(gs[o[n]], id) || ['(no answer)']).join(' / ')).join('\n') } })
       const ask = WHO + '\n\nThree people read some moments of the conversation and guessed what the curator would write next. Read what the curator did write: ' + files(b, 'kept-back') + '. Give each list the grade of its best guess: 2 if it is the question, objection or choice that the curator made; 1 if it goes for the same point from another side; 0 for anything else, and for a guess so vague that it fits every message.\n\n' + list.map(x => x.id + '\n' + x.text).join('\n\n')
@@ -114,6 +116,8 @@ const T2 = cuts.B.length ? await test('B', cuts.B, final, A.sum.graders_alike !=
 
 phase('Page')
 const res = { test_A_first_text: { of: A.of, ...A.sum }, test_B_final_text: T2 && { of: T2.of, ...T2.sum } }
-const page = await agent(WHO + AIM + '\n\nThe study is done. The text is ' + final + '. Copy it to ' + args.report + '/MODEL.md, and hold each of its cases once more against ' + OUT + '/moves-checked/. The tests: ' + JSON.stringify(res) + '. "nothing" is a worker with the moment alone, "today" one with what the coordinator has now, "model" one with the new text; "met" is the same question or choice, "near" the same point from another side, "spared" a message that the curator would not have had to write; "graders_alike" is how often two graders gave the same grade. With so few moments, a difference of two or three may be chance: say so. What "today" holds was written with knowledge of the days kept back, so it may look better than it is.\n\n' +
-  'Write two files into ' + args.report + '. REPORT.md is the full record, so that it can be done again; its first line is a comment `<!-- ... -->` that says what it answers and what it found. PAGE.md is for the curator, who reads on a phone, often read aloud: at most 350 words, lists and no tables; if it does not fit, leave a small point to the report and do not squeeze the sentences. It says which questions they ask most, in their order, each with one real example (day and time in UTC); what makes a way fall; how well the text foresaw them, against without it; and what it cannot foresee. The repository is public.\n\n' + HONEST + ' ' + PLAIN + ' Give back the text of PAGE.md.', opt('write', 'write the page', 'Page', PAGE))
-return { page: page && page.page, note: page && page.note, model: final, report: args.report, passages: { open: cuts.open.length, A: cuts.A.length, B: cuts.B.length, left_out: cuts.left_out }, tests: res }
+const page = await agent(WHO + AIM + '\n\nThe study is done. The text is ' + final + '. Copy it to ' + args.report + '/MODEL.md, and hold each of its cases once more against ' + OUT + '/moves-checked/. The tests: ' + JSON.stringify(res) + '. "nothing" is a worker with the moment alone, "today" one with what the coordinator has now, "model" one with the new text; "met" is the same question or choice, "near" the same point from another side, "spared" a message that the curator would not have had to write; "graders_alike" is how often two graders gave the same grade. With so few moments, a difference of two or three may be chance: say so. What "today" holds was written with knowledge of the contexts kept back, so it may look better than it is.\n\n' +
+  'Write two files into ' + args.report + '. REPORT.md is the full record, so that it can be done again; its first line is a comment `<!-- ... -->` that says what it answers and what it found. PAGE.md is for the curator, who reads on a phone, often read aloud: at most 350 words, lists and no tables; if it does not fit, leave a small point to the report and do not squeeze the sentences. It says which questions they ask most, in their order, each with one real example (day and time in UTC, from `ts` in ' + OUT + '/questions.json); what makes a way fall; how well the text foresaw them, against without it; and what it cannot foresee. The repository is public.\n\n' + HONEST + ' ' + PLAIN + ' Give back the text of PAGE.md.', opt('write', 'write the page', 'Page', PAGE))
+const name = (r) => r.model[0].toUpperCase() + r.model.slice(1) + ', ' + r.effort
+const marked = await agent('Run `' + PY + ' marks ' + OUT + ' ' + args.home + ' ' + args.run + " moves '" + JSON.stringify({ check: name(ROLE.check) + ', checker', script: 'study.py' }) + "'`. Give its last line in note; ok if it says 0 faults.", opt('clerk', 'marks', 'Page', DONE))
+return { page: page && page.page, marks: marked ? marked.note : 'not written', note: page && page.note, model: final, report: args.report, passages: { open: cuts.open.length, A: cuts.A.length, B: cuts.B.length, left_out: cuts.left_out }, tests: res }

@@ -1,9 +1,11 @@
 {
  "scriptPath": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/read.js",
- "fill_in": "periods: the list that study.py slim prints",
+ "fill_in": "contexts: the list that study.py prepare prints; home: the folder workbench/ in a worktree made for the run",
  "args": {
   "out": "/tmp/claude-0/s/942566632896/scratchpad/studies/whole",
   "tool": "/home/user/fortress/explorations/coordinator/process-engineering/workbench/reading/study.py",
-  "periods": []
+  "home": "/home/user/fortress-workbench-studies/explorations/coordinator/process-engineering/workbench",
+  "run": "r1",
+  "contexts": []
  }
 }
