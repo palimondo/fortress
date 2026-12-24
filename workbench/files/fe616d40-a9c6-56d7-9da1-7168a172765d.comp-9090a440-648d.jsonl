@@ -1,4 +1,4 @@
-{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "open"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:49Z"}
+{"lens": "files", "of": "fe616d40-a9c6-56d7-9da1-7168a172765d", "part": "comp-9090a440-648d", "on": {"conversation": "open"}, "by": "lenses.py@37bb628586", "made": "2026-12-24T16:52Z"}
 {"id": "da78ca1f-27c5", "file": ".backup.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 2"}
 {"id": "f7f68d4c-588d", "file": ".claude/skills/fortress-repo/SKILL.md", "version": "02dffb7ceec7", "how": "loaded"}
 {"id": "5453a92c-2b85", "file": ".claude/skills/coordinator/SKILL.md", "version": "5bb9dd11ae4a", "how": "loaded"}
@@ -94,3 +94,4 @@
 {"id": "dcebad10-473f", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/notes.md", "how": "read", "part": "last 30, filtered"}
 {"id": "dcebad10-473f", "file": "explorations/coordinator/BOOT.md", "version": "2d167c645afa", "how": "read", "part": "last 1200 bytes"}
 {"id": "2dd71d8e-877a", "file": "/tmp/claude-0/s/942566632896/scratchpad/batch45/checkins.txt", "how": "read", "part": "last 2"}
+{"id": "c72b57ed-7df4", "file": ".backup.workbench.log", "tree": "fortress-transcripts-blinded", "how": "read", "part": "last 3, filtered"}
