@@ -11,8 +11,8 @@ The curator: "all the probes that you mentioned that are still there, I wanted t
 1. **The leftovers.** If `git status` shows edits from an earlier use of this container, look at them, commit them by named paths on a branch `wip/second-session-october`, push it, and name it in your status. Throw nothing away.
 2. **The tree.** You stand on `probe/session`. It holds the merged tree of climb batch 44's run 2, which lands on `main` in the next hours after one more repair, and two files that only you use: this one and `PROBE-STATUS.md` beside it.
 3. **Your own backup branch.** The coordinating session's container writes to `transcripts-blinded`; you write to `transcripts-probes`, which is ready.
-   - If `/home/user/fortress-transcripts-blinded` does not exist: `git fetch origin transcripts-probes`, and step 4 arms it.
-   - If it exists, it stands on the wrong branch. In it: `git fetch origin transcripts-probes`, then `git switch transcripts-probes`. The folder keeps its name, since the hook in the settings calls it by that path.
+   - If `/home/user/fortress-transcripts-blinded` does not exist: `git fetch origin transcripts-probes:refs/remotes/origin/transcripts-probes`, and step 4 arms it.
+   - If it exists, it stands on the wrong branch. In it: `git fetch origin transcripts-probes:refs/remotes/origin/transcripts-probes`, then `git switch transcripts-probes`. The folder keeps its name, since the hook in the settings calls it by that path.
 4. **The tools and the build,** some minutes, in the background with its log: `TRANSCRIPTS_BRANCH=transcripts-probes bash explorations/experiment/setup.sh`. It installs JDK 25 and Ant, builds the tree and arms the backup.
 5. **Check the backup:** `/home/user/fortress-transcripts-blinded/scripts/backup.sh --run`, then the last line of `.backup.log` there says `push=ok`, and `git -C /home/user/fortress-transcripts-blinded branch --show-current` says `transcripts-probes`. Go on only when both hold: a push to the other branch would block the coordinating session's backup.
 6. **The skills.** Load `fortress-repo`, then `coordinator`, with the Skill tool. From the second you need how to brief, launch and watch workers (`references/delegating.md`; its "A second session" is about you). Skip its boot, and leave its batches, its record and its asks to the coordinating session.
@@ -46,7 +46,7 @@ At most four workers that build or run programs at a time: the machine has four 
 
 ## 3. What every branch holds
 
-- It is cut from `probe/session`'s first commit's parent, `e9d133a8ee`, in a worktree of its own, and holds only what `main` is to hold: the code, the tests, and the report `explorations/perf-probes/<name>/REPORT.md`. Never merge `probe/session` into it.
+- It is cut from `e9d133a8ee`, the merged tree of run 2, in a worktree of its own, and holds only what `main` is to hold: the code, the tests, and the report `explorations/perf-probes/<name>/REPORT.md`. Never merge `probe/session` into it.
 - **Test first**, where a program can observe the change. Where nothing is to change, the byte comparison of the class files of both libraries and the class check show it.
 - **No whole suite.** The gate of the batch that takes the patch runs them.
 - **The record stays untouched:** no line in FACTS, POSITIONS, the gap ledger, PLAN, INDEX, the review queue or the skills. Two sessions that write them would give the same number twice. The report holds the new rows as drafts without numbers, the corrections with the entry's number, and the rules that a skill should learn.
