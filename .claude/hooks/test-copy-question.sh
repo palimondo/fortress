@@ -1,0 +1,43 @@
+#!/bin/bash
+# Tests copy-question.sh on made-up hook inputs, in a home folder of its own. Prints one line for each case and
+# exits 1 if one fails.
+
+hook=$(cd "$(dirname "$0")" && pwd)/copy-question.sh
+export HOME=$(mktemp -d); mkdir "$HOME/.claude"; trap 'rm -rf "$HOME"' EXIT
+unset FORTRESS_HEADLESS CLAUDE_PID
+bad=0
+# try WANTED(pass|stop) WHAT EVENT PROMPT [more input fields as JSON]
+try() {
+  jq -nc --arg e "$3" --arg p "$4" --argjson m "${5:-{\}}" '{session_id: "s", hook_event_name: $e, prompt_id: $p} + $m' | "$hook" > "$HOME/said" 2>&1
+  case $?:$(jq -r .hookSpecificOutput.permissionDecision "$HOME/said" 2>/dev/null) in 0:) got=pass ;; 0:deny) got=stop ;; *) got=error ;; esac
+  [[ $got == "$1" ]] && echo "ok    $2" || { echo "FAIL  $2: $got"; bad=1; }
+}
+
+try pass "the first call of a turn" PreToolUse p1
+try stop "the second call" PreToolUse p1
+grep -q 'You are a copy. Finish the ask and inform the main coordinator.' "$HOME/said" || { echo "FAIL  the question gives the copy's prompt"; bad=1; }
+try stop "the third call of the same message" PreToolUse p1
+try pass "the message ends" PostToolBatch p1
+try pass "the call made again" PreToolUse p1
+try pass "the message ends" PostToolBatch p1
+try pass "a later call of the turn" PreToolUse p1
+try pass "the next turn's first call" PreToolUse p2
+try pass "the message ends" PostToolBatch p2
+try pass "a copy's call" PreToolUse p2 '{"agent_id":"a1","agent_type":"fork"}'
+try stop "the next turn's second call, in a message of its own" PreToolUse p2
+sed -i -E 's/[0-9]+$/1/' "$HOME/.claude/copy-question.s"
+try pass "a call long after the question, with no end of the message seen" PreToolUse p2
+try pass "a compaction" SessionStart ""
+for i in 1 2 3; do try pass "call $i of the boot's turn" PreToolUse p3; done
+try pass "the first call of the turn after the boot" PreToolUse p4
+try stop "the second call of the turn after the boot" PreToolUse p4
+try pass "a compaction within a turn" SessionStart p4
+try pass "the call after it" PreToolUse p4
+FORTRESS_HEADLESS=1 try pass "a headless session, by its variable" PreToolUse p5
+FORTRESS_HEADLESS=1 try pass "its second call" PreToolUse p5
+CLAUDECODE=1 sleep 60 & pid=$!; sleep 0.2
+export CLAUDE_PID=$pid
+try pass "a headless session, by its process" PreToolUse p6
+try pass "its second call" PreToolUse p6
+kill $pid
+exit $bad
