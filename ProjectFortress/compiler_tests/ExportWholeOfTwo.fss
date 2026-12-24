@@ -1,0 +1,9 @@
+(* The exported api contains, through another, two apis that each declare the one trait, the one variable and, as a variable of an arrow type, the one function: refused, since each of the three definitions satisfies two declarations (components/intro.tex, "Declaration exported by multiple APIs"). *)
+component ExportWholeOfTwo
+export ExportWholeOfTwo
+
+trait Held end
+level: ZZ32 = 3
+half(x: ZZ32): ZZ32 = x
+
+end

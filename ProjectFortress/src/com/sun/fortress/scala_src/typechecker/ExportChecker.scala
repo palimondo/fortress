@@ -20,7 +20,6 @@ import edu.rice.cs.plt.tuple.{Option => JavaOption}
 import com.sun.fortress.compiler.GlobalEnvironment
 import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.ComponentIndex
-import com.sun.fortress.compiler.index.ParametricOperator
 import com.sun.fortress.compiler.index.{Constructor => JavaConstructor}
 import com.sun.fortress.compiler.index.{DeclaredFunction => JavaDeclaredFunction}
 import com.sun.fortress.compiler.index.{DeclaredMethod => JavaDeclaredMethod}
@@ -101,12 +100,13 @@ object ExportChecker {
     var missingDecls  = List[ASTNode]()
     var multipleDecls = List[(String,String)]()
     var wrongDecls  = List[(ASTNode,String)]()
-    var declaredVariables           = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredFunctions           = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredParametricOperators = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredTypeConses          = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredDimensions          = Map[IdOrOpOrAnonymousName,APIName]()
-    var declaredUnits               = Map[IdOrOpOrAnonymousName,APIName]()
+    /* The declarations of the exported APIs that each definition of the component
+     * satisfies: a function, of which several can have one name, by itself; any other
+     * definition by its kind and name.  A declaration is known by its place, and stands
+     * with the API that it was first seen in: an API that comprises others holds theirs,
+     * so one declaration can be met in several exported APIs.
+     */
+    var satisfied = Map[Any,List[(APIName,Span)]]()
     /* From the spec:
      * "A component must provide a declaration, or a set of declarations,
      *  that satisfies every top-level declaration in any API
@@ -115,98 +115,46 @@ object ExportChecker {
      *  satisfying any exported declaration (i.e., a declaration of
      *  any exported API)."
      */
-    var exports = List[APIName]()
-    for ( e <- toSet(component.exports) ) exports = e :: exports
-    for ( e <- exports.sortWith((a1,a2) => (a1.getText compareTo a2.getText) < 0) ) {
+    // An API is exported with the APIs that it comprises (ExportExpander), and with
+    // theirs.  The APIs that comprise others come last, so that an error names the API
+    // that declares a declaration, and not one that holds it.
+    def withConstituents(e: APIName): Set[APIName] =
+      toSet(globalEnv.api(e).comprises).flatMap(withConstituents) + e
+    val (whole, simple) =
+      toSet(component.exports).flatMap(withConstituents).toList.
+        sortWith((a1,a2) => (a1.getText compareTo a2.getText) < 0).
+        partition(e => ! globalEnv.api(e).comprises.isEmpty)
+    for ( e <- simple ::: whole ) {
       // We are assured at this point that all exported API names refer to an
       // API in the globalEnv
       val api = globalEnv.api(e)
       val apiName = api.ast.getName
 
-      /* Multiple APIs exported by a single component cannot include
-       * declarations with the same name and kind.
+      /* The component's definition satisfies here, this API's declaration of name.  From
+       * the team's note in the spec (components/intro.tex, "Declaration exported by multiple
+       * APIs"): "A definition in a component must not match more than one declaration in
+       * exported APIs."
        */
-      val apiVariables = toSet(api.variables.keySet)
-      for ( v <- apiVariables ) {
-        if ( declaredVariables.keySet.contains(v) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredVariables.get(v).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredVariables.get(v).get))))
-            multipleDecls = (declaredVariables.get(v).get + "." + v,
-                             apiName + "." + v) :: multipleDecls
-          else {
-            val kv = (v, apiName)
-            declaredVariables = declaredVariables + kv
-          }
-      }
-      for ( f <- toSet(api.functions.firstSet) ) {
-        if ( declaredFunctions.keySet.contains(f) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredFunctions.get(f).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredFunctions.get(f).get))))
-            multipleDecls = (declaredFunctions.get(f).get + "." + f,
-                             apiName + "." + f) :: multipleDecls
-          else {
-            val kv = (f, apiName)
-            declaredFunctions = declaredFunctions + kv
-          }
-      }
-      for ( o <- toSet(api.parametricOperators) ) {
-        val name = o.name
-        if ( declaredParametricOperators.keySet.contains(name) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredParametricOperators.get(name).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredParametricOperators.get(name).get))))
-            multipleDecls = (declaredParametricOperators.get(name).get + "." +
-                             name, apiName + "." + name) :: multipleDecls
-          else {
-            val kv = (name, apiName)
-            declaredParametricOperators = declaredParametricOperators + kv
-          }
-      }
-      for ( t <- toSet(api.typeConses.keySet) ) {
-        if ( declaredTypeConses.keySet.contains(t) ) {
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredTypeConses.get(t).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredTypeConses.get(t).get))))
-            multipleDecls = (declaredTypeConses.get(t).get + "." + t,
-                             apiName + "." + t) :: multipleDecls
-          }
-        else {
-          val kv = (t, apiName)
-          declaredTypeConses = declaredTypeConses + kv
+      def satisfies(definition: Any, name: IdOrOpOrAnonymousName, here: ASTNode): Unit = {
+        val known = satisfied.getOrElse(definition, Nil)
+        val place = NodeUtil.getSpan(here)
+        if ( ! known.exists(_._2 == place) ) {
+          for ( (first, _) <- known.headOption )
+            multipleDecls = (first + "." + name, apiName + "." + name) :: multipleDecls
+          satisfied = satisfied + ((definition, known ::: List((apiName, place))))
         }
       }
-      for ( d <- toSet(api.dimensions.keySet) ) {
-        if ( declaredDimensions.keySet.contains(d) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredDimensions.get(d).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredDimensions.get(d).get))))
-            multipleDecls = (declaredDimensions.get(d).get + "." + d,
-                             apiName + "." + d) :: multipleDecls
-          else {
-            val kv = (d, apiName)
-            declaredDimensions = declaredDimensions + kv
-          }
-      }
-      for ( u <- toSet(api.units.keySet) ) {
-        if ( declaredUnits.keySet.contains(u) )
-          // If the two matched APIs are related via containment,
-          // there is no error.
-          if (!((globalEnv.contains(declaredUnits.get(u).get, apiName)) ||
-                (globalEnv.contains(apiName, declaredUnits.get(u).get))))
-            multipleDecls = (declaredUnits.get(u).get + "." + u,
-                             apiName + "." + u) :: multipleDecls
-          else {
-            val kv = (u, apiName)
-            declaredUnits = declaredUnits + kv
-          }
-      }
+
+      // A trait's or an object's opr parameters are its own, whatever their names.  The
+      // component's type aliases are dropped by now (TypeAliasExpander).
+      for ( t <- toSet(api.typeConses.keySet) ;
+            if component.typeConses.containsKey(t) ||
+               ! NodeUtil.isTraitOrObject(api.typeConses.get(t)) )
+        satisfies(("type", t), t, api.typeConses.get(t).ast.asInstanceOf[ASTNode])
+      for ( d <- toSet(api.dimensions.keySet) )
+        satisfies(("dimension", d), d, api.dimensions.get(d).ast)
+      for ( u <- toSet(api.units.keySet) )
+        satisfies(("unit", u), u, api.units.get(u).ast)
 
       /* From the spec:
        * "A top-level variable declaration declaring a single variable
@@ -220,12 +168,13 @@ object ExportChecker {
        *  the exported and satisfying declarations."
        */
       val vsInComp = component.variables.keySet
-      for ( v <- apiVariables ) {
+      for ( v <- toSet(api.variables.keySet) ) {
         // v should be in this component
         if ( vsInComp.contains(v) ) {
           (api.variables.get(v), component.variables.get(v)) match {
             case (SDeclaredVariable(lvalueInAPI),
                   SDeclaredVariable(lvalueInComp)) =>
+              satisfies(("variable", v), v, lvalueInAPI)
               val ltopt = NodeUtil.optTypeOrPatternToType(lvalueInAPI.getIdType)
               val rtopt = NodeUtil.optTypeOrPatternToType(lvalueInComp.getIdType)
               // should be with the same type and the same mutability
@@ -253,9 +202,11 @@ object ExportChecker {
                 // no overloading for abstract function declarations for now
                 val overloadingInComp =
                   overloadingChecker.coverOverloading(toSet(component.functions.matchFirst(v)))
-                if ( ! existsMatching(lvalue, overloadingInComp) ) {
-                  TypeError.b2(overloadingInComp, v);
-                  missingDecls = lvalue :: missingDecls
+                matching(lvalue, overloadingInComp) match {
+                  case Some(f) => satisfies(f, v, lvalue)
+                  case None =>
+                    TypeError.b2(overloadingInComp, v);
+                    missingDecls = lvalue :: missingDecls
                 }
               } else {
                 TypeError.b2(vsInComp, v);
@@ -291,7 +242,7 @@ object ExportChecker {
 // 		System.out.println(fnsInComp)
 //           }     
           for ( g <- overloadingInAPI ) {
-            if ( ! existsMatching(g, overloadingInComp) ) {
+            matching(g, overloadingInComp) match { case Some(d) => satisfies(d, f, g) ; case None =>
               // This junk is all here because Scala does not play nice with
               // the Eclipse debugger.  Since the bug is a Heisenbug, the
               // offending code is repeated several times to give multiple
@@ -477,23 +428,17 @@ object ExportChecker {
     errors
   }
   
-  private def existsMatching(g: FnDecl, set: Set[FnDecl]): Boolean = {
-    for ( f <- set ) {
-      if ( equalFnHeaders(g.getHeader, f.getHeader, false) )
-        return true
-    }
-    false
-  }
+  /* The function of set that satisfies the function g of an API, if any. */
+  private def matching(g: FnDecl, set: Set[FnDecl]): Option[FnDecl] =
+    set.find(f => equalFnHeaders(g.getHeader, f.getHeader, false))
 
-  // Invariant: The first argument g has an arrow type.
-  private def existsMatching(g: LValue, set: Set[FnDecl]): Boolean = {
+  /* The function of set that satisfies the variable g of an API, if any.
+   * Invariant: The first argument g has an arrow type.
+   */
+  private def matching(g: LValue, set: Set[FnDecl]): Option[FnDecl] = {
     val arrow = g.getIdType.unwrap.asInstanceOf[ArrowType]
-    for ( f <- set ) {
-      if ( equalTypes(arrow.getDomain, NodeUtil.getParamType(f)) &&
-           equalTypes(arrow.getRange, f.getHeader.getReturnType.unwrap) )
-        return true
-    }
-    false
+    set.find(f => equalTypes(arrow.getDomain, NodeUtil.getParamType(f)) &&
+                  equalTypes(arrow.getRange, f.getHeader.getReturnType.unwrap))
   }
 
   private def getMessage(n: ASTNode) =

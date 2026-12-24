@@ -1,0 +1,8 @@
+(* One trait and one function satisfy the declarations of an api that two exported apis both contain: accepted, since each satisfies one declaration (components/intro.tex, "Declaration exported by multiple APIs"). *)
+component ExportTwoWholes
+export { ExportTwoWholesA, ExportTwoWholesB }
+
+trait Held end
+half(x: ZZ32): ZZ32 = x
+
+end

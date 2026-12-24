@@ -1,0 +1,3 @@
+tests=ExportOneDefinitionTwice
+compile
+compile_err_WIcontains=Multiple exported API declarations must not be satisfied by a single definition. Multiple declarations: {(ExportOneDefinitionTwiceA.Num,ExportOneDefinitionTwiceB.Num), (ExportOneDefinitionTwiceA.half,ExportOneDefinitionTwiceB.half), (ExportOneDefinitionTwiceA.level,ExportOneDefinitionTwiceB.level), (ExportOneDefinitionTwiceA.third,ExportOneDefinitionTwiceB.third)}
