@@ -485,7 +485,9 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
             }
             return typeConsHandler.value(newN);
         } else {
-            if (_env.hasTypeParam(n).isSome()) {
+            Option<StaticParam> param = _env.hasTypeParam(n);
+            if (param.isSome()) {
+                if (refuseOtherKind(n, param.unwrap())) return that;
                 return variableHandler.value();
             } else {
                 Set<Id> typeConses = _env.explicitTypeConsNames(n);
@@ -508,6 +510,65 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
                 return result;
             }
         }
+    }
+
+    /**
+     * Refuses the name of a static parameter where a type stands, unless the
+     * parameter is a type parameter: any other names a value of its kind
+     * (trait-parameters.tex, "Nat and Int Parameters", "Bool Parameters",
+     * "Dimension and Unit Parameters").  True where it refuses.
+     */
+    private boolean refuseOtherKind(Id n, StaticParam param) {
+        if (NodeUtil.isTypeParam(param)) return false;
+        String kind = param.getKind().accept(new NodeAbstractVisitor<String>() {
+            @Override
+            public String forKindBool(KindBool k) {
+                return "a bool";
+            }
+
+            @Override
+            public String forKindDim(KindDim k) {
+                return "a dim";
+            }
+
+            @Override
+            public String forKindInt(KindInt k) {
+                return "an int";
+            }
+
+            @Override
+            public String forKindNat(KindNat k) {
+                return "a nat";
+            }
+
+            @Override
+            public String forKindUnit(KindUnit k) {
+                return "a unit";
+            }
+
+            @Override
+            public String forKindOp(KindOp k) {
+                return "an opr";
+            }
+        });
+        error(n.getText() + " is undefined here: it is " + kind + " parameter, and only a type or a type parameter" +
+              " can stand here.", n);
+        return true;
+    }
+
+    /**
+     * A static argument that is the name of a static parameter of another kind
+     * than a type is an argument of that kind (forTypeArgOnly), so the name is
+     * not read as a type's.
+     */
+    @Override
+    public Node forTypeArg(TypeArg that) {
+        if (that.getTypeArg() instanceof VarType) {
+            Option<StaticParam> param = _env.hasTypeParam(((VarType) that.getTypeArg()).getName());
+            if (param.isSome() && !NodeUtil.isTypeParam(param.unwrap()))
+                return forTypeArgOnly(that, that.getInfo(), that.getTypeArg());
+        }
+        return super.forTypeArg(that);
     }
 
     /**
@@ -552,6 +613,8 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
 
                         @Override
                         public StaticArg forKindType(KindType p) {
+                            Option<StaticParam> named = _env.hasTypeParam(name);
+                            if (named.isSome()) refuseOtherKind(name, named.unwrap());
                             return a;
                         }
 
