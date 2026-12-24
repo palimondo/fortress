@@ -55,3 +55,5 @@
 {"id": "aefc7fd7-9248", "file": "explorations/reviews/process-map-2026-12-19.md", "version": "5d6ca0ebb6ec", "how": "read", "part": "253-285, filtered"}
 {"id": "aefc7fd7-9248", "file": "explorations/coordinator/review-queue.md", "version": "de2114605027", "how": "searched", "part": "127-127 558-558", "words": "^704\\.\\|^- \\*\\*704", "entries": ["Q-704"]}
 {"id": "25eb7ac8-ce21", "file": "/tmp/claude-0/s/942566632896/scratchpad/fable-big-run-review.md", "how": "read", "part": "part"}
+{"id": "e8ae87d8-4e33", "file": "/tmp/claude-0/s/942566632896/scratchpad/nn.md", "how": "read", "part": "62-105, filtered"}
+{"id": "e8ae87d8-4e33", "file": "explorations/coordinator/POSITIONS.md", "version": "16e9ede5428e", "how": "read", "part": "history:P-58"}
