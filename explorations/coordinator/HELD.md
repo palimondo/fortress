@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-12-24)
+
+- 06:5x **His ideas for the rest of the week's budget, a brainstorm that is still open; nothing of it is decided but the specification's cleaning, which he launched ("Please do that, or now").** (1) No second cloud session before "a solid plan on how that full session transcript would be kept without conflicts"; then one session might prototype and the other land the batches. (2) No Fable "to just burn through the remaining budget"; rather Opus in many parallel workers, at a lower effort where the job allows it. (3) His picks: the skills rewritten to principles, with a limited comparison study; a consolidation of the record; the current architecture documented, the new one designed, and a migration plan; the technical debt in one plan. (4) A concise, dense memory of the project, as the Claude app keeps one on him: "it keeps just the nugget of the information needed to move your headspace into the right context. And we need to achieve the same thing here." (5) Whether a tool or ad hoc scripts serve better for looking things up in the transcripts, and how to judge that. (6) A mechanism for planning over the middle and the long term: "organizing the outstanding work, weighing the trade-offs and dependencies between them". He checks the system card and the prompting advice for Opus 5.6 himself, in the Claude app, and brings the result back.
+
 ## Held in chat (2026-12-23)
 
 - 00:30 on 12-24 **`=` between two numbers that no type holds: his word for the night, before he sleeps.** "Okay, I'll wait for the Fable review", then "But then I will be also asleep so take its new default." So the answer of the second Fable review (`reviews/equality-across-types-2026-12-23/evidence/fable-review-2.md`) goes in as the default, in climb batch 44's run 2 where it is ready for it, and he reads the result in the morning. This takes the place of "without a word, run 2 starts without the step" below.
