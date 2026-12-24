@@ -192,6 +192,8 @@ object SExprUtil {
         STupleCoercionInvocation(v1, onto, v2, v3, v4)
       case SArrowCoercionInvocation(v1, _, v2, v3, v4) =>
         SArrowCoercionInvocation(v1, onto, v2, v3, v4)
+      case SUnionCoercionInvocation(v1, v2, _, v3, v4) =>
+        SUnionCoercionInvocation(v1, v2, onto, v3, v4)
     }
 
   /**

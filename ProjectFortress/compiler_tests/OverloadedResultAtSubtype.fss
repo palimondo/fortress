@@ -1,0 +1,51 @@
+(* A call of an overloaded name whose more specific declaration returns a strict subtype of the arrow or tuple type that the declaration chosen by the checker returns gives a value of the latter, compiled: a function, a method, a functional method and a generic function (advanced/overloading.tex, the Return Type Rule). *)
+component OverloadedResultAtSubtype
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+object Ci extends Shape
+  nm(): String = "ci"
+end
+
+wide(): Any -> ZZ32 = fn (x: Any): ZZ32 => 8
+same(): ZZ32 -> ZZ32 = fn (x: ZZ32): ZZ32 => x
+
+arrow(x: ZZ32): Any -> ZZ32 = wide()
+arrow(x: Any): ZZ32 -> ZZ32 = same()
+pair(x: ZZ32): (Sq, ZZ32) = (Sq, x)
+pair(x: Any): (Shape, ZZ32) = (Ci, 0)
+over[\T\](x: T, y: ZZ32): (Sq, T) = (Sq, x)
+over[\T\](x: T, y: Any): (Shape, T) = (Ci, x)
+
+object Giver
+  method(x: ZZ32): (Sq, ZZ32) = (Sq, x)
+  method(x: Any): (Shape, ZZ32) = (Ci, 0)
+  functional(self, x: ZZ32): (Sq, ZZ32) = (Sq, x)
+  functional(self, x: Any): (Shape, ZZ32) = (Ci, 0)
+end
+
+
+check(x: Any, applied: ZZ32, shape: String): () = do
+  assert((arrow(x))(1), applied, "a function's function")
+  (a, i) = pair(x)
+  assert(a.nm(), shape, "a function's tuple")
+  (b, j) = over[\String\]("s", x)
+  assert(b.nm(), shape, "a generic function's tuple")
+  (c, k) = Giver.method(x)
+  assert(c.nm(), shape, "a method's tuple")
+  (d, l) = functional(Giver, x)
+  assert(d.nm(), shape, "a functional method's tuple")
+end
+
+run(): () = do
+  check(1, 8, "sq")
+  check("s", 1, "ci")
+  println("PASS")
+end
+
+end

@@ -1,0 +1,90 @@
+(* A result whose type is a strict subtype of the declared arrow or tuple type is a value of the declared type, compiled: the caller applies the function, and takes the tuple apart. A function's result, a generic function's, a method's, a getter's, a functional method's, a function expression's and a local function's, and an atomic expression's, an if's, a label's, a try's and a typecase's of which one branch has the narrower type (types-vals-vars.tex, sections "Arrow Types" and "Tuple Types"). *)
+component ResultAtSubtypeArrowReturned
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+wide(x: Any): ZZ32 = 8
+same(x: ZZ32): ZZ32 = x
+narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+shapes(p: (Sq, ZZ32)): (Shape, ZZ32) = p
+applied(p: (Any -> ZZ32, ZZ32)): (ZZ32 -> ZZ32, ZZ32) = p
+nested(p: ((Sq, ZZ32), ZZ32)): ((Shape, ZZ32), ZZ32) = p
+chosen(first: Boolean, f: Any -> ZZ32, g: ZZ32 -> ZZ32): ZZ32 -> ZZ32 = if first then f else g end
+atomically(f: Any -> ZZ32): ZZ32 -> ZZ32 = atomic f
+left(first: Boolean, f: Any -> ZZ32, g: ZZ32 -> ZZ32): ZZ32 -> ZZ32 = label out
+    if first then exit out with g end
+    f
+  end out
+tried(first: Boolean, f: Any -> ZZ32, g: ZZ32 -> ZZ32): ZZ32 -> ZZ32 = try
+    if first then throw IntegerOverflow end
+    f
+  catch e
+    IntegerOverflow => g
+  end
+byType(x: Any, f: Any -> ZZ32, g: ZZ32 -> ZZ32): ZZ32 -> ZZ32 = typecase x of
+    s: String => f
+    else => g
+  end
+atType[\T\](f: Any -> T): ZZ32 -> T = f
+pairAt[\T\](p: (Sq, T)): (Shape, T) = p
+
+trait Giver
+  given(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+end
+object Holder(f: Any -> ZZ32, p: (Sq, ZZ32)) extends Giver
+  getter got(): ZZ32 -> ZZ32 = f
+  method(): ZZ32 -> ZZ32 = f
+  pair(): (Shape, ZZ32) = p
+  functional(self, n: ZZ32): ZZ32 -> ZZ32 = f
+end
+
+name(p: (Shape, ZZ32)): String = do
+  (s, n) = p
+  s.nm() || n.asString
+end
+
+run(): () = do
+  assert((narrow(wide))(1), 8, "a function returned at an arrow type above its own")
+  (s, n) = shapes((Sq, 1))
+  assert(s.nm(), "sq", "a tuple returned at a tuple type above its own")
+  (f, k) = applied((wide, 1))
+  assert(f(k), 8, "a function in a tuple returned")
+  (q, m) = nested(((Sq, 1), 2))
+  (r, l) = q
+  assert(r.nm(), "sq", "a tuple in a tuple returned")
+  assert((chosen(true, wide, same))(1), 8, "the branch of an if whose function is of a subtype")
+  assert((chosen(false, wide, same))(1), 1, "the branch of an if whose function is of the type")
+  assert((atomically(wide))(1), 8, "an atomic expression's function")
+  assert((left(false, wide, same))(1), 8, "a label's own value")
+  assert((left(true, wide, same))(1), 1, "the value of an exit")
+  assert((tried(false, wide, same))(1), 8, "a try's value")
+  assert((tried(true, wide, same))(1), 1, "the value of a catch clause")
+  assert((byType("s", wide, same))(1), 8, "the value of a typecase's clause")
+  assert((byType(1, wide, same))(1), 1, "the value of a typecase's else")
+  assert((atType[\ZZ32\](wide))(1), 8, "a generic function's result")
+  (t, u) = pairAt[\ZZ32\]((Sq, 3))
+  assert(t.nm(), "sq", "a generic function's tuple")
+
+  h = Holder(wide, (Sq, 4))
+  assert((h.method())(1), 8, "a method's result")
+  assert((h.got)(1), 8, "a getter's result")
+  assert(name(h.pair()), "sq4", "a method's tuple")
+  assert((functional(h, 1))(1), 8, "a functional method's result")
+  assert((h.given(wide))(1), 8, "a trait's method's result")
+
+  e = fn (g: Any -> ZZ32): (ZZ32 -> ZZ32) => g
+  assert((e(wide))(1), 8, "a function expression's result")
+  local(g: Any -> ZZ32): ZZ32 -> ZZ32 = g
+  assert((local(wide))(1), 8, "a local function's result")
+  localPair(p: (Sq, ZZ32)): (Shape, ZZ32) = p
+  assert(name(localPair((Sq, 5))), "sq5", "a local function's tuple")
+  println("PASS")
+end
+
+end

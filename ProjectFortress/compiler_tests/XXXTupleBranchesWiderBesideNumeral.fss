@@ -1,0 +1,26 @@
+(* An if whose branches are pairs of an object and a numeral, and of its trait and a numeral, is a pair of the trait and of the numerals' default, and its elements can be bound to two names, as with a ZZ32 in each numeral's place (if.tex, section "If Expressions"; literals.tex, section "Literals"). *)
+component XXXTupleBranchesWiderBesideNumeral
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Disc extends Shape
+  nm(): String = "disc"
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+pick(k: ZZ32, s: Shape): String = do
+    (a, n) = if k = 1 then (Disc, 1) else (s, 2) end
+    a.nm()
+  end
+
+run(): () = do
+    assert(pick(2, Sq), "sq", "the pair of the wider element type")
+    assert(pick(1, Sq), "disc", "the pair of the narrower element type")
+    println("PASS")
+end
+
+end
