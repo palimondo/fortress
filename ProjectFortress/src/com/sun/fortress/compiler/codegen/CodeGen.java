@@ -5029,24 +5029,25 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     && sigs.contains(entryAt(f, sargs).signature()))
                     members.add(f);
             OverloadSet among = named.sets.get(count);
-            for (OverloadSet.TaggedFunctionName f : members) {
-                if (entryAt(f, sargs).signature().equals(takenSig)) {
-                    memberValue(among, Collections.singletonList(f), sargs).pushClosure(mv);
-                    return;
-                }
+            List<OverloadSet.TaggedFunctionName> takers = new ArrayList<OverloadSet.TaggedFunctionName>();
+            for (OverloadSet.TaggedFunctionName f : members)
+                if (entryAt(f, sargs).signature().equals(takenSig)) takers.add(f);
+            if (!takers.isEmpty()) {
+                memberValue(among, takers, sargs).pushClosure(mv);
+                return;
             }
             if (members.isEmpty() || open) continue;
             Entry function = memberValue(among, members, sargs);
             if (function == null)
-                throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
-                              "where no declaration of " + count + " parameters is less specific than each other one");
+                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no arrow type receives it, " +
+                              "and no declaration of " + count + " parameters is less specific than each other one");
             if (functions.put(function.parameters.size(), function) != null)
-                throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
-                              "where one declaration takes a tuple and another its elements");
+                throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no arrow type receives it, " +
+                              "and one declaration takes a tuple and another its elements");
         }
         if (open)
-            throw sayWhat(x, "Can't compile an overloaded function as a value that no arrow type receives yet, " +
-                          "where a declaration has static parameters or varargs");
+            throw sayWhat(x, "Can't compile this reference to an overloaded function yet: no arrow type receives it, " +
+                          "and a declaration has static parameters or varargs");
         if (functions.isEmpty()) throw sayWhat(x, "Can't find the declarations of the overloaded name at its type");
         if (functions.size() == 1)
             functions.values().iterator().next().pushClosure(mv);
@@ -5057,11 +5058,18 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     /*
      * The function that the declarations members are at the static arguments sargs: the dispatch
      * among them, which the set among of their number of parameters writes, else the one member's
-     * entry, else null.
+     * entry.  Of members that take the same arguments there, as generic declarations that only
+     * their static parameters' bounds tell apart, a call runs the most specific, so it is that
+     * one's.  Null where members of different signatures have no dispatch method.
      */
     private Entry memberValue(OverloadSet among, List<OverloadSet.TaggedFunctionName> members, List<StaticArg> sargs) {
         Entry dispatch = among == null ? null : among.entryAmong(members, sargs.isEmpty() ? null : sargs);
-        return dispatch != null || members.size() != 1 ? dispatch : calledEntry(members.get(0), sargs);
+        if (dispatch != null) return dispatch;
+        if (members.size() == 1) return calledEntry(members.get(0), sargs);
+        Set<String> sigs = new HashSet<String>();
+        for (OverloadSet.TaggedFunctionName f : members) sigs.add(entryAt(f, sargs).signature());
+        OverloadSet.TaggedFunctionName f = sigs.size() == 1 ? among.mostSpecific(members) : null;
+        return f == null ? null : memberValue(among, Collections.singletonList(f), sargs);
     }
 
     /* The declaration that the reference x names alone, with the api or component that holds it;
@@ -5195,13 +5203,17 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<StaticArg> sargs = x.getStaticArgs();
         IdOrOp n = x.getNames().get(0);
         OverloadSet.TaggedFunctionName f = declared(x);
+        boolean whereArgument = f != null && sargs.size() > new FnNameInfo(f.getF(), f.getA()).statics(Entry.Place.FUNCTION).size();
         if (rewrittenSets.containsKey(n.getText())) {
             overloadedValue(x, sargs);
-        } else if (f != null) {
+        } else if (f != null && !whereArgument) {
             TraitType receiver = receiverOfTemplate(x, x.getOverloadingType().unwrap(null), sargs);
             calledEntry(f, receiver == null ? sargs : templateStaticArgs(x, receiver, sargs)).pushClosure(mv);
         } else {
-            // a Java function, which has no declaration, or a coercion, whose name its type's other coercions have too
+            /* A Java function, which has no declaration; a coercion, whose name its type's other
+               coercions have too; or a function whose where clause introduces a variable: the
+               call has an argument for it, and the template no static parameter, so no class
+               that the run makes has the name. */
             Pair<String, String> named = functionalRefToPackageClassAndMethod(x);
             String arrow = NamingCzar.jvmTypeDesc(exprType(x), thisApi(), Flatten.Role.CLASS);
             String decoration = NamingCzar.instantiatedGenericDecoration(sargs, thisApi());

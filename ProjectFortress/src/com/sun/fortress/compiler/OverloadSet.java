@@ -870,6 +870,7 @@ members.get(0) + "\n" +
 
             } else { // has generic type variable
                 
+                boolean elementsTested = value_cast && emitPlainElementsInstanceOf(mv, if_fail);
                 if (value_cast) {
                     // convert value to its type.
                     // invokeinterface Any.getRTTI()
@@ -905,6 +906,10 @@ members.get(0) + "\n" +
                     //recursive check on static parameters
                     int i = Naming.STATIC_PARAMETER_ORIGIN;
                     for (TypeStructure p : staticParameters) {
+                        if (elementsTested && !p.containsTypeVariables) {
+                            i++;
+                            continue;
+                        }
                         mv.visitVarInsn(Opcodes.ALOAD, localIndex);
                         String method_name =
                             Naming.staticParameterGetterName(rttiStem, i);
@@ -918,6 +923,34 @@ members.get(0) + "\n" +
                     }
                 }
             }
+        }
+
+        /*
+         * Where this is a tuple type with elements that name no type variable, tests each of
+         * them on the element of the value on the stack, which it leaves there.  The tuple's
+         * class, which tells the other elements' types, names the types at which the tuple was
+         * made, and an element's run-time type can lie below.  False where it tests nothing.
+         */
+        private boolean emitPlainElementsInstanceOf(MethodVisitor mv, Label if_fail) {
+            boolean plain = false;
+            if (fullname.startsWith(Naming.TUPLE_OX))
+                for (TypeStructure p : staticParameters) plain = plain || !p.containsTypeVariables;
+            if (!plain) return false;
+            String tuple = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + staticParameters.length + Naming.RIGHT_OXFORD;
+            mv.visitVarInsn(Opcodes.ASTORE, localIndex);
+            mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+            mv.visitTypeInsn(Opcodes.INSTANCEOF, tuple);
+            mv.visitJumpInsn(Opcodes.IFEQ, if_fail);
+            for (int i = 0; i < staticParameters.length; i++) {
+                if (staticParameters[i].containsTypeVariables) continue;
+                mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+                mv.visitTypeInsn(Opcodes.CHECKCAST, tuple);
+                mv.visitMethodInsn(Opcodes.INVOKEINTERFACE, tuple, InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (Naming.TUPLE_ORIGIN + i),
+                                   "()" + Naming.internalToDesc(Naming.ANY_TYPE_CLASS));
+                staticParameters[i].emitInstanceOf(mv, if_fail, true);
+            }
+            mv.visitVarInsn(Opcodes.ALOAD, localIndex);
+            return true;
         }
 
         /**
@@ -2056,6 +2089,12 @@ members.get(0) + "\n" +
         ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
         
         if (entry.isTemplate()) {
+            for (TaggedFunctionName f : lessSpecificThanSoFar) {
+                List<Param> ps = f.getParameters();
+                if (!ps.isEmpty() && NodeUtil.isVarargsParam(ps.get(ps.size() - 1)))
+                    throw new CompilerError(f.getF().getSpan(), "Can't compile a varargs declaration with static parameters yet " +
+                                            "beside another declaration of its name of as many parameters");
+            }
             // If we have static arguments, then our caller must be
             // invoking us by instantiating a closure class and then
             // calling its apply method.  Thus we need to make sure
@@ -2118,6 +2157,17 @@ members.get(0) + "\n" +
         for (TaggedFunctionName g : lessSpecificThanSoFar)
             if (g != f && fLessSpecThanG(f, g)) result.add(g);
         return result;
+    }
+
+    /** The one of members, some of this set's, that is at least as specific as each; null where none is. */
+    public TaggedFunctionName mostSpecific(java.util.Collection<TaggedFunctionName> members) {
+        for (TaggedFunctionName f : members) {
+            boolean below = true;
+            for (TaggedFunctionName g : members)
+                below = below && (g == f || fLessSpecThanG(g, f));
+            if (below) return f;
+        }
+        return null;
     }
 
     /**
