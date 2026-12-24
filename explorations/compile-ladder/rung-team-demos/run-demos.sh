@@ -1,7 +1,8 @@
 #!/bin/bash
 # The demo driver: runs the team's demos under walk, two at a time, and says which reach their end. A demo
-# reaches its end if it exits 0 within 600 s and its output holds no "fail" in upper or lower case (REPORT.md,
-# sections 3 and 13).
+# reaches its end if it exits 0 within 1800 s and its output holds no "fail" in upper or lower case (REPORT.md,
+# sections 3 and 13). The limit only stops a demo that hangs: Generator2Demo takes from 5 to over 10 minutes by the
+# machine's speed, and longer beside the suites (../climb-batch-44/JUDGE-gate.md, "What the runs show").
 #
 # usage, from the tree's root, after the lines that set up a call (the fortress-repo skill's build-and-caches.md):
 #   run-demos.sh OUT [DEMO...]     DEMO without .fss; with none, the 52 that the team's DemoTests lists
@@ -25,9 +26,9 @@ demo () {
   local n=$1 rc fl v
   export FORTRESS_CACHES="$OUT/caches-$LANE" ; mkdir -p "$FORTRESS_CACHES"
   case "$n" in
-    wordcount2) ( cd "$FH" && timeout -k 15 600 bin/fortress "ProjectFortress/demos/$n.fss" < /dev/null ) > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
-    tennisRanking) timeout -k 15 600 ../../bin/fortress $n.fss "$PWD/tennis050307" "$OUT/tennis051707" "$PWD/tennisGames" < /dev/null > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
-    *) timeout -k 15 600 ../../bin/fortress "$n.fss" < /dev/null > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
+    wordcount2) ( cd "$FH" && timeout -k 15 1800 bin/fortress "ProjectFortress/demos/$n.fss" < /dev/null ) > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
+    tennisRanking) timeout -k 15 1800 ../../bin/fortress $n.fss "$PWD/tennis050307" "$OUT/tennis051707" "$PWD/tennisGames" < /dev/null > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
+    *) timeout -k 15 1800 ../../bin/fortress "$n.fss" < /dev/null > "$OUT/$n.txt" 2>&1 ; rc=$? ;;
   esac
   if grep -qi fail "$OUT/$n.txt" ; then fl=fail-in-output ; else fl=clean ; fi
   if [ $rc -eq 0 ] && [ $fl = clean ] ; then v=END ; elif [ $rc -eq 124 ] || [ $rc -eq 137 ] ; then v=LIMIT ; else v=STOP ; fi
