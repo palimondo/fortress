@@ -1,0 +1,2 @@
+# A static parameter named as a type that the component declares is refused: two declarations of one name in the type namespace whose reaches overlap.
+load_exception_contains=Type T is already declared.
