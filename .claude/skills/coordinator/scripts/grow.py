@@ -275,7 +275,8 @@ def details_since(part, following, files, one):
 
 def launches_in(part, following, files):
     """The same of the launches of Workflow runs alone, from the opening of the part on."""
-    raw, found = Raw(files, aside(files, part)), []
+    older = aside(files, part)
+    raw, found = Raw([], files[files.index(older[0]):]) if older else Raw(files), []
     at = (0, 0) if part.part == 'start' else raw.first(named(part.uuid))
     end = raw.first(named(following.uuid), at) if at and following else None
     if not at:
