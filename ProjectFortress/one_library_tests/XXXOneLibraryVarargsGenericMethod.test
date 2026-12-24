@@ -1,0 +1,5 @@
+# Compiled, a call of a dotted method that has a static parameter of its own and a varargs parameter dies after REACHED: the call passes the arguments one by one, and the method takes them in one array.
+tests=XXXOneLibraryVarargsGenericMethod
+run
+run_out_contains=REACHED
+run_err_contains=java.lang.ClassCastException
