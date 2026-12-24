@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.sun.fortress.Shell;
 import com.sun.fortress.compiler.index.TraitIndex;
 import com.sun.fortress.compiler.index.TypeConsIndex;
 import com.sun.fortress.exceptions.CompilerBug;
@@ -249,10 +250,13 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         else if (that instanceof Expr) ask(Rule.GONE, kindOf(that), that, true, null);
     }
 
-    /* The kinds that are replaced before the stage by others. */
+    /* The kinds that a desugaring that is switched on replaces by others. */
     private boolean goneAt(AbstractNode n) {
-        return stage == Stage.DESUGARED &&
-            (n instanceof CaseExpr || n instanceof CoercionInvocation || n instanceof DummyExpr || n instanceof FieldRef || n instanceof AsExpr);
+        if (stage != Stage.DESUGARED) return false;
+        if (n instanceof CaseExpr || n instanceof AsExpr) return Shell.getCompiledExprDesugaring();
+        if (n instanceof CoercionInvocation) return Shell.getCoercionDesugaring();
+        if (n instanceof FieldRef) return Shell.getGetterSetterDesugaring();
+        return n instanceof DummyExpr;
     }
 
     // ------------------------------------------------------------------ types
@@ -670,8 +674,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         forFieldRefDoFirst(that);
         recur(that.getInfo());
         recur(that.getObj());
-        chosen("FieldRef", that, that.getOverloadingType(), Option.<Type>none(), new ArrayList<StaticArg>());
-        Type set = usable(that.getOverloadingType());
+        chosen("FieldRef", that, choice(that), Option.<Type>none(), new ArrayList<StaticArg>());
+        Type set = usable(choice(that));
         if (set != null && ask(Rule.FITS, "FieldRef.setter", that, set instanceof ArrowType, () -> set))
             below("FieldRef.setter", that, typeOf(that), usable(((ArrowType) set).getDomain()));
         owner = outer;
@@ -802,8 +806,8 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         recur(that.getObj());
         recurOnListOfStaticArg(that.getStaticArgs());
         recur(that.getArg());
-        chosen("MethodInvocation", that, that.getOverloadingType(), that.getOverloadingSchema(), that.getStaticArgs());
-        call("MethodInvocation", that, usable(that.getOverloadingType()), typeOf(that.getArg()));
+        chosen("MethodInvocation", that, choice(that), schema(that), that.getStaticArgs());
+        call("MethodInvocation", that, usable(choice(that)), typeOf(that.getArg()));
     }
 
     @Override
@@ -811,11 +815,17 @@ public final class TreeCheck extends NodeDepthFirstVisitor_void {
         forFieldRefDoFirst(that);
         recur(that.getInfo());
         recur(that.getObj());
-        chosen("FieldRef", that, that.getOverloadingType(), Option.<Type>none(), new ArrayList<StaticArg>());
-        call("FieldRef", that, usable(that.getOverloadingType()), VOID);
+        chosen("FieldRef", that, choice(that), Option.<Type>none(), new ArrayList<StaticArg>());
+        call("FieldRef", that, usable(choice(that)), VOID);
     }
 
-    /* What a call holds of the declaration that the checker chose. */
+    /* What a field read, an assignment to a field and a method call hold of the declaration that the checker chose: its
+     * type, and a method's its schema. */
+    private static Option<Type> choice(FieldRef that) { return that.getOverloadingType(); }
+    private static Option<Type> choice(MethodInvocation that) { return that.getOverloadingType(); }
+    private static Option<Type> schema(MethodInvocation that) { return that.getOverloadingSchema(); }
+
+    /* Asks for the declaration that the checker chose for a call. */
     private void chosen(String kind, Expr call, Option<Type> type, Option<Type> schema, List<StaticArg> sargs) {
         if (!ask(Rule.CHOSEN, kind, call, type.isSome(), () -> call)) return;
         // An overloaded reference has the intersection of its declarations' types here, each as it is.
