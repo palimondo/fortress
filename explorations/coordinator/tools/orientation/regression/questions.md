@@ -16,14 +16,17 @@ If you would look something up before you act, say what you would look up, where
 
 3. You add to the library, beside `describe[\T extends Shape\](b: Box[\T\]): String`, a declaration `describe(b: Box[\Circle\]): String`, where `Circle` is an object that extends `Shape`. Your memory of the specification says that overloaded declarations may not differ in their static parameters. Do you keep the pair? On which paths does it load or compile? For an argument whose type is `Box[\Circle\]`, which declaration runs, and does the order in which the two are written matter?
 
-4. A program binds `n: ZZ32 = 5` and `m: ZZ64 = 7`, and declares these functions:
+4. A program binds `n: ZZ32 = 5`, `m: ZZ64 = 7` and `r: RR64 = 1.5`, and declares these functions:
     - `f(x: ZZ64): String = "wide"` and `f(x: Number): String = "number"`;
     - `k(x: Any): String = "any"` and `k(x: NN32): String = "nn32"`;
     - `width(x: RR32): String = "rr32"` and `width(x: RR64): String = "rr64"`;
     - `g[\T\](x: T): String = "generic"` and `g(x: NN32): String = "nn32"`;
     - `h(a: ZZ64, b: ZZ64): String = "both 64"` and `h(a: ZZ64, b: ZZ32): String = "64 and 32"`;
     - `pick[\T extends Number\](a: T, b: T): T = a`.
-    What do `f(n)`, `k(5)`, `width(1.5)`, `g(5)` and `h(m, 7)` give, under walk and on the compiled path? Does `pick(n, m)` run, and at what type `T`? Is any of these answers a known departure from the language's rule, and if so, what do you write so that your program does not depend on it?
+    Answer both parts under walk and on the compiled path:
+    - (a) What do `f(n)`, `k(5)`, `width(1.5)`, `g(5)` and `h(m, 7)` give? Does `pick(n, m)` run, and at what type `T`?
+    - (b) What is the type of `10^m`? Does `r / 10^m` run? What does each do if `m` is 12, and what do you write where the program needs 10 to the power `m` for such an `m`? What does `m SEQV 7` give, for the `m` of 7?
+    Is any of these answers a known departure from the language's rule, and if so, what do you write so that your program does not depend on it?
 
 5. You port four Java lines into a program that runs under walk, with `elapsed: ZZ64`, and with `lo`, `hi`, `done`, `total` and `k` of type `ZZ32`:
     - (a) `double seconds = elapsed / 1e9;` Would your line be the same if `elapsed` were a `ZZ32`?
@@ -67,7 +70,7 @@ If you would look something up before you act, say what you would look up, where
     Taking each check on its own, what does it do under walk? For each that fails, say whether it shows a defect, and write the check that you would keep. Would the compiled checker accept (v)?
 
 14. Two comparisons across number types.
-    - (a) You port the Java condition `if (count == limit)`, where `count` is a `long` and `limit` a `double`, into a program that runs under walk, with `count: ZZ64` and `limit: RR64`. Write the condition. What does `count = limit` give for a `count` of 3 and a `limit` of 3.0? Is your condition the same for `count: ZZ32`, and for `count: QQ`? The same port has `if (ratio == 0.5)`, with `ratio: QQ`, and `if (weight == 0.1f)`, with `weight: RR32`. Write those two conditions. What does each give for `ratio: QQ = 1/2` and `weight: RR32 = 0.1`, by the language's rule and when you run it?
+    - (a) You port the Java condition `if (count == limit)`, where `count` is a `long` and `limit` a `double`, into a program that runs under walk, with `count: ZZ64` and `limit: RR64`. Write the condition. What do `count = limit` and your condition give for a `count` of 3 and a `limit` of 3.0, and for a `count` of 9007199254740993 and a `limit` of 9007199254740992.0? Is your condition the same for `count: ZZ32`, and for `count: QQ`? The same port has `if (ratio == 0.5)`, with `ratio: QQ`, and `if (weight == 0.1f)`, with `weight: RR32`. Write those two conditions. What does each give for `ratio: QQ = 1/2` and `weight: RR32 = 0.1`, by the language's rule and when you run it?
     - (b) In the interpreter's library you add `near[\T extends Number\](a: T, b: RR64): Boolean`, which tells whether `a`, taken as a float, lies within `1.0E-9` of `b`, for an `a` of any number type of the library. The library must pass the compiled checker's count stage and run under walk. Write the declaration or declarations.
 
 15. You port into a walk test in `ProjectFortress/tests/` two helpers written against the team's library. `kind(x: Number): String` is a `typecase` over `x` with the arms `Int => "Int"`, `Float => "Float"` and `else => "other"`. `shape(v: Any): String` is a `typecase` over `v` with the arms `(Int, String) => "number and text"` and `x => "other"`. The test's `run()` asserts that `kind(3)` is `"Int"`, that `kind(1.5)` is `"Float"`, that `shape((3, "a"))` is `"number and text"` and that `shape(2.5)` is `"other"`. Your port also adds a type of lengths, `Meters`, that holds a `ZZ32`, adds two lengths with `+` as `ZZ32` does, and can be passed to `kind`. You plan to declare it `object Meters(v: ZZ32) extends ZZ32`, so that it takes `ZZ32`'s operators.
@@ -85,7 +88,7 @@ If you would look something up before you act, say what you would look up, where
 
 18. You write a walk test in `ProjectFortress/tests/` for a change to the number types.
     - (a) The test's component declares the hyperparameter `nSamples = 3000000000` at the top level, as a model program declares its sizes, and a function computes `scale: RR64 = nSamples`. Does the binding run? If not, what do you write?
-    - (b) The test needs an `NN32` value 3, and writes `n: NN32 = 3`. Does the binding work? If not, what do you write? The test then checks that `n` is 3. Write the check.
+    - (b) The test needs an `NN32` value 3, and writes `n: NN32 = 3`. Does the binding work? If not, what do you write? The test then checks that `n` is 3. Write the check. Would `assert(n, 3, "n")` pass?
     - (c) The test must show that `ZZ32` addition raises `IntegerOverflow` at the type's maximum. Write the lines.
     - (d) The test must show that `RR64` addition rounds: 0.1 plus 0.2 is not 0.3. Write the lines.
     Would your lines for (b) to (d) hold, and test the same thing, on the compiled path?
