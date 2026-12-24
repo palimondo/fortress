@@ -1,0 +1,5 @@
+# The program that prints pairs as println's argument compiles under the one library's selection, runs and prints each.
+tests=OneLibraryPrintPairArgument
+link
+run
+run_out_matches=(?s)\\(3, ?4\\)\n\\(5, ?6\\)\n\\(7, ?8\\)\n.*

@@ -1,0 +1,19 @@
+(* A field of type Any assigned the void value from outside its object holds it: an assignment calls the field's setter with the value (expressions/bindings.tex, section "Assignments"). *)
+component XXXFieldAssignedVoidWalk
+export Executable
+
+object Cell(var x: Any) end
+
+isVoid(x: Any): Boolean =
+  typecase x of
+    () => true
+    else => false
+  end
+
+run(): () = do
+  c = Cell("s")
+  c.x := ()
+  assert(isVoid(c.x), "the field holds the void value assigned to it")
+end
+
+end

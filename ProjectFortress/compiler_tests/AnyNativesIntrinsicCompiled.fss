@@ -27,6 +27,8 @@ run(): () = do
   assert(tName(i), "ZZ32", "a ZZ32's type name")
   assert(tName(l), "ZZ64", "a ZZ64's type name")
   assert(tName(r), "RR64", "a computed RR64's type name")
+  pair: (ZZ32, ZZ32) = (i, 4)
+  assert("" || tName(pair), "(ZZ32,ZZ32)", "a pair's type name, the call an operand")
   assert(sEq(p, p), "an object is equivalent to itself")
   assert(NOT sEq(p, q), "two reference objects built apart are not equivalent")
   assert(NOT sEq(p, i), "an object and a number are not equivalent")

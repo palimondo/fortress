@@ -1,0 +1,15 @@
+(* A dotted method with a static parameter of its own whose one parameter has the type () takes the void value, compiled (expressions/method-invocation.tex, section "Dotted Method Invocations"; types-vals-vars.tex, section "Special Types"). *)
+component XXXGenericMethodVoidParameterCompiled
+export Executable
+
+object Teller
+  name[\T\](v: ()): String = "a teller"
+end
+
+run(): () = do
+  println("REACHED")
+  assert(Teller.name[\ZZ32\](()), "a teller", "the void value at a generic method")
+  println("PASS")
+end
+
+end

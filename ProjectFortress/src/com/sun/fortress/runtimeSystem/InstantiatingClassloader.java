@@ -1230,15 +1230,15 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
                 mv.visitVarInsn(ALOAD, i+1);
             } else {
                 /* we are calling the object-interface version of this,
-                 * we need something on the stack, or else it will fail.
+                 * we need something on the stack, or else it will fail:
+                 * the void value, which a wrapped function over Any takes.
                  *
                  * This is also a naming/refactoring FAIL; this information
                  * needs to come from somewhere else.
                 */
-                mv.visitInsn(Opcodes.ACONST_NULL);
-//                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
-//                        Naming.runtimeValues + "FVoid", "make",
-//                        "()" + Naming.internalToDesc(Naming.runtimeValues + "FVoid"));
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC,
+                        Naming.runtimeValues + "FVoid", "make",
+                        "()" + Naming.internalToDesc(Naming.runtimeValues + "FVoid"));
             }
         }
 

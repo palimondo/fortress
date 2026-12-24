@@ -1,5 +1,5 @@
 (* Under the one library's selection, a try whose block ignores a pair-valued call and whose catch clause names DivisionByZero runs. *)
-component XXXOneLibraryTryIgnorePair
+component OneLibraryTryIgnorePair
 export Executable
 
 divides(f: () -> (ZZ32, ZZ32)): Boolean =

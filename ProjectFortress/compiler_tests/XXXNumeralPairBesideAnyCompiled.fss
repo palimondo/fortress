@@ -1,0 +1,18 @@
+(* Two numerals run the declaration of a pair, or of two parameters, that their own coercions reach, not the less specific one of one parameter of type Any, compiled (conversions-coercions.tex, section "Coercion Resolution"). *)
+component XXXNumeralPairBesideAnyCompiled
+export Executable
+
+g(p: Any): String = "any"
+g(p: (NN32, NN32)): String = "pair"
+
+h(p: Any): String = "any"
+h(a: NN32, b: NN32): String = "two"
+
+run(): () = do
+  println("REACHED")
+  assert(g(1, 2), "pair", "two numerals beside a declaration of one pair parameter")
+  assert(h(1, 2), "two", "two numerals beside a declaration of two parameters")
+  println("PASS")
+end
+
+end

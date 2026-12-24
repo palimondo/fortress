@@ -1,0 +1,19 @@
+(* A function over Any is a value of the type of a function of two parameters, since arrow types are contravariant in their parameter type, and gets the two arguments as a pair, compiled (types-vals-vars.tex, section "Arrow Types"). *)
+component XXXFunctionOverAnyAtPairArrowCompiled
+export Executable
+
+show(x: Any): String =
+  typecase x of
+    (a: ZZ32, b: ZZ32) => "the pair of " || a || " and " || b
+    else => "other"
+  end
+
+atTwo(f: (ZZ32, ZZ32) -> String): String = f(1, 2)
+
+run(): () = do
+  println("REACHED")
+  assert(atTwo(show), "the pair of 1 and 2", "the two arguments as one pair")
+  println("PASS")
+end
+
+end

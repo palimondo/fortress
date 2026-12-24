@@ -1,0 +1,42 @@
+(* A tuple expression written as the argument at a parameter of type Any passes the tuple as one value, compiled, at a function, a function value and a dotted method, its receiver of a trait, an object or a type variable; a declaration of two parameters still takes the two arguments (types-vals-vars.tex, section "Tuple Types"; overloading.tex, section "Applicability to Named Functional Calls"). *)
+component TupleArgumentAtAnyCompiled
+export Executable
+
+show(x: Any): String =
+  typecase x of
+    (a: ZZ32, b: ZZ32) => "the pair of " || a || " and " || b
+    (ZZ32, ZZ32, String) => "a triple"
+    else => "other"
+  end
+
+either(x: Any): String = "one value"
+either(a: ZZ32, b: ZZ32): String = "two numbers"
+
+trait Shower
+  tell(x: Any): String
+end
+
+object Plain extends Shower
+  tell(x: Any): String = show(x)
+  own(x: Any): String = show(x)
+end
+
+through[\S extends Shower\](s: S, k: ZZ32): String = s.tell((k, k + 1))
+
+run(): () = do
+  k: ZZ32 = 3
+  assert(show((k, k + 1)), "the pair of 3 and 4", "a pair at a function")
+  assert(show(k, k + 1), "the pair of 3 and 4", "two arguments at a function")
+  assert(show((k, k, "s")), "a triple", "a triple at a function")
+  h: Any -> String = show
+  assert(h((k, k + 1)), "the pair of 3 and 4", "a pair at a function value")
+  s: Shower = Plain
+  assert(s.tell((k, k + 1)), "the pair of 3 and 4", "a pair at a trait's method")
+  assert(Plain.own((k, k + 1)), "the pair of 3 and 4", "a pair at an object's method")
+  assert(through(Plain, k), "the pair of 3 and 4", "a pair at a method of a type variable's bound")
+  assert(either((k, k)), "two numbers", "a pair of numbers beside a declaration of two parameters")
+  assert(either((k, "s")), "one value", "a pair that the declaration of two parameters does not take")
+  println("PASS")
+end
+
+end
