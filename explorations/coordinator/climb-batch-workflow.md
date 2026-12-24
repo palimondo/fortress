@@ -83,12 +83,12 @@ The record's "After the landing" has its forks recorded in FACTS, and only its c
 
 ## Before the launch
 
-**What has to be true first,** as of the landing of this form of the workflow on 2026-12-23. Strike a point once it is done.
+Two things hold since climb batch 44's run 1, and ask nothing of you:
 
-- **Step 7 has its new driver, or you look yourself.** That driver, one JVM for all compiles, lands with climb batch 44's run 1. With the one before it the step works by the same instructions and takes about 50 minutes, not 15. It prints no `SLOW` line, so nobody says that a compile came near its limit of 120 seconds. After the gate, look: `awk -F'\t' '$6 > 60' tmp/gate-batch-<N>/suite-compiled/*/results.tsv`.
-- **The disk caches are repaired, or every edited api gets its `touch`.** The entry of a root api of the library stays as it was when an api that it imports is edited (R-1615). The incremental library is then wrong, and the gate's comparison with the one from nothing is red. The repair, the store of components, lands with climb batch 44's run 1. Until then, the gather does the skill's `touch` before it builds (`gather.md`, "Then", 2). A repair of the merged tree that edits such an api needs it too: its judge says so.
+- **The gate's step 7 compiles in one JVM.** `tools/suite-compiled/CompileSuite.java` compiles all programs of a library one after another, and the step then runs them two at a time. It takes about 15 minutes. Nothing is cleared between two programs, so one that passes alone and fails there shows a defect of the compiler. A line `SLOW` names a compile of more than 60 seconds, half of its limit.
+- **The store of components tells a stale entry.** A compile uses only what was made from these very sources, by this build, with this library, and no date counts. So an edited api needs no `touch`, neither in the gather nor in a repair of the merged tree.
 
-Its tools ran on a real tree in the rehearsal of climb batch 44 (`evidence/climb-batch-44-rehearsal.md`, "The workflow's tools on the real tree"). `testFast`'s longest track first, which saves about four minutes, lands with that batch's run 1.
+The workflow's tools ran on a real tree in the rehearsal of climb batch 44 (`evidence/climb-batch-44-rehearsal.md`, "The workflow's tools on the real tree"). `testFast` starts its longest track first since that batch's run 1, which saves about four minutes.
 
 The coordinator, in this order:
 

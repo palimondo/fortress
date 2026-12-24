@@ -20,7 +20,7 @@
 **What was measured.**
 
 - What an agent reads as its instructions: a worker's from 26,400 characters to 15,700, a skeptic's from 27,900 to 13,800. The script went from 288,700 to 88,700, the manual from 107,700 to 30,100.
-- **Step 7 in one JVM:** 16 minutes for all 496 programs, at a load of 15 to 20, where the gates before took 52 (`../../coordinator/evidence/climb-batch-44-rehearsal.md`). That is with the store of components and the checker's kept answers under it. The driver lands with climb batch 44's run 1.
+- **Step 7 in one JVM:** 16 minutes for all 496 programs, at a load of 15 to 20, where the gates before took 52 (`../../coordinator/evidence/climb-batch-44-rehearsal.md`). That is with the store of components and the checker's kept answers under it. The driver landed with climb batch 44's run 1.
 - **Four agents at once fit** the memory (section 7; climb batch 43's run 1).
 - **A stopped run goes on** without repeating a finished agent, as long as no message changes; the number of lanes may differ. Five trials (`evidence/10-build/NOTES.md`, section 9).
 - **The new tools on a real tree:** all ran in the rehearsal. The library from nothing equals the incremental one after an edit, 0 of 4,061 class files different. One defect was mended: three tools took the container's old JDK (`e2f37189e0`).
@@ -28,7 +28,7 @@
 **What is left.**
 
 - The first whole gate by the new `gate.md` is climb batch 44's. How long `testFast` takes with the other jobs beside it is not measured.
-- With run 1 of climb batch 44 land the driver of step 7, the store that tells a stale entry (so the gather's `touch` can go), and `testFast`'s longest track first. After it, the places that still empty a caches folder go one by one (`evidence/10-build/NOTES.md`, section 6).
+- With run 1 of climb batch 44 landed the driver of step 7, the store that tells a stale entry, so that the gather's `touch` is gone, and `testFast`'s longest track first. The places that still empty a caches folder go one by one (`evidence/10-build/NOTES.md`, section 6), the build's own only once `run` checks that a program's parts fit together.
 - The work between two runs is measured after climb batch 44 (8.15).
 - What the study did not look at is section 9.
 
