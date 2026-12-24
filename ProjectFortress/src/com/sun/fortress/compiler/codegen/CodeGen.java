@@ -2370,9 +2370,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         Pair<APIName, Function> above = arrow instanceof ArrowType ? coveredApiCallTarget(x) : null;
         if (above != null) {
             String sig = method_and_signature.second();
-            String aboveSig = NamingCzar.jvmSignatureFor(above.second(), above.first());
-            mv.visitMethodInsn(INVOKESTATIC, pkgAndClassName,
-                    method_and_signature.first(), aboveSig);
+            Entry entry = functionEntry(above.first(), above.second());
+            String aboveSig = entry.signature();
+            entry.call(mv);
             if (!sig.substring(sig.indexOf(')')).equals(aboveSig.substring(aboveSig.indexOf(')'))))
                 InstantiatingClassloader.generalizedCastTo(mv,
                         NamingCzar.jvmTypeDesc(((ArrowType) arrow).getRange(), thisApi(), Flatten.Role.CAST_TARGET));
@@ -2508,12 +2508,16 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (all.size() > 1 && all.contains(d))
                 w = ExportChecker.uncoveredAbove(typeAnalyzer, all, (Function) d);
             if (w != null && (w == d || !plainForCover(d) || !plainForCover(w)
-                    || NamingCzar.parseArgs(Naming.mangleMethodSignature(NamingCzar.jvmSignatureFor(d, api))).size()
-                       != NamingCzar.parseArgs(Naming.mangleMethodSignature(NamingCzar.jvmSignatureFor(w, api))).size()))
+                    || functionEntry(api, d).parameters.size() != functionEntry(api, w).parameters.size()))
                 w = null;
         }
         coverAnswers.put(d, w);
         return w;
+    }
+
+    /* The entry of the function f of the api or component at, at its own static parameters. */
+    private static Entry functionEntry(APIName at, Functional f) {
+        return Entry.of(new FnNameInfo(f, at), Entry.Place.FUNCTION, null);
     }
 
     private static boolean plainForCover(Functional f) {
@@ -3707,127 +3711,37 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * Generate the closure class for a generic function.  Also used to create
      * a closure implementing a generic method (in which case a downcast is
      * required in the closure's apply method).
-     * 
-     * 
-     * @param x
-     * @param name
-     * @param selfIndex
-     * @param savedInATrait 
-     * @param forceCastParam0InApply
+     *
+     * The class is a template, to be filled in at each instance (Entry): its name holds the
+     * static parameters, dummies to be replaced at instantiation time, and its file's name
+     * leaves them out.  It has all the attributes required of a closure class.
+     *
+     * @param entry the static method that holds the body
+     * @param selfClass the class to which apply casts its first argument, the self of a
+     *                  generic method; null for a function
+     * @return the name of the template's class file
      */
-    public String generateGenericFunctionClass(FnNameInfo x, GenericMethodBodyMaker body_maker, IdOrOp name,
-                                            int selfIndex, String forceCastParam0InApply) {
-        /*
-         * Different plan for static parameter decls;
-         * instead of a method name, we are looking for an
-         * inner class name, similar to how these are constructed
-         * for traits.
-         *
-         * The inner class name has the form
-         *
-         * PKG.componentGEAR$function[\t1;t2;n3;o4\]ENVELOPEarrow[\d1;d2;r\]
-         *
-         * where
-         * PKG is package name
-         * component is component name
-         * GEAR is Unicode "GEAR"
-         * function is function name
-         * t1, t2, n3, o4 encode static parameter kinds
-         * ENVELOPE is unicode Envelope (just like a closure)
-         * arrow is "Arrow", the stem on a generic arrow type
-         * d1, d2, r are the type parameters of the arrow type.
-         *
-         * These classes will have all the attributes required of a
-         * closure class, except that the static parameters will be
-         * dummies to be replaced at instantiation time.
-         */
-
-        /*
-         * Need to modify the
-         * signature, depending on
-         * circumstances.
-         */
-
-
-        List<StaticParam> static_params = x.static_params;
-        
-        String sig =
-            NamingCzar.jvmSignatureFor(x.functionArrowType(), component.getName());
-
-        /* TODO Really, the canonicalization of the type names should occur
-         * in static analysis.  This has to use names that will be known
-         * at the reference site, so for now we are using the declared
-         * names.  In rare cases, this might lead to a problem.
-         */
-        // String generic_arrow_type = NamingCzar.jvmTypeDesc(fndeclToType(x), thisApi(), false);
-
-        // TODO different collision rules for top-level and for
-        // methods. (choice of mname)
-
-        if (selfIndex != Naming.NO_SELF) {
-            sig = Naming.removeNthSigParameter(sig, selfIndex);
-        } 
-        
-        // TODO refactor, this is computed in another place.
-        
-        /* 
-         * This may be a mistake, but class name and the file name do not match.
-         * The reason for this is that the class is not really a class; it is 
-         * a template to be filled in.  The class name needs parameter slots
-         * embedded in it so that they can be replaced at instantiation time,
-         * but it is more convenient (but perhaps not 100% necessary at this
-         * point, given the use of metadata) to omit the parameters from the
-         * container's file name.
-         */
-//        String PCN_for_class =
-//            Naming.genericFunctionPkgClass(packageAndClassName, mname,
-//                                               sparams_part, generic_arrow_type);
-//        
-//        String PCN_for_file =
-//            Naming.genericFunctionPkgClass(packageAndClassName, mname,
-//                        Naming.makeTemplateSParams(sparams_part) , generic_arrow_type);
-        PCNforClosure pair = nonCollidingClosureName(x, selfIndex, name,
-                static_params, this.packageAndClassName);
-        
-        String PCN_for_class = pair.PCN;
-        String PCN_for_file = pair.PCNOuter;
-        Naming.XlationData xldata = pair.xldata;
-
-        // System.err.println(PCN);
-
+    public String generateGenericFunctionClass(Entry entry, GenericMethodBodyMaker body_maker, String selfClass) {
         CodeGen cg = new CodeGen(this);
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
 
         ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
 
         // This creates the closure bits
-        String applied_method = InstantiatingClassloader.closureClassPrefix(PCN_for_class, cg.cw, PCN_for_class, sig, forceCastParam0InApply, isf_list);
+        InstantiatingClassloader.closureClassPrefix(entry.owner, cg.cw, entry.owner, entry.closureSignature(),
+                                                    selfClass, isf_list);
 
-        // Code below cribbed from top-level/functional/ordinary method
-
-        String modified_sig = sig;
-        if (forceCastParam0InApply != null) {
-            modified_sig = Naming.replaceNthSigParameter(sig, 0, Naming.internalToDesc(forceCastParam0InApply));
-            // Ought to rewrite params for better debugging info, but yuck, it is hard.
-        }
-
-        body_maker.generateGenericMethodBody(cg, selfIndex, applied_method,
-                modified_sig);
+        body_maker.generateGenericMethodBody(cg, entry.name, entry.signature());
 
         InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
 
-        cg.cw.dumpClass(PCN_for_file, xldata);
-        
-        //used when we need to infer static parameters at runtime
-//        CodeGen cg2 = new CodeGen(this);
-//        cg2.generateRuntimeInstantiationClass(PCN_for_file, header.getStaticParams().size());
-        
-        return PCN_for_file;
+        cg.cw.dumpClass(entry.templateClass(), entry.templateData());
+
+        return entry.templateClass();
     }
 
     public abstract static class GenericMethodBodyMaker {
-        public abstract void generateGenericMethodBody(CodeGen cg, int selfIndex,
-                String applied_method, String modified_sig);
+        public abstract void generateGenericMethodBody(CodeGen cg, String name, String sig);
     }
     
     static class GenericMethodBodyMakerFnDecl extends GenericMethodBodyMaker {
@@ -3856,8 +3770,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             this.ownParams = ownParams;
         }
         
-        public void generateGenericMethodBody(CodeGen cg, int selfIndex,
-                String applied_method, String modified_sig) {
+        public void generateGenericMethodBody(CodeGen cg, String name, String sig) {
             Expr body = fndecl.getBody().unwrap();
             FnHeader header = fndecl.getHeader();
             List<Param> params = header.getParams();
@@ -3870,8 +3783,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                the bounds are those that the checker read it with, also a lifted coercion's. */
             CodeGen bcg = new CodeGen(cg, ownParams == null ? STypesUtil.analyzerInside(fndecl, cg.typeAnalyzer)
                                           : cg.typeAnalyzer.extendJ(ownParams, header.getWhereClause()));
-            bcg.generateActualMethodCode(modifiers, applied_method, modified_sig, params, selfIndex,
-                                         selfIndex != Naming.NO_SELF, body,
+            bcg.generateActualMethodCode(modifiers, name, sig, params, Naming.NO_SELF, false, body,
                                          header.getReturnType().unwrap(null));
         }
      }
@@ -3962,30 +3874,23 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         FnDecl new_fndecl = convertGenericMethodToClosureDecl(x, self_index, sp_span);
         
                 
-        // This is not right yet -- the name is wrong.
-        String TO_method_name = currentTraitObjectDecl.getHeader().getName().stringName() + Naming.UP_INDEX + name.getText();
-        
-        List<StaticParam> trait_static_parameters = currentTraitObjectDecl.getHeader().getStaticParams();
-        
+        FnNameInfo d = new FnNameInfo(x, currentTraitObjectDecl, thisApi());
+
         String selfType = savedInATrait ? traitOrObjectName +  NamingCzar.springBoard : traitOrObjectName;
-        // Bug here, not getting the type name right.
-        Id gfid = NodeFactory.makeId(sp_span, TO_method_name);
         // The parameter of the call-site type of self, then the method's own.
         List<StaticParam> own_static_parameters = new InsertedList<StaticParam>(
             x.getHeader().getStaticParams(), 0, new_fndecl.getHeader().getStaticParams().get(0));
-        String template_class_name = 
-            generateGenericFunctionClass(new FnNameInfo(new_fndecl, trait_static_parameters, thisApi()),
+        String template_class_name =
+            generateGenericFunctionClass(Entry.of(d, Entry.Place.BODY, null).own(topLevelOverloadedNamesAndSigs),
                     new GenericMethodBodyMakerFnDecl(new_fndecl,
-                            STypesUtil.declToTraitType(currentTraitObjectDecl), own_static_parameters), gfid,
-                    Naming.NO_SELF, traitOrObjectName);
-        
-        String method_name = NamingCzar.genericMethodName(new FnNameInfo(x, trait_static_parameters, thisApi()), self_index, thisApi());
-        boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(method_name);
-        String table_name = NamingCzar.ownName(Naming.cacheTableName(method_name), overloaded);  //closure table uses the unmangled method name
-        method_name = NamingCzar.ownName(method_name, overloaded);
-        generateGenericMethodClosureFinder(method_name, table_name, template_class_name, selfType, savedInATrait);
-        
-        
+                            STypesUtil.declToTraitType(currentTraitObjectDecl), own_static_parameters),
+                    traitOrObjectName);
+
+        Entry finder = Entry.of(d, Entry.Place.METHOD, null);
+        boolean overloaded = typeLevelOverloadedNamesAndSigs.takes(finder.nameAtInstance());
+        String table_name = NamingCzar.ownName(Naming.cacheTableName(finder.name), overloaded);  //closure table uses the unmangled method name
+        generateGenericMethodClosureFinder(NamingCzar.ownName(finder.name, overloaded), table_name,
+                                           template_class_name, selfType, savedInATrait);
     }
 
     /**
@@ -4079,46 +3984,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
 
     
-    /**
-     * @param name
-     * @param sparams
-     */
-    public String genericMethodClosureName(FnNameInfo x, int selfIndex) {
-        ArrowType at = x.methodArrowType(selfIndex);
-        String possiblyDottedName = Naming.fmDottedName(singleName(x.getName()), selfIndex);
-        
-        return genericMethodClosureName(possiblyDottedName, at);    
-    }
-    
-    private String genericMethodClosureName(Functional x, int selfIndex) {
-        return genericMethodClosureName(new FnNameInfo(x, thisApi()), selfIndex);
-    }
-    
-    // DRC-WIP
-
-    private String genericMethodClosureName(IdOrOp name, ArrowType at) {
-        return genericMethodClosureName(name.getText(), at);
-    }
-
-    private String genericMethodClosureName(String name, ArrowType at) {
-        String generic_arrow_type = NamingCzar.jvmTypeDesc(at, thisApi(), Flatten.Role.CLASS);
-        
-        return genericMethodClosureName(name, generic_arrow_type);
-    }
-
-    private String genericMethodClosureName(String name, String generic_arrow_type) {
-        /* Just append the schema.
-         * TEMP FIX -- do sep w/HEAVY_X.
-         * Need to stop substitution on static parameters from the method itself.
-         * 
-           Do not separate with HEAVY_X, because schema may depend on 
-           parameters from parent trait/object.
-           (HEAVY_X stops substitution in instantiator).
-           */
-        return name + Naming.UP_INDEX + Naming.HEAVY_CROSS + generic_arrow_type;
-    }
-    
-    private final static String genericMethodClosureFinderSig = "(JLjava/lang/String;)Ljava/lang/Object;";
+    private final static String genericMethodClosureFinderSig = Entry.FINDER_SIGNATURE;
     
     /**
      * Generates the method that is called to find the closure for a generic method.
@@ -4238,39 +4104,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                             Expr body) {
         int modifiers = ACC_PUBLIC | ACC_STATIC;
 
-        Type traitType = STypesUtil.declToTraitType(currentTraitObjectDecl);
+        Entry body_entry = Entry.of(new FnNameInfo(x, currentTraitObjectDecl, component.getName()), Entry.Place.BODY, null);
 
-        /* Signature includes explicit leading self
-           First version of sig includes duplicate self for
-           functional methods, which is then cut out.
-        */
-        String sig = NamingCzar.jvmSignatureFor(
-                         NodeUtil.getParamType(x),
-                         NamingCzar.jvmTypeDesc(returnType, component.getName(), Flatten.Role.RESULT),
-                         0,
-                         traitType,
-                         component.getName());
-
-        // TODO different collision rules for top-level and for
-        // methods.
-        String mname;
-        int n = params.size();
-        if (selfIndex != Naming.NO_SELF) {
-            sig = Naming.removeNthSigParameter(sig, selfIndex+1);
-            mname = Naming.fmDottedName(singleName(name), selfIndex);
-        } else {
-            mname = singleName(name); // static params?
-            n++;
-        }
-
-        
-        
         CodeGen cg = whereClauseBodyCodeGen(x);
 /*
  * Don't forward in the default methods after all -- do all duplication
  * in the inherited trait default class spine and in the object.
  */
-        cg.generateActualMethodCode(modifiers, mname, sig, params, selfIndex,
+        cg.generateActualMethodCode(modifiers, body_entry.name, body_entry.signature(), params, selfIndex,
                                     true, body, returnType);
 
         /*
@@ -4301,47 +4142,24 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
          */
         int modifiers = ACC_PUBLIC;
 
-        /*
-         * Need to modify the
-         * signature, depending on
-         * circumstances.
-         */
-        String sig = NamingCzar.jvmSignatureFor(NodeUtil.getParamType(x),
-                                                returnType, component.getName());
+        FnNameInfo d = new FnNameInfo(x, inAMethod ? currentTraitObjectDecl : null, component.getName());
 
-        String mname;
-        
         // TODO different collision rules for top-level and for
         // methods. (choice of mname)
-
-        if (selfIndex != Naming.NO_SELF) {
-            sig = Naming.removeNthSigParameter(sig, selfIndex);
-            mname = Naming.fmDottedName(singleName(name), selfIndex);
-        } else if (inAMethod ) { // savedInAnObject) {
-            mname = singleName(name);
-        } else {
-            mname = nonCollidingSingleName(name, sig); 
-        }
+        Entry entry = Entry.of(d, savedInAnObject ? Entry.Place.BODY : Entry.Place.FUNCTION, null);
 
         CodeGen cg = whereClauseBodyCodeGen(x);
         
         if (savedInAnObject) {
             /* An object's method body takes its own name always: its plain name is the
                type's dispatch method where one takes it, else a forwarder to the body. */
-            String mangled_mname = NamingCzar.ownName(mname, true);
-
-            
-            if (! typeLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(mname, sig))) {
-            /* The forwarder passes on each JVM parameter of sig: a method whose one
-             * parameter is a tuple takes its elements, one JVM parameter each. */
-            int jvm_params = new SignatureParser(sig).getJVMArguments().size();
-            InstantiatingClassloader.forwardingMethod(cg.cw, mname, ACC_PUBLIC, 0,
-                    traitOrObjectName, mangled_mname, INVOKEVIRTUAL,
-                    sig, sig, null, jvm_params+1, true, null);
-            }
-            
-            mname = mangled_mname;
+            Entry called = Entry.of(d, Entry.Place.METHOD, null);
+            if (! typeLevelOverloadedNamesAndSigs.takes(called.nameAtInstance()))
+                InstantiatingClassloader.forwardingMethod(cg.cw, called.name, ACC_PUBLIC, 0,
+                        traitOrObjectName, entry.name, entry.call.opcode,
+                        entry.signature(), entry.signature(), null, entry.parameters.size()+1, true, null);
         } else {
+            entry = entry.own(topLevelOverloadedNamesAndSigs);
             // trait default OR top level.
             // DO NOT special case run() here and make it non-static
             // (that used to happen), as that's wrong. It's
@@ -4349,7 +4167,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             modifiers |= ACC_STATIC;
         }
 
-        cg.generateActualMethodCode(modifiers, mname, sig, params, selfIndex,
+        cg.generateActualMethodCode(modifiers, entry.name, entry.signature(), params, selfIndex,
                                     inAMethod, body, returnType);
 
     }
@@ -4594,11 +4412,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             inATrait = false;
 
             if (emittingFunctionalMethodWrappers) {
-                if (! sparams.isEmpty()) {
-                    functionalMethodWrapper(x, (IdOrOp)name,  selfIndex, savedInATrait, sparams);
-                } else {
-                    functionalMethodWrapper(x, (IdOrOp)name,  selfIndex, savedInATrait, sparams);
-                }
+                functionalMethodWrapper(x);
             } else {
 
                 Option<Expr> optBody = x.getBody();
@@ -4623,9 +4437,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         // throw sayWhat(x, "Generic methods not yet implemented.");
 
                     } else {
-                        List<StaticParam> tsp = null;
-                        generateGenericFunctionClass(new FnNameInfo(x, tsp, thisApi()),
-                                new GenericMethodBodyMakerFnDecl(x), (IdOrOp)name, selfIndex, null);
+                        generateGenericFunctionClass(
+                                Entry.of(new FnNameInfo(x, null, thisApi()), Entry.Place.FUNCTION, null)
+                                    .own(topLevelOverloadedNamesAndSigs),
+                                new GenericMethodBodyMakerFnDecl(x), null);
                     }
                  } else if (savedInATrait) {
                     generateTraitDefaultMethod(x, (IdOrOp)name,
@@ -4644,13 +4459,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
 
     }
-
-    private String genericDecoration(FnDecl x, Naming.XlationData xldata) {
-        List<StaticParam> sparams = x.getHeader().getStaticParams();
-        return NamingCzar.genericDecoration(sparams, xldata, thisApi());
-    }
-
-
 
     /**
      * @param selfIndex
@@ -4672,47 +4480,15 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         methodReturnAndFinish();
     }
 
-    /**
-     * @param x
-     * @param params
-     * @param selfIndex
-     * @param name
-     * @param savedInATrait
-     * @param returnType
-     */
-    private void functionalMethodWrapper(FnDecl x, IdOrOp name,
-            int selfIndex,
-            boolean savedInATrait,
-            List<StaticParam> f_method_static_params) {
-        functionalMethodWrapper(x, name, selfIndex, savedInATrait, f_method_static_params, currentTraitObjectDecl);
-    }
-    
-    private void functionalMethodWrapper(FnDecl x, IdOrOp name,
-                                         int selfIndex,
-                                         boolean savedInATrait,
-                                         List<StaticParam> f_method_static_params,
-                                         TraitObjectDecl ctod) {
-        
-        // FnHeader header = x.getHeader();
-        TraitTypeHeader trait_header = ctod.getHeader();
-        List<StaticParam> trait_sparams = trait_header.getStaticParams();
-        //String uaname = NamingCzar.idOrOpToString(x.getUnambiguousName());
+    /** Writes the function that a call of the functional method x of the current type reaches. */
+    private void functionalMethodWrapper(FnDecl x) {
+        List<Param> params = x.getHeader().getParams();
+        FnNameInfo d = new FnNameInfo(x, currentTraitObjectDecl, component.getName());
+        Entry function = Entry.of(d, Entry.Place.FUNCTION, null).own(topLevelOverloadedNamesAndSigs);
+        /* The method that the wrapper calls: the type's own, or its finder. */
+        Entry method = Entry.of(d, Entry.Place.METHOD, null);
 
-        FnHeader header = x.getHeader();
-        List<Param> params = header.getParams();
-        com.sun.fortress.nodes.Type returnType = header.getReturnType()
-                .unwrap();
-        com.sun.fortress.nodes.Type paramType = NodeUtil.getParamType(x);
-        
-        String sig = NamingCzar.jvmSignatureFor(paramType,
-                returnType, component.getName());
-        
-        int modifiers = ACC_PUBLIC + ACC_STATIC;
-
-        int invocation = savedInATrait ? INVOKEINTERFACE : INVOKEVIRTUAL;
-
-        
-        if (f_method_static_params.size() > 0) {
+        if (d.static_params.size() > 0) {
             /*
              * This is the generic method case, could also be of a generic class.
              * Note that the caller does not know the difference between this
@@ -4733,80 +4509,52 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             /* The closure's class is a template over the trait's or object's static
                parameters, followed by the method's own, as its schema lists them; a call
                names it at the receiver's instance of the first (forFunctionalRef). */
-            PCNforClosure pair = nonCollidingClosureName(new FnNameInfo(x, trait_sparams, thisApi()), Naming.NO_SELF, name,
-                    Useful.concat(trait_sparams, f_method_static_params), this.packageAndClassName);
-            
-            String PCN = pair.PCN;
-            String PCNOuter = pair.PCNOuter;
-            Naming.XlationData xldata = pair.xldata;
-                        
-            // System.err.println(PCN);
-
             CodeGen cg = new CodeGen(this);
             cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
             
             ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
 
             // This creates the closure bits
-            String forwarding_method_name =
-                InstantiatingClassloader.closureClassPrefix(PCN, cg.cw, PCN, sig, null, isf_list);
+            InstantiatingClassloader.closureClassPrefix(function.owner, cg.cw, function.owner, function.closureSignature(),
+                                                        null, isf_list);
 
             // Need to invoke a generic method
-            cg.mv = cg.cw.visitCGMethod(modifiers, forwarding_method_name, sig, null, null);
+            cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC + ACC_STATIC, function.name, function.signature(), null, null);
             cg.mv.visitCode();
-            
-            // DRC WIP
-            
-            // Create a modified fndecl (same as done for the generic method
-            // itself) in order to obtain the proper schema for the call.
-            FnDecl new_fndecl = convertGenericMethodToClosureDecl(x, selfIndex,
-                    x.getInfo().getSpan());
-            
-            // Next need to perform a generic method invocation.
 
-//            FnNameInfo fnni = new FnNameInfo(new_fndecl, thisApi());
-//            String dottedName = Naming.fmDottedName(singleName(name), selfIndex);
-//            ArrowType invoked_at = fndeclToType(new FnNameInfo(new_fndecl, thisApi()), selfIndex);
-//            String method_name2 = genericMethodName(dottedName, invoked_at);
-            String method_name = NamingCzar.genericMethodName(new FnNameInfo(new_fndecl, trait_sparams, thisApi()), selfIndex, thisApi());
-//            String alt_method_name = genericMethodName(fnni, selfIndex);
-//            if (! method_name.equals(method_name2)) {
-//                throw new Error("mismatched names:\n" + method_name + "\n" + method_name2+ "\n" + alt_method_name);
-//            }
-            // don't need String method_closure_name = genericMethodClosureName(dottedName, invoked_at);
-
-            Param self_param = params.get(selfIndex);
+            Param self_param = params.get(d.self);
             Type self_type = (Type) self_param.getIdType().unwrap(); // better not be a pattern
             
-            String string_sargs = NamingCzar.genericDecoration(self_type, f_method_static_params, null, thisApi());
+            String string_sargs = NamingCzar.genericDecoration(self_type, d.static_params, null, thisApi());
             
             // Obtain self
-            cg.mv.visitVarInsn(ALOAD, selfIndex);
+            cg.mv.visitVarInsn(ALOAD, d.self);
 
+            Type paramType = d.paramType();
             Type prepended_domain = null;
-            if (! (paramType instanceof TupleType) || selfIndex == 0) {
+            if (! (paramType instanceof TupleType) || d.self == 0) {
                 prepended_domain = paramType;
             } else {
                 TupleType tpt = (TupleType) paramType;
                 List<Type> lt = tpt.getElements();
                 // need to fix the list call
-                prepended_domain = NodeFactory.makeTupleType(paramType.getInfo().getSpan(), new SwappedList<Type>(lt, selfIndex));
+                prepended_domain = NodeFactory.makeTupleType(paramType.getInfo().getSpan(), new SwappedList<Type>(lt, d.self));
             }
             
             // find closure
             String castToArrowType = cg.emitFindGenericMethodClosure(
-                    method_name, self_type, prepended_domain, returnType,
+                    method.name, self_type, prepended_domain, d.returnType(),
                     string_sargs, true);
             
             // generic method closure (gmc) signature
-            String gmc_sig = NamingCzar.jvmSignatureFor(prepended_domain, returnType, thisApi());
+            String gmc_sig = Entry.of(d, Entry.Place.BODY, null).signature();
             
             SignatureParser sp = new SignatureParser(gmc_sig);
 
             int parsed_arg_cursor = 1;
             
             // Push params
-            InstantiatingClassloader.pushParamsNotSelf(selfIndex, params.size(), null, cg.mv,
+            InstantiatingClassloader.pushParamsNotSelf(d.self, params.size(), null, cg.mv,
                     sp, parsed_arg_cursor);
             
             // invoke closure
@@ -4820,33 +4568,13 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             
             InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
             
-            cg.cw.dumpClass(PCNOuter, xldata);
-
-
-
+            cg.cw.dumpClass(function.templateClass(), function.templateData());
+        } else if (function.isTemplate()) {
+            functionalMethodOfGenericTraitObjectWrapper(function, method, d.self, params.size());
         } else {
-        
-            String dottedName = Naming.fmDottedName(singleName(name), selfIndex);
-        if (trait_sparams.size() == 0) {
-
-            // Check for sparams on the function itself; if so, emit a generic
-            // function performing a generic dispatch.
-            
-            // TODO different collision rules for top-level and for methods.
-            String mname = nonCollidingSingleName(name, sig);
-
-            functionalForwardingMethod(cw, mname, sig, traitOrObjectName,
-                    dottedName, selfIndex, params.size(), savedInATrait);
-            
-        } else {
-
-            functionalMethodOfGenericTraitObjectWrapper(x, trait_sparams,
-                    sig, invocation, dottedName, selfIndex,
-                    params, modifiers);
-
+            functionalForwardingMethod(cw, function.name, function.signature(), traitOrObjectName,
+                    method.name, d.self, params.size(), method.call == Entry.Call.INTERFACE);
         }
-        }
-
     }
 
     /**
@@ -4907,115 +4635,27 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
 
     }
 
-    /**
-     * @param x
-     * @param name
-     * @param f_method_static_params
-     * @return
-     */
-    public PCNforClosure nonCollidingClosureName(FnNameInfo x, int self_index, IdOrOp name,
-            List<StaticParam> f_method_static_params, String packageAndClassName) {
-        ArrowType at = x.functionArrowType(); // type schema from old
-        String generic_arrow_type = NamingCzar.jvmTypeDesc(at, thisApi(), Flatten.Role.CLASS);
-        return nonCollidingClosureName(generic_arrow_type, self_index, name, f_method_static_params,
-                packageAndClassName);
-    }
-    /**
-     * @param generic_arrow_type
-     * @param name
-     * @param f_method_static_params
-     * @return
-     */
-    public PCNforClosure nonCollidingClosureName(String generic_arrow_type, int self_index, IdOrOp name,
-                List<StaticParam> f_method_static_params, String packageAndClassName) {
-        PCNforClosure pair = new PCNforClosure();
-        
-        pair.xldata = 
-            xlationData(Naming.FUNCTION_GENERIC_TAG);
-        
-        String sparams_part = NamingCzar.genericDecoration(f_method_static_params,
-                pair.xldata, thisApi());
-
-
-        /* What's going on here, is that the method name needs to ignore the
-           self parameter (it has to override from trait to object, etc.)
-           But the class name for the closure has to be qualified to avoid
-           collisions. */
-         
-        String mname = self_index == Naming.NO_SELF ?
-                singleName(name) :
-                Naming.fmDottedName(singleName(name), self_index);
-        
-        // This is not quite general enough, yet -- need to be clear on
-        // where the static parameters go in the generic-generic case.
-        
-        /* The class takes the declaration's own name where a dispatch class of the component
-           takes the plain one: else the two would clash on the class file's name. */
-        mname = NamingCzar.ownName(mname, topLevelOverloadedNamesAndSigs.takes(
-                Naming.genericFunctionPkgClass(packageAndClassName, mname, sparams_part, generic_arrow_type)));
-        pair.PCN =
-            Naming.genericFunctionPkgClass(packageAndClassName, mname,
-                                               sparams_part, generic_arrow_type);
-        pair.PCNOuter =
-            Naming.genericFunctionPkgClass(packageAndClassName, mname,
-                        Naming.makeTemplateSParams(sparams_part) , generic_arrow_type);
-        
-        return pair;
-    }
-
-
-    /**
-     * @param mname
-     * @param sparams_part
-     * @param sig
-     * @param generic_arrow_type
-     * @param invocation
-     * @param dottedName
-     * @param selfIndex
-     * @param params
-     * @param modifiers
-     */
-    private void functionalMethodOfGenericTraitObjectWrapper(
-            FnDecl x,
-            List<StaticParam> static_params, String sig, 
-            int invocation, String dottedName, int selfIndex,
-            List<Param> params, int modifiers) {
-                
-        List<StaticParam> tsp = currentTraitObjectDecl.getHeader().getStaticParams();
-
-        PCNforClosure pair = nonCollidingClosureName(new FnNameInfo(x, tsp, thisApi()), Naming.NO_SELF,
-                (IdOrOp) x.getHeader().getName(),
-                static_params, this.packageAndClassName);
-        
-        String PCN = pair.PCN;
-        String PCNOuter = pair.PCNOuter;
-        Naming.XlationData xldata = pair.xldata;
-
-        // System.err.println(PCN);
-
+    /* The function's class, a template over the static parameters of the method's type, which
+       forwards to the method. */
+    private void functionalMethodOfGenericTraitObjectWrapper(Entry function, Entry method, int selfIndex, int n_params) {
         CodeGen cg = new CodeGen(this);
         cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
         
         ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();
 
         // This creates the closure bits
-        String forwarding_method_name =
-            InstantiatingClassloader.closureClassPrefix(PCN, cg.cw, PCN, sig, null, isf_list);
+        InstantiatingClassloader.closureClassPrefix(function.owner, cg.cw, function.owner, function.closureSignature(),
+                                                    null, isf_list);
 
-        InstantiatingClassloader.forwardingMethod(cg.cw, forwarding_method_name, modifiers,
+        InstantiatingClassloader.forwardingMethod(cg.cw, function.name, ACC_PUBLIC + ACC_STATIC,
                 selfIndex,
-                //traitOrObjectName+sparams_part,
                 traitOrObjectName,
-                dottedName, invocation, sig, sig,
-                params.size(), true, null);
+                method.name, method.call.opcode, function.signature(), function.signature(),
+                n_params, true, null);
 
         InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
         
-        cg.cw.dumpClass(PCNOuter, xldata);
-        
-        //used when we need to infer static parameters at runtime
-//        CodeGen cg2 = new CodeGen(this);
-//        cg2.generateRuntimeInstantiationClass(PCNOuter, sparams_part.split(",").length);
+        cg.cw.dumpClass(function.templateClass(), function.templateData());
     }
 
 
@@ -5117,12 +4757,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.generateFnExprInit(desc, init, freeVars);
 
 
-        String applyDesc = NamingCzar.jvmSignatureFor(params, NamingCzar.jvmTypeDesc(rt, thisApi(), Flatten.Role.RESULT),
-                                                      thisApi());
+        Entry apply = Entry.ofClosure(new FnNameInfo(params, rt, thisApi(), NodeUtil.getSpan(x)), className);
 
         // Generate the apply method
-        // System.err.println(idesc+".apply"+applyDesc+" gen in "+className);
-        cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC, Naming.APPLY_METHOD, applyDesc, null, null);
+        cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC, apply.name, apply.signature(), null, null);
         cg.mv.visitCode();
 
         // Since we call this virtually we need a slot for the arrow implementation of this object.
@@ -5269,9 +4907,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         String init = taskConstructorDesc(freeVars);
         cg.generateFnExprInit(desc, init, freeVars);
 
-        String applyDesc = NamingCzar.jvmSignatureFor(params, NamingCzar.jvmTypeDesc(rt, thisApi(), Flatten.Role.RESULT),
-                                                      thisApi());
-        cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC, Naming.APPLY_METHOD, applyDesc, null, null);
+        Entry apply = Entry.ofClosure(new FnNameInfo(params, rt, thisApi(), NodeUtil.getSpan(f)), className);
+        cg.mv = cg.cw.visitCGMethod(ACC_PUBLIC, apply.name, apply.signature(), null, null);
         cg.mv.visitCode();
         cg.mv.reserveSlot0();
         cg.addParams(params, Naming.NO_SELF);
@@ -5329,19 +4966,6 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
     }
 
-
-    /**
-     * Creates a name that will not collide with any overloaded functions
-     * (the overloaded name "wins" because if it is exported, this one is not).
-     *
-     * @param name
-     * @param sig The jvm signature for a method, e.g., (ILjava/lang/Object;)D
-     * @return
-     */
-    private String nonCollidingSingleName(IdOrOpOrAnonymousName name, String sig) {
-        String mname = singleName(name);
-        return NamingCzar.ownName(mname, topLevelOverloadedNamesAndSigs.takes(NamingCzar.OverloadNames.method(mname, sig)));
-    }
 
     /**
      * Method name, with symbolic-freedom-mangling applied
@@ -5490,7 +5114,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     env.api(a).functions().matchFirst(NodeFactory.makeLocalIdOrOp(fn)) :
                     ci.functions().matchFirst(fn);
                 for (Function f : fs) {
-                    if (!f.staticParameters().isEmpty() || !NamingCzar.jvmSignatureFor(f, a).equals(sig))
+                    if (!f.staticParameters().isEmpty() || !functionEntry(a, f).signature().equals(sig))
                         continue;
                     Function w = fnapi.isSome() ? apiDeclarationAbove(a, f) : null;
                     if (w == null)
@@ -6231,33 +5855,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         });
         for (FunctionalMethod ofm : orphans) {
             System.err.println("Orphaned functional method, trait " + for_class_id + ", fmethod " + ofm);
-            FnDecl x = ofm.ast();
-            int selfIndex = ofm.selfPosition();
-            List<StaticParam> sparams = ofm.staticParameters(); // what about trait static parameters??
-            IdOrOp name = ofm.name();
-            BaseType bt = ((TraitSelfType)(x.getHeader().getParams().get(selfIndex).getIdType().unwrap())).getNamed();
-            
-            FnHeader header = x.getHeader();
-            List<Param> params = header.getParams();
-            com.sun.fortress.nodes.Type returnType = header.getReturnType()
-                    .unwrap();
-            com.sun.fortress.nodes.Type paramType = NodeUtil.getParamType(x);
-            String sig = NamingCzar.jvmSignatureFor(paramType,
-                    returnType, component.getName());
-
-            
-            String mname = nonCollidingSingleName(name, sig);
-
-            String invoked_class_name =
-                NamingCzar.jvmClassForToplevelTypeDecl(for_class_id,
-                        "", // no generics just yet
-                        packageAndClassName);
-
-            String invoked_method_name = Naming.fmDottedName(singleName(name), selfIndex);
-
-            
-            functionalForwardingMethod(cw, mname, sig,
-                    invoked_class_name, invoked_method_name, selfIndex, params.size(), inATrait);
+            functionalMethodWrapper(ofm.ast());
         }
     }
 
@@ -6326,49 +5924,27 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             params = Collections.<Param>emptyList();
         } else if (!isSingletonObject) {
             params = NodeUtil.getParams(x).unwrap();				//TUPLE CONSTRUCTOR PROBLEM
-            String init_sig = NamingCzar.jvmSignatureFor(params, "V", thisApi());
-
              // Generate the factory method
-            String sig = NamingCzar.jvmSignatureFor(params, cnb.classDesc, thisApi());
-
-            String mname ;
+            FnNameInfo d = new FnNameInfo(x, thisApi());
+            Entry factory = Entry.of(d, Entry.Place.FUNCTION, null).own(topLevelOverloadedNamesAndSigs);
 
             CodeGen cg = this;
-            String PCN = null;
-            String PCNOuter = null;
             
             ArrayList<InitializedStaticField> isf_list = new ArrayList<InitializedStaticField>();           
 
-            if (cnb.isGeneric) {
-                ArrowType at =
-                    FnNameInfo.typeAndParamsToArrow(NodeUtil.getSpan(x),
-                            NodeFactory.makeTraitType(classId,
-                                    STypesUtil.staticParamsToArgs(original_static_params)),
-                                    original_params.unwrap());
-                String generic_arrow_type = NamingCzar.jvmTypeDesc(at, thisApi(), Flatten.Role.CLASS);
-                
-
-                PCNforClosure pair = nonCollidingClosureName(generic_arrow_type, Naming.NO_SELF, (IdOrOp) x.getHeader().getName(),
-                        original_static_params, this.packageAndClassName);
-                
-                PCN = pair.PCN;
-                PCNOuter = pair.PCNOuter;
-                xldata = pair.xldata;
-
+            if (factory.isTemplate()) {
                 cg = new CodeGen(this);
                 cg.cw = new CodeGenClassWriter(ClassWriter.COMPUTE_FRAMES, cw);
 
                 // This creates the closure bits
-                // The name is disambiguated by the class in which it appears.
-                mname = InstantiatingClassloader.closureClassPrefix(PCN, cg.cw, PCN, sig, null, isf_list);
-            } else {
-                mname = nonCollidingSingleName(x.getHeader().getName(), sig);
+                InstantiatingClassloader.closureClassPrefix(factory.owner, cg.cw, factory.owner, factory.closureSignature(),
+                                                            null, isf_list);
             }
 
             CodeGenClassWriter cw = cg.cw;
             CodeGenMethodVisitor mv = cw.visitCGMethod(ACC_STATIC + ACC_PUBLIC,
-                    mname,
-                    sig,
+                    factory.name,
+                    factory.signature(),
                     null,
                     null);
 
@@ -6378,23 +5954,20 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             // iterate, pushing parameters, beginning at zero.
            // TODO actually handle N>0 parameters.
 
-            /* The factory's JVM parameters are its descriptor's: one tuple parameter spread
-               into its elements (Flatten). */
-            int numParams = Flatten.parameterCount(sig);
-            for (int stack_offset = 0; stack_offset < numParams; stack_offset++) {
+            for (int stack_offset = 0; stack_offset < factory.parameters.size(); stack_offset++) {
                 // when we unbox, this will be type-dependent
                 mv.visitVarInsn(ALOAD, stack_offset);
             }
 
-            mv.visitMethodInsn(INVOKESPECIAL, cnb.className, "<init>", init_sig);
+            Entry.of(d, Entry.Place.INIT, null).call(mv);
             mv.visitInsn(ARETURN);
             mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
             mv.visitEnd();
 
-            if (cnb.isGeneric) {
+            if (factory.isTemplate()) {
                 InstantiatingClassloader.optionalStaticsAndClassInitForTO(isf_list, cg.cw);
 
-                cg.cw.dumpClass(PCNOuter, xldata);
+                cg.cw.dumpClass(factory.templateClass(), factory.templateData());
             }
 
 
@@ -6493,7 +6066,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         currentTraitObjectDecl = x;
         //create CodeGen for init method
         // has different set of parameter variables in scope
-        CodeGen initCodeGen = payload != null ? new CodeGen(this) : initializeInitMethod(params);
+        CodeGen initCodeGen = payload != null ? new CodeGen(this) :
+            initializeInitMethod(params, Entry.of(new FnNameInfo(x, thisApi()), Entry.Place.INIT, null).signature());
         
         initCodeGen.initializedInstanceFields_O = new ArrayList<InitializedInstanceField>();
 //        List<Binding> fieldsForEnv = new ArrayList<Binding>();
@@ -6620,7 +6194,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (OVERLOADED_METHODS)
             typeLevelOverloadedNamesAndSigs =
                 generateTopLevelOverloads(thisApi(), overloads, typeAnalyzer, cw,
-                        this, new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEVIRTUAL, cnb, this));
+                        this, new OverloadSet.TraitOrObjectFactory(Entry.Call.CLASS, cnb, this));
         cw.endBridges();
         debug("End of dump overloaded method chaining for ", x);
        
@@ -6761,22 +6335,22 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     * @param extendedJavaClass - superclass constructor to be called
     */
    private void basicInitMethod(String extendedJavaClass) {
-	   CodeGen initMethodCg = initializeInitMethod(Collections.<Param>emptyList());
+	   CodeGen initMethodCg = initializeInitMethod(Collections.<Param>emptyList(), Naming.voidToVoid);
        initMethodCg.instanceInitForObject( extendedJavaClass );
    }
 
    /**
     * sets up a CodeGen in which to create a initialization method for an object
     * 
+    * @param init_sig - the init function's signature
     * @param params - input parameters to init function.  If empty, don't need to
     * 					add a self parameter either (might not be able to if not for an object/trait)
     * 					Note that this is needed to put stack parameters into the method scope
     * 					for the inputs.
     * @return
     */
-   private CodeGen initializeInitMethod(List<Param> params) {
+   private CodeGen initializeInitMethod(List<Param> params, String init_sig) {
 	   CodeGen initCodeGen = new CodeGen(this);
-	   String init_sig = NamingCzar.jvmSignatureFor(params, "V", thisApi());
 
 	   initCodeGen.mv = initCodeGen.cw.visitCGMethod(ACC_PUBLIC,
 	                            "<init>",
@@ -7413,7 +6987,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         if (OVERLOADED_METHODS)
             newcg.typeLevelOverloadedNamesAndSigs =
                 generateTopLevelOverloads(thisApi(), overloads, newcg.typeAnalyzer, newcg.cw, newcg,
-                        new OverloadSet.TraitOrObjectFactory(Opcodes.INVOKEINTERFACE, cnb, newcg));
+                        new OverloadSet.TraitOrObjectFactory(Entry.Call.INTERFACE, cnb, newcg));
         newcg.cw.endBridges();
                 
         newcg.dumpTraitDecls(header.getDecls());
@@ -8642,24 +8216,10 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         return result;
     }
 
-    /* The JVM signature of the static body that a trait's springboard holds, self first. */
-    private String staticBodySig(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m) {
-        Functional fnl = m._1();
-        StaticTypeReplacer inst = m._2();
-        TraitType declaring = m._3();
-        IdOrOp name = (IdOrOp) fnl.name();
-        Type ret = fnl.getReturnType().unwrap();
-        Type params = NodeUtil.getParamType(fnl.parameters(), NodeUtil.getSpan(name));
-        if (inst != null) {
-            ret = inst.replaceIn(ret);
-            params = inst.replaceIn(params);
-        }
-        String sig = NamingCzar.jvmSignatureFor(params,
-                NamingCzar.jvmTypeDesc(ret, component.getName(), Flatten.Role.RESULT), 0, declaring, component.getName());
-        int selfIndex = ((HasSelfType) fnl).selfPosition();
-        if (selfIndex != Naming.NO_SELF)
-            sig = Naming.removeNthSigParameter(sig, selfIndex + 1);
-        return sig;
+    /* The static method of a trait's springboard that holds the body of the method m, self first. */
+    private Entry traitBody(scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m) {
+        return Entry.of(new FnNameInfo(m._1(), m._3().getName().getApiName().unwrap(component.getName())),
+                        Entry.Place.BODY, m._3().getArgs());
     }
 
     /*
@@ -8675,8 +8235,9 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : methodsNamed(t, name, selfIndex)) {
             if (!hasBodyInItsTrait(m._1(), m._3())) continue;
             anyBody = true;
-            String sig = staticBodySig(m);
-            if (sigParams(Naming.removeNthSigParameter(sig, 0)).equals(callParams))
+            // A method with static parameters has its body in a closure's class, which this call does not reach.
+            if (!m._1().staticParameters().isEmpty()) continue;
+            if (sigParams(Naming.removeNthSigParameter(traitBody(m).signature(), 0)).equals(callParams))
                 found.add(m);
         }
         if (found.isEmpty()) {
@@ -8688,10 +8249,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         scala.Tuple3<Functional, StaticTypeReplacer, TraitType> best = found.get(0);
         for (scala.Tuple3<Functional, StaticTypeReplacer, TraitType> m : found)
             if (typeAnalyzer.lteq(m._3(), best._3())) best = m;
-        String owner = NamingCzar.jvmTypeDesc(best._3(), component.getName(), Flatten.Role.INTERFACE) + NamingCzar.springBoard;
-        String mname = Naming.fmDottedName(singleName(best._1().name()), selfIndex);
         addLineNumberInfo(x);
-        mv.visitMethodInsn(INVOKESTATIC, owner, mname, staticBodySig(best));
+        traitBody(best).call(mv);
         return true;
     }
 
@@ -9462,7 +9021,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             NamingCzar.instantiatedGenericDecoration(sargs, api), NamingCzar.jvmTypeDesc(schema, api, Flatten.Role.CLASS));
         mv.visitFieldInsn(GETSTATIC, PCN, Naming.CLOSURE_FIELD_NAME, NamingCzar.jvmTypeDesc(instance, api, Flatten.Role.FIELD));
         mv.visitMethodInsn(INVOKEINTERFACE, NamingCzar.makeArrowDescriptor(instance, api),
-                           Naming.APPLY_METHOD, NamingCzar.jvmSignatureFor(instance, api));
+                           Naming.APPLY_METHOD, NamingCzar.jvmTypeDesc(instance, api, Flatten.Role.METHOD));
         String owner = NamingCzar.jvmTypeDesc(varargsType, api, Flatten.Role.CLASS);
         String initSig = NamingCzar.jvmSignatureFor(NodeFactory.makeTupleType(span, Useful.list(zz32, elem)),
                                                     NodeFactory.makeVoidType(span), api);
@@ -9680,7 +9239,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         }
         ArrowType at = (ArrowType)t;
         String desc = NamingCzar.makeArrowDescriptor(at, thisApi());
-        String sig = NamingCzar.jvmSignatureFor(at,thisApi());
+        String sig = NamingCzar.jvmTypeDesc(at, thisApi(), Flatten.Role.METHOD);
         // System.err.println(desc+".apply"+sig+" call");
         mv.visitMethodInsn(INVOKEINTERFACE, desc,
                            Naming.APPLY_METHOD, sig);
@@ -10527,7 +10086,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (fs.size() > 1) {
                 OverloadSet os = named.sets.get(entry.getKey());
                 if (!setWritten) {
-                    os.generateAnOverloadDefinition(nm, cw);
+                    os.generateAnOverloadDefinition(cw);
                     rewrittenOverloadsWritten.addAll(os.getOverloadSubsets().keySet());
                 }
                 if (ty instanceof ArrowType)
@@ -10723,11 +10282,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                  */
                 os.split(true);
 
-                String s = name.stringName();
-                String s2 = NamingCzar.apiAndMethodToMethod(api_name, s);
-
                 try {
-                    os.generateAnOverloadDefinition(s2, cw);
+                    os.generateAnOverloadDefinition(cw);
                 } catch (Error ex) {
                     String mess = ex.getMessage();
                     throw ex; // good place for a breakpoint
@@ -10883,38 +10439,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
             if (!(d instanceof FnDecl))
                 throw sayWhat(d);
 
-            FnDecl f = (FnDecl) d;
-            FnHeader h = f.getHeader();
-            List<StaticParam> sparams = h.getStaticParams();
-
-            List<Param> params = h.getParams();
-            int selfIndex = NodeUtil.selfParameterIndex(params);
-            boolean  functionalMethod = selfIndex != Naming.NO_SELF;
-
-            if (sparams.size() > 0) {
-                // Not handling overload-based name-forwarding of generic methods yet.
-                List<StaticParam> tsp = currentTraitObjectDecl.getHeader().getStaticParams();
-
-                String method_name = NamingCzar.genericMethodName(new FnNameInfo(f, tsp, thisApi()), selfIndex, thisApi());
-                CodeGenMethodVisitor mv = cw.visitCGMethod(ACC_ABSTRACT + ACC_PUBLIC, method_name, genericMethodClosureFinderSig, null, null);
-                mv.visitMaxs(Naming.ignoredMaxsParameter, Naming.ignoredMaxsParameter);
-                mv.visitEnd();
-            } else {
-                IdOrOpOrAnonymousName xname = h.getName();
-                IdOrOp name = (IdOrOp) xname;
-
-                String desc = NamingCzar.jvmSignatureFor(f,component.getName());
-                if (functionalMethod) {
-                    desc = Naming.removeNthSigParameter(desc, selfIndex);
-                }
-
+            Entry method = Entry.of(new FnNameInfo((FnDecl) d, currentTraitObjectDecl, thisApi()), Entry.Place.METHOD, null);
+            abstractMethod(method.signature(), method.name);
+            // Not handling overload-based name-forwarding of generic methods yet.
+            if (((FnDecl) d).getHeader().getStaticParams().isEmpty()) {
                 // TODO what about overloading collisions in an interface?
                 // it seems wrong to publicly mangle.
-                String mname = functionalMethod ? Naming.fmDottedName(
-                        singleName(name), selfIndex) : singleName(name); 
-                abstractMethod(desc, mname);
                 // provide both overloaded and single names in abstract decl.
-                abstractMethod(desc, NamingCzar.ownName(mname, true));
+                abstractMethod(method.signature(), method.pawned().name);
             }
         }
     }
