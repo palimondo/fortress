@@ -397,6 +397,11 @@ public final class Entry {
                           Naming.CLOSURE_FIELD_NAME, Naming.internalToDesc(arrow));
     }
 
+    /** Whether the closure is a function at the arrow type of the class arrow. */
+    public boolean isClosureOf(String arrow) {
+        return arrow.equals(this.arrow);
+    }
+
     /** Writes the call, with the arguments on the stack. */
     public void call(MethodVisitor mv) {
         mv.visitMethodInsn(call.opcode, owner, name, signature);

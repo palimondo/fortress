@@ -1,5 +1,5 @@
 (* An if whose branches are pairs of which one element type lies below the other's is a pair of the wider type, and its elements can be bound to two names (if.tex, section "If Expressions": its type is the union of the types of its blocks). *)
-component XXXTupleBranchesWiderElement
+component TupleBranchesWiderElement
 export Executable
 
 trait Shape

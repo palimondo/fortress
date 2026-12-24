@@ -25,7 +25,9 @@ final class Left {
     static final Left NOTHING = new Left(null);
 
     /** The type at which the value is held: the JVM's verifier knows it by the class of that
-     *  type.  Null for the two above. */
+     *  type, and by java/lang/Object where that is an interface, and a function or a tuple
+     *  implements the interface of that type alone.  Null where nothing is known of the value,
+     *  and for the two above. */
     final Type type;
 
     private Left(Type type) {

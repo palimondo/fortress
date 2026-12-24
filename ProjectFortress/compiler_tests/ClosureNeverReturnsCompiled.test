@@ -1,0 +1,4 @@
+tests=ClosureNeverReturnsCompiled
+link
+run
+run_out_contains=PASS

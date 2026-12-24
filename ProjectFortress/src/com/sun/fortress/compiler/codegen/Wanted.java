@@ -18,30 +18,28 @@ import com.sun.fortress.nodes.Type;
 final class Wanted {
 
     /** Nothing: the value is dropped, as a statement's is. */
-    static final Wanted NOTHING = new Wanted(null, false);
+    static final Wanted NOTHING = new Wanted(null);
 
     /** The value as the expression makes it: whoever asks reads the answer to know what it is. */
-    static final Wanted ANY = new Wanted(null, false);
+    static final Wanted ANY = new Wanted(null);
 
     /** The type of the variable, the parameter, the field or the result that takes the value;
      *  null for the two above. */
     final Type type;
 
-    final boolean join;
-
-    private Wanted(Type type, boolean join) {
+    private Wanted(Type type) {
         this.type = type;
-        this.join = join;
     }
 
-    /** The value as a variable, a parameter, a field or a result of the type t takes it. */
+    /** The value as a variable, a parameter, a field or a result of the type t takes it; any
+     *  value where t is null. */
     static Wanted at(Type t) {
-        return new Wanted(t, false);
+        return t == null ? ANY : new Wanted(t);
     }
 
-    /** The value of an arm, or of a method's body, whose type is t: the arms join there at one class. */
-    static Wanted join(Type t) {
-        return new Wanted(t, true);
+    /** What an expression leaves that does what is wanted of it. */
+    Left met() {
+        return this == NOTHING ? Left.NOTHING : Left.at(type);
     }
 
     public String toString() {
