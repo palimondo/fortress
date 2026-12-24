@@ -10,7 +10,7 @@ export const meta = {
 // args: { out, tool, contexts: [{id, messages, chars}], home, run, limit?, roles? }
 //   out       the run's folder, filled by: study.py prepare <out> ..., which prints the contexts
 //   tool      path of study.py
-//   contexts  all of them, or a few for a trial. A reader takes several in a row, up to limit characters (200000), each with its
+//   contexts  all of them, or a few for a trial. A reader takes several in a row, up to limit characters (250000, about 100K tokens), each with its
 //             own file of marks; a longer one goes to a reader of its own, whole. Collect counts all that stand in <out>/checked
 //   home,run  the folder workbench/ that gets the marks (<home>/failures/marks/<run>.read.jsonl), and the run's name
 // The model and effort of each role, with the words of Anthropic's documentation that it rests on.
@@ -26,7 +26,7 @@ const ROLE = Object.assign({
   clerk: { model: 'sonnet', effort: 'low' },
 }, (args && args.roles) || {})
 if (!args || !args.out || !args.tool || !args.home || !args.run || !Array.isArray(args.contexts) || !args.contexts.length) throw new Error('args needs out, tool, home, run and contexts')
-const OUT = args.out, PY = 'python3 -I ' + args.tool, LIMIT = args.limit || 200000
+const OUT = args.out, PY = 'python3 -I ' + args.tool, LIMIT = args.limit || 250000
 const shares = args.contexts.reduce((r, c) => { const l = r[r.length - 1]; if (l && l.chars + c.chars <= LIMIT) { l.contexts.push(c); l.chars += c.chars } else r.push({ contexts: [c], chars: c.chars }); return r }, [])
 shares.forEach(s => { s.id = s.contexts[0].id.slice(0, 8) + (s.contexts.length > 1 ? '+' + (s.contexts.length - 1) : ''); s.messages = s.contexts.reduce((a, c) => a + c.messages, 0) })
 const ASKS = ['asks a question', 'orders work', 'answers or decides', 'corrects or refuses', 'discusses a plan or a design', 'gives a rule or words to record', 'a note that asks for nothing']

@@ -32,7 +32,7 @@ const ROLE = Object.assign({
   clerk: { model: 'sonnet', effort: 'low' },          // low: "Simpler tasks ... such as subagents" (effort)
 }, (args && args.roles) || {})
 if (!args || !args.out || !args.tool || !args.report || !args.home || !args.run || !Array.isArray(args.today)) throw new Error('args needs out, tool, report, home, run and today')
-const OUT = args.out, PY = 'python3 -I ' + args.tool, B = args.batch || 8, TB = args.testBatch || 5
+const OUT = args.out, PY = 'python3 -I ' + args.tool, B = args.batch || 16, TB = args.testBatch || 10   // each agent costs about 69K tokens before it reads anything: few and larger batches
 const chunk = (xs, n) => xs.reduce((r, x, i) => { if (i % n === 0) r.push([]); r[r.length - 1].push(x); return r }, [])
 const opt = (role, label, phase, schema) => Object.assign({ label: label, phase: phase, model: ROLE[role].model, effort: ROLE[role].effort }, schema ? { schema: schema } : {})
 

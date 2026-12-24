@@ -2,7 +2,7 @@
 // node scenarios.js --prompt read.js <args file> <label> prints what one agent of a launch would be told; without a label, the first labels.
 // Every args file beside them has to start its script; study.py score is tried on made-up marks. Nothing is launched. The last line counts the problems; exit 1 if there are any.
 const fs = require('fs'), path = require('path'), at = f => path.join(__dirname, f === 'read.js' ? '.' : '../' + f.slice(0, -3), f), AF = Object.getPrototypeOf(async function () {}).constructor
-let bad = 0; const say = (ok, l) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'BAD  ') + l) }
+let bad = 0; const quiet = process.argv[2] === '--prompt', say = (ok, l) => { if (!ok) bad++; if (!quiet) console.log((ok ? 'ok   ' : 'BAD  ') + l) }
 const fits = (s, v, at) => { if (!s) return []; const t = s.type ? [].concat(s.type) : null, is = v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v
   if (s.enum && !s.enum.includes(v)) return [at + ' is not one of the list']
   if (t && !t.includes(is) && !(is === 'integer' && t.includes('number'))) return [at + ' is ' + is + ', not ' + t]
@@ -29,7 +29,7 @@ const by = x => { const c = {}; for (const y of x.calls) { const k = y.o.phase +
   const P = n => Array.from({ length: n }, (_, i) => ({ id: String(i + 1).padStart(8, '0') + '-0000-0000', messages: 20, chars: 70000 }))
   const readA = l => l === 'collect' ? { messages: 10, cases: 3, coordinator_at_fault: 2, clear: 1, questions: 5, readers: {}, where_two_read: {}, same_request: 0.5, marks: '0 faults' } : { ok: true, cases: 3, questions: 2, note: '' }
   const base = { out: '/o', tool: '/o/study.py', home: '/h', run: 'r1' }
-  let x = await run('read.js', { ...base, contexts: P(54) }, readA); say(x.calls.length === 27 + 6 + 27 + 1 && !x.r.failed.length && x.calls.every(c => !/2026-/.test(c.prompt)), 'read, whole: ' + by(x))
+  let x = await run('read.js', { ...base, contexts: P(54) }, readA); say(x.calls.length === 18 + 4 + 18 + 1 && !x.r.failed.length && x.calls.every(c => !/2026-/.test(c.prompt)), 'read, whole: ' + by(x))
   x = await run('read.js', { ...base, limit: 1, contexts: P(2), roles: { readers: [{ tag: 'a', model: 'sonnet', effort: 'medium' }, { tag: 'b', model: 'sonnet', effort: 'high' }, { tag: 'c', model: 'opus', effort: 'low' }] } }, readA); say(x.calls.length === 9, 'read, pilot with three readers: ' + by(x))
   x = await run('read.js', { ...base, limit: 1, contexts: P(3) }, readA, l => /^read:00000002/.test(l)); say(x.r.lost.join() === '00000002-0000-0000' && x.r.total, 'read, a context that nobody read is told as lost, the others go on')
   x = await run('read.js', { ...base, contexts: P(2) }, readA, l => /^(read|check)/.test(l)); say(!!x.r.stopped, 'read, all lost: stops')
@@ -55,7 +55,7 @@ const by = x => { const c = {}; for (const y of x.calls) { const k = y.o.phase +
   x = await run('understudy.js', { ...ua, a: 10, b: 10 }, und(20, 10, 10, true)); say(x.r.tests.test_B_final_text.graders_alike !== undefined, 'understudy: graders who part often both grade test B too')
   x = await run('understudy.js', ua, und(20, 10, 10), l => /^guess A:0:model|^draft:order|^read:1$/.test(l)); say(x.r.page === 'P' && x.r.tests.test_A_first_text.of === 10, 'understudy, a lost guesser, draft and batch: goes on')
   for (const [f, name] of [['.', 'read.js'], ['../failures', 'failures.js'], ['../understudy', 'understudy.js']]) for (const g of fs.readdirSync(path.join(__dirname, f)).filter(n => /^args-.*\.json$/.test(n))) {
-    const j = JSON.parse(fs.readFileSync(path.join(__dirname, f, g), 'utf8')); if (name === 'read.js' && !j.args.contexts.length) j.args.contexts = P(3)   // the list comes from the base
+    const j = JSON.parse(fs.readFileSync(path.join(__dirname, f, g), 'utf8')); if (name === 'read.js' && !j.args.contexts.length) j.args.contexts = P(9)   // the list comes from the base
     x = await run(name, j.args, name === 'read.js' ? readA : name === 'failures.js' ? fail(4) : und(20, 10, 10)); say(!x.r.stopped && x.calls.length > 5 && fs.existsSync(path.join(__dirname, 'study.py')) && j.args.tool.endsWith('workbench/reading/study.py'), g + ' starts ' + name + ': ' + by(x)) }
   { const d = fs.mkdtempSync(path.join(require('os').tmpdir(), 'score-')), w = (n, v) => { fs.mkdirSync(path.dirname(path.join(d, n)), { recursive: true }); fs.writeFileSync(path.join(d, n), typeof v === 'string' ? v : JSON.stringify(v)) }
     const m = i => i + '0000000-0000-0000', t = i => '2026-01-01T0' + i + ':00:00.000Z', rows = (...is) => is.flatMap(i => [{ id: m(i), kind: 'curator', ts: t(i), read: t(i), text: 'the words of ' + i, via: 'typed' }, { id: 'a' + m(i).slice(1), kind: 'coordinator', ts: t(i), text: 'x', final: true }])

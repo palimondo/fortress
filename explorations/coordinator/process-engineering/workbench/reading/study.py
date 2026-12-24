@@ -3,8 +3,8 @@
 coordinator's failures, and Understudy. It rests on workbench.py of the coordinator skill and parses no transcript itself.
 DESIGN.md of the workbench gives the form of a mark. OUT is a run's own folder, outside the repository.
 
-  prepare OUT [base=DIR] FROM [TO] | ID...   the contexts that opened in that span, or those named, that have ended and hold a
-                               message: OUT/share/<ID>.txt, the blind share for the readers, and OUT/rows/<ID>.json for this
+  prepare OUT [base=DIR] [every=N] FROM [TO] | ID...   the contexts that opened in that span (or every Nth of them), or those named,
+                               that have ended and hold a message: OUT/share/<ID>.txt, the blind share for the readers, and OUT/rows/<ID>.json for this
                                script. Prints the list for args.contexts
   check OUT FILE               a reader's found/<ID>.<tag>.json or a checker's checked/<ID>.json: whole, and each quote word for word
   passages OUT ID              every message of a context: the marked ones with what the readers wrote, the others in short
@@ -40,16 +40,17 @@ def die(m): print('NOT OK\n'+m); sys.exit(1)
 
 # ---- the contexts of a run ----
 def prepare(out,*what):
-    base=next((x[5:] for x in what if x.startswith('base=')),os.path.join(W.BACKUP,'workbench')); what=[x for x in what if not x.startswith('base=')]; every=W.load(W.START,'now',base=base); last={}
-    for c in every: last[c[0]['session']]=c[0]['id']
+    base=next((x[5:] for x in what if x.startswith('base=')),os.path.join(W.BACKUP,'workbench')); step=int(next((x[6:] for x in what if x.startswith('every=')),1)); what=[x for x in what if not re.match('(base|every)=',x)]; full=W.load(W.START,'now',base=base); last={}
+    for c in full: last[c[0]['session']]=c[0]['id']
+    newest=full[-1][0]['ts']; going=[i for i in last.values() if W.seconds(newest)-W.seconds(next(c for c in full if c[0]['id']==i)[-1]['ts'])<2*86400]      # a session that has been silent for two days does not go on
     if W.is_id(what[0]):
         found=[]
         for x in what:
-            hit=[c for c in every if c[0]['id'].startswith(x)]
+            hit=[c for c in full if c[0]['id'].startswith(x)]
             if len(hit)!=1: die('%s names %d contexts'%(x,len(hit)))
             found+=hit
-    else: a,b=W.span(what[0],(what+['now'])[1]); found=[c for c in every if a<=c[0]['ts']<=b]
-    here={c[0]['id']:c for c in found}; W.locate=lambda x,base=None:(here[x],here[x][0]); W.has_ended=lambda c,base=None:c[0]['id'] not in last.values(); L=[]; told={}
+    else: a,b=W.span(what[0],(what+['now'])[1]); found=[c for c in full if a<=c[0]['ts']<=b and any(r['kind']=='curator' for r in c)][::step]
+    here={c[0]['id']:c for c in found}; W.locate=lambda x,base=None:(here[x],here[x][0]); W.has_ended=lambda c,base=None:c[0]['id'] not in going; L=[]; told={}
     for i,c in here.items():
         n=sum(r['kind']=='curator' for r in c)
         if not n or not W.has_ended(c): print('left out: %s, %s'%(i,'it has not ended' if n else 'no message of the curator\'s'),file=sys.stderr); continue
