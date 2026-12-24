@@ -1,5 +1,5 @@
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
-index 1085c4cb82..46507ed644 100644
+index 1085c4c..46507ed 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java
 @@ -94,6 +94,7 @@ import com.sun.fortress.nodes_util.OprUtil;
@@ -277,7 +277,7 @@ index 1085c4cb82..46507ed644 100644
      }
  }
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
-index 938e453d42..c33ab2cd7a 100644
+index 938e453..c33ab2c 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/ManglingClassWriter.java
 @@ -27,6 +27,7 @@ import org.objectweb.asm.*;
@@ -305,33 +305,8 @@ index 938e453d42..c33ab2cd7a 100644
          byte[] xb = classFile(template, "xlation");
          byte[] tb = xb == null ? null : classFile(template, "class");
          if (tb == null) return null;
-diff --git a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
-index 653393ed8f..5c6ae5d97d 100644
---- a/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
-+++ b/ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java
-@@ -33,6 +33,7 @@ import com.sun.fortress.nodes_util.NodeFactory;
- // import com.sun.fortress.nodes_util.NodeUtil;
- import com.sun.fortress.nodes_util.Span;
- import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
-+import com.sun.fortress.runtimeSystem.CompiledName;
- import com.sun.fortress.runtimeSystem.InstantiationMap;
- import com.sun.fortress.runtimeSystem.Naming;
- import com.sun.fortress.useful.Debug;
-@@ -268,11 +269,7 @@ public abstract class VarCodeGen {
- 
-             if (static_args.length() > 0) {
-                 // need to rewrite the classDesc given static args.
--                ArrayList<String> sargs = new ArrayList<String>();
--                InstantiationMap.canonicalizeStaticParameters(static_args,
--                                                              static_args.indexOf(Naming.LEFT_OXFORD),
--                                                              static_args.lastIndexOf(Naming.RIGHT_OXFORD),
--                                                              sargs);
-+                List<String> sargs = CompiledName.read(static_args).argumentTexts();
- 
-                 Map<String, String> xlation  = Useful.map(sparams, sargs);
- 
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java
-index 18f983442e..b486f63822 100644
+index 18f9834..b486f63 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/nativeInterface/SignatureParser.java
 @@ -12,11 +12,8 @@ package com.sun.fortress.compiler.nativeInterface;
@@ -440,7 +415,7 @@ index 18f983442e..b486f63822 100644
      public String getJVMResult() {return result;}
    
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
-index 8392097dd4..c462ca91b1 100644
+index 8392097..c462ca9 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/ArrowRTTI.java
 @@ -10,6 +10,9 @@
@@ -478,7 +453,7 @@ index 8392097dd4..c462ca91b1 100644
  	 
  }
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java
-index 483eafef50..8ddda6fd93 100644
+index 483eafe..8ddda6f 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/RTTI.java
 @@ -11,9 +11,11 @@
@@ -515,7 +490,7 @@ index 483eafef50..8ddda6fd93 100644
      
      public long getSN() {
 diff --git a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
-index 9266be9e62..5a0540fe87 100644
+index 9266be9..5a0540f 100644
 --- a/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
 +++ b/ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/TupleRTTI.java
 @@ -11,6 +11,7 @@
@@ -539,7 +514,7 @@ index 9266be9e62..5a0540fe87 100644
      }
  }
 diff --git a/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java b/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java
-index 18e82853a3..ab366713a4 100644
+index 18e8285..ab36671 100644
 --- a/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java
 +++ b/ProjectFortress/src/com/sun/fortress/nativeHelpers/stringOps.java
 @@ -14,8 +14,8 @@ package com.sun.fortress.nativeHelpers;
@@ -616,10 +591,10 @@ index 18e82853a3..ab366713a4 100644
      /* The compiled default asString: the Java rendering a value's class has of its own, else its Fortress type name. */
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java
 new file mode 100644
-index 0000000000..9500060d8a
+index 0000000..51caaf0
 --- /dev/null
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledName.java
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,299 @@
 +/*******************************************************************************
 +    Copyright 2009,2012, Oracle and/or its affiliates.
 +    All rights reserved.
@@ -692,6 +667,9 @@ index 0000000000..9500060d8a
 +    }
 +
 +    private static final List<CompiledName> NONE = Collections.<CompiledName>emptyList();
++
++    /** The brackets, empty, that stand for the static arguments in the name of a template's file. */
++    public static final String TEMPLATE_ARGUMENTS = spell("", Collections.<String>emptyList());
 +
 +    private final String stem;
 +    /* The opening bracket, or 0 where the name has no brackets. */
@@ -918,7 +896,7 @@ index 0000000000..9500060d8a
 +}
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java
 new file mode 100644
-index 0000000000..036119defe
+index 0000000..036119d
 --- /dev/null
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/CompiledNameJUTest.java
 @@ -0,0 +1,137 @@
@@ -1060,7 +1038,7 @@ index 0000000000..036119defe
 +    }
 +}
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java
-index f6a9821c29..13764d792f 100644
+index f6a9821..13764d7 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Flatten.java
 @@ -1,6 +1,5 @@
@@ -1142,7 +1120,7 @@ index f6a9821c29..13764d792f 100644
      }
  }
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
-index 172a6ef0bf..7ed8aab9d9 100644
+index 172a6ef..7ed8aab 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiatingClassloader.java
 @@ -288,89 +288,61 @@ public class InstantiatingClassloader extends ClassLoader implements Opcodes {
@@ -1632,7 +1610,7 @@ index 172a6ef0bf..7ed8aab9d9 100644
  
      /**
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java
-index 1305632ca4..d8f1b43df6 100644
+index 1305632..d8f1b43 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMap.java
 @@ -11,504 +11,91 @@
@@ -2194,7 +2172,7 @@ index 1305632ca4..d8f1b43df6 100644
      }
  }
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java
-index f4908edbb3..982c8d91c3 100644
+index f4908ed..982c8d9 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InstantiationMapJUTest.java
 @@ -29,49 +29,19 @@ public class InstantiationMapJUTest extends TestCase {
@@ -2255,7 +2233,7 @@ index f4908edbb3..982c8d91c3 100644
  
  }
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
-index e6cc573ef0..cbd96e824e 100644
+index e6cc573..ec736e2 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
 @@ -63,16 +63,17 @@ public class MethodInstantiater extends MethodVisitor {
@@ -2281,7 +2259,7 @@ index e6cc573ef0..cbd96e824e 100644
              rttiReference(owner);
          } else {
              mv.visitFieldInsn(opcode, owner, name, desc);
-@@ -80,71 +81,65 @@ public class MethodInstantiater extends MethodVisitor {
+@@ -80,71 +81,70 @@ public class MethodInstantiater extends MethodVisitor {
      }
  
      /**
@@ -2398,12 +2376,35 @@ index e6cc573ef0..cbd96e824e 100644
 -    public static boolean isSizeLiteral(String s) {
 -        char c = s.charAt(0);
 -        return c == '-' || Character.isDigit(c);
++    /* The static argument that a magic method's name holds between oxfords. */
++    private static CompiledName onlyArgument(String s) {
++        return CompiledName.read(s).arguments().get(0);
++    }
++
 +    private void singletonReference(String stem) {
 +        mv.visitFieldInsn(Opcodes.GETSTATIC, Naming.stemClassToRTTIclass(stem), Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
      }
  
      /**
-@@ -254,15 +249,16 @@ public class MethodInstantiater extends MethodVisitor {
+@@ -228,7 +228,7 @@ public class MethodInstantiater extends MethodVisitor {
+                 // (Naming.refusedInstance). A size read as a value is a ZZ32
+                 // (P-173), whose values are an int parameter's, and one beyond it
+                 // raises IntegerOverflow there.
+-                String size = s.substring(1, s.length() - 1);
++                String size = onlyArgument(s).text();
+                 BigInteger bi;
+                 try {
+                     bi = new BigInteger(size);
+@@ -246,7 +246,7 @@ public class MethodInstantiater extends MethodVisitor {
+             } else if (op.equals(RTTI_METHOD)) {
+                 // s is a static argument of the instance between oxfords: its descriptor,
+                 // as for a static argument of a class that this loader instantiates
+-                rttiReference(s.substring(1, s.length() - 1));
++                rttiReference(onlyArgument(s));
+             } else {
+                 throw new Error("Invocation of magic class Method '"+oname+
+                           "' ('"+name+"') seen, but op is not recognized.");
+@@ -254,15 +254,16 @@ public class MethodInstantiater extends MethodVisitor {
          } else {
              String new_owner = xlation.getTypeName(owner);  // demangled.
              if (opcode == Opcodes.INVOKEINTERFACE && !new_owner.equals(owner) ) {
@@ -2426,7 +2427,7 @@ index e6cc573ef0..cbd96e824e 100644
                          if (stem_sort.equals(Naming.OBJECT_GENERIC_TAG)
                              // || stem_sort.equals(Naming.FUNCTION_GENERIC_TAG)
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
-index e0ff553a57..36de644348 100644
+index e0ff553..6d096a7 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
 @@ -15,6 +15,7 @@ package com.sun.fortress.runtimeSystem;
@@ -2703,7 +2704,7 @@ index e0ff553a57..36de644348 100644
      }
  
      /**
-@@ -862,60 +804,42 @@ public class Naming {
+@@ -862,60 +804,44 @@ public class Naming {
      }
  
  
@@ -2727,7 +2728,7 @@ index e0ff553a57..36de644348 100644
 +    /**
 +     * Mangles, or demangles, the chunks of a fortress identifier, where the
 +     * chunks are delimited by the characters of specials that appear outside
-+     * of Oxford brackets.
++     * of Oxford brackets, as far as the first semicolon among them.
 +     */
 +    private static String mangleOrNotFortressIdentifier(String s, boolean mangleOrNot, String specials) {
 +        StringBuilder sb = new StringBuilder();
@@ -2746,8 +2747,9 @@ index e0ff553a57..36de644348 100644
 -                appendNonEmptyMangledSubstring(sb, s, start, i, mangleOrNot, erasedContent, erase_UI);
 +                appendNonEmptyMangledSubstring(sb, s, start, i, mangleOrNot);
                  sb.append(ch);
--                if (ch == ';')
+                 if (ch == ';')
 -                    return i+1;
++                    return sb.toString();
                  start = i+1;
              }
          }
@@ -2781,7 +2783,7 @@ index e0ff553a57..36de644348 100644
          }
      }
  
-@@ -1016,8 +940,6 @@ public class Naming {
+@@ -1016,8 +942,6 @@ public class Naming {
      public static String removeNthSigParameter(String sig, int selfIndex) {
          if (selfIndex == NO_SELF)
              return sig;
@@ -2790,7 +2792,7 @@ index e0ff553a57..36de644348 100644
          SignatureParser parsedSig = new SignatureParser(sig);
          return parsedSig.removeNthParameter(selfIndex);
      }
-@@ -1031,8 +953,6 @@ public class Naming {
+@@ -1031,8 +955,6 @@ public class Naming {
      public static String replaceNthSigParameter(String sig, int selfIndex, String newParamDesc) {
          if (selfIndex == NO_SELF)
              return sig;
@@ -2799,7 +2801,7 @@ index e0ff553a57..36de644348 100644
          SignatureParser parsedSig = new SignatureParser(sig);
          return parsedSig.replaceNthParameter(selfIndex, newParamDesc);
      }
-@@ -1122,19 +1042,11 @@ public class Naming {
+@@ -1122,19 +1044,11 @@ public class Naming {
              List<String> opr_args) {
          if (opr_args.size() == 0)
              return stemClassName;
@@ -2821,17 +2823,17 @@ index e0ff553a57..36de644348 100644
      }
  
  
-@@ -1227,7 +1139,7 @@ public class Naming {
+@@ -1227,7 +1141,7 @@ public class Naming {
          if (sparamsPart.length() == 0)
              return "";
          else
 -            return LEFT_OXFORD + RIGHT_OXFORD;
-+            return CompiledName.spell("", Collections.<String>emptyList());
++            return CompiledName.TEMPLATE_ARGUMENTS;
      }
  
          static public String staticParameterGetterName(String stem_class_name, int index) {
 diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java
-index 4356b2789b..575f2e94b3 100644
+index 4356b27..575f2e9 100644
 --- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java
 +++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/RTHelpers.java
 @@ -13,37 +13,17 @@ import org.objectweb.asm.Opcodes;

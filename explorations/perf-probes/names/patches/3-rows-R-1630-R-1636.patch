@@ -1,0 +1,158 @@
+diff --git a/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.fss b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.fss
+new file mode 100644
+index 0000000..82ce657
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.fss
+@@ -0,0 +1,16 @@
++(* A getter called in a generic function keeps its name where a static parameter of the function, a size or a type, has the same name (trait-parameters.tex, section "Static Parameters"). *)
++component FieldNamedAsStaticParameter
++export Executable
++
++object Sized(n: ZZ32) end
++object Named(T: ZZ32) end
++
++sizeBeside[\nat n\](x: Sized): ZZ32 = x.n + n
++typeBeside[\T extends Object\](x: Named, y: T): ZZ32 = x.T
++
++run(): () = do
++  assert(sizeBeside[\3\](Sized(7)), 10, "the field n beside the size n")
++  assert(typeBeside[\String\](Named(8), "a"), 8, "the field T beside the type T")
++  println("PASS")
++end
++end
+diff --git a/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.test b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.test
+new file mode 100644
+index 0000000..237d92d
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/FieldNamedAsStaticParameter.test
+@@ -0,0 +1,5 @@
++# A field's getter that bears the name of a static parameter of the generic function that calls it.
++tests=FieldNamedAsStaticParameter
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/GenericOperatorSlash.fss b/ProjectFortress/compiler_tests/GenericOperatorSlash.fss
+new file mode 100644
+index 0000000..adf9392
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/GenericOperatorSlash.fss
+@@ -0,0 +1,10 @@
++(* A call of a generic operator whose name holds slashes runs it (operator-app.tex, section "Operator Names"). *)
++component GenericOperatorSlash
++export Executable
++opr ///[\X extends Object\](a: X, b: X): String = "generic"
++run(): () = do
++  println("REACHED")
++  assert(3 /// 4, "generic", "3 /// 4")
++  println("PASS")
++end
++end
+diff --git a/ProjectFortress/compiler_tests/GenericOperatorSlash.test b/ProjectFortress/compiler_tests/GenericOperatorSlash.test
+new file mode 100644
+index 0000000..e873279
+--- /dev/null
++++ b/ProjectFortress/compiler_tests/GenericOperatorSlash.test
+@@ -0,0 +1,5 @@
++# A compiled call of the generic operator ///, whose name holds the character that parts the packages in a class's name, runs it.
++tests=GenericOperatorSlash
++link
++run
++run_out_contains=PASS
+diff --git a/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test b/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test
+index 3ee5878..136f3e8 100644
+--- a/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test
++++ b/ProjectFortress/compiler_tests/GenericOperatorSlashLink.test
+@@ -1,3 +1,3 @@
+ # The program of a call of the generic operator /// compiles and links.
+-tests=XXXGenericOperatorSlash
++tests=GenericOperatorSlash
+ link
+diff --git a/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test b/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test
+deleted file mode 100644
+index 3e49dfc..0000000
+--- a/ProjectFortress/compiler_tests/XXXGenericOperatorSlash.test
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# A compiled call of the generic operator ///, whose template's class takes the operator's name unescaped: the caller's class does not load.
+-tests=XXXGenericOperatorSlash
+-run
+-run_out_does_not_contain=REACHED
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
+index 9cdb2a1..23c68c9 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/InitializedStaticField.java
+@@ -50,7 +50,7 @@ abstract public class InitializedStaticField implements Opcodes {
+     
+         @Override
+         public void forClinit(MethodVisitor mv) {
+-        	MethodInstantiater mi = new MethodInstantiater(mv, null, icl);
++        	MethodInstantiater mi = new MethodInstantiater(mv, null, null, icl);
+         	mi.rttiReference(classname + Naming.RTTI_CLASS_SUFFIX);	
+             mv.visitFieldInsn(PUTSTATIC, classname, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+         }
+@@ -106,7 +106,7 @@ abstract public class InitializedStaticField implements Opcodes {
+     
+         @Override
+         public void forClinit(MethodVisitor init_mv) {
+-        	MethodInstantiater mi = new MethodInstantiater(init_mv, null, icl);
++        	MethodInstantiater mi = new MethodInstantiater(init_mv, null, null, icl);
+         	mi.rttiReference(final_name + Naming.RTTI_CLASS_SUFFIX);
+         	init_mv.visitFieldInsn(PUTSTATIC, final_name, Naming.RTTI_FIELD, Naming.RTTI_CONTAINER_DESC);
+         }
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java
+index c62ff7c..92c45d4 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Instantiater.java
+@@ -174,7 +174,7 @@ public class Instantiater extends ClassVisitor {
+         		    altMv.visitEnd();   
+         		}
+         }
+-        return new MethodInstantiater(mv, types, icl);
++        return new MethodInstantiater(mv, types, oprs, icl);
+     }
+ 
+     @Override
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
+index ec736e2..48d4a16 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java
+@@ -29,11 +29,14 @@ import com.sun.fortress.useful.Useful;
+ public class MethodInstantiater extends MethodVisitor {
+ 
+     InstantiationMap xlation;
++    /* Of the static parameters, only an opr parameter names a method, as Instantiater.visitMethod writes it. */
++    InstantiationMap oprs;
+     InstantiatingClassloader icl;
+ 
+-    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiatingClassloader icl) {
++    public MethodInstantiater(MethodVisitor mv, InstantiationMap xlation, InstantiationMap oprs, InstantiatingClassloader icl) {
+         super(Opcodes.ASM9, mv);
+         this.xlation = xlation;
++        this.oprs = oprs;
+         this.icl = icl;
+     }
+ 
+@@ -294,7 +297,7 @@ public class MethodInstantiater extends MethodVisitor {
+                     }
+                 }
+             }
+-            name = xlation.getMethodName(name);
++            name = oprs.getMethodName(name);
+             desc = xlation.getMethodDesc(desc);
+             if (descSplice != null)
+                 desc = "(" + descSplice + desc.substring(1);
+diff --git a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+index 6d096a7..d24a6d6 100644
+--- a/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
++++ b/ProjectFortress/src/com/sun/fortress/runtimeSystem/Naming.java
+@@ -994,6 +994,10 @@ public class Naming {
+      */
+     public static String genericFunctionPkgClass(String component_pkg_class, String simple_name,
+             String static_parameters, String generic_arrow_schema) {
++        // A slash within a class's name would part a package from the rest: an operator's is escaped.
++        int fn = simple_name.indexOf(UP_INDEX) + 1;
++        if (simple_name.indexOf('/', fn) >= 0)
++            simple_name = simple_name.substring(0, fn) + mangleIdentifier(simple_name.substring(fn));
+         return component_pkg_class + GEAR +"$" +
+         simple_name + static_parameters + ENVELOPE + "$" + HEAVY_CROSS + generic_arrow_schema;
+     }
