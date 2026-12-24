@@ -24965,3 +24965,27 @@ rewritten
 note added
 
 | 1238 | walk and the compiled path refuse a function's or a method's type `where`-clause variable at name binding, 'E is undefined.', though the specification lets a functional declaration bind a static variable in its `where` clause | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/trait-parameters.tex`, "Where Clauses" | none | climb batch 18 rung K's skeptic | The text: "All static variables in a trait, object, or functional declaration must occur either as a static parameter or as a where-clause variable." Probes `SkTypeVar749` and `SkTypeVarMethod`, gone, measured on the rung's base and head (`explorations/compile-ladder/rung-checker-where-checks/SKEPTIC.md`). The curator's decision builds only the `where` forms that the team wrote, and the team wrote a type `where`-clause variable only on `comprises` clauses (`Library/SkipList.fss:103-106`), so the case was left unbuilt. Workaround: make the variable a static parameter. |
+
+### Row 375
+
+rewritten
+
+| 375 | the compiled path cannot compile an object expression: `o: Shape = object extends Shape end` stops `fortress compile` with `CompilerError: Can't compile ObjectExpr at file:line` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/object.tex`, "Object Expressions" | `ProjectFortress/compiler_tests/XXXObjExprRungS.test` | climb batch 3 rung S's skeptic | siblings: R-570, R-127, R-128. `CodeGen.defaultCase` throws it (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:2935-2936`): `CodeGen` has no `forObjectExpr`, and no pass lifts an object expression into a declaration. The team's converter, `compiler/desugarer/ObjectExpressionVisitor.java` with four helpers, left on 2010-07-26 (`9e6082f875`; read it at `9e6082f875^`). Its programs stay, `ProjectFortress/tests/objectCC*.fss`; nothing reads the switch `Shell.getObjExprDesugaring()` that `fortress desugar` sets. Walk runs the same program. Over two traits, code generation stops earlier, `emitDesc of type AND(A,B) failed` (R-570). full text: history, R-375 |
+
+### Row 1277
+
+rewritten
+
+| 1277 | the compiled checker counts no declaration whose parameter at a numeral has a trait type that the numeral's default extends, as `AnyIntegral`, so a call that another reaches by coercion is 'Ambiguous coercion': `w LSHIFT 3` for `w: NN64`, between `(NN64, ZZ64)` and `(ZZ, ZZ32)`; walk runs it | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/conversions-coercions.tex`, "Coercion Resolution" | `ProjectFortress/one_library_tests/XXXOneLibraryShiftNN64ByNumeral.test` | climb batch 38 rung G | siblings: R-579. `NN64` declares `opr LSHIFT(self,b:AnyIntegral):NN64` (`Library/FortressLibrary.fss:1249`), which `3` takes at its default `ZZ32`; by the curator's rule its own coercion can reach the more specific `LSHIFT(self,b:ZZ64)`. So `RSHIFT`. A numeral that a value gives its type is not met: `n LSHIFT 3` for `n: ZZ64` compiles, since `ZZ64` takes a count at itself (`one_library_tests/OneLibraryFixedWidthOverflowRungB.test`). A program's own `k(a:W,b:ZZ64)`, `k(a:W,b:AnyIntegral)` beside `k(a:V,b:ZZ32)`, `V` with `coerce(w:W)`: `k(W, 40)` is refused, '(W, ZZ64)->String; (V, ZZ32)->String.'; walk runs `k(W, ZZ64)`. Workaround: `three: ZZ64 = 3`, then `w LSHIFT three`. |
+
+### Row 1725
+
+note added
+
+| 1725 | the code generator refuses an override between a varargs method and one without the same varargs parameter: `override m(x: Any)` over `m(xs: ZZ32...)`, `override m(xs: Any...)` over `m(a: ZZ32, b: ZZ32)` or over `m(xs: ZZ32...)`, which the checker accepts and walk runs | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/one_library_tests/XXXOneLibraryVarargsOverridden.test` | climb batch 44b rung W | siblings: R-1086, R-1106, R-1230, R-1652. 'Can't compile an override of or by a varargs method yet, ...' (`CodeGen.checkOverrideCompilable`). A varargs parameter is one JVM parameter that holds the array of its arguments, which the override's bridge handed on as it is: at 04d3f8648b the first ran with the array in place of the value, silently, the second stopped the compile, 'Index 1 out of bounds for length 1', and the third died, 'IncompatibleClassChangeError'. A bridge must take the array apart into a tuple of its length, or make one. The same varargs parameter on both sides compiles. |
+
+### Row 1230
+
+note added
+
+| 1230 | the code generator refuses an override of or by a method with static parameters of its own, as `override f[\U\](x: U)` over `f(x: ZZ32)`, which walk runs | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Method Declarations" | `ProjectFortress/compiler_tests/XXXOverrideGenericMethodCompiled.test` | climb batch 35 rung O | siblings: R-650. `checkOverrideCompilable` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:1204-1213` at c5c2bd6d7a) stops: 'Can't compile an override of or by a method with static parameters of its own yet.' A generic method compiles to a closure finder that a bridge does not reach. Walk runs it (`tests/disp1.fss`). |
