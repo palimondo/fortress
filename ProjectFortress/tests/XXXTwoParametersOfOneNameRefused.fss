@@ -1,0 +1,9 @@
+(* Two parameters of one name in one declaration are refused, as no parameter shadows another (declarations.tex, section "Reach and Scope of Declarations"). *)
+component XXXTwoParametersOfOneNameRefused
+export Executable
+
+second(x: ZZ32, x: ZZ32): ZZ32 = x
+
+run(): () = println("two parameters of one name accepted: " second(1, 2))
+
+end

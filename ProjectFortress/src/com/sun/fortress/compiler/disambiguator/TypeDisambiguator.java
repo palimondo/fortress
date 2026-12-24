@@ -98,17 +98,19 @@ public class TypeDisambiguator extends NodeUpdateVisitor {
     /**
      * Refuses each of the given names of one declaration's static parameters, its
      * where clause's variables or its where clause's type aliases, that a
-     * declaration of overlapping reach declares in the type namespace: one that
-     * reaches the unit (declareTypes), or a static parameter or a where clause's
-     * variable or alias around the declaration.  Two declarations of one name in
-     * one namespace whose reaches overlap are a static error unless one shadows
-     * the other, and no type declaration shadows another (declarations.tex,
-     * "Reach and Scope of Declarations"); every static-variable declaration
-     * declares its name in the type namespace (ibid., "Namespaces").
+     * declaration of overlapping reach declares in the type namespace: an earlier
+     * one of the names, one that reaches the unit (declareTypes), or a static
+     * parameter or a where clause's variable or alias around the declaration.
+     * Two declarations of one name in one namespace whose reaches overlap are a
+     * static error unless one shadows the other, and no type declaration shadows
+     * another (declarations.tex, "Reach and Scope of Declarations"); every
+     * static-variable declaration declares its name in the type namespace (ibid.,
+     * "Namespaces").
      */
     private void refuseDeclaredInReach(List<? extends IdOrOp> names) {
+        Set<String> earlier = new HashSet<String>();
         for (IdOrOp name : names)
-            if (_declared.containsKey(name.getText()) || _env.hasTypeParam(name).isSome()
+            if (!earlier.add(name.getText()) || _declared.containsKey(name.getText()) || _env.hasTypeParam(name).isSome()
                 || (name instanceof Id && _env.typeConsIndex((Id) name) != null))
                 refuseDeclared(name);
     }
