@@ -103,7 +103,7 @@ One thing is neither a filter nor a view of the conversation, and is stored all 
 
 **A fifth, on trial: `entries`,** the places at which a message names an entry of the record (`entries.py`):
 
-    {"id": "cf6cf1cc-2d9d", "at": [1026, 1033], "entry": "R-64", "form": "row"}
+    {"id": "1c75d639-78b9", "at": [1026, 1033], "entry": "R-64", "form": "row"}
 
 - `at` counts characters in the text of the message that `id` names, as `rows.py` gives it. `entry` has today's form. `form` stands only where the message has another: row, gap, item, loose ("P86"), title, short ("7b"), range (an entry between two ends).
 - The rows of the older talk are read by `citations.py`, and doubted by the rules of `rewrite-row-citations.py`, the scripts that turned the repository's "row 307" into R-307 on 2026-12-02. Two doubts are the talk's own. Until 2026-09-15 the runs and the APL side quest numbered gaps in lists of their own, and got new numbers in the ledger. And two tables of up to 48 rows were discussed by row number, in September and on 30 November. A low number is unsure unless the ledger is named with it.

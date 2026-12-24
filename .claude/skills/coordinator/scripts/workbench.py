@@ -41,8 +41,8 @@ post-mortem or one question. It joins the conversation and the lenses, and store
                                              words do not tell. First stands where the entry went, and the calls that give its
                                              text of now, of then, and its history. R-30+ takes in what it was split into or
                                              merged with. A span can follow, then --short: a line for each place, with the
-                                             words around it. --points FOLDER tells in which point of a model's reading each
-                                             stands; FOLDER is a lens of points, such as annotations-NAME
+                                             words around it. Where readers have marked the talk (the lens "annotations"),
+                                             each place says in which point it stands; --points takes another lens of theirs
   workbench.py --file-at explorations/coordinator/PLAN.md 2026-12-22T08:01        a file as main held it then
   workbench.py --raw 16e74bff --next 2       the raw record of an ID, and the two after it, in --limit characters (20000)
 
@@ -515,7 +515,8 @@ def show_commit(what, base=None):
 
 def places(found, asked, base=None, points=None):
     """{the ID of a message: its places that name one of these entries, or this commit}, from the lens "entries", and made on
-    the spot where the lens lacks a part or is behind. points: the folder of a lens of points, to say in which each stands."""
+    the spot where the lens lacks a part or is behind. Where readers have marked the talk, each says in which points it stands;
+    points: their lens, if not "annotations", or its folder."""
     out, here = {}, os.path.join(BACKUP, 'workbench') if base is None else base
     commit = git('rev-parse', '--verify', '--quiet', asked[0] + '^{commit}').stdout.decode().strip() if re.fullmatch(r'[0-9a-f]{7,40}', asked[0]) else None
     want = {x.casefold() for x in asked}
@@ -531,8 +532,8 @@ def places(found, asked, base=None, points=None):
                 out.setdefault(r['id'], []).extend(dict(at=[m.start(), m.end()], entry=r['hash']) for m in re.finditer(r['hash'] + r'(?![0-9a-f])', text[r['id']]))
             elif not commit and want & {x.casefold() for x in [r['entry'], *r.get('or', ())]}:
                 out.setdefault(r['id'], []).append(r)
-        if points:
-            add_points(out, points if '/' in points else '%s/%s' % (here, points), part, base)
+        if points or os.path.isdir(here + '/annotations'):
+            add_points(out, '%s/%s' % (here, points or 'annotations') if '/' not in (points or '') else points, part, base)
     return out
 
 

@@ -28,13 +28,12 @@ import re
 import conversation
 import lenses
 from conversation import CLEAR, iso, read, seconds
-from lenses import MARKS, OPEN, QUIET, SCRIPTS, STAMP, chronology, is_permanent, lens_file, transcripts
+from lenses import MARKS, OPEN, PERMANENT, QUIET, SCRIPTS, STAMP, chronology, is_permanent, lens_file, transcripts
 from rows import short_id
 
 RUN_UP = 100        # records that have an ID
 WAIT = 43200        # seconds that a message can have waited (conversation.Filter.sent)
 UUID = re.compile(rb'"uuid":"([0-9a-f-]{36})"')
-PERMANENT = '# Beside the transcripts, only the lenses named here are kept. Any other is on trial, on this machine only.\n/*\n!/.gitignore\n' + ''.join('!/%s/\n' % x for x in SCRIPTS if x not in lenses.ON_TRIAL)
 QUEUE, HUMAN, SDK = b'"type":"queue-operation"', b'"kind":"human"', b'"promptSource":"sdk"'
 named = lambda uuid: b'"uuid":"%s' % uuid.encode()
 
