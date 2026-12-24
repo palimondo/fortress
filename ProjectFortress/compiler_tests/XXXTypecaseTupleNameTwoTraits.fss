@@ -1,4 +1,4 @@
-(* A typecase clause's name bound at a tuple type can be taken apart where an element has two traits, the clause's and one beside it, since its static type is the intersection of the two (typecase.tex, section "Typecase Expressions"). *)
+(* A typecase clause's name bound at a tuple type can be taken apart where an element has two traits, the clause's and one beside it, or one trait that lies below the clause's type, since its static type is the intersection of the two (typecase.tex, section "Typecase Expressions"). *)
 component XXXTypecaseTupleNameTwoTraits
 export Executable
 
@@ -37,9 +37,26 @@ overUnion(b: Boolean): String =
     else => "else"
   end
 
+object Tall extends Solid
+  size(): ZZ32 = 3
+end
+object Flat extends Solid
+  size(): ZZ32 = 4
+end
+
+aboveShared(b: Boolean): String =
+  typecase (if b then Tall else Flat end, 5) of
+    q: (Object, ZZ32) => do
+      (s, n) = q
+      "" || s.size() || n
+    end
+    else => "else"
+  end
+
 run(): () = do
   assert(besideSelector(Ball), "ball23", "an element at a trait beside the selector's")
   assert(overUnion(true) || overUnion(false), "cube13ball23", "an element over a conditional of two objects that share a second trait")
+  assert(aboveShared(true) || aboveShared(false), "3545", "an element at a type above the trait that a conditional's objects share")
   println("PASS")
 end
 

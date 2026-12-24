@@ -1,0 +1,3 @@
+tests=XXXNumeralJoinAtOverloadedFunction
+compile
+compile_err_WImatches=(?s).*XXXNumeralJoinAtOverloadedFunction\\.fss:13:[0-9:-]* Ambiguous call to function one: .*XXXNumeralJoinAtOverloadedFunction\\.fss:14:[0-9:-]* Ambiguous call to function ofPair: .*File XXXNumeralJoinAtOverloadedFunction\\.fss has 2 errors\\..*

@@ -4,6 +4,17 @@ export Executable
 
 object Odd extends UncheckedException end
 
+trait Shape
+  name(): String
+end
+object Sq extends Shape
+  name(): String = "sq"
+end
+object Ci extends Shape
+  name(): String = "ci"
+end
+nameOf(s: Shape): String = s.name()
+
 tn(x: ZZ32): String = "ZZ32 " || x
 tn(x: ZZ64): String = "ZZ64 " || x
 tn(x: ZZ): String = "ZZ " || x
@@ -69,6 +80,21 @@ besideNumber(k: ZZ32, r: RR64): String = do
     a || " " || tn(b)
   end
 
+besideConditional(k: ZZ32): String = do
+    (s, n) = if k < 3 then (if k = 1 then Sq else Ci end, 1) else (if k = 3 then Sq else Ci end, 3000000000) end
+    nameOf(s) || " " || tn(n)
+  end
+
+besideMixed(k: ZZ32): String = do
+    (v, n) = if k < 3 then (if k = 1 then "x" else 1 end, 2) else (if k = 3 then "y" else 3 end, 3000000000) end
+    t = typecase v of
+        s: String => s
+        i: ZZ32 => tn(i)
+        else => "else"
+      end
+    t || " " || tn(n)
+  end
+
 besideThrow(k: ZZ32): String = do
     (a, b) = if k = 1 then (1, 2) elif k = 2 then (3000000000, 4) else throw Odd end
     tn(a) || " " || tn(b)
@@ -102,6 +128,10 @@ run(): () = do
     assert(besideCall(2, n), "ZZ64 7 ZZ32 2", "a pair with a numeral beside a call's pair")
     assert(besideNumber(1, 0.5), "one RR64 0.5", "a value beside a numeral of another default")
     assert(besideNumber(2, 0.5), "two RR64 0.0", "a numeral beside a value of another type")
+    assert(besideConditional(1), "sq ZZ64 1", "numerals beside conditionals of two objects")
+    assert(besideConditional(4), "ci ZZ64 3000000000", "the second branch of it")
+    assert(besideMixed(1), "x ZZ64 2", "numerals beside conditionals of a string and a numeral")
+    assert(besideMixed(4), "ZZ32 3 ZZ64 3000000000", "the second branch of it")
     assert(besideThrow(1), "ZZ64 1 ZZ32 2", "two pairs beside a throw")
     assert(declared(1), "ZZ64 1 ZZ32 2", "names of declared types")
     println("PASS")
