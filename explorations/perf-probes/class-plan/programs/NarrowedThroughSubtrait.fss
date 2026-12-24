@@ -1,0 +1,50 @@
+(* Dotted and functional methods whose parameter and whose result a subtrait narrows, on objects that list the subtrait first and second, called through the top trait: each call runs the most specific declaration for its argument. *)
+component NarrowedThroughSubtrait
+export Executable
+
+trait Shape end
+trait Round extends Shape end
+object Circle extends Round end
+object Square extends Shape end
+
+trait T
+    m(a: Shape): Object = "T.m"
+    opr OTIMES(self, a: Shape): Object = "T.x"
+end
+trait U extends T
+    m(a: Round): String = "U.m"
+    opr OTIMES(self, a: Round): String = "U.x"
+end
+trait W extends T
+    m(a: Shape): String = "W.m"
+    opr OTIMES(self, a: Shape): String = "W.x"
+end
+trait Other end
+trait X extends { Other, U }
+    m(a: Circle): String = "X.m"
+    opr OTIMES(self, a: Circle): String = "X.x"
+end
+
+object O1 extends { Other, U } end
+object O2 extends X end
+object O3 extends { Other, X } end
+object O4 extends { Other, W }
+    m(a: Circle): String = "O4.m"
+    opr OTIMES(self, a: Circle): String = "O4.x"
+end
+
+call(t: T, s: Shape): String = t.m(s).asString || " " || (t OTIMES s).asString
+
+run(): () = do
+    assert(call(O1, Circle), "U.m U.x", "O1 at Circle")
+    assert(call(O1, Square), "T.m T.x", "O1 at Square")
+    assert(call(O2, Circle), "X.m X.x", "O2 at Circle")
+    assert(call(O2, Square), "T.m T.x", "O2 at Square")
+    assert(call(O3, Circle), "X.m X.x", "O3 at Circle")
+    assert(call(O3, Square), "T.m T.x", "O3 at Square")
+    assert(call(O4, Circle), "O4.m O4.x", "O4 at Circle")
+    assert(call(O4, Square), "W.m W.x", "O4 at Square")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,3 @@
+# The differences that are known to be today's: a row of the gap ledger or another word, a tab, and a pattern (Python's) that is found in the difference's
+# line, "KIND class side slot", as differences.py prints it. The first pattern that is found counts.
+dead	^UNPLANNED-(OWN|DISPATCH|FINDER) 
