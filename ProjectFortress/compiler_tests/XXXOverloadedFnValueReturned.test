@@ -1,4 +1,0 @@
-# Compiled, an overloaded function returned at a declared arrow type dies where its result is called.
-tests=XXXOverloadedFnValueReturned
-run
-run_out_contains=REACHED

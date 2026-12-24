@@ -1,0 +1,42 @@
+(* A function's result whose type is a strict subtype of the declared arrow or tuple type is a value of the declared type, compiled: the caller applies the function, and takes the tuple apart (types-vals-vars.tex, sections "Arrow Types" and "Tuple Types"). *)
+component ResultAtSubtypeArrowReturned
+export Executable
+
+trait Shape
+  nm(): String
+end
+object Sq extends Shape
+  nm(): String = "sq"
+end
+
+wide(x: Any): ZZ32 = 8
+own(x: ZZ32): ZZ32 = 9
+narrow(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+chosen(b: Boolean, f: Any -> ZZ32, h: ZZ32 -> ZZ32): ZZ32 -> ZZ32 = if b then f else h end
+shapes(p: (Sq, ZZ32)): (Shape, ZZ32) = p
+
+object Held(f: Any -> ZZ32, p: (Sq, ZZ32))
+  function(): ZZ32 -> ZZ32 = f
+  pair(): (Shape, ZZ32) = p
+end
+
+run(): () = do
+  println("REACHED")
+  assert((narrow(wide))(1), 8, "a function returned at an arrow type above its own")
+  assert((chosen(true, wide, own))(1), 8, "a branch at an arrow type below the other's")
+  assert((chosen(false, wide, own))(1), 9, "the other branch")
+  (s, n) = shapes((Sq, 1))
+  assert(s.nm(), "sq", "a tuple returned at a tuple type above its own")
+  held = Held(wide, (Sq, 2))
+  assert((held.function())(1), 8, "a method's function")
+  (t, m) = held.pair()
+  assert(t.nm(), "sq", "a method's tuple")
+  local(f: Any -> ZZ32): ZZ32 -> ZZ32 = f
+  assert((local(wide))(1), 8, "a local function's function")
+  c = fn (p: (Sq, ZZ32)): (Shape, ZZ32) => p
+  (u, k) = c(Sq, 3)
+  assert(u.nm(), "sq", "a function expression's tuple")
+  println("PASS")
+end
+
+end

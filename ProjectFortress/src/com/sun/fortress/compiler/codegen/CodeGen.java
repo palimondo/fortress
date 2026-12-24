@@ -2763,6 +2763,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
      * each type above it.
      */
     private void castFor(Expr expr, Type taken) {
+        if (NodeUtil.isVoidType(taken)) return;
         if (taken instanceof ArrowType || taken instanceof TupleType)
             conditionallyCastParameter(expr, taken);
         else
@@ -4397,8 +4398,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         List<VarCodeGen> paramsGen = addParams(params, selfIndex);
         // Compile the body in the parameter environment
 
-        body.accept(this);
-        castToTypeBelow(body, declaredResult);
+        evalFor(body, declaredResult);
         try {
             exitMethodScope(selfIndex, selfVar, paramsGen);
         } catch (Throwable t) {
@@ -5116,8 +5116,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         
         cg.addParams(params, Naming.NO_SELF);
         
-        body.accept(cg);
-        cg.castToTypeBelow(body, rt);
+        cg.evalFor(body, rt);
 
         cg.methodReturnAndFinish();
         cg.cw.dumpClass(names.PCNOuter, names.xldata);
@@ -5262,8 +5261,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
         cg.mv.reserveSlot0();
         cg.addParams(params, Naming.NO_SELF);
 
-        body.accept(cg);
-        cg.castToTypeBelow(body, rt);
+        cg.evalFor(body, rt);
 
         cg.methodReturnAndFinish();
         cg.cw.dumpClass(names.PCNOuter, names.xldata);
