@@ -1,4 +1,4 @@
-<!-- What the workbench for process engineering has to do: the curator's requirements, written from their own messages of 2026-12-24, 06:43 to 13:31 UTC, in plain words to be read or listened to. First the whole in three stages, word for word as it was settled, then the ideas behind it as the coordinator reads them, then the requirements under the stage where they belong, then what holds for all stages, what stands today, and what is not decided. "You" is the curator. This text overrules evidence/requirements-list.md, the older numbered list for the builders. The earlier studies are in STUDIES.md. -->
+<!-- What the workbench for process engineering has to do: the curator's requirements, written from their own messages of 2026-12-24, 06:43 to 14:06 UTC, in plain words to be read or listened to. First the whole in three stages, word for word as it was settled, then the ideas behind it as the coordinator reads them, then the requirements under the stage where they belong, then what holds for all stages, what stands today, and what is not decided. "You" is the curator. This text overrules evidence/requirements-list.md, the older numbered list for the builders. The earlier studies are in STUDIES.md. -->
 
 # The workbench: requirements
 
@@ -55,17 +55,17 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 
 **14. A lens is a folder of its own beside the conversation, never in it.** In every folder, the same part has the same file name. The lines are tied to the conversation by the IDs.
 
-**15. A lens says what it is built on,** in its first line: which lenses, in which state, and by which script or model it was made. So one knows when it must be made again.
+**15. A lens says what it is built on,** in its first line: which lenses, in which state, and by which script or model it was made. So one knows when it must be made again. While a part still grows, the line says so, and the state is written down when the part ends.
 
 **16. A study adds a folder and changes none.** It takes the lenses that it needs, and the next study can build on its own. This is what makes the workbench a base.
 
 **17. A new lens is on trial.** It lies on this machine only, and the backup ignores it. If it proves useful, one line in a list makes it permanent, and from then on it is backed up with the transcripts.
 
-**18. The link from files to contexts is a lens.** It goes through the commands in the full transcript and picks out only the moments when the text of a file came into the context: which file, in which version, which lines, and how it came. It works from a moment to all that was in hand, and from a file to every context that held it. Where a program opened files by itself, no command shows them. Then the line says only that a program ran, and the description of the call says what it was for.
+**18. The link from files to contexts is a lens.** It goes through the commands in the full transcript and picks out only the moments when the text of a file came into the context: which file, in which version, which lines, and how it came. It works from a moment to all that was in hand, and from a file to every context that held it. Where a program opened files by itself, no command shows them, and the lens has no line. The call and its description stand in the conversation. What the conversation tells already, such as the time of a call, the lens does not say again.
 
 **19. The commits that we name are a lens.** You and the coordinator name the commits that matter: those of a landed branch, and in the archaeology those of the original team. A script takes them out of the messages, checks each against git and keeps its full ID. So the talk has references to snapshots of the repository, and from a commit one finds the talk about it.
 
-**20. Which run was which batch, and what each worker spent, are lenses too.** All spending is counted, also what the workers of workers spend.
+**20. Which run was which batch, and what each worker spent, are lenses too.** All spending is counted, also what the workers of workers spend. A worker gets its line when it ends, and one more each time that it was sent on and ended again.
 
 **21. Episodes.** Inside a part, the talk is split where the work changes. A few lines say what was wanted, what was done, what came out and what stayed open.
 
@@ -77,7 +77,7 @@ This is how the coordinator reads your words. Correct it where it is wrong.
 
 ## Stage three: the outputs
 
-**24. A tool prints just the conversation,** to read or to listen to, whole or for a stretch of time, with the work between or without it. A page of each part lies ready for the phone.
+**24. A tool prints just the conversation,** to read or to listen to, whole or for a stretch of time, with the work between or without it. It also makes a page of a part, to read on the phone, when you ask for one. Pages are not stored.
 
 **25. A tool lists the parts in their order:** when each began and ended, how it opened, and how full the context was before.
 
@@ -124,14 +124,14 @@ About 40 earlier studies are the cases that the design is judged by. Two are wai
 
 **40. It is kept beside the transcripts,** on the branch of the backup and not on `main`, and public as they are: the conversation, and the lenses that are permanent. A script could make them again, but a search is faster, and a new container has them at once.
 
-**41. The conversation grows with each turn.** The hook that backs up the transcripts then also adds the last turn to the conversation, and makes the permanent lenses of a script. A lens that a model makes is never made in the hook. If this step fails, the backup of the transcripts does not notice.
+**41. The conversation grows with each turn.** The hook that backs up the transcripts then also adds the last turn to the conversation and to the permanent lenses of a script. It writes no file again. It looks at what was written last, finds that place in the transcript, and appends what came since. Only if a line that stands there is no longer right does it make that one part anew, and it says so. A lens that a model makes is never made in the hook. If this step fails, the backup of the transcripts does not notice.
 
 **42. No route is closed.** It is files now, and a database can be filled from them. A second session writes to a branch of its own, and the two can be searched together or apart. Files for the workers' own talk come later.
 
 ## What stands today
 
-- **Built and tested:** the filter with all its points, the way that lenses are stored, put on trial and checked, the four lenses of a script (files, commits, runs, workers), and the outputs from 24 to 27, with the shares for readers.
-- **Ready, but switched off:** the step in the hook. It has been broken on purpose, and the backup went on. It is switched on once the scripts stand on `main`.
+- **Built and tested:** the filter with all its points, the way that lenses are stored, put on trial and checked, the four lenses of a script (files, commits, runs, workers), the step that appends each turn, and the outputs from 24 to 27, with the shares for readers.
+- **Switched on:** the step in the hook. It has been broken on purpose, and the backup went on.
 - **In part:** from a moment, the tool says how near a piece of knowledge was. When it was found, and when it got its line in the index, one still looks up in git.
 - **Not built:** the episodes, the topic map and the memory, the way back into the context, and all that is for you while we talk.
 - **Tried:** the pilots of two studies have run on it (`failures/PILOT.md`, `understudy/PILOT.md`). No whole study has.

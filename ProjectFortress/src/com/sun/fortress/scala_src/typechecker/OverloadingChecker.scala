@@ -26,6 +26,7 @@ import com.sun.fortress.compiler.index.ApiIndex
 import com.sun.fortress.compiler.index.CompilationUnitIndex
 import com.sun.fortress.compiler.index.ComponentIndex
 import com.sun.fortress.compiler.index.ObjectTraitIndex
+import com.sun.fortress.compiler.index.ParametricOperator
 import com.sun.fortress.compiler.index.ProperTraitIndex
 import com.sun.fortress.compiler.index.TraitIndex
 import com.sun.fortress.compiler.index.TypeConsIndex
@@ -785,12 +786,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
             (p.getName.getText, op.getText, !around(op.getText)) }
     }
 
-    /* Whether f is an operator method whose name is an opr parameter of its trait or object. */
-    private def isOprParameterMethod(f: JavaFunctional): Boolean = f match {
-      case m: JavaFunctionalMethod => oprParameterTexts(m.traitStaticParameters).contains(m.name.getText)
-      case _ => false
-    }
-
     /* The methods that the trait or object ti declares or inherits, as gatherMethods reads them
      * with ti's static parameters bound. ti is named as the unit's trait table finds it: by its
      * own name where the unit declares it, else by its name qualified with the api that declares
@@ -819,9 +814,9 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def checkOprParameterMethods(kindAndName: String): Unit = {
       val declared = toSet(compilation_unit.functions.firstSet).toList.flatMap(n =>
         toSet(compilation_unit.functions.matchFirst(n)).toList.map(_.asInstanceOf[JavaFunctional]))
-      val oprMethods = declared.filter(isOprParameterMethod).map(_.asInstanceOf[JavaFunctionalMethod])
+      val oprMethods = declared.collect { case m: ParametricOperator => m }
       if (oprMethods.isEmpty) return
-      lazy val unitOperators = declared.filter(f => f.name.isInstanceOf[Op] && !isOprParameterMethod(f))
+      lazy val unitOperators = declared.filter(f => f.name.isInstanceOf[Op] && !f.isInstanceOf[ParametricOperator])
                                        .map(_.name.getText).distinct.sorted
       def key(f: JavaFunctional) = f.name.getText + " " + f.getSpan
       def lifted(p: StaticParam) = p match {
@@ -862,7 +857,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
         for ((instance, names) <- readings ; n <- names) {
           val op = NF.makeOp(m.name.asInstanceOf[Op], n)
           val others = getFunctionsFromCompilationUnit(compilation_unit, op).filter(_._3.forall(g =>
-                         !isOprParameterMethod(g) && !own(key(g))))
+                         !g.isInstanceOf[ParametricOperator] && !own(key(g))))
           if (!others.isEmpty) {
             val before = errors
             checkFunctionOverloading(kindAndName, op, others, globalOracle)
@@ -1097,7 +1092,7 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def duplicateError(name: IdOrOpOrAnonymousName, at: ArrowType, sp: Option[Int],
                                at2: ArrowType, sp2: Option[Int], isMethod: Boolean): Unit = {
       // the domain of the pair's declaration written first, whatever the order of the set
-      val (shown, shownSp) = if (writtenBefore(at2, at)) (at2, sp2) else (at, sp)
+      val (shown, shownSp) = if (Span.comparePlaces(NU.getSpan(at2), NU.getSpan(at)) < 0) (at2, sp2) else (at, sp)
       error(mergeSpan(at, at2),
             "There are multiple declarations of " +
             name + " with the same parameter type: " + (shownSp match {
@@ -1536,15 +1531,6 @@ class OverloadingChecker(compilation_unit: CompilationUnitIndex,
     private def mergeSpan(first: ArrowType, second: ArrowType): Span = mergeSpan(NU.getSpan(first), NU.getSpan(second))
 
     private def mergeSpan(first: Span, second: Span): Span = new MultiSpan(first, second)
-
-    // whether a's declaration is written before b's: by file, then line, then column
-    private def writtenBefore(a: ArrowType, b: ArrowType): Boolean = {
-      val (x, y) = (NU.getSpan(a).getBegin(), NU.getSpan(b).getBegin())
-      val (fx, fy) = (String.valueOf(x.getFileName()), String.valueOf(y.getFileName()))
-      if (fx != fy) fx < fy
-      else if (x.getLine() != y.getLine()) x.getLine() < y.getLine()
-      else x.column() < y.column()
-    }
 
     /* Returns the type of the given list of parameters. */
     private def paramsToType(params: JavaList[Param], span: Span): Type =

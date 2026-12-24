@@ -1,0 +1,4 @@
+# The compiled checker finds no size for n, though it finds one where the parameter's type is U itself; the expected failure turns red when it does.
+tests=XXXSizeFixedThroughBound
+compile
+compile_err_contains=Could not check call to function sizeOf

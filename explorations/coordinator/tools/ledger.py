@@ -212,6 +212,7 @@ FROZEN = 'Specification-1.0-frozen/'
 PLACEHOLDERS = ('?', '#', 'N', '')
 TEST_FOLDERS_EXTRA = ('shelltests', 'compiler_regressions', 'long_term_not_working', 'not_passing_yet', 'test_library')
 TOOLS_REL = 'explorations/coordinator/tools'    # a tool's own test may close a row of the tools
+UNIT_TESTS_REL = 'ProjectFortress/src'
 FACTS_REL = 'explorations/coordinator/FACTS.md'
 POSITIONS_REL = 'explorations/coordinator/POSITIONS.md'
 SPEC_REL = 'Specification/'
@@ -558,7 +559,8 @@ class Linter:
                           'the test name %s is ambiguous: %s' % (name, ', '.join(hits)))
 
     def close_test(self, name):
-        """The reproducer of a close: a test under the test folders, a file under the tools' folder (a tool's own test), or None for none."""
+        """The reproducer of a close: a test under the test folders, a file under the tools' folder (a tool's own test), a unit-test
+        class, by its path or its name (NeighbourCompilesJUTest), or None for none."""
         name = name.strip('`')
         if name == 'none':
             return None
@@ -566,10 +568,20 @@ class Linter:
             if os.path.isfile(os.path.join(self.root, name)):
                 return name
             raise LedgerError('%s is no file' % name)
+        unit = os.path.basename(name)
+        unit = unit[:-len('.java')] if unit.endswith('.java') else unit
+        if unit.endswith('JUTest'):
+            hits = sorted(os.path.relpath(os.path.join(d, unit + '.java'), self.root)
+                          for d, _, files in os.walk(os.path.join(self.root, UNIT_TESTS_REL)) if unit + '.java' in files)
+            hits = [h for h in hits if '/' not in name or h == name]
+            if len(hits) == 1:
+                return hits[0]
+            raise LedgerError('%s names %s under %s' % (name, 'more than one unit-test class' if hits else 'no unit-test class', UNIT_TESTS_REL))
         try:
             return self.test_path(name)
         except LedgerError as e:
-            raise LedgerError('%s; a close also takes a file under %s/ (a tool\'s own test), or none with --note giving the reason' % (e, TOOLS_REL))
+            raise LedgerError('%s; a close also takes a unit-test class, whose name ends in JUTest, a file under %s/ (a tool\'s own test), '
+                              'or none with --note giving the reason' % (e, TOOLS_REL))
 
     def tex_headings(self, path):
         if path not in self._tex:
@@ -1343,7 +1355,8 @@ def under_tests(path):
 def xxx_gone(p, led, base, head):
     """Each XXX test that BASE..HEAD deletes or renames to another name, with the open rows that still name it."""
     out = []
-    stems = {os.path.basename(t).split('.')[0] for t in git(p.root, 'ls-tree', '-r', '--name-only', head).stdout.split('\n') if t}
+    names = {os.path.basename(t) for t in git(p.root, 'ls-tree', '-r', '--name-only', head).stdout.split('\n') if t}
+    stems = {n.split('.')[0] for n in names}
     diff = git(p.root, 'diff', '--name-status', '-M', base, head).stdout
     for ln in diff.split('\n'):
         parts = ln.split('\t')
@@ -1358,8 +1371,10 @@ def xxx_gone(p, led, base, head):
         if 'XXX' not in name or not under_tests(old) or (new and os.path.basename(new).split('.')[0] == stem):
             continue
         # the stem names the test unless a file of that stem is still in the tree; then only the file's own name does
-        named = re.compile(r'(?<!\w)%s(?!\w)' % re.escape(name if stem in stems else stem))
-        rows = [r for r in led.rows if r.status_word not in CLOSED and named.search(r.line)]
+        # a name written with folders names only the file at that path; alone, it names any test of the name, one still in the tree too
+        named = re.compile(r'(?<![\w./-])((?:[\w.-]+/)*)%s(?!\w)' % re.escape(name if stem in stems else stem))
+        gone = lambda m: old.startswith(m.group(1), old.rfind('/') + 1 - len(m.group(1))) if m.group(1) else name not in names
+        rows = [r for r in led.rows if r.status_word not in CLOSED and any(gone(m) for m in named.finditer(r.line))]
         if rows:
             out.append(('xxx-gone', '%s, %s: %s' % (old, 'renamed %s' % new if new else 'deleted',
                                                    ', '.join('row %d (%s)' % (r.num, r.status_word) for r in rows))))

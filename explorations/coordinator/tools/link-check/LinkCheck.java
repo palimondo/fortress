@@ -7,7 +7,10 @@ import java.util.zip.*;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import org.objectweb.asm.tree.analysis.*;
+import com.sun.fortress.runtimeSystem.CompiledName;
+import com.sun.fortress.runtimeSystem.CompiledName.Kind;
 import com.sun.fortress.runtimeSystem.Flatten;
+import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.Naming;
 
 /**
@@ -42,14 +45,15 @@ public class LinkCheck implements Opcodes {
     static final List<C> toCheck = new ArrayList<>();
     static final Set<String> notInJdk = new HashSet<>();
 
-    static final char LEFT = Naming.LEFT_OXFORD_CHAR, RIGHT = Naming.RIGHT_OXFORD_CHAR;                   // around static arguments
-    static final char OPR_LEFT = Naming.LEFT_HEAVY_ANGLE_CHAR, OPR_RIGHT = Naming.RIGHT_HEAVY_ANGLE_CHAR; // around operators, in a descriptor's name
+    static final Map<String, CompiledName> names = new HashMap<>();
+    /** The class file's name n, taken apart. */
+    static CompiledName read(String n) { return names.computeIfAbsent(n, CompiledName::ofClass); }
 
     static void add(byte[] bytes, String file, boolean check) {
         ClassReader r = new ClassReader(bytes);
         C c = new C();
         c.name = r.getClassName(); c.sup = r.getSuperName(); c.itf = r.getInterfaces(); c.acc = r.getAccess();
-        boolean template = file.contains("" + LEFT + RIGHT) || file.contains("" + OPR_LEFT + OPR_RIGHT);
+        boolean template = read(file).hasBrackets() && read(file).arguments().isEmpty();
         if (classes.containsKey(template ? file : c.name)) return;
         List<String> twice = new ArrayList<>();
         r.accept(new ClassVisitor(ASM9) {
@@ -64,7 +68,8 @@ public class LinkCheck implements Opcodes {
         }, ClassReader.SKIP_CODE);
         if (template) {
             classes.put(file, c);
-            c.params = new HashSet<>(arguments(c.name));
+            c.params = new HashSet<>();
+            for (String p : read(c.name).argumentTexts()) c.params.add(Naming.mangleFortressIdentifier(p));
         }
         classes.putIfAbsent(c.name, c);
         if (!check) return;
@@ -76,7 +81,7 @@ public class LinkCheck implements Opcodes {
     /** The class of that name, or null. */
     static C get(String n) {
         C c = classes.get(n);
-        if (c != null || n.indexOf(LEFT) >= 0 || notInJdk.contains(n)) return c;
+        if (c != null || notInJdk.contains(n) || read(n).hasBrackets()) return c;
         try (InputStream in = ClassLoader.getPlatformClassLoader().getResourceAsStream(n + ".class")) {
             if (in != null) { add(in.readAllBytes(), n, false); return classes.get(n); }
         } catch (IOException e) { throw new UncheckedIOException(e); }
@@ -84,46 +89,20 @@ public class LinkCheck implements Opcodes {
         return null;
     }
 
-    /** What stands between the first brackets of a name, X⟦A,B⟧..., or ❮ ❯ where it has no ⟦ ⟧. */
-    static List<String> arguments(String n) {
-        List<String> out = new ArrayList<>();
-        boolean opr = n.indexOf(LEFT) < 0;
-        char open = opr ? OPR_LEFT : LEFT, close = opr ? OPR_RIGHT : RIGHT;
-        int left = n.indexOf(open), depth = 0, start = left + 1;
-        for (int i = left; i >= 0 && i < n.length(); i++) {
-            char ch = n.charAt(i);
-            if (ch == open) depth++;
-            if (ch == close && --depth == 0) { if (i > start) out.add(n.substring(start, i)); break; }
-            if (ch == ',' && depth == 1) { out.add(n.substring(start, i)); start = i + 1; }
-        }
-        return out;
-    }
-
     static final Map<String, Optional<String>> templateFiles = new HashMap<>();
     /**
      * The name of the file of the template from which the class loader makes the class n, or null where n has no static
-     * arguments: what genericTemplateName and functionTemplateName of InstantiatingClassloader answer.
+     * arguments.
      */
     static String templateFile(String n) {
-        return templateFiles.computeIfAbsent(n, k -> {
-            String d = Naming.demangleFortressIdentifier(k);
-            boolean opr = d.indexOf(LEFT) < 0;
-            int left = d.indexOf(opr ? OPR_LEFT : LEFT);
-            int right = d.contains(Naming.GEAR) ? d.indexOf(Naming.ENVELOPE) - 1 : d.lastIndexOf(opr ? OPR_RIGHT : RIGHT);
-            if (left < 0 || right < left) return Optional.empty();
-            return Optional.of(Naming.mangleFortressIdentifier(d.substring(0, left + 1) + d.substring(right)));
-        }).orElse(null);
+        return templateFiles.computeIfAbsent(n, k -> read(k).hasBrackets() ? Optional.of(InstantiatingClassloader.templateName(read(k))) : Optional.empty()).orElse(null);
     }
 
-    static final Set<String> WRITTEN_BY_THE_LOADER = Set.of("Arrow", "AbstractArrow", "WrappedArrow", "Tuple", "ConcreteTuple", "AnyTuple", "AnyConcreteTuple", "Union");
+    static final Set<Kind> WRITTEN_BY_THE_LOADER = EnumSet.of(Kind.CLOSURE, Kind.ARROW, Kind.ABSTRACT_ARROW, Kind.WRAPPED_ARROW, Kind.ARROW_DESCRIPTOR,
+        Kind.TUPLE, Kind.CONCRETE_TUPLE, Kind.ANY_TUPLE, Kind.ANY_CONCRETE_TUPLE, Kind.TUPLE_DESCRIPTOR, Kind.UNION);
 
     /** Whether the class loader writes the class n from its name alone. */
-    static boolean writtenByTheLoader(String n) {
-        if (n.startsWith(Naming.TUPLE_RTTI_TAG) || n.startsWith(Naming.ARROW_RTTI_TAG)) return true;
-        if (n.contains(Naming.ENVELOPE) && !n.contains(Naming.GEAR)) return true;
-        String t = templateFile(n);
-        return t != null && t.indexOf(LEFT) > 0 && WRITTEN_BY_THE_LOADER.contains(Naming.demangleFortressIdentifier(t.substring(0, t.indexOf(LEFT))));
-    }
+    static boolean writtenByTheLoader(String n) { return WRITTEN_BY_THE_LOADER.contains(read(n).kind()); }
 
     // ---- What the JVM does with a name ------------------------------------------------------------------------
 
@@ -223,7 +202,7 @@ public class LinkCheck implements Opcodes {
 
     static final String LIBRARIES = "fortress/(FortressLibrary|FortressBuiltin|CompilerLibrary|CompilerBuiltin|AnyType)\\$";
 
-    /** A name without the escapes that the JVM's names need. */
+    /** A message without the escapes that the JVM's names need. */
     static String spelled(String n) {
         String escapes = "|,?%^_}{!-", signs = "/.;$<>][:\\";       // Naming.SF_ESCAPES and SF_TRANSLATES
         StringBuilder b = new StringBuilder();
@@ -238,10 +217,13 @@ public class LinkCheck implements Opcodes {
     }
 
     /** The name of a class or a member in Fortress's words. */
-    static String plain(String n) {
-        return spelled(n).replace(Naming.RT_VALUES_PKG + "F", "").replaceAll(LIBRARIES, "")
+    static String plain(String n) { return words(read(n).text()); }
+
+    /** The same, of a name in the class loader's spelling. */
+    static String words(String name) {
+        return name.replace(Naming.RT_VALUES_PKG + "F", "").replaceAll(LIBRARIES, "")
                 .replaceAll("[A-Za-z0-9/]+" + Naming.GEAR + "\\$([A-Za-z0-9]+\\$)?", "").replaceAll(Naming.ENVELOPE + "\\$.*", "")
-                .replace("" + LEFT, "[\\").replace("" + RIGHT, "\\]").replace(",", ", ");
+                .replace(Naming.LEFT_OXFORD, "[\\").replace(Naming.RIGHT_OXFORD, "\\]").replace(",", ", ");
     }
 
     static String plain(Type t) { return plain(t.getClassName().replace('.', '/')); }
@@ -255,13 +237,8 @@ public class LinkCheck implements Opcodes {
     /** A name in Fortress's words without its static arguments. */
     static String outline(String n) {
         StringBuilder b = new StringBuilder();
-        int depth = 0;
-        for (char ch : n.toCharArray()) {
-            if (ch == LEFT || ch == OPR_LEFT) depth++;
-            if (depth == 0) b.append(ch);
-            if (ch == RIGHT || ch == OPR_RIGHT) depth--;
-        }
-        return plain(b.toString());
+        for (CompiledName d = read(n); d != null; d = d.rest()) b.append(d.stem());
+        return words(b.toString());
     }
 
     // ---- One class --------------------------------------------------------------------------------------------
@@ -408,10 +385,8 @@ public class LinkCheck implements Opcodes {
 
     /** The class of the component to which the class n belongs. */
     static String component(String n) {
-        String d = Naming.demangleFortressIdentifier(n);
-        int end = d.length();
-        for (int i : new int[] { d.indexOf(LEFT), d.indexOf(OPR_LEFT), d.indexOf(Naming.GEAR) }) if (i > 0) end = Math.min(end, i);
-        d = d.substring(0, end);
+        String d = read(n).stem();
+        if (d.indexOf(Naming.GEAR) > 0) d = d.substring(0, d.indexOf(Naming.GEAR));
         int dollar = d.indexOf('$', d.lastIndexOf('/') + 1);
         return Naming.mangleFortressIdentifier(dollar > 0 ? d.substring(0, dollar) : d);
     }
@@ -496,8 +471,8 @@ public class LinkCheck implements Opcodes {
             int op = x.getOpcode();
             if (c.params != null && op == GETSTATIC && x.name.equals(Naming.RTTI_SINGLETON)) {
                 // In a template, the read of a type's descriptor stands for the call that the loader writes (MethodInstantiater.rttiReference).
-                String rtti = RIGHT + Naming.RTTI_CLASS_SUFFIX;
-                if (x.owner.endsWith(rtti)) { named(c, m.name, m.desc, x.owner.substring(0, x.owner.length() - rtti.length() + 1)); return; }
+                CompiledName o = read(x.owner);
+                if (o.hasBrackets() && !o.atOperators() && o.isDescriptorClass()) { named(c, m.name, m.desc, Naming.mangleFortressIdentifier(o.withoutRest().text())); return; }
                 if (get(x.owner) == null && c.params.contains(x.owner.substring(x.owner.lastIndexOf('$') + 1))) { numberAsObject.add(templateFile(c.name)); return; }
             }
             C o = named(c, m.name, m.desc, x.owner);
@@ -527,7 +502,7 @@ public class LinkCheck implements Opcodes {
         }
     }
 
-    static String folder(String n) { int b = n.indexOf(LEFT), s = (b < 0 ? n : n.substring(0, b)).lastIndexOf('/'); return s < 0 ? "" : n.substring(0, s); }
+    static String folder(String n) { int s = n.lastIndexOf('/'); return s < 0 ? "" : n.substring(0, s); }
 
     static void allowed(Use u, C named, Member t) {
         C c = u.c;

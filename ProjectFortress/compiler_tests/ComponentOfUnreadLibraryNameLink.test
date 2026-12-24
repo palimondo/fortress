@@ -1,0 +1,3 @@
+# The link of the program that ComponentOfUnreadLibraryName.test runs, which lies in a folder of its own.
+tests=library_component_names/FlatString
+link

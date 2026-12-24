@@ -12,12 +12,12 @@ STATIC_TESTS_DIR=${FORTRESS_AUTOHOME}/ProjectFortress/compiler_tests
 compile
 compile_err_equals=\
 ${STATIC_TESTS_DIR}/Compiled6.z.fss:21:13:\n\
-\ Variable z is not defined.\n\
+\ Variable z is not defined here: a getter or a setter is named only through a receiver, as self.z.\n\
 ${STATIC_TESTS_DIR}/Compiled6.z.fss:22:13:\n\
-\ Variable z is not defined.\n\
+\ Variable z is not defined here: a getter or a setter is named only through a receiver, as self.z.\n\
 ${STATIC_TESTS_DIR}/Compiled6.z.fss:30:13:\n\
-\ Variable y is not defined.\n\
+\ Variable y is not defined here: a getter or a setter is named only through a receiver, as self.y.\n\
 ${STATIC_TESTS_DIR}/Compiled6.z.fss:31:13:\n\
-\ Variable y is not defined.\n\
+\ Variable y is not defined here: a getter or a setter is named only through a receiver, as self.y.\n\
 File Compiled6.z.fss has 4 errors.\n
 compile_out_equals=

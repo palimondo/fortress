@@ -1,0 +1,19 @@
+component UnionClosure
+export Executable
+trait Shape comprises { Sq, Ci } nm(): String end
+object Sq extends Shape nm(): String = "sq" end
+object Ci extends Shape nm(): String = "ci" end
+trait Tone end
+object Lo extends Tone end
+object Hi extends Tone end
+flag(n: ZZ32): Boolean = n > 3
+callIt(f: ZZ32 -> Object): Object = f(5)
+run(): () = do
+  println("REACHED")
+  g = fn (n: ZZ32) => if flag(n) then Lo else Hi end
+  x = g(5)
+  println("CALLED")
+  y = callIt(g)
+  println("PASS")
+end
+end

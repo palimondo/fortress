@@ -213,7 +213,7 @@ public class Instantiater extends ClassVisitor {
         			callAtTuple(cv.visitMethod(access, name, altDesc, signature, exceptions), name, tuple, newDesc, Opcodes.INVOKEVIRTUAL);
         		}
         }
-        return new MethodInstantiater(mv, types, icl);
+        return new MethodInstantiater(mv, types, oprs, icl);
     }
 
     @Override

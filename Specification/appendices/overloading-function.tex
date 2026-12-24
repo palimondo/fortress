@@ -25,11 +25,7 @@ a body and that the bodies are well typed; that the subtype relation is sound,
 so that the dynamic type of an argument is a subtype of its static type, and
 transitive; and that every value of a trait with a \KWD{comprises} clause is a
 value of one of its listed types (\secref{trait-decls}).
-The compiled type checker does not yet enforce the last assumption across
-components: a type declared in a later component below a trait with static
-parameters that stands between a trait with a \KWD{comprises} clause and its
-listed types escapes its check (row~487 of the revival's gap ledger), and where
-the assumption fails the uniqueness proved below is not guaranteed.
+Where the last assumption fails, the uniqueness proved below is not guaranteed.
 The proof does not extend to declarations with static parameters, whose
 instantiation keeps obligations of its own (\secref{resolving-overloading},
 \chapref{type-inference}), nor to coercion (\secref{proof-coercion-resolution}),

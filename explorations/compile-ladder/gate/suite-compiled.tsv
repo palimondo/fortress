@@ -60,6 +60,7 @@ tests/ColonOperator.fss	one
 tests/ComparisonAtNaNWalk.fss	one
 tests/ComparisonLazyLexico.fss	one
 tests/ComparisonSqcapWalk.fss	one
+tests/CompoundApiOwnTypeWalk.fss	one
 tests/CompoundAssignFieldIntersectionWalk.fss	one
 tests/ComprisesCoverReturn.fss	one
 tests/ComprisesEligibleExtenders.fss	one
@@ -96,6 +97,7 @@ tests/DottedMethodScopeInheritance.fss	one
 tests/DottedMethodShadowsRefused.fss	one
 tests/DottedVarargsMethodDispatch.fss	one
 tests/DoubleStruckNumberAliases.fss	one
+tests/DrandomAtomicRetry.fss	one
 tests/DrandomTabulateSplits.fss	one
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
 tests/ExclusionSelfTypeScalarRightWalk.fss	one
@@ -108,6 +110,7 @@ tests/ExportTypeAliasMissing.fss	one
 tests/ExtendsClauseSizeArithWalk.fss	one
 tests/ExtendsGenericAtAnyWalk.fss	one
 tests/FieldInitializerLaterFieldRefusedWalk.fss	one
+tests/FileWriteStreamParallelWalk.fss	one
 tests/FinallyOnEscapeWalk.fss	one
 tests/FixedWidthOverflowRungB.fss	one
 tests/FlatStringSplit.fss	one
@@ -155,9 +158,12 @@ tests/GenericWhereBesideUnboundedWalk.fss	one
 tests/GetterInheritedBesideMethodPQ.fss	one
 tests/GetterInheritedBesideMethodQP.fss	one
 tests/GetterInheritedBesideOwnMethod.fss	one
+tests/GetterNameBesideLocalWalk.fss	one
+tests/GetterNamedNakedRefusedWalk.fss	one
 tests/GetterReadMostSpecificWalk.fss	one
 tests/GrainKnobDefaultWalk.fss	one
 tests/HiddenFieldBesideFunctionalMethod.fss	one
+tests/ImmutableArrayRangeSubscript.fss	one
 tests/ImportedCoverMeetRuleWalk.fss	one
 tests/InferCoercionRungK.fss	one
 tests/InferContravariantWalk.fss	one
@@ -215,6 +221,7 @@ tests/NativeHelperFamilyZZ32Walk.fss	one
 tests/NativeHelperFloatCarriedWalk.fss	one
 tests/NativeHelperFloatMixedWalk.fss	one
 tests/NativeHelperRationalArgumentWalk.fss	one
+tests/NativeHelperReaderWalk.fss	one
 tests/NativeHelperShiftPowerWalk.fss	one
 tests/NativeHelperStringRopeWalk.fss	one
 tests/NativeStringsReadyAtLoadWalk.fss	one
@@ -269,6 +276,8 @@ tests/OprParamOverloadRefused.fss	one
 tests/OprParamTraitImportedWalk.fss	one
 tests/OprReturnSizeArithWalk.fss	one
 tests/OverloadConstructor1.fss	one
+tests/OverloadConstructor2.fss	one
+tests/OverloadConstructor3.fss	one
 tests/OverloadTwoBoundsClosedTraitExclusionWalk.fss	one
 tests/OverloadWithSuperExcludes.fss	one
 tests/OverloadZZ32BesideUserTraitWalk.fss	one
@@ -316,6 +325,7 @@ tests/SizeConditionPowerRefusedWalk.fss	one
 tests/SizeConditionTypeLoadsWalk.fss	one
 tests/SizeConditionTypeRefusedWalk.fss	one
 tests/SizeConditionsWalk.fss	one
+tests/SizeParameterAsTypeRefused.fss	one
 tests/SmallIntegerNotIntoRR32Refused.fss	one
 tests/SmallIntegerTypes.fss	one
 tests/SplitMixLxmJdkOutputs.fss	one
@@ -347,6 +357,7 @@ tests/TryFinallyNoCatchWalk.fss	one
 tests/TupleBinding.fss	one
 tests/TupleBinding2.fss	one
 tests/TupleOrderMixedWalk.fss	one
+tests/TwoParametersOfOneNameRefused.fss	one
 tests/TypeAliasApiDeclaredTwiceRefused.fss	one
 tests/TypeAliasDeclaredTwiceRefused.fss	one
 tests/TypeAliasExpansion.fss	one
@@ -362,6 +373,7 @@ tests/TypecaseTypeParamArmWalk.fss	one
 tests/TypecaseUndefinedArmWalk.fss	one
 tests/TypecaseUndefinedNameInArmTypeWalk.fss	one
 tests/UnderscoreId.fss	one
+tests/UnderscoreParametersWalk.fss	one
 tests/UnwrittenBigMinMaxWalk.fss	one
 tests/UnwrittenComprehensionDeclaredTypeWalk.fss	one
 tests/UnwrittenEmptyFloatSumWalk.fss	one
@@ -374,6 +386,7 @@ tests/VarargsExpansionsMeetEmptyRefused.fss	one
 tests/VarargsExpansionsMeetFunctionalMethodRefused.fss	one
 tests/VarargsExpansionsMeetPastThirdRefused.fss	one
 tests/Variable.VarWTypes.fss	one
+tests/VectorMatrixCastsWalk.fss	one
 tests/VectorNormElementTypesWalk.fss	one
 tests/VectorOwnNumberScalarWalk.fss	one
 tests/WhereBoundCoercionWalk.fss	one
@@ -495,6 +508,7 @@ tests/matchingStringMarks.fss	one
 tests/mixedTypeAnnotation.fss	one
 tests/multiGenFor.fss	one
 tests/natInference0.fss	one
+tests/nativeImmutableArrayTest.fss	one
 tests/neOperator.fss	one
 tests/nestedInst.fss	one
 tests/nestedTransactions1.fss	one
@@ -519,6 +533,7 @@ tests/precedence.fss	one
 tests/primeCharacter.fss	one
 tests/printTests.fss	one
 tests/rangeOperators.fss	one
+tests/realArith.fss	one
 tests/restTest.fss	one
 tests/restTest2.fss	one
 tests/restTest2a.fss	one
@@ -529,6 +544,7 @@ tests/simpleBig.fss	one
 tests/simpleExp.fss	one
 tests/simpleSum.fss	one
 tests/simplify1.fss	one
+tests/singleArgInference.fss	one
 tests/taskTrace2.fss	one
 tests/taskTrace3.fss	one
 tests/testCharLiteral.fss	one
@@ -537,6 +553,7 @@ tests/testRR32.fss	one
 tests/testerTest.fss	one
 tests/tparams0.fss	one
 tests/traitTest1.fss	one
+tests/tupleInfer.fss	one
 tests/tupleTest1.fss	one
 tests/tupleTest2.fss	one
 tests/tupleTypeParam.fss	one

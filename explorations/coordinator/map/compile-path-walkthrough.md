@@ -665,7 +665,7 @@ chooses a representation per element type.
 
 A `nat` static parameter is the keyword `nat` followed by an identifier, in the
 same white brackets as a type parameter
-(`Specification/basic/trait-parameters.tex:68-81`). Three sentences fix its
+(`Specification/basic/trait-parameters.tex:63-76`). Three sentences fix its
 meaning. "These parameters are instantiated at runtime with numeric values"
 (`:82`) — so a size is not erased. A `nat` parameter "may be used to
 instantiate other `nat` parameters, or to appear in any context that a variable
@@ -818,7 +818,7 @@ distinct class per value, equality of sizes is syntactic identity after
 constant folding, and the size is a compile-time constant with no run-time
 representation at all. Here it is the contrast that matters most: Fortress
 sizes are "instantiated at runtime with numeric values"
-(`trait-parameters.tex:82`), the interpreter really does evaluate `+`, `-` and
+(`trait-parameters.tex:77`), the interpreter really does evaluate `+`, `-` and
 `*` on them while instantiating
 (`interpreter/evaluator/EvalType.java:431-464`), and the class loader stamps by
 name only (section 6) — so C++'s per-value specialization is *not* what this

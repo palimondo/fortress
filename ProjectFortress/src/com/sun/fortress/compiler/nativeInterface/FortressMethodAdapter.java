@@ -116,14 +116,15 @@ public class FortressMethodAdapter extends ClassVisitor {
     }
 
     /** The type at which a wrapper takes or gives a value of a foreign Java type, and the row of the table that converts it. */
-    private static class Position {
+    private class Position {
         final NativeTypes.Row row;
         final String signature;
 
         Position(String foreign, String method, boolean isResult) {
             row = NativeTypes.importRow(foreign, method, isResult);
             if (row == null)
-                throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + foreign + "'");
+                throw new Error("No Fortress type (yet) for foreign Java type descriptor '" + foreign + "' of the method " +
+                        method + " of the class " + inputClassName.replace('/', '.'));
             signature = row.inWrapper();
         }
     }

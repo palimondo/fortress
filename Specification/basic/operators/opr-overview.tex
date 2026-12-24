@@ -293,11 +293,9 @@ Comparison of floating-point values by these four operators returns
 comparison of rational values throws \TYP{RationalComparisonError} if either
 argument is \EXP{1/0} or \EXP{0/0}, and that a comparison of floating-point
 values throws \TYP{FloatingComparisonError} if either argument is a \TYP{NaN}.
-The text now gives the answers of the chapter on rational numbers, which the
-interpreter computes, and for floating-point values those of both
-implementations; both exception types stay declared, and nothing throws them.
-The interpreter still answers \VAR{true} for \EXP{0/0 \leq 0/0} and
-\EXP{0/0 \geq 0/0} (row~440 of the revival's gap ledger).}
+The text now gives the answers of the chapter on rational numbers, and for
+floating-point values those of both
+implementations; both exception types stay declared, and nothing throws them.}
 
 The operators $<$, \EXP{\leq}, \EXP{\geq}, and \EXP{>} may also be
 used to compare characters
@@ -308,9 +306,8 @@ whose elements support these same comparison operators.
 \revision{revival-conditional}{\Library\ order a list only where its element
 type is totally ordered (\secref{where-clauses}): a list of floating-point
 numbers or of rational numbers, whose elements support these comparison
-operators but are only partially ordered, has no order on the compiled type
-checker, while its \EXP{=} still compares the two lists element by element.
-The interpreter still orders every list (row~774 of the revival's gap ledger).}
+operators but are only partially ordered, has no order, while its \EXP{=} still
+compares the two lists element by element.}
 
 When $<$, \EXP{\leq}, \EXP{\geq}, and \EXP{>} are used to compare numerical
 intervals, the result is a boolean interval.  The functions

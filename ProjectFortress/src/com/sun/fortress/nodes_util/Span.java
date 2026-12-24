@@ -11,6 +11,7 @@
 
 package com.sun.fortress.nodes_util;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.Serializable;
 
@@ -82,6 +83,19 @@ public class Span implements Serializable, HasAt {
             end = b.getEnd();
         }
         serialNumber = 0;
+    }
+
+    /**
+     * The order of two places in the sources, in which the compiler takes the declarations of a set: by the name of the
+     * file without its folder, so that where the sources lie on the disk has no part in it, then by line, then by column.
+     */
+    public static int comparePlaces(Span a, Span b) {
+        String fa = a.getFileName();
+        String fb = b.getFileName();
+        int c = fa.equals(fb) ? 0 : new File(fa).getName().compareTo(new File(fb).getName());
+        if (c == 0) c = Integer.compare(a.getBegin().getLine(), b.getBegin().getLine());
+        if (c == 0) c = Integer.compare(a.getBegin().column(), b.getBegin().column());
+        return c;
     }
 
     /**

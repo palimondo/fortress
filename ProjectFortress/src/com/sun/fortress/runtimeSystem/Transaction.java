@@ -89,6 +89,12 @@ public class Transaction {
     private static AtomicInteger counter = new AtomicInteger(0);
     private int transactionNumber;
 
+    /** The place in the pedigree of the task that began this transaction, as it was then
+     *  (BaseTask.keepPlace): what its gamma and its dot product go back to where the
+     *  transaction is abandoned. */
+    long gammaAtStart;
+    long dotProductAtStart;
+
     private String ancestrialString() {
         Transaction current = this;
         Stack transactionHistory = new Stack();

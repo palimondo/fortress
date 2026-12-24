@@ -330,6 +330,55 @@ public class ComponentStoreJUTest extends TestCaseWrapper {
         assertFalse("a typecheck of another text, with an undefined name, exits 0", fortress("typecheck", src) == 0);
     }
 
+    /** The exit code of the command with this switch off, where one is named. */
+    private static int without(String property, String command, File src) throws Throwable {
+        if (property == null) return fortress(command, src);
+        System.setProperty(property, "false");
+        try {
+            return fortress(command, src);
+        } finally {
+            System.clearProperty(property);
+        }
+    }
+
+    public void testACheckWithASwitchTurnedDoesItsWork() throws Throwable {
+        File src = program(folder("switched"), "CacheSwitched", "switched");
+        String[] switches = { null, "fortress.analyzer.answers.cache", "fortress.analyzer.overload.cache", "fortress.disable.contravariance" };
+        for (int round = 0; round < 2; round++)
+            for (int i = 0; i < switches.length; i++) {
+                String when = switches[i] == null ? "as it is" : "without " + switches[i];
+                assertEquals("the exit code of a typecheck " + when, 0, without(switches[i], "typecheck", src));
+                assertEquals("the trees after a typecheck " + when + ", round " + round, round == 0 ? i + 1 : switches.length,
+                             entries(ProjectProperties.ANALYZED_CACHE_DIR, "CacheSwitched", "tfs").size());
+            }
+    }
+
+    /* The code generator does not infer T over the domain of an arrow type once contravariance counts. */
+    public void testACompileWithASwitchTurnedGivesItsOwnAnswer() throws Throwable {
+        File src = write(folder("arrows"), "CacheArrows.fss", "component CacheArrows", "export Executable",
+            "trait Shape end",
+            "which[\\T extends Shape\\](f: T -> ZZ32): String = \"of a shape\"", "which(f: Any): String = \"any\"",
+            "ofShape(s: Shape): ZZ32 = 1",
+            "run(): () = do", "  g: Shape -> ZZ32 = ofShape", "  x: Any = g", "  println(which(x))", "end", "end");
+        List<String> compile = Arrays.asList(bin("fortress"), "compile", src.getPath());
+        String turned = "JAVA_FLAGS=-Xmx2g -Xss64m -Djava.io.tmpdir=" + TMP + " -Dfortress.disable.contravariance=false";
+        compiles("of the program", src);
+        String[] after = run(src.getParentFile(), compile, turned);
+        for (File f : store("CacheArrows").keySet()) assertTrue(f.delete());
+        String[] alone = run(src.getParentFile(), compile, turned);
+        assertEquals("the exit code and messages of a compile with contravariance after one without", String.join(" ", alone), String.join(" ", after));
+    }
+
+    public void testASwitchThatNoListHoldsIsRefused() {
+        try {
+            ProjectProperties.getBoolean("fortress.analyzer.unlisted.cache", true);
+        } catch (Error e) {
+            assertTrue(e.getMessage(), e.getMessage().contains("fortress.analyzer.unlisted.cache"));
+            return;
+        }
+        fail("a switch that no list of ProjectProperties holds is read");
+    }
+
     public void testATextThatComesBackIsNotCompiledAgain() throws Throwable {
         File src = program(folder("back"), "CacheBack", "one");
         compiles("of the first text", src);

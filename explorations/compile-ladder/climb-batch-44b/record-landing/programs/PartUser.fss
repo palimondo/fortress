@@ -1,0 +1,9 @@
+(* Compile PartLib.fsi, PartLib.fss and this program; then give part the result type String, in both, with the body
+   "one", and compile the two alone again: `fortress run PartUser` starts, and dies at the call. *)
+component PartUser
+import PartLib.{...}
+export Executable
+
+run(): () = println(part(1))
+
+end

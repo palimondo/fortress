@@ -743,6 +743,11 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     public FValue forJuxtCommon(Juxt x) {
+        return juxtapose(x, null);
+    }
+
+    /** The juxtaposition x, whose first item has the value first already, or none yet where first is null. */
+    private FValue juxtapose(Juxt x, FValue first) {
         // This is correct except for one minor detail:
         // We should treat names from another scope as if they were functions.
         // Right now we evaluate them and make the function/non-function
@@ -758,7 +763,9 @@ public class Evaluator extends EvaluatorBase<FValue> {
         catch (FortressException fe) {
             throw fe.setContext(x, e);
         }
-        List<FValue> evaled = evalExprListParallel(exprs);
+        List<FValue> evaled = new ArrayList<FValue>(exprs.size());
+        if (first != null) evaled.add(first);
+        evaled.addAll(evalExprListParallel(exprs.subList(evaled.size(), exprs.size())));
         Boolean inFunction = true;
         Stack<FValue> stack = new Stack<FValue>();
         for (FValue val : evaled) {
@@ -821,10 +828,11 @@ public class Evaluator extends EvaluatorBase<FValue> {
     }
 
     /**
-     * The numerals that are the results of the join x, an if, case,
-     * typecase, label or try, read from the tree: each result position's
-     * numeral, through blocks and nested joins; null where some result is
-     * not a numeral, or the join has no else clause where it needs one.
+     * The numerals and written tuples that are the results of the join x, an
+     * if, case, typecase, label or try, read from the tree: each result
+     * position's, through blocks and nested joins, but a throw and an exit,
+     * which give no value; null where some result is neither, or the join has
+     * no else clause where it needs one.
      * Kept for each join.
      */
     private static final Map<Expr, List<Expr>> joins =
@@ -841,12 +849,27 @@ public class Evaluator extends EvaluatorBase<FValue> {
         return r == NOT_NUMERALS ? null : r;
     }
 
-    /** Adds the numerals at e's result positions to out; false where one is not a numeral. */
+    /**
+     * The numerals and written tuples at position i of results, a join's
+     * (numeralJoin) that are each a tuple of the size given; null where one is
+     * not, or holds something else at that position.
+     */
+    public static List<Expr> numeralResultsAt(List<Expr> results, int i, int size) {
+        List<Expr> out = new ArrayList<Expr>();
+        for (Expr r : results) {
+            if (!(r instanceof TupleExpr) || ((TupleExpr) r).getExprs().size() != size) return null;
+            if (!numeralResults(((TupleExpr) r).getExprs().get(i), out)) return null;
+        }
+        return out;
+    }
+
+    /** Adds the numerals and written tuples at e's result positions to out; false where one is neither. */
     private static boolean numeralResults(Expr e, List<Expr> out) {
-        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr || quotientNumbers(e) != null) {
+        if (e instanceof IntLiteralExpr || e instanceof FloatLiteralExpr || e instanceof TupleExpr || quotientNumbers(e) != null) {
             out.add(e);
             return true;
         }
+        if (e instanceof Throw || e instanceof Exit) return true;
         if (e instanceof Block) {
             List<Expr> es = ((Block) e).getExprs();
             return !es.isEmpty() && numeralResults(es.get(es.size() - 1), out);
@@ -1555,6 +1578,8 @@ public class Evaluator extends EvaluatorBase<FValue> {
             Expr obj = fld_sel.getObj();
             Id fld = fld_sel.getField();
             FValue fobj = receiver(obj);
+            FValue held = heldNoFunction(fobj, fld);
+            if (held != null) return juxtapose(x, held);
             return juxtMemberSelection(x, fobj, fld, exprs);
 
         } else if (fcnExpr instanceof _RewriteFnRef) {
@@ -1596,8 +1621,15 @@ public class Evaluator extends EvaluatorBase<FValue> {
             // fake it as a loose juxtaposition.  It's clearly a hack.
             // Please fix it if you know how to do it.  -- Sukyoung
             // Less of a hack now.  -- David
-            return forJuxtCommon(x);
+            return juxtapose(x, fnVal);
         }
+    }
+
+    /** The value of the field fld of fobj, where that is no function; null otherwise. */
+    private static FValue heldNoFunction(FValue fobj, Id fld) {
+        if (!(fobj instanceof FObject)) return null;
+        FValue held = ((FObject) fobj).getSelfEnv().getLeafValueNull(NodeUtil.nameString(fld));
+        return held instanceof Fcn ? null : held;
     }
 
     /**

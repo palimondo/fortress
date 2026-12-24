@@ -75,7 +75,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <p id="p-78394bec" class="nb">Baking these off vs <span class="m"><span class="ty">PureList</span></span>s (which have good persistent behavior and non-amortized worst case behavior), they look very good in practice.</p></div>
 <div class="doc"></div>
 <div class="doc"><p id="p-3d102eff" class="nb">Lists of some item type. Used to collect elements of unknown type into a list whose element type is as specific as possible. This should not be necessary in the presence of true type inference.</p></div>
-<div class="fx nb" id="c-166c69bb" data-kind="code"><div class="fx-r"><svg class="tx" data-d="4" viewBox="-0.60 11.26 235.82 110.89" width="23.582em" height="11.089em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
+<div class="fx nb" id="c-c1fa71f1" data-kind="code"><div class="fx-r"><svg class="tx" data-d="4" viewBox="-0.60 11.26 235.82 70.04" width="23.582em" height="7.004em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
 <text class='t1' x='28.92' y='19.33'>An<tspan x='41.65'>yList</tspan></text>
 <text class='t0' x='66.47' y='19.33'>excludes</text>
 <text class='t5' x='111.08' y='19.33'>{</text>
@@ -102,15 +102,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t0' x='46.69' y='60.27'>self</text>
 <text class='t2' x='67.61' y='60.27'>,<tspan x='72.03'>f</tspan></text>
 <text class='t1' x='77.98' y='60.27'>:<tspan x='82.41'>An</tspan><tspan x='95.14'>yList</tspan><tspan x='117.2'>):</tspan><tspan x='125.5'>An</tspan><tspan x='138.23'>yList</tspan></text>
-<text class='t4' x='17.71' y='80.7'>addL<tspan x='38.73'>eft</tspan></text>
-<text class='t1' x='50.62' y='80.7'>(</text>
-<text class='t2' x='54.49' y='80.7'>e</text>
-<text class='t1' x='59.13' y='80.7'>:<tspan x='63.56'>An</tspan><tspan x='76.29'>y</tspan><tspan x='81.69'>):</tspan><tspan x='89.99'>An</tspan><tspan x='102.72'>yList</tspan></text>
-<text class='t4' x='17.71' y='101.12'>addR<tspan x='40'>ight</tspan></text>
-<text class='t1' x='56.98' y='101.12'>(</text>
-<text class='t2' x='60.86' y='101.12'>e</text>
-<text class='t1' x='65.5' y='101.12'>:<tspan x='69.93'>An</tspan><tspan x='82.66'>y</tspan><tspan x='88.05'>):</tspan><tspan x='96.35'>An</tspan><tspan x='109.08'>yList</tspan></text>
-<text class='t0' x='0' y='121.54'>end</text></svg></div></div>
+<text class='t0' x='0' y='80.7'>end</text></svg></div></div>
 <div class="doc"><p id="p-f7bd008d" class="nb"><span class="m"><span class="ty">List</span></span>. We return a <span class="m"><span class="ty">Generator</span></span> for non-list-specific operations for which reuse of the <span class="m"><span class="ty">Generator</span></span> will not increase asymptotic complexity, but return a <span class="m"><span class="ty">List</span></span> in cases (such as <span class="m"><i>map</i></span> and <span class="m"><i>filter</i></span>) where it will. Indexing on lists operates from the left, and ordering is lexicographic reading from the left.</p></div>
 <div class="fx nb" id="c-c4ce13e7" data-kind="code"><div class="fx-r"><svg class="tx" data-d="5" viewBox="-0.60 10.36 462.90 53.11" width="46.290em" height="5.311em" fill="currentColor"><text class='t0' x='0' y='19.43'>trait</text>
 <text class='t1' x='28.92' y='19.43'>List</text>
@@ -577,31 +569,43 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <p id="p-c3d45735" class="nb">It is also a trial for encoding type-based invariants in Fortress. Can we represent “array of size at most <span class="m"><i>n</i></span>”? Not yet, but we ought to be able to do so. This involves questions about the encoding of existentials, especially constrained existentials. If you are curious about the details of type-based invariants, the source code may prove instructive.</p></div>
 <div class="doc"></div>
 <div class="doc"><p id="p-f7bd008d-2" class="nb"><span class="m"><span class="ty">List</span></span>. We return a <span class="m"><span class="ty">Generator</span></span> for non-list-specific operations for which reuse of the <span class="m"><span class="ty">Generator</span></span> will not increase asymptotic complexity, but return a <span class="m"><span class="ty">List</span></span> in cases (such as <span class="m"><i>map</i></span> and <span class="m"><i>filter</i></span>) where it will. Indexing on lists operates from the left, and ordering is lexicographic reading from the left.</p></div>
-<div class="fx nb" id="c-6bb14a8b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="22" viewBox="-0.60 10.36 247.10 32.58" width="24.710em" height="3.258em" fill="currentColor"><text class='t0' x='0' y='19.43'>trait</text>
+<div class="fx nb" id="c-e9a6cabf" data-kind="code"><div class="fx-r"><svg class="tx" data-d="22" viewBox="-0.60 10.36 462.90 53.11" width="46.290em" height="5.311em" fill="currentColor"><text class='t0' x='0' y='19.43'>trait</text>
 <text class='t1' x='28.92' y='19.43'>List</text>
 <text class='t7' x='45.72' y='19.43'></text>
 <text class='t2' x='49.73' y='19.43'>E</text>
 <text class='t7' x='57.66' y='19.43'></text>
 <text class='t0' x='64.44' y='19.43'>extends</text>
 <text class='t6' x='103.82' y='11.36'></text>
-<text class='t1' x='111.29' y='19.43'>Equalit<tspan x='142.98'>y</tspan></text>
-<text class='t7' x='148.37' y='19.43'></text>
-<text class='t2' x='152.39' y='19.43'>E</text>
-<text class='t7' x='160.31' y='19.43'></text>
-<text class='t2' x='164.33' y='19.43'>,</text>
-<text class='t1' x='168.76' y='19.43'>ZeroIndexed</text>
-<text class='t7' x='222.47' y='19.43'></text>
-<text class='t2' x='226.48' y='19.43'>E</text>
-<text class='t7' x='234.41' y='19.43'></text>
-<text class='t6' x='240.09' y='11.36'></text>
-<text class='t0' x='35.42' y='39.85'>excludes</text>
-<text class='t5' x='80.03' y='39.85'>{</text>
-<text class='t1' x='86.67' y='39.85'>Num<tspan x='107.71'>b</tspan><tspan x='113.52'>er</tspan></text>
-<text class='t2' x='121.85' y='39.85'>,</text>
-<text class='t1' x='126.28' y='39.85'>HasRank</text>
-<text class='t2' x='165.77' y='39.85'>,</text>
-<text class='t1' x='170.19' y='39.85'>String</text>
-<text class='t5' x='198.59' y='39.85'>}</text></svg></div></div>
+<text class='t1' x='111.29' y='19.43'>ZeroIndexed</text>
+<text class='t7' x='165.01' y='19.43'></text>
+<text class='t2' x='169.02' y='19.43'>E</text>
+<text class='t7' x='176.95' y='19.43'></text>
+<text class='t2' x='180.96' y='19.43'>,</text>
+<text class='t1' x='111.29' y='39.95'>LexicographicOrder</text>
+<text class='t6' x='197.02' y='31.88'><tspan x='198.41' y='31.88'></tspan></text>
+<text class='t1' x='202.56' y='39.95'>List</text>
+<text class='t7' x='219.36' y='39.95'></text>
+<text class='t2' x='223.37' y='39.95'>E</text>
+<text class='t7' x='231.3' y='39.95'></text>
+<text class='t2' x='235.31' y='39.95'>,<tspan x='239.74'>E</tspan></text>
+<text class='t6' x='247.67' y='31.88'><tspan x='249.05' y='31.88'></tspan></text>
+<text class='t0' x='255.97' y='39.95'>where</text>
+<text class='t6' x='284.89' y='31.88'></text>
+<text class='t2' x='292.36' y='39.95'>E</text>
+<text class='t0' x='303.06' y='39.95'>extends</text>
+<text class='t1' x='342.44' y='39.95'>StandardT<tspan x='388.68'>otalOrder</tspan></text>
+<text class='t7' x='430.8' y='39.95'></text>
+<text class='t2' x='434.81' y='39.95'>E</text>
+<text class='t7' x='442.74' y='39.95'></text>
+<text class='t6' x='448.41' y='31.88'><tspan x='455.89' y='31.88'></tspan></text>
+<text class='t0' x='35.42' y='60.37'>excludes</text>
+<text class='t5' x='80.03' y='60.37'>{</text>
+<text class='t1' x='86.67' y='60.37'>Num<tspan x='107.71'>b</tspan><tspan x='113.52'>er</tspan></text>
+<text class='t2' x='121.85' y='60.37'>,</text>
+<text class='t1' x='126.28' y='60.37'>HasRank</text>
+<text class='t2' x='165.77' y='60.37'>,</text>
+<text class='t1' x='170.19' y='60.37'>String</text>
+<text class='t5' x='198.59' y='60.37'>}</text></svg></div></div>
 <div class="doc"><p id="p-dfd9ab29-2" class="nb"><span class="m"><i>left</i></span> and <span class="m"><i>extractLeft</i></span> return the leftmost element in the list (and in the latter case, the remainder of the list without its leftmost element). They return <span class="m"><span class="ty">Nothing</span></span> if the list is empty. <span class="m"><i>right</i></span> and <span class="m"><i>extractRight</i></span> do the same with the rightmost element.</p></div>
 <div class="fx nb" id="c-5af16b06" data-kind="code"><div class="fx-r"><svg class="tx" data-d="23" viewBox="4.38 11.26 194.39 93.06" width="19.439em" height="9.306em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>getter</text>
 <text class='t4' x='39.13' y='19.33'>left</text>
@@ -703,7 +707,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='83.3' y='19.33'>E</text>
 <text class='t7' x='91.23' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-e1965c62-2" class="nb"><span class="m"><i>drop</i></span> drops the leftmost <span class="m"><i>n</i></span> elements of the list; if the list is shorter than this, an empty list is returned.</p></div>
-<div class="fx nb" id="c-8c92814b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="28" viewBox="4.38 11.26 92.74 11.16" width="9.274em" height="1.116em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>dr<tspan x='13.76'>op</tspan></text>
+<div class="fx nb" id="c-e819de84" data-kind="code"><div class="fx-r"><svg class="tx" data-d="28" viewBox="4.38 11.26 129.10 53.11" width="12.910em" height="5.311em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>dr<tspan x='13.76'>op</tspan></text>
 <text class='t1' x='24.58' y='19.33'>(</text>
 <text class='t2' x='28.45' y='19.33'>n</text>
 <text class='t1' x='34.43' y='19.33'>:</text>
@@ -711,7 +715,27 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='45.5' y='19.33'>32):<tspan x='63.77'>List</tspan></text>
 <text class='t7' x='80.56' y='19.33'></text>
 <text class='t2' x='84.58' y='19.33'>E</text>
-<text class='t7' x='92.51' y='19.33'></text></svg></div></div>
+<text class='t7' x='92.51' y='19.33'></text>
+<text class='t0' x='4.98' y='39.75'>abstract<tspan x='52.36'>opr</tspan></text>
+<text class='t1' x='72.48' y='39.75'>[</text>
+<text class='t2' x='75.24' y='39.75'>n</text>
+<text class='t1' x='81.22' y='39.75'>:</text>
+<text class='t3' x='85.65' y='39.75'>Z</text>
+<text class='t1' x='92.29' y='39.75'>32]:</text>
+<text class='t2' x='109.45' y='39.75'>E</text>
+<text class='t0' x='4.98' y='60.27'>opr</text>
+<text class='t6' x='25.1' y='52.2'></text>
+<text class='t2' x='29.25' y='60.27'>n</text>
+<text class='t1' x='35.23' y='60.27'>:<tspan x='39.66'>Range</tspan></text>
+<text class='t7' x='66.92' y='60.27'></text>
+<text class='t3' x='70.93' y='60.27'>Z</text>
+<text class='t1' x='77.57' y='60.27'>32</text>
+<text class='t7' x='87.54' y='60.27'></text>
+<text class='t6' x='91.55' y='52.2'></text>
+<text class='t1' x='95.7' y='60.27'>:<tspan x='100.13'>List</tspan></text>
+<text class='t7' x='116.92' y='60.27'></text>
+<text class='t2' x='120.94' y='60.27'>E</text>
+<text class='t7' x='128.87' y='60.27'></text></svg></div></div>
 <div class="doc"><p id="p-95597635-2" class="nb"><span class="m"><i>l</i>.<i>split</i>(<i>n</i>)</span> is equivalent to <span class="m">(<i>l</i>.<i>take</i>(<i>n</i>), <i>l</i>.<i>drop</i>(<i>n</i>))</span>. Note in particular that appending its results yields the original list.</p></div>
 <div class="fx nb" id="c-08ba7bc6" data-kind="code"><div class="fx-r"><svg class="tx" data-d="29" viewBox="4.38 10.36 138.48 13.16" width="13.848em" height="1.316em" fill="currentColor"><text class='t4' x='4.98' y='19.43'>split</text>
 <text class='t1' x='24' y='19.43'>(</text>
@@ -731,7 +755,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t7' x='133.68' y='19.43'></text>
 <text class='t6' x='137.69' y='11.36'></text></svg></div></div>
 <div class="doc"><p id="p-c86011eb-2" class="nb"><span class="m"><i>split</i></span> splits the list into two smaller lists. If <span class="m">|<i>l</i>| &gt; 1</span> both lists will be non-empty.</p></div>
-<div class="fx nb" id="c-578f05ba" data-kind="code"><div class="fx-r"><svg class="tx" data-d="30" viewBox="4.38 10.36 186.63 53.11" width="18.663em" height="5.311em" fill="currentColor"><text class='t4' x='4.98' y='19.43'>split</text>
+<div class="fx nb" id="c-3e18c142" data-kind="code"><div class="fx-r"><svg class="tx" data-d="30" viewBox="4.38 10.36 135.32 32.58" width="13.532em" height="3.258em" fill="currentColor"><text class='t4' x='4.98' y='19.43'>split</text>
 <text class='t1' x='24' y='19.43'>(<tspan x='28.29'>):</tspan></text>
 <text class='t6' x='36.59' y='11.36'></text>
 <text class='t1' x='41.16' y='19.43'>List</text>
@@ -744,35 +768,18 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='99.15' y='19.43'>E</text>
 <text class='t7' x='107.08' y='19.43'></text>
 <text class='t6' x='111.09' y='11.36'></text>
-<text class='t4' x='4.98' y='39.95'>zip</text>
-<text class='t7' x='17.83' y='39.95'></text>
-<text class='t2' x='21.84' y='39.95'>F</text>
-<text class='t7' x='29.63' y='39.95'></text>
-<text class='t6' x='33.65' y='31.88'></text>
-<text class='t4' x='38.21' y='39.95'>other</text>
-<text class='t1' x='61.56' y='39.95'>:<tspan x='65.99'>List</tspan></text>
-<text class='t7' x='82.79' y='39.95'></text>
-<text class='t2' x='86.8' y='39.95'>F</text>
-<text class='t7' x='94.59' y='39.95'></text>
-<text class='t6' x='98.6' y='31.88'></text>
-<text class='t1' x='103.17' y='39.95'>:<tspan x='107.6'>Generator</tspan></text>
-<text class='t6' x='151.45' y='31.88'><tspan x='152.83' y='31.88'></tspan></text>
-<text class='t1' x='156.98' y='39.95'>(</text>
-<text class='t2' x='160.86' y='39.95'>E<tspan x='168.79'>,</tspan><tspan x='173.21'>F</tspan></text>
-<text class='t1' x='181' y='39.95'>)</text>
-<text class='t6' x='184.88' y='31.88'><tspan x='186.26' y='31.88'></tspan></text>
-<text class='t4' x='4.98' y='60.37'>ﬁlter</text>
-<text class='t1' x='26.29' y='60.37'>(</text>
-<text class='t2' x='30.17' y='60.37'>p</text>
-<text class='t1' x='35.18' y='60.37'>:</text>
-<text class='t2' x='39.61' y='60.37'>E</text>
-<text class='t5' x='50.3' y='60.37'>→</text>
-<text class='t1' x='63.03' y='60.37'>Bo<tspan x='75.35'>olean</tspan><tspan x='98.04'>):</tspan><tspan x='106.34'>List</tspan></text>
-<text class='t7' x='123.14' y='60.37'></text>
-<text class='t2' x='127.16' y='60.37'>E</text>
-<text class='t7' x='135.08' y='60.37'></text></svg></div></div>
+<text class='t4' x='4.98' y='39.85'>ﬁlter</text>
+<text class='t1' x='26.29' y='39.85'>(</text>
+<text class='t2' x='30.17' y='39.85'>p</text>
+<text class='t1' x='35.18' y='39.85'>:</text>
+<text class='t2' x='39.61' y='39.85'>E</text>
+<text class='t5' x='50.3' y='39.85'>→</text>
+<text class='t1' x='63.03' y='39.85'>Bo<tspan x='75.35'>olean</tspan><tspan x='98.04'>):</tspan><tspan x='106.34'>List</tspan></text>
+<text class='t7' x='123.14' y='39.85'></text>
+<text class='t2' x='127.16' y='39.85'>E</text>
+<text class='t7' x='135.08' y='39.85'></text></svg></div></div>
 <div class="doc"><p id="p-9171486b-2" class="nb"><span class="m"><i>concatMap</i></span> is an in-place version of the <span class="m"><i>nest</i></span> method from <span class="m"><span class="ty">Generator</span></span>; it flattens the result into an actual list, rather than returning an abstract <span class="m"><span class="ty">Generator</span></span>.</p></div>
-<div class="fx nb" id="c-7ca11191-2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="31" viewBox="-0.60 10.36 181.71 30.09" width="18.171em" height="3.009em" fill="currentColor"><text class='t4' x='4.98' y='19.43'>c<tspan x='9.05'>onc</tspan><tspan x='23.82'>atMap</tspan></text>
+<div class="fx nb" id="c-1daccb6e" data-kind="code"><div class="fx-r"><svg class="tx" data-d="31" viewBox="-0.60 10.36 181.71 71.04" width="18.171em" height="7.104em" fill="currentColor"><text class='t4' x='4.98' y='19.43'>c<tspan x='9.05'>onc</tspan><tspan x='23.82'>atMap</tspan></text>
 <text class='t7' x='51.97' y='19.43'></text>
 <text class='t2' x='55.98' y='19.43'>G</text>
 <text class='t7' x='63.82' y='19.43'></text>
@@ -790,7 +797,39 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t7' x='164.65' y='19.43'></text>
 <text class='t2' x='168.66' y='19.43'>G</text>
 <text class='t7' x='176.49' y='19.43'></text>
-<text class='t0' x='0' y='39.85'>end</text></svg></div></div>
+<text class='t4' x='4.98' y='39.85'>map</text>
+<text class='t7' x='23.94' y='39.85'></text>
+<text class='t2' x='27.95' y='39.85'>G</text>
+<text class='t7' x='35.79' y='39.85'></text>
+<text class='t1' x='39.8' y='39.85'>(</text>
+<text class='t2' x='43.67' y='39.85'>f</text>
+<text class='t1' x='49.62' y='39.85'>:</text>
+<text class='t2' x='54.05' y='39.85'>E</text>
+<text class='t5' x='64.75' y='39.85'>→</text>
+<text class='t2' x='77.48' y='39.85'>G</text>
+<text class='t1' x='85.31' y='39.85'>):<tspan x='93.61'>List</tspan></text>
+<text class='t7' x='110.41' y='39.85'></text>
+<text class='t2' x='114.42' y='39.85'>G</text>
+<text class='t7' x='122.26' y='39.85'></text>
+<text class='t4' x='4.98' y='60.37'>ivmap</text>
+<text class='t7' x='31.58' y='60.37'></text>
+<text class='t2' x='35.59' y='60.37'>G</text>
+<text class='t7' x='43.43' y='60.37'></text>
+<text class='t6' x='47.44' y='52.3'></text>
+<text class='t2' x='52' y='60.37'>f</text>
+<text class='t1' x='57.95' y='60.37'>:<tspan x='62.38'>(</tspan></text>
+<text class='t3' x='66.26' y='60.37'>Z</text>
+<text class='t1' x='72.9' y='60.37'>32</text>
+<text class='t2' x='82.86' y='60.37'>,<tspan x='87.29'>E</tspan></text>
+<text class='t1' x='95.22' y='60.37'>)</text>
+<text class='t5' x='101.86' y='60.37'>→</text>
+<text class='t2' x='114.59' y='60.37'>G</text>
+<text class='t6' x='122.42' y='52.3'></text>
+<text class='t1' x='126.99' y='60.37'>:<tspan x='131.42'>List</tspan></text>
+<text class='t7' x='148.21' y='60.37'></text>
+<text class='t2' x='152.23' y='60.37'>G</text>
+<text class='t7' x='160.06' y='60.37'></text>
+<text class='t0' x='0' y='80.8'>end</text></svg></div></div>
 <div class="doc"><p id="p-23882681-2" class="nb">Vararg factory for lists; provides aggregate list constants:</p></div>
 <div class="fx nb" id="c-43207882-2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="32" viewBox="-0.60 10.36 122.34 13.16" width="12.234em" height="1.316em" fill="currentColor"><text class='t0' x='0' y='19.43'>opr</text>
 <text class='t6' x='20.12' y='11.36'>⟨</text>
@@ -967,7 +1006,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <section class="sec" data-num="30.4" data-title="File">
 <h2 id="s-file" class="nb"><span class="num">30.4</span> File</h2>
 <p class="standfirst">The listing below is made from <code>Library/File.fsi</code> of the revival’s repository, as the specification’s build makes it.</p>
-<div class="fx nb" id="c-64f85ed3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="37" viewBox="-0.60 11.81 464.94 120.70" width="46.494em" height="12.070em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
+<div class="fx nb" id="c-bc3d0ff0" data-kind="code"><div class="fx-r"><svg class="tx" data-d="37" viewBox="-0.60 11.81 220.97 96.29" width="22.097em" height="9.629em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
 <text class='t1' x='18.46' y='19.33'>File</text>
 <text class='t0' x='0' y='39.75'>import</text>
 <text class='t1' x='34.15' y='39.75'>FlatString</text>
@@ -987,112 +1026,24 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t5' x='131.65' y='80.6'>}</text>
 <text class='t1' x='0' y='105.01'>FileReadStream<tspan x='69.77'>(</tspan></text>
 <text class='t4' x='73.64' y='105.01'>ﬁlename</text>
-<text class='t1' x='110.54' y='105.01'>:<tspan x='114.97'>String</tspan><tspan x='141.7'>):</tspan><tspan x='150.01'>FileReadStream</tspan></text>
-<text class='t0' x='0' y='129.41'>object</text>
-<text class='t1' x='34.15' y='129.41'>FileReadStream<tspan x='103.92'>(</tspan></text>
-<text class='t4' x='107.79' y='129.41'>ﬁleName</text>
-<text class='t1' x='146.5' y='129.41'>:<tspan x='150.92'>String</tspan></text>
-<text class='t2' x='177.66' y='129.41'>,</text>
-<text class='t4' x='182.08' y='129.41'>under</text>
-<text class='t1' x='207.98' y='129.41'>:<tspan x='212.41'>Ja</tspan><tspan x='222.23'>v</tspan><tspan x='226.94'>aBuﬀeredReader</tspan><tspan x='299.22'>)</tspan></text>
-<text class='t0' x='305.86' y='129.41'>extends</text>
-<text class='t5' x='345.24' y='129.41'>{</text>
-<text class='t1' x='351.89' y='129.41'>FileStream</text>
-<text class='t2' x='399.37' y='129.41'>,</text>
-<text class='t1' x='403.8' y='129.41'>ReadStream</text>
-<text class='t5' x='458.76' y='129.41'>}</text></svg></div></div>
-<div class="doc"><p id="p-2efbba7b" class="nb"><span class="m"><i>eof</i></span> returns true if an end-of-file (EOF) condition has been encountered on the stream.</p></div>
-<div class="fx nb" id="c-63880add" data-kind="code"><div class="fx-r"><svg class="tx" data-d="38" viewBox="9.36 11.26 97.28 11.16" width="9.728em" height="1.116em" fill="currentColor"><text class='t0' x='9.96' y='19.33'>getter</text>
-<text class='t4' x='44.11' y='19.33'>e<tspan x='48.19'>of</tspan></text>
-<text class='t1' x='58.44' y='19.33'>(<tspan x='62.73'>):</tspan><tspan x='71.04'>Bo</tspan><tspan x='83.35'>olean</tspan></text></svg></div></div>
-<div class="doc"><p id="p-05bc6326" class="nb"><span class="m"><i>ready</i></span> returns <span class="m"><i>true</i></span> if there is currently input from the stream available to be consumed.</p></div>
-<div class="fx nb" id="c-1f207799" data-kind="code"><div class="fx-r"><svg class="tx" data-d="39" viewBox="9.36 11.26 106.62 11.16" width="10.662em" height="1.116em" fill="currentColor"><text class='t0' x='9.96' y='19.33'>getter</text>
-<text class='t4' x='44.11' y='19.33'>r<tspan x='47.8'>e</tspan><tspan x='51.88'>ady</tspan></text>
-<text class='t1' x='67.78' y='19.33'>(<tspan x='72.07'>):</tspan><tspan x='80.37'>Bo</tspan><tspan x='92.69'>olean</tspan></text></svg></div></div>
-<div class="doc"><p id="p-78a1b63c" class="nb">close the stream.</p></div>
-<div class="fx nb" id="c-3fb8d9ab" data-kind="code"><div class="fx-r"><svg class="tx" data-d="40" viewBox="9.36 11.26 43.58 11.16" width="4.358em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>close</text>
-<text class='t1' x='31.59' y='19.33'>(<tspan x='35.88'>):</tspan><tspan x='44.18'>(</tspan><tspan x='48.47'>)</tspan></text></svg></div></div>
-<div class="doc"><p id="p-0c6835ba" class="nb"><span class="m"><i>readLine</i></span> returns the next available line from the stream, discarding line termination characters. Returns <span class="m"><span class="rm"><span class="rm">“”</span></span></span> on EOF.</p></div>
-<div class="fx nb" id="c-d29036aa" data-kind="code"><div class="fx-r"><svg class="tx" data-d="41" viewBox="9.36 11.26 78.71 11.16" width="7.871em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>r<tspan x='13.65'>e</tspan><tspan x='17.73'>adLine</tspan></text>
-<text class='t1' x='48.15' y='19.33'>(<tspan x='52.44'>):</tspan><tspan x='60.74'>String</tspan></text></svg></div></div>
-<div class="doc"><p id="p-59005f6f" class="nb">Returns the next available character from the stream, or ’<br>0’ on EOF.</p></div>
-<div class="fx nb" id="c-ac5a3c26" data-kind="code"><div class="fx-r"><svg class="tx" data-d="42" viewBox="9.36 11.26 75.94 11.16" width="7.594em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>r<tspan x='13.65'>e</tspan><tspan x='17.73'>adChar</tspan></text>
-<text class='t1' x='50.5' y='19.33'>(<tspan x='54.79'>):</tspan><tspan x='63.09'>Char</tspan></text></svg></div></div>
-<div class="doc"><p id="p-6cec8fb2" class="nb"><span class="m"><i>read</i></span> returns the next <span class="m"><i>k</i></span> characters from the stream. It will block until at least one character is available, and will then return as many characters as are ready. Will return <span class="m"><span class="rm"><span class="rm">“”</span></span></span> on end of file. If <span class="m"><i>k</i> &lt;= 0</span> or absent a default value is chosen.</p></div>
-<div class="fx nb" id="c-d6c5b56b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="43" viewBox="9.36 11.26 85.62 31.59" width="8.562em" height="3.159em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>r<tspan x='13.65'>e</tspan><tspan x='17.73'>ad</tspan></text>
-<text class='t1' x='28.94' y='19.33'>(</text>
-<text class='t2' x='32.82' y='19.33'>k</text>
-<text class='t1' x='38.32' y='19.33'>:</text>
-<text class='t3' x='42.74' y='19.33'>Z</text>
-<text class='t1' x='49.39' y='19.33'>32):<tspan x='67.65'>String</tspan></text>
-<text class='t4' x='9.96' y='39.75'>r<tspan x='13.65'>e</tspan><tspan x='17.73'>ad</tspan></text>
-<text class='t1' x='28.94' y='39.75'>(<tspan x='33.23'>):</tspan><tspan x='41.53'>String</tspan></text></svg></div></div>
-<div class="doc"><p id="p-b5c2b4ee" class="nb">All file generators yield file contents in parallel by default, with a natural ordering corresponding to the order data occurs in the underlying file. The file is closed if all its contents have been read.</p>
-<p id="p-e1dc259e" class="nb">These generators pull in multiple chunks of data (where a “chunk” is a line, a character, or a block) before it is processed. The maximum number of chunks to pull in before processing is given by the last optional argument in every case; if it is <span class="m">&lt;= 0</span> or absent a default value is chosen.</p>
-<p id="p-c645f63b" class="nb">It is possible to read from a <span class="m"><span class="ty">ReadStream</span></span> before invoking any of the following methods. Previously-read data is ignored, and only the remaining data is provided by the generator.</p>
-<p id="p-7e5624d4" class="nb">At the moment, it is illegal to read from a <span class="m"><span class="ty">ReadStream</span></span> once any of these methods has been called; we do not check for this condition. However, the sequential versions of these generators may use label/exit or throw in order to escape from a loop, and the <span class="m"><span class="ty">ReadStream</span></span> will remain open and ready for reading.</p>
-<p id="p-26757aa1" class="nb">Once the <span class="m"><span class="ty">ReadStream</span></span> has been completely consumed it is closed.</p></div>
-<div class="doc"><p id="p-26734bdf" class="nb"><span class="m"><i>lines</i></span> yields the lines found in the file a la <span class="m"><i>readLine</i></span>.</p></div>
-<div class="fx nb" id="c-7e8e0f50" data-kind="code"><div class="fx-r"><svg class="tx" data-d="44" viewBox="9.36 11.26 139.67 31.59" width="13.967em" height="3.159em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>lines</text>
-<text class='t1' x='30.64' y='19.33'>(</text>
-<text class='t2' x='34.51' y='19.33'>n</text>
-<text class='t1' x='40.49' y='19.33'>:</text>
-<text class='t3' x='44.92' y='19.33'>Z</text>
-<text class='t1' x='51.56' y='19.33'>32):<tspan x='69.83'>Generator</tspan></text>
-<text class='t7' x='113.68' y='19.33'></text>
-<text class='t1' x='117.69' y='19.33'>String</text>
-<text class='t7' x='144.42' y='19.33'></text>
-<text class='t4' x='9.96' y='39.75'>lines</text>
-<text class='t1' x='30.64' y='39.75'>(<tspan x='34.93'>):</tspan><tspan x='43.23'>Generator</tspan></text>
-<text class='t7' x='87.08' y='39.75'></text>
-<text class='t1' x='91.09' y='39.75'>String</text>
-<text class='t7' x='117.83' y='39.75'></text></svg></div></div>
-<div class="doc"><p id="p-440497cf" class="nb"><span class="m"><i>characters</i></span> yields the characters found in the file a la <span class="m"><i>readChar</i></span>.</p></div>
-<div class="fx nb" id="c-91b7c96d" data-kind="code"><div class="fx-r"><svg class="tx" data-d="45" viewBox="9.36 11.26 159.00 31.59" width="15.900em" height="3.159em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>char<tspan x='28.42'>acters</tspan></text>
-<text class='t1' x='55.08' y='19.33'>(</text>
-<text class='t2' x='58.95' y='19.33'>n</text>
-<text class='t1' x='64.93' y='19.33'>:</text>
-<text class='t3' x='69.36' y='19.33'>Z</text>
-<text class='t1' x='76' y='19.33'>32):<tspan x='94.27'>Generator</tspan></text>
-<text class='t7' x='138.12' y='19.33'></text>
-<text class='t1' x='142.13' y='19.33'>Char</text>
-<text class='t7' x='163.75' y='19.33'></text>
-<text class='t4' x='9.96' y='39.75'>char<tspan x='28.42'>acters</tspan></text>
-<text class='t1' x='55.08' y='39.75'>(<tspan x='59.37'>):</tspan><tspan x='67.67'>Generator</tspan></text>
-<text class='t7' x='111.52' y='39.75'></text>
-<text class='t1' x='115.53' y='39.75'>Char</text>
-<text class='t7' x='137.15' y='39.75'></text></svg></div></div>
-<div class="doc"><p id="p-2c1b655f" class="nb"><span class="m"><i>chunks</i></span> returns chunks of characters found in the file, in the sense of <span class="m"><i>read</i></span>. The first argument is equivalent to the argument <span class="m"><i>k</i></span> to read, the second (if present) is the number of chunks at a time.</p></div>
-<div class="fx nb" id="c-5274e00c" data-kind="code"><div class="fx-r"><svg class="tx" data-d="46" viewBox="-0.60 11.26 193.26 69.94" width="19.326em" height="6.994em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>chunks</text>
-<text class='t1' x='40.06' y='19.33'>(</text>
-<text class='t2' x='43.93' y='19.33'>n</text>
-<text class='t1' x='49.91' y='19.33'>:</text>
-<text class='t3' x='54.34' y='19.33'>Z</text>
-<text class='t1' x='60.98' y='19.33'>32</text>
-<text class='t2' x='70.95' y='19.33'>,<tspan x='75.37'>m</tspan></text>
-<text class='t1' x='84.12' y='19.33'>:</text>
-<text class='t3' x='88.55' y='19.33'>Z</text>
-<text class='t1' x='95.19' y='19.33'>32):<tspan x='113.46'>Generator</tspan></text>
-<text class='t7' x='157.3' y='19.33'></text>
-<text class='t1' x='161.32' y='19.33'>String</text>
-<text class='t7' x='188.05' y='19.33'></text>
-<text class='t4' x='9.96' y='39.75'>chunks</text>
-<text class='t1' x='40.06' y='39.75'>(</text>
-<text class='t2' x='43.93' y='39.75'>n</text>
-<text class='t1' x='49.91' y='39.75'>:</text>
-<text class='t3' x='54.34' y='39.75'>Z</text>
-<text class='t1' x='60.98' y='39.75'>32):<tspan x='79.25'>Generator</tspan></text>
-<text class='t7' x='123.1' y='39.75'></text>
-<text class='t1' x='127.11' y='39.75'>String</text>
-<text class='t7' x='153.84' y='39.75'></text>
-<text class='t4' x='9.96' y='60.17'>chunks</text>
-<text class='t1' x='40.06' y='60.17'>(<tspan x='44.35'>):</tspan><tspan x='52.65'>Generator</tspan></text>
-<text class='t7' x='96.5' y='60.17'></text>
-<text class='t1' x='100.51' y='60.17'>String</text>
-<text class='t7' x='127.25' y='60.17'></text>
-<text class='t0' x='0' y='80.6'>end</text></svg></div></div>
+<text class='t1' x='110.54' y='105.01'>:<tspan x='114.97'>String</tspan><tspan x='141.7'>):</tspan><tspan x='150.01'>FileReadStream</tspan></text></svg></div></div>
+<div class="doc"><p id="p-2b6283b6" class="nb">A <span class="m"><span class="ty">FileReadStream</span></span> represents a readable stream backed by a file named <span class="m"><i>fileName</i></span>. Its members are those of <span class="m"><span class="ty">ReadStream</span></span>, which documents them.</p></div>
+<div class="fx nb" id="c-2b771fd2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="38" viewBox="-0.60 11.26 464.94 29.10" width="46.494em" height="2.910em" fill="currentColor"><text class='t0' x='0' y='19.33'>object</text>
+<text class='t1' x='34.15' y='19.33'>FileReadStream<tspan x='103.92'>(</tspan></text>
+<text class='t4' x='107.79' y='19.33'>ﬁleName</text>
+<text class='t1' x='146.5' y='19.33'>:<tspan x='150.92'>String</tspan></text>
+<text class='t2' x='177.66' y='19.33'>,</text>
+<text class='t4' x='182.08' y='19.33'>under</text>
+<text class='t1' x='207.98' y='19.33'>:<tspan x='212.41'>Ja</tspan><tspan x='222.23'>v</tspan><tspan x='226.94'>aBuﬀeredReader</tspan><tspan x='299.22'>)</tspan></text>
+<text class='t0' x='305.86' y='19.33'>extends</text>
+<text class='t5' x='345.24' y='19.33'>{</text>
+<text class='t1' x='351.89' y='19.33'>ReadStream</text>
+<text class='t2' x='405.19' y='19.33'>,</text>
+<text class='t1' x='409.61' y='19.33'>FileStream</text>
+<text class='t5' x='458.76' y='19.33'>}</text>
+<text class='t0' x='0' y='39.75'>end</text></svg></div></div>
 <div class="doc"><p id="p-612a2b25" class="nb">A <span class="m"><span class="ty">FileWriteStream</span></span> represents a writable stream backed by a file named <span class="m"><i>fileName</i></span>.</p></div>
-<div class="fx nb" id="c-f81cb31f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="47" viewBox="-0.60 11.26 466.83 35.57" width="46.683em" height="3.557em" fill="currentColor"><text class='t1' x='0' y='19.33'>FileW<tspan x='25.88'>riteStream</tspan><tspan x='71.87'>(</tspan></text>
+<div class="fx nb" id="c-f81cb31f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="39" viewBox="-0.60 11.26 466.83 35.57" width="46.683em" height="3.557em" fill="currentColor"><text class='t1' x='0' y='19.33'>FileW<tspan x='25.88'>riteStream</tspan><tspan x='71.87'>(</tspan></text>
 <text class='t4' x='75.74' y='19.33'>ﬁleName</text>
 <text class='t1' x='114.45' y='19.33'>:<tspan x='118.88'>String</tspan><tspan x='145.61'>):</tspan><tspan x='153.91'>FileW</tspan><tspan x='179.79'>riteStream</tspan></text>
 <text class='t0' x='0' y='43.74'>object</text>
@@ -1109,7 +1060,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='403.58' y='43.74'>W<tspan x='412.99'>riteStream</tspan></text>
 <text class='t5' x='460.64' y='43.74'>}</text></svg></div></div>
 <div class="doc"><p id="p-c4c4bbbd" class="nb"><span class="m"><i>write</i>(<span class="ty">FlatString</span>)</span> and <span class="m"><i>write</i>(<span class="ty">Char</span>)</span> are the primitive mechanisms for writing characters to the end of a <span class="m"><span class="ty">FileWriteStream</span></span>.</p></div>
-<div class="fx nb" id="c-61ce19a3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="48" viewBox="9.36 11.26 99.04 31.59" width="9.904em" height="3.159em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>write</text>
+<div class="fx nb" id="c-61ce19a3" data-kind="code"><div class="fx-r"><svg class="tx" data-d="40" viewBox="9.36 11.26 99.04 31.59" width="9.904em" height="3.159em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>write</text>
 <text class='t1' x='32.48' y='19.33'>(</text>
 <text class='t2' x='36.35' y='19.33'>x</text>
 <text class='t1' x='42.05' y='19.33'>:<tspan x='46.48'>FlatString</tspan><tspan x='91.34'>):</tspan><tspan x='99.64'>(</tspan><tspan x='103.93'>)</tspan></text>
@@ -1118,7 +1069,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='36.35' y='39.75'>c</text>
 <text class='t1' x='40.67' y='39.75'>:<tspan x='45.09'>Char</tspan><tspan x='66.71'>):</tspan><tspan x='75.01'>(</tspan><tspan x='79.3'>)</tspan></text></svg></div></div>
 <div class="doc"><p id="p-f520af1d" class="nb"><span class="m"><i>write</i>(<span class="ty">Any</span>)</span> converts its argument to a String using <span class="m"><i>toString</i></span> and appends the result to the stream.</p></div>
-<div class="fx nb" id="c-82ba8939" data-kind="code"><div class="fx-r"><svg class="tx" data-d="49" viewBox="9.36 11.26 79.89 31.59" width="7.989em" height="3.159em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>write</text>
+<div class="fx nb" id="c-82ba8939" data-kind="code"><div class="fx-r"><svg class="tx" data-d="41" viewBox="9.36 11.26 79.89 31.59" width="7.989em" height="3.159em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>write</text>
 <text class='t1' x='32.48' y='19.33'>(</text>
 <text class='t2' x='36.35' y='19.33'>s</text>
 <text class='t1' x='41.02' y='19.33'>:<tspan x='45.45'>String</tspan><tspan x='72.18'>):</tspan><tspan x='80.49'>(</tspan><tspan x='84.78'>)</tspan></text>
@@ -1127,7 +1078,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='36.35' y='39.75'>x</text>
 <text class='t1' x='42.05' y='39.75'>:<tspan x='46.48'>An</tspan><tspan x='59.21'>y</tspan><tspan x='64.6'>):</tspan><tspan x='72.9'>(</tspan><tspan x='77.19'>)</tspan></text></svg></div></div>
 <div class="doc"><p id="p-1d801db2" class="nb"><span class="m"><i>writes</i></span> converts each of the generated elements to a string using <span class="m"><i>asString</i></span> unless the element is already a <span class="m"><span class="ty">String</span></span> in which case it is left alone. The resulting strings are appended together to the end of the stream. To avoid interleaving with concurrent output to the same stream, this append step is done monolithically.</p></div>
-<div class="fx nb" id="c-fbc0e030" data-kind="code"><div class="fx-r"><svg class="tx" data-d="50" viewBox="9.36 10.36 129.71 13.16" width="12.971em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>writes</text>
+<div class="fx nb" id="c-fbc0e030" data-kind="code"><div class="fx-r"><svg class="tx" data-d="42" viewBox="9.36 10.36 129.71 13.16" width="12.971em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>writes</text>
 <text class='t6' x='36.62' y='11.36'></text>
 <text class='t2' x='41.19' y='19.43'>x</text>
 <text class='t1' x='46.88' y='19.43'>:<tspan x='51.31'>Generator</tspan></text>
@@ -1137,31 +1088,31 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t6' x='121.31' y='11.36'></text>
 <text class='t1' x='125.88' y='19.43'>:<tspan x='130.31'>(</tspan><tspan x='134.6'>)</tspan></text></svg></div></div>
 <div class="doc"><p id="p-fdcbcafe" class="nb"><span class="m"><i>print</i></span> is a varargs function that works much like <span class="m"><i>writes</i></span></p></div>
-<div class="fx nb" id="c-449ae0b7" data-kind="code"><div class="fx-r"><svg class="tx" data-d="51" viewBox="9.36 11.26 85.28 11.16" width="8.528em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>print</text>
+<div class="fx nb" id="c-449ae0b7" data-kind="code"><div class="fx-r"><svg class="tx" data-d="43" viewBox="9.36 11.26 85.28 11.16" width="8.528em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>print</text>
 <text class='t1' x='32.17' y='19.33'>(</text>
 <text class='t2' x='36.04' y='19.33'>x</text>
 <text class='t1' x='41.74' y='19.33'>:<tspan x='46.16'>An</tspan><tspan x='58.89'>y</tspan></text>
 <text class='t2' x='65.95' y='19.33'>.<tspan x='70.38'>.</tspan><tspan x='74.81'>.</tspan></text>
 <text class='t1' x='77.57' y='19.33'>):<tspan x='85.87'>(</tspan><tspan x='90.16'>)</tspan></text></svg></div></div>
 <div class="doc"><p id="p-bd4a9882" class="nb"><span class="m"><i>println</i></span> is a varargs function that works much like <span class="m"><i>writes</i></span>, but in addition appends a final newline character "<br>n" at the same time.</p></div>
-<div class="fx nb" id="c-7f02dbce" data-kind="code"><div class="fx-r"><svg class="tx" data-d="52" viewBox="9.36 11.26 93.24 11.16" width="9.324em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>println</text>
+<div class="fx nb" id="c-7f02dbce" data-kind="code"><div class="fx-r"><svg class="tx" data-d="44" viewBox="9.36 11.26 93.24 11.16" width="9.324em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>println</text>
 <text class='t1' x='40.13' y='19.33'>(</text>
 <text class='t2' x='44.01' y='19.33'>x</text>
 <text class='t1' x='49.7' y='19.33'>:<tspan x='54.13'>An</tspan><tspan x='66.86'>y</tspan></text>
 <text class='t2' x='73.92' y='19.33'>.<tspan x='78.34'>.</tspan><tspan x='82.77'>.</tspan></text>
 <text class='t1' x='85.54' y='19.33'>):<tspan x='93.84'>(</tspan><tspan x='98.13'>)</tspan></text></svg></div></div>
 <div class="doc"><p id="p-05310e3c" class="nb"><span class="m"><i>flush</i></span> any output to the stream that is still buffered.</p></div>
-<div class="fx nb" id="c-78d41a3e" data-kind="code"><div class="fx-r"><svg class="tx" data-d="53" viewBox="9.36 11.26 43.09 11.16" width="4.309em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>ﬂush</text>
+<div class="fx nb" id="c-78d41a3e" data-kind="code"><div class="fx-r"><svg class="tx" data-d="45" viewBox="9.36 11.26 43.09 11.16" width="4.309em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>ﬂush</text>
 <text class='t1' x='31.09' y='19.33'>(<tspan x='35.38'>):</tspan><tspan x='43.69'>(</tspan><tspan x='47.98'>)</tspan></text></svg></div></div>
-<div class="doc"><p id="p-78a1b63c-2" class="nb"><span class="m"><i>close</i></span> the stream.</p></div>
-<div class="fx nb" id="c-b29cab0b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="54" viewBox="-0.60 11.26 53.54 53.50" width="5.354em" height="5.350em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>close</text>
+<div class="doc"><p id="p-78a1b63c" class="nb"><span class="m"><i>close</i></span> the stream.</p></div>
+<div class="fx nb" id="c-b29cab0b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="46" viewBox="-0.60 11.26 53.54 53.50" width="5.354em" height="5.350em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>close</text>
 <text class='t1' x='31.59' y='19.33'>(<tspan x='35.88'>):</tspan><tspan x='44.18'>(</tspan><tspan x='48.47'>)</tspan></text>
 <text class='t0' x='0' y='39.75'>end<tspan x='0' y='64.16'>end</tspan></text></svg></div></div>
 </section>
 <section class="sec" data-num="30.5" data-title="Set">
 <h2 id="s-set" class="nb"><span class="num">30.5</span> Set</h2>
 <p class="standfirst">The listing below is made from <code>Library/Set.fsi</code> of the revival’s repository, as the specification’s build makes it.</p>
-<div class="fx nb" id="c-3f79b545" data-kind="code"><div class="fx-r"><svg class="tx" data-d="55" viewBox="-0.60 11.92 145.80 51.35" width="14.580em" height="5.135em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
+<div class="fx nb" id="c-3f79b545" data-kind="code"><div class="fx-r"><svg class="tx" data-d="47" viewBox="-0.60 11.92 145.80 51.35" width="14.580em" height="5.135em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
 <text class='t1' x='18.46' y='19.33'>Set</text>
 <text class='t0' x='0' y='39.75'>import</text>
 <text class='t1' x='34.15' y='39.75'>Con<tspan x='51.58'>tainmen</tspan><tspan x='86.73'>t</tspan></text>
@@ -1176,13 +1127,13 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='127.99' y='60.17'>.<tspan x='132.42'>.</tspan><tspan x='136.85'>.</tspan></text>
 <text class='t5' x='139.62' y='60.17'>}</text></svg></div></div>
 <div class="doc"><p id="p-e5e47542" class="nb">Thrown when taking big intersection of no sets.</p></div>
-<div class="fx nb" id="c-0afada16" data-kind="code"><div class="fx-r"><svg class="tx" data-d="56" viewBox="-0.60 11.81 266.23 10.33" width="26.623em" height="1.033em" fill="currentColor"><text class='t0' x='0' y='19.33'>object</text>
+<div class="fx nb" id="c-0afada16" data-kind="code"><div class="fx-r"><svg class="tx" data-d="48" viewBox="-0.60 11.81 266.23 10.33" width="26.623em" height="1.033em" fill="currentColor"><text class='t0' x='0' y='19.33'>object</text>
 <text class='t1' x='34.15' y='19.33'>Empt<tspan x='58.36'>yIn</tspan><tspan x='72.48'>tersection</tspan></text>
 <text class='t0' x='117.39' y='19.33'>extends</text>
 <text class='t1' x='156.77' y='19.33'>Unc<tspan x='173.93'>hec</tspan><tspan x='188.04'>k</tspan><tspan x='193.03'>edException</tspan></text>
 <text class='t0' x='249.34' y='19.33'>end</text></svg></div></div>
 <div class="doc"><p id="p-9ef6e44b" class="nb">Sets represented using a (size-balanced) tree structure. The underlying type <span class="m"><i>E</i></span> must support comparison using <span class="m">&lt;</span> and <span class="m">=</span>. When generated, these sets produce their elements in sorted order.</p></div>
-<div class="fx nb" id="c-f5afafbd" data-kind="code"><div class="fx-r"><svg class="tx" data-d="57" viewBox="-0.60 11.26 309.02 298.68" width="30.902em" height="29.868em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
+<div class="fx nb" id="c-f5afafbd" data-kind="code"><div class="fx-r"><svg class="tx" data-d="49" viewBox="-0.60 11.26 309.02 298.68" width="30.902em" height="29.868em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
 <text class='t1' x='28.92' y='19.33'>Set</text>
 <text class='t7' x='42.76' y='19.33'></text>
 <text class='t2' x='46.77' y='19.33'>E</text>
@@ -1313,7 +1264,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='184.75' y='305.85'>E</text>
 <text class='t7' x='192.68' y='305.85'></text></svg></div></div>
 <div class="doc"><p id="p-c1e357f4" class="nb">Symmetric difference: all elements in exactly one of the two sets.</p></div>
-<div class="fx nb" id="c-d13a1395" data-kind="code"><div class="fx-r"><svg class="tx" data-d="58" viewBox="6.87 10.36 201.29 136.29" width="20.129em" height="13.629em" fill="currentColor"><text class='t0' x='7.47' y='19.43'>opr<tspan x='27.59'>SYMDIFF</tspan></text>
+<div class="fx nb" id="c-d13a1395" data-kind="code"><div class="fx-r"><svg class="tx" data-d="50" viewBox="6.87 10.36 201.29 136.29" width="20.129em" height="13.629em" fill="currentColor"><text class='t0' x='7.47' y='19.43'>opr<tspan x='27.59'>SYMDIFF</tspan></text>
 <text class='t6' x='64.2' y='11.36'></text>
 <text class='t0' x='68.77' y='19.43'>self</text>
 <text class='t2' x='89.69' y='19.43'>,<tspan x='94.12'>t</tspan></text>
@@ -1406,7 +1357,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t6' x='146.46' y='134.5'></text>
 <text class='t1' x='151.02' y='142.57'>:<tspan x='155.45'>Comparison</tspan></text></svg></div></div>
 <div class="doc"><p id="p-b5065ae7" class="nb">Ordered concatenation; use only if you know what you are doing.</p></div>
-<div class="fx nb" id="c-223d814d" data-kind="code"><div class="fx-r"><svg class="tx" data-d="59" viewBox="-0.60 10.36 450.20 337.04" width="45.020em" height="33.704em" fill="currentColor"><text class='t4' x='7.47' y='19.43'>c<tspan x='11.55'>onc</tspan><tspan x='26.31'>at</tspan></text>
+<div class="fx nb" id="c-223d814d" data-kind="code"><div class="fx-r"><svg class="tx" data-d="51" viewBox="-0.60 10.36 450.20 337.04" width="45.020em" height="33.704em" fill="currentColor"><text class='t4' x='7.47' y='19.43'>c<tspan x='11.55'>onc</tspan><tspan x='26.31'>at</tspan></text>
 <text class='t6' x='35.66' y='11.36'></text>
 <text class='t2' x='40.23' y='19.43'>t</text>
 <text class='t8' x='43.82' y='20.92'>2</text>
@@ -1633,7 +1584,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <section class="sec" data-num="30.6" data-title="Map">
 <h2 id="s-map" class="nb"><span class="num">30.6</span> Map</h2>
 <p class="standfirst">The listing below is made from <code>Library/Map.fsi</code> of the revival’s repository, as the specification’s build makes it.</p>
-<div class="fx nb" id="c-cbb2d72f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="60" viewBox="-0.60 11.92 258.11 114.11" width="25.811em" height="11.411em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
+<div class="fx nb" id="c-cbb2d72f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="52" viewBox="-0.60 11.92 258.11 114.11" width="25.811em" height="11.411em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
 <text class='t1' x='18.46' y='19.33'>Map</text>
 <text class='t0' x='0' y='39.75'>import</text>
 <text class='t1' x='34.15' y='39.75'>Co<tspan x='46.05'>v</tspan><tspan x='50.75'>arian</tspan><tspan x='72.64'>tCollection</tspan></text>
@@ -1669,7 +1620,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='74.8' y='105.01'>Unc<tspan x='91.96'>hec</tspan><tspan x='106.07'>k</tspan><tspan x='111.05'>edException</tspan></text>
 <text class='t0' x='0' y='125.43'>end</text></svg></div></div>
 <div class="doc"><p id="p-6d690328" class="nb">Note that the map interface is purely functional; methods return a fresh map rather than updating the receiving map in place. Methods that operate on a particular key leave the rest of the map untouched unless otherwise specified.</p></div>
-<div class="fx nb" id="c-afab1f84" data-kind="code"><div class="fx-r"><svg class="tx" data-d="61" viewBox="-0.60 11.26 294.06 174.65" width="29.406em" height="17.465em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
+<div class="fx nb" id="c-afab1f84" data-kind="code"><div class="fx-r"><svg class="tx" data-d="53" viewBox="-0.60 11.26 294.06 174.65" width="29.406em" height="17.465em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
 <text class='t1' x='28.92' y='19.33'>Map</text>
 <text class='t7' x='48.57' y='19.33'></text>
 <text class='t1' x='52.58' y='19.33'>Key</text>
@@ -1731,15 +1682,8 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t7' x='121.72' y='182.81'></text>
 <text class='t1' x='125.74' y='182.81'>V<tspan x='132.38'>al</tspan></text>
 <text class='t7' x='140.13' y='182.81'></text></svg></div></div>
-<div class="doc"><p id="p-1f060ff7" class="nb">The two-argument version of <span class="m"><i>member</i></span> returns the default value <span class="m"><i>v</i></span> if the key is absent from the map.</p></div>
-<div class="fx nb" id="c-4c32dbb1" data-kind="code"><div class="fx-r"><svg class="tx" data-d="62" viewBox="9.36 11.26 118.70 11.16" width="11.870em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>memb<tspan x='34.91'>er</tspan></text>
-<text class='t1' x='44.77' y='19.33'>(</text>
-<text class='t2' x='48.64' y='19.33'>x</text>
-<text class='t1' x='54.34' y='19.33'>:<tspan x='58.77'>Key</tspan></text>
-<text class='t2' x='76.34' y='19.33'>,<tspan x='80.77'>v</tspan></text>
-<text class='t1' x='85.95' y='19.33'>:<tspan x='90.38'>V</tspan><tspan x='97.02'>al</tspan><tspan x='104.77'>):</tspan><tspan x='113.07'>V</tspan><tspan x='119.72'>al</tspan></text></svg></div></div>
 <div class="doc"><p id="p-fc35a25b" class="nb"><span class="m"><i>minimum</i></span> and <span class="m"><i>maximum</i></span> refer to the key.</p></div>
-<div class="fx nb" id="c-1a7dbd32" data-kind="code"><div class="fx-r"><svg class="tx" data-d="63" viewBox="9.36 10.36 240.13 115.57" width="24.013em" height="11.557em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>minimum</text>
+<div class="fx nb" id="c-1a7dbd32" data-kind="code"><div class="fx-r"><svg class="tx" data-d="54" viewBox="9.36 10.36 240.13 115.57" width="24.013em" height="11.557em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>minimum</text>
 <text class='t1' x='52.23' y='19.43'>(<tspan x='56.52'>):</tspan><tspan x='64.82'>Ma</tspan><tspan x='78.66'>yb</tspan><tspan x='89.72'>e</tspan></text>
 <text class='t6' x='94.15' y='11.36'><tspan x='95.54' y='11.36'></tspan></text>
 <text class='t1' x='99.69' y='19.43'>(Key</text>
@@ -1798,7 +1742,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='239.48' y='121.84'>)</text>
 <text class='t6' x='243.35' y='113.77'><tspan x='244.74' y='113.77'></tspan></text></svg></div></div>
 <div class="doc"><p id="p-c6d83a08" class="nb">If no mapping presently exists, maps <span class="m"><i>k</i></span> to <span class="m"><i>v</i></span>.</p></div>
-<div class="fx nb" id="c-3e9fff19" data-kind="code"><div class="fx-r"><svg class="tx" data-d="64" viewBox="9.36 11.26 149.68 11.16" width="14.968em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>add</text>
+<div class="fx nb" id="c-3e9fff19" data-kind="code"><div class="fx-r"><svg class="tx" data-d="55" viewBox="9.36 11.26 149.68 11.16" width="14.968em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>add</text>
 <text class='t1' x='26.27' y='19.33'>(</text>
 <text class='t2' x='30.14' y='19.33'>k</text>
 <text class='t1' x='35.64' y='19.33'>:<tspan x='40.07'>Key</tspan></text>
@@ -1810,7 +1754,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='140.04' y='19.33'>V<tspan x='146.68'>al</tspan></text>
 <text class='t7' x='154.43' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-6bf2d5fd" class="nb">Maps <span class="m"><i>k</i></span> to <span class="m"><i>v</i></span>.</p></div>
-<div class="fx nb" id="c-c757ba9f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="65" viewBox="9.36 11.26 162.13 11.16" width="16.213em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>up<tspan x='19.89'>date</tspan></text>
+<div class="fx nb" id="c-c757ba9f" data-kind="code"><div class="fx-r"><svg class="tx" data-d="56" viewBox="9.36 11.26 162.13 11.16" width="16.213em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>up<tspan x='19.89'>date</tspan></text>
 <text class='t1' x='38.72' y='19.33'>(</text>
 <text class='t2' x='42.59' y='19.33'>k</text>
 <text class='t1' x='48.09' y='19.33'>:<tspan x='52.52'>Key</tspan></text>
@@ -1822,7 +1766,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='152.49' y='19.33'>V<tspan x='159.13'>al</tspan></text>
 <text class='t7' x='166.88' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-f65668c3" class="nb">Eliminate any mapping for key <span class="m"><i>k</i></span>.</p></div>
-<div class="fx nb" id="c-c006b19b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="66" viewBox="9.36 11.26 130.39 11.16" width="13.039em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>delete</text>
+<div class="fx nb" id="c-c006b19b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="57" viewBox="9.36 11.26 130.39 11.16" width="13.039em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>delete</text>
 <text class='t1' x='35.41' y='19.33'>(</text>
 <text class='t2' x='39.28' y='19.33'>k</text>
 <text class='t1' x='44.78' y='19.33'>:<tspan x='49.21'>Key</tspan><tspan x='66.78'>):</tspan><tspan x='75.08'>Map</tspan></text>
@@ -1837,7 +1781,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <li><p id="p-4034f8c3" class="nb">If <span class="m"><i>k</i></span> maps to value <span class="m"><i>v</i></span>, <span class="m"><i>f</i></span> is passed <span class="m"><span class="ty">Just</span>⟦<span class="ty">Val</span>⟧(<i>v</i>)</span></p></li>
 </ul>
 <p id="p-ed0428cb" class="nb">If <span class="m"><i>f</i></span> returns <span class="m"><span class="ty">Nothing</span></span>, any mapping for <span class="m"><i>k</i></span> is deleted; otherwise, <span class="m"><i>k</i></span> is mapped to the value contained in the result.</p></div>
-<div class="fx nb" id="c-2ea94b85" data-kind="code"><div class="fx-r"><svg class="tx" data-d="67" viewBox="9.36 10.36 290.31 13.16" width="29.031em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>up<tspan x='19.89'>dateWith</tspan></text>
+<div class="fx nb" id="c-2ea94b85" data-kind="code"><div class="fx-r"><svg class="tx" data-d="58" viewBox="9.36 10.36 290.31 13.16" width="29.031em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>up<tspan x='19.89'>dateWith</tspan></text>
 <text class='t6' x='60.14' y='11.36'></text>
 <text class='t2' x='64.71' y='19.43'>f</text>
 <text class='t1' x='70.66' y='19.43'>:<tspan x='75.09'>Ma</tspan><tspan x='88.92'>yb</tspan><tspan x='99.99'>e</tspan></text>
@@ -1859,7 +1803,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='280.67' y='19.43'>V<tspan x='287.31'>al</tspan></text>
 <text class='t7' x='295.06' y='19.43'></text></svg></div></div>
 <div class="doc"><p id="p-df1850fa" class="nb"><span class="m">∪</span> favors the leftmost value when a key occurs in both maps.</p></div>
-<div class="fx nb" id="c-d2840f65" data-kind="code"><div class="fx-r"><svg class="tx" data-d="68" viewBox="9.36 10.36 222.78 13.16" width="22.278em" height="1.316em" fill="currentColor"><text class='t0' x='9.96' y='19.43'>opr</text>
+<div class="fx nb" id="c-d2840f65" data-kind="code"><div class="fx-r"><svg class="tx" data-d="59" viewBox="9.36 10.36 222.78 13.16" width="22.278em" height="1.316em" fill="currentColor"><text class='t0' x='9.96' y='19.43'>opr</text>
 <text class='t5' x='30.08' y='19.43'>∪</text>
 <text class='t6' x='36.72' y='11.36'></text>
 <text class='t0' x='41.29' y='19.43'>self</text>
@@ -1879,7 +1823,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='213.14' y='19.43'>V<tspan x='219.78'>al</tspan></text>
 <text class='t7' x='227.53' y='19.43'></text></svg></div></div>
 <div class="doc"><p id="p-f6c9f151" class="nb"><span class="m">⊎</span> (disjoint union) throws the <span class="m"><span class="ty">KeyOverlap</span></span> exception when a key occurs in both maps.</p></div>
-<div class="fx nb" id="c-c973b05c" data-kind="code"><div class="fx-r"><svg class="tx" data-d="69" viewBox="9.36 10.36 222.78 13.16" width="22.278em" height="1.316em" fill="currentColor"><text class='t0' x='9.96' y='19.43'>opr</text>
+<div class="fx nb" id="c-c973b05c" data-kind="code"><div class="fx-r"><svg class="tx" data-d="60" viewBox="9.36 10.36 222.78 13.16" width="22.278em" height="1.316em" fill="currentColor"><text class='t0' x='9.96' y='19.43'>opr</text>
 <text class='t5' x='30.08' y='19.43'></text>
 <text class='t6' x='36.72' y='11.36'></text>
 <text class='t0' x='41.29' y='19.43'>self</text>
@@ -1899,7 +1843,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='213.14' y='19.43'>V<tspan x='219.78'>al</tspan></text>
 <text class='t7' x='227.53' y='19.43'></text></svg></div></div>
 <div class="doc"><p id="p-62bc2c04" class="nb">The <span class="m"><i>union</i></span> method takes a function <span class="m"><i>f</i></span> used to combine the values of keys that overlap.</p></div>
-<div class="fx nb" id="c-e41b9e20" data-kind="code"><div class="fx-r"><svg class="tx" data-d="70" viewBox="9.36 10.36 303.78 13.16" width="30.378em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>union</text>
+<div class="fx nb" id="c-e41b9e20" data-kind="code"><div class="fx-r"><svg class="tx" data-d="61" viewBox="9.36 10.36 303.78 13.16" width="30.378em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>union</text>
 <text class='t6' x='35.42' y='11.36'></text>
 <text class='t2' x='39.99' y='19.43'>f</text>
 <text class='t1' x='45.94' y='19.43'>:<tspan x='50.37'>(Key</tspan></text>
@@ -1926,7 +1870,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t7' x='308.53' y='19.43'></text></svg></div></div>
 <div class="doc"><p id="p-2f10619b" class="nb"><span class="m"><i>combine</i></span> is the “swiss army knife” combinator on pairs of maps. We call <span class="m"><i>f</i></span> on keys present in both input maps. We call <span class="m"><i>doThis</i></span> on keys present in <span class="m"><span class="kw">self</span></span> but not in <span class="m"><i>that</i></span>. We call <span class="m"><i>doThat</i></span> on keys present in <span class="m"><i>that</i></span> but not in <span class="m"><span class="kw">self</span></span>. When any of these functions returns <span class="m"><i>r</i> = <span class="ty">Just</span>⟦<span class="ty">Result</span>⟧</span>, the key is mapped to <span class="m"><i>r</i>.<i>get</i>()</span> in the result. When any of these functions returns <span class="m"><span class="ty">Nothing</span>⟦<span class="ty">Result</span>⟧</span>, there is no mapping for the key in the result.</p>
 <p id="p-abf3fe67" class="nb"><span class="m"><i>mapThis</i></span> must be equivalent to <span class="m"><i>mapFilter</i>(<i>doThis</i>)</span> and <span class="m"><i>mapThat</i></span> must be equivalent to <span class="m"><i>mapFilter</i>(<i>doThat</i>)</span>; they are included because often they can do their jobs without traversing their argument (eg. for union and interesection operations we can pass through or discard whole submaps without traversing them).</p></div>
-<div class="fx nb" id="c-de2914f2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="71" viewBox="9.36 11.26 314.26 113.28" width="31.426em" height="11.328em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>c<tspan x='14.04'>ombine</tspan></text>
+<div class="fx nb" id="c-de2914f2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="62" viewBox="9.36 11.26 314.26 113.28" width="31.426em" height="11.328em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>c<tspan x='14.04'>ombine</tspan></text>
 <text class='t7' x='45.85' y='19.33'></text>
 <text class='t1' x='49.86' y='19.33'>That</text>
 <text class='t2' x='71.44' y='19.33'>,</text>
@@ -2009,7 +1953,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='259.03' y='121.44'>Result</text>
 <text class='t7' x='286.9' y='121.44'></text></svg></div></div>
 <div class="doc"><p id="p-2d6f850c" class="nb"><span class="m"><span class="kw">self</span>.<i>mapFilter</i>(<i>f</i>)</span> is equivalent to:</p>
-<div class="fx nb" id="c-853c5f31" data-kind="code"><div class="fx-r"><svg class="tx" data-d="72" viewBox="-0.60 10.36 181.05 13.16" width="18.105em" height="1.316em" fill="currentColor"><text class='t1' x='0' y='19.43'>%</text>
+<div class="fx nb" id="c-853c5f31" data-kind="code"><div class="fx-r"><svg class="tx" data-d="63" viewBox="-0.60 10.36 181.05 13.16" width="18.105em" height="1.316em" fill="currentColor"><text class='t1' x='0' y='19.43'>%</text>
 <text class='t6' x='8.3' y='11.36'></text>
 <text class='t2' x='15.77' y='19.43'>k</text>
 <text class='t5' x='24.04' y='19.43'>→</text><path class='nw' transform='translate(24.04 19.43) scale(0.00973 -0.00973)' d='M97 236V101Q98 88 94.5 77.5Q91 67 76.5 67.0Q62 67 58.5 77.5Q55 88 56 101V411Q55 424 58.5 434.5Q62 445 76.5 445.0Q91 445 94.5 434.5Q98 424 97 411V276Q103 278 114.0 274.0Q125 270 125.0 256.0Q125 242 114.0 238.0Q103 234 97 236Z'/>
@@ -2030,7 +1974,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='168.5' y='19.43'>)</text>
 <text class='t6' x='174.04' y='11.36'></text></svg></div></div>
 <p id="p-fd9b57ad" class="nb">It fuses generation, mapping, and filtering.</p></div>
-<div class="fx nb" id="c-cd392a90" data-kind="code"><div class="fx-r"><svg class="tx" data-d="73" viewBox="-0.60 10.36 420.52 299.48" width="42.052em" height="29.948em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>mapFilter</text>
+<div class="fx nb" id="c-cd392a90" data-kind="code"><div class="fx-r"><svg class="tx" data-d="64" viewBox="-0.60 10.36 420.52 299.48" width="42.052em" height="29.948em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>mapFilter</text>
 <text class='t7' x='53.56' y='19.43'></text>
 <text class='t1' x='57.58' y='19.43'>Result</text>
 <text class='t7' x='85.44' y='19.43'></text>
@@ -2270,10 +2214,10 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <section class="sec" data-num="30.7" data-title="Sparse">
 <h2 id="s-sparse" class="nb"><span class="num">30.7</span> Sparse</h2>
 <p class="standfirst">The listing below is made from <code>Library/Sparse.fsi</code> of the revival’s repository, as the specification’s build makes it.</p>
-<div class="fx nb" id="c-a96dc4f2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="74" viewBox="-0.60 11.92 47.97 10.22" width="4.797em" height="1.022em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
+<div class="fx nb" id="c-a96dc4f2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="65" viewBox="-0.60 11.92 47.97 10.22" width="4.797em" height="1.022em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
 <text class='t1' x='18.46' y='19.33'>Sparse</text></svg></div></div>
 <div class="doc"><p id="p-eae27d54" class="nb">Trim array <span class="m"><i>v</i></span> to length <span class="m"><i>l</i></span>.</p></div>
-<div class="fx nb" id="c-3bd8e2f5" data-kind="code"><div class="fx-r"><svg class="tx" data-d="75" viewBox="-0.60 10.36 209.89 13.16" width="20.989em" height="1.316em" fill="currentColor"><text class='t4' x='0' y='19.43'>trim</text>
+<div class="fx nb" id="c-3bd8e2f5" data-kind="code"><div class="fx-r"><svg class="tx" data-d="66" viewBox="-0.60 10.36 209.89 13.16" width="20.989em" height="1.316em" fill="currentColor"><text class='t4' x='0' y='19.43'>trim</text>
 <text class='t7' x='19.48' y='19.43'></text>
 <text class='t2' x='23.49' y='19.43'>T</text>
 <text class='t7' x='30.7' y='19.43'></text>
@@ -2297,7 +2241,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='194.71' y='19.43'>32</text>
 <text class='t7' x='204.67' y='19.43'></text></svg></div></div>
 <div class="doc"><p id="p-8be5b3e8" class="nb">Sparse vector, represented as ordered sequence of index/value pairs. Absent entries are 0.</p></div>
-<div class="fx nb" id="c-03dfbc93" data-kind="code"><div class="fx-r"><svg class="tx" data-d="76" viewBox="-0.60 10.36 261.08 50.52" width="26.108em" height="5.052em" fill="currentColor"><text class='t0' x='0' y='19.43'>object</text>
+<div class="fx nb" id="c-03dfbc93" data-kind="code"><div class="fx-r"><svg class="tx" data-d="67" viewBox="-0.60 10.36 261.08 50.52" width="26.108em" height="5.052em" fill="currentColor"><text class='t0' x='0' y='19.43'>object</text>
 <text class='t1' x='34.15' y='19.43'>SparseV<tspan x='69.1'>ector</tspan></text>
 <text class='t7' x='90.72' y='19.43'></text>
 <text class='t2' x='94.73' y='19.43'>T<tspan x='101.38'>,</tspan></text>
@@ -2325,7 +2269,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t7' x='97.56' y='39.85'></text>
 <text class='t0' x='0' y='60.27'>end</text></svg></div></div>
 <div class="doc"><p id="p-4bdeb549" class="nb"><span class="m"><i>sparse</i></span> constructs a sparse vector from dense vector.</p></div>
-<div class="fx nb" id="c-d310cd52" data-kind="code"><div class="fx-r"><svg class="tx" data-d="77" viewBox="-0.60 10.36 348.82 13.16" width="34.882em" height="1.316em" fill="currentColor"><text class='t4' x='0' y='19.43'>sp<tspan x='8.66'>arse</tspan></text>
+<div class="fx nb" id="c-d310cd52" data-kind="code"><div class="fx-r"><svg class="tx" data-d="68" viewBox="-0.60 10.36 348.82 13.16" width="34.882em" height="1.316em" fill="currentColor"><text class='t4' x='0' y='19.43'>sp<tspan x='8.66'>arse</tspan></text>
 <text class='t7' x='27.35' y='19.43'></text>
 <text class='t2' x='31.37' y='19.43'>T</text>
 <text class='t0' x='41.34' y='19.43'>extends</text>
@@ -2352,7 +2296,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='333.2' y='19.43'>,<tspan x='337.62'>n</tspan></text>
 <text class='t7' x='343.6' y='19.43'></text></svg></div></div>
 <div class="doc"><p id="p-0e567ee3" class="nb">Compressed sparse row representation. A dense array sparse row vectors.</p></div>
-<div class="fx nb" id="c-fb9e6f6b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="78" viewBox="-0.60 11.26 254.69 70.04" width="25.469em" height="7.004em" fill="currentColor"><text class='t0' x='0' y='19.33'>object</text>
+<div class="fx nb" id="c-fb9e6f6b" data-kind="code"><div class="fx-r"><svg class="tx" data-d="69" viewBox="-0.60 11.26 254.69 70.04" width="25.469em" height="7.004em" fill="currentColor"><text class='t0' x='0' y='19.33'>object</text>
 <text class='t1' x='34.15' y='19.33'>Csr</text>
 <text class='t7' x='49.18' y='19.33'></text>
 <text class='t2' x='53.19' y='19.33'>N</text>
@@ -2384,7 +2328,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t7' x='114.28' y='60.27'></text>
 <text class='t0' x='0' y='80.7'>end</text></svg></div></div>
 <div class="doc"><p id="p-82975933" class="nb">A compressed sparse column matrix is just the transpose of a Csr matrix.</p></div>
-<div class="fx nb" id="c-06b6da31" data-kind="code"><div class="fx-r"><svg class="tx" data-d="79" viewBox="-0.60 11.26 251.00 94.45" width="25.100em" height="9.445em" fill="currentColor"><text class='t0' x='0' y='19.33'>object</text>
+<div class="fx nb" id="c-06b6da31" data-kind="code"><div class="fx-r"><svg class="tx" data-d="70" viewBox="-0.60 11.26 251.00 94.45" width="25.100em" height="9.445em" fill="currentColor"><text class='t0' x='0' y='19.33'>object</text>
 <text class='t1' x='34.15' y='19.33'>Csc</text>
 <text class='t7' x='49.7' y='19.33'></text>
 <text class='t2' x='53.71' y='19.33'>N</text>
@@ -2419,7 +2363,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <section class="sec" data-num="30.8" data-title="Heap">
 <h2 id="s-heap" class="nb"><span class="num">30.8</span> Heap</h2>
 <p class="standfirst">The listing below is made from <code>Library/Heap.fsi</code> of the revival’s repository, as the specification’s build makes it.</p>
-<div class="fx nb" id="c-da3acc04" data-kind="code"><div class="fx-r"><svg class="tx" data-d="80" viewBox="-0.60 11.92 42.07 10.22" width="4.207em" height="1.022em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
+<div class="fx nb" id="c-da3acc04" data-kind="code"><div class="fx-r"><svg class="tx" data-d="71" viewBox="-0.60 11.92 42.07 10.22" width="4.207em" height="1.022em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
 <text class='t1' x='18.46' y='19.33'>Heap</text></svg></div></div>
 <div class="doc"><p id="p-8b8deacf" class="nb">Mergeable, pure priority queues (heaps).</p>
 <p id="p-6fdbf04a" class="nb">At the moment, we are baking off several potential priority queue implementations, based on part on some advice from “Purely Functional Data Structures” by Okasaki [<a class="cite" href="references.html#ref-functionalDS">functionalDS</a>].</p>
@@ -2429,7 +2373,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <li><p id="p-da054dc4" class="nb">Splay heaps (noted as “fastest in practice”, borne out by other experiments). Problem: <span class="m"><i>O</i>(<i>n</i>)</span> merge operation, vs <span class="m"><i>O</i>(lg <i>n</i>)</span> for everything else. If we build heaps by performing reductions over a generator, with each iteration generating a few elements, this will be a problem. This is not yet implemented.</p></li>
 </ul>
 <p id="p-d26be151" class="nb">Minimum complete implementation of <span class="m"><span class="ty">Heap</span>⟦<i>K</i>, <i>V</i>⟧</span>:</p>
-<div class="fx nb" id="c-b3e438dc" data-kind="code"><div class="fx-r"><svg class="tx" data-d="81" viewBox="-0.60 11.26 96.49 93.95" width="9.649em" height="9.395em" fill="currentColor"><text class='t1' x='0' y='19.33'>%</text>
+<div class="fx nb" id="c-b3e438dc" data-kind="code"><div class="fx-r"><svg class="tx" data-d="72" viewBox="-0.60 11.26 96.49 93.95" width="9.649em" height="9.395em" fill="currentColor"><text class='t1' x='0' y='19.33'>%</text>
 <text class='t4' x='8.3' y='19.33'>empty</text>
 <text class='t1' x='0' y='39.75'>%</text>
 <text class='t4' x='8.3' y='39.75'>singleton</text>
@@ -2445,7 +2389,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='65.63' y='101.12'>K<tspan x='74.25'>,</tspan><tspan x='78.68'>V</tspan></text>
 <text class='t7' x='86.71' y='101.12'></text>
 <text class='t6' x='90.72' y='93.05'></text></svg></div></div></div>
-<div class="fx nb" id="c-1a640783" data-kind="code"><div class="fx-r"><svg class="tx" data-d="82" viewBox="-0.60 10.36 207.52 32.58" width="20.752em" height="3.258em" fill="currentColor"><text class='t0' x='0' y='19.43'>trait</text>
+<div class="fx nb" id="c-1a640783" data-kind="code"><div class="fx-r"><svg class="tx" data-d="73" viewBox="-0.60 10.36 207.52 32.58" width="20.752em" height="3.258em" fill="currentColor"><text class='t0' x='0' y='19.43'>trait</text>
 <text class='t1' x='28.92' y='19.43'>Heap</text>
 <text class='t7' x='51.34' y='19.43'></text>
 <text class='t2' x='55.35' y='19.43'>K<tspan x='63.97'>,</tspan><tspan x='68.4'>V</tspan></text>
@@ -2461,14 +2405,14 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t4' x='51.86' y='39.85'>isEmpty</text>
 <text class='t1' x='88.01' y='39.85'>(<tspan x='92.3'>):</tspan><tspan x='100.61'>Bo</tspan><tspan x='112.92'>olean</tspan></text></svg></div></div>
 <div class="doc"><p id="p-42aa48bb" class="nb">Given an instance of <span class="m"><span class="ty">Heap</span>⟦<i>K</i>, <i>V</i>⟧</span>, get the empty <span class="m"><span class="ty">Heap</span>⟦<i>K</i>, <i>V</i>⟧</span>.</p></div>
-<div class="fx nb" id="c-72c484fd" data-kind="code"><div class="fx-r"><svg class="tx" data-d="83" viewBox="9.36 11.26 126.31 11.16" width="12.631em" height="1.116em" fill="currentColor"><text class='t0' x='9.96' y='19.33'>getter</text>
+<div class="fx nb" id="c-72c484fd" data-kind="code"><div class="fx-r"><svg class="tx" data-d="74" viewBox="9.36 11.26 126.31 11.16" width="12.631em" height="1.116em" fill="currentColor"><text class='t0' x='9.96' y='19.33'>getter</text>
 <text class='t4' x='44.11' y='19.33'>empty</text>
 <text class='t1' x='70.96' y='19.33'>(<tspan x='75.25'>):</tspan><tspan x='83.55'>Heap</tspan></text>
 <text class='t7' x='105.97' y='19.33'></text>
 <text class='t2' x='109.98' y='19.33'>K<tspan x='118.6'>,</tspan><tspan x='123.03'>V</tspan></text>
 <text class='t7' x='131.06' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-33da5ae2" class="nb">Get the (key,value) pair with minimal associated key.</p></div>
-<div class="fx nb" id="c-69532b79" data-kind="code"><div class="fx-r"><svg class="tx" data-d="84" viewBox="9.36 10.36 159.43 13.16" width="15.943em" height="1.316em" fill="currentColor"><text class='t0' x='9.96' y='19.43'>getter</text>
+<div class="fx nb" id="c-69532b79" data-kind="code"><div class="fx-r"><svg class="tx" data-d="75" viewBox="9.36 10.36 159.43 13.16" width="15.943em" height="1.316em" fill="currentColor"><text class='t0' x='9.96' y='19.43'>getter</text>
 <text class='t4' x='44.11' y='19.43'>minimum</text>
 <text class='t1' x='86.38' y='19.43'>(<tspan x='90.67'>):</tspan><tspan x='98.97'>Ma</tspan><tspan x='112.8'>yb</tspan><tspan x='123.87'>e</tspan></text>
 <text class='t6' x='128.3' y='11.36'><tspan x='129.69' y='11.36'></tspan></text>
@@ -2477,7 +2421,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='158.79' y='19.43'>)</text>
 <text class='t6' x='162.66' y='11.36'><tspan x='164.04' y='11.36'></tspan></text></svg></div></div>
 <div class="doc"><p id="p-cfcedd1a" class="nb">Given an instance of <span class="m"><span class="ty">Heap</span>⟦<i>K</i>, <i>V</i>⟧</span>, generate a singleton <span class="m"><span class="ty">Heap</span>⟦<i>K</i>, <i>V</i>⟧</span>.</p></div>
-<div class="fx nb" id="c-686ec469" data-kind="code"><div class="fx-r"><svg class="tx" data-d="85" viewBox="9.36 11.26 148.04 11.16" width="14.804em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>singleton</text>
+<div class="fx nb" id="c-686ec469" data-kind="code"><div class="fx-r"><svg class="tx" data-d="76" viewBox="9.36 11.26 148.04 11.16" width="14.804em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>singleton</text>
 <text class='t1' x='49.17' y='19.33'>(</text>
 <text class='t2' x='53.05' y='19.33'>k</text>
 <text class='t1' x='60.21' y='19.33'>:</text>
@@ -2489,7 +2433,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='131.71' y='19.33'>K<tspan x='140.33'>,</tspan><tspan x='144.76'>V</tspan></text>
 <text class='t7' x='152.79' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-d4c16725" class="nb">Return a heap that contains the key-value pairings in both of the heaps passed in.</p></div>
-<div class="fx nb" id="c-d203a1fb" data-kind="code"><div class="fx-r"><svg class="tx" data-d="86" viewBox="9.36 10.36 154.29 13.16" width="15.429em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>mer<tspan x='26.38'>ge</tspan></text>
+<div class="fx nb" id="c-d203a1fb" data-kind="code"><div class="fx-r"><svg class="tx" data-d="77" viewBox="9.36 10.36 154.29 13.16" width="15.429em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>mer<tspan x='26.38'>ge</tspan></text>
 <text class='t6' x='36.3' y='11.36'></text>
 <text class='t2' x='40.86' y='19.43'>h</text>
 <text class='t1' x='46.6' y='19.43'>:<tspan x='51.03'>Heap</tspan></text>
@@ -2502,7 +2446,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='137.97' y='19.43'>K<tspan x='146.59'>,</tspan><tspan x='151.02'>V</tspan></text>
 <text class='t7' x='159.04' y='19.43'></text></svg></div></div>
 <div class="doc"><p id="p-963a6e70" class="nb">Return a heap that contains the additional key-value pairs.</p></div>
-<div class="fx nb" id="c-e1cbdcd2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="87" viewBox="9.36 11.26 134.60 11.16" width="13.460em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>insert</text>
+<div class="fx nb" id="c-e1cbdcd2" data-kind="code"><div class="fx-r"><svg class="tx" data-d="78" viewBox="9.36 11.26 134.60 11.16" width="13.460em" height="1.116em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>insert</text>
 <text class='t1' x='35.73' y='19.33'>(</text>
 <text class='t2' x='39.61' y='19.33'>k</text>
 <text class='t1' x='46.77' y='19.33'>:</text>
@@ -2514,7 +2458,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='118.27' y='19.33'>K<tspan x='126.89'>,</tspan><tspan x='131.32'>V</tspan></text>
 <text class='t7' x='139.35' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-900a5eb2" class="nb">Extract the (key,value) pair with minimal associated key, along with a heap with that key and value pair removed.</p></div>
-<div class="fx nb" id="c-e3f47af8" data-kind="code"><div class="fx-r"><svg class="tx" data-d="88" viewBox="9.36 10.36 209.54 13.16" width="20.954em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>extr<tspan x='26.17'>actMinimum</tspan></text>
+<div class="fx nb" id="c-e3f47af8" data-kind="code"><div class="fx-r"><svg class="tx" data-d="79" viewBox="9.36 10.36 209.54 13.16" width="20.954em" height="1.316em" fill="currentColor"><text class='t4' x='9.96' y='19.43'>extr<tspan x='26.17'>actMinimum</tspan></text>
 <text class='t1' x='82.2' y='19.43'>(<tspan x='86.49'>):</tspan><tspan x='94.79'>Ma</tspan><tspan x='108.63'>yb</tspan><tspan x='119.7'>e</tspan></text>
 <text class='t6' x='124.13' y='11.36'><tspan x='125.51' y='11.36'></tspan></text>
 <text class='t1' x='129.66' y='19.43'>(</text>
@@ -2526,7 +2470,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='208.89' y='19.43'>)</text>
 <text class='t6' x='212.77' y='11.36'><tspan x='214.15' y='11.36'></tspan></text></svg></div></div>
 <div class="doc"><p id="p-9aa39b48" class="nb">Delete the minimum (key,value) pair (if any) from the heap, and return the resulting heap.</p></div>
-<div class="fx nb" id="c-cd29ff64" data-kind="code"><div class="fx-r"><svg class="tx" data-d="89" viewBox="-0.60 11.26 274.88 232.63" width="27.488em" height="23.263em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>deleteMinimum</text>
+<div class="fx nb" id="c-cd29ff64" data-kind="code"><div class="fx-r"><svg class="tx" data-d="80" viewBox="-0.60 11.26 274.88 232.63" width="27.488em" height="23.263em" fill="currentColor"><text class='t4' x='9.96' y='19.33'>deleteMinimum</text>
 <text class='t1' x='77.71' y='19.33'>(<tspan x='82'>):</tspan><tspan x='90.3'>Heap</tspan></text>
 <text class='t7' x='112.72' y='19.33'></text>
 <text class='t2' x='116.73' y='19.33'>K<tspan x='125.35'>,</tspan><tspan x='129.78'>V</tspan></text>
@@ -2606,7 +2550,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='199.53' y='239.8'>K<tspan x='208.15'>,</tspan><tspan x='212.58'>V</tspan></text>
 <text class='t7' x='220.61' y='239.8'></text></svg></div></div>
 <div class="doc"><p id="p-6dd4be28" class="nb">Not actually lazy pairing heaps; these are actually more eager in that they merge siblings incrementally on insertion.</p></div>
-<div class="fx nb" id="c-5e772616" data-kind="code"><div class="fx-r"><svg class="tx" data-d="90" viewBox="-0.60 11.26 227.05 122.35" width="22.705em" height="12.235em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
+<div class="fx nb" id="c-5e772616" data-kind="code"><div class="fx-r"><svg class="tx" data-d="81" viewBox="-0.60 11.26 227.05 122.35" width="22.705em" height="12.235em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
 <text class='t1' x='28.92' y='19.33'>LazyP<tspan x='56.32'>airing</tspan></text>
 <text class='t7' x='81.39' y='19.33'></text>
 <text class='t2' x='85.4' y='19.33'>K<tspan x='94.02'>,</tspan><tspan x='98.45'>V</tspan></text>
@@ -2661,7 +2605,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='176.75' y='129.51'>K<tspan x='185.37'>,</tspan><tspan x='189.8'>V</tspan></text>
 <text class='t7' x='197.83' y='129.51'></text></svg></div></div>
 <div class="doc"><p id="p-c1ca3f54" class="nb">Use these default factories unless you are experimenting. Right now, they yield non-lazy pairing heaps.</p></div>
-<div class="fx nb" id="c-7aef5320" data-kind="code"><div class="fx-r"><svg class="tx" data-d="91" viewBox="-0.60 11.26 214.75 74.03" width="21.475em" height="7.403em" fill="currentColor"><text class='t4' x='0' y='19.33'>emptyHe<tspan x='37.45'>ap</tspan></text>
+<div class="fx nb" id="c-7aef5320" data-kind="code"><div class="fx-r"><svg class="tx" data-d="82" viewBox="-0.60 11.26 214.75 74.03" width="21.475em" height="7.403em" fill="currentColor"><text class='t4' x='0' y='19.33'>emptyHe<tspan x='37.45'>ap</tspan></text>
 <text class='t7' x='48.26' y='19.33'></text>
 <text class='t2' x='52.27' y='19.33'>K<tspan x='60.89'>,</tspan><tspan x='65.32'>V</tspan></text>
 <text class='t7' x='73.35' y='19.33'></text>
@@ -2705,7 +2649,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <section class="sec" data-num="30.9" data-title="SkipList">
 <h2 id="s-skiplist" class="nb"><span class="num">30.9</span> SkipList</h2>
 <p class="standfirst">The listing below is made from <code>Library/SkipList.fsi</code> of the revival’s repository, as the specification’s build makes it.</p>
-<div class="fx nb" id="c-768ec08c" data-kind="code"><div class="fx-r"><svg class="tx" data-d="92" viewBox="-0.60 11.81 97.15 31.03" width="9.715em" height="3.103em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
+<div class="fx nb" id="c-768ec08c" data-kind="code"><div class="fx-r"><svg class="tx" data-d="83" viewBox="-0.60 11.81 97.15 31.03" width="9.715em" height="3.103em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
 <text class='t1' x='18.46' y='19.33'>SkipList</text>
 <text class='t0' x='0' y='39.75'>import</text>
 <text class='t1' x='34.15' y='39.75'>PureList</text>
@@ -2714,7 +2658,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='79.34' y='39.75'>.<tspan x='83.77'>.</tspan><tspan x='88.2'>.</tspan></text>
 <text class='t5' x='90.96' y='39.75'>}</text></svg></div></div>
 <div class="doc"><p id="p-fff17df6" class="nb">A <span class="m"><span class="ty">SkipList</span></span> type consists of a root node and <span class="m"><i>pInverse</i> = <span class="frac"><span>1</span><span><i>p</i></span></span></span>, where the fraction <span class="m"><i>p</i></span> is used in the negative binomial distribution to select random levels for insertion.</p></div>
-<div class="fx nb" id="c-9df21656" data-kind="code"><div class="fx-r"><svg class="tx" data-d="93" viewBox="-0.60 11.26 170.62 31.59" width="17.062em" height="3.159em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
+<div class="fx nb" id="c-9df21656" data-kind="code"><div class="fx-r"><svg class="tx" data-d="84" viewBox="-0.60 11.26 170.62 31.59" width="17.062em" height="3.159em" fill="currentColor"><text class='t0' x='0' y='19.33'>trait</text>
 <text class='t1' x='28.92' y='19.33'>SkipList</text>
 <text class='t7' x='64.81' y='19.33'></text>
 <text class='t1' x='68.83' y='19.33'>Key</text>
@@ -2729,13 +2673,13 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t2' x='74.19' y='39.75'>.<tspan x='78.62'>.</tspan><tspan x='83.05'>.</tspan></text>
 <text class='t5' x='87.48' y='39.75'>}</text></svg></div></div>
 <div class="doc"><p id="p-0081baa9" class="nb">Depracated. Use <span class="m">|<span class="kw">self</span>|</span> instead.</p></div>
-<div class="fx nb" id="c-4c153678" data-kind="code"><div class="fx-r"><svg class="tx" data-d="94" viewBox="4.38 11.26 81.08 11.16" width="8.108em" height="1.116em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>getter</text>
+<div class="fx nb" id="c-4c153678" data-kind="code"><div class="fx-r"><svg class="tx" data-d="85" viewBox="4.38 11.26 81.08 11.16" width="8.108em" height="1.116em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>getter</text>
 <text class='t4' x='39.13' y='19.33'>size</text>
 <text class='t1' x='55.66' y='19.33'>(<tspan x='59.95'>):</tspan></text>
 <text class='t3' x='68.26' y='19.33'>Z</text>
 <text class='t1' x='74.9' y='19.33'>32</text></svg></div></div>
 <div class="doc"><p id="p-6497ad6c" class="nb">The number of values stored.</p></div>
-<div class="fx nb" id="c-f34dd11d" data-kind="code"><div class="fx-r"><svg class="tx" data-d="95" viewBox="4.38 11.26 70.47 11.16" width="7.047em" height="1.116em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>opr</text>
+<div class="fx nb" id="c-f34dd11d" data-kind="code"><div class="fx-r"><svg class="tx" data-d="86" viewBox="4.38 11.26 70.47 11.16" width="7.047em" height="1.116em" fill="currentColor"><text class='t0' x='4.98' y='19.33'>opr</text>
 <text class='t5' x='25.1' y='19.33'>|</text>
 <text class='t0' x='27.87' y='19.33'>self</text>
 <text class='t5' x='48.79' y='19.33'>|</text>
@@ -2743,7 +2687,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t3' x='57.64' y='19.33'>Z</text>
 <text class='t1' x='64.29' y='19.33'>32</text></svg></div></div>
 <div class="doc"><p id="p-0fa05bbd" class="nb">Given a key, try to return a value that matches that key.</p></div>
-<div class="fx nb" id="c-55567182" data-kind="code"><div class="fx-r"><svg class="tx" data-d="96" viewBox="4.38 11.26 120.00 11.16" width="12.000em" height="1.116em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>se<tspan x='13.13'>ar</tspan><tspan x='21.91'>ch</tspan></text>
+<div class="fx nb" id="c-55567182" data-kind="code"><div class="fx-r"><svg class="tx" data-d="87" viewBox="4.38 11.26 120.00 11.16" width="12.000em" height="1.116em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>se<tspan x='13.13'>ar</tspan><tspan x='21.91'>ch</tspan></text>
 <text class='t1' x='32.35' y='19.33'>(</text>
 <text class='t2' x='36.23' y='19.33'>k</text>
 <text class='t1' x='41.73' y='19.33'>:<tspan x='46.15'>Key</tspan><tspan x='63.73'>):</tspan><tspan x='72.03'>Ma</tspan><tspan x='85.87'>yb</tspan><tspan x='96.94'>e</tspan></text>
@@ -2751,7 +2695,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='105.38' y='19.33'>V<tspan x='112.02'>al</tspan></text>
 <text class='t7' x='119.77' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-41d38c12" class="nb">Add a (key, value) pair.</p></div>
-<div class="fx nb" id="c-e0b958e7" data-kind="code"><div class="fx-r"><svg class="tx" data-d="97" viewBox="4.38 11.26 207.66 11.16" width="20.766em" height="1.116em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>add</text>
+<div class="fx nb" id="c-e0b958e7" data-kind="code"><div class="fx-r"><svg class="tx" data-d="88" viewBox="4.38 11.26 207.66 11.16" width="20.766em" height="1.116em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>add</text>
 <text class='t1' x='21.29' y='19.33'>(</text>
 <text class='t2' x='25.16' y='19.33'>k</text>
 <text class='t1' x='30.66' y='19.33'>:<tspan x='35.09'>Key</tspan></text>
@@ -2765,7 +2709,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t4' x='170.12' y='19.33'>pInverse</text>
 <text class='t7' x='207.43' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-7f2824ab" class="nb">Remove a (key, value) pair.</p></div>
-<div class="fx nb" id="c-9795b171" data-kind="code"><div class="fx-r"><svg class="tx" data-d="98" viewBox="4.38 11.26 194.35 11.16" width="19.435em" height="1.116em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>r<tspan x='8.67'>emove</tspan></text>
+<div class="fx nb" id="c-9795b171" data-kind="code"><div class="fx-r"><svg class="tx" data-d="89" viewBox="4.38 11.26 194.35 11.16" width="19.435em" height="1.116em" fill="currentColor"><text class='t4' x='4.98' y='19.33'>r<tspan x='8.67'>emove</tspan></text>
 <text class='t1' x='36.41' y='19.33'>(</text>
 <text class='t2' x='40.28' y='19.33'>k</text>
 <text class='t1' x='45.78' y='19.33'>:<tspan x='50.21'>Key</tspan><tspan x='67.78'>):</tspan><tspan x='76.09'>SkipList</tspan></text>
@@ -2777,7 +2721,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t4' x='156.81' y='19.33'>pInverse</text>
 <text class='t7' x='194.12' y='19.33'></text></svg></div></div>
 <div class="doc"><p id="p-4ac48cf6" class="nb">Merge two Skip Lists.</p></div>
-<div class="fx nb" id="c-c605eb31" data-kind="code"><div class="fx-r"><svg class="tx" data-d="99" viewBox="-0.60 10.36 317.94 99.33" width="31.794em" height="9.933em" fill="currentColor"><text class='t4' x='4.98' y='19.43'>mer<tspan x='21.4'>ge</tspan></text>
+<div class="fx nb" id="c-c605eb31" data-kind="code"><div class="fx-r"><svg class="tx" data-d="90" viewBox="-0.60 10.36 317.94 99.33" width="31.794em" height="9.933em" fill="currentColor"><text class='t4' x='4.98' y='19.43'>mer<tspan x='21.4'>ge</tspan></text>
 <text class='t6' x='31.32' y='11.36'></text>
 <text class='t4' x='35.88' y='19.43'>other</text>
 <text class='t1' x='59.23' y='19.43'>:<tspan x='63.66'>SkipList</tspan></text>
@@ -2823,7 +2767,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <section class="sec" data-num="30.10" data-title="QuickSort">
 <h2 id="s-quicksort" class="nb"><span class="num">30.10</span> QuickSort</h2>
 <p class="standfirst">The listing below is made from <code>Library/QuickSort.fsi</code> of the revival’s repository, as the specification’s build makes it.</p>
-<div class="fx nb" id="c-1a6b3371" data-kind="code"><div class="fx-r"><svg class="tx" data-d="100" viewBox="-0.60 11.81 81.68 31.03" width="8.168em" height="3.103em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
+<div class="fx nb" id="c-1a6b3371" data-kind="code"><div class="fx-r"><svg class="tx" data-d="91" viewBox="-0.60 11.81 81.68 31.03" width="8.168em" height="3.103em" fill="currentColor"><text class='t0' x='0' y='19.33'>api</text>
 <text class='t1' x='18.46' y='19.33'>Quic<tspan x='38.66'>kSort</tspan></text>
 <text class='t0' x='0' y='39.75'>import</text>
 <text class='t1' x='34.15' y='39.75'>List</text>
@@ -2832,7 +2776,7 @@ svg.tx text.t11{font-family:ptmr8r;font-size:9.93px}
 <text class='t1' x='58.7' y='39.75'>List</text>
 <text class='t5' x='75.49' y='39.75'>}</text></svg></div></div>
 <div class="doc"><p id="p-da1486c7" class="nb"><code>http://en.wikipedia.org/wiki/Quicksort</code><a class="ed arch" href="https://web.archive.org/web/2008/http://en.wikipedia.org/wiki/Quicksort" title="This edition’s link to a copy of the page in the Internet Archive">archived copy</a></p></div>
-<div class="fx nb" id="c-55c77180" data-kind="code"><div class="fx-r"><svg class="tx" data-d="101" viewBox="-0.60 10.36 338.41 116.17" width="33.841em" height="11.617em" fill="currentColor"><text class='t4' x='0' y='19.43'>quicksort</text>
+<div class="fx nb" id="c-55c77180" data-kind="code"><div class="fx-r"><svg class="tx" data-d="92" viewBox="-0.60 10.36 338.41 116.17" width="33.841em" height="11.617em" fill="currentColor"><text class='t4' x='0' y='19.43'>quicksort</text>
 <text class='t7' x='39.77' y='19.43'></text>
 <text class='t2' x='43.78' y='19.43'>T</text>
 <text class='t7' x='50.99' y='19.43'></text>

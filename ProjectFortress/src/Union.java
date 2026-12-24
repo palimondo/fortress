@@ -9,7 +9,10 @@
 
 ******************************************************************************/
 
+import java.util.Arrays;
+
 import com.sun.fortress.compiler.runtimeValues.RTTI;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Naming;
 
 /*
@@ -47,9 +50,7 @@ public class Union {
             if (lazyClassName == null)
                 synchronized (this) {
                     if (lazyClassName == null) {
-                String className = Naming.UNION + Naming.LEFT_OXFORD + 
-                                    a.className() + Naming.GENERIC_SEPARATOR +
-                                    b.className() + Naming.RIGHT_OXFORD;
+                String className = CompiledName.spell(Naming.UNION, Arrays.asList(a.className(), b.className()));
                 
                 // Pretty sure this is demangled already.
                 // String deMangle = Naming.demangleFortressIdentifier(className);

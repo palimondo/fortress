@@ -15,7 +15,6 @@ import _root_.java.util.ArrayList
 import com.sun.fortress.nodes.Node
 import com.sun.fortress.nodes.CompilationUnit
 import com.sun.fortress.nodes.Component
-import com.sun.fortress.nodes.ObjectDecl
 import com.sun.fortress.nodes.TraitDecl
 import com.sun.fortress.nodes.Decl
 import com.sun.fortress.nodes.FnDecl
@@ -37,6 +36,7 @@ import com.sun.fortress.nodes.KindType
 import com.sun.fortress.nodes.TraitSelfType
 import com.sun.fortress.nodes.LValue
 import com.sun.fortress.nodes.Binding
+import com.sun.fortress.nodes_util.{NodeUtil => NU}
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.useful.ASTGenHelper._
 import com.sun.fortress.exceptions.StaticError
@@ -46,7 +46,8 @@ import com.sun.fortress.exceptions.TypeError
  *
  */
 object VarianceChecker {
-  /** The errors of this component's variance annotations, or of those of this api's objects. */
+  /** The errors of the variance annotations of this component's traits. One on a parameter
+    * of another declaration is refused before (TypeDisambiguator.refuseVariance). */
   def run(ast: CompilationUnit): ArrayList[StaticError] = new VarianceChecker().check(ast)
 }
 
@@ -64,7 +65,6 @@ private class VarianceChecker {
 private def check(ast: CompilationUnit): ArrayList[StaticError] = {
 
    val decls = scalaify(ast.getDecls()).asInstanceOf[List[Decl]]
-   decls.foreach(verifyObject)
    if (ast.isInstanceOf[Component]) scan(decls,verifyTrait)
    errors
 
@@ -82,7 +82,7 @@ private def verifyParam(s: StaticParam, name: String, polarity: Int, n: Node): B
   if (s.getName().getText().equals(name)) {
     // Verify that the static parameter's variance declaration correspond to the current polarity
 	  val b = s.getVariance() == polarity
-	  val vary = modifier(s)
+	  val vary = if (s.getVariance() == 1) "covariant" else "contravariant"
 	  val othervary = polarity match {
 	    case 1 => "covariant"
 	    case 0 => "invariant"
@@ -99,22 +99,6 @@ private def verifyParam(s: StaticParam, name: String, polarity: Int, n: Node): B
   
 }  
  
- /** The variance modifier of a static parameter that has one */
- private def modifier(s: StaticParam) = if (s.getVariance() == 1) "covariant" else "contravariant"
-
- /**
- * An object type has no strict subtype but the bottom type, so an object's
- * static parameters are always invariant: a modifier on one is an error.
- */
- private def verifyObject(n: Decl): Unit = n match {
-   case o: ObjectDecl =>
-     for (s <- scalaify(o.getHeader().getStaticParams()).asInstanceOf[List[StaticParam]] if s.getVariance() != 0)
-       error("Type error: static parameter " + s.getName().getText() + " of the object " +
-             o.getHeader().getName() + " is declared to be " + modifier(s) +
-             ", but an object's static parameters are always invariant",s)
-   case _ =>
- }
-
  /**
  * @param n A top-level declaration (trait, function, object, variable)
  * @return true if the declaration is a function, obejct, or variable, as these cannot have variance clauses
@@ -186,15 +170,13 @@ private def verifyTraitDeclaration(decl: Decl, traitStaticParameters: List[Stati
 
  private def verifyVarDecl(v: LValue)(implicit traitStaticParameters:List[StaticParam]): Boolean = {
    
-   val hidden = v.getMods().isHidden()
-   val settable = v.getMods().isSettable()
    val typ = v.getIdType().unwrap()    // John: for now, I'm assuming that abstract field declarations always have a type  
 
-   val pol = (hidden,settable) match {
-     case (true,true) => -1
-     case (true,false) => 1 // This one is actually ruled out by the parser
-     case (false,false) => 1
-     case (false,true) => 0 
+   val pol = (NU.declaresGetter(v), NU.declaresSetter(v)) match {
+     case (false,true) => -1
+     case (false,false) => 1 // This one is actually ruled out by the parser
+     case (true,false) => 1
+     case (true,true) => 0 
    }
    
    verifyType(typ.asInstanceOf[Type],pol)  

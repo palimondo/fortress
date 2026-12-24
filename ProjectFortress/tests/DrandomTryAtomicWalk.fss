@@ -1,0 +1,23 @@
+(* Under walk a tryatomic that fails, by abort(), leaves its task's place in the sequence of drandomZZ32's draws as it was, so the next draw is the one that the failed evaluation drew. atomic.tex, section "Atomic Expressions"; transactions.tex, section "Abortable Atomicity". *)
+component DrandomTryAtomicWalk
+export Executable
+
+run(): () = do
+  before = drandomZZ32(1000000)
+  var failures: ZZ32 := 0
+  var drawn: ZZ32 := 0
+  try
+    tryatomic do
+      drawn := drandomZZ32(1000000)
+      abort()
+    end
+  catch e
+    TryAtomicFailure => failures := 1
+  end
+  after = drandomZZ32(1000000)
+  assert(before, 691653, "the draw before the tryatomic")
+  assert(failures, 1, "the tryatomic fails")
+  assert(after, 656937, "the draw after a tryatomic that failed")
+end
+
+end

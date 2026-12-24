@@ -1,0 +1,3 @@
+# The program of XXXOneLibraryVarargsGenericMethod links clean, though its calls die.
+tests=XXXOneLibraryVarargsGenericMethod
+link

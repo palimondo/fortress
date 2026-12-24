@@ -1,0 +1,26 @@
+(* A clause that lists other types than its api's does not match it, whatever their order (source-code.tex, subsection "Export Statements"): one fewer, one more, another, one written twice for another written twice, and a where clause at another entry; nor does a tuple type whose elements are swapped. *)
+component ExportHeaderOrderDiffers
+export ExportHeaderOrderDiffers
+
+trait A end
+trait B end
+trait C end
+
+trait Fewer extends { B } end
+trait More extends { B, A, C } end
+trait Other extends { C, A } end
+trait TwiceOther extends { B, A, B } end
+trait Clause[\E\] extends { B where { E extends C }, A } end
+
+trait Apart excludes { B, C } end
+trait Whole comprises { Q, P, Q } end
+object P extends Whole end
+object Q extends Whole end
+
+pick[\T extends { B, C }\](x: T): ZZ32 = 1
+
+trait Pair
+    abstract swap(p: (B, A)): (A, B)
+end
+
+end

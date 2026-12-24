@@ -1,0 +1,12 @@
+(* The alias that an import statement gives a function is applied as the function that it stands for (source-code.tex, section "Import Statements"). *)
+component XXXImportAliasFunction
+import ImportExceptOverloadApi.{ P1, pick => choose }
+export Executable
+
+run(): () = do
+  println("REACHED")
+  assert(choose(P1), 1, "a function by its alias")
+  println("PASS")
+end
+
+end

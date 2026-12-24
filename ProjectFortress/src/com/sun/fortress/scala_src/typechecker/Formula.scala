@@ -151,8 +151,10 @@ object Formula{
   def openedSizeCount: Int = openedSizes.get
   // KindEnv.startOpened and giveBackOpened alone, with the bounds of the names.
   private[typechecker] def countOpenedSizesFrom(count: Int): Unit = openedSizes.set(count)
+  /* Whether x is a name that openedSizeName made, a size's or a type's. */
+  def isOpenedName(x: Id): Boolean = x.getApiName.isNone && x.getText.contains(openedSizeMark)
   def isOpenedSize(e: IntExpr): Boolean = e match {
-    case r: IntRef => r.getName.getText.contains(openedSizeMark)
+    case r: IntRef => isOpenedName(r.getName)
     case _ => false
   }
 

@@ -1,0 +1,5 @@
+# A generic declaration dispatched at an object's instance at an operator, whose run-time type descriptor names the instance's class.
+tests=OprInstancesApart
+link
+run
+run_out_contains=PASS

@@ -8,7 +8,7 @@ If a commit stands after the judge's, or the tree holds uncommitted changes, an 
 
 ## What runs again after you
 
-Only what your commits can change runs again, and the script decides it from what you return: the hashes before your first commit and after your last, and in `pathsChanged` every path that `git diff --name-only <before> <after>` prints. If it is not sure, everything runs again.
+Only what your commits can change runs again. That is decided from the ruling and from what you return: the hashes before your first commit and after your last, and in `pathsChanged` every path that `git diff --name-only <before> <after>` prints. Where something of this is missing, everything runs again.
 
 - **Test files:** run `explorations/coordinator/tools/after-repair/tests-reached.py <before>` after your last commit. It prints the tests that your change can reach, yours and those that import one of them, and how each runs. Run each:
   - `walk`: `harness-one.sh`, all in one call;
@@ -16,7 +16,7 @@ Only what your commits can change runs again, and the script decides it from wha
   - `step7`: `explorations/coordinator/tools/after-repair/step7-again.py tmp/gate-batch-$BATCH/suite-compiled tmp/gate-batch-$BATCH/out/suite-compiled tmp/repair-$KIND/step7 <the programs>`, detached.
 
   Return every line that the tool printed in `reached`, and each run in `testRuns`. For a test that you added or took away return in `countChanges` the row of the summary and the number.
-- **The compiler, the library, or anything else that the gate reads:** the whole gate runs after you, so run only your own tests. After an edit of the compiler's Java run `explorations/coordinator/tools/after-repair/stages-fit.sh`, and refresh in the same commit what it calls stale: a stale copy makes that gate red.
+- **The compiler, the library, or anything else that the gate reads:** a gate runs after you, so run only your own tests. It builds the tree and runs the steps that the ruling did not let stand, in its `gateAgain`. The judge ruled before your change existed. So look at what you changed in the end: if it reaches a step that the ruling lets stand, return that step in `gateAgain`, with what it reaches (`judge-tree.md`, "What runs again after the repair"). After an edit of the compiler's Java run `explorations/coordinator/tools/after-repair/stages-fit.sh`, and refresh in the same commit what it calls stale: a stale copy makes that gate red.
 - **The tools of step 7, of the checker count or of the distance:** run that stage once more, detached, by its command in `gate.md` or in `gate-beside.sh`, which writes over its table, and return the run as `stage`.
 - **A demo:** respell it in a commit of its own (P-79), then run `explorations/compile-ladder/rung-team-demos/run-demos.sh tmp/repair-$KIND/demos <its name>`, returned as `demo`. If nobody knows its new spelling, a ledger row that names it answers the red line: return the row in `answered`.
 - **The specification's text and the record:** nothing runs. If the text changed: `explorations/coordinator/tools/spec-pdf.sh $BASE_BUILD tmp/repair-$KIND/fortress-batch-$BATCH.pdf`, once, detached, after your last commit.

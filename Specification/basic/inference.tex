@@ -29,13 +29,11 @@ although \chapref{multiple-dispatch}, \secref{idn-ref} and
 \secref{dotted-method-calls} cite it.
 The rule this chapter states is the one the revival decided on 26, 27 and
 28~September 2026, and on 29~September 2026 for a lone type parameter with no
-narrowest candidate; the compiled type checker was built with this text, and
-the cases in which it departs from the text are listed in
-\secref{revival-inference}.
+narrowest candidate.
 The Working Draft had no counterpart to the rule for a numeral whose
 conversions tie (\secref{numeral-default}).
 A type parameter declared without an \KWD{extends} clause is bounded by
-\TYP{Any} (\secref{type-param}), on the compiled path as in the interpreter.
+\TYP{Any} (\secref{type-param}).
 \chapref{multiple-dispatch} and \chapref{overloaded-declarations} were revised
 with this chapter's order, a declaration chosen on the parameter types it
 declares and then instantiated (\secref{revival-overloading}).
@@ -267,20 +265,8 @@ at \EXP{\mathbb{Z}32}.
 says only that the static arguments of an identifier reference ``are
 statically inferred from the context of the function call'' (\secref{idn-ref}),
 and the revival's text of 9~October 2026 gave an expected type to calls alone.
-The revival built the rule on 15~November 2026; the compiled type checker
-refuses a reference to a name with several declarations of which one has
-static parameters, unless a declaration without static parameters has a type
-that fits (row~1009), reports a reference with no expected type only
-where its value is applied (row~1010), and accepts a reference whose
-expected type is not an arrow type, as at a parameter of type \TYP{Any},
-which then stops the compiled program when it runs (row~1012); the
-interpreter, which has no static
-types, instantiates the function at the arrow type of the parameter, of the
-local variable or of the assigned variable that receives it, a top-level
-variable among them, though not of a declared return type or of the
-field of an object (row~1036), and runs both forms that this
-paragraph refuses, instantiating the function at each application (row~1021;
-\secref{revival-expected-contexts}).}
+The revival added the rule on 15~November 2026
+(\secref{revival-expected-contexts}).}
 
 \emph{Dispatch.}
 The call, with the coercions of its instance inserted, dispatches at run time
@@ -300,70 +286,7 @@ instance inferred here, and that the converted call runs it.
 An amendment of 10~December 2026 has the declaration that the static call
 selected run, as any other to which the call dispatches, at the instance that
 \secref{resolving-overloading} gives, the rule of the type group's paper of
-2019; neither implementation runs it yet in every case where the value does not
-fix the type parameter.}
-\revision{revival-inference}{The interpreter has no static types and applies
-the same rule at dispatch, from the run-time types of the arguments: it infers
-the static arguments of a declaration with static parameters with coercion,
-and instantiates the declaration that its dispatch chooses by the rule for a
-type parameter that is a parameter's whole type.
-So where the declared type of a variable is wider than the type of its value,
-or an argument's static type is \TYP{Any}, it may run a declaration at a
-narrower instance than the compiled path, which instantiates it at the static
-types.
-Where neither an argument's type nor a type into which the arguments convert is
-the narrowest, it gives a type parameter that is the whole type of parameters
-its declared bound, \TYP{Any} if it has none, as this chapter does: for a
-\EXP{\mathbb{Z}64} and an \EXP{\mathbb{R}64}, \TYP{Number} where that is the
-bound and \TYP{Any} where the type parameter is declared without an
-\KWD{extends} clause.
-It does the same where the arguments that fix a type parameter inside other
-types, as the results of two function arguments do, have several minimal common
-supertypes.
-Neither holds of a type parameter whose bound mentions a static parameter,
-itself or another, or that is declared with several bounds that the interpreter
-cannot meet, as it cannot meet two bounds neither of which is a subtype of the
-other: such a type parameter it binds, as before, to the narrowest named common
-supertype of the arguments' run-time types that the bounds permit, where there
-is one, and where there is none a call that fixes a type parameter of the
-second kind fails (row~591 of the revival's gap ledger).
-When its dispatch chooses among declarations, it passes over a declaration with
-static parameters whose arguments have several minimal common supertypes in
-favour of any other declaration applicable to the call without coercion
-(row~589 of the revival's gap ledger).
-It fixes a type parameter by the expected type only at a reduction or a
-comprehension that writes no static argument and whose value is that of a
-local variable declared with a type or of a top-level or local function
-declared with a return type, as the box after the list in
-\secref{numeral-default} says; elsewhere it does not yet fix a type parameter
-by the expected type.
-A type parameter that an argument bounds only from above, as a function
-argument bounds the type parameter of its parameter type, it instantiates at the
-intersection of the upper bounds that its declared bound and the arguments
-place on it: at \EXP{\mathbb{Z}32} for a function of a \EXP{\mathbb{Z}32} where
-the type parameter is declared without an \KWD{extends} clause, and at
-\TYP{Number} for a function of an \TYP{Any} where it is bounded by
-\TYP{Number}; such a type parameter whose bound mentions a
-static parameter, or that is declared with several bounds that it cannot meet,
-it still instantiates at \TYP{BottomType}; and where the arguments place on
-such a type parameter two upper bounds that it cannot meet, as a function over
-one trait and a function over another do when neither trait extends the other,
-the call fails with an error of unification (row~616 of the revival's gap ledger).
-It infers the static arguments of a generic dotted method that a call does not
-write as it infers a generic function's, whether the method is alone under its
-name or among the overloads of its receiver.
-It compares declarations with static parameters on the parameter types they
-declare, but for two kinds: a functional method of a generic trait or object it
-compares on the instance that a call makes, and a generic dotted method on the
-parameter types it declares only where exactly one of the two declarations'
-declared parameter types lies inside the other's, and otherwise on that instance.
-It stops on an object that extends a generic trait whose dotted method has a
-static parameter of its own bounded by the trait's, at load or at a generic
-object's first instance (row~762 of the revival's gap ledger).
-It reads the bounds of a generic method that a trait declares, and the types
-into which the arguments convert, where the trait declares the method, as it
-reads those of a method that an object declares.
-It dispatches a converted call again, except a call of an overloaded method.}
+2019.}
 
 \section{A Numeral Whose Conversions Tie}
 \seclabel{numeral-default}
@@ -468,86 +391,13 @@ argument of another call, to which the list of contexts in
 \secref{static-arg-inference} now gives an expected type where the argument is
 itself a call with inferred static arguments and the enclosing call
 is not accepted without it.}
-\revision{revival-inference}{The compiled type checker instantiates a type
-parameter that neither an argument nor the expected type fixes at the
-intersection of its upper bounds, as \secref{static-arg-inference} says; on the
-compiled path, as in the interpreter, a type parameter declared without an
-\KWD{extends} clause is bounded by \TYP{Any}, so that a call that fixes such a
+\revision{revival-inference}{A type parameter declared without an
+\KWD{extends} clause is bounded by \TYP{Any}, so a call that fixes such a
 parameter by the expected type alone may fix it at a type that \TYP{Object}
 excludes, such as \TYP{()}.
-A reduction's big operator is an argument of the call that the reduction's
-desugaring makes, so it has an expected type only as such an argument has one:
-the compiled type checker instantiates a generic big operator whose static
-argument the reduction does not write at its bound, and at the reduction's
-expected type only where the reduction's type at that bound does not fit it;
-where the big operator has no instance at its bound, as one whose bound
-mentions its own static parameter has none, or the reduction is not accepted
-with it, the compiled type checker instantiates the big operator by the
-reduction's expected type, and otherwise by the type of the reduction's body
-(\secref{reduction-expr}); until 15~November 2026 it refused such a reduction
-(row~425 of the revival's gap ledger).
-The interpreter instantiates a type parameter of a function that nothing at a
-call fixes at its bound, \TYP{Any} if it has none, and one whose bound mentions
-other static parameters at that bound with their instances, with two
-exceptions: a type parameter that only the bound of a type parameter that the
-arguments fix mentions, as \EXP{A \KWD{extends} T} mentions \VAR{T}, it
-instantiates at the arguments' type, not at its bound, since it has no expected
-type to fix it (row~592 of the revival's gap ledger); and a type parameter
-declared with several bounds that it cannot meet, as two bounds neither of which
-is a subtype of the other, it erases to \TYP{BottomType} (row~591).
-A type parameter whose bound mentions the type parameter itself, as the big
-operators $\sum$ and $\prod$ declare theirs, and that nothing at a call fixes,
-it leaves open: it does not instantiate it, and it admits every value where it
-checks a value against that type, as an argument, a variable declared with that
-type, a \KWD{typecase} clause or a type assertion.
-The big operator that a reduction or a comprehension invokes without its
-static arguments it instantiates as the desugaring by the type \VAR{N} of the
-expression would (\secref{reduction-expr}), with run-time types in place of the
-static type that it does not have: by the declared type of the local variable,
-or the declared return type of the top-level or local function, whose value the
-reduction or the comprehension is, also as the last expression of a block, where
-that type fixes the big operator's result type; otherwise by the join of the run-time types of
-the elements that its generator clauses give, which it collects before it
-reduces them; and where there is no element, at the bound of each static
-parameter, or open where the bound mentions the parameter itself.
-So an empty sum that is the value of a function declared \EXP{\mathbb{R}64}
-is the \EXP{\mathbb{R}64} zero, and the library's set reductions
-\EXP{\bigcup} and \EXP{\bigcap} run on sets of their elements' type; but an
-empty reduction that no declared type directs takes the identity of
-\EXP{\mathbb{Z}32} whatever the type of the expression, and an empty
-comprehension that no declared type directs is built at the bound, a list
-comprehension as a \EXP{\TYP{List}\llbracket\TYP{Any}\rrbracket} (row~716 of the
-revival's gap ledger); a comprehension that no declared type reaches, such as
-the value of a top-level variable, a field, a method or a function expression,
-the right-hand side of an assignment, the body of another reduction or an
-argument of a call, is
-built at the run-time types of its elements, which the declared type of an
-enclosing expression may not admit (rows~20, 510 and~717).
-A big operator whose declared result is none of the library's
-\TYP{BigReduction}, \TYP{Comprehension} and \TYP{BigOperator} it instantiates
-through the one of those three that its declared result extends, with that
-trait's static arguments.
-It gives a function expression that declares no return type the return type
-\TYP{BottomType}, so that a type parameter that only its result fixes is
-instantiated there (row~587); and it instantiates a static parameter that
-only the expected type would fix, of a generic function or method, a method
-that a trait declares among them, by that expected type where the call is the
-whole value of a variable or a field of a declared type, of an assignment to
-one, or of a functional's declared return type, and that type is an instance
-of the type that the call's declared return type names; and at its bound
-elsewhere: at a branch of an \KWD{if}, at an element of a tuple or of an
-array literal, at an argument (row~705), at a field's setter called from
-outside its object, at a supertype of that type, and at an overloaded call
-(row~706).
 The third item of the team's draft note below asks whether inference may give a
 static parameter \TYP{BottomType}; the rule of \secref{static-arg-inference},
 taken from the type group's paper of 2019, answers that it may not.
-The compiled type checker does not infer a \KWD{bool} parameter yet: it refuses
-by name to infer a \KWD{bool}, \KWD{dim} or \KWD{unit} parameter (row~307 of
-the revival's gap ledger).
-The interpreter unifies a \KWD{bool} static argument with the \KWD{bool}
-parameter that a parameter type writes, as it does a size, but not an
-\KWD{opr} one (row~1367).
 The example of \secref{boolparams}, a coercion whose \KWD{bool} parameter only
 its parameter type mentions, can be applied only if its argument fixes that
 parameter.}

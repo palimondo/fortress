@@ -310,3 +310,16 @@ batch 43,c6a052e76,2026-12-23 09:46:20Z,N,4,numeral beside a value and one gener
 batch 43,c6a052e76,2026-12-23 09:46:20Z,T,4,test programs respelled for the compiled path
 batch 43,c6a052e76,2026-12-23 09:46:20Z,X,6,dead files deleted
 batch 43,c6a052e76,2026-12-23 09:46:20Z,K,6,class loader's slow lines
+batch 44,b4db3ba6b,2026-12-24 03:00:06Z,C,6,disk caches as a store of components
+batch 44,b4db3ba6b,2026-12-24 03:00:06Z,J,6,one compile after another in one JVM
+batch 44,b4db3ba6b,2026-12-24 03:00:06Z,D,4,checker's choice of a declaration kept
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,G,4,valid programs that died compiled now run
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,E,4,export check over two apis and where clauses
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,B,4,library integers in either order and = by value
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,A,4,wrong programs refused by the checker
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,Z,4,uncomputed sizes and references with size conditions
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,M,4,own types beside run-time classes
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,F,4,inherited fields and getters and setters
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,W,4,walk load check over varargs and override at Any
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,K,6,first error of a failed class and array factories
+batch 44b,54cdbf997,2026-12-24 15:10:47Z,P,4,pair or void at a parameter of type Any

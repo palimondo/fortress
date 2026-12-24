@@ -47,7 +47,7 @@ disk_guard () {
         echo "STOP: only ${free} KB free on / (floor ${MIN_FREE_KB} KB)" | tee -a "$OUT/ladder.log"
         exit 2
     fi
-    echo "-- disk free ${free} KB, cache $(du -sm "$LADDER_CACHES" | cut -f1) MB"
+    echo "-- disk free ${free} KB, cache $(du -sm "$LADDER_CACHES/" | cut -f1) MB"
 }
 
 # Step 1: the compiler-world library, in the order repo-internals.md gives.
@@ -69,8 +69,10 @@ sanity () {
     timeout 60 ../bin/fortress run Integer1 2>&1 | grep -q PASS
 }
 
-# Keep only the library's own cache entries; a program's entries are never reused.
+# Keep only the library's own cache entries; a program's entries are never reused. Not where step 7 of the gate compiled
+# the programs (take_compiled, below): they lie together in this folder, and every run finds its own there.
 prune_cache () {
+    [ -z "${SUITE_COMPILED:-}" ] || return 0
     # Links too, and the folders of links that a linked program has: bytecode_cache maps a component's name to its code by one.
     ( cd "$LADDER_CACHES" && find . \( -type f -o -type l \) -print ) | sort > "$LADDER_TMP/.now"
     ( cd "$PRISTINE" && find . \( -type f -o -type l \) -print ) | sort > "$LADDER_TMP/.keep"
@@ -142,9 +144,9 @@ run_one () {
     echo "$corpus/$base $cmd crc=$crc rrc=$rrc ${ct}s"
 }
 
-# Step 7 of the gate compiles its programs together, before they run (coordinator/tools/suite-compiled/run.sh,
-# compile_all). Where SUITE_COMPILED names the folder of those compiles, a program's exit code, seconds and note come from
-# its row there, and its output and the files that it added to the caches from beside it. A program without a row, its
+# Step 7 of the gate compiles its programs together, before they run, into this caches folder
+# (coordinator/tools/suite-compiled/run.sh, compile_all). Where SUITE_COMPILED names the folder of those compiles, a
+# program's exit code, seconds and note come from its row there, and its output from beside it. A program without a row, its
 # JVM never started, gets none here either: the judge calls it MISSING.
 take_compiled () {
     local row
@@ -153,7 +155,6 @@ take_compiled () {
     IFS=$'\t' read -r _ _ crc ct note <<< "$row"
     ct=$(awk "BEGIN{printf \"%.1f\", $ct/1000}")
     cp "$SUITE_COMPILED/raw/$corpus/$base.compile" "$RAW/$corpus/"
-    [ ! -d "$SUITE_COMPILED/files/$corpus/$base" ] || cp -a "$SUITE_COMPILED/files/$corpus/$base/." "$LADDER_CACHES/"
 }
 
 # attempt <compile|link>: the program compiled, or linked, then run if it is a component; sets crc, rrc, ct, rt.

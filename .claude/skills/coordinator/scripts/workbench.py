@@ -26,6 +26,8 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   workbench.py --hand 2026-12-23T19:07 P-165 Q-715       how near each piece of knowledge was then: in the context, in the
                                              index, in the repository, only in the conversation, or not known yet. A
                                              piece is an entry of the record, a file's path, or words of a line
+  workbench.py --page 12bcb268               a context as a page of Markdown, to read on a phone: the work is folded, and a
+                                             link with #ID reaches each message
   workbench.py --rows 2026-12-22T08:01       the lines of the conversation as they stand, for a query of your own
   workbench.py --workers 2026-12-22          a row for each worker that ran then, whenever it started; its id is
                                              the call that launched it: over 100 rows for a busy day
@@ -33,13 +35,24 @@ post-mortem or one question. It joins the conversation and the lenses, and store
   workbench.py --brief a18717b01acbdde99     what a worker was told; --report: what it gave back
   workbench.py --commit 82a6177fb4 2026-12-23T19:07      where the conversation names a commit; of a moment, or an ID, the
                                              commit at which main stood
+  workbench.py --named P-58                  all that the two said about an entry of the record, in order, each place with its
+                                             message; also R-307, F-87, Q-719, 'PLAN item 18', 'batch 22c', a commit. The
+                                             older forms count too, "row 307" as well as R-307; "perhaps" stands where the
+                                             words do not tell. First stands where the entry went, and the calls that give its
+                                             text of now, of then, and its history. R-30+ takes in what it was split into or
+                                             merged with. A span can follow, then --short: a line for each place, with the
+                                             words around it. Where readers have marked the talk (the lens "annotations"),
+                                             each place says in which point it stands; --points takes another lens of theirs
   workbench.py --file-at explorations/coordinator/PLAN.md 2026-12-22T08:01        a file as main held it then
   workbench.py --raw 16e74bff --next 2       the raw record of an ID, and the two after it, in --limit characters (20000)
 
   For a study, stage by stage:
   workbench.py --share 12bcb268              a context, or a stretch ID..ID, for a reader who is not to know its date,
                                              model, effort or size; it warns of words that tell them
-  workbench.py --take conversation,files 12bcb268        lenses joined, in order of time; also of ID..ID or FROM TO
+  workbench.py --take conversation,files 12bcb268        lenses joined, in order of time; also of ID..ID or FROM TO. With
+                                             annotations,glosses: what each stretch of a message does, on what topic, and a
+                                             reader's sentence on it. What is owed, what a yes covered, what a worker has to know:
+                                             annotate/marks.py asks these two
   workbench.py --check lines.jsonl           the faults of what a reader found: an ID, or words, that do not stand there
   workbench.py --put NAME lines.jsonl [PART...] --by 'Sonnet at medium, PROMPT@COMMIT' [--on conversation,files] [--again]
                                              the same check, then stores the lines as the lens NAME, in the files of their
@@ -83,10 +96,9 @@ gets a space before it.)
 THE THREE STAGES, each a file here. conversation.py filters a transcript: the words of both, what each call was for, and
 the tokens, in the transcript's own fields, one file for each part between two compactions; its head lists the fields.
 lenses.py makes and keeps the lenses, a folder each beside conversation/, with a file of the same name for the same part;
-its head gives their lines. This file makes the outputs. All lies in workbench/ on the branch transcripts-blinded, and
-the live transcript is read for what is newer. What no file holds, such as the words of a report or a tool's result, is
-in the raw transcript: --raw. A page of each part, to read on a phone, lies beside its file, and a link reaches one
-message: https://github.com/palimondo/fortress/blob/transcripts-blinded/workbench/conversation/<name>.md#ID
+its head gives their lines. grow.py appends to both what a backup brought. This file makes the outputs. All lies in
+workbench/ on the branch transcripts-blinded, and the live transcript is read for what is newer. What no file holds, such
+as the words of a report or a tool's result, is in the raw transcript: --raw.
 
 A Python script imports this file: load(FROM, TO) gives the contexts, each a list of its rows (rows.py says what a row
 holds); states(context), sums(...), workers(...), near(...) and view(...) work on them.
@@ -107,6 +119,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import conversation  # noqa: E402
+import entries  # noqa: E402
+import grow  # noqa: E402
 import lenses  # noqa: E402
 from conversation import iso, seconds, text_of  # noqa: E402
 from lenses import RECORD, Lock, chronology, git, say  # noqa: E402
@@ -130,7 +144,7 @@ def everything(base=None):
     part, and what came since. With a base of its own, its files alone."""
     here = os.path.join(BACKUP, 'workbench') if base is None else base
     parts, held = {p.name: p for p in chronology(here)}, {}
-    for name, lines in lenses.fresh_parts(here, LIVE) if base is None else ():
+    for name, lines, _ in grow.news(here, LIVE, list(parts.values())) if base is None else ():
         held[name] = lines
         parts[name] = lenses.part_of(name, lines[0], lines[-1]['timestamp'])
     if not parts:
@@ -321,11 +335,11 @@ def listing(parts):
 # ---- the workers ----
 
 def workers(a, b=None, base=None):
-    """The rows of the workers that ran from a to b, from the lens."""
+    """The rows of the workers that ran from a to b, from the lens: one for each, whatever it was told later."""
     a, b = span(a, b)
     here = os.path.join(BACKUP, 'workbench') if base is None else base
     found = [r for p in sorted(glob.glob(here + '/workers/*.jsonl')) for r in lenses.lines(p)[1:]]
-    return sorted((r for r in found if r['start'] <= b and r['end'] >= a), key=lambda r: r['start'])
+    return sorted((r for r in lenses.joined(found) if r['start'] <= b and r['end'] >= a), key=lambda r: r['start'])
 
 
 def transcripts_of(name):
@@ -381,11 +395,16 @@ def brief_and_report(name):
 
 # ---- what the coordinator had in hand ----
 
-def files_until(c, moment, base=None):
-    """The lines of the lens "files" of a context up to a moment; of a part that no file holds yet, made on the spot."""
+def files_until(c, moment, base=None, programs=False):
+    """The lines of the lens "files" of a context up to a moment, each with its time; of a part that no file holds yet, made on
+    the spot. programs: also each call that ran a program whose files its command does not show, as the raw transcript tells."""
     part, following = part_named(c, base)
     path = lenses.lens_file(os.path.join(BACKUP, 'workbench') if base is None else base, 'files', part.name)
     found = lenses.lines(path)[1:] if os.path.exists(path) and (part.path and not part.open or base) else lenses.files_of(raw_details(part, following, base), history())
+    time = {r['id']: r['ts'] for r in c if r['kind'] == 'call'}
+    found = [dict(r, timestamp=r.get('timestamp') or time[r['id']]) for r in found]
+    if programs:
+        found = sorted(found + [dict(id=r['id'], timestamp=r['ts'], file=None, how='program') for r in raw_details(part, following, base) if r['kind'] == 'call' and lenses.hidden(r, history())], key=lambda r: r['timestamp'])
     return [r for r in found if r['timestamp'] <= moment]
 
 
@@ -495,6 +514,83 @@ def show_commit(what, base=None):
     return '\n'.join(out + ['%s %s' % (head(r), short(r['text'])) for r in sorted(found, key=lambda r: r['ts'])])
 
 
+# ---- what the talk names of the record ----
+
+def places(found, asked, base=None, points=None):
+    """{the ID of a message: its places that name one of these entries, or this commit}, from the lens "entries", and made on
+    the spot where the lens lacks a part or is behind. Where readers have marked the talk, each says in which points it stands;
+    points: their lens, if not "annotations", or its folder."""
+    out, here = {}, os.path.join(BACKUP, 'workbench') if base is None else base
+    commit = git('rev-parse', '--verify', '--quiet', asked[0] + '^{commit}').stdout.decode().strip() if re.fullmatch(r'[0-9a-f]{7,40}', asked[0]) else None
+    want = {x.casefold() for x in asked}
+    for c in found:
+        part = part_named(c, base)[0]
+        path = lenses.lens_file(here, 'commits' if commit else 'entries', part.name)
+        lines = lenses.lines(path) if os.path.exists(path) else [{'on': {}}]
+        if part.open or not part.path or lines[0]['on'].get('conversation') != lenses.hash_of(part.path):
+            lines = [None] + (lenses.commits_of(lines_of(part, base), part.part) if commit else lenses.entries_of(lines_of(part, base), part.part, history()))
+        text = {r['id']: r['text'] for r in c if r['kind'] in ('curator', 'coordinator')}
+        for r in lines[1:]:
+            if commit and r['commit'] == commit and r['id'] in text:
+                out.setdefault(r['id'], []).extend(dict(at=[m.start(), m.end()], entry=r['hash']) for m in re.finditer(r['hash'] + r'(?![0-9a-f])', text[r['id']]))
+            elif not commit and want & {x.casefold() for x in [r['entry'], *r.get('or', ())]}:
+                out.setdefault(r['id'], []).append(r)
+        if points or os.path.isdir(here + '/annotations'):
+            add_points(out, '%s/%s' % (here, points or 'annotations') if '/' not in (points or '') else points, part, base)
+    return out
+
+
+def add_points(found, folder, part, base=None):
+    """Tell each place the points that hold it, as "ID.n act". A point's range counts in the text of its whole record, in which
+    several messages can stand joined; a message's own range starts after those before it."""
+    if not os.path.isdir(folder):
+        raise SystemExit('workbench.py: there is no folder ' + folder)
+    path, shift = '%s/%s.jsonl' % (folder, part.name), {}
+    held = {r['id']: r['points'] for r in lenses.lines(path)[1:]} if os.path.exists(path) else {}
+    joined = {x.partition('.')[0] for x in found if '.' in x}
+    for r in lines_of(part, base) if joined else ():
+        if short_id(r['uuid']) in joined and r['type'] == 'user':
+            whole, at = text_of(r['message']['content']).strip(), 0
+            for n, (_, size) in enumerate((r.get('workbench') or {}).get('sent') or [], 1):
+                shift['%s.%d' % (short_id(r['uuid']), n)] = at
+                at += len(whole[at:]) - len(whole[at:][size:].strip())
+    for one, those in found.items():
+        for p in held.get(one.partition('.')[0], ()):
+            for x in those:
+                a, b = (y + shift.get(one, 0) for y in x['at'])
+                if p['at'][0] < b and a < p['at'][1]:
+                    x['points'] = x.get('points', []) + ['%s.%d %s' % (one.partition('.')[0], p['n'], p.get('act', ''))]
+
+
+def place_of(x):
+    """A place in the script's own words: the range, how the entry was written if not in today's form, whether that is sure, and
+    in which points it stands."""
+    return ', '.join(filter(None, ('%d:%d' % tuple(x['at']), x.get('form'), 'unsure' in x and 'perhaps: %s%s' % (x['unsure'], ''.join(', or ' + y for y in x.get('or', ()))), *(
+        'point ' + y for y in x.get('points', ())))))
+
+
+def around(text, at):
+    """The words around a place, in its own line."""
+    a, b = max(text.rfind('\n', 0, at[0]) + 1, at[0] - 110), min([y for y in [text.find('\n', at[1])] if y >= 0] + [len(text), at[1] + 130])
+    return '%s%s«%s»%s%s' % ('…' if a and text[a - 1] != '\n' else '', text[a:at[0]], text[at[0]:at[1]], text[at[1]:b], '…' if text[b:b + 1] not in ('', '\n') else '')
+
+
+def about_entry(key):
+    """Where an entry of the record went, and the calls that give its text of now, of then and its history."""
+    out, went = [], entries.moves(key, lambda p: git('show', 'main:' + p).stdout.decode('utf-8', 'replace'))
+    tool, there = 'explorations/coordinator/tools/facts-extract.sh', "workbench.py --file-at %s TIME | grep -E '%s'"
+    n = re.search(r'\d*$', key).group()
+    if went:
+        out.append('§ entry %s: %s' % (key, '; '.join(went)))
+    if re.fullmatch(r'[FPR]-\d+', key):
+        out.append("§ entry %s: now and before, %s '%s' 'history:%s'; at a time, %s" % (key, tool, key, key, there % (RECORD[key[0]], r'^\| %s \|' % n if key[0] == 'R' else '^- %s ' % key)))
+    elif re.fullmatch(r'Q-\d+', key):
+        out.append('§ entry %s: at a time, now too, %s' % (key, there % (RECORD['Q'], r'^(- )?(\*\*)?%s[.,]' % n)))
+    elif key.startswith('PLAN item'):
+        out.append('§ entry %s: at a time, now too, %s' % (key, there % ('explorations/coordinator/PLAN.md', r'^ *%s\. ' % n)))
+    return out
+
+
 # ---- shares and lenses ----
 
 def stretch(what, base=None):
@@ -526,7 +622,7 @@ def take(names, found, wanted, base=None):
         part, mine = part_named(c, base)[0], [r for r in wanted if r['context'] == c[0]['id']]
         if not mine:
             continue
-        order, last = {r['id']: r for r in c}, ''
+        order, last = {x: r for r in reversed(c) for x in (r['id'].partition('.')[0], r['id'])}, ''        # a lens can name a record that holds several messages
         lines = [(r['ts'], 0, view([c], [r]).strip('\n')) for r in mine] if 'conversation' in names else []
         a, b = mine[0]['ts'], max(r['ts'] for r in c) if mine[-1] is [r for r in c if r['kind'] not in ROWS][-1] else mine[-1]['ts']
         whole = mine[0]['kind'] == 'context'
@@ -667,10 +763,11 @@ def short(text):
     return first + (' [...] ' + last if last else '…' if len(lines[0]) > 140 else '')
 
 
-def view(found, wanted=None, states_too=False, blind=None, brief=False):
+def view(found, wanted=None, states_too=False, blind=None, brief=False, named=None):
     """The contexts as text, or these rows of them. states_too: with the state at each message of the curator's and what each
     block of work added to the context. brief: one line for each row. blind: a time from which every other is counted; no
-    date, model, effort or size of the context stands in the script's lines then."""
+    date, model, effort or size of the context stands in the script's lines then. named: places() of the messages; brief, each
+    has a line of its own then."""
     calls, grew, moment = collections.defaultdict(list), {}, {}
     for c in found:
         answers = [r for r in c if r['kind'] == 'answer']
@@ -701,10 +798,14 @@ def view(found, wanted=None, states_too=False, blind=None, brief=False):
             out.append('%s opened by %s' % (head(r, blind) if blind else '%s of session %s,' % (head(r), r['session']), r['text']))
         elif kind not in ('curator', 'coordinator', 'brief'):
             out.append(head(r, blind) + ' ' + r['text'])
+        elif brief and r['id'] in (named or ()):
+            out += ['%s [%s] %s' % (head(r, blind), place_of(x), around(r['text'], x['at'])) for x in named[r['id']]]
         elif kind != 'coordinator' or r['text'] != '.':
             out.append(('\n' if kind == 'curator' and not brief else '') + head(r, blind) + (' ' + short(r['text']) if brief else ''))
             if r['id'] in moment:
                 out.append('§ state ' + moment[r['id']])
+            if r['id'] in (named or ()):
+                out.append('§ named ' + '; '.join('%s [%s]' % (x['entry'], place_of(x)) for x in named[r['id']]))
             if not brief:
                 out.append(re.sub(r'^§', ' §', r['text'], flags=re.M))
     return '\n'.join(out).strip('\n') + '\n' if out else ''
@@ -798,7 +899,7 @@ def read_file(path):
 # What each command takes besides what it looks at; anything else beside it is refused, since it would do nothing.
 SHOWN = {'who', 'grep', 'calls', 'final', 'last', 'first', 'around', 'after', 'before', 'short', 'state', 'session', 'base'}
 TAKES = dict(parts={'session', 'base'}, at={'session', 'base'}, sum={'by', 'session', 'base'}, rows={'session', 'base'}, workers={'base'}, raw={'next', 'limit'},
-             take={'session', 'base'}, share={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(),
+             take={'session', 'base'}, named=SHOWN - {'calls', 'state'} | {'points'}, share={'base'}, page={'base'}, hand={'grep', 'session', 'base'}, commit={'base'}, brief=set(), report=set(), file_at=set(),
              put={'by', 'on', 'again', 'base'}, check={'base'}, stale={'base'}, dates=set(), write=set(),
              inside=SHOWN - {'session', 'base'}, read=SHOWN - {'session', 'base'})
 
@@ -810,7 +911,7 @@ def main():
     for name in TAKES:
         p.add_argument('--' + name.replace('_', '-'), action='store_true')
     p.add_argument('--who', choices=('curator', 'coordinator', 'both'))
-    for name, meta in (('--by', 'WHAT'), ('--on', 'LENSES'), ('--grep', 'REGEX'), ('--calls', 'PATTERNS'), ('--session', 'ID'), ('--base', 'DIR')):
+    for name, meta in (('--by', 'WHAT'), ('--on', 'LENSES'), ('--grep', 'REGEX'), ('--calls', 'PATTERNS'), ('--session', 'ID'), ('--base', 'DIR'), ('--points', 'FOLDER')):
         p.add_argument(name, metavar=meta)
     for name in ('--final', '--short', '--state', '--again'):
         p.add_argument(name, action='store_true')
@@ -838,7 +939,7 @@ def main():
     if command and not o.what and command not in ('parts', 'stale'):
         p.error('--%s needs a TIME, an ID or a FILE' % command.replace('_', '-'))
     if o.write:
-        lenses.write(o.what[0])
+        grow.write(o.what[0])
     elif o.dates:
         with Lock(o.what[0]):
             print('%d files written anew, the oldest part first in each folder' % lenses.set_dates(o.what[0]))
@@ -854,6 +955,9 @@ def main():
             text, told = share(x, o.base)
             sys.stdout.write(text)
             say('the words themselves tell: ' + ', '.join('%s x%d' % t for t in told.most_common(12)) if told else 'no model, effort or date in the words')
+    elif o.page:
+        for x in o.what:
+            sys.stdout.write(page(locate(x, o.base)[0]))
     elif o.commit:
         print('\n'.join(show_commit(x, o.base) for x in o.what))
     elif o.file_at:
@@ -884,7 +988,7 @@ def main():
                     print('%s: %s%s' % (piece, r.pop('stood'), ''.join('; %s %s' % (y, stamp(z) if y == 'timestamp' else z[:10] if y == 'commit' else z) for y, z in r.items())))
             else:
                 said = {r['id']: r['text'] for r in c or () if r['kind'] == 'call'}
-                for r in files_until(c, moment, o.base) if c else ():
+                for r in files_until(c, moment, o.base, programs=True) if c else ():
                     line = '%s %s %s %s' % (r['id'], stamp(r['timestamp']), r['how'], (r['file'] or said.get(r['id'], '')) + ''.join('; %s %s' % (y, z if isinstance(z, str) else ' '.join(z) if isinstance(z, list) else 'yes') for y, z in r.items() if y not in ('id', 'timestamp', 'how', 'file')))
                     if not o.grep or re.search(o.grep, line, re.I):
                         print(line[:1500])
@@ -915,7 +1019,13 @@ def store(p, o, here):
 
 def show(p, o, command):
     """The commands that take a span: the text, the lines, the lenses, the sums, the workers."""
-    base, a, b, hits, names = o.base, None, None, None, []
+    base, a, b, hits, names, marks = o.base, None, None, None, [], None
+    if o.named:
+        asked = o.what.pop(0)
+        key = re.sub(r'\+$', '', asked)
+        key = key.upper() if re.fullmatch(r'[fprq]-\d+', key) else key
+        told = about_entry(key)
+        others = sorted(set(re.findall(r'\b[FPR]-\d+', told[0])) - {key}) if asked.endswith('+') and told and key[1] == '-' else []
     if o.take:
         names = o.what.pop(0).split(',')
         for x in names:
@@ -969,13 +1079,18 @@ def show(p, o, command):
         hits = [r for r in hits if r['kind'] == 'call' and is_call(r, o.calls)]
     elif o.who or o.grep:
         hits = [r for r in hits if r['kind'] in ('curator', 'coordinator') and o.who in (None, 'both', r['kind']) and (not o.grep or re.search(o.grep, r['text'], re.I))]
+    if o.named:
+        marks = places(found, [key, *others], base, o.points)
+        hits = [r for r in hits if r['id'] in marks and r['kind'] in ('curator', 'coordinator')]
+        told += [y for x in others for y in about_entry(x)]
+        print(*told, sep='\n', end='\n' * bool(told))
     if o.final:
         hits = [r for r in hits if r.get('final', True)]
     if o.last or o.first:
-        messages = hits if o.calls or o.who or o.grep else [r for r in hits if r['kind'] in ('curator', 'coordinator')]
+        messages = hits if o.calls or o.who or o.grep or o.named else [r for r in hits if r['kind'] in ('curator', 'coordinator')]
         messages = messages[-o.last:] if o.last else messages[:o.first]
-        hits = messages if messages and (o.calls or o.who or o.grep) else [r for r in hits if messages and messages[0]['ts'] <= r['ts'] <= messages[-1]['ts']]
-    sys.stdout.write(view(found, chosen(shown, hits, o.before or o.around or 0, o.after or o.around or 0), states_too=o.state, brief=o.short))
+        hits = messages if messages and (o.calls or o.who or o.grep or o.named) else [r for r in hits if messages and messages[0]['ts'] <= r['ts'] <= messages[-1]['ts']]
+    sys.stdout.write(view(found, chosen(shown, hits, o.before or o.around or 0, o.after or o.around or 0), states_too=o.state, brief=o.short, named=marks))
     say('shown: ' + (', '.join('%d %s' % (n, x) for x, n in collections.Counter({'curator': 'messages of the curator\'s', 'coordinator': 'texts of the coordinator\'s'}.get(r['kind'], r['kind']) for r in hits).most_common()) or 'nothing'))
 
 

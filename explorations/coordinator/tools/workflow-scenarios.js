@@ -180,6 +180,14 @@ const GONE = { reached: WITHDRAWN.slice(0, 2).map(p => 'FILE\t' + p + '\tdeleted
 // A repair of one test of ProjectFortress/tests/, run under walk and on the compiled path.
 const ONE_TEST = 'ProjectFortress/tests/StubWalk.fss'
 const ONE_TEST_RUNS = [{ how: 'walk', test: ONE_TEST, verdict: 'pass', lines: 'OK (1 test)' }, { how: 'step7', test: ONE_TEST, verdict: 'pass', lines: 'JOINS one' }]
+// A ruling that lets the named steps stand, and says of the others that they run again.
+const STEPS = ['testFast', 'testSystem', 'testSpecData', 'atomic', 'suite-compiled', 'distance', 'from-nothing', 'count-run', 'microgpt-compiled', 'demos']
+const ruled = (stand, x) => judge('repair', Object.assign({ gateAgain: STEPS.map(step => stand.includes(step) ? { step, again: false, why: 'walk runs no code generator' } : { step, again: true, why: 'it runs the changed class' }) }, x || {}))
+const ON_WALK = ['testSystem', 'testSpecData', 'demos']
+const CODEGEN = ['ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java', 'explorations/compile-ladder/climb-batch-x/REPAIR-gate.md']
+const WALK_CODE = ['ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java']
+const AGAIN_BUT_WALK = 'Run again, by gate.md, "When only some steps run again": testFast, atomic, suite-compiled, distance, from-nothing, count-run, microgpt-compiled.'
+const stands = (step, gate) => '# stands\t' + step + '\t' + gate + '\tabc9999\twalk runs no code generator'
 const SKILL_PATH = '.claude/skills/fortress-repo/references/revival-changes.md'
 // What the compiled check's three programs print when all pass (tools/mg-compiled.sh): each VERDICT, then its rc= line.
 const MGC_PASS = 'VERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=48 MicroGptFlatQuick link=0\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=52 MicroGptAplQuick link=0\nVERDICT: 7 PASS, 0 FAIL of 7 -- ALL PASS\nrc=0 secs=28 MicroGptQuick link=0\nall 3: secs=128 passed=3 of 3'
@@ -366,6 +374,29 @@ const SCEN = [
     after: 'gather, gate, record, review, judge:review, repair:review, commit', landed: true, step1a: true },
   { name: 'T10 a red gate beside the review: its repair answers one line of two, the judge rules on the gate', over: Object.assign({}, codeFinding, { gate: red(['XXXStub.test: stub', 'another line']), 'repair:review': repairStub(TESTS_ONLY, [RUN_OK], [{ line: 1, test: STUB_TEST }]), 'judge:gate': gateRepair, 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 2, test: ONE_TEST }]) }),
     after: 'gather, gate, record, review, judge:review, repair:review, judge:gate, repair:gate, commit', landed: true, step1a: true, promptLacks: { 'repair:gate': ['1. XXXStub.test: stub'] } },
+  // What the judge lets stand after a repair of code (the curator, 2026-12-24: "make the judge use common sense and run only what
+  // changed after such repair in a gate").
+  { name: 'J1 a repair of the code generator, the judge lets what runs under walk stand: the gate runs the rest again', over: { gate: red(['CompilerJUTest: Foo failed']), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN, []) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, held: false, logHas: 'These stand: testSystem (walk runs no code generator); testSpecData',
+    promptHas: { 'judge:gate': ['## What runs again after the repair'], 'repair:gate': ['"step": "testSystem"'], gate2: ['GATE=gate2', AGAIN_BUT_WALK].concat(ON_WALK.map(k => stands(k, 'gate'))) }, promptLacks: { gate2: ['Red lines of the gate before'] } },
+  { name: 'J2 as J1, the repair changed walk too and says so: testSystem and the demos run again', over: { gate: red(), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN.concat(WALK_CODE), [], [], { gateAgain: [{ step: 'testSystem', why: 'Evaluator.java' }, { step: 'demos', why: 'Evaluator.java' }] }) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, promptHas: { gate2: [stands('testSpecData', 'gate')] }, promptLacks: { gate2: [stands('testSystem', 'gate'), stands('demos', 'gate')] } },
+  { name: 'J3 as J1, but two entries are missing and one gives no reason: these run again', over: { gate: red(), 'judge:gate': judge('repair', { gateAgain: [{ step: 'demos', again: false, why: 'walk runs no code generator' }, { step: 'testSystem', again: false, why: ' ' }] }), 'repair:gate': repairStub(CODEGEN, []) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, promptHas: { gate2: [stands('demos', 'gate'), ': testFast, testSystem, testSpecData, atomic,'] } },
+  { name: 'J4 as J1, the repair changes a walk test too, and its run fails: testSystem runs again all the same', over: { gate: red(), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN.concat([ONE_TEST]), [Object.assign({}, ONE_TEST_RUNS[0], { verdict: 'fail' }), ONE_TEST_RUNS[1]]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, promptHas: { gate2: [stands('demos', 'gate')] }, promptLacks: { gate2: [stands('testSystem', 'gate')] } },
+  { name: 'J5 as J1, the repair mends a walk test too, and its runs pass: testSystem stands, its red line answered; the landing is told of the walk run and its count, not of the one whose step ran again', over: { gate: red(['system-2/SystemJUTest: StubWalk', 'CompilerJUTest: Foo failed']), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN.concat([ONE_TEST]), ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }], { countChanges: [{ suite: 'system-2/SystemJUTest', by: 1, why: 'StubWalk is new' }, { suite: 'fast-compiler/CompilerJUTest', by: 1, why: 'counted again' }] }) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, step1a: true, promptHas: { gate2: ['a repair\'s own run answers', '"line": "system-2/SystemJUTest: StubWalk"', stands('testSystem', 'gate')], commit: ['StubWalk is new', '"how": "walk"'] }, promptLacks: { commit: ['counted again', '"how": "step7"'] } },
+  { name: 'J6 two repairs, each with its ruling: a step that stood at the second gate stands at the third by the gate that it ran in', over: { gate: red(['one']), 'judge:gate': ruled(ON_WALK), 'repair:gate': repairStub(CODEGEN, []), gate2: () => Object.assign(red(['two'])(), { testedHead: 'def8888' }), 'judge:gate2': ruled(ON_WALK.concat(['atomic'])), 'repair:gate2': repairStub(CODEGEN, []) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, judge:gate2, repair:gate2, gate3, commit', landed: true, promptHas: { gate3: [stands('demos', 'gate'), '# stands\tatomic\tgate2\tdef8888\t'] } },
+  { name: 'J7 the review\'s repair changes the code generator, and its judge lets what runs under walk stand', over: Object.assign({}, codeFinding, { 'judge:review': ruled(ON_WALK), 'repair:review': repairStub(CODEGEN, []) }),
+    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, promptHas: { 'gate:after-review': [AGAIN_BUT_WALK, stands('demos', 'gate')] } },
+  { name: 'J8 as J7, but the record\'s writer changed what the gate reads as well, which no ruling covers: the whole gate', over: Object.assign({}, codeFinding, { 'judge:review': ruled(ON_WALK), 'repair:review': repairStub(CODEGEN, []), record: recordStub({ pathsOutsideExplorations: ['Library/List.fss'] }) }),
+    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, logHas: 'The whole gate runs again', promptLacks: { 'gate:after-review': ['# stands\t'] } },
+  { name: 'J9 a repair of tests alone leaves a red line open, and its judge let every step stand: that cannot be, and the whole gate runs', over: { gate: red(['one', 'two']), 'judge:gate': ruled(STEPS), 'repair:gate': repairStub([ONE_TEST], ONE_TEST_RUNS, [{ line: 1, test: ONE_TEST }]) },
+    after: 'gather, gate, record, review, judge:gate, repair:gate, gate2, commit', landed: true, logHas: 'the whole gate runs again: no passing run answers two', promptLacks: { gate2: ['# stands\t'] } },
+  { name: 'J10 as J1, the first gate could not run beside the review\'s repair: the whole gate', over: Object.assign({}, codeFinding, { gate: () => gateStub({ green: false, stopped: true })(), 'judge:review': ruled(ON_WALK), 'repair:review': repairStub(CODEGEN, []) }),
+    after: 'gather, gate, record, review, judge:review, repair:review, gate:after-review, commit', landed: true, promptLacks: { 'gate:after-review': ['# stands\t'] } },
   { name: 'A11 the review repair returns nothing three times: lands, its finding listed', over: Object.assign({}, codeFinding, { 'repair:review': nul }),
     after: 'gather, gate, record, review, judge:review, repair:review, repair:review:attempt2, repair:review:attempt3, gate:after-review, commit', landed: true, items: ['review-unrepaired.1'] },
   { name: 'A13 the review returns nothing three times: lands on its gate, listed', over: { review: nul },
@@ -592,7 +623,7 @@ function check(sc, out) {
   for (const [l, ts] of Object.entries(sc.promptLacks || {})) { const c = calls.find(x => x.label === l); for (const t of ts) if (c && c.prompt.indexOf(t) >= 0) probs.push(l + '\'s brief holds ' + JSON.stringify(t)) }
   if (sc.landed !== undefined && (!result || !!result.landed !== sc.landed)) probs.push('landed ' + (result && result.landed) + ' (expected ' + sc.landed + ')')
   if (sc.held !== undefined && result && !!result.pushHeld !== sc.held) probs.push('pushHeld ' + result.pushHeld + ' (expected ' + sc.held + ')')
-  if (commit && /The gate ran before these changes/.test(commit.raw) !== !!sc.step1a) probs.push('what was done after the gate ' + (sc.step1a ? 'is not' : 'is') + ' in the landing\'s message')
+  if (commit && /Each of these came after the gate's run/.test(commit.raw) !== !!sc.step1a) probs.push('what was done after the gate ' + (sc.step1a ? 'is not' : 'is') + ' in the landing\'s message')
   if (sc.ungatedIn1a && !(commit && commit.raw.indexOf(sc.ungatedIn1a) >= 0)) probs.push('the landing\'s message does not hold ' + sc.ungatedIn1a)
   if (sc.notIn1a && commit && /"paths": \[[^\]]*\.claude\//.test(commit.raw)) probs.push('the landing\'s message holds ' + sc.notIn1a + ' as a path changed after the gate')
   if (labels.some(l => /^coldread/.test(l))) probs.push('a cold reader ran: the batch writes no skill text, and the cold read follows the skill writer after the landing')

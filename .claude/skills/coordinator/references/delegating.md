@@ -26,15 +26,24 @@
   - Opus: turn evidence into a report; condense a long report into a summary, or into the exact quotes that you need.
 - For a small fetch of past words, such as one exchange, send a clone of you (`SKILL.md`, "The standing goal"). It knows which words you mean.
 - To recheck a point at its source, have a fresh Sonnet scout fetch the exact words from the transcript or the commits. Do the same if your own summary is in doubt: a clone would share your reading. Have an Opus worker set those words against the curator's memory and against the report, entry or summary that it differs from. Leave that report, entry or summary out of the scout's brief. Until the recheck ends, state neither side as right, and take no step that rests on the point.
-- Whenever a scout or a clone fetches the curator's words, have it take them from the transcripts only, also where the record quotes them. Have either one use `workbench.py` ("What a brief holds", below). Name in a scout's brief the record's reports on those words, found with `facts-extract.sh 'index:WORDS'`, so that the scout finds the messages that they cite. Have it take from the commits only what a commit changed.
-- Run every Opus worker at `xhigh` effort. The curator sets this session's effort, and keeps it at `xhigh`. A worker that sets no effort inherits this session's. The batch, landing and orientation scripts set none for their Opus agents, except the batch script's disk check, at `low`. Set a worker's effort with the Agent tool's `effort` option, `agent()`'s `opts.effort`, or `--effort xhigh` for a headless session.
-- Before a batch's launch, check this session's effort in the batch record's step "The agents' effort". Check it again when this session's model changes. If it reads lower than `xhigh`, tell the curator.
+- Whenever a scout or a clone fetches the curator's words, have it take them from the transcripts only, also where the record quotes them. Have it take from the commits only what a commit changed. Have either one use `workbench.py` ("What a brief holds", below), and give the ID of each message that it found.
+- Except in a recheck, name in a scout's brief the earlier work on its subject, so that it starts from the messages found then. `facts-extract.sh 'index:WORDS'` finds the record's reports. `workbench.py --workers 2026-08-19 now | grep -i WORD` finds an earlier scout by its description, and `workbench.py --report ID` prints its answer.
+- Run every Opus worker at `xhigh` effort. The curator sets this session's effort and can lower it, and a worker that sets no effort inherits it. The batch, landing and orientation scripts set none for their Opus agents, except the batch script's disk check, at `low`. Set a worker's effort with the Agent tool's `effort` option, `agent()`'s `opts.effort`, or `--effort xhigh` for a headless session.
+- Before you launch one of these scripts, check this session's effort, for a batch in the batch record's step "The agents' effort". Check it again when this session's model changes. If it reads lower than `xhigh`, tell the curator.
 - Run every writer on Opus: of skill text, of record entries, and of each longer report or page for the curator, also when this session runs on Fable. Fable writes no text that goes as written into the record, since its compressed register degrades the reasoning. A Fable worker may give corrections to a text that Opus writes, and Opus words them into the text. A Fable review may edit a batch record in place.
 - The rules on Fable's text hold for a worker on Fable 5 or Fable 5.1. They hold also for a Fable 5.2 worker that the curator asks for. `explorations/coordinator/tools/model-now.sh` prints this session's model.
 - For a cross-area question, Opus workers first gather cited evidence or a list of ways. Then, if neither the record nor the three principles (`SKILL.md`) settle it, run a Fable judgement, sparingly. If the fork is still the curator's to decide, put it to the curator as an ask.
-- Four kinds of Fable work have a go in advance: the Fable judgement on a cross-area question, a judge's second ruling in a batch, the Fable review of each batch record, and the comparison of a rewritten skill part with the version that the curator approved. Ask first for any other Fable worker, such as one on your own conduct, one whose answer would reverse the curator's decision, or a Fable and an Opus worker run apart on one question.
+- Before a large, expensive run starts, one of several million tokens, have a Fable worker review its plan. Quote in the brief the curator's words that asked for the work. The first question is whether the run is the right job, before how well it is planned. For a batch, the Fable review of its batch record does this.
+- Four kinds of Fable work have a go in advance:
+  - reviewing the plan of a large, expensive run, or a batch record;
+  - the Fable judgement on a cross-area question;
+  - a judge's second ruling in a batch;
+  - the comparison of a rewritten skill part with the version that the curator approved.
+
+  Ask first for any other Fable worker, such as one on your own conduct, one whose answer would reverse the curator's decision, or a Fable and an Opus worker run apart on one question.
 - If you start a headless session on a tier other than Opus or Fable, set `FORTRESS_HEADLESS=1` in its environment. Otherwise the model check's alarm stops its work (`SKILL.md`, "The boot").
 - Start every headless session with `--session-id` and a new UUID. Without it, its prompts read as the curator's messages in your own transcript.
+- To keep a headless session from starting workers of its own, name the tools that it needs in `--tools`, without Agent and Workflow. `--allowedTools` does not do this: it only lets the tools that it names run without a permission prompt.
 - A Fable token also uses the all-models limits, at three to four times an Opus token's share of the session limit.
 
 ## What a brief holds
@@ -80,7 +89,8 @@ A brief holds what only you know: the problem, the question, what the answer is 
 ## Watching a run
 
 - If you launch a long or large run outside a batch, such as a probe that builds and measures for an hour, write its estimate of tokens written in the boot note. A probe can write ten times its estimate.
-- Watch its spend: `spend.py <since-epoch> <path>`, where the path is the session's `subagents/` folder for agents, or the project's folder for headless sessions. If it passes the estimate, give the worker an instruction or end it. Watch no other run this way.
+- Watch its spend: `spend.py <since-epoch> <path>`, where the path is the session's `subagents/` folder for agents, or the project's folder for headless sessions. The estimate is there to show a run that went wrong, not to save tokens. What is unused of the weekly limit is lost at its reset. If the run passes the estimate, find out why. If it went wrong, give the worker an instruction or end it. If it does its job, let it go on. Watch no other run this way.
+- If you set a token limit at which a run's script stops it, tell the curator the limit, and that you chose it. Set it far above the estimate, since a sound run can also pass its estimate. Cut no work, and take no weaker model, to stay under it.
 - When an overnight or long run starts, arm its check-ins: `send_later` reminders 45 minutes apart, in one turn (`cloud-container`, its stops part).
 - Keep each wait of yours under an hour. The `Monitor` tool can watch a run.
 - Send a follow-up question to the worker that already read the material, also when it has finished. That worker goes on from its transcript and does not search again. Use `SendMessage` for an Agent-tool worker. Resume a headless session within the hour, before its prompt cache expires. Run `claude -p --resume <id>` from the directory where it started, with the UUID of its `--session-id` as `<id>`. If a worker waits on the curator between tasks, run it as a headless session.
@@ -119,7 +129,7 @@ A long writing pass, such as a run of the record or ledger clarity workflow, rew
 - Before the launch, write each run's exact arguments into a `runs.json` file in the pass's folder, and name that file in the boot note. After the launch, add each run's ID to it.
 - The script resumes a stream while its context is small and its prompt cache is warm. Its header gives the limits. Otherwise it starts a fresh session.
 - So the round that fixes a chunk after its checks resumes the session that wrote it, with its evidence still in the cache. A fresh writer would read everything again.
-- End each round with one judge. For each item that a chunk's checks raise, it rules apply or hold, and lists the held items for you. Decide each as any decision: only a consequential one goes in the review queue. No chunk goes through a second fix round.
+- End each round with one judge. For each item that a chunk's checks raise, it rules apply or hold, and lists the held items for you. Decide each as any decision: only one that is the curator's goes in the review queue. No chunk goes through a second fix round.
 - Only you write the record files, so the runs do not conflict.
 - As each run ends, apply its judged chunks to the record, check the record, commit and push, by "After a chunk" in the workflow's README. Then take the next run that has ended.
 - If a chunk splits or merges an entry that another chunk also changes, apply that chunk first.

@@ -53,10 +53,9 @@ def call_of(name, i):
     return tool, squash(what)
 
 
-def rows_of(lines, session, part, shown=()):
-    """The rows of one part, in order of time; the first one opens it. Empty if nobody wrote anything in it."""
+def found_in(lines, part):
+    """What the lines of one part say, in their order: messages, texts, calls and answers."""
     first, found, group, clock, after, by_line = lines[0], [], [], '', 'curator', {}
-    trigger = (first.get('compactMetadata') or {}).get('trigger')
 
     def add(r, ts, kind, **more):
         row = dict(id=short_id(r['uuid']), kind=kind, ts=ts, **more)
@@ -103,6 +102,13 @@ def rows_of(lines, session, part, shown=()):
                 for x in group:
                     x.update(answer=short_id(r['uuid']), **(dict(final=not calls) if x['kind'] == 'coordinator' else {}))
                 group, after = [], after if calls else 'notice'
+    return found
+
+
+def rows_of(lines, session, part):
+    """The rows of one part, in order of time; the first one opens it. Empty if nobody wrote anything in it."""
+    first, found = lines[0], found_in(lines, part)
+    trigger = (first.get('compactMetadata') or {}).get('trigger')
     if not any(x['kind'] in ('answer', 'curator') for x in found):
         return []
     # a comment that was sent to Claude can also reach the chat as a typed message

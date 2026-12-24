@@ -81,6 +81,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Span;
 import com.sun.fortress.repository.ProjectProperties;
 import com.sun.fortress.runtimeSystem.InitializedStaticField;
+import com.sun.fortress.runtimeSystem.CompiledName;
 import com.sun.fortress.runtimeSystem.Flatten;
 import com.sun.fortress.runtimeSystem.InstantiatingClassloader;
 import com.sun.fortress.runtimeSystem.MethodInstantiater;
@@ -400,10 +401,10 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
      * order: TaggedFunctionName.compareTo, which reads the name, the api and the parameter
      * types as they print; where it finds two arms alike, as two generic declarations that
      * differ only in their static parameters' bounds, their static parameters with their
-     * bounds, their return types, then their declarations' line and column, and the name of
-     * the declaring file without its folder.  It reads no identity hash and no absolute path.
-     * It must tell every two arms apart, since TopSort.prioritized keeps the waiting arms in
-     * a set ordered by it, which holds one of two items that compare alike.
+     * bounds, their return types, then their declarations' places (Span.comparePlaces).  It
+     * reads no identity hash and no absolute path.  It must tell every two arms apart, since
+     * TopSort.prioritized keeps the waiting arms in a set ordered by it, which holds one of
+     * two items that compare alike.
      */
     private static final Comparator<TopSortItemImpl<TaggedFunctionName>> ARM_ORDER =
         new Comparator<TopSortItemImpl<TaggedFunctionName>>() {
@@ -417,13 +418,7 @@ abstract public class OverloadSet implements Comparable<OverloadSet> {
                 if (c != 0) return c;
                 c = String.valueOf(a.tagF.getReturnType()).compareTo(String.valueOf(b.tagF.getReturnType()));
                 if (c != 0) return c;
-                Span sa = a.tagF.getSpan();
-                Span sb = b.tagF.getSpan();
-                c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
-                if (c != 0) return c;
-                c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
-                if (c != 0) return c;
-                c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
+                c = Span.comparePlaces(a.tagF.getSpan(), b.tagF.getSpan());
                 if (c != 0) return c;
                 throw new CompilerError("Two arms of a dispatch method that their order cannot tell apart: " + a + " and " + b);
             }
@@ -1362,13 +1357,13 @@ members.get(0) + "\n" +
             // skip parameters -- no 'this' for ordinary functions
 
             Type domain = oa.getDomainType(eff);
-            if (parameters.size() == 1 && NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS)
-                    && dispatchArgCount == 1) {
-                /* The member's one parameter is a tuple.  Its own method takes the
-                 * tuple's elements, one JVM parameter each, but this dispatch
-                 * method takes the tuple as one value: the arm tests that value as
-                 * the tuple, and the call below passes its elements
-                 * (CodeGen.pushTupleElements). */
+            if (parameters.size() == 1 && dispatchArgCount == 1 &&
+                    (NamingCzar.spreadsTuple(domain, Flatten.Role.PARAMETERS) || NodeUtil.isVoidType(domain))) {
+                /* The member's one parameter is a tuple, or ().  Its own method takes
+                 * the tuple's elements, one JVM parameter each, and none for (), but
+                 * this dispatch method takes one value: the arm tests that value as
+                 * the tuple, or as (), and the call below passes its elements
+                 * (CodeGen.pushTupleElements), or nothing. */
                 TupleType tt = (TupleType) domain;
                 if (atT != null) tt = (TupleType) atT.replaceIn(tt);
                 tuple_arms[i] = tt;
@@ -1377,7 +1372,8 @@ members.get(0) + "\n" +
             } else if (parameters.size() == 1 && domain instanceof TupleType) {
                 /* This dispatch method takes the tuple's elements: the arm tests
                  * each at its argument's local, as the call below loads it.  A lone
-                 * () or varargs parameter, which no role spreads, comes here too. */
+                 * varargs parameter, which no role spreads, comes here too, and a lone
+                 * () where this dispatch method takes no argument. */
                 element_arms[i] = true;
                 TupleType tt = (TupleType) oa.getDomainType(eff);
                 List<Type> tl = tt.getElements();
@@ -1798,7 +1794,8 @@ members.get(0) + "\n" +
                 loadThisForMethods(mv);
     
                 int loaded = f.tagF instanceof VarargsExpansion ?
-                    ((VarargsExpansion) f.tagF).plainCount() : f_type_structures.length;
+                    ((VarargsExpansion) f.tagF).plainCount() :
+                    tuple_arms[i] != null && tuple_arms[i].getElements().isEmpty() ? 0 : f_type_structures.length;
                 for (int j = 0; j < loaded; j++) {
                     // Load actual parameter
                     if (j != self) {
@@ -1833,7 +1830,7 @@ members.get(0) + "\n" +
     /* The n elements of the tuple on the stack, each as an Object, through its AnyTuple
      * interface, in place of the tuple: for a generic arm, whose closure's apply takes Objects. */
     private static void pushUntypedTupleElements(MethodVisitor mv, int n) {
-        String owner = InstantiatingClassloader.ANY_TUPLE + Naming.LEFT_OXFORD + n + Naming.RIGHT_OXFORD;
+        String owner = InstantiatingClassloader.anyTupleName(n);
         InstantiatingClassloader.generalizedCastTo(mv, owner);
         for (int k = 0; k < n; k++) {
             String m = InstantiatingClassloader.TUPLE_OBJECT_ELT_PFX + (k + Naming.TUPLE_ORIGIN);
@@ -1984,7 +1981,9 @@ members.get(0) + "\n" +
      * arm f declares another return type, or where f's declared return type names f's
      * own static parameters or, for a functional method, those of its trait, which no
      * class of this dispatcher names, casts the arm's
-     * result to the range.  The Return Type Rule makes the result a value of the range
+     * result to the range.  So it does where the range is an arrow or a tuple type and the
+     * arm declares another: a function and a tuple implement the interface of their own
+     * type alone.  The Return Type Rule makes the result a value of the range
      * at every instance at which the arm is reached; the JVM's verifier, which reads
      * the arm's declared return type, is told so.
      */
@@ -2000,7 +1999,8 @@ members.get(0) + "\n" +
         Type f_return = f.getReturnType();
         if (f_return instanceof BottomType) return false;
         if (!(range instanceof VarType))
-            return namesStaticParameter(f_return, armStaticParameters(f.getF()));
+            return CodeGen.needsCastTo(range, principalMember.tagA, f_return, f.tagA) ||
+                   namesStaticParameter(f_return, armStaticParameters(f.getF()));
         return !(f_return instanceof VarType
                  && ((VarType) f_return).getName().getText().equals(((VarType) range).getName().getText()));
     }
@@ -2324,18 +2324,13 @@ members.get(0) + "\n" +
 
         /*
          * The order by which make takes the member that names the set and places self: by the
-         * declaration's place, the name of its file without the folder, then its line and
-         * column, then by the declaration as it prints at its instance, then by the api.  It
-         * reads no identity hash and no absolute path, and, unlike ARM_ORDER, no parameter's
-         * type, so that it stops at no member.
+         * declaration's place (Span.comparePlaces), then by the declaration as it prints at its
+         * instance, then by the api.  It reads no identity hash and no absolute path, and,
+         * unlike ARM_ORDER, no parameter's type, so that it stops at no member.
          */
         private static final Comparator<TaggedFunctionName> MEMBER_ORDER = new Comparator<TaggedFunctionName>() {
             public int compare(TaggedFunctionName a, TaggedFunctionName b) {
-                Span sa = a.tagF.getSpan();
-                Span sb = b.tagF.getSpan();
-                int c = new java.io.File(sa.getFileName()).getName().compareTo(new java.io.File(sb.getFileName()).getName());
-                if (c == 0) c = Integer.compare(sa.getBegin().getLine(), sb.getBegin().getLine());
-                if (c == 0) c = Integer.compare(sa.getBegin().column(), sb.getBegin().column());
+                int c = Span.comparePlaces(a.tagF.getSpan(), b.tagF.getSpan());
                 if (c == 0) c = a.tagF.toString().compareTo(b.tagF.toString());
                 if (c == 0) c = a.tagA.toString().compareTo(b.tagA.toString());
                 return c;

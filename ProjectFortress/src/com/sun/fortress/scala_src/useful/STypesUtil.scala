@@ -60,18 +60,12 @@ import java.util.Collections;
 object STypesUtil {
 
   /**
-   * Whether f is declared before g: by the name of its file without the folder, then by its line and column, then by
-   * its printed form.  It reads no identity hash.
+   * Whether f is declared before g: by its place (Span.comparePlaces), then by its printed form.  It reads no identity
+   * hash.
    */
   def declaredBefore(f: Functional, g: Functional): Boolean = {
-    val a = f.getSpan
-    val b = g.getSpan
-    var c = if (a.getFileName == b.getFileName) 0
-            else new java.io.File(a.getFileName).getName.compareTo(new java.io.File(b.getFileName).getName)
-    if (c == 0) c = Integer.compare(a.getBegin.getLine, b.getBegin.getLine)
-    if (c == 0) c = Integer.compare(a.getBegin.column, b.getBegin.column)
-    if (c == 0) c = f.toString.compareTo(g.toString)
-    c < 0
+    val c = Span.comparePlaces(f.getSpan, g.getSpan)
+    c < 0 || (c == 0 && f.toString.compareTo(g.toString) < 0)
   }
 
   /** declaredBefore of methods as a type provides them: a declaration that it has from two types goes by these types' printed forms. */

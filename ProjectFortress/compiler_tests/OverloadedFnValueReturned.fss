@@ -1,4 +1,4 @@
-(* An overloaded function's name returned by a function of a declared arrow type is the declaration that the arrow type takes, also among declarations of different numbers of parameters and as a tuple's element (functions.tex, section "Function Applications"). *)
+(* An overloaded function's name returned by a function of a declared arrow type is the overloaded function: a call of the result runs its most specific applicable declaration, also among declarations of different numbers of parameters and as a tuple's element (functions.tex, section "Function Applications"). *)
 component OverloadedFnValueReturned
 export Executable
 

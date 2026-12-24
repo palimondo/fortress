@@ -1,0 +1,29 @@
+(* An object whose one value parameter has the type () is constructed with the void value and holds it, compiled (objects.tex, section "Object Declarations"; types-vals-vars.tex, section "Special Types"). *)
+component ObjectVoidValueParameterCompiled
+export Executable
+
+isVoid(x: Any): Boolean =
+  typecase x of
+    () => true
+    else => false
+  end
+
+object Holder(v: ())
+  held: Any = v
+  name(): String = "a holder"
+end
+
+object Tagged[\T\](v: ())
+  name(): String = "a tagged holder"
+end
+
+run(): () = do
+  assert(Holder(()).name(), "a holder", "a method of an object made of the void value")
+  assert(isVoid(Holder(()).v), "the value parameter of an object made of the void value")
+  assert(isVoid(Holder(()).held), "a field that the value parameter of type () initialises")
+  assert(Tagged[\ZZ32\](()).name(), "a tagged holder", "a generic object made of the void value")
+  assert(isVoid(Tagged[\ZZ32\](()).v), "the value parameter of a generic object made of the void value")
+  println("PASS")
+end
+
+end

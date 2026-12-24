@@ -57,8 +57,11 @@ import com.sun.fortress.scala_src.useful.ASTGenHelper._
 
 import scala.math.max
 
-class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLattice[Type]{
-  
+class TypeAnalyzer(val traits: TraitTable, scope: KindEnv) extends BoundedLattice[Type]{
+
+  /** The static parameters and size conditions in scope; each read of it is one of the context (kept). */
+  val env: KindEnv = scope.countedBy(traits)
+
   private final val debugSubtype = ProjectProperties.getBoolean("fortress.debug.analyzer.subtype", false)
   private final val cacheSubtypes = ProjectProperties.getBoolean("fortress.analyzer.subtype.cache", true)
   private final val cacheExcludes = ProjectProperties.getBoolean("fortress.analyzer.excludes.cache", true)
@@ -658,8 +661,7 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
     if (comprised.isEmpty) Nil
     else t.getNamed match {
       case tt: TraitType => toOption(traits.typeCons(tt.getName)) match {
-        case Some(ti: ProperTraitIndex) if whereSizes(ti).exists(w => {
-            traits.readContext(); env.staticParam(w.getName).isEmpty }) => Nil
+        case Some(ti: ProperTraitIndex) if whereSizes(ti).exists(w => env.staticParam(w.getName).isEmpty) => Nil
         case _ => comprised
       }
       case _ => comprised
@@ -1057,9 +1059,7 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
    * builds the declaration's class. */
   private def condition(x: Type, b: Type)(implicit negate: Boolean, history: Set[hType]): CFormula =
     x match {
-      case SVarType(_, id, _) =>
-        traits.readContext()
-        if (env.staticParam(id).isEmpty) pTrue() else pSub(x, b)
+      case SVarType(_, id, _) => if (env.staticParam(id).isEmpty) pTrue() else pSub(x, b)
       case _ => pSub(x, b)
     }
 
@@ -1100,7 +1100,7 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
    * so the ones not in scope are added. */
   private def withClauseParams(e: TraitType): TypeAnalyzer = {
     val free = toListFromImmutable(e.getArgs).collect {
-      case STypeArg(_, _, SVarType(_, n, _)) if { traits.readContext(); !env.contains(n) } => n.getText }
+      case STypeArg(_, _, SVarType(_, n, _)) if !env.contains(n) => n.getText }
     if (free.isEmpty) this
     else typeCons(e.getName) match {
       case ti: TraitIndex =>
@@ -1139,18 +1139,14 @@ class TypeAnalyzer(val traits: TraitTable, val env: KindEnv) extends BoundedLatt
    * static parameter the same.
    */
   private def carriesOwnStaticParams(t: ArrowType): Boolean =
-    !t.getInfo.getStaticParams.isEmpty && {
-      traits.readContext()
-      toListFromImmutable(t.getInfo.getStaticParams).exists(sp => env.staticParam(sp.getName) match {
-        case None => true
-        case Some(bound) => !sp.isLifted && NU.getSpan(bound) != NU.getSpan(sp)
-      })
-    }
+    toListFromImmutable(t.getInfo.getStaticParams).exists(sp => env.staticParam(sp.getName) match {
+      case None => true
+      case Some(bound) => !sp.isLifted && NU.getSpan(bound) != NU.getSpan(sp)
+    })
 
   // Accessor method for kind env
-  def staticParam(x: Id): StaticParam = {
-    traits.readContext()
-    env.staticParam(x).getOrElse(bug(x, x + " is not in the kind env " + env)) }
+  def staticParam(x: Id): StaticParam =
+    env.staticParam(x).getOrElse(bug(x, x + " is not in the kind env " + env))
 
   def extend(params: List[StaticParam], where: Option[WhereClause]) =
     new TypeAnalyzer(traits, env.extend(params, where))

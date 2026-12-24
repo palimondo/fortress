@@ -1,0 +1,12 @@
+(* A type name that two imports offer names neither (components/source-code.tex, section "Import Statements"). *)
+component ImportedTypeOfTwoApisWalk
+import FortressLibrary.{...} except { Maybe }
+import LibraryNamesOwnApi.{...}
+import LibraryNamesOtherApi.{...}
+export Executable
+
+object Yes extends Maybe end
+
+run(): () = println("ran")
+
+end

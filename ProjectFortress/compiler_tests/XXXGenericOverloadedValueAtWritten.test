@@ -1,0 +1,4 @@
+# Compiled, the value's class is no class that the loader can make, and the run dies at the call.
+tests=XXXGenericOverloadedValueAtWritten
+run
+run_out_contains=REACHED

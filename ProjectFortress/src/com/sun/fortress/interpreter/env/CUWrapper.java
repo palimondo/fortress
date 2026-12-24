@@ -82,6 +82,20 @@ public class CUWrapper {
         return desugarer.getRewrites();
     }
 
+    /**
+     * Adds to byApi, for each api that this component exports, what the api
+     * declares.
+     */
+    public void addExportedRewrites(Map<String, Map<String, InterpreterNameRewriter>> byApi) {
+        for (APIWrapper api : exports.values()) {
+            byApi.put(api.name(), api.getRewrites());
+        }
+    }
+
+    public void setApiRewrites(Map<String, Map<String, InterpreterNameRewriter>> byApi) {
+        desugarer.setApiRewrites(byApi);
+    }
+
     int visitState;
     protected final static int UNVISITED = 0, IMPORTED = 1, POPULATED = 2, TYPED = 3, FUNCTIONED = 4, FINISHED = 5;
 

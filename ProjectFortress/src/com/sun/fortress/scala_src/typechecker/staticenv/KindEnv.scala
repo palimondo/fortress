@@ -17,6 +17,7 @@ import com.sun.fortress.nodes._
 import com.sun.fortress.nodes_util.{NodeFactory => NF}
 import com.sun.fortress.scala_src.nodes._
 import com.sun.fortress.scala_src.typechecker.Formula
+import com.sun.fortress.scala_src.typechecker.TraitTable
 import com.sun.fortress.scala_src.useful.Lists._
 import com.sun.fortress.scala_src.useful.Options._
 import com.sun.fortress.scala_src.useful.SNodeUtil
@@ -35,13 +36,25 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
   /** My binding type. */
   type EnvBinding = KindBinding
 
+  /** The environment that an extension of me extends: me, or the one whose reads I count (countedBy). */
+  protected def extended: KindEnv = this
+
+  /**
+   * Me, each read of a binding or of the conditions counted as a read of the
+   * trait table's context: what an analyzer over the table hands out, so
+   * that a rule which reads the environment need not say so
+   * (TypeAnalyzer.kept). An extension of it is not counted, until the
+   * analyzer that takes it does so.
+   */
+  def countedBy(traits: TraitTable): KindEnv = new CountedKindEnv(extended, traits)
+
   /** Extend me with the immediate bindings of the given node. */
   def extend(node: Node): KindEnv =
-    new NestedKindEnv(this, KindEnv.extractNodeBindings(node))
+    new NestedKindEnv(extended, KindEnv.extractNodeBindings(node))
 
   /** Extend me with the immediate bindings of the given nodes. */
   def extend[T <: Node](nodes: Iterable[T]): KindEnv =
-    new NestedKindEnv(this, nodes.flatMap(KindEnv.extractNodeBindings))
+    new NestedKindEnv(extended, nodes.flatMap(KindEnv.extractNodeBindings))
 
   /** Extend me with the immediate bindings of the given node. */
   def extend(node: Node, where: Option[WhereClause]): KindEnv = {
@@ -49,7 +62,7 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
                              .getOrElse(Iterable.empty)
     val nodeBindings = KindEnv.extractNodeBindings(node)
     val declared = whereBindings ++ nodeBindings
-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
+    new NestedKindEnv(extended, declared ++ KindEnv.constraintBounds(extended, declared, where), KindEnv.sizeConditions(where))
   }
 
   /** Extend me with the immediate bindings of the given nodes. */
@@ -58,7 +71,7 @@ abstract sealed class KindEnv extends StaticEnv[StaticParam] {
                              .getOrElse(Iterable.empty)
     val nodesBindings = nodes.flatMap(KindEnv.extractNodeBindings)
     val declared = whereBindings ++ nodesBindings
-    new NestedKindEnv(this, declared ++ KindEnv.constraintBounds(this, declared, where), KindEnv.sizeConditions(where))
+    new NestedKindEnv(extended, declared ++ KindEnv.constraintBounds(extended, declared, where), KindEnv.sizeConditions(where))
   }
 
   /**
@@ -115,6 +128,16 @@ class NestedKindEnv (protected val parent: KindEnv,
   /** Internal representation of `bindings` is a map. */
   val bindings: Map[Name, KindBinding] =
     Map(_bindings.map(b => (b.name, b)).toSeq:_*)
+}
+
+/** The kind environment `scope`, its reads counted by the trait table `traits` (KindEnv.countedBy). */
+private class CountedKindEnv(scope: KindEnv, traits: TraitTable) extends KindEnv {
+  private def read: KindEnv = { traits.readContext(); scope }
+  override protected def extended: KindEnv = scope
+  override def lookup(x: Name): Option[KindBinding] = read.lookup(x)
+  override def conditions: List[WhereConstraint] = read.conditions
+  override def isEmpty: Boolean = read.isEmpty
+  override def toString: String = scope.toString
 }
 
 /** Companion module for KindEnv; contains "static" members. */
@@ -247,7 +270,7 @@ object KindEnv extends StaticEnvCompanion[StaticParam] {
   def registerOpened(id: Id, sp: StaticParam): Unit = opened.put(id.getText, KindBinding(id, sp))
 
   def lookupOpened(x: Name): Option[KindBinding] = x match {
-    case i: Id if i.getApiName.isNone && i.getText.contains("#") => Option(opened.get(i.getText))
+    case i: Id if Formula.isOpenedName(i) => Option(opened.get(i.getText))
     case _ => None
   }
 

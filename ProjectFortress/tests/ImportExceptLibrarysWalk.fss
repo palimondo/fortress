@@ -1,0 +1,16 @@
+(* An operator and a trait that the library's import leaves out are those of the program's own api, whose import offers them (components/source-code.tex, section "Import Statements"). *)
+component ImportExceptLibrarysWalk
+import FortressLibrary.{...} except { opr +, Maybe }
+import LibraryNamesOwnApi.{ Lone, opr +, Maybe }
+export Executable
+
+object Yes extends Maybe
+    twice(): String = sure() || sure()
+end
+
+run(): () = do
+    assert(Lone + Lone, 7, "the + of the program's api")
+    assert(Yes.twice(), "suresure", "a method inherited from the Maybe of the program's api")
+end
+
+end

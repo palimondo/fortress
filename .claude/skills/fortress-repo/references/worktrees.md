@@ -43,7 +43,7 @@ Seeding takes about 3 s and 206 MB of disk. The new worktree runs walk and both 
 - The script lists the library sources that differ from the base build's commit. Before a compiled run, take for each the step that `build-and-caches.md`, "After an edit of the library", gives.
 - If the script warns that the copied build is the base's, run `ant compileAll`, then `library-build.sh`. Without the warning, your first `ant compileAll` keeps the seeded caches.
 - If another agent seeded your worktree, make the script's two lists yourself: `git diff --name-only <base> -- Library ProjectFortress/LibraryBuiltin` for the library sources, and `git diff --name-only <base> -- ProjectFortress/src ProjectFortress/astgen build.xml` for the warning.
-- Reuse another tree's build or caches only through this script.
+- Reuse another tree's build or caches only through this script. With another tree's classes first on the class path, a run reads that tree's library, not yours.
 
 ## Running the old code
 

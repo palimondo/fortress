@@ -1,0 +1,5 @@
+# An immutable array of a static size is filled, compiled under the one library's selection: the function in fill's loop captures a self whose type names the array's sizes.
+tests=OneLibraryRunImmutableArrayFill
+compile
+run
+run_out_contains=PASS

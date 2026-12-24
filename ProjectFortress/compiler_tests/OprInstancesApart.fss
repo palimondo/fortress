@@ -1,0 +1,20 @@
+(* Two instances of an object at different operators are different types at run time: a generic declaration that takes a box and a value of the box's type runs at the box's own instance alone (trait-parameters.tex, section "Operator Parameters"; overloading.tex, section "Overloading Resolution"). *)
+component OprInstancesApart
+export Executable
+
+object Op[\opr ODOT\]() end
+object Box[\T extends Object\](v: T) end
+
+pick[\T extends Object\](b: Box[\T\], x: T): String = "its own"
+pick(b: Object, x: Object): String = "other"
+
+run(): () = do
+  b: Object = Box[\Op[\+\]\](Op[\+\]())
+  same: Object = Op[\+\]()
+  apart: Object = Op[\-\]()
+  println("REACHED")
+  assert(pick(b, same), "its own", "a box at Op[\\+\\] beside an Op[\\+\\]")
+  assert(pick(b, apart), "other", "a box at Op[\\+\\] beside an Op[\\-\\]")
+  println("PASS")
+end
+end

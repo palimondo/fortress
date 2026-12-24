@@ -288,14 +288,22 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
     lazy val span: Option[Span] =
       candidate.fnl.flatMap(f => Option(f.getSpan)).orElse(candidate.overloading.map(o => NU.getSpan(o.getUnambiguousName)))
 
-    // A candidate's place: its declaration's file, then its position there;
-    // one without a declaration comes first. The candidates of an attempt are
-    // in this order, which the sort keeps among those that neither precedes,
-    // so that a tie's head is the program's, not the order of a hashed set of
-    // declarations.
-    def place: (String, Int, Int) = span match {
-      case Some(s) => (s.getFileName, s.getBegin.getLine, s.getBegin.column)
-      case None => ("", 0, 0)
+    // Whether the candidate comes before b: by its declaration's place
+    // (Span.comparePlaces), then, where files of one name, as those of the
+    // apis a.Shapes and b.Shapes, declare the two at one line and column, by
+    // its declaration's printed form; one without a declaration comes first.
+    // The candidates of an attempt are in this order, which the sort keeps
+    // among those that neither precedes, so that a tie's head is the
+    // program's, not the order of a hashed set of declarations.
+    def before(b: Ranked): Boolean = (span, b.span) match {
+      case (Some(s), Some(t)) =>
+        val c = Span.comparePlaces(s, t)
+        c < 0 || (c == 0 && s != t && printed.compareTo(b.printed) < 0)
+      case (s, t) => s.isEmpty && t.isDefined
+    }
+    private def printed: String = candidate.fnl match {
+      case Some(m: Method) => m.originalMethod.toString
+      case _ => declared.toString
     }
 
     // The declaration that a candidate comes from, as it is declared: its
@@ -402,7 +410,7 @@ class DeclarationChoice(rules: CallRules, traits: TraitTable, ties: ErrorLog, un
     private def isGeneric(pc: PreAppCandidate) = getStaticParams(pc.arrow).exists(!_.isLifted)
 
     private def candidatesOf(es: Attempt): List[Ranked] =
-      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.sortBy(_.place)
+      es.collect { case Tried(Left(c), d, p) => new Ranked(c, d, p) }.sortWith(_ before _)
 
     // A coercion the call needs, not one the promotion introduced, nor the
     // one that gave an arg of the call its type, a numeral beside a value.

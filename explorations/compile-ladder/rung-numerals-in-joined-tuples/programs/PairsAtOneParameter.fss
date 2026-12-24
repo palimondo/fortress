@@ -1,0 +1,11 @@
+component PairsAtOneParameter
+export Executable
+tn(x: ZZ32): String = "ZZ32 " || x
+tn(x: ZZ64): String = "ZZ64 " || x
+tn(x: RR64): String = "RR64 " || x
+pick[\T extends Any\](a: T, b: T): T = a
+run(): () = do
+  (a, b) = pick((1, 2), (3000000000, 4))
+  println(tn(a) || " " || tn(b))
+end
+end

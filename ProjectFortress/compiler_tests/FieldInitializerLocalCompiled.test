@@ -1,0 +1,4 @@
+tests=FieldInitializerLocalCompiled
+link
+run
+run_out_contains=PASS

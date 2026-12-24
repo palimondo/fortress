@@ -364,7 +364,6 @@ class TypeWellFormedChecker(compilation_unit: CompilationUnitIndex,
       case _:AnyType => // OK
       case _:BottomType => // OK
       case t@SVarType(_, name, _) =>
-      analyzer.traits.readContext()
       if ( ! analyzer.env.contains(name) )
         error("Unbound type: " + name, t)
       case t@STraitSelfType(_, named, tys) => walk(named); tys.foreach(walk)

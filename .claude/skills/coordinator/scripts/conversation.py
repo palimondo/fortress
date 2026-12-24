@@ -60,6 +60,21 @@ def origin(d):
     return (d.get('origin') or {}).get('kind')
 
 
+def is_headless(r):
+    """Whether a record is the prompt of a headless session that wrote into this transcript."""
+    return r['type'] == 'user' and r.get('promptSource') == 'sdk' and not (r.get('origin') or r.get('isMeta'))
+
+
+def read(lines):
+    """The records of these lines; one that is parsed already goes through."""
+    for line in lines:
+        try:
+            yield line if isinstance(line, dict) else json.loads(line)
+        except ValueError:
+            if line.strip():
+                print('conversation.py: a line that is no JSON: %r' % line[:80], file=sys.stderr)
+
+
 def pictures_out(content):
     return [b if b.get('type') != 'image' else dict(type='image') for b in content] if isinstance(content, list) else content
 
@@ -83,20 +98,20 @@ class Filter:
     def __init__(self, seen=None):
         self.seen, self.foreign, self.waiting, self.answer, self.last = set() if seen is None else seen, set(), [], (None, None), [None, None]
 
+    def stands(self, uuid):
+        """Whether a record was read before; grow.py, which reads only the end, looks further."""
+        return uuid in self.seen
+
+    shown = stands      # the same of a comment
+
     def once(self, lines):
         """The records that count: none twice, none of a worker's, none of a headless session that wrote in here."""
-        for line in lines:
-            try:
-                r = json.loads(line)
-            except ValueError:
-                if line.strip():
-                    print('conversation.py: a line that is no JSON: %r' % line[:80], file=sys.stderr)
-                continue
+        for r in read(lines):
             key = r.get('uuid') or (r.get('timestamp'), r.get('operation'), text_of(r.get('content'))[:200])
             if not r.get('timestamp') or r.get('isSidechain') or key in self.seen:
                 continue
             self.seen.add(key)
-            if r.get('parentUuid') in self.foreign or r['type'] == 'user' and r.get('promptSource') == 'sdk' and not (r.get('origin') or r.get('isMeta')):
+            if r.get('parentUuid') in self.foreign or is_headless(r):
                 self.foreign.add(key)
             else:
                 yield r
@@ -115,7 +130,7 @@ class Filter:
             if kept or clear:
                 out.append(dict(some(r, 'type', 'subtype', 'uuid', 'timestamp'), **(kept or dict(message=some(r['message'], 'content')))))
                 before = self.last[0] if self.last[1] == r.get('parentUuid') else self.last[1]        # not the /clear's own caveat
-                if before and (clear or r.get('subtype') == 'compact_boundary' and r.get('logicalParentUuid') not in self.seen):
+                if before and (clear or r.get('subtype') == 'compact_boundary' and not self.stands(r.get('logicalParentUuid'))):
                     out[-1]['workbench'] = dict(after=before)
         if out:
             yield name, out
@@ -147,7 +162,7 @@ class Filter:
             if b.get('type') != 'tool_result' or 'BEGIN ARTIFACT COMMENTS' not in text or not isinstance(more, dict):
                 continue
             for c, part, m in comments(text, more.get('threads') or []):
-                if c['id'] not in self.seen:
+                if not self.shown(c['id']):
                     self.seen.add(c['id'])
                     words, those = threads.setdefault(part[7:43], ([part[:part.find('\n')]] + re.findall(r'^ *\[(?:location|on text)\] .*', part, re.M), []))
                     words.append(m.group(0).rstrip('\n'))
@@ -210,9 +225,20 @@ def save(path, data, first, last):
     return True
 
 
+def append(path, data, first, last):
+    """Add to a file, and give it its dates."""
+    if data:
+        with open(path, 'ab') as f:
+            f.write(data)
+    dates(path, first, last)
+
+
+def encoded(lines, separators=(',', ':')):
+    return ''.join(json.dumps(r, ensure_ascii=False, separators=separators) + '\n' for r in lines).encode('utf-8', 'replace')
+
+
 def write(folder, guid, name, lines):
-    data = ''.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) + '\n' for r in lines).encode('utf-8', 'replace')
-    return save('%s/%s.%s.jsonl' % (folder, guid, name), data, lines[0]['timestamp'], lines[-1]['timestamp'])
+    return save('%s/%s.%s.jsonl' % (folder, guid, name), encoded(lines), lines[0]['timestamp'], lines[-1]['timestamp'])
 
 
 def guid_of(path):
