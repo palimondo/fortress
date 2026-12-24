@@ -17,6 +17,7 @@ component VarianceTest8
   end
 
   object Impl[\T extends Any\]() extends Test[\T\] 
+    setter my(x: T): () = ()
   end
 
   trait Foo end

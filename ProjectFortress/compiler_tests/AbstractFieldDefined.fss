@@ -1,0 +1,65 @@
+(* The ways in which an object defines the abstract fields that it inherits: a value parameter, a field, a getter, a getter of a trait between, a field of a narrower type, a static argument, a settable field, a var field, a getter and a setter (basic/traits.tex, section "Abstract Field Declarations"). *)
+component AbstractFieldDefined
+export Executable
+
+trait R
+    y: ZZ32
+end
+trait O2
+    n: Object
+end
+trait G[\T\]
+    v: T
+end
+trait W
+    settable z: ZZ32
+end
+trait S extends R
+    getter y(): ZZ32 = 4
+end
+trait Mid extends { R, O2 } end
+
+object ByParam(y: ZZ32) extends R end
+object ByField extends R
+    y: ZZ32 = 5
+end
+object ByGetter extends R
+    getter y(): ZZ32 = 6
+end
+object ByTrait extends S end
+object Narrow(n: String, y: ZZ32) extends Mid end
+object AtInstance(v: ZZ32) extends G[\ZZ32\] end
+object Settable(settable z: ZZ32) extends W end
+object ByVar(var z: ZZ32) extends W end
+object ByPair extends W
+    var held: ZZ32 = 9
+    getter z(): ZZ32 = held
+    setter z(x: ZZ32): () = do held := x end
+end
+
+run(): () = do
+    rs: R = ByParam(3)
+    assert(rs.y, 3, "a value parameter")
+    b: R = ByField
+    assert(b.y, 5, "a field")
+    g: R = ByGetter
+    assert(g.y, 6, "a getter")
+    t: R = ByTrait
+    assert(t.y, 4, "a getter of a trait between")
+    m: Mid = Narrow("n", 8)
+    assert(m.y, 8, "a field of a trait between")
+    a: G[\ZZ32\] = AtInstance(2)
+    assert(a.v, 2, "a static argument")
+    s: W = Settable(1)
+    s.z := 7
+    assert(s.z, 7, "a settable field")
+    v: W = ByVar(1)
+    v.z := 8
+    assert(v.z, 8, "a var field")
+    p: W = ByPair
+    p.z := 11
+    assert(p.z, 11, "a getter and a setter")
+    println("PASS")
+end
+
+end

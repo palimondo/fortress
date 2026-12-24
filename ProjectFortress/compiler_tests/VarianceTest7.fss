@@ -16,7 +16,7 @@ component VarianceTest7
     my: T
   end
 
-  object Impl[\T\](x: T) extends Test[\T\]
+  object Impl[\T\](my: T) extends Test[\T\]
   end
 
   trait Foo end

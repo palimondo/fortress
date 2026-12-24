@@ -1,0 +1,23 @@
+(* An abstract field declares an abstract getter, and a settable one a setter too, so an object that inherits the field and defines neither it nor a getter of its name is refused; a hidden field declares no getter, and an immutable field no setter (basic/traits.tex, section "Abstract Field Declarations"). *)
+component AbstractFieldUndefined
+export Executable
+
+trait R
+  y: ZZ32
+end
+object I extends R end
+object Hides extends R
+  hidden y: ZZ32 = 3
+end
+
+trait W
+  settable z: ZZ32
+end
+object Immutable(z: ZZ32) extends W end
+
+run(): () = do
+    r: R = I
+    println(r.y)
+  end
+
+end

@@ -269,7 +269,9 @@ class AbstractMethodChecker(component: ComponentIndex,
 	  if (gs.fnDecl.isSome)
 	      isAbstractFnDecl(gs.fnDecl.unwrap, tt)
 	  else
-	      gs.ast.getMods.isAbstract
+	      // A trait's field is an abstract getter, and setter, of which its own component
+	      // can say whether it is defined, as for a method below.
+	      gs.ast.getMods.isAbstract || (!gs.declarerIsObject && tt.getName.getApiName.isNone)
     }
   }
 
