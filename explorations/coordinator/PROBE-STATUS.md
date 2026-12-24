@@ -2,7 +2,7 @@
 
 # Probe session: state
 
-Session `session_01DVPMEiwBWTwQy19cfnL7dd`. Base of every branch: `e9d133a8ee`. Base build in its container: `/home/user/fortress-base44b`. No leftover edits were in the container, so there is no `wip/second-session-october`. The workers' common brief: `PROBE-WORKER.md` beside this file.
+Session `session_01DVPMEiwBWTwQy19cfnL7dd`. Base of every branch: `e9d133a8ee`. Run 2 landed on `main` at 15:17 UTC (`edd573470`); the first four merge that commit before they are done, and the others are cut from it. Base builds in the container: `/home/user/fortress-base-main` at that commit, and for the first four `/home/user/fortress-base44b`. No leftover edits were in the container, so there is no `wip/second-session-october`. The workers' common brief: `PROBE-WORKER.md` beside this file.
 
 States: waiting, running, ready to merge.
 
