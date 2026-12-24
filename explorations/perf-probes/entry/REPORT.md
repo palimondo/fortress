@@ -15,7 +15,7 @@
 | `a47ee9ef0` | 9, step 1 | A call over generic declarations that only their bounds tell apart runs. A generic declaration at a tuple is chosen by its elements' run-time types. |
 | `aa35f09d9` | 3 and 9 | A generic declaration of another component is entered at a type that the caller declares. The commits from `e6fdecb96` to `a47ee9ef0` named that type as one of the other component's: take none of them without this one. |
 
-**Rows closed**, each with its test in section 6: R-1489, R-1717, R-1696, R-1013, R-537, R-594, and the half of R-1420 about different numbers of arguments.
+**Rows closed**, each with its test in section 6: R-1489, R-1717, R-1696, R-1013, R-537, R-594, R-1088, and the half of R-1420 about different numbers of arguments.
 
 The rest of piece 9 is a design (section 5).
 
@@ -143,6 +143,7 @@ Each new or promoted test was run through the harness on a base build (`old-fort
 | `GenericBoundsMeet` (was `XXX…`) | R-537 | `Unable to read serialized data for GenericBoundsMeet…sort{…}…Intersection…Arrow…` |
 | `GenericTupleElementDispatch` | a generic declaration that takes a tuple is chosen by its elements' run-time types | "FAIL:  Any =/= ZZ32; a function beside one of Any" |
 | `ImportedGenericAtOwnType`, with `ImportedGenericAtOwnTypeApi` | a generic function, an overloaded one as a value, an inherited method and a type assumption, of another component, at a type that the program declares | the compile: "Can't find the body that ImportedGenericAtOwnTypeApi.Base[\Own\] gives m at (LImportedGenericAtOwnType$Own;)"; without the type assumption, the run: `Unable to read serialized data for ImportedGenericAtOwnType…pick{…}…Intersection…` |
+| `AsIfGenericTraitParamCompiled` (was `XXX…`) | R-1088 | the compile: "Can't find the body that Tagged[\String\] gives stamp at (Lfortress/CompilerBuiltin$String;)" |
 | `CrossComponentDispatchValue` | a value of a name of two components runs the other one's more specific declaration, as a call does | "FAIL:  left =/= both; the value at S -> LeftResult, called at V" |
 
 `ChosenDeclarationJUTest` (piece 2) and `codegen/EntryJUTest` (piece 3) are JUnit tests of the Java classes. `EntryJUTest` compares what `Entry.of` answers with the methods in the class files of a compiled program.
@@ -160,16 +161,17 @@ Each new or promoted test was run through the harness on a base build (`old-fort
 - **Class check** (`link-check.sh`), both libraries: "new: none" for each.
 - **The checker** (piece 2): the count stage gives a total of 0 and the distance is the same as before. Both ran again at `aa35f09d9`, after the merge: the same tables, count total 0, distance total 0.
 - **Tests**: the new and promoted tests, and each test of the two folders that uses a changed mechanism: `compiler_tests` OK (414 tests); `one_library_tests` with `FORTRESS_LIBRARY=one` OK (414 tests); `EntryJUTest` OK (9 tests); `ChosenDeclarationJUTest` OK (1 test). No whole suite and no gate ran.
+- **Expected failures**, at the code of `aa35f09d9`: every `.test` of `compiler_tests` and `one_library_tests` whose name or program has `XXX` has run. `other_compiler_tests` has none. The ones that the lists above lack ran on their own: `compiler_tests`, 538 run, 1 failure; `one_library_tests` with `FORTRESS_LIBRARY=one`, OK (30 tests). The one failure was `XXXAsIfGenericTraitParamCompiled`, whose program now compiles and runs. It is promoted, and passes through the harness.
 
 ## 8. For the coordinator
 
 ### 8.1 Rows
 
-**Closed**, by the tests of section 6: R-1489, R-1717, R-1696, R-1013, R-537, R-594.
+**Closed**, by the tests of section 6: R-1489, R-1717, R-1696, R-1013, R-537, R-594, R-1088.
 
 - R-1696 was given to piece 10 (`probe/class-plan`) by the review. `link-check/programs/GenericOverloadOfImported.fss` passes on this branch.
 - **Closed without a row**, a silent wrong choice: an arm with static parameters tested a tuple's elements by the types at which the tuple was made. With `p: (ZZ32, Object) = (1, 3)`, `one(p)` ran `one(x: Any)` beside `one[\T extends Any\](x: (T, ZZ32))`, and walk runs the other. A generic method whose one parameter is a tuple died with a `ClassCastException`. An element's type `Any` died with `NoSuchFieldError: Class fortress.AnyType$Any does not have member field 'RTTI RTTI'`. The arm now tests each element whose type names no static parameter on the element itself (`OverloadSet.TypeStructure.emitPlainElementsInstanceOf`). The other elements are read from the tuple's class as before: to infer from their own run-time types would bring R-1437 into the equality of pairs. Class files of the libraries stay the same. Test `GenericTupleElementDispatch`.
-- **Closed without a row**: a call under a type assumption at an instance whose static argument is the program's own type, of a trait of another component, was refused: `(Inherits asif Base[\Own\]).m(Own(10))`, "Can't find the body that …". Test `ImportedGenericAtOwnType`.
+- R-1088: the body's signature is now its entry's at the static arguments of the assumed trait (`CodeGen.traitBody`), so it agrees with the call's. The row's other forms run as walk does too: the dotted call, an imported trait at a type that the program declares (`ImportedGenericAtOwnType`), and the prelude's `Equality[\T\]`. What stays refused is a tuple type as the static argument (new row 2 below).
 - R-537's text says that the call names the set's template at the members' intersection. That name is gone.
 
 **Smaller:**
@@ -214,6 +216,7 @@ Each is argued where the section says. The curator can overturn them.
 
 - `tests-running.md`: a `.test` that only runs needs its `…Link.test` in the same `junit.sh` call. Without it, the run dies with `ClassNotFoundException: … Resource not found : X.class`, which is no defect.
 - `tests-writing.md`, on promoting an expected failure: search for the program's name in every `.test` of the folder. The link half often stands in a file named without `XXX`.
+- `tests-running.md`: after a change of the code generator, run every expected failure of the compiled test folders, not only those that seem near: `git ls-files 'ProjectFortress/*_tests/XXX*.test'`, with the link halves that `grep -l XXX` finds, in one JVM. 538 of them took 41 seconds here, and one that this change had repaired was missing from the list of near tests.
 - `compiler.md`, "Testing an edit here": after an edit that names a declaration of another component, run a program that uses that component's generic declarations at a type of its own (`ImportedGenericAtOwnType`). Both libraries and 825 steps of compiled tests passed while this was broken. The byte oracle's `CC64MandelbrotStored` showed it.
 - The same place: equal class files of both libraries do not show that a call of an overloaded name still dispatches across components. The libraries have few such calls. After an edit of a call, a reference or a set, run the `CrossComponentDispatch*` tests and each `XXX` test that runs.
 
