@@ -59,3 +59,8 @@
 {"id": "e8ae87d8-4e33", "file": "explorations/coordinator/POSITIONS.md", "version": "16e9ede5428e", "how": "read", "part": "history:P-58"}
 {"id": "50874e41-7de5", "file": ".claude/skills/coordinator/scripts/workbench.py", "version": "2dbe6cb3ebe4", "how": "searched", "part": "526-526", "words": "price|per million|list price"}
 {"id": "50874e41-7de5", "file": ".claude/skills/coordinator/scripts/workbench.py", "version": "2dbe6cb3ebe4", "how": "searched", "part": "526-526", "words": "haiku"}
+{"id": "1b280685-5867", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/newest.json", "tree": "fortress-reading", "how": "read", "part": "part"}
+{"id": "1b280685-5867", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/newest.py", "tree": "fortress-reading", "how": "read", "part": "1-40, filtered"}
+{"id": "66cd0efe-aaa4", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/readers.json", "how": "read", "part": "part"}
+{"id": "08816ba3-460a", "file": "explorations/coordinator/process-engineering/workbench/reading-blocks/newest.py", "tree": "fortress-reading", "how": "read", "part": "300-306"}
+{"id": "904512c8-4059", "file": "/tmp/claude-0/s/942566632896/scratchpad/newest-third/run.log", "how": "read", "part": "last 4, filtered"}
