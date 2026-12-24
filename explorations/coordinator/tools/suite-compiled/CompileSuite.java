@@ -1,17 +1,16 @@
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
 
 /**
- * CompileSuite &lt;list&gt; &lt;out&gt; &lt;clean caches&gt;: the compiles of the gate's step 7 in one JVM, one program after another
+ * CompileSuite &lt;list&gt; &lt;out&gt;: the compiles of the gate's step 7 in one JVM, one program after another
  * (run.sh beside this file, compile_all).  The list holds a line "corpus TAB file" for each program, as
  * ProjectFortress/corpus/file; the caches are fortress.caches'.  Each program is compiled as "fortress compile" compiles
- * it, by Shell.subMain, and what one leaves in the JVM changes nothing for the next (NeighbourCompilesJUTest).
+ * it, by Shell.subMain, and what one leaves in the JVM or in the caches changes nothing for the next
+ * (NeighbourCompilesJUTest; ComponentStoreJUTest).
  *
- * Writes, for each program: what it printed, to &lt;out&gt;/raw/corpus/file.compile; the files that it added to the caches or
- * wrote again, to &lt;out&gt;/files/corpus/file/, after which the caches are the clean ones again; and a row of
+ * Writes, for each program: what it printed, to &lt;out&gt;/raw/corpus/file.compile; and a row of
  * &lt;out&gt;/compiles.tsv: corpus, file, exit code, milliseconds, note.  A program that has a row is not compiled again, so a
  * JVM that ended is followed by another that goes on with the rest; &lt;out&gt;/current names the program in the compiler.
  *
@@ -21,15 +20,13 @@ import java.util.*;
  * limit gets a SLOW line on the standard output.
  */
 public class CompileSuite {
-    private static Path out, caches, clean;
+    private static Path out;
     private static String program = null;
     private static long started;
 
     public static void main(String[] args) throws Exception {
         List<String> list = Files.readAllLines(Paths.get(args[0]));
         out = Paths.get(args[1]);
-        clean = Paths.get(args[2]);
-        caches = Paths.get(System.getProperty("fortress.caches"));
         final long limit = Long.getLong("suite.limit", 120) * 1000;
         Path rows = out.resolve("compiles.tsv");
         Set<String> done = new HashSet<String>();
@@ -53,7 +50,6 @@ public class CompileSuite {
         clock.setDaemon(true);
         clock.start();
 
-        Map<String, Long> before = scan();
         for (String line : list) {
             if (line.trim().isEmpty() || done.contains(line)) continue;
             String[] f = line.split("\t");
@@ -89,7 +85,6 @@ public class CompileSuite {
                 Runtime.getRuntime().halt(3);
             }
             Files.deleteIfExists(out.resolve("current"));
-            takeFiles(before, out.resolve("files").resolve(f[0]).resolve(f[1]));
         }
         memory(log);
         System.exit(0);
@@ -111,32 +106,6 @@ public class CompileSuite {
                               StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
-        }
-    }
-
-    /** The files of the caches, each with its date.  A link counts as itself, not as the file that it names. */
-    private static Map<String, Long> scan() throws IOException {
-        final Map<String, Long> files = new TreeMap<String, Long>();
-        Files.walkFileTree(caches, new SimpleFileVisitor<Path>() {
-            @Override
-            public FileVisitResult visitFile(Path f, BasicFileAttributes a) {
-                files.put(caches.relativize(f).toString(), a.lastModifiedTime().toMillis());
-                return FileVisitResult.CONTINUE;
-            }
-        });
-        return files;
-    }
-
-    private static void takeFiles(Map<String, Long> before, Path to) throws IOException {
-        for (Map.Entry<String, Long> e : scan().entrySet()) {
-            Long was = before.get(e.getKey());
-            if (e.getValue().equals(was)) continue;
-            Path here = caches.resolve(e.getKey()), there = to.resolve(e.getKey());
-            Files.createDirectories(there.getParent());
-            Files.move(here, there, StandardCopyOption.REPLACE_EXISTING);   // a link as itself: its place beside its target stays
-            if (was == null) continue;
-            Files.copy(clean.resolve(e.getKey()), here, StandardCopyOption.COPY_ATTRIBUTES, LinkOption.NOFOLLOW_LINKS);
-            before.put(e.getKey(), Files.getLastModifiedTime(here, LinkOption.NOFOLLOW_LINKS).toMillis());   // a copied link has a new date
         }
     }
 }
