@@ -1,0 +1,4 @@
+# The code generator makes the numeral's value in the component's static initializer, where the size b has no value; the expected failure turns red when the program runs.
+tests=XXXNumeralAtSizeParameter
+run
+run_out_does_not_contain=REACHED

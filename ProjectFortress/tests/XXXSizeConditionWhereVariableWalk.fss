@@ -1,0 +1,16 @@
+(* A call is refused where a size condition is false at the value that the argument fixes for the where-clause variable: n = 1 for O (trait-parameters.tex, section "Where Clauses"). *)
+component XXXSizeConditionWhereVariableWalk
+export Executable
+
+trait X[\nat n\] end
+object O extends {X[\1\]} end
+
+g[\U\](x: U): ZZ32 where [\nat n\] { U extends {X[\n\]}, n > 1 } = 5
+
+v: ZZ32 = g(O)
+
+run(): () = do
+  println(v)
+end
+
+end

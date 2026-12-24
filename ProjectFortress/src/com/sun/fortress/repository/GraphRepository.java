@@ -31,6 +31,7 @@ import com.sun.fortress.nodes_util.NodeUtil;
 import com.sun.fortress.nodes_util.Unprinter;
 import com.sun.fortress.repository.graph.*;
 import com.sun.fortress.runtimeSystem.ByteCodeWriter;
+import com.sun.fortress.scala_src.typechecker.Formula;
 import com.sun.fortress.scala_src.typechecker.IndexBuilder;
 import com.sun.fortress.scala_src.typechecker.staticenv.KindEnv;
 import com.sun.fortress.useful.BATree;
@@ -686,7 +687,7 @@ public class GraphRepository extends StubRepository implements FortressRepositor
         tree.accept(new NodeDepthFirstVisitor_void() {
             @Override
             public void forVarTypeOnly(VarType that) {
-                if (that.getName().getApiName().isNone() && that.getName().getText().contains("#")) found[0] = true;
+                if (Formula.isOpenedName(that.getName())) found[0] = true;
             }
         });
         return found[0];

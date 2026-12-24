@@ -241,25 +241,16 @@ trait Functionals { self: STypeChecker with Common =>
                      atConstructor: Boolean = false): Option[String] =
     getWhere(arrow) match {
       case Some(SWhereClause(_, _, cs)) if cs.exists(SizeConditions.isCondition) =>
-        val vals = new java.util.HashMap[String, java.math.BigInteger]()
-        val exprs = new java.util.HashMap[String, IntExpr]()
-        def bind(ps: List[StaticParam], as: List[StaticArg]) = if (ps.size == as.size) {
-          SizeConditions.addBindings(vals, toJavaList(ps), toJavaList(as))
-          ps.zip(as).foreach { case (p, SIntArg(_, _, e)) => exprs.put(p.getName.getText, e); case _ => }
-        }
-        bind(getStaticParams(arrow).filter(_.isLifted), liftedSargs)
-        bind(getStaticParams(liftedArrow).filter(!_.isLifted), sargs)
+        val sizes = new SizeConditions.Sizes().
+          bind(toJavaList(getStaticParams(arrow).filter(_.isLifted)), toJavaList(liftedSargs)).
+          bind(toJavaList(getStaticParams(liftedArrow).filter(!_.isLifted)), toJavaList(sargs))
         cs.filter(SizeConditions.isCondition).flatMap { c =>
-          SizeConditions.decide(c, vals) match {
-            case java.lang.Boolean.TRUE => None
-            case java.lang.Boolean.FALSE => Some(SizeConditions.show(c, vals))
-            case _ if SizeConditions.isClosed(c, vals) => Some(SizeConditions.explain(c, vals))
-            case _ if atConstructor => None
-            case _ =>
-              val here = SizeConditions.substitute(c, exprs)
-              analyzer.traits.readContext() // the conditions are the kind environment's
-              if (analyzer.env.conditions.exists(h => SizeConditions.alike(h, here))) None
-              else Some(SizeConditions.show(here, vals) + ", which nothing here states")
+          sizes.standing(c, () => toJavaList(analyzer.env.conditions)) match {
+            case SizeConditions.Standing.MET => None
+            case SizeConditions.Standing.FALSE => Some(SizeConditions.explain(c, sizes.values))
+            case SizeConditions.Standing.UNSTATED if atConstructor => None
+            case SizeConditions.Standing.UNSTATED =>
+              Some(SizeConditions.show(sizes.at(c), sizes.values) + ", which nothing here states")
           }
         }.headOption
       case _ => None
