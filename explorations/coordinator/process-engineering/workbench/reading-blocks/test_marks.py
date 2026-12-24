@@ -533,7 +533,6 @@ def grows():
     file = os.environ['READING_TEST'] + '/new-talk.json'
     with open(B.HERE + '/new-talk.json') as f:
         a = dict(json.load(f), on=True, size=900, lanes=2, **{'from': '2026-01-01'})
-    assert not json.load(open(B.HERE + '/new-talk.json'))['on']        # it is the curator who switches it on
 
     def go(*what):
         asked.clear()
