@@ -1,57 +1,76 @@
 # The workbench
 
 **workbench**
-: One base for every study of how the revival works, and the ground on which a memory of the project is to grow. It lies in `workbench/` on the backup's branch, in the worktree `/home/user/fortress-transcripts-blinded`, beside `projects/`, the raw transcripts. (The branch's name means nothing: `transcripts-blinded` holds full transcripts.)
+: One base for every study of how the revival works, and the ground on which a memory of the project is to grow.
 
 **raw transcript**
-: File `GUID.jsonl` that Claude Code writes for a session. Nothing changes it.
+: File `GUID.jsonl` that Claude Code writes for a session. We never change it. A worker has one of its own.
 
 **part**
-: Stretch of a session from its start, a compaction or a `/clear` to the next one. The context was lost at both ends, so a part holds all that the coordinator had in mind at one time.
+: Stretch of a session from its start, a compaction or a `/clear` to the next one. Between two parts the context was lost, so a part holds all that the coordinator could know at one time.
 
 **conversation**
-: Raw transcript run through a filter: the curator's words, the coordinator's words, and what each tool call was for.
+: Files in `workbench/conversation/`, the raw transcript run through a filter: the curator's words, the coordinator's words, and what each tool call was for.
 
 **lens**
-: Step that runs over the transcript or the conversation, with the files that it writes. It stores what it found as data, tied to the records by their IDs.
+: Step that runs over the transcripts, the conversation or other lenses, and the folder of files in which it stores what it found, tied to the records by their IDs.
 
 **output**
 : What a script joins from the conversation and the lenses for one use: an answer, a page, the texts for a study's readers.
 
-**This part describes the form that is being built.** Read its last section, "Where it stands", before you use it.
+The scripts are in `.claude/skills/coordinator/scripts/`.
 
-The curator's requirements are in `explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md`, in plain words. Read them before you change the workbench or plan a study on it. `DESIGN.md` beside them says how it is built, and `README.md` how a study starts. For a question about the past, `references/analysis.md`, "Finding out what happened", gives the commands.
+The curator's requirements are in `explorations/coordinator/process-engineering/workbench/REQUIREMENTS.md`, in plain words. Read them before you change the workbench or plan a study on it. `DESIGN.md` beside them says how it is built, and `STUDIES.md` lists the earlier studies. For a question about the past, `references/analysis.md`, "Finding out what happened", gives the commands.
 
 ## The three stages
 
-1. **Filter.** `scripts/conversation.py` makes the conversation. It is mechanical: it judges nothing, and the same transcripts give the same lines. The conversation is only a cache: it can be deleted and made again.
-2. **Lenses.** A script makes a lens where a script can, at each turn's end. A model makes the others, in a separate run, never in a hook.
-3. **Outputs.** Scripts join the two. The way back of older talk into the context is an output too. An output is not stored, unless it is a report.
+1. **Filter.** `conversation.py` makes the conversation. It is mechanical: it judges nothing, and the same transcripts give the same lines. The conversation is only a cache: it can be deleted and made again.
+2. **Lenses.** `lenses.py` makes the lenses that a script can make. A model makes the others, in a separate run, never in a hook.
+3. **Outputs.** `workbench.py` joins the two. An output is not stored, unless it is a report or the page of a part for the phone.
 
-Each stage reads what the stages before it wrote, and changes nothing there. If you need more than the conversation holds, look the record up in the raw transcript by its ID. If a study needs it for many records, make a script lens that takes it from there. Do not add it to the conversation, which keeps only the relevant subset.
+Each stage reads the raw transcripts and what the stages before it wrote, and changes nothing there. If you need more than the conversation holds, look the record up in the raw transcript by its ID (`workbench.py --raw ID`). If a study needs it for many records, make a script lens that takes it from there. Do not add it to the conversation, which keeps only the relevant subset.
 
-## The files
+## The files and their backup
 
-- Each lens has a folder under `workbench/`, and the conversation is the first. In every folder, the same part has the same file name: `GUID.start.jsonl`, `GUID.comp-6359723c-6400.jsonl` after a compaction, or `GUID.clear-c9df225a-c3e8.jsonl` after a `/clear`. The digits open the ID of the record that opened the part. Lenses join by the file's name, and inside a file by the record's ID.
+All of it lies in the worktree of the backup, `/home/user/fortress-transcripts-blinded`, never on `main`. What is backed up goes to its branch, `transcripts-blinded`. (The branch's name means nothing: it holds full transcripts.)
+
+    projects/                 the raw transcripts
+    workbench/
+      .gitignore              names what is backed up: the conversation and the permanent lenses
+      conversation/           stage 1, with a page of each part to read on a phone
+      files/ commits/ runs/ workers/     lenses that a script makes
+      <name>/                 a lens that a study adds
+
+- In every folder, the same part has the same file name: `GUID.start.jsonl`, `GUID.comp-6359723c-6400.jsonl` after a compaction, or `GUID.clear-c9df225a-c3e8.jsonl` after a `/clear`. The digits open the ID of the record that opened the part. Lenses join by the file's name, and inside a file by the record's ID. `workbench.py --parts` lists the parts with their dates.
 - A line of the conversation is the transcript's own record with fields left out. Never write the same information again under another field's name: every tool for transcripts then works on it.
 - Name a record by the first twelve digits of its `uuid`, `631d76d4-0faf`. One search for them finds it in the raw transcript and in each lens. The time is no reference, since several records can share it.
-- The first line of a lens says what it is built on, and by which script or model. The conversation has no such line: its first line is the record that opened the part.
-- A new lens is on trial: git ignores it, and it is on this machine only. The curator decides whether it is useful enough to be permanent. Then add its folder to the list in `workbench/.gitignore`, and the backup holds it from then on. Ask as soon as a model's lens is finished and checked, since its tokens are lost with the machine.
+- **A new lens is on trial.** Git ignores each folder that `workbench/.gitignore` does not name, so the lens is on this machine only. The curator decides whether it is useful enough to be permanent. Then add the line `!/NAME/` to that file, and the backup holds the lens from then on, beside the transcripts. Ask as soon as a model's lens is finished and checked, since its tokens are lost with the machine.
+- **The backup's hook keeps it current,** once its last step is switched on ("Where it stands"). After each turn the hook saves the transcripts. Then that step adds the turn to the conversation and makes the four script lenses again. A fault in it does not touch the backup of the transcripts.
+
+## The lenses
+
+The first line of a lens's file names the files that it is built on, with git's hash of each. It also names the script or model that made it. `workbench.py --stale` lists the files whose ground has changed since. The step above makes a stale script lens again. A model's lens is made again only on purpose, since that costs its tokens and never gives the same lines. Every other line starts with the `id` of the record that it is about.
+
+Four exist, each made by a script and permanent:
+
+- `files`: which file's text came into the context, when, in which version, which lines or entries, and how. It says what the coordinator had in hand at a moment, and which parts ever held a file. Where a program opened files by itself, the line says only that, and the call's description says what it was for.
+- `commits`: each commit that a message or a call's description names, with its full hash. It leads from a commit to the talk about it.
+- `runs`: which Workflow run was which climb batch.
+- `workers`: one line for each worker, with the call that launched it, its model, its effort and its tokens.
+
+To add a script lens, write it into `lenses.py` beside these, with a test in `test_workbench.py`. To add a model's lens, have the model answer with lines, and store them with `workbench.py --put`. It refuses an ID or quoted words that do not stand in the conversation. To drop a study's lens, delete its folder, and its line in `.gitignore` if it has one: the conversation and the other lenses stay as they are.
 
 ## A study
 
-- Build a study on the lenses that exist, and leave its find as a new lens. Write no other script that reads transcripts, and keep no table of finds elsewhere. The plan, the prompts and the report go into the study's folder on `main`, beside `DESIGN.md`.
+- Build a study on the lenses that exist, and leave its find as a new lens. Apart from a new script lens, write no script that reads transcripts. Keep no table of finds elsewhere. The plan, the prompts and the report go into the study's folder on `main`, beside `DESIGN.md`.
 - Run a pilot first, on parts whose mistakes or decisions are known, with that list kept from the readers. It sets the model and the effort, and shows the cost, before the long run. The pilot and the long run each start on the curator's go, with the cost named.
-- Split the reading among many cheap readers without tools, each with one part. Give a reader the words, never your paraphrase, and nothing that would sway it: no date, model or finds of others. A command of the workbench makes this text from the conversation. The reader answers with lines that name records, and another command checks the IDs and the quoted words and writes the lens.
+- Split the reading among many cheap readers without tools, each with one part. Give a reader the text that `workbench.py --share PART` makes, never your paraphrase, and nothing that would sway it: no date, model or finds of others. `DESIGN.md`, "The practices of a study", says how to brief readers and check what they find.
 - A study ends in a change. What it found goes into the skill, the points that it settles leave the held list, and later one measures whether it helped.
 
 ## Where it stands
 
-This section holds work in progress of 2026-12-24. Cut each line when it is done.
+The filter, the four lenses and the outputs are built, and the curator accepted them as the substrate on 2026-12-24. This section holds what is still open. Cut each line when it is done.
 
-- The requirements and the design are on the branch `wip/workbench` until they land: read them with `git show wip/workbench:PATH`. The scripts are on `wip/transcript-tool`, the studies on `wip/workbench-studies`.
-- A builder brings all three to the form above. The filter comes first. Then come two lenses: `files`, which file's text came into which part, and `commits`, the commits that the messages name. The commands that take, put and check a lens are last. Make no other lens before that.
-- Until then, the base has its old form, with names that start with a time and with fields of its own. `workbench.py` reads it, and it answers questions about the past as before.
-- The backup does not update the base yet. The builder switches this on at the end. `workbench.py` reads the live transcript for what is new.
-- Two studies are prepared: the coordinator's mistakes, and Understudy, how the curator questions and weighs. One pilot for both costs about 5M tokens. It waits for the curator's go, unless the boot note says that it runs.
-- Not begun: the episodes, the topic map, the way back into the context, the dense memory, and the list of open work. Workers get no conversation files yet.
+- The step after the backup is switched off until the scripts stand on `main`. Whoever lands them switches it on, by the command in `DESIGN.md`, section 9. Until then, `workbench.py` reads the live transcript for what is new, and `flock .backup.lock python3 PATH/workbench.py --write .`, run in the backup's worktree, brings the files up to date by hand.
+- Two studies are prepared: the coordinator's mistakes, and Understudy, how the curator questions and weighs. One pilot for both costs about 5M tokens. The boot note says whether it runs.
+- Not begun: the episodes, the topic map, the way back into the context, the dense memory, the list of open work, and conversation files for workers. What an extension to workers would need is written down in `evidence/worker-requirements.md` beside the requirements, thought about and not decided.
