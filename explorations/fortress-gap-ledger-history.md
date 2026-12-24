@@ -24941,3 +24941,15 @@ rewritten
 note added
 
 | 1506 | compiled against the one library, `f(a, a)` for `a: ZZ32` runs `f[\T\](x: T)` beside the more specific `f(xs: ZZ32...)`, and `f()` then dies, 'AbstractMethodError: ... does not define or inherit an implementation of ... apply()' | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability for Functionals with Varargs and Keyword Parameters" | explorations/reviews/dispatch-edge-suite-2026-12-17/probes/DeVarargsBesideGenericOne.fss | the dispatch edge-suite design | siblings: 1086, 1228, 1308, 1505. At d90e35fd11 `f(a)` runs the varargs body, as it should. The mechanism is not read; `CodeGen.partitionByArgCount` groups declarations by their number of parameters, a varargs one counted once (R-1086's notes). The prelude refuses the varargs parameter. Walk runs the generic at every call, R-1505. |
+
+### Row 1701
+
+rewritten
+
+| 1701 | the compiled checker refuses to bind two names to an expression whose results are tuples of numerals with unlike defaults at one position: `(a, b) = if c then (1, 2) else (3000000000, 4) end`, 'Right-hand side has type OR((NaturalNumeral[\1,10,1\], …'; walk gives each tuple its own defaults | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/inference.tex`, "A Numeral Whose Conversions Tie" | `ProjectFortress/compiler_tests/XXXNumeralTupleUnlikeDefaults.test` | climb batch 44b rung A | siblings: R-1608, R-1317, R-1694. The text: numerals in the branches take the narrowest default that holds them all, so 1 is a `ZZ64`; under walk it is a `ZZ32`. `Functionals.tupleJoin` (at c2844c5580) gives each tuple its defaults and asks that the tuples then have one type. The defaults of the numerals at one position together (`numeralDefault`) would give it. With declared types, `(a, b): (ZZ64, ZZ32) = …`, the same `if` compiles and runs, which is the workaround. |
+
+### Row 440
+
+rewritten
+
+| 440 | under `walk`, `QQ` answers 0/0 compared with itself with `true` for `=`, `<=` and `>=`, and with `EqualTo` for `CMP`, where the specification makes 0/0 unordered with itself, so that the five comparisons are false and `CMP` answers `Unordered` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/numbers.tex`, "Rational Numbers"; `basic/operators/opr-overview.tex`, "Comparisons Operators" | `ProjectFortress/tests/XXXRationalUnorderedRungP.fss` | climb batch 6 rung T and its skeptic | `QQ`'s `opr =` (`Library/FortressLibrary.fss:597-598` at c124c6b65) compares numerators and denominators, under the team's comment "0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN)" (`:596`); its `<=` and `>=` (`:605`, `:607`) and `StandardPartialOrder`'s `CMP` (`:224-229`) answer from it, while `0/0 < 0/0` is `false` and `0/0 CMP 1` `Unordered`. `MIN`, `MAX` and `MINMAX` (`:610-619`), `MINNUM` and `MAXNUM` (`:658-661`) find 0/0 by `=`. The prelude has no `QQ`. 0/0 against a finite value is gated by `ProjectFortress/tests/ComparisonAtNaNWalk.fss`. Full text: history, R-440 `QQ`'s own `CMP` has the trait's body. |
