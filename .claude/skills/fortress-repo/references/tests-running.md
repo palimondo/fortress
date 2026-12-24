@@ -20,7 +20,7 @@
 - library: `LibraryJUTest` over `library_tests/`.
 - othercompiler: `OtherCompilerJUTest` over `other_compiler_tests/`.
 - misc: the unit `*JUTest` classes, except `OneLibraryJUTest`.
-- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It starts when another track ends. It ends last, so it sets the total time.
+- onelibrary: `OneLibraryJUTest` over `one_library_tests/`, with `FORTRESS_LIBRARY=one`. It is the longest, so it sets the total time.
 
 `ant testSystem` runs `SystemJUTest` over `ProjectFortress/tests/`, the interpreter's test folder. It runs its tests in four shards, in a few minutes.
 
@@ -87,7 +87,6 @@ The suites do not check these:
 
 - the bytecode optimizer, which nothing in the compiler calls;
 - DSL grammars, except one program whose phases the misc track runs: `syntax_abstraction_tests/ForUse.fss`;
-- the linker's aliasing of apis;
 - `fortress unparse`;
 - the round trip of the `.tfi` and `.tfs` caches;
 - a behaviour above one thread that one run of each suite at four threads does not hit.
@@ -106,11 +105,11 @@ Run interpreter tests (`ProjectFortress/tests/`) from the tree's root, after you
         ProjectFortress/tests/X.fss [ProjectFortress/tests/X.test] [more files ...]
 
 - It runs `SystemJUTest` with testSystem's JVM settings, at `FORTRESS_THREADS=4`, on a folder that holds only the files that you name.
-- It keeps its cache in the folder `<scratch-dir>.cache`. It starts from that cache while the build and the library sources are those that filled it. Otherwise, or with `COLD_CACHE=1`, it starts empty. Its first line says `cache filled` or `cache empty`.
+- It keeps its cache in the folder `<scratch-dir>.cache`. Each call starts from that cache and makes only what changed. `COLD_CACHE=1` empties it first.
 - It runs the classes in `ProjectFortress/build/` and builds nothing. After you edit Java, Scala or a parser grammar, run `ant compileAll` first. If your tree has no build, seed it or build it as `worktrees.md` says.
 - Give it a scratch directory that holds nothing else. The script deletes the directory when it starts and when it ends.
 - If a test has an `X.test` file (its keys for a refusal at load), name it beside its `X.fss`.
-- It takes 15 to 25 s with an empty cache, mostly to analyse the library, and about 4 s with a filled one. Name several files in one call to run them in one JVM.
+- It takes 15 to 25 s with an empty cache, mostly to analyse the library, and about 4 s with a filled one. The first call after a new build takes as long as with an empty cache. Name several files in one call to run them in one JVM.
 - It shows the output of passing tests too, and removes the Java stack frames.
 
 To see the whole diagnostic, with its Java stack, run the program directly, from `ProjectFortress/` as the harness does, because an import is looked up in the current directory first:
@@ -139,7 +138,7 @@ To run the same list in one JVM without the script, and without its removal of c
 
     cd ProjectFortress && ../bin/fortress junit compiler_tests/X.test compiler_tests/Y.test
 
-Run all the new files of one test folder together, in one JVM, as the suite does. A test that passes alone can fail beside others.
+Run all the new files of one test folder together, in one JVM, as the suite does. If a test passes alone and fails beside others, record that as a defect, with the files of the run. Do not run the test alone instead.
 
 ## One unit-test class, or one track
 

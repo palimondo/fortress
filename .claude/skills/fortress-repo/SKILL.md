@@ -96,16 +96,18 @@ HotSpot, the JVM's compiler, then compiles the hot bytecode to machine code. A n
 
 ### The caches
 
-A run keeps the results of its phases in the caches, so that a later run can reuse them. The caches are folders in `default_repository/caches/`, in `default_repository/caches-one/` with `FORTRESS_LIBRARY=one`, or in a private caches folder that a run names. An entry is one file in a cache, written for one source file.
+A run keeps the results of its phases in the caches, so that a later run can reuse them. The caches are folders in `default_repository/caches/`, in `default_repository/caches-one/` with `FORTRESS_LIBRARY=one`, or in a private caches folder that a run names. An entry is one file in a cache, made from one source file and what that file depends on. An entry never changes.
 
 - `interpreter_parsed_cache/`: walk's parsed tree of each file, `X-<hash>.tfi` for an api and `X-<hash>.tfs` for a component.
 - `interpreter_cache/`: walk's tree of each component after the phases. Walk loads it back and interprets it. The entry is a text dump of the tree. It starts `(Component @"`.
-- `analyzed_cache/`: the results of the phases that `fortress compile` reuses.
-- `bytecode_cache/`: one jar for each compiled component.
+- `analyzed_cache/`: the results of the phases that `fortress compile` reuses, and each compiled component's jar, `X-<hash>.jar`.
+- `bytecode_cache/`: for each compiled component X, `X.jar`, a symbolic link to the jar of the last compile or link of X.
 
-In the first three caches, `<hash>` is a hash of the source's absolute path, and the entry holds that path. So the entries of a tree copied to another path must be renamed and rewritten. `explorations/coordinator/tools/seed-worktree.sh` does this (`references/worktrees.md`).
+`<hash>` is a hash of what the file `<entry>.fingerprint` lists: the source, every api that it depends on, the imported Java classes, which of the two libraries the run reads, and the build. For a jar, it also covers what the code took from another component. A compile, or walk, looks whether the entry of that name is there, so no date counts.
 
-`references/build-and-caches.md` says when a run reuses an entry, and when the build empties the caches.
+`fortress link P` also makes the folder `bytecode_cache/P.parts`, with links to the jars of P's components, the library's too. `fortress run P` uses these: a linked program runs with the library of its link until you link or compile it again. A program made by `fortress compile` runs with the jars that the links of `bytecode_cache/` lead to at the run.
+
+`references/build-and-caches.md` says what to make again after an edit, and when the build empties the caches.
 
 ### Parallelism and mutable state
 
@@ -194,7 +196,7 @@ Load the parts below that your task touches before you run the query of the reco
 The parts, in the order that work meets them:
 
 - Setting up each call, building, the caches, what to rebuild after an edit: `references/build-and-caches.md`
-- The Bash tool and its timeout, long commands and polling, waits and the prompt cache, stopping processes, interrupts and stops of the session's process, the automatic permission check: `references/session.md`
+- The Bash tool and its timeout, scratch files, long commands and polling, waits and the prompt cache, stopping processes, interrupts and stops of the session's process, the automatic permission check: `references/session.md`
 - The base and its build, worktrees seeded from it, the old code beside the new: `references/worktrees.md`
 - The build failing, JDKs, scalac and ASM traps, generated sources: `references/toolchain.md`
 - The interpreter area: walk's code (`interpreter/`), where a fix of walk belongs, its checks at load, its natives, running programs under walk, the microGPT check: `references/interpreter.md`

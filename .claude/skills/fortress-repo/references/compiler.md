@@ -120,7 +120,7 @@ A body `builtinPrimitive("com.sun.fortress.nativeHelpers.Class.method")` binds o
 - If the declaration has a varargs parameter: the same message (ledger R-849).
 - If the declaration is a local function or a method of an object expression: the same message. The rewrite reaches only a component's declarations and the members of its traits and objects (ledger R-865).
 
-The rewrite runs only in a JVM that has made a Fortress repository of the compiled path, the compiler's store of components, not this git repository. Walk's repository switches it off again. `fortress compile` makes one, and so do `disambiguate`, `grammar`, `desugar` and `typecheck` (`Shell.compilerPhases`). `fortress parse` and `fortress api` make none, so they rewrite a body only after a compile in the same JVM (ledger R-882). Alone, they pass a misspelt helper. Test a binding with `compile`. In a suite, the result of `parse` or `api` depends on whether a compile ran earlier in the same JVM.
+`compile`, `disambiguate`, `grammar`, `desugar` and `typecheck` rewrite the body. `parse` and `api` do not, so they accept a misspelt helper. Test a binding with `compile`.
 
 To test a helper on the compiled path, write a compiled test whose own declarations bind it, as `compiler_tests/NativeHelperBindingCompiled.fss` does. To test a binding of the one library, put the test in `one_library_tests/`, whose tests compile against the one library and run against its jars (`tests-running.md`, "Compiled tests"). Such a test can use none of the constructs that "What the compiled path cannot compile yet" lists.
 
@@ -197,7 +197,7 @@ Each bullet gives the checker's rule where the gaps need it, then its gaps, wher
 
 `Shell.java` dispatches `bin/fortress <command>`.
 
-- To see what an early phase makes of a program, stop after that phase: `parse` (a syntax check), `disambiguate`, `grammar`, `desugar` or `typecheck`. Give the last four a private caches folder, for that command only: `FORTRESS_CACHES=<tree>/tmp/phases ../bin/fortress typecheck <path>/P.fss`. In a shared folder, a later `compile` takes the entries that they leave as its own. It then writes no jar, and the old program runs (ledger R-757, R-1614).
+- To see what an early phase makes of a program, stop after that phase: `parse` (a syntax check), `disambiguate`, `grammar`, `desugar` or `typecheck`.
 - `unparse` prints the syntax tree back as Fortress source. Use it to see what a desugaring made.
 - `link` compiles what a program needs, the library too, and then the program (`build-and-caches.md`, "The library order"). It is also the `link` step of a compiled `.test` file. `api` writes a component's api. `test` runs a program's `test` declarations under walk.
 - The command chooses the library. Walk and `test` call `Shell.useInterpreterLibraries()`. Every other command calls `useCompilerLibraries()`. Each call points `WellKnownNames` and `Types` to its prelude, and sets the desugaring switches. With `FORTRESS_LIBRARY=one`, `useCompilerLibraries()` points them to the one library (`Shell.java:377-388`).
@@ -211,10 +211,10 @@ Each bullet gives the checker's rule where the gaps need it, then its gaps, wher
 A small program compiles in about 5 s and runs in about 1 s.
 
 - A crash of the checker prints one line and hides the Java stack. To see the stack, put `-debug stacktrace` before the file: `../bin/fortress compile -debug stacktrace <path>/P.fss`.
-- A failed compile of a program leaves a 0-byte jar in `bytecode_cache/`. A run of the program then prints "Could not load P" and "Resource not found". Read the compile's error instead.
+- After a failed compile or link of P, `fortress run P` runs the older P, with no warning. Run P only after a compile that exits 0. If there is no older P, the run prints "Could not load P".
 - Extracting a jar of `bytecode_cache/` with plain `unzip` fails: its class names are too long for file names. List the jar's entries with `unzip -Z1 <jar>`, and read one class with `javap -cp <jar> '<class>'`.
 - Each class's `SourceFile` attribute holds the base name of its source file, with no folder. A class holds no tree's path, and you can compare the classes of two trees' jars byte by byte.
-- To compare the jars of two folders, run `python3 -I explorations/coordinator/tools/byte-oracle/jarcmp.py DIR_A DIR_B`. It compares each jar, and each loose class file, with the one at the same path in the other folder, entry by entry. It prints `same` or `DIFFER` for each jar, the differing classes under it, and a `TOTAL` line. It exits 1 if a jar differs or is in one folder only.
+- To compare the jars of two folders, run `python3 -I explorations/coordinator/tools/byte-oracle/jarcmp.py DIR_A DIR_B`. It compares each jar, and each loose class file, with the one at the same path in the other folder, entry by entry. In a caches folder, it compares, by component, the jars that the links of `bytecode_cache/` lead to. It prints `same` or `DIFFER` for each jar, the differing classes under it, and a `TOTAL` line. It exits 1 if a jar differs or is in one folder only.
 
 ## Before an edit
 
@@ -232,15 +232,16 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
 
 ## Testing an edit here
 
-- For a quick loop on an edit of the checker or the code generator, compile the edited class into a scratch directory, and run the compiler with that directory first on its class path. Nothing checks the caches against the compiler that wrote them, and a compile of an unchanged program writes nothing. Give each run a fresh copy of the caches:
+- For a quick loop on an edit of the checker or the code generator, compile the edited class into a scratch directory, and run the compiler with that directory first on its class path. The hash in an entry's name covers the build, but not a class that you put before the build's, nor every `-D` switch. Such a run would take the built compiler's entry, and leave its own for the built compiler to take. Give each run a fresh copy of the caches, without the entries of the components that you compile in it, P's imports among them:
 
       Q=$PWD/tmp/quick ; export FORTRESS_CACHES=$Q/caches ; CP=$(bin/fortress_classpath | tail -1)
       mkdir -p $Q/classes && javac -nowarn -cp "$CP" -d $Q/classes ProjectFortress/src/com/sun/fortress/<path>/X.java
-      rm -rf $Q/caches && cp -a default_repository/caches $Q/caches
+      rm -rf $Q/caches && cp -a default_repository/caches $Q/caches && rm -f $Q/caches/analyzed_cache/P-*
       java $JAVA_FLAGS -Dfile.encoding=UTF-8 -Dfortress.caches=$Q/caches -cp "$Q/classes:$CP" com.sun.fortress.Shell compile P.fss
       bin/fortress run P
 
   For a Scala file, compile it with `java -cp "$CP" scala.tools.nsc.Main -classpath "$CP" -d $Q/classes -encoding UTF-8 X.scala`. Then put the edit into the tree and build it for real.
+- `DeclarationChoice.scala` holds the checker's choice of a declaration for a call (`scala_src/typechecker/`). `KeptChoice.scala`, beside it, keeps each choice under a key, `QuestionShape`, and gives it to the next call with that key. If your edit makes the choice depend on something more of the call or of an argument, add that to the key. Otherwise the checker gives one call the answer of another, with no message. Test the edit with a program that holds two calls that differ only in that.
 - If you refactor the checker or the code generator, as in a consolidation, show that the compiled path's class files stay the same. `explorations/coordinator/tools/byte-oracle/oracle.sh` shows this. It compiles a fixed set of libraries and programs cold, once with the base build (`worktrees.md`) and once with your tree. Then it compares the class files entry by entry. Its header lists the set. The comparison covers the classes that the code generator writes, and those that the class loader makes while the set's programs run. It covers nothing of walk, and no refusal or message of the checker. If you refactor the checker, also show that the count stage's results stay the same ("The checker's time").
 
   Each side compiles its own tree's sources, with that tree as `FORTRESS_HOME`. A component of the library reads its api from `FORTRESS_HOME`, so with another tree there, its jar differs although nothing changed. The script sets each side's `FORTRESS_HOME` and empty caches itself.
@@ -256,7 +257,7 @@ Two notes under `explorations/coordinator/map/` help you find where a fix belong
 
 This section is for a change of the checker: its Scala under `scala_src/`, or `ProjectFortress/astgen/Fortress.ast` and the generators under `ProjectFortress/src/com/sun/fortress/astgen/`, from which the build generates the checker's syntax tree and `Walker`.
 
-The count stage takes `<out-file> <scratch>` and about 80 to 240 seconds, more under load. It can run past the Bash tool's 120-second limit, so run it in the background (`session.md`). It writes a table to the out-file: the errors of each api, the total, the number of places with errors, and the first crash. It keeps the checker's whole output in `<scratch>/run.txt`, and its caches in `<scratch>`, so a run from the base build leaves the base build as it was.
+The count stage takes `<out-file> <scratch>` and about 80 to 240 seconds, more under load. It can run past the Bash tool's 120-second limit, so run it in the background (`session.md`). It writes a table to the out-file: the errors of each api, the total, the number of places with errors, and the first crash. It keeps the checker's whole output in `<scratch>/run.txt`, and its caches in `<scratch>`, so a run from the base build leaves the base build as it was. A second run in one `<scratch>` checks only what changed. Its table is whole. For its time or its `run.txt`, and for a profiled or instrumented run, name a new `<scratch>`.
 
 The checker checks every api first, and the component only if no api has an error. In each api or component, it stops at the first of its stages that finds errors, with one exception. In a component, where every error of the first stage below is an 'Ambiguous call' among the component's own declarations, the overloading check still runs. If it refuses the set of declarations, its refusal is reported in place of those errors. The stages run in this order (`compiler/StaticChecker.java`, `checkCompilationUnit`):
 
