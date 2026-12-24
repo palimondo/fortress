@@ -54,6 +54,15 @@ for c in 'grep -n x /root/.claude/projects/a.jsonl explorations/coordinator/BOOT
   k=$((k + 1)); try pass "a first call" PreToolUse "n$k" "$(bash 'ls /tmp')"
   try stop "not the record: $c" PreToolUse "n$k" "$(bash "$c")"; try pass "the message ends" PostToolBatch "n$k"
 done
+try pass "a first call" PreToolUse o1 "$(bash 'ls /tmp')"
+try pass "a second call that passes knowingly" PreToolUse o1 "$(bash 'cat a.log  # no-copy: this call finishes it')"
+try pass "a third call after it" PreToolUse o1 "$(bash 'cat b.log')"
+try pass "the keyword in an echo, as the first call" PreToolUse o2 "$(bash 'echo "no-copy: he wants the text itself"')"
+try pass "a read after it" PreToolUse o2 '{"tool_name":"Read","tool_input":{"file_path":"/home/user/fortress/README.md"}}'
+try pass "a first call, the turn after" PreToolUse o3 "$(bash 'ls /tmp')"
+try stop "the keyword without a reason" PreToolUse o3 "$(bash 'cat a.log  # no-copy')"
+try stop "the keyword in the stopped message" PreToolUse o3 "$(bash 'cat b.log  # no-copy: too late')"
+try pass "the message ends" PostToolBatch o3
 try pass "a compaction" SessionStart ""
 for i in 1 2 3; do try pass "call $i of the boot's turn" PreToolUse p3; done
 try pass "the first call of the turn after the boot" PreToolUse p4
