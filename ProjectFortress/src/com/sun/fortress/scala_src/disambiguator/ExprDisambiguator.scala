@@ -163,11 +163,12 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
         checkDottedBesideFunctional(old_params, decls, provided, name, name.getText)
         // References to "fields", getters, and setters in a trait must have an explicit
-        // receiver: do not extend the environment with getters or setters; the fields are in
-        // it to shadow there, and traitFields refuses a reference to one.
+        // receiver: all three are in the environment to shadow there, and traitFields and
+        // accessors refuse a reference to one.
         extendWithVars(Set(NF.makeId(span, "self")))
         traitFields = joinFields(params, vars).toList
         extendWithFields(traitFields.toSet)
+        extendWithAccessors(span, gettersAndSetters, provided, traitFields.toSet)
         extendWithMethods(inheritedMs ++ fns, traitFields.toSet)
         val result = STraitDecl(info,
                                 STraitTypeHeader(sparams, mods, name, where, throwsC,
@@ -256,11 +257,12 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         checkAccessorsBesideInherited(old_params, decls, fns, provided, name)
         checkDottedBesideFunctional(old_params, decls, provided, name, name.getText)
         val fields = params ++ vars
-        // Do not extend the environment with "fields", getters, or setters in a trait.
-        // References to all three must have an explicit receiver.
+        // References to getters and setters must have an explicit receiver, but for a field
+        // of the object itself.
         extendWithVars(Set(NF.makeId(span, "self")))
         val ownFields = joinFields(params, vars)
         extendWithFields(ownFields)
+        extendWithAccessors(span, gettersAndSetters, provided, ownFields)
         extendWithMethods(inheritedMs ++ fns, ownFields)
         val result = SObjectDecl(info,
                                  STraitTypeHeader(sparams, mods, name, where, throwsC,
@@ -351,6 +353,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         val old_env = env
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
+        extendWithAccessors(span, gettersAndSetters, provided, vars)
         extendWithMethods(inheritedMs ++ fns, vars)
         val old_inTraitOrObject = inTraitOrObject
         inTraitOrObject = true
@@ -439,6 +442,11 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
           }
           // Second, try to interpret it as an unqualified name.
           if (!result.isDefined) { // api.isDefined must be false
+            if (namesAccessor(name)) {
+              error("Variable " + name + " is not defined here: a getter or a setter is named " +
+                    "only through a receiver, as self." + name + ".", name)
+              return vref
+            }
             if (traitFields.exists(f => f.getText == name.getText &&
                                         toSet(env.explicitVariableNames(name)).exists(_ eq f))) {
               error("Variable " + name + " is not defined here: a trait's body names a field " +
@@ -497,7 +505,11 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         // must still be disambiguated.
         val fn_name = names.head
         val fns = env.explicitFunctionNames(fn_name)
-        if (!fns.isEmpty && namesField(fn_name)) {
+        if (namesAccessor(fn_name)) {
+          error("Function " + fn_name + " is not defined here: a getter or a setter has its " +
+                "name, and it takes no static arguments.", fnref)
+          fnref
+        } else if (!fns.isEmpty && namesField(fn_name)) {
           error("Function " + fn_name + " is not defined here: a field has its name, and a " +
                 "field takes no static arguments.", fnref)
           fnref
@@ -708,7 +720,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         for (fn <- fns) {
           NU.getName(fn) match {
             case name:Id =>
-              if (!env.explicitVariableNames(name).isEmpty ||
+              if (declaredVariable(name) ||
                   !env.explicitFunctionNames(name).isEmpty)
                 error("Local function " + name + " is already declared.", name)
             case _ =>
@@ -748,20 +760,28 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
       case n: Id => n.getText == text
       case _ => false
     }
-    env = new LocalFnEnv(env, toJavaSet(definedDecls)) {
+    env = new HidingFnEnv(definedDecls, hiding) {
       override def unambiguousFunctionNames(name: IdOrOp): JSet[IdOrOp] = name match {
         case id: Id if id.getApiName.isNone && definedDecls.exists(named(_, id.getText)) =>
           toJavaSet(definedDecls.filter(named(_, id.getText)).map(_.getUnambiguousName: IdOrOp))
         case _ => super.unambiguousFunctionNames(name)
       }
-      override def explicitVariableNames(name: Id): JSet[Id] =
-        if (name.getApiName.isNone && hiding(name.getText)) toJavaSet(Set[Id]())
-        else super.explicitVariableNames(name)
     }
   }
 
+  /* The environment with the functions fns, in which the names hiding stand for no variable. */
+  private class HidingFnEnv(fns: Set[FnDecl], hiding: Set[String])
+          extends LocalFnEnv(env, toJavaSet(fns)) {
+    override def explicitVariableNames(name: Id): JSet[Id] =
+      if (name.getApiName.isNone && hiding(name.getText)) toJavaSet(Set[Id]())
+      else super.explicitVariableNames(name)
+  }
+
+  /* A local function is found before a getter or a setter of its name (extendWithAccessors),
+   * the only variable of its name that the caller lets stand. */
   private def extendWithFnsNoCheck(definedFunctions: Set[FnDecl]) =
-    env = new LocalFnEnv(env, toJavaSet(definedFunctions))
+    env = new HidingFnEnv(definedFunctions,
+                          extractDefinedFnNames(definedFunctions).collect { case n: Id => n.getText })
 
   private def extendWithFields(vars: Set[Id]) = {
     fields = vars.toList ::: fields
@@ -773,6 +793,51 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
   private def namesField(name: IdOrOp): Boolean = name match {
     case id: Id => toSet(env.explicitVariableNames(id)).exists(v => fields.exists(_ eq v))
     case _ => false
+  }
+
+  /**
+   * The getters and setters that a trait or object declaration or object expression declares
+   * (own) or inherits (provided, by extends entry), an inherited field's among them, in scope
+   * in its body. Each is a dotted method declaration and shadows there every declaration of its
+   * name in an enclosing scope, a top-level one too (declarations.tex, "Reach and Scope of
+   * Declarations"), all but a field of ownFields, which that type declares. A reference to one
+   * must have an explicit receiver (traits.tex, "Method Declarations"), so a naked one is an
+   * error. A parameter or a local variable of its name in the body is found before it.
+   */
+  private def extendWithAccessors(span: Span, own: Set[Id], provided: List[Set[ProvidedMember]],
+                                  ownFields: Set[Id]): Unit = {
+    val names = own.map(_.getText) ++ provided.flatten.collect { case m if m.accessor => m.name } --
+                ownFields.map(_.getText)
+    if (!names.isEmpty) {
+      val ids = names.map(NF.makeId(span, _))
+      ids.foreach(accessors.put(_, env))
+      extendWithVarsNoCheck(ids)
+    }
+  }
+
+  /* The names that extendWithAccessors put into the environment, by identity, each with the
+   * environment that it was put into. */
+  private val accessors = new java.util.IdentityHashMap[Id, NameEnv]()
+
+  /* The one of accessors among the declarations that a name was found to stand for. */
+  private def accessorAmong(vars: JSet[Id]): Option[Id] =
+    toSet(vars).find(accessors.containsKey(_))
+  private def namesAccessor(name: IdOrOp): Boolean = name match {
+    case id: Id => accessorAmong(env.explicitVariableNames(id)).isDefined
+    case _ => false
+  }
+
+  /* Whether a variable of the name is in scope, or is hidden by getters and setters alone: a
+   * parameter or a local variable of the name does not shadow it, but does not repeat them. */
+  private def declaredVariable(name: Id): Boolean = {
+    def in(e: NameEnv): Boolean = {
+      val vars = e.explicitVariableNames(name)
+      accessorAmong(vars) match {
+        case Some(a) => in(accessors.get(a))
+        case None => !vars.isEmpty
+      }
+    }
+    in(env)
   }
 
   /* The names of the field whose initial-value expression the walk is in and of the fields
@@ -833,7 +898,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
    * in scope.
    */
   private def checkForShadowingFunction(v: Id, allowedShadowings: Set[String]) =
-    if (!env.explicitVariableNames(v).isEmpty &&
+    if (declaredVariable(v) &&
         !allowedShadowings.contains(v.getText) &&
         !NU.isUnderscore(v))
       error("Function " + v + " is already declared.", v)
@@ -857,7 +922,7 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
     val text = v.getText
     if (!text.equals("self") && !text.equals("_") && !text.equals("outcome") &&
         !uninitializedNames.contains(v)) {
-      if ((!env.explicitVariableNames(v).isEmpty ||
+      if ((declaredVariable(v) ||
            !env.explicitFunctionNames(v).isEmpty) &&
           !NU.isUnderscore(v))
           {
