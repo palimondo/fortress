@@ -362,12 +362,12 @@ def anew(root, projects):
     return bare(root + '/workbench')
 
 
-def line_by_line(root, every):
-    """Let a transcript grow by a line at a time, with a pass after each: why parts were read again, how often the files were
+def line_by_line(root, every, step=1):
+    """Let a transcript grow by a line at a time, or by several, with a pass after each: why parts were read again, how often the files were
     not what one pass over all gives, and whether what stood in them stayed."""
     path, base = '%s/projects/%s/%s.jsonl' % (root, lenses.PROJECT, CLOUD), root + '/workbench'
     changed, whole, grown = [], 0, True
-    for n in range(1, len(every) + 1):
+    for n in [*range(step, len(every), step), len(every)]:
         old = tree(base)
         inodes = {x: os.stat(base + '/' + x).st_ino for x in old}
         store(path, every[:n])
@@ -397,6 +397,7 @@ def steps(root):
     check('a call that ran a program leaves no line in files, and is found in the raw transcript', ([r['id'] for r in lenses.lines('%s/files/%s.comp-%s.jsonl' % (base, CLOUD, uid(20)[:13]))[1:]], [
         r['id'] for r in lenses.details(every) if r['kind'] == 'call' and lenses.hidden(r, lenses.History('2021-01-01'))]), ([uid(27)[:13], uid(26)[:13]], [uid(27)[:13]]))
 
+    check('the same in steps of 2 to 9 lines', [line_by_line('%s-%d' % (root, n), every, n)[1:] for n in range(2, 10)], [(0, True)] * 8)
     late = [said(1, at(0), 'Go.'), queue(at(1), 'enqueue', 'Wait.'), answer(2, at(2), [text('Gone.')], 'm1'), said(3, at(2, 30), 'Wait.'), answer(4, at(3), [text('Yes.')], 'm2'), said(5, at(829), 'Still there?'), answer(6, at(830), [text('Yes.')], 'm3')]
     check('a message that waited, and is read again half a day later', line_by_line(root + '-late', late), ([], 0, True))
     # a file that somebody changed or cut

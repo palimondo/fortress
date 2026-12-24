@@ -504,16 +504,15 @@ def write(root):
             if '/workers/' in path:
                 lenses.write_lens(base, 'workers', twins[p.part], lenses.lines(path)[1:], lenses.by_script(), on=())
             os.remove(path)
-    made = [x for x in SCRIPTS if x in vars(Sources) and (is_permanent(base, x) or os.path.isdir('%s/%s' % (base, x)))]
+    made = [x for x in sorted(SCRIPTS, key='files'.__eq__) if x in vars(Sources) and (is_permanent(base, x) or os.path.isdir('%s/%s' % (base, x)))]
     empty = [x for x in made if not names(x)]       # somebody made or emptied the folder, and it is to be filled
     grew = {guid for guid, files in transcripts(projects).items() if max(map(os.path.getmtime, files)) >= since}
 
-    def due(p, lens):
-        path = lens_file(base, lens, p.name)
-        if p.name in wrote or lens in empty or p.open:
-            return p.name in wrote or lens in empty or p.of in grew
-        return is_open(path) if os.path.exists(path) else lens == 'files'       # another lens found nothing there
-    todo = {p: [x for x in made if due(p, x)] for p in parts}
+    def due(p):
+        """The lenses to look at for a part: all while it grows and when it closes, which "files" tells, as the last to be written."""
+        path = lens_file(base, 'files', p.name)
+        return made if p.name in wrote or (p.of in grew if p.open else not os.path.exists(path) or is_open(path)) else empty
+    todo = {p: due(p) for p in parts}
     first = is_permanent(base, 'workers') and not names('workers') and any(name not in {p.of for p in parts} for _, name in lenses.worker_files(projects))
     todo = {p: x for p, x in todo.items() if x or first}
     history = functools.lru_cache(None)(lambda: lenses.History(iso(seconds(min(p.start for p in todo)) - 86400)))
